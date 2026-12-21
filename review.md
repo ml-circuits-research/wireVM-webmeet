@@ -23,10 +23,10 @@ Written by the review session at the owner's request. The working session does n
 7. Deletions of data, records or plans.
 8. Sources outside wireVM-webmeet, sop-llm-dataset, nlu-demo and soplang-nlu.
 
-## Scope, as decided by the owner · updated 21 December 2026, 20:00
+## Scope, as decided by the owner · updated 21 December 2026, 20:05
 
 - **The profile is the main goal.** "Profile" means the profile state of the demo: observations on the 54 dimensions of the 8 charts in `worlds/profiling/discovery/axes.json`.
-- **The real goal, in the owner's words (19:58).** Through the interview's questions, build the visitor's profile on as many dimensions as possible.
+- **The real goal, in the owner's words (19:58 and 20:02).** From few replies, a profile as complete as possible. The policy learns not only to call the profile tools but to score, intuitively, as many dimensions as it can from each reply.
 - **How it is set.** The tools hold the interview and ask the questions. The selected policy reads the visitor's answer, as soplang-nlu reading plus state, and calls the wires that set the profile state. Today that wire is `tool.profile-observe` with axis, direction and source.
 - **What is measured.** Given the visitor's stories, is the profile state set by the policy the right one. This is what the owner's target means for profiling.
 - **Not a goal.** General open conversation. Also "free wording" as a separate yardstick: a visitor's story is natural language by definition, and there is no template version to compare it with.
@@ -34,6 +34,41 @@ Written by the review session at the owner's request. The working session does n
 - Stored facts such as a name, a city or the colour of an object are not the profile. They are a separate, secondary capability.
 
 **Reviewer's corrections.** I had this wrong in three places. R1.9 and R3.1 treated explicit facts as the first step of profiling and the dimensions as a side track. R2.3 and R3.5 used free wording as the yardstick for profiling. Review 4 replaces them.
+
+---
+
+## Review 6 · 21 December 2026, 20:05
+
+A third clarification from the owner, quoted in the scope section. It refines R4.1 and R5.1 and withdraws part of R4.2.
+
+**R6.1 · BLOCKER · What the policy must learn for the profile.**
+Not only which profile tool to call. It must score dimensions, by intuition where the reply does not state them outright, and as many as the reply allows. The aim: few replies, a profile as complete as possible.
+
+Consequences for the plan:
+- **The call carries a score.** Today `tool.profile-observe` carries a direction only. Define a small ordered set of typed score constants that the policy can select as an argument.
+- **Many calls per reply.** Training never had more than 4 calls per request and the limit is 12. Say how one reply scores many dimensions within the contract: more calls, a higher limit, or another typed form. This is your design decision; give the reason.
+- **Inferred scores count.** Remove from PLAN.md the line that a score inferred without direct evidence cannot count. You may keep "stated" and "inferred" apart in the state, as the charts already do with observations and hints. Both are the policy's work and both count toward completeness.
+- **R4.2 changes.** A supporting span is required only where the reply states the dimension directly. An inferred score needs none.
+
+**R6.2 · REQUIRED · How it is measured.**
+Per interview, after 1, 2, 3 and 5 replies:
+- how many of the 54 dimensions have a score;
+- how many of those agree in direction with the visitor's reference profile, and how far the scores are from it;
+- how many point the wrong way.
+
+Show two reference lines on the same replies: a policy that scores nothing, and a strong declared reader (apiLLM) given the same replies. They show how much of the possible profile the small model recovers.
+
+**R6.3 · REQUIRED · Training and reference data.**
+- A visitor has a full reference profile: all 54 dimensions scored.
+- The visitor's replies to the interview questions are written from that profile.
+- For each reply, the target scores come from several independent, declared raters who read only the reply and the dimension definitions. Use their mean as the target and report their agreement. One generator's intention is not a target.
+- Split by whole visitor before any variation.
+
+**R6.4 · NOTE · What stays.**
+The tools ask the questions and choose the next one from what the profile still lacks. Scores come from the selected policy only. R3.3 and R3.4 stand: experiment sheet first, and the control fit with the published recipe before any new training.
+
+**R6.5 · NOTE · My sealed test.**
+It will contain visitors with a hidden full profile and their replies, and it is read as in R6.2. You receive counts only.
 
 ---
 
