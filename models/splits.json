@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "unit": "complete conversation before any variation",
+  "modules": ["diagram", "profiling", "knowledge"],
+  "pins": "common/training/sources.json",
+  "base": "sop-llm-dataset/datasets/common/assistant/editor-circuits-v1",
+  "supplements": ["identity", "implicit", "knowledge", "paired"],
+  "training": {
+    "split": "train",
+    "experiments": {
+      "verified": {"includeWeak": false},
+      "withWeak": {"includeWeak": true}
+    }
+  },
+  "development": {
+    "checkpointSplit": "dev",
+    "continuitySplit": "test",
+    "additional": [
+      "sop-llm-dataset/datasets/misc/assistant/simulated-conversation-human-sol-new-dialogue-transfer-v1",
+      "nlu-demo/benchmarks/webmeet/cases"
+    ]
+  },
+  "excluded": ["sop-llm-dataset/datasets/*/joint-v1"],
+  "newConversations": [],
+  "sealed": {"owner": null, "commitment": null, "rubric": null, "readableByTrainer": false}
+}
