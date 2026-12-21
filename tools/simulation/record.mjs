@@ -34,6 +34,13 @@ function boardLabel(host,scene,{op,target,value}){
   }
   const a=node(target)
   require(a,'Missing author target '+target)
+  if(op==='remove'){
+    require(!scene.objects.some(o=>o.start===a.id||o.end===a.id||o.members.includes(a.id)),
+      'A node with links or group membership cannot be removed alone')
+    const next={...scene,objects:scene.objects.filter(o=>o!==a),revision:scene.revision+1}
+    if(scene.layout)next.layout={...scene.layout,order:scene.layout.order.filter(k=>k!==a.id)}
+    return [next,{type:'tool.draw-remove',args:{target:a.id}}]
+  }
   if(op==='connect'){
     const b=node(value)
     require(b,'Missing author destination '+value)
@@ -122,6 +129,23 @@ export async function record(runtime,visitor,script,conversation=true,keep=false
       }else{
         const answers=state.interview.select('profile.answer',{question:row.open.id})
         assert.equal(answers.length,1)
+        if(part.behaviour){
+          const decline=part.behaviour==='decline'||part.behaviour==='switch'
+          assert.equal(get(answers[0],'status'),decline?'status.declined':'status.answered')
+          assert.equal(calls.at(-1).args.action,part.behaviour==='switch'?'action.switch':
+            part.behaviour==='resume'?'action.resume':'action.continue')
+          const retractions=state.interview.select('profile.retraction',{turn:String(row.index)})
+          assert.equal(retractions.length,Number(part.behaviour==='correct'))
+          if(part.behaviour==='correct'){
+            const prior=previous.interviewView.observations.find(o=>o.id===part.retract)
+            assert(prior&&prior.turn<row.index)
+            assert.equal(get(retractions[0],'observation'),prior.id)
+            assert(!state.interviewView.observations.some(o=>o.id===prior.id))
+          }
+          const preserved=previous.interviewView.observations.filter(o=>o.id!==part.retract)
+          assert.deepEqual(state.interviewView.observations.filter(o=>o.turn<row.index),preserved)
+          if(decline)assert(!calls.some(c=>c.args.axis))
+        }
         const observations=state.interview.select('profile.observation',{turn:String(row.index)})
         const scores=calls.filter(c=>c.args.axis)
         assert.equal(observations.length,scores.length)

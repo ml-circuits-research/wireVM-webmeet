@@ -11,16 +11,20 @@ import {propose} from '../interview/observations.mjs'
 import {visitors,prepare} from '../interview/sequence.mjs'
 import {plans} from '../interview/briefs.mjs'
 import {record,home} from './record.mjs'
+import {briefStyle,checkSchedule,briefRequest,briefProposal,validateReply} from './brief.mjs'
 import release from '../../../nlu-demo/docs/build/manifest.mjs'
 
-const [batch,mode]=process.argv.slice(2)
-assert(/^[a-z0-9-]+$/.test(batch)&&['collect','verify'].includes(mode))
+const [batch,mode,design='original']=process.argv.slice(2)
+assert(['original','brief'].includes(design))
+const brief=design==='brief'
+assert(/^[a-z0-9-]+$/.test(batch)&&['collect','verify','check'].includes(mode))
 const dir=join(home,'batches',batch)
 const file=(key)=>join(dir,key)
 const save=(key,value)=>writeFile(file(key),JSON.stringify(value,null,2)+'\n',{flag:'wx'})
 const log=(key,value)=>writeFile(file(key),JSON.stringify(value)+'\n',{flag:'a'})
 const rows=async key=>(await readFile(key,'utf8')).trim().split('\n').map(JSON.parse)
-const schedule=await rows(join(home,'authors/live-pilot.jsonl'))
+const schedule=await rows(join(home,brief?'authors/brief-pilot.jsonl':'authors/live-pilot.jsonl'))
+if(brief)checkSchedule(schedule,await rows(join(home,'authors/live-pilot.jsonl')))
 const facts=await rows(join(home,'authors/knowledge-pilot.jsonl'))
 const corpus=await visitors()
 // A completed short interview stores only the goals it used. Never infer a
@@ -39,7 +43,7 @@ for(const s of schedule)visitor(s.visitor)
 const total=schedule.reduce((n,s)=>n+s.agenda.split(' ').length,0)
 const {runtime}=await openModel('wireVSS',{weights:false})
 const system='Write only one fictional visitor message in a continuing English chat. Stay in character. Respond to what just happened, not a generic exercise. Return strictly one JSON object with keys say (the actual chat message) and edits (an array for the illustrator). No markdown. Never include private notes, field names or extra dialogue in say.'
-const style='Use a natural conversational voice. Vary the length. A few words are often fine. For a story, give a real detail and stop before 50 words. Do not copy earlier messages. Avoid generic summaries or slogans.'
+const style=brief?briefStyle:'Use a natural conversational voice. Vary the length. A few words are often fine. For a story, give a real detail and stop before 50 words. Do not copy earlier messages. Avoid generic summaries or slogans.'
 const boardGuide='In your message, ask for one simple edit or two connected edits to the sketch of this project. Include the exact name of each node that you mention. Invent meaningful, distinct single-word English labels, not numbers. Keep them short. If the board is blank add a node. If it has several nodes, connect them, rename one or change its colour where this follows from the story. Encode the exact intended edits in order in edits as objects with keys op, target, value. Allowed op values: node (target is new label, value null), connect (target is source, value destination), rename (target current label, value new label), colour (target current label, value blue, green or red). Use existing labels exactly, including case. No unnamed nodes, auto-layout or implicit changes.'
 const hash=obj=>digest(JSON.stringify(obj))
 function requestFor(s,v,current,snapshot,history,kind,ref,i){
@@ -71,6 +75,33 @@ function parseVisitor(raw,kind){
   assert.equal(!!edits.length,kind==='both'||kind==='draw')
   return {say,edits}
 }
+async function collectionFiles(){
+  const sources=['live.mjs','brief.mjs','character.mjs','record.mjs','../interview/observations.mjs',
+    '../interview/briefs.mjs','../interview/opus.mjs','../interview/sol.mjs']
+  return Object.fromEntries(await Promise.all(sources.map(async name=>
+    [name,digest(await readFile(new URL(name,import.meta.url)))])))
+}
+// Inspect the scheduled writer requests and state before opening any provider.
+async function check(){
+  assert(brief,'The schedule check is for the brief design')
+  const counts={}
+  for(const s of schedule){
+    const v=visitor(s.visitor)
+    const ref=facts.find(f=>f.id===s.knowledge).reference
+    const {state}=await prepare(runtime,v,4096)
+    const current=state.interviewView.questions.at(-1)
+    const kinds=s.agenda.split(' ')
+    const q=briefRequest(s,v,current,[],[],kinds[0],ref,0,[])
+    const context=JSON.parse(q.text.split('\n')[0])
+    assert.equal(context.openQuestion,current.prompt)
+    assert.equal(new Set(context.privateBackground).size,54)
+    assert.deepEqual(q.intended,[])
+    for(const item of [...kinds,...Object.values(s.drawing)])counts[item]=(counts[item]??0)+1
+    for(const key of ['short','story','switch','decline','resume','correct'])counts[key]=(counts[key]??0)+s[key].length
+  }
+  console.log({design,visitors:schedule.length,total,counts,agenda:hash(schedule),
+    profiles:hash(schedule.map(s=>visitor(s.visitor).reference))})
+}
 async function collect(){
   await mkdir(dir)
   const docs=new URL('../../../nlu-demo/docs/',import.meta.url)
@@ -89,7 +120,8 @@ async function collect(){
   const reports=[],lines=[]
   try{
     rater=await openRater(dir,schedule.flatMap(s=>s.agenda.split(' ')).filter(v=>v==='both'||v==='answer').length)
-    await save('jobs.json',{author:writer.id,provider:writer.upstream,model:writer.model,style,rater:rater.id,
+    await save('jobs.json',{design,author:writer.id,provider:writer.upstream,model:writer.model,style,rater:rater.id,
+      ...(brief?{files:await collectionFiles(),raterContext:'question-and-reply',reference:'complete-profile'}:{}),
       reader:digest(bytes),profiles:hash(schedule.map(s=>visitor(s.visitor).reference)),agenda:hash(schedule),script:digest(await readFile(import.meta.filename)),total})
     console.log('Registered',writer.id,rater.id,total)
     for(const s of schedule){
@@ -103,14 +135,18 @@ async function collect(){
       const steps=s.agenda.split(' ')
       for(const [i,kind] of steps.entries()){
         const current=state.interviewView.questions.at(-1)
-        const display=state.scene.objects.map(o=>({name:o.label,kind:o.kind,id:o.id,colour:o.colour,from:o.start,to:o.end}))
-        const q=requestFor(s,v,current,display,history,kind,ref,i)
-        const attempt={id:s.id,index:i+1,kind,question:current,request:q}
+        const display=state.scene.objects.map(o=>({name:o.label,kind:o.kind,id:o.id,colour:o.colour,from:o.start,to:o.end,
+          ...(brief?{x:o.x,size:o.size}:{})}))
+        const attempt={id:s.id,index:i+1,kind,question:current}
         try{
+          const q=brief?briefRequest(s,v,current,display,history,kind,ref,i,state.interviewView.observations):
+            requestFor(s,v,current,display,history,kind,ref,i)
+          attempt.request=q
           const raw=await writer.complete(q,{intended:[],reference:v.reference})
           done++
           const part=parseVisitor(raw,kind)
           attempt.input=digest(part.say)
+          if(brief)validateReply(part,raw,q,state)
           const parsed=await reader.propose(part.say)
           part.syntax=parsed.candidates[0]?.sop
           attempt.readerError=parsed.error
@@ -118,9 +154,9 @@ async function collect(){
           if(kind==='knowledge')part.reference=ref
           else if(kind==='draw')part.proposal=[]
           else{
-            const rating=await rater.rate(part.say)
-            const reference=Object.fromEntries(q.intended.map(id=>[id,v.reference[id]]))
-            const proposal=propose(current,i+1,part.syntax,reference,rating.scores)
+            const rating=await rater.rate(part.say,brief?current.prompt:null)
+            const proposal=brief?briefProposal(state,i+1,part,v.reference,rating.scores):
+              propose(current,i+1,part.syntax,Object.fromEntries(q.intended.map(id=>[id,v.reference[id]])),rating.scores)
             part.proposal=proposal.calls
             attempt.rejected=proposal.rejected
           }
@@ -176,4 +212,8 @@ async function verify(){
   }
   console.log('All attempts reproduced',results.length)
 }
-try{if(mode==='collect')await collect();else await verify()}finally{await runtime.lib.close()}
+try{
+  if(mode==='check')await check()
+  else if(mode==='collect')await collect()
+  else await verify()
+}finally{await runtime.lib.close()}
