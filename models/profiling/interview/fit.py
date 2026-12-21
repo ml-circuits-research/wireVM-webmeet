@@ -13,6 +13,8 @@ from export import pack_weights,archive,packed
 torch.set_num_threads(3)
 data=Path(sys.argv[1])
 counted=sys.argv[3:]==['--counted']
+geometric=sys.argv[3:]==['--geometric']
+if sys.argv[3:] and not (counted or geometric):raise ValueError('Unknown training configuration')
 out=Path(sys.argv[2])
 out.mkdir(parents=True,exist_ok=False)
 read=lambda name: json.loads((data/(name+'.json')).read_bytes())
@@ -41,7 +43,8 @@ for j,(i,ctx) in enumerate(entries):
         target[j,axis]=torch.tensor([score,basis,source])
 present=actions[train,3:].eq(0)
 weights=torch.tensor([float((~present).sum()/present.sum()),1.])
-print(len(train),len(dev),weights.tolist())
+if geometric:weights=weights.sqrt()
+print(len(train),len(dev),weights.tolist(),flush=True)
 
 def fit(mode):
     torch.manual_seed(731)
@@ -106,6 +109,7 @@ def fit(mode):
         body+=z.read('weights')
     lineage=dict(parent=parent,seed=731,epoch=selected,labels=sha256((data/'labels.json').read_bytes()).hexdigest())
     if counted:config['counted']=True
+    if geometric:lineage['presenceLoss']='geometric'
     meta.update(interview=config,interviewTraining=lineage)
     dest=out/(mode+'.zip')
     archive(dest,{'manifest.json':packed(meta),'weights':body})

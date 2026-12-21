@@ -9,7 +9,9 @@ sys.path.insert(0,str(ROOT/'models/common/training'))
 from data import training_groups,PIN
 home=ROOT.parent/'sop-llm-dataset/datasets/profiling/interview-v1'
 out=Path(sys.argv[1])
-varied=sys.argv[2:]==['--varied']
+varied='--varied' in sys.argv
+homes=[home]
+if '--additional' in sys.argv:homes.append(home.parent/'interview-v4')
 rng=random.Random(731)
 out.mkdir(parents=True,exist_ok=False)
 sys.argv=['pattern',os.devnull,os.devnull]
@@ -17,8 +19,9 @@ with contextlib.redirect_stdout(io.StringIO()):
     pattern=runpy.run_path(str(ROOT/'tools/pattern-overlap.py'))['pattern']
 def digest(s):return sha256(s.encode()).hexdigest()
 def load(path):
-    for f in sorted(home.glob(path)):
-        for row in f.read_text().splitlines():yield json.loads(row)
+    for folder in homes:
+        for f in sorted(folder.glob(path)):
+            for row in f.read_text().splitlines():yield json.loads(row)
 
 visitors=list(load('agent-*.jsonl'))
 assert len({r['id'] for r in visitors})==len(visitors)
@@ -52,6 +55,12 @@ for v in visitors:
         t['input']=digest(t['say'])
         t['syntax']=syntax[t['input']]
         if v['split']=='train':seen.add(pattern(t['say']))
+# Keep failed readings in the raw corpus. Never splice a broken training conversation.
+failed={v['id'] for v in visitors if any(not t['syntax'] for t in v['turns'])}
+if failed:
+    assert all(v['split']=='train' for v in visitors if v['id'] in failed)
+    print('Excluded whole training visitors with invalid syntax:',sorted(failed))
+    visitors=[v for v in visitors if v['id'] not in failed]
 for v in visitors:
     for t in v['turns']:t['unseen']=pattern(t['say']) not in seen
 for name,rows in [('controls',controls),('visitors',visitors)]:

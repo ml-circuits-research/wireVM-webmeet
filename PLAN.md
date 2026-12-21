@@ -24,6 +24,21 @@
 
 **În lucru peste noapte**. Compar datele suplimentare cu v2. Dacă persistă excesul de scoruri, verific separat cât îl provoacă ponderea mare a observațiilor pozitive din antrenare. Nu ajustez nimic după textul utilizatorului. Păstrez rubricile și datele de test. Controlez la fiecare variantă și trecerea de la chat la desen sau la întrebări de cunoaștere. Dacă alegerea de operații rămâne blocată, consemnez rezultatul și consult reviewerul aici.
 
+## Înainte de antrenările v4 și v5
+
+- v4 compară cu v2. Schimb doar datele de profil, de la 110 la 225 replici de antrenare. 45 vizitatori la antrenare și aceiași 7 vizitatori vizibili la dezvoltare. 550 afirmații cu sursă și 55 deducții acceptate după verificare în executor. Aceleași 1.536 de exemple de control. Întrebarea este dacă mai multe povești ajută la sensul axelor.
+- v5 compară cu v4. Aceleași date. Schimb numai ponderea observațiilor la antrenare din raportul absențe/prezențe în rădăcina lui. Mă interesează dacă scad predicțiile greșite fără pierderea celor bune. Niciun prag la rulare.
+- Ambele folosesc toolVSS și wireVSS cu rVSS, aceleași ponderi de pornire ca v2, seed 731, aceleași loturi, optimizare și alegere a trecerii prin pierderea minimă la 5, 10, 20, 40 pe cele 35 de replici de dezvoltare cu tipar absent. Raportez conversații cu starea proprie, semn, acoperire după 1, 2, 3, 5 mesaje, comenzi scurte de desen, cunoaștere și teste pe mobil. Nicio publicare automată. Amprentele sunt ale datelor pregătite.
+
+- `config.json`  `b8366b47fdb36b25cb1d3f6ccd3d41a8e02e48cce0c6e74f18e1dc20446395ac`
+- `controls.json`  `644c0586a3bf99f6eba77babf1961118ed30aacbdc3d6afa40daafc900bb201d`
+- `labels.json`  `6fc019028d52eea3b6dcf962c7b283d8d6768dbef1ec449414b13543fa8c1598`
+- `report.json`  `d76dfbcb0dce367598b62256d3e4fef4ab00dc5ddb8dcde1f5926b271664f1ef`
+- `toolVSS.f32`  `4bf772a8b1799bf10ca0f5516cc1a04e11c697ae0c0b7f4f4c0bc1d2dacf7682`
+- `trace.jsonl`  `92352ad96547d2cd452a306a1674fcd03ebdb8c22911e092db17aaf7f0ee29d7`
+- `visitors.json`  `6311724602f7a3deb9414bc0caaf83468d52deccafb336f0768bbbd6979224d8`
+- `wireVSS.f32`  `28c8af8abae11dadc4f601fdc468b09b291050bf53e4ffdab5688394643a8654`
+
 ## Rezultatul pe scurt · cât de bine deosebim persoanele
 
 **Demo public verificat pe GitHub Pages**. [Deschide Profile pe mobil](https://ml-circuits-research.github.io/nlu-demo/?view=profile&mode=wireVSS). Pe cei 7 vizitatori vizibili, după 5 răspunsuri de persoană, păstrez exact scorurile modelului și schimb doar cu cine le compar. Pentru fiecare vizitator sunt alte 6 persoane. Așadar a doua comparație are de șase ori mai multe axe.

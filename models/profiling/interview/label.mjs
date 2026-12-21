@@ -9,8 +9,10 @@ import {sentences} from '../../common/training/translate.mjs'
 const dir=process.argv[2]
 const read=async file=>JSON.parse(await readFile(join(dir,file+'.json')))
 const ratings=new Map(),visitors=await read('visitors'),controls=await read('controls')
-for(const f of (await readdir(join(home,'anchors'))).sort())if(f.endsWith('.jsonl')){
-  for(const {input,scores} of (await readFile(join(home,'anchors',f),'utf8')).trim().split('\n').map(JSON.parse)){
+const folders=[home]
+if(process.argv.includes('--additional'))folders.push(join(home,'../interview-v4'))
+for(const dir of folders)for(const f of (await readdir(join(dir,'anchors'))).sort())if(f.endsWith('.jsonl')){
+  for(const {input,scores} of (await readFile(join(dir,'anchors',f),'utf8')).trim().split('\n').map(JSON.parse)){
     if(scores){assert(!ratings.has(input));ratings.set(input,scores)}
   }
 }
