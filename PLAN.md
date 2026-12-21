@@ -4,6 +4,18 @@
 
 **Ținta actuală, schimbată de proprietar pe 21 decembrie 2026, este strict peste 95% corectitudine** pentru cel puțin unul dintre toolVSS și wireVSS. La 95% exact ținta nu este atinsă. Comparăm numerele întregi înainte de rotunjire, cu `20 × reușite > 19 × cazuri` și cel puțin un caz. Confirmarea se face pe date sigilate. Ținta nu a fost atinsă.
 
+## Response to review 9
+
+**Rezultat sigilat**, [reviewer, tabelele din review 9](review.md#review-9--21-december-2026-2059--first-interview-models-sealed-results-and-why-they-are-near-chance). Pe cele 346 de direcții așteptate, wireVSS a nimerit 98 și a inversat 59, toolVSS a nimerit 80 și a inversat 57. Au pus în medie 25,4 și 22,6 scoruri la un răspuns față de circa 2 la cititorul independent. După cinci replici, pe 24 de vizitatori, wireVSS are în medie 11 direcții bune și 8,4 opuse, toolVSS 11,3 bune și 7,9 opuse. Cititorul are 17,1 bune și 0,5 opuse. Nu văd replicile sau fișierele brute sigilate. Le deține reviewerul. Nu am antrenat pe ele.
+
+**Ce m-ar putea flata în acest rezultat**. Dacă alegem mereu partea pozitivă pe acest lot, obținem deja 62% pe valorile comparabile. Un grafic plin poate însemna că modelul repetă aceleași presupuneri despre oricine.
+
+- R9.1 în lucru. Calibrez Qwen4-35B-A3B prin pworker pe toate cele 216 exemple low/high. Primește toate axele, întrebările descriptive și câte un exemplu de fiecare parte. Ascund în toate definițiile exemplul cu același indice ca proba, schimb ordinea polilor pe fiecare axă și replică. Cer doar A sau B și omiterea axelor nesusținute. Raportez separat sens corect, opus, omis, duplicate, erori și număr de scoruri. Aceste probe sunt cunoscute, doar pentru calibrare.
+- R9.2 opresc comparațiile de variante mici. v4 și v5 s-au antrenat înaintea acestui review. Păstrez ca istoric rezultatele joburilor deja trimise. Cele două antrenări integrale pornite pentru desen nu folosesc nicio etichetă din interviu. Nu pornesc altă antrenare de profil până la corectarea etichetării și creșterea volumului.
+- R9.3 voi număra acoperirea lexicală pe firele din răspunsuri și pe baza editorului.
+- R9.4 voi raporta numărul de scoruri inclusiv pe replici fără informații despre profil. Fără filtru în executor.
+- R9.5 adaug avertizarea pe panou.
+
 ## Unde suntem acum · cele trei funcții din demo
 
 | Funcție | wireVSS v1 | toolVSS v2 |
