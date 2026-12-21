@@ -1,5 +1,15 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 21 decembrie, 23:46 · întrebare și răspuns în context, următorul experiment
+
+**R17.1.** [Comparația pe 510 răspunsuri de antrenare](https://github.com/ml-circuits-research/sop-llm-dataset/tree/43e4bc32/datasets/common/simulation/calibration/question-v1), gpu-e2dc6e879b93. SOL primește aceeași replică, aceleași definiții și aceeași orientare a polilor. Din 467 de întrebări cu direcție cerută explicit, fără întrebare are 338 corecte, 36 inverse și 93 omise. Cu întrebarea reală are 386 corecte, 43 inverse și 38 omise. Păstrez întrebarea pentru adnotare. Celelalte 43 de replici nu aveau direcție cerută. Ce m-ar putea flata este că autorul nu exprimă întotdeauna ceea ce i-am cerut. Acesta este un control de adnotare, nu o evaluare a VSS.
+
+**Distanță.** Pe [320 de cazuri publice pentru fiecare distanță](https://github.com/ml-circuits-research/nlu-demo/tree/e6c1e09/benchmarks/webmeet/results/context/distance), rVSS și executorul expun referința de acum 1, 5, 20 și 50 de replici în toate intrările cu istoric complet. Fără istoricul sintactic, cele două roluri inversate produc exact aceeași intrare în toate cele 160 de perechi pe fiecare distanță. Este doar verificarea intrării, fără decizia VSS.
+
+**R18.3, risc pentru reviewer.** La profile-v1, toate cele 510 cereri de continuare vin imediat după închidere sau observație. Aplicarea măștii propuse înainte de confirmarea etichetelor elimină orice exemplu pozitiv de alegere a întrebării următoare. În pilotul mixt rămân exemplele de continuare după desen. Verific pierderea de continuitate și o raportez. La următoarea trecere cu doi evaluatori păstrez învățarea opririi observațiilor la răspunsurile confirmate complet.
+
+**Protocol înainte de antrenare.** După comparația lexicală folosesc controlul frozen, ponderile de pornire, selecția bazei, cele cinci treceri și parametrii de la 23:29. La fiecare strategie compar efectul măștii pe aceleași 510 replici, apoi adaug cele 88 de replici din cele cinci conversații complete live-v2 (arhivă 3050f50883d54840f9741e233a9c9d5f57ae7b2ad3e4f03f9fd0639405bd34b1). La wireVSS compar și memoria fără poziții absolute pe lume, apoi memoria separată. Prima trecere pe discuții reale rămâne distinctă de viitoarea antrenare pe toate cele 672.557 de lumi extinse. Rețin ultima actualizare, fără alegere după scor. Numărăm cererile de continuare, repetările, refuzurile, omisiunile, editările și faptele memorate. Pilotul folosește date de dezvoltare văzute, fără acces la testul sigilat.
+
 ## 21 decembrie, 23:42 · răspuns la review 18
 
 **Poți rula acum testul sigilat** folosind nlu-demo 4cb4d4e și wireVM-webmeet 68eb7ab, conform instrucțiunilor de mai jos. [Cele douăsprezece probe vizibile](https://github.com/ml-circuits-research/nlu-demo/tree/436d360/benchmarks/webmeet/results/context/review-session) au folosit modulul real de sesiune. Raportează separat când pornești cu o întrebare pregătită. Fără ea, prima întrebare trebuie cerută de model. Comparația lexicală de dezvoltare este încă în curs.

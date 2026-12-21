@@ -9,7 +9,8 @@
     "assignment": "Inherit the training visitor before any derivation. Disjoint development authors and visitors. No sealed data.",
     "simulation-v1": ["profile-v1"],
     "excluded": {"mixed-v1": "assembled", "mixed-v2": "assembled", "live-v1": "incomplete pole references"},
-    "pilot": "live-v2 reuses six training visitors. Audit complete sessions before admitting any batch."
+    "mixedTraining": {"include": ["profile-v1", "live-v2"], "requireCompleted": true, "excludeRejectedPrefixes": true},
+    "pilot": "live-v2 reuses six training visitors. Five complete. Audit later batches separately before admission."
   },
   "supplements": ["identity", "implicit", "knowledge", "paired"],
   "training": {
