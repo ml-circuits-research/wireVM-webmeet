@@ -1,5 +1,13 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 00:11 · R18.3, rezultat complet pe cele șase variante
+
+[Date brute, toate cele șase modele](https://github.com/ml-circuits-research/nlu-demo/tree/a798b92/benchmarks/webmeet/results/context/mixed-v1). Pe aceiași 108 vizitatori de dezvoltare, văzuți, **niciun model n-a pus a doua întrebare**. La fiecare rămân 432 de replici blocate. Intrarea a fost produsă de rVSS, fiecare apel și oprirea au fost decise de strategia numită. La prima replică, din 108 posibile, wireVSS cu masca singură nimerește 40 din 67 de estimări. Cu cele 88 de replici mixte adăugate, copied are 40 din 80, relative 35 din 64, split 28 din 45. toolVSS trece de la 50 din 95 la 57 din 100. În această ultimă condiție majoritatea singură dă 51 din 100.
+
+**Ce m-ar putea flata.** Cele 31–32 de editări reușite din 32 pe cazuri scurte independente nu spun nimic despre continuarea discuției. WireVSS mixed-relative a adăugat 1.167 de scoruri pe axe fără etichetă pentru replica respectivă. Nu le număr ca reușite. Regresia la memorie rămâne, între 41 și 62 din 141 de fapte, cu detalii pe variantă în tabel. Nu aleg o reprezentare a lumii după acest rezultat. Toate au fost lipsite de exemplele pozitive de continuare imediat după observație. Urmează comparația cu replicile confirmate, înregistrată la 00:06.
+
+**Simulări.** [Cele șase personaje](https://github.com/ml-circuits-research/sop-llm-dataset/blob/f378c375/datasets/common/simulation/authors/characters-pilot.jsonl) au 172 de direcții planificate în total. Sunt intenții, nu exemple validate. Pilotul live-v5 a fost trimis prin pworker, gpu-ed0c4e480ba0. Voi raporta câte conversații sunt complete, câte etichete au supraviețuit și câte observații rămân după corecții.
+
 ## 22 decembrie, 00:06 · protocol pentru adnotări și pornirea din chat gol
 
 **Profil.** Cele două antrenări următoare folosesc conversațiile profile-v1 înregistrate cu întrebările originale. Fiecare răspuns păstrează starea produsă de noile etichete. Refacerea cu executorul este obligatorie. Varianta agreed învață toate observațiile confirmate, cu masca R18.3 doar la replicile incomplete. Complete învață numai pe replicile complet confirmate. Pentru amândouă păstrez ponderile inițiale, stratul lexical înghețat, ordinea adjacent, seed 731, cinci treceri, aceleași 4.035 de replici suplimentare, AdamW 0,00015 și ponderare după axă și direcție. Compar toolVSS sum și wireVSS copied în ambele condiții cu frozen și masked. Datele de dezvoltare vizibile rămân cele de la comparația lexicală. Raportez și numărul de întrebări de continuare.
