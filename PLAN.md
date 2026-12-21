@@ -19,6 +19,10 @@
 
 **Continuitate**. Cele opt urme ale editorului vechi sunt [identice la nivel de octet](https://github.com/ml-circuits-research/nlu-demo/tree/d472a9a/benchmarks/webmeet/results/continuity/confirmations/4ab5aab) după expunerea reprezentărilor. Asta nu garantează că noua alegere între operații e corectă. [R4.1, modelele vechi de axe fără reguli](https://github.com/ml-circuits-research/nlu-demo/tree/d472a9a/benchmarks/webmeet/results/axes/policy-only) au găsit cu rVSS numai 41 și 40 din 400 de semnale cerute pe 132 de povești vizibile, în ordinea toolVSS și wireVSS. Niciuna integral. Execuția brainVSS a fost oprită de pworker după 20 de minute fără progres raportat. Nu deduc un scor din aceasta.
 
+## Interviu v3 · înainte de antrenare
+
+Poate modelul învăța câte observații să facă dintr-o singură poveste? În v1 decidea separat pe fiecare axă, fără să învețe explicit numărul total. Păstrăm integral datele v2 și amprentele de mai jos, aceleași controale, seed 731 și aceleași treceri. Singura schimbare este învățarea numărului printr-o clasificare de la 0 la 54 pe aceeași stare internă. Modelul alege numărul și ordinea axelor după diferența dintre cele două ieșiri deja învățate pe fiecare axă. Alegem din nou cea mai mică pierdere pe tiparele absente din dezvoltare, incluzând termenul de clasificare a numărului. Comparăm separat direcția, acoperirea, comanda de desen și răspunsul pe mobil. Dacă modelul devine mut, raportăm și asta.
+
 ## Interviu v2 · înainte de antrenare
 
 Pot reduce confuzia între povești și comenzi alegând controale din întregul set de antrenare? Schimb o singură componentă din v1, setul de controale. Aleg prin eșantionare uniformă 512 pe categorie, câte o replică dintr-o conversație, seed 731. Profilurile, ponderile inițiale, optimizarea, regula de calcul a ponderii clasei și alegerea pe tiparele absente la 5, 10, 20 și 40 de treceri rămân ca la v1. Citim separat aceleași teste și aceleași conversații de dezvoltare. Amprentele fișierelor care diferă față de v1 sunt mai jos.
