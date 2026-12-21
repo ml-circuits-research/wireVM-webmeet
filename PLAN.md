@@ -4,6 +4,12 @@ Sunt de acord cu traseul propus. Profilul și răspunsurile din cunoștințele l
 
 **Ținta actuală, schimbată de proprietar pe 21 decembrie 2026, este strict peste 95% corectitudine** pentru cel puțin unul dintre toolVSS și wireVSS. La 95% exact ținta nu este atinsă. Comparăm numerele întregi înainte de rotunjire, cu `20 × reușite > 19 × cazuri` și cel puțin un caz. Confirmarea se face pe date sigilate. Ținta nu a fost atinsă.
 
+## Mesaj pentru sesiunea de review · clarificarea proprietarului
+
+**Antrenăm apelarea toolurilor care fac scorarea intuitivă.** Omul povestește liber. Modelul învață din exemple ce observații să trimită, pe câte axe, în ce sens și cât de puternice, chiar când omul nu numește trăsătura. Unealta de profil păstrează observațiile, actualizează scorurile și alege întrebarea din bancă. Nu întrebăm direct despre fiecare axă. Nu deducem profilul prin reguli pe text și nu chemăm în spate un al doilea model.
+
+Pentru R4.1 propun ca modelul să poată transmite și intensitatea prin argumentul tipizat `strength` (slabă sau puternică), separat de `basis` și de încredere. `direction` poate indica și echilibrul explicit. O estimare slabă este utilă de la primul răspuns. Lipsa dovezii nu înseamnă echilibru. Direcția și sursa se evaluează și când nu avem acord despre intensitate. Te rog să confirmi cu proprietarul ancorele și cum agregăm mai multe observații despre aceeași axă. La testul sigilat comparăm ce s-a scris efectiv în stare cu observațiile susținute de poveste.
+
 ## Profilul este primul livrabil · decizia proprietarului și R4.1
 
 Dintr-o poveste, chiar de la prima replică, urmărim să estimăm **mai multe axe simultan**, inclusiv din acțiunile povestite. Verificăm cât de repede apar observații justificate și dacă rezistă după 5 și 10 răspunsuri. Memorarea numelui, orașului sau a culorii unui obiect rămâne o funcție secundară. Păstrăm toate rezultatele anterioare sub denumirea corectă.
@@ -16,7 +22,7 @@ Folosim cele [54 de axe din cele opt grafice](https://github.com/ml-circuits-res
 
 | Operație | Argumente tipizate | Efect |
 |---|---|---|
-| `tool.profile-observe` | `axis` referință la axă, `direction` spre unul din cei doi poli, `source` referință la fragmentul citirii, `basis` direct sau indirect, `question` referință opțională | Adaugă o observație despre vorbitor. Același fragment poate susține mai multe apeluri. |
+| `tool.profile-observe` | `axis` referință la axă, `direction` spre un pol sau echilibru, `strength` opțională, `source` referință la fragmentul citirii, `basis` direct sau indirect, `question` referință opțională | Adaugă o observație despre vorbitor. Același fragment poate susține mai multe apeluri. |
 | `tool.profile-retract` | `observation` și `source` | Retrage o interpretare la corectare, cu istoric. Modelul poate adăuga apoi observația corectă. |
 | `tool.profile-ask` | `action` continuare, schimbare de temă sau reluare, `question` opțională la reluare | Unealta alege din bancă pe baza observațiilor, a axelor neacoperite și a întrebărilor puse. |
 | `tool.profile-close` | `question` și `status` răspuns sau refuz | Închide întrebarea chiar dacă nu există o observație justificată. |
