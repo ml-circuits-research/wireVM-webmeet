@@ -12,7 +12,7 @@ export function profile(session){
 }
 
 export default {
-  name:'profiling', label:'Profile',
+  name:'profiling', label:'Stored facts',
   owns:type=>type.startsWith('tool.frame-')||type.startsWith('tool.identity-')||
     (type.startsWith('tool.dialog-')&&type!=='tool.dialog-reply'),
   snapshot:profile,

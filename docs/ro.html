@@ -56,7 +56,11 @@
     </section>
     <section id="discovery">
       <div class="eyebrow">Profile</div>
-      <h2>Cum folosește o lămurire</h2>
+      <h2>Ce putem afla dintr-o poveste</h2>
+      <p>Prin câteva întrebări deschise vrem să aflăm cât mai multe despre tine pe cele opt grafice. Dacă povestești cum ai deblocat un proiect, putem afla și cum colaborezi, și dacă încerci idei noi. Modelul ales trebuie să indice axele, sensul și fragmentul din poveste pe care se bazează. Unealta poate apoi alege o întrebare din bancă.</p>
+      <p><strong>Limita actuală.</strong> Modelele din chat pot memora fapte și cere lămuriri. Încă nu au în meniu operația care scrie o observație pe o axă.</p>
+      <details><summary>Fapte memorate și lămuriri în chatul actual</summary>
+      <p>Firul SOP Lang <code>dialog.question</code> păstrează subiectul, categoria și câmpul cerut. Un fir <code>dialog.claim</code> păstrează o afirmație. Culoarea unui obiect verifică memoria unui fapt. Nu ne spune nimic despre personalitatea omului.</p>
       <p>Modelele locale pot memora fapte din discuția curentă. Pentru a verifica ce au înțeles, urmărește ce au salvat și ce răspund mai târziu. Un răspuns politicos nu garantează că modelul a păstrat informația corectă.</p>
       <div class="sample" lang="en">
         <div class="line"><b>You</b><q>Ask me what colour my van is.</q></div>
@@ -69,6 +73,7 @@
       <p><code>tool.dialog-ask</code> păstrează subiectul și proprietatea cerută. La următoarea replică, <code>tool.dialog-pending</code> găsește întrebarea, iar <code>tool.frame-update</code> salvează valoarea. La desen, <code>tool.draw-ask-link</code> reține capătul cunoscut, iar <code>tool.draw-complete-link</code> primește de la model celălalt nod.</p>
       <p>În <a href="https://github.com/ml-circuits-research/nlu-demo/tree/b76f4a7/benchmarks/webmeet/results/clarifications">proba cu două răspunsuri</a>, ambele modele au reținut fie verde, fie galben. Aici omul cere explicit întrebarea. Modelele încă ratează situații în care ar trebui să întrebe din proprie inițiativă. La desen pot alege același nod după răspunsuri diferite.</p>
       <p>Modelele VSS publicate pot păstra câte o întrebare de acest tip pe domeniu. Operațiile <code>tool.question-*</code> cu identificatori de întrebări sunt disponibile separat prin apiLLM. Modelele VSS actuale nu pot scrie scoruri pe axele de personalitate.</p>
+      </details>
       <details><summary>Istoric · experimentul anterior cu grafice de profil</summary>
       <p>Secțiunea următoare păstrează descrierea unei versiuni anterioare. Nu folosi instrucțiunile sau cifrele de aici pentru a reproduce sau evalua modelele VSS actuale. Vezi <a href="#training">antrenarea curentă</a> și <a data-source="SOURCES.md">registrul surselor</a>.</p>
       <h3>Cum ajunge o poveste în opt grafice</h3>

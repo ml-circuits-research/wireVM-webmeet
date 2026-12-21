@@ -6,7 +6,7 @@ globalThis.webmeetText.en = {
       "Edit nodes, arrows, groups, and charts. Undo or redo changes to the board."
     ],
     "profiling": [
-      "Profiles and clarifications",
+      "Stored facts and clarifications",
       "Track people, relationships, facts, corrections, and open questions."
     ],
     "knowledge": [

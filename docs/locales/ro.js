@@ -6,7 +6,7 @@ globalThis.webmeetText.ro = {
       "Editează noduri, săgeți, grupuri și grafice. Păstrează istoricul modificărilor."
     ],
     "profiling": [
-      "Profil și clarificări",
+      "Fapte memorate și lămuriri",
       "Gestionează persoane, relații, afirmații, corecții și întrebări deschise."
     ],
     "knowledge": [

@@ -56,7 +56,11 @@
     </section>
     <section id="discovery">
       <div class="eyebrow">Profile</div>
-      <h2>How a clarification changes the session</h2>
+      <h2>Learning from a story</h2>
+      <p>The interview aims to use a few open questions to uncover patterns across the eight charts. One account of how you got a stalled project moving could suggest both teamwork and experimentation. The selected model must choose the axes, the direction and the supporting passage. The interview tool can then ask a follow-up from its question bank.</p>
+      <p><strong>Current limit.</strong> The published chat models can store facts and ask for missing details. Their menu does not yet include the operation that records an observation on a chart.</p>
+      <details><summary>Stored facts and clarifications in the current chat</summary>
+      <p>The SOP Lang wire <code>dialog.question</code> keeps the subject, category and field. A <code>dialog.claim</code> records a statement. An object’s colour tests the memory of a fact and tells us nothing about the speaker’s personality.</p>
       <p>The local models can remember facts within the current chat. Check the saved subject and value, then ask about them later. A friendly acknowledgement alone does not establish recall.</p>
       <div class="sample" lang="en">
         <div class="line"><b>You</b><q>Ask me what colour my van is.</q></div>
@@ -69,6 +73,7 @@
       <p><code>tool.dialog-ask</code> keeps the subject and requested field. On the next turn, <code>tool.dialog-pending</code> retrieves that address and <code>tool.frame-update</code> saves the supplied value. In a diagram, <code>tool.draw-ask-link</code> retains the known endpoint and <code>tool.draw-complete-link</code> takes the other node chosen by the model.</p>
       <p>In the <a href="https://github.com/ml-circuits-research/nlu-demo/tree/b76f4a7/benchmarks/webmeet/results/clarifications">two-answer probe</a> both models remembered green or yellow according to the reply. The user explicitly requested the question here. The models still miss opportunities to ask on their own. In diagrams they can choose the same endpoint for different replies.</p>
       <p>The released VSS models support one pending question of this kind per domain. The <code>tool.question-*</code> operations with individual question IDs are available separately through apiLLM. The current VSS models cannot record personality axis scores.</p>
+      </details>
       <details><summary>Archive · earlier profile chart experiment</summary>
       <p>The material below documents an earlier release. Its training instructions and scores do not apply to the active VSS strategies. Use the <a href="#training">current training guide</a> and <a data-source="SOURCES.md">source register</a>.</p>
       <h3>From a story to eight charts</h3>
