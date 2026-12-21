@@ -2,9 +2,10 @@
 // against a fresh set of names before asking the VM to stage a clear.
 import {nodeSpec,shapeOf,layoutAliases} from './node-spec.mjs'
 import {layouts,requireThat as check} from './scene.mjs'
+import {placement,explicitRoutes} from './brief-roles.mjs'
 
 const drawing=/\b(?:canvas|board|drawing|diagram|chart|flowchart|graph|map|workflow|network|sketch)\b/i
-const starter=/^(?:(?:please|could you|would you|can you|let's|i want|i need|i'd like)\s+)*(?:replace|clear|empty|erase|start (?:again|over|from scratch)|begin again)\b/i
+const starter=/^(?:(?:please|could you|would you|can you|let's|i want|i need|i'd like)\s+)*(?:replace|clear|empty|erase|wipe|discard|swap|remove|start (?:again|over|from scratch)|begin again)\b/i
 const creation=/^(?:(?:please|could (?:you|we)|would you|can (?:you|we)|let's)\s+)*(?:create|prepare|make|draw|sketch|build|start|begin|set up|open|give me|i want|i need|i'd like|on a|using a)\b/i
 // "A map of New York" describes the subject, not permission to replace.
 const fresh=/\bfrom scratch\b|\b(?:brand[- ]new|new|fresh|clean|blank|empty) (?:network |flow |route |process |system |architecture )?(?:canvas|board|drawing|diagram|chart|flowchart|graph|map|workflow|network|sketch)\b/i
@@ -74,7 +75,7 @@ function styleClause(text,ink,apply){
 }
 
 function layoutClause(text){
-  const center=text.match(/^(?:put|place|keep) (.+?) (?:at the cent(?:er|re)|in the middle)\b/i)??
+  const center=text.match(/^(?:put|place|keep) (.+?) (?:at the cent(?:er|re)|in the cent(?:er|re)|in the middle)\b/i)??
     text.match(/^cent(?:er|re) (?:the |this )?(?:diagram|drawing|layout) on (.+)$/i)??
     text.match(/^use (.+?) as (?:the |a )?hub$/i)
   if(center)return {axis:'hub',center:center[1]}
@@ -92,7 +93,7 @@ function layoutClause(text){
   return null
 }
 
-function compile(lines,ink){
+function compile(lines,ink,heading){
   const quoted=[]
   const protect=text=>text.replace(/["“]([^"”\n]+)["”]/g,(_,value)=>{
     quoted.push(value.trim())
@@ -100,7 +101,8 @@ function compile(lines,ink){
   })
   const restore=text=>text.replace(/\uE000(\d+)\uE001/g,(_,n)=>quoted[n-1]??'')
   const labels=new Map(),styles=new Map(),edges=[],captions=[]
-  let preset,center,styled,frontier=[]
+  let preset,center,styled,frontier=[],roster=[],last=[]
+  const parents=[]
   const clean=raw=>{
     const token=raw.trim().replace(/^(?:an?|the)\s+/i,'')
     const name=restore(token).trim()
@@ -136,6 +138,26 @@ function compile(lines,ink){
     check(labels.size<=24,'Keep the drawing to 24 nodes or fewer.')
     return labels.get(id)
   }
+  function arrange({axis,center:root,list,count}){
+    if(axis){
+      axis=layoutAliases[axis]??axis
+      check(layouts.includes(axis)&&(!preset||preset===axis),'Choose one arrangement for the drawing.')
+      preset=axis
+    }
+    if(root){
+      const label=remember(root)
+      check(!center||center===key(label),'Name just one central node.')
+      styled=label
+      center=key(label)
+    }
+    if(list){
+      roster=names(list).map(remember)
+      check(new Set(roster).size===roster.length&&(!count||count===roster.length),'Check the number and names of the listed nodes.')
+      frontier=roster
+    }
+  }
+  const proposal=placement(heading,true)
+  if(proposal)arrange(proposal)
   function group(raw){
     if(/^(?:it|there|here|that point|the result)$/i.test(raw.trim())){
       check(frontier.length===1,'Give the starting node by name.')
@@ -158,7 +180,7 @@ function compile(lines,ink){
   }
   function route(from,rest,serial=false){
     let previous=from
-    for(const part of rest.replace(/ and (?:also )?(?:up |back )?to /gi,' and ').replace(/ or to /gi,' or ')
+    for(const part of rest.replace(/ and (?:also |another )?(?:up |back )?to /gi,' and ').replace(/ or to /gi,' or ')
       .replace(/,?\s+(?:and )?(?:then|finally) (?:by |(?:back |on )?to |reach |go to |move to |continue to |proceed to )?/gi,' to ')
       .replace(/ (?:before reaching|before|into|up to|through) /gi,' to ')
       .replace(/ (?:in sequence|in order|to close the (?:cycle|loop))$/i,'').split(/\s+(?:back )?to\s+|\s*(?:--?>|→|=>)\s*/i)){
@@ -187,6 +209,19 @@ function compile(lines,ink){
     const annotation=!/^(?:label|mark|name) /i.test(s)&&s.match(/\s+(?:labeled|labelled|marked|with the label)\s+(\uE000\d+\uE001)$/i)
     if(annotation)s=s.slice(0,annotation.index)
     const edgeStart=edges.length
+    const explicit=explicitRoutes(text)
+    if(explicit){
+      for(const {from,to,label} of explicit){
+        const start=edges.length
+        const source=/^(?:each|each one|all of them)$/i.test(from)?roster:group(from)
+        route(source,to)
+        if(label){
+          check(edges.length===start+1,'Name exactly one arrow for this caption.')
+          captions.push([...edges.at(-1).map(key),restore(label)])
+        }
+      }
+      return
+    }
     read(s)
     if(annotation){
       check(edges.length===edgeStart+1,'Label one arrow at a time.')
@@ -243,6 +278,32 @@ function compile(lines,ink){
   function clause(raw){
     const text=raw.trim()
     const command=/^next comes /i.test(text)?text:text.replace(preamble,'')
+    const label=command.match(/^(?:label|mark|name) (?:it|(?:the|this|that) (?:arrow|link|edge|connection)) (?:as )?(\uE000\d+\uE001)$/i)
+    if(label){
+      check(last.length===1,'Name both ends of the arrow to label.')
+      captions.push([...last[0].map(key),restore(label[1])])
+      return
+    }
+    if(/\b(?:arrows?|lines?|connect|join|link)\b/i.test(command)&&
+       /\b(?:adjacent|neighbou?ring|consecutive|next one|immediately below|one below|each pair|in order)\b/i.test(command)){
+      check(roster.length>1,'List the nodes in order first.')
+      const order=/\b(?:upward|leftward|right to left|bottom to top)\b/i.test(command)?roster.slice().reverse():roster
+      for(let i=1;i<order.length;i++)connect([order[i-1]],[order[i]])
+      return
+    }
+    if(/^(?:draw|use|show) (?:(?:both|one|all|separate) )?arrows?(?: for (?:each|both [\w-]+))?$/i.test(command)){
+      check(last.length>0&&(!/\bboth\b/i.test(command)||last.length>=2),'Identify the arrows first.')
+      return
+    }
+    const parent=command.match(/^(?:only )?(.+?) (?:needs?|has) (?:another|a new|an extra) (?:level|layer)$/i)
+    if(parent){
+      parents.push(remember(parent[1]))
+      return
+    }
+    const declared=placement(command)
+    if(declared&&!(declared.noun&&shapeOf(declared.noun.replace(/s$/i,''))))return arrange(declared)
+    const layout=layoutClause(command)
+    if(layout)return arrange(layout)
     // A declaration does not imply arrows. Check it against the completed
     // graph later, so a user can describe the objects before the routes.
     if(/^(?:add|draw|put|insert|create|make)\s+.*\b(?:called|named|labels?|labelled|labeled)\b/i.test(command)&&
@@ -262,21 +323,12 @@ function compile(lines,ink){
       }
       throw Error('Name each shape and explain its connections separately.')
     }
-    const layout=layoutClause(command)
-    if(layout){
-      check(layouts.includes(layout.axis)&&(!preset||preset===layout.axis),'Choose one arrangement for the drawing.')
-      preset=layout.axis
-      if(layout.center){
-        styled=layout.center
-        center=key(clean(layout.center))
-      }
-      return
-    }
     if(/^it is a decision(?: point)?$/i.test(command)&&frontier.length===1)return decorate(frontier[0],{shape:'diamond'})
     const property=command.match(/^(?:set|change) (?:(?:the )?(?:shape|colou?r) of )?(.+) to (.+)$/i)
     const attributes=property&&appearance(property[2],ink)
     if(attributes)return decorate(property[1],attributes)
-    if(styleClause(command,ink,decorate))return
+    const hasPath=/\bfrom\b|\b(?:link|connect|join|arrows?|edges?|point)\b.+\b(?:to|into)\b/i.test(command)
+    if(!hasPath&&styleClause(command,ink,decorate))return
     relation(command)
   }
   for(const [i,line] of lines.entries()){
@@ -284,6 +336,7 @@ function compile(lines,ink){
       const text=protect(line).replace(/^\s*(?:[-*•]|\d+[.)])\s*/,'').replace(/[.!]+$/,'').trim()
       check(text&&!/["“”]/.test(text)&&!doubtful.test(text),'Give one clear instruction per line.')
       for(const sentence of text.split(/[.;]\s+/)){
+        const sentenceStart=edges.length
         const parts=sentence
           .replace(/(?:, | and )a (\w+ layout)$/i,';Use a $1')
           .replace(/(\b(?:gets?|receives?|accepts?) [^,]+), then (?=(?:goes|continues|leads|returns) to )/gi,'$1;It ')
@@ -295,7 +348,12 @@ function compile(lines,ink){
           .replace(/,?\s+(?:and|while)\s+(?=(?:[\w-]+ ){1,3}(?:connects|returns|leads|goes|feeds|follows|points|sends|runs|loops)\b)/gi,';')
           .replace(/,\s+(?:which |who |then it )/gi,';It ').replace(/, where we /gi,';')
           .split(';')
-        for(const part of parts)clause(part)
+        for(const part of parts){
+          const before=edges.length
+          clause(part)
+          if(edges.length>before)last=edges.slice(before)
+        }
+        if(edges.length>sentenceStart)last=edges.slice(sentenceStart)
       }
     }catch(error){
       throw Error('On line '+(i+2)+', '+error.message.charAt(0).toLowerCase()+error.message.slice(1))
@@ -305,6 +363,7 @@ function compile(lines,ink){
   const ordered=[...labels.values()]
   const linked=new Set(edges.flat())
   check(ordered.every(label=>linked.has(label)),invalid)
+  check(parents.every(name=>edges.some(([from])=>from===name)),'Name a child for each branch.')
   for(const name of styles.keys())check(labels.has(name),'The style for “'+name+'” needs a matching step.')
   if(center){
     check(labels.has(center),'Name a step in the graph as the center.')
@@ -329,7 +388,7 @@ export function diagramBrief(text,scene={}){
   try{
     check(!doubtful.test(heading),'Say whether to replace the current drawing or keep it.')
     check(lines.length<=20&&text.length<=4000,'Split the description into a smaller drawing.')
-    return compile(lines,scene.ink??defaultInk)
+    return compile(lines,scene.ink??defaultInk,heading)
   }catch(error){
     return {kind:'incomplete',reason:error.message}
   }
