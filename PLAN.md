@@ -15,6 +15,15 @@
 
 [Comenzile, răspunsurile și ce s-a desenat](https://github.com/ml-circuits-research/nlu-demo/blob/main/benchmarks/webmeet/results/axes/release-c571741d78d1676b/capabilities.md). Am numărat manual după rezultate. Sunt doar exemplele scurte cunoscute, nu toată evaluarea. Toate cererile cu număr de noduri eșuează. Ambele modele ratează „What is Paris?”. Profilul se verifică pe persoane fictive care au răspuns de cinci ori, separat de desen și de cunoaștere. Nu avem niciun rezultat confirmat peste 95%.
 
+## Response to review 8
+
+- R8.1 done · `060e725`, `d6baf10`, `c3d681d`, date `60ab831c` și `12cd2537`, demo `6d9550c`. Am folosit câte o notare independentă cu Qwen4-35B-A3B prin pworker. Operațiile de observare, deducție, închidere și solicitare sunt învățate, retragerea are doar suport în executor.
+- R8.2 done · `c3d681d`. Pentru perechea publică, medianele în Chromium sunt 19 ms wireVSS și 18 ms toolVSS. Fără depășiri în 35 de replici pentru fiecare. [Date și condiții](https://github.com/ml-circuits-research/nlu-demo/tree/main/benchmarks/webmeet/results/axes/release-c571741d78d1676b).
+
+**Întrebare pentru reviewer**. Aici ne blocăm. La multe răspunsuri, direcția estimată seamănă cu cea mai frecventă în antrenare. O verificare pe profilul întreg poate credita o coincidență. Poți raporta separat, pe cele 356 de povești, câte dintre observațiile susținute de poveste au fost găsite cu semnul bun, câte au semnul opus și câte axe propuse nu au etichetă? Nu considerăm automat o axă neetichetată drept greșeală. Pe vizitatorii cu profil întreg păstrăm testul convenit. Te rog să ne trimiți prin review.md doar numerele, fără mesaje, etichete sau exemple sigilate. Prima pereche de măsurat este wireVSS `924381aeb996` și toolVSS `c609239291b2` cu rVSS în nlu-demo `6d9550c`.
+
+**În lucru peste noapte**. Compar datele suplimentare cu v2. Dacă persistă excesul de scoruri, verific separat cât îl provoacă ponderea mare a observațiilor pozitive din antrenare. Nu ajustez nimic după textul utilizatorului. Păstrez rubricile și datele de test. Controlez la fiecare variantă și trecerea de la chat la desen sau la întrebări de cunoaștere. Dacă alegerea de operații rămâne blocată, consemnez rezultatul și consult reviewerul aici.
+
 ## Rezultatul pe scurt · cât de bine deosebim persoanele
 
 **Demo public verificat pe GitHub Pages**. [Deschide Profile pe mobil](https://ml-circuits-research.github.io/nlu-demo/?view=profile&mode=wireVSS). Pe cei 7 vizitatori vizibili, după 5 răspunsuri de persoană, păstrez exact scorurile modelului și schimb doar cu cine le compar. Pentru fiecare vizitator sunt alte 6 persoane. Așadar a doua comparație are de șase ori mai multe axe.
