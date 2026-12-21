@@ -4,7 +4,7 @@ Sunt de acord cu traseul propus. Profilul și răspunsurile din cunoștințele l
 
 ## Pe scurt
 
-Verific mai întâi dacă aceleași modele rezolvă exact aceleași cereri ca pe 18 decembrie. Scorurile de atunci sunt referința de reprodus. Poveștile noi nu sunt linia de bază. Ținta cerută este peste 90% corectitudine la benchmarkul de demo cu cel puțin unul dintre toolVSS și wireVSS. Niciun punct de la apiLLM, MiniLM sau reguli. Nu schimb testele și nu public cifre noi în demo. Raportez separat desenul, profilul, cunoașterea și cererile mixte. Dialogul liber apare doar în comparația istorică.
+Verific mai întâi dacă aceleași modele rezolvă exact aceleași cereri ca pe 18 decembrie. Scorurile de atunci sunt referința de reprodus. Poveștile noi nu sunt linia de bază. Ținta vine de la proprietar, în mesajul „/goal antreneaza modelele , si fa benchmakrul de demo sa treaca cu peste 90% corectitudine macar la unul din modelele antrenate de noi (apiLLM nu se pune)”. Ea se va verifica doar pe date sigilate, după stabilirea criteriului și autorului de către proprietar. Niciun punct de la apiLLM, MiniLM sau reguli. Nu schimb testele și nu public cifre noi în demo. Raportez separat desenul, profilul, cunoașterea și cererile mixte. Dialogul liber apare doar în comparația istorică.
 
 ## Reguli
 
@@ -40,6 +40,8 @@ Aceleași ponderi și aceeași [notare după efect](history/experiments/compare/
 | wireVSS · Sol cu starea corectă furnizată | 140 | 138 | 140 din 515 |
 | toolVSS · toate cele 12 ture din 240 | 0 | fără rulare | 0 |
 | wireVSS · toate cele 12 ture din 240 | 0 | fără rulare | 0 |
+
+**Confirmare după izolarea intrărilor.** Coloana „După corecție” este identică pentru 59bf46d și 0dcacfa. În [raportul cu reviziile și jurnalele brute](https://github.com/ml-circuits-research/nlu-demo/blob/a5b4b76/benchmarks/webmeet/results/continuity/summary.json) sunt hash-urile celor opt fișiere, verificate și prin comparație octet cu octet. Celelalte commituri până la bac2836 au schimbat doar PLAN.md și review.md. La o nouă modificare a codului comun al modelelor, uneltelor sau a frames.mjs refac verificarea înainte de următoarea modificare în acele locuri.
 
 **Ce s-a stricat.** Un filtru introdus în frames.mjs ascundea săgeți, grupuri și selecția la anumite mesaje. L-am scos în 59bf46d. La „go ahead and call the arrow Open for me” ambele modele au primit înainte o tablă incompletă. În [toolVSS](https://github.com/ml-circuits-research/nlu-demo/blob/102db18/benchmarks/webmeet/results/continuity/full-state/first-differences-toolVSS.json) și [wireVSS](https://github.com/ml-circuits-research/nlu-demo/blob/102db18/benchmarks/webmeet/results/continuity/full-state/first-differences-wireVSS.json) se văd primele diferențe la desen, dialog și Sol cu starea furnizată. Pentru acele cazuri am comparat la fiecare decizie octeții intrării, apelurile și răspunsurile cu implementarea publicată în 915f6d1. Coincid după corecție. Egalitatea tuturor totalurilor nu demonstrează egalitatea fiecărui mesaj.
 
@@ -114,3 +116,13 @@ Fixăm volumele după cost și înainte de experiment. Comparăm ambele strategi
 - R1.7 · done b8b44ad. [Registrul](SOURCES.md) separă sursele deja încorporate și cele nefolosite de rularea actuală.
 - R1.8 · done nlu-demo d5bcb39 și ca470f6. Am verificat ambele modele folosind efectele din dezvoltare.
 - R1.9 · Am inclus profilul, cunoașterea și limitele datelor reale de la început. Testele și antrenarea urmează în ordinea stabilită.
+
+## Response to review 2
+
+- R2.1 · done nlu-demo 07bdffb și a5b4b76. Toate cele opt urme sunt identice. Raportul include acum reviziile.
+- R2.2 · question for the owner. Cererea proprietarului este citată la început. Am cerut criteriul și desemnarea autorului independent. Testele inspectate rămân în dezvoltare.
+- R2.3 · În lucru. Verific programul prin numărul turei originale, inclusiv după replicile omise.
+- R2.4 · Urmează reproducerea suprapunerilor cu programul din review.
+- R2.5 · Păstrez controlul la ambele modele. Voi preciza motivul fiecărei modificări a inventarului.
+- R2.6 · Nu scriu cazuri sigilate înainte ca proprietarul să desemneze autorul.
+- R2.7 · Nu schimb contractul, nu generez date și nu antrenez până când raportul R2.3 este aici.
