@@ -4,10 +4,12 @@ import json
 import subprocess
 from collections import Counter
 from itertools import islice
+from concurrent.futures import ThreadPoolExecutor
+from contextlib import ExitStack
 import numpy as np
 import torch
 
-from .data import HERE,training_groups
+from .data import HERE,PIN,training_groups
 
 
 def read(child):
@@ -22,19 +24,51 @@ def request(child,value):
     return read(child)
 
 
-def prepare(mode,probe):
-    with subprocess.Popen(['node',HERE/'replay.mjs',mode],stdin=subprocess.PIPE,
-                          stdout=subprocess.PIPE,text=True,encoding='utf-8') as child:
+def replay_batches(children,stream):
+    # Never shard a conversation. Consume results in source order so symbol
+    # addresses, labels and optimizer batches are independent of worker count.
+    with ThreadPoolExecutor(max_workers=len(children)) as pool:
+        while True:
+            pending=[]
+            for child in children:
+                batch=list(islice(stream,64))
+                if not batch:break
+                expected=[r['split']=='dev' for group in batch for r in group if r.get('example')!='context']
+                pending.append((pool.submit(request,child,batch),expected))
+            if not pending:return
+            for job,expected in pending:
+                result=job.result()
+                if result['dev']!=expected:raise ValueError('Replay changed target order or split')
+                if expected:yield result
+
+
+def prepare(mode,probe,workers=1,experiment='withWeak'):
+    policy=json.loads((HERE.parents[1]/'splits.json').read_text())
+    spec=policy['training']
+    include_weak=spec['experiments'][experiment]['includeWeak']
+    splits=(spec['split'],policy['development']['checkpointSplit'])
+    if splits!=('train','dev') or policy['sealed']['readableByTrainer'] or policy['newConversations']:
+        raise ValueError('Expected original training and development sources only')
+    if workers<1:raise ValueError('Expected a positive worker count')
+    with ExitStack() as stack:
+        children=[stack.enter_context(subprocess.Popen(
+            ['node','--v8-pool-size=1',HERE/'replay.mjs',mode],stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE,text=True,encoding='utf-8')) for _ in range(workers)]
+        child=children[0]
         header=read(child)
+        headers=[read(other) for other in children[1:]]
+        if header['enabled']!=policy['modules'] or any(h!=header for h in headers):
+            raise ValueError('Mismatched module manifest or replay worker')
         menu=header['config']
         keys={'[0,[[0,0,0]],[]]':0}
         for symbol in header['constants']:keys[symbol]=len(keys)
         if len(keys)!=menu['constants']+1:raise ValueError('Ambiguous constant')
-        stream=training_groups(header['enabled'],probe=probe)
+        stream=training_groups(header['enabled'],splits=splits,probe=probe)
+        if not include_weak:
+            stream=(g for g in stream if g[0]['source'] not in PIN['weak_labels'])
         lens,ids,labels,dev=[],[],[],[]
         totals=Counter()
-        while groups:=list(islice(stream,64)):
-            result=request(child,groups)
+        for result in replay_batches(children,stream):
             remap=np.fromiter((keys.setdefault(s,len(keys)) for s in result['symbols']),np.int32)
             ids.append(remap[result['ids']])
             gold=np.array(result['gold'],dtype=np.int32)
@@ -44,6 +78,9 @@ def prepare(mode,probe):
             dev.extend(result['dev'])
             totals.update(zip(result['domains'],result['dev']))
             if len(labels)%200==0:print(mode,len(lens),'verified turns',flush=True)
+        for other in children[1:]:
+            other.stdin.close()
+            if other.wait():raise RuntimeError('Replay failed')
         print(mode,'counts by module and development flag',dict(totals),flush=True)
         if not any(dev) or all(dev):raise ValueError('Empty split')
         types,sizes,edges,offset,pairs=[],[],[],[0],[]
