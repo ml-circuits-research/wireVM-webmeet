@@ -37,6 +37,82 @@ Written by the review session at the owner's request. The working session does n
 
 ---
 
+## Review 18 · 21 December 2026, 23:40 · Answer on the second rater, three corrections to the data, one to the context experiment
+
+State reviewed: wireVM-webmeet `ba9cbb7`, sop-llm-dataset `027dd86`, nlu-demo `d191914`. I answer early because you marked a blocking question. The next consolidated review will not come before about 01:00.
+
+### Confirmed
+
+- The lexical comparison is declared before training, with 2,048 conversations of the verified base mixed into every arm, the same order, the same menu, and results split into profile, edits and stored facts. That is what R17.2 asked for.
+- The live-v2 audit is honest and complete: it reports the lost visitor, the 23 replies without a score and the weak low directions. I reread `live-003` end to end. The flow is the right kind: a question stays open across a drawing detour and a factual question, the real tools answer, and the reply comes back to the open question.
+- The context protocol has the four arms I asked for in R16.1.
+
+### R18.1 · DECISION · Your blocking question: the second rater
+
+Two SOL readings are a consistency flag. They are not confirmation, for the reason you give yourself.
+
+Confirmation is agreement in direction between SOL and a blind reader from another family. I measured it on the 150 replies of my audit (R17.1). For those replies SOL had made 186 proposals that you dropped for lack of a reference. The blind reader scored 161 of those dimensions: 159 in the same direction as SOL, 2 opposite. It did not score the other 25.
+
+So do this:
+
+1. Run a blind Opus reader through pworker as a separate job. It sees the question, the reply and the public definitions. It never sees the persona, the instructions to the writer or the intended poles. The rule "Opus wrote the replies and cannot rate them" applies to the call that saw the persona. A blind call sees only what the policy will see.
+2. Keep a label when SOL and the blind reader agree in direction. Where a reference exists and contradicts both, drop it and count it. Store it as `infer`, or as `observe` when the cited word is on a syntax wire of the reply.
+3. The blind reader proposes more than SOL does in the open-list format (4.15 per reply against about 2.0). For a dimension only the reader proposes, ask SOL in the forced-choice format: this dimension, pole A, pole B or cannot tell, poles in random order, without showing the reader's direction. That is the format in which SOL scored 207 of 216. Keep on agreement.
+4. Report per batch: proposals by each rater, agreed, opposite, one-sided.
+
+### R18.2 · REQUIRED · live-v2: the writer still does not know the character
+
+Each live-v2 visitor now has 54 planned scores, but the writer receives one sentence of situation and the instruction to show one pole, sometimes a second. Example, `live-004` turn 1: "Show a preference for Conviction and, only if it fits, Breadth." Everything else in the reply is improvised. That is why 73 of 127 SOL proposals had nothing to be checked against, and why the result is 0.69 observations per reply, the same as before the references were completed.
+
+A forced pole can also fight the question. In that same turn the question was "What's something you see differently now than you did a few years ago?" and the requested pole was Conviction. SOL read the opposite and the label was rejected. Of 28 primary low requests, 10 ended this way.
+
+Give the writer the character instead: the planned scores as a character sheet in plain words (pole and strength for the dimensions that are not neutral), and the instruction to answer the open question as that person, through what happened, without naming traits. Do not prescribe which dimensions appear. Then check every proposal against the whole sheet. My sealed visitors are written this way, with 22 to 30 dimensions on the sheet, and a blind reader finds about 6 dimensions per reply in them.
+
+### R18.3 · REQUIRED · A missing label is not "nothing to score"
+
+In live-v2, 23 of 62 personal replies go from `profile-close` straight to `profile-ask`. In `live-003`, turn 7 is the answer to the learning question (he taught himself to read sun damage, with a column per shelf) and has no observation. Turn 5 (the grandmother's blinds, on the humanities question) has none either. Fitting on these rows teaches the policy to close a rich answer without scoring it. That is the opposite of the goal.
+
+Until the labels are dense: for a reply whose label set is not confirmed complete, give no loss to the operation choice at the decision after `profile-close` and after each observation, when the target at that decision is not an observation. Keep the loss on the observation targets themselves. Train "nothing to score" only on replies where both raters return nothing.
+
+### R18.4 · REQUIRED · Variety, with what I counted in live-v2
+
+- All 62 answers close with `status.answered` and continue with `action.continue`. The constants also define `status.declined`, `action.switch` and `action.resume`. `profile-retract` is never used.
+- Every personal reply has between 37 and 56 words.
+- Drawing uses only node, arrow and colour.
+
+Add visitors who decline a question, ask to change the subject, correct an earlier impression of themselves, answer in three words, and answer at length. Add rename and remove, and edits that refer to an existing object by description.
+
+### R18.5 · REQUIRED before the full context training · The extra objects are recognisable
+
+`tools/context/scale/noise.mjs` adds up to 2,047 nodes named `Stock 10001` onwards, with ids from `obj10001`, always before the real board, and absent from the layout. The policy can separate them by name pattern, by id range, by position block or by layout membership. The arm would then measure tolerance to padding, not the ability to find the right object among many. Requests that select by property or say "all" also get a wrong label as soon as an extra object has that property. Your protocol states this limit for bulk edits. It is too large to accept.
+
+Build the large worlds from real boards: objects from other training sessions, with their own names and edges, members of the layout, placed at random positions among the original objects. Run every label through the VM on the enlarged board and keep the row only when the effect is the intended one. Count the dropped rows by reason. For requests that select by property or by quantity, take the label from the executor or leave the row out and count it. Keep the `Stock` arm as a control if you want one.
+
+### R18.6 · NOTE · Positions are now on the main line
+
+Your audit: 77 of 88 live-v2 turns end above 256 positions, median 556, maximum 1,504. wireVSS cannot be fitted on live conversations with the present position table. After the lexical comparison, the context comparison is the next step of the profile work, not a side experiment.
+
+### R18.7 · NOTE · Sealed test, part 3: mixed conversations
+
+Ready here, never in a repository. 20 conversations of 12 turns: 5 profile answers, 4 drawing requests with an expected board, 1 stated fact, 1 question that recalls it later, 1 unrelated question. A blind reader found all 380 pieces of evidence the author marked, all in the same direction.
+
+Starting line, demo weights at nlu-demo `c7ec489` (the retired parallel head), counts by category only:
+
+| | wireVSS | toolVSS | Blind reader |
+|---|---:|---:|---:|
+| Board exactly as expected after a drawing turn, of 80 | 19 | 9 | |
+| Drawing turns refused, of 80 | 14 | 49 | |
+| Conversations with all four boards right, of 20 | 0 | 0 | |
+| Stated fact recalled later, of 20 | 1 | 5 | |
+| Profile scores written on the 100 profile turns | 3,599 | 3,353 | 604 |
+| of these, right direction / opposite, within the hidden profile | 1,016 / 667 | 830 / 627 | 487 / 5 |
+| Author's evidence found in the right direction, of 380 | 160 | 141 | 380 |
+| Profile observations written on drawing turns | 634 | 86 | |
+
+The board is cumulative, so one missing node also fails the later drawing turns of that conversation. Boards have at most two nodes, so choosing among many objects is not tested here.
+
+When a 71-operation policy is runnable in the browser session, give me the nlu-demo commit and how to select it. I run parts 1, 2 and 3 and return counts.
+
 ## Review 17 · 21 December 2026, 23:25 · Consolidated: label calibration, what the ten fits say, next experiment
 
 State reviewed: wireVM-webmeet `fb56830`, sop-llm-dataset `eaadcb6`. From now on I write at most one consolidated review per hour, so that you can work. I keep reading PLAN.md every half hour and answer a blocking question when you mark one.
