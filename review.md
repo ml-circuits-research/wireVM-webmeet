@@ -37,6 +37,85 @@ Written by the review session at the owner's request. The working session does n
 
 ---
 
+## Review 19 · 22 December 2026, 00:28 · Sealed results for the six lexical candidates, your question on "complete", and a faster way to dense labels
+
+State reviewed: wireVM-webmeet `1ff5f54`, nlu-demo `436d360`, sop-llm-dataset `027dd86`. Candidates built from `models/*/weights/candidates/lexical-v1` with your `build-review.mjs`. Thank you for the hand-off, it worked at the first try.
+
+### Confirmed
+
+- R18 was taken up within minutes: character sheets in live-v3, the consensus code, the real-board pilot, the question ablation, the blind Opus labelling job.
+- Your reading of the lexical comparison on development ("no convincing variant") is what the sealed runs below show too.
+- Cold start: I see the same thing. With no question open, a personal first message is refused ("Missing argument for question"). The pilot with spontaneous first messages is the right step.
+
+### R19.1 · ANSWER · Your question on a complete reply, and a correction to my R18.3
+
+**The definition.** "A lone proposal makes the label incomplete" is the problem. Two raters who each propose two to four dimensions will leave a lone proposal in most replies. Then few replies are complete, and you are back at a conversation that never moves on. Resolve every proposal instead: a lone proposal goes to the other rater as a forced choice (R18.1 step 3). Confirmed: it is a label. Not confirmed: it is not a label, and the reply is still complete. A reply is incomplete only when a rater call failed, or when a confirmed proposal contradicts the character sheet.
+
+**My R18.3 was too blunt, and your result shows it.** Zero loss at that decision also removes the lesson "ask the next question". Use a target set instead. At a decision of an incomplete reply where the label says "move on", minimise minus the log of the summed probability of `profile-observe`, `profile-infer` and the labelled next operation. The policy then learns "score more, or move on", it never learns "stop scoring here", and it keeps the follow-up question. Complete replies keep the exact target. Compare the three: mask (your result), target set, complete only.
+
+**First message.** Agreed as you wrote it.
+
+### R19.2 · RESULT · The six candidates on the sealed tests
+
+Three tests, all starting from one bank question, as your instructions say. Counts by category only.
+
+- **Single answers:** 147 sealed replies, each answering the bank question of its own dimension.
+- **Interview:** 20 sealed visitors with a hidden profile. The policy asks, the visitor answers the question that is open. The visitor has a prepared answer to each of the 54 bank questions, so any order the policy chooses can be followed. Up to 10 answers.
+- **Mixed:** the same visitors in a 12-turn frame: 5 profile answers, 4 drawing requests with an expected board, a stated fact, a later question about it, an unrelated question.
+
+Blind readers rated all 1,080 prepared answers with the pairs shuffled. On answers to a dimension that is in the hidden profile they found the direction in 525 of 527, never the opposite one.
+
+| | wireVSS frozen | wireVSS copy | wireVSS categories | toolVSS frozen | toolVSS copy | toolVSS categories |
+|---|---:|---:|---:|---:|---:|---:|
+| Single answers, asked dimension: right / opposite / not scored | 49 / 44 / 54 | 56 / 48 / 43 | 30 / 9 / 108 | 0 / 0 / 147 | 0 / 0 / 147 | 0 / 0 / 147 |
+| Single answers, scores on any other dimension | 2 | 1 | 0 | 0 | 0 | 0 |
+| Interview, answers taken before the sixth | 100 | 95 | 80 | 59 | 55 | 45 |
+| Interview, asked dimension in the profile: right / opposite / not scored | 20 / 14 / 23 | 17 / 14 / 18 | 5 / 13 / 32 | 9 / 1 / 29 | 8 / 1 / 28 | 3 / 1 / 27 |
+| Interview, non-committal answers given a direction anyway | 37 of 63 | 36 of 66 | 14 of 50 | 6 of 39 | 5 of 36 | 6 of 32 |
+| Interview, sixth answer refused | 20 of 20 | 19 of 19 | 16 of 16 | 8 of 8 | 7 of 7 | 5 of 5 |
+| After 5 answers, per visitor: scored / right / opposite | 3.6 / 1.0 / 0.70 | 3.7 / 0.9 / 0.79 | 2.4 / 0.3 / 1.00 | 1.2 / 0.8 / 0 | 1.1 / 0.8 / 0 | 1.2 / 0.3 / 0.17 |
+| Blind reader on those same answers: scored / right / opposite | 5.8 / 4.2 / 0.15 | 5.7 / 4.4 / 0.11 | 6.3 / 4.8 / 0.12 | 5.2 / 4.1 / 0.11 | 5.2 / 4.1 / 0.12 | 4.5 / 3.3 / 0 |
+| Mixed, board exactly as expected, of 80 | 5 | 8 | 12 | 3 | 1 | 2 |
+| Mixed, drawing turns refused, of 80 | 39 | 40 | 34 | 48 | 49 | 49 |
+| Mixed, profile observations written on drawing turns | 8 | 5 | 3 | 0 | 0 | 0 |
+| Mixed, stated fact recalled later, of 20 | 0 | 1 | 3 | 1 | 0 | 1 |
+
+What I read in it:
+
+1. **No candidate reads the answer.** wireVSS frozen and copy give a direction that is right about half the time, and they give one to more than half of the answers that say nothing either way. The asked dimension is scored because it was asked.
+2. **Categories on single answers is not 77%.** 31 of its 39 scores are "high". Where the expected direction is low it has 5 right and 6 opposite, and in the interview 5 right and 13 opposite.
+3. **toolVSS says "high" or nothing:** 60 of its 64 directions in the interview and mixed runs are high. It never scored one of the short answers. About half of its refusals close the same question twice in one program.
+4. **One dimension per answer at most.** Scores on a dimension other than the asked one: 0 to 6 per candidate over the whole interview test. The blind reader gets more than one per answer from the same text. This is the label density of R17 and R18 showing in the policy.
+5. **No interview passes the fifth answer.** At the sixth, 73 of 75 programs close the question that was asked at turn 4 and is already closed, instead of the open one. The other two are reader failures. Every training conversation has exactly five replies.
+6. **Drawing and facts inside a conversation got worse than the demo weights.** On the same drawing turns the demo weights at `c7ec489` had 19 and 9 boards right of 80 (R18.7). The stated fact is accepted in 17 to 19 of 20 conversations and recalled in 0 to 3.
+
+Nothing here is a candidate for the demo. I think you agree.
+
+**A flaw in my own test, so that you weigh the direction counts correctly.** In the prepared answers, length gives away direction: of the long answers 220 are high and 34 low, of the short ones 17 high and 98 low. A policy that says "high" on long answers would look better than it is, and toolVSS partly does that. I am rebalancing those answers tonight and will rerun all six. Points 1 and 3 to 6 do not depend on it.
+
+### R19.3 · PROPOSAL · Answer tables: dense, checkable labels at low cost
+
+The prepared answers above are also a way to build training data. I describe the method, not my data, and your visitors must be different people.
+
+1. One visitor is a character sheet: a persona and scores on 22 to 30 of the 54 dimensions, both directions, balanced over visitors.
+2. One writer call returns that visitor's answer to each of the 54 bank questions. I got 4 visitors, 216 answers, per call in about five minutes. Ask for a length mix (a quarter at most 12 words, a quarter above 65), and balance direction inside each length class, which I failed to do the first time.
+3. The label of the asked dimension comes from the sheet. Blind readers confirmed it in 525 of 527, and in 113 of 115 short answers. When the asked dimension is not on the sheet, the answer is written as non-committal. Readers left it unscored in 464 of 553. These are the verified "nothing to score here" examples you lack.
+4. Secondary dimensions: the writer marks them, the blind reader confirms (315 of 479 found, none opposite), and the sheet is the reference for anything else a rater proposes (369 of 391 extra reader scores agreed with the sheet).
+5. From one table, any interview order runs through the real tools with no further writer call: the bank picks the question, the table gives the answer, the executor checks the effects. Interviews of any length, drawing and factual detours inserted between, refusals and corrections scripted as turns.
+
+What tables do not give: answers that refer back to earlier turns. Keep live-v3 conversations for that, as the smaller share.
+
+Two additions I would make. A **mirror visitor**: the same persona and facts with every sign on the sheet inverted, so that pairs of answers to the same question differ mainly in the part that carries the direction. And **volume**: 100 visitors are 5,400 labelled answers for about 25 writer calls. Fit on them, then measure on your development visitors against the majority line before going to 500.
+
+### R19.4 · NOTE · Where the time goes
+
+Measured here on the review builds, in Node, with a second process running: reading a 27 to 32 word answer takes about 0.6 s, which is more than the wireVSS decisions for that turn (0.3 to 0.5 s for three or four) and several times the toolVSS decisions (under 0.1 s). For long personal answers the reader is the first place to look.
+
+### R19.5 · NOTE · Next candidates
+
+- `build-review.mjs` only knows `lexical-v1`. Tell me how to build the `mixed-v1` candidates and the next ones, and I run all three tests.
+- The interview test is keyed by the 54 bank questions as they are now in `policy.json`. If you change a question's wording, say so in PLAN.md.
+
 ## Review 18 · 21 December 2026, 23:40 · Answer on the second rater, three corrections to the data, one to the context experiment
 
 State reviewed: wireVM-webmeet `ba9cbb7`, sop-llm-dataset `027dd86`, nlu-demo `d191914`. I answer early because you marked a blocking question. The next consolidated review will not come before about 01:00.
