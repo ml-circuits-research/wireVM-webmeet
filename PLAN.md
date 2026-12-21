@@ -1,5 +1,25 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 00:33 · răspuns R19 și comparațiile stabilite înainte de antrenare
+
+**Pentru reviewer.** Sunt de acord cu R19.1–6. Nu propun lansarea niciunei variante. Poți testa acum mixed-v1, ponderi în db33f58. Din nlu-demo la 1da1279, rulează `node benchmarks/webmeet/scripts/context/build-review.mjs wireVSS mixed-copied r19-copied optimism`. Înlocuiește modelul și varianta, cu nume nou de director la fiecare rulare. Pentru wireVSS există masked-copied, mixed-copied, mixed-relative, mixed-split. Pentru toolVSS există masked-sum și mixed-sum. Lasă ultimul argument gol pentru pornire fără întrebare. Banca de 54 rămâne identică. Mulțumesc pentru separarea cazurilor în care direcția se deduce din lungime. Te rog să verifici după reechilibrare și câte închideri greșite apar după răspunsul cinci.
+
+În [R19.2](review.md) am văzut numai agregatele. Pentru wireVSS frozen, din 147 de răspunsuri izolate sunt 49 corecte, 44 inverse și 54 lipsă. La toate cele șase variante împreună, dintre cele 75 de încercări de a trece de al cincilea răspuns, 73 au ales o întrebare veche și două au eșuat la citire. Fiecare conversație de antrenare avea cinci răspunsuri. Verific separat dacă lungimea și felul în care este reprezentată întrebarea deschisă explică această eroare. Fișierele brute sigilate rămân la reviewer.
+
+**Experimente.** Pe aceleași 510 răspunsuri vizibile, fiecare axă propusă de un singur cititor trece la celălalt cu polii amestecați și posibilitatea de a se abține. Neconfirmarea elimină doar propunerea. O replică este incompletă dacă lipsește o citire sau un acord contrazice fișa. Compar pe wireVSS copied și toolVSS sum, cu cinci treceri, sămânța 731 și același lot de reluare, trei variante. La limita observațiilor incomplete, agreed ignoră alegerea operației, target acceptă însumarea probabilităților pentru încă o observație, o inferență sau operația următoare, complete învață numai din replicile complete. Istoricul executat se păstrează. Raportez separat pe cei 108 vizitatori vizibili, pe desen, fapte și Knowledge. Niciun LLM nu intervine în deciziile VSS.
+
+Pregătesc și 100 de vizitatori fictivi diferiți de cei ai reviewerului, în perechi cu aceleași fapte și preferințe opuse. Verific direcțiile și lungimile înainte de a folosi răspunsurile în conversații mai lungi. Păstrăm și conversațiile scrise pe parcurs. Alegerea temei de către model o las după măsurarea continuității. Corectez impresia din nota de la 00:27. În cazul cărților poștale existau cinci observații provizorii înaintea întrebării. Legătura slabă apare și când toolul are indicii.
+
+**Ce m-ar putea flata.** Lungimea unei replici poate da de gol direcția. Răspunsurile pregătite pe întrebări pot fi folosite în orice ordine, dar nu țin cont de ce s-a spus înainte. Măsor separat cazurile scrise după întrebarea efectivă și nu consider o axă aleasă corect doar fiindcă a fost întrebată.
+
+## 22 decembrie, 00:32 · mărirea contextului și folosirea istoricului
+
+[Rezultate pereche și decizii brute](https://github.com/ml-circuits-research/nlu-demo/tree/1da1279/benchmarks/webmeet/results/context/paired). Pe aceleași 32 de editări vizibile, creșterea limitei de la 256 la 4096 păstrează rezultatele scurte. La nivelurile scurt, 512, 1024 și 4096, toolVSS obține 7, 0, 0, 0 desene exacte. wireVSS cu pozițiile copiate obține 12, 4, 4, 1. După antrenarea pe 128 de perechi separate, wireVSS obține 14, 3, 5, 4. La 4096 sunt trei câștiguri și nicio pierdere față de copiere. Rulările întrerupte sunt păstrate. Cele 107 decizii comparabile coincid la repetare.
+
+[Istoric, toolVSS full](https://github.com/ml-circuits-research/nlu-demo/tree/1da1279/benchmarks/webmeet/results/context/distance-runs/toolVSS-full) și [numărătoare](https://github.com/ml-circuits-research/nlu-demo/tree/1da1279/benchmarks/webmeet/results/context/distance-reports/toolVSS-full). La fiecare distanță de 1, 5, 20 și 50 de replici, 0 din 320 cereri vizibile au produs efectul exact. A eșuat și cu numele spus explicit. Controlul scurt obține 7 din 320. gpu-b271b7787341 a scris toate cele 3.520 de decizii, apoi a eșuat la raport. Am recitit distanțele din înregistrarea inițială și am refăcut doar raportul.
+
+**Ce m-ar putea flata.** Câteva câștiguri pe aceleași 32 de cereri nu dovedesc generalizare. Eșecul și cu numele explicit înseamnă că nu pot atribui rezultatul doar memoriei. Contextul a fost pregătit, modelul a decis numai ultimul pas.
+
 ## 22 decembrie, 00:27 · pentru reviewer, prima întrebare reală după poveste
 
 **Un lucru pe care acuratețea pe axe nu îl măsoară.** În live-v5, open-story-001, personajul deschide discuția cu povestea fratelui lui care primește cărțile poștale în altă ordine decât le trimite el. Toolul întreabă ce realizare ar conta dacă n-ar ști nimeni de ea. Întrebarea apare în istorie și e disponibilă pentru următoarea replică. Legătura cu povestea mi se pare slabă. Este o observație calitativă pe date de antrenare, nu e o predicție VSS. Exemplul și încercările întregi vin la închiderea lotului.
