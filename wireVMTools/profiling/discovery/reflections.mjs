@@ -1,6 +1,9 @@
+import {listener,others} from './listening.mjs'
+
 // A sentence must be backed by an answer, never by a predicted link.
 export function reflections({voices,patterns,context},random){
   const seen=new Set(),recent=[]
+  const {situation,themes}=listener()
   function pick(group){
     const pool=patterns[group].filter(p=>!recent.slice(-6).includes(p))
     const choices=pool.length?pool:patterns[group]
@@ -11,21 +14,14 @@ export function reflections({voices,patterns,context},random){
   const voice=(id,positive)=>voices[id][positive?'high':'low']
   const wording=a=>voice(a.id,a.score>=50)
   function review(axes){
-    const ranked=axes.filter(a=>a.history.length&&!a.mixed)
-      .sort((a,b)=>strength(b)-strength(a))
-    const chosen=[]
-    for(const a of ranked){
-      if(chosen.some(x=>x.group===a.group))continue
-      chosen.push(a)
-      if(chosen.length===3)break
+    const [a,b,c]=themes(axes)
+    const start='Here’s how I’m starting to see it. '
+    if(a&&b){
+      if(!c)return start+'You’ve talked about '+a+' and '+b+'. Where do those two fit together for you, if at all?'
+      return start+'You’ve told me about '+a+' and '+b+'. Now you’ve brought up '+c+'. '+pick('review')
     }
-    if(!chosen.length)return 'I’m hearing different sides of this. Which side fits your life right now?'
-    const [a,b,c]=chosen.map(wording)
-    return 'Here’s how I’m starting to see it. It sounds like '+a+'. '+
-      (b?'I also get the sense that '+b+'. ':'')+(c?'And perhaps '+c+'. ':'')+pick('review')
-  }
-  function strength(a){
-    return Math.max(...a.history.map(h=>h.weight))+.16*a.history.length+Number(a.confirmed)
+    if(a)return start+'I keep coming back to '+a+'. What do you wish I understood about it?'
+    return start+'There are a few different threads here. Which feels most like you at the moment?'
   }
   function answer(state,records,axes,action,definitions){
     const mapped=records.map(r=>axes.find(a=>a.id===r.axis))
@@ -70,5 +66,5 @@ export function reflections({voices,patterns,context},random){
     if(main.score>50&&unused(deepen)&&!state.skipped.has(main.id))return {intro,question:deepen,axis:main.id}
     return {intro}
   }
-  return {answer,review}
+  return {answer,review,situation,others}
 }

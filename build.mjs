@@ -34,10 +34,10 @@ export async function build(dest){
   if(support.names.includes('profiling')){
     const model='models/profiling/',world='wireVMTools/profiling/discovery/'
     const assets={'build/kernels.wasm':files['build/kernels.wasm']}
-    for(const file of ['encoder.mjs','inference.mjs','policy.mjs','weights/NOTICE.md','weights/Apache-2.0.LICENSE']){
+    for(const file of ['encoder.mjs','axes.mjs','terms.mjs','inference.mjs','policy.mjs','weights/NOTICE.md','weights/Apache-2.0.LICENSE']){
       await write(model+file,await readFile(join(source,model,file)))
     }
-    for(const file of ['encoder.zip','ratings.json','semantics.json']){
+    for(const file of ['encoder.zip','ratings.json','semantics.json','terms-rvss.json','terms-brainvss.json']){
       const key=model+'weights/'+file
       await write(key,await readFile(join(source,key)))
       assets[key]=files[key]
@@ -46,6 +46,16 @@ export async function build(dest){
     await write(schema,await readFile(join(dataset,'schemas/profiling/discovery/policy.json')))
     assets[schema]=files[schema]
     for(const mode of ['toolVSS','wireVSS']){
+      for(const reader of ['rvss','brainvss']){
+        const path='models/'+mode+'/weights/axes-'+reader+'.zip'
+        const bytes=await readFile(join(source,path))
+        const header=(await unpack(Uint8Array.from(bytes).buffer)).get('manifest.json')
+        const terms=JSON.parse(await readFile(join(source,model,'weights/terms-'+reader+'.json')))
+        if(header.mode!==mode||header.dataset!==terms.dataset||header.parent!==manifest.files[manifest.active[mode].name+'.zip'])
+          throw Error('Inconsistent profile strategy '+mode+' '+reader)
+        await write(path,bytes)
+        assets[path]=files[path]
+      }
       const key='models/'+mode+'/weights/discovery.zip'
       const raw=await readFile(join(source,key))
       const meta=(await unpack(Uint8Array.from(raw).buffer)).get('manifest.json')

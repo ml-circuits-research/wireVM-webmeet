@@ -14,6 +14,7 @@ export function questions(axes,prompts){
 export function nextQuestion(state,bank,matches,{estimates,hints},{focus,random=Math.random}={}){
   const recent=state.asked.slice(-4)
   const seen=new Set(state.asked.map(q=>q.key))
+  const usedTexts=new Set(state.asked.map(q=>q.text))
   const usedAxes=new Set(state.asked.map(q=>q.axis))
   const counts=new Map()
   for(const e of state.evidence)if(!e.hidden)counts.set(e.axis,(counts.get(e.axis)??0)+1)
@@ -25,9 +26,9 @@ export function nextQuestion(state,bank,matches,{estimates,hints},{focus,random=
   const topics=new Map(matches.map(m=>[m.axis.id,m]))
   let best,score=-Infinity
   for(const q of bank){
-    if(seen.has(q.key)||state.skipped.has(q.axis)||focus&&q.group!==focus)continue
+    if(seen.has(q.key)||usedTexts.has(q.text)||state.skipped.has(q.axis)||focus&&q.group!==focus)continue
     const m=topics.get(q.axis)
-    const closeness=m?(q.angle<0?m.question:m.topics[q.topic]):0
+    const closeness=m?(q.angle<0?m.question:(m.topics?.[q.topic]??m.relevance)):0
     const theme=state.context.get(q.axis)??0
     const contextual=.49*closeness+.35*(m?.relevance??0)+.16*theme
     const count=counts.get(q.axis)??0

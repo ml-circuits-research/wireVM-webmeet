@@ -1,3 +1,4 @@
+import {uncertain,directionOf} from './observe.mjs'
 import {connections} from './connections.mjs'
 // The two poles describe preferences. Missing evidence stays unknown.
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v))
@@ -8,7 +9,7 @@ function content(s){
   return new Set(words(s).filter(w=>w.length>=4&&!filler.has(w)).map(root))
 }
 function clauses(text){
-  return text.split(/[.!?;—–\n]+|\s+(?:but|whereas|although|however)\s+|,\s*(?=I\b|we\b)|,?\s+and\s+(?=I\b|we\b)/i)
+  return text.split(/[.!?;—–\n]+|\s+(?:but|whereas|although|however)\s+|,\s*(?=I\b|we\b|not\b|though not\b)|,?\s+and\s+(?=I\b|we\b)/i)
     .map(s=>s.trim()).filter(s=>s.length>1).slice(0,9)
 }
 // A first-person action is stronger evidence than a repeated topic noun.
@@ -26,6 +27,7 @@ export function assess(model,text,vector,question,voices,normalize=s=>s){
   const options=pieces.length>1?pieces:[text]
   if(!pieces.length)return []
   for(const source of options){
+    if(uncertain(source))continue
     const phrase=normalize(source)
     if(/^(?:imagine|suppose|what if|in (?:a|the) (?:story|novel))\b/i.test(phrase))continue
     if(!words(phrase).length)continue
@@ -91,6 +93,8 @@ export function assess(model,text,vector,question,voices,normalize=s=>s){
       if(!embeddedDenial&&polarity<-.6&&c.lean>=0&&/\b(?:never|hardly|dislike|rarely|avoid|stopped|hate|not|no|don['’]?t|didn['’]?t|can['’]?t|uncomfortable|couldn['’]?t|isn['’]?t|haven['’]?t|wouldn['’]?t)\b/i.test(phrase))sign=-1
       if(c.lean<0&&polarity<-.75&&diff>.07)sign=1
       if(c.axis.id==='persist'&&/\b(?:refused|unwilling|not going|wouldn['’]t) (?:to )?(?:give up|quit|stop)\b/i.test(phrase))sign=1
+      if(directionOf(source)===1)sign=1
+      if(/^(?:though )?not\b/i.test(source))sign=-1
       const magnitude=clamp(.22+strength*.63+Math.abs(diff)*.5,.27,.9)
       const record={axis:c.axis.id,group:c.axis.group,quote:source.slice(0,240),
         turn:0,value:sign*magnitude,weight:strength}

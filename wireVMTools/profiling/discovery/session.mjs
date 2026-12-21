@@ -1,3 +1,4 @@
+import {observe,uncertain,commitObservation} from './observe.mjs'
 import {language} from './language.mjs'
 import {reflections as narration} from './reflections.mjs'
 import {questions,nextQuestion} from './questions.mjs'
@@ -6,7 +7,8 @@ import {assess,summarize,subjectActions} from './evidence.mjs'
 const choose=(items,rng)=>items[Math.floor(rng()*items.length)]
 const fresh=links=>({links,dismissed:new Set(),turn:0,active:true,asked:[],evidence:[],context:new Map(),skipped:new Set(),last:[],group:null})
 export function discovery({mode,contract,decide,groups,prompts,model,links,reflections,random=Math.random}){
-  const normalize=language(model.axes,reflections,model.embed.recognized)
+  let normalize=language(model.axes,reflections,model.embed?.recognized)
+  function install(next,policy){model=next;decide=policy;normalize=language(model.axes,reflections,model.embed.recognized)}
   const bank=questions(model.axes,prompts)
   let state=fresh(links),voice=narration(reflections,random)
   function snapshot(){
@@ -65,15 +67,15 @@ export function discovery({mode,contract,decide,groups,prompts,model,links,refle
     else throw Error('Unknown profile control')
     return {text,profile:snapshot()}
   }
-  function respond(text){
+  function respond(text,proposal,strategy='mini'){
     if(!text.trim()||text.length>1400)throw Error('Use a message of up to 1400 characters.')
-    const x=model.embed(normalize(text)),matches=model.match(x)
-    const {features}=model.classify(x)
-    const context={...features,relevance:matches[0].relevance,polarity:model.polarity(x),turn:Math.min(1,state.turn/10)}
-    const narrative=!text.trim().endsWith('?')&&subjectActions(text).length>0&&
+    const x=proposal?null:model.embed(normalize(text)),matches=proposal?[]:model.match(x)
+    const features=proposal?{}:model.classify(x).features
+    const context=proposal?{}:{...features,relevance:matches[0].relevance,polarity:model.polarity(x),turn:Math.min(1,state.turn/10)}
+    const narrative=!text.trim().endsWith('?')&&(subjectActions(text).length>0||/^(?:just |recently )?[a-z]+(?:ed|ing)\b|^(?:went|spent|found|got|took|made|did|ran|built|saw)\b/i.test(text))&&
       (text.length>85||/\b(?:I|we)(?:['’](?:m|re)| (?:am|are)) \w+ing\b/i.test(text))
     const allowed=Object.keys(contract.message).filter(op=>!narrative||op!=='tool.profile-defer')
-    const op=decide(x,context,allowed)
+    const op=proposal?.op??decide(x,context,allowed)
     state.policy=[op]
     const current=state.asked.at(-1)
     if(op==='tool.profile-defer')return null
@@ -95,16 +97,19 @@ export function discovery({mode,contract,decide,groups,prompts,model,links,refle
       state.last=[]
       return invite(prompts.changes,'change')
     }
-    const thirdParty=/\b(?:he|she|they|their|my (?:friend|sister|brother|partner|boss|colleague)|a friend)\b/i.test(text)&&!(/\b(i|we)\b/i.test(text))
-    if(thirdParty)return invite(prompts.others,'others')
+    const thirdParty=/\b(?:he|she|they|their|my (?:cousin|friend|sister|brother|partner|boss|colleague)|a friend|someone|somebody)\b/i.test(text)&&!(/\b(i|we)\b/i.test(text))
+    if(thirdParty)return invite(voice.others(text,prompts),'others')
     if(op==='tool.profile-redirect'){
       if(!current)return control({action:'start'})
       return {text:ask(matches),profile:snapshot()}
     }
-    const records=assess(model,text,x,current,reflections.voices,normalize)
+    if(uncertain(text))return invite(prompts.uncertain,'uncertain')
+    const records=proposal?observe(model.axes,text,proposal.proposals):
+      assess(model,text,x,current,reflections.voices,normalize)
+    if(proposal)for(const r of records)matches.push({axis:model.axes.find(a=>a.id===r.axis),relevance:r.weight,question:r.weight,topics:[r.weight,r.weight,r.weight,r.weight]})
     if(records.length){
       state.turn++
-      for(const r of records){r.turn=state.turn;state.evidence.push(r)}
+      for(const [i,r] of records.entries())records[i]=commitObservation(state,r,text,strategy)
       state.group=records[0].group
       state.recent=records[0].axis
       for(const m of matches)state.context.set(m.axis.id,.63*(state.context.get(m.axis.id)??0)+.37*m.relevance)
@@ -129,11 +134,13 @@ export function discovery({mode,contract,decide,groups,prompts,model,links,refle
       if(!covered&&!followed)eligible.push('tool.profile-follow')
       if(review)eligible.push('tool.profile-review')
     }
-    const action=decide(x,{...context,observed:!!records.length,different,related,mixed,followed,covered,review,result:1},eligible)
+    const action=proposal?(['review','clarify','connect','follow','bridge','explore'].map(k=>'tool.profile-'+k).find(a=>eligible.includes(a))):decide(x,{...context,observed:!!records.length,different,related,mixed,followed,covered,review,result:1},eligible)
     state.policy.push(action)
-    const source=' '+text.toLowerCase().replaceAll('’',"'").replace(/[^a-z'-]+/g,' ')+' '
-    const situation=prompts.situations.find(s=>!state.asked.some(q=>q.text===s.question)&&
-      s.terms.some(term=>source.includes(' '+term+' ')))
+    const situation=voice.situation(text,state,prompts,records,action)
+    if(proposal?.question&&action!=='tool.profile-review'&&!state.asked.some(q=>q.text===proposal.question)){
+      state.asked.push({key:'follow',axis:primary,text:proposal.question})
+      return {text:[proposal.intro,proposal.question].filter(Boolean).join(' '),profile:snapshot(),records}
+    }
     if(!records.length){
       if(situation)return invite([situation.question],'context')
       const pool=current?prompts.moments:prompts.openings
@@ -153,5 +160,5 @@ export function discovery({mode,contract,decide,groups,prompts,model,links,refle
     const next=question??ask(matches)
     return {text:[intro,next].filter(Boolean).join(' '),profile:snapshot(),records}
   }
-  return {control,respond,snapshot,get active(){return state.active},size:bank.length}
+  return {control,respond,snapshot,install,get active(){return state.active},size:bank.length}
 }
