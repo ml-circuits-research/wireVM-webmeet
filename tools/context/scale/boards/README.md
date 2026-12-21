@@ -1,0 +1,60 @@
+# R18.5 training board pilot
+
+The [registration](PILOT.md) precedes the first replay. The [generator](prepare.py) streams only the verified train split through the original recipe. It checks the source edition, excludes weak sessions, and uses historical setup turns solely to restore original state. No development or sealed rows enter sampling. Node opens both 66-operation runtimes with weights disabled. The pilot tests label validity and preparation costs. It measures no model performance.
+
+## Reproduction
+
+From the wireVM-webmeet root, use a fresh output directory for each run.
+
+```sh
+python3 -B tools/context/scale/boards/prepare.py runs/board-pilot-reproduction --pilot --pack 2
+python3 -B tools/context/scale/boards/prepare.py runs/board-cost-reproduction --pilot --pack all
+```
+
+[Source metadata](pilot-a/source.json) records the seed, pool digest, source hashes and split counts. [Row events](pilot-a/events.jsonl) record accepted and dropped ordinals, projected board hashes, call hashes, object locations, world and encoder lengths, codec digests and timing. [Summary](pilot-a/summary.json) includes all loss categories. The frozen first pilot retained just two compressed examples per strategy. A second replay in `runs/board-cost-v1` stored all 115 accepted pairs. Both produced the same row events excluding timing and the same schedule SHA-256, `21d880f485743602adc7b4b15668405d5755119cb2e0063eb37a16ca62a7464a`.
+
+The full-stream CLI accepts `--full --shard I/N` for zero-based whole-session partitioning. The seed uses the verified train ordinal before sharding. Merge by ascending `index`, which is a target ordinal independent of strategy and excludes context-only turns. Each process scans the complete canonical train split for donors and sharding. There was no full run.
+
+## Validation
+
+[Mixer](mix.mjs) uses other verified sessions' original nodes, edges and complete boards. Node names, colours, shapes and edge endpoints come from their source boards. Each fragment is translated to a disjoint tile. A shared random permutation assigns object IDs, including those of the original board. Storage order follows the resulting IDs. The mixer remaps endpoints, memberships, focus, pending choices, history and operation arguments. All nodes participate in the manual grid layout and share the same revision.
+
+[Replay](replay.mjs) executes the archived program on the original training state and checks the translated trace against it. An enlarged example forks from that original prefix. Global and property searches, ambiguous quantities, history operations and unsupported selections are excluded. An explicit existing label in the typed reading is required for retained object operations, or both named endpoints for an unnamed edge. Both enlarged transactions must produce the projected original scene, unchanged extra objects, matching session fields and the same response. Every argument pointer and stop position is checked by the real editor contract before packing.
+
+| Cohort | Kept / attempted | Extra objects on retained boards | Added real edges on retained boards | Object references early / middle / late |
+|---|---:|---:|---:|---:|
+| Uniform | 99 / 128 | 1–1,899 | 446 | 14 / 20 / 17 |
+| Stress | 16 / 24 | 1–1,993 | 85 | 5 / 4 / 7 |
+
+Of the 99 retained uniform cases, 85 had added edges and 60 did not require an existing drawing object. At successively larger upper bounds of 1, 8, 32, 128, 512, 1,024 and 1,993 extra objects, the uniform retention counts were 11/14, 17/22, 18/20, 23/30, 16/20, 7/8 and 7/14. These are disjoint bins. All three stress requests for a set, arrow or knowledge lookup at 1,993 additional objects survived both executors. All six global stress selections were omitted. The maximum encoder length was 4,026 and the longest layout wire had 3,985 triples.
+
+| Loss category | Uniform | Stress |
+|---|---:|---:|
+| Unproved operation | 9 | 0 |
+| Creation or quantity | 7 | 0 |
+| History action | 6 | 0 |
+| Implicit or property target | 3 | 2 |
+| Changed response or status | 3 | 0 |
+| Global or property query | 1 | 6 |
+
+## Storage and time
+
+Gzip level 1 sizes below are re-compressed JSONL bodies for the 99 survivors of the random 128 only. Header, diagnostics and stress rows are excluded. The projected size multiplies each by 672,557 / 128.
+
+| Stream | Uniform bytes |
+|---|---:|
+| wireVSS | 2,282,676 |
+| toolVSS | 2,311,414 |
+| Combined with shared board | 2,361,056 |
+
+The two separate files project to 22.48 GiB. Shared boards project to 11.55 GiB. Both compressed estimates fit the 98 GiB available at measurement time. The uncompressed pair projects to approximately 255 GB. These extrapolations have sampling uncertainty and exclude any temporary tensor representation. Avoid globally padding all symbols to the largest layout length.
+
+Each gzip file starts with the encoder's `{constants,config}` header, followed by `{index,worldCount,symbols,ids,gold,lens}` rows with local batch index zero. The compressed cost run verified exact board sharing for all 115 pairs. Read the first `worldCount` entries of `ids`, and let `n` be one greater than their maximum. Store those entries and `symbols.slice(0,n)` once. Keep each strategy's remaining IDs, remaining symbols, gold targets and lengths separately. Reattaching the prefix without renumbering recovered every packed row byte for byte. Only 15 pairs shared the entire row. The current generator emits separate files.
+
+The first pilot took 31.63 seconds total. Full pilot packing took 35.15 seconds, including 10.81 seconds of source selection, 8.36 seconds of runtime and donor preparation and 15.78 seconds of VM replay. The 128 random rows alone took 9.15 seconds with packing, projecting to about 13.35 hours on one worker. This estimate includes repeated prefixes for sampled turns and omits concurrency, full-shard I/O and training. A larger isolated timing run would reduce uncertainty.
+
+## Limits before scaling
+
+- The pilot checks post-edit labels as well as existing labels and current input values when excluding donor names. The four introduced labels in accepted rows were already explicit user literals. Remove the redundant post-edit guard for a strict input-only donor selection boundary before a full fit.
+- The sampled donor pool had 3,385 distinct real node names. All 26 explicit node references examined in uniform first-turn cases were in that pool. One of three stress first-turn references was outside it. Broaden donor coverage before drawing conclusions about unseen labels.
+- The donor pool contains nodes and edges. It excludes complete boards containing groups, so a lone existing group can remain conspicuous. Matching explicit targets and executor effects does not establish the meaning of every possible utterance. The three coordinate-dependent replies that changed were dropped. Coverage should be reported alongside any subsequent fit.

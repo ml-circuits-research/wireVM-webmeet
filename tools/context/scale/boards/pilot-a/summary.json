@@ -1,0 +1,503 @@
+{
+  "node": "v22.23.2",
+  "config": {
+    "positions": 4096,
+    "limit": 4096,
+    "workingWires": 8192
+  },
+  "inference": false,
+  "requests": 152,
+  "accepted": 115,
+  "packed": 2,
+  "drops": {
+    "creation-or-quantity": 7,
+    "response-or-status-change": 3,
+    "implicit-or-property-target": 5,
+    "unproved-operation": 9,
+    "global-or-property-query": 7,
+    "history-action": 6
+  },
+  "cohorts": {
+    "uniform": {
+      "requested": 128,
+      "accepted": 99,
+      "drops": {
+        "creation-or-quantity": 7,
+        "response-or-status-change": 3,
+        "implicit-or-property-target": 3,
+        "unproved-operation": 9,
+        "history-action": 6,
+        "global-or-property-query": 1
+      },
+      "sizes": {
+        "1": {
+          "requested": 14,
+          "accepted": 11
+        },
+        "8": {
+          "requested": 22,
+          "accepted": 17
+        },
+        "32": {
+          "requested": 20,
+          "accepted": 18
+        },
+        "128": {
+          "requested": 30,
+          "accepted": 23
+        },
+        "512": {
+          "requested": 20,
+          "accepted": 16
+        },
+        "1024": {
+          "requested": 8,
+          "accepted": 7
+        },
+        "1993": {
+          "requested": 14,
+          "accepted": 7
+        }
+      },
+      "locations": {
+        "middle": 20,
+        "early": 14,
+        "late": 17,
+        "noObjectArgument": 60
+      },
+      "modes": {
+        "wireVSS": {
+          "positions": {
+            "min": 36,
+            "max": 3841,
+            "sum": 44619,
+            "n": 99
+          },
+          "worldCount": {
+            "min": 13,
+            "max": 3818,
+            "sum": 41743,
+            "n": 99
+          },
+          "maxTerms": {
+            "min": 27,
+            "max": 3799,
+            "sum": 40985,
+            "n": 99
+          },
+          "encodedBytes": {
+            "min": 11248,
+            "max": 2166587,
+            "sum": 24195944,
+            "n": 99
+          },
+          "decisions": {
+            "min": 2,
+            "max": 4,
+            "sum": 282,
+            "n": 99
+          }
+        },
+        "toolVSS": {
+          "positions": {
+            "min": 40,
+            "max": 3841,
+            "sum": 45211,
+            "n": 99
+          },
+          "worldCount": {
+            "min": 13,
+            "max": 3818,
+            "sum": 41743,
+            "n": 99
+          },
+          "maxTerms": {
+            "min": 27,
+            "max": 3799,
+            "sum": 40985,
+            "n": 99
+          },
+          "encodedBytes": {
+            "min": 12596,
+            "max": 2166587,
+            "sum": 24396035,
+            "n": 99
+          },
+          "decisions": {
+            "min": 2,
+            "max": 4,
+            "sum": 282,
+            "n": 99
+          }
+        }
+      },
+      "objectsAdded": {
+        "min": 1,
+        "max": 1899,
+        "sum": 20011,
+        "n": 99
+      },
+      "donors": {
+        "min": 1,
+        "max": 709,
+        "sum": 6359,
+        "n": 99
+      },
+      "edges": {
+        "min": 0,
+        "max": 17,
+        "sum": 446,
+        "n": 99
+      },
+      "withEdges": 85
+    },
+    "stress": {
+      "requested": 24,
+      "accepted": 16,
+      "drops": {
+        "global-or-property-query": 6,
+        "implicit-or-property-target": 2
+      },
+      "sizes": {
+        "1": {
+          "requested": 4,
+          "accepted": 2
+        },
+        "8": {
+          "requested": 4,
+          "accepted": 3
+        },
+        "32": {
+          "requested": 4,
+          "accepted": 2
+        },
+        "128": {
+          "requested": 4,
+          "accepted": 3
+        },
+        "512": {
+          "requested": 4,
+          "accepted": 3
+        },
+        "1993": {
+          "requested": 4,
+          "accepted": 3
+        }
+      },
+      "locations": {
+        "early": 5,
+        "late": 7,
+        "middle": 4,
+        "noObjectArgument": 6
+      },
+      "modes": {
+        "wireVSS": {
+          "positions": {
+            "min": 41,
+            "max": 4026,
+            "sum": 16654,
+            "n": 16
+          },
+          "worldCount": {
+            "min": 5,
+            "max": 3999,
+            "sum": 16183,
+            "n": 16
+          },
+          "maxTerms": {
+            "min": 27,
+            "max": 3985,
+            "sum": 16052,
+            "n": 16
+          },
+          "encodedBytes": {
+            "min": 13303,
+            "max": 2273933,
+            "sum": 9277040,
+            "n": 16
+          },
+          "decisions": {
+            "min": 2,
+            "max": 3,
+            "sum": 38,
+            "n": 16
+          }
+        },
+        "toolVSS": {
+          "positions": {
+            "min": 44,
+            "max": 4026,
+            "sum": 16718,
+            "n": 16
+          },
+          "worldCount": {
+            "min": 5,
+            "max": 3999,
+            "sum": 16183,
+            "n": 16
+          },
+          "maxTerms": {
+            "min": 27,
+            "max": 3985,
+            "sum": 16052,
+            "n": 16
+          },
+          "encodedBytes": {
+            "min": 14651,
+            "max": 2273933,
+            "sum": 9298699,
+            "n": 16
+          },
+          "decisions": {
+            "min": 2,
+            "max": 3,
+            "sum": 38,
+            "n": 16
+          }
+        }
+      },
+      "objectsAdded": {
+        "min": 1,
+        "max": 1993,
+        "sum": 7989,
+        "n": 16
+      },
+      "donors": {
+        "min": 1,
+        "max": 792,
+        "sum": 2944,
+        "n": 16
+      },
+      "edges": {
+        "min": 0,
+        "max": 18,
+        "sum": 85,
+        "n": 16
+      },
+      "withEdges": 14
+    }
+  },
+  "bySource": {
+    "generated": {
+      "requested": 33,
+      "accepted": 19,
+      "drops": {
+        "creation-or-quantity": 5,
+        "response-or-status-change": 2,
+        "implicit-or-property-target": 1,
+        "unproved-operation": 4,
+        "global-or-property-query": 2
+      }
+    },
+    "original": {
+      "requested": 1,
+      "accepted": 1,
+      "drops": {}
+    },
+    "studio-connections": {
+      "requested": 7,
+      "accepted": 6,
+      "drops": {
+        "unproved-operation": 1
+      }
+    },
+    "studio-history": {
+      "requested": 1,
+      "accepted": 0,
+      "drops": {
+        "history-action": 1
+      }
+    },
+    "studio-layouts": {
+      "requested": 6,
+      "accepted": 0,
+      "drops": {
+        "global-or-property-query": 4,
+        "unproved-operation": 2
+      }
+    },
+    "studio-movement": {
+      "requested": 2,
+      "accepted": 2,
+      "drops": {}
+    },
+    "studio-publication": {
+      "requested": 2,
+      "accepted": 2,
+      "drops": {}
+    },
+    "studio-resizing": {
+      "requested": 8,
+      "accepted": 7,
+      "drops": {
+        "unproved-operation": 1
+      }
+    },
+    "studio-sessions": {
+      "requested": 6,
+      "accepted": 6,
+      "drops": {}
+    },
+    "studio-shapes": {
+      "requested": 2,
+      "accepted": 1,
+      "drops": {
+        "creation-or-quantity": 1
+      }
+    },
+    "studio-typography": {
+      "requested": 2,
+      "accepted": 2,
+      "drops": {}
+    },
+    "varied": {
+      "requested": 8,
+      "accepted": 4,
+      "drops": {
+        "unproved-operation": 1,
+        "implicit-or-property-target": 1,
+        "global-or-property-query": 1,
+        "creation-or-quantity": 1
+      }
+    },
+    "talk-confusion": {
+      "requested": 4,
+      "accepted": 4,
+      "drops": {}
+    },
+    "talk-profile": {
+      "requested": 8,
+      "accepted": 5,
+      "drops": {
+        "history-action": 1,
+        "implicit-or-property-target": 2
+      }
+    },
+    "talk-lookup": {
+      "requested": 4,
+      "accepted": 4,
+      "drops": {}
+    },
+    "talk-mixed": {
+      "requested": 7,
+      "accepted": 3,
+      "drops": {
+        "history-action": 3,
+        "implicit-or-property-target": 1
+      }
+    },
+    "talk-revision": {
+      "requested": 5,
+      "accepted": 4,
+      "drops": {
+        "history-action": 1
+      }
+    },
+    "talk-roles": {
+      "requested": 5,
+      "accepted": 5,
+      "drops": {}
+    },
+    "talk-questions": {
+      "requested": 5,
+      "accepted": 5,
+      "drops": {}
+    },
+    "talk-events": {
+      "requested": 3,
+      "accepted": 2,
+      "drops": {
+        "response-or-status-change": 1
+      }
+    },
+    "talk-reference-unknown": {
+      "requested": 3,
+      "accepted": 3,
+      "drops": {}
+    },
+    "talk-reference-update": {
+      "requested": 3,
+      "accepted": 3,
+      "drops": {}
+    },
+    "talk-reference-revisit": {
+      "requested": 6,
+      "accepted": 6,
+      "drops": {}
+    },
+    "talk-reference-ambiguity": {
+      "requested": 4,
+      "accepted": 4,
+      "drops": {}
+    },
+    "talk-reference-person": {
+      "requested": 2,
+      "accepted": 2,
+      "drops": {}
+    },
+    "talk-reference-possessive": {
+      "requested": 2,
+      "accepted": 2,
+      "drops": {}
+    },
+    "talk-reference-correction": {
+      "requested": 2,
+      "accepted": 2,
+      "drops": {}
+    },
+    "talk-reference-object": {
+      "requested": 1,
+      "accepted": 1,
+      "drops": {}
+    },
+    "talk-reference-speaker": {
+      "requested": 1,
+      "accepted": 1,
+      "drops": {}
+    },
+    "identity": {
+      "requested": 3,
+      "accepted": 3,
+      "drops": {}
+    },
+    "knowledge": {
+      "requested": 5,
+      "accepted": 5,
+      "drops": {}
+    },
+    "paired": {
+      "requested": 1,
+      "accepted": 1,
+      "drops": {}
+    }
+  },
+  "modes": {
+    "wireVSS": {
+      "dataset": "27c25146270d86f22a2ce1cbd847dc49761b1e277edfd6a4e2f98a85d8292ca5",
+      "headerSha256": "4a1774df6a84b137a08e6db9ca4f1ad7b926045e95780f2e80a66b9f06c877fd",
+      "constantCount": 175,
+      "packedBytes": 223865
+    },
+    "toolVSS": {
+      "dataset": "ded87fca344dc123b4145868c43e98650cbc40350ea87595a11cf0524f134368",
+      "headerSha256": "11d05d8e79f184ca4f41ae86924056708840235eeb366311a0875a6abcf60cfb",
+      "constantCount": 175,
+      "packedBytes": 224073
+    }
+  },
+  "pool": {
+    "sessions": 16384,
+    "failedRestore": 0,
+    "unsupported": 77,
+    "duplicates": 0,
+    "oversize": 529,
+    "single": 72940,
+    "edges": 9882,
+    "complete": 15778,
+    "uniqueNames": 3385
+  },
+  "poolMs": 8758.421547,
+  "eventBytes": 132014,
+  "scheduleSha256": "21d880f485743602adc7b4b15668405d5755119cb2e0063eb37a16ca62a7464a",
+  "replayMs": 12051.864479
+}

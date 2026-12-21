@@ -1,0 +1,54 @@
+{
+  "counts": {
+    "sessions": 333892,
+    "targets": 672557,
+    "contextOnly": 5657,
+    "weakTurns": 10853
+  },
+  "poolSha256": "ec785224b95792d302ef5607eefb986e0a18239c19b465c9453adee77c0bc050",
+  "donorSessions": {
+    "edges": {
+      "eligible": 36856,
+      "sampled": 4096
+    },
+    "nodes": {
+      "eligible": 291302,
+      "sampled": 12288
+    }
+  },
+  "stressEligible": {
+    "set": 48542,
+    "arrow": 23921,
+    "knowledge": 1948,
+    "global": 1299
+  },
+  "edition": "b0814b008b4d0ff4e238d4409da202b30a627ac27b1c66c5492a9801008b3841",
+  "seed": 731,
+  "modules": [
+    "diagram",
+    "profiling",
+    "knowledge"
+  ],
+  "split": "train",
+  "pilot": true,
+  "shard": "0/1",
+  "pack": "2",
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "setupSeconds": 10.696096359999501,
+  "files": {
+    "tools/context/scale/boards/PILOT.md": "1f36bc7ceb19a32e71af94a1545b0b1ed393814f75d4008346319a26bd34f155",
+    "tools/context/scale/boards/prepare.py": "7de6ccdfba08f891fd99fb2a95c02eebe7b0176d54352dc8a11e38d677647995",
+    "tools/context/scale/boards/mix.mjs": "d10967f75960e51b0dc6179e2cf4d2a4e324015624d6e9904672fe48aa1103e3",
+    "tools/context/scale/boards/replay.mjs": "1fb3e178cbd26b4082aedc79005a9bd0fc377b30c250aeab0ad7312a68ee8e68",
+    "models/common/training/data.py": "46455a9803ef0c583db2cd890486cffd619237f79757cc38f8504eb9dd135e28",
+    "models/common/training/sources.json": "4fa48180e2ac0c65acae803dd8e1874e0ef40442f9aea033b665fccf83e7ae8f",
+    "models/common/training/translate.mjs": "9e60b935fcde98c7afa4761d5c05482e58fb352455ba98d8b956b5ddb1409300",
+    "models/common/assets/manifest.json": "e7439753a0ab3585b46180021f7b8104c34f76516991c893db6896c198bf2800",
+    "tools/context/encode.mjs": "901b5055f4472bde0195d3eb251ddfedaa6861a018092e8aee1caae509996d68",
+    "wireVMTools/common/vm.mjs": "dd6c80e606f6cd3cc5d1e9b086dc8e6368d77671e787f9422a9a7c121bbda756",
+    "wireVMTools/common/inference.mjs": "db7dd4272be13f0ef85735b2adaa1f88619754051ab967fbb60438c77149f0e3",
+    "wireVMTools/common/policy-contract.mjs": "4858d843da21964938ee0368eba2c545c23378c92f76b7d273d502f61f8c32d6",
+    "wireVMTools/common/state.mjs": "c1297af441dd6f81772ba2fbfd277b920a842f7cc9d2fed28c0545459ea2df1b",
+    "wireVMTools/diagram/scene.mjs": "f2409e44afbdf1d49d55037500834328b80ccf4fdad52a221ce9cdc2bd23da62"
+  }
+}
