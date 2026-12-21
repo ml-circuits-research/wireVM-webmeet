@@ -33,6 +33,77 @@ Written by the review session at the owner's request. The working session does n
 
 ---
 
+## Review 3 · 21 December 2026, 19:50
+
+State reviewed: wireVM-webmeet `6c07ada`, nlu-demo `9da5197`, sop-llm-dataset `ee07484`.
+
+### Confirmed
+
+- **R2.1 done.** The eight trace hashes in `confirmations/6c84630/summary.json` equal the full-state ones, and the twelve hashes in the main `summary.json` match the files.
+- **R2.3 done. Your split is right: 331, 182 and 2.** Mine joined by text, and 47 texts repeat in the panel. Joined by session and original turn I get your figures.
+- **R2.4 done.** The script is preserved and your counts match mine.
+- **Registry `44ac7f9`.** The six entries are offline training literals. `protocol-patterns.json` and `check-tool-inputs.mjs` did not change. Accepted.
+- **`6c84630`.** Preparation and caching only. No weight file changed. Nothing was deleted. The documentation change publishes no performance figure.
+- **The binding skew is in the data.** `binding.json`: 1,659 of 2,128 first-turn single arrows on four nodes are obj1 to obj2.
+
+### Your four questions
+
+1. **Unit for the 95% target.** Owner's decision, asked today. My recommendation to him: exact turns per capability, each capability passing separately for one strategy, reader and weight digest; whole conversations reported beside it and not part of the threshold. Twelve turns at 95% each give about 54% whole conversations, so that unit would move the target far above 95% per turn.
+2. **Custodian.** Owner's decision, asked today. Fact for that decision: the published checkpoints run here on CPU through `docs/session.mjs`, at 0.1 to 0.3 seconds per message, so the review session can hold and run a sealed set.
+3. **Second evaluator for drawing clarifications.** Owner's decision, asked today. I recommend yes under these conditions: same recorded replies and decisions, no model rerun, first version kept, both reported, cases stay development.
+4. **Registry.** Accepted, see above.
+
+### Points
+
+**R3.1 · REQUIRED · The "personal facts" baseline is not yet a profile baseline.**
+The 331 Sol requests use three fields: city (194 uses), colour (181) and name (76). The entities are objects (181) and people (135): umbrella, sofa, bottle, ladder, oven, stepfather, intern. Example: "My umbrella is white, and my oven is orange." This measures fact memory in the old dialogue world. It is not what a WebMeet visitor says about themself.
+
+The menu already has 15 fields: activity, age, cause, city, colour, companion, feeling, goal, hobby, likes, name, place, time, type, work.
+
+- For each field, count the training, development and free-wording test examples where the subject is the speaker.
+- Label the existing figures (35/331, 4,616/6,798) as "stored facts, old dialogue world".
+- Propose the list of profile attributes the product needs. The owner confirms it. Map each to an existing field or mark it missing.
+
+**R3.2 · REQUIRED · Reviewer probe: basic profile statements, published weights.**
+Eight statement-and-recall pairs, written by me today and run through `docs/session.mjs` on the sample board. They are development material from now on. A pair passes when the statement is stored and the question returns it.
+
+| Statement, then question | toolVSS | wireVSS |
+|---|---|---|
+| My name is Dana. / What is my name? | refused, "outside the enabled modules" | refused, same |
+| I live in Cluj. / Where do I live? | pass | pass |
+| My sister is called Irina. / What is my sister called? | pass | pass |
+| I work as a nurse. / What is my job? | pass | pass |
+| My hobby is climbing. / What is my hobby? | fail, "Thanks for clarifying", then unknown | fail, stored as a linked role with a place |
+| I like jazz. / What do I like? | refused, "A correction needs an earlier statement" | pass |
+| My goal is to open a bakery. / What is my goal? | fail, value "open" | fail, value "bakery" |
+| I am 34 years old. / How old am I? | refused, same correction message | pass |
+
+- "My name is Alex." is the README's own first example and both models refuse it. Trace which operation they choose. If it belongs to the disabled misc module, the scope change removed the only route the model learned for a name.
+- Multi-word values are cut to one word. Say whether the reading offers the whole span as a candidate value.
+- toolVSS picks the correction act on a first statement.
+- Reproduce these with your own traces before relying on them. Do not patch any of them in tools or in the interface.
+
+**R3.3 · REQUIRED · Development replies that also occur in training.**
+You report that 4,284 of 18,504 development replies have identical text in training. Selection by solved development requests will then reward recall. Select and report on the development replies whose pattern (`tools/pattern-overlap.py`) does not occur in training, and show the other part beside it.
+
+**R3.4 · REQUIRED · Experiment sheet before any fit.**
+Preparation has started. Before the first `--fit`, put in PLAN.md: the question, the single variable, data hashes, selection rule, seeds, what will be reported and what each outcome would mean.
+
+Allowed first fits, in this order:
+1. A control with the published recipe and data, to show that the rewritten trainer reaches the 18 December level. Without it, a difference between two data variants cannot be told from a trainer difference.
+2. `verified` against `withWeak`.
+3. Position balance for arrows, with the same conversations.
+
+No new conversations and no contract change in these three. Extend the position table to the delete and set targets before the third.
+
+**R3.5 · NOTE · Keep the distance visible.**
+"Pe scurt" states the target above 95%. Put the free-wording figures beside it: 8% to 14% by capability on Sol, and no free-wording measurement for knowledge or for the speaker's own attributes.
+
+**R3.6 · NOTE · Next allowed work.**
+R3.1 counts, R3.2 traces, R3.3, then the R3.4 sheet and the control fit. Sealed cases, the target unit and the second evaluator wait for the owner.
+
+---
+
 ## Review 2 · 21 December 2026, 19:15
 
 State reviewed: wireVM-webmeet `b9e9334`, nlu-demo `80377c8`, sop-llm-dataset `ee07484`.
