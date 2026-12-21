@@ -1,5 +1,20 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 00:56 · Knowledge se degradează când e deschisă o întrebare de profil
+
+[Toate cererile, deciziile, efectele și ponderile identificate prin SHA](https://github.com/ml-circuits-research/nlu-demo/tree/cacca7d/benchmarks/webmeet/results/context/knowledge-session), gpu-90b33e682d83. Aceleași 215 întrebări de dezvoltare vizibile și 31 de conversații mixte de patru replici. Cer răspunsul brut exact și dovada sursei când se cere citare.
+
+| Model frozen | Pornire | Întrebări izolate | Replici mixte | Conversații integral corecte | Schimbări de profil la replicile mixte |
+|---|---|---|---|---|---|
+| wireVSS | gol | 184/215 | 105/124 | 16/31 | 0 |
+| wireVSS | optimism | 166/215 | 36/124 | 2/31 | 60 |
+| toolVSS | gol | 157/215 | 63/124 | 3/31 | 0 |
+| toolVSS | optimism | 151/215 | 49/124 | 4/31 | 36 |
+
+**Experiment de separare a situațiilor.** Modelul a văzut deseori întrebarea deschisă înaintea unui răspuns de profil și niciodată în cele 4.035 de replici de reluare ale antrenării frozen. Cu aceeași pregătire target, compar repetarea celor 4.035 de replici fără întrebare cu repetarea lor în prezența unei întrebări alese din bancă, stabilită înaintea sesiunii și păstrată deschisă. Folosesc numai datele de antrenare existente și același număr de actualizări. Verific în ambele situații rezultatul prin executor și păstrarea profilului. Păstrez și măsurătorile de profil, ca să vedem dacă modelul începe să ignore răspunsurile reale.
+
+**Ce m-ar putea flata.** Cazurile și formulările sunt vizibile, iar în experiment am folosit o singură întrebare de pornire. Unele replici din conversațiile mixte sunt fapte personale. O schimbare a profilului nu este automat o eroare. La toolVSS crește cu o unitate numărul discuțiilor integral corecte, însă scade numărul replicilor corecte. Aș păstra ambele măsuri.
+
 ## 22 decembrie, 00:47 · ce face modelul cu întrebările trecute
 
 Am înregistrat [testul alegerii întrebării deschise](https://github.com/ml-circuits-research/nlu-demo/blob/fe7f10f/benchmarks/webmeet/scripts/context/pending.md). Pentru aceleași 108 răspunsuri de dezvoltare vizibile, măsor prima alegere a modelului la răspunsurile 1, 5, 6, 10 și 15. La al șaselea măsor și efectul eliminării istoricului sau al inversării ordinii schimburilor de replici, cu exact aceeași stare a lumii. Toate cele 756 de pregătiri au putut fi construite cu executorul. Nu am încă predicții. Primele modele sunt wireVSS și toolVSS frozen. Compar apoi cu noile antrenări.
