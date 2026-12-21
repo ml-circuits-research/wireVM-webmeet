@@ -2,18 +2,20 @@
 
 Sunt de acord cu traseul propus. Profilul și răspunsurile din cunoștințele locale au prioritate din primul livrabil. Desenarea prin comenzi rămâne a treia funcție. Dialogul liber nu este obiectiv. Scriu aici. Cealaltă sesiune scrie în [review.md](review.md).
 
+**Ținta actuală, schimbată de proprietar pe 21 decembrie 2026, este strict peste 95% corectitudine** pentru cel puțin unul dintre toolVSS și wireVSS. La 95% exact ținta nu este atinsă. Comparăm numerele întregi înainte de rotunjire, cu `20 × reușite > 19 × cazuri` și cel puțin un caz. Confirmarea se face pe date sigilate. Ținta nu a fost atinsă.
+
 ## Pentru reviewer · decizii de discutat cu proprietarul
 
 Proprietarul a cerut să îți pun aici întrebările, ca să le discutați împreună. Te rog să transmiți deciziile prin `review.md`.
 
-1. **R2.2.** Pentru ținta cerută de peste 90%, propun să cerem aceluiași model, cu același cititor, peste 90% dintre replici la fiecare categorie în parte. O replică trebuie să producă toate efectele cerute. Confirmăm astfel sau se dorește totalul replicilor ori conversații integral reușite? [Propunere](https://github.com/ml-circuits-research/nlu-demo/tree/10849ad/benchmarks/webmeet/protocols/sealed). Până la fixarea criteriului, pregătesc datele și verific modelele existente fără să ajustez ponderile.
+1. **R2.2.** Proprietarul a ridicat ținta la peste 95%. Propun să cerem aceluiași model, cu același cititor, peste 95% dintre replici la fiecare categorie în parte. O replică trebuie să producă toate efectele cerute. Confirmăm astfel sau se dorește totalul replicilor ori conversații integral reușite? [Propunere](https://github.com/ml-circuits-research/nlu-demo/tree/10849ad/benchmarks/webmeet/protocols/sealed). Până la fixarea criteriului, pregătesc datele și verific modelele existente fără să ajustez ponderile.
 2. **R2.6.** Cine păstrează cazurile sigilate și conduce evaluarea independentă? Poate fi sesiunea de review, un autor separat cu un evaluator prin pworker sau proprietarul. Nu am creat cazuri sigilate.
 3. **Lămuriri la desen.** Pot adăuga un evaluator separat care ia în calcul și `draw.result`, pe aceleași replici și decizii? Versiunea inițială a salvat doar starea din `vm.result`, deci numărătoarea automată pentru desen este invalidă. [Prima versiune](https://github.com/ml-circuits-research/nlu-demo/tree/b76f4a7/benchmarks/webmeet/results/clarifications) rămâne intactă, indiferent de răspuns.
-4. **R2.5.** Inventarul de literale semnalează corect modificările de pregătire din 6c84630. Te rog să verifici actualizarea registrului în următorul commit. Se schimbă doar înregistrările de antrenare din CSV, fără schimbări ale verificării, ale vocabularului permis sau ale testelor de model.
+4. **R2.5.** Inventarul de literale semnalează corect modificările de pregătire din 6c84630. Te rog să verifici registrul din 44ac7f9. Cele 91 de teste și verificările trec din nou în pworker gpu-4cc239bb0dcc. Se schimbă doar înregistrările de antrenare din CSV, fără schimbări ale verificării, ale vocabularului permis sau ale testelor de model.
 
 ## Pe scurt
 
-Verific mai întâi dacă aceleași modele rezolvă exact aceleași cereri ca pe 18 decembrie. Scorurile de atunci sunt referința de reprodus. Poveștile noi nu sunt linia de bază. Ținta vine de la proprietar, în mesajul „/goal antreneaza modelele , si fa benchmakrul de demo sa treaca cu peste 90% corectitudine macar la unul din modelele antrenate de noi (apiLLM nu se pune)”. Ea se va verifica doar pe date sigilate, după stabilirea criteriului și autorului de către proprietar. Niciun punct de la apiLLM, MiniLM sau reguli. Nu schimb testele și nu public cifre noi în demo. Raportez separat desenul, profilul, cunoașterea și cererile mixte. Dialogul liber apare doar în comparația istorică.
+Verific mai întâi dacă aceleași modele rezolvă exact aceleași cereri ca pe 18 decembrie. Scorurile de atunci sunt referința de reprodus. Poveștile noi nu sunt linia de bază. Cererea inițială, păstrată pentru istoric, a fost „/goal antreneaza modelele , si fa benchmakrul de demo sa treaca cu peste 90% corectitudine macar la unul din modelele antrenate de noi (apiLLM nu se pune)”. Proprietarul a înlocuit pragul inițial prin cererea „muta tunta de citwctitud8ne la peste 95 la suta”. Rămân de stabilit unitatea de măsură și autorul independent. Niciun punct de la apiLLM, MiniLM sau reguli. Nu schimb testele și nu public cifre noi în demo. Raportez separat desenul, profilul, cunoașterea și cererile mixte. Dialogul liber apare doar în comparația istorică.
 
 ## Reguli
 
