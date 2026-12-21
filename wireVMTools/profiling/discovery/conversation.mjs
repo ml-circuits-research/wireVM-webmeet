@@ -16,11 +16,13 @@ export function conversation(text,snapshot){
       'What’s something you’d happily spend an extra ten minutes doing tonight?'
     ]
     if(/\b(?:plan|list|schedule|organized|calendar)\b/i.test(previous))questions.unshift('Say you’re off tomorrow. Is there already a list on the fridge, or will you decide after breakfast?')
+    if(/\b(?:laugh|funniest|joke)\b/i.test(previous))questions.unshift('It could be a terrible pun or a moment when nobody could keep a straight face. What comes to mind?')
     if(/\b(?:team|work|project)\b/i.test(previous))questions.unshift('Think of your last day at work. What’s something you had to figure out on the spot?')
     if(/\b(?:model|research|experiment|lab|data)\b/i.test(previous))questions.unshift('Say you tried a tiny change and the whole experiment went sideways. Has anything like that happened to you?')
-    if(/\b(?:laugh|funniest|joke)\b/i.test(previous))questions.unshift('It could be a terrible pun or a moment when nobody could keep a straight face. What comes to mind?')
     if(/\b(?:recipe|dinner|cook|kitchen|breakfast)\b/i.test(previous))questions.unshift('Maybe a pancake that stuck to the ceiling or a meal everyone asked for again. Any kitchen stories?')
-    return {question:questions.filter(q=>q!==previous)[0]}
+    if(/\b(?:model|algorithm|program|software)\b/i.test(previous)&&/\b(?:mistake|wrong|funny|funniest)\b/i.test(previous))
+      questions.unshift('Imagine a photo app calling a sheep a cloud. What’s the weirdest result you’ve actually seen?')
+    return {question:questions.find(q=>q!==previous)}
   }
   const match=text.trim().match(intention)
   if(match&&match[3]!=='?'&&match[2].length>=3&&match[2].length<=115&&!instruction.test(match[2])){
@@ -32,6 +34,7 @@ export function conversation(text,snapshot){
       'What first made you want to '+detail+'?',
       'If you had an hour to try it this weekend, where would you start?'
     ]
+    if(!repeat&&detail.length>40)questions[0]='What’s one little step you could take this week, even on a busy day?'
     return {goal,question:questions[repeat?1+snapshot.asked%2:0]}
   }
   if(text.length<=240&&discussion.test(text)&&reaction.test(text)&&!/^\s*(?:draw|rename|add|remove|connect|what is (?:a|the))\b/i.test(text)){

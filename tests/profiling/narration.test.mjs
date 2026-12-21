@@ -137,3 +137,16 @@ test('an unfinished anecdote gets a concrete follow-up and a different second in
   assert.match(reply('And then it was a total mess.',state),/then what happened/)
   assert.deepEqual(state.evidence,[])
 })
+
+test('a short disclosed scene can lead a follow-up without becoming a permanent quote',async()=>{
+  const {sceneQuestion}=await import('../../wireVMTools/profiling/discovery/scenes.mjs')
+  const s=fresh()
+  const example='Last summer I built my own canoe. It was the first thing I had made without a pattern.'
+  const q=sceneQuestion(example,s)
+  assert.match(q,/Last summer I built my own canoe/)
+  s.asked.push({text:q})
+  assert.equal(sceneQuestion(example,s),undefined)
+  assert.equal(sceneQuestion('My friend said I build canoes when she came over to visit us last spring.',fresh()),undefined)
+  assert.equal(sceneQuestion('I kept a private folder where I wrote my first series of short stories.',fresh()),undefined)
+  assert.doesNotMatch(reply('I am used to traveling alone and making all the arrangements myself.')??'',/as a child|sound or a smell/)
+})

@@ -1,3 +1,4 @@
+import {sceneQuestion} from './scenes.mjs'
 // Wording is grounded in the visible user message. A topic can guide the next
 // question even if the detector has too little evidence to update a chart.
 const clean=s=>s.toLowerCase().replaceAll('’',"'").replace(/\b([a-z]{2,})in'(?=\s|$|[.,!?])/g,'$1ing')
@@ -146,7 +147,7 @@ function storyQuestions(add,line,specific){
     add('Oh no. What did you do first when you realized what had happened?')
     add('And then what happened?')
   }
-  if(/\b(?:when i was (?:a kid|little|young)|growing up|as a child|childhood|used to)\b/.test(line))
+  if(/\b(?:when i was (?:a kid|little|young)|growing up|as a child|childhood|i used to|we used to)\b/.test(line))
     add('What’s one tiny detail you still remember, like a sound or a smell?')
   if(/\b(?:for the first time|my first|first ever)\b/.test(line)){
     if(/\b(?:boss|office|job|shift|client|customer|paycheck)\b/.test(line))
@@ -186,12 +187,16 @@ export function listener(){
         contrast=!!options.length
       }
     }else add(decline)
-    if(factualAbsence.test(line)&&records.some(r=>r.value<0)&&!negative.test(line)){
+    if(factualAbsence.test(line)&&records.some(r=>r.value<0&&r.group==='business')&&!negative.test(line)&&!specific){
       add('Who usually takes care of that, if it comes up?')
       add('What part would you be curious to try once?')
     }
     if(!contrast)momentQuestions(add,line,person,specific,pending)
     if(!pending&&!contrast)storyQuestions(add,line,specific)
+    if(!options.length&&!person&&!pending&&!contrast){
+      const question=sceneQuestion(text,state)
+      if(question)add(question)
+    }
     add(pool.find(s=>s.priority>=4)?.question)
     if(person&&/\b(?:teach|taught|teaching|helping|showing) (?:my|our|him|her|them)\b/.test(line))add('What’s the last thing your '+person+' asked that made you stop and think?')
     if(person&&event){
