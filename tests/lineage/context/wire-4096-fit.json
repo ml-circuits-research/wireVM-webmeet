@@ -1,0 +1,42 @@
+{
+  "config": {
+    "positions": 4096,
+    "source": "a1fe65968253c1482b673fd6d7dd79594d1131515f25265b4454f229381895a3",
+    "data": "115d02144750bcb7821142e2ef2ab57d6947e980036bb10b548fe392a107249c",
+    "seed": 731,
+    "passes": 3,
+    "lr": 5e-05,
+    "trainCounts": {
+      "0": 128,
+      "230": 32,
+      "480": 32,
+      "1000": 32,
+      "2000": 32
+    },
+    "lengths": [
+      25,
+      4055
+    ]
+  },
+  "log": [
+    {
+      "epoch": 1,
+      "decisions": 512,
+      "trainLoss": 0.46216691634617746,
+      "elapsed": 56.807087916000455
+    },
+    {
+      "epoch": 2,
+      "decisions": 512,
+      "trainLoss": 0.07118888315744698,
+      "elapsed": 58.77957892699487
+    },
+    {
+      "epoch": 3,
+      "decisions": 512,
+      "trainLoss": 0.014684745809063315,
+      "elapsed": 60.80698665700038
+    }
+  ],
+  "sha256": "6d46d1e0fef59d32b7941e9861cccb937c43bad7d6e37eb2f774c593b19b4a95"
+}
