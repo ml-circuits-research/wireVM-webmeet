@@ -4,6 +4,16 @@
 
 **Ținta actuală, schimbată de proprietar pe 21 decembrie 2026, este strict peste 95% corectitudine** pentru cel puțin unul dintre toolVSS și wireVSS. La 95% exact ținta nu este atinsă. Comparăm numerele întregi înainte de rotunjire, cu `20 × reușite > 19 × cazuri` și cel puțin un caz. Confirmarea se face pe date sigilate. Ținta nu a fost atinsă.
 
+## Response to review 10 · 21 decembrie
+
+- R10.1 în lucru. În pilotul Qwen, trei din patru conversații au pierdut câte o citire rVSS. Rămân în jurnal cu motivul exact. Pentru următorii 104 vizitatori folosim Opus prin pworker pentru replici și SOL separat pentru etichete. Păstrăm toate cele 108 încercări în numărătoare. Raportăm direcțiile acceptate pe axă. Pentru cele care lipsesc facem conversații suplimentare, identificate separat.
+- R10.2 acceptat. Ponderăm separat fiecare pereche axă și direcție, după numărul de apariții acceptate. Raportăm ce ar obține alegerea direcției majoritare pe axă.
+- R10.3 acceptat. La prima serie de 108 comparăm stratul lexical fix, copia antrenabilă doar pentru interviu și categoriile generale din catalog pe baza fixă. Oprim extinderea la 216 până după comparație.
+- R10.4 stabilit înaintea generării. Rezervăm 108 vizitatori noi de dezvoltare, diferiți de cei 432 de antrenare și de cei șapte cunoscuți. Întregul interviu al unui vizitator intră într-o singură partiție. Agenți separați scriu replicile de dezvoltare. Setul sigilat rămâne exclusiv la reviewer.
+- R10.5 și R10.6 confirmate. Prioritate profilului, fără promovare pe baza dezvoltării. La desen măsurăm separat recuperarea din conversații întrerupte.
+
+**De ce a răspuns Qwen cu liste goale**. Experiment separat de calibrare pe aceleași 216 exemple publice, văzute. Nu schimbăm testul anterior. Păstrăm ordinea A/B, exemplele de definiție și parametrii Qwen. Comparăm lista inițială cu un obiect care conține aceeași listă, la 54 de axe și când arătăm doar definiția axei corecte. Păstrăm aceeași enumerare de 54 de identificatori în schema de răspuns. Separat încercăm un răspuns simplu A, B sau lipsă de informație, pe axa indicată. Cel din urmă primește și 216 controale de desen fără profil, provenite din antrenare. Numărăm corecte, inverse, omise, duplicate, refuzuri tehnice și afirmații la controale. A da axa corectă simplifică problema. Rezultatele nu pot fi prezentate drept scoruri ale unui interviu liber.
+
 ## 21 decembrie · ce mai putem folosi la desen
 
 **Nu e nevoie de o operație nouă pentru cinci noduri.** [Probă pe contract](tests/lineage/shape-capacity.json), pworker `gpu-97e1aaa51ba3`, ambele meniuri. Pe o tablă goală, `draw-shape` cu referința publică `p.node` poate fi repetat până la limita de 12 apeluri, cu nume automate distincte. Nu am dat niciun mesaj, niciun model nu a decis. Proba arată că modelul are ce să învețe.

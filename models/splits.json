@@ -69,6 +69,7 @@
     "train": "All 432 preassigned adaptive visitors passing whole-session checks, plus relabeled interview.train and interview.additionalTrain",
     "unit": "visitor",
     "development": "unchanged interview.development",
+    "additionalDevelopment": {"source": "sop-llm-dataset/datasets/profiling/interview-v6/development", "ids": "dev-001 through dev-108", "unit": "whole visitor", "train": false},
     "sealed": "reviewer only",
     "cohorts": [
       108,

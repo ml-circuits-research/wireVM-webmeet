@@ -28,3 +28,7 @@ The owner-requested recovery at 37df9e28 includes the dependencies needed to int
 ## Training annotation via the owner's designated SOL worker
 
 The owner authorized SOL agents to prepare training data. Use the registered pworker route openai-sol only for the training label task and its calibration on the published axes. Source texts come from sop-llm-dataset. No user messages, sealed material, VSS predictions, or credentials are sent. The rater never judges the benchmark, writes visitor replies for this experiment, or runs in the demo. Record the returned model, request count and job IDs with the labels.
+
+## Fictional development and training interviews
+
+The owner authorized Opus and SOL through pworker. The declared anthropic-opus worker writes fictional training replies only, given the public question, fictional brief and preceding fictional turns. SOL annotates the anonymous replies through its existing pworker job. Neither grades the VSS benchmark. Independent Codex agents author the additional development replies, outside the training split. No service receives private user data or a sealed item.
