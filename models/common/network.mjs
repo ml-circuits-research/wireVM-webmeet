@@ -34,7 +34,7 @@ async function network(files,wasm,config,architecture,{trace,alpha}){
   const stride=argumentWidth(config)
   if(tensors['role.weight']?.shape[0]!==stride*config.ops.length||
      tensors['op.weight']?.shape[0]!==config.ops.length)throw Error('Action dimensions disagree with contracts')
-  if(tensors.pos&&tensors.pos.shape[0]!==config.positions)throw Error('Mismatched position table')
+  if(mode==='wireVSS'&&tensors['pos.weight']?.shape[0]!==config.positions)throw Error('Mismatched position table')
   if(files.has('order.json'))throw Error('External score adjustments are not supported')
   if(dataset!==config.dataset)throw Error('Incompatible editor catalog')
   const math=await tensorsFor(wasm,tensors,body)
