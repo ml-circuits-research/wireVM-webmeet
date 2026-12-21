@@ -1,0 +1,41 @@
+{
+  "train": {
+    "targets": {
+      "common": 864502,
+      "identity": 2808,
+      "implicit": 648,
+      "knowledge": 2406,
+      "paired": 687
+    },
+    "total": 871051,
+    "byScope": {
+      "includesMisc": 187641,
+      "verified": 672557,
+      "weak": 10853
+    },
+    "sha256": "ab23d29ede7604e38a4701ae2ada90001c11ee8bddf8b5959441763e18f113bd"
+  },
+  "dev": {
+    "targets": {
+      "common": 19703,
+      "identity": 468,
+      "implicit": 108,
+      "knowledge": 250,
+      "paired": 75
+    },
+    "total": 20604,
+    "byScope": {
+      "includesMisc": 2100,
+      "verified": 18504
+    },
+    "sha256": "a1f3dba3dcbcc3a10607319beb7fcdcad41d71bc6d9f67aaca6de5522824affa"
+  },
+  "presentations": {
+    "common": 864502,
+    "identity": 20534,
+    "implicit": 4739,
+    "knowledge": 10969,
+    "paired": 3291
+  },
+  "total": 904035
+}
