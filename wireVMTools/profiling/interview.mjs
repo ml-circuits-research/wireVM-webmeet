@@ -1,0 +1,86 @@
+// Typed transactions for interview responses. No visitor prose enters this module.
+import {compileState,SOPWorldInstance,validateWire} from '../common/sop-world-instance.mjs'
+import {wire,get,ref,atom,str} from '../common/wires.mjs'
+import {parse} from '../common/parser.mjs'
+const check=(ok,why)=>{if(!ok)throw Error(why)}
+const types=s=>parse(s).filter(w=>w.type==='core.type').map(w=>w.attrs.of[0])
+export function interviewTools({base,ops,state,constants,bank},available=bank){
+  const operations=types(ops)
+  const schema=compileState([base,state,ops],{state:types(state),calls:operations})
+  const catalog=[...SOPWorldInstance.fromSOP(schema,constants),...bank.map(a=>
+    wire('axis.'+a.id,'profile.axis',str('key',a.id),str('group',a.group)))]
+  const initial=new SOPWorldInstance(schema,catalog)
+  const items=new Map(bank.map(a=>[a.id,a]))
+  function snapshot(world=initial){
+    const past=new Set(world.select('profile.retraction').map(w=>get(w,'observation')))
+    const observations=world.select('profile.observation').filter(w=>!past.has(w.id)).map(w=>({
+      id:w.id,axis:get(world.get(get(w,'axis')),'key'),score:Number(get(world.get(get(w,'score')),'value')),
+      turn:+get(w,'turn'),basis:get(w,'basis'),source:get(w,'source')?get(world.get(get(w,'source')),'wire'):null,answer:get(w,'answer')}))
+    const axes={}
+    for(const a of bank){
+      const active=observations.filter(o=>o.axis===a.id)
+      if(active.length)axes[a.id]=active.reduce((n,o)=>n+o.score,0)/active.length
+    }
+    const questions=world.select('profile.question').map(q=>{
+      const axis=get(world.get(get(q,'axis')),'key')
+      const reply=world.select('profile.answer',{question:q.id})[0]
+      return {id:q.id,turn:+get(q,'turn'),axis,prompt:get(q,'prompt'),status:reply?get(world.get(get(reply,'status')),'kind'):null}
+    })
+    return {observations,axes,questions}
+  }
+  function next(world,action){
+    const {axes,questions}=snapshot(world)
+    const last=questions.at(-1)
+    const used=new Set(questions.map(q=>q.axis))
+    const latest=world.select('profile.observation').at(-1)
+    const group=latest&&get(world.get(get(latest,'axis')),'group')
+    const pool=available.filter(a=>!used.has(a.id))
+    const rank=a=>[Number(Object.hasOwn(axes,a.id)),
+      Number(action==='switch'?a.group===items.get(last?.axis)?.group:a.group!==group),
+      questions.filter(q=>items.get(q.axis).group===a.group).length]
+    return pool.sort((a,b)=>{
+      const x=rank(a),y=rank(b)
+      for(let i=0;i<x.length;i++)if(x[i]!==y[i])return x[i]-y[i]
+      return 0
+    })[0]
+  }
+  function execute(world=initial,turn,sources,calls){
+    check(Number.isInteger(turn)&&turn>=0,'Invalid interview turn')
+    const memory=new Map([...world,...sources].map(w=>[w.id,w]))
+    const added=[],used=new Set()
+    let answer,question
+    const put=w=>{added.push(w);memory.set(w.id,w);return w.id}
+    const id=k=>'profile.'+k+'.'+turn+'.'+added.length
+    const at=atom('turn',turn)
+    for(const {type,args} of calls){
+      check(operations.includes(type),'Unknown interview operation')
+      const call=wire(id('call'),type,...Object.entries(args).map(([k,v])=>ref(k,v)))
+      validateWire(schema,call,memory)
+      const {axis,source,score}=args
+      if(type==='tool.profile-observe'||type==='tool.profile-infer'){
+        const span=memory.get(source)
+        if(type==='tool.profile-observe')check(+get(span,'turn')===turn&&sources.includes(span),'Stale observation source')
+        check(!used.has(axis)&&!world.select('profile.observation',{turn:String(turn),axis}).length,'Repeated score for this turn')
+        used.add(axis)
+        if(source&&!world.select('profile.source').some(w=>w.id===source)&&!added.includes(span))put(span)
+        put(wire(id('observation'),'profile.observation',at,ref('axis',axis),ref('score',score),...source?[ref('source',source)]:[],
+          atom('basis',type==='tool.profile-observe'?'stated':'inferred'),...answer?[ref('answer',answer)]:[]))
+      }else if(type==='tool.profile-retract'){
+        check(![...world,...added].some(w=>w.type==='profile.retraction'&&get(w,'observation')===args.observation),'Already retracted')
+        put(wire(id('retraction'),'profile.retraction',at,ref('observation',args.observation)))
+      }else if(type==='tool.profile-close'){
+        check(!answer&&!world.select('profile.answer',{question:args.question}).length&&
+          +get(world.get(args.question),'turn')<turn,'Question already closed or not yet asked')
+        answer=put(wire(id('answer'),'profile.answer',at,ref('question',args.question),ref('status',args.status)))
+      }else if(type==='tool.profile-ask'){
+        check(!question,'Repeated interview question')
+        const chosen=next(world.patch('state',{put:added}),get(memory.get(args.action),'kind'))
+        check(chosen,'No unused question in the bank')
+        question=chosen.question
+        put(wire(id('question'),'profile.question',at,ref('axis','axis.'+chosen.id),str('prompt',question)))
+      }
+    }
+    return {world:world.patch('state',{put:added}),added,question}
+  }
+  return {operations,schema,initial,snapshot,execute}
+}

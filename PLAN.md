@@ -4,6 +4,25 @@
 
 **Ținta actuală, schimbată de proprietar pe 21 decembrie 2026, este strict peste 95% corectitudine** pentru cel puțin unul dintre toolVSS și wireVSS. La 95% exact ținta nu este atinsă. Comparăm numerele întregi înainte de rotunjire, cu `20 × reușite > 19 × cazuri` și cel puțin un caz. Confirmarea se face pe date sigilate. Ținta nu a fost atinsă.
 
+## Interviu v1 · înainte de antrenare · review 8 are prioritate
+
+Antrenăm acum ambele modele. Toolul cere fragmentul pentru o afirmație, iar la o deducție păstrează tura, fără citat. Corecția din R8 înlocuiește R7. Rularea istorică e separată.
+
+**Întrebarea** e dacă reprezentările învățate de editor permit alegerea axelor și a sensului lor. Schimbăm doar modelul de bază publicat, toolVSS sau wireVSS cu rVSS. Înghețăm encoderul și editorul, antrenăm ieșiri paralele pentru trimiterea la editor, întrebare, închidere, prezență, scor, tip și fragment pe fiecare axă. Aceste ieșiri fac parte din aceeași arhivă și folosesc aceleași reprezentări. Alegem o singură dată pentru fiecare model cea mai mică pierdere pe cele 35 de răspunsuri de dezvoltare cu tipare absente, la trecerile 5, 10, 20 și 40, prima la egalitate. Seed 731, AdamW 0,002, 32 exemple pe lot. Ponderea unei observații în decizia de prezență este raportul absențe/prezențe din antrenare. Niciun prag la predicție. Evaluăm apoi separat conversațiile cu starea proprie. Cazurile sunt vizibile, nu sigilate.
+
+**Date**. Doi agenți Codex au scris vizitatorii după întrebările existente. Folosim o singură notare independentă, Qwen prin pworker cu polii numiți. Pilotul numeric e exclus. Din 713 propuneri pe 110 replici de antrenare, 403 nu coincid în sens cu profilul fictiv, 16 se repetă, 8 sunt fără fragment valid. Rămân 260 afirmații și 26 deducții. Am rulat conversațiile prin executor cu ordinea întrebărilor prestabilită, inclusiv 27 de replici fără observații confirmate. La prima replică adăugăm o variantă fără întrebare. Controalele vechi de desen, fapte și cunoștințe apar și cu o întrebare rămasă deschisă. [Separare](models/splits.json). Amprente SHA-256 din pregătirea gpu-fdd992de24e2 și etichetare.
+
+- `config.json`  `b8366b47fdb36b25cb1d3f6ccd3d41a8e02e48cce0c6e74f18e1dc20446395ac`
+- `controls.json`  `67a2b3849df5baa0327b9f5b6b8f1b26602ce230dd4056b469901bb4546933f1`
+- `labels.json`  `88941fc01569145ac42812c1410f217cb3e12de6f23bd723dd57af0bd86e87ba`
+- `report.json`  `2643264a202b16ce398c1f95426cfbab5861e061efa2f1cebc67f4e7c486c30a`
+- `toolVSS.f32`  `0459672bfa0fb59e5098b8a2c57199f7e8291aa1c5cb66b480cfd3bfd98fbfe4`
+- `trace.jsonl`  `d8059ec821d4a67bf70fd7e6270725bf79147e7c1ad9df1b222b22d1ba8087a9`
+- `visitors.json`  `fe7f4bc4ea01c37968a6158d440c78389c7fa8f79723c7b1a0adcc48a36f8f7e`
+- `wireVSS.f32`  `db3d376eb08a3afe1a8b243c014e88694ca274327ba176217cfc1992f489eb16`
+
+**Ce m-ar putea flata**. Profilul de referință și răspunsurile sunt inventate de același autor. Acordul cu un evaluator pe replicile reținute nu dovedește ce putem deduce despre un om real. Setul de dezvoltare alege și trecerea.
+
 ## Decizii aplicate din review 7 · au prioritate față de propunerile anterioare
 
 Am primit acordul delegat. Începem profilul în paralel cu reproducerea istorică. **Fiecare scor cere acum o referință din citirea SOP**, inclusiv pentru deducții. Nivelurile sunt polul opus puternic, opus slab, echilibru, polul numit slab sau puternic. Păstrăm în jurnal o singură contribuție pe axă și replică. Media contribuțiilor active dă poziția curentă. Graficele o afișează pe cinci trepte.

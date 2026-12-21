@@ -1,0 +1,48 @@
+"""Freeze interview splits and original non-interview controls. No sealed cases."""
+from pathlib import Path
+import sys, json, runpy, os, contextlib, io
+from collections import Counter
+from hashlib import sha256
+ROOT=Path(__file__).resolve().parents[3]
+sys.path.insert(0,str(ROOT/'models/common/training'))
+from data import training_groups,PIN
+home=ROOT.parent/'sop-llm-dataset/datasets/profiling/interview-v1'
+out=Path(sys.argv[1])
+out.mkdir(parents=True,exist_ok=False)
+sys.argv=['pattern',os.devnull,os.devnull]
+with contextlib.redirect_stdout(io.StringIO()):
+    pattern=runpy.run_path(str(ROOT/'tools/pattern-overlap.py'))['pattern']
+def digest(s):return sha256(s.encode()).hexdigest()
+def load(path):
+    for f in sorted(home.glob(path)):
+        for row in f.read_text().splitlines():yield json.loads(row)
+
+visitors=list(load('agent-*.jsonl'))
+assert len({r['id'] for r in visitors})==len(visitors)
+syntax={r['input']:r['syntax'] for r in load('syntax/*.jsonl')}
+assert len(syntax)==sum(len(v['turns']) for v in visitors)
+seen=set()
+controls=[]
+groups=Counter()
+for group in training_groups(['diagram','profiling','knowledge'],['train']):
+    if group[0]['source'] in PIN['weak_labels']:continue
+    for r in group:seen.add(pattern(r['text']))
+    r=group[0]
+    if r.get('example')=='context':continue
+    cap='diagram' if 'tool.draw-' in r['calls'] else 'knowledge' if 'tool.knowledge-' in r['calls'] else 'fact'
+    if groups[cap]>=64:continue
+    groups[cap]+=1
+    controls.append(dict(source=r['source'],session=r['session'],turn=r['turn'],cap=cap,syntax=r['syntax'],input=digest(r['text'])))
+for v in visitors:
+    assert len(v['reference'])==54 and all(1<=x<=5 for x in v['reference'].values())
+    for t in v['turns']:
+        t['input']=digest(t['say'])
+        t['syntax']=syntax[t['input']]
+        if v['split']=='train':seen.add(pattern(t['say']))
+for v in visitors:
+    for t in v['turns']:t['unseen']=pattern(t['say']) not in seen
+for name,rows in [('controls',controls),('visitors',visitors)]:
+    content=json.dumps(rows,separators=(',',':'))+'\n'
+    (out/(name+'.json')).write_text(content)
+    print(name,len(rows),digest(content))
+print(groups,Counter((v['split'],t['unseen']) for v in visitors for t in v['turns']))

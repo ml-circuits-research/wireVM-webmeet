@@ -21,6 +21,45 @@
     ]
   },
   "excluded": ["sop-llm-dataset/datasets/*/joint-v1"],
+  "interview": {
+    "source": "sop-llm-dataset/datasets/profiling/interview-v1",
+    "unit": "visitor",
+    "train": [
+      "data-001",
+      "data-002",
+      "data-003",
+      "data-004",
+      "data-006",
+      "data-007",
+      "data-008",
+      "data-010",
+      "data-011",
+      "data-012",
+      "transfer-001",
+      "transfer-002",
+      "transfer-004",
+      "transfer-005",
+      "transfer-006",
+      "transfer-008",
+      "transfer-009",
+      "transfer-010",
+      "transfer-012",
+      "transfer-013",
+      "transfer-014",
+      "transfer-015"
+    ],
+    "development": [
+      "data-005",
+      "data-009",
+      "data-013",
+      "transfer-003",
+      "transfer-007",
+      "transfer-011",
+      "transfer-016"
+    ],
+    "sealed": "Held by the reviewer. No access by the trainer.",
+    "controls": "First 64 eligible train sessions per capability, as specified in models/profiling/interview/select.py"
+  },
   "newConversations": [],
   "sealed": {"owner": null, "commitment": null, "rubric": null, "readableByTrainer": false}
 }
