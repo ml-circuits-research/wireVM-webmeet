@@ -23,7 +23,7 @@ The following measurements use rVSS, native browser spelling and the existing ch
 
 [Inputs, replays and audit](https://github.com/ml-circuits-research/nlu-demo/tree/main/benchmarks/webmeet/model-only) · [Earlier drawing rubric and raw runs](https://github.com/ml-circuits-research/nlu-demo/tree/main/benchmarks/webmeet/credibility/drawing-results/5a10a668d5c46618/off)
 
-The earlier 32-conversation drawing rubric passes 2/32 for wireVSS and 0/32 for toolVSS. It can credit unchanged boards and undo checks on already empty boards. Treat that as a historical comparison only. The old roughly 60-point composite combined a separate profile detector, an LLM judge, restraint and drawing. There is no current human comparison or comparable overall score. Do not pool these denominators.
+The earlier 32-conversation drawing rubric passes 2/32 for wireVSS and 0/32 for toolVSS. It can credit unchanged boards and undo checks on already empty boards. A stricter rescore removes rejected replies and undo with no real change. Only the Library colour-and-undo conversation passes for wireVSS (1/32), with none for toolVSS (0/32). This is a post-hoc diagnostic. The old roughly 60-point composite combined a separate profile detector, an LLM judge, restraint and drawing. There is no current human comparison or comparable overall score. Do not pool these denominators.
 
 ## 1. Establish the ceiling before optimizing
 

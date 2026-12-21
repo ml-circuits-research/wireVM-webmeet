@@ -4,9 +4,18 @@ import {valueObserver} from './value-observations.mjs'
 import {attachLibrary} from './library-acts.mjs'
 import {compileMenu} from './policy-contract.mjs'
 import {menu} from '../profiling/frames.mjs'
+import state from './state-profile.mjs'
 
 export async function restoreMenu(text,arm,parse,lemmatiseWord,SQL,read,tools=support){
   const data=JSON.parse(text,(_,v)=>v?.__map?new Map(v.__map):v?.__set?new Set(v.__set):v)
+  // A released policy can have an older copy of the document schema.
+  // Merge optional view fields without changing its learned call menu.
+  for(const profile of [data.catalog?.sessionProfile,data.host?.sessionProfile]){
+    const view=profile?.fields?.['draw.view']
+    if(view)for(const [key,slot] of Object.entries(state.fields['draw.view'])){
+      if(!slot.required&&!Object.hasOwn(view,key))view[key]=structuredClone(slot)
+    }
+  }
   if(arm==='baseline'){
     tools.install(data.catalog)
     return {host:data.catalog,parse,tools}

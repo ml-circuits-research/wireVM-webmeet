@@ -66,6 +66,9 @@ export function intent(board,gesture){
   if(f.shape)parts.push(L.turn+name+L.into+article(f.shape==='rounded'?L.roundedBox:f.shape))
   if(f.colour)parts.push(L.make+name+' '+f.colour)
   if(f.background)parts.push(f.background==='auto'?L.restoreTheOriginalFillOf+name:L.fill+name+L.with+f.background)
+  if(f.startcap)parts.push('Set the start marker of '+name+' to '+f.startcap)
+  if(f.endcap)parts.push('Set the end marker of '+name+' to '+f.endcap)
+  if(f.routing)parts.push('Set the routing of '+name+' to '+f.routing)
   if(f.style)parts.push(L.make+name+' '+f.style)
   if(f.font!=null)parts.push(f.font==='auto'?L.letTheTextIn+name+L.resizeAutomatically:L.setTheTextIn+name+L.to+pixels(f.font))
   if(f.label!=null)parts.push(f.label?(link?L.label+name+L.as:L.rename+name+L.to)+f.label:L.removeTheLabelFrom+name)
@@ -112,7 +115,7 @@ function diff(c,before,after){
         if(from[i]!==to[i]||a[k]!==o[k])list.push(k+' '+from[i]+(a[k]?'':' auto')+' → '+to[i]+(o[k]?'':' auto')+' [Δ '+signed(to[i]-from[i])+']')
       }
     }
-    for(const k of ['label','shape','colour','background','size','style','start','end','members','tail','tip','route']){
+    for(const k of ['label','shape','colour','background','size','style','start','end','members','tail','tip','route','startcap','endcap','routing']){
       if(JSON.stringify(a[k])===JSON.stringify(o[k]))continue
       const val=(map,v)=>k==='start'||k==='end'?title(map,v):k==='members'?v.map(id=>title(map,id)).join(', '):v===0?0:v||(k==='label'?'none':'auto')
       list.push(k+' '+val(old,a[k])+' → '+val(now,o[k]))

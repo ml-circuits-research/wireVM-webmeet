@@ -1,4 +1,5 @@
 // Public state and immutable transitions. All coordinates refer to the centres of nodes.
+import {endDefaults,validEnd} from './ends.mjs'
 const step=320
 const maxExtent=2**24-1 // float32 viewport retains pixel precision
 export function requireThat(valid,reason){if(!valid)throw Error(reason)}
@@ -47,7 +48,7 @@ export function add(scene,kind,name,attrs={}){
   const id='obj'+(scene.serial+1),list=nodes(scene)
   const x=kind!=='node'||!list.length?0:Math.max(...list.map(o=>o.x))+step
   const item={id,kind,label:name,colour:'grey',background:'',size:'medium',shape:'rounded',style:'solid',
-    members:[],tail:null,tip:null,route:'',start:'',end:'',x,y:0,width:0,height:0,font:0,...attrs}
+    ...(kind==='edge'?endDefaults:{}),members:[],tail:null,tip:null,route:'',start:'',end:'',x,y:0,width:0,height:0,font:0,...attrs}
   return [{...scene,objects:[...scene.objects,item],serial:scene.serial+1,revision:scene.revision+1},id]
 }
 export function initial(list){
@@ -264,6 +265,10 @@ function apply(config,scene,op,a){
   }
   if(op==='set'){
     const key=a.property,v=lower(a.value)
+    if(item.kind==='edge'&&Object.hasOwn(endDefaults,key)){
+      require(validEnd(key,v),'Unknown connector setting')
+      return change(item,{[key]:v})
+    }
     if(item.kind==='edge'&&['tail','tip','route'].includes(key)){
       if(v==='auto')return change(item,{[key]:key==='route'?'':null})
       if(key!=='route')return change(item,{[key]:number(book.compass?.[v]??v,0,359)})

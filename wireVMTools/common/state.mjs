@@ -2,6 +2,7 @@
 import {wire,atom,str,ref,get,all,object} from './wires.mjs'
 import {emptyWorld,view as conversationView} from '../profiling/facts.mjs'
 import {requireThat as check,layouts,dimensions} from '../diagram/scene.mjs'
+import {endDefaults,validEnd} from '../diagram/ends.mjs'
 import {render,verifyImage} from '../diagram/svg.mjs'
 import {SOPWorldInstance} from './sop-world-instance.mjs'
 import profile from './state-profile.mjs'
@@ -14,6 +15,7 @@ export function view(c,id,o,rev,stored=false){
     atom('x',o.x),atom('y',o.y),atom('width',w),atom('height',h),
     ...(o.font?[atom('font',o.font)]:[]),
     ...(o.tail!=null?[atom('tail',o.tail)]:[]),...(o.tip!=null?[atom('tip',o.tip)]:[]),
+    ...Object.keys(endDefaults).filter(k=>o[k]&&o[k]!==endDefaults[k]).map(k=>str(k,o[k])),
     ...(o.route?[str('route',o.route)]:[]),
     ...(o.kind==='edge'?[ref('from',o.start),ref('to',o.end)]:[]),...o.members.map(k=>ref('member',k)))
 }
@@ -52,6 +54,13 @@ function drawing(g){
     for(const k of ['x','y','width','height','font','tail','tip']){
       values[k]=get(w,k)===''&&(k==='tail'||k==='tip')?null:+get(w,k)
       check(values[k]===null||Number.isSafeInteger(values[k]),'Invalid geometry')
+    }
+    for(const [key,fallback] of Object.entries(endDefaults)){
+      const v=get(w,key,fallback)
+      if(kind==='edge'){
+        check(validEnd(key,v),'Invalid connector setting')
+        values[key]=v
+      }else check(!all(w,key).length,'Misplaced connector setting')
     }
     check(values.width>=0&&values.height>=0&&values.font>=0,'Invalid size')
     return {id,kind,label:get(w,'label'),colour:get(w,'colour'),background:get(w,'fill'),size:get(w,'size'),

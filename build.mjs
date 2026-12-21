@@ -1,4 +1,3 @@
-import {referenceData} from './scripts/reference.mjs'
 // Produce only the assets owned by WebMeet. The host keeps its readers, UI and comparison history.
 import {mkdir,readFile,readdir,writeFile} from 'node:fs/promises'
 import {join,resolve,dirname} from 'node:path'
@@ -32,11 +31,6 @@ export async function build(dest){
   }
   for(const name of Object.keys(manifest.files))await write('build/'+name,new Uint8Array(await asset(name)))
   const discovery={}
-  if(support.names.includes('knowledge')){
-    const key='wireVMTools/knowledge/reference.json'
-    await write(key,await referenceData(dataset))
-    discovery.knowledgeAssets={[key]:files[key]}
-  }
   if(support.names.includes('profiling')){
     const model='models/profiling/',world='wireVMTools/profiling/discovery/'
     const assets={'build/kernels.wasm':files['build/kernels.wasm']}

@@ -1,7 +1,5 @@
-import {referenceShelf} from './reference.mjs'
 import {wire,get,all,str,ref,atom} from '../common/wires.mjs'
 import {normalizeTerm} from '../common/knowledge-context.mjs'
-import {describe,identityGoal,primarySense} from './identity.mjs'
 
 export default {
   name:'knowledge', label:'Knowledge',
@@ -22,7 +20,7 @@ function queries(provider,descriptors){
       ...(snapshot.alias?[str('alias',snapshot.alias)]:[]),atom('more',more),atom('total',raw.length))
     const results=[batch]
     for(const row of raw)for(const field of fields){
-      if(row.type!==get(field,'kind')||!primarySense(row,field,matched))continue
+      if(row.type!==get(field,'kind'))continue
       const subjects=all(row,get(field,'subject')),values=all(row,get(field,'key'))
       if(!values.length)continue
       need(subjects.length===1&&citations[row.id]?.length,'Missing identity or citation')
@@ -50,13 +48,5 @@ function queries(provider,descriptors){
     need(lines.size,'No evidence for that field and direction')
     return wire('answer.'+call.id,'knowledge.answer',ref('by',call.id),str('text',[...lines].join(' / ')),...proofs)
   }
-  function readGoal(tx){
-    const request=identityGoal(tx)
-    if(!request)return
-    const read=describe(request,tx.mem,descriptors)
-    return {...read,request,scope:library=>({...library,
-      find:(call,inputs)=>library.find(call,inputs,read.fields),
-      answer:(call,mem)=>library.answer(call,mem,read.render)})}
-  }
-  return {find,answer,readGoal,referenceShelf}
+  return {find,answer}
 }

@@ -1,4 +1,5 @@
-import {polygon,connector,midpoint} from './geometry.mjs'
+import {capShape,endDefaults} from './ends.mjs'
+import {polygon,routesFor,midpoint} from './geometry.mjs'
 import {dimensions,measure,nodes,lookup,requireThat as check,round} from './scene.mjs'
 const escape=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const tags=(name,attrs,body='')=>'<'+name+' '+Object.entries(attrs).map(([k,v])=>k+'="'+escape(v)+'"').join(' ')+(body?'>'+body+'</'+name+'>':'/>')
@@ -18,9 +19,21 @@ function bounds(c,o){
 function extent(rects){
   return [0,1,2,3].map(i=>(i<2?Math.min:Math.max)(...rects.map(b=>b[i])))
 }
-function arrow(c,o,route){
+function marker(ends,colour,kind,n){
+  const size=Math.max(3,Math.min(18,Math.floor(n-2)))
+  const key='cap-'+kind+'-'+colour.slice(1)+'-'+size
+  if(!ends.has(key))ends.set(key,tags('marker',{id:key,markerUnits:'userSpaceOnUse',
+    markerWidth:size,markerHeight:size,viewBox:'0 0 18 18',refX:17.8,refY:9,orient:'auto-start-reverse'},
+    capShape(kind,colour)))
+  return 'url(#'+key+')'
+}
+function arrow(c,o,route,ends){
   const style=o.style==='solid'?{}:{'stroke-dasharray':o.style==='dashed'?'7 5':'2 5'}
-  let svg=tags('polyline',{points:route.join(' '),fill:'none',stroke:c.ink[o.colour],'stroke-width':3,'marker-end':'url(#arrow)',...style})
+  const start=o.startcap??endDefaults.startcap,end=o.endcap??endDefaults.endcap
+  const length=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1])/(route.length===2&&start!=='none'&&end!=='none'?2:1)
+  if(start!=='none')style['marker-start']=marker(ends,c.ink[o.colour],start,length(route[0],route[1]))
+  if(end!=='none')style['marker-end']=marker(ends,c.ink[o.colour],end,length(route.at(-1),route.at(-2)))
+  let svg=tags('polyline',{points:route.join(' '),fill:'none',stroke:c.ink[o.colour],'stroke-width':3,'stroke-linejoin':'round',...style})
   if(o.label){
     const [x,y]=midpoint(route),w=measure(c,o.label,15)+10
     svg+=box(x-w/2,y-14,w,26,'#fff','none',5)+label(o.label,x,y+5,15,'#101522')
@@ -46,10 +59,9 @@ export function render(c,scene){
   const positions=new Map(nodes(scene).map(o=>[o.id,bounds(c,o)]))
   const rects=[...positions.values()]
   const shapes=nodes(scene).map(o=>({...o,extent:dimensions(c,o),primitive:c.book.primitives[o.shape]}))
-  const routes=new Map()
-  for(const o of scene.objects)if(o.kind==='edge'){
-    const path=connector(o,shapes,c.book.outline)
-    routes.set(o.id,path)
+  const ends=new Map()
+  const routes=routesFor(scene.objects.filter(o=>o.kind==='edge'),shapes,c.book.outline)
+  for(const path of routes.values()){
     for(const [x,y] of path)rects.push([x,y,x,y])
   }
   const pad=Math.max(130,...scene.objects.filter(o=>o.kind!=='node').map(o=>measure(c,o.label,16)+50))
@@ -60,8 +72,7 @@ export function render(c,scene){
     width=Math.max(width,...scene.bars.map(([k])=>measure(c,k,16)+540))
     height+=40*scene.bars.length+40
   }
-  const parts=[tags('rect',{x,y,width,height,fill:'#fafbfd'}),
-    '<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L7 4 L0 8 Z" fill="#334155"/></marker></defs>']
+  const parts=[tags('rect',{x,y,width,height,fill:'#fafbfd'}),'']
   for(const kind of ['group','edge','node'])for(const o of scene.objects){
     if(o.kind!==kind)continue
     const stroke=c.ink[o.colour],fill=c.ink[o.background]||tint(stroke)
@@ -75,7 +86,7 @@ export function render(c,scene){
       content=box(l-18,t-18,r-l+36,b-t+60,fill,stroke,12,{'stroke-dasharray':'6 5'})+label(o.label,pair(l,r),b+29,16,text)
     }else if(kind==='edge'){
       attrs['data-from']=o.start;attrs['data-to']=o.end
-      content=arrow(c,o,routes.get(o.id))
+      content=arrow(c,o,routes.get(o.id),ends)
     }else{
       attrs['data-shape']=o.shape
       content=shape(c,o,fill,stroke,text)
@@ -88,6 +99,7 @@ export function render(c,scene){
     parts.push(tags('g',{'data-kind':'bar','data-label':k,'data-value':n},
       label(k,tx-10,ty+14,16,'#101522','end')+box(tx,ty,w,18,'#1759ab','none',2)+label(n,tx+w+10,ty+14,15,'#101522','start')))
   })
+  if(ends.size)parts[1]='<defs>'+[...ends.values()].join('')+'</defs>'
   return tags('svg',{xmlns:'http://www.w3.org/2000/svg',width,height,viewBox:[x,y,width,height].join(' ')},parts.join(''))
 }
 export function verifyImage(c,scene,svg){

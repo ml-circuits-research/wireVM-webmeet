@@ -38,6 +38,10 @@ def contracts():
     config=json.loads(locate('worlds/editor/application.json').read_text())
     assembly=json.loads((ROOT/'schemas/common/assembly.json').read_text())
     def original(name):
+        # editor-circuits-v1 predates the optional connector fields. Rebuild
+        # its exact contract, including the original browser effect table.
+        if name in ('browser/effect-profile.mjs','schemas/worlds/editor/drawing.sop'):
+            return (HERE/'archive'/Path(name).name).read_bytes()
         if name not in assembly:return locate(name).read_bytes()
         return b''.join((ROOT/p).read_bytes() for p in assembly[name])
     def stamp(files):
