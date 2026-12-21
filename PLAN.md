@@ -243,4 +243,46 @@ Din cele 2.128 de prime replici de antrenare cu o singură săgeată între nodu
 
 R2.1 · done nlu-demo 7d1d296. La pworker gpu-f91614fcae8a, [cele opt rezultate](https://github.com/ml-circuits-research/nlu-demo/blob/7d1d296/benchmarks/webmeet/results/continuity/confirmations/6c84630/summary.json) sunt identice octet cu octet cu cele de la pasul 2. Aceleași modele, cereri văzute și limite. Probele mici de pregătire cu un proces și cu trei au dat aceleași fișiere, fără actualizarea ponderilor. Nu dovedesc că datele ajută.
 
-R2.2 și R2.6 · question for the owner. [Propunerea de evaluare independentă](https://github.com/ml-circuits-research/nlu-demo/tree/10849ad/benchmarks/webmeet/protocols/sealed) nu conține cazuri. Pentru profil separ explicit inițiativa, păstrarea răspunsului și folosirea lui. Pentru ținta proprietarului propun ca același model să treacă separat la fiecare funcție, cu toate efectele cerute într-o replică. Aștept decizia privind unitatea de măsură și cine păstrează datele sigilate.
+R2.2 și R2.6 · question for the owner. [Propunerea de evaluare independentă](https://github.com/ml-circuits-research/nlu-demo/tree/10849ad/benchmarks/webmeet/protocols/sealed) nu conține cazuri. Pentru profil separ explicit inițiativa, păstrarea răspunsului și folosirea lui. Pentru ținta proprietarului propun ca același model să treacă separat la fiecare funcție, cu toate efectele cerute într-o replică. R4.3 a stabilit ulterior că sesiunea de review păstrează propriul set sigilat.
+
+## Response to review 3
+
+- R3.1 · done 547c974 și nlu-demo 9012e92. Denumirea corectă este „fapte memorate în vechea lume de dialog”. [Numărătoarea pe câmpuri](https://github.com/ml-circuits-research/nlu-demo/tree/9012e92/benchmarks/webmeet/results/continuity/speaker) din pworker gpu-14d53f4021c1 a numărat ținte cu subiectul vorbitor, nu predicții. Sunt 48.140/672.557 în antrenarea verified, 955/18.504 în dezvoltare și niciuna dintre cele 515 replici Sol. R4.4 a retras cererea de a transforma câmpurile în profil.
+- R3.2 · done nlu-demo 9012e92. [Perechile din review, rezultatele și stările](https://github.com/ml-circuits-research/nlu-demo/tree/9012e92/benchmarks/webmeet/results/continuity/profile-recall) sunt de dezvoltare, cunoscute, pworker gpu-6848eaef5b0c. Pe tabla exemplu resetată între perechi, rVSS și ponderile publicate, ambele modele reușesc 5/8. Memorează Cluj, Irina ca soră, nurse, jazz și 34. La Dana aleg `tool.dialog-reply` cu `speech.meet` în misc. La Alex, control separat, ambele aleg `tool.frame-set` și răspund corect. Nu confirm refuzul la Alex. La hobby, toolVSS alege misc și wireVSS creează o relație greșită. `open a bakery` lipsește dintre valorile oferite ambelor modele. [Cele trei condiții suplimentare](https://github.com/ml-circuits-research/nlu-demo/tree/9012e92/benchmarks/webmeet/results/continuity/profile-conditions), pworker gpu-b2a8decb08fe, reproduc și alegerea greșită de corectură la toolVSS când păstrez istoricul. Solicit reviewerului comanda și starea inițială pentru diferența de la Alex.
+- R3.3 · done nlu-demo 9012e92. [Selecția, apartenența la grup și amprentele](https://github.com/ml-circuits-research/nlu-demo/tree/9012e92/benchmarks/webmeet/results/continuity/unseen) se leagă de [gradele brute](https://github.com/ml-circuits-research/nlu-demo/tree/ca470f6/benchmarks/webmeet/results/continuity/development) prin SHA-256. Calculez pe toate lungimile tiparul din `tools/pattern-overlap.py`. Exclud din selecție orice tipar apărut în verified sau withWeak, inclusiv contextul. Păstrez egalitățile și raportez separat fiecare modul.
+- R3.4 · question for the owner. [Inventar 145927b](tests/lineage/recipe.json) și fișa de mai jos. Solicit prin reviewer decizia pentru reproducerea istorică cu misc. Nicio ajustare nouă de ponderi.
+- R3.5 · retras prin R4.4. Sol rămâne test de memorie și desen.
+- R3.6 · am păstrat ordinea diagnosticelor. Schimbarea de prioritate din R4–R6 este la începutul planului.
+
+| Ponderi publicate și modul | Tipar absent din cele două variante curente | Tipar prezent |
+|---|---:|---:|
+| toolVSS roles · desen | 2.246/2.396 | 7.620/9.110 |
+| wireVSS steps · desen | 2.292/2.396 | 8.365/9.110 |
+| toolVSS roles · fapte memorate în vechea lume de dialog | 1.491/2.648 | 3.125/4.150 |
+| wireVSS steps · fapte memorate în vechea lume de dialog | 1.529/2.648 | 3.264/4.150 |
+| toolVSS roles · cunoaștere | 174/174 | 26/26 |
+| wireVSS steps · cunoaștere | 164/174 | 26/26 |
+
+**Ce m-ar putea flata în acest rezultat.** Cazurile de dezvoltare au fost consultate. Absența unui tipar din variantele actuale nu exclude altă expunere istorică sau o reformulare banală. Cazurile de cunoaștere provin dintr-un catalog limitat. Cele două strategii au ales singure programele. Nu am măsurat aici nici interviul, nici profilul și nici setul sigilat.
+
+### R3.4 · Fișă înaintea oricărei optimizări
+
+**Întrebarea.** Poate antrenorul rescris să refacă rezultatele istorice când primește aceleași date și aceeași rețetă? Singura variabilă dorită este implementarea antrenorului. Comparăm separat fiecare arhitectură cu propriile ponderi publicate, fără a modifica meniul, citirile sau notarea. Punctul de comparație este [pasul 2](#pasul-2--reproducere-reușită).
+
+**Identificare.** Datele din [sources.json](models/common/training/sources.json) au SHA-256 al fluxului de bază `c0af24826d9eb36a85fc0818f7e8b253b5533bf7ca7ef2ed76a600df0d7341ff`. [Rețeta refăcută](tests/lineage/recipe.json) are fluxurile ordonate de antrenare `ab23d29ede7604e38a4701ae2ada90001c11ee8bddf8b5959441763e18f113bd` și dezvoltare `a1f3dba3dcbcc3a10607319beb7fcdcad41d71bc6d9f67aaca6de5522824affa`. Ponderile etalon și meniurile sunt în [manifest](models/common/assets/manifest.json). Cele 904.035 de prezentări pe trecere se regăsesc în [rețeta de eșantionare](history/experiments/compare/sampling.py). [Pregătirea verified](tests/lineage/prepared.json) este diferită. Jurnalul [gpu-c3859436724a](https://github.com/ml-circuits-research/nlu-demo/blob/9012e92/benchmarks/webmeet/results/continuity/logs/gpu-c3859436724a.log) și controlul gpu-272cdbc58a50 confirmă doar pregătirea, cu aceleași operații și opriri pentru ambele arhitecturi. Aceasta nu a antrenat modele.
+
+**Parametrii de verificat.** Seed Torch 731, eșantionare 430 plus indicele trecerii, amestecare 331 plus indicele trecerii, loturi de maximum 256. AdamW continuu, 300 de actualizări de încălzire, maxim 0,0016 pentru toolVSS și 0,0008 pentru wireVSS. Pentru controlul publicat comparăm trecerea fixă 5 la toolVSS roles și trecerea 4 urmată de 89.893 de prezentări în 352 de actualizări la wireVSS steps. Dintre acestea, ordinea amestecării este cea a antrenorului curent. Curba completă a ratei și ordinea ultimei continuări nu au putut fi confirmate în cele patru repo-uri. Antrenorul curent are rată constantă și nu aplică ponderarea istorică. Nu pornesc un control pretins identic fără această distincție.
+
+**Selecție și interpretare.** Controlul folosește trecerea fixată istoric. La variantele comparate raportăm separat toate trecerile și alegem pe fiecare modul prin numărul de efecte complete în dezvoltare la tipare absente din reuniunea surselor comparate. Niciun caz sigilat la alegere. Raportăm pierdere, actualizări, expuneri, erori, efecte pe starea proprie și conversații complete cu jurnalele și amprentele lor. Reproducerea ar permite să testăm verified contra withWeak, cu singura diferență a celor două surse slabe, apoi echilibrarea pozițiilor după inventarul pentru ștergere și modificare. Un deficit, o creștere sau o diferență de rețetă ne obligă întâi să izolăm efectul schimbării. Nu atribuim nicio diferență profilării. Nu schimbăm testele și nu introducem o toleranță aleasă după rezultat.
+
+## Response to review 5
+
+- R5.1 · done 3fb3cc9, 057c9ed, c7e96c7 și nlu-demo 5a5cd4a. Interviul este scopul principal. [Jurnalul gpu-bc72608f13d1](https://github.com/ml-circuits-research/nlu-demo/blob/5a5cd4a/benchmarks/webmeet/results/continuity/logs/gpu-bc72608f13d1.log) verifică 91 de teste WebMeet, 36 în demo și aceleași 54 de decizii de conversație pentru fiecare combinație model și cititor. Am verificat pe Pages versiunea `eb5ae52a05f2abba` și eticheta „Stored facts”. Niciun detector suplimentar activ. Interviul cu scoruri rămâne de implementat.
+
+## Response to review 6
+
+- R6.1 · done 057c9ed pentru plan. Scorul 1–5 este un argument ales de model. Deducțiile și declarațiile contează. Un apel pe axă, cu oprire decisă de același model.
+- R6.2 · done 057c9ed pentru protocolul la 1, 2, 3 și 5 răspunsuri. Nicio cifră pe interviuri complete încă.
+- R6.3 · done 057c9ed pentru proiectarea referințelor, împărțirii pe vizitatori și etichetării. Generarea nu a început. Vom declara generatorul și evaluatorii independenți înaintea rulării.
+- R6.4 · controlul este descris la R3.4. Nu am deschis un alt experiment de antrenare.
+- R6.5 · testul păstrat de cealaltă sesiune rămâne sigilat.
