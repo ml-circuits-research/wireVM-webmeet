@@ -14,14 +14,18 @@ from common.training.data import HERE
 def digest(path):
     return sha256(path.read_bytes()).hexdigest()
 
-split=json.loads((root/'models/splits.json').read_text())['linkedDiagrams']
+assert sys.argv[2:] in ([],['--counted'])
+counted='--counted' in sys.argv
+split=json.loads((root/'models/splits.json').read_text())['countedShapes' if counted else 'linkedDiagrams']
 source=root.parent/split['source']/'verified/verified.jsonl'
 groups=[json.loads(line) for line in source.read_text().splitlines()]
 assert [g[0]['session'] for g in groups]==split['train']
-assert all(len(g)==3 and all(r['session']==g[0]['session'] and r['turn']==i and
+assert all(len(g) in ((1,2) if counted else (3,)) and all(r['session']==g[0]['session'] and r['turn']==i and
   r['split']=='train' and r['module']=='diagram' for i,r in enumerate(g)) for g in groups)
 assert not set(split['train'])&set(split['excluded'])
-assert not json.loads((source.parent/'overlap.json').read_text())['matchedTurns']
+audit=json.loads((source.parent/'overlap.json').read_text())
+assert not audit['developmentMatches' if counted else 'matchedTurns']
+if counted:assert not audit['otherSupplementMatches']
 dest=Path(sys.argv[1])
 dest.mkdir()
 report={'source':digest(source),'sessions':len(groups),'models':{}}
