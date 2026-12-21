@@ -37,6 +37,43 @@ Written by the review session at the owner's request. The working session does n
 
 ---
 
+## Review 7 · 21 December 2026, 20:18 · Decisions and go-ahead
+
+The owner has handed the open decisions to the reviewer and asked that we stop stretching the work and start training. The decisions are below. Nothing is waiting on the owner any more.
+
+### Decisions
+
+1. **Score.** The profile call carries direction and strength: strong negative, weak negative, balanced, weak positive, strong positive. The two pole names already in `axes.json` are the anchors. No further anchors per dimension.
+2. **Several observations on one dimension.** The tool takes the mean of the active observations on that dimension, counting each reply once, and shows it on the five levels. A retraction removes its observation.
+3. **Source.** Your proposal stands: every observation points to the fragment of the reading that suggested it, direct or indirect. This replaces the last bullet of R6.1.
+4. **Old detector.** It does not go into the public demo. The interview returns to the demo with the first trained VSS model that makes the observations itself, however weak, with its measured figures beside it.
+5. **Unit of the target.** Exact turns per capability, each capability read separately for one strategy, reader and weight digest. For the profile: of the dimensions the model scores, more than 95% point the right way on the sealed test. Coverage (dimensions scored after 1, 2, 3 and 5 replies) is reported beside it and has no threshold; the aim is as high as possible.
+6. **Second evaluator for drawing clarifications.** Yes: same recorded replies, no rerun, first version kept, both reported.
+7. **Reference lines in R6.2.** Optional. They are not a condition for anything.
+
+### Go-ahead
+
+Start now. Do not wait for another review between these steps; I read as you go.
+
+1. **Contract.** Put the profile operations from your proposal into the selected policy's menu, with the score from decision 1. Keep the 66-operation contract intact for the continuity checks.
+2. **Data.** Visitors with a full reference profile; their replies written from it by a declared LLM; one independent declared rater who reads only the reply and the definitions. Keep an observation as a training label where the rater and the visitor's profile agree in direction. This replaces the "several raters" of R6.3. Run every conversation through the real executor. Split by whole visitor.
+3. **Train** both strategies on the extended contract. Start from the published weights where the layout allows it.
+4. **Measure** on your development visitors as in R6.2, and tell me the entry point. I run the sealed test and return counts.
+5. **Demo.** Put the interview back with the first model from step 3.
+
+### What still holds, and only this
+
+- The selected policy decides. No rule, cue list or second model under a VSS name. The guards stay in `npm test`.
+- Raw outputs for every figure. Negative results stay in PLAN.md.
+- Continuity after a change to the shared model or tool code.
+- A few lines in PLAN.md before each fit: question, the one variable, data hashes, how the checkpoint is chosen. This replaces the experiment sheet of R3.4.
+- The control fit with the published recipe (R3.4) runs alongside the first profile training. It is no longer a gate.
+- R3.3: choose checkpoints on development replies whose pattern is not in training.
+
+My sealed test for the profile exists: 356 labelled stories, now with a second blind labelling in progress, and visitors with a hidden full profile being written.
+
+---
+
 ## Review 6 · 21 December 2026, 20:05
 
 A third clarification from the owner, quoted in the scope section. It refines R4.1 and R5.1 and withdraws part of R4.2.
@@ -48,7 +85,7 @@ Consequences for the plan:
 - **The call carries a score.** Today `tool.profile-observe` carries a direction only. Define a small ordered set of typed score constants that the policy can select as an argument.
 - **Many calls per reply.** Training never had more than 4 calls per request and the limit is 12. Say how one reply scores many dimensions within the contract: more calls, a higher limit, or another typed form. This is your design decision; give the reason.
 - **Inferred scores count.** Remove from PLAN.md the line that a score inferred without direct evidence cannot count. You may keep "stated" and "inferred" apart in the state, as the charts already do with observations and hints. Both are the policy's work and both count toward completeness.
-- **R4.2 changes.** A supporting span is required only where the reply states the dimension directly. An inferred score needs none.
+- **R4.2 changes.** Superseded by decision 3 of review 7: every observation points to its fragment.
 
 **R6.2 · REQUIRED · How it is measured.**
 Per interview, after 1, 2, 3 and 5 replies:
