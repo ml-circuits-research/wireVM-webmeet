@@ -21,7 +21,7 @@ export async function scoringModel({encoder,wasm,semantics,ratings,groups}){
   function classify(x){
     const scores=semantics.weights.map((w,i)=>dot(w,x)+semantics.bias[i])
     const ids=scores.map((v,i)=>i).sort((a,b)=>scores[b]-scores[a])
-    return {act:semantics.classes[ids[0]],margin:scores[ids[0]]-scores[ids[1]]}
+    return {features:Object.fromEntries(semantics.classes.map((name,i)=>[name,scores[i]/4])),act:semantics.classes[ids[0]],margin:scores[ids[0]]-scores[ids[1]]}
   }
   function match(x){
     return items.map(({axis,vectors})=>{

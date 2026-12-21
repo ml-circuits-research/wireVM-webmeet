@@ -1,3 +1,4 @@
+import {description,editCommand} from './description.mjs'
 // Read-only documentation commands. Only an explicit, complete layout command may edit the drawing.
 import {layouts,nodes} from './scene.mjs'
 
@@ -29,7 +30,7 @@ function topicOf(words){
   return 'intro'
 }
 const wordsOf=text=>text.toLowerCase().match(/[a-z]+/g)??[]
-export function shortcut(text){
+export function shortcut(text,scene){
   const command=text.trim().toLowerCase().replace(/^\//,'').replace(/[.?!]+$/,'').trim()
   const match=/^layout(?:\s+|:\s*)([a-z]+)$/.exec(command)
   if(match){
@@ -44,7 +45,7 @@ export function shortcut(text){
   if(command==='?'||text.trim()==='?'||first==='help'||first==='examples'||first==='example'||
       (first.startsWith('hel')&&closeWord(first,'help')))
     return {kind:'help',topic:topicOf(words)}
-  return null
+  return editCommand(text,scene)??description(text)
 }
 
 export function guide(scene,text,topic){

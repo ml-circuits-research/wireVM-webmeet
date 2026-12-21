@@ -6,10 +6,11 @@ import {openDiscovery} from '../../../wireVMTools/profiling/discovery/open.mjs'
 
 const game=await openDiscovery(async key=>{
   if(key==='build/kernels.wasm')return asset('kernels.wasm')
+  if(key.endsWith('/policy.json'))return Uint8Array.from(await readFile(join(dataset,'schemas/profiling/discovery/policy.json'))).buffer
   const file=key.startsWith('wireVMTools/')?join(dataset,'worlds/profiling/discovery',basename(key)):
-    new URL('../weights/'+basename(key),import.meta.url)
+    new URL('../../../'+key,import.meta.url)
   return Uint8Array.from(await readFile(file)).buffer
-},()=>.25)
+},()=>.25,process.argv[2]??'toolVSS')
 const examples=JSON.parse(await readFile(join(dataset,'datasets/profiling/discovery/examples.test.json')))
 let hits=0,checks=0,abstained=0,controls=0,extra=0
 for(const [text,id,sign] of examples){

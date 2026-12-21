@@ -6,8 +6,7 @@ import numpy as np
 from sklearn.linear_model import LogisticRegression
 
 WORLD=DATA/'worlds/profiling/discovery'
-def main():
-    model=encoder()
+def examples():
     groups=json.loads((WORLD/'axes.json').read_text())
     acts=json.loads((DATA/'datasets/profiling/discovery/acts.json').read_text())
     axes=[a for g in groups for a in g['axes']]
@@ -25,6 +24,11 @@ def main():
                         pool.add(row['text'])
         acts['task'].extend(random.Random(718).sample(sorted(pool),min(len(pool),140)))
     pairs=[(k,s) for k,v in acts.items() for s in v]
+    return axes,texts,pairs
+
+def main():
+    model=encoder()
+    axes,texts,pairs=examples()
     x=model.encode(texts+[s for _,s in pairs],normalize_embeddings=True,batch_size=64)
     y=[k for k,_ in pairs]
     head=LogisticRegression(C=12,class_weight='balanced',max_iter=300,random_state=718).fit(x[len(texts):],y)
@@ -37,7 +41,7 @@ def main():
     payload=dict(polarity=dict(weight=polarity_head.coef_[0].round(6).tolist(),bias=float(polarity_head.intercept_[0])),layout=[a['id'] for a in axes],groups=hashlib.sha256((WORLD/'axes.json').read_bytes()).hexdigest(),
                  classes=head.classes_.tolist(),weights=head.coef_.round(6).tolist(),bias=head.intercept_.round(6).tolist(),
                  vectors=np.rint(x[:len(texts)]*1024).astype(np.int16).reshape(len(axes),9,-1).tolist())
-    print('Act examples:',{k:len(v) for k,v in acts.items()})
+    print('Act examples:',{k:y.count(k) for k in set(y)})
     DEST.mkdir(exist_ok=True)
     (DEST/'semantics.json').write_text(json.dumps(payload,separators=(',',':'))+'\n')
 if __name__=='__main__':main()

@@ -17,6 +17,9 @@ def export(model,config,roles,path):
     stride=max(map(len,config['slots']))
     if len(weights['role.weight'])!=len(config['ops'])*stride:
         raise ValueError('Argument table differs from exported menu')
+    pack_weights(path,weights,dict(mode=mode,dataset=config['dataset'],variant='twice',roles=roles))
+
+def pack_weights(path,weights,metadata):
     body=bytearray()
     info={}
     for key,param in weights.items():
@@ -30,6 +33,6 @@ def export(model,config,roles,path):
             body.extend(scale.astype('<f4').tobytes())
             body.extend(q.tobytes())
         assert len(body)%4==0
-    files={'manifest.json':packed(dict(mode=mode,dataset=config['dataset'],tensors=info,variant='twice',roles=roles)),'weights':body}
+    files={'manifest.json':packed(dict(mode=metadata['mode'],dataset=metadata['dataset'],tensors=info,**{k:v for k,v in metadata.items() if k not in ('mode','dataset')})),'weights':body}
     archive(path,files)
 

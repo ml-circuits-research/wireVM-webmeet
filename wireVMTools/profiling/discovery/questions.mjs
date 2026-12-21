@@ -35,8 +35,8 @@ export function nextQuestion(state,bank,matches,{estimates,hints},{focus,random=
     const reach=(potential.get(q.axis)??0)*.065+(covered.has(q.group)?0:.16)
     const revisit=state.turn>=3&&!usedAxes.has(q.axis)?theme*.45:0
     // A statistical association can motivate a question, never a recorded fact.
-    const value=1.9*contextual+reach+revisit+Math.min(.29,hint*.9)+random()*.12+
-      (q.angle<0 ? .27 : 0)-(count===0?0:count===1 ? .33 : .58)-
+    const value=2.5*contextual+reach*.55+revisit+Math.min(.29,hint*.9)+random()*.12+
+      (q.angle<0 ? .27 : 0)-(count===0?0:count===1 ? .20 : .42)-
       (usedAxes.has(q.axis) ? .52 : 0)-(recent.some(p=>p.axis===q.axis) ? .8 : 0)-
       (recent.at(-1)?.group===q.group ? .14 : 0)-
       (q.angle>=0&&recent.some(p=>p.angle===q.angle) ? .6 : 0)

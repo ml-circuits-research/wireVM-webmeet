@@ -2,7 +2,7 @@ import {localStrategy} from '../common/network.mjs'
 import {add,join,vector} from '../common/tensors.mjs'
 
 // A running sum of projected wires, combined with the current decision marker.
-export const createStrategy=localStrategy('toolVSS',({width,layers,norm,ff})=>{
+export const sequence=({width,layers,norm,ff})=>{
   if(layers)throw Error('Unexpected attention weights for toolVSS')
   return function begin(){
     const sum=vector(width)
@@ -12,4 +12,6 @@ export const createStrategy=localStrategy('toolVSS',({width,layers,norm,ff})=>{
       return norm('read.4',ff('read',norm('read.0',z),1))
     }
   }
-})
+}
+
+export const createStrategy=localStrategy('toolVSS',sequence)

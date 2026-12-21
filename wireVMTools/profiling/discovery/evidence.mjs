@@ -8,27 +8,33 @@ function content(s){
   return new Set(words(s).filter(w=>w.length>=4&&!filler.has(w)).map(root))
 }
 function clauses(text){
-  return text.split(/[.!?;\n]+|\s+(?:but|whereas|although|however)\s+|,?\s+and\s+(?=I\b|we\b)/i)
+  return text.split(/[.!?;\n]+|\s+(?:but|whereas|although|however)\s+|,\s*(?=I\b|we\b)|,?\s+and\s+(?=I\b|we\b)/i)
     .map(s=>s.trim()).filter(s=>s.length>1).slice(0,9)
 }
-export function assess(model,text,vector,question,voices){
+export function assess(model,text,vector,question,voices,normalize=s=>s){
   const evidence=new Map()
   const pieces=clauses(text)
   const options=pieces.length>1?pieces:[text]
   if(!pieces.length)return []
-  for(const phrase of options){
+  for(const source of options){
+    const phrase=normalize(source)
+    if(/^(?:imagine|suppose|what if|in (?:a|the) (?:story|novel))\b/i.test(phrase))continue
     if(!words(phrase).length)continue
+    if(!/\b(i|we|myself)\b/i.test(phrase)&&/\b(he|she|they|his|their)\b/i.test(phrase))continue
     // Isolate third-party descriptions. A relative's preferences are not the speaker's.
     if(/^(?:he|she|they|my (?:friend|colleague|partner|wife|husband|mother|father|brother|sister|child|son|daughter|boss))\b/i.test(phrase)&&!/(?:\bI\b|\bwe\b)/i.test(phrase))continue
     if(words(phrase).length>4&&!/\b(i|we|my|our|me|myself)\b/i.test(phrase)&&/\b(he|she|his|her|their|they)\b/i.test(phrase))continue
     const x=phrase===text?vector:model.embed(phrase)
     const polarity=model.polarity(x)
-    if(phrase!==text&&model.classify(x).act==='task')continue
-    const tokens=content(phrase)
+    if(options.length>1&&model.classify(x).act==='task'&&!/\b(i|we)\b/i.test(phrase))continue
+    const embeddedDenial=/\b(?:that |which |where |I['’]d |had )never\b/i.test(phrase)
+    const cues=phrase.replace(/\b(?:machine|deep|reinforcement) learning\b/gi,'computing')
+      .replace(/\b(?:run|running) (?=(?:a |an |the |my |our |\w+ (?:tests|experiments)|experiments|tests|simulations|code))/gi,'')
+    const lexical=content(cues)
     const candidates=model.match(x).map(m=>{
       const {axis:a}=m
       const {positive,negative}=voices[a.id]
-      const hits=list=>new Set(list.map(root).filter(w=>tokens.has(w))).size
+      const hits=list=>new Set(list.map(root).filter(w=>lexical.has(w))).size
       const high=hits(positive),low=hits(negative)
       const overlap=Math.min(2,high+low)
       const addressed=a.id===question?.axis
@@ -43,17 +49,22 @@ export function assess(model,text,vector,question,voices){
       if(c!==candidates[0]&&!c.overlap&&(c.rank<.535||Math.abs(c.high-c.low)<.08))continue
       if(c!==candidates[0]&&c.rank<.445&&Math.abs(c.high-c.low)<.09)continue
       if(c!==candidates[0]&&polarity<-.65&&c.rank<top-.13)continue
-      if(c.axis.group==='business'&&!c.overlap&&c.similarity<.7)continue
+      if(c.axis.group==='business'&&(!c.overlap&&c.similarity<.7||/\b(if I|one day|hope to|wish to|dream of|would like to|want to|plan to)\b/i.test(phrase)))continue
+      if(c.axis.id==='mentor'&&/\b(?:teach|taught|teaching) myself\b/i.test(phrase))continue
+      if(c.axis.id==='movement'&&/\brunning (?:a |an |the |my |our |\w+ (?:tests|experiments)|experiments|tests|simulations|code)/i.test(phrase)&&!c.overlap)continue
+      if(c.axis.id==='learning'&&/\b(machine|deep|reinforcement) learning\b/i.test(phrase)&&!c.overlap)continue
+      if(c!==candidates[0]&&(!c.overlap&&c.similarity<.66||c.lean<0&&c.low<.54))continue
       const strength=clamp(.23+(c.rank-.35)*1.2,.23,.95)
       const diff=c.high-c.low
       // Semantic contrast carries the direction for two-sided preferences.
       // A strong denial reverses a positive reading of the same activity.
       let sign=diff<-.065?-1:1
       if(c.lean&&Math.abs(diff)<.23)sign=c.lean
-      if(polarity<-.6&&c.lean>=0)sign=-1
+      if(!embeddedDenial&&polarity<-.6&&c.lean>=0)sign=-1
       if(c.lean<0&&polarity<-.75&&diff>.07)sign=1
+      if(c.axis.id==='persist'&&/\b(?:refused|unwilling|not going|wouldn['’]t) (?:to )?(?:give up|quit|stop)\b/i.test(phrase))sign=1
       const magnitude=clamp(.22+strength*.63+Math.abs(diff)*.5,.27,.9)
-      const record={axis:c.axis.id,group:c.axis.group,quote:phrase.slice(0,240),
+      const record={axis:c.axis.id,group:c.axis.group,quote:source.slice(0,240),
         turn:0,value:sign*magnitude,weight:strength}
       if(!evidence.has(record.axis)||evidence.get(record.axis).weight<strength)evidence.set(record.axis,record)
     }

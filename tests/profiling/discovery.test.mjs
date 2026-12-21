@@ -11,6 +11,7 @@ const folder=join(dataset,'worlds/profiling/discovery')
 const data=async name=>JSON.parse(await readFile(join(folder,name+'.json')))
 const load=async file=>{
   if(file==='build/kernels.wasm')return asset('kernels.wasm')
+  if(file.endsWith('/policy.json'))return Uint8Array.from(await readFile(join(dataset,'schemas/profiling/discovery/policy.json'))).buffer
   const path=file.startsWith('wireVMTools/')?join(folder,file.split('/').at(-1)):new URL('../../'+file,import.meta.url)
   return Uint8Array.from(await readFile(path)).buffer
 }
@@ -26,9 +27,9 @@ test('every dimension has a voice, independent prompts and valid links',async()=
   assert.equal(groups.length,8)
   const axes=groups.flatMap(g=>g.axes.map(a=>({...a,group:g.id})))
   const bank=questions(axes,prompts)
-  assert.equal(new Set(bank.map(q=>q.text)).size,2806)
+  assert.equal(new Set(bank.map(q=>q.text)).size,3294)
   assert.equal(game.size,bank.length)
-  assert.equal(new Set(axes.map(a=>a.id)).size,46)
+  assert.equal(new Set(axes.map(a=>a.id)).size,54)
   for(const [from,to,weight,reason] of links){
     assert.ok(voices[from]&&voices[to]&&reason&&Math.abs(weight)<=1)
     assert.notEqual(axes.find(a=>a.id===to).group,'business')
@@ -40,7 +41,7 @@ test('every dimension has a voice, independent prompts and valid links',async()=
       for(const frame of patterns.pair)phrases.add(frame.replace('{a}',voices[a.id][x]).replace('{b}',voices[b.id][y]))
     }
   }
-  assert.equal(phrases.size,46*45*4*patterns.pair.length)
+  assert.equal(phrases.size,54*53*4*patterns.pair.length)
   await assert.rejects(registry([]).openActivity('profiling',load),/unavailable/)
 })
 test('one story changes several views, linked estimates are reversible and do not cascade',()=>{
@@ -100,13 +101,13 @@ test('skip, pause, resume, task handoff and clearing do not invent scores',()=>{
   assert.notEqual(skipped.text,first.text)
   game.respond('Stop asking me questions.')
   assert.equal(game.active,false)
-  assert.equal(game.respond('I love books.'),null)
+  assert.equal(game.respond('I love books.').profile.turn,0)
   assert.equal(act('start').text,skipped.text)
   const distinct=new Set()
   for(let i=0;i<12;i++)distinct.add(act('focus',{group:'culture'}).text)
   assert.equal(distinct.size,12)
-  act('clear')
-  assert.equal(game.active,false)
+  act("clear")
+  assert.equal(game.active,true)
   assert.ok(all().every(a=>!a.hint&&a.score===null))
 })
 test('same opening leads to different follow-ups, ten stories yield two reviews',()=>{

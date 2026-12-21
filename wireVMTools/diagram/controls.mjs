@@ -29,7 +29,8 @@ export function direct(session,control){
     if(control.shape&&control.shape!=='rounded')add('set',{target:'obj'+(scene.serial+1),property:'p.shape',value:value(control.shape)})
   }else{
     const o=lookup(scene,target)
-    if(kind==='arrow')add(kind,{from:target,to:control.to})
+    if(kind==='place')add(kind,{target,anchor:control.anchor,relation:value(control.relation)})
+    else if(kind==='arrow')add(kind,{from:target,to:control.to})
     else if(kind==='select'||kind==='delete'||kind==='copy'||kind==='ungroup')add(kind,{target})
     else if(kind==='reverse')add(kind,{edge:target})
     else if(kind==='properties'){
@@ -56,4 +57,44 @@ export function direct(session,control){
     }else throw Error('Unknown board control.')
   }
   return {provided:[...sources.values()],steps}
+}
+
+// Stage a graph as a single undoable edit. Names already on the board refer
+// to the same object. Each VM transaction keeps its normal call budget.
+export function executeControl(c,parse,before,syntax,command,begin,serialize){
+  if(command.kind==='incomplete')throw Error(command.reason)
+  const calls=[],bindings=[],observations=[]
+  let state=before,result
+  function run(parts){
+    const provided=Array.from(new Map(parts.flatMap(p=>p.provided).map(w=>[w.id,w])).values())
+    const vm=begin(c,parse,state,syntax,provided)
+    for(const {steps} of parts)for(const step of steps){
+      vm.step(step)
+      calls.push(step)
+    }
+    result=vm.finish()
+    state=result.session
+    observations.push(...result.events)
+    bindings.push(...provided.map(serialize))
+  }
+  if(command.kind!=='graph')run([direct(state,command)])
+  else{
+    const batch=commands=>{
+      for(let i=0;i<commands.length;i+=c.limit)run(commands.slice(i,i+c.limit).map(cmd=>direct(state,cmd)))
+    }
+    const index=()=>new Map(nodes(state.scene).map(o=>[o.label.toLowerCase(),o.id]))
+    const previous=index()
+    const added=command.labels.filter(name=>!previous.has(name.toLowerCase()))
+    batch(added.map(label=>({kind:'node',label})))
+    const ids=index()
+    const arrows=command.edges.map(([a,b])=>({kind:'arrow',target:ids.get(a.toLowerCase()),to:ids.get(b.toLowerCase())}))
+      .filter(({target,to})=>!state.scene.objects.some(o=>o.start===target&&o.end===to))
+    batch(arrows)
+    if(!result)throw Error('Those connections are already in the drawing.')
+    if(!previous.size)run([direct(state,{kind:'layout',preset:'flow'})])
+    const response='Added '+added.length+' nodes and '+arrows.length+' arrows. '+command.edges.map(e=>e.join(' → ')).join(' · ')
+    const session={...state,back:[...before.back,[before.scene,before.focus]],forward:[],last:response}
+    result={...result,session,response,changed:true}
+  }
+  return {...result,bindings,observations,calls}
 }

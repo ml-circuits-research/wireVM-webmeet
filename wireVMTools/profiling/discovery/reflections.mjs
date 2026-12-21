@@ -1,5 +1,5 @@
 // A sentence must be backed by an answer, never by a predicted link.
-export function reflections({voices,patterns},random){
+export function reflections({voices,patterns,context},random){
   const seen=new Set(),recent=[]
   function pick(group){
     const pool=patterns[group].filter(p=>!recent.slice(-6).includes(p))
@@ -27,13 +27,13 @@ export function reflections({voices,patterns},random){
   function strength(a){
     return Math.max(...a.history.map(h=>h.weight))+.16*a.history.length+Number(a.confirmed)
   }
-  function answer(state,records,axes){
+  function answer(state,records,axes,action){
     const mapped=records.map(r=>axes.find(a=>a.id===r.axis))
     const first=mapped[0]
     const line=(group,a,b)=>pick(group).replace('{a}',a).replace('{b}',b)
     const unused=q=>!state.asked.some(p=>p.text===q)
     const mixed=mapped.find(a=>a.mixed&&Math.sign(a.history.at(-1).value)!==Math.sign(a.history.at(-2).value))
-    if(mixed){
+    if(mixed&&action==='tool.profile-clarify'){
       const current=mixed.history.at(-1).value>0
       return {question:line('mixed',voice(mixed.id,!current),voice(mixed.id,current)),axis:mixed.id}
     }
@@ -46,21 +46,26 @@ export function reflections({voices,patterns},random){
       .find(b=>b&&b.history.length&&!b.mixed&&b.group!==main.group&&!mapped.includes(b)&&
         state.links.some(([from,to])=>from===b.id&&to===main.id||to===b.id&&from===main.id))
     state.last.push(main.id)
-    if(seen.has(a))return {}
+    if(seen.has(a)){
+      const q=voices[main.id].again
+      return q&&unused(q)?{question:q,axis:main.id}:{}
+    }
     seen.add(a)
-    if(second||previous&&state.asked.at(-1)?.key!=='connection'){
+    if(action==='tool.profile-connect'&&(second||previous)){
       const b=wording(second??previous)
-      const question=pick('bridge')
+      const pair=second??previous
+      const specific=main.score>50&&pair.score>50&&(context[main.id]?.[pair.id]??context[pair.id]?.[main.id])
+      const question=specific||pick('bridge')
       if(unused(question)){
         seen.add(b)
-        return {intro:second?line('pair',a,b):line('return',b,a),question}
+        return {intro:specific?'':second?line('pair',a,b):line('return',b,a),question}
       }
     }
-    const follow=voices[main.id].follow
+    const follow=main.score>=50?voices[main.id].follow:voices[main.id].contrast
     const firstTime=!state.asked.some(q=>q.axis===main.id)
-    const intro=line('single',a)
-    if(!state.skipped.has(main.id)&&firstTime&&unused(follow)&&main.score>50&&state.asked.at(-1)?.key!=='follow'&&
-      (state.turn===1||state.turn%3===0||!state.links.some(([from])=>from===main.id)))return {intro,question:follow,axis:main.id}
+    const intro=voices[main.id].reply&&main.score>=50?voices[main.id].reply:line('single',a)
+    if(!state.skipped.has(main.id)&&firstTime&&follow&&unused(follow)&&
+      action==='tool.profile-follow')return {intro,question:follow,axis:main.id}
     return {intro}
   }
   return {answer,review}

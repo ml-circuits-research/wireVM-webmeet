@@ -2,7 +2,7 @@ import {localStrategy} from '../common/network.mjs'
 import {add,dot,vector} from '../common/tensors.mjs'
 
 // Causal Transformer. Each turn has its own key/value cache for every layer.
-export const createStrategy=localStrategy('wireVSS',({width,layers,mat,row,norm,ff},{alpha=0})=>{
+export const sequence=({width,layers,mat,row,norm,ff},{alpha=0})=>{
   const head=64
   if(!layers||width%head)throw Error('Invalid wireVSS attention dimensions')
   if(alpha&&layers!==5)throw Error('Recirculation requires the five-block policy')
@@ -42,4 +42,6 @@ export const createStrategy=localStrategy('wireVSS',({width,layers,mat,row,norm,
       return norm('read',x)
     }
   }
-})
+}
+
+export const createStrategy=localStrategy('wireVSS',sequence)

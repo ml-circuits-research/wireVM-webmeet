@@ -6,6 +6,7 @@ import {asset,manifest,openModel,dataset} from './models/common/release.mjs'
 import {applyProfile} from './wireVMTools/common/profile.mjs'
 import {functionsFor} from './models/apiLLM/engine.mjs'
 import {strategyNames} from './models/index.mjs'
+import {unpack} from './models/common/archive.mjs'
 import {support} from './wireVMTools/index.mjs'
 
 const source=import.meta.dirname
@@ -33,7 +34,7 @@ export async function build(dest){
   if(support.names.includes('profiling')){
     const model='models/profiling/',world='wireVMTools/profiling/discovery/'
     const assets={'build/kernels.wasm':files['build/kernels.wasm']}
-    for(const file of ['encoder.mjs','inference.mjs','weights/NOTICE.md','weights/Apache-2.0.LICENSE']){
+    for(const file of ['encoder.mjs','inference.mjs','policy.mjs','weights/NOTICE.md','weights/Apache-2.0.LICENSE']){
       await write(model+file,await readFile(join(source,model,file)))
     }
     for(const file of ['encoder.zip','ratings.json','semantics.json']){
@@ -41,7 +42,19 @@ export async function build(dest){
       await write(key,await readFile(join(source,key)))
       assets[key]=files[key]
     }
-    for(const file of ['axes.json','prompts.json','links.json','reflections.json']){
+    const schema=world+'policy.json'
+    await write(schema,await readFile(join(dataset,'schemas/profiling/discovery/policy.json')))
+    assets[schema]=files[schema]
+    for(const mode of ['toolVSS','wireVSS']){
+      const key='models/'+mode+'/weights/discovery.zip'
+      const raw=await readFile(join(source,key))
+      const meta=(await unpack(Uint8Array.from(raw).buffer)).get('manifest.json')
+      if(meta.mode!==mode||meta.dataset!==files[schema]||meta.semantics!==files[model+'weights/semantics.json']||
+        meta.parent!==manifest.files[manifest.active[mode].name+'.zip'])throw Error('Retrain the '+mode+' profile policy')
+      await write(key,raw)
+      assets[key]=files[key]
+    }
+    for(const file of ['axes.json','prompts.json','links.json','reflections.json','frameworks.json']){
       const key=world+file
       await write(key,await readFile(join(dataset,'worlds/profiling/discovery',file)))
       assets[key]=files[key]
@@ -49,6 +62,7 @@ export async function build(dest){
     const semantics=JSON.parse(await readFile(join(dest,model,'weights/semantics.json')))
     if(semantics.groups!==assets[world+'axes.json'])throw Error('Retrain profile semantics after changing the axes')
     const groups=JSON.parse(await readFile(join(dest,world,'axes.json')))
+    discovery.frameworks=JSON.parse(await readFile(join(dest,world,'frameworks.json')))
     discovery.profileAssets=assets
     discovery.profileGroups=groups.map(({id,name,summary,axes})=>({id,name,summary,
       axes:axes.map(({id,name,low})=>({id,name,low,score:null,history:[]}))}))
