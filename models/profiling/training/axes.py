@@ -33,7 +33,9 @@ print('Device',device,'samples',len(ids),flush=True)
 def tensor(x,dtype=torch.long):
     return torch.as_tensor(x,dtype=dtype,device=device)
 target=tensor([[int(k in e['signals']) for k in labels]+[int(not e['signals'])] for e in rows],torch.float32)
-target/=target.sum(1,keepdim=True)
+independent=corpus['version']=='v3'
+if not independent:
+    target/=target.sum(1,keepdim=True)
 direction=tensor([[int(e['signals'].get(k,0)>0) for k in labels] for e in rows],torch.float32)
 def checkpoint(arch):
     name=release['active'][arch.mode]['name']+'.zip'
@@ -126,7 +128,14 @@ def fit(arch,name):
             topics=pred[:,:n+1]
             signs=pred[:,n+1:-1]+pred[:,[-1]]
             correct+=((y.gather(1,topics.argmax(1,keepdim=True))>0).sum()).detach()
-            loss=F.cross_entropy(topics,y,label_smoothing=.025)
+            if independent:
+                # Each present sign has its own target, including opposite
+                # signs in a single message. Prioritize hard negative topics.
+                binary=F.binary_cross_entropy_with_logits(topics,y,reduction='none')
+                errors=(topics.sigmoid()-y).abs().detach()
+                loss=(binary*(errors+.12)*(1+4*y)).sum(1).mean()/4
+            else:
+                loss=F.cross_entropy(topics,y,label_smoothing=.025)
             loss+=.6*(F.binary_cross_entropy_with_logits(signs,direction[batch],reduction='none')*y[:,:n]).sum(1).mean()
             opt.zero_grad(set_to_none=True)
             loss.backward()
@@ -140,7 +149,7 @@ def fit(arch,name):
         path=Path(os.environ['AXES_OUT'])/(arch.mode+'-'+name+'.zip')
     pack_weights(path,{k:v.detach().cpu() for k,v in model.state_dict().items()},dict(mode=arch.mode,
       dataset=corpus['sha256'],labels=labels,reader=corpus.get(name,'mini'),roles=roles if name!='mini' else [],
-      rows=len(ids),parent=parent,changed=changed,epochs=26,seed=seed))
+      rows=len(ids),parent=parent,changed=changed,epochs=26,seed=seed,independent=independent))
 for name in sys.argv[2:] or ['rvss','brainvss','mini']:
     for arch in [ToolVSS,WireVSS]:
         fit(arch,name)

@@ -30,7 +30,7 @@ export function reflections({voices,patterns,context},random){
     }
     if(a)return start+'I keep coming back to '+a+'. What would you like me to understand about it?'
     const active=axes.filter(a=>!state?.skipped.has(a.id)&&a.history.some(e=>!e.hidden))
-    if(!active.length)return 'I don’t have much to go on yet. What’s one thing you’ve made time for lately?'
+    if(!active.length)return 'What’s one thing you’ve made time for lately?'
     const repeated=active.find(a=>a.name&&a.history.length>1&&!a.mixed&&a.history.every(h=>h.value>0))
     if(repeated)return start+'You’ve come back to '+repeated.name.toLowerCase()+' a few times. What keeps drawing you there?'
     return start+'There are a few different threads here. Which feels most like you at the moment?'
@@ -55,7 +55,7 @@ export function reflections({voices,patterns,context},random){
       .find(b=>b&&b.history.length&&!b.mixed&&b.group!==main.group&&!mapped.includes(b)&&
         state.links.some(([from,to])=>from===b.id&&to===main.id||to===b.id&&from===main.id))
     state.last.push(main.id)
-    const deepen=definitions.find(d=>d.id===main.id).deepen
+    const deepen=voices[main.id].deepen??definitions.find(d=>d.id===main.id).deepen
     if(seen.has(a)){
       const q=voices[main.id].again??deepen
       return main.score>50&&unused(q)?{question:q,axis:main.id}:{}

@@ -48,6 +48,11 @@ export async function axisPolicy(zip,wasm,mode,reader,axes){
     const scores=logits(input)
     const direction=Math.tanh(scores.at(-1)/2)
     const n=labels.length
+    if(info.independent){
+      const prob=i=>1/(1+Math.exp(-scores[i]))
+      const ranked=axes.map((axis,i)=>({axis,probability:prob(i),direction:Math.tanh((scores[n+i+1]+scores.at(-1))/2)}))
+      return {dataset:info.dataset,independent:true,direction,ranked:ranked.sort((a,b)=>b.probability-a.probability),abstain:prob(n)}
+    }
     const max=Math.max(...scores.slice(0,n+1))
     const exp=Array.from(scores.slice(0,n+1),s=>Math.exp(s-max))
     const sum=exp.reduce((a,b)=>a+b)

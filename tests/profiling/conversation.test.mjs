@@ -19,3 +19,10 @@ test('skip or pause, quotations, requests and factual questions retain their ord
   }
   assert.equal(conversation('I hope to run a charity.',{...base,active:false}),undefined)
 })
+
+test('a request for an example makes the current question concrete without inferring a trait',()=>{
+  const cue=conversation('Like what?',{...base,asked:1,current:'How do you plan the day?'})
+  assert.match(cue.question,/fridge/)
+  assert.equal(cue.goal,undefined)
+  assert.equal(conversation('Like what?',{...base,active:false}),undefined)
+})

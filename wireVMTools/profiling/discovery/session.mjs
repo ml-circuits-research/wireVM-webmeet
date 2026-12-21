@@ -9,7 +9,7 @@ const fresh=links=>({links,dismissed:new Set(),turn:0,active:true,asked:[],evide
 export function discovery({mode,contract,decide,groups,prompts,model,links,reflections,random=Math.random}){
   let normalize=language(model.axes,reflections,model.embed?.recognized)
   function install(next,policy){model=next;decide=policy;normalize=language(model.axes,reflections,model.embed.recognized)}
-  const bank=questions(model.axes,prompts)
+  const bank=questions(model.axes.map(a=>({...a,question:reflections.voices[a.id]?.question??a.question})),prompts)
   let state=fresh(links),voice=narration(reflections,random)
   function snapshot(){
     const {axes}=summarize(state,model)

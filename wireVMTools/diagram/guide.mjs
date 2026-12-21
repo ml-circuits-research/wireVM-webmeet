@@ -1,25 +1,18 @@
 import {description,editCommand} from './description.mjs'
-// Read-only documentation commands. Only an explicit, complete layout command may edit the drawing.
+// Read-only guidance and explicit diagram controls share the same command entry.
 import {layouts,nodes} from './scene.mjs'
+import {closeWord,normalizeRequest,layoutAliases} from './node-spec.mjs'
 
 const topics={
+  graph:'diagram diagrams graph graphs workflow flowchart network',
   arrows:'arrow arrows connection connections connector connectors lines line edge edges link links connect direction style label',
   layout:'layout layouts arrange rearrange align grid tree flow hub ring circle row column',
   editing:'editing edit select selection move colour color resize size font text delete rename property properties node nodes shape shapes boxes star',
   chat:'chat conversation talk greet remember memory names name persona',
-  charts:'chart charts plot graph bar bars data numbers',
+  charts:'chart charts plot bar bars data numbers',
   groups:'group groups ungroup grouping',
   history:'undo redo history restore reset clear export download svg save',
   walkthrough:'walkthrough tutorial example examples demo story start',
-}
-const aliases={horizontal:'row',vertical:'column',circle:'ring',circular:'ring',radial:'hub',hierarchy:'tree',hierarchical:'tree'}
-function closeWord(a,b){
-  if(a===b)return true
-  if(Math.min(a.length,b.length)<4||Math.abs(a.length-b.length)>1)return false
-  let k=0
-  while(k<a.length&&a[k]===b[k])k++
-  if(a.length!==b.length)return a.slice(k+(a.length>b.length))===b.slice(k+(a.length<b.length))
-  return a.slice(k+1)===b.slice(k+1)||(a[k]===b[k+1]&&b[k]===a[k+1]&&a.slice(k+2)===b.slice(k+2))
 }
 function topicOf(words){
   for(const fuzzy of [false,true]){
@@ -31,21 +24,26 @@ function topicOf(words){
 }
 const wordsOf=text=>text.toLowerCase().match(/[a-z]+/g)??[]
 export function shortcut(text,scene){
-  const command=text.trim().toLowerCase().replace(/^\//,'').replace(/[.?!]+$/,'').trim()
-  const match=/^layout(?:\s+|:\s*)([a-z]+)$/.exec(command)
+  const request=normalizeRequest(text)
+  const command=request.toLowerCase()
+  const match=/^(?:layout(?:\s+|:\s*)|(?:(?:arrange|rearrange|organize|align|lay out|put|place|make|set|switch|change|use|apply)\s+)(?:(?:all |the |my |these )*(?:nodes|diagram|graph|shapes|boxes|layout|it|them|everything)\s+)?(?:(?:in|into|as|to|using)\s+)?(?:an? |the )?|(?=[a-z]+ layout$))([a-z]+)(?: layout)?$/.exec(command)
   if(match){
-    const preset=Object.hasOwn(aliases,match[1])?aliases[match[1]]:match[1]
-    if(layouts.includes(preset))return {kind:'layout',preset}
+    const preset=Object.hasOwn(layoutAliases,match[1])?layoutAliases[match[1]]:match[1]
+    const addingShape=/^(?:make|put|place|change) (?:it )?(?:a |an )?(?:circle|tree|ring|chain|flow)$/.test(command)
+    if(layouts.includes(preset)&&!addingShape)return {kind:'layout',preset}
   }
   if(/^layout\b/.test(command))return {kind:'help',topic:'layout'}
   const words=wordsOf(command)
   const first=words[0]??''
-  // Only the command word can activate guide mode. A sentence asking
-  // about a node or a remembered fact belongs to the selected policy.
+  const drawing=/\b(?:diagram|graph|nodes?|arrows?|boxes|edges?|draw|layout|shapes?|connect|bars?|canvas|flowchart|charts?)\b/.test(command)
+  if(drawing&&/\b(?:why (?:did|are|is|do)|i asked|i wanted|wrong|instead of|not what|didn.t (?:ask|want|draw)|don.t (?:want|show|draw)|you drew|you made|that.s not|what happened)\b/.test(command)&&
+    !/^(?:add|draw|create|make|connect|rename)\b/.test(command))return {kind:'help',topic:'graph'}
+  if(drawing&&/^(?:how (?:do|can|would|to)|show me how|what can|teach me)\b/.test(command))
+    return {kind:'help',topic:topicOf(words)}
   if(command==='?'||text.trim()==='?'||first==='help'||first==='examples'||first==='example'||
       (first.startsWith('hel')&&closeWord(first,'help')))
     return {kind:'help',topic:topicOf(words)}
-  return editCommand(text,scene)??description(text)
+  return editCommand(request,scene)??description(request,scene)
 }
 
 export function guide(scene,text,topic){
@@ -68,6 +66,12 @@ export function guide(scene,text,topic){
       'Click the line to give it a label, or ask me to change its style. Then try another arrangement.',
       ...examples('Make the arrow dashed.','Layout ring'),
       'I can also keep track of a name while we chat. What would you like to try?'
+    ],
+    graph:[
+      'For a connected diagram, name the steps in order or tell me how many nodes you want. A bar chart uses numeric values for each label.',
+      ...examples('Draw a graph with three nodes named '+x+', '+y+' and '+z+'.','Layout tree'),
+      'To draw separate shapes, ask for each shape by name. Connect them when you’re ready. Undo reverses the last edit.',
+      ...examples('Add a star called '+spark+'.','Connect '+spark+' to '+(a||x)+'.')
     ],
     walkthrough:[
       'Let’s follow an item from arrival to approval. Make three stops, then connect them in order.',
@@ -114,5 +118,5 @@ export function guide(scene,text,topic){
     ]
   }
   const parts=(steps[lesson]??steps.intro).map(item=>typeof item==='string'?{body:item}:item)
-  return {parts,topics:['walkthrough','editing','arrows','layout','groups','charts','chat','history'].filter(k=>k!==lesson)}
+  return {parts,topics:['graph','walkthrough','editing','arrows','layout','groups','charts','chat','history'].filter(k=>k!==lesson)}
 }

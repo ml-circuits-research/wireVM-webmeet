@@ -118,3 +118,22 @@ test('a proposed question about an uncertain goal does not become evidence',asyn
   assert.equal(result.profile.current,question)
   assert.deepEqual(result.records,[])
 })
+
+test('follow an explicit feeling without mistaking a future event or a negation for success',()=>{
+  assert.match(reply('I am so proud of my son today.'),/proud of your son/)
+  assert.match(reply('I just passed the final exam.'),/Congratulations/)
+  assert.match(reply('I felt relieved when we heard the news.'),/weight off/)
+  assert.match(reply('I can’t wait for our vacation next week.'),/arrive/)
+  assert.doesNotMatch(reply('I have an exam next week.')??'',/Congratulations/)
+  assert.doesNotMatch(reply('I am not proud of my son today.')??'',/sound proud/)
+})
+
+test('an unfinished anecdote gets a concrete follow-up and a different second invitation',()=>{
+  const state=fresh()
+  const first=reply('Two friends and I started a repair club.',state)
+  assert.match(first,/Who first/)
+  state.asked.push({key:'context',text:first})
+  assert.notEqual(reply('We started a repair club together.',state),first)
+  assert.match(reply('And then it was a total mess.',state),/then what happened/)
+  assert.deepEqual(state.evidence,[])
+})

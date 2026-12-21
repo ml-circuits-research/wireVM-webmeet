@@ -90,6 +90,75 @@ function contrary(line,specific){
   if(/\b(?:travel|traveling|travelling|trips|flights|flying)\b/.test(line))return 'How would you spend a few days off if you could stay close to home?'
   return 'What would you rather be doing?'
 }
+// Respond to an explicitly reported feeling or milestone. These details
+// help the conversation, but never become a new personality observation.
+function momentQuestions(add,line,person,specific,pending){
+  if(!/\b(?:i|my|we|our|me)\b/.test(line))return
+  if(/\b(?:not|never|n't|hardly|barely)\s+(?:very |really |that |all that |so )?(?:proud|happy|excited|glad|won|win|passed|grateful|thrilled|pleased|promoted|got|looking forward)\b/.test(line))return
+  if(/\b(?:i'm|i am|i feel|i felt|i was|i've been)\s+(?:a little |so |really |very )?(?:worried|nervous|scared|anxious|overwhelmed|afraid)\b/.test(line)){
+    add(pending?'Waiting for something can be hard. What part of it is on your mind most?':'That sounds like a lot to carry. What would make things a little easier right now?')
+    return
+  }
+  if(/\b(?:grateful|thankful|appreciate|there for me|helped me (?:through|out))\b/.test(line)){
+    if(person)add('What’s something your '+person+' did that’s stayed with you?')
+    add('What happened that made you feel so supported?')
+  }
+  if(/\b(?:so proud|really proud|proud of|proud when|couldn't be prouder)\b/.test(line)){
+    if(person)add('You sound proud of your '+person+'. What did you notice that someone else might have missed?')
+    if(specific&&!person)add('You sound proud of '+specific+'. What took the most work?')
+    add('What did it take to get to that point?')
+  }
+  if(/\b(?:i|we) (?:just |finally |recently )?(?:won|earned|passed|graduated|finished|got promoted|got accepted|got the job|got a new job|got engaged|got married)\b/.test(line)&&!/\b(?:lost|died|illness|funeral|away|yesterday i passed by|finished work)\b/.test(line)){
+    if(/\b(?:promoted|job|promotion)\b/.test(line))add('Congratulations! What part of the new role are you most looking forward to?')
+    if(/\b(?:graduated|exam|award|competition|prize|race|scholarship|degree|engaged|married|got accepted)\b/.test(line))
+      add('Congratulations! What was the first thing you did when it felt real?')
+  }
+  if(/\b(?:i|we) (?:was|felt|am|were|feel|are) (?:so |really |very )?relieved\b|\bwhat a relief\b/.test(line))
+    add('That sounds like a weight off your shoulders. What can you do now that you couldn’t before?')
+  if(/\b(?:surpris(?:e|ed)|unexpected|out of the blue|didn't expect|never expected)\b/.test(line))
+    add('What was going through your mind when you realized what was happening?')
+  if(/\b(?:excited|exciting|thrilled|can't wait|looking forward|over the moon)\b/.test(line)){
+    if(pending&&/\b(?:trip|travell?ing|flight|vacation|holiday|abroad)\b/.test(line))
+      add('You sound ready to go! What’s the first thing you want to do when you arrive?')
+    if(pending&&person)add('What are you most looking forward to sharing with your '+person+'?')
+    if(pending)add('What’s the bit you keep imagining when you think about it?')
+    else add('Which part of it excited you the most?')
+  }
+  if(/\b(?:made my day|made me smile|made me happy|i was so happy|best day|happiest|couldn't stop smiling)\b/.test(line))
+    add('What’s the moment you’d want to live through again?')
+}
+// Use a detail the speaker volunteered to ask for a scene. Let them
+// supply the ending. No inferred trait or suggestion goes into a chart.
+function storyQuestions(add,line,specific){
+  if(!/\b(?:i|we|my|our|me)\b/.test(line)||negative.test(line)||factualAbsence.test(line))return
+  const together=/\b(?:we|friends?|team|together|colleagues?|co-?founders?|partner|crew)\b/.test(line)
+  if(together&&/\b(?:started|built|set up|launch(?:ed)?|founded|created|formed|came up with)\b/.test(line)){
+    add('Take me back to the start. Who first said “let’s actually do this”?')
+    add('What was the first thing you tried together, even if it was a bit of a mess?')
+  }
+  if(/\b(?:research|experiment|prototype|data|model|software|engineering|debugging|code)\b/.test(line)&&together){
+    add('What’s the last thing that had everyone on your team leaning over the same screen?')
+    add('Tell me about a result your team didn’t see coming. What happened next?')
+  }
+  if(/\b(?:laughed|hilarious|funniest|couldn't stop laughing|cracked me up)\b/.test(line))
+    add('I want to hear that one. What set everyone off?')
+  if(/\b(?:got lost|missed (?:our|my|the) (?:train|flight|bus)|wrong turn|went wrong|fell apart|broke down|failed)\b/.test(line)){
+    add('Oh no. What did you do first when you realized what had happened?')
+    add('And then what happened?')
+  }
+  if(/\b(?:when i was (?:a kid|little|young)|growing up|as a child|childhood|used to)\b/.test(line))
+    add('What’s one tiny detail you still remember, like a sound or a smell?')
+  if(/\b(?:for the first time|my first|first ever)\b/.test(line)){
+    if(/\b(?:boss|office|job|shift|client|customer|paycheck)\b/.test(line))
+      add('What’s the bit you still tell people about from those first days?')
+    if(/\b(?:made|tried|went|saw|played|performed|took|ran|did)\b/.test(line))
+      add('The first time can go all sorts of ways. How did it go for you?')
+  }
+  if(/\b(?:last (?:night|weekend|saturday|sunday)|yesterday|this morning|the other day)\b/.test(line)&&specific&&!specific.startsWith('your '))
+    add('You mentioned '+specific+'. What happened that you’d tell a friend about over coffee?')
+  if(/\b(?:changed my mind|was wrong|turned out|actually worked|after all|didn't go as planned)\b/.test(line))
+    add('I’m curious about the twist. What did you think would happen at first?')
+}
 export function listener(){
   let prompts
   function situation(text,state,world,records){
@@ -118,22 +187,24 @@ export function listener(){
       }
     }else add(decline)
     if(factualAbsence.test(line)&&records.some(r=>r.value<0)&&!negative.test(line)){
-      add('What experience would you like to try next, if any?')
-      add('How does that part of the work get handled now?')
+      add('Who usually takes care of that, if it comes up?')
+      add('What part would you be curious to try once?')
     }
+    if(!contrast)momentQuestions(add,line,person,specific,pending)
+    if(!pending&&!contrast)storyQuestions(add,line,specific)
     add(pool.find(s=>s.priority>=4)?.question)
-    if(person&&/\b(?:teach|taught|teaching|helping|showing) (?:my|our|him|her|them)\b/.test(line))add('What would you like your '+person+' to discover along the way?')
+    if(person&&/\b(?:teach|taught|teaching|helping|showing) (?:my|our|him|her|them)\b/.test(line))add('What’s the last thing your '+person+' asked that made you stop and think?')
     if(person&&event){
       if(/\b(?:show up|miss|watch|be there|attend|rearrang\w+|make time|early|never skip)\b/.test(line))
-        add('You’re making room for your '+person+' in your schedule. What’s the part of being there that matters most to you?')
-      add('What do you look forward to most about sharing that with your '+person+'?')
+        add('What’s a moment with your '+person+' you’re glad you didn’t miss?')
+      add('What did your '+person+' have to say about it?')
     }
 
     if(pending){
       if(/\b(?:experiments?|data|results?|measurements?)\b/.test(line))add('When the results come in, what will you look for first?')
       if(/\b(?:trip|travell?ing|visit|explore|abroad|journey|flight|train|tour|backpack)\b/.test(line))add('If you had a whole day free on that trip, how would you spend it?')
-      add('When you picture it, what’s the first detail that comes to mind?')
-      add('What are you most curious to find out?')
+      add('Have you already told someone about it, or are you keeping it a surprise?')
+      add('What’s the first thing you’ll do when the day comes?')
     }
     if(/\b(?:exhaust|drain|wear me out|not great at|overwhelm|tire me out)\b/.test(line)&&/\b(?:people|crowds|meetings|company|social|networking)\b/.test(line)){
       add('Some kinds of company take a lot of energy. Who do you feel at ease around?')
@@ -143,7 +214,7 @@ export function listener(){
       add('What part of it puts you off?')
     }
     if(/\b(?:proud|made my day|relieved|over the moon|elated|thrilled|finally managed|couldn’t be happier|couldn't be happier)\b/.test(line))
-      add('What was the moment you knew you’d remember this?')
+      add('Who did you want to tell first?')
     if(/\b(?:teaching myself|self-taught|taught myself|teach myself|learning to)\b/.test(line)){
       add('What’s something you can do now that seemed out of reach when you started?')
     }
@@ -151,7 +222,7 @@ export function listener(){
     if(keys.includes('finance')&&keys.includes('planning')&&/\b(?:mess|chaos|chaotic|too much)\b/.test(line))
       add('There’s a lot to keep track of there. Which part would you happily hand off?')
     for(const pair of world.pairs??[])if(pair.themes.every(t=>keys.includes(t)))add(pair.question)
-    if(keys.includes('ease')&&pool.length>1)add('When you start to unwind, what’s the first thing you notice changing?')
+    if(keys.includes('ease')&&pool.length>1)add('When you finally get a minute to yourself, what do you reach for first?')
     if(records.some(r=>r.value>0)&&canMention&&!negative.test(line)&&!pending){
       for(const e of mentions){
         const before={...detail(e.quote,world),turn:e.turn}
@@ -162,15 +233,15 @@ export function listener(){
         }
       }
     }
-    if(specific&&!person&&!negative.test(line)&&!state.asked.slice(-3).some(p=>p.text.includes('draws you in'))&&
+    if(specific&&!person&&!negative.test(line)&&!state.asked.slice(-3).some(p=>p.text.includes('get into'))&&
       !pool.some(s=>s.priority>=2)){
       const related=mentions.find(e=>records.some(r=>r.group===e.group))
       const before=related&&detail(related.quote,world).specific
       if(before&&!before.startsWith('your ')&&before!==specific&&canMention){
-        add('Earlier you mentioned '+before+'. How does '+specific+' compare for you?')
+        add('Earlier you mentioned '+before+'. Which came first, that or '+specific+'?')
       }
       if(/\b(?:like|enjoy|love|favorite|favourite|look forward to)\b/.test(line))
-        add('What is it about '+specific+' that draws you in?')
+        add('How did you get into '+specific+' in the first place?')
       else if(!state.asked.slice(-3).some(p=>p.text.startsWith('How did you get into'))&&!/\b(?:last|used to|recently|years|started|began|just|since|finally|led me|every day|all day|all night|already|inspired by|working on|learning algorithms)\b/.test(line))
         add('How did you get into '+specific+'?')
     }
@@ -183,6 +254,19 @@ export function listener(){
       if(s.key==='planning'&&/\b(?:mess|chaos|chaotic|too much)\b/.test(line))add('What would you happily stop keeping track of?')
       add(s.question)
       add(s.follow)
+    }
+    if(!options.length&&!negative.test(line)&&!factualAbsence.test(line)){
+      const like=text.match(/\bI (?:really |absolutely )?(?:love|like|enjoy|adore) ([a-z][a-z -]{2,38})(?=[,.!?;]|$)/i)?.[1]?.trim()
+      if(like&&!/\b(?:my|our|your|i|me|you|he|she|it|them|but|and|that|when|to|so|because|very|this|a lot|too|as well)\b/i.test(like))
+        add('What do you enjoy most about '+like+'?')
+      if(/\b(?:my (?:cat|dog|kitten|puppy|pet)|i have (?:a |two |three )?(?:cats?|dogs?|pets?))\b/.test(line))
+        add('What’s something your pet does that always makes you smile?')
+      if(/\b(?:i work as|i'm a|i am a)\b/.test(line)&&/\b(?:work|job|nurse|teacher|developer|designer|mechanic|engineer|manager|doctor|accountant|artist|driver|chef|writer|programmer)\b/.test(line))
+        add('What’s something people outside your line of work rarely get to see?')
+    }
+    if(!options.length&&state.asked.at(-1)?.key==='context'&&/\b(?:then|so|because|actually|in the end|turns out|ended up|it was|we did|i did|i was|he said|she said)\b/.test(line)){
+      add('And then what happened?')
+      add('Which bit would you still be telling your friends about a week later?')
     }
     if(!options.length)return
     return {question:options[0],contrast}

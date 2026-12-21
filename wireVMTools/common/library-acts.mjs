@@ -35,4 +35,5 @@ export function attachLibrary(lib,provider,access,extension,queries){
     return match
   }
   lib.library={observe,...queries?.(provider,descriptors)}
+  if(lib.library.readGoal)lib.readGoal=lib.library.readGoal
 }

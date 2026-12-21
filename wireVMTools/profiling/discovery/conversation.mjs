@@ -7,15 +7,27 @@ const discussion=/\b(?:question|asking|ask me|interview|your point|your reply|yo
 const reaction=/\b(?:odd|strange|silly|dumb|real|stupid|serious|joke|pointless|boring|ridiculous|weird|irrelevant|personal|nonsense|terrible|bad|awkward|genuine|honest|repeating|already|again|why|what for|what['’]s the point|makes? no sense|you mean|you listening)\b/i
 export function conversation(text,snapshot){
   if(!snapshot.active||boundary.test(text)||/["“”]|\b(?:my (?:sister|partner|brother|friend) (?:said|asked)|imagine|suppose|hypothetically)\b/i.test(text))return
+  const small=text.trim().toLowerCase().replace(/[.!?]+$/,'')
+  if(snapshot.asked&&/^(?:for example|can you give me an example|like what|what do you mean|too vague|be specific|something easier|i (?:don['’]t|do not) know|no idea|dunno|not sure)$/.test(small)){
+    const previous=snapshot.current??''
+    const questions=[
+      'Try a small one. What’s the last thing that made you laugh, even a little?',
+      'Let’s start with today. What’s one thing you’ve already told a friend, or might tell them later?',
+      'What’s something you’d happily spend an extra ten minutes doing tonight?'
+    ]
+    if(/\b(?:plan|list|schedule|organized|calendar)\b/i.test(previous))questions.unshift('Say you’re off tomorrow. Is there already a list on the fridge, or will you decide after breakfast?')
+    if(/\b(?:team|work|project)\b/i.test(previous))questions.unshift('Think of your last day at work. What’s something you had to figure out on the spot?')
+    return {question:questions.filter(q=>q!==previous)[0]}
+  }
   const match=text.trim().match(intention)
   if(match&&match[3]!=='?'&&match[2].length>=3&&match[2].length<=115&&!instruction.test(match[2])){
     const goal=match[1],detail=match[2].trim()
     if(/\b(?:you to|password|api key|secret|kill|die|suicide|hurt|harm)\b|https?:|@/i.test(detail))return
     const repeat=snapshot.goals?.includes(goal)
     const questions=[
-      'When you say “'+detail+'”, what do you picture yourself doing?',
+      'Was there a moment that made you think “I want to '+detail+'”?',
       'What first made you want to '+detail+'?',
-      'What would be the first sign you were getting closer to that?'
+      'If you had an hour to try it this weekend, where would you start?'
     ]
     return {goal,question:questions[repeat?1+snapshot.asked%2:0]}
   }
@@ -26,7 +38,7 @@ export function conversation(text,snapshot){
     const topic=last?.quote?.trim().replace(/[.!?]+$/,'')
     const why=topic&&topic.length<=75?'I was curious about what you meant by “'+topic+'”.':
       snapshot.asked?'I was trying to get a sense of what matters to you.':'I’m curious about what matters to you.'
-    const question=['What would you rather I asked you about?', 'What’s been on your mind lately?', 'What’s something you wish people understood about you?'][snapshot.asked%3]
-    return {intro:why+' We can take a different tack.',question}
+    const question=['What would you rather I asked you about?', 'What’s been on your mind lately?', 'What’s the last thing that made you laugh?'][snapshot.asked%3]
+    return {intro:why+' We can talk about something else.',question}
   }
 }

@@ -3,10 +3,11 @@ import {begin,parseProgram} from './vm.mjs'
 import {represent,serialize,get,all} from './wires.mjs'
 import {checkAction} from './policy-contract.mjs'
 import {open,modelInputs} from '../profiling/frames.mjs'
+import {nextRead,readView} from './read-goal.mjs'
 
 export function request(runtime,state,reading,text){
   const {host,lib}=runtime
-  const tx=lib?open(host,lib,runtime.parse,state,reading):begin(host,runtime.parse,state,reading)
+  let tx=lib?open(host,lib,runtime.parse,state,reading):begin(host,runtime.parse,state,reading)
   const menu=lib?.config??host
   const {enc,board}=runtime.projection?{enc:runtime.projection.encode(tx)}:lib?modelInputs(lib,state,text,tx):{enc:represent(host,tx.state,tx.inputs)}
   const calls=[],observations=[]
@@ -24,7 +25,14 @@ export function request(runtime,state,reading,text){
   async function predict(model){
     let raw=''
     try{
-      if(model.generate){
+      const goal=lib?.readGoal?.(tx)
+      if(goal){
+        const scoped=readView(lib,goal)
+        tx=open(host,scoped,runtime.parse,state,reading)
+        if(goal.declarations.length)enc.add(goal.declarations)
+        observations.push(goal.request,...goal.declarations)
+        for(let next;(next=nextRead(scoped,goal,tx));)await step(next)
+      }else if(model.generate){
         raw=await model.generate(board)
         for(const item of parseProgram(raw))await step(item)
       }else{

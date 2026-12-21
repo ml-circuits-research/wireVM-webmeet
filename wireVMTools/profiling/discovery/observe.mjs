@@ -1,7 +1,7 @@
 // A model proposes a signed observation. Only this operation may turn a proposal
 // into evidence. A prediction about another person or a hypothetical is not evidence.
 import {get,wire,ref,atom,serialize} from '../../common/wires.mjs'
-import {lexicalScores} from '../../../models/profiling/terms.mjs'
+import {lexicalScores,cueScores} from '../../../models/profiling/terms.mjs'
 export const uncertain=s=>/\b(?:imagine|suppose|what if|if (?:i|we)|maybe i|not sure|unsure|undecided|haven't decided|don't know (?:if|whether|why|how i feel)|not yet sure|can't tell (?:if|whether)|i wonder if|(?:would|might) like to try|wouldn't say|never said|(?:don't|do not|didn't|did not) (?:hate|dislike))\b/i.test(s.replaceAll('’',"'"))
 
 export function observe(axes,text,proposals){
@@ -75,19 +75,49 @@ export function proposeWires(wires,policy,vocab,quote){
   if(/\b(?:leave|keep)\b.*\b(?:out|private)\b/.test(words))return none('skip')
   if(/\b(?:stop|end|pause|quit)\b.*\b(?:profiling|game|asking|interview|questions|personal)\b/.test(words))return none('pause')
   if(/\b(?:skip|pass|change (?:the )?subject|something else|move on|rather not|private)\b/.test(words))return none('skip')
-  if(clauses.some(c=>get(c,'form')==='interrogative')||/\b(?:name|called|lives?|named)\b/.test(words)&&wires.length<=6)return none('defer')
+  const disclosure=clauses.some(c=>get(c,'form')==='declarative'&&
+    wires.some(w=>w.id===get(c,'subject')&&/^(i|we)$/i.test(get(w,'head'))))
+  if(!disclosure&&clauses.some(c=>get(c,'form')==='interrogative')||/\b(?:name|called|lives?|named)\b/.test(words)&&wires.length<=6)return none('defer')
   if(clauses.some(c=>get(c,'form')==='imperative')&&!/\b(i|we|my)\b/.test(words))return none('defer')
   const answer=none('assess')
   if(!wires.length||wires.length>=256)return answer
   const people=clauses.map(c=>wires.find(w=>w.id===get(c,'subject'))).filter(Boolean).map(w=>get(w,'head').toLowerCase())
   if(!people.some(k=>['i','we'].includes(k))&&people.some(k=>/^(she|he|they|someone|somebody|wife|friend|cousin|sister|brother|colleague|partner|mother|father|boss)$/.test(k)))return answer
-  const {ranked,abstain,dataset}=policy(wires)
+  const {ranked,abstain,dataset,independent:multi}=policy(wires)
   if(vocab.dataset!==dataset)throw Error('Incompatible profile terms')
   const terms=lexicalScores(wires,vocab.terms)
   const literal=words.replace(/\s+n't/g,"n't")
   const negative=clauses.some(c=>get(c,'negation')&&!['only','just'].includes(get(c,'modifier')))
   const sign=directionOf(literal)||(negative?-1:0)
   const scoped=clauses.length>1?polarityScopes(wires,vocab.terms):new Map()
+  const personal=/\b(i|we|my|our|me|myself)\b/.test(words)
+  if(multi){
+    const cues=cueScores(wires,vocab.cues??{})
+    const third=/\b(?:he|she|they|someone|friend|brother|sister|wife|husband|mother|father|cousin|colleague|boss|partner|neighbor|neighbour|director|flatmate)\b/.test(words)
+    const claims=clauses.filter(c=>get(c,'form')==='declarative'&&get(c,'subject')).length
+    if(!disclosure&&third&&!/\b(?:i|we)\b/.test(words))return answer
+    if(!personal&&clauses.some(c=>get(c,'form')==='imperative')||!personal&&abstain>.6&&claims<2)return none('defer')
+    if(abstain>.8&&!disclosure)return answer
+    const candidates=ranked.map(({axis,probability,direction})=>{
+      const term=terms.get(axis.id)
+      const cue=cues.get(axis.id)
+      const support=term?.sum??0
+      const focus=scoped.get(axis.id)?.sign
+      const local=cue?.direction??(term&&Math.abs(term.direction)>.45?Math.sign(term.direction):Math.sign(direction))
+      const orientation=sign===1?1:focus===-1?-1:focus===1&&sign<0?local:sign||local
+      const weight=Math.min(2.8,support)
+      const strength=.35*weight+.52*Math.sqrt(probability)+(cue?.score??0)*.46
+      return {axis:axis.id,rank:strength,confidence:Math.min(.98,Math.max(.45,strength)),direction:orientation,
+        quote,support,probability,phrase:cue?.score??0}
+    }).sort((a,b)=>b.rank-a.rank)
+    const first=candidates[0]
+    if(!personal&&!disclosure&&first.rank<.52)return none('defer')
+    if(first.rank<.48||abstain>.8&&first.rank<.92)return answer
+    const compound=claims>1||clauses.length>=3||wires.some(w=>w.type==='syntax.coordination')
+    answer.proposals=candidates.filter((c,i)=>!i||
+      (i<2&&compound&&c.rank>=.55&&c.rank>=first.rank*.42&&(c.support>=.72||c.phrase)))
+    return answer
+  }
   const candidates=ranked.map(({axis,probability,direction})=>{
     const term=terms.get(axis.id)
     const support=term?.sum??0
@@ -98,7 +128,6 @@ export function proposeWires(wires,policy,vocab,quote){
     const orientation=sign===1?1:local===-1?-1:local===1&&sign<0?(term?.direction<0?-1:1):sign||pole
     return {axis:axis.id,rank,confidence:strength,direction:orientation,quote,support,probability}
   }).sort((a,b)=>b.rank-a.rank)
-  const personal=/\b(i|we|my|our|me|myself)\b/.test(words)
   if(!personal&&abstain>.6&&clauses.length<2)return none('defer')
   if(abstain>.9&&wires.length<10&&!candidates.some(c=>c.support>=1.6))return answer
   // Avoid treating adjacent nouns in a single phrase as independent claims.

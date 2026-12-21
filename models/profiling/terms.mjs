@@ -43,3 +43,21 @@ export function lexicalScores(wires,vocab){
   }
   return result
 }
+
+// Match a phrase in a short span of syntax literals. Shared nouns are weaker
+// evidence than a distinctive multi-word expression. Keep polarity local.
+export function cueScores(wires,dict){
+  const tokens=wires.flatMap(w=>stems([w]))
+  const result=new Map()
+  for(const [i,t] of tokens.entries()){
+    if(!Object.hasOwn(dict,t))continue
+    const other=tokens.slice(Math.max(0,i-3),i+7)
+    for(const [id,direction,rest] of dict[t]){
+      if(!rest.every(term=>other.includes(term)))continue
+      const score=rest.length?1.55+.14*rest.length:1.15
+      const found=result.get(id)
+      if(!found||found.score<score)result.set(id,{direction,score})
+    }
+  }
+  return result
+}
