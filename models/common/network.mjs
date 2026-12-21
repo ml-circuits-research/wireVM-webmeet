@@ -2,7 +2,7 @@
 // Each architecture supplies its own state update for a sequence of wires.
 import {argumentWidth} from '../../wireVMTools/common/policy-contract.mjs'
 import {request} from '../../wireVMTools/common/inference.mjs'
-import {constantFeatures,bundle} from './encoder.mjs'
+import {encodeCircuit,constantFeatures,bundle} from './encoder.mjs'
 import {unpack} from './archive.mjs'
 import {messages} from './propagation.mjs'
 import {space} from './space.mjs'
@@ -20,6 +20,10 @@ export function localStrategy(mode,architecture){
     if(info.variant!==item.variant||item.variant&&!info.roles?.length)throw Error('Incorrect linked archive')
     const model=await network(files,wasm,config,architecture,{trace,alpha})
     model.run=(runtime,state,reading)=>request(runtime,state,reading).predict(model)
+    if(info.interview){
+      const {extend}=await import('../profiling/interview.mjs')
+      extend(model,info.interview)
+    }
     return {runtime,model}
   }
 }
@@ -53,7 +57,24 @@ async function network(files,wasm,config,architecture,{trace,alpha}){
   })()
   const items=constantFeatures(config).map(convert)
   const constants=items.map(r=>mat('keys',r.x))
-  return {mode,begin(){
+  // Additional output slots share this policy's weights, representation and wire graph.
+  // The feature export is also the input to the frozen-backbone training job.
+  function interviewFeatures(syntax){
+    const encoded=encodeCircuit(config,[],syntax)
+    if(encoded.features.length>config.positions)throw Error('Interview exceeds the position budget')
+    const inputs=items.concat(encoded.features.map(convert))
+    const delta=messages(inputs,rolesByCode,k=>row('messages',k),2)
+    const advance=beginSequence()
+    const result=[]
+    for(let i=items.length;i<inputs.length;i++){
+      const x=inputs[i].x.slice()
+      if(delta.has(i))add(x,delta.get(i))
+      const h=advance(x.slice(),i-items.length)
+      result.push(join(x,h))
+    }
+    return result
+  }
+  return {mode,interviewFeatures,mat,begin(){
     const keys=constants.slice(),input=items.slice()
     let advance=beginSequence()
     let step=0,state
