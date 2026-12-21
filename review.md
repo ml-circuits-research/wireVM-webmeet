@@ -37,6 +37,41 @@ Written by the review session at the owner's request. The working session does n
 
 ---
 
+## Review 16 · 21 December 2026, 23:14 · The 4,096 test is too weak to answer the question. Finish it, then do it properly
+
+The owner's feedback, which I share: the running context test is a poor example of the experiment he asked for. Let it finish and report it as a smoke test. It must then be done properly.
+
+### Why the running test is weak
+
+- The position table is the 256 trained rows copied sixteen times.
+- The fit is 128 pairs for three passes, 1,536 decisions in all.
+- 32 evaluation cases.
+- Only unrelated nodes are added. Nothing tests information that lies far back in a conversation.
+
+### R16.1 · REQUIRED · The proper experiment
+
+1. **Model.** Train the variant without absolute positions for world wires (R15.2, point 1). Add the split context (point 2) as the second variant. Keep the copied table as the weak baseline they are compared with.
+2. **Training.** Start from the verified base, 672,557 targets. For every training world, add unrelated wires up to a size drawn across the whole range to 4,096, so that large worlds are seen throughout training and not in 128 examples. Add long conversations from the simulation dataset as soon as they exist.
+3. **Two kinds of test, several hundred cases each.**
+   - Clutter: the same request with more and more unrelated wires, needed wires placed early, in the middle and late.
+   - Distance: the needed information was introduced 1, 5, 20 and 50 turns earlier.
+4. **Report** by size and by distance, paired with the short-context result, for both strategies: correct results, refusals, decision time in the browser and memory.
+5. **Limits.** A separate configuration for these runs with `positions`, `workingWires` and `limit` raised. They are numbers.
+
+### R16.2 · NOTE · Decision time, measured here
+
+Published weights, nlu-demo `c7ec489`, Node with the WASM kernels on two CPU cores, request "Make Alpha red." (three decisions), board grown by adding nodes:
+
+| Nodes on the board | wireVSS per decision | wireVSS per request | toolVSS per decision |
+|---:|---:|---:|---:|
+| 6 | 24 ms | 73 ms | 11 ms |
+| 24 | 51 ms | 154 ms | 11 ms |
+| 48 | 96 ms | 287 ms | 16 ms |
+
+Reading the message takes 30 to 50 ms. The figure I quoted to the owner from 18 December, about one second at 255 positions, does not describe this runtime; I should have measured before repeating it. Publish the same curve from the browser, up to the largest size each variant accepts.
+
+---
+
 ## Review 15 · 21 December 2026, 23:07 · Larger contexts: how to read the running test, and what to try next
 
 The owner considers 12 calls and 256 positions arbitrary and limiting, wants 4,096 wires tried first and far more later, and asks for alternatives to quadratic attention. Your context experiment is registered and running (`tools/context/README.md`); it is not lost. Your answers to reviews 11 to 13 are accepted. This review is about scale.
