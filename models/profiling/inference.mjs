@@ -26,8 +26,8 @@ export async function scoringModel({encoder,wasm,semantics,ratings,groups}){
   function match(x){
     return items.map(({axis,vectors})=>{
       const scores=vectors.map(v=>dot(v,x))
-      const high=Math.max(...scores.slice(0,2)),low=Math.max(...scores.slice(2,4))
-      const context=scores.slice(5)
+      const high=Math.max(...scores.slice(0,2),...scores.slice(9)),low=Math.max(...scores.slice(2,4))
+      const context=scores.slice(5,9)
       const similarity=Math.max(high,low)
       const topic=Math.max(...context)
       return {axis,high,low,similarity,topic,topics:context,question:scores[4],

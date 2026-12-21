@@ -14,13 +14,13 @@ function distance(a,b){
   }
   return prev[b.length]
 }
-export function language(axes,{vocabulary,voices}){
+export function language(axes,{vocabulary,voices},recognized){
   const known=new Set(words(JSON.stringify([axes,voices])))
   const candidates=[...known].filter(w=>w.length>4)
   function repair(raw){
     const token=raw.toLowerCase()
     if(Object.hasOwn(vocabulary,token))return vocabulary[token]
-    if(token.length<6||token.length>17||known.has(token)||raw!==token)return raw
+    if(token.length<6||token.length>17||known.has(token)||recognized?.(token)||raw!==token)return raw
     let limit=token.length>=7?2:1,match
     for(const w of candidates){
       if(w[0]!==token[0]||Math.abs(w.length-token.length)>limit)continue

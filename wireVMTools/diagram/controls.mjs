@@ -96,5 +96,19 @@ export function executeControl(c,parse,before,syntax,command,begin,serialize){
     const session={...state,back:[...before.back,[before.scene,before.focus]],forward:[],last:response}
     result={...result,session,response,changed:true}
   }
-  return {...result,bindings,observations,calls}
+  let response=result.response
+  if(result.changed&&!command.via){
+    const {kind,target,anchor,to,fields={}}=command
+    const name=id=>lookup(state.scene,id).label
+    if(kind==='properties'&&Object.keys(fields).length===1){
+      if(fields.label)response='Renamed '+lookup(before.scene,target).label+' to '+name(target)+'.'
+      if(fields.colour)response=name(target)+' is now '+lookup(state.scene,target).colour+'.'
+    }
+    if(kind==='node')response='Added '+name(state.focus)+'.'
+    if(kind==='arrow')response='Connected '+name(target)+' to '+name(to)+'.'
+    if(kind==='place')response='Moved '+name(target)+' '+(['above','below'].includes(command.relation)?command.relation:'to the '+command.relation+' of')+' '+name(anchor)+'.'
+    if(kind==='undo')response='Undid the last change to the diagram.'
+    if(kind==='redo')response='Restored the last change to the diagram.'
+  }
+  return {...result,response,bindings,observations,calls}
 }

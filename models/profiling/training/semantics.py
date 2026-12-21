@@ -13,8 +13,8 @@ def examples():
     texts=[]
     for axis in axes:
         labels=axis['highExamples']+axis['lowExamples']
-        acts['story'].extend(labels+axis['topics'])
-        texts.extend(labels+[axis['question']]+axis['topics'])
+        acts['story'].extend(labels+axis['topics']+axis['examples'])
+        texts.extend(labels+[axis['question']]+axis['topics']+axis['examples'])
     for folder in ['diagram/assistant/editor-circuits-v1/*/train/00000.csv.gz','knowledge/assistant/editor-capabilities-v1/knowledge/train-000.csv.gz']:
         pool=set()
         for path in sorted((DATA/'datasets').glob(folder))[:6]:
@@ -40,7 +40,7 @@ def main():
     polarity_head=LogisticRegression(C=15,max_iter=300).fit(phrases,np.repeat([0,1],len(views)//2))
     payload=dict(polarity=dict(weight=polarity_head.coef_[0].round(6).tolist(),bias=float(polarity_head.intercept_[0])),layout=[a['id'] for a in axes],groups=hashlib.sha256((WORLD/'axes.json').read_bytes()).hexdigest(),
                  classes=head.classes_.tolist(),weights=head.coef_.round(6).tolist(),bias=head.intercept_.round(6).tolist(),
-                 vectors=np.rint(x[:len(texts)]*1024).astype(np.int16).reshape(len(axes),9,-1).tolist())
+                 vectors=np.rint(x[:len(texts)]*1024).astype(np.int16).reshape(len(axes),11,-1).tolist())
     print('Act examples:',{k:y.count(k) for k in set(y)})
     DEST.mkdir(exist_ok=True)
     (DEST/'semantics.json').write_text(json.dumps(payload,separators=(',',':'))+'\n')

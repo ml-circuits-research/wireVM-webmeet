@@ -1,10 +1,10 @@
 // Read an explicit graph or an edit into named roles. The drawing tool binds
 // names against the current scene and validates each change before publication.
 const plain=s=>s.trim().replace(/^(?:the|a|an)\s+(?:node|box|step)\s+(?:called |named )?/i,'').trim()
-const label=s=>plain(s).replace(/^["“](.+)["”]$/,'$1').trim()
+const label=s=>plain(s).replace(/^(?:the|a|an)\s+/i,'').replace(/^["“](.+)["”]$/,'$1').trim()
 const names=s=>s.split(/\s*(?:,|\band\b|&)\s*/i).map(label)
 const edge=/\s+(?:connects?|links?|points?|leads?|flows?|goes?|routes?|writes?|publishes?|calls? out)\s+(?:into|to)\s+|\s+(?:sends?|forwards?|routes?|passes?)\s+(?:[\w-]+\s+){0,5}?(?:to|into)\s+|\s+(?:feeds?|calls?|triggers?|notifies?|uses?|invokes?|reaches?)\s+|\s*(?:->|→|=>|-->)\s*|\s*,?\s+(?:and\s+)?then\s+(?:to\s+)?|\s+to\s+/i
-const lead=/^(?:please\s+)?(?:can you |could you )?(?:draw|show|sketch|create|build|diagram|map out|visualize)\s+(?:me\s+)?(?:(?:an?|the|my|our)\s+)?(?:(?:system |architecture |process |data |sequence )?(?:diagram|flowchart|workflow|process|flow|pipeline|architecture|graph|chart|sequence)\b\s*)?(?:(?:with|where|showing|for|of|from|in which)\s+)?[:,-]?\s*/i
+const lead=/^(?:please\s+)?(?:can you |could you )?(?:draw|show|sketch|create|build|diagram|map out|visualize)\s+(?:me\s+)?(?:(?:an?|the|my|our)\s+(?![-→=]))?(?:(?:system |architecture |process |data |sequence )?(?:diagram|chain|flowchart|workflow|process|flow|pipeline|architecture|graph|chart|sequence)\b\s*)?(?:(?:with|where|showing|for|of|from|in which)\s+)?[:,-]?\s*/i
 const reserved=/^(?:it|them|this|that|there|here|all|both|everything|each|the others|the rest|all (?:other )?nodes?)$/i
 const isName=s=>s.length>0&&s.length<=80&&!reserved.test(s)&&!/[?!;:<>{}]/.test(s)&&s.split(/\s+/).length<=8
 export function description(input){
@@ -12,7 +12,10 @@ export function description(input){
   if(!text)return null
   const intro=text.match(lead)
   if(!intro&&(!/(?:->|→|=>)/.test(text)||/\b(i|my|we|you|they)\b/i.test(text)))return null
-  const body=text.slice(intro?.[0].length??0).replace(/^[.:\s]+/,'')
+  let body=text.slice(intro?.[0].length??0).replace(/^[.:\s]+/,'')
+  const sequence=body.match(/^(?:(?:\d+|two|three|four|five|six)\s+)?(?:nodes|steps|boxes)\s+(?:connected\s+)?in (?:a )?(?:row|chain|sequence)\s*:\s*(.+)$/i)
+  if(sequence)body=sequence[1].replace(/(?:,\s*(?:and\s+)?|\s+and\s+)/gi,' → ')
+  body=body.replace(/,?\s+(?:and|then)\s+(?=(?:(?:a|an|the)\s+)?[\w-]+\s+(?:connects|sends|feeds|calls|links|points|writes|publishes|triggers|notifies|routes)\b)/gi,'; ')
   if(!edge.test(body)||/^(?:an? |the )?(?:line|arrow|link|connection|node|box|circle|star)\b/i.test(body))return null
   const namesByKey=new Map(),edges=[]
   const remember=name=>{
@@ -53,7 +56,9 @@ export function editCommand(input,scene){
     const target=lookup(name)
     return target?{kind:'properties',target,fields:{[key]:value}}:null
   }
-  let m=text.match(/^(?:rename|relabel)\s+(.+?)\s+(?:to|as)\s+(.+)$/i)
+  let m=text.match(/^(?:add|create|insert)\s+(?:a\s+)?(?:node|box)\s+(?:called|named|labeled|labelled)\s+(.+)$/i)
+  if(m&&isName(label(m[1]))&&!/\s+and\s+/i.test(m[1]))return {kind:'node',label:label(m[1])}
+  m=text.match(/^(?:rename|relabel)\s+(.+?)\s+(?:to|as)\s+(.+)$/i)
   if(m&&isName(label(m[2])))return change(m[1],'label',label(m[2]))
   m=text.match(/^(?:paint|make|colou?r|turn)\s+(.+?)\s+(?:to\s+)?([a-z]+)$/i)
   if(m&&Object.hasOwn(scene.ink,m[2].toLowerCase()))return change(m[1],'colour',m[2].toLowerCase())

@@ -6,7 +6,7 @@ import {assess,summarize} from './evidence.mjs'
 const choose=(items,rng)=>items[Math.floor(rng()*items.length)]
 const fresh=links=>({links,dismissed:new Set(),turn:0,active:true,asked:[],evidence:[],context:new Map(),skipped:new Set(),last:[],group:null})
 export function discovery({mode,contract,decide,groups,prompts,model,links,reflections,random=Math.random}){
-  const normalize=language(model.axes,reflections)
+  const normalize=language(model.axes,reflections,model.embed.recognized)
   const bank=questions(model.axes,prompts)
   let state=fresh(links),voice=narration(reflections,random)
   function snapshot(){
@@ -70,7 +70,9 @@ export function discovery({mode,contract,decide,groups,prompts,model,links,refle
     const x=model.embed(normalize(text)),matches=model.match(x)
     const {features}=model.classify(x)
     const context={...features,relevance:matches[0].relevance,polarity:model.polarity(x),turn:Math.min(1,state.turn/10)}
-    const op=decide(x,context,Object.keys(contract.message))
+    const narrative=text.length>90&&/\b(?:I|we|my|our)\b/i.test(text)&&!text.trim().endsWith('?')&&matches[0].relevance>.28
+    const allowed=Object.keys(contract.message).filter(op=>!narrative||op!=='tool.profile-defer')
+    const op=decide(x,context,allowed)
     state.policy=[op]
     const current=state.asked.at(-1)
     if(op==='tool.profile-defer')return null
@@ -79,12 +81,24 @@ export function discovery({mode,contract,decide,groups,prompts,model,links,refle
       state.active=false
       return {text:'Of course. I’ll leave the personal questions here.',profile:snapshot()}
     }
-    if(op==='tool.profile-skip')return control({action:'skip'})
+    function invite(pool,key){
+      const choices=pool.filter(q=>!state.asked.some(a=>a.text===q))
+      if(!choices.length)return {text:ask(),profile:snapshot()}
+      const next=choose(choices,random)
+      state.asked.push({key,text:next})
+      return {text:next,profile:snapshot()}
+    }
+    if(op==='tool.profile-skip'){
+      if(current?.axis)state.skipped.add(current.axis)
+      if(state.recent)state.skipped.add(state.recent)
+      state.last=[]
+      return invite(prompts.changes,'change')
+    }
+    const thirdParty=/\b(?:he|she|they|their|my (?:friend|sister|brother|partner|boss|colleague)|a friend)\b/i.test(text)&&!(/\b(i|we)\b/i.test(text))
+    if(thirdParty)return invite(prompts.others,'others')
     if(op==='tool.profile-redirect'){
       if(!current)return control({action:'start'})
-      if(current.key==='review')return {text:ask(matches),profile:snapshot()}
-      const next=ask(matches)
-      return {text:next,profile:snapshot()}
+      return {text:ask(matches),profile:snapshot()}
     }
     const records=assess(model,text,x,current,reflections.voices,normalize)
     if(records.length){
@@ -116,23 +130,24 @@ export function discovery({mode,contract,decide,groups,prompts,model,links,refle
     }
     const action=decide(x,{...context,observed:!!records.length,different,related,mixed,followed,covered,review,result:1},eligible)
     state.policy.push(action)
+    const source=' '+text.toLowerCase().replaceAll('’',"'").replace(/[^a-z'-]+/g,' ')+' '
+    const situation=prompts.situations.find(s=>!state.asked.some(q=>q.text===s.question)&&
+      s.terms.some(term=>source.includes(' '+term+' ')))
     if(!records.length){
-      const others=/\b(he|she|they|their|my (?:friend|sister|brother|partner|boss|colleague)|a friend)\b/i.test(text)&&!(/\b(i|we)\b/i.test(text))
-      const pool=others?prompts.others:current?prompts.bridges:prompts.openings
-      const unused=pool.filter(q=>!state.asked.some(a=>a.text===q))
-      if(action==='tool.profile-bridge'&&unused.length&&current?.key!=='bridge'){
-        const next=choose(unused,random)
-        state.asked.push({key:'bridge',text:next})
-        return {text:next,profile:snapshot()}
-      }
-      return {text:ask(matches),profile:snapshot()}
+      if(situation)return invite([situation.question],'context')
+      const pool=current?prompts.moments:prompts.openings
+      return invite(pool,'bridge')
     }
     if(action==='tool.profile-review'){
       const summary=voice.review(axes)
       state.asked.push({key:'review',text:summary})
       return {text:summary,profile:snapshot(),records}
     }
-    const {intro,question,axis}=voice.answer(state,records,axes,action)
+    const {intro,question,axis}=voice.answer(state,records,axes,action,model.axes)
+    if(situation&&action!=='tool.profile-clarify'&&!(action==='tool.profile-connect'&&question&&(!intro||records.some(r=>r.value<0)))){
+      state.asked.push({key:'context',text:situation.question,axis:primary})
+      return {text:situation.question,profile:snapshot(),records}
+    }
     if(question)state.asked.push({key:axis?'follow':'connection',text:question,axis})
     const next=question??ask(matches)
     return {text:[intro,next].filter(Boolean).join(' '),profile:snapshot(),records}

@@ -66,8 +66,9 @@ def inputs():
     logits=x@np.array(sem['weights']).T+np.array(sem['bias'])
     polarity=np.tanh((x@np.array(sem['polarity']['weight'])+sem['polarity']['bias'])/3)
     vectors=np.array(sem['vectors']).reshape(-1,384)
-    cosine=(x@(vectors/np.linalg.norm(vectors,axis=1)[:,None]).T).reshape(len(x),-1,9)
-    relevance=(.68*cosine[:,:,:4].max(2)+.32*cosine[:,:,5:].max(2)).max(1)
+    cosine=(x@(vectors/np.linalg.norm(vectors,axis=1)[:,None]).T).reshape(len(x),-1,11)
+    similarity=np.maximum(cosine[:,:,:4].max(2),cosine[:,:,9:].max(2))
+    relevance=(.68*similarity+.32*cosine[:,:,5:9].max(2)).max(1)
     def flags(i):
         return dict(zip(sem['classes'],logits[i]/4),polarity=polarity[i],relevance=relevance[i],turn=rng.random())
     rows=[]

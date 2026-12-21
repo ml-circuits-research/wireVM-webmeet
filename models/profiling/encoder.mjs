@@ -75,9 +75,11 @@ export async function sentenceEncoder(zip,wasm){
       return norm(prefix+'output.LayerNorm',add(z,mat(prefix+'output.dense',gelu(mat(prefix+'intermediate.dense',z)))))
     })
   }
-  return text=>{
+  const encode=text=>{
     let xs=tokenize(text,vocab).map(embed)
     for(let layer=0;layer<6;layer++)xs=block(xs,'encoder.layer.'+layer+'.')
     return normalize(xs.reduce(add,vector(d)))
   }
+  encode.recognized=word=>Object.hasOwn(vocab,word)
+  return encode
 }
