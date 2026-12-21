@@ -150,3 +150,8 @@ test('a short disclosed scene can lead a follow-up without becoming a permanent 
   assert.equal(sceneQuestion('I kept a private folder where I wrote my first series of short stories.',fresh()),undefined)
   assert.doesNotMatch(reply('I am used to traveling alone and making all the arrangements myself.')??'',/as a child|sound or a smell/)
 })
+
+test('an accidental repeated word does not get quoted back to the speaker',async()=>{
+  const {sceneQuestion}=await import('../../wireVMTools/profiling/discovery/scenes.mjs')
+  assert.equal(sceneQuestion('I went went sailing on Saturday. The wind was a bit stronger than expected.',fresh()),undefined)
+})

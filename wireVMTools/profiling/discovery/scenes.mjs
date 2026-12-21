@@ -15,7 +15,9 @@ function anchor(text){
   const options=[]
   for(const piece of parts){
     const value=piece.replace(/^(?:and|but|though|so|then|actually|honestly)[, ]+/i,'')
-    if(!speaker.test(value)||sensitive.test(value))continue
+    // Avoid quoting typing stutters back to someone. A regular topic
+    // question remains available even if no clean excerpt survives.
+    if(!speaker.test(value)||sensitive.test(value)||/\b([a-z]+)\s+\1\b/i.test(value))continue
     if(!/^(?:i|we|my|our|when|sometimes|every|usually|most|last|in|at|on|after|before|these days|for me)\b/i.test(value))continue
     const clause=value.split(/\s+(?:because|but|so that|although|whereas|even though|and then|so i|and i|and we|while i)\s+/i)[0].replace(/,$/,'')
     if(clause.length<15||clause.length>74||clause.split(/\s+/).length<4||!speaker.test(clause))continue
