@@ -23,7 +23,7 @@ export function discovery({mode,contract,decide,groups,prompts,model,links,refle
     state.asked.push(q)
     return q.text
   }
-  const digest=()=>voice.review(summarize(state,model).axes)
+  const digest=()=>voice.review(summarize(state,model).axes,state)
   function control({action,group,axis,turn}){
     let text=''
     if(action==='clear'){state=fresh(links);voice=narration(reflections,random)}
@@ -98,12 +98,13 @@ export function discovery({mode,contract,decide,groups,prompts,model,links,refle
       return invite(prompts.changes,'change')
     }
     const thirdParty=/\b(?:he|she|they|their|my (?:cousin|friend|sister|brother|partner|boss|colleague)|a friend|someone|somebody)\b/i.test(text)&&!(/\b(i|we)\b/i.test(text))
-    if(thirdParty)return invite(voice.others(text,prompts),'others')
+    const wordingOnly=proposal?.question&&proposal.proposals?.length===0
+    if(thirdParty&&!wordingOnly)return invite(voice.others(text,prompts),'others')
     if(op==='tool.profile-redirect'){
       if(!current)return control({action:'start'})
       return {text:ask(matches),profile:snapshot()}
     }
-    if(uncertain(text))return invite(prompts.uncertain,'uncertain')
+    if(!wordingOnly&&uncertain(text))return invite(prompts.uncertain,'uncertain')
     const records=proposal?observe(model.axes,text,proposal.proposals):
       assess(model,text,x,current,reflections.voices,normalize)
     if(proposal)for(const r of records)matches.push({axis:model.axes.find(a=>a.id===r.axis),relevance:r.weight,question:r.weight,topics:[r.weight,r.weight,r.weight,r.weight]})
@@ -147,12 +148,13 @@ export function discovery({mode,contract,decide,groups,prompts,model,links,refle
       return invite(pool,'bridge')
     }
     if(action==='tool.profile-review'){
-      const summary=voice.review(axes)
+      const summary=voice.review(axes,state)
       state.asked.push({key:'review',text:summary})
       return {text:summary,profile:snapshot(),records}
     }
     const {intro,question,axis}=voice.answer(state,records,axes,action,model.axes)
-    if(situation&&action!=='tool.profile-clarify'&&!(action==='tool.profile-connect'&&question&&(!intro||records.some(r=>r.value<0)))){
+    const paired=action==='tool.profile-connect'&&question&&(!intro||records.some(r=>r.value<0))
+    if(situation&&action!=='tool.profile-clarify'&&(!paired||situation.contrast)){
       state.asked.push({key:'context',text:situation.question,axis:primary})
       return {text:situation.question,profile:snapshot(),records}
     }

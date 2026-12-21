@@ -5,6 +5,7 @@ import {join} from 'node:path'
 import {dataset} from '../../models/common/release.mjs'
 import {reflections} from '../../wireVMTools/profiling/discovery/reflections.mjs'
 import {nextQuestion} from '../../wireVMTools/profiling/discovery/questions.mjs'
+import {discovery} from '../../wireVMTools/profiling/discovery/session.mjs'
 
 const world=async name=>JSON.parse(await readFile(join(dataset,'worlds/profiling/discovery',name+'.json')))
 const prompts=await world('prompts')
@@ -60,4 +61,60 @@ test('a wire prediction without topic vectors can ask a question and avoid repea
   assert.equal(suggest(),q)
   s.asked.push({key:'follow',text:q.text})
   assert.equal(suggest(),undefined)
+})
+
+test('a review connects volunteered examples and drops an association after a skip or a dismissal',()=>{
+  const s=fresh()
+  s.turn=5
+  const link={axis:'learning',value:.6,turn:1,group:'culture',weight:.8,quote:'I am learning Japanese.'}
+  const other={axis:'mentor',value:.8,turn:5,group:'work',weight:.75,quote:'I teach beginners.'}
+  s.evidence=[link,other]
+  const axes=[link,other].map(e=>({id:e.axis,history:[e]}))
+  const q=reply(other.quote,s,[other])
+  assert.match(q,/Japanese/)
+  const summary=speak.review(axes,s)
+  assert.match(summary,/learning Japanese and teaching beginners/)
+  assert.match(summary,/both sides of learning/)
+  assert.equal(summary.split('?').length,2)
+  s.skipped.add('learning')
+  assert.doesNotMatch(speak.review(axes,s),/Japanese|both sides/)
+  link.hidden=true
+  s.skipped.clear()
+  assert.doesNotMatch(speak.review(axes,s),/Japanese|both sides/)
+})
+
+test('a dislike is specific and distinct from a lack of experience',()=>{
+  const dislike=reply('I dislike negotiating rates.')
+  assert.match(dislike,/negotiating rates/)
+  assert.doesNotMatch(dislike,/draws you|come back|favorite/)
+  const s=fresh()
+  const absent=speak.situation('I have never negotiated a sale.',s,prompts,[{value:-.6}]).question
+  assert.doesNotMatch(absent,/dislike|least|part of the negotiation|rather be doing/)
+  const both=reply('I like repairing radios but I hate selling radios.')
+  assert.match(both,/repairing radios/)
+  assert.match(both,/selling radios/)
+  assert.equal(both.split('?').length,2)
+})
+
+test('review connections use topics that exist in the world',()=>{
+  const topics=new Set(prompts.situations.map(s=>s.key))
+  for(const {first,second,question,possibility} of prompts.connections){
+    assert.ok(first.length&&second.length)
+    assert.ok([...first,...second].every(key=>topics.has(key)))
+    assert.equal(question.split('?').length,2)
+    assert.doesNotMatch(possibility,/\?/)
+  }
+})
+
+test('a proposed question about an uncertain goal does not become evidence',async()=>{
+  const groups=await world('axes')
+  const axes=groups.flatMap(g=>g.axes.map(a=>({...a,group:g.id})))
+  const game=discovery({mode:'toolVSS',contract:{message:{'tool.profile-assess':'x'}},groups,prompts,
+    links:await world('links'),reflections:await world('reflections'),model:{axes,estimate:()=>new Map()},random:()=>.2})
+  const question='Where would you like to start?'
+  const result=game.respond('Maybe I would like to teach.',{op:'tool.profile-assess',intro:'We can explore that.',question,proposals:[]},'wireVSS')
+  assert.equal(result.text,'We can explore that. '+question)
+  assert.equal(result.profile.turn,0)
+  assert.equal(result.profile.current,question)
+  assert.deepEqual(result.records,[])
 })

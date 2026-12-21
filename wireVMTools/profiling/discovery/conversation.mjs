@@ -1,0 +1,32 @@
+// A stated intention can be worth remembering even when it establishes no
+// experience. Keep the original fragment in tab memory, separate from scores.
+const boundary=/\b(?:stop asking|stop profiling|change (?:the )?(?:subject|topic)|skip|pass on|private|forget|rather not|leave me alone|do not save|don['’]t save)\b/i
+const instruction=/^(?:ask|know|find out|draw|connect|create a (?:chart|diagram|node)|rename|delete|remove|move|add|resize|undo|change|stop|skip|quit|pause|see|save|use|open|export|clear|tell you|talk|say|discuss|understand|learn about you|ask you|test you|try this)\b/i
+const intention=/(?:^|[.!?;]\s*|\b(?:actually|honestly|someday|one day|deep down|really|but|and)\s+)((?:I (?:really |always |still |just )?(?:want|hope|dream|aspire|aim|plan)|I['’]d (?:love|like)|my (?:dream|goal|ambition) is) to ([^.!?;\n]+))([.?!;]|$)/i
+const discussion=/\b(?:question|asking|ask me|interview|your point|your reply|your answer|what you mean|this chat|this conversation|you listening|are you (?:serious|real|curious)|why (?:would|do|did|are) you (?:ask|care|want to know))\b/i
+const reaction=/\b(?:odd|strange|silly|dumb|real|stupid|serious|joke|pointless|boring|ridiculous|weird|irrelevant|personal|nonsense|terrible|bad|awkward|genuine|honest|repeating|already|again|why|what for|what['’]s the point|makes? no sense|you mean|you listening)\b/i
+export function conversation(text,snapshot){
+  if(!snapshot.active||boundary.test(text)||/["“”]|\b(?:my (?:sister|partner|brother|friend) (?:said|asked)|imagine|suppose|hypothetically)\b/i.test(text))return
+  const match=text.trim().match(intention)
+  if(match&&match[3]!=='?'&&match[2].length>=3&&match[2].length<=115&&!instruction.test(match[2])){
+    const goal=match[1],detail=match[2].trim()
+    if(/\b(?:you to|password|api key|secret|kill|die|suicide|hurt|harm)\b|https?:|@/i.test(detail))return
+    const repeat=snapshot.goals?.includes(goal)
+    const questions=[
+      'When you say “'+detail+'”, what do you picture yourself doing?',
+      'What first made you want to '+detail+'?',
+      'What would be the first sign you were getting closer to that?'
+    ]
+    return {goal,question:questions[repeat?1+snapshot.asked%2:0]}
+  }
+  if(text.length<=240&&discussion.test(text)&&reaction.test(text)&&!/^\s*(?:draw|rename|add|remove|connect|what is (?:a|the))\b/i.test(text)){
+    const previous=snapshot.currentAxis
+    const axis=snapshot.groups.flatMap(g=>g.axes).find(a=>a.id===previous)
+    const last=axis?.history?.at(-1)
+    const topic=last?.quote?.trim().replace(/[.!?]+$/,'')
+    const why=topic&&topic.length<=75?'I was curious about what you meant by “'+topic+'”.':
+      snapshot.asked?'I was trying to get a sense of what matters to you.':'I’m curious about what matters to you.'
+    const question=['What would you rather I asked you about?', 'What’s been on your mind lately?', 'What’s something you wish people understood about you?'][snapshot.asked%3]
+    return {intro:why+' We can take a different tack.',question}
+  }
+}

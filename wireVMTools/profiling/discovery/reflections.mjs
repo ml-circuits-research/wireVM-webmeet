@@ -13,14 +13,26 @@ export function reflections({voices,patterns,context},random){
   }
   const voice=(id,positive)=>voices[id][positive?'high':'low']
   const wording=a=>voice(a.id,a.score>=50)
-  function review(axes){
-    const [a,b,c]=themes(axes)
+  function review(axes,state){
+    const {a,b,c,possibility,declined}=themes(axes,state?.skipped)
     const start='Here’s how I’m starting to see it. '
+    if(a&&b&&possibility){
+      const close=state?.turn>=10?'What would you put differently?':'How close is that to your experience?'
+      return start+'I’m thinking of '+a+' and '+b+'. '+possibility+' '+close
+    }
+    if(declined){
+      if(a)return start+'You’ve talked about '+a+', while '+declined+' seems less appealing. What makes the difference for you?'
+      return start+'You seem less keen on '+declined+'. What would you like to make room for instead?'
+    }
     if(a&&b){
       if(!c)return start+'You’ve talked about '+a+' and '+b+'. Where do those two fit together for you, if at all?'
-      return start+'You’ve told me about '+a+' and '+b+'. Now you’ve brought up '+c+'. '+pick('review')
+      return start+'Three things stand out to me — '+a+', '+b+' and '+c+'. '+pick('review')
     }
-    if(a)return start+'I keep coming back to '+a+'. What do you wish I understood about it?'
+    if(a)return start+'I keep coming back to '+a+'. What would you like me to understand about it?'
+    const active=axes.filter(a=>!state?.skipped.has(a.id)&&a.history.some(e=>!e.hidden))
+    if(!active.length)return 'I don’t have much to go on yet. What’s one thing you’ve made time for lately?'
+    const repeated=active.find(a=>a.name&&a.history.length>1&&!a.mixed&&a.history.every(h=>h.value>0))
+    if(repeated)return start+'You’ve come back to '+repeated.name.toLowerCase()+' a few times. What keeps drawing you there?'
     return start+'There are a few different threads here. Which feels most like you at the moment?'
   }
   function answer(state,records,axes,action,definitions){
@@ -30,6 +42,7 @@ export function reflections({voices,patterns,context},random){
     const unused=q=>!state.asked.some(p=>p.text===q)
     const mixed=mapped.find(a=>a.mixed&&Math.sign(a.history.at(-1).value)!==Math.sign(a.history.at(-2).value))
     if(mixed&&action==='tool.profile-clarify'){
+      if(mixed.id==='team')return {question:'You’ve mentioned both working together and working alone. How do you decide when you want company?',axis:mixed.id}
       const current=mixed.history.at(-1).value>0
       return {question:line('mixed',voice(mixed.id,!current),voice(mixed.id,current)),axis:mixed.id}
     }
@@ -59,6 +72,10 @@ export function reflections({voices,patterns,context},random){
       }
     }
     const follow=main.score>=50?voices[main.id].follow:voices[main.id].contrast
+    if(main.score<50){
+      const question=[follow,'What feels like a better fit for you?','How would you like to spend that time instead?'].find(q=>q&&unused(q))
+      if(question)return {question,axis:main.id}
+    }
     const firstTime=!state.asked.some(q=>q.axis===main.id)
     const intro=voices[main.id].reply&&main.score>=50?voices[main.id].reply:line('single',a)
     if(!state.skipped.has(main.id)&&firstTime&&follow&&unused(follow)&&

@@ -2,6 +2,7 @@ import {profilePolicy} from '../../../models/profiling/policy.mjs'
 import {ratingNetwork,scoringModel} from '../../../models/profiling/inference.mjs'
 import {axisPolicy} from '../../../models/profiling/axes.mjs'
 import {proposeWires} from './observe.mjs'
+import {conversation} from './conversation.mjs'
 import {discovery} from './session.mjs'
 
 export async function openDiscovery(load,random,mode='toolVSS',options={}){
@@ -14,6 +15,15 @@ export async function openDiscovery(load,random,mode='toolVSS',options={}){
   const axes=groups.flatMap(g=>g.axes.map(a=>({...a,group:g.id})))
   const model={axes,estimate:observed=>ratingNetwork(ratings,observed)}
   const game=discovery({mode,contract,groups,prompts,links,reflections,model,random})
+  const goals=[]
+  const snapshot=game.snapshot,control=game.control
+  game.snapshot=()=>({...snapshot(),goals:[...goals]})
+  game.control=action=>{
+    const result=control(action)
+    if(action.action==='clear')goals.length=0
+    result.profile.goals=[...goals]
+    return result
+  }
   const predictors=new Map()
   async function prepare(strategy){
     if(predictors.has(strategy))return predictors.get(strategy)
@@ -42,10 +52,16 @@ export async function openDiscovery(load,random,mode='toolVSS',options={}){
   }
   if(!options.lazy)await prepare('mini')
   game.message=async(text,strategy='mini',wires=[])=>{
-    const predict=await prepare(strategy)
-    const proposal=await predict(text,wires)
+    const cue=strategy!=='apiLLM'&&conversation(text,game.snapshot())
+    const proposal=cue?{op:'tool.profile-assess',proposals:[],question:cue.question,intro:cue.intro}:
+      await (await prepare(strategy))(text,wires)
     const answer=game.respond(text,proposal,strategy)
     if(!answer)return null
+    if(cue?.goal&&!goals.includes(cue.goal)){
+      goals.push(cue.goal)
+      if(goals.length>5)goals.shift()
+    }
+    answer.profile.goals=[...goals]
     answer.profile.strategy=strategy
     return answer
   }
