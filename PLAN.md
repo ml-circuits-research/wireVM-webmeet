@@ -75,6 +75,10 @@ Am separat experimentul vechi de profil de modulele chatului. Niciun test vechi 
 
 ## Pasul 4 · Evaluare
 
+**Limita actuală a demoului.** Am inspectat [cele zece conversații de vizitatori](https://github.com/ml-circuits-research/nlu-demo/blob/80377c8/benchmarks/webmeet/cases/model-only/visitors.json). [Inventarul cerințelor](https://github.com/ml-circuits-research/nlu-demo/blob/80377c8/benchmarks/webmeet/results/model-only/requirements.json) arată că 50 din 98 de mesaje cer axe de profil, 30 cer simultan un desen. Fiecare sesiune cere axe. Meniul ambelor modele nu poate produce acele înregistrări. Limita teoretică înainte de o extindere este de 48 de mesaje, chiar presupunând desene perfecte. Este o numărătoare a cerințelor, fără predicții. Nicio întrebare de cunoaștere în aceste zece sesiuni. Evaluarea ei rămâne obligatorie separat.
+
+Păstrăm toate mesajele și criteriile. Propun să urmărim atât turele în care au reușit toate efectele cerute, cât și conversațiile integral reușite. La o cerere mixtă, un desen reușit fără observația de profil nu este o reușită. Datele văzute pot arăta progres în dezvoltare. Pentru concluzia despre utilizatori noi cer confirmarea pe un set independent.
+
 - Continuitate cu seturile din 18 decembrie la fiecare schimbare.
 - Cereri realizabile, de la o editare pe tabla pregătită la 2–4 operații și conversații cu starea proprie.
 - Separat, încă nesuportate, cereri care depășesc 12 operații, axe de profil și întrebări compuse. Limitele de reprezentare nu sunt greșeli de predicție.
