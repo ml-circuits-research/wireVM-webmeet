@@ -56,7 +56,22 @@
     </section>
     <section id="discovery">
       <div class="eyebrow">Profile</div>
-      <h2>Cum ajunge o poveste în opt grafice</h2>
+      <h2>Cum folosește o lămurire</h2>
+      <p>Modelele locale pot memora fapte din discuția curentă. Pentru a verifica ce au înțeles, urmărește ce au salvat și ce răspund mai târziu. Un răspuns politicos nu garantează că modelul a păstrat informația corectă.</p>
+      <div class="sample" lang="en">
+        <div class="line"><b>You</b><q>Ask me what colour my van is.</q></div>
+        <div class="line"><b>WebMeet</b><q>What colour is your van?</q></div>
+        <div class="line"><b>You</b><q>It's green.</q></div>
+        <div class="line"><b>WebMeet</b><q>Your van is green.</q></div>
+        <div class="line"><b>You</b><q>What colour is my van?</q></div>
+        <div class="line"><b>WebMeet</b><q>green.</q></div>
+      </div>
+      <p><code>tool.dialog-ask</code> păstrează subiectul și proprietatea cerută. La următoarea replică, <code>tool.dialog-pending</code> găsește întrebarea, iar <code>tool.frame-update</code> salvează valoarea. La desen, <code>tool.draw-ask-link</code> reține capătul cunoscut, iar <code>tool.draw-complete-link</code> primește de la model celălalt nod.</p>
+      <p>În <a href="https://github.com/ml-circuits-research/nlu-demo/tree/b76f4a7/benchmarks/webmeet/results/clarifications">proba cu două răspunsuri</a>, ambele modele au reținut fie verde, fie galben. Aici omul cere explicit întrebarea. Modelele încă ratează situații în care ar trebui să întrebe din proprie inițiativă. La desen pot alege același nod după răspunsuri diferite.</p>
+      <p>Modelele VSS publicate pot păstra câte o întrebare de acest tip pe domeniu. Operațiile <code>tool.question-*</code> cu identificatori de întrebări sunt disponibile separat prin apiLLM. Modelele VSS actuale nu pot scrie scoruri pe axele de personalitate.</p>
+      <details><summary>Istoric · experimentul anterior cu grafice de profil</summary>
+      <p>Secțiunea următoare păstrează descrierea unei versiuni anterioare. Nu folosi instrucțiunile sau cifrele de aici pentru a reproduce sau evalua modelele VSS actuale. Vezi <a href="#training">antrenarea curentă</a> și <a data-source="SOURCES.md">registrul surselor</a>.</p>
+      <h3>Cum ajunge o poveste în opt grafice</h3>
       <p>Scrie direct în chat cu oricare dintre modelele locale. <strong>Profile</strong> se deschide când apare primul indiciu. Dacă povestești că ai lăsat un loc de muncă stabil ca să deschizi o firmă, pot apărea indicii despre inițiativă și asumarea riscurilor. Din asta nu știm dacă ai angajat oameni. Experiența de business cere exemple concrete.</p>
       <p>Cele opt grafice acoperă stilul profesional, personalitatea, interesele, profilul antreprenorial, experiența de business, valorile, felul în care vezi lumea și relația cu ideile și cultura. Ultimul grafic arată ce explorezi și cum înveți. Demo-ul nu estimează IQ-ul. Scorurile sunt un punct de plecare pentru discuție și nu au valoare de diagnostic sau de selecție.</p>
       <h3>Cum citești graficul</h3>
@@ -86,6 +101,7 @@ node models/profiling/training/evaluate.mjs toolVSS
 node models/profiling/training/evaluate.mjs wireVSS
 npm run build
 npm test</code></pre>
+      </details>
     </section>
     <section id="catalog">
       <div class="eyebrow">02 / Referință</div>
@@ -107,8 +123,8 @@ npm test</code></pre>
       <h2>Strategii de inferență</h2>
       <p>Strategia decide ce apel urmează. <a data-source="models/index.mjs">models/index.mjs</a> încarcă strategia aleasă. Ambele interfețe ale demo-ului folosesc același contract.</p>
       <pre><code>const { runtime, model } = await openStrategy(mode, options)
-const result = await model.run(runtime, state, reading, text)</code></pre>
-      <p><code>reading</code> conține analiza sintactică, iar <code>text</code> este cererea originală. Aplicația verifică <code>result.error</code> și confirmările necesare înainte de a adopta <code>result.session</code>. <code>calls</code> și <code>observations</code> păstrează pașii și rezultatele lor.</p>
+const result = await model.run(runtime, state, reading)</code></pre>
+      <p>Pentru ambele modele VSS, <code>reading</code> conține analiza sintactică în SOP. Doar strategia separată apiLLM primește mesajul original ca al patrulea argument. Aplicația verifică <code>result.error</code> și confirmările necesare înainte de a adopta <code>result.session</code>. <code>calls</code> și <code>observations</code> păstrează pașii și rezultatele lor.</p>
       <article><h3><a data-source="models/toolVSS/">toolVSS</a> <small>Local · agregare</small></h3>
         <p>Combină reprezentările vectoriale ale elementelor SOP vizibile într-o sumă normalizată. Folosește această sumă și elementul curent pentru a alege operația și argumentele.</p>
         <p class="files"><a data-source="models/toolVSS/inference.mjs">inference.mjs</a> · <a data-source="models/toolVSS/training/policy.py">training/policy.py</a> · <a data-source="models/toolVSS/weights/">weights/</a></p></article>
@@ -147,21 +163,22 @@ npm test
 cd ../nlu-demo
 node scripts/build.mjs --webmeet
 node scripts/build.mjs
-node --test tests/*.test.mjs
-python3 -m http.server 8789 --bind 127.0.0.1 --directory docs</code></pre>
-      <p>Deschide <code>http://127.0.0.1:8789/</code>. Comanda cu <code>--webmeet</code> generează codul, modelele și catalogul din repo-urile active. Rularea fără argumente verifică integritatea distribuției. Poți seta <code>SOP_LLM_DATASET</code> dacă datele sunt în alt director.</p>
+node --test tests/*.test.mjs</code></pre>
+      <p>Deschide <a href="https://ml-circuits-research.github.io/nlu-demo/">demoul de pe GitHub Pages</a>. Comanda cu <code>--webmeet</code> generează codul, modelele și catalogul din repo-urile active. Rularea fără argumente verifică integritatea distribuției. Poți seta <code>SOP_LLM_DATASET</code> dacă datele sunt în alt director.</p>
       <p><a data-source="tests/">Testele WebMeet</a> urmăresc contractele, memoria, desenarea, dovezile din catalog, dezactivarea modulelor și cele trei strategii. Testele din <code>nlu-demo</code> verifică integrarea prin sesiunea de chat. Testul separat <code>tests/editor-browser.mjs</code> folosește Chromium și Playwright.</p>
     </section>
     <section id="training">
       <div class="eyebrow">06 / Modele locale</div>
       <h2>Antrenare</h2>
-      <p>În <code>wireVM-webmeet</code>, folosește Python 3.12 cu NumPy, PyTorch și safetensors. Prima comandă verifică datele și contractele. A doua rulează pe CPU un eșantion de antrenare și dezvoltare pentru ambele modele și exportă arhive temporare, fără să schimbe ponderile.</p>
+      <p>Programează prin pworker toate rulările de modele pe server, inclusiv probele pe CPU. În <code>wireVM-webmeet</code>, folosește Python 3.12 cu NumPy, PyTorch și safetensors. Prima comandă verifică datele și contractele. A doua rulează pe CPU un eșantion de antrenare și dezvoltare pentru ambele modele și exportă arhive temporare, fără să schimbe ponderile.</p>
       <pre><code>python3 models/common/training/data.py
 python3 models/train.py
 python3 models/train.py --model toolVSS
 python3 models/train.py --model wireVSS</code></pre>
-      <p><a data-source="models/common/training/">Codul comun de antrenare</a> redă sesiunile prin executorul JavaScript. Python pregătește tensorii și optimizează rețeaua fiecărui model. Exemplele de test rămân separate. Pentru antrenarea completă, trimite comanda următoare către un worker GPU prin pworker, cu un director nou pentru rezultate.</p>
-      <pre><code>python3 models/train.py --fit --device cuda --epochs 3 --out runs/support-01</code></pre>
+      <p>Vezi <a data-source="models/splits.json">împărțirea pe conversații</a>. Executorul JavaScript verifică istoricul fiecărei sesiuni. Opțiunea <code>--prepare-only</code> salvează datele verificate fără a schimba ponderile. <code>verified</code> exclude etichetele celor două gramatici vechi. <code>withWeak</code> le include pentru comparație. Păstrează aceleași setări la pregătire și antrenare. Folosește un director nou pentru fiecare rezultat.</p>
+      <pre><code>python3 tools/check-splits.py
+python3 models/train.py --prepare-only --workers 7 --experiment verified --out runs/verified-input
+python3 models/train.py --fit --device cuda --experiment verified --prepared runs/verified-input --out runs/verified-fit</code></pre>
       <p>Evaluează rezultatele pe setul de dezvoltare înainte de a înlocui ponderile livrate. Build-ul folosește arhivele din <code>weights/</code> și sumele de control din <a data-source="models/common/assets/manifest.json">manifest.json</a>.</p>
     </section>
     <section id="extending">

@@ -56,7 +56,22 @@
     </section>
     <section id="discovery">
       <div class="eyebrow">Profile</div>
-      <h2>From a story to eight charts</h2>
+      <h2>How a clarification changes the session</h2>
+      <p>The local models can remember facts within the current chat. Check the saved subject and value, then ask about them later. A friendly acknowledgement alone does not establish recall.</p>
+      <div class="sample" lang="en">
+        <div class="line"><b>You</b><q>Ask me what colour my van is.</q></div>
+        <div class="line"><b>WebMeet</b><q>What colour is your van?</q></div>
+        <div class="line"><b>You</b><q>It's green.</q></div>
+        <div class="line"><b>WebMeet</b><q>Your van is green.</q></div>
+        <div class="line"><b>You</b><q>What colour is my van?</q></div>
+        <div class="line"><b>WebMeet</b><q>green.</q></div>
+      </div>
+      <p><code>tool.dialog-ask</code> keeps the subject and requested field. On the next turn, <code>tool.dialog-pending</code> retrieves that address and <code>tool.frame-update</code> saves the supplied value. In a diagram, <code>tool.draw-ask-link</code> retains the known endpoint and <code>tool.draw-complete-link</code> takes the other node chosen by the model.</p>
+      <p>In the <a href="https://github.com/ml-circuits-research/nlu-demo/tree/b76f4a7/benchmarks/webmeet/results/clarifications">two-answer probe</a> both models remembered green or yellow according to the reply. The user explicitly requested the question here. The models still miss opportunities to ask on their own. In diagrams they can choose the same endpoint for different replies.</p>
+      <p>The released VSS models support one pending question of this kind per domain. The <code>tool.question-*</code> operations with individual question IDs are available separately through apiLLM. The current VSS models cannot record personality axis scores.</p>
+      <details><summary>Archive · earlier profile chart experiment</summary>
+      <p>The material below documents an earlier release. Its training instructions and scores do not apply to the active VSS strategies. Use the <a href="#training">current training guide</a> and <a data-source="SOURCES.md">source register</a>.</p>
+      <h3>From a story to eight charts</h3>
       <p>Start typing in either local chat. <strong>Profile</strong> opens when the first story supplies evidence. A story about giving up a steady job to start a company can suggest initiative and willingness to take risks. It says little about whether the person has hired anyone. Business experience requires evidence from the speaker.</p>
       <p>The eight charts cover work style, personality, interests, entrepreneurial style, business experience, values, outlook, and culture and ideas. The last chart shows what people explore and how they learn. The demo makes no estimate of IQ. The scales are prompts for reflection. They have no diagnostic or selection use.</p>
       <h3>How to read the chart</h3>
@@ -86,6 +101,7 @@ node models/profiling/training/evaluate.mjs toolVSS
 node models/profiling/training/evaluate.mjs wireVSS
 npm run build
 npm test</code></pre>
+      </details>
     </section>
     <section id="catalog">
       <div class="eyebrow">02 / Reference</div>
@@ -107,8 +123,8 @@ npm test</code></pre>
       <h2>Inference strategies</h2>
       <p>The strategy chooses the next call. <a data-source="models/index.mjs">models/index.mjs</a> loads the selected strategy. The main editor and the comparison page use the same interface.</p>
       <pre><code>const { runtime, model } = await openStrategy(mode, options)
-const result = await model.run(runtime, state, reading, text)</code></pre>
-      <p><code>reading</code> holds the syntax analysis and <code>text</code> holds the original request. The application checks <code>result.error</code> and any required approvals before adopting <code>result.session</code>. The <code>calls</code> and <code>observations</code> arrays record each step and its results.</p>
+const result = await model.run(runtime, state, reading)</code></pre>
+      <p>For both VSS strategies, <code>reading</code> holds typed SOP syntax. Only the separate apiLLM strategy takes the original text as a fourth argument. The application checks <code>result.error</code> and any required approvals before adopting <code>result.session</code>. The <code>calls</code> and <code>observations</code> arrays record each step and its results.</p>
       <article><h3><a data-source="models/toolVSS/">toolVSS</a> <small>Local · aggregation</small></h3>
         <p>Combines vector representations of visible SOP elements into a normalized sum. It uses this sum and the current element to choose the operation and arguments.</p>
         <p class="files"><a data-source="models/toolVSS/inference.mjs">inference.mjs</a> · <a data-source="models/toolVSS/training/policy.py">training/policy.py</a> · <a data-source="models/toolVSS/weights/">weights/</a></p></article>
@@ -147,21 +163,22 @@ npm test
 cd ../nlu-demo
 node scripts/build.mjs --webmeet
 node scripts/build.mjs
-node --test tests/*.test.mjs
-python3 -m http.server 8789 --bind 127.0.0.1 --directory docs</code></pre>
-      <p>Open <code>http://127.0.0.1:8789/</code>. The command with <code>--webmeet</code> builds the runtime and packages the models and catalog. Running it without arguments checks the distribution. Set <code>SOP_LLM_DATASET</code> to use a different dataset directory.</p>
+node --test tests/*.test.mjs</code></pre>
+      <p>Use the <a href="https://ml-circuits-research.github.io/nlu-demo/">published demo</a> on GitHub Pages. The command with <code>--webmeet</code> builds the runtime and packages the models and catalog. Running it without arguments checks the distribution. Set <code>SOP_LLM_DATASET</code> to use a different dataset directory.</p>
       <p>The <a data-source="tests/">WebMeet tests</a> cover contracts, session memory, diagrams, catalog evidence, disabled modules, and all three strategies. Tests in <code>nlu-demo</code> exercise the public chat interface. The separate <code>tests/editor-browser.mjs</code> test uses Chromium and Playwright.</p>
     </section>
     <section id="training">
       <div class="eyebrow">06 / Local models</div>
       <h2>Training</h2>
-      <p>In <code>wireVM-webmeet</code>, use Python 3.12 with NumPy, PyTorch, and safetensors. The first command verifies the data and contracts. The second runs a small CPU check on training and development samples for both models, then exports temporary archives without updating the weights.</p>
+      <p>Schedule all server-side model work through pworker, including CPU probes. In <code>wireVM-webmeet</code>, use Python 3.12 with NumPy, PyTorch, and safetensors. The first command verifies the data and contracts. The second runs a small CPU check on training and development samples for both models, then exports temporary archives without updating the weights.</p>
       <pre><code>python3 models/common/training/data.py
 python3 models/train.py
 python3 models/train.py --model toolVSS
 python3 models/train.py --model wireVSS</code></pre>
-      <p>The <a data-source="models/common/training/">shared trainer</a> replays sessions through the JavaScript executor. Python prepares tensors and optimizes the selected network. Test examples remain separate. For a full training run, submit the following command to a GPU worker through pworker with a fresh output directory.</p>
-      <pre><code>python3 models/train.py --fit --device cuda --epochs 3 --out runs/support-01</code></pre>
+      <p>See the <a data-source="models/splits.json">conversation splits</a>. The JavaScript executor verifies each history. <code>--prepare-only</code> saves checked inputs without changing weights. The <code>verified</code> arm excludes the two legacy grammar sources. The <code>withWeak</code> arm includes them for comparison. Use matching settings for preparation and fitting, with a fresh output directory for each run.</p>
+      <pre><code>python3 tools/check-splits.py
+python3 models/train.py --prepare-only --workers 7 --experiment verified --out runs/verified-input
+python3 models/train.py --fit --device cuda --experiment verified --prepared runs/verified-input --out runs/verified-fit</code></pre>
       <p>Evaluate development results before replacing released weights. The build uses the archives in each model’s <code>weights/</code> directory and the checksums in <a data-source="models/common/assets/manifest.json">manifest.json</a>.</p>
     </section>
     <section id="extending">
