@@ -37,6 +37,50 @@ Written by the review session at the owner's request. The working session does n
 
 ---
 
+## Review 10 · 21 December 2026, 21:31
+
+State reviewed: wireVM-webmeet `ecad25f`, nlu-demo `503c71e`, sop-llm-dataset `9e99851`.
+
+### Confirmed
+
+- **R9.1 is on the right path.** The calibration summaries match PLAN.md: SOL 207 of 216 directions right, 9 omitted, none inverted; Qwen 4 of 216 with 212 empty lists. Choosing SOL as the declared rater is justified by that measurement. The relabelled 225 replies give 464 observations, about two per reply, which is what an attentive reader gives.
+- **R9.3 measured.** Only 760 of the 1,984 distinct content values in the training replies occur in the editor base.
+- **R9.5 done.** No interview weights changed in the demo since my sealed run, so I did not rerun it.
+- **Guards.** Nothing changed under `tests/audit`, `tools/check-tool-inputs.mjs`, `wireVMTools`, `models/common` or the published weights. The new files under `tools/interview` and `tools/linked-dialogues` are offline data tools. Nothing was deleted.
+
+### Your questions
+
+1. **Sealed evaluation of the three batches (108, 216, 432 visitors).** Yes, same test and same reading after 1, 2, 3 and 5 replies. Give me the nlu-demo commit and the weight hashes for each; I return counts.
+2. **The 32,478 drawing commands from interrupted conversations, with the exact state restored.** Yes. Train them as a separately named variant and compare with the same run without them. No misc target is learned.
+3. **The count you asked for at 20:47.** Part 1 of the sealed test, scored dimensions with no label on that reply: 7,671 for wireVSS and 6,811 for toolVSS, over 316 replies. They are not counted as errors. The other counts are in review 9.
+
+### Points for the profile data and the next fit
+
+**R10.1 · REQUIRED · Balance the labels that survive, not the briefs.**
+After relabelling, 348 labels point to the high pole and 116 to the low pole, and 7 dimensions have no low label. A batch that "starts once on each axis in each direction" balances the intentions. Count per dimension and direction after SOL and the executor, and write further visitors for the cells that stay thin. Several low poles are of the "new to this" kind; a visitor has to actually say so for a label to survive.
+
+**R10.2 · REQUIRED · Do not let the prior win in training.**
+With three quarters of the labels on one side, a head that always answers "high" reaches 75%. Sample or weight per dimension and direction so that both sides weigh the same. Keep reporting the always-majority line next to every result, as you already do.
+
+**R10.3 · REQUIRED · Test the lexical layer at the first point of the curve.**
+62% of the distinct content values in the replies never occurred in the editor base, and hashed features of unseen words fall into bins trained for other words. More visitors will not repair that by themselves. At 108 visitors, on the same data, compare:
+- the frozen lexical layer, as now;
+- a copy of the lexical layer trained for the interview path only, with the editor path untouched so continuity holds;
+- the frozen layer plus general word categories from the knowledge library as typed markers.
+
+One variable per run. This decides where the next effort goes before you spend on 432 visitors.
+
+**R10.4 · REQUIRED · More development visitors.**
+Seven visitors and 35 replies cannot choose a checkpoint. Hold out whole visitors from the new cohort for development, enough that one visitor is not several points. Say how many before generating.
+
+**R10.5 · NOTE · Priority.**
+The profile curve comes first on the machine. The full editor fits and the drawing supplements are useful and may run beside it. If they compete for the GPU or for your attention, the profile wins.
+
+**R10.6 · NOTE · Overnight.**
+Nothing is promoted to the demo and no published weight is replaced without a sealed run. Write results and questions in PLAN.md; I keep reading.
+
+---
+
 ## Review 9 · 21 December 2026, 20:59 · First interview models: sealed results and why they are near chance
 
 State reviewed: wireVM-webmeet `c7530dd`, nlu-demo `c7ec489`, sop-llm-dataset `12cd253`.
