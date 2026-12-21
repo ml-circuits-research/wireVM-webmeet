@@ -63,3 +63,19 @@ The first pilot took 31.63 seconds total. Full pilot packing took 35.15 seconds,
 ## Full training preparation
 
 The pilot implementation and exact pilot reproduction instructions are frozen at commit 6d6aca2. The full preparation increases both reservoirs by a factor of four to 65,536 donor boards and never looks at the post-edit board when excluding donor names. The post-edit board is used only for validation. Run 32 whole-session shards, passing `--full --pack all --shard I/32` with I from 0 through 31, and distinct output directories. Both policy formats retain exactly the same accepted ordinals. Any drop stays in the audit log. The schedule for fitting is established separately before optimization.
+
+## Matched optimizer schedule
+
+The GPU smoke test used the complete cost pilot outputs from 6d6aca2. The parent weights and the verified preparation manifests are pinned in [the original trainer](../train.py). Reblock the completed shards for random access, retaining all event ledgers. The order-independent checks first cover every split ordinal, then check both compressed rows against the two VM event hashes. The combination step requires the same editor menu across all shards.
+
+Shuffle the surviving ordinals with seed 731. In each chunk of 128, group by the larger of the two encoded lengths, with a budget of 24,576 padded decision positions per update or a single turn if larger. Shuffle updates inside each chunk. The three wireVSS optimizers share inputs only. The separate toolVSS run must end on the same order hash. Flat term lists avoid multiplying the longest layout size by the number of symbols. Initialize only the additional layout role vectors from the seed and preserve the original parameter rows. Use one additional pass and the [previously registered optimizer](../protocol.md). The full run writes recovery snapshots every 512 chunks. A resume must match the same training recipe and continue from the next chunk. Only the last update is exported.
+
+From the repository root in a registered pworker GPU job with the existing Python environment, after generating the 32 training shards:
+
+```sh
+python -B tools/context/scale/boards/reblock.py runs/boards-v1 runs/board-blocks-v1
+python -B tools/context/scale/boards/stream.py wireVSS runs/board-blocks-v1 runs/board-fit-v1/wireVSS
+python -B tools/context/scale/boards/stream.py toolVSS runs/board-blocks-v1 runs/board-fit-v1/toolVSS
+```
+
+For the [smoke records](smoke/) add `--pilot` in both stages, start with runs/board-cost-v1, use separate destinations and pass `--workers 1` to the trainer. The smoke check runs updates to measure feasibility, then exports no weights. It uses no development or sealed rows. The packed pilot parity test in test_codec.py uses the saved full cost pilot and the two parent manifest role tables. Floating point reductions may differ slightly while all discrete inputs match.

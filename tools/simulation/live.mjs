@@ -12,11 +12,13 @@ import {visitors,prepare} from '../interview/sequence.mjs'
 import {plans} from '../interview/briefs.mjs'
 import {record,home} from './record.mjs'
 import {briefStyle,checkSchedule,briefRequest,briefProposal,validateReply} from './brief.mjs'
+import {decode} from './writer-json.mjs'
 import release from '../../../nlu-demo/docs/build/manifest.mjs'
 
 const [batch,mode,design='original']=process.argv.slice(2)
-assert(['original','brief'].includes(design))
-const brief=design==='brief'
+assert(['original','brief','brief-transport'].includes(design))
+const transport=design==='brief-transport'
+const brief=design==='brief'||transport
 assert(/^[a-z0-9-]+$/.test(batch)&&['collect','verify','check'].includes(mode))
 const dir=join(home,'batches',batch)
 const file=(key)=>join(dir,key)
@@ -76,7 +78,7 @@ function parseVisitor(raw,kind){
   return {say,edits}
 }
 async function collectionFiles(){
-  const sources=['live.mjs','brief.mjs','character.mjs','record.mjs','../interview/observations.mjs',
+  const sources=[...(transport?['writer-json.mjs']:[]),'live.mjs','brief.mjs','character.mjs','record.mjs','../interview/observations.mjs',
     '../interview/briefs.mjs','../interview/opus.mjs','../interview/sol.mjs']
   return Object.fromEntries(await Promise.all(sources.map(async name=>
     [name,digest(await readFile(new URL(name,import.meta.url)))])))
@@ -120,7 +122,7 @@ async function collect(){
   const reports=[],lines=[]
   try{
     rater=await openRater(dir,schedule.flatMap(s=>s.agenda.split(' ')).filter(v=>v==='both'||v==='answer').length)
-    await save('jobs.json',{design,author:writer.id,provider:writer.upstream,model:writer.model,style,rater:rater.id,
+    await save('jobs.json',{design,...(transport?{transport:'single-json-block'}:{}),author:writer.id,provider:writer.upstream,model:writer.model,style,rater:rater.id,
       ...(brief?{files:await collectionFiles(),raterContext:'question-and-reply',reference:'complete-profile'}:{}),
       reader:digest(bytes),profiles:hash(schedule.map(s=>visitor(s.visitor).reference)),agenda:hash(schedule),script:digest(await readFile(import.meta.filename)),total})
     console.log('Registered',writer.id,rater.id,total)
@@ -144,9 +146,10 @@ async function collect(){
           attempt.request=q
           const raw=await writer.complete(q,{intended:[],reference:v.reference})
           done++
-          const part=parseVisitor(raw,kind)
+          const body=transport?JSON.stringify(decode(raw)):raw
+          const part=parseVisitor(body,kind)
           attempt.input=digest(part.say)
-          if(brief)validateReply(part,raw,q,state)
+          if(brief)validateReply(part,body,q,state)
           const parsed=await reader.propose(part.say)
           part.syntax=parsed.candidates[0]?.sop
           attempt.readerError=parsed.error

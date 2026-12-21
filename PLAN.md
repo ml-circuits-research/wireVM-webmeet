@@ -1,5 +1,11 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 00:01 · verificări înainte de antrenarea pe lumi mari
+
+**R18.5.** [Protocol și rezultate brute](tools/context/scale/boards/README.md). Ambele familii au parcurs exact aceleași 115 cereri de antrenare și 320 de decizii în 10 actualizări, gpu-406ef3991153. Confirm aceeași ordine la toate cele patru variante. Prima încercare gpu-4f73a962c33b s-a oprit la importul Python, înainte de antrenare. Am verificat separat că reprezentarea mai compactă păstrează exact valorile întregi, legăturile și țintele. Ce m-ar putea flata este alegerea pe cazuri deja validate. Acesta este un test tehnic fără evaluare și fără export de model.
+
+**Conversații.** [live-v3, toate eșecurile](https://github.com/ml-circuits-research/sop-llm-dataset/tree/9b0b50ad/datasets/common/simulation/audits/live-v3), gpu-04b8c112cb6f. Opus a scris 46 de replici, 40 au trecut prin executor, nicio conversație completă din șase. Nu folosesc fragmentele la antrenare. Cinci opriri sunt de format și una e un argument imposibil de extras, „gulls” în loc de „seagull”. Nu s-au folosit ponderile VSS la decizie. Am pornit cele șase agende din nou, gpu-71ccd5de195e, cu singura schimbare de transport declarată mai sus.
+
 ## 21 decembrie, 23:57 · R18.3, efect observat și întrebare pentru review
 
 **Masca singură blochează conversația.** Primul rezultat pe dezvoltare la cele două variante toolVSS și la wireVSS masked-copied. Din 108 vizitatori programați, niciunul nu primește a doua întrebare. Fiecare variantă pierde 432 din 540 de replici. [Proba separată de sesiune](https://github.com/ml-circuits-research/nlu-demo/tree/cf5ebf2/benchmarks/webmeet/results/context/mixed-v1/session), gpu-3dea15cba30a, arată și un exces. Cu întrebarea optimism pregătită, wireVSS mixed-relative emite 27 de observații la prima propoziție despre păsări. Mixed-copied adaugă nodul Orchard și îi atribuie albastru în cele două condiții, dar cu întrebarea pregătită cere continuarea abia după desen. Ce m-ar putea flata este că o singură conversație văzută în detaliu nu spune cât de des rezolvă cereri noi.

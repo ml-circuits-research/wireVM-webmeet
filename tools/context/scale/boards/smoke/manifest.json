@@ -1,0 +1,64 @@
+{
+  "pilot": true,
+  "shards": 1,
+  "split": "train",
+  "requests": 152,
+  "accepted": 115,
+  "positions": 61929,
+  "decisions": 320,
+  "seed": 731,
+  "index": "1682eae5c2eac73caf3c49b0a164184e170c0a938113a44f52b74537729a5b05",
+  "headers": {
+    "wireVSS": "8509a81c63f4b605e23d8a2363a2cac209eaad1afccab03095086059aedb6de2",
+    "toolVSS": "0c1a3b18f64f6d07ec8faa68100403f0a1a129d0b58b257217e4d0b79921ce37"
+  },
+  "schedule": [
+    "21d880f485743602adc7b4b15668405d5755119cb2e0063eb37a16ca62a7464a"
+  ],
+  "drops": {
+    "creation-or-quantity": 7,
+    "response-or-status-change": 3,
+    "implicit-or-property-target": 5,
+    "unproved-operation": 9,
+    "global-or-property-query": 7,
+    "history-action": 6
+  },
+  "sources": {
+    "generated": 19,
+    "original": 1,
+    "studio-connections": 6,
+    "studio-movement": 2,
+    "studio-publication": 2,
+    "studio-resizing": 7,
+    "studio-sessions": 6,
+    "studio-shapes": 1,
+    "studio-typography": 2,
+    "varied": 4,
+    "talk-confusion": 4,
+    "talk-lookup": 4,
+    "talk-profile": 5,
+    "talk-revision": 4,
+    "talk-roles": 5,
+    "talk-questions": 5,
+    "talk-mixed": 3,
+    "talk-events": 2,
+    "talk-reference-unknown": 3,
+    "talk-reference-update": 3,
+    "talk-reference-revisit": 6,
+    "talk-reference-ambiguity": 4,
+    "talk-reference-person": 2,
+    "talk-reference-possessive": 2,
+    "talk-reference-correction": 2,
+    "talk-reference-object": 1,
+    "talk-reference-speaker": 1,
+    "identity": 3,
+    "knowledge": 5,
+    "paired": 1
+  },
+  "locations": {
+    "middle": 24,
+    "early": 19,
+    "late": 24,
+    "noObjectArgument": 66
+  }
+}
