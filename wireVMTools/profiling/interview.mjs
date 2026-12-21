@@ -44,7 +44,7 @@ export function interviewTools({base,ops,state,constants,bank},available=bank){
       return 0
     })[0]
   }
-  function execute(world=initial,turn,sources,calls){
+  function transaction(world=initial,turn,sources){
     check(Number.isInteger(turn)&&turn>=0,'Invalid interview turn')
     const memory=new Map([...world,...sources].map(w=>[w.id,w]))
     const added=[],used=new Set()
@@ -52,7 +52,8 @@ export function interviewTools({base,ops,state,constants,bank},available=bank){
     const put=w=>{added.push(w);memory.set(w.id,w);return w.id}
     const id=k=>'profile.'+k+'.'+turn+'.'+added.length
     const at=atom('turn',turn)
-    for(const {type,args} of calls){
+    function step({type,args}){
+      const start=added.length
       check(operations.includes(type),'Unknown interview operation')
       const call=wire(id('call'),type,...Object.entries(args).map(([k,v])=>ref(k,v)))
       validateWire(schema,call,memory)
@@ -79,8 +80,15 @@ export function interviewTools({base,ops,state,constants,bank},available=bank){
         question=chosen.question
         put(wire(id('question'),'profile.question',at,ref('axis','axis.'+chosen.id),str('prompt',question)))
       }
+      return added.slice(start)
     }
-    return {world:world.patch('state',{put:added}),added,question}
+    function finish(){return {world:world.patch('state',{put:added}),added,question}}
+    return {step,finish}
   }
-  return {operations,schema,initial,snapshot,execute}
+  function execute(world,turn,sources,calls){
+    const tx=transaction(world,turn,sources)
+    for(const item of calls)tx.step(item)
+    return tx.finish()
+  }
+  return {operations,schema,initial,snapshot,execute,transaction}
 }

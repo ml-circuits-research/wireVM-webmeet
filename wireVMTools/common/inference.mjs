@@ -6,7 +6,8 @@ import {open,modelInputs} from '../profiling/frames.mjs'
 
 export function request(runtime,state,reading,text){
   const {host,lib}=runtime
-  const tx=lib?open(host,lib,runtime.parse,state,reading):begin(host,runtime.parse,state,reading)
+  const base=lib?open(host,lib,runtime.parse,state,reading):begin(host,runtime.parse,state,reading)
+  const tx=runtime.decorate?runtime.decorate(base,state):base
   const menu=lib?.config??host
   const {enc,board}=runtime.projection?{enc:runtime.projection.encode(tx)}:lib?modelInputs(lib,state,text,tx):{enc:represent(host,tx.state,tx.inputs)}
   const calls=[],observations=[]
