@@ -1,4 +1,5 @@
 import {description,editCommand} from './description.mjs'
+import {diagramBrief} from './brief.mjs'
 // Read-only guidance and explicit diagram controls share the same command entry.
 import {layouts,nodes} from './scene.mjs'
 import {closeWord,normalizeRequest,layoutAliases} from './node-spec.mjs'
@@ -24,6 +25,8 @@ function topicOf(words){
 }
 const wordsOf=text=>text.toLowerCase().match(/[a-z]+/g)??[]
 export function shortcut(text,scene){
+  const brief=diagramBrief(text,scene)
+  if(brief)return brief
   const request=normalizeRequest(text)
   const command=request.toLowerCase()
   const match=/^(?:layout(?:\s+|:\s*)|(?:(?:arrange|rearrange|organize|align|lay out|put|place|make|set|switch|change|use|apply)\s+)(?:(?:all |the |my |these )*(?:nodes|diagram|graph|shapes|boxes|layout|it|them|everything)\s+)?(?:(?:in|into|as|to|using)\s+)?(?:an? |the )?|(?=[a-z]+ layout$))([a-z]+)(?: layout)?$/.exec(command)

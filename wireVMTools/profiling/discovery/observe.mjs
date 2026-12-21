@@ -74,7 +74,7 @@ export function proposeWires(wires,policy,vocab,quote){
   const none=op=>({op:'tool.profile-'+op,proposals:[]})
   if(/\b(?:leave|keep)\b.*\b(?:out|private)\b/.test(words))return none('skip')
   if(/\b(?:stop|end|pause|quit)\b.*\b(?:profiling|game|asking|interview|questions|personal)\b/.test(words))return none('pause')
-  if(/\b(?:skip|pass|change (?:the )?subject|something else|move on|rather not|private)\b/.test(words))return none('skip')
+  if(/\b(?:change (?:the )?subject|rather not|keep (?:it|that) private)\b/.test(words)||/^(?:please )?(?:skip|pass|something else|move on|private)\b/.test(words))return none('skip')
   const disclosure=clauses.some(c=>get(c,'form')==='declarative'&&
     wires.some(w=>w.id===get(c,'subject')&&/^(i|we)$/i.test(get(w,'head'))))
   if(!disclosure&&clauses.some(c=>get(c,'form')==='interrogative')||/\b(?:name|called|lives?|named)\b/.test(words)&&wires.length<=6)return none('defer')

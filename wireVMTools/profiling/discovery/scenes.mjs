@@ -19,7 +19,7 @@ function anchor(text){
     // question remains available even if no clean excerpt survives.
     if(!speaker.test(value)||sensitive.test(value)||/\b([a-z]+)\s+\1\b/i.test(value))continue
     if(!/^(?:i|we|my|our|when|sometimes|every|usually|most|last|in|at|on|after|before|these days|for me)\b/i.test(value))continue
-    const clause=value.split(/\s+(?:because|but|so that|although|whereas|even though|and then|so i|and i|and we|while i)\s+/i)[0].replace(/,$/,'')
+    const clause=value.split(/,\s+(?:so|and|when|then|which)\s+|\s+(?:because|but|so that|although|whereas|even though|and then|so i|and i|and we|while i)\s+/i)[0].replace(/,$/,'')
     if(clause.length<15||clause.length>74||clause.split(/\s+/).length<4||!speaker.test(clause))continue
     if(/\b(?:it|that|this|them|there|these|those|something|everything|anything|someone|doing|rather|much|to|up|for|of|than|too|as|the|my|a|and|what|when|if|how|like)$/i.test(clause))continue
     if(reservation.test(clause)&&parts.length>1)continue
@@ -36,7 +36,9 @@ export function sceneQuestion(text,state){
   if(!detail||state.asked.some(q=>q.text.includes(detail)))return
   const options=[]
   if(preference.test(detail)&&!reservation.test(detail)){
-    options.push('When did you first notice that about yourself?','What happened the last time you got to do that?')
+    if(joint.test(detail))options.push('What do you each bring to it?')
+    if(repeated.test(text))options.push('If I tagged along for a day, what would I get to see you do?')
+    options.push('What happened the last time you got to do that?','What got you started?')
   }
   if(past.test(detail)){
     if(joint.test(detail))options.push('Who else was there, and what did they say?')

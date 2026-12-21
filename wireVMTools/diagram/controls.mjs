@@ -36,6 +36,11 @@ export function direct(session,control,serial=session.scene.serial){
   }else{
     const o=lookup(scene,target)
     if(kind==='place')add(kind,{target,anchor:control.anchor,relation:value(control.relation)})
+    else if(kind==='scale'){
+      check(['grow','shrink'].includes(control.direction),'Choose a larger or smaller size.')
+      add('scale',{target,direction:'p.'+control.direction})
+      if(control.colour)add('set',{target,property:'p.colour',value:value(control.colour)})
+    }
     else if(kind==='arrow'){
       add(kind,{from:target,to:control.to})
       if(control.label)add('set',{target:'obj'+(serial+1),property:'p.label',value:value(control.label)})
@@ -105,6 +110,10 @@ export function executeControl(c,parse,before,syntax,command,begin,serialize){
       if(size)run(parts)
     }
     const index=()=>new Map(nodes(state.scene).map(o=>[o.label.toLowerCase(),o.id]))
+    if(command.replace){
+      check(command.requiresConsent&&command.labels.length&&command.edges.length,'Describe a complete replacement diagram first.')
+      if(state.scene.objects.length||state.scene.bars.length)run([direct(state,{kind:'clear'})])
+    }
     const previous=index()
     const added=command.labels.map((label,i)=>({kind:'node',label,...command.styles?.[i]}))
       .filter(({label})=>!previous.has(label.toLowerCase()))
@@ -122,7 +131,7 @@ export function executeControl(c,parse,before,syntax,command,begin,serialize){
     if(added.length)changes.push(added.length+' node'+(added.length===1?'':'s'))
     if(arrows.length)changes.push(arrows.length+' arrow'+(arrows.length===1?'':'s'))
     const details=arrows.length?arrows.map(({target,to,label})=>lookup(state.scene,target).label+' → '+lookup(state.scene,to).label+(label?' ('+label+')':'')):added.map(o=>o.label)
-    const response='Added '+changes.join(' and ')+'. '+details.join(' · ')
+    const response=(command.replace?'Drew ':'Added ')+changes.join(' and ')+'. '+details.join(' · ')
     const session={...state,back:[...before.back,[before.scene,before.focus]],forward:[],last:response}
     result={...result,session,response,changed:true}
   }
@@ -151,6 +160,7 @@ export function executeControl(c,parse,before,syntax,command,begin,serialize){
     if(kind==='properties'&&fields.shape&&fields.colour)
       response='Changed '+name(target)+' to a '+fields.colour+' '+fields.shape+'.'
     if(kind==='node')response='Added '+name(state.focus)+'.'
+    if(kind==='scale')response='Made '+name(target)+(command.direction==='grow'?' larger':' smaller')+(command.colour?' and '+command.colour:'')+'.'
     if(kind==='layout')response='Applied the '+command.preset+' layout.'
     if(kind==='arrow')response='Connected '+name(target)+' to '+name(to)+(command.label?' with the label “'+command.label+'”':'')+'.'
     if(kind==='delete')response='Removed '+describe(before.scene,target)+'.'

@@ -1,6 +1,7 @@
 // Read an explicit graph or an edit into named roles. The drawing tool binds
 // names against the current scene and validates each change before publication.
 import {closeWord,connections,inventoryRequest,layoutAliases,nodeSpec,normalizeRequest,shapeOf} from './node-spec.mjs'
+import {nearby} from './targets.mjs'
 import {objectEdit} from './object-edits.mjs'
 
 const plain=s=>s.trim().replace(/^(?:the|a|an)\s+(?:node|box|step)\s+(?:called |named )?/i,'').trim()
@@ -211,7 +212,15 @@ export function editCommand(input,scene){
     const choice=target(name)
     if(choice&&['from','to'].includes(pending[0]))return {kind:'complete-link',choice}
   }
-  const edit=objectEdit(text,scene,name=>target(name,false))
+  // Corrections are limited to reversible edits, never deletion or a new label.
+  const editable=name=>{
+    const exact=target(name,false)
+    if(exact)return exact
+    if(/["“”]|\b(?:it|that|this|selected|all|each|both|every|first|last)\b/i.test(name)||references(ns,name,false).length)return
+    const found=nearby(ns,label(name))
+    return found.length===1?found[0].id:null
+  }
+  const edit=objectEdit(text,scene,name=>target(name,false),editable)
   if(edit)return edit
   const partial=text.match(/^(?:draw|create|add) (?:an? |the )?(?:arrow|line|edge|link|connection) (from|to) (.+)$/i)
   if(partial){
@@ -219,7 +228,7 @@ export function editCommand(input,scene){
     if(anchor)return {kind:'ask-link',anchor,problem:partial[1].toLowerCase()==='from'?'to':'from'}
   }
   const change=(name,key,value)=>{
-    const id=target(name)
+    const id=key==='label'?target(name):editable(name)
     return id?{kind:'properties',target:id,fields:{[key]:value}}:null
   }
   let m=text.match(/^(?:(?:rename|relabel|label)\s+|(?:change|set)\s+(?:the\s+)?(?:name|label)\s+(?:of|on|for)\s+)(.+?)\s+(?:to|as)\s+(.+)$/i)
@@ -238,9 +247,19 @@ export function editCommand(input,scene){
     const chosen=edges.length===1?edges[0]:edges.find(o=>o.id===scene.focus)
     if(chosen)return {kind:'properties',target:chosen.id,fields:{label:label(m[1])}}
   }
+  const group=ref=>/\b(?:and|all|both|each|every|them|nodes|boxes|shapes|arrows|edges|group)\b/i.test(ref)
+  const size=text.match(/^(?:make|resize)\s+(.+?)\s+(?:a little |much |slightly )?(bigger|larger|smaller)(?: and ([a-z]+))?$/i)??
+    text.replace(/^(grow|enlarge|shrink) (.+)$/i,(_,verb,name)=>'make '+name+(/^shrink$/i.test(verb)?' smaller':' larger')).match(/^make (.+?) (larger|smaller)$/i)
+  if(size&&!group(size[1])){
+    const id=editable(size[1]),colour=size[3]?.toLowerCase()
+    if(!id)return unresolved(size[1],ns)
+    if(colour&&!Object.hasOwn(scene.ink??{},colour))return {kind:'incomplete',reason:'Choose a colour from the palette.'}
+    return {kind:'scale',target:id,direction:/smaller/i.test(size[2])?'shrink':'grow',...(colour?{colour}:{})}
+  }
   m=text.match(/^(?:make|turn|change)\s+(.+?)\s+(?:(?:to|into)\s+)?(?:an?\s+)?([a-z]+)\s+([a-z]+)$/i)
   if(m){
-    const id=target(m[1]),shape=shapeOf(m[3].toLowerCase()),colour=m[2].toLowerCase()
+    const id=editable(m[1]),shape=shapeOf(m[3].toLowerCase()),colour=m[2].toLowerCase()
+    if(!id&&shape&&Object.hasOwn(scene.ink??{},colour)&&!group(m[1]))return unresolved(m[1],ns)
     if(id&&shape&&Object.hasOwn(scene.ink??{},colour)){
       const current=ns.find(o=>o.id===id)
       const fields={}
@@ -252,14 +271,16 @@ export function editCommand(input,scene){
   m=text.match(/^(?:paint|make|colou?r|turn|change)\s+(.+?)\s+(?:(?:to|into)\s+)?(?:an?\s+)?([a-z]+)$/i)
   if(m){
     const value=m[2].toLowerCase()
-    if(Object.hasOwn(scene.ink??{},value))return change(m[1],'colour',value)
-    if(shapeOf(value))return change(m[1],'shape',shapeOf(value))
+    if(!group(m[1])||target(m[1],false)){
+      if(Object.hasOwn(scene.ink??{},value))return change(m[1],'colour',value)??unresolved(m[1],ns)
+      if(shapeOf(value)&&!/^an?$/i.test(m[1]))return change(m[1],'shape',shapeOf(value))??unresolved(m[1],ns)
+    }
   }
   m=text.match(/^(?:move|place|put)\s+(.+?)\s+(?:to the )?(below|above|under|left of|right of)\s+(.+)$/i)
   if(m){
-    const id=target(m[1]),anchor=target(m[3]),where=m[2].toLowerCase().split(' ')[0]
+    const id=editable(m[1]),anchor=editable(m[3]),where=m[2].toLowerCase().split(' ')[0]
     if(id&&anchor)return {kind:'place',target:id,anchor,relation:where==='under'?'below':where}
-    if(id||anchor)return unresolved(id?m[3]:m[1],ns)
+    if(!group(m[1]))return unresolved(id?m[3]:m[1],ns)
   }
   return linkCommand(text,ns,scene)
 }

@@ -45,16 +45,29 @@ export async function openDiscovery(load,random,mode='toolVSS',options={}){
       if(!['rvss','brainvss'].includes(reader)||!['toolVSS','wireVSS'].includes(strategy))throw Error('Unsupported profile strategy')
       const [zip,terms]=await Promise.all([load('models/'+strategy+'/weights/axes-'+reader+'.zip'),json(weights+'terms-'+reader)])
       const policy=await axisPolicy(zip,wasm,strategy,version,axes)
-      predict=(text,wires)=>proposeWires(wires,policy,terms,text)
+      predict=(text,wires,parts)=>{
+        if(!parts?.length)return proposeWires(wires,policy,terms,text)
+        // Each quoted statement gets its own syntactic scope and predictions.
+        // A boundary applies to the whole turn. Commit observations only once.
+        const proposals=[]
+        for(const part of parts){
+          const result=proposeWires(part.wires,policy,terms,part.quote)
+          if(['tool.profile-skip','tool.profile-pause'].includes(result.op))return result
+          if(!/\b(?:i|we|my|our|me|myself)\b/i.test(part.quote)||/\b(?:I|we) (?:want|plan|hope|aim|dream) to\b/i.test(part.quote))continue
+          proposals.push(...result.proposals)
+        }
+        return {op:'tool.profile-assess',proposals}
+      }
     }
     predictors.set(strategy,predict)
     return predict
   }
   if(!options.lazy)await prepare('mini')
-  game.message=async(text,strategy='mini',wires=[])=>{
+  game.message=async(text,strategy='mini',wires=[],parts=[])=>{
     const cue=strategy!=='apiLLM'&&conversation(text,game.snapshot())
-    const proposal=cue?{op:'tool.profile-assess',proposals:[],question:cue.question,intro:cue.intro}:
-      await (await prepare(strategy))(text,wires)
+    const narrative=cue?.goal&&text.length>140&&/\b(?:I|we)\b/i.test(text.replace(cue.goal,''))
+    const proposal=cue&&!narrative?{op:'tool.profile-assess',proposals:[],question:cue.question,intro:cue.intro}:
+      await (await prepare(strategy))(text,wires,parts)
     const answer=game.respond(text,proposal,strategy)
     if(!answer)return null
     if(cue?.goal&&!goals.includes(cue.goal)){

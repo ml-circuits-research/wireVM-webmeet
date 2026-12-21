@@ -292,3 +292,33 @@ test('correcting case updates one unambiguous label',()=>{
   const s=say(empty(),'Create two boxes named "north" and "south".')
   assert.deepEqual(labels(say(s,'Rename label to North.')),['North','south'])
 })
+
+test('editing resolves each name against the live graph after dragging and changing focus',()=>{
+  let s=empty()
+  assert.equal(plan(s,'Make Check blue.').kind,'incomplete')
+  s=say(s,'Draw a box Check')
+  s=say(s,'Make Check blue.')
+  s=say(s,'Make Check background red .')
+  s=say(s,'Draw a diagram: Intake -> Check -> Release. Intake -> Hold -> Review.')
+  const node=label=>nodes(s.scene).find(o=>o.label===label)
+  for(const [name,x,y] of [['Intake',311,-218],['Release',660,-120],['Hold',963,260],['Release',681,-217]])
+    s=act(s,{kind:'properties',target:node(name).id,fields:{x,y}}).session
+  assert.equal(s.focus,node('Release').id)
+  for(const [text,name,field,value] of [
+    ['make Realse blue','Release','colour','blue'],
+    ['make Revew green','Review','colour','green'],
+    ['make Hold bigger','Hold','size','large']
+  ]){
+    const before=structuredClone(s.scene.objects)
+    assert.equal(plan(s,text).target,node(name).id)
+    s=say(s,text)
+    assert.equal(node(name)[field],value)
+    assert.deepEqual(s.scene.objects.filter(o=>o.id!==node(name).id),before.filter(o=>o.id!==node(name).id))
+  }
+  assert.equal(node('Check').background,'red')
+  assert.equal(plan(s,'Delete Revew').kind,'incomplete')
+  assert.equal(plan(s,'Make Missing blue').kind,'incomplete')
+  s=say(s,'Add a node named Renew.')
+  assert.equal(plan(s,'Make Revew green').kind,'incomplete')
+  assert.equal(plan(s,'Make Review green').target,node('Review').id)
+})

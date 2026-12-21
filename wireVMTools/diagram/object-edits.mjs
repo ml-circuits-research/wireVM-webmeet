@@ -27,6 +27,8 @@ function propertyEdit(text){
   if(of)return [of[2],of[1],of[3]]
   const possessive=text.match(/^(?:change|set|switch) (.+?)['’]s (colou?r|shape|background|fill|style) (?:to|as) (?:an? )?([a-z]+)$/i)
   if(possessive)return possessive.slice(1)
+  const named=text.match(/^(?:make|set|change) (.+?)(?:['’]s)? (background|fill|colou?r|shape) (?:to )?([a-z]+)$/i)
+  if(named)return named.slice(1)
   const fill=text.match(/^fill (.+?) with ([a-z]+)$/i)
   if(fill)return [fill[1],'background',fill[2]]
   const edge=text.match(/^(?:make|paint|colou?r) (.+?) (?:to )?([a-z]+)$/i)
@@ -34,7 +36,7 @@ function propertyEdit(text){
   return null
 }
 
-export function objectEdit(text,scene,target){
+export function objectEdit(text,scene,target,editable=target){
   const findEdge=ref=>edgeReference(scene,target,ref)
   // Whole-scene requests must never become a change to just the focused
   // node. A filtered set (all red boxes, all edges) is a separate operation.
@@ -53,7 +55,7 @@ export function objectEdit(text,scene,target){
     if(/\b(?:all|every|each|both|group|label|arrows|nodes|boxes|shapes)\b/i.test(ref))return null
     const id=target(ref)
     if(id)return remove(id)
-    if(/\b(?:node|shape|box)\b/i.test(ref))return missingNode()
+    if(/\b(?:node|shape|box)\b/i.test(ref)||scene.objects.some(o=>o.kind==='node')&&!/\b(?:bar|chart|selection|drawing|diagram|canvas|board|last|label|name|fact|profile)\b/i.test(ref))return missingNode()
   }
   const direction=text.match(/^(reverse|flip|disconnect|unlink) (.+)$/i)
   if(direction){
@@ -74,8 +76,7 @@ export function objectEdit(text,scene,target){
   if(!props)return null
   const [ref,field,value]=props.map(s=>s.toLowerCase())
   const edge=edgeNoun.test(ref)
-  const id=edge?findEdge(ref):target(ref)
-  if(!id&&!edge&&!scene.objects.length&&!/\b(?:box|shape|node)\b/.test(ref))return null
+  const id=edge?findEdge(ref):editable(ref)
   if(!id)return edge?missingEdge():missingNode()
   const fields={}
   if(field==='shape'&&!edge&&shapeOf(value))fields.shape=shapeOf(value)

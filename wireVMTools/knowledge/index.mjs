@@ -1,3 +1,4 @@
+import {referenceShelf} from './reference.mjs'
 import {wire,get,all,str,ref,atom} from '../common/wires.mjs'
 import {normalizeTerm} from '../common/knowledge-context.mjs'
 import {describe,identityGoal,primarySense} from './identity.mjs'
@@ -57,5 +58,5 @@ function queries(provider,descriptors){
       find:(call,inputs)=>library.find(call,inputs,read.fields),
       answer:(call,mem)=>library.answer(call,mem,read.render)})}
   }
-  return {find,answer,readGoal}
+  return {find,answer,readGoal,referenceShelf}
 }
