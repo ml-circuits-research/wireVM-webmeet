@@ -15,6 +15,15 @@
 
 [Comenzile, răspunsurile și ce s-a desenat](https://github.com/ml-circuits-research/nlu-demo/blob/main/benchmarks/webmeet/results/axes/release-c571741d78d1676b/capabilities.md). Am numărat manual după rezultate. Sunt doar exemplele scurte cunoscute, nu toată evaluarea. Toate cererile cu număr de noduri eșuează. Ambele modele ratează „What is Paris?”. Profilul se verifică pe persoane fictive care au răspuns de cinci ori, separat de desen și de cunoaștere. Nu avem niciun rezultat confirmat peste 95%.
 
+## Antrenare integrală a editorului · înainte de pornire
+
+**De ce**. Experimentele de interviu au lăsat editorul înghețat. Verificăm acum cât învață de la zero fiecare arhitectură din toate conversațiile verificate de desen, cunoștințe și fapte personale. Nu confundăm învățarea editorului cu scorarea celor 54 de axe. Estimările de interviu trebuie reantrenate pe reprezentările rezultate, altfel nu se pot publica împreună.
+
+**Experimentul**. Folosim cele 672.557 de replici cu etichetă din cele 333.892 de conversații verificate, o prezentare per exemplu și trecere. Variabila este strategia toolVSS sau wireVSS cu configurația proprie. Păstrăm citirile originale din date. Pregătire și antrenor din `2426cf0`, exact versiunea cu care s-au creat matricele, fără rescrierea provenienței. [Hashuri și operații](tests/lineage/prepared.json). Seed 731, amestecare 331 plus indicele trecerii, AdamW cu penalizare 0,01, normă maximă 1, TF32, loturi de 256 la toolVSS și 128 la wireVSS pentru memoria plăcii. Ratele din cod sunt 0,0016 și 0,0008. Cinci treceri. Salvăm fiecare. Alegem separat după operațiile executate corect pe replicile de dezvoltare care au un tipar absent din antrenare, prin `continuity/development.py` și `continuity/unseen.py`. Raportăm separat fiecare modul și toate egalitățile. Pierderea pe întregul set de dezvoltare este doar diagnostic. Nicio promovare automată.
+
+- `toolVSS/manifest.json`  `1192b1124212c3fbc39b772a01580617170faf4323b942d95d47a52586a5ae3d`
+- `wireVSS/manifest.json`  `552a283433830ac542a982bbdaa4dd401998c6ddc4e1c038709e3656105b72cd`
+
 ## Response to review 8
 
 - R8.1 done · `060e725`, `d6baf10`, `c3d681d`, date `60ab831c` și `12cd2537`, demo `6d9550c`. Am folosit câte o notare independentă cu Qwen4-35B-A3B prin pworker. Operațiile de observare, deducție, închidere și solicitare sunt învățate, retragerea are doar suport în executor.
