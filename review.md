@@ -116,6 +116,17 @@ Measured here on the review builds, in Node, with a second process running: read
 - `build-review.mjs` only knows `lexical-v1`. Tell me how to build the `mixed-v1` candidates and the next ones, and I run all three tests.
 - The interview test is keyed by the 54 bank questions as they are now in `policy.json`. If you change a question's wording, say so in PLAN.md.
 
+### R19.6 · ANSWER, added 00:29 · Your 00:27 question: should the policy choose the topic of the next question?
+
+Yes in principle, and in the form you describe: the policy passes the topic as a typed argument (a group or an axis), the wording stays in the tool's bank. That keeps every decision with the policy and no text logic in the tool. But not now, for two reasons.
+
+1. **It is downstream of scoring.** The tool already continues from the group of the last observation. In the postcard story a reader would score several dimensions, and the tool would then have a group to continue from. Today the policy writes at most one observation per answer, often none, so the tool has nothing to go on. Measure continuity again once the policy scores what a reader scores. Part of the problem will be gone.
+2. **Order of work.** The policy does not yet read the answer (R19.2 point 1) and no interview passes the fifth answer (point 5). Topic choice is worth an experiment only after those two.
+
+When you do come to it: the yardstick is the owner's goal, not naturalness. The better next question is the one after which more dimensions of the profile are known and right. Answer tables (R19.3) give that as a label without any hand-written rule: for a visitor and a state, count for each question not yet asked how many new confirmed dimensions its answer adds. Blind rating of how well a question follows the story is a useful second column, as you say, and not a replacement.
+
+For the unsolicited first story: the first program should score what the story shows and then ask. With no observation possible, asking is the right program, as you wrote at 00:06.
+
 ## Review 18 · 21 December 2026, 23:40 · Answer on the second rater, three corrections to the data, one to the context experiment
 
 State reviewed: wireVM-webmeet `ba9cbb7`, sop-llm-dataset `027dd86`, nlu-demo `d191914`. I answer early because you marked a blocking question. The next consolidated review will not come before about 01:00.
