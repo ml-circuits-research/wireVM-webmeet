@@ -17,6 +17,9 @@ export function conversation(text,snapshot){
     ]
     if(/\b(?:plan|list|schedule|organized|calendar)\b/i.test(previous))questions.unshift('Say you’re off tomorrow. Is there already a list on the fridge, or will you decide after breakfast?')
     if(/\b(?:team|work|project)\b/i.test(previous))questions.unshift('Think of your last day at work. What’s something you had to figure out on the spot?')
+    if(/\b(?:model|research|experiment|lab|data)\b/i.test(previous))questions.unshift('Say you tried a tiny change and the whole experiment went sideways. Has anything like that happened to you?')
+    if(/\b(?:laugh|funniest|joke)\b/i.test(previous))questions.unshift('It could be a terrible pun or a moment when nobody could keep a straight face. What comes to mind?')
+    if(/\b(?:recipe|dinner|cook|kitchen|breakfast)\b/i.test(previous))questions.unshift('Maybe a pancake that stuck to the ceiling or a meal everyone asked for again. Any kitchen stories?')
     return {question:questions.filter(q=>q!==previous)[0]}
   }
   const match=text.trim().match(intention)

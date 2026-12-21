@@ -36,7 +36,11 @@ function propertyEdit(text){
 
 export function objectEdit(text,scene,target){
   const findEdge=ref=>edgeReference(scene,target,ref)
-  if(/^(?:clear|empty|erase) (?:the |my |this |our )?(?:entire |whole )?(?:diagram|drawing|canvas|board|graph)$/i.test(text))
+  // Whole-scene requests must never become a change to just the focused
+  // node. A filtered set (all red boxes, all edges) is a separate operation.
+  const whole=/^(?:clear|empty|erase) (?:the |my |this |our )?(?:entire |whole )?(?:diagram|drawing|canvas|board|graph)$/i
+  const contents=/^(?:delete|remove|clear|erase) (?:everything|all (?:the )?(?:elements|objects|items|shapes and arrows))(?: (?:on|in|from) (?:the |this |my |our )?(?:diagram|drawing|canvas|board|graph))?$/i
+  if(whole.test(text)||contents.test(text))
     return {kind:'clear',requiresConsent:true}
   const deletion=text.match(/^(?:delete|remove|erase) (.+)$/i)
   if(deletion){

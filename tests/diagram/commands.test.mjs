@@ -273,3 +273,22 @@ test('text removal proposals request consent and expose all affected objects bef
   assert.equal(plan(empty(),'Disconnect my account'),null)
   assert.equal(plan(empty(),'Clear my schedule'),null)
 })
+
+test('an unqualified collection clears the whole canvas with consent and a single undo',()=>{
+  const s=say(empty(),'Draw a path: Clock -> Table -> Cup.')
+  assert.equal(s.scene.objects.length,5)
+  for(const text of ['Erase all the objects from my drawing.','Remove everything on this board.','Clear all elements.']){
+    assert.deepEqual(plan(s,text),{kind:'clear',requiresConsent:true})
+    const cleared=say(s,text)
+    assert.equal(cleared.scene.objects.length,0)
+    assert.deepEqual(labels(say(cleared,'Undo.')),labels(s))
+  }
+  for(const text of ['Remove every blue node.','Delete all arrows.','Delete all elements in red.','Remove all items from my shopping list.']){
+    assert.notEqual(plan(s,text)?.kind,'clear')
+  }
+})
+
+test('correcting case updates one unambiguous label',()=>{
+  const s=say(empty(),'Create two boxes named "north" and "south".')
+  assert.deepEqual(labels(say(s,'Rename label to North.')),['North','south'])
+})

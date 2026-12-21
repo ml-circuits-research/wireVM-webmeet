@@ -22,7 +22,7 @@ function paths(body){
   return [...parts,current]
 }
 const edge=/\s+(?:connects?|links?|points?|leads?|flows?|go(?:es)?|routes?|writes?|publish(?:es)?|calls? out)\s+(?:back\s+)?(?:into|to)\s+|\s+(?:sends?|forwards?|routes?|pass(?:es)?)\s+(?:[\w-]+\s+){0,5}?(?:to|into)\s+|\s+(?:feeds?|calls?|triggers?|notifies?|uses?|invokes?|reach(?:es)?)\s+|\s*(?:->|→|=>|-->)\s*|\s*,?\s+(?:and\s+)?then\s+(?:to\s+)?|\s+to\s+/i
-const lead=/^(?:please\s+)?(?:can you |could you )?(?:draw|show|sketch|create|build|diagram|map out|visualize)\s+(?:me\s+)?(?:(?:an?|the|my|our)\s+(?![-→=]))?(?:(?:system |architecture |process |data |sequence )?(?:diagram|chain|flowchart|workflow|process|flow|pipeline|architecture|graph|chart|sequence)\b\s*)?(?:(?:with|where|showing|for|of|from|in which)\s+)?[:,-]?\s*/i
+const lead=/^(?:please\s+)?(?:can you |could you )?(?:draw|show|sketch|create|build|diagram|map out|visualize)\s+(?:me\s+)?(?:(?:an?|the|my|our)\s+(?![-→=]))?(?:(?:system |architecture |process |data |sequence )?(?:diagram|chain|flowchart|workflow|process|flow|pipeline|architecture|graph|chart|sequence|path|route)\b\s*)?(?:(?:with|where|showing|for|of|from|in which)\s+)?[:,-]?\s*/i
 const reserved=/^(?:it|them|this|that|there|here|all|both|everything|each|the others|the rest|all (?:other )?nodes?)$/i
 const isName=s=>s.length>0&&s.length<=80&&!reserved.test(s)&&!/[?!;:<>{}]/.test(s)&&s.split(/\s+/).length<=8
 export function description(input,scene){
@@ -226,6 +226,9 @@ export function editCommand(input,scene){
   if(m&&isName(label(m[2]))&&!/\b(?:arrow|edge|group)\b/i.test(m[1])){
     const renamed=change(m[1],'label',label(m[2]))
     const existing=ns.find(o=>o.label.toLowerCase()===label(m[2]).toLowerCase())
+    if(existing&&existing.label!==label(m[2])&&(renamed?.target===existing.id||!renamed&&closeWord(m[1].toLowerCase(),'label'))&&
+      ns.filter(o=>o.label.toLowerCase()===existing.label.toLowerCase()).length===1)
+      return {kind:'properties',target:existing.id,fields:{label:label(m[2])}}
     if(existing&&(!renamed||existing.id===renamed.target))return {kind:'inspect',target:existing.id,already:true}
     return renamed??unresolved(m[1],ns)
   }
