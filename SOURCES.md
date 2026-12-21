@@ -36,3 +36,7 @@ The owner authorized Opus and SOL through pworker. The declared anthropic-opus w
 ## Independent training annotations under review 18
 
 The same registered anthropic-opus upstream may also supply blind *training annotations* in a separate pworker job. It receives the public definitions, the question and the fictional reply only. Its requests are stateless and independent from the author, with no character sheet, goals, previous labels, predictions or sealed data. Check agreement against SOL. Record that one family also authored some training material. Neither of these upstreams judges VSS benchmark predictions. The independent reviewer owns sealed evaluation.
+
+## Matched fictional visitors for review 19
+
+The training roster pairs 50 manually written settings with opposite private preferences. The same authorized anthropic-opus route receives one fictional sheet and 54 public bank questions. The openai-sol route reads shuffled anonymous questions and replies without the sheets, writer hints or other labels. These are registered external pworker jobs with raw completions and no fallback. Their output belongs exclusively to training. Neither upstream scores predictions. A prepared answer is visitor input for building a training trajectory, never a program or a response resolved on behalf of VSS.

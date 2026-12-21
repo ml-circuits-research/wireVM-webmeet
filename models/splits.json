@@ -11,6 +11,7 @@
     "excluded": {"mixed-v1": "assembled", "mixed-v2": "assembled", "live-v1": "incomplete pole references", "live-v3": "no completed interviews"},
     "mixedTraining": {"include": ["profile-v1", "live-v2"], "requireCompleted": true, "excludeRejectedPrefixes": true},
     "consensus": {"include": ["consensus-v1"], "inherits": "profile-v1", "originalsAdded": false, "labelSource": "annotations/profile-v1", "split": "train"},
+    "tables-v1": {"split":"train","roster":"authors/tables-v1/roster.jsonl","sha256":"46d56076307dee36feb6984dd84e0dc43ba8e9da25e3ecb4daaad657c5de5e6d","assignment":"100 fictional visitors in 50 matched pairs. The pair predates any answers and is inseparable. Exclude from development and sealed tests."},
     "pilot": "live-v2 reuses six training visitors. Five complete. Audit later batches separately before admission."
   },
   "supplements": ["identity", "implicit", "knowledge", "paired"],
