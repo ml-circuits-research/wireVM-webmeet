@@ -4,9 +4,7 @@ import {config} from '../../models/profiling/interview/config.mjs'
 import {sentences} from '../../models/common/training/translate.mjs'
 import {interviewContext,inspectReply} from '../../models/profiling/interview.mjs'
 export const ask={type:'tool.profile-ask',args:{action:'action.continue'}}
-export function record({tools,world,turn,reference,syntax,ratings,visitor,input,available=tools}){
-  const before=tools.snapshot(world)
-  const {active,values}=interviewContext(config.bank,before)
+export function propose(active,turn,syntax,reference,ratings){
   const {sources,syntax:wires}=inspectReply(sentences(syntax),turn)
   const calls=[{type:'tool.profile-close',args:{question:active.id,status:'status.answered'}}]
   const rejected=[]
@@ -26,6 +24,12 @@ export function record({tools,world,turn,reference,syntax,ratings,visitor,input,
     axes.push([k,score-1,direct?0:1,direct?j:-1])
   }
   calls.push(ask)
+  return {sources,wires,calls,rejected,axes}
+}
+export function record({tools,world,turn,reference,syntax,ratings,visitor,input,available=tools}){
+  const before=tools.snapshot(world)
+  const {active,values}=interviewContext(config.bank,before)
+  const {sources,wires,calls,rejected,axes}=propose(active,turn,syntax,reference,ratings)
   const result=available.execute(world,turn,sources,calls)
   const after=tools.snapshot(result.world)
   assert.equal(after.observations.length-before.observations.length,axes.length)

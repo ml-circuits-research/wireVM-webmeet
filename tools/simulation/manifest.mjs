@@ -1,0 +1,53 @@
+// Assemble reproducible provenance from the raw, immutable attempt ledgers.
+// Includes only pworker accounting fields. Never store client credentials.
+import {readFile,writeFile,readdir} from 'node:fs/promises'
+import {join} from 'node:path'
+import {home as data,digest} from '../interview/sol.mjs'
+import {home} from './record.mjs'
+const source=join(data,'adaptive')
+const json=async p=>JSON.parse(await readFile(p))
+const jobs={}
+async function account(id,model,role){
+  const r=await fetch('http://127.0.0.1:18080/v1/control/jobs/'+id,{headers:{'x-client-name':'webmeet-simulation-ledger',
+    ...process.env.PWORKER_TOKEN?{authorization:'Bearer '+process.env.PWORKER_TOKEN}:{}}})
+  if(!r.ok)throw Error('Unavailable pworker accounting '+id)
+  const x=await r.json()
+  const {requests,ok,errors,inTokens,outTokens,usd}=x.stats
+  jobs[id]={model,role,state:x.state,requests,ok,errors,inTokens,outTokens,usd}
+}
+for(const name of (await readdir(source)).sort().filter(k=>k.endsWith('.json'))){
+  const item=await json(join(source,name))
+  await account(item.id??item.job,item.model??item.options.model,item.rater?'visitor':'training rater')
+}
+const batches={}
+for(const key of (await readdir(join(home,'batches'))).sort()){
+  const dir=join(home,'batches',key)
+  const names=await readdir(dir)
+  if(!names.includes('manifest.json'))continue
+  const m=await json(join(dir,'manifest.json'))
+  const report=m.reports
+  const files={}
+  for(const name of names.sort())files[name]=digest(await readFile(join(dir,name)))
+  const entry=batches[key]={purpose:m.source==='live'?'joint visitor pilot':m.kind==='mixed'?'assembled replay only':'profile training',
+    split:m.split,modelDecisions:m.policyDecisions,sessions:report.length,accepted:report.filter(r=>r.completed??r.accepted).length,files}
+  if(names.includes('jobs.json')){
+    const {author,model,rater}=await json(join(dir,'jobs.json'))
+    entry.jobs={author,rater}
+    await account(author,model,'visitor and drawing intent')
+    await account(rater,'gpt-6.2-sol','training rater')
+  }
+}
+const authors={}
+for(const f of (await readdir(join(home,'authors'))).sort())authors[f]=digest(await readFile(join(home,'authors',f)))
+const stats={version:1,split:'train',trainingSplit:'wireVM-webmeet/models/splits.json',fictional:true,
+  dataSeed:731,authorSeeds:'Seed 731 orders briefs, poles and public questions. Opus does not expose a deterministic generation seed. Preserve completions.',
+  sources:'../../profiling/interview-v6/adaptive',reader:(await json(join(source,'job-136da51bf6c5.json'))).reader,
+  assignment:'An adaptive visitor keeps its training split in every derivative. No assembled replay is a completed live simulation.',
+  authoring:'Opus and Qwen are the recorded interview authors. Codex wrote the offline sketch checks, scenarios and training fact selections. Opus writes each fresh live message and specifies its intended drawing effects.',
+  labels:'SOL sees the current reply without the private brief. Retain agreement on an intended direction. Direct labels require a matching source wire. Knowledge effects use the pinned training program. Every retained trajectory executes in the VM.',
+  costNote:'USD is the pworker meter. A zero for Opus does not establish that the provider charged nothing. Not a billing statement.',
+  meterUSD:Object.values(jobs).reduce((s,j)=>s+j.usd,0),jobs,authors,batches}
+const report=JSON.stringify(stats,null,2)+'\n'
+if(process.argv.includes('--write'))await writeFile(join(home,'manifest.json'),report)
+else if(await readFile(join(home,'manifest.json'),'utf8')!==report)throw Error('Provenance differs')
+console.log(Object.keys(jobs).length,'pworker jobs, metered USD',stats.meterUSD)

@@ -21,11 +21,11 @@ async function send(path,body,tags={}){
   }
   return data
 }
-export async function openWriter(folder,total){
+export async function openWriter(folder,total,style=guidance){
   const {id}=await send(root,{kind:'external',purpose,name:'opus-interview-visitor',total,priority:'normal',upstreams:[upstream]})
   assert.match(id,/^job-[A-Za-z0-9-]+$/)
   const tags={'x-pworker-job':id,'x-pworker-purpose':purpose,'x-pworker-cache':'off','x-pworker-priority':'normal','x-pworker-no-fallback':'1'}
-  return {id,model,upstream,guidance,async complete({system,text},{intended,reference}){
+  return {id,model,upstream,guidance:style,async complete({system,text},{intended,reference}){
     const background=intended.map(k=>{
       const a=definitions.find(x=>x.id===k)
       const [example]=reference[k]<3?a.lowExamples:a.highExamples
@@ -33,7 +33,7 @@ export async function openWriter(folder,total){
     }).join('\n')
     const context=background?'\n'+background+'\nWrite a different example from this visitor’s life. Use your own words. Make the preference clear even to a reader who cannot see the question. Do not echo the illustrations.':''
     const maxTokens=1024
-    const body={model,system:system+' '+guidance+context,messages:[{role:'user',content:text}],max_tokens:maxTokens,stream:false}
+    const body={model,system:system+' '+style+context,messages:[{role:'user',content:text}],max_tokens:maxTokens,stream:false}
     const log={request:digest(JSON.stringify(body)),context,maxTokens}
     try{
       const data=await send('/u/'+upstream+'/v1/messages',body,tags)

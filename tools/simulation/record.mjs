@@ -84,7 +84,7 @@ export async function record(runtime,visitor,script,conversation=true,keep=false
       const tx=request(active,state,sentences(syntax))
       row.visible={state:sop(tx.stateWires),input:sop(tx.inputWires),markers:sop(tx.markers)}
       row.start=tx.enc.features.length
-      const calls=reference?parseProgram(reference.calls):teachingCalls(state,original,syntax)
+      const calls=reference?parseProgram(reference.calls):part.proposal?structuredClone(part.proposal):teachingCalls(state,original,syntax)
       let expected=state.scene
       const labels=[]
       for(const edit of edits){
@@ -93,8 +93,11 @@ export async function record(runtime,visitor,script,conversation=true,keep=false
         expected=next
       }
       if(labels.length){
-        assert.equal(calls.at(-1).type,'tool.profile-ask')
-        calls.splice(calls.length-1,0,...labels)
+        if(!calls.length)calls.push(...labels)
+        else{
+          assert.equal(calls.at(-1).type,'tool.profile-ask')
+          calls.splice(calls.length-1,0,...labels)
+        }
       }
       const targets=[]
       for(const item of calls){
@@ -113,8 +116,8 @@ export async function record(runtime,visitor,script,conversation=true,keep=false
       const previous=state
       state=result.session
       assert.deepEqual(state.scene,expected)
-      if(reference){
-        assert.equal(result.response,reference.expected)
+      if(reference||part.proposal?.length===0){
+        if(reference)assert.equal(result.response,reference.expected)
         assert.equal(previous.interview.toSOP(),state.interview.toSOP())
       }else{
         const answers=state.interview.select('profile.answer',{question:row.open.id})
@@ -140,7 +143,7 @@ export async function record(runtime,visitor,script,conversation=true,keep=false
     pack.rejection={index:pack.turns.length,reason:e.message}
     if(keep)throw e
   }
-  return {active,pack,train}
+  return {active,pack,train,state}
 }
 
 export async function scripts(kind){
