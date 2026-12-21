@@ -1,0 +1,99 @@
+{
+  "active": {
+    "toolVSS": {
+      "name": "twice-toolVSS-e62cf14521a4",
+      "arm": "typed",
+      "variant": "twice",
+      "dataset": "ded87fca344dc123b4145868c43e98650cbc40350ea87595a11cf0524f134368",
+      "mode": "toolVSS",
+      "epoch": 5,
+      "development": {
+        "draw": [
+          9866,
+          11506
+        ],
+        "dialog": [
+          5313,
+          8197
+        ],
+        "supplement": [
+          807,
+          901
+        ],
+        "all": [
+          15986,
+          20604
+        ]
+      },
+      "seed": 731,
+      "roleOptions": {
+        "arm": "roles",
+        "implementation": "141ad4aebd6a691c29a1578d55828eaf91894c11dbe4d433ef8c8a10d09b997d",
+        "sourceMenu": "27c25146270d86f22a2ce1cbd847dc49761b1e277edfd6a4e2f98a85d8292ca5",
+        "packDigest": "b8c376b65e52c1746203e2c53999e03152f01d1d3b411005b561dc274707abe8"
+      },
+      "label": "toolVSS \u00b7 66 \u00b7 role evidence"
+    },
+    "wireVSS": {
+      "name": "twice-wireVSS-061e149f3e23",
+      "arm": "typed",
+      "mode": "wireVSS",
+      "dataset": "27c25146270d86f22a2ce1cbd847dc49761b1e277edfd6a4e2f98a85d8292ca5",
+      "epoch": 5,
+      "variant": "twice",
+      "label": "wireVSS \u00b7 66 \u00b7 long contexts + setup turns",
+      "seed": 731,
+      "development": {
+        "draw": [
+          10657,
+          11506
+        ],
+        "dialog": [
+          5536,
+          8197
+        ],
+        "supplement": [
+          760,
+          901
+        ],
+        "all": [
+          16953,
+          20604
+        ]
+      }
+    }
+  },
+  "files": {
+    "runtime.zip": "073c67869678346144c9e1ffd9c20e2dd921b75c5f49db03ff95c4bf6a8d3f90",
+    "kernels.wasm": "de118e0fa0ec18c899c9fa6c5756d50b605c8dad8bf0c86ecf745c41fb044c92",
+    "role-observations.json": "b8c376b65e52c1746203e2c53999e03152f01d1d3b411005b561dc274707abe8",
+    "knowledge/catalog.json": "937b9a1f840f65f4e2a4dfae0b89d199036add7f16bea8ef812650ba561390de",
+    "knowledge/types.json": "f64c7de1537cfabe75b494b0a0846b30dc1a17b15dbfd6ef87744ae893b5d1de",
+    "nlu/morph.mjs": "a9cf418ceee512f06a3224065d12fa895aff84e8934fab7372e9c1dad3cf42d0",
+    "nlu/LICENSE": "93611051303e500a0996a6103634772d604e520afb8909a3bddf11e2bad2d7eb",
+    "knowledge/LICENSE": "60a3f6e4d7b29b4321359e683b36cf198d24f58e24582070f56e6fa89d5ee2be",
+    "knowledge/LICENSES.md": "fd2a6e4efa251230f83d584847ec5c807efd860fede928f53c8f112ae6b4b264",
+    "twice-toolVSS-e62cf14521a4.zip": "e62cf14521a42a2c04ff9a06da50b2d03d40441b13faa0ba2722d1963a1c3604",
+    "twice-wireVSS-061e149f3e23.zip": "061e149f3e238c63adaef2d977ab13ce08687f626fe65e91fbd8475ac71b06ce",
+    "knowledge/art-0.sqlite.gz": "f2fac87c0f80e38eabd8212cd5d124c0e971e7420c62c12e1ceb60bd9e93c890",
+    "knowledge/basics-0.sqlite.gz": "d80f0026cb15f141d31a33d145347be45881cc76b800c1f9348b823f4bf7134b",
+    "knowledge/biography-0.sqlite.gz": "859b49693b3401c4fc66bd9cdcf289f61c921f7b9acfef73806ba6b32731133e",
+    "knowledge/design-0.sqlite.gz": "e9c0a68ee7b7503c8c908c5ef8c1f29782d3a19d277d0762d7e1ba8185e7ff11",
+    "knowledge/general-0.sqlite.gz": "0f025f14434e5abddb23b9469f06fc9cef0e70abd7aa970e942d55f052a90156",
+    "knowledge/geometry-0.sqlite.gz": "20fc685dfa7c230da62178a2ae885df342454f92da8f182ddd911bb1f994286a",
+    "knowledge/geometry-1.sqlite.gz": "3670229e08eebb8d1da039a9b1238324891149e32602e10dbc5273983e65cc87",
+    "knowledge/geometry-2.sqlite.gz": "b8bcec7eddd084c443f4fde308666e09c4652303f4d02d31de726a4e9068d1cf",
+    "knowledge/geometry-3.sqlite.gz": "8b6cd08969ceaed76e701d366ba4c0569b29363c9e7ad879d28c4b8678ab2edc",
+    "knowledge/language-0.sqlite.gz": "1aae710fc3b5d26079a53cb2a08b459e8aac3caa3229ded79eba6f94fc33b105",
+    "knowledge/metadata-0.sqlite.gz": "b15c69846bb14135a4185a01b13dc07afd9e1133f3b50fd9c9806e317240967c",
+    "knowledge/metadata-1.sqlite.gz": "f61ceb95678a636ae8938eb7422b0a823c3d21267a2cc83919521cf2832c7c20",
+    "knowledge/places-0.sqlite.gz": "7a6bc6856c60f2fa9cb409b55261a0388b7c9c8e8e18c88d02715e59cfedc14e",
+    "knowledge/places-1.sqlite.gz": "e204b8d56127e9b7e21881bd501462251f75e2ad14c67b45e9c1888e43c8b8c1",
+    "knowledge/places-2.sqlite.gz": "fb761f5c2a583db0c5ecc6ed304d10f57fe1d7f9c82b527dfc2aa101ba2843d7",
+    "knowledge/procedures-0.sqlite.gz": "4e5a5624028d9822ea220e6401e17e605bfbd96bfc460170ee2a3153b16e53af",
+    "knowledge/taxonomy-0.sqlite.gz": "e0424d4abce896cf823a0edd14de97e5de6b14e0842e74043190a70eb7de3971",
+    "sql/LICENSE": "60a3f6e4d7b29b4321359e683b36cf198d24f58e24582070f56e6fa89d5ee2be",
+    "sql/sql.mjs": "afe154c4541a1787bdd67ac29a3c25de4465d1f21f396b6dbefffc43022b83a5",
+    "sql/sql.wasm": "6918fd54c1192011b85af0365a819411285bb5579b9ae6a7308778a1750a2765"
+  }
+}
