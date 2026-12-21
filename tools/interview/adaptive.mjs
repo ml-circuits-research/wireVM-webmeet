@@ -1,8 +1,9 @@
-// pworker training job. Qwen writes fictional visitor replies, SOL annotates anonymously,
+// pworker training job. The declared author writes fictional visitor replies, SOL annotates anonymously,
 // rVSS supplies the reading, and the real interview executor determines the next prompt.
 import {readFile,writeFile,mkdir,readdir} from 'node:fs/promises'
 import assert from 'node:assert/strict'
 import {join} from 'node:path'
+import {openWriter} from './opus.mjs'
 import {openProvider} from '../../../nlu-demo/benchmarks/webmeet/scripts/credibility/provider.mjs'
 import manifest from '../../../nlu-demo/docs/build/manifest.mjs'
 import {config} from '../../models/profiling/interview/config.mjs'
@@ -40,7 +41,9 @@ const reader=digest(weights)
 assert.equal(reader,manifest.files['nlu/rvss.zip'].sha256)
 const engine=await createReader({strategy:rvss,readings:1,modelUrl:Uint8Array.from(weights).buffer})
 const total=pending.length*split.turns
-const writer=await openProvider({purpose:'sop:adaptive-interviews',name:'visitor-author',total})
+const author=process.argv[4]
+assert(['opus','qwen'].includes(author),'Explicit author required')
+const writer=author==='opus'?await openWriter(dir,total):await openProvider({purpose:'sop:adaptive-interviews',name:'visitor-author',total})
 const append=(kind,row)=>writeFile(join(dir,writer.id+'.'+kind+'.jsonl'),JSON.stringify(row)+'\n',{flag:'a'})
 let judge,done=0,failed=0,error,accepted=0,rejected=0
 async function visit(plan){
@@ -98,11 +101,11 @@ async function worker(){
 try{
   judge=await openRater(dir,total)
   const files={}
-  for(const f of ['adaptive.mjs','briefs.mjs','observations.mjs','sol.mjs']){
+  for(const f of ['adaptive.mjs','briefs.mjs','observations.mjs','sol.mjs','opus.mjs']){
     files[f]=digest(await readFile(new URL(f,import.meta.url)))
   }
   await writeFile(join(dir,writer.id+'.json'),JSON.stringify({job:writer.id,model:writer.model,rater:judge.id,
-    reader,files,selected,count,visitors:pending.map(v=>v.id),total})+'\n',{flag:'wx'})
+    reader,files,selected,count,upstream:writer.upstream,guidance:writer.guidance,visitors:pending.map(v=>v.id),total})+'\n',{flag:'wx'})
   console.log(writer.id,judge.id,total)
   await Promise.all([worker(),worker()])
   if(error)throw error
