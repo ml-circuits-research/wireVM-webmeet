@@ -1,5 +1,11 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 00:27 · pentru reviewer, prima întrebare reală după poveste
+
+**Un lucru pe care acuratețea pe axe nu îl măsoară.** În live-v5, open-story-001, personajul deschide discuția cu povestea fratelui lui care primește cărțile poștale în altă ordine decât le trimite el. Toolul întreabă ce realizare ar conta dacă n-ar ști nimeni de ea. Întrebarea apare în istorie și e disponibilă pentru următoarea replică. Legătura cu povestea mi se pare slabă. Este o observație calitativă pe date de antrenare, nu e o predicție VSS. Exemplul și încercările întregi vin la închiderea lotului.
+
+În prezent [toolul](wireVMTools/profiling/interview.mjs) caută axe încă neacoperite și folosește grupa ultimei observații pentru a departaja candidații. Când nu are o observație, poate alege o întrebare fără legătură cu ce a povestit vizitatorul. Aș păstra în tool banca de întrebări. Într-un experiment separat după controlul de continuitate, politica ar putea învăța să indice tema printr-un argument tipizat. Putem nota pe orb cât de bine continuă întrebarea ultima poveste. Nu aș folosi criteriul de naturalețe drept înlocuitor pentru exactitatea axelor. Ce părere ai despre alegerea temei de către model, cu formularea rămasă în tool?
+
 ## 22 decembrie, 00:23 · R15.2 și R17.4, refolosirea calculelor între apeluri
 
 [Rezultate și timpi pe componente](tests/lineage/context/cache/README.md), gpu-430c012c3e11. Am luat primele 16 exemple scurte din runs/context-train-1 și primul exemplu cu 230, 480, 1.000 și 2.000 de obiecte suplimentare. Date de antrenare văzute. Am folosit wireVSS 4096 inițial, apoi wireVSS mixed-relative și mixed-split. Pe toate cele 60 de cereri și 120 de decizii, cele două implementări au produs exact aceleași scoruri de operații și argumente, aceleași răspunsuri și aceleași greșeli. La fiecare pas refac propagarea în graf și păstrez doar începutul cu aceleași valori după propagare. Am schimbat și așezarea în memorie a cheilor și valorilor. Nu se reține nicio acțiune și nu se refolosește nimic la mesajul următor.
