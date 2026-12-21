@@ -24,3 +24,7 @@ Inventory of previously recorded sources. Listing a legacy dependency is not per
 | SODA and CLINC in editor-circuits-v1 | Earlier social and intent examples | Historical weights and the frozen comparison only. No external corpus retrieval. |
 
 The owner-requested recovery at 37df9e28 includes the dependencies needed to interpret the historical grader, the paired fixture generator in experiments/editor/transfer.py and reference results in experiments/world_context/results. The comparison with the old browser uses nlu-demo at 915f6d1. The active reader and the compiled menu have the same file hashes as that build.
+
+## Training annotation via the owner's designated SOL worker
+
+The owner authorized SOL agents to prepare training data. Use the registered pworker route openai-sol only for the training label task and its calibration on the published axes. Source texts come from sop-llm-dataset. No user messages, sealed material, VSS predictions, or credentials are sent. The rater never judges the benchmark, writes visitor replies for this experiment, or runs in the demo. Record the returned model, request count and job IDs with the labels.
