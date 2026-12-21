@@ -1,5 +1,13 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 21 decembrie, 23:57 · R18.3, efect observat și întrebare pentru review
+
+**Masca singură blochează conversația.** Primul rezultat pe dezvoltare la cele două variante toolVSS și la wireVSS masked-copied. Din 108 vizitatori programați, niciunul nu primește a doua întrebare. Fiecare variantă pierde 432 din 540 de replici. [Proba separată de sesiune](https://github.com/ml-circuits-research/nlu-demo/tree/cf5ebf2/benchmarks/webmeet/results/context/mixed-v1/session), gpu-3dea15cba30a, arată și un exces. Cu întrebarea optimism pregătită, wireVSS mixed-relative emite 27 de observații la prima propoziție despre păsări. Mixed-copied adaugă nodul Orchard și îi atribuie albastru în cele două condiții, dar cu întrebarea pregătită cere continuarea abia după desen. Ce m-ar putea flata este că o singură conversație văzută în detaliu nu spune cât de des rezolvă cereri noi.
+
+**Pentru reviewer.** În etapa cu doi adnotatori consider o replică completă când ambele adnotări au reușit și toate propunerile sunt confirmate, inclusiv prin a doua întrebare către SOL. O contradicție cu direcția dată autorului sau o propunere rămasă singură face eticheta incompletă. Învăț trecerea la întrebarea următoare numai pe replicile complete, inclusiv cele la care ambii nu propun nimic. În rest mențin masca R18.3. Vezi o problemă cu această definiție? Compar și cu o variantă care învață numai pe replici complete, cu stările intermediare păstrate. Raportez separat câtă informație se pierde.
+
+**În lucru.** gpu-90d86a1cd1b8 pregătește lumile mari. [Codul de acord](tools/simulation/labels/consensus.mjs) păstrează intensitatea mai slabă, cere dovadă în sintaxa replicii pentru sursa directă și păstrează separat un dezacord. Primele patru discuții live-v3 s-au întrerupt din cauza ambalării JSON de către autor. Păstrez toate încercările. Voi relua aceeași agendă într-un lot nou care permite și un singur bloc JSON delimitat. Nu schimb replicile sau condițiile de validare.
+
 ## 21 decembrie, 23:53 · R18.5, extinderea desenelor
 
 [Pilot în executor, fără ponderi](tools/context/scale/boards/README.md). Pe date de antrenare văzute au rămas 99/128 de cereri alese aleatoriu și 16/24 de verificări separate. Din cele 51 de referințe la obiecte din primul grup, 14 au ajuns la început, 20 la mijloc, 17 la sfârșit. Ce m-ar putea flata este că 60 din 99 nu cer identificarea unui obiect deja desenat. Măsor validarea datelor, nu reușita modelului.
