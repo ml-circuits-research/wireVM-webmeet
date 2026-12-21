@@ -8,8 +8,9 @@
     "manifest": "sop-llm-dataset/datasets/common/simulation/manifest.json",
     "assignment": "Inherit the training visitor before any derivation. Disjoint development authors and visitors. No sealed data.",
     "simulation-v1": ["profile-v1"],
-    "excluded": {"mixed-v1": "assembled", "mixed-v2": "assembled", "live-v1": "incomplete pole references"},
+    "excluded": {"mixed-v1": "assembled", "mixed-v2": "assembled", "live-v1": "incomplete pole references", "live-v3": "no completed interviews"},
     "mixedTraining": {"include": ["profile-v1", "live-v2"], "requireCompleted": true, "excludeRejectedPrefixes": true},
+    "consensus": {"include": ["consensus-v1"], "inherits": "profile-v1", "originalsAdded": false, "labelSource": "annotations/profile-v1", "split": "train"},
     "pilot": "live-v2 reuses six training visitors. Five complete. Audit later batches separately before admission."
   },
   "supplements": ["identity", "implicit", "knowledge", "paired"],

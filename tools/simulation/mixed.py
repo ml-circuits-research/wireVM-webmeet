@@ -33,8 +33,17 @@ def load(mode,corpus):
     calls=[row for g in groups for row in g]
     assert len(calls)==(598 if corpus=='mixed' else 510)
     assert len(memory)==len(calls)+4035
-    mask=[flag for row in calls for flag in supervision(row)]
-    weights=schedule(groups)
+    complete=header['complete']
+    assert len(complete)==len(calls)
+    mask=[flag for row,known in zip(calls,complete) for flag in supervision(row,known)]
+    if corpus=='complete':
+        # The full trajectory still supplies the correct earlier state.
+        # Do not expose incomplete replies to the supervised objective or
+        # use their label frequencies in the reweighting calculation.
+        kept=iter(schedule([[c for c,ok in zip(calls,complete) if ok]]))
+        weights=[next(kept) if ok else 0. for row,ok in zip(calls,complete) for _ in range(len(row)+1)]
+        assert next(kept,None) is None
+    else:weights=schedule(groups)
     assert len(mask)==len(weights)
     mask.extend([True]*(len(arrays['gold'])-len(mask)))
     weights.extend([1.]*(len(arrays['gold'])-len(weights)))
@@ -73,6 +82,10 @@ def fit(mode,corpus,context,folder,prepared):
     params=dict(arm='frozen',source=digest(source),menu=menu['dataset'],seed=731,lr=.00015,passes=5,
                 corpus=corpus,context=context,interviewTurns=turns,totalTurns=len(batches.lens),
                 maskedOperations=int((mask==0).sum()),maxMemory=int(memory.max()),maxPositions=int(batches.lens.max()))
+    if corpus in ('agreed','complete'):
+        source_dir=ROOT.parent/'sop-llm-dataset/datasets/common/simulation/batches/consensus-v1'
+        params['trainingRecords']=digest(source_dir/'records.jsonl.gz')
+        params['excludedDecisions']=int((weights==0).sum())
     print(name,params,flush=True)
     opt=torch.optim.AdamW([p for p in model.parameters() if p.requires_grad],lr=params['lr'])
     log=[]
@@ -81,6 +94,9 @@ def fit(mode,corpus,context,folder,prepared):
         num=0
         model.train()
         for idx in order(epoch,len(batches.lens),turns):
+            if corpus=='complete':
+                idx=idx[weights[batches.before[idx]]>0]
+                if not len(idx):continue
             off=np.concatenate([np.arange(batches.before[j],batches.before[j]+batches.actions[j]) for j in idx])
             batch=batches.batch(idx)
             if factory:
@@ -97,7 +113,7 @@ def fit(mode,corpus,context,folder,prepared):
             opt.step()
             total+=float(value.detach())*len(off)
             num+=len(off)
-        assert num==len(mask)
+        assert num==np.count_nonzero(weights)
         log.append(dict(passNumber=epoch+1,decisions=num,loss=total/num,seconds=time.monotonic()-t0))
         print(name,log[-1],flush=True)
     pack_weights(out,{k:v.cpu() for k,v in model.state_dict().items()},
@@ -108,7 +124,7 @@ if __name__=='__main__':
     folder=Path(sys.argv[1])
     folder.mkdir(exist_ok=True,parents=True)
     mode,corpus=sys.argv[2:4]
-    assert corpus in ('masked','mixed') and mode in ('wireVSS','toolVSS')
+    assert corpus in ('masked','mixed','agreed','complete') and mode in ('wireVSS','toolVSS')
     torch.set_num_threads(2)
     data=load(mode,corpus)
     for context in sys.argv[4:]:fit(mode,corpus,context,folder,data)

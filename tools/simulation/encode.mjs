@@ -24,10 +24,15 @@ const {runtime}=await openModel(mode,{weights:false,observer:observer(arm)})
 const base=await policy(runtime,arm)
 const codec=encoder(base)
 const convert=translator(runtime.lib)
-const dir=join(home,'batches/profile-v1')
+const agreed=corpus==='agreed'||corpus==='complete'
+const dir=join(home,agreed?'batches/consensus-v1':'batches/profile-v1')
 const raw=gunzipSync(await readFile(join(dir,'records.jsonl.gz')))
 const manifest=JSON.parse(await readFile(join(dir,'manifest.json')))
-assert.equal(manifest.digest,digest(raw))
+assert.equal(agreed?manifest.sha256:manifest.digest,digest(raw))
+if(agreed){
+  assert(arm==='frozen'&&manifest.source==='consensus')
+  assert.equal(manifest.labels,digest(await readFile(join(home,'annotations/profile-v1/consensus.jsonl'))))
+}
 const sessions=raw.toString().trim().split('\n').map(JSON.parse)
 assert.equal(sessions.length,102)
 const index=sessions.map((s,i)=>{
@@ -52,11 +57,12 @@ if(corpus==='mixed'){
   }
   assert.equal(sessions.length,107)
 }
-console.log(JSON.stringify({...codec.header,index,openType:base.lib.config.classes.indexOf('profile.open-reading')}))
+const complete=sessions.flatMap(s=>s.turns.map(t=>agreed&&t.complete===true))
+console.log(JSON.stringify({...codec.header,index,complete,openType:base.lib.config.classes.indexOf('profile.open-reading')}))
 async function one(active,state,syntax,calls,stored){
   const tx=request(active,state,sentences(syntax)),targets=[]
   const config=active.lib.config
-  const exact=stored&&mode==='wireVSS'&&['full','lexical'].includes(arm)
+  const exact=stored&&mode==='wireVSS'&&(['full','lexical'].includes(arm)||agreed)
   if(exact){
     assert.deepEqual(tx.stateWires.map(serialize),stored.visible.state)
     assert.deepEqual(tx.inputWires.map(serialize),stored.visible.input)
@@ -81,12 +87,18 @@ try{
     const rows=[]
     if(q.visitor!==undefined){
       const s=sessions[q.visitor]
-      const active=await policy(runtime,arm,s.seed.map(id=>policyConfig.bank.find(a=>a.id===id)))
+      const available=agreed?[policyConfig.bank.find(a=>a.question===s.turns[0].open.prompt)]:
+        s.seed.map(id=>policyConfig.bank.find(a=>a.id===id))
+      const active=await policy(runtime,arm,available)
       const tools=active.interview
       const {world}=tools.execute(tools.initial,0,[],[ask])
       let state={...start(initial([])),interview:world,interviewView:tools.snapshot(world)}
       for(const t of s.turns){
         assert.equal(state.interviewView.questions.at(-1).prompt,t.open.prompt)
+        if(agreed){
+          assert.equal(typeof t.complete,'boolean')
+          available.splice(0,available.length,policyConfig.bank.find(a=>a.question===t.response))
+        }
         const r=await one(active,state,t.syntax,t.steps.map(s=>s.call),t)
         assert.equal(r.response,t.response)
         rows.push(r)

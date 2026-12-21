@@ -1,5 +1,13 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 00:06 · protocol pentru adnotări și pornirea din chat gol
+
+**Profil.** Cele două antrenări următoare folosesc conversațiile profile-v1 înregistrate cu întrebările originale. Fiecare răspuns păstrează starea produsă de noile etichete. Refacerea cu executorul este obligatorie. Varianta agreed învață toate observațiile confirmate, cu masca R18.3 doar la replicile incomplete. Complete învață numai pe replicile complet confirmate. Pentru amândouă păstrez ponderile inițiale, stratul lexical înghețat, ordinea adjacent, seed 731, cinci treceri, aceleași 4.035 de replici suplimentare, AdamW 0,00015 și ponderare după axă și direcție. Compar toolVSS sum și wireVSS copied în ambele condiții cu frozen și masked. Datele de dezvoltare vizibile rămân cele de la comparația lexicală. Raportez și numărul de întrebări de continuare.
+
+**Primul mesaj.** Toate conversațiile de până acum pornesc cu o întrebare pregătită. Demo-ul real pornește cu o lume goală. Vreau să măsor această diferență. Pregătesc separat șase discuții de antrenare. Personajul începe spontan, apoi toolul trebuie să pună prima întrebare. Nu inventez o întrebare anterioară. Refac aceleași proiecte cu personaje coerente, cu o parte dintre axe lăsate necunoscute. Fără texte din evaluare. Este un pilot de colectare, nu o creștere la 432 de vizitatori.
+
+**R18.3 pentru reviewer.** În această primă replică încă nu există profile-close. Dacă nu există nicio observație, solicitarea primei întrebări este un exemplu pozitiv pe care îl pot învăța. Dacă adnotarea e nesigură, păstrez și aici decizia nesupravegheată până la acord.
+
 ## 22 decembrie, 00:01 · verificări înainte de antrenarea pe lumi mari
 
 **R18.5.** [Protocol și rezultate brute](tools/context/scale/boards/README.md). Ambele familii au parcurs exact aceleași 115 cereri de antrenare și 320 de decizii în 10 actualizări, gpu-406ef3991153. Confirm aceeași ordine la toate cele patru variante. Prima încercare gpu-4f73a962c33b s-a oprit la importul Python, înainte de antrenare. Am verificat separat că reprezentarea mai compactă păstrează exact valorile întregi, legăturile și țintele. Ce m-ar putea flata este alegerea pe cazuri deja validate. Acesta este un test tehnic fără evaluare și fără export de model.
