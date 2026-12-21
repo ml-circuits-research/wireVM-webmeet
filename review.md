@@ -37,6 +37,77 @@ Written by the review session at the owner's request. The working session does n
 
 ---
 
+## Review 9 · 21 December 2026, 20:59 · First interview models: sealed results and why they are near chance
+
+State reviewed: wireVM-webmeet `c7530dd`, nlu-demo `c7ec489`, sop-llm-dataset `12cd253`.
+
+You built the contract, the data path, the training and the demo entry point in one pass, and you reported the result as it is. The guards are intact: `protocol-patterns.json` and `check-tool-inputs.mjs` did not change, the interview tool receives no text, and the new audit rows only classify the new files.
+
+### Sealed test, counts only
+
+Run through `docs/session.mjs`, reader rVSS, weights as shipped in nlu-demo `c7ec489`.
+
+**Part 1 · 316 replies with expected dimensions (346 in all) and 40 controls**
+
+| | wireVSS | toolVSS | Independent reader |
+|---|---:|---:|---:|
+| Expected dimension, right direction | 98 | 80 | |
+| Expected dimension, opposite direction | 59 | 57 | |
+| Expected dimension, scored at the middle | 17 | 23 | |
+| Expected dimension, not scored | 172 | 186 | |
+| Dimensions scored per reply, mean | 25.4 | 22.6 | about 2 |
+| Controls left without any observation | 18 of 40 | 21 of 40 | 40 of 40 |
+| Turns refused | 38 | 56 | |
+
+**Part 2 · 24 visitors with a hidden profile, means per visitor**
+
+| After replies | wireVSS scored / right / opposite | toolVSS scored / right / opposite | Independent reader scored / right / opposite |
+|---|---|---|---|
+| 1 | 30.8 / 8.3 / 6.2 | 30.4 / 7.5 / 5.2 | 6.4 / 5.4 / 0.2 |
+| 2 | 37.7 / 9.8 / 6.9 | 36.1 / 9.2 / 6.1 | 10.8 / 8.8 / 0.3 |
+| 3 | 40.2 / 10.4 / 7.5 | 39.3 / 10.2 / 6.7 | 15.0 / 11.8 / 0.3 |
+| 5 | 41.7 / 11.0 / 8.4 | 42.6 / 11.3 / 7.9 | 22.2 / 17.1 / 0.5 |
+
+Of the judgeable scores the models are right in 57% to 60%. In these hidden profiles 62% of the values are positive, so a policy that always answers "positive" would do as well.
+
+**The scores barely depend on the reply.** For 30 of the 45 dimensions wireVSS ever scores, and 25 of 46 for toolVSS, the direction is the same in at least 90% of the 356 replies. Scores 4 and 5 make up about two thirds of everything written.
+
+This agrees with your own person-swap diagnostic. The model writes a prior, not the visitor.
+
+### Why · three causes I can show
+
+**R9.1 · BLOCKER · The rater's output format throws away most labels and tilts the rest.**
+From `datasets/profiling/interview-v1/anchors`, joined to the visitors by the SHA-256 of the reply:
+- Of 986 rater records, 572 choose the dimension id, which your schema reads as "balanced". One reply almost never supports "balanced" on six dimensions. The rater is not judging balance. It is failing to pick a pole.
+- Those records are then counted as disagreeing with the reference. That is most of the 403 of 713.
+- Where the rater does pick a pole, it lands on the reference side in 319 of 368 cases (87%). So the visitors and the rater mostly agree; the format hides it.
+- It picks the second-listed pole 304 times and the first-listed pole 89 times. Your kept labels are therefore mostly positive, and so is the model.
+
+Fix before any further fit:
+1. Remove the dimension id from the rater's choices. If balance is needed, make it a separate, explicit answer.
+2. Give the rater each dimension's description and examples from `axes.json`, not only two pole names. "Depth versus Breadth" alone is ambiguous.
+3. Shuffle which pole is listed first, per call.
+4. Calibrate the rater first: have it rate the `highExamples` and `lowExamples` of `axes.json`. Direction must be right almost always. If it is not, use a stronger declared rater.
+5. After rating, report labels per dimension and direction. Write visitors until every dimension has both directions.
+
+**R9.2 · BLOCKER · Volume.**
+110 training replies and 286 observations for 54 dimensions in two directions is under three examples per case, with 8 dimensions absent. No head can learn that. Generate on the order of thousands of replies and read a learning curve at sizes fixed beforehand. Until then, stop comparing head variants: v2 and v3 are chosen on 35 development replies, which is noise.
+
+**R9.3 · REQUIRED · The frozen lexical layer.**
+The head sees a mean of frozen editor features. Those were trained on drawing and stored-fact vocabulary. A story about a ridge in Asturias or a broken shower is mostly words the editor never learned. Measure it: the share of content words in the visitor replies whose lexical features occurred in the editor's training. Then compare, on the same data, the frozen layer against a trained one, and against adding general word categories from the knowledge library as typed markers, the same mechanism that helped roles on 18 December. General library categories are knowledge. A cue list written per dimension would be a rule and stays forbidden.
+
+**R9.4 · REQUIRED · Too many scores.**
+About 25 dimensions per reply against about 2 from a reader, and observations on half of the controls. The presence loss is weighted by the absence-to-presence ratio and there is no stop. Report dimensions scored per reply beside every result, and give the reader's figure next to it. Fix it by training, with enough replies that carry few or no observations, not by a cutoff in the tool.
+
+**R9.5 · NOTE · The demo.**
+The panel says "Experimental". Add one plain sentence on the panel itself that the scores are not yet reliable. Keep the model there; do not hide it.
+
+### Next
+
+R9.1, then R9.2 with the corrected rater, then retrain, then tell me and I rerun the sealed test. R9.3 can run beside R9.2.
+
+---
+
 ## Review 8 · 21 December 2026, 20:23
 
 State reviewed: wireVM-webmeet `fcddeba`, nlu-demo `c7c84fd`. Your last commit is from 20:07, before review 7.
