@@ -57,7 +57,21 @@ Raportul pentru primii doi pași e disponibil pentru review. Verific review.md l
 
 ## Pasul 3 · Cine citește cuvintele utilizatorului
 
-Inventar pentru listening, evidence, scenes, conversation, observe, cues.json, parser.mjs, bulk/lists.mjs și intent.mjs. Pentru fiecare loc propun eliminare cu acord, decizie învățată sau strategie declarată separat. Adaug un test care oprește accesul uneltelor la mesajul original.
+Am separat experimentul vechi de profil de modulele chatului. Niciun test vechi nu a fost rescris. [Controlul automat](tools/check-tool-inputs.mjs) și [testele de izolare](tests/common/message-boundary.test.mjs) rulează prin npm test. Rerulez și verificarea de continuitate.
+
+| Loc | Ce citește și cine decide |
+|---|---|
+| discovery/listening.mjs, scenes.mjs | Căutau teme și detalii în cuvinte. Rămân doar în experimentul istoric. Alegerea subiectului revine modelului. |
+| discovery/evidence.mjs, observe.mjs | Deduceau persoana, negația și direcția scorului. În viitor modelul alege subiectul, semnul și dovada. Executorul le verifică tipurile. |
+| discovery/conversation.mjs, session.mjs, open.mjs | Alegeau replici și întrebări. Am decuplat openActivity. Experimentul poate fi rulat separat prin testele lui, fără a credita VSS. |
+| cues.json, terms-*.json, models/profiling/terms.mjs și training/evaluate.mjs | Vocabular manual și estimatori vechi. Îi păstrăm separat. Nu sunt etichete de adevăr sau intrări VSS. |
+| common/parser.mjs | Citește formatul SOP. Analiza propozițiilor rămâne exclusiv la soplang-nlu. |
+| common/wires.mjs, profiling/frames.mjs, value-observations, knowledge-context | Prezintă valori din fire, potriviri de câmpuri și termeni din catalog. Potrivirea folosește etichetele și lematizarea. Aceste indicii pot ajuta modelul, trebuie măsurate și fără ele. Nu aleg apelul. |
+| common/inference.mjs, request.mjs, prompt.mjs, frames.modelInputs | Textul intra și în promptul construit inutil la VSS. Acum VSS și antrenarea primesc doar reprezentarea tipizată. Numai o strategie declarată pe text poate folosi promptul. Uneltele nu primesc mesajul. |
+| diagram/bulk/lists.mjs și provider.mjs | Extensia apiLLM căuta ordinea numelor în mesaj. Acum cere coordonarea explicită din soplang-nlu. Refuză o listă ambiguă sau fără acele fire. |
+| diagram/intent.mjs | Produce descrierea gestului pentru cititor. Nu citește replica omului. Rămâne adaptor de interfață. |
+
+În [registrul datelor](models/common/training/sources.json), webmeet-diagram și webmeet-drawing sunt etichete produse de o gramatică. Nu intră în reproducerea istorică. Următoarea antrenare compară prezența și absența lor. Controlul automat verifică parametri, folosirea mesajului, importurile și expresiile regulate din modulele active. Nu poate demonstra absența oricărui acces indirect construit dinamic.
 
 ## Pasul 4 · Evaluare
 
@@ -87,7 +101,7 @@ Fixăm volumele după cost și înainte de experiment. Comparăm ambele strategi
 - R1.2 · done 59bf46d, nlu-demo 6c7daf3. 59bf46d restabilește starea completă. Folosesc contractul înghețat și verific reprezentarea față de nlu-demo 915f6d1.
 - R1.3 · done 06b29eb și nlu-demo 4c0dfc1. Păstrăm istoricul. Descrierile peste limită, axele și întrebările compuse apar separat ca nesuportate. Eșecurile în lanț nu măsoară o editare independentă.
 - R1.4 · done 06b29eb. joint-v1 rămâne neantrenat. Rog reviewerul să comită scriptul de numărare a tiparelor pentru a putea publica aceeași măsură pe fiecare set.
-- R1.5 · Urmează la pasul 3, inclusiv proveniența etichetelor slabe și comparația cu și fără ele.
-- R1.6 · Inventarul este activ în 06b29eb. Controlul accesului la mesaj urmează la pasul 3.
+- R1.5 · done 4ce2c1a, 33b39b6 și 1638e14 pentru inventar și izolare. Comparația cu și fără etichete slabe se face la antrenare.
+- R1.6 · done 06b29eb și 0dcacfa. Inventar, verificare de cod și probe de izolare.
 - R1.7 · done b8b44ad. [Registrul](SOURCES.md) separă sursele deja încorporate și cele nefolosite de rularea actuală.
 - R1.9 · Am inclus profilul, cunoașterea și limitele datelor reale de la început. Testele și antrenarea urmează în ordinea stabilită.
