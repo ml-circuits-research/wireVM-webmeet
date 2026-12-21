@@ -49,13 +49,22 @@ export async function openRater(folder,total){
   await writeFile(join(folder,id+'.json'),JSON.stringify({id,upstream,purpose,options,total,calibration:calibration.id,
     scriptHash:digest(await readFile(import.meta.filename))})+'\n',{flag:'wx'})
   let done=0,failed=0
-  return {id,async rate(say){
+  return {id,async rate(say,question=null){
     const example=parseInt(digest(say)[0],16)%2
     const {input,system,signs}=requestFor(say,example)
     const record={input,example,systemHash:digest(system),positiveFirst:Object.keys(signs).filter(k=>signs[k]===1)}
+    // A paired calibration can add the genuine preceding question without
+    // changing pole order, examples, definitions or visitor input.
+    const messages=[{role:'system',content:system}]
+    if(question!==null){
+      assert(typeof question==='string'&&question.trim())
+      messages.push({role:'assistant',content:question})
+      record.question=digest(question)
+    }
+    messages.push({role:'user',content:say})
     try{
       const data=await send('/u/'+upstream+'/v1/chat/completions',{...options,
-        messages:[{role:'system',content:system},{role:'user',content:say}]},tags)
+        messages},tags)
       record.model=data.model
       record.usage=data.usage
       record.raw=data.choices?.[0]?.message?.content
