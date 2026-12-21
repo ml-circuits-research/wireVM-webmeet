@@ -57,13 +57,16 @@ for(const key of (await readdir(annotationRoot)).sort()){
   if(!names.includes('summary.json'))continue
   const files={}
   for(const name of names)files[name]=digest(await readFile(join(folder,name)))
-  const {blind,forced}=await json(join(folder,'summary.json'))
+  const {blind,forced,reciprocal}=await json(join(folder,'summary.json'))
   await account(blind,'claude-opus-5-5','independent anonymous training annotation')
   await account(forced,'gpt-6.2-sol','forced choice training annotation')
-  annotations[key]={blind,forced,files}
+  await account(reciprocal,'claude-opus-5-5','reciprocal forced choice training annotation')
+  annotations[key]={blind,forced,reciprocal,files}
 }
 const authors={}
-for(const f of (await readdir(join(home,'authors'))).sort())authors[f]=digest(await readFile(join(home,'authors',f)))
+for(const f of (await readdir(join(home,'authors'),{recursive:true,withFileTypes:true})).filter(f=>f.isFile()).map(f=>join(f.parentPath,f.name).slice(join(home,'authors').length+1)).sort()){
+  authors[f]=digest(await readFile(join(home,'authors',f)))
+}
 const stats={version:1,split:'train',trainingSplit:'wireVM-webmeet/models/splits.json',fictional:true,
   dataSeed:731,authorSeeds:'Seed 731 orders briefs, poles and public questions. Opus does not expose a deterministic generation seed. Preserve completions.',
   sources:'../../profiling/interview-v6/adaptive',reader:(await json(join(source,'job-136da51bf6c5.json'))).reader,
