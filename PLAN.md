@@ -57,7 +57,7 @@ Raportul pentru primii doi pași e disponibil pentru review. Verific review.md l
 
 ## Pasul 3 · Cine citește cuvintele utilizatorului
 
-Am separat experimentul vechi de profil de modulele chatului. Niciun test vechi nu a fost rescris. [Controlul automat](tools/check-tool-inputs.mjs) și [testele de izolare](tests/common/message-boundary.test.mjs) rulează prin npm test. Rerulez și verificarea de continuitate.
+Am separat experimentul vechi de profil de modulele chatului. Niciun test vechi nu a fost rescris. [Controlul automat](tools/check-tool-inputs.mjs) și [testele de izolare](tests/common/message-boundary.test.mjs) rulează prin npm test. [Rerularea după izolare](https://github.com/ml-circuits-research/nlu-demo/blob/07bdffb/benchmarks/webmeet/results/continuity/logs/gpu-77615f161525.log) a produs opt fișiere identice octet cu octet. [Testele](https://github.com/ml-circuits-research/nlu-demo/blob/07bdffb/benchmarks/webmeet/results/continuity/logs/gpu-2d170b203e7c.log) au trecut în ambele repo-uri. Nu am schimbat aplicația publicată pe GitHub Pages.
 
 | Loc | Ce citește și cine decide |
 |---|---|
@@ -87,6 +87,10 @@ Un autor independent păstrează setul sigilat, fără generatorul de antrenare.
 
 ## Pasul 5 · Date și curbă de învățare
 
+Am verificat pregătirea datelor, calculul și exportul ambelor modele în pworker, fără actualizarea ponderilor. Python-ul implicit nu avea Torch. [Proba](https://github.com/ml-circuits-research/nlu-demo/blob/07bdffb/benchmarks/webmeet/results/continuity/logs/gpu-c9d4ae8fa88f.log) a trecut cu interpretorul folosit și de joburile istorice. Am adăugat [compararea variantelor exportate](https://github.com/ml-circuits-research/nlu-demo/tree/d5bcb39/benchmarks/webmeet/scripts/continuity) pe starea produsă de model și efecte reale în dezvoltare. Alegerea se raportează pe module, separat de eroarea la antrenare.
+
+**Control de dezvoltare, aceleași ponderi.** Pe [cererile de dezvoltare cu cele trei module](https://github.com/ml-circuits-research/nlu-demo/tree/ca470f6/benchmarks/webmeet/results/continuity/development), toolVSS rezolvă 9.866/11.506 la desen, 4.616/6.798 la fapte despre persoane și 200/200 la cunoaștere. wireVSS rezolvă 10.657/11.506, 4.793/6.798 și 190/200. Am inspectat sursele. Ce m-ar putea flata este repetarea acelorași familii de cereri și faptul că anumite date de dezvoltare au mai fost folosite la alegerea ponderilor. Profilul măsurat aici înseamnă fapte, nu axe. Rezultatele nu reprezintă scorul demoului.
+
 Păstrăm editor-circuits-v1 ca bază. joint-v1 rămâne un experiment cu șabloane, separat. Un singur manifest va declara conversațiile de antrenare, dezvoltare și confirmare înainte de variații. Un LLM declarat scrie liber partea utilizatorului. Executorul produce lumea următoare inclusiv după greșeli. Păstrăm eticheta numai dacă efectul cerut a fost verificat.
 
 Fixăm volumele după cost și înainte de experiment. Comparăm ambele strategii pe aceleași împărțiri, pe categoriile declarate, fără a vedea setul sigilat. Profilul are prioritate. Încep cu fapte personale, corecturi, negații și întrebări legate de răspunsul primit. Evaluez separat estimarea axelor. O afirmație despre om nu dovedește o trăsătură de personalitate. Voi pregăti separat o pagină despre semnalul măsurat pe date reale, predicția mediei și limitele etichetelor de intenție.
@@ -108,4 +112,5 @@ Fixăm volumele după cost și înainte de experiment. Comparăm ambele strategi
 - R1.5 · done 4ce2c1a, 33b39b6 și 1638e14 pentru inventar și izolare. Comparația cu și fără etichete slabe se face la antrenare.
 - R1.6 · done 06b29eb și 0dcacfa. Inventar, verificare de cod și probe de izolare.
 - R1.7 · done b8b44ad. [Registrul](SOURCES.md) separă sursele deja încorporate și cele nefolosite de rularea actuală.
+- R1.8 · done nlu-demo d5bcb39 și ca470f6. Am verificat ambele modele folosind efectele din dezvoltare.
 - R1.9 · Am inclus profilul, cunoașterea și limitele datelor reale de la început. Testele și antrenarea urmează în ordinea stabilită.
