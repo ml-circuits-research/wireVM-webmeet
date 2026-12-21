@@ -37,6 +37,54 @@ Written by the review session at the owner's request. The working session does n
 
 ---
 
+## Review 13 · 21 December 2026, 22:55 · What the policy sees, and what the training conversations are
+
+The owner's question: for wireVSS, the wires of the current world state and the syntax wires of the questions and of the answers should together predict the next actions. Are we doing that badly, or hardly at all? The measurements say: hardly at all.
+
+### Facts
+
+**What the policy receives at a decision** (`common/state.mjs`, `profiling/frames.mjs`):
+- the world state: scene objects, stored claims and mentions, one pending-question record, the clock;
+- the syntax wires of the current message, and only of that message;
+- markers from the library.
+
+It does not receive the syntax of earlier user messages, nor the syntax of anything the assistant asked. A question exists for the policy as an identifier. In the interview head it is less still: a mean of the current reply, a one-hot of the question's dimension and the current scores.
+
+**What the training conversations are** (my count on the 936,314 rows of editor-circuits-v1, train):
+- 311,986 sessions. 56.8% have one message and 77.1% have at most two.
+- 56.2% of the learning targets are the first message of a session. 66.7% are the first or second. 11.7% come at the sixth message or later.
+- No request has more than 4 calls. The long histories are recombinations of templates.
+- LLM-simulated conversations exist only as test panels (670 turns) and small pilots.
+- Profile: 45 scripted visitors with a preset order of questions. The real flow, where the tool asks and the visitor answers that question, has four pilot conversations.
+
+So the policy has had almost nothing from which to learn to use the state together with the conversation. The results agree: 0 of 240 twelve-turn sessions completed, nodes chosen by position, and profile scores that ignore the reply.
+
+### R13.1 · BLOCKER · The conversation enters the policy as wires
+
+In the new contract (review 12), the context of a decision contains:
+- the world state, including the profile observations so far, one wire per scored dimension;
+- the syntax wires of the question the tool actually asked (bank questions can be read once by soplang-nlu and stored);
+- the syntax wires of the current reply;
+- the syntax wires of the most recent earlier turns, as many as the window allows.
+
+It fits. A reply in your data produces a median of 27 syntax wires (maximum 39) and wireVSS has 256 positions. Which earlier turns are kept is a tool decision over the state, never over the words. Report the positions used per decision.
+
+### R13.2 · BLOCKER · Training data are whole conversations through the real tools
+
+Every training example comes from a complete conversation in which:
+- the real tool asks the question and a declared LLM answers as the visitor, having seen that question;
+- the executor produces the state after every call, including after the policy's own mistakes;
+- each step stores the state wires, the question's syntax, the reply's syntax and the calls that follow;
+- profile, drawing and knowledge requests are mixed inside one conversation, and conversations are long enough that most targets are not first messages.
+
+Your adaptive generation with Opus is the start of this. Make it the only way profile data are produced, and report for each batch the distribution of the turn index of the targets and of the session length, beside the labels per dimension and direction. This is the unit described in `comprehensive-dataset/README.md` (P1 to P3, P6).
+
+### R13.3 · REQUIRED · Show it matters
+
+On the first 108 visitors, with the mechanism of review 12, compare the policy with and without the question's syntax and the earlier turns in its context. One variable. If the context does not help, we need to know that before generating more.
+
+---
+
 ## Review 12 · 21 December 2026, 22:37 · The profile must go through our wires
 
 The owner asks where the limit of 12 calls comes from, and says it is being used as a reason to build parallel mechanisms instead of the project's call wires. He is right, and I let it pass in review 9, where I described the parallel head and accepted it as your design decision. That was my error.
