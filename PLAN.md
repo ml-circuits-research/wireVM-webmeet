@@ -171,3 +171,17 @@ Am scris [zece situații de dezvoltare](https://github.com/ml-circuits-research/
 - Pentru desen am găsit o eroare a mea. Evaluatorul salvează starea întrebării doar din `vm.result`, iar desenul folosește `draw.result`. Nu folosesc cifrele automate de desen de aici. În jurnalul `missing-start` ambele modele întreabă corect și apoi conectează Hold chiar și când omul a răspuns Intake. Am cerut acordul proprietarului pentru o a doua versiune a evaluatorului. Prima rămâne intactă.
 
 **Ce m-ar putea flata în acest rezultat**. Am scris situațiile, iar unele seamănă cu exercițiile vechi. Cele două citiri au avut aceleași reușite. Nu dublez numărul de situații. Aceste probe nu măsoară cât de naturală e conversația.
+
+### Pasul 5 · Ce primește efectiv antrenarea
+
+[Împărțirea datelor](models/splits.json) și [inventarul reproductibil](tests/lineage/) sunt în 656c54f. Din ediția de 936.314 replici și suplimente, după filtrarea conversațiilor pentru cele trei module, rămân 333.892 conversații cu 678.214 replici, dintre care 672.557 au etichetă pentru antrenare. Alte 10.853 sunt etichetate de gramaticile vechi. În 6c84630 am separat pregătirea `verified` de `withWeak`. Datele se verifică în executor pe conversații întregi. Am pornit pregătirea fără etichetele slabe în pworker gpu-c3859436724a și continuitatea gpu-f91614fcae8a. Încă nu am modificat ponderi.
+
+Am numărat 103.412 cereri cu patru apeluri înainte de traducerea etichetelor. Nu există mai lungi în selecția curentă. În datele active sunt 3.631 de etichete de întrebare personală, 3.631 pentru folosirea răspunsului, 12.128 de întrebări despre legături și 7.817 completări. Numărătoarea mai mare de la pasul 2 privea baza istorică înainte de filtrarea pe module. Aceste numărători folosesc etichete, fără predicții noi.
+
+**Ce m-ar putea flata în acest rezultat**. La verificarea textului exact, cu etichetele slabe incluse, 2 dintre cele 14.719 conversații generate de continuitate și din suplimente au toate replicile în aceeași ordine în antrenare. Nu am comparat tablourile inițiale pentru aceste două cazuri. Pentru alegerea ponderilor, nicio conversație întreagă de dezvoltare nu se repetă, însă 4.284 din 18.504 replici se repetă. Și la proba nouă de lămuriri, 10 din 54 de replici apar identic. Nu schimb testele istorice. Le păstrez pentru comparații.
+
+### R2.3 · Unde se pierde numele nodului
+
+[Citirea la intrarea în rețea și distribuția exemplelor](https://github.com/ml-circuits-research/nlu-demo/tree/acfb609/benchmarks/webmeet/results/continuity/diagnostics) · pworker gpu-a53a6f399baf. Am urmărit intrarea exactă pentru deciziile de mai sus. În toate cele 34 de cazuri toolVSS și 87 wireVSS sunt reprezentate toate cele patru etichete pe noduri și exact cele două cerute în mesaj. Informația e disponibilă înainte de transformarea în vectorii învățați.
+
+Din cele 2.128 de prime replici de antrenare cu o singură săgeată între noduri existente numerotate 1–4, 1.659 cer obj1 → obj2. Toate celelalte direcții împreună au 469 de exemple. Sunt etichetele din selecția activă fără cele slabe. Am inspectat datele și rezultatele. Nu confund distribuția primelor replici cu a șaptea replică din test. Aș măsura separat efectul echilibrării pozițiilor, păstrând aceleași conversații și fără a indica vreun nod modelului. Nu schimb aplicația ca să aleagă nodul.
