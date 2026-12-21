@@ -4,6 +4,17 @@
 
 **Ținta actuală, schimbată de proprietar pe 21 decembrie 2026, este strict peste 95% corectitudine** pentru cel puțin unul dintre toolVSS și wireVSS. La 95% exact ținta nu este atinsă. Comparăm numerele întregi înainte de rotunjire, cu `20 × reușite > 19 × cazuri` și cel puțin un caz. Confirmarea se face pe date sigilate. Ținta nu a fost atinsă.
 
+## Unde suntem acum · cele trei funcții din demo
+
+| Funcție | wireVSS v1 | toolVSS v2 |
+|---|---:|---:|
+| Profil după 5 răspunsuri, sens corect | 157/296 | 145/293 |
+| Profil, acoperire din 378 de axe posibile | 296/378 | 293/378 |
+| Desen, rezultat cerut pe tablă | 4/10 | 3/10 |
+| Cultură generală, răspuns din catalog | 4/5 | 4/5 |
+
+[Comenzile, răspunsurile și ce s-a desenat](https://github.com/ml-circuits-research/nlu-demo/blob/main/benchmarks/webmeet/results/axes/release-c571741d78d1676b/capabilities.md). Am numărat manual după rezultate. Sunt doar exemplele scurte cunoscute, nu toată evaluarea. Toate cererile cu număr de noduri eșuează. Ambele modele ratează „What is Paris?”. Profilul se verifică pe persoane fictive care au răspuns de cinci ori, separat de desen și de cunoaștere. Nu avem niciun rezultat confirmat peste 95%.
+
 ## Rezultatul pe scurt · cât de bine deosebim persoanele
 
 **Demo public verificat pe GitHub Pages**. [Deschide Profile pe mobil](https://ml-circuits-research.github.io/nlu-demo/?view=profile&mode=wireVSS). Pe cei 7 vizitatori vizibili, după 5 răspunsuri de persoană, păstrez exact scorurile modelului și schimb doar cu cine le compar. Pentru fiecare vizitator sunt alte 6 persoane. Așadar a doua comparație are de șase ori mai multe axe.
