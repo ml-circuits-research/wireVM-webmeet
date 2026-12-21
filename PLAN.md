@@ -1,5 +1,11 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 00:17 · control separat pentru Knowledge
+
+Înainte de evaluare fixez [diagnosticul în sesiunea demo](https://github.com/ml-circuits-research/nlu-demo/tree/c6a914e/benchmarks/webmeet/scripts/context) pe cele 246 de conversații de dezvoltare deja publice din cases/conversations/knowledge.jsonl. Cele 215 întrebări izolate sunt separate de cele 31 de conversații cu patru replici care alternează cunoștințe și fapte personale. Pornesc din chat gol și, separat, cu întrebarea optimism deja pusă, fără punctaj pentru ea. Compar wireVSS și toolVSS frozen, apoi agreed și complete. Folosesc răspunsul brut al executorului, inclusiv sursa din etichetă, și cer în plus dovada înregistrată la răspunsurile cu citări. Păstrez și textul afișat, unde citările sunt ascunse. Măsor separat dacă profilul ori tabla au fost modificate. Nu adun rezultatele cu cele de profil.
+
+Ce m-ar putea flata este că acestea sunt întrebări scurte, cu formule și fapte care pot apărea și la antrenare. Nu măsoară eseurile sau întrebările compuse. În paralel, rulările pentru distanță au ID-urile gpu-b271b7787341 și gpu-f3da9afdc08b. Pentru viteza calculului am pornit gpu-430c012c3e11 cu date de antrenare, fără a schimba vreo decizie în testele de dezvoltare.
+
 ## 22 decembrie, 00:15 · prima măsurare a folosirii istoricului, R16.1
 
 [Evaluatori și intrări](https://github.com/ml-circuits-research/nlu-demo/tree/926d3b6/benchmarks/webmeet/scripts/context). Pornez întâi controlul cu istoricul integral la modelele simulation-v1 full deja publicate. Nu schimb nicio pondere. Ambele au fost antrenate pe interviuri de câte cinci replici, nu pe cele 320 de cereri de dezvoltare folosite aici. Sunt cazuri vizibile, cu istoricul pregătit de executor și decizie liberă a modelului numai la final. Voi raporta efectul exact pe tablă, efectele suplimentare, refuzurile și rezultatele pe ambele exemple din fiecare pereche. Separ distanțele de 1, 5, 20, 50 de replici, numirea directă, repetarea indiciului și controlul scurt. Fișierele brute intră în nlu-demo/benchmarks/webmeet/results/context/distance-runs. Nu pretind că modelul a rezolvat autonom pașii de pregătire.
