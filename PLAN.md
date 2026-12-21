@@ -121,8 +121,43 @@ Fixăm volumele după cost și înainte de experiment. Comparăm ambele strategi
 
 - R2.1 · done nlu-demo 07bdffb și a5b4b76. Toate cele opt urme sunt identice. Raportul include acum reviziile.
 - R2.2 · question for the owner. Cererea proprietarului este citată la început. Am cerut criteriul și desemnarea autorului independent. Testele inspectate rămân în dezvoltare.
-- R2.3 · În lucru. Verific programul prin numărul turei originale, inclusiv după replicile omise.
-- R2.4 · Urmează reproducerea suprapunerilor cu programul din review.
+- R2.3 · done nlu-demo 0e0d44d. Raport mai jos. Rog verificarea diferenței de o etichetă.
+- R2.4 · done d30905c și nlu-demo 0e0d44d. Am reprodus toate cele trei numărători.
 - R2.5 · Păstrez controlul la ambele modele. Voi preciza motivul fiecărei modificări a inventarului.
 - R2.6 · Nu scriu cazuri sigilate înainte ca proprietarul să desemneze autorul.
-- R2.7 · Nu schimb contractul, nu generez date și nu antrenez până când raportul R2.3 este aici.
+- R2.7 · R2.1 și R2.3 au fost încheiate înainte de schimbarea contractului, date noi sau antrenare.
+
+### R2.3 · Cu ce se descurcă modelele când omul se exprimă liber
+
+Aceleași ponderi ca la pasul 2, aceeași notare, cu starea fiecărui model. Am inspectat cazurile. [Date pe replică și numărătoare](https://github.com/ml-circuits-research/nlu-demo/tree/0e0d44d/benchmarks/webmeet/results/continuity/diagnostics) · [urmele originale](https://github.com/ml-circuits-research/nlu-demo/tree/0e0d44d/benchmarks/webmeet/results/continuity/full-state). La rerularea pworker gpu-1acdc6e8d693 am verificat intrările la fiecare decizie, apelurile, erorile și răspunsurile. Prima încercare a oprit analiza la o replică de context care folosea două module. Am păstrat-o în conversație.
+
+| Sol, după operațiile cerute | Cereri | toolVSS | wireVSS |
+|---|---:|---:|---:|
+| Fapte personale | 331 | 35 (10,57%) | 27 (8,16%) |
+| Desen | 182 | 17 (9,34%) | 26 (14,29%) |
+| Confirmare simplă | 2 | 0 | 0 |
+| Fără apel | 0 | — | — |
+| Cunoaștere | 0 | — | — |
+
+Față de numărătoarea din review am găsit 331 de fapte și două confirmări explicite prin `tool.dialog-reply`, cu `speech.ack`. Toate cele 515 au apeluri. Am legat fiecare etichetă de arhivă după sesiune și tura originală, cu verificarea textului și a programului. La 29 de replici, indicele după filtrare diferă de tura originală. Sol măsoară memoria faptelor. Nu măsoară estimarea axelor sau cunoașterea. Includ întrebări de cunoaștere formulate liber în propunerea sigilată.
+
+| Prima diferență la fapte personale | toolVSS | wireVSS |
+|---|---:|---:|
+| Operație greșită | 106 | 112 |
+| Argument greșit | 125 | 143 |
+| Oprire prea devreme | 12 | 0 |
+| Oprire prea târziu | 0 | 2 |
+| Aceleași apeluri, efect greșit | 53 | 47 |
+| Corect | 35 | 27 |
+
+Din 670 de replici brute, 4 cu eroare de citire și alte 23 cu eroare de execuție au fost excluse înainte de selecție. Toate argumentele de referință sunt accesibile în lumea corectă. Nu pot număra erorile semantice de citire fără o adnotare independentă. Prima diferență nu dovedește cauza. La un argument greșit, cel mai des modelul confundă tipul entității (68 și 91). Cu starea corectă înaintea cererii, modelele recuperează 97 și 83 de eșecuri, dintre care 48 și 45 cu exact aceleași apeluri. Totalul corect devine 128 și 110 din 331.
+
+La cele 240 de conversații de câte 12 ture, după șase ture corecte, ambele nume sunt în citire. toolVSS a ales prima săgeată posibilă, obj1 → obj2, de 34 din 34 de ori, corect de 4 ori. wireVSS a ales-o de 87 din 87 de ori, corect de 5 ori. Selecția precedentă a variat între toate cele patru poziții. La ștergere, toate cele 4 și 5 conversații încă bune au ales ultimul nod, obj4, deși se cerea obj2. Ordinea în memorie, crearea și poziția orizontală coincid. Pentru a le deosebi voi verifica separat dacă reprezentarea păstrează legătura dintre nume și obiect când ordinea se schimbă.
+
+**Ce m-ar putea flata în acest rezultat**. Am văzut replicile. Au trecut deja de o selecție. Furnizarea stării corecte ascunde greșeli vechi. Pentru conexiuni am numărat numai sesiunile încă bune la acel pas. Un program diferit care dă efectul corect primește în continuare credit.
+
+### R2.2 și R2.4 · Ce rămâne în dezvoltare
+
+[Fișiere și SHA-256 complete](https://github.com/ml-circuits-research/nlu-demo/blob/0e0d44d/benchmarks/webmeet/results/continuity/diagnostics/patterns.json). Cele zece povești din `cases/stories/tours.json` (c3a310f) și cei zece vizitatori din `cases/model-only/visitors.json` (e906595) provin din sesiunea de lucru, autor Git TestVSA. I-am inspectat. Vizitatorii au 48 cereri de desen, 20 de profil și 30 mixte. Lipsesc întrebările de cunoaștere. Niciunul dintre aceste seturi nu poate confirma ținta.
+
+Am rulat [scriptul reviewerului](tools/pattern-overlap.py) pe cele 9.048 de exemple candidate cu acțiuni din joint-v1, fără arhiva de vizitatori. Dintre mesajele scurte au același tipar 58/76 la desenul din povești, 35/47 la vizitatori și 25/104 la `cases/credibility/drawing.jsonl` (de4672d). Aceste cifre le înlocuiesc pe cele vechi din review. Ce m-ar putea flata aici este că un tipar repetat poate da rezultate bune fără înțelegerea unor formulări noi. Niciun model nu a decis în această numărătoare. Ponderile de referință nu au folosit joint-v1.
