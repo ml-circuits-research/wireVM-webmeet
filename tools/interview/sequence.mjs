@@ -26,9 +26,9 @@ export async function visitors(){
   return records
 }
 
-export async function prepare(runtime,visitor,positions){
+export async function prepare(runtime,visitor,positions,conversation=true){
   const available=visitor.bank.map(id=>policyConfig.bank.find(a=>a.id===id))
-  const active=await interviewPolicy(runtime,policyConfig,{available,positions})
+  const active=await interviewPolicy(runtime,policyConfig,{available,positions,conversation})
   const tools=active.interview
   const first=tools.execute(tools.initial,0,[],[ask])
   return {active,state:{...start(initial([])),interview:first.world,interviewView:tools.snapshot(first.world)}}
@@ -40,7 +40,7 @@ export async function annotatedTurn(active,state,syntax,calls,trace=false){
   const used=[tx.enc.features.length]
   const question=state.interviewView.questions.at(-1)
   assert.equal(question.status,null)
-  assert(tx.markers.some(w=>w.type==='profile.open-reading'&&get(w,'question')===question.id))
+  if(active.conversation)assert(tx.markers.some(w=>w.type==='profile.open-reading'&&get(w,'question')===question.id))
   const targets=[],steps=[]
   for(const item of calls){
     const count=tx.observations.length

@@ -7,7 +7,7 @@ import {get,wire,str,ref,atom,reading,turn} from '../common/wires.mjs'
 import {clock,openState} from '../common/state.mjs'
 import {parse} from '../common/parser.mjs'
 
-export const version='interview-sequence-v1'
+export const version='interview-sequence-v2'
 const require=(ok,reason)=>{if(!ok)throw Error(reason)}
 async function digest(data){
   const bytes=new TextEncoder().encode(JSON.stringify(data))
@@ -54,7 +54,15 @@ function questionReadings(runtime,settings){
   }
 }
 
-export async function interviewPolicy(runtime,settings,{available=settings.bank,positions=runtime.lib.config.positions}={}){
+// History is an immutable series of whole exchanges. IDs are local to each
+// reading, so qualify references before exposing two readings in the same turn.
+function previousReply(inputs,index){
+  const scoped=k=>'past.'+index+'.'+k
+  return inputs.filter(w=>w.id==='user'||w.type.startsWith('syntax.')).map(w=>
+    wire(scoped(w.id),w.type,...w.slots.map(([k,t,v])=>t==='ref'?ref(k,scoped(v)):[k,t,v])))
+}
+
+export async function interviewPolicy(runtime,settings,{available=settings.bank,conversation=true,positions=runtime.lib.config.positions}={}){
   const {lib,host,tools:registry}=runtime
   require(!runtime.decorate&&lib.config.ops.length===67,'Expected original typed editor')
   const tools=interviewTools(settings,available)
@@ -67,7 +75,7 @@ export async function interviewPolicy(runtime,settings,{available=settings.bank,
   config.positions=positions
   config.limit=positions
   config.workingWires=Math.max(host.workingWires,positions+catalog.size)
-  const contract={version,base:lib.config.dataset,ops:config.ops,slots:config.slots,
+  const contract={version,conversation,base:lib.config.dataset,ops:config.ops,slots:config.slots,
     public:config.public,classes:config.classes,domain:config.domain,positions,workingWires:config.workingWires,
     limit:config.limit,state:settings.state,context:settings.context,questions:settings.questions}
   config.dataset=await digest(contract)
@@ -82,7 +90,16 @@ export async function interviewPolicy(runtime,settings,{available=settings.bank,
     const sources=syntax.map(w=>wire('source.'+index+'.'+w.id,'profile.source',atom('turn',index),str('wire',w.id)))
     const live=sources.map(w=>wire(w.id,'profile.live-source',...w.slots,ref('syntax',get(w,'wire'))))
     const open=world.select('profile.question').filter(q=>!world.select('profile.answer',{question:q.id}).length)
-    const extra=[...current,...open.flatMap(q=>questions(world,q)),...live]
+    const now=conversation?open.flatMap(q=>questions(world,q)):[]
+    const past=state.interviewHistory??[]
+    const blocks=[]
+    let remaining=positions-1-base.state.length-base.inputs.length-base.markers.length-current.length-now.length-live.length
+    if(conversation)for(let i=past.length-1;i>=0;i--){
+      if(past[i].length>remaining)break
+      blocks.unshift(past[i])
+      remaining-=past[i].length
+    }
+    const extra=[...current,...blocks.flat(),...now,...live]
     const mem=new Map([...config.public,...base.state,...base.inputs,...base.markers,...extra].map(w=>[w.id,w]))
     for(const row of extra)validateWire(profile,row,mem)
     const tx=tools.transaction(world,index,sources)
@@ -107,7 +124,7 @@ export async function interviewPolicy(runtime,settings,{available=settings.bank,
           for(const w of tx.step(item)){
             if(w.type==='profile.source')continue
             publish(w)
-            if(w.type==='profile.question')for(const r of questions(world,w))publish(r)
+            if(conversation&&w.type==='profile.question')for(const r of questions(world,w))publish(r)
           }
         }else{
           const offset=base.published.length
@@ -128,11 +145,20 @@ export async function interviewPolicy(runtime,settings,{available=settings.bank,
       const result=baseUsed?base.finish():{session:{...state,index:state.index+2},changed:false}
       if(!baseUsed)result.session.current=openState(active,state).replace('clock',[clock(result.session)])
       const profileState=tx.finish()
-      const session={...result.session,interview:profileState.world,interviewView:tools.snapshot(profileState.world)}
+      const reply=previousReply(base.inputs,index)
+      const answer=profileState.added.find(w=>w.type==='profile.answer')
+      const group=[...reply]
+      if(answer){
+        const q=world.get(get(answer,'question'))
+        group.unshift(...questions(world,q))
+        group.push(wire('exchange.'+index,'profile.exchange',ref('answer',answer.id),ref('reply',reply[0].id)))
+      }
+      const session={...result.session,interview:profileState.world,interviewView:tools.snapshot(profileState.world),
+        interviewHistory:[...past,group]}
       return {...result,session,interviewQuestion:profileState.question,
         response:[result.response,profileState.question].filter(Boolean).join('\n')}
     }
     return {...base,markers:[...base.markers,...extra],published,step,finish}
   }
-  return {...runtime,host:active,lib:{...lib,config},tools:{...registry,owner,check},decorate,interview:tools}
+  return {...runtime,conversation,host:active,lib:{...lib,config},tools:{...registry,owner,check},decorate,interview:tools}
 }
