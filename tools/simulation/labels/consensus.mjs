@@ -31,7 +31,7 @@ async function ledger(phase,source){
     assert.equal(row.i,i)
     assert.equal(row.key,key(inputs[i]))
     assert(row.error||Array.isArray(row.scores)&&row.model===job.model)
-    if(phase==='choices')assert.deepEqual(Object.keys(row.signs).sort(),inputs[i].axes)
+    if(phase!=='blind')assert.deepEqual(Object.keys(row.signs).sort(),inputs[i].axes)
   }
   assert.equal(new Set(rows.map(r=>r.key)).size,rows.length)
   return {rows,id:job.id,digest:digest(bytes),failures:rows.filter(x=>x.error).length}
@@ -45,28 +45,30 @@ export async function inputs(){
   assert.equal(examples.length,510)
   assert.equal(sol.size,examples.length)
   const blind=await ledger('blind',raw)
-  const requests=[],pairs=[]
+  const requests=[],reciprocal=[],pairs=[]
   for(const [i,r] of examples.entries()){
     const first=sol.get(digest(r.reply)),second=blind.rows[i]
     assert(first.question===digest(r.question)&&first.model==='gpt-6.2-sol'&&first.scores)
     const a=joinScores(first),b=joinScores(second)
     const axes=[...b.keys()].filter(k=>!a.has(k)).sort()
     if(axes.length)requests.push({question:r.question,reply:r.reply,axes})
+    const missing=[...a.keys()].filter(k=>!b.has(k)).sort()
+    if(missing.length)reciprocal.push({question:r.question,reply:r.reply,axes:missing})
     pairs.push({first,second,a,b,...r})
   }
-  return {primary:digest(primary),blind,requests,pairs}
+  return {primary:digest(primary),blind,requests,reciprocal,pairs}
 }
-export function agree(a,b,c,reference){
+export function agree(a,b,c,reference,d=new Map()){
   const ids=[...new Set([...a.keys(),...b.keys()])].sort()
   const audit=[],kept=[]
   for(const id of ids){
-    const sol=a.get(id)??c.get(id),opus=b.get(id)
-    const note={id,forced:!a.has(id),sol:sol?.[1]??null,opus:opus?.[1]??null,
+    const sol=a.get(id)??c.get(id),opus=b.get(id)??d.get(id)
+    const note={id,forced:!a.has(id)||!b.has(id),query:!a.has(id)?'sol':!b.has(id)?'opus':null,sol:sol?.[1]??null,opus:opus?.[1]??null,
       assigned:reference[id]??null}
     audit.push(note)
     if(!opus){note.outcome='onlySOL';continue}
     if(!sol){note.outcome='onlyOpus';continue}
-    if(sol[1]===null){note.outcome='unknown';continue}
+    if(sol[1]===null||opus[1]===null){note.outcome='unknown';continue}
     const sign=Math.sign(sol[1]-3)
     if(sign!==Math.sign(opus[1]-3)){note.outcome='opposite';continue}
     if(note.assigned!==null&&Math.sign(note.assigned-3)!==sign){note.outcome='contradiction';continue}
@@ -88,14 +90,19 @@ function citations(kept,turn){
   return ratings
 }
 export async function build(){
-  const {primary,blind,requests,pairs}=await inputs()
+  const {primary,blind,requests,reciprocal,pairs}=await inputs()
   const source=await readFile(join(dir,'candidates.jsonl'))
   assert.equal(encode(requests),source.toString())
   const forced=await ledger('choices',source)
+  const other=await readFile(join(dir,'reciprocal-input.jsonl'))
+  assert.equal(encode(reciprocal),other.toString())
+  const recheck=await ledger('reciprocal',other)
+  const reverse=new Map(recheck.rows.map(r=>[r.key,r]))
   const responses=new Map(forced.rows.map(r=>[r.key,r]))
   const records=[]
   const stats={batch,primary,blind:blind.id,blindSha256:blind.digest,blindErrors:blind.failures,
-    forced:forced.id,forcedSha256:forced.digest,forcedErrors:forced.failures,replies:0,sol:0,opus:0,
+    reciprocal:recheck.id,reciprocalSha256:recheck.digest,reciprocalErrors:recheck.failures,
+    askedOpus:0,askedSOL:0,forced:forced.id,forcedSha256:forced.digest,forcedErrors:forced.failures,replies:0,sol:0,opus:0,
     requested:0,confirmedOpen:0,confirmedForced:0,contradiction:0,opposite:0,unknown:0,
     onlySOL:0,onlyOpus:0,bothEmpty:0,complete:0,low:0,high:0,direct:0,inferred:0,empty:0}
   for(const v of await visitors())for(const t of v.turns){
@@ -106,14 +113,17 @@ export async function build(){
     const id=key(pair)
     const c=joinScores(responses.get(id))
     const reference=Object.fromEntries(t.intended.map(k=>[k,v.reference[k]]))
-    const {kept,audit}=agree(a,b,c,reference)
+    const {kept,audit}=agree(a,b,c,reference,joinScores(reverse.get(id)))
     const ratings=citations(kept,t)
-    const complete=!second.error&&audit.every(x=>x.outcome==='accepted')
+    const complete=!second.error&&!responses.get(id)?.error&&!reverse.get(id)?.error&&
+      !audit.some(x=>['contradiction','onlyOpus','onlySOL'].includes(x.outcome))
     records.push({key:id,visitor:v.id,index:t.i+1,complete,ratings,audit})
     stats.replies++
     stats.sol+=a.size
     stats.opus+=b.size
     stats.requested+=audit.filter(r=>r.forced).length
+    stats.askedSOL+=audit.filter(r=>r.query==='sol').length
+    stats.askedOpus+=audit.filter(r=>r.query==='opus').length
     if(complete)stats.complete++
     if(complete&&!audit.length)stats.bothEmpty++
     if(!ratings.length)stats.empty++
@@ -128,7 +138,7 @@ export async function build(){
   }
   assert.equal(stats.replies,pairs.length)
   assert.equal(stats.direct+stats.inferred,stats.confirmedForced+stats.confirmedOpen)
-  assert.equal(stats.opus+stats.onlySOL,stats.direct+stats.inferred+stats.opposite+
+  assert.equal(stats.opus+stats.askedOpus,stats.direct+stats.inferred+stats.opposite+
     stats.unknown+stats.onlyOpus+stats.onlySOL+stats.contradiction)
   stats.records=digest(encode(records))
   return {records,stats}
@@ -136,7 +146,9 @@ export async function build(){
 if(import.meta.main){
   const [action]=process.argv.slice(2)
   if(action==='prepare'){
-    const {requests}=await inputs()
+    const {requests,reciprocal}=await inputs()
+    await writeFile(join(dir,'reciprocal-input.jsonl'),encode(reciprocal),{flag:'wx'})
+    console.log('Separate blind Opus follow-up replies',reciprocal.length)
     await writeFile(join(dir,'candidates.jsonl'),encode(requests),{flag:'wx'})
     console.log('Blinded forced-choice replies',requests.length)
   }else{

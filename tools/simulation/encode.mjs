@@ -24,7 +24,7 @@ const {runtime}=await openModel(mode,{weights:false,observer:observer(arm)})
 const base=await policy(runtime,arm)
 const codec=encoder(base)
 const convert=translator(runtime.lib)
-const agreed=corpus==='agreed'||corpus==='complete'
+const agreed=['agreed','target','complete'].includes(corpus)
 const dir=join(home,agreed?'batches/consensus-v1':'batches/profile-v1')
 const raw=gunzipSync(await readFile(join(dir,'records.jsonl.gz')))
 const manifest=JSON.parse(await readFile(join(dir,'manifest.json')))

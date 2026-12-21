@@ -82,10 +82,17 @@ def fit(mode,corpus,context,folder,prepared):
     params=dict(arm='frozen',source=digest(source),menu=menu['dataset'],seed=731,lr=.00015,passes=5,
                 corpus=corpus,context=context,interviewTurns=turns,totalTurns=len(batches.lens),
                 maskedOperations=int((mask==0).sum()),maxMemory=int(memory.max()),maxPositions=int(batches.lens.max()))
-    if corpus in ('agreed','complete'):
+    if corpus in ('agreed','target','complete'):
         source_dir=ROOT.parent/'sop-llm-dataset/datasets/common/simulation/batches/consensus-v1'
         params['trainingRecords']=digest(source_dir/'records.jsonl.gz')
         params['excludedDecisions']=int((weights==0).sum())
+    alternatives=None
+    if corpus=='target':
+        ids=[menu['ops'].index(op) for op in sorted(OBSERVE)]
+        assert not np.isin(arrays['gold'][mask==0,2],ids).any()
+        alternatives=torch.tensor(ids,dtype=torch.long,device='cuda')
+        params['marginalizedOperations']=params.pop('maskedOperations')
+        params['alternatives']=sorted(OBSERVE)
     print(name,params,flush=True)
     opt=torch.optim.AdamW([p for p in model.parameters() if p.requires_grad],lr=params['lr'])
     log=[]
@@ -106,7 +113,7 @@ def fit(mode,corpus,context,folder,prepared):
             opt.zero_grad(set_to_none=True)
             with torch.autocast('cuda',dtype=torch.bfloat16):
                 value=loss(model,batch,torch.as_tensor(weights[off],device='cuda'),
-                           operation_mask=torch.as_tensor(mask[off],device='cuda'))
+                           operation_mask=torch.as_tensor(mask[off],device='cuda'),alternatives=alternatives)
             if not torch.isfinite(value):raise RuntimeError('Nonfinite training loss')
             value.backward()
             torch.nn.utils.clip_grad_norm_(model.parameters(),1.,error_if_nonfinite=True)
@@ -124,7 +131,7 @@ if __name__=='__main__':
     folder=Path(sys.argv[1])
     folder.mkdir(exist_ok=True,parents=True)
     mode,corpus=sys.argv[2:4]
-    assert corpus in ('masked','mixed','agreed','complete') and mode in ('wireVSS','toolVSS')
+    assert corpus in ('masked','mixed','agreed','target','complete') and mode in ('wireVSS','toolVSS')
     torch.set_num_threads(2)
     data=load(mode,corpus)
     for context in sys.argv[4:]:fit(mode,corpus,context,folder,data)

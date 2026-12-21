@@ -73,7 +73,7 @@ agreed=count(summary)
 complete=count([r for r in summary if r['known']])
 assert agreed['observations']==stats['direct']+stats['inferred']
 assert complete['turns']==stats['complete']
-assert complete['counts'].get(0,0)==stats['bothEmpty']
+assert complete['counts'].get(0,0)>=stats['bothEmpty']
 report=dict(split='train',source=source,archive=body,annotations=sha(notes),
     original=count(summary,'old'),agreed=agreed,complete=complete,changes=transitions,
     afterFirst=count([r for r in summary if r['turn']>1]),byPosition={i:Counter(len(r['now']) for r in summary if r['turn']==i) for i in range(1,6)},

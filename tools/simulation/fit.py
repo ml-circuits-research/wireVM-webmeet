@@ -64,7 +64,18 @@ def lexical_batches(count,epoch):
     rng.shuffle(batches)
     return batches
 
-def loss(model,b,weights,copy=False,operation_mask=None):
+def operation_loss(ops,target,operation_mask=None,alternatives=None):
+    exact=F.cross_entropy(ops,target,reduction='none')
+    if operation_mask is None:return exact
+    if alternatives is None:return exact*operation_mask
+    # Marginalise the unknown observation boundary only. The policy can
+    # propose another observation or select the recorded next operation.
+    values=ops.float()
+    ids=torch.cat([target[:,None],alternatives[None].expand(len(target),-1)],dim=1)
+    marginal=values.logsumexp(dim=-1)-values.gather(1,ids).logsumexp(dim=-1)
+    return torch.where(operation_mask.bool(),exact,marginal)
+
+def loss(model,b,weights,copy=False,operation_mask=None,alternatives=None):
     encoding,ids,types,rows,labels=b
     if copy:
         vectors,terms,count=encoding
@@ -74,8 +85,7 @@ def loss(model,b,weights,copy=False,operation_mask=None):
     else:
         table=model.embed(*encoding)
     ops,slots=model(table,ids,types,rows,labels[:,1],labels[:,2])
-    op=F.cross_entropy(ops,labels[:,2],reduction='none')
-    if operation_mask is not None:op=op*operation_mask
+    op=operation_loss(ops,labels[:,2],operation_mask,alternatives)
     arg=F.cross_entropy(slots.flatten(0,1),labels[:,3:].flatten(),ignore_index=-1,reduction='none').reshape(len(rows),-1)
     return ((op+arg.sum(1))*weights).mean()
 
