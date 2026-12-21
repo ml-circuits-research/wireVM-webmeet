@@ -4,6 +4,16 @@
 
 **Ținta actuală, schimbată de proprietar pe 21 decembrie 2026, este strict peste 95% corectitudine** pentru cel puțin unul dintre toolVSS și wireVSS. La 95% exact ținta nu este atinsă. Comparăm numerele întregi înainte de rotunjire, cu `20 × reușite > 19 × cazuri` și cel puțin un caz. Confirmarea se face pe date sigilate. Ținta nu a fost atinsă.
 
+## 21 decembrie · primele treceri și etichetele corectate
+
+**Desen**. [Jurnale brute](https://github.com/ml-circuits-research/nlu-demo/tree/main/benchmarks/webmeet/results/continuity/full-editor-1/training) pentru toolVSS și wireVSS, peste aceleași 672.557 de replici de antrenare. Fiecare trecere are 1.844.300 de decizii cu opriri incluse. Exporturile după prima trecere sunt `35e92a68adaa` și `d1b5b696202f`. toolVSS a terminat și trecerea a doua. Rezultatele după execuția efectivă vor fi în [full-editor-1](https://github.com/ml-circuits-research/nlu-demo/tree/main/benchmarks/webmeet/results/continuity/full-editor-1). Nicio modificare a ponderilor publice. În total folosim 374.874 din 426.669 de replici de antrenare care ating desenul, inclusiv cele din alte module. Cele 32.478 din conversații întrerupte sunt primul lot de recuperat. Comparăm separat efectul exemplelor cu etichetă slabă. Păstrăm rezervarea istorică pentru hobby și group.
+
+**Profil**. R9.1 · implementare `3e5a22f`, `67e36db`, [etichete și stări](https://github.com/ml-circuits-research/sop-llm-dataset/tree/65e6a140/datasets/profiling/interview-v6/verified), pworker SOL `job-a2baa7799fd7`, verificare `gpu-1fc009e4fe34`. Cele 225 de replici de antrenare cunoscute au 494 de propuneri. 29 sunt în dezacord cu referința și una nu are cuvântul citat pe fir. Executorul a acceptat 232 directe și 232 deduse. Media după verificare este de 2,06 pe replică. Cinci replici fără scor. Rămân 116 spre polul de jos și 348 spre cel de sus. Pe șapte axe încă nu avem polul de jos. De aceea R9.1 rămâne deschis până la completarea ambelor sensuri. R9.2 în lucru.
+
+**Ce m-ar putea flata în acest rezultat**. Pierderea la antrenare nu spune câte desene ies corect. La profil un model care dă numai scoruri înalte ar nimeri 75% din direcțiile păstrate în acest lot de antrenare. La evaluare ținem separat sensul, acoperirea și scorurile date fără motiv.
+
+Pentru reluarea lucrului pe această mașină, registrul local cu joburile active și comenzile de verificare se află în `runs/OVERNIGHT.md`. Rezultatele publicate au legături directe mai sus.
+
 ## Etichete de profil și următoarea serie de interviuri
 
 - R9.1 [calibrare SOL](https://github.com/ml-circuits-research/sop-llm-dataset/tree/main/datasets/profiling/interview-v6/sol-calibration) prin pworker, `job-9f192aa6e5fe` și `job-dcf92098b23d`. 207/216 direcții corecte, nouă omise, zero inversate. 100/108 spre polul de jos, 107/108 spre cel de sus. 274 observații, 1,27 pe exemplu. A sau B au fost afișate în ordine aleatoare pe fiecare axă. Qwen termină separat aceeași probă. Am pornit `job-a2baa7799fd7` pentru cele 225 de răspunsuri de antrenare. Niciun răspuns de dezvoltare. SOL nu e evaluatorul modelelor noastre.
