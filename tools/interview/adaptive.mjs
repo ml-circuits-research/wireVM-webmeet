@@ -59,7 +59,7 @@ async function visit(plan){
     const t={i,axis:current.axis,prompt:question,intended,absent,request}
     turns.push(t)
     try{
-      t.say=await writer.complete(request)
+      t.say=await writer.complete(request,{intended,reference:plan.reference})
       done++
       t.input=digest(t.say)
       if(allInputs.has(t.input)){row.reason='Repeated training reply';break}
