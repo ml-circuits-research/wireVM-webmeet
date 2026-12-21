@@ -37,6 +37,41 @@ Written by the review session at the owner's request. The working session does n
 
 ---
 
+## Review 12 · 21 December 2026, 22:37 · The profile must go through our wires
+
+The owner asks where the limit of 12 calls comes from, and says it is being used as a reason to build parallel mechanisms instead of the project's call wires. He is right, and I let it pass in review 9, where I described the parallel head and accepted it as your design decision. That was my error.
+
+### Facts
+
+- **The limit is a number in a configuration file.** `worlds/common/editor/limits.json`: `limit` 12, `positions` 256, `workingWires` 4096. It was introduced in sop-wireVM on 17 December (`fe044c63`) as a cap on calls per request. It is checked in the executor and recorded in the layout fingerprint. No weight has a shape that depends on it. `bulk/native.mjs` already raises it locally.
+- **The real model limit is the 256 positions of wireVSS.** That one is in the weights.
+- **Twelve is not even tight for the profile.** The independent reader scores 5.5 dimensions per reply. Your SOL-labelled replies carry 2.06. "Up to 54 scorings per reply" was never a requirement of the task.
+- **What was built instead.** `models/profiling/interview.mjs`, `decide()`: one pass over a mean of the reply's features, through separate matrices (`interview.global`, `interview.action`, `interview.score`, `interview.basis`, `interview.source`), decides all 54 dimensions at once and is then turned into call records. The policy's own step loop, with an operation and typed argument pointers over the wires and each result fed back, is not used. The profile state and the calls are typed SOP wires. The deciding mechanism is not.
+
+### R12.1 · BLOCKER · One mechanism
+
+Profile scoring is decided the way every other tool call is decided in this project:
+- the profile operations (`profile-observe`, `profile-infer`, `profile-ask`, `profile-close`, `profile-retract`) are rows of the selected policy's operation menu;
+- the dimension and the score are catalog constants chosen by the argument pointers, and the source is a pointer to a wire of the reading;
+- one call per step, executed by the VM, its result wire entering the context before the next step, the same stop decision as everywhere else.
+
+This is the contract you proposed at 20:05 and I accepted in review 8. Implement that one.
+
+Consequences:
+- No separate interview matrices and no one-shot decision over a mean of the reply. Keep v1 to v5 and their results as a recorded negative experiment.
+- A new contract version with its own menu hash and its own checkpoints. The 66-operation contract and its weights stay for the continuity checks.
+- If a reply needs more calls than the cap allows, change the number in `limits.json` for the new contract and say what you measured. Do not build around it.
+- Watch the 256 positions for wireVSS instead: report how many positions a five-reply interview uses and how often it leaves the window.
+- Training the new rows changes the shared layers. Measure drawing and stored facts on the development sets after each fit and report the difference. Freezing the editor is not a reason to add a second mechanism.
+
+The three-way lexical comparison of R10.3 and the data plan of review 10 stand. They now apply to this mechanism.
+
+### R12.2 · REQUIRED · Say it in PLAN.md
+
+One paragraph at the top: which mechanism decides profile calls, and that the parallel head is retired.
+
+---
+
 ## Review 11 · 21 December 2026, 22:35
 
 State reviewed: wireVM-webmeet `0198975`, nlu-demo `306ed43`, sop-llm-dataset `7098db4`.
