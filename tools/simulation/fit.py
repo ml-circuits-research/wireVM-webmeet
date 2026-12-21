@@ -64,7 +64,7 @@ def lexical_batches(count,epoch):
     rng.shuffle(batches)
     return batches
 
-def loss(model,b,weights,copy=False):
+def loss(model,b,weights,copy=False,operation_mask=None):
     encoding,ids,types,rows,labels=b
     if copy:
         vectors,terms,count=encoding
@@ -75,6 +75,7 @@ def loss(model,b,weights,copy=False):
         table=model.embed(*encoding)
     ops,slots=model(table,ids,types,rows,labels[:,1],labels[:,2])
     op=F.cross_entropy(ops,labels[:,2],reduction='none')
+    if operation_mask is not None:op=op*operation_mask
     arg=F.cross_entropy(slots.flatten(0,1),labels[:,3:].flatten(),ignore_index=-1,reduction='none').reshape(len(rows),-1)
     return ((op+arg.sum(1))*weights).mean()
 

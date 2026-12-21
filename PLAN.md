@@ -1,5 +1,13 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 21 decembrie, 23:49 · rezultatul lexical și noul pilot mixt
+
+[Comparația integrală pe dezvoltare](https://github.com/ml-circuits-research/nlu-demo/tree/759a7d4/benchmarks/webmeet/results/context/lexical-v1). Cazuri văzute. Dintre cele 540 de răspunsuri posibile, wireVSS frozen estimează axa cerută la 378 și nimerește sensul la 221. Majoritatea pe aceleași răspunsuri nimerește 197. Copy dă 226 corecte din 406 față de 208. Categories dă 104 din 176 față de 96. La toolVSS se încearcă doar 21, 33 și respectiv 44 de răspunsuri. Nu avem o variantă convingătoare.
+
+**Ce m-ar putea flata.** Pe cazurile încercate, diferența față de majoritate pentru wireVSS frozen este 6,35 puncte procentuale. La reeșantionarea vizitatorilor intervalul este de la −1,24 la +13,66. Greșelile pe fapte memorate rămân grave. Frozen, copy și categories obțin la wireVSS 48, 61 și 47 corecte din 141, față de 89 la părinte. La toolVSS obțin 47, 48 și 41 în loc de 76. Desenul pe comenzile scurte separate iese bine, 31, 31, 32 din 32 pentru wireVSS și câte 32 la toolVSS. [Când întrerup un interviu](https://github.com/ml-circuits-research/nlu-demo/tree/436d360/benchmarks/webmeet/results/context/review-session) situația se schimbă. Întrebarea deschisă a fost asociată prea des cu un răspuns personal.
+
+**În curs.** Au pornit gpu-4123d26ebc9b și gpu-4d09669acb24 conform protocolului de la 23:46. Am verificat trecerea celor 88 de replici mixte prin același executor. La pasul cel mai lung, 1.335 de fire se află în memoria separată și 169 în partea curentă. Pilotul live-v3 are personajele cu preferințele descrise autorului, răspunsuri scurte, refuzuri, schimbări de subiect și corecții. Primul personaj a eșuat la formatul de ieșire al autorului. Păstrăm eșecul. În paralel, Opus orb etichetează cele 510 replici de antrenare, job-62fd790bda13.
+
 ## 21 decembrie, 23:46 · întrebare și răspuns în context, următorul experiment
 
 **R17.1.** [Comparația pe 510 răspunsuri de antrenare](https://github.com/ml-circuits-research/sop-llm-dataset/tree/43e4bc32/datasets/common/simulation/calibration/question-v1), gpu-e2dc6e879b93. SOL primește aceeași replică, aceleași definiții și aceeași orientare a polilor. Din 467 de întrebări cu direcție cerută explicit, fără întrebare are 338 corecte, 36 inverse și 93 omise. Cu întrebarea reală are 386 corecte, 43 inverse și 38 omise. Păstrez întrebarea pentru adnotare. Celelalte 43 de replici nu aveau direcție cerută. Ce m-ar putea flata este că autorul nu exprimă întotdeauna ceea ce i-am cerut. Acesta este un control de adnotare, nu o evaluare a VSS.

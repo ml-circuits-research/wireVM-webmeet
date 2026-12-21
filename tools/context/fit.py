@@ -29,7 +29,7 @@ def unpack(file):
         state[k]=torch.from_numpy(x)
     return info,state
 
-def pack(child,header,groups):
+def pack(child,header,groups,memory=None):
     menu=header['config']
     keys={'[0,[[0,0,0]],[]]':0}
     for s in header['constants']:keys[s]=len(keys)
@@ -37,6 +37,9 @@ def pack(child,header,groups):
     wires=[];gold=[];lens=[]
     for i,group in enumerate(groups):
         data=request(child,group)
+        if memory is not None:
+            assert len(data['memory'])==len(data['lens'])
+            memory.extend(data['memory'])
         remap=np.fromiter((keys.setdefault(s,len(keys)) for s in data['symbols']),np.int32)
         wires.append(remap[data['ids']])
         labels=np.array(data['gold'],np.int32)
@@ -66,9 +69,9 @@ def remap_roles(batches,roles):
     batches.edges[:,1]=index[batches.edges[:,1]]
     batches.roles=union
 
-def load_policy(menu,batches,info,state):
+def load_policy(menu,batches,info,state,factory=None):
     remap_roles(batches,info['roles'])
-    model=MODELS[info['mode']](menu,batches.roles)
+    model=(factory or MODELS[info['mode']])(menu,batches.roles)
     current=model.state_dict()
     with torch.no_grad():
         for k,src in state.items():

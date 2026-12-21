@@ -19,7 +19,7 @@ import {digest} from '../interview/sol.mjs'
 import {encoder} from '../context/encode.mjs'
 import {home} from './record.mjs'
 import {policy,observer} from './arms.mjs'
-const [mode,arm]=process.argv.slice(2)
+const [mode,arm,corpus='original']=process.argv.slice(2)
 const {runtime}=await openModel(mode,{weights:false,observer:observer(arm)})
 const base=await policy(runtime,arm)
 const codec=encoder(base)
@@ -34,6 +34,24 @@ const index=sessions.map((s,i)=>{
   assert(s.accepted&&s.split==='train'&&s.turns.length===5&&manifest.reports[i].hash===digest(JSON.stringify(s)))
   return s.turns.map(t=>t.steps.map(x=>x.call))
 })
+if(corpus==='mixed'){
+  const mixed=join(home,'batches/live-v2')
+  const bytes=await readFile(join(mixed,'records.jsonl.gz'))
+  assert.equal(digest(bytes),'3050f50883d54840f9741e233a9c9d5f57ae7b2ad3e4f03f9fd0639405bd34b1')
+  const data=gunzipSync(bytes)
+  const m=JSON.parse(await readFile(join(mixed,'manifest.json')))
+  assert.equal(digest(data),m.sha256)
+  for(const [i,line] of data.toString().trim().split('\n').entries()){
+    const r=JSON.parse(line)
+    assert.equal(digest(line),m.reports[i].hash)
+    if(!r.completed)continue
+    const s=r.pack
+    assert(s.accepted&&s.split==='train'&&s.turns.length===r.planned)
+    sessions.push(s)
+    index.push(s.turns.map(t=>t.steps.map(x=>x.call)))
+  }
+  assert.equal(sessions.length,107)
+}
 console.log(JSON.stringify({...codec.header,index,openType:base.lib.config.classes.indexOf('profile.open-reading')}))
 async function one(active,state,syntax,calls,stored){
   const tx=request(active,state,sentences(syntax)),targets=[]
@@ -100,6 +118,6 @@ try{
         state=r.session
       }
     }
-    console.log(JSON.stringify(codec.encode(rows)))
+    console.log(JSON.stringify({...codec.encode(rows),memory:rows.map(r=>r.enc.worldCount)}))
   }
 }finally{await runtime.lib.close()}

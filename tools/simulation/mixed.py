@@ -1,0 +1,114 @@
+"""Mixed pilot. Mask only unconfirmed operation choices, leaving all pointers supervised."""
+from pathlib import Path
+import json,sys,time,subprocess
+import numpy as np
+import torch
+from fit import (ROOT,pack,load_policy,unpack,read,digest,rehearsal_data,schedule,loss,
+                 lexical_batches,Batches,pack_weights)
+from wireVSS.training.memory import MemoryWireVSS
+
+OBSERVE={'tool.profile-infer','tool.profile-observe'}
+def supervision(calls,complete=False):
+    # The call that follows the last supported observation is an unknown
+    # boundary. No silence label is inferred from a missing annotation.
+    result=[]
+    previous=None
+    for k in [c['type'] for c in calls]+['STOP']:
+        boundary=previous in OBSERVE or previous=='tool.profile-close'
+        result.append(complete or not boundary or k in OBSERVE)
+        previous=k
+    return result
+
+def load(mode,corpus):
+    controls=list(rehearsal_data())
+    memory=[]
+    with subprocess.Popen(['node',Path(__file__).with_name('encode.mjs'),mode,'frozen',corpus],
+                         stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True) as child:
+        header=read(child)
+        groups=header['index']
+        arrays=pack(child,header,[{'visitor':i} for i in range(len(groups))]+controls,memory)
+        child.stdin.close()
+        if child.wait():raise RuntimeError('Failed to reproduce training calls')
+    menu=header['config']
+    calls=[row for g in groups for row in g]
+    assert len(calls)==(598 if corpus=='mixed' else 510)
+    assert len(memory)==len(calls)+4035
+    mask=[flag for row in calls for flag in supervision(row)]
+    weights=schedule(groups)
+    assert len(mask)==len(weights)
+    mask.extend([True]*(len(arrays['gold'])-len(mask)))
+    weights.extend([1.]*(len(arrays['gold'])-len(weights)))
+    memory=np.asarray(memory,dtype=np.int64)
+    assert np.all((memory>0)&(memory<arrays['lens']))
+    return menu,arrays,memory,np.array(weights,np.float32),np.array(mask,np.float32),len(calls)
+
+def order(epoch,n,turns):
+    if turns==510:return lexical_batches(n,epoch)
+    # The same batch schedule is used for all three world representations.
+    rng=np.random.default_rng(731+epoch)
+    groups=[]
+    for segment,width in [(np.arange(510),4),(np.arange(510,turns),1),(np.arange(turns,n),32)]:
+        rng.shuffle(segment)
+        groups.extend(segment[i:i+width] for i in range(0,len(segment),width))
+    rng.shuffle(groups)
+    return groups
+
+def fit(mode,corpus,context,folder,prepared):
+    menu,arrays,memory,weights,mask,turns=prepared
+    t0=time.monotonic()
+    name=mode+'-'+corpus+'-'+context
+    out=folder/(name+'.zip')
+    assert not out.exists()
+    torch.manual_seed(731)
+    source=ROOT/'models/wireVSS/weights/candidates/context-v1/wire-4096-init.zip'
+    if mode=='toolVSS':
+        assert context=='sum'
+        source=ROOT/'models/toolVSS/weights/twice-toolVSS-e62cf14521a4.zip'
+    info,state=unpack(source)
+    menu={**menu,'context':context}
+    batches=Batches(menu,arrays,'cuda',4)
+    factory=MemoryWireVSS if context in ('split','relative') else None
+    model=load_policy(menu,batches,info,state,factory).cuda()
+    for part in [model.words,model.lexical]:part.requires_grad_(False)
+    params=dict(arm='frozen',source=digest(source),menu=menu['dataset'],seed=731,lr=.00015,passes=5,
+                corpus=corpus,context=context,interviewTurns=turns,totalTurns=len(batches.lens),
+                maskedOperations=int((mask==0).sum()),maxMemory=int(memory.max()),maxPositions=int(batches.lens.max()))
+    print(name,params,flush=True)
+    opt=torch.optim.AdamW([p for p in model.parameters() if p.requires_grad],lr=params['lr'])
+    log=[]
+    for epoch in range(params['passes']):
+        total=0.
+        num=0
+        model.train()
+        for idx in order(epoch,len(batches.lens),turns):
+            off=np.concatenate([np.arange(batches.before[j],batches.before[j]+batches.actions[j]) for j in idx])
+            batch=batches.batch(idx)
+            if factory:
+                model.world_lengths=torch.as_tensor(memory[idx],device='cuda')[batch[3]]
+                model.shared_prefix=int(memory[idx].min())
+                assert (model.world_lengths<batch[4][:,1]).all()
+            opt.zero_grad(set_to_none=True)
+            with torch.autocast('cuda',dtype=torch.bfloat16):
+                value=loss(model,batch,torch.as_tensor(weights[off],device='cuda'),
+                           operation_mask=torch.as_tensor(mask[off],device='cuda'))
+            if not torch.isfinite(value):raise RuntimeError('Nonfinite training loss')
+            value.backward()
+            torch.nn.utils.clip_grad_norm_(model.parameters(),1.,error_if_nonfinite=True)
+            opt.step()
+            total+=float(value.detach())*len(off)
+            num+=len(off)
+        assert num==len(mask)
+        log.append(dict(passNumber=epoch+1,decisions=num,loss=total/num,seconds=time.monotonic()-t0))
+        print(name,log[-1],flush=True)
+    pack_weights(out,{k:v.cpu() for k,v in model.state_dict().items()},
+                 dict(mode=mode,variant='twice',roles=batches.roles,dataset=menu['dataset'],context=context,simulation=params))
+    out.with_suffix('.json').write_text(json.dumps(dict(mode=mode,params=params,log=log,sha256=digest(out)),indent=2)+'\n')
+
+if __name__=='__main__':
+    folder=Path(sys.argv[1])
+    folder.mkdir(exist_ok=True,parents=True)
+    mode,corpus=sys.argv[2:4]
+    assert corpus in ('masked','mixed') and mode in ('wireVSS','toolVSS')
+    torch.set_num_threads(2)
+    data=load(mode,corpus)
+    for context in sys.argv[4:]:fit(mode,corpus,context,folder,data)
