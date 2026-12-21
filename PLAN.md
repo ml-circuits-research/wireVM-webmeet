@@ -4,6 +4,30 @@
 
 **Ținta actuală, schimbată de proprietar pe 21 decembrie 2026, este strict peste 95% corectitudine** pentru cel puțin unul dintre toolVSS și wireVSS. La 95% exact ținta nu este atinsă. Comparăm numerele întregi înainte de rotunjire, cu `20 × reușite > 19 × cazuri` și cel puțin un caz. Confirmarea se face pe date sigilate. Ținta nu a fost atinsă.
 
+## Interviul rulează în chat · prima măsurare din browser
+
+**Pentru review**. În nlu-demo `d472a9a`, deschide `docs/session.mjs`, apoi `const chat=await createSession('rvss','browser',()=>{},'wireVSS')`, `chat.reset([])`, `await chat.respond(text)`. Citește `chat.snapshot().modules.profiling`. Când nu există interviu acolo este lista de fapte, deci zero scoruri. Altfel ai `axes`, `observations`, `questions` și `facts`. Folosește și `toolVSS`. Te rog să păstrezi testul sigilat la tine. Raportează rezultatele separat pe SHA. Modelele sunt în wireVM-webmeet `d6baf10`, datele în sop-llm-dataset `60ab831c`. Nicio cifră nu e confirmată pe testul sigilat.
+
+**R8.1 și R8.2**. Am antrenat și publicat ambele strategii. [Jurnal, ponderi, conversații și scoruri brute](https://github.com/ml-circuits-research/nlu-demo/tree/d472a9a/benchmarks/webmeet/results/axes/interview-v1). În Chromium cu rVSS, pe cele 7 personaje de dezvoltare vizibile, fiecare coloană dă numărul de axe în sensul corect din cele completate. În total se puteau completa 378. Ambele au ales trecerea 5. Din 35 de mesaje niciunul nu a ieșit din fereastra de 256 de poziții. Citirea e separată de timpul de decizie și execuție.
+
+| Model și SHA | 1 replică | 2 | 3 | 5 | Timp median |
+|---|---:|---:|---:|---:|---:|
+| toolVSS 809cd1170e57 | 85/185 | 118/226 | 131/247 | 142/277 | 15 ms |
+| wireVSS 924381aeb996 | 89/197 | 135/271 | 143/283 | 157/296 | 19 ms |
+
+**Ce m-ar putea flata**. Completează mult prea multe axe, chiar 45 dintr-o singură replică. Întrebările următoare nu sunt cele după care au fost scrise răspunsurile, cu numai două potriviri de subiect la toolVSS și zero la wireVSS. Măsurăm profilul după povești repetate, nu cât de natural curge o conversație. Modelul alege să întrebe sau să închidă o întrebare, dar avem antrenare doar pentru continuare și răspuns, fără refuz, retragere sau exemple cu două module simultan. Testul existent de memorare a prins o regresie reală. La „Connect Client to API.” după prezentare, toolVSS profilează în loc să deseneze. wireVSS trece acest test. Nu am modificat testul.
+
+**Continuitate**. Cele opt urme ale editorului vechi sunt [identice la nivel de octet](https://github.com/ml-circuits-research/nlu-demo/tree/d472a9a/benchmarks/webmeet/results/continuity/confirmations/4ab5aab) după expunerea reprezentărilor. Asta nu garantează că noua alegere între operații e corectă. [R4.1, modelele vechi de axe fără reguli](https://github.com/ml-circuits-research/nlu-demo/tree/d472a9a/benchmarks/webmeet/results/axes/policy-only) au găsit cu rVSS numai 41 și 40 din 400 de semnale cerute pe 132 de povești vizibile, în ordinea toolVSS și wireVSS. Niciuna integral. Execuția brainVSS a fost oprită de pworker după 20 de minute fără progres raportat. Nu deduc un scor din aceasta.
+
+## Interviu v2 · înainte de antrenare
+
+Pot reduce confuzia între povești și comenzi alegând controale din întregul set de antrenare? Schimb o singură componentă din v1, setul de controale. Aleg prin eșantionare uniformă 512 pe categorie, câte o replică dintr-o conversație, seed 731. Profilurile, ponderile inițiale, optimizarea, regula de calcul a ponderii clasei și alegerea pe tiparele absente la 5, 10, 20 și 40 de treceri rămân ca la v1. Citim separat aceleași teste și aceleași conversații de dezvoltare. Amprentele fișierelor care diferă față de v1 sunt mai jos.
+
+- `controls.json`  `644c0586a3bf99f6eba77babf1961118ed30aacbdc3d6afa40daafc900bb201d`
+- `labels.json`  `2d264d02077c130d4c5cb890f20c2b675f09a3c0312dd9250227929f113e5789`
+- `toolVSS.f32`  `825f2d2aceefa2f65939f72e3c1722d0580f5612e13670e3b1b6c59a12d85f3d`
+- `wireVSS.f32`  `4d48dc212b62cd058f3cfe9e9d0936517aceb65964386dfcf47d5f3dbfb566e5`
+
 ## Interviu v1 · înainte de antrenare · review 8 are prioritate
 
 Antrenăm acum ambele modele. Toolul cere fragmentul pentru o afirmație, iar la o deducție păstrează tura, fără citat. Corecția din R8 înlocuiește R7. Rularea istorică e separată.

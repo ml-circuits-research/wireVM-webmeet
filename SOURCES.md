@@ -17,7 +17,7 @@ Inventory of previously recorded sources. Listing a legacy dependency is not per
 | Open Psychometrics archives under local-data/webmeet-profile/sources | Rating and text validation in the old profile experiment | None. Do not load or retrain from the external directory. |
 | Hugging Face MiniLM | Embeddings for text_probe.py and the distinct profile experiment | None. A previously packaged encoder is in the repository. |
 | PersonaChat, EmpatheticDialogues | Earlier credibility conversation references | None. Historical records only. |
-| Qwen via pworker | Prior synthetic profile utterances and a dialogue judge | None in the released checkpoints. Keep prior labels and judgement records separate. |
+| Qwen via pworker | Prior synthetic utterances, a dialogue judge and named-pole ratings for the new interview | The interview uses offline Qwen4-35B-A3B labels for synthetic replies by two Codex agents. Raw ratings, prompts, job IDs and failures are in sop-llm-dataset/datasets/profiling/interview-v1. No calls from VSS at inference. |
 | external-data/wirevm | Legacy compression and reader panels in nlu-demo | None. Those old fixtures are unavailable to the current run. |
 | goal-to-tool, sop-knowledge-worlds, webmeet-dataset | Old documentation links and descriptions of the previous system | No checkout or retrieval. |
 | pro-formaliser, Natural Earth and other providers credited in the knowledge catalog licences | Provenance of previously assembled knowledge | The executor reads the packaged catalog and its licensed data from sop-llm-dataset. No live retrieval. |

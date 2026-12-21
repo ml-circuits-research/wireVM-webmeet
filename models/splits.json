@@ -58,6 +58,7 @@
       "transfer-016"
     ],
     "sealed": "Held by the reviewer. No access by the trainer.",
+    "controlsV2": "512 sampled training sessions per capability, select.py --varied, seed 731",
     "controls": "First 64 eligible train sessions per capability, as specified in models/profiling/interview/select.py"
   },
   "newConversations": [],

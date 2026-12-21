@@ -1,5 +1,6 @@
 """Freeze interview splits and original non-interview controls. No sealed cases."""
 from pathlib import Path
+import random
 import sys, json, runpy, os, contextlib, io
 from collections import Counter
 from hashlib import sha256
@@ -8,6 +9,8 @@ sys.path.insert(0,str(ROOT/'models/common/training'))
 from data import training_groups,PIN
 home=ROOT.parent/'sop-llm-dataset/datasets/profiling/interview-v1'
 out=Path(sys.argv[1])
+varied=sys.argv[2:]==['--varied']
+rng=random.Random(731)
 out.mkdir(parents=True,exist_ok=False)
 sys.argv=['pattern',os.devnull,os.devnull]
 with contextlib.redirect_stdout(io.StringIO()):
@@ -24,15 +27,25 @@ assert len(syntax)==sum(len(v['turns']) for v in visitors)
 seen=set()
 controls=[]
 groups=Counter()
+reservoir={}
 for group in training_groups(['diagram','profiling','knowledge'],['train']):
     if group[0]['source'] in PIN['weak_labels']:continue
     for r in group:seen.add(pattern(r['text']))
-    r=group[0]
+    r=rng.choice(group) if varied else group[0]
     if r.get('example')=='context':continue
     cap='diagram' if 'tool.draw-' in r['calls'] else 'knowledge' if 'tool.knowledge-' in r['calls'] else 'fact'
-    if groups[cap]>=64:continue
+    if not varied and groups[cap]>=64:continue
     groups[cap]+=1
-    controls.append(dict(source=r['source'],session=r['session'],turn=r['turn'],cap=cap,syntax=r['syntax'],input=digest(r['text'])))
+    item=dict(source=r['source'],session=r['session'],turn=r['turn'],cap=cap,syntax=r['syntax'],input=digest(r['text']))
+    if not varied:
+        controls.append(item)
+        continue
+    pool=reservoir.setdefault(cap,[])
+    if len(pool)<512:pool.append(item)
+    else:
+        j=rng.randrange(groups[cap])
+        if j<len(pool):pool[j]=item
+if varied:controls=[r for cap in sorted(reservoir) for r in reservoir[cap]]
 for v in visitors:
     assert len(v['reference'])==54 and all(1<=x<=5 for x in v['reference'].values())
     for t in v['turns']:
