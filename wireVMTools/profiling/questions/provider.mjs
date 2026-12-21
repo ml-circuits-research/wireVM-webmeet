@@ -10,7 +10,7 @@ import {need,argument,done,history,currentArgument,alias,subjectInfo,memberIDs,
   openQuestions,questionSubjects,questionState,updateQuestions} from './state.mjs'
 export {openQuestions,questionSubjects,questionState}
 
-export function questionsRequest(runtime,state,reading,text,base){
+export function questionsRequest(runtime,state,reading,_unused,base){
   const {host,lib}=runtime,s=questionState(runtime,state)
   const ledger=new Map(history(s.current).map(w=>[w.id,w]))
   const initial=[...(base.initial??[]),...openQuestions(runtime,s),...questionSubjects(runtime,s)]

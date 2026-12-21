@@ -57,7 +57,7 @@ function delta(host,before,batch,call,id,revision){
   return {outputs,removed}
 }
 
-export function bulkRequest(runtime,state,reading,text,base){
+export function bulkRequest(runtime,state,reading,_unused,base){
   const {host,lib}=runtime,{mem,published,inputs}=base
   const ordered=new Set(),removed=new Map(),summaries=[]
   const graph=openState(host,state)
@@ -102,7 +102,7 @@ export function bulkRequest(runtime,state,reading,text,base){
     flush()
     const op=call.type.slice('tool.draw-'.length)
     if(op==='list'){
-      const items=enumerate(inputs,mem,text,action.args.first,action.args.last)
+      const items=enumerate(inputs,mem,action.args.first,action.args.last)
       response=''
       return publish(call,[wire(id+'list','draw.list',ref('source',call.id),...items.map(k=>ref('item',k)))],[])
     }

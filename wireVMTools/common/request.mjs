@@ -20,7 +20,8 @@ export function expandedRequest(runtime,state,reading,text){
   }
   const {host,lib,parse}=runtime
   let tx=open(host,lib,parse,state,reading)
-  for(const {wrap} of extensions)tx=wrap(runtime,state,reading,text,tx)
+  // The fourth legacy slot stays empty. Extensions receive no user message.
+  for(const {wrap} of extensions)tx=wrap(runtime,state,reading,undefined,tx)
   const markers=[...tx.markers,...tx.initial??[]]
   const {enc,board}=modelInputs(lib,state,text,{state:tx.state,inputs:tx.inputs,markers})
   const observations=[],calls=[]
