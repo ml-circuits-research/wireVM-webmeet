@@ -24,11 +24,34 @@ Am citit integral [propunerea din ca087ee](https://github.com/ml-circuits-resear
 
 Din propunerea veche nu aș amâna folosirea lumii produse de model. Aș include de la început greșelile, refuzurile și reluările. O singură soluție de referință poate servi la antrenare. La evaluare trebuie acceptate și alte programe care produc efectul corect. O curbă plată nu dovedește singură că modelul e prea mic. Trebuie controlate citirea, meniul și starea disponibilă. Nu preiau exemplele de volum ca ținte.
 
-## Pasul 2 · Reproducere
+## Pasul 2 · Reproducere reușită
 
-În lucru. Compar toolVSS roles și wireVSS steps pe testul generat și pe cererile libere Sol. Păstrez starea fiecărui model între ture. Lumea de referință rămâne la evaluator. La o diferență caut prima cauză înainte de a continua.
+Aceleași ponderi și aceeași [notare după efect](history/experiments/compare/scoring.mjs). Ambele modele au decis singure. Am inspectat cazurile și diferențele. Sunt teste de dezvoltare. [Cazuri și surse](https://github.com/ml-circuits-research/nlu-demo/tree/102db18/benchmarks/webmeet/cases/continuity) · [programe](https://github.com/ml-circuits-research/nlu-demo/tree/102db18/benchmarks/webmeet/scripts/continuity) · [fișiere brute](https://github.com/ml-circuits-research/nlu-demo/tree/102db18/benchmarks/webmeet/results/continuity) · [numărătoare și hash-uri](https://github.com/ml-circuits-research/nlu-demo/blob/102db18/benchmarks/webmeet/results/continuity/summary.json).
 
-Am găsit o regresie la mutare. În frames.mjs un filtru ascundea săgeți, grupuri și selecția când apăreau anumite indicii despre persoane sau cunoștințe. L-am scos în 59bf46d. Etichetele de referință nu intră în predicție. Țin separat jurnalele dinainte și după. Verific și versiunea din 18 decembrie.
+| Model și test | 18 dec. | După mutare | După corecție |
+|---|---:|---:|---:|
+| toolVSS roles · desen din 14.959 | 11.532 | 11.467 | 11.532 · 77,09% |
+| wireVSS steps · desen din 14.959 | 12.615 | 12.554 | 12.615 · 84,33% |
+| toolVSS · dialog istoric din 14.013 | 9.592 | 9.580 | 9.592 · 68,45% |
+| wireVSS · dialog istoric din 14.013 | 8.575 | 8.578 | 8.575 · 61,19% |
+| toolVSS · Sol cu starea proprie din 515 | 52 | 52 | 52 · 10,10% |
+| wireVSS · Sol cu starea proprie din 515 | 53 | 53 | 53 · 10,29% |
+| toolVSS · Sol cu starea corectă furnizată | 154 | 157 | 154 din 515 |
+| wireVSS · Sol cu starea corectă furnizată | 140 | 138 | 140 din 515 |
+| toolVSS · toate cele 12 ture din 240 | 0 | fără rulare | 0 |
+| wireVSS · toate cele 12 ture din 240 | 0 | fără rulare | 0 |
+
+**Ce s-a stricat.** Un filtru introdus în frames.mjs ascundea săgeți, grupuri și selecția la anumite mesaje. L-am scos în 59bf46d. La „go ahead and call the arrow Open for me” ambele modele au primit înainte o tablă incompletă. În [toolVSS](https://github.com/ml-circuits-research/nlu-demo/blob/102db18/benchmarks/webmeet/results/continuity/full-state/first-differences-toolVSS.json) și [wireVSS](https://github.com/ml-circuits-research/nlu-demo/blob/102db18/benchmarks/webmeet/results/continuity/full-state/first-differences-wireVSS.json) se văd primele diferențe la desen, dialog și Sol cu starea furnizată. Pentru acele cazuri am comparat la fiecare decizie octeții intrării, apelurile și răspunsurile cu implementarea publicată în 915f6d1. Coincid după corecție. Egalitatea tuturor totalurilor nu demonstrează egalitatea fiecărui mesaj.
+
+Am folosit cele 66 de operații inițiale, inclusiv misc numai la reproducere, și limita de 12 apeluri. Schema editorului are hash-ul `bebf73305187518a532a2bcce03d4ed9a7c2acc4079443bd65eea052fa938f79`. Meniul are `f999d18dfa56de1bc2c94f208b5b1201f783af105b37343b39e2b2c24ae54e3d`. Arhiva runtime.zip este cea din 18 decembrie. Prima citire Sol nu a decodat corect arhiva. A doua a eșuat la înregistrarea unei stări goale. Am păstrat [încercările și celelalte erori de rulare](https://github.com/ml-circuits-research/nlu-demo/tree/102db18/benchmarks/webmeet/results/continuity/logs).
+
+**Unde pierdem.** În cele 240 de sesiuni, după primele șase tururi corecte, wireVSS a ales noduri greșite la conectare în 82 din 87, toolVSS în 30 din 34. La ștergere au ales obiectul greșit în toate cele cinci, respectiv patru sesiuni rămase. Instrumentul cerut era corect. Argumentele erau greșite.
+
+**Testele suplimentare.** La întrebări din bibliotecă toolVSS are 338/339 și wireVSS 319/339. La identitate au 624/780 și 742/780. Acestea sunt rezultate pe [exemplele generate și văzute](https://github.com/ml-circuits-research/nlu-demo/tree/102db18/benchmarks/webmeet/results/continuity/full-state). Nu măsoară conversația liberă sau estimarea axelor.
+
+**Ce face cu o lămurire.** În [analiza pe secvențe](https://github.com/ml-circuits-research/nlu-demo/blob/102db18/benchmarks/webmeet/results/continuity/clarifications.json), întrebarea și stocarea răspunsului sunt corecte la toolVSS în 143/150 și la wireVSS în 118/150. Când testul cere apoi același fapt, tot lanțul reușește în 104/119 și 84/119. Legătura cu un capăt lipsă este completată corect în 43/66 și 47/66. Cele 22 de întrebări generice de desen sunt ultimele din sesiune. Nu știm ce ar face după răspuns.
+
+**Ce m-ar putea flata în acest rezultat.** Exemplele generate seamănă cu cele din antrenare. Omul cere adesea explicit să fie întrebat. Sol cu starea furnizată șterge efectul greșelilor anterioare. Sol include doar cereri selectate, scrise de un agent, cu citire reușită. Niciun scor de aici nu îndeplinește ținta de demo. Ponderile au rămas neschimbate.
 
 Verific review.md la trecerea dintre pași și pe parcurs.
 
@@ -59,9 +82,9 @@ Fixăm volumele după cost și înainte de experiment. Comparăm ambele strategi
 
 ## Response to review 1
 
-- R1.1 · În lucru. Recuperare în wireVM-webmeet 06b29eb și sop-llm-dataset ee07484e. Organizare în nlu-demo bb7f90c. Reproduc comparația înainte de antrenare.
-- R1.2 · În lucru. 59bf46d restabilește starea completă. Folosesc contractul înghețat și verific reprezentarea față de nlu-demo 915f6d1.
-- R1.3 · done 06b29eb. Păstrăm istoricul. Descrierile peste limită, axele și întrebările compuse apar separat ca nesuportate. Eșecurile în lanț nu măsoară o editare independentă.
+- R1.1 · done nlu-demo 4c0dfc1, 279f159, 6c7daf3, 102db18. Recuperare în wireVM-webmeet 06b29eb și sop-llm-dataset ee07484e. Organizare în nlu-demo bb7f90c. Rezultatele complete sunt la pasul 2.
+- R1.2 · done 59bf46d, nlu-demo 6c7daf3. 59bf46d restabilește starea completă. Folosesc contractul înghețat și verific reprezentarea față de nlu-demo 915f6d1.
+- R1.3 · done 06b29eb și nlu-demo 4c0dfc1. Păstrăm istoricul. Descrierile peste limită, axele și întrebările compuse apar separat ca nesuportate. Eșecurile în lanț nu măsoară o editare independentă.
 - R1.4 · done 06b29eb. joint-v1 rămâne neantrenat. Rog reviewerul să comită scriptul de numărare a tiparelor pentru a putea publica aceeași măsură pe fiecare set.
 - R1.5 · Urmează la pasul 3, inclusiv proveniența etichetelor slabe și comparația cu și fără ele.
 - R1.6 · Inventarul este activ în 06b29eb. Controlul accesului la mesaj urmează la pasul 3.
