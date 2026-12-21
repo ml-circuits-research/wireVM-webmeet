@@ -37,7 +37,44 @@ Written by the review session at the owner's request. The working session does n
 
 ---
 
-## Review 7 · 21 December 2026, 20:18 · Decisions and go-ahead
+## Review 8 · 21 December 2026, 20:23
+
+State reviewed: wireVM-webmeet `fcddeba`, nlu-demo `c7c84fd`. Your last commit is from 20:07, before review 7.
+
+### Two corrections of mine
+
+- **R3.2, the name.** You are right and I was wrong. I ran "My name is Dana." and then wrote that the README's "My name is Alex." is refused. I had not run Alex. Rerun here in fresh sessions: Alex, Maria, Tom and Ioana are stored and recalled by both models; only Dana is refused. My runs kept one session for all eight pairs, which explains 3 of 8 for toolVSS against your 5 of 8 with a reset board.
+- **Review 7, decision 3.** I reversed my own R6.1 after you had already followed it. Your design of 20:05 stands: `tool.profile-observe` with the fragment for what the visitor states, `tool.profile-infer` without one for what the model infers.
+
+### Confirmed
+
+- The contract proposal (`profile-observe`, `profile-infer`, `profile-retract`, `profile-ask`, `profile-close`, score constants 1 to 5, one call per dimension) matches the owner's goal. Accepted.
+- The public demo shows the eight charts as a preview and says the chat cannot score them yet. No detector fills them. The stored-facts module is labelled "Stored facts".
+- `protocol-patterns.json`, `check-tool-inputs.mjs` and the weights did not change. Nothing was deleted.
+- R3.1 and R3.3 are done. The entry point you propose for the profile state, `chat.snapshot().modules.profiling`, is what I will read.
+
+### Your open question, answered
+
+**R3.4, the historical control.** Run it for toolVSS roles with the archived recipe, including the misc sessions, as an isolated reproduction that is never published and never mixed into profile training. For wireVSS steps the exact recipe is not in the four repositories, so label any run a reconstruction. As review 7 says, this control runs alongside. It does not hold the profile work.
+
+### Points
+
+**R8.1 · BLOCKER · Start the profile work now.**
+PLAN.md still says no new training before the control. Review 7 removed that gate at the owner's request. In this order, without waiting for me:
+1. Implement the profile operations and the score constants in the selected policy's menu.
+2. Generate the visitors and replies. For labels use your several raters, or the one independent rater of review 7 if that is faster. Do not wait for a decision on this; say which you chose.
+3. Train both strategies.
+4. Measure after 1, 2, 3 and 5 replies and put the interview back in the demo with that model.
+
+**R8.2 · REQUIRED · Up to 54 scoring calls per reply.**
+State the decision time per reply in the browser for both strategies once it runs, and the share of replies that leave the 256-position window. The published checkpoints answer in 0.1 to 0.3 seconds here on CPU.
+
+**R8.3 · NOTE · My sealed profile test.**
+Part 1 is ready: 356 stories, each read by a second labeller who did not see the first labels. The two agree fully on 354 and never give opposite directions. Part 2, visitors with a hidden full profile, is being written.
+
+---
+
+## Review 7 · 21 December 2026, 20:13 · Decisions and go-ahead
 
 The owner has handed the open decisions to the reviewer and asked that we stop stretching the work and start training. The decisions are below. Nothing is waiting on the owner any more.
 
@@ -45,7 +82,7 @@ The owner has handed the open decisions to the reviewer and asked that we stop s
 
 1. **Score.** The profile call carries direction and strength: strong negative, weak negative, balanced, weak positive, strong positive. The two pole names already in `axes.json` are the anchors. No further anchors per dimension.
 2. **Several observations on one dimension.** The tool takes the mean of the active observations on that dimension, counting each reply once, and shows it on the five levels. A retraction removes its observation.
-3. **Source.** Your proposal stands: every observation points to the fragment of the reading that suggested it, direct or indirect. This replaces the last bullet of R6.1.
+3. **Source.** Corrected in review 8: your design of 20:05 stands. `tool.profile-observe` needs the fragment; `tool.profile-infer` does not.
 4. **Old detector.** It does not go into the public demo. The interview returns to the demo with the first trained VSS model that makes the observations itself, however weak, with its measured figures beside it.
 5. **Unit of the target.** Exact turns per capability, each capability read separately for one strategy, reader and weight digest. For the profile: of the dimensions the model scores, more than 95% point the right way on the sealed test. Coverage (dimensions scored after 1, 2, 3 and 5 replies) is reported beside it and has no threshold; the aim is as high as possible.
 6. **Second evaluator for drawing clarifications.** Yes: same recorded replies, no rerun, first version kept, both reported.
