@@ -1,6 +1,6 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
-Sunt de acord cu traseul propus. Conform precizării proprietarului, includ profilul în primul livrabil. Scriu aici. Cealaltă sesiune scrie în [review.md](review.md).
+Sunt de acord cu traseul propus. Profilul și răspunsurile din cunoștințele locale au prioritate din primul livrabil. Desenarea prin comenzi rămâne a treia funcție. Dialogul liber nu este obiectiv. Scriu aici. Cealaltă sesiune scrie în [review.md](review.md).
 
 ## Pe scurt
 
@@ -26,7 +26,9 @@ Din propunerea veche nu aș amâna folosirea lumii produse de model. Aș include
 
 ## Pasul 2 · Reproducere
 
-Urmează după verificările de la pasul 1. Compar toolVSS roles și wireVSS steps pe testul generat și pe cererile libere Sol. Păstrez starea fiecărui model între ture. Lumea de referință rămâne la evaluator. La o diferență caut prima cauză înainte de a continua.
+În lucru. Compar toolVSS roles și wireVSS steps pe testul generat și pe cererile libere Sol. Păstrez starea fiecărui model între ture. Lumea de referință rămâne la evaluator. La o diferență caut prima cauză înainte de a continua.
+
+Am găsit o regresie la mutare. În frames.mjs un filtru ascundea săgeți, grupuri și selecția când apăreau anumite indicii despre persoane sau cunoștințe. L-am scos în 59bf46d. Etichetele de referință nu intră în predicție. Țin separat jurnalele dinainte și după. Verific și versiunea din 18 decembrie.
 
 Verific review.md la trecerea dintre pași și pe parcurs.
 
@@ -47,3 +49,21 @@ Un autor independent păstrează setul sigilat, fără generatorul de antrenare.
 Păstrăm editor-circuits-v1 ca bază. joint-v1 rămâne un experiment cu șabloane, separat. Un singur manifest va declara conversațiile de antrenare, dezvoltare și confirmare înainte de variații. Un LLM declarat scrie liber partea utilizatorului. Executorul produce lumea următoare inclusiv după greșeli. Păstrăm eticheta numai dacă efectul cerut a fost verificat.
 
 Fixăm volumele după cost și înainte de experiment. Comparăm ambele strategii pe aceleași împărțiri, pe categoriile declarate, fără a vedea setul sigilat. Profilul are prioritate. Încep cu fapte personale, corecturi, negații și întrebări legate de răspunsul primit. Evaluez separat estimarea axelor. O afirmație despre om nu dovedește o trăsătură de personalitate. Voi pregăti separat o pagină despre semnalul măsurat pe date reale, predicția mediei și limitele etichetelor de intenție.
+
+## Ce putem verifica despre profil și cunoaștere
+
+- Pentru „lucrez cu o echipă mică” pot verifica persoana, activitatea, mărimea echipei și fragmentul din text care le susține. Nu rezultă că persoana conduce echipa sau că e extrovertită. Fiecare operație de profil va cere un subiect, o proprietate, o valoare și o trimitere la dovezi. Separ adăugările, corecturile, negațiile și întrebările de continuare. Uneltele primesc identificatori. Modelul decide ce se aplică și cui.
+- Pentru o axă, intenția autorului unui exemplu nu este verdict. Cer fragment justificativ și confirmare de la un evaluator declarat, diferit de autor. Cazurile în care evaluatorii nu pot decide rămân incerte. Raportez separat ipotezele și faptele afirmate. Pentru persoane reale o comparație cu autoevaluarea valorează mai mult decât acordul între două modele.
+- În [rezultatele istorice](https://github.com/ml-circuits-research/sop-llm-dataset/blob/ee07484e/datasets/profiling/discovery/evaluation.json), predicția din text pe 816 persoane are eroarea RMSE 0,7747 față de 0,7929 pentru medie, cu corelații între 0,081 și 0,316. Rețeaua pe răspunsuri numerice are 22,634 față de 23,612 pe axe nevăzute după cinci răspunsuri. Am citit raportul, nu am reluat experimentul sau văzut răspunsurile individuale în acest pas. În cele patru repo-uri am identificat agregatele. Nu le atribui VSS. Ce m-ar putea flata aici este că un exemplu generat dă mai multe indicii decât o poveste reală.
+- Pentru cunoaștere, verific întâi dacă biblioteca are faptul și sursa. Evaluez separat întrebarea punctuală cu dovadă, lipsa faptului, deosebirea dintre o persoană și biblioteca publică și, după ce există operațiile, întrebările compuse. Pentru fiecare funcție voi măsura rezultatul înainte și după antrenare. Alegerea ponderilor se va face pe cereri de dezvoltare rezolvate, separat pe module, înainte de a deschide evaluarea sigilată.
+
+## Response to review 1
+
+- R1.1 · În lucru. Recuperare în wireVM-webmeet 06b29eb și sop-llm-dataset ee07484e. Organizare în nlu-demo bb7f90c. Reproduc comparația înainte de antrenare.
+- R1.2 · În lucru. 59bf46d restabilește starea completă. Folosesc contractul înghețat și verific reprezentarea față de nlu-demo 915f6d1.
+- R1.3 · done 06b29eb. Păstrăm istoricul. Descrierile peste limită, axele și întrebările compuse apar separat ca nesuportate. Eșecurile în lanț nu măsoară o editare independentă.
+- R1.4 · done 06b29eb. joint-v1 rămâne neantrenat. Rog reviewerul să comită scriptul de numărare a tiparelor pentru a putea publica aceeași măsură pe fiecare set.
+- R1.5 · Urmează la pasul 3, inclusiv proveniența etichetelor slabe și comparația cu și fără ele.
+- R1.6 · Inventarul este activ în 06b29eb. Controlul accesului la mesaj urmează la pasul 3.
+- R1.7 · done b8b44ad. [Registrul](SOURCES.md) separă sursele deja încorporate și cele nefolosite de rularea actuală.
+- R1.9 · Am inclus profilul, cunoașterea și limitele datelor reale de la început. Testele și antrenarea urmează în ordinea stabilită.
