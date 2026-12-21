@@ -1,0 +1,62 @@
+{
+  "common/knowledge-context.mjs": [
+    "/\\s+/gu"
+  ],
+  "common/parser.mjs": [
+    "/^[A-Za-z_][A-Za-z0-9_-]*(?:\\.[A-Za-z0-9_][A-Za-z0-9_-]*)*$/",
+    "/^(?:(?:[A-Za-z_][A-Za-z0-9_-]*(?:\\.[A-Za-z0-9_][A-Za-z0-9_-]*)*)?::)?[A-Za-z_][A-Za-z0-9_-]*(?:\\.[A-Za-z0-9_][A-Za-z0-9_-]*)*$/",
+    "/[\"\\\\\\n]/g",
+    "/[\\u0000-\\u001f]/g",
+    "/^[0-9a-fA-F]{4}$/"
+  ],
+  "common/registry.mjs": [
+    "/^[a-z][a-z0-9-]*$/"
+  ],
+  "common/sop-world-instance.mjs": [
+    "/^[^?$@#\"\\s]\\S*$/",
+    "/^[+-]?(?:\\d+\\.?\\d*|\\.\\d+)(?:[eE][+-]?\\d+)?$/"
+  ],
+  "common/state.mjs": [
+    "/^obj[1-9]\\d*$/",
+    "/^e[1-9]\\d*$/",
+    "/^e[1-9]\\d*$/",
+    "/^-?\\d+,-?\\d+( -?\\d+,-?\\d+)*$/",
+    "/[ ,]/"
+  ],
+  "common/vm.mjs": [
+    "/\\s+/",
+    "/^tool\\.[a-z-]+$/",
+    "/^([a-z]+)=\\$([A-Za-z0-9_.-]+)$/"
+  ],
+  "common/wires.mjs": [
+    "/[a-z0-9]/i",
+    "/\\s+/u",
+    "/^[.,;:!?()\\[\\]{}\"‘’“”]+|[.,;:!?()\\[\\]{}\"‘’“”]+$/gu"
+  ],
+  "diagram/bulk/actions.mjs": [
+    "/^[+-]?\\d+$/u"
+  ],
+  "diagram/intent.mjs": [
+    "/^[aeiou]/i"
+  ],
+  "diagram/scene.mjs": [
+    "/^[+-]?(?:\\d+\\.?\\d*|\\.\\d+)(?:e[+-]?\\d+)?$/i",
+    "/[\\p{C}\\p{Zl}\\p{Zp}]/u",
+    "/\\p{C}/u",
+    "/^-?\\d+,-?\\d+( -?\\d+,-?\\d+)*$/",
+    "/[ ,]/"
+  ],
+  "diagram/svg.mjs": [
+    "/../g",
+    "/../g",
+    "/<g id=\"(obj\\d+)\" data-kind=\"(\\w+)\"([^>]*)>([\\s\\S]*?)<\\/g>/g",
+    "/<g data-kind=\"bar\" data-label=\"([^\"]*)\" data-value=\"([^\"]*)\">/g"
+  ],
+  "misc/reply.mjs": [
+    "/ +(?=@[a-zA-Z0-9_.-]+ syntax\\.)/g"
+  ],
+  "profiling/facts.mjs": [
+    "/\\{(\\w+)\\}/g",
+    "/^[aeiou]/i"
+  ]
+}

@@ -37,7 +37,7 @@ export function registry(modules){
     guidance:modules.map(m=>m.guidance).filter(Boolean).join('\n'),
     examples(blank=false){
       return modules.flatMap(({name,label,examples,emptyExamples})=>
-        ((blank?emptyExamples:null)??examples??[]).map(text=>({name,label:label??name,text})))
+        ((blank?emptyExamples:null)??examples??[]).map(example=>({name,label:label??name,text:example})))
     },
     snapshot(session){
       return Object.fromEntries(modules.filter(m=>m.snapshot).map(m=>[m.name,m.snapshot(session)]))
