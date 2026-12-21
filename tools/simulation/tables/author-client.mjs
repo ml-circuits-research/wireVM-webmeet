@@ -17,12 +17,12 @@ async function send(path,body,tags={}){
   }
   return res.json()
 }
-export async function openWriter(folder,total,cap){
+export async function openWriter(folder,total,cap,options={}){
   const {id}=await send(root,{kind:'external',purpose,name:'training-interview-branches',total,priority:'normal',upstreams:[upstream]})
   assert.match(id,/^job-[A-Za-z0-9-]+$/)
   const tags={'x-pworker-job':id,'x-pworker-purpose':purpose,'x-pworker-cache':'off','x-pworker-priority':'normal','x-pworker-no-fallback':'1'}
   return {id,model,upstream,async complete({system,text},visitor){
-    const body={model,system,messages:[{role:'user',content:text}],max_tokens:cap,stream:false}
+    const body={model,system,messages:[{role:'user',content:text}],max_tokens:cap,stream:false,...options}
     const log={visitor,request:digest(JSON.stringify(body))}
     try{
       const data=await send('/u/'+upstream+'/v1/messages',body,tags)

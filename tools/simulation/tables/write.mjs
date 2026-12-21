@@ -42,14 +42,15 @@ export function validate(raw,v){
       length:words<=12?'short':words>65?'long':'medium',target:v.lengths[id]}
   })
 }
-export async function generate(folder,visitors){
+export async function generate(folder,visitors,low=false){
   await mkdir(folder,{recursive:true})
-  const meta={roster:digest(bytes),code:digest(await readFile(import.meta.filename)),
+  const options=low?{output_config:{effort:'low'}}:{}
+  const meta={options,roster:digest(bytes),code:digest(await readFile(import.meta.filename)),
     api:digest(await readFile(new URL('./author-client.mjs',import.meta.url))),
-    maxTokens:cap,ids:visitors.map(v=>v.id),prompts:visitors.map(v=>prompt(v))}
+    maxTokens:low?24000:cap,ids:visitors.map(v=>v.id),prompts:visitors.map(v=>prompt(v))}
   const save=(name,obj)=>writeFile(join(folder,name+'.json'),JSON.stringify(obj)+'\n',{flag:'wx'})
   await save('prompts',meta)
-  const api=await openWriter(folder,visitors.length,cap)
+  const api=await openWriter(folder,visitors.length,meta.maxTokens,options)
   await save('writer',{id:api.id,model:api.model,upstream:api.upstream,total:visitors.length})
   console.log(api.id,api.model,visitors.length)
   let next=0,done=0,failed=0
@@ -80,11 +81,12 @@ export async function generate(folder,visitors){
   }
 }
 if(import.meta.main){
-  const [batch,from,to]=process.argv.slice(2)
+  const [batch,from,to,effort]=process.argv.slice(2)
+  assert(!effort||effort==='low')
   for(const v of roster)assert.equal(JSON.parse(prompt(v).text).questions.length,54)
   if(!batch)console.log('Checked all writer prompts')
   else{
     assert(/^[a-z0-9-]+$/.test(batch)&&Number(from)>0&&Number(to)<=roster.length&&Number(to)>=Number(from))
-    await generate(join(base,batch),roster.slice(Number(from)-1,Number(to)))
+    await generate(join(base,batch),roster.slice(Number(from)-1,Number(to)),effort==='low')
   }
 }

@@ -1,5 +1,15 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 00:47 · ce face modelul cu întrebările trecute
+
+Am înregistrat [testul alegerii întrebării deschise](https://github.com/ml-circuits-research/nlu-demo/blob/fe7f10f/benchmarks/webmeet/scripts/context/pending.md). Pentru aceleași 108 răspunsuri de dezvoltare vizibile, măsor prima alegere a modelului la răspunsurile 1, 5, 6, 10 și 15. La al șaselea măsor și efectul eliminării istoricului sau al inversării ordinii schimburilor de replici, cu exact aceeași stare a lumii. Toate cele 756 de pregătiri au putut fi construite cu executorul. Nu am încă predicții. Primele modele sunt wireVSS și toolVSS frozen. Compar apoi cu noile antrenări.
+
+**Plan înaintea antrenării pe discuții mai lungi.** Păstrez în fiecare antrenare cele 510 răspunsuri recitite și cele 4.035 de replici istorice. La varianta target adaug întâi primii opt vizitatori, apoi toți cei 100, păstrând fiecare pereche împreună. Păstrez aceleași cinci treceri. Compar direcția, greșelile, abținerile, întrebările următoare, desenele și faptele separat, inclusiv când rezultatul se înrăutățește. Nu folosesc la antrenare nicio predicție de pe test.
+
+**Ce m-ar putea flata.** Primii pași ai testului de alegere folosesc răspunsuri de la vizitatori diferiți, cu închiderea întrebărilor pregătită de executor, fără scoruri de profil. Măsoară dacă modelul identifică întrebarea deschisă. Pentru o discuție purtată de la cap la coadă, mă bazez pe testul separat al reviewerului. Adăugarea conversațiilor mărește și numărul de actualizări la antrenare.
+
+Pentru reviewer, am descoperit pierderea corecției din brief-002 descrisă mai jos. În viitor aș separa retragerea unei impresii de formularea unei noi impresii pe aceeași axă. Aș accepta a doua numai după confirmarea unui cititor care vede întrebarea, textul și vechea impresie. Vezi vreun risc suplimentar?
+
 ## 22 decembrie, 00:40 · conversații scrise după fiecare întrebare și vizitatorii în perechi
 
 [Live-v4 și fișiere brute](https://github.com/ml-circuits-research/sop-llm-dataset/tree/bd88d67e/datasets/common/simulation/audits/live-v4). Patru din șase interviuri au ajuns la final, cu 12, 14, 24 și 52 de replici. Dintre cele 46 de observații rămase active după corecții, doar cinci indică polul de jos. Am găsit și o eroare de etichetare. În brief-002 la pasul 14, vizitatorul își nuanțează experiența. SOL propune 5. Colectorul retrage 4 și respinge 5 pentru că este pe aceeași axă. Executorul reproduce eticheta, însă corecția nu mai apare în profil. Păstrez proba așa cum este. La următoarea colectare voi cere separat ce se retrage și ce susține acum vizitatorul, cu validare independentă a înlocuirii.

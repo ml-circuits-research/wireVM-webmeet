@@ -24,7 +24,8 @@ const {runtime}=await openModel(mode,{weights:false,observer:observer(arm)})
 const base=await policy(runtime,arm)
 const codec=encoder(base)
 const convert=translator(runtime.lib)
-const agreed=['agreed','target','complete'].includes(corpus)
+const tableSize=({tables8:8,tables100:100})[corpus]
+const agreed=!!tableSize||['agreed','target','complete'].includes(corpus)
 const dir=join(home,agreed?'batches/consensus-v1':'batches/profile-v1')
 const raw=gunzipSync(await readFile(join(dir,'records.jsonl.gz')))
 const manifest=JSON.parse(await readFile(join(dir,'manifest.json')))
@@ -57,8 +58,42 @@ if(corpus==='mixed'){
   }
   assert.equal(sessions.length,107)
 }
+const scheduledCount=sessions.length
+const tableShas={}
+if(tableSize){
+  const known=new Set()
+  for(const suffix of tableSize===8?['008']:['008','092']){
+    const dir=join(home,'batches','tables-v1-'+suffix)
+    const m=JSON.parse(await readFile(join(dir,'manifest.json')))
+    assert(m.source==='tables-v1'&&m.split==='train'&&m.policyDecisions===false&&m.arm==='frozen')
+    assert.equal(m.roster,'46d56076307dee36feb6984dd84e0dc43ba8e9da25e3ecb4daaad657c5de5e6d')
+    const original=await readFile(join(home,'tables/tables-v1','group-'+suffix,'verified.jsonl'))
+    assert.equal(digest(original),m.input)
+    const bytes=await readFile(join(dir,'records.jsonl.gz'))
+    tableShas[suffix]=digest(bytes)
+    const replay=gunzipSync(bytes)
+    assert.equal(digest(replay),m.sha256)
+    const lines=replay.toString().trimEnd().split('\n')
+    assert.equal(lines.length,m.reports.length)
+    for(const [i,line] of lines.entries()){
+      const r=m.reports[i],s=JSON.parse(line)
+      assert.equal(digest(line),r.hash)
+      assert(r.accepted&&s.accepted&&s.split==='train'&&r.visitor===s.visitor&&s.turns.length===r.turns)
+      for(const t of s.turns){
+        const id=s.visitor+'/'+t.open.axis
+        assert(!known.has(id),'Duplicate visitor answer in training')
+        known.add(id)
+      }
+      sessions.push(s)
+      index.push(s.turns.map(t=>t.steps.map(x=>x.call)))
+    }
+    assert.equal(m.summary.turns+m.summary.failed,Number(suffix)*54)
+  }
+  const ids=new Set(sessions.slice(scheduledCount).map(s=>s.visitor))
+  assert.deepEqual(Array.from(ids).sort(),Array.from({length:tableSize},(_,i)=>'table-'+String(i+1).padStart(3,'0')))
+}
 const complete=sessions.flatMap(s=>s.turns.map(t=>agreed&&t.complete===true))
-console.log(JSON.stringify({...codec.header,index,complete,openType:base.lib.config.classes.indexOf('profile.open-reading')}))
+console.log(JSON.stringify({...codec.header,index,complete,tableShas,openType:base.lib.config.classes.indexOf('profile.open-reading')}))
 async function one(active,state,syntax,calls,stored){
   const tx=request(active,state,sentences(syntax)),targets=[]
   const config=active.lib.config
@@ -87,7 +122,8 @@ try{
     const rows=[]
     if(q.visitor!==undefined){
       const s=sessions[q.visitor]
-      const available=agreed?[policyConfig.bank.find(a=>a.question===s.turns[0].open.prompt)]:
+      const scheduled=agreed&&q.visitor<scheduledCount
+      const available=scheduled?[policyConfig.bank.find(a=>a.question===s.turns[0].open.prompt)]:
         s.seed.map(id=>policyConfig.bank.find(a=>a.id===id))
       const active=await policy(runtime,arm,available)
       const tools=active.interview
@@ -95,7 +131,7 @@ try{
       let state={...start(initial([])),interview:world,interviewView:tools.snapshot(world)}
       for(const t of s.turns){
         assert.equal(state.interviewView.questions.at(-1).prompt,t.open.prompt)
-        if(agreed){
+        if(scheduled){
           assert.equal(typeof t.complete,'boolean')
           available.splice(0,available.length,policyConfig.bank.find(a=>a.question===t.response))
         }

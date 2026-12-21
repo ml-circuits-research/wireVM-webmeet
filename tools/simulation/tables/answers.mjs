@@ -1,6 +1,6 @@
 // Reconstruct a shuffled anonymous reading order from the archived writer logs.
 // Use a per-visitor permutation and interleave visitors before grouping for SOL.
-import {readFile,writeFile} from 'node:fs/promises'
+import {readFile,writeFile,readdir} from 'node:fs/promises'
 import {join} from 'node:path'
 import assert from 'node:assert/strict'
 import {digest} from '../../interview/sol.mjs'
@@ -25,7 +25,7 @@ function recover(raw,v){
 const hash=obj=>digest(JSON.stringify(obj))
 const json=async path=>JSON.parse(await readFile(path))
 const lines=async path=>(await readFile(path,'utf8')).trim().split('\n').filter(Boolean).map(JSON.parse)
-export async function order(folder){
+async function single(folder){
   const req=await json(join(folder,'prompts.json'))
   const api=await json(join(folder,'writer.json'))
   const raw=await lines(join(folder,api.id+'.author.jsonl'))
@@ -39,7 +39,7 @@ export async function order(folder){
     const r=raw.find(r=>r.visitor===id)
     assert(r&&item.i===i&&item.id===id)
     const {system,text}=req.prompts[i]
-    assert.equal(r.request,hash({model:api.model,system,messages:[{role:'user',content:text}],max_tokens:req.maxTokens,stream:false}))
+    assert.equal(r.request,hash({model:api.model,system,messages:[{role:'user',content:text}],max_tokens:req.maxTokens,stream:false,...req.options}))
     if(r.error){assert(item.error);failed.push(id);continue}
     assert.equal(api.model,r.model)
     assert.equal(r.stop,'end_turn')
@@ -56,6 +56,29 @@ export async function order(folder){
     }else assert.deepEqual(validate(r.raw,v),answers)
     stacks.push(answers.map(a=>({...a,visitor:id})).sort((a,b)=>hash([731,id,a.id]).localeCompare(hash([731,id,b.id]))))
   }
+  return {stacks,failed,recovered}
+}
+export async function order(folder){
+  const stacks=[],tried=new Set(),recovered=[]
+  const collection=(await readdir(folder)).includes('selection.json')
+  const sources=collection?await json(join(folder,'selection.json')):null
+  const folders=collection?sources.writers.map(name=>{
+    assert(/^[a-z0-9-]+$/.test(name))
+    return join(base,name)
+  }):[folder]
+  for(const source of folders){
+    const data=await single(source)
+    data.failed.forEach(id=>tried.add(id))
+    for(const stack of data.stacks){
+      const id=stack[0].visitor
+      assert(!stacks.some(s=>s[0].visitor===id),'Do not choose between two valid completions')
+      tried.add(id)
+      stacks.push(stack)
+    }
+    recovered.push(...data.recovered)
+  }
+  if(collection)assert.deepEqual([...tried].sort(),sources.ids)
+  const failed=[...tried].filter(id=>!stacks.some(s=>s[0].visitor===id))
   stacks.sort((a,b)=>hash([731,a[0].visitor]).localeCompare(hash([731,b[0].visitor])))
   const rows=Array.from({length:54},(_,i)=>stacks.map(s=>s[i])).flat()
   const seen=new Set(rows.map(r=>r.visitor+'/'+r.id))
@@ -83,7 +106,7 @@ if(import.meta.main){
   const summary={failed,recovered,answers:rows.length,totals:lengthSummary(rows)}
   console.log(summary)
   if(mode==='rate'){
-    assert(rows.length)
+    assert(rows.length&&!failed.length,'Only blind-read complete matched groups')
     const inputs=rows.map(({question,reply,id})=>({question,reply,id}))
     await writeFile(join(folder,'anonymous-order.json'),JSON.stringify({...summary,
       keys:rows.map(({visitor,id})=>[visitor,id]),input:hash(inputs)})+'\n',{flag:'wx'})
