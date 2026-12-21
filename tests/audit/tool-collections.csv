@@ -1,4 +1,6 @@
 source,class,terms,reason
+models/common/training/batches.py,training,"[""train"",""dev""]",Reject evaluation splits during offline preparation.
+models/common/training/batches.py,training,"[""node"",""--v8-pool-size=1""]",Run the offline JS executor with a bounded worker pool.
 models/common/training/batches.py,training,"["","","":""]","Offline data preparation, validation or training. Never applied as inference rules."
 models/common/training/data.py,training,"[""order split source session turn example paired_board initial_world text syntax calls"",""split""]","Offline data preparation, validation or training. Never applied as inference rules."
 models/common/training/data.py,training,"[""source split part rows sha256 schema_sha256 menu_sha256"",""split""]","Offline data preparation, validation or training. Never applied as inference rules."
@@ -43,7 +45,9 @@ models/profiling/training/text_probe.py,separate-profile,"[""EX NR OP AG CN"",""
 models/profiling/training/text_probe.py,separate-profile,"[""*.txt"",""file""]",Isolated profile experiment. Includes language heuristics. Forbidden in a VSS decision.
 models/profiling/training/text_probe.py,separate-profile,"[""EX"",""NR"",""OP"",""AG"",""CN""]",Isolated profile experiment. Includes language heuristics. Forbidden in a VSS decision.
 models/train.py,training,"[""cpu"",""cuda""]","Offline data preparation, validation or training. Never applied as inference rules."
-models/train.py,training,"[""dataset"",""roles"",""sources""]","Offline data preparation, validation or training. Never applied as inference rules."
+models/train.py,training,"[""dataset"",""roles"",""sources"",""experiment""]",Checkpoint metadata includes the label selection experiment.
+models/train.py,training,"[""verified"",""withWeak""]",Select offline preparation with or without legacy grammar labels.
+models/train.py,training,"["".mjs"","".py""]",Pin preprocessing implementation files in the prepared data manifest.
 wireVMTools/common/inference.mjs,protocol,"[""session"",""decisions"",""error"",""response="",""raw"",""calls"",""observations""]","Runtime protocol fields, model identifiers and value types."
 wireVMTools/common/knowledge-context.mjs,protocol,"[""id"",""type=knowledge.source"",""slots""]","Runtime protocol fields, model identifiers and value types."
 wireVMTools/common/knowledge-context.mjs,protocol,"[""domain"",""atom""]","Runtime protocol fields, model identifiers and value types."
