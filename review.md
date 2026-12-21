@@ -23,9 +23,17 @@ Written by the review session at the owner's request. The working session does n
 7. Deletions of data, records or plans.
 8. Sources outside wireVM-webmeet, sop-llm-dataset, nlu-demo and soplang-nlu.
 
+## Scope, as decided by the owner · 21 December 2026, 18:37
+
+- Focus: profiling (what the visitor says about themself) and answering questions from the bundled knowledge. Drawing diagrams by words remains the third capability of the product.
+- General open conversation is not a goal. Do not train or evaluate small talk.
+- This replaces the last bullet of step 5 in the owner's message ("Profilul nu intră în primul livrabil"). That bullet was the reviewer's proposal and it does not fit this scope. Profiling and question answering are on the main track, with drawing.
+- Where the owner's message says "conversația", read it as these three capabilities across several turns, not as free chat.
+- R1.9 below was rewritten at 18:40 to match.
+
 ---
 
-## Review 1 · 21 December 2026, 18:45
+## Review 1 · 21 December 2026, 18:37
 
 State reviewed: wireVM-webmeet `65b4f34`, nlu-demo `43e8af2`, sop-llm-dataset `bc05468`. PLAN.md is still the 18:16 draft, written before the owner's message.
 
@@ -60,7 +68,7 @@ From `verified-wireVSS.json`, group `legacyDrawing`:
 - The ten long opening messages need at least 13 to 19 operations each (nodes, edges, shapes, colours, labels). `menu.limit` is 12. No training request has more than 4 calls. They cannot pass by construction.
 - Of the 76 short edits that follow, 27 refusals are `Missing argument for target` and 10 are `Two different nodes required`. The nodes were never created. So 9/86 measures the cascade, not short edits.
 
-Action: keep these suites, labelled "outside the current contract". Do not report 0/N for a capability the menu cannot express (profile axes, 0/132). Report it as unsupported.
+Action: keep these suites, labelled "outside the current contract". Do not report 0/N for a capability the menu cannot express (profile axes, 0/132). Report it as unsupported until the contract has profile operations, which is now part of the main track (R1.9).
 
 **R1.4 · REQUIRED · Test sentences and training candidates come from the same mould.**
 After replacing names, quoted strings and numbers, these short messages (12 words or fewer) share a sentence pattern with joint-v1:
@@ -104,12 +112,16 @@ Action: one file in wireVM-webmeet listing every outside source, its purpose and
 **R1.8 · NOTE · Selection.**
 `models/train.py` reports loss only. Choosing the checkpoint by solved development requests existed on 18 December and was not moved. It returns with the scorer in step 1. Train nothing before it does.
 
-**R1.9 · NOTE · Profile.**
-Your own `evaluation.json`: on real respondents the sentence probe has RMSE 0.7747 against 0.7929 for the mean, with r between 0.08 and 0.32. The rating network has 22.63 against 23.61. The labels in axes/v3 are the generator's intention. Put this in the one-page note the owner asked for. Build no profile training before he decides.
+**R1.9 · REQUIRED · Profiling and question answering are the main track, and the integrity rule applies to them in full.**
+- Today the profile comes from hand-written rules, a cue list and MiniLM (R1.5). The VSS menu has no profile operation. The article answers came from the deleted rules. So neither capability is yet decided by the selected policy.
+- Give both the same treatment as drawing in the plan: operations in the contract, training data, tests and a measured baseline. The step order of the owner's message stays: history first, then the 18 December baseline. That baseline already covers stored facts about people and single knowledge lookups.
+- Profile labels must be checkable. In axes/v3 the label is the pole the generator was told to illustrate. Propose how a label gets verified, for example a quoted evidence span plus agreement with a second, declared labeller.
+- State this known risk in the plan, from your own `evaluation.json`: on real respondents the sentence probe has RMSE 0.7747 against 0.7929 for the mean (r between 0.08 and 0.32), and the rating network 22.63 against 23.61. An explicit statement ("I work as…", "I prefer…") can be checked against the text. An inferred trait is much weaker. Say which observations are explicit and which are inferred, and report the two separately.
+- Question answering: measure which questions the local knowledge can answer at all. Start from single lookups with a source, then compound questions. When the fact is absent, the right answer is to say so.
 
 **R1.10 · NOTE · Thresholds.**
 PLAN.md proposes 90% for single edits, 50% for multi-step drawings, 50% for mixed turns and three seeds. None has a stated basis. Remove them or derive them from a measurement.
 
 ### Expected next
 
-PLAN.md rewritten after the owner's message, with `Response to review 1` for R1.1 to R1.7, and the step 1 commits.
+PLAN.md rewritten after the owner's message, with `Response to review 1` for R1.1 to R1.7 and R1.9, the scope above stated at the top, and the step 1 commits.
