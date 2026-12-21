@@ -37,6 +37,18 @@ for(const key of (await readdir(join(home,'batches'))).sort()){
     await account(rater,'gpt-6.2-sol','training rater')
   }
 }
+const calibration={}
+const base=join(home,'calibration')
+for(const key of (await readdir(base)).sort()){
+  const folder=join(base,key)
+  const names=(await readdir(folder)).sort()
+  if(!names.includes('comparison.json'))continue
+  const {id}=await json(join(folder,'comparison.json'))
+  await account(id,'gpt-6.2-sol','question-conditioned training rater')
+  const files={}
+  for(const name of names)files[name]=digest(await readFile(join(folder,name)))
+  calibration[key]={id,files}
+}
 const authors={}
 for(const f of (await readdir(join(home,'authors'))).sort())authors[f]=digest(await readFile(join(home,'authors',f)))
 const stats={version:1,split:'train',trainingSplit:'wireVM-webmeet/models/splits.json',fictional:true,
@@ -44,9 +56,9 @@ const stats={version:1,split:'train',trainingSplit:'wireVM-webmeet/models/splits
   sources:'../../profiling/interview-v6/adaptive',reader:(await json(join(source,'job-136da51bf6c5.json'))).reader,
   assignment:'An adaptive visitor keeps its training split in every derivative. No assembled replay is a completed live simulation.',
   authoring:'Opus and Qwen are the recorded interview authors. Codex wrote the offline sketch checks, scenarios and training fact selections. Opus writes each fresh live message and specifies its intended drawing effects.',
-  labels:'SOL sees the current reply without the private brief. Retain agreement on an intended direction. Direct labels require a matching source wire. Knowledge effects use the pinned training program. Every retained trajectory executes in the VM.',
+  labels:'SOL sees the current reply without the private brief. The question calibration adds the actual preceding prompt. Retain agreement on an intended direction. Direct labels require a matching source wire. Knowledge effects use the pinned training program. Every retained trajectory executes in the VM.',
   costNote:'USD is the pworker meter. A zero for Opus does not establish that the provider charged nothing. Not a billing statement.',
-  meterUSD:Object.values(jobs).reduce((s,j)=>s+j.usd,0),jobs,authors,batches}
+  meterUSD:Object.values(jobs).reduce((s,j)=>s+j.usd,0),jobs,authors,batches,calibration}
 const report=JSON.stringify(stats,null,2)+'\n'
 if(process.argv.includes('--write'))await writeFile(join(home,'manifest.json'),report)
 else if(await readFile(join(home,'manifest.json'),'utf8')!==report)throw Error('Provenance differs')
