@@ -1,0 +1,2236 @@
+{
+  "targets": 672557,
+  "unique": 50796,
+  "roles": 55971,
+  "counts": {
+    "train/all": {
+      "total": 8668,
+      "known": 6692,
+      "sameRole": 6357,
+      "distinct": 2051,
+      "distinctKnown": 817
+    },
+    "train/verb": {
+      "total": 1465,
+      "known": 1054,
+      "sameRole": 1021,
+      "distinct": 566,
+      "distinctKnown": 280
+    },
+    "train/contentSlots": {
+      "total": 6886,
+      "known": 4930,
+      "sameRole": 4610,
+      "distinct": 1984,
+      "distinctKnown": 760
+    },
+    "train/dependent": {
+      "total": 2028,
+      "known": 1712,
+      "sameRole": 1555,
+      "distinct": 409,
+      "distinctKnown": 185
+    },
+    "train/head": {
+      "total": 2761,
+      "known": 1629,
+      "sameRole": 1559,
+      "distinct": 1070,
+      "distinctKnown": 328
+    },
+    "train/marker": {
+      "total": 1177,
+      "known": 1163,
+      "sameRole": 1155,
+      "distinct": 75,
+      "distinctKnown": 66
+    },
+    "train/modifier": {
+      "total": 632,
+      "known": 535,
+      "sameRole": 475,
+      "distinct": 198,
+      "distinctKnown": 129
+    },
+    "train/auxiliary": {
+      "total": 337,
+      "known": 333,
+      "sameRole": 326,
+      "distinct": 33,
+      "distinctKnown": 32
+    },
+    "train/negation": {
+      "total": 54,
+      "known": 54,
+      "sameRole": 54,
+      "distinct": 4,
+      "distinctKnown": 4
+    },
+    "train/conjunction": {
+      "total": 206,
+      "known": 206,
+      "sameRole": 206,
+      "distinct": 5,
+      "distinctKnown": 5
+    },
+    "train/discourse": {
+      "total": 8,
+      "known": 6,
+      "sameRole": 6,
+      "distinct": 4,
+      "distinctKnown": 2
+    },
+    "dev/all": {
+      "total": 1414,
+      "known": 1075,
+      "sameRole": 1033,
+      "distinct": 636,
+      "distinctKnown": 352
+    },
+    "dev/head": {
+      "total": 445,
+      "known": 248,
+      "sameRole": 239,
+      "distinct": 276,
+      "distinctKnown": 104
+    },
+    "dev/contentSlots": {
+      "total": 1117,
+      "known": 779,
+      "sameRole": 738,
+      "distinct": 595,
+      "distinctKnown": 312
+    },
+    "dev/verb": {
+      "total": 235,
+      "known": 173,
+      "sameRole": 167,
+      "distinct": 159,
+      "distinctKnown": 108
+    },
+    "dev/dependent": {
+      "total": 327,
+      "known": 267,
+      "sameRole": 251,
+      "distinct": 119,
+      "distinctKnown": 65
+    },
+    "dev/marker": {
+      "total": 213,
+      "known": 212,
+      "sameRole": 212,
+      "distinct": 38,
+      "distinctKnown": 37
+    },
+    "dev/auxiliary": {
+      "total": 48,
+      "known": 48,
+      "sameRole": 47,
+      "distinct": 14,
+      "distinctKnown": 14
+    },
+    "dev/conjunction": {
+      "total": 33,
+      "known": 33,
+      "sameRole": 33,
+      "distinct": 2,
+      "distinctKnown": 2
+    },
+    "dev/modifier": {
+      "total": 110,
+      "known": 91,
+      "sameRole": 81,
+      "distinct": 71,
+      "distinctKnown": 53
+    },
+    "dev/negation": {
+      "total": 3,
+      "known": 3,
+      "sameRole": 3,
+      "distinct": 2,
+      "distinctKnown": 2
+    }
+  },
+  "log": [
+    {
+      "input": "3a5fd0e471bed18df386982fe0802bdcc387b878a5cbbc14903ae6fc6d1b5e6d",
+      "visitor": "data-001",
+      "split": "train",
+      "total": 36,
+      "known": 24,
+      "sameRole": 23
+    },
+    {
+      "input": "4dd8b4dfb7c1489fc5dff700bf30a5692395ba75c31aed1d4735f9877b7bb9cb",
+      "visitor": "data-001",
+      "split": "train",
+      "total": 35,
+      "known": 25,
+      "sameRole": 23
+    },
+    {
+      "input": "54045ab15137e355284c16803f6f1dae7f676c14ef9d746b6c1d0c620c3d832a",
+      "visitor": "data-001",
+      "split": "train",
+      "total": 25,
+      "known": 17,
+      "sameRole": 16
+    },
+    {
+      "input": "711dd9a7ebc9cdab26379423e3a769b4eb585ecaf7dc1ae95ede783b0424b96e",
+      "visitor": "data-001",
+      "split": "train",
+      "total": 37,
+      "known": 25,
+      "sameRole": 22
+    },
+    {
+      "input": "83ac073c4cfc01e90802a8933f897e8d080cd3031339374b73680825564f179c",
+      "visitor": "data-001",
+      "split": "train",
+      "total": 30,
+      "known": 22,
+      "sameRole": 21
+    },
+    {
+      "input": "a63029b64e884a60ae7a574913a8cd987972a751efcc11707adf0ff4ad3073e7",
+      "visitor": "data-002",
+      "split": "train",
+      "total": 32,
+      "known": 23,
+      "sameRole": 22
+    },
+    {
+      "input": "72b46a789ac21862ce5676f6e8efcaf243d335130e5340db6577aa1c921e0954",
+      "visitor": "data-002",
+      "split": "train",
+      "total": 35,
+      "known": 26,
+      "sameRole": 26
+    },
+    {
+      "input": "27b3f0e323eb1a8b487bb8d7232ba5c6c7d403a846d67ddd77067a0c4d71774b",
+      "visitor": "data-002",
+      "split": "train",
+      "total": 32,
+      "known": 28,
+      "sameRole": 27
+    },
+    {
+      "input": "be907e7cd186bc340e168c24e5e554419e546dcb71f46299b92ed05195b6d573",
+      "visitor": "data-002",
+      "split": "train",
+      "total": 32,
+      "known": 24,
+      "sameRole": 22
+    },
+    {
+      "input": "a25a40d03761dad25222fa7d63c345eab92bdaf38e73a3dad4027e5ac5524215",
+      "visitor": "data-002",
+      "split": "train",
+      "total": 30,
+      "known": 20,
+      "sameRole": 20
+    },
+    {
+      "input": "1c3bea59c351fb0f214ed647a1b2873e22f2332a3ab81fde6b42fc2628522c57",
+      "visitor": "data-003",
+      "split": "train",
+      "total": 38,
+      "known": 26,
+      "sameRole": 25
+    },
+    {
+      "input": "454b1dba2661e04fb458cb375715d7e1655169783740b30ae6e135a7ade52a42",
+      "visitor": "data-003",
+      "split": "train",
+      "total": 39,
+      "known": 27,
+      "sameRole": 23
+    },
+    {
+      "input": "75e2c72ed4d937a1c5846c52ffe209a6ee56bc02eb7007b54fa5e9463503fea3",
+      "visitor": "data-003",
+      "split": "train",
+      "total": 31,
+      "known": 23,
+      "sameRole": 22
+    },
+    {
+      "input": "905ceea209b1c6b082f0e5afbd9aec184a3119bf7bec75804763b6e543f69361",
+      "visitor": "data-003",
+      "split": "train",
+      "total": 30,
+      "known": 22,
+      "sameRole": 22
+    },
+    {
+      "input": "5d0018b21c98bfd09b8370058876a371fdc26b61f1476d457a421ad5cec88063",
+      "visitor": "data-003",
+      "split": "train",
+      "total": 26,
+      "known": 17,
+      "sameRole": 17
+    },
+    {
+      "input": "1192b8678e9ce687bc6ae8da0aa96d37e2b49ec22fbbffb0ba6f0d16671b7f5e",
+      "visitor": "data-004",
+      "split": "train",
+      "total": 34,
+      "known": 19,
+      "sameRole": 18
+    },
+    {
+      "input": "a0bdb248eb58067910a1cded4edad41081ba41a391104f0c7dabbebc874529d7",
+      "visitor": "data-004",
+      "split": "train",
+      "total": 30,
+      "known": 22,
+      "sameRole": 20
+    },
+    {
+      "input": "20d59d1efaddb55dd31f8b8238e2ef6bc32edb9270954ad7fa6f8e9216ee5e9d",
+      "visitor": "data-004",
+      "split": "train",
+      "total": 37,
+      "known": 25,
+      "sameRole": 23
+    },
+    {
+      "input": "ea9c9fb389200b1c8bede43c5d0d9c5344fda7da3fe5cb9c2401b473db4865af",
+      "visitor": "data-004",
+      "split": "train",
+      "total": 33,
+      "known": 21,
+      "sameRole": 18
+    },
+    {
+      "input": "49d6d780a35f3b40395fe36f50225822d9604eb553d669d48e9caff19f81ffc2",
+      "visitor": "data-004",
+      "split": "train",
+      "total": 39,
+      "known": 32,
+      "sameRole": 31
+    },
+    {
+      "input": "ab08d413845e0dd1788e132939aaf69bd085b1d9e4e422bdc5c3fdfbaa712b08",
+      "visitor": "data-005",
+      "split": "dev",
+      "total": 33,
+      "known": 24,
+      "sameRole": 23
+    },
+    {
+      "input": "47b01b2e6ae376138cbdfabd1473067b4f43d8a38d665fc3e06772870a928e8d",
+      "visitor": "data-005",
+      "split": "dev",
+      "total": 34,
+      "known": 25,
+      "sameRole": 25
+    },
+    {
+      "input": "97e7233f16fd04783a60703d98b23ef55c125b18f703890b0db58e16fbc0ab8b",
+      "visitor": "data-005",
+      "split": "dev",
+      "total": 33,
+      "known": 24,
+      "sameRole": 23
+    },
+    {
+      "input": "1006fbc35d27ee2bc5a4558803b6265dc6bd5a49055e1a0d5d631aaf50dfe963",
+      "visitor": "data-005",
+      "split": "dev",
+      "total": 31,
+      "known": 27,
+      "sameRole": 26
+    },
+    {
+      "input": "c5d381b425a6fa8662c5b2f4947d557ec16327bd25b8b26ebf70556f1fa97c01",
+      "visitor": "data-005",
+      "split": "dev",
+      "total": 37,
+      "known": 30,
+      "sameRole": 28
+    },
+    {
+      "input": "7218387099fb81b65d75a4c4c83dfec5a4ff005debca0d46b4462d1b80c244ca",
+      "visitor": "data-006",
+      "split": "train",
+      "total": 31,
+      "known": 20,
+      "sameRole": 19
+    },
+    {
+      "input": "a0ccfd70591c71147235c7fe2d08e837bdfac82004c229266290e4b35414e7b6",
+      "visitor": "data-006",
+      "split": "train",
+      "total": 36,
+      "known": 28,
+      "sameRole": 24
+    },
+    {
+      "input": "5941a4b4b2c0f50f2d0944ac4b37f4a2ce7a5f64c18166d25a47db53c5295732",
+      "visitor": "data-006",
+      "split": "train",
+      "total": 32,
+      "known": 24,
+      "sameRole": 23
+    },
+    {
+      "input": "11d87ae7ab7e17030826b28032e893d8c5efe4e8d3f96171f23d27ca5f9ff3e9",
+      "visitor": "data-006",
+      "split": "train",
+      "total": 33,
+      "known": 24,
+      "sameRole": 23
+    },
+    {
+      "input": "214aee3c76d67863459eaabf900e0482a8990f2a7df9b34ddef2ce1ddbb1d7d4",
+      "visitor": "data-006",
+      "split": "train",
+      "total": 29,
+      "known": 15,
+      "sameRole": 15
+    },
+    {
+      "input": "3c80f4e0580a19fe6c27f2bb25a1bc3367cb43e0c2470223557f1159ef34b64f",
+      "visitor": "data-007",
+      "split": "train",
+      "total": 32,
+      "known": 21,
+      "sameRole": 20
+    },
+    {
+      "input": "6f07805388658c082df714a65010bc099c0403f1ae3d6484d6ad340b9ba6fbec",
+      "visitor": "data-007",
+      "split": "train",
+      "total": 34,
+      "known": 24,
+      "sameRole": 24
+    },
+    {
+      "input": "8a65f9e08375453702772cab97408abf6b3f482d2a5d4db8135b3d6d3dcc6f02",
+      "visitor": "data-007",
+      "split": "train",
+      "total": 32,
+      "known": 21,
+      "sameRole": 19
+    },
+    {
+      "input": "250c23591699f388f85e3cdf88e63da81e05cd326a3a5b9bbde8acdf2e715705",
+      "visitor": "data-007",
+      "split": "train",
+      "total": 28,
+      "known": 18,
+      "sameRole": 17
+    },
+    {
+      "input": "79693f05457fe069f7a7fd56f8f1f1bd738ace1ace9677c573ceb10080c91fb1",
+      "visitor": "data-007",
+      "split": "train",
+      "total": 29,
+      "known": 25,
+      "sameRole": 21
+    },
+    {
+      "input": "b136df7b7fc8e6084f1fbcfac8549c32925ec7f82d2257fb984fa83acba42361",
+      "visitor": "data-008",
+      "split": "train",
+      "total": 35,
+      "known": 26,
+      "sameRole": 25
+    },
+    {
+      "input": "41e91d9b1409258214bbf3a673dc1e671f16b7c7a1152260ade0c915e5d75a15",
+      "visitor": "data-008",
+      "split": "train",
+      "total": 33,
+      "known": 27,
+      "sameRole": 26
+    },
+    {
+      "input": "5dd78c2c5cfe5ccace28989f21e2de48c6f124d7d3fbaaa7b35fda0a64c27488",
+      "visitor": "data-008",
+      "split": "train",
+      "total": 29,
+      "known": 24,
+      "sameRole": 24
+    },
+    {
+      "input": "27c5fc9f0e676d283a7e5439d9d5f103fc9060b3140d158e9075ef9227d173a8",
+      "visitor": "data-008",
+      "split": "train",
+      "total": 36,
+      "known": 33,
+      "sameRole": 32
+    },
+    {
+      "input": "9fdffeda8128a23c50c96a928d6379f0139056ebe01053e44ab7d91f6d1bfaf9",
+      "visitor": "data-008",
+      "split": "train",
+      "total": 28,
+      "known": 22,
+      "sameRole": 20
+    },
+    {
+      "input": "7428c8d1172efd452309633070ce18f97dd32daaeddd1a7bca5b1fa8a49c64dd",
+      "visitor": "data-009",
+      "split": "dev",
+      "total": 35,
+      "known": 27,
+      "sameRole": 24
+    },
+    {
+      "input": "a2cb56726d9fc092f32a1bfe269e8e090551b3f64e00838ca4e88ab57c02df73",
+      "visitor": "data-009",
+      "split": "dev",
+      "total": 32,
+      "known": 22,
+      "sameRole": 21
+    },
+    {
+      "input": "53fe536dbcd8432e60fe22529b4671b22b9facfbd135c8dd7e48f390bda70b1f",
+      "visitor": "data-009",
+      "split": "dev",
+      "total": 33,
+      "known": 25,
+      "sameRole": 23
+    },
+    {
+      "input": "6820dd494f87f72732f91e1311b13d1c723de359472623059b8195ab9d7312c9",
+      "visitor": "data-009",
+      "split": "dev",
+      "total": 32,
+      "known": 21,
+      "sameRole": 19
+    },
+    {
+      "input": "542bd08f26251e2dab79a219a62bfe3e1ce108dc10a14d596ea7b16ee8bed482",
+      "visitor": "data-009",
+      "split": "dev",
+      "total": 28,
+      "known": 21,
+      "sameRole": 20
+    },
+    {
+      "input": "8aabed56bb9404064ff3b93b70b174d66fc17f68caa20054a9d2b084cb1d35ed",
+      "visitor": "data-010",
+      "split": "train",
+      "total": 35,
+      "known": 26,
+      "sameRole": 26
+    },
+    {
+      "input": "ac1efe53a1a70812004bb16a4bbc7f121ae480cc20fdc9978daa128f1f71066e",
+      "visitor": "data-010",
+      "split": "train",
+      "total": 31,
+      "known": 17,
+      "sameRole": 16
+    },
+    {
+      "input": "b13a75f1205adfb3bda7d612cbe87209153c6db9670e97146e69efc21d1096da",
+      "visitor": "data-010",
+      "split": "train",
+      "total": 26,
+      "known": 19,
+      "sameRole": 16
+    },
+    {
+      "input": "43438882814258250650946d9d9c90979829c5ec514699ec3ba43d86c104031d",
+      "visitor": "data-010",
+      "split": "train",
+      "total": 35,
+      "known": 28,
+      "sameRole": 28
+    },
+    {
+      "input": "b1eea64a510ba6c77876dadb749c8d65b3af05b4cb56405b933369f95a5baa2c",
+      "visitor": "data-010",
+      "split": "train",
+      "total": 31,
+      "known": 22,
+      "sameRole": 21
+    },
+    {
+      "input": "8236ffb62ac5c8f8e133786fb82c6709c0c528e708df53427db5f3768c634ea6",
+      "visitor": "data-011",
+      "split": "train",
+      "total": 29,
+      "known": 16,
+      "sameRole": 16
+    },
+    {
+      "input": "a10ff62abbaa651aa7b9d4833fcc6bf14b0a2e91fd683251c848c22a1874d9d6",
+      "visitor": "data-011",
+      "split": "train",
+      "total": 35,
+      "known": 28,
+      "sameRole": 25
+    },
+    {
+      "input": "93997710b5af080c842b7f9d437ce740546368b3f4ef39ae9dcf99cce4ff7930",
+      "visitor": "data-011",
+      "split": "train",
+      "total": 24,
+      "known": 18,
+      "sameRole": 17
+    },
+    {
+      "input": "1fde6c890ab27fe80007ddb31a7178eba15be8e99d06e837f1ab9b7208cbd70a",
+      "visitor": "data-011",
+      "split": "train",
+      "total": 31,
+      "known": 24,
+      "sameRole": 22
+    },
+    {
+      "input": "21015c855221128318528ae6de1fe410b2b64408a9749d5c90924da04522c2f3",
+      "visitor": "data-011",
+      "split": "train",
+      "total": 33,
+      "known": 22,
+      "sameRole": 22
+    },
+    {
+      "input": "9e05340685e03c314078ce6ae56f59c7ce74eae931b7df010c6d73f2980628a5",
+      "visitor": "data-012",
+      "split": "train",
+      "total": 34,
+      "known": 25,
+      "sameRole": 23
+    },
+    {
+      "input": "2033b6ce6e6e6b02d6980fa66d9d60fe0a44b733b8b812fe76582be8b11858fd",
+      "visitor": "data-012",
+      "split": "train",
+      "total": 24,
+      "known": 16,
+      "sameRole": 13
+    },
+    {
+      "input": "ef3db4267c3411305d6ea1cde00ed9f7745839e1f0ac3b331dc77b38886740f5",
+      "visitor": "data-012",
+      "split": "train",
+      "total": 34,
+      "known": 27,
+      "sameRole": 26
+    },
+    {
+      "input": "6b8b1406dfa4821265615aa5755a73543b9457ffd8c5ce4b02de4a37a6dd7310",
+      "visitor": "data-012",
+      "split": "train",
+      "total": 29,
+      "known": 23,
+      "sameRole": 22
+    },
+    {
+      "input": "e059721fe9e01daac2c1964d05f586c3a259c444aba3d14962197d78737e1129",
+      "visitor": "data-012",
+      "split": "train",
+      "total": 27,
+      "known": 20,
+      "sameRole": 19
+    },
+    {
+      "input": "683eb96de76c9660e6e916e86561fc05c64d3ab7436c8dc5407f2d8b01fa4344",
+      "visitor": "data-013",
+      "split": "dev",
+      "total": 28,
+      "known": 18,
+      "sameRole": 18
+    },
+    {
+      "input": "ed0f46cae01ea904f2ddb50871c8f86ce29e72389c2ea2476143fec122648569",
+      "visitor": "data-013",
+      "split": "dev",
+      "total": 33,
+      "known": 27,
+      "sameRole": 25
+    },
+    {
+      "input": "98f9df928ddc8f75041926b1e2c151558ea0fc3d10ebd3a56e6f670f054e8e49",
+      "visitor": "data-013",
+      "split": "dev",
+      "total": 31,
+      "known": 23,
+      "sameRole": 21
+    },
+    {
+      "input": "be087badfb752c84b529bed20a184d26cc5268fa752c879781274dfa2de395e3",
+      "visitor": "data-013",
+      "split": "dev",
+      "total": 30,
+      "known": 20,
+      "sameRole": 20
+    },
+    {
+      "input": "a24f2a758e0515941ae76e17f5e118de5eb96b13c1da945cc52fbc2a1c626c0a",
+      "visitor": "data-013",
+      "split": "dev",
+      "total": 37,
+      "known": 25,
+      "sameRole": 25
+    },
+    {
+      "input": "6f044abae297e4b47335093bab76399a91fde26ff40369d1f5b82f8a9f1690ec",
+      "visitor": "transfer-001",
+      "split": "train",
+      "total": 33,
+      "known": 24,
+      "sameRole": 21
+    },
+    {
+      "input": "95cfe51dc013082b208f169b934e81bab592c3cfbc5bf0bc3ecb00df349cbd50",
+      "visitor": "transfer-001",
+      "split": "train",
+      "total": 29,
+      "known": 17,
+      "sameRole": 17
+    },
+    {
+      "input": "ceabb48bd5e3687c53c6c714750594248f8798e3280f151868d0b2b8d42e5c79",
+      "visitor": "transfer-001",
+      "split": "train",
+      "total": 34,
+      "known": 23,
+      "sameRole": 20
+    },
+    {
+      "input": "ccc5667dde8bf5848b49304f43ff454d6c52a58cc277545a50b71d63ea8f10e4",
+      "visitor": "transfer-001",
+      "split": "train",
+      "total": 31,
+      "known": 22,
+      "sameRole": 19
+    },
+    {
+      "input": "1483459eb5f8d73e17ab1a7e4e2680776dc152b3a0db485ef399be7092bf8188",
+      "visitor": "transfer-001",
+      "split": "train",
+      "total": 27,
+      "known": 17,
+      "sameRole": 17
+    },
+    {
+      "input": "59448fa37ee6ba3aba73b1ce66400818675edd44bde09303a0469a2a8eddb43d",
+      "visitor": "transfer-002",
+      "split": "train",
+      "total": 33,
+      "known": 24,
+      "sameRole": 20
+    },
+    {
+      "input": "5ee0c4fa99abb33d7152765f7d3d57f5c3a6f7423961ff7b81a1f67e85409563",
+      "visitor": "transfer-002",
+      "split": "train",
+      "total": 26,
+      "known": 16,
+      "sameRole": 16
+    },
+    {
+      "input": "ab632d41285aee71acbd6f8d9fcfadbcfcc659a22a4fc121eb08b58f227e56bc",
+      "visitor": "transfer-002",
+      "split": "train",
+      "total": 26,
+      "known": 22,
+      "sameRole": 21
+    },
+    {
+      "input": "cdfc03dc098580a9f32f7c59b232b5ccb5d41130c0c5181353e4b004439d3ea6",
+      "visitor": "transfer-002",
+      "split": "train",
+      "total": 26,
+      "known": 19,
+      "sameRole": 16
+    },
+    {
+      "input": "cfa31b44b27bbbe16c84e2c3b3d4ccba8c6c1ac9f77e2f43deeb1578d233419e",
+      "visitor": "transfer-002",
+      "split": "train",
+      "total": 33,
+      "known": 24,
+      "sameRole": 23
+    },
+    {
+      "input": "14bf79368e93b67fbd69b7fa33625e9c78e6182c48aa63ce50db838788101214",
+      "visitor": "transfer-003",
+      "split": "dev",
+      "total": 32,
+      "known": 17,
+      "sameRole": 13
+    },
+    {
+      "input": "06fb3f15ee9752243109c785d9b654236c7ebd68f5dd060f31bb5bfc6aeb8614",
+      "visitor": "transfer-003",
+      "split": "dev",
+      "total": 29,
+      "known": 18,
+      "sameRole": 18
+    },
+    {
+      "input": "5c9d54aac4c136684868a8982dd3cd03fc5661dca4755e285a4f1849e7cdc62f",
+      "visitor": "transfer-003",
+      "split": "dev",
+      "total": 32,
+      "known": 18,
+      "sameRole": 18
+    },
+    {
+      "input": "2bf295b0f3dc9bcf12d0a0ac231a2ebfc2af9c3f208f482139b90719c868fa6c",
+      "visitor": "transfer-003",
+      "split": "dev",
+      "total": 31,
+      "known": 17,
+      "sameRole": 17
+    },
+    {
+      "input": "197ad9b5c9710d2bf2ba4526ec53bdea8e6710192a88fa7bf25823676e56f933",
+      "visitor": "transfer-003",
+      "split": "dev",
+      "total": 29,
+      "known": 23,
+      "sameRole": 23
+    },
+    {
+      "input": "613c2f1078ee425cdad60968796b4c89c4677b2bb4d0a8540c62763839274e8e",
+      "visitor": "transfer-004",
+      "split": "train",
+      "total": 34,
+      "known": 23,
+      "sameRole": 21
+    },
+    {
+      "input": "fc832742c4a2eca9cb73469a67037763e1423e6305fa8dadbd759feea6a9f3e7",
+      "visitor": "transfer-004",
+      "split": "train",
+      "total": 34,
+      "known": 25,
+      "sameRole": 23
+    },
+    {
+      "input": "09e2c0d104d62b7ecfe517f2c634d7a7fbcb5acccdb579f95ac393b2c8714b31",
+      "visitor": "transfer-004",
+      "split": "train",
+      "total": 27,
+      "known": 17,
+      "sameRole": 17
+    },
+    {
+      "input": "c6372a70a373c9636672d37f810fd599e4b0bc78c133c12da64a8aff7c706d70",
+      "visitor": "transfer-004",
+      "split": "train",
+      "total": 30,
+      "known": 22,
+      "sameRole": 19
+    },
+    {
+      "input": "a7b5e5e3697dd306d79c0ff414a87fc13b70109f7a634b78f7da344f6ea04246",
+      "visitor": "transfer-004",
+      "split": "train",
+      "total": 26,
+      "known": 16,
+      "sameRole": 15
+    },
+    {
+      "input": "a2e2c7a47c4db3060fdb9fd86c321821179cc530ff3571128a8af44abd9a0ac3",
+      "visitor": "transfer-005",
+      "split": "train",
+      "total": 34,
+      "known": 24,
+      "sameRole": 20
+    },
+    {
+      "input": "31a3721cdfc352287b45359fa3058962064d3a3579ce55d77388bd9dfa05b091",
+      "visitor": "transfer-005",
+      "split": "train",
+      "total": 32,
+      "known": 17,
+      "sameRole": 17
+    },
+    {
+      "input": "1461b7104a03f3b22e6c0cff589314674f14432a95c866a9d8069a19a80699f6",
+      "visitor": "transfer-005",
+      "split": "train",
+      "total": 28,
+      "known": 16,
+      "sameRole": 14
+    },
+    {
+      "input": "9278eb4d3a2469e601c414634eb0d4bf340533e9b378fadc665f6bc3f88b85db",
+      "visitor": "transfer-005",
+      "split": "train",
+      "total": 34,
+      "known": 25,
+      "sameRole": 22
+    },
+    {
+      "input": "66c6ca93190fcb7193ff4cd96f710cae1bfac645199e7e9c991d691c02331da0",
+      "visitor": "transfer-005",
+      "split": "train",
+      "total": 23,
+      "known": 14,
+      "sameRole": 14
+    },
+    {
+      "input": "18e23e675f54a001c21f8cedcd1245cab59c1ff45f4f18d75d3c5cbfd462585f",
+      "visitor": "transfer-006",
+      "split": "train",
+      "total": 31,
+      "known": 22,
+      "sameRole": 21
+    },
+    {
+      "input": "141505fede0d660cda8066d2f29fa6c42a843bcc9dbbf32812eda9e337b01f3a",
+      "visitor": "transfer-006",
+      "split": "train",
+      "total": 32,
+      "known": 26,
+      "sameRole": 25
+    },
+    {
+      "input": "c944cb7fd7181654d57be179c72aa29566469e4df59c033153f40f8e726782b2",
+      "visitor": "transfer-006",
+      "split": "train",
+      "total": 31,
+      "known": 22,
+      "sameRole": 22
+    },
+    {
+      "input": "697b5ae0f7f92bc4964c6ca9bb1b45dacbca3c958f4a50428acbfcd697765453",
+      "visitor": "transfer-006",
+      "split": "train",
+      "total": 31,
+      "known": 20,
+      "sameRole": 18
+    },
+    {
+      "input": "274de76ca79ad55a94933c3a0515bae41f466f505e2a5dab2b852964a0346902",
+      "visitor": "transfer-006",
+      "split": "train",
+      "total": 33,
+      "known": 21,
+      "sameRole": 17
+    },
+    {
+      "input": "d7b5afc66551308b6d96e45e366f61c7048dc493b34b4f530487e9f4cfd71100",
+      "visitor": "transfer-007",
+      "split": "dev",
+      "total": 31,
+      "known": 21,
+      "sameRole": 21
+    },
+    {
+      "input": "dbad855990962d83d83cd513f09e8b40a783d6c1beeabf2371476a91791c8852",
+      "visitor": "transfer-007",
+      "split": "dev",
+      "total": 31,
+      "known": 17,
+      "sameRole": 17
+    },
+    {
+      "input": "a74f647055ddd8d3292a02c26762a89e7d972da5ceb79b78d5a9e2269fd015f0",
+      "visitor": "transfer-007",
+      "split": "dev",
+      "total": 31,
+      "known": 22,
+      "sameRole": 21
+    },
+    {
+      "input": "84f3560610c09089afc880070326cdda83d65fd98ae4f21d326ea30171846b90",
+      "visitor": "transfer-007",
+      "split": "dev",
+      "total": 31,
+      "known": 20,
+      "sameRole": 19
+    },
+    {
+      "input": "2d49043984a0a70d3f141861d6b1d1cae455133f86edfe71a7f35e91957ff74e",
+      "visitor": "transfer-007",
+      "split": "dev",
+      "total": 28,
+      "known": 21,
+      "sameRole": 19
+    },
+    {
+      "input": "ba8c9e97c0e759a924ca01ddae72675fd284a9ce3d8925651b3ac3d594dbb71f",
+      "visitor": "transfer-008",
+      "split": "train",
+      "total": 35,
+      "known": 26,
+      "sameRole": 23
+    },
+    {
+      "input": "0b55b0d779475bc4acb45f0f409829162b760f2bccda5b135c6a12006b51db21",
+      "visitor": "transfer-008",
+      "split": "train",
+      "total": 31,
+      "known": 22,
+      "sameRole": 21
+    },
+    {
+      "input": "e6be06ba1ab80a92a0760408aaf872443df6fb4d132135c9a104779a5d1aab86",
+      "visitor": "transfer-008",
+      "split": "train",
+      "total": 35,
+      "known": 25,
+      "sameRole": 23
+    },
+    {
+      "input": "509ba10e5842b02924244117e22cc5330d16c76b9419e5dc27575c3340d1ed67",
+      "visitor": "transfer-008",
+      "split": "train",
+      "total": 30,
+      "known": 23,
+      "sameRole": 22
+    },
+    {
+      "input": "e92107d6b008168ce4f5dcee3eac453f4b27274f64504157d833c19882980f9e",
+      "visitor": "transfer-008",
+      "split": "train",
+      "total": 31,
+      "known": 26,
+      "sameRole": 26
+    },
+    {
+      "input": "e13132ae550c4220f2cf6159919733f02e495c998253e1c56deca97db6dedfd7",
+      "visitor": "transfer-009",
+      "split": "train",
+      "total": 31,
+      "known": 22,
+      "sameRole": 20
+    },
+    {
+      "input": "3f94577fb2f1c23ef3f2559722cdc5120129586c7901e88c40e93ea8d1fc94eb",
+      "visitor": "transfer-009",
+      "split": "train",
+      "total": 35,
+      "known": 24,
+      "sameRole": 22
+    },
+    {
+      "input": "89a5c6fcfd6f8e4cde64672d95d9b750c197c9ad0e8233288dcf7d86436846ef",
+      "visitor": "transfer-009",
+      "split": "train",
+      "total": 30,
+      "known": 22,
+      "sameRole": 21
+    },
+    {
+      "input": "67803312a7a94784fc81d6cc07b820e8da97b629e02554db3d1a99bbebd999d4",
+      "visitor": "transfer-009",
+      "split": "train",
+      "total": 29,
+      "known": 18,
+      "sameRole": 17
+    },
+    {
+      "input": "a10bcc61a5f444a0a40c66e06dd36bc6d7e7456a1f9451c511d46c0a833f17cd",
+      "visitor": "transfer-009",
+      "split": "train",
+      "total": 34,
+      "known": 27,
+      "sameRole": 25
+    },
+    {
+      "input": "f8e8f44e258ba6bdb5c4094c6381ef4602c05006f1b09154f74a6793d5b4b766",
+      "visitor": "transfer-010",
+      "split": "train",
+      "total": 33,
+      "known": 25,
+      "sameRole": 24
+    },
+    {
+      "input": "98ba081c5ef73ac3cbaf82294992825e5085fcb5f8900f861532b42f3bb6a454",
+      "visitor": "transfer-010",
+      "split": "train",
+      "total": 28,
+      "known": 21,
+      "sameRole": 19
+    },
+    {
+      "input": "f201ddd36c6f6dfe6504d34282b9bd73c39bee25e6eea5dbb0f9aaea63707d79",
+      "visitor": "transfer-010",
+      "split": "train",
+      "total": 26,
+      "known": 15,
+      "sameRole": 15
+    },
+    {
+      "input": "fca964504c34925e2e4e4e7ae8ea687f67dd4242d3f443aede15fa50ad721e01",
+      "visitor": "transfer-010",
+      "split": "train",
+      "total": 27,
+      "known": 14,
+      "sameRole": 13
+    },
+    {
+      "input": "75e9e17290a43a6d821b85bc3aaca752675038ca27e343cd5cf932fc1f9b6eeb",
+      "visitor": "transfer-010",
+      "split": "train",
+      "total": 32,
+      "known": 28,
+      "sameRole": 27
+    },
+    {
+      "input": "5587c6b6701eec70273a3672ffdc26435d5322eebb1cba8f92c78a2b7f177604",
+      "visitor": "transfer-011",
+      "split": "dev",
+      "total": 34,
+      "known": 26,
+      "sameRole": 24
+    },
+    {
+      "input": "b66ed38e5fd27405922e8a61acc38e9f5481c61e7fdf42946793ca0de848f285",
+      "visitor": "transfer-011",
+      "split": "dev",
+      "total": 31,
+      "known": 18,
+      "sameRole": 18
+    },
+    {
+      "input": "0b61d1550cac1d6c9d3143008213a77e0799dc2f8176b7138e31b6a607f913f7",
+      "visitor": "transfer-011",
+      "split": "dev",
+      "total": 32,
+      "known": 19,
+      "sameRole": 17
+    },
+    {
+      "input": "e0bf9eafe4b2d919d88aff131cbb34c281ffeaffd25245ddfb539ef0facc5b48",
+      "visitor": "transfer-011",
+      "split": "dev",
+      "total": 31,
+      "known": 22,
+      "sameRole": 20
+    },
+    {
+      "input": "48bc372ac287bc119e458dfd593592b6a7e51be8dc7ee4fb3d06d6db70998d0c",
+      "visitor": "transfer-011",
+      "split": "dev",
+      "total": 31,
+      "known": 22,
+      "sameRole": 20
+    },
+    {
+      "input": "5717c3ce848bb85578e4815346d608dbd9f14fb7fb3d84b11a2eddc8da3a4df3",
+      "visitor": "transfer-012",
+      "split": "train",
+      "total": 29,
+      "known": 21,
+      "sameRole": 20
+    },
+    {
+      "input": "b8df3a35aab7bd763087c4a5471d1ed92e6ab3b4727a7df2835aa90318c60e35",
+      "visitor": "transfer-012",
+      "split": "train",
+      "total": 30,
+      "known": 25,
+      "sameRole": 23
+    },
+    {
+      "input": "9855c475b5c1384e2c2353f6d30568f0b9313f441c657c01a614f1d1cedfaf37",
+      "visitor": "transfer-012",
+      "split": "train",
+      "total": 28,
+      "known": 23,
+      "sameRole": 22
+    },
+    {
+      "input": "df1285653994a82ea7861ca64c7c3882e5bc04d78f720f6d501331e9ace950d7",
+      "visitor": "transfer-012",
+      "split": "train",
+      "total": 31,
+      "known": 25,
+      "sameRole": 21
+    },
+    {
+      "input": "df9b5051cd317676a740d7545fdf9d94a26b1235632d25ba71fd8ff56480fe43",
+      "visitor": "transfer-012",
+      "split": "train",
+      "total": 24,
+      "known": 19,
+      "sameRole": 18
+    },
+    {
+      "input": "6cff774541762d94f88a45c002ddb19043cadff9aaad978592f9947b83088ca4",
+      "visitor": "transfer-013",
+      "split": "train",
+      "total": 35,
+      "known": 26,
+      "sameRole": 24
+    },
+    {
+      "input": "c22ab31a79f472c790254876d4c000a899e939f7f05b6f698ff4036b499c3175",
+      "visitor": "transfer-013",
+      "split": "train",
+      "total": 25,
+      "known": 17,
+      "sameRole": 16
+    },
+    {
+      "input": "788b9c0160a4262c95d4c042dde4d82a101e7b413fbef10168a3cd5ad7ecc621",
+      "visitor": "transfer-013",
+      "split": "train",
+      "total": 35,
+      "known": 26,
+      "sameRole": 23
+    },
+    {
+      "input": "01e63bed2a55fa440751bb73206b4825e2dd439351bb936ce4519481084a50fb",
+      "visitor": "transfer-013",
+      "split": "train",
+      "total": 32,
+      "known": 21,
+      "sameRole": 19
+    },
+    {
+      "input": "2bfcc8a0f2f34380cb3b97cffdf28ac592c41db587d1324c37a64a53a64d23d7",
+      "visitor": "transfer-013",
+      "split": "train",
+      "total": 33,
+      "known": 24,
+      "sameRole": 22
+    },
+    {
+      "input": "d995707586212b03701d165f84391684c88d9c6b59fc76b0c72cb2e020da0dbc",
+      "visitor": "transfer-014",
+      "split": "train",
+      "total": 33,
+      "known": 22,
+      "sameRole": 21
+    },
+    {
+      "input": "ee452856217b3f4d6921d7857461810e00eec79687f2c0b1800f4f492a736490",
+      "visitor": "transfer-014",
+      "split": "train",
+      "total": 31,
+      "known": 19,
+      "sameRole": 17
+    },
+    {
+      "input": "8e77a9a1f9e2c7e238f1014a780a80320f8bda1c2812f0e7aabfaaf430d79613",
+      "visitor": "transfer-014",
+      "split": "train",
+      "total": 33,
+      "known": 21,
+      "sameRole": 20
+    },
+    {
+      "input": "bfe8fd75b4f878f4b0b9bfb9efb783c8028fef8b639009204f80f09646fe375f",
+      "visitor": "transfer-014",
+      "split": "train",
+      "total": 30,
+      "known": 19,
+      "sameRole": 17
+    },
+    {
+      "input": "3f8caea99dba8b4fd1cd54c26659d96a38a27ddb3327bef3e923a5e42deecb3f",
+      "visitor": "transfer-014",
+      "split": "train",
+      "total": 33,
+      "known": 24,
+      "sameRole": 22
+    },
+    {
+      "input": "0460caf4803ec13ba96d909d396662c328b343b15693ed84eec5ce90f407a78b",
+      "visitor": "transfer-015",
+      "split": "train",
+      "total": 31,
+      "known": 22,
+      "sameRole": 22
+    },
+    {
+      "input": "dc6dc0ec8a1c7857ec8a7b16e62b82638c8a36ecd0b3181ddcb7b66338eefcfa",
+      "visitor": "transfer-015",
+      "split": "train",
+      "total": 31,
+      "known": 19,
+      "sameRole": 18
+    },
+    {
+      "input": "23c5a7949a1bc1773028c93bc460b203331e9316d5ea9c6885b31cae70481dfd",
+      "visitor": "transfer-015",
+      "split": "train",
+      "total": 32,
+      "known": 23,
+      "sameRole": 21
+    },
+    {
+      "input": "22c184fc0d7e00957a500cb5dca3641dce7160e17f265d0bdea3f0268cfeac69",
+      "visitor": "transfer-015",
+      "split": "train",
+      "total": 38,
+      "known": 30,
+      "sameRole": 27
+    },
+    {
+      "input": "81b79048980f7efa600b6e6dc8f37cd2acc418c7e379e1e90c6ee3467147dfcf",
+      "visitor": "transfer-015",
+      "split": "train",
+      "total": 27,
+      "known": 21,
+      "sameRole": 20
+    },
+    {
+      "input": "4da8af8b7f0259eb77b51f9974276c0411fbcfb7d201f1818b82e75be30a2f63",
+      "visitor": "transfer-016",
+      "split": "dev",
+      "total": 32,
+      "known": 22,
+      "sameRole": 20
+    },
+    {
+      "input": "2bd74b4fcb00f6655c7f5267f740ebc475936204253cb00c15d658a6d5ec274f",
+      "visitor": "transfer-016",
+      "split": "dev",
+      "total": 31,
+      "known": 20,
+      "sameRole": 19
+    },
+    {
+      "input": "35010760c84a0e0fe97934901a6cc02f97bb2031e7015dcfaa2fdc9948d7dd6d",
+      "visitor": "transfer-016",
+      "split": "dev",
+      "total": 28,
+      "known": 23,
+      "sameRole": 23
+    },
+    {
+      "input": "16b149712805628e2ba2af0d2025e05be0a972e7141b39e9c9e44c7b45c7869a",
+      "visitor": "transfer-016",
+      "split": "dev",
+      "total": 37,
+      "known": 25,
+      "sameRole": 22
+    },
+    {
+      "input": "9c420401898658f3337e6d0cfb599547015d4071c600881ff62764ad5db47b42",
+      "visitor": "transfer-016",
+      "split": "dev",
+      "total": 38,
+      "known": 29,
+      "sameRole": 28
+    },
+    {
+      "input": "fef96ba74e78b780d68ee727d46def061658d1a12ee4627e0bc4b2fe00994ad9",
+      "visitor": "depth-001",
+      "split": "train",
+      "total": 36,
+      "known": 22,
+      "sameRole": 20
+    },
+    {
+      "input": "8ea54d3f02677e1f4678ecb2b528480e7aac1520a0427797adc7375f89ed7c03",
+      "visitor": "depth-001",
+      "split": "train",
+      "total": 35,
+      "known": 25,
+      "sameRole": 25
+    },
+    {
+      "input": "1aae3f6eba83f3f9063db6dd2c33986108f8da8960bd73d373c47e5242b7f9b1",
+      "visitor": "depth-001",
+      "split": "train",
+      "total": 37,
+      "known": 21,
+      "sameRole": 19
+    },
+    {
+      "input": "0d0d7cd607803471255588c50adcbb898ccfc0d3278a55c99c4682db34ceb66b",
+      "visitor": "depth-001",
+      "split": "train",
+      "total": 38,
+      "known": 23,
+      "sameRole": 20
+    },
+    {
+      "input": "b51113c76e00c94fb319aa22eba57442dbebe663640f9701a2fe2055b74b54af",
+      "visitor": "depth-001",
+      "split": "train",
+      "total": 39,
+      "known": 30,
+      "sameRole": 27
+    },
+    {
+      "input": "4e68c35887a5d2d6facf543bc347b3df474c8df62de5f94d42effe40c8756976",
+      "visitor": "depth-002",
+      "split": "train",
+      "total": 25,
+      "known": 19,
+      "sameRole": 19
+    },
+    {
+      "input": "2cc102096464fa81d6014f78a6f9b8498a7780143e49bc0779c9fa9cede31e23",
+      "visitor": "depth-002",
+      "split": "train",
+      "total": 29,
+      "known": 24,
+      "sameRole": 23
+    },
+    {
+      "input": "cfa58cf6d9baa3f50228161250faf1e5d8546bbd207ab9b2b83d8c5893c7ae8c",
+      "visitor": "depth-002",
+      "split": "train",
+      "total": 26,
+      "known": 21,
+      "sameRole": 19
+    },
+    {
+      "input": "59307dd95a36957fdaf0bf85019368bba1ed25a336ef64fe43a2126466f264b6",
+      "visitor": "depth-002",
+      "split": "train",
+      "total": 25,
+      "known": 16,
+      "sameRole": 16
+    },
+    {
+      "input": "8acbf4008fc3957506e1e90c0b29e832845a956abc987063506c156fcfe27ad8",
+      "visitor": "depth-002",
+      "split": "train",
+      "total": 26,
+      "known": 22,
+      "sameRole": 22
+    },
+    {
+      "input": "dea66c3c02db7cb241044de17bf10a326add34695460d439b9bb532f92905886",
+      "visitor": "depth-003",
+      "split": "train",
+      "total": 31,
+      "known": 23,
+      "sameRole": 23
+    },
+    {
+      "input": "cf2cb51597efe175a3d2a3331d240f3059622fa65d2640a19b9ffffdd219b67f",
+      "visitor": "depth-003",
+      "split": "train",
+      "total": 20,
+      "known": 14,
+      "sameRole": 14
+    },
+    {
+      "input": "6bb34a3b3011d3ce91034559573bab380070338240c0bf8df89826d5ac150d08",
+      "visitor": "depth-003",
+      "split": "train",
+      "total": 27,
+      "known": 18,
+      "sameRole": 18
+    },
+    {
+      "input": "edf4e4c64793441c3c9d270013746110a683ef76975d93af3078476b3407f4b8",
+      "visitor": "depth-003",
+      "split": "train",
+      "total": 23,
+      "known": 18,
+      "sameRole": 18
+    },
+    {
+      "input": "674ff2a0a7d8c462c0e5089978fb65c8a3bbef7cfdd0451a80a3387d7647577a",
+      "visitor": "depth-003",
+      "split": "train",
+      "total": 24,
+      "known": 17,
+      "sameRole": 16
+    },
+    {
+      "input": "d9d6b1b1f5f7402f757070f532c02923cadf9b2f8266e8f0e3822b0e71dc4597",
+      "visitor": "depth-004",
+      "split": "train",
+      "total": 35,
+      "known": 22,
+      "sameRole": 20
+    },
+    {
+      "input": "57eb086264803dbf8bc9fdfc2772afb3e2582ca508576eb6454a2e6bb45915e4",
+      "visitor": "depth-004",
+      "split": "train",
+      "total": 37,
+      "known": 23,
+      "sameRole": 20
+    },
+    {
+      "input": "fdcf1da8898c26387f9eed54775bdcb36aa8c9a909f9cf342a5496b09f343fb9",
+      "visitor": "depth-004",
+      "split": "train",
+      "total": 29,
+      "known": 20,
+      "sameRole": 17
+    },
+    {
+      "input": "f0f01ed3db9840753068b5c978f03502d4bce82f0edc058085405f8820f6019f",
+      "visitor": "depth-004",
+      "split": "train",
+      "total": 25,
+      "known": 21,
+      "sameRole": 18
+    },
+    {
+      "input": "8da26b9c530b8917f510b70e3ef63289406359cb9d6827ab19074af485ec372a",
+      "visitor": "depth-004",
+      "split": "train",
+      "total": 25,
+      "known": 19,
+      "sameRole": 18
+    },
+    {
+      "input": "b5e2094fb3fe798367f130ced75f4c4c19c2f063b7fe32ddde1c6fc6cd34d86c",
+      "visitor": "depth-005",
+      "split": "train",
+      "total": 30,
+      "known": 25,
+      "sameRole": 24
+    },
+    {
+      "input": "f5886a13949ba201b21c879d00bd09f8d42ba891fd3c330b5240c4ccb0f86a61",
+      "visitor": "depth-005",
+      "split": "train",
+      "total": 32,
+      "known": 23,
+      "sameRole": 22
+    },
+    {
+      "input": "4a982564bad5292ff04fdf2a96438e5c8df89aa855bc351859907cdc85a1770c",
+      "visitor": "depth-005",
+      "split": "train",
+      "total": 29,
+      "known": 20,
+      "sameRole": 20
+    },
+    {
+      "input": "659b3bd6e42be28cbd7d528e26866f5bd5261c5afb8bec8b58c516f801d3e864",
+      "visitor": "depth-005",
+      "split": "train",
+      "total": 28,
+      "known": 22,
+      "sameRole": 21
+    },
+    {
+      "input": "bc2a1e8fb76206f57a8eabbe5316a1106f0ac14331caa669ea1c8a99cf083509",
+      "visitor": "depth-005",
+      "split": "train",
+      "total": 32,
+      "known": 25,
+      "sameRole": 23
+    },
+    {
+      "input": "d8bdda60adf3218b8e6d1f744d466e38eab08899ffd60e7f15db6f5926737c49",
+      "visitor": "depth-006",
+      "split": "train",
+      "total": 38,
+      "known": 21,
+      "sameRole": 20
+    },
+    {
+      "input": "e67d0827b7a681e6c53c94c22b2a62171287c3cfb2bb6b9189d41364e642626b",
+      "visitor": "depth-006",
+      "split": "train",
+      "total": 24,
+      "known": 20,
+      "sameRole": 19
+    },
+    {
+      "input": "10026fc58fa05f95df1b0a28949147929c8f3c08bb02cfa3c95910c79a659a03",
+      "visitor": "depth-006",
+      "split": "train",
+      "total": 29,
+      "known": 21,
+      "sameRole": 20
+    },
+    {
+      "input": "ec95bfbc032531cb8748b448da3dc33aa3cc105faf69b295733d899fa75b08bc",
+      "visitor": "depth-006",
+      "split": "train",
+      "total": 31,
+      "known": 23,
+      "sameRole": 22
+    },
+    {
+      "input": "b85cc910f280dd8b844464a76c09740e97ba8ec7a4cada4ed0de309ffc515fe2",
+      "visitor": "depth-006",
+      "split": "train",
+      "total": 35,
+      "known": 26,
+      "sameRole": 23
+    },
+    {
+      "input": "a10ad1ba1b619951709477afce6e0d1b86b1521525aa49e6ac7c8f7ed3b6a06b",
+      "visitor": "depth-007",
+      "split": "train",
+      "total": 41,
+      "known": 29,
+      "sameRole": 26
+    },
+    {
+      "input": "f2b2cd07a7a7ce05a2ec5fe37deffbd6f69734134f6120fbacf0a792b0296ff4",
+      "visitor": "depth-007",
+      "split": "train",
+      "total": 32,
+      "known": 22,
+      "sameRole": 21
+    },
+    {
+      "input": "55bea825e51260ba475d4b339290b2b0b80b7c2aaa557108b273e9c78d8ad538",
+      "visitor": "depth-007",
+      "split": "train",
+      "total": 37,
+      "known": 31,
+      "sameRole": 29
+    },
+    {
+      "input": "0c9d34d2b392df9ef315b61b024e51bd4f5c8a7527ef78bfa7c47a2db4c1e4ee",
+      "visitor": "depth-007",
+      "split": "train",
+      "total": 40,
+      "known": 32,
+      "sameRole": 29
+    },
+    {
+      "input": "2ad14788f6be8e7cb95273254340435fe62dbb878ed25e8ad09aae64a7b4c62a",
+      "visitor": "depth-007",
+      "split": "train",
+      "total": 34,
+      "known": 24,
+      "sameRole": 23
+    },
+    {
+      "input": "832fe066f4c89b89296a269865e016396c1a090b9daf79c7fe691dd188b5cb51",
+      "visitor": "depth-008",
+      "split": "train",
+      "total": 23,
+      "known": 16,
+      "sameRole": 15
+    },
+    {
+      "input": "973f9f7fd54599d33ec246b462076167107e83f5488b70981d259c105735cc30",
+      "visitor": "depth-008",
+      "split": "train",
+      "total": 27,
+      "known": 21,
+      "sameRole": 21
+    },
+    {
+      "input": "996d876e30225e439363ddc6b86356134a4c0490c13973b4288d5ffcfe1f3caf",
+      "visitor": "depth-008",
+      "split": "train",
+      "total": 29,
+      "known": 22,
+      "sameRole": 20
+    },
+    {
+      "input": "675deb249146120e5a086dbb3d500e8a9ba14503516eeb33d39683b015ce9a50",
+      "visitor": "depth-008",
+      "split": "train",
+      "total": 27,
+      "known": 21,
+      "sameRole": 19
+    },
+    {
+      "input": "3336b023e9af06d5f00de9b8693733736f2bda73a80b82e9b20d935a38cbc358",
+      "visitor": "depth-008",
+      "split": "train",
+      "total": 30,
+      "known": 24,
+      "sameRole": 23
+    },
+    {
+      "input": "0d3c2db05131ff52f4daf0fa24052b7fbc5899de6d05de42c589a2d610e11657",
+      "visitor": "depth-009",
+      "split": "train",
+      "total": 31,
+      "known": 20,
+      "sameRole": 19
+    },
+    {
+      "input": "0ca819f8faa2160d9eed7fc7d652c67387eade6b9a9e9b6b1b8be2d335bc482b",
+      "visitor": "depth-009",
+      "split": "train",
+      "total": 31,
+      "known": 25,
+      "sameRole": 24
+    },
+    {
+      "input": "7822e1ecb74d6fb93157206262f34f465ff25838d4bf2635ce75de8c3c59c15e",
+      "visitor": "depth-009",
+      "split": "train",
+      "total": 32,
+      "known": 23,
+      "sameRole": 20
+    },
+    {
+      "input": "ed340c120ad00ea57456d5d61960f17d72f22f97cacb50b0d53679d776582073",
+      "visitor": "depth-009",
+      "split": "train",
+      "total": 28,
+      "known": 24,
+      "sameRole": 23
+    },
+    {
+      "input": "b7967798deb32e1cb4987df7b9df69948d1c312f53778638fe0b3cf047da848e",
+      "visitor": "depth-009",
+      "split": "train",
+      "total": 37,
+      "known": 25,
+      "sameRole": 22
+    },
+    {
+      "input": "260db6c02ab8c78a61a9b9a6b98c72072ec932afcfd66e2c3027de26b5c43d43",
+      "visitor": "depth-010",
+      "split": "train",
+      "total": 35,
+      "known": 23,
+      "sameRole": 22
+    },
+    {
+      "input": "70da27fe7d4fbf8b53b9c34dd7a2c53a27676e22d23ec8d9b0d06502e5d20bcb",
+      "visitor": "depth-010",
+      "split": "train",
+      "total": 36,
+      "known": 16,
+      "sameRole": 16
+    },
+    {
+      "input": "574cc0a5015d692fdd26d16bc949b17fe4b2604c838a4d8786b0ab9385badc7d",
+      "visitor": "depth-010",
+      "split": "train",
+      "total": 31,
+      "known": 16,
+      "sameRole": 16
+    },
+    {
+      "input": "770f55b972739279fe815210ea8cd3d2c1d31c856b620869fc3f06005991502f",
+      "visitor": "depth-010",
+      "split": "train",
+      "total": 36,
+      "known": 23,
+      "sameRole": 20
+    },
+    {
+      "input": "c9ac5a4dbce9de4b906640e6439d6cd3a256ea09e40db29ddd583410bc6c3c61",
+      "visitor": "depth-010",
+      "split": "train",
+      "total": 37,
+      "known": 22,
+      "sameRole": 21
+    },
+    {
+      "input": "1b43a36a2d6c4238675afedb3df17f5cf6f2660a763aca6855630d12bc218071",
+      "visitor": "depth-011",
+      "split": "train",
+      "total": 19,
+      "known": 16,
+      "sameRole": 15
+    },
+    {
+      "input": "f799aaa59f04633bb7d45fe0a8f9dfb75d5d24f9962e2512e5ef6bc6f965be8d",
+      "visitor": "depth-011",
+      "split": "train",
+      "total": 28,
+      "known": 22,
+      "sameRole": 20
+    },
+    {
+      "input": "d007657ca4bf37450b56c8d1cff8586661f1000849e2af7ab32e29b5468450af",
+      "visitor": "depth-011",
+      "split": "train",
+      "total": 24,
+      "known": 21,
+      "sameRole": 20
+    },
+    {
+      "input": "be2c8d25d736091ae1d974b8a651494799b32439e6088a221f44953064de9045",
+      "visitor": "depth-011",
+      "split": "train",
+      "total": 25,
+      "known": 19,
+      "sameRole": 19
+    },
+    {
+      "input": "eeb96b1bf3aa727ca738e8bc9d5e3e4f4884a8938cc536afccf057a8df69e68c",
+      "visitor": "depth-011",
+      "split": "train",
+      "total": 29,
+      "known": 24,
+      "sameRole": 24
+    },
+    {
+      "input": "86fba9155e41b83581108136d6c4faa3a66f5db228bd659e9f390e39c03ea8c1",
+      "visitor": "depth-012",
+      "split": "train",
+      "total": 34,
+      "known": 27,
+      "sameRole": 24
+    },
+    {
+      "input": "671ee18c40d5b77e8e0027f5a382d81a476e06531a96904ea4686191c615b9b7",
+      "visitor": "depth-012",
+      "split": "train",
+      "total": 32,
+      "known": 19,
+      "sameRole": 18
+    },
+    {
+      "input": "41482d1b38a2186d3b1fe372cb1b9ef902e5b7589482bc0b261efd66aefa50e5",
+      "visitor": "depth-012",
+      "split": "train",
+      "total": 35,
+      "known": 27,
+      "sameRole": 26
+    },
+    {
+      "input": "49e34148aa514db9658f94d84f20f16946797b9dc51f3708aafd804f223b78c5",
+      "visitor": "depth-012",
+      "split": "train",
+      "total": 30,
+      "known": 21,
+      "sameRole": 21
+    },
+    {
+      "input": "333bc2791eac5b8a1b4f6b6039b0599049c461e4bef5d0c917c12d357c2a8d82",
+      "visitor": "depth-012",
+      "split": "train",
+      "total": 33,
+      "known": 25,
+      "sameRole": 25
+    },
+    {
+      "input": "9c64710f5828cc33f7595afa7552c436e18b8651edd9c0ccd9765c11dfc357e3",
+      "visitor": "nuance-001",
+      "split": "train",
+      "total": 38,
+      "known": 25,
+      "sameRole": 23
+    },
+    {
+      "input": "a1ef0c89dff018633775bbfe13dc37bab7495c66ba995cd9a65cb2a2c7e75830",
+      "visitor": "nuance-001",
+      "split": "train",
+      "total": 24,
+      "known": 15,
+      "sameRole": 14
+    },
+    {
+      "input": "ee8a2c537195cc8f5ff7b88468a5afaf0956e7fa1e75b5459ed6f88dd1e1adfb",
+      "visitor": "nuance-001",
+      "split": "train",
+      "total": 32,
+      "known": 23,
+      "sameRole": 23
+    },
+    {
+      "input": "46ffed4d08c5e66299830cd9088f8e4c66acf54f7293ca2685813720c6997334",
+      "visitor": "nuance-001",
+      "split": "train",
+      "total": 31,
+      "known": 26,
+      "sameRole": 23
+    },
+    {
+      "input": "d98d1dc3e907c0a98c5c5adb595d58fc38bf66ffe2877c9cbdf35ca9629133e5",
+      "visitor": "nuance-001",
+      "split": "train",
+      "total": 29,
+      "known": 14,
+      "sameRole": 14
+    },
+    {
+      "input": "300f717d8ffa15b161f0a7b62ed3295f4d827fab9761e4a705268cd5dcd3e5e9",
+      "visitor": "nuance-003",
+      "split": "train",
+      "total": 30,
+      "known": 23,
+      "sameRole": 23
+    },
+    {
+      "input": "3b397014ebce4e0fe2a2bfdaeba871bce67699b74b6e5567655bd4b8748fcded",
+      "visitor": "nuance-003",
+      "split": "train",
+      "total": 33,
+      "known": 24,
+      "sameRole": 22
+    },
+    {
+      "input": "1254df09bad3b9af7a5deb0a6603456aaa47a21aa7dacde1458badbc8f2a8838",
+      "visitor": "nuance-003",
+      "split": "train",
+      "total": 31,
+      "known": 23,
+      "sameRole": 20
+    },
+    {
+      "input": "20d8a866bf72f62a4e19aa34e151a2cf2c04f9ac1c1701b7ac2c7287bb4683fe",
+      "visitor": "nuance-003",
+      "split": "train",
+      "total": 32,
+      "known": 22,
+      "sameRole": 19
+    },
+    {
+      "input": "1da49212399da36db77c2037678dcb31d52fbef9227adf87f4e9ba1b414bf005",
+      "visitor": "nuance-003",
+      "split": "train",
+      "total": 30,
+      "known": 22,
+      "sameRole": 20
+    },
+    {
+      "input": "e148e9958615afed1329cf40a88831aea36c7ccbcde82077e286395ae28c3f83",
+      "visitor": "nuance-004",
+      "split": "train",
+      "total": 30,
+      "known": 21,
+      "sameRole": 20
+    },
+    {
+      "input": "199caa45d216c2bb2e74e36f6e645f6542be87fb6717065205ea9be122642bd8",
+      "visitor": "nuance-004",
+      "split": "train",
+      "total": 31,
+      "known": 21,
+      "sameRole": 19
+    },
+    {
+      "input": "ac8aef41b0331703b42fcbc91cfd6f263ceed8d7a56e7c8e5c5324ac3e78e7f2",
+      "visitor": "nuance-004",
+      "split": "train",
+      "total": 15,
+      "known": 9,
+      "sameRole": 8
+    },
+    {
+      "input": "5e8c78acd50963af8a925c1b8c8a47aa7fb6065fd9f9b83d7bf4ae52301bd05e",
+      "visitor": "nuance-004",
+      "split": "train",
+      "total": 27,
+      "known": 22,
+      "sameRole": 20
+    },
+    {
+      "input": "6a11fc4ed29b7c93deba2bb3e7800ce520869d9c545901b38e579e5904f78a6d",
+      "visitor": "nuance-004",
+      "split": "train",
+      "total": 28,
+      "known": 18,
+      "sameRole": 16
+    },
+    {
+      "input": "3c72f3119eefbb88e22dd3da3609789486474b529137eabcf4293c701210f2a4",
+      "visitor": "nuance-005",
+      "split": "train",
+      "total": 29,
+      "known": 23,
+      "sameRole": 19
+    },
+    {
+      "input": "06a8e7d1c929c09f7c10bc98da86f23de746cf52c822f1749de97f6c86735293",
+      "visitor": "nuance-005",
+      "split": "train",
+      "total": 34,
+      "known": 25,
+      "sameRole": 24
+    },
+    {
+      "input": "f7e260b0f9b79d292ab16945b84a3fe974ad2a65e537286eab24410d7b981bc7",
+      "visitor": "nuance-005",
+      "split": "train",
+      "total": 26,
+      "known": 21,
+      "sameRole": 18
+    },
+    {
+      "input": "aeb11256c491b2a87619c1dac3a9287a18efaae4c70e30e0a43ff8591f328477",
+      "visitor": "nuance-005",
+      "split": "train",
+      "total": 12,
+      "known": 9,
+      "sameRole": 9
+    },
+    {
+      "input": "be1745724307ede2fc9c6d22418196c659c5fc4f4495cd6b381a3a6f4a8fbcf2",
+      "visitor": "nuance-005",
+      "split": "train",
+      "total": 27,
+      "known": 16,
+      "sameRole": 15
+    },
+    {
+      "input": "a3a3e75b4121fbf04a6f9dccf02b39f79aa18fbb24fa47137de023b679a2fd0a",
+      "visitor": "nuance-006",
+      "split": "train",
+      "total": 29,
+      "known": 22,
+      "sameRole": 19
+    },
+    {
+      "input": "0dec39bae423f63c5f7b6574e537c00a4cbc676a6072a0542a156ba818ea6609",
+      "visitor": "nuance-006",
+      "split": "train",
+      "total": 26,
+      "known": 18,
+      "sameRole": 18
+    },
+    {
+      "input": "fd3add878386a54717ea0438861dca6407a0c12f736ea9dbb585bc1421d08256",
+      "visitor": "nuance-006",
+      "split": "train",
+      "total": 31,
+      "known": 27,
+      "sameRole": 26
+    },
+    {
+      "input": "5abeab843ea563fe906518c9a529991821450dac5923b678ac9229306ff12615",
+      "visitor": "nuance-006",
+      "split": "train",
+      "total": 29,
+      "known": 22,
+      "sameRole": 21
+    },
+    {
+      "input": "927e56f42e2ffecf4b180011edbee32957cd726b7fa674813a89777a0e250ceb",
+      "visitor": "nuance-006",
+      "split": "train",
+      "total": 28,
+      "known": 21,
+      "sameRole": 21
+    },
+    {
+      "input": "024828614cd0d4ff6dccf896986f6fd960733717a289f64a1ab31d7c06bafba3",
+      "visitor": "nuance-007",
+      "split": "train",
+      "total": 33,
+      "known": 23,
+      "sameRole": 22
+    },
+    {
+      "input": "4a5a9d3b35d4abede164d7b066206cd0fbd61f24bc212d10921d72f6e90c3359",
+      "visitor": "nuance-007",
+      "split": "train",
+      "total": 26,
+      "known": 17,
+      "sameRole": 15
+    },
+    {
+      "input": "cb7eeebfb64e9b4e1e500f26e5343d98374204f1ec1a88be4d4bed5de51bf518",
+      "visitor": "nuance-007",
+      "split": "train",
+      "total": 30,
+      "known": 20,
+      "sameRole": 20
+    },
+    {
+      "input": "522472dff7f24466bce5b39510199f8e39dc07845999bcd4b8db19bc08d55d17",
+      "visitor": "nuance-007",
+      "split": "train",
+      "total": 27,
+      "known": 16,
+      "sameRole": 16
+    },
+    {
+      "input": "a9a27b989fa942f761dcdaef681dffad3b14f81d65eeadd983df7e4e3c4bcf3e",
+      "visitor": "nuance-007",
+      "split": "train",
+      "total": 31,
+      "known": 23,
+      "sameRole": 22
+    },
+    {
+      "input": "af470d7fd8a1c9b790a7505c0fc1d8505d65a9e45691967dca52b284a47affaa",
+      "visitor": "nuance-008",
+      "split": "train",
+      "total": 39,
+      "known": 28,
+      "sameRole": 23
+    },
+    {
+      "input": "f489f871510bd2a93691c082c425125461c35f7aff007993e0277ce01c926a0b",
+      "visitor": "nuance-008",
+      "split": "train",
+      "total": 32,
+      "known": 25,
+      "sameRole": 25
+    },
+    {
+      "input": "b61e8b374cd809650c912f4c6952354d7a986c139d677ecd0d56054a9bfedcb3",
+      "visitor": "nuance-008",
+      "split": "train",
+      "total": 26,
+      "known": 21,
+      "sameRole": 21
+    },
+    {
+      "input": "23afacac42fbf4e5f3b60e6a1b790f5b9149174c8c676b3dcf5abb99e390120d",
+      "visitor": "nuance-008",
+      "split": "train",
+      "total": 23,
+      "known": 19,
+      "sameRole": 17
+    },
+    {
+      "input": "ba535b85a8f4641872441b405fceb1dc27624a2dd359ee04c0fbed35cee6052b",
+      "visitor": "nuance-008",
+      "split": "train",
+      "total": 25,
+      "known": 18,
+      "sameRole": 17
+    },
+    {
+      "input": "ae3ea0efd3c86162c818222fbd5c1a4f43c45cf5a7559e79ac4a08de00312c4e",
+      "visitor": "nuance-009",
+      "split": "train",
+      "total": 30,
+      "known": 17,
+      "sameRole": 14
+    },
+    {
+      "input": "fd7007bc193e503818691d0c93870f1011135f9750afdce4cfc9c470636473ac",
+      "visitor": "nuance-009",
+      "split": "train",
+      "total": 26,
+      "known": 13,
+      "sameRole": 13
+    },
+    {
+      "input": "5afc22f74576f7d3570accf28d889fbbcc6d2894b6bec035f32f5fa2c53cd003",
+      "visitor": "nuance-009",
+      "split": "train",
+      "total": 33,
+      "known": 24,
+      "sameRole": 24
+    },
+    {
+      "input": "8260a083602d7ee04af2008494aca3eb80f0e2abffe44627c7fb4301c104f69d",
+      "visitor": "nuance-009",
+      "split": "train",
+      "total": 32,
+      "known": 23,
+      "sameRole": 21
+    },
+    {
+      "input": "926d21dd6cea87fde733b0aee9bf2f04aac1fd7c590e6128300a620010332743",
+      "visitor": "nuance-009",
+      "split": "train",
+      "total": 31,
+      "known": 21,
+      "sameRole": 17
+    },
+    {
+      "input": "2d19646da93ff3c1d7a6d30ab0dda3e0e3dfe6ffbdc5c7a95176c727ef394c5a",
+      "visitor": "nuance-010",
+      "split": "train",
+      "total": 32,
+      "known": 22,
+      "sameRole": 19
+    },
+    {
+      "input": "c77c1c231bafe345162aa008fcb10fd721df6e936fba51b52499b05e147e608a",
+      "visitor": "nuance-010",
+      "split": "train",
+      "total": 31,
+      "known": 18,
+      "sameRole": 16
+    },
+    {
+      "input": "fa1fef04ce2ad1f7ceed2e965ef58c2b528cbf02086302b4890cb69ab1b23a1a",
+      "visitor": "nuance-010",
+      "split": "train",
+      "total": 36,
+      "known": 26,
+      "sameRole": 24
+    },
+    {
+      "input": "5253ce375e2a61b96df2a4311a5818e341696330bda9b4ebc31aa4dc7c39530f",
+      "visitor": "nuance-010",
+      "split": "train",
+      "total": 32,
+      "known": 22,
+      "sameRole": 22
+    },
+    {
+      "input": "66e5ceaecbd9be6c920925e5c69e4a9a701ca743869658729fd6012933720152",
+      "visitor": "nuance-010",
+      "split": "train",
+      "total": 30,
+      "known": 27,
+      "sameRole": 26
+    },
+    {
+      "input": "d008a9ac9d79eec036ac096a46d907e4eac4efa64107016ebb16f38f6c807176",
+      "visitor": "nuance-011",
+      "split": "train",
+      "total": 30,
+      "known": 22,
+      "sameRole": 21
+    },
+    {
+      "input": "d0fe8389691fdec27b1a64baf5993b689a6a7558dd06c17cc909352330034f96",
+      "visitor": "nuance-011",
+      "split": "train",
+      "total": 29,
+      "known": 21,
+      "sameRole": 21
+    },
+    {
+      "input": "b14402dd7a5508429367a012a042cde8f90d880f704c5ebf2b2ad5d539804fd3",
+      "visitor": "nuance-011",
+      "split": "train",
+      "total": 25,
+      "known": 20,
+      "sameRole": 18
+    },
+    {
+      "input": "e5365015877725dc2263b0a8f1ea788c0d8ecf5d71b743abc8c87a9153c17b69",
+      "visitor": "nuance-011",
+      "split": "train",
+      "total": 29,
+      "known": 23,
+      "sameRole": 21
+    },
+    {
+      "input": "59cefe740e5b1d59430c35be69fd1a5c9abd39bc104f2e539a64b521b979d644",
+      "visitor": "nuance-011",
+      "split": "train",
+      "total": 31,
+      "known": 25,
+      "sameRole": 24
+    },
+    {
+      "input": "1baf8fe7e60acf51349235d8e89f672c30ad250a73ba493d6e07dec57f8e07ca",
+      "visitor": "nuance-012",
+      "split": "train",
+      "total": 26,
+      "known": 18,
+      "sameRole": 16
+    },
+    {
+      "input": "ea59b31a8a2459f7d8d35e8487762de0a2329e3d8a753367218d12d3507e2b29",
+      "visitor": "nuance-012",
+      "split": "train",
+      "total": 26,
+      "known": 22,
+      "sameRole": 20
+    },
+    {
+      "input": "f9863cb585acb7b34270819ac80ff546ac5c021df947e5124f1f1c1e86a6ca2c",
+      "visitor": "nuance-012",
+      "split": "train",
+      "total": 27,
+      "known": 21,
+      "sameRole": 20
+    },
+    {
+      "input": "43a6c8a543c02db4b017f5aa58ac7ac753c4a507db82802ed532f472c4f5f251",
+      "visitor": "nuance-012",
+      "split": "train",
+      "total": 31,
+      "known": 23,
+      "sameRole": 21
+    },
+    {
+      "input": "dadbae01bdcdd435ff80cad2bd8460aa78af6baea03590473c61e6896dddff6b",
+      "visitor": "nuance-012",
+      "split": "train",
+      "total": 30,
+      "known": 22,
+      "sameRole": 22
+    }
+  ]
+}

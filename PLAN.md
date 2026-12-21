@@ -4,6 +4,33 @@
 
 **Ținta actuală, schimbată de proprietar pe 21 decembrie 2026, este strict peste 95% corectitudine** pentru cel puțin unul dintre toolVSS și wireVSS. La 95% exact ținta nu este atinsă. Comparăm numerele întregi înainte de rotunjire, cu `20 × reușite > 19 × cazuri` și cel puțin un caz. Confirmarea se face pe date sigilate. Ținta nu a fost atinsă.
 
+## Ce antrenăm efectiv la desen · 21 decembrie, 21:08
+
+Am lăsat desenul înghețat când am schimbat profilul, ca să pot atribui diferențele antrenării de profil. Am amânat prea mult verificarea datelor de desen. Acum rulează de la zero toolVSS prin pworker gpu-4d087127ea3a și wireVSS prin gpu-c8fe06daaaff. Prima trecere toolVSS a produs arhiva `35e92a68adaa`. Nu e publicată și încă nu știm câte cereri rezolvă.
+
+[Numărătoarea pe cele 936.314 rânduri de antrenare](tests/lineage/editor-inputs.json), înaintea suplimentelor, și [separat operațiile de desen](tests/lineage/board-inventory.json). Toate sunt date de antrenare vizibile. Am numărat replici, nu decizii ale modelului.
+
+| Motiv | Rânduri în baza inițială | Din ele, comenzi cu desen |
+|---|---:|---:|
+| Etichetă verificată, în antrenarea curentă | 666.008 | 374.874 |
+| Context folosit la refacerea stării | 5.657 | fără țintă de învățare |
+| Modulul misc | 150.604 | 0 |
+| Conversații cu întreruperi misc | 71.805 | 32.478 |
+| Conversații rezervate pentru transfer, hobby și group | 31.387 | 8.464 |
+| Etichete slabe, separat | 10.853 | 10.853 |
+
+Mai intră 6.549 de exemple verificate din suplimente. Totalul este 672.557. În conversațiile întrerupte, 34.768 de rânduri sunt context. Verific prin gpu-cc4196a4418a dacă putem recupera desenul folosind starea salvată de executor chiar înainte de fiecare comandă, fără a învăța răspunsuri de dialog general. Nu schimb seria pornită. Cele 31.387 rămân separate pentru comparația istorică. Rezervarea e o regulă a experimentului, nu o imposibilitate a meniului.
+
+**Ce lipsește și de ce**. În 43.563 de exemple verificate se creează o formă cu `draw-node`, `draw-shape` sau `draw-copy`. Nici măcar o replică din baza întreagă nu cere două asemenea operații, nici în porțiunile excluse. `draw-shape` poate crea o formă cu nume automat. Încercăm întâi cu el pentru noduri fără nume, fără adăugarea unui tool. Pentru noduri numite, agenții au scris [60 de conversații de antrenare](https://github.com/ml-circuits-research/sop-llm-dataset/tree/b9f13899/datasets/diagram/linked-dialogues-v1). La verificarea cu rVSS și executorul real au trecut 49 integral, 147 de mesaje, până la nouă operații într-un mesaj. Zece cereau o culoare deja prezentă, una a eșuat la citirea sintaxei. Zero potriviri cu tiparele din setul de dezvoltare original. Nu sunt incluse în antrenarea pornită. [Cod și verificări](tools/linked-dialogues/).
+
+**Ce m-ar putea flata în acest rezultat**. Numărul de exemple ascunde multe formulări apropiate. Autorii noilor conversații au scris și comenzile dorite. Am verificat că sunt executabile, nu cât de bine le înțelege modelul. Încă nu avem rezultatele noilor ponderi.
+
+## Response to review 9 · măsurători în curs
+
+- R9.1 am pornit aceeași probă cu SOL prin pworker, după răspunsuri goale la Qwen. Comparam exact aceleași instrucțiuni, aceeași ordine amestecată și aceleași exemple. SOL întoarce lista într-un câmp JSON. Înregistrăm ambele variante. SOL este folosit doar pentru pregătirea datelor, nu pentru notarea VSS.
+- R9.3 [acoperire lexicală](tests/lineage/lexical-coverage.json). La cele 225 de replici de antrenare, 4.930 din 6.886 de valori text din rolurile de conținut apar exact în baza editorului, 4.610 în același rol. Numai 760 din 1.984 de valori distincte apar. Pe 35 de replici de dezvoltare, 779/1.117, 738 în același rol și 312/595 distincte. Ambele loturi sunt cunoscute. [Metodă](tools/interview/). Am comparat cu intrările celor două antrenări integrale, fără a presupune că ponderile publicate au văzut exact același material. Frecvența cuvintelor comune poate supraestima acoperirea sensurilor.
+- R9.5 done · nlu-demo `5a0cd54`. Avertizarea este pe panoul de profil.
+
 ## Response to review 9
 
 **Rezultat sigilat**, [reviewer, tabelele din review 9](review.md#review-9--21-december-2026-2059--first-interview-models-sealed-results-and-why-they-are-near-chance). Pe cele 346 de direcții așteptate, wireVSS a nimerit 98 și a inversat 59, toolVSS a nimerit 80 și a inversat 57. Au pus în medie 25,4 și 22,6 scoruri la un răspuns față de circa 2 la cititorul independent. După cinci replici, pe 24 de vizitatori, wireVSS are în medie 11 direcții bune și 8,4 opuse, toolVSS 11,3 bune și 7,9 opuse. Cititorul are 17,1 bune și 0,5 opuse. Nu văd replicile sau fișierele brute sigilate. Le deține reviewerul. Nu am antrenat pe ele.

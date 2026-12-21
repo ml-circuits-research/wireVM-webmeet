@@ -1,0 +1,68 @@
+{
+  "baseByOwner": {
+    "diagram": {
+      "dependsOnMisc": 71805,
+      "verified": 348183,
+      "weak": 10853
+    },
+    "misc": {
+      "misc": 150604
+    },
+    "profiling": {
+      "reserved": 31387,
+      "verified": 323482
+    }
+  },
+  "baseByReason": {
+    "dependsOnMisc": {
+      "context": 34768,
+      "target": 37037
+    },
+    "misc": {
+      "target": 150604
+    },
+    "reserved": {
+      "target": 31387
+    },
+    "verified": {
+      "context": 5657,
+      "target": 666008
+    },
+    "weak": {
+      "target": 10853
+    }
+  },
+  "creationOperations": {
+    "dependsOnMisc": {
+      "0": 29038,
+      "1": 3440
+    },
+    "reserved": {
+      "0": 8464
+    },
+    "verified": {
+      "0": 331311,
+      "1": 43563
+    },
+    "weak": {
+      "0": 8653,
+      "1": 2200
+    }
+  },
+  "edition": "b0814b008b4d0ff4e238d4409da202b30a627ac27b1c66c5492a9801008b3841",
+  "targetsWithDrawing": {
+    "dependsOnMisc": {
+      "diagram": 32478
+    },
+    "reserved": {
+      "profiling": 8464
+    },
+    "verified": {
+      "diagram": 301481,
+      "profiling": 73393
+    },
+    "weak": {
+      "diagram": 10853
+    }
+  }
+}

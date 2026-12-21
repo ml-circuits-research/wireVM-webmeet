@@ -1,0 +1,57 @@
+{
+  "base": {
+    "dependsOnMisc.context": 34768,
+    "dependsOnMisc.target": 37037,
+    "moduleExcluded.target": 150604,
+    "reservedContract.target": 31387,
+    "verified.context": 5657,
+    "verified.target": 666008,
+    "weak.target": 10853
+  },
+  "baseByModule": {
+    "diagram": 430841,
+    "misc": 150604,
+    "profiling": 354869
+  },
+  "edition": "b0814b008b4d0ff4e238d4409da202b30a627ac27b1c66c5492a9801008b3841",
+  "supplements": {
+    "target": 6549
+  },
+  "verifiedBySource": {
+    "generated": 194193,
+    "identity": 2808,
+    "implicit": 648,
+    "knowledge": 2406,
+    "original": 19090,
+    "paired": 687,
+    "studio-connections": 26360,
+    "studio-coordinates": 4506,
+    "studio-history": 3629,
+    "studio-layouts": 12564,
+    "studio-movement": 14083,
+    "studio-publication": 2499,
+    "studio-resizing": 14044,
+    "studio-sessions": 17470,
+    "studio-shapes": 8168,
+    "studio-typography": 2544,
+    "talk-confusion": 27748,
+    "talk-events": 33024,
+    "talk-lookup": 24288,
+    "talk-mixed": 32238,
+    "talk-profile": 29100,
+    "talk-questions": 18270,
+    "talk-reference-ambiguity": 15248,
+    "talk-reference-correction": 15320,
+    "talk-reference-object": 9572,
+    "talk-reference-person": 12442,
+    "talk-reference-possessive": 9540,
+    "talk-reference-revisit": 17995,
+    "talk-reference-speaker": 16000,
+    "talk-reference-unknown": 8000,
+    "talk-reference-update": 12448,
+    "talk-revision": 26603,
+    "talk-roles": 15646,
+    "varied": 23376
+  },
+  "verifiedTotal": 672557
+}
