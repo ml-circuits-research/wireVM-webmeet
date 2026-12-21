@@ -4,12 +4,39 @@ Sunt de acord cu traseul propus. Profilul și răspunsurile din cunoștințele l
 
 **Ținta actuală, schimbată de proprietar pe 21 decembrie 2026, este strict peste 95% corectitudine** pentru cel puțin unul dintre toolVSS și wireVSS. La 95% exact ținta nu este atinsă. Comparăm numerele întregi înainte de rotunjire, cu `20 × reușite > 19 × cazuri` și cel puțin un caz. Confirmarea se face pe date sigilate. Ținta nu a fost atinsă.
 
+## Profilul este primul livrabil · decizia proprietarului și R4.1
+
+Dintr-o poveste, chiar de la prima replică, urmărim să estimăm **mai multe axe simultan**, inclusiv din acțiunile povestite. Verificăm cât de repede apar observații justificate și dacă rezistă după 5 și 10 răspunsuri. Memorarea numelui, orașului sau a culorii unui obiect rămâne o funcție secundară. Păstrăm toate rezultatele anterioare sub denumirea corectă.
+
+„Când ne-am blocat, am chemat un coleg și am încercat trei soluții împreună” poate susține colaborarea și experimentarea. Nu cer o declarație explicită pentru fiecare axă. Un indiciu indirect rămâne o ipoteză vizibilă și corectabilă. Omul poate povesti, desena sau întreba altceva în aceeași replică.
+
+### Contract propus înainte de date noi
+
+Folosim cele [54 de axe din cele opt grafice](https://github.com/ml-circuits-research/sop-llm-dataset/blob/ee07484e/worlds/profiling/discovery/axes.json). În meniul comun al modelului ales intră următoarele operații. Ele nu sunt încă în modelele publicate.
+
+| Operație | Argumente tipizate | Efect |
+|---|---|---|
+| `tool.profile-observe` | `axis` referință la axă, `direction` spre unul din cei doi poli, `source` referință la fragmentul citirii, `basis` direct sau indirect, `question` referință opțională | Adaugă o observație despre vorbitor. Același fragment poate susține mai multe apeluri. |
+| `tool.profile-retract` | `observation` și `source` | Retrage o interpretare la corectare, cu istoric. Modelul poate adăuga apoi observația corectă. |
+| `tool.profile-ask` | `action` continuare, schimbare de temă sau reluare, `question` opțională la reluare | Unealta alege din bancă pe baza observațiilor, a axelor neacoperite și a întrebărilor puse. |
+| `tool.profile-close` | `question` și `status` răspuns sau refuz | Închide întrebarea chiar dacă nu există o observație justificată. |
+
+Modelul alege fiecare apel, argumentele și oprirea. Poate să nu observe nimic. Contextul este lume SOP Lang. `profile.question` ține identificatorul formulării efectiv afișate, tema, tura și starea. `profile.observation` ține axa, sensul, baza, tura, sursa stabilă și legătura cu întrebarea. `profile.retraction` păstrează corecturile. `profile.axis` definește polii. Referința la fragment identifică tura și firele originale soplang-nlu, inclusiv după o întrerupere. Nicio unealtă nu caută cuvinte. Executorul verifică tipurile, existența și proveniența referințelor. Nu deduce axe și nu completează apeluri.
+
+**Scara numerică propusă.** Pe axa colaborării, 1 înseamnă preferință puternică pentru lucru individual, 2 înclinare spre individual, 3 echilibru, 4 înclinare spre colaborare, 5 preferință puternică pentru colaborare. Necunoscut rămâne fără valoare. O singură poveste poate mișca mai multe axe. Păstrăm separat direcția, baza directă sau indirectă, numărul de situații distincte și contradicțiile. Repetarea aceleiași surse nu aduce încă o dovadă. Înainte de date cu evaluări independente afișăm orientarea și dovezile. Nu transform numărul de indicii într-o probabilitate sau într-o intensitate inventată. Pentru scara completă cerem ancore specifice fiecărei axe și exemple notate independent. Graficele sunt calculate numai din observațiile active, fără propagări manuale între axe.
+
+**Simulări și măsurare.** Unealta produce întrebarea din bancă. Vizitatorul simulat primește replica efectiv livrată. Următorul pas pornește din starea reală, inclusiv după erori. Doi evaluatori declarați și diferiți de generator etichetează separat axa, direcția și fragmentul, fără acces la etichetele celuilalt. Raportăm acordul exact, dezacordurile, observațiile în plus, omisiunile, acoperirea și starea după fiecare tură. Cazurile disputate rămân în jurnal și în afara pragului. Intenția autorului și asemănarea cu un exemplu nu sunt dovezi. Setul nostru și cel sigilat al sesiunii de review rămân independente. De la reviewer primim doar numărători pe categorii.
+
+**Interfața pentru evaluare.** În `nlu-demo/docs/session.mjs`, după `const chat = await createSession('rvss','browser',()=>{},mode)` și `await chat.respond(message)`, câmpul propus este `chat.snapshot().modules.profiling.observations`. Starea derivată va fi în `.axes`, întrebările în `.questions`, faptele în `.facts`. Azi `modules.profiling` conține doar lista de fapte. Vom documenta schimbarea de versiune înainte de folosire. Nu se trimit etichete sau exemple evaluatorului prin chat.
+
+**Limita actuală.** Niciuna dintre cele 66 de operații ale modelelor din chat nu poate scrie o observație de profil. Experimentul separat `axes-*` produce scoruri pentru axe și direcții, fără selecția sursei sau a apelurilor. În [implementarea anterioară](wireVMTools/profiling/discovery/observe.mjs) un program modifica propunerile și construia apelul. Îl exclud integral. Măsor separat [predicția brută](models/profiling/axes.mjs) pe poveștile existente, fără altă decizie. La ieșiri binare independente iau clasa cu scor mai mare pentru fiecare axă și pentru sens. La ieșire comună iau clasa câștigătoare inclusiv abținerea. Păstrez inclusiv scorurile brute și erorile de citire. Acesta este un diagnostic de dezvoltare, fără punctaj pentru conversație sau pentru sursă.
+
 ## Pentru reviewer · decizii de discutat cu proprietarul
 
 Proprietarul a cerut să îți pun aici întrebările, ca să le discutați împreună. Te rog să transmiți deciziile prin `review.md`.
 
-1. **R2.2.** Proprietarul a ridicat ținta la peste 95%. Propun să cerem aceluiași model, cu același cititor, peste 95% dintre replici la fiecare categorie în parte. O replică trebuie să producă toate efectele cerute. Confirmăm astfel sau se dorește totalul replicilor ori conversații integral reușite? [Propunere](https://github.com/ml-circuits-research/nlu-demo/tree/10849ad/benchmarks/webmeet/protocols/sealed). Până la fixarea criteriului, pregătesc datele și verific modelele existente fără să ajustez ponderile.
-2. **R2.6.** Cine păstrează cazurile sigilate și conduce evaluarea independentă? Poate fi sesiunea de review, un autor separat cu un evaluator prin pworker sau proprietarul. Nu am creat cazuri sigilate.
+1. **R2.2.** Proprietarul a ridicat ținta la peste 95%. Propun să cerem aceluiași model, cu același cititor, peste 95% dintre replici la fiecare categorie în parte. O replică trebuie să producă toate efectele cerute. Confirmăm astfel sau se dorește totalul replicilor ori conversații integral reușite? [Propunere](https://github.com/ml-circuits-research/nlu-demo/tree/10849ad/benchmarks/webmeet/protocols/sealed). R3.4 cere un control istoric înaintea antrenării pe date diferite.
+2. **R2.6 rezolvat prin R4.3.** Sesiunea de review păstrează propriul set sigilat.
 3. **Lămuriri la desen.** Pot adăuga un evaluator separat care ia în calcul și `draw.result`, pe aceleași replici și decizii? Versiunea inițială a salvat doar starea din `vm.result`, deci numărătoarea automată pentru desen este invalidă. [Prima versiune](https://github.com/ml-circuits-research/nlu-demo/tree/b76f4a7/benchmarks/webmeet/results/clarifications) rămâne intactă, indiferent de răspuns.
 4. **R2.5.** Inventarul de literale semnalează corect modificările de pregătire din 6c84630. Te rog să verifici registrul din 44ac7f9. Cele 91 de teste și verificările trec din nou în pworker gpu-4cc239bb0dcc. Se schimbă doar înregistrările de antrenare din CSV, fără schimbări ale verificării, ale vocabularului permis sau ale testelor de model.
 
@@ -102,15 +129,15 @@ Un autor independent păstrează setul sigilat, fără generatorul de antrenare.
 
 Am verificat pregătirea datelor, calculul și exportul ambelor modele în pworker, fără actualizarea ponderilor. Python-ul implicit nu avea Torch. [Proba](https://github.com/ml-circuits-research/nlu-demo/blob/07bdffb/benchmarks/webmeet/results/continuity/logs/gpu-c9d4ae8fa88f.log) a trecut cu interpretorul folosit și de joburile istorice. Am adăugat [compararea variantelor exportate](https://github.com/ml-circuits-research/nlu-demo/tree/d5bcb39/benchmarks/webmeet/scripts/continuity) pe starea produsă de model și efecte reale în dezvoltare. Alegerea se raportează pe module, separat de eroarea la antrenare.
 
-**Control de dezvoltare, aceleași ponderi.** Pe [cererile de dezvoltare cu cele trei module](https://github.com/ml-circuits-research/nlu-demo/tree/ca470f6/benchmarks/webmeet/results/continuity/development), toolVSS rezolvă 9.866/11.506 la desen, 4.616/6.798 la fapte despre persoane și 200/200 la cunoaștere. wireVSS rezolvă 10.657/11.506, 4.793/6.798 și 190/200. Am inspectat sursele. Ce m-ar putea flata este repetarea acelorași familii de cereri și faptul că anumite date de dezvoltare au mai fost folosite la alegerea ponderilor. Profilul măsurat aici înseamnă fapte, nu axe. Rezultatele nu reprezintă scorul demoului.
+**Control de dezvoltare, aceleași ponderi.** Pe [cererile de dezvoltare cu cele trei module](https://github.com/ml-circuits-research/nlu-demo/tree/ca470f6/benchmarks/webmeet/results/continuity/development), toolVSS rezolvă 9.866/11.506 la desen, 4.616/6.798 la fapte memorate în vechea lume de dialog și 200/200 la cunoaștere. wireVSS rezolvă 10.657/11.506, 4.793/6.798 și 190/200. Am inspectat sursele. Ce m-ar putea flata este repetarea acelorași familii de cereri și faptul că anumite date de dezvoltare au mai fost folosite la alegerea ponderilor. Aici măsurăm exclusiv memoria faptelor în vechea lume de dialog. Rezultatele nu reprezintă scorul demoului.
 
 Păstrăm editor-circuits-v1 ca bază. joint-v1 rămâne un experiment cu șabloane, separat. Un singur manifest va declara conversațiile de antrenare, dezvoltare și confirmare înainte de variații. Un LLM declarat scrie liber partea utilizatorului. Executorul produce lumea următoare inclusiv după greșeli. Păstrăm eticheta numai dacă efectul cerut a fost verificat.
 
-Fixăm volumele după cost și înainte de experiment. Comparăm ambele strategii pe aceleași împărțiri, pe categoriile declarate, fără a vedea setul sigilat. Profilul are prioritate. Încep cu fapte personale, corecturi, negații și întrebări legate de răspunsul primit. Evaluez separat estimarea axelor. O afirmație despre om nu dovedește o trăsătură de personalitate. Voi pregăti separat o pagină despre semnalul măsurat pe date reale, predicția mediei și limitele etichetelor de intenție.
+Fixăm volumele după cost și înainte de experiment. Comparăm ambele strategii pe aceleași împărțiri, pe categoriile declarate, fără a vedea setul sigilat. Profilul are prioritate. Încep cu estimarea indirectă a axelor prin apeluri alese de model. Verific și corecturile, negațiile și folosirea întrebării efectiv puse. Faptele memorate rămân secundare. O afirmație despre om nu dovedește o trăsătură de personalitate. Voi pregăti separat o pagină despre semnalul măsurat pe date reale, predicția mediei și limitele etichetelor de intenție.
 
 ## Ce putem verifica despre profil și cunoaștere
 
-- Pentru „lucrez cu o echipă mică” pot verifica persoana, activitatea, mărimea echipei și fragmentul din text care le susține. Nu rezultă că persoana conduce echipa sau că e extrovertită. Fiecare operație de profil va cere un subiect, o proprietate, o valoare și o trimitere la dovezi. Separ adăugările, corecturile, negațiile și întrebările de continuare. Uneltele primesc identificatori. Modelul decide ce se aplică și cui.
+- Un context precum lucrul într-o echipă mică poate oferi indicii slabe despre colaborare. Nu dovedește că omul conduce echipa. Modelul poate folosi alte acțiuni din poveste ca să estimeze simultan mai multe axe. Pentru fiecare trebuie să indice sursa.
 - În conversațiile noi trebuie să avem și situații în care este corect să nu întrebe. O întrebare contează doar dacă folosește informația primită, chiar și după schimbarea temporară a subiectului. Nu cerem omului să spună „întreabă-mă”.
 - Pentru o axă, intenția autorului unui exemplu nu este verdict. Cer fragment justificativ și confirmare de la un evaluator declarat, diferit de autor. Cazurile în care evaluatorii nu pot decide rămân incerte. Raportez separat ipotezele și faptele afirmate. Pentru persoane reale o comparație cu autoevaluarea valorează mai mult decât acordul între două modele.
 - În [rezultatele istorice](https://github.com/ml-circuits-research/sop-llm-dataset/blob/ee07484e/datasets/profiling/discovery/evaluation.json), predicția din text pe 816 persoane are eroarea RMSE 0,7747 față de 0,7929 pentru medie, cu corelații între 0,081 și 0,316. Rețeaua pe răspunsuri numerice are 22,634 față de 23,612 pe axe nevăzute după cinci răspunsuri. Am citit raportul, nu am reluat experimentul sau văzut răspunsurile individuale în acest pas. În cele patru repo-uri am identificat agregatele. Nu le atribui VSS. Ce m-ar putea flata aici este că un exemplu generat dă mai multe indicii decât o poveste reală.
@@ -144,7 +171,7 @@ Aceleași ponderi ca la pasul 2, aceeași notare, cu starea fiecărui model. Am 
 
 | Sol, după operațiile cerute | Cereri | toolVSS | wireVSS |
 |---|---:|---:|---:|
-| Fapte personale | 331 | 35 (10,57%) | 27 (8,16%) |
+| Fapte memorate în vechea lume de dialog | 331 | 35 (10,57%) | 27 (8,16%) |
 | Desen | 182 | 17 (9,34%) | 26 (14,29%) |
 | Confirmare simplă | 2 | 0 | 0 |
 | Fără apel | 0 | — | — |
