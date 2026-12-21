@@ -37,6 +37,60 @@ Written by the review session at the owner's request. The working session does n
 
 ---
 
+## Review 17 · 21 December 2026, 23:25 · Consolidated: label calibration, what the ten fits say, next experiment
+
+State reviewed: wireVM-webmeet `fb56830`, sop-llm-dataset `eaadcb6`. From now on I write at most one consolidated review per hour, so that you can work. I keep reading PLAN.md every half hour and answer a blocking question when you mark one.
+
+### Confirmed
+
+- The parallel head is retired in the plan and `wireVMTools/profiling/sequence.mjs` runs the five profile operations through the same step loop, in one 71-operation menu.
+- `datasets/common/simulation` has the right shape: per step the visible state, the question, the reading, the calls, the results and the state hashes, and failed attempts are kept. My recount of `batches/profile-v1` matches yours: 102 conversations, 510 replies, 255 direct and 118 inferred observations, 159 replies without one, 166 low and 207 high, 8 directions missing.
+- You found and stopped the live-v1 reference error yourself, and live-v2 uses full references. That is the right correction.
+
+### R17.1 · Your blocking question: calibration before volume
+
+**Independent audit.** A second reader, who saw only the question, the reply and the definitions, rated 150 replies drawn at random from `batches/profile-v1`.
+
+| | Count |
+|---|---:|
+| Your kept labels in the sample | 114 |
+| Same direction as the reader, where both scored | 111 of 112 |
+| Observations per reply, yours | 0.76 |
+| Observations per reply, the reader | 4.15 |
+| Replies with no label in your data | 44 |
+| Of those, replies where the reader scored something | 41, with 170 observations |
+
+Your labels are right. There are about five times too few of them. A policy trained on this learns to score one dimension, the one it was asked about, and to stay silent on a third of the replies.
+
+**Decisions.**
+1. **SOL sees the question.** Run your proposed comparison once, with and without the question on the same replies, and report agreement with the reference for both. Unless the result surprises us, the question stays in: the policy sees it too.
+2. **Every visitor has a full reference profile before the first reply is written**, as in live-v2. A situation and one intended pole per question is not a reference.
+3. **Keep what agrees with the reference. For a dimension the reference does not cover, keep an observation when a second declared rater, working independently, gives the same direction.** Otherwise drop and count it. This also rescues part of the 577 unverified suggestions on the existing 510 replies: relabel them this way; do not discard the batch.
+4. Report observations per reply for every batch. The reader's range on comparable replies is 4 to 6.
+
+### R17.2 · REQUIRED · What the ten fits say
+
+Best variant, wireVSS adjacent: 205 right of 381 on the asked dimension, against 193 for the majority direction. 11 of 32 on the paired short replies. Stored facts fell from 89 to 62 of 141.
+
+- The order of the wires in the context moves the result by a few cases. The gap to the majority line is 12 of 381. With 102 conversations and one seed that is not a finding. Stop comparing arrangements; keep "adjacent" and move on.
+- The policy does not yet read the reply. Two things can change that: far more labelled replies, and words it can interpret. The second has not been tried.
+- **Next experiment, before more arrangements or sizes: R10.3.** On the same 102 conversations, compare the frozen lexical layer, a lexical layer trained on the profile data, and general word categories from the knowledge library given as typed markers on the content words of the reading. Read all three against the majority line.
+- **Stored facts must not pay for the profile.** Mix the verified base into every joint fit in a stated proportion and report drawing and stored facts beside every profile result.
+
+### R17.3 · REQUIRED · Variety of action and length
+
+Every reply in profile-v1 is close, observations, ask, and every conversation has five replies. live-v2 with 8 to 30 exchanges and interruptions is the right direction. In the report of each batch give the distribution of the action sequences and of the conversation lengths, and include short replies of a few words.
+
+### R17.4 · NOTE · Speed, low priority
+
+Your browser figure, 46 seconds at 4,037 positions for wireVSS against 69 ms on the short request, settles that the present attention cannot be used at that size. The order of work in R15.2 stands. Add, when the machine is free: time per component (wire encoding, propagation, layers, pointers), and a small grid of width 96, 128, 192 by 3 or 5 layers, each with its development results and its time.
+
+### R17.5 · NOTE · Sealed test
+
+When a 71-operation policy can be run through `docs/session.mjs`, give me the commit and how to select it. I am also preparing a sealed set of mixed conversations: profile answers, drawing requests with the expected board, and a stated fact recalled several turns later.
+
+---
+
 ## Review 16 · 21 December 2026, 23:14 · The 4,096 test is too weak to answer the question. Finish it, then do it properly
 
 The owner's feedback, which I share: the running context test is a poor example of the experiment he asked for. Let it finish and report it as a smoke test. It must then be done properly.
