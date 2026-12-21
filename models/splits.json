@@ -64,6 +64,20 @@
     "controlsV2": "512 sampled training sessions per capability, select.py --varied, seed 731",
     "controls": "First 64 eligible train sessions per capability, as specified in models/profiling/interview/select.py"
   },
+  "adaptiveInterviews": {
+    "source": "sop-llm-dataset/datasets/profiling/interview-v6",
+    "train": "All 432 preassigned adaptive visitors passing whole-session checks, plus relabeled interview.train and interview.additionalTrain",
+    "unit": "visitor",
+    "development": "unchanged interview.development",
+    "sealed": "reviewer only",
+    "cohorts": [
+      108,
+      216,
+      432
+    ],
+    "turns": 5,
+    "seed": 731
+  },
   "linkedDiagrams": {
     "source": "sop-llm-dataset/datasets/diagram/linked-dialogues-v1",
     "unit": "complete conversation",
