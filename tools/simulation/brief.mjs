@@ -63,13 +63,13 @@ function describeTarget(snapshot,task){
   }
 }
 
-export function briefRequest(s,v,current,snapshot,history,kind,ref,i,observations){
+export function briefRequest(s,v,current,snapshot,history,kind,ref,i,observations,background=character(v.reference)){
   const n=i+1
   const planned=actions.find(k=>s[k].includes(n))??(personal(kind)?'answer':kind)
   const unavailable=planned==='correct'&&!observations.length
   const behaviour=unavailable?'answer':planned
   const context={person:v.brief,project:s.project,history,openQuestion:current.prompt,board:snapshot,
-    privateBackground:character(v.reference)}
+    privateBackground:background}
   if(behaviour==='correct')context.tentativeImpressions=observations.map(o=>({
     id:o.id,turn:o.turn,impression:describe(o.axis,o.score)}))
   const rules=['The background describes the same person throughout. Let details come through naturally when relevant. Never name traits, quote the sheet or try to demonstrate a list of preferences.',

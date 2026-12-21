@@ -10,14 +10,16 @@ import {definitions,digest,openRater} from '../interview/sol.mjs'
 import {propose} from '../interview/observations.mjs'
 import {visitors,prepare} from '../interview/sequence.mjs'
 import {plans} from '../interview/briefs.mjs'
-import {record,home} from './record.mjs'
+import {record,home,emptyProfile} from './record.mjs'
 import {briefStyle,checkSchedule,briefRequest,briefProposal,validateReply} from './brief.mjs'
 import {decode} from './writer-json.mjs'
+import {stories,storyRequest,openingProposal} from './story.mjs'
 import release from '../../../nlu-demo/docs/build/manifest.mjs'
 
 const [batch,mode,design='original']=process.argv.slice(2)
-assert(['original','brief','brief-transport'].includes(design))
-const transport=design==='brief-transport'
+assert(['original','brief','brief-transport','story'].includes(design))
+const story=design==='story'
+const transport=story||design==='brief-transport'
 const brief=design==='brief'||transport
 assert(/^[a-z0-9-]+$/.test(batch)&&['collect','verify','check'].includes(mode))
 const dir=join(home,'batches',batch)
@@ -25,14 +27,17 @@ const file=(key)=>join(dir,key)
 const save=(key,value)=>writeFile(file(key),JSON.stringify(value,null,2)+'\n',{flag:'wx'})
 const log=(key,value)=>writeFile(file(key),JSON.stringify(value)+'\n',{flag:'a'})
 const rows=async key=>(await readFile(key,'utf8')).trim().split('\n').map(JSON.parse)
-const schedule=await rows(join(home,brief?'authors/brief-pilot.jsonl':'authors/live-pilot.jsonl'))
-if(brief)checkSchedule(schedule,await rows(join(home,'authors/live-pilot.jsonl')))
+const prior=await rows(join(home,brief?'authors/brief-pilot.jsonl':'authors/live-pilot.jsonl'))
+if(brief)checkSchedule(prior,await rows(join(home,'authors/live-pilot.jsonl')))
 const facts=await rows(join(home,'authors/knowledge-pilot.jsonl'))
 const corpus=await visitors()
 // A completed short interview stores only the goals it used. Never infer a
 // missing direction from that subset when the conversation reaches a new axis.
 const profiles=await plans()
+const characters=story?stories(await rows(join(home,'authors/characters-pilot.jsonl')),prior,corpus):[]
+const schedule=story?characters.map(s=>s.agenda):prior
 const visitor=id=>{
+  if(story)return characters.find(c=>c.person.id===id).person
   const v=corpus.find(v=>v.id===id)
   const p=profiles.find(x=>x.id===id)
   assert(v&&p&&p.split==='train'&&p.brief===v.brief)
@@ -78,7 +83,7 @@ function parseVisitor(raw,kind){
   return {say,edits}
 }
 async function collectionFiles(){
-  const sources=[...(transport?['writer-json.mjs']:[]),'live.mjs','brief.mjs','character.mjs','record.mjs','../interview/observations.mjs',
+  const sources=[...(story?['story.mjs']:[]),...(transport?['writer-json.mjs']:[]),'live.mjs','brief.mjs','character.mjs','record.mjs','../interview/observations.mjs',
     '../interview/briefs.mjs','../interview/opus.mjs','../interview/sol.mjs']
   return Object.fromEntries(await Promise.all(sources.map(async name=>
     [name,digest(await readFile(new URL(name,import.meta.url)))])))
@@ -90,13 +95,13 @@ async function check(){
   for(const s of schedule){
     const v=visitor(s.visitor)
     const ref=facts.find(f=>f.id===s.knowledge).reference
-    const {state}=await prepare(runtime,v,4096)
+    const {state}=story?await emptyProfile(runtime,v):await prepare(runtime,v,4096)
     const current=state.interviewView.questions.at(-1)
     const kinds=s.agenda.split(' ')
-    const q=briefRequest(s,v,current,[],[],kinds[0],ref,0,[])
+    const q=(story?storyRequest:briefRequest)(s,v,current,[],[],kinds[0],ref,0,[])
     const context=JSON.parse(q.text.split('\n')[0])
-    assert.equal(context.openQuestion,current.prompt)
-    assert.equal(new Set(context.privateBackground).size,54)
+    assert.equal(context.openQuestion,current?.prompt)
+    assert.equal(new Set(context.privateBackground).size,Object.keys(v.reference).length)
     assert.deepEqual(q.intended,[])
     for(const item of [...kinds,...Object.values(s.drawing)])counts[item]=(counts[item]??0)+1
     for(const key of ['short','story','switch','decline','resume','correct'])counts[key]=(counts[key]??0)+s[key].length
@@ -121,18 +126,18 @@ async function collect(){
   let rater,ok=false,done=0,failed=0
   const reports=[],lines=[]
   try{
-    rater=await openRater(dir,schedule.flatMap(s=>s.agenda.split(' ')).filter(v=>v==='both'||v==='answer').length)
+    rater=await openRater(dir,schedule.flatMap(s=>s.agenda.split(' ')).filter(v=>v==='both'||v==='answer'||v==='open').length)
     await save('jobs.json',{design,...(transport?{transport:'single-json-block'}:{}),author:writer.id,provider:writer.upstream,model:writer.model,style,rater:rater.id,
-      ...(brief?{files:await collectionFiles(),raterContext:'question-and-reply',reference:'complete-profile'}:{}),
+      ...(brief?{files:await collectionFiles(),raterContext:story?'reply-and-question-if-open':'question-and-reply',reference:story?'partial-character':'complete-profile'}:{}),
       reader:digest(bytes),profiles:hash(schedule.map(s=>visitor(s.visitor).reference)),agenda:hash(schedule),script:digest(await readFile(import.meta.filename)),total})
     console.log('Registered',writer.id,rater.id,total)
     for(const s of schedule){
       const v=visitor(s.visitor)
       assert.equal(v.split,'train')
       const ref=facts.find(f=>f.id===s.knowledge).reference
-      const script={id:s.id,turns:[]}
+      const script={id:s.id,turns:[],...(story?{emptyProfile:true}:{})}
       const history=[]
-      let {state}=await prepare(runtime,v,4096)
+      let {state}=story?await emptyProfile(runtime,v):await prepare(runtime,v,4096)
       let pack,rejection
       const steps=s.agenda.split(' ')
       for(const [i,kind] of steps.entries()){
@@ -141,7 +146,7 @@ async function collect(){
           ...(brief?{x:o.x,size:o.size}:{})}))
         const attempt={id:s.id,index:i+1,kind,question:current}
         try{
-          const q=brief?briefRequest(s,v,current,display,history,kind,ref,i,state.interviewView.observations):
+          const q=brief?(story?storyRequest:briefRequest)(s,v,current,display,history,kind,ref,i,state.interviewView.observations):
             requestFor(s,v,current,display,history,kind,ref,i)
           attempt.request=q
           const raw=await writer.complete(q,{intended:[],reference:v.reference})
@@ -157,8 +162,8 @@ async function collect(){
           if(kind==='knowledge')part.reference=ref
           else if(kind==='draw')part.proposal=[]
           else{
-            const rating=await rater.rate(part.say,brief?current.prompt:null)
-            const proposal=brief?briefProposal(state,i+1,part,v.reference,rating.scores):
+            const rating=await rater.rate(part.say,brief?current?.prompt??null:null)
+            const proposal=kind==='open'?openingProposal(part,v,rating.scores):brief?briefProposal(state,i+1,part,v.reference,rating.scores):
               propose(current,i+1,part.syntax,Object.fromEntries(q.intended.map(id=>[id,v.reference[id]])),rating.scores)
             part.proposal=proposal.calls
             attempt.rejected=proposal.rejected
@@ -171,7 +176,7 @@ async function collect(){
           state=step.state
           const row=pack.turns.at(-1)
           if(i)assert.equal(row.before,history.at(-1).after)
-          history.push({question:current.prompt,visitor:part.say,assistant:row.response,after:row.after})
+          history.push({question:current?.prompt??null,visitor:part.say,assistant:row.response,after:row.after})
           attempt.after=row.after
         }catch(error){
           rejection={index:i+1,reason:error.message}

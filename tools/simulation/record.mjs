@@ -7,11 +7,13 @@ import {join} from 'node:path'
 import {dataset,openModel} from '../../models/common/release.mjs'
 import {sentences} from '../../models/common/training/translate.mjs'
 import {parseProgram} from '../../wireVMTools/common/vm.mjs'
-import {add} from '../../wireVMTools/diagram/scene.mjs'
+import {initial,start,add} from '../../wireVMTools/diagram/scene.mjs'
 import {dump} from '../../wireVMTools/common/state.mjs'
 import {request} from '../../wireVMTools/common/inference.mjs'
 import {wireTarget} from '../../wireVMTools/common/policy-contract.mjs'
 import {turn,handle,get,serialize} from '../../wireVMTools/common/wires.mjs'
+import {interviewPolicy} from '../../wireVMTools/profiling/sequence.mjs'
+import {policyConfig} from '../../models/profiling/interview/policy-config.mjs'
 import {prepare,visitors} from '../interview/sequence.mjs'
 import {digest} from '../interview/sol.mjs'
 
@@ -74,8 +76,16 @@ function snapshot(runtime,state){
   return {editor:dump(runtime.host,state),profile:state.interview.toSOP(),history:(state.interviewHistory??[]).map(sop)}
 }
 
+export async function emptyProfile(runtime,visitor,conversation=true){
+  const available=visitor.bank.map(id=>policyConfig.bank.find(a=>a.id===id))
+  const active=await interviewPolicy(runtime,policyConfig,{available,positions:4096,conversation})
+  const tools=active.interview
+  return {active,state:{...start(initial([])),interview:tools.initial,interviewView:tools.snapshot()}}
+}
+
 export async function record(runtime,visitor,script,conversation=true,keep=false){
-  const {active,state:first}=await prepare(runtime,visitor,4096,conversation)
+  const {active,state:first}=script.emptyProfile?await emptyProfile(runtime,visitor,conversation):
+    await prepare(runtime,visitor,4096,conversation)
   const config=active.lib.config
   const pack={visitor:visitor.id,split:'train',seed:visitor.bank,source:script.id,
     policy:config.dataset,mode:runtime.lib.config.dataset,initial:snapshot(active,first),turns:[],accepted:false}
@@ -84,7 +94,7 @@ export async function record(runtime,visitor,script,conversation=true,keep=false
   try{
     for(const part of script.turns){
       const {say,syntax,original,edits=[],reference}=part
-      const row={index:state.index/2+1,open:state.interviewView.questions.at(-1),say,syntax,edits,
+      const row={index:state.index/2+1,open:state.interviewView.questions.at(-1)??null,say,syntax,edits,
         before:hash(snapshot(active,state)),steps:[]}
       pack.turns.push(row)
       require(syntax,'Unreadable turn')
@@ -127,11 +137,18 @@ export async function record(runtime,visitor,script,conversation=true,keep=false
         if(reference)assert.equal(result.response,reference.expected)
         assert.equal(previous.interview.toSOP(),state.interview.toSOP())
       }else{
-        const answers=state.interview.select('profile.answer',{question:row.open.id})
-        assert.equal(answers.length,1)
+        const opening=part.behaviour==='open'
+        if(opening){
+          assert(script.emptyProfile&&row.index===1&&row.open===null)
+          assert.equal(state.interviewView.questions.length,1)
+          assert.equal(state.interview.select('profile.answer').length,0)
+          assert(!tx.markers.some(w=>w.type==='profile.open-reading'))
+        }
+        const answers=opening?[]:state.interview.select('profile.answer',{question:row.open.id})
+        assert.equal(answers.length,opening?0:1)
         if(part.behaviour){
           const decline=part.behaviour==='decline'||part.behaviour==='switch'
-          assert.equal(get(answers[0],'status'),decline?'status.declined':'status.answered')
+          if(!opening)assert.equal(get(answers[0],'status'),decline?'status.declined':'status.answered')
           assert.equal(calls.at(-1).args.action,part.behaviour==='switch'?'action.switch':
             part.behaviour==='resume'?'action.resume':'action.continue')
           const retractions=state.interview.select('profile.retraction',{turn:String(row.index)})
@@ -150,7 +167,7 @@ export async function record(runtime,visitor,script,conversation=true,keep=false
         const scores=calls.filter(c=>c.args.axis)
         assert.equal(observations.length,scores.length)
         for(const [i,w] of observations.entries()){
-          assert.equal(get(w,'answer'),answers[0].id)
+          assert.equal(get(w,'answer'),opening?'':answers[0].id)
           assert.equal(get(w,'axis'),scores[i].args.axis)
           assert.equal(get(w,'score'),scores[i].args.score)
         }
