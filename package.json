@@ -7,7 +7,8 @@
   },
   "scripts": {
     "build": "node build.mjs",
-    "test": "node --test \"tests/**/*.test.mjs\" && node scripts/catalog.mjs --check",
+    "audit": "python3 tools/check-collections.py && node tools/check-schemas.mjs && python3 tools/check-world-boundaries.py",
+    "test": "npm run audit && node --test \"tests/**/*.test.mjs\" && node scripts/catalog.mjs --check",
     "docs": "node scripts/catalog.mjs"
   }
 }
