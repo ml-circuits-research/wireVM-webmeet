@@ -28,7 +28,7 @@ export function features(model,syntax){
   for(const x of encoded)for(let j=0;j<x.length;j++)average[j]+=x[j]/encoded.length
   return {encoded,average}
 }
-export function decide(model,bank,view,rep,sources){
+export function decide(model,bank,view,rep,sources,counted=false){
   const {active,values}=interviewContext(bank,view)
   const h=gelu(model.mat('interview.global',join(rep.average,values)))
   const action=model.mat('interview.action',h)
@@ -36,12 +36,19 @@ export function decide(model,bank,view,rep,sources){
   const basis=model.mat('interview.basis',h)
   const slots=rep.encoded.map(x=>model.mat('interview.source',gelu(model.mat('interview.local',join(x,h)))))
   const calls=[]
+  let selected
+  if(counted){
+    const count=choose(model.mat('interview.count',h))
+    const logit=j=>action[6+2*j]-action[7+2*j]
+    selected=new Set(bank.map((a,j)=>j).sort((a,b)=>logit(b)-logit(a)).slice(0,count))
+  }
   const editor=positive(action,0)
   const ask=positive(action,2)
   if(active&&positive(action,4))calls.push({type:'tool.profile-close',args:{question:active.id,status:'status.answered'}})
   for(const [j,a] of bank.entries()){
     const at=choose(slots.map(row=>row[j]))
-    if(!sources[at]||!positive(action,6+2*j))continue
+    if(!(selected?selected.has(j):positive(action,6+2*j)))continue
+    if(!sources[at])throw Error('No syntax wire available for a profile score')
     const level=1+choose(scores.slice(5*j,5*j+5))
     const direct=positive(basis,2*j)
     calls.push({type:direct?'tool.profile-observe':'tool.profile-infer',
@@ -62,7 +69,7 @@ export function extend(model,config){
     const view=tools.snapshot(world)
     let calls=[]
     try{
-      const plan=decide(model,config.bank,view,features(model,syntax),sources)
+      const plan=decide(model,config.bank,view,features(model,syntax),sources,config.counted)
       calls=plan.calls
       if(!calls.length&&!plan.editor)throw Error('The model stopped without an action.')
       const profile=tools.execute(world,index,sources,calls)

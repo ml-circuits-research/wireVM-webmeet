@@ -45,16 +45,18 @@ export async function build(dest){
     const schema=world+'policy.json'
     await write(schema,await readFile(join(dataset,'schemas/profiling/discovery/policy.json')))
     assets[schema]=files[schema]
+    const versions=JSON.parse(await readFile(join(source,model,'interview/release.json')))
     discovery.interview={}
     for(const mode of ['toolVSS','wireVSS']){
-      const file='models/'+mode+'/weights/interview-v1.zip'
+      const version=versions[mode]
+      const file='models/'+mode+'/weights/'+version+'.zip'
       const bytes=await readFile(join(source,file))
       const header=(await unpack(Uint8Array.from(bytes).buffer)).get('manifest.json')
       const parent=manifest.files[manifest.active[mode].name+'.zip']
       if(header.mode!==mode||header.interviewTraining?.parent!==parent||!header.interview)
         throw Error('Wrong interview lineage for '+mode)
       await write(file,bytes)
-      discovery.interview[mode]={file,sha256:files[file],parent}
+      discovery.interview[mode]={version,file,sha256:files[file],bytes:bytes.length,parent}
       for(const reader of ['rvss','brainvss']){
         const path='models/'+mode+'/weights/axes-'+reader+'.zip'
         const bytes=await readFile(join(source,path))
@@ -93,7 +95,7 @@ export async function build(dest){
   const config={...discovery,build:hash(JSON.stringify(files)).slice(0,16),modules:support.names,examples:support.examples(),emptyExamples:support.examples(true),apiProfile,apiCount:apiTools.length}
   await write('webmeet.mjs','export default '+JSON.stringify(config,null,2)+'\n')
   const release=config.build
-  const description={release,files,active:manifest.active}
+  const description={release,files,active:manifest.active,interview:discovery.interview}
   await writeFile(join(dest,'webmeet.json'),JSON.stringify(description,null,2)+'\n')
   console.log('Built WebMeet',release,config.modules.join(', '),Object.keys(files).length,'files')
   return description

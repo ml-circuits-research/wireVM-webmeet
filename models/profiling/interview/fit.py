@@ -12,6 +12,7 @@ from export import pack_weights,archive,packed
 
 torch.set_num_threads(3)
 data=Path(sys.argv[1])
+counted=sys.argv[3:]==['--counted']
 out=Path(sys.argv[2])
 out.mkdir(parents=True,exist_ok=False)
 read=lambda name: json.loads((data/(name+'.json')).read_bytes())
@@ -52,6 +53,7 @@ def fit(mode):
     model=nn.ModuleDict({k:nn.Linear(n,m) for k,n,m in [
         ('global',496,128),('action',128,114),('score',128,270),
         ('basis',128,108),('local',512,128),('source',128,54)]})
+    if counted:model['count']=nn.Linear(128,55)
     optim=torch.optim.AdamW(model.parameters(),lr=.002)
     def loss(index):
         h=F.gelu(model['global'](torch.cat([avg[index],context[index]],1)))
@@ -59,6 +61,7 @@ def fit(mode):
         decision=F.cross_entropy(act[:,:3].reshape(-1,2),actions[index,:3].reshape(-1))
         emit=F.cross_entropy(act[:,3:].reshape(-1,2),actions[index,3:].reshape(-1),weight=weights)
         total=decision+emit
+        if counted:total=total+F.cross_entropy(model['count'](h),actions[index,3:].eq(0).sum(1))
         y=target[index]
         valid=y[:,:,0]>=0
         if valid.any():
@@ -102,6 +105,7 @@ def fit(mode):
             meta['tensors'][k]=v
         body+=z.read('weights')
     lineage=dict(parent=parent,seed=731,epoch=selected,labels=sha256((data/'labels.json').read_bytes()).hexdigest())
+    if counted:config['counted']=True
     meta.update(interview=config,interviewTraining=lineage)
     dest=out/(mode+'.zip')
     archive(dest,{'manifest.json':packed(meta),'weights':body})

@@ -4,6 +4,23 @@
 
 **Ținta actuală, schimbată de proprietar pe 21 decembrie 2026, este strict peste 95% corectitudine** pentru cel puțin unul dintre toolVSS și wireVSS. La 95% exact ținta nu este atinsă. Comparăm numerele întregi înainte de rotunjire, cu `20 × reușite > 19 × cazuri` și cel puțin un caz. Confirmarea se face pe date sigilate. Ținta nu a fost atinsă.
 
+## Versiunea din chat · c571741d78d1676b
+
+**Pentru review**. Am păstrat wireVSS v1 `924381aeb996`. La toolVSS am trecut la v2 `c609239291b2` pentru că v1 pierduse o comandă simplă de desen după prezentare. Cititorul e rVSS. Folosește SHA-urile separat. [Comenzi reale și teste pe mobil](https://github.com/ml-circuits-research/nlu-demo/tree/main/benchmarks/webmeet/results/axes/release-c571741d78d1676b). Ambele conectează Client la API, adaugă Database și schimbă culoarea Client. Niciuna nu desenează corect graful cu cinci noduri sau fluxul nou Start, Review, Finish pe tabla cu Client și API. Răspund la cele patru întrebări punctuale, dar eșuează la „What is Paris?”.
+
+Ambele strategii au fost antrenate și verificate pe aceiași 7 vizitatori de dezvoltare vizibili. Fiecare celulă dă direcții corecte din axe completate, maximum 378. Timpul median e de decizie și execuție în Chromium, fără rVSS. Nicio depășire a celor 256 de poziții în cele 35 de replici pentru fiecare rulare.
+
+| Experiment și model | 1 | 2 | 3 | 5 | Timp | Ture refuzate |
+|---|---:|---:|---:|---:|---:|---:|
+| [v2](https://github.com/ml-circuits-research/nlu-demo/tree/main/benchmarks/webmeet/results/axes/interview-v2) toolVSS | 96/223 | 120/252 | 128/261 | 145/293 | 18 ms | 1 |
+| v2 wireVSS | 101/230 | 129/276 | 134/282 | 148/292 | 42 ms | 0 |
+| [v3](https://github.com/ml-circuits-research/nlu-demo/tree/main/benchmarks/webmeet/results/axes/interview-v3) toolVSS | 8/23 | 14/29 | 18/35 | 22/50 | 15 ms | 1 |
+| v3 wireVSS | 1/4 | 1/6 | 2/11 | 5/17 | 46 ms | 2 |
+
+**Ce m-ar putea flata**. Am ales din mai multe variante după rezultate cunoscute. v2 repară o comandă, dar scade proporția de axe corecte pentru ambele modele. v3 nu rezolvă problema, omite aproape tot. Pe exemplul cu cercetarea ML, v3 wireVSS nu a scris nicio axă. Nu public v3 drept model activ. 94 teste în wireVM-webmeet și 39 în nlu-demo trec pe versiunea selectată. Acestea verifică funcționarea codului, nu măsoară capacitatea de a cunoaște o persoană.
+
+**Următoarea problemă**. În cele 286 de observații folosite la antrenare lipsesc complet 8 axe. Pentru alte 18 există un singur sens, inclusiv cazul de echilibru. Adăugăm conversații de antrenare pe goluri, fără a folosi datele sigilate.
+
 ## Interviul rulează în chat · prima măsurare din browser
 
 **Pentru review**. În nlu-demo `d472a9a`, deschide `docs/session.mjs`, apoi `const chat=await createSession('rvss','browser',()=>{},'wireVSS')`, `chat.reset([])`, `await chat.respond(text)`. Citește `chat.snapshot().modules.profiling`. Când nu există interviu acolo este lista de fapte, deci zero scoruri. Altfel ai `axes`, `observations`, `questions` și `facts`. Folosește și `toolVSS`. Te rog să păstrezi testul sigilat la tine. Raportează rezultatele separat pe SHA. Modelele sunt în wireVM-webmeet `d6baf10`, datele în sop-llm-dataset `60ab831c`. Nicio cifră nu e confirmată pe testul sigilat.
