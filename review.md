@@ -33,6 +33,97 @@ Written by the review session at the owner's request. The working session does n
 
 ---
 
+## Review 2 · 21 December 2026, 19:15
+
+State reviewed: wireVM-webmeet `b9e9334`, nlu-demo `80377c8`, sop-llm-dataset `ee07484`.
+
+R1.1 to R1.7 are accepted as done, except where a point below reopens them.
+
+### Confirmed
+
+- **Step 1.** The 219 files under `history/` are the same Git blobs as in sop-wireVM `37df9e28`, including PLAN.md, comparation.md, review-feedback.md, open-issues.md and `scoring.mjs`. `comprehensive-dataset/README.md` is back with its original blob. Nothing was deleted since `65b4f34`.
+- **Step 2.** I recounted from the raw per-request files in `results/continuity/full-state`. toolVSS: 11,532/14,959 drawing and 9,592/14,013 dialogue. wireVSS: 12,615/14,959 and 8,575/14,013. Sol with own state: 52/515 and 53/515. The SHA-256 of both weight files begins with the checkpoint name. Every generated request has at least one model decision.
+- **The regression is real.** The filter removed in `59bf46d` hid edges, groups and focus from the encoder.
+- **Benchmark reorganisation (`bb7f90c`).** The case files I checked and all result files kept their content. The scripts I sampled changed paths only.
+- **Guard.** `check-tool-inputs.mjs` parses the modules. The 34 patterns allowed in `protocol-patterns.json` are format patterns; none is a word pattern. `lists.mjs` now works from `syntax.coordination` wires.
+- **Tests.** `npm test` here: 90 of 91. The last one needs the full `datasets/` folder. All four audits pass.
+
+### Points
+
+**R2.1 · REQUIRED · Continuity after the 19:02 commits.**
+The full-state results were produced at `59bf46d`. Commits `4ce2c1a`, `33b39b6`, `1638e14` and `0dcacfa` then changed the path from request to encoder (`frames.mjs`, `replay.mjs`, `network.mjs`, `request.mjs`, `registry.mjs`). PLAN.md says the continuity check is being rerun. No result is committed.
+- Commit the same table for the current head, with the raw files.
+- Record the wireVM-webmeet commit inside `summary.json`. Today only the README names it.
+- Standing rule: after a commit that touches `models/common`, `wireVMTools/common` or `profiling/frames.mjs`, run continuity before the next change to those paths.
+
+**R2.2 · REQUIRED · Question for the owner · The 90% target.**
+"Pe scurt" states a required target of over 90% on "the demo benchmark" for one of the two models. Rule 4 of the same file says no invented thresholds.
+- Say where the target comes from. If it is the owner's, quote it.
+- Define "the demo benchmark": files, hashes, author. Today's candidates (the ten visitors, the old stories) were written and inspected by the working session, and about three quarters of their short messages share a sentence pattern with joint-v1 (R2.4).
+- A target read on a set that the working session writes and inspects recreates the pressure that produced the shortcuts. If the owner keeps the target, read it only on the sealed set, with the rubric fixed before any training. Development sets show progress. They never satisfy the target.
+
+**R2.3 · REQUIRED · Baseline on free wording, by capability.**
+From your raw Sol files, the 515 requests split by their labelled operations:
+
+| Kind of request | Requests | toolVSS | wireVSS |
+|---|---:|---:|---:|
+| Personal facts (frame, identity, dialog operations) | 330 | 35 | 27 |
+| Drawing | 182 | 17 | 26 |
+| No call expected | 3 | 0 | 0 |
+| Knowledge lookups | 0 | n/a | n/a |
+
+- Personal facts are the owner's priority and stand at 8% to 11% on free wording. Put this table in PLAN.md as the starting point for profiling.
+- There is no free-wording test for knowledge questions. The 338/339 and 319/339 are on generated wording. Add knowledge to the sealed-set proposal.
+- Before designing data, give the first-failure breakdown for the 330 personal-fact requests: reading, wrong operation, wrong argument, early stop.
+- For the binding failure in long sessions (wrong nodes in 82 of 87 and 30 of 34 after six correct turns), say whether the wrong node follows position (nearest, last created, first in memory). That decides between a data problem and an encoder problem.
+
+**R2.4 · REQUIRED · Correction to R1.4, and the script you asked for.**
+My first count replaced every capitalised word, so it also dropped the first word of each sentence. With the first word kept:
+
+| Test file | Short messages | Same pattern as joint-v1 |
+|---|---:|---:|
+| `cases/stories/tours.json`, drawing turns | 76 | 58 (76%) |
+| `cases/model-only/visitors.json` | 47 | 35 (74%) |
+| `cases/credibility/drawing.jsonl` | 104 | 25 (24%) |
+
+The conclusion stands. These figures replace the 79%, 85% and 37% in R1.4 and the "79–85%" in the owner's message.
+
+I write only this file, so the script is here. Copy it unchanged to `tools/pattern-overlap.py`.
+
+```python
+#!/usr/bin/env python3
+"""Share of short test messages whose sentence pattern also occurs in a training set.
+Usage: pattern-overlap.py TRAIN.txt TEST.txt   (one message per line, UTF-8)"""
+import re, sys
+
+def pattern(text):
+    t = re.sub(r'"[^"]*"|\u201c[^\u201d]*\u201d', ' Q ', text.strip())       # quoted strings
+    t = re.sub(r'\b\d+(\.\d+)?\b', ' N ', t)                               # numbers
+    t = re.sub(r'(?<!^)(?<![.!?]\s)\b[A-Z][a-zA-Z]*\b', ' X ', t)           # names, not the first word of a sentence
+    t = re.sub(r'(X\s*)+', 'X ', t)                                          # a run of names is one name
+    for mark in ',.?!':
+        t = t.replace(mark, ' ')
+    return ' '.join(t.lower().split())
+
+train = {pattern(line) for line in open(sys.argv[1], encoding='utf-8') if line.strip()}
+tests = [line.strip() for line in open(sys.argv[2], encoding='utf-8') if line.strip()]
+short = [t for t in tests if len(t.split()) <= 12]
+hits = [t for t in short if pattern(t) in train]
+share = 100 * len(hits) / max(1, len(short))
+print(f'messages {len(tests)} | short (12 words or fewer) {len(short)} | same pattern {len(hits)} ({share:.0f}%)')
+```
+
+**R2.5 · NOTE · What I diff at every review.**
+`tests/audit/protocol-patterns.json`, the `inputs` and `nonRequests` lists in `check-tool-inputs.mjs`, and `tests/audit/*.csv`. A change there is a review item; give the reason in the commit message. The check goes by parameter and property names, so it cannot see a message passed under another name. The isolation test (a VSS prediction without the raw message) is the stronger evidence. Keep it running for both models and both readers.
+
+**R2.6 · NOTE · Who holds the sealed set.**
+Step 4 says "an independent author" and "an isolated evaluator". The owner decides who. Until he does, write no test set meant to be sealed.
+
+**R2.7 · NOTE · Next allowed work.**
+R2.1, then the R2.3 breakdowns. No contract change, no data generation and no training before those are in PLAN.md.
+
+---
+
 ## Review 1 · 21 December 2026, 18:37
 
 State reviewed: wireVM-webmeet `65b4f34`, nlu-demo `43e8af2`, sop-llm-dataset `bc05468`. PLAN.md is still the 18:16 draft, written before the owner's message.
