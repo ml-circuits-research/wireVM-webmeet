@@ -19,7 +19,7 @@ export function localStrategy(mode,architecture){
     if(item.mode!==mode||info.mode!==mode)throw Error('Unexpected model for '+mode)
     if(info.variant!==item.variant||item.variant&&!info.roles?.length)throw Error('Incorrect linked archive')
     const model=await network(files,wasm,config,architecture,{trace,alpha})
-    model.run=(runtime,state,reading,text)=>request(runtime,state,reading,text).predict(model)
+    model.run=(runtime,state,reading)=>request(runtime,state,reading).predict(model)
     return {runtime,model}
   }
 }

@@ -9,7 +9,7 @@ import {parseProgram} from '../../../wireVMTools/common/vm.mjs'
 import {wireTarget} from '../../../wireVMTools/common/policy-contract.mjs'
 import {start,initial} from '../../../wireVMTools/diagram/scene.mjs'
 import {restore,dump} from '../../../wireVMTools/common/state.mjs'
-import {open,modelInputs} from '../../../wireVMTools/profiling/frames.mjs'
+import {open,encodeInputs} from '../../../wireVMTools/profiling/frames.mjs'
 import {pair,translator,sentences,decode} from './translate.mjs'
 
 const {runtime}=await openModel(process.argv[2],{weights:false})
@@ -46,8 +46,8 @@ async function encode(groups){
     dev.push(row.split==='dev')
     domains.push(support.owner(calls[0].type))
   }
-  function inspect({row,candidate,translated,seen,current}){
-    const {enc}=modelInputs(lib,current,row.text,candidate)
+  function inspect({row,candidate,translated,seen}){
+    const enc=encodeInputs(lib,candidate)
     const blocks=seen.map((group,i)=>[candidate.published.find(w=>w.id==='t'+(i+1)),...group])
     record(row,enc,translated,blocks)
   }
@@ -62,7 +62,7 @@ async function encode(groups){
     for(const row of group){
       assert.equal(state.index,2*Number(row.turn))
       const tx=open(host,lib,decode,state,sentences(row.syntax))
-      const {enc}=modelInputs(lib,state,row.text,tx)
+      const enc=encodeInputs(lib,tx)
       const calls=parseProgram(row.calls),blocks=[]
       for(const call of calls){
         const at=tx.published.length

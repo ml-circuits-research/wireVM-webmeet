@@ -79,13 +79,20 @@ export function declarationTable(config){
   return Array.from(groups,([h,rows])=>compact?compressGroup(h.split(' ')[0],rows):
     [h,...rows.map(w=>['@'+w.id,...w.values.map(q=>q[2])].join(' '))].join('\n')).join('\n')
 }
+// VSS gets only the typed state, input wires and public observations.
+export function encodeInputs(lib,{state,inputs,markers}){
+  return represent(lib.config,state,[...inputs,...markers])
+}
+
+// The prompt is only needed by explicit text policies.
 export function modelInputs(lib,s,text,transaction){
-  const {config}=lib,{inputs,state,markers}=transaction
+  const enc=encodeInputs(lib,transaction)
+  if(text===undefined)return {enc}
+  const {config}=lib,{inputs,markers}=transaction
   if(!encoded.has(config))encoded.set(config,{catalog:constantFeatures(config),table:declarationTable(config)})
   const {catalog,table}=encoded.get(config)
   const facts=[table,...markers.map(serialize)].join('\n').replaceAll('<','‹').replaceAll('>','›')
   const board=prompt(config,s,text,inputs).replace('\nBoard\n',()=> '\nBoard\n'+facts+'\n')
-  const enc=represent(config,state,[...inputs,...markers])
   return {catalog,enc,board}
 }
 const fold=text=>text.trim().toLowerCase()
