@@ -58,6 +58,8 @@ def collect():
 
 
 def category(name):
+    if name=='models/profiling/interview.mjs':return 'protocol'
+    if name.startswith('models/profiling/interview/'):return 'training'
     if name.startswith('wireVMTools/profiling/discovery/') or name.startswith('models/profiling/'):
         return 'separate-profile'
     if name.startswith('models/apiLLM/'):return 'external-policy'

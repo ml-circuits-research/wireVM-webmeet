@@ -15,7 +15,8 @@ export default {
   name:'profiling', label:'Stored facts',
   owns:type=>type.startsWith('tool.frame-')||type.startsWith('tool.identity-')||
     (type.startsWith('tool.dialog-')&&type!=='tool.dialog-reply'),
-  snapshot:s=>s.interviewView?{...s.interviewView,facts:profile(s)}:profile(s),
+  // Keep the original stored-facts array for sessions without an interview.
+  snapshot:s=>s.interviewView?.questions.length||s.interviewView?.observations.length?{...s.interviewView,facts:profile(s)}:profile(s),
   emptyExamples:['I enjoy building prototypes with friends, but I need quiet time to think.'],
   examples:['My name is Alex.','What is my name?'],
   guidance:'Understand the person asking for help. Remember only facts they supply. Ask a focused clarification when a necessary detail is missing. Respect corrections and distinguish the speaker from other people.',

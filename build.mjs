@@ -34,7 +34,7 @@ export async function build(dest){
   if(support.names.includes('profiling')){
     const model='models/profiling/',world='wireVMTools/profiling/discovery/'
     const assets={'build/kernels.wasm':files['build/kernels.wasm']}
-    for(const file of ['encoder.mjs','axes.mjs','terms.mjs','inference.mjs','policy.mjs','weights/NOTICE.md','weights/Apache-2.0.LICENSE']){
+    for(const file of ['interview.mjs','encoder.mjs','axes.mjs','terms.mjs','inference.mjs','policy.mjs','weights/NOTICE.md','weights/Apache-2.0.LICENSE']){
       await write(model+file,await readFile(join(source,model,file)))
     }
     for(const file of ['encoder.zip','ratings.json','semantics.json','terms-rvss.json','terms-brainvss.json']){
@@ -45,7 +45,16 @@ export async function build(dest){
     const schema=world+'policy.json'
     await write(schema,await readFile(join(dataset,'schemas/profiling/discovery/policy.json')))
     assets[schema]=files[schema]
+    discovery.interview={}
     for(const mode of ['toolVSS','wireVSS']){
+      const file='models/'+mode+'/weights/interview-v1.zip'
+      const bytes=await readFile(join(source,file))
+      const header=(await unpack(Uint8Array.from(bytes).buffer)).get('manifest.json')
+      const parent=manifest.files[manifest.active[mode].name+'.zip']
+      if(header.mode!==mode||header.interviewTraining?.parent!==parent||!header.interview)
+        throw Error('Wrong interview lineage for '+mode)
+      await write(file,bytes)
+      discovery.interview[mode]={file,sha256:files[file],parent}
       for(const reader of ['rvss','brainvss']){
         const path='models/'+mode+'/weights/axes-'+reader+'.zip'
         const bytes=await readFile(join(source,path))

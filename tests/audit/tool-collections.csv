@@ -615,3 +615,18 @@ models/profiling/training/terms.mjs,separate-profile,"[""rvss"",""brainvss""]",I
 models/profiling/training/terms.mjs,separate-profile,"[""like"",""prefer"",""enjoy"",""lov"",""love""]",Isolated profile experiment. Includes language heuristics. Forbidden in a VSS decision.
 models/profiling/training/terms.mjs,separate-profile,"[""high"",""low""]",Isolated profile experiment. Includes language heuristics. Forbidden in a VSS decision.
 models/profiling/training/terms.mjs,separate-profile,"[""text"",""str""]",Isolated profile experiment. Includes language heuristics. Forbidden in a VSS decision.
+models/profiling/interview/fit.py,training,"[""manifest.json"",""weights""]","Offline interview labels, controls and weight packing."
+models/profiling/interview/fit.py,training,"[""toolVSS"",""wireVSS""]","Offline interview labels, controls and weight packing."
+models/profiling/interview/select.py,training,"[""diagram"",""profiling"",""knowledge""]","Offline interview labels, controls and weight packing."
+models/profiling/interview/select.py,training,"["","","":""]","Offline interview labels, controls and weight packing."
+models/profiling/interview/encode.mjs,training,"[""toolVSS"",""wireVSS""]","Offline interview labels, controls and weight packing."
+models/profiling/interview/label.mjs,training,"[""type=tool.profile-ask"",""args""]","Offline interview labels, controls and weight packing."
+models/profiling/interview/label.mjs,training,"[""type=tool.profile-close"",""args""]","Offline interview labels, controls and weight packing."
+models/profiling/interview/label.mjs,training,"[""question"",""status=status.answered""]","Offline interview labels, controls and weight packing."
+models/profiling/interview/label.mjs,training,"[""editor"",""input"",""split=train"",""count"",""axes""]","Offline interview labels, controls and weight packing."
+models/profiling/interview/label.mjs,training,"[""config.json"",""labels.json"",""report.json"",""trace.jsonl""]","Offline interview labels, controls and weight packing."
+models/profiling/interview.mjs,protocol,"[""type=tool.profile-close"",""args""]",Typed calls and result fields for learned interview outputs.
+models/profiling/interview.mjs,protocol,"[""question"",""status=status.answered""]",Typed calls and result fields for learned interview outputs.
+models/profiling/interview.mjs,protocol,"[""type=tool.profile-ask"",""args""]",Typed calls and result fields for learned interview outputs.
+models/profiling/interview.mjs,protocol,"[""session"",""decisions"",""calls"",""observations"",""response="",""changed""]",Typed calls and result fields for learned interview outputs.
+models/profiling/interview.mjs,protocol,"[""session"",""error"",""decisions"",""calls"",""observations"",""response=""]",Typed calls and result fields for learned interview outputs.
