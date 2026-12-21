@@ -14,6 +14,9 @@ from toolVSS.training.policy import ToolVSS
 from wireVSS.training.policy import WireVSS
 
 work=Path(sys.argv[1])
+seed=int(os.environ.get('AXES_SEED','3487'))
+if seed!=3487 and not os.environ.get('AXES_OUT'):
+    raise ValueError('Set AXES_OUT for replication runs to preserve the published models.')
 meta=json.loads((work/'manifest.json').read_text())
 labels,examples=meta['labels'],meta['rows']
 dataset=Path(os.environ.get('SOP_LLM_DATASET',MODELS.parents[1]/'sop-llm-dataset'))/'datasets/profiling/discovery/axes'/os.environ.get('AXES_VERSION','v1')
@@ -105,7 +108,7 @@ def inputs(name,roles):
     return x,(table,pad(terms,0),tensor(list(map(len,terms))),steps,edges)
 
 def fit(arch,name):
-    torch.manual_seed(3487)
+    torch.manual_seed(seed)
     weights,roles,parent=checkpoint(arch)
     model=Axes(arch,weights,roles,name=='mini').to(device)
     x,graph=inputs(name,roles)
@@ -137,7 +140,7 @@ def fit(arch,name):
         path=Path(os.environ['AXES_OUT'])/(arch.mode+'-'+name+'.zip')
     pack_weights(path,{k:v.detach().cpu() for k,v in model.state_dict().items()},dict(mode=arch.mode,
       dataset=corpus['sha256'],labels=labels,reader=corpus.get(name,'mini'),roles=roles if name!='mini' else [],
-      rows=len(ids),parent=parent,changed=changed,epochs=26,seed=3487))
+      rows=len(ids),parent=parent,changed=changed,epochs=26,seed=seed))
 for name in sys.argv[2:] or ['rvss','brainvss','mini']:
     for arch in [ToolVSS,WireVSS]:
         fit(arch,name)
