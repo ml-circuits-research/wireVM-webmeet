@@ -12,17 +12,18 @@ import {parseProgram} from '../../wireVMTools/common/vm.mjs'
 import {request} from '../../wireVMTools/common/inference.mjs'
 import {wireTarget} from '../../wireVMTools/common/policy-contract.mjs'
 import {serialize} from '../../wireVMTools/common/wires.mjs'
-import {sentences} from '../../models/common/training/translate.mjs'
+import {sentences,pair,translator} from '../../models/common/training/translate.mjs'
 import {policyConfig} from '../../models/profiling/interview/policy-config.mjs'
 import {ask} from '../interview/observations.mjs'
 import {digest} from '../interview/sol.mjs'
 import {encoder} from '../context/encode.mjs'
 import {home} from './record.mjs'
-import {policy} from './arms.mjs'
+import {policy,observer} from './arms.mjs'
 const [mode,arm]=process.argv.slice(2)
-const {runtime}=await openModel(mode,{weights:false})
+const {runtime}=await openModel(mode,{weights:false,observer:observer(arm)})
 const base=await policy(runtime,arm)
 const codec=encoder(base)
+const convert=translator(runtime.lib)
 const dir=join(home,'batches/profile-v1')
 const raw=gunzipSync(await readFile(join(dir,'records.jsonl.gz')))
 const manifest=JSON.parse(await readFile(join(dir,'manifest.json')))
@@ -33,7 +34,7 @@ const index=sessions.map((s,i)=>{
   assert(s.accepted&&s.split==='train'&&s.turns.length===5&&manifest.reports[i].hash===digest(JSON.stringify(s)))
   return s.turns.map(t=>t.steps.map(x=>x.call))
 })
-console.log(JSON.stringify({...codec.header,index}))
+console.log(JSON.stringify({...codec.header,index,openType:base.lib.config.classes.indexOf('profile.open-reading')}))
 async function one(active,state,syntax,calls,stored){
   const tx=request(active,state,sentences(syntax)),targets=[]
   const config=active.lib.config
@@ -74,6 +75,17 @@ try{
         state=r.session
       }
       assert.equal(state.interview.toSOP(),s.final.profile)
+    }else if(q.editor){
+      const steps=[]
+      const checked=pair(runtime.host,runtime.lib,convert,q.editor,({row,current,candidate,translated})=>{
+        assert.equal(row.split,'train')
+        if(row.example!=='context')steps.push({row,current,translated,expected:candidate})
+      })
+      if(checked.failed)throw Error(JSON.stringify(checked.failed))
+      for(const {row,current,translated} of steps){
+        const result=await one(base,current,row.syntax,translated)
+        rows.push(result)
+      }
     }else if(q.before){
       const r=await one(base,restore(base.host,q.before),q.syntax,q.calls)
       assert.equal(dump(base.host,r.session),q.after)

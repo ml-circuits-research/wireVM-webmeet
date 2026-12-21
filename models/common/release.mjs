@@ -22,9 +22,16 @@ export async function asset(name){
   return verified(bytes,manifest.files[name])
 }
 
-export async function openModel(mode,{tools,weights=true,api,stage,client}={}){
-  const item=mode==='apiLLM'?{arm:'typed'}:manifest.active[mode]
+export async function openModel(mode,{tools,weights=true,api,stage,client,observer}={}){
+  let item=mode==='apiLLM'?{arm:'typed'}:manifest.active[mode]
   if(mode!=='apiLLM'&&!Object.hasOwn(manifest.active,mode))throw Error('Unknown strategy '+mode)
+  if(observer!==undefined){
+    if(weights||!item.variant)throw Error('Observation experiments require an unweighted runtime')
+    const evidence=Object.values(manifest.active).find(m=>m.roleOptions)
+    if(observer==='roles')item={...item,roleOptions:evidence.roleOptions,dataset:evidence.dataset}
+    else if(observer==='typed')item={...item,roleOptions:undefined,dataset:evidence.roleOptions.sourceMenu}
+    else throw Error('Unknown observation contract')
+  }
   const runtime=await openRuntime({item,tools,files:manifest.files,load:asset,parse:s=>parse(s,{ordered:true}),
     lemmatiseWord,openSQL:async()=>initSQL({wasmBinary:await asset('sql/sql.wasm')})})
   if(!weights)return {runtime}

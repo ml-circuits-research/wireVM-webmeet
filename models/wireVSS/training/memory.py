@@ -21,7 +21,6 @@ class MemoryWireVSS(WireVSS):
     def configure(self,catalog):
         super().configure(catalog)
         self.context=catalog['context']
-        if self.context not in ('relative','split'):raise ValueError(self.context)
 
     def represent(self,w):
         length=self.world_lengths[:,None]
@@ -30,7 +29,8 @@ class MemoryWireVSS(WireVSS):
         state=w+self.pos((i-length).clamp_min(0))*(~world[:,:,None])
         if self.context=='relative':
             state=self.blocks(state)
-        else:
+        elif self.context=='split':
             for block in self.blocks:
                 state=read_memory(block,state,self.shared_prefix,world)
+        else:raise ValueError(self.context)
         return self.read(state),state

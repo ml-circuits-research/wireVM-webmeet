@@ -41,28 +41,34 @@ async function network(files,wasm,config,architecture,{trace,alpha}){
   const {width,wordWidth,mat,row,norm,ff}=math
   const beginSequence=architecture(math,{alpha})
   const cache=new Map()
-  function embed(pairs){
+  const alternate=!!tensors['profile_words.weight']
+  const questionClass=config.classes.indexOf('profile.open-reading')
+  if(alternate&&(!(questionClass>0)||!tensors['profile_lexical.weight']))throw Error('Missing question embedding contract')
+  function embed(pairs,prefix=''){
     if(cache.size>8192)cache.clear()
     const x=bundle(pairs,config.dim,cache),words=vector(wordWidth)
-    for(const [,,k] of pairs)add(words,row('words',k))
+    for(const [,,k] of pairs)add(words,row(prefix+'words',k))
     const scale=1/Math.sqrt(pairs.length)
-    return norm('start',add(mat('lexical',words.map(v=>v*scale)),mat('bundle',x.map(v=>v*scale))))
+    return norm('start',add(mat(prefix+'lexical',words.map(v=>v*scale)),mat('bundle',x.map(v=>v*scale))))
   }
   const rolesByCode=new Map(roles.map((k,i)=>[k,i+1]))
   const transform=space(config)
   const encoding=variant==='twice'?'linked':variant
-  const convert=f=>variant==='control'?{x:embed(f),edges:[]}:(()=>{
+  const convert=(f,prefix='')=>variant==='control'?{x:embed(f,prefix),edges:[]}:(()=>{
     const z=transform(f)
-    return {x:embed(z[encoding]),edges:encoding==='linked'?z.edges:[]}
+    return {x:embed(z[encoding],prefix),edges:encoding==='linked'?z.edges:[]}
   })()
-  const items=constantFeatures(config).map(convert)
+  const base=constantFeatures(config)
+  const items=base.map(f=>convert(f))
+  const questionItems=alternate?base.map(f=>convert(f,'profile_')):null
+  const questionKeys=questionItems?.map(r=>mat('keys',r.x))
   const constants=items.map(r=>mat('keys',r.x))
   // Additional output slots share this policy's weights, representation and wire graph.
   // The feature export is also the input to the frozen-backbone training job.
   function interviewFeatures(syntax){
     const encoded=encodeCircuit(config,[],syntax)
     if(encoded.features.length>config.positions)throw Error('Interview exceeds the position budget')
-    const inputs=items.concat(encoded.features.map(convert))
+    const inputs=items.concat(encoded.features.map(f=>convert(f)))
     const delta=messages(inputs,rolesByCode,k=>row('messages',k),2)
     const advance=beginSequence()
     const result=[]
@@ -75,12 +81,21 @@ async function network(files,wasm,config,architecture,{trace,alpha}){
     return result
   }
   return {mode,interviewFeatures,mat,begin(){
-    const keys=constants.slice(),input=items.slice()
+    let keys,input,prefix,fixed
     let advance=beginSequence()
     let step=0,state
     return rep=>{
+      if(!input){
+        // A public pending question changes only the lexical embedding
+        // table. Every operation, including editing, stays available.
+        const active=alternate&&rep.types.includes(questionClass)
+        prefix=active?'profile_':''
+        fixed=active?questionKeys:constants
+        keys=fixed.slice()
+        input=(active?questionItems:items).slice()
+      }
       if(rep.features.length>config.positions)throw Error('This decision needs '+rep.features.length+' positions. Model limit '+config.positions+'.')
-      while(input.length<items.length+rep.features.length)input.push(convert(rep.features[input.length-items.length]))
+      while(input.length<items.length+rep.features.length)input.push(convert(rep.features[input.length-items.length],prefix))
       let delta
       if(encoding==='linked'){
         // The incoming neighbourhood may have changed. Recompute the prefix
@@ -89,7 +104,7 @@ async function network(files,wasm,config,architecture,{trace,alpha}){
         advance=beginSequence()
         delta=messages(input,rolesByCode,k=>row('messages',k),variant==='twice'?2:1)
         keys.length=items.length
-        for(let i=0;i<items.length;i++)keys[i]=delta.has(i)?mat('keys',add(input[i].x.slice(),delta.get(i))):constants[i]
+        for(let i=0;i<items.length;i++)keys[i]=delta.has(i)?mat('keys',add(input[i].x.slice(),delta.get(i))):fixed[i]
       }
       for(;step<rep.features.length;step++){
         const at=items.length+step

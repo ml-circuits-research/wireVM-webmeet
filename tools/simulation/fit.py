@@ -43,9 +43,36 @@ def schedule(groups):
             weight.append(1.)
     return weight
 
-def loss(model,b,weights):
+def rehearsal_data():
+    folder=ROOT/'runs/lexical-v1'
+    pin=json.loads((ROOT/'tests/lineage/lexical-v1/rehearsal.json').read_text())
+    path=folder/'rehearsal.jsonl'
+    assert digest(path)==pin['sha256']
+    for line in path.read_text().splitlines():
+        session=json.loads(line)
+        assert all(t['split']=='train' for t in session)
+        yield {'session' if session[0].get('module') else 'editor':session}
+
+def lexical_batches(count,epoch):
+    # The exact same groups are used even when typed category markers
+    # change individual circuit lengths. Never group by a target action.
+    rng=np.random.default_rng(731+epoch)
+    batches=[]
+    for segment,width in [(np.arange(510),4),(np.arange(510,count),32)]:
+        rng.shuffle(segment)
+        batches.extend(segment[i:i+width] for i in range(0,len(segment),width))
+    rng.shuffle(batches)
+    return batches
+
+def loss(model,b,weights,copy=False):
     encoding,ids,types,rows,labels=b
-    table=model.embed(*encoding)
+    if copy:
+        vectors,terms,count=encoding
+        norm=count.float().rsqrt().unsqueeze(-1)
+        words=model.profile_words(terms).sum(-2)*norm
+        table=model.start(model.profile_lexical(words)+model.bundle(vectors.float()*norm))
+    else:
+        table=model.embed(*encoding)
     ops,slots=model(table,ids,types,rows,labels[:,1],labels[:,2])
     op=F.cross_entropy(ops,labels[:,2],reduction='none')
     arg=F.cross_entropy(slots.flatten(0,1),labels[:,3:].flatten(),ignore_index=-1,reduction='none').reshape(len(rows),-1)
@@ -61,7 +88,8 @@ def fit(mode,arm,directory):
         item=json.loads((ROOT/'models/common/assets/manifest.json').read_text())['active'][mode]
         source=ROOT/'models'/mode/'weights'/(item['name']+'.zip')
     info,state=unpack(source)
-    rehearsal=list(controls())
+    comparison=arm in ('frozen','copy','categories')
+    rehearsal=list(rehearsal_data() if comparison else controls())
     with subprocess.Popen(['node',Path(__file__).with_name('encode.mjs'),mode,arm],
             stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True) as child:
         header=read(child)
@@ -77,6 +105,15 @@ def fit(mode,arm,directory):
     weights=np.asarray(weights,dtype=np.float32)
     batches=Batches(menu,arrays,'cuda',4)
     model=load_policy(menu,batches,info,state).cuda()
+    if comparison:
+        assert len(rehearsal)==2048 and len(batches.lens)==4545
+        assert header['openType']>0
+        flags=np.logical_or.reduceat(batches.types[batches.wire]==header['openType'],batches.starts)
+        assert flags[:510].all() and not flags[510:].any()
+        if arm=='copy':
+            from copy import deepcopy
+            model.profile_words=deepcopy(model.words)
+            model.profile_lexical=deepcopy(model.lexical)
     if arm!='lexical':
         for m in [model.words,model.lexical]:
             m.requires_grad_(False)
@@ -89,12 +126,13 @@ def fit(mode,arm,directory):
     for epoch in range(params['passes']):
         model.train()
         total=0;num=0
-        for idx in batches.order(False,epoch):
+        order=lexical_batches(len(batches.lens),epoch) if comparison else batches.order(False,epoch)
+        for idx in order:
             off=np.concatenate([np.arange(batches.before[j],batches.before[j]+batches.actions[j]) for j in idx])
             scale=torch.tensor(weights[off],device='cuda')
             opt.zero_grad(set_to_none=True)
             with torch.autocast('cuda',dtype=torch.bfloat16):
-                value=loss(model,batches.batch(idx),scale)
+                value=loss(model,batches.batch(idx),scale,arm=='copy' and flags[idx].all())
             if not torch.isfinite(value):raise RuntimeError('Non-finite loss')
             value.backward()
             torch.nn.utils.clip_grad_norm_(model.parameters(),1.,error_if_nonfinite=True)
