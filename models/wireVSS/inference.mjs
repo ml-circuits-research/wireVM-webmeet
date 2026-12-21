@@ -1,8 +1,9 @@
+import {attentionCache} from './attention.mjs'
 import {localStrategy} from '../common/network.mjs'
 import {add,dot,vector} from '../common/tensors.mjs'
 
 // Causal Transformer. Each turn has its own key/value cache for every layer.
-export const sequence=({width,layers,mat,row,norm,ff},{alpha=0,context='copied'})=>{
+export const sequence=({width,layers,mat,row,norm,ff},{alpha=0,context='copied',reusePrefix=false})=>{
   const head=64
   if(!layers||width%head)throw Error('Invalid wireVSS attention dimensions')
   if(alpha&&layers!==5)throw Error('Recirculation requires the five-block policy')
@@ -10,6 +11,12 @@ export const sequence=({width,layers,mat,row,norm,ff},{alpha=0,context='copied'}
   if(alpha&&context!=='copied')throw Error('Unregistered memory and recirculation combination')
   function attention(name,x,kv,readOnly=false){
     const z=mat(name+'attn',norm(name+'ln1',x))
+    if(reusePrefix){
+      const y=kv.step(z,readOnly)
+      if(readOnly)return x
+      add(x,mat(name+'proj',y))
+      return add(x,ff(name+'mlp',norm(name+'ln2',x)))
+    }
     kv.push(z)
     if(readOnly)return x
     const y=vector(width)
@@ -25,8 +32,8 @@ export const sequence=({width,layers,mat,row,norm,ff},{alpha=0,context='copied'}
     return add(x,ff(name+'mlp',norm(name+'ln2',x)))
   }
   return function begin(){
-    const kv=Array.from({length:layers},()=>[])
-    return (x,step,worldCount=0)=>{
+    const kv=Array.from({length:layers},()=>reusePrefix?attentionCache(width,head):[])
+    const advance=(x,step,worldCount=0)=>{
       const memory=step<worldCount
       if(context==='copied')add(x,row('pos',step))
       else if(!memory)add(x,row('pos',step-worldCount))
@@ -40,12 +47,15 @@ export const sequence=({width,layers,mat,row,norm,ff},{alpha=0,context='copied'}
         const scale=alpha*Math.sqrt(dot(lower,lower)/dot(upper,upper))
         const corrected=add(lower,upper.map(t=>t*scale))
         for(let i=2;i<layers;i++){
-          kv[i].pop()
+          if(reusePrefix)kv[i].truncate(step)
+          else kv[i].pop()
           attention('blocks.'+i+'.',corrected,kv[i])
         }
       }
       return norm('read',x)
     }
+    if(reusePrefix)advance.truncate=n=>{for(const layer of kv)layer.truncate(n)}
+    return advance
   }
 }
 

@@ -1,5 +1,11 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 00:23 · R15.2 și R17.4, refolosirea calculelor între apeluri
+
+[Rezultate și timpi pe componente](tests/lineage/context/cache/README.md), gpu-430c012c3e11. Am luat primele 16 exemple scurte din runs/context-train-1 și primul exemplu cu 230, 480, 1.000 și 2.000 de obiecte suplimentare. Date de antrenare văzute. Am folosit wireVSS 4096 inițial, apoi wireVSS mixed-relative și mixed-split. Pe toate cele 60 de cereri și 120 de decizii, cele două implementări au produs exact aceleași scoruri de operații și argumente, aceleași răspunsuri și aceleași greșeli. La fiecare pas refac propagarea în graf și păstrez doar începutul cu aceleași valori după propagare. Am schimbat și așezarea în memorie a cheilor și valorilor. Nu se reține nicio acțiune și nu se refolosește nimic la mesajul următor.
+
+**Ce m-ar putea flata.** Pe exemplul de 2.000 de obiecte, timpii Node înainte și după sunt 133 și 20,8 secunde la inițial, 130 și 20,6 la relative, 4,24 și 2,34 la split. Este o singură cerere mare cu două decizii, cu 4.005 fire neschimbate la a doua decizie. Când se modifică o referință la început, economia e mai mică. Sunt timpi pe o mașină ocupată. Nu îi extrapolez la browser, la corectitudine sau la alte comenzi. Exporturile experimentale pe lumi mari vor activa opțiunea explicit în manifest. Ponderile vechi și demo-ul public rămân cu setarea inițială.
+
 ## 22 decembrie, 00:17 · control separat pentru Knowledge
 
 Înainte de evaluare fixez [diagnosticul în sesiunea demo](https://github.com/ml-circuits-research/nlu-demo/tree/c6a914e/benchmarks/webmeet/scripts/context) pe cele 246 de conversații de dezvoltare deja publice din cases/conversations/knowledge.jsonl. Cele 215 întrebări izolate sunt separate de cele 31 de conversații cu patru replici care alternează cunoștințe și fapte personale. Pornesc din chat gol și, separat, cu întrebarea optimism deja pusă, fără punctaj pentru ea. Compar wireVSS și toolVSS frozen, apoi agreed și complete. Folosesc răspunsul brut al executorului, inclusiv sursa din etichetă, și cer în plus dovada înregistrată la răspunsurile cu citări. Păstrez și textul afișat, unde citările sunt ascunse. Măsor separat dacă profilul ori tabla au fost modificate. Nu adun rezultatele cu cele de profil.

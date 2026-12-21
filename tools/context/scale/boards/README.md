@@ -79,3 +79,5 @@ python -B tools/context/scale/boards/stream.py toolVSS runs/board-blocks-v1 runs
 ```
 
 For the [smoke records](smoke/) add `--pilot` in both stages, start with runs/board-cost-v1, use separate destinations and pass `--workers 1` to the trainer. The smoke check runs updates to measure feasibility, then exports no weights. It uses no development or sealed rows. The packed pilot parity test in test_codec.py uses the saved full cost pilot and the two parent manifest role tables. Floating point reductions may differ slightly while all discrete inputs match.
+
+The full wireVSS exports declare the [verified attention cache](../../../../tests/lineage/context/cache/README.md) for inference. This metadata changes neither training nor candidate ordering. The 115-row technical pilot used no exported weights.

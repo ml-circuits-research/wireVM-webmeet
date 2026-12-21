@@ -188,7 +188,8 @@ def fit(mode,source,dest,pilot,workers,resume):
         if not pilot:
             file=dest/(mode+'-'+arm+'.zip')
             pack_weights(file,{k:v.cpu() for k,v in model.state_dict().items()},
-                    dict(mode=mode,variant='twice',context=arm,dataset=codec.menu['dataset'],roles=codec.roles,positions=4096))
+                    dict(mode=mode,variant='twice',context=arm,dataset=codec.menu['dataset'],
+                         roles=codec.roles,positions=4096,**({'keyCache':'exact-prefix'} if mode=='wireVSS' else {})))
             report(archive=file.name,sha256=digest(file))
     report(complete=True,order=order.hex(),**progress)
 

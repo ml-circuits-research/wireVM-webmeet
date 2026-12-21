@@ -8,17 +8,32 @@ import {messages} from './propagation.mjs'
 import {space} from './space.mjs'
 import {vector,add,join,dot,tensorsFor} from './tensors.mjs'
 
+// An appended call can affect earlier wires through inverse edges. The
+// original embeddings are immutable for this transaction. Reuse only the
+// causal prefix whose final graph updates are exactly equal across decisions.
+function unchangedPrefix(previous,current,base,count){
+  if(!previous)return 0
+  for(let n=0;n<count;n++){
+    const i=base+n,a=previous.get(i),b=current.get(i)
+    if(a===b)continue
+    if(!a||!b||a.length!==b.length)return n
+    for(let j=0;j<a.length;j++)if(!Object.is(a[j],b[j]))return n
+  }
+  return count
+}
+
 const peak=x=>{let j=0;for(let i=1;i<x.length;i++)if(x[i]>x[j])j=i;return j}
 
 export function localStrategy(mode,architecture){
-  return async function createStrategy({runtime,item,load,trace,alpha=0}){
+  return async function createStrategy({runtime,item,load,trace,alpha=0,reusePrefix,profileCost}){
     const config=runtime.lib?.config??runtime.host
     const [zip,wasm]=await Promise.all([load(item.name+'.zip'),load('kernels.wasm')])
     const files=await unpack(zip)
     const info=files.get('manifest.json')
     if(item.mode!==mode||info.mode!==mode)throw Error('Unexpected model for '+mode)
     if(info.variant!==item.variant||item.variant&&!info.roles?.length)throw Error('Incorrect linked archive')
-    const model=await network(files,wasm,config,architecture,{trace,alpha})
+    const cache=reusePrefix??(info.keyCache==='exact-prefix')
+    const model=await network(files,wasm,config,architecture,{trace,alpha,reusePrefix:cache,profileCost})
     model.run=(runtime,state,reading)=>request(runtime,state,reading).predict(model)
     if(info.interview){
       const {extend}=await import('../profiling/interview.mjs')
@@ -28,7 +43,7 @@ export function localStrategy(mode,architecture){
   }
 }
 
-async function network(files,wasm,config,architecture,{trace,alpha}){
+async function network(files,wasm,config,architecture,{trace,alpha,reusePrefix,profileCost}){
   const body=files.get('weights')
   const {mode,tensors,dataset,variant='control',roles=[]}=files.get('manifest.json')
   const stride=argumentWidth(config)
@@ -40,7 +55,7 @@ async function network(files,wasm,config,architecture,{trace,alpha}){
   const math=await tensorsFor(wasm,tensors,body)
   const {width,wordWidth,mat,row,norm,ff}=math
   const {context}=files.get('manifest.json')
-  const beginSequence=architecture(math,{alpha,context})
+  const beginSequence=architecture(math,{alpha,context,reusePrefix})
   const cache=new Map()
   const alternate=!!tensors['profile_words.weight']
   const questionClass=config.classes.indexOf('profile.open-reading')
@@ -84,8 +99,9 @@ async function network(files,wasm,config,architecture,{trace,alpha}){
   return {mode,interviewFeatures,mat,begin(){
     let keys,input,prefix,fixed
     let advance=beginSequence()
-    let step=0,state
+    let step=0,state,lastDelta,previousCount
     return rep=>{
+      const times=profileCost?{started:performance.now()}:null
       if(!input){
         // A public pending question changes only the lexical embedding
         // table. Every operation, including editing, stays available.
@@ -98,15 +114,25 @@ async function network(files,wasm,config,architecture,{trace,alpha}){
       if(rep.features.length>config.positions)throw Error('This decision needs '+rep.features.length+' positions. Model limit '+config.positions+'.')
       while(input.length<items.length+rep.features.length)input.push(convert(rep.features[input.length-items.length],prefix))
       let delta
+      if(times)times.encoded=performance.now()
       if(encoding==='linked'){
         // The incoming neighbourhood may have changed. Recompute the prefix
         // with the currently visible wires only, just as in the training batch.
-        step=0
-        advance=beginSequence()
         delta=messages(input,rolesByCode,k=>row('messages',k),variant==='twice'?2:1)
-        keys.length=items.length
+        if(advance.truncate){
+          step=previousCount===rep.worldCount?unchangedPrefix(lastDelta,delta,items.length,
+            Math.min(step,rep.features.length-1)):0
+          advance.truncate(step)
+          lastDelta=delta
+          previousCount=rep.worldCount
+        }else{
+          step=0
+          advance=beginSequence()
+        }
+        keys.length=items.length+step
         for(let i=0;i<items.length;i++)keys[i]=delta.has(i)?mat('keys',add(input[i].x.slice(),delta.get(i))):fixed[i]
       }
+      if(times){times.propagated=performance.now();times.reused=step}
       for(;step<rep.features.length;step++){
         const at=items.length+step
         let x=input[at].x.slice()
@@ -114,6 +140,7 @@ async function network(files,wasm,config,architecture,{trace,alpha}){
         state=advance(x,step,rep.worldCount)
         keys.push(mat('keys',x))
       }
+      if(times)times.layers=performance.now()
       const logits=mat('op',state)
       const op=peak(logits)
       const args={},scores=[]
@@ -128,9 +155,14 @@ async function network(files,wasm,config,architecture,{trace,alpha}){
           if(z>score){score=z;at=j}
         }
         scores.push(allowed)
-        if(at===-1){trace?.({logits:[...logits],scores});throw Error('Missing argument for '+slot)}
+        if(at===-1){
+          if(times)profileCost({...times,end:performance.now(),positions:step})
+          trace?.({logits:[...logits],scores})
+          throw Error('Missing argument for '+slot)
+        }
         args[slot]=rep.handles[at]
       })
+      if(times)profileCost({...times,end:performance.now(),positions:step})
       trace?.({logits:[...logits],scores})
       return op?{type:config.ops[op],args}:null
     }
