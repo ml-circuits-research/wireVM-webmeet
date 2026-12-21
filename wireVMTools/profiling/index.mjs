@@ -16,7 +16,6 @@ export default {
   owns:type=>type.startsWith('tool.frame-')||type.startsWith('tool.identity-')||
     (type.startsWith('tool.dialog-')&&type!=='tool.dialog-reply'),
   snapshot:profile,
-  openActivity:async (load,mode,options)=>(await import('./discovery/open.mjs')).openDiscovery(load,Math.random,mode,options),
   emptyExamples:['I enjoy building prototypes with friends, but I need quiet time to think.'],
   examples:['My name is Alex.','What is my name?'],
   guidance:'Understand the person asking for help. Remember only facts they supply. Ask a focused clarification when a necessary detail is missing. Respect corrections and distinguish the speaker from other people.',
