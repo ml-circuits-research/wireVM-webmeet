@@ -111,9 +111,10 @@ export function encodeCircuit(config,state,inputs){
   m.reserve(config.public)
   for(const w of config.public)m.types.push(Math.max(0,config.classes.indexOf(w.type)))
   m.append(state,'state')
+  const worldCount=m.features.length
   m.append(inputs,'input')
   m.decision()
-  return {handles:m.handles,types:m.types,features:m.features,add(events){
+  return {worldCount,handles:m.handles,types:m.types,features:m.features,add(events){
     m.append(events,'execution')
     m.decision()
   }}

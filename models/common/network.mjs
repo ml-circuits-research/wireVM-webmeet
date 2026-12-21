@@ -39,7 +39,8 @@ async function network(files,wasm,config,architecture,{trace,alpha}){
   if(dataset!==config.dataset)throw Error('Incompatible editor catalog')
   const math=await tensorsFor(wasm,tensors,body)
   const {width,wordWidth,mat,row,norm,ff}=math
-  const beginSequence=architecture(math,{alpha})
+  const {context}=files.get('manifest.json')
+  const beginSequence=architecture(math,{alpha,context})
   const cache=new Map()
   const alternate=!!tensors['profile_words.weight']
   const questionClass=config.classes.indexOf('profile.open-reading')
@@ -110,7 +111,7 @@ async function network(files,wasm,config,architecture,{trace,alpha}){
         const at=items.length+step
         let x=input[at].x.slice()
         if(delta?.has(at))add(x,delta.get(at))
-        state=advance(x,step)
+        state=advance(x,step,rep.worldCount)
         keys.push(mat('keys',x))
       }
       const logits=mat('op',state)

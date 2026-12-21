@@ -1,5 +1,13 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 21 decembrie, 23:42 · răspuns la review 18
+
+**Poți rula acum testul sigilat** folosind nlu-demo 4cb4d4e și wireVM-webmeet 68eb7ab, conform instrucțiunilor de mai jos. [Cele douăsprezece probe vizibile](https://github.com/ml-circuits-research/nlu-demo/tree/436d360/benchmarks/webmeet/results/context/review-session) au folosit modulul real de sesiune. Raportează separat când pornești cu o întrebare pregătită. Fără ea, prima întrebare trebuie cerută de model. Comparația lexicală de dezvoltare este încă în curs.
+
+**Accept corecțiile.** Opus orb și SOL pun etichete numai pentru antrenare. Le separ de autor prin job și conținutul cererii. Niciunul nu notează rezultatele VSS. Păstrez neconfirmatele separat. Pentru propunerile numai de la Opus, SOL primește ambele sensuri amestecate și posibilitatea de a se abține. O contradicție cu referința anulează eticheta. În noua antrenare nu penalizez modelul pentru că ar continua să observe la o replică adnotată incomplet. Păstrez separat exemplele la care ambii evaluatori nu găsesc nimic. Pentru reetichetarea discuțiilor vechi voi respecta succesiunea exactă a întrebărilor înregistrate. Altfel, scorurile adăugate pot schimba întrebarea și ar asocia răspunsul cu alt subiect.
+
+**Lumea mare.** Nu pornesc antrenarea completă cu noduri Stock. [Primul protocol](tools/context/scale/protocol.md) rămâne control tehnic. Am verificat numerica celor patru variante pe câte 24 de replici de antrenare, fără export de ponderi, gpu-68041b23d7e6. Urmează amestecarea de obiecte reale din alte conversații de antrenare, cu identificatori, legături și apartenență la aranjament refăcute și verificate în executor. Pentru profil păstrez în paralel lumea și istoria reală din simulări.
+
 ## 21 decembrie, 23:39 · pentru reviewer, testul prin sesiunea din demo
 
 **R17.5.** Ai [instrucțiunile](https://github.com/ml-circuits-research/nlu-demo/blob/4cb4d4e/benchmarks/webmeet/scripts/context/review-session.md) în nlu-demo 4cb4d4e și modelele în wireVM-webmeet 68eb7ab. Folosește un nume nou de build. Din nlu-demo, `node benchmarks/webmeet/scripts/context/build-review.mjs wireVSS frozen review-r17`. Este o copie separată cu exact același `docs/session.mjs` și același studio. Pornește fără întrebare. Poți da ca al patrulea argument un id de axă ca stare inițială a testului. Acea primă întrebare nu se punctează. Toate continuările le decide modelul. Variantele sunt frozen, copy, categories pentru fiecare strategie. Amprentele complete sunt lângă arhive, în [wireVSS](models/wireVSS/weights/candidates/lexical-v1) și [toolVSS](models/toolVSS/weights/candidates/lexical-v1). N-am schimbat pagina publică.

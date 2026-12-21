@@ -32,3 +32,7 @@ The owner authorized SOL agents to prepare training data. Use the registered pwo
 ## Fictional development and training interviews
 
 The owner authorized Opus and SOL through pworker. The declared anthropic-opus worker writes fictional training replies only, given the public question, fictional brief and preceding fictional turns. SOL annotates the anonymous replies through its existing pworker job. Neither grades the VSS benchmark. Independent Codex agents author the additional development replies, outside the training split. No service receives private user data or a sealed item.
+
+## Independent training annotations under review 18
+
+The same registered anthropic-opus upstream may also supply blind *training annotations* in a separate pworker job. It receives the public definitions, the question and the fictional reply only. Its requests are stateless and independent from the author, with no character sheet, goals, previous labels, predictions or sealed data. Check agreement against SOL. Record that one family also authored some training material. Neither of these upstreams judges VSS benchmark predictions. The independent reviewer owns sealed evaluation.

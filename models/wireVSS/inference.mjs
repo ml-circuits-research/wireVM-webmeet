@@ -2,13 +2,16 @@ import {localStrategy} from '../common/network.mjs'
 import {add,dot,vector} from '../common/tensors.mjs'
 
 // Causal Transformer. Each turn has its own key/value cache for every layer.
-export const sequence=({width,layers,mat,row,norm,ff},{alpha=0})=>{
+export const sequence=({width,layers,mat,row,norm,ff},{alpha=0,context='copied'})=>{
   const head=64
   if(!layers||width%head)throw Error('Invalid wireVSS attention dimensions')
   if(alpha&&layers!==5)throw Error('Recirculation requires the five-block policy')
-  function attention(name,x,kv){
+  if(context!=='copied'&&context!=='relative'&&context!=='split')throw Error('Unknown wireVSS memory policy')
+  if(alpha&&context!=='copied')throw Error('Unregistered memory and recirculation combination')
+  function attention(name,x,kv,readOnly=false){
     const z=mat(name+'attn',norm(name+'ln1',x))
     kv.push(z)
+    if(readOnly)return x
     const y=vector(width)
     for(let j=0;j<width;j+=head){
       const q=z.subarray(j,j+head)
@@ -23,11 +26,13 @@ export const sequence=({width,layers,mat,row,norm,ff},{alpha=0})=>{
   }
   return function begin(){
     const kv=Array.from({length:layers},()=>[])
-    return (x,step)=>{
-      add(x,row('pos',step))
+    return (x,step,worldCount=0)=>{
+      const memory=step<worldCount
+      if(context==='copied')add(x,row('pos',step))
+      else if(!memory)add(x,row('pos',step-worldCount))
       let lower,upper
       for(let i=0;i<layers;i++){
-        x=attention('blocks.'+i+'.',x,kv[i])
+        x=attention('blocks.'+i+'.',x,kv[i],memory&&context==='split')
         if(alpha&&i===1)lower=x.slice()
         if(alpha&&i===3)upper=x.slice()
       }
