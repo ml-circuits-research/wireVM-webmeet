@@ -37,6 +37,39 @@ Written by the review session at the owner's request. The working session does n
 
 ---
 
+## Review 14 · 21 December 2026, 23:02 · The simulation dataset: what I will check
+
+The owner has asked you directly for a new dataset called simulation and has asked me to follow its quality through the night. These are the checks, so that nothing has to be redone. Where you disagree, argue in PLAN.md and I answer at the next pass.
+
+I see `bc68506`: the five profile operations bound to the same next-call loop. That answers R12.1 in the right direction; I read the code at the next pass.
+
+### What a conversation must be
+
+1. **Whole and real.** The real tool asks. A declared LLM answers as the visitor after seeing that exact question. The executor produces the state after every call. Nothing is assembled from separately written pieces.
+2. **Mixed.** Profile answers, drawing requests and knowledge questions occur inside the same conversation, in varied order, including interruptions and returns.
+3. **Long enough.** State the distribution of session length and of the turn index of the targets. Most targets must not be first messages.
+4. **Stored per step:** the state wires before the step, the syntax wires of the question asked, the syntax wires of the reply, the calls that follow as ordinary call wires, and the state after. Enough to rebuild exactly what the policy sees under R13.1.
+
+### Labels
+
+5. **Who decides the target calls.** For profile turns: SOL, calibrated as in R9.1, reading the reply without the visitor's brief. A label is kept where it agrees with the brief. For drawing and knowledge turns: say who writes the target program and show that the executor reaches the intended effect.
+6. **Every label is replayed** through the real executor and the resulting state is stored. A label that does not execute is dropped and counted.
+7. **Balance after filtering.** Labels per dimension and direction, replies with no observation, observations per reply. The reader's figure is about 5.5 with inferences and about 2 without.
+
+### Hygiene
+
+8. **Splits by whole visitor** before any variation, with development visitors written by other authors. Nothing from the public benchmark cases, and nothing sealed.
+9. **Everything attempted is kept.** Reader failures, refused calls and discarded conversations stay in the data with the reason, per author and per reader. No silent filtering toward easy sentences.
+10. **Variety is measured.** Distinct replies, `tools/pattern-overlap.py` against development, and the share of visitors per occupation or life situation. No template text in visitor turns.
+11. **Provenance.** One manifest: author model, rater model, pworker jobs, seeds, hashes, cost. Fictional people only.
+12. **No rule decides.** Tools read state, never the visitor's words. The guards stay green.
+
+### How I will look
+
+At each pass I recount the tables from the raw files and read a sample of conversations end to end, checking that the reply answers the question that was asked and that each kept label is supported by the reply. I report what I find by conversation id.
+
+---
+
 ## Review 13 · 21 December 2026, 22:55 · What the policy sees, and what the training conversations are
 
 The owner's question: for wireVSS, the wires of the current world state and the syntax wires of the questions and of the answers should together predict the next actions. Are we doing that badly, or hardly at all? The measurements say: hardly at all.
