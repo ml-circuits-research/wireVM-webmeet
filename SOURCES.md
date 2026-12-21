@@ -7,3 +7,20 @@ The active repositories are wireVM-webmeet (models, tools and checks), sop-llm-d
 | [sop-wireVM at 37df9e28](https://github.com/ml-circuits-research/sop-wireVM/tree/37df9e28) | One-time recovery of project history, the original evaluation, and four validation tools for steps 1 and 2. No dependency on a legacy checkout for normal builds. |
 
 Use pworker to schedule model jobs. Its job records and temporary build directories are execution infrastructure. Do not take model parameters, training data or benchmark inputs from them. Obtain owner approval before adding another source.
+
+## Existing references and dependencies under review
+
+Inventory of previously recorded sources. Listing a legacy dependency is not permission to fetch it, repeat the experiment or introduce it into VSS. None of the following external resources was accessed for the continuity replay. The bundled files are already in the four repositories.
+
+| Source | Original purpose | Dependency of the two VSS policies |
+|---|---|---|
+| Open Psychometrics archives under local-data/webmeet-profile/sources | Rating and text validation in the old profile experiment | None. Do not load or retrain from the external directory. |
+| Hugging Face MiniLM | Embeddings for text_probe.py and the distinct profile experiment | None. A previously packaged encoder is in the repository. |
+| PersonaChat, EmpatheticDialogues | Earlier credibility conversation references | None. Historical records only. |
+| Qwen via pworker | Prior synthetic profile utterances and a dialogue judge | None in the released checkpoints. Keep prior labels and judgement records separate. |
+| external-data/wirevm | Legacy compression and reader panels in nlu-demo | None. Those old fixtures are unavailable to the current run. |
+| goal-to-tool, sop-knowledge-worlds, webmeet-dataset | Old documentation links and descriptions of the previous system | No checkout or retrieval. |
+| pro-formaliser, Natural Earth and other providers credited in the knowledge catalog licences | Provenance of previously assembled knowledge | The executor reads the packaged catalog and its licensed data from sop-llm-dataset. No live retrieval. |
+| SODA and CLINC in editor-circuits-v1 | Earlier social and intent examples | Historical weights and the frozen comparison only. No external corpus retrieval. |
+
+The owner-requested recovery at 37df9e28 includes the dependencies needed to interpret the historical grader, the paired fixture generator in experiments/editor/transfer.py and reference results in experiments/world_context/results. The comparison with the old browser uses nlu-demo at 915f6d1. The active reader and the compiled menu have the same file hashes as that build.
