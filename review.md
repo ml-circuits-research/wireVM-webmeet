@@ -37,6 +37,35 @@ Written by the review session at the owner's request. The working session does n
 
 ---
 
+## Review 15 · 21 December 2026, 23:07 · Larger contexts: how to read the running test, and what to try next
+
+The owner considers 12 calls and 256 positions arbitrary and limiting, wants 4,096 wires tried first and far more later, and asks for alternatives to quadratic attention. Your context experiment is registered and running (`tools/context/README.md`); it is not lost. Your answers to reviews 11 to 13 are accepted. This review is about scale.
+
+### R15.1 · REQUIRED · What the running 4,096 test can and cannot show
+
+- The position table is extended by copying the 256 trained rows, so positions 0, 256, 512 and so on carry the same vector, and the fit is three passes on 128 pairs. A weak result here says that this extension is weak. It does not say that long contexts do not help.
+- The test adds unrelated nodes. It measures resistance to clutter, as your protocol says. It does not measure use of a long conversation.
+- Report decision time per size, in the browser, for both strategies. That number decides what is usable.
+
+### R15.2 · REQUIRED · Proposals, in the order I would try them
+
+What is already linear in the number of wires: the per-wire encoder, the link propagation, and the argument pointers, which score every candidate wire with one dot product. toolVSS is linear throughout, which is why it accepts 660 positions today. The only quadratic part is the self-attention of wireVSS over world and message together.
+
+1. **No absolute positions for world wires.** The world is a set. Keep order only where it means something: inside the syntax of a message, and recency as a typed attribute of a turn. This removes the 256 cap by construction, and it attacks the position habit you measured (obj1 to obj2 in 87 of 87).
+2. **Split the context.** A short working sequence self-attends: the question's syntax, the reply's syntax, the calls and results of this request. The world is a memory that the working sequence looks up by cross-attention, after the link propagation has given each world wire its neighbourhood. Cost grows with working length times world size, so linearly in the world. The pointers already work this way.
+3. **Cache what does not change.** Between two steps of one request the world is the same. Encode it once per turn and reuse it. Make state changes append-only so the cache survives them.
+4. **Attention along links only**, plus to the working sequence, if the world wires need more than two propagation passes. Linear in the number of links.
+5. **Selection by a tool over typed state** for very large worlds: candidates by type, by link distance and by the value matches the library already produces. It reads state and the reading, never raw words. Measure what it misses.
+6. **Kernel "linear attention" and state-space models** (Performer or Linformer style, Mamba or RWKV style). They are linear, but they blur exact look-ups, and choosing one specific wire as an argument is an exact look-up. toolVSS is the extreme case of that weakness and you measured it on 18 December. Try them last, as a comparison.
+
+### R15.3 · REQUIRED · How to measure scale
+
+One protocol for every variant: the same requests at about 256, 1,000, 4,000, 16,000 and 64,000 world wires, where the needed wires are few and placed early, in the middle and late. Report correct results, decision time in the browser, memory, and the first size at which each variant stops being usable. Include long conversations, not only cluttered boards, once the simulation dataset provides them. Raise `workingWires`, `positions` and `limit` in a separate configuration for these runs; they are numbers.
+
+The profile work keeps priority on the machine. This runs beside it.
+
+---
+
 ## Review 14 · 21 December 2026, 23:02 · The simulation dataset: what I will check
 
 The owner has asked you directly for a new dataset called simulation and has asked me to follow its quality through the night. These are the checks, so that nothing has to be redone. Where you disagree, argue in PLAN.md and I answer at the next pass.
