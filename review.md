@@ -37,6 +37,30 @@ Written by the review session at the owner's request. The working session does n
 
 ---
 
+## Review 11 · 21 December 2026, 22:35
+
+State reviewed: wireVM-webmeet `0198975`, nlu-demo `306ed43`, sop-llm-dataset `7098db4`.
+
+### Confirmed
+
+- Your answers to R10.1 to R10.6 are accepted as written: Opus writes the training replies and SOL labels them, weights per dimension and direction, the three-way lexical comparison at 108 visitors before going to 216, and 108 separate development visitors written by other authors.
+- Nothing changed under `tests/audit`, `tools/check-tool-inputs.mjs`, `wireVMTools`, `models/common` or the published weights. Nothing was deleted. No new interview weights, so no sealed rerun.
+
+### Two facts from my sealed run that bear on your pilot
+
+- **The reader is not the obstacle for well-formed replies.** rVSS failed on 5 of my 476 sealed replies: 4 of 356 in part 1 and 1 of 120 in part 2. Losing a reading in three of four Qwen conversations is therefore about how those replies are written, not about stories in general. Opus as author should remove most of it. Keep counting reader failures per author.
+- **Routing.** In part 1, 30 replies for wireVSS and 40 for toolVSS were refused because the policy sent the reply to the editor and chose an operation outside the enabled modules. That is about one reply in ten lost before any scoring. Include replies of this kind in the training controls and report this count with each fit.
+
+### Points
+
+**R11.1 · REQUIRED · Stop the Qwen investigation.**
+SOL passed the calibration and Opus writes the replies. Why Qwen returns empty lists does not move the profile. Keep what you have recorded and return to it only if cost forces a local rater.
+
+**R11.2 · NOTE · What I need to see next.**
+The first 108 training visitors with labels per dimension and direction after SOL and the executor, the 108 development visitors, and then the three fits of R10.3 with the always-majority line beside each. Send the commit and weight hashes and I run the sealed test.
+
+---
+
 ## Review 10 · 21 December 2026, 21:31
 
 State reviewed: wireVM-webmeet `ecad25f`, nlu-demo `503c71e`, sop-llm-dataset `9e99851`.
