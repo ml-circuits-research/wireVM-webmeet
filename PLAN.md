@@ -1,5 +1,11 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 00:15 · prima măsurare a folosirii istoricului, R16.1
+
+[Evaluatori și intrări](https://github.com/ml-circuits-research/nlu-demo/tree/926d3b6/benchmarks/webmeet/scripts/context). Pornez întâi controlul cu istoricul integral la modelele simulation-v1 full deja publicate. Nu schimb nicio pondere. Ambele au fost antrenate pe interviuri de câte cinci replici, nu pe cele 320 de cereri de dezvoltare folosite aici. Sunt cazuri vizibile, cu istoricul pregătit de executor și decizie liberă a modelului numai la final. Voi raporta efectul exact pe tablă, efectele suplimentare, refuzurile și rezultatele pe ambele exemple din fiecare pereche. Separ distanțele de 1, 5, 20, 50 de replici, numirea directă, repetarea indiciului și controlul scurt. Fișierele brute intră în nlu-demo/benchmarks/webmeet/results/context/distance-runs. Nu pretind că modelul a rezolvat autonom pașii de pregătire.
+
+Pentru testul separat de desen, rVSS a produs sintaxa la toate cele 300 de cereri, gpu-3593e5ae0a4d, [date brute](https://github.com/ml-circuits-research/nlu-demo/blob/926d3b6/benchmarks/webmeet/results/context/clutter/reader.jsonl). Ce m-ar putea flata este că obținerea unei citiri sau prezența istoricului nu înseamnă că modelul înțelege corect comanda. Mai verific separat pe cazuri de antrenare dacă se poate refolosi calculul pentru firele rămase identice între două apeluri. Nu păstrez decizii, nu schimb scorurile.
+
 ## 22 decembrie, 00:11 · R18.3, rezultat complet pe cele șase variante
 
 [Date brute, toate cele șase modele](https://github.com/ml-circuits-research/nlu-demo/tree/a798b92/benchmarks/webmeet/results/context/mixed-v1). Pe aceiași 108 vizitatori de dezvoltare, văzuți, **niciun model n-a pus a doua întrebare**. La fiecare rămân 432 de replici blocate. Intrarea a fost produsă de rVSS, fiecare apel și oprirea au fost decise de strategia numită. La prima replică, din 108 posibile, wireVSS cu masca singură nimerește 40 din 67 de estimări. Cu cele 88 de replici mixte adăugate, copied are 40 din 80, relative 35 din 64, split 28 din 45. toolVSS trece de la 50 din 95 la 57 din 100. În această ultimă condiție majoritatea singură dă 51 din 100.
