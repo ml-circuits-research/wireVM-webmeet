@@ -9,6 +9,7 @@ import {openWriter} from '../interview/opus.mjs'
 import {definitions,digest,openRater} from '../interview/sol.mjs'
 import {propose} from '../interview/observations.mjs'
 import {visitors,prepare} from '../interview/sequence.mjs'
+import {plans} from '../interview/briefs.mjs'
 import {record,home} from './record.mjs'
 import release from '../../../nlu-demo/docs/build/manifest.mjs'
 
@@ -22,7 +23,19 @@ const rows=async key=>(await readFile(key,'utf8')).trim().split('\n').map(JSON.p
 const schedule=await rows(join(home,'authors/live-pilot.jsonl'))
 const facts=await rows(join(home,'authors/knowledge-pilot.jsonl'))
 const corpus=await visitors()
-const visitor=id=>corpus.find(v=>v.id===id)
+// A completed short interview stores only the goals it used. Never infer a
+// missing direction from that subset when the conversation reaches a new axis.
+const profiles=await plans()
+const visitor=id=>{
+  const v=corpus.find(v=>v.id===id)
+  const p=profiles.find(x=>x.id===id)
+  assert(v&&p&&p.split==='train'&&p.brief===v.brief)
+  assert.deepEqual(v.bank,p.bank.map(a=>a.id))
+  for(const [axis,score] of Object.entries(v.reference))assert.equal(p.reference[axis],score)
+  for(const axis of v.bank)assert([1,2,4,5].includes(p.reference[axis]))
+  return {...v,reference:p.reference}
+}
+for(const s of schedule)visitor(s.visitor)
 const total=schedule.reduce((n,s)=>n+s.agenda.split(' ').length,0)
 const {runtime}=await openModel('wireVSS',{weights:false})
 const system='Write only one fictional visitor message in a continuing English chat. Stay in character. Respond to what just happened, not a generic exercise. Return strictly one JSON object with keys say (the actual chat message) and edits (an array for the illustrator). No markdown. Never include private notes, field names or extra dialogue in say.'
@@ -33,7 +46,11 @@ function requestFor(s,v,current,snapshot,history,kind,ref,i){
   const answering=kind==='both'||kind==='answer'
   const drawing=kind==='both'||kind==='draw'
   const a=definitions.find(a=>a.id===current.axis)
-  const direction=k=>v.reference[k.id]<3?k.low:k.name
+  const direction=k=>{
+    const score=v.reference[k.id]
+    assert([1,2,4,5].includes(score))
+    return score<3?k.low:k.name
+  }
   const intended=answering?[a.id]:[]
   if(answering&&i%2===0){
     const b=definitions.find(d=>d.id===v.bank[(i+7)%v.bank.length])
@@ -73,7 +90,7 @@ async function collect(){
   try{
     rater=await openRater(dir,schedule.flatMap(s=>s.agenda.split(' ')).filter(v=>v==='both'||v==='answer').length)
     await save('jobs.json',{author:writer.id,provider:writer.upstream,model:writer.model,style,rater:rater.id,
-      reader:digest(bytes),agenda:hash(schedule),script:digest(await readFile(import.meta.filename)),total})
+      reader:digest(bytes),profiles:hash(schedule.map(s=>visitor(s.visitor).reference)),agenda:hash(schedule),script:digest(await readFile(import.meta.filename)),total})
     console.log('Registered',writer.id,rater.id,total)
     for(const s of schedule){
       const v=visitor(s.visitor)

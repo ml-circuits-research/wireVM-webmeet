@@ -4,6 +4,13 @@
   "modules": ["diagram", "profiling", "knowledge"],
   "pins": "common/training/sources.json",
   "base": "sop-llm-dataset/datasets/common/assistant/editor-circuits-v1",
+  "simulation": {
+    "manifest": "sop-llm-dataset/datasets/common/simulation/manifest.json",
+    "assignment": "Inherit the training visitor before any derivation. Disjoint development authors and visitors. No sealed data.",
+    "simulation-v1": ["profile-v1"],
+    "excluded": {"mixed-v1": "assembled", "mixed-v2": "assembled", "live-v1": "incomplete pole references"},
+    "pilot": "live-v2 reuses six training visitors. Audit complete sessions before admitting any batch."
+  },
   "supplements": ["identity", "implicit", "knowledge", "paired"],
   "training": {
     "split": "train",
