@@ -1,0 +1,368 @@
+{
+  "weights": false,
+  "syntax": [],
+  "operation": "tool.draw-shape",
+  "argument": "p.node",
+  "results": {
+    "toolVSS": {
+      "limit": 12,
+      "positions": 256,
+      "rows": [
+        {
+          "length": 1,
+          "initial": 11,
+          "labels": [
+            "Node"
+          ],
+          "positions": 18,
+          "availableForSyntax": 238
+        },
+        {
+          "length": 2,
+          "initial": 11,
+          "labels": [
+            "Node",
+            "Node 2"
+          ],
+          "positions": 25,
+          "availableForSyntax": 231
+        },
+        {
+          "length": 3,
+          "initial": 11,
+          "labels": [
+            "Node",
+            "Node 2",
+            "Node 3"
+          ],
+          "positions": 32,
+          "availableForSyntax": 224
+        },
+        {
+          "length": 4,
+          "initial": 11,
+          "labels": [
+            "Node",
+            "Node 2",
+            "Node 3",
+            "Node 4"
+          ],
+          "positions": 39,
+          "availableForSyntax": 217
+        },
+        {
+          "length": 5,
+          "initial": 11,
+          "labels": [
+            "Node",
+            "Node 2",
+            "Node 3",
+            "Node 4",
+            "Node 5"
+          ],
+          "positions": 46,
+          "availableForSyntax": 210
+        },
+        {
+          "length": 6,
+          "initial": 11,
+          "labels": [
+            "Node",
+            "Node 2",
+            "Node 3",
+            "Node 4",
+            "Node 5",
+            "Node 6"
+          ],
+          "positions": 53,
+          "availableForSyntax": 203
+        },
+        {
+          "length": 7,
+          "initial": 11,
+          "labels": [
+            "Node",
+            "Node 2",
+            "Node 3",
+            "Node 4",
+            "Node 5",
+            "Node 6",
+            "Node 7"
+          ],
+          "positions": 60,
+          "availableForSyntax": 196
+        },
+        {
+          "length": 8,
+          "initial": 11,
+          "labels": [
+            "Node",
+            "Node 2",
+            "Node 3",
+            "Node 4",
+            "Node 5",
+            "Node 6",
+            "Node 7",
+            "Node 8"
+          ],
+          "positions": 67,
+          "availableForSyntax": 189
+        },
+        {
+          "length": 9,
+          "initial": 11,
+          "labels": [
+            "Node",
+            "Node 2",
+            "Node 3",
+            "Node 4",
+            "Node 5",
+            "Node 6",
+            "Node 7",
+            "Node 8",
+            "Node 9"
+          ],
+          "positions": 74,
+          "availableForSyntax": 182
+        },
+        {
+          "length": 10,
+          "initial": 11,
+          "labels": [
+            "Node",
+            "Node 2",
+            "Node 3",
+            "Node 4",
+            "Node 5",
+            "Node 6",
+            "Node 7",
+            "Node 8",
+            "Node 9",
+            "Node 10"
+          ],
+          "positions": 81,
+          "availableForSyntax": 175
+        },
+        {
+          "length": 11,
+          "initial": 11,
+          "labels": [
+            "Node",
+            "Node 2",
+            "Node 3",
+            "Node 4",
+            "Node 5",
+            "Node 6",
+            "Node 7",
+            "Node 8",
+            "Node 9",
+            "Node 10",
+            "Node 11"
+          ],
+          "positions": 88,
+          "availableForSyntax": 168
+        },
+        {
+          "length": 12,
+          "initial": 11,
+          "labels": [
+            "Node",
+            "Node 2",
+            "Node 3",
+            "Node 4",
+            "Node 5",
+            "Node 6",
+            "Node 7",
+            "Node 8",
+            "Node 9",
+            "Node 10",
+            "Node 11",
+            "Node 12"
+          ],
+          "positions": 95,
+          "availableForSyntax": 161
+        }
+      ]
+    },
+    "wireVSS": {
+      "limit": 12,
+      "positions": 256,
+      "rows": [
+        {
+          "length": 1,
+          "initial": 11,
+          "labels": [
+            "Node"
+          ],
+          "positions": 18,
+          "availableForSyntax": 238
+        },
+        {
+          "length": 2,
+          "initial": 11,
+          "labels": [
+            "Node",
+            "Node 2"
+          ],
+          "positions": 25,
+          "availableForSyntax": 231
+        },
+        {
+          "length": 3,
+          "initial": 11,
+          "labels": [
+            "Node",
+            "Node 2",
+            "Node 3"
+          ],
+          "positions": 32,
+          "availableForSyntax": 224
+        },
+        {
+          "length": 4,
+          "initial": 11,
+          "labels": [
+            "Node",
+            "Node 2",
+            "Node 3",
+            "Node 4"
+          ],
+          "positions": 39,
+          "availableForSyntax": 217
+        },
+        {
+          "length": 5,
+          "initial": 11,
+          "labels": [
+            "Node",
+            "Node 2",
+            "Node 3",
+            "Node 4",
+            "Node 5"
+          ],
+          "positions": 46,
+          "availableForSyntax": 210
+        },
+        {
+          "length": 6,
+          "initial": 11,
+          "labels": [
+            "Node",
+            "Node 2",
+            "Node 3",
+            "Node 4",
+            "Node 5",
+            "Node 6"
+          ],
+          "positions": 53,
+          "availableForSyntax": 203
+        },
+        {
+          "length": 7,
+          "initial": 11,
+          "labels": [
+            "Node",
+            "Node 2",
+            "Node 3",
+            "Node 4",
+            "Node 5",
+            "Node 6",
+            "Node 7"
+          ],
+          "positions": 60,
+          "availableForSyntax": 196
+        },
+        {
+          "length": 8,
+          "initial": 11,
+          "labels": [
+            "Node",
+            "Node 2",
+            "Node 3",
+            "Node 4",
+            "Node 5",
+            "Node 6",
+            "Node 7",
+            "Node 8"
+          ],
+          "positions": 67,
+          "availableForSyntax": 189
+        },
+        {
+          "length": 9,
+          "initial": 11,
+          "labels": [
+            "Node",
+            "Node 2",
+            "Node 3",
+            "Node 4",
+            "Node 5",
+            "Node 6",
+            "Node 7",
+            "Node 8",
+            "Node 9"
+          ],
+          "positions": 74,
+          "availableForSyntax": 182
+        },
+        {
+          "length": 10,
+          "initial": 11,
+          "labels": [
+            "Node",
+            "Node 2",
+            "Node 3",
+            "Node 4",
+            "Node 5",
+            "Node 6",
+            "Node 7",
+            "Node 8",
+            "Node 9",
+            "Node 10"
+          ],
+          "positions": 81,
+          "availableForSyntax": 175
+        },
+        {
+          "length": 11,
+          "initial": 11,
+          "labels": [
+            "Node",
+            "Node 2",
+            "Node 3",
+            "Node 4",
+            "Node 5",
+            "Node 6",
+            "Node 7",
+            "Node 8",
+            "Node 9",
+            "Node 10",
+            "Node 11"
+          ],
+          "positions": 88,
+          "availableForSyntax": 168
+        },
+        {
+          "length": 12,
+          "initial": 11,
+          "labels": [
+            "Node",
+            "Node 2",
+            "Node 3",
+            "Node 4",
+            "Node 5",
+            "Node 6",
+            "Node 7",
+            "Node 8",
+            "Node 9",
+            "Node 10",
+            "Node 11",
+            "Node 12"
+          ],
+          "positions": 95,
+          "availableForSyntax": 161
+        }
+      ]
+    }
+  }
+}
