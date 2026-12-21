@@ -141,3 +141,16 @@ test('same opening leads to different follow-ups, ten stories yield two reviews'
   assert.ok(new Set(all().filter(a=>a.score!==null).map(a=>a.group)).size>=6)
   assert.ok(all().every(a=>a.score===null||a.score>=0&&a.score<=100&&a.history.length))
 })
+test('an extended first-person account uses the action in context and retains the original wording',async()=>{
+  for(const mode of ['toolVSS','wireVSS']){
+    const session=await openDiscovery(load,()=>.3,mode)
+    const first=session.respond("I'm teaching an evening course about historic buildings for apprentices from two different schools.")
+    assert.equal(first.profile.policy[0],'tool.profile-assess')
+    assert.ok(first.records.some(r=>r.axis==='mentor'&&r.value>0))
+    const study=session.respond("I'm learning digital photography at a studio across town — I had to borrow my first camera.")
+    assert.ok(study.records.some(r=>r.axis==='learning'&&r.value>0))
+    assert.notEqual(study.text,first.text)
+    assert.equal(session.respond('How many legs does a hen have?'),null)
+    assert.equal(session.snapshot().turn,2)
+  }
+})

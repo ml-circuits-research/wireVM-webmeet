@@ -1,7 +1,7 @@
 import {language} from './language.mjs'
 import {reflections as narration} from './reflections.mjs'
 import {questions,nextQuestion} from './questions.mjs'
-import {assess,summarize} from './evidence.mjs'
+import {assess,summarize,subjectActions} from './evidence.mjs'
 
 const choose=(items,rng)=>items[Math.floor(rng()*items.length)]
 const fresh=links=>({links,dismissed:new Set(),turn:0,active:true,asked:[],evidence:[],context:new Map(),skipped:new Set(),last:[],group:null})
@@ -70,7 +70,8 @@ export function discovery({mode,contract,decide,groups,prompts,model,links,refle
     const x=model.embed(normalize(text)),matches=model.match(x)
     const {features}=model.classify(x)
     const context={...features,relevance:matches[0].relevance,polarity:model.polarity(x),turn:Math.min(1,state.turn/10)}
-    const narrative=text.length>90&&/\b(?:I|we|my|our)\b/i.test(text)&&!text.trim().endsWith('?')&&matches[0].relevance>.28
+    const narrative=!text.trim().endsWith('?')&&subjectActions(text).length>0&&
+      (text.length>85||/\b(?:I|we)(?:['’](?:m|re)| (?:am|are)) \w+ing\b/i.test(text))
     const allowed=Object.keys(contract.message).filter(op=>!narrative||op!=='tool.profile-defer')
     const op=decide(x,context,allowed)
     state.policy=[op]
