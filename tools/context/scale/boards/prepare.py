@@ -81,7 +81,8 @@ def collect(pilot):
     draws = []
     extras = {k: Reservoir(len(STRESS), 10 + i)
               for i, k in enumerate(('set', 'arrow', 'knowledge', 'global'))}
-    boards = {'edges': Reservoir(4096, 1), 'nodes': Reservoir(12288, 2)}
+    scale = 1 if pilot else 4
+    boards = {'edges': Reservoir(4096 * scale, 1), 'nodes': Reservoir(12288 * scale, 2)}
     stats = Counter()
     for group, turns in sessions(stats):
         first = group[0]

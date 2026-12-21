@@ -58,3 +58,8 @@ The first pilot took 31.63 seconds total. Full pilot packing took 35.15 seconds,
 - The pilot checks post-edit labels as well as existing labels and current input values when excluding donor names. The four introduced labels in accepted rows were already explicit user literals. Remove the redundant post-edit guard for a strict input-only donor selection boundary before a full fit.
 - The sampled donor pool had 3,385 distinct real node names. All 26 explicit node references examined in uniform first-turn cases were in that pool. One of three stress first-turn references was outside it. Broaden donor coverage before drawing conclusions about unseen labels.
 - The donor pool contains nodes and edges. It excludes complete boards containing groups, so a lone existing group can remain conspicuous. Matching explicit targets and executor effects does not establish the meaning of every possible utterance. The three coordinate-dependent replies that changed were dropped. Coverage should be reported alongside any subsequent fit.
+
+
+## Full training preparation
+
+The pilot implementation and exact pilot reproduction instructions are frozen at commit 6d6aca2. The full preparation increases both reservoirs by a factor of four to 65,536 donor boards and never looks at the post-edit board when excluding donor names. The post-edit board is used only for validation. Run 32 whole-session shards, passing `--full --pack all --shard I/32` with I from 0 through 31, and distinct output directories. Both policy formats retain exactly the same accepted ordinals. Any drop stays in the audit log. The schedule for fitting is established separately before optimization.

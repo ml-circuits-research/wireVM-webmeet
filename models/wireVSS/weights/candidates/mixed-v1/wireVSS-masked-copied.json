@@ -1,0 +1,51 @@
+{
+  "mode": "wireVSS",
+  "params": {
+    "arm": "frozen",
+    "source": "a1fe65968253c1482b673fd6d7dd79594d1131515f25265b4454f229381895a3",
+    "menu": "6912ad40e3f93afe7bb16096ef3cff8db8a466b679246fe54b762229ad44b390",
+    "seed": 731,
+    "lr": 0.00015,
+    "passes": 5,
+    "corpus": "masked",
+    "context": "copied",
+    "interviewTurns": 510,
+    "totalTurns": 4545,
+    "maskedOperations": 510,
+    "maxMemory": 612,
+    "maxPositions": 1120
+  },
+  "log": [
+    {
+      "passNumber": 1,
+      "decisions": 13020,
+      "loss": 0.3207944834009751,
+      "seconds": 10.469944865995785
+    },
+    {
+      "passNumber": 2,
+      "decisions": 13020,
+      "loss": 0.1484731819078837,
+      "seconds": 20.291712645994266
+    },
+    {
+      "passNumber": 3,
+      "decisions": 13020,
+      "loss": 0.12159464764222921,
+      "seconds": 30.10035961199901
+    },
+    {
+      "passNumber": 4,
+      "decisions": 13020,
+      "loss": 0.09859500281448326,
+      "seconds": 36.68888538099418
+    },
+    {
+      "passNumber": 5,
+      "decisions": 13020,
+      "loss": 0.06953907532152823,
+      "seconds": 43.55136656099785
+    }
+  ],
+  "sha256": "7b5821c98918b680deb7017b78ebff8359ae67869e32c5f6aabb9e7639097a88"
+}

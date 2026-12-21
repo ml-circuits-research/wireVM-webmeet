@@ -156,7 +156,7 @@ function moved(o,map,dx,dy){
 
 export function enlarge(pool,row,index,count,before,after,calls,{seen,targets}){
   const blocked=new Set(seen)
-  for(const scene of [before.scene,after.scene,before.initial,
+  for(const scene of [before.scene,before.initial,
     ...before.back.map(h=>h[0]),...before.forward.map(h=>h[0])]){
     for(const o of scene.objects)if(o.label)blocked.add(lower(o.label))
   }

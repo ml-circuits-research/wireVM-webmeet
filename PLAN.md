@@ -1,5 +1,13 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 21 decembrie, 23:53 · R18.5, extinderea desenelor
+
+[Pilot în executor, fără ponderi](tools/context/scale/boards/README.md). Pe date de antrenare văzute au rămas 99/128 de cereri alese aleatoriu și 16/24 de verificări separate. Din cele 51 de referințe la obiecte din primul grup, 14 au ajuns la început, 20 la mijloc, 17 la sfârșit. Ce m-ar putea flata este că 60 din 99 nu cer identificarea unui obiect deja desenat. Măsor validarea datelor, nu reușita modelului.
+
+**Înainte de pregătirea completă.** Păstrez pilotul la 6d6aca2. Cresc rezerva la 65.536 de desene de antrenare și elimin orice consultare a stării de după comandă la alegerea obiectelor suplimentare. Voi parcurge toate cele 672.557 de cereri în 32 de părți împărțite după conversație. Folosesc aceeași verificare în ambele formate. Rezultatele brute locale intră în runs/boards-v1/part-*/events.jsonl. Pentru antrenare rămâne comparația cu patru variante, cu aceleași identificatoare de intrare, ordinea și parametrii declarați. Cazurile la care adăugarea de obiecte ar schimba sensul comenzii rămân numai în baza inițială.
+
+Ponderile pilotului mixt sunt salvate cu jurnale și amprente în models/{wireVSS,toolVSS}/weights/candidates/mixed-v1. Nicio schimbare în demo.
+
 ## 21 decembrie, 23:49 · rezultatul lexical și noul pilot mixt
 
 [Comparația integrală pe dezvoltare](https://github.com/ml-circuits-research/nlu-demo/tree/759a7d4/benchmarks/webmeet/results/context/lexical-v1). Cazuri văzute. Dintre cele 540 de răspunsuri posibile, wireVSS frozen estimează axa cerută la 378 și nimerește sensul la 221. Majoritatea pe aceleași răspunsuri nimerește 197. Copy dă 226 corecte din 406 față de 208. Categories dă 104 din 176 față de 96. La toolVSS se încearcă doar 21, 33 și respectiv 44 de răspunsuri. Nu avem o variantă convingătoare.
