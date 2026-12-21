@@ -1,0 +1,49 @@
+{
+  "mode": "toolVSS",
+  "params": {
+    "arm": "lexical",
+    "source": "e62cf14521a42a2c04ff9a06da50b2d03d40441b13faa0ba2722d1963a1c3604",
+    "visitors": 102,
+    "profileTurns": 510,
+    "controls": 192,
+    "turns": 1095,
+    "seed": 731,
+    "passes": 5,
+    "lr": 0.00015,
+    "menu": "e7e3f1f10bf2f31db168765a870f31c349d1745926df618a2217adf34fa9b023",
+    "maxPositions": 1214
+  },
+  "log": [
+    {
+      "passNumber": 1,
+      "decisions": 3664,
+      "loss": 2.8794778017262077,
+      "seconds": 15.317064227005176
+    },
+    {
+      "passNumber": 2,
+      "decisions": 3664,
+      "loss": 0.8837605668770269,
+      "seconds": 19.609311943000648
+    },
+    {
+      "passNumber": 3,
+      "decisions": 3664,
+      "loss": 0.6754227666687551,
+      "seconds": 23.564464375005628
+    },
+    {
+      "passNumber": 4,
+      "decisions": 3664,
+      "loss": 0.5856141539216678,
+      "seconds": 27.9039497699996
+    },
+    {
+      "passNumber": 5,
+      "decisions": 3664,
+      "loss": 0.5391543226863753,
+      "seconds": 32.92276937400311
+    }
+  ],
+  "sha256": "9a63003e0c50dd324138bd62d5034159b0589561af74699394ae8d1d59e15fd0"
+}
