@@ -23,13 +23,44 @@ Written by the review session at the owner's request. The working session does n
 7. Deletions of data, records or plans.
 8. Sources outside wireVM-webmeet, sop-llm-dataset, nlu-demo and soplang-nlu.
 
-## Scope, as decided by the owner · 21 December 2026, 18:37
+## Scope, as decided by the owner · updated 21 December 2026, 19:55
 
-- Focus: profiling (what the visitor says about themself) and answering questions from the bundled knowledge. Drawing diagrams by words remains the third capability of the product.
-- General open conversation is not a goal. Do not train or evaluate small talk.
-- This replaces the last bullet of step 5 in the owner's message ("Profilul nu intră în primul livrabil"). That bullet was the reviewer's proposal and it does not fit this scope. Profiling and question answering are on the main track, with drawing.
-- Where the owner's message says "conversația", read it as these three capabilities across several turns, not as free chat.
-- R1.9 below was rewritten at 18:40 to match.
+- **The profile is the main goal.** "Profile" means the profile state of the demo: observations on the 54 dimensions of the 8 charts in `worlds/profiling/discovery/axes.json`.
+- **How it is set.** The tools hold the interview and ask the questions. The selected policy reads the visitor's answer, as soplang-nlu reading plus state, and calls the wires that set the profile state. Today that wire is `tool.profile-observe` with axis, direction and source.
+- **What is measured.** Given the visitor's stories, is the profile state set by the policy the right one. This is what the owner's target means for profiling.
+- **Not a goal.** General open conversation. Also "free wording" as a separate yardstick: a visitor's story is natural language by definition, and there is no template version to compare it with.
+- Answering questions from the bundled knowledge and drawing diagrams by words remain the other two capabilities.
+- Stored facts such as a name, a city or the colour of an object are not the profile. They are a separate, secondary capability.
+
+**Reviewer's corrections.** I had this wrong in three places. R1.9 and R3.1 treated explicit facts as the first step of profiling and the dimensions as a side track. R2.3 and R3.5 used free wording as the yardstick for profiling. Review 4 replaces them.
+
+---
+
+## Review 4 · 21 December 2026, 20:00
+
+Written after the owner's clarification, not after new commits. It changes direction for profiling only. Steps 1 and 2, the integrity rule, the guards and R3.3 and R3.4 stand.
+
+**R4.1 · BLOCKER · Put the profile state on the main track.**
+PLAN.md, step 5, says: start with personal facts, corrections and negations, and evaluate the dimensions separately. That followed my R1.9 and it is the wrong order. Reverse it. The first profiling deliverable is the selected policy calling the wires that set the profile state.
+
+Before any data, write in PLAN.md:
+- **The contract.** The profile operations in the policy's menu, with typed arguments only: the observation (dimension, direction, reference to the supporting span of the reading) and whatever else the policy must decide.
+- **Who does what.** The tool asks the question from its bank, validates the call and computes the charts. The policy decides which dimensions the answer supports and in which direction. Choosing the next question from the profile state is tool work, as long as it reads state and not the visitor's words.
+- **Where we stand.** The 66-operation checkpoints cannot call `tool.profile-observe`. The `axes-*` policies trained today can propose dimensions, but they ran together with the cue list and the hand-written rules. Report what they do alone, with the policy deciding and nothing else, on your existing development stories.
+
+**R4.2 · REQUIRED · Labels for profile observations.**
+A label is a dimension and a direction supported by a span of the story. Keep the check from R1.9: a second declared labeller who does not see the first label, the agreement rate reported, and items without agreement kept out of any threshold. The generator's intention alone is not a label.
+
+**R4.3 · REQUIRED · Two independent test sets, compared.**
+By the owner's decision the review session keeps a sealed test of its own. You keep your tests, independently. We compare results. From mine you receive counts by category only, never the texts.
+
+To run it I need one documented entry point where the selected policy receives a visitor message and the resulting profile state can be read. `docs/session.mjs` with `chat.respond` works here on CPU for drawing and stored facts. Say which call and which snapshot field carry the profile state once the operations exist.
+
+**R4.4 · NOTE · What changes in review 3.**
+- R3.5 is withdrawn.
+- R3.1: keep only the relabelling of the existing figures as "stored facts, old dialogue world". The request for a list of profile attributes is withdrawn. The profile attributes are the 54 dimensions.
+- R3.2 stays as a defect report about stored facts: the README's own example, "My name is Alex.", is refused by both models. It is not a profile measurement.
+- R3.3 and R3.4 stand. The control fit with the published recipe still comes first.
 
 ---
 
