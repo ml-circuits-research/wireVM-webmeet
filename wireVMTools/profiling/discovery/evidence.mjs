@@ -1,0 +1,92 @@
+import {connections} from './connections.mjs'
+// The two poles describe preferences. Missing evidence stays unknown.
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v))
+const words=s=>s.toLowerCase().match(/[\p{L}\p{N}]+/gu)??[]
+const root=s=>s.length<=4?s:s.replace(/(ing|ed|s)$/,'').slice(0,7)
+const filler=new Set('that this their they there what something anything usually with myself would being more doing about very have like love prefer enjoy really never always when which time work working people after before than over from others things having also rather someone other often most'.split(' '))
+function content(s){
+  return new Set(words(s).filter(w=>w.length>=4&&!filler.has(w)).map(root))
+}
+function clauses(text){
+  return text.split(/[.!?;\n]+|\s+(?:but|whereas|although|however)\s+|,?\s+and\s+(?=I\b|we\b)/i)
+    .map(s=>s.trim()).filter(s=>s.length>1).slice(0,9)
+}
+export function assess(model,text,vector,question,voices){
+  const evidence=new Map()
+  const pieces=clauses(text)
+  const options=pieces.length>1?pieces:[text]
+  if(!pieces.length)return []
+  for(const phrase of options){
+    if(!words(phrase).length)continue
+    // Isolate third-party descriptions. A relative's preferences are not the speaker's.
+    if(/^(?:he|she|they|my (?:friend|colleague|partner|wife|husband|mother|father|brother|sister|child|son|daughter|boss))\b/i.test(phrase)&&!/(?:\bI\b|\bwe\b)/i.test(phrase))continue
+    if(words(phrase).length>4&&!/\b(i|we|my|our|me|myself)\b/i.test(phrase)&&/\b(he|she|his|her|their|they)\b/i.test(phrase))continue
+    const x=phrase===text?vector:model.embed(phrase)
+    const polarity=model.polarity(x)
+    if(phrase!==text&&model.classify(x).act==='task')continue
+    const tokens=content(phrase)
+    const candidates=model.match(x).map(m=>{
+      const {axis:a}=m
+      const {positive,negative}=voices[a.id]
+      const hits=list=>new Set(list.map(root).filter(w=>tokens.has(w))).size
+      const high=hits(positive),low=hits(negative)
+      const overlap=Math.min(2,high+low)
+      const addressed=a.id===question?.axis
+      const rank=m.relevance+.105*overlap+(addressed ? .04 : 0)
+      return {...m,rank,overlap,lean:Math.sign(high-low)}
+    }).sort((a,b)=>b.rank-a.rank)
+    const top=candidates[0].rank
+    const limit=words(phrase).length<6?2:4
+    for(const c of candidates.slice(0,limit)){
+      if(c.rank<Math.max(top-(c.overlap ? .25 : .13),c.overlap ? .382 : .47))continue
+      if(!c.overlap&&c.similarity<.55&&Math.abs(c.high-c.low)<.19)continue
+      if(c!==candidates[0]&&!c.overlap&&(c.rank<.535||Math.abs(c.high-c.low)<.08))continue
+      if(c!==candidates[0]&&c.rank<.445&&Math.abs(c.high-c.low)<.09)continue
+      if(c!==candidates[0]&&polarity<-.65&&c.rank<top-.13)continue
+      if(c.axis.group==='business'&&!c.overlap&&c.similarity<.7)continue
+      const strength=clamp(.23+(c.rank-.35)*1.2,.23,.95)
+      const diff=c.high-c.low
+      // Semantic contrast carries the direction for two-sided preferences.
+      // A strong denial reverses a positive reading of the same activity.
+      let sign=diff<-.065?-1:1
+      if(c.lean&&Math.abs(diff)<.23)sign=c.lean
+      if(polarity<-.6&&c.lean>=0)sign=-1
+      if(c.lean<0&&polarity<-.75&&diff>.07)sign=1
+      const magnitude=clamp(.22+strength*.63+Math.abs(diff)*.5,.27,.9)
+      const record={axis:c.axis.id,group:c.axis.group,quote:phrase.slice(0,240),
+        turn:0,value:sign*magnitude,weight:strength}
+      if(!evidence.has(record.axis)||evidence.get(record.axis).weight<strength)evidence.set(record.axis,record)
+    }
+  }
+  return [...evidence.values()].sort((a,b)=>b.weight-a.weight).slice(0,8)
+}
+
+export function summarize(state,model){
+  const details=new Map(),observed=new Map()
+  for(const axis of model.axes){
+    const history=state.evidence.filter(e=>!e.hidden&&e.axis===axis.id)
+    if(!history.length)continue
+    let sum=0,total=0
+    for(const e of history){
+      const w=e.weight*(e.confirmed?3:1)*(.93**(state.turn-e.turn))
+      sum+=w*e.value
+      total+=w
+    }
+    const value=sum/total
+    observed.set(axis.id,value)
+    details.set(axis.id,{history,value,confirmed:history.some(e=>e.confirmed),
+      mixed:history.some(e=>e.value<0)&&history.some(e=>e.value>0)})
+  }
+  const estimates=model.estimate(observed)
+  const hints=connections(state,model,details,observed,estimates)
+  const axes=model.axes.map(({id,name,low,group})=>{
+    const base={id,name,low,group}
+    if(!details.has(id))return {...base,score:null,history:[],hint:hints.get(id)}
+    const {history,mixed,value,confirmed}=details.get(id)
+    const forecast=estimates.get(id)
+    const weight=forecast&&!confirmed?Math.min(.18,observed.size*.03):0
+    const score=Math.round(50+50*(value*(1-weight)+(forecast?.estimate??0)*weight))
+    return {...base,history,mixed,confirmed,score,adjustment:score-Math.round(50+50*value)}
+  })
+  return {axes,estimates,hints}
+}

@@ -2,7 +2,7 @@ export const vector=n=>new Float32Array(n)
 export const add=(a,b)=>{for(let i=0;i<a.length;++i)a[i]+=b[i];return a}
 export const join=(a,b)=>{const c=vector(a.length+b.length);c.set(a);c.set(b,a.length);return c}
 export const dot=(a,b)=>{let sum=0;for(let i=0;i<a.length;++i)sum+=a[i]*b[i];return sum}
-function gelu(row){
+export function gelu(row){
   // erf(x / sqrt(2)), maximum absolute error below 2e-7.
   return row.map(x=>{
     const z=Math.abs(x)*Math.SQRT1_2,t=1/(1+.3275911*z)
@@ -11,7 +11,7 @@ function gelu(row){
   })
 }
 
-export async function tensorsFor(wasm,tensors,body){
+export async function matrices(wasm,tensors,body,epsilon=1e-5){
   const {memory,linear,__heap_base:heap}=(await WebAssembly.instantiate(wasm)).instance.exports
   const index={},base=Number(heap),scratch=2048*4
   const need=base+3*scratch+4*body.byteLength
@@ -45,13 +45,18 @@ export async function tensorsFor(wasm,tensors,body){
   function norm(key,x){
     const a=index[key+'.weight'].w,b=index[key+'.bias'].w
     const avg=x.reduce((t,z)=>t+z,0)/x.length
-    const inv=1/Math.sqrt(1e-5+x.reduce((t,z)=>t+(z-avg)**2,0)/x.length)
+    const inv=1/Math.sqrt(epsilon+x.reduce((t,z)=>t+(z-avg)**2,0)/x.length)
     return x.map((v,j)=>(v-avg)*inv*a[j]+b[j])
   }
   function ff(key,x,start=0){
     return mat(key+'.'+(start+2),gelu(mat(key+'.'+start,x)))
   }
-  const width=index['op.weight'].d
-  const layers=Object.keys(index).filter(k=>k.endsWith('.attn.weight')).length
-  return {mat,row,norm,ff,width,layers,wordWidth:index['words.weight'].d}
+  return {mat,row,norm,ff}
+}
+
+export async function tensorsFor(wasm,tensors,body){
+  const ops=await matrices(wasm,tensors,body)
+  const width=tensors['op.weight'].shape[1]
+  const layers=Object.keys(tensors).filter(k=>k.endsWith('.attn.weight')).length
+  return {...ops,width,layers,wordWidth:tensors['words.weight'].shape[1]}
 }

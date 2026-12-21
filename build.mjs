@@ -2,7 +2,7 @@
 import {mkdir,readFile,readdir,writeFile} from 'node:fs/promises'
 import {join,resolve,dirname} from 'node:path'
 import {createHash} from 'node:crypto'
-import {asset,manifest,openModel} from './models/common/release.mjs'
+import {asset,manifest,openModel,dataset} from './models/common/release.mjs'
 import {applyProfile} from './wireVMTools/common/profile.mjs'
 import {functionsFor} from './models/apiLLM/engine.mjs'
 import {strategyNames} from './models/index.mjs'
@@ -29,11 +29,35 @@ export async function build(dest){
     }
   }
   for(const name of Object.keys(manifest.files))await write('build/'+name,new Uint8Array(await asset(name)))
+  const discovery={}
+  if(support.names.includes('profiling')){
+    const model='models/profiling/',world='wireVMTools/profiling/discovery/'
+    const assets={'build/kernels.wasm':files['build/kernels.wasm']}
+    for(const file of ['encoder.mjs','inference.mjs','weights/NOTICE.md','weights/Apache-2.0.LICENSE']){
+      await write(model+file,await readFile(join(source,model,file)))
+    }
+    for(const file of ['encoder.zip','ratings.json','semantics.json']){
+      const key=model+'weights/'+file
+      await write(key,await readFile(join(source,key)))
+      assets[key]=files[key]
+    }
+    for(const file of ['axes.json','prompts.json','links.json','reflections.json']){
+      const key=world+file
+      await write(key,await readFile(join(dataset,'worlds/profiling/discovery',file)))
+      assets[key]=files[key]
+    }
+    const semantics=JSON.parse(await readFile(join(dest,model,'weights/semantics.json')))
+    if(semantics.groups!==assets[world+'axes.json'])throw Error('Retrain profile semantics after changing the axes')
+    const groups=JSON.parse(await readFile(join(dest,world,'axes.json')))
+    discovery.profileAssets=assets
+    discovery.profileGroups=groups.map(({id,name,summary,axes})=>({id,name,summary,
+      axes:axes.map(({id,name,low})=>({id,name,low,score:null,history:[]}))}))
+  }
   const {runtime}=await openModel('wireVSS',{weights:false})
   const active=applyProfile(runtime)
   const apiTools=functionsFor(active).tools.slice(0,-1)
   const apiProfile=hash(JSON.stringify([apiTools,active.lib.effects,support.guidance]))
-  const config={build:hash(JSON.stringify(files)).slice(0,16),modules:support.names,examples:support.examples(),emptyExamples:support.examples(true),apiProfile,apiCount:apiTools.length}
+  const config={...discovery,build:hash(JSON.stringify(files)).slice(0,16),modules:support.names,examples:support.examples(),emptyExamples:support.examples(true),apiProfile,apiCount:apiTools.length}
   await write('webmeet.mjs','export default '+JSON.stringify(config,null,2)+'\n')
   const release=config.build
   const description={release,files,active:manifest.active}

@@ -24,6 +24,11 @@ export function registry(modules){
   const queries=modules.filter(m=>m.queries)
   if(queries.length>1)throw Error('Duplicate library provider')
   return {queries:queries[0]?.queries,names:[...names],extensions,owner,check,
+    async openActivity(name,load){
+      const mod=modules.find(m=>m.name===name)
+      if(!mod?.openActivity)throw Error('Activity unavailable')
+      return mod.openActivity(load)
+    },
     install(host){
       host.tools={check}
       for(const mod of modules)mod.install?.(host)
