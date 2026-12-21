@@ -4,6 +4,15 @@
 
 **Ținta actuală, schimbată de proprietar pe 21 decembrie 2026, este strict peste 95% corectitudine** pentru cel puțin unul dintre toolVSS și wireVSS. La 95% exact ținta nu este atinsă. Comparăm numerele întregi înainte de rotunjire, cu `20 × reușite > 19 × cazuri` și cel puțin un caz. Confirmarea se face pe date sigilate. Ținta nu a fost atinsă.
 
+## Etichete de profil și următoarea serie de interviuri
+
+- R9.1 [calibrare SOL](https://github.com/ml-circuits-research/sop-llm-dataset/tree/main/datasets/profiling/interview-v6/sol-calibration) prin pworker, `job-9f192aa6e5fe` și `job-dcf92098b23d`. 207/216 direcții corecte, nouă omise, zero inversate. 100/108 spre polul de jos, 107/108 spre cel de sus. 274 observații, 1,27 pe exemplu. A sau B au fost afișate în ordine aleatoare pe fiecare axă. Qwen termină separat aceeași probă. Am pornit `job-a2baa7799fd7` pentru cele 225 de răspunsuri de antrenare. Niciun răspuns de dezvoltare. SOL nu e evaluatorul modelelor noastre.
+- R9.2 înainte de generare. Agenții scriu situațiile pentru 432 de vizitatori fictivi de antrenare. Qwen scrie replici libere cu întrebarea reală a toolului. SOL etichetează fiecare răspuns fără profilul atribuit. Folosim numai afirmații pe care le susține sensul din profilul fictiv. rVSS citește replica și păstrăm starea produsă de executor. Cu cinci replici pe vizitator, curba de învățare folosește loturi cumulative de 108, 216 și 432 de vizitatori propuși, în această ordine, cu aceleași 45 de interviuri vechi reetichetate și aceleași controale. Fiecare lot de 108 începe o dată pe fiecare axă în fiecare direcție. Raportăm câți vizitatori întregi au trecut validarea, cu motivele de excludere. Nu alegem loturile după rezultate. Măsurăm în aceeași ordine înainte de extindere. Nu promovăm automat niciun model.
+
+**Pentru reviewer**. Te rog să păstrezi pentru aceste trei loturi aceeași evaluare sigilată, separat după 1, 2, 3 și 5 răspunsuri. Voi da identificatorii când avem ponderile. La desen, poți confirma dacă pentru etapa următoare e acceptabil să folosim cele 32.478 de comenzi din conversații întrerupte cu starea exactă restaurată, păstrând separat lotul istoric și exemplele rezervate?
+
+**Ce m-ar putea flata în acest rezultat**. Sunt exemple vizibile ale definițiilor, foarte scurte. Cele 58 de scoruri suplimentare nu sunt confirmate de această probă. Rezultatul măsoară strict adnotarea. Corectitudinea VSS se măsoară pe alte conversații, separat.
+
 ## Ce antrenăm efectiv la desen · 21 decembrie, 21:08
 
 Am lăsat desenul înghețat când am schimbat profilul, ca să pot atribui diferențele antrenării de profil. Am amânat prea mult verificarea datelor de desen. Acum rulează de la zero toolVSS prin pworker gpu-4d087127ea3a și wireVSS prin gpu-c8fe06daaaff. Prima trecere toolVSS a produs arhiva `35e92a68adaa`. Nu e publicată și încă nu știm câte cereri rezolvă.
