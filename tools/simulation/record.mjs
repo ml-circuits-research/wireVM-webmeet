@@ -27,7 +27,11 @@ const require=(ok,msg)=>{if(!ok)throw Error(msg)}
 // graph. Never inspect the visitor's wording to choose an operation or argument.
 function boardLabel(host,scene,{op,target,value}){
   const node=s=>scene.objects.find(o=>o.kind==='node'&&o.label===s)
-  if(op==='node')return [add(scene,'node',target)[0],{type:'tool.draw-node',args:{name:literal(target)}}]
+  if(op==='node'){
+    const [next,id]=add(scene,'node',target)
+    if(scene.layout)next.layout={...scene.layout,order:[...scene.layout.order,id]}
+    return [next,{type:'tool.draw-node',args:{name:literal(target)}}]
+  }
   const a=node(target)
   require(a,'Missing author target '+target)
   if(op==='connect'){
@@ -184,7 +188,7 @@ if(import.meta.main){
     digest:digest(stream),sessions:reports.length,accepted:reports.filter(r=>r.accepted).length,reports}
   if(verify){
     assert.equal(digest(gunzipSync(await readFile(file))),meta.digest)
-    assert.deepEqual(JSON.parse(await readFile(join(dir,'manifest.json'))),meta)
+    assert.deepEqual(JSON.parse(await readFile(join(dir,'manifest.json'))),JSON.parse(JSON.stringify(meta)))
   }else{
     await mkdir(dir,{recursive:true})
     await writeFile(file,gzipSync(stream),{flag:'wx'})

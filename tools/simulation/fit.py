@@ -1,0 +1,113 @@
+"""Fit one operation table, pointer decoder and STOP on whole supervised traces."""
+from pathlib import Path
+from collections import Counter
+
+import sys,json,random,subprocess,time
+import numpy as np
+import torch
+import torch.nn.functional as F
+ROOT=Path(__file__).resolve().parents[2]
+sys.path.insert(0,str(ROOT/'tools/context'))
+import importlib.util
+spec=importlib.util.spec_from_file_location("context_fit",ROOT/'tools/context/fit.py')
+shared=importlib.util.module_from_spec(spec)
+spec.loader.exec_module(shared)
+pack,unpack,load_policy,digest=shared.pack,shared.unpack,shared.load_policy,shared.digest
+from common.training.batches import Batches,read
+from common.training.data import extras,RESERVED
+from common.training.export import pack_weights
+
+def controls():
+    train=ROOT/'runs/context-train-1/rows.jsonl'
+    assert digest(train)==json.loads((ROOT/'tests/lineage/context/train.json').read_text())['sha256']
+    with train.open() as f:
+        for line in f:
+            r=json.loads(line)
+            if r['level']==0:yield r
+    rng=random.Random(731)
+    for module in ['identity','knowledge']:
+        cases=[g for g in extras(module,['train']) if not any(RESERVED.search(t['calls']) for t in g)]
+        for g in rng.sample(cases,32):yield {'session':g}
+
+def schedule(groups):
+    counts=Counter((c['args']['axis'],int(c['args']['score'].split('.')[1])>3)
+                   for g in groups for row in g for c in row if 'axis' in c['args'])
+    # Equal mass per observed axis and direction. Missing poles stay missing.
+    mean=sum(counts.values())/len(counts)
+    weight=[]
+    for g in groups:
+        for row in g:
+            for c in row:
+                a=c['args']
+                weight.append(mean/counts[a['axis'],int(a['score'].split('.')[1])>3] if 'axis' in a else 1.)
+            weight.append(1.)
+    return weight
+
+def loss(model,b,weights):
+    encoding,ids,types,rows,labels=b
+    table=model.embed(*encoding)
+    ops,slots=model(table,ids,types,rows,labels[:,1],labels[:,2])
+    op=F.cross_entropy(ops,labels[:,2],reduction='none')
+    arg=F.cross_entropy(slots.flatten(0,1),labels[:,3:].flatten(),ignore_index=-1,reduction='none').reshape(len(rows),-1)
+    return ((op+arg.sum(1))*weights).mean()
+
+def fit(mode,arm,directory):
+    t0=time.monotonic()
+    torch.manual_seed(731);torch.set_num_threads(3)
+    path=directory/(mode+'-'+arm+'.zip')
+    assert not path.exists() and torch.cuda.is_available()
+    source=ROOT/'runs/context-window-1/wire-4096-init.zip'
+    if mode=='toolVSS':
+        item=json.loads((ROOT/'models/common/assets/manifest.json').read_text())['active'][mode]
+        source=ROOT/'models'/mode/'weights'/(item['name']+'.zip')
+    info,state=unpack(source)
+    rehearsal=list(controls())
+    with subprocess.Popen(['node',Path(__file__).with_name('encode.mjs'),mode,arm],
+            stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True) as child:
+        header=read(child)
+        menu=header['config']
+        assert len(menu['ops'])==72 and menu['positions']==4096
+        groups=header['index']
+        weights=schedule(groups)
+        arrays=pack(child,header,[{'visitor':i} for i in range(len(groups))]+rehearsal)
+        child.stdin.close()
+        if child.wait():raise RuntimeError('Training replay failed')
+    assert len(groups)==102 and len(weights)==sum(len(row)+1 for group in groups for row in group)
+    weights+=[1.]*(len(arrays['gold'])-len(weights))
+    weights=np.asarray(weights,dtype=np.float32)
+    batches=Batches(menu,arrays,'cuda',4)
+    model=load_policy(menu,batches,info,state).cuda()
+    if arm!='lexical':
+        for m in [model.words,model.lexical]:
+            m.requires_grad_(False)
+    params=dict(arm=arm,source=digest(source),visitors=len(groups),profileTurns=sum(map(len,groups)),
+                controls=len(rehearsal),turns=len(batches.lens),seed=731,passes=5,
+                lr=0.00015,menu=menu['dataset'],maxPositions=int(max(batches.lens)))
+    print(mode,params,flush=True)
+    opt=torch.optim.AdamW([p for p in model.parameters() if p.requires_grad],lr=params['lr'])
+    log=[]
+    for epoch in range(params['passes']):
+        model.train()
+        total=0;num=0
+        for idx in batches.order(False,epoch):
+            off=np.concatenate([np.arange(batches.before[j],batches.before[j]+batches.actions[j]) for j in idx])
+            scale=torch.tensor(weights[off],device='cuda')
+            opt.zero_grad(set_to_none=True)
+            with torch.autocast('cuda',dtype=torch.bfloat16):
+                value=loss(model,batches.batch(idx),scale)
+            if not torch.isfinite(value):raise RuntimeError('Non-finite loss')
+            value.backward()
+            torch.nn.utils.clip_grad_norm_(model.parameters(),1.,error_if_nonfinite=True)
+            opt.step()
+            total+=float(value.detach())*len(off)
+            num+=len(off)
+        log.append(dict(passNumber=epoch+1,decisions=num,loss=total/num,seconds=time.monotonic()-t0))
+        print(mode,arm,log[-1],flush=True)
+    pack_weights(path,{k:v.cpu() for k,v in model.state_dict().items()},dict(mode=mode,variant='twice',
+                     roles=batches.roles,dataset=menu['dataset'],simulation=params))
+    path.with_suffix('.json').write_text(json.dumps(dict(mode=mode,params=params,log=log,sha256=digest(path)),indent=2)+'\n')
+
+if __name__=='__main__':
+    folder=Path(sys.argv[1])
+    folder.mkdir(exist_ok=True,parents=True)
+    for arm in sys.argv[3:]:fit(sys.argv[2],arm,folder)

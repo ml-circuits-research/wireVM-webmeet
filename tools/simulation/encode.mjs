@@ -1,0 +1,93 @@
+// Reconstruct every action and STOP prefix from the recorded conversation.
+// Regenerate the same group for each input condition. No expected wire is added early.
+import {createInterface} from 'node:readline'
+import assert from 'node:assert/strict'
+import {readFile} from 'node:fs/promises'
+import {gunzipSync} from 'node:zlib'
+import {join} from 'node:path'
+import {openModel} from '../../models/common/release.mjs'
+import {initial,start} from '../../wireVMTools/diagram/scene.mjs'
+import {restore,dump} from '../../wireVMTools/common/state.mjs'
+import {parseProgram} from '../../wireVMTools/common/vm.mjs'
+import {request} from '../../wireVMTools/common/inference.mjs'
+import {wireTarget} from '../../wireVMTools/common/policy-contract.mjs'
+import {serialize} from '../../wireVMTools/common/wires.mjs'
+import {sentences} from '../../models/common/training/translate.mjs'
+import {policyConfig} from '../../models/profiling/interview/policy-config.mjs'
+import {ask} from '../interview/observations.mjs'
+import {digest} from '../interview/sol.mjs'
+import {encoder} from '../context/encode.mjs'
+import {home} from './record.mjs'
+import {policy} from './arms.mjs'
+const [mode,arm]=process.argv.slice(2)
+const {runtime}=await openModel(mode,{weights:false})
+const base=await policy(runtime,arm)
+const codec=encoder(base)
+const dir=join(home,'batches/profile-v1')
+const raw=gunzipSync(await readFile(join(dir,'records.jsonl.gz')))
+const manifest=JSON.parse(await readFile(join(dir,'manifest.json')))
+assert.equal(manifest.digest,digest(raw))
+const sessions=raw.toString().trim().split('\n').map(JSON.parse)
+assert.equal(sessions.length,102)
+const index=sessions.map((s,i)=>{
+  assert(s.accepted&&s.split==='train'&&s.turns.length===5&&manifest.reports[i].hash===digest(JSON.stringify(s)))
+  return s.turns.map(t=>t.steps.map(x=>x.call))
+})
+console.log(JSON.stringify({...codec.header,index}))
+async function one(active,state,syntax,calls,stored){
+  const tx=request(active,state,sentences(syntax)),targets=[]
+  const config=active.lib.config
+  const exact=stored&&mode==='wireVSS'&&['full','lexical'].includes(arm)
+  if(exact){
+    assert.deepEqual(tx.stateWires.map(serialize),stored.visible.state)
+    assert.deepEqual(tx.inputWires.map(serialize),stored.visible.input)
+    assert.deepEqual(tx.markers.map(serialize),stored.visible.markers)
+  }
+  for(const [i,call] of calls.entries()){
+    const target=wireTarget(config,tx.enc,call)
+    if(exact)assert.deepEqual(target,stored.steps[i].target)
+    targets.push(target)
+    const at=tx.observations.length
+    await tx.step(call)
+    if(exact)assert.deepEqual(tx.observations.slice(at).map(serialize),stored.steps[i].outputs)
+  }
+  targets.push(wireTarget(config,tx.enc,null))
+  if(exact)assert.deepEqual(targets.at(-1),stored.stop)
+  return {enc:tx.enc,targets,...tx.finish()}
+}
+try{
+  for await(const line of createInterface({input:process.stdin})){
+    const q=JSON.parse(line)
+    if(q.seeds){console.log(JSON.stringify(codec.atoms(q.seeds)));continue}
+    const rows=[]
+    if(q.visitor!==undefined){
+      const s=sessions[q.visitor]
+      const active=await policy(runtime,arm,s.seed.map(id=>policyConfig.bank.find(a=>a.id===id)))
+      const tools=active.interview
+      const {world}=tools.execute(tools.initial,0,[],[ask])
+      let state={...start(initial([])),interview:world,interviewView:tools.snapshot(world)}
+      for(const t of s.turns){
+        assert.equal(state.interviewView.questions.at(-1).prompt,t.open.prompt)
+        const r=await one(active,state,t.syntax,t.steps.map(s=>s.call),t)
+        assert.equal(r.response,t.response)
+        rows.push(r)
+        state=r.session
+      }
+      assert.equal(state.interview.toSOP(),s.final.profile)
+    }else if(q.before){
+      const r=await one(base,restore(base.host,q.before),q.syntax,q.calls)
+      assert.equal(dump(base.host,r.session),q.after)
+      rows.push(r)
+    }else{
+      let state=start(initial([]))
+      for(const t of q.session){
+        assert.equal(t.split,'train')
+        const r=await one(base,state,t.syntax,parseProgram(t.calls))
+        assert.equal(r.response,t.expected)
+        rows.push(r)
+        state=r.session
+      }
+    }
+    console.log(JSON.stringify(codec.encode(rows)))
+  }
+}finally{await runtime.lib.close()}
