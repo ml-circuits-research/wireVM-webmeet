@@ -447,7 +447,6 @@ wireVMTools/profiling/facts.mjs,protocol,"[""ambiguous"",""unknown"",""yes"",""n
 wireVMTools/profiling/frames.mjs,protocol,"[""tool.dialog-ask"",""tool.dialog-pick"",""tool.dialog-pending"",""tool.dialog-resolve"",""tool.dialog-reply"",""tool.dialog-report"",""tool.dialog-owner""]","Fact store fields, role types, result statuses and transaction keys."
 wireVMTools/profiling/frames.mjs,protocol,"[""dialog.category"",""dialog.predicate"",""dialog.subject"",""frames.act"",""frames.direction"",""frames.relation"",""knowledge.source"",""knowledge.field""]","Fact store fields, role types, result statuses and transaction keys."
 wireVMTools/profiling/frames.mjs,protocol,"[""question"",""confirm""]","Fact store fields, role types, result statuses and transaction keys."
-wireVMTools/profiling/frames.mjs,protocol,"[""knowledge.match"",""frames.match""]","Fact store fields, role types, result statuses and transaction keys."
 wireVMTools/profiling/frames.mjs,protocol,"[""write"",""correct"",""deny""]","Fact store fields, role types, result statuses and transaction keys."
 wireVMTools/profiling/identity.mjs,protocol,"[""session"",""requested"",""calls"",""events"",""changed"",""response"",""reply="",""svg=""]","Fact store fields, role types, result statuses and transaction keys."
 wireVMTools/profiling/index.mjs,protocol,"[""subject"",""speaker""]","Module registration, example text and guidance for explicit prompt strategies."

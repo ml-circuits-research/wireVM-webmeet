@@ -85,14 +85,7 @@ export function modelInputs(lib,s,text,transaction){
   const {catalog,table}=encoded.get(config)
   const facts=[table,...markers.map(serialize)].join('\n').replaceAll('<','‹').replaceAll('>','›')
   const board=prompt(config,s,text,inputs).replace('\nBoard\n',()=> '\nBoard\n'+facts+'\n')
-  // An unrelated focused edge can dominate the small sequence models.
-  // Only reduce encoder context. The executor always sees the full scene.
-  const values=new Set(inputs.filter(w=>w.type==='vm.value').map(w=>fold(get(w,'text'))))
-  const separate=s.scene.objects.some(o=>o.kind==='edge')&&markers.some(w=>['knowledge.match','frames.match'].includes(w.type))&&!s.pending&&
-    !s.scene.objects.some(o=>o.label&&values.has(fold(o.label)))
-  const hidden=new Set(s.scene.objects.filter(o=>o.kind!=='node').map(o=>o.id))
-  const visible=separate?state.filter(w=>!hidden.has(w.id)&&!hidden.has(get(w,'object'))&&w.type!=='draw.focus'):state
-  const enc=represent(config,visible,[...inputs,...markers])
+  const enc=represent(config,state,[...inputs,...markers])
   return {catalog,enc,board}
 }
 const fold=text=>text.trim().toLowerCase()
