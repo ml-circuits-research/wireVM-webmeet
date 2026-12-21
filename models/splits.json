@@ -58,6 +58,9 @@
       "transfer-016"
     ],
     "sealed": "Held by the reviewer. No access by the trainer.",
+    "additionalSource": "sop-llm-dataset/datasets/profiling/interview-v4",
+    "additionalTrain": ["depth-001", "depth-002", "depth-003", "depth-004", "depth-005", "depth-006", "depth-007", "depth-008", "depth-009", "depth-010", "depth-011", "depth-012", "nuance-001", "nuance-003", "nuance-004", "nuance-005", "nuance-006", "nuance-007", "nuance-008", "nuance-009", "nuance-010", "nuance-011", "nuance-012"],
+    "excludedTrain": {"nuance-002": "One invalid rVSS circuit. Whole visitor reserved from fitting."},
     "controlsV2": "512 sampled training sessions per capability, select.py --varied, seed 731",
     "controls": "First 64 eligible train sessions per capability, as specified in models/profiling/interview/select.py"
   },

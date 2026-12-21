@@ -4,6 +4,19 @@
 
 **Ținta actuală, schimbată de proprietar pe 21 decembrie 2026, este strict peste 95% corectitudine** pentru cel puțin unul dintre toolVSS și wireVSS. La 95% exact ținta nu este atinsă. Comparăm numerele întregi înainte de rotunjire, cu `20 × reușite > 19 × cazuri` și cel puțin un caz. Confirmarea se face pe date sigilate. Ținta nu a fost atinsă.
 
+## Rezultatul pe scurt · cât de bine deosebim persoanele
+
+**Demo public verificat pe GitHub Pages**. [Deschide Profile pe mobil](https://ml-circuits-research.github.io/nlu-demo/?view=profile&mode=wireVSS). Pe cei 7 vizitatori vizibili, după 5 răspunsuri de persoană, păstrez exact scorurile modelului și schimb doar cu cine le compar. Pentru fiecare vizitator sunt alte 6 persoane. Așadar a doua comparație are de șase ori mai multe axe.
+
+| Model public cu rVSS | Persoana corectă | Celelalte persoane | Sensul cel mai frecvent din antrenare |
+|---|---:|---:|---:|
+| wireVSS 924381aeb996 | 157/296 · 53,0% | 906/1.776 · 51,0% | 142/296 |
+| toolVSS c609239291b2 | 145/293 · 49,5% | 879/1.758 · 50,0% | 139/293 |
+
+**Concluzie**. Deocamdată nu putem demonstra că recunoaștem omul din poveste. Dintre toate cele 5.040 de permutări, 875 la wireVSS și 3.163 la toolVSS ating sau depășesc rezultatul cu identitățile corecte. [Calculul, matricele și predicțiile](https://github.com/ml-circuits-research/nlu-demo/tree/main/benchmarks/webmeet/results/axes/release-c571741d78d1676b). Ce m-ar putea flata este că multe personaje inventate seamănă între ele. Acest diagnostic l-am adăugat după ce am văzut rezultatele, pe urmele salvate. Nu schimbă testele.
+
+Am pregătit încă 24 de vizitatori și 120 de răspunsuri de antrenare. Citirea rVSS a eșuat la un mesaj al vizitatorului `nuance-002`. Am păstrat eroarea și tot dialogul în date, cu conversația întreagă exclusă din antrenare. Rămân 45 de vizitatori cu 225 de răspunsuri de antrenare, inclusiv cei inițiali. Evaluatorul independent lucrează. Nu raportăm încă un câștig din aceste date.
+
 ## Versiunea din chat · c571741d78d1676b
 
 **Pentru review**. Am păstrat wireVSS v1 `924381aeb996`. La toolVSS am trecut la v2 `c609239291b2` pentru că v1 pierduse o comandă simplă de desen după prezentare. Cititorul e rVSS. Folosește SHA-urile separat. [Comenzi reale și teste pe mobil](https://github.com/ml-circuits-research/nlu-demo/tree/main/benchmarks/webmeet/results/axes/release-c571741d78d1676b). Ambele conectează Client la API, adaugă Database și schimbă culoarea Client. Niciuna nu desenează corect graful cu cinci noduri sau fluxul nou Start, Review, Finish pe tabla cu Client și API. Răspund la cele patru întrebări punctuale, dar eșuează la „What is Paris?”.
