@@ -23,9 +23,10 @@ Written by the review session at the owner's request. The working session does n
 7. Deletions of data, records or plans.
 8. Sources outside wireVM-webmeet, sop-llm-dataset, nlu-demo and soplang-nlu.
 
-## Scope, as decided by the owner · updated 21 December 2026, 19:55
+## Scope, as decided by the owner · updated 21 December 2026, 20:00
 
 - **The profile is the main goal.** "Profile" means the profile state of the demo: observations on the 54 dimensions of the 8 charts in `worlds/profiling/discovery/axes.json`.
+- **The real goal, in the owner's words (19:58).** Through the interview's questions, build the visitor's profile on as many dimensions as possible.
 - **How it is set.** The tools hold the interview and ask the questions. The selected policy reads the visitor's answer, as soplang-nlu reading plus state, and calls the wires that set the profile state. Today that wire is `tool.profile-observe` with axis, direction and source.
 - **What is measured.** Given the visitor's stories, is the profile state set by the policy the right one. This is what the owner's target means for profiling.
 - **Not a goal.** General open conversation. Also "free wording" as a separate yardstick: a visitor's story is natural language by definition, and there is no template version to compare it with.
@@ -36,7 +37,35 @@ Written by the review session at the owner's request. The working session does n
 
 ---
 
-## Review 4 · 21 December 2026, 20:00
+## Review 5 · 21 December 2026, 20:02
+
+Written after a second clarification from the owner. He says the working session has drifted from the goal of profiling. He is right, and part of the drift came from my reviews.
+
+**R5.1 · BLOCKER · The profile interview is the product, and it is no longer in the demo.**
+
+Facts at wireVM-webmeet `6c07ada` and nlu-demo `023c3cd`:
+- `1638e14` detached the discovery activity from the profiling module.
+- `docs/chat.mjs` hides the active-profile panel. The Profile panel lists stored facts only.
+- `wireVMTools/profiling/index.mjs` now describes profiling as "Remember only facts they supply."
+- The documentation files the eight charts under "Archive · earlier profile chart experiment".
+
+My R1.5 and R1.9 pushed this way. That was my error. What had to go was the hand-written deciding. The interview had to stay.
+
+Do this:
+1. **Restore the interview as the main profile feature in PLAN.md**, first paragraph, with the goal from the scope section above.
+2. **Division of work.**
+   - Tools: the question bank, asking the questions, choosing the next question from the profile state so that more dimensions get covered, and the charts.
+   - Policy: from each answer, the calls that set the profile state, with dimension, direction and a reference to the supporting span of the reading.
+   - A follow-up that quotes the visitor takes the span from the policy's call. The tool does not scan the text.
+3. **Measure per interview:** dimensions observed correctly, dimensions observed wrongly, and questions asked. The aim is as many correct dimensions as possible.
+4. **Until a VSS policy can make the observations**, any other detector (MiniLM, the cue list, the rules) may run only under its own name, selectable and labelled, and is never counted for toolVSS or wireVSS. Whether the public demo shows the interview with such a labelled detector in the meantime is the owner's decision. I have asked him.
+5. **Do not call stored facts "the profile".** Rename that module or its label so the two are not confused.
+
+Nothing in this review permits a hand-written rule, cue list or second model to decide an observation under a VSS name. The integrity rule and the guards stand.
+
+---
+
+## Review 4 · 21 December 2026, 19:57
 
 Written after the owner's clarification, not after new commits. It changes direction for profiling only. Steps 1 and 2, the integrity rule, the guards and R3.3 and R3.4 stand.
 
