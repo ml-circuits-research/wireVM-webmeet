@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Arhitectura WebMeet, strategiile de inferență, catalogul de tooluri și pașii pentru a reconstrui demo-ul.">
+  <title>WebMeet · Documentație wireVM</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="alternate" hreflang="en" href="index.html">
+  <link rel="alternate" hreflang="ro" href="ro.html">
+  <script defer src="locales/en.js"></script>
+  <script defer src="locales/ro.js"></script>
+  <script defer src="catalog.js"></script>
+  <script defer src="site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Sari la conținut</a>
+<header><div class="wrap top">
+  <a class="brand" href="#overview"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36" fill="none"><rect width="36" height="36" rx="10" fill="#085e53"/><path d="M10 10V26M10 18H25" stroke="#cefae2" stroke-width="2"/><g fill="#cefae2"><circle cx="10" cy="10" r="3.5"/><circle cx="10" cy="26" r="3.5"/><rect x="21" y="14" width="8" height="8" rx="2"/></g></svg>wireVM<span>WebMeet</span></a>
+  <div class="out"><div class="languages" role="group" aria-label="Limbă"><a lang="en" hreflang="en" href="index.html" id="switchLanguage">English</a><a lang="ro" hreflang="ro" href="ro.html" aria-current="page">Română</a></div><a href="https://github.com/ml-circuits-research/wireVM-webmeet">GitHub ↗</a><a href="https://ml-circuits-research.github.io/nlu-demo/">Deschide demo-ul ↗</a></div>
+</div></header>
+<div class="wrap layout">
+  <aside><nav aria-label="Cuprins">
+    <div class="eyebrow">Documentație</div>
+    <a href="#overview">Ansamblu</a>
+    <a href="#capabilities">Module</a>
+    <a href="#catalog">Catalog de tooluri</a>
+    <a href="#strategies">Strategii</a>
+    <a href="#data">Date și scheme</a>
+    <a href="#build">Build și teste</a>
+    <a href="#training">Antrenare</a>
+    <a href="#extending">Extindere</a>
+  </nav></aside>
+  <main id="content">
+    <section id="overview">
+      <div class="eyebrow">Ghid de dezvoltare</div>
+      <h1>Asistentul WebMeet</h1>
+      <p class="lead">Asistentul editează diagrame, reține ce îi spune interlocutorul despre sine și răspunde la întrebări dintr-un catalog local de cunoștințe publice.</p>
+      <div class="sample">
+        <div class="eyebrow">Un exemplu din demo</div>
+        <div class="line"><b>Tu</b><q lang="en">How many legs does a hen have?</q></div>
+        <div class="path"><a href="#tool.knowledge-find">tool.knowledge-find</a><i aria-hidden="true">→</i><a href="#tool.knowledge-get">tool.knowledge-get</a></div>
+        <div class="line"><b>WebMeet</b><strong>2 <span>[hand-core 1]</span></strong></div>
+      </div>
+      <p>Demo-ul analizează o cerere în engleză și o transmite împreună cu starea sesiunii către strategia aleasă. Strategia propune pe rând apeluri de tooluri. Executorul verifică argumentele și efectele fiecărui apel. În exemplul de mai sus, primul apel găsește înregistrările relevante, iar al doilea extrage valoarea și sursa.</p>
+      <p>Dacă un pas eșuează și strategia nu îl poate corecta, sesiunea rămâne la starea anterioară. Demo-ul cere acordul utilizatorului înainte să aplice ștergerile care necesită confirmare.</p>
+    </section>
+    <section id="capabilities">
+      <div class="eyebrow">01 / Responsabilități</div>
+      <h2>Module</h2>
+      <p>Un modul grupează o capacitate a asistentului. Alege un modul pentru a-i vedea toolurile. Lista activă se configurează în <a data-source="wireVMTools/index.mjs">wireVMTools/index.mjs</a>.</p>
+      <div id="modules" class="cards"></div>
+      <div class="shared"><h3><a data-source="wireVMTools/common/">common</a> <small>Infrastructură comună</small></h3>
+      <p>Registrul, reprezentarea SOP, starea sesiunii, validarea contractelor și tranzacțiile sunt partajate. Fiecare tool are un singur modul responsabil. <code>common</code> nu adaugă comenzi în meniu.</p></div>
+    </section>
+    <section id="catalog">
+      <div class="eyebrow">02 / Referință</div>
+      <h2>Catalog de tooluri</h2>
+      <p id="totals"></p>
+      <p>Deschide o operație pentru a vedea tipurile argumentelor, rezultatele obligatorii și părțile sesiunii pe care le poate modifica. Un argument indică o valoare sau un obiect vizibil la pasul curent.</p>
+      <div class="filters">
+        <label class="search">Caută un tool<input type="search" id="query" placeholder="Ex. săgeată, frame-set, memorie" autocomplete="off"></label>
+        <label>Modul<select id="moduleFilter"><option value="">Toate modulele</option></select></label>
+        <label>Disponibilitate<select id="mode"><option value="">Toate toolurile</option><option value="local">Modele locale</option><option value="api">apiLLM</option><option value="only">Doar apiLLM</option><option value="off">Dezactivate</option></select></label>
+      </div>
+      <div class="bar"><output id="count" aria-live="polite"></output><button type="button" id="reset">Șterge filtrele</button></div>
+      <div id="tools"></div>
+      <div class="pages"><button type="button" id="previous">← Înapoi</button><span id="page"></span><button type="button" id="next">Înainte →</button></div>
+      <noscript>Activează JavaScript pentru a consulta catalogul filtrabil.</noscript>
+    </section>
+    <section id="strategies">
+      <div class="eyebrow">03 / Modele</div>
+      <h2>Strategii de inferență</h2>
+      <p>Strategia decide ce apel urmează. <a data-source="models/index.mjs">models/index.mjs</a> încarcă strategia aleasă. Ambele interfețe ale demo-ului folosesc același contract.</p>
+      <pre><code>const { runtime, model } = await openStrategy(mode, options)
+const result = await model.run(runtime, state, reading, text)</code></pre>
+      <p><code>reading</code> conține analiza sintactică, iar <code>text</code> este cererea originală. Aplicația verifică <code>result.error</code> și confirmările necesare înainte de a adopta <code>result.session</code>. <code>calls</code> și <code>observations</code> păstrează pașii și rezultatele lor.</p>
+      <article><h3><a data-source="models/toolVSS/">toolVSS</a> <small>Local · agregare</small></h3>
+        <p>Combină reprezentările vectoriale ale elementelor SOP vizibile într-o sumă normalizată. Folosește această sumă și elementul curent pentru a alege operația și argumentele.</p>
+        <p class="files"><a data-source="models/toolVSS/inference.mjs">inference.mjs</a> · <a data-source="models/toolVSS/training/policy.py">training/policy.py</a> · <a data-source="models/toolVSS/weights/">weights/</a></p></article>
+      <article><h3><a data-source="models/wireVSS/">wireVSS</a> <small>Local · Transformer</small></h3>
+        <p>Citește în ordine elementele SOP prin cinci straturi de atenție cauzală. Fiecare pas poate folosi rezultatele pe care executorul le-a publicat deja.</p>
+        <p class="files"><a data-source="models/wireVSS/inference.mjs">inference.mjs</a> · <a data-source="models/wireVSS/training/policy.py">training/policy.py</a> · <a data-source="models/wireVSS/weights/">weights/</a></p></article>
+      <article><h3><a data-source="models/apiLLM/">apiLLM</a> <small>Extern · opțional</small></h3>
+        <p>Un furnizor extern propune un apel SOP sau <code>STOP</code> la fiecare pas. Același executor local validează apelurile. Strategia poate folosi și operațiile de grup și întrebările care rămân deschise între mesaje.</p>
+        <p>Utilizatorul alege furnizorul, modelul și cheia în setări. Furnizorul primește cererea, starea vizibilă a sesiunii, inclusiv datele de profil, și rezultatele toolurilor. Apelurile pot genera costuri. Testele folosesc răspunsuri simulate.</p>
+        <p class="files"><a data-source="models/apiLLM/inference.mjs">inference.mjs</a> · <a data-source="models/apiLLM/engine.mjs">engine.mjs</a> · <a data-source="models/apiLLM/transport.mjs">transport.mjs</a></p></article>
+      <p><a data-source="models/common/">models/common/</a> conține încărcarea resurselor, codificarea SOP, propagarea pe graf și selecția argumentelor după tip. Cele două modele locale folosesc JavaScript și un nucleu WebAssembly pentru operațiile matriciale.</p>
+      <p>Modelele pot alege un tool greșit. Verifică pașii din demo, în special la întrebări de cultură generală. Separarea modulelor păstrează ponderile antrenate anterior.</p>
+    </section>
+    <section id="data">
+      <div class="eyebrow">04 / Organizare</div>
+      <h2>Date, scheme și execuție</h2>
+      <p>Aceleași cinci nume apar în patru locuri. Pentru a urmări o funcție de profilare, caută <code>profiling/</code> în fiecare dintre directoarele de mai jos.</p>
+      <dl>
+        <dt><a data-source="wireVMTools/">wireVM-webmeet / wireVMTools</a></dt><dd>Tooluri JavaScript portabile, folosite în browser și la redarea exemplelor pentru antrenare.</dd>
+        <dt><a data-data="datasets">sop-llm-dataset / datasets</a></dt><dd>Exemple de antrenare, dezvoltare și test. Istoricul mixt și indexurile partajate stau în <code>common</code>.</dd>
+        <dt><a data-data="schemas">sop-llm-dataset / schemas</a></dt><dd>Tipuri, relații și argumente admise. <code>common/assembly.json</code> descrie cum se recompun contractele folosite de modelele existente.</dd>
+        <dt><a data-data="worlds">sop-llm-dataset / worlds</a></dt><dd>Declarații de stare, domenii, efecte și date de referință. Catalogul SQLite comprimat se află în <code>common/catalog</code>.</dd>
+      </dl>
+      <p><a href="https://github.com/ml-circuits-research/nlu-demo">nlu-demo</a> conține interfața, analiza sintactică, setările și comparația între versiunile modelelor. Datele despre interlocutor aparțin sesiunii. Un fișier de sesiune salvat poate conține detalii personale și corecții anterioare.</p>
+    </section>
+    <section id="build">
+      <div class="eyebrow">05 / Reproducere</div>
+      <h2>Build și teste</h2>
+      <p>Folosește Node.js 22.15 sau mai nou. Clonează cele trei repo-uri în același director. Build-ul demo-ului folosește doar aceste surse.</p>
+      <pre><code>git clone https://github.com/ml-circuits-research/sop-llm-dataset.git
+git clone https://github.com/ml-circuits-research/wireVM-webmeet.git
+git clone https://github.com/ml-circuits-research/nlu-demo.git
+cd wireVM-webmeet
+npm run build
+npm test
+cd ../nlu-demo
+node scripts/build.mjs --webmeet
+node scripts/build.mjs
+node --test tests/*.test.mjs
+python3 -m http.server 8789 --bind 127.0.0.1 --directory docs</code></pre>
+      <p>Deschide <code>http://127.0.0.1:8789/</code>. Comanda cu <code>--webmeet</code> generează codul, modelele și catalogul din repo-urile active. Rularea fără argumente verifică integritatea distribuției. Poți seta <code>SOP_LLM_DATASET</code> dacă datele sunt în alt director.</p>
+      <p><a data-source="tests/">Testele WebMeet</a> urmăresc contractele, memoria, desenarea, dovezile din catalog, dezactivarea modulelor și cele trei strategii. Testele din <code>nlu-demo</code> verifică integrarea prin sesiunea de chat. Testul separat <code>tests/editor-browser.mjs</code> folosește Chromium și Playwright.</p>
+    </section>
+    <section id="training">
+      <div class="eyebrow">06 / Modele locale</div>
+      <h2>Antrenare</h2>
+      <p>În <code>wireVM-webmeet</code>, folosește Python 3.12 cu NumPy, PyTorch și safetensors. Prima comandă verifică datele și contractele. A doua rulează pe CPU un eșantion de antrenare și dezvoltare pentru ambele modele și exportă arhive temporare, fără să schimbe ponderile.</p>
+      <pre><code>python3 models/common/training/data.py
+python3 models/train.py
+python3 models/train.py --model toolVSS
+python3 models/train.py --model wireVSS</code></pre>
+      <p><a data-source="models/common/training/">Codul comun de antrenare</a> redă sesiunile prin executorul JavaScript. Python pregătește tensorii și optimizează rețeaua fiecărui model. Exemplele de test rămân separate. Pentru antrenarea completă, trimite comanda următoare către un worker GPU prin pworker, cu un director nou pentru rezultate.</p>
+      <pre><code>python3 models/train.py --fit --device cuda --epochs 3 --out runs/support-01</code></pre>
+      <p>Evaluează rezultatele pe setul de dezvoltare înainte de a înlocui ponderile livrate. Build-ul folosește arhivele din <code>weights/</code> și sumele de control din <a data-source="models/common/assets/manifest.json">manifest.json</a>.</p>
+    </section>
+    <section id="extending">
+      <div class="eyebrow">07 / Dezvoltare</div>
+      <h2>Cum adaugi o capacitate</h2>
+      <ol>
+        <li>Alege un nume unic și creează directorul cu acest nume în <code>wireVMTools</code>, <code>datasets</code>, <code>schemas</code> și <code>worlds</code>. Pune infrastructura reutilizabilă în <code>common</code>.</li>
+        <li>Declară tipurile, operațiile și efectele. Exportă modulul din propriul <code>index.mjs</code> și adaugă-l în registrul din <a data-source="wireVMTools/index.mjs">wireVMTools/index.mjs</a>. Pentru a dezactiva un modul, elimină-l din lista activă. Pentru a activa <code>misc</code>, importă-l și adaugă-l în acea listă.</li>
+        <li>Pentru o operație nouă prin API, definește contractul și execuția tranzacțională. Vezi <a data-source="tests/modules.test.mjs">exemplul de extensie</a>. Modelele locale au indici ficși pentru operații. O operație nouă necesită exemple, adaptarea ieșirilor și reantrenare.</li>
+        <li>Adaugă teste în directorul modulului și descrieri în ambele limbi în <a data-source="docs/locales/">docs/locales/</a>. Rulează <code>npm run docs</code>, <code>npm test</code> și apoi reconstruiește demo-ul. Testele verifică dacă inventarul publicat corespunde meniurilor curente.</li>
+      </ol>
+      <p>Un model nou implementează <code>createStrategy</code> în propriul <code>models/&lt;nume&gt;/inference.mjs</code>. Înregistrează-l în <a data-source="models/index.mjs">models/index.mjs</a> și adaugă configurarea necesară în demo.</p>
+    </section>
+    <footer>wireVM WebMeet · <a href="#overview">Înapoi sus ↑</a></footer>
+  </main>
+</div>
+</body>
+</html>

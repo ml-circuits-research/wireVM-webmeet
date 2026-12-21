@@ -1,0 +1,101 @@
+// Shared local model lifecycle, SOP encoding, graph propagation and argument scoring.
+// Each architecture supplies its own state update for a sequence of wires.
+import {argumentWidth} from '../../wireVMTools/common/policy-contract.mjs'
+import {request} from '../../wireVMTools/common/inference.mjs'
+import {constantFeatures,bundle} from './encoder.mjs'
+import {unpack} from './archive.mjs'
+import {messages} from './propagation.mjs'
+import {space} from './space.mjs'
+import {vector,add,join,dot,tensorsFor} from './tensors.mjs'
+
+const peak=x=>{let j=0;for(let i=1;i<x.length;i++)if(x[i]>x[j])j=i;return j}
+
+export function localStrategy(mode,architecture){
+  return async function createStrategy({runtime,item,load,trace,alpha=0}){
+    const config=runtime.lib?.config??runtime.host
+    const [zip,wasm]=await Promise.all([load(item.name+'.zip'),load('kernels.wasm')])
+    const files=await unpack(zip)
+    const info=files.get('manifest.json')
+    if(item.mode!==mode||info.mode!==mode)throw Error('Unexpected model for '+mode)
+    if(info.variant!==item.variant||item.variant&&!info.roles?.length)throw Error('Incorrect linked archive')
+    const model=await network(files,wasm,config,architecture,{trace,alpha})
+    model.run=(runtime,state,reading,text)=>request(runtime,state,reading,text).predict(model)
+    return {runtime,model}
+  }
+}
+
+async function network(files,wasm,config,architecture,{trace,alpha}){
+  const body=files.get('weights')
+  const {mode,tensors,dataset,variant='control',roles=[]}=files.get('manifest.json')
+  const stride=argumentWidth(config)
+  if(tensors['role.weight']?.shape[0]!==stride*config.ops.length||
+     tensors['op.weight']?.shape[0]!==config.ops.length)throw Error('Action dimensions disagree with contracts')
+  if(tensors.pos&&tensors.pos.shape[0]!==config.positions)throw Error('Mismatched position table')
+  if(files.has('order.json'))throw Error('External score adjustments are not supported')
+  if(dataset!==config.dataset)throw Error('Incompatible editor catalog')
+  const math=await tensorsFor(wasm,tensors,body)
+  const {width,wordWidth,mat,row,norm,ff}=math
+  const beginSequence=architecture(math,{alpha})
+  const cache=new Map()
+  function embed(pairs){
+    if(cache.size>8192)cache.clear()
+    const x=bundle(pairs,config.dim,cache),words=vector(wordWidth)
+    for(const [,,k] of pairs)add(words,row('words',k))
+    const scale=1/Math.sqrt(pairs.length)
+    return norm('start',add(mat('lexical',words.map(v=>v*scale)),mat('bundle',x.map(v=>v*scale))))
+  }
+  const rolesByCode=new Map(roles.map((k,i)=>[k,i+1]))
+  const transform=space(config)
+  const encoding=variant==='twice'?'linked':variant
+  const convert=f=>variant==='control'?{x:embed(f),edges:[]}:(()=>{
+    const z=transform(f)
+    return {x:embed(z[encoding]),edges:encoding==='linked'?z.edges:[]}
+  })()
+  const items=constantFeatures(config).map(convert)
+  const constants=items.map(r=>mat('keys',r.x))
+  return {mode,begin(){
+    const keys=constants.slice(),input=items.slice()
+    let advance=beginSequence()
+    let step=0,state
+    return rep=>{
+      if(rep.features.length>config.positions)throw Error('This decision needs '+rep.features.length+' positions. Model limit '+config.positions+'.')
+      while(input.length<items.length+rep.features.length)input.push(convert(rep.features[input.length-items.length]))
+      let delta
+      if(encoding==='linked'){
+        // The incoming neighbourhood may have changed. Recompute the prefix
+        // with the currently visible wires only, just as in the training batch.
+        step=0
+        advance=beginSequence()
+        delta=messages(input,rolesByCode,k=>row('messages',k),variant==='twice'?2:1)
+        keys.length=items.length
+        for(let i=0;i<items.length;i++)keys[i]=delta.has(i)?mat('keys',add(input[i].x.slice(),delta.get(i))):constants[i]
+      }
+      for(;step<rep.features.length;step++){
+        const at=items.length+step
+        let x=input[at].x.slice()
+        if(delta?.has(at))add(x,delta.get(at))
+        state=advance(x,step)
+        keys.push(mat('keys',x))
+      }
+      const logits=mat('op',state)
+      const op=peak(logits)
+      const args={},scores=[]
+      config.slots[op].forEach((slot,i)=>{
+        const q=ff('query',join(state,row('role',stride*op+i)))
+        let at=-1,score=-Infinity
+        const allowed={}
+        for(let j=0;j<keys.length-1;j++){
+          if(!config.domain[op][i][rep.types[j]])continue
+          const z=dot(q,keys[j])
+          if(trace)allowed[rep.handles[j]]=z/Math.sqrt(width)
+          if(z>score){score=z;at=j}
+        }
+        scores.push(allowed)
+        if(at===-1){trace?.({logits:[...logits],scores});throw Error('Missing argument for '+slot)}
+        args[slot]=rep.handles[at]
+      })
+      trace?.({logits:[...logits],scores})
+      return op?{type:config.ops[op],args}:null
+    }
+  }}
+}

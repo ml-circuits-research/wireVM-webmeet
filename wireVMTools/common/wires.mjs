@@ -1,6 +1,6 @@
 import stateSchema from './state-profile.mjs'
 // A wire has an id, a type, and ordered slots of the form [key, str|atom|ref, value].
-import {encodeCircuit} from '../../models/vss/encoder.mjs'
+import {encodeCircuit} from '../../models/common/encoder.mjs'
 export const str=(k,v)=>[k,'str',v],ref=(k,v)=>[k,'ref',v],atom=(k,v)=>[k,'atom',String(v)]
 export const wire=(id,type,...slots)=>({id,type,slots})
 export const get=(w,k,d='')=>w.slots.find(s=>s[0]===k)?.[2]??d

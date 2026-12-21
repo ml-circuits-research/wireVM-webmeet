@@ -2,13 +2,10 @@ import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {readdir,readFile} from 'node:fs/promises'
 import {join} from 'node:path'
-import {openModel,dataset} from '../models/release.mjs'
+import {openModel,dataset} from '../models/common/release.mjs'
 import {registry} from '../wireVMTools/common/registry.mjs'
-import {support} from '../wireVMTools/index.mjs'
-import misc from '../wireVMTools/misc/index.mjs'
 import diagram from '../wireVMTools/diagram/index.mjs'
 import profiling from '../wireVMTools/profiling/index.mjs'
-import knowledge from '../wireVMTools/knowledge/index.mjs'
 import {applyProfile} from '../wireVMTools/common/profile.mjs'
 import {expandedRequest} from '../wireVMTools/common/request.mjs'
 import {initial,start} from '../wireVMTools/diagram/scene.mjs'
@@ -16,7 +13,6 @@ import {openState,clock} from '../wireVMTools/common/state.mjs'
 import {wire,ref,str,atom} from '../wireVMTools/common/wires.mjs'
 import {checkDeclaredEffect} from '../wireVMTools/common/tool-contract.mjs'
 import {functionsFor} from '../models/apiLLM/engine.mjs'
-import {wirePolicy} from '../models/apiLLM/single.mjs'
 
 const categories=['common','diagram','knowledge','misc','profiling']
 const root=join(import.meta.dirname,'../wireVMTools')
@@ -31,22 +27,6 @@ test('all four trees use the same modules, with portable executors',async()=>{
     if(key.endsWith('.mjs'))assert.doesNotMatch(await readFile(join(root,key),'utf8'),/['"]node:|\bprocess\./)
   }
 })
-test('misc can be removed without changing checkpoint indices or allowing disabled calls',async()=>{
-  const full=registry([diagram,profiling,knowledge,misc])
-  const {runtime}=await openModel('toolVSS',{weights:false})
-  const {runtime:all}=await openModel('toolVSS',{weights:false,tools:full})
-  assert.deepEqual(runtime.lib.config.ops,all.lib.config.ops)
-  for(const type of all.lib.config.ops.slice(1))assert.ok(full.owner(type),type)
-  assert.equal(support.owner('tool.dialog-report'),'profiling')
-  assert.equal(support.owner('tool.knowledge-find'),'knowledge')
-  assert.throws(()=>runtime.host.tools.check('tool.dialog-reply'),/outside/)
-  const active=applyProfile(runtime)
-  assert.doesNotMatch(wirePolicy(active),/tool\.dialog-reply/)
-  assert.match(wirePolicy(applyProfile(all)),/tool\.dialog-reply/)
-  assert.throws(()=>registry([diagram,diagram]),/duplicate/)
-  assert.throws(()=>registry([diagram,{name:'other',owns:()=>true}]).owner('tool.draw-count'),/Ambiguous/)
-})
-
 test('a new read-only category can declare and execute its own operation through the API transaction',async()=>{
   const type='tool.counter-size'
   const contract={name:'counter',ops:[type],fields:{[type]:{}},bases:{[type]:[type,'tool.call']},

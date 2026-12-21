@@ -3,7 +3,7 @@ import {parseProgram} from '../../wireVMTools/common/vm.mjs'
 import {wire,serialize,ref} from '../../wireVMTools/common/wires.mjs'
 import outputs from '../../wireVMTools/common/effect-profile.mjs'
 import {open,declarationTable} from '../../wireVMTools/profiling/frames.mjs'
-import {encodeCircuit} from '../vss/encoder.mjs'
+import {encodeCircuit} from '../common/encoder.mjs'
 
 export const currentProtocol='sop-result'
 export const publicPrefixProtocol='sop-result-public-prefix'

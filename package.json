@@ -2,9 +2,12 @@
   "name": "wirevm-webmeet",
   "private": true,
   "type": "module",
-  "engines": {"node": ">=22.15"},
+  "engines": {
+    "node": ">=22.15"
+  },
   "scripts": {
     "build": "node build.mjs",
-    "test": "node --test tests/*.test.mjs"
+    "test": "node --test \"tests/**/*.test.mjs\" && node scripts/catalog.mjs --check",
+    "docs": "node scripts/catalog.mjs"
   }
 }

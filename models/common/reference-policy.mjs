@@ -2,8 +2,6 @@
 // No new execution or graph algorithm. Only the public observation provider,
 // schema, type masks and compatibility digest change between the two arms.
 import {attachRoleObservations} from '../../wireVMTools/profiling/roles.mjs'
-import {request} from '../../wireVMTools/common/inference.mjs'
-import {referenceNetwork} from './network.mjs'
 
 const sha=x=>typeof x==='string'&&/^[0-9a-f]{64}$/.test(x)
 async function digest(x){
@@ -32,10 +30,8 @@ export async function referencePolicy(base,{arm,sourceMenu,implementation,pack,p
     layout:await digest([classes,domain,bins,dim,positions,limit]),stamps}
   const dataset=arm==='roles'?await digest(version):sourceMenu
   // Never mutate the staged runtime or let a frozen native checkpoint pass as
-  // an augmented one. referenceNetwork rejects a mismatched manifest.dataset.
+  // an augmented one. The loader rejects a mismatched manifest.dataset.
   const config={...lib.config,dataset}
   const runtime={...active,lib:{...lib,config}}
-  return {runtime,stamps,version:{...version,dataset},
-    open:(state,reading,text)=>request(runtime,state,reading,text),
-    load:(archive,kernel,options)=>referenceNetwork(archive,kernel,config,options)}
+  return {runtime,stamps,version:{...version,dataset}}
 }

@@ -12,14 +12,14 @@ from itertools import groupby
 import re
 
 HERE=Path(__file__).resolve().parent
-ROOT=Path(os.environ.get('SOP_LLM_DATASET',HERE.parents[2]/'sop-llm-dataset')).resolve()
+ROOT=Path(os.environ.get('SOP_LLM_DATASET',HERE.parents[3]/'sop-llm-dataset')).resolve()
 PIN=json.loads((HERE/'sources.json').read_text())
 DATA=ROOT/'datasets/common/assistant/editor-circuits-v1'
 
 def locate(name):
     # Keep logical contract names stable for existing checksums.
     if name=='browser/effect-profile.mjs':
-        return HERE.parents[1]/'wireVMTools/common/effect-profile.mjs'
+        return HERE.parents[2]/'wireVMTools/common/effect-profile.mjs'
     kind,path=name.split('/',1)
     hits=[d/path for d in (ROOT/kind).iterdir() if (d/path).exists()]
     if len(hits)!=1: raise ValueError(f'Expected one owner of {name}, got {hits}')

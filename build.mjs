@@ -2,9 +2,10 @@
 import {mkdir,readFile,readdir,writeFile} from 'node:fs/promises'
 import {join,resolve,dirname} from 'node:path'
 import {createHash} from 'node:crypto'
-import {asset,manifest,openModel} from './models/release.mjs'
+import {asset,manifest,openModel} from './models/common/release.mjs'
 import {applyProfile} from './wireVMTools/common/profile.mjs'
 import {functionsFor} from './models/apiLLM/engine.mjs'
+import {strategyNames} from './models/index.mjs'
 import {support} from './wireVMTools/index.mjs'
 
 const source=import.meta.dirname
@@ -18,10 +19,12 @@ export async function build(dest){
     await writeFile(path,data)
     files[name]=hash(data)
   }
-  for(const dir of ['models/vss','models/apiLLM','wireVMTools']){
-    for(const file of (await readdir(join(source,dir),{recursive:true})).sort()){
-      if(!/\.(mjs|LICENSE)$/.test(file))continue
-      const key=join(dir,file)
+  await write('models/index.mjs',await readFile(join(source,'models/index.mjs')))
+  for(const dir of ['models/common',...strategyNames.map(name=>'models/'+name),'wireVMTools']){
+    const paths=await readdir(join(source,dir),{recursive:dir==='wireVMTools'})
+    for(const file of paths.sort()){
+      if(!/\.(mjs|LICENSE)$/.test(file)||file==='release.mjs')continue
+      const key=dir+'/'+file.replaceAll('\\','/')
       await write(key,await readFile(join(source,key)))
     }
   }

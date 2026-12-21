@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Explore the WebMeet architecture, model strategies, tools, datasets, and steps to rebuild the demo.">
+  <title>WebMeet · wireVM documentation</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="alternate" hreflang="en" href="index.html">
+  <link rel="alternate" hreflang="ro" href="ro.html">
+  <script defer src="locales/en.js"></script>
+  <script defer src="locales/ro.js"></script>
+  <script defer src="catalog.js"></script>
+  <script defer src="site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="wrap top">
+  <a class="brand" href="#overview"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36" fill="none"><rect width="36" height="36" rx="10" fill="#085e53"/><path d="M10 10V26M10 18H25" stroke="#cefae2" stroke-width="2"/><g fill="#cefae2"><circle cx="10" cy="10" r="3.5"/><circle cx="10" cy="26" r="3.5"/><rect x="21" y="14" width="8" height="8" rx="2"/></g></svg>wireVM<span>WebMeet</span></a>
+  <div class="out"><div class="languages" role="group" aria-label="Language"><a lang="en" hreflang="en" href="index.html" aria-current="page">English</a><a lang="ro" hreflang="ro" href="ro.html" id="switchLanguage">Română</a></div><a href="https://github.com/ml-circuits-research/wireVM-webmeet">GitHub ↗</a><a href="https://ml-circuits-research.github.io/nlu-demo/">Open demo ↗</a></div>
+</div></header>
+<div class="wrap layout">
+  <aside><nav aria-label="Contents">
+    <div class="eyebrow">Documentation</div>
+    <a href="#overview">Overview</a>
+    <a href="#capabilities">Modules</a>
+    <a href="#catalog">Tool catalog</a>
+    <a href="#strategies">Strategies</a>
+    <a href="#data">Data and schemas</a>
+    <a href="#build">Build and tests</a>
+    <a href="#training">Training</a>
+    <a href="#extending">Adding a capability</a>
+  </nav></aside>
+  <main id="content">
+    <section id="overview">
+      <div class="eyebrow">Developer guide</div>
+      <h1>WebMeet assistant</h1>
+      <p class="lead">The assistant edits diagrams, remembers what people share about themselves, and answers factual questions using a local catalog of public information.</p>
+      <div class="sample">
+        <div class="eyebrow">An example from the demo</div>
+        <div class="line"><b>You</b><q lang="en">How many legs does a hen have?</q></div>
+        <div class="path"><a href="#tool.knowledge-find">tool.knowledge-find</a><i aria-hidden="true">→</i><a href="#tool.knowledge-get">tool.knowledge-get</a></div>
+        <div class="line"><b>WebMeet</b><strong>2 <span>[hand-core 1]</span></strong></div>
+      </div>
+      <p>The demo parses an English request and passes the reading and session state to the selected strategy. The strategy proposes one tool call at a time. The executor checks its arguments and effects. In this example, the first call finds records about hens. The second extracts the number of legs and cites the source.</p>
+      <p>If a step fails and the strategy cannot correct it, the session keeps its previous state. The demo asks for consent before applying deletions that require confirmation.</p>
+    </section>
+    <section id="capabilities">
+      <div class="eyebrow">01 / Responsibilities</div>
+      <h2>Modules</h2>
+      <p>Each module groups tools for a specific purpose. Select a module to see its tools. Configure the active modules in <a data-source="wireVMTools/index.mjs">wireVMTools/index.mjs</a>.</p>
+      <div id="modules" class="cards"></div>
+      <div class="shared"><h3><a data-source="wireVMTools/common/">common</a> <small>Shared infrastructure</small></h3>
+      <p>Modules share the registry, SOP representation, session state, contract validation, and transactions. Each tool belongs to one module. The infrastructure in <code>common</code> adds no commands of its own.</p></div>
+    </section>
+    <section id="catalog">
+      <div class="eyebrow">02 / Reference</div>
+      <h2>Tool catalog</h2>
+      <p id="totals"></p>
+      <p>Expand an operation to see its argument types, required outputs, and the parts of the session it may change. Arguments refer to values or objects visible at the current step.</p>
+      <div class="filters">
+        <label class="search">Find a tool<input type="search" id="query" placeholder="Try arrow, frame-set, memory" autocomplete="off"></label>
+        <label>Module<select id="moduleFilter"><option value="">All modules</option></select></label>
+        <label>Availability<select id="mode"><option value="">All tools</option><option value="local">Local models</option><option value="api">apiLLM</option><option value="only">apiLLM only</option><option value="off">Disabled</option></select></label>
+      </div>
+      <div class="bar"><output id="count" aria-live="polite"></output><button type="button" id="reset">Clear filters</button></div>
+      <div id="tools"></div>
+      <div class="pages"><button type="button" id="previous">← Previous</button><span id="page"></span><button type="button" id="next">Next →</button></div>
+      <noscript>Enable JavaScript to browse and filter the tool catalog.</noscript>
+    </section>
+    <section id="strategies">
+      <div class="eyebrow">03 / Models</div>
+      <h2>Inference strategies</h2>
+      <p>The strategy chooses the next call. <a data-source="models/index.mjs">models/index.mjs</a> loads the selected strategy. The main editor and the comparison page use the same interface.</p>
+      <pre><code>const { runtime, model } = await openStrategy(mode, options)
+const result = await model.run(runtime, state, reading, text)</code></pre>
+      <p><code>reading</code> holds the syntax analysis and <code>text</code> holds the original request. The application checks <code>result.error</code> and any required approvals before adopting <code>result.session</code>. The <code>calls</code> and <code>observations</code> arrays record each step and its results.</p>
+      <article><h3><a data-source="models/toolVSS/">toolVSS</a> <small>Local · aggregation</small></h3>
+        <p>Combines vector representations of visible SOP elements into a normalized sum. It uses this sum and the current element to choose the operation and arguments.</p>
+        <p class="files"><a data-source="models/toolVSS/inference.mjs">inference.mjs</a> · <a data-source="models/toolVSS/training/policy.py">training/policy.py</a> · <a data-source="models/toolVSS/weights/">weights/</a></p></article>
+      <article><h3><a data-source="models/wireVSS/">wireVSS</a> <small>Local · Transformer</small></h3>
+        <p>Reads SOP elements in sequence through five causal attention layers. Each decision can use results the executor has already returned.</p>
+        <p class="files"><a data-source="models/wireVSS/inference.mjs">inference.mjs</a> · <a data-source="models/wireVSS/training/policy.py">training/policy.py</a> · <a data-source="models/wireVSS/weights/">weights/</a></p></article>
+      <article><h3><a data-source="models/apiLLM/">apiLLM</a> <small>External · optional</small></h3>
+        <p>An external provider proposes a single SOP call or <code>STOP</code> at each step. The local executor validates the proposal. This strategy also supports bulk edits and questions that stay open across turns.</p>
+        <p>Choose a provider, model, and key in Settings. The provider receives the request, visible session state including profile details, and tool results. Requests may incur charges. The tests use simulated provider responses.</p>
+        <p class="files"><a data-source="models/apiLLM/inference.mjs">inference.mjs</a> · <a data-source="models/apiLLM/engine.mjs">engine.mjs</a> · <a data-source="models/apiLLM/transport.mjs">transport.mjs</a></p></article>
+      <p><a data-source="models/common/">models/common/</a> contains asset loading, the SOP encoder, graph propagation, and type checks for argument selection. Both local models use JavaScript and a WebAssembly kernel for matrix operations.</p>
+      <p>The models can select an incorrect tool. Inspect the steps in the demo, especially for general knowledge questions. The module split preserves the existing trained weights.</p>
+    </section>
+    <section id="data">
+      <div class="eyebrow">04 / Layout</div>
+      <h2>Data, schemas, and execution</h2>
+      <p>The same five directory names appear under four roots. To follow a profile feature from examples to execution, look for <code>profiling/</code> in each of these locations.</p>
+      <dl>
+        <dt><a data-source="wireVMTools/">wireVM-webmeet / wireVMTools</a></dt><dd>Portable JavaScript tools for the browser and training replay.</dd>
+        <dt><a data-data="datasets">sop-llm-dataset / datasets</a></dt><dd>Training, development, and test examples. Mixed histories and shared indexes live in <code>common</code>.</dd>
+        <dt><a data-data="schemas">sop-llm-dataset / schemas</a></dt><dd>Types, relationships, and allowed arguments. <code>common/assembly.json</code> describes how to reconstruct the contracts of existing models.</dd>
+        <dt><a data-data="worlds">sop-llm-dataset / worlds</a></dt><dd>State declarations, domains, effects, and reference data. The compressed SQLite catalog lives in <code>common/catalog</code>.</dd>
+      </dl>
+      <p><a href="https://github.com/ml-circuits-research/nlu-demo">nlu-demo</a> owns the interface, syntax readers, settings, and checkpoint comparison page. Profile facts belong to the current session. Saved session files can contain personal details and earlier corrections.</p>
+    </section>
+    <section id="build">
+      <div class="eyebrow">05 / Reproduction</div>
+      <h2>Build and tests</h2>
+      <p>Use Node.js 22.15 or newer. Clone the three repositories into the same parent directory. The demo builds entirely from these sources.</p>
+      <pre><code>git clone https://github.com/ml-circuits-research/sop-llm-dataset.git
+git clone https://github.com/ml-circuits-research/wireVM-webmeet.git
+git clone https://github.com/ml-circuits-research/nlu-demo.git
+cd wireVM-webmeet
+npm run build
+npm test
+cd ../nlu-demo
+node scripts/build.mjs --webmeet
+node scripts/build.mjs
+node --test tests/*.test.mjs
+python3 -m http.server 8789 --bind 127.0.0.1 --directory docs</code></pre>
+      <p>Open <code>http://127.0.0.1:8789/</code>. The command with <code>--webmeet</code> builds the runtime and packages the models and catalog. Running it without arguments checks the distribution. Set <code>SOP_LLM_DATASET</code> to use a different dataset directory.</p>
+      <p>The <a data-source="tests/">WebMeet tests</a> cover contracts, session memory, diagrams, catalog evidence, disabled modules, and all three strategies. Tests in <code>nlu-demo</code> exercise the public chat interface. The separate <code>tests/editor-browser.mjs</code> test uses Chromium and Playwright.</p>
+    </section>
+    <section id="training">
+      <div class="eyebrow">06 / Local models</div>
+      <h2>Training</h2>
+      <p>In <code>wireVM-webmeet</code>, use Python 3.12 with NumPy, PyTorch, and safetensors. The first command verifies the data and contracts. The second runs a small CPU check on training and development samples for both models, then exports temporary archives without updating the weights.</p>
+      <pre><code>python3 models/common/training/data.py
+python3 models/train.py
+python3 models/train.py --model toolVSS
+python3 models/train.py --model wireVSS</code></pre>
+      <p>The <a data-source="models/common/training/">shared trainer</a> replays sessions through the JavaScript executor. Python prepares tensors and optimizes the selected network. Test examples remain separate. For a full training run, submit the following command to a GPU worker through pworker with a fresh output directory.</p>
+      <pre><code>python3 models/train.py --fit --device cuda --epochs 3 --out runs/support-01</code></pre>
+      <p>Evaluate development results before replacing released weights. The build uses the archives in each model’s <code>weights/</code> directory and the checksums in <a data-source="models/common/assets/manifest.json">manifest.json</a>.</p>
+    </section>
+    <section id="extending">
+      <div class="eyebrow">07 / Development</div>
+      <h2>Adding a capability</h2>
+      <ol>
+        <li>Pick a unique name. Create matching directories under <code>wireVMTools</code>, <code>datasets</code>, <code>schemas</code>, and <code>worlds</code>. Put reusable infrastructure in <code>common</code>.</li>
+        <li>Declare types, operations, and effects. Export the module from its own <code>index.mjs</code> and register it in <a data-source="wireVMTools/index.mjs">wireVMTools/index.mjs</a>. To disable a module, remove it from the active list. To enable <code>misc</code>, import it and add it to the list.</li>
+        <li>For a new API operation, define its contract and transaction handler. See the <a data-source="tests/modules.test.mjs">extension example</a>. Local checkpoints have fixed operation indices. A new operation needs examples, updated output layers, and retraining.</li>
+        <li>Add tests under the corresponding module and descriptions in both languages in <a data-source="docs/locales/">docs/locales/</a>. Run <code>npm run docs</code>, <code>npm test</code>, then rebuild the demo. The tests check the published inventory against the current menus.</li>
+      </ol>
+      <p>For a new model, implement <code>createStrategy</code> in its own <code>models/&lt;name&gt;/inference.mjs</code>. Register it in <a data-source="models/index.mjs">models/index.mjs</a> and add any required settings to the demo.</p>
+    </section>
+    <footer>wireVM WebMeet · <a href="#overview">Back to top ↑</a></footer>
+  </main>
+</div>
+</body>
+</html>

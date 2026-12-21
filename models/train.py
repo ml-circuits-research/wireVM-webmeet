@@ -7,10 +7,13 @@ from tempfile import TemporaryDirectory
 import torch
 import torch.nn.functional as F
 from safetensors.torch import save_file
-from batches import prepare,Batches
-from data import PIN
-from export import export
-from policy import EditorPolicy
+from common.training.batches import prepare,Batches
+from common.training.data import PIN
+from common.training.export import export
+from toolVSS.training.policy import ToolVSS
+from wireVSS.training.policy import WireVSS
+
+MODELS={model.mode:model for model in (ToolVSS,WireVSS)}
 
 
 def objective(model,batch):
@@ -27,10 +30,9 @@ def run(mode,args,folder):
     menu,arrays=prepare(mode,probe=not args.fit)
     data=Batches(menu,arrays,args.device,args.batch_size)
     del arrays
-    net=EditorPolicy(mode,menu,data.roles).to(args.device)
-    rate=.0016 if mode=='toolVSS' else .0008
+    net=MODELS[mode](menu,data.roles).to(args.device)
     if args.fit:
-        optimizer=torch.optim.AdamW(net.parameters(),lr=rate,weight_decay=.01)
+        optimizer=torch.optim.AdamW(net.parameters(),lr=net.learning_rate,weight_decay=.01)
     for epoch in range(args.epochs if args.fit else 1):
         for dev in (False,True):
             learn=args.fit and not dev
@@ -63,10 +65,11 @@ if __name__=='__main__':
     cli.add_argument('--batch-size',type=int,default=8)
     cli.add_argument('--epochs',type=int,default=1)
     cli.add_argument('--out',type=Path)
+    cli.add_argument('--model',choices=tuple(MODELS),help='Select one local model. Defaults to both.')
     args=cli.parse_args()
     if min(args.batch_size,args.epochs)<1:cli.error('Use positive sizes')
     if args.fit and not args.out:cli.error('Choose a fresh --out folder for fitting')
     if args.fit:args.out.mkdir(parents=True,exist_ok=False)
     with TemporaryDirectory() as tmp:
-        for mode in ['toolVSS','wireVSS']:
+        for mode in ([args.model] if args.model else MODELS):
             run(mode,args,args.out if args.fit else Path(tmp))

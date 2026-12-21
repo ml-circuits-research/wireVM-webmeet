@@ -1,39 +1,12 @@
 """Models over the same live wire memory. All operators and argument domains come from editor contracts."""
-import math
 import torch
 from torch import nn
-import torch.nn.functional as F
 WIDTH=192
 FEATURES=80
-DEPTH=5
-
-class Block(nn.Module):
-    def __init__(self, width, heads):
-        super().__init__()
-        self.ln1, self.ln2 = nn.LayerNorm(width), nn.LayerNorm(width)
-        self.attn = nn.Linear(width, 3 * width)
-        self.proj = nn.Linear(width, width)
-        self.mlp = nn.Sequential(nn.Linear(width, 4 * width), nn.GELU(), nn.Linear(4 * width, width))
-        self.heads = heads
-
-    def forward(self, x, cache=None):
-        """cache: None in training; in generation a list that keeps this block's keys and values, so a new
-        token attends to the earlier ones without computing them again."""
-        b, t, c = x.shape
-        q, k, v = self.attn(self.ln1(x)).split(c, dim=2)
-        q, k, v = (z.view(b, t, self.heads, c // self.heads).transpose(1, 2) for z in (q, k, v))
-        if cache is not None:
-            if cache:
-                k, v = torch.cat([cache[0], k], dim=2), torch.cat([cache[1], v], dim=2)
-            cache[:] = [k, v]
-        y = F.scaled_dot_product_attention(q, k, v, is_causal=t > 1)
-        x = x + self.proj(y.transpose(1, 2).reshape(b, t, c))
-        return x + self.mlp(self.ln2(x))
 
 class EditorPolicy(nn.Module):
-    def __init__(self,mode,catalog,roles):
+    def __init__(self,catalog,roles):
         super().__init__()
-        self.mode=mode
         self.passes=2
         self.messages=nn.Embedding(2*(len(roles)+1),WIDTH)
         nn.init.normal_(self.messages.weight,std=WIDTH**-.5)
@@ -43,17 +16,7 @@ class EditorPolicy(nn.Module):
         self.lexical=nn.Linear(FEATURES,WIDTH)
         self.start=nn.LayerNorm(WIDTH)
         self.keys=nn.Linear(WIDTH,WIDTH)
-        if mode=='wireVSS':
-            self.pos=nn.Embedding(catalog['positions'],WIDTH)
-            nn.init.normal_(self.pos.weight,std=.02)
-            self.blocks=nn.Sequential(*(Block(WIDTH,WIDTH//64) for _ in range(DEPTH)))
-            self.read=nn.LayerNorm(WIDTH)
-        elif mode=='toolVSS':
-            self.project=nn.Sequential(nn.Linear(WIDTH,WIDTH*2),nn.GELU(),nn.Linear(WIDTH*2,WIDTH))
-            self.read=nn.Sequential(nn.LayerNorm(WIDTH*2),nn.Linear(WIDTH*2,WIDTH*2),nn.GELU(),
-                                    nn.Linear(WIDTH*2,WIDTH),nn.LayerNorm(WIDTH))
-        else:
-            raise ValueError(mode)
+        self.configure(catalog)
         slots=catalog['slots']
         self.constants=catalog['constants']
         self.arity=max(map(len,slots))
@@ -69,25 +32,12 @@ class EditorPolicy(nn.Module):
         words=self.words(terms).sum(-2)*n
         return self.start(self.lexical(words)+self.bundle(vectors.float()*n))
 
-    def represent(self,table,ids):
-        w=table[ids]
-        if self.mode=='wireVSS':
-            pos=torch.arange(w.shape[1],device=ids.device)
-            h=self.blocks(w+self.pos(pos))
-            return self.read(h),h
-        # toolVSS uses a set of bound features plus the current decision marker.
-        summed=self.project(w).float().cumsum(1)
-        norm=torch.arange(1,w.shape[1]+1,device=w.device).float().rsqrt()
-        return self.read(torch.cat([summed*norm[None,:,None],w],-1)),w
-
     def forward(self,table,inputs,types,batch,steps,actions=None):
         ids,graph=inputs
         constants=table[1:self.constants+1].expand(len(batch),-1,-1)
         x=propagate(torch.cat((constants,table[ids[batch]]),dim=1),graph,self.messages,self.passes)
-        # Reuse the two native policies with a decision-specific embedding table.
         rep=x[:,self.constants:]
-        local=torch.arange(rep.shape[0]*rep.shape[1],device=rep.device).view(rep.shape[:2])
-        features,wires=self.represent(rep.flatten(0,1),local)
+        features,wires=self.represent(rep)
         rows=torch.arange(len(steps),device=rep.device)
         state=features[rows,steps]
         ops=self.op(state)

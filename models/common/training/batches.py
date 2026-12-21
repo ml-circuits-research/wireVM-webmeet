@@ -7,7 +7,7 @@ from itertools import islice
 import numpy as np
 import torch
 
-from data import HERE,training_groups
+from .data import HERE,training_groups
 
 
 def read(child):

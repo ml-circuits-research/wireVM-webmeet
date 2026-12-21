@@ -7,7 +7,7 @@ import {begin} from '../common/vm.mjs'
 import {activeMemory} from '../common/state.mjs'
 import {checkDeclaredEffect} from '../common/tool-contract.mjs'
 import {validateWire} from '../common/sop-world-instance.mjs'
-import {constantFeatures} from '../../models/vss/encoder.mjs'
+import {constantFeatures} from '../../models/common/encoder.mjs'
 
 const need=(ok,why)=>{if(!ok)throw Error(why)}
 const callWire=({type,args},id)=>wire(id,type,...Object.entries(args).map(([k,v])=>ref(k,v)))

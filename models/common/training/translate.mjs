@@ -1,11 +1,11 @@
 // Translation may inspect verified labels. Execution and matching do not receive
 // old calls, outcomes, gold states or the remainder of the new program.
-import {begin,parseProgram} from '../../wireVMTools/common/vm.mjs'
-import {dump,restore} from '../../wireVMTools/common/state.mjs'
-import {get,serialize,ref,wire} from '../../wireVMTools/common/wires.mjs'
-import {open} from '../../wireVMTools/profiling/frames.mjs'
-import {parse} from '../../wireVMTools/common/parser.mjs'
-import {reading} from '../../wireVMTools/common/wires.mjs'
+import {begin,parseProgram} from '../../../wireVMTools/common/vm.mjs'
+import {dump,restore} from '../../../wireVMTools/common/state.mjs'
+import {get,serialize,ref,wire} from '../../../wireVMTools/common/wires.mjs'
+import {open} from '../../../wireVMTools/profiling/frames.mjs'
+import {parse} from '../../../wireVMTools/common/parser.mjs'
+import {reading} from '../../../wireVMTools/common/wires.mjs'
 
 export const decode=sop=>parse(sop,{ordered:true})
 export const sentences=sop=>sop.split(' || ').map(x=>reading(decode,x))
