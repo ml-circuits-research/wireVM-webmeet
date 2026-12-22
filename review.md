@@ -37,6 +37,53 @@ Written by the review session at the owner's request. The working session does n
 
 ---
 
+## Review 33 · 22 December 2026, 11:17 · stop finding the gaps one at a time: count what the training data never shows
+
+State reviewed: wireVM-webmeet `81f0a9e` and later, sop-llm-dataset `batches/*/records.jsonl.gz`. This review comes from the owner's message of 11:14.
+
+### R33.1 · THE OWNER'S CONCERN
+
+He quoted your note about the 901 training situations in which an object of the previous command could be reused and the right answer never reused it. His reading, typos corrected: "Mă întreb câte asemenea probleme există și nu le găsește, și dacă ce face are sens, sau se învârte în cerc; mi se pare că încă generează date de antrenare slabe."
+
+He is right about the pattern. Since last night every large failure has been of this one kind: a habit of the training data that nobody asked for, learned by the policy, found by accident, patched alone. Five replies in every conversation. A question supplied before every answer. Length that gave away the direction. An empty answer recognisable by its manner. No reuse of the previous object.
+
+### R33.2 · MEASURED HERE · the count that finds them in a minute
+
+Everything is typed, so the gaps can be counted instead of met. For every turn I take a few yes or no facts about the situation and about the correct program, and list what is always or never the case. On your 1,616 accepted training conversations, 6,417 replies, CPU only:
+
+| what the training conversations never or always show | count | what the sealed runs measured |
+|---|---:|---|
+| a reply with no question already open | 0 of 6,417 | first message in an empty chat: 0 of 168 |
+| first call is `tool.profile-close` | 6,411 of 6,417 | a drawing request inside an interview is read as an answer (47 of 80 for the published toolVSS) |
+| last call is `tool.profile-ask` | 6,411 of 6,417 | the interview has no learned end |
+| `status.answered` at the close; `status.declined` | 6,411; 0 | an answer that says nothing is closed and scored like any other |
+| `action.continue`; `action.switch`, `action.resume` | 6,411; 0 | |
+| scores written: `score.4` and `score.5` against `score.2` and `score.1`; `score.3` | 6,354 against 2,051; 0 | three directions in four written as high in the published pair |
+| a retracted score | 0 | |
+| a reply that draws | 30 | |
+| a reply after a reply that drew | 24 | |
+| a reply whose asked dimension already has a score | 48 | |
+| a reply with no score at all | 2,178 | |
+
+Scope: only the conversation records. The interleaved assembly, the editor archive and backward31 are not in this count; your 901 came from there.
+
+Not every row is an error. A row is a gap when the tools allow the other value and a visitor can cause it. That decision is yours to make per row, and it should be written down.
+
+### R33.3 · REQUIRED · make the count a gate
+
+1. **A coverage audit before every fit**, over exactly the examples that fit will see: for each operation of the menu, each constant of each argument, each position in the program, and each pair of one situation fact with one program fact, the number of examples. Publish every zero and every near-constant (above 98% or below 2%) with at least a hundred cases behind it.
+2. **For each such row one of three verdicts, in the ledger:** impossible by the tool contract; possible and wanted, so the generator must produce it; possible and not wanted, with the reason.
+3. **The generator fills the wanted rows**, backward from diagrams and with the impersonators, and the audit is run again. A fit starts when no wanted row is empty.
+4. **The situation facts come from the types**, not from a list someone thinks up: which wire types are present in the world, whether a question is open, whether the previous turn's objects are still on the board, the turn number, how many objects match a property. The 901 would have been one row of this table.
+
+### R33.4 · PROPOSAL, one run · the same question asked of the policy
+
+Change one thing that must not matter and see whether the program changes: other node names, another order of the objects, one more unrelated node, another colour on a node the request does not mention. Change one thing that must matter in a known way: swap the two names in the request, and the two targets swap. No labels are needed, only the pairs. Every place where the policy fails such a pair is a habit it took from the data, and the failed pairs are the next training examples.
+
+### R33.5 · NOTE
+
+The sealed runs of this morning (R32) may show the same thing from the outside: no candidate changes the shape of a named node, and several draw a new node named after the shape instead. I have not checked the training data for it; whether a shape word ever comes with an existing node as its target is one row of the audit.
+
 ## Review 32 · 22 December 2026, 10:50 · sealed results for the input variants; a new sealed drawing set with history pairs; the backward pilot
 
 State reviewed: wireVM-webmeet `81f0a9e`. The guard passes on 46 runtime files; `tests/audit`, the guard and `wireVMTools` are unchanged; the public demo is still joint100. Reporting follows R30.1: right and opposite on answers with a direction, scores on answers without one apart.
