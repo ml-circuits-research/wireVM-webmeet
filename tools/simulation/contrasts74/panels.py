@@ -14,7 +14,7 @@ scripts = n/'scripts/context'
 sim = w/'tools/simulation'
 sha = lambda b: hashlib.sha256(b).hexdigest()
 stage,suite,*options = sys.argv[1:]
-assert stage in ('reading77','order74')
+assert stage in ('reading77','order74','segments81')
 assert suite in ('cases','transfer','diagram','knowledge','replies','train')
 assert (len(options)==3)==(suite=='train')
 key='wireVSS-mass38-'+stage+'-731'

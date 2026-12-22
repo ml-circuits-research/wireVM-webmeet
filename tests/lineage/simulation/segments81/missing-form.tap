@@ -1,0 +1,1168 @@
+npm notice run test
+npm notice run npm run audit && node --test "tests/**/*.test.mjs" && node scripts/catalog.mjs --check
+npm notice run audit
+npm notice run node tools/rejection-schema.mjs --check && node tools/lookup-book.mjs --check && python3 tools/check-collections.py && node --expose-internals tools/check-tool-inputs.mjs && node tools/check-schemas.mjs && python3 tools/check-world-boundaries.py
+Verified the diagram vocabulary, observation fields and drawing effects.
+Literal collections match the frozen inventory. Separate policy entries are recorded, not approved for VSS.
+Checked request parameters, extensions, imports and literal patterns in 62 runtime files.
+36 schemas, 210 types, 211 validated example wires
+65 library modules, 333 export names, 20 reviewed overlaps
+TAP version 13
+# Subtest: contiguous key storage preserves dot order, read-only memory and truncation
+ok 1 - contiguous key storage preserves dot order, read-only memory and truncation
+  ---
+  duration_ms: 351.97587
+  type: 'test'
+  ...
+# Subtest: one writer owns each plan and the final packet holds only the remaining plans
+ok 2 - one writer owns each plan and the final packet holds only the remaining plans
+  ---
+  duration_ms: 1.880196
+  type: 'test'
+  ...
+# Subtest: dispatch is reserved even when no output exists yet
+ok 3 - dispatch is reserved even when no output exists yet
+  ---
+  duration_ms: 1.09805
+  type: 'test'
+  ...
+# Subtest: the experimental projection keeps all prior literals and offers connected siblings with evidence
+ok 4 - the experimental projection keeps all prior literals and offers connected siblings with evidence
+  ---
+  duration_ms: 11.293749
+  type: 'test'
+  ...
+# Subtest: no extra span bridges disjoint clauses, negated relations or sentences
+ok 5 - no extra span bridges disjoint clauses, negated relations or sentences
+  ---
+  duration_ms: 4.844297
+  type: 'test'
+  ...
+# Subtest: the English and Romanian guides expose the same sections, commands and source links
+ok 6 - the English and Romanian guides expose the same sections, commands and source links
+  ---
+  duration_ms: 32.813711
+  type: 'test'
+  ...
+# Subtest: the language policy sees only current spellings and committed state
+ok 7 - the language policy sees only current spellings and committed state
+  ---
+  duration_ms: 7.184413
+  type: 'test'
+  ...
+# Subtest: copyable handles have reader evidence even with no semantic encoder hints
+ok 8 - copyable handles have reader evidence even with no semantic encoder hints
+  ---
+  duration_ms: 5.764491
+  type: 'test'
+  ...
+# Subtest: a board ID cannot masquerade as a syntax member or the source of a pronoun
+ok 9 - a board ID cannot masquerade as a syntax member or the source of a pronoun
+  ---
+  duration_ms: 3.023398
+  type: 'test'
+  ...
+# Subtest: a full label takes priority over a property, without hiding duplicate names
+ok 10 - a full label takes priority over a property, without hiding duplicate names
+  ---
+  duration_ms: 4.4182
+  type: 'test'
+  ...
+# Subtest: new training lookups require evidence from the right role
+ok 11 - new training lookups require evidence from the right role
+  ---
+  duration_ms: 15.696158
+  type: 'test'
+  ...
+# Subtest: nominal subgroups retain the original values and never cross nominal boundaries
+ok 12 - nominal subgroups retain the original values and never cross nominal boundaries
+  ---
+  duration_ms: 2.559396
+  type: 'test'
+  ...
+# Subtest: no legacy text interpreter is registered with the support assistant
+ok 13 - no legacy text interpreter is registered with the support assistant
+  ---
+  duration_ms: 1.589571
+  type: 'test'
+  ...
+# Subtest: VSS predictions have no dependency on the raw message
+ok 14 - VSS predictions have no dependency on the raw message
+  ---
+  duration_ms: 3375.345036
+  type: 'test'
+  ...
+# Subtest: the API prompt can see text but an extension receives only its transaction and structured inputs
+ok 15 - the API prompt can see text but an extension receives only its transaction and structured inputs
+  ---
+  duration_ms: 810.359271
+  type: 'test'
+  ...
+# Subtest: draw-list requires explicit, unambiguous coordination in the syntax wires
+ok 16 - draw-list requires explicit, unambiguous coordination in the syntax wires
+  ---
+  duration_ms: 1.641027
+  type: 'test'
+  ...
+# Subtest: toolVSS retains its verified release contract and accepts optional connector fields
+ok 17 - toolVSS retains its verified release contract and accepts optional connector fields
+  ---
+  duration_ms: 1881.341903
+  type: 'test'
+  ...
+# Subtest: wireVSS retains its verified release contract and accepts optional connector fields
+ok 18 - wireVSS retains its verified release contract and accepts optional connector fields
+  ---
+  duration_ms: 1119.504468
+  type: 'test'
+  ...
+# Subtest: toolVSS validates the actual position table before using a larger window
+ok 19 - toolVSS validates the actual position table before using a larger window
+  ---
+  duration_ms: 4283.554413
+  type: 'test'
+  ...
+# Subtest: wireVSS validates the actual position table before using a larger window
+ok 20 - wireVSS validates the actual position table before using a larger window
+  ---
+  duration_ms: 2570.467054
+  type: 'test'
+  ...
+# Subtest: operators and quoted titles keep their spelling in the portable copy domain
+ok 21 - operators and quoted titles keep their spelling in the portable copy domain
+  ---
+  duration_ms: 22.399531
+  type: 'test'
+  ...
+# Subtest: a connected pair of wires cannot supply a phrase that skips a word
+ok 22 - a connected pair of wires cannot supply a phrase that skips a word
+  ---
+  duration_ms: 1.112594
+  type: 'test'
+  ...
+# Subtest: round trip keeps order, interleaved slots, inverse links and UTF-8 values
+ok 23 - round trip keeps order, interleaved slots, inverse links and UTF-8 values
+  ---
+  duration_ms: 4.930057
+  type: 'test'
+  ...
+# Subtest: atomic scopes reject foreign edits and dangling or ill-typed links
+ok 24 - atomic scopes reject foreign edits and dangling or ill-typed links
+  ---
+  duration_ms: 1.582067
+  type: 'test'
+  ...
+# Subtest: isolated menus and one published revision beyond twelve arrows
+ok 25 - isolated menus and one published revision beyond twelve arrows
+  ---
+  duration_ms: 392.314859
+  type: 'test'
+  ...
+# Subtest: direction, parallel edges and idempotent repeat, including incoming and mutual
+ok 26 - direction, parallel edges and idempotent repeat, including incoming and mutual
+  ---
+  duration_ms: 143.730834
+  type: 'test'
+  ...
+# Subtest: Short straight lines, centred elbows and distinct ports after movement
+ok 27 - Short straight lines, centred elbows and distinct ports after movement
+  ---
+  duration_ms: 20.276375
+  type: 'test'
+  ...
+# Subtest: A hundred moving scenes keep each orthogonal segment outside unrelated boxes
+ok 28 - A hundred moving scenes keep each orthogonal segment outside unrelated boxes
+  ---
+  duration_ms: 573.457028
+  type: 'test'
+  ...
+# Subtest: Endpoint controls survive SOP, including all markers, reset and reverse
+ok 29 - Endpoint controls survive SOP, including all markers, reset and reverse
+  ---
+  duration_ms: 24.250398
+  type: 'test'
+  ...
+# Subtest: every selected tool has a current schema and return contract
+ok 30 - every selected tool has a current schema and return contract
+  ---
+  duration_ms: 1.248866
+  type: 'test'
+  ...
+# Subtest: reject dangling arguments and references to the wrong type, even when the ID exists
+ok 31 - reject dangling arguments and references to the wrong type, even when the ID exists
+  ---
+  duration_ms: 0.542257
+  type: 'test'
+  ...
+# Subtest: a malformed provider result rolls back an earlier valid edit and ends the transaction
+ok 32 - a malformed provider result rolls back an earlier valid edit and ends the transaction
+  ---
+  duration_ms: 4.384584
+  type: 'test'
+  ...
+# Subtest: writes to a shared scope preserve identity and the original graph on failure
+ok 33 - writes to a shared scope preserve identity and the original graph on failure
+  ---
+  duration_ms: 0.609793
+  type: 'test'
+  ...
+# Subtest: a tool must publish the whole changed object and its current revision
+ok 34 - a tool must publish the whole changed object and its current revision
+  ---
+  duration_ms: 1.575779
+  type: 'test'
+  ...
+# Subtest: a sole identified node becomes a typed reference for the next turn without a drawing revision
+ok 35 - a sole identified node becomes a typed reference for the next turn without a drawing revision
+  ---
+  duration_ms: 59.138784
+  type: 'test'
+  ...
+# Subtest: a lookup does not steal an explicit choice, resolve a tie or change the same-turn reference
+ok 36 - a lookup does not steal an explicit choice, resolve a tie or change the same-turn reference
+  ---
+  duration_ms: 19.526549
+  type: 'test'
+  ...
+# Subtest: position from the end uses geometry, preserves ties and ignores object insertion order
+ok 37 - position from the end uses geometry, preserves ties and ignores object insertion order
+  ---
+  duration_ms: 3.075606
+  type: 'test'
+  ...
+# Subtest: strict labels and ambiguous matches are preserved without a guess
+ok 38 - strict labels and ambiguous matches are preserved without a guess
+  ---
+  duration_ms: 8.726641
+  type: 'test'
+  ...
+# Subtest: a missing hint can use remaining constraints and report discarded tokens
+ok 39 - a missing hint can use remaining constraints and report discarded tokens
+  ---
+  duration_ms: 12.801945
+  type: 'test'
+  ...
+# Subtest: word overlap preserves the best tie and never matches zero words
+ok 40 - word overlap preserves the best tie and never matches zero words
+  ---
+  duration_ms: 1.784387
+  type: 'test'
+  ...
+# Subtest: the real executor exposes the guess without editing the scene
+ok 41 - the real executor exposes the guess without editing the scene
+  ---
+  duration_ms: 16.711712
+  type: 'test'
+  ...
+# Subtest: a failed arrow preserves a new node and the next independent edit, one undo for the turn
+ok 42 - a failed arrow preserves a new node and the next independent edit, one undo for the turn
+  ---
+  duration_ms: 59.082224
+  type: 'test'
+  ...
+# Subtest: validation after a proposal leaves no provisional handle and skips only explicit dependencies
+ok 43 - validation after a proposal leaves no provisional handle and skips only explicit dependencies
+  ---
+  duration_ms: 14.116491
+  type: 'test'
+  ...
+# Subtest: a failed lookup supplies no editable handle and cannot block unrelated calls
+ok 44 - a failed lookup supplies no editable handle and cannot block unrelated calls
+  ---
+  duration_ms: 14.539084
+  type: 'test'
+  ...
+# Subtest: the policy can write a profile score, fail a drawing and still draw a node
+ok 45 - the policy can write a profile score, fail a drawing and still draw a node
+  ---
+  duration_ms: 7.428334
+  type: 'test'
+  ...
+# Subtest: no completed call leaves the session untouched
+ok 46 - no completed call leaves the session untouched
+  ---
+  duration_ms: 3.161862
+  type: 'test'
+  ...
+# Subtest: a decoder without a valid argument reports the interruption and keeps the prefix without a fake STOP
+ok 47 - a decoder without a valid argument reports the interruption and keeps the prefix without a fake STOP
+  ---
+  duration_ms: 8.782193
+  type: 'test'
+  ...
+# Subtest: the same value slot supports descriptors, whole names and intersecting hints
+ok 48 - the same value slot supports descriptors, whole names and intersecting hints
+  ---
+  duration_ms: 15.47499
+  type: 'test'
+  ...
+# Subtest: filter first and rank by coordinates, preserving ties and underspecification
+ok 49 - filter first and rank by coordinates, preserving ties and underspecification
+  ---
+  duration_ms: 3.019958
+  type: 'test'
+  ...
+# Subtest: relative lookup accepts a named anchor, a selected object, or another description
+ok 50 - relative lookup accepts a named anchor, a selected object, or another description
+  ---
+  duration_ms: 1.553635
+  type: 'test'
+  ...
+# Subtest: typed group and connector descriptions use their real kinds
+ok 51 - typed group and connector descriptions use their real kinds
+  ---
+  duration_ms: 0.86397
+  type: 'test'
+  ...
+# Subtest: relation values are SOP pointers, selected explicitly, with per-result basis on the real wire
+ok 52 - relation values are SOP pointers, selected explicitly, with per-result basis on the real wire
+  ---
+  duration_ms: 22.36409
+  type: 'test'
+  ...
+# Subtest: the typed size setting uses the same case normalization as other categorical properties
+ok 53 - the typed size setting uses the same case normalization as other categorical properties
+  ---
+  duration_ms: 1.204899
+  type: 'test'
+  ...
+# Subtest: the same bare comparative increases even a huge node, but an explicit preset is fixed
+ok 54 - the same bare comparative increases even a huge node, but an explicit preset is fixed
+  ---
+  duration_ms: 41.670416
+  type: 'test'
+  ...
+# Subtest: the target binds the measure to its section, independently of call order
+ok 55 - the target binds the measure to its section, independently of call order
+  ---
+  duration_ms: 14.401291
+  type: 'test'
+  ...
+# Subtest: opposing cues, a negation and a conflicting typed direction require clarification
+ok 56 - opposing cues, a negation and a conflicting typed direction require clarification
+  ---
+  duration_ms: 9.684627
+  type: 'test'
+  ...
+# Subtest: relative and exact dimensions obey equal-side and range checks
+ok 57 - relative and exact dimensions obey equal-side and range checks
+  ---
+  duration_ms: 93.77285
+  type: 'test'
+  ...
+# Subtest: an unrelated action and an empty decision sequence never resize a node
+ok 58 - an unrelated action and an empty decision sequence never resize a node
+  ---
+  duration_ms: 8.565425
+  type: 'test'
+  ...
+# Subtest: a relation may reverse the supplied pair and never adds another endpoint
+ok 59 - a relation may reverse the supplied pair and never adds another endpoint
+  ---
+  duration_ms: 4.407448
+  type: 'test'
+  ...
+# Subtest: coordinated endpoints have independent syntax attachments
+ok 60 - coordinated endpoints have independent syntax attachments
+  ---
+  duration_ms: 4.788825
+  type: 'test'
+  ...
+# Subtest: a direction marker inside a quotation, or attached only to a third node, is silent
+ok 61 - a direction marker inside a quotation, or attached only to a third node, is silent
+  ---
+  duration_ms: 0.573873
+  type: 'test'
+  ...
+# Subtest: a closed property value can correct its type while preserving the target and the hint
+ok 62 - a closed property value can correct its type while preserving the target and the hint
+  ---
+  duration_ms: 5.408458
+  type: 'test'
+  ...
+# Subtest: fill uses its own colour, without treating Red in Red Oak as a second value
+ok 63 - fill uses its own colour, without treating Red in Red Oak as a second value
+  ---
+  duration_ms: 1.078034
+  type: 'test'
+  ...
+# Subtest: ambiguous surfaces do not trigger a question or discard the model hint
+ok 64 - ambiguous surfaces do not trigger a question or discard the model hint
+  ---
+  duration_ms: 2.844229
+  type: 'test'
+  ...
+# Subtest: only a strong contradiction triggers a property question
+ok 65 - only a strong contradiction triggers a property question
+  ---
+  duration_ms: 1.922372
+  type: 'test'
+  ...
+# Subtest: a linked nominal or quoted label is copied in full and other mentions are left alone
+ok 66 - a linked nominal or quoted label is copied in full and other mentions are left alone
+  ---
+  duration_ms: 1.196994
+  type: 'test'
+  ...
+# Subtest: a lookup cannot borrow an unrelated nominal from the rest of a remark
+ok 67 - a lookup cannot borrow an unrelated nominal from the rest of a remark
+  ---
+  duration_ms: 8.562977
+  type: 'test'
+  ...
+# Subtest: switches never select a new operation
+ok 68 - switches never select a new operation
+  ---
+  duration_ms: 2.130612
+  type: 'test'
+  ...
+# Subtest: node aliases and positional modifiers retain coordinate ordering
+ok 69 - node aliases and positional modifiers retain coordinate ordering
+  ---
+  duration_ms: 9.990003
+  type: 'test'
+  ...
+# Subtest: unknown qualifiers, collisions and ties still prevent a unique selection
+ok 70 - unknown qualifiers, collisions and ties still prevent a unique selection
+  ---
+  duration_ms: 11.690279
+  type: 'test'
+  ...
+# Subtest: immediate identical refusal interrupts the live decoder and keeps successful edits
+ok 71 - immediate identical refusal interrupts the live decoder and keeps successful edits
+  ---
+  duration_ms: 55.105033
+  type: 'test'
+  ...
+# Subtest: two rejections and no success report the interrupted position without changing state
+ok 72 - two rejections and no success report the interrupted position without changing state
+  ---
+  duration_ms: 5.90606
+  type: 'test'
+  ...
+# Subtest: different arguments, a real STOP, or an intervening success do not trigger interruption
+ok 73 - different arguments, a real STOP, or an intervening success do not trigger interruption
+  ---
+  duration_ms: 19.592437
+  type: 'test'
+  ...
+# Subtest: a precomputed program keeps its independent suffix
+ok 74 - a precomputed program keeps its independent suffix
+  ---
+  duration_ms: 19.170757
+  type: 'test'
+  ...
+# Subtest: repeated nominals retain distinct positions and clauses stop at coordination
+ok 75 - repeated nominals retain distinct positions and clauses stop at coordination
+  ---
+  duration_ms: 1.837012
+  type: 'test'
+  ...
+# Subtest: SOP nominal extensions include attached prepositional groups and stop at a boundary
+ok 76 - SOP nominal extensions include attached prepositional groups and stop at a boundary
+  ---
+  duration_ms: 0.354369
+  type: 'test'
+  ...
+# Subtest: every selectable segment points back to the exact SOP attachments
+not ok 77 - every selectable segment points back to the exact SOP attachments
+  ---
+  duration_ms: 3.516342
+  type: 'test'
+  location: '/home/salboaie/work/sopworlds/wireVM-webmeet/tests/diagram/segments81.test.mjs:47:1'
+  failureType: 'testCodeFailure'
+  error: 'Missing field form'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    require (file:///home/salboaie/work/sopworlds/wireVM-webmeet/wireVMTools/common/sop-world-instance.mjs:46:49)
+    validateWire (file:///home/salboaie/work/sopworlds/wireVM-webmeet/wireVMTools/common/sop-world-instance.mjs:80:94)
+    checkLinks (file:///home/salboaie/work/sopworlds/wireVM-webmeet/wireVMTools/common/tool-contract.mjs:41:5)
+    begin (file:///home/salboaie/work/sopworlds/wireVM-webmeet/wireVMTools/common/vm.mjs:84:3)
+    open (file:///home/salboaie/work/sopworlds/wireVM-webmeet/wireVMTools/profiling/frames.mjs:100:12)
+    request (file:///home/salboaie/work/sopworlds/wireVM-webmeet/wireVMTools/common/inference.mjs:11:18)
+    TestContext.<anonymous> (file:///home/salboaie/work/sopworlds/wireVM-webmeet/tests/diagram/segments81.test.mjs:48:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+  ...
+# Subtest: the same typed operation resolves only the segment actually selected by the policy
+not ok 78 - the same typed operation resolves only the segment actually selected by the policy
+  ---
+  duration_ms: 1.273954
+  type: 'test'
+  location: '/home/salboaie/work/sopworlds/wireVM-webmeet/tests/diagram/segments81.test.mjs:60:1'
+  failureType: 'testCodeFailure'
+  error: 'Missing field form'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    require (file:///home/salboaie/work/sopworlds/wireVM-webmeet/wireVMTools/common/sop-world-instance.mjs:46:49)
+    validateWire (file:///home/salboaie/work/sopworlds/wireVM-webmeet/wireVMTools/common/sop-world-instance.mjs:80:94)
+    checkLinks (file:///home/salboaie/work/sopworlds/wireVM-webmeet/wireVMTools/common/tool-contract.mjs:41:5)
+    begin (file:///home/salboaie/work/sopworlds/wireVM-webmeet/wireVMTools/common/vm.mjs:84:3)
+    open (file:///home/salboaie/work/sopworlds/wireVM-webmeet/wireVMTools/profiling/frames.mjs:100:12)
+    request (file:///home/salboaie/work/sopworlds/wireVM-webmeet/wireVMTools/common/inference.mjs:11:18)
+    TestContext.<anonymous> (file:///home/salboaie/work/sopworlds/wireVM-webmeet/tests/diagram/segments81.test.mjs:65:19)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+  ...
+# Subtest: an ordinary literal remains an ordinary literal and an unselected segment has no effect
+not ok 79 - an ordinary literal remains an ordinary literal and an unselected segment has no effect
+  ---
+  duration_ms: 1.380563
+  type: 'test'
+  location: '/home/salboaie/work/sopworlds/wireVM-webmeet/tests/diagram/segments81.test.mjs:74:1'
+  failureType: 'testCodeFailure'
+  error: 'Missing field form'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    require (file:///home/salboaie/work/sopworlds/wireVM-webmeet/wireVMTools/common/sop-world-instance.mjs:46:49)
+    validateWire (file:///home/salboaie/work/sopworlds/wireVM-webmeet/wireVMTools/common/sop-world-instance.mjs:80:94)
+    checkLinks (file:///home/salboaie/work/sopworlds/wireVM-webmeet/wireVMTools/common/tool-contract.mjs:41:5)
+    begin (file:///home/salboaie/work/sopworlds/wireVM-webmeet/wireVMTools/common/vm.mjs:84:3)
+    open (file:///home/salboaie/work/sopworlds/wireVM-webmeet/wireVMTools/profiling/frames.mjs:100:12)
+    request (file:///home/salboaie/work/sopworlds/wireVM-webmeet/wireVMTools/common/inference.mjs:11:18)
+    TestContext.<anonymous> (file:///home/salboaie/work/sopworlds/wireVM-webmeet/tests/diagram/segments81.test.mjs:77:17)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+  ...
+# Subtest: a selected short reference needs a remembered target and preserves label ambiguity
+ok 80 - a selected short reference needs a remembered target and preserves label ambiguity
+  ---
+  duration_ms: 9.114562
+  type: 'test'
+  ...
+# Subtest: public answers cite a real record and keep personal memory empty
+ok 81 - public answers cite a real record and keep personal memory empty
+  ---
+  duration_ms: 182.795484
+  type: 'test'
+  ...
+# Subtest: an unavailable batch cannot supply evidence
+ok 82 - an unavailable batch cannot supply evidence
+  ---
+  duration_ms: 5.191178
+  type: 'test'
+  ...
+# Subtest: tampering with a catalog file fails verification
+ok 83 - tampering with a catalog file fails verification
+  ---
+  duration_ms: 10.899317
+  type: 'test'
+  ...
+# Subtest: live board construction preserves current IDs, explicit arrangements and moved objects
+ok 84 - live board construction preserves current IDs, explicit arrangements and moved objects
+  ---
+  duration_ms: 5.158058
+  type: 'test'
+  ...
+# Subtest: the shared simulation starts like the browser and keeps speech after an edit, undo and profile question
+ok 85 - the shared simulation starts like the browser and keeps speech after an edit, undo and profile question
+  ---
+  duration_ms: 5031.151516
+  type: 'test'
+  ...
+# Subtest: previous object includes a new node, excludes bystanders and survives a branch boundary
+ok 86 - previous object includes a new node, excludes bystanders and survives a branch boundary
+  ---
+  duration_ms: 5.617291
+  type: 'test'
+  ...
+# Subtest: a drawing between question and answer preserves the distinction between open and closed
+ok 87 - a drawing between question and answer preserves the distinction between open and closed
+  ---
+  duration_ms: 0.751729
+  type: 'test'
+  ...
+# Subtest: original coverage preserves zeros, denominators, argument constants and STOP positions
+ok 88 - original coverage preserves zeros, denominators, argument constants and STOP positions
+  ---
+  duration_ms: 136.580404
+  type: 'test'
+  ...
+# Subtest: paired coverage preserves zeros, denominators, argument constants and STOP positions
+ok 89 - paired coverage preserves zeros, denominators, argument constants and STOP positions
+  ---
+  duration_ms: 132.747004
+  type: 'test'
+  ...
+# Subtest: extended coverage preserves zeros, denominators, argument constants and STOP positions
+ok 90 - extended coverage preserves zeros, denominators, argument constants and STOP positions
+  ---
+  duration_ms: 169.630035
+  type: 'test'
+  ...
+# Subtest: all coverage preserves zeros, denominators, argument constants and STOP positions
+ok 91 - all coverage preserves zeros, denominators, argument constants and STOP positions
+  ---
+  duration_ms: 97.793418
+  type: 'test'
+  ...
+# Subtest: presence ignores the menu, the reading, appended execution and repeated IDs
+ok 92 - presence ignores the menu, the reading, appended execution and repeated IDs
+  ---
+  duration_ms: 0.976578
+  type: 'test'
+  ...
+# Subtest: metadata must explicitly opt in with a matching class and output count
+ok 93 - metadata must explicitly opt in with a matching class and output count
+  ---
+  duration_ms: 0.191393
+  type: 'test'
+  ...
+# Subtest: every required argument must have some candidate, including constants
+ok 94 - every required argument must have some candidate, including constants
+  ---
+  duration_ms: 2.130756
+  type: 'test'
+  ...
+# Subtest: the choice marker cannot supply an argument
+ok 95 - the choice marker cannot supply an argument
+  ---
+  duration_ms: 1.43277
+  type: 'test'
+  ...
+# Subtest: all original training packs have one disposition and every installed drawing and profiling operation still occurs
+ok 96 - all original training packs have one disposition and every installed drawing and profiling operation still occurs
+  ---
+  duration_ms: 3.635095
+  type: 'test'
+  ...
+# Subtest: all retained pre-existing object slots have a distinct earlier search receipt
+ok 97 - all retained pre-existing object slots have a distinct earlier search receipt
+  ---
+  duration_ms: 596.686817
+  type: 'test'
+  ...
+# Subtest: Cumulative scores retain each index and role only inside the active request
+ok 98 - Cumulative scores retain each index and role only inside the active request
+  ---
+  duration_ms: 6.202268
+  type: 'test'
+  ...
+# Subtest: Scoring an alternative has no side effects and retains the two previous link channels
+ok 99 - Scoring an alternative has no side effects and retains the two previous link channels
+  ---
+  duration_ms: 0.569953
+  type: 'test'
+  ...
+# Subtest: Other archive modes receive no mutable count channel
+ok 100 - Other archive modes receive no mutable count channel
+  ---
+  duration_ms: 3.089158
+  type: 'test'
+  ...
+# Subtest: Position rows align with numeric occurrences and references in both directions
+ok 101 - Position rows align with numeric occurrences and references in both directions
+  ---
+  duration_ms: 1.280994
+  type: 'test'
+  ...
+# Subtest: The trained weights alone set the direction of the relative order feature
+ok 102 - The trained weights alone set the direction of the relative order feature
+  ---
+  duration_ms: 3.273622
+  type: 'test'
+  ...
+# Subtest: An opt-in learned link can reward or penalize address reuse and never masks a choice
+ok 103 - An opt-in learned link can reward or penalize address reuse and never masks a choice
+  ---
+  duration_ms: 5.406555
+  type: 'test'
+  ...
+# Subtest: misc can be removed without changing checkpoint indices or allowing disabled calls
+ok 104 - misc can be removed without changing checkpoint indices or allowing disabled calls
+  ---
+  duration_ms: 2686.061979
+  type: 'test'
+  ...
+# Subtest: catalogue replies run only with misc and do not add profile facts
+ok 105 - catalogue replies run only with misc and do not add profile facts
+  ---
+  duration_ms: 627.746828
+  type: 'test'
+  ...
+# Subtest: an unconfigured profile provider cannot initiate a request
+ok 106 - an unconfigured profile provider cannot initiate a request
+  ---
+  duration_ms: 0.978514
+  type: 'test'
+  ...
+# Subtest: both provider formats select a single profile turn without sending private or historical state
+ok 107 - both provider formats select a single profile turn without sending private or historical state
+  ---
+  duration_ms: 22.725564
+  type: 'test'
+  ...
+# Subtest: handoff, boundaries and redirection cannot smuggle observations or free text
+ok 108 - handoff, boundaries and redirection cannot smuggle observations or free text
+  ---
+  duration_ms: 1.772323
+  type: 'test'
+  ...
+# Subtest: unattributed, ambiguous, invented and incomplete evidence stays out of the profile
+ok 109 - unattributed, ambiguous, invented and incomplete evidence stays out of the profile
+  ---
+  duration_ms: 4.326681
+  type: 'test'
+  ...
+# Subtest: invalid types, conflicting observations and non-profile tools fail without returning arbitrary payloads
+ok 110 - invalid types, conflicting observations and non-profile tools fail without returning arbitrary payloads
+  ---
+  duration_ms: 2.399301
+  type: 'test'
+  ...
+# Subtest: truncation, parallel proposals and cancellation leave nothing to apply
+ok 111 - truncation, parallel proposals and cancellation leave nothing to apply
+  ---
+  duration_ms: 1.00653
+  type: 'test'
+  ...
+# Subtest: every declared function, result and argument type is derived from the active menu
+ok 112 - every declared function, result and argument type is derived from the active menu
+  ---
+  duration_ms: 2.588789
+  type: 'test'
+  ...
+# Subtest: a rejected intermediate edit is rolled back, then the accepted prefix runs exactly once
+ok 113 - a rejected intermediate edit is rolled back, then the accepted prefix runs exactly once
+  ---
+  duration_ms: 47.803499
+  type: 'test'
+  ...
+# Subtest: unauthorized handles and unresolved failure cannot commit a partial edit
+ok 114 - unauthorized handles and unresolved failure cannot commit a partial edit
+  ---
+  duration_ms: 5.573899
+  type: 'test'
+  ...
+# Subtest: even a visible but inadmissible piece of evidence cannot create a new fact
+ok 115 - even a visible but inadmissible piece of evidence cannot create a new fact
+  ---
+  duration_ms: 4.235832
+  type: 'test'
+  ...
+# Subtest: typed dialogue can refer to an actual four-argument result, with optional prior text
+ok 116 - typed dialogue can refer to an actual four-argument result, with optional prior text
+  ---
+  duration_ms: 4.683449
+  type: 'test'
+  ...
+# Subtest: lookup, failed finish, real SQLite and evidence-bearing query repair
+ok 117 - lookup, failed finish, real SQLite and evidence-bearing query repair
+  ---
+  duration_ms: 133.39563
+  type: 'test'
+  ...
+# Subtest: API choices have at most twelve executor operations and a stop decision
+ok 118 - API choices have at most twelve executor operations and a stop decision
+  ---
+  duration_ms: 21.450585
+  type: 'test'
+  ...
+# Subtest: pworker native protocol for both API providers, cache hook and no API free-text answer
+ok 119 - pworker native protocol for both API providers, cache hook and no API free-text answer
+  ---
+  duration_ms: 6.805293
+  type: 'test'
+  ...
+# Subtest: provider failures, multiple calls and cancellation fail closed
+ok 120 - provider failures, multiple calls and cancellation fail closed
+  ---
+  duration_ms: 24.298446
+  type: 'test'
+  ...
+# Subtest: failed API proposals preserve inspectable function IDs but never raw prose or nested data
+ok 121 - failed API proposals preserve inspectable function IDs but never raw prose or nested data
+  ---
+  duration_ms: 12.258631
+  type: 'test'
+  ...
+# Subtest: policy contains active guidance and the public prefix is opt-in
+ok 122 - policy contains active guidance and the public prefix is opt-in
+  ---
+  duration_ms: 4.390904
+  type: 'test'
+  ...
+# Subtest: drawing keeps public and dynamic IDs, rejected step, repaired result, explicit STOP and rollback
+ok 123 - drawing keeps public and dynamic IDs, rejected step, repaired result, explicit STOP and rollback
+  ---
+  duration_ms: 95.28575
+  type: 'test'
+  ...
+# Subtest: dialogue subject and SQLite facts are available only after the corresponding call
+ok 124 - dialogue subject and SQLite facts are available only after the corresponding call
+  ---
+  duration_ms: 212.909333
+  type: 'test'
+  ...
+# Subtest: misaligned declarations and masks fail before a provider could see them
+ok 125 - misaligned declarations and masks fail before a provider could see them
+  ---
+  duration_ms: 5.33169
+  type: 'test'
+  ...
+# Subtest: one new SOP wire, never a paragraph, two commands or a reused label
+ok 126 - one new SOP wire, never a paragraph, two commands or a reused label
+  ---
+  duration_ms: 2.714693
+  type: 'test'
+  ...
+# Subtest: available pointers are causal and failed steps do not change the SOP prefix
+ok 127 - available pointers are causal and failed steps do not change the SOP prefix
+  ---
+  duration_ms: 57.203837
+  type: 'test'
+  ...
+# Subtest: plain requests use no native functions and reject a truncated but parseable wire
+ok 128 - plain requests use no native functions and reject a truncated but parseable wire
+  ---
+  duration_ms: 6.564381
+  type: 'test'
+  ...
+# Subtest: the live instruction distinguishes a receipt from a finding and rejects unknown protocols
+ok 129 - the live instruction distinguishes a receipt from a finding and rejects unknown protocols
+  ---
+  duration_ms: 1.514339
+  type: 'test'
+  ...
+# Subtest: Opus and Sol receive the same single wire task with their supported low effort options
+ok 130 - Opus and Sol receive the same single wire task with their supported low effort options
+  ---
+  duration_ms: 2.040532
+  type: 'test'
+  ...
+# Subtest: an unseen SOP world needs no model rules or field map
+ok 131 - an unseen SOP world needs no model rules or field map
+  ---
+  duration_ms: 13.50113
+  type: 'test'
+  ...
+# Subtest: repeated keys keep order, arbitrary IDs do not supply hints, no future links
+ok 132 - repeated keys keep order, arbitrary IDs do not supply hints, no future links
+  ---
+  duration_ms: 5.412923
+  type: 'test'
+  ...
+# Subtest: structural encoder has no imports or domain vocabulary and the VSA is independent of learned buckets
+ok 133 - structural encoder has no imports or domain vocabulary and the VSA is independent of learned buckets
+  ---
+  duration_ms: 10.526564
+  type: 'test'
+  ...
+# Subtest: Projected pointer input uses a signed argument gain, defaulting to the old sum
+ok 134 - Projected pointer input uses a signed argument gain, defaulting to the old sum
+  ---
+  duration_ms: 2.869269
+  type: 'test'
+  ...
+# Subtest: Incoming role channels retain values only inside the current reading
+ok 135 - Incoming role channels retain values only inside the current reading
+  ---
+  duration_ms: 0.872929
+  type: 'test'
+  ...
+# Subtest: Numeric role projection adds shared and role-specific terms at the selected slot
+ok 136 - Numeric role projection adds shared and role-specific terms at the selected slot
+  ---
+  duration_ms: 1.675779
+  type: 'test'
+  ...
+# Subtest: toolVSS proposes a sourced answer through the same run interface
+ok 137 - toolVSS proposes a sourced answer through the same run interface
+  ---
+  duration_ms: 1988.729483
+  type: 'test'
+  ...
+# Subtest: wireVSS proposes a sourced answer through the same run interface
+ok 138 - wireVSS proposes a sourced answer through the same run interface
+  ---
+  duration_ms: 1193.342817
+  type: 'test'
+  ...
+# Subtest: apiLLM proposes a sourced answer through the same run interface
+ok 139 - apiLLM proposes a sourced answer through the same run interface
+  ---
+  duration_ms: 788.358381
+  type: 'test'
+  ...
+# Subtest: model archives cannot be interchanged
+ok 140 - model archives cannot be interchanged
+  ---
+  duration_ms: 1095.63279
+  type: 'test'
+  ...
+# Subtest: API use requires explicit configuration
+ok 141 - API use requires explicit configuration
+  ---
+  duration_ms: 651.395017
+  type: 'test'
+  ...
+# Subtest: all four trees use the same modules, with portable executors
+ok 142 - all four trees use the same modules, with portable executors
+  ---
+  duration_ms: 91.508814
+  type: 'test'
+  ...
+# Subtest: a new read-only category can declare and execute its own operation through the API transaction
+ok 143 - a new read-only category can declare and execute its own operation through the API transaction
+  ---
+  duration_ms: 1203.711908
+  type: 'test'
+  ...
+# Subtest: a question about the interview asks the user for direction
+ok 144 - a question about the interview asks the user for direction
+  ---
+  duration_ms: 7.469422
+  type: 'test'
+  ...
+# Subtest: a personal aim survives a preceding question without implying work experience
+ok 145 - a personal aim survives a preceding question without implying work experience
+  ---
+  duration_ms: 14.584348
+  type: 'test'
+  ...
+# Subtest: skip or pause, quotations, requests and factual questions retain their ordinary handling
+ok 146 - skip or pause, quotations, requests and factual questions retain their ordinary handling
+  ---
+  duration_ms: 1.265731
+  type: 'test'
+  ...
+# Subtest: a request for an example makes the current question concrete without inferring a trait
+ok 147 - a request for an example makes the current question concrete without inferring a trait
+  ---
+  duration_ms: 0.677857
+  type: 'test'
+  ...
+# Subtest: every dimension has a voice, independent prompts and valid links
+ok 148 - every dimension has a voice, independent prompts and valid links
+  ---
+  duration_ms: 126.33656
+  type: 'test'
+  ...
+# Subtest: one story changes several views, linked estimates are reversible and do not cascade
+ok 149 - one story changes several views, linked estimates are reversible and do not cascade
+  ---
+  duration_ms: 227.603073
+  type: 'test'
+  ...
+# Subtest: a pair of observations can connect opposite preferences in one answer
+ok 150 - a pair of observations can connect opposite preferences in one answer
+  ---
+  duration_ms: 114.707307
+  type: 'test'
+  ...
+# Subtest: negative statements, contradictory answers and unrelated people stay distinct
+ok 151 - negative statements, contradictory answers and unrelated people stay distinct
+  ---
+  duration_ms: 164.780042
+  type: 'test'
+  ...
+# Subtest: skip, pause, resume, task handoff and clearing do not invent scores
+ok 152 - skip, pause, resume, task handoff and clearing do not invent scores
+  ---
+  duration_ms: 263.923687
+  type: 'test'
+  ...
+# Subtest: same opening leads to different follow-ups, ten stories yield two reviews
+ok 153 - same opening leads to different follow-ups, ten stories yield two reviews
+  ---
+  duration_ms: 649.210884
+  type: 'test'
+  ...
+# Subtest: an extended first-person account uses the action in context and retains the original wording
+ok 154 - an extended first-person account uses the action in context and retains the original wording
+  ---
+  duration_ms: 2441.079816
+  type: 'test'
+  ...
+# Subtest: schema operations enforce evidence, types and rollback even after a valid mutation
+ok 155 - schema operations enforce evidence, types and rollback even after a valid mutation
+  ---
+  duration_ms: 20.003974
+  type: 'test'
+  ...
+# Subtest: one-hop queries expose backing facts, identities in both directions and counts after correction and denial
+ok 156 - one-hop queries expose backing facts, identities in both directions and counts after correction and denial
+  ---
+  duration_ms: 9.293458
+  type: 'test'
+  ...
+# Subtest: same declared fields and sourced matches in both wire policies and text input, independent of intended call
+ok 157 - same declared fields and sourced matches in both wire policies and text input, independent of intended call
+  ---
+  duration_ms: 11.174086
+  type: 'test'
+  ...
+# Subtest: a second role preserves the same person after reload and is visible to both representations
+ok 158 - a second role preserves the same person after reload and is visible to both representations
+  ---
+  duration_ms: 45.645463
+  type: 'test'
+  ...
+# Subtest: a role alone is ambiguous, exclusion narrows only the pending alternatives
+ok 159 - a role alone is ambiguous, exclusion narrows only the pending alternatives
+  ---
+  duration_ms: 18.190659
+  type: 'test'
+  ...
+# Subtest: homonyms are not merged and a fabricated role has no evidence
+ok 160 - homonyms are not merged and a fabricated role has no evidence
+  ---
+  duration_ms: 6.975054
+  type: 'test'
+  ...
+# Subtest: a stated score needs current evidence, an inference has no quotation, malformed transactions roll back
+ok 161 - a stated score needs current evidence, an inference has no quotation, malformed transactions roll back
+  ---
+  duration_ms: 2.739014
+  type: 'test'
+  ...
+# Subtest: all 54 scores fit in a turn, independent of the editor sequence length
+ok 162 - all 54 scores fit in a turn, independent of the editor sequence length
+  ---
+  duration_ms: 22.871035
+  type: 'test'
+  ...
+# Subtest: a detour preserves the question, later scores attach to its answer and influence the next state
+ok 163 - a detour preserves the question, later scores attach to its answer and influence the next state
+  ---
+  duration_ms: 5.602107
+  type: 'test'
+  ...
+# Subtest: Adding observations never changes the memory boundary
+ok 164 - Adding observations never changes the memory boundary
+  ---
+  duration_ms: 4.277416
+  type: 'test'
+  ...
+# Subtest: Split memory has no causal or absolute world order and keeps work positions
+ok 165 - Split memory has no causal or absolute world order and keeps work positions
+  ---
+  duration_ms: 8.473536
+  type: 'test'
+  ...
+# Subtest: each situation pairing has two distinct known topics and a single question
+ok 166 - each situation pairing has two distinct known topics and a single question
+  ---
+  duration_ms: 5.957675
+  type: 'test'
+  ...
+# Subtest: distinguish a future plan from a memory, a relative from the speaker, and self-study from teaching
+ok 167 - distinguish a future plan from a memory, a relative from the speaker, and self-study from teaching
+  ---
+  duration_ms: 26.346642
+  type: 'test'
+  ...
+# Subtest: use distinct details from related turns, ignore hidden evidence in callbacks and reviews
+ok 168 - use distinct details from related turns, ignore hidden evidence in callbacks and reviews
+  ---
+  duration_ms: 13.136409
+  type: 'test'
+  ...
+# Subtest: a wire prediction without topic vectors can ask a question and avoid repeating a custom question
+ok 169 - a wire prediction without topic vectors can ask a question and avoid repeating a custom question
+  ---
+  duration_ms: 3.496039
+  type: 'test'
+  ...
+# Subtest: a review connects volunteered examples and drops an association after a skip or a dismissal
+ok 170 - a review connects volunteered examples and drops an association after a skip or a dismissal
+  ---
+  duration_ms: 1.630419
+  type: 'test'
+  ...
+# Subtest: a dislike is specific and distinct from a lack of experience
+ok 171 - a dislike is specific and distinct from a lack of experience
+  ---
+  duration_ms: 7.347838
+  type: 'test'
+  ...
+# Subtest: review connections use topics that exist in the world
+ok 172 - review connections use topics that exist in the world
+  ---
+  duration_ms: 0.442257
+  type: 'test'
+  ...
+# Subtest: a proposed question about an uncertain goal does not become evidence
+ok 173 - a proposed question about an uncertain goal does not become evidence
+  ---
+  duration_ms: 65.577773
+  type: 'test'
+  ...
+# Subtest: follow an explicit feeling without mistaking a future event or a negation for success
+ok 174 - follow an explicit feeling without mistaking a future event or a negation for success
+  ---
+  duration_ms: 15.596717
+  type: 'test'
+  ...
+# Subtest: an unfinished anecdote gets a concrete follow-up and a different second invitation
+ok 175 - an unfinished anecdote gets a concrete follow-up and a different second invitation
+  ---
+  duration_ms: 15.158237
+  type: 'test'
+  ...
+# Subtest: a short disclosed scene can lead a follow-up without becoming a permanent quote
+ok 176 - a short disclosed scene can lead a follow-up without becoming a permanent quote
+  ---
+  duration_ms: 13.771802
+  type: 'test'
+  ...
+# Subtest: an accidental repeated word does not get quoted back to the speaker
+ok 177 - an accidental repeated word does not get quoted back to the speaker
+  ---
+  duration_ms: 0.698337
+  type: 'test'
+  ...
+# Subtest: The archived profile-v1 conversation reproduces every visible decision and effect
+ok 178 - The archived profile-v1 conversation reproduces every visible decision and effect
+  ---
+  duration_ms: 1338.207716
+  type: 'test'
+  ...
+# Subtest: The archived mixed-v2 conversation reproduces every visible decision and effect
+ok 179 - The archived mixed-v2 conversation reproduces every visible decision and effect
+  ---
+  duration_ms: 1777.658457
+  type: 'test'
+  ...
+# Subtest: A source from the previous reply cannot support a new statement
+ok 180 - A source from the previous reply cannot support a new statement
+  ---
+  duration_ms: 620.175757
+  type: 'test'
+  ...
+# Subtest: paired translation compares the entire resulting state and refuses a wrong visible literal
+ok 181 - paired translation compares the entire resulting state and refuses a wrong visible literal
+  ---
+  duration_ms: 37.648744
+  type: 'test'
+  ...
+# Subtest: a later call cannot use a private or future event address
+ok 182 - a later call cannot use a private or future event address
+  ---
+  duration_ms: 5.313658
+  type: 'test'
+  ...
+# Subtest: A committed drawing and a factual interruption reach the next VSS decision in issue order
+ok 183 - A committed drawing and a factual interruption reach the next VSS decision in issue order
+  ---
+  duration_ms: 4849.11976
+  type: 'test'
+  ...
+# Subtest: The current projection preserves string IDs, repetitions and entire slots
+ok 184 - The current projection preserves string IDs, repetitions and entire slots
+  ---
+  duration_ms: 5.615434
+  type: 'test'
+  ...
+1..184
+# tests 184
+# suites 0
+# pass 181
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 7719.695708

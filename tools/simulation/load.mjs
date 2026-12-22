@@ -21,6 +21,10 @@ export async function loadCandidate(mode,path,available,trace,{reusePrefix,profi
     runtime.readReply=reader.readReply
     runtime.host.sourceOrder=true
   }
+  if(info.simulation.segmentValues){
+    if(!runtime.host.sourceOrder)throw Error('Missing ordered segments')
+    runtime.host.segmentValues=true
+  }
   if(info.simulation.nominalSpans)runtime.host.nominalSpans=true
   const active=await policy(runtime,info.simulation.arm,available)
   const item=manifest.active[mode]

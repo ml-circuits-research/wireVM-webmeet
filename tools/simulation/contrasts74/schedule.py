@@ -60,6 +60,10 @@ def previous(stage):
 def review(stage):
     out=previous(stage)
     if stage=='order74':add_training(out)
+    verify(out)
+
+def verify(out):
+    stage=out['stage']
     spec=out['sources']
     assert sum(q['rows'] for q in spec.values())==out['rows']
     total=Counter()

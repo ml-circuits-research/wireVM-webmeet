@@ -1,11 +1,12 @@
 // Only the selected diagram provider sees this projection. The coordinates and
 // attachments come from the validated SOP reading. There is no command parser.
+import {sourceSegments} from '../../common/source-segments.mjs'
 import book from './book.mjs'
 export const folded=value=>String(value??'').trim().normalize('NFKC').toLowerCase()
 export const field=(table,key)=>Object.hasOwn(table,key)?table[key]:undefined
 export const words=parts=>parts.map(p=>p.value).join(' ')
 
-export function requestScope(sentences){
+export function requestScope(sentences,segments=false){
   const parts=[]
   for(const [sentence,rows] of sentences.entries()){
     const wires=new Map(rows.map(w=>[w.id,w]))
@@ -37,7 +38,18 @@ export function requestScope(sentences){
         types:ids.map(id=>wires.get(id).type)})
     }
   }
-  return {parts,notes:[],references:[]}
+  return {parts,notes:[],references:[],spans:segments?sourceSegments(sentences):undefined}
+}
+
+// The policy selects a span through a typed argument pointer. Never search
+// for one at execution time or change the subject or the operation here.
+export function selectedScope(scope,args){
+  if(!scope?.spans)return scope
+  const span=scope.spans.get(args.query??args.value??args.name)
+  if(!span)return scope
+  const parts=scope.parts.slice(span.first,span.last+1)
+  if(words(parts)!==span.surface)throw Error('Segment coordinate mismatch')
+  return {...scope,parts,selected:span}
 }
 
 // Locate whole source spans, including repeated occurrences of the same value.

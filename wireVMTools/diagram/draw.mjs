@@ -2,6 +2,7 @@ import {wire,str,atom,ref,get,all} from '../common/wires.mjs'
 import {handle,view,bar,question} from '../common/state.mjs'
 import {edit,lookup,requireThat as check} from './scene.mjs'
 import {lookupObjects} from './lookup.mjs'
+import {selectedScope} from './parameters/scope.mjs'
 import {parameters} from './parameters/index.mjs'
 import {findParameters} from './parameters/references.mjs'
 import {render} from './svg.mjs'
@@ -38,6 +39,8 @@ export function direction(s,op){
 
 export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same,scope},draft){
   let {scene,focus,pending,revision,matches,history,response,svg}=draft
+  scope=selectedScope(scope,args)
+  const traceOffset=scope?.notes.length
   const item=k=>lookup(scene,k)
   function answer(text,status='answer',ids=[],removed=[]){
     check(text,'Empty response')
@@ -73,7 +76,7 @@ export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same,scope},draft
     check(new Set(list).size===list.length,'Select distinct nodes.')
     add('selection',ref('source',by),...list.map(k=>ref('member',k)))
   }else if(op==='find'){
-    const enhanced=scope&&c.parameterRules.lookup
+    const enhanced=scope&&(scope.selected||c.parameterRules?.lookup)
     const result=enhanced?findParameters(c,scene,a.query,focus,scope):lookupObjects(c,scene,a.query,focus)
     matches=result.objects
     if(scope&&!enhanced&&result.status==='found'&&matches.length===1)scope.references.push({id:matches[0],query:a.query})
@@ -137,5 +140,6 @@ export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same,scope},draft
     const name=focus?item(focus).label:''
     answer(op+(name?' '+name:'')+'.','changed',focus?[focus]:[],removed)
   }
+  if(scope?.selected&&scope.notes[traceOffset])scope.notes[traceOffset].selected=scope.selected
   return {scene,focus,pending,revision,matches,history,response,svg}
 }

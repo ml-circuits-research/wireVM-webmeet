@@ -1,3 +1,4 @@
+import {sourceSegments} from './source-segments.mjs'
 import {sourceValues} from './source-order.mjs'
 import stateSchema from './state-profile.mjs'
 // A wire has an id, a type, and ordered slots of the form [key, str|atom|ref, value].
@@ -157,6 +158,14 @@ export function perception(config,sentences,index){
       result.push(wire(source,'vm.evidence',ref('turn','user'),...ids.map(k=>ref('source',k))))
     }
     result.push(wire('literal.'+key,'vm.value',str('text',value),ref('source',source)))
+  }
+  if(config.segmentValues&&sentences.length){
+    if(!config.sourceOrder)throw Error('Segments require ordered SOP')
+    for(const {id,surface,wires} of sourceSegments(sentences).values()){
+      const source='evidence.'+id
+      result.push(wire(source,'vm.evidence',ref('turn','user'),...wires.map(k=>ref('source',k))))
+      result.push(wire(id,'vm.value',str('text',surface),ref('source',source)))
+    }
   }
   for(const k of Object.keys(config.book.issue))result.push(wire('issue.'+k,'draw.issue',ref('source','user'),str('field',k)))
   return result

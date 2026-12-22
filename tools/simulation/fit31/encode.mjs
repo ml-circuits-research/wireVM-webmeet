@@ -95,6 +95,11 @@ async function prepare(row) {
   const snapshot = sha(state.scene)
   const syntax = sentences(row.syntax,row.sourceOrder)
   let r = await execute(state,syntax,row.calls,row.expectedStart)
+  if(process.env.WEBMEET_SEGMENTS==='1'&&row.sourceOrder){
+    assert(ordered&&process.argv[4]==='joint'&&!process.env.RELABEL54)
+    const {segmented}=await import('../segments81/relabel.mjs')
+    r=await segmented(active,state,syntax,row.calls,r,execute)
+  }
   if(process.env.RELABEL54){
     const {relabel}=await import('../relabel54/plan.mjs')
     r=await relabel(active,state,syntax,row.calls,r)
