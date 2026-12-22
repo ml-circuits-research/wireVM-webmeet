@@ -1,0 +1,1066 @@
+{
+  "all": {
+    "classes": {
+      "boardRead": 28998,
+      "boardRead+dialog": 2220,
+      "boardWrite": 111064,
+      "boardWrite+profile": 15825,
+      "dialog": 7240,
+      "dialog+frame": 1706,
+      "frame": 2247,
+      "frame+identity": 12,
+      "identity": 16,
+      "knowledge": 267,
+      "profile": 19965
+    },
+    "first": {
+      "dialog-pending": 52,
+      "dialog-pick": 44,
+      "dialog-reply": 7240,
+      "dialog-resolve": 454,
+      "draw-all": 85,
+      "draw-ask": 122,
+      "draw-bar": 378,
+      "draw-cancel": 36,
+      "draw-clear": 96,
+      "draw-clear-chart": 322,
+      "draw-count": 4609,
+      "draw-examples": 53,
+      "draw-explain": 10,
+      "draw-export": 24,
+      "draw-find": 126814,
+      "draw-help": 26,
+      "draw-inventory": 14,
+      "draw-node": 8830,
+      "draw-redo": 128,
+      "draw-reset": 16,
+      "draw-shape": 581,
+      "draw-undo": 138,
+      "frame-address": 24,
+      "frame-confirm": 48,
+      "frame-find": 456,
+      "frame-link": 1960,
+      "frame-lookup": 204,
+      "frame-set": 723,
+      "identity-except": 16,
+      "knowledge-find": 267,
+      "profile-ask": 1326,
+      "profile-close": 34019,
+      "profile-retract": 445
+    },
+    "marks": {
+      "anyDiagramCall": 158107,
+      "asksProfile": 35297,
+      "boardWrite": 126889,
+      "createsNode": 16549,
+      "findsFact": 267,
+      "greetSource": 448,
+      "interviewSource": 521,
+      "knowledgeSource": 118
+    },
+    "maskedFirst": 0,
+    "massFirst": {
+      "dialog-pending": 52.0,
+      "dialog-pick": 44.0,
+      "dialog-reply": 17228.8313,
+      "dialog-resolve": 454.0,
+      "draw-all": 85.0,
+      "draw-ask": 122.0,
+      "draw-bar": 378.0,
+      "draw-cancel": 36.0,
+      "draw-clear": 96.0,
+      "draw-clear-chart": 322.0,
+      "draw-count": 3977.3629,
+      "draw-examples": 53.0,
+      "draw-explain": 10.0,
+      "draw-export": 24.0,
+      "draw-find": 134243.7416,
+      "draw-help": 26.0,
+      "draw-inventory": 14.0,
+      "draw-node": 10330.2938,
+      "draw-redo": 128.0,
+      "draw-reset": 16.0,
+      "draw-shape": 581.0,
+      "draw-undo": 138.0,
+      "frame-address": 24.0,
+      "frame-confirm": 48.0,
+      "frame-find": 456.0,
+      "frame-link": 1960.0,
+      "frame-lookup": 204.0,
+      "frame-set": 723.0,
+      "identity-except": 16.0,
+      "knowledge-find": 267.0,
+      "profile-ask": 1326.0,
+      "profile-close": 34503.0836,
+      "profile-retract": 445.0
+    },
+    "rows": 189560
+  },
+  "archived": {
+    "greet": {
+      "approved": 518,
+      "included": {
+        "firstBlank": 448
+      },
+      "sources": {
+        "trunk59/s1/live50-entry": 448
+      },
+      "uniqueMessagesUsed": 448
+    },
+    "interview": {
+      "approved": 538,
+      "included": {
+        "firstBlank": 521
+      },
+      "sources": {
+        "trunk59/s1/live50-entry": 521
+      },
+      "uniqueMessagesUsed": 521
+    },
+    "knowledge": {
+      "approved": 118,
+      "included": {
+        "firstBlank": 118
+      },
+      "sources": {
+        "trunk59/a/changed-0": 30,
+        "trunk59/a/changed-1": 29,
+        "trunk59/a/changed-2": 29,
+        "trunk59/a/changed-3": 30
+      },
+      "uniqueMessagesUsed": 118
+    }
+  },
+  "archivedNotFound": [
+    "entry49.achievement.greet.4#0",
+    "entry49.achievement.interview.4#0",
+    "entry49.adaptive.greet.3#0",
+    "entry49.adaptive.greet.4#0",
+    "entry49.adaptive.interview.4#0",
+    "entry49.agency.greet.4#0",
+    "entry49.agency.greet.7#0",
+    "entry49.agency.interview.4#0",
+    "entry49.arts.greet.4#0",
+    "entry49.arts.greet.7#0",
+    "entry49.care.greet.3#0",
+    "entry49.craft.greet.4#0",
+    "entry49.creative.greet.0#0",
+    "entry49.creative.greet.7#0",
+    "entry49.enterprise.greet.4#0",
+    "entry49.enterprise.greet.7#0",
+    "entry49.enterprise.interview.4#0",
+    "entry49.execute.greet.4#0",
+    "entry49.execute.greet.5#0",
+    "entry49.execute.greet.7#0",
+    "entry49.experiment.greet.4#0",
+    "entry49.experiment.greet.7#0",
+    "entry49.fairness.greet.4#0",
+    "entry49.fairness.interview.4#0",
+    "entry49.helping.greet.4#0",
+    "entry49.horizon.greet.4#0",
+    "entry49.horizon.greet.7#0",
+    "entry49.humanities.greet.4#0",
+    "entry49.humanities.interview.4#0",
+    "entry49.initiative.greet.7#0",
+    "entry49.initiative.interview.7#0",
+    "entry49.inquiry.greet.4#0",
+    "entry49.inquiry.greet.7#0",
+    "entry49.lead.greet.5#0",
+    "entry49.marketing.greet.6#0",
+    "entry49.marketing.interview.4#0",
+    "entry49.media.greet.4#0",
+    "entry49.media.greet.5#0",
+    "entry49.mediate.greet.4#0",
+    "entry49.mediate.interview.7#0",
+    "entry49.mentor.greet.7#0",
+    "entry49.money.greet.7#0",
+    "entry49.movement.greet.4#0",
+    "entry49.movement.interview.4#0",
+    "entry49.operations.greet.4#0",
+    "entry49.optimism.greet.7#0",
+    "entry49.optimism.interview.5#0",
+    "entry49.order.interview.4#0",
+    "entry49.people.greet.8#0",
+    "entry49.people.interview.7#0",
+    "entry49.persist.greet.5#0",
+    "entry49.perspective.greet.0#0",
+    "entry49.perspective.greet.4#0",
+    "entry49.perspective.greet.5#0",
+    "entry49.practical.greet.3#0",
+    "entry49.practical.greet.4#0",
+    "entry49.practical.greet.7#0",
+    "entry49.practical.interview.4#0",
+    "entry49.product.greet.4#0",
+    "entry49.product.greet.7#0",
+    "entry49.purpose.greet.5#0",
+    "entry49.purpose.greet.7#0",
+    "entry49.reasoning.greet.7#0",
+    "entry49.resource.greet.3#0",
+    "entry49.resource.greet.4#0",
+    "entry49.retention.greet.4#0",
+    "entry49.retention.greet.7#0",
+    "entry49.risk.greet.7#0",
+    "entry49.sales.greet.7#0",
+    "entry49.security.greet.4#0",
+    "entry49.security.greet.5#0",
+    "entry49.security.greet.7#0",
+    "entry49.social.greet.4#0",
+    "entry49.social.greet.7#0",
+    "entry49.steady.interview.7#0",
+    "entry49.systems.greet.5#0",
+    "entry49.systems.greet.7#0",
+    "entry49.systems.interview.4#0",
+    "entry49.team.greet.4#0",
+    "entry49.travel.greet.0#0",
+    "entry49.travel.greet.4#0",
+    "entry49.travel.greet.5#0",
+    "entry49.travel.interview.4#0",
+    "entry49.trust.greet.4#0",
+    "entry49.trust.greet.7#0",
+    "entry49.warmth.greet.5#0",
+    "entry49.warmth.greet.7#0"
+  ],
+  "blankWorld": "3095ffb2299c1f55043c9e445bd42ea9477f097443535e6c5e545edb1bca33d6",
+  "checkpoint": "wireVSS-mass38-order74-731",
+  "checks": {
+    "decisions": 903320,
+    "masked": 477,
+    "nonemptyPacks": 95,
+    "pinnedPacks": 57
+  },
+  "context": {
+    "firstBlank": {
+      "classes": {
+        "boardRead": 16,
+        "boardWrite": 3218,
+        "dialog+frame": 8,
+        "frame": 84,
+        "knowledge": 124,
+        "profile": 1326
+      },
+      "first": {
+        "draw-ask": 16,
+        "draw-node": 3218,
+        "frame-address": 8,
+        "frame-link": 48,
+        "frame-set": 36,
+        "knowledge-find": 124,
+        "profile-ask": 1326
+      },
+      "marks": {
+        "anyDiagramCall": 3234,
+        "asksProfile": 1326,
+        "boardWrite": 3218,
+        "createsNode": 3218,
+        "findsFact": 124,
+        "greetSource": 448,
+        "interviewSource": 521,
+        "knowledgeSource": 118
+      },
+      "maskedFirst": 0,
+      "massFirst": {
+        "draw-ask": 16.0,
+        "draw-node": 3870.1973,
+        "frame-address": 8.0,
+        "frame-link": 48.0,
+        "frame-set": 36.0,
+        "knowledge-find": 124.0,
+        "profile-ask": 1326.0
+      },
+      "rows": 4776
+    },
+    "firstPopulated": {
+      "classes": {
+        "boardRead": 23341,
+        "boardRead+dialog": 2220,
+        "boardWrite": 97196,
+        "dialog": 6601,
+        "dialog+frame": 24,
+        "frame": 418
+      },
+      "first": {
+        "dialog-reply": 6601,
+        "draw-all": 82,
+        "draw-ask": 63,
+        "draw-bar": 339,
+        "draw-cancel": 3,
+        "draw-clear": 92,
+        "draw-clear-chart": 306,
+        "draw-count": 45,
+        "draw-examples": 30,
+        "draw-export": 8,
+        "draw-find": 116373,
+        "draw-help": 17,
+        "draw-inventory": 11,
+        "draw-node": 4826,
+        "draw-shape": 562,
+        "frame-link": 275,
+        "frame-set": 167
+      },
+      "marks": {
+        "anyDiagramCall": 122757,
+        "boardWrite": 97196,
+        "createsNode": 8490
+      },
+      "maskedFirst": 0,
+      "massFirst": {
+        "dialog-reply": 16641.5142,
+        "draw-all": 82.0,
+        "draw-ask": 63.0,
+        "draw-bar": 339.0,
+        "draw-cancel": 3.0,
+        "draw-clear": 92.0,
+        "draw-clear-chart": 306.0,
+        "draw-count": 45.0,
+        "draw-examples": 30.0,
+        "draw-export": 8.0,
+        "draw-find": 123638.4702,
+        "draw-help": 17.0,
+        "draw-inventory": 11.0,
+        "draw-node": 5674.0965,
+        "draw-shape": 562.0,
+        "frame-link": 275.0,
+        "frame-set": 167.0
+      },
+      "rows": 129800
+    },
+    "laterEmpty": {
+      "classes": {
+        "boardWrite": 437,
+        "dialog+frame": 234,
+        "frame": 213,
+        "frame+identity": 12,
+        "identity": 16,
+        "knowledge": 52,
+        "profile": 13323
+      },
+      "first": {
+        "dialog-pending": 8,
+        "dialog-pick": 14,
+        "dialog-resolve": 46,
+        "draw-node": 437,
+        "frame-address": 16,
+        "frame-confirm": 16,
+        "frame-find": 94,
+        "frame-link": 112,
+        "frame-lookup": 40,
+        "frame-set": 113,
+        "identity-except": 16,
+        "knowledge-find": 52,
+        "profile-close": 12894,
+        "profile-retract": 429
+      },
+      "marks": {
+        "anyDiagramCall": 437,
+        "asksProfile": 13102,
+        "boardWrite": 437,
+        "createsNode": 437,
+        "findsFact": 52
+      },
+      "maskedFirst": 0,
+      "massFirst": {
+        "dialog-pending": 8.0,
+        "dialog-pick": 14.0,
+        "dialog-resolve": 46.0,
+        "draw-node": 437.0,
+        "frame-address": 16.0,
+        "frame-confirm": 16.0,
+        "frame-find": 94.0,
+        "frame-link": 112.0,
+        "frame-lookup": 40.0,
+        "frame-set": 113.0,
+        "identity-except": 16.0,
+        "knowledge-find": 52.0,
+        "profile-close": 12894.0,
+        "profile-retract": 429.0
+      },
+      "rows": 14287
+    },
+    "laterPopulated": {
+      "classes": {
+        "boardRead": 5510,
+        "boardWrite": 9010,
+        "boardWrite+profile": 15825,
+        "dialog": 639,
+        "dialog+frame": 1416,
+        "frame": 1043,
+        "knowledge": 46,
+        "profile": 5109
+      },
+      "first": {
+        "dialog-pending": 44,
+        "dialog-pick": 30,
+        "dialog-reply": 639,
+        "dialog-resolve": 408,
+        "draw-all": 1,
+        "draw-ask": 25,
+        "draw-bar": 20,
+        "draw-cancel": 30,
+        "draw-clear-chart": 16,
+        "draw-count": 4559,
+        "draw-explain": 10,
+        "draw-export": 16,
+        "draw-find": 9428,
+        "draw-node": 132,
+        "draw-redo": 128,
+        "draw-reset": 16,
+        "draw-shape": 1,
+        "draw-undo": 138,
+        "frame-confirm": 32,
+        "frame-find": 362,
+        "frame-link": 1234,
+        "frame-lookup": 164,
+        "frame-set": 185,
+        "knowledge-find": 46,
+        "profile-close": 20918,
+        "profile-retract": 16
+      },
+      "marks": {
+        "anyDiagramCall": 30345,
+        "asksProfile": 20714,
+        "boardWrite": 24835,
+        "createsNode": 4174,
+        "findsFact": 46
+      },
+      "maskedFirst": 0,
+      "massFirst": {
+        "dialog-pending": 44.0,
+        "dialog-pick": 30.0,
+        "dialog-reply": 587.3171,
+        "dialog-resolve": 408.0,
+        "draw-all": 1.0,
+        "draw-ask": 25.0,
+        "draw-bar": 20.0,
+        "draw-cancel": 30.0,
+        "draw-clear-chart": 16.0,
+        "draw-count": 3927.3629,
+        "draw-explain": 10.0,
+        "draw-export": 16.0,
+        "draw-find": 9592.2713,
+        "draw-node": 132.0,
+        "draw-redo": 128.0,
+        "draw-reset": 16.0,
+        "draw-shape": 1.0,
+        "draw-undo": 138.0,
+        "frame-confirm": 32.0,
+        "frame-find": 362.0,
+        "frame-link": 1234.0,
+        "frame-lookup": 164.0,
+        "frame-set": 185.0,
+        "knowledge-find": 46.0,
+        "profile-close": 21402.0836,
+        "profile-retract": 16.0
+      },
+      "rows": 38598
+    },
+    "presetEmpty": {
+      "classes": {
+        "frame": 54,
+        "knowledge": 32,
+        "profile": 153
+      },
+      "first": {
+        "frame-link": 16,
+        "frame-set": 38,
+        "knowledge-find": 32,
+        "profile-close": 153
+      },
+      "marks": {
+        "asksProfile": 126,
+        "findsFact": 32
+      },
+      "maskedFirst": 0,
+      "massFirst": {
+        "frame-link": 16.0,
+        "frame-set": 38.0,
+        "knowledge-find": 32.0,
+        "profile-close": 153.0
+      },
+      "rows": 239
+    },
+    "presetPopulated": {
+      "classes": {
+        "boardRead": 131,
+        "boardWrite": 1203,
+        "dialog+frame": 24,
+        "frame": 435,
+        "knowledge": 13,
+        "profile": 54
+      },
+      "first": {
+        "draw-all": 2,
+        "draw-ask": 18,
+        "draw-bar": 19,
+        "draw-cancel": 3,
+        "draw-clear": 4,
+        "draw-count": 5,
+        "draw-examples": 23,
+        "draw-find": 1013,
+        "draw-help": 9,
+        "draw-inventory": 3,
+        "draw-node": 217,
+        "draw-shape": 18,
+        "frame-link": 275,
+        "frame-set": 184,
+        "knowledge-find": 13,
+        "profile-close": 54
+      },
+      "marks": {
+        "anyDiagramCall": 1334,
+        "asksProfile": 29,
+        "boardWrite": 1203,
+        "createsNode": 230,
+        "findsFact": 13
+      },
+      "maskedFirst": 0,
+      "massFirst": {
+        "draw-all": 2.0,
+        "draw-ask": 18.0,
+        "draw-bar": 19.0,
+        "draw-cancel": 3.0,
+        "draw-clear": 4.0,
+        "draw-count": 5.0,
+        "draw-examples": 23.0,
+        "draw-find": 1013.0,
+        "draw-help": 9.0,
+        "draw-inventory": 3.0,
+        "draw-node": 217.0,
+        "draw-shape": 18.0,
+        "frame-link": 275.0,
+        "frame-set": 184.0,
+        "knowledge-find": 13.0,
+        "profile-close": 54.0
+      },
+      "rows": 1860
+    }
+  },
+  "schedule": "deb26762fbb8d66c347a1ee55dce38dfef3a7fc18e1e5579d3ced4a9cedba302",
+  "weights": "8220e1b6ab3a43d53ee602a001b4609b36d30a99a1806f6cdaef1dc7b6671048",
+  "zone": {
+    "A/laterPopulated": {
+      "classes": {
+        "boardWrite+profile": 15809
+      },
+      "first": {
+        "profile-close": 15809
+      },
+      "marks": {
+        "anyDiagramCall": 15809,
+        "asksProfile": 15809,
+        "boardWrite": 15809,
+        "createsNode": 3763
+      },
+      "maskedFirst": 0,
+      "massFirst": {
+        "profile-close": 16293.0836
+      },
+      "rows": 15809
+    },
+    "B/firstPopulated": {
+      "classes": {
+        "boardRead": 4302,
+        "boardRead+dialog": 1640
+      },
+      "first": {
+        "draw-find": 5942
+      },
+      "marks": {
+        "anyDiagramCall": 5942
+      },
+      "maskedFirst": 0,
+      "massFirst": {
+        "draw-find": 6233.2752
+      },
+      "rows": 5942
+    },
+    "B/laterPopulated": {
+      "classes": {
+        "boardRead": 5263,
+        "boardWrite": 5942,
+        "dialog": 639
+      },
+      "first": {
+        "dialog-reply": 639,
+        "draw-count": 4559,
+        "draw-find": 6646
+      },
+      "marks": {
+        "anyDiagramCall": 11205,
+        "boardWrite": 5942
+      },
+      "maskedFirst": 0,
+      "massFirst": {
+        "dialog-reply": 587.3171,
+        "draw-count": 3927.3629,
+        "draw-find": 6810.2713
+      },
+      "rows": 11844
+    },
+    "C/firstPopulated": {
+      "classes": {
+        "boardWrite": 2383
+      },
+      "first": {
+        "draw-find": 2383
+      },
+      "marks": {
+        "anyDiagramCall": 2383,
+        "boardWrite": 2383
+      },
+      "maskedFirst": 0,
+      "massFirst": {
+        "draw-find": 2382.9999
+      },
+      "rows": 2383
+    },
+    "D/firstPopulated": {
+      "classes": {
+        "boardWrite": 2368
+      },
+      "first": {
+        "draw-find": 1956,
+        "draw-node": 412
+      },
+      "marks": {
+        "anyDiagramCall": 2368,
+        "boardWrite": 2368,
+        "createsNode": 866
+      },
+      "maskedFirst": 0,
+      "massFirst": {
+        "draw-find": 2025.7728,
+        "draw-node": 537.9434
+      },
+      "rows": 2368
+    },
+    "E/firstPopulated": {
+      "classes": {
+        "boardWrite": 2959
+      },
+      "first": {
+        "draw-find": 1465,
+        "draw-node": 1494
+      },
+      "marks": {
+        "anyDiagramCall": 2959,
+        "boardWrite": 2959,
+        "createsNode": 1494
+      },
+      "maskedFirst": 0,
+      "massFirst": {
+        "draw-find": 1218.4404,
+        "draw-node": 1863.8395
+      },
+      "rows": 2959
+    },
+    "F/firstBlank": {
+      "classes": {
+        "boardWrite": 2439
+      },
+      "first": {
+        "draw-node": 2439
+      },
+      "marks": {
+        "anyDiagramCall": 2439,
+        "boardWrite": 2439,
+        "createsNode": 2439
+      },
+      "maskedFirst": 0,
+      "massFirst": {
+        "draw-node": 3091.1973
+      },
+      "rows": 2439
+    },
+    "G/firstPopulated": {
+      "classes": {
+        "boardWrite": 2357
+      },
+      "first": {
+        "draw-find": 2357
+      },
+      "marks": {
+        "anyDiagramCall": 2357,
+        "boardWrite": 2357
+      },
+      "maskedFirst": 0,
+      "massFirst": {
+        "draw-find": 2357.0
+      },
+      "rows": 2357
+    },
+    "H/firstPopulated": {
+      "classes": {
+        "boardWrite": 1191
+      },
+      "first": {
+        "draw-find": 1191
+      },
+      "marks": {
+        "anyDiagramCall": 1191,
+        "boardWrite": 1191
+      },
+      "maskedFirst": 0,
+      "massFirst": {
+        "draw-find": 1191.0
+      },
+      "rows": 1191
+    },
+    "I/firstPopulated": {
+      "classes": {
+        "boardRead+dialog": 580,
+        "boardWrite": 596
+      },
+      "first": {
+        "draw-find": 1176
+      },
+      "marks": {
+        "anyDiagramCall": 1176,
+        "boardWrite": 596
+      },
+      "maskedFirst": 0,
+      "massFirst": {
+        "draw-find": 1176.0
+      },
+      "rows": 1176
+    },
+    "J/firstPopulated": {
+      "classes": {
+        "boardWrite": 796
+      },
+      "first": {
+        "draw-find": 399,
+        "draw-node": 397
+      },
+      "marks": {
+        "anyDiagramCall": 796,
+        "boardWrite": 796,
+        "createsNode": 397
+      },
+      "maskedFirst": 0,
+      "massFirst": {
+        "draw-find": 333.4967,
+        "draw-node": 495.255
+      },
+      "rows": 796
+    },
+    "earlier/firstBlank": {
+      "classes": {
+        "boardRead": 16,
+        "boardWrite": 779,
+        "dialog+frame": 8,
+        "frame": 84,
+        "knowledge": 124,
+        "profile": 1326
+      },
+      "first": {
+        "draw-ask": 16,
+        "draw-node": 779,
+        "frame-address": 8,
+        "frame-link": 48,
+        "frame-set": 36,
+        "knowledge-find": 124,
+        "profile-ask": 1326
+      },
+      "marks": {
+        "anyDiagramCall": 795,
+        "asksProfile": 1326,
+        "boardWrite": 779,
+        "createsNode": 779,
+        "findsFact": 124,
+        "greetSource": 448,
+        "interviewSource": 521,
+        "knowledgeSource": 118
+      },
+      "maskedFirst": 0,
+      "massFirst": {
+        "draw-ask": 16.0,
+        "draw-node": 779.0,
+        "frame-address": 8.0,
+        "frame-link": 48.0,
+        "frame-set": 36.0,
+        "knowledge-find": 124.0,
+        "profile-ask": 1326.0
+      },
+      "rows": 2337
+    },
+    "earlier/firstPopulated": {
+      "classes": {
+        "boardRead": 532,
+        "boardWrite": 23713,
+        "dialog+frame": 24,
+        "frame": 418
+      },
+      "first": {
+        "draw-all": 82,
+        "draw-ask": 63,
+        "draw-bar": 339,
+        "draw-cancel": 3,
+        "draw-clear": 92,
+        "draw-clear-chart": 306,
+        "draw-count": 45,
+        "draw-examples": 30,
+        "draw-export": 8,
+        "draw-find": 21642,
+        "draw-help": 17,
+        "draw-inventory": 11,
+        "draw-node": 1045,
+        "draw-shape": 562,
+        "frame-link": 275,
+        "frame-set": 167
+      },
+      "marks": {
+        "anyDiagramCall": 24245,
+        "boardWrite": 23713,
+        "createsNode": 1325
+      },
+      "maskedFirst": 0,
+      "massFirst": {
+        "draw-all": 82.0,
+        "draw-ask": 63.0,
+        "draw-bar": 339.0,
+        "draw-cancel": 3.0,
+        "draw-clear": 92.0,
+        "draw-clear-chart": 306.0,
+        "draw-count": 45.0,
+        "draw-examples": 30.0,
+        "draw-export": 8.0,
+        "draw-find": 21642.0,
+        "draw-help": 17.0,
+        "draw-inventory": 11.0,
+        "draw-node": 1045.0,
+        "draw-shape": 562.0,
+        "frame-link": 275.0,
+        "frame-set": 167.0
+      },
+      "rows": 24687
+    },
+    "earlier/laterEmpty": {
+      "classes": {
+        "boardWrite": 437,
+        "dialog+frame": 234,
+        "frame": 213,
+        "frame+identity": 12,
+        "identity": 16,
+        "knowledge": 52,
+        "profile": 13323
+      },
+      "first": {
+        "dialog-pending": 8,
+        "dialog-pick": 14,
+        "dialog-resolve": 46,
+        "draw-node": 437,
+        "frame-address": 16,
+        "frame-confirm": 16,
+        "frame-find": 94,
+        "frame-link": 112,
+        "frame-lookup": 40,
+        "frame-set": 113,
+        "identity-except": 16,
+        "knowledge-find": 52,
+        "profile-close": 12894,
+        "profile-retract": 429
+      },
+      "marks": {
+        "anyDiagramCall": 437,
+        "asksProfile": 13102,
+        "boardWrite": 437,
+        "createsNode": 437,
+        "findsFact": 52
+      },
+      "maskedFirst": 0,
+      "massFirst": {
+        "dialog-pending": 8.0,
+        "dialog-pick": 14.0,
+        "dialog-resolve": 46.0,
+        "draw-node": 437.0,
+        "frame-address": 16.0,
+        "frame-confirm": 16.0,
+        "frame-find": 94.0,
+        "frame-link": 112.0,
+        "frame-lookup": 40.0,
+        "frame-set": 113.0,
+        "identity-except": 16.0,
+        "knowledge-find": 52.0,
+        "profile-close": 12894.0,
+        "profile-retract": 429.0
+      },
+      "rows": 14287
+    },
+    "earlier/laterPopulated": {
+      "classes": {
+        "boardRead": 247,
+        "boardWrite": 3068,
+        "boardWrite+profile": 16,
+        "dialog+frame": 1416,
+        "frame": 1043,
+        "knowledge": 46,
+        "profile": 5109
+      },
+      "first": {
+        "dialog-pending": 44,
+        "dialog-pick": 30,
+        "dialog-resolve": 408,
+        "draw-all": 1,
+        "draw-ask": 25,
+        "draw-bar": 20,
+        "draw-cancel": 30,
+        "draw-clear-chart": 16,
+        "draw-explain": 10,
+        "draw-export": 16,
+        "draw-find": 2782,
+        "draw-node": 132,
+        "draw-redo": 128,
+        "draw-reset": 16,
+        "draw-shape": 1,
+        "draw-undo": 138,
+        "frame-confirm": 32,
+        "frame-find": 362,
+        "frame-link": 1234,
+        "frame-lookup": 164,
+        "frame-set": 185,
+        "knowledge-find": 46,
+        "profile-close": 5109,
+        "profile-retract": 16
+      },
+      "marks": {
+        "anyDiagramCall": 3331,
+        "asksProfile": 4905,
+        "boardWrite": 3084,
+        "createsNode": 411,
+        "findsFact": 46
+      },
+      "maskedFirst": 0,
+      "massFirst": {
+        "dialog-pending": 44.0,
+        "dialog-pick": 30.0,
+        "dialog-resolve": 408.0,
+        "draw-all": 1.0,
+        "draw-ask": 25.0,
+        "draw-bar": 20.0,
+        "draw-cancel": 30.0,
+        "draw-clear-chart": 16.0,
+        "draw-explain": 10.0,
+        "draw-export": 16.0,
+        "draw-find": 2782.0,
+        "draw-node": 132.0,
+        "draw-redo": 128.0,
+        "draw-reset": 16.0,
+        "draw-shape": 1.0,
+        "draw-undo": 138.0,
+        "frame-confirm": 32.0,
+        "frame-find": 362.0,
+        "frame-link": 1234.0,
+        "frame-lookup": 164.0,
+        "frame-set": 185.0,
+        "knowledge-find": 46.0,
+        "profile-close": 5109.0,
+        "profile-retract": 16.0
+      },
+      "rows": 10945
+    },
+    "earlier/presetEmpty": {
+      "classes": {
+        "frame": 54,
+        "knowledge": 32,
+        "profile": 153
+      },
+      "first": {
+        "frame-link": 16,
+        "frame-set": 38,
+        "knowledge-find": 32,
+        "profile-close": 153
+      },
+      "marks": {
+        "asksProfile": 126,
+        "findsFact": 32
+      },
+      "maskedFirst": 0,
+      "massFirst": {
+        "frame-link": 16.0,
+        "frame-set": 38.0,
+        "knowledge-find": 32.0,
+        "profile-close": 153.0
+      },
+      "rows": 239
+    },
+    "earlier/presetPopulated": {
+      "classes": {
+        "boardRead": 131,
+        "boardWrite": 1203,
+        "dialog+frame": 24,
+        "frame": 435,
+        "knowledge": 13,
+        "profile": 54
+      },
+      "first": {
+        "draw-all": 2,
+        "draw-ask": 18,
+        "draw-bar": 19,
+        "draw-cancel": 3,
+        "draw-clear": 4,
+        "draw-count": 5,
+        "draw-examples": 23,
+        "draw-find": 1013,
+        "draw-help": 9,
+        "draw-inventory": 3,
+        "draw-node": 217,
+        "draw-shape": 18,
+        "frame-link": 275,
+        "frame-set": 184,
+        "knowledge-find": 13,
+        "profile-close": 54
+      },
+      "marks": {
+        "anyDiagramCall": 1334,
+        "asksProfile": 29,
+        "boardWrite": 1203,
+        "createsNode": 230,
+        "findsFact": 13
+      },
+      "maskedFirst": 0,
+      "massFirst": {
+        "draw-all": 2.0,
+        "draw-ask": 18.0,
+        "draw-bar": 19.0,
+        "draw-cancel": 3.0,
+        "draw-clear": 4.0,
+        "draw-count": 5.0,
+        "draw-examples": 23.0,
+        "draw-find": 1013.0,
+        "draw-help": 9.0,
+        "draw-inventory": 3.0,
+        "draw-node": 217.0,
+        "draw-shape": 18.0,
+        "frame-link": 275.0,
+        "frame-set": 184.0,
+        "knowledge-find": 13.0,
+        "profile-close": 54.0
+      },
+      "rows": 1860
+    },
+    "refresh/firstPopulated": {
+      "classes": {
+        "boardRead": 18507,
+        "boardWrite": 60833,
+        "dialog": 6601
+      },
+      "first": {
+        "dialog-reply": 6601,
+        "draw-find": 77862,
+        "draw-node": 1478
+      },
+      "marks": {
+        "anyDiagramCall": 79340,
+        "boardWrite": 60833,
+        "createsNode": 4408
+      },
+      "maskedFirst": 0,
+      "massFirst": {
+        "dialog-reply": 16641.5142,
+        "draw-find": 85078.4853,
+        "draw-node": 1732.0586
+      },
+      "rows": 85941
+    }
+  }
+}

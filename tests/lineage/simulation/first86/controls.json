@@ -1,0 +1,79 @@
+{
+  "candidates": {
+    "distinctSubjects": 674,
+    "exactMatchesWith118": 2,
+    "frameSizes": [
+      199,
+      193,
+      184,
+      181,
+      176,
+      142,
+      128,
+      117,
+      71,
+      30,
+      28,
+      27,
+      8,
+      6
+    ],
+    "initialFactRequests": 1490,
+    "literalFrames": 14,
+    "manifest": "335b8687658da1931456425a6a11f1c4802a0a3c25546d346d4503c6eba40fc6",
+    "sessions": 1719,
+    "trainRows": {
+      "0/inverse": 117,
+      "0/relation": 338,
+      "0/store": 229,
+      "0/value": 1035,
+      "1/personal": 229,
+      "2/general": 229,
+      "3/personal": 229
+    },
+    "typedSignatures": {
+      "knowledge.basics kb.next direction.out": 6,
+      "knowledge.general kb.baby direction.value": 193,
+      "knowledge.general kb.eats direction.out": 204,
+      "knowledge.general kb.habitat direction.value": 229,
+      "knowledge.general kb.legs direction.value": 392,
+      "knowledge.general kb.sound direction.value": 79,
+      "knowledge.places kb.capital direction.in": 117,
+      "knowledge.places kb.capital direction.out": 128,
+      "knowledge.places kb.population direction.value": 142
+    }
+  },
+  "coverage": "971df7e690c50d893b7e29cfc8b8c0156c78cd2a7d110aff2b3db14b05522bcc",
+  "schedule": "deb26762fbb8d66c347a1ee55dce38dfef3a7fc18e1e5579d3ced4a9cedba302",
+  "sources": {
+    "archiveHashes": {
+      "flows": "adef827e9bbb503aadaaf14b82bbdc6510a28623a8751193e72caec72896c6f4",
+      "knowledge": "bdefc28fcb80d0e1e5916ecf631da67f8dd9b883782303a9921a85c73b9d689a",
+      "returns": "e80f56f006fd0ff4e284347d4b07b449f2b565851d2f137f873e0818f7dbe798"
+    },
+    "entryDuplicateIds": 87,
+    "firstLabelsByOrigin": {
+      "conversationPlans38/flows": 56,
+      "conversationPlans38/knowledge": 118,
+      "conversationPlans38/returns": 301,
+      "exchanges-v1": 6,
+      "response48/entry": 969
+    }
+  },
+  "zoneF": {
+    "assigned": {
+      "describe the desired result": 599,
+      "greeting then request": 627,
+      "introduce a real use for the diagram": 653,
+      "start directly": 621
+    },
+    "plans": "4a09a6f2b46cfa2ce27c1778d1bcea83ac161cecbb594edbf37391a870b20331",
+    "scenes": "31b1d03a32c749e65db9e23b6f1c4ea92b193eac0eb06debf658da32d002d75d",
+    "used": {
+      "describe the desired result": 589,
+      "greeting then request": 620,
+      "introduce a real use for the diagram": 647,
+      "start directly": 583
+    }
+  }
+}
