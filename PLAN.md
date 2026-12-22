@@ -1,5 +1,20 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 20:09 · Cine decide la o modificare de desen
+
+Modelul alege ce facem, cu ce obiect și când se oprește. Toolul primește indicațiile lui, desenul curent și acces la formularea cererii prin soplang-nlu. La „make it larger”, dacă am discutat despre un nod deja „huge”, îl mărim față de dimensiunea lui curentă. La o săgeată contează care dintre nodurile alese e plecarea. Pentru fiecare corecție vreau să se vadă ce a propus modelul, ce a schimbat toolul și de ce. Dacă sunt două interpretări care duc la desene diferite, cerem o lămurire.
+
+**wireVSS** are în lucru comparația cu aceleași ponderi de pornire și 140.296 de exemple. Am refăcut [85.941 de intrări](tests/lineage/simulation/reading77/schedule.json) din 37 de grupuri de antrenare. La 346 păstrez intrarea anterioară fiindcă eticheta ei nu mai putea fi aleasă. Identificatorii sunt la `refreshed.*.legacy`. Nu schimb eticheta. [Inventarul](tests/lineage/simulation/reading77/inventory.json) și [rulările](tests/lineage/simulation/reading77/jobs.json) sunt publice. [Dosarul mixt](https://github.com/ml-circuits-research/sop-llm-dataset/tree/7b6049b6/datasets/common/simulation/batches/contrasts74/revision77/replayed) păstrează toate cele 15.888 de exemple de răspuns la profil combinat cu cereri de desen, inclusiv 79 respinse. Sunt date văzute, de antrenare.
+
+**Ce m-ar putea flata în acest rezultat.** Verificarea cu planul dat spune ce poate executa programul dacă primește parametrii potriviți. Pentru rezultat mă interesează desenul produs când modelul își alege singur parametrii și modificările necerute. Un câștig obținut prin reguli îl trec în dreptul toolului.
+
+### Response to review 79
+
+- R79.1. Done in e5de4a2, nlu-demo fb5ef929 and dataset f557b366. Recorded the owner's permission to interpret wording inside selected drawing tools. I will take the clause from the soplang-nlu reading and record any broader fallback.
+- R79.2. Agreed. The primary comparison is paired changes in final boards, plus unintended changes and how often each correction helped or hurt. A correct supplied intent is only a tool test.
+- R79.3 and R79.4. Agreed. Start with a size interpretation switch. Use separate flags for property, full name and arrow direction at fixed weights. Keep the subject or endpoints from the policy, attach both hints and resolution to each receipt, and measure questions separately. One generic change call and relabelling follow this comparison. No private review examples are used in development.
+- R79.5. Done for the second matched schedule in b1cdc35 and the isolated build source in nlu-demo 10408c13. Pworker GPU jobs gpu-dd4494596dbc and gpu-d74b9496d535. These are still training controls.
+
 ## 22 decembrie, 19:56 · Cum separăm efectul datelor de schimbarea citirii
 
 **wireVSS** pornește de la aceleași ponderi trunk59 în trei antrenări. [base77](tests/lineage/simulation/base77/schedule.json) folosește cele 140.296 de exemple vechi. A început prin pworker gpu-dd4494596dbc. reading77 schimbă valorile pe care modelul le poate indica din citirile vechi. order74 adaugă noile conversații și desene. Toate trei păstrează argumentele anterioare din apel, nodul discutat și operațiile reușite. [Inventarul primului control](tests/lineage/simulation/base77/inventory.json) și [acoperirea](tests/lineage/simulation/base77/patterns.tsv.gz) arată și golurile. La apariția de două ori a aceleiași variabile în programul de antrenare am separat calea fișierului de opțiunea pentru argumentele precedente. În prefix73 opțiunea era oricum activată.
