@@ -1,0 +1,421 @@
+{
+  "annotation": {
+    "id": "gpu-1990409a4f73",
+    "command": "node wireVM-webmeet/tools/simulation/mixed35/replay.mjs 01 --annotation 01",
+    "queued": "2026-12-22T10:37:02.280Z",
+    "started": "2026-12-22T10:37:26.013Z",
+    "ended": "2026-12-22T10:37:29.696Z",
+    "exit": 0,
+    "durationMs": 3683,
+    "output": [
+      "01 accepted 2 2 2916 "
+    ],
+    "logSha256": "8de7e381ac1c956f429b276a6c297614e0f5c430ac7ca2b6961736fece8f8680"
+  },
+  "contrasts1": {
+    "id": "gpu-6c89b19c785f",
+    "command": "node wireVM-webmeet/tools/simulation/mixed35/replay.mjs 01 --pairs 01 02 03 04",
+    "queued": "2026-12-22T10:32:33.322Z",
+    "started": "2026-12-22T10:32:40.909Z",
+    "ended": "2026-12-22T10:33:21.376Z",
+    "exit": 0,
+    "durationMs": 40467,
+    "output": [
+      "01 accepted 14 14 5855 ",
+      "mixed35-01-drawing rejected Bridge and Pines would overlap.",
+      "mixed35-01-high rejected Bridge and Pines would overlap.",
+      "mixed35-01-low rejected Bridge and Pines would overlap.",
+      "mixed35-01-unknown rejected Bridge and Pines would overlap.",
+      "mixed35-01-decline rejected Bridge and Pines would overlap.",
+      "mixed35-01-delayed rejected Bridge and Pines would overlap.",
+      "01 branches 3 9",
+      "02 accepted 15 15 5942 ",
+      "02 branches 9 9",
+      "03 accepted 15 15 4123 ",
+      "03 branches 9 9",
+      "04 accepted 14 14 5215 ",
+      "04 branches 9 9"
+    ],
+    "logSha256": "a52e48e1d5fc2e573b7db1594ee3c07d639a7298dde5565087f5610b34aaed21"
+  },
+  "contrasts2": {
+    "id": "gpu-8ed7607e5414",
+    "command": "node wireVM-webmeet/tools/simulation/mixed35/replay.mjs 02 --pairs 05 06 07 08",
+    "queued": "2026-12-22T10:32:51.259Z",
+    "started": "2026-12-22T10:32:55.912Z",
+    "ended": "2026-12-22T10:33:31.013Z",
+    "exit": 0,
+    "durationMs": 35101,
+    "output": [
+      "05 accepted 14 14 6486 ",
+      "05 branches 9 9",
+      "06 accepted 14 14 2402 ",
+      "06 branches 9 9",
+      "07 accepted 15 15 5493 ",
+      "07 branches 9 9",
+      "08 accepted 14 14 3986 ",
+      "08 branches 9 9"
+    ],
+    "logSha256": "5dda3d8846686fe4ac9ba78464feb484e47ee2f36c257dee81bb0a71aa53fecf"
+  },
+  "contrasts3": {
+    "id": "gpu-5d164e7b62ac",
+    "command": "node wireVM-webmeet/tools/simulation/mixed35/replay.mjs 03 --pairs 09 10 11",
+    "queued": "2026-12-22T10:33:06.317Z",
+    "started": "2026-12-22T10:33:10.945Z",
+    "ended": "2026-12-22T10:33:35.551Z",
+    "exit": 0,
+    "durationMs": 24606,
+    "output": [
+      "09 accepted 19 19 5994 ",
+      "09 branches 9 9",
+      "10 accepted 18 18 3548 ",
+      "10 branches 9 9",
+      "11 accepted 14 14 4331 ",
+      "11 branches 9 9"
+    ],
+    "logSha256": "5f4530ca541b489c33ada430ae57bb4d0910f1727a45d2020650d89d03b3054d"
+  },
+  "contrasts4": {
+    "id": "gpu-59e05a33af10",
+    "command": "node wireVM-webmeet/tools/simulation/mixed35/replay.mjs 04 --pairs 12 13 14",
+    "queued": "2026-12-22T10:33:20.127Z",
+    "started": "2026-12-22T10:33:25.935Z",
+    "ended": "2026-12-22T10:33:51.384Z",
+    "exit": 0,
+    "durationMs": 25449,
+    "output": [
+      "12 accepted 17 17 5613 ",
+      "12 branches 9 9",
+      "13 accepted 17 17 4968 ",
+      "13 branches 9 9",
+      "14 accepted 20 20 4648 ",
+      "14 branches 9 9"
+    ],
+    "logSha256": "71e04c812c6fcbf78b3f5e767a5ba98befb0d5fd59af22b19a6f8b3e1174e6c6"
+  },
+  "contrasts5": {
+    "id": "gpu-2cbe9c05b77e",
+    "command": "node wireVM-webmeet/tools/simulation/mixed35/replay.mjs 05 --pairs 01",
+    "queued": "2026-12-22T10:33:33.124Z",
+    "started": "2026-12-22T10:33:40.935Z",
+    "ended": "2026-12-22T10:33:50.232Z",
+    "exit": 0,
+    "durationMs": 9297,
+    "output": [
+      "01 accepted 14 14 5216 ",
+      "01 branches 9 9"
+    ],
+    "logSha256": "68562a96b05080ef14b07dee4f7da7aa1fb715ce84377b30bc86e15729ad8f20"
+  },
+  "extension1": {
+    "id": "gpu-ce399bb5c445",
+    "command": "node wireVM-webmeet/tools/simulation/mixed35/replay.mjs 01 --extension 01 02 03 04 05 06",
+    "queued": "2026-12-22T10:36:36.619Z",
+    "started": "2026-12-22T10:37:25.998Z",
+    "ended": "2026-12-22T10:37:51.403Z",
+    "exit": 0,
+    "durationMs": 25405,
+    "output": [
+      "01 accepted 4 4 4591 ",
+      "02 accepted 5 5 6311 ",
+      "03 accepted 4 4 2947 ",
+      "04 accepted 5 5 5317 ",
+      "05 accepted 3 3 2657 ",
+      "06 accepted 4 4 2769 "
+    ],
+    "logSha256": "0fc4d1b067799d83849252d7fa52bf6b8440a743f7d1179835b8e276798c9873"
+  },
+  "extension2": {
+    "id": "gpu-9538fd9e04d0",
+    "command": "node wireVM-webmeet/tools/simulation/mixed35/replay.mjs 02 --extension 07 08 09 10 11 12 13 14 15 16",
+    "queued": "2026-12-22T10:38:06.471Z",
+    "started": "2026-12-22T10:42:11.019Z",
+    "ended": "2026-12-22T10:42:25.216Z",
+    "exit": 0,
+    "durationMs": 14197,
+    "output": [
+      "07 accepted 4 4 3225 ",
+      "08 accepted 4 4 1305 ",
+      "09 accepted 4 4 1108 ",
+      "10 accepted 4 4 1052 ",
+      "11 accepted 3 3 1567 ",
+      "12 accepted 5 5 1554 ",
+      "13 accepted 3 3 1357 ",
+      "14 accepted 3 3 1427 ",
+      "15 accepted 3 3 597 ",
+      "16 accepted 3 3 596 "
+    ],
+    "logSha256": "cc7f4b11a4f7900eeb4677f0e9eade214deb26c477ae01a66ede582a5c7f7630"
+  },
+  "fifth": {
+    "id": "gpu-35f04b27273f",
+    "command": "node wireVM-webmeet/tools/simulation/mixed35/replay.mjs 05 13 14",
+    "queued": "2026-12-22T10:27:47.281Z",
+    "started": "2026-12-22T10:27:55.862Z",
+    "ended": "2026-12-22T10:28:07.300Z",
+    "exit": 0,
+    "durationMs": 11438,
+    "output": [
+      "13 accepted 17 17 6403 ",
+      "14 rejected 18 20 4721 Bench and Repairs would overlap."
+    ],
+    "logSha256": "ecd23f532173b0ee9883152dc2fe26a8aeb6dc4b4266e29070fd3bc2d005800b"
+  },
+  "final": {
+    "id": "gpu-6991d03e4a6d",
+    "command": "node wireVM-webmeet/tools/simulation/mixed35/contract.mjs check && node wireVM-webmeet/tools/simulation/mixed35/replay.mjs check --annotation 01 && node wireVM-webmeet/tools/simulation/mixed35/replay.mjs check --pairs 01 02 03 04 05 06 07 08 09 10 11 12 13 14",
+    "queued": "2026-12-22T10:43:31.261Z",
+    "started": "2026-12-22T10:45:26.033Z",
+    "ended": "2026-12-22T10:47:39.160Z",
+    "exit": 0,
+    "durationMs": 133127,
+    "output": [
+      "menu 6a29e617de89f74e9c0b3a6149d2ce2a385fa46add9e22affe554a89ffe766e8 operations including STOP 72 constants 239",
+      "01 accepted 2 2 1534 ",
+      "m35-62 accepted ",
+      "m35-81 accepted ",
+      "m35-27 accepted ",
+      "01 accepted 14 14 5246 ",
+      "01 branches 9 9",
+      "02 accepted 15 15 6387 ",
+      "02 branches 9 9",
+      "03 accepted 15 15 4697 ",
+      "03 branches 9 9",
+      "04 accepted 14 14 5402 ",
+      "04 branches 9 9",
+      "05 accepted 14 14 5751 ",
+      "05 branches 9 9",
+      "06 accepted 14 14 2687 ",
+      "06 branches 9 9",
+      "07 accepted 15 15 6139 ",
+      "07 branches 9 9",
+      "08 accepted 14 14 4387 ",
+      "08 branches 9 9",
+      "09 accepted 19 19 4129 ",
+      "09 branches 9 9",
+      "10 accepted 18 18 4250 ",
+      "10 branches 9 9",
+      "11 accepted 14 14 4303 ",
+      "11 branches 9 9",
+      "12 accepted 17 17 4496 ",
+      "12 branches 9 9",
+      "13 accepted 17 17 5238 ",
+      "13 branches 9 9",
+      "14 accepted 20 20 5168 ",
+      "14 branches 9 9"
+    ],
+    "logSha256": "fcec973637c6243cdcff962e3216cf6f98447a42b8ab638bc7e37e9981c46e5c"
+  },
+  "first": {
+    "id": "gpu-5e28bdc8eb09",
+    "command": "node wireVM-webmeet/tools/simulation/mixed35/replay.mjs 01 02 03 04",
+    "queued": "2026-12-22T10:22:44.505Z",
+    "started": "2026-12-22T10:22:55.813Z",
+    "ended": "2026-12-22T10:23:11.826Z",
+    "exit": 0,
+    "durationMs": 16013,
+    "output": [
+      "02 accepted 15 15 8250 ",
+      "03 rejected 9 15 2441 Unreachable pointer tool.draw-set.value",
+      "04 accepted 14 14 4911 "
+    ],
+    "logSha256": "05d45ee5e827861f72af5848ea7b3d04ab93955f73a176d76157fab6190aefb3"
+  },
+  "fourth": {
+    "id": "gpu-d95f44aa1d09",
+    "command": "node wireVM-webmeet/tools/simulation/mixed35/replay.mjs 04 11 12",
+    "queued": "2026-12-22T10:27:06.281Z",
+    "started": "2026-12-22T10:27:10.856Z",
+    "ended": "2026-12-22T10:27:20.623Z",
+    "exit": 0,
+    "durationMs": 9767,
+    "output": [
+      "11 accepted 14 14 5613 ",
+      "12 accepted 17 17 3785 "
+    ],
+    "logSha256": "7a159d26a858dee64566dc1a47f633d97056f9ad0d59de54e8067eb31f4d2388"
+  },
+  "menu": {
+    "id": "gpu-47f8567ed3d4",
+    "command": "node wireVM-webmeet/tools/simulation/mixed35/contract.mjs write",
+    "queued": "2026-12-22T10:28:11.516Z",
+    "started": "2026-12-22T10:28:25.876Z",
+    "ended": "2026-12-22T10:28:26.206Z",
+    "exit": 0,
+    "durationMs": 330,
+    "output": [
+      "menu 6a29e617de89f74e9c0b3a6149d2ce2a385fa46add9e22affe554a89ffe766e8 operations including STOP 72 constants 239"
+    ],
+    "logSha256": "28cb995b71a4dca51caa5e8bf25358f4c629ddaa800382485d7ace28711691a3"
+  },
+  "pilot": {
+    "id": "gpu-6f1831f4e91a",
+    "command": "node wireVM-webmeet/tools/simulation/mixed35/replay.mjs 01 01",
+    "queued": "2026-12-22T10:21:37.853Z",
+    "started": "2026-12-22T10:21:40.812Z",
+    "ended": "2026-12-22T10:21:46.535Z",
+    "exit": 0,
+    "durationMs": 5723,
+    "output": [
+      "01 accepted 14 14 5299 "
+    ],
+    "logSha256": "79b58a2e2642bd1ada8a62963281872f8710e603c6ccd514a3c12b9f3a7f5c89"
+  },
+  "recheck": {
+    "id": "gpu-7875ff8ac2be",
+    "command": "node wireVM-webmeet/tools/simulation/mixed35/contract.mjs check && node wireVM-webmeet/tools/simulation/mixed35/replay.mjs check 01 02 03 04 05 06 07 08 09 10 11 12 13 14",
+    "queued": "2026-12-22T10:30:33.556Z",
+    "started": "2026-12-22T10:30:40.913Z",
+    "ended": "2026-12-22T10:31:46.323Z",
+    "exit": 0,
+    "durationMs": 65410,
+    "output": [
+      "menu 6a29e617de89f74e9c0b3a6149d2ce2a385fa46add9e22affe554a89ffe766e8 operations including STOP 72 constants 239",
+      "01 accepted 14 14 5013 ",
+      "02 accepted 15 15 6761 ",
+      "03 accepted 15 15 4588 ",
+      "04 accepted 14 14 5231 ",
+      "05 accepted 14 14 5191 ",
+      "06 accepted 14 14 2509 ",
+      "07 accepted 15 15 5891 ",
+      "08 accepted 14 14 3882 ",
+      "09 accepted 19 19 4206 ",
+      "10 accepted 18 18 3565 ",
+      "11 accepted 14 14 4171 ",
+      "12 accepted 17 17 3906 ",
+      "13 accepted 17 17 5039 ",
+      "14 accepted 20 20 4662 "
+    ],
+    "logSha256": "edf4c18f99da9d189da97f7f2880aee1f75c1f9242a3b1eb845366db7e3242cd"
+  },
+  "replayExtension": {
+    "id": "gpu-a30e53c23c4a",
+    "command": "node wireVM-webmeet/tools/simulation/mixed35/replay.mjs check --extension 01 02 03 04 05 06 07 08 09 10 11 12 13 14 15 16",
+    "queued": "2026-12-22T10:42:31.241Z",
+    "started": "2026-12-22T10:43:56.008Z",
+    "ended": "2026-12-22T10:44:22.022Z",
+    "exit": 0,
+    "durationMs": 26014,
+    "output": [
+      "01 accepted 4 4 3256 ",
+      "02 accepted 5 5 3346 ",
+      "03 accepted 4 4 1545 ",
+      "04 accepted 5 5 2617 ",
+      "05 accepted 3 3 1177 ",
+      "06 accepted 4 4 1191 ",
+      "07 accepted 4 4 2023 ",
+      "08 accepted 4 4 1275 ",
+      "09 accepted 4 4 1108 ",
+      "10 accepted 4 4 1020 ",
+      "11 accepted 3 3 1578 ",
+      "12 accepted 5 5 1582 ",
+      "13 accepted 3 3 1247 ",
+      "14 accepted 3 3 1279 ",
+      "15 accepted 3 3 637 ",
+      "16 accepted 3 3 641 "
+    ],
+    "logSha256": "d79fa416bf02b0ae56e9b5d0aef193f113ba6bb9523c881d15cc6d23ceab6f67"
+  },
+  "replayPairs": {
+    "id": "gpu-3927881360c2",
+    "command": "node wireVM-webmeet/tools/simulation/mixed35/contract.mjs check && node wireVM-webmeet/tools/simulation/mixed35/replay.mjs check --pairs 01 02 03 04 05 06 07 08 09 10 11 12 13 14",
+    "queued": "2026-12-22T10:34:18.007Z",
+    "started": "2026-12-22T10:34:25.921Z",
+    "ended": "2026-12-22T10:37:56.077Z",
+    "exit": 0,
+    "durationMs": 210156,
+    "output": [
+      "menu 6a29e617de89f74e9c0b3a6149d2ce2a385fa46add9e22affe554a89ffe766e8 operations including STOP 72 constants 239",
+      "01 accepted 14 14 5603 ",
+      "01 branches 9 9",
+      "02 accepted 15 15 6329 ",
+      "02 branches 9 9",
+      "03 accepted 15 15 4424 ",
+      "03 branches 9 9",
+      "04 accepted 14 14 11877 ",
+      "04 branches 9 9",
+      "05 accepted 14 14 11609 ",
+      "05 branches 9 9",
+      "06 accepted 14 14 5227 ",
+      "06 branches 9 9",
+      "07 accepted 15 15 11812 ",
+      "07 branches 9 9",
+      "08 accepted 14 14 8749 ",
+      "08 branches 9 9",
+      "09 accepted 19 19 9808 ",
+      "09 branches 9 9",
+      "10 accepted 18 18 7932 ",
+      "10 branches 9 9",
+      "11 accepted 14 14 4188 ",
+      "11 branches 9 9",
+      "12 accepted 17 17 4124 ",
+      "12 branches 9 9",
+      "13 accepted 17 17 10235 ",
+      "13 branches 9 9",
+      "14 accepted 20 20 10323 ",
+      "14 branches 9 9"
+    ],
+    "logSha256": "a1db921d431e7fcb8e4fc2c90e53c61d179839dc3f945091917b33118ac91387"
+  },
+  "second": {
+    "id": "gpu-fd60200fd844",
+    "command": "node wireVM-webmeet/tools/simulation/mixed35/replay.mjs 02 03 05 06 07 08",
+    "queued": "2026-12-22T10:24:00.759Z",
+    "started": "2026-12-22T10:24:10.826Z",
+    "ended": "2026-12-22T10:24:34.179Z",
+    "exit": 0,
+    "durationMs": 23353,
+    "output": [
+      "03 accepted 15 15 6487 ",
+      "05 accepted 14 14 4993 ",
+      "06 accepted 14 14 2429 ",
+      "07 accepted 15 15 5362 ",
+      "08 accepted 14 14 3746 "
+    ],
+    "logSha256": "259a3b73e01acbf4211c949227c0a053e9bcb1fe0610e252e6458ee656d985d9"
+  },
+  "sixth": {
+    "id": "gpu-d5471c1b5694",
+    "command": "node wireVM-webmeet/tools/simulation/mixed35/replay.mjs 06 14",
+    "queued": "2026-12-22T10:28:17.724Z",
+    "started": "2026-12-22T10:28:25.886Z",
+    "ended": "2026-12-22T10:28:33.022Z",
+    "exit": 0,
+    "durationMs": 7136,
+    "output": [
+      "14 accepted 20 20 6706 "
+    ],
+    "logSha256": "e239ddaf117067587785d521e52ea1b925de37299d6c411c003c0ccdb2ea269c"
+  },
+  "third": {
+    "id": "gpu-006e46f80551",
+    "command": "node wireVM-webmeet/tools/simulation/mixed35/replay.mjs 03 09 10",
+    "queued": "2026-12-22T10:26:23.959Z",
+    "started": "2026-12-22T10:26:25.847Z",
+    "ended": "2026-12-22T10:26:35.191Z",
+    "exit": 0,
+    "durationMs": 9344,
+    "output": [
+      "09 accepted 19 19 5691 ",
+      "10 accepted 18 18 3284 "
+    ],
+    "logSha256": "88b9cea4281fc787d5abcf7e8a9f17e97f82ad55d721b219b33f61eadc2b2226"
+  },
+  "votes": {
+    "id": "gpu-df19ca56f1e3",
+    "command": "node wireVM-webmeet/tools/simulation/mixed35/replay.mjs 02 --annotation 01",
+    "queued": "2026-12-22T10:41:52.562Z",
+    "started": "2026-12-22T10:43:11.012Z",
+    "ended": "2026-12-22T10:43:14.564Z",
+    "exit": 0,
+    "durationMs": 3552,
+    "output": [
+      "01 accepted 2 2 1854 ",
+      "m35-62 accepted ",
+      "m35-81 accepted ",
+      "m35-27 accepted "
+    ],
+    "logSha256": "26cbdc49ea18edeaad9b9b64c9cc571b67fb7235edefc28181171a3610071183"
+  }
+}

@@ -1,0 +1,1389 @@
+{
+  "cohort": "original",
+  "n": 220,
+  "fictional": true,
+  "policyDecisions": 0,
+  "files": {
+    "records.jsonl.gz": "aa88e6558fac70052b307c896e3252ed78e5e84936078c5e100d99d28214625a"
+  },
+  "menu": "6a29e617de89f74e9c0b3a6149d2ce2a385fa46add9e22affe554a89ffe766e8",
+  "trainingEligible": false,
+  "visitors": 14,
+  "trajectories": 14,
+  "alternateSuffixes": 0,
+  "speakerCounts": {
+    "user": 220,
+    "assistant": 220
+  },
+  "distinctUtterances": 220,
+  "distinctStateSyntaxHistoryLength": 220,
+  "distribution": {
+    "1": 37,
+    "2": 49,
+    "3": 61,
+    "4": 36,
+    "5": 24,
+    "6": 5,
+    "7": 6,
+    "8": 2
+  },
+  "scoreCounts": {
+    "observed": {
+      "score.3": 2,
+      "score.1": 4,
+      "score.5": 1,
+      "score.2": 1,
+      "score.4": 1
+    },
+    "inferred": {
+      "score.4": 48,
+      "score.2": 39
+    }
+  },
+  "axis": {
+    "lead": {
+      "high": 1,
+      "low": 1,
+      "unknown": 0,
+      "distinctHigh": 1,
+      "distinctLow": 1,
+      "distinctUnknown": 0
+    },
+    "team": {
+      "high": 0,
+      "low": 2,
+      "unknown": 0,
+      "distinctHigh": 0,
+      "distinctLow": 2,
+      "distinctUnknown": 0
+    },
+    "craft": {
+      "high": 2,
+      "low": 0,
+      "unknown": 0,
+      "distinctHigh": 2,
+      "distinctLow": 0,
+      "distinctUnknown": 0
+    },
+    "execute": {
+      "high": 2,
+      "low": 0,
+      "unknown": 0,
+      "distinctHigh": 2,
+      "distinctLow": 0,
+      "distinctUnknown": 0
+    },
+    "mentor": {
+      "high": 2,
+      "low": 0,
+      "unknown": 0,
+      "distinctHigh": 2,
+      "distinctLow": 0,
+      "distinctUnknown": 0
+    },
+    "adaptive": {
+      "high": 1,
+      "low": 0,
+      "unknown": 0,
+      "distinctHigh": 1,
+      "distinctLow": 0,
+      "distinctUnknown": 0
+    },
+    "mediate": {
+      "high": 0,
+      "low": 2,
+      "unknown": 0,
+      "distinctHigh": 0,
+      "distinctLow": 2,
+      "distinctUnknown": 0
+    },
+    "social": {
+      "high": 0,
+      "low": 3,
+      "unknown": 0,
+      "distinctHigh": 0,
+      "distinctLow": 3,
+      "distinctUnknown": 0
+    },
+    "warmth": {
+      "high": 0,
+      "low": 1,
+      "unknown": 0,
+      "distinctHigh": 0,
+      "distinctLow": 1,
+      "distinctUnknown": 0
+    },
+    "order": {
+      "high": 1,
+      "low": 1,
+      "unknown": 0,
+      "distinctHigh": 1,
+      "distinctLow": 1,
+      "distinctUnknown": 0
+    },
+    "steady": {
+      "high": 0,
+      "low": 3,
+      "unknown": 0,
+      "distinctHigh": 0,
+      "distinctLow": 3,
+      "distinctUnknown": 0
+    },
+    "open": {
+      "high": 0,
+      "low": 2,
+      "unknown": 0,
+      "distinctHigh": 0,
+      "distinctLow": 2,
+      "distinctUnknown": 0
+    },
+    "practical": {
+      "high": 2,
+      "low": 0,
+      "unknown": 0,
+      "distinctHigh": 2,
+      "distinctLow": 0,
+      "distinctUnknown": 0
+    },
+    "inquiry": {
+      "high": 0,
+      "low": 0,
+      "unknown": 0,
+      "distinctHigh": 0,
+      "distinctLow": 0,
+      "distinctUnknown": 0
+    },
+    "creative": {
+      "high": 1,
+      "low": 0,
+      "unknown": 0,
+      "distinctHigh": 1,
+      "distinctLow": 0,
+      "distinctUnknown": 0
+    },
+    "helping": {
+      "high": 0,
+      "low": 0,
+      "unknown": 0,
+      "distinctHigh": 0,
+      "distinctLow": 0,
+      "distinctUnknown": 0
+    },
+    "enterprise": {
+      "high": 0,
+      "low": 2,
+      "unknown": 0,
+      "distinctHigh": 0,
+      "distinctLow": 2,
+      "distinctUnknown": 0
+    },
+    "systems": {
+      "high": 1,
+      "low": 0,
+      "unknown": 0,
+      "distinctHigh": 1,
+      "distinctLow": 0,
+      "distinctUnknown": 0
+    },
+    "movement": {
+      "high": 0,
+      "low": 0,
+      "unknown": 0,
+      "distinctHigh": 0,
+      "distinctLow": 0,
+      "distinctUnknown": 0
+    },
+    "nature": {
+      "high": 1,
+      "low": 0,
+      "unknown": 0,
+      "distinctHigh": 1,
+      "distinctLow": 0,
+      "distinctUnknown": 0
+    },
+    "travel": {
+      "high": 0,
+      "low": 1,
+      "unknown": 0,
+      "distinctHigh": 0,
+      "distinctLow": 1,
+      "distinctUnknown": 0
+    },
+    "initiative": {
+      "high": 0,
+      "low": 1,
+      "unknown": 1,
+      "distinctHigh": 0,
+      "distinctLow": 1,
+      "distinctUnknown": 1
+    },
+    "risk": {
+      "high": 0,
+      "low": 3,
+      "unknown": 0,
+      "distinctHigh": 0,
+      "distinctLow": 3,
+      "distinctUnknown": 0
+    },
+    "experiment": {
+      "high": 0,
+      "low": 2,
+      "unknown": 0,
+      "distinctHigh": 0,
+      "distinctLow": 2,
+      "distinctUnknown": 0
+    },
+    "opportunity": {
+      "high": 1,
+      "low": 1,
+      "unknown": 0,
+      "distinctHigh": 1,
+      "distinctLow": 1,
+      "distinctUnknown": 0
+    },
+    "persist": {
+      "high": 1,
+      "low": 1,
+      "unknown": 0,
+      "distinctHigh": 1,
+      "distinctLow": 1,
+      "distinctUnknown": 0
+    },
+    "resource": {
+      "high": 3,
+      "low": 0,
+      "unknown": 0,
+      "distinctHigh": 3,
+      "distinctLow": 0,
+      "distinctUnknown": 0
+    },
+    "sales": {
+      "high": 1,
+      "low": 1,
+      "unknown": 0,
+      "distinctHigh": 1,
+      "distinctLow": 1,
+      "distinctUnknown": 0
+    },
+    "money": {
+      "high": 0,
+      "low": 2,
+      "unknown": 0,
+      "distinctHigh": 0,
+      "distinctLow": 2,
+      "distinctUnknown": 0
+    },
+    "people": {
+      "high": 1,
+      "low": 0,
+      "unknown": 0,
+      "distinctHigh": 1,
+      "distinctLow": 0,
+      "distinctUnknown": 0
+    },
+    "product": {
+      "high": 0,
+      "low": 1,
+      "unknown": 0,
+      "distinctHigh": 0,
+      "distinctLow": 1,
+      "distinctUnknown": 0
+    },
+    "operations": {
+      "high": 2,
+      "low": 0,
+      "unknown": 0,
+      "distinctHigh": 2,
+      "distinctLow": 0,
+      "distinctUnknown": 0
+    },
+    "marketing": {
+      "high": 1,
+      "low": 0,
+      "unknown": 0,
+      "distinctHigh": 1,
+      "distinctLow": 0,
+      "distinctUnknown": 0
+    },
+    "retention": {
+      "high": 2,
+      "low": 0,
+      "unknown": 0,
+      "distinctHigh": 2,
+      "distinctLow": 0,
+      "distinctUnknown": 0
+    },
+    "autonomy": {
+      "high": 2,
+      "low": 0,
+      "unknown": 0,
+      "distinctHigh": 2,
+      "distinctLow": 0,
+      "distinctUnknown": 0
+    },
+    "care": {
+      "high": 2,
+      "low": 0,
+      "unknown": 0,
+      "distinctHigh": 2,
+      "distinctLow": 0,
+      "distinctUnknown": 0
+    },
+    "fairness": {
+      "high": 3,
+      "low": 0,
+      "unknown": 0,
+      "distinctHigh": 3,
+      "distinctLow": 0,
+      "distinctUnknown": 0
+    },
+    "security": {
+      "high": 0,
+      "low": 1,
+      "unknown": 0,
+      "distinctHigh": 0,
+      "distinctLow": 1,
+      "distinctUnknown": 0
+    },
+    "achievement": {
+      "high": 2,
+      "low": 0,
+      "unknown": 0,
+      "distinctHigh": 2,
+      "distinctLow": 0,
+      "distinctUnknown": 0
+    },
+    "purpose": {
+      "high": 2,
+      "low": 0,
+      "unknown": 0,
+      "distinctHigh": 2,
+      "distinctLow": 0,
+      "distinctUnknown": 0
+    },
+    "agency": {
+      "high": 1,
+      "low": 1,
+      "unknown": 0,
+      "distinctHigh": 1,
+      "distinctLow": 1,
+      "distinctUnknown": 0
+    },
+    "trust": {
+      "high": 0,
+      "low": 2,
+      "unknown": 0,
+      "distinctHigh": 0,
+      "distinctLow": 2,
+      "distinctUnknown": 0
+    },
+    "optimism": {
+      "high": 1,
+      "low": 1,
+      "unknown": 0,
+      "distinctHigh": 1,
+      "distinctLow": 1,
+      "distinctUnknown": 0
+    },
+    "perspective": {
+      "high": 3,
+      "low": 0,
+      "unknown": 0,
+      "distinctHigh": 3,
+      "distinctLow": 0,
+      "distinctUnknown": 0
+    },
+    "community": {
+      "high": 1,
+      "low": 0,
+      "unknown": 0,
+      "distinctHigh": 1,
+      "distinctLow": 0,
+      "distinctUnknown": 0
+    },
+    "horizon": {
+      "high": 0,
+      "low": 1,
+      "unknown": 0,
+      "distinctHigh": 0,
+      "distinctLow": 1,
+      "distinctUnknown": 0
+    },
+    "reading": {
+      "high": 0,
+      "low": 1,
+      "unknown": 0,
+      "distinctHigh": 0,
+      "distinctLow": 1,
+      "distinctUnknown": 0
+    },
+    "arts": {
+      "high": 1,
+      "low": 0,
+      "unknown": 0,
+      "distinctHigh": 1,
+      "distinctLow": 0,
+      "distinctUnknown": 0
+    },
+    "science": {
+      "high": 0,
+      "low": 2,
+      "unknown": 0,
+      "distinctHigh": 0,
+      "distinctLow": 2,
+      "distinctUnknown": 0
+    },
+    "humanities": {
+      "high": 1,
+      "low": 0,
+      "unknown": 0,
+      "distinctHigh": 1,
+      "distinctLow": 0,
+      "distinctUnknown": 0
+    },
+    "learning": {
+      "high": 1,
+      "low": 0,
+      "unknown": 0,
+      "distinctHigh": 1,
+      "distinctLow": 0,
+      "distinctUnknown": 0
+    },
+    "languages": {
+      "high": 1,
+      "low": 0,
+      "unknown": 0,
+      "distinctHigh": 1,
+      "distinctLow": 0,
+      "distinctUnknown": 0
+    },
+    "media": {
+      "high": 1,
+      "low": 0,
+      "unknown": 0,
+      "distinctHigh": 1,
+      "distinctLow": 0,
+      "distinctUnknown": 0
+    },
+    "reasoning": {
+      "high": 0,
+      "low": 0,
+      "unknown": 1,
+      "distinctHigh": 0,
+      "distinctLow": 0,
+      "distinctUnknown": 1
+    }
+  },
+  "missingDirections": [
+    "team.high",
+    "craft.low",
+    "execute.low",
+    "mentor.low",
+    "adaptive.low",
+    "mediate.high",
+    "social.high",
+    "warmth.high",
+    "steady.high",
+    "open.high",
+    "practical.low",
+    "inquiry.high",
+    "inquiry.low",
+    "creative.low",
+    "helping.high",
+    "helping.low",
+    "enterprise.high",
+    "systems.low",
+    "movement.high",
+    "movement.low",
+    "nature.low",
+    "travel.high",
+    "initiative.high",
+    "risk.high",
+    "experiment.high",
+    "resource.low",
+    "money.high",
+    "people.low",
+    "product.high",
+    "operations.low",
+    "marketing.low",
+    "retention.low",
+    "autonomy.low",
+    "care.low",
+    "fairness.low",
+    "security.high",
+    "achievement.low",
+    "purpose.low",
+    "trust.high",
+    "perspective.low",
+    "community.low",
+    "horizon.high",
+    "reading.high",
+    "arts.low",
+    "science.high",
+    "humanities.low",
+    "learning.low",
+    "languages.low",
+    "media.low",
+    "reasoning.high",
+    "reasoning.low"
+  ],
+  "operations": {
+    "STOP": 220,
+    "tool.dialog-ask": 0,
+    "tool.dialog-owner": 0,
+    "tool.dialog-pending": 0,
+    "tool.dialog-pick": 0,
+    "tool.dialog-reply": 0,
+    "tool.dialog-report": 0,
+    "tool.dialog-resolve": 0,
+    "tool.draw-all": 0,
+    "tool.draw-arrow": 123,
+    "tool.draw-ask": 0,
+    "tool.draw-ask-link": 0,
+    "tool.draw-at": 0,
+    "tool.draw-bar": 0,
+    "tool.draw-bend": 0,
+    "tool.draw-cancel": 0,
+    "tool.draw-clear": 0,
+    "tool.draw-clear-chart": 0,
+    "tool.draw-complete-link": 0,
+    "tool.draw-copy": 0,
+    "tool.draw-count": 0,
+    "tool.draw-delete": 0,
+    "tool.draw-dimensions": 0,
+    "tool.draw-examples": 0,
+    "tool.draw-explain": 0,
+    "tool.draw-export": 0,
+    "tool.draw-find": 0,
+    "tool.draw-group": 0,
+    "tool.draw-help": 0,
+    "tool.draw-include": 0,
+    "tool.draw-inspect": 0,
+    "tool.draw-inventory": 0,
+    "tool.draw-layout": 0,
+    "tool.draw-move": 0,
+    "tool.draw-node": 108,
+    "tool.draw-pair": 0,
+    "tool.draw-place": 0,
+    "tool.draw-reconnect": 0,
+    "tool.draw-redirect": 0,
+    "tool.draw-redo": 0,
+    "tool.draw-remove": 0,
+    "tool.draw-rename": 15,
+    "tool.draw-reset": 0,
+    "tool.draw-reverse": 0,
+    "tool.draw-scale": 23,
+    "tool.draw-select": 0,
+    "tool.draw-set": 99,
+    "tool.draw-shape": 0,
+    "tool.draw-shift": 0,
+    "tool.draw-stretch": 0,
+    "tool.draw-swap": 0,
+    "tool.draw-undo": 0,
+    "tool.draw-ungroup": 0,
+    "tool.frame-link": 0,
+    "tool.frame-find": 0,
+    "tool.frame-set": 0,
+    "tool.frame-lookup": 0,
+    "tool.frame-confirm": 0,
+    "tool.frame-address": 0,
+    "tool.frame-update": 0,
+    "tool.frame-get": 0,
+    "tool.frame-inverse": 0,
+    "tool.frame-related": 0,
+    "tool.identity-also": 0,
+    "tool.identity-except": 0,
+    "tool.knowledge-find": 0,
+    "tool.knowledge-get": 0,
+    "tool.profile-observe": 9,
+    "tool.profile-infer": 87,
+    "tool.profile-retract": 14,
+    "tool.profile-ask": 96,
+    "tool.profile-close": 96
+  },
+  "outcomes": {
+    "draw": 167,
+    "profile": 167,
+    "mixed": 114,
+    "drawingOnly": 53,
+    "answerWithDrawing": 62,
+    "drawLeavesQuestionOpen": 6,
+    "multipleDrawingCalls": 106,
+    "inferredHigh": 48,
+    "inferredLow": 39,
+    "observed": 8,
+    "noScore": 125,
+    "declined": 7,
+    "answerWithoutScore": 2,
+    "answered": 89,
+    "repeatScore": 8,
+    "reusePreviousNode": 92,
+    "touchExistingNode": 151,
+    "shapeExistingNode": 24,
+    "shapeNewNode": 18,
+    "multipleScores": 1,
+    "retractThenObserve": 8,
+    "noNextQuestion": 124,
+    "askNext": 96,
+    "closedAndAsked": 33,
+    "closeFirst": 95,
+    "askLast": 96
+  },
+  "situations": 218,
+  "programs": 2411,
+  "risks": {
+    "task": 8,
+    "stop": 78,
+    "peripheral": 758,
+    "edge": 127,
+    "disabled": 4024,
+    "editor": 102,
+    "dynamic": 1172,
+    "constant": 8,
+    "axis": 54,
+    "direction": 54,
+    "calibration": 3,
+    "order": 19614,
+    "cross": 173875,
+    "close": 14,
+    "eligibility": 66
+  },
+  "wantedEmpty": [
+    [
+      "all",
+      "tool.draw-all",
+      "editor"
+    ],
+    [
+      "all",
+      "tool.draw-all.revision=<pointer>",
+      "editor"
+    ],
+    [
+      "all",
+      "tool.draw-ask",
+      "editor"
+    ],
+    [
+      "all",
+      "tool.draw-ask.problem=<pointer>",
+      "editor"
+    ],
+    [
+      "all",
+      "tool.draw-ask-link",
+      "editor"
+    ],
+    [
+      "all",
+      "tool.draw-ask-link.problem=<pointer>",
+      "editor"
+    ],
+    [
+      "all",
+      "tool.draw-ask-link.anchor=<pointer>",
+      "editor"
+    ],
+    [
+      "all",
+      "tool.draw-at",
+      "editor"
+    ],
+    [
+      "all",
+      "tool.draw-at.target=<pointer>",
+      "editor"
+    ],
+    [
+      "all",
+      "tool.draw-at.x=<pointer>",
+      "editor"
+    ],
+    [
+      "all",
+      "tool.draw-at.y=<pointer>",
+      "editor"
+    ],
+    [
+      "all",
+      "tool.draw-bar",
+      "editor"
+    ],
+    [
+      "all",
+      "tool.draw-bar.label=<pointer>",
+      "editor"
+    ],
+    [
+      "all",
+      "tool.draw-bar.amount=<pointer>",
+      "editor"
+    ],
+    [
+      "all",
+      "tool.draw-bend",
+      "editor"
+    ],
+    [
+      "all",
+      "tool.draw-bend.edge=<pointer>",
+      "editor"
+    ],
+    [
+      "all",
+      "tool.draw-bend.direction=<pointer>",
+      "editor"
+    ],
+    [
+      "all",
+      "tool.draw-bend.distance=<pointer>",
+      "editor"
+    ],
+    [
+      "all",
+      "tool.draw-cancel",
+      "editor"
+    ],
+    [
+      "all",
+      "tool.draw-cancel.source=<pointer>",
+      "editor"
+    ],
+    [
+      "all",
+      "tool.draw-clear",
+      "editor"
+    ],
+    [
+      "all",
+      "tool.draw-clear.revision=<pointer>",
+      "editor"
+    ],
+    [
+      "all",
+      "tool.draw-clear-chart",
+      "editor"
+    ],
+    [
+      "all",
+      "tool.draw-clear-chart.revision=<pointer>",
+      "editor"
+    ],
+    [
+      "all",
+      "tool.draw-complete-link",
+      "editor"
+    ],
+    [
+      "all",
+      "tool.draw-complete-link.choice=<pointer>",
+      "editor"
+    ],
+    [
+      "all",
+      "tool.draw-copy",
+      "editor"
+    ],
+    [
+      "all",
+      "tool.draw-copy.target=<pointer>",
+      "editor"
+    ],
+    [
+      "all",
+      "tool.draw-count",
+      "editor"
+    ],
+    [
+      "all",
+      "tool.draw-count.kind=<pointer>",
+      "editor"
+    ],
+    [
+      "all",
+      "tool.draw-delete",
+      "editor"
+    ],
+    [
+      "all",
+      "tool.draw-delete.target=<pointer>",
+      "editor"
+    ],
+    [
+      "all",
+      "tool.draw-dimensions",
+      "editor"
+    ],
+    [
+      "all",
+      "tool.draw-dimensions.target=<pointer>",
+      "editor"
+    ],
+    [
+      "all",
+      "tool.draw-dimensions.width=<pointer>",
+      "editor"
+    ],
+    [
+      "all",
+      "tool.draw-dimensions.height=<pointer>",
+      "editor"
+    ],
+    [
+      "all",
+      "tool.draw-examples",
+      "editor"
+    ],
+    [
+      "all",
+      "tool.draw-examples.source=<pointer>",
+      "editor"
+    ],
+    [
+      "all",
+      "tool.draw-explain",
+      "editor"
+    ],
+    [
+      "all",
+      "tool.draw-explain.revision=<pointer>",
+      "editor"
+    ],
+    [
+      "all",
+      "tool.draw-export",
+      "editor"
+    ],
+    [
+      "all",
+      "tool.draw-export.revision=<pointer>",
+      "editor"
+    ],
+    [
+      "all",
+      "tool.draw-find",
+      "editor"
+    ],
+    [
+      "all",
+      "tool.draw-find.query=<pointer>",
+      "editor"
+    ],
+    [
+      "all",
+      "tool.draw-group",
+      "editor"
+    ],
+    [
+      "all",
+      "tool.draw-group.members=<pointer>",
+      "editor"
+    ],
+    [
+      "all",
+      "tool.draw-group.name=<pointer>",
+      "editor"
+    ],
+    [
+      "all",
+      "tool.draw-help",
+      "editor"
+    ],
+    [
+      "all",
+      "tool.draw-help.source=<pointer>",
+      "editor"
+    ],
+    [
+      "all",
+      "tool.draw-include",
+      "editor"
+    ],
+    [
+      "all",
+      "tool.draw-include.selection=<pointer>",
+      "editor"
+    ],
+    [
+      "all",
+      "tool.draw-include.member=<pointer>",
+      "editor"
+    ],
+    [
+      "all",
+      "tool.draw-inspect",
+      "editor"
+    ],
+    [
+      "all",
+      "tool.draw-inspect.target=<pointer>",
+      "editor"
+    ],
+    [
+      "all",
+      "tool.draw-inventory",
+      "editor"
+    ],
+    [
+      "all",
+      "tool.draw-inventory.revision=<pointer>",
+      "editor"
+    ],
+    [
+      "all",
+      "tool.draw-layout",
+      "editor"
+    ],
+    [
+      "all",
+      "tool.draw-layout.members=<pointer>",
+      "editor"
+    ],
+    [
+      "all",
+      "tool.draw-layout.axis=<pointer>",
+      "editor"
+    ],
+    [
+      "all",
+      "tool.draw-move",
+      "editor"
+    ],
+    [
+      "all",
+      "tool.draw-move.target=<pointer>",
+      "editor"
+    ],
+    [
+      "all",
+      "tool.draw-move.position=<pointer>",
+      "editor"
+    ],
+    [
+      "all",
+      "tool.draw-pair",
+      "editor"
+    ],
+    [
+      "all",
+      "tool.draw-pair.first=<pointer>",
+      "editor"
+    ],
+    [
+      "all",
+      "tool.draw-pair.second=<pointer>",
+      "editor"
+    ],
+    [
+      "all",
+      "tool.draw-place",
+      "editor"
+    ],
+    [
+      "all",
+      "tool.draw-place.target=<pointer>",
+      "editor"
+    ],
+    [
+      "all",
+      "tool.draw-place.relation=<pointer>",
+      "editor"
+    ],
+    [
+      "all",
+      "tool.draw-place.anchor=<pointer>",
+      "editor"
+    ],
+    [
+      "all",
+      "tool.draw-reconnect",
+      "editor"
+    ],
+    [
+      "all",
+      "tool.draw-reconnect.edge=<pointer>",
+      "editor"
+    ],
+    [
+      "all",
+      "tool.draw-reconnect.start=<pointer>",
+      "editor"
+    ],
+    [
+      "all",
+      "tool.draw-redirect",
+      "editor"
+    ],
+    [
+      "all",
+      "tool.draw-redirect.edge=<pointer>",
+      "editor"
+    ],
+    [
+      "all",
+      "tool.draw-redirect.to=<pointer>",
+      "editor"
+    ],
+    [
+      "all",
+      "tool.draw-redo",
+      "editor"
+    ],
+    [
+      "all",
+      "tool.draw-redo.revision=<pointer>",
+      "editor"
+    ],
+    [
+      "all",
+      "tool.draw-remove",
+      "editor"
+    ],
+    [
+      "all",
+      "tool.draw-remove.target=<pointer>",
+      "editor"
+    ],
+    [
+      "all",
+      "tool.draw-reset",
+      "editor"
+    ],
+    [
+      "all",
+      "tool.draw-reset.revision=<pointer>",
+      "editor"
+    ],
+    [
+      "all",
+      "tool.draw-reverse",
+      "editor"
+    ],
+    [
+      "all",
+      "tool.draw-reverse.edge=<pointer>",
+      "editor"
+    ],
+    [
+      "all",
+      "tool.draw-select",
+      "editor"
+    ],
+    [
+      "all",
+      "tool.draw-select.target=<pointer>",
+      "editor"
+    ],
+    [
+      "all",
+      "tool.draw-shape",
+      "editor"
+    ],
+    [
+      "all",
+      "tool.draw-shape.shape=<pointer>",
+      "editor"
+    ],
+    [
+      "all",
+      "tool.draw-shift",
+      "editor"
+    ],
+    [
+      "all",
+      "tool.draw-shift.target=<pointer>",
+      "editor"
+    ],
+    [
+      "all",
+      "tool.draw-shift.direction=<pointer>",
+      "editor"
+    ],
+    [
+      "all",
+      "tool.draw-shift.distance=<pointer>",
+      "editor"
+    ],
+    [
+      "all",
+      "tool.draw-stretch",
+      "editor"
+    ],
+    [
+      "all",
+      "tool.draw-stretch.target=<pointer>",
+      "editor"
+    ],
+    [
+      "all",
+      "tool.draw-stretch.change=<pointer>",
+      "editor"
+    ],
+    [
+      "all",
+      "tool.draw-stretch.distance=<pointer>",
+      "editor"
+    ],
+    [
+      "all",
+      "tool.draw-swap",
+      "editor"
+    ],
+    [
+      "all",
+      "tool.draw-swap.target=<pointer>",
+      "editor"
+    ],
+    [
+      "all",
+      "tool.draw-swap.other=<pointer>",
+      "editor"
+    ],
+    [
+      "all",
+      "tool.draw-undo",
+      "editor"
+    ],
+    [
+      "all",
+      "tool.draw-undo.revision=<pointer>",
+      "editor"
+    ],
+    [
+      "all",
+      "tool.draw-ungroup",
+      "editor"
+    ],
+    [
+      "all",
+      "tool.draw-ungroup.target=<pointer>",
+      "editor"
+    ],
+    [
+      "all",
+      "tool.profile-infer.axis=axis.inquiry",
+      "direction"
+    ],
+    [
+      "all",
+      "tool.profile-infer.axis=axis.helping",
+      "direction"
+    ],
+    [
+      "all",
+      "tool.profile-infer.axis=axis.movement",
+      "direction"
+    ],
+    [
+      "all",
+      "tool.profile-infer.axis=axis.reasoning",
+      "direction"
+    ]
+  ],
+  "keySituations": {
+    "questionOpen=yes": {
+      "n": 102,
+      "draw": 70,
+      "profile": 96,
+      "mixed": 64,
+      "drawingOnly": 6,
+      "answerWithDrawing": 62,
+      "drawLeavesQuestionOpen": 6,
+      "multipleDrawingCalls": 60,
+      "inferredHigh": 48,
+      "inferredLow": 39,
+      "observed": 0,
+      "noScore": 15,
+      "declined": 7,
+      "answerWithoutScore": 2,
+      "answered": 89,
+      "repeatScore": 0,
+      "reusePreviousNode": 17,
+      "touchExistingNode": 59,
+      "shapeExistingNode": 3,
+      "shapeNewNode": 14,
+      "multipleScores": 0,
+      "retractThenObserve": 0,
+      "noNextQuestion": 69,
+      "askNext": 33,
+      "closedAndAsked": 33,
+      "closeFirst": 95,
+      "askLast": 33
+    },
+    "questionOpen=no": {
+      "n": 118,
+      "draw": 97,
+      "profile": 71,
+      "mixed": 50,
+      "drawingOnly": 47,
+      "answerWithDrawing": 0,
+      "drawLeavesQuestionOpen": 0,
+      "multipleDrawingCalls": 46,
+      "inferredHigh": 0,
+      "inferredLow": 0,
+      "observed": 8,
+      "noScore": 110,
+      "declined": 0,
+      "answerWithoutScore": 0,
+      "answered": 0,
+      "repeatScore": 8,
+      "reusePreviousNode": 75,
+      "touchExistingNode": 92,
+      "shapeExistingNode": 21,
+      "shapeNewNode": 4,
+      "multipleScores": 1,
+      "retractThenObserve": 8,
+      "noNextQuestion": 55,
+      "askNext": 63,
+      "closedAndAsked": 0,
+      "closeFirst": 0,
+      "askLast": 63
+    },
+    "scoredQuestionOpen=yes": {
+      "n": 0,
+      "draw": 0,
+      "profile": 0,
+      "mixed": 0,
+      "drawingOnly": 0,
+      "answerWithDrawing": 0,
+      "drawLeavesQuestionOpen": 0,
+      "multipleDrawingCalls": 0,
+      "inferredHigh": 0,
+      "inferredLow": 0,
+      "observed": 0,
+      "noScore": 0,
+      "declined": 0,
+      "answerWithoutScore": 0,
+      "answered": 0,
+      "repeatScore": 0,
+      "reusePreviousNode": 0,
+      "touchExistingNode": 0,
+      "shapeExistingNode": 0,
+      "shapeNewNode": 0,
+      "multipleScores": 0,
+      "retractThenObserve": 0,
+      "noNextQuestion": 0,
+      "askNext": 0,
+      "closedAndAsked": 0,
+      "closeFirst": 0,
+      "askLast": 0
+    },
+    "previousDraw=yes": {
+      "n": 153,
+      "draw": 118,
+      "profile": 109,
+      "mixed": 74,
+      "drawingOnly": 44,
+      "answerWithDrawing": 23,
+      "drawLeavesQuestionOpen": 2,
+      "multipleDrawingCalls": 62,
+      "inferredHigh": 23,
+      "inferredLow": 17,
+      "observed": 8,
+      "noScore": 105,
+      "declined": 5,
+      "answerWithoutScore": 2,
+      "answered": 42,
+      "repeatScore": 8,
+      "reusePreviousNode": 92,
+      "touchExistingNode": 117,
+      "shapeExistingNode": 21,
+      "shapeNewNode": 7,
+      "multipleScores": 1,
+      "retractThenObserve": 8,
+      "noNextQuestion": 75,
+      "askNext": 78,
+      "closedAndAsked": 24,
+      "closeFirst": 46,
+      "askLast": 78
+    },
+    "previousNodePresent=yes": {
+      "n": 153,
+      "draw": 118,
+      "profile": 109,
+      "mixed": 74,
+      "drawingOnly": 44,
+      "answerWithDrawing": 23,
+      "drawLeavesQuestionOpen": 2,
+      "multipleDrawingCalls": 62,
+      "inferredHigh": 23,
+      "inferredLow": 17,
+      "observed": 8,
+      "noScore": 105,
+      "declined": 5,
+      "answerWithoutScore": 2,
+      "answered": 42,
+      "repeatScore": 8,
+      "reusePreviousNode": 92,
+      "touchExistingNode": 117,
+      "shapeExistingNode": 21,
+      "shapeNewNode": 7,
+      "multipleScores": 1,
+      "retractThenObserve": 8,
+      "noNextQuestion": 75,
+      "askNext": 78,
+      "closedAndAsked": 24,
+      "closeFirst": 46,
+      "askLast": 78
+    },
+    "turn=0": {
+      "n": 14,
+      "draw": 5,
+      "profile": 9,
+      "mixed": 0,
+      "drawingOnly": 5,
+      "answerWithDrawing": 0,
+      "drawLeavesQuestionOpen": 0,
+      "multipleDrawingCalls": 5,
+      "inferredHigh": 0,
+      "inferredLow": 0,
+      "observed": 0,
+      "noScore": 14,
+      "declined": 0,
+      "answerWithoutScore": 0,
+      "answered": 0,
+      "repeatScore": 0,
+      "reusePreviousNode": 0,
+      "touchExistingNode": 0,
+      "shapeExistingNode": 0,
+      "shapeNewNode": 1,
+      "multipleScores": 0,
+      "retractThenObserve": 0,
+      "noNextQuestion": 5,
+      "askNext": 9,
+      "closedAndAsked": 0,
+      "closeFirst": 0,
+      "askLast": 9
+    },
+    "hasNodes=yes": {
+      "n": 193,
+      "draw": 153,
+      "profile": 145,
+      "mixed": 105,
+      "drawingOnly": 48,
+      "answerWithDrawing": 53,
+      "drawLeavesQuestionOpen": 6,
+      "multipleDrawingCalls": 92,
+      "inferredHigh": 42,
+      "inferredLow": 32,
+      "observed": 8,
+      "noScore": 111,
+      "declined": 7,
+      "answerWithoutScore": 2,
+      "answered": 76,
+      "repeatScore": 8,
+      "reusePreviousNode": 92,
+      "touchExistingNode": 151,
+      "shapeExistingNode": 24,
+      "shapeNewNode": 14,
+      "multipleScores": 1,
+      "retractThenObserve": 8,
+      "noNextQuestion": 110,
+      "askNext": 83,
+      "closedAndAsked": 29,
+      "closeFirst": 82,
+      "askLast": 83
+    }
+  },
+  "ledgerDigest": "ab1667fa77d6f725b0bbccab6758eb1c05561834f91643a26774f087ac49c2b3"
+}
