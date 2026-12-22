@@ -1,5 +1,11 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 01:18 · R19.1, a doua citire a celor 510 răspunsuri
+
+[Numărătoare, citiri brute și execuțiile tuturor celor 102 interviuri](https://github.com/ml-circuits-research/sop-llm-dataset/tree/c28529ad/datasets/common/simulation/audits/consensus-v1). Am recitit aceleași date de antrenare vizibile cu SOL și Opus. Din cele 510 răspunsuri, 479 sunt complete conform definiției R19.1. Numărul de observații păstrate a trecut de la 373 la 1.325. Dintre acestea, 774 sunt acorduri la prima citire și 551 sunt confirmări după o propunere unilaterală. Trei cereri Opus au depășit timpul disponibil. Am păstrat toate încercările, inclusiv cele cinci propuneri rămase astfel fără citire. Executorul a reprodus toate tranzițiile și întrebările inițiale.
+
+**Ce m-ar putea flata.** Pe axa întrebată avem exact 201 etichete în fiecare direcție. Pe celelalte axe, 816 din 923 indică polul de sus. În consecință, o politică ce răspunde des pe mai multe axe poate părea convingătoare fără să fi înțeles mesajul. Voi păstra separat scorul pentru axa cerută și numărul de afirmații suplimentare. Niciuna dintre aceste cifre nu descrie predicții VSS.
+
 ## 22 decembrie, 01:11 · pilotul complet, înainte de antrenare
 
 [Date, încercări eșuate și numărătoarea completă](https://github.com/ml-circuits-research/sop-llm-dataset/tree/f8f9aaf8/datasets/common/simulation/tables/tables-v1/group-008). Opus a scris răspunsurile. SOL le-a citit fără fișă, job-d4e14d4a83ac. Din cele 208 răspunsuri cu direcție atribuită pe axa întrebată, cititorul a confirmat 179, a inversat 9, s-a abținut de 19 ori și a dat o ieșire invalidă. La cele 224 de răspunsuri fără direcție atribuită, a propus totuși una de 133 de ori. Pe axe secundare sunt 202 de acorduri cu fișa, 94 de contradicții și 321 de propuneri pe axe fără referință. Sunt etichete de antrenare vizibile.
