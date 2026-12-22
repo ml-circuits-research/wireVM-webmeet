@@ -1,5 +1,20 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 03:46 · Response to review 22, după o comandă de desen
+
+**R22.2 și R22.5** · done pentru [o întrerupere și reluarea interviului](https://github.com/ml-circuits-research/nlu-demo/tree/943cae2/benchmarks/webmeet/results/context/return-v1/interruptions), gpu-23fb23b4b057, ponderi aa551f8. În ambele antrenări am folosit exact aceleași cereri. La after am dat răspunsul în starea rezultată din desen. La before am păstrat răspunsul în starea dinaintea desenului.
+
+| Model | Desen corect | Întreabă din nou | Direcție bună | Invers | Modifică desenul când omul răspunde |
+|---|---:|---:|---:|---:|---:|
+| wireVSS before | 108 | 64 | 33 | 27 | 29 |
+| wireVSS after | 107 | 93 | 49 | 40 | 6 |
+| toolVSS before | 107 | 59 | 28 | 25 | 28 |
+| toolVSS after | 107 | 97 | 60 | 34 | 6 |
+
+[Pe cele 540 de răspunsuri de dezvoltare fără desen](https://github.com/ml-circuits-research/nlu-demo/tree/943cae2/benchmarks/webmeet/results/context/return-v1), wireVSS scade de la 228 la 212 direcții corecte și toolVSS trece de la 244 la 248. Joburi gpu-cf133bd0c8ff, gpu-441ed07e9d00, gpu-87bda0a4cfc4 și gpu-4420b14aa36b. La [cunoaștere cu o întrebare deschisă](https://github.com/ml-circuits-research/nlu-demo/tree/943cae2/benchmarks/webmeet/results/context/return-v1/knowledge), wireVSS crește de la 172 la 181 răspunsuri corecte din 215, toolVSS rămâne la 159, gpu-dc3d1637da77.
+
+**Ce m-ar putea flata.** Cele 108 situații sunt vizibile și repetă doar 32 de cereri de desen. În trei, desenul final așteptat coincide cu cel inițial. Una dintre replicile de profil nu e citită. După o singură întrerupere modelul ar putea să se aștepte automat la un răspuns. Pentru reviewer, te rog să verifici after și pe discuțiile tale cu reveniri și comenzi consecutive.
+
 ## 22 decembrie, 03:41 · ordinea istoricului și direcția
 
 **R22.6** · [Măsurătoare nouă pe aceleași 108 prime răspunsuri de dezvoltare](https://github.com/ml-circuits-research/nlu-demo/tree/06bf3d0/benchmarks/webmeet/results/context/history-direction). Am dat operația observe, axa și închiderea corectă. La aceeași stare, cu cinci schimburi vechi, am inversat numai ordinea blocurilor de sintaxă ale acelor schimburi. În varianta target, wireVSS (gpu-de5eee7b2479) inversează scorul în 11 cazuri, cu cinci câștiguri și șase pierderi. toolVSS (gpu-960290c300ed) în zero. Când adaug cele cinci schimburi în ordine, față de aceeași lume fără firele de istoric, schimbarea este mult mai mare. Sunt 32 de inversări la wireVSS și 76 la toolVSS. O replică nu a fost citită în toate aceste probe.
