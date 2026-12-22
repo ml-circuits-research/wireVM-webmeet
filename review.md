@@ -76,7 +76,7 @@ First turn of the sealed two-turn cases. The visitor only remarks on a node, 36 
 | wireVSS mass38-pairs | 16 | 3 |
 | wireVSS mass38-names | 23 | 1 |
 
-The better the policy learns "a named node means find and edit", the more it edits on a remark. It is the drawing twin of scoring a reply that shows nothing. The control pairs fall to 0 of 12 for toolVSS for this reason: the first turn already damaged the board.
+The better the policy learns "a named node means find and edit", the more it edits on a remark. It is the drawing twin of scoring a reply that shows nothing. The control pairs fall to 0 of 12 for toolVSS partly for this reason: in 7 of the 12 the first turn already damaged the board.
 
 Request: the plans without an edit belong in the enumeration, in bulk like the rest. A remark that names a node: no drawing call. A question about a node: `draw-inspect` or an answer, the board untouched. Same boards and names as the edit plans, so that only the sentence tells them apart.
 
