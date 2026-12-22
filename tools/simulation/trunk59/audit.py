@@ -21,6 +21,11 @@ if stage=='trunk59':
     assert parent['rows'] + spec['recovered'] - spec['unconfirmed'] - spec['duplicates'] == spec['rows']
 elif stage=='align66':
     assert parent['rows']==spec['rows'] and parent['operations']==spec['operations']
+elif stage in ('base77','reading77','order74'):
+    selection = base/'compose71/schedule.json'
+    assert digest(selection)==spec['previousSelection']
+    assert read(selection)['rows']+spec.get('added',0)==spec['rows']
+    assert digest(here/'schedule.json')==read(here/'inventory.json')['schedule']
 else:
     assert parent['rows']+spec['added']==spec['rows']
 report = dict(parentRows=parent['rows'], rows=spec['rows'], sources=len(sources),
@@ -39,7 +44,15 @@ for mode in modes:
         manifest = json.loads(z.read('manifest.json'))
         assert manifest['mode'] == mode and manifest['simulation'] == params
         assert {'current.weight', 'gain.weight'} <= manifest['tensors'].keys()
+        if stage in ('base77','reading77','order74'):
+            assert manifest['argumentContext']==params['argumentContext']=='prefix'
+            assert params['discussionFocus'] and params['partialResults']
+            assert params['sourceOrder']==(stage!='base77') and params['reader']==spec['reader']
+            assert {'previous.weight','earlier.0.weight','earlier.1.weight'} <= manifest['tensors'].keys()
     joint = params['joint']
+    if stage in ('base77','reading77'):
+        original = read(directory/(prefix+'prefix73-731.json'))
+        assert joint['schedule']==original['params']['schedule']
     if stage=='align66':
         assert joint['schedule']==spec['batches']==read(old.with_suffix('.json'))['params']['joint']['schedule']
     assert digest(old) == spec['parents'][mode] == params['parent'] == joint['source']

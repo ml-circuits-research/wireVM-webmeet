@@ -167,7 +167,24 @@ async function replay(row,say){
   }
   row.accepted=true
 }
-async function processGroup(slug,sourceHash,items,inherit=true){
+// A writer attached a literal numeric correction to a quoted JSON field.
+// Keep its receipt verbatim. No writer output is ever evaluated as code.
+export function recoverAnswer(receipt,ids){
+  const direct=answer(receipt,ids)
+  if(direct.items.length||!receipt.raw||receipt.subtype!=='success')return direct
+  const edits=[]
+  const raw=receipt.raw.replace(/"say":("(?:[^"\\]|\\.)*")\.replace\("(\d+)","(\d+)"\)/g,
+    (source,quoted,from,to)=>{
+      const value=JSON.parse(quoted)
+      if(value.split(from).length!==2)return source
+      edits.push({from,to})
+      return '"say":'+JSON.stringify(value.replace(from,to))
+    })
+  if(!edits.length)return direct
+  const fixed=answer({...receipt,raw},ids)
+  return fixed.items.length?{...fixed,edits}:direct
+}
+async function processGroup(slug,sourceHash,items,inherit=true,edits){
   const path=join(out,slug)
   let previous,old
   if(prior&&inherit){
@@ -214,6 +231,7 @@ async function processGroup(slug,sourceHash,items,inherit=true){
   }
   const body=rows.map(r=>JSON.stringify(r)+'\n').join('')
   const report={slug,plans:lock.sha256,sourceHash,reader:readerId,raw:digest(body),counts,errors}
+  if(edits)report.receiptCorrections=edits
   if(previous){
     report.prior=previous.raw
     report.repaired=rows.filter(r=>r.repaired).length
@@ -255,9 +273,9 @@ try{
       if(i<lock.fixed)assert.equal(digest(receipt),lock.receipts[i])
       else assert.equal(claim.group,i)
       const valid=receipt.code===0&&receipt.num_turns===1&&receipt.model?.includes(campaign.split('contrast')[0])
-      const {items}=valid?answer(receipt,packet.ids):{items:[]}
+      const {items,edits}=valid?recoverAnswer(receipt,packet.ids):{items:[]}
       await processGroup('contrast-'+i,digest(receipt),packet.ids.map((id,j)=>({
-        id,writer:receipt.model??campaign,say:items[j]?.say})),i<lock.fixed)
+        id,writer:receipt.model??campaign,say:items[j]?.say})),i<lock.fixed,edits)
     }
   }else{
     const dir='subscription/opuscontrast74/'
