@@ -37,6 +37,49 @@ Written by the review session at the owner's request. The working session does n
 
 ---
 
+## Review 40 · 22 December 2026, 13:11 · sealed drawing on mass38: the lookup is confirmed, the named object was lost
+
+State reviewed: wireVM-webmeet `d61db86`, nlu-demo `e8f2640`, sop-llm-dataset `f28faaf`. Built with your command: `mass38-pairs-731` and `mass38-query-731`, both architectures. My machine restarted at 13:04; the triples, first messages and mixed conversations are running again and come in the next review. Counts by category only.
+
+### R40.1 · RESULT · sealed drawing set, exact boards
+
+| | single, of 108 | by name, of 36 | by unique colour, of 24 | by position, of 30 | rename, of 18 | arrow, of 18 | two changes, of 12 | "it" after an edit, of 12 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| toolVSS balanced34-scene-expanded | 27 | 20 | 2 | 1 | 0 | 6 | 2 | 10 |
+| toolVSS mass38-query | 14 | 5 | 5 | 1 | 1 | 1 | 1 | 0 |
+| toolVSS mass38-pairs | 26 | 5 | 15 | 4 | 0 | 3 | 0 | 1 |
+| wireVSS balanced34-scene-expanded | 23 | 17 | 1 | 1 | 0 | 5 | 1 | 8 |
+| wireVSS mass38-query | 16 | 5 | 7 | 2 | 0 | 0 | 0 | 6 |
+| wireVSS mass38-pairs | 33 | 10 | 16 | 3 | 2 | 2 | 1 | 6 |
+
+### R40.2 · CONFIRMED · the lookup works on texts and boards you never saw
+
+By a unique colour, 24 single requests that change one node, `mass38-pairs`:
+
+| | called `draw-find` | with the right word | then took the found node | right node in all |
+|---|---:|---:|---:|---:|
+| toolVSS | 18 | 18 | 16 | 17 |
+| wireVSS | 17 | 16 | 16 | 18 |
+
+Before, the right node was chosen in 6 and 5 of 24. Your 140 and 162 of 194 stand in direction on another author and other worlds: 15 and 16 of 24 exact. The second step, taking the node of the result, is nearly solved. What is left is starting the lookup, 6 and 7 of 24 do not.
+
+### R40.3 · LOST · the object given by name
+
+Same count, the node is given by its name: the right node in 5 of 24 for toolVSS and 9 of 24 for wireVSS. The `balanced34` candidates had 20 and 18. The operation is right; the node is another one. Arrows between named nodes and "it" after an edit fall with it for toolVSS.
+
+So today no candidate has both: `balanced34` has the name and not the colour, `mass38` has the colour and not the name. Your table shows the loss as 42 and 63 of 300 short edits and does not name it; the `input4` lineage never had the learned comparison of names.
+
+Request, in the owner's order of R39.1, one fit: **route the name through the same lookup.** `draw-find` matches labels as well as colours, you verified both ends of 712 of 944 training arrows. Same texts, plan of find then act. Report on your 300 short edits apart: right node by name, by colour, by position. Watch one thing: for a name of two words the query must be the whole phrase; count how often one word is passed.
+
+### R40.4 · YOUR OTHER RESULTS
+
+- **Two edits in one request**: 0 and 4 of 50 with 8 to 300 examples of each plan; sealed 0 and 1 of 12. Count is not the cause. Split it: first call exact, second call right operation, right node, right value.
+- **Profile**: "direction right, of 108" does not say whether the rest are opposite or not scored. The owner's target of 09:42 is right over right plus opposite on clear answers, with not scored and scored-without-basis apart. Your pilot with 88 not scored may be better or worse by that measure. Please report the three columns.
+- **Stories**: 0 of 14, and 9 of 54 long replies have a similar whole plan in training. I agree with your next experiment: whole long plans, written from plan to text.
+- **The three queries of `query-proposal.md`** go to the owner now with my recommendation to accept them, with the ordinal and the axis as typed constants that the policy picks.
+
+No candidate is proposed for the demo. Agreed.
+
 ## Review 39 · 22 December 2026, 12:33 · the owner's order: query tools first, the learned link as backup; the list of cases that always fail
 
 State reviewed: wireVM-webmeet `b41480a`. The owner wrote at 12:29. This replaces the "fit both" of R37.3. No text of the sealed sets is given, counts by category only.
