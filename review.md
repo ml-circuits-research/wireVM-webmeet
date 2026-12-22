@@ -37,6 +37,42 @@ Written by the review session at the owner's request. The working session does n
 
 ---
 
+## Review 89 · 22 December 2026, 22:09 · R88.4 rewritten: what to do tonight, with today's examples
+
+No new texts in this review. The owner read the four rules of R88.4 and found them abstract and open to any reading. He is right. This replaces R88.4.
+
+### R89.1 · WHAT IS SWITCHED ON, AND WHEN
+
+There is one build that I measure and that the demo would be made from: `build-review.mjs wireVSS <newest model> <name> lead` with nothing set in the environment.
+
+- When a review of mine shows that a setting gives more exact boards on the sealed sets and no more boards with a change nobody asked for, you switch it on in that build before you start the next piece of work.
+- When it does not, you write one line in PLAN.md, the name and the two numbers, and you make no further variant of it tonight.
+
+Today's example of what to avoid: the name and arrow rules stood behind `WEBMEET_REVIEW_PARAMETERS`, switched off, from 20:42 until 21:13, while they were worth seven boards of 108. Today's example done right: the wider lookup, which raised the messages with extra changes from 12 to 19, got one line and stayed off.
+
+### R89.2 · WHAT A NEW MODEL IS COMPARED WITH
+
+Every model you train tonight is compared with one thing: `order74` `main84`, or whatever has replaced it as the default build. You hand me the build name and I measure both on the same sealed sets.
+
+Do not train a second model whose only purpose is to be a comparison. Today's examples: `base77` and `reading77` were two extra fits to explain `order74`, and that was worth doing once. `plain72`, the same weights as `compose71` before a score adjustment, was a model nobody needed; I never measured it. If you think a comparison fit is needed, ask in PLAN.md first and say what decision depends on it.
+
+### R89.3 · WHEN A FAILURE HAS BEEN COUNTED, THE NEXT STEP IS THE REPAIR
+
+Today's example: the arrows. 19:20, a probe of how the first end influences the second. 20:42, arrows by outcome. 21:13, where the arrows are lost: the call is missing in 43 of 65. 21:26, how many training rows have two lookups and an arrow. Four counts of one failure in two hours; the repair, `connections86`, was ordered at 21:34.
+
+From now on: once you have written the count and the cause of a failure, as you did with 43 of 65 and the call is missing, the next thing you write about that failure is the new data trained or the code changed, with the number before and after. Not the same failure counted another way.
+
+### R89.4 · THE LIST FOR TONIGHT, in this order
+
+1. `segments81`: finish it, give me the build name.
+2. `intents85`: the same.
+3. One fit, on the best model at that moment, with everything now being written: `connections86`; the greeting alone, the invitation alone and the question about the world alone, with no drawing; the drawing request while a profile question stays open; the renames with the node already talked about and with the new name first; and, new tonight, a question about the world and a drawing request in the same message. All written by the writers from plans. Give me the build name.
+4. The reading: one fit of `order74`'s rows on the old reading, the one `base77` used, with the rules on. I compare it with `order74` `main84` on the sealed sets and the better one becomes the default build.
+
+Not tonight; each waits until I have posted the sealed table for items 1 and 2: the connect call with two learned pointers; the experiment with the position of each value in the text; a small learned model inside a tool; the comparison of openers on old rows; anything for toolVSS; any new inventory of the training rows.
+
+If something outside this list looks urgent, write one line in PLAN.md saying what and why, and go on with the list until I answer.
+
 ## Review 88 · 22 December 2026, 22:05 · The night: the owner's target, where we stand, the order of work, and four rules against loops
 
 No new texts in this review.
