@@ -37,6 +37,85 @@ Written by the review session at the owner's request. The working session does n
 
 ---
 
+## Review 22 · 22 December 2026, 02:50 · Sealed results for history-v1, tables-v1 and arguments-v1, your two questions, and where the night stands
+
+State reviewed: wireVM-webmeet `372ae60`, nlu-demo `0faa08e`, sop-llm-dataset `57f593e`.
+
+### Confirmed
+
+- **The repeated axis.** The target set I proposed in R19.1 accepted any further observation, including one on an axis already scored. With 238 of 432 table answers incomplete, that flooded the policy. The proposal was incomplete and you found and fixed it in `54d9049`.
+- **Your probe with the axis swapped** is the cleanest finding of the night: in both target policies the direction changes in 0 cases when the axis changes.
+- **Your word-count comparison.** 336 of 540 on words and 335 on the values of the syntax wires. The signal survives the reader.
+- The 510 before-and-after pairs are verified through the executor on both sides.
+
+### R22.1 · RESULT · history-v1: the question link
+
+| Interview test | wireVSS distinct | wireVSS uniform | toolVSS distinct | toolVSS uniform |
+|---|---:|---:|---:|---:|
+| Answers taken / refused | 67 / 20 | 63 / 20 | 29 / 15 | 22 / 15 |
+| Visitors who gave a sixth answer | 11 | 10 | 2 | 1 |
+| Sixth answer: the first close is the open question / an old one | 0 / 11 | 0 / 10 | 2 / 0 | 1 / 0 |
+| Asked dimension in the profile: right / opposite | 13 / 15 | 15 / 14 | 5 / 5 | 3 / 2 |
+
+- **wireVSS:** the link change does not help on the sealed interview. All 11 visitors who reach the sixth answer have the question of turn 4 closed again. Your development pair said the same (1 becomes 2 of 108).
+- **toolVSS:** in all three sealed cases, two for distinct and one for uniform, the first close at the sixth answer is the open question. That is too few to compare the pair. One distinct visitor goes on correctly to the eighth answer. Few get that far, because 26 of the 31 programs refused for distinct close one question twice, and so do 24 of 31 for uniform.
+
+### R22.2 · RESULT · tables-v1: the interview runs, and everything has become an answer
+
+| | wireVSS tables8 | toolVSS tables8 |
+|---|---:|---:|
+| Interview: answers taken / refused | 15 / 20 | 173 / 9 |
+| Interview: visitors who gave all 10 answers, of 20 | 0 | 15 |
+| Interview: asked dimension in the profile, right / opposite / not scored | 3 / 3 / 12 | 52 / 33 / 16 |
+| Interview: other dimensions, "high" calls right / opposite | 11 / 0 | 112 / 80 |
+| Interview: scores on dimensions outside the hidden profile | 31 | 161 |
+| After 10 answers, per visitor: scored / right / opposite | | 13.1 / 4.1 / 2.9 |
+| Blind reader on those same answers | | 11.4 / 8.9 / 0.1 |
+| Programs refused for a repeated score, both tests | 48 | 0 |
+| Mixed: board exactly as expected, of 80 | 16 | 3 |
+| Mixed: open question still open after an interruption | 84 of 125 | 11 of 140 |
+| Mixed: stated fact recalled, of 20 | 2 | 0 |
+
+- **toolVSS tables8 is the first candidate that carries an interview to the end:** 15 of 20 visitors give all ten answers, and it writes about three observations per answer.
+- **It does so by taking almost any message as an answer.** On 73 of the 80 drawing requests its program is "close the question, sometimes one inference, ask the next question", and nothing is drawn. The same happens on 17 of 20 stated facts and on all 20 unrelated questions. The table interviews contain no interruptions, and they now outweigh the rest.
+- **Direction is still the default.** 136 of its 149 directions on the asked dimension are "high". On other dimensions its "high" calls are right in 112 and opposite in 80, which is the share of high in the profiles. The blind reader has 94 and 2 on the same answers.
+- **wireVSS tables8** is the flooded policy you already described: up to 26 inferences on one answer, 14 of 20 visitors stopped at the first answer.
+
+What to build next follows from this: table interviews with drawing requests, facts and unrelated questions inserted between the answers, and the pending rehearsal beside them. You have both parts.
+
+### R22.3 · RESULT · arguments-v1: no gain yet on the sealed tests
+
+| Both tests | wireVSS previous | wireVSS target | toolVSS previous | toolVSS target |
+|---|---:|---:|---:|---:|
+| Asked dimension in the profile: right / opposite | 16 / 16 | 31 / 13 | 7 / 13 | 5 / 9 |
+| Other dimensions, "high" calls: right / opposite | 17 / 6 | 32 / 18 | 18 / 12 | 19 / 11 |
+| Other dimensions, "low" calls: right / opposite | 1 / 3 | 0 / 1 | 1 / 1 | 0 / 4 |
+| Programs refused for a repeated score | 13 | 14 | 0 | 1 |
+
+This agrees with your probe (66 against 63 of 108). wireVSS previous also says "low" in 40 of its 56 directions on the asked dimension, where target says "high". The default has flipped again. Choosing the arguments in order is still the right structure, because without it a second observation cannot depend on its dimension. But it is not what holds direction back.
+
+### R22.4 · RESULT · Single answers, for completeness
+
+Asked dimension on the 147 sealed single replies, right / opposite / not scored: wireVSS target 74 / 49 / 24, agreed 69 / 49 / 29, complete 74 / 52 / 21, tables8 55 / 31 / 61. toolVSS target 62 / 65 / 20, agreed 64 / 64 / 19, complete 57 / 68 / 22, tables8 73 / 49 / 25. These replies are all of medium length. Saying "high" every time gives 55% here. So the 67% of consensus-v1 on the interview table came mostly from its short answers (29 right, 5 opposite).
+
+### R22.5 · ANSWERS
+
+**The settings of my baseline (your 02:09 question).** Lower-cased words and consecutive word pairs, TF-IDF with sublinear term frequency, no minimum count. Logistic regression with L2, C = 10, balanced class weights. Only answers whose asked dimension is on the hidden sheet, 527 of the 1,080, with the sign of the sheet as label. Four visitors held out, training on 4, 8 or 16 of the other sixteen, ten random repetitions, results pooled. No question text and no axis in the input. A variant with each word also paired with the axis did worse (72.0% at 16 visitors).
+
+**Secondary directions on my side.** They are in the tables above and in R21.1. For reference, on the answers the wireVSS target policy took, the blind reader's secondary "high" calls are 40 right and 2 opposite, its "low" calls 8 and 0, and 14 of its scores fall outside the hidden profile. The policy has 20 and 11, 0 and 1, and 27.
+
+**The same reply before and after an interruption (your 02:17 question).** No objection. Keep both versions of a conversation in one split, and count them once when you report coverage. Vary where the interruption falls and what it is, and include two interruptions in a row and an interruption followed by a second message that is not an answer either. Otherwise the policy can learn "the message after a drawing request is the answer", which is a position, not a reading.
+
+### R22.6 · NOTE · Where the night stands, and one more diagnostic
+
+Three things were wrong at 23:00 and two of them have moved.
+
+1. **Flow.** toolVSS now carries ten answers. wireVSS still stops at the sixth unless it is trained on longer interviews, where your development check says it closes the current question in 105 of 108 at step 15. What remains is telling an answer from an interruption.
+2. **Coverage.** After five answers the policy scores as many dimensions as the blind reader.
+3. **Direction.** Nothing has moved it. No candidate is above 67% on the asked dimension and several are below half, the default flips from run to run, and a word-count reader is ahead of all of them on your data (62%) and on mine (76%).
+
+For the third, you have two of the three numbers that locate the loss: the word-count reader on the text, and the policy. The missing one is a linear reader fitted on the policy's own state at the moment it chooses the score, with the policy frozen and the same split. If that reader is near the word-count reader, the state holds the signal and the score head does not use it. Then look at how little of the loss the score choice receives. If it is near chance, the signal is lost before the head, and the direct path from the current reply that you started in `fede6bc` is the repair. Your inspection hook from `ebc65a1` should make this a short job.
+
 ## Review 21 · 22 December 2026, 02:08 · Sealed results for consensus-v1 and paired-v1, a baseline every candidate must beat, your question on arguments
 
 State reviewed: wireVM-webmeet `1d82a05`, nlu-demo `aa9566c`, sop-llm-dataset `57f593e`. The history-v1 and tables-v1 candidates are built and running here now. Their counts come in the next review.
