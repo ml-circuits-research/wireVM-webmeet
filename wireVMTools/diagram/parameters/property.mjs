@@ -1,0 +1,66 @@
+// A colour word is shared by fill and stroke. Other values usually name
+// exactly one of the installed properties of that kind of object.
+import defaults from '../lookup-book.mjs'
+import book from './book.mjs'
+import {field,folded,note,question,targetScope} from './scope.mjs'
+
+function classify(c,item,key){
+  const vocabulary=c.lookupBook??defaults
+  const colour=field(vocabulary.colour,key)??key
+  if(Object.hasOwn(c.ink,colour))return {property:'colour',value:colour}
+  if(item.kind==='node'){
+    const shape=field(vocabulary.shape,key)??key
+    if(Object.hasOwn(c.book.shape,shape))return {property:'shape',value:shape}
+    if(Object.hasOwn(c.book.scale,key))return {property:'size',value:key}
+  }
+  if(item.kind==='edge'&&Object.hasOwn(c.cat.style,key))return {property:'style',value:key}
+}
+
+export function propertyParameters(c,scene,a,context){
+  const item=scene.objects.find(o=>o.id===a.target)
+  if(!item||!(a.property==='colour'||a.property==='background'||a.property==='size'||
+    a.property==='shape'||a.property==='style')||a.value==='auto')return
+  const key=folded(a.value)
+  const hint=classify(c,item,key)
+  const scope=targetScope(context,scene,a.target,[a.value])
+  const {available,markers}=scope
+  const choices=[]
+  for(let i=0;i<available.length;i++){
+    const p=available[i],q=available[i+1]
+    const pair=q&&q.segment===p.segment&&q.index===p.index+1&&classify(c,item,p.key+' '+q.key)
+    const value=pair||classify(c,item,p.key)
+    if(!value)continue
+    const parts=pair?[p,q]:[p]
+    choices.push({...value,parts})
+    if(pair)i++
+  }
+  const refuse=(reason,parts)=>question(note('property',a,scope,'ask',undefined,parts,reason),
+    'Which property should I change on '+(item.label||item.kind)+', and to what value?')
+  const matching=choices.filter(x=>x.parts.some(p=>markers.includes(p)))
+  const compatible=choices.filter(x=>x.property===a.property||x.property==='colour'&&a.property==='background')
+  const options=matching.length?matching:compatible.length?compatible:choices
+  const chosen=options[0]
+  const used=options.flatMap(o=>o.parts)
+  if(options.some(o=>o.value!==chosen.value||o.property!==chosen.property))
+    refuse('multiple property values',used)
+  if(!chosen&&scope.parts.some(p=>p.key===key&&scope.used.has(p.index)))refuse('value already used',[])
+  if(!chosen&&(!hint||scope.labels.size&&[...scope.labels].some(p=>p.key===key)))return
+  const {property:kind,value}=chosen??hint
+  if(chosen&&hint&&hint.value!==value&&!matching.length)refuse('conflicting property values',used)
+  if(used.some(p=>available.some(q=>p.segment===q.segment&&q.index<p.index&&book.negative.includes(q.key))))
+    refuse('negated value',used)
+  let property=kind
+  if(kind==='colour'&&item.kind!=='edge'){
+    const roles=available.filter(p=>field(book.inkRole,p.key)&&
+      (!chosen||p.segment===chosen.parts[0].segment))
+    const attached=roles.filter(p=>used.some(q=>q.sentence===p.sentence&&q.wires.some(k=>p.wires.includes(k))))
+    const cues=attached.length?attached:roles
+    const sides=new Set(cues.map(p=>book.inkRole[p.key]))
+    if(sides.size>1)refuse('conflicting colour surfaces',[...used,...cues])
+    property=sides.size?[...sides][0]:a.property==='background'?'background':'colour'
+    used.push(...cues)
+  }
+  const same=property===a.property&&value===key
+  return note('property',a,scope,same?chosen?'both':'hint':'rule',{property,value},used,
+    same?'typed property and value':'property of the selected value')
+}

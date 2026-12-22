@@ -40,19 +40,17 @@ export function findParameters(c,scene,query,focus,context){
   if(!parts.length||direct.status==='conflict')return receipt(direct,null,'hint','no usable reading',false)
   const available=targets.filter(t=>t.span.every(p=>!used.has(p.index))&&
     (direct.status==='missing'||direct.objects.includes(t.id)))
+  // A partial label may share an attachment with the proposed query. A
+  // different nominal elsewhere in the sentence is not evidence of identity.
   const shared=available.filter(t=>t.span.some(p=>hits.includes(p)))
-  const localHits=available.filter(t=>t.span.every(p=>local.includes(p)))
-  let choices=shared.length?shared:localHits
-  let fallback=false
-  if(!choices.length&&direct.status==='missing'){
-    choices=available
-    fallback=true
-  }
+  const linked=available.filter(t=>t.span.every(p=>local.includes(p))&&
+    t.span.some(p=>hits.some(h=>p.segment===h.segment&&p.wires.some(id=>h.wires.includes(id)))))
+  const choices=shared.length?shared:linked
   if(new Set(choices.map(t=>t.id)).size!==1)
     return receipt(direct,null,'hint','no unique reference',false)
   const chosen=choices[0]
   const result=lookupObjects(c,scene,words(chosen.span),focus)
   if(result.status!=='found'||result.objects[0]!==chosen.id)
     return receipt(direct,null,'hint','alternative is ambiguous',false)
-  return receipt(result,chosen,'rule',chosen.focus?'focused reference':'complete label',fallback||!segment)
+  return receipt(result,chosen,'rule',chosen.focus?'focused reference':'complete label',!segment)
 }

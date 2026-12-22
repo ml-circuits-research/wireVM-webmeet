@@ -1,0 +1,71 @@
+// The policy supplies the endpoint pair. Only the orientation of that same
+// pair is open to correction, using relations in the current SOP reading.
+import book from './book.mjs'
+import {field,note,objectMentions,occurrences,question} from './scope.mjs'
+
+export function arrowParameters(scene,a,context){
+  const {parts,notes,references}=context
+  const pair=[a.from,a.to]
+  const previous=notes.filter(n=>n.rule==='arrow')
+  const taken=new Set(previous.flatMap(r=>r.consumed))
+  const mentions=objectMentions(parts,scene)
+  const labels=new Set(mentions.flatMap(m=>m.span))
+  const anchors=mentions.filter(m=>pair.includes(m.id))
+  for(const {id,query} of references){
+    if(!pair.includes(id))continue
+    for(const span of occurrences(parts,query)){
+      if(span.some(p=>labels.has(p)))continue
+      anchors.push({id,span})
+    }
+  }
+  const evidence=[]
+  function orient(marker,id,role){
+    const other=pair.find(k=>k!==id)
+    const ends=role==='to'?{from:other,to:id}:{from:id,to:other}
+    evidence.push({marker,ends})
+  }
+  for(const p of parts){
+    if(p.literal||labels.has(p))continue
+    const symbol=field(book.arrowSymbol,p.key)
+    if(symbol){
+      const same=anchors.filter(t=>t.span[0].sentence===p.sentence)
+      const left=same.filter(t=>t.span.at(-1).index<p.index).sort((x,y)=>y.span.at(-1).index-x.span.at(-1).index)[0]
+      const right=same.filter(t=>t.span[0].index>p.index).sort((x,y)=>x.span[0].index-y.span[0].index)[0]
+      if(left&&right&&left.id!==right.id)orient(p,right.id,symbol)
+      continue
+    }
+    const relation=p.types.includes('syntax.relation')&&field(book.endRole,p.key)
+    const subject=p.types.includes('syntax.clause')&&field(book.endSubject,p.key)
+    if(!relation&&!subject)continue
+    for(const {role,to} of p.links){
+      if(role!==(relation?'to':'subject'))continue
+      for(const {id,span} of anchors){
+        if(span.some(q=>q.sentence===p.sentence&&q.wires.includes(to)))orient(p,id,relation||subject)
+      }
+    }
+  }
+  // A marker on a different pair in a coordinated command is not evidence.
+  // Prefer the smallest segment containing both anchors and that relation.
+  const segments=new Set(anchors.map(t=>t.span[0].segment))
+  const complete=[...segments].filter(s=>pair.every(id=>anchors.some(t=>t.id===id&&t.span[0].segment===s)))
+  const segment=complete.length===1?complete[0]:undefined
+  const inScope=p=>!segment||p.segment===segment
+  const local=parts.filter(inScope)
+  const relevant=evidence.filter(e=>inScope(e.marker))
+  const free=relevant.filter(e=>!taken.has(e.marker.index))
+  const markers=[...new Set(free.map(e=>e.marker))]
+  const scope={parts:local,segment,subject:anchors.flatMap(t=>t.span),guessed:!segment}
+  const refuse=reason=>question(note('arrow',a,scope,'ask',undefined,markers,reason),
+    'Which node should the arrow start at, and which should it point to?')
+  if(a.from===a.to)refuse('identical endpoints')
+  const selected=free[0]?.ends
+  if(free.some(e=>e.ends.from!==selected.from))refuse('conflicting endpoint roles')
+  if(markers.some(m=>local.some(p=>p.segment===m.segment&&p.index<m.index&&
+      !p.literal&&!labels.has(p)&&book.negative.includes(p.key))))refuse('negated connection')
+  if(!selected&&relevant.length)refuse('direction already used')
+  const resolved=selected??{from:a.from,to:a.to}
+  if(previous.some(r=>r.resolved?.from===resolved.from&&r.resolved?.to===resolved.to)&&!markers.length)
+    refuse('repeated connection without new evidence')
+  return note('arrow',a,scope,!selected?'hint':selected.from===a.from?'both':'rule',resolved,markers,
+    !selected?'typed endpoints':selected.from===a.from?'confirmed orientation':'orientation from the endpoint relation')
+}

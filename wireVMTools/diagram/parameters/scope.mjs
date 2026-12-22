@@ -32,7 +32,8 @@ export function requestScope(sentences){
       }
       owner=current??owner
       const roles=ids.flatMap(id=>wires.get(id).slots.filter(([,t,s])=>t==='str'&&folded(s)===folded(p.value)).map(([k])=>k))
-      parts.push({...p,index:parts.length,key:folded(p.value),segment:sentence+'.'+section,roles,
+      const links=ids.flatMap(id=>wires.get(id).slots.filter(([,kind])=>kind==='ref').map(([role,,to])=>({role,to})))
+      parts.push({...p,index:parts.length,key:folded(p.value),segment:sentence+'.'+section,sentence,roles,links,
         types:ids.map(id=>wires.get(id).type)})
     }
   }

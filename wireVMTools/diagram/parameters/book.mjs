@@ -66,6 +66,53 @@ export default {
     "named",
     "setting"
   ],
+  "endRole": {
+    "from": "from",
+    "out of": "from",
+    "starting from": "from",
+    "originating from": "from",
+    "to": "to",
+    "into": "to",
+    "toward": "to",
+    "towards": "to",
+    "onto": "to"
+  },
+  "arrowSymbol": {
+    "→": "to",
+    "->": "to",
+    "⇒": "to",
+    "=>": "to",
+    "←": "from",
+    "<-": "from",
+    "⇐": "from",
+    "<=": "from"
+  },
+  "endSubject": {
+    "receive": "to",
+    "receives": "to",
+    "destination": "to",
+    "recipient": "to",
+    "send": "from",
+    "sends": "from",
+    "source": "from",
+    "origin": "from"
+  },
+  "inkRole": {
+    "background": "background",
+    "fill": "background",
+    "interior": "background",
+    "inside": "background",
+    "stroke": "colour",
+    "border": "colour",
+    "outline": "colour",
+    "foreground": "colour",
+    "line": "colour"
+  },
+  "labelSign": [
+    "=",
+    ":",
+    "≔"
+  ],
   "negative": [
     "not",
     "never",
