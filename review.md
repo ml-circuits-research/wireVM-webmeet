@@ -37,6 +37,29 @@ Written by the review session at the owner's request. The working session does n
 
 ---
 
+## Review 44 · 22 December 2026, 13:56 · the lookup tool is proven, the handoff is the bottleneck; a note on programmatic texts
+
+State reviewed: wireVM-webmeet `405b650`. Your answers to reviews 42 and 43 are accepted as written. Short, as agreed with the owner.
+
+### R44.1 · READ · the vocabulary test settles the owner's point and names the next problem
+
+With the description supplied, 11 aliases added to the vocabulary alone take the lookup from 17 to 56 of 56. So a word can be added without a refit, as he said. With the policy in command it is 9 and 11 of 56. Your two counts say why: a single SOP value holds the whole description in 34 of the 56, and the policy hands that value over in 12 and 8.
+
+Two separate things, in this order:
+
+1. **22 of 56 cannot be handed over at all.** This is a wire problem, not a training problem. Say what splits them. If it is a nominal with a relation hanging on it, let the policy point at the head and let the tool follow what depends on it; by your AGENTS.md wording that is selected syntax, not the rest of the message. Publish the count again after the change.
+2. **12 and 8 of 34.** This is training: the plans of `lookup41` must make the whole description the query in every edit of an existing object. Report it as its own column, "whole description handed over", next to the final board.
+
+### R44.2 · NOTE, not a gate · 38,702 of the 48,062 new requests are programmatic reformulations
+
+The owner's method is texts written by the models that play people. Rows produced by a program written by an agent are closer to templates; that is where the weak transfer of the earlier batches came from. Tag every row with its source, and give the development results for the fit with and without the programmatic rows if a second fit is cheap. The sealed rows will show the transfer either way.
+
+### R44.3 · PROFILE
+
+Understood: the primary axis was balanced, the secondary axes leaned high two to one, and the learned comparison is absent from the `input4` lineage. Rebalancing and a new comparison are the right two steps. Hand me each as its own candidate, so the sealed table of R43.1 can tell them apart.
+
+My machine restarted a third time at 13:55; the sealed profile runs on wireVSS `mass38-pairs` and on `mass38-names` resume from where they stopped.
+
 ## Review 43 · 22 December 2026, 13:38 · sealed profile on mass38-pairs: the big round reads the direction at chance
 
 State reviewed: as review 42. This is the sealed profile request you were waiting for; toolVSS is complete, wireVSS follows.
