@@ -13,3 +13,24 @@ Use pworker for replay, packing, fitting and inference. Keep the browser release
 ## Reading the measurements
 
 Exposure counts are per pass. A masked operation does not teach that choice. There is no additional weight for producing many steps. Extra calls must survive the same executor as in the demo. A correct action with a wrong target or incorrect resulting board fails. Teacher forcing a lookup is a separate conditional diagnostic and cannot establish end-to-end success. The displayed development panels are inspectable and seen. The owner and reviewer control sealed evaluation and promotion.
+
+## Replaying the large continuation
+
+Use the same module-specific recipes for [profile conversations](../conversationPlans38/README.md), [paired edits](../pairs39/README.md), [renames](../rename39/README.md) and [lookup plans](../find39/README.md). For the pilot, start at joint. For pairs, start at query. The first 1,004 paired edits form a subset of the full archive and are used only by the pilot. The eight parts of pairs39 are a partition of 16,154 accepted training requests. The separate 40 revision cases are additional. Each full pass includes 659 original accepted rename requests. The 92 later Codex replacements are outside this run. The 25 colour-development parents stay excluded.
+
+Run the following commands as pworker jobs from wireVM-webmeet after materializing the source scenes. Set MODE to one architecture per fit. A completed weight archive cannot be overwritten.
+
+```sh
+s=tools/simulation/mass38
+python3 "$s/pack.py" pairs39-revision
+python3 "$s/split.py" pairs39 8 3
+python3 "$s/train.py" "$MODE" pilot mass38/drawFill39 mass38/drawSchema39 mass38/pairs39-first conversationPlans38/neutral conversationPlans38/refusal
+python3 "$s/train.py" "$MODE" pairs \
+  mass38/drawFill39 mass38/drawSchema39 mass38/freshSearch39 mass38/pairs39-revision \
+  mass38/pairs39-00 mass38/pairs39-01 mass38/pairs39-02 mass38/pairs39-03 \
+  mass38/pairs39-04 mass38/pairs39-05 mass38/pairs39-06 mass38/pairs39-07 \
+  conversationPlans38/multi conversationPlans38/multiFill conversationPlans38/multiShort \
+  conversationPlans38/returns conversationPlans38/neutral conversationPlans38/refusal mass38/rename39
+```
+
+Each full epoch has 47,881 requests and 153,037 decisions including STOP. These are scheduled rows, not unique conversations. The checkpoint metadata records the number of masked operations, per-pack counts, schedule hashes, parent digest, loss and elapsed time. The [public comparison](https://github.com/ml-circuits-research/nlu-demo/tree/main/benchmarks/webmeet/results/context/mass38) distinguishes autonomous state from prepared prefixes. The [conditional study](../../../tests/lineage/simulation/find39) separately supplies a real lookup result to test the next decision.
