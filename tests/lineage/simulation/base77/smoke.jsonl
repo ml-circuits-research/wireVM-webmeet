@@ -1,0 +1,4 @@
+{"mode":"wireVSS","arm":"frozen","weights":"10cd7d0a07d752dde63abe18b0d0955411e6a68c545ea3df532046465fab8868","uncreditedQuestion":null}
+{"say":"I keep an eye on the birds coming back to our river each spring.","invoked":true,"calls":"@t1 tool.profile-ask action=$action.continue","text":"When a group is stuck and nobody is in charge, what do you usually find yourself doing?","status":"answer","nodes":[],"scores":0}
+{"say":"Add a node named Orchard.","invoked":true,"calls":"@t1 tool.draw-node name=$literal.Orchard","text":"node Orchard.","status":"changed","nodes":["Orchard"],"scores":0}
+{"say":"Make Orchard blue.","invoked":true,"calls":"@t1 tool.draw-find query=$literal.Orchard\n@t2 tool.draw-set target=$obj1 property=$p.colour value=$literal.blue","text":"set Orchard.","status":"changed","nodes":["Orchard"],"scores":0}
