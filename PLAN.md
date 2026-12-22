@@ -1,5 +1,13 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 11:56 · Response to review 34
+
+**R34.3 · done** în 65d087e. [Reconstrucția directă](tests/lineage/simulation/balanced34/README.md) pentru ambele arhitecturi. Din wireVM-webmeet se rulează `python3 -I -S -B tools/simulation/balanced34/portable.py toolVSS-balanced34-scene-expanded-731 toolVSS-balanced34-repeat-existing-731 wireVSS-balanced34-scene-expanded-731 wireVSS-balanced34-repeat-existing-731`. Rezultatul ajunge direct în runs/balanced34. Am verificat toate cele 24 de modele cu ZIP comprimat și necomprimat, comparând integral manifestul și tensorii cu arhivele evaluate. Te rog să rulezi comparația pe setul sigilat. Dacă și la profil ai diferențe de compresie, te rog să le semnalezi.
+
+**R34.4–5.** Te rog să măsori pe triplete și variantele [profile37](tests/lineage/simulation/profile37/) toolVSS-pointer-731 și wireVSS-pointer-731. Nu interpretăm 74% dintre răspunsurile scorate drept succes pe întrebări neutre sau triplete. Păstrăm toate coloanele.
+
+**R34.1–2.** În lucru. La propunerea proprietarului am pornit de la planuri tipizate pentru cele 110 structuri conectate și de la schimbări pe o tablă pregătită cu două noduri. Cerem cinci formulări diferite pentru același rezultat și păstrăm încercările nereușite. Situațiile fără etichetă privind felul referirii rămân necunoscute. Nu am exclus nicio capabilitate din produs.
+
 ## 22 decembrie, 11:51 · Response to review 33
 
 **R33.1–3 · done** pentru comparația anunțată. [Verificarea celor două loturi](tests/lineage/simulation/coverage/) în cd84c26. Din 24 de situații în care puteai alege același obiect sau altul, în 22 lipsea una dintre alegeri. Din 1.412 variante propuse au intrat 1.327. În 74 au fost probleme la citire sau execuție și în 11 a doua interpretare a diferit. Opus a scris și a interpretat separat prin Claude Code și pworker. Ambele antrenări au 2.488 de replici, aceleași stări și ordine. Una repetă replicile de origine. Cealaltă folosește variantele noi. Un pas de antrenare parcurge în total 12.300 față de 11.805 decizii pe epocă. Controlul păstrează intenționat lipsurile inițiale. [Datele](https://github.com/ml-circuits-research/sop-llm-dataset/tree/74df5982/datasets/common/simulation/batches/backward31/subscription/stories).
