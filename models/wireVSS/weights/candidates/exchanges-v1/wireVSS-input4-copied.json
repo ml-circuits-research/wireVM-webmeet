@@ -1,0 +1,71 @@
+{
+  "mode": "wireVSS",
+  "params": {
+    "arm": "frozen",
+    "source": "a1fe65968253c1482b673fd6d7dd79594d1131515f25265b4454f229381895a3",
+    "menu": "3d28ebd6e653fa402a98ebd0df70f3391049d240884c293cdcb724beb066e043",
+    "seed": 731,
+    "lr": 0.00015,
+    "passes": 5,
+    "corpus": "interleaved",
+    "context": "copied",
+    "interviewTurns": 1372,
+    "totalTurns": 9822,
+    "maxMemory": 82,
+    "maxPositions": 1147,
+    "inputCondition": "input4",
+    "init": "0ef2b89b5c75ebacc4b43a60cf758fea6fb8a15ffc28692b29a204afcb2763af",
+    "trace": "a00caed6645efc229b9c2a85816781cbd273c312f8253416113ec374ed5aba33",
+    "trainingRecords": "06ef273a8358e399c22de058d1f95c5d7b02920155be69971bb9bda2d97cbfa4",
+    "excludedDecisions": 0,
+    "tableShas": {
+      "008": "ddb8d142fc190b8397e61981e94c8fe184d49f73b819ac5e05196ad8d118e905",
+      "016": "d5b1d30978d2be36c0e3f0d861d16da4b4a5c5777ab93824b0c90716f34624bf"
+    },
+    "detourControls": 4035,
+    "detourPending": true,
+    "interruptions": 380,
+    "interruptDigest": "5bab16c1350c20a4bb1c8430b4d74f0f877832fa069882d24fc5bff80b42adaf",
+    "newBatch": 4,
+    "unusedAxisMass": true,
+    "marginalizedOperations": 477,
+    "alternatives": [
+      "tool.profile-infer",
+      "tool.profile-observe"
+    ],
+    "withEarlierAxes": 378
+  },
+  "log": [
+    {
+      "passNumber": 1,
+      "decisions": 29871,
+      "loss": 0.810551291582044,
+      "seconds": 84.32382730300014
+    },
+    {
+      "passNumber": 2,
+      "decisions": 29871,
+      "loss": 0.5293239030730408,
+      "seconds": 162.54464323900174
+    },
+    {
+      "passNumber": 3,
+      "decisions": 29871,
+      "loss": 0.4826963872337051,
+      "seconds": 242.06032218200562
+    },
+    {
+      "passNumber": 4,
+      "decisions": 29871,
+      "loss": 0.4330441192239419,
+      "seconds": 313.9136742970004
+    },
+    {
+      "passNumber": 5,
+      "decisions": 29871,
+      "loss": 0.37229070266560643,
+      "seconds": 393.9149246989982
+    }
+  ],
+  "sha256": "0d77f3dd50699cca1ba1503818eb1571927fe646416dc3bc2c4be156b5fbc4f8"
+}

@@ -3,12 +3,13 @@
 // executor's private (possibly expanded) call stream are answer sources.
 export function committedReplies(result,{get,activeMemory,evidence,catalog}){
   const rows=result.observations
+  const dialogue=[],sources=[]
   if(result.error||result.cancelled||!result.session?.current)
-    return {text:'',dialogue:[],sources:[]}
+    throw Error('An uncommitted response cannot enter conversation history')
   const linkedAsk=w=>w.type==='draw.result'&&get(w,'status')==='question'&&
     rows.some(c=>c.id===get(w,'by')&&c.type==='tool.question-link')
   if(!rows.some(w=>w.type==='vm.result'||linkedAsk(w)))
-    return {text:result.response,dialogue:[],sources:evidence(result)}
+    return {text:result.response,dialogue,sources:evidence(result)}
 
   // A write publishes its finding and receipt together. A report can instead
   // point at ANY earlier finding, even after another answer or a correction.
@@ -42,7 +43,6 @@ export function committedReplies(result,{get,activeMemory,evidence,catalog}){
   for(const {by,finding} of answers)if(finding&&produced.get(by.id)===finding&&
     by.type!=='tool.question-user'&&by.type!=='tool.question-pick')
     writes.set(slot(finding),finding)
-  const dialogue=[],sources=[]
   let speech
   for(const {by,finding,receipt} of answers){
     let source='@'+by.id+' '+by.type+' · @'+receipt.id
