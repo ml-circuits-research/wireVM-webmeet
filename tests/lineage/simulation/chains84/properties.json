@@ -1,0 +1,6744 @@
+{
+  "base77": {
+    "goals1": {
+      "messages": 65,
+      "exact": 31,
+      "parents": 65,
+      "allVariantsExact": 31,
+      "someVariantsExact": 31,
+      "effects": {
+        "1": 31,
+        "0": 34
+      },
+      "completeEffectsNotExact": 0,
+      "noAttempts": 25,
+      "noAttemptsAsked": 21,
+      "asked": 22,
+      "refused": 2,
+      "emittedEdits": 42,
+      "unmatchedCalls": 3,
+      "messagesUnmatched": 3,
+      "extraState": 2,
+      "overRevision": 0,
+      "wrongRequestedField": 5,
+      "slots": {
+        "n": 65,
+        "parents": 65,
+        "outcomes": {
+          "hit": 31,
+          "missing": 26,
+          "wrong_value": 7,
+          "wrong_property": 1
+        },
+        "callAlignment": {
+          "exact_call": 31,
+          "missing": 26,
+          "wrong_value": 7,
+          "wrong_property": 1
+        },
+        "literalByOrder": 31,
+        "hitByOtherCall": 0,
+        "incorrectWithAnotherGoalsValue": 0,
+        "noEditAtPosition": 25,
+        "missingAsked": 21,
+        "missingRefused": 0,
+        "missingLastAction": {
+          "draw-ask": 21,
+          "draw-inspect": 2,
+          "draw-arrow": 1,
+          "profile-ask": 1,
+          "dialog-reply": 1
+        },
+        "alternativeAlignments": {
+          "target": {
+            "missing": 26,
+            "wrong_value": 7,
+            "wrong_property": 1
+          },
+          "value": {
+            "missing": 26,
+            "wrong_value": 7,
+            "wrong_property": 1
+          }
+        }
+      },
+      "position": {
+        "1": {
+          "all": {
+            "n": 65,
+            "parents": 65,
+            "outcomes": {
+              "hit": 31,
+              "missing": 26,
+              "wrong_value": 7,
+              "wrong_property": 1
+            },
+            "callAlignment": {
+              "exact_call": 31,
+              "missing": 26,
+              "wrong_value": 7,
+              "wrong_property": 1
+            },
+            "literalByOrder": 31,
+            "hitByOtherCall": 0,
+            "incorrectWithAnotherGoalsValue": 0,
+            "noEditAtPosition": 25,
+            "missingAsked": 21,
+            "missingRefused": 0,
+            "missingLastAction": {
+              "draw-ask": 21,
+              "draw-inspect": 2,
+              "draw-arrow": 1,
+              "profile-ask": 1,
+              "dialog-reply": 1
+            },
+            "alternativeAlignments": {
+              "target": {
+                "missing": 26,
+                "wrong_value": 7,
+                "wrong_property": 1
+              },
+              "value": {
+                "missing": 26,
+                "wrong_value": 7,
+                "wrong_property": 1
+              }
+            }
+          }
+        }
+      },
+      "byAction": {
+        "background": {
+          "n": 15,
+          "parents": 15,
+          "outcomes": {
+            "hit": 8,
+            "missing": 4,
+            "wrong_value": 2,
+            "wrong_property": 1
+          },
+          "callAlignment": {
+            "exact_call": 8,
+            "missing": 4,
+            "wrong_value": 2,
+            "wrong_property": 1
+          },
+          "literalByOrder": 8,
+          "hitByOtherCall": 0,
+          "incorrectWithAnotherGoalsValue": 0,
+          "noEditAtPosition": 4,
+          "missingAsked": 4,
+          "missingRefused": 0,
+          "missingLastAction": {
+            "draw-ask": 4
+          },
+          "alternativeAlignments": {
+            "target": {
+              "missing": 4,
+              "wrong_value": 2,
+              "wrong_property": 1
+            },
+            "value": {
+              "missing": 4,
+              "wrong_value": 2,
+              "wrong_property": 1
+            }
+          }
+        },
+        "colour": {
+          "n": 15,
+          "parents": 15,
+          "outcomes": {
+            "hit": 7,
+            "missing": 7,
+            "wrong_value": 1
+          },
+          "callAlignment": {
+            "exact_call": 7,
+            "missing": 7,
+            "wrong_value": 1
+          },
+          "literalByOrder": 7,
+          "hitByOtherCall": 0,
+          "incorrectWithAnotherGoalsValue": 0,
+          "noEditAtPosition": 6,
+          "missingAsked": 5,
+          "missingRefused": 0,
+          "missingLastAction": {
+            "draw-ask": 5,
+            "draw-inspect": 1,
+            "draw-arrow": 1
+          },
+          "alternativeAlignments": {
+            "target": {
+              "missing": 7,
+              "wrong_value": 1
+            },
+            "value": {
+              "missing": 7,
+              "wrong_value": 1
+            }
+          }
+        },
+        "rename": {
+          "n": 20,
+          "parents": 20,
+          "outcomes": {
+            "hit": 9,
+            "missing": 7,
+            "wrong_value": 4
+          },
+          "callAlignment": {
+            "exact_call": 9,
+            "missing": 7,
+            "wrong_value": 4
+          },
+          "literalByOrder": 9,
+          "hitByOtherCall": 0,
+          "incorrectWithAnotherGoalsValue": 0,
+          "noEditAtPosition": 7,
+          "missingAsked": 6,
+          "missingRefused": 0,
+          "missingLastAction": {
+            "draw-ask": 6,
+            "dialog-reply": 1
+          },
+          "alternativeAlignments": {
+            "target": {
+              "missing": 7,
+              "wrong_value": 4
+            },
+            "value": {
+              "missing": 7,
+              "wrong_value": 4
+            }
+          }
+        },
+        "shape": {
+          "n": 15,
+          "parents": 15,
+          "outcomes": {
+            "missing": 8,
+            "hit": 7
+          },
+          "callAlignment": {
+            "missing": 8,
+            "exact_call": 7
+          },
+          "literalByOrder": 7,
+          "hitByOtherCall": 0,
+          "incorrectWithAnotherGoalsValue": 0,
+          "noEditAtPosition": 8,
+          "missingAsked": 6,
+          "missingRefused": 0,
+          "missingLastAction": {
+            "profile-ask": 1,
+            "draw-ask": 6,
+            "draw-inspect": 1
+          },
+          "alternativeAlignments": {
+            "target": {
+              "missing": 8
+            },
+            "value": {
+              "missing": 8
+            }
+          }
+        }
+      }
+    },
+    "goals2": {
+      "messages": 10,
+      "exact": 2,
+      "parents": 10,
+      "allVariantsExact": 2,
+      "someVariantsExact": 2,
+      "effects": {
+        "10": 4,
+        "00": 3,
+        "11": 3
+      },
+      "completeEffectsNotExact": 1,
+      "noAttempts": 2,
+      "noAttemptsAsked": 1,
+      "asked": 3,
+      "refused": 2,
+      "emittedEdits": 16,
+      "unmatchedCalls": 3,
+      "messagesUnmatched": 2,
+      "extraState": 2,
+      "overRevision": 1,
+      "wrongRequestedField": 0,
+      "slots": {
+        "n": 20,
+        "parents": 10,
+        "outcomes": {
+          "hit": 10,
+          "missing": 7,
+          "wrong_value": 1,
+          "wrong_target_and_value": 1,
+          "wrong_property": 1
+        },
+        "callAlignment": {
+          "exact_call": 10,
+          "missing": 7,
+          "wrong_value": 1,
+          "wrong_target_and_value": 1,
+          "wrong_property": 1
+        },
+        "literalByOrder": 8,
+        "hitByOtherCall": 0,
+        "incorrectWithAnotherGoalsValue": 0,
+        "noEditAtPosition": 7,
+        "missingAsked": 4,
+        "missingRefused": 0,
+        "missingLastAction": {
+          "draw-set": 1,
+          "draw-ask": 4,
+          "dialog-reply": 2
+        },
+        "alternativeAlignments": {
+          "target": {
+            "missing": 7,
+            "wrong_value": 1,
+            "wrong_target_and_value": 1,
+            "wrong_property": 1
+          },
+          "value": {
+            "missing": 7,
+            "wrong_value": 1,
+            "wrong_target_and_value": 1,
+            "wrong_property": 1
+          }
+        }
+      },
+      "position": {
+        "1": {
+          "all": {
+            "n": 10,
+            "parents": 10,
+            "outcomes": {
+              "hit": 7,
+              "wrong_value": 1,
+              "missing": 2
+            },
+            "callAlignment": {
+              "exact_call": 7,
+              "wrong_value": 1,
+              "missing": 2
+            },
+            "literalByOrder": 6,
+            "hitByOtherCall": 0,
+            "incorrectWithAnotherGoalsValue": 0,
+            "noEditAtPosition": 2,
+            "missingAsked": 1,
+            "missingRefused": 0,
+            "missingLastAction": {
+              "dialog-reply": 1,
+              "draw-ask": 1
+            },
+            "alternativeAlignments": {
+              "target": {
+                "wrong_value": 1,
+                "missing": 2
+              },
+              "value": {
+                "wrong_value": 1,
+                "missing": 2
+              }
+            }
+          }
+        },
+        "2": {
+          "all": {
+            "n": 10,
+            "parents": 10,
+            "outcomes": {
+              "missing": 5,
+              "wrong_target_and_value": 1,
+              "hit": 3,
+              "wrong_property": 1
+            },
+            "callAlignment": {
+              "missing": 5,
+              "wrong_target_and_value": 1,
+              "exact_call": 3,
+              "wrong_property": 1
+            },
+            "literalByOrder": 2,
+            "hitByOtherCall": 0,
+            "incorrectWithAnotherGoalsValue": 0,
+            "noEditAtPosition": 5,
+            "missingAsked": 3,
+            "missingRefused": 0,
+            "missingLastAction": {
+              "draw-set": 1,
+              "draw-ask": 3,
+              "dialog-reply": 1
+            },
+            "alternativeAlignments": {
+              "target": {
+                "missing": 5,
+                "wrong_target_and_value": 1,
+                "wrong_property": 1
+              },
+              "value": {
+                "missing": 5,
+                "wrong_target_and_value": 1,
+                "wrong_property": 1
+              }
+            }
+          },
+          "priorAll": {
+            "n": 7,
+            "parents": 7,
+            "outcomes": {
+              "missing": 3,
+              "hit": 3,
+              "wrong_property": 1
+            },
+            "callAlignment": {
+              "missing": 3,
+              "exact_call": 3,
+              "wrong_property": 1
+            },
+            "literalByOrder": 2,
+            "hitByOtherCall": 0,
+            "incorrectWithAnotherGoalsValue": 0,
+            "noEditAtPosition": 3,
+            "missingAsked": 2,
+            "missingRefused": 0,
+            "missingLastAction": {
+              "draw-set": 1,
+              "draw-ask": 2
+            },
+            "alternativeAlignments": {
+              "target": {
+                "missing": 3,
+                "wrong_property": 1
+              },
+              "value": {
+                "missing": 3,
+                "wrong_property": 1
+              }
+            }
+          },
+          "priorAny": {
+            "n": 7,
+            "parents": 7,
+            "outcomes": {
+              "missing": 3,
+              "hit": 3,
+              "wrong_property": 1
+            },
+            "callAlignment": {
+              "missing": 3,
+              "exact_call": 3,
+              "wrong_property": 1
+            },
+            "literalByOrder": 2,
+            "hitByOtherCall": 0,
+            "incorrectWithAnotherGoalsValue": 0,
+            "noEditAtPosition": 3,
+            "missingAsked": 2,
+            "missingRefused": 0,
+            "missingLastAction": {
+              "draw-set": 1,
+              "draw-ask": 2
+            },
+            "alternativeAlignments": {
+              "target": {
+                "missing": 3,
+                "wrong_property": 1
+              },
+              "value": {
+                "missing": 3,
+                "wrong_property": 1
+              }
+            }
+          },
+          "priorStrict": {
+            "n": 6,
+            "parents": 6,
+            "outcomes": {
+              "missing": 3,
+              "hit": 2,
+              "wrong_property": 1
+            },
+            "callAlignment": {
+              "missing": 3,
+              "exact_call": 2,
+              "wrong_property": 1
+            },
+            "literalByOrder": 2,
+            "hitByOtherCall": 0,
+            "incorrectWithAnotherGoalsValue": 0,
+            "noEditAtPosition": 3,
+            "missingAsked": 2,
+            "missingRefused": 0,
+            "missingLastAction": {
+              "draw-set": 1,
+              "draw-ask": 2
+            },
+            "alternativeAlignments": {
+              "target": {
+                "missing": 3,
+                "wrong_property": 1
+              },
+              "value": {
+                "missing": 3,
+                "wrong_property": 1
+              }
+            }
+          }
+        }
+      },
+      "byAction": {
+        "background": {
+          "n": 5,
+          "parents": 5,
+          "outcomes": {
+            "hit": 2,
+            "missing": 2,
+            "wrong_property": 1
+          },
+          "callAlignment": {
+            "exact_call": 2,
+            "missing": 2,
+            "wrong_property": 1
+          },
+          "literalByOrder": 2,
+          "hitByOtherCall": 0,
+          "incorrectWithAnotherGoalsValue": 0,
+          "noEditAtPosition": 2,
+          "missingAsked": 1,
+          "missingRefused": 0,
+          "missingLastAction": {
+            "dialog-reply": 1,
+            "draw-ask": 1
+          },
+          "alternativeAlignments": {
+            "target": {
+              "missing": 2,
+              "wrong_property": 1
+            },
+            "value": {
+              "missing": 2,
+              "wrong_property": 1
+            }
+          }
+        },
+        "colour": {
+          "n": 5,
+          "parents": 4,
+          "outcomes": {
+            "hit": 3,
+            "missing": 2
+          },
+          "callAlignment": {
+            "exact_call": 3,
+            "missing": 2
+          },
+          "literalByOrder": 3,
+          "hitByOtherCall": 0,
+          "incorrectWithAnotherGoalsValue": 0,
+          "noEditAtPosition": 2,
+          "missingAsked": 1,
+          "missingRefused": 0,
+          "missingLastAction": {
+            "dialog-reply": 1,
+            "draw-ask": 1
+          },
+          "alternativeAlignments": {
+            "target": {
+              "missing": 2
+            },
+            "value": {
+              "missing": 2
+            }
+          }
+        },
+        "rename": {
+          "n": 5,
+          "parents": 4,
+          "outcomes": {
+            "missing": 2,
+            "wrong_value": 1,
+            "wrong_target_and_value": 1,
+            "hit": 1
+          },
+          "callAlignment": {
+            "missing": 2,
+            "wrong_value": 1,
+            "wrong_target_and_value": 1,
+            "exact_call": 1
+          },
+          "literalByOrder": 1,
+          "hitByOtherCall": 0,
+          "incorrectWithAnotherGoalsValue": 0,
+          "noEditAtPosition": 2,
+          "missingAsked": 2,
+          "missingRefused": 0,
+          "missingLastAction": {
+            "draw-ask": 2
+          },
+          "alternativeAlignments": {
+            "target": {
+              "missing": 2,
+              "wrong_value": 1,
+              "wrong_target_and_value": 1
+            },
+            "value": {
+              "missing": 2,
+              "wrong_value": 1,
+              "wrong_target_and_value": 1
+            }
+          }
+        },
+        "shape": {
+          "n": 5,
+          "parents": 4,
+          "outcomes": {
+            "missing": 1,
+            "hit": 4
+          },
+          "callAlignment": {
+            "missing": 1,
+            "exact_call": 4
+          },
+          "literalByOrder": 2,
+          "hitByOtherCall": 0,
+          "incorrectWithAnotherGoalsValue": 0,
+          "noEditAtPosition": 1,
+          "missingAsked": 0,
+          "missingRefused": 0,
+          "missingLastAction": {
+            "draw-set": 1
+          },
+          "alternativeAlignments": {
+            "target": {
+              "missing": 1
+            },
+            "value": {
+              "missing": 1
+            }
+          }
+        }
+      }
+    },
+    "goals3": {
+      "messages": 10,
+      "exact": 2,
+      "parents": 10,
+      "allVariantsExact": 2,
+      "someVariantsExact": 2,
+      "effects": {
+        "000": 3,
+        "110": 1,
+        "100": 3,
+        "111": 2,
+        "011": 1
+      },
+      "completeEffectsNotExact": 0,
+      "noAttempts": 2,
+      "noAttemptsAsked": 2,
+      "asked": 5,
+      "refused": 0,
+      "emittedEdits": 16,
+      "unmatchedCalls": 2,
+      "messagesUnmatched": 2,
+      "extraState": 2,
+      "overRevision": 0,
+      "wrongRequestedField": 0,
+      "slots": {
+        "n": 30,
+        "parents": 10,
+        "outcomes": {
+          "missing": 16,
+          "hit": 13,
+          "wrong_property": 1
+        },
+        "callAlignment": {
+          "missing": 16,
+          "exact_call": 13,
+          "wrong_property": 1
+        },
+        "literalByOrder": 13,
+        "hitByOtherCall": 0,
+        "incorrectWithAnotherGoalsValue": 0,
+        "noEditAtPosition": 14,
+        "missingAsked": 13,
+        "missingRefused": 0,
+        "missingLastAction": {
+          "draw-ask": 13,
+          "draw-set": 3
+        },
+        "alternativeAlignments": {
+          "target": {
+            "missing": 16,
+            "wrong_property": 1
+          },
+          "value": {
+            "missing": 16,
+            "wrong_property": 1
+          }
+        }
+      },
+      "position": {
+        "1": {
+          "all": {
+            "n": 10,
+            "parents": 10,
+            "outcomes": {
+              "missing": 4,
+              "hit": 6
+            },
+            "callAlignment": {
+              "missing": 4,
+              "exact_call": 6
+            },
+            "literalByOrder": 6,
+            "hitByOtherCall": 0,
+            "incorrectWithAnotherGoalsValue": 0,
+            "noEditAtPosition": 2,
+            "missingAsked": 3,
+            "missingRefused": 0,
+            "missingLastAction": {
+              "draw-ask": 3,
+              "draw-set": 1
+            },
+            "alternativeAlignments": {
+              "target": {
+                "missing": 4
+              },
+              "value": {
+                "missing": 4
+              }
+            }
+          }
+        },
+        "2": {
+          "all": {
+            "n": 10,
+            "parents": 10,
+            "outcomes": {
+              "missing": 5,
+              "hit": 4,
+              "wrong_property": 1
+            },
+            "callAlignment": {
+              "missing": 5,
+              "exact_call": 4,
+              "wrong_property": 1
+            },
+            "literalByOrder": 4,
+            "hitByOtherCall": 0,
+            "incorrectWithAnotherGoalsValue": 0,
+            "noEditAtPosition": 5,
+            "missingAsked": 5,
+            "missingRefused": 0,
+            "missingLastAction": {
+              "draw-ask": 5
+            },
+            "alternativeAlignments": {
+              "target": {
+                "missing": 5,
+                "wrong_property": 1
+              },
+              "value": {
+                "missing": 5,
+                "wrong_property": 1
+              }
+            }
+          },
+          "priorAll": {
+            "n": 6,
+            "parents": 6,
+            "outcomes": {
+              "hit": 3,
+              "missing": 2,
+              "wrong_property": 1
+            },
+            "callAlignment": {
+              "exact_call": 3,
+              "missing": 2,
+              "wrong_property": 1
+            },
+            "literalByOrder": 3,
+            "hitByOtherCall": 0,
+            "incorrectWithAnotherGoalsValue": 0,
+            "noEditAtPosition": 2,
+            "missingAsked": 2,
+            "missingRefused": 0,
+            "missingLastAction": {
+              "draw-ask": 2
+            },
+            "alternativeAlignments": {
+              "target": {
+                "missing": 2,
+                "wrong_property": 1
+              },
+              "value": {
+                "missing": 2,
+                "wrong_property": 1
+              }
+            }
+          },
+          "priorAny": {
+            "n": 6,
+            "parents": 6,
+            "outcomes": {
+              "hit": 3,
+              "missing": 2,
+              "wrong_property": 1
+            },
+            "callAlignment": {
+              "exact_call": 3,
+              "missing": 2,
+              "wrong_property": 1
+            },
+            "literalByOrder": 3,
+            "hitByOtherCall": 0,
+            "incorrectWithAnotherGoalsValue": 0,
+            "noEditAtPosition": 2,
+            "missingAsked": 2,
+            "missingRefused": 0,
+            "missingLastAction": {
+              "draw-ask": 2
+            },
+            "alternativeAlignments": {
+              "target": {
+                "missing": 2,
+                "wrong_property": 1
+              },
+              "value": {
+                "missing": 2,
+                "wrong_property": 1
+              }
+            }
+          },
+          "priorStrict": {
+            "n": 6,
+            "parents": 6,
+            "outcomes": {
+              "hit": 3,
+              "missing": 2,
+              "wrong_property": 1
+            },
+            "callAlignment": {
+              "exact_call": 3,
+              "missing": 2,
+              "wrong_property": 1
+            },
+            "literalByOrder": 3,
+            "hitByOtherCall": 0,
+            "incorrectWithAnotherGoalsValue": 0,
+            "noEditAtPosition": 2,
+            "missingAsked": 2,
+            "missingRefused": 0,
+            "missingLastAction": {
+              "draw-ask": 2
+            },
+            "alternativeAlignments": {
+              "target": {
+                "missing": 2,
+                "wrong_property": 1
+              },
+              "value": {
+                "missing": 2,
+                "wrong_property": 1
+              }
+            }
+          }
+        },
+        "3": {
+          "all": {
+            "n": 10,
+            "parents": 10,
+            "outcomes": {
+              "missing": 7,
+              "hit": 3
+            },
+            "callAlignment": {
+              "missing": 7,
+              "exact_call": 3
+            },
+            "literalByOrder": 3,
+            "hitByOtherCall": 0,
+            "incorrectWithAnotherGoalsValue": 0,
+            "noEditAtPosition": 7,
+            "missingAsked": 5,
+            "missingRefused": 0,
+            "missingLastAction": {
+              "draw-ask": 5,
+              "draw-set": 2
+            },
+            "alternativeAlignments": {
+              "target": {
+                "missing": 7
+              },
+              "value": {
+                "missing": 7
+              }
+            }
+          },
+          "priorAll": {
+            "n": 3,
+            "parents": 3,
+            "outcomes": {
+              "missing": 1,
+              "hit": 2
+            },
+            "callAlignment": {
+              "missing": 1,
+              "exact_call": 2
+            },
+            "literalByOrder": 2,
+            "hitByOtherCall": 0,
+            "incorrectWithAnotherGoalsValue": 0,
+            "noEditAtPosition": 1,
+            "missingAsked": 0,
+            "missingRefused": 0,
+            "missingLastAction": {
+              "draw-set": 1
+            },
+            "alternativeAlignments": {
+              "target": {
+                "missing": 1
+              },
+              "value": {
+                "missing": 1
+              }
+            }
+          },
+          "priorAny": {
+            "n": 7,
+            "parents": 7,
+            "outcomes": {
+              "missing": 4,
+              "hit": 3
+            },
+            "callAlignment": {
+              "missing": 4,
+              "exact_call": 3
+            },
+            "literalByOrder": 3,
+            "hitByOtherCall": 0,
+            "incorrectWithAnotherGoalsValue": 0,
+            "noEditAtPosition": 4,
+            "missingAsked": 2,
+            "missingRefused": 0,
+            "missingLastAction": {
+              "draw-set": 2,
+              "draw-ask": 2
+            },
+            "alternativeAlignments": {
+              "target": {
+                "missing": 4
+              },
+              "value": {
+                "missing": 4
+              }
+            }
+          },
+          "priorStrict": {
+            "n": 3,
+            "parents": 3,
+            "outcomes": {
+              "missing": 1,
+              "hit": 2
+            },
+            "callAlignment": {
+              "missing": 1,
+              "exact_call": 2
+            },
+            "literalByOrder": 2,
+            "hitByOtherCall": 0,
+            "incorrectWithAnotherGoalsValue": 0,
+            "noEditAtPosition": 1,
+            "missingAsked": 0,
+            "missingRefused": 0,
+            "missingLastAction": {
+              "draw-set": 1
+            },
+            "alternativeAlignments": {
+              "target": {
+                "missing": 1
+              },
+              "value": {
+                "missing": 1
+              }
+            }
+          }
+        }
+      },
+      "byAction": {
+        "background": {
+          "n": 6,
+          "parents": 6,
+          "outcomes": {
+            "missing": 3,
+            "wrong_property": 1,
+            "hit": 2
+          },
+          "callAlignment": {
+            "missing": 3,
+            "wrong_property": 1,
+            "exact_call": 2
+          },
+          "literalByOrder": 2,
+          "hitByOtherCall": 0,
+          "incorrectWithAnotherGoalsValue": 0,
+          "noEditAtPosition": 2,
+          "missingAsked": 3,
+          "missingRefused": 0,
+          "missingLastAction": {
+            "draw-ask": 3
+          },
+          "alternativeAlignments": {
+            "target": {
+              "missing": 3,
+              "wrong_property": 1
+            },
+            "value": {
+              "missing": 3,
+              "wrong_property": 1
+            }
+          }
+        },
+        "colour": {
+          "n": 7,
+          "parents": 7,
+          "outcomes": {
+            "missing": 4,
+            "hit": 3
+          },
+          "callAlignment": {
+            "missing": 4,
+            "exact_call": 3
+          },
+          "literalByOrder": 3,
+          "hitByOtherCall": 0,
+          "incorrectWithAnotherGoalsValue": 0,
+          "noEditAtPosition": 4,
+          "missingAsked": 4,
+          "missingRefused": 0,
+          "missingLastAction": {
+            "draw-ask": 4
+          },
+          "alternativeAlignments": {
+            "target": {
+              "missing": 4
+            },
+            "value": {
+              "missing": 4
+            }
+          }
+        },
+        "rename": {
+          "n": 9,
+          "parents": 9,
+          "outcomes": {
+            "missing": 4,
+            "hit": 5
+          },
+          "callAlignment": {
+            "missing": 4,
+            "exact_call": 5
+          },
+          "literalByOrder": 5,
+          "hitByOtherCall": 0,
+          "incorrectWithAnotherGoalsValue": 0,
+          "noEditAtPosition": 3,
+          "missingAsked": 2,
+          "missingRefused": 0,
+          "missingLastAction": {
+            "draw-ask": 2,
+            "draw-set": 2
+          },
+          "alternativeAlignments": {
+            "target": {
+              "missing": 4
+            },
+            "value": {
+              "missing": 4
+            }
+          }
+        },
+        "shape": {
+          "n": 8,
+          "parents": 8,
+          "outcomes": {
+            "missing": 5,
+            "hit": 3
+          },
+          "callAlignment": {
+            "missing": 5,
+            "exact_call": 3
+          },
+          "literalByOrder": 3,
+          "hitByOtherCall": 0,
+          "incorrectWithAnotherGoalsValue": 0,
+          "noEditAtPosition": 5,
+          "missingAsked": 4,
+          "missingRefused": 0,
+          "missingLastAction": {
+            "draw-ask": 4,
+            "draw-set": 1
+          },
+          "alternativeAlignments": {
+            "target": {
+              "missing": 5
+            },
+            "value": {
+              "missing": 5
+            }
+          }
+        }
+      }
+    },
+    "multi": {
+      "messages": 20,
+      "exact": 4,
+      "parents": 20,
+      "allVariantsExact": 4,
+      "someVariantsExact": 4,
+      "effects": {
+        "10": 4,
+        "00": 3,
+        "000": 3,
+        "11": 3,
+        "110": 1,
+        "100": 3,
+        "111": 2,
+        "011": 1
+      },
+      "completeEffectsNotExact": 1,
+      "noAttempts": 4,
+      "noAttemptsAsked": 3,
+      "asked": 8,
+      "refused": 2,
+      "emittedEdits": 32,
+      "unmatchedCalls": 5,
+      "messagesUnmatched": 4,
+      "extraState": 4,
+      "overRevision": 1,
+      "wrongRequestedField": 0,
+      "slots": {
+        "n": 50,
+        "parents": 20,
+        "outcomes": {
+          "hit": 23,
+          "missing": 23,
+          "wrong_value": 1,
+          "wrong_target_and_value": 1,
+          "wrong_property": 2
+        },
+        "callAlignment": {
+          "exact_call": 23,
+          "missing": 23,
+          "wrong_value": 1,
+          "wrong_target_and_value": 1,
+          "wrong_property": 2
+        },
+        "literalByOrder": 21,
+        "hitByOtherCall": 0,
+        "incorrectWithAnotherGoalsValue": 0,
+        "noEditAtPosition": 21,
+        "missingAsked": 17,
+        "missingRefused": 0,
+        "missingLastAction": {
+          "draw-set": 4,
+          "draw-ask": 17,
+          "dialog-reply": 2
+        },
+        "alternativeAlignments": {
+          "target": {
+            "missing": 23,
+            "wrong_value": 1,
+            "wrong_target_and_value": 1,
+            "wrong_property": 2
+          },
+          "value": {
+            "missing": 23,
+            "wrong_value": 1,
+            "wrong_target_and_value": 1,
+            "wrong_property": 2
+          }
+        }
+      },
+      "position": {
+        "1": {
+          "all": {
+            "n": 20,
+            "parents": 20,
+            "outcomes": {
+              "hit": 13,
+              "wrong_value": 1,
+              "missing": 6
+            },
+            "callAlignment": {
+              "exact_call": 13,
+              "wrong_value": 1,
+              "missing": 6
+            },
+            "literalByOrder": 12,
+            "hitByOtherCall": 0,
+            "incorrectWithAnotherGoalsValue": 0,
+            "noEditAtPosition": 4,
+            "missingAsked": 4,
+            "missingRefused": 0,
+            "missingLastAction": {
+              "draw-ask": 4,
+              "dialog-reply": 1,
+              "draw-set": 1
+            },
+            "alternativeAlignments": {
+              "target": {
+                "wrong_value": 1,
+                "missing": 6
+              },
+              "value": {
+                "wrong_value": 1,
+                "missing": 6
+              }
+            }
+          }
+        },
+        "2": {
+          "all": {
+            "n": 20,
+            "parents": 20,
+            "outcomes": {
+              "missing": 10,
+              "wrong_target_and_value": 1,
+              "hit": 7,
+              "wrong_property": 2
+            },
+            "callAlignment": {
+              "missing": 10,
+              "wrong_target_and_value": 1,
+              "exact_call": 7,
+              "wrong_property": 2
+            },
+            "literalByOrder": 6,
+            "hitByOtherCall": 0,
+            "incorrectWithAnotherGoalsValue": 0,
+            "noEditAtPosition": 10,
+            "missingAsked": 8,
+            "missingRefused": 0,
+            "missingLastAction": {
+              "draw-set": 1,
+              "draw-ask": 8,
+              "dialog-reply": 1
+            },
+            "alternativeAlignments": {
+              "target": {
+                "missing": 10,
+                "wrong_target_and_value": 1,
+                "wrong_property": 2
+              },
+              "value": {
+                "missing": 10,
+                "wrong_target_and_value": 1,
+                "wrong_property": 2
+              }
+            }
+          },
+          "priorAll": {
+            "n": 13,
+            "parents": 13,
+            "outcomes": {
+              "missing": 5,
+              "hit": 6,
+              "wrong_property": 2
+            },
+            "callAlignment": {
+              "missing": 5,
+              "exact_call": 6,
+              "wrong_property": 2
+            },
+            "literalByOrder": 5,
+            "hitByOtherCall": 0,
+            "incorrectWithAnotherGoalsValue": 0,
+            "noEditAtPosition": 5,
+            "missingAsked": 4,
+            "missingRefused": 0,
+            "missingLastAction": {
+              "draw-set": 1,
+              "draw-ask": 4
+            },
+            "alternativeAlignments": {
+              "target": {
+                "missing": 5,
+                "wrong_property": 2
+              },
+              "value": {
+                "missing": 5,
+                "wrong_property": 2
+              }
+            }
+          },
+          "priorAny": {
+            "n": 13,
+            "parents": 13,
+            "outcomes": {
+              "missing": 5,
+              "hit": 6,
+              "wrong_property": 2
+            },
+            "callAlignment": {
+              "missing": 5,
+              "exact_call": 6,
+              "wrong_property": 2
+            },
+            "literalByOrder": 5,
+            "hitByOtherCall": 0,
+            "incorrectWithAnotherGoalsValue": 0,
+            "noEditAtPosition": 5,
+            "missingAsked": 4,
+            "missingRefused": 0,
+            "missingLastAction": {
+              "draw-set": 1,
+              "draw-ask": 4
+            },
+            "alternativeAlignments": {
+              "target": {
+                "missing": 5,
+                "wrong_property": 2
+              },
+              "value": {
+                "missing": 5,
+                "wrong_property": 2
+              }
+            }
+          },
+          "priorStrict": {
+            "n": 12,
+            "parents": 12,
+            "outcomes": {
+              "missing": 5,
+              "hit": 5,
+              "wrong_property": 2
+            },
+            "callAlignment": {
+              "missing": 5,
+              "exact_call": 5,
+              "wrong_property": 2
+            },
+            "literalByOrder": 5,
+            "hitByOtherCall": 0,
+            "incorrectWithAnotherGoalsValue": 0,
+            "noEditAtPosition": 5,
+            "missingAsked": 4,
+            "missingRefused": 0,
+            "missingLastAction": {
+              "draw-set": 1,
+              "draw-ask": 4
+            },
+            "alternativeAlignments": {
+              "target": {
+                "missing": 5,
+                "wrong_property": 2
+              },
+              "value": {
+                "missing": 5,
+                "wrong_property": 2
+              }
+            }
+          }
+        },
+        "3": {
+          "all": {
+            "n": 10,
+            "parents": 10,
+            "outcomes": {
+              "missing": 7,
+              "hit": 3
+            },
+            "callAlignment": {
+              "missing": 7,
+              "exact_call": 3
+            },
+            "literalByOrder": 3,
+            "hitByOtherCall": 0,
+            "incorrectWithAnotherGoalsValue": 0,
+            "noEditAtPosition": 7,
+            "missingAsked": 5,
+            "missingRefused": 0,
+            "missingLastAction": {
+              "draw-ask": 5,
+              "draw-set": 2
+            },
+            "alternativeAlignments": {
+              "target": {
+                "missing": 7
+              },
+              "value": {
+                "missing": 7
+              }
+            }
+          },
+          "priorAll": {
+            "n": 3,
+            "parents": 3,
+            "outcomes": {
+              "missing": 1,
+              "hit": 2
+            },
+            "callAlignment": {
+              "missing": 1,
+              "exact_call": 2
+            },
+            "literalByOrder": 2,
+            "hitByOtherCall": 0,
+            "incorrectWithAnotherGoalsValue": 0,
+            "noEditAtPosition": 1,
+            "missingAsked": 0,
+            "missingRefused": 0,
+            "missingLastAction": {
+              "draw-set": 1
+            },
+            "alternativeAlignments": {
+              "target": {
+                "missing": 1
+              },
+              "value": {
+                "missing": 1
+              }
+            }
+          },
+          "priorAny": {
+            "n": 7,
+            "parents": 7,
+            "outcomes": {
+              "missing": 4,
+              "hit": 3
+            },
+            "callAlignment": {
+              "missing": 4,
+              "exact_call": 3
+            },
+            "literalByOrder": 3,
+            "hitByOtherCall": 0,
+            "incorrectWithAnotherGoalsValue": 0,
+            "noEditAtPosition": 4,
+            "missingAsked": 2,
+            "missingRefused": 0,
+            "missingLastAction": {
+              "draw-set": 2,
+              "draw-ask": 2
+            },
+            "alternativeAlignments": {
+              "target": {
+                "missing": 4
+              },
+              "value": {
+                "missing": 4
+              }
+            }
+          },
+          "priorStrict": {
+            "n": 3,
+            "parents": 3,
+            "outcomes": {
+              "missing": 1,
+              "hit": 2
+            },
+            "callAlignment": {
+              "missing": 1,
+              "exact_call": 2
+            },
+            "literalByOrder": 2,
+            "hitByOtherCall": 0,
+            "incorrectWithAnotherGoalsValue": 0,
+            "noEditAtPosition": 1,
+            "missingAsked": 0,
+            "missingRefused": 0,
+            "missingLastAction": {
+              "draw-set": 1
+            },
+            "alternativeAlignments": {
+              "target": {
+                "missing": 1
+              },
+              "value": {
+                "missing": 1
+              }
+            }
+          }
+        }
+      },
+      "byAction": {
+        "background": {
+          "n": 11,
+          "parents": 11,
+          "outcomes": {
+            "hit": 4,
+            "missing": 5,
+            "wrong_property": 2
+          },
+          "callAlignment": {
+            "exact_call": 4,
+            "missing": 5,
+            "wrong_property": 2
+          },
+          "literalByOrder": 4,
+          "hitByOtherCall": 0,
+          "incorrectWithAnotherGoalsValue": 0,
+          "noEditAtPosition": 4,
+          "missingAsked": 4,
+          "missingRefused": 0,
+          "missingLastAction": {
+            "draw-ask": 4,
+            "dialog-reply": 1
+          },
+          "alternativeAlignments": {
+            "target": {
+              "missing": 5,
+              "wrong_property": 2
+            },
+            "value": {
+              "missing": 5,
+              "wrong_property": 2
+            }
+          }
+        },
+        "colour": {
+          "n": 12,
+          "parents": 11,
+          "outcomes": {
+            "hit": 6,
+            "missing": 6
+          },
+          "callAlignment": {
+            "exact_call": 6,
+            "missing": 6
+          },
+          "literalByOrder": 6,
+          "hitByOtherCall": 0,
+          "incorrectWithAnotherGoalsValue": 0,
+          "noEditAtPosition": 6,
+          "missingAsked": 5,
+          "missingRefused": 0,
+          "missingLastAction": {
+            "draw-ask": 5,
+            "dialog-reply": 1
+          },
+          "alternativeAlignments": {
+            "target": {
+              "missing": 6
+            },
+            "value": {
+              "missing": 6
+            }
+          }
+        },
+        "rename": {
+          "n": 14,
+          "parents": 13,
+          "outcomes": {
+            "missing": 6,
+            "wrong_value": 1,
+            "wrong_target_and_value": 1,
+            "hit": 6
+          },
+          "callAlignment": {
+            "missing": 6,
+            "wrong_value": 1,
+            "wrong_target_and_value": 1,
+            "exact_call": 6
+          },
+          "literalByOrder": 6,
+          "hitByOtherCall": 0,
+          "incorrectWithAnotherGoalsValue": 0,
+          "noEditAtPosition": 5,
+          "missingAsked": 4,
+          "missingRefused": 0,
+          "missingLastAction": {
+            "draw-ask": 4,
+            "draw-set": 2
+          },
+          "alternativeAlignments": {
+            "target": {
+              "missing": 6,
+              "wrong_value": 1,
+              "wrong_target_and_value": 1
+            },
+            "value": {
+              "missing": 6,
+              "wrong_value": 1,
+              "wrong_target_and_value": 1
+            }
+          }
+        },
+        "shape": {
+          "n": 13,
+          "parents": 12,
+          "outcomes": {
+            "missing": 6,
+            "hit": 7
+          },
+          "callAlignment": {
+            "missing": 6,
+            "exact_call": 7
+          },
+          "literalByOrder": 5,
+          "hitByOtherCall": 0,
+          "incorrectWithAnotherGoalsValue": 0,
+          "noEditAtPosition": 6,
+          "missingAsked": 4,
+          "missingRefused": 0,
+          "missingLastAction": {
+            "draw-set": 2,
+            "draw-ask": 4
+          },
+          "alternativeAlignments": {
+            "target": {
+              "missing": 6
+            },
+            "value": {
+              "missing": 6
+            }
+          }
+        }
+      }
+    },
+    "edits": {
+      "messages": 85,
+      "exact": 35,
+      "parents": 85,
+      "allVariantsExact": 35,
+      "someVariantsExact": 35,
+      "effects": {
+        "1": 31,
+        "0": 34,
+        "10": 4,
+        "00": 3,
+        "000": 3,
+        "11": 3,
+        "110": 1,
+        "100": 3,
+        "111": 2,
+        "011": 1
+      },
+      "completeEffectsNotExact": 1,
+      "noAttempts": 29,
+      "noAttemptsAsked": 24,
+      "asked": 30,
+      "refused": 4,
+      "emittedEdits": 74,
+      "unmatchedCalls": 8,
+      "messagesUnmatched": 7,
+      "extraState": 6,
+      "overRevision": 1,
+      "wrongRequestedField": 5,
+      "slots": {
+        "n": 115,
+        "parents": 85,
+        "outcomes": {
+          "hit": 54,
+          "missing": 49,
+          "wrong_value": 8,
+          "wrong_property": 3,
+          "wrong_target_and_value": 1
+        },
+        "callAlignment": {
+          "exact_call": 54,
+          "missing": 49,
+          "wrong_value": 8,
+          "wrong_property": 3,
+          "wrong_target_and_value": 1
+        },
+        "literalByOrder": 52,
+        "hitByOtherCall": 0,
+        "incorrectWithAnotherGoalsValue": 0,
+        "noEditAtPosition": 46,
+        "missingAsked": 38,
+        "missingRefused": 0,
+        "missingLastAction": {
+          "draw-ask": 38,
+          "draw-inspect": 2,
+          "draw-arrow": 1,
+          "profile-ask": 1,
+          "dialog-reply": 3,
+          "draw-set": 4
+        },
+        "alternativeAlignments": {
+          "target": {
+            "missing": 49,
+            "wrong_value": 8,
+            "wrong_property": 3,
+            "wrong_target_and_value": 1
+          },
+          "value": {
+            "missing": 49,
+            "wrong_value": 8,
+            "wrong_property": 3,
+            "wrong_target_and_value": 1
+          }
+        }
+      },
+      "position": {
+        "1": {
+          "all": {
+            "n": 85,
+            "parents": 85,
+            "outcomes": {
+              "hit": 44,
+              "missing": 32,
+              "wrong_value": 8,
+              "wrong_property": 1
+            },
+            "callAlignment": {
+              "exact_call": 44,
+              "missing": 32,
+              "wrong_value": 8,
+              "wrong_property": 1
+            },
+            "literalByOrder": 43,
+            "hitByOtherCall": 0,
+            "incorrectWithAnotherGoalsValue": 0,
+            "noEditAtPosition": 29,
+            "missingAsked": 25,
+            "missingRefused": 0,
+            "missingLastAction": {
+              "draw-ask": 25,
+              "draw-inspect": 2,
+              "draw-arrow": 1,
+              "profile-ask": 1,
+              "dialog-reply": 2,
+              "draw-set": 1
+            },
+            "alternativeAlignments": {
+              "target": {
+                "missing": 32,
+                "wrong_value": 8,
+                "wrong_property": 1
+              },
+              "value": {
+                "missing": 32,
+                "wrong_value": 8,
+                "wrong_property": 1
+              }
+            }
+          }
+        },
+        "2": {
+          "all": {
+            "n": 20,
+            "parents": 20,
+            "outcomes": {
+              "missing": 10,
+              "wrong_target_and_value": 1,
+              "hit": 7,
+              "wrong_property": 2
+            },
+            "callAlignment": {
+              "missing": 10,
+              "wrong_target_and_value": 1,
+              "exact_call": 7,
+              "wrong_property": 2
+            },
+            "literalByOrder": 6,
+            "hitByOtherCall": 0,
+            "incorrectWithAnotherGoalsValue": 0,
+            "noEditAtPosition": 10,
+            "missingAsked": 8,
+            "missingRefused": 0,
+            "missingLastAction": {
+              "draw-set": 1,
+              "draw-ask": 8,
+              "dialog-reply": 1
+            },
+            "alternativeAlignments": {
+              "target": {
+                "missing": 10,
+                "wrong_target_and_value": 1,
+                "wrong_property": 2
+              },
+              "value": {
+                "missing": 10,
+                "wrong_target_and_value": 1,
+                "wrong_property": 2
+              }
+            }
+          },
+          "priorAll": {
+            "n": 13,
+            "parents": 13,
+            "outcomes": {
+              "missing": 5,
+              "hit": 6,
+              "wrong_property": 2
+            },
+            "callAlignment": {
+              "missing": 5,
+              "exact_call": 6,
+              "wrong_property": 2
+            },
+            "literalByOrder": 5,
+            "hitByOtherCall": 0,
+            "incorrectWithAnotherGoalsValue": 0,
+            "noEditAtPosition": 5,
+            "missingAsked": 4,
+            "missingRefused": 0,
+            "missingLastAction": {
+              "draw-set": 1,
+              "draw-ask": 4
+            },
+            "alternativeAlignments": {
+              "target": {
+                "missing": 5,
+                "wrong_property": 2
+              },
+              "value": {
+                "missing": 5,
+                "wrong_property": 2
+              }
+            }
+          },
+          "priorAny": {
+            "n": 13,
+            "parents": 13,
+            "outcomes": {
+              "missing": 5,
+              "hit": 6,
+              "wrong_property": 2
+            },
+            "callAlignment": {
+              "missing": 5,
+              "exact_call": 6,
+              "wrong_property": 2
+            },
+            "literalByOrder": 5,
+            "hitByOtherCall": 0,
+            "incorrectWithAnotherGoalsValue": 0,
+            "noEditAtPosition": 5,
+            "missingAsked": 4,
+            "missingRefused": 0,
+            "missingLastAction": {
+              "draw-set": 1,
+              "draw-ask": 4
+            },
+            "alternativeAlignments": {
+              "target": {
+                "missing": 5,
+                "wrong_property": 2
+              },
+              "value": {
+                "missing": 5,
+                "wrong_property": 2
+              }
+            }
+          },
+          "priorStrict": {
+            "n": 12,
+            "parents": 12,
+            "outcomes": {
+              "missing": 5,
+              "hit": 5,
+              "wrong_property": 2
+            },
+            "callAlignment": {
+              "missing": 5,
+              "exact_call": 5,
+              "wrong_property": 2
+            },
+            "literalByOrder": 5,
+            "hitByOtherCall": 0,
+            "incorrectWithAnotherGoalsValue": 0,
+            "noEditAtPosition": 5,
+            "missingAsked": 4,
+            "missingRefused": 0,
+            "missingLastAction": {
+              "draw-set": 1,
+              "draw-ask": 4
+            },
+            "alternativeAlignments": {
+              "target": {
+                "missing": 5,
+                "wrong_property": 2
+              },
+              "value": {
+                "missing": 5,
+                "wrong_property": 2
+              }
+            }
+          }
+        },
+        "3": {
+          "all": {
+            "n": 10,
+            "parents": 10,
+            "outcomes": {
+              "missing": 7,
+              "hit": 3
+            },
+            "callAlignment": {
+              "missing": 7,
+              "exact_call": 3
+            },
+            "literalByOrder": 3,
+            "hitByOtherCall": 0,
+            "incorrectWithAnotherGoalsValue": 0,
+            "noEditAtPosition": 7,
+            "missingAsked": 5,
+            "missingRefused": 0,
+            "missingLastAction": {
+              "draw-ask": 5,
+              "draw-set": 2
+            },
+            "alternativeAlignments": {
+              "target": {
+                "missing": 7
+              },
+              "value": {
+                "missing": 7
+              }
+            }
+          },
+          "priorAll": {
+            "n": 3,
+            "parents": 3,
+            "outcomes": {
+              "missing": 1,
+              "hit": 2
+            },
+            "callAlignment": {
+              "missing": 1,
+              "exact_call": 2
+            },
+            "literalByOrder": 2,
+            "hitByOtherCall": 0,
+            "incorrectWithAnotherGoalsValue": 0,
+            "noEditAtPosition": 1,
+            "missingAsked": 0,
+            "missingRefused": 0,
+            "missingLastAction": {
+              "draw-set": 1
+            },
+            "alternativeAlignments": {
+              "target": {
+                "missing": 1
+              },
+              "value": {
+                "missing": 1
+              }
+            }
+          },
+          "priorAny": {
+            "n": 7,
+            "parents": 7,
+            "outcomes": {
+              "missing": 4,
+              "hit": 3
+            },
+            "callAlignment": {
+              "missing": 4,
+              "exact_call": 3
+            },
+            "literalByOrder": 3,
+            "hitByOtherCall": 0,
+            "incorrectWithAnotherGoalsValue": 0,
+            "noEditAtPosition": 4,
+            "missingAsked": 2,
+            "missingRefused": 0,
+            "missingLastAction": {
+              "draw-set": 2,
+              "draw-ask": 2
+            },
+            "alternativeAlignments": {
+              "target": {
+                "missing": 4
+              },
+              "value": {
+                "missing": 4
+              }
+            }
+          },
+          "priorStrict": {
+            "n": 3,
+            "parents": 3,
+            "outcomes": {
+              "missing": 1,
+              "hit": 2
+            },
+            "callAlignment": {
+              "missing": 1,
+              "exact_call": 2
+            },
+            "literalByOrder": 2,
+            "hitByOtherCall": 0,
+            "incorrectWithAnotherGoalsValue": 0,
+            "noEditAtPosition": 1,
+            "missingAsked": 0,
+            "missingRefused": 0,
+            "missingLastAction": {
+              "draw-set": 1
+            },
+            "alternativeAlignments": {
+              "target": {
+                "missing": 1
+              },
+              "value": {
+                "missing": 1
+              }
+            }
+          }
+        }
+      },
+      "byAction": {
+        "background": {
+          "n": 26,
+          "parents": 26,
+          "outcomes": {
+            "hit": 12,
+            "missing": 9,
+            "wrong_value": 2,
+            "wrong_property": 3
+          },
+          "callAlignment": {
+            "exact_call": 12,
+            "missing": 9,
+            "wrong_value": 2,
+            "wrong_property": 3
+          },
+          "literalByOrder": 12,
+          "hitByOtherCall": 0,
+          "incorrectWithAnotherGoalsValue": 0,
+          "noEditAtPosition": 8,
+          "missingAsked": 8,
+          "missingRefused": 0,
+          "missingLastAction": {
+            "draw-ask": 8,
+            "dialog-reply": 1
+          },
+          "alternativeAlignments": {
+            "target": {
+              "missing": 9,
+              "wrong_value": 2,
+              "wrong_property": 3
+            },
+            "value": {
+              "missing": 9,
+              "wrong_value": 2,
+              "wrong_property": 3
+            }
+          }
+        },
+        "colour": {
+          "n": 27,
+          "parents": 26,
+          "outcomes": {
+            "hit": 13,
+            "missing": 13,
+            "wrong_value": 1
+          },
+          "callAlignment": {
+            "exact_call": 13,
+            "missing": 13,
+            "wrong_value": 1
+          },
+          "literalByOrder": 13,
+          "hitByOtherCall": 0,
+          "incorrectWithAnotherGoalsValue": 0,
+          "noEditAtPosition": 12,
+          "missingAsked": 10,
+          "missingRefused": 0,
+          "missingLastAction": {
+            "draw-ask": 10,
+            "draw-inspect": 1,
+            "draw-arrow": 1,
+            "dialog-reply": 1
+          },
+          "alternativeAlignments": {
+            "target": {
+              "missing": 13,
+              "wrong_value": 1
+            },
+            "value": {
+              "missing": 13,
+              "wrong_value": 1
+            }
+          }
+        },
+        "rename": {
+          "n": 34,
+          "parents": 33,
+          "outcomes": {
+            "hit": 15,
+            "missing": 13,
+            "wrong_value": 5,
+            "wrong_target_and_value": 1
+          },
+          "callAlignment": {
+            "exact_call": 15,
+            "missing": 13,
+            "wrong_value": 5,
+            "wrong_target_and_value": 1
+          },
+          "literalByOrder": 15,
+          "hitByOtherCall": 0,
+          "incorrectWithAnotherGoalsValue": 0,
+          "noEditAtPosition": 12,
+          "missingAsked": 10,
+          "missingRefused": 0,
+          "missingLastAction": {
+            "draw-ask": 10,
+            "dialog-reply": 1,
+            "draw-set": 2
+          },
+          "alternativeAlignments": {
+            "target": {
+              "missing": 13,
+              "wrong_value": 5,
+              "wrong_target_and_value": 1
+            },
+            "value": {
+              "missing": 13,
+              "wrong_value": 5,
+              "wrong_target_and_value": 1
+            }
+          }
+        },
+        "shape": {
+          "n": 28,
+          "parents": 27,
+          "outcomes": {
+            "missing": 14,
+            "hit": 14
+          },
+          "callAlignment": {
+            "missing": 14,
+            "exact_call": 14
+          },
+          "literalByOrder": 12,
+          "hitByOtherCall": 0,
+          "incorrectWithAnotherGoalsValue": 0,
+          "noEditAtPosition": 14,
+          "missingAsked": 10,
+          "missingRefused": 0,
+          "missingLastAction": {
+            "profile-ask": 1,
+            "draw-ask": 10,
+            "draw-inspect": 1,
+            "draw-set": 2
+          },
+          "alternativeAlignments": {
+            "target": {
+              "missing": 14
+            },
+            "value": {
+              "missing": 14
+            }
+          }
+        }
+      }
+    },
+    "controls": {
+      "total": 15,
+      "types": {
+        "remark": 9,
+        "ambiguous": 6
+      },
+      "exact": null,
+      "changed": 2,
+      "asked": 7
+    }
+  },
+  "reading77": {
+    "goals1": {
+      "messages": 65,
+      "exact": 24,
+      "parents": 65,
+      "allVariantsExact": 24,
+      "someVariantsExact": 24,
+      "effects": {
+        "1": 27,
+        "0": 38
+      },
+      "completeEffectsNotExact": 3,
+      "noAttempts": 28,
+      "noAttemptsAsked": 15,
+      "asked": 19,
+      "refused": 5,
+      "emittedEdits": 44,
+      "unmatchedCalls": 11,
+      "messagesUnmatched": 6,
+      "extraState": 2,
+      "overRevision": 1,
+      "wrongRequestedField": 4,
+      "slots": {
+        "n": 65,
+        "parents": 65,
+        "outcomes": {
+          "hit": 27,
+          "missing": 32,
+          "wrong_value": 5,
+          "wrong_property": 1
+        },
+        "callAlignment": {
+          "exact_call": 27,
+          "missing": 32,
+          "wrong_value": 5,
+          "wrong_property": 1
+        },
+        "literalByOrder": 27,
+        "hitByOtherCall": 0,
+        "incorrectWithAnotherGoalsValue": 0,
+        "noEditAtPosition": 28,
+        "missingAsked": 15,
+        "missingRefused": 4,
+        "missingLastAction": {
+          "dialog-reply": 10,
+          "draw-ask": 15,
+          "draw-inspect": 2,
+          "draw-arrow": 3,
+          "draw-swap": 1,
+          "draw-select": 1
+        },
+        "alternativeAlignments": {
+          "target": {
+            "missing": 32,
+            "wrong_value": 5,
+            "wrong_property": 1
+          },
+          "value": {
+            "missing": 32,
+            "wrong_value": 5,
+            "wrong_property": 1
+          }
+        }
+      },
+      "position": {
+        "1": {
+          "all": {
+            "n": 65,
+            "parents": 65,
+            "outcomes": {
+              "hit": 27,
+              "missing": 32,
+              "wrong_value": 5,
+              "wrong_property": 1
+            },
+            "callAlignment": {
+              "exact_call": 27,
+              "missing": 32,
+              "wrong_value": 5,
+              "wrong_property": 1
+            },
+            "literalByOrder": 27,
+            "hitByOtherCall": 0,
+            "incorrectWithAnotherGoalsValue": 0,
+            "noEditAtPosition": 28,
+            "missingAsked": 15,
+            "missingRefused": 4,
+            "missingLastAction": {
+              "dialog-reply": 10,
+              "draw-ask": 15,
+              "draw-inspect": 2,
+              "draw-arrow": 3,
+              "draw-swap": 1,
+              "draw-select": 1
+            },
+            "alternativeAlignments": {
+              "target": {
+                "missing": 32,
+                "wrong_value": 5,
+                "wrong_property": 1
+              },
+              "value": {
+                "missing": 32,
+                "wrong_value": 5,
+                "wrong_property": 1
+              }
+            }
+          }
+        }
+      },
+      "byAction": {
+        "background": {
+          "n": 15,
+          "parents": 15,
+          "outcomes": {
+            "hit": 6,
+            "missing": 7,
+            "wrong_value": 1,
+            "wrong_property": 1
+          },
+          "callAlignment": {
+            "exact_call": 6,
+            "missing": 7,
+            "wrong_value": 1,
+            "wrong_property": 1
+          },
+          "literalByOrder": 6,
+          "hitByOtherCall": 0,
+          "incorrectWithAnotherGoalsValue": 0,
+          "noEditAtPosition": 6,
+          "missingAsked": 3,
+          "missingRefused": 1,
+          "missingLastAction": {
+            "draw-ask": 3,
+            "dialog-reply": 3,
+            "draw-arrow": 1
+          },
+          "alternativeAlignments": {
+            "target": {
+              "missing": 7,
+              "wrong_value": 1,
+              "wrong_property": 1
+            },
+            "value": {
+              "missing": 7,
+              "wrong_value": 1,
+              "wrong_property": 1
+            }
+          }
+        },
+        "colour": {
+          "n": 15,
+          "parents": 15,
+          "outcomes": {
+            "hit": 6,
+            "missing": 8,
+            "wrong_value": 1
+          },
+          "callAlignment": {
+            "exact_call": 6,
+            "missing": 8,
+            "wrong_value": 1
+          },
+          "literalByOrder": 6,
+          "hitByOtherCall": 0,
+          "incorrectWithAnotherGoalsValue": 0,
+          "noEditAtPosition": 8,
+          "missingAsked": 4,
+          "missingRefused": 0,
+          "missingLastAction": {
+            "dialog-reply": 3,
+            "draw-ask": 4,
+            "draw-inspect": 1
+          },
+          "alternativeAlignments": {
+            "target": {
+              "missing": 8,
+              "wrong_value": 1
+            },
+            "value": {
+              "missing": 8,
+              "wrong_value": 1
+            }
+          }
+        },
+        "rename": {
+          "n": 20,
+          "parents": 20,
+          "outcomes": {
+            "hit": 7,
+            "missing": 10,
+            "wrong_value": 3
+          },
+          "callAlignment": {
+            "exact_call": 7,
+            "missing": 10,
+            "wrong_value": 3
+          },
+          "literalByOrder": 7,
+          "hitByOtherCall": 0,
+          "incorrectWithAnotherGoalsValue": 0,
+          "noEditAtPosition": 10,
+          "missingAsked": 7,
+          "missingRefused": 0,
+          "missingLastAction": {
+            "draw-select": 1,
+            "draw-ask": 7,
+            "dialog-reply": 2
+          },
+          "alternativeAlignments": {
+            "target": {
+              "missing": 10,
+              "wrong_value": 3
+            },
+            "value": {
+              "missing": 10,
+              "wrong_value": 3
+            }
+          }
+        },
+        "shape": {
+          "n": 15,
+          "parents": 15,
+          "outcomes": {
+            "missing": 7,
+            "hit": 8
+          },
+          "callAlignment": {
+            "missing": 7,
+            "exact_call": 8
+          },
+          "literalByOrder": 8,
+          "hitByOtherCall": 0,
+          "incorrectWithAnotherGoalsValue": 0,
+          "noEditAtPosition": 4,
+          "missingAsked": 1,
+          "missingRefused": 3,
+          "missingLastAction": {
+            "draw-arrow": 2,
+            "draw-inspect": 1,
+            "dialog-reply": 2,
+            "draw-ask": 1,
+            "draw-swap": 1
+          },
+          "alternativeAlignments": {
+            "target": {
+              "missing": 7
+            },
+            "value": {
+              "missing": 7
+            }
+          }
+        }
+      }
+    },
+    "goals2": {
+      "messages": 10,
+      "exact": 3,
+      "parents": 10,
+      "allVariantsExact": 3,
+      "someVariantsExact": 3,
+      "effects": {
+        "11": 3,
+        "10": 3,
+        "00": 4
+      },
+      "completeEffectsNotExact": 0,
+      "noAttempts": 3,
+      "noAttemptsAsked": 2,
+      "asked": 5,
+      "refused": 0,
+      "emittedEdits": 13,
+      "unmatchedCalls": 1,
+      "messagesUnmatched": 1,
+      "extraState": 0,
+      "overRevision": 0,
+      "wrongRequestedField": 2,
+      "slots": {
+        "n": 20,
+        "parents": 10,
+        "outcomes": {
+          "hit": 9,
+          "missing": 8,
+          "wrong_value": 2,
+          "wrong_target_and_value": 1
+        },
+        "callAlignment": {
+          "exact_call": 9,
+          "missing": 8,
+          "wrong_value": 2,
+          "wrong_target_and_value": 1
+        },
+        "literalByOrder": 9,
+        "hitByOtherCall": 0,
+        "incorrectWithAnotherGoalsValue": 0,
+        "noEditAtPosition": 8,
+        "missingAsked": 6,
+        "missingRefused": 0,
+        "missingLastAction": {
+          "draw-ask": 6,
+          "dialog-reply": 2
+        },
+        "alternativeAlignments": {
+          "target": {
+            "missing": 8,
+            "wrong_value": 3
+          },
+          "value": {
+            "missing": 8,
+            "wrong_target": 1,
+            "wrong_target_and_value": 1,
+            "wrong_value": 1
+          }
+        }
+      },
+      "position": {
+        "1": {
+          "all": {
+            "n": 10,
+            "parents": 10,
+            "outcomes": {
+              "hit": 6,
+              "wrong_value": 1,
+              "missing": 3
+            },
+            "callAlignment": {
+              "exact_call": 6,
+              "wrong_value": 1,
+              "missing": 3
+            },
+            "literalByOrder": 6,
+            "hitByOtherCall": 0,
+            "incorrectWithAnotherGoalsValue": 0,
+            "noEditAtPosition": 3,
+            "missingAsked": 2,
+            "missingRefused": 0,
+            "missingLastAction": {
+              "dialog-reply": 1,
+              "draw-ask": 2
+            },
+            "alternativeAlignments": {
+              "target": {
+                "wrong_value": 1,
+                "missing": 3
+              },
+              "value": {
+                "wrong_target": 1,
+                "missing": 3
+              }
+            }
+          }
+        },
+        "2": {
+          "all": {
+            "n": 10,
+            "parents": 10,
+            "outcomes": {
+              "hit": 3,
+              "missing": 5,
+              "wrong_target_and_value": 1,
+              "wrong_value": 1
+            },
+            "callAlignment": {
+              "exact_call": 3,
+              "missing": 5,
+              "wrong_target_and_value": 1,
+              "wrong_value": 1
+            },
+            "literalByOrder": 3,
+            "hitByOtherCall": 0,
+            "incorrectWithAnotherGoalsValue": 0,
+            "noEditAtPosition": 5,
+            "missingAsked": 4,
+            "missingRefused": 0,
+            "missingLastAction": {
+              "draw-ask": 4,
+              "dialog-reply": 1
+            },
+            "alternativeAlignments": {
+              "target": {
+                "missing": 5,
+                "wrong_value": 2
+              },
+              "value": {
+                "missing": 5,
+                "wrong_target_and_value": 1,
+                "wrong_value": 1
+              }
+            }
+          },
+          "priorAll": {
+            "n": 6,
+            "parents": 6,
+            "outcomes": {
+              "hit": 3,
+              "missing": 2,
+              "wrong_value": 1
+            },
+            "callAlignment": {
+              "exact_call": 3,
+              "missing": 2,
+              "wrong_value": 1
+            },
+            "literalByOrder": 3,
+            "hitByOtherCall": 0,
+            "incorrectWithAnotherGoalsValue": 0,
+            "noEditAtPosition": 2,
+            "missingAsked": 2,
+            "missingRefused": 0,
+            "missingLastAction": {
+              "draw-ask": 2
+            },
+            "alternativeAlignments": {
+              "target": {
+                "missing": 2,
+                "wrong_value": 1
+              },
+              "value": {
+                "missing": 2,
+                "wrong_value": 1
+              }
+            }
+          },
+          "priorAny": {
+            "n": 6,
+            "parents": 6,
+            "outcomes": {
+              "hit": 3,
+              "missing": 2,
+              "wrong_value": 1
+            },
+            "callAlignment": {
+              "exact_call": 3,
+              "missing": 2,
+              "wrong_value": 1
+            },
+            "literalByOrder": 3,
+            "hitByOtherCall": 0,
+            "incorrectWithAnotherGoalsValue": 0,
+            "noEditAtPosition": 2,
+            "missingAsked": 2,
+            "missingRefused": 0,
+            "missingLastAction": {
+              "draw-ask": 2
+            },
+            "alternativeAlignments": {
+              "target": {
+                "missing": 2,
+                "wrong_value": 1
+              },
+              "value": {
+                "missing": 2,
+                "wrong_value": 1
+              }
+            }
+          },
+          "priorStrict": {
+            "n": 6,
+            "parents": 6,
+            "outcomes": {
+              "hit": 3,
+              "missing": 2,
+              "wrong_value": 1
+            },
+            "callAlignment": {
+              "exact_call": 3,
+              "missing": 2,
+              "wrong_value": 1
+            },
+            "literalByOrder": 3,
+            "hitByOtherCall": 0,
+            "incorrectWithAnotherGoalsValue": 0,
+            "noEditAtPosition": 2,
+            "missingAsked": 2,
+            "missingRefused": 0,
+            "missingLastAction": {
+              "draw-ask": 2
+            },
+            "alternativeAlignments": {
+              "target": {
+                "missing": 2,
+                "wrong_value": 1
+              },
+              "value": {
+                "missing": 2,
+                "wrong_value": 1
+              }
+            }
+          }
+        }
+      },
+      "byAction": {
+        "background": {
+          "n": 5,
+          "parents": 5,
+          "outcomes": {
+            "hit": 3,
+            "missing": 2
+          },
+          "callAlignment": {
+            "exact_call": 3,
+            "missing": 2
+          },
+          "literalByOrder": 3,
+          "hitByOtherCall": 0,
+          "incorrectWithAnotherGoalsValue": 0,
+          "noEditAtPosition": 2,
+          "missingAsked": 1,
+          "missingRefused": 0,
+          "missingLastAction": {
+            "dialog-reply": 1,
+            "draw-ask": 1
+          },
+          "alternativeAlignments": {
+            "target": {
+              "missing": 2
+            },
+            "value": {
+              "missing": 2
+            }
+          }
+        },
+        "colour": {
+          "n": 5,
+          "parents": 4,
+          "outcomes": {
+            "hit": 4,
+            "missing": 1
+          },
+          "callAlignment": {
+            "exact_call": 4,
+            "missing": 1
+          },
+          "literalByOrder": 4,
+          "hitByOtherCall": 0,
+          "incorrectWithAnotherGoalsValue": 0,
+          "noEditAtPosition": 1,
+          "missingAsked": 0,
+          "missingRefused": 0,
+          "missingLastAction": {
+            "dialog-reply": 1
+          },
+          "alternativeAlignments": {
+            "target": {
+              "missing": 1
+            },
+            "value": {
+              "missing": 1
+            }
+          }
+        },
+        "rename": {
+          "n": 5,
+          "parents": 4,
+          "outcomes": {
+            "missing": 2,
+            "wrong_value": 2,
+            "wrong_target_and_value": 1
+          },
+          "callAlignment": {
+            "missing": 2,
+            "wrong_value": 2,
+            "wrong_target_and_value": 1
+          },
+          "literalByOrder": 0,
+          "hitByOtherCall": 0,
+          "incorrectWithAnotherGoalsValue": 0,
+          "noEditAtPosition": 2,
+          "missingAsked": 2,
+          "missingRefused": 0,
+          "missingLastAction": {
+            "draw-ask": 2
+          },
+          "alternativeAlignments": {
+            "target": {
+              "missing": 2,
+              "wrong_value": 3
+            },
+            "value": {
+              "missing": 2,
+              "wrong_target": 1,
+              "wrong_target_and_value": 1,
+              "wrong_value": 1
+            }
+          }
+        },
+        "shape": {
+          "n": 5,
+          "parents": 4,
+          "outcomes": {
+            "hit": 2,
+            "missing": 3
+          },
+          "callAlignment": {
+            "exact_call": 2,
+            "missing": 3
+          },
+          "literalByOrder": 2,
+          "hitByOtherCall": 0,
+          "incorrectWithAnotherGoalsValue": 0,
+          "noEditAtPosition": 3,
+          "missingAsked": 3,
+          "missingRefused": 0,
+          "missingLastAction": {
+            "draw-ask": 3
+          },
+          "alternativeAlignments": {
+            "target": {
+              "missing": 3
+            },
+            "value": {
+              "missing": 3
+            }
+          }
+        }
+      }
+    },
+    "goals3": {
+      "messages": 10,
+      "exact": 2,
+      "parents": 10,
+      "allVariantsExact": 2,
+      "someVariantsExact": 2,
+      "effects": {
+        "111": 2,
+        "000": 4,
+        "101": 1,
+        "110": 2,
+        "011": 1
+      },
+      "completeEffectsNotExact": 0,
+      "noAttempts": 3,
+      "noAttemptsAsked": 3,
+      "asked": 3,
+      "refused": 1,
+      "emittedEdits": 22,
+      "unmatchedCalls": 3,
+      "messagesUnmatched": 3,
+      "extraState": 4,
+      "overRevision": 0,
+      "wrongRequestedField": 0,
+      "slots": {
+        "n": 30,
+        "parents": 10,
+        "outcomes": {
+          "hit": 14,
+          "missing": 11,
+          "wrong_property": 4,
+          "wrong_value": 1
+        },
+        "callAlignment": {
+          "exact_call": 14,
+          "missing": 11,
+          "wrong_property": 4,
+          "wrong_value": 1
+        },
+        "literalByOrder": 14,
+        "hitByOtherCall": 0,
+        "incorrectWithAnotherGoalsValue": 0,
+        "noEditAtPosition": 9,
+        "missingAsked": 9,
+        "missingRefused": 0,
+        "missingLastAction": {
+          "draw-ask": 9,
+          "draw-set": 2
+        },
+        "alternativeAlignments": {
+          "target": {
+            "missing": 11,
+            "wrong_property": 4,
+            "wrong_value": 1
+          },
+          "value": {
+            "missing": 11,
+            "wrong_property": 4,
+            "wrong_value": 1
+          }
+        }
+      },
+      "position": {
+        "1": {
+          "all": {
+            "n": 10,
+            "parents": 10,
+            "outcomes": {
+              "hit": 5,
+              "missing": 4,
+              "wrong_property": 1
+            },
+            "callAlignment": {
+              "exact_call": 5,
+              "missing": 4,
+              "wrong_property": 1
+            },
+            "literalByOrder": 5,
+            "hitByOtherCall": 0,
+            "incorrectWithAnotherGoalsValue": 0,
+            "noEditAtPosition": 3,
+            "missingAsked": 3,
+            "missingRefused": 0,
+            "missingLastAction": {
+              "draw-ask": 3,
+              "draw-set": 1
+            },
+            "alternativeAlignments": {
+              "target": {
+                "missing": 4,
+                "wrong_property": 1
+              },
+              "value": {
+                "missing": 4,
+                "wrong_property": 1
+              }
+            }
+          }
+        },
+        "2": {
+          "all": {
+            "n": 10,
+            "parents": 10,
+            "outcomes": {
+              "hit": 5,
+              "missing": 3,
+              "wrong_property": 2
+            },
+            "callAlignment": {
+              "exact_call": 5,
+              "missing": 3,
+              "wrong_property": 2
+            },
+            "literalByOrder": 5,
+            "hitByOtherCall": 0,
+            "incorrectWithAnotherGoalsValue": 0,
+            "noEditAtPosition": 3,
+            "missingAsked": 3,
+            "missingRefused": 0,
+            "missingLastAction": {
+              "draw-ask": 3
+            },
+            "alternativeAlignments": {
+              "target": {
+                "missing": 3,
+                "wrong_property": 2
+              },
+              "value": {
+                "missing": 3,
+                "wrong_property": 2
+              }
+            }
+          },
+          "priorAll": {
+            "n": 5,
+            "parents": 5,
+            "outcomes": {
+              "hit": 4,
+              "wrong_property": 1
+            },
+            "callAlignment": {
+              "exact_call": 4,
+              "wrong_property": 1
+            },
+            "literalByOrder": 4,
+            "hitByOtherCall": 0,
+            "incorrectWithAnotherGoalsValue": 0,
+            "noEditAtPosition": 0,
+            "missingAsked": 0,
+            "missingRefused": 0,
+            "missingLastAction": {},
+            "alternativeAlignments": {
+              "target": {
+                "wrong_property": 1
+              },
+              "value": {
+                "wrong_property": 1
+              }
+            }
+          },
+          "priorAny": {
+            "n": 5,
+            "parents": 5,
+            "outcomes": {
+              "hit": 4,
+              "wrong_property": 1
+            },
+            "callAlignment": {
+              "exact_call": 4,
+              "wrong_property": 1
+            },
+            "literalByOrder": 4,
+            "hitByOtherCall": 0,
+            "incorrectWithAnotherGoalsValue": 0,
+            "noEditAtPosition": 0,
+            "missingAsked": 0,
+            "missingRefused": 0,
+            "missingLastAction": {},
+            "alternativeAlignments": {
+              "target": {
+                "wrong_property": 1
+              },
+              "value": {
+                "wrong_property": 1
+              }
+            }
+          },
+          "priorStrict": {
+            "n": 5,
+            "parents": 5,
+            "outcomes": {
+              "hit": 4,
+              "wrong_property": 1
+            },
+            "callAlignment": {
+              "exact_call": 4,
+              "wrong_property": 1
+            },
+            "literalByOrder": 4,
+            "hitByOtherCall": 0,
+            "incorrectWithAnotherGoalsValue": 0,
+            "noEditAtPosition": 0,
+            "missingAsked": 0,
+            "missingRefused": 0,
+            "missingLastAction": {},
+            "alternativeAlignments": {
+              "target": {
+                "wrong_property": 1
+              },
+              "value": {
+                "wrong_property": 1
+              }
+            }
+          }
+        },
+        "3": {
+          "all": {
+            "n": 10,
+            "parents": 10,
+            "outcomes": {
+              "hit": 4,
+              "missing": 4,
+              "wrong_value": 1,
+              "wrong_property": 1
+            },
+            "callAlignment": {
+              "exact_call": 4,
+              "missing": 4,
+              "wrong_value": 1,
+              "wrong_property": 1
+            },
+            "literalByOrder": 4,
+            "hitByOtherCall": 0,
+            "incorrectWithAnotherGoalsValue": 0,
+            "noEditAtPosition": 3,
+            "missingAsked": 3,
+            "missingRefused": 0,
+            "missingLastAction": {
+              "draw-ask": 3,
+              "draw-set": 1
+            },
+            "alternativeAlignments": {
+              "target": {
+                "missing": 4,
+                "wrong_value": 1,
+                "wrong_property": 1
+              },
+              "value": {
+                "missing": 4,
+                "wrong_value": 1,
+                "wrong_property": 1
+              }
+            }
+          },
+          "priorAll": {
+            "n": 4,
+            "parents": 4,
+            "outcomes": {
+              "hit": 2,
+              "wrong_property": 1,
+              "missing": 1
+            },
+            "callAlignment": {
+              "exact_call": 2,
+              "wrong_property": 1,
+              "missing": 1
+            },
+            "literalByOrder": 2,
+            "hitByOtherCall": 0,
+            "incorrectWithAnotherGoalsValue": 0,
+            "noEditAtPosition": 0,
+            "missingAsked": 0,
+            "missingRefused": 0,
+            "missingLastAction": {
+              "draw-set": 1
+            },
+            "alternativeAlignments": {
+              "target": {
+                "wrong_property": 1,
+                "missing": 1
+              },
+              "value": {
+                "wrong_property": 1,
+                "missing": 1
+              }
+            }
+          },
+          "priorAny": {
+            "n": 6,
+            "parents": 6,
+            "outcomes": {
+              "hit": 4,
+              "wrong_property": 1,
+              "missing": 1
+            },
+            "callAlignment": {
+              "exact_call": 4,
+              "wrong_property": 1,
+              "missing": 1
+            },
+            "literalByOrder": 4,
+            "hitByOtherCall": 0,
+            "incorrectWithAnotherGoalsValue": 0,
+            "noEditAtPosition": 0,
+            "missingAsked": 0,
+            "missingRefused": 0,
+            "missingLastAction": {
+              "draw-set": 1
+            },
+            "alternativeAlignments": {
+              "target": {
+                "wrong_property": 1,
+                "missing": 1
+              },
+              "value": {
+                "wrong_property": 1,
+                "missing": 1
+              }
+            }
+          },
+          "priorStrict": {
+            "n": 4,
+            "parents": 4,
+            "outcomes": {
+              "hit": 2,
+              "wrong_property": 1,
+              "missing": 1
+            },
+            "callAlignment": {
+              "exact_call": 2,
+              "wrong_property": 1,
+              "missing": 1
+            },
+            "literalByOrder": 2,
+            "hitByOtherCall": 0,
+            "incorrectWithAnotherGoalsValue": 0,
+            "noEditAtPosition": 0,
+            "missingAsked": 0,
+            "missingRefused": 0,
+            "missingLastAction": {
+              "draw-set": 1
+            },
+            "alternativeAlignments": {
+              "target": {
+                "wrong_property": 1,
+                "missing": 1
+              },
+              "value": {
+                "wrong_property": 1,
+                "missing": 1
+              }
+            }
+          }
+        }
+      },
+      "byAction": {
+        "background": {
+          "n": 6,
+          "parents": 6,
+          "outcomes": {
+            "hit": 2,
+            "wrong_property": 3,
+            "missing": 1
+          },
+          "callAlignment": {
+            "exact_call": 2,
+            "wrong_property": 3,
+            "missing": 1
+          },
+          "literalByOrder": 2,
+          "hitByOtherCall": 0,
+          "incorrectWithAnotherGoalsValue": 0,
+          "noEditAtPosition": 1,
+          "missingAsked": 1,
+          "missingRefused": 0,
+          "missingLastAction": {
+            "draw-ask": 1
+          },
+          "alternativeAlignments": {
+            "target": {
+              "wrong_property": 3,
+              "missing": 1
+            },
+            "value": {
+              "wrong_property": 3,
+              "missing": 1
+            }
+          }
+        },
+        "colour": {
+          "n": 7,
+          "parents": 7,
+          "outcomes": {
+            "hit": 4,
+            "missing": 3
+          },
+          "callAlignment": {
+            "exact_call": 4,
+            "missing": 3
+          },
+          "literalByOrder": 4,
+          "hitByOtherCall": 0,
+          "incorrectWithAnotherGoalsValue": 0,
+          "noEditAtPosition": 3,
+          "missingAsked": 3,
+          "missingRefused": 0,
+          "missingLastAction": {
+            "draw-ask": 3
+          },
+          "alternativeAlignments": {
+            "target": {
+              "missing": 3
+            },
+            "value": {
+              "missing": 3
+            }
+          }
+        },
+        "rename": {
+          "n": 9,
+          "parents": 9,
+          "outcomes": {
+            "missing": 5,
+            "hit": 3,
+            "wrong_value": 1
+          },
+          "callAlignment": {
+            "missing": 5,
+            "exact_call": 3,
+            "wrong_value": 1
+          },
+          "literalByOrder": 3,
+          "hitByOtherCall": 0,
+          "incorrectWithAnotherGoalsValue": 0,
+          "noEditAtPosition": 3,
+          "missingAsked": 3,
+          "missingRefused": 0,
+          "missingLastAction": {
+            "draw-ask": 3,
+            "draw-set": 2
+          },
+          "alternativeAlignments": {
+            "target": {
+              "missing": 5,
+              "wrong_value": 1
+            },
+            "value": {
+              "missing": 5,
+              "wrong_value": 1
+            }
+          }
+        },
+        "shape": {
+          "n": 8,
+          "parents": 8,
+          "outcomes": {
+            "hit": 5,
+            "missing": 2,
+            "wrong_property": 1
+          },
+          "callAlignment": {
+            "exact_call": 5,
+            "missing": 2,
+            "wrong_property": 1
+          },
+          "literalByOrder": 5,
+          "hitByOtherCall": 0,
+          "incorrectWithAnotherGoalsValue": 0,
+          "noEditAtPosition": 2,
+          "missingAsked": 2,
+          "missingRefused": 0,
+          "missingLastAction": {
+            "draw-ask": 2
+          },
+          "alternativeAlignments": {
+            "target": {
+              "missing": 2,
+              "wrong_property": 1
+            },
+            "value": {
+              "missing": 2,
+              "wrong_property": 1
+            }
+          }
+        }
+      }
+    },
+    "multi": {
+      "messages": 20,
+      "exact": 5,
+      "parents": 20,
+      "allVariantsExact": 5,
+      "someVariantsExact": 5,
+      "effects": {
+        "11": 3,
+        "10": 3,
+        "00": 4,
+        "111": 2,
+        "000": 4,
+        "101": 1,
+        "110": 2,
+        "011": 1
+      },
+      "completeEffectsNotExact": 0,
+      "noAttempts": 6,
+      "noAttemptsAsked": 5,
+      "asked": 8,
+      "refused": 1,
+      "emittedEdits": 35,
+      "unmatchedCalls": 4,
+      "messagesUnmatched": 4,
+      "extraState": 4,
+      "overRevision": 0,
+      "wrongRequestedField": 2,
+      "slots": {
+        "n": 50,
+        "parents": 20,
+        "outcomes": {
+          "hit": 23,
+          "missing": 19,
+          "wrong_value": 3,
+          "wrong_target_and_value": 1,
+          "wrong_property": 4
+        },
+        "callAlignment": {
+          "exact_call": 23,
+          "missing": 19,
+          "wrong_value": 3,
+          "wrong_target_and_value": 1,
+          "wrong_property": 4
+        },
+        "literalByOrder": 23,
+        "hitByOtherCall": 0,
+        "incorrectWithAnotherGoalsValue": 0,
+        "noEditAtPosition": 17,
+        "missingAsked": 15,
+        "missingRefused": 0,
+        "missingLastAction": {
+          "draw-ask": 15,
+          "dialog-reply": 2,
+          "draw-set": 2
+        },
+        "alternativeAlignments": {
+          "target": {
+            "missing": 19,
+            "wrong_value": 4,
+            "wrong_property": 4
+          },
+          "value": {
+            "missing": 19,
+            "wrong_target": 1,
+            "wrong_target_and_value": 1,
+            "wrong_property": 4,
+            "wrong_value": 2
+          }
+        }
+      },
+      "position": {
+        "1": {
+          "all": {
+            "n": 20,
+            "parents": 20,
+            "outcomes": {
+              "hit": 11,
+              "wrong_value": 1,
+              "missing": 7,
+              "wrong_property": 1
+            },
+            "callAlignment": {
+              "exact_call": 11,
+              "wrong_value": 1,
+              "missing": 7,
+              "wrong_property": 1
+            },
+            "literalByOrder": 11,
+            "hitByOtherCall": 0,
+            "incorrectWithAnotherGoalsValue": 0,
+            "noEditAtPosition": 6,
+            "missingAsked": 5,
+            "missingRefused": 0,
+            "missingLastAction": {
+              "dialog-reply": 1,
+              "draw-ask": 5,
+              "draw-set": 1
+            },
+            "alternativeAlignments": {
+              "target": {
+                "wrong_value": 1,
+                "missing": 7,
+                "wrong_property": 1
+              },
+              "value": {
+                "wrong_target": 1,
+                "missing": 7,
+                "wrong_property": 1
+              }
+            }
+          }
+        },
+        "2": {
+          "all": {
+            "n": 20,
+            "parents": 20,
+            "outcomes": {
+              "hit": 8,
+              "missing": 8,
+              "wrong_target_and_value": 1,
+              "wrong_property": 2,
+              "wrong_value": 1
+            },
+            "callAlignment": {
+              "exact_call": 8,
+              "missing": 8,
+              "wrong_target_and_value": 1,
+              "wrong_property": 2,
+              "wrong_value": 1
+            },
+            "literalByOrder": 8,
+            "hitByOtherCall": 0,
+            "incorrectWithAnotherGoalsValue": 0,
+            "noEditAtPosition": 8,
+            "missingAsked": 7,
+            "missingRefused": 0,
+            "missingLastAction": {
+              "draw-ask": 7,
+              "dialog-reply": 1
+            },
+            "alternativeAlignments": {
+              "target": {
+                "missing": 8,
+                "wrong_value": 2,
+                "wrong_property": 2
+              },
+              "value": {
+                "missing": 8,
+                "wrong_target_and_value": 1,
+                "wrong_property": 2,
+                "wrong_value": 1
+              }
+            }
+          },
+          "priorAll": {
+            "n": 11,
+            "parents": 11,
+            "outcomes": {
+              "hit": 7,
+              "missing": 2,
+              "wrong_property": 1,
+              "wrong_value": 1
+            },
+            "callAlignment": {
+              "exact_call": 7,
+              "missing": 2,
+              "wrong_property": 1,
+              "wrong_value": 1
+            },
+            "literalByOrder": 7,
+            "hitByOtherCall": 0,
+            "incorrectWithAnotherGoalsValue": 0,
+            "noEditAtPosition": 2,
+            "missingAsked": 2,
+            "missingRefused": 0,
+            "missingLastAction": {
+              "draw-ask": 2
+            },
+            "alternativeAlignments": {
+              "target": {
+                "missing": 2,
+                "wrong_property": 1,
+                "wrong_value": 1
+              },
+              "value": {
+                "missing": 2,
+                "wrong_property": 1,
+                "wrong_value": 1
+              }
+            }
+          },
+          "priorAny": {
+            "n": 11,
+            "parents": 11,
+            "outcomes": {
+              "hit": 7,
+              "missing": 2,
+              "wrong_property": 1,
+              "wrong_value": 1
+            },
+            "callAlignment": {
+              "exact_call": 7,
+              "missing": 2,
+              "wrong_property": 1,
+              "wrong_value": 1
+            },
+            "literalByOrder": 7,
+            "hitByOtherCall": 0,
+            "incorrectWithAnotherGoalsValue": 0,
+            "noEditAtPosition": 2,
+            "missingAsked": 2,
+            "missingRefused": 0,
+            "missingLastAction": {
+              "draw-ask": 2
+            },
+            "alternativeAlignments": {
+              "target": {
+                "missing": 2,
+                "wrong_property": 1,
+                "wrong_value": 1
+              },
+              "value": {
+                "missing": 2,
+                "wrong_property": 1,
+                "wrong_value": 1
+              }
+            }
+          },
+          "priorStrict": {
+            "n": 11,
+            "parents": 11,
+            "outcomes": {
+              "hit": 7,
+              "missing": 2,
+              "wrong_property": 1,
+              "wrong_value": 1
+            },
+            "callAlignment": {
+              "exact_call": 7,
+              "missing": 2,
+              "wrong_property": 1,
+              "wrong_value": 1
+            },
+            "literalByOrder": 7,
+            "hitByOtherCall": 0,
+            "incorrectWithAnotherGoalsValue": 0,
+            "noEditAtPosition": 2,
+            "missingAsked": 2,
+            "missingRefused": 0,
+            "missingLastAction": {
+              "draw-ask": 2
+            },
+            "alternativeAlignments": {
+              "target": {
+                "missing": 2,
+                "wrong_property": 1,
+                "wrong_value": 1
+              },
+              "value": {
+                "missing": 2,
+                "wrong_property": 1,
+                "wrong_value": 1
+              }
+            }
+          }
+        },
+        "3": {
+          "all": {
+            "n": 10,
+            "parents": 10,
+            "outcomes": {
+              "hit": 4,
+              "missing": 4,
+              "wrong_value": 1,
+              "wrong_property": 1
+            },
+            "callAlignment": {
+              "exact_call": 4,
+              "missing": 4,
+              "wrong_value": 1,
+              "wrong_property": 1
+            },
+            "literalByOrder": 4,
+            "hitByOtherCall": 0,
+            "incorrectWithAnotherGoalsValue": 0,
+            "noEditAtPosition": 3,
+            "missingAsked": 3,
+            "missingRefused": 0,
+            "missingLastAction": {
+              "draw-ask": 3,
+              "draw-set": 1
+            },
+            "alternativeAlignments": {
+              "target": {
+                "missing": 4,
+                "wrong_value": 1,
+                "wrong_property": 1
+              },
+              "value": {
+                "missing": 4,
+                "wrong_value": 1,
+                "wrong_property": 1
+              }
+            }
+          },
+          "priorAll": {
+            "n": 4,
+            "parents": 4,
+            "outcomes": {
+              "hit": 2,
+              "wrong_property": 1,
+              "missing": 1
+            },
+            "callAlignment": {
+              "exact_call": 2,
+              "wrong_property": 1,
+              "missing": 1
+            },
+            "literalByOrder": 2,
+            "hitByOtherCall": 0,
+            "incorrectWithAnotherGoalsValue": 0,
+            "noEditAtPosition": 0,
+            "missingAsked": 0,
+            "missingRefused": 0,
+            "missingLastAction": {
+              "draw-set": 1
+            },
+            "alternativeAlignments": {
+              "target": {
+                "wrong_property": 1,
+                "missing": 1
+              },
+              "value": {
+                "wrong_property": 1,
+                "missing": 1
+              }
+            }
+          },
+          "priorAny": {
+            "n": 6,
+            "parents": 6,
+            "outcomes": {
+              "hit": 4,
+              "wrong_property": 1,
+              "missing": 1
+            },
+            "callAlignment": {
+              "exact_call": 4,
+              "wrong_property": 1,
+              "missing": 1
+            },
+            "literalByOrder": 4,
+            "hitByOtherCall": 0,
+            "incorrectWithAnotherGoalsValue": 0,
+            "noEditAtPosition": 0,
+            "missingAsked": 0,
+            "missingRefused": 0,
+            "missingLastAction": {
+              "draw-set": 1
+            },
+            "alternativeAlignments": {
+              "target": {
+                "wrong_property": 1,
+                "missing": 1
+              },
+              "value": {
+                "wrong_property": 1,
+                "missing": 1
+              }
+            }
+          },
+          "priorStrict": {
+            "n": 4,
+            "parents": 4,
+            "outcomes": {
+              "hit": 2,
+              "wrong_property": 1,
+              "missing": 1
+            },
+            "callAlignment": {
+              "exact_call": 2,
+              "wrong_property": 1,
+              "missing": 1
+            },
+            "literalByOrder": 2,
+            "hitByOtherCall": 0,
+            "incorrectWithAnotherGoalsValue": 0,
+            "noEditAtPosition": 0,
+            "missingAsked": 0,
+            "missingRefused": 0,
+            "missingLastAction": {
+              "draw-set": 1
+            },
+            "alternativeAlignments": {
+              "target": {
+                "wrong_property": 1,
+                "missing": 1
+              },
+              "value": {
+                "wrong_property": 1,
+                "missing": 1
+              }
+            }
+          }
+        }
+      },
+      "byAction": {
+        "background": {
+          "n": 11,
+          "parents": 11,
+          "outcomes": {
+            "hit": 5,
+            "missing": 3,
+            "wrong_property": 3
+          },
+          "callAlignment": {
+            "exact_call": 5,
+            "missing": 3,
+            "wrong_property": 3
+          },
+          "literalByOrder": 5,
+          "hitByOtherCall": 0,
+          "incorrectWithAnotherGoalsValue": 0,
+          "noEditAtPosition": 3,
+          "missingAsked": 2,
+          "missingRefused": 0,
+          "missingLastAction": {
+            "dialog-reply": 1,
+            "draw-ask": 2
+          },
+          "alternativeAlignments": {
+            "target": {
+              "missing": 3,
+              "wrong_property": 3
+            },
+            "value": {
+              "missing": 3,
+              "wrong_property": 3
+            }
+          }
+        },
+        "colour": {
+          "n": 12,
+          "parents": 11,
+          "outcomes": {
+            "hit": 8,
+            "missing": 4
+          },
+          "callAlignment": {
+            "exact_call": 8,
+            "missing": 4
+          },
+          "literalByOrder": 8,
+          "hitByOtherCall": 0,
+          "incorrectWithAnotherGoalsValue": 0,
+          "noEditAtPosition": 4,
+          "missingAsked": 3,
+          "missingRefused": 0,
+          "missingLastAction": {
+            "dialog-reply": 1,
+            "draw-ask": 3
+          },
+          "alternativeAlignments": {
+            "target": {
+              "missing": 4
+            },
+            "value": {
+              "missing": 4
+            }
+          }
+        },
+        "rename": {
+          "n": 14,
+          "parents": 13,
+          "outcomes": {
+            "missing": 7,
+            "wrong_value": 3,
+            "wrong_target_and_value": 1,
+            "hit": 3
+          },
+          "callAlignment": {
+            "missing": 7,
+            "wrong_value": 3,
+            "wrong_target_and_value": 1,
+            "exact_call": 3
+          },
+          "literalByOrder": 3,
+          "hitByOtherCall": 0,
+          "incorrectWithAnotherGoalsValue": 0,
+          "noEditAtPosition": 5,
+          "missingAsked": 5,
+          "missingRefused": 0,
+          "missingLastAction": {
+            "draw-ask": 5,
+            "draw-set": 2
+          },
+          "alternativeAlignments": {
+            "target": {
+              "missing": 7,
+              "wrong_value": 4
+            },
+            "value": {
+              "missing": 7,
+              "wrong_target": 1,
+              "wrong_target_and_value": 1,
+              "wrong_value": 2
+            }
+          }
+        },
+        "shape": {
+          "n": 13,
+          "parents": 12,
+          "outcomes": {
+            "hit": 7,
+            "missing": 5,
+            "wrong_property": 1
+          },
+          "callAlignment": {
+            "exact_call": 7,
+            "missing": 5,
+            "wrong_property": 1
+          },
+          "literalByOrder": 7,
+          "hitByOtherCall": 0,
+          "incorrectWithAnotherGoalsValue": 0,
+          "noEditAtPosition": 5,
+          "missingAsked": 5,
+          "missingRefused": 0,
+          "missingLastAction": {
+            "draw-ask": 5
+          },
+          "alternativeAlignments": {
+            "target": {
+              "missing": 5,
+              "wrong_property": 1
+            },
+            "value": {
+              "missing": 5,
+              "wrong_property": 1
+            }
+          }
+        }
+      }
+    },
+    "edits": {
+      "messages": 85,
+      "exact": 29,
+      "parents": 85,
+      "allVariantsExact": 29,
+      "someVariantsExact": 29,
+      "effects": {
+        "1": 27,
+        "0": 38,
+        "11": 3,
+        "10": 3,
+        "00": 4,
+        "111": 2,
+        "000": 4,
+        "101": 1,
+        "110": 2,
+        "011": 1
+      },
+      "completeEffectsNotExact": 3,
+      "noAttempts": 34,
+      "noAttemptsAsked": 20,
+      "asked": 27,
+      "refused": 6,
+      "emittedEdits": 79,
+      "unmatchedCalls": 15,
+      "messagesUnmatched": 10,
+      "extraState": 6,
+      "overRevision": 1,
+      "wrongRequestedField": 6,
+      "slots": {
+        "n": 115,
+        "parents": 85,
+        "outcomes": {
+          "hit": 50,
+          "missing": 51,
+          "wrong_value": 8,
+          "wrong_property": 5,
+          "wrong_target_and_value": 1
+        },
+        "callAlignment": {
+          "exact_call": 50,
+          "missing": 51,
+          "wrong_value": 8,
+          "wrong_property": 5,
+          "wrong_target_and_value": 1
+        },
+        "literalByOrder": 50,
+        "hitByOtherCall": 0,
+        "incorrectWithAnotherGoalsValue": 0,
+        "noEditAtPosition": 45,
+        "missingAsked": 30,
+        "missingRefused": 4,
+        "missingLastAction": {
+          "dialog-reply": 12,
+          "draw-ask": 30,
+          "draw-inspect": 2,
+          "draw-arrow": 3,
+          "draw-swap": 1,
+          "draw-select": 1,
+          "draw-set": 2
+        },
+        "alternativeAlignments": {
+          "target": {
+            "missing": 51,
+            "wrong_value": 9,
+            "wrong_property": 5
+          },
+          "value": {
+            "missing": 51,
+            "wrong_value": 7,
+            "wrong_property": 5,
+            "wrong_target": 1,
+            "wrong_target_and_value": 1
+          }
+        }
+      },
+      "position": {
+        "1": {
+          "all": {
+            "n": 85,
+            "parents": 85,
+            "outcomes": {
+              "hit": 38,
+              "missing": 39,
+              "wrong_value": 6,
+              "wrong_property": 2
+            },
+            "callAlignment": {
+              "exact_call": 38,
+              "missing": 39,
+              "wrong_value": 6,
+              "wrong_property": 2
+            },
+            "literalByOrder": 38,
+            "hitByOtherCall": 0,
+            "incorrectWithAnotherGoalsValue": 0,
+            "noEditAtPosition": 34,
+            "missingAsked": 20,
+            "missingRefused": 4,
+            "missingLastAction": {
+              "dialog-reply": 11,
+              "draw-ask": 20,
+              "draw-inspect": 2,
+              "draw-arrow": 3,
+              "draw-swap": 1,
+              "draw-select": 1,
+              "draw-set": 1
+            },
+            "alternativeAlignments": {
+              "target": {
+                "missing": 39,
+                "wrong_value": 6,
+                "wrong_property": 2
+              },
+              "value": {
+                "missing": 39,
+                "wrong_value": 5,
+                "wrong_property": 2,
+                "wrong_target": 1
+              }
+            }
+          }
+        },
+        "2": {
+          "all": {
+            "n": 20,
+            "parents": 20,
+            "outcomes": {
+              "hit": 8,
+              "missing": 8,
+              "wrong_target_and_value": 1,
+              "wrong_property": 2,
+              "wrong_value": 1
+            },
+            "callAlignment": {
+              "exact_call": 8,
+              "missing": 8,
+              "wrong_target_and_value": 1,
+              "wrong_property": 2,
+              "wrong_value": 1
+            },
+            "literalByOrder": 8,
+            "hitByOtherCall": 0,
+            "incorrectWithAnotherGoalsValue": 0,
+            "noEditAtPosition": 8,
+            "missingAsked": 7,
+            "missingRefused": 0,
+            "missingLastAction": {
+              "draw-ask": 7,
+              "dialog-reply": 1
+            },
+            "alternativeAlignments": {
+              "target": {
+                "missing": 8,
+                "wrong_value": 2,
+                "wrong_property": 2
+              },
+              "value": {
+                "missing": 8,
+                "wrong_target_and_value": 1,
+                "wrong_property": 2,
+                "wrong_value": 1
+              }
+            }
+          },
+          "priorAll": {
+            "n": 11,
+            "parents": 11,
+            "outcomes": {
+              "hit": 7,
+              "missing": 2,
+              "wrong_property": 1,
+              "wrong_value": 1
+            },
+            "callAlignment": {
+              "exact_call": 7,
+              "missing": 2,
+              "wrong_property": 1,
+              "wrong_value": 1
+            },
+            "literalByOrder": 7,
+            "hitByOtherCall": 0,
+            "incorrectWithAnotherGoalsValue": 0,
+            "noEditAtPosition": 2,
+            "missingAsked": 2,
+            "missingRefused": 0,
+            "missingLastAction": {
+              "draw-ask": 2
+            },
+            "alternativeAlignments": {
+              "target": {
+                "missing": 2,
+                "wrong_property": 1,
+                "wrong_value": 1
+              },
+              "value": {
+                "missing": 2,
+                "wrong_property": 1,
+                "wrong_value": 1
+              }
+            }
+          },
+          "priorAny": {
+            "n": 11,
+            "parents": 11,
+            "outcomes": {
+              "hit": 7,
+              "missing": 2,
+              "wrong_property": 1,
+              "wrong_value": 1
+            },
+            "callAlignment": {
+              "exact_call": 7,
+              "missing": 2,
+              "wrong_property": 1,
+              "wrong_value": 1
+            },
+            "literalByOrder": 7,
+            "hitByOtherCall": 0,
+            "incorrectWithAnotherGoalsValue": 0,
+            "noEditAtPosition": 2,
+            "missingAsked": 2,
+            "missingRefused": 0,
+            "missingLastAction": {
+              "draw-ask": 2
+            },
+            "alternativeAlignments": {
+              "target": {
+                "missing": 2,
+                "wrong_property": 1,
+                "wrong_value": 1
+              },
+              "value": {
+                "missing": 2,
+                "wrong_property": 1,
+                "wrong_value": 1
+              }
+            }
+          },
+          "priorStrict": {
+            "n": 11,
+            "parents": 11,
+            "outcomes": {
+              "hit": 7,
+              "missing": 2,
+              "wrong_property": 1,
+              "wrong_value": 1
+            },
+            "callAlignment": {
+              "exact_call": 7,
+              "missing": 2,
+              "wrong_property": 1,
+              "wrong_value": 1
+            },
+            "literalByOrder": 7,
+            "hitByOtherCall": 0,
+            "incorrectWithAnotherGoalsValue": 0,
+            "noEditAtPosition": 2,
+            "missingAsked": 2,
+            "missingRefused": 0,
+            "missingLastAction": {
+              "draw-ask": 2
+            },
+            "alternativeAlignments": {
+              "target": {
+                "missing": 2,
+                "wrong_property": 1,
+                "wrong_value": 1
+              },
+              "value": {
+                "missing": 2,
+                "wrong_property": 1,
+                "wrong_value": 1
+              }
+            }
+          }
+        },
+        "3": {
+          "all": {
+            "n": 10,
+            "parents": 10,
+            "outcomes": {
+              "hit": 4,
+              "missing": 4,
+              "wrong_value": 1,
+              "wrong_property": 1
+            },
+            "callAlignment": {
+              "exact_call": 4,
+              "missing": 4,
+              "wrong_value": 1,
+              "wrong_property": 1
+            },
+            "literalByOrder": 4,
+            "hitByOtherCall": 0,
+            "incorrectWithAnotherGoalsValue": 0,
+            "noEditAtPosition": 3,
+            "missingAsked": 3,
+            "missingRefused": 0,
+            "missingLastAction": {
+              "draw-ask": 3,
+              "draw-set": 1
+            },
+            "alternativeAlignments": {
+              "target": {
+                "missing": 4,
+                "wrong_value": 1,
+                "wrong_property": 1
+              },
+              "value": {
+                "missing": 4,
+                "wrong_value": 1,
+                "wrong_property": 1
+              }
+            }
+          },
+          "priorAll": {
+            "n": 4,
+            "parents": 4,
+            "outcomes": {
+              "hit": 2,
+              "wrong_property": 1,
+              "missing": 1
+            },
+            "callAlignment": {
+              "exact_call": 2,
+              "wrong_property": 1,
+              "missing": 1
+            },
+            "literalByOrder": 2,
+            "hitByOtherCall": 0,
+            "incorrectWithAnotherGoalsValue": 0,
+            "noEditAtPosition": 0,
+            "missingAsked": 0,
+            "missingRefused": 0,
+            "missingLastAction": {
+              "draw-set": 1
+            },
+            "alternativeAlignments": {
+              "target": {
+                "wrong_property": 1,
+                "missing": 1
+              },
+              "value": {
+                "wrong_property": 1,
+                "missing": 1
+              }
+            }
+          },
+          "priorAny": {
+            "n": 6,
+            "parents": 6,
+            "outcomes": {
+              "hit": 4,
+              "wrong_property": 1,
+              "missing": 1
+            },
+            "callAlignment": {
+              "exact_call": 4,
+              "wrong_property": 1,
+              "missing": 1
+            },
+            "literalByOrder": 4,
+            "hitByOtherCall": 0,
+            "incorrectWithAnotherGoalsValue": 0,
+            "noEditAtPosition": 0,
+            "missingAsked": 0,
+            "missingRefused": 0,
+            "missingLastAction": {
+              "draw-set": 1
+            },
+            "alternativeAlignments": {
+              "target": {
+                "wrong_property": 1,
+                "missing": 1
+              },
+              "value": {
+                "wrong_property": 1,
+                "missing": 1
+              }
+            }
+          },
+          "priorStrict": {
+            "n": 4,
+            "parents": 4,
+            "outcomes": {
+              "hit": 2,
+              "wrong_property": 1,
+              "missing": 1
+            },
+            "callAlignment": {
+              "exact_call": 2,
+              "wrong_property": 1,
+              "missing": 1
+            },
+            "literalByOrder": 2,
+            "hitByOtherCall": 0,
+            "incorrectWithAnotherGoalsValue": 0,
+            "noEditAtPosition": 0,
+            "missingAsked": 0,
+            "missingRefused": 0,
+            "missingLastAction": {
+              "draw-set": 1
+            },
+            "alternativeAlignments": {
+              "target": {
+                "wrong_property": 1,
+                "missing": 1
+              },
+              "value": {
+                "wrong_property": 1,
+                "missing": 1
+              }
+            }
+          }
+        }
+      },
+      "byAction": {
+        "background": {
+          "n": 26,
+          "parents": 26,
+          "outcomes": {
+            "hit": 11,
+            "missing": 10,
+            "wrong_value": 1,
+            "wrong_property": 4
+          },
+          "callAlignment": {
+            "exact_call": 11,
+            "missing": 10,
+            "wrong_value": 1,
+            "wrong_property": 4
+          },
+          "literalByOrder": 11,
+          "hitByOtherCall": 0,
+          "incorrectWithAnotherGoalsValue": 0,
+          "noEditAtPosition": 9,
+          "missingAsked": 5,
+          "missingRefused": 1,
+          "missingLastAction": {
+            "draw-ask": 5,
+            "dialog-reply": 4,
+            "draw-arrow": 1
+          },
+          "alternativeAlignments": {
+            "target": {
+              "missing": 10,
+              "wrong_value": 1,
+              "wrong_property": 4
+            },
+            "value": {
+              "missing": 10,
+              "wrong_value": 1,
+              "wrong_property": 4
+            }
+          }
+        },
+        "colour": {
+          "n": 27,
+          "parents": 26,
+          "outcomes": {
+            "hit": 14,
+            "missing": 12,
+            "wrong_value": 1
+          },
+          "callAlignment": {
+            "exact_call": 14,
+            "missing": 12,
+            "wrong_value": 1
+          },
+          "literalByOrder": 14,
+          "hitByOtherCall": 0,
+          "incorrectWithAnotherGoalsValue": 0,
+          "noEditAtPosition": 12,
+          "missingAsked": 7,
+          "missingRefused": 0,
+          "missingLastAction": {
+            "dialog-reply": 4,
+            "draw-ask": 7,
+            "draw-inspect": 1
+          },
+          "alternativeAlignments": {
+            "target": {
+              "missing": 12,
+              "wrong_value": 1
+            },
+            "value": {
+              "missing": 12,
+              "wrong_value": 1
+            }
+          }
+        },
+        "rename": {
+          "n": 34,
+          "parents": 33,
+          "outcomes": {
+            "hit": 10,
+            "missing": 17,
+            "wrong_value": 6,
+            "wrong_target_and_value": 1
+          },
+          "callAlignment": {
+            "exact_call": 10,
+            "missing": 17,
+            "wrong_value": 6,
+            "wrong_target_and_value": 1
+          },
+          "literalByOrder": 10,
+          "hitByOtherCall": 0,
+          "incorrectWithAnotherGoalsValue": 0,
+          "noEditAtPosition": 15,
+          "missingAsked": 12,
+          "missingRefused": 0,
+          "missingLastAction": {
+            "draw-select": 1,
+            "draw-ask": 12,
+            "dialog-reply": 2,
+            "draw-set": 2
+          },
+          "alternativeAlignments": {
+            "target": {
+              "missing": 17,
+              "wrong_value": 7
+            },
+            "value": {
+              "missing": 17,
+              "wrong_value": 5,
+              "wrong_target": 1,
+              "wrong_target_and_value": 1
+            }
+          }
+        },
+        "shape": {
+          "n": 28,
+          "parents": 27,
+          "outcomes": {
+            "missing": 12,
+            "hit": 15,
+            "wrong_property": 1
+          },
+          "callAlignment": {
+            "missing": 12,
+            "exact_call": 15,
+            "wrong_property": 1
+          },
+          "literalByOrder": 15,
+          "hitByOtherCall": 0,
+          "incorrectWithAnotherGoalsValue": 0,
+          "noEditAtPosition": 9,
+          "missingAsked": 6,
+          "missingRefused": 3,
+          "missingLastAction": {
+            "draw-arrow": 2,
+            "draw-inspect": 1,
+            "dialog-reply": 2,
+            "draw-ask": 6,
+            "draw-swap": 1
+          },
+          "alternativeAlignments": {
+            "target": {
+              "missing": 12,
+              "wrong_property": 1
+            },
+            "value": {
+              "missing": 12,
+              "wrong_property": 1
+            }
+          }
+        }
+      }
+    },
+    "controls": {
+      "total": 15,
+      "types": {
+        "remark": 9,
+        "ambiguous": 6
+      },
+      "exact": null,
+      "changed": 1,
+      "asked": 6
+    }
+  },
+  "order74": {
+    "goals1": {
+      "messages": 65,
+      "exact": 35,
+      "parents": 65,
+      "allVariantsExact": 35,
+      "someVariantsExact": 35,
+      "effects": {
+        "1": 36,
+        "0": 29
+      },
+      "completeEffectsNotExact": 1,
+      "noAttempts": 22,
+      "noAttemptsAsked": 17,
+      "asked": 18,
+      "refused": 2,
+      "emittedEdits": 46,
+      "unmatchedCalls": 4,
+      "messagesUnmatched": 3,
+      "extraState": 2,
+      "overRevision": 0,
+      "wrongRequestedField": 4,
+      "slots": {
+        "n": 65,
+        "parents": 65,
+        "outcomes": {
+          "hit": 36,
+          "missing": 23,
+          "wrong_property": 1,
+          "wrong_value": 5
+        },
+        "callAlignment": {
+          "exact_call": 36,
+          "missing": 23,
+          "wrong_property": 1,
+          "wrong_value": 5
+        },
+        "literalByOrder": 36,
+        "hitByOtherCall": 0,
+        "incorrectWithAnotherGoalsValue": 0,
+        "noEditAtPosition": 22,
+        "missingAsked": 17,
+        "missingRefused": 0,
+        "missingLastAction": {
+          "draw-ask": 17,
+          "dialog-reply": 4,
+          "draw-rename": 1,
+          "draw-count": 1
+        },
+        "alternativeAlignments": {
+          "target": {
+            "missing": 23,
+            "wrong_property": 1,
+            "wrong_value": 5
+          },
+          "value": {
+            "missing": 23,
+            "wrong_property": 1,
+            "wrong_value": 5
+          }
+        }
+      },
+      "position": {
+        "1": {
+          "all": {
+            "n": 65,
+            "parents": 65,
+            "outcomes": {
+              "hit": 36,
+              "missing": 23,
+              "wrong_property": 1,
+              "wrong_value": 5
+            },
+            "callAlignment": {
+              "exact_call": 36,
+              "missing": 23,
+              "wrong_property": 1,
+              "wrong_value": 5
+            },
+            "literalByOrder": 36,
+            "hitByOtherCall": 0,
+            "incorrectWithAnotherGoalsValue": 0,
+            "noEditAtPosition": 22,
+            "missingAsked": 17,
+            "missingRefused": 0,
+            "missingLastAction": {
+              "draw-ask": 17,
+              "dialog-reply": 4,
+              "draw-rename": 1,
+              "draw-count": 1
+            },
+            "alternativeAlignments": {
+              "target": {
+                "missing": 23,
+                "wrong_property": 1,
+                "wrong_value": 5
+              },
+              "value": {
+                "missing": 23,
+                "wrong_property": 1,
+                "wrong_value": 5
+              }
+            }
+          }
+        }
+      },
+      "byAction": {
+        "background": {
+          "n": 15,
+          "parents": 15,
+          "outcomes": {
+            "hit": 7,
+            "missing": 6,
+            "wrong_property": 1,
+            "wrong_value": 1
+          },
+          "callAlignment": {
+            "exact_call": 7,
+            "missing": 6,
+            "wrong_property": 1,
+            "wrong_value": 1
+          },
+          "literalByOrder": 7,
+          "hitByOtherCall": 0,
+          "incorrectWithAnotherGoalsValue": 0,
+          "noEditAtPosition": 6,
+          "missingAsked": 6,
+          "missingRefused": 0,
+          "missingLastAction": {
+            "draw-ask": 6
+          },
+          "alternativeAlignments": {
+            "target": {
+              "missing": 6,
+              "wrong_property": 1,
+              "wrong_value": 1
+            },
+            "value": {
+              "missing": 6,
+              "wrong_property": 1,
+              "wrong_value": 1
+            }
+          }
+        },
+        "colour": {
+          "n": 15,
+          "parents": 15,
+          "outcomes": {
+            "hit": 10,
+            "missing": 5
+          },
+          "callAlignment": {
+            "exact_call": 10,
+            "missing": 5
+          },
+          "literalByOrder": 10,
+          "hitByOtherCall": 0,
+          "incorrectWithAnotherGoalsValue": 0,
+          "noEditAtPosition": 5,
+          "missingAsked": 4,
+          "missingRefused": 0,
+          "missingLastAction": {
+            "draw-ask": 4,
+            "dialog-reply": 1
+          },
+          "alternativeAlignments": {
+            "target": {
+              "missing": 5
+            },
+            "value": {
+              "missing": 5
+            }
+          }
+        },
+        "rename": {
+          "n": 20,
+          "parents": 20,
+          "outcomes": {
+            "missing": 8,
+            "wrong_value": 4,
+            "hit": 8
+          },
+          "callAlignment": {
+            "missing": 8,
+            "wrong_value": 4,
+            "exact_call": 8
+          },
+          "literalByOrder": 8,
+          "hitByOtherCall": 0,
+          "incorrectWithAnotherGoalsValue": 0,
+          "noEditAtPosition": 8,
+          "missingAsked": 5,
+          "missingRefused": 0,
+          "missingLastAction": {
+            "draw-ask": 5,
+            "dialog-reply": 3
+          },
+          "alternativeAlignments": {
+            "target": {
+              "missing": 8,
+              "wrong_value": 4
+            },
+            "value": {
+              "missing": 8,
+              "wrong_value": 4
+            }
+          }
+        },
+        "shape": {
+          "n": 15,
+          "parents": 15,
+          "outcomes": {
+            "missing": 4,
+            "hit": 11
+          },
+          "callAlignment": {
+            "missing": 4,
+            "exact_call": 11
+          },
+          "literalByOrder": 11,
+          "hitByOtherCall": 0,
+          "incorrectWithAnotherGoalsValue": 0,
+          "noEditAtPosition": 3,
+          "missingAsked": 2,
+          "missingRefused": 0,
+          "missingLastAction": {
+            "draw-rename": 1,
+            "draw-ask": 2,
+            "draw-count": 1
+          },
+          "alternativeAlignments": {
+            "target": {
+              "missing": 4
+            },
+            "value": {
+              "missing": 4
+            }
+          }
+        }
+      }
+    },
+    "goals2": {
+      "messages": 10,
+      "exact": 5,
+      "parents": 10,
+      "allVariantsExact": 5,
+      "someVariantsExact": 5,
+      "effects": {
+        "11": 6,
+        "10": 3,
+        "00": 1
+      },
+      "completeEffectsNotExact": 1,
+      "noAttempts": 0,
+      "noAttemptsAsked": 0,
+      "asked": 1,
+      "refused": 1,
+      "emittedEdits": 19,
+      "unmatchedCalls": 2,
+      "messagesUnmatched": 2,
+      "extraState": 1,
+      "overRevision": 1,
+      "wrongRequestedField": 1,
+      "slots": {
+        "n": 20,
+        "parents": 10,
+        "outcomes": {
+          "hit": 15,
+          "wrong_value": 2,
+          "missing": 3
+        },
+        "callAlignment": {
+          "exact_call": 15,
+          "wrong_value": 2,
+          "missing": 3
+        },
+        "literalByOrder": 14,
+        "hitByOtherCall": 0,
+        "incorrectWithAnotherGoalsValue": 1,
+        "noEditAtPosition": 3,
+        "missingAsked": 1,
+        "missingRefused": 0,
+        "missingLastAction": {
+          "draw-set": 2,
+          "draw-ask": 1
+        },
+        "alternativeAlignments": {
+          "target": {
+            "wrong_value": 2,
+            "missing": 3
+          },
+          "value": {
+            "wrong_value": 1,
+            "missing": 3,
+            "wrong_target": 1
+          }
+        }
+      },
+      "position": {
+        "1": {
+          "all": {
+            "n": 10,
+            "parents": 10,
+            "outcomes": {
+              "hit": 9,
+              "wrong_value": 1
+            },
+            "callAlignment": {
+              "exact_call": 9,
+              "wrong_value": 1
+            },
+            "literalByOrder": 9,
+            "hitByOtherCall": 0,
+            "incorrectWithAnotherGoalsValue": 1,
+            "noEditAtPosition": 0,
+            "missingAsked": 0,
+            "missingRefused": 0,
+            "missingLastAction": {},
+            "alternativeAlignments": {
+              "target": {
+                "wrong_value": 1
+              },
+              "value": {
+                "missing": 1
+              }
+            }
+          }
+        },
+        "2": {
+          "all": {
+            "n": 10,
+            "parents": 10,
+            "outcomes": {
+              "hit": 6,
+              "wrong_value": 1,
+              "missing": 3
+            },
+            "callAlignment": {
+              "exact_call": 6,
+              "wrong_value": 1,
+              "missing": 3
+            },
+            "literalByOrder": 5,
+            "hitByOtherCall": 0,
+            "incorrectWithAnotherGoalsValue": 0,
+            "noEditAtPosition": 3,
+            "missingAsked": 1,
+            "missingRefused": 0,
+            "missingLastAction": {
+              "draw-set": 2,
+              "draw-ask": 1
+            },
+            "alternativeAlignments": {
+              "target": {
+                "wrong_value": 1,
+                "missing": 3
+              },
+              "value": {
+                "wrong_value": 1,
+                "missing": 2,
+                "wrong_target": 1
+              }
+            }
+          },
+          "priorAll": {
+            "n": 9,
+            "parents": 9,
+            "outcomes": {
+              "hit": 6,
+              "wrong_value": 1,
+              "missing": 2
+            },
+            "callAlignment": {
+              "exact_call": 6,
+              "wrong_value": 1,
+              "missing": 2
+            },
+            "literalByOrder": 5,
+            "hitByOtherCall": 0,
+            "incorrectWithAnotherGoalsValue": 0,
+            "noEditAtPosition": 2,
+            "missingAsked": 1,
+            "missingRefused": 0,
+            "missingLastAction": {
+              "draw-set": 1,
+              "draw-ask": 1
+            },
+            "alternativeAlignments": {
+              "target": {
+                "wrong_value": 1,
+                "missing": 2
+              },
+              "value": {
+                "wrong_value": 1,
+                "missing": 2
+              }
+            }
+          },
+          "priorAny": {
+            "n": 9,
+            "parents": 9,
+            "outcomes": {
+              "hit": 6,
+              "wrong_value": 1,
+              "missing": 2
+            },
+            "callAlignment": {
+              "exact_call": 6,
+              "wrong_value": 1,
+              "missing": 2
+            },
+            "literalByOrder": 5,
+            "hitByOtherCall": 0,
+            "incorrectWithAnotherGoalsValue": 0,
+            "noEditAtPosition": 2,
+            "missingAsked": 1,
+            "missingRefused": 0,
+            "missingLastAction": {
+              "draw-set": 1,
+              "draw-ask": 1
+            },
+            "alternativeAlignments": {
+              "target": {
+                "wrong_value": 1,
+                "missing": 2
+              },
+              "value": {
+                "wrong_value": 1,
+                "missing": 2
+              }
+            }
+          },
+          "priorStrict": {
+            "n": 9,
+            "parents": 9,
+            "outcomes": {
+              "hit": 6,
+              "wrong_value": 1,
+              "missing": 2
+            },
+            "callAlignment": {
+              "exact_call": 6,
+              "wrong_value": 1,
+              "missing": 2
+            },
+            "literalByOrder": 5,
+            "hitByOtherCall": 0,
+            "incorrectWithAnotherGoalsValue": 0,
+            "noEditAtPosition": 2,
+            "missingAsked": 1,
+            "missingRefused": 0,
+            "missingLastAction": {
+              "draw-set": 1,
+              "draw-ask": 1
+            },
+            "alternativeAlignments": {
+              "target": {
+                "wrong_value": 1,
+                "missing": 2
+              },
+              "value": {
+                "wrong_value": 1,
+                "missing": 2
+              }
+            }
+          }
+        }
+      },
+      "byAction": {
+        "background": {
+          "n": 5,
+          "parents": 5,
+          "outcomes": {
+            "hit": 5
+          },
+          "callAlignment": {
+            "exact_call": 5
+          },
+          "literalByOrder": 4,
+          "hitByOtherCall": 0,
+          "incorrectWithAnotherGoalsValue": 0,
+          "noEditAtPosition": 0,
+          "missingAsked": 0,
+          "missingRefused": 0,
+          "missingLastAction": {},
+          "alternativeAlignments": {
+            "target": {},
+            "value": {}
+          }
+        },
+        "colour": {
+          "n": 5,
+          "parents": 4,
+          "outcomes": {
+            "hit": 4,
+            "missing": 1
+          },
+          "callAlignment": {
+            "exact_call": 4,
+            "missing": 1
+          },
+          "literalByOrder": 4,
+          "hitByOtherCall": 0,
+          "incorrectWithAnotherGoalsValue": 0,
+          "noEditAtPosition": 1,
+          "missingAsked": 0,
+          "missingRefused": 0,
+          "missingLastAction": {
+            "draw-set": 1
+          },
+          "alternativeAlignments": {
+            "target": {
+              "missing": 1
+            },
+            "value": {
+              "missing": 1
+            }
+          }
+        },
+        "rename": {
+          "n": 5,
+          "parents": 4,
+          "outcomes": {
+            "wrong_value": 1,
+            "hit": 3,
+            "missing": 1
+          },
+          "callAlignment": {
+            "wrong_value": 1,
+            "exact_call": 3,
+            "missing": 1
+          },
+          "literalByOrder": 3,
+          "hitByOtherCall": 0,
+          "incorrectWithAnotherGoalsValue": 0,
+          "noEditAtPosition": 1,
+          "missingAsked": 1,
+          "missingRefused": 0,
+          "missingLastAction": {
+            "draw-ask": 1
+          },
+          "alternativeAlignments": {
+            "target": {
+              "wrong_value": 1,
+              "missing": 1
+            },
+            "value": {
+              "wrong_value": 1,
+              "missing": 1
+            }
+          }
+        },
+        "shape": {
+          "n": 5,
+          "parents": 4,
+          "outcomes": {
+            "hit": 3,
+            "wrong_value": 1,
+            "missing": 1
+          },
+          "callAlignment": {
+            "exact_call": 3,
+            "wrong_value": 1,
+            "missing": 1
+          },
+          "literalByOrder": 3,
+          "hitByOtherCall": 0,
+          "incorrectWithAnotherGoalsValue": 1,
+          "noEditAtPosition": 1,
+          "missingAsked": 0,
+          "missingRefused": 0,
+          "missingLastAction": {
+            "draw-set": 1
+          },
+          "alternativeAlignments": {
+            "target": {
+              "wrong_value": 1,
+              "missing": 1
+            },
+            "value": {
+              "missing": 1,
+              "wrong_target": 1
+            }
+          }
+        }
+      }
+    },
+    "goals3": {
+      "messages": 10,
+      "exact": 4,
+      "parents": 10,
+      "allVariantsExact": 4,
+      "someVariantsExact": 4,
+      "effects": {
+        "111": 4,
+        "100": 2,
+        "000": 3,
+        "011": 1
+      },
+      "completeEffectsNotExact": 0,
+      "noAttempts": 1,
+      "noAttemptsAsked": 1,
+      "asked": 1,
+      "refused": 2,
+      "emittedEdits": 26,
+      "unmatchedCalls": 3,
+      "messagesUnmatched": 3,
+      "extraState": 2,
+      "overRevision": 0,
+      "wrongRequestedField": 0,
+      "slots": {
+        "n": 30,
+        "parents": 10,
+        "outcomes": {
+          "hit": 16,
+          "wrong_target": 4,
+          "missing": 7,
+          "wrong_property": 1,
+          "wrong_target_and_value": 2
+        },
+        "callAlignment": {
+          "exact_call": 16,
+          "wrong_target": 4,
+          "missing": 7,
+          "wrong_property": 1,
+          "wrong_target_and_value": 2
+        },
+        "literalByOrder": 16,
+        "hitByOtherCall": 0,
+        "incorrectWithAnotherGoalsValue": 0,
+        "noEditAtPosition": 4,
+        "missingAsked": 3,
+        "missingRefused": 2,
+        "missingLastAction": {
+          "draw-set": 4,
+          "draw-ask": 3
+        },
+        "alternativeAlignments": {
+          "target": {
+            "wrong_target": 4,
+            "missing": 7,
+            "wrong_property": 1,
+            "wrong_target_and_value": 2
+          },
+          "value": {
+            "wrong_target": 4,
+            "missing": 7,
+            "wrong_property": 1,
+            "wrong_target_and_value": 2
+          }
+        }
+      },
+      "position": {
+        "1": {
+          "all": {
+            "n": 10,
+            "parents": 10,
+            "outcomes": {
+              "hit": 6,
+              "wrong_target": 1,
+              "missing": 2,
+              "wrong_target_and_value": 1
+            },
+            "callAlignment": {
+              "exact_call": 6,
+              "wrong_target": 1,
+              "missing": 2,
+              "wrong_target_and_value": 1
+            },
+            "literalByOrder": 6,
+            "hitByOtherCall": 0,
+            "incorrectWithAnotherGoalsValue": 0,
+            "noEditAtPosition": 1,
+            "missingAsked": 1,
+            "missingRefused": 0,
+            "missingLastAction": {
+              "draw-set": 1,
+              "draw-ask": 1
+            },
+            "alternativeAlignments": {
+              "target": {
+                "wrong_target": 1,
+                "missing": 2,
+                "wrong_target_and_value": 1
+              },
+              "value": {
+                "wrong_target": 1,
+                "missing": 2,
+                "wrong_target_and_value": 1
+              }
+            }
+          }
+        },
+        "2": {
+          "all": {
+            "n": 10,
+            "parents": 10,
+            "outcomes": {
+              "hit": 5,
+              "wrong_target": 2,
+              "wrong_property": 1,
+              "wrong_target_and_value": 1,
+              "missing": 1
+            },
+            "callAlignment": {
+              "exact_call": 5,
+              "wrong_target": 2,
+              "wrong_property": 1,
+              "wrong_target_and_value": 1,
+              "missing": 1
+            },
+            "literalByOrder": 5,
+            "hitByOtherCall": 0,
+            "incorrectWithAnotherGoalsValue": 0,
+            "noEditAtPosition": 1,
+            "missingAsked": 1,
+            "missingRefused": 0,
+            "missingLastAction": {
+              "draw-ask": 1
+            },
+            "alternativeAlignments": {
+              "target": {
+                "wrong_target": 2,
+                "wrong_property": 1,
+                "wrong_target_and_value": 1,
+                "missing": 1
+              },
+              "value": {
+                "wrong_target": 2,
+                "wrong_property": 1,
+                "wrong_target_and_value": 1,
+                "missing": 1
+              }
+            }
+          },
+          "priorAll": {
+            "n": 6,
+            "parents": 6,
+            "outcomes": {
+              "hit": 4,
+              "wrong_target": 2
+            },
+            "callAlignment": {
+              "exact_call": 4,
+              "wrong_target": 2
+            },
+            "literalByOrder": 4,
+            "hitByOtherCall": 0,
+            "incorrectWithAnotherGoalsValue": 0,
+            "noEditAtPosition": 0,
+            "missingAsked": 0,
+            "missingRefused": 0,
+            "missingLastAction": {},
+            "alternativeAlignments": {
+              "target": {
+                "wrong_target": 2
+              },
+              "value": {
+                "wrong_target": 2
+              }
+            }
+          },
+          "priorAny": {
+            "n": 6,
+            "parents": 6,
+            "outcomes": {
+              "hit": 4,
+              "wrong_target": 2
+            },
+            "callAlignment": {
+              "exact_call": 4,
+              "wrong_target": 2
+            },
+            "literalByOrder": 4,
+            "hitByOtherCall": 0,
+            "incorrectWithAnotherGoalsValue": 0,
+            "noEditAtPosition": 0,
+            "missingAsked": 0,
+            "missingRefused": 0,
+            "missingLastAction": {},
+            "alternativeAlignments": {
+              "target": {
+                "wrong_target": 2
+              },
+              "value": {
+                "wrong_target": 2
+              }
+            }
+          },
+          "priorStrict": {
+            "n": 6,
+            "parents": 6,
+            "outcomes": {
+              "hit": 4,
+              "wrong_target": 2
+            },
+            "callAlignment": {
+              "exact_call": 4,
+              "wrong_target": 2
+            },
+            "literalByOrder": 4,
+            "hitByOtherCall": 0,
+            "incorrectWithAnotherGoalsValue": 0,
+            "noEditAtPosition": 0,
+            "missingAsked": 0,
+            "missingRefused": 0,
+            "missingLastAction": {},
+            "alternativeAlignments": {
+              "target": {
+                "wrong_target": 2
+              },
+              "value": {
+                "wrong_target": 2
+              }
+            }
+          }
+        },
+        "3": {
+          "all": {
+            "n": 10,
+            "parents": 10,
+            "outcomes": {
+              "hit": 5,
+              "missing": 4,
+              "wrong_target": 1
+            },
+            "callAlignment": {
+              "exact_call": 5,
+              "missing": 4,
+              "wrong_target": 1
+            },
+            "literalByOrder": 5,
+            "hitByOtherCall": 0,
+            "incorrectWithAnotherGoalsValue": 0,
+            "noEditAtPosition": 2,
+            "missingAsked": 1,
+            "missingRefused": 2,
+            "missingLastAction": {
+              "draw-set": 3,
+              "draw-ask": 1
+            },
+            "alternativeAlignments": {
+              "target": {
+                "missing": 4,
+                "wrong_target": 1
+              },
+              "value": {
+                "missing": 4,
+                "wrong_target": 1
+              }
+            }
+          },
+          "priorAll": {
+            "n": 4,
+            "parents": 4,
+            "outcomes": {
+              "hit": 4
+            },
+            "callAlignment": {
+              "exact_call": 4
+            },
+            "literalByOrder": 4,
+            "hitByOtherCall": 0,
+            "incorrectWithAnotherGoalsValue": 0,
+            "noEditAtPosition": 0,
+            "missingAsked": 0,
+            "missingRefused": 0,
+            "missingLastAction": {},
+            "alternativeAlignments": {
+              "target": {},
+              "value": {}
+            }
+          },
+          "priorAny": {
+            "n": 7,
+            "parents": 7,
+            "outcomes": {
+              "hit": 5,
+              "missing": 2
+            },
+            "callAlignment": {
+              "exact_call": 5,
+              "missing": 2
+            },
+            "literalByOrder": 5,
+            "hitByOtherCall": 0,
+            "incorrectWithAnotherGoalsValue": 0,
+            "noEditAtPosition": 0,
+            "missingAsked": 0,
+            "missingRefused": 1,
+            "missingLastAction": {
+              "draw-set": 2
+            },
+            "alternativeAlignments": {
+              "target": {
+                "missing": 2
+              },
+              "value": {
+                "missing": 2
+              }
+            }
+          },
+          "priorStrict": {
+            "n": 4,
+            "parents": 4,
+            "outcomes": {
+              "hit": 4
+            },
+            "callAlignment": {
+              "exact_call": 4
+            },
+            "literalByOrder": 4,
+            "hitByOtherCall": 0,
+            "incorrectWithAnotherGoalsValue": 0,
+            "noEditAtPosition": 0,
+            "missingAsked": 0,
+            "missingRefused": 0,
+            "missingLastAction": {},
+            "alternativeAlignments": {
+              "target": {},
+              "value": {}
+            }
+          }
+        }
+      },
+      "byAction": {
+        "background": {
+          "n": 6,
+          "parents": 6,
+          "outcomes": {
+            "hit": 4,
+            "wrong_property": 1,
+            "wrong_target_and_value": 1
+          },
+          "callAlignment": {
+            "exact_call": 4,
+            "wrong_property": 1,
+            "wrong_target_and_value": 1
+          },
+          "literalByOrder": 4,
+          "hitByOtherCall": 0,
+          "incorrectWithAnotherGoalsValue": 0,
+          "noEditAtPosition": 0,
+          "missingAsked": 0,
+          "missingRefused": 0,
+          "missingLastAction": {},
+          "alternativeAlignments": {
+            "target": {
+              "wrong_property": 1,
+              "wrong_target_and_value": 1
+            },
+            "value": {
+              "wrong_property": 1,
+              "wrong_target_and_value": 1
+            }
+          }
+        },
+        "colour": {
+          "n": 7,
+          "parents": 7,
+          "outcomes": {
+            "hit": 3,
+            "wrong_target": 2,
+            "wrong_target_and_value": 1,
+            "missing": 1
+          },
+          "callAlignment": {
+            "exact_call": 3,
+            "wrong_target": 2,
+            "wrong_target_and_value": 1,
+            "missing": 1
+          },
+          "literalByOrder": 3,
+          "hitByOtherCall": 0,
+          "incorrectWithAnotherGoalsValue": 0,
+          "noEditAtPosition": 1,
+          "missingAsked": 1,
+          "missingRefused": 0,
+          "missingLastAction": {
+            "draw-ask": 1
+          },
+          "alternativeAlignments": {
+            "target": {
+              "wrong_target": 2,
+              "wrong_target_and_value": 1,
+              "missing": 1
+            },
+            "value": {
+              "wrong_target": 2,
+              "wrong_target_and_value": 1,
+              "missing": 1
+            }
+          }
+        },
+        "rename": {
+          "n": 9,
+          "parents": 9,
+          "outcomes": {
+            "missing": 5,
+            "hit": 3,
+            "wrong_target": 1
+          },
+          "callAlignment": {
+            "missing": 5,
+            "exact_call": 3,
+            "wrong_target": 1
+          },
+          "literalByOrder": 3,
+          "hitByOtherCall": 0,
+          "incorrectWithAnotherGoalsValue": 0,
+          "noEditAtPosition": 2,
+          "missingAsked": 1,
+          "missingRefused": 2,
+          "missingLastAction": {
+            "draw-set": 4,
+            "draw-ask": 1
+          },
+          "alternativeAlignments": {
+            "target": {
+              "missing": 5,
+              "wrong_target": 1
+            },
+            "value": {
+              "missing": 5,
+              "wrong_target": 1
+            }
+          }
+        },
+        "shape": {
+          "n": 8,
+          "parents": 8,
+          "outcomes": {
+            "hit": 6,
+            "wrong_target": 1,
+            "missing": 1
+          },
+          "callAlignment": {
+            "exact_call": 6,
+            "wrong_target": 1,
+            "missing": 1
+          },
+          "literalByOrder": 6,
+          "hitByOtherCall": 0,
+          "incorrectWithAnotherGoalsValue": 0,
+          "noEditAtPosition": 1,
+          "missingAsked": 1,
+          "missingRefused": 0,
+          "missingLastAction": {
+            "draw-ask": 1
+          },
+          "alternativeAlignments": {
+            "target": {
+              "wrong_target": 1,
+              "missing": 1
+            },
+            "value": {
+              "wrong_target": 1,
+              "missing": 1
+            }
+          }
+        }
+      }
+    },
+    "multi": {
+      "messages": 20,
+      "exact": 9,
+      "parents": 20,
+      "allVariantsExact": 9,
+      "someVariantsExact": 9,
+      "effects": {
+        "11": 6,
+        "10": 3,
+        "111": 4,
+        "100": 2,
+        "000": 3,
+        "011": 1,
+        "00": 1
+      },
+      "completeEffectsNotExact": 1,
+      "noAttempts": 1,
+      "noAttemptsAsked": 1,
+      "asked": 2,
+      "refused": 3,
+      "emittedEdits": 45,
+      "unmatchedCalls": 5,
+      "messagesUnmatched": 5,
+      "extraState": 3,
+      "overRevision": 1,
+      "wrongRequestedField": 1,
+      "slots": {
+        "n": 50,
+        "parents": 20,
+        "outcomes": {
+          "hit": 31,
+          "wrong_value": 2,
+          "missing": 10,
+          "wrong_target": 4,
+          "wrong_property": 1,
+          "wrong_target_and_value": 2
+        },
+        "callAlignment": {
+          "exact_call": 31,
+          "wrong_value": 2,
+          "missing": 10,
+          "wrong_target": 4,
+          "wrong_property": 1,
+          "wrong_target_and_value": 2
+        },
+        "literalByOrder": 30,
+        "hitByOtherCall": 0,
+        "incorrectWithAnotherGoalsValue": 1,
+        "noEditAtPosition": 7,
+        "missingAsked": 4,
+        "missingRefused": 2,
+        "missingLastAction": {
+          "draw-set": 6,
+          "draw-ask": 4
+        },
+        "alternativeAlignments": {
+          "target": {
+            "wrong_value": 2,
+            "missing": 10,
+            "wrong_target": 4,
+            "wrong_property": 1,
+            "wrong_target_and_value": 2
+          },
+          "value": {
+            "wrong_value": 1,
+            "missing": 10,
+            "wrong_target": 5,
+            "wrong_property": 1,
+            "wrong_target_and_value": 2
+          }
+        }
+      },
+      "position": {
+        "1": {
+          "all": {
+            "n": 20,
+            "parents": 20,
+            "outcomes": {
+              "hit": 15,
+              "wrong_target": 1,
+              "missing": 2,
+              "wrong_value": 1,
+              "wrong_target_and_value": 1
+            },
+            "callAlignment": {
+              "exact_call": 15,
+              "wrong_target": 1,
+              "missing": 2,
+              "wrong_value": 1,
+              "wrong_target_and_value": 1
+            },
+            "literalByOrder": 15,
+            "hitByOtherCall": 0,
+            "incorrectWithAnotherGoalsValue": 1,
+            "noEditAtPosition": 1,
+            "missingAsked": 1,
+            "missingRefused": 0,
+            "missingLastAction": {
+              "draw-set": 1,
+              "draw-ask": 1
+            },
+            "alternativeAlignments": {
+              "target": {
+                "wrong_target": 1,
+                "missing": 2,
+                "wrong_value": 1,
+                "wrong_target_and_value": 1
+              },
+              "value": {
+                "wrong_target": 1,
+                "missing": 3,
+                "wrong_target_and_value": 1
+              }
+            }
+          }
+        },
+        "2": {
+          "all": {
+            "n": 20,
+            "parents": 20,
+            "outcomes": {
+              "hit": 11,
+              "wrong_value": 1,
+              "missing": 4,
+              "wrong_target": 2,
+              "wrong_property": 1,
+              "wrong_target_and_value": 1
+            },
+            "callAlignment": {
+              "exact_call": 11,
+              "wrong_value": 1,
+              "missing": 4,
+              "wrong_target": 2,
+              "wrong_property": 1,
+              "wrong_target_and_value": 1
+            },
+            "literalByOrder": 10,
+            "hitByOtherCall": 0,
+            "incorrectWithAnotherGoalsValue": 0,
+            "noEditAtPosition": 4,
+            "missingAsked": 2,
+            "missingRefused": 0,
+            "missingLastAction": {
+              "draw-set": 2,
+              "draw-ask": 2
+            },
+            "alternativeAlignments": {
+              "target": {
+                "wrong_value": 1,
+                "missing": 4,
+                "wrong_target": 2,
+                "wrong_property": 1,
+                "wrong_target_and_value": 1
+              },
+              "value": {
+                "wrong_value": 1,
+                "missing": 3,
+                "wrong_target": 3,
+                "wrong_property": 1,
+                "wrong_target_and_value": 1
+              }
+            }
+          },
+          "priorAll": {
+            "n": 15,
+            "parents": 15,
+            "outcomes": {
+              "hit": 10,
+              "wrong_value": 1,
+              "missing": 2,
+              "wrong_target": 2
+            },
+            "callAlignment": {
+              "exact_call": 10,
+              "wrong_value": 1,
+              "missing": 2,
+              "wrong_target": 2
+            },
+            "literalByOrder": 9,
+            "hitByOtherCall": 0,
+            "incorrectWithAnotherGoalsValue": 0,
+            "noEditAtPosition": 2,
+            "missingAsked": 1,
+            "missingRefused": 0,
+            "missingLastAction": {
+              "draw-set": 1,
+              "draw-ask": 1
+            },
+            "alternativeAlignments": {
+              "target": {
+                "wrong_value": 1,
+                "missing": 2,
+                "wrong_target": 2
+              },
+              "value": {
+                "wrong_value": 1,
+                "missing": 2,
+                "wrong_target": 2
+              }
+            }
+          },
+          "priorAny": {
+            "n": 15,
+            "parents": 15,
+            "outcomes": {
+              "hit": 10,
+              "wrong_value": 1,
+              "missing": 2,
+              "wrong_target": 2
+            },
+            "callAlignment": {
+              "exact_call": 10,
+              "wrong_value": 1,
+              "missing": 2,
+              "wrong_target": 2
+            },
+            "literalByOrder": 9,
+            "hitByOtherCall": 0,
+            "incorrectWithAnotherGoalsValue": 0,
+            "noEditAtPosition": 2,
+            "missingAsked": 1,
+            "missingRefused": 0,
+            "missingLastAction": {
+              "draw-set": 1,
+              "draw-ask": 1
+            },
+            "alternativeAlignments": {
+              "target": {
+                "wrong_value": 1,
+                "missing": 2,
+                "wrong_target": 2
+              },
+              "value": {
+                "wrong_value": 1,
+                "missing": 2,
+                "wrong_target": 2
+              }
+            }
+          },
+          "priorStrict": {
+            "n": 15,
+            "parents": 15,
+            "outcomes": {
+              "hit": 10,
+              "wrong_value": 1,
+              "missing": 2,
+              "wrong_target": 2
+            },
+            "callAlignment": {
+              "exact_call": 10,
+              "wrong_value": 1,
+              "missing": 2,
+              "wrong_target": 2
+            },
+            "literalByOrder": 9,
+            "hitByOtherCall": 0,
+            "incorrectWithAnotherGoalsValue": 0,
+            "noEditAtPosition": 2,
+            "missingAsked": 1,
+            "missingRefused": 0,
+            "missingLastAction": {
+              "draw-set": 1,
+              "draw-ask": 1
+            },
+            "alternativeAlignments": {
+              "target": {
+                "wrong_value": 1,
+                "missing": 2,
+                "wrong_target": 2
+              },
+              "value": {
+                "wrong_value": 1,
+                "missing": 2,
+                "wrong_target": 2
+              }
+            }
+          }
+        },
+        "3": {
+          "all": {
+            "n": 10,
+            "parents": 10,
+            "outcomes": {
+              "hit": 5,
+              "missing": 4,
+              "wrong_target": 1
+            },
+            "callAlignment": {
+              "exact_call": 5,
+              "missing": 4,
+              "wrong_target": 1
+            },
+            "literalByOrder": 5,
+            "hitByOtherCall": 0,
+            "incorrectWithAnotherGoalsValue": 0,
+            "noEditAtPosition": 2,
+            "missingAsked": 1,
+            "missingRefused": 2,
+            "missingLastAction": {
+              "draw-set": 3,
+              "draw-ask": 1
+            },
+            "alternativeAlignments": {
+              "target": {
+                "missing": 4,
+                "wrong_target": 1
+              },
+              "value": {
+                "missing": 4,
+                "wrong_target": 1
+              }
+            }
+          },
+          "priorAll": {
+            "n": 4,
+            "parents": 4,
+            "outcomes": {
+              "hit": 4
+            },
+            "callAlignment": {
+              "exact_call": 4
+            },
+            "literalByOrder": 4,
+            "hitByOtherCall": 0,
+            "incorrectWithAnotherGoalsValue": 0,
+            "noEditAtPosition": 0,
+            "missingAsked": 0,
+            "missingRefused": 0,
+            "missingLastAction": {},
+            "alternativeAlignments": {
+              "target": {},
+              "value": {}
+            }
+          },
+          "priorAny": {
+            "n": 7,
+            "parents": 7,
+            "outcomes": {
+              "hit": 5,
+              "missing": 2
+            },
+            "callAlignment": {
+              "exact_call": 5,
+              "missing": 2
+            },
+            "literalByOrder": 5,
+            "hitByOtherCall": 0,
+            "incorrectWithAnotherGoalsValue": 0,
+            "noEditAtPosition": 0,
+            "missingAsked": 0,
+            "missingRefused": 1,
+            "missingLastAction": {
+              "draw-set": 2
+            },
+            "alternativeAlignments": {
+              "target": {
+                "missing": 2
+              },
+              "value": {
+                "missing": 2
+              }
+            }
+          },
+          "priorStrict": {
+            "n": 4,
+            "parents": 4,
+            "outcomes": {
+              "hit": 4
+            },
+            "callAlignment": {
+              "exact_call": 4
+            },
+            "literalByOrder": 4,
+            "hitByOtherCall": 0,
+            "incorrectWithAnotherGoalsValue": 0,
+            "noEditAtPosition": 0,
+            "missingAsked": 0,
+            "missingRefused": 0,
+            "missingLastAction": {},
+            "alternativeAlignments": {
+              "target": {},
+              "value": {}
+            }
+          }
+        }
+      },
+      "byAction": {
+        "background": {
+          "n": 11,
+          "parents": 11,
+          "outcomes": {
+            "hit": 9,
+            "wrong_property": 1,
+            "wrong_target_and_value": 1
+          },
+          "callAlignment": {
+            "exact_call": 9,
+            "wrong_property": 1,
+            "wrong_target_and_value": 1
+          },
+          "literalByOrder": 8,
+          "hitByOtherCall": 0,
+          "incorrectWithAnotherGoalsValue": 0,
+          "noEditAtPosition": 0,
+          "missingAsked": 0,
+          "missingRefused": 0,
+          "missingLastAction": {},
+          "alternativeAlignments": {
+            "target": {
+              "wrong_property": 1,
+              "wrong_target_and_value": 1
+            },
+            "value": {
+              "wrong_property": 1,
+              "wrong_target_and_value": 1
+            }
+          }
+        },
+        "colour": {
+          "n": 12,
+          "parents": 11,
+          "outcomes": {
+            "hit": 7,
+            "missing": 2,
+            "wrong_target": 2,
+            "wrong_target_and_value": 1
+          },
+          "callAlignment": {
+            "exact_call": 7,
+            "missing": 2,
+            "wrong_target": 2,
+            "wrong_target_and_value": 1
+          },
+          "literalByOrder": 7,
+          "hitByOtherCall": 0,
+          "incorrectWithAnotherGoalsValue": 0,
+          "noEditAtPosition": 2,
+          "missingAsked": 1,
+          "missingRefused": 0,
+          "missingLastAction": {
+            "draw-set": 1,
+            "draw-ask": 1
+          },
+          "alternativeAlignments": {
+            "target": {
+              "missing": 2,
+              "wrong_target": 2,
+              "wrong_target_and_value": 1
+            },
+            "value": {
+              "missing": 2,
+              "wrong_target": 2,
+              "wrong_target_and_value": 1
+            }
+          }
+        },
+        "rename": {
+          "n": 14,
+          "parents": 13,
+          "outcomes": {
+            "wrong_value": 1,
+            "hit": 6,
+            "missing": 6,
+            "wrong_target": 1
+          },
+          "callAlignment": {
+            "wrong_value": 1,
+            "exact_call": 6,
+            "missing": 6,
+            "wrong_target": 1
+          },
+          "literalByOrder": 6,
+          "hitByOtherCall": 0,
+          "incorrectWithAnotherGoalsValue": 0,
+          "noEditAtPosition": 3,
+          "missingAsked": 2,
+          "missingRefused": 2,
+          "missingLastAction": {
+            "draw-set": 4,
+            "draw-ask": 2
+          },
+          "alternativeAlignments": {
+            "target": {
+              "wrong_value": 1,
+              "missing": 6,
+              "wrong_target": 1
+            },
+            "value": {
+              "wrong_value": 1,
+              "missing": 6,
+              "wrong_target": 1
+            }
+          }
+        },
+        "shape": {
+          "n": 13,
+          "parents": 12,
+          "outcomes": {
+            "hit": 9,
+            "wrong_target": 1,
+            "wrong_value": 1,
+            "missing": 2
+          },
+          "callAlignment": {
+            "exact_call": 9,
+            "wrong_target": 1,
+            "wrong_value": 1,
+            "missing": 2
+          },
+          "literalByOrder": 9,
+          "hitByOtherCall": 0,
+          "incorrectWithAnotherGoalsValue": 1,
+          "noEditAtPosition": 2,
+          "missingAsked": 1,
+          "missingRefused": 0,
+          "missingLastAction": {
+            "draw-set": 1,
+            "draw-ask": 1
+          },
+          "alternativeAlignments": {
+            "target": {
+              "wrong_target": 1,
+              "wrong_value": 1,
+              "missing": 2
+            },
+            "value": {
+              "wrong_target": 2,
+              "missing": 2
+            }
+          }
+        }
+      }
+    },
+    "edits": {
+      "messages": 85,
+      "exact": 44,
+      "parents": 85,
+      "allVariantsExact": 44,
+      "someVariantsExact": 44,
+      "effects": {
+        "1": 36,
+        "0": 29,
+        "11": 6,
+        "10": 3,
+        "111": 4,
+        "100": 2,
+        "000": 3,
+        "011": 1,
+        "00": 1
+      },
+      "completeEffectsNotExact": 2,
+      "noAttempts": 23,
+      "noAttemptsAsked": 18,
+      "asked": 20,
+      "refused": 5,
+      "emittedEdits": 91,
+      "unmatchedCalls": 9,
+      "messagesUnmatched": 8,
+      "extraState": 5,
+      "overRevision": 1,
+      "wrongRequestedField": 5,
+      "slots": {
+        "n": 115,
+        "parents": 85,
+        "outcomes": {
+          "hit": 67,
+          "missing": 33,
+          "wrong_property": 2,
+          "wrong_value": 7,
+          "wrong_target": 4,
+          "wrong_target_and_value": 2
+        },
+        "callAlignment": {
+          "exact_call": 67,
+          "missing": 33,
+          "wrong_property": 2,
+          "wrong_value": 7,
+          "wrong_target": 4,
+          "wrong_target_and_value": 2
+        },
+        "literalByOrder": 66,
+        "hitByOtherCall": 0,
+        "incorrectWithAnotherGoalsValue": 1,
+        "noEditAtPosition": 29,
+        "missingAsked": 21,
+        "missingRefused": 2,
+        "missingLastAction": {
+          "draw-ask": 21,
+          "dialog-reply": 4,
+          "draw-rename": 1,
+          "draw-count": 1,
+          "draw-set": 6
+        },
+        "alternativeAlignments": {
+          "target": {
+            "missing": 33,
+            "wrong_property": 2,
+            "wrong_value": 7,
+            "wrong_target": 4,
+            "wrong_target_and_value": 2
+          },
+          "value": {
+            "missing": 33,
+            "wrong_property": 2,
+            "wrong_value": 6,
+            "wrong_target": 5,
+            "wrong_target_and_value": 2
+          }
+        }
+      },
+      "position": {
+        "1": {
+          "all": {
+            "n": 85,
+            "parents": 85,
+            "outcomes": {
+              "hit": 51,
+              "missing": 25,
+              "wrong_property": 1,
+              "wrong_value": 6,
+              "wrong_target": 1,
+              "wrong_target_and_value": 1
+            },
+            "callAlignment": {
+              "exact_call": 51,
+              "missing": 25,
+              "wrong_property": 1,
+              "wrong_value": 6,
+              "wrong_target": 1,
+              "wrong_target_and_value": 1
+            },
+            "literalByOrder": 51,
+            "hitByOtherCall": 0,
+            "incorrectWithAnotherGoalsValue": 1,
+            "noEditAtPosition": 23,
+            "missingAsked": 18,
+            "missingRefused": 0,
+            "missingLastAction": {
+              "draw-ask": 18,
+              "dialog-reply": 4,
+              "draw-rename": 1,
+              "draw-count": 1,
+              "draw-set": 1
+            },
+            "alternativeAlignments": {
+              "target": {
+                "missing": 25,
+                "wrong_property": 1,
+                "wrong_value": 6,
+                "wrong_target": 1,
+                "wrong_target_and_value": 1
+              },
+              "value": {
+                "missing": 26,
+                "wrong_property": 1,
+                "wrong_value": 5,
+                "wrong_target": 1,
+                "wrong_target_and_value": 1
+              }
+            }
+          }
+        },
+        "2": {
+          "all": {
+            "n": 20,
+            "parents": 20,
+            "outcomes": {
+              "hit": 11,
+              "wrong_value": 1,
+              "missing": 4,
+              "wrong_target": 2,
+              "wrong_property": 1,
+              "wrong_target_and_value": 1
+            },
+            "callAlignment": {
+              "exact_call": 11,
+              "wrong_value": 1,
+              "missing": 4,
+              "wrong_target": 2,
+              "wrong_property": 1,
+              "wrong_target_and_value": 1
+            },
+            "literalByOrder": 10,
+            "hitByOtherCall": 0,
+            "incorrectWithAnotherGoalsValue": 0,
+            "noEditAtPosition": 4,
+            "missingAsked": 2,
+            "missingRefused": 0,
+            "missingLastAction": {
+              "draw-set": 2,
+              "draw-ask": 2
+            },
+            "alternativeAlignments": {
+              "target": {
+                "wrong_value": 1,
+                "missing": 4,
+                "wrong_target": 2,
+                "wrong_property": 1,
+                "wrong_target_and_value": 1
+              },
+              "value": {
+                "wrong_value": 1,
+                "missing": 3,
+                "wrong_target": 3,
+                "wrong_property": 1,
+                "wrong_target_and_value": 1
+              }
+            }
+          },
+          "priorAll": {
+            "n": 15,
+            "parents": 15,
+            "outcomes": {
+              "hit": 10,
+              "wrong_value": 1,
+              "missing": 2,
+              "wrong_target": 2
+            },
+            "callAlignment": {
+              "exact_call": 10,
+              "wrong_value": 1,
+              "missing": 2,
+              "wrong_target": 2
+            },
+            "literalByOrder": 9,
+            "hitByOtherCall": 0,
+            "incorrectWithAnotherGoalsValue": 0,
+            "noEditAtPosition": 2,
+            "missingAsked": 1,
+            "missingRefused": 0,
+            "missingLastAction": {
+              "draw-set": 1,
+              "draw-ask": 1
+            },
+            "alternativeAlignments": {
+              "target": {
+                "wrong_value": 1,
+                "missing": 2,
+                "wrong_target": 2
+              },
+              "value": {
+                "wrong_value": 1,
+                "missing": 2,
+                "wrong_target": 2
+              }
+            }
+          },
+          "priorAny": {
+            "n": 15,
+            "parents": 15,
+            "outcomes": {
+              "hit": 10,
+              "wrong_value": 1,
+              "missing": 2,
+              "wrong_target": 2
+            },
+            "callAlignment": {
+              "exact_call": 10,
+              "wrong_value": 1,
+              "missing": 2,
+              "wrong_target": 2
+            },
+            "literalByOrder": 9,
+            "hitByOtherCall": 0,
+            "incorrectWithAnotherGoalsValue": 0,
+            "noEditAtPosition": 2,
+            "missingAsked": 1,
+            "missingRefused": 0,
+            "missingLastAction": {
+              "draw-set": 1,
+              "draw-ask": 1
+            },
+            "alternativeAlignments": {
+              "target": {
+                "wrong_value": 1,
+                "missing": 2,
+                "wrong_target": 2
+              },
+              "value": {
+                "wrong_value": 1,
+                "missing": 2,
+                "wrong_target": 2
+              }
+            }
+          },
+          "priorStrict": {
+            "n": 15,
+            "parents": 15,
+            "outcomes": {
+              "hit": 10,
+              "wrong_value": 1,
+              "missing": 2,
+              "wrong_target": 2
+            },
+            "callAlignment": {
+              "exact_call": 10,
+              "wrong_value": 1,
+              "missing": 2,
+              "wrong_target": 2
+            },
+            "literalByOrder": 9,
+            "hitByOtherCall": 0,
+            "incorrectWithAnotherGoalsValue": 0,
+            "noEditAtPosition": 2,
+            "missingAsked": 1,
+            "missingRefused": 0,
+            "missingLastAction": {
+              "draw-set": 1,
+              "draw-ask": 1
+            },
+            "alternativeAlignments": {
+              "target": {
+                "wrong_value": 1,
+                "missing": 2,
+                "wrong_target": 2
+              },
+              "value": {
+                "wrong_value": 1,
+                "missing": 2,
+                "wrong_target": 2
+              }
+            }
+          }
+        },
+        "3": {
+          "all": {
+            "n": 10,
+            "parents": 10,
+            "outcomes": {
+              "hit": 5,
+              "missing": 4,
+              "wrong_target": 1
+            },
+            "callAlignment": {
+              "exact_call": 5,
+              "missing": 4,
+              "wrong_target": 1
+            },
+            "literalByOrder": 5,
+            "hitByOtherCall": 0,
+            "incorrectWithAnotherGoalsValue": 0,
+            "noEditAtPosition": 2,
+            "missingAsked": 1,
+            "missingRefused": 2,
+            "missingLastAction": {
+              "draw-set": 3,
+              "draw-ask": 1
+            },
+            "alternativeAlignments": {
+              "target": {
+                "missing": 4,
+                "wrong_target": 1
+              },
+              "value": {
+                "missing": 4,
+                "wrong_target": 1
+              }
+            }
+          },
+          "priorAll": {
+            "n": 4,
+            "parents": 4,
+            "outcomes": {
+              "hit": 4
+            },
+            "callAlignment": {
+              "exact_call": 4
+            },
+            "literalByOrder": 4,
+            "hitByOtherCall": 0,
+            "incorrectWithAnotherGoalsValue": 0,
+            "noEditAtPosition": 0,
+            "missingAsked": 0,
+            "missingRefused": 0,
+            "missingLastAction": {},
+            "alternativeAlignments": {
+              "target": {},
+              "value": {}
+            }
+          },
+          "priorAny": {
+            "n": 7,
+            "parents": 7,
+            "outcomes": {
+              "hit": 5,
+              "missing": 2
+            },
+            "callAlignment": {
+              "exact_call": 5,
+              "missing": 2
+            },
+            "literalByOrder": 5,
+            "hitByOtherCall": 0,
+            "incorrectWithAnotherGoalsValue": 0,
+            "noEditAtPosition": 0,
+            "missingAsked": 0,
+            "missingRefused": 1,
+            "missingLastAction": {
+              "draw-set": 2
+            },
+            "alternativeAlignments": {
+              "target": {
+                "missing": 2
+              },
+              "value": {
+                "missing": 2
+              }
+            }
+          },
+          "priorStrict": {
+            "n": 4,
+            "parents": 4,
+            "outcomes": {
+              "hit": 4
+            },
+            "callAlignment": {
+              "exact_call": 4
+            },
+            "literalByOrder": 4,
+            "hitByOtherCall": 0,
+            "incorrectWithAnotherGoalsValue": 0,
+            "noEditAtPosition": 0,
+            "missingAsked": 0,
+            "missingRefused": 0,
+            "missingLastAction": {},
+            "alternativeAlignments": {
+              "target": {},
+              "value": {}
+            }
+          }
+        }
+      },
+      "byAction": {
+        "background": {
+          "n": 26,
+          "parents": 26,
+          "outcomes": {
+            "hit": 16,
+            "missing": 6,
+            "wrong_property": 2,
+            "wrong_value": 1,
+            "wrong_target_and_value": 1
+          },
+          "callAlignment": {
+            "exact_call": 16,
+            "missing": 6,
+            "wrong_property": 2,
+            "wrong_value": 1,
+            "wrong_target_and_value": 1
+          },
+          "literalByOrder": 15,
+          "hitByOtherCall": 0,
+          "incorrectWithAnotherGoalsValue": 0,
+          "noEditAtPosition": 6,
+          "missingAsked": 6,
+          "missingRefused": 0,
+          "missingLastAction": {
+            "draw-ask": 6
+          },
+          "alternativeAlignments": {
+            "target": {
+              "missing": 6,
+              "wrong_property": 2,
+              "wrong_value": 1,
+              "wrong_target_and_value": 1
+            },
+            "value": {
+              "missing": 6,
+              "wrong_property": 2,
+              "wrong_value": 1,
+              "wrong_target_and_value": 1
+            }
+          }
+        },
+        "colour": {
+          "n": 27,
+          "parents": 26,
+          "outcomes": {
+            "hit": 17,
+            "missing": 7,
+            "wrong_target": 2,
+            "wrong_target_and_value": 1
+          },
+          "callAlignment": {
+            "exact_call": 17,
+            "missing": 7,
+            "wrong_target": 2,
+            "wrong_target_and_value": 1
+          },
+          "literalByOrder": 17,
+          "hitByOtherCall": 0,
+          "incorrectWithAnotherGoalsValue": 0,
+          "noEditAtPosition": 7,
+          "missingAsked": 5,
+          "missingRefused": 0,
+          "missingLastAction": {
+            "draw-ask": 5,
+            "dialog-reply": 1,
+            "draw-set": 1
+          },
+          "alternativeAlignments": {
+            "target": {
+              "missing": 7,
+              "wrong_target": 2,
+              "wrong_target_and_value": 1
+            },
+            "value": {
+              "missing": 7,
+              "wrong_target": 2,
+              "wrong_target_and_value": 1
+            }
+          }
+        },
+        "rename": {
+          "n": 34,
+          "parents": 33,
+          "outcomes": {
+            "missing": 14,
+            "wrong_value": 5,
+            "hit": 14,
+            "wrong_target": 1
+          },
+          "callAlignment": {
+            "missing": 14,
+            "wrong_value": 5,
+            "exact_call": 14,
+            "wrong_target": 1
+          },
+          "literalByOrder": 14,
+          "hitByOtherCall": 0,
+          "incorrectWithAnotherGoalsValue": 0,
+          "noEditAtPosition": 11,
+          "missingAsked": 7,
+          "missingRefused": 2,
+          "missingLastAction": {
+            "draw-ask": 7,
+            "dialog-reply": 3,
+            "draw-set": 4
+          },
+          "alternativeAlignments": {
+            "target": {
+              "missing": 14,
+              "wrong_value": 5,
+              "wrong_target": 1
+            },
+            "value": {
+              "missing": 14,
+              "wrong_value": 5,
+              "wrong_target": 1
+            }
+          }
+        },
+        "shape": {
+          "n": 28,
+          "parents": 27,
+          "outcomes": {
+            "missing": 6,
+            "hit": 20,
+            "wrong_target": 1,
+            "wrong_value": 1
+          },
+          "callAlignment": {
+            "missing": 6,
+            "exact_call": 20,
+            "wrong_target": 1,
+            "wrong_value": 1
+          },
+          "literalByOrder": 20,
+          "hitByOtherCall": 0,
+          "incorrectWithAnotherGoalsValue": 1,
+          "noEditAtPosition": 5,
+          "missingAsked": 3,
+          "missingRefused": 0,
+          "missingLastAction": {
+            "draw-rename": 1,
+            "draw-ask": 3,
+            "draw-count": 1,
+            "draw-set": 1
+          },
+          "alternativeAlignments": {
+            "target": {
+              "missing": 6,
+              "wrong_target": 1,
+              "wrong_value": 1
+            },
+            "value": {
+              "missing": 6,
+              "wrong_target": 2
+            }
+          }
+        }
+      }
+    },
+    "controls": {
+      "total": 15,
+      "types": {
+        "remark": 9,
+        "ambiguous": 6
+      },
+      "exact": null,
+      "changed": 2,
+      "asked": 7
+    }
+  },
+  "order74_vs": {
+    "base77": {
+      "1": {
+        "exact": {
+          "kept": 25,
+          "gained": 10,
+          "neither": 24,
+          "lost": 6
+        },
+        "gained": [
+          "properties-002",
+          "properties-003",
+          "properties-005",
+          "properties-019",
+          "properties-034",
+          "properties-035",
+          "properties-043",
+          "properties-056",
+          "properties-058",
+          "properties-063"
+        ],
+        "lost": [
+          "properties-020",
+          "properties-023",
+          "properties-046",
+          "properties-047",
+          "properties-053",
+          "properties-062"
+        ],
+        "effects": {
+          "1": {
+            "kept": 25,
+            "gained": 11,
+            "neither": 23,
+            "lost": 6
+          }
+        }
+      },
+      "2": {
+        "exact": {
+          "gained": 3,
+          "neither": 5,
+          "kept": 2
+        },
+        "gained": [
+          "properties-066",
+          "properties-068",
+          "properties-078"
+        ],
+        "lost": [],
+        "effects": {
+          "1": {
+            "kept": 6,
+            "gained": 3,
+            "lost": 1
+          },
+          "2": {
+            "gained": 4,
+            "neither": 3,
+            "kept": 2,
+            "lost": 1
+          }
+        }
+      },
+      "3": {
+        "exact": {
+          "gained": 3,
+          "neither": 5,
+          "kept": 1,
+          "lost": 1
+        },
+        "gained": [
+          "properties-069",
+          "properties-073",
+          "properties-075"
+        ],
+        "lost": [
+          "properties-081"
+        ],
+        "effects": {
+          "1": {
+            "gained": 2,
+            "kept": 4,
+            "lost": 2,
+            "neither": 2
+          },
+          "2": {
+            "gained": 2,
+            "neither": 4,
+            "kept": 3,
+            "lost": 1
+          },
+          "3": {
+            "gained": 3,
+            "neither": 4,
+            "kept": 2,
+            "lost": 1
+          }
+        }
+      }
+    },
+    "reading77": {
+      "1": {
+        "exact": {
+          "kept": 20,
+          "gained": 15,
+          "neither": 26,
+          "lost": 4
+        },
+        "gained": [
+          "properties-002",
+          "properties-005",
+          "properties-007",
+          "properties-010",
+          "properties-012",
+          "properties-014",
+          "properties-015",
+          "properties-019",
+          "properties-030",
+          "properties-032",
+          "properties-035",
+          "properties-039",
+          "properties-056",
+          "properties-059",
+          "properties-063"
+        ],
+        "lost": [
+          "properties-020",
+          "properties-042",
+          "properties-046",
+          "properties-053"
+        ],
+        "effects": {
+          "1": {
+            "kept": 23,
+            "gained": 13,
+            "neither": 25,
+            "lost": 4
+          }
+        }
+      },
+      "2": {
+        "exact": {
+          "kept": 3,
+          "neither": 5,
+          "gained": 2
+        },
+        "gained": [
+          "properties-068",
+          "properties-076"
+        ],
+        "lost": [],
+        "effects": {
+          "1": {
+            "kept": 6,
+            "gained": 3,
+            "neither": 1
+          },
+          "2": {
+            "kept": 3,
+            "neither": 4,
+            "gained": 3
+          }
+        }
+      },
+      "3": {
+        "exact": {
+          "kept": 2,
+          "neither": 6,
+          "gained": 2
+        },
+        "gained": [
+          "properties-075",
+          "properties-079"
+        ],
+        "lost": [],
+        "effects": {
+          "1": {
+            "kept": 5,
+            "gained": 1,
+            "neither": 4
+          },
+          "2": {
+            "kept": 4,
+            "neither": 4,
+            "gained": 1,
+            "lost": 1
+          },
+          "3": {
+            "kept": 4,
+            "neither": 5,
+            "gained": 1
+          }
+        }
+      }
+    }
+  }
+}

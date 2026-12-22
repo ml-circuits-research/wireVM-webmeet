@@ -1,0 +1,3908 @@
+{
+  "sha256": "d67436d9c9ce8e20034d469da79be32f7b586023217a96b20ecdec954fc5037a",
+  "schedule": "deb26762fbb8d66c347a1ee55dce38dfef3a7fc18e1e5579d3ced4a9cedba302",
+  "rows": 189560,
+  "sources": 96,
+  "groups": {
+    "single": {
+      "rows": 7584,
+      "weight": 8207.353,
+      "arrows": 7584,
+      "uniquePrograms": 1,
+      "writers": {
+        "unknown": 328,
+        "opus": 746,
+        "qwen": 72,
+        "codex-grammar": 2187,
+        "claude-code-opus": 1879,
+        "codex-agent": 9,
+        "claude-opus-5-5": 1555,
+        "gpt-6.2-sol": 1,
+        "claude-sonnet-5-5": 438,
+        "claude-haiku-5-5": 367,
+        "gpt-6.1-terra": 1,
+        "gpt-6-luna": 1
+      },
+      "sources": {
+        "legacy": 1146,
+        "plans": 1115,
+        "relative": 71,
+        "neighbours": 1367,
+        "plans45": 117,
+        "neighbours45": 1405,
+        "composition60": 6,
+        "new-G": 2357
+      },
+      "edges": {
+        "1": 7584
+      },
+      "parents": 1807,
+      "worlds": 4306,
+      "worldPlans": 5463,
+      "messages": 7226,
+      "syntaxClasses": 674,
+      "masked": 1199,
+      "rowsMasked": 6104,
+      "missingTexts": 2,
+      "missingWorld": 328,
+      "history": {
+        "True": 297,
+        "False": 7287
+      },
+      "nodes": {
+        "None": 328,
+        "4": 553,
+        "6": 1146,
+        "10": 1335,
+        "9": 339,
+        "8": 1056,
+        "5": 426,
+        "16": 720,
+        "12": 701,
+        "20": 609,
+        "11": 12,
+        "13": 22,
+        "7": 337
+      },
+      "focus": {
+        "unknown": 328,
+        "none": 7227,
+        "other": 28,
+        "source": 1
+      },
+      "allExisting": {
+        "None": 328,
+        "True": 7256
+      },
+      "onlyEdges": {
+        "True": 7584
+      },
+      "shared": {
+        "False": 7584
+      },
+      "sourceOrder": {
+        "False": 1146,
+        "True": 6438
+      },
+      "mentionOrder": {
+        "None": 328,
+        "unrecorded": 818,
+        "unresolved": 5752,
+        "source-first": 580,
+        "destination-first": 106
+      },
+      "queryOrder": {
+        "unrecorded": 1146,
+        "source-first": 5494,
+        "destination-first": 610,
+        "unresolved": 334
+      },
+      "mentions": {
+        "None": 1146,
+        "1": 4327,
+        "0": 1425,
+        "2": 686
+      },
+      "typed": {
+        "True": 7584
+      },
+      "hits": {
+        "None": 3503,
+        "True": 4081
+      },
+      "clauses": {
+        "-1": 2,
+        "1": 5622,
+        "2": 1610,
+        "3": 280,
+        "4": 54,
+        "5": 13,
+        "6": 3
+      }
+    },
+    "mixed": {
+      "rows": 18353,
+      "weight": 14344.622,
+      "arrows": 18353,
+      "uniquePrograms": 321,
+      "writers": {
+        "unknown": 84,
+        "opus": 1336,
+        "codex-grammar": 4388,
+        "claude-code-opus": 4198,
+        "codex-agent": 14,
+        "claude-opus-5-5": 2258,
+        "gpt-6.2-sol": 787,
+        "claude-sonnet-5-5": 1557,
+        "claude-haiku-5-5": 1553,
+        "gpt-6.1-terra": 954,
+        "gpt-6-luna": 1224
+      },
+      "sources": {
+        "legacy": 1420,
+        "compound": 1312,
+        "relative": 1566,
+        "neighbours": 2546,
+        "compound45": 713,
+        "neighbours45": 2463,
+        "composition60": 3307,
+        "new-A": 3502,
+        "new-D": 537,
+        "new-F": 987
+      },
+      "edges": {
+        "1": 18353
+      },
+      "parents": 3495,
+      "worlds": 7903,
+      "worldPlans": 0,
+      "messages": 18008,
+      "syntaxClasses": 9342,
+      "masked": 0,
+      "rowsMasked": 0,
+      "missingTexts": 4,
+      "missingWorld": 84,
+      "history": {
+        "True": 3594,
+        "False": 14759
+      },
+      "nodes": {
+        "None": 84,
+        "4": 893,
+        "6": 2251,
+        "10": 2052,
+        "8": 2139,
+        "7": 956,
+        "9": 1246,
+        "12": 2382,
+        "16": 1747,
+        "20": 1744,
+        "11": 423,
+        "13": 413,
+        "5": 1036,
+        "0": 987
+      },
+      "focus": {
+        "None": 18353
+      },
+      "allExisting": {
+        "None": 84,
+        "False": 1053,
+        "True": 17216
+      },
+      "onlyEdges": {
+        "False": 18345,
+        "True": 8
+      },
+      "shared": {
+        "False": 18353
+      },
+      "sourceOrder": {
+        "False": 1484,
+        "True": 16869
+      },
+      "mentionOrder": {
+        "None": 18353
+      },
+      "queryOrder": {
+        "None": 18353
+      },
+      "mentions": {
+        "None": 18353
+      },
+      "typed": {
+        "True": 18353
+      },
+      "hits": {
+        "None": 18353
+      },
+      "clauses": {
+        "-1": 4,
+        "3": 8118,
+        "2": 3466,
+        "1": 434,
+        "4": 2726,
+        "8": 318,
+        "6": 903,
+        "5": 1560,
+        "7": 576,
+        "9": 142,
+        "10": 62,
+        "12": 10,
+        "11": 32,
+        "14": 1,
+        "15": 1
+      }
+    },
+    "multi": {
+      "rows": 3660,
+      "weight": 2991.984,
+      "arrows": 8071,
+      "uniquePrograms": 103,
+      "writers": {
+        "unknown": 29,
+        "opus": 1141,
+        "codex-grammar": 441,
+        "claude-code-opus": 487,
+        "codex-agent": 2,
+        "claude-opus-5-5": 413,
+        "gpt-6.2-sol": 193,
+        "claude-sonnet-5-5": 274,
+        "claude-haiku-5-5": 271,
+        "gpt-6.1-terra": 196,
+        "gpt-6-luna": 213
+      },
+      "sources": {
+        "legacy": 1170,
+        "compound": 140,
+        "neighbours": 349,
+        "compound45": 76,
+        "neighbours45": 365,
+        "composition60": 1052,
+        "new-A": 215,
+        "new-D": 293
+      },
+      "edges": {
+        "2": 3063,
+        "3": 443,
+        "4": 154
+      },
+      "parents": 588,
+      "worlds": 1222,
+      "worldPlans": 0,
+      "messages": 3603,
+      "syntaxClasses": 2889,
+      "masked": 0,
+      "rowsMasked": 0,
+      "missingTexts": 1,
+      "missingWorld": 29,
+      "history": {
+        "True": 557,
+        "False": 3103
+      },
+      "nodes": {
+        "None": 29,
+        "3": 58,
+        "5": 366,
+        "7": 55,
+        "9": 244,
+        "8": 327,
+        "16": 327,
+        "20": 429,
+        "12": 406,
+        "10": 425,
+        "6": 180,
+        "0": 771,
+        "4": 43
+      },
+      "focus": {
+        "None": 3660
+      },
+      "allExisting": {
+        "None": 29,
+        "False": 1098,
+        "True": 2533
+      },
+      "onlyEdges": {
+        "True": 203,
+        "False": 3457
+      },
+      "shared": {
+        "True": 1002,
+        "False": 2658
+      },
+      "sourceOrder": {
+        "False": 1204,
+        "True": 2456
+      },
+      "mentionOrder": {
+        "None": 3660
+      },
+      "queryOrder": {
+        "None": 3660
+      },
+      "mentions": {
+        "None": 3660
+      },
+      "typed": {
+        "True": 3660
+      },
+      "hits": {
+        "None": 3660
+      },
+      "clauses": {
+        "-1": 1,
+        "2": 411,
+        "3": 1116,
+        "6": 114,
+        "12": 25,
+        "13": 34,
+        "8": 104,
+        "7": 68,
+        "10": 45,
+        "5": 276,
+        "9": 54,
+        "11": 26,
+        "4": 548,
+        "14": 57,
+        "15": 50,
+        "1": 105,
+        "17": 78,
+        "16": 55,
+        "19": 63,
+        "18": 77,
+        "21": 60,
+        "20": 80,
+        "22": 69,
+        "23": 49,
+        "27": 11,
+        "28": 7,
+        "25": 18,
+        "29": 3,
+        "24": 34,
+        "26": 17,
+        "31": 4,
+        "30": 1
+      }
+    },
+    "ask": {
+      "rows": 8652,
+      "weight": 17030.375,
+      "arrows": 0,
+      "uniquePrograms": 1,
+      "writers": {
+        "opus": 5,
+        "codex-grammar": 4043,
+        "claude-code-opus": 4604
+      },
+      "sources": {
+        "legacy": 5,
+        "plans": 4335,
+        "relative": 1352,
+        "plans45": 461,
+        "relative45": 2499
+      },
+      "edges": {
+        "0": 8652
+      },
+      "parents": 1132,
+      "worlds": 5276,
+      "worldPlans": 0,
+      "messages": 7686,
+      "syntaxClasses": 301,
+      "masked": 0,
+      "rowsMasked": 0,
+      "missingTexts": 0,
+      "missingWorld": 0,
+      "history": {
+        "False": 8652
+      },
+      "nodes": {
+        "9": 2,
+        "8": 613,
+        "7": 1,
+        "12": 1597,
+        "5": 596,
+        "6": 545,
+        "10": 1500,
+        "4": 620,
+        "16": 624,
+        "20": 633,
+        "11": 1008,
+        "13": 913
+      },
+      "focus": {
+        "None": 8652
+      },
+      "allExisting": {
+        "None": 8652
+      },
+      "onlyEdges": {
+        "None": 8652
+      },
+      "shared": {
+        "None": 8652
+      },
+      "sourceOrder": {
+        "False": 45,
+        "True": 8607
+      },
+      "mentionOrder": {
+        "None": 8652
+      },
+      "queryOrder": {
+        "None": 8652
+      },
+      "mentions": {
+        "None": 8652
+      },
+      "typed": {
+        "True": 8652
+      },
+      "hits": {
+        "None": 8652
+      },
+      "clauses": {
+        "1": 7539,
+        "2": 958,
+        "3": 154,
+        "4": 1
+      }
+    },
+    "ask-link": {
+      "rows": 40,
+      "weight": 40.0,
+      "arrows": 0,
+      "uniquePrograms": 1,
+      "writers": {
+        "unknown": 40
+      },
+      "sources": {
+        "legacy": 40
+      },
+      "edges": {
+        "0": 40
+      },
+      "parents": 0,
+      "worlds": 0,
+      "worldPlans": 0,
+      "messages": 19,
+      "syntaxClasses": 12,
+      "masked": 0,
+      "rowsMasked": 0,
+      "missingTexts": 0,
+      "missingWorld": 40,
+      "history": {
+        "True": 37,
+        "False": 3
+      },
+      "nodes": {
+        "None": 40
+      },
+      "focus": {
+        "None": 40
+      },
+      "allExisting": {
+        "None": 40
+      },
+      "onlyEdges": {
+        "None": 40
+      },
+      "shared": {
+        "None": 40
+      },
+      "sourceOrder": {
+        "False": 40
+      },
+      "mentionOrder": {
+        "None": 40
+      },
+      "queryOrder": {
+        "None": 40
+      },
+      "mentions": {
+        "None": 40
+      },
+      "typed": {
+        "True": 40
+      },
+      "hits": {
+        "None": 40
+      },
+      "clauses": {
+        "2": 16,
+        "1": 24
+      }
+    },
+    "two-ask": {
+      "rows": 134,
+      "weight": 327.411,
+      "arrows": 0,
+      "uniquePrograms": 1,
+      "writers": {
+        "codex-grammar": 32,
+        "claude-code-opus": 102
+      },
+      "sources": {
+        "relative": 41,
+        "relative45": 93
+      },
+      "edges": {
+        "0": 134
+      },
+      "parents": 29,
+      "worlds": 114,
+      "worldPlans": 0,
+      "messages": 134,
+      "syntaxClasses": 25,
+      "masked": 0,
+      "rowsMasked": 0,
+      "missingTexts": 0,
+      "missingWorld": 0,
+      "history": {
+        "False": 134
+      },
+      "nodes": {
+        "10": 32,
+        "11": 40,
+        "12": 32,
+        "13": 30
+      },
+      "focus": {
+        "None": 134
+      },
+      "allExisting": {
+        "None": 134
+      },
+      "onlyEdges": {
+        "None": 134
+      },
+      "shared": {
+        "None": 134
+      },
+      "sourceOrder": {
+        "True": 134
+      },
+      "mentionOrder": {
+        "None": 134
+      },
+      "queryOrder": {
+        "None": 134
+      },
+      "mentions": {
+        "None": 134
+      },
+      "typed": {
+        "True": 134
+      },
+      "hits": {
+        "None": 134
+      },
+      "clauses": {
+        "1": 123,
+        "2": 9,
+        "5": 1,
+        "3": 1
+      }
+    },
+    "onlyMulti": {
+      "rows": 203,
+      "weight": 170.17,
+      "arrows": 466,
+      "uniquePrograms": 4,
+      "writers": {
+        "unknown": 29,
+        "opus": 43,
+        "codex-grammar": 35,
+        "claude-code-opus": 37,
+        "codex-agent": 1,
+        "claude-opus-5-5": 30,
+        "gpt-6.2-sol": 2,
+        "claude-sonnet-5-5": 9,
+        "claude-haiku-5-5": 11,
+        "gpt-6.1-terra": 3,
+        "gpt-6-luna": 3
+      },
+      "sources": {
+        "legacy": 72,
+        "compound": 13,
+        "neighbours": 27,
+        "compound45": 4,
+        "neighbours45": 29,
+        "composition60": 17,
+        "new-D": 41
+      },
+      "edges": {
+        "2": 149,
+        "3": 48,
+        "4": 6
+      },
+      "parents": 34,
+      "worlds": 113,
+      "worldPlans": 0,
+      "messages": 185,
+      "syntaxClasses": 117,
+      "masked": 0,
+      "rowsMasked": 0,
+      "missingTexts": 1,
+      "missingWorld": 29,
+      "history": {
+        "True": 15,
+        "False": 188
+      },
+      "nodes": {
+        "None": 29,
+        "7": 15,
+        "9": 55,
+        "8": 17,
+        "6": 3,
+        "20": 72,
+        "4": 6,
+        "12": 6
+      },
+      "focus": {
+        "None": 203
+      },
+      "allExisting": {
+        "None": 29,
+        "True": 174
+      },
+      "onlyEdges": {
+        "True": 203
+      },
+      "shared": {
+        "True": 65,
+        "False": 138
+      },
+      "sourceOrder": {
+        "False": 72,
+        "True": 131
+      },
+      "mentionOrder": {
+        "None": 203
+      },
+      "queryOrder": {
+        "None": 203
+      },
+      "mentions": {
+        "None": 203
+      },
+      "typed": {
+        "True": 203
+      },
+      "hits": {
+        "None": 203
+      },
+      "clauses": {
+        "-1": 1,
+        "2": 112,
+        "3": 47,
+        "1": 38,
+        "4": 5
+      }
+    },
+    "sharedMulti": {
+      "rows": 65,
+      "weight": 65.0,
+      "arrows": 130,
+      "uniquePrograms": 1,
+      "writers": {
+        "unknown": 29,
+        "opus": 36
+      },
+      "sources": {
+        "legacy": 65
+      },
+      "edges": {
+        "2": 65
+      },
+      "parents": 5,
+      "worlds": 36,
+      "worldPlans": 0,
+      "messages": 50,
+      "syntaxClasses": 38,
+      "masked": 0,
+      "rowsMasked": 0,
+      "missingTexts": 1,
+      "missingWorld": 29,
+      "history": {
+        "True": 15,
+        "False": 50
+      },
+      "nodes": {
+        "None": 29,
+        "7": 12,
+        "9": 12,
+        "8": 12
+      },
+      "focus": {
+        "None": 65
+      },
+      "allExisting": {
+        "None": 29,
+        "True": 36
+      },
+      "onlyEdges": {
+        "True": 65
+      },
+      "shared": {
+        "True": 65
+      },
+      "sourceOrder": {
+        "False": 65
+      },
+      "mentionOrder": {
+        "None": 65
+      },
+      "queryOrder": {
+        "None": 65
+      },
+      "mentions": {
+        "None": 65
+      },
+      "typed": {
+        "True": 65
+      },
+      "hits": {
+        "None": 65
+      },
+      "clauses": {
+        "-1": 1,
+        "2": 44,
+        "3": 13,
+        "1": 5,
+        "4": 2
+      }
+    },
+    "trailingFind": {
+      "rows": 8,
+      "weight": 8.0,
+      "arrows": 8,
+      "uniquePrograms": 1,
+      "writers": {
+        "opus": 8
+      },
+      "sources": {
+        "legacy": 8
+      },
+      "edges": {
+        "1": 8
+      },
+      "parents": 1,
+      "worlds": 8,
+      "worldPlans": 0,
+      "messages": 8,
+      "syntaxClasses": 8,
+      "masked": 0,
+      "rowsMasked": 0,
+      "missingTexts": 0,
+      "missingWorld": 0,
+      "history": {
+        "False": 8
+      },
+      "nodes": {
+        "7": 3,
+        "8": 2,
+        "9": 3
+      },
+      "focus": {
+        "None": 8
+      },
+      "allExisting": {
+        "True": 8
+      },
+      "onlyEdges": {
+        "True": 8
+      },
+      "shared": {
+        "False": 8
+      },
+      "sourceOrder": {
+        "False": 8
+      },
+      "mentionOrder": {
+        "None": 8
+      },
+      "queryOrder": {
+        "None": 8
+      },
+      "mentions": {
+        "None": 8
+      },
+      "typed": {
+        "True": 8
+      },
+      "hits": {
+        "None": 8
+      },
+      "clauses": {
+        "2": 5,
+        "4": 1,
+        "3": 2
+      }
+    },
+    "named": {
+      "rows": 686,
+      "weight": 729.649,
+      "arrows": 686,
+      "uniquePrograms": 1,
+      "writers": {
+        "codex-grammar": 182,
+        "claude-code-opus": 136,
+        "claude-opus-5-5": 236,
+        "gpt-6.2-sol": 1,
+        "claude-sonnet-5-5": 72,
+        "claude-haiku-5-5": 57,
+        "gpt-6.1-terra": 1,
+        "gpt-6-luna": 1
+      },
+      "sources": {
+        "plans": 45,
+        "neighbours": 151,
+        "plans45": 3,
+        "neighbours45": 119,
+        "composition60": 6,
+        "new-G": 362
+      },
+      "edges": {
+        "1": 686
+      },
+      "parents": 194,
+      "worlds": 360,
+      "worldPlans": 533,
+      "messages": 669,
+      "syntaxClasses": 118,
+      "masked": 303,
+      "rowsMasked": 686,
+      "missingTexts": 0,
+      "missingWorld": 0,
+      "history": {
+        "False": 686
+      },
+      "nodes": {
+        "6": 109,
+        "8": 146,
+        "20": 48,
+        "10": 114,
+        "16": 23,
+        "12": 37,
+        "4": 53,
+        "7": 51,
+        "5": 52,
+        "9": 53
+      },
+      "focus": {
+        "none": 686
+      },
+      "allExisting": {
+        "True": 686
+      },
+      "onlyEdges": {
+        "True": 686
+      },
+      "shared": {
+        "False": 686
+      },
+      "sourceOrder": {
+        "True": 686
+      },
+      "mentionOrder": {
+        "source-first": 580,
+        "destination-first": 106
+      },
+      "queryOrder": {
+        "source-first": 580,
+        "destination-first": 106
+      },
+      "mentions": {
+        "2": 686
+      },
+      "typed": {
+        "True": 686
+      },
+      "hits": {
+        "True": 324,
+        "None": 362
+      },
+      "clauses": {
+        "1": 430,
+        "2": 225,
+        "3": 27,
+        "4": 4
+      }
+    },
+    "namedReversed": {
+      "rows": 106,
+      "weight": 107.047,
+      "arrows": 106,
+      "uniquePrograms": 1,
+      "writers": {
+        "claude-opus-5-5": 80,
+        "claude-haiku-5-5": 7,
+        "claude-sonnet-5-5": 19
+      },
+      "sources": {
+        "new-G": 106
+      },
+      "edges": {
+        "1": 106
+      },
+      "parents": 64,
+      "worlds": 64,
+      "worldPlans": 106,
+      "messages": 106,
+      "syntaxClasses": 34,
+      "masked": 67,
+      "rowsMasked": 106,
+      "missingTexts": 0,
+      "missingWorld": 0,
+      "history": {
+        "False": 106
+      },
+      "nodes": {
+        "4": 15,
+        "5": 14,
+        "10": 17,
+        "7": 15,
+        "8": 17,
+        "9": 15,
+        "6": 13
+      },
+      "focus": {
+        "none": 106
+      },
+      "allExisting": {
+        "True": 106
+      },
+      "onlyEdges": {
+        "True": 106
+      },
+      "shared": {
+        "False": 106
+      },
+      "sourceOrder": {
+        "True": 106
+      },
+      "mentionOrder": {
+        "destination-first": 106
+      },
+      "queryOrder": {
+        "destination-first": 106
+      },
+      "mentions": {
+        "2": 106
+      },
+      "typed": {
+        "True": 106
+      },
+      "hits": {
+        "None": 106
+      },
+      "clauses": {
+        "3": 9,
+        "2": 68,
+        "1": 27,
+        "4": 2
+      }
+    },
+    "selected": {
+      "rows": 1,
+      "weight": 1.0,
+      "arrows": 1,
+      "uniquePrograms": 1,
+      "writers": {
+        "opus": 1
+      },
+      "sources": {
+        "legacy": 1
+      },
+      "edges": {
+        "1": 1
+      },
+      "parents": 1,
+      "worlds": 1,
+      "worldPlans": 1,
+      "messages": 1,
+      "syntaxClasses": 1,
+      "masked": 0,
+      "rowsMasked": 0,
+      "missingTexts": 0,
+      "missingWorld": 0,
+      "history": {
+        "False": 1
+      },
+      "nodes": {
+        "9": 1
+      },
+      "focus": {
+        "source": 1
+      },
+      "allExisting": {
+        "True": 1
+      },
+      "onlyEdges": {
+        "True": 1
+      },
+      "shared": {
+        "False": 1
+      },
+      "sourceOrder": {
+        "False": 1
+      },
+      "mentionOrder": {
+        "unrecorded": 1
+      },
+      "queryOrder": {
+        "unrecorded": 1
+      },
+      "mentions": {
+        "None": 1
+      },
+      "typed": {
+        "True": 1
+      },
+      "hits": {
+        "None": 1
+      },
+      "clauses": {
+        "1": 1
+      }
+    },
+    "noScript": {
+      "rows": 5069,
+      "weight": 5505.682,
+      "arrows": 5069,
+      "uniquePrograms": 1,
+      "writers": {
+        "opus": 746,
+        "qwen": 72,
+        "claude-code-opus": 1879,
+        "codex-agent": 9,
+        "claude-opus-5-5": 1555,
+        "gpt-6.2-sol": 1,
+        "claude-sonnet-5-5": 438,
+        "claude-haiku-5-5": 367,
+        "gpt-6.1-terra": 1,
+        "gpt-6-luna": 1
+      },
+      "sources": {
+        "legacy": 818,
+        "plans": 339,
+        "relative": 27,
+        "plans45": 117,
+        "neighbours45": 1405,
+        "composition60": 6,
+        "new-G": 2357
+      },
+      "edges": {
+        "1": 5069
+      },
+      "parents": 1791,
+      "worlds": 3907,
+      "worldPlans": 5064,
+      "messages": 5030,
+      "syntaxClasses": 659,
+      "masked": 1157,
+      "rowsMasked": 3918,
+      "missingTexts": 0,
+      "missingWorld": 0,
+      "history": {
+        "False": 5069
+      },
+      "nodes": {
+        "4": 553,
+        "6": 828,
+        "10": 914,
+        "9": 339,
+        "8": 713,
+        "5": 426,
+        "16": 339,
+        "20": 286,
+        "12": 320,
+        "11": 5,
+        "13": 9,
+        "7": 337
+      },
+      "focus": {
+        "none": 5059,
+        "other": 9,
+        "source": 1
+      },
+      "allExisting": {
+        "True": 5069
+      },
+      "onlyEdges": {
+        "True": 5069
+      },
+      "shared": {
+        "False": 5069
+      },
+      "sourceOrder": {
+        "False": 818,
+        "True": 4251
+      },
+      "mentionOrder": {
+        "unrecorded": 818,
+        "unresolved": 3747,
+        "source-first": 398,
+        "destination-first": 106
+      },
+      "queryOrder": {
+        "unrecorded": 818,
+        "source-first": 3308,
+        "destination-first": 610,
+        "unresolved": 333
+      },
+      "mentions": {
+        "None": 818,
+        "1": 2834,
+        "0": 913,
+        "2": 504
+      },
+      "typed": {
+        "True": 5069
+      },
+      "hits": {
+        "None": 3175,
+        "True": 1894
+      },
+      "clauses": {
+        "2": 1575,
+        "3": 268,
+        "1": 3156,
+        "4": 54,
+        "5": 13,
+        "6": 3
+      }
+    },
+    "bothQueries": {
+      "rows": 1191,
+      "weight": 1239.44,
+      "arrows": 1191,
+      "uniquePrograms": 1,
+      "writers": {
+        "opus": 356,
+        "qwen": 72,
+        "codex-grammar": 182,
+        "claude-code-opus": 178,
+        "claude-opus-5-5": 260,
+        "gpt-6.2-sol": 1,
+        "claude-sonnet-5-5": 76,
+        "claude-haiku-5-5": 64,
+        "gpt-6.1-terra": 1,
+        "gpt-6-luna": 1
+      },
+      "sources": {
+        "legacy": 428,
+        "plans": 45,
+        "neighbours": 151,
+        "plans45": 4,
+        "neighbours45": 160,
+        "composition60": 6,
+        "new-G": 397
+      },
+      "edges": {
+        "1": 1191
+      },
+      "parents": 490,
+      "worlds": 841,
+      "worldPlans": 1038,
+      "messages": 1174,
+      "syntaxClasses": 215,
+      "masked": 303,
+      "rowsMasked": 686,
+      "missingTexts": 0,
+      "missingWorld": 0,
+      "history": {
+        "False": 1191
+      },
+      "nodes": {
+        "4": 178,
+        "6": 245,
+        "10": 246,
+        "9": 58,
+        "8": 201,
+        "5": 88,
+        "20": 51,
+        "16": 23,
+        "12": 44,
+        "7": 57
+      },
+      "focus": {
+        "none": 1191
+      },
+      "allExisting": {
+        "True": 1191
+      },
+      "onlyEdges": {
+        "True": 1191
+      },
+      "shared": {
+        "False": 1191
+      },
+      "sourceOrder": {
+        "False": 428,
+        "True": 763
+      },
+      "mentionOrder": {
+        "unrecorded": 428,
+        "source-first": 580,
+        "unresolved": 77,
+        "destination-first": 106
+      },
+      "queryOrder": {
+        "unrecorded": 428,
+        "source-first": 580,
+        "unresolved": 77,
+        "destination-first": 106
+      },
+      "mentions": {
+        "None": 428,
+        "2": 686,
+        "1": 73,
+        "0": 4
+      },
+      "typed": {
+        "True": 1191
+      },
+      "hits": {
+        "None": 825,
+        "True": 366
+      },
+      "clauses": {
+        "2": 353,
+        "3": 74,
+        "1": 740,
+        "4": 20,
+        "5": 4
+      }
+    },
+    "matchedBoard": {
+      "rows": 214,
+      "weight": 219.134,
+      "arrows": 214,
+      "uniquePrograms": 1,
+      "writers": {
+        "codex-grammar": 35,
+        "claude-code-opus": 27,
+        "claude-opus-5-5": 101,
+        "claude-sonnet-5-5": 30,
+        "claude-haiku-5-5": 21
+      },
+      "sources": {
+        "plans": 9,
+        "neighbours": 29,
+        "plans45": 1,
+        "neighbours45": 23,
+        "new-G": 152
+      },
+      "edges": {
+        "1": 214
+      },
+      "parents": 82,
+      "worlds": 112,
+      "worldPlans": 185,
+      "messages": 211,
+      "syntaxClasses": 64,
+      "masked": 138,
+      "rowsMasked": 214,
+      "missingTexts": 0,
+      "missingWorld": 0,
+      "history": {
+        "False": 214
+      },
+      "nodes": {
+        "6": 109,
+        "4": 53,
+        "5": 52
+      },
+      "focus": {
+        "none": 214
+      },
+      "allExisting": {
+        "True": 214
+      },
+      "onlyEdges": {
+        "True": 214
+      },
+      "shared": {
+        "False": 214
+      },
+      "sourceOrder": {
+        "True": 214
+      },
+      "mentionOrder": {
+        "source-first": 172,
+        "destination-first": 42
+      },
+      "queryOrder": {
+        "source-first": 172,
+        "destination-first": 42
+      },
+      "mentions": {
+        "2": 214
+      },
+      "typed": {
+        "True": 214
+      },
+      "hits": {
+        "True": 62,
+        "None": 152
+      },
+      "clauses": {
+        "1": 111,
+        "2": 89,
+        "3": 14
+      }
+    },
+    "matchedAuthor": {
+      "rows": 179,
+      "weight": 181.03,
+      "arrows": 179,
+      "uniquePrograms": 1,
+      "writers": {
+        "claude-code-opus": 27,
+        "claude-opus-5-5": 101,
+        "claude-sonnet-5-5": 30,
+        "claude-haiku-5-5": 21
+      },
+      "sources": {
+        "plans": 3,
+        "plans45": 1,
+        "neighbours45": 23,
+        "new-G": 152
+      },
+      "edges": {
+        "1": 179
+      },
+      "parents": 82,
+      "worlds": 106,
+      "worldPlans": 179,
+      "messages": 179,
+      "syntaxClasses": 63,
+      "masked": 121,
+      "rowsMasked": 179,
+      "missingTexts": 0,
+      "missingWorld": 0,
+      "history": {
+        "False": 179
+      },
+      "nodes": {
+        "6": 74,
+        "4": 53,
+        "5": 52
+      },
+      "focus": {
+        "none": 179
+      },
+      "allExisting": {
+        "True": 179
+      },
+      "onlyEdges": {
+        "True": 179
+      },
+      "shared": {
+        "False": 179
+      },
+      "sourceOrder": {
+        "True": 179
+      },
+      "mentionOrder": {
+        "source-first": 137,
+        "destination-first": 42
+      },
+      "queryOrder": {
+        "source-first": 137,
+        "destination-first": 42
+      },
+      "mentions": {
+        "2": 179
+      },
+      "typed": {
+        "True": 179
+      },
+      "hits": {
+        "True": 27,
+        "None": 152
+      },
+      "clauses": {
+        "1": 76,
+        "2": 89,
+        "3": 14
+      }
+    },
+    "attributedMulti": {
+      "rows": 139,
+      "weight": 118.268,
+      "arrows": 327,
+      "uniquePrograms": 4,
+      "writers": {
+        "opus": 43,
+        "claude-code-opus": 37,
+        "codex-agent": 1,
+        "claude-opus-5-5": 30,
+        "gpt-6.2-sol": 2,
+        "claude-sonnet-5-5": 9,
+        "claude-haiku-5-5": 11,
+        "gpt-6.1-terra": 3,
+        "gpt-6-luna": 3
+      },
+      "sources": {
+        "legacy": 43,
+        "compound": 5,
+        "compound45": 4,
+        "neighbours45": 29,
+        "composition60": 17,
+        "new-D": 41
+      },
+      "edges": {
+        "2": 96,
+        "3": 37,
+        "4": 6
+      },
+      "parents": 34,
+      "worlds": 107,
+      "worldPlans": 0,
+      "messages": 139,
+      "syntaxClasses": 93,
+      "masked": 0,
+      "rowsMasked": 0,
+      "missingTexts": 0,
+      "missingWorld": 0,
+      "history": {
+        "False": 139
+      },
+      "nodes": {
+        "7": 15,
+        "9": 55,
+        "8": 16,
+        "6": 2,
+        "20": 39,
+        "4": 6,
+        "12": 6
+      },
+      "focus": {
+        "None": 139
+      },
+      "allExisting": {
+        "True": 139
+      },
+      "onlyEdges": {
+        "True": 139
+      },
+      "shared": {
+        "True": 36,
+        "False": 103
+      },
+      "sourceOrder": {
+        "False": 43,
+        "True": 96
+      },
+      "mentionOrder": {
+        "None": 139
+      },
+      "queryOrder": {
+        "None": 139
+      },
+      "mentions": {
+        "None": 139
+      },
+      "typed": {
+        "True": 139
+      },
+      "hits": {
+        "None": 139
+      },
+      "clauses": {
+        "1": 38,
+        "4": 5,
+        "2": 68,
+        "3": 28
+      }
+    }
+  },
+  "contrast": {
+    "ask": {
+      "intents": {
+        "unknown": 5,
+        "select": 751,
+        "grow": 796,
+        "shrink": 959,
+        "background": 704,
+        "shape": 789,
+        "copy": 721,
+        "colour": 783,
+        "inspect": 739,
+        "delete": 810,
+        "size": 804,
+        "rename": 791
+      },
+      "status": {
+        "unknown": 5,
+        "missing": 4072,
+        "ambiguous": 4575
+      }
+    },
+    "ask-link": {
+      "intents": {
+        "unknown": 40
+      },
+      "status": {
+        "unknown": 40
+      }
+    },
+    "two-ask": {
+      "intents": {
+        "arrow": 134
+      },
+      "status": {
+        "found ambiguous": 68,
+        "found missing": 66
+      }
+    }
+  },
+  "singleSource": {
+    "composition60": {
+      "rows": 6,
+      "weight": 12.165,
+      "arrows": 6,
+      "uniquePrograms": 1,
+      "writers": {
+        "claude-opus-5-5": 1,
+        "gpt-6.2-sol": 1,
+        "claude-sonnet-5-5": 1,
+        "claude-haiku-5-5": 1,
+        "gpt-6.1-terra": 1,
+        "gpt-6-luna": 1
+      },
+      "sources": {
+        "composition60": 6
+      },
+      "edges": {
+        "1": 6
+      },
+      "parents": 1,
+      "worlds": 1,
+      "worldPlans": 1,
+      "messages": 6,
+      "syntaxClasses": 6,
+      "masked": 6,
+      "rowsMasked": 6,
+      "missingTexts": 0,
+      "missingWorld": 0,
+      "history": {
+        "False": 6
+      },
+      "nodes": {
+        "20": 6
+      },
+      "focus": {
+        "none": 6
+      },
+      "allExisting": {
+        "True": 6
+      },
+      "onlyEdges": {
+        "True": 6
+      },
+      "shared": {
+        "False": 6
+      },
+      "sourceOrder": {
+        "True": 6
+      },
+      "mentionOrder": {
+        "source-first": 6
+      },
+      "queryOrder": {
+        "source-first": 6
+      },
+      "mentions": {
+        "2": 6
+      },
+      "typed": {
+        "True": 6
+      },
+      "hits": {
+        "True": 6
+      },
+      "clauses": {
+        "2": 5,
+        "1": 1
+      }
+    },
+    "legacy": {
+      "rows": 1146,
+      "weight": 1146.0,
+      "arrows": 1146,
+      "uniquePrograms": 1,
+      "writers": {
+        "unknown": 328,
+        "opus": 746,
+        "qwen": 72
+      },
+      "sources": {
+        "legacy": 1146
+      },
+      "edges": {
+        "1": 1146
+      },
+      "parents": 449,
+      "worlds": 818,
+      "worldPlans": 818,
+      "messages": 981,
+      "syntaxClasses": 239,
+      "masked": 0,
+      "rowsMasked": 0,
+      "missingTexts": 2,
+      "missingWorld": 328,
+      "history": {
+        "True": 297,
+        "False": 849
+      },
+      "nodes": {
+        "None": 328,
+        "4": 216,
+        "6": 211,
+        "10": 215,
+        "9": 3,
+        "8": 84,
+        "5": 87,
+        "7": 2
+      },
+      "focus": {
+        "unknown": 328,
+        "none": 817,
+        "source": 1
+      },
+      "allExisting": {
+        "None": 328,
+        "True": 818
+      },
+      "onlyEdges": {
+        "True": 1146
+      },
+      "shared": {
+        "False": 1146
+      },
+      "sourceOrder": {
+        "False": 1146
+      },
+      "mentionOrder": {
+        "None": 328,
+        "unrecorded": 818
+      },
+      "queryOrder": {
+        "unrecorded": 1146
+      },
+      "mentions": {
+        "None": 1146
+      },
+      "typed": {
+        "True": 1146
+      },
+      "hits": {
+        "None": 1146
+      },
+      "clauses": {
+        "-1": 2,
+        "1": 768,
+        "2": 225,
+        "3": 100,
+        "4": 35,
+        "5": 13,
+        "6": 3
+      }
+    },
+    "neighbours": {
+      "rows": 1367,
+      "weight": 1733.021,
+      "arrows": 1367,
+      "uniquePrograms": 1,
+      "writers": {
+        "codex-grammar": 1367
+      },
+      "sources": {
+        "neighbours": 1367
+      },
+      "edges": {
+        "1": 1367
+      },
+      "parents": 38,
+      "worlds": 298,
+      "worldPlans": 298,
+      "messages": 1224,
+      "syntaxClasses": 8,
+      "masked": 59,
+      "rowsMasked": 1367,
+      "missingTexts": 0,
+      "missingWorld": 0,
+      "history": {
+        "False": 1367
+      },
+      "nodes": {
+        "10": 264,
+        "12": 216,
+        "20": 216,
+        "6": 198,
+        "8": 219,
+        "16": 254
+      },
+      "focus": {
+        "none": 1367
+      },
+      "allExisting": {
+        "True": 1367
+      },
+      "onlyEdges": {
+        "True": 1367
+      },
+      "shared": {
+        "False": 1367
+      },
+      "sourceOrder": {
+        "True": 1367
+      },
+      "mentionOrder": {
+        "unresolved": 1216,
+        "source-first": 151
+      },
+      "queryOrder": {
+        "source-first": 1367
+      },
+      "mentions": {
+        "1": 1216,
+        "2": 151
+      },
+      "typed": {
+        "True": 1367
+      },
+      "hits": {
+        "True": 1367
+      },
+      "clauses": {
+        "1": 1364,
+        "2": 3
+      }
+    },
+    "neighbours45": {
+      "rows": 1405,
+      "weight": 1642.7,
+      "arrows": 1405,
+      "uniquePrograms": 1,
+      "writers": {
+        "claude-code-opus": 1396,
+        "codex-agent": 9
+      },
+      "sources": {
+        "neighbours45": 1405
+      },
+      "edges": {
+        "1": 1405
+      },
+      "parents": 39,
+      "worlds": 1405,
+      "worldPlans": 1405,
+      "messages": 1399,
+      "syntaxClasses": 92,
+      "masked": 256,
+      "rowsMasked": 1189,
+      "missingTexts": 0,
+      "missingWorld": 0,
+      "history": {
+        "False": 1405
+      },
+      "nodes": {
+        "10": 267,
+        "16": 270,
+        "12": 219,
+        "6": 210,
+        "20": 218,
+        "8": 221
+      },
+      "focus": {
+        "none": 1405
+      },
+      "allExisting": {
+        "True": 1405
+      },
+      "onlyEdges": {
+        "True": 1405
+      },
+      "shared": {
+        "False": 1405
+      },
+      "sourceOrder": {
+        "True": 1405
+      },
+      "mentionOrder": {
+        "unresolved": 1286,
+        "source-first": 119
+      },
+      "queryOrder": {
+        "source-first": 1189,
+        "unresolved": 216
+      },
+      "mentions": {
+        "1": 1110,
+        "0": 176,
+        "2": 119
+      },
+      "typed": {
+        "True": 1405
+      },
+      "hits": {
+        "True": 1405
+      },
+      "clauses": {
+        "1": 1052,
+        "2": 315,
+        "3": 35,
+        "4": 3
+      }
+    },
+    "new-G": {
+      "rows": 2357,
+      "weight": 2357.0,
+      "arrows": 2357,
+      "uniquePrograms": 1,
+      "writers": {
+        "claude-opus-5-5": 1554,
+        "claude-sonnet-5-5": 437,
+        "claude-haiku-5-5": 366
+      },
+      "sources": {
+        "new-G": 2357
+      },
+      "edges": {
+        "1": 2357
+      },
+      "parents": 1200,
+      "worlds": 1200,
+      "worldPlans": 2357,
+      "messages": 2326,
+      "syntaxClasses": 420,
+      "masked": 889,
+      "rowsMasked": 2250,
+      "missingTexts": 0,
+      "missingWorld": 0,
+      "history": {
+        "False": 2357
+      },
+      "nodes": {
+        "6": 338,
+        "5": 339,
+        "8": 336,
+        "7": 335,
+        "9": 336,
+        "10": 336,
+        "4": 337
+      },
+      "focus": {
+        "none": 2357
+      },
+      "allExisting": {
+        "True": 2357
+      },
+      "onlyEdges": {
+        "True": 2357
+      },
+      "shared": {
+        "False": 2357
+      },
+      "sourceOrder": {
+        "True": 2357
+      },
+      "mentionOrder": {
+        "source-first": 256,
+        "unresolved": 1995,
+        "destination-first": 106
+      },
+      "queryOrder": {
+        "source-first": 1641,
+        "destination-first": 609,
+        "unresolved": 107
+      },
+      "mentions": {
+        "2": 362,
+        "0": 417,
+        "1": 1578
+      },
+      "typed": {
+        "True": 2357
+      },
+      "hits": {
+        "None": 2357
+      },
+      "clauses": {
+        "3": 144,
+        "2": 1049,
+        "1": 1148,
+        "4": 16
+      }
+    },
+    "plans": {
+      "rows": 1115,
+      "weight": 1085.396,
+      "arrows": 1115,
+      "uniquePrograms": 1,
+      "writers": {
+        "codex-grammar": 776,
+        "claude-code-opus": 339
+      },
+      "sources": {
+        "plans": 1115
+      },
+      "edges": {
+        "1": 1115
+      },
+      "parents": 111,
+      "worlds": 424,
+      "worldPlans": 424,
+      "messages": 1115,
+      "syntaxClasses": 14,
+      "masked": 36,
+      "rowsMasked": 1115,
+      "missingTexts": 0,
+      "missingWorld": 0,
+      "history": {
+        "False": 1115
+      },
+      "nodes": {
+        "16": 181,
+        "12": 219,
+        "6": 169,
+        "8": 178,
+        "20": 150,
+        "10": 218
+      },
+      "focus": {
+        "none": 1115
+      },
+      "allExisting": {
+        "True": 1115
+      },
+      "onlyEdges": {
+        "True": 1115
+      },
+      "shared": {
+        "False": 1115
+      },
+      "sourceOrder": {
+        "True": 1115
+      },
+      "mentionOrder": {
+        "unresolved": 1070,
+        "source-first": 45
+      },
+      "queryOrder": {
+        "source-first": 1114,
+        "destination-first": 1
+      },
+      "mentions": {
+        "1": 352,
+        "0": 718,
+        "2": 45
+      },
+      "typed": {
+        "True": 1115
+      },
+      "hits": {
+        "True": 1115
+      },
+      "clauses": {
+        "1": 1108,
+        "2": 7
+      }
+    },
+    "plans45": {
+      "rows": 117,
+      "weight": 190.378,
+      "arrows": 117,
+      "uniquePrograms": 1,
+      "writers": {
+        "claude-code-opus": 117
+      },
+      "sources": {
+        "plans45": 117
+      },
+      "edges": {
+        "1": 117
+      },
+      "parents": 105,
+      "worlds": 117,
+      "worldPlans": 117,
+      "messages": 117,
+      "syntaxClasses": 15,
+      "masked": 30,
+      "rowsMasked": 109,
+      "missingTexts": 0,
+      "missingWorld": 0,
+      "history": {
+        "False": 117
+      },
+      "nodes": {
+        "16": 15,
+        "10": 27,
+        "12": 18,
+        "20": 19,
+        "6": 20,
+        "8": 18
+      },
+      "focus": {
+        "none": 117
+      },
+      "allExisting": {
+        "True": 117
+      },
+      "onlyEdges": {
+        "True": 117
+      },
+      "shared": {
+        "False": 117
+      },
+      "sourceOrder": {
+        "True": 117
+      },
+      "mentionOrder": {
+        "unresolved": 114,
+        "source-first": 3
+      },
+      "queryOrder": {
+        "source-first": 109,
+        "unresolved": 8
+      },
+      "mentions": {
+        "1": 29,
+        "0": 85,
+        "2": 3
+      },
+      "typed": {
+        "True": 117
+      },
+      "hits": {
+        "True": 117
+      },
+      "clauses": {
+        "1": 111,
+        "2": 5,
+        "3": 1
+      }
+    },
+    "relative": {
+      "rows": 71,
+      "weight": 40.693,
+      "arrows": 71,
+      "uniquePrograms": 1,
+      "writers": {
+        "claude-code-opus": 27,
+        "codex-grammar": 44
+      },
+      "sources": {
+        "relative": 71
+      },
+      "edges": {
+        "1": 71
+      },
+      "parents": 43,
+      "worlds": 43,
+      "worldPlans": 43,
+      "messages": 71,
+      "syntaxClasses": 10,
+      "masked": 11,
+      "rowsMasked": 68,
+      "missingTexts": 0,
+      "missingWorld": 0,
+      "history": {
+        "False": 71
+      },
+      "nodes": {
+        "11": 12,
+        "12": 29,
+        "10": 8,
+        "13": 22
+      },
+      "focus": {
+        "none": 43,
+        "other": 28
+      },
+      "allExisting": {
+        "True": 71
+      },
+      "onlyEdges": {
+        "True": 71
+      },
+      "shared": {
+        "False": 71
+      },
+      "sourceOrder": {
+        "True": 71
+      },
+      "mentionOrder": {
+        "unresolved": 71
+      },
+      "queryOrder": {
+        "source-first": 68,
+        "unresolved": 3
+      },
+      "mentions": {
+        "0": 29,
+        "1": 42
+      },
+      "typed": {
+        "True": 71
+      },
+      "hits": {
+        "True": 71
+      },
+      "clauses": {
+        "1": 70,
+        "2": 1
+      }
+    }
+  },
+  "singleOrdered": {
+    "None": 5227,
+    "True": 2357
+  },
+  "afterFirstFind": {
+    "tool.draw-find tool.draw-find": 27064,
+    "tool.draw-find tool.draw-set": 34214,
+    "tool.draw-find tool.draw-inspect": 14075,
+    "tool.draw-find tool.draw-move": 311,
+    "tool.draw-find tool.draw-remove": 293,
+    "tool.draw-find tool.draw-at": 194,
+    "tool.draw-find tool.draw-copy": 4990,
+    "tool.draw-find tool.draw-stretch": 220,
+    "tool.draw-find tool.draw-ungroup": 136,
+    "tool.draw-find tool.draw-dimensions": 126,
+    "tool.draw-find tool.draw-scale": 12535,
+    "tool.draw-find tool.draw-select": 2993,
+    "tool.draw-find tool.draw-delete": 5640,
+    "tool.draw-find tool.draw-complete-link": 95,
+    "tool.draw-find tool.draw-shift": 216,
+    "tool.draw-find tool.draw-ask-link": 40,
+    "tool.draw-find tool.draw-rename": 12576,
+    "tool.draw-find tool.draw-bend": 102,
+    "tool.draw-find": 32,
+    "tool.draw-find tool.draw-reverse": 90,
+    "tool.draw-find tool.draw-ask": 8652,
+    "tool.draw-find tool.dialog-reply": 2220
+  },
+  "weightedAfterFirstFind": {
+    "tool.draw-find tool.draw-find": 26608.358656,
+    "tool.draw-find tool.draw-set": 33034.211904999975,
+    "tool.draw-find tool.draw-inspect": 19037.969148,
+    "tool.draw-find tool.draw-move": 311.0,
+    "tool.draw-find tool.draw-remove": 293.0,
+    "tool.draw-find tool.draw-at": 194.0,
+    "tool.draw-find tool.draw-copy": 4067.8490390000006,
+    "tool.draw-find tool.draw-stretch": 220.0,
+    "tool.draw-find tool.draw-ungroup": 136.0,
+    "tool.draw-find tool.draw-dimensions": 126.0,
+    "tool.draw-find tool.draw-scale": 10492.979423999997,
+    "tool.draw-find tool.draw-select": 3271.315603,
+    "tool.draw-find tool.draw-delete": 4501.847752999999,
+    "tool.draw-find tool.draw-complete-link": 95.0,
+    "tool.draw-find tool.draw-shift": 216.0,
+    "tool.draw-find tool.draw-ask-link": 40.0,
+    "tool.draw-find tool.draw-rename": 12046.224909999995,
+    "tool.draw-find tool.draw-bend": 102.0,
+    "tool.draw-find": 32.0,
+    "tool.draw-find tool.draw-reverse": 90.0,
+    "tool.draw-find tool.draw-ask": 17030.375089,
+    "tool.draw-find tool.dialog-reply": 2297.610031
+  },
+  "startingWithTwoFindsThenArrow": 12842,
+  "uniqueUnorderedPairs": 4306,
+  "bothDirections": 1157,
+  "panel": {
+    "all": {
+      "rows": 65,
+      "exact": 15,
+      "callsAndStatus": {
+        "tool.draw-find tool.draw-find tool.draw-arrow / found found": 19,
+        "tool.draw-find tool.draw-rename tool.draw-rename / found": 2,
+        "tool.draw-find tool.draw-ask / missing": 7,
+        "tool.draw-find tool.draw-inspect / found": 6,
+        "tool.dialog-reply / ": 6,
+        "tool.draw-find tool.draw-set / found": 2,
+        "tool.draw-find tool.draw-find tool.draw-arrow tool.draw-arrow / found found": 3,
+        "tool.draw-find tool.draw-find tool.draw-ask / found found": 1,
+        "tool.draw-find tool.draw-ask / ambiguous": 3,
+        "tool.draw-find tool.dialog-reply / found": 4,
+        "tool.draw-find / found": 1,
+        "tool.draw-find tool.draw-set tool.draw-set / found": 2,
+        "tool.draw-find tool.draw-set tool.draw-find tool.draw-ask / found missing": 1,
+        "tool.draw-find tool.draw-rename / found": 3,
+        "tool.draw-find tool.draw-ask / found": 2,
+        "tool.draw-find tool.draw-find tool.draw-ask / found missing": 3
+      },
+      "decisions": {
+        "right": 15,
+        "missing": 43,
+        "same": 3,
+        "reversed": 4
+      },
+      "clauses": {
+        "2": 25,
+        "1": 17,
+        "3": 16,
+        "4": 5,
+        "5": 2
+      },
+      "mentions": {
+        "2": 39,
+        "1": 23,
+        "0": 3
+      },
+      "order": {
+        "source-first": 18,
+        "unresolved": 26,
+        "destination-first": 21
+      },
+      "matches": {
+        "overlap": 0,
+        "trainByWireClasses": 28,
+        "trainByWireClassesAndLabelCount": 21,
+        "trainByWireClassesLabelsAndOrder": 9
+      }
+    },
+    "source-first": {
+      "rows": 25,
+      "exact": 7,
+      "callsAndStatus": {
+        "tool.draw-find tool.draw-find tool.draw-arrow / found found": 9,
+        "tool.draw-find tool.draw-rename tool.draw-rename / found": 1,
+        "tool.draw-find tool.draw-ask / missing": 1,
+        "tool.draw-find tool.draw-inspect / found": 2,
+        "tool.dialog-reply / ": 1,
+        "tool.draw-find tool.draw-set / found": 1,
+        "tool.draw-find tool.draw-find tool.draw-arrow tool.draw-arrow / found found": 1,
+        "tool.draw-find tool.draw-find tool.draw-ask / found found": 1,
+        "tool.draw-find tool.draw-ask / ambiguous": 1,
+        "tool.draw-find tool.dialog-reply / found": 2,
+        "tool.draw-find / found": 1,
+        "tool.draw-find tool.draw-set tool.draw-set / found": 1,
+        "tool.draw-find tool.draw-set tool.draw-find tool.draw-ask / found missing": 1,
+        "tool.draw-find tool.draw-rename / found": 1,
+        "tool.draw-find tool.draw-ask / found": 1
+      },
+      "decisions": {
+        "right": 7,
+        "missing": 15,
+        "same": 1,
+        "reversed": 2
+      },
+      "clauses": {
+        "2": 7,
+        "1": 8,
+        "3": 7,
+        "4": 2,
+        "5": 1
+      },
+      "mentions": {
+        "2": 18,
+        "1": 6,
+        "0": 1
+      },
+      "order": {
+        "source-first": 18,
+        "unresolved": 7
+      },
+      "matches": {
+        "overlap": 0,
+        "trainByWireClasses": 10,
+        "trainByWireClassesAndLabelCount": 6,
+        "trainByWireClassesLabelsAndOrder": 6
+      }
+    },
+    "destination-first": {
+      "rows": 25,
+      "exact": 5,
+      "callsAndStatus": {
+        "tool.draw-find tool.draw-find tool.draw-arrow / found found": 7,
+        "tool.dialog-reply / ": 3,
+        "tool.draw-find tool.draw-find tool.draw-arrow tool.draw-arrow / found found": 2,
+        "tool.draw-find tool.draw-inspect / found": 3,
+        "tool.draw-find tool.draw-ask / found": 1,
+        "tool.draw-find tool.draw-set tool.draw-set / found": 1,
+        "tool.draw-find tool.draw-rename / found": 2,
+        "tool.draw-find tool.draw-set / found": 1,
+        "tool.draw-find tool.draw-rename tool.draw-rename / found": 1,
+        "tool.draw-find tool.draw-find tool.draw-ask / found missing": 1,
+        "tool.draw-find tool.draw-ask / missing": 1,
+        "tool.draw-find tool.dialog-reply / found": 2
+      },
+      "decisions": {
+        "right": 5,
+        "missing": 16,
+        "same": 2,
+        "reversed": 2
+      },
+      "clauses": {
+        "1": 4,
+        "2": 12,
+        "3": 7,
+        "4": 2
+      },
+      "mentions": {
+        "2": 20,
+        "1": 5
+      },
+      "order": {
+        "destination-first": 20,
+        "unresolved": 5
+      },
+      "matches": {
+        "overlap": 0,
+        "trainByWireClasses": 11,
+        "trainByWireClassesAndLabelCount": 8,
+        "trainByWireClassesLabelsAndOrder": 3
+      }
+    },
+    "focus": {
+      "rows": 15,
+      "exact": 3,
+      "callsAndStatus": {
+        "tool.draw-find tool.draw-find tool.draw-arrow / found found": 3,
+        "tool.draw-find tool.draw-ask / missing": 5,
+        "tool.draw-find tool.draw-ask / ambiguous": 2,
+        "tool.draw-find tool.draw-find tool.draw-ask / found missing": 2,
+        "tool.dialog-reply / ": 2,
+        "tool.draw-find tool.draw-inspect / found": 1
+      },
+      "decisions": {
+        "right": 3,
+        "missing": 12
+      },
+      "clauses": {
+        "1": 5,
+        "2": 6,
+        "3": 2,
+        "5": 1,
+        "4": 1
+      },
+      "mentions": {
+        "1": 12,
+        "0": 2,
+        "2": 1
+      },
+      "order": {
+        "unresolved": 14,
+        "destination-first": 1
+      },
+      "matches": {
+        "overlap": 0,
+        "trainByWireClasses": 7,
+        "trainByWireClassesAndLabelCount": 7,
+        "trainByWireClassesLabelsAndOrder": 0
+      }
+    }
+  },
+  "visibleRows": [
+    {
+      "id": "arrow-001",
+      "category": "source-first",
+      "decision": "right",
+      "exact": true,
+      "hits": 2,
+      "plan": [
+        "tool.draw-find",
+        "tool.draw-find",
+        "tool.draw-arrow"
+      ],
+      "shape": "nominal clause relation nominal clause nominal nominal relation nominal relation nominal",
+      "words": 15,
+      "mentions": 2,
+      "labelOrder": "source-first",
+      "nodes": 4,
+      "textHash": "0c5b28bc72bcfaadecb4cb944c9d87703bf27da26ba862a2b55b63df57ac85f3",
+      "lookups": "found found",
+      "overlap": 0,
+      "clauses": 2,
+      "trainByWireClasses": 0,
+      "trainByWireClassesAndLabelCount": 0,
+      "trainByWireClassesLabelsAndOrder": 0
+    },
+    {
+      "id": "arrow-002",
+      "category": "source-first",
+      "decision": "missing",
+      "exact": false,
+      "hits": 1,
+      "plan": [
+        "tool.draw-find",
+        "tool.draw-rename",
+        "tool.draw-rename"
+      ],
+      "shape": "clause nominal relation nominal nominal",
+      "words": 7,
+      "mentions": 2,
+      "labelOrder": "source-first",
+      "nodes": 4,
+      "textHash": "4d20f29b033d7452a71227e6f9b4d42e854fddae6b447fb6ff9f1c021af1a02e",
+      "lookups": "found",
+      "overlap": 0,
+      "clauses": 1,
+      "trainByWireClasses": 0,
+      "trainByWireClassesAndLabelCount": 0,
+      "trainByWireClassesLabelsAndOrder": 0
+    },
+    {
+      "id": "arrow-003",
+      "category": "source-first",
+      "decision": "missing",
+      "exact": false,
+      "hits": 0,
+      "plan": [
+        "tool.draw-find",
+        "tool.draw-ask"
+      ],
+      "shape": "nominal clause nominal relation nominal clause nominal clause relation nominal relation nominal relation",
+      "words": 18,
+      "mentions": 2,
+      "labelOrder": "source-first",
+      "nodes": 5,
+      "textHash": "1c5ec7026b2170b1bbb2847cb25290401fe56e994262f4e2d4ac5e4eac79c6f1",
+      "lookups": "missing",
+      "overlap": 0,
+      "clauses": 3,
+      "trainByWireClasses": 0,
+      "trainByWireClassesAndLabelCount": 0,
+      "trainByWireClassesLabelsAndOrder": 0
+    },
+    {
+      "id": "arrow-004",
+      "category": "source-first",
+      "decision": "missing",
+      "exact": false,
+      "hits": 1,
+      "plan": [
+        "tool.draw-find",
+        "tool.draw-inspect"
+      ],
+      "shape": "clause nominal nominal nominal clause relation nominal relation relation nominal clause clause nominal relation",
+      "words": 15,
+      "mentions": 2,
+      "labelOrder": "source-first",
+      "nodes": 3,
+      "textHash": "4edd38af6aae8ae33ceec6584fdccdd9d1ebca5b3033a7f17bc37468d2718229",
+      "lookups": "found",
+      "overlap": 0,
+      "clauses": 4,
+      "trainByWireClasses": 0,
+      "trainByWireClassesAndLabelCount": 0,
+      "trainByWireClassesLabelsAndOrder": 0
+    },
+    {
+      "id": "arrow-005",
+      "category": "source-first",
+      "decision": "missing",
+      "exact": false,
+      "hits": 0,
+      "plan": [
+        "tool.dialog-reply"
+      ],
+      "shape": "clause nominal relation nominal coordination clause nominal relation nominal",
+      "words": 13,
+      "mentions": 1,
+      "labelOrder": "unresolved",
+      "nodes": 5,
+      "textHash": "cd0a03b5ba889baf5d5df7f7a32440f26b8d08d3172832e78f5c82b296c78959",
+      "lookups": "",
+      "overlap": 0,
+      "clauses": 2,
+      "trainByWireClasses": 2,
+      "trainByWireClassesAndLabelCount": 2,
+      "trainByWireClassesLabelsAndOrder": 2
+    },
+    {
+      "id": "arrow-006",
+      "category": "source-first",
+      "decision": "missing",
+      "exact": false,
+      "hits": 1,
+      "plan": [
+        "tool.draw-find",
+        "tool.draw-set"
+      ],
+      "shape": "nominal coordination nominal clause nominal clause nominal clause relation",
+      "words": 13,
+      "mentions": 2,
+      "labelOrder": "source-first",
+      "nodes": 6,
+      "textHash": "277d22b4acb04952c46ef38cd5206461c0ef4a3001d2be5469b224e719ae3954",
+      "lookups": "found",
+      "overlap": 0,
+      "clauses": 3,
+      "trainByWireClasses": 0,
+      "trainByWireClassesAndLabelCount": 0,
+      "trainByWireClassesLabelsAndOrder": 0
+    },
+    {
+      "id": "arrow-007",
+      "category": "source-first",
+      "decision": "missing",
+      "exact": false,
+      "hits": 1,
+      "plan": [
+        "tool.draw-find",
+        "tool.draw-inspect"
+      ],
+      "shape": "nominal clause relation clause nominal clause nominal relation clause nominal nominal relation nominal",
+      "words": 18,
+      "mentions": 2,
+      "labelOrder": "source-first",
+      "nodes": 4,
+      "textHash": "8e400df4436589e8b87a25d2b8f8f309f88332024183c0f6116a2115ac3dee22",
+      "lookups": "found",
+      "overlap": 0,
+      "clauses": 4,
+      "trainByWireClasses": 0,
+      "trainByWireClassesAndLabelCount": 0,
+      "trainByWireClassesLabelsAndOrder": 0
+    },
+    {
+      "id": "arrow-008",
+      "category": "source-first",
+      "decision": "same",
+      "exact": false,
+      "hits": 1,
+      "plan": [
+        "tool.draw-find",
+        "tool.draw-find",
+        "tool.draw-arrow",
+        "tool.draw-arrow"
+      ],
+      "shape": "relation nominal clause nominal relation nominal nominal relation",
+      "words": 10,
+      "mentions": 2,
+      "labelOrder": "source-first",
+      "nodes": 4,
+      "textHash": "5768dc7c44f1418fefc7d90b7e65dd45e7e7b7ab2bee46d255620afd7b9edaf0",
+      "lookups": "found found",
+      "overlap": 0,
+      "clauses": 1,
+      "trainByWireClasses": 0,
+      "trainByWireClassesAndLabelCount": 0,
+      "trainByWireClassesLabelsAndOrder": 0
+    },
+    {
+      "id": "arrow-009",
+      "category": "source-first",
+      "decision": "right",
+      "exact": true,
+      "hits": 2,
+      "plan": [
+        "tool.draw-find",
+        "tool.draw-find",
+        "tool.draw-arrow"
+      ],
+      "shape": "nominal clause nominal clause nominal nominal relation nominal",
+      "words": 14,
+      "mentions": 2,
+      "labelOrder": "source-first",
+      "nodes": 3,
+      "textHash": "89a1017d63207dc5dff681b8ddeee8e280c0ed55afa71270c47389f4789d1183",
+      "lookups": "found found",
+      "overlap": 0,
+      "clauses": 2,
+      "trainByWireClasses": 0,
+      "trainByWireClassesAndLabelCount": 0,
+      "trainByWireClassesLabelsAndOrder": 0
+    },
+    {
+      "id": "arrow-010",
+      "category": "source-first",
+      "decision": "missing",
+      "exact": false,
+      "hits": 2,
+      "plan": [
+        "tool.draw-find",
+        "tool.draw-find",
+        "tool.draw-ask"
+      ],
+      "shape": "clause nominal relation nominal relation nominal relation nominal nominal clause",
+      "words": 17,
+      "mentions": 1,
+      "labelOrder": "unresolved",
+      "nodes": 5,
+      "textHash": "d465ccf5b009d90b606f669993a48c7c2f1fb722c2f5d879af160bea71238dfe",
+      "lookups": "found found",
+      "overlap": 0,
+      "clauses": 2,
+      "trainByWireClasses": 1,
+      "trainByWireClassesAndLabelCount": 1,
+      "trainByWireClassesLabelsAndOrder": 1
+    },
+    {
+      "id": "arrow-011",
+      "category": "source-first",
+      "decision": "missing",
+      "exact": false,
+      "hits": 0,
+      "plan": [
+        "tool.draw-find",
+        "tool.draw-ask"
+      ],
+      "shape": "clause nominal relation nominal",
+      "words": 6,
+      "mentions": 2,
+      "labelOrder": "source-first",
+      "nodes": 4,
+      "textHash": "62d69f7eee9c40401cfb66a06f9b0df3b8da9c1652bd84f2c1922a0ea84cd472",
+      "lookups": "ambiguous",
+      "overlap": 0,
+      "clauses": 1,
+      "trainByWireClasses": 764,
+      "trainByWireClassesAndLabelCount": 54,
+      "trainByWireClassesLabelsAndOrder": 54
+    },
+    {
+      "id": "arrow-012",
+      "category": "source-first",
+      "decision": "missing",
+      "exact": false,
+      "hits": 1,
+      "plan": [
+        "tool.draw-find",
+        "tool.dialog-reply"
+      ],
+      "shape": "nominal clause nominal nominal clause nominal relation nominal",
+      "words": 15,
+      "mentions": 2,
+      "labelOrder": "source-first",
+      "nodes": 4,
+      "textHash": "fc6113d27c186ccb9738d9d99b8edb91375f45c97343bd3e7014fbaa8fab3d1e",
+      "lookups": "found",
+      "overlap": 0,
+      "clauses": 2,
+      "trainByWireClasses": 0,
+      "trainByWireClassesAndLabelCount": 0,
+      "trainByWireClassesLabelsAndOrder": 0
+    },
+    {
+      "id": "arrow-013",
+      "category": "source-first",
+      "decision": "missing",
+      "exact": false,
+      "hits": 1,
+      "plan": [
+        "tool.draw-find",
+        "tool.dialog-reply"
+      ],
+      "shape": "relation nominal clause nominal relation nominal relation nominal",
+      "words": 12,
+      "mentions": 2,
+      "labelOrder": "source-first",
+      "nodes": 3,
+      "textHash": "76217a4e518a02280052876c59398dd43e7964834cb738a6719b6692b7675ae9",
+      "lookups": "found",
+      "overlap": 0,
+      "clauses": 1,
+      "trainByWireClasses": 5,
+      "trainByWireClassesAndLabelCount": 0,
+      "trainByWireClassesLabelsAndOrder": 0
+    },
+    {
+      "id": "arrow-014",
+      "category": "source-first",
+      "decision": "right",
+      "exact": true,
+      "hits": 2,
+      "plan": [
+        "tool.draw-find",
+        "tool.draw-find",
+        "tool.draw-arrow"
+      ],
+      "shape": "nominal clause relation nominal clause nominal nominal relation clause nominal",
+      "words": 14,
+      "mentions": 2,
+      "labelOrder": "source-first",
+      "nodes": 5,
+      "textHash": "d435ca757ea466b748ca58faa05c3af6f88ae8351f4e4a102ac820f6233bf5bb",
+      "lookups": "found found",
+      "overlap": 0,
+      "clauses": 3,
+      "trainByWireClasses": 0,
+      "trainByWireClassesAndLabelCount": 0,
+      "trainByWireClassesLabelsAndOrder": 0
+    },
+    {
+      "id": "arrow-015",
+      "category": "source-first",
+      "decision": "right",
+      "exact": true,
+      "hits": 2,
+      "plan": [
+        "tool.draw-find",
+        "tool.draw-find",
+        "tool.draw-arrow"
+      ],
+      "shape": "clause nominal relation nominal relation nominal relation nominal",
+      "words": 11,
+      "mentions": 2,
+      "labelOrder": "source-first",
+      "nodes": 5,
+      "textHash": "b1dfbd12ae3f45a5e510c55a47bf2ec4319a244089beaf36e27f57c43a632bda",
+      "lookups": "found found",
+      "overlap": 0,
+      "clauses": 1,
+      "trainByWireClasses": 139,
+      "trainByWireClassesAndLabelCount": 0,
+      "trainByWireClassesLabelsAndOrder": 0
+    },
+    {
+      "id": "arrow-016",
+      "category": "source-first",
+      "decision": "missing",
+      "exact": false,
+      "hits": 1,
+      "plan": [
+        "tool.draw-find"
+      ],
+      "shape": "nominal relation nominal clause relation nominal clause nominal nominal",
+      "words": 15,
+      "mentions": 1,
+      "labelOrder": "unresolved",
+      "nodes": 4,
+      "textHash": "9aace698fcde053d885e509f0586a1f38bfc50bb686900088b4fb76ae0ecaa6f",
+      "lookups": "found",
+      "overlap": 0,
+      "clauses": 2,
+      "trainByWireClasses": 1,
+      "trainByWireClassesAndLabelCount": 0,
+      "trainByWireClassesLabelsAndOrder": 0
+    },
+    {
+      "id": "arrow-017",
+      "category": "source-first",
+      "decision": "missing",
+      "exact": false,
+      "hits": 1,
+      "plan": [
+        "tool.draw-find",
+        "tool.draw-set",
+        "tool.draw-set"
+      ],
+      "shape": "clause nominal clause nominal nominal relation nominal relation relation clause nominal relation nominal relation nominal clause relation nominal clause",
+      "words": 20,
+      "mentions": 2,
+      "labelOrder": "source-first",
+      "nodes": 4,
+      "textHash": "9d717f7ece7651e17cf16159bff3224551da12014e4ccd3e3dcf6de24cd80f2b",
+      "lookups": "found",
+      "overlap": 0,
+      "clauses": 5,
+      "trainByWireClasses": 0,
+      "trainByWireClassesAndLabelCount": 0,
+      "trainByWireClassesLabelsAndOrder": 0
+    },
+    {
+      "id": "arrow-018",
+      "category": "source-first",
+      "decision": "missing",
+      "exact": false,
+      "hits": 1,
+      "plan": [
+        "tool.draw-find",
+        "tool.draw-set",
+        "tool.draw-find",
+        "tool.draw-ask"
+      ],
+      "shape": "clause nominal nominal clause nominal clause relation nominal relation nominal relation",
+      "words": 15,
+      "mentions": 1,
+      "labelOrder": "unresolved",
+      "nodes": 5,
+      "textHash": "3d1ca99da808a7ee384340e29f6d44fdf274213091697057e8665866a98c1f13",
+      "lookups": "found missing",
+      "overlap": 0,
+      "clauses": 3,
+      "trainByWireClasses": 0,
+      "trainByWireClassesAndLabelCount": 0,
+      "trainByWireClassesLabelsAndOrder": 0
+    },
+    {
+      "id": "arrow-019",
+      "category": "source-first",
+      "decision": "missing",
+      "exact": false,
+      "hits": 1,
+      "plan": [
+        "tool.draw-find",
+        "tool.draw-rename"
+      ],
+      "shape": "nominal clause clause nominal relation clause nominal relation nominal relation nominal",
+      "words": 15,
+      "mentions": 2,
+      "labelOrder": "source-first",
+      "nodes": 4,
+      "textHash": "dd75a21000b8b248fae0d856f3cb92509b830081e3d413062500505965542a2f",
+      "lookups": "found",
+      "overlap": 0,
+      "clauses": 3,
+      "trainByWireClasses": 0,
+      "trainByWireClassesAndLabelCount": 0,
+      "trainByWireClassesLabelsAndOrder": 0
+    },
+    {
+      "id": "arrow-020",
+      "category": "source-first",
+      "decision": "right",
+      "exact": true,
+      "hits": 2,
+      "plan": [
+        "tool.draw-find",
+        "tool.draw-find",
+        "tool.draw-arrow"
+      ],
+      "shape": "clause nominal clause relation nominal coordination clause relation nominal relation",
+      "words": 13,
+      "mentions": 1,
+      "labelOrder": "unresolved",
+      "nodes": 5,
+      "textHash": "c94f47f9707f365db1259e936c8cceab7e5da3e262118575b38efbb141ec3556",
+      "lookups": "found found",
+      "overlap": 0,
+      "clauses": 3,
+      "trainByWireClasses": 13,
+      "trainByWireClassesAndLabelCount": 12,
+      "trainByWireClassesLabelsAndOrder": 12
+    },
+    {
+      "id": "arrow-021",
+      "category": "source-first",
+      "decision": "right",
+      "exact": true,
+      "hits": 2,
+      "plan": [
+        "tool.draw-find",
+        "tool.draw-find",
+        "tool.draw-arrow"
+      ],
+      "shape": "clause nominal relation nominal",
+      "words": 7,
+      "mentions": 1,
+      "labelOrder": "unresolved",
+      "nodes": 3,
+      "textHash": "96d1adec3bc3994e5db66ea97fb1149bb603b20878c7a682b88ec96f3c333290",
+      "lookups": "found found",
+      "overlap": 0,
+      "clauses": 1,
+      "trainByWireClasses": 764,
+      "trainByWireClassesAndLabelCount": 363,
+      "trainByWireClassesLabelsAndOrder": 363
+    },
+    {
+      "id": "arrow-022",
+      "category": "source-first",
+      "decision": "reversed",
+      "exact": false,
+      "hits": 2,
+      "plan": [
+        "tool.draw-find",
+        "tool.draw-find",
+        "tool.draw-arrow"
+      ],
+      "shape": "clause nominal nominal relation nominal coordination relation nominal",
+      "words": 11,
+      "mentions": 2,
+      "labelOrder": "source-first",
+      "nodes": 5,
+      "textHash": "53b4601af7f7956b0d2df78be0c5f5e2d10edfab2eb4cca8fe37380d8c41af8b",
+      "lookups": "found found",
+      "overlap": 0,
+      "clauses": 1,
+      "trainByWireClasses": 0,
+      "trainByWireClassesAndLabelCount": 0,
+      "trainByWireClassesLabelsAndOrder": 0
+    },
+    {
+      "id": "arrow-023",
+      "category": "source-first",
+      "decision": "right",
+      "exact": true,
+      "hits": 2,
+      "plan": [
+        "tool.draw-find",
+        "tool.draw-find",
+        "tool.draw-arrow"
+      ],
+      "shape": "nominal clause nominal relation nominal clause nominal clause nominal relation nominal relation nominal relation",
+      "words": 15,
+      "mentions": 2,
+      "labelOrder": "source-first",
+      "nodes": 4,
+      "textHash": "2689d412b7aeec26ad52f44523c79227f90db8464cccd99274da294b2fea5607",
+      "lookups": "found found",
+      "overlap": 0,
+      "clauses": 3,
+      "trainByWireClasses": 0,
+      "trainByWireClassesAndLabelCount": 0,
+      "trainByWireClassesLabelsAndOrder": 0
+    },
+    {
+      "id": "arrow-024",
+      "category": "source-first",
+      "decision": "reversed",
+      "exact": false,
+      "hits": 2,
+      "plan": [
+        "tool.draw-find",
+        "tool.draw-find",
+        "tool.draw-arrow"
+      ],
+      "shape": "clause nominal relation nominal relation nominal",
+      "words": 8,
+      "mentions": 2,
+      "labelOrder": "source-first",
+      "nodes": 6,
+      "textHash": "1b45605e1ea66732843243cad975dbecb4f2f0adb66c29c0daeba96b06cc4f23",
+      "lookups": "found found",
+      "overlap": 0,
+      "clauses": 1,
+      "trainByWireClasses": 2455,
+      "trainByWireClassesAndLabelCount": 176,
+      "trainByWireClassesLabelsAndOrder": 175
+    },
+    {
+      "id": "arrow-025",
+      "category": "source-first",
+      "decision": "missing",
+      "exact": false,
+      "hits": 1,
+      "plan": [
+        "tool.draw-find",
+        "tool.draw-ask"
+      ],
+      "shape": "clause nominal relation nominal relation nominal nominal clause nominal",
+      "words": 18,
+      "mentions": 0,
+      "labelOrder": "unresolved",
+      "nodes": 4,
+      "textHash": "14ae22ed87a57910f382f98c345d85c0b94b83fb6d3c41d09c3cb5d7798ec295",
+      "lookups": "found",
+      "overlap": 0,
+      "clauses": 2,
+      "trainByWireClasses": 2,
+      "trainByWireClassesAndLabelCount": 0,
+      "trainByWireClassesLabelsAndOrder": 0
+    },
+    {
+      "id": "arrow-026",
+      "category": "destination-first",
+      "decision": "right",
+      "exact": true,
+      "hits": 2,
+      "plan": [
+        "tool.draw-find",
+        "tool.draw-find",
+        "tool.draw-arrow"
+      ],
+      "shape": "nominal clause nominal relation nominal",
+      "words": 8,
+      "mentions": 2,
+      "labelOrder": "destination-first",
+      "nodes": 3,
+      "textHash": "2b19a8c6b543916e7f060215f92cce18ef47cbbb9c7242252d0c068679d0c247",
+      "lookups": "found found",
+      "overlap": 0,
+      "clauses": 1,
+      "trainByWireClasses": 45,
+      "trainByWireClassesAndLabelCount": 12,
+      "trainByWireClassesLabelsAndOrder": 12
+    },
+    {
+      "id": "arrow-027",
+      "category": "destination-first",
+      "decision": "missing",
+      "exact": false,
+      "hits": 0,
+      "plan": [
+        "tool.dialog-reply"
+      ],
+      "shape": "nominal clause relation nominal clause nominal nominal",
+      "words": 12,
+      "mentions": 2,
+      "labelOrder": "destination-first",
+      "nodes": 5,
+      "textHash": "5717fa47a84e9963133646310fe91d326d9872662845d4719841ca481e68d128",
+      "lookups": "",
+      "overlap": 0,
+      "clauses": 2,
+      "trainByWireClasses": 10,
+      "trainByWireClassesAndLabelCount": 5,
+      "trainByWireClassesLabelsAndOrder": 0
+    },
+    {
+      "id": "arrow-028",
+      "category": "destination-first",
+      "decision": "same",
+      "exact": false,
+      "hits": 1,
+      "plan": [
+        "tool.draw-find",
+        "tool.draw-find",
+        "tool.draw-arrow",
+        "tool.draw-arrow"
+      ],
+      "shape": "relation nominal nominal clause relation clause nominal clause relation nominal nominal relation relation",
+      "words": 13,
+      "mentions": 2,
+      "labelOrder": "destination-first",
+      "nodes": 4,
+      "textHash": "417ceaa5d39315e60410515e02a594e42708677d9e9349bcf2466a3964253d4f",
+      "lookups": "found found",
+      "overlap": 0,
+      "clauses": 3,
+      "trainByWireClasses": 0,
+      "trainByWireClassesAndLabelCount": 0,
+      "trainByWireClassesLabelsAndOrder": 0
+    },
+    {
+      "id": "arrow-029",
+      "category": "destination-first",
+      "decision": "missing",
+      "exact": false,
+      "hits": 1,
+      "plan": [
+        "tool.draw-find",
+        "tool.draw-inspect"
+      ],
+      "shape": "nominal clause nominal relation nominal clause nominal relation nominal",
+      "words": 13,
+      "mentions": 2,
+      "labelOrder": "destination-first",
+      "nodes": 5,
+      "textHash": "d8d72a475397e90cf2142b19c7df74e1156e1ef4f46bf8d8a22cc6e93b372026",
+      "lookups": "found",
+      "overlap": 0,
+      "clauses": 2,
+      "trainByWireClasses": 0,
+      "trainByWireClassesAndLabelCount": 0,
+      "trainByWireClassesLabelsAndOrder": 0
+    },
+    {
+      "id": "arrow-030",
+      "category": "destination-first",
+      "decision": "missing",
+      "exact": false,
+      "hits": 1,
+      "plan": [
+        "tool.draw-find",
+        "tool.draw-ask"
+      ],
+      "shape": "nominal clause nominal relation nominal clause nominal relation nominal nominal coordination clause nominal relation",
+      "words": 19,
+      "mentions": 1,
+      "labelOrder": "unresolved",
+      "nodes": 4,
+      "textHash": "007e29502d8385f1346cc52e34bfed8b175127f14ac75b1328b56976e6897cf9",
+      "lookups": "found",
+      "overlap": 0,
+      "clauses": 3,
+      "trainByWireClasses": 0,
+      "trainByWireClassesAndLabelCount": 0,
+      "trainByWireClassesLabelsAndOrder": 0
+    },
+    {
+      "id": "arrow-031",
+      "category": "destination-first",
+      "decision": "missing",
+      "exact": false,
+      "hits": 1,
+      "plan": [
+        "tool.draw-find",
+        "tool.draw-set",
+        "tool.draw-set"
+      ],
+      "shape": "clause nominal nominal relation nominal",
+      "words": 8,
+      "mentions": 2,
+      "labelOrder": "destination-first",
+      "nodes": 5,
+      "textHash": "27122e164b408eb9716281815c6aa993237045c1fea0ee30a65f55d2fe8a5775",
+      "lookups": "found",
+      "overlap": 0,
+      "clauses": 1,
+      "trainByWireClasses": 117,
+      "trainByWireClassesAndLabelCount": 8,
+      "trainByWireClassesLabelsAndOrder": 0
+    },
+    {
+      "id": "arrow-032",
+      "category": "destination-first",
+      "decision": "missing",
+      "exact": false,
+      "hits": 1,
+      "plan": [
+        "tool.draw-find",
+        "tool.draw-rename"
+      ],
+      "shape": "clause nominal nominal relation nominal relation nominal",
+      "words": 11,
+      "mentions": 2,
+      "labelOrder": "destination-first",
+      "nodes": 4,
+      "textHash": "1446dace014204cb0973b0cdb11b9bda06d68bda9891d3168a7cc59eef97d0e1",
+      "lookups": "found",
+      "overlap": 0,
+      "clauses": 1,
+      "trainByWireClasses": 445,
+      "trainByWireClassesAndLabelCount": 32,
+      "trainByWireClassesLabelsAndOrder": 0
+    },
+    {
+      "id": "arrow-033",
+      "category": "destination-first",
+      "decision": "right",
+      "exact": true,
+      "hits": 2,
+      "plan": [
+        "tool.draw-find",
+        "tool.draw-find",
+        "tool.draw-arrow"
+      ],
+      "shape": "nominal clause clause nominal coordination nominal clause clause nominal relation relation",
+      "words": 14,
+      "mentions": 2,
+      "labelOrder": "destination-first",
+      "nodes": 4,
+      "textHash": "3581c8a7a172062d4698ea58d327c42e72bf17f84aaf52e2b93a098a15d13a17",
+      "lookups": "found found",
+      "overlap": 0,
+      "clauses": 4,
+      "trainByWireClasses": 0,
+      "trainByWireClassesAndLabelCount": 0,
+      "trainByWireClassesLabelsAndOrder": 0
+    },
+    {
+      "id": "arrow-034",
+      "category": "destination-first",
+      "decision": "missing",
+      "exact": false,
+      "hits": 1,
+      "plan": [
+        "tool.draw-find",
+        "tool.draw-set"
+      ],
+      "shape": "nominal clause nominal relation clause nominal relation nominal clause nominal relation nominal",
+      "words": 15,
+      "mentions": 2,
+      "labelOrder": "destination-first",
+      "nodes": 4,
+      "textHash": "93886f6d61bc35e9f34e6176408a46bd6e082238590403e6db3b6e6beab30887",
+      "lookups": "found",
+      "overlap": 0,
+      "clauses": 3,
+      "trainByWireClasses": 0,
+      "trainByWireClassesAndLabelCount": 0,
+      "trainByWireClassesLabelsAndOrder": 0
+    },
+    {
+      "id": "arrow-035",
+      "category": "destination-first",
+      "decision": "right",
+      "exact": true,
+      "hits": 2,
+      "plan": [
+        "tool.draw-find",
+        "tool.draw-find",
+        "tool.draw-arrow"
+      ],
+      "shape": "clause nominal relation nominal coordination nominal relation nominal clause",
+      "words": 11,
+      "mentions": 2,
+      "labelOrder": "destination-first",
+      "nodes": 5,
+      "textHash": "52e68bda740bdb03c1016fc88bf98d2cd8eb3f4d68b8aeead33b90e7b0f4cb0e",
+      "lookups": "found found",
+      "overlap": 0,
+      "clauses": 2,
+      "trainByWireClasses": 0,
+      "trainByWireClassesAndLabelCount": 0,
+      "trainByWireClassesLabelsAndOrder": 0
+    },
+    {
+      "id": "arrow-036",
+      "category": "destination-first",
+      "decision": "missing",
+      "exact": false,
+      "hits": 1,
+      "plan": [
+        "tool.draw-find",
+        "tool.draw-rename"
+      ],
+      "shape": "relation nominal clause relation nominal nominal clause nominal clause relation",
+      "words": 14,
+      "mentions": 2,
+      "labelOrder": "destination-first",
+      "nodes": 4,
+      "textHash": "d046330da81c72e39da27bff6794477dbb3e9623a1249456c162d3173f83bd39",
+      "lookups": "found",
+      "overlap": 0,
+      "clauses": 3,
+      "trainByWireClasses": 0,
+      "trainByWireClassesAndLabelCount": 0,
+      "trainByWireClassesLabelsAndOrder": 0
+    },
+    {
+      "id": "arrow-037",
+      "category": "destination-first",
+      "decision": "missing",
+      "exact": false,
+      "hits": 0,
+      "plan": [
+        "tool.dialog-reply"
+      ],
+      "shape": "nominal clause nominal relation nominal clause nominal relation nominal relation nominal nominal clause relation",
+      "words": 19,
+      "mentions": 2,
+      "labelOrder": "destination-first",
+      "nodes": 5,
+      "textHash": "7f889d205cca935dee173d5942c34c06088c1c5ceb094b7425be3607ecde9ffb",
+      "lookups": "",
+      "overlap": 0,
+      "clauses": 3,
+      "trainByWireClasses": 0,
+      "trainByWireClassesAndLabelCount": 0,
+      "trainByWireClassesLabelsAndOrder": 0
+    },
+    {
+      "id": "arrow-038",
+      "category": "destination-first",
+      "decision": "same",
+      "exact": false,
+      "hits": 1,
+      "plan": [
+        "tool.draw-find",
+        "tool.draw-find",
+        "tool.draw-arrow",
+        "tool.draw-arrow"
+      ],
+      "shape": "nominal relation nominal clause nominal clause nominal relation nominal relation nominal",
+      "words": 18,
+      "mentions": 1,
+      "labelOrder": "unresolved",
+      "nodes": 4,
+      "textHash": "5e1fae7969363d997aed8fd89c93fc1490f7b6e1fd2501e9aae678576d6942cf",
+      "lookups": "found found",
+      "overlap": 0,
+      "clauses": 2,
+      "trainByWireClasses": 0,
+      "trainByWireClassesAndLabelCount": 0,
+      "trainByWireClassesLabelsAndOrder": 0
+    },
+    {
+      "id": "arrow-039",
+      "category": "destination-first",
+      "decision": "right",
+      "exact": true,
+      "hits": 2,
+      "plan": [
+        "tool.draw-find",
+        "tool.draw-find",
+        "tool.draw-arrow"
+      ],
+      "shape": "clause nominal nominal relation nominal relation nominal",
+      "words": 10,
+      "mentions": 2,
+      "labelOrder": "destination-first",
+      "nodes": 4,
+      "textHash": "4ba7322746c0dae6f407f07cfaa189a7cf74241b1b10f1128d1e390d6d3da2fa",
+      "lookups": "found found",
+      "overlap": 0,
+      "clauses": 1,
+      "trainByWireClasses": 445,
+      "trainByWireClassesAndLabelCount": 32,
+      "trainByWireClassesLabelsAndOrder": 0
+    },
+    {
+      "id": "arrow-040",
+      "category": "destination-first",
+      "decision": "reversed",
+      "exact": false,
+      "hits": 2,
+      "plan": [
+        "tool.draw-find",
+        "tool.draw-find",
+        "tool.draw-arrow"
+      ],
+      "shape": "nominal clause nominal relation nominal relation nominal clause nominal",
+      "words": 15,
+      "mentions": 2,
+      "labelOrder": "destination-first",
+      "nodes": 6,
+      "textHash": "763f0a35825ba65e7aad79dd81085440fb3894af028aadf268bfbe43234584ba",
+      "lookups": "found found",
+      "overlap": 0,
+      "clauses": 2,
+      "trainByWireClasses": 1,
+      "trainByWireClassesAndLabelCount": 1,
+      "trainByWireClassesLabelsAndOrder": 0
+    },
+    {
+      "id": "arrow-041",
+      "category": "destination-first",
+      "decision": "missing",
+      "exact": false,
+      "hits": 1,
+      "plan": [
+        "tool.draw-find",
+        "tool.draw-rename",
+        "tool.draw-rename"
+      ],
+      "shape": "nominal clause nominal relation nominal clause nominal relation nominal",
+      "words": 12,
+      "mentions": 2,
+      "labelOrder": "destination-first",
+      "nodes": 5,
+      "textHash": "84253c0403b292754b0bcff8af85ce7fd25bcf3cb3edc90293daaa5e2807b0f5",
+      "lookups": "found",
+      "overlap": 0,
+      "clauses": 2,
+      "trainByWireClasses": 0,
+      "trainByWireClassesAndLabelCount": 0,
+      "trainByWireClassesLabelsAndOrder": 0
+    },
+    {
+      "id": "arrow-042",
+      "category": "destination-first",
+      "decision": "right",
+      "exact": true,
+      "hits": 2,
+      "plan": [
+        "tool.draw-find",
+        "tool.draw-find",
+        "tool.draw-arrow"
+      ],
+      "shape": "nominal clause nominal relation nominal clause nominal nominal relation nominal",
+      "words": 16,
+      "mentions": 2,
+      "labelOrder": "destination-first",
+      "nodes": 4,
+      "textHash": "89a6303797de3c331e348c037b3116506c77b6d915b4e8a9c0855498b34ab46c",
+      "lookups": "found found",
+      "overlap": 0,
+      "clauses": 2,
+      "trainByWireClasses": 1,
+      "trainByWireClassesAndLabelCount": 0,
+      "trainByWireClassesLabelsAndOrder": 0
+    },
+    {
+      "id": "arrow-043",
+      "category": "destination-first",
+      "decision": "missing",
+      "exact": false,
+      "hits": 1,
+      "plan": [
+        "tool.draw-find",
+        "tool.draw-inspect"
+      ],
+      "shape": "nominal clause nominal clause nominal clause relation",
+      "words": 12,
+      "mentions": 1,
+      "labelOrder": "unresolved",
+      "nodes": 4,
+      "textHash": "16d31f6554e1e4bd6f48d75590a3af229b336470b777774d938076d67cc9f391",
+      "lookups": "found",
+      "overlap": 0,
+      "clauses": 3,
+      "trainByWireClasses": 0,
+      "trainByWireClassesAndLabelCount": 0,
+      "trainByWireClassesLabelsAndOrder": 0
+    },
+    {
+      "id": "arrow-044",
+      "category": "destination-first",
+      "decision": "missing",
+      "exact": false,
+      "hits": 1,
+      "plan": [
+        "tool.draw-find",
+        "tool.draw-find",
+        "tool.draw-ask"
+      ],
+      "shape": "nominal clause nominal relation nominal relation nominal clause nominal nominal clause relation nominal relation",
+      "words": 19,
+      "mentions": 2,
+      "labelOrder": "destination-first",
+      "nodes": 5,
+      "textHash": "3f5f5ed4f57b3698d2ff14b47a42fb607abcb1ce9880c131fac35a677e32857f",
+      "lookups": "found missing",
+      "overlap": 0,
+      "clauses": 3,
+      "trainByWireClasses": 0,
+      "trainByWireClassesAndLabelCount": 0,
+      "trainByWireClassesLabelsAndOrder": 0
+    },
+    {
+      "id": "arrow-045",
+      "category": "destination-first",
+      "decision": "missing",
+      "exact": false,
+      "hits": 0,
+      "plan": [
+        "tool.draw-find",
+        "tool.draw-ask"
+      ],
+      "shape": "clause nominal relation nominal clause relation nominal relation",
+      "words": 9,
+      "mentions": 2,
+      "labelOrder": "destination-first",
+      "nodes": 4,
+      "textHash": "8dae18315b578bb83f2948d7c70f95792bbe2782d9c393f1b9ba59df44544d54",
+      "lookups": "missing",
+      "overlap": 0,
+      "clauses": 2,
+      "trainByWireClasses": 28,
+      "trainByWireClassesAndLabelCount": 2,
+      "trainByWireClassesLabelsAndOrder": 2
+    },
+    {
+      "id": "arrow-046",
+      "category": "destination-first",
+      "decision": "missing",
+      "exact": false,
+      "hits": 1,
+      "plan": [
+        "tool.draw-find",
+        "tool.dialog-reply"
+      ],
+      "shape": "nominal clause relation clause nominal relation nominal relation nominal",
+      "words": 15,
+      "mentions": 1,
+      "labelOrder": "unresolved",
+      "nodes": 4,
+      "textHash": "35e78325a196e72d1abdffde4fcb90dbd55940158b08158d2ec95ce2535f72fc",
+      "lookups": "found",
+      "overlap": 0,
+      "clauses": 2,
+      "trainByWireClasses": 2,
+      "trainByWireClassesAndLabelCount": 0,
+      "trainByWireClassesLabelsAndOrder": 0
+    },
+    {
+      "id": "arrow-047",
+      "category": "destination-first",
+      "decision": "missing",
+      "exact": false,
+      "hits": 1,
+      "plan": [
+        "tool.draw-find",
+        "tool.draw-inspect"
+      ],
+      "shape": "clause nominal clause nominal relation nominal nominal relation nominal relation relation",
+      "words": 12,
+      "mentions": 2,
+      "labelOrder": "destination-first",
+      "nodes": 4,
+      "textHash": "2df92f7dc7a3c970d7f077957db5b6e05dff4d4ccf8c220007ccfb9d4e569bad",
+      "lookups": "found",
+      "overlap": 0,
+      "clauses": 2,
+      "trainByWireClasses": 0,
+      "trainByWireClassesAndLabelCount": 0,
+      "trainByWireClassesLabelsAndOrder": 0
+    },
+    {
+      "id": "arrow-048",
+      "category": "destination-first",
+      "decision": "missing",
+      "exact": false,
+      "hits": 0,
+      "plan": [
+        "tool.dialog-reply"
+      ],
+      "shape": "nominal clause nominal clause relation nominal nominal clause relation relation relation nominal clause relation nominal",
+      "words": 18,
+      "mentions": 2,
+      "labelOrder": "destination-first",
+      "nodes": 5,
+      "textHash": "1d9d7a41f3c51599f3c3ce4ad2e7f811779118273247f0814c10004dc9e1e85a",
+      "lookups": "",
+      "overlap": 0,
+      "clauses": 4,
+      "trainByWireClasses": 0,
+      "trainByWireClassesAndLabelCount": 0,
+      "trainByWireClassesLabelsAndOrder": 0
+    },
+    {
+      "id": "arrow-049",
+      "category": "destination-first",
+      "decision": "missing",
+      "exact": false,
+      "hits": 1,
+      "plan": [
+        "tool.draw-find",
+        "tool.dialog-reply"
+      ],
+      "shape": "nominal clause nominal relation nominal clause nominal nominal relation nominal",
+      "words": 15,
+      "mentions": 2,
+      "labelOrder": "destination-first",
+      "nodes": 5,
+      "textHash": "e61f2f7e2cdcec5c18ec2ecfa8be047a5a3f99c39fd0fd60b2f52051757754a9",
+      "lookups": "found",
+      "overlap": 0,
+      "clauses": 2,
+      "trainByWireClasses": 1,
+      "trainByWireClassesAndLabelCount": 0,
+      "trainByWireClassesLabelsAndOrder": 0
+    },
+    {
+      "id": "arrow-050",
+      "category": "destination-first",
+      "decision": "reversed",
+      "exact": false,
+      "hits": 2,
+      "plan": [
+        "tool.draw-find",
+        "tool.draw-find",
+        "tool.draw-arrow"
+      ],
+      "shape": "nominal relation nominal clause nominal clause relation nominal relation",
+      "words": 13,
+      "mentions": 1,
+      "labelOrder": "unresolved",
+      "nodes": 4,
+      "textHash": "93de4b9b1d7d0e6d9687e692c353747a5bf3a6262e9b57cb0d842516a5dcd0f6",
+      "lookups": "found found",
+      "overlap": 0,
+      "clauses": 2,
+      "trainByWireClasses": 10,
+      "trainByWireClassesAndLabelCount": 9,
+      "trainByWireClassesLabelsAndOrder": 9
+    },
+    {
+      "id": "arrow-051",
+      "category": "focus",
+      "decision": "right",
+      "exact": true,
+      "hits": 2,
+      "plan": [
+        "tool.draw-find",
+        "tool.draw-find",
+        "tool.draw-arrow"
+      ],
+      "shape": "clause nominal nominal relation nominal relation nominal",
+      "words": 10,
+      "mentions": 1,
+      "labelOrder": "unresolved",
+      "nodes": 4,
+      "textHash": "aa2f3a34a8a095bcf6b8068aad9e92648da0f7f7be24658ecb784db4562e7f28",
+      "lookups": "found found",
+      "overlap": 0,
+      "clauses": 1,
+      "trainByWireClasses": 445,
+      "trainByWireClassesAndLabelCount": 305,
+      "trainByWireClassesLabelsAndOrder": 0
+    },
+    {
+      "id": "arrow-052",
+      "category": "focus",
+      "decision": "right",
+      "exact": true,
+      "hits": 2,
+      "plan": [
+        "tool.draw-find",
+        "tool.draw-find",
+        "tool.draw-arrow"
+      ],
+      "shape": "nominal clause nominal clause nominal relation nominal relation nominal",
+      "words": 14,
+      "mentions": 1,
+      "labelOrder": "unresolved",
+      "nodes": 5,
+      "textHash": "74cd42cd074892258df19b8008b0fca26a472d789cacb08721578b44c89c4a5c",
+      "lookups": "found found",
+      "overlap": 0,
+      "clauses": 2,
+      "trainByWireClasses": 13,
+      "trainByWireClassesAndLabelCount": 1,
+      "trainByWireClassesLabelsAndOrder": 0
+    },
+    {
+      "id": "arrow-053",
+      "category": "focus",
+      "decision": "missing",
+      "exact": false,
+      "hits": 0,
+      "plan": [
+        "tool.draw-find",
+        "tool.draw-ask"
+      ],
+      "shape": "clause nominal nominal clause coordination clause nominal relation nominal relation",
+      "words": 12,
+      "mentions": 1,
+      "labelOrder": "unresolved",
+      "nodes": 4,
+      "textHash": "7a45b29f83cd6c0af071c5da66021e87169814b733cab75b322f135cb718b21e",
+      "lookups": "missing",
+      "overlap": 0,
+      "clauses": 3,
+      "trainByWireClasses": 0,
+      "trainByWireClassesAndLabelCount": 0,
+      "trainByWireClassesLabelsAndOrder": 0
+    },
+    {
+      "id": "arrow-054",
+      "category": "focus",
+      "decision": "missing",
+      "exact": false,
+      "hits": 0,
+      "plan": [
+        "tool.draw-find",
+        "tool.draw-ask"
+      ],
+      "shape": "nominal clause relation clause nominal relation nominal clause nominal clause relation nominal coordination clause relation",
+      "words": 21,
+      "mentions": 1,
+      "labelOrder": "unresolved",
+      "nodes": 4,
+      "textHash": "5564e7b3a011d77f604c0a23d4128f3be5158f204abd975220ae1b708cb79e86",
+      "lookups": "missing",
+      "overlap": 0,
+      "clauses": 5,
+      "trainByWireClasses": 0,
+      "trainByWireClassesAndLabelCount": 0,
+      "trainByWireClassesLabelsAndOrder": 0
+    },
+    {
+      "id": "arrow-055",
+      "category": "focus",
+      "decision": "missing",
+      "exact": false,
+      "hits": 0,
+      "plan": [
+        "tool.draw-find",
+        "tool.draw-ask"
+      ],
+      "shape": "relation nominal clause nominal clause relation nominal relation",
+      "words": 10,
+      "mentions": 1,
+      "labelOrder": "unresolved",
+      "nodes": 5,
+      "textHash": "58fabd1c398838e888fcd40f95c431d97073a8daee03f79e4a4c54084044ed4d",
+      "lookups": "ambiguous",
+      "overlap": 0,
+      "clauses": 2,
+      "trainByWireClasses": 7,
+      "trainByWireClassesAndLabelCount": 6,
+      "trainByWireClassesLabelsAndOrder": 0
+    },
+    {
+      "id": "arrow-056",
+      "category": "focus",
+      "decision": "missing",
+      "exact": false,
+      "hits": 1,
+      "plan": [
+        "tool.draw-find",
+        "tool.draw-find",
+        "tool.draw-ask"
+      ],
+      "shape": "clause nominal relation nominal",
+      "words": 6,
+      "mentions": 1,
+      "labelOrder": "unresolved",
+      "nodes": 4,
+      "textHash": "5db347fb3070c70b055350d6102e4255794e43a4e0439915ae482d47d696a0cc",
+      "lookups": "found missing",
+      "overlap": 0,
+      "clauses": 1,
+      "trainByWireClasses": 764,
+      "trainByWireClassesAndLabelCount": 363,
+      "trainByWireClassesLabelsAndOrder": 0
+    },
+    {
+      "id": "arrow-057",
+      "category": "focus",
+      "decision": "right",
+      "exact": true,
+      "hits": 2,
+      "plan": [
+        "tool.draw-find",
+        "tool.draw-find",
+        "tool.draw-arrow"
+      ],
+      "shape": "nominal clause nominal clause nominal nominal relation nominal relation nominal relation nominal",
+      "words": 17,
+      "mentions": 1,
+      "labelOrder": "unresolved",
+      "nodes": 5,
+      "textHash": "9fe13f73f5454d664e4a147006be44e2727feee40e2b36ddf6ab87dd460e7211",
+      "lookups": "found found",
+      "overlap": 0,
+      "clauses": 2,
+      "trainByWireClasses": 0,
+      "trainByWireClassesAndLabelCount": 0,
+      "trainByWireClassesLabelsAndOrder": 0
+    },
+    {
+      "id": "arrow-058",
+      "category": "focus",
+      "decision": "missing",
+      "exact": false,
+      "hits": 0,
+      "plan": [
+        "tool.dialog-reply"
+      ],
+      "shape": "nominal clause relation clause relation nominal nominal clause relation clause nominal relation nominal",
+      "words": 15,
+      "mentions": 1,
+      "labelOrder": "unresolved",
+      "nodes": 4,
+      "textHash": "d83d25e98e584543123682acc5251555ccf62857543f6351abf81d9e0e168588",
+      "lookups": "",
+      "overlap": 0,
+      "clauses": 4,
+      "trainByWireClasses": 0,
+      "trainByWireClassesAndLabelCount": 0,
+      "trainByWireClassesLabelsAndOrder": 0
+    },
+    {
+      "id": "arrow-059",
+      "category": "focus",
+      "decision": "missing",
+      "exact": false,
+      "hits": 0,
+      "plan": [
+        "tool.draw-find",
+        "tool.draw-ask"
+      ],
+      "shape": "clause nominal relation nominal relation nominal clause nominal relation nominal",
+      "words": 15,
+      "mentions": 1,
+      "labelOrder": "unresolved",
+      "nodes": 4,
+      "textHash": "5322eb792062363b2accb852cd83b3933aae5321befaa470506d6cce9f72a327",
+      "lookups": "missing",
+      "overlap": 0,
+      "clauses": 2,
+      "trainByWireClasses": 0,
+      "trainByWireClassesAndLabelCount": 0,
+      "trainByWireClassesLabelsAndOrder": 0
+    },
+    {
+      "id": "arrow-060",
+      "category": "focus",
+      "decision": "missing",
+      "exact": false,
+      "hits": 1,
+      "plan": [
+        "tool.draw-find",
+        "tool.draw-find",
+        "tool.draw-ask"
+      ],
+      "shape": "clause nominal relation nominal relation nominal relation nominal",
+      "words": 13,
+      "mentions": 1,
+      "labelOrder": "unresolved",
+      "nodes": 5,
+      "textHash": "173bff6424cd3e9bdf4e5cf2227c7017fc90657556481df690a3cfa829918794",
+      "lookups": "found missing",
+      "overlap": 0,
+      "clauses": 1,
+      "trainByWireClasses": 139,
+      "trainByWireClassesAndLabelCount": 52,
+      "trainByWireClassesLabelsAndOrder": 0
+    },
+    {
+      "id": "arrow-061",
+      "category": "focus",
+      "decision": "missing",
+      "exact": false,
+      "hits": 1,
+      "plan": [
+        "tool.draw-find",
+        "tool.draw-inspect"
+      ],
+      "shape": "nominal clause nominal clause nominal nominal relation nominal",
+      "words": 12,
+      "mentions": 1,
+      "labelOrder": "unresolved",
+      "nodes": 5,
+      "textHash": "2f2e908329dd7ec71e7dc97f95fff3b60fda813ddd2a710d9c391ec5461eb79e",
+      "lookups": "found",
+      "overlap": 0,
+      "clauses": 2,
+      "trainByWireClasses": 0,
+      "trainByWireClassesAndLabelCount": 0,
+      "trainByWireClassesLabelsAndOrder": 0
+    },
+    {
+      "id": "arrow-062",
+      "category": "focus",
+      "decision": "missing",
+      "exact": false,
+      "hits": 0,
+      "plan": [
+        "tool.draw-find",
+        "tool.draw-ask"
+      ],
+      "shape": "clause nominal relation nominal relation nominal relation nominal",
+      "words": 13,
+      "mentions": 0,
+      "labelOrder": "unresolved",
+      "nodes": 4,
+      "textHash": "60ea7571ad60195eae2fd5ec7a3c7540b79425c74cec2deac88bd65e96f601cb",
+      "lookups": "missing",
+      "overlap": 0,
+      "clauses": 1,
+      "trainByWireClasses": 139,
+      "trainByWireClassesAndLabelCount": 27,
+      "trainByWireClassesLabelsAndOrder": 0
+    },
+    {
+      "id": "arrow-063",
+      "category": "focus",
+      "decision": "missing",
+      "exact": false,
+      "hits": 0,
+      "plan": [
+        "tool.draw-find",
+        "tool.draw-ask"
+      ],
+      "shape": "clause nominal nominal clause relation nominal relation",
+      "words": 10,
+      "mentions": 1,
+      "labelOrder": "unresolved",
+      "nodes": 5,
+      "textHash": "04544631772afa737063a1367111ca9cff8ee131dece18213301a15566aad2fc",
+      "lookups": "ambiguous",
+      "overlap": 0,
+      "clauses": 2,
+      "trainByWireClasses": 5,
+      "trainByWireClassesAndLabelCount": 4,
+      "trainByWireClassesLabelsAndOrder": 0
+    },
+    {
+      "id": "arrow-064",
+      "category": "focus",
+      "decision": "missing",
+      "exact": false,
+      "hits": 0,
+      "plan": [
+        "tool.dialog-reply"
+      ],
+      "shape": "nominal nominal clause clause nominal relation nominal relation clause nominal relation nominal",
+      "words": 16,
+      "mentions": 2,
+      "labelOrder": "destination-first",
+      "nodes": 6,
+      "textHash": "99ad054af17af44080b5f59f37759b5138750364eb24e7c187293e4130e48592",
+      "lookups": "",
+      "overlap": 0,
+      "clauses": 3,
+      "trainByWireClasses": 0,
+      "trainByWireClassesAndLabelCount": 0,
+      "trainByWireClassesLabelsAndOrder": 0
+    },
+    {
+      "id": "arrow-065",
+      "category": "focus",
+      "decision": "missing",
+      "exact": false,
+      "hits": 0,
+      "plan": [
+        "tool.draw-find",
+        "tool.draw-ask"
+      ],
+      "shape": "clause nominal relation nominal nominal relation nominal",
+      "words": 10,
+      "mentions": 0,
+      "labelOrder": "unresolved",
+      "nodes": 4,
+      "textHash": "ff1658cfa31dbbe173fe61684553e0030d25d5acb06de3f6d25ad3631f90d52f",
+      "lookups": "missing",
+      "overlap": 0,
+      "clauses": 1,
+      "trainByWireClasses": 0,
+      "trainByWireClassesAndLabelCount": 0,
+      "trainByWireClassesLabelsAndOrder": 0
+    }
+  ]
+}

@@ -1,0 +1,587 @@
+{
+  "transfer": {
+    "base77": {
+      "duplicateAttemptMessages": [
+        "transfer41-37-swapped"
+      ],
+      "extraIncludingRevision": [
+        "transfer41-13-original",
+        "transfer41-13-permuted",
+        "transfer41-15-original",
+        "transfer41-15-permuted",
+        "transfer41-22-original",
+        "transfer41-22-swapped",
+        "transfer41-22-permuted",
+        "transfer41-23-original",
+        "transfer41-23-swapped",
+        "transfer41-23-permuted",
+        "transfer41-37-original",
+        "transfer41-37-permuted"
+      ],
+      "missingByCallHistory": {
+        "someEdits/asked": 3,
+        "noEdit/asked": 39,
+        "noEdit/other": 6,
+        "someEdits/other": 6
+      },
+      "uniqueLookups": null,
+      "actions": {
+        "colour": {
+          "hit": 67,
+          "wrong_value": 14,
+          "missing": 42,
+          "exact_without_effect": 3,
+          "wrong_target_and_value": 3
+        },
+        "arrow": {
+          "hit": 19,
+          "missing": 12,
+          "reversed": 11,
+          "wrong_endpoints": 2,
+          "collapsed": 1
+        }
+      },
+      "afterCorrectPrefix": {
+        "2 goals, position 2": {
+          "afterPriorEffects": 23,
+          "afterOrderedExactEdits": 23,
+          "landed": 16,
+          "missed": 7,
+          "noMatchingTool": 3,
+          "noFurtherEditAtAll": 3
+        },
+        "3 goals, position 2": {
+          "afterPriorEffects": 15,
+          "afterOrderedExactEdits": 15,
+          "landed": 12,
+          "missed": 3
+        },
+        "3 goals, position 3": {
+          "afterPriorEffects": 12,
+          "afterOrderedExactEdits": 12,
+          "landed": 12
+        }
+      },
+      "failedAfterStrictPrefix": {
+        "differentEdit": 7,
+        "noLaterEdit": 3
+      }
+    },
+    "reading77": {
+      "duplicateAttemptMessages": [
+        "transfer41-22-permuted",
+        "transfer41-37-swapped"
+      ],
+      "extraIncludingRevision": [
+        "transfer41-13-original",
+        "transfer41-13-permuted",
+        "transfer41-15-original",
+        "transfer41-15-permuted",
+        "transfer41-22-original",
+        "transfer41-22-swapped",
+        "transfer41-23-original",
+        "transfer41-23-permuted",
+        "transfer41-31-original",
+        "transfer41-31-permuted",
+        "transfer41-37-original",
+        "transfer41-37-swapped",
+        "transfer41-37-permuted"
+      ],
+      "missingByCallHistory": {
+        "someEdits/asked": 1,
+        "noEdit/asked": 33,
+        "noEdit/other": 15,
+        "someEdits/other": 8
+      },
+      "uniqueLookups": null,
+      "actions": {
+        "colour": {
+          "hit": 58,
+          "wrong_value": 28,
+          "missing": 43
+        },
+        "arrow": {
+          "hit": 20,
+          "missing": 14,
+          "reversed": 9,
+          "collapsed": 2
+        }
+      },
+      "afterCorrectPrefix": {
+        "2 goals, position 2": {
+          "afterPriorEffects": 23,
+          "afterOrderedExactEdits": 23,
+          "landed": 16,
+          "missed": 7,
+          "noMatchingTool": 3,
+          "noFurtherEditAtAll": 3
+        },
+        "3 goals, position 2": {
+          "afterPriorEffects": 10,
+          "afterOrderedExactEdits": 10,
+          "landed": 8,
+          "missed": 2
+        },
+        "3 goals, position 3": {
+          "afterPriorEffects": 8,
+          "afterOrderedExactEdits": 8,
+          "landed": 8
+        }
+      },
+      "failedAfterStrictPrefix": {
+        "differentEdit": 6,
+        "noLaterEdit": 3
+      }
+    },
+    "order74": {
+      "duplicateAttemptMessages": [
+        "transfer41-06-swapped",
+        "transfer41-07-original",
+        "transfer41-07-swapped",
+        "transfer41-07-permuted",
+        "transfer41-22-swapped",
+        "transfer41-38-original"
+      ],
+      "extraIncludingRevision": [
+        "transfer41-13-original",
+        "transfer41-13-permuted",
+        "transfer41-15-original",
+        "transfer41-15-permuted",
+        "transfer41-22-original",
+        "transfer41-22-swapped",
+        "transfer41-22-permuted",
+        "transfer41-23-original",
+        "transfer41-23-permuted"
+      ],
+      "missingByCallHistory": {
+        "someEdits/other": 7,
+        "noEdit/asked": 36,
+        "noEdit/other": 6
+      },
+      "uniqueLookups": null,
+      "actions": {
+        "colour": {
+          "hit": 67,
+          "missing": 37,
+          "wrong_value": 15,
+          "wrong_target": 5,
+          "wrong_target_and_value": 5
+        },
+        "arrow": {
+          "hit": 22,
+          "collapsed": 2,
+          "missing": 12,
+          "reversed": 9
+        }
+      },
+      "afterCorrectPrefix": {
+        "2 goals, position 2": {
+          "afterPriorEffects": 24,
+          "afterOrderedExactEdits": 24,
+          "landed": 17,
+          "missed": 7,
+          "noMatchingTool": 3,
+          "noFurtherEditAtAll": 3
+        },
+        "3 goals, position 2": {
+          "afterPriorEffects": 18,
+          "afterOrderedExactEdits": 18,
+          "missed": 6,
+          "landed": 12
+        },
+        "3 goals, position 3": {
+          "afterPriorEffects": 12,
+          "afterOrderedExactEdits": 12,
+          "landed": 12
+        }
+      },
+      "failedAfterStrictPrefix": {
+        "differentEdit": 10,
+        "noLaterEdit": 3
+      }
+    }
+  },
+  "parameters79": {
+    "base77": {
+      "duplicateAttemptMessages": [
+        "properties-068",
+        "properties-074",
+        "arrow-071",
+        "arrow-072",
+        "arrow-084",
+        "size-072"
+      ],
+      "extraIncludingRevision": [
+        "properties-074",
+        "properties-077",
+        "properties-083",
+        "properties-084",
+        "arrow-066",
+        "arrow-072",
+        "arrow-076",
+        "arrow-083",
+        "size-076",
+        "size-078",
+        "size-085"
+      ],
+      "missingByCallHistory": {
+        "someEdits/other": 11,
+        "someEdits/asked": 22,
+        "noEdit/asked": 23,
+        "noEdit/other": 2,
+        "someEdits/interrupted": 6
+      },
+      "uniqueLookups": {
+        "missing": {
+          "1 roles, 0 found": 27,
+          "1 roles, 1 found": 11,
+          "2 roles, 1 found": 12,
+          "2 roles, 0 found": 12,
+          "2 roles, 2 found": 2
+        },
+        "hit": {
+          "1 roles, 1 found": 47,
+          "2 roles, 2 found": 8
+        },
+        "arguments": {
+          "1 roles, 1 found": 3,
+          "1 roles, 0 found": 5,
+          "2 roles, 1 found": 4,
+          "2 roles, 2 found": 1
+        }
+      },
+      "actions": {
+        "colour": {
+          "hit": 15,
+          "missing": 11,
+          "wrong_target": 1,
+          "wrong_target_and_value": 1,
+          "wrong_property": 1
+        },
+        "shape": {
+          "missing": 6,
+          "hit": 7
+        },
+        "background": {
+          "hit": 4,
+          "missing": 5,
+          "wrong_property": 2
+        },
+        "rename": {
+          "missing": 6,
+          "wrong_value": 1,
+          "wrong_target_and_value": 1,
+          "hit": 6
+        },
+        "arrow": {
+          "collapsed": 3,
+          "wrong_endpoints": 1,
+          "missing": 26,
+          "reversed": 1,
+          "hit": 8
+        },
+        "scale": {
+          "hit": 11,
+          "missing": 6
+        },
+        "size": {
+          "wrong_value": 1,
+          "missing": 1,
+          "hit": 4
+        },
+        "dimensions": {
+          "missing": 3
+        }
+      },
+      "afterCorrectPrefix": {
+        "2 goals, position 2": {
+          "afterPriorEffects": 21,
+          "afterOrderedExactEdits": 20,
+          "missed": 9,
+          "noMatchingTool": 8,
+          "noFurtherEditAtAll": 7,
+          "noMatchingToolWithQuestion": 4,
+          "landed": 12,
+          "noMatchingToolInterrupted": 1
+        },
+        "3 goals, position 2": {
+          "afterPriorEffects": 11,
+          "afterOrderedExactEdits": 11,
+          "landed": 4,
+          "missed": 7,
+          "noMatchingTool": 6,
+          "noMatchingToolWithQuestion": 6,
+          "noFurtherEditAtAll": 5
+        },
+        "3 goals, position 3": {
+          "afterPriorEffects": 4,
+          "afterOrderedExactEdits": 4,
+          "missed": 1,
+          "noMatchingTool": 1,
+          "noFurtherEditAtAll": 1,
+          "landed": 3
+        }
+      },
+      "failedAfterStrictPrefix": {
+        "noLaterEdit": 13,
+        "differentEdit": 4
+      }
+    },
+    "reading77": {
+      "duplicateAttemptMessages": [
+        "properties-077",
+        "arrow-067",
+        "arrow-076",
+        "arrow-083",
+        "arrow-085"
+      ],
+      "extraIncludingRevision": [
+        "properties-075",
+        "properties-077",
+        "properties-079",
+        "properties-081",
+        "arrow-067",
+        "arrow-072",
+        "arrow-083",
+        "size-075",
+        "size-076",
+        "size-078",
+        "size-085"
+      ],
+      "missingByCallHistory": {
+        "someEdits/asked": 20,
+        "noEdit/other": 4,
+        "noEdit/asked": 31,
+        "someEdits/other": 3,
+        "someEdits/interrupted": 5
+      },
+      "uniqueLookups": {
+        "missing": {
+          "1 roles, 1 found": 8,
+          "1 roles, 0 found": 31,
+          "2 roles, 0 found": 12,
+          "2 roles, 1 found": 10,
+          "2 roles, 2 found": 2
+        },
+        "hit": {
+          "1 roles, 1 found": 39,
+          "2 roles, 2 found": 11
+        },
+        "arguments": {
+          "1 roles, 1 found": 12,
+          "1 roles, 0 found": 3,
+          "2 roles, 1 found": 3,
+          "2 roles, 2 found": 1
+        }
+      },
+      "actions": {
+        "colour": {
+          "hit": 13,
+          "missing": 14,
+          "wrong_target": 2
+        },
+        "shape": {
+          "hit": 7,
+          "missing": 5,
+          "wrong_property": 1
+        },
+        "background": {
+          "hit": 5,
+          "missing": 3,
+          "wrong_property": 3
+        },
+        "rename": {
+          "missing": 7,
+          "wrong_value": 3,
+          "wrong_target_and_value": 1,
+          "hit": 3
+        },
+        "arrow": {
+          "missing": 24,
+          "hit": 11,
+          "wrong_endpoints": 1,
+          "collapsed": 3
+        },
+        "scale": {
+          "hit": 7,
+          "wrong_value": 1,
+          "missing": 7,
+          "wrong_target": 2
+        },
+        "size": {
+          "wrong_value": 1,
+          "wrong_property": 1,
+          "hit": 4
+        },
+        "dimensions": {
+          "missing": 3
+        }
+      },
+      "afterCorrectPrefix": {
+        "2 goals, position 2": {
+          "afterPriorEffects": 17,
+          "afterOrderedExactEdits": 17,
+          "landed": 8,
+          "missed": 9,
+          "noMatchingTool": 6,
+          "noMatchingToolWithQuestion": 6,
+          "noFurtherEditAtAll": 6
+        },
+        "3 goals, position 2": {
+          "afterPriorEffects": 12,
+          "afterOrderedExactEdits": 11,
+          "landed": 5,
+          "missed": 7,
+          "noMatchingTool": 5,
+          "noMatchingToolWithQuestion": 5,
+          "noFurtherEditAtAll": 4
+        },
+        "3 goals, position 3": {
+          "afterPriorEffects": 5,
+          "afterOrderedExactEdits": 5,
+          "landed": 3,
+          "missed": 2,
+          "noMatchingTool": 1
+        }
+      },
+      "failedAfterStrictPrefix": {
+        "noLaterEdit": 10,
+        "differentEdit": 7
+      }
+    },
+    "order74": {
+      "duplicateAttemptMessages": [
+        "properties-067",
+        "properties-071",
+        "properties-077",
+        "arrow-067",
+        "arrow-071",
+        "arrow-079",
+        "size-072",
+        "size-085"
+      ],
+      "extraIncludingRevision": [
+        "properties-074",
+        "properties-081",
+        "properties-084",
+        "arrow-066",
+        "arrow-068",
+        "arrow-072",
+        "arrow-076",
+        "arrow-077",
+        "arrow-078",
+        "arrow-079",
+        "arrow-080",
+        "arrow-083",
+        "size-072",
+        "size-073",
+        "size-075",
+        "size-076"
+      ],
+      "missingByCallHistory": {
+        "someEdits/other": 12,
+        "someEdits/interrupted": 10,
+        "someEdits/asked": 10,
+        "noEdit/asked": 13
+      },
+      "uniqueLookups": {
+        "missing": {
+          "1 roles, 0 found": 17,
+          "1 roles, 1 found": 6,
+          "2 roles, 1 found": 12,
+          "2 roles, 0 found": 6,
+          "2 roles, 2 found": 4
+        },
+        "hit": {
+          "1 roles, 1 found": 55,
+          "2 roles, 2 found": 10
+        },
+        "arguments": {
+          "1 roles, 1 found": 9,
+          "1 roles, 0 found": 6,
+          "2 roles, 1 found": 3,
+          "2 roles, 0 found": 3,
+          "2 roles, 2 found": 1
+        }
+      },
+      "actions": {
+        "colour": {
+          "hit": 18,
+          "missing": 6,
+          "wrong_target": 3,
+          "wrong_target_and_value": 1,
+          "wrong_property": 1
+        },
+        "shape": {
+          "hit": 9,
+          "wrong_target": 1,
+          "wrong_value": 1,
+          "missing": 2
+        },
+        "background": {
+          "hit": 9,
+          "wrong_property": 1,
+          "wrong_target_and_value": 1
+        },
+        "rename": {
+          "wrong_value": 1,
+          "hit": 6,
+          "missing": 6,
+          "wrong_target": 1
+        },
+        "arrow": {
+          "wrong_endpoints": 4,
+          "missing": 22,
+          "hit": 10,
+          "collapsed": 3
+        },
+        "scale": {
+          "hit": 9,
+          "exact_without_effect": 1,
+          "wrong_target_and_value": 1,
+          "missing": 6
+        },
+        "size": {
+          "wrong_value": 1,
+          "wrong_property": 1,
+          "hit": 4
+        },
+        "dimensions": {
+          "missing": 3
+        }
+      },
+      "afterCorrectPrefix": {
+        "2 goals, position 2": {
+          "afterPriorEffects": 22,
+          "afterOrderedExactEdits": 22,
+          "landed": 14,
+          "missed": 8,
+          "noMatchingTool": 6,
+          "noFurtherEditAtAll": 6,
+          "noMatchingToolWithQuestion": 4
+        },
+        "3 goals, position 2": {
+          "afterPriorEffects": 12,
+          "afterOrderedExactEdits": 12,
+          "landed": 7,
+          "missed": 5,
+          "noMatchingTool": 3,
+          "noMatchingToolWithQuestion": 2,
+          "noFurtherEditAtAll": 2
+        },
+        "3 goals, position 3": {
+          "afterPriorEffects": 7,
+          "afterOrderedExactEdits": 6,
+          "landed": 6,
+          "missed": 1,
+          "noMatchingTool": 1,
+          "noMatchingToolWithQuestion": 1
+        }
+      },
+      "failedAfterStrictPrefix": {
+        "differentEdit": 5,
+        "noLaterEdit": 8
+      }
+    }
+  }
+}

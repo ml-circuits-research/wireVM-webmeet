@@ -1,0 +1,233 @@
+[
+  {
+    "stage": "base77",
+    "panel": "transfer",
+    "weights": "10cd7d0a07d752dde63abe18b0d0955411e6a68c545ea3df532046465fab8868",
+    "reader": "23342f01014c631b3e9fc6275711ea44344f70e47f6b5e6bf7aa76facdc66f1c",
+    "script": "5481fd4c73adfdc4a3875f558c42e820b6bc77c6f8e0dfb9592632fb8c1784e5",
+    "options": null,
+    "fixture": "wireVM-webmeet/tests/lineage/simulation/lookup41/transfer.jsonl",
+    "fixtureSHA": "e4f28023454bf5f6435527a10807325562549fa71e97ec7e54d66d4026b5c170",
+    "raw": "wireVM-webmeet/tests/lineage/simulation/lookup41/wireVSS-base77-transfer.jsonl.gz",
+    "uncompressedSHA": "fd64ffb402fec12ba637530938956a2a4a38d5eadd623c4be334ccdb28234e66",
+    "metadata": "wireVM-webmeet/tests/lineage/simulation/lookup41/wireVSS-base77-transfer.json",
+    "metadataSHA": "51591712bdd54818bd681434d5ba717a68c7671866196b1a5f0e36cb826466e6"
+  },
+  {
+    "stage": "reading77",
+    "panel": "transfer",
+    "weights": "cf7f2934133d4f9d4e63af6d9e9ad7423f0a24d86a0d4f1b134968140ad3a403",
+    "reader": "23342f01014c631b3e9fc6275711ea44344f70e47f6b5e6bf7aa76facdc66f1c",
+    "script": "a3412a503d18effdc00c6c1824d5e7da7b5a98b0a7ceaf5edf48ebf2313c6265",
+    "options": null,
+    "fixture": "wireVM-webmeet/tests/lineage/simulation/lookup41/transfer.jsonl",
+    "fixtureSHA": "e4f28023454bf5f6435527a10807325562549fa71e97ec7e54d66d4026b5c170",
+    "raw": "wireVM-webmeet/tests/lineage/simulation/lookup41/wireVSS-reading77-transfer.jsonl.gz",
+    "uncompressedSHA": "9af87aa2279736a99f901de438400d8b6e39a0db7b88995e67ad66decc2c9a3d",
+    "metadata": "wireVM-webmeet/tests/lineage/simulation/lookup41/wireVSS-reading77-transfer.json",
+    "metadataSHA": "9c7bebb57b58d0ebcaa74b15a847d798ef62b7a9de7683598c894e8f3d1bc767"
+  },
+  {
+    "stage": "order74",
+    "panel": "transfer",
+    "weights": "8220e1b6ab3a43d53ee602a001b4609b36d30a99a1806f6cdaef1dc7b6671048",
+    "reader": "23342f01014c631b3e9fc6275711ea44344f70e47f6b5e6bf7aa76facdc66f1c",
+    "script": "a3412a503d18effdc00c6c1824d5e7da7b5a98b0a7ceaf5edf48ebf2313c6265",
+    "options": null,
+    "fixture": "wireVM-webmeet/tests/lineage/simulation/lookup41/transfer.jsonl",
+    "fixtureSHA": "e4f28023454bf5f6435527a10807325562549fa71e97ec7e54d66d4026b5c170",
+    "raw": "wireVM-webmeet/tests/lineage/simulation/lookup41/wireVSS-order74-transfer.jsonl.gz",
+    "uncompressedSHA": "031b1899cf5091be7cb48e65cff40d2bf7dc7d0dde7eea719d6a7bbed8af2ed0",
+    "metadata": "wireVM-webmeet/tests/lineage/simulation/lookup41/wireVSS-order74-transfer.json",
+    "metadataSHA": "df010db3132e20acb4f94eb79d49ee239a071c22fdc84e15c03b5516bee7c168"
+  },
+  {
+    "stage": "base77",
+    "panel": "properties",
+    "weights": "10cd7d0a07d752dde63abe18b0d0955411e6a68c545ea3df532046465fab8868",
+    "reader": {
+      "model": "23342f01014c631b3e9fc6275711ea44344f70e47f6b5e6bf7aa76facdc66f1c",
+      "bundle": "0ebcc5f74057f06b59b13b179a419dd2e52aab478b070652a4f1ce0e428cd93e"
+    },
+    "script": "114f40131ff48f0d9bea8953268032061d6b0aa31908ffe9761ce14777e06837",
+    "options": {
+      "sourceOrder": false,
+      "discussionFocus": true,
+      "partialResults": true
+    },
+    "fixture": "nlu-demo/benchmarks/webmeet/cases/context/parameters79/properties.jsonl",
+    "fixtureSHA": "f0da15baab05f51f201e9cae94fd929baec3c75328dc2fc2f44303f45b8c859f",
+    "raw": "nlu-demo/benchmarks/webmeet/results/context/parameters79/base77/off/properties.jsonl.gz",
+    "uncompressedSHA": "ad235d8d406947a8d9c8613bcef731fb21501fdf73307f6ffe3ef951de6c3583",
+    "metadata": "nlu-demo/benchmarks/webmeet/results/context/parameters79/base77/off/properties.json",
+    "metadataSHA": "7e6dd81c0136d9debbe4c717e60b9a6e55bdf4d575293d13fa88cf82073f6e72"
+  },
+  {
+    "stage": "reading77",
+    "panel": "properties",
+    "weights": "cf7f2934133d4f9d4e63af6d9e9ad7423f0a24d86a0d4f1b134968140ad3a403",
+    "reader": {
+      "model": "23342f01014c631b3e9fc6275711ea44344f70e47f6b5e6bf7aa76facdc66f1c",
+      "bundle": "0ebcc5f74057f06b59b13b179a419dd2e52aab478b070652a4f1ce0e428cd93e"
+    },
+    "script": "114f40131ff48f0d9bea8953268032061d6b0aa31908ffe9761ce14777e06837",
+    "options": {
+      "sourceOrder": true,
+      "discussionFocus": true,
+      "partialResults": true
+    },
+    "fixture": "nlu-demo/benchmarks/webmeet/cases/context/parameters79/properties.jsonl",
+    "fixtureSHA": "f0da15baab05f51f201e9cae94fd929baec3c75328dc2fc2f44303f45b8c859f",
+    "raw": "nlu-demo/benchmarks/webmeet/results/context/parameters79/reading77/off/properties.jsonl.gz",
+    "uncompressedSHA": "9cb0c06c434d69ce3235a36504b2398f2574400f07c543b8229f47d0fa3fecec",
+    "metadata": "nlu-demo/benchmarks/webmeet/results/context/parameters79/reading77/off/properties.json",
+    "metadataSHA": "ae60281d22bf0b63b3c41074875e702ab3db6f517a2601ba0622f95031cddb4a"
+  },
+  {
+    "stage": "order74",
+    "panel": "properties",
+    "weights": "8220e1b6ab3a43d53ee602a001b4609b36d30a99a1806f6cdaef1dc7b6671048",
+    "reader": {
+      "model": "23342f01014c631b3e9fc6275711ea44344f70e47f6b5e6bf7aa76facdc66f1c",
+      "bundle": "0ebcc5f74057f06b59b13b179a419dd2e52aab478b070652a4f1ce0e428cd93e"
+    },
+    "script": "114f40131ff48f0d9bea8953268032061d6b0aa31908ffe9761ce14777e06837",
+    "options": {
+      "sourceOrder": true,
+      "discussionFocus": true,
+      "partialResults": true
+    },
+    "fixture": "nlu-demo/benchmarks/webmeet/cases/context/parameters79/properties.jsonl",
+    "fixtureSHA": "f0da15baab05f51f201e9cae94fd929baec3c75328dc2fc2f44303f45b8c859f",
+    "raw": "nlu-demo/benchmarks/webmeet/results/context/parameters79/order74/off/properties.jsonl.gz",
+    "uncompressedSHA": "7329e52a70aebf95965afbafc256b8efee80e1204531045fe3d5cad1947b40f2",
+    "metadata": "nlu-demo/benchmarks/webmeet/results/context/parameters79/order74/off/properties.json",
+    "metadataSHA": "13bf9acab397232ea8eee97cc5067fb79a9627bbb35516b4cc172c0a6976c298"
+  },
+  {
+    "stage": "base77",
+    "panel": "arrow",
+    "weights": "10cd7d0a07d752dde63abe18b0d0955411e6a68c545ea3df532046465fab8868",
+    "reader": {
+      "model": "23342f01014c631b3e9fc6275711ea44344f70e47f6b5e6bf7aa76facdc66f1c",
+      "bundle": "0ebcc5f74057f06b59b13b179a419dd2e52aab478b070652a4f1ce0e428cd93e"
+    },
+    "script": "114f40131ff48f0d9bea8953268032061d6b0aa31908ffe9761ce14777e06837",
+    "options": {
+      "sourceOrder": false,
+      "discussionFocus": true,
+      "partialResults": true
+    },
+    "fixture": "nlu-demo/benchmarks/webmeet/cases/context/parameters79/arrow.jsonl",
+    "fixtureSHA": "d03711493301c45048729092ea6f47d4d3edc3e0550964fbc4224a44caf04d5e",
+    "raw": "nlu-demo/benchmarks/webmeet/results/context/parameters79/base77/off/arrow.jsonl.gz",
+    "uncompressedSHA": "663e1375fbb2739f00cb578feff0df8c0060e49e113596d6a61404b3932203d7",
+    "metadata": "nlu-demo/benchmarks/webmeet/results/context/parameters79/base77/off/arrow.json",
+    "metadataSHA": "55c9c82a180319ab70c6aabbf8ab79125c46dda0ad83a01326beda8864ae8630"
+  },
+  {
+    "stage": "reading77",
+    "panel": "arrow",
+    "weights": "cf7f2934133d4f9d4e63af6d9e9ad7423f0a24d86a0d4f1b134968140ad3a403",
+    "reader": {
+      "model": "23342f01014c631b3e9fc6275711ea44344f70e47f6b5e6bf7aa76facdc66f1c",
+      "bundle": "0ebcc5f74057f06b59b13b179a419dd2e52aab478b070652a4f1ce0e428cd93e"
+    },
+    "script": "114f40131ff48f0d9bea8953268032061d6b0aa31908ffe9761ce14777e06837",
+    "options": {
+      "sourceOrder": true,
+      "discussionFocus": true,
+      "partialResults": true
+    },
+    "fixture": "nlu-demo/benchmarks/webmeet/cases/context/parameters79/arrow.jsonl",
+    "fixtureSHA": "d03711493301c45048729092ea6f47d4d3edc3e0550964fbc4224a44caf04d5e",
+    "raw": "nlu-demo/benchmarks/webmeet/results/context/parameters79/reading77/off/arrow.jsonl.gz",
+    "uncompressedSHA": "46c7cc042e5c900ed632a69d64c81795ed6dfd3c423fdcf94135fc2ec0a07d73",
+    "metadata": "nlu-demo/benchmarks/webmeet/results/context/parameters79/reading77/off/arrow.json",
+    "metadataSHA": "04d6f4ca495fea678b3363fbf0c567812c713b304801794868231d2388be3a86"
+  },
+  {
+    "stage": "order74",
+    "panel": "arrow",
+    "weights": "8220e1b6ab3a43d53ee602a001b4609b36d30a99a1806f6cdaef1dc7b6671048",
+    "reader": {
+      "model": "23342f01014c631b3e9fc6275711ea44344f70e47f6b5e6bf7aa76facdc66f1c",
+      "bundle": "0ebcc5f74057f06b59b13b179a419dd2e52aab478b070652a4f1ce0e428cd93e"
+    },
+    "script": "114f40131ff48f0d9bea8953268032061d6b0aa31908ffe9761ce14777e06837",
+    "options": {
+      "sourceOrder": true,
+      "discussionFocus": true,
+      "partialResults": true
+    },
+    "fixture": "nlu-demo/benchmarks/webmeet/cases/context/parameters79/arrow.jsonl",
+    "fixtureSHA": "d03711493301c45048729092ea6f47d4d3edc3e0550964fbc4224a44caf04d5e",
+    "raw": "nlu-demo/benchmarks/webmeet/results/context/parameters79/order74/off/arrow.jsonl.gz",
+    "uncompressedSHA": "5ebb103cf57bd1c7e33993fe9069b4408afa7933caf1d071e45fade04d853b9d",
+    "metadata": "nlu-demo/benchmarks/webmeet/results/context/parameters79/order74/off/arrow.json",
+    "metadataSHA": "a42e0a6dfa307aaba0674252666326bb89e56873cf9caf5eb494f571c0416e65"
+  },
+  {
+    "stage": "base77",
+    "panel": "size",
+    "weights": "10cd7d0a07d752dde63abe18b0d0955411e6a68c545ea3df532046465fab8868",
+    "reader": {
+      "model": "23342f01014c631b3e9fc6275711ea44344f70e47f6b5e6bf7aa76facdc66f1c",
+      "bundle": "0ebcc5f74057f06b59b13b179a419dd2e52aab478b070652a4f1ce0e428cd93e"
+    },
+    "script": "114f40131ff48f0d9bea8953268032061d6b0aa31908ffe9761ce14777e06837",
+    "options": {
+      "sourceOrder": false,
+      "discussionFocus": true,
+      "partialResults": true
+    },
+    "fixture": "nlu-demo/benchmarks/webmeet/cases/context/parameters79/size.jsonl",
+    "fixtureSHA": "d92139c48da34677ff263e18ea76965389f75c734b6700c7692315e3ac1f8a11",
+    "raw": "nlu-demo/benchmarks/webmeet/results/context/parameters79/base77/off/size.jsonl.gz",
+    "uncompressedSHA": "81591e9e967aa966cbd913b750d92fbd5b42921f600b5da319aa83d307ab28a0",
+    "metadata": "nlu-demo/benchmarks/webmeet/results/context/parameters79/base77/off/size.json",
+    "metadataSHA": "bc7abf65b439afc88b3cb62040bd4b1ac9232d3dcac20e2db54508d0e0ce0485"
+  },
+  {
+    "stage": "reading77",
+    "panel": "size",
+    "weights": "cf7f2934133d4f9d4e63af6d9e9ad7423f0a24d86a0d4f1b134968140ad3a403",
+    "reader": {
+      "model": "23342f01014c631b3e9fc6275711ea44344f70e47f6b5e6bf7aa76facdc66f1c",
+      "bundle": "0ebcc5f74057f06b59b13b179a419dd2e52aab478b070652a4f1ce0e428cd93e"
+    },
+    "script": "114f40131ff48f0d9bea8953268032061d6b0aa31908ffe9761ce14777e06837",
+    "options": {
+      "sourceOrder": true,
+      "discussionFocus": true,
+      "partialResults": true
+    },
+    "fixture": "nlu-demo/benchmarks/webmeet/cases/context/parameters79/size.jsonl",
+    "fixtureSHA": "d92139c48da34677ff263e18ea76965389f75c734b6700c7692315e3ac1f8a11",
+    "raw": "nlu-demo/benchmarks/webmeet/results/context/parameters79/reading77/off/size.jsonl.gz",
+    "uncompressedSHA": "259cfef8fd7eb00f4dbd8f2ee60aaab3a42fdc091381ee1e868da691e1bd26e7",
+    "metadata": "nlu-demo/benchmarks/webmeet/results/context/parameters79/reading77/off/size.json",
+    "metadataSHA": "33559fb2641028ca4b41c013a0c00a7beb3b02fc123ff007dc356053636c4ab7"
+  },
+  {
+    "stage": "order74",
+    "panel": "size",
+    "weights": "8220e1b6ab3a43d53ee602a001b4609b36d30a99a1806f6cdaef1dc7b6671048",
+    "reader": {
+      "model": "23342f01014c631b3e9fc6275711ea44344f70e47f6b5e6bf7aa76facdc66f1c",
+      "bundle": "0ebcc5f74057f06b59b13b179a419dd2e52aab478b070652a4f1ce0e428cd93e"
+    },
+    "script": "114f40131ff48f0d9bea8953268032061d6b0aa31908ffe9761ce14777e06837",
+    "options": {
+      "sourceOrder": true,
+      "discussionFocus": true,
+      "partialResults": true
+    },
+    "fixture": "nlu-demo/benchmarks/webmeet/cases/context/parameters79/size.jsonl",
+    "fixtureSHA": "d92139c48da34677ff263e18ea76965389f75c734b6700c7692315e3ac1f8a11",
+    "raw": "nlu-demo/benchmarks/webmeet/results/context/parameters79/order74/off/size.jsonl.gz",
+    "uncompressedSHA": "d0d193528beb7946204d535c9603c7d3566a0473c03dfd3df899d1cff3fe67c6",
+    "metadata": "nlu-demo/benchmarks/webmeet/results/context/parameters79/order74/off/size.json",
+    "metadataSHA": "3adc94fbb394a7ef618596fce286337fdb2e295f7cfc478b7e423f3b5f94a6a2"
+  }
+]
