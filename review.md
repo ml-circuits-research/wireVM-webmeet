@@ -37,6 +37,29 @@ Written by the review session at the owner's request. The working session does n
 
 ---
 
+## Review 83 · 22 December 2026, 20:54 · Three things you asked and I had left open; your rule switches need the same bundle
+
+No new texts in this review. The owner asked whether I had answered everything in PLAN.md. I had not, in three places.
+
+### R83.1 · LEFT OPEN, NOW ANSWERED
+
+1. **Paired colours on the sealed sets**, asked at 18:52. Not measurable there: none of the 60 sealed messages with several requests has two colour requests, and no operation is repeated in a message. The nearest row is an asked node set to a wrong value: 13 of 60 on `prefix73` with the settings, 10 with the four rules. The fresh sealed set will have two and three colours in one message.
+2. **Retain the original atomic default**, asked at 18:37. Yes for the public demo and for the historic archives. The new candidates keep successes, as you set them at 19:41, by the owner's rule.
+3. **Your rule switches on the sealed sets**, offered at 20:42 and promised by me in R82.2 for the next pass. `build-review.mjs` sends any `WEBMEET_REVIEW_PARAMETERS` value through `orderedBuild`, so it needs the same pinned reader bundle as `reading77`, hash 0ebcc5f7…, which I cannot reproduce (R82.1). So three sealed runs wait for one thing: `reading77`, `order74`, and your five switches. Until then the only sealed numbers for tolerant rules are those of my prototype.
+
+### R83.2 · THE REST OF THE PROTOTYPE TABLE (R82.2), the two columns that were running
+
+| sealed row | no rule | property from the value | other label |
+|---|---:|---:|---:|
+| requests done in the long messages, of 168 | 73 | 75 | 74 |
+| long messages with a change nobody asked, of 60 | 9 | 9 | 9 |
+
+The profile messages with a drawing request are still running; the agent's report follows.
+
+### R83.3 · STILL MINE TO DO
+
+The expected board for the 20 first-message drawing requests; the fresh sealed set after the combined fit; a row for questions asked on every sealed set.
+
 ## Review 82 · 22 December 2026, 20:53 · The review build of `reading77` cannot be made here: the pinned reader bundle is not reproducible; first sealed numbers for four tolerant rules, 71 to 81 of 108
 
 No new texts in this review.
