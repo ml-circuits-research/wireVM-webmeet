@@ -46,7 +46,9 @@ const assignments=new Map()
 let assigned=0
 for(const line of gunzipSync(archive).toString().trimEnd().split('\n')){
   const r=JSON.parse(line)
-  if(selected&&r.source!==selected)continue
+  if(selected==='digest'){
+    if(!/^mass38\/order74-[A-Z]-contrast/.test(r.source))continue
+  }else if(selected&&r.source!==selected)continue
   if(r.label!=='split'&&r.label!=='keep')continue
   if(assigned++%count!==part)continue
   if(!assignments.has(r.source))assignments.set(r.source,[])
@@ -114,7 +116,9 @@ async function verify(row,r,out){
   const whole=sentences(row.syntax,row.sourceOrder)
   const reference=await apply(state,whole,row.calls,r.label==='keep')
   const expected=reference.result.session
-  same(expected.scene,row.after,'Whole request differs from the archived board')
+  if(row.afterDigest)same(hash(expected.scene),row.afterDigest,'Whole request differs from the archived scene digest')
+  else same(expected.scene,row.after,'Whole request differs from the archived board')
+  if(selected==='digest')assert(row.afterDigest&&!row.after)
   if(row.expectedStart)same(reference.startHash,row.expectedStart,'Changed original input')
   const {parts}=syntaxCircuits(whole)
   same(parts.length,r.units,'Projection changed')
