@@ -15,7 +15,7 @@ if(campaign==='retry'&&!existsSync(file(base+'/inputs.jsonl'))){
  assert.equal(items.length,8)
  put(base+'/inputs.jsonl',items)
 }
-const items=load(base+'/inputs.jsonl')
+const items=['confirm','proof'].includes(campaign)?{[part]:load(base+'/input-'+part+'.json')[0]}:load(base+'/inputs.jsonl')
 const {i,ids,body}=items[Number(part)]
 assert(body.messages.length===1&&body.messages[0].role==='user')
 const out=base+'/part-'+part+'.jsonl'

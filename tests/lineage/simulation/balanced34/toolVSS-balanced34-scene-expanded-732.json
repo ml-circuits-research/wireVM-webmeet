@@ -1,0 +1,31 @@
+{
+  "name": "toolVSS-balanced34-scene-expanded-732",
+  "mode": "toolVSS",
+  "params": {
+    "source": "9dc32102c1003278735c417d709c2157e4b605a6dead59039c870b6071edcc94",
+    "menu": "5918b9133db8b286962ed6fdee5557ee3858254fc746c74ecd124906d144f6a4",
+    "schedule": "ab9eb1e4d30f0d4c2d249a1b68aed3e6822b9004d2715f94068d663e001af673",
+    "inputCondition": "input1",
+    "arm": "frozen",
+    "context": "sum",
+    "corpus": "scene",
+    "seed": 732,
+    "steps": 552,
+    "lr": 0.00015,
+    "passes": 3,
+    "parentTrace": "c2bcab5941ebb45316d578276f93f1f016656f5a0dd3522215fb3dca070bab20",
+    "training": "98638686b791adcb394cbf1750927bcb0f9e031baee4d6d09f69efd06a6e1734",
+    "projectionFile": "91b0ea8861258b6f92430313d1960b90a7f690dabc855da69b7908d952bf259a",
+    "projectionArchive": "0beaf8ce5f32ad1b406f869f29f3da629d58014a9600e7d9f1b0db716ca2d47d",
+    "projection": "linked",
+    "contrastArchive": "23a94aa71fdba9df9b9bc8703fe25351c78322499d3b7104ebed948379fdfa61",
+    "continued": "49df99ddb77e31d0cf9bb3239b16b12b3894e8a6361a5364fe70119f1ad10576",
+    "study": "balanced34",
+    "pointer": "expanded"
+  },
+  "source": "toolVSS-balanced34-scene-732",
+  "clean": "toolVSS-balancedPointer34-linked.json",
+  "unchanged": "81de4102424da4302f6192ee80e37752d11bf8240a583bca4a10dd29e84e1216",
+  "argument": "2224951b1143b815f290fffe0b1534cb02470a1f3773a7cf73e59c77f0b3d637",
+  "sha256": "92603a50c5fd2573ff49b27fe90470be5f576ff65e49a43ae9f1f2f1c849610f"
+}

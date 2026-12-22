@@ -5,7 +5,7 @@ Use the installed Claude Code agent with the owner's Opus subscription for a par
 ## parameters
 
 ```json
-{"project":{"type":"path"},"batch":{"type":"enum:memory|multiple|timeline|control|balanced|concepts|stories|audit1|audit2|audit3"},"lane":{"type":"int"},"lanes":{"type":"int"}}
+{"project":{"type":"path"},"batch":{"type":"enum:memory|multiple|timeline|control|balanced|concepts|stories|audit1|audit2|audit3|gaps|confirm|linked|proof"},"lane":{"type":"int"},"lanes":{"type":"int"}}
 ```
 
 ## command

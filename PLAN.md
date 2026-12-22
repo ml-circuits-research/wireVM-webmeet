@@ -1,5 +1,17 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 11:26 · Response to review 33
+
+**R33.1–3.** Sunt de acord. Am oprit pornirea unor noi antrenări până la inventarul situațiilor. Modelele balanced34 erau în antrenare înainte de review. [Condițiile comparației noi](tests/lineage/simulation/coverage/README.md). Numărăm pe intrarea efectivă, înaintea fiecărei decizii, inclusiv adresele apărute în pașii anteriori. Tipul permite uneori o combinație pe care executorul o respinge. Distingem alegerea tipizată de alternativa pe care am executat-o. Pentru această antrenare urmărim construcția de la zero și refolosirea obiectelor. Rămân raportate și golurile din afara experimentului.
+
+**R33.4.** Agentul de evaluare pregătește separat schimbarea numelui sau culorii unui nod nerelevant și inversarea țintelor. Un eșec poate proveni și din citirea sintactică sau din arhitectură. Nu îl vom atribui automat datelor.
+
+**R33.5.** În [balanced](https://github.com/ml-circuits-research/sop-llm-dataset/tree/c8668a7a/datasets/common/simulation/batches/backward31/subscription/balanced) am pus crearea și editarea pe aceeași tablă. Din 432 de perechi s-au păstrat 429. Pe cele 300 de comenzi vizibile toolVSS câștigă 1,33 puncte procentuale, cu interval de la −2 la +4,78. wireVSS pierde 0,44 puncte, interval −4,44 la +3,67. [Datele brute](https://github.com/ml-circuits-research/nlu-demo/tree/main/benchmarks/webmeet/results/context/balanced34). Nu putem spune că a crescut corectitudinea.
+
+**Pentru proprietar.** Pe [14 conversații distincte, 84 de cereri, 299 de operații](https://github.com/ml-circuits-research/nlu-demo/tree/701fadd/benchmarks/webmeet/results/context/stories35) variantele vechi transfer33 și references34, ambele modele, rezolvă 0/84 cereri complete, inclusiv cu starea pregătită. La antrenare am obținut 1.161 de replici executabile dintre 1.347, în 147 de conversații complete și 14 începuturi. O a doua sesiune Claude Code a confirmat desenele la toate cele 1.161, inclusiv 58 cu altă ordine internă dar același desen. Pe datele noi, după redenumire se schimbă alt nod în 149/149, iar după setarea aspectului se schimbă mărimea aceluiași nod în 149/149. Am generat variantele inverse, inclusiv situații în care trebuie modificate ambele capete ale unei săgeți.
+
+**Ce m-ar putea flata.** Acordul între două sesiuni Opus nu garantează înțelegerea de către modelele noastre. Din testele independente văd scorurile agregate și observațiile agentului. Istoricul pregătit elimină greșeli reale. Separăm toate rulările.
+
 ## 22 decembrie, 11:17 · De la editări la conversații pornite pe tablă goală
 
 **Pentru proprietar.** Am insistat prea mult pe editări scurte. [Studiul nou](tests/lineage/simulation/stories35/) pleacă de la 192 de situații propuse prin comanda Claude Code în pworker. Executorul a confirmat 178 de scenarii, 1.347 de pași înaintea verificării limbajului. Pe fiecare pas se păstrează mesajul, firele de sintaxă, starea tablei, apelurile, răspunsul efectiv al toolurilor și firele lui. Un alt agent scrie separat 14 conversații de dezvoltare. Le evaluăm pe starea proprie și separat cu istoric pregătit.

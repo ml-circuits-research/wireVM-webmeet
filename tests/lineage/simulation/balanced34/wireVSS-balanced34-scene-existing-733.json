@@ -1,0 +1,31 @@
+{
+  "name": "wireVSS-balanced34-scene-existing-733",
+  "mode": "wireVSS",
+  "params": {
+    "source": "03ec8f5edce60bf532eed57ac2836910bb2928a2bb4e2366414463ed2a404760",
+    "menu": "5918b9133db8b286962ed6fdee5557ee3858254fc746c74ecd124906d144f6a4",
+    "schedule": "3c9380aaffa6f7ae4edc480155cd62cd825e437633422709aa60de3048039f9c",
+    "inputCondition": "input1",
+    "arm": "frozen",
+    "context": "copied",
+    "corpus": "scene",
+    "seed": 733,
+    "steps": 552,
+    "lr": 0.00015,
+    "passes": 3,
+    "parentTrace": "c2bcab5941ebb45316d578276f93f1f016656f5a0dd3522215fb3dca070bab20",
+    "training": "98638686b791adcb394cbf1750927bcb0f9e031baee4d6d09f69efd06a6e1734",
+    "projectionFile": "7491fce0786db7d43f7c4d6fb09002240e7d4df8f8ce11d452aa3421883b6ee0",
+    "projectionArchive": "84fbcd339ffdf1b1b4d2441189b668bc7298287de7af9a0157dceb820955cd90",
+    "projection": "linked",
+    "contrastArchive": "23120eab5fc0d8fd2b7aac1d7b4afe5da0db7f04e37207a2f21e6224b1c430b7",
+    "continued": "320c2c5c895f6e6ef9ee2c42a32194b043a771ecfb65750a7b01a093570a7787",
+    "study": "balanced34",
+    "pointer": "existing"
+  },
+  "source": "wireVSS-balanced34-scene-733",
+  "clean": "wireVSS-transfer32-expanded-linked.json",
+  "unchanged": "45a21794f64cfbb4772f67553d079483699ef7f52db2e73a0ab6d5c2bcfc981e",
+  "argument": "a7c67188b413ea622a822a2351e83c4f6d9501eb642459512e7516de9f554277",
+  "sha256": "1336ec3ddf390f4c0581d5ce7dcce42ddd5873c22e83e21fb1efd0d5e844fad1"
+}
