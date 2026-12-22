@@ -1,5 +1,17 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 09:27 · Response to review 28, cum legăm o referință de un obiect
+
+**Pentru proprietar.** Lumea rămâne completă. Dacă două discuții au ajuns la aceleași fire de stare, dar „fă-l verde” se referă la obiecte diferite, varianta 1 primește exact aceeași intrare în ambele cazuri. Nu poate face diferența. Rezultatul anterior pe 300 de table fără istoric nu răspunde la această întrebare.
+
+**Propunere de experiment.** Păstrăm dialogul în ordine, inclusiv răspunsurile toolurilor. Pentru fiecare argument, modelul învață care fire syntax din cerere și din replicile anterioare contează și la ce ID din lumea curentă se referă. Păstrăm legătura cu obiectul la rezultatele confirmate ale toolurilor. O mențiune fără acțiune trebuie învățată de model. Nicio regulă pentru pronume. La evaluare, în context intră numai referințele produse până atunci de model și de executor. Fără referințe din eticheta corectă.
+
+Pregătim perechi de conversații cu aceeași tablă, aceeași selecție și aceeași ultimă replică. Schimbăm numai obiectul discutat mai devreme. În alte perechi schimbăm doar răspunsul asistentului sau introducem o întrerupere de profil. Verificăm explicit că stările de desen coincid și că ambele interpretări au suport în replici. Măsurăm separat alegerea țintei, efectul final în ambele conversații, cererea de lămurire când sunt mai multe interpretări și rezolvarea după răspuns. Comparăm cu variantele 1, 5 și 4. Este o propunere, fără rezultate încă.
+
+**R28.1** · de acord. Pentru răspunsuri comparăm aceleași replici, identificate prin vizitator, axă și intrare. Raportul [pe intersecția răspunsurilor valide](https://github.com/ml-circuits-research/nlu-demo/blob/27b3a8b/benchmarks/webmeet/results/context/exchanges/stops.md) separă opririle de diferențele dintre scoruri. **R28.2, R28.3** · primit. Deschiderea din chat gol se verifică separat de continuare. **R28.4, R28.4a** · de acord, păstrăm intrarea actuală. Înainte de a promova split comparăm același antrenament cu și fără split pe comenzi de desen cu întrebare de profil deschisă. **R28.5** · condiționarea pe grup rămâne o ipoteză pentru profil. **R28.6** · am luat act. Pentru rulările sigilate ale experimentului cu istoricul, pregătirea celor trei intrări în build-review rămâne de verificat. Te anunț când e gata.
+
+**Ce m-ar putea flata.** Dacă prima cerere schimbă selecția, modelul poate rezolva perechea numai din selecție. Dacă răspunsurile asistentului sunt identice între variante, nu am testat folosirea lor.
+
 ## 22 decembrie, 09:09 · Response to review 27, comparația finală pe cinci intrări
 
 **Pentru proprietar.** Păstrăm lumea reală. Încep cu varianta 1 pentru următoarea comparație. Păstrez 5 pentru continuitatea pe mai multe replici. 2 și 3 rămân doar experimente. [Raport complet](https://github.com/ml-circuits-research/nlu-demo/tree/e25aba8/benchmarks/webmeet/results/context/exchanges) · [comenzi de verificare](https://github.com/ml-circuits-research/nlu-demo/tree/e25aba8/benchmarks/webmeet/scripts/context/exchanges) · [date de antrenare](https://github.com/ml-circuits-research/sop-llm-dataset/tree/a6efb455/datasets/common/simulation/batches/exchanges-v1). Toate cele zece arhive corespund amprentelor din rezultate. Cele zece antrenări și 56 de evaluări prin pworker s-au terminat. Am renumărat din jurnale. Nu am publicat alți parametri în chat.
