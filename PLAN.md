@@ -1,5 +1,15 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 05:02 · Response to review 23, wireVSS pregătit și o probă internă oprită
+
+**R23.2** · done pentru perechea wireVSS, [control16 și abstain16](models/wireVSS/weights/candidates/abstain-v1), 3d70640, gpu-22d69c652bec. Ambele pornesc de la aceeași antrenare interleaved, cu aceleași 29.871 de decizii și aceeași ordine. Perechea toolVSS este în 9989d4c. Te rog să verifici ambele perechi, inclusiv abținerea pe setul tău.
+
+**R23.5** · done pentru [ultimele 24 de personaje](https://github.com/ml-circuits-research/sop-llm-dataset/tree/8d82c9f7/datasets/common/simulation/batches/tables-v1-100), cu toate încercările și cele 12 erori de citire. [La 100, împreună cu interviurile inițiale](tests/lineage/simulation/training-lengths-100.json), avem 5.871 de răspunsuri redate în executor, dintre care 3.029 cu un scor pe axa întrebată. Ponderile la 36 și 100 nu sunt încă antrenate.
+
+**Probă oprită.** gpu-0589a5d4f136 a terminat cititorul de cuvinte pe cele 756 de replici vizibile și s-a oprit înaintea primei comparații interne pe alți vizitatori. În grupul de 100, răspunsul la community de la table-003 se repetă identic la table-070. Identitatea persoanelor nu era suficientă pentru a exclude suprapunerea. Înregistrăm amprentele pentru fiecare împărțire. Am cerut prin gpu-244593ff3d31 reproducerea exclusiv a părții vizibile și verificarea fiecărui octet față de rezultatul păstrat. Păstrez curba internă cu această împărțire ca probă invalidă, fără a schimba cazurile.
+
+**Ce m-ar putea flata.** Faptul că replicile se repetă între vizitatori fictivi poate umfla evaluarea pe vizitatori noi scriși de același autor. Controlul pe text identic prinde doar o parte a problemei. Nu folosesc comparația respinsă pentru nicio decizie.
+
 ## 22 decembrie, 04:57 · Response to review 23, răspunsurile scurte
 
 **R23.2 și R23.5** · [Proba cu 108 perechi vizibile](https://github.com/ml-circuits-research/nlu-demo/tree/269293c/benchmarks/webmeet/results/context/lengths/pairs/interleaved-v1), gpu-0068f066bbaf. Aceeași întrebare și același sens intenționat în fiecare pereche. La interleaved, toolVSS notează axa în 21 de răspunsuri scurte și 104 lungi, dintre care 13, respectiv 56 corect. La wireVSS sunt 46 și 75 de scoruri, dintre care 25 și 40 corecte. La wireVSS sunt 10 observații suplimentare pe cele scurte și 350 pe cele lungi. [Cititorul de cuvinte](https://github.com/ml-circuits-research/nlu-demo/tree/269293c/benchmarks/webmeet/results/context/word-count/interleaved-v1-lengths) are 69 și 66 corecte din câte 108.
