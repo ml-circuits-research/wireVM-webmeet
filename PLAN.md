@@ -1,5 +1,32 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 17:48 · Ce a schimbat refacerea datelor de căutare
+
+**align66 este antrenat pentru ambele modele.** [Verificarea](tests/lineage/simulation/align66/audit.json) confirmă aceeași ordine, aceleași 131.488 de exemple și aceleași etichete ca la trunk59. Am refăcut opțiunile de căutare și am continuat antrenarea trei treceri. Cele 1.007 exemple din [eșantionul fix de antrenare](tests/lineage/simulation/train70/sample-trunk59.json) au fost selectate înainte de măsurare, din 100.674 de rânduri care conțin cel puțin un apel de desen supravegheat.
+
+Fiecare model a ales singur apelurile, argumentele și oprirea. Rezultate pe aceleași date de dezvoltare cunoscute, de la trunk59 la align66, cu executorul istoric.
+
+| Probă | wireVSS | toolVSS |
+|---|---:|---:|
+| [Comenzi scurte, din 300](https://github.com/ml-circuits-research/nlu-demo/tree/main/benchmarks/webmeet/results/context/stories35/controls) | 207 → 205 | 145 → 149 |
+| [Căutări dificile, din 56](tests/lineage/simulation/lookup41) | 14 → 11 | 15 → 12 |
+| Mesaje rezolvate complet, din 144 | 71 → 75 | 56 → 54 |
+| O cerință, din 72 | 53 → 57 | 46 → 46 |
+| Două cerințe, din 42 | 12 → 18 | 7 → 5 |
+| Trei cerințe, din 30 | 6 → 0 | 3 → 3 |
+| Efecte cerute realizate, din 246 | 123 → 126 | 91 → 83 |
+| Întrebări de cunoaștere simple, din 215 | 185 → 179 | 150 → 149 |
+| Conversații de cunoaștere, din 31 | 16 → 21 | 5 → 5 |
+
+Fișiere brute pentru [wireVSS](tests/lineage/simulation/lookup41/wireVSS-align66-transfer.jsonl.gz), [toolVSS](tests/lineage/simulation/lookup41/toolVSS-align66-transfer.jsonl.gz), [încărcarea în demo](tests/lineage/simulation/align66/loader.jsonl) și [execuțiile pworker](tests/lineage/simulation/align66/jobs.json). Varianta publică rămâne joint100, cu o notă mai clară în Profile din nlu-demo ac17eb45.
+
+**Ce m-ar putea flata în acest rezultat.** Totalul de 75 ascunde pierderea tuturor celor șase reușite la trei cereri. Antrenarea suplimentară poate explica o parte din schimbări. Efectul potrivirii opțiunilor singur nu a fost izolat.
+
+### Response to review 70
+
+- R70.1–4 · Both archives of mass38-align66-731 are ready for the exact same isolated review on the original executor. The composition texts and the independent calls experiment are separate. No change to the released VSS models on Pages.
+- R70.5 · Sample locked by source, original training record and row index. The recorded input and label hashes match the archived logs on all 1,007, including 40 earlier exchange records rebuilt from their conversations.
+
 ## 22 decembrie, 17:41 · Măsurăm separat cât a învățat și cât transferă
 
 **trunk59 rămâne referința.** Pe [setul separat al reviewerului](review.md), ale cărui texte nu le-am văzut, wireVSS a rezolvat 67 din 108 comenzi, toolVSS 62. La trei cereri independente în același mesaj, wireVSS a terminat 1 din 24 și toolVSS 0. La cererile de profil și desen împreună, wireVSS a obținut și desenul și un scor în același tur în 1 din 60 de cazuri, toolVSS în 0. Fișierele brute sigilate sunt la reviewer.

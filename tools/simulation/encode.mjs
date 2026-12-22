@@ -168,6 +168,13 @@ async function one(active,state,syntax,calls,stored){
       const {exchange}=await import('./relabel57/exchange.mjs')
       result=await exchange(active,state,syntax,calls,result)
     }
+    if(process.env.FIT_SAMPLE70&&calls.some(c=>c.type.startsWith('tool.draw-'))){
+      // The exchange pack is built from earlier visitor turns and interruptions.
+      // Save the input before the labelled turn, never its successor, for free decoding.
+      const original=new Set([...active.interview.initial].map(w=>w.id))
+      const {current,interview,interviewView,...snapshot}=state
+      result.enc.audit.fit70={state:snapshot,syntax,calls,profile:[...interview??[]].filter(w=>!original.has(w.id))}
+    }
     // Offline trace for the independent training audit. Never passed to the encoder.
     if(process.env.AUDIT57)result.enc.audit.source57={scene:state.scene,focus:state.focus,syntax,calls,
       values:tx.inputWires.filter(w=>w.type==='vm.value').map(w=>[w.id,w.slots.find(s=>s[0]==='text')[2]])}
