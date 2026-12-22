@@ -1,4 +1,4 @@
-// Usage via pworker: node replay.mjs infer|observe|knowledge|plans|multi|neutral|refusal input.jsonl outputdir [--check]
+// Usage via pworker: node replay.mjs infer|observe|knowledge|plans|multi|neutral|refusal|entry input.jsonl outputdir [--check]
 import {createGzip,gunzipSync} from 'node:zlib'
 import {createWriteStream} from 'node:fs'
 import {mkdir} from 'node:fs/promises'
@@ -8,7 +8,7 @@ import {suite,contract,opening,close,score,ask,knowledge} from './run.mjs'
 import {assert,hash,join,lines,put,read,readFile,digest} from '../profile31/common.mjs'
 const [kind,source,out,flag]=process.argv.slice(2)
 const check=flag==='--check'
-assert(['observe','infer','knowledge','plans','multi','neutral','refusal'].includes(kind)&&source&&out)
+assert(['observe','infer','knowledge','plans','multi','neutral','refusal','entry'].includes(kind)&&source&&out)
 const inputs=await lines(source)
 const {run,close:end}=await suite()
 const path=join(out,'records.jsonl.gz')
@@ -27,6 +27,11 @@ function proposal(input){
   if(kind==='plans')return input
   const {id,axis,score:value,question,say,opening:start}=input
   const origin={hash:hash(input),source:input.origin}
+  if(kind==='entry'){
+    assert(contract.bank.some(b=>b.id===axis&&b.question===question))
+    assert(['greet','interview'].some(intent=>input.parent==='entry49.'+axis+'.'+intent))
+    return {id,parent:input.parent,kind,axis,question,origin,steps:[opening(id,say)]}
+  }
   if(kind==='neutral'||kind==='refusal'){
     assert(contract.bank.some(b=>b.id===axis&&b.question===question))
     const response=kind==='neutral'?[close('answered'),ask('continue')]:[close('declined'),ask('switch')]
@@ -77,6 +82,7 @@ try{
   const total=bucket('all')
   const groups=new Map(),ids=new Set()
   const expected=kind==='multi'?[{id:'multi.pair'},{id:'multi.triple'}]:
+    kind==='entry'?contract.bank.flatMap(b=>['greet','interview'].map(intent=>({id:'entry49.'+b.id+'.'+intent}))):
     kind==='neutral'||kind==='refusal'?contract.bank.map(b=>({id:kind+'.'+b.id})):
     kind==='knowledge'?contract.knowledge.filter(t=>t.relevantSource&&t.supportedDirection):
     contract.profiles.filter(t=>t.method===kind)

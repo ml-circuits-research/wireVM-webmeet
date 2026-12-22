@@ -1,0 +1,121 @@
+{
+  "models": {
+    "toolVSS": {
+      "profile": {
+        "question": {
+          "right": 55,
+          "opposite": 31,
+          "omitted": 5
+        },
+        "exchange": {
+          "right": 47,
+          "omitted": 8,
+          "opposite": 36
+        },
+        "interrupted": {
+          "omitted": 32,
+          "opposite": 33,
+          "right": 26
+        }
+      },
+      "transitions": {
+        "right to omitted": 13,
+        "omitted to omitted": 8,
+        "right to opposite": 11,
+        "right to right": 23,
+        "opposite to omitted": 11,
+        "opposite to opposite": 22,
+        "opposite to right": 3
+      },
+      "knowledge": {
+        "No evidence for that field and direction": 65
+      },
+      "paired": {
+        "query only": 16,
+        "no matching success": 49
+      },
+      "storyOpeners": {
+        "rejected": 7,
+        "exactActionSequence": 0,
+        "fewerRecordedCalls": 14,
+        "overBudget": 0
+      },
+      "cachedStoryMs": {
+        "n": 84,
+        "median": 28.573,
+        "p95": 85.874,
+        "maximum": 1843.363
+      }
+    },
+    "wireVSS": {
+      "profile": {
+        "question": {
+          "right": 52,
+          "opposite": 33,
+          "otherAxis": 6
+        },
+        "exchange": {
+          "right": 46,
+          "opposite": 44,
+          "neutral": 1
+        },
+        "interrupted": {
+          "right": 43,
+          "omitted": 6,
+          "neutral": 12,
+          "opposite": 30
+        }
+      },
+      "transitions": {
+        "right to right": 34,
+        "opposite to omitted": 5,
+        "opposite to neutral": 5,
+        "opposite to right": 9,
+        "right to neutral": 6,
+        "opposite to opposite": 25,
+        "right to opposite": 5,
+        "neutral to neutral": 1,
+        "right to omitted": 1
+      },
+      "knowledge": {
+        "Direction not available for field": 1,
+        "No evidence for that field and direction": 20
+      },
+      "paired": {
+        "other difference": 1,
+        "no matching success": 9,
+        "query only": 11
+      },
+      "storyOpeners": {
+        "rejected": 11,
+        "exactActionSequence": 0,
+        "fewerRecordedCalls": 14,
+        "overBudget": 0
+      },
+      "cachedStoryMs": {
+        "n": 84,
+        "median": 86.1885,
+        "p95": 323.144,
+        "maximum": 1726.189
+      }
+    }
+  },
+  "files": {
+    "cases/context/profile31/labels.json": "dc961b8f2a995b3d8bd3e636a9d18959c2407d90bb334c1621c72eb95ebc3aa6",
+    "cases/context/stories35/goals.jsonl": "9d6dc865463fbbf934d799b93ce5bd3e357340f302ce4e6e9c90884b9f94617e",
+    "cases/conversations/knowledge.jsonl": "e7662eb9de179f42cbac5c23268837cb14693375b91e45d41553dc679d051f06",
+    "results/context/mass38/replies41/toolVSS-mass38-balanced45-731.json": "3d571e8e1281a268d3344bb7c9da7153115964fca91bb125fc1ff1499d648072",
+    "results/context/mass38/replies41/balanced45.json": "2aeb0d5493694a83e117103bdf582db59598dcdc17946d63def64c3b204684c0",
+    "results/context/stories35/controls/toolVSS-mass38-lookup-731/knowledge.jsonl": "d19d85d9ffe4e55a4b8e9092879ca595151cfa8fc1e4cfff5637c4fd7ea98043",
+    "results/context/stories35/controls/toolVSS-mass38-names-731/knowledge.jsonl": "474d7250bd2250b0c322e767fe85a0aedf94449d98b25f4f8ba66201a60f0bcb",
+    "results/context/stories35/controls/toolVSS-mass38-authored-731/knowledge.jsonl": "706376c69a13a3af8127c540de14339f0315cc01c1ccdb4fb3075ee35d91b24b",
+    "results/context/stories35/controls/toolVSS-mass38-balanced45-731/knowledge.jsonl": "960e7b3367838cffcffcbb87d87b7f41db460c10ec25685d953b18663770c14a",
+    "results/context/stories35/runs/toolVSS-mass38-balanced45-731/observed.jsonl.gz": "5cf06cdef09ca05431a2c03d5bfee277eb55b3942235ce7a5226645c353e0ce0",
+    "results/context/mass38/replies41/wireVSS-mass38-balanced45-731.json": "c7efed4a5693607b99d4aaa0ca202459fa0d926ae8bc23120b1cec6befe937c2",
+    "results/context/stories35/controls/wireVSS-mass38-lookup-731/knowledge.jsonl": "6c9fda91442ac498904f567ca5c7c9d2720f537dba4caa966e80532d0b487b07",
+    "results/context/stories35/controls/wireVSS-mass38-names-731/knowledge.jsonl": "6609f70580512123ce0f7847122ad0a2003c6e71d6c026c86afb864485097655",
+    "results/context/stories35/controls/wireVSS-mass38-authored-731/knowledge.jsonl": "a3687006262e1fc49cb3859f42816185f69959bc6f2c7608f7c40c1933649625",
+    "results/context/stories35/controls/wireVSS-mass38-balanced45-731/knowledge.jsonl": "17107293412dc1d36e604e93724932241e65d2fa74811c38da5930160faf039a",
+    "results/context/stories35/runs/wireVSS-mass38-balanced45-731/observed.jsonl.gz": "ffc57c1eedb04d2924d30ab31473fe39319fa3207a1251b1090505c30c40d9f2"
+  }
+}

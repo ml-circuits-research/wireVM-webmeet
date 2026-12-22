@@ -1,0 +1,38 @@
+{
+  "mode": "wireVSS",
+  "weights": "1c745ed0e8a3384d9d97a3671a0b661465928b1c6e8b411f598bac35cda0c668",
+  "book": "e64e597f48e8bc5a18d753191384bcc6feae7d717dbf326e45942ea09c77d38e",
+  "entry": "52c63a601bedf9abf854cc5df86ecabebbbba94a44f8a1b718cada7280b1fcb8",
+  "scene": "43fd0452e1405182df542189b45e1a3a01945d67f0c681542dd5d922a7948201",
+  "selection": "6841420d0bfb85643a581a43b07a42bd8bf9bdf2386b89230cff8630c8fedff0",
+  "panel": {
+    "edits": {
+      "n": 112,
+      "old": 93,
+      "live": 93,
+      "same": 104,
+      "lost": 3,
+      "gained": 3,
+      "liveDrawFirst": 112
+    },
+    "greet": {
+      "n": 54,
+      "old": 41,
+      "live": 5,
+      "same": 7,
+      "lost": 36,
+      "gained": 0,
+      "liveDrawFirst": 4
+    },
+    "interview": {
+      "n": 54,
+      "old": 32,
+      "live": 4,
+      "same": 12,
+      "lost": 28,
+      "gained": 0,
+      "liveDrawFirst": 2
+    }
+  },
+  "raw": "71dc5d5aa54888b4335f90ff4af96b783932d51876c4f97cfb3103dae9312c0a"
+}

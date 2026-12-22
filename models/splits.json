@@ -5,6 +5,13 @@
   "pins": "common/training/sources.json",
   "base": "sop-llm-dataset/datasets/common/assistant/editor-circuits-v1",
   "simulation": {
+    "response48": {
+      "unit": "Complete assigned interview plan and all visitor voices, including any representation of the same conversation.",
+      "root": "sop-llm-dataset/datasets/common/simulation/batches/response48",
+      "train": "Only accepted rows in tests/lineage/simulation/response48/interactive.json, excluding every parent listed in exposure.json. The archived initial board and interactive replay are alternative encodings of the same examples. No double counting.",
+      "development": "Visible comparisons use the public sources listed in tests/lineage/simulation/response48/exposure.json. The layout probe uses training-side examples and carries no independent accuracy claim.",
+      "sealed": "Reviewer only. No reviewer text consumed. These records were not used by balanced45."
+    },
     "lookup41": {
       "unit": "All revisions, control utterances and paraphrases of a typed board plan share its parent.",
       "train": "sop-llm-dataset/datasets/common/simulation/batches/lookup41 admitted rows only. Candidate utterances and Opus receipts alone are not labels.",

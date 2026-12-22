@@ -1,0 +1,726 @@
+{
+  "total": {
+    "rows": 129286,
+    "category": {
+      "assistant": 2367,
+      "both": 22013,
+      "empty": 104906
+    }
+  },
+  "priorSpeakerMarkers": {
+    "0": 104906,
+    "1": 2367,
+    "2": 9733,
+    "3": 829,
+    "4": 5402,
+    "5": 710,
+    "6": 1074,
+    "7": 580,
+    "8": 1032,
+    "9": 445,
+    "10": 516,
+    "11": 256,
+    "12": 351,
+    "13": 127,
+    "14": 238,
+    "15": 105,
+    "16": 101,
+    "17": 90,
+    "18": 55,
+    "19": 74,
+    "20": 46,
+    "21": 70,
+    "22": 40,
+    "23": 59,
+    "24": 5,
+    "25": 21,
+    "27": 15,
+    "29": 10,
+    "31": 7,
+    "33": 7,
+    "35": 7,
+    "37": 2,
+    "39": 2,
+    "41": 2,
+    "43": 2
+  },
+  "firstActionNoHistory": {
+    "partlyMasked": 477,
+    "tool.draw-stretch": 456,
+    "tool.draw-remove": 1129,
+    "tool.draw-inspect": 36,
+    "tool.draw-pair": 1865,
+    "tool.frame-link": 323,
+    "tool.draw-set": 3096,
+    "tool.draw-scale": 887,
+    "tool.draw-node": 1876,
+    "tool.draw-select": 364,
+    "tool.draw-place": 953,
+    "tool.draw-ask-link": 63,
+    "tool.draw-find": 74257,
+    "tool.draw-move": 667,
+    "tool.draw-copy": 579,
+    "tool.draw-arrow": 1013,
+    "tool.draw-ask": 79,
+    "tool.draw-delete": 1170,
+    "tool.draw-reverse": 465,
+    "tool.draw-swap": 814,
+    "tool.frame-set": 204,
+    "tool.draw-shift": 516,
+    "tool.draw-at": 564,
+    "tool.draw-redirect": 636,
+    "tool.draw-examples": 30,
+    "tool.draw-bar": 396,
+    "tool.draw-shape": 600,
+    "tool.draw-reconnect": 628,
+    "tool.draw-help": 17,
+    "tool.draw-dimensions": 496,
+    "tool.knowledge-find": 124,
+    "tool.draw-bend": 356,
+    "tool.draw-cancel": 3,
+    "tool.draw-rename": 2277,
+    "tool.draw-ungroup": 397,
+    "tool.draw-count": 45,
+    "tool.draw-clear": 92,
+    "tool.draw-inventory": 11,
+    "tool.draw-all": 82,
+    "tool.draw-clear-chart": 366,
+    "tool.draw-export": 8,
+    "tool.frame-address": 8,
+    "tool.profile-ask": 357,
+    "tool.dialog-reply": 6601
+  },
+  "askFirst": [
+    {
+      "history": "empty",
+      "world": 2,
+      "source": "conversationPlans38/flows",
+      "n": 56
+    },
+    {
+      "history": "empty",
+      "world": 2,
+      "source": "conversationPlans38/returns",
+      "n": 301
+    }
+  ],
+  "nodeAndArrow": [
+    {
+      "history": "assistant",
+      "calls": 2,
+      "n": 8
+    },
+    {
+      "history": "assistant",
+      "calls": 3,
+      "n": 19
+    },
+    {
+      "history": "assistant",
+      "calls": 4,
+      "n": 13
+    },
+    {
+      "history": "both",
+      "calls": 2,
+      "n": 49
+    },
+    {
+      "history": "both",
+      "calls": 3,
+      "n": 271
+    },
+    {
+      "history": "both",
+      "calls": 4,
+      "n": 60
+    },
+    {
+      "history": "empty",
+      "calls": 2,
+      "n": 24
+    },
+    {
+      "history": "empty",
+      "calls": 3,
+      "n": 19
+    },
+    {
+      "history": "empty",
+      "calls": 4,
+      "n": 13
+    },
+    {
+      "history": "empty",
+      "calls": 5,
+      "n": 173
+    },
+    {
+      "history": "empty",
+      "calls": 6,
+      "n": 104
+    },
+    {
+      "history": "empty",
+      "calls": 7,
+      "n": 247
+    },
+    {
+      "history": "empty",
+      "calls": 8,
+      "n": 99
+    },
+    {
+      "history": "empty",
+      "calls": 9,
+      "n": 148
+    }
+  ],
+  "storyInput": "9d6dc865463fbbf934d799b93ce5bd3e357340f302ce4e6e9c90884b9f94617e",
+  "storyFirstActionSequences": [
+    {
+      "ops": [
+        "tool.draw-node",
+        "tool.draw-node",
+        "tool.draw-node",
+        "tool.draw-arrow",
+        "tool.draw-arrow"
+      ],
+      "stories": 1,
+      "trainingWithoutHistory": 173
+    },
+    {
+      "ops": [
+        "tool.draw-node",
+        "tool.draw-node",
+        "tool.draw-node",
+        "tool.draw-node",
+        "tool.draw-arrow",
+        "tool.draw-arrow",
+        "tool.draw-arrow"
+      ],
+      "stories": 5,
+      "trainingWithoutHistory": 157
+    },
+    {
+      "ops": [
+        "tool.draw-node",
+        "tool.draw-node",
+        "tool.draw-node",
+        "tool.draw-node",
+        "tool.draw-arrow",
+        "tool.draw-arrow",
+        "tool.draw-arrow",
+        "tool.draw-arrow"
+      ],
+      "stories": 2,
+      "trainingWithoutHistory": 0
+    },
+    {
+      "ops": [
+        "tool.draw-node",
+        "tool.draw-node",
+        "tool.draw-node",
+        "tool.draw-arrow",
+        "tool.draw-arrow",
+        "tool.draw-arrow"
+      ],
+      "stories": 1,
+      "trainingWithoutHistory": 0
+    },
+    {
+      "ops": [
+        "tool.draw-node",
+        "tool.draw-node",
+        "tool.draw-node",
+        "tool.draw-node",
+        "tool.draw-node",
+        "tool.draw-arrow",
+        "tool.draw-arrow",
+        "tool.draw-arrow",
+        "tool.draw-arrow"
+      ],
+      "stories": 2,
+      "trainingWithoutHistory": 148
+    },
+    {
+      "ops": [
+        "tool.draw-node",
+        "tool.draw-node",
+        "tool.draw-node",
+        "tool.draw-arrow",
+        "tool.draw-arrow",
+        "tool.draw-set",
+        "tool.draw-set"
+      ],
+      "stories": 1,
+      "trainingWithoutHistory": 0
+    },
+    {
+      "ops": [
+        "tool.draw-node",
+        "tool.draw-node",
+        "tool.draw-node",
+        "tool.draw-node",
+        "tool.draw-node",
+        "tool.draw-arrow",
+        "tool.draw-arrow",
+        "tool.draw-arrow",
+        "tool.draw-arrow",
+        "tool.draw-set"
+      ],
+      "stories": 1,
+      "trainingWithoutHistory": 0
+    },
+    {
+      "ops": [
+        "tool.draw-node",
+        "tool.draw-node",
+        "tool.draw-node",
+        "tool.draw-arrow",
+        "tool.draw-arrow",
+        "tool.draw-set"
+      ],
+      "stories": 1,
+      "trainingWithoutHistory": 0
+    }
+  ],
+  "sources": {
+    "exchanges-v1": {
+      "trace": "a00caed6645efc229b9c2a85816781cbd273c312f8253416113ec374ed5aba33",
+      "rows": 9822,
+      "category": {
+        "assistant": 2367,
+        "both": 5419,
+        "empty": 2036
+      }
+    },
+    "stories35/scene": {
+      "trace": "b4c09749ab2228e79f360df3794c7e46305981f37aa1f974d985ce7f25ad88bf",
+      "rows": 2488,
+      "category": {
+        "both": 1717,
+        "empty": 771
+      }
+    },
+    "mass38/name39-balanced": {
+      "trace": "b01d8893ae083ba74486f5580803e01ccbcc9fdc246e8698c2e9af318527445e",
+      "rows": 3309,
+      "category": {
+        "empty": 3309
+      }
+    },
+    "mass38/drawPlans38": {
+      "trace": "3e46b51d2c7b65aa7b0fe5b98ae59a6af60e06409b00e09afa0bf9f35f00c0bf",
+      "rows": 2361,
+      "category": {
+        "both": 486,
+        "empty": 1875
+      }
+    },
+    "mass38/factsPlans38": {
+      "trace": "b761a6e5bf2e4ad19f0b2627fa8368a7eceb49ba97271650427d1003d03d24ae",
+      "rows": 328,
+      "category": {
+        "both": 264,
+        "empty": 64
+      }
+    },
+    "conversationPlans38/knowledge": {
+      "trace": "5f9656f1bcd67eca720e22400ecbd5c8293c36a4cd79deac8a49941f4ff35ebb",
+      "rows": 118,
+      "category": {
+        "empty": 118
+      }
+    },
+    "conversationPlans38/observeFast": {
+      "trace": "10b179aef5db5626a6e430982c38a655c9650e935f18d2fb0f14e43e0724a949",
+      "rows": 1989,
+      "category": {
+        "both": 1989
+      }
+    },
+    "conversationPlans38/infer": {
+      "trace": "45eb1da93a076d1b2ec3663c943d209bdfa711d4866a96bfea70c89427f97d59",
+      "rows": 2118,
+      "category": {
+        "both": 2118
+      }
+    },
+    "conversationPlans38/flows": {
+      "trace": "d36d2a148c38630e4c2d7d13227a7e1c65fc91c3a3b1e199eee979d71357ee8a",
+      "rows": 216,
+      "category": {
+        "both": 136,
+        "empty": 80
+      }
+    },
+    "conversationPlans38/supplement": {
+      "trace": "dee61eb23f0ecccb6c7918aaaf2a8eb952db013b9c6e41f123c30bafd4e999ec",
+      "rows": 140,
+      "category": {
+        "both": 140
+      }
+    },
+    "mass38/drawFill39": {
+      "trace": "1f3ea33cd15f97f1edc672cf3000cbc15aa3d4fca1941b7a5c34e727e3668e7a",
+      "rows": 116,
+      "category": {
+        "both": 35,
+        "empty": 81
+      }
+    },
+    "mass38/drawSchema39": {
+      "trace": "94333bd7077a8f933f0630fa7f1b68063638edeb342ef589344f9de117356ca6",
+      "rows": 117,
+      "category": {
+        "both": 29,
+        "empty": 88
+      }
+    },
+    "mass38/name39-fresh": {
+      "trace": "5189ff554c2b27ab94750cd3aef758ff93098c01441df4a9a86baf8c718fd449",
+      "rows": 2195,
+      "category": {
+        "empty": 2195
+      }
+    },
+    "mass38/pairs39-revision": {
+      "trace": "35d190ce6a284c86bb2c8e4e5bab9d50584a55d63ac061e305149ea1fcc7252a",
+      "rows": 40,
+      "category": {
+        "empty": 40
+      }
+    },
+    "mass38/pairs39-00": {
+      "trace": "65a20a1311e53afd025b9e444a3229fad4257d98ddb7f69d19de58d7fe3d931d",
+      "rows": 2018,
+      "category": {
+        "empty": 2018
+      }
+    },
+    "mass38/pairs39-01": {
+      "trace": "474acf0abf0520ed93ff6f50fc805cd6248fe7995421c80e985fb3380a497061",
+      "rows": 2017,
+      "category": {
+        "empty": 2017
+      }
+    },
+    "mass38/pairs39-02": {
+      "trace": "a721e4276dec09ce87c1dd65298b7f602040b39a24028c5b2bd3a7ce5f108348",
+      "rows": 2019,
+      "category": {
+        "empty": 2019
+      }
+    },
+    "mass38/pairs39-03": {
+      "trace": "b4d16dd455f3827b2ae47372f1ae786d53836d1f18409f8834a869c0036571c5",
+      "rows": 2019,
+      "category": {
+        "empty": 2019
+      }
+    },
+    "mass38/pairs39-04": {
+      "trace": "6fa713e36f1be42a5425d4cbfa6fad3dc3735869eb2d41eab95c4453ec48eeb4",
+      "rows": 2021,
+      "category": {
+        "empty": 2021
+      }
+    },
+    "mass38/pairs39-05": {
+      "trace": "de56047a47ab96d4a62db7eb6af021811c6561f101fd2ea060f82b7ad3c25645",
+      "rows": 2021,
+      "category": {
+        "empty": 2021
+      }
+    },
+    "mass38/pairs39-06": {
+      "trace": "41ab86d25603e43adb7721a73e13988b723deae30479e549389d4ccadabe7c18",
+      "rows": 2021,
+      "category": {
+        "empty": 2021
+      }
+    },
+    "mass38/pairs39-07": {
+      "trace": "e1d43bcd7f19fd95e0d20e099b9539c945cc9a24d5c78a1e578743af0cf767fe",
+      "rows": 2018,
+      "category": {
+        "empty": 2018
+      }
+    },
+    "conversationPlans38/multi": {
+      "trace": "9df0525e94138f0fdf048602bb096603a0d91caec9b045a3f1c9b936dde213ae",
+      "rows": 1826,
+      "category": {
+        "both": 1826
+      }
+    },
+    "conversationPlans38/multiFill": {
+      "trace": "527bd4a2fbc7062420a4fb31c4d66663f2d155b8a1e7afacce908ae0f1dd3695",
+      "rows": 125,
+      "category": {
+        "both": 125
+      }
+    },
+    "conversationPlans38/multiShort": {
+      "trace": "33d2307ae46961f60eb89739ed4c12f3959a7bafb3d33e9dab0affda67f48757",
+      "rows": 20,
+      "category": {
+        "both": 20
+      }
+    },
+    "conversationPlans38/returns": {
+      "trace": "3517e556bd4100f4dd37937e87c47c144b385b99ebea1034b61809b6b2ad7c21",
+      "rows": 1588,
+      "category": {
+        "both": 1287,
+        "empty": 301
+      }
+    },
+    "conversationPlans38/neutral": {
+      "trace": "f4e69082c4b971167c595c157c7855e876be83bfe44cc4cac95cbda26fb12fb8",
+      "rows": 1720,
+      "category": {
+        "both": 1720
+      }
+    },
+    "conversationPlans38/refusal": {
+      "trace": "8e91d370ab569285b1070b28cce92c2dce90cd608cfd8690dcab3f829a16e8ce",
+      "rows": 432,
+      "category": {
+        "both": 432
+      }
+    },
+    "mass38/rename39": {
+      "trace": "5aeb0bd45d7f1aed911bea3d8c30e223856e61ee7ff7e713ce5baa545fcfb3d1",
+      "rows": 659,
+      "category": {
+        "empty": 659
+      }
+    },
+    "interrupted39": {
+      "trace": "45404802ab173305895fad91a1e4ff526d6126f7bcce2020f05503f76cec5f03",
+      "rows": 4270,
+      "category": {
+        "both": 4270
+      }
+    },
+    "mass38/lookup41-plans-0-1-opus-0": {
+      "trace": "f9e4f00313197d55a4d390f37ab6ba0b8d3cb813e53cf7755cc4bf375f1bab2a",
+      "rows": 4121,
+      "category": {
+        "empty": 4121
+      }
+    },
+    "mass38/lookup41-plans-0-1-opus-1": {
+      "trace": "47e1bf1cd4836ae1ddc9ee8374203993601accf5e0a259a3618da1716fb57d7b",
+      "rows": 4129,
+      "category": {
+        "empty": 4129
+      }
+    },
+    "mass38/lookup41-plans-0-1-opus-2": {
+      "trace": "b7c366261c8e297e6a92dd5e9e41fab9f366e7c9c2c04ddb6883a62f13fb2295",
+      "rows": 4121,
+      "category": {
+        "empty": 4121
+      }
+    },
+    "mass38/lookup41-compound-0-1-opus-0": {
+      "trace": "ec6532a516617c9de91cee5e012a4f2d647e40eb9c085378ce8685bb933a6d0a",
+      "rows": 2009,
+      "category": {
+        "empty": 2009
+      }
+    },
+    "mass38/lookup41-compound-0-1-opus-1": {
+      "trace": "a1a227b7e3c118c6335934901f9096d45fbbf70640875f96a57d36f662e3cfe6",
+      "rows": 2008,
+      "category": {
+        "empty": 2008
+      }
+    },
+    "mass38/lookup41-compound-0-1-opus-2": {
+      "trace": "52645656a74238d5b53320ba7492b4071267580b0ad84d96927dbb63a30f3646",
+      "rows": 2009,
+      "category": {
+        "empty": 2009
+      }
+    },
+    "mass38/lookup41-relative-0-1-opus-0": {
+      "trace": "689acbcd8067810c3ef9d1223c6cbe4787c8cb1406865c7dc04eaa1fe185d572",
+      "rows": 3726,
+      "category": {
+        "empty": 3726
+      }
+    },
+    "mass38/lookup41-relative-0-1-opus-1": {
+      "trace": "b290e4d61853e3d68d6e5fd4212e50741bf4c66bcf17fa2478a95d32e17f4608",
+      "rows": 3725,
+      "category": {
+        "empty": 3725
+      }
+    },
+    "mass38/lookup41-relative-0-1-opus-2": {
+      "trace": "2975129b9b74098cedfc9509ed615cb828ec7bedb162abba9e132a24125a8190",
+      "rows": 3725,
+      "category": {
+        "empty": 3725
+      }
+    },
+    "mass38/lookup41-controls-0-0": {
+      "trace": "56b9025da75aef0652a2cb05cf28f18346ec7d0aaa629d840fc6d335ae6b1217",
+      "rows": 1953,
+      "category": {
+        "empty": 1953
+      }
+    },
+    "mass38/lookup41-controls-0-1": {
+      "trace": "b9fc1ea9aefc77a5304c894e66c42a2a3495f97cff94642f088f68147c1603b4",
+      "rows": 1959,
+      "category": {
+        "empty": 1959
+      }
+    },
+    "mass38/lookup41-controls-0-2": {
+      "trace": "ffb6cac9e76bfbeec7206c87ab03d1d0e50a15afcacb626f2cce4c4262c7e11c",
+      "rows": 1951,
+      "category": {
+        "empty": 1951
+      }
+    },
+    "mass38/lookup41-neighbours-0-1-2-3-4-0": {
+      "trace": "82820199772f7902c57fcf218bf7d0ba8be261ec030cb077e607ab440b11598f",
+      "rows": 4209,
+      "category": {
+        "empty": 4209
+      }
+    },
+    "mass38/lookup41-neighbours-0-1-2-3-4-1": {
+      "trace": "bd6e289e2323e9ebcca04b74611b6b734e7b4894800a7ce65d47bc38873e422a",
+      "rows": 4209,
+      "category": {
+        "empty": 4209
+      }
+    },
+    "mass38/lookup41-neighbours-0-1-2-3-4-2": {
+      "trace": "bb25dae54ca568f194384809ec7c92c36aef41208ddf6f85fa08d47d7cb9d93f",
+      "rows": 4208,
+      "category": {
+        "empty": 4208
+      }
+    },
+    "mass38/lookup41-plans45-opus-0": {
+      "trace": "a48862bc8a4322cda479dbc6e948acbff49c69ef20b1b421089105a30ec8bcf2",
+      "rows": 541,
+      "category": {
+        "empty": 541
+      }
+    },
+    "mass38/lookup41-plans45-opus-1": {
+      "trace": "ae1ba05d2ccaeaeb419401704de2c9d512f1cab69eda9ee8439e5ace81e0fda2",
+      "rows": 541,
+      "category": {
+        "empty": 541
+      }
+    },
+    "mass38/lookup41-plans45-opus-2": {
+      "trace": "166df2ff5156832d4abdc210a65a6209373632db1c0cd3af00bd45eb154a3a64",
+      "rows": 542,
+      "category": {
+        "empty": 542
+      }
+    },
+    "mass38/lookup41-compound45-opus-0": {
+      "trace": "3498b8f8a99159578e348ef83e39d2564192bf085887bac79c51e1a1ec033027",
+      "rows": 1015,
+      "category": {
+        "empty": 1015
+      }
+    },
+    "mass38/lookup41-compound45-opus-1": {
+      "trace": "faa22c2de861e083328e9c02e012903707ca934fce0aed2e44e26aee688871c0",
+      "rows": 1013,
+      "category": {
+        "empty": 1013
+      }
+    },
+    "mass38/lookup41-compound45-opus-2": {
+      "trace": "b76bb2e672676556f9246d6cb141738bdffc32349a2b6e188099811e637f3e4b",
+      "rows": 1013,
+      "category": {
+        "empty": 1013
+      }
+    },
+    "mass38/lookup41-relative45-opus-0": {
+      "trace": "cbd437cc0b17afe206de54bc165b7fd347325b0ef75d535193a05a473b37a5e1",
+      "rows": 1603,
+      "category": {
+        "empty": 1603
+      }
+    },
+    "mass38/lookup41-relative45-opus-1": {
+      "trace": "d877b047d95b36c6e8de8d2944a38c748775057bfaacf175495a7a026dd305a4",
+      "rows": 1602,
+      "category": {
+        "empty": 1602
+      }
+    },
+    "mass38/lookup41-relative45-opus-2": {
+      "trace": "51c718209d5a17fa4c37e11a7e735793e2687931468bc8dddafad2a0504c19e3",
+      "rows": 1599,
+      "category": {
+        "empty": 1599
+      }
+    },
+    "mass38/lookup41-controls45-opus-0": {
+      "trace": "5edec2dc040c177e3345341a50bb602e69f1557d81410481d64e5918cb601cd9",
+      "rows": 2396,
+      "category": {
+        "empty": 2396
+      }
+    },
+    "mass38/lookup41-controls45-opus-1": {
+      "trace": "1794870648c9fd9cf1e4361cc0df2fad80a6e2dcd1e4687cb9ab00850a77dd9f",
+      "rows": 2403,
+      "category": {
+        "empty": 2403
+      }
+    },
+    "mass38/lookup41-controls45-opus-2": {
+      "trace": "227a5c65b741629acf57941ca81b6ab8e0ebe272a09e6d065e2b934e750a83c7",
+      "rows": 2402,
+      "category": {
+        "empty": 2402
+      }
+    },
+    "mass38/lookup41-neighbours45-opus-0": {
+      "trace": "aa93292193d491a4faf820920b378e90063b3ee7909bed1412ef991c5b5315ce",
+      "rows": 4106,
+      "category": {
+        "empty": 4106
+      }
+    },
+    "mass38/lookup41-neighbours45-opus-1": {
+      "trace": "fc33744fe8e1c5b662c782af50efccceea70eab985e22627e74732c57016cf06",
+      "rows": 4109,
+      "category": {
+        "empty": 4109
+      }
+    },
+    "mass38/lookup41-neighbours45-opus-2": {
+      "trace": "da89f39e63e90694d3e502fb3a6ed027cc2d8171c615372518788511c87d2bc4",
+      "rows": 4104,
+      "category": {
+        "empty": 4104
+      }
+    },
+    "mass38/lookup41-neighbours45-agent45-0": {
+      "trace": "5fb9f418731f94adf3f009ae40f213b7b54197c160ed9e3c44790ae497622203",
+      "rows": 84,
+      "category": {
+        "empty": 84
+      }
+    }
+  }
+}

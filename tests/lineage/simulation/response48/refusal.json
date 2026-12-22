@@ -1,0 +1,21 @@
+{
+  "input": "input4",
+  "accepted": "e1e89c85f39f558dbb3e97ae53189896731cb6003071135facf256aaf63dada0",
+  "trace": "9e3abfc3cd4c6f385a86965fcab34c1498719e9ad6f53fbc9db53e3501c1f250",
+  "encoder": "56e2cdc016403a333282b41985f270a164df04096e1bcd4df6afa4ccaf5495bc",
+  "packed": "003abd0cb6f11db853f5f06eedfdea24d2976b7ec484340feedc1cf9dd095335",
+  "rows": 539,
+  "parents": 54,
+  "withHistory": 539,
+  "writer": {
+    "Claude Code Opus": 539
+  },
+  "decisions": 1617,
+  "operations": {
+    "tool.profile-close": 539,
+    "tool.profile-ask": 539
+  },
+  "messages": 506,
+  "profileOpenersEncodedSeparately": true,
+  "manifest": "e6bcedd35d7c125cda4f561caca7dcab10c32fc332e14fce71416cca503d1b53"
+}

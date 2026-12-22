@@ -1,0 +1,77 @@
+{
+  "results": {
+    "entry": {
+      "total": 1080,
+      "accepted": 1076,
+      "distinct": 967,
+      "sameEarlierText": 0,
+      "developmentMatches": [
+        "entry49.opportunity.greet.3",
+        "entry49.reading.greet.5"
+      ],
+      "quarantine": [
+        "entry49.opportunity.greet",
+        "entry49.reading.greet"
+      ],
+      "affectedRows": 20,
+      "byIntent": {
+        "interview": 538,
+        "greet": 538
+      }
+    },
+    "neutral": {
+      "total": 540,
+      "accepted": 534,
+      "distinct": 534,
+      "sameEarlierText": 0,
+      "developmentMatches": [],
+      "quarantine": [],
+      "affectedRows": 0,
+      "byIntent": {}
+    },
+    "refusal": {
+      "total": 540,
+      "accepted": 539,
+      "distinct": 505,
+      "sameEarlierText": 6,
+      "developmentMatches": [],
+      "quarantine": [],
+      "affectedRows": 0,
+      "byIntent": {}
+    },
+    "infer": {
+      "total": 2700,
+      "accepted": 2672,
+      "distinct": 2672,
+      "sameEarlierText": 0,
+      "developmentMatches": [],
+      "quarantine": [],
+      "affectedRows": 0,
+      "byIntent": {}
+    }
+  },
+  "sources": {
+    "sop-llm-dataset/datasets/common/simulation/batches/conversationPlans38/infer/records.jsonl.gz": "da8640b1208223a792f475a7f829f033c431a0e38bbfc5b21d2c8268cf9c2dfd",
+    "sop-llm-dataset/datasets/common/simulation/batches/conversationPlans38/refusal/records.jsonl.gz": "356fcafcc3f9f6498ea395f87b256100d80d8a26ab8909ba30b729c5e93d6f41",
+    "sop-llm-dataset/datasets/common/simulation/batches/conversationPlans38/neutral/records.jsonl.gz": "bece450b983a84ba50429ed33e546a47f6fa809b457df2826c1020b37b997b51",
+    "nlu-demo/benchmarks/webmeet/cases/context/profile31/replies.json": "a4dd2ca378e1f80194768bfacd002c3be2eedc1433d8145edef64f86e2828869",
+    "nlu-demo/benchmarks/webmeet/cases/context/questions.jsonl": "cd462fb6eebfcd0342ac71cbba9d49b756f42b2aec00c9aafc0c8fed2dcb23c7",
+    "nlu-demo/benchmarks/webmeet/cases/context/stories35/messages.jsonl": "c4d62ee7fb017213d8d045f14d6ea3efe2280b2e7fdfd4b1d97051e1af87f4d9",
+    "nlu-demo/benchmarks/webmeet/cases/axes/fresh.jsonl": "2802db2d3e5404fc2349b49d2b410d265681e2a9d3928382232717bf2e5de73c",
+    "nlu-demo/benchmarks/webmeet/cases/conversations/discovery.jsonl": "bea97148c8911a38ae4a833b247bde0d08c64994d122551cb61fded2508ffe2a",
+    "nlu-demo/benchmarks/webmeet/cases/conversations/adaptive.jsonl": "2a914f2c5a0505cf2633920143146f036bff3ba850fd22f72d8adad95182d2a9",
+    "nlu-demo/benchmarks/webmeet/cases/conversations/knowledge.jsonl": "e7662eb9de179f42cbac5c23268837cb14693375b91e45d41553dc679d051f06",
+    "nlu-demo/benchmarks/webmeet/cases/conversations/mixed.jsonl": "a7d3ac30cf54900ba45d2e169bb72be05807b23d60d4573cf28c793563df1a96",
+    "nlu-demo/benchmarks/webmeet/cases/conversations/implicit.jsonl": "a63172d1c032fd3614efb46f10583688f5dc20c056568ca628eb53ad4321ee52",
+    "nlu-demo/benchmarks/webmeet/cases/axes/contrasts.json": "6271a2c48fdeba615d8ef4bf6dafb3df7ef60cbe66a85fa57ba96eddd51a0592",
+    "nlu-demo/docs/demos.json": "fdc380cec6cd649ae50904d6ec68ed4eacd1a645e7eab278da999c2e479e0ef6",
+    "sop-llm-dataset/datasets/common/simulation/batches/response48/entry/records.jsonl.gz": "52c63a601bedf9abf854cc5df86ecabebbbba94a44f8a1b718cada7280b1fcb8",
+    "sop-llm-dataset/datasets/common/simulation/batches/response48/entry/summary.json": "51d70619c152fe02f6ccfc1330a34b2f1f53538bdacf148e46dda9531376239b",
+    "sop-llm-dataset/datasets/common/simulation/batches/response48/neutral/records.jsonl.gz": "4bfe81daaa5023dca009772a3a13e6aa7517725f00a5ccfa33e02704518af906",
+    "sop-llm-dataset/datasets/common/simulation/batches/response48/neutral/summary.json": "5b7f4bee240ad0c7b3c25d39b40f20510c0e0c971a79ab74b348372d064ea01f",
+    "sop-llm-dataset/datasets/common/simulation/batches/response48/refusal/records.jsonl.gz": "e1e89c85f39f558dbb3e97ae53189896731cb6003071135facf256aaf63dada0",
+    "sop-llm-dataset/datasets/common/simulation/batches/response48/refusal/summary.json": "be0cf82939b73f546c128640db8b9df8d58854056ef01bd1245c5d5aa7e546fc",
+    "sop-llm-dataset/datasets/common/simulation/batches/response48/infer/records.jsonl.gz": "9a357643a6d5a4bb400c7c3beebff758cccf136457c595ec728d2a8b45f59ed7",
+    "sop-llm-dataset/datasets/common/simulation/batches/response48/infer/summary.json": "bb5dc82a5e6f4af70acd8dcbd4a931d6a3dd06243d01bd0975ce15bc8c1fa6b2"
+  }
+}

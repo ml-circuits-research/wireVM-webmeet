@@ -7,7 +7,7 @@ import {sentences} from '../../../models/common/training/translate.mjs'
 import {request} from '../../../wireVMTools/common/inference.mjs'
 import {wireTarget} from '../../../wireVMTools/common/policy-contract.mjs'
 import {dump} from '../../../wireVMTools/common/state.mjs'
-import {start} from '../../../wireVMTools/diagram/scene.mjs'
+import {start,initial} from '../../../wireVMTools/diagram/scene.mjs'
 import {encoder} from '../../context/encode.mjs'
 import {policy} from '../arms.mjs'
 import {empty} from '../backward31/core.mjs'
@@ -39,7 +39,7 @@ async function encode(doc){
   assert(!doc.policyUsed&&doc.contract===cfg.dataset&&doc.reader===readerHash)
   bank.splice(0,bank.length,...policyConfig.bank.filter(b=>b.id===doc.axisFirst),...policyConfig.bank.filter(b=>b.id!==doc.axisFirst))
   const rows=[],memory=[]
-  let state=start(empty()),before=doc.initial
+  let state=start(doc.initial.scene.layout?initial([]):empty()),before=doc.initial
   verifyState(state,before)
   for(const [i,t] of doc.turns.entries()){
     assert.equal(i,t.turn)

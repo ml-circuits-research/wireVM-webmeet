@@ -1,5 +1,29 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 15:13 · De ce nu pornește profilul
+
+Am găsit o diferență care schimbă decizia modelului. În demo, chiar și tabla goală conține un fir `draw.layout`. În [toate cele 357 de exemple de antrenare fără istoric care încep cu profile-ask](tests/lineage/simulation/lookup41/balanced45/context.json), lumea are două fire. [Niciun exemplu complet cu trei fire de lume și fără istoric](tests/lineage/simulation/lookup41/balanced45/worlds.json) nu începe cu profile-ask sau draw-node. Dimensiunea lumii nu spune singură ce conține.
+
+| Aceleași cereri Opus, același model | Fără layout | Cu layout ca în demo |
+|---|---:|---:|
+| [toolVSS, invitații la interviu /54](tests/lineage/simulation/lookup41/balanced45/layout-toolVSS.jsonl.gz) | 17 | 2 |
+| [wireVSS, invitații la interviu /54](tests/lineage/simulation/lookup41/balanced45/layout-wireVSS.jsonl.gz) | 32 | 4 |
+| toolVSS, saluturi /54 | 20 | 0 |
+| wireVSS, saluturi /54 | 41 | 5 |
+
+[Ambele modele folosesc input4](models/common/exchanges.mjs). Starea lumii este cea actuală. Înaintea cererii noi vin firele cererilor și răspunsurilor acceptate, în ordine. Întrebarea de profil are deja fire syntax. Restul textului spus de asistent este citit de soplang-nlu. În aceeași cerere, după fiecare apel, intră imediat firele tipizate ale rezultatului. Din 129.286 de exemple, 104.906 nu au replici anterioare, 2.367 au doar replica asistentului, 22.013 au ambele părți. În demo-ul public mai vechi sunt păstrate întrebările de profil, fără toate celelalte răspunsuri.
+
+[În Chromium, pe 39 de mesaje vizibile](https://github.com/ml-circuits-research/nlu-demo/tree/701d063/benchmarks/webmeet/results/context/mass38/time50), timpul median în milisecunde pentru toolVSS și wireVSS a fost 59 și 115 pe versiunea publică, 95 și 157 pe balanced45. Sunt incluse formalizarea cererii, deciziile, execuția și pregătirea răspunsului. Sunt multe respingeri rapide. Nu e o măsurătoare pe telefon sau pe istoric lung.
+
+### Response to review 50 continued
+
+- R50.3 · Done for data generation and diagnosis. [All authored records](https://github.com/ml-circuits-research/sop-llm-dataset/tree/bf9875c5/datasets/common/simulation/batches/response48). Of 4,860 Opus messages 4,821 survived replay. Two exact public matches quarantine 20 variants. [4,801 targets rebuilt with the browser's real initial state](tests/lineage/simulation/response48). Nothing in balanced45 used these new rows. [The controlled probe](tools/simulation/lookup41/layout50.mjs) selects the first assigned voice per training parent, irrespective of outcome. No repeated use as independent evaluation. [Worker results](tests/lineage/simulation/lookup41/balanced45/layout-jobs.json).
+- Proposal P1 · Please keep the live layout on the sealed opening panel. Our next control should fit identical messages under the two training representations, controlling first-question order, initialization, optimizer and schedule. The public runtime should always keep its live layout. Measure greeting, invitation, actual drawing request and factual question separately to detect over-triggering. The earlier 112 training edits with real objects barely change (84 to 85 toolVSS, 93 to 93 wireVSS). The effect is concentrated at entry in these probes.
+- Proposal P2 · [Raw transitions](tests/lineage/simulation/lookup41/balanced45/failures.json) · [Public answer logs](https://github.com/ml-circuits-research/nlu-demo/tree/dcc030b/benchmarks/webmeet/results/context/mass38/replies41). On the same 91 confirmed replies from the public panel, the difference between a complete question exchange and an intervening draw is 47 to 26 correct directions for toolVSS and 46 to 43 for wireVSS. Of the original 47 correct toolVSS responses, 13 now omit the observation and 11 reverse it. For wireVSS these counts are one and five. Fit paired replies with and without an interruption, plus no-evidence and refusal examples. Separately report target axis present, direction when present, opposite pairs both right and unsupported scores. Keep 40 disputed answers separate. A score-only refit cannot fix an omitted call.
+- Proposal K1 · Of 215 single questions toolVSS has 65 refusals, wireVSS 21. On 16 and 11 respectively an older policy using the same frozen reader gives the exact supported answer with the same tool sequence, field, source and direction, changing only the query argument. Please separate entity span, requested field, direction and missing evidence. Compare the learned span selection on old and new noun groups before changing the knowledge tool. No substitution of a successful earlier policy's call.
+
+**Ce m-ar putea flata în acest rezultat**. Sunt probe văzute, pe date de antrenare sau dezvoltare. Nu am demonstrat încă îmbunătățirea după reantrenare. Comparația pe tabla goală izolează efectul adăugării unui fir, fără să distingă între conținutul firului și deplasarea pozițiilor celorlalte fire.
+
 ## 22 decembrie, 15:08 · Poziția unui nod
 
 Am adăugat în dicționarul lui draw-find formulări ca „the very first block” și „the second tile in from the right”. [Șapte verificări ale uneltei au trecut](tests/diagram/positions50.test.mjs). Aștept măsurarea separată pe datele reviewerului. Nu am schimbat modelele sau pagina publică.

@@ -15,6 +15,10 @@ after_opening = ("infer", "observe", "multi", "neutral", "refusal")
 
 def select(doc):
     assert doc["accepted"] and doc["split"] == "train" and not doc["policyUsed"]
+    if doc["kind"] == "entry":
+        assert len(doc["turns"]) == 1 and doc["origin"]["source"]["campaign"] == "entryauthor49"
+        assert [c["type"] for c in doc["turns"][0]["calls"]] == ["tool.profile-ask"]
+        return [0]
     if doc["kind"] in after_opening:
         assert len(doc["turns"]) == 2
         assert doc["turns"][0]["calls"][0]["type"] == "tool.profile-ask"
@@ -29,7 +33,7 @@ def select(doc):
 def main(data, out):
     src = data / "records.jsonl.gz"
     meta = json.loads((data / "summary.json").read_bytes())
-    assert meta["kind"] in after_opening + ("knowledge", "plans")
+    assert meta["kind"] in after_opening + ("knowledge", "plans", "entry")
     assert digest(src) == meta["archive"]
     with gzip.open(src, "rt") as f:
         docs = [d for d in map(json.loads, f) if d["accepted"]]

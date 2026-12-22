@@ -6,7 +6,7 @@ import {request} from '../../../wireVMTools/common/inference.mjs'
 import {wireTarget} from '../../../wireVMTools/common/policy-contract.mjs'
 import {get} from '../../../wireVMTools/common/wires.mjs'
 import {dump} from '../../../wireVMTools/common/state.mjs'
-import {start} from '../../../wireVMTools/diagram/scene.mjs'
+import {start,initial} from '../../../wireVMTools/diagram/scene.mjs'
 import {policy} from '../arms.mjs'
 import {readReply,readerHash,closeReader} from '../exchanges/reader.mjs'
 import {literal,empty} from '../backward31/core.mjs'
@@ -53,7 +53,7 @@ export function shape(syntax){
     [key,kind,kind==='str'?null:value])])))
 }
 
-export async function suite(){
+export async function suite({interactive=false}={}){
   assert.equal(policyConfig.questions.reader,readerHash)
   const bank=[...policyConfig.bank]
   const questions=new Map(policyConfig.questions.readings.map(q=>[q.id,q]))
@@ -77,7 +77,7 @@ export async function suite(){
       assert.deepEqual([...bankOrder].sort(),policyConfig.bank.map(b=>b.id).sort())
       bank.splice(0,bank.length,...bankOrder.map(id=>policyConfig.bank.find(b=>b.id===id)))
     }
-    let state=start(empty()),before=entry(state),record,stage='spec'
+    let state=start(interactive?initial([]):empty()),before=entry(state),record,stage='spec'
     const doc={id,parent,kind,split:'train',origin,policyUsed:false,axisFirst:axis,reader:readerHash,
       contract:cfg.dataset,initial:before,turns:[],committed:false,reachable:true,spoken:true}
     if(bankOrder)doc.bankOrder=bank.map(b=>b.id)
