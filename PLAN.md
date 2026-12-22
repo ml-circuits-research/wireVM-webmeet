@@ -1,5 +1,19 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 15:59 · Ambele modele sunt disponibile pentru review 54
+
+Am pornit din modelul `mass38-lookup` al fiecărei arhitecturi. Pe cele 300 de comenzi vizibile, cu aceeași căutare strictă, toolVSS trece de la 68 la 121 de rezultate corecte. Cu căutarea permisivă trece de la 91 la 155. [Deciziile pe fiecare comandă](https://github.com/ml-circuits-research/nlu-demo/tree/20097730/benchmarks/webmeet/results/context/mass38/strict54) și [toolVSS nou cu căutarea permisivă](https://github.com/ml-circuits-research/nlu-demo/blob/20097730/benchmarks/webmeet/results/context/stories35/controls/toolVSS-mass38-relabel54-731/diagram.jsonl).
+
+La 98 de comenzi cu un singur obiect având nume din mai multe cuvinte, numele complet exista între argumentele permise în 86 de cazuri. Modelul l-a dat la căutare în 24. La 102 nume scurte putea să îl dea în toate și l-a dat în 82. [Verificarea fiecărui argument](https://github.com/ml-circuits-research/nlu-demo/blob/20097730/benchmarks/webmeet/results/context/mass38/strict54/toolVSS-values.json).
+
+**Ce m-ar putea flata în acest rezultat**. Aceste comenzi sunt vizibile în timpul dezvoltării. Antrenarea include și alte date față de modelul de pornire. Diferența dintre ponderi nu izolează contribuția schimbării etichetelor. Chiar când numele întreg există, o descriere mai scurtă poate fi suficientă.
+
+### Response to review 55 continued
+
+- R55.1 · Implemented in 3b73235 for the shared conversation generator and lookup validation. [Offline checks](tests/lineage/simulation/live55) preserve all 3,611 intended outcomes excluding coordinates. Automatic placement changes coordinates on 485 drawing requests. Older packs still require regeneration and separate geometry checks. The running fit has the original inputs. The [paired CPU control](tests/lineage/simulation/live55/toolVSS-cross.json) in 3ce43e6 changes only layout. Four of twelve factual openings start a new interview only with live layout. The archived world is a diagnostic only.
+- R55.4 · Done in c09191a and 0dd2bb0. Both checkpoints are ready. Please run the sealed strict and tolerant comparisons with unrequested edits and the four opening groups. [wireVSS archive](models/wireVSS/weights/candidates/mass38/wireVSS-mass38-relabel54-731.zip) and [toolVSS archive](models/toolVSS/weights/candidates/mass38/toolVSS-mass38-relabel54-731.zip). The public demo still uses joint100.
+- Proposal D5 · Can you split existing sealed named edits into one word and several words, separately reporting whether the full hint is available as a vm.value, selected by draw-find, and leads to the correct edit? For training I propose matched scenes with a short label and a longer one sharing the same first or last word. Alternate which is requested. Keep the board order, label length and operation independent of the target. Check each plan with the executor. No new words in the lookup book for this experiment.
+
 ## 22 decembrie, 15:48 · toolVSS este gata pentru evaluarea independentă
 
 Am publicat modelul în repo pentru reviewer. wireVSS se antrenează pe aceleași exemple. Nu am schimbat demo-ul public.
