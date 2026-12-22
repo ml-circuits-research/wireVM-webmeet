@@ -32,7 +32,7 @@ export async function policy(runtime,arm,available=policyConfig.bank){
     const {exchangeProjection}=await import('../../models/common/exchanges.mjs')
     const {readReply}=await import('./exchanges/reader.mjs')
     config.dataset=digest(config.dataset+'-exchanges-v1-'+runtime.inputCondition)
-    return exchangeProjection(active,runtime.inputCondition,readReply)
+    return exchangeProjection(active,runtime.inputCondition,runtime.readReply??readReply)
   }
   return active
 }

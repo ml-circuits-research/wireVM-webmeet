@@ -1,3 +1,4 @@
+import {sourceValues} from './source-order.mjs'
 import stateSchema from './state-profile.mjs'
 // A wire has an id, a type, and ordered slots of the form [key, str|atom|ref, value].
 import {encodeCircuit} from '../../models/common/encoder.mjs'
@@ -17,11 +18,13 @@ export function handle(v){
     return /[a-z0-9]/i.test(c)?c:'_'+n.toString(16).padStart(2,'0')
   }).join('')
 }
-export function reading(parse,sop){
-  return parse(sop).map(w=>{
+export function reading(parse,sop,order){
+  const rows=parse(sop).map(w=>{
     if(!w.type.startsWith('syntax.'))throw Error('Expected syntax.')
     return wire(w.id,w.type,...w.slots.map(([k,v])=>v[0]==='$'?ref(k,v.slice(1)):v[0]==='"'?str(k,JSON.parse(v)):atom(k,v)))
   })
+  if(order)rows.sourceOrder=order
+  return rows
 }
 export function turn(words,index,speaker){
   const id='u'+index,rename=k=>id+'.'+k
@@ -145,8 +148,9 @@ export function perception(config,sentences,index){
   }
   if(config.valueProjection!=='nominal-v1')linkedValues(syntax,config.copyGroup,sources)
   if(config.valueProjection==='connected-nominals-v2')connectedValues(syntax,config.copyGroup,sources)
-  for(const value of [...sources.keys()].sort(sort)){
-    const ids=[...sources.get(value)],key=handle(value)
+  const offered=config.sourceOrder&&sentences.length?sourceValues(sentences,sources):sources
+  for(const value of [...offered.keys()].sort(sort)){
+    const ids=[...offered.get(value)],key=handle(value)
     let source=ids[0]
     if(ids.length>1){
       source='evidence.'+key

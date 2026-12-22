@@ -25,6 +25,12 @@ const {runtime} = await openModel('wireVSS',{weights:false,tools:process.env.WEB
 // These older training packs predate linked nominal values. Reproduce their exact inputs.
 if(process.env.RELABEL54)runtime.host.valueProjection='nominal-v1'
 if(process.env.WEBMEET_NOMINAL_SPANS==='1')runtime.host.nominalSpans=true
+const ordered=process.env.WEBMEET_ORDERED==='1'
+const currentReader=ordered?await import('../contrasts74/reader.mjs'):null
+if(ordered){
+  runtime.readReply=currentReader.readReply
+  Object.assign(runtime.host,{nominalSpans:true,sourceOrder:true,discussionFocus:true,partialResults:true})
+}
 runtime.inputCondition = condition
 const questionOrder = [...policyConfig.bank]
 const active = await policy(runtime, 'frozen', questionOrder)
@@ -60,6 +66,14 @@ async function execute(state, reading, calls, expectedStart) {
 async function prepare(row) {
   assert.equal(row.split, 'train')
   assert(Array.isArray(row.history) && row.id && row.calls.length)
+  if(ordered){
+    // Old labels that cannot be reached from the refreshed reading keep their
+    // recorded input as an explicit training stratum. No switch at inference.
+    assert(!!row.sourceOrder!==!!row.legacyReceipt)
+    if(row.legacyReceipt)assert(!row.history.length&&!row.expectedStart)
+    active.host.sourceOrder=!!row.sourceOrder
+    active.host.discussionFocus=!!row.sourceOrder
+  }
   // Only the previous turn selects the question order. All questions stay available.
   const first=row.openingAxis
   if(first)assert(policyConfig.bank.some(b=>b.id===first))
@@ -70,21 +84,23 @@ async function prepare(row) {
   for (const past of row.history) {
     assert.deepEqual(past.scene,state.scene)
     assert.equal(past.focus ?? '',state.focus)
-    const result = await active.remember(await execute(state,sentences(past.syntax),past.calls,past.expectedStart))
+    const result = await active.remember(await execute(state,sentences(past.syntax,past.sourceOrder),past.calls,past.expectedStart))
     assert.deepEqual(past.after,result.session.scene)
+    if(ordered&&past.afterDigest)assert.equal(sha(result.session.scene),past.afterDigest)
     assert(past.reply === result.presentation.text || past.reply === result.response)
     state = result.session
   }
   assert.deepEqual(state.scene,row.scene)
   assert.equal(state.focus,row.focus ?? '')
   const snapshot = sha(state.scene)
-  const syntax = sentences(row.syntax)
+  const syntax = sentences(row.syntax,row.sourceOrder)
   let r = await execute(state,syntax,row.calls,row.expectedStart)
   if(process.env.RELABEL54){
     const {relabel}=await import('../relabel54/plan.mjs')
     r=await relabel(active,state,syntax,row.calls,r)
   }
-  assert.deepEqual(r.session.scene,row.after)
+  if(row.afterDigest&&ordered)assert.equal(sha(r.session.scene),row.afterDigest)
+  else assert.deepEqual(r.session.scene,row.after)
   const {enc, targets} = r
   const action = targets.at(-2)
   const last = row.calls.at(-1)
@@ -161,5 +177,6 @@ try {
 } finally {
   await log.close()
   await closeReader()
+  if(currentReader)await currentReader.close()
   await runtime.lib.close()
 }

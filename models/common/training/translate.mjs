@@ -8,7 +8,7 @@ import {parse} from '../../../wireVMTools/common/parser.mjs'
 import {reading} from '../../../wireVMTools/common/wires.mjs'
 
 export const decode=sop=>parse(sop,{ordered:true})
-export const sentences=sop=>sop.split(' || ').map(x=>reading(decode,x))
+export const sentences=(sop,order)=>Array.isArray(order)?[reading(decode,sop,order)]:sop.split(' || ').map(x=>reading(decode,x))
 
 function only(xs,why){
   if(xs.length!==1)throw Error(why)

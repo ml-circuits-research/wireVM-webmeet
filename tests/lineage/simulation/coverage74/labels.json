@@ -1,0 +1,1345 @@
+{
+  "writers": {
+    "haiku": {
+      "raw": "ec44a478df40fab442f6cf71f25c34f6ad0016ddaacf96d6daedc5983ad2d9a5",
+      "total": 4860,
+      "prefixes": {},
+      "infer": 3240,
+      "changed": 0,
+      "all": 0
+    },
+    "luna": {
+      "raw": "b34b4856c277ea940dc2b1984c203793e216eda5b114e8a94bf072f6c80ca250",
+      "total": 4860,
+      "prefixes": {
+        "I’m drawing first: ": 84,
+        "I’m sketching first: ": 84,
+        "Drawing first: ": 15,
+        "Drawing first, ": 1,
+        "I answered first: ": 23,
+        "I replied first: ": 6,
+        "Please answer first: ": 14,
+        "I’m sketching the diagram first, ": 1,
+        "My reply first: ": 7,
+        "I’m sketching the diagram first: ": 1,
+        "I’m drawing first. ": 4,
+        "I’m sketching first. ": 1,
+        "I’m drawing first; ": 2,
+        "I’m sketching first; ": 5,
+        "I’m drawing first, ": 11,
+        "Draw first: ": 28,
+        "Replying first: ": 3,
+        "I’ll draw first: ": 19,
+        "I’ll sketch first: ": 9,
+        "I’m sketching the diagram first; ": 1,
+        "I’d answer first: ": 5,
+        "I’m drawing the small setup first: ": 2,
+        "I’m replying first: ": 6,
+        "I’m drawing the plan first: ": 1,
+        "I’ve drawn first: ": 15,
+        "I’ve drawn first; ": 1
+      },
+      "infer": 3240,
+      "changed": 349,
+      "all": 515
+    },
+    "opus": {
+      "raw": "648217197a183392b91a1b6ad56a1a7a87afe0707e10fa35f878f981479f07d3",
+      "total": 4860,
+      "prefixes": {},
+      "infer": 3240,
+      "changed": 0,
+      "all": 0
+    },
+    "sol": {
+      "raw": "cb9e48606039c79cdfce7574e89a654ccd97f198525d21837826cf893fc96804",
+      "total": 1608,
+      "prefixes": {},
+      "infer": 1059,
+      "changed": 0,
+      "all": 0
+    },
+    "sonnet": {
+      "raw": "b99c2a7318de737ad3f260a2783ad02b92af2940707ec772142e380e0042a1f9",
+      "total": 4860,
+      "prefixes": {
+        "Drawing first: ": 3,
+        "Let me fix the board first: ": 1
+      },
+      "infer": 3240,
+      "changed": 4,
+      "all": 4
+    },
+    "terra": {
+      "raw": "8c23193f69044883e76c46b3ac6b9b2674047f6d835f3ab7efd525eadca0a7ad",
+      "total": 2800,
+      "prefixes": {},
+      "infer": 1869,
+      "changed": 0,
+      "all": 0
+    }
+  },
+  "probe": "e4f28023454bf5f6435527a10807325562549fa71e97ec7e54d66d4026b5c170",
+  "triples": {
+    "plain72": {
+      "raw": "fe486e61a24e4cbc09bef18e9afedc41ee4b473664ffdaa64d72bebbb7f8918c",
+      "stats": {
+        "wantedByPosition": [
+          7,
+          7,
+          5
+        ],
+        "count": {
+          "0": 2,
+          "1": 1,
+          "2": 6,
+          "3": 9
+        },
+        "setButSwapped": 3,
+        "unsatisfied": 14,
+        "exact": 4,
+        "matched": 19
+      },
+      "selected": [
+        {
+          "id": "transfer41-07-original",
+          "desired": [
+            [
+              "obj4",
+              "literal.purple"
+            ],
+            [
+              "obj1",
+              "literal.green"
+            ],
+            [
+              "obj2",
+              "literal.red"
+            ]
+          ],
+          "actual": [
+            [
+              "obj4",
+              "literal.red"
+            ],
+            [
+              "obj1",
+              "literal.purple"
+            ]
+          ],
+          "hits": [
+            false,
+            false,
+            false
+          ],
+          "complete": false,
+          "pass": false
+        },
+        {
+          "id": "transfer41-07-swapped",
+          "desired": [
+            [
+              "obj4",
+              "literal.purple"
+            ],
+            [
+              "obj1",
+              "literal.green"
+            ],
+            [
+              "obj2",
+              "literal.red"
+            ]
+          ],
+          "actual": [
+            [
+              "obj4",
+              "literal.red"
+            ],
+            [
+              "obj1",
+              "literal.purple"
+            ]
+          ],
+          "hits": [
+            false,
+            false,
+            false
+          ],
+          "complete": false,
+          "pass": false
+        },
+        {
+          "id": "transfer41-07-permuted",
+          "desired": [
+            [
+              "obj1",
+              "literal.purple"
+            ],
+            [
+              "obj3",
+              "literal.green"
+            ],
+            [
+              "obj4",
+              "literal.red"
+            ]
+          ],
+          "actual": [
+            [
+              "obj1",
+              "literal.red"
+            ],
+            [
+              "obj3",
+              "literal.purple"
+            ]
+          ],
+          "hits": [
+            false,
+            false,
+            false
+          ],
+          "complete": false,
+          "pass": false
+        },
+        {
+          "id": "transfer41-16-original",
+          "desired": [
+            [
+              "obj1",
+              "literal.purple"
+            ],
+            [
+              "obj4",
+              "literal.red"
+            ],
+            [
+              "obj3",
+              "literal.orange"
+            ]
+          ],
+          "actual": [
+            [
+              "obj1",
+              "literal.purple"
+            ],
+            [
+              "obj4",
+              "literal.red"
+            ],
+            [
+              "obj3",
+              "literal.orange"
+            ]
+          ],
+          "hits": [
+            true,
+            true,
+            true
+          ],
+          "complete": true,
+          "pass": true
+        },
+        {
+          "id": "transfer41-16-swapped",
+          "desired": [
+            [
+              "obj1",
+              "literal.purple"
+            ],
+            [
+              "obj4",
+              "literal.red"
+            ],
+            [
+              "obj3",
+              "literal.orange"
+            ]
+          ],
+          "actual": [
+            [
+              "obj1",
+              "literal.purple"
+            ],
+            [
+              "obj4",
+              "literal.red"
+            ],
+            [
+              "obj3",
+              "literal.orange"
+            ]
+          ],
+          "hits": [
+            true,
+            true,
+            true
+          ],
+          "complete": true,
+          "pass": true
+        },
+        {
+          "id": "transfer41-16-permuted",
+          "desired": [
+            [
+              "obj4",
+              "literal.purple"
+            ],
+            [
+              "obj2",
+              "literal.red"
+            ],
+            [
+              "obj1",
+              "literal.orange"
+            ]
+          ],
+          "actual": [
+            [
+              "obj4",
+              "literal.purple"
+            ],
+            [
+              "obj2",
+              "literal.red"
+            ],
+            [
+              "obj1",
+              "literal.orange"
+            ]
+          ],
+          "hits": [
+            true,
+            true,
+            true
+          ],
+          "complete": true,
+          "pass": true
+        },
+        {
+          "id": "transfer41-24-original",
+          "desired": [
+            [
+              "obj1",
+              "literal.orange"
+            ],
+            [
+              "obj2",
+              "literal.green"
+            ],
+            [
+              "obj5",
+              "literal.teal"
+            ]
+          ],
+          "actual": [
+            [
+              "obj1",
+              "literal.orange"
+            ],
+            [
+              "obj2",
+              "literal.teal"
+            ],
+            [
+              "obj5",
+              "literal.green"
+            ]
+          ],
+          "hits": [
+            true,
+            false,
+            false
+          ],
+          "complete": true,
+          "pass": false
+        },
+        {
+          "id": "transfer41-24-swapped",
+          "desired": [
+            [
+              "obj1",
+              "literal.orange"
+            ],
+            [
+              "obj2",
+              "literal.green"
+            ],
+            [
+              "obj5",
+              "literal.teal"
+            ]
+          ],
+          "actual": [
+            [
+              "obj1",
+              "literal.orange"
+            ],
+            [
+              "obj1",
+              "literal.green"
+            ],
+            [
+              "obj1",
+              "literal.teal"
+            ]
+          ],
+          "hits": [
+            true,
+            false,
+            false
+          ],
+          "complete": false,
+          "pass": false
+        },
+        {
+          "id": "transfer41-24-permuted",
+          "desired": [
+            [
+              "obj4",
+              "literal.orange"
+            ],
+            [
+              "obj5",
+              "literal.green"
+            ],
+            [
+              "obj3",
+              "literal.teal"
+            ]
+          ],
+          "actual": [
+            [
+              "obj4",
+              "literal.orange"
+            ],
+            [
+              "obj5",
+              "literal.teal"
+            ],
+            [
+              "obj4",
+              "literal.green"
+            ]
+          ],
+          "hits": [
+            true,
+            false,
+            false
+          ],
+          "complete": false,
+          "pass": false
+        },
+        {
+          "id": "transfer41-31-original",
+          "desired": [
+            [
+              "obj4",
+              "literal.green"
+            ],
+            [
+              "obj2",
+              "literal.orange"
+            ],
+            [
+              "obj5",
+              "literal.blue"
+            ]
+          ],
+          "actual": [],
+          "hits": [
+            false,
+            false,
+            false
+          ],
+          "complete": false,
+          "pass": false
+        },
+        {
+          "id": "transfer41-31-swapped",
+          "desired": [
+            [
+              "obj4",
+              "literal.green"
+            ],
+            [
+              "obj2",
+              "literal.orange"
+            ],
+            [
+              "obj5",
+              "literal.blue"
+            ]
+          ],
+          "actual": [],
+          "hits": [
+            false,
+            false,
+            false
+          ],
+          "complete": false,
+          "pass": false
+        },
+        {
+          "id": "transfer41-31-permuted",
+          "desired": [
+            [
+              "obj1",
+              "literal.green"
+            ],
+            [
+              "obj4",
+              "literal.orange"
+            ],
+            [
+              "obj2",
+              "literal.blue"
+            ]
+          ],
+          "actual": [
+            [
+              "obj4",
+              "literal.orange"
+            ],
+            [
+              "obj2",
+              "literal.blue"
+            ]
+          ],
+          "hits": [
+            false,
+            true,
+            true
+          ],
+          "complete": false,
+          "pass": false
+        },
+        {
+          "id": "transfer41-40-original",
+          "desired": [
+            [
+              "obj2",
+              "literal.red"
+            ],
+            [
+              "obj1",
+              "literal.teal"
+            ],
+            [
+              "obj3",
+              "literal.green"
+            ]
+          ],
+          "actual": [
+            [
+              "obj2",
+              "literal.green"
+            ],
+            [
+              "obj1",
+              "literal.red"
+            ],
+            [
+              "obj3",
+              "literal.teal"
+            ]
+          ],
+          "hits": [
+            false,
+            false,
+            false
+          ],
+          "complete": true,
+          "pass": false
+        },
+        {
+          "id": "transfer41-40-swapped",
+          "desired": [
+            [
+              "obj2",
+              "literal.red"
+            ],
+            [
+              "obj1",
+              "literal.teal"
+            ],
+            [
+              "obj3",
+              "literal.green"
+            ]
+          ],
+          "actual": [
+            [
+              "obj1",
+              "literal.green"
+            ]
+          ],
+          "hits": [
+            false,
+            false,
+            false
+          ],
+          "complete": false,
+          "pass": false
+        },
+        {
+          "id": "transfer41-40-permuted",
+          "desired": [
+            [
+              "obj5",
+              "literal.red"
+            ],
+            [
+              "obj4",
+              "literal.teal"
+            ],
+            [
+              "obj1",
+              "literal.green"
+            ]
+          ],
+          "actual": [
+            [
+              "obj5",
+              "literal.green"
+            ],
+            [
+              "obj4",
+              "literal.red"
+            ],
+            [
+              "obj1",
+              "literal.teal"
+            ]
+          ],
+          "hits": [
+            false,
+            false,
+            false
+          ],
+          "complete": true,
+          "pass": false
+        },
+        {
+          "id": "transfer41-47-original",
+          "desired": [
+            [
+              "obj3",
+              "literal.teal"
+            ],
+            [
+              "obj4",
+              "literal.red"
+            ],
+            [
+              "obj1",
+              "literal.orange"
+            ]
+          ],
+          "actual": [
+            [
+              "obj1",
+              "literal.teal"
+            ],
+            [
+              "obj4",
+              "literal.red"
+            ]
+          ],
+          "hits": [
+            false,
+            true,
+            false
+          ],
+          "complete": false,
+          "pass": false
+        },
+        {
+          "id": "transfer41-47-swapped",
+          "desired": [
+            [
+              "obj3",
+              "literal.teal"
+            ],
+            [
+              "obj4",
+              "literal.red"
+            ],
+            [
+              "obj1",
+              "literal.orange"
+            ]
+          ],
+          "actual": [
+            [
+              "obj3",
+              "literal.teal"
+            ],
+            [
+              "obj4",
+              "literal.red"
+            ],
+            [
+              "obj1",
+              "literal.orange"
+            ]
+          ],
+          "hits": [
+            true,
+            true,
+            true
+          ],
+          "complete": true,
+          "pass": true
+        },
+        {
+          "id": "transfer41-47-permuted",
+          "desired": [
+            [
+              "obj5",
+              "literal.teal"
+            ],
+            [
+              "obj1",
+              "literal.red"
+            ],
+            [
+              "obj3",
+              "literal.orange"
+            ]
+          ],
+          "actual": [
+            [
+              "obj3",
+              "literal.teal"
+            ],
+            [
+              "obj1",
+              "literal.red"
+            ]
+          ],
+          "hits": [
+            false,
+            true,
+            false
+          ],
+          "complete": false,
+          "pass": false
+        }
+      ]
+    },
+    "prefix73": {
+      "raw": "fdaa4ef9ca448f0c5e64e2dc6b8ce65a2db8dea6bd62d32e5e912a86e66058a1",
+      "stats": {
+        "wantedByPosition": [
+          6,
+          3,
+          3
+        ],
+        "count": {
+          "0": 6,
+          "1": 1,
+          "2": 2,
+          "3": 9
+        },
+        "setButSwapped": 6,
+        "unsatisfied": 15,
+        "exact": 3,
+        "matched": 12
+      },
+      "selected": [
+        {
+          "id": "transfer41-07-original",
+          "desired": [
+            [
+              "obj4",
+              "literal.purple"
+            ],
+            [
+              "obj1",
+              "literal.green"
+            ],
+            [
+              "obj2",
+              "literal.red"
+            ]
+          ],
+          "actual": [
+            [
+              "obj4",
+              "literal.red"
+            ],
+            [
+              "obj1",
+              "literal.purple"
+            ]
+          ],
+          "hits": [
+            false,
+            false,
+            false
+          ],
+          "complete": false,
+          "pass": false
+        },
+        {
+          "id": "transfer41-07-swapped",
+          "desired": [
+            [
+              "obj4",
+              "literal.purple"
+            ],
+            [
+              "obj1",
+              "literal.green"
+            ],
+            [
+              "obj2",
+              "literal.red"
+            ]
+          ],
+          "actual": [
+            [
+              "obj1",
+              "literal.red"
+            ]
+          ],
+          "hits": [
+            false,
+            false,
+            false
+          ],
+          "complete": false,
+          "pass": false
+        },
+        {
+          "id": "transfer41-07-permuted",
+          "desired": [
+            [
+              "obj1",
+              "literal.purple"
+            ],
+            [
+              "obj3",
+              "literal.green"
+            ],
+            [
+              "obj4",
+              "literal.red"
+            ]
+          ],
+          "actual": [
+            [
+              "obj1",
+              "literal.red"
+            ],
+            [
+              "obj3",
+              "literal.purple"
+            ]
+          ],
+          "hits": [
+            false,
+            false,
+            false
+          ],
+          "complete": false,
+          "pass": false
+        },
+        {
+          "id": "transfer41-16-original",
+          "desired": [
+            [
+              "obj1",
+              "literal.purple"
+            ],
+            [
+              "obj4",
+              "literal.red"
+            ],
+            [
+              "obj3",
+              "literal.orange"
+            ]
+          ],
+          "actual": [],
+          "hits": [
+            false,
+            false,
+            false
+          ],
+          "complete": false,
+          "pass": false
+        },
+        {
+          "id": "transfer41-16-swapped",
+          "desired": [
+            [
+              "obj1",
+              "literal.purple"
+            ],
+            [
+              "obj4",
+              "literal.red"
+            ],
+            [
+              "obj3",
+              "literal.orange"
+            ]
+          ],
+          "actual": [],
+          "hits": [
+            false,
+            false,
+            false
+          ],
+          "complete": false,
+          "pass": false
+        },
+        {
+          "id": "transfer41-16-permuted",
+          "desired": [
+            [
+              "obj4",
+              "literal.purple"
+            ],
+            [
+              "obj2",
+              "literal.red"
+            ],
+            [
+              "obj1",
+              "literal.orange"
+            ]
+          ],
+          "actual": [],
+          "hits": [
+            false,
+            false,
+            false
+          ],
+          "complete": false,
+          "pass": false
+        },
+        {
+          "id": "transfer41-24-original",
+          "desired": [
+            [
+              "obj1",
+              "literal.orange"
+            ],
+            [
+              "obj2",
+              "literal.green"
+            ],
+            [
+              "obj5",
+              "literal.teal"
+            ]
+          ],
+          "actual": [
+            [
+              "obj1",
+              "literal.orange"
+            ],
+            [
+              "obj2",
+              "literal.teal"
+            ],
+            [
+              "obj5",
+              "literal.green"
+            ]
+          ],
+          "hits": [
+            true,
+            false,
+            false
+          ],
+          "complete": true,
+          "pass": false
+        },
+        {
+          "id": "transfer41-24-swapped",
+          "desired": [
+            [
+              "obj1",
+              "literal.orange"
+            ],
+            [
+              "obj2",
+              "literal.green"
+            ],
+            [
+              "obj5",
+              "literal.teal"
+            ]
+          ],
+          "actual": [
+            [
+              "obj1",
+              "literal.orange"
+            ],
+            [
+              "obj2",
+              "literal.teal"
+            ],
+            [
+              "obj5",
+              "literal.green"
+            ]
+          ],
+          "hits": [
+            true,
+            false,
+            false
+          ],
+          "complete": true,
+          "pass": false
+        },
+        {
+          "id": "transfer41-24-permuted",
+          "desired": [
+            [
+              "obj4",
+              "literal.orange"
+            ],
+            [
+              "obj5",
+              "literal.green"
+            ],
+            [
+              "obj3",
+              "literal.teal"
+            ]
+          ],
+          "actual": [
+            [
+              "obj4",
+              "literal.orange"
+            ],
+            [
+              "obj5",
+              "literal.teal"
+            ],
+            [
+              "obj3",
+              "literal.green"
+            ]
+          ],
+          "hits": [
+            true,
+            false,
+            false
+          ],
+          "complete": true,
+          "pass": false
+        },
+        {
+          "id": "transfer41-31-original",
+          "desired": [
+            [
+              "obj4",
+              "literal.green"
+            ],
+            [
+              "obj2",
+              "literal.orange"
+            ],
+            [
+              "obj5",
+              "literal.blue"
+            ]
+          ],
+          "actual": [],
+          "hits": [
+            false,
+            false,
+            false
+          ],
+          "complete": false,
+          "pass": false
+        },
+        {
+          "id": "transfer41-31-swapped",
+          "desired": [
+            [
+              "obj4",
+              "literal.green"
+            ],
+            [
+              "obj2",
+              "literal.orange"
+            ],
+            [
+              "obj5",
+              "literal.blue"
+            ]
+          ],
+          "actual": [],
+          "hits": [
+            false,
+            false,
+            false
+          ],
+          "complete": false,
+          "pass": false
+        },
+        {
+          "id": "transfer41-31-permuted",
+          "desired": [
+            [
+              "obj1",
+              "literal.green"
+            ],
+            [
+              "obj4",
+              "literal.orange"
+            ],
+            [
+              "obj2",
+              "literal.blue"
+            ]
+          ],
+          "actual": [],
+          "hits": [
+            false,
+            false,
+            false
+          ],
+          "complete": false,
+          "pass": false
+        },
+        {
+          "id": "transfer41-40-original",
+          "desired": [
+            [
+              "obj2",
+              "literal.red"
+            ],
+            [
+              "obj1",
+              "literal.teal"
+            ],
+            [
+              "obj3",
+              "literal.green"
+            ]
+          ],
+          "actual": [
+            [
+              "obj2",
+              "literal.green"
+            ],
+            [
+              "obj1",
+              "literal.red"
+            ],
+            [
+              "obj3",
+              "literal.teal"
+            ]
+          ],
+          "hits": [
+            false,
+            false,
+            false
+          ],
+          "complete": true,
+          "pass": false
+        },
+        {
+          "id": "transfer41-40-swapped",
+          "desired": [
+            [
+              "obj2",
+              "literal.red"
+            ],
+            [
+              "obj1",
+              "literal.teal"
+            ],
+            [
+              "obj3",
+              "literal.green"
+            ]
+          ],
+          "actual": [
+            [
+              "obj2",
+              "literal.green"
+            ],
+            [
+              "obj1",
+              "literal.red"
+            ],
+            [
+              "obj3",
+              "literal.teal"
+            ]
+          ],
+          "hits": [
+            false,
+            false,
+            false
+          ],
+          "complete": true,
+          "pass": false
+        },
+        {
+          "id": "transfer41-40-permuted",
+          "desired": [
+            [
+              "obj5",
+              "literal.red"
+            ],
+            [
+              "obj4",
+              "literal.teal"
+            ],
+            [
+              "obj1",
+              "literal.green"
+            ]
+          ],
+          "actual": [
+            [
+              "obj5",
+              "literal.green"
+            ],
+            [
+              "obj4",
+              "literal.red"
+            ],
+            [
+              "obj1",
+              "literal.teal"
+            ]
+          ],
+          "hits": [
+            false,
+            false,
+            false
+          ],
+          "complete": true,
+          "pass": false
+        },
+        {
+          "id": "transfer41-47-original",
+          "desired": [
+            [
+              "obj3",
+              "literal.teal"
+            ],
+            [
+              "obj4",
+              "literal.red"
+            ],
+            [
+              "obj1",
+              "literal.orange"
+            ]
+          ],
+          "actual": [
+            [
+              "obj3",
+              "literal.teal"
+            ],
+            [
+              "obj4",
+              "literal.red"
+            ],
+            [
+              "obj1",
+              "literal.orange"
+            ]
+          ],
+          "hits": [
+            true,
+            true,
+            true
+          ],
+          "complete": true,
+          "pass": true
+        },
+        {
+          "id": "transfer41-47-swapped",
+          "desired": [
+            [
+              "obj3",
+              "literal.teal"
+            ],
+            [
+              "obj4",
+              "literal.red"
+            ],
+            [
+              "obj1",
+              "literal.orange"
+            ]
+          ],
+          "actual": [
+            [
+              "obj3",
+              "literal.teal"
+            ],
+            [
+              "obj4",
+              "literal.red"
+            ],
+            [
+              "obj1",
+              "literal.orange"
+            ]
+          ],
+          "hits": [
+            true,
+            true,
+            true
+          ],
+          "complete": true,
+          "pass": true
+        },
+        {
+          "id": "transfer41-47-permuted",
+          "desired": [
+            [
+              "obj5",
+              "literal.teal"
+            ],
+            [
+              "obj1",
+              "literal.red"
+            ],
+            [
+              "obj3",
+              "literal.orange"
+            ]
+          ],
+          "actual": [
+            [
+              "obj5",
+              "literal.teal"
+            ],
+            [
+              "obj1",
+              "literal.red"
+            ],
+            [
+              "obj3",
+              "literal.orange"
+            ]
+          ],
+          "hits": [
+            true,
+            true,
+            true
+          ],
+          "complete": true,
+          "pass": true
+        }
+      ]
+    }
+  }
+}
