@@ -23,7 +23,18 @@ function enqueue(rows,width=15){
     tasks.push(...part)
   }
 }
-if(mode==='infer'){
+if(mode==='neutral'){
+  const situations=['a recent project','at home','a weekend','the last time this came up','a friend','a team','a small decision','an unexpected change']
+  const styles=['an anecdote that gives incidental details but never resolves the question','a specific example chosen for practical constraints rather than preference','a short answer about circumstances, not personal inclinations','a genuine attempt to recall, but no usable example','say how the situation arose without saying which side you prefer','reply with a detail about another person instead of yourself','say you have no experience of the situation','a conversational aside with concrete detail, but no conclusion']
+  const refusal=['lighthearted','polite and private','with a brief reason','matter of fact','a little embarrassed','tired','warm and friendly','short and firm']
+  system='Write independent English first-person chat replies to each supplied interview question. A neutral reply should engage with the topic naturally but give NO reliable evidence for either tendency or for a balance between them. Avoid saying you do a bit of both. A refusal means clearly choosing to skip this personal question and asking to move on. Vary length, syntax, directness and vocabulary. Make them believable and very different. No labels, ratings, diagnosis or mention of the task. Use the situation only if it fits. Return {"messages":[{"key":0,"say":"..."}]} with one answer per key.'
+  const deck=policyConfig.bank.flatMap(({id,question})=>Array.from({length:40},(_,i)=>{
+    const skip=i>=32
+    const parent='neutral39-'+id+'-'+(skip?'decline':'neutral')
+    return {id:parent+'-'+i,parent,question,intent:skip?'refusal':'neutral',voice:(skip?refusal:styles)[i%8],situation:situations[(i+Math.floor(i/8))%8]}
+  }))
+  enqueue(shuffled(deck,random),100)
+}else if(mode==='infer'){
   const axes=JSON.parse(read('sop-llm-dataset/worlds/profiling/discovery/axes.json')).flatMap(g=>g.axes)
   const bank=policyConfig.bank
   assert(axes.length===54&&bank.length===54)
@@ -50,13 +61,31 @@ if(mode==='infer'){
   assert(source.every(t=>t.id&&t.parent&&!t.calls))
   // Random assignment without duplicating a world. Interleave the two widths so that
   // concurrent load and the time of day cannot define the comparison.
-  const rows=shuffled(source,random)
-  if(mode!=='draw')enqueue(rows.splice(0).filter(t=>{if(!t.history?.length)rows.push(t);return !!t.history?.length}),15)
+  if(mode==='pairs'){
+    const families=new Map()
+    for(const t of source){
+      if(!families.has(t.parent))families.set(t.parent,[])
+      families.get(t.parent).push(t)
+    }
+    let group=[]
+    for(const family of shuffled([...families.values()],random)){
+      if(group.length+family.length>100){
+        if(group.length)enqueue(group,100)
+        group=[]
+      }
+      group.push(...family)
+    }
+    enqueue(group,100)
+  }else{
+  const pool=shuffled(source,random)
+  const rows=mode==='draw'?pool:pool.filter(t=>!t.history?.length)
+  if(mode!=='draw')enqueue(pool.filter(t=>t.history?.length),15)
   const large=mode==='draw'?Math.floor(rows.length/200):Math.floor(rows.length/100)
   const groups=[]
   for(let i=0;i<large;i++)groups.push(rows.splice(0,100))
   while(rows.length)groups.push(rows.splice(0,15))
   for(const batch of shuffled(groups,random))enqueue(batch,batch.length)
+  }
 }
 assert.equal(new Set(tasks.map(t=>t.id)).size,tasks.length)
 put(path+'plans.jsonl',tasks)
