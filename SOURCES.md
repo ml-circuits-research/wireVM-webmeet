@@ -40,3 +40,7 @@ The same registered anthropic-opus upstream may also supply blind *training anno
 ## Matched fictional visitors for review 19
 
 The training roster pairs 50 manually written settings with opposite private preferences. The same authorized anthropic-opus route receives one fictional sheet and 54 public bank questions. The openai-sol route reads shuffled anonymous questions and replies without the sheets, writer hints or other labels. These are registered external pworker jobs with raw completions and no fallback. Their output belongs exclusively to training. Neither upstream scores predictions. A prepared answer is visitor input for building a training trajectory, never a program or a response resolved on behalf of VSS.
+
+### Diagram training through Claude Code
+
+The owner authorized the installed Claude Code agent under the Claude subscription on 22 December. Run the `claude` command with Opus as an explicit pworker job for offline synthetic diagram training only. The agent gets fictional boards, the writer brief and the required output format. It cannot use project tools, read evaluation cases, grade VSS predictions or run in the demo. Keep the job, returned model, failed attempts, request, response and token record alongside the data. Preserve the original Opus API pilot separately. Do not fall back to a paid provider.

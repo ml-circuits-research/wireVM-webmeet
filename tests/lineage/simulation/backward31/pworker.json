@@ -1,0 +1,184 @@
+[
+  {
+    "job": "gpu-3eba1ecbd927",
+    "task": "b31-checkfit",
+    "status": "done",
+    "script": [
+      "set -eu",
+      "export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1",
+      "cd wireVM-webmeet",
+      "for mode in toolVSS wireVSS;do \"$HOME/nlp-venv/bin/python\" -Bu tools/simulation/web31/continue.py \"$mode\" input1 731 fit31-fixture-1797930280;done"
+    ],
+    "excerpt": null
+  },
+  {
+    "job": "gpu-76968e93123c",
+    "task": "b31-generate1",
+    "status": "failed",
+    "script": [
+      "set -eu",
+      "cd wireVM-webmeet;node tools/simulation/backward31/generate.mjs"
+    ],
+    "excerpt": "file://./wireVM-webmeet/wireVMTools/diagram/scene.mjs:5\nexport function requireThat(valid,reason){if(!valid)throw Error(reason)}\n                                                          ^\n\nError: Crew and Customs Check would overlap.\n    at requireThat (file://./wireVM-webmeet/wireVMTools/diagram/scene.mjs:5:59)\n    at verifyImage (file://./wireVM-webmeet/wireVMT"
+  },
+  {
+    "job": "gpu-72b772b263b3",
+    "task": "b31-generate2",
+    "status": "failed",
+    "script": [
+      "set -eu",
+      "cd wireVM-webmeet;node tools/simulation/backward31/generate.mjs"
+    ],
+    "excerpt": "file://./wireVM-webmeet/wireVMTools/diagram/scene.mjs:5\nexport function requireThat(valid,reason){if(!valid)throw Error(reason)}\n                                                          ^\n\nError: Unknown tool or too many calls\n    at requireThat (file://./wireVM-webmeet/wireVMTools/diagram/scene.mjs:5:59)\n    at performStep (file://./wireVM-webmeet/wireVMTools/co"
+  },
+  {
+    "job": "gpu-a6e768fda196",
+    "task": "b31-generate3",
+    "status": "done",
+    "script": [
+      "set -eu",
+      "cd wireVM-webmeet;node tools/simulation/backward31/generate.mjs"
+    ],
+    "excerpt": null
+  },
+  {
+    "job": "gpu-ec27bb79343b",
+    "task": "b31-probe",
+    "status": "done",
+    "script": [
+      "set -eu",
+      "cd wireVM-webmeet",
+      "node --input-type=module <<'NODE'",
+      "import {openModel} from './models/common/release.mjs'",
+      "import {begin} from './wireVMTools/common/vm.mjs'",
+      "import {start,initial} from './wireVMTools/diagram/scene.mjs'",
+      "const {runtime:r}=await openModel(\"wireVSS\",{weights:false})",
+      "const {layout,...board}=initial([['Glass','red'],['Glass Studio','grey']])",
+      "console.log(JSON.stringify(r.host.book.shape),JSON.stringify(r.host.book.scale),Object.keys(r.host.ink))",
+      "for(const op of ['inspect','scale']){",
+      " const t=begin(r.host,r.parse,start(board),[])",
+      " t.step({type:'tool.draw-'+op,args:{target:'obj1',...(op==='scale'?{direction:'p.grow'}:{})}})",
+      " console.log(t.finish().response)",
+      "}",
+      "await r.lib.close()",
+      "NODE"
+    ],
+    "excerpt": null
+  },
+  {
+    "job": "gpu-dc1022193b4b",
+    "task": "b31-read",
+    "status": "done",
+    "script": [
+      "set -eu",
+      "cd wireVM-webmeet",
+      "node tools/simulation/backward31/read.mjs",
+      "node tools/simulation/backward31/replay.mjs"
+    ],
+    "excerpt": null
+  },
+  {
+    "job": "gpu-e3ffac375bd3",
+    "task": "b31-recheck",
+    "status": "done",
+    "script": [
+      "set -eu",
+      "cd wireVM-webmeet",
+      "node tools/simulation/backward31/validate.mjs --check",
+      "node tools/simulation/backward31/generate.mjs --check"
+    ],
+    "excerpt": null
+  },
+  {
+    "job": "gpu-2d1b68c5f6b8",
+    "task": "b31-reviewloader",
+    "status": "done",
+    "script": [
+      "set -eu",
+      "cd nlu-demo",
+      "s=benchmarks/webmeet/scripts/context",
+      "for m in wireVSS toolVSS;do",
+      " v=copied; if [ \"$m\" = toolVSS ];then v=sum;fi",
+      " for i in 1 5 4;do",
+      " id=rev31-${m,,}-$i",
+      " node \"$s/build-review.mjs\" \"$m\" \"input$i-$v\" \"$id\" optimism",
+      " node \"$s/smoke-review.mjs\" \"$id\"",
+      " done",
+      "done"
+    ],
+    "excerpt": null
+  },
+  {
+    "job": "gpu-d37f13519f0a",
+    "task": "b31-smoke",
+    "status": "done",
+    "script": [
+      "set -eu",
+      "cd wireVM-webmeet;node tools/simulation/backward31/read.mjs smoke"
+    ],
+    "excerpt": null
+  },
+  {
+    "job": "gpu-63076e496ac0",
+    "task": "b31-smokereplay",
+    "status": "done",
+    "script": [
+      "set -eu",
+      "cd wireVM-webmeet;node tools/simulation/backward31/replay.mjs --smoke"
+    ],
+    "excerpt": null
+  },
+  {
+    "job": "gpu-2a645a2a8aa5",
+    "task": "b31-subscription0",
+    "status": "done",
+    "script": [
+      "set -eu",
+      "node wireVM-webmeet/tools/simulation/backward31/claude.mjs retry 0"
+    ],
+    "excerpt": null
+  },
+  {
+    "job": "gpu-a2245eb5a4fa",
+    "task": "b31-subscription1",
+    "status": "done",
+    "script": [
+      "set -eu",
+      "for j in 1 4 7;do node wireVM-webmeet/tools/simulation/backward31/claude.mjs retry \"$j\";done"
+    ],
+    "excerpt": null
+  },
+  {
+    "job": "gpu-618ff59b3be9",
+    "task": "b31-subscription2",
+    "status": "done",
+    "script": [
+      "set -eu",
+      "for j in 2 5;do node wireVM-webmeet/tools/simulation/backward31/claude.mjs retry \"$j\";done"
+    ],
+    "excerpt": null
+  },
+  {
+    "job": "gpu-3e80d23a65fa",
+    "task": "b31-subscription3",
+    "status": "done",
+    "script": [
+      "set -eu",
+      "for j in 3 6;do node wireVM-webmeet/tools/simulation/backward31/claude.mjs retry \"$j\";done"
+    ],
+    "excerpt": null
+  },
+  {
+    "job": "gpu-16b1d962ab59",
+    "task": "b31-validate",
+    "status": "failed",
+    "script": [
+      "set -eu",
+      "cd wireVM-webmeet",
+      "node tools/simulation/backward31/validate.mjs",
+      "node tools/simulation/backward31/validate.mjs --check",
+      "node tools/simulation/backward31/generate.mjs --check"
+    ],
+    "excerpt": "Total 1008 match 849 accepted 846\nnode:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  [\n    {\n      accepted: true,\n      authored: true,\n      branch: 0,\n...\n      reachable: true,\n-     readerError: undefined,\n      shape: '65f23b1fa7d51e5dee47be5568be271f5a6d5423ed697c51070e52fc0e1678a4',\n      size: 4,\n      "
+  }
+]
