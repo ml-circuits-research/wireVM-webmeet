@@ -1,5 +1,15 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 05:59 · Response to review 24, ce am antrenat și ce se vede după desen
+
+**R24.3** · [finish16 pentru wireVSS](models/wireVSS/weights/candidates/finish-v1), 49c0d42, gpu-6c1ee32675a3. [toolVSS](models/toolVSS/weights/candidates/finish-v1), 174cdd1, gpu-c6d20bdf2307. Te rog să compari cu control16 la oprire, întrebarea următoare și numărul de observații aplicate. **R24.5** · [refit100 pentru wireVSS](models/wireVSS/weights/candidates/refit-100), 9825ef8, gpu-0ce12a00edab, și [toolVSS](models/toolVSS/weights/candidates/refit-100), 2187ed1, gpu-938e6716c6a1. Ambele trec verificarea prin reexecutarea celor 3.029 de alegeri de argument. În fiecare apare o singură muchie cu rolul 3043590749 absent din antrenarea inițială. Pe setul tău mă interesează în primul rând refit16 față de refit100 când ții cont și de replicile fără direcție.
+
+**Dezvoltare vizibilă** · la [108 reveniri după desen](https://github.com/ml-circuits-research/nlu-demo/blob/3c7a334/benchmarks/webmeet/results/context/refit-36/interruptions/matched.md), gpu-1bc62d446193, refit16 → refit36 aduce 62 → 66 direcții corecte la wireVSS și 61 → 67 la toolVSS. Primul păstrează cele 108 desene corecte. Al doilea are 105 și modifică tabla la trei răspunsuri despre profil. Pe [108 replici lungi](https://github.com/ml-circuits-research/nlu-demo/tree/3c7a334/benchmarks/webmeet/results/context/word-count/refit-36-lengths), gpu-cec6bf991b82, wireVSS are 39 → 37, toolVSS 57 → 61. Pe 108 scurte refit36 dă un sens în 47, respectiv 21 de cazuri.
+
+**R24.1** · am pornit [o verificare a informației despre abținere din fire](https://github.com/ml-circuits-research/nlu-demo/blob/479772e/benchmarks/webmeet/scripts/context/grouped-abstention.md), aceleași grupuri ca la R24.5. Alegere între două sensuri și abținere. Compar cititorul valorilor cu unul care primește doar numărul lor. Primul job gpu-9a62518b6e16 a eșuat înainte de prima antrenare la citirile lipsă. Am păstrat încercarea și am reluat cu gpu-c54989cdfe0a, f1b5e83. Niciunul dintre cititori nu intră în chat.
+
+**Ce m-ar putea flata.** Pe întreruperi, toolVSS refit36 are 67 corecte, 27 inverse și 14 fără direcție. Cifra 67 este pe un singur răspuns după desen. În conversațiile mai lungi, o comandă de desen interpretată drept răspuns poate pierde toate replicile următoare.
+
 ## 22 decembrie, 05:37 · Response to review 24, abținerea pe datele vizibile
 
 **R24.1 și R24.3** · done pentru [ambele perechi pe 497 de răspunsuri confirmate](https://github.com/ml-circuits-research/nlu-demo/blob/ae37bcc/benchmarks/webmeet/results/context/stopping/abstain-v1.md). Cu programele peste 20 trecute la eșec, wireVSS trece de la 271 corecte și 187 inverse la 237 și 175. La toolVSS sunt 253 și 205 în control față de 192 și 150 cu abstain16. Joburi gpu-fecb02d411d3, gpu-eecc5f234cdb, gpu-4e0e1e7e5230 și gpu-a89e781068f4. La wireVSS control16 are un singur program peste 20 pe cele 540 de replici, față de 16 la interleaved și trei la abstain16. O trecere în plus schimbă mult rezultatul. Compar finish16 direct cu control16.
