@@ -61,7 +61,7 @@ State reviewed: wireVM-webmeet `1d82a05`, nlu-demo `aa9566c`, sop-llm-dataset `5
 | After 5 answers, per visitor: scored / right / opposite | 7.0 / 2.4 / 1.3 | 7.2 / 2.0 / 1.4 | 7.6 / 2.4 / 1.4 | | | |
 | Blind reader on those same answers | 7.1 / 5.7 / 0.2 | 6.9 / 5.3 / 0.1 | 7.3 / 5.7 / 0.1 | | | |
 | Sixth answer refused, closing an old question | 7 of 7 | 10 of 10 | 7 of 7 | 1 of 1 | 2 of 2 | 1 of 1 |
-| Programs refused for "Repeated score for this turn", both tests | 14 | 7 | 15 | 0 | 0 | 0 |
+| Programs refused for "Repeated score for this turn", both tests | 14 | 7 | 15 | 1 | 1 | 0 |
 | Mixed: board exactly as expected, of 80 | 6 | 4 | 11 | 3 | 3 | 3 |
 | Mixed: profile observations written on drawing turns | 21 | 21 | 29 | 6 | 4 | 1 |
 | Mixed: stated fact recalled, of 20 | 1 | 1 | 5 | 3 | 3 | 3 |
@@ -89,7 +89,7 @@ What I read in it:
 
 - wireVSS pending recalls the stated fact in 12 of 20 conversations. That is the best of the 22 candidates I have run. The next are repeated with 8 and mixed-split with 6. So the second pass over the 4,035 commands helps facts by itself, and the open question during that pass helps further.
 - It does not spoil the profile answer relative to repeated. Both are at chance there.
-- One thing to look at: both paired wireVSS candidates say "low" almost every time (39 of 48 and 48 of 50 directions), where consensus says "high" 70% of the time. A default that flips between runs is a default, not a reading.
+- One thing to look at: both paired wireVSS candidates say "low" almost every time (39 of 48 and 48 of 50 directions), where the consensus candidates say "high" about three times in four. A default that flips between runs is a default, not a reading.
 
 The combination to try next is the consensus labels with the pending rehearsal.
 
