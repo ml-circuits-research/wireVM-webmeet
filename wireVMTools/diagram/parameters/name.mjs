@@ -24,7 +24,7 @@ export function nameParameters(scene,a,context){
     return note('name',a,scope,'hint',{name:hint},[],'typed name')
   }
   let selection=spans.find(s=>s.includes(start))??[start]
-  if(start.literal)selection=[start]
+  if(start.literal&&selection.length===1)selection=[start]
   else if(start.types.includes('syntax.nominal')){
     const group=parts.filter(p=>allowed(p)&&p.segment===start.segment&&!p.literal&&
       p.wires.some(id=>start.wires.includes(id))&&p.types.includes('syntax.nominal'))
@@ -34,7 +34,9 @@ export function nameParameters(scene,a,context){
       (records.length||group.every(p=>p.value[0].toUpperCase()===p.value[0])))selection=group
   }
   const name=words(selection)
+  if(folded(hint).split(' ').length>selection.flatMap(p=>p.key.split(' ')).length)
+    return keep('a smaller literal cannot replace the whole name')
   if(!name||target&&folded(target.label)===folded(name))return keep('same name')
   return note('name',a,scope,name===hint?'both':'rule',{name},selection,
-    start.literal?'quoted label':records.length?'label after a sign':selection.length>1?'complete nominal':'typed name')
+    start.literal?'literal in the selected label':records.length?'label after a sign':selection.length>1?'complete nominal':'typed name')
 }

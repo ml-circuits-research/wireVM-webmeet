@@ -48,6 +48,7 @@ export function propertyParameters(c,scene,a,context){
   if(!chosen&&(!hint||scope.labels.size&&[...scope.labels].some(p=>p.key===key)))return keep('no independent value')
   const {property:kind,value}=chosen??hint
   if(chosen&&hint&&hint.value!==value&&!matching.length){
+    if(scope.markers.length||hint.property!==kind)return keep('the typed value has a different attachment')
     if(!scope.subject.some(p=>p.segment===chosen.parts[0].segment))return keep('unbound secondary value')
     refuse('conflicting property values',used)
   }
