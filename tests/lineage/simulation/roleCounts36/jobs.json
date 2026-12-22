@@ -1,0 +1,59 @@
+{
+  "system": "pworker",
+  "jobs": {
+    "audit": {
+      "id": "gpu-0aaec27ac863",
+      "exit": 0,
+      "logSha256": "c10aa72a0c2d3f95935aad6966305577df38a102e9f68cb273261daf7f292bee",
+      "payload": [
+        "cd wireVM-webmeet",
+        "\"$PYTHON\" -B tools/simulation/roleCounts36/signals.py",
+        "\"$PYTHON\" -B tools/simulation/roleCounts36/signals.py --check"
+      ]
+    },
+    "compat-toolVSS": {
+      "id": "gpu-fb0f312ebd73",
+      "exit": 0,
+      "logSha256": "1d4e9796be423d7be7c3a51c7e2c81f9d08b442de68f3dcfb3af8f007d9ce67b",
+      "payload": [
+        "bash nlu-demo/benchmarks/webmeet/scripts/context/roleCounts36/compatibility.sh toolVSS"
+      ]
+    },
+    "compat-wireVSS": {
+      "id": "gpu-eeb158085b81",
+      "exit": 0,
+      "logSha256": "fdf4c9672ac97739bb6497728954b099c809fcc2e00697d55f9517d744dc42df",
+      "payload": [
+        "bash nlu-demo/benchmarks/webmeet/scripts/context/roleCounts36/compatibility.sh wireVSS"
+      ]
+    },
+    "tests": {
+      "id": "gpu-e174cae5c881",
+      "exit": 0,
+      "logSha256": "54ba225bd5e2079af0eccb9b7bc3c113c3844ac12f9ea94c0f2fe29fb4c2f375",
+      "payload": [
+        "cd wireVM-webmeet",
+        "node --test tests/lineage/simulation/roleCounts36/counts.test.mjs tests/lineage/simulation/roles32/ordered.test.mjs tests/models/projections.test.mjs",
+        "node --expose-internals tools/check-tool-inputs.mjs"
+      ]
+    },
+    "toolVSS": {
+      "id": "gpu-f27723f0135a",
+      "exit": 0,
+      "logSha256": "b80dd13411320b4bb0a9c1a0af1b86bd65ad9b48b5e47f5ab94ee2f77f209146",
+      "payload": [
+        "cd wireVM-webmeet",
+        "bash tools/simulation/roleCounts36/run.sh toolVSS"
+      ]
+    },
+    "wireVSS": {
+      "id": "gpu-e9ea278e0d9c",
+      "exit": 0,
+      "logSha256": "7e20fa2d101b45f36185bd93a5d7a7f276945db5318f76fa7351ba1a9d7e535d",
+      "payload": [
+        "cd wireVM-webmeet",
+        "bash tools/simulation/roleCounts36/run.sh wireVSS"
+      ]
+    }
+  }
+}
