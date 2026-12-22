@@ -1,5 +1,15 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 06:51 · R16.1, ce se transferă la desen
+
+[Rezultate pereche](https://github.com/ml-circuits-research/nlu-demo/tree/6212a4b/benchmarks/webmeet/results/context/clutter/joint-v1) pe aceleași 300 de comenzi vizibile cu meniul complet. toolVSS binding16 (gpu-c0a771bafc0a) trece de la 17 la 28 de desene corecte față de interleaved (gpu-55c13230add8), câștigă 12 cazuri și pierde unul. wireVSS binding16 (gpu-462c189b10e4) schimbă nouă programe dar nicio reușită din cele 39 ale controlului (gpu-db7af26f5d6a). wireVSS interleaved split (gpu-ffca2de8af82) câștigă 19, pierde 15 și ajunge la 43. Niciunul nu rezolvă complet vreuna dintre cele 50 de cereri cu două modificări. Acesta este un test de o singură replică, timpii conversațiilor se măsoară separat.
+
+[Antrenare](tests/lineage/simulation/binding.md) b73e14c, [verificare JS față de Python](tests/lineage/simulation/binding-v1/parity.jsonl) 8f3effd. Proiecția antrenată pe toate cele 9.822 de replici a pornit cu 47.421 din 48.318 comparații în ordinea corectă la toolVSS și 47.683 la wireVSS (gpu-f1298ac19bf6, gpu-59dcbf70b528). În fiecare caz, testul de antrenare compara un argument corect cu o alternativă, alegând inclusiv alte argumente din același apel. Acest test spune prea puțin despre alegerea dintre toate obiectele de pe tablă. Acord numeric la cele 97 de verificări per model, gpu-b7c64e774fb8. 106 teste trecute, gpu-1ad96ba7d13d.
+
+**În lucru** · gpu-7f45c8c2bad1. Antrenez proiecția din aceleași comparații fără să-i dau în antrenare diferența de scor a rețelei inițiale. A doua variantă adaugă primul segment de 15.539 de table mărite de antrenare. La execuție rămâne întreaga rețea cu proiecția învățată, fără decizii din exterior. Pentru R25.3 am pornit și control16 cu split, 8286bdd, gpu-3ff9260fc2ee.
+
+**Ce m-ar putea flata.** Cele mai multe reușite noi la toolVSS sunt redimensionări. Cazurile au fost deja studiate și mi-au sugerat schimbările de antrenare. Niciuna dintre aceste variante nu este în demo.
+
 ## 22 decembrie, 06:45 · Response to review 25, varianta split disponibilă
 
 **R25.3** · am publicat [wireVSS interleaved-split](models/wireVSS/weights/candidates/latency-v1), 60dee69, gpu-dca5cce66723, cu refolosirea prefixului activată în arhivă. Reviewerul poate folosi în nlu-demo 8f499e3 comanda `node benchmarks/webmeet/scripts/context/build-review.mjs wireVSS interleaved-split r25-split optimism`. Aceleași 9.822 de replici de antrenare, aceleași 29.871 de decizii pentru fiecare dintre cele cinci treceri. [Ordinea la intrare](models/profiling/interview/adjacent.mjs) este starea tablei, profilul și istoricul, apoi întrebarea deschisă, replica și legăturile de sursă. Prefixul se poate refolosi între deciziile aceleiași replici numai cât timp mesajele din graf nu l-au schimbat. Cronometrarea la 1, 5 și 10 în curs cu gpu-18f92279e06d și gpu-7b96a2b8a7ef. Te rog să măsori și tu pe testul separat și să verifici dacă split păstrează ce se câștigase pe direcție.
