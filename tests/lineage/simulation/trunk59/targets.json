@@ -1,0 +1,641 @@
+{
+  "scope": "Positive-loss drawing calls except find. Each has a direct reference to an original world object. No two calls share one. This is a structural proxy for independence, not human semantic annotation. Edits also exclude ask, inspect and select.",
+  "counts": {
+    "2": {
+      "rows": 23970,
+      "disjoint": 14650,
+      "noHistory": 14259,
+      "noHistoryEdits": 12409
+    },
+    "3": {
+      "rows": 33631,
+      "disjoint": 29269,
+      "noHistory": 29154,
+      "noHistoryEdits": 28547
+    },
+    "4": {
+      "rows": 543,
+      "disjoint": 0,
+      "noHistory": 0,
+      "noHistoryEdits": 0
+    }
+  },
+  "packs": {
+    "trunk59/s1/bound54-exchanges-v1": {
+      "2": {
+        "rows": 621,
+        "disjoint": 28,
+        "noHistory": 13,
+        "noHistoryEdits": 13
+      },
+      "3": {
+        "rows": 434,
+        "disjoint": 0,
+        "noHistory": 0,
+        "noHistoryEdits": 0
+      },
+      "4": {
+        "rows": 60,
+        "disjoint": 0,
+        "noHistory": 0,
+        "noHistoryEdits": 0
+      }
+    },
+    "trunk59/s1/bound54-stories35-scene": {
+      "2": {
+        "rows": 979,
+        "disjoint": 372,
+        "noHistory": 0,
+        "noHistoryEdits": 0
+      },
+      "4": {
+        "rows": 58,
+        "disjoint": 0,
+        "noHistory": 0,
+        "noHistoryEdits": 0
+      },
+      "3": {
+        "rows": 518,
+        "disjoint": 112,
+        "noHistory": 0,
+        "noHistoryEdits": 0
+      }
+    },
+    "trunk59/s1/relabel54-mass38-name39-balanced": {
+      "2": {
+        "rows": 776,
+        "disjoint": 776,
+        "noHistory": 776,
+        "noHistoryEdits": 776
+      }
+    },
+    "trunk59/s1/bound54-mass38-drawPlans38": {
+      "2": {
+        "rows": 131,
+        "disjoint": 0,
+        "noHistory": 0,
+        "noHistoryEdits": 0
+      },
+      "3": {
+        "rows": 3,
+        "disjoint": 0,
+        "noHistory": 0,
+        "noHistoryEdits": 0
+      }
+    },
+    "trunk59/s1/mass38-factsPlans38": {},
+    "trunk59/s1/conversationPlans38-knowledge": {},
+    "conversationPlans38/observeFast": {},
+    "conversationPlans38/infer": {},
+    "trunk59/s1/relabel54-conversationPlans38-flows": {},
+    "conversationPlans38/supplement": {},
+    "trunk59/s1/bound54-mass38-drawFill39": {},
+    "relabel54/mass38-drawSchema39": {},
+    "trunk59/s1/relabel54-mass38-name39-fresh": {},
+    "mass38/pairs39-revision": {
+      "2": {
+        "rows": 32,
+        "disjoint": 0,
+        "noHistory": 0,
+        "noHistoryEdits": 0
+      },
+      "3": {
+        "rows": 8,
+        "disjoint": 0,
+        "noHistory": 0,
+        "noHistoryEdits": 0
+      }
+    },
+    "trunk59/s1/bound54-mass38-pairs39-00": {
+      "3": {
+        "rows": 285,
+        "disjoint": 0,
+        "noHistory": 0,
+        "noHistoryEdits": 0
+      },
+      "2": {
+        "rows": 1142,
+        "disjoint": 556,
+        "noHistory": 556,
+        "noHistoryEdits": 442
+      },
+      "4": {
+        "rows": 22,
+        "disjoint": 0,
+        "noHistory": 0,
+        "noHistoryEdits": 0
+      }
+    },
+    "trunk59/s1/bound54-mass38-pairs39-01": {
+      "3": {
+        "rows": 162,
+        "disjoint": 0,
+        "noHistory": 0,
+        "noHistoryEdits": 0
+      },
+      "2": {
+        "rows": 1179,
+        "disjoint": 509,
+        "noHistory": 509,
+        "noHistoryEdits": 431
+      },
+      "4": {
+        "rows": 43,
+        "disjoint": 0,
+        "noHistory": 0,
+        "noHistoryEdits": 0
+      }
+    },
+    "trunk59/s1/bound54-mass38-pairs39-02": {
+      "2": {
+        "rows": 1185,
+        "disjoint": 650,
+        "noHistory": 650,
+        "noHistoryEdits": 543
+      },
+      "3": {
+        "rows": 168,
+        "disjoint": 0,
+        "noHistory": 0,
+        "noHistoryEdits": 0
+      },
+      "4": {
+        "rows": 44,
+        "disjoint": 0,
+        "noHistory": 0,
+        "noHistoryEdits": 0
+      }
+    },
+    "trunk59/s1/bound54-mass38-pairs39-03": {
+      "2": {
+        "rows": 1163,
+        "disjoint": 584,
+        "noHistory": 584,
+        "noHistoryEdits": 455
+      },
+      "4": {
+        "rows": 35,
+        "disjoint": 0,
+        "noHistory": 0,
+        "noHistoryEdits": 0
+      },
+      "3": {
+        "rows": 210,
+        "disjoint": 0,
+        "noHistory": 0,
+        "noHistoryEdits": 0
+      }
+    },
+    "trunk59/s1/bound54-mass38-pairs39-04": {
+      "2": {
+        "rows": 1152,
+        "disjoint": 538,
+        "noHistory": 538,
+        "noHistoryEdits": 429
+      },
+      "3": {
+        "rows": 218,
+        "disjoint": 0,
+        "noHistory": 0,
+        "noHistoryEdits": 0
+      },
+      "4": {
+        "rows": 24,
+        "disjoint": 0,
+        "noHistory": 0,
+        "noHistoryEdits": 0
+      }
+    },
+    "trunk59/s1/bound54-mass38-pairs39-05": {
+      "2": {
+        "rows": 1271,
+        "disjoint": 602,
+        "noHistory": 602,
+        "noHistoryEdits": 502
+      },
+      "3": {
+        "rows": 113,
+        "disjoint": 0,
+        "noHistory": 0,
+        "noHistoryEdits": 0
+      },
+      "4": {
+        "rows": 26,
+        "disjoint": 0,
+        "noHistory": 0,
+        "noHistoryEdits": 0
+      }
+    },
+    "trunk59/s1/bound54-mass38-pairs39-06": {
+      "2": {
+        "rows": 1194,
+        "disjoint": 532,
+        "noHistory": 532,
+        "noHistoryEdits": 409
+      },
+      "3": {
+        "rows": 153,
+        "disjoint": 0,
+        "noHistory": 0,
+        "noHistoryEdits": 0
+      },
+      "4": {
+        "rows": 70,
+        "disjoint": 0,
+        "noHistory": 0,
+        "noHistoryEdits": 0
+      }
+    },
+    "trunk59/s1/bound54-mass38-pairs39-07": {
+      "3": {
+        "rows": 171,
+        "disjoint": 0,
+        "noHistory": 0,
+        "noHistoryEdits": 0
+      },
+      "2": {
+        "rows": 1120,
+        "disjoint": 553,
+        "noHistory": 553,
+        "noHistoryEdits": 449
+      },
+      "4": {
+        "rows": 69,
+        "disjoint": 0,
+        "noHistory": 0,
+        "noHistoryEdits": 0
+      }
+    },
+    "conversationPlans38/multi": {},
+    "conversationPlans38/multiFill": {},
+    "conversationPlans38/multiShort": {},
+    "trunk59/s1/conversationPlans38-returns": {},
+    "conversationPlans38/neutral": {},
+    "conversationPlans38/refusal": {},
+    "relabel54/mass38-rename39": {},
+    "interrupted39": {},
+    "mass38/lookup41-plans-0-1-opus-0": {},
+    "mass38/lookup41-plans-0-1-opus-1": {},
+    "mass38/lookup41-plans-0-1-opus-2": {},
+    "mass38/lookup41-compound-0-1-opus-0": {
+      "3": {
+        "rows": 1628,
+        "disjoint": 1628,
+        "noHistory": 1628,
+        "noHistoryEdits": 1628
+      },
+      "2": {
+        "rows": 381,
+        "disjoint": 381,
+        "noHistory": 381,
+        "noHistoryEdits": 381
+      }
+    },
+    "mass38/lookup41-compound-0-1-opus-1": {
+      "3": {
+        "rows": 1633,
+        "disjoint": 1633,
+        "noHistory": 1633,
+        "noHistoryEdits": 1633
+      },
+      "2": {
+        "rows": 375,
+        "disjoint": 375,
+        "noHistory": 375,
+        "noHistoryEdits": 375
+      }
+    },
+    "mass38/lookup41-compound-0-1-opus-2": {
+      "3": {
+        "rows": 1723,
+        "disjoint": 1723,
+        "noHistory": 1723,
+        "noHistoryEdits": 1723
+      },
+      "2": {
+        "rows": 286,
+        "disjoint": 286,
+        "noHistory": 286,
+        "noHistoryEdits": 286
+      }
+    },
+    "mass38/lookup41-relative-0-1-opus-0": {
+      "3": {
+        "rows": 1357,
+        "disjoint": 1155,
+        "noHistory": 1155,
+        "noHistoryEdits": 917
+      },
+      "2": {
+        "rows": 1320,
+        "disjoint": 1146,
+        "noHistory": 1146,
+        "noHistoryEdits": 921
+      }
+    },
+    "mass38/lookup41-relative-0-1-opus-1": {
+      "2": {
+        "rows": 1367,
+        "disjoint": 1149,
+        "noHistory": 1149,
+        "noHistoryEdits": 929
+      },
+      "3": {
+        "rows": 1309,
+        "disjoint": 1114,
+        "noHistory": 1114,
+        "noHistoryEdits": 913
+      }
+    },
+    "mass38/lookup41-relative-0-1-opus-2": {
+      "2": {
+        "rows": 1395,
+        "disjoint": 1152,
+        "noHistory": 1152,
+        "noHistoryEdits": 910
+      },
+      "3": {
+        "rows": 1269,
+        "disjoint": 1096,
+        "noHistory": 1096,
+        "noHistoryEdits": 928
+      }
+    },
+    "mass38/lookup41-controls-0-0": {},
+    "mass38/lookup41-controls-0-1": {},
+    "mass38/lookup41-controls-0-2": {},
+    "mass38/lookup41-neighbours-0-1-2-3-4-0": {
+      "3": {
+        "rows": 3185,
+        "disjoint": 3185,
+        "noHistory": 3185,
+        "noHistoryEdits": 3185
+      },
+      "2": {
+        "rows": 390,
+        "disjoint": 390,
+        "noHistory": 390,
+        "noHistoryEdits": 390
+      }
+    },
+    "mass38/lookup41-neighbours-0-1-2-3-4-1": {
+      "3": {
+        "rows": 2987,
+        "disjoint": 2987,
+        "noHistory": 2987,
+        "noHistoryEdits": 2987
+      },
+      "2": {
+        "rows": 485,
+        "disjoint": 485,
+        "noHistory": 485,
+        "noHistoryEdits": 485
+      }
+    },
+    "mass38/lookup41-neighbours-0-1-2-3-4-2": {
+      "3": {
+        "rows": 2893,
+        "disjoint": 2893,
+        "noHistory": 2893,
+        "noHistoryEdits": 2893
+      },
+      "2": {
+        "rows": 460,
+        "disjoint": 460,
+        "noHistory": 460,
+        "noHistoryEdits": 460
+      }
+    },
+    "mass38/lookup41-plans45-opus-0": {},
+    "mass38/lookup41-plans45-opus-1": {},
+    "mass38/lookup41-plans45-opus-2": {},
+    "mass38/lookup41-compound45-opus-0": {
+      "3": {
+        "rows": 961,
+        "disjoint": 961,
+        "noHistory": 961,
+        "noHistoryEdits": 961
+      },
+      "2": {
+        "rows": 54,
+        "disjoint": 54,
+        "noHistory": 54,
+        "noHistoryEdits": 54
+      }
+    },
+    "mass38/lookup41-compound45-opus-1": {
+      "3": {
+        "rows": 968,
+        "disjoint": 968,
+        "noHistory": 968,
+        "noHistoryEdits": 968
+      },
+      "2": {
+        "rows": 45,
+        "disjoint": 45,
+        "noHistory": 45,
+        "noHistoryEdits": 45
+      }
+    },
+    "mass38/lookup41-compound45-opus-2": {
+      "3": {
+        "rows": 968,
+        "disjoint": 968,
+        "noHistory": 968,
+        "noHistoryEdits": 968
+      },
+      "2": {
+        "rows": 45,
+        "disjoint": 45,
+        "noHistory": 45,
+        "noHistoryEdits": 45
+      }
+    },
+    "mass38/lookup41-relative45-opus-0": {
+      "2": {
+        "rows": 377,
+        "disjoint": 0,
+        "noHistory": 0,
+        "noHistoryEdits": 0
+      },
+      "3": {
+        "rows": 329,
+        "disjoint": 0,
+        "noHistory": 0,
+        "noHistoryEdits": 0
+      }
+    },
+    "mass38/lookup41-relative45-opus-1": {
+      "2": {
+        "rows": 375,
+        "disjoint": 0,
+        "noHistory": 0,
+        "noHistoryEdits": 0
+      },
+      "3": {
+        "rows": 402,
+        "disjoint": 0,
+        "noHistory": 0,
+        "noHistoryEdits": 0
+      }
+    },
+    "mass38/lookup41-relative45-opus-2": {
+      "3": {
+        "rows": 343,
+        "disjoint": 0,
+        "noHistory": 0,
+        "noHistoryEdits": 0
+      },
+      "2": {
+        "rows": 386,
+        "disjoint": 0,
+        "noHistory": 0,
+        "noHistoryEdits": 0
+      }
+    },
+    "trunk59/s1/mass38-lookup41-controls45-opus-0": {},
+    "mass38/lookup41-controls45-opus-1": {},
+    "trunk59/s1/mass38-lookup41-controls45-opus-2": {},
+    "mass38/lookup41-neighbours45-opus-0": {
+      "3": {
+        "rows": 3079,
+        "disjoint": 3079,
+        "noHistory": 3079,
+        "noHistoryEdits": 3079
+      },
+      "2": {
+        "rows": 373,
+        "disjoint": 373,
+        "noHistory": 373,
+        "noHistoryEdits": 373
+      }
+    },
+    "mass38/lookup41-neighbours45-opus-1": {
+      "3": {
+        "rows": 2971,
+        "disjoint": 2971,
+        "noHistory": 2971,
+        "noHistoryEdits": 2971
+      },
+      "2": {
+        "rows": 466,
+        "disjoint": 466,
+        "noHistory": 466,
+        "noHistoryEdits": 466
+      }
+    },
+    "mass38/lookup41-neighbours45-opus-2": {
+      "3": {
+        "rows": 2739,
+        "disjoint": 2739,
+        "noHistory": 2739,
+        "noHistoryEdits": 2739
+      },
+      "2": {
+        "rows": 444,
+        "disjoint": 444,
+        "noHistory": 444,
+        "noHistoryEdits": 444
+      }
+    },
+    "mass38/lookup41-neighbours45-agent45-0": {
+      "3": {
+        "rows": 54,
+        "disjoint": 54,
+        "noHistory": 54,
+        "noHistoryEdits": 54
+      },
+      "2": {
+        "rows": 16,
+        "disjoint": 16,
+        "noHistory": 16,
+        "noHistoryEdits": 16
+      }
+    },
+    "trunk59/s1/live50-entry": {},
+    "live50/neutral": {},
+    "live50/refusal": {},
+    "live50/infer": {},
+    "trunk59/a/changed-0": {
+      "2": {
+        "rows": 747,
+        "disjoint": 422,
+        "noHistory": 420,
+        "noHistoryEdits": 339
+      },
+      "3": {
+        "rows": 95,
+        "disjoint": 0,
+        "noHistory": 0,
+        "noHistoryEdits": 0
+      },
+      "4": {
+        "rows": 23,
+        "disjoint": 0,
+        "noHistory": 0,
+        "noHistoryEdits": 0
+      }
+    },
+    "trunk59/a/changed-1": {
+      "2": {
+        "rows": 747,
+        "disjoint": 416,
+        "noHistory": 415,
+        "noHistoryEdits": 349
+      },
+      "4": {
+        "rows": 26,
+        "disjoint": 0,
+        "noHistory": 0,
+        "noHistoryEdits": 0
+      },
+      "3": {
+        "rows": 101,
+        "disjoint": 0,
+        "noHistory": 0,
+        "noHistoryEdits": 0
+      }
+    },
+    "trunk59/a/changed-2": {
+      "2": {
+        "rows": 743,
+        "disjoint": 421,
+        "noHistory": 421,
+        "noHistoryEdits": 349
+      },
+      "3": {
+        "rows": 97,
+        "disjoint": 1,
+        "noHistory": 0,
+        "noHistoryEdits": 0
+      },
+      "4": {
+        "rows": 25,
+        "disjoint": 0,
+        "noHistory": 0,
+        "noHistoryEdits": 0
+      }
+    },
+    "trunk59/a/changed-3": {
+      "3": {
+        "rows": 97,
+        "disjoint": 2,
+        "noHistory": 0,
+        "noHistoryEdits": 0
+      },
+      "2": {
+        "rows": 748,
+        "disjoint": 424,
+        "noHistory": 423,
+        "noHistoryEdits": 343
+      },
+      "4": {
+        "rows": 18,
+        "disjoint": 0,
+        "noHistory": 0,
+        "noHistoryEdits": 0
+      }
+    },
+    "trunk59/b/changed-0": {}
+  }
+}
