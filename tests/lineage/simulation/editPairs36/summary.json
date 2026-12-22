@@ -1,0 +1,1161 @@
+{
+  "groups": {
+    "pair": {
+      "accepted": {
+        "count": 308,
+        "matched": {
+          "exchange": {
+            "lexical": 4,
+            "lexicalTwoNodes": 2,
+            "ops": 124,
+            "properties": 40,
+            "reuse": 16,
+            "structure": 20,
+            "structureTwoNodes": 12
+          },
+          "exchangeWithRehearsal": {
+            "lexical": 20,
+            "lexicalTwoNodes": 2,
+            "ops": 172,
+            "properties": 84,
+            "reuse": 38,
+            "structure": 42,
+            "structureTwoNodes": 12
+          },
+          "exchangeWithStories": {
+            "lexical": 40,
+            "lexicalTwoNodes": 2,
+            "ops": 172,
+            "properties": 108,
+            "reuse": 74,
+            "structure": 78,
+            "structureTwoNodes": 12
+          },
+          "rehearsal": {
+            "lexical": 16,
+            "lexicalTwoNodes": 0,
+            "ops": 136,
+            "properties": 52,
+            "reuse": 26,
+            "structure": 26,
+            "structureTwoNodes": 0
+          },
+          "stories": {
+            "lexical": 36,
+            "lexicalTwoNodes": 0,
+            "ops": 136,
+            "properties": 76,
+            "reuse": 62,
+            "structure": 62,
+            "structureTwoNodes": 0
+          }
+        }
+      },
+      "acceptedPatterns": {
+        "lexical": {
+          "count": 154,
+          "matched": {
+            "exchange": 2,
+            "exchangeWithRehearsal": 10,
+            "exchangeWithStories": 20,
+            "rehearsal": 8,
+            "stories": 18
+          }
+        },
+        "lexicalTwoNodes": {
+          "count": 154,
+          "matched": {
+            "exchange": 1,
+            "exchangeWithRehearsal": 1,
+            "exchangeWithStories": 1,
+            "rehearsal": 0,
+            "stories": 0
+          }
+        },
+        "ops": {
+          "count": 16,
+          "matched": {
+            "exchange": 4,
+            "exchangeWithRehearsal": 6,
+            "exchangeWithStories": 6,
+            "rehearsal": 4,
+            "stories": 4
+          }
+        },
+        "properties": {
+          "count": 36,
+          "matched": {
+            "exchange": 5,
+            "exchangeWithRehearsal": 9,
+            "exchangeWithStories": 12,
+            "rehearsal": 5,
+            "stories": 8
+          }
+        },
+        "reuse": {
+          "count": 74,
+          "matched": {
+            "exchange": 4,
+            "exchangeWithRehearsal": 8,
+            "exchangeWithStories": 15,
+            "rehearsal": 5,
+            "stories": 12
+          }
+        },
+        "structure": {
+          "count": 72,
+          "matched": {
+            "exchange": 4,
+            "exchangeWithRehearsal": 8,
+            "exchangeWithStories": 15,
+            "rehearsal": 5,
+            "stories": 12
+          }
+        },
+        "structureTwoNodes": {
+          "count": 72,
+          "matched": {
+            "exchange": 3,
+            "exchangeWithRehearsal": 3,
+            "exchangeWithStories": 3,
+            "rehearsal": 0,
+            "stories": 0
+          }
+        }
+      },
+      "byRelation": {
+        "differentNodes": {
+          "count": 62,
+          "matched": {
+            "exchange": {
+              "lexical": 1,
+              "lexicalTwoNodes": 0,
+              "ops": 32,
+              "properties": 12,
+              "reuse": 2,
+              "structure": 4,
+              "structureTwoNodes": 0
+            },
+            "exchangeWithRehearsal": {
+              "lexical": 3,
+              "lexicalTwoNodes": 0,
+              "ops": 52,
+              "properties": 30,
+              "reuse": 12,
+              "structure": 14,
+              "structureTwoNodes": 0
+            },
+            "exchangeWithStories": {
+              "lexical": 13,
+              "lexicalTwoNodes": 0,
+              "ops": 52,
+              "properties": 32,
+              "reuse": 28,
+              "structure": 30,
+              "structureTwoNodes": 0
+            },
+            "rehearsal": {
+              "lexical": 2,
+              "lexicalTwoNodes": 0,
+              "ops": 52,
+              "properties": 26,
+              "reuse": 10,
+              "structure": 10,
+              "structureTwoNodes": 0
+            },
+            "stories": {
+              "lexical": 12,
+              "lexicalTwoNodes": 0,
+              "ops": 52,
+              "properties": 28,
+              "reuse": 26,
+              "structure": 26,
+              "structureTwoNodes": 0
+            }
+          }
+        },
+        "editAtDestination": {
+          "count": 16,
+          "matched": {
+            "exchange": {
+              "lexical": 0,
+              "lexicalTwoNodes": 0,
+              "ops": 0,
+              "properties": 0,
+              "reuse": 0,
+              "structure": 0,
+              "structureTwoNodes": 0
+            },
+            "exchangeWithRehearsal": {
+              "lexical": 0,
+              "lexicalTwoNodes": 0,
+              "ops": 0,
+              "properties": 0,
+              "reuse": 0,
+              "structure": 0,
+              "structureTwoNodes": 0
+            },
+            "exchangeWithStories": {
+              "lexical": 0,
+              "lexicalTwoNodes": 0,
+              "ops": 0,
+              "properties": 0,
+              "reuse": 0,
+              "structure": 0,
+              "structureTwoNodes": 0
+            },
+            "rehearsal": {
+              "lexical": 0,
+              "lexicalTwoNodes": 0,
+              "ops": 0,
+              "properties": 0,
+              "reuse": 0,
+              "structure": 0,
+              "structureTwoNodes": 0
+            },
+            "stories": {
+              "lexical": 0,
+              "lexicalTwoNodes": 0,
+              "ops": 0,
+              "properties": 0,
+              "reuse": 0,
+              "structure": 0,
+              "structureTwoNodes": 0
+            }
+          }
+        },
+        "editAtSource": {
+          "count": 16,
+          "matched": {
+            "exchange": {
+              "lexical": 0,
+              "lexicalTwoNodes": 0,
+              "ops": 0,
+              "properties": 0,
+              "reuse": 0,
+              "structure": 0,
+              "structureTwoNodes": 0
+            },
+            "exchangeWithRehearsal": {
+              "lexical": 0,
+              "lexicalTwoNodes": 0,
+              "ops": 0,
+              "properties": 0,
+              "reuse": 0,
+              "structure": 0,
+              "structureTwoNodes": 0
+            },
+            "exchangeWithStories": {
+              "lexical": 0,
+              "lexicalTwoNodes": 0,
+              "ops": 0,
+              "properties": 0,
+              "reuse": 0,
+              "structure": 0,
+              "structureTwoNodes": 0
+            },
+            "rehearsal": {
+              "lexical": 0,
+              "lexicalTwoNodes": 0,
+              "ops": 0,
+              "properties": 0,
+              "reuse": 0,
+              "structure": 0,
+              "structureTwoNodes": 0
+            },
+            "stories": {
+              "lexical": 0,
+              "lexicalTwoNodes": 0,
+              "ops": 0,
+              "properties": 0,
+              "reuse": 0,
+              "structure": 0,
+              "structureTwoNodes": 0
+            }
+          }
+        },
+        "oppositeArrows": {
+          "count": 1,
+          "matched": {
+            "exchange": {
+              "lexical": 0,
+              "lexicalTwoNodes": 0,
+              "ops": 1,
+              "properties": 1,
+              "reuse": 0,
+              "structure": 0,
+              "structureTwoNodes": 0
+            },
+            "exchangeWithRehearsal": {
+              "lexical": 0,
+              "lexicalTwoNodes": 0,
+              "ops": 1,
+              "properties": 1,
+              "reuse": 0,
+              "structure": 0,
+              "structureTwoNodes": 0
+            },
+            "exchangeWithStories": {
+              "lexical": 0,
+              "lexicalTwoNodes": 0,
+              "ops": 1,
+              "properties": 1,
+              "reuse": 0,
+              "structure": 0,
+              "structureTwoNodes": 0
+            },
+            "rehearsal": {
+              "lexical": 0,
+              "lexicalTwoNodes": 0,
+              "ops": 0,
+              "properties": 0,
+              "reuse": 0,
+              "structure": 0,
+              "structureTwoNodes": 0
+            },
+            "stories": {
+              "lexical": 0,
+              "lexicalTwoNodes": 0,
+              "ops": 0,
+              "properties": 0,
+              "reuse": 0,
+              "structure": 0,
+              "structureTwoNodes": 0
+            }
+          }
+        },
+        "sameNode": {
+          "count": 52,
+          "matched": {
+            "exchange": {
+              "lexical": 2,
+              "lexicalTwoNodes": 2,
+              "ops": 24,
+              "properties": 8,
+              "reuse": 8,
+              "structure": 8,
+              "structureTwoNodes": 8
+            },
+            "exchangeWithRehearsal": {
+              "lexical": 14,
+              "lexicalTwoNodes": 2,
+              "ops": 44,
+              "properties": 24,
+              "reuse": 16,
+              "structure": 16,
+              "structureTwoNodes": 8
+            },
+            "exchangeWithStories": {
+              "lexical": 20,
+              "lexicalTwoNodes": 2,
+              "ops": 44,
+              "properties": 28,
+              "reuse": 28,
+              "structure": 28,
+              "structureTwoNodes": 8
+            },
+            "rehearsal": {
+              "lexical": 14,
+              "lexicalTwoNodes": 0,
+              "ops": 44,
+              "properties": 24,
+              "reuse": 16,
+              "structure": 16,
+              "structureTwoNodes": 0
+            },
+            "stories": {
+              "lexical": 20,
+              "lexicalTwoNodes": 0,
+              "ops": 44,
+              "properties": 28,
+              "reuse": 28,
+              "structure": 28,
+              "structureTwoNodes": 0
+            }
+          }
+        }
+      },
+      "essential": {
+        "count": 290,
+        "matched": {
+          "exchange": {
+            "lexical": 4,
+            "lexicalTwoNodes": 2,
+            "ops": 114,
+            "properties": 34,
+            "reuse": 16,
+            "structure": 20,
+            "structureTwoNodes": 12
+          },
+          "exchangeWithRehearsal": {
+            "lexical": 20,
+            "lexicalTwoNodes": 2,
+            "ops": 158,
+            "properties": 76,
+            "reuse": 38,
+            "structure": 42,
+            "structureTwoNodes": 12
+          },
+          "exchangeWithStories": {
+            "lexical": 40,
+            "lexicalTwoNodes": 2,
+            "ops": 158,
+            "properties": 100,
+            "reuse": 74,
+            "structure": 78,
+            "structureTwoNodes": 12
+          },
+          "rehearsal": {
+            "lexical": 16,
+            "lexicalTwoNodes": 0,
+            "ops": 124,
+            "properties": 50,
+            "reuse": 26,
+            "structure": 26,
+            "structureTwoNodes": 0
+          },
+          "stories": {
+            "lexical": 36,
+            "lexicalTwoNodes": 0,
+            "ops": 124,
+            "properties": 74,
+            "reuse": 62,
+            "structure": 62,
+            "structureTwoNodes": 0
+          }
+        }
+      },
+      "essentialPatterns": {
+        "lexical": {
+          "count": 145,
+          "matched": {
+            "exchange": 2,
+            "exchangeWithRehearsal": 10,
+            "exchangeWithStories": 20,
+            "rehearsal": 8,
+            "stories": 18
+          }
+        },
+        "lexicalTwoNodes": {
+          "count": 145,
+          "matched": {
+            "exchange": 1,
+            "exchangeWithRehearsal": 1,
+            "exchangeWithStories": 1,
+            "rehearsal": 0,
+            "stories": 0
+          }
+        },
+        "ops": {
+          "count": 16,
+          "matched": {
+            "exchange": 4,
+            "exchangeWithRehearsal": 6,
+            "exchangeWithStories": 6,
+            "rehearsal": 4,
+            "stories": 4
+          }
+        },
+        "properties": {
+          "count": 36,
+          "matched": {
+            "exchange": 5,
+            "exchangeWithRehearsal": 9,
+            "exchangeWithStories": 12,
+            "rehearsal": 5,
+            "stories": 8
+          }
+        },
+        "reuse": {
+          "count": 68,
+          "matched": {
+            "exchange": 4,
+            "exchangeWithRehearsal": 8,
+            "exchangeWithStories": 15,
+            "rehearsal": 5,
+            "stories": 12
+          }
+        },
+        "structure": {
+          "count": 66,
+          "matched": {
+            "exchange": 4,
+            "exchangeWithRehearsal": 8,
+            "exchangeWithStories": 15,
+            "rehearsal": 5,
+            "stories": 12
+          }
+        },
+        "structureTwoNodes": {
+          "count": 66,
+          "matched": {
+            "exchange": 3,
+            "exchangeWithRehearsal": 3,
+            "exchangeWithStories": 3,
+            "rehearsal": 0,
+            "stories": 0
+          }
+        }
+      },
+      "goals": {
+        "count": 147,
+        "matched": {
+          "exchange": {
+            "lexical": 3,
+            "lexicalTwoNodes": 2,
+            "ops": 57,
+            "properties": 21,
+            "reuse": 10,
+            "structure": 12,
+            "structureTwoNodes": 8
+          },
+          "exchangeWithRehearsal": {
+            "lexical": 17,
+            "lexicalTwoNodes": 2,
+            "ops": 97,
+            "properties": 55,
+            "reuse": 28,
+            "structure": 30,
+            "structureTwoNodes": 8
+          },
+          "exchangeWithStories": {
+            "lexical": 33,
+            "lexicalTwoNodes": 2,
+            "ops": 97,
+            "properties": 61,
+            "reuse": 56,
+            "structure": 58,
+            "structureTwoNodes": 8
+          },
+          "rehearsal": {
+            "lexical": 16,
+            "lexicalTwoNodes": 0,
+            "ops": 96,
+            "properties": 50,
+            "reuse": 26,
+            "structure": 26,
+            "structureTwoNodes": 0
+          },
+          "stories": {
+            "lexical": 32,
+            "lexicalTwoNodes": 0,
+            "ops": 96,
+            "properties": 56,
+            "reuse": 54,
+            "structure": 54,
+            "structureTwoNodes": 0
+          }
+        }
+      }
+    },
+    "single": {
+      "accepted": {
+        "count": 18,
+        "matched": {
+          "exchange": {
+            "lexical": 16,
+            "lexicalTwoNodes": 6,
+            "ops": 18,
+            "properties": 18,
+            "reuse": 18,
+            "structure": 18,
+            "structureTwoNodes": 16
+          },
+          "exchangeWithRehearsal": {
+            "lexical": 16,
+            "lexicalTwoNodes": 6,
+            "ops": 18,
+            "properties": 18,
+            "reuse": 18,
+            "structure": 18,
+            "structureTwoNodes": 16
+          },
+          "exchangeWithStories": {
+            "lexical": 16,
+            "lexicalTwoNodes": 6,
+            "ops": 18,
+            "properties": 18,
+            "reuse": 18,
+            "structure": 18,
+            "structureTwoNodes": 16
+          },
+          "rehearsal": {
+            "lexical": 8,
+            "lexicalTwoNodes": 0,
+            "ops": 12,
+            "properties": 8,
+            "reuse": 8,
+            "structure": 8,
+            "structureTwoNodes": 0
+          },
+          "stories": {
+            "lexical": 8,
+            "lexicalTwoNodes": 0,
+            "ops": 12,
+            "properties": 8,
+            "reuse": 8,
+            "structure": 8,
+            "structureTwoNodes": 0
+          }
+        }
+      },
+      "acceptedPatterns": {
+        "lexical": {
+          "count": 9,
+          "matched": {
+            "exchange": 8,
+            "exchangeWithRehearsal": 8,
+            "exchangeWithStories": 8,
+            "rehearsal": 4,
+            "stories": 4
+          }
+        },
+        "lexicalTwoNodes": {
+          "count": 9,
+          "matched": {
+            "exchange": 3,
+            "exchangeWithRehearsal": 3,
+            "exchangeWithStories": 3,
+            "rehearsal": 0,
+            "stories": 0
+          }
+        },
+        "ops": {
+          "count": 4,
+          "matched": {
+            "exchange": 4,
+            "exchangeWithRehearsal": 4,
+            "exchangeWithStories": 4,
+            "rehearsal": 2,
+            "stories": 2
+          }
+        },
+        "properties": {
+          "count": 6,
+          "matched": {
+            "exchange": 6,
+            "exchangeWithRehearsal": 6,
+            "exchangeWithStories": 6,
+            "rehearsal": 3,
+            "stories": 3
+          }
+        },
+        "reuse": {
+          "count": 6,
+          "matched": {
+            "exchange": 6,
+            "exchangeWithRehearsal": 6,
+            "exchangeWithStories": 6,
+            "rehearsal": 3,
+            "stories": 3
+          }
+        },
+        "structure": {
+          "count": 6,
+          "matched": {
+            "exchange": 6,
+            "exchangeWithRehearsal": 6,
+            "exchangeWithStories": 6,
+            "rehearsal": 3,
+            "stories": 3
+          }
+        },
+        "structureTwoNodes": {
+          "count": 6,
+          "matched": {
+            "exchange": 5,
+            "exchangeWithRehearsal": 5,
+            "exchangeWithStories": 5,
+            "rehearsal": 0,
+            "stories": 0
+          }
+        }
+      },
+      "byRelation": {
+        "colour": {
+          "count": 4,
+          "matched": {
+            "exchange": {
+              "lexical": 4,
+              "lexicalTwoNodes": 0,
+              "ops": 4,
+              "properties": 4,
+              "reuse": 4,
+              "structure": 4,
+              "structureTwoNodes": 4
+            },
+            "exchangeWithRehearsal": {
+              "lexical": 4,
+              "lexicalTwoNodes": 0,
+              "ops": 4,
+              "properties": 4,
+              "reuse": 4,
+              "structure": 4,
+              "structureTwoNodes": 4
+            },
+            "exchangeWithStories": {
+              "lexical": 4,
+              "lexicalTwoNodes": 0,
+              "ops": 4,
+              "properties": 4,
+              "reuse": 4,
+              "structure": 4,
+              "structureTwoNodes": 4
+            },
+            "rehearsal": {
+              "lexical": 0,
+              "lexicalTwoNodes": 0,
+              "ops": 4,
+              "properties": 0,
+              "reuse": 0,
+              "structure": 0,
+              "structureTwoNodes": 0
+            },
+            "stories": {
+              "lexical": 0,
+              "lexicalTwoNodes": 0,
+              "ops": 4,
+              "properties": 0,
+              "reuse": 0,
+              "structure": 0,
+              "structureTwoNodes": 0
+            }
+          }
+        },
+        "connect": {
+          "count": 2,
+          "matched": {
+            "exchange": {
+              "lexical": 2,
+              "lexicalTwoNodes": 0,
+              "ops": 2,
+              "properties": 2,
+              "reuse": 2,
+              "structure": 2,
+              "structureTwoNodes": 0
+            },
+            "exchangeWithRehearsal": {
+              "lexical": 2,
+              "lexicalTwoNodes": 0,
+              "ops": 2,
+              "properties": 2,
+              "reuse": 2,
+              "structure": 2,
+              "structureTwoNodes": 0
+            },
+            "exchangeWithStories": {
+              "lexical": 2,
+              "lexicalTwoNodes": 0,
+              "ops": 2,
+              "properties": 2,
+              "reuse": 2,
+              "structure": 2,
+              "structureTwoNodes": 0
+            },
+            "rehearsal": {
+              "lexical": 0,
+              "lexicalTwoNodes": 0,
+              "ops": 0,
+              "properties": 0,
+              "reuse": 0,
+              "structure": 0,
+              "structureTwoNodes": 0
+            },
+            "stories": {
+              "lexical": 0,
+              "lexicalTwoNodes": 0,
+              "ops": 0,
+              "properties": 0,
+              "reuse": 0,
+              "structure": 0,
+              "structureTwoNodes": 0
+            }
+          }
+        },
+        "grow": {
+          "count": 2,
+          "matched": {
+            "exchange": {
+              "lexical": 2,
+              "lexicalTwoNodes": 2,
+              "ops": 2,
+              "properties": 2,
+              "reuse": 2,
+              "structure": 2,
+              "structureTwoNodes": 2
+            },
+            "exchangeWithRehearsal": {
+              "lexical": 2,
+              "lexicalTwoNodes": 2,
+              "ops": 2,
+              "properties": 2,
+              "reuse": 2,
+              "structure": 2,
+              "structureTwoNodes": 2
+            },
+            "exchangeWithStories": {
+              "lexical": 2,
+              "lexicalTwoNodes": 2,
+              "ops": 2,
+              "properties": 2,
+              "reuse": 2,
+              "structure": 2,
+              "structureTwoNodes": 2
+            },
+            "rehearsal": {
+              "lexical": 2,
+              "lexicalTwoNodes": 0,
+              "ops": 2,
+              "properties": 2,
+              "reuse": 2,
+              "structure": 2,
+              "structureTwoNodes": 0
+            },
+            "stories": {
+              "lexical": 2,
+              "lexicalTwoNodes": 0,
+              "ops": 2,
+              "properties": 2,
+              "reuse": 2,
+              "structure": 2,
+              "structureTwoNodes": 0
+            }
+          }
+        },
+        "rename": {
+          "count": 4,
+          "matched": {
+            "exchange": {
+              "lexical": 2,
+              "lexicalTwoNodes": 0,
+              "ops": 4,
+              "properties": 4,
+              "reuse": 4,
+              "structure": 4,
+              "structureTwoNodes": 4
+            },
+            "exchangeWithRehearsal": {
+              "lexical": 2,
+              "lexicalTwoNodes": 0,
+              "ops": 4,
+              "properties": 4,
+              "reuse": 4,
+              "structure": 4,
+              "structureTwoNodes": 4
+            },
+            "exchangeWithStories": {
+              "lexical": 2,
+              "lexicalTwoNodes": 0,
+              "ops": 4,
+              "properties": 4,
+              "reuse": 4,
+              "structure": 4,
+              "structureTwoNodes": 4
+            },
+            "rehearsal": {
+              "lexical": 0,
+              "lexicalTwoNodes": 0,
+              "ops": 0,
+              "properties": 0,
+              "reuse": 0,
+              "structure": 0,
+              "structureTwoNodes": 0
+            },
+            "stories": {
+              "lexical": 0,
+              "lexicalTwoNodes": 0,
+              "ops": 0,
+              "properties": 0,
+              "reuse": 0,
+              "structure": 0,
+              "structureTwoNodes": 0
+            }
+          }
+        },
+        "shape": {
+          "count": 4,
+          "matched": {
+            "exchange": {
+              "lexical": 4,
+              "lexicalTwoNodes": 2,
+              "ops": 4,
+              "properties": 4,
+              "reuse": 4,
+              "structure": 4,
+              "structureTwoNodes": 4
+            },
+            "exchangeWithRehearsal": {
+              "lexical": 4,
+              "lexicalTwoNodes": 2,
+              "ops": 4,
+              "properties": 4,
+              "reuse": 4,
+              "structure": 4,
+              "structureTwoNodes": 4
+            },
+            "exchangeWithStories": {
+              "lexical": 4,
+              "lexicalTwoNodes": 2,
+              "ops": 4,
+              "properties": 4,
+              "reuse": 4,
+              "structure": 4,
+              "structureTwoNodes": 4
+            },
+            "rehearsal": {
+              "lexical": 4,
+              "lexicalTwoNodes": 0,
+              "ops": 4,
+              "properties": 4,
+              "reuse": 4,
+              "structure": 4,
+              "structureTwoNodes": 0
+            },
+            "stories": {
+              "lexical": 4,
+              "lexicalTwoNodes": 0,
+              "ops": 4,
+              "properties": 4,
+              "reuse": 4,
+              "structure": 4,
+              "structureTwoNodes": 0
+            }
+          }
+        },
+        "shrink": {
+          "count": 2,
+          "matched": {
+            "exchange": {
+              "lexical": 2,
+              "lexicalTwoNodes": 2,
+              "ops": 2,
+              "properties": 2,
+              "reuse": 2,
+              "structure": 2,
+              "structureTwoNodes": 2
+            },
+            "exchangeWithRehearsal": {
+              "lexical": 2,
+              "lexicalTwoNodes": 2,
+              "ops": 2,
+              "properties": 2,
+              "reuse": 2,
+              "structure": 2,
+              "structureTwoNodes": 2
+            },
+            "exchangeWithStories": {
+              "lexical": 2,
+              "lexicalTwoNodes": 2,
+              "ops": 2,
+              "properties": 2,
+              "reuse": 2,
+              "structure": 2,
+              "structureTwoNodes": 2
+            },
+            "rehearsal": {
+              "lexical": 2,
+              "lexicalTwoNodes": 0,
+              "ops": 2,
+              "properties": 2,
+              "reuse": 2,
+              "structure": 2,
+              "structureTwoNodes": 0
+            },
+            "stories": {
+              "lexical": 2,
+              "lexicalTwoNodes": 0,
+              "ops": 2,
+              "properties": 2,
+              "reuse": 2,
+              "structure": 2,
+              "structureTwoNodes": 0
+            }
+          }
+        }
+      },
+      "essential": {
+        "count": 18,
+        "matched": {
+          "exchange": {
+            "lexical": 16,
+            "lexicalTwoNodes": 6,
+            "ops": 18,
+            "properties": 18,
+            "reuse": 18,
+            "structure": 18,
+            "structureTwoNodes": 16
+          },
+          "exchangeWithRehearsal": {
+            "lexical": 16,
+            "lexicalTwoNodes": 6,
+            "ops": 18,
+            "properties": 18,
+            "reuse": 18,
+            "structure": 18,
+            "structureTwoNodes": 16
+          },
+          "exchangeWithStories": {
+            "lexical": 16,
+            "lexicalTwoNodes": 6,
+            "ops": 18,
+            "properties": 18,
+            "reuse": 18,
+            "structure": 18,
+            "structureTwoNodes": 16
+          },
+          "rehearsal": {
+            "lexical": 8,
+            "lexicalTwoNodes": 0,
+            "ops": 12,
+            "properties": 8,
+            "reuse": 8,
+            "structure": 8,
+            "structureTwoNodes": 0
+          },
+          "stories": {
+            "lexical": 8,
+            "lexicalTwoNodes": 0,
+            "ops": 12,
+            "properties": 8,
+            "reuse": 8,
+            "structure": 8,
+            "structureTwoNodes": 0
+          }
+        }
+      },
+      "essentialPatterns": {
+        "lexical": {
+          "count": 9,
+          "matched": {
+            "exchange": 8,
+            "exchangeWithRehearsal": 8,
+            "exchangeWithStories": 8,
+            "rehearsal": 4,
+            "stories": 4
+          }
+        },
+        "lexicalTwoNodes": {
+          "count": 9,
+          "matched": {
+            "exchange": 3,
+            "exchangeWithRehearsal": 3,
+            "exchangeWithStories": 3,
+            "rehearsal": 0,
+            "stories": 0
+          }
+        },
+        "ops": {
+          "count": 4,
+          "matched": {
+            "exchange": 4,
+            "exchangeWithRehearsal": 4,
+            "exchangeWithStories": 4,
+            "rehearsal": 2,
+            "stories": 2
+          }
+        },
+        "properties": {
+          "count": 6,
+          "matched": {
+            "exchange": 6,
+            "exchangeWithRehearsal": 6,
+            "exchangeWithStories": 6,
+            "rehearsal": 3,
+            "stories": 3
+          }
+        },
+        "reuse": {
+          "count": 6,
+          "matched": {
+            "exchange": 6,
+            "exchangeWithRehearsal": 6,
+            "exchangeWithStories": 6,
+            "rehearsal": 3,
+            "stories": 3
+          }
+        },
+        "structure": {
+          "count": 6,
+          "matched": {
+            "exchange": 6,
+            "exchangeWithRehearsal": 6,
+            "exchangeWithStories": 6,
+            "rehearsal": 3,
+            "stories": 3
+          }
+        },
+        "structureTwoNodes": {
+          "count": 6,
+          "matched": {
+            "exchange": 5,
+            "exchangeWithRehearsal": 5,
+            "exchangeWithStories": 5,
+            "rehearsal": 0,
+            "stories": 0
+          }
+        }
+      },
+      "goals": {
+        "count": 18,
+        "matched": {
+          "exchange": {
+            "lexical": 16,
+            "lexicalTwoNodes": 6,
+            "ops": 18,
+            "properties": 18,
+            "reuse": 18,
+            "structure": 18,
+            "structureTwoNodes": 16
+          },
+          "exchangeWithRehearsal": {
+            "lexical": 16,
+            "lexicalTwoNodes": 6,
+            "ops": 18,
+            "properties": 18,
+            "reuse": 18,
+            "structure": 18,
+            "structureTwoNodes": 16
+          },
+          "exchangeWithStories": {
+            "lexical": 16,
+            "lexicalTwoNodes": 6,
+            "ops": 18,
+            "properties": 18,
+            "reuse": 18,
+            "structure": 18,
+            "structureTwoNodes": 16
+          },
+          "rehearsal": {
+            "lexical": 8,
+            "lexicalTwoNodes": 0,
+            "ops": 12,
+            "properties": 8,
+            "reuse": 8,
+            "structure": 8,
+            "structureTwoNodes": 0
+          },
+          "stories": {
+            "lexical": 8,
+            "lexicalTwoNodes": 0,
+            "ops": 12,
+            "properties": 8,
+            "reuse": 8,
+            "structure": 8,
+            "structureTwoNodes": 0
+          }
+        }
+      }
+    }
+  },
+  "inventory": 18,
+  "projection": "53716280484c94f9cc134cd81d6c8c7438b66fd4153f7149859c21ec2a8a9048",
+  "reasons": {
+    "oneStepRedundant": 14,
+    "pair": 147,
+    "rejected": 16,
+    "sameEffectDifferentOrder": 143,
+    "single": 18,
+    "unchanged": 4
+  },
+  "records": 342
+}
