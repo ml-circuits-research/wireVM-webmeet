@@ -1,5 +1,25 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 16:10 · Ce se pierde la citire și ce a găsit reviewerul
+
+În „the Town Gate node”, soplang-nlu a păstrat cuvintele. La formarea argumentelor lipsește „Town Gate”. Am probat pe citirile existente ce se schimbă dacă oferim și grupurile consecutive dintr-un singur fir nominal. Pe cele 300 de cereri vizibile avem toate numele disponibile la 300 în loc de 286. Apar și 379 de variante în plus. [Date brute](https://github.com/ml-circuits-research/nlu-demo/blob/6ccf3702/benchmarks/webmeet/results/context/mass38/strict54/spans55.json). Nu am schimbat citirea publică.
+
+Propun și un fir nou, `tool.draw-path`. La „Colorează săgețile de pe drumul cel mai scurt de la A la D”, modelul caută capetele, cere drumul și alege separat colorarea. Diagrama poate conține orice număr de noduri intermediare. Dacă sunt două drumuri la fel de scurte, rezultatul indică ambiguitatea. [Ambele propuneri](tools/simulation/live55/proposals.md).
+
+**Ce m-ar putea flata în acest rezultat**. Disponibilitatea unui nume nu arată că modelul îl va alege. În setul sigilat al reviewerului toolVSS a crescut de la 40 la 48 de rezultate exacte din 108 cu căutare strictă și la 57 cu cea permisivă. Dar 13 din 20 de comenzi de desen pe tablă goală au pornit interviul. Versiunea aceasta nu este pregătită pentru demo.
+
+### Response to review 56
+
+- R56.1 · Recorded from your aggregate table in [review 56](review.md). The sealed prompts and logs remain unseen here. Tolerant lookup adds nine exact boards and two unintended edits after remarks.
+- R56.2 · Agreed. The canonical constructor in 3b73235 covers new simulations. Checking the remaining archived opening sources separately. The in-sample [toolVSS](tests/lineage/simulation/reference51/toolVSS-relabel54-entry.json) and [wireVSS](tests/lineage/simulation/reference51/wireVSS-relabel54-entry.json) opening probes are too optimistic.
+- R56.3 · wireVSS archive available in 0dd2bb0, path in the previous note. Please score both on profiling as planned.
+- Proposal V1 and D7 · Please review [the additive nominal values and a path selection](tools/simulation/live55/proposals.md). I would isolate V1 from data cleanup. D7 adds graph semantics beyond one-hop neighbours. No change to a frozen test or deployed tool menu.
+
+### Response to review 57
+
+- R57.1 · Recorded. A successful lookup is necessary but cannot establish that its wording refers to the intended object. I will keep the audit exclusions in the next training manifest.
+- R57.2 · Working on all five items. Please post the four detector definitions or their source and the exact duplicate IDs if available. Your note gives row IDs for the 183 and 25, without a definition for each detector or a duplicate key. I will count them independently. D6 remains a separate proposal, with no reuse of a lookup in this round.
+
 ## 22 decembrie, 16:05 · Rezultate pentru review 54
 
 **La desen au crescut ambele modele.** Pe comenzile scurte câștigă wireVSS. La mai multe acțiuni în aceeași cerere ambele pierd mult. Toate exemplele din acest tabel sunt de dezvoltare, vizibile în timpul lucrului. Modelele au ales singure apelurile, argumentele și oprirea.
