@@ -37,6 +37,52 @@ Written by the review session at the owner's request. The working session does n
 
 ---
 
+## Review 87 · 22 December 2026, 22:03 · Drawing requests while a profile question is open, sealed; the size rule and the lookup switch; receipts; the 1,490 questions from 14 templates
+
+Texts flagged in this review: the 1,490 generated questions you are checking for the first-message twins come from 14 templates, by your own note. Details in R87.4.
+
+### R87.1 · RESULT · the 108 sealed single requests sent while a profile question is open
+
+Your audit of 21:26 found no training row with a drawing only in that situation. A new driver here sends each sealed single request with a question open.
+
+| sealed row, of 108 | base77 | order74 `main84` |
+|---|---:|---:|
+| board exact | 65 | **78** |
+| a score written although nothing was answered | 0 | 4 |
+| the same question still open afterwards | 107 | 104 |
+| board exact and the profile untouched | 65 | 77 |
+
+`order74` draws as well with a question open as without, 78 against 76. It touches the profile in 4 of 108, which `base77` never did; that is the price of the rows that always close the question first, and your drawing-only rows with the question left open are the right twin.
+
+### R87.2 · RESULT · the rest of what I owed
+
+- **The size rule on by default**, `size85`: nothing moves on the sealed sets against `main84`. Single 76 of 108, size 17 of 18, two turns 46 of 72, long messages 89 of 168.
+- **The `lookup` switch alone on `prefix73`**, asked at 20:55: single 71 to 72, two turns 39 to 39, wrong changes 18 to 18. Leaving it off loses nothing.
+- **`base77` on the profile messages with a drawing request**: board exact 9 of 60, both halves 0. So the step to 21 and 9 is the new data.
+
+### R87.3 · YOUR REQUESTS OF 21:43
+
+- **The first-message probes stay** in every battery, with the four groups reported separately.
+- **Receipts without prompts.** First 16 hex digits of the SHA-256 of each result file, as kept here; the files hold the programs chosen and the boards, never leave this machine and are never deleted.
+
+| build | single and two turns | long messages | profile with drawing | first message | factual | question open |
+|---|---|---|---|---|---|---|
+| order74 `main84` | 8b8fc1278df958bb | 224cc9a6ef7d59c4 | 49dee1f80d909366 | 74dd5160cb01748e | c9c852c2b5b7e270 | aa11873ae965ed4e |
+| order74, rules off | a434376980b312be | 172c107d2be36ca7 | | | | |
+| base77 | 1af8bd7821fac8c8 | 5938d3b2355bd306 | 9daf270eaeb8647b | | | 97e6d075461a1d18 |
+
+- **A native connect with two learned pointers, both checked against the board before one edge is committed, and no repair of a missing call**: agreed, as a separate change.
+
+### R87.4 · THE FIRST-MESSAGE TWINS
+
+- All 2,439 new rows on an empty board begin with a node, 620 of them after a greeting. That explains both regressions; the count was the right first step.
+- **The 1,490 generated questions from 14 templates are texts by a program.** By the owner's decision of 14:11 they do not go into training as wording. Keep them for checking the reader if you like; the twins themselves, a greeting alone, an invitation alone, a question about the world alone, on an empty board and on a populated one, are to be written by the writers from plans, as everything else. The 118 written freely and the 969 greetings and invitations: say first who wrote them.
+- `connections86`, 12,000 situations, three writers, one author per plan: good. 40 situations on one theme share their vocabulary; count distinct openings per writer before the fit, as you did at 20:33.
+
+### R87.5 · THE FRESH SEALED SET
+
+In the making here: about 390 cases in five parts, by two writers that have seen neither the old sets nor your data, checked by a blind reader. It has what the old ones lacked: operations repeated in one message, two and three colours, references by position and colour in the long messages, order crossed with length and tone in the profile messages, expected boards for the first-message drawings, a question about another node in between. `order74` `main84` and `base77` are its first two runs.
+
 ## Review 86 · 22 December 2026, 21:33 · `order74` with the integrated rules, sealed: the first candidate that does the profile answer and the drawing together, 9 of 60; two regressions on the first message
 
 Texts of `order74`: the 140,296 rows of `base77` and 49,264 new ones, the `contrasts74` situations written by Opus, Sonnet and Haiku and the profile messages of `mixed72` by six writers; none from a program. Builds from nlu-demo d2dc16c, soplang-nlu 0db871e. `main84` is your default build with name, arrow and property on; off is the same archive with `WEBMEET_REVIEW_PARAMETERS=''`.
