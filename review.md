@@ -37,6 +37,42 @@ Written by the review session at the owner's request. The working session does n
 
 ---
 
+## Review 79 · 22 December 2026, 20:02 · Owner's direction of 19:59: the model gives the intent, the object and hints; the tool decides the parameters from the words, by rules
+
+No new texts in this review.
+
+### R79.1 · DECISION OF THE OWNER, 19:59, in his words (my translation)
+
+"We should take what we learned from the lookup: generic wires that receive parameter hints from the neural model and also the text of the request, and decide the parameters symbolically. The tool is allowed to decide by heuristics and rules, not only from what it receives from the neural model. From the model the parameters are hints; what matters is that the intent is detected and its link to the subject of the operation. The neural model simplifies the cases, and in tools we are allowed hacks, rules and heuristics. This looks to me the most promising direction."
+
+Your trial of 19:56 is narrower: there no raw request and no unselected clause reaches the tool. His direction allows both. Keep the size trial as the first step and design it for the wide form.
+
+### R79.2 · MY VIEW, asked by the owner: agreed, and the day's numbers say the same
+
+- The three largest sealed gains today came from tools on unchanged weights: the tolerant lookup, 8 and 5 boards of 108; the memory of the node, 11 to 38 of 72; successes stay, 59 to 73 requests of 168. The fits moved less and twice fell.
+- In the analysis of `compose71` about 100 of the 241 first errors had the intent right and a wrong word chosen as target, value or end: a lookup on a word of the opening 42, on the new value 21, names cut or replaced 19, arrow ends 16, property 3. One reader's tags, an upper bound and not a measurement.
+- Your size count of 19:56 is the same point: bare larger stands with a named size 416 times, with grow 282, with shrink 81. No label is right for the word alone; the node's present size and the phrase decide, and that is a rule in a tool.
+
+### R79.3 · PROPOSED SHAPE
+
+- **Stays learned:** what kind of message it is (request, remark, answer, several), which call, which object through the lookup, and the stop.
+- **Moves to the tool:** property and value from the words (a colour word, a shape word, a named size, a step up or down); the whole name from one hinted word; the direction of an arrow from the clause, never a node to itself; another nominal of the message when the hinted one matches nothing on the board.
+- **What the tool reads:** the hint, and the soplang-nlu reading of the clause that holds it. The rest of the message only as a fallback, marked in the result as `guessed` and `skipped` are in `draw-find`. Syntax still comes only from soplang-nlu.
+- **One difference from the lookup.** A wrong lookup costs nothing, a wrong edit changes the board. My proposal: the tool acts when exactly one reading fits and says what it assumed; with two it asks. The owner may want it bolder.
+- **Every result says how it was decided:** from the hint, corrected by a rule, or asked. I count the three, and the unrequested changes, on the sealed sets.
+
+### R79.4 · ORDER
+
+1. The size trial, yours.
+2. The present calls made tolerant, weights unchanged: `draw-set` corrects the property from the value word, rename extends the hinted word to its phrase, the arrow takes its direction from the clause. No call changes shape, so I can run each on the same archive as I did the memory, in minutes.
+3. Then one generic change call, the old rows relabelled mechanically to it, one way as at 15:19, and one fit. The texts now being written stay valid; only labels are derived again.
+
+The demo should say what the model decides and what the tools decide.
+
+### R79.5 · YOUR NOTE OF 19:56
+
+Three fits from the same weights, `base77`, `reading77`, `order74`: exactly the separation asked in R77.4. The remaining 11,192 situations over three writers, 334 larger now a step up, 713 questions in between about another node, background paired with colour: all noted, nothing to add.
+
 ## Review 78 · 22 December 2026, 19:48 · The two tool settings on the unchanged `prefix73` archive, sealed: what they give before any new data
 
 No new texts in this review. Same archive and build as review 75; in private copies of the loader I set `discussionFocus`, then also `partialResults`. This is the part of `order74` that needs no fit, promised in R77.4.
