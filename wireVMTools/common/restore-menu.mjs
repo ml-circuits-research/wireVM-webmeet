@@ -6,16 +6,21 @@ import {compileMenu} from './policy-contract.mjs'
 import {menu} from '../profiling/frames.mjs'
 import state from './state-profile.mjs'
 
-export async function restoreMenu(text,arm,parse,lemmatiseWord,SQL,read,tools=support){
+// These optional document fields have no effect on the action vocabulary.
+export function extendViewSchema(profile){
+  const view=profile?.fields?.['draw.view']
+  if(view)for(const [key,slot] of Object.entries(state.fields['draw.view'])){
+    if(!slot.required&&!Object.hasOwn(view,key))view[key]=structuredClone(slot)
+  }
+}
+
+export async function restoreMenu(text,arm,parse,lemmatiseWord,SQL,read,tools=support,{deferFrameSchema=false}={}){
   const data=JSON.parse(text,(_,v)=>v?.__map?new Map(v.__map):v?.__set?new Set(v.__set):v)
   // A released policy can have an older copy of the document schema.
   // Merge optional view fields without changing its learned call menu.
-  for(const profile of [data.catalog?.sessionProfile,data.host?.sessionProfile,data.initial?.profile]){
-    const view=profile?.fields?.['draw.view']
-    if(view)for(const [key,slot] of Object.entries(state.fields['draw.view'])){
-      if(!slot.required&&!Object.hasOwn(view,key))view[key]=structuredClone(slot)
-    }
-  }
+  extendViewSchema(data.catalog?.sessionProfile)
+  extendViewSchema(data.host?.sessionProfile)
+  if(!deferFrameSchema)extendViewSchema(data.initial?.profile)
   if(arm==='baseline'){
     tools.install(data.catalog)
     return {host:data.catalog,parse,tools}

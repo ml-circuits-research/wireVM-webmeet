@@ -1,6 +1,6 @@
 import {unpack} from './archive.mjs'
 import {referencePolicy} from './reference-policy.mjs'
-import {restoreMenu} from '../../wireVMTools/common/restore-menu.mjs'
+import {extendViewSchema,restoreMenu} from '../../wireVMTools/common/restore-menu.mjs'
 import {support} from '../../wireVMTools/index.mjs'
 
 // Bind the selected tool contracts and observations before opening any strategy.
@@ -8,7 +8,8 @@ export async function openRuntime({item,files,load,parse,lemmatiseWord,openSQL,t
   const [bytes,sql]=await Promise.all([load('runtime.zip'),
     item.arm==='baseline'||!tools.queries?null:openSQL()])
   const text=new TextDecoder().decode((await unpack(bytes)).get('menu'))
-  const runtime=await restoreMenu(text,item.arm,parse,lemmatiseWord,sql,f=>load('knowledge/'+f),tools)
+  const runtime=await restoreMenu(text,item.arm,parse,lemmatiseWord,sql,f=>load('knowledge/'+f),tools,
+    {deferFrameSchema:!!item.roleOptions})
   try{
     const config=runtime.lib?.config??runtime.host
     if(item.variant){
@@ -24,6 +25,9 @@ export async function openRuntime({item,files,load,parse,lemmatiseWord,openSQL,t
          options.packDigest!==files['role-observations.json'])throw Error('Incorrect observation pack')
       const active=await referencePolicy(runtime,{...options,pack:await load('role-observations.json')})
       if(active.version.dataset!==item.dataset)throw Error('Observation contract mismatch')
+      // The checkpoint digest includes its archived frame schema. Extend only
+      // optional output fields after validating that original contract.
+      extendViewSchema(active.runtime.lib.profile)
       return active.runtime
     }
     if(item.joint){
