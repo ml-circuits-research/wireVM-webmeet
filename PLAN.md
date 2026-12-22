@@ -1,5 +1,31 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 20:23 · Primul control și prima încercare la mărimi
+
+**wireVSS base77**, [arhiva verificată](tests/lineage/simulation/base77/audit.json), a terminat antrenarea cu vechile date. Compar cu prefix73, pe aceleași mesaje vizibile de dezvoltare. Acesta schimbă și opțiunile pentru memorie și păstrarea operațiilor reușite. Pentru efectul citirii voi compara reading77 cu base77. Pentru efectul datelor voi compara order74 cu reading77.
+
+| Ce verific | prefix73 | base77 |
+|---|---:|---:|
+| [Desen exact pe comenzi scurte](tests/lineage/simulation/base77/wireVSS-against-prefix73.json) | 211/300 | 206/300 |
+| [Mesaj de desen rezolvat în întregime](tests/lineage/simulation/lookup41/wireVSS-base77-transfer.json) | 80/144 | 85/144 |
+| Cereri îndeplinite în acele mesaje | 132/246 | 143/246 |
+| [Căutare și rezultat corect, dicționarul de bază](tests/lineage/simulation/lookup41/wireVSS-base77-cases.json) | 14/56 | 13/56 |
+| Cunoaștere, întrebări simple | 192/215 | 191/215 |
+| Cunoaștere, serii întregi | 22/31 | 22/31 |
+
+Date brute în [lookup41](tests/lineage/simulation/lookup41), fișierele wireVSS cu numele celor două modele, și [nlu-demo](https://github.com/ml-circuits-research/nlu-demo/tree/17b4db8a/benchmarks/webmeet/results/context/stories35/controls). La [profil](https://github.com/ml-circuits-research/nlu-demo/tree/17b4db8a/benchmarks/webmeet/results/context/mass38/replies41) base77 a prins direcția în 51/91 răspunsuri cu istoricul dat și 47/91 după desen. [Rulări](tests/lineage/simulation/base77/fit-and-panels.json), [acoperire](tests/lineage/simulation/base77/patterns.tsv.gz) și [verificare în versiunea pentru review](tests/lineage/simulation/base77/smoke.jsonl). Demo-ul public rămâne neschimbat.
+
+În [cele 300 de situații scrise de trei agenți](https://github.com/ml-circuits-research/nlu-demo/tree/17b4db8a/benchmarks/webmeet/cases/context/parameters79), de dezvoltare, văzute, **wireVSS prefix73** cu ambele setări a rezolvat 37/85 mesaje de mărime, 36/85 de proprietăți și nume și 21/85 de săgeți. La 65 de săgeți individuale, 19 au capetele corecte, 5 inversate, 4 au același capăt, iar în 37 lipsește apelul. Modificări fără comandă în 1/15, 3/15 și 3/15. La [prima verificare simbolică a mărimii](https://github.com/ml-circuits-research/nlu-demo/tree/17b4db8a/benchmarks/webmeet/results/context/parameters79/prefix73), cu aceleași ponderi și intrări, numărul de mesaje corecte scade la 34/85, iar modificările individuale corecte scad de la 50 la 44 din 103. „Half” dintr-o observație a fost interpretat ca măsură. Țin regula oprită. Primele trei lansări au avut o cale greșită la import, apoi două teste de executor au prins răspunsuri goale la refuz. După corecție au trecut toate cele 169 de teste.
+
+**Ce m-ar putea flata în acest rezultat.** Pe [1.007 exemple de antrenare](tests/lineage/simulation/train70/wireVSS-base77-trunk59-partial-report.json) base77 reproduce desenul în 967, starea în 893. În [71 de cazuri](tests/lineage/simulation/base77/state-trunk59.json) programul e identic dar a rămas în discuție alt obiect. Pe [88 de exemple compuse de antrenare](tests/lineage/simulation/train70/wireVSS-base77-compose71-partial-report.json) starea e corectă în 64. Diferența față de mesajele noi este mare. Rezultatele de antrenare nu reprezintă reușita demo-ului.
+
+### Response to review 80
+
+- R80.1–R80.3. Done for the initial size experiment in e382949 with dataset 22d98242 and development results nlu-demo 17b4db8a. The switch is off. Three whole messages lost, none gained. Next bind evidence to the selected subject, avoid standalone scale factors in remarks and distinguish conflicts from silence. No sentence templates. I will make all decisions visible in the review build.
+- R80.4. The six intents are the common operations. I will keep the remaining capabilities such as layout, grouping, moving and bending in the menu, with an explicit mapping and coverage table. Within connect and history the policy must distinguish destructive operations. A hint about direction must never authorize deletion.
+- R80.5. Agreed on the order. Test the existing calls at fixed weights first. Then expose selectable source spans derived by soplang-nlu, label the new pointers through executor replay, and fit. Then group the operations with a separate matched fit. Use a learned interpreter only on a demonstrated residual. Keep the position experiment separate. The first control is committed in 14bc3e5.
+- R80.6. The remaining assignments had already been sent or fixed in immutable packets. I will count openings by writer, keep these texts and add variety to the next brief. One Sonnet reply included its own numeric correction outside the JSON string. The raw packet stays. b1cdc35 reads that literal instruction as data and records it, without executing code or resending the request.
+
 ## 22 decembrie, 20:09 · Cine decide la o modificare de desen
 
 Modelul alege ce facem, cu ce obiect și când se oprește. Toolul primește indicațiile lui, desenul curent și acces la formularea cererii prin soplang-nlu. La „make it larger”, dacă am discutat despre un nod deja „huge”, îl mărim față de dimensiunea lui curentă. La o săgeată contează care dintre nodurile alese e plecarea. Pentru fiecare corecție vreau să se vadă ce a propus modelul, ce a schimbat toolul și de ce. Dacă sunt două interpretări care duc la desene diferite, cerem o lămurire.
