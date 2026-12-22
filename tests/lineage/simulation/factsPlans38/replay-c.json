@@ -1,0 +1,18 @@
+{
+  "round": "c",
+  "readerHash": "23342f01014c631b3e9fc6275711ea44344f70e47f6b5e6bf7aa76facdc66f1c",
+  "menu": "3d28ebd6e653fa402a98ebd0df70f3391049d240884c293cdcb724beb066e043",
+  "plans": "ed8f5d0fc6e25c03445bbaff364c2fc39d5d4f073ad0372177126573bc098062",
+  "inputs": "7e66949433f0c099d2ab98e60686b643d274aa855cef62ba3fc0f851ffcbf255",
+  "typedProof": "1d2a644b7fa4f63d56953c5dc970710f1efa59c80752a8bb08d2e25a3a8839de",
+  "attempts": "d4c106a3557632b1511a27447fc0891d9c963648a53616d124b30abfae7292f2",
+  "authors": [
+    {
+      "i": 0,
+      "sha256": "2fc7da663b396d335486de95dbb4971520e4f1032a9f04d7888c73317f240631",
+      "model": "claude-opus-5-5"
+    }
+  ],
+  "complete": 2,
+  "incomplete": []
+}

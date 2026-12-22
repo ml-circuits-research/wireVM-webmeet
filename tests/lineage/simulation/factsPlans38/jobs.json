@@ -1,0 +1,26 @@
+{
+  "launcher": "pworker",
+  "kind": "job",
+  "actor": "Claude Code subscription, no API environment credentials, no tools",
+  "reader": "published soplang-nlu rVSS",
+  "teacher": "actual typed executor, input4, no VSS weight or policy prediction",
+  "typedProof": "gpu-cfb582bda7a9",
+  "queryProof": "gpu-943c30ab9acc",
+  "rounds": [
+    {
+      "round": "a",
+      "authorByPartModuloFour": ["gpu-4c04214f3c06", "gpu-399bfd8c6d51", "gpu-de5c6594904f", "gpu-e92a16adc99d"],
+      "replay": "gpu-9417bee08175"
+    },
+    {
+      "round": "b",
+      "authorByPartModuloFour": ["gpu-18266949196a", "gpu-bcfa02805202", "gpu-da08c13d88f6", "gpu-0c0e7069feba"],
+      "replay": "gpu-d781c5e08a07"
+    },
+    {
+      "round": "c",
+      "authorByPartModuloFour": ["gpu-5658ac342e58"],
+      "replay": "gpu-5658ac342e58"
+    }
+  ]
+}

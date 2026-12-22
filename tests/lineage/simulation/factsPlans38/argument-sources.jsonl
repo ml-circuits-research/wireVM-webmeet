@@ -1,0 +1,65 @@
+{"operation":"tool.frame-set","slot":"subject","source":"party.user","train":96,"development":0}
+{"operation":"tool.frame-set","slot":"field","source":"field.name","train":48,"development":16}
+{"operation":"tool.frame-set","slot":"act","source":"act.write","train":192,"development":24}
+{"operation":"tool.frame-set","slot":"value","source":"current literal","train":208,"development":24}
+{"operation":"tool.frame-set","slot":"field","source":"field.city","train":24,"development":0}
+{"operation":"tool.frame-lookup","slot":"subject","source":"party.user","train":32,"development":0}
+{"operation":"tool.frame-lookup","slot":"field","source":"field.name","train":18,"development":0}
+{"operation":"tool.dialog-report","slot":"finding","source":"earlier result","train":136,"development":8}
+{"operation":"tool.frame-confirm","slot":"subject","source":"party.user","train":16,"development":0}
+{"operation":"tool.frame-confirm","slot":"field","source":"field.city","train":16,"development":0}
+{"operation":"tool.frame-confirm","slot":"value","source":"current literal","train":16,"development":0}
+{"operation":"tool.frame-set","slot":"field","source":"field.hobby","train":32,"development":0}
+{"operation":"tool.frame-set","slot":"act","source":"act.correct","train":8,"development":0}
+{"operation":"tool.frame-lookup","slot":"field","source":"field.hobby","train":11,"development":0}
+{"operation":"tool.frame-address","slot":"subject","source":"party.user","train":24,"development":0}
+{"operation":"tool.frame-address","slot":"field","source":"field.city","train":9,"development":0}
+{"operation":"tool.dialog-ask","slot":"address","source":"earlier result","train":8,"development":8}
+{"operation":"tool.dialog-pending","slot":"source","source":"current turn","train":8,"development":8}
+{"operation":"tool.frame-update","slot":"address","source":"earlier result","train":16,"development":8}
+{"operation":"tool.frame-update","slot":"act","source":"act.write","train":8,"development":8}
+{"operation":"tool.frame-update","slot":"value","source":"current literal","train":16,"development":8}
+{"operation":"tool.frame-get","slot":"address","source":"earlier result","train":16,"development":0}
+{"operation":"tool.frame-update","slot":"act","source":"act.correct","train":8,"development":0}
+{"operation":"tool.frame-lookup","slot":"field","source":"field.city","train":19,"development":0}
+{"operation":"tool.frame-address","slot":"field","source":"field.hobby","train":9,"development":0}
+{"operation":"tool.frame-address","slot":"field","source":"field.name","train":6,"development":0}
+{"operation":"tool.frame-link","slot":"parent","source":"party.user","train":64,"development":8}
+{"operation":"tool.frame-link","slot":"relation","source":"relation.role","train":64,"development":16}
+{"operation":"tool.frame-link","slot":"role","source":"current literal","train":64,"development":16}
+{"operation":"tool.frame-link","slot":"kind","source":"kind.person","train":40,"development":8}
+{"operation":"tool.frame-set","slot":"subject","source":"earlier result","train":112,"development":24}
+{"operation":"tool.frame-set","slot":"field","source":"field.work","train":16,"development":0}
+{"operation":"tool.frame-find","slot":"field","source":"field.name","train":64,"development":24}
+{"operation":"tool.frame-find","slot":"value","source":"current literal","train":64,"development":24}
+{"operation":"tool.frame-lookup","slot":"subject","source":"earlier result","train":64,"development":0}
+{"operation":"tool.frame-lookup","slot":"field","source":"field.work","train":16,"development":0}
+{"operation":"tool.dialog-resolve","slot":"mention","source":"current literal","train":24,"development":0}
+{"operation":"tool.identity-also","slot":"subject","source":"earlier result","train":8,"development":0}
+{"operation":"tool.identity-also","slot":"parent","source":"party.user","train":8,"development":0}
+{"operation":"tool.identity-also","slot":"role","source":"current literal","train":8,"development":0}
+{"operation":"tool.frame-link","slot":"kind","source":"fresh.person","train":8,"development":0}
+{"operation":"tool.dialog-pick","slot":"choice","source":"current literal","train":8,"development":0}
+{"operation":"tool.identity-except","slot":"choice","source":"current literal","train":8,"development":0}
+{"operation":"tool.frame-link","slot":"kind","source":"kind.animal","train":8,"development":8}
+{"operation":"tool.frame-set","slot":"field","source":"field.colour","train":16,"development":0}
+{"operation":"tool.dialog-owner","slot":"subject","source":"earlier result","train":8,"development":8}
+{"operation":"tool.frame-set","slot":"act","source":"act.deny","train":8,"development":0}
+{"operation":"tool.frame-lookup","slot":"field","source":"field.colour","train":8,"development":0}
+{"operation":"tool.frame-link","slot":"kind","source":"kind.event","train":8,"development":0}
+{"operation":"tool.frame-set","slot":"field","source":"field.time","train":8,"development":0}
+{"operation":"tool.frame-set","slot":"field","source":"field.place","train":8,"development":0}
+{"operation":"tool.frame-set","slot":"field","source":"field.companion","train":8,"development":0}
+{"operation":"tool.frame-set","slot":"field","source":"field.cause","train":8,"development":0}
+{"operation":"tool.frame-lookup","slot":"field","source":"field.time","train":8,"development":0}
+{"operation":"tool.frame-lookup","slot":"field","source":"field.place","train":8,"development":0}
+{"operation":"tool.frame-set","slot":"field","source":"field.age","train":8,"development":0}
+{"operation":"tool.frame-set","slot":"field","source":"field.feeling","train":8,"development":0}
+{"operation":"tool.frame-set","slot":"field","source":"field.goal","train":8,"development":0}
+{"operation":"tool.frame-set","slot":"field","source":"field.activity","train":8,"development":0}
+{"operation":"tool.frame-set","slot":"field","source":"field.likes","train":8,"development":0}
+{"operation":"tool.frame-lookup","slot":"field","source":"field.activity","train":8,"development":0}
+{"operation":"tool.frame-link","slot":"parent","source":"earlier result","train":0,"development":8}
+{"operation":"tool.frame-set","slot":"field","source":"field.type","train":0,"development":8}
+{"operation":"tool.frame-address","slot":"subject","source":"earlier result","train":0,"development":8}
+{"operation":"tool.frame-address","slot":"field","source":"field.colour","train":0,"development":8}

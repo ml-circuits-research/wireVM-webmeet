@@ -46,7 +46,8 @@ function emit(parts){
   }))
   assert(ids.length>=10&&ids.length<=20)
   assert(new Set(parts.map(t=>t.s.split)).size===1)
-  jobs.push({i:jobs.length,ids,body:{system,messages:[{role:'user',content:JSON.stringify(body)}]}})
+  const reminder=tag==='a'?'':' Keep each lowercase required word inside a sentence and lowercase, even when the word is a short answer. Include its exact spelling on every turn where required, including corrections. Never put an apostrophe or a hyphen on a required term. Use compact uncomplicated language and return a SINGLE JSON object for the entire packet.'
+  jobs.push({i:jobs.length,ids,body:{system:system+reminder,messages:[{role:'user',content:JSON.stringify(body)}]}})
 }
 if(tag==='a'){
   // Keep development writers separate and never interleave train and development worlds.
