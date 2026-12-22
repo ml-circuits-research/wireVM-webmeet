@@ -89,8 +89,8 @@ export function edit(action,objects=[],names=[],value){
   else calls.push(tool('set',{target,property:'p.'+action,value:literal(value)}))
   return {intent:{action,...value!==undefined?{value}:{}},hints,calls}
 }
-export function verify(runtime,scene,turns){
-  let s=start(scene)
+export function verify(runtime,scene,turns,focus=''){
+  let s={...start(scene),focus}
   const trail=[]
   for(const intents of turns){
     const values=new Set(intents.flatMap(t=>[...t.hints.map(h=>h.phrase),t.intent.value].filter(Boolean)))

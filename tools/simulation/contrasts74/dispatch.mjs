@@ -35,6 +35,30 @@ export function reserve(path,record){
 export function beforeWriting(campaign,packet){
   assert(campaign!=='opuscontrast74','Dispatch closed after reserved packets. Unsent items require a disjoint reassignment ledger.')
   assert(!/(?:mix(?:ed|dev|fill|catch)72|60)$/.test(campaign),'Archived shared assignments are read only')
+  if(campaign.endsWith('contrast86')){
+    const root='../connections86/'
+    const index=load(root+'assignments.jsonl'),order=load(root+'order.jsonl')
+    const [summary]=load(root+'allocation.json')
+    const batches={}
+    for(const c of new Set(index.map(row=>row.campaign))){
+      assert(['sonnetcontrast86','haikucontrast86','opuscontrast86'].includes(c))
+      const base='subscription/'+c+'/'
+      const [entry]=load(base+'allocation.json')
+      const items=load(base+'inputs.jsonl')
+      assert.equal(entry.plans,summary.sha256)
+      assert.equal(entry.inputs,digest(items))
+      assert.equal(entry.order,digest(order))
+      assert.equal(entry.index,digest(index))
+      batches[c]=items
+    }
+    assert.equal(validateAssignments(batches,index),summary.count)
+    assert.deepEqual(batches[campaign][packet.i],packet)
+    const group=order.findIndex(t=>t.campaign===campaign&&t.part===packet.i)
+    assert(group>=0&&order[group].request===digest(packet))
+    reserve(file('subscription/'+campaign+'/sent-'+packet.i+'.json'),
+      {campaign,group,i:packet.i,packet:digest(packet),index:digest(index)})
+    return
+  }
   if(campaign.endsWith('contrast77')){
     const top='../contrasts74/revision77/'
     const [proof]=load(top+'allocation.json')
