@@ -1,0 +1,27 @@
+{
+  "mode": "wireVSS",
+  "weights": "06a1a4c6eefc7e482daf99d73233dc59b7167d4e2141f26af8629a53bd34e5a9",
+  "cache": "c07ae536d564995e7ea2d3d155fa6f271d511e70a4fb9b71026d63ee25ef4bcf",
+  "control": "e02b9afa7e6205e2a03de9408429dd7fa36a6c8b49c027454935cf1a8cee4878",
+  "replyReader": "fc79a9eda629c34bbd497400a213bc8040f6e8be6b82ff4a6b9e87a91fe06399",
+  "raw": "783be33abd6869da6e9819b1ed35f21560ddd1aa06d9db27871e5f4f8aeedf3a",
+  "n": 300,
+  "withSpans": 207,
+  "withoutSpans": 211,
+  "gained": [
+    "clutter-044",
+    "clutter-119",
+    "clutter-137",
+    "clutter-175"
+  ],
+  "lost": [
+    "clutter-017",
+    "clutter-047",
+    "clutter-128",
+    "clutter-187",
+    "clutter-193",
+    "clutter-214",
+    "clutter-256",
+    "clutter-293"
+  ]
+}

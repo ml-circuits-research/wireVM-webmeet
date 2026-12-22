@@ -1,0 +1,31 @@
+{
+  "mode": "toolVSS",
+  "weights": "d78269447645c2388e5d1ed324320af55ebdbe5da5d27473f6cf6fb148b1ae90",
+  "cache": "c07ae536d564995e7ea2d3d155fa6f271d511e70a4fb9b71026d63ee25ef4bcf",
+  "control": "054f1311ab8ee1462644129251e1340cecd0eec6dea247c8784a8c8e2c7b4286",
+  "replyReader": "fc79a9eda629c34bbd497400a213bc8040f6e8be6b82ff4a6b9e87a91fe06399",
+  "raw": "230938ac954f52ca4351bd0769cf1696a5713e2ea851bbdcc0ec7cb3d462017d",
+  "n": 300,
+  "withSpans": 145,
+  "withoutSpans": 151,
+  "gained": [
+    "clutter-019",
+    "clutter-119",
+    "clutter-137",
+    "clutter-180",
+    "clutter-294"
+  ],
+  "lost": [
+    "clutter-013",
+    "clutter-038",
+    "clutter-039",
+    "clutter-071",
+    "clutter-092",
+    "clutter-118",
+    "clutter-125",
+    "clutter-164",
+    "clutter-171",
+    "clutter-175",
+    "clutter-239"
+  ]
+}

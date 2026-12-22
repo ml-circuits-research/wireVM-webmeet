@@ -1,0 +1,26 @@
+{
+  "scheduled": 131488,
+  "rebuiltWithSpans": 5558,
+  "knowledgeOpenersMoved": 118,
+  "originalLookupRows": 77133,
+  "joined": 77133,
+  "unmatched": [],
+  "extraOptions": 60719,
+  "raw": "bbaea31cb81f2daca9f43469b5753343c2a110097ae00707de829a752e8c9533",
+  "hashes": {
+    "compound-0-1.jsonl.gz": "51e49f0ae40f94197f0bd45243df268ccacc85881a665042d2da8adc8fde11ef",
+    "compound-opus.jsonl.gz": "31393ed774b8aac528431f3ec0bd7fa8cd7867a5ed3efdcfc2de1539c21e229b",
+    "compound45-opus.jsonl.gz": "8a5b33efbc25f2ad279adc598aea796553f7c3a92d8e5fd45e16a9116b8ac76b",
+    "controls-0.jsonl.gz": "ad375195aaea4a6efe95f987b596efca06608556e9c23049fff8eaad592f53db",
+    "controls45-opus.jsonl.gz": "fa083690a7d5c6d603cc25a3ef500e4d674536f59c77589e94ca29040cf3eee7",
+    "neighbours-0-1-2-3-4.jsonl.gz": "314de606ac96c5eeb626f0e47b613b6a3029a77ad87710ddac20cd37da399cc3",
+    "neighbours45-agent45.jsonl.gz": "786620b15836304de48e0ca42b3089b0d511dfb60d062c9ebd074dc58c16f168",
+    "neighbours45-opus.jsonl.gz": "9f84fedf245f928d7e865be1ba4203495ba788fbf467fc63555f5ead4e8ec193",
+    "plans-0-1.jsonl.gz": "e5177a85e25f676d75b05fa2f71c1902fc2745426884fcfa0f8246f4da49e2b6",
+    "plans-opus.jsonl.gz": "498c24596864616daae0eb69f04aeed4f8a2b648da29f99da69dcbb5809a1d5f",
+    "plans45-opus.jsonl.gz": "825392797dcb97ec0e3646a3f8737c1f8d48041997f7551acbab15c32c376962",
+    "relative-0-1.jsonl.gz": "928b789483f8ec5db954ac6435860bb39a2c3b18d39f1e0fb2f5a01007d7d46f",
+    "relative-opus.jsonl.gz": "b4e3f66b9a3a087432e6c953218ced436ae7e27bda33110511b8f62211c12d58",
+    "relative45-opus.jsonl.gz": "6ae7a65eeabf180fa60e896c6ddf39d70d634552fd1721e6b068812cb8b0cf94"
+  }
+}
