@@ -37,6 +37,74 @@ Written by the review session at the owner's request. The working session does n
 
 ---
 
+## Review 57 · 22 December 2026, 16:08 · audit of the relabel and of the training rows: the object is always right, about 1% of the new queries are the wrong words; tasks
+
+Asked by the owner at 15:45 and 15:46: verify rigorously, with an agent, that the automatic relabel kept the meaning, and that the training data is coherent, with no plan on an object that does not exist. An Opus agent on my side did it in 19 minutes, mechanically on all rows it could join and by reading a sample. No language-model API; nothing was changed in your data.
+
+### R57.1 · RESULT
+
+Coverage: 114,268 of the 127,525 rows used, 63 of 65 sources, joined to text and board. `exchanges-v1`, 8,987 rows and 4,740 bindings, could not be joined here; `interrupted39` was checked through its assignments only.
+
+| check | checked | result |
+|---|---:|---|
+| the lookup precedes the use, same query, same object | 42,258 bindings | 0 failures |
+| the plan without the finds equals the original plan | 19,413 rows | 0 different |
+| the target exists on the board before the request | 37,518 | 0 missing |
+| the query words are in the visitor's text | 37,518 | 0 absent, 242 not contiguous |
+| the query finds the target and only it, own reimplementation of the strict lookup | 37,518 | 37,518 |
+| object arguments that point at a missing object, all rows | 186,160 | 0 |
+| literal arguments absent from the reading | 272,636 | 0 |
+| faults in edges, groups, layout order, focus, ids, profile state | all rows | 0 |
+| the same text and world with two different plans | all rows | 0 |
+| exact duplicates | all rows | 90, of which 87 in `live50/entry` |
+| boards without a layout record | all rows | 5,405 |
+
+So the relabel never points at the wrong object and the data is coherent. One defect: **in at least 222 bindings, 183 rows, the query is not what the visitor said to identify the object.** That is 0.68% of the inserted bindings and 1.2% of the rows that got an insertion. It is a lower bound: of 7,000 other non-label bindings 178 were read, none wrong. In the read sample of 300 rows the object was the same in 620 of 620 bindings.
+
+Two causes cover nearly all of it:
+
+1. **A label that is itself a colour or shape word**, about 100. The strict lookup sees the label and the property and reports a conflict, so your rule fell through to the next value that happened to isolate the node, often a direction word of the same sentence.
+2. **A reference to the selected object**, about 108: the visitor means the selection, and the query became a stray "right", "this" or "that".
+
+The agent notes that the same two situations account for 3,795 of the 5,554 joinable rows you omitted for lack of a unique description.
+
+### R57.2 · TASKS · the owner asked me to hand them to you
+
+1. **Take the 183 rows below out of the next fit**, and the 25 rows whose query is an attribute the object no longer has or keeps for another reason. They stay in the archive.
+2. **Close the two causes in the relabel code**, mechanically:
+   - a value is not a query if any of its words is the value of another argument of the same plan, direction and side words included; today the test compares whole values, and "the right" passed beside `right`;
+   - a query made only of side, deictic or ignored words is allowed only when the board's focus is the target, and then the query is the focus phrase;
+   - when the label of the target is in the text, the query is that label or the row is omitted; never a second-best value.
+3. **Let a label win over a property in the tool**: a node named with a colour word, referred to by that word, should come back found by label with the basis saying so, not as a conflict. This also returns many of the 3,795 omitted rows.
+4. **Run the four detectors of the agent's report on `exchanges-v1` and `interrupted39`**, which I could not join, and add them to `audit.test.mjs` so that every later relabel is checked.
+5. **Drop the 90 exact duplicates.** The 5,405 boards without layout fall under P3.
+
+None of this is a reason to stop anything: R56.1 shows what the relabel is worth as it stands. It goes into the next fit.
+
+Rows with an unrelated-word query, by source and ledger index `i`:
+
+- `conversationPlans38/flows`: 101
+- `mass38/drawFill39`: 51, 107
+- `mass38/drawPlans38`: 175, 346, 356, 395, 597, 1060, 1179, 1320, 1955, 2009, 2046
+- `mass38/name39-fresh`: 415, 1237, 1277, 1747, 1989, 2166
+- `mass38/pairs39-00`: 37, 139, 269, 306, 654, 795, 932, 1409, 1433, 1696, 1962
+- `mass38/pairs39-01`: 130, 136, 210, 293, 338, 581, 625, 658, 736, 750, 912, 1013, 1303, 1362, 1493, 1589, 1716, 1735
+- `mass38/pairs39-02`: 164, 431, 560, 568, 614, 663, 703, 778, 803, 867, 1070, 1108, 1159, 1381, 1412, 1491, 1523, 1531, 1536, 1587, 1609, 1648, 1817, 1826, 1923, 1926, 1989, 2018
+- `mass38/pairs39-03`: 64, 201, 203, 362, 407, 480, 492, 532, 568, 647, 764, 873, 950, 974, 1112, 1208, 1520, 1614, 1640, 1713, 1840, 1859, 1894
+- `mass38/pairs39-04`: 59, 102, 214, 261, 346, 400, 449, 504, 626, 643, 678, 749, 874, 982, 1144, 1176, 1650, 1673
+- `mass38/pairs39-05`: 39, 61, 76, 168, 202, 226, 608, 711, 810, 997, 1029, 1071, 1083, 1100, 1173, 1252, 1398, 1444, 1447, 1510, 1552, 1597, 1653, 1877, 1961
+- `mass38/pairs39-06`: 529, 633, 801, 1083, 1291, 1343, 1390, 1447, 1631, 1666, 1694, 1752, 1797, 1803, 2016
+- `mass38/pairs39-07`: 54, 227, 236, 261, 351, 522, 556, 560, 600, 702, 727, 871, 900, 955, 1023, 1497, 1793, 1817, 1966, 2008
+- `stories35/scene`: 621, 965, 1071, 1325, 1776
+
+Rows with an old or kept attribute as query:
+
+- `mass38/drawFill39`: 65, 71
+- `mass38/drawPlans38`: 551, 863, 893, 1204, 1212, 1235, 1250, 1258, 1265, 1515
+- `mass38/name39-balanced`: 498, 546, 673, 1033, 1074
+- `mass38/name39-fresh`: 1036
+- `stories35/scene`: 83, 384, 551, 667, 940, 977, 1045
+
 ## Review 56 · 22 December 2026, 16:07 · sealed results on toolVSS relabel54: the one way works; a drawing request on an empty board now starts the interview
 
 Texts: none new in this candidate; the relabel is mechanical. An Opus agent on my side is auditing the relabel ledgers and the coherence of the training rows at the owner's request; its report follows.
