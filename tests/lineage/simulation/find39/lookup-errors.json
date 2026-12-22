@@ -1,0 +1,312 @@
+{
+  "toolVSS": {
+    "joint": {
+      "decisions": "67b381da6c00b251474f607deda2a455b2d58cd1eddf4b8cfea28a46072c6327",
+      "target": {
+        "cases": 154,
+        "autonomousLookup": 1,
+        "autonomousBoard": 20,
+        "givenLookupBoardAndStop": 43
+      },
+      "arrows": {
+        "cases": 40,
+        "autonomousLookup": 30,
+        "autonomousBoard": 10,
+        "givenLookupBoardAndStop": 10,
+        "editGivenLookup": {
+          "exact": 10,
+          "wrongOperation": 0,
+          "namedEndpointWrong": 24,
+          "queriedEndpointWrong": 0,
+          "reversed": 0,
+          "bothWrong": 6
+        }
+      },
+      "from": {
+        "cases": 20,
+        "autonomousLookup": 16,
+        "autonomousBoard": 7,
+        "givenLookupBoardAndStop": 7,
+        "editGivenLookup": {
+          "exact": 7,
+          "wrongOperation": 0,
+          "namedEndpointWrong": 9,
+          "queriedEndpointWrong": 0,
+          "reversed": 0,
+          "bothWrong": 4
+        }
+      },
+      "to": {
+        "cases": 20,
+        "autonomousLookup": 14,
+        "autonomousBoard": 3,
+        "givenLookupBoardAndStop": 3,
+        "editGivenLookup": {
+          "exact": 3,
+          "wrongOperation": 0,
+          "namedEndpointWrong": 15,
+          "queriedEndpointWrong": 0,
+          "reversed": 0,
+          "bothWrong": 2
+        }
+      }
+    },
+    "query": {
+      "decisions": "0678ffd70ce76b7d8a803102d8a3428fd8a8a83ecbfd340ba08e2fa0b4451323",
+      "target": {
+        "cases": 154,
+        "autonomousLookup": 46,
+        "autonomousBoard": 56,
+        "givenLookupBoardAndStop": 124
+      },
+      "arrows": {
+        "cases": 40,
+        "autonomousLookup": 37,
+        "autonomousBoard": 13,
+        "givenLookupBoardAndStop": 13,
+        "editGivenLookup": {
+          "exact": 13,
+          "wrongOperation": 0,
+          "namedEndpointWrong": 20,
+          "queriedEndpointWrong": 0,
+          "reversed": 1,
+          "bothWrong": 6
+        }
+      },
+      "from": {
+        "cases": 20,
+        "autonomousLookup": 19,
+        "autonomousBoard": 9,
+        "givenLookupBoardAndStop": 9,
+        "editGivenLookup": {
+          "exact": 9,
+          "wrongOperation": 0,
+          "namedEndpointWrong": 11,
+          "queriedEndpointWrong": 0,
+          "reversed": 0,
+          "bothWrong": 0
+        }
+      },
+      "to": {
+        "cases": 20,
+        "autonomousLookup": 18,
+        "autonomousBoard": 4,
+        "givenLookupBoardAndStop": 4,
+        "editGivenLookup": {
+          "exact": 4,
+          "wrongOperation": 0,
+          "namedEndpointWrong": 9,
+          "queriedEndpointWrong": 0,
+          "reversed": 1,
+          "bothWrong": 6
+        }
+      }
+    },
+    "pairs": {
+      "decisions": "d14f8f3cd1470147980210d00fc941f04bed36044a1503354ffc0a91f32e8231",
+      "target": {
+        "cases": 154,
+        "autonomousLookup": 127,
+        "autonomousBoard": 124,
+        "givenLookupBoardAndStop": 139
+      },
+      "arrows": {
+        "cases": 40,
+        "autonomousLookup": 35,
+        "autonomousBoard": 16,
+        "givenLookupBoardAndStop": 17,
+        "editGivenLookup": {
+          "exact": 17,
+          "wrongOperation": 0,
+          "namedEndpointWrong": 20,
+          "queriedEndpointWrong": 0,
+          "reversed": 1,
+          "bothWrong": 2
+        }
+      },
+      "from": {
+        "cases": 20,
+        "autonomousLookup": 18,
+        "autonomousBoard": 10,
+        "givenLookupBoardAndStop": 10,
+        "editGivenLookup": {
+          "exact": 10,
+          "wrongOperation": 0,
+          "namedEndpointWrong": 10,
+          "queriedEndpointWrong": 0,
+          "reversed": 0,
+          "bothWrong": 0
+        }
+      },
+      "to": {
+        "cases": 20,
+        "autonomousLookup": 17,
+        "autonomousBoard": 6,
+        "givenLookupBoardAndStop": 7,
+        "editGivenLookup": {
+          "exact": 7,
+          "wrongOperation": 0,
+          "namedEndpointWrong": 10,
+          "queriedEndpointWrong": 0,
+          "reversed": 1,
+          "bothWrong": 2
+        }
+      }
+    }
+  },
+  "wireVSS": {
+    "joint": {
+      "decisions": "20aea3f9c756b8722ee16c0cf3cdcfc5171a1ba657cffd75cf3f7151a76d5604",
+      "target": {
+        "cases": 154,
+        "autonomousLookup": 1,
+        "autonomousBoard": 14,
+        "givenLookupBoardAndStop": 7
+      },
+      "arrows": {
+        "cases": 40,
+        "autonomousLookup": 19,
+        "autonomousBoard": 5,
+        "givenLookupBoardAndStop": 13,
+        "editGivenLookup": {
+          "exact": 13,
+          "wrongOperation": 4,
+          "namedEndpointWrong": 19,
+          "queriedEndpointWrong": 1,
+          "reversed": 1,
+          "bothWrong": 2
+        }
+      },
+      "from": {
+        "cases": 20,
+        "autonomousLookup": 4,
+        "autonomousBoard": 1,
+        "givenLookupBoardAndStop": 8,
+        "editGivenLookup": {
+          "exact": 8,
+          "wrongOperation": 1,
+          "namedEndpointWrong": 7,
+          "queriedEndpointWrong": 1,
+          "reversed": 1,
+          "bothWrong": 2
+        }
+      },
+      "to": {
+        "cases": 20,
+        "autonomousLookup": 15,
+        "autonomousBoard": 4,
+        "givenLookupBoardAndStop": 5,
+        "editGivenLookup": {
+          "exact": 5,
+          "wrongOperation": 3,
+          "namedEndpointWrong": 12,
+          "queriedEndpointWrong": 0,
+          "reversed": 0,
+          "bothWrong": 0
+        }
+      }
+    },
+    "query": {
+      "decisions": "59f5589d09ab03db44f5b17bc88c2f6b71977d964bceeca9ea295290f34f28c8",
+      "target": {
+        "cases": 154,
+        "autonomousLookup": 32,
+        "autonomousBoard": 29,
+        "givenLookupBoardAndStop": 87
+      },
+      "arrows": {
+        "cases": 40,
+        "autonomousLookup": 23,
+        "autonomousBoard": 10,
+        "givenLookupBoardAndStop": 16,
+        "editGivenLookup": {
+          "exact": 16,
+          "wrongOperation": 8,
+          "namedEndpointWrong": 14,
+          "queriedEndpointWrong": 0,
+          "reversed": 0,
+          "bothWrong": 2
+        }
+      },
+      "from": {
+        "cases": 20,
+        "autonomousLookup": 9,
+        "autonomousBoard": 7,
+        "givenLookupBoardAndStop": 12,
+        "editGivenLookup": {
+          "exact": 12,
+          "wrongOperation": 1,
+          "namedEndpointWrong": 7,
+          "queriedEndpointWrong": 0,
+          "reversed": 0,
+          "bothWrong": 0
+        }
+      },
+      "to": {
+        "cases": 20,
+        "autonomousLookup": 14,
+        "autonomousBoard": 3,
+        "givenLookupBoardAndStop": 4,
+        "editGivenLookup": {
+          "exact": 4,
+          "wrongOperation": 7,
+          "namedEndpointWrong": 7,
+          "queriedEndpointWrong": 0,
+          "reversed": 0,
+          "bothWrong": 2
+        }
+      }
+    },
+    "pairs": {
+      "decisions": "08ccc89b5ada948db5f2acd72325f7d765f36b6489f09451409350c75b8b59c0",
+      "target": {
+        "cases": 154,
+        "autonomousLookup": 136,
+        "autonomousBoard": 134,
+        "givenLookupBoardAndStop": 148
+      },
+      "arrows": {
+        "cases": 40,
+        "autonomousLookup": 37,
+        "autonomousBoard": 28,
+        "givenLookupBoardAndStop": 30,
+        "editGivenLookup": {
+          "exact": 30,
+          "wrongOperation": 0,
+          "namedEndpointWrong": 8,
+          "queriedEndpointWrong": 1,
+          "reversed": 0,
+          "bothWrong": 1
+        }
+      },
+      "from": {
+        "cases": 20,
+        "autonomousLookup": 18,
+        "autonomousBoard": 13,
+        "givenLookupBoardAndStop": 14,
+        "editGivenLookup": {
+          "exact": 14,
+          "wrongOperation": 0,
+          "namedEndpointWrong": 4,
+          "queriedEndpointWrong": 1,
+          "reversed": 0,
+          "bothWrong": 1
+        }
+      },
+      "to": {
+        "cases": 20,
+        "autonomousLookup": 19,
+        "autonomousBoard": 15,
+        "givenLookupBoardAndStop": 16,
+        "editGivenLookup": {
+          "exact": 16,
+          "wrongOperation": 0,
+          "namedEndpointWrong": 4,
+          "queriedEndpointWrong": 0,
+          "reversed": 0,
+          "bothWrong": 0
+        }
+      }
+    }
+  }
+}

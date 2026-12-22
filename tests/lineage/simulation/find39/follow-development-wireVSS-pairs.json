@@ -1,0 +1,167 @@
+{
+  "mode": "wireVSS",
+  "stage": "pairs",
+  "weights": "ab77798fd25e1716898157dc05439435a2f89899216ea5883a98d153afcc9a8b",
+  "seed": 731,
+  "source": "development",
+  "corpus": "fb7cecb1afa2ad95c061c39986fb85e824119e1d4b7f2638a65b25a12fe01c59",
+  "pairs": "30f4ac29d9b635d898462a7de5d043a5dd2d18681590dd66c89cbf2a02c28597",
+  "original": "08ccc89b5ada948db5f2acd72325f7d765f36b6489f09451409350c75b8b59c0",
+  "raw": "2c2bcbb343ea3281298b2f25bc62fb187b060907510371f2cf985d71471789d0",
+  "skipped": 0,
+  "groups": {
+    "all": {
+      "pairs": 194,
+      "originalSlot": 191,
+      "swappedSlot": 190,
+      "bothSlots": 189,
+      "bothOperations": 189,
+      "bothOpAndSlot": 186,
+      "bothExact": 176,
+      "retainedOriginalCorrectSlot": 0,
+      "reusedSlotWithAnyTarget": 0
+    },
+    "slot/target": {
+      "pairs": 154,
+      "originalSlot": 153,
+      "swappedSlot": 151,
+      "bothSlots": 151,
+      "bothOperations": 149,
+      "bothOpAndSlot": 148,
+      "bothExact": 146,
+      "retainedOriginalCorrectSlot": 0,
+      "reusedSlotWithAnyTarget": 0
+    },
+    "size/4": {
+      "pairs": 40,
+      "originalSlot": 39,
+      "swappedSlot": 40,
+      "bothSlots": 39,
+      "bothOperations": 39,
+      "bothOpAndSlot": 38,
+      "bothExact": 37,
+      "retainedOriginalCorrectSlot": 0,
+      "reusedSlotWithAnyTarget": 0
+    },
+    "operation/tool.draw-set": {
+      "pairs": 76,
+      "originalSlot": 76,
+      "swappedSlot": 75,
+      "bothSlots": 75,
+      "bothOperations": 75,
+      "bothOpAndSlot": 74,
+      "bothExact": 73,
+      "retainedOriginalCorrectSlot": 0,
+      "reusedSlotWithAnyTarget": 0
+    },
+    "operation/tool.draw-scale": {
+      "pairs": 40,
+      "originalSlot": 40,
+      "swappedSlot": 40,
+      "bothSlots": 40,
+      "bothOperations": 40,
+      "bothOpAndSlot": 40,
+      "bothExact": 39,
+      "retainedOriginalCorrectSlot": 0,
+      "reusedSlotWithAnyTarget": 0
+    },
+    "operation/tool.draw-rename": {
+      "pairs": 38,
+      "originalSlot": 37,
+      "swappedSlot": 36,
+      "bothSlots": 36,
+      "bothOperations": 34,
+      "bothOpAndSlot": 34,
+      "bothExact": 34,
+      "retainedOriginalCorrectSlot": 0,
+      "reusedSlotWithAnyTarget": 0
+    },
+    "slot/from": {
+      "pairs": 20,
+      "originalSlot": 18,
+      "swappedSlot": 19,
+      "bothSlots": 18,
+      "bothOperations": 20,
+      "bothOpAndSlot": 18,
+      "bothExact": 14,
+      "retainedOriginalCorrectSlot": 0,
+      "reusedSlotWithAnyTarget": 0
+    },
+    "operation/tool.draw-arrow": {
+      "pairs": 40,
+      "originalSlot": 38,
+      "swappedSlot": 39,
+      "bothSlots": 38,
+      "bothOperations": 40,
+      "bothOpAndSlot": 38,
+      "bothExact": 30,
+      "retainedOriginalCorrectSlot": 0,
+      "reusedSlotWithAnyTarget": 0
+    },
+    "slot/to": {
+      "pairs": 20,
+      "originalSlot": 20,
+      "swappedSlot": 20,
+      "bothSlots": 20,
+      "bothOperations": 20,
+      "bothOpAndSlot": 20,
+      "bothExact": 16,
+      "retainedOriginalCorrectSlot": 0,
+      "reusedSlotWithAnyTarget": 0
+    },
+    "size/5": {
+      "pairs": 38,
+      "originalSlot": 38,
+      "swappedSlot": 38,
+      "bothSlots": 38,
+      "bothOperations": 37,
+      "bothOpAndSlot": 37,
+      "bothExact": 36,
+      "retainedOriginalCorrectSlot": 0,
+      "reusedSlotWithAnyTarget": 0
+    },
+    "size/6": {
+      "pairs": 38,
+      "originalSlot": 37,
+      "swappedSlot": 35,
+      "bothSlots": 35,
+      "bothOperations": 36,
+      "bothOpAndSlot": 35,
+      "bothExact": 34,
+      "retainedOriginalCorrectSlot": 0,
+      "reusedSlotWithAnyTarget": 0
+    },
+    "size/8": {
+      "pairs": 39,
+      "originalSlot": 39,
+      "swappedSlot": 39,
+      "bothSlots": 39,
+      "bothOperations": 38,
+      "bothOpAndSlot": 38,
+      "bothExact": 36,
+      "retainedOriginalCorrectSlot": 0,
+      "reusedSlotWithAnyTarget": 0
+    },
+    "size/10": {
+      "pairs": 39,
+      "originalSlot": 38,
+      "swappedSlot": 38,
+      "bothSlots": 38,
+      "bothOperations": 39,
+      "bothOpAndSlot": 38,
+      "bothExact": 33,
+      "retainedOriginalCorrectSlot": 0,
+      "reusedSlotWithAnyTarget": 0
+    }
+  },
+  "launch": {
+    "archive": "runs/mass38/wireVSS-mass38-pairs-731.zip",
+    "scripts": {
+      "second.mjs": "04e21a7660bdb5982eb028dd1b5e2532d1443706c612b70932f92d45a3edaf82",
+      "follow.mjs": "1555042c4092df9554a6775100e8ed88e9fdce2e164a896282c9c547e7ca07dc",
+      "split.mjs": "af508f06e2288993037137a05e41988e5092027537e28ebfea00959de40e1cfc"
+    },
+    "cli": "query",
+    "summary": "d23831dbdd05f198a6f8742e9f629446b24aa177460b68af67b32017c07ae100"
+  }
+}

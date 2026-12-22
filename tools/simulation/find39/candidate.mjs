@@ -54,11 +54,14 @@ for(const entry of ['fresh-plans.jsonl','split.json','swaps-development.json','s
 share(archive+'.zip','runs/mass38/'+mode+'-mass38-query-731.zip')
 const baseline=read(join(repo,results,'second-development-'+mode+'-joint.json'))
 assert.equal(baseline.subset,194)
+assert.equal(info.params.menu,baseline.menu)
 assert.equal(hash(join(work,'runs/find39/development.jsonl')),baseline.corpus)
 for(const section of ['second','follow']){
   const file=join(work,src,section+'.mjs')
-  const job=spawnSync(process.execPath,[file,mode,'query','development'],{cwd:repo,stdio:'inherit'})
-  assert.equal(job.status,0)
+  if(!process.argv.includes('--publish-only')){
+    const job=spawnSync(process.execPath,[file,mode,'query','development'],{cwd:repo,stdio:'inherit'})
+    assert.equal(job.status,0)
+  }
   const name=section+'-development-'+mode+'-'
   const original=join(work,results,name+'query')
   const dest=join(repo,results,name+stage)
@@ -67,9 +70,9 @@ for(const section of ['second','follow']){
   assert.equal(sha(gunzipSync(bytes)),summary.raw)
   assert.equal(summary.weights,info.sha256)
   assert.equal(summary.mode,mode)
-  assert.equal(summary.menu,baseline.menu)
   assert.equal(summary.corpus,baseline.corpus)
   if(section==='second'){
+    assert.equal(summary.menu,baseline.menu)
     assert.equal(summary.cases,baseline.cases)
     assert.equal(summary.subset,194)
   }else{
