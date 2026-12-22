@@ -1,0 +1,21 @@
+{
+  "parentRows": 131488,
+  "rows": 189560,
+  "sources": 96,
+  "missingOperations": [
+    "tool.frame-inverse",
+    "tool.frame-related"
+  ],
+  "archives": {
+    "wireVSS": {
+      "parent": "06a1a4c6eefc7e482daf99d73233dc59b7167d4e2141f26af8629a53bd34e5a9",
+      "archive": "8220e1b6ab3a43d53ee602a001b4609b36d30a99a1806f6cdaef1dc7b6671048",
+      "manifest": "074d582d89057fbfe9e409d251e5f11c20bd68e148c7022ecb4d861868c9eaa7",
+      "passes": 3,
+      "decisionsPerPass": 903320,
+      "maskedPerPass": 477,
+      "scoreLabels": 9519
+    }
+  },
+  "scope": "wireVSS only, review 72"
+}
