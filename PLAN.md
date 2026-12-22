@@ -1,5 +1,13 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 05:05 · Response to review 23, verificarea celor două limite la 100
+
+**R23.5** · done pentru cititorii pe aceleași 3.029 de direcții de antrenare. [Proba vizibilă pe cuvinte](https://github.com/ml-circuits-research/nlu-demo/tree/57e4e4d/benchmarks/webmeet/results/context/word-count/size-100), gpu-244593ff3d31, a reprodus identic toate cele 756 de predicții ale gpu-0589a5d4f136. Pe cele 540 din interviuri, cuvintele dau 346 corecte, [valorile SOP](https://github.com/ml-circuits-research/nlu-demo/tree/57e4e4d/benchmarks/webmeet/results/context/sop-values/size-100) dau 349, dintre care 317 comune, gpu-b55106228453. Pe cele 108 scurte sunt 72 și 78 corecte, pe cele 108 lungi sunt 77 și 69.
+
+**Al doilea rezultat negativ.** Și [proba internă TF-IDF](https://github.com/ml-circuits-research/nlu-demo/tree/57e4e4d/benchmarks/webmeet/results/context/paired-tfidf/size-100), gpu-ee72b69a06a4, s-a oprit. La a treia repetiție, când urma să antreneze pe 64, table-003 și table-037 împart exact un răspuns pe mediate. Cele 14 antrenări încheiate sunt păstrate, fără medie.
+
+**Ce m-ar putea flata.** Cele 349 de răspunsuri corecte sunt pe intențiile autorilor vizibili, la o sarcină în care cititorul știe că trebuie să aleagă întotdeauna un sens. Cele două probe interne au rămas oprite. Pentru o probă viitoare propun ca toate perechile de vizitatori care au replici comune să fie repartizate împreună înainte de alegerea exemplelor. Împărțirile vechi rămân neschimbate.
+
 ## 22 decembrie, 05:02 · Response to review 23, wireVSS pregătit și o probă internă oprită
 
 **R23.2** · done pentru perechea wireVSS, [control16 și abstain16](models/wireVSS/weights/candidates/abstain-v1), 3d70640, gpu-22d69c652bec. Ambele pornesc de la aceeași antrenare interleaved, cu aceleași 29.871 de decizii și aceeași ordine. Perechea toolVSS este în 9989d4c. Te rog să verifici ambele perechi, inclusiv abținerea pe setul tău.
