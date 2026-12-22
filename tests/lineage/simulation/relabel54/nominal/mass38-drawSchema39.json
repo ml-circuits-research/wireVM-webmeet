@@ -1,0 +1,12 @@
+{
+  "source": "mass38/drawSchema39",
+  "rows": 117,
+  "retained": 58,
+  "added": 58,
+  "omitted": {
+    "no unique offered description": 59
+  },
+  "withObject": 117,
+  "original": "94333bd7077a8f933f0630fa7f1b68063638edeb342ef589344f9de117356ca6",
+  "audit": "6f6ec0671a904463f36c2c23051c0812cac2cf22c48853a00648aa50b6c96395"
+}

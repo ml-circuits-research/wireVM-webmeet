@@ -1,0 +1,13 @@
+{
+  "source": "stories35/scene",
+  "rows": 2488,
+  "retained": 2295,
+  "added": 3203,
+  "omitted": {
+    "no unique offered description": 51,
+    "lookup did not confirm the annotated object": 142
+  },
+  "withObject": 1717,
+  "original": "b4c09749ab2228e79f360df3794c7e46305981f37aa1f974d985ce7f25ad88bf",
+  "audit": "027b7dbc2a30c8d7fdeff8b619d5f932bb436a6f256c87ce6babd491a4af78a1"
+}

@@ -1,0 +1,12 @@
+{
+  "source": "mass38/name39-fresh",
+  "rows": 2195,
+  "retained": 2004,
+  "added": 810,
+  "omitted": {
+    "no unique offered description": 191
+  },
+  "withObject": 2195,
+  "original": "5189ff554c2b27ab94750cd3aef758ff93098c01441df4a9a86baf8c718fd449",
+  "audit": "7ef8f7746fbde88b2314e52ac18c714a0c7ec0a67d67538db11c6e1a2dd02ab8"
+}

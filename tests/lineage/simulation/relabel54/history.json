@@ -1,0 +1,455 @@
+{
+  "total": {
+    "syntax.clause": 108982,
+    "syntax.nominal": 170178,
+    "syntax.relation": 85674,
+    "assistantTurns": 56699,
+    "rows": 127525,
+    "withReply": 27201,
+    "bothSides": 25132,
+    "userTurns": 51342,
+    "syntax.coordination": 6834
+  },
+  "bySource": {
+    "bound54/exchanges-v1": {
+      "syntax.clause": 41229,
+      "syntax.nominal": 70273,
+      "syntax.relation": 31767,
+      "assistantTurns": 24003,
+      "rows": 8987,
+      "withReply": 7236,
+      "bothSides": 5167,
+      "userTurns": 18646,
+      "syntax.coordination": 2858
+    },
+    "bound54/stories35-scene": {
+      "rows": 2437,
+      "withReply": 1666,
+      "bothSides": 1666,
+      "userTurns": 6849,
+      "syntax.nominal": 6849,
+      "syntax.clause": 6849,
+      "assistantTurns": 6849
+    },
+    "relabel54/mass38-name39-balanced": {
+      "rows": 3206,
+      "withReply": 0,
+      "bothSides": 0
+    },
+    "bound54/mass38-drawPlans38": {
+      "rows": 1651,
+      "withReply": 221,
+      "bothSides": 221,
+      "userTurns": 229,
+      "syntax.nominal": 736,
+      "syntax.relation": 132,
+      "syntax.coordination": 99,
+      "syntax.clause": 229,
+      "assistantTurns": 229
+    },
+    "mass38/factsPlans38": {
+      "rows": 328,
+      "withReply": 264,
+      "bothSides": 264,
+      "userTurns": 680,
+      "syntax.nominal": 1705,
+      "syntax.clause": 952,
+      "assistantTurns": 680,
+      "syntax.relation": 488
+    },
+    "conversationPlans38/knowledge": {
+      "rows": 118,
+      "withReply": 0,
+      "bothSides": 0
+    },
+    "conversationPlans38/observeFast": {
+      "userTurns": 1989,
+      "syntax.nominal": 8457,
+      "syntax.relation": 5235,
+      "syntax.clause": 5401,
+      "assistantTurns": 1989,
+      "rows": 1989,
+      "withReply": 1989,
+      "bothSides": 1989,
+      "syntax.coordination": 374
+    },
+    "conversationPlans38/infer": {
+      "userTurns": 2118,
+      "syntax.nominal": 8986,
+      "syntax.relation": 5562,
+      "syntax.clause": 5761,
+      "assistantTurns": 2118,
+      "rows": 2118,
+      "withReply": 2118,
+      "bothSides": 2118,
+      "syntax.coordination": 391
+    },
+    "relabel54/conversationPlans38-flows": {
+      "rows": 192,
+      "withReply": 112,
+      "bothSides": 112,
+      "userTurns": 392,
+      "syntax.relation": 408,
+      "syntax.nominal": 901,
+      "syntax.clause": 632,
+      "syntax.coordination": 55,
+      "assistantTurns": 392
+    },
+    "conversationPlans38/supplement": {
+      "userTurns": 140,
+      "syntax.nominal": 574,
+      "syntax.clause": 393,
+      "syntax.relation": 359,
+      "syntax.coordination": 23,
+      "assistantTurns": 140,
+      "rows": 140,
+      "withReply": 140,
+      "bothSides": 140
+    },
+    "bound54/mass38-drawFill39": {
+      "userTurns": 22,
+      "syntax.nominal": 72,
+      "syntax.relation": 10,
+      "syntax.coordination": 10,
+      "syntax.clause": 22,
+      "assistantTurns": 22,
+      "rows": 78,
+      "withReply": 22,
+      "bothSides": 22
+    },
+    "relabel54/mass38-drawSchema39": {
+      "rows": 58,
+      "withReply": 8,
+      "bothSides": 8,
+      "userTurns": 8,
+      "syntax.nominal": 8,
+      "syntax.clause": 8,
+      "assistantTurns": 8
+    },
+    "relabel54/mass38-name39-fresh": {
+      "rows": 2004,
+      "withReply": 0,
+      "bothSides": 0
+    },
+    "mass38/pairs39-revision": {
+      "rows": 40,
+      "withReply": 0,
+      "bothSides": 0
+    },
+    "bound54/mass38-pairs39-00": {
+      "rows": 1478,
+      "withReply": 0,
+      "bothSides": 0
+    },
+    "bound54/mass38-pairs39-01": {
+      "rows": 1421,
+      "withReply": 0,
+      "bothSides": 0
+    },
+    "bound54/mass38-pairs39-02": {
+      "rows": 1465,
+      "withReply": 0,
+      "bothSides": 0
+    },
+    "bound54/mass38-pairs39-03": {
+      "rows": 1457,
+      "withReply": 0,
+      "bothSides": 0
+    },
+    "bound54/mass38-pairs39-04": {
+      "rows": 1451,
+      "withReply": 0,
+      "bothSides": 0
+    },
+    "bound54/mass38-pairs39-05": {
+      "rows": 1451,
+      "withReply": 0,
+      "bothSides": 0
+    },
+    "bound54/mass38-pairs39-06": {
+      "rows": 1448,
+      "withReply": 0,
+      "bothSides": 0
+    },
+    "bound54/mass38-pairs39-07": {
+      "rows": 1433,
+      "withReply": 0,
+      "bothSides": 0
+    },
+    "conversationPlans38/multi": {
+      "userTurns": 1826,
+      "syntax.nominal": 7746,
+      "syntax.clause": 4975,
+      "syntax.relation": 4801,
+      "assistantTurns": 1826,
+      "rows": 1826,
+      "withReply": 1826,
+      "bothSides": 1826,
+      "syntax.coordination": 339
+    },
+    "conversationPlans38/multiFill": {
+      "userTurns": 125,
+      "syntax.nominal": 535,
+      "syntax.clause": 343,
+      "syntax.relation": 337,
+      "assistantTurns": 125,
+      "rows": 125,
+      "withReply": 125,
+      "bothSides": 125,
+      "syntax.coordination": 21
+    },
+    "conversationPlans38/multiShort": {
+      "userTurns": 20,
+      "syntax.nominal": 79,
+      "syntax.clause": 50,
+      "syntax.relation": 51,
+      "assistantTurns": 20,
+      "rows": 20,
+      "withReply": 20,
+      "bothSides": 20,
+      "syntax.coordination": 6
+    },
+    "conversationPlans38/returns": {
+      "rows": 1588,
+      "withReply": 1287,
+      "bothSides": 1287,
+      "userTurns": 3861,
+      "syntax.nominal": 15770,
+      "syntax.clause": 10198,
+      "syntax.relation": 9695,
+      "assistantTurns": 3861,
+      "syntax.coordination": 779
+    },
+    "conversationPlans38/neutral": {
+      "userTurns": 1720,
+      "syntax.nominal": 7293,
+      "syntax.clause": 4681,
+      "syntax.relation": 4521,
+      "assistantTurns": 1720,
+      "rows": 1720,
+      "withReply": 1720,
+      "bothSides": 1720,
+      "syntax.coordination": 319
+    },
+    "conversationPlans38/refusal": {
+      "userTurns": 432,
+      "syntax.nominal": 1832,
+      "syntax.clause": 1176,
+      "syntax.relation": 1136,
+      "syntax.coordination": 80,
+      "assistantTurns": 432,
+      "rows": 432,
+      "withReply": 432,
+      "bothSides": 432
+    },
+    "relabel54/mass38-rename39": {
+      "rows": 658,
+      "withReply": 0,
+      "bothSides": 0
+    },
+    "interrupted39": {
+      "userTurns": 8540,
+      "syntax.nominal": 22490,
+      "syntax.relation": 11328,
+      "syntax.clause": 15888,
+      "assistantTurns": 8540,
+      "rows": 4270,
+      "withReply": 4270,
+      "bothSides": 4270,
+      "syntax.coordination": 790
+    },
+    "mass38/lookup41-plans-0-1-opus-0": {
+      "rows": 4121,
+      "withReply": 0,
+      "bothSides": 0
+    },
+    "mass38/lookup41-plans-0-1-opus-1": {
+      "rows": 4129,
+      "withReply": 0,
+      "bothSides": 0
+    },
+    "mass38/lookup41-plans-0-1-opus-2": {
+      "rows": 4121,
+      "withReply": 0,
+      "bothSides": 0
+    },
+    "mass38/lookup41-compound-0-1-opus-0": {
+      "rows": 2009,
+      "withReply": 0,
+      "bothSides": 0
+    },
+    "mass38/lookup41-compound-0-1-opus-1": {
+      "rows": 2008,
+      "withReply": 0,
+      "bothSides": 0
+    },
+    "mass38/lookup41-compound-0-1-opus-2": {
+      "rows": 2009,
+      "withReply": 0,
+      "bothSides": 0
+    },
+    "mass38/lookup41-relative-0-1-opus-0": {
+      "rows": 3726,
+      "withReply": 0,
+      "bothSides": 0
+    },
+    "mass38/lookup41-relative-0-1-opus-1": {
+      "rows": 3725,
+      "withReply": 0,
+      "bothSides": 0
+    },
+    "mass38/lookup41-relative-0-1-opus-2": {
+      "rows": 3725,
+      "withReply": 0,
+      "bothSides": 0
+    },
+    "mass38/lookup41-controls-0-0": {
+      "rows": 1953,
+      "withReply": 0,
+      "bothSides": 0
+    },
+    "mass38/lookup41-controls-0-1": {
+      "rows": 1959,
+      "withReply": 0,
+      "bothSides": 0
+    },
+    "mass38/lookup41-controls-0-2": {
+      "rows": 1951,
+      "withReply": 0,
+      "bothSides": 0
+    },
+    "mass38/lookup41-neighbours-0-1-2-3-4-0": {
+      "rows": 4209,
+      "withReply": 0,
+      "bothSides": 0
+    },
+    "mass38/lookup41-neighbours-0-1-2-3-4-1": {
+      "rows": 4209,
+      "withReply": 0,
+      "bothSides": 0
+    },
+    "mass38/lookup41-neighbours-0-1-2-3-4-2": {
+      "rows": 4208,
+      "withReply": 0,
+      "bothSides": 0
+    },
+    "mass38/lookup41-plans45-opus-0": {
+      "rows": 541,
+      "withReply": 0,
+      "bothSides": 0
+    },
+    "mass38/lookup41-plans45-opus-1": {
+      "rows": 541,
+      "withReply": 0,
+      "bothSides": 0
+    },
+    "mass38/lookup41-plans45-opus-2": {
+      "rows": 542,
+      "withReply": 0,
+      "bothSides": 0
+    },
+    "mass38/lookup41-compound45-opus-0": {
+      "rows": 1015,
+      "withReply": 0,
+      "bothSides": 0
+    },
+    "mass38/lookup41-compound45-opus-1": {
+      "rows": 1013,
+      "withReply": 0,
+      "bothSides": 0
+    },
+    "mass38/lookup41-compound45-opus-2": {
+      "rows": 1013,
+      "withReply": 0,
+      "bothSides": 0
+    },
+    "mass38/lookup41-relative45-opus-0": {
+      "rows": 1603,
+      "withReply": 0,
+      "bothSides": 0
+    },
+    "mass38/lookup41-relative45-opus-1": {
+      "rows": 1602,
+      "withReply": 0,
+      "bothSides": 0
+    },
+    "mass38/lookup41-relative45-opus-2": {
+      "rows": 1599,
+      "withReply": 0,
+      "bothSides": 0
+    },
+    "mass38/lookup41-controls45-opus-0": {
+      "rows": 2396,
+      "withReply": 0,
+      "bothSides": 0
+    },
+    "mass38/lookup41-controls45-opus-1": {
+      "rows": 2403,
+      "withReply": 0,
+      "bothSides": 0
+    },
+    "mass38/lookup41-controls45-opus-2": {
+      "rows": 2402,
+      "withReply": 0,
+      "bothSides": 0
+    },
+    "mass38/lookup41-neighbours45-opus-0": {
+      "rows": 4106,
+      "withReply": 0,
+      "bothSides": 0
+    },
+    "mass38/lookup41-neighbours45-opus-1": {
+      "rows": 4109,
+      "withReply": 0,
+      "bothSides": 0
+    },
+    "mass38/lookup41-neighbours45-opus-2": {
+      "rows": 4104,
+      "withReply": 0,
+      "bothSides": 0
+    },
+    "mass38/lookup41-neighbours45-agent45-0": {
+      "rows": 84,
+      "withReply": 0,
+      "bothSides": 0
+    },
+    "live50/entry": {
+      "rows": 1056,
+      "withReply": 0,
+      "bothSides": 0
+    },
+    "live50/neutral": {
+      "userTurns": 534,
+      "syntax.nominal": 2262,
+      "syntax.clause": 1453,
+      "syntax.relation": 1403,
+      "assistantTurns": 534,
+      "rows": 534,
+      "withReply": 534,
+      "bothSides": 534,
+      "syntax.coordination": 99
+    },
+    "live50/refusal": {
+      "userTurns": 539,
+      "syntax.nominal": 2284,
+      "syntax.clause": 1468,
+      "syntax.relation": 1416,
+      "syntax.coordination": 100,
+      "assistantTurns": 539,
+      "rows": 539,
+      "withReply": 539,
+      "bothSides": 539
+    },
+    "live50/infer": {
+      "userTurns": 2672,
+      "syntax.nominal": 11326,
+      "syntax.relation": 7025,
+      "syntax.coordination": 491,
+      "syntax.clause": 7274,
+      "assistantTurns": 2672,
+      "rows": 2672,
+      "withReply": 2672,
+      "bothSides": 2672
+    }
+  }
+}

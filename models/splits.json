@@ -5,6 +5,12 @@
   "pins": "common/training/sources.json",
   "base": "sop-llm-dataset/datasets/common/assistant/editor-circuits-v1",
   "simulation": {
+    "relabel54": {
+      "unit": "Retain the original conversation split and the identical source turn. Never train both the old and replacement label.",
+      "train": "All sources of the balanced45 manifest plus response48 interactive rows, selected by tests/lineage/simulation/relabel54/schedule.json. No new visitor wording. Declined replays are excluded only from this continuation.",
+      "development": "Public lookup41 and replies41 fixtures only. Training diagnostics are never an independent estimate.",
+      "sealed": "Reviewer only. No sealed texts imported."
+    },
     "reference51": {
       "unit": "Same training parent in either arm. Alternative labels never enter one fit together.",
       "train": "Exact packed manifests in tests/lineage/simulation/reference51/{mixed51,named51}.json. Training-only scene parents plus approved live response48 records.",

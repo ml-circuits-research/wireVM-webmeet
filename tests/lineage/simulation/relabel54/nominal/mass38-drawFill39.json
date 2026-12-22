@@ -1,0 +1,12 @@
+{
+  "source": "mass38/drawFill39",
+  "rows": 116,
+  "retained": 78,
+  "added": 70,
+  "omitted": {
+    "no unique offered description": 38
+  },
+  "withObject": 108,
+  "original": "1f3ea33cd15f97f1edc672cf3000cbc15aa3d4fca1941b7a5c34e727e3668e7a",
+  "audit": "055ce417d178a2f8c21c54e04675d086916b171b2927c184bad5cd0de9eda774"
+}

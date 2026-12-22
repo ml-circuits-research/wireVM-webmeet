@@ -1,0 +1,25 @@
+{
+  "source": "mass38/pairs39-04",
+  "rows": 2021,
+  "retained": 1086,
+  "added": 2176,
+  "omitted": {
+    "no unique offered description": 528,
+    "lookup did not confirm the annotated object": 47,
+    "replay Unreachable pointer tool.draw-layout.members": 125,
+    "replay Unreachable pointer tool.draw-clear-chart.revision": 23,
+    "different state or reply": 31,
+    "replay Unreachable pointer tool.draw-group.members": 75,
+    "replay Unreachable pointer tool.draw-export.revision": 15,
+    "replay Unreachable pointer tool.draw-include.selection": 29,
+    "replay Unreachable pointer tool.draw-inventory.revision": 13,
+    "replay Unreachable pointer tool.draw-all.revision": 41,
+    "replay tool.draw-ask @t3 \u2014 @d4 draw.pending Bad reference candidate=$obj10 (draw.group)": 1,
+    "replay tool.draw-ask @t3 \u2014 @d4 draw.pending Bad reference candidate=$obj11 (draw.group)": 4,
+    "replay tool.draw-ask @t3 \u2014 @d4 draw.pending Bad reference candidate=$obj12 (draw.group)": 2,
+    "replay tool.draw-ask @t3 \u2014 @d4 draw.pending Bad reference candidate=$obj13 (draw.group)": 1
+  },
+  "withObject": 1969,
+  "original": "6fa713e36f1be42a5425d4cbfa6fad3dc3735869eb2d41eab95c4453ec48eeb4",
+  "audit": "795121f777e1fe9623dc5b8e2a7017ecf003ab80adb1749dcdfaf7bb38093caf"
+}

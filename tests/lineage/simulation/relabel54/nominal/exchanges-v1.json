@@ -1,0 +1,16 @@
+{
+  "source": "exchanges-v1",
+  "rows": 9822,
+  "retained": 8754,
+  "added": 4029,
+  "omitted": {
+    "no unique offered description": 760,
+    "different state or reply": 75,
+    "replay Unreachable pointer tool.draw-include.selection": 153,
+    "replay Unreachable pointer tool.draw-group.members": 51,
+    "replay Unreachable pointer tool.draw-layout.members": 29
+  },
+  "withObject": 3923,
+  "original": "a00caed6645efc229b9c2a85816781cbd273c312f8253416113ec374ed5aba33",
+  "audit": "b95e899e81183610002669884e5f008083aa8dce0a74f1ab14dfb1cecb9979a3"
+}

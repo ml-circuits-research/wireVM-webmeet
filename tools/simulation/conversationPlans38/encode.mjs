@@ -17,6 +17,8 @@ import {contract} from './run.mjs'
 const [path]=process.argv.slice(2)
 const log=await open(path,'wx')
 const {runtime}=await openModel('wireVSS',{weights:false,observer:'typed'})
+// These older training packs predate linked nominal values. Reproduce their exact inputs.
+if(process.env.RELABEL54)runtime.host.valueProjection='nominal-v1'
 runtime.inputCondition='input4'
 const bank=[...policyConfig.bank]
 const active=await policy(runtime,'frozen',bank)
@@ -60,17 +62,22 @@ async function encode(doc){
     assert.equal(result.presentation.text,t.reply)
     assert.deepEqual(result.session.transcript.at(-1),t.exchange)
     verifyState(result.session,t.after)
+    let training={enc,targets}
+    if(process.env.RELABEL54&&doc.trainTurns.includes(i)){
+      const {relabel}=await import('../relabel54/plan.mjs')
+      training=await relabel(active,state,sentences(t.syntax),t.calls,{...result,enc,targets})
+    }
     state=result.session
     before=t.after
     if(!doc.trainTurns.includes(i))continue
     const last=targets.at(-2)
     const writer=doc.kind==='plans'?'Codex':'Claude Code Opus'
     const record={id:doc.id+'#'+i,doc:doc.id,parent:doc.parent,writer,turns:i,input:digest(t.syntax),message:digest(t.say),
-      before:t.before,after:hash(t.after),labels:hash(t.calls),context:enc.context,
-      operation:last[1],step:last[0],prefix:t.calls.length-1,candidates:[],excluded:[]}
+      before:t.before,after:hash(t.after),labels:training.audit?.labels??hash(t.calls),relabel:training.audit,context:enc.context,
+      operation:last[1],step:last[0],prefix:training.targets.length-2,candidates:[],excluded:[]}
     await log.writeFile(JSON.stringify(record)+'\n')
     memory.push(enc.worldCount)
-    rows.push({enc,targets})
+    rows.push(training)
   }
   assert.equal(doc.trainTurns.length,rows.length)
   return {...codec.encode(rows),memory}

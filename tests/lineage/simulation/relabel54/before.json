@@ -1,0 +1,564 @@
+{
+  "exchanges-v1": {
+    "rows": 9822,
+    "references": 3923,
+    "counts": {
+      "draw.edge": 640,
+      "draw.node": 5127,
+      "createdInPlan": 666,
+      "draw.group": 46,
+      "searches": 88
+    },
+    "trace": "a00caed6645efc229b9c2a85816781cbd273c312f8253416113ec374ed5aba33"
+  },
+  "stories35/scene": {
+    "rows": 2488,
+    "references": 1717,
+    "counts": {
+      "createdInPlan": 4830,
+      "draw.node": 3603
+    },
+    "trace": "b4c09749ab2228e79f360df3794c7e46305981f37aa1f974d985ce7f25ad88bf"
+  },
+  "mass38/name39-balanced": {
+    "rows": 3309,
+    "references": 2809,
+    "counts": {
+      "searches": 3416,
+      "draw.node": 4118
+    },
+    "trace": "b01d8893ae083ba74486f5580803e01ccbcc9fdc246e8698c2e9af318527445e"
+  },
+  "mass38/drawPlans38": {
+    "rows": 2361,
+    "references": 1849,
+    "counts": {
+      "draw.node": 1292,
+      "draw.edge": 395,
+      "draw.group": 346,
+      "searches": 30
+    },
+    "trace": "3e46b51d2c7b65aa7b0fe5b98ae59a6af60e06409b00e09afa0bf9f35f00c0bf"
+  },
+  "mass38/factsPlans38": {
+    "rows": 328,
+    "references": 0,
+    "counts": {},
+    "trace": "b761a6e5bf2e4ad19f0b2627fa8368a7eceb49ba97271650427d1003d03d24ae"
+  },
+  "conversationPlans38/knowledge": {
+    "rows": 118,
+    "references": 0,
+    "counts": {},
+    "trace": "5f9656f1bcd67eca720e22400ecbd5c8293c36a4cd79deac8a49941f4ff35ebb"
+  },
+  "conversationPlans38/observeFast": {
+    "rows": 1989,
+    "references": 0,
+    "counts": {},
+    "trace": "10b179aef5db5626a6e430982c38a655c9650e935f18d2fb0f14e43e0724a949"
+  },
+  "conversationPlans38/infer": {
+    "rows": 2118,
+    "references": 0,
+    "counts": {},
+    "trace": "45eb1da93a076d1b2ec3663c943d209bdfa711d4866a96bfea70c89427f97d59"
+  },
+  "conversationPlans38/flows": {
+    "rows": 216,
+    "references": 56,
+    "counts": {
+      "draw.node": 56
+    },
+    "trace": "d36d2a148c38630e4c2d7d13227a7e1c65fc91c3a3b1e199eee979d71357ee8a"
+  },
+  "conversationPlans38/supplement": {
+    "rows": 140,
+    "references": 0,
+    "counts": {},
+    "trace": "dee61eb23f0ecccb6c7918aaaf2a8eb952db013b9c6e41f123c30bafd4e999ec"
+  },
+  "mass38/drawFill39": {
+    "rows": 116,
+    "references": 108,
+    "counts": {
+      "draw.node": 52,
+      "draw.edge": 42,
+      "searches": 2,
+      "draw.group": 14
+    },
+    "trace": "1f3ea33cd15f97f1edc672cf3000cbc15aa3d4fca1941b7a5c34e727e3668e7a"
+  },
+  "mass38/drawSchema39": {
+    "rows": 117,
+    "references": 117,
+    "counts": {
+      "draw.edge": 117
+    },
+    "trace": "94333bd7077a8f933f0630fa7f1b68063638edeb342ef589344f9de117356ca6"
+  },
+  "mass38/name39-fresh": {
+    "rows": 2195,
+    "references": 2195,
+    "counts": {
+      "searches": 1667,
+      "draw.node": 2635
+    },
+    "trace": "5189ff554c2b27ab94750cd3aef758ff93098c01441df4a9a86baf8c718fd449"
+  },
+  "mass38/pairs39-revision": {
+    "rows": 40,
+    "references": 0,
+    "counts": {},
+    "trace": "35d190ce6a284c86bb2c8e4e5bab9d50584a55d63ac061e305149ea1fcc7252a"
+  },
+  "mass38/pairs39-00": {
+    "rows": 2018,
+    "references": 1958,
+    "counts": {
+      "draw.node": 3239,
+      "draw.group": 434,
+      "draw.edge": 755,
+      "createdInPlan": 54,
+      "searches": 23
+    },
+    "trace": "65a20a1311e53afd025b9e444a3229fad4257d98ddb7f69d19de58d7fe3d931d"
+  },
+  "mass38/pairs39-01": {
+    "rows": 2017,
+    "references": 1950,
+    "counts": {
+      "draw.node": 3150,
+      "draw.edge": 847,
+      "draw.group": 545,
+      "searches": 38,
+      "createdInPlan": 39
+    },
+    "trace": "474acf0abf0520ed93ff6f50fc805cd6248fe7995421c80e985fb3380a497061"
+  },
+  "mass38/pairs39-02": {
+    "rows": 2019,
+    "references": 1967,
+    "counts": {
+      "draw.node": 3431,
+      "draw.edge": 863,
+      "searches": 54,
+      "draw.group": 487,
+      "createdInPlan": 55
+    },
+    "trace": "a721e4276dec09ce87c1dd65298b7f602040b39a24028c5b2bd3a7ce5f108348"
+  },
+  "mass38/pairs39-03": {
+    "rows": 2019,
+    "references": 1965,
+    "counts": {
+      "draw.node": 3353,
+      "draw.edge": 886,
+      "draw.group": 445,
+      "createdInPlan": 30,
+      "searches": 32
+    },
+    "trace": "b4d16dd455f3827b2ae47372f1ae786d53836d1f18409f8834a869c0036571c5"
+  },
+  "mass38/pairs39-04": {
+    "rows": 2021,
+    "references": 1969,
+    "counts": {
+      "draw.edge": 750,
+      "draw.node": 2874,
+      "draw.group": 584,
+      "searches": 56,
+      "createdInPlan": 40
+    },
+    "trace": "6fa713e36f1be42a5425d4cbfa6fad3dc3735869eb2d41eab95c4453ec48eeb4"
+  },
+  "mass38/pairs39-05": {
+    "rows": 2021,
+    "references": 1960,
+    "counts": {
+      "draw.node": 2756,
+      "draw.group": 523,
+      "draw.edge": 944,
+      "createdInPlan": 24,
+      "searches": 11
+    },
+    "trace": "de56047a47ab96d4a62db7eb6af021811c6561f101fd2ea060f82b7ad3c25645"
+  },
+  "mass38/pairs39-06": {
+    "rows": 2021,
+    "references": 1909,
+    "counts": {
+      "draw.node": 3124,
+      "draw.edge": 787,
+      "draw.group": 485,
+      "createdInPlan": 39,
+      "searches": 22
+    },
+    "trace": "41ab86d25603e43adb7721a73e13988b723deae30479e549389d4ccadabe7c18"
+  },
+  "mass38/pairs39-07": {
+    "rows": 2018,
+    "references": 1952,
+    "counts": {
+      "draw.node": 3293,
+      "draw.edge": 924,
+      "draw.group": 406,
+      "createdInPlan": 34,
+      "searches": 64
+    },
+    "trace": "e1d43bcd7f19fd95e0d20e099b9539c945cc9a24d5c78a1e578743af0cf767fe"
+  },
+  "conversationPlans38/multi": {
+    "rows": 1826,
+    "references": 0,
+    "counts": {},
+    "trace": "9df0525e94138f0fdf048602bb096603a0d91caec9b045a3f1c9b936dde213ae"
+  },
+  "conversationPlans38/multiFill": {
+    "rows": 125,
+    "references": 0,
+    "counts": {},
+    "trace": "527bd4a2fbc7062420a4fb31c4d66663f2d155b8a1e7afacce908ae0f1dd3695"
+  },
+  "conversationPlans38/multiShort": {
+    "rows": 20,
+    "references": 0,
+    "counts": {},
+    "trace": "33d2307ae46961f60eb89739ed4c12f3959a7bafb3d33e9dab0affda67f48757"
+  },
+  "conversationPlans38/returns": {
+    "rows": 1588,
+    "references": 0,
+    "counts": {},
+    "trace": "3517e556bd4100f4dd37937e87c47c144b385b99ebea1034b61809b6b2ad7c21"
+  },
+  "conversationPlans38/neutral": {
+    "rows": 1720,
+    "references": 0,
+    "counts": {},
+    "trace": "f4e69082c4b971167c595c157c7855e876be83bfe44cc4cac95cbda26fb12fb8"
+  },
+  "conversationPlans38/refusal": {
+    "rows": 432,
+    "references": 0,
+    "counts": {},
+    "trace": "8e91d370ab569285b1070b28cce92c2dce90cd608cfd8690dcab3f829a16e8ce"
+  },
+  "mass38/rename39": {
+    "rows": 659,
+    "references": 659,
+    "counts": {
+      "draw.node": 659
+    },
+    "trace": "5aeb0bd45d7f1aed911bea3d8c30e223856e61ee7ff7e713ce5baa545fcfb3d1"
+  },
+  "interrupted39": {
+    "rows": 4270,
+    "references": 0,
+    "counts": {},
+    "trace": "45404802ab173305895fad91a1e4ff526d6126f7bcce2020f05503f76cec5f03"
+  },
+  "mass38/lookup41-plans-0-1-opus-0": {
+    "rows": 4121,
+    "references": 2738,
+    "counts": {
+      "searches": 4557,
+      "draw.node": 3174
+    },
+    "trace": "f9e4f00313197d55a4d390f37ab6ba0b8d3cb813e53cf7755cc4bf375f1bab2a"
+  },
+  "mass38/lookup41-plans-0-1-opus-1": {
+    "rows": 4129,
+    "references": 2641,
+    "counts": {
+      "searches": 4487,
+      "draw.node": 2999
+    },
+    "trace": "47e1bf1cd4836ae1ddc9ee8374203993601accf5e0a259a3618da1716fb57d7b"
+  },
+  "mass38/lookup41-plans-0-1-opus-2": {
+    "rows": 4121,
+    "references": 2657,
+    "counts": {
+      "searches": 4442,
+      "draw.node": 2978
+    },
+    "trace": "b7c366261c8e297e6a92dd5e9e41fab9f366e7c9c2c04ddb6883a62f13fb2295"
+  },
+  "mass38/lookup41-compound-0-1-opus-0": {
+    "rows": 2009,
+    "references": 2009,
+    "counts": {
+      "searches": 6257,
+      "draw.node": 6257
+    },
+    "trace": "ec6532a516617c9de91cee5e012a4f2d647e40eb9c085378ce8685bb933a6d0a"
+  },
+  "mass38/lookup41-compound-0-1-opus-1": {
+    "rows": 2008,
+    "references": 2008,
+    "counts": {
+      "searches": 6130,
+      "draw.node": 6130
+    },
+    "trace": "a1a227b7e3c118c6335934901f9096d45fbbf70640875f96a57d36f662e3cfe6"
+  },
+  "mass38/lookup41-compound-0-1-opus-2": {
+    "rows": 2009,
+    "references": 2009,
+    "counts": {
+      "searches": 6246,
+      "draw.node": 6246
+    },
+    "trace": "52645656a74238d5b53320ba7492b4071267580b0ad84d96927dbb63a30f3646"
+  },
+  "mass38/lookup41-relative-0-1-opus-0": {
+    "rows": 3726,
+    "references": 3272,
+    "counts": {
+      "searches": 8385,
+      "draw.node": 7511
+    },
+    "trace": "689acbcd8067810c3ef9d1223c6cbe4787c8cb1406865c7dc04eaa1fe185d572"
+  },
+  "mass38/lookup41-relative-0-1-opus-1": {
+    "rows": 3725,
+    "references": 3283,
+    "counts": {
+      "searches": 8288,
+      "draw.node": 7400
+    },
+    "trace": "b290e4d61853e3d68d6e5fd4212e50741bf4c66bcf17fa2478a95d32e17f4608"
+  },
+  "mass38/lookup41-relative-0-1-opus-2": {
+    "rows": 3725,
+    "references": 3228,
+    "counts": {
+      "searches": 8193,
+      "draw.node": 7256
+    },
+    "trace": "2975129b9b74098cedfc9509ed615cb828ec7bedb162abba9e132a24125a8190"
+  },
+  "mass38/lookup41-controls-0-0": {
+    "rows": 1953,
+    "references": 980,
+    "counts": {
+      "searches": 980,
+      "draw.node": 980
+    },
+    "trace": "56b9025da75aef0652a2cb05cf28f18346ec7d0aaa629d840fc6d335ae6b1217"
+  },
+  "mass38/lookup41-controls-0-1": {
+    "rows": 1959,
+    "references": 983,
+    "counts": {
+      "searches": 983,
+      "draw.node": 983
+    },
+    "trace": "b9fc1ea9aefc77a5304c894e66c42a2a3495f97cff94642f088f68147c1603b4"
+  },
+  "mass38/lookup41-controls-0-2": {
+    "rows": 1951,
+    "references": 981,
+    "counts": {
+      "searches": 981,
+      "draw.node": 981
+    },
+    "trace": "ffb6cac9e76bfbeec7206c87ab03d1d0e50a15afcacb626f2cce4c4262c7e11c"
+  },
+  "mass38/lookup41-neighbours-0-1-2-3-4-0": {
+    "rows": 4209,
+    "references": 4209,
+    "counts": {
+      "searches": 12496,
+      "draw.node": 12496
+    },
+    "trace": "82820199772f7902c57fcf218bf7d0ba8be261ec030cb077e607ab440b11598f"
+  },
+  "mass38/lookup41-neighbours-0-1-2-3-4-1": {
+    "rows": 4209,
+    "references": 4209,
+    "counts": {
+      "searches": 12126,
+      "draw.node": 12126
+    },
+    "trace": "bd6e289e2323e9ebcca04b74611b6b734e7b4894800a7ce65d47bc38873e422a"
+  },
+  "mass38/lookup41-neighbours-0-1-2-3-4-2": {
+    "rows": 4208,
+    "references": 4208,
+    "counts": {
+      "searches": 12088,
+      "draw.node": 12088
+    },
+    "trace": "bb25dae54ca568f194384809ec7c92c36aef41208ddf6f85fa08d47d7cb9d93f"
+  },
+  "mass38/lookup41-plans45-opus-0": {
+    "rows": 541,
+    "references": 389,
+    "counts": {
+      "searches": 584,
+      "draw.node": 432
+    },
+    "trace": "a48862bc8a4322cda479dbc6e948acbff49c69ef20b1b421089105a30ec8bcf2"
+  },
+  "mass38/lookup41-plans45-opus-1": {
+    "rows": 541,
+    "references": 400,
+    "counts": {
+      "searches": 585,
+      "draw.node": 444
+    },
+    "trace": "ae1ba05d2ccaeaeb419401704de2c9d512f1cab69eda9ee8439e5ace81e0fda2"
+  },
+  "mass38/lookup41-plans45-opus-2": {
+    "rows": 542,
+    "references": 374,
+    "counts": {
+      "searches": 572,
+      "draw.node": 404
+    },
+    "trace": "166df2ff5156832d4abdc210a65a6209373632db1c0cd3af00bd45eb154a3a64"
+  },
+  "mass38/lookup41-compound45-opus-0": {
+    "rows": 1015,
+    "references": 1015,
+    "counts": {
+      "searches": 3267,
+      "draw.node": 3267
+    },
+    "trace": "3498b8f8a99159578e348ef83e39d2564192bf085887bac79c51e1a1ec033027"
+  },
+  "mass38/lookup41-compound45-opus-1": {
+    "rows": 1013,
+    "references": 1013,
+    "counts": {
+      "searches": 3276,
+      "draw.node": 3276
+    },
+    "trace": "faa22c2de861e083328e9c02e012903707ca934fce0aed2e44e26aee688871c0"
+  },
+  "mass38/lookup41-compound45-opus-2": {
+    "rows": 1013,
+    "references": 1013,
+    "counts": {
+      "searches": 3303,
+      "draw.node": 3303
+    },
+    "trace": "b76bb2e672676556f9246d6cb141738bdffc32349a2b6e188099811e637f3e4b"
+  },
+  "mass38/lookup41-relative45-opus-0": {
+    "rows": 1603,
+    "references": 706,
+    "counts": {
+      "searches": 2706,
+      "draw.node": 1035
+    },
+    "trace": "cbd437cc0b17afe206de54bc165b7fd347325b0ef75d535193a05a473b37a5e1"
+  },
+  "mass38/lookup41-relative45-opus-1": {
+    "rows": 1602,
+    "references": 777,
+    "counts": {
+      "searches": 2875,
+      "draw.node": 1179
+    },
+    "trace": "d877b047d95b36c6e8de8d2944a38c748775057bfaacf175495a7a026dd305a4"
+  },
+  "mass38/lookup41-relative45-opus-2": {
+    "rows": 1599,
+    "references": 729,
+    "counts": {
+      "searches": 2743,
+      "draw.node": 1072
+    },
+    "trace": "51c718209d5a17fa4c37e11a7e735793e2687931468bc8dddafad2a0504c19e3"
+  },
+  "mass38/lookup41-controls45-opus-0": {
+    "rows": 2396,
+    "references": 1173,
+    "counts": {
+      "searches": 1173,
+      "draw.node": 1173
+    },
+    "trace": "5edec2dc040c177e3345341a50bb602e69f1557d81410481d64e5918cb601cd9"
+  },
+  "mass38/lookup41-controls45-opus-1": {
+    "rows": 2403,
+    "references": 1173,
+    "counts": {
+      "searches": 1173,
+      "draw.node": 1173
+    },
+    "trace": "1794870648c9fd9cf1e4361cc0df2fad80a6e2dcd1e4687cb9ab00850a77dd9f"
+  },
+  "mass38/lookup41-controls45-opus-2": {
+    "rows": 2402,
+    "references": 1173,
+    "counts": {
+      "searches": 1173,
+      "draw.node": 1173
+    },
+    "trace": "227a5c65b741629acf57941ca81b6ab8e0ebe272a09e6d065e2b934e750a83c7"
+  },
+  "mass38/lookup41-neighbours45-opus-0": {
+    "rows": 4106,
+    "references": 4106,
+    "counts": {
+      "searches": 12412,
+      "draw.node": 12412
+    },
+    "trace": "aa93292193d491a4faf820920b378e90063b3ee7909bed1412ef991c5b5315ce"
+  },
+  "mass38/lookup41-neighbours45-opus-1": {
+    "rows": 4109,
+    "references": 4109,
+    "counts": {
+      "searches": 11801,
+      "draw.node": 11801
+    },
+    "trace": "fc33744fe8e1c5b662c782af50efccceea70eab985e22627e74732c57016cf06"
+  },
+  "mass38/lookup41-neighbours45-opus-2": {
+    "rows": 4104,
+    "references": 4104,
+    "counts": {
+      "searches": 11548,
+      "draw.node": 11548
+    },
+    "trace": "da89f39e63e90694d3e502fb3a6ed027cc2d8171c615372518788511c87d2bc4"
+  },
+  "mass38/lookup41-neighbours45-agent45-0": {
+    "rows": 84,
+    "references": 84,
+    "counts": {
+      "searches": 235,
+      "draw.node": 235
+    },
+    "trace": "5fb9f418731f94adf3f009ae40f213b7b54197c160ed9e3c44790ae497622203"
+  },
+  "live50/entry": {
+    "rows": 1056,
+    "references": 0,
+    "counts": {},
+    "trace": "50d094b160c9b18ea464bc89c684ded3263c2cd9eaab9eea1079d87960e1952a"
+  },
+  "live50/neutral": {
+    "rows": 534,
+    "references": 0,
+    "counts": {},
+    "trace": "af57e3d00e2d1ea087513c966ce325dbd61ce87ca7ffedf0858d3800150199e1"
+  },
+  "live50/refusal": {
+    "rows": 539,
+    "references": 0,
+    "counts": {},
+    "trace": "f007510533cf5ea4a4bc1e5e8c1d066e502caae55147cf64d649d1fd4607a8f7"
+  },
+  "live50/infer": {
+    "rows": 2672,
+    "references": 0,
+    "counts": {},
+    "trace": "4df370d3d248ac8c4aa3ad6fe8edcb972efb54aa63910f6de76851492e2e89c5"
+  }
+}

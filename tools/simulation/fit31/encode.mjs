@@ -21,6 +21,8 @@ import {closeReader} from '../exchanges/reader.mjs'
 const [condition, path] = process.argv.slice(2)
 assert(['input1','input4','input5'].includes(condition))
 const {runtime} = await openModel('wireVSS',{weights:false,tools:process.env.WEBMEET_ACK==='1'?withAcknowledgement:undefined,observer:'typed'})
+// These older training packs predate linked nominal values. Reproduce their exact inputs.
+if(process.env.RELABEL54)runtime.host.valueProjection='nominal-v1'
 runtime.inputCondition = condition
 const active = await policy(runtime, 'frozen')
 const cfg = active.lib.config
@@ -68,7 +70,11 @@ async function prepare(row) {
   assert.equal(state.focus,row.focus ?? '')
   const snapshot = sha(state.scene)
   const syntax = sentences(row.syntax)
-  const r = await execute(state,syntax,row.calls)
+  let r = await execute(state,syntax,row.calls)
+  if(process.env.RELABEL54){
+    const {relabel}=await import('../relabel54/plan.mjs')
+    r=await relabel(active,state,syntax,row.calls,r)
+  }
   assert.deepEqual(r.session.scene,row.after)
   const {enc, targets} = r
   const action = targets.at(-2)
@@ -77,7 +83,7 @@ async function prepare(row) {
   const audit = {
     id:row.id, parent:row.parent, writer:row.writer, turns:row.history.length,
     input:sha(row.syntax), before:snapshot, after:sha(r.session.scene),
-    labels:sha(row.calls), query:queryDigest(enc,targets[0][0]), context:enc.context,
+    labels:r.audit?.labels??sha(row.calls), relabel:r.audit, query:queryDigest(enc,targets[0][0]), context:enc.context,
     step:action[0], operation:action[1], prefix:row.calls.length-1,
     candidates:[], excluded:[]
   }

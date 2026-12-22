@@ -23,6 +23,8 @@ import {policy,observer,definitions,histories} from './arms.mjs'
 import {detour} from './detour.mjs'
 const [mode,arm,corpus='original',features]=process.argv.slice(2)
 const {runtime}=await openModel(mode,{weights:false,observer:observer(arm)})
+// These older training packs predate linked nominal values. Reproduce their exact inputs.
+if(process.env.RELABEL54)runtime.host.valueProjection='nominal-v1'
 const experiment=process.argv[6]
 if(experiment){
   assert(corpus==='interleaved'&&arm==='frozen')
@@ -147,7 +149,7 @@ async function one(active,state,syntax,calls,stored){
   if(exact&&!experiment)assert.deepEqual(targets.at(-1),expected(stored.stop))
   const done={enc:tx.enc,targets,...tx.finish()}
   if(!experiment)return done
-  const result=await active.remember({...done,observations:tx.observations,calls})
+  let result=await active.remember({...done,observations:tx.observations,calls})
   const previous=state.transcript??[]
   const expectedHistory=previous.flatMap(t=>[
     ...(experiment!=='input1'?t.request:[]),
@@ -158,6 +160,11 @@ async function one(active,state,syntax,calls,stored){
   tx.enc.audit={...tx.enc.context,syntax:digest(syntax),labels:digest(JSON.stringify(calls)),
     output:result.presentation.text,body:result.presentation.body,replySyntax:result.replySyntax,
     previous:previous.length,request:thisTurn.request.length,reply:thisTurn.reply.length}
+  if(process.env.RELABEL54){
+    const {relabel}=await import('./relabel54/plan.mjs')
+    result=await relabel(active,state,sentences(syntax),calls,result)
+    result.enc.audit={...tx.enc.audit,labels:result.audit.labels??tx.enc.audit.labels,relabel:result.audit}
+  }
   return result
 }
 try{

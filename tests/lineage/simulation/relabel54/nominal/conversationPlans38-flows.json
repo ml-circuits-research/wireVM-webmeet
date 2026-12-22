@@ -1,0 +1,12 @@
+{
+  "source": "conversationPlans38/flows",
+  "rows": 216,
+  "retained": 192,
+  "added": 32,
+  "omitted": {
+    "different state or reply": 24
+  },
+  "withObject": 56,
+  "original": "d36d2a148c38630e4c2d7d13227a7e1c65fc91c3a3b1e199eee979d71357ee8a",
+  "audit": "124b13fdbb4e88951174f129119933ece0ceabdc0d3136522674d8fc29669eee"
+}

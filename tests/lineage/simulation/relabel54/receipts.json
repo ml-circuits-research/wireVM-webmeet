@@ -1,0 +1,157 @@
+{
+  "mass38/lookup41-plans-0-1-opus-0": {
+    "rows": 4121,
+    "searches": 4557,
+    "arguments": 3174
+  },
+  "mass38/lookup41-plans-0-1-opus-1": {
+    "rows": 4129,
+    "searches": 4487,
+    "arguments": 2999
+  },
+  "mass38/lookup41-plans-0-1-opus-2": {
+    "rows": 4121,
+    "searches": 4442,
+    "arguments": 2978
+  },
+  "mass38/lookup41-compound-0-1-opus-0": {
+    "rows": 2009,
+    "searches": 6257,
+    "arguments": 6257
+  },
+  "mass38/lookup41-compound-0-1-opus-1": {
+    "rows": 2008,
+    "searches": 6130,
+    "arguments": 6130
+  },
+  "mass38/lookup41-compound-0-1-opus-2": {
+    "rows": 2009,
+    "searches": 6246,
+    "arguments": 6246
+  },
+  "mass38/lookup41-relative-0-1-opus-0": {
+    "rows": 3726,
+    "searches": 8385,
+    "arguments": 7511
+  },
+  "mass38/lookup41-relative-0-1-opus-1": {
+    "rows": 3725,
+    "searches": 8288,
+    "arguments": 7400
+  },
+  "mass38/lookup41-relative-0-1-opus-2": {
+    "rows": 3725,
+    "searches": 8193,
+    "arguments": 7256
+  },
+  "mass38/lookup41-controls-0-0": {
+    "rows": 1953,
+    "searches": 980,
+    "arguments": 980
+  },
+  "mass38/lookup41-controls-0-1": {
+    "rows": 1959,
+    "searches": 983,
+    "arguments": 983
+  },
+  "mass38/lookup41-controls-0-2": {
+    "rows": 1951,
+    "searches": 981,
+    "arguments": 981
+  },
+  "mass38/lookup41-neighbours-0-1-2-3-4-0": {
+    "rows": 4209,
+    "searches": 12496,
+    "arguments": 12496
+  },
+  "mass38/lookup41-neighbours-0-1-2-3-4-1": {
+    "rows": 4209,
+    "searches": 12126,
+    "arguments": 12126
+  },
+  "mass38/lookup41-neighbours-0-1-2-3-4-2": {
+    "rows": 4208,
+    "searches": 12088,
+    "arguments": 12088
+  },
+  "mass38/lookup41-plans45-opus-0": {
+    "rows": 541,
+    "searches": 584,
+    "arguments": 432
+  },
+  "mass38/lookup41-plans45-opus-1": {
+    "rows": 541,
+    "searches": 585,
+    "arguments": 444
+  },
+  "mass38/lookup41-plans45-opus-2": {
+    "rows": 542,
+    "searches": 572,
+    "arguments": 404
+  },
+  "mass38/lookup41-compound45-opus-0": {
+    "rows": 1015,
+    "searches": 3267,
+    "arguments": 3267
+  },
+  "mass38/lookup41-compound45-opus-1": {
+    "rows": 1013,
+    "searches": 3276,
+    "arguments": 3276
+  },
+  "mass38/lookup41-compound45-opus-2": {
+    "rows": 1013,
+    "searches": 3303,
+    "arguments": 3303
+  },
+  "mass38/lookup41-relative45-opus-0": {
+    "rows": 1603,
+    "searches": 2706,
+    "arguments": 1035
+  },
+  "mass38/lookup41-relative45-opus-1": {
+    "rows": 1602,
+    "searches": 2875,
+    "arguments": 1179
+  },
+  "mass38/lookup41-relative45-opus-2": {
+    "rows": 1599,
+    "searches": 2743,
+    "arguments": 1072
+  },
+  "mass38/lookup41-controls45-opus-0": {
+    "rows": 2396,
+    "searches": 1173,
+    "arguments": 1173
+  },
+  "mass38/lookup41-controls45-opus-1": {
+    "rows": 2403,
+    "searches": 1173,
+    "arguments": 1173
+  },
+  "mass38/lookup41-controls45-opus-2": {
+    "rows": 2402,
+    "searches": 1173,
+    "arguments": 1173
+  },
+  "mass38/lookup41-neighbours45-opus-0": {
+    "rows": 4106,
+    "searches": 12412,
+    "arguments": 12412
+  },
+  "mass38/lookup41-neighbours45-opus-1": {
+    "rows": 4109,
+    "searches": 11801,
+    "arguments": 11801
+  },
+  "mass38/lookup41-neighbours45-opus-2": {
+    "rows": 4104,
+    "searches": 11548,
+    "arguments": 11548
+  },
+  "mass38/lookup41-neighbours45-agent45-0": {
+    "rows": 84,
+    "searches": 235,
+    "arguments": 235
+  }
+}

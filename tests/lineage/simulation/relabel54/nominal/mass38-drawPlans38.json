@@ -1,0 +1,16 @@
+{
+  "source": "mass38/drawPlans38",
+  "rows": 2361,
+  "retained": 1581,
+  "added": 1124,
+  "omitted": {
+    "no unique offered description": 678,
+    "different state or reply": 32,
+    "replay Unreachable pointer tool.draw-group.members": 8,
+    "replay Unreachable pointer tool.draw-include.selection": 3,
+    "replay Unreachable pointer tool.draw-layout.members": 59
+  },
+  "withObject": 1849,
+  "original": "3e46b51d2c7b65aa7b0fe5b98ae59a6af60e06409b00e09afa0bf9f35f00c0bf",
+  "audit": "aeca1f5eba9c48a57d07b79a7e68c406d24c10b3d2d17e82ff0575d0fa8ea305"
+}

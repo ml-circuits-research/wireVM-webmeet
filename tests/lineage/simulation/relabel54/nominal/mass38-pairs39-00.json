@@ -1,0 +1,21 @@
+{
+  "source": "mass38/pairs39-00",
+  "rows": 2018,
+  "retained": 1084,
+  "added": 2206,
+  "omitted": {
+    "replay Unreachable pointer tool.draw-layout.members": 172,
+    "no unique offered description": 516,
+    "replay Unreachable pointer tool.draw-clear-chart.revision": 17,
+    "lookup did not confirm the annotated object": 35,
+    "replay Unreachable pointer tool.draw-group.members": 110,
+    "different state or reply": 24,
+    "replay Unreachable pointer tool.draw-include.selection": 16,
+    "replay Unreachable pointer tool.draw-export.revision": 18,
+    "replay Unreachable pointer tool.draw-all.revision": 22,
+    "replay Unreachable pointer tool.draw-inventory.revision": 4
+  },
+  "withObject": 1958,
+  "original": "65a20a1311e53afd025b9e444a3229fad4257d98ddb7f69d19de58d7fe3d931d",
+  "audit": "d9752fb66c77b90be0c4c02b60ca430696c89446ea2a81792b05877f5843e0a6"
+}

@@ -1,0 +1,12 @@
+{
+  "source": "mass38/rename39",
+  "rows": 659,
+  "retained": 658,
+  "added": 658,
+  "omitted": {
+    "no unique offered description": 1
+  },
+  "withObject": 659,
+  "original": "5aeb0bd45d7f1aed911bea3d8c30e223856e61ee7ff7e713ce5baa545fcfb3d1",
+  "audit": "944e6d4775787ea71dc8fee361be04fa0c29b1aa26b805138d78d72842d0ac75"
+}

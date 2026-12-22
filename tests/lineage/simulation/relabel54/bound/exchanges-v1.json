@@ -1,0 +1,13 @@
+{
+  "source": "exchanges-v1",
+  "rows": 9822,
+  "retained": 8987,
+  "added": 4678,
+  "omitted": {
+    "no unique offered description": 760,
+    "different state or reply": 75
+  },
+  "withObject": 3923,
+  "original": "a00caed6645efc229b9c2a85816781cbd273c312f8253416113ec374ed5aba33",
+  "audit": "3e3a9c17819344ea2aaf3d1f06dfec97a08792eec3ca3f4a30f0b51d6ff6438d"
+}

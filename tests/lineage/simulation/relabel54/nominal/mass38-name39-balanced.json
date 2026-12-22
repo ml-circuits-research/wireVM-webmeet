@@ -1,0 +1,12 @@
+{
+  "source": "mass38/name39-balanced",
+  "rows": 3309,
+  "retained": 3206,
+  "added": 568,
+  "omitted": {
+    "no unique offered description": 103
+  },
+  "withObject": 2809,
+  "original": "b01d8893ae083ba74486f5580803e01ccbcc9fdc246e8698c2e9af318527445e",
+  "audit": "dfa3c73cb78eddeb9f7c1f76cda117b796bb92542f19dd5681f1e06332eae8f5"
+}

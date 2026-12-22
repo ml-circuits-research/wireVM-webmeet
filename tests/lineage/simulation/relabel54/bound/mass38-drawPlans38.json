@@ -1,0 +1,13 @@
+{
+  "source": "mass38/drawPlans38",
+  "rows": 2361,
+  "retained": 1651,
+  "added": 1267,
+  "omitted": {
+    "no unique offered description": 678,
+    "different state or reply": 32
+  },
+  "withObject": 1849,
+  "original": "3e46b51d2c7b65aa7b0fe5b98ae59a6af60e06409b00e09afa0bf9f35f00c0bf",
+  "audit": "86274ba65c62d4c5fd3a4608ca4e821985d5c085cdc856b08e2d70a34d5f6da3"
+}

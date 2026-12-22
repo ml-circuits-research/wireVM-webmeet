@@ -1,0 +1,17 @@
+{
+  "source": "mass38/pairs39-04",
+  "rows": 2021,
+  "retained": 1451,
+  "added": 3015,
+  "omitted": {
+    "no unique offered description": 553,
+    "lookup did not confirm the annotated object": 9,
+    "replay tool.draw-ask @t3 \u2014 @d4 draw.pending Bad reference candidate=$obj10 (draw.group)": 1,
+    "replay tool.draw-ask @t3 \u2014 @d4 draw.pending Bad reference candidate=$obj11 (draw.group)": 4,
+    "replay tool.draw-ask @t3 \u2014 @d4 draw.pending Bad reference candidate=$obj12 (draw.group)": 2,
+    "replay tool.draw-ask @t3 \u2014 @d4 draw.pending Bad reference candidate=$obj13 (draw.group)": 1
+  },
+  "withObject": 1969,
+  "original": "6fa713e36f1be42a5425d4cbfa6fad3dc3735869eb2d41eab95c4453ec48eeb4",
+  "audit": "dc3b58514343e0c1fe87888d2609f33a122dd074357538deb370c931abf486f2"
+}

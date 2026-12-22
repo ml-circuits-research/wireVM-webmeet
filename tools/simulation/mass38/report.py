@@ -42,7 +42,7 @@ for name,path in packs.items():
 for key,entries in e.panels(inputs):observe(key,entries)
 assert counts['short300']==300 and counts['stories84']==84
 registry=e.registered
-if stage in ('lookup','authored','balanced45','mixed51','named51'):
+if stage in ('lookup','authored','balanced45','mixed51','named51','relabel54'):
     # This is an opt-in registry. The types and operation list are unchanged.
     # The only new valid values are speech.ack and the current user turn.
     assert all(info['params']['acknowledgement'] for info in data)
@@ -65,7 +65,7 @@ def entries():
 e.table(str(out/(stage+'.tsv.gz')),['first','second','identity','reuse','status','train']+
         [p+'.'+m for m in ('hits','whole') for p in fields],entries())
 report=dict(stage=stage,sources=inputs,rows=counts,coverage=stats,missing=data[0]['missing'])
-if stage in ('lookup','authored','balanced45','mixed51','named51'):
+if stage in ('lookup','authored','balanced45','mixed51','named51','relabel54'):
     report['restrictions']={'tool.dialog-reply':{'choice':'speech.ack','source':'user'}}
 e.save(out/(stage+'.json'),(json.dumps(report,indent=2)+'\n').encode())
 print(counts,stats)

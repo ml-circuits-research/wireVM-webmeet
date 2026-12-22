@@ -1,0 +1,13 @@
+{
+  "source": "mass38/pairs39-03",
+  "rows": 2019,
+  "retained": 1457,
+  "added": 3360,
+  "omitted": {
+    "no unique offered description": 555,
+    "lookup did not confirm the annotated object": 7
+  },
+  "withObject": 1965,
+  "original": "b4d16dd455f3827b2ae47372f1ae786d53836d1f18409f8834a869c0036571c5",
+  "audit": "f4ef6c123173dbd1eb65d986941110e64712e2b79118aed3084e13d5139eab67"
+}
