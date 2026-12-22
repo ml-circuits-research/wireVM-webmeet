@@ -18,13 +18,14 @@ import {policy} from '../arms.mjs'
 import {aligned,readReply,readerId,close} from './reader.mjs'
 const [source,out,first='0',stride='1',end='Infinity']=process.argv.slice(2)
 const connections=['connections86','renames86'].includes(source)
-const updated=source==='revision77'||connections
+const twins=source==='contrasts96'
+const updated=source==='revision77'||connections||twins
 const mixed=!updated&&source!=='contrasts'
 const prior=process.env.WEBMEET_ANNOTATIONS
 const fix=(prior||updated)?await import('./equivalent.mjs'):null
 import {repair} from './repair.mjs'
 assert(mixed?['opus','sonnet','haiku','luna','terra','sol'].includes(source):true)
-const top=connections?'../'+source+'/':mixed?'../mixed72/':updated?'../contrasts74/revision77/':'../contrasts74/'
+const top=connections||twins?'../'+source+'/':mixed?'../mixed72/':updated?'../contrasts74/revision77/':'../contrasts74/'
 const json=name=>JSON.parse(readFileSync(file(top+name+'.json')))
 const readRows=(name,key)=>{
   const body=gunzipSync(readFileSync(file(top+name+'.jsonl.gz'))).toString()
@@ -38,8 +39,8 @@ const starts=connections?contexts.allocate(plans,loadQuestions()):null
 function loadQuestions(){
   return JSON.parse(readFileSync(file('../mixed72/allocation.json'))).questions
 }
-const changes=updated&&!connections?load(top+'revisions.jsonl'):[]
-if(updated&&!connections)assert.equal(digest(changes),lock.changes)
+const changes=updated&&!connections&&!twins?load(top+'revisions.jsonl'):[]
+if(updated&&!connections&&!twins)assert.equal(digest(changes),lock.changes)
 const changed=new Set(changes.map(r=>r.id))
 const bank=[...policyConfig.bank]
 const {runtime}=await openModel('wireVSS',{weights:false,tools:withAcknowledgement,observer:'typed'})
@@ -128,8 +129,16 @@ async function replay(row,say){
   row.turns=[]
   row.zone=mixed?'A':p.zone
   row.parent=mixed?p.id:p.family
-  let s=trainingSession(p.scene,connections?p.focus:'')
+  let s=trainingSession(p.scene,connections||twins?p.focus:'')
   if(!say?.trim())throw Error('Missing author wording')
+  if(twins){
+    assert.equal(p.trail.length,1)
+    row.pair=p.pair
+    row.kind=p.kind
+    const {compareSpans}=await import('../pairs96/mentions.mjs')
+    const mentions=row.mentions=compareSpans(say,p.goal.spans)
+    if(mentions.absent.length)throw Error('Missing assigned span: '+mentions.absent.join(', '))
+  }
   if(mixed){
     const {axis,method,score}=p.profile
     assert.equal(method,'infer')
@@ -239,7 +248,17 @@ async function processGroup(slug,sourceHash,items,inherit=true,edits){
 }
 mkdirSync(out,{recursive:true})
 try{
-  if(mixed){
+  if(twins){
+    const {packet}=await import('../author38/submitted.mjs')
+    const order=load(top+'order.jsonl')
+    assert.equal(lock.count,plans.size)
+    for(let i=+first;i<order.length&&i<Number(end);i+=Number(stride)){
+      const r=packet(source,i)
+      if(!r)continue
+      await processGroup('contrast-'+i,r.sourceHash,
+        r.ids.map((id,j)=>({id,writer:r.writer,say:r.items[j]?.say})),false,r.edits)
+    }
+  }else if(mixed){
     const name='train/'+source,meta=json(name)
     const rows=readRows(name,meta.raw).filter(r=>plans.get(r.parent).profile.method==='infer')
     for(let i=+first;100*i<rows.length&&i<Number(end);i+=Number(stride)){
