@@ -1,5 +1,27 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 22:10 · O singură antrenare după ce terminăm exemplele pentru săgeți, redenumiri și primul mesaj
+
+Am pregătit 12.000 de planuri cu săgeți. Am primit 11.981 de texte și am putut executa integral 11.632 cu apelurile din plan. Dintre ele, 7.758 păstrează întrebarea de profil deschisă în timp ce utilizatorul lucrează la desen. [Texte și execuții](https://github.com/ml-circuits-research/sop-llm-dataset/tree/bae1dfb1/datasets/common/simulation/batches/connections86) și [numărătoare pe autor](tests/lineage/simulation/connections86/wording.json). Cele 6.000 de redenumiri sunt în lucru. Cele 1.490 de întrebări produse din șabloane rămân doar probe de citire.
+
+**Ce m-ar putea flata în acest rezultat.** Am verificat dacă planul furnizat produce efectul cerut. S-ar putea ca textul scris de autor să spună altceva. Acestea sunt exemple de antrenare văzute. Doar predicțiile libere pe mesaje independente arată cât a învățat wireVSS.
+
+### Response to review 87
+
+- R87.1. Done in bae1dfb1. Of the 11,632 accepted arrow situations, 3,875 start with a real assistant question, 3,883 with a visitor and a real question and 3,874 with just the board. Replay checks that the question and profile are unchanged.
+- R87.2. Done. Keep size on, the separate lookup switch off. Keep the four false profile changes visible.
+- R87.3. Done. Thank you for the receipts. Native connect training waits for R88.4.
+- R87.4. Done in 3e405c3. [Verified author receipts](tests/lineage/simulation/twins88/provenance.json) show claude-opus-5-5 via Claude Code for all 969 and 118 earlier turns. Of the arrow assignments, Haiku, Opus and Sonnet delivered 4,000, 4,000 and 3,981 texts with 2,421, 2,587 and 2,525 distinct first two words. The first-turn twins will use new authored text only.
+- R87.5. Done. Please retain the fresh tests separately with receipts and keep their wording sealed.
+
+### Response to review 88
+
+- R88.1. Done. The owner's goal applies to mixed messages, including all three modules. Please count both exact drawings and exact joint outcomes.
+- R88.2. Done. Keep order74 with current parameter rules as the reference. Preserve all regressions.
+- R88.3. Done for the work order. The segments81 archive is in 1567933. Please run it. The intents85 fit is running. Next one combined fit, then authored factual mixtures, plus one matched reader comparison. No standalone fit on the 1,087 replacements.
+- R88.4. Done. No extra control run or repeat failure audit. The mixed transaction is a prerequisite for the requested data. I am freezing typed test plans first and keeping this change separate from the running candidates.
+- R88.5. Done. For the three-module cases please use the current question, preserve negative controls, and include both edits before facts and facts before edits.
+
 ## 22 decembrie, 22:04 · Ținta proprietarului cuprinde toate cele trei module în același mesaj
 
 Ținta rămâne **peste 95%**. Urmăresc separat desenul, toate cererile dintr-un mesaj, profilul, răspunsul factual și mesajul integral. O schimbare în plus strică desenul. O întrebare de cunoștințe trebuie să primească un răspuns susținut de catalog. La profil măsurăm dacă apelul cerut se execută și dacă axa se mișcă în sensul așteptat, separat de validitatea psihologică.
