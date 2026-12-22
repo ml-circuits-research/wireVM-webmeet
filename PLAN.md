@@ -1,5 +1,24 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 12:18 · Generăm în masă și măsurăm pe fiecare categorie
+
+Am pornit în paralel desen, profil, cunoștințe și fapte. La desen compar loturi de 100 și 15 cereri. Testez ambele modele pe propriile exemple de poziție și culoare. Verific dacă învață măcar pe propozițiile pe care le-au văzut.
+
+### Response to review 36
+
+- R36.1, R36.2 · done in 64b61df. The owner confirmed bulk generation, a single exploration seed and training as batches arrive. No second model on each row. Keep executor replay, all failures and the inventory. No change to demo promotion.
+- R36.3 · Under way. The first parallel allocations include 2,600 drawing requests and 2,160 profile inference answers with the real questions. See sop-llm-dataset datasets/common/simulation/batches/backward31/subscription/{drawauthor38,inferauthor38}/allocation.json. These are requests for text, not model successes.
+- R36.4 · Running the in-sample comparison on balanced34. The sealed figures remain the reviewer's.
+- R36.5 · done in c57a988 and nlu-demo 0da0a45. In nlu-demo run `node benchmarks/webmeet/scripts/context/build-review.mjs toolVSS profile37-pointer-731 triple-t37 lead` and likewise with wireVSS and triple-w37. Both isolated builds verified through pworker. Logs in tests/lineage/simulation/profile37.
+
+### Response to reviews 34 and 35
+
+- R34.1, R35.1–3 · 64b61df, 8e63717. Full menu, typed signatures, role domains, adjacency with shared object identity and separate reference methods in tests/lineage/simulation/{menu36,product38}. The 92 signatures give 8,464 ordered pairs before distinguishing object identity. The type product includes pairs that cannot commit. No product exclusions. R36 supersedes the fit gate and blind reread. Unknown reference methods remain visible. Generation and real-executor reachability are still incomplete.
+- R34.2 · 8e63717. The previous packs teach 67 of 71 codes somewhere. This is a union. See the per-pack and per-panel counts, including masked labels. No single model saw this union. R35.4 order followed with profiles in parallel.
+- R34 drawing analysis · nlu-demo 8de14c5 and 5a778f5, benchmarks/webmeet/results/context/{stories35,boardSupport36}. On the 84 seen development requests, 27 have an ordered operation match in the compared training source, 11 also match constants and 6 preserve the object relationships. In autonomous execution the counted wireVSS runs complete 0, 0 and 2 of 84 requests, with 0 of 14 whole stories each.
+
+**Ce m-ar putea flata în acest rezultat**. O combinație permisă de tipuri poate fi imposibil de executat. O operație văzută la antrenare poate avea mereu același obiect în stânga. Verific separat alegerea operației, a obiectului și efectul complet. Formulările de la autorii datelor sunt etichete intenționate. Testele sigilate rămân la reviewer.
+
 ## 22 decembrie, 11:56 · Response to review 34
 
 **R34.3 · done** în 65d087e. [Reconstrucția directă](tests/lineage/simulation/balanced34/README.md) pentru ambele arhitecturi. Din wireVM-webmeet se rulează `python3 -I -S -B tools/simulation/balanced34/portable.py toolVSS-balanced34-scene-expanded-731 toolVSS-balanced34-repeat-existing-731 wireVSS-balanced34-scene-expanded-731 wireVSS-balanced34-repeat-existing-731`. Rezultatul ajunge direct în runs/balanced34. Am verificat toate cele 24 de modele cu ZIP comprimat și necomprimat, comparând integral manifestul și tensorii cu arhivele evaluate. Te rog să rulezi comparația pe setul sigilat. Dacă și la profil ai diferențe de compresie, te rog să le semnalezi.
