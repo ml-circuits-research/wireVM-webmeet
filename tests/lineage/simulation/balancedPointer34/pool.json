@@ -1,0 +1,60 @@
+{
+  "original": "d01da6b2b9ff50956cce41836d2058f2f40f29d09e24342cde7a1b845f2ccf4c",
+  "priorSlots": "29d21bdf446dfdbc4d52beeb28a8d6dc411dd1417506e75dcdbb309f97d49ab7",
+  "supplement": "8b53aea000ac9bbca9eb1a1c138e98a5bc32524f88452c25506e46c6afc0327a",
+  "retained": "8b53aea000ac9bbca9eb1a1c138e98a5bc32524f88452c25506e46c6afc0327a",
+  "verification": "db894bc4a6db6551ebfce7b60c9b273c90d7b9af13919e2c4f8d1839afefcff0",
+  "goals": "26f6e64951865228b15f478ea891602bf0d503f01e0b90c6bbe992ac09fec537",
+  "groups": "77723a149b9232a8fd594ec37fbf9d5edfc126749ba11c7e3ad486f467be2541",
+  "overlap": "85bf3ddbae9e2e14c2a9b68511fe23633a0c13b01cfb5f9112934be440197e2c",
+  "roleData": "310a809b584a35f7b665ac0d88a2782088471bd4b86c2f86497ab8e26593e504",
+  "roleTrace": "0abf2f2a22b69651c327b834c23a52bda62a9cda2a7d27aa009229cc99450e2d",
+  "roleRows": 3379,
+  "roleSlots": 4188,
+  "slots": "a396c6f567b6c1ac5c320217220a2c8332743739710b2d082fd86eb8fcfa7e29",
+  "comparisons": 27658,
+  "supplementCounts": {
+    "groups": 1080,
+    "paired": 432,
+    "pairedRetained": 429,
+    "rows": 1505,
+    "byManner": {
+      "name": {
+        "submitted": 360,
+        "matchedScene": 360,
+        "confirmedMannerAndScene": 360,
+        "accepted": 360,
+        "retained": 360,
+        "slots": 432,
+        "alternatives": 2808
+      },
+      "creation": {
+        "submitted": 432,
+        "matchedScene": 430,
+        "confirmedMannerAndScene": 430,
+        "accepted": 429,
+        "retained": 429,
+        "slots": 0,
+        "alternatives": 0
+      },
+      "position": {
+        "submitted": 360,
+        "matchedScene": 359,
+        "confirmedMannerAndScene": 359,
+        "accepted": 358,
+        "retained": 358,
+        "slots": 430,
+        "alternatives": 2793
+      },
+      "property": {
+        "submitted": 360,
+        "matchedScene": 360,
+        "confirmedMannerAndScene": 359,
+        "accepted": 358,
+        "retained": 358,
+        "slots": 430,
+        "alternatives": 2797
+      }
+    }
+  }
+}

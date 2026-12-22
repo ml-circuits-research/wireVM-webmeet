@@ -1,0 +1,50 @@
+{
+  "system": "pworker",
+  "jobs": {
+    "prepare": {
+      "id": "gpu-ecfd9442e668",
+      "exit": 0,
+      "logSha256": "5df3ba1ea45c0e712a551ffc48412775e6a81307aa128714525135c922ffd727",
+      "payload": [
+        "cd wireVM-webmeet",
+        "bash tools/simulation/balancedPointer34/run.sh prepare"
+      ]
+    },
+    "rerun-toolVSS": {
+      "id": "gpu-6a5827b0b7ff",
+      "exit": 0,
+      "logSha256": "66f31a16aa86a0b97250815a3093c485010997bfc7a2d616fd4a451ca38790ad",
+      "payload": [
+        "cd wireVM-webmeet",
+        "bash tools/simulation/balancedPointer34/run.sh toolVSS"
+      ]
+    },
+    "rerun-wireVSS": {
+      "id": "gpu-ca261661201c",
+      "exit": 0,
+      "logSha256": "e81b1723b73820b3837bbd4a596b0e05a8ee51b20590a8871f11d35ae7e8ddfd",
+      "payload": [
+        "cd wireVM-webmeet",
+        "bash tools/simulation/balancedPointer34/run.sh wireVSS"
+      ]
+    },
+    "toolVSS": {
+      "id": "gpu-c88af7eb520c",
+      "exit": 1,
+      "logSha256": "2eb4f491eef529324a52530ec040e73d0b098a6811191b5cb26710b02dc9354b",
+      "payload": [
+        "cd wireVM-webmeet",
+        "bash tools/simulation/balancedPointer34/run.sh toolVSS"
+      ]
+    },
+    "wireVSS": {
+      "id": "gpu-444e29103612",
+      "exit": 1,
+      "logSha256": "236f110e6dbb0afb5c546355cd11caba18ae5517884741f204898ec2580d9231",
+      "payload": [
+        "cd wireVM-webmeet",
+        "bash tools/simulation/balancedPointer34/run.sh wireVSS"
+      ]
+    }
+  }
+}

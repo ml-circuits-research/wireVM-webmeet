@@ -2,6 +2,7 @@
 from base64 import b64encode
 from collections import Counter,defaultdict
 from hashlib import sha256
+from pathlib import Path
 import json
 import sys
 import numpy as np

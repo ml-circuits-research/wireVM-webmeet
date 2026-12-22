@@ -1,0 +1,117 @@
+[
+  {
+    "id": "b31-opus-4-0-0",
+    "index": 0,
+    "supplement": false
+  },
+  {
+    "id": "b31-opus-4-1-0",
+    "index": 4,
+    "supplement": false
+  },
+  {
+    "id": "b31-opus-4-2-0",
+    "index": 7,
+    "supplement": false
+  },
+  {
+    "id": "b31-opus-4-2-0",
+    "index": 10,
+    "supplement": false
+  },
+  {
+    "id": "b31-opus-4-2-0",
+    "index": 12,
+    "supplement": false
+  },
+  {
+    "id": "b31-opus-4-4-0",
+    "index": 17,
+    "supplement": false
+  },
+  {
+    "id": "b31-opus-4-7-0",
+    "index": 34,
+    "supplement": false
+  },
+  {
+    "id": "b31-opus-4-7-0",
+    "index": 35,
+    "supplement": false
+  },
+  {
+    "id": "b31-opus-4-10-0",
+    "index": 49,
+    "supplement": false
+  },
+  {
+    "id": "b31-opus-4-10-0",
+    "index": 51,
+    "supplement": false
+  },
+  {
+    "id": "b32-multiple-opus-4-9-0",
+    "index": 7446,
+    "supplement": false
+  },
+  {
+    "id": "b32-multiple-opus-4-9-0",
+    "index": 7447,
+    "supplement": false
+  },
+  {
+    "id": "b32-multiple-opus-4-9-0",
+    "index": 7449,
+    "supplement": false
+  },
+  {
+    "id": "b32-multiple-opus-4-9-0",
+    "index": 7450,
+    "supplement": false
+  },
+  {
+    "id": "b32-multiple-opus-4-9-0",
+    "index": 7451,
+    "supplement": false
+  },
+  {
+    "id": "b32-multiple-opus-4-13-0",
+    "index": 7472,
+    "supplement": false
+  },
+  {
+    "id": "b32-multiple-opus-4-13-0",
+    "index": 7473,
+    "supplement": false
+  },
+  {
+    "id": "b32-balanced-opus-4-0-0",
+    "index": 19260,
+    "supplement": true
+  },
+  {
+    "id": "b32-balanced-opus-4-6-0",
+    "index": 19284,
+    "supplement": true
+  },
+  {
+    "id": "b32-balanced-opus-4-6-0",
+    "index": 19287,
+    "supplement": true
+  },
+  {
+    "id": "b32-balanced-opus-4-6-0",
+    "index": 19288,
+    "supplement": true
+  },
+  {
+    "id": "b32-balanced-opus-4-9-0",
+    "index": 19302,
+    "supplement": true
+  },
+  {
+    "id": "b32-balanced-opus-4-12-0",
+    "index": 19311,
+    "supplement": true
+  }
+]
