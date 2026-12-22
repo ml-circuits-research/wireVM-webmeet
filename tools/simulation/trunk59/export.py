@@ -2,15 +2,17 @@
 from pathlib import Path
 import json,hashlib,sys,zipfile,os
 root=Path(__file__).resolve().parents[3]
-audit=root/'tests/lineage/simulation/trunk59'
+stage=sys.argv[2] if len(sys.argv)>2 else 'trunk59'
+assert stage in ('trunk59','align66')
+audit=root/'tests/lineage/simulation'/stage
 read=lambda p:json.loads(p.read_bytes())
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 schedule=audit/'schedule.json'
 mode=sys.argv[1]
 assert mode in ('wireVSS','toolVSS')
-name=mode+'-mass38-trunk59-731'
+name=mode+'-mass38-'+stage+'-731'
 src=root/'runs/mass38'/(name+'.zip')
-joint=root/'runs/trunk59'/(name+'-joint.zip')
+joint=root/'runs'/stage/(name+'-joint.zip')
 log=read(src.with_suffix('.json'))
 params=log['params']
 assert params['parent']==params['joint']['source']==read(schedule)['parents'][mode]

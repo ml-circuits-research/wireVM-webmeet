@@ -199,10 +199,10 @@ def main(work, source, destination, device):
                   inputProjection='pointer', scoreSlots=log['slots'], approved=len(rows),
                   prepared=ready['selected'], sourcePacks=digest(work/'ready.json'),
                   balance='equal observed axis-score cells within operation', frozen=True)
-    combined=info['simulation'].get('corpus')=='mass38-trunk59'
+    combined=info['simulation'].get('corpus') in ('mass38-trunk59','mass38-align66')
     if combined:
         assert info['simulation']['nominalSpans'] and info['simulation']['acknowledgement']
-        params.update(corpus='mass38-trunk59',parent=info['simulation']['source'],
+        params.update(corpus=info['simulation']['corpus'],parent=info['simulation']['source'],
                       profileTraining='profile43',joint=info['simulation'])
     extra = {k:v for k,v in info.items() if k not in ('simulation','tensors')}
     extra.update(simulation=params,inputProjection='pointer')
