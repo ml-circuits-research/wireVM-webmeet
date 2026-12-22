@@ -1,0 +1,14 @@
+{
+  "file": "fresh-colour.jsonl",
+  "sha": "3222ed3c3b5276c322dfe8608357b66529ae06f9912daadb3780435dd78b6397",
+  "total": 2195,
+  "path": "name-fresh.jsonl",
+  "output": "00344743fcf7ba0180a2b1009d50adf3f0fdf05f4c9981038baee52444839069",
+  "prior": "fresh-both.jsonl",
+  "priorSha": "c022d10f0c8f81157c7d1b70acff4364665cb71ae3e6f9d2f7531aa7f970e025",
+  "control": "arrow-fresh.jsonl",
+  "controlSha": "e3175b6285298cfa0a3c8750ea9ee5d1f96b24598df22c516f53e6ba66942a29",
+  "raw": "41dc95863ef5655511aa83ae0e14adbe194cadf8bc294bf81d72cc30c8dd6dd8",
+  "ledger": "name-fresh.jsonl.gz",
+  "order": "18a5225aa5e9cbf6e745cf4daaf45fe03acce496179e1b1c5d10b42ad415d3b9"
+}

@@ -1,0 +1,661 @@
+{
+  "menu": "3d28ebd6e653fa402a98ebd0df70f3391049d240884c293cdcb724beb066e043",
+  "sources": {
+    "balanced": {
+      "file": "scene.jsonl",
+      "sha": "693e1ef4229b3626619cb3488117db730284426bfaa1e5001e3770856ea0d339",
+      "total": 3309,
+      "path": "name-balanced.jsonl",
+      "output": "43fd0452e1405182df542189b45e1a3a01945d67f0c681542dd5d922a7948201",
+      "prior": "names.jsonl",
+      "priorSha": "f52668a5c2ce6b94cbefeb0f5a918ede6d8e7ffbb1681fef0e65a29855c00e18",
+      "control": "arrow-balanced.jsonl",
+      "controlSha": "5bc0f6fece77252f9a0a50614ddc2426e1a44b46fcb42e24694fb8a363980071",
+      "raw": "ceaca8e7fcad5518714e7671c2be1e435def1772dc56201d6e481082c1f1da0c",
+      "ledger": "name-balanced.jsonl.gz",
+      "order": "142e9db602e1d99071690d36321447b80c8d010fcc4f563ba5780d764a8042ef",
+      "check": {
+        "hash": "2357a9b84f2a0c1c48b3c39909a63b201ed4a097864b71c52108145b527170c9",
+        "different": 3309,
+        "rows": 3309,
+        "output": "43fd0452e1405182df542189b45e1a3a01945d67f0c681542dd5d922a7948201",
+        "ledger": "ceaca8e7fcad5518714e7671c2be1e435def1772dc56201d6e481082c1f1da0c"
+      }
+    },
+    "fresh": {
+      "file": "fresh-colour.jsonl",
+      "sha": "3222ed3c3b5276c322dfe8608357b66529ae06f9912daadb3780435dd78b6397",
+      "total": 2195,
+      "path": "name-fresh.jsonl",
+      "output": "00344743fcf7ba0180a2b1009d50adf3f0fdf05f4c9981038baee52444839069",
+      "prior": "fresh-both.jsonl",
+      "priorSha": "c022d10f0c8f81157c7d1b70acff4364665cb71ae3e6f9d2f7531aa7f970e025",
+      "control": "arrow-fresh.jsonl",
+      "controlSha": "e3175b6285298cfa0a3c8750ea9ee5d1f96b24598df22c516f53e6ba66942a29",
+      "raw": "41dc95863ef5655511aa83ae0e14adbe194cadf8bc294bf81d72cc30c8dd6dd8",
+      "ledger": "name-fresh.jsonl.gz",
+      "order": "18a5225aa5e9cbf6e745cf4daaf45fe03acce496179e1b1c5d10b42ad415d3b9",
+      "check": {
+        "hash": "3a366ba8fa8e977b74462ed3f538c697397ef37319783ecb5420e090d40c5235",
+        "different": 0,
+        "rows": 2195,
+        "output": "00344743fcf7ba0180a2b1009d50adf3f0fdf05f4c9981038baee52444839069",
+        "ledger": "41dc95863ef5655511aa83ae0e14adbe194cadf8bc294bf81d72cc30c8dd6dd8"
+      }
+    }
+  },
+  "groups": {
+    "all": {
+      "rows": 5504,
+      "eligible": 3760,
+      "all": 3667,
+      "unchangedOnFailure": 93,
+      "changedFromArrows": 2302,
+      "queries": 5083,
+      "failures": {
+        "Missing exact current literal": 93
+      }
+    },
+    "balanced": {
+      "rows": 3309,
+      "eligible": 2360,
+      "all": 2280,
+      "unchangedOnFailure": 80,
+      "changedFromArrows": 1662,
+      "queries": 3416,
+      "failures": {
+        "Missing exact current literal": 80
+      }
+    },
+    "single": {
+      "rows": 3351,
+      "eligible": 2385,
+      "all": 2348,
+      "unchangedOnFailure": 37,
+      "changedFromArrows": 1599,
+      "queries": 2348,
+      "failures": {
+        "Missing exact current literal": 37
+      }
+    },
+    "single/name": {
+      "rows": 1574,
+      "eligible": 1574,
+      "all": 1555,
+      "unchangedOnFailure": 19,
+      "changedFromArrows": 1555,
+      "queries": 1555,
+      "failures": {
+        "Missing exact current literal": 19
+      }
+    },
+    "balanced/single/name": {
+      "rows": 934,
+      "eligible": 934,
+      "all": 915,
+      "unchangedOnFailure": 19,
+      "changedFromArrows": 915,
+      "queries": 915,
+      "failures": {
+        "Missing exact current literal": 19
+      }
+    },
+    "single/position": {
+      "rows": 966,
+      "eligible": 0,
+      "all": 0,
+      "unchangedOnFailure": 0,
+      "changedFromArrows": 0,
+      "queries": 0,
+      "failures": {}
+    },
+    "balanced/single/position": {
+      "rows": 331,
+      "eligible": 0,
+      "all": 0,
+      "unchangedOnFailure": 0,
+      "changedFromArrows": 0,
+      "queries": 0,
+      "failures": {}
+    },
+    "arrow": {
+      "rows": 848,
+      "eligible": 616,
+      "all": 616,
+      "unchangedOnFailure": 0,
+      "changedFromArrows": 0,
+      "queries": 1232,
+      "failures": {}
+    },
+    "arrow/name": {
+      "rows": 424,
+      "eligible": 424,
+      "all": 424,
+      "unchangedOnFailure": 0,
+      "changedFromArrows": 0,
+      "queries": 848,
+      "failures": {}
+    },
+    "balanced/arrow/name": {
+      "rows": 264,
+      "eligible": 264,
+      "all": 264,
+      "unchangedOnFailure": 0,
+      "changedFromArrows": 0,
+      "queries": 528,
+      "failures": {}
+    },
+    "single/property": {
+      "rows": 811,
+      "eligible": 811,
+      "all": 793,
+      "unchangedOnFailure": 18,
+      "changedFromArrows": 44,
+      "queries": 793,
+      "failures": {
+        "Missing exact current literal": 18
+      }
+    },
+    "balanced/single/property": {
+      "rows": 331,
+      "eligible": 331,
+      "all": 326,
+      "unchangedOnFailure": 5,
+      "changedFromArrows": 44,
+      "queries": 326,
+      "failures": {
+        "Missing exact current literal": 5
+      }
+    },
+    "double": {
+      "rows": 709,
+      "eligible": 663,
+      "all": 608,
+      "unchangedOnFailure": 55,
+      "changedFromArrows": 608,
+      "queries": 1216,
+      "failures": {
+        "Missing exact current literal": 55
+      }
+    },
+    "double/name": {
+      "rows": 622,
+      "eligible": 622,
+      "all": 604,
+      "unchangedOnFailure": 18,
+      "changedFromArrows": 604,
+      "queries": 1208,
+      "failures": {
+        "Missing exact current literal": 18
+      }
+    },
+    "balanced/double/name": {
+      "rows": 622,
+      "eligible": 622,
+      "all": 604,
+      "unchangedOnFailure": 18,
+      "changedFromArrows": 604,
+      "queries": 1208,
+      "failures": {
+        "Missing exact current literal": 18
+      }
+    },
+    "double/position": {
+      "rows": 46,
+      "eligible": 0,
+      "all": 0,
+      "unchangedOnFailure": 0,
+      "changedFromArrows": 0,
+      "queries": 0,
+      "failures": {}
+    },
+    "balanced/double/position": {
+      "rows": 46,
+      "eligible": 0,
+      "all": 0,
+      "unchangedOnFailure": 0,
+      "changedFromArrows": 0,
+      "queries": 0,
+      "failures": {}
+    },
+    "creation": {
+      "rows": 500,
+      "eligible": 0,
+      "all": 0,
+      "unchangedOnFailure": 0,
+      "changedFromArrows": 0,
+      "queries": 0,
+      "failures": {}
+    },
+    "creation/name": {
+      "rows": 71,
+      "eligible": 0,
+      "all": 0,
+      "unchangedOnFailure": 0,
+      "changedFromArrows": 0,
+      "queries": 0,
+      "failures": {}
+    },
+    "balanced/creation/name": {
+      "rows": 71,
+      "eligible": 0,
+      "all": 0,
+      "unchangedOnFailure": 0,
+      "changedFromArrows": 0,
+      "queries": 0,
+      "failures": {}
+    },
+    "double/property": {
+      "rows": 41,
+      "eligible": 41,
+      "all": 4,
+      "unchangedOnFailure": 37,
+      "changedFromArrows": 4,
+      "queries": 8,
+      "failures": {
+        "Missing exact current literal": 37
+      }
+    },
+    "balanced/double/property": {
+      "rows": 41,
+      "eligible": 41,
+      "all": 4,
+      "unchangedOnFailure": 37,
+      "changedFromArrows": 4,
+      "queries": 8,
+      "failures": {
+        "Missing exact current literal": 37
+      }
+    },
+    "editArrow": {
+      "rows": 96,
+      "eligible": 96,
+      "all": 95,
+      "unchangedOnFailure": 1,
+      "changedFromArrows": 95,
+      "queries": 287,
+      "failures": {
+        "Missing exact current literal": 1
+      }
+    },
+    "editArrow/name": {
+      "rows": 96,
+      "eligible": 96,
+      "all": 95,
+      "unchangedOnFailure": 1,
+      "changedFromArrows": 95,
+      "queries": 287,
+      "failures": {
+        "Missing exact current literal": 1
+      }
+    },
+    "balanced/editArrow/name": {
+      "rows": 96,
+      "eligible": 96,
+      "all": 95,
+      "unchangedOnFailure": 1,
+      "changedFromArrows": 95,
+      "queries": 287,
+      "failures": {
+        "Missing exact current literal": 1
+      }
+    },
+    "creation/creation": {
+      "rows": 429,
+      "eligible": 0,
+      "all": 0,
+      "unchangedOnFailure": 0,
+      "changedFromArrows": 0,
+      "queries": 0,
+      "failures": {}
+    },
+    "balanced/creation/creation": {
+      "rows": 429,
+      "eligible": 0,
+      "all": 0,
+      "unchangedOnFailure": 0,
+      "changedFromArrows": 0,
+      "queries": 0,
+      "failures": {}
+    },
+    "arrow/position": {
+      "rows": 232,
+      "eligible": 0,
+      "all": 0,
+      "unchangedOnFailure": 0,
+      "changedFromArrows": 0,
+      "queries": 0,
+      "failures": {}
+    },
+    "balanced/arrow/position": {
+      "rows": 72,
+      "eligible": 0,
+      "all": 0,
+      "unchangedOnFailure": 0,
+      "changedFromArrows": 0,
+      "queries": 0,
+      "failures": {}
+    },
+    "arrow/property": {
+      "rows": 192,
+      "eligible": 192,
+      "all": 192,
+      "unchangedOnFailure": 0,
+      "changedFromArrows": 0,
+      "queries": 384,
+      "failures": {}
+    },
+    "balanced/arrow/property": {
+      "rows": 72,
+      "eligible": 72,
+      "all": 72,
+      "unchangedOnFailure": 0,
+      "changedFromArrows": 0,
+      "queries": 144,
+      "failures": {}
+    },
+    "fresh": {
+      "rows": 2195,
+      "eligible": 1400,
+      "all": 1387,
+      "unchangedOnFailure": 13,
+      "changedFromArrows": 640,
+      "queries": 1667,
+      "failures": {
+        "Missing exact current literal": 13
+      }
+    },
+    "fresh/single/name": {
+      "rows": 640,
+      "eligible": 640,
+      "all": 640,
+      "unchangedOnFailure": 0,
+      "changedFromArrows": 640,
+      "queries": 640,
+      "failures": {}
+    },
+    "fresh/single/position": {
+      "rows": 635,
+      "eligible": 0,
+      "all": 0,
+      "unchangedOnFailure": 0,
+      "changedFromArrows": 0,
+      "queries": 0,
+      "failures": {}
+    },
+    "fresh/single/property": {
+      "rows": 480,
+      "eligible": 480,
+      "all": 467,
+      "unchangedOnFailure": 13,
+      "changedFromArrows": 0,
+      "queries": 467,
+      "failures": {
+        "Missing exact current literal": 13
+      }
+    },
+    "fresh/arrow/name": {
+      "rows": 160,
+      "eligible": 160,
+      "all": 160,
+      "unchangedOnFailure": 0,
+      "changedFromArrows": 0,
+      "queries": 320,
+      "failures": {}
+    },
+    "fresh/arrow/position": {
+      "rows": 160,
+      "eligible": 0,
+      "all": 0,
+      "unchangedOnFailure": 0,
+      "changedFromArrows": 0,
+      "queries": 0,
+      "failures": {}
+    },
+    "fresh/arrow/property": {
+      "rows": 120,
+      "eligible": 120,
+      "all": 120,
+      "unchangedOnFailure": 0,
+      "changedFromArrows": 0,
+      "queries": 240,
+      "failures": {}
+    }
+  },
+  "references": {
+    "all": {
+      "assigned": 5231,
+      "whole": 5132,
+      "allPartsOnly": 36,
+      "somePartsOnly": 0,
+      "none": 63,
+      "passedWhole": 5083,
+      "passedPartial": 0
+    },
+    "name": {
+      "assigned": 4187,
+      "whole": 4116,
+      "allPartsOnly": 36,
+      "somePartsOnly": 0,
+      "none": 35,
+      "passedWhole": 4094,
+      "passedPartial": 0
+    },
+    "name/2": {
+      "assigned": 1373,
+      "whole": 1323,
+      "allPartsOnly": 36,
+      "somePartsOnly": 0,
+      "none": 14,
+      "passedWhole": 1322,
+      "passedPartial": 0
+    },
+    "single/name/2": {
+      "assigned": 477,
+      "whole": 458,
+      "allPartsOnly": 17,
+      "somePartsOnly": 0,
+      "none": 2,
+      "passedWhole": 458,
+      "passedPartial": 0
+    },
+    "target/name/2": {
+      "assigned": 1148,
+      "whole": 1098,
+      "allPartsOnly": 36,
+      "somePartsOnly": 0,
+      "none": 14,
+      "passedWhole": 1097,
+      "passedPartial": 0
+    },
+    "name/1": {
+      "assigned": 2814,
+      "whole": 2793,
+      "allPartsOnly": 0,
+      "somePartsOnly": 0,
+      "none": 21,
+      "passedWhole": 2772,
+      "passedPartial": 0
+    },
+    "arrow/name/1": {
+      "assigned": 863,
+      "whole": 863,
+      "allPartsOnly": 0,
+      "somePartsOnly": 0,
+      "none": 0,
+      "passedWhole": 863,
+      "passedPartial": 0
+    },
+    "from/name/1": {
+      "assigned": 422,
+      "whole": 422,
+      "allPartsOnly": 0,
+      "somePartsOnly": 0,
+      "none": 0,
+      "passedWhole": 422,
+      "passedPartial": 0
+    },
+    "arrow/name/2": {
+      "assigned": 177,
+      "whole": 177,
+      "allPartsOnly": 0,
+      "somePartsOnly": 0,
+      "none": 0,
+      "passedWhole": 177,
+      "passedPartial": 0
+    },
+    "to/name/2": {
+      "assigned": 67,
+      "whole": 67,
+      "allPartsOnly": 0,
+      "somePartsOnly": 0,
+      "none": 0,
+      "passedWhole": 67,
+      "passedPartial": 0
+    },
+    "single/name/1": {
+      "assigned": 1097,
+      "whole": 1097,
+      "allPartsOnly": 0,
+      "somePartsOnly": 0,
+      "none": 0,
+      "passedWhole": 1097,
+      "passedPartial": 0
+    },
+    "target/name/1": {
+      "assigned": 1807,
+      "whole": 1786,
+      "allPartsOnly": 0,
+      "somePartsOnly": 0,
+      "none": 21,
+      "passedWhole": 1765,
+      "passedPartial": 0
+    },
+    "colour": {
+      "assigned": 1044,
+      "whole": 1016,
+      "allPartsOnly": 0,
+      "somePartsOnly": 0,
+      "none": 28,
+      "passedWhole": 989,
+      "passedPartial": 0
+    },
+    "colour/1": {
+      "assigned": 1044,
+      "whole": 1016,
+      "allPartsOnly": 0,
+      "somePartsOnly": 0,
+      "none": 28,
+      "passedWhole": 989,
+      "passedPartial": 0
+    },
+    "single/colour/1": {
+      "assigned": 811,
+      "whole": 793,
+      "allPartsOnly": 0,
+      "somePartsOnly": 0,
+      "none": 18,
+      "passedWhole": 793,
+      "passedPartial": 0
+    },
+    "target/colour/1": {
+      "assigned": 852,
+      "whole": 824,
+      "allPartsOnly": 0,
+      "somePartsOnly": 0,
+      "none": 28,
+      "passedWhole": 797,
+      "passedPartial": 0
+    },
+    "double/name/1": {
+      "assigned": 662,
+      "whole": 641,
+      "allPartsOnly": 0,
+      "somePartsOnly": 0,
+      "none": 21,
+      "passedWhole": 620,
+      "passedPartial": 0
+    },
+    "double/name/2": {
+      "assigned": 623,
+      "whole": 593,
+      "allPartsOnly": 18,
+      "somePartsOnly": 0,
+      "none": 12,
+      "passedWhole": 592,
+      "passedPartial": 0
+    },
+    "from/name/2": {
+      "assigned": 158,
+      "whole": 158,
+      "allPartsOnly": 0,
+      "somePartsOnly": 0,
+      "none": 0,
+      "passedWhole": 158,
+      "passedPartial": 0
+    },
+    "to/name/1": {
+      "assigned": 585,
+      "whole": 585,
+      "allPartsOnly": 0,
+      "somePartsOnly": 0,
+      "none": 0,
+      "passedWhole": 585,
+      "passedPartial": 0
+    },
+    "double/colour/1": {
+      "assigned": 41,
+      "whole": 31,
+      "allPartsOnly": 0,
+      "somePartsOnly": 0,
+      "none": 10,
+      "passedWhole": 4,
+      "passedPartial": 0
+    },
+    "editArrow/name/1": {
+      "assigned": 192,
+      "whole": 192,
+      "allPartsOnly": 0,
+      "somePartsOnly": 0,
+      "none": 0,
+      "passedWhole": 192,
+      "passedPartial": 0
+    },
+    "editArrow/name/2": {
+      "assigned": 96,
+      "whole": 95,
+      "allPartsOnly": 1,
+      "somePartsOnly": 0,
+      "none": 0,
+      "passedWhole": 95,
+      "passedPartial": 0
+    },
+    "arrow/colour/1": {
+      "assigned": 192,
+      "whole": 192,
+      "allPartsOnly": 0,
+      "somePartsOnly": 0,
+      "none": 0,
+      "passedWhole": 192,
+      "passedPartial": 0
+    },
+    "from/colour/1": {
+      "assigned": 132,
+      "whole": 132,
+      "allPartsOnly": 0,
+      "somePartsOnly": 0,
+      "none": 0,
+      "passedWhole": 132,
+      "passedPartial": 0
+    },
+    "to/colour/1": {
+      "assigned": 60,
+      "whole": 60,
+      "allPartsOnly": 0,
+      "somePartsOnly": 0,
+      "none": 0,
+      "passedWhole": 60,
+      "passedPartial": 0
+    }
+  }
+}
