@@ -1,0 +1,1899 @@
+{
+  "explicit": [
+    {
+      "axis": "lead",
+      "score": 1,
+      "assigned": 9,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "lead",
+      "score": 2,
+      "assigned": 9,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "lead",
+      "score": 3,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "lead",
+      "score": 4,
+      "assigned": 8,
+      "admitted": 7,
+      "distinctShapes": 7
+    },
+    {
+      "axis": "lead",
+      "score": 5,
+      "assigned": 9,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "team",
+      "score": 1,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "team",
+      "score": 2,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "team",
+      "score": 3,
+      "assigned": 10,
+      "admitted": 7,
+      "distinctShapes": 7
+    },
+    {
+      "axis": "team",
+      "score": 4,
+      "assigned": 9,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "team",
+      "score": 5,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "craft",
+      "score": 1,
+      "assigned": 8,
+      "admitted": 7,
+      "distinctShapes": 7
+    },
+    {
+      "axis": "craft",
+      "score": 2,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "craft",
+      "score": 3,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "craft",
+      "score": 4,
+      "assigned": 10,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "craft",
+      "score": 5,
+      "assigned": 9,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "execute",
+      "score": 1,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "execute",
+      "score": 2,
+      "assigned": 9,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "execute",
+      "score": 3,
+      "assigned": 8,
+      "admitted": 7,
+      "distinctShapes": 7
+    },
+    {
+      "axis": "execute",
+      "score": 4,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "execute",
+      "score": 5,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "mentor",
+      "score": 1,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "mentor",
+      "score": 2,
+      "assigned": 8,
+      "admitted": 7,
+      "distinctShapes": 7
+    },
+    {
+      "axis": "mentor",
+      "score": 3,
+      "assigned": 9,
+      "admitted": 7,
+      "distinctShapes": 7
+    },
+    {
+      "axis": "mentor",
+      "score": 4,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "mentor",
+      "score": 5,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "adaptive",
+      "score": 1,
+      "assigned": 10,
+      "admitted": 7,
+      "distinctShapes": 7
+    },
+    {
+      "axis": "adaptive",
+      "score": 2,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "adaptive",
+      "score": 3,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "adaptive",
+      "score": 4,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "adaptive",
+      "score": 5,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "mediate",
+      "score": 1,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "mediate",
+      "score": 2,
+      "assigned": 8,
+      "admitted": 7,
+      "distinctShapes": 7
+    },
+    {
+      "axis": "mediate",
+      "score": 3,
+      "assigned": 9,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "mediate",
+      "score": 4,
+      "assigned": 10,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "mediate",
+      "score": 5,
+      "assigned": 9,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "social",
+      "score": 1,
+      "assigned": 9,
+      "admitted": 7,
+      "distinctShapes": 7
+    },
+    {
+      "axis": "social",
+      "score": 2,
+      "assigned": 9,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "social",
+      "score": 3,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "social",
+      "score": 4,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "social",
+      "score": 5,
+      "assigned": 9,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "warmth",
+      "score": 1,
+      "assigned": 9,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "warmth",
+      "score": 2,
+      "assigned": 9,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "warmth",
+      "score": 3,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "warmth",
+      "score": 4,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "warmth",
+      "score": 5,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "order",
+      "score": 1,
+      "assigned": 9,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "order",
+      "score": 2,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "order",
+      "score": 3,
+      "assigned": 8,
+      "admitted": 7,
+      "distinctShapes": 7
+    },
+    {
+      "axis": "order",
+      "score": 4,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "order",
+      "score": 5,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "steady",
+      "score": 1,
+      "assigned": 9,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "steady",
+      "score": 2,
+      "assigned": 9,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "steady",
+      "score": 3,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "steady",
+      "score": 4,
+      "assigned": 10,
+      "admitted": 7,
+      "distinctShapes": 7
+    },
+    {
+      "axis": "steady",
+      "score": 5,
+      "assigned": 9,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "open",
+      "score": 1,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "open",
+      "score": 2,
+      "assigned": 9,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "open",
+      "score": 3,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "open",
+      "score": 4,
+      "assigned": 9,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "open",
+      "score": 5,
+      "assigned": 9,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "practical",
+      "score": 1,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "practical",
+      "score": 2,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "practical",
+      "score": 3,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "practical",
+      "score": 4,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "practical",
+      "score": 5,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "inquiry",
+      "score": 1,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "inquiry",
+      "score": 2,
+      "assigned": 10,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "inquiry",
+      "score": 3,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "inquiry",
+      "score": 4,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "inquiry",
+      "score": 5,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "creative",
+      "score": 1,
+      "assigned": 9,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "creative",
+      "score": 2,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "creative",
+      "score": 3,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "creative",
+      "score": 4,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "creative",
+      "score": 5,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "helping",
+      "score": 1,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "helping",
+      "score": 2,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "helping",
+      "score": 3,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "helping",
+      "score": 4,
+      "assigned": 9,
+      "admitted": 7,
+      "distinctShapes": 7
+    },
+    {
+      "axis": "helping",
+      "score": 5,
+      "assigned": 10,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "enterprise",
+      "score": 1,
+      "assigned": 9,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "enterprise",
+      "score": 2,
+      "assigned": 8,
+      "admitted": 7,
+      "distinctShapes": 7
+    },
+    {
+      "axis": "enterprise",
+      "score": 3,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "enterprise",
+      "score": 4,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "enterprise",
+      "score": 5,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "systems",
+      "score": 1,
+      "assigned": 9,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "systems",
+      "score": 2,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "systems",
+      "score": 3,
+      "assigned": 9,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "systems",
+      "score": 4,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "systems",
+      "score": 5,
+      "assigned": 9,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "movement",
+      "score": 1,
+      "assigned": 9,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "movement",
+      "score": 2,
+      "assigned": 9,
+      "admitted": 7,
+      "distinctShapes": 7
+    },
+    {
+      "axis": "movement",
+      "score": 3,
+      "assigned": 9,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "movement",
+      "score": 4,
+      "assigned": 9,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "movement",
+      "score": 5,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "nature",
+      "score": 1,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "nature",
+      "score": 2,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "nature",
+      "score": 3,
+      "assigned": 9,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "nature",
+      "score": 4,
+      "assigned": 9,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "nature",
+      "score": 5,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "travel",
+      "score": 1,
+      "assigned": 9,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "travel",
+      "score": 2,
+      "assigned": 9,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "travel",
+      "score": 3,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "travel",
+      "score": 4,
+      "assigned": 10,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "travel",
+      "score": 5,
+      "assigned": 9,
+      "admitted": 7,
+      "distinctShapes": 7
+    },
+    {
+      "axis": "initiative",
+      "score": 1,
+      "assigned": 8,
+      "admitted": 7,
+      "distinctShapes": 7
+    },
+    {
+      "axis": "initiative",
+      "score": 2,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "initiative",
+      "score": 3,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "initiative",
+      "score": 4,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "initiative",
+      "score": 5,
+      "assigned": 8,
+      "admitted": 7,
+      "distinctShapes": 7
+    },
+    {
+      "axis": "risk",
+      "score": 1,
+      "assigned": 10,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "risk",
+      "score": 2,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "risk",
+      "score": 3,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "risk",
+      "score": 4,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "risk",
+      "score": 5,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "experiment",
+      "score": 1,
+      "assigned": 9,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "experiment",
+      "score": 2,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "experiment",
+      "score": 3,
+      "assigned": 10,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "experiment",
+      "score": 4,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "experiment",
+      "score": 5,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "opportunity",
+      "score": 1,
+      "assigned": 9,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "opportunity",
+      "score": 2,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "opportunity",
+      "score": 3,
+      "assigned": 9,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "opportunity",
+      "score": 4,
+      "assigned": 10,
+      "admitted": 7,
+      "distinctShapes": 7
+    },
+    {
+      "axis": "opportunity",
+      "score": 5,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "persist",
+      "score": 1,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "persist",
+      "score": 2,
+      "assigned": 9,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "persist",
+      "score": 3,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "persist",
+      "score": 4,
+      "assigned": 9,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "persist",
+      "score": 5,
+      "assigned": 9,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "resource",
+      "score": 1,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "resource",
+      "score": 2,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "resource",
+      "score": 3,
+      "assigned": 9,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "resource",
+      "score": 4,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "resource",
+      "score": 5,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "sales",
+      "score": 1,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "sales",
+      "score": 2,
+      "assigned": 9,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "sales",
+      "score": 3,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "sales",
+      "score": 4,
+      "assigned": 9,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "sales",
+      "score": 5,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "money",
+      "score": 1,
+      "assigned": 9,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "money",
+      "score": 2,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "money",
+      "score": 3,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "money",
+      "score": 4,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "money",
+      "score": 5,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "people",
+      "score": 1,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "people",
+      "score": 2,
+      "assigned": 10,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "people",
+      "score": 3,
+      "assigned": 10,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "people",
+      "score": 4,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "people",
+      "score": 5,
+      "assigned": 9,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "product",
+      "score": 1,
+      "assigned": 9,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "product",
+      "score": 2,
+      "assigned": 9,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "product",
+      "score": 3,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "product",
+      "score": 4,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "product",
+      "score": 5,
+      "assigned": 9,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "operations",
+      "score": 1,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "operations",
+      "score": 2,
+      "assigned": 9,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "operations",
+      "score": 3,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "operations",
+      "score": 4,
+      "assigned": 9,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "operations",
+      "score": 5,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "marketing",
+      "score": 1,
+      "assigned": 9,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "marketing",
+      "score": 2,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "marketing",
+      "score": 3,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "marketing",
+      "score": 4,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "marketing",
+      "score": 5,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "retention",
+      "score": 1,
+      "assigned": 9,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "retention",
+      "score": 2,
+      "assigned": 9,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "retention",
+      "score": 3,
+      "assigned": 8,
+      "admitted": 7,
+      "distinctShapes": 7
+    },
+    {
+      "axis": "retention",
+      "score": 4,
+      "assigned": 9,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "retention",
+      "score": 5,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "autonomy",
+      "score": 1,
+      "assigned": 8,
+      "admitted": 7,
+      "distinctShapes": 7
+    },
+    {
+      "axis": "autonomy",
+      "score": 2,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "autonomy",
+      "score": 3,
+      "assigned": 9,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "autonomy",
+      "score": 4,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "autonomy",
+      "score": 5,
+      "assigned": 9,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "care",
+      "score": 1,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "care",
+      "score": 2,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "care",
+      "score": 3,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "care",
+      "score": 4,
+      "assigned": 9,
+      "admitted": 7,
+      "distinctShapes": 7
+    },
+    {
+      "axis": "care",
+      "score": 5,
+      "assigned": 9,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "fairness",
+      "score": 1,
+      "assigned": 9,
+      "admitted": 7,
+      "distinctShapes": 7
+    },
+    {
+      "axis": "fairness",
+      "score": 2,
+      "assigned": 10,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "fairness",
+      "score": 3,
+      "assigned": 10,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "fairness",
+      "score": 4,
+      "assigned": 8,
+      "admitted": 7,
+      "distinctShapes": 7
+    },
+    {
+      "axis": "fairness",
+      "score": 5,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "security",
+      "score": 1,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "security",
+      "score": 2,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "security",
+      "score": 3,
+      "assigned": 9,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "security",
+      "score": 4,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "security",
+      "score": 5,
+      "assigned": 9,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "achievement",
+      "score": 1,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "achievement",
+      "score": 2,
+      "assigned": 9,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "achievement",
+      "score": 3,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "achievement",
+      "score": 4,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "achievement",
+      "score": 5,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "purpose",
+      "score": 1,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "purpose",
+      "score": 2,
+      "assigned": 10,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "purpose",
+      "score": 3,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "purpose",
+      "score": 4,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "purpose",
+      "score": 5,
+      "assigned": 8,
+      "admitted": 7,
+      "distinctShapes": 7
+    },
+    {
+      "axis": "agency",
+      "score": 1,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "agency",
+      "score": 2,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "agency",
+      "score": 3,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "agency",
+      "score": 4,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "agency",
+      "score": 5,
+      "assigned": 10,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "trust",
+      "score": 1,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "trust",
+      "score": 2,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "trust",
+      "score": 3,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "trust",
+      "score": 4,
+      "assigned": 9,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "trust",
+      "score": 5,
+      "assigned": 9,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "optimism",
+      "score": 1,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "optimism",
+      "score": 2,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "optimism",
+      "score": 3,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "optimism",
+      "score": 4,
+      "assigned": 9,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "optimism",
+      "score": 5,
+      "assigned": 10,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "perspective",
+      "score": 1,
+      "assigned": 9,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "perspective",
+      "score": 2,
+      "assigned": 10,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "perspective",
+      "score": 3,
+      "assigned": 9,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "perspective",
+      "score": 4,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "perspective",
+      "score": 5,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "community",
+      "score": 1,
+      "assigned": 9,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "community",
+      "score": 2,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "community",
+      "score": 3,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "community",
+      "score": 4,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "community",
+      "score": 5,
+      "assigned": 9,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "horizon",
+      "score": 1,
+      "assigned": 10,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "horizon",
+      "score": 2,
+      "assigned": 10,
+      "admitted": 6,
+      "distinctShapes": 6
+    },
+    {
+      "axis": "horizon",
+      "score": 3,
+      "assigned": 9,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "horizon",
+      "score": 4,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "horizon",
+      "score": 5,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "reading",
+      "score": 1,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "reading",
+      "score": 2,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "reading",
+      "score": 3,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "reading",
+      "score": 4,
+      "assigned": 9,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "reading",
+      "score": 5,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "arts",
+      "score": 1,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "arts",
+      "score": 2,
+      "assigned": 9,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "arts",
+      "score": 3,
+      "assigned": 9,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "arts",
+      "score": 4,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "arts",
+      "score": 5,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "science",
+      "score": 1,
+      "assigned": 9,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "science",
+      "score": 2,
+      "assigned": 9,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "science",
+      "score": 3,
+      "assigned": 9,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "science",
+      "score": 4,
+      "assigned": 9,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "science",
+      "score": 5,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "humanities",
+      "score": 1,
+      "assigned": 10,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "humanities",
+      "score": 2,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "humanities",
+      "score": 3,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "humanities",
+      "score": 4,
+      "assigned": 9,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "humanities",
+      "score": 5,
+      "assigned": 8,
+      "admitted": 7,
+      "distinctShapes": 7
+    },
+    {
+      "axis": "learning",
+      "score": 1,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "learning",
+      "score": 2,
+      "assigned": 9,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "learning",
+      "score": 3,
+      "assigned": 9,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "learning",
+      "score": 4,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "learning",
+      "score": 5,
+      "assigned": 9,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "languages",
+      "score": 1,
+      "assigned": 9,
+      "admitted": 7,
+      "distinctShapes": 7
+    },
+    {
+      "axis": "languages",
+      "score": 2,
+      "assigned": 9,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "languages",
+      "score": 3,
+      "assigned": 10,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "languages",
+      "score": 4,
+      "assigned": 9,
+      "admitted": 7,
+      "distinctShapes": 7
+    },
+    {
+      "axis": "languages",
+      "score": 5,
+      "assigned": 8,
+      "admitted": 7,
+      "distinctShapes": 7
+    },
+    {
+      "axis": "media",
+      "score": 1,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "media",
+      "score": 2,
+      "assigned": 9,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "media",
+      "score": 3,
+      "assigned": 9,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "media",
+      "score": 4,
+      "assigned": 10,
+      "admitted": 7,
+      "distinctShapes": 7
+    },
+    {
+      "axis": "media",
+      "score": 5,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "reasoning",
+      "score": 1,
+      "assigned": 10,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "reasoning",
+      "score": 2,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "reasoning",
+      "score": 3,
+      "assigned": 9,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "reasoning",
+      "score": 4,
+      "assigned": 8,
+      "admitted": 8,
+      "distinctShapes": 8
+    },
+    {
+      "axis": "reasoning",
+      "score": 5,
+      "assigned": 9,
+      "admitted": 8,
+      "distinctShapes": 8
+    }
+  ],
+  "admittedDistribution": {
+    "6": 1,
+    "7": 29,
+    "8": 240
+  }
+}

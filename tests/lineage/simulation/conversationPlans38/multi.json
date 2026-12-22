@@ -1,0 +1,850 @@
+{
+  "input": "input4",
+  "accepted": "9ffbbf30fe24ea7493c60bf8a888aff5359c4fa0b846515fb58f69dc1009336a",
+  "trace": "9df0525e94138f0fdf048602bb096603a0d91caec9b045a3f1c9b936dde213ae",
+  "encoder": "56e2cdc016403a333282b41985f270a164df04096e1bcd4df6afa4ccaf5495bc",
+  "packed": "e7f322716ce0057c48d35e934224ea6848e9db4d504e993d8824f04e16211dc5",
+  "rows": 1826,
+  "parents": 2,
+  "withHistory": 1826,
+  "writer": {
+    "Claude Code Opus": 1826
+  },
+  "decisions": 9631,
+  "operations": {
+    "tool.profile-close": 1826,
+    "tool.profile-infer": 4153,
+    "tool.profile-ask": 1826
+  },
+  "messages": 1826,
+  "profileOpenersEncodedSeparately": true,
+  "inputHash": "af575290956d4b9a396ea026da36eae82894066574ba6dfc7434e28b3164106e",
+  "attempts": 1971,
+  "admitted": 1826,
+  "errors": {
+    "source Missing authored visitor message": 126,
+    "soplang-nlu": 19
+  },
+  "distinctSOPForms": 1826,
+  "distinctMessages": 1826,
+  "reusedOpenings": 48,
+  "highestOpeningMultiplicity": 54,
+  "ratings": {
+    "lead": [
+      17,
+      16,
+      13,
+      14,
+      17
+    ],
+    "team": [
+      16,
+      16,
+      15,
+      16,
+      16
+    ],
+    "craft": [
+      16,
+      16,
+      15,
+      15,
+      17
+    ],
+    "execute": [
+      13,
+      16,
+      15,
+      16,
+      13
+    ],
+    "mentor": [
+      16,
+      16,
+      17,
+      12,
+      17
+    ],
+    "adaptive": [
+      15,
+      16,
+      16,
+      15,
+      16
+    ],
+    "mediate": [
+      16,
+      15,
+      17,
+      16,
+      13
+    ],
+    "social": [
+      16,
+      13,
+      16,
+      16,
+      17
+    ],
+    "warmth": [
+      14,
+      15,
+      15,
+      17,
+      17
+    ],
+    "order": [
+      16,
+      14,
+      15,
+      16,
+      14
+    ],
+    "steady": [
+      15,
+      15,
+      15,
+      17,
+      16
+    ],
+    "open": [
+      14,
+      13,
+      17,
+      17,
+      16
+    ],
+    "practical": [
+      17,
+      16,
+      15,
+      16,
+      14
+    ],
+    "inquiry": [
+      15,
+      16,
+      16,
+      15,
+      16
+    ],
+    "creative": [
+      14,
+      16,
+      16,
+      15,
+      15
+    ],
+    "helping": [
+      14,
+      14,
+      16,
+      16,
+      15
+    ],
+    "enterprise": [
+      16,
+      15,
+      14,
+      17,
+      16
+    ],
+    "systems": [
+      13,
+      15,
+      16,
+      17,
+      15
+    ],
+    "movement": [
+      15,
+      15,
+      15,
+      15,
+      14
+    ],
+    "nature": [
+      16,
+      13,
+      15,
+      15,
+      15
+    ],
+    "travel": [
+      13,
+      15,
+      17,
+      17,
+      15
+    ],
+    "initiative": [
+      13,
+      15,
+      14,
+      16,
+      16
+    ],
+    "risk": [
+      16,
+      14,
+      16,
+      16,
+      16
+    ],
+    "experiment": [
+      16,
+      13,
+      15,
+      17,
+      15
+    ],
+    "opportunity": [
+      15,
+      15,
+      17,
+      15,
+      16
+    ],
+    "persist": [
+      14,
+      15,
+      12,
+      17,
+      15
+    ],
+    "resource": [
+      16,
+      17,
+      17,
+      12,
+      16
+    ],
+    "sales": [
+      16,
+      17,
+      14,
+      15,
+      16
+    ],
+    "money": [
+      16,
+      14,
+      17,
+      16,
+      15
+    ],
+    "people": [
+      15,
+      15,
+      17,
+      16,
+      16
+    ],
+    "product": [
+      15,
+      14,
+      15,
+      16,
+      15
+    ],
+    "operations": [
+      17,
+      17,
+      13,
+      15,
+      14
+    ],
+    "marketing": [
+      15,
+      15,
+      14,
+      16,
+      15
+    ],
+    "retention": [
+      13,
+      15,
+      15,
+      16,
+      16
+    ],
+    "autonomy": [
+      15,
+      14,
+      15,
+      16,
+      16
+    ],
+    "care": [
+      16,
+      14,
+      16,
+      15,
+      16
+    ],
+    "fairness": [
+      16,
+      15,
+      15,
+      13,
+      17
+    ],
+    "security": [
+      16,
+      16,
+      15,
+      16,
+      15
+    ],
+    "achievement": [
+      15,
+      15,
+      17,
+      16,
+      14
+    ],
+    "purpose": [
+      15,
+      16,
+      17,
+      16,
+      15
+    ],
+    "agency": [
+      17,
+      16,
+      15,
+      14,
+      15
+    ],
+    "trust": [
+      17,
+      16,
+      16,
+      14,
+      17
+    ],
+    "optimism": [
+      16,
+      16,
+      16,
+      15,
+      16
+    ],
+    "perspective": [
+      17,
+      16,
+      15,
+      15,
+      17
+    ],
+    "community": [
+      12,
+      16,
+      15,
+      15,
+      16
+    ],
+    "horizon": [
+      17,
+      14,
+      16,
+      16,
+      12
+    ],
+    "reading": [
+      16,
+      16,
+      15,
+      15,
+      16
+    ],
+    "arts": [
+      16,
+      14,
+      16,
+      15,
+      16
+    ],
+    "science": [
+      15,
+      14,
+      17,
+      15,
+      16
+    ],
+    "humanities": [
+      14,
+      14,
+      17,
+      16,
+      17
+    ],
+    "learning": [
+      16,
+      17,
+      17,
+      16,
+      15
+    ],
+    "languages": [
+      15,
+      14,
+      17,
+      14,
+      17
+    ],
+    "media": [
+      16,
+      15,
+      16,
+      14,
+      16
+    ],
+    "reasoning": [
+      15,
+      16,
+      15,
+      13,
+      15
+    ]
+  },
+  "distinctFormsPerRating": {
+    "lead": [
+      17,
+      16,
+      13,
+      14,
+      17
+    ],
+    "team": [
+      16,
+      16,
+      15,
+      16,
+      16
+    ],
+    "craft": [
+      16,
+      16,
+      15,
+      15,
+      17
+    ],
+    "execute": [
+      13,
+      16,
+      15,
+      16,
+      13
+    ],
+    "mentor": [
+      16,
+      16,
+      17,
+      12,
+      17
+    ],
+    "adaptive": [
+      15,
+      16,
+      16,
+      15,
+      16
+    ],
+    "mediate": [
+      16,
+      15,
+      17,
+      16,
+      13
+    ],
+    "social": [
+      16,
+      13,
+      16,
+      16,
+      17
+    ],
+    "warmth": [
+      14,
+      15,
+      15,
+      17,
+      17
+    ],
+    "order": [
+      16,
+      14,
+      15,
+      16,
+      14
+    ],
+    "steady": [
+      15,
+      15,
+      15,
+      17,
+      16
+    ],
+    "open": [
+      14,
+      13,
+      17,
+      17,
+      16
+    ],
+    "practical": [
+      17,
+      16,
+      15,
+      16,
+      14
+    ],
+    "inquiry": [
+      15,
+      16,
+      16,
+      15,
+      16
+    ],
+    "creative": [
+      14,
+      16,
+      16,
+      15,
+      15
+    ],
+    "helping": [
+      14,
+      14,
+      16,
+      16,
+      15
+    ],
+    "enterprise": [
+      16,
+      15,
+      14,
+      17,
+      16
+    ],
+    "systems": [
+      13,
+      15,
+      16,
+      17,
+      15
+    ],
+    "movement": [
+      15,
+      15,
+      15,
+      15,
+      14
+    ],
+    "nature": [
+      16,
+      13,
+      15,
+      15,
+      15
+    ],
+    "travel": [
+      13,
+      15,
+      17,
+      17,
+      15
+    ],
+    "initiative": [
+      13,
+      15,
+      14,
+      16,
+      16
+    ],
+    "risk": [
+      16,
+      14,
+      16,
+      16,
+      16
+    ],
+    "experiment": [
+      16,
+      13,
+      15,
+      17,
+      15
+    ],
+    "opportunity": [
+      15,
+      15,
+      17,
+      15,
+      16
+    ],
+    "persist": [
+      14,
+      15,
+      12,
+      17,
+      15
+    ],
+    "resource": [
+      16,
+      17,
+      17,
+      12,
+      16
+    ],
+    "sales": [
+      16,
+      17,
+      14,
+      15,
+      16
+    ],
+    "money": [
+      16,
+      14,
+      17,
+      16,
+      15
+    ],
+    "people": [
+      15,
+      15,
+      17,
+      16,
+      16
+    ],
+    "product": [
+      15,
+      14,
+      15,
+      16,
+      15
+    ],
+    "operations": [
+      17,
+      17,
+      13,
+      15,
+      14
+    ],
+    "marketing": [
+      15,
+      15,
+      14,
+      16,
+      15
+    ],
+    "retention": [
+      13,
+      15,
+      15,
+      16,
+      16
+    ],
+    "autonomy": [
+      15,
+      14,
+      15,
+      16,
+      16
+    ],
+    "care": [
+      16,
+      14,
+      16,
+      15,
+      16
+    ],
+    "fairness": [
+      16,
+      15,
+      15,
+      13,
+      17
+    ],
+    "security": [
+      16,
+      16,
+      15,
+      16,
+      15
+    ],
+    "achievement": [
+      15,
+      15,
+      17,
+      16,
+      14
+    ],
+    "purpose": [
+      15,
+      16,
+      17,
+      16,
+      15
+    ],
+    "agency": [
+      17,
+      16,
+      15,
+      14,
+      15
+    ],
+    "trust": [
+      17,
+      16,
+      16,
+      14,
+      17
+    ],
+    "optimism": [
+      16,
+      16,
+      16,
+      15,
+      16
+    ],
+    "perspective": [
+      17,
+      16,
+      15,
+      15,
+      17
+    ],
+    "community": [
+      12,
+      16,
+      15,
+      15,
+      16
+    ],
+    "horizon": [
+      17,
+      14,
+      16,
+      16,
+      12
+    ],
+    "reading": [
+      16,
+      16,
+      15,
+      15,
+      16
+    ],
+    "arts": [
+      16,
+      14,
+      16,
+      15,
+      16
+    ],
+    "science": [
+      15,
+      14,
+      17,
+      15,
+      16
+    ],
+    "humanities": [
+      14,
+      14,
+      17,
+      16,
+      17
+    ],
+    "learning": [
+      16,
+      17,
+      17,
+      16,
+      15
+    ],
+    "languages": [
+      15,
+      14,
+      17,
+      14,
+      17
+    ],
+    "media": [
+      16,
+      15,
+      16,
+      14,
+      16
+    ],
+    "reasoning": [
+      15,
+      16,
+      15,
+      13,
+      15
+    ]
+  },
+  "askedFirst": {
+    "money": 34,
+    "media": 32,
+    "security": 35,
+    "nature": 32,
+    "craft": 35,
+    "achievement": 34,
+    "mentor": 34,
+    "systems": 35,
+    "practical": 36,
+    "social": 34,
+    "adaptive": 35,
+    "steady": 35,
+    "creative": 33,
+    "experiment": 33,
+    "movement": 31,
+    "people": 34,
+    "fairness": 33,
+    "team": 34,
+    "reading": 33,
+    "product": 31,
+    "optimism": 36,
+    "resource": 36,
+    "humanities": 33,
+    "lead": 33,
+    "enterprise": 35,
+    "arts": 35,
+    "warmth": 35,
+    "community": 32,
+    "perspective": 34,
+    "mediate": 36,
+    "marketing": 34,
+    "agency": 35,
+    "operations": 35,
+    "purpose": 34,
+    "reasoning": 33,
+    "retention": 35,
+    "helping": 32,
+    "travel": 37,
+    "autonomy": 32,
+    "persist": 34,
+    "order": 31,
+    "horizon": 32,
+    "languages": 34,
+    "trust": 36,
+    "science": 32,
+    "inquiry": 33,
+    "initiative": 33,
+    "execute": 31,
+    "risk": 34,
+    "open": 34,
+    "learning": 34,
+    "opportunity": 34,
+    "sales": 35,
+    "care": 34
+  },
+  "unorderedPairs": 1325,
+  "unorderedTriples": 501
+}

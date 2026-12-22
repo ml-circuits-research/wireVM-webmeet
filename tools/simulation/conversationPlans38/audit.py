@@ -30,7 +30,7 @@ def digest(path):
 
 def counted(name):
     folder = base/name
-    src = folder/"source.jsonl"
+    src = folder/("requests.jsonl" if name == "returns" else "source.jsonl")
     results = folder/"records.jsonl.gz"
     summary = json.loads((folder/"summary.json").read_bytes())
     assert digest(src) == summary["inputs"] and digest(results) == summary["archive"]
@@ -57,6 +57,9 @@ def counted(name):
     num = 0
     group = defaultdict(set)
     prompted = Counter()
+    returned = Counter()
+    labels = Counter()
+    schedule = {r["id"]:r for r in json.loads((audit/"balanced.json").read_bytes())["cases"]}
     with gzip.open(results,"rt") as rf, src.open() as sf:
         for doc, original in zip(map(json.loads,rf), map(json.loads,sf), strict=True):
             assert doc["id"] == original["id"] and not doc["policyUsed"] and doc["split"] == "train"
@@ -71,9 +74,9 @@ def counted(name):
             assert doc["committed"] and doc["reachable"] and doc["spoken"]
             active += 1
             support[doc["parent"]] += 1
-            if name != "flows":
+            if name not in ("flows", "returns"):
                 assert original["say"] == doc["turns"][-1]["say"]
-            if name in ("multi","observe","supplement"):
+            if doc["kind"] in ("multi", "observe"):
                 first, last = doc["turns"]
                 assert len(first["calls"]) == 1 and first["calls"][0]["type"] == "tool.profile-ask"
                 assert first["reply"] == original["question"]
@@ -81,7 +84,7 @@ def counted(name):
                 assert last["context"]["turns"] == ["user","assistant"]
                 openers[first["say"]] += 1
                 prompted[original["axis"]] += 1
-                intended = original["assignments"] if name == "multi" else [original]
+                intended = original["assignments"] if doc["kind"] == "multi" else [original]
                 assert last["after"]["profile"]["axes"] == {a["axis"]:a["score"] for a in intended}
                 assert len(last["calls"]) == len(intended) + 2
                 key = tuple(sorted(t["axis"] for t in intended))
@@ -91,6 +94,30 @@ def counted(name):
                 if len(key) == 3:
                     assert key not in triples
                     triples.add(key)
+            if name == "returns":
+                spec = schedule[doc["id"]]
+                starter, answer, correction, diagram, restart = doc["turns"]
+                assert spec["bankOrder"] == doc["bankOrder"] == original["bankOrder"]
+                assert starter["reply"] == spec["first"]
+                assert answer["reply"] == spec["second"] and answer["say"] == spec["say"]
+                assert answer["after"]["profile"]["axes"] == {spec["axis"]:spec["rating"]}
+                assert correction["reply"] == spec["third"]
+                switched = correction["after"]["profile"]
+                assert not switched["axes"] and switched["questions"][-2]["status"] == "declined"
+                assert switched["questions"][-1]["axis"] == spec["nextAxis"]
+                assert diagram["after"]["profile"] == switched and len(diagram["after"]["scene"]["objects"]) == 1
+                label = diagram["after"]["scene"]["objects"][0]["label"]
+                labels[label] += 1
+                assert restart["after"]["scene"] == diagram["after"]["scene"]
+                assert restart["calls"][-1]["args"]["action"] == "action.resume"
+                assert restart["after"]["profile"]["questions"][-2]["status"] == "answered"
+                assert restart["after"]["profile"]["questions"][-1]["status"] is None
+                assert restart["context"]["turns"] == ["user","assistant"] * 4
+                resumed = restart["after"]["profile"]["axes"]
+                assert (list(resumed) == [spec["nextAxis"]]) if len(restart["calls"]) == 3 else not resumed
+                assert doc["id"]+"#1" not in encoded
+                prompted[spec["axis"]] += 1
+                returned[spec["nextAxis"]] += 1
             for i, turn in enumerate(doc["turns"]):
                 row = doc["id"]+"#"+str(i)
                 if row not in encoded:
@@ -136,6 +163,9 @@ def counted(name):
         forms = {key:[len(group[(key,i)]) for i in range(1,6)] for key in axes}
         info.update(dict(ratings=axes,distinctFormsPerRating=forms,askedFirst=dict(prompted),
                          unorderedPairs=len(pairs),unorderedTriples=len(triples)))
+    if name == "returns":
+        info.update(switchedTo=dict(returned),distinctDiagramLabels=len(labels),
+                    maximumLabelMultiplicity=max(labels.values()),labelsSeenBefore=sum(labels.values())-len(labels))
     print(name,n,active,info["rows"],num,len(pairs),len(triples))
     publish(name+".json",info)
 
