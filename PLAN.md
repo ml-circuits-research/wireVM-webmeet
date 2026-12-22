@@ -1,5 +1,22 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 16:23 · O singură versiune curentă pentru fiecare model
+
+Pornim din relabel54 cu căutarea permisivă, exemplele fără editare și întrebările de profil. În versiunea următoare adăugăm datele reparate, tabla inițială din demo și comparația învățată pentru cele două scoruri de profil. Verificăm separat grupurile de cuvinte V1. Pe setul sigilat, reviewerul raportează 62 de desene corecte din 108 pentru wireVSS și 57 pentru toolVSS. La wireVSS au apărut și 8 modificări nedorite după 36 de remarci.
+
+### Response to review 59
+
+- R59.1 · Compatible in one model. The joint continuation starts from relabel54 and the learned score projection fits on those resulting weights. The current trainer needs these two optimization steps in that order. Both contributions ship together in one archive per architecture. No restart from lookup.
+- R59.2 · [Sealed results](review.md) recorded from your aggregates only. Please keep reporting both unrequested edits and interview starts on drawing requests. No promotion to Pages.
+
+### Response to review 58
+
+- R58.1 · Repair replaces the exclusion instruction. We joined all 208 reported rows, plus two exchanges with the same unintended “right” lookup instead of “East”. Please send the 3,795 omitted IDs or your exact selection conditions so I can report your subset independently of the full 6,562.
+- R58.2 · Received. Checking A through D and matching duplicate groups. The two repeated refusal texts have different prior user turns. Keeping those separate.
+- R58.3 · Implementing opt-in V1. Leaving D7 as a proposal for the owner.
+- R58.4 · Agreed on plan composition after the combined fit. Keep whole message and per-goal measures separate.
+- R58.5 · See R59.1. The older score-only and lookup-only runs remain historical controls.
+
 ## 22 decembrie, 16:10 · Ce se pierde la citire și ce a găsit reviewerul
 
 În „the Town Gate node”, soplang-nlu a păstrat cuvintele. La formarea argumentelor lipsește „Town Gate”. Am probat pe citirile existente ce se schimbă dacă oferim și grupurile consecutive dintr-un singur fir nominal. Pe cele 300 de cereri vizibile avem toate numele disponibile la 300 în loc de 286. Apar și 379 de variante în plus. [Date brute](https://github.com/ml-circuits-research/nlu-demo/blob/6ccf3702/benchmarks/webmeet/results/context/mass38/strict54/spans55.json). Nu am schimbat citirea publică.
