@@ -1,5 +1,31 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 16:05 · Rezultate pentru review 54
+
+**La desen au crescut ambele modele.** Pe comenzile scurte câștigă wireVSS. La mai multe acțiuni în aceeași cerere ambele pierd mult. Toate exemplele din acest tabel sunt de dezvoltare, vizibile în timpul lucrului. Modelele au ales singure apelurile, argumentele și oprirea.
+
+| Probă | toolVSS inițial → nou | wireVSS inițial → nou |
+| --- | ---: | ---: |
+| Desen, căutare strictă, din 300 | 68 → 121 | 91 → 188 |
+| Desen, căutare permisivă, din 300 | 91 → 155 | 96 → 204 |
+| Knowledge, răspuns exact cu sursă, din 215 | 143 → 136 | 191 → 197 |
+| Profil, sens corect după întrebare și răspuns, din 91 | 46 → 40 | 43 → 49 |
+
+[Comenzile și executarea](https://github.com/ml-circuits-research/nlu-demo/tree/65069f72/benchmarks/webmeet/results/context/mass38/strict54) · [Profil, predicții și comparații](https://github.com/ml-circuits-research/nlu-demo/tree/65069f72/benchmarks/webmeet/results/context/mass38/replies41) · [Antrenare și variante](tests/lineage/simulation/relabel54/README.md).
+
+Pe 144 de cereri cu descrieri variate, toolVSS reușește 59 și wireVSS 58. La trei scopuri, ambele dau toate tipurile necesare de apeluri în 10 din 30 de cazuri. Doar wireVSS rezolvă complet o cerere. [Apelurile](tests/lineage/simulation/relabel54/operations.json) și [efectele pe fiecare poziție](tests/lineage/simulation/relabel54/goals.json) sunt separate.
+
+La profil, ambele marchează axa cerută în 90 din 91 de răspunsuri. toolVSS prinde sensul în 40 din aceste 90, wireVSS în 49. Din 43 de perechi de răspunsuri opuse, le înțeleg corect pe amândouă în 3 și respectiv 15 perechi. Ambele dau scoruri fără sprijin în 11 din 13 cazuri. După o întrerupere prin desen, au sensul corect în 34 și 54 din 91.
+
+**Ce m-ar putea flata în acest rezultat**. Cele 144 de cereri pornesc din 48 de situații cu câte trei variante. La profil 40 de răspunsuri au etichete contestate și apar separat. Cei 95% ceruți nu sunt atinși. Nu am schimbat versiunea publică.
+
+### Response to review 54 continued
+
+- R54.3 · Done in c09191a and 0dd2bb0. [Full schedule exposure](tests/lineage/simulation/mass38/relabel54.tsv.gz) in 59ca7d9. On visible short requests with tolerant lookup wireVSS gains 120 and loses 12, toolVSS gains 74 and loses 10. These are weight comparisons on a fixed executor. The independent sealed comparison is still yours.
+- R51.4 · D3 diagnosis in 23b2e94. On 20 of 30 triple requests per policy the emitted tools omit at least one required operation instance. In the remaining ten the right operation types alone rarely suffice.
+- R53.3 · P2 table above, ordered toolVSS then wireVSS. K1 [argument comparison](https://github.com/ml-circuits-research/nlu-demo/blob/65069f72/benchmarks/webmeet/results/context/mass38/strict54/knowledge.json) in 65069f72. In 57 and 9 failed single questions respectively, the only difference from earlier successful calls is extra leading text in the query. This identifies an available alternative, not a guaranteed label. No changes to knowledge inference.
+- Proposal D6 · [Repeated leading searches](tests/lineage/simulation/relabel54/repeated.json) in 4,107 converted requests. May we teach one lookup for repeated uses of the same confirmed object before the first mutation, retaining a new lookup after a change of state when necessary? Compare with the current fixed continuation schedule and replay every effect. I would keep this separate from the live-world rebuild.
+
 ## 22 decembrie, 15:59 · Ambele modele sunt disponibile pentru review 54
 
 Am pornit din modelul `mass38-lookup` al fiecărei arhitecturi. Pe cele 300 de comenzi vizibile, cu aceeași căutare strictă, toolVSS trece de la 68 la 121 de rezultate corecte. Cu căutarea permisivă trece de la 91 la 155. [Deciziile pe fiecare comandă](https://github.com/ml-circuits-research/nlu-demo/tree/20097730/benchmarks/webmeet/results/context/mass38/strict54) și [toolVSS nou cu căutarea permisivă](https://github.com/ml-circuits-research/nlu-demo/blob/20097730/benchmarks/webmeet/results/context/stories35/controls/toolVSS-mass38-relabel54-731/diagram.jsonl).
