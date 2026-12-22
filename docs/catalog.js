@@ -549,7 +549,9 @@ const webmeetCatalog={
       "outputs": [
         "draw.outcome"
       ],
-      "writes": []
+      "writes": [
+        "document"
+      ]
     },
     {
       "name": "tool.draw-group",
@@ -625,7 +627,9 @@ const webmeetCatalog={
       "outputs": [
         "draw.result"
       ],
-      "writes": []
+      "writes": [
+        "document"
+      ]
     },
     {
       "name": "tool.draw-inventory",

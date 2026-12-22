@@ -4,7 +4,7 @@ import {lookup,requireThat as check} from '../diagram/scene.mjs'
 import {render,verifyImage} from '../diagram/svg.mjs'
 import {emptyWorld,perform} from '../profiling/facts.mjs'
 import {checkEffect,checkMenu,checkLinks} from './tool-contract.mjs'
-import {direction,draw,digest} from '../diagram/draw.mjs'
+import {direction,draw,digest,discussedNode} from '../diagram/draw.mjs'
 // Records can come back from a snapshot with another field order. Arrays stay ordered.
 const same=(a,b)=>a===b||Boolean(a&&b&&typeof a==='object'&&typeof b==='object'&&
   Array.isArray(a)===Array.isArray(b)&&Object.keys(a).length===Object.keys(b).length&&
@@ -184,6 +184,16 @@ export function begin(c,parse,s,sentences,provided=[]){
     }
     const lastWire=events.at(-1)
     check(response&&get(lastWire,'by')===calls.at(-1).id,'Unfinished program')
+    if(c.discussionFocus&&!changed&&!pending){
+      // Defer this declared read effect until all calls are known. No version
+      // change or undo entry is justified by a question about one node.
+      const topic=discussedNode(scene,requested,events)
+      if(topic&&topic.id!==focus){
+        checkEffect([topic.call,topic.result],mem,['document'])
+        focus=topic.id
+        graph=changeState(c,graph,'document',{scene,focus,pending})
+      }
+    }
     call('tool.halt',{answer:lastWire.id})
     checkEffect(events.slice(-1),mem,['clock'])
     const last=changed?events.filter(w=>w.type==='draw.result'&&get(w,'status')==='changed').map(w=>get(w,'text')).join(' '):s.last

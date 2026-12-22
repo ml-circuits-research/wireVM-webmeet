@@ -1,6 +1,7 @@
 // The only language input here is the value selected for draw-find.
 // All candidates come from the current revision. No edit or follow-up is implicit.
 import defaults from './lookup-book.mjs'
+import references from './reference-book.mjs'
 
 const normalize=s=>s.normalize('NFKC').toLowerCase().trim().replace(/\s+/gu,' ')
 const unquote=s=>s.replace(/^["'“‘](.*)["'”’]$/u,'$1')
@@ -17,6 +18,10 @@ function vocabulary(c,book){
   // 'node' is also an alias for the default shape when creating a new object.
   for(const key of ['colour','shape','size','side','rank','ordinal','extremum','kind'])
     for(const [term,v] of Object.entries(book[key]))put(term,key,v)
+  if(c.discussionFocus){
+    for(const key of ['reverse','distanceFromEnd','extremum','size'])
+      for(const [term,value] of Object.entries(references[key]))put(term,key,value)
+  }
   const width=Math.max(...Array.from(terms.keys(),k=>k.split(' ').length))
   return {terms,width}
 }
@@ -52,11 +57,19 @@ function attributes(words,{terms,width},skipped){
     if(key)fields[key]=value
     i=stop
   }
+  if(fields.reverse||fields.distanceFromEnd){
+    if(fields.rank&&fields.rank!=='first')return
+    if(fields.distanceFromEnd&&fields.ordinal&&fields.distanceFromEnd!==fields.ordinal)return
+    fields.ordinal=fields.distanceFromEnd??fields.ordinal??1
+    fields.reverse=true
+    delete fields.distanceFromEnd
+    delete fields.rank
+  }
   if(fields.rank&&fields.ordinal!==undefined)return
   return fields
 }
 
-function byPosition(rows,{side,ordinal,rank}){
+function byPosition(rows,{side,ordinal,rank,reverse}){
   if(!rows.length||!side&&!rank&&ordinal===undefined)return rows
   if(ordinal!==undefined&&(!Number.isSafeInteger(ordinal)||ordinal<1||ordinal>rows.length))return []
   if(!side){
@@ -68,7 +81,7 @@ function byPosition(rows,{side,ordinal,rank}){
   const ordered=rows.map(coordinate).sort((a,b)=>a-b)
   const n=rows.length
   const positions=rank==='middle'?[Math.floor((n-1)/2),Math.floor(n/2)]:
-    [rank==='last'?n-1:(ordinal??1)-1]
+    [reverse?n-ordinal:rank==='last'?n-1:(ordinal??1)-1]
   return rows.filter(o=>positions.some(pos=>coordinate(o)===ordered[pos]))
 }
 
@@ -106,7 +119,7 @@ export function findObjects(c,scene,query,focus=''){
     const words=text.split(' ')
     const fields=attributes(words,vocab)
     if(fields&&Object.keys(fields).length)record(filter(c,all,fields),Object.keys(fields))
-    if(book.focus.includes(text))record(all.filter(o=>o.id===focus),['focus'])
+    if(book.focus.includes(text)||c.discussionFocus&&references.focus.includes(text))record(all.filter(o=>o.id===focus),['focus'])
     for(const row of all){
       const label=normalize(row.label)
       if(!label)continue

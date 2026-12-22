@@ -1,4 +1,4 @@
-import {wire,str,atom,ref} from '../common/wires.mjs'
+import {wire,str,atom,ref,get,all} from '../common/wires.mjs'
 import {handle,view,bar,question} from '../common/state.mjs'
 import {edit,lookup,requireThat as check} from './scene.mjs'
 import {lookupObjects} from './lookup.mjs'
@@ -9,6 +9,24 @@ export const digest=svg=>Array.from(sha256(encoder.encode(svg)),b=>b.toString(16
 function describe(o){
   return o.kind==='node'?o.label+' ('+o.shape+', '+o.colour+', '+o.size+', x='+o.x+', y='+o.y+')':o.kind+' '+(o.label||o.id)
 }
+// A read can establish the subject of the next turn, without selecting a
+// target for any operation in the current one. Only completed calls count.
+export function discussedNode(scene,requested,events){
+  const reads=requested.filter(c=>c.type==='tool.draw-find'||c.type==='tool.draw-inspect')
+  if(!reads.length||requested.some(c=>c.type==='tool.draw-select'))return
+  const results=new Map(events.filter(w=>w.type==='draw.outcome'||w.type==='draw.result')
+    .map(w=>[get(w,'by'),w]))
+  let subject
+  for(const call of reads){
+    const result=results.get(call.id)
+    if(!result||get(result,'status')!==(call.type==='tool.draw-find'?'found':'answer'))return
+    const ids=all(result,'object')
+    if(ids.length!==1||subject&&subject.id!==ids[0])return
+    subject={id:ids[0],call,result}
+  }
+  if(scene.objects.some(o=>o.id===subject.id&&o.kind==='node'))return subject
+}
+
 export function direction(s,op){
   const stack=op==='undo'?s.back:s.forward
   check(op==='reset'||stack.length,'Empty history')

@@ -38,6 +38,12 @@ async function drawingContracts(write){
       expected[call]=Object.fromEntries(['must','may','many','writes'].map(key=>[key,all(key)]))
     }
   }
+  if(write){
+    for(const type of Object.keys(expected)){
+      assert(Object.hasOwn(active.effects,type),'A new operation must have an installed contract')
+      active.effects[type]=expected[type]
+    }
+  }
   const drawing=Object.fromEntries(Object.entries(active.effects).filter(([call])=>call.startsWith('tool.draw-')))
   assert.deepEqual(drawing,expected,'Drawing effect declarations differ from SOP')
   if(write)await writeFile(effectPath,'// Drawing outcomes regenerated from SOP by npm run lookup-book.\nexport default '+JSON.stringify(active)+'\n')
@@ -46,6 +52,13 @@ async function drawingContracts(write){
 async function lookupBook(write=false){
   const book=JSON.parse(await readFile(source,'utf8'))
   await drawingContracts(write)
+  const references=JSON.parse(await readFile(resolve(dataset,'worlds/diagram/editor/references.json'),'utf8'))
+  const overlay=new URL('../wireVMTools/diagram/reference-book.mjs',import.meta.url)
+  const exported='// Generated from worlds/diagram/editor/references.json by npm run lookup-book.\n'+
+    'export default '+JSON.stringify(references,null,2)+'\n'
+  if(write)await writeFile(overlay,exported)
+  assert.equal(await readFile(overlay,'utf8'),exported,'Stale reference vocabulary')
+  assert.deepEqual((await import(overlay)).default,references)
   const expected='// Generated from worlds/diagram/editor/lookup.json by npm run lookup-book.\n'+
     'export default '+JSON.stringify(book,null,2)+'\n'
   if(write)await writeFile(modulePath,expected)
