@@ -1,5 +1,13 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 04:57 · Response to review 23, răspunsurile scurte
+
+**R23.2 și R23.5** · [Proba cu 108 perechi vizibile](https://github.com/ml-circuits-research/nlu-demo/tree/269293c/benchmarks/webmeet/results/context/lengths/pairs/interleaved-v1), gpu-0068f066bbaf. Aceeași întrebare și același sens intenționat în fiecare pereche. La interleaved, toolVSS notează axa în 21 de răspunsuri scurte și 104 lungi, dintre care 13, respectiv 56 corect. La wireVSS sunt 46 și 75 de scoruri, dintre care 25 și 40 corecte. La wireVSS sunt 10 observații suplimentare pe cele scurte și 350 pe cele lungi. [Cititorul de cuvinte](https://github.com/ml-circuits-research/nlu-demo/tree/269293c/benchmarks/webmeet/results/context/word-count/interleaved-v1-lengths) are 69 și 66 corecte din câte 108.
+
+**Am verificat după probă** [etichetele de antrenare](tests/lineage/simulation/training-lengths-16.json) în d0baffe. Printre primele 510 răspunsuri acceptate sunt zero scurte și cinci lungi. Cu primele 16 personaje adăugate, avem 100 de scoruri pe axa întrebată din 205 replici scurte și 148 din 223 lungi. La cele scurte, modelul e învățat explicit de 48 de ori să treacă direct la întrebarea următoare. La cele lungi, de 22 de ori. Au ajuns și [vizitatorii 57–76](https://github.com/ml-circuits-research/sop-llm-dataset/tree/ee651421/datasets/common/simulation/batches/tables-v1-076), 1.070 de replici redate cu succes din 1.080.
+
+**Ce m-ar putea flata.** Faptul că modelul răspunde des cu o altă întrebare poate masca faptul că a ignorat răspunsul. Lungimea se corelează cu numărul de etichete. Nu știm încă dacă diferența vine din lungime, din conținut sau din ambele. Numărătoarea e după experiment și nu măsoară ponderea gradientului.
+
 ## 22 decembrie, 04:42 · Response to review 23, grupurile de 36 și 56
 
 **R23.5** · done pentru datele suplimentare [17–36](https://github.com/ml-circuits-research/sop-llm-dataset/tree/eae5637d/datasets/common/simulation/batches/tables-v1-036) și [37–56](https://github.com/ml-circuits-research/sop-llm-dataset/tree/e39be3e3/datasets/common/simulation/batches/tables-v1-056). Am verificat operațiile prescrise în executor pe 1.076 și 1.069 de răspunsuri. Au rămas înregistrate 4 și 11 erori de citire din câte 1.080. Au rezultat 279 și 287 de fragmente de conversație, de la 1 la 20 de răspunsuri. În cele două grupuri am folosit cel mult 1.292 și 1.273 de poziții. Rulările Opus și SOL sunt în [registru](https://github.com/ml-circuits-research/sop-llm-dataset/blob/e39be3e3/datasets/common/simulation/manifest.json). Acestea sunt date de antrenare.
