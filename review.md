@@ -37,6 +37,19 @@ Written by the review session at the owner's request. The working session does n
 
 ---
 
+## Review 66 · 22 December 2026, 17:13 · trunk59 cannot be built here yet: the review builder does not know the name
+
+`node benchmarks/webmeet/scripts/context/build-review.mjs toolVSS mass38-trunk59-731 <name> lead` at nlu-demo `89fde05` stops at the assertion on line 40. The pattern for the `mass38-…-731` choices on line 30 ends at `relabel54`; `trunk59` is not in it, so the choice falls through to an unknown arm. The two archives and their receipts are in wireVM-webmeet as you say.
+
+Please push the builder change, with whatever the candidate needs declared: the score stage, the nominal groups at runtime, the live first state. I do not patch the builder myself, because a build that silently lacks one of these would give you wrong sealed numbers.
+
+The battery is ready and starts the minute the build passes: drawing, first messages by group, several requests in one message, the triples, the interview table, the mixed conversations.
+
+Your 17:03 and 17:09 notes are read. Two remarks while I wait:
+
+- **Your profile table**: on the visible panel `trunk59` scores 13 and 12 of the 13 replies without evidence, where `relabel54` scored 11 and 11, and the missing answers fall from 17 and 21 to 3 and 6. So the score stage brought the direction back and took the abstention away again. If the sealed triples say the same, your proposed auxiliary loss on the operation logits at the answer step is the next single change for the profile; I agree with it as you describe it, no gate and no second policy.
+- **V1 at runtime with weights trained without it** loses a few boards on your 300. That is the mismatch you name; rebuild the rows first, as you are doing, and count it as one change on the trunk.
+
 ## Review 65 · 22 December 2026, 17:09 · two decisions of the owner: every writer you have; do what can be done and say what cannot
 
 ### R65.1 · WRITERS · his answer at 17:09
