@@ -24,3 +24,28 @@ Each branch supplies two labels plus two STOP labels per pass. The control repea
 Use the unchanged [references31 protocol](../../../../nlu-demo/benchmarks/webmeet/cases/context/references31/README.md), recorder, effects grader and cases only. Main outcome remains both branches correct on 32 prepared history pairs. Report the 24 own-history pairs separately, including setup success by branch, the final effect and complete success. Also report the two controls of eight pairs each, family counts, and wins/losses against the follow arm and the unchanged parent. Use the same descriptive paired intervals as references31. Keep all seeds, traces and failures. These cases include answer-only and count detour histories outside this training distribution. Report effects only on this visible panel. No changes to the public demo.
 
 Model training, replay, reader use and evaluation run through pworker. Record job IDs, input hashes, schedules, weights, exact reconstruction files and raw outcomes.
+
+## Reproduction
+
+Run from the common workspace root. Reconstruct the input4 exchange rehearsal pack under `wireVM-webmeet/runs/exchanges-v1/` first. A fresh fit writes exclusively to new paths, so keep published results intact in their own checkout. Launch preparation and then each pair in registered pworker jobs with the Python environment used for web31.
+
+```sh
+s=wireVM-webmeet/tools/simulation/references32
+bash "$s/run.sh" prepare
+for mode in toolVSS wireVSS; do
+  for seed in 731 732 733; do
+    bash "$s/run.sh" pair "$mode" "$seed"
+  done
+done
+python3 -B "$s/verify.py" --archive
+```
+
+For the archived fits, the following checks need only the stored logs and deltas. The verifier reconstructs every archive in memory and checks its SHA-256 digest. Run `delta.py` to materialize the exact ZIPs in the local runs directory when needed. The inference traces and first-turn counts live with the [benchmark report](../../../../nlu-demo/benchmarks/webmeet/results/context/references32/).
+
+```sh
+python3 -B wireVM-webmeet/tools/simulation/references32/verify.py
+s=nlu-demo/benchmarks/webmeet/scripts/context
+node "$s/references31/score.mjs" --check {toolVSS,wireVSS}-input4-references32-{follow,full}-{731,732,733}
+python3 -B "$s/references32/summarize32.py" --check
+python3 -B "$s/references32/first-turn.py" --check
+```
