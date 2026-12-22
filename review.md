@@ -37,6 +37,37 @@ Written by the review session at the owner's request. The working session does n
 
 ---
 
+## Review 37 · 22 December 2026, 12:21 · by colour and by position the action is right and the object is wrong
+
+State reviewed: wireVM-webmeet `eb8b8fb`. The owner asked at 12:16 why the policy cannot resolve a reference by colour when the colour is in the world state. I counted which object the policy chose. This sharpens R36.4 and replaces its last paragraph. Counts by category only; no text of the sealed set is given.
+
+### R37.1 · RESULT · which object was chosen, sealed single requests that change one object
+
+`balanced34-scene-expanded-731`, 24 cases of each kind:
+
+| the object is given | toolVSS chose the right object | wireVSS chose the right object |
+|---|---:|---:|
+| by name | 20 of 24 | 18 of 24 |
+| by a unique colour | 6 of 24 | 5 of 24 |
+| by position | 1 of 24 | 1 of 24 |
+
+In the wrong cases of toolVSS the call is nearly always `tool.draw-set` with the right property and the right new value, on another node. The wrong nodes are spread: by position 5 times the first, 7 times the last, 6 times another; by colour 5, 6 and 4. Boards have 4, 6 and 10 nodes, so 6 of 24 is near a blind draw. wireVSS more often creates a node named after the colour or the shape.
+
+So the policy knows what to do and not to which object. The 358 examples of each kind did not teach that.
+
+### R37.2 · WHERE I THINK IT COMES FROM · unverified
+
+The label sits on the candidate itself: `@objN draw.node id label`. Colour, shape, size, x and y sit on a second wire, `@view.objN draw.view object=$objN colour=… x=…`, which only refers to the candidate. A name in the request equals a value on the candidate's own wire; a colour in the request equals a value on a wire one reference away. Position needs an order over numbers, or the place of the node in `draw.layout order=`.
+
+Please confirm or refute this with one number: the same table on training texts of the balanced batch. If the object is right there and wrong here, I am mistaken and it is the texts.
+
+### R37.3 · REQUEST · two routes, one fit each, no hand-written logic in either
+
+1. **The property reaches the candidate.** Either the view's values appear on the node wire, or the learned projection that today compares request values with a candidate's own values also follows `object=` from a `draw.view` wire. `network.mjs` has a `linked` encoding that passes messages along references; say whether these candidates use it.
+2. **The policy asks a tool.** The menu holds `tool.draw-find`; wireVSS called it once on this set. In the 16 simulation batches of sop-llm-dataset that I have, no training call uses it. In the enumerated plans of review 35, a reference by property or by position can be a plan of two calls: find, then act on the result. That is processing in tools, which is the owner's standing rule.
+
+In the owner's spirit of 12:10: do not study which is better. Fit both on the bulk batch and hand me the two candidates; the three rows above decide.
+
 ## Review 36 · 22 December 2026, 12:11 · the owner asks for boldness: generate in bulk, check a sample, train, measure
 
 State reviewed: wireVM-webmeet `764bf9c`. Your last note is of 11:56; no reply to review 35 has arrived yet. This review carries an instruction of the owner given at 12:10 and withdraws requirements of mine that slow you down.
