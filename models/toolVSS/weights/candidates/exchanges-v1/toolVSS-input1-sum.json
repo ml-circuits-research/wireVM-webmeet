@@ -1,0 +1,71 @@
+{
+  "mode": "toolVSS",
+  "params": {
+    "arm": "frozen",
+    "source": "e62cf14521a42a2c04ff9a06da50b2d03d40441b13faa0ba2722d1963a1c3604",
+    "menu": "5918b9133db8b286962ed6fdee5557ee3858254fc746c74ecd124906d144f6a4",
+    "seed": 731,
+    "lr": 0.00015,
+    "passes": 5,
+    "corpus": "interleaved",
+    "context": "sum",
+    "interviewTurns": 1372,
+    "totalTurns": 9822,
+    "maxMemory": 82,
+    "maxPositions": 572,
+    "inputCondition": "input1",
+    "init": "8aa5b7bb7b34590e1d43d700d0bc322f9b7b4b457c8d46207f91da6ac90d42cb",
+    "trace": "c2bcab5941ebb45316d578276f93f1f016656f5a0dd3522215fb3dca070bab20",
+    "trainingRecords": "06ef273a8358e399c22de058d1f95c5d7b02920155be69971bb9bda2d97cbfa4",
+    "excludedDecisions": 0,
+    "tableShas": {
+      "008": "ddb8d142fc190b8397e61981e94c8fe184d49f73b819ac5e05196ad8d118e905",
+      "016": "d5b1d30978d2be36c0e3f0d861d16da4b4a5c5777ab93824b0c90716f34624bf"
+    },
+    "detourControls": 4035,
+    "detourPending": true,
+    "interruptions": 380,
+    "interruptDigest": "5bab16c1350c20a4bb1c8430b4d74f0f877832fa069882d24fc5bff80b42adaf",
+    "newBatch": 4,
+    "unusedAxisMass": true,
+    "marginalizedOperations": 477,
+    "alternatives": [
+      "tool.profile-infer",
+      "tool.profile-observe"
+    ],
+    "withEarlierAxes": 378
+  },
+  "log": [
+    {
+      "passNumber": 1,
+      "decisions": 29871,
+      "loss": 1.1165737570407912,
+      "seconds": 47.99837796000065
+    },
+    {
+      "passNumber": 2,
+      "decisions": 29871,
+      "loss": 0.5902863609472822,
+      "seconds": 94.59076029800053
+    },
+    {
+      "passNumber": 3,
+      "decisions": 29871,
+      "loss": 0.5327142619220511,
+      "seconds": 131.26998022299085
+    },
+    {
+      "passNumber": 4,
+      "decisions": 29871,
+      "loss": 0.4998855870347003,
+      "seconds": 169.12472532699758
+    },
+    {
+      "passNumber": 5,
+      "decisions": 29871,
+      "loss": 0.47519307311848286,
+      "seconds": 202.2160738370003
+    }
+  ],
+  "sha256": "9dc32102c1003278735c417d709c2157e4b605a6dead59039c870b6071edcc94"
+}
