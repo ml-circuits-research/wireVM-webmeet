@@ -1,0 +1,50 @@
+{
+  "wireVSS-copied.zip": {
+    "sha256": "bd853b084d7363a69b37df39da4e6fc37da5d2225af17040c3edce7871f90d1f",
+    "parents": [
+      "552a283433830ac542a982bbdaa4dd401998c6ddc4e1c038709e3656105b72cd",
+      "d1b5b696202f8ea31b91c74e8a8e0b34e7ec7c3de5c174062e7493848f4334bc"
+    ],
+    "schedule": "821d121ffaf346d72b894eb58e0cf8897677f3d01a88da29174ffa243be8b60e",
+    "trainingUpdates": 0,
+    "roles": 2268,
+    "seed": 731,
+    "positions": 4096
+  },
+  "wireVSS-relative.zip": {
+    "sha256": "de56cc027ea0c478f62db023e3986907f37b0fb9dcd6a19ff33457a0af6c52e5",
+    "parents": [
+      "552a283433830ac542a982bbdaa4dd401998c6ddc4e1c038709e3656105b72cd",
+      "d1b5b696202f8ea31b91c74e8a8e0b34e7ec7c3de5c174062e7493848f4334bc"
+    ],
+    "schedule": "821d121ffaf346d72b894eb58e0cf8897677f3d01a88da29174ffa243be8b60e",
+    "trainingUpdates": 0,
+    "roles": 2268,
+    "seed": 731,
+    "positions": 4096
+  },
+  "wireVSS-split.zip": {
+    "sha256": "e0d84c194d3013f74e6a013bdecf73127ff8fb0019a3b18c7f3048030b6c853f",
+    "parents": [
+      "552a283433830ac542a982bbdaa4dd401998c6ddc4e1c038709e3656105b72cd",
+      "d1b5b696202f8ea31b91c74e8a8e0b34e7ec7c3de5c174062e7493848f4334bc"
+    ],
+    "schedule": "821d121ffaf346d72b894eb58e0cf8897677f3d01a88da29174ffa243be8b60e",
+    "trainingUpdates": 0,
+    "roles": 2268,
+    "seed": 731,
+    "positions": 4096
+  },
+  "toolVSS-sum.zip": {
+    "sha256": "f6fe9e2acc6b05daf1330975dfb3ea9922d40ba89e4d176e98e7023b7bf3e382",
+    "parents": [
+      "1192b1124212c3fbc39b772a01580617170faf4323b942d95d47a52586a5ae3d",
+      "35e92a68adaa06665784ee8fdd59ce502535b2c4f5c338050923ceb59188ce5c"
+    ],
+    "schedule": "821d121ffaf346d72b894eb58e0cf8897677f3d01a88da29174ffa243be8b60e",
+    "trainingUpdates": 0,
+    "roles": 2272,
+    "seed": 731,
+    "positions": 4096
+  }
+}

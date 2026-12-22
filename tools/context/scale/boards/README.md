@@ -81,3 +81,13 @@ python -B tools/context/scale/boards/stream.py toolVSS runs/board-blocks-v1 runs
 For the [smoke records](smoke/) add `--pilot` in both stages, start with runs/board-cost-v1, use separate destinations and pass `--workers 1` to the trainer. The smoke check runs updates to measure feasibility, then exports no weights. It uses no development or sealed rows. The packed pilot parity test in test_codec.py uses the saved full cost pilot and the two parent manifest role tables. Floating point reductions may differ slightly while all discrete inputs match.
 
 The full wireVSS exports declare the [verified attention cache](../../../../tests/lineage/context/cache/README.md) for inference. This metadata changes neither training nor candidate ordering. The 115-row technical pilot used no exported weights.
+
+## Full pass and matched starting points
+
+The [full preparation ledger](../../../../tests/lineage/context/boards) supersedes the earlier pilot status. For the untrained controls export the actual initial tensors from the same parent and role expansion as the training job. The three wireVSS conditions have identical initial tensor values. They differ in their context computation. The script asserts this before recording the archives.
+
+```sh
+python -Bu tools/context/scale/boards/baseline.py runs/board-blocks-v1 runs/board-baseline-v1
+```
+
+Use pworker for this export and for inference. Compare all 300 fixed development requests, all placements and every level with the same rVSS cache, handling the 16,000 and 64,000 object-wire levels as unsupported. Report counts for the untouched initialization and the entire predeclared pass independently. No partial checkpoint selection. The drawing-only editor has no profile action menu. Its scores cannot establish performance when switching modules in chat.

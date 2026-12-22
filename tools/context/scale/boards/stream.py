@@ -87,7 +87,7 @@ def load(mode,root,test):
     check(hashlib.sha256(windows.schedule.tobytes()).hexdigest()==manifest['index'],'Schedule mismatch')
     return windows,state,manifest
 
-def build(mode,context,codec,state):
+def initialize(mode,context,codec,state):
     torch.manual_seed(731)
     factory=MODELS[mode] if context in ('copied','sum') else MemoryWireVSS
     model=factory({**codec.menu,'context':context},codec.roles)
@@ -102,6 +102,10 @@ def build(mode,context,codec,state):
             else:
                 check(target[name].shape==w.shape,name)
                 target[name].copy_(w)
+    return model
+
+def build(mode,context,codec,state):
+    model=initialize(mode,context,codec,state)
     model.train().cuda()
     return model,torch.optim.AdamW(model.parameters(),lr=.00015)
 
