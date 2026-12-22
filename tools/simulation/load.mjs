@@ -9,7 +9,13 @@ export async function loadCandidate(mode,path,available,trace,{reusePrefix,profi
   const info=(await unpack(bytes)).get('manifest.json')
   if(info.mode!==mode||!info.simulation||info.interview)throw Error('Expected a joint simulation policy')
   const {runtime}=await openModel(mode,{weights:false,observer:observer(info.simulation.arm)})
+  if(info.simulation.inputCondition)runtime.inputCondition=info.simulation.inputCondition
   const active=await policy(runtime,info.simulation.arm,available)
   const item=manifest.active[mode]
-  return openStrategy(mode,{item,runtime:active,trace,reusePrefix,profileCost,load:k=>k===item.name+'.zip'?bytes:asset(k)})
+  const result=await openStrategy(mode,{item,runtime:active,trace,reusePrefix,profileCost,load:k=>k===item.name+'.zip'?bytes:asset(k)})
+  if(active.remember){
+    const run=result.model.run
+    result.model.run=async(...args)=>active.remember(await run(...args))
+  }
+  return result
 }

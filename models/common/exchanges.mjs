@@ -1,0 +1,81 @@
+// The policy sees the current request, optionally the current world and/or
+// earlier turns. Executor state and the selected operation prefix stay intact.
+import {wire,turn,reading,ref,get} from '../../wireVMTools/common/wires.mjs'
+import {activeMemory} from '../../wireVMTools/common/state.mjs'
+import {evidence} from '../../wireVMTools/common/inference.mjs'
+import {encodeCircuit} from './encoder.mjs'
+import {presentedReply} from './committed-replies.mjs'
+
+export const conditions={
+  input1:{world:true,requests:false,replies:false},
+  input2:{world:false,requests:true,replies:false},
+  input3:{world:false,requests:true,replies:true},
+  input4:{world:true,requests:true,replies:true},
+  input5:{world:true,requests:true,replies:false}
+}
+function scoped(rows,prefix){
+  const key=id=>prefix+'.'+id
+  return rows.map(w=>wire(key(w.id),w.type,...w.slots.map(([k,t,v])=>t==='ref'?ref(k,key(v)):[k,t,v])))
+}
+function question(rows){
+  const ids=new Set(rows.filter(w=>w.type==='profile.open-reading').map(w=>get(w,'utterance')))
+  for(const w of rows)if(ids.has(w.id))for(const [k,t,v] of w.slots)if(k==='member'&&t==='ref')ids.add(v)
+  return rows.filter(w=>ids.has(w.id))
+}
+export function exchangeProjection(active,condition,readReply){
+  const config=active.lib.config,view=conditions[condition]
+  if(!view)throw Error('Unknown conversation input')
+  const decorate=active.decorate
+  active.decorate=(base,state)=>{
+    const tx=decorate(base,state)
+    const {current,now,live}=tx.historyParts
+    const opening=state.transcript?[]:question(now)
+    const prior=state.transcript??(opening.length?[{request:[],reply:opening}]:[])
+    const before=prior.flatMap(t=>[...view.requests?t.request:[],...view.replies?t.reply:[]])
+    const world=[...tx.state,...current]
+    const input=[...base.markers,...before,...tx.inputs,...live]
+    const blank=world.map(w=>wire(w.id,'opaque'))
+    const encode=()=>{
+      // Keep address positions to make every supervised pointer reachable.
+      // Domain types are available only to the legal argument mask.
+      const enc=encodeCircuit(config,view.world?world:blank,input)
+      if(!view.world)world.forEach((w,i)=>{enc.types[config.public.length+i]=Math.max(0,config.classes.indexOf(w.type))})
+      enc.context={condition,world:world.length,history:before.length,
+        turns:before.filter(w=>w.type==='channel.turn').map(w=>get(w,'speaker'))}
+      if(enc.features.length>config.positions)throw Error('Transcript exceeds position budget')
+      const add=enc.add
+      enc.add=rows=>{
+        add(rows)
+        if(enc.features.length>config.positions)throw Error('Plan exceeds position budget')
+      }
+      return enc
+    }
+    const finish=()=>{
+      const result=tx.finish()
+      const group=result.session.interviewHistory.at(-1)
+      const request=group.filter(w=>w.id.startsWith('past.'))
+      if(request[0]?.type!=='channel.turn')throw Error('Missing committed visitor')
+      const follow=question(tx.published)
+      if(!!follow.length!==!!result.interviewQuestion)throw Error('Question reading mismatch')
+      const session={...result.session,transcript:[...prior,{request,reply:follow}]}
+      return {...result,session}
+    }
+    return {...tx,finish,encode}
+  }
+  active.projection={encode:tx=>tx.encode()}
+  active.remember=async result=>{
+    if(result.error||result.cancelled)return result
+    const presentation=presentedReply(result,{activeMemory,get,evidence,catalog:active.host.public})
+    const {session}=result,group=session.transcript.at(-1)
+    let syntax=null
+    if(view.replies&&presentation.body){
+      syntax=await readReply(presentation.body)
+      const words=reading(active.parse,syntax)
+      if(!words.length)throw Error('Empty assistant reading')
+      const reply=scoped(turn(words,session.index-1,'assistant'),'past.'+session.index/2+'.assistant')
+      group.reply=[...reply,...group.reply]
+    }
+    return {...result,presentation,replySyntax:syntax}
+  }
+  return active
+}

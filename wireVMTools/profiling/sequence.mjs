@@ -160,7 +160,7 @@ export async function interviewPolicy(runtime,settings,{available=settings.bank,
       return {...result,session,interviewQuestion:profileState.question,
         response:[result.response,profileState.question].filter(Boolean).join('\n')}
     }
-    return {...base,markers:[...base.markers,...extra],openReadingCount:now.length,published,step,finish}
+    return {...base,markers:[...base.markers,...extra],openReadingCount:now.length,historyParts:{current,now,live},published,step,finish}
   }
   return {...runtime,conversation,host:active,lib:{...lib,config},tools:{...registry,owner,check},decorate,interview:tools}
 }

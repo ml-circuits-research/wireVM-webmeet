@@ -28,5 +28,11 @@ export async function policy(runtime,arm,available=policyConfig.bank){
   }
   const config=active.lib.config
   if(arm==='adjacent'||arm==='withoutKinds'||observer(arm))config.dataset=digest(config.dataset+'-'+arm)
+  if(runtime.inputCondition){
+    const {exchangeProjection}=await import('../../models/common/exchanges.mjs')
+    const {readReply}=await import('./exchanges/reader.mjs')
+    config.dataset=digest(config.dataset+'-exchanges-v1-'+runtime.inputCondition)
+    return exchangeProjection(active,runtime.inputCondition,readReply)
+  }
   return active
 }

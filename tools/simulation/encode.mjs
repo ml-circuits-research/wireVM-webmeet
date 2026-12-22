@@ -23,6 +23,12 @@ import {policy,observer,definitions,histories} from './arms.mjs'
 import {detour} from './detour.mjs'
 const [mode,arm,corpus='original',features]=process.argv.slice(2)
 const {runtime}=await openModel(mode,{weights:false,observer:observer(arm)})
+const experiment=process.argv[6]
+if(experiment){
+  assert(corpus==='interleaved'&&arm==='frozen')
+  runtime.inputCondition=experiment
+}
+const events=[]
 const base=await policy(runtime,arm)
 const codec=encoder(base)
 const convert=translator(runtime.lib)
@@ -107,10 +113,12 @@ const pairedReturn=returning?await (await import('./return.mjs')).returnTraining
 // Additional visitors retain their recorded worlds. The original 16 use
 // the unchanged interruption assignments, and the matching 331 sessions.
 const interruptEnd=extension?331:sessions.length
+const reference=experiment?await (await import('./interleaved/replay.mjs'))
+  .prepare({...runtime,inputCondition:null},sessions.slice(scheduledCount,interruptEnd),'interleaved'):null
 const interrupted=interleaved?await (await import('./interleaved/replay.mjs'))
-  .prepare(runtime,sessions.slice(scheduledCount,interruptEnd),extension?'interleaved':corpus):null
+  .prepare(runtime,sessions.slice(scheduledCount,interruptEnd),extension?'interleaved':corpus,!experiment):null
 console.log(JSON.stringify({...codec.header,index,complete,tableShas,askedAxes,
-  interruptDigest:interrupted?.digest,interruptionCount:interrupted?.count,returnDigest:pairedReturn?.checksum,definitionRoles:base.definitionRoles?.(),historyRoles:base.historyRoles,openType:base.lib.config.classes.indexOf('profile.open-reading')}))
+  interruptDigest:reference?.digest??interrupted?.digest,interruptionCount:interrupted?.count,returnDigest:pairedReturn?.checksum,definitionRoles:base.definitionRoles?.(),historyRoles:base.historyRoles,openType:base.lib.config.classes.indexOf('profile.open-reading')}))
 async function one(active,state,syntax,calls,stored){
   const tx=request(active,state,sentences(syntax)),targets=[]
   const config=active.lib.config
@@ -129,15 +137,28 @@ async function one(active,state,syntax,calls,stored){
   }
   for(const [i,call] of calls.entries()){
     const target=wireTarget(config,tx.enc,call)
-    if(exact)assert.deepEqual(target,expected(stored.steps[i].target))
+    if(exact&&!experiment)assert.deepEqual(target,expected(stored.steps[i].target))
     targets.push(target)
     const at=tx.observations.length
     await tx.step(call)
     if(exact)assert.deepEqual(tx.observations.slice(at).map(serialize),stored.steps[i].outputs)
   }
   targets.push(wireTarget(config,tx.enc,null))
-  if(exact)assert.deepEqual(targets.at(-1),expected(stored.stop))
-  return {enc:tx.enc,targets,...tx.finish()}
+  if(exact&&!experiment)assert.deepEqual(targets.at(-1),expected(stored.stop))
+  const done={enc:tx.enc,targets,...tx.finish()}
+  if(!experiment)return done
+  const result=await active.remember({...done,observations:tx.observations,calls})
+  const previous=state.transcript??[]
+  const expectedHistory=previous.flatMap(t=>[
+    ...(experiment!=='input1'?t.request:[]),
+    ...(['input3','input4'].includes(experiment)?t.reply:[])
+  ])
+  if(state.transcript)assert.equal(tx.enc.context.history,expectedHistory.length)
+  const thisTurn=result.session.transcript.at(-1)
+  tx.enc.audit={...tx.enc.context,syntax:digest(syntax),labels:digest(JSON.stringify(calls)),
+    output:result.presentation.text,body:result.presentation.body,replySyntax:result.replySyntax,
+    previous:previous.length,request:thisTurn.request.length,reply:thisTurn.reply.length}
+  return result
 }
 try{
   for await(const line of createInterface({input:process.stdin})){
@@ -149,7 +170,14 @@ try{
     }else if(pairedReturn&&q.drawingGroup!==undefined){
       rows.push(...pairedReturn.controls(q.drawingGroup))
     }else if(interrupted&&q.visitor>=scheduledCount&&q.visitor<interruptEnd){
-      rows.push(...(await interrupted.episode(q.visitor-scheduledCount,one)).rows)
+      const i=q.visitor-scheduledCount
+      const checked=await reference?.episode(i)
+      const result=await interrupted.episode(i,one)
+      if(checked){
+        const strip=e=>e.events.map(({positions,wires,...rest})=>rest)
+        assert.deepEqual(strip(result.evidence),strip(checked.evidence))
+      }
+      rows.push(...result.rows)
     }else if(interrupted&&q.interruptionGroup!==undefined){
       rows.push(...interrupted.extra[q.interruptionGroup])
     }else if(q.visitor!==undefined){
@@ -177,6 +205,8 @@ try{
       assert((interleaved||['repeated','pending','repeated8','pending8'].includes(corpus))&&
         q.withQuestion===(interleaved||corpus.startsWith('pending')))
       rows.push(...await detour(runtime,base,convert,q,one))
+    }else if(experiment&&q.editor){
+      rows.push(...await detour(runtime,base,convert,{...q,question:0,withQuestion:false},one))
     }else if(q.editor){
       const steps=[]
       const checked=pair(runtime.host,runtime.lib,convert,q.editor,({row,current,candidate,translated})=>{
@@ -202,7 +232,15 @@ try{
         state=r.session
       }
     }
+    if(experiment)events.push(...rows.map(r=>r.enc.audit))
     const values=features==='values'?{currentValues:rows.map(r=>r.enc.currentValues)}:{}
     console.log(JSON.stringify({...codec.encode(rows),memory:rows.map(r=>r.enc.worldCount),...values}))
+  }
+  if(experiment){
+    assert.equal(events.length,9822)
+    const {closeReader}=await import('./exchanges/reader.mjs')
+    await closeReader()
+    const {writeFile}=await import('node:fs/promises')
+    await writeFile(process.argv[7],events.map(t=>JSON.stringify(t)+'\n').join(''),{flag:'wx'})
   }
 }finally{await runtime.lib.close()}

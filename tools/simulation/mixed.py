@@ -33,7 +33,7 @@ def supervision(calls,complete=False):
         previous=k
     return result
 
-def load(mode,corpus,*,retain_atoms=False,retain_current=False):
+def load(mode,corpus,*,retain_atoms=False,retain_current=False,experiment=None):
     controls=list(rehearsal_data())
     if corpus in PAIRED:
         # Identical first-pass controls. One question per entire repeated
@@ -52,7 +52,7 @@ def load(mode,corpus,*,retain_atoms=False,retain_current=False):
     arm=corpus if corpus in DEFINITIONS|HISTORIES else 'frozen'
     current=[] if corpus in INPUTS or retain_current else None
     replay='target' if corpus in ARGUMENTS|INPUTS|BALANCE else 'tables8' if corpus in BOUNDARY else corpus
-    with subprocess.Popen(['node',Path(__file__).with_name('encode.mjs'),mode,arm,replay,'values' if current is not None else ''],
+    with subprocess.Popen(['node',Path(__file__).with_name('encode.mjs'),mode,arm,replay,'values' if current is not None else '',*(experiment or [])],
                          stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True) as child:
         header=read(child)
         groups=header['index']
@@ -116,10 +116,10 @@ def order(epoch,n,turns,width_new=1,interruptions=0):
     rng.shuffle(groups)
     return groups
 
-def fit(mode,corpus,context,folder,prepared,*,initialization=731):
+def fit(mode,corpus,context,folder,prepared,*,initialization=731,experiment=None):
     menu,arrays,memory,weights,mask,turns,table_shas=prepared
     t0=time.monotonic()
-    name=mode+'-'+corpus+'-'+context
+    name=mode+'-'+(experiment['condition'] if experiment else corpus)+'-'+context
     out=folder/(name+'.zip')
     assert not out.exists()
     torch.manual_seed(initialization)
@@ -144,12 +144,21 @@ def fit(mode,corpus,context,folder,prepared,*,initialization=731):
     if corpus in HISTORIES:
         roles=sorted(set(batches.roles+menu['historyRoles']).difference(info['roles']))
         info['roles']=info['roles']+roles
+    if experiment:
+        assert set(batches.roles).issubset(experiment['roles'])
+        info['roles']=info['roles']+sorted(set(experiment['roles']).difference(info['roles']))
     factory=MemoryWireVSS if context in ('split','relative') else None
     model=load_policy(menu,batches,info,state,factory).cuda()
     for part in [model.words,model.lexical]:part.requires_grad_(False)
     params=dict(arm='frozen',source=digest(source),menu=menu['dataset'],seed=731,lr=.00015,passes=5,
                 corpus=corpus,context=context,interviewTurns=turns,totalTurns=len(batches.lens),
                 maskedOperations=int((mask==0).sum()),maxMemory=int(memory.max()),maxPositions=int(batches.lens.max()))
+    if experiment:
+        h=hashlib.sha256()
+        for key,v in sorted(model.state_dict().items()):
+            h.update(key.encode())
+            h.update(v.cpu().numpy().tobytes())
+        params.update(inputCondition=experiment['condition'],init=h.hexdigest(),trace=experiment['trace'])
     if corpus in MARGINAL or corpus in ('agreed','complete'):
         source_dir=ROOT.parent/'sop-llm-dataset/datasets/common/simulation/batches/consensus-v1'
         params['trainingRecords']=digest(source_dir/'records.jsonl.gz')
