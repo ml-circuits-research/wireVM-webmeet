@@ -256,7 +256,8 @@ def fit(mode,corpus,context,folder,prepared,*,initialization=731):
                  dict(mode=mode,variant='twice',roles=batches.roles,dataset=menu['dataset'],context=context,simulation=params,
                  **({'inputProjection':corpus} if corpus in INPUTS else {}),
                  **({'argumentContext':corpus} if corpus in ARGUMENTS else {}),
-                 **({'keyCache':'exact-prefix','positions':positions} if corpus in DEFINITIONS else {})))
+                 **({'keyCache':'exact-prefix','positions':positions} if corpus in DEFINITIONS else
+                    {'keyCache':'exact-prefix'} if context=='split' and corpus=='interleaved' else {})))
     out.with_suffix('.json').write_text(json.dumps(dict(mode=mode,params=params,log=log,sha256=digest(out)),indent=2)+'\n')
 
 if __name__=='__main__':

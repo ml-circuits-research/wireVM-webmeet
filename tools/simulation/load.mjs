@@ -4,12 +4,12 @@ import {openModel,manifest,asset} from '../../models/common/release.mjs'
 import {openStrategy} from '../../models/index.mjs'
 import {unpack} from '../../models/common/archive.mjs'
 import {policy,observer} from './arms.mjs'
-export async function loadCandidate(mode,path,available,trace){
+export async function loadCandidate(mode,path,available,trace,{reusePrefix,profileCost}={}){
   const bytes=Uint8Array.from(await readFile(path)).buffer
   const info=(await unpack(bytes)).get('manifest.json')
   if(info.mode!==mode||!info.simulation||info.interview)throw Error('Expected a joint simulation policy')
   const {runtime}=await openModel(mode,{weights:false,observer:observer(info.simulation.arm)})
   const active=await policy(runtime,info.simulation.arm,available)
   const item=manifest.active[mode]
-  return openStrategy(mode,{item,runtime:active,trace,load:k=>k===item.name+'.zip'?bytes:asset(k)})
+  return openStrategy(mode,{item,runtime:active,trace,reusePrefix,profileCost,load:k=>k===item.name+'.zip'?bytes:asset(k)})
 }
