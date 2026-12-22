@@ -1,0 +1,20 @@
+{
+  "mode": "toolVSS",
+  "stage": "align66",
+  "archive": "b190a619468f7f19874b14cc5516fad9aaff989a25f4933ad3929fae900ffe80",
+  "source": "16491a42a36b6739e7b00ef3d1c7ed02849ce5bfb6400485e881eb8a29ddfbd1",
+  "raw": "8969ed509626c72412c1aaf56206238886501dd68c9df042715526495b152c49",
+  "rows": 144,
+  "before": 54,
+  "after": 54,
+  "priorEffects": 87,
+  "effects": 88,
+  "goals": 246,
+  "partial": 16,
+  "errors": 0,
+  "interrupted": 0,
+  "unwantedBefore": 25,
+  "unwantedAfter": 34,
+  "gainedEffect": 1,
+  "lostEffect": 0
+}

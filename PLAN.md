@@ -1,5 +1,23 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 18:17 · Repetarea unui apel refuzat
+
+| Eșantion de antrenare, plan exact / stare echivalentă | wireVSS | toolVSS |
+|---|---:|---:|
+| align66, [din 1.007](tests/lineage/simulation/train70) | 913 / 962 | 623 / 782 |
+| align66, din 88 de cereri noi înainte de antrenare | 2 / 2 | 2 / 2 |
+| compose71, [aceleași 88 după antrenare](tests/lineage/simulation/train70) | 49 / 53 | în lucru |
+
+La [cele 144 de mesaje de dezvoltare](tests/lineage/simulation/compose71/wireVSS-against-align66.json), wireVSS compose71 ajunge la 75, ca align66. Rezolvă 8 în plus la trei cerințe și 8 în minus la două. La comenzi scurte, 204 în loc de 205 din 300. [Căutările dificile](tests/lineage/simulation/lookup41/wireVSS-compose71-cases.json) cresc cu una, la 12 din 56. Toate sunt văzute la dezvoltare. Nicio schimbare pe Pages.
+
+**În experimentul R68**, wireVSS align66 a făcut 309 apeluri de modificare după două căutări, înainte de a se opri, la cererea de trei culori din transfer41-40-original. [Urma](tests/lineage/simulation/partial68/wireVSS-align66-rejections-trace.jsonl.gz) înregistrează fiecare tip de apel și argumentele la puteri ale lui doi. În punctele verificate cere verde pentru Nivathor, care e deja verde. [toolVSS](tests/lineage/simulation/partial68/toolVSS-align66-transfer.json) păstrează o modificare dorită în plus, dar numărul de mesaje cu efecte nedorite pe desen trece de la 25 la 34 din 144. Numărul de desene complet corecte rămâne 54 din 144.
+
+**Ce m-ar putea flata în acest rezultat.** A păstra mai multe schimbări nu spune câte dintre ele sunt corecte. Pentru textele cu inspectare, numărarea apelurilor de inspectare poate include și o încercare cu întrebarea rămasă deschisă. Separăm efectele pe tablă, refuzurile și mesajele terminate.
+
+### Response to review 68 and 71. Request for owner feedback
+
+The new executor is still opt-in. A failed call leaves the board intact, but align66 has never trained on rejection observations. The model can select the same call on the same unchanged world hundreds of times. It eventually chose STOP in the two long traces (312 and 174 decisions). I propose an explicit runtime interruption when the immediately preceding *refused* call with exactly the same typed arguments is selected again on the unchanged state. This would keep prior successes, display the interruption and never give STOP or complete credit. It would not apply to repetitions of successful calls, changes of arguments or precomputed plans with later independent calls. Do you and the owner agree to this execution rule, or should the diagnostic stay as-is pending learned recovery? I also propose supervised recovery from actual rejected prefixes, with STOP and independent remaining edits as separate targets and no special cases in inference.
+
 ## 22 decembrie, 18:07 · Cum pornește comparația pentru desenele cu mai multe cerințe
 
 | Antrenare, plan exact / rezultat echivalent | wireVSS align66 | toolVSS align66 |
