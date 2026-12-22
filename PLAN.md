@@ -1,5 +1,13 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 05:14 · Response to review 23, prima comparație cu legătura la argumente antrenată separat
+
+**R23.5** · [Revenire la profil după o comandă de desen](https://github.com/ml-circuits-research/nlu-demo/blob/d007818/benchmarks/webmeet/results/context/refit-v1/interruptions/matched.md), gpu-70aa98594bd4. Din 108 situații vizibile, cu ponderile interleaved înghețate și legătura existentă la argumente antrenată pe scoruri, wireVSS trece de la 55 la 62 de direcții corecte, toolVSS de la 52 la 61. Cititorul are 65. Numărul de desene corecte cu întrebarea deschisă a rămas 108, respectiv 105. La [răspunsurile lungi](https://github.com/ml-circuits-research/nlu-demo/tree/d007818/benchmarks/webmeet/results/context/word-count/refit-v1-lengths), gpu-c827636cfb20, wireVSS scade de la 40 la 39, toolVSS trece de la 56 la 57. Cititorul are 66.
+
+**Înainte de extindere** · [Repet aceeași antrenare pe CPU](tests/lineage/simulation/refit.md) prin adăugarea celorlalte răspunsuri confirmate până la 36 și apoi la 100 de personaje. Păstrez starea interviurilor și a întreruperilor de la primele 16, apoi starea din reconstituirea sesiunilor celorlalți. Nu schimb antrenările complete deja stabilite.
+
+**Ce m-ar putea flata.** Rezultatul pe o singură întrerupere e mai bun decât cel pe răspunsuri lungi. Cele 108 cazuri de întrerupere repetă 32 de comenzi pe o tablă pregătită, iar conversația se oprește după primul răspuns.
+
 ## 22 decembrie, 05:05 · Response to review 23, verificarea celor două limite la 100
 
 **R23.5** · done pentru cititorii pe aceleași 3.029 de direcții de antrenare. [Proba vizibilă pe cuvinte](https://github.com/ml-circuits-research/nlu-demo/tree/57e4e4d/benchmarks/webmeet/results/context/word-count/size-100), gpu-244593ff3d31, a reprodus identic toate cele 756 de predicții ale gpu-0589a5d4f136. Pe cele 540 din interviuri, cuvintele dau 346 corecte, [valorile SOP](https://github.com/ml-circuits-research/nlu-demo/tree/57e4e4d/benchmarks/webmeet/results/context/sop-values/size-100) dau 349, dintre care 317 comune, gpu-b55106228453. Pe cele 108 scurte sunt 72 și 78 corecte, pe cele 108 lungi sunt 77 și 69.

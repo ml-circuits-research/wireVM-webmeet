@@ -14,3 +14,9 @@ Run both commands through pworker from wireVM-webmeet with one CPU thread per fi
 python -Bu tools/simulation/refit.py toolVSS
 python -Bu tools/simulation/refit.py wireVSS
 ```
+
+## Additional projection learning curve, 05:14 CET
+
+Add cumulative endpoints 36 and 100. Preserve the original 1,372 replies and 380 interruptions from the 16-person condition exactly. Append the real executor state from each of the remaining table replays in roster group order. Fit the same projection from zero using 1,390 and 3,029 approved primary targets, respectively, for each of the two original frozen interleaved checkpoints. Require the same hashes for the initial training features and pointer labels. The additional traces do not contain command interruptions. No decisions from the internal check on visitors 17–36 are part of this input.
+
+Report the original development and dual-reader panels at each size, with matched word reader, final retention, paired lengths, interruptions and drawing and knowledge controls. Do not select weights on the next-visitors diagnostic. The two full joint training experiments tables36 and tables100 are independent and remain scheduled. Different optimizer objectives, prefix distributions, author prompts, and exposure of the frozen trunk to interviews are confounded between those experiments and the projection curve.
