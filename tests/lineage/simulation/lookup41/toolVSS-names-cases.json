@@ -1,0 +1,113 @@
+{
+  "mode": "toolVSS",
+  "stage": "names",
+  "suite": "cases",
+  "acknowledgement": true,
+  "weights": "70a66a396e8e2e58afd85e053298e1d31d72bb765cc1b17d02673f36db9cf9d4",
+  "readerHash": "23342f01014c631b3e9fc6275711ea44344f70e47f6b5e6bf7aa76facdc66f1c",
+  "fixtures": "97e437be93602c2ca12989399b0665bf3b354c3b5e515161fccd81c4784071ce",
+  "script": "5481fd4c73adfdc4a3875f558c42e820b6bc77c6f8e0dfb9592632fb8c1784e5",
+  "raw": "515a5b66ae3e3f9deecad44c90d472e94f9d0439112a218e001a4a5341464bed",
+  "books": {
+    "base": "cbfb67552cb6c6f031859f9b2a908af4880b76810d3192d8f1eef0e955021188",
+    "extended": "e66e06c8ccb724846b5c9fd9d8750bc1770197711bc41ec3e9fe420724bd7faa"
+  },
+  "totals": {
+    "base": {
+      "n": 56,
+      "available": 34,
+      "firstLookup": 21,
+      "fullHint": 12,
+      "isolated": 17,
+      "exactLookup": 4,
+      "pass": 7
+    },
+    "base/colour": {
+      "n": 14,
+      "available": 11,
+      "firstLookup": 5,
+      "fullHint": 3,
+      "isolated": 2,
+      "exactLookup": 1,
+      "pass": 0
+    },
+    "extended": {
+      "n": 56,
+      "available": 34,
+      "firstLookup": 21,
+      "fullHint": 12,
+      "isolated": 56,
+      "exactLookup": 12,
+      "pass": 9
+    },
+    "extended/colour": {
+      "n": 14,
+      "available": 11,
+      "firstLookup": 5,
+      "fullHint": 3,
+      "isolated": 14,
+      "exactLookup": 3,
+      "pass": 1
+    },
+    "paired": {
+      "n": 56,
+      "gained": 2,
+      "lost": 0,
+      "retained": 7
+    },
+    "base/shape": {
+      "n": 14,
+      "available": 11,
+      "firstLookup": 11,
+      "fullHint": 7,
+      "isolated": 1,
+      "exactLookup": 1,
+      "pass": 4
+    },
+    "extended/shape": {
+      "n": 14,
+      "available": 11,
+      "firstLookup": 11,
+      "fullHint": 7,
+      "isolated": 14,
+      "exactLookup": 7,
+      "pass": 5
+    },
+    "base/ordinal": {
+      "n": 16,
+      "available": 1,
+      "firstLookup": 0,
+      "fullHint": 0,
+      "isolated": 2,
+      "exactLookup": 0,
+      "pass": 1
+    },
+    "extended/ordinal": {
+      "n": 16,
+      "available": 1,
+      "firstLookup": 0,
+      "fullHint": 0,
+      "isolated": 16,
+      "exactLookup": 0,
+      "pass": 1
+    },
+    "base/control": {
+      "n": 12,
+      "available": 11,
+      "firstLookup": 5,
+      "fullHint": 2,
+      "isolated": 12,
+      "exactLookup": 2,
+      "pass": 2
+    },
+    "extended/control": {
+      "n": 12,
+      "available": 11,
+      "firstLookup": 5,
+      "fullHint": 2,
+      "isolated": 12,
+      "exactLookup": 2,
+      "pass": 2
+    }
+  }
+}

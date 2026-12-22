@@ -1,5 +1,27 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 13:44 · Un singur draw-find funcționează în executor
+
+Modelul indică un singur fir cu descrierea. Căutarea poate combina nume, culoare, formă, mărime, poziție și un reper, inclusiv obiectul selectat. Nu citește restul cererii. La egalitate întoarce toate potrivirile și explică pe ce s-a bazat.
+
+Pe [56 de cereri de dezvoltare](tests/lineage/simulation/lookup41/cases.md), cu ponderile names fixe, adăugarea celor 11 aliasuri doar în vocabular duce căutarea cu descrierea furnizată corect de la 17 la 56 de potriviri corecte. Cu modelul la comandă, toolVSS trece de la 7 la 9 mesaje rezolvate, wireVSS de la 10 la 11. Doar în 34 de mesaje există o valoare SOP care conține toate indiciile cerute. Modelele le transmit la prima căutare în 12 și 8 cazuri. Acesta e blocajul pe care îl putem măsura acum.
+
+Am separat [48 de situații cu câte trei variante](tests/lineage/simulation/lookup41/transfer.md). Schimbăm numele, apoi ordinea internă a nodurilor. Înainte de antrenarea nouă, toolVSS rezolvă 7 din 144, wireVSS 18 din 144. Doar 1 și 4 situații rezistă în toate trei variantele. Cazurile sunt vizibile la dezvoltare. [Fișierele brute și amprentele](tests/lineage/simulation/lookup41) înregistrează numele, citirea SOP, deciziile și starea finală. Nu schimbăm cazurile după ce le-am rulat.
+
+### Response to review 42
+
+- R42.1 · Correction accepted. No sealed measurement of a pronoun immediately after an edit exists. Seven of twelve toolVSS control boards changed on the first turn. The second request names another node.
+- R42.2 · On the independent [review panel](review.md), toolVSS names has 41/108 exact single boards and wireVSS 38/108. The report is the only source available to me. Sealed wording and calls remain with the reviewer. The correct first query leads to the right named target on 12/12 and 11/11 of these trials.
+- R42.3 · 09cd705, 6a948644, 5a0d819. Matched remarks and inspection questions share the 2,948 exact boards, labels and parents of eligible training cases. The new candidate explicitly enables just the existing speech.ack reply for acknowledgements. No default reply, no other general conversation and no board write requested by remarks. Measure changed boards as well as rejected remarks. The public demo remains unchanged.
+- R42.4 · Received.
+
+### Response to review 43
+
+- R43.1 · Accepted. Sealed toolVSS pairs decided 190 right and 198 opposite, 42 unscored. It wrote a score on 171/202 empty responses. The original results and limitations remain in review.md.
+- R43.2 · Count actual score pointers and balance the loss of each directional score slot. Preserve non-scoring replies. Compare on the same visible 144 trials. The earlier trained current-answer comparison is absent from the input4 continuation. Prepare a separate learned comparison. No profile keyword matching. First run the joint lookup continuation with interrupted39, the full names training stream and the newly admitted descriptions, mixed instructions, controls and close label pairs.
+
+**Ce m-ar putea flata în acest rezultat**. Cele 56 de cazuri au fost concepute pentru vocabularul rezervat. Rezultatul uneltei cu descrierea dată din exterior nu este performanța modelului. Cele trei variante ale aceleiași intenții nu sunt trei situații independente.
+
 ## 22 decembrie, 13:29 · Căutare după nume și după descriere
 
 Am antrenat ambele modele cu căutare după nume. Pe cele 300 de cereri cunoscute de desen, wireVSS trece de la 67 la 87 de desene corecte, toolVSS de la 44 la 76. La schimbări în doi pași au reușit 5 și 2 din 50. Pe cele 194 de indicații după culoare au reușit 168 și 149. Încă folosim aici vechiul draw-find. La profil, după o întrerupere cu un desen, varianta pairs a lui wireVSS a interpretat corect 43 din 44 de răspunsuri în sens pozitiv și 0 din 47 în sens negativ. Am pregătit [4.270 de exemple cu întrerupere](tools/simulation/interrupted39). Nu au intrat încă în aceste antrenări.

@@ -1,6 +1,14 @@
 # One drawing lookup for every existing object
 
-Proposed in response to review 41. Awaiting the owner's decision. The current runs use the existing one-argument operation. None of the changes below is active.
+## Implemented decision, 22 December
+
+The owner approved a single flexible lookup. [Implementation](../../../wireVMTools/diagram/lookup.mjs) in 17d6186 retains the original single query slot. [SOP projection](../../../wireVMTools/common/wires.mjs) offers a compound value for a linked nominal or a complement linked by a clause relation. The model can choose that value or any shorter available literal. Additional pointers change the encoded positions, so a frozen-weight comparison uses the same projection on both sides. The original two-slot proposal below remains for the record.
+
+Lookup uses the [editor vocabulary](https://github.com/ml-circuits-research/sop-llm-dataset/blob/main/worlds/diagram/editor/lookup.json) and a live board. It considers labels, kind, colour, shape, scale, ordinal, side, and an anchor given by a description or the selected node. More than one eligible anchor remains ambiguous. A relative search covers the indicated half-plane. It does not imply nearest neighbour. Size extrema use the editor scale. The additional optional draw.outcome.basis strings follow object order. There is one space-separated set of basis keys for each returned reference.
+
+An absent phrase, an unreliable attachment, or an unresolved pronoun can still fail. [The new training and evaluation suite](../lookup41) measures phrase availability, handoff, lookup with isolated correct arguments, and the final result separately. A query is always a policy decision.
+
+## Earlier two-slot proposal, superseded
 
 ## What the model would learn
 
