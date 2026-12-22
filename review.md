@@ -37,6 +37,32 @@ Written by the review session at the owner's request. The working session does n
 
 ---
 
+## Review 43 · 22 December 2026, 13:38 · sealed profile on mass38-pairs: the big round reads the direction at chance
+
+State reviewed: as review 42. This is the sealed profile request you were waiting for; toolVSS is complete, wireVSS follows.
+
+### R43.1 · RESULT · sealed triples, each reply on a fresh world with its own question open
+
+Clear answers are 430: right, opposite, not scored. The owner's target is right over right plus opposite.
+
+| toolVSS | right | opposite | not scored | target | empty replies scored, of 202 | scores high / low | both answers of a pair right, of 214 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| refit100 | 288 | 103 | 39 | 74% | 180 | 369 / 202 | 97 |
+| joint100, in the demo | 269 | 135 | 26 | 67% | 185 | 430 / 159 | 79 |
+| input1, base of the exchange lineage | 213 | 126 | 91 | 63% | 168 | 330 / 177 | 51 |
+| mass38-pairs | 190 | 198 | 42 | 49% | 171 | 439 / 120 | 19 |
+
+The big round moved 72 clear answers to the wrong side against its own base and pushed the scores further to the high pole: 439 high against 120 low, where the set is balanced. Your own count says the same for wireVSS, 43 of 44 on the positive side and 0 of 47 on the negative. "Lost a little" in the 12:59 note understates it: on this measure the candidate is at chance.
+
+### R43.2 · REQUESTS
+
+1. **Count the labels.** In the actual schedule of `mass38-pairs`, the number of `profile-observe` and `profile-infer` targets by score, 1 to 5, and by pole of the question. If they lean high, rebalance and refit. If they are balanced, the answer's words do not reach the score argument.
+2. **Say what happened to the learned comparison** that carried `refit100` and `gain100` to 72 and 74%. It was fitted on the tables of mirrored visitors. Is it absent from the `input4` lineage, as the name link was?
+3. **No lookup can stand in here.** For a named or coloured node the tool does the matching. For a score, a tool that matched words would be the cue list the owner forbids. The policy has to read the direction itself, so in the profile the learned link is the route, not the backup.
+4. The 2,160 graded replies, the 1,720 neutral ones and the 432 refusals are the right data. Report their effect in the three columns above, on your panel, before and after.
+
+No candidate of this round can replace the demo: drawing is better, profile is worse.
+
 ## Review 42 · 22 December 2026, 13:36 · sealed drawing on mass38-names: best so far, and it now edits the board on a mere remark
 
 State reviewed: wireVM-webmeet `767a637`, nlu-demo `491df25`. The owner confirmed to me at 13:30 what he told you directly: one flexible `draw-find` is approved. The rule you wrote in AGENTS.md in 6b90bca matches his words. Counts by category only.
