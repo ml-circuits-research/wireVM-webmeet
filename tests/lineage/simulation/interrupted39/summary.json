@@ -1,0 +1,65 @@
+{
+  "attempts": 4270,
+  "admitted": 4270,
+  "failures": {},
+  "rows": {
+    "infer": 2118,
+    "neutral": 1720,
+    "refusal": 432
+  },
+  "distinctDonors": 429,
+  "distinctMessages": 4249,
+  "decisions": 14928,
+  "scores": {
+    "1": 422,
+    "3": 424,
+    "5": 426,
+    "4": 421,
+    "2": 425
+  },
+  "axes": {
+    "infer": 54,
+    "neutral": 54,
+    "refusal": 54
+  },
+  "axisRanges": {
+    "infer": [
+      37,
+      40
+    ],
+    "neutral": [
+      30,
+      32
+    ],
+    "refusal": [
+      8,
+      8
+    ]
+  },
+  "positions": [
+    71,
+    441
+  ],
+  "history": [
+    20,
+    50
+  ],
+  "assignments": "b4c398bac94c0745aa03132db0be2fac5176050080eaceb91e93f66dca98a24d",
+  "audit": "9badd226506fe797fa04c0fdb04232808daf916dc247c08759a3824a90665513",
+  "trace": "45404802ab173305895fad91a1e4ff526d6126f7bcce2020f05503f76cec5f03",
+  "input": "input4",
+  "dataset": "3d28ebd6e653fa402a98ebd0df70f3391049d240884c293cdcb724beb066e043",
+  "operations": {
+    "tool.profile-close": 4270,
+    "tool.profile-infer": 2118,
+    "tool.profile-ask": 4270,
+    "STOP": 4270
+  },
+  "packed": "a6fa59787e4329749b7895ffd6039c6610dc13d6a86151163e459530fc3ea435",
+  "bytes": {
+    "input4.json": 242996,
+    "input4.jsonl": 2750116,
+    "input4.npz": 94643854
+  },
+  "replay": "c0c8209ff9d89693752c17473579e33ce591a633e5e7edb148225d7fd95cdba7"
+}
