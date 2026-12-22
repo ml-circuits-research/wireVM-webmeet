@@ -42,12 +42,26 @@ export function describeReceipt(r){
 // Presentation follows the actual calls. The caller keeps a separate copy of
 // the approved tool answers, including any follow-up question, for history.
 export function summarize(result,receipts){
+  if(result.knowledgeReads){
+    const {unfinished}=result.knowledgeReads
+    const answers=new Map(result.observations.filter(w=>w.type==='knowledge.answer').map(w=>[w.id,get(w,'text')]))
+    for(const entry of receipts){
+      if(entry.type==='tool.knowledge-find'&&entry.rows.some(id=>unfinished.includes(id))){
+        entry.status='incomplete'
+        entry.issue='The lookup has no answer.'
+      }
+      if(entry.type==='tool.knowledge-get'&&!entry.issue){
+        const id=entry.rows.find(id=>answers.has(id))
+        if(id)entry.description=answers.get(id)
+      }
+    }
+  }
   const failed=receipts.filter(r=>r.issue)
   const reports=receipts.map(describeReceipt).filter(Boolean)
   if((failed.length||reports.length>1)&&reports.length){
     const question=result.interviewQuestion
     const other=result.response?.split('\n').filter(t=>t!==question&&!reports.includes(t))??[]
-    if(result.observations.some(w=>w.type==='knowledge.answer'))reports.push(...other)
+    if(!result.knowledgeReads&&result.observations.some(w=>w.type==='knowledge.answer'))reports.push(...other)
     if(question)reports.push(question)
     result.response=reports.join('\n')
   }

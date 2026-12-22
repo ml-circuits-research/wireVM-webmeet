@@ -11,7 +11,7 @@ export function roles(c,lib){
 export function conclude(c,s,graph,receipt,requested,events){
   const session={...s,...readState(c,graph),index:s.index+2}
   session.current=graph.replace('clock',[clock(session)])
-  return {session,requested,calls:requested,events,changed:false,response:get(receipt,'text'),reply:'',svg:''}
+  return {session,requested,calls:requested,events,changed:false,response:receipt?get(receipt,'text'):'',reply:'',svg:''}
 }
 export function identity(c,s,vm,mem,call,args,literal){
   const graph=vm.circuit,active=activeMemory({current:graph})

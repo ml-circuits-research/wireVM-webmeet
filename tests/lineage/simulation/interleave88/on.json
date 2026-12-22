@@ -1,0 +1,4599 @@
+{
+  "purpose": "Fixed executor checks",
+  "policyUsed": false,
+  "readerInvoked": false,
+  "hashes": {
+    "check.mjs": "70bed14969ab395d3ca9872019746247cb638e7b4010e7bf9ae0bfb4d5e5b57e",
+    "readings.json": "44efc79aae95e11119648cc43019a6bd3473d1149172b968b14add05866b84e9",
+    "plans.json": "a926988492dd5f4e26816b7e8f54d66765fc6ed8c4e1417dd081ca40cd4cd879"
+  },
+  "runs": [
+    {
+      "summary": {
+        "composeKnowledge": true,
+        "checked": 30,
+        "unsupported": [],
+        "failed": []
+      },
+      "examples": [
+        {
+          "id": "drawing",
+          "legacy": "supported",
+          "atomic": false,
+          "plan": [
+            "paint",
+            "size"
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.colour",
+                "value": "literal.green"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj2",
+                "property": "p.size",
+                "value": "literal.small"
+              }
+            }
+          ],
+          "decisions": 3,
+          "partial": false,
+          "response": "set Athens.\nset GreenPass.",
+          "visible": "set Athens.\nset GreenPass.",
+          "sources": [
+            "Drawing · tool.draw-set"
+          ],
+          "batches": [],
+          "answers": [],
+          "receipts": [
+            {
+              "position": 1,
+              "type": "tool.draw-set",
+              "status": "changed",
+              "rows": [
+                "t1",
+                "d1",
+                "d2",
+                "d3",
+                "d4"
+              ],
+              "description": "set Athens."
+            },
+            {
+              "position": 2,
+              "type": "tool.draw-set",
+              "status": "changed",
+              "rows": [
+                "t2",
+                "d5",
+                "d6",
+                "d7",
+                "d8"
+              ],
+              "description": "set GreenPass."
+            }
+          ],
+          "issues": [],
+          "index": 2,
+          "revision": 2,
+          "undo": 1,
+          "focus": "obj2",
+          "board": [
+            [
+              "obj1",
+              "Athens",
+              "green",
+              "medium"
+            ],
+            [
+              "obj2",
+              "GreenPass",
+              "orange",
+              "small"
+            ]
+          ],
+          "profile": {
+            "observations": [],
+            "axes": {},
+            "questions": []
+          },
+          "problems": [],
+          "expected": "satisfy contract",
+          "ok": true
+        },
+        {
+          "id": "cats",
+          "legacy": "supported",
+          "atomic": false,
+          "plan": [
+            "findCats",
+            "getLegs"
+          ],
+          "calls": [
+            {
+              "type": "tool.knowledge-find",
+              "args": {
+                "query": "literal.cats",
+                "source": "knowledge.general"
+              }
+            },
+            {
+              "type": "tool.knowledge-get",
+              "args": {
+                "batch": "batch.t1",
+                "field": "kb.legs",
+                "direction": "direction.value"
+              }
+            }
+          ],
+          "decisions": 3,
+          "partial": false,
+          "response": "4 [hand-core 1]",
+          "visible": "4",
+          "sources": [
+            "k.animals.animal.cat · hand-core 1"
+          ],
+          "batches": [
+            {
+              "id": "batch.t1",
+              "by": "t1",
+              "term": "cats"
+            }
+          ],
+          "answers": [
+            {
+              "id": "answer.t2",
+              "by": "t2",
+              "text": "4 [hand-core 1]",
+              "proofs": [
+                {
+                  "id": "fact.t1.1",
+                  "batch": "batch.t1",
+                  "field": "kb.legs",
+                  "record": "k.animals.animal.cat",
+                  "source": [
+                    "hand-core 1"
+                  ],
+                  "values": [
+                    "4"
+                  ]
+                }
+              ]
+            }
+          ],
+          "receipts": [
+            {
+              "position": 1,
+              "type": "tool.knowledge-find",
+              "status": "done",
+              "rows": [
+                "t1",
+                "batch.t1",
+                "fact.t1.1",
+                "fact.t1.2",
+                "fact.t1.3",
+                "fact.t1.4",
+                "fact.t1.5",
+                "fact.t1.6",
+                "fact.t1.7"
+              ]
+            },
+            {
+              "position": 2,
+              "type": "tool.knowledge-get",
+              "status": "done",
+              "rows": [
+                "t2",
+                "answer.t2"
+              ],
+              "description": "4 [hand-core 1]"
+            }
+          ],
+          "issues": [],
+          "index": 2,
+          "revision": 0,
+          "undo": 0,
+          "focus": "",
+          "board": [
+            [
+              "obj1",
+              "Athens",
+              "blue",
+              "medium"
+            ],
+            [
+              "obj2",
+              "GreenPass",
+              "orange",
+              "medium"
+            ]
+          ],
+          "profile": {
+            "observations": [],
+            "axes": {},
+            "questions": []
+          },
+          "problems": [],
+          "expected": "satisfy contract",
+          "ok": true
+        },
+        {
+          "id": "hen",
+          "legacy": "supported",
+          "atomic": false,
+          "plan": [
+            "findHen",
+            "getBaby"
+          ],
+          "calls": [
+            {
+              "type": "tool.knowledge-find",
+              "args": {
+                "query": "literal.hen",
+                "source": "knowledge.general"
+              }
+            },
+            {
+              "type": "tool.knowledge-get",
+              "args": {
+                "batch": "batch.t1",
+                "field": "kb.baby",
+                "direction": "direction.value"
+              }
+            }
+          ],
+          "decisions": 3,
+          "partial": false,
+          "response": "chick [hand-core 1]",
+          "visible": "chick",
+          "sources": [
+            "k.animals.animal.hen · hand-core 1"
+          ],
+          "batches": [
+            {
+              "id": "batch.t1",
+              "by": "t1",
+              "term": "hen"
+            }
+          ],
+          "answers": [
+            {
+              "id": "answer.t2",
+              "by": "t2",
+              "text": "chick [hand-core 1]",
+              "proofs": [
+                {
+                  "id": "fact.t1.5",
+                  "batch": "batch.t1",
+                  "field": "kb.baby",
+                  "record": "k.animals.animal.hen",
+                  "source": [
+                    "hand-core 1"
+                  ],
+                  "values": [
+                    "chick"
+                  ]
+                }
+              ]
+            }
+          ],
+          "receipts": [
+            {
+              "position": 1,
+              "type": "tool.knowledge-find",
+              "status": "done",
+              "rows": [
+                "t1",
+                "batch.t1",
+                "fact.t1.1",
+                "fact.t1.2",
+                "fact.t1.3",
+                "fact.t1.4",
+                "fact.t1.5",
+                "fact.t1.6",
+                "fact.t1.7"
+              ]
+            },
+            {
+              "position": 2,
+              "type": "tool.knowledge-get",
+              "status": "done",
+              "rows": [
+                "t2",
+                "answer.t2"
+              ],
+              "description": "chick [hand-core 1]"
+            }
+          ],
+          "issues": [],
+          "index": 2,
+          "revision": 0,
+          "undo": 0,
+          "focus": "",
+          "board": [
+            [
+              "obj1",
+              "Athens",
+              "blue",
+              "medium"
+            ],
+            [
+              "obj2",
+              "GreenPass",
+              "orange",
+              "medium"
+            ]
+          ],
+          "profile": {
+            "observations": [],
+            "axes": {},
+            "questions": []
+          },
+          "problems": [],
+          "expected": "satisfy contract",
+          "ok": true
+        },
+        {
+          "id": "profile",
+          "legacy": "supported",
+          "atomic": false,
+          "prior": "question",
+          "plan": [
+            "close",
+            "infer"
+          ],
+          "calls": [
+            {
+              "type": "tool.profile-close",
+              "args": {
+                "question": "profile.question.1.0",
+                "status": "status.answered"
+              }
+            },
+            {
+              "type": "tool.profile-infer",
+              "args": {
+                "axis": "axis.lead",
+                "score": "score.5"
+              }
+            }
+          ],
+          "decisions": 3,
+          "partial": false,
+          "response": "",
+          "visible": "",
+          "sources": [
+            "Session · tool.profile-close",
+            "Session · tool.profile-infer"
+          ],
+          "batches": [],
+          "answers": [],
+          "receipts": [
+            {
+              "position": 1,
+              "type": "tool.profile-close",
+              "status": "done",
+              "rows": [
+                "t1",
+                "profile.answer.2.0"
+              ]
+            },
+            {
+              "position": 2,
+              "type": "tool.profile-infer",
+              "status": "done",
+              "rows": [
+                "t2",
+                "profile.observation.2.1"
+              ]
+            }
+          ],
+          "issues": [],
+          "index": 4,
+          "revision": 0,
+          "undo": 0,
+          "focus": "",
+          "board": [
+            [
+              "obj1",
+              "Athens",
+              "blue",
+              "medium"
+            ],
+            [
+              "obj2",
+              "GreenPass",
+              "orange",
+              "medium"
+            ]
+          ],
+          "profile": {
+            "observations": [
+              {
+                "id": "profile.observation.2.1",
+                "axis": "lead",
+                "score": 5,
+                "turn": 2,
+                "basis": "inferred",
+                "source": null,
+                "answer": "profile.answer.2.0"
+              }
+            ],
+            "axes": {
+              "lead": 5
+            },
+            "questions": [
+              {
+                "id": "profile.question.1.0",
+                "turn": 1,
+                "axis": "lead",
+                "prompt": "When a group is stuck and nobody is in charge, what do you usually find yourself doing?",
+                "status": "answered"
+              }
+            ]
+          },
+          "problems": [],
+          "expected": "satisfy contract",
+          "ok": true
+        },
+        {
+          "id": "leave-open",
+          "legacy": "supported",
+          "atomic": false,
+          "prior": "question",
+          "plan": [
+            "findHen",
+            "getBaby"
+          ],
+          "calls": [
+            {
+              "type": "tool.knowledge-find",
+              "args": {
+                "query": "literal.hen",
+                "source": "knowledge.general"
+              }
+            },
+            {
+              "type": "tool.knowledge-get",
+              "args": {
+                "batch": "batch.t1",
+                "field": "kb.baby",
+                "direction": "direction.value"
+              }
+            }
+          ],
+          "decisions": 3,
+          "partial": false,
+          "response": "chick [hand-core 1]",
+          "visible": "chick",
+          "sources": [
+            "k.animals.animal.hen · hand-core 1"
+          ],
+          "batches": [
+            {
+              "id": "batch.t1",
+              "by": "t1",
+              "term": "hen"
+            }
+          ],
+          "answers": [
+            {
+              "id": "answer.t2",
+              "by": "t2",
+              "text": "chick [hand-core 1]",
+              "proofs": [
+                {
+                  "id": "fact.t1.5",
+                  "batch": "batch.t1",
+                  "field": "kb.baby",
+                  "record": "k.animals.animal.hen",
+                  "source": [
+                    "hand-core 1"
+                  ],
+                  "values": [
+                    "chick"
+                  ]
+                }
+              ]
+            }
+          ],
+          "receipts": [
+            {
+              "position": 1,
+              "type": "tool.knowledge-find",
+              "status": "done",
+              "rows": [
+                "t1",
+                "batch.t1",
+                "fact.t1.1",
+                "fact.t1.2",
+                "fact.t1.3",
+                "fact.t1.4",
+                "fact.t1.5",
+                "fact.t1.6",
+                "fact.t1.7"
+              ]
+            },
+            {
+              "position": 2,
+              "type": "tool.knowledge-get",
+              "status": "done",
+              "rows": [
+                "t2",
+                "answer.t2"
+              ],
+              "description": "chick [hand-core 1]"
+            }
+          ],
+          "issues": [],
+          "index": 4,
+          "revision": 0,
+          "undo": 0,
+          "focus": "",
+          "board": [
+            [
+              "obj1",
+              "Athens",
+              "blue",
+              "medium"
+            ],
+            [
+              "obj2",
+              "GreenPass",
+              "orange",
+              "medium"
+            ]
+          ],
+          "profile": {
+            "observations": [],
+            "axes": {},
+            "questions": [
+              {
+                "id": "profile.question.1.0",
+                "turn": 1,
+                "axis": "lead",
+                "prompt": "When a group is stuck and nobody is in charge, what do you usually find yourself doing?",
+                "status": null
+              }
+            ]
+          },
+          "problems": [],
+          "expected": "satisfy contract",
+          "ok": true
+        },
+        {
+          "id": "profile-and-fact",
+          "legacy": "supported",
+          "atomic": false,
+          "prior": "question",
+          "plan": [
+            "close",
+            "infer",
+            "findCats",
+            "getLegs"
+          ],
+          "calls": [
+            {
+              "type": "tool.profile-close",
+              "args": {
+                "question": "profile.question.1.0",
+                "status": "status.answered"
+              }
+            },
+            {
+              "type": "tool.profile-infer",
+              "args": {
+                "axis": "axis.lead",
+                "score": "score.5"
+              }
+            },
+            {
+              "type": "tool.knowledge-find",
+              "args": {
+                "query": "literal.cats",
+                "source": "knowledge.general"
+              }
+            },
+            {
+              "type": "tool.knowledge-get",
+              "args": {
+                "batch": "batch.t1",
+                "field": "kb.legs",
+                "direction": "direction.value"
+              }
+            }
+          ],
+          "decisions": 5,
+          "partial": false,
+          "response": "4 [hand-core 1]",
+          "visible": "4",
+          "sources": [
+            "k.animals.animal.cat · hand-core 1"
+          ],
+          "batches": [
+            {
+              "id": "batch.t1",
+              "by": "t3",
+              "term": "cats"
+            }
+          ],
+          "answers": [
+            {
+              "id": "answer.t2",
+              "by": "t4",
+              "text": "4 [hand-core 1]",
+              "proofs": [
+                {
+                  "id": "fact.t1.1",
+                  "batch": "batch.t1",
+                  "field": "kb.legs",
+                  "record": "k.animals.animal.cat",
+                  "source": [
+                    "hand-core 1"
+                  ],
+                  "values": [
+                    "4"
+                  ]
+                }
+              ]
+            }
+          ],
+          "receipts": [
+            {
+              "position": 1,
+              "type": "tool.profile-close",
+              "status": "done",
+              "rows": [
+                "t1",
+                "profile.answer.2.0"
+              ]
+            },
+            {
+              "position": 2,
+              "type": "tool.profile-infer",
+              "status": "done",
+              "rows": [
+                "t2",
+                "profile.observation.2.1"
+              ]
+            },
+            {
+              "position": 3,
+              "type": "tool.knowledge-find",
+              "status": "done",
+              "rows": [
+                "t3",
+                "batch.t1",
+                "fact.t1.1",
+                "fact.t1.2",
+                "fact.t1.3",
+                "fact.t1.4",
+                "fact.t1.5",
+                "fact.t1.6",
+                "fact.t1.7"
+              ]
+            },
+            {
+              "position": 4,
+              "type": "tool.knowledge-get",
+              "status": "done",
+              "rows": [
+                "t4",
+                "answer.t2"
+              ],
+              "description": "4 [hand-core 1]"
+            }
+          ],
+          "issues": [],
+          "index": 4,
+          "revision": 0,
+          "undo": 0,
+          "focus": "",
+          "board": [
+            [
+              "obj1",
+              "Athens",
+              "blue",
+              "medium"
+            ],
+            [
+              "obj2",
+              "GreenPass",
+              "orange",
+              "medium"
+            ]
+          ],
+          "profile": {
+            "observations": [
+              {
+                "id": "profile.observation.2.1",
+                "axis": "lead",
+                "score": 5,
+                "turn": 2,
+                "basis": "inferred",
+                "source": null,
+                "answer": "profile.answer.2.0"
+              }
+            ],
+            "axes": {
+              "lead": 5
+            },
+            "questions": [
+              {
+                "id": "profile.question.1.0",
+                "turn": 1,
+                "axis": "lead",
+                "prompt": "When a group is stuck and nobody is in charge, what do you usually find yourself doing?",
+                "status": "answered"
+              }
+            ]
+          },
+          "problems": [],
+          "expected": "satisfy contract",
+          "ok": true
+        },
+        {
+          "id": "edit-then-fact",
+          "legacy": "unsupported",
+          "atomic": false,
+          "plan": [
+            "paint",
+            "findCats",
+            "getLegs"
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.colour",
+                "value": "literal.green"
+              }
+            },
+            {
+              "type": "tool.knowledge-find",
+              "args": {
+                "query": "literal.cats",
+                "source": "knowledge.general"
+              }
+            },
+            {
+              "type": "tool.knowledge-get",
+              "args": {
+                "batch": "batch.t2",
+                "field": "kb.legs",
+                "direction": "direction.value"
+              }
+            }
+          ],
+          "decisions": 4,
+          "partial": false,
+          "response": "set Athens.\n4 [hand-core 1]",
+          "visible": "set Athens.\n4",
+          "sources": [
+            "k.animals.animal.cat · hand-core 1"
+          ],
+          "batches": [
+            {
+              "id": "batch.t2",
+              "by": "t2",
+              "term": "cats"
+            }
+          ],
+          "answers": [
+            {
+              "id": "answer.t3",
+              "by": "t3",
+              "text": "4 [hand-core 1]",
+              "proofs": [
+                {
+                  "id": "fact.t2.1",
+                  "batch": "batch.t2",
+                  "field": "kb.legs",
+                  "record": "k.animals.animal.cat",
+                  "source": [
+                    "hand-core 1"
+                  ],
+                  "values": [
+                    "4"
+                  ]
+                }
+              ]
+            }
+          ],
+          "receipts": [
+            {
+              "position": 1,
+              "type": "tool.draw-set",
+              "status": "changed",
+              "rows": [
+                "t1",
+                "d1",
+                "d2",
+                "d3",
+                "d4"
+              ],
+              "description": "set Athens."
+            },
+            {
+              "position": 2,
+              "type": "tool.knowledge-find",
+              "status": "done",
+              "rows": [
+                "t2",
+                "batch.t2",
+                "fact.t2.1",
+                "fact.t2.2",
+                "fact.t2.3",
+                "fact.t2.4",
+                "fact.t2.5",
+                "fact.t2.6",
+                "fact.t2.7"
+              ]
+            },
+            {
+              "position": 3,
+              "type": "tool.knowledge-get",
+              "status": "done",
+              "rows": [
+                "t3",
+                "answer.t3"
+              ],
+              "description": "4 [hand-core 1]"
+            }
+          ],
+          "issues": [],
+          "index": 2,
+          "revision": 1,
+          "undo": 1,
+          "focus": "obj1",
+          "board": [
+            [
+              "obj1",
+              "Athens",
+              "green",
+              "medium"
+            ],
+            [
+              "obj2",
+              "GreenPass",
+              "orange",
+              "medium"
+            ]
+          ],
+          "profile": {
+            "observations": [],
+            "axes": {},
+            "questions": []
+          },
+          "problems": [],
+          "expected": "satisfy contract",
+          "ok": true
+        },
+        {
+          "id": "fact-then-edit",
+          "legacy": "unsupported",
+          "atomic": false,
+          "plan": [
+            "findHen",
+            "getBaby",
+            "size"
+          ],
+          "calls": [
+            {
+              "type": "tool.knowledge-find",
+              "args": {
+                "query": "literal.hen",
+                "source": "knowledge.general"
+              }
+            },
+            {
+              "type": "tool.knowledge-get",
+              "args": {
+                "batch": "batch.t1",
+                "field": "kb.baby",
+                "direction": "direction.value"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj2",
+                "property": "p.size",
+                "value": "literal.small"
+              }
+            }
+          ],
+          "decisions": 4,
+          "partial": false,
+          "response": "chick [hand-core 1]\nset GreenPass.",
+          "visible": "chick\nset GreenPass.",
+          "sources": [
+            "k.animals.animal.hen · hand-core 1"
+          ],
+          "batches": [
+            {
+              "id": "batch.t1",
+              "by": "t1",
+              "term": "hen"
+            }
+          ],
+          "answers": [
+            {
+              "id": "answer.t2",
+              "by": "t2",
+              "text": "chick [hand-core 1]",
+              "proofs": [
+                {
+                  "id": "fact.t1.5",
+                  "batch": "batch.t1",
+                  "field": "kb.baby",
+                  "record": "k.animals.animal.hen",
+                  "source": [
+                    "hand-core 1"
+                  ],
+                  "values": [
+                    "chick"
+                  ]
+                }
+              ]
+            }
+          ],
+          "receipts": [
+            {
+              "position": 1,
+              "type": "tool.knowledge-find",
+              "status": "done",
+              "rows": [
+                "t1",
+                "batch.t1",
+                "fact.t1.1",
+                "fact.t1.2",
+                "fact.t1.3",
+                "fact.t1.4",
+                "fact.t1.5",
+                "fact.t1.6",
+                "fact.t1.7"
+              ]
+            },
+            {
+              "position": 2,
+              "type": "tool.knowledge-get",
+              "status": "done",
+              "rows": [
+                "t2",
+                "answer.t2"
+              ],
+              "description": "chick [hand-core 1]"
+            },
+            {
+              "position": 3,
+              "type": "tool.draw-set",
+              "status": "changed",
+              "rows": [
+                "t3",
+                "d1",
+                "d2",
+                "d3",
+                "d4"
+              ],
+              "description": "set GreenPass."
+            }
+          ],
+          "issues": [],
+          "index": 2,
+          "revision": 1,
+          "undo": 1,
+          "focus": "obj2",
+          "board": [
+            [
+              "obj1",
+              "Athens",
+              "blue",
+              "medium"
+            ],
+            [
+              "obj2",
+              "GreenPass",
+              "orange",
+              "small"
+            ]
+          ],
+          "profile": {
+            "observations": [],
+            "axes": {},
+            "questions": []
+          },
+          "problems": [],
+          "expected": "satisfy contract",
+          "ok": true
+        },
+        {
+          "id": "lookup-edit-answer",
+          "legacy": "unsupported",
+          "atomic": false,
+          "plan": [
+            "findCats",
+            "paint",
+            "getLegs"
+          ],
+          "calls": [
+            {
+              "type": "tool.knowledge-find",
+              "args": {
+                "query": "literal.cats",
+                "source": "knowledge.general"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.colour",
+                "value": "literal.green"
+              }
+            },
+            {
+              "type": "tool.knowledge-get",
+              "args": {
+                "batch": "batch.t1",
+                "field": "kb.legs",
+                "direction": "direction.value"
+              }
+            }
+          ],
+          "decisions": 4,
+          "partial": false,
+          "response": "set Athens.\n4 [hand-core 1]",
+          "visible": "set Athens.\n4",
+          "sources": [
+            "k.animals.animal.cat · hand-core 1"
+          ],
+          "batches": [
+            {
+              "id": "batch.t1",
+              "by": "t1",
+              "term": "cats"
+            }
+          ],
+          "answers": [
+            {
+              "id": "answer.t3",
+              "by": "t3",
+              "text": "4 [hand-core 1]",
+              "proofs": [
+                {
+                  "id": "fact.t1.1",
+                  "batch": "batch.t1",
+                  "field": "kb.legs",
+                  "record": "k.animals.animal.cat",
+                  "source": [
+                    "hand-core 1"
+                  ],
+                  "values": [
+                    "4"
+                  ]
+                }
+              ]
+            }
+          ],
+          "receipts": [
+            {
+              "position": 1,
+              "type": "tool.knowledge-find",
+              "status": "done",
+              "rows": [
+                "t1",
+                "batch.t1",
+                "fact.t1.1",
+                "fact.t1.2",
+                "fact.t1.3",
+                "fact.t1.4",
+                "fact.t1.5",
+                "fact.t1.6",
+                "fact.t1.7"
+              ]
+            },
+            {
+              "position": 2,
+              "type": "tool.draw-set",
+              "status": "changed",
+              "rows": [
+                "t2",
+                "d1",
+                "d2",
+                "d3",
+                "d4"
+              ],
+              "description": "set Athens."
+            },
+            {
+              "position": 3,
+              "type": "tool.knowledge-get",
+              "status": "done",
+              "rows": [
+                "t3",
+                "answer.t3"
+              ],
+              "description": "4 [hand-core 1]"
+            }
+          ],
+          "issues": [],
+          "index": 2,
+          "revision": 1,
+          "undo": 1,
+          "focus": "obj1",
+          "board": [
+            [
+              "obj1",
+              "Athens",
+              "green",
+              "medium"
+            ],
+            [
+              "obj2",
+              "GreenPass",
+              "orange",
+              "medium"
+            ]
+          ],
+          "profile": {
+            "observations": [],
+            "axes": {},
+            "questions": []
+          },
+          "problems": [],
+          "expected": "satisfy contract",
+          "ok": true
+        },
+        {
+          "id": "edits-around-fact",
+          "legacy": "unsupported",
+          "atomic": false,
+          "plan": [
+            "paint",
+            "findHen",
+            "getBaby",
+            "size"
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.colour",
+                "value": "literal.green"
+              }
+            },
+            {
+              "type": "tool.knowledge-find",
+              "args": {
+                "query": "literal.hen",
+                "source": "knowledge.general"
+              }
+            },
+            {
+              "type": "tool.knowledge-get",
+              "args": {
+                "batch": "batch.t2",
+                "field": "kb.baby",
+                "direction": "direction.value"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj2",
+                "property": "p.size",
+                "value": "literal.small"
+              }
+            }
+          ],
+          "decisions": 5,
+          "partial": false,
+          "response": "set Athens.\nchick [hand-core 1]\nset GreenPass.",
+          "visible": "set Athens.\nchick\nset GreenPass.",
+          "sources": [
+            "k.animals.animal.hen · hand-core 1"
+          ],
+          "batches": [
+            {
+              "id": "batch.t2",
+              "by": "t2",
+              "term": "hen"
+            }
+          ],
+          "answers": [
+            {
+              "id": "answer.t3",
+              "by": "t3",
+              "text": "chick [hand-core 1]",
+              "proofs": [
+                {
+                  "id": "fact.t2.5",
+                  "batch": "batch.t2",
+                  "field": "kb.baby",
+                  "record": "k.animals.animal.hen",
+                  "source": [
+                    "hand-core 1"
+                  ],
+                  "values": [
+                    "chick"
+                  ]
+                }
+              ]
+            }
+          ],
+          "receipts": [
+            {
+              "position": 1,
+              "type": "tool.draw-set",
+              "status": "changed",
+              "rows": [
+                "t1",
+                "d1",
+                "d2",
+                "d3",
+                "d4"
+              ],
+              "description": "set Athens."
+            },
+            {
+              "position": 2,
+              "type": "tool.knowledge-find",
+              "status": "done",
+              "rows": [
+                "t2",
+                "batch.t2",
+                "fact.t2.1",
+                "fact.t2.2",
+                "fact.t2.3",
+                "fact.t2.4",
+                "fact.t2.5",
+                "fact.t2.6",
+                "fact.t2.7"
+              ]
+            },
+            {
+              "position": 3,
+              "type": "tool.knowledge-get",
+              "status": "done",
+              "rows": [
+                "t3",
+                "answer.t3"
+              ],
+              "description": "chick [hand-core 1]"
+            },
+            {
+              "position": 4,
+              "type": "tool.draw-set",
+              "status": "changed",
+              "rows": [
+                "t4",
+                "d5",
+                "d6",
+                "d7",
+                "d8"
+              ],
+              "description": "set GreenPass."
+            }
+          ],
+          "issues": [],
+          "index": 2,
+          "revision": 2,
+          "undo": 1,
+          "focus": "obj2",
+          "board": [
+            [
+              "obj1",
+              "Athens",
+              "green",
+              "medium"
+            ],
+            [
+              "obj2",
+              "GreenPass",
+              "orange",
+              "small"
+            ]
+          ],
+          "profile": {
+            "observations": [],
+            "axes": {},
+            "questions": []
+          },
+          "problems": [],
+          "expected": "satisfy contract",
+          "ok": true
+        },
+        {
+          "id": "atomic-mix",
+          "legacy": "unsupported",
+          "atomic": true,
+          "plan": [
+            "paint",
+            "findCats",
+            "getLegs",
+            "size"
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.colour",
+                "value": "literal.green"
+              }
+            },
+            {
+              "type": "tool.knowledge-find",
+              "args": {
+                "query": "literal.cats",
+                "source": "knowledge.general"
+              }
+            },
+            {
+              "type": "tool.knowledge-get",
+              "args": {
+                "batch": "batch.t2",
+                "field": "kb.legs",
+                "direction": "direction.value"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj2",
+                "property": "p.size",
+                "value": "literal.small"
+              }
+            }
+          ],
+          "decisions": 5,
+          "response": "set Athens.\n4 [hand-core 1]\nset GreenPass.",
+          "visible": "set Athens.\n4\nset GreenPass.",
+          "sources": [
+            "k.animals.animal.cat · hand-core 1"
+          ],
+          "batches": [
+            {
+              "id": "batch.t2",
+              "by": "t2",
+              "term": "cats"
+            }
+          ],
+          "answers": [
+            {
+              "id": "answer.t3",
+              "by": "t3",
+              "text": "4 [hand-core 1]",
+              "proofs": [
+                {
+                  "id": "fact.t2.1",
+                  "batch": "batch.t2",
+                  "field": "kb.legs",
+                  "record": "k.animals.animal.cat",
+                  "source": [
+                    "hand-core 1"
+                  ],
+                  "values": [
+                    "4"
+                  ]
+                }
+              ]
+            }
+          ],
+          "issues": [],
+          "index": 2,
+          "revision": 2,
+          "undo": 1,
+          "focus": "obj2",
+          "board": [
+            [
+              "obj1",
+              "Athens",
+              "green",
+              "medium"
+            ],
+            [
+              "obj2",
+              "GreenPass",
+              "orange",
+              "small"
+            ]
+          ],
+          "profile": {
+            "observations": [],
+            "axes": {},
+            "questions": []
+          },
+          "problems": [],
+          "expected": "satisfy contract",
+          "ok": true
+        },
+        {
+          "id": "two-facts",
+          "legacy": "unsupported",
+          "atomic": false,
+          "plan": [
+            "findCats",
+            "getLegs",
+            "findHen",
+            "getBaby"
+          ],
+          "calls": [
+            {
+              "type": "tool.knowledge-find",
+              "args": {
+                "query": "literal.cats",
+                "source": "knowledge.general"
+              }
+            },
+            {
+              "type": "tool.knowledge-get",
+              "args": {
+                "batch": "batch.t1",
+                "field": "kb.legs",
+                "direction": "direction.value"
+              }
+            },
+            {
+              "type": "tool.knowledge-find",
+              "args": {
+                "query": "literal.hen",
+                "source": "knowledge.general"
+              }
+            },
+            {
+              "type": "tool.knowledge-get",
+              "args": {
+                "batch": "batch.t3",
+                "field": "kb.baby",
+                "direction": "direction.value"
+              }
+            }
+          ],
+          "decisions": 5,
+          "partial": false,
+          "response": "4 [hand-core 1]\nchick [hand-core 1]",
+          "visible": "4\nchick",
+          "sources": [
+            "k.animals.animal.cat · hand-core 1",
+            "k.animals.animal.hen · hand-core 1"
+          ],
+          "batches": [
+            {
+              "id": "batch.t1",
+              "by": "t1",
+              "term": "cats"
+            },
+            {
+              "id": "batch.t3",
+              "by": "t3",
+              "term": "hen"
+            }
+          ],
+          "answers": [
+            {
+              "id": "answer.t2",
+              "by": "t2",
+              "text": "4 [hand-core 1]",
+              "proofs": [
+                {
+                  "id": "fact.t1.1",
+                  "batch": "batch.t1",
+                  "field": "kb.legs",
+                  "record": "k.animals.animal.cat",
+                  "source": [
+                    "hand-core 1"
+                  ],
+                  "values": [
+                    "4"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "answer.t4",
+              "by": "t4",
+              "text": "chick [hand-core 1]",
+              "proofs": [
+                {
+                  "id": "fact.t3.5",
+                  "batch": "batch.t3",
+                  "field": "kb.baby",
+                  "record": "k.animals.animal.hen",
+                  "source": [
+                    "hand-core 1"
+                  ],
+                  "values": [
+                    "chick"
+                  ]
+                }
+              ]
+            }
+          ],
+          "receipts": [
+            {
+              "position": 1,
+              "type": "tool.knowledge-find",
+              "status": "done",
+              "rows": [
+                "t1",
+                "batch.t1",
+                "fact.t1.1",
+                "fact.t1.2",
+                "fact.t1.3",
+                "fact.t1.4",
+                "fact.t1.5",
+                "fact.t1.6",
+                "fact.t1.7"
+              ]
+            },
+            {
+              "position": 2,
+              "type": "tool.knowledge-get",
+              "status": "done",
+              "rows": [
+                "t2",
+                "answer.t2"
+              ],
+              "description": "4 [hand-core 1]"
+            },
+            {
+              "position": 3,
+              "type": "tool.knowledge-find",
+              "status": "done",
+              "rows": [
+                "t3",
+                "batch.t3",
+                "fact.t3.1",
+                "fact.t3.2",
+                "fact.t3.3",
+                "fact.t3.4",
+                "fact.t3.5",
+                "fact.t3.6",
+                "fact.t3.7"
+              ]
+            },
+            {
+              "position": 4,
+              "type": "tool.knowledge-get",
+              "status": "done",
+              "rows": [
+                "t4",
+                "answer.t4"
+              ],
+              "description": "chick [hand-core 1]"
+            }
+          ],
+          "issues": [],
+          "index": 2,
+          "revision": 0,
+          "undo": 0,
+          "focus": "",
+          "board": [
+            [
+              "obj1",
+              "Athens",
+              "blue",
+              "medium"
+            ],
+            [
+              "obj2",
+              "GreenPass",
+              "orange",
+              "medium"
+            ]
+          ],
+          "profile": {
+            "observations": [],
+            "axes": {},
+            "questions": []
+          },
+          "problems": [],
+          "expected": "satisfy contract",
+          "ok": true
+        },
+        {
+          "id": "two-batches-reversed",
+          "legacy": "unsupported",
+          "atomic": false,
+          "plan": [
+            "findCats",
+            "findHen",
+            "getBaby",
+            "getLegs"
+          ],
+          "calls": [
+            {
+              "type": "tool.knowledge-find",
+              "args": {
+                "query": "literal.cats",
+                "source": "knowledge.general"
+              }
+            },
+            {
+              "type": "tool.knowledge-find",
+              "args": {
+                "query": "literal.hen",
+                "source": "knowledge.general"
+              }
+            },
+            {
+              "type": "tool.knowledge-get",
+              "args": {
+                "batch": "batch.t2",
+                "field": "kb.baby",
+                "direction": "direction.value"
+              }
+            },
+            {
+              "type": "tool.knowledge-get",
+              "args": {
+                "batch": "batch.t1",
+                "field": "kb.legs",
+                "direction": "direction.value"
+              }
+            }
+          ],
+          "decisions": 5,
+          "partial": false,
+          "response": "chick [hand-core 1]\n4 [hand-core 1]",
+          "visible": "chick\n4",
+          "sources": [
+            "k.animals.animal.cat · hand-core 1",
+            "k.animals.animal.hen · hand-core 1"
+          ],
+          "batches": [
+            {
+              "id": "batch.t1",
+              "by": "t1",
+              "term": "cats"
+            },
+            {
+              "id": "batch.t2",
+              "by": "t2",
+              "term": "hen"
+            }
+          ],
+          "answers": [
+            {
+              "id": "answer.t3",
+              "by": "t3",
+              "text": "chick [hand-core 1]",
+              "proofs": [
+                {
+                  "id": "fact.t2.5",
+                  "batch": "batch.t2",
+                  "field": "kb.baby",
+                  "record": "k.animals.animal.hen",
+                  "source": [
+                    "hand-core 1"
+                  ],
+                  "values": [
+                    "chick"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "answer.t4",
+              "by": "t4",
+              "text": "4 [hand-core 1]",
+              "proofs": [
+                {
+                  "id": "fact.t1.1",
+                  "batch": "batch.t1",
+                  "field": "kb.legs",
+                  "record": "k.animals.animal.cat",
+                  "source": [
+                    "hand-core 1"
+                  ],
+                  "values": [
+                    "4"
+                  ]
+                }
+              ]
+            }
+          ],
+          "receipts": [
+            {
+              "position": 1,
+              "type": "tool.knowledge-find",
+              "status": "done",
+              "rows": [
+                "t1",
+                "batch.t1",
+                "fact.t1.1",
+                "fact.t1.2",
+                "fact.t1.3",
+                "fact.t1.4",
+                "fact.t1.5",
+                "fact.t1.6",
+                "fact.t1.7"
+              ]
+            },
+            {
+              "position": 2,
+              "type": "tool.knowledge-find",
+              "status": "done",
+              "rows": [
+                "t2",
+                "batch.t2",
+                "fact.t2.1",
+                "fact.t2.2",
+                "fact.t2.3",
+                "fact.t2.4",
+                "fact.t2.5",
+                "fact.t2.6",
+                "fact.t2.7"
+              ]
+            },
+            {
+              "position": 3,
+              "type": "tool.knowledge-get",
+              "status": "done",
+              "rows": [
+                "t3",
+                "answer.t3"
+              ],
+              "description": "chick [hand-core 1]"
+            },
+            {
+              "position": 4,
+              "type": "tool.knowledge-get",
+              "status": "done",
+              "rows": [
+                "t4",
+                "answer.t4"
+              ],
+              "description": "4 [hand-core 1]"
+            }
+          ],
+          "issues": [],
+          "index": 2,
+          "revision": 0,
+          "undo": 0,
+          "focus": "",
+          "board": [
+            [
+              "obj1",
+              "Athens",
+              "blue",
+              "medium"
+            ],
+            [
+              "obj2",
+              "GreenPass",
+              "orange",
+              "medium"
+            ]
+          ],
+          "profile": {
+            "observations": [],
+            "axes": {},
+            "questions": []
+          },
+          "problems": [],
+          "expected": "satisfy contract",
+          "ok": true
+        },
+        {
+          "id": "two-facts-and-two-edits",
+          "legacy": "unsupported",
+          "atomic": false,
+          "plan": [
+            "paint",
+            "findCats",
+            "findHen",
+            "size",
+            "getBaby",
+            "getLegs"
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.colour",
+                "value": "literal.green"
+              }
+            },
+            {
+              "type": "tool.knowledge-find",
+              "args": {
+                "query": "literal.cats",
+                "source": "knowledge.general"
+              }
+            },
+            {
+              "type": "tool.knowledge-find",
+              "args": {
+                "query": "literal.hen",
+                "source": "knowledge.general"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj2",
+                "property": "p.size",
+                "value": "literal.small"
+              }
+            },
+            {
+              "type": "tool.knowledge-get",
+              "args": {
+                "batch": "batch.t3",
+                "field": "kb.baby",
+                "direction": "direction.value"
+              }
+            },
+            {
+              "type": "tool.knowledge-get",
+              "args": {
+                "batch": "batch.t2",
+                "field": "kb.legs",
+                "direction": "direction.value"
+              }
+            }
+          ],
+          "decisions": 7,
+          "partial": false,
+          "response": "set Athens.\nset GreenPass.\nchick [hand-core 1]\n4 [hand-core 1]",
+          "visible": "set Athens.\nset GreenPass.\nchick\n4",
+          "sources": [
+            "k.animals.animal.cat · hand-core 1",
+            "k.animals.animal.hen · hand-core 1"
+          ],
+          "batches": [
+            {
+              "id": "batch.t2",
+              "by": "t2",
+              "term": "cats"
+            },
+            {
+              "id": "batch.t3",
+              "by": "t3",
+              "term": "hen"
+            }
+          ],
+          "answers": [
+            {
+              "id": "answer.t5",
+              "by": "t5",
+              "text": "chick [hand-core 1]",
+              "proofs": [
+                {
+                  "id": "fact.t3.5",
+                  "batch": "batch.t3",
+                  "field": "kb.baby",
+                  "record": "k.animals.animal.hen",
+                  "source": [
+                    "hand-core 1"
+                  ],
+                  "values": [
+                    "chick"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "answer.t6",
+              "by": "t6",
+              "text": "4 [hand-core 1]",
+              "proofs": [
+                {
+                  "id": "fact.t2.1",
+                  "batch": "batch.t2",
+                  "field": "kb.legs",
+                  "record": "k.animals.animal.cat",
+                  "source": [
+                    "hand-core 1"
+                  ],
+                  "values": [
+                    "4"
+                  ]
+                }
+              ]
+            }
+          ],
+          "receipts": [
+            {
+              "position": 1,
+              "type": "tool.draw-set",
+              "status": "changed",
+              "rows": [
+                "t1",
+                "d1",
+                "d2",
+                "d3",
+                "d4"
+              ],
+              "description": "set Athens."
+            },
+            {
+              "position": 2,
+              "type": "tool.knowledge-find",
+              "status": "done",
+              "rows": [
+                "t2",
+                "batch.t2",
+                "fact.t2.1",
+                "fact.t2.2",
+                "fact.t2.3",
+                "fact.t2.4",
+                "fact.t2.5",
+                "fact.t2.6",
+                "fact.t2.7"
+              ]
+            },
+            {
+              "position": 3,
+              "type": "tool.knowledge-find",
+              "status": "done",
+              "rows": [
+                "t3",
+                "batch.t3",
+                "fact.t3.1",
+                "fact.t3.2",
+                "fact.t3.3",
+                "fact.t3.4",
+                "fact.t3.5",
+                "fact.t3.6",
+                "fact.t3.7"
+              ]
+            },
+            {
+              "position": 4,
+              "type": "tool.draw-set",
+              "status": "changed",
+              "rows": [
+                "t4",
+                "d5",
+                "d6",
+                "d7",
+                "d8"
+              ],
+              "description": "set GreenPass."
+            },
+            {
+              "position": 5,
+              "type": "tool.knowledge-get",
+              "status": "done",
+              "rows": [
+                "t5",
+                "answer.t5"
+              ],
+              "description": "chick [hand-core 1]"
+            },
+            {
+              "position": 6,
+              "type": "tool.knowledge-get",
+              "status": "done",
+              "rows": [
+                "t6",
+                "answer.t6"
+              ],
+              "description": "4 [hand-core 1]"
+            }
+          ],
+          "issues": [],
+          "index": 2,
+          "revision": 2,
+          "undo": 1,
+          "focus": "obj2",
+          "board": [
+            [
+              "obj1",
+              "Athens",
+              "green",
+              "medium"
+            ],
+            [
+              "obj2",
+              "GreenPass",
+              "orange",
+              "small"
+            ]
+          ],
+          "profile": {
+            "observations": [],
+            "axes": {},
+            "questions": []
+          },
+          "problems": [],
+          "expected": "satisfy contract",
+          "ok": true
+        },
+        {
+          "id": "profile-first",
+          "legacy": "unsupported",
+          "atomic": false,
+          "prior": "question",
+          "plan": [
+            "close",
+            "infer",
+            "paint",
+            "findHen",
+            "getBaby"
+          ],
+          "calls": [
+            {
+              "type": "tool.profile-close",
+              "args": {
+                "question": "profile.question.1.0",
+                "status": "status.answered"
+              }
+            },
+            {
+              "type": "tool.profile-infer",
+              "args": {
+                "axis": "axis.lead",
+                "score": "score.5"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.colour",
+                "value": "literal.green"
+              }
+            },
+            {
+              "type": "tool.knowledge-find",
+              "args": {
+                "query": "literal.hen",
+                "source": "knowledge.general"
+              }
+            },
+            {
+              "type": "tool.knowledge-get",
+              "args": {
+                "batch": "batch.t2",
+                "field": "kb.baby",
+                "direction": "direction.value"
+              }
+            }
+          ],
+          "decisions": 6,
+          "partial": false,
+          "response": "set Athens.\nchick [hand-core 1]",
+          "visible": "set Athens.\nchick",
+          "sources": [
+            "k.animals.animal.hen · hand-core 1"
+          ],
+          "batches": [
+            {
+              "id": "batch.t2",
+              "by": "t4",
+              "term": "hen"
+            }
+          ],
+          "answers": [
+            {
+              "id": "answer.t3",
+              "by": "t5",
+              "text": "chick [hand-core 1]",
+              "proofs": [
+                {
+                  "id": "fact.t2.5",
+                  "batch": "batch.t2",
+                  "field": "kb.baby",
+                  "record": "k.animals.animal.hen",
+                  "source": [
+                    "hand-core 1"
+                  ],
+                  "values": [
+                    "chick"
+                  ]
+                }
+              ]
+            }
+          ],
+          "receipts": [
+            {
+              "position": 1,
+              "type": "tool.profile-close",
+              "status": "done",
+              "rows": [
+                "t1",
+                "profile.answer.2.0"
+              ]
+            },
+            {
+              "position": 2,
+              "type": "tool.profile-infer",
+              "status": "done",
+              "rows": [
+                "t2",
+                "profile.observation.2.1"
+              ]
+            },
+            {
+              "position": 3,
+              "type": "tool.draw-set",
+              "status": "changed",
+              "rows": [
+                "t3",
+                "d1",
+                "d2",
+                "d3",
+                "d4"
+              ],
+              "description": "set Athens."
+            },
+            {
+              "position": 4,
+              "type": "tool.knowledge-find",
+              "status": "done",
+              "rows": [
+                "t4",
+                "batch.t2",
+                "fact.t2.1",
+                "fact.t2.2",
+                "fact.t2.3",
+                "fact.t2.4",
+                "fact.t2.5",
+                "fact.t2.6",
+                "fact.t2.7"
+              ]
+            },
+            {
+              "position": 5,
+              "type": "tool.knowledge-get",
+              "status": "done",
+              "rows": [
+                "t5",
+                "answer.t3"
+              ],
+              "description": "chick [hand-core 1]"
+            }
+          ],
+          "issues": [],
+          "index": 4,
+          "revision": 1,
+          "undo": 1,
+          "focus": "obj1",
+          "board": [
+            [
+              "obj1",
+              "Athens",
+              "green",
+              "medium"
+            ],
+            [
+              "obj2",
+              "GreenPass",
+              "orange",
+              "medium"
+            ]
+          ],
+          "profile": {
+            "observations": [
+              {
+                "id": "profile.observation.2.1",
+                "axis": "lead",
+                "score": 5,
+                "turn": 2,
+                "basis": "inferred",
+                "source": null,
+                "answer": "profile.answer.2.0"
+              }
+            ],
+            "axes": {
+              "lead": 5
+            },
+            "questions": [
+              {
+                "id": "profile.question.1.0",
+                "turn": 1,
+                "axis": "lead",
+                "prompt": "When a group is stuck and nobody is in charge, what do you usually find yourself doing?",
+                "status": "answered"
+              }
+            ]
+          },
+          "problems": [],
+          "expected": "satisfy contract",
+          "ok": true
+        },
+        {
+          "id": "profile-between",
+          "legacy": "unsupported",
+          "atomic": false,
+          "prior": "question",
+          "plan": [
+            "findCats",
+            "close",
+            "infer",
+            "getLegs",
+            "size"
+          ],
+          "calls": [
+            {
+              "type": "tool.knowledge-find",
+              "args": {
+                "query": "literal.cats",
+                "source": "knowledge.general"
+              }
+            },
+            {
+              "type": "tool.profile-close",
+              "args": {
+                "question": "profile.question.1.0",
+                "status": "status.answered"
+              }
+            },
+            {
+              "type": "tool.profile-infer",
+              "args": {
+                "axis": "axis.lead",
+                "score": "score.5"
+              }
+            },
+            {
+              "type": "tool.knowledge-get",
+              "args": {
+                "batch": "batch.t1",
+                "field": "kb.legs",
+                "direction": "direction.value"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj2",
+                "property": "p.size",
+                "value": "literal.small"
+              }
+            }
+          ],
+          "decisions": 6,
+          "partial": false,
+          "response": "4 [hand-core 1]\nset GreenPass.",
+          "visible": "4\nset GreenPass.",
+          "sources": [
+            "k.animals.animal.cat · hand-core 1"
+          ],
+          "batches": [
+            {
+              "id": "batch.t1",
+              "by": "t1",
+              "term": "cats"
+            }
+          ],
+          "answers": [
+            {
+              "id": "answer.t2",
+              "by": "t4",
+              "text": "4 [hand-core 1]",
+              "proofs": [
+                {
+                  "id": "fact.t1.1",
+                  "batch": "batch.t1",
+                  "field": "kb.legs",
+                  "record": "k.animals.animal.cat",
+                  "source": [
+                    "hand-core 1"
+                  ],
+                  "values": [
+                    "4"
+                  ]
+                }
+              ]
+            }
+          ],
+          "receipts": [
+            {
+              "position": 1,
+              "type": "tool.knowledge-find",
+              "status": "done",
+              "rows": [
+                "t1",
+                "batch.t1",
+                "fact.t1.1",
+                "fact.t1.2",
+                "fact.t1.3",
+                "fact.t1.4",
+                "fact.t1.5",
+                "fact.t1.6",
+                "fact.t1.7"
+              ]
+            },
+            {
+              "position": 2,
+              "type": "tool.profile-close",
+              "status": "done",
+              "rows": [
+                "t2",
+                "profile.answer.2.0"
+              ]
+            },
+            {
+              "position": 3,
+              "type": "tool.profile-infer",
+              "status": "done",
+              "rows": [
+                "t3",
+                "profile.observation.2.1"
+              ]
+            },
+            {
+              "position": 4,
+              "type": "tool.knowledge-get",
+              "status": "done",
+              "rows": [
+                "t4",
+                "answer.t2"
+              ],
+              "description": "4 [hand-core 1]"
+            },
+            {
+              "position": 5,
+              "type": "tool.draw-set",
+              "status": "changed",
+              "rows": [
+                "t5",
+                "d1",
+                "d2",
+                "d3",
+                "d4"
+              ],
+              "description": "set GreenPass."
+            }
+          ],
+          "issues": [],
+          "index": 4,
+          "revision": 1,
+          "undo": 1,
+          "focus": "obj2",
+          "board": [
+            [
+              "obj1",
+              "Athens",
+              "blue",
+              "medium"
+            ],
+            [
+              "obj2",
+              "GreenPass",
+              "orange",
+              "small"
+            ]
+          ],
+          "profile": {
+            "observations": [
+              {
+                "id": "profile.observation.2.1",
+                "axis": "lead",
+                "score": 5,
+                "turn": 2,
+                "basis": "inferred",
+                "source": null,
+                "answer": "profile.answer.2.0"
+              }
+            ],
+            "axes": {
+              "lead": 5
+            },
+            "questions": [
+              {
+                "id": "profile.question.1.0",
+                "turn": 1,
+                "axis": "lead",
+                "prompt": "When a group is stuck and nobody is in charge, what do you usually find yourself doing?",
+                "status": "answered"
+              }
+            ]
+          },
+          "problems": [],
+          "expected": "satisfy contract",
+          "ok": true
+        },
+        {
+          "id": "profile-last",
+          "legacy": "unsupported",
+          "atomic": false,
+          "prior": "question",
+          "plan": [
+            "paint",
+            "findHen",
+            "getBaby",
+            "close",
+            "infer"
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.colour",
+                "value": "literal.green"
+              }
+            },
+            {
+              "type": "tool.knowledge-find",
+              "args": {
+                "query": "literal.hen",
+                "source": "knowledge.general"
+              }
+            },
+            {
+              "type": "tool.knowledge-get",
+              "args": {
+                "batch": "batch.t2",
+                "field": "kb.baby",
+                "direction": "direction.value"
+              }
+            },
+            {
+              "type": "tool.profile-close",
+              "args": {
+                "question": "profile.question.1.0",
+                "status": "status.answered"
+              }
+            },
+            {
+              "type": "tool.profile-infer",
+              "args": {
+                "axis": "axis.lead",
+                "score": "score.5"
+              }
+            }
+          ],
+          "decisions": 6,
+          "partial": false,
+          "response": "set Athens.\nchick [hand-core 1]",
+          "visible": "set Athens.\nchick",
+          "sources": [
+            "k.animals.animal.hen · hand-core 1"
+          ],
+          "batches": [
+            {
+              "id": "batch.t2",
+              "by": "t2",
+              "term": "hen"
+            }
+          ],
+          "answers": [
+            {
+              "id": "answer.t3",
+              "by": "t3",
+              "text": "chick [hand-core 1]",
+              "proofs": [
+                {
+                  "id": "fact.t2.5",
+                  "batch": "batch.t2",
+                  "field": "kb.baby",
+                  "record": "k.animals.animal.hen",
+                  "source": [
+                    "hand-core 1"
+                  ],
+                  "values": [
+                    "chick"
+                  ]
+                }
+              ]
+            }
+          ],
+          "receipts": [
+            {
+              "position": 1,
+              "type": "tool.draw-set",
+              "status": "changed",
+              "rows": [
+                "t1",
+                "d1",
+                "d2",
+                "d3",
+                "d4"
+              ],
+              "description": "set Athens."
+            },
+            {
+              "position": 2,
+              "type": "tool.knowledge-find",
+              "status": "done",
+              "rows": [
+                "t2",
+                "batch.t2",
+                "fact.t2.1",
+                "fact.t2.2",
+                "fact.t2.3",
+                "fact.t2.4",
+                "fact.t2.5",
+                "fact.t2.6",
+                "fact.t2.7"
+              ]
+            },
+            {
+              "position": 3,
+              "type": "tool.knowledge-get",
+              "status": "done",
+              "rows": [
+                "t3",
+                "answer.t3"
+              ],
+              "description": "chick [hand-core 1]"
+            },
+            {
+              "position": 4,
+              "type": "tool.profile-close",
+              "status": "done",
+              "rows": [
+                "t4",
+                "profile.answer.2.0"
+              ]
+            },
+            {
+              "position": 5,
+              "type": "tool.profile-infer",
+              "status": "done",
+              "rows": [
+                "t5",
+                "profile.observation.2.1"
+              ]
+            }
+          ],
+          "issues": [],
+          "index": 4,
+          "revision": 1,
+          "undo": 1,
+          "focus": "obj1",
+          "board": [
+            [
+              "obj1",
+              "Athens",
+              "green",
+              "medium"
+            ],
+            [
+              "obj2",
+              "GreenPass",
+              "orange",
+              "medium"
+            ]
+          ],
+          "profile": {
+            "observations": [
+              {
+                "id": "profile.observation.2.1",
+                "axis": "lead",
+                "score": 5,
+                "turn": 2,
+                "basis": "inferred",
+                "source": null,
+                "answer": "profile.answer.2.0"
+              }
+            ],
+            "axes": {
+              "lead": 5
+            },
+            "questions": [
+              {
+                "id": "profile.question.1.0",
+                "turn": 1,
+                "axis": "lead",
+                "prompt": "When a group is stuck and nobody is in charge, what do you usually find yourself doing?",
+                "status": "answered"
+              }
+            ]
+          },
+          "problems": [],
+          "expected": "satisfy contract",
+          "ok": true
+        },
+        {
+          "id": "everything",
+          "legacy": "unsupported",
+          "atomic": false,
+          "prior": "question",
+          "plan": [
+            "close",
+            "findCats",
+            "paint",
+            "infer",
+            "findHen",
+            "getLegs",
+            "size",
+            "getBaby",
+            "ask"
+          ],
+          "calls": [
+            {
+              "type": "tool.profile-close",
+              "args": {
+                "question": "profile.question.1.0",
+                "status": "status.answered"
+              }
+            },
+            {
+              "type": "tool.knowledge-find",
+              "args": {
+                "query": "literal.cats",
+                "source": "knowledge.general"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.colour",
+                "value": "literal.green"
+              }
+            },
+            {
+              "type": "tool.profile-infer",
+              "args": {
+                "axis": "axis.lead",
+                "score": "score.5"
+              }
+            },
+            {
+              "type": "tool.knowledge-find",
+              "args": {
+                "query": "literal.hen",
+                "source": "knowledge.general"
+              }
+            },
+            {
+              "type": "tool.knowledge-get",
+              "args": {
+                "batch": "batch.t1",
+                "field": "kb.legs",
+                "direction": "direction.value"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj2",
+                "property": "p.size",
+                "value": "literal.small"
+              }
+            },
+            {
+              "type": "tool.knowledge-get",
+              "args": {
+                "batch": "batch.t3",
+                "field": "kb.baby",
+                "direction": "direction.value"
+              }
+            },
+            {
+              "type": "tool.profile-ask",
+              "args": {
+                "action": "action.continue"
+              }
+            }
+          ],
+          "decisions": 10,
+          "partial": false,
+          "response": "set Athens.\n4 [hand-core 1]\nset GreenPass.\nchick [hand-core 1]\nThink of something you’re proud of. Which part worked better with someone else there?",
+          "visible": "set Athens.\n4\nset GreenPass.\nchick\nThink of something you’re proud of. Which part worked better with someone else there?",
+          "sources": [
+            "k.animals.animal.cat · hand-core 1",
+            "k.animals.animal.hen · hand-core 1"
+          ],
+          "batches": [
+            {
+              "id": "batch.t1",
+              "by": "t2",
+              "term": "cats"
+            },
+            {
+              "id": "batch.t3",
+              "by": "t5",
+              "term": "hen"
+            }
+          ],
+          "answers": [
+            {
+              "id": "answer.t4",
+              "by": "t6",
+              "text": "4 [hand-core 1]",
+              "proofs": [
+                {
+                  "id": "fact.t1.1",
+                  "batch": "batch.t1",
+                  "field": "kb.legs",
+                  "record": "k.animals.animal.cat",
+                  "source": [
+                    "hand-core 1"
+                  ],
+                  "values": [
+                    "4"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "answer.t6",
+              "by": "t8",
+              "text": "chick [hand-core 1]",
+              "proofs": [
+                {
+                  "id": "fact.t3.5",
+                  "batch": "batch.t3",
+                  "field": "kb.baby",
+                  "record": "k.animals.animal.hen",
+                  "source": [
+                    "hand-core 1"
+                  ],
+                  "values": [
+                    "chick"
+                  ]
+                }
+              ]
+            }
+          ],
+          "receipts": [
+            {
+              "position": 1,
+              "type": "tool.profile-close",
+              "status": "done",
+              "rows": [
+                "t1",
+                "profile.answer.2.0"
+              ]
+            },
+            {
+              "position": 2,
+              "type": "tool.knowledge-find",
+              "status": "done",
+              "rows": [
+                "t2",
+                "batch.t1",
+                "fact.t1.1",
+                "fact.t1.2",
+                "fact.t1.3",
+                "fact.t1.4",
+                "fact.t1.5",
+                "fact.t1.6",
+                "fact.t1.7"
+              ]
+            },
+            {
+              "position": 3,
+              "type": "tool.draw-set",
+              "status": "changed",
+              "rows": [
+                "t3",
+                "d1",
+                "d2",
+                "d3",
+                "d4"
+              ],
+              "description": "set Athens."
+            },
+            {
+              "position": 4,
+              "type": "tool.profile-infer",
+              "status": "done",
+              "rows": [
+                "t4",
+                "profile.observation.2.1"
+              ]
+            },
+            {
+              "position": 5,
+              "type": "tool.knowledge-find",
+              "status": "done",
+              "rows": [
+                "t5",
+                "batch.t3",
+                "fact.t3.1",
+                "fact.t3.2",
+                "fact.t3.3",
+                "fact.t3.4",
+                "fact.t3.5",
+                "fact.t3.6",
+                "fact.t3.7"
+              ]
+            },
+            {
+              "position": 6,
+              "type": "tool.knowledge-get",
+              "status": "done",
+              "rows": [
+                "t6",
+                "answer.t4"
+              ],
+              "description": "4 [hand-core 1]"
+            },
+            {
+              "position": 7,
+              "type": "tool.draw-set",
+              "status": "changed",
+              "rows": [
+                "t7",
+                "d5",
+                "d6",
+                "d7",
+                "d8"
+              ],
+              "description": "set GreenPass."
+            },
+            {
+              "position": 8,
+              "type": "tool.knowledge-get",
+              "status": "done",
+              "rows": [
+                "t8",
+                "answer.t6"
+              ],
+              "description": "chick [hand-core 1]"
+            },
+            {
+              "position": 9,
+              "type": "tool.profile-ask",
+              "status": "done",
+              "rows": [
+                "t9",
+                "profile.question.2.2",
+                "profile.question.2.2.0.u2",
+                "profile.question.2.2.0.u2.w1",
+                "profile.question.2.2.0.u2.w2",
+                "profile.question.2.2.0.u2.w3",
+                "profile.question.2.2.0.u2.w4",
+                "profile.question.2.2.0.u2.w5",
+                "profile.question.2.2.0.u2.w6",
+                "profile.question.2.2.0.u2.w7",
+                "profile.question.2.2.0.u2.w8",
+                "profile.question.2.2.0.u2.w9",
+                "profile.question.2.2.0.u2.w10",
+                "profile.question.2.2.0.u2.w11",
+                "profile.question.2.2.0.open"
+              ]
+            }
+          ],
+          "issues": [],
+          "index": 4,
+          "revision": 2,
+          "undo": 1,
+          "focus": "obj2",
+          "board": [
+            [
+              "obj1",
+              "Athens",
+              "green",
+              "medium"
+            ],
+            [
+              "obj2",
+              "GreenPass",
+              "orange",
+              "small"
+            ]
+          ],
+          "profile": {
+            "observations": [
+              {
+                "id": "profile.observation.2.1",
+                "axis": "lead",
+                "score": 5,
+                "turn": 2,
+                "basis": "inferred",
+                "source": null,
+                "answer": "profile.answer.2.0"
+              }
+            ],
+            "axes": {
+              "lead": 5
+            },
+            "questions": [
+              {
+                "id": "profile.question.1.0",
+                "turn": 1,
+                "axis": "lead",
+                "prompt": "When a group is stuck and nobody is in charge, what do you usually find yourself doing?",
+                "status": "answered"
+              },
+              {
+                "id": "profile.question.2.2",
+                "turn": 2,
+                "axis": "team",
+                "prompt": "Think of something you’re proud of. Which part worked better with someone else there?",
+                "status": null
+              }
+            ]
+          },
+          "problems": [],
+          "expected": "satisfy contract",
+          "ok": true
+        },
+        {
+          "id": "unanswered-profile",
+          "legacy": "unsupported",
+          "atomic": false,
+          "prior": "question",
+          "plan": [
+            "findCats",
+            "size",
+            "getLegs"
+          ],
+          "calls": [
+            {
+              "type": "tool.knowledge-find",
+              "args": {
+                "query": "literal.cats",
+                "source": "knowledge.general"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj2",
+                "property": "p.size",
+                "value": "literal.small"
+              }
+            },
+            {
+              "type": "tool.knowledge-get",
+              "args": {
+                "batch": "batch.t1",
+                "field": "kb.legs",
+                "direction": "direction.value"
+              }
+            }
+          ],
+          "decisions": 4,
+          "partial": false,
+          "response": "set GreenPass.\n4 [hand-core 1]",
+          "visible": "set GreenPass.\n4",
+          "sources": [
+            "k.animals.animal.cat · hand-core 1"
+          ],
+          "batches": [
+            {
+              "id": "batch.t1",
+              "by": "t1",
+              "term": "cats"
+            }
+          ],
+          "answers": [
+            {
+              "id": "answer.t3",
+              "by": "t3",
+              "text": "4 [hand-core 1]",
+              "proofs": [
+                {
+                  "id": "fact.t1.1",
+                  "batch": "batch.t1",
+                  "field": "kb.legs",
+                  "record": "k.animals.animal.cat",
+                  "source": [
+                    "hand-core 1"
+                  ],
+                  "values": [
+                    "4"
+                  ]
+                }
+              ]
+            }
+          ],
+          "receipts": [
+            {
+              "position": 1,
+              "type": "tool.knowledge-find",
+              "status": "done",
+              "rows": [
+                "t1",
+                "batch.t1",
+                "fact.t1.1",
+                "fact.t1.2",
+                "fact.t1.3",
+                "fact.t1.4",
+                "fact.t1.5",
+                "fact.t1.6",
+                "fact.t1.7"
+              ]
+            },
+            {
+              "position": 2,
+              "type": "tool.draw-set",
+              "status": "changed",
+              "rows": [
+                "t2",
+                "d1",
+                "d2",
+                "d3",
+                "d4"
+              ],
+              "description": "set GreenPass."
+            },
+            {
+              "position": 3,
+              "type": "tool.knowledge-get",
+              "status": "done",
+              "rows": [
+                "t3",
+                "answer.t3"
+              ],
+              "description": "4 [hand-core 1]"
+            }
+          ],
+          "issues": [],
+          "index": 4,
+          "revision": 1,
+          "undo": 1,
+          "focus": "obj2",
+          "board": [
+            [
+              "obj1",
+              "Athens",
+              "blue",
+              "medium"
+            ],
+            [
+              "obj2",
+              "GreenPass",
+              "orange",
+              "small"
+            ]
+          ],
+          "profile": {
+            "observations": [],
+            "axes": {},
+            "questions": [
+              {
+                "id": "profile.question.1.0",
+                "turn": 1,
+                "axis": "lead",
+                "prompt": "When a group is stuck and nobody is in charge, what do you usually find yourself doing?",
+                "status": null
+              }
+            ]
+          },
+          "problems": [],
+          "expected": "satisfy contract",
+          "ok": true
+        },
+        {
+          "id": "unknown-batch",
+          "legacy": "supported",
+          "atomic": false,
+          "plan": [
+            "fakeBatch"
+          ],
+          "calls": [
+            {
+              "type": "tool.knowledge-get",
+              "args": {
+                "batch": "batch.t777",
+                "field": "kb.baby",
+                "direction": "direction.value"
+              }
+            }
+          ],
+          "decisions": 2,
+          "error": "Could not knowledge get (1). Bad reference batch=$batch.t777 (missing)",
+          "response": "",
+          "batches": [],
+          "answers": [],
+          "receipts": [
+            {
+              "position": 1,
+              "type": "tool.knowledge-get",
+              "status": "failed",
+              "rows": [
+                "t1"
+              ],
+              "issue": "Bad reference batch=$batch.t777 (missing)"
+            }
+          ],
+          "issues": [
+            {
+              "at": "t1",
+              "issue": "Bad reference batch=$batch.t777 (missing)"
+            }
+          ],
+          "index": 0,
+          "revision": 0,
+          "undo": 0,
+          "focus": "",
+          "board": [
+            [
+              "obj1",
+              "Athens",
+              "blue",
+              "medium"
+            ],
+            [
+              "obj2",
+              "GreenPass",
+              "orange",
+              "medium"
+            ]
+          ],
+          "profile": {
+            "observations": [],
+            "axes": {},
+            "questions": []
+          },
+          "problems": [],
+          "expected": "satisfy contract",
+          "ok": true
+        },
+        {
+          "id": "previous-turn-batch",
+          "legacy": "supported",
+          "atomic": false,
+          "prior": "pastBatch",
+          "plan": [
+            "staleBatch"
+          ],
+          "calls": [
+            {
+              "type": "tool.knowledge-get",
+              "args": {
+                "batch": "batch.t1",
+                "field": "kb.legs",
+                "direction": "direction.value"
+              }
+            }
+          ],
+          "decisions": 2,
+          "error": "Could not knowledge get (1). Bad reference batch=$batch.t1 (missing)",
+          "response": "",
+          "batches": [],
+          "answers": [],
+          "receipts": [
+            {
+              "position": 1,
+              "type": "tool.knowledge-get",
+              "status": "failed",
+              "rows": [
+                "t1"
+              ],
+              "issue": "Bad reference batch=$batch.t1 (missing)"
+            }
+          ],
+          "issues": [
+            {
+              "at": "t1",
+              "issue": "Bad reference batch=$batch.t1 (missing)"
+            }
+          ],
+          "index": 2,
+          "revision": 0,
+          "undo": 0,
+          "focus": "",
+          "board": [
+            [
+              "obj1",
+              "Athens",
+              "blue",
+              "medium"
+            ],
+            [
+              "obj2",
+              "GreenPass",
+              "orange",
+              "medium"
+            ]
+          ],
+          "profile": {
+            "observations": [],
+            "axes": {},
+            "questions": []
+          },
+          "problems": [],
+          "expected": "satisfy contract",
+          "ok": true
+        },
+        {
+          "id": "wrong-batch-recovery",
+          "legacy": "unsupported",
+          "atomic": false,
+          "plan": [
+            "findCats",
+            "fakeBatch",
+            "paint",
+            "getLegs",
+            "findHen",
+            "getBaby"
+          ],
+          "calls": [
+            {
+              "type": "tool.knowledge-find",
+              "args": {
+                "query": "literal.cats",
+                "source": "knowledge.general"
+              }
+            },
+            {
+              "type": "tool.knowledge-get",
+              "args": {
+                "batch": "batch.t777",
+                "field": "kb.baby",
+                "direction": "direction.value"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.colour",
+                "value": "literal.green"
+              }
+            },
+            {
+              "type": "tool.knowledge-get",
+              "args": {
+                "batch": "batch.t1",
+                "field": "kb.legs",
+                "direction": "direction.value"
+              }
+            },
+            {
+              "type": "tool.knowledge-find",
+              "args": {
+                "query": "literal.hen",
+                "source": "knowledge.general"
+              }
+            },
+            {
+              "type": "tool.knowledge-get",
+              "args": {
+                "batch": "batch.t4",
+                "field": "kb.baby",
+                "direction": "direction.value"
+              }
+            }
+          ],
+          "decisions": 7,
+          "partial": true,
+          "response": "Could not knowledge get (2). Bad reference batch=$batch.t777 (missing)\nset Athens.\n4 [hand-core 1]\nchick [hand-core 1]",
+          "visible": "Could not knowledge get (2). Bad reference batch=$batch.t777 (missing)\nset Athens.\n4\nchick",
+          "sources": [
+            "k.animals.animal.cat · hand-core 1",
+            "k.animals.animal.hen · hand-core 1"
+          ],
+          "batches": [
+            {
+              "id": "batch.t1",
+              "by": "t1",
+              "term": "cats"
+            },
+            {
+              "id": "batch.t4",
+              "by": "t5",
+              "term": "hen"
+            }
+          ],
+          "answers": [
+            {
+              "id": "answer.t3",
+              "by": "t4",
+              "text": "4 [hand-core 1]",
+              "proofs": [
+                {
+                  "id": "fact.t1.1",
+                  "batch": "batch.t1",
+                  "field": "kb.legs",
+                  "record": "k.animals.animal.cat",
+                  "source": [
+                    "hand-core 1"
+                  ],
+                  "values": [
+                    "4"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "answer.t5",
+              "by": "t6",
+              "text": "chick [hand-core 1]",
+              "proofs": [
+                {
+                  "id": "fact.t4.5",
+                  "batch": "batch.t4",
+                  "field": "kb.baby",
+                  "record": "k.animals.animal.hen",
+                  "source": [
+                    "hand-core 1"
+                  ],
+                  "values": [
+                    "chick"
+                  ]
+                }
+              ]
+            }
+          ],
+          "receipts": [
+            {
+              "position": 1,
+              "type": "tool.knowledge-find",
+              "status": "done",
+              "rows": [
+                "t1",
+                "batch.t1",
+                "fact.t1.1",
+                "fact.t1.2",
+                "fact.t1.3",
+                "fact.t1.4",
+                "fact.t1.5",
+                "fact.t1.6",
+                "fact.t1.7"
+              ]
+            },
+            {
+              "position": 2,
+              "type": "tool.knowledge-get",
+              "status": "failed",
+              "rows": [
+                "t2"
+              ],
+              "issue": "Bad reference batch=$batch.t777 (missing)"
+            },
+            {
+              "position": 3,
+              "type": "tool.draw-set",
+              "status": "changed",
+              "rows": [
+                "t3",
+                "d1",
+                "d2",
+                "d3",
+                "d4"
+              ],
+              "description": "set Athens."
+            },
+            {
+              "position": 4,
+              "type": "tool.knowledge-get",
+              "status": "done",
+              "rows": [
+                "t4",
+                "answer.t3"
+              ],
+              "description": "4 [hand-core 1]"
+            },
+            {
+              "position": 5,
+              "type": "tool.knowledge-find",
+              "status": "done",
+              "rows": [
+                "t5",
+                "batch.t4",
+                "fact.t4.1",
+                "fact.t4.2",
+                "fact.t4.3",
+                "fact.t4.4",
+                "fact.t4.5",
+                "fact.t4.6",
+                "fact.t4.7"
+              ]
+            },
+            {
+              "position": 6,
+              "type": "tool.knowledge-get",
+              "status": "done",
+              "rows": [
+                "t6",
+                "answer.t5"
+              ],
+              "description": "chick [hand-core 1]"
+            }
+          ],
+          "issues": [
+            {
+              "at": "t2",
+              "issue": "Bad reference batch=$batch.t777 (missing)"
+            }
+          ],
+          "index": 2,
+          "revision": 1,
+          "undo": 1,
+          "focus": "obj1",
+          "board": [
+            [
+              "obj1",
+              "Athens",
+              "green",
+              "medium"
+            ],
+            [
+              "obj2",
+              "GreenPass",
+              "orange",
+              "medium"
+            ]
+          ],
+          "profile": {
+            "observations": [],
+            "axes": {},
+            "questions": []
+          },
+          "problems": [],
+          "expected": "satisfy contract",
+          "ok": true
+        },
+        {
+          "id": "invalid-second-query",
+          "legacy": "unsupported",
+          "atomic": false,
+          "plan": [
+            "findHen",
+            "getBaby",
+            "size",
+            "badQuery"
+          ],
+          "calls": [
+            {
+              "type": "tool.knowledge-find",
+              "args": {
+                "query": "literal.hen",
+                "source": "knowledge.general"
+              }
+            },
+            {
+              "type": "tool.knowledge-get",
+              "args": {
+                "batch": "batch.t1",
+                "field": "kb.baby",
+                "direction": "direction.value"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj2",
+                "property": "p.size",
+                "value": "literal.small"
+              }
+            },
+            {
+              "type": "tool.knowledge-find",
+              "args": {
+                "query": "literal.notSupplied",
+                "source": "knowledge.general"
+              }
+            }
+          ],
+          "decisions": 5,
+          "partial": true,
+          "response": "chick [hand-core 1]\nset GreenPass.\nCould not knowledge find (4). Bad reference query=$literal.notSupplied (missing)",
+          "visible": "chick\nset GreenPass.\nCould not knowledge find (4). Bad reference query=$literal.notSupplied (missing)",
+          "sources": [
+            "k.animals.animal.hen · hand-core 1"
+          ],
+          "batches": [
+            {
+              "id": "batch.t1",
+              "by": "t1",
+              "term": "hen"
+            }
+          ],
+          "answers": [
+            {
+              "id": "answer.t2",
+              "by": "t2",
+              "text": "chick [hand-core 1]",
+              "proofs": [
+                {
+                  "id": "fact.t1.5",
+                  "batch": "batch.t1",
+                  "field": "kb.baby",
+                  "record": "k.animals.animal.hen",
+                  "source": [
+                    "hand-core 1"
+                  ],
+                  "values": [
+                    "chick"
+                  ]
+                }
+              ]
+            }
+          ],
+          "receipts": [
+            {
+              "position": 1,
+              "type": "tool.knowledge-find",
+              "status": "done",
+              "rows": [
+                "t1",
+                "batch.t1",
+                "fact.t1.1",
+                "fact.t1.2",
+                "fact.t1.3",
+                "fact.t1.4",
+                "fact.t1.5",
+                "fact.t1.6",
+                "fact.t1.7"
+              ]
+            },
+            {
+              "position": 2,
+              "type": "tool.knowledge-get",
+              "status": "done",
+              "rows": [
+                "t2",
+                "answer.t2"
+              ],
+              "description": "chick [hand-core 1]"
+            },
+            {
+              "position": 3,
+              "type": "tool.draw-set",
+              "status": "changed",
+              "rows": [
+                "t3",
+                "d1",
+                "d2",
+                "d3",
+                "d4"
+              ],
+              "description": "set GreenPass."
+            },
+            {
+              "position": 4,
+              "type": "tool.knowledge-find",
+              "status": "failed",
+              "rows": [
+                "t4"
+              ],
+              "issue": "Bad reference query=$literal.notSupplied (missing)"
+            }
+          ],
+          "issues": [
+            {
+              "at": "t4",
+              "issue": "Bad reference query=$literal.notSupplied (missing)"
+            }
+          ],
+          "index": 2,
+          "revision": 1,
+          "undo": 1,
+          "focus": "obj2",
+          "board": [
+            [
+              "obj1",
+              "Athens",
+              "blue",
+              "medium"
+            ],
+            [
+              "obj2",
+              "GreenPass",
+              "orange",
+              "small"
+            ]
+          ],
+          "profile": {
+            "observations": [],
+            "axes": {},
+            "questions": []
+          },
+          "problems": [],
+          "expected": "satisfy contract",
+          "ok": true
+        },
+        {
+          "id": "bad-edit-at-end",
+          "legacy": "unsupported",
+          "atomic": false,
+          "plan": [
+            "paint",
+            "findCats",
+            "getLegs",
+            "badArrow"
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.colour",
+                "value": "literal.green"
+              }
+            },
+            {
+              "type": "tool.knowledge-find",
+              "args": {
+                "query": "literal.cats",
+                "source": "knowledge.general"
+              }
+            },
+            {
+              "type": "tool.knowledge-get",
+              "args": {
+                "batch": "batch.t2",
+                "field": "kb.legs",
+                "direction": "direction.value"
+              }
+            },
+            {
+              "type": "tool.draw-arrow",
+              "args": {
+                "from": "obj1",
+                "to": "obj77"
+              }
+            }
+          ],
+          "decisions": 5,
+          "partial": true,
+          "response": "set Athens.\n4 [hand-core 1]\nCould not arrow (4). Bad reference to=$obj77 (missing)",
+          "visible": "set Athens.\n4\nCould not arrow (4). Bad reference to=$obj77 (missing)",
+          "sources": [
+            "k.animals.animal.cat · hand-core 1"
+          ],
+          "batches": [
+            {
+              "id": "batch.t2",
+              "by": "t2",
+              "term": "cats"
+            }
+          ],
+          "answers": [
+            {
+              "id": "answer.t3",
+              "by": "t3",
+              "text": "4 [hand-core 1]",
+              "proofs": [
+                {
+                  "id": "fact.t2.1",
+                  "batch": "batch.t2",
+                  "field": "kb.legs",
+                  "record": "k.animals.animal.cat",
+                  "source": [
+                    "hand-core 1"
+                  ],
+                  "values": [
+                    "4"
+                  ]
+                }
+              ]
+            }
+          ],
+          "receipts": [
+            {
+              "position": 1,
+              "type": "tool.draw-set",
+              "status": "changed",
+              "rows": [
+                "t1",
+                "d1",
+                "d2",
+                "d3",
+                "d4"
+              ],
+              "description": "set Athens."
+            },
+            {
+              "position": 2,
+              "type": "tool.knowledge-find",
+              "status": "done",
+              "rows": [
+                "t2",
+                "batch.t2",
+                "fact.t2.1",
+                "fact.t2.2",
+                "fact.t2.3",
+                "fact.t2.4",
+                "fact.t2.5",
+                "fact.t2.6",
+                "fact.t2.7"
+              ]
+            },
+            {
+              "position": 3,
+              "type": "tool.knowledge-get",
+              "status": "done",
+              "rows": [
+                "t3",
+                "answer.t3"
+              ],
+              "description": "4 [hand-core 1]"
+            },
+            {
+              "position": 4,
+              "type": "tool.draw-arrow",
+              "status": "failed",
+              "rows": [
+                "t4"
+              ],
+              "issue": "Bad reference to=$obj77 (missing)"
+            }
+          ],
+          "issues": [
+            {
+              "at": "t4",
+              "issue": "Bad reference to=$obj77 (missing)"
+            }
+          ],
+          "index": 2,
+          "revision": 1,
+          "undo": 1,
+          "focus": "obj1",
+          "board": [
+            [
+              "obj1",
+              "Athens",
+              "green",
+              "medium"
+            ],
+            [
+              "obj2",
+              "GreenPass",
+              "orange",
+              "medium"
+            ]
+          ],
+          "profile": {
+            "observations": [],
+            "axes": {},
+            "questions": []
+          },
+          "problems": [],
+          "expected": "satisfy contract",
+          "ok": true
+        },
+        {
+          "id": "bad-edit-recovery",
+          "legacy": "unsupported",
+          "atomic": false,
+          "plan": [
+            "findCats",
+            "paint",
+            "badArrow",
+            "getLegs",
+            "size"
+          ],
+          "calls": [
+            {
+              "type": "tool.knowledge-find",
+              "args": {
+                "query": "literal.cats",
+                "source": "knowledge.general"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.colour",
+                "value": "literal.green"
+              }
+            },
+            {
+              "type": "tool.draw-arrow",
+              "args": {
+                "from": "obj1",
+                "to": "obj77"
+              }
+            },
+            {
+              "type": "tool.knowledge-get",
+              "args": {
+                "batch": "batch.t1",
+                "field": "kb.legs",
+                "direction": "direction.value"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj2",
+                "property": "p.size",
+                "value": "literal.small"
+              }
+            }
+          ],
+          "decisions": 6,
+          "partial": true,
+          "response": "set Athens.\nCould not arrow (3). Bad reference to=$obj77 (missing)\n4 [hand-core 1]\nset GreenPass.",
+          "visible": "set Athens.\nCould not arrow (3). Bad reference to=$obj77 (missing)\n4\nset GreenPass.",
+          "sources": [
+            "k.animals.animal.cat · hand-core 1"
+          ],
+          "batches": [
+            {
+              "id": "batch.t1",
+              "by": "t1",
+              "term": "cats"
+            }
+          ],
+          "answers": [
+            {
+              "id": "answer.t3",
+              "by": "t4",
+              "text": "4 [hand-core 1]",
+              "proofs": [
+                {
+                  "id": "fact.t1.1",
+                  "batch": "batch.t1",
+                  "field": "kb.legs",
+                  "record": "k.animals.animal.cat",
+                  "source": [
+                    "hand-core 1"
+                  ],
+                  "values": [
+                    "4"
+                  ]
+                }
+              ]
+            }
+          ],
+          "receipts": [
+            {
+              "position": 1,
+              "type": "tool.knowledge-find",
+              "status": "done",
+              "rows": [
+                "t1",
+                "batch.t1",
+                "fact.t1.1",
+                "fact.t1.2",
+                "fact.t1.3",
+                "fact.t1.4",
+                "fact.t1.5",
+                "fact.t1.6",
+                "fact.t1.7"
+              ]
+            },
+            {
+              "position": 2,
+              "type": "tool.draw-set",
+              "status": "changed",
+              "rows": [
+                "t2",
+                "d1",
+                "d2",
+                "d3",
+                "d4"
+              ],
+              "description": "set Athens."
+            },
+            {
+              "position": 3,
+              "type": "tool.draw-arrow",
+              "status": "failed",
+              "rows": [
+                "t3"
+              ],
+              "issue": "Bad reference to=$obj77 (missing)"
+            },
+            {
+              "position": 4,
+              "type": "tool.knowledge-get",
+              "status": "done",
+              "rows": [
+                "t4",
+                "answer.t3"
+              ],
+              "description": "4 [hand-core 1]"
+            },
+            {
+              "position": 5,
+              "type": "tool.draw-set",
+              "status": "changed",
+              "rows": [
+                "t5",
+                "d5",
+                "d6",
+                "d7",
+                "d8"
+              ],
+              "description": "set GreenPass."
+            }
+          ],
+          "issues": [
+            {
+              "at": "t3",
+              "issue": "Bad reference to=$obj77 (missing)"
+            }
+          ],
+          "index": 2,
+          "revision": 2,
+          "undo": 1,
+          "focus": "obj2",
+          "board": [
+            [
+              "obj1",
+              "Athens",
+              "green",
+              "medium"
+            ],
+            [
+              "obj2",
+              "GreenPass",
+              "orange",
+              "small"
+            ]
+          ],
+          "profile": {
+            "observations": [],
+            "axes": {},
+            "questions": []
+          },
+          "problems": [],
+          "expected": "satisfy contract",
+          "ok": true
+        },
+        {
+          "id": "profile-recovery",
+          "legacy": "unsupported",
+          "atomic": false,
+          "prior": "question",
+          "plan": [
+            "close",
+            "findHen",
+            "badArrow",
+            "infer",
+            "paint",
+            "getBaby",
+            "size"
+          ],
+          "calls": [
+            {
+              "type": "tool.profile-close",
+              "args": {
+                "question": "profile.question.1.0",
+                "status": "status.answered"
+              }
+            },
+            {
+              "type": "tool.knowledge-find",
+              "args": {
+                "query": "literal.hen",
+                "source": "knowledge.general"
+              }
+            },
+            {
+              "type": "tool.draw-arrow",
+              "args": {
+                "from": "obj1",
+                "to": "obj77"
+              }
+            },
+            {
+              "type": "tool.profile-infer",
+              "args": {
+                "axis": "axis.lead",
+                "score": "score.5"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.colour",
+                "value": "literal.green"
+              }
+            },
+            {
+              "type": "tool.knowledge-get",
+              "args": {
+                "batch": "batch.t1",
+                "field": "kb.baby",
+                "direction": "direction.value"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj2",
+                "property": "p.size",
+                "value": "literal.small"
+              }
+            }
+          ],
+          "decisions": 8,
+          "partial": true,
+          "response": "Could not arrow (3). Bad reference to=$obj77 (missing)\nset Athens.\nchick [hand-core 1]\nset GreenPass.",
+          "visible": "Could not arrow (3). Bad reference to=$obj77 (missing)\nset Athens.\nchick\nset GreenPass.",
+          "sources": [
+            "k.animals.animal.hen · hand-core 1"
+          ],
+          "batches": [
+            {
+              "id": "batch.t1",
+              "by": "t2",
+              "term": "hen"
+            }
+          ],
+          "answers": [
+            {
+              "id": "answer.t3",
+              "by": "t6",
+              "text": "chick [hand-core 1]",
+              "proofs": [
+                {
+                  "id": "fact.t1.5",
+                  "batch": "batch.t1",
+                  "field": "kb.baby",
+                  "record": "k.animals.animal.hen",
+                  "source": [
+                    "hand-core 1"
+                  ],
+                  "values": [
+                    "chick"
+                  ]
+                }
+              ]
+            }
+          ],
+          "receipts": [
+            {
+              "position": 1,
+              "type": "tool.profile-close",
+              "status": "done",
+              "rows": [
+                "t1",
+                "profile.answer.2.0"
+              ]
+            },
+            {
+              "position": 2,
+              "type": "tool.knowledge-find",
+              "status": "done",
+              "rows": [
+                "t2",
+                "batch.t1",
+                "fact.t1.1",
+                "fact.t1.2",
+                "fact.t1.3",
+                "fact.t1.4",
+                "fact.t1.5",
+                "fact.t1.6",
+                "fact.t1.7"
+              ]
+            },
+            {
+              "position": 3,
+              "type": "tool.draw-arrow",
+              "status": "failed",
+              "rows": [
+                "t3"
+              ],
+              "issue": "Bad reference to=$obj77 (missing)"
+            },
+            {
+              "position": 4,
+              "type": "tool.profile-infer",
+              "status": "done",
+              "rows": [
+                "t4",
+                "profile.observation.2.1"
+              ]
+            },
+            {
+              "position": 5,
+              "type": "tool.draw-set",
+              "status": "changed",
+              "rows": [
+                "t5",
+                "d1",
+                "d2",
+                "d3",
+                "d4"
+              ],
+              "description": "set Athens."
+            },
+            {
+              "position": 6,
+              "type": "tool.knowledge-get",
+              "status": "done",
+              "rows": [
+                "t6",
+                "answer.t3"
+              ],
+              "description": "chick [hand-core 1]"
+            },
+            {
+              "position": 7,
+              "type": "tool.draw-set",
+              "status": "changed",
+              "rows": [
+                "t7",
+                "d5",
+                "d6",
+                "d7",
+                "d8"
+              ],
+              "description": "set GreenPass."
+            }
+          ],
+          "issues": [
+            {
+              "at": "t3",
+              "issue": "Bad reference to=$obj77 (missing)"
+            }
+          ],
+          "index": 4,
+          "revision": 2,
+          "undo": 1,
+          "focus": "obj2",
+          "board": [
+            [
+              "obj1",
+              "Athens",
+              "green",
+              "medium"
+            ],
+            [
+              "obj2",
+              "GreenPass",
+              "orange",
+              "small"
+            ]
+          ],
+          "profile": {
+            "observations": [
+              {
+                "id": "profile.observation.2.1",
+                "axis": "lead",
+                "score": 5,
+                "turn": 2,
+                "basis": "inferred",
+                "source": null,
+                "answer": "profile.answer.2.0"
+              }
+            ],
+            "axes": {
+              "lead": 5
+            },
+            "questions": [
+              {
+                "id": "profile.question.1.0",
+                "turn": 1,
+                "axis": "lead",
+                "prompt": "When a group is stuck and nobody is in charge, what do you usually find yourself doing?",
+                "status": "answered"
+              }
+            ]
+          },
+          "problems": [],
+          "expected": "satisfy contract",
+          "ok": true
+        },
+        {
+          "id": "unfinished",
+          "legacy": "unsupported",
+          "atomic": false,
+          "plan": [
+            "paint",
+            "findCats"
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.colour",
+                "value": "literal.green"
+              }
+            },
+            {
+              "type": "tool.knowledge-find",
+              "args": {
+                "query": "literal.cats",
+                "source": "knowledge.general"
+              }
+            }
+          ],
+          "decisions": 3,
+          "partial": true,
+          "response": "set Athens.\nCould not knowledge find (2). The lookup has no answer.",
+          "visible": "set Athens.\nCould not knowledge find (2). The lookup has no answer.",
+          "sources": [
+            "Drawing · tool.draw-set",
+            "Rejected · tool.knowledge-find · The lookup has no answer."
+          ],
+          "batches": [
+            {
+              "id": "batch.t2",
+              "by": "t2",
+              "term": "cats"
+            }
+          ],
+          "answers": [],
+          "receipts": [
+            {
+              "position": 1,
+              "type": "tool.draw-set",
+              "status": "changed",
+              "rows": [
+                "t1",
+                "d1",
+                "d2",
+                "d3",
+                "d4"
+              ],
+              "description": "set Athens."
+            },
+            {
+              "position": 2,
+              "type": "tool.knowledge-find",
+              "status": "incomplete",
+              "rows": [
+                "t2",
+                "batch.t2",
+                "fact.t2.1",
+                "fact.t2.2",
+                "fact.t2.3",
+                "fact.t2.4",
+                "fact.t2.5",
+                "fact.t2.6",
+                "fact.t2.7"
+              ],
+              "issue": "The lookup has no answer."
+            }
+          ],
+          "issues": [],
+          "index": 2,
+          "revision": 1,
+          "undo": 1,
+          "focus": "obj1",
+          "board": [
+            [
+              "obj1",
+              "Athens",
+              "green",
+              "medium"
+            ],
+            [
+              "obj2",
+              "GreenPass",
+              "orange",
+              "medium"
+            ]
+          ],
+          "profile": {
+            "observations": [],
+            "axes": {},
+            "questions": []
+          },
+          "problems": [],
+          "expected": "satisfy contract",
+          "ok": true
+        },
+        {
+          "id": "unfinished-preserves-fact",
+          "legacy": "unsupported",
+          "atomic": false,
+          "plan": [
+            "findCats",
+            "findHen",
+            "getLegs",
+            "size"
+          ],
+          "calls": [
+            {
+              "type": "tool.knowledge-find",
+              "args": {
+                "query": "literal.cats",
+                "source": "knowledge.general"
+              }
+            },
+            {
+              "type": "tool.knowledge-find",
+              "args": {
+                "query": "literal.hen",
+                "source": "knowledge.general"
+              }
+            },
+            {
+              "type": "tool.knowledge-get",
+              "args": {
+                "batch": "batch.t1",
+                "field": "kb.legs",
+                "direction": "direction.value"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj2",
+                "property": "p.size",
+                "value": "literal.small"
+              }
+            }
+          ],
+          "decisions": 5,
+          "partial": true,
+          "response": "Could not knowledge find (2). The lookup has no answer.\n4 [hand-core 1]\nset GreenPass.",
+          "visible": "Could not knowledge find (2). The lookup has no answer.\n4\nset GreenPass.",
+          "sources": [
+            "k.animals.animal.cat · hand-core 1"
+          ],
+          "batches": [
+            {
+              "id": "batch.t1",
+              "by": "t1",
+              "term": "cats"
+            },
+            {
+              "id": "batch.t2",
+              "by": "t2",
+              "term": "hen"
+            }
+          ],
+          "answers": [
+            {
+              "id": "answer.t3",
+              "by": "t3",
+              "text": "4 [hand-core 1]",
+              "proofs": [
+                {
+                  "id": "fact.t1.1",
+                  "batch": "batch.t1",
+                  "field": "kb.legs",
+                  "record": "k.animals.animal.cat",
+                  "source": [
+                    "hand-core 1"
+                  ],
+                  "values": [
+                    "4"
+                  ]
+                }
+              ]
+            }
+          ],
+          "receipts": [
+            {
+              "position": 1,
+              "type": "tool.knowledge-find",
+              "status": "done",
+              "rows": [
+                "t1",
+                "batch.t1",
+                "fact.t1.1",
+                "fact.t1.2",
+                "fact.t1.3",
+                "fact.t1.4",
+                "fact.t1.5",
+                "fact.t1.6",
+                "fact.t1.7"
+              ]
+            },
+            {
+              "position": 2,
+              "type": "tool.knowledge-find",
+              "status": "incomplete",
+              "rows": [
+                "t2",
+                "batch.t2",
+                "fact.t2.1",
+                "fact.t2.2",
+                "fact.t2.3",
+                "fact.t2.4",
+                "fact.t2.5",
+                "fact.t2.6",
+                "fact.t2.7"
+              ],
+              "issue": "The lookup has no answer."
+            },
+            {
+              "position": 3,
+              "type": "tool.knowledge-get",
+              "status": "done",
+              "rows": [
+                "t3",
+                "answer.t3"
+              ],
+              "description": "4 [hand-core 1]"
+            },
+            {
+              "position": 4,
+              "type": "tool.draw-set",
+              "status": "changed",
+              "rows": [
+                "t4",
+                "d1",
+                "d2",
+                "d3",
+                "d4"
+              ],
+              "description": "set GreenPass."
+            }
+          ],
+          "issues": [],
+          "index": 2,
+          "revision": 1,
+          "undo": 1,
+          "focus": "obj2",
+          "board": [
+            [
+              "obj1",
+              "Athens",
+              "blue",
+              "medium"
+            ],
+            [
+              "obj2",
+              "GreenPass",
+              "orange",
+              "small"
+            ]
+          ],
+          "profile": {
+            "observations": [],
+            "axes": {},
+            "questions": []
+          },
+          "problems": [],
+          "expected": "satisfy contract",
+          "ok": true
+        },
+        {
+          "id": "atomic-unfinished",
+          "legacy": "supported",
+          "atomic": true,
+          "plan": [
+            "findHen",
+            "paint"
+          ],
+          "calls": [
+            {
+              "type": "tool.knowledge-find",
+              "args": {
+                "query": "literal.hen",
+                "source": "knowledge.general"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.colour",
+                "value": "literal.green"
+              }
+            }
+          ],
+          "decisions": 3,
+          "error": "A library lookup has no answer",
+          "response": "",
+          "batches": [
+            {
+              "id": "batch.t1",
+              "by": "t1",
+              "term": "hen"
+            }
+          ],
+          "answers": [],
+          "issues": [],
+          "index": 0,
+          "revision": 0,
+          "undo": 0,
+          "focus": "",
+          "board": [
+            [
+              "obj1",
+              "Athens",
+              "blue",
+              "medium"
+            ],
+            [
+              "obj2",
+              "GreenPass",
+              "orange",
+              "medium"
+            ]
+          ],
+          "profile": {
+            "observations": [],
+            "axes": {},
+            "questions": []
+          },
+          "problems": [],
+          "expected": "satisfy contract",
+          "ok": true
+        },
+        {
+          "id": "atomic-failed-edit",
+          "legacy": "supported",
+          "atomic": true,
+          "plan": [
+            "paint",
+            "findCats",
+            "getLegs",
+            "badArrow"
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.colour",
+                "value": "literal.green"
+              }
+            },
+            {
+              "type": "tool.knowledge-find",
+              "args": {
+                "query": "literal.cats",
+                "source": "knowledge.general"
+              }
+            },
+            {
+              "type": "tool.knowledge-get",
+              "args": {
+                "batch": "batch.t2",
+                "field": "kb.legs",
+                "direction": "direction.value"
+              }
+            },
+            {
+              "type": "tool.draw-arrow",
+              "args": {
+                "from": "obj1",
+                "to": "obj77"
+              }
+            }
+          ],
+          "decisions": 4,
+          "error": "Bad reference to=$obj77 (missing)",
+          "response": "",
+          "batches": [
+            {
+              "id": "batch.t2",
+              "by": "t2",
+              "term": "cats"
+            }
+          ],
+          "answers": [
+            {
+              "id": "answer.t3",
+              "by": "t3",
+              "text": "4 [hand-core 1]",
+              "proofs": [
+                {
+                  "id": "fact.t2.1",
+                  "batch": "batch.t2",
+                  "field": "kb.legs",
+                  "record": "k.animals.animal.cat",
+                  "source": [
+                    "hand-core 1"
+                  ],
+                  "values": [
+                    "4"
+                  ]
+                }
+              ]
+            }
+          ],
+          "issues": [],
+          "index": 0,
+          "revision": 0,
+          "undo": 0,
+          "focus": "",
+          "board": [
+            [
+              "obj1",
+              "Athens",
+              "blue",
+              "medium"
+            ],
+            [
+              "obj2",
+              "GreenPass",
+              "orange",
+              "medium"
+            ]
+          ],
+          "profile": {
+            "observations": [],
+            "axes": {},
+            "questions": []
+          },
+          "problems": [],
+          "expected": "satisfy contract",
+          "ok": true
+        }
+      ]
+    }
+  ]
+}

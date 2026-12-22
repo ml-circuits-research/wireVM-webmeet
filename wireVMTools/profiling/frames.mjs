@@ -97,7 +97,12 @@ export function modelInputs(lib,s,text,transaction){
 }
 const fold=text=>text.trim().toLowerCase()
 export function open(c,lib,parse,s,sentences){
-  const vm=begin(c,parse,s,sentences),mem=references(lib,vm),markers=match(lib,vm,mem)
+  return bindEditor(c,lib,s,begin(c,parse,s,sentences))
+}
+// Plan validation binds a VM started with explicit typed controls. Live
+// requests always use open() with the current soplang-nlu reading.
+export function bindEditor(c,lib,s,vm){
+  const mem=references(lib,vm),markers=match(lib,vm,mem)
   const observe=(type,rows)=>{
     const producer=wire('observation',type,ref('source','user'))
     const inputs=new Map(mem)
@@ -118,6 +123,11 @@ export function open(c,lib,parse,s,sentences){
   const evidence=new Set(vm.inputs.filter(w=>w.type==='vm.value').map(w=>w.id))
   let aborted=false,n=0,terminal,busy=false
   const snapshots=new Map()
+  // A read has no write effect. Mixed plans may share the live editor
+  // transaction but never the identity or memory mutation paths.
+  const compose=c.composeKnowledge===true
+  const compatibleRead=w=>!w.type.startsWith('tool.')||w.type==='tool.knowledge-find'||
+    compose&&(w.type==='tool.knowledge-get'||w.type.startsWith('tool.draw-'))
   const field=id=>{
     const p=lib.predicates.get(id)
     need(p,'Undeclared field')
@@ -170,7 +180,7 @@ export function open(c,lib,parse,s,sentences){
     need(!aborted&&!busy&&!terminal&&allowed.has(type)&&n<c.limit,'Library unavailable')
     busy=true
     try{
-      need(published.every(w=>!w.type.startsWith('tool.')||w.type==='tool.knowledge-find'),'Read-only library transaction')
+      need(published.every(compatibleRead),'Read-only library transaction')
       const call=callWire({type,args},'t'+(++n))
       validateWire(lib.profile,call,mem)
       let results
@@ -183,7 +193,7 @@ export function open(c,lib,parse,s,sentences){
       }else{
         need(snapshots.has(args.batch),'Unpublished library handle')
         results=[lib.library.answer(call,mem)]
-        terminal={graph:vm.circuit,results}
+        if(!compose)terminal={graph:vm.circuit,results}
       }
       for(const w of [call,...results]){
         need(!mem.has(w.id)&&mem.size<c.workingWires,'Duplicate or excessive library result')
@@ -199,7 +209,7 @@ export function open(c,lib,parse,s,sentences){
     c.tools?.check(type)
     need(!busy,'Await the current operation')
     if(type.startsWith('tool.knowledge-'))return libraryCall({type,args})
-    need(!snapshots.size,'Use a library result before committing')
+    need(!snapshots.size||compose&&type.startsWith('tool.draw-'),'Use a library result before committing')
     need(!aborted&&!terminal&&allowed.has(type)&&n<c.limit,'Closed transaction or unsupported operation')
     const call=callWire({type,args},'t'+(++n))
     validateWire(lib.profile,call,mem)
@@ -270,6 +280,23 @@ export function open(c,lib,parse,s,sentences){
     need(mem.size<=c.workingWires,'Working memory exceeded')
     return out.map(w=>mem.get(w.id))
   }
+  function finishLibrary(){
+    // Published calls include only successful steps. Savepoint rollback
+    // removes the batch and its uses together with any other observations.
+    const calls=published.filter(w=>w.type.startsWith('tool.'))
+    const used=new Set(calls.filter(w=>w.type==='tool.knowledge-get').map(w=>get(w,'batch')))
+    const unfinished=[...snapshots.keys()].filter(id=>!used.has(id))
+    need(!unfinished.length||c.partialResults,'A library lookup has no answer')
+    const answers=published.filter(w=>w.type==='knowledge.answer')
+    const edited=vm.calls.length>0
+    const result=edited?vm.finish():conclude(c,s,vm.circuit,answers.at(-1),calls,published)
+    // Advance the clock once. Keep the editor's undo stack and the immutable
+    // proof IDs for each answer, even with interleaved and reversed reads.
+    const lines=published.filter(w=>w.type==='knowledge.answer'||w.type==='draw.result')
+      .map(w=>get(w,'text')).filter(Boolean)
+    if(edited&&result.response&&!published.some(w=>w.type==='draw.result'))lines.unshift(result.response)
+    return {...result,knowledgeReads:{unfinished},response:lines.join('\n')}
+  }
   function savepoint(){
     need(!busy&&!aborted,'Inactive request')
     const undo=vm.savepoint()
@@ -292,6 +319,7 @@ export function open(c,lib,parse,s,sentences){
       aborted=true
       need(published.at(-1)?.type!=='frames.set','Use the query result before committing')
       if(terminal)return conclude(c,s,terminal.graph,terminal.results.at(-1),published.filter(w=>w.type.startsWith('tool.')),published)
+      if(compose&&snapshots.size)return finishLibrary()
       return vm.finish()
     }}
 }

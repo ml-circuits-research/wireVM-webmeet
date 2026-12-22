@@ -149,9 +149,9 @@ export function request(runtime,state,reading,text){
 export function evidence(result){
   if(result.error)return ['Rejected by the executor. State unchanged.']
   const rows=result.observations
-  const answer=rows.find(w=>w.type==='knowledge.answer')
-  if(answer){
-    const ids=new Set(all(answer,'proof'))
+  const answers=rows.filter(w=>w.type==='knowledge.answer')
+  if(answers.length){
+    const ids=new Set(answers.flatMap(w=>all(w,'proof')))
     return rows.filter(w=>ids.has(w.id)).map(w=>[get(w,'record'),...all(w,'source')].join(' · '))
   }
   const facts=rows.filter(w=>w.type==='dialog.finding')

@@ -91,9 +91,16 @@ export function committedReplies(result,{get,activeMemory,evidence,catalog}){
 // Canonical English spoken turn. Evidence labels and UI translations are presentation metadata.
 export function presentedReply(result,context){
   const {text:answer,sources,speech}=committedReplies(result,context)
-  const knowledge=result.observations.some(w=>w.type==='knowledge.answer')
+  const facts=result.observations.filter(w=>w.type==='knowledge.answer')
+  const knowledge=facts.length>0
   const citations=knowledge?sources.map(s=>({title:s})):[]
-  const readable=knowledge?answer.replace(/ \[[^\]\n]+\](?= \/ |$)/gm,''):answer
+  // A drawing label may contain brackets. Remove citation metadata only
+  // from actual library answers in the composed response.
+  const rendered=new Map(facts.map(w=>{
+    const text=context.get(w,'text')
+    return [text,text.replace(/ \[[^\]\n]+\](?= \/ |$)/gm,'')]
+  }))
+  const readable=knowledge?answer.split('\n').map(line=>rendered.get(line)??line).join('\n'):answer
   const follow=result.interviewQuestion
   const text=follow&&!readable.endsWith(follow)?[readable,follow].filter(Boolean).join('\n'):readable
   const body=follow?text.slice(0,-follow.length).trimEnd():text
