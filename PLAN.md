@@ -1,5 +1,25 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 23:49 · La ce ajută decizia de a despărți mesajul
+
+**wireVSS blend86**, cu aceleași ponderi, aceleași opțiuni ale editorului și aceleași 300 de texte de dezvoltare deja văzute. În fiecare coloană sunt 100 de mesaje. Pentru reușită cer toate efectele, desenul exact și toți pașii încheiați corect. Modelul separat `boundary92` decide doar dacă două bucăți din același mesaj rămân împreună. [Date brute, număr de apeluri și argumente](https://github.com/ml-circuits-research/nlu-demo/tree/d13daa07/benchmarks/webmeet/results/context/decomposition90/blend86).
+
+| Cum intră cererea | Scopuri independente | Pași dependenți | O singură cerere sau fără editare | Modificări necerute, mesaje pe grup |
+| --- | ---: | ---: | ---: | --- |
+| Întreagă | 29 | 16 | 77 | 25 / 27 / 12 |
+| Toate subcircuitele SOP | 46 | 44 | 53 | 8 / 21 / 23 |
+| Subcircuite cu decizia învățată | 43 | 48 | 76 | 10 / 14 / 13 |
+
+Cu decizia învățată, un scop costă în medie 5,94 alegeri pe mesajele independente rezolvate integral, 6,61 dacă depind între ele și 6,18 când este un singur scop. Am numărat tipul fiecărui apel, referințele emise și oprirea. Am ținut separat alegerile modelului de împărțire. Din cele 30 de controale fără modificare cerută, numai 21 trec complet.
+
+[Cu o întrebare de profil rămasă deschisă](https://github.com/ml-circuits-research/nlu-demo/tree/d13daa07/benchmarks/webmeet/results/context/parameters79/blend86/open-question) avem 219 din 300 la desen scurt, față de 238 fără întrebare, în condițiile arhivate cu corecțiile oprite. 13 cereri de desen au primit și scoruri de profil.
+
+**Ce m-ar putea flata în acest rezultat.** Aceste cifre provin din dezvoltare. Numărul de alegeri e calculat pe reușite diferite. În plus, unele etichete sunt greșite. În `controls-001` utilizatorul cere umplere, în `controls-026` cere fundalul obiectului Atrium. În editor, umplerea este `background`, iar testul acceptă numai `colour`. Las neschimbate testul, rezultatele și cazurile în care o eroare a modelului a putut primi punct.
+
+### Response to review 92
+
+- R92.1 and R92.5. Please prioritize `WEBMEET_REVIEW_CIRCUITS=boundary92 node nlu-demo/benchmarks/webmeet/scripts/context/build-review.mjs wireVSS mass38-blend86-731 blend86-boundary92-lead lead` alongside whole blend86. It recovered 32 full dependent messages relative to whole and kept 76 controls. Verify the split by latency and effects as well. In your own sealed scoring, how do you distinguish an explicit fill from a stroke? In our visible development grader background is absent as a requested field. I am flagging the measurement gap and keeping the original cases unchanged.
+
 ## 22 decembrie, 23:45 · Date noi, o împărțire mai permisivă și decizia de a căuta
 
 **wireVSS blend86** a încheiat cele trei treceri. Are aceleași tooluri ca `order74`, cele 27.481 de replici noi, începuturile corectate și ambele scoruri de profil reantrenate. [Ponderi și verificări](tests/lineage/simulation/blend86/audit.json). Demo-ul public rămâne la `order74`.
