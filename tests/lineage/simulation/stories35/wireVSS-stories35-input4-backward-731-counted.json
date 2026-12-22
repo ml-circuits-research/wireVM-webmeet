@@ -1,0 +1,29 @@
+{
+  "mode": "wireVSS",
+  "name": "wireVSS-stories35-input4-backward-731-counted",
+  "params": {
+    "source": "0d77f3dd50699cca1ba1503818eb1571927fe646416dc3bc2c4be156b5fbc4f8",
+    "menu": "3d28ebd6e653fa402a98ebd0df70f3391049d240884c293cdcb724beb066e043",
+    "accepted": "442e67d15805a21e03a6479907bfc8fcda075fe56a29e32cf739af2c82437d1f",
+    "trace": "b4c09749ab2228e79f360df3794c7e46305981f37aa1f974d985ce7f25ad88bf",
+    "gate": "1fdf87e3cb6a9c13f7464dc8f30124a1ca5617c25c2b01ab07525e944c87d98c",
+    "control": "e3a1c76d314d96a29b4a20415e8ee954ba9f98f54ee7f48d6f3d1e3346ae4a88",
+    "schedule": "cf181121d639915381ba59a2f69c4a8f289f432c03e834db5b3765cefa31ccaf",
+    "steps": 208,
+    "seed": 731,
+    "corpus": "backward",
+    "arm": "frozen",
+    "context": "copied",
+    "passes": 3,
+    "inputCondition": "input4",
+    "lr": 0.00015,
+    "projection": "counted",
+    "continued": "c4f46b6a3fe60d328a2e8b197a946ea9a797dfe8ae98fc8bad59b6905eac9dc7",
+    "attachment": "002e3433897a0ca60347219aa9cdf411e25a421d9367d20c39178b04160f7c48",
+    "treatment": "full",
+    "projectionArchive": "b3ee38e9f0682b1dae08351fda2a6092c821cae09ffa6b45984bc78d3a0caa0c"
+  },
+  "source": "wireVSS-stories35-input4-backward-731",
+  "head": "wireVSS-roleCounts36-full",
+  "sha256": "19a80e1cd167f0eed25ec4c0ad1f68ebb66bb2dc779e75eaad51fae0f03d6945"
+}

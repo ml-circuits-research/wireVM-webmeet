@@ -1,0 +1,29 @@
+{
+  "mode": "wireVSS",
+  "name": "wireVSS-stories35-input4-backward-733-full",
+  "params": {
+    "source": "0d77f3dd50699cca1ba1503818eb1571927fe646416dc3bc2c4be156b5fbc4f8",
+    "menu": "3d28ebd6e653fa402a98ebd0df70f3391049d240884c293cdcb724beb066e043",
+    "accepted": "442e67d15805a21e03a6479907bfc8fcda075fe56a29e32cf739af2c82437d1f",
+    "trace": "b4c09749ab2228e79f360df3794c7e46305981f37aa1f974d985ce7f25ad88bf",
+    "gate": "1fdf87e3cb6a9c13f7464dc8f30124a1ca5617c25c2b01ab07525e944c87d98c",
+    "control": "e3a1c76d314d96a29b4a20415e8ee954ba9f98f54ee7f48d6f3d1e3346ae4a88",
+    "schedule": "4c721b9dab6257406cc613426dcf8c45a895f6c6f063caa9f407ef487f3fde38",
+    "steps": 208,
+    "seed": 733,
+    "corpus": "backward",
+    "arm": "frozen",
+    "context": "copied",
+    "passes": 3,
+    "inputCondition": "input4",
+    "lr": 0.00015,
+    "projection": "linked",
+    "continued": "11b2cdbf2f5d3078e4fa7eb2de659a4ac36f6f298808f85d6749449824e1ef48",
+    "attachment": "80375d6e21f1bd32274c539bf8fba811af318829c104c6882b3b47604ff466b7",
+    "treatment": "full",
+    "projectionArchive": "8449bd803719fe5e8726fe51644378667fffb905b50208c82cb5d449552b486d"
+  },
+  "source": "wireVSS-stories35-input4-backward-733",
+  "head": "wireVSS-storyPointer35-full",
+  "sha256": "c4d714dc6bd1a03573563456e377a744bf8b9d121d1a3c81627b579c01d9d698"
+}

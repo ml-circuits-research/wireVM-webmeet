@@ -63,7 +63,9 @@ export function orderedPositions(values,input,world,start,end){
 
 export function argumentProjection(files,config){
   const {tensors,binding,argumentOrder}=files.get('manifest.json')
-  if(argumentOrder!==undefined&&(!['order','linked','counted'].includes(argumentOrder)||!binding))
+  const counted=argumentOrder==='counted'
+  const linked=counted||argumentOrder==='linked'
+  if(argumentOrder!==undefined&&(!binding||(!linked&&argumentOrder!=='order')))
     throw Error('Invalid argument order contract')
   const tensor=tensors['binding.weight']
   if(binding===undefined&&tensor===undefined)return
@@ -87,7 +89,7 @@ export function argumentProjection(files,config){
     if(argumentOrder&&query.length!==order?.positions.length)throw Error('Invalid order features')
     const spans=argumentOrder&&new Map(order.spans)
     // One numeric history per request, indexed by address and earlier argument slot.
-    const counts=argumentOrder==='counted'?new Map():null
+    const counts=counted?new Map():null
     const atoms=new Map()
     function atom(id){
       if(!atoms.has(id))atoms.set(id,atomBytes(id,dim))
@@ -97,7 +99,7 @@ export function argumentProjection(files,config){
     function extra(selected,candidate,index,current,prior){
       const weight=(r,s)=>(common.get(r)?.get(s)??0)+(selected.get(r)?.get(s)??0)
       let value=0
-      if(argumentOrder==='linked'||counts){
+      if(linked){
         value+=weight(0,1)*Number(current.includes(index))
         value+=weight(0,2)*Number(prior.includes(index))
       }

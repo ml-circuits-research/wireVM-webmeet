@@ -5,6 +5,7 @@ import {request} from '../../wireVMTools/common/inference.mjs'
 import {encodeCircuit,constantFeatures,bundle,atomBytes} from './encoder.mjs'
 import {unpack} from './archive.mjs'
 import {messages} from './propagation.mjs'
+import {sourceLayer} from './source-features.mjs'
 import {space} from './space.mjs'
 import {argumentProjection,inputRoles,valueRoles,orderedPositions} from './binding.mjs'
 import {vector,add,addScaled,join,dot,tensorsFor} from './tensors.mjs'
@@ -105,6 +106,7 @@ async function network(files,wasm,config,architecture,{trace,alpha,reusePrefix,p
     return {x:embed(z[encoding],prefix),edges:encoding==='linked'?z.edges:[]}
   })()
   const base=constantFeatures(config)
+  const source=sourceLayer(files,config)
   const project=argumentProjection(files,config)
   const publicRoles=project&&base.map(valueRoles)
   const items=base.map(f=>convert(f))
@@ -129,7 +131,7 @@ async function network(files,wasm,config,architecture,{trace,alpha,reusePrefix,p
     return result
   }
   return {mode,interviewFeatures,mat,begin(){
-    let keys,input,prefix,fixed,pooled,projection,worldLogits
+    let keys,input,prefix,fixed,pooled,projection,sourceScores,worldLogits
     const values=publicRoles?.slice()
     let prior=project?.ordered?[]:null
     let advance=beginSequence()
@@ -152,6 +154,7 @@ async function network(files,wasm,config,architecture,{trace,alpha,reusePrefix,p
       }
       if(rep.features.length>config.positions)throw Error('This decision needs '+rep.features.length+' positions. Model limit '+config.positions+'.')
       while(input.length<items.length+rep.features.length)input.push(convert(rep.features[input.length-items.length],prefix))
+      if(source&&!sourceScores)sourceScores=source(rep.types,input,items.length+rep.worldCount,input.length-1)
       if(project){
         while(values.length<input.length)values.push(valueRoles(rep.features[values.length-items.length]))
         // The first decision fixes the input graph. Later calls add candidates only.
@@ -209,12 +212,14 @@ async function network(files,wasm,config,architecture,{trace,alpha,reusePrefix,p
         const query=ff('query',join(decision,argumentContext?add(role.slice(),mat('previous',source)):role))
         if(inputProjection==='pointer')addScaled(query,pooled,gains?.[stride*k+i])
         const scores={}
-        for(let p=0;p<keys.length-1;p++)if(config.domain[k][i][rep.types[p]])
-          scores[rep.handles[p]]=dot(query,keys[p])/Math.sqrt(width)+(projection?.(k,i,values[p],p,[j],prior)??0)
+        for(let p=0;p<keys.length-1;p++)if(config.domain[k][i][rep.types[p]]){
+          const initial=dot(query,keys[p])/Math.sqrt(width)
+          scores[rep.handles[p]]=initial+(sourceScores?.score(k,i,p,initial)??0)+(projection?.(k,i,values[p],p,[j],prior)??0)
+        }
         return scores
       })
       const args={},scores=[]
-      const chosen=project?.ordered?[]:null
+      const chosen=project?.ordered||sourceScores?[]:null
       let previous
       config.slots[op].forEach((slot,i)=>{
         const role=row('role',stride*op+i)
@@ -228,6 +233,7 @@ async function network(files,wasm,config,architecture,{trace,alpha,reusePrefix,p
         for(let j=0;j<keys.length-1;j++){
           if(!config.domain[op][i][rep.types[j]])continue
           let z=dot(q,keys[j])
+          if(sourceScores)z+=Math.sqrt(width)*sourceScores.score(op,i,j,z/Math.sqrt(width))
           if(projection)z+=Math.sqrt(width)*projection(op,i,values[j],j,chosen,prior)
           if(trace)allowed[rep.handles[j]]=z/Math.sqrt(width)
           if(z>score){score=z;at=j}
@@ -245,6 +251,7 @@ async function network(files,wasm,config,architecture,{trace,alpha,reusePrefix,p
       if(times)profileCost({...times,end:performance.now(),positions:step})
       trace?.({logits:[...logits],scores})
       projection?.record?.(chosen)
+      sourceScores?.record(chosen)
       prior=chosen
       return op?{type:config.ops[op],args}:null
     }
