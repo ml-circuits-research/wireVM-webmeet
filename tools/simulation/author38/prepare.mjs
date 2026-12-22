@@ -1,10 +1,11 @@
+import {jobs} from './campaigns.mjs'
 // Create all assignments before the writer sees them. Only structured worlds and effects enter an author packet.
 import {readFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
 import {policyConfig} from '../../../models/profiling/interview/policy-config.mjs'
 import {mk,put,rng,shuffled,digest} from '../backward31/core.mjs'
 const mode=process.argv[2]
-const key={infer:'inferauthor38',draw:'drawauthor38'}[mode]
+const key=jobs[mode][0]
 assert(key)
 const path='subscription/'+key+'/'
 mk(path)
@@ -43,14 +44,15 @@ if(mode==='infer'){
   for(let v=0;v<8;v++)enqueue(shuffled(deck,random).map(({parent,question,A,B,balance,voices,scenes})=>({
     id:parent+'-'+v,parent,question,A,B,balance,voice:voices[v],situation:scenes[v]})))
 }else{
-  const dir='wireVM-webmeet/runs/drawPlans38/'
+  const dir='wireVM-webmeet/runs/'+jobs[mode][1]+'/'
   system=read(dir+'system.txt').trim()
   const source=read(dir+'briefs.jsonl').trimEnd().split('\n').map(JSON.parse)
   assert(source.every(t=>t.id&&t.parent&&!t.calls))
   // Random assignment without duplicating a world. Interleave the two widths so that
   // concurrent load and the time of day cannot define the comparison.
   const rows=shuffled(source,random)
-  const large=Math.floor(rows.length/200)
+  if(mode!=='draw')enqueue(rows.splice(0).filter(t=>{if(!t.history?.length)rows.push(t);return !!t.history?.length}),15)
+  const large=mode==='draw'?Math.floor(rows.length/200):Math.floor(rows.length/100)
   const groups=[]
   for(let i=0;i<large;i++)groups.push(rows.splice(0,100))
   while(rows.length)groups.push(rows.splice(0,15))

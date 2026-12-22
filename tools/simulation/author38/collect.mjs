@@ -1,10 +1,11 @@
+import {jobs} from './campaigns.mjs'
 // Read structured author output only. Check keys, presence and order, without another model.
 import {existsSync,readFileSync,writeFileSync,mkdirSync} from 'node:fs'
 import assert from 'node:assert/strict'
 import {file,load,put,digest} from '../backward31/core.mjs'
 import {answer} from './result.mjs'
 const [mode,flag]=process.argv.slice(2)
-const campaign={infer:'inferauthor38',draw:'drawauthor38'}[mode]
+const campaign=jobs[mode][0]
 assert(campaign)
 const path='subscription/'+campaign+'/'
 const packets=load(path+'inputs.jsonl')
@@ -66,9 +67,9 @@ function save(path,items){
 save(path+'messages.jsonl',result)
 save(path+'timings.jsonl',stats)
 save(path+'counts.json',[{campaign,groups,total:result.length,valid:valid.length}])
-const destination=new URL('../../../runs/'+(mode==='draw'?'drawPlans38':'infer38')+'/',import.meta.url)
+const destination=new URL('../../../runs/'+jobs[mode][1]+'/',import.meta.url)
 mkdirSync(destination,{recursive:true})
 const filename=new URL('messages.jsonl',destination)
-const data=(mode==='draw'?result:valid).map(t=>JSON.stringify(t)).join('\n')+'\n'
+const data=(mode==='infer'?valid:result).map(t=>JSON.stringify(t)).join('\n')+'\n'
 if(existsSync(filename))assert.equal(readFileSync(filename,'utf8'),data)
 else if(flag!=='--check')writeFileSync(filename,data,{flag:'wx'})

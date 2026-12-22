@@ -21,7 +21,7 @@ def dump(path, data):
         f.write('\n')
 
 
-def prepare(condition, data=training, folder=out):
+def prepare(condition, data=training, folder=out, *, joint=False):
     assert condition in ('input1','input4','input5')
     lock = json.loads((folder/'overlap.json').read_bytes())
     assert digest(data) == lock['accepted']
@@ -33,7 +33,7 @@ def prepare(condition, data=training, folder=out):
     prefix = folder/condition
     audit = prefix.with_suffix('.jsonl')
     memory = []
-    with subprocess.Popen(['node',here/'encode.mjs',condition,audit], stdin=subprocess.PIPE,
+    with subprocess.Popen(['node',here/'encode.mjs',condition,audit,*(['joint'] if joint else [])], stdin=subprocess.PIPE,
                           stdout=subprocess.PIPE,text=True) as child:
         header = read(child)
         arrays = pack(child, header, rows, memory=memory, retain_atoms=True)
@@ -61,7 +61,7 @@ def prepare(condition, data=training, folder=out):
                 fixedCompetitor=sum(len(s['others'])==1 for s in slots),
                 competitors=sum(len(s['others']) for s in slots),decisions=len(arrays['gold']))
     with prefix.with_suffix('.npz').open('xb') as f:
-        np.savez(f,**arrays,memory=np.array(memory,dtype=np.int64))
+        (np.savez_compressed if joint else np.savez)(f,**arrays,memory=np.array(memory,dtype=np.int64))
     dump(prefix.with_suffix('.json'), info)
     print({k:v for k,v in info.items() if k!='menu'})
 

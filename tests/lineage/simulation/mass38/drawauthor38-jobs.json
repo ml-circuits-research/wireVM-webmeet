@@ -1,0 +1,92 @@
+[
+  {
+    "task": "drawauthor38-0",
+    "id": "gpu-e4b13b1a2cac",
+    "state": "done",
+    "queued": "2026-12-22T11:14:42.907Z",
+    "start": "2026-12-22T11:14:56.431Z",
+    "end": "2026-12-22T11:16:24.236Z",
+    "exit": 0
+  },
+  {
+    "task": "drawauthor38-1",
+    "id": "gpu-a9aaf9e2dc6f",
+    "state": "done",
+    "queued": "2026-12-22T11:14:43.010Z",
+    "start": "2026-12-22T11:14:56.435Z",
+    "end": "2026-12-22T11:18:25.040Z",
+    "exit": 0
+  },
+  {
+    "task": "drawauthor38-2",
+    "id": "gpu-f1d5c3b5bc7e",
+    "state": "done",
+    "queued": "2026-12-22T11:14:43.112Z",
+    "start": "2026-12-22T11:14:56.439Z",
+    "end": "2026-12-22T11:16:37.118Z",
+    "exit": 0
+  },
+  {
+    "task": "drawauthor38-3",
+    "id": "gpu-1c055a0adc4d",
+    "state": "done",
+    "queued": "2026-12-22T11:14:43.195Z",
+    "start": "2026-12-22T11:14:56.443Z",
+    "end": "2026-12-22T11:16:33.021Z",
+    "exit": 0
+  },
+  {
+    "task": "drawauthor38-4",
+    "id": "gpu-7350e1525527",
+    "state": "done",
+    "queued": "2026-12-22T11:14:43.286Z",
+    "start": "2026-12-22T11:14:56.450Z",
+    "end": "2026-12-22T11:16:20.540Z",
+    "exit": 0
+  },
+  {
+    "task": "drawauthor38-5",
+    "id": "gpu-cc1253adc28f",
+    "state": "done",
+    "queued": "2026-12-22T11:14:43.362Z",
+    "start": "2026-12-22T11:14:56.457Z",
+    "end": "2026-12-22T11:16:15.127Z",
+    "exit": 0
+  },
+  {
+    "task": "drawauthor38-6",
+    "id": "gpu-bfa3489b8265",
+    "state": "done",
+    "queued": "2026-12-22T11:14:43.445Z",
+    "start": "2026-12-22T11:14:56.464Z",
+    "end": "2026-12-22T11:17:25.237Z",
+    "exit": 0
+  },
+  {
+    "task": "drawauthor38-7",
+    "id": "gpu-6bf99758e68a",
+    "state": "done",
+    "queued": "2026-12-22T11:14:43.516Z",
+    "start": "2026-12-22T11:14:56.471Z",
+    "end": "2026-12-22T11:16:29.441Z",
+    "exit": 0
+  },
+  {
+    "task": "drawauthor38-8",
+    "id": "gpu-4ff5c3f26863",
+    "state": "done",
+    "queued": "2026-12-22T11:14:43.603Z",
+    "start": "2026-12-22T11:14:56.476Z",
+    "end": "2026-12-22T11:16:34.253Z",
+    "exit": 0
+  },
+  {
+    "task": "drawauthor38-9",
+    "id": "gpu-23fd1183b376",
+    "state": "done",
+    "queued": "2026-12-22T11:14:43.673Z",
+    "start": "2026-12-22T11:14:56.483Z",
+    "end": "2026-12-22T11:18:24.050Z",
+    "exit": 0
+  }
+]

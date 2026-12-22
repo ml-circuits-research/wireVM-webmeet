@@ -80,6 +80,13 @@ async function prepare(row) {
     step:action[0], operation:action[1], prefix:row.calls.length-1,
     candidates:[], excluded:[]
   }
+  // Joint supervision needs only the actual complete transaction. A prefix
+  // such as a frame lookup cannot validly commit without its following report.
+  if (process.argv[4]==='joint') {
+    assert.equal(sha(state.scene),audit.before)
+    await log.writeFile(JSON.stringify(audit)+'\n')
+    return r
+  }
   const prefix = row.calls.slice(0,-1)
   const before = prefix.length ? (await execute(state,syntax,prefix)).session.scene : state.scene
   if (isDeepStrictEqual(board(before),board(row.after))) {

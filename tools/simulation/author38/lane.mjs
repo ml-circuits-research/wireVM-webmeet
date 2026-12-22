@@ -1,3 +1,4 @@
+import {jobs} from './campaigns.mjs'
 // Run as an explicitly registered pworker task. A failed packet stays in the archive.
 import {answer} from './result.mjs'
 import {spawnSync} from 'node:child_process'
@@ -6,7 +7,7 @@ import {fileURLToPath} from 'node:url'
 import assert from 'node:assert/strict'
 import {file,load,digest} from '../backward31/core.mjs'
 const [campaign,a,b]=process.argv.slice(2)
-assert(['inferauthor38','drawauthor38'].includes(campaign))
+assert(Object.values(jobs).some(([k])=>k===campaign))
 const lane=Number(a),lanes=Number(b)
 assert(Number.isInteger(lane)&&Number.isInteger(lanes)&&lane>=0&&lane<lanes)
 const root='subscription/'+campaign+'/'

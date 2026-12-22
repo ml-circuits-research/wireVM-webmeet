@@ -1,0 +1,38 @@
+[
+  {
+    "task": "drawschemaauthor39-0",
+    "id": "gpu-f21cef629439",
+    "state": "done",
+    "queued": "2026-12-22T11:21:36.142Z",
+    "start": "2026-12-22T11:22:41.501Z",
+    "end": "2026-12-22T11:22:57.556Z",
+    "exit": 0
+  },
+  {
+    "task": "drawschemaauthor39-1",
+    "id": "gpu-8e489593483b",
+    "state": "done",
+    "queued": "2026-12-22T11:21:36.293Z",
+    "start": "2026-12-22T11:22:56.491Z",
+    "end": "2026-12-22T11:23:12.275Z",
+    "exit": 0
+  },
+  {
+    "task": "drawschemaauthor39-2",
+    "id": "gpu-defea9b32bf4",
+    "state": "done",
+    "queued": "2026-12-22T11:21:36.434Z",
+    "start": "2026-12-22T11:23:11.504Z",
+    "end": "2026-12-22T11:23:27.979Z",
+    "exit": 0
+  },
+  {
+    "task": "drawschemaauthor39-3",
+    "id": "gpu-cbd1d6e73cdf",
+    "state": "done",
+    "queued": "2026-12-22T11:21:36.580Z",
+    "start": "2026-12-22T11:23:26.510Z",
+    "end": "2026-12-22T11:23:40.753Z",
+    "exit": 0
+  }
+]

@@ -1,0 +1,93 @@
+"""Joint, full-menu continuation. One pass over each named pack per epoch. Run via pworker."""
+import sys, json, time, importlib.util
+from pathlib import Path
+from collections import Counter
+import torch
+import numpy as np
+here=Path(__file__).resolve().parent
+spec=importlib.util.spec_from_file_location('web',here.parent/'web31/continue.py')
+f=importlib.util.module_from_spec(spec)
+spec.loader.exec_module(f)
+base=f.ROOT/'runs'
+output=base/'mass38'
+seed=731
+common=['exchanges-v1','stories35/scene','mass38/balanced34','mass38/drawPlans38','mass38/factsPlans38','conversationPlans38/knowledge']
+more=['conversationPlans38/'+n for n in ('observe','infer','flows')]
+def main(mode,stage,extra):
+    assert mode in ('toolVSS','wireVSS') and stage in ('initial','joint','pairs')
+    torch.set_num_threads(2)
+    torch.manual_seed(seed)
+    context='copied' if mode=='wireVSS' else 'sum'
+    parent=f.ROOT/f'models/{mode}/weights/candidates/exchanges-v1/{mode}-input4-{context}.zip'
+    if stage!='initial':parent=output/f"{mode}-mass38-{'initial' if stage=='joint' else 'joint'}-731.zip"
+    assert f.digest(parent)==f.read(parent.with_suffix('.json'))['sha256']
+    info,state=f.unpack(parent)
+    dest=output/f'{mode}-mass38-{stage}-{seed}.zip'
+    assert not dest.exists()
+    sources=common+([] if stage=='initial' else more)+extra
+    passes=1 if stage=='initial' else 3
+    rng=np.random.default_rng(seed)
+    sets=[];coverage={};counts=Counter()
+    for name in sources:
+        prefix=base/name/'input4'
+        b,m,mask=f.data(prefix,info)
+        menu=m['menu']
+        assert menu['dataset']==info['dataset']
+        if name=='exchanges-v1':assert len(b.actions)==9822
+        if mask is None:mask=np.ones(len(b.gold),np.float32)
+        assert len(mask)==len(b.gold)
+        ops=Counter((menu['ops'][i] or 'STOP') for i in b.gold[mask>0,2])
+        counts.update(ops)
+        coverage[name]=dict(rows=len(b.actions),decisions=len(mask),masked=int((mask==0).sum()),trace=m['trace'],data=m.get('accepted'),operations=ops)
+        sets.append((b,mask))
+        print(name,len(b.actions),len(mask),int((mask==0).sum()),flush=True)
+    model=f.MODELS[mode]({**menu,'context':info['context']},info['roles'])
+    model.load_state_dict(state,strict=True)
+    model=model.cuda()
+    for part in (model.words,model.lexical):part.requires_grad_(False)
+    opt=torch.optim.AdamW([p for p in model.parameters() if p.requires_grad],lr=.00015)
+    log=[];start=time.monotonic();schedule=[]
+    for epoch in range(passes):
+        plan=[]
+        for k,(b,mask) in enumerate(sets):
+            ids=rng.permutation(len(b.actions))
+            ids=ids[np.argsort(b.lens[ids]//48,kind='stable')]
+            for j in range(0,len(ids),24):
+                plan.append((k,ids[j:j+24]))
+        rng.shuffle(plan)
+        schedule.append(f.sha([(k,ids.tolist()) for k,ids in plan]))
+        n=0;total=0.
+        model.train()
+        for step,(k,ids) in enumerate(plan):
+            b,mask=sets[k]
+            batch=b.batch(ids)
+            a,j=np.where(np.arange(max(b.actions[ids]))<b.actions[ids,None])
+            which=b.before[ids[a]]+j
+            count=len(which)
+            assert count==len(batch[-1])
+            opmask=torch.as_tensor(mask[which],device='cuda',dtype=torch.float32)
+            opt.zero_grad(set_to_none=True)
+            with torch.autocast('cuda',dtype=torch.bfloat16):
+                value=f.loss(model,batch,torch.ones(count,device='cuda'),operation_mask=opmask)
+            assert torch.isfinite(value)
+            value.backward()
+            torch.nn.utils.clip_grad_norm_(model.parameters(),1.,error_if_nonfinite=True)
+            opt.step()
+            total+=float(value.detach())*count
+            n+=count
+            if step%150==0:print(epoch,step,len(plan),round(total/n,4),round(time.monotonic()-start,1),flush=True)
+        assert n==sum(t['decisions'] for t in coverage.values())
+        log.append(dict(epoch=epoch+1,decisions=n,loss=total/n,seconds=time.monotonic()-start))
+        print(log[-1],flush=True)
+    params=dict(source=f.digest(parent),menu=info['dataset'],arm='frozen',context=info['context'],corpus='mass38-'+stage,
+                seed=seed,schedule=schedule,inputCondition='input4',passes=passes,lr=.00015,steps=len(plan))
+    f.pack_weights(dest,{k:v.cpu() for k,v in model.state_dict().items()},
+        dict(mode=mode,dataset=info['dataset'],variant='twice',roles=info['roles'],context=info['context'],simulation=params))
+    check,after=f.unpack(dest)
+    assert check['simulation']==params and set(state)==set(after)
+    assert all(torch.isfinite(x).all() for x in after.values())
+    report=dict(name=dest.stem,mode=mode,params=params,coverage=coverage,ops=counts,
+                missing=[op for op in menu['ops'][1:] if not counts[op]],log=log,sha256=f.digest(dest))
+    with dest.with_suffix('.json').open('x') as fp:json.dump(report,fp,indent=2);fp.write('\n')
+    print(dest.name,report['sha256'],report['missing'])
+if __name__=='__main__':main(sys.argv[1],sys.argv[2],sys.argv[3:])
