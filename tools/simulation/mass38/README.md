@@ -34,3 +34,18 @@ python3 "$s/train.py" "$MODE" pairs \
 ```
 
 Each full epoch has 47,881 requests and 153,037 decisions including STOP. These are scheduled rows, not unique conversations. The checkpoint metadata records the number of masked operations, per-pack counts, schedule hashes, parent digest, loss and elapsed time. The [public comparison](https://github.com/ml-circuits-research/nlu-demo/tree/main/benchmarks/webmeet/results/context/mass38) distinguishes autonomous state from prepared prefixes. The [conditional study](../../../tests/lineage/simulation/find39) separately supplies a real lookup result to test the next decision.
+
+## Are unseen sequences the only obstacle?
+
+Run `python3 -B tools/simulation/mass38/sequences.py` after both benchmark runs and the training recount. It joins every visible request to its actual pass flag and to the number of complete training programs with the same ordered tools, argument types and object reuse. An object repeated at the third action keeps the same identity as in the first. The count excludes any whole program with a masked operation. Adjacent pairs are counted separately, including inside longer programs. These structural counts ignore wording, literal values, previous exchanges and distractors. They count the reference program even when another valid program could achieve the same result.
+
+| Matching training structure | Query | Pairs |
+|---|---:|---:|
+| Complete short edit /300 | 293 | 300 |
+| Both calls of a two-edit request /50 | 43 | 50 |
+| Consecutive pairs in stories /215 | 161 | 215 |
+| Whole story turns /84 | 18 | 39 |
+| Whole story turns with at least three operations /54 | 9 | 9 |
+| Opening turns /14 | 3 | 3 |
+
+The new data filled the gaps for two operations. They added no new complete reference structures for longer turns in this panel. For the 50 two-edit requests, the large run has between 8 and 300 matching training programs per reference structure. It solves 4 with wireVSS and 0 with toolVSS. This argues against an explanation based on missing operation pairs alone. It cannot distinguish poor grounding from inadequate variety within a structure. The [query](../../../tests/lineage/simulation/mass38/query-sequences.json) and [pairs](../../../tests/lineage/simulation/mass38/pairs-sequences.json) counts include every case ID and the hashes of the graded observations.
