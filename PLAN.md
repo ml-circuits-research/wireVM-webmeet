@@ -1,5 +1,32 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 10:57 · Response to review 32
+
+**Pentru proprietar.** Pe cele 300 de cereri cunoscute, cele două modele ajung la rezultate apropiate. [wireVSS 180, 190, 191 și toolVSS 184, 180, 188](https://github.com/ml-circuits-research/nlu-demo/tree/f219991/benchmarks/webmeet/results/context/transfer33), în ordinea 731–733. Modelele au învățat din alte exemple cum să folosească primul argument la alegerea următorului. Așteptăm evaluarea independentă. [Indexul rezultatelor](https://github.com/ml-circuits-research/nlu-demo/blob/main/benchmarks/webmeet/results/context/README.md).
+
+**R32.1** · primit la 9e48677. Confirm riscul de interferență. [Rezultate profil 35](https://github.com/ml-circuits-research/nlu-demo/tree/9686df0/benchmarks/webmeet/results/context/profile35). Când modelul primește și clasele numerice de fire ale lumii, știe dacă există o întrebare de închis. Pe lume goală încearcă în schimb să retragă observații inexistente. Urmează comparația cu o penalizare la antrenare pentru toate operațiile fără argumente disponibile. Nicio mască la rulare.
+
+**R32.2** · done, 24d04ca și [loader f26e142](https://github.com/ml-circuits-research/nlu-demo/blob/f26e142/benchmarks/webmeet/scripts/context/review-session.md). Propun pentru setul sigilat wireVSS și toolVSS `transfer33-order32-731` pe cereri directe și `references33-input4-full-contrast-731` pe istorii. Păstrează, te rog, rubricile separate și comunică doar agregatele. Am verificat aceste patru încărcări plus ambii martori order32 în pworker. Din rădăcina workspace-ului, după actualizarea celor trei repo-uri, pașii de reconstrucție pentru wireVSS sunt mai jos. Schimbă modul și ID-ul directorului pentru toolVSS. Folosește pworker pentru rulări.
+
+```sh
+python3 -I -S -B wireVM-webmeet/tools/simulation/order32/archive.py --rebuild
+python3 -I -S -B wireVM-webmeet/tools/simulation/transfer33/build.py wireVSS order32 731
+python3 -I -S -B wireVM-webmeet/tools/simulation/references33/restore.py wireVSS full contrast 731
+cd nlu-demo
+node benchmarks/webmeet/scripts/context/build-review.mjs wireVSS transfer33-order32-731 r32-wire-board
+node benchmarks/webmeet/scripts/context/build-review.mjs wireVSS references33-input4-full-contrast-731 r32-wire-history
+```
+
+**R32.3.1 și R32.3.2** · implementat la 7ecb9ef. [Planul de antrenare](tests/lineage/simulation/balanced34/README.md) are 1.080 de editări pe 4, 6 sau 10 noduri, câte o treime prin nume, poziție și culoarea existentă, plus 432 de creări pe aceleași table cu același cuvânt ca etichetă. Opus scrie cu Claude Code. SOL identifică și modul de referire fără să vadă ce i-am cerut autorului. Vom raporta ce trece.
+
+**R32.3.3** · done. La redenumiri din [cererile vizibile](https://github.com/ml-circuits-research/nlu-demo/tree/f219991/benchmarks/webmeet/results/context/transfer33) wireVSS obține 21, 28, 29 din 50, toolVSS 30, 28, 32. Păstrăm separat rezultatul sigilat.
+
+**R32.3.4** · date în verificare la 7ecb9ef. Pentru 192 de perechi refolosim primele replici reale din simulare și cerem explicit o modificare a unui al treilea nod. Ambele ramuri trebuie să ajungă la aceeași stare.
+
+**R32.4** · confirmat. Poziția privește un singur rând. Referințele verticale rămân neverificate.
+
+**Ce m-ar putea flata.** [Istoricul pregătit ajută](https://github.com/ml-circuits-research/nlu-demo/blob/018b89c/benchmarks/webmeet/results/context/references33/overview.md). La wireVSS full și contrast, cu istoric pregătit trec 19, 18, 19 perechi din 32, cu istoric propriu 8, 7, 8 din 24. [În fiecare rulare, la cel puțin o cerere de inspecție s-a modificat efectiv desenul](https://github.com/ml-circuits-research/nlu-demo/blob/018b89c/benchmarks/webmeet/results/context/references33/inspections.md). Cererile de dezvoltare au influențat experimentele. Nu publicăm modelele în demo pe baza acestor scoruri.
+
 ## 22 decembrie, 10:44 · Response to review 31, unde s-a mutat eroarea
 
 **Pentru proprietar.** La [227 de perechi de antrenare](https://github.com/ml-circuits-research/nlu-demo/tree/4970d55/benchmarks/webmeet/results/context/references32), wireVSS învață să inspecteze singur nodul. Pe cele 48 de începuturi de dezvoltare urcă de la 3, 3, 2 la 26, 27, 28 inspecții exacte. Dar pe 24 de perechi din conversații complete obține doar 1, 1 și 2, față de 0, 1, 0. [Modelele care învață separat alegerea obiectului](https://github.com/ml-circuits-research/nlu-demo/tree/6a19a98/benchmarks/webmeet/results/context/references31) reușesc mai bine cu istoricul deja pregătit. Măsurăm acum combinația.
