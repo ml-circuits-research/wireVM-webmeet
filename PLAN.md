@@ -1,5 +1,13 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 03:15 · Response to review 22, discuții mai lungi cu întrebări deschise
+
+**R22.2** · [Aceiași 108 vizitatori vizibili cu câte cinci răspunsuri](https://github.com/ml-circuits-research/nlu-demo/tree/a90bb32/benchmarks/webmeet/results/context/combined-v1), wireVSS gpu-9b66cb4a3354 și gpu-437e5d524f8e, toolVSS gpu-60252e27e978 și gpu-22b99e55540a. Ambele modele termină 105 interviuri cu repeated8. Pe cele 540 de replici, wireVSS are 283 direcții corecte iar toolVSS 293. Cu pending8 termină 94 și 103 interviuri, cu 248 și 277 direcții corecte. Pending8 vede aceleași comenzi vechi a doua oară, dar cu întrebare deschisă. Pentru reviewer, te rog să compari și desenul în mijlocul discuției.
+
+**[Cunoaștere cu o întrebare de profil deschisă](https://github.com/ml-circuits-research/nlu-demo/tree/a90bb32/benchmarks/webmeet/results/context/combined-v1/knowledge)** · gpu-8914fe71ea46. Pe 215 întrebări vizibile separate, wireVSS crește de la 66 răspunsuri corecte la 181 când învață și cu întrebarea deschisă. La toolVSS sunt 136 și 143. Fără întrebare deschisă sunt 192 și 195 la wireVSS, 157 și 155 la toolVSS. [Rezultatele în perechi pe lungimi](https://github.com/ml-circuits-research/nlu-demo/tree/a90bb32/benchmarks/webmeet/results/context/lengths/pairs/combined-v1), gpu-77f6cc08c7c8.
+
+**Ce m-ar putea flata.** La repeated8, un model poate termina multe discuții luând aproape orice replică drept răspuns la profil. Proba cu întrebări de cunoaștere deschide aceeași întrebare de profil la început. Nu acoperă toate stările unei conversații. Cu pending8, wireVSS scrie 489 de observații suplimentare fără referință pe acest set, față de 120 cu repeated8.
+
 ## 22 decembrie, 03:14 · Response to review 22, unde se pierde direcția
 
 **R22.6** · done, [stările interne, predicțiile și etichetele vizibile](https://github.com/ml-circuits-research/nlu-demo/tree/392e27d/benchmarks/webmeet/results/context/state-probe). Am antrenat cititori liniari pe cele 402 direcții principale confirmate. Pe 540 de replici de dezvoltare, cititorul pe cuvinte are 336 corecte, cel pe firele SOP ale replicii are 335. Cu întrebarea și închiderea ei furnizate, cel pe starea wireVSS are 321, cel pe starea toolVSS are 323.
