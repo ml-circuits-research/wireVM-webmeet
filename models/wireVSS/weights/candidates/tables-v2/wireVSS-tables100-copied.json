@@ -1,0 +1,65 @@
+{
+  "mode": "wireVSS",
+  "params": {
+    "arm": "frozen",
+    "source": "a1fe65968253c1482b673fd6d7dd79594d1131515f25265b4454f229381895a3",
+    "menu": "6912ad40e3f93afe7bb16096ef3cff8db8a466b679246fe54b762229ad44b390",
+    "seed": 731,
+    "lr": 0.00015,
+    "passes": 5,
+    "corpus": "tables100",
+    "context": "copied",
+    "interviewTurns": 5871,
+    "totalTurns": 9906,
+    "maxMemory": 1061,
+    "maxPositions": 1292,
+    "trainingRecords": "06ef273a8358e399c22de058d1f95c5d7b02920155be69971bb9bda2d97cbfa4",
+    "excludedDecisions": 0,
+    "tableShas": {
+      "100": "ccd2fbb4b59a4a09c55d7cb0e07510cec18ceb0b98bff0858ed67a66bf2413c6",
+      "008": "ddb8d142fc190b8397e61981e94c8fe184d49f73b819ac5e05196ad8d118e905",
+      "016": "d5b1d30978d2be36c0e3f0d861d16da4b4a5c5777ab93824b0c90716f34624bf",
+      "036": "b2a1410004152d1fc9bf135f4e5027518ed4f7682abce707cef8133fa631faff",
+      "056": "e97e4658c3ce05d070c0aa2423aef88909c7e49cab357488a7dce0917ebe48e1",
+      "076": "ede62231a8852265146c2cb4a0efaa18e045ee9e4016c68338289a6c236f1a2d"
+    },
+    "marginalizedOperations": 2532,
+    "alternatives": [
+      "tool.profile-infer",
+      "tool.profile-observe"
+    ]
+  },
+  "log": [
+    {
+      "passNumber": 1,
+      "decisions": 36737,
+      "loss": 1.4747432729932142,
+      "seconds": 209.0365589389985
+    },
+    {
+      "passNumber": 2,
+      "decisions": 36737,
+      "loss": 1.226897481388748,
+      "seconds": 370.0707594950072
+    },
+    {
+      "passNumber": 3,
+      "decisions": 36737,
+      "loss": 1.1441104397429769,
+      "seconds": 451.15082332900784
+    },
+    {
+      "passNumber": 4,
+      "decisions": 36737,
+      "loss": 1.0749056932541048,
+      "seconds": 568.7447532590013
+    },
+    {
+      "passNumber": 5,
+      "decisions": 36737,
+      "loss": 0.9866409172319549,
+      "seconds": 709.533645856005
+    }
+  ],
+  "sha256": "7fb577a19d9ce2344b6833d41daba436e3d48146e636039db5a7ce92803dd671"
+}
