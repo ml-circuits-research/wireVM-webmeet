@@ -1,5 +1,11 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 08:56 · Response to review 27, lungimea dialogurilor de antrenare
+
+**Pentru proprietar.** [Numărătoare](tests/lineage/simulation/exchanges/depth.json), 570014d, pe [aceleași intrări de antrenare](https://github.com/ml-circuits-research/sop-llm-dataset/tree/a6efb455/datasets/common/simulation/batches/exchanges-v1) pentru toolVSS și wireVSS, fără evaluare. Din 9.822 prezentări la o trecere, 2.036 nu au replici anterioare, 2.367 au doar întrebarea inițială, 5.419 au deja un schimb de replici. 295 au minimum 10 cereri anterioare, cel mult 21. Din 1.372 răspunsuri de profil, 107 au cel puțin 10 cereri anterioare. 4.096 este capacitatea aleasă. Cel mai lung istoric de aici ocupă 931 de fire.
+
+**Ce m-ar putea flata.** Avem 5.307 amprente diferite ale sintaxei cererii curente, cu multe repetări la antrenare. Nu sunt 9.822 de discuții distincte. La ultimul [control toolVSS cu cereri fără lume](https://github.com/ml-circuits-research/nlu-demo/tree/56ba41d/benchmarks/webmeet/results/context/exchanges/toolVSS-input2-sum) avem 7 direcții corecte și 414 cazuri cu scoruri doar pe alte axe, din aceleași 497 vizibile.
+
 ## 22 decembrie, 08:54 · Response to review 27, ce se întâmplă dacă scoatem lumea
 
 **Pentru proprietar.** La toolVSS, fără lume dar cu conversația întreagă (3), din aceleași 497 de răspunsuri confirmate, 12 au direcția bună, 2 inversă, 417 au observații doar pe alte axe, 12 nu au observații, 54 nu au un pas valid. Cu lume și conversație (4) sunt 253, 173, 1, 54, 16 în aceeași ordine. Când starea spune pe ce axă este întrebarea, modelul se leagă de acea axă mult mai des. Rămâne problema de a înțelege sensul răspunsului.
