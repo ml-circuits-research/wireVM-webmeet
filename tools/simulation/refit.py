@@ -12,11 +12,12 @@ from torch.nn.functional import cross_entropy
 from fit import ROOT, Batches, digest, load_policy, pack, pack_weights, read, unpack
 
 
-def training(mode, params, endpoint):
+def training(mode, params, endpoint, *, with_operations=False):
     # Collect the same typed primary pointers as the independent count control.
     # No development data, word reader or predictions enter this process.
     home = ROOT.parent / "sop-llm-dataset/datasets/common/simulation/batches"
     expected = []
+    complete = []
     groups = [f"{n:03}" for n in (8,16,36,56,76,100) if n<=endpoint]
     hashes = {}
     for suffix in ["consensus-v1", *("tables-v1-"+n for n in groups)]:
@@ -32,6 +33,7 @@ def training(mode, params, endpoint):
             session = json.loads(line)
             assert session["accepted"] and session["split"] == "train"
             for t in session["turns"]:
+                complete.append(t["complete"])
                 expected.append(("axis."+t["open"]["axis"], t["steps"]))
     assert params["interviewTurns"] == 1372
     assert len(expected) == {16:1372,36:2448,100:5871}[endpoint]
@@ -48,10 +50,16 @@ def training(mode, params, endpoint):
         assert not worker.wait()
     menu = header["config"]
     assert len(expected) == len(values) and menu["dataset"] == params["menu"]
-    choices, positions = [], []
+    choices, positions, operations = [], [], []
     offset = 0
     for i, (calls, (axis, steps)) in enumerate(zip((r for g in groups for r in g), expected, strict=True)):
         assert calls == [s["call"] for s in steps]
+        if with_operations:
+            assert calls[0]["type"]=="tool.profile-close"
+            first = calls[1]["type"]
+            assert first in ("tool.profile-ask","tool.profile-observe","tool.profile-infer")
+            if complete[i] or first!="tool.profile-ask":
+                operations.append(offset+1)
         for j, call in enumerate(calls):
             gold = arrays["gold"][offset+j]
             assert gold[0] == i and menu["ops"][gold[2]] == call["type"]
@@ -66,7 +74,8 @@ def training(mode, params, endpoint):
     assert len(choices) == {16:892,36:1390,100:3029}[endpoint] and offset == len(arrays["gold"])
     # Batches rebuilds the incoming graph at the labelled decision index.
     # Keep all preceding wires, omitting redundant forward passes at other indices.
-    arrays["gold"] = arrays["gold"][choices]
+    original = arrays["gold"]
+    arrays["gold"] = original[choices]
     turns = arrays["gold"][:,0]
     assert np.all(np.diff(turns)>0)
     inputs = [values[i] for i in turns]
@@ -77,6 +86,20 @@ def training(mode, params, endpoint):
         assert np.sum(turns<1372) == 892
         assert sha256(json.dumps(inputs[:892]).encode()).hexdigest() == prior["inputSHA"]
         assert sha256(arrays["gold"][:892].tobytes()).hexdigest() == prior["targetsSHA"]
+    if with_operations:
+        assert endpoint==100 and len(operations)==5287
+        path = ROOT/"models"/mode/"weights/candidates/refit-100"
+        reference = json.loads(next(path.glob(mode+"-refit100-*.json")).read_bytes())["params"]
+        assert sha256(json.dumps(inputs).encode()).hexdigest() == reference["inputSHA"]
+        assert sha256(arrays["gold"].tobytes()).hexdigest() == reference["targetsSHA"]
+        assert hashes==reference["tableShas"]
+        kept = sorted(set(choices).union(operations))
+        assert len(kept)==5506
+        arrays["gold"] = original[kept]
+        op_index = np.searchsorted(kept,operations)
+        score_index = np.searchsorted(kept,choices)
+        assert np.array_equal(arrays["gold"][score_index],original[choices])
+        return menu, arrays, values, op_index, score_index, positions, hashes
     return menu, arrays, turns, inputs, positions, hashes
 
 
