@@ -50,7 +50,7 @@ class EditorPolicy(nn.Module):
         updates=self.previous(values)*(previous>=0).unsqueeze(-1)
         return torch.cat([roles[:,:1],roles[:,1:]+updates],dim=1)
 
-    def forward(self,table,inputs,types,batch,steps,actions=None,previous=None):
+    def forward(self,table,inputs,types,batch,steps,actions=None,previous=None,training_features=False):
         ids,graph=inputs
         constants=table[1:self.constants+1].expand(len(batch),-1,-1)
         x=propagate(torch.cat((constants,table[ids[batch]]),dim=1),graph,self.messages,self.passes)
@@ -68,7 +68,10 @@ class EditorPolicy(nn.Module):
         scores=torch.bmm(q,keys.transpose(1,2))/WIDTH**.5
         available=torch.arange(scores.shape[2],device=rep.device)[None,:]<(self.constants+steps[:,None])
         allowed=self.domain[chosen].gather(2,types[batch,None,:].expand(-1,self.arity,-1).long())
-        return ops,scores.masked_fill(~(allowed&available[:,None,:]),-1e4)
+        output=ops,scores.masked_fill(~(allowed&available[:,None,:]),-1e4)
+        if training_features:
+            return (*output,state,keys,available)
+        return output
 
 
 def propagate(original, graph, messages, passes):

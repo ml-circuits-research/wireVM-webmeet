@@ -64,7 +64,7 @@ def lexical_batches(count,epoch):
     rng.shuffle(batches)
     return batches
 
-def operation_loss(ops,target,operation_mask=None,alternatives=None):
+def operation_loss(ops,target,operation_mask=None,alternatives=None,remainder=None):
     exact=F.cross_entropy(ops,target,reduction='none')
     if operation_mask is None:return exact
     if alternatives is None:return exact*operation_mask
@@ -72,10 +72,14 @@ def operation_loss(ops,target,operation_mask=None,alternatives=None):
     # propose another observation or select the recorded next operation.
     values=ops.float()
     ids=torch.cat([target[:,None],alternatives[None].expand(len(target),-1)],dim=1)
-    marginal=values.logsumexp(dim=-1)-values.gather(1,ids).logsumexp(dim=-1)
+    permitted=values.gather(1,ids)
+    if remainder is not None:
+        rows,log_mass=remainder
+        permitted=permitted.index_add(0,rows,F.pad(log_mass,(1,0)))
+    marginal=values.logsumexp(dim=-1)-permitted.logsumexp(dim=-1)
     return torch.where(operation_mask.bool(),exact,marginal)
 
-def loss(model,b,weights,copy=False,operation_mask=None,alternatives=None):
+def loss(model,b,weights,copy=False,operation_mask=None,alternatives=None,prior_axes=None):
     encoding,ids,types,rows,labels=b
     if copy:
         vectors,terms,count=encoding
@@ -85,8 +89,15 @@ def loss(model,b,weights,copy=False,operation_mask=None,alternatives=None):
     else:
         table=model.embed(*encoding)
     ctx={'previous':labels[:,3:-1]} if hasattr(model,'previous') else {}
-    ops,slots=model(table,ids,types,rows,labels[:,1],labels[:,2],**ctx)
-    op=operation_loss(ops,labels[:,2],operation_mask,alternatives)
+    remainder=None
+    if prior_axes is None:
+        ops,slots=model(table,ids,types,rows,labels[:,1],labels[:,2],**ctx)
+    else:
+        from unused_axes import remaining
+        ops,slots,state,keys,available=model(table,ids,types,rows,labels[:,1],labels[:,2],
+                                             training_features=True,**ctx)
+        remainder=remaining(model,alternatives,prior_axes,state,keys,available,types[rows])
+    op=operation_loss(ops,labels[:,2],operation_mask,alternatives,remainder)
     arg=F.cross_entropy(slots.flatten(0,1),labels[:,3:].flatten(),ignore_index=-1,reduction='none').reshape(len(rows),-1)
     return ((op+arg.sum(1))*weights).mean()
 

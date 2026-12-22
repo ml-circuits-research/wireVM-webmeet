@@ -9,6 +9,8 @@ from wireVSS.training.memory import MemoryWireVSS
 
 OBSERVE={'tool.profile-infer','tool.profile-observe'}
 TABLE_SIZES={'tables8':8,'tables100':100,'repeated8':8,'pending8':8}
+BOUNDARY={'unused8','batch8','both8'}
+TABLE_SIZES.update(dict.fromkeys(BOUNDARY,8))
 TABLES=set(TABLE_SIZES)
 ARGUMENTS={'previous','constant'}
 PAIRED={'repeated','pending','repeated8','pending8'}
@@ -39,7 +41,7 @@ def load(mode,corpus):
                      for row,k in zip(controls,ids)]
     memory=[]
     arm=corpus if corpus in DEFINITIONS|HISTORIES else 'frozen'
-    replay='target' if corpus in ARGUMENTS else corpus
+    replay='target' if corpus in ARGUMENTS else 'tables8' if corpus in BOUNDARY else corpus
     with subprocess.Popen(['node',Path(__file__).with_name('encode.mjs'),mode,arm,replay],
                          stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True) as child:
         header=read(child)
@@ -77,12 +79,12 @@ def load(mode,corpus):
     assert np.all((memory>0)&(memory<arrays['lens']))
     return menu,arrays,memory,np.array(weights,np.float32),np.array(mask,np.float32),len(calls),header.get("tableShas",{})
 
-def order(epoch,n,turns):
+def order(epoch,n,turns,width_new=1):
     if turns==510:return lexical_batches(n,epoch)
     # The same batch schedule is used for all three world representations.
     rng=np.random.default_rng(731+epoch)
     groups=[]
-    for segment,width in [(np.arange(510),4),(np.arange(510,turns),1),(np.arange(turns,n),32)]:
+    for segment,width in [(np.arange(510),4),(np.arange(510,turns),width_new),(np.arange(turns,n),32)]:
         rng.shuffle(segment)
         groups.extend(segment[i:i+width] for i in range(0,len(segment),width))
     rng.shuffle(groups)
@@ -143,6 +145,10 @@ def fit(mode,corpus,context,folder,prepared,*,initialization=731):
     if corpus in PAIRED:
         params['detourControls']=4035
         params['detourPending']=corpus.startswith('pending')
+    width_new=4 if corpus in ('batch8','both8') else 1
+    if corpus in BOUNDARY:
+        params.update(newBatch=width_new,unusedAxisMass=corpus in ('unused8','both8'))
+    prior=None
     alternatives=None
     if corpus in MARGINAL:
         ids=[menu['ops'].index(op) for op in sorted(OBSERVE)]
@@ -150,6 +156,11 @@ def fit(mode,corpus,context,folder,prepared,*,initialization=731):
         alternatives=torch.tensor(ids,dtype=torch.long,device='cuda')
         params['marginalizedOperations']=params.pop('maskedOperations')
         params['alternatives']=sorted(OBSERVE)
+        if params.get('unusedAxisMass'):
+            import unused_axes
+            prior=unused_axes.prefixes(menu,arrays['gold'],ids,mask)
+            assert 0<len(prior)<=params['marginalizedOperations']
+            params['withEarlierAxes']=len(prior)
     print(name,params,flush=True)
     opt=torch.optim.AdamW([p for p in model.parameters() if p.requires_grad],lr=params['lr'])
     log=[]
@@ -157,7 +168,7 @@ def fit(mode,corpus,context,folder,prepared,*,initialization=731):
         total=0.
         num=0
         model.train()
-        for idx in order(epoch,len(batches.lens),turns):
+        for idx in order(epoch,len(batches.lens),turns,width_new):
             if corpus=='complete':
                 idx=idx[weights[batches.before[idx]]>0]
                 if not len(idx):continue
@@ -165,6 +176,7 @@ def fit(mode,corpus,context,folder,prepared,*,initialization=731):
             # A single update per original batch, including in the small
             # definition arms. Scale by decisions rather than utterances.
             width=params.get('microbatch',len(idx))
+            if width_new>1 and 510<=idx[0]<turns:width=1
             mass=int(batches.actions[idx].sum())
             for begin in range(0,len(idx),width):
                 sub=idx[begin:begin+width]
@@ -176,7 +188,8 @@ def fit(mode,corpus,context,folder,prepared,*,initialization=731):
                     assert (model.world_lengths<batch[4][:,1]).all()
                 with torch.autocast('cuda',dtype=torch.bfloat16):
                     value=loss(model,batch,torch.as_tensor(weights[off],device='cuda'),
-                               operation_mask=torch.as_tensor(mask[off],device='cuda'),alternatives=alternatives)
+                               operation_mask=torch.as_tensor(mask[off],device='cuda'),alternatives=alternatives,
+                               prior_axes=unused_axes.select(prior,off) if prior is not None else None)
                 if not torch.isfinite(value):raise RuntimeError('Nonfinite training loss')
                 (value if len(off)==mass else value*(len(off)/mass)).backward()
                 total+=float(value.detach())*len(off)
