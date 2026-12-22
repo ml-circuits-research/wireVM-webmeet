@@ -1,0 +1,1492 @@
+{
+  "alternatives": [
+    "components",
+    "goals95",
+    "joint93",
+    "overlap95",
+    "shared93"
+  ],
+  "flips": {
+    "gained": {
+      "alignment": {
+        "missed->aligned": 43,
+        "missed->both": 1,
+        "missed->extra": 2,
+        "missed->missed": 5
+      },
+      "alternatives": {
+        "components": 46,
+        "goals95": 33,
+        "joint93": 51,
+        "overlap95": 32,
+        "shared93": 44
+      },
+      "confirmedOnDifferentInput": 10,
+      "firstCall": {
+        "continuedFurther": 1,
+        "endedEarlier": 2,
+        "operation": 12,
+        "typedHints": 36
+      },
+      "firstEdit": {
+        "continuedFurther": 1,
+        "endedEarlier": 14,
+        "operation": 15,
+        "typedHints": 21
+      },
+      "firstProblem": {
+        "extra": 15,
+        "failed": 8,
+        "missing": 20,
+        "otherBoardMismatch": 7,
+        "wrongValue": 1
+      },
+      "losingAllEffects": 3,
+      "losingAnyRollback": 1,
+      "losingBoardExactButUnclean": 1,
+      "losingPartial": 10,
+      "losingUnresolvedLookup": 20,
+      "losingWholeRollback": 1,
+      "n": 51,
+      "sameWritesOnDifferentInput": 8,
+      "transition": {
+        "more": 51
+      },
+      "winningChangedCountMatchesEffects": 51,
+      "winningGuesses": 6,
+      "winningOverrides": 3
+    },
+    "lost": {
+      "alignment": {
+        "aligned->extra": 1,
+        "missed->aligned": 4,
+        "missed->missed": 1
+      },
+      "alternatives": {
+        "goals95": 1,
+        "overlap95": 1
+      },
+      "confirmedOnDifferentInput": 0,
+      "firstCall": {
+        "operation": 2,
+        "typedHints": 4
+      },
+      "firstEdit": {
+        "operation": 2,
+        "typedHints": 4
+      },
+      "firstProblem": {
+        "extra": 2,
+        "failed": 1,
+        "missing": 1,
+        "otherBoardMismatch": 1,
+        "wrongValue": 1
+      },
+      "losingAllEffects": 2,
+      "losingAnyRollback": 0,
+      "losingBoardExactButUnclean": 1,
+      "losingPartial": 1,
+      "losingUnresolvedLookup": 1,
+      "losingWholeRollback": 0,
+      "n": 6,
+      "sameWritesOnDifferentInput": 0,
+      "transition": {
+        "more": 6
+      },
+      "winningChangedCountMatchesEffects": 6,
+      "winningGuesses": 1,
+      "winningOverrides": 0
+    }
+  },
+  "groups": {
+    "controls": {
+      "byEffect": {
+        "arrow": {
+          "gained": 0,
+          "lost": 0,
+          "n": 14,
+          "neither": 3,
+          "new": 11,
+          "old": 11,
+          "retained": 11
+        },
+        "colour": {
+          "gained": 0,
+          "lost": 0,
+          "n": 14,
+          "neither": 3,
+          "new": 11,
+          "old": 11,
+          "retained": 11
+        },
+        "node": {
+          "gained": 0,
+          "lost": 0,
+          "n": 14,
+          "neither": 0,
+          "new": 14,
+          "old": 14,
+          "retained": 14
+        },
+        "rename": {
+          "gained": 0,
+          "lost": 0,
+          "n": 14,
+          "neither": 2,
+          "new": 12,
+          "old": 12,
+          "retained": 12
+        },
+        "size": {
+          "gained": 0,
+          "lost": 0,
+          "n": 14,
+          "neither": 4,
+          "new": 10,
+          "old": 10,
+          "retained": 10
+        }
+      },
+      "effects": {
+        "gained": 0,
+        "lost": 0,
+        "n": 70,
+        "neither": 12,
+        "new": 58,
+        "old": 58,
+        "retained": 58
+      },
+      "metrics": {
+        "aligned": {
+          "gained": 0,
+          "lost": 7,
+          "n": 100,
+          "neither": 0,
+          "new": 93,
+          "old": 100,
+          "retained": 93
+        },
+        "allEffects": {
+          "gained": 0,
+          "lost": 0,
+          "n": 70,
+          "neither": 12,
+          "new": 58,
+          "old": 58,
+          "retained": 58
+        },
+        "clean": {
+          "gained": 0,
+          "lost": 0,
+          "n": 100,
+          "neither": 5,
+          "new": 95,
+          "old": 95,
+          "retained": 95
+        },
+        "exact": {
+          "gained": 0,
+          "lost": 1,
+          "n": 100,
+          "neither": 20,
+          "new": 79,
+          "old": 80,
+          "retained": 79
+        },
+        "success": {
+          "gained": 0,
+          "lost": 1,
+          "n": 100,
+          "neither": 23,
+          "new": 76,
+          "old": 77,
+          "retained": 76,
+          "twoSidedP": 1.0
+        },
+        "unexpected": {
+          "gained": 1,
+          "lost": 0,
+          "n": 100,
+          "neither": 87,
+          "new": 13,
+          "old": 12,
+          "retained": 12
+        }
+      },
+      "new": {
+        "exactUnclean": 3,
+        "extra": 9,
+        "keptCuts": 9,
+        "missed": 0,
+        "partial": 2,
+        "requestedCuts": 0,
+        "rollback": 3,
+        "uninvoked": 0
+      },
+      "old": {
+        "exactUnclean": 3,
+        "extra": 0,
+        "keptCuts": 0,
+        "missed": 0,
+        "partial": 2,
+        "requestedCuts": 0,
+        "rollback": 3,
+        "uninvoked": 0
+      },
+      "sameCalls": 93,
+      "sameWrites": 99
+    },
+    "controls.none": {
+      "byEffect": {},
+      "effects": {
+        "gained": 0,
+        "lost": 0,
+        "n": 0,
+        "neither": 0,
+        "new": 0,
+        "old": 0,
+        "retained": 0
+      },
+      "metrics": {
+        "aligned": {
+          "gained": 0,
+          "lost": 3,
+          "n": 30,
+          "neither": 0,
+          "new": 27,
+          "old": 30,
+          "retained": 27
+        },
+        "allEffects": {
+          "gained": 0,
+          "lost": 0,
+          "n": 0,
+          "neither": 0,
+          "new": 0,
+          "old": 0,
+          "retained": 0
+        },
+        "clean": {
+          "gained": 0,
+          "lost": 0,
+          "n": 30,
+          "neither": 3,
+          "new": 27,
+          "old": 27,
+          "retained": 27
+        },
+        "exact": {
+          "gained": 0,
+          "lost": 0,
+          "n": 30,
+          "neither": 6,
+          "new": 24,
+          "old": 24,
+          "retained": 24
+        },
+        "success": {
+          "gained": 0,
+          "lost": 0,
+          "n": 30,
+          "neither": 9,
+          "new": 21,
+          "old": 21,
+          "retained": 21,
+          "twoSidedP": null
+        },
+        "unexpected": {
+          "gained": 0,
+          "lost": 0,
+          "n": 30,
+          "neither": 24,
+          "new": 6,
+          "old": 6,
+          "retained": 6
+        }
+      },
+      "new": {
+        "exactUnclean": 3,
+        "extra": 3,
+        "keptCuts": 3,
+        "missed": 0,
+        "partial": 1,
+        "requestedCuts": 0,
+        "rollback": 2,
+        "uninvoked": 0
+      },
+      "old": {
+        "exactUnclean": 3,
+        "extra": 0,
+        "keptCuts": 0,
+        "missed": 0,
+        "partial": 1,
+        "requestedCuts": 0,
+        "rollback": 2,
+        "uninvoked": 0
+      },
+      "sameCalls": 27,
+      "sameWrites": 30
+    },
+    "controls.one": {
+      "byEffect": {
+        "arrow": {
+          "gained": 0,
+          "lost": 0,
+          "n": 14,
+          "neither": 3,
+          "new": 11,
+          "old": 11,
+          "retained": 11
+        },
+        "colour": {
+          "gained": 0,
+          "lost": 0,
+          "n": 14,
+          "neither": 3,
+          "new": 11,
+          "old": 11,
+          "retained": 11
+        },
+        "node": {
+          "gained": 0,
+          "lost": 0,
+          "n": 14,
+          "neither": 0,
+          "new": 14,
+          "old": 14,
+          "retained": 14
+        },
+        "rename": {
+          "gained": 0,
+          "lost": 0,
+          "n": 14,
+          "neither": 2,
+          "new": 12,
+          "old": 12,
+          "retained": 12
+        },
+        "size": {
+          "gained": 0,
+          "lost": 0,
+          "n": 14,
+          "neither": 4,
+          "new": 10,
+          "old": 10,
+          "retained": 10
+        }
+      },
+      "effects": {
+        "gained": 0,
+        "lost": 0,
+        "n": 70,
+        "neither": 12,
+        "new": 58,
+        "old": 58,
+        "retained": 58
+      },
+      "metrics": {
+        "aligned": {
+          "gained": 0,
+          "lost": 4,
+          "n": 70,
+          "neither": 0,
+          "new": 66,
+          "old": 70,
+          "retained": 66
+        },
+        "allEffects": {
+          "gained": 0,
+          "lost": 0,
+          "n": 70,
+          "neither": 12,
+          "new": 58,
+          "old": 58,
+          "retained": 58
+        },
+        "clean": {
+          "gained": 0,
+          "lost": 0,
+          "n": 70,
+          "neither": 2,
+          "new": 68,
+          "old": 68,
+          "retained": 68
+        },
+        "exact": {
+          "gained": 0,
+          "lost": 1,
+          "n": 70,
+          "neither": 14,
+          "new": 55,
+          "old": 56,
+          "retained": 55
+        },
+        "success": {
+          "gained": 0,
+          "lost": 1,
+          "n": 70,
+          "neither": 14,
+          "new": 55,
+          "old": 56,
+          "retained": 55,
+          "twoSidedP": 1.0
+        },
+        "unexpected": {
+          "gained": 1,
+          "lost": 0,
+          "n": 70,
+          "neither": 63,
+          "new": 7,
+          "old": 6,
+          "retained": 6
+        }
+      },
+      "new": {
+        "exactUnclean": 0,
+        "extra": 6,
+        "keptCuts": 6,
+        "missed": 0,
+        "partial": 1,
+        "requestedCuts": 0,
+        "rollback": 1,
+        "uninvoked": 0
+      },
+      "old": {
+        "exactUnclean": 0,
+        "extra": 0,
+        "keptCuts": 0,
+        "missed": 0,
+        "partial": 1,
+        "requestedCuts": 0,
+        "rollback": 1,
+        "uninvoked": 0
+      },
+      "sameCalls": 66,
+      "sameWrites": 69
+    },
+    "dependent": {
+      "byEffect": {
+        "arrow": {
+          "gained": 43,
+          "lost": 0,
+          "n": 96,
+          "neither": 26,
+          "new": 70,
+          "old": 27,
+          "retained": 27
+        },
+        "colour": {
+          "gained": 20,
+          "lost": 2,
+          "n": 67,
+          "neither": 21,
+          "new": 44,
+          "old": 26,
+          "retained": 24
+        },
+        "node": {
+          "gained": 5,
+          "lost": 1,
+          "n": 40,
+          "neither": 2,
+          "new": 37,
+          "old": 33,
+          "retained": 32
+        },
+        "rename": {
+          "gained": 7,
+          "lost": 1,
+          "n": 35,
+          "neither": 7,
+          "new": 27,
+          "old": 21,
+          "retained": 20
+        },
+        "size": {
+          "gained": 9,
+          "lost": 0,
+          "n": 44,
+          "neither": 20,
+          "new": 24,
+          "old": 15,
+          "retained": 15
+        }
+      },
+      "effects": {
+        "gained": 84,
+        "lost": 4,
+        "n": 282,
+        "neither": 76,
+        "new": 202,
+        "old": 122,
+        "retained": 118
+      },
+      "metrics": {
+        "aligned": {
+          "gained": 57,
+          "lost": 0,
+          "n": 100,
+          "neither": 43,
+          "new": 57,
+          "old": 0,
+          "retained": 0
+        },
+        "allEffects": {
+          "gained": 34,
+          "lost": 1,
+          "n": 100,
+          "neither": 49,
+          "new": 50,
+          "old": 17,
+          "retained": 16
+        },
+        "clean": {
+          "gained": 8,
+          "lost": 5,
+          "n": 100,
+          "neither": 7,
+          "new": 88,
+          "old": 85,
+          "retained": 80
+        },
+        "exact": {
+          "gained": 34,
+          "lost": 1,
+          "n": 100,
+          "neither": 50,
+          "new": 49,
+          "old": 16,
+          "retained": 15
+        },
+        "success": {
+          "gained": 33,
+          "lost": 1,
+          "n": 100,
+          "neither": 51,
+          "new": 48,
+          "old": 16,
+          "retained": 15,
+          "twoSidedP": 4.0745362639427185e-09
+        },
+        "unexpected": {
+          "gained": 3,
+          "lost": 16,
+          "n": 100,
+          "neither": 70,
+          "new": 14,
+          "old": 27,
+          "retained": 11
+        }
+      },
+      "new": {
+        "exactUnclean": 1,
+        "extra": 5,
+        "keptCuts": 130,
+        "missed": 57,
+        "partial": 9,
+        "requestedCuts": 182,
+        "rollback": 3,
+        "uninvoked": 0
+      },
+      "old": {
+        "exactUnclean": 0,
+        "extra": 0,
+        "keptCuts": 0,
+        "missed": 182,
+        "partial": 13,
+        "requestedCuts": 182,
+        "rollback": 2,
+        "uninvoked": 0
+      },
+      "sameCalls": 32,
+      "sameWrites": 42
+    },
+    "independent": {
+      "byEffect": {
+        "arrow": {
+          "gained": 12,
+          "lost": 0,
+          "n": 59,
+          "neither": 13,
+          "new": 46,
+          "old": 34,
+          "retained": 34
+        },
+        "colour": {
+          "gained": 11,
+          "lost": 1,
+          "n": 62,
+          "neither": 8,
+          "new": 53,
+          "old": 43,
+          "retained": 42
+        },
+        "node": {
+          "gained": 9,
+          "lost": 1,
+          "n": 53,
+          "neither": 7,
+          "new": 45,
+          "old": 37,
+          "retained": 36
+        },
+        "rename": {
+          "gained": 14,
+          "lost": 4,
+          "n": 59,
+          "neither": 29,
+          "new": 26,
+          "old": 16,
+          "retained": 12
+        },
+        "size": {
+          "gained": 13,
+          "lost": 1,
+          "n": 59,
+          "neither": 25,
+          "new": 33,
+          "old": 21,
+          "retained": 20
+        }
+      },
+      "effects": {
+        "gained": 59,
+        "lost": 7,
+        "n": 292,
+        "neither": 82,
+        "new": 203,
+        "old": 151,
+        "retained": 144
+      },
+      "metrics": {
+        "aligned": {
+          "gained": 46,
+          "lost": 0,
+          "n": 100,
+          "neither": 54,
+          "new": 46,
+          "old": 0,
+          "retained": 0
+        },
+        "allEffects": {
+          "gained": 16,
+          "lost": 3,
+          "n": 100,
+          "neither": 53,
+          "new": 44,
+          "old": 31,
+          "retained": 28
+        },
+        "clean": {
+          "gained": 9,
+          "lost": 6,
+          "n": 100,
+          "neither": 9,
+          "new": 85,
+          "old": 82,
+          "retained": 76
+        },
+        "exact": {
+          "gained": 17,
+          "lost": 3,
+          "n": 100,
+          "neither": 53,
+          "new": 44,
+          "old": 30,
+          "retained": 27
+        },
+        "success": {
+          "gained": 18,
+          "lost": 4,
+          "n": 100,
+          "neither": 53,
+          "new": 43,
+          "old": 29,
+          "retained": 25,
+          "twoSidedP": 0.004343509674072266
+        },
+        "unexpected": {
+          "gained": 1,
+          "lost": 16,
+          "n": 100,
+          "neither": 74,
+          "new": 10,
+          "old": 25,
+          "retained": 9
+        }
+      },
+      "new": {
+        "exactUnclean": 1,
+        "extra": 2,
+        "keptCuts": 124,
+        "missed": 70,
+        "partial": 14,
+        "requestedCuts": 192,
+        "rollback": 2,
+        "uninvoked": 0
+      },
+      "old": {
+        "exactUnclean": 1,
+        "extra": 0,
+        "keptCuts": 0,
+        "missed": 192,
+        "partial": 13,
+        "requestedCuts": 192,
+        "rollback": 5,
+        "uninvoked": 0
+      },
+      "sameCalls": 46,
+      "sameWrites": 50
+    },
+    "matchedCoordinateWidths": {
+      "byEffect": {
+        "arrow": {
+          "gained": 55,
+          "lost": 0,
+          "n": 169,
+          "neither": 42,
+          "new": 127,
+          "old": 72,
+          "retained": 72
+        },
+        "colour": {
+          "gained": 31,
+          "lost": 2,
+          "n": 141,
+          "neither": 32,
+          "new": 107,
+          "old": 78,
+          "retained": 76
+        },
+        "node": {
+          "gained": 14,
+          "lost": 2,
+          "n": 107,
+          "neither": 9,
+          "new": 96,
+          "old": 84,
+          "retained": 82
+        },
+        "rename": {
+          "gained": 21,
+          "lost": 5,
+          "n": 106,
+          "neither": 37,
+          "new": 64,
+          "old": 48,
+          "retained": 43
+        },
+        "size": {
+          "gained": 22,
+          "lost": 1,
+          "n": 116,
+          "neither": 48,
+          "new": 67,
+          "old": 46,
+          "retained": 45
+        }
+      },
+      "effects": {
+        "gained": 143,
+        "lost": 10,
+        "n": 639,
+        "neither": 168,
+        "new": 461,
+        "old": 328,
+        "retained": 318
+      },
+      "metrics": {
+        "aligned": {
+          "gained": 102,
+          "lost": 7,
+          "n": 298,
+          "neither": 96,
+          "new": 195,
+          "old": 100,
+          "retained": 93
+        },
+        "allEffects": {
+          "gained": 50,
+          "lost": 4,
+          "n": 268,
+          "neither": 113,
+          "new": 151,
+          "old": 105,
+          "retained": 101
+        },
+        "clean": {
+          "gained": 17,
+          "lost": 11,
+          "n": 298,
+          "neither": 21,
+          "new": 266,
+          "old": 260,
+          "retained": 249
+        },
+        "exact": {
+          "gained": 51,
+          "lost": 5,
+          "n": 298,
+          "neither": 122,
+          "new": 171,
+          "old": 125,
+          "retained": 120
+        },
+        "success": {
+          "gained": 51,
+          "lost": 6,
+          "n": 298,
+          "neither": 126,
+          "new": 166,
+          "old": 121,
+          "retained": 115,
+          "twoSidedP": 5.676193126635809e-10
+        },
+        "unexpected": {
+          "gained": 5,
+          "lost": 32,
+          "n": 298,
+          "neither": 229,
+          "new": 37,
+          "old": 64,
+          "retained": 32
+        }
+      },
+      "new": {
+        "exactUnclean": 5,
+        "extra": 16,
+        "keptCuts": 261,
+        "missed": 126,
+        "partial": 25,
+        "requestedCuts": 371,
+        "rollback": 8,
+        "uninvoked": 0
+      },
+      "old": {
+        "exactUnclean": 4,
+        "extra": 0,
+        "keptCuts": 0,
+        "missed": 371,
+        "partial": 28,
+        "requestedCuts": 371,
+        "rollback": 10,
+        "uninvoked": 0
+      },
+      "sameCalls": 171,
+      "sameWrites": 191
+    },
+    "projection.identical": {
+      "byEffect": {
+        "arrow": {
+          "gained": 0,
+          "lost": 0,
+          "n": 48,
+          "neither": 23,
+          "new": 25,
+          "old": 25,
+          "retained": 25
+        },
+        "colour": {
+          "gained": 0,
+          "lost": 0,
+          "n": 57,
+          "neither": 21,
+          "new": 36,
+          "old": 36,
+          "retained": 36
+        },
+        "node": {
+          "gained": 0,
+          "lost": 0,
+          "n": 36,
+          "neither": 7,
+          "new": 29,
+          "old": 29,
+          "retained": 29
+        },
+        "rename": {
+          "gained": 0,
+          "lost": 0,
+          "n": 37,
+          "neither": 18,
+          "new": 19,
+          "old": 19,
+          "retained": 19
+        },
+        "size": {
+          "gained": 0,
+          "lost": 0,
+          "n": 41,
+          "neither": 24,
+          "new": 17,
+          "old": 17,
+          "retained": 17
+        }
+      },
+      "effects": {
+        "gained": 0,
+        "lost": 0,
+        "n": 219,
+        "neither": 93,
+        "new": 126,
+        "old": 126,
+        "retained": 126
+      },
+      "metrics": {
+        "aligned": {
+          "gained": 0,
+          "lost": 0,
+          "n": 155,
+          "neither": 62,
+          "new": 93,
+          "old": 93,
+          "retained": 93
+        },
+        "allEffects": {
+          "gained": 0,
+          "lost": 0,
+          "n": 128,
+          "neither": 56,
+          "new": 72,
+          "old": 72,
+          "retained": 72
+        },
+        "clean": {
+          "gained": 0,
+          "lost": 0,
+          "n": 155,
+          "neither": 12,
+          "new": 143,
+          "old": 143,
+          "retained": 143
+        },
+        "exact": {
+          "gained": 0,
+          "lost": 0,
+          "n": 155,
+          "neither": 63,
+          "new": 92,
+          "old": 92,
+          "retained": 92
+        },
+        "success": {
+          "gained": 0,
+          "lost": 0,
+          "n": 155,
+          "neither": 66,
+          "new": 89,
+          "old": 89,
+          "retained": 89,
+          "twoSidedP": null
+        },
+        "unexpected": {
+          "gained": 0,
+          "lost": 0,
+          "n": 155,
+          "neither": 135,
+          "new": 20,
+          "old": 20,
+          "retained": 20
+        }
+      },
+      "new": {
+        "exactUnclean": 3,
+        "extra": 0,
+        "keptCuts": 0,
+        "missed": 91,
+        "partial": 7,
+        "requestedCuts": 91,
+        "rollback": 5,
+        "uninvoked": 0
+      },
+      "old": {
+        "exactUnclean": 3,
+        "extra": 0,
+        "keptCuts": 0,
+        "missed": 91,
+        "partial": 7,
+        "requestedCuts": 91,
+        "rollback": 5,
+        "uninvoked": 0
+      },
+      "sameCalls": 155,
+      "sameWrites": 155
+    },
+    "projection.more": {
+      "byEffect": {
+        "arrow": {
+          "gained": 55,
+          "lost": 0,
+          "n": 121,
+          "neither": 19,
+          "new": 102,
+          "old": 47,
+          "retained": 47
+        },
+        "colour": {
+          "gained": 31,
+          "lost": 3,
+          "n": 86,
+          "neither": 11,
+          "new": 72,
+          "old": 44,
+          "retained": 41
+        },
+        "node": {
+          "gained": 14,
+          "lost": 2,
+          "n": 71,
+          "neither": 2,
+          "new": 67,
+          "old": 55,
+          "retained": 53
+        },
+        "rename": {
+          "gained": 21,
+          "lost": 5,
+          "n": 71,
+          "neither": 20,
+          "new": 46,
+          "old": 30,
+          "retained": 25
+        },
+        "size": {
+          "gained": 22,
+          "lost": 1,
+          "n": 76,
+          "neither": 25,
+          "new": 50,
+          "old": 29,
+          "retained": 28
+        }
+      },
+      "effects": {
+        "gained": 143,
+        "lost": 11,
+        "n": 425,
+        "neither": 77,
+        "new": 337,
+        "old": 205,
+        "retained": 194
+      },
+      "metrics": {
+        "aligned": {
+          "gained": 103,
+          "lost": 7,
+          "n": 145,
+          "neither": 35,
+          "new": 103,
+          "old": 7,
+          "retained": 0
+        },
+        "allEffects": {
+          "gained": 50,
+          "lost": 4,
+          "n": 142,
+          "neither": 58,
+          "new": 80,
+          "old": 34,
+          "retained": 30
+        },
+        "clean": {
+          "gained": 17,
+          "lost": 11,
+          "n": 145,
+          "neither": 9,
+          "new": 125,
+          "old": 119,
+          "retained": 108
+        },
+        "exact": {
+          "gained": 51,
+          "lost": 5,
+          "n": 145,
+          "neither": 60,
+          "new": 80,
+          "old": 34,
+          "retained": 29
+        },
+        "success": {
+          "gained": 51,
+          "lost": 6,
+          "n": 145,
+          "neither": 61,
+          "new": 78,
+          "old": 33,
+          "retained": 27,
+          "twoSidedP": 5.676193126635809e-10
+        },
+        "unexpected": {
+          "gained": 5,
+          "lost": 32,
+          "n": 145,
+          "neither": 96,
+          "new": 17,
+          "old": 44,
+          "retained": 12
+        }
+      },
+      "new": {
+        "exactUnclean": 2,
+        "extra": 16,
+        "keptCuts": 263,
+        "missed": 36,
+        "partial": 18,
+        "requestedCuts": 283,
+        "rollback": 3,
+        "uninvoked": 0
+      },
+      "old": {
+        "exactUnclean": 1,
+        "extra": 0,
+        "keptCuts": 0,
+        "missed": 283,
+        "partial": 21,
+        "requestedCuts": 283,
+        "rollback": 5,
+        "uninvoked": 0
+      },
+      "sameCalls": 16,
+      "sameWrites": 36
+    }
+  },
+  "internal": {
+    "boundary92": {
+      "boundaries": 13547,
+      "correct": 12864,
+      "correctKeep": 1220,
+      "correctSplit": 11644,
+      "epoch": 16,
+      "exactMessages": 7069,
+      "extra": 143,
+      "familyLoss": 0.2006605863571167,
+      "messages": 7705,
+      "missed": 540,
+      "n": 13547,
+      "weights": "d16d359fa8569e2b86201633a0e8dcba3a66e1eb3d1d42e3d782c33843ee5dde"
+    },
+    "goals95": {
+      "boundaries": 13547,
+      "correct": 13501,
+      "epoch": 16,
+      "exactMessages": 7659,
+      "extra": 20,
+      "familyLoss": 0.04257333278656006,
+      "messages": 7705,
+      "missed": 26,
+      "weights": "e1bbe0a70f271276d61e9208b5f4513fd229de4d0f77982ac5626582cbae175c"
+    }
+  },
+  "new": "boundary92",
+  "old": "intact",
+  "raw": "3e05efa79dde76f997a074dfeec5da0e8b1dd1e8da4f4a7eca56a2dd8da072ff",
+  "reader": {
+    "bundle": "0ebcc5f74057f06b59b13b179a419dd2e52aab478b070652a4f1ce0e428cd93e",
+    "model": "23342f01014c631b3e9fc6275711ea44344f70e47f6b5e6bf7aa76facdc66f1c"
+  },
+  "scope": "Seen development. Outcomes are frozen. Structural cuts reconstructed by worker. The first differing call in a successful trace is diagnostic, not a gold program.",
+  "sourceDelta": {
+    "added": [
+      "models/common/editor-execution.mjs",
+      "models/common/exchanges.mjs",
+      "models/common/training/translate.mjs",
+      "tests/lineage/simulation/boundary92/fit.json",
+      "tests/lineage/simulation/boundary92/inputs.json",
+      "tests/lineage/simulation/boundary92/weights.json",
+      "tools/simulation/boundary92/features.mjs",
+      "tools/simulation/boundary92/project.mjs",
+      "tools/simulation/boundary92/scorer.mjs",
+      "wireVMTools/diagram/lookup.mjs",
+      "wireVMTools/diagram/parameters/book.mjs",
+      "wireVMTools/diagram/parameters/references.mjs",
+      "wireVMTools/diagram/parameters/scope.mjs"
+    ],
+    "changed": {},
+    "conditions": [
+      null,
+      "input4"
+    ],
+    "modes": [
+      null,
+      "wireVSS"
+    ],
+    "removed": [],
+    "rules": [
+      [
+        "arrow",
+        "name",
+        "property",
+        "size"
+      ],
+      [
+        "arrow",
+        "name",
+        "property",
+        "size"
+      ]
+    ],
+    "runners": [
+      "4362c9731ec3d9cedd8304a1a635b3f1b385ebd077f2e8e1dcc22cf36fe4e066",
+      "c61bd1c67a2c4563ccc0049690e994f3f352f3b94e825845d53b59df088d49c8"
+    ]
+  },
+  "sources": {
+    "blend86/boundary92/controls": {
+      "archived": "da9fe1a705b00611b198b95750018ad3816a6e3092c7b757e5975d6b9464b45f",
+      "header": "38d01d899659c75bb698bddde3d796b6dc8463a99288face6161a22842b336bc",
+      "raw": "f1d195e9aadf5053c7b5ce033a99ecb8931d500965fb7bdc8d450b6818a41f80"
+    },
+    "blend86/boundary92/dependent": {
+      "archived": "3403669b44c211a02f197166b1daf5aef3e9e14ce14c94ad0e39ebd2c1ab155b",
+      "header": "d39a31cd134f3fda590d2f94950343d33d0d96090894a846158673979c1d4ce3",
+      "raw": "28226112228387c9c9abc5c996660869c0c17e2319cfe36bee4d2e493bf8c416"
+    },
+    "blend86/boundary92/independent": {
+      "archived": "bba9fea098efd84c93c9a7bf2c24c6b5844d7b9ebdf06fa8e865c2e4b4f69d3e",
+      "header": "a8826123763eede00fe72b1ecfd556fa6559faff8d18f53816375f39a0775ee6",
+      "raw": "d7b4c576989d6ef603bbb0c5de3d443701cb592f6e4daa775226172110d0085b"
+    },
+    "blend86/components/controls": {
+      "archived": "9be87f9b0a332f4b1882e9d58a92e24020cbe3f9feab097fa8792da805d905bf",
+      "header": "8eca9a6f54f468be7e31e4d53e040d55e8e5e7fa74df8f6e6eaa3b5cd84b2eb6",
+      "raw": "c1abd83638c53c4d85ba06bbdf504e042ec18ec4d0d5758391bd858fa00741ac"
+    },
+    "blend86/components/dependent": {
+      "archived": "4ddf2899bbe607531bee11f182c490810a249f0d2e41ecc8356b10dc32fd7e79",
+      "header": "41ff3f38a50f3f88c274d2ded11da0dccc6d980a3fb10e835b88935315770ec1",
+      "raw": "10ecbe7ff86521bbe288ef04d4f5146f48c610ac66b8fc258c7420ea0aa504f3"
+    },
+    "blend86/components/independent": {
+      "archived": "c70a815b8a79a26efd276272406f40e3be8684b2daea794d11dda4c5c1165bcb",
+      "header": "fe0d125d0a95352c3b50b9c4b522c31410bfd367584e332ac23d864ba3d4b45d",
+      "raw": "3f6f7f613fcda6cad056e7eae3cf7320e1baec692c3649c598ba73e0496a55af"
+    },
+    "blend86/goals95/controls": {
+      "archived": "0a48c88b497e5e5ddbda2facad4ea51d517aacdbc36bee225e7717a902a15612",
+      "header": "4c1100031a121e80cf74df99c49ee2d30d15f0a86f8db2c4d5429713dbb06bac",
+      "raw": "795df4dc8d4ad34a75c5dac3c1b7c49c5813269da261b8b6f4ed4491776cc6aa"
+    },
+    "blend86/goals95/dependent": {
+      "archived": "f627c8734f80f0f914f85ee37a1f2bcdfa3c2b824b3b05609054cb742661042a",
+      "header": "4d786c74c3ab827a9b86e3fc9b83096e4ad1bdae1511f0f74729eaadf2599a17",
+      "raw": "76a28b26e24080022397b38a7ba583adc2403aa7e5b9355fa3c9d0c08cb6e6ac"
+    },
+    "blend86/goals95/independent": {
+      "archived": "2ce2eee108a4aa65b31c6218172e0d16fe42748b6842231282116ddce74efe96",
+      "header": "0fd80745bf33d648cd40f91f20771f53276931a33e2c12612ab39ac1958049ea",
+      "raw": "675c778a617d24bc6750843121c17d9400a18c7491abe2eb659547e00b05a1de"
+    },
+    "blend86/intact/controls": {
+      "archived": "9f74cfb8daeaff3c6d437dbaa5a560693b27b88f675dcfe8a97e72164e624055",
+      "header": "16ad308e869ffc921496ed2856e0c10821b08b98dfa7f915c18d2823446c97b7",
+      "raw": "c972a6dfc2f359e3a83b5543142c95f854d577dedea8c2aa62eb1086d201e000"
+    },
+    "blend86/intact/dependent": {
+      "archived": "7c3288be3cee6082fa30eeb3b33a9569b2be2459abe1622a5f6d2edd0f169447",
+      "header": "da38e44d47c51a1acf35e6426fb74e50046313cda6218a18f766d7a8ef2db32f",
+      "raw": "7b71acd0049e57c8a57f798740b7937f6a460cd3d4cf00e0633eb00c6acfebf0"
+    },
+    "blend86/intact/independent": {
+      "archived": "7d924e4f010d3c15bfa959c2b0ebce177b032d56790468e402b350ba3dd866e6",
+      "header": "958862d73c12b1f5e4a08ecc3479c745027bd90d2f03ff520958e2ff79384761",
+      "raw": "5efe1c06362bcd3b845e7f15cbe6fcfb9526cd8f0b9a8d30fd6148d5429aea92"
+    },
+    "blend86/joint93/controls": {
+      "archived": "04534686a51b3ef0608340464b934de50787e7d8a62e70e46f4654d29d094e69",
+      "header": "96faf835e376b2c8e74afa2ad22f841727305d36f0810cf4728775487bbee7c9",
+      "raw": "24647fe9c302fdcdeb5ef98387701c646e9e01b50d69c1da289a2aa89510d5f3"
+    },
+    "blend86/joint93/dependent": {
+      "archived": "827bf6e05e9e873288a8e73397b89f93c14dc8d5dfe4b6acf93b778688401421",
+      "header": "093f924738577d00a64acd9e6354753949bddfcb2dc43f5b2d25419a70b0a3a9",
+      "raw": "66534451c4d35cd3940646b10c2f3e34573268a59614cdf9dd8e952d074b682f"
+    },
+    "blend86/joint93/independent": {
+      "archived": "65e94284c1dfda800ab9d839beee8fe718a9a7d0f039913dd42f611158ed3df1",
+      "header": "acb7182efb37d3cc474005cabf7b60ab6253dd9d9a132e84f833dc0c53ef44a1",
+      "raw": "b79f2733fc67df97a1bfdb75f248ec7cd413137153684ba2ab03aead0d2b983f"
+    },
+    "blend86/overlap95/controls": {
+      "archived": "71af42706de117b4d2b3e42c5794b0acbc3f7ad33a802d8427bdbc4b19300b34",
+      "header": "22a5f3808daea313ab4b263688323e4b102c10d41abdd43bdab1dbd9c9cabbf7",
+      "raw": "37373174c81a10e6ad3858dcf981911dd4250232e3b88f656c4ffc084cad76ed"
+    },
+    "blend86/overlap95/dependent": {
+      "archived": "e9d93de72d2710fcb6cf1305d9b3be11265630c63ba92f96bf3c519743caa923",
+      "header": "4d766378da67082c0b20fa7d226df08da74c8575623c08c870c6e1bde419bc05",
+      "raw": "53c845f03fd1277eb35bd1a6e443b5073fb3d5c57f2a245fa757fbe20e9c861a"
+    },
+    "blend86/overlap95/independent": {
+      "archived": "55c63c54294b28c7b0332a09d7f098cd652291a1c0d90bf62caa5093e931e210",
+      "header": "82022ad876ad7d61c7c318503dd4466ff0d005116d695e6f19e690e716f784f4",
+      "raw": "8a8907cd4239fa95eb0c5459e457bdb2a67a49281f3c7b3102e1cbf16df54415"
+    },
+    "blend86/shared93/controls": {
+      "archived": "80d623d99267230c1e81e99b3cd23180fc6b26d7cef17e15a7ea211a1955721a",
+      "header": "9e0a3be659af5b88d665f26c3245eb8547b280dd026acc62615ac04bd3900c72",
+      "raw": "2393999451a2fdaa14d9c5752884366f0e85919321c865c790f6340d833ad45a"
+    },
+    "blend86/shared93/dependent": {
+      "archived": "e067ad79747a694eb23332c432b02c487b37f8e21106467ec6f5aaea033e064e",
+      "header": "59b11e52048f003d43a476e5379540f624e49d52a84fa2ca2990f25a9a9ae431",
+      "raw": "d2591c816121c35dc58e84ec154b8cb9c69a6a6fa2fc69dd943828d7f14abe43"
+    },
+    "blend86/shared93/independent": {
+      "archived": "0b61d15baaaf993eca9a335155ed282f40fee79cbae0b66e8734cd86ace21a20",
+      "header": "91eb27a8d54e5fed3c5342662c31f16ce2e215336e243289082ef8aba387f491",
+      "raw": "888cc7d7a576c90919bfb823d1595c30409beb569d8825a995b0e7fb7a43ca80"
+    },
+    "cuts": {
+      "archived": "65111548c33cf57bbcfc0a28c79493980096892d9f8c4e2fbe886513d28c52c4",
+      "header": "850cd215e9ca76becbf465438cf284ad3e9082e9a689a2482192ab7ab373c703",
+      "raw": "05e0f2bb1592d53d1127b4e78ccfe4b640813636ca5e339b5b422864ae90efef"
+    },
+    "fit/boundary92": "6a131ff8157e1066ca85edf592b90b7d6abafbc8820aae7693d7bb8ff562077a",
+    "fit/goals95": "7c96040176f3cb1c7a126b4bbeb41689bb671c7542d59463b2a7ac14c7826e72",
+    "implementation": "28adfd0556947cbf1c1d125bfd17ddca92cc2fa5b31398139debe23eb41ef385",
+    "structure": {
+      "archived": "14cac4fe669c87e7128f338027e9fb0e74d0da32037be8b393ef5f82e0f59619",
+      "header": "f118a851edddbe5a0de61ed181d1917702d083f6a787384f396cdf3f9e7f694d",
+      "raw": "701174e357ad9420c5c09e4db985c53894c768aa5bf43169319e4f5c4ab05320"
+    }
+  },
+  "stage": "blend86",
+  "totals": {
+    "byEffect": {
+      "arrow": {
+        "gained": 55,
+        "lost": 0,
+        "n": 169,
+        "neither": 42,
+        "new": 127,
+        "old": 72,
+        "retained": 72
+      },
+      "colour": {
+        "gained": 31,
+        "lost": 3,
+        "n": 143,
+        "neither": 32,
+        "new": 108,
+        "old": 80,
+        "retained": 77
+      },
+      "node": {
+        "gained": 14,
+        "lost": 2,
+        "n": 107,
+        "neither": 9,
+        "new": 96,
+        "old": 84,
+        "retained": 82
+      },
+      "rename": {
+        "gained": 21,
+        "lost": 5,
+        "n": 108,
+        "neither": 38,
+        "new": 65,
+        "old": 49,
+        "retained": 44
+      },
+      "size": {
+        "gained": 22,
+        "lost": 1,
+        "n": 117,
+        "neither": 49,
+        "new": 67,
+        "old": 46,
+        "retained": 45
+      }
+    },
+    "effects": {
+      "gained": 143,
+      "lost": 11,
+      "n": 644,
+      "neither": 170,
+      "new": 463,
+      "old": 331,
+      "retained": 320
+    },
+    "metrics": {
+      "aligned": {
+        "gained": 103,
+        "lost": 7,
+        "n": 300,
+        "neither": 97,
+        "new": 196,
+        "old": 100,
+        "retained": 93
+      },
+      "allEffects": {
+        "gained": 50,
+        "lost": 4,
+        "n": 270,
+        "neither": 114,
+        "new": 152,
+        "old": 106,
+        "retained": 102
+      },
+      "clean": {
+        "gained": 17,
+        "lost": 11,
+        "n": 300,
+        "neither": 21,
+        "new": 268,
+        "old": 262,
+        "retained": 251
+      },
+      "exact": {
+        "gained": 51,
+        "lost": 5,
+        "n": 300,
+        "neither": 123,
+        "new": 172,
+        "old": 126,
+        "retained": 121
+      },
+      "success": {
+        "gained": 51,
+        "lost": 6,
+        "n": 300,
+        "neither": 127,
+        "new": 167,
+        "old": 122,
+        "retained": 116,
+        "twoSidedP": 5.676193126635809e-10
+      },
+      "unexpected": {
+        "gained": 5,
+        "lost": 32,
+        "n": 300,
+        "neither": 231,
+        "new": 37,
+        "old": 64,
+        "retained": 32
+      }
+    },
+    "new": {
+      "exactUnclean": 5,
+      "extra": 16,
+      "keptCuts": 263,
+      "missed": 127,
+      "partial": 25,
+      "requestedCuts": 374,
+      "rollback": 8,
+      "uninvoked": 0
+    },
+    "old": {
+      "exactUnclean": 4,
+      "extra": 0,
+      "keptCuts": 0,
+      "missed": 374,
+      "partial": 28,
+      "requestedCuts": 374,
+      "rollback": 10,
+      "uninvoked": 0
+    },
+    "sameCalls": 171,
+    "sameWrites": 191
+  },
+  "weights": "acdc41676d8abe9d8d7cc6b1192d003e8c325727df5829ad7e1ca92201ab16a9"
+}

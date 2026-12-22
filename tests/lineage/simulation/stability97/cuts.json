@@ -1,0 +1,63 @@
+{
+  "purpose": "Reconstructed SOP cuts only. Applied group hashes include coordinate order. Never an editor score.",
+  "aliases": {
+    "intact": "intact93",
+    "components": "common93",
+    "shared93": "shared93",
+    "boundary92": "joint93",
+    "joint93": "joint93",
+    "goals95": "goals95",
+    "overlap95": "overlap95"
+  },
+  "sources": {
+    "models/common/circuits.mjs": "ec6155cf801cf923dc20c3e8032320eed6c515e318d3283f01cf6c727f9f3700",
+    "models/common/encoder.mjs": "c5df834b165f8c8b4458354b643bcc1e71028bd52b6e29e0c6b23466d1b94351",
+    "models/common/shared-syntax.mjs": "0a23a39c23b9aae19e3d0a47df31fff1f422e8cd14bb958f56cfb43004ef90ac",
+    "models/common/training/translate.mjs": "c88d308ac56b110fcb08ac8983b3586184097eedc55e18f3004ab3a7b87c37d9",
+    "tests/lineage/simulation/boundary92/fit.json": "6a131ff8157e1066ca85edf592b90b7d6abafbc8820aae7693d7bb8ff562077a",
+    "tests/lineage/simulation/boundary92/inputs.json": "a78ada291ea89591693049d09127bb4a4b4eed39f077cd69588891eb8a9b55ca",
+    "tests/lineage/simulation/boundary92/weights.json": "d16d359fa8569e2b86201633a0e8dcba3a66e1eb3d1d42e3d782c33843ee5dde",
+    "tests/lineage/simulation/goals95/fit.json": "7c96040176f3cb1c7a126b4bbeb41689bb671c7542d59463b2a7ac14c7826e72",
+    "tests/lineage/simulation/goals95/inputs.json": "43e53f56d0ed59f8bfece992006d384b0a4c5f2116b8ecfa51af49fef7bb16bb",
+    "tests/lineage/simulation/goals95/weights.json": "e1bbe0a70f271276d61e9208b5f4513fd229de4d0f77982ac5626582cbae175c",
+    "tools/simulation/boundary92/features.mjs": "9d126bcd4408e2c4fda64f8424f7fe0fbba029fd78c29c9235dbc4a5cd195b1a",
+    "tools/simulation/boundary92/project.mjs": "067952d9d4601c8bcaa3d17ffb006055ce854ba8d570e53e62934e93efeb4f22",
+    "tools/simulation/boundary92/scorer.mjs": "4cf167a5a1fb03df394cd154ba94c49c299c673b84273a1d87f34a6d30c5e98e",
+    "tools/simulation/goals95/collect.mjs": "56550077a194a05c202bbe457761f7b766b9fb3517c41f11b72dc4771ace23cc",
+    "tools/simulation/goals95/features.mjs": "170ee6e26e0e2032d0320c01f45d3b26957f2314d2b866725714f61d6875c90a",
+    "tools/simulation/goals95/project.mjs": "d717dbcc93bf6994457e00d2594a3cdf2bb85980c89ffabe703d19c243a61363",
+    "tools/simulation/goals95/scorer.mjs": "78653eedb727ff6800398af7540be2047bd3fb10a113053126cd9f3e51b198fa",
+    "tools/simulation/shared93/project.mjs": "d80a811d26159253f93de7fdaf010ab90401bbaa5bbb8ae96a08065a57443bd3",
+    "tools/simulation/shared93/variants.mjs": "7f4eb49b057b1d0edb8b557966527724692ab37f01a5b2b8836c680a71bc12fd",
+    "tools/simulation/stability97/map.mjs": "3af50e5830e2e121d990bba4dac096ae38b07f95136f64aeebe0b99fb9231b24",
+    "wireVMTools/common/wires.mjs": "4f36b8fcf5adab58333347e9ec5e88c50cb831bbd86663e805eab7cb16f32016"
+  },
+  "readings": {
+    "independent": {
+      "reader": {
+        "model": "23342f01014c631b3e9fc6275711ea44344f70e47f6b5e6bf7aa76facdc66f1c",
+        "bundle": "0ebcc5f74057f06b59b13b179a419dd2e52aab478b070652a4f1ce0e428cd93e"
+      },
+      "cases": "90e51e95f730c98a01740dc5de6f724fc1e048c6fb05db4f436dac3b373eadf5",
+      "raw": "6cee1650f96de98b85a580c5be3efbcc37c143b9d40f3d9047793ad627f5da01"
+    },
+    "dependent": {
+      "reader": {
+        "model": "23342f01014c631b3e9fc6275711ea44344f70e47f6b5e6bf7aa76facdc66f1c",
+        "bundle": "0ebcc5f74057f06b59b13b179a419dd2e52aab478b070652a4f1ce0e428cd93e"
+      },
+      "cases": "9990d828ac1e85f98533756362053b0687292fdf582637b91cf805abd2105f5d",
+      "raw": "4f8d3002adc509d5e8736a8dff5167a736e266f86c03690bc1e4caf98030c5e0"
+    },
+    "controls": {
+      "reader": {
+        "model": "23342f01014c631b3e9fc6275711ea44344f70e47f6b5e6bf7aa76facdc66f1c",
+        "bundle": "0ebcc5f74057f06b59b13b179a419dd2e52aab478b070652a4f1ce0e428cd93e"
+      },
+      "cases": "3714be080332a739b653b17823539f03568a69f93d1b9336278632a134531921",
+      "raw": "b44daf0da67cf4b335e1e5ae383a8a8d116d0c3d01ba3e9d585a009843b27073"
+    }
+  },
+  "n": 300,
+  "raw": "05e0f2bb1592d53d1127b4e78ccfe4b640813636ca5e339b5b422864ae90efef"
+}
