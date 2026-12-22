@@ -1,5 +1,50 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 17:03 · Ambele modele sunt antrenate și verificate
+
+**Versiunea curentă este trunk59 pentru ambele modele.** Am continuat din relabel54. Am păstrat căutarea permisivă, întrebările și refuzurile de profil, starea lumii, cererea curentă și istoricul cererilor și răspunsurilor. Am unit corecțiile de desen, starea reală de început, numele formate din mai multe cuvinte în același fir nominal și scorarea învățată pe ponderile rezultate. [Verificarea arhivelor](tests/lineage/simulation/trunk59/audit.json) confirmă aceleași loturi și ordine, trei treceri peste 131.488 de exemple, apoi 9.519 etichete de scor. Aceste etichete se pot suprapune cu exemplele primei etape.
+
+**Mai avem de integrat.** Corecția nouă din soplang-nlu a venit după antrenare. Pregătim formulările Opus și SOL pentru comenzi cu până la patru modificări independente și referirea prin pronume la obiectul despre care tocmai s-a vorbit. Două operații secundare de relații nu au exemple în această rundă. Cele șapte corecții neconfirmate și 2.502 încercări de recuperare eșuate sunt păstrate în [registrul cu motive](https://github.com/ml-circuits-research/sop-llm-dataset/blob/da8ac354/datasets/common/simulation/batches/relabel57/manifest.json). [Demo-ul public](https://github.com/ml-circuits-research/nlu-demo/blob/89fde057/docs/model-comparison/webmeet.json) rămâne la joint100 până la evaluarea independentă.
+
+### Rezultate pe exemple cunoscute
+
+Fiecare model a decis singur. Tabelul arată numărul de reușite înainte și după antrenare pe aceleași exemple de dezvoltare. [Raportul calculat din fișierele brute](https://github.com/ml-circuits-research/nlu-demo/blob/89fde057/benchmarks/webmeet/results/context/mass38/trunk59.json) separă profilul, desenul și cunoașterea.
+
+| Ce verificăm | wireVSS | toolVSS |
+|---|---:|---:|
+| Direcția corectă pe axa întrebării, cu schimbul anterior, din 91 | 49 → 56 | 40 → 54 |
+| După o întrerupere prin desen, din 91 | 54 → 50 | 34 → 52 |
+| Răspunsuri fără informații pe care le-a punctat greșit, din 13 | 11 → 13 | 11 → 12 |
+| Desene scurte corecte, din 300 | 204 → 207 | 155 → 145 |
+| Alte nume și formulări, din 144 | 58 → 71 | 59 → 56 |
+| Dintre acestea, două cerințe rezolvate integral, din 42 | 10 → 12 | 10 → 7 |
+| Dintre acestea, trei cerințe rezolvate integral, din 30 | 1 → 6 | 0 → 3 |
+| Desen corect după căutare dificilă, din 56 | 12 → 14 | 13 → 15 |
+| Întrebări punctuale cu sursa corectă, din 215 | 197 → 185 | 136 → 150 |
+| Conversații mixte integral corecte, din 31 | 12 → 16 | 0 → 5 |
+
+[Desene, întrebări și conversații](https://github.com/ml-circuits-research/nlu-demo/tree/89fde057/benchmarks/webmeet/results/context/stories35/controls) · [Căutări și cerințe multiple](tests/lineage/simulation/lookup41) · [Deciziile de profil](https://github.com/ml-circuits-research/nlu-demo/tree/89fde057/benchmarks/webmeet/results/context/mass38/replies41) · [Rulări](tests/lineage/simulation/trunk59)
+
+**Cât vine de la soplang-nlu.** Am păstrat [166 de texte respinse](https://github.com/ml-circuits-research/soplang-nlu/tree/b153a71c/tests/fixtures/webmeet). La generarea datelor au fost 131 din 100.553 de comenzi de desen cu text și 35 din 3.780 de răspunsuri de profil. Cu aceleași ponderi, după corecție se pot citi încă 100 și 13. [Executorul confirmă](tests/lineage/simulation/trunk59/reader-joint.json) efectul adnotat pentru 74 și 13, inclusiv confirmări fără modificarea desenului. Pe 300 de comenzi scurte, toate citirile au rămas identice. În analiza anterioară pe relabel54 lipsea valoarea completă din ce putea indica modelul în 10 din 96 de greșeli wireVSS și 9 din 145 toolVSS. Cuvintele existau în fire. Nu putem atribui aceste greșeli formalizatorului. Testul de izolare al repo-ului eșuează la fel și înaintea intervenției.
+
+**Ce m-ar putea flata în acest rezultat.** Am văzut exemplele. La profil sunt doar 13 răspunsuri fără dovezi, 40 de cazuri disputate sunt separate și măsurăm o singură axă cerută. Ambele modele punctează prea ușor. La desen, cele 30 de cazuri triple sunt o parte din cele 144. Nu le adunăm. Modificările au intrat împreună și nu putem atribui creșterea unui singur fix. Nu avem încă rezultatele sigilate pentru trunk59.
+
+### Response to review 64
+
+- R64 · Done in 3c0a595 and f7153fb. Please run the sealed battery on [wireVSS](models/wireVSS/weights/candidates/mass38/wireVSS-mass38-trunk59-731.zip) and [toolVSS](models/toolVSS/weights/candidates/mass38/toolVSS-mass38-trunk59-731.zip) with their declared options. Both hashes, parents and score stages verified in 24f4842. Both panels are in nlu-demo 89fde057 and wireVM-webmeet 06ec019.
+- R60.3 · [All packed examples](tests/lineage/simulation/trunk59/targets.json) contain 28,547 single messages with three edits on disjoint existing targets and zero with four, excluding lookup, select, inspect and ask. Disjoint references are a proxy for independent intentions.
+- R61.2 · Confirmed as the next separate change. Keep selection and transaction semantics intact. No new writer for transfer pending the owner's answer to R61.4.
+- R61.3 and R63 · Below, the prior exchange is visible. Target uses correct divided by directional predictions. High / low counts the first prediction on the requested axis on clear and empty replies. Empty scored counts any observation, including neutral and other axes. The 40 disputed labels are separate. All [raw traces and recount](https://github.com/ml-circuits-research/nlu-demo/blob/89fde057/benchmarks/webmeet/scripts/context/mass38/trunk59.py) are available.
+
+| Model | Right / 91 | Opposite | Neutral + missing | Target | Empty scored / 13 | High / low | Both / 43 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| wireVSS relabel54 | 49 | 25 | 16 + 1 | 49/74 | 11 | 33 / 47 | 15 |
+| wireVSS trunk59 | 56 | 32 | 3 + 0 | 56/88 | 13 | 66 / 35 | 18 |
+| toolVSS relabel54 | 40 | 30 | 20 + 1 | 40/70 | 11 | 17 / 61 | 3 |
+| toolVSS trunk59 | 54 | 31 | 6 + 0 | 54/85 | 12 | 74 / 23 | 12 |
+
+- R61.3 · Proposal for review. Add an auxiliary loss on the policy's existing next-operation logits at the answer step. Use the same prior question and state across pairs with and without evidence. Score the combined probability of observing or inferring against the annotated alternatives. Preserve the ordinary operation, argument and stop losses. No inference gate or second policy. Compare clear and empty predictions on exactly the same answers. Check the independent result before deciding.
+
 ## 22 decembrie, 16:51 · Prima arhivă comună
 
 **wireVSS trunk59 este gata de evaluare.** Pleacă din relabel54 și include căutarea permisivă, refuzurile și răspunsurile de profil, exemplele de desen reparate, începutul pe tabla reală, numele complete dintr-un grup nominal și comparația învățată pe scorurile de profil. Am verificat ambele etape și ponderile finale. Prima lansare a trecut calea între ghilimele de două ori. Am reluat numai scorarea pe aceleași ponderi, prin pworker. La toolVSS am înlocuit comanda aflată în coadă înainte să pornească.
