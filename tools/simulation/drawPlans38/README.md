@@ -30,3 +30,21 @@ The active SOP reader supplies the current request. Every earlier message and co
 - `gpu-2c8dc2b75eee` checked all 239 misses against the full frame contract and generated 239 new worlds. The [allocation](../../../tests/lineage/simulation/drawFill39/allocation.jsonl) separates 119 compatible replacements from 120 incompatible connector settings. `gpu-ea090a9d45bb` replayed the 119 compatible requests. `gpu-8334648e6caa` checked the merged replacement ledger.
 - The corresponding subscription receipt folders are `drawauthor38`, `drawfillauthor39` and `drawschemaauthor39` in sop-llm-dataset. The tool archives always separate independent commands, procedural turns, compositions and failures. The local fit stream concatenates successful groups in that order. An intermediate selection cannot finish on its own, so train compositions only with an encoder that retains an open prefix.
 - These counts describe proposed training labels. They are neither a VSS accuracy measurement nor evidence of generalization. Inspection of author drafts is development work. No sealed wording or held-out examples were read by the generator.
+
+## Connector compatibility
+
+The released archive `models/common/assets/runtime.zip` has SHA-256 `073c67869678346144c9e1ffd9c20e2dd921b75c5f49db03ff95c4bf6a8d3f90`. The older loader merged optional drawing fields into the host session profiles. The frame layer independently validated published edits using the archive's unextended library profile. Nondefault connector settings passed the base editor but that second check rejected the resulting drawing view. Upgrading the optional fields on the same library profile fixes the mismatch. The full operation, slot, domain, class, catalog and dataset digest remained `775da0d73010b14872aa4db737b353a6a8b044244d00421ad396a915dbdeadbe`.
+
+
+The [probe](../../../tests/lineage/simulation/drawFill39/schema-probe.json) records loader SHA-256 `34e37e48c7ed277aa6faade45994236b1c78028d9a50d964afbef43b8e547fdc` before and `a250d4d2140e09d88e848a86273cfaf8dc210b970f1c03a644975fbe3463d6f5` after. Pworker job `gpu-40f38441b86b` compared an isolated change against the installed historical source. All 120 typed changes failed before and all 120 succeeded after. Among 120 separate Opus drafts the same 117 with a complete reading and reachable pointers failed before and succeeded after. The other three still have missing readings or pointers. Pworker job `gpu-43a3b7c76499` verified the installed fix against every stored result, then replayed those 120 drafts and materialized the 117 complete exchanges.
+
+Run the regression under pworker. The default invocation checks the installed loader. The optional comparison uses isolated copies of the loader alongside the same dependency files. Neither command changes the installed menu. The separate replay generates `runs/drawSchema39/scene.jsonl`.
+
+```sh
+node tools/simulation/drawPlans38/schema.mjs
+node tools/simulation/drawPlans38/schema.mjs --comparison
+DRAW_STUDY=schema node tools/simulation/drawPlans38/replay.mjs 0 1 --check
+DRAW_STUDY=schema node tools/simulation/drawPlans38/merge.mjs
+```
+
+The archived original and replacement replays above require the historical source at `8fa27a4` for exact pre-fix counts. Under the newer loader, views with nondefault start caps, end caps and routing can pass the full frame check. That includes previously rejected calls on any panel exercising these fields. Explicit defaults still omit the field. This probe measures compatibility and does not predict policy quality.

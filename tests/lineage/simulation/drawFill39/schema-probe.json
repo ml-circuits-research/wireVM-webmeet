@@ -1,0 +1,857 @@
+{
+  "summary": {
+    "menu": "775da0d73010b14872aa4db737b353a6a8b044244d00421ad396a915dbdeadbe",
+    "source": "34e37e48c7ed277aa6faade45994236b1c78028d9a50d964afbef43b8e547fdc",
+    "candidate": "a250d4d2140e09d88e848a86273cfaf8dc210b970f1c03a644975fbe3463d6f5",
+    "blocked": {
+      "startcap": 56,
+      "endcap": 56,
+      "routing": 8
+    },
+    "typed": 120,
+    "eligible": 117,
+    "unreachable": 3
+  },
+  "rows": [
+    {
+      "id": "dp38-b089b960c270660b-24",
+      "original": "Invalid field startcap",
+      "isolated": null,
+      "before": "Invalid field startcap",
+      "after": null
+    },
+    {
+      "id": "dp38-b089b960c270660b-25",
+      "original": "Invalid field startcap",
+      "isolated": null,
+      "before": "Invalid field startcap",
+      "after": null
+    },
+    {
+      "id": "dp38-b089b960c270660b-26",
+      "original": "Invalid field startcap",
+      "isolated": null,
+      "before": "Invalid field startcap",
+      "after": null
+    },
+    {
+      "id": "dp38-b089b960c270660b-27",
+      "original": "Invalid field startcap",
+      "isolated": null,
+      "before": "Invalid field startcap",
+      "after": null
+    },
+    {
+      "id": "dp38-b089b960c270660b-28",
+      "original": "Invalid field startcap",
+      "isolated": null,
+      "before": "Invalid field startcap",
+      "after": null
+    },
+    {
+      "id": "dp38-b089b960c270660b-29",
+      "original": "Invalid field startcap",
+      "isolated": null,
+      "before": "Invalid field startcap",
+      "after": null
+    },
+    {
+      "id": "dp38-b089b960c270660b-30",
+      "original": "Invalid field startcap",
+      "isolated": null,
+      "before": "Invalid field startcap",
+      "after": null
+    },
+    {
+      "id": "dp38-b089b960c270660b-31",
+      "original": "Invalid field startcap",
+      "isolated": null,
+      "before": "Invalid field startcap",
+      "after": null
+    },
+    {
+      "id": "dp38-d9e9853e61a42b1d-24",
+      "original": "Invalid field startcap",
+      "isolated": null,
+      "before": "Invalid field startcap",
+      "after": null
+    },
+    {
+      "id": "dp38-d9e9853e61a42b1d-25",
+      "original": "Invalid field startcap",
+      "isolated": null,
+      "before": "Invalid field startcap",
+      "after": null
+    },
+    {
+      "id": "dp38-d9e9853e61a42b1d-26",
+      "original": "Invalid field startcap",
+      "isolated": null,
+      "before": "Invalid field startcap",
+      "after": null
+    },
+    {
+      "id": "dp38-d9e9853e61a42b1d-27",
+      "original": "Invalid field startcap",
+      "isolated": null,
+      "before": "Invalid field startcap",
+      "after": null
+    },
+    {
+      "id": "dp38-d9e9853e61a42b1d-28",
+      "original": "Invalid field startcap",
+      "isolated": null,
+      "before": "Invalid field startcap",
+      "after": null
+    },
+    {
+      "id": "dp38-d9e9853e61a42b1d-29",
+      "original": "Invalid field startcap",
+      "isolated": null,
+      "before": "Invalid field startcap",
+      "after": null
+    },
+    {
+      "id": "dp38-d9e9853e61a42b1d-30",
+      "original": "Invalid field startcap",
+      "isolated": null,
+      "before": "Invalid field startcap",
+      "after": null
+    },
+    {
+      "id": "dp38-d9e9853e61a42b1d-31",
+      "original": "Invalid field startcap",
+      "isolated": null,
+      "before": "Invalid field startcap",
+      "after": null
+    },
+    {
+      "id": "dp38-7ab9edbe489b4061-24",
+      "original": "Invalid field startcap",
+      "isolated": null,
+      "before": "Invalid field startcap",
+      "after": null
+    },
+    {
+      "id": "dp38-7ab9edbe489b4061-25",
+      "original": "Invalid field startcap",
+      "isolated": null,
+      "before": "Invalid field startcap",
+      "after": null
+    },
+    {
+      "id": "dp38-7ab9edbe489b4061-26",
+      "original": "Invalid field startcap",
+      "isolated": null,
+      "before": "Invalid field startcap",
+      "after": null
+    },
+    {
+      "id": "dp38-7ab9edbe489b4061-27",
+      "original": "Invalid field startcap",
+      "isolated": null,
+      "before": "Invalid field startcap",
+      "after": null
+    },
+    {
+      "id": "dp38-7ab9edbe489b4061-28",
+      "original": "Invalid field startcap",
+      "isolated": null,
+      "before": "Invalid field startcap",
+      "after": null
+    },
+    {
+      "id": "dp38-7ab9edbe489b4061-29",
+      "original": "Invalid field startcap",
+      "isolated": null,
+      "before": "Invalid field startcap",
+      "after": null
+    },
+    {
+      "id": "dp38-7ab9edbe489b4061-30",
+      "original": "Invalid field startcap",
+      "isolated": null,
+      "before": "Invalid field startcap",
+      "after": null
+    },
+    {
+      "id": "dp38-7ab9edbe489b4061-31",
+      "original": "Invalid field startcap",
+      "isolated": null,
+      "before": "Invalid field startcap",
+      "after": null
+    },
+    {
+      "id": "dp38-bd7ba9f6adba8365-24",
+      "original": "Invalid field startcap",
+      "isolated": null,
+      "before": "Invalid field startcap",
+      "after": null
+    },
+    {
+      "id": "dp38-bd7ba9f6adba8365-25",
+      "original": "Invalid field startcap",
+      "isolated": null,
+      "before": "Invalid field startcap",
+      "after": null
+    },
+    {
+      "id": "dp38-bd7ba9f6adba8365-26",
+      "original": "Invalid field startcap",
+      "isolated": null,
+      "before": "Invalid field startcap",
+      "after": null
+    },
+    {
+      "id": "dp38-bd7ba9f6adba8365-27",
+      "original": "Invalid field startcap",
+      "isolated": null,
+      "before": "Invalid field startcap",
+      "after": null
+    },
+    {
+      "id": "dp38-bd7ba9f6adba8365-28",
+      "original": "Invalid field startcap",
+      "isolated": null,
+      "before": "Invalid field startcap",
+      "after": null
+    },
+    {
+      "id": "dp38-bd7ba9f6adba8365-29",
+      "original": "Invalid field startcap",
+      "isolated": null,
+      "before": "Invalid field startcap",
+      "after": null
+    },
+    {
+      "id": "dp38-bd7ba9f6adba8365-30",
+      "original": "Invalid field startcap",
+      "isolated": null,
+      "before": "Invalid field startcap",
+      "after": null
+    },
+    {
+      "id": "dp38-bd7ba9f6adba8365-31",
+      "original": "Invalid field startcap",
+      "isolated": null,
+      "before": "Invalid field startcap",
+      "after": null
+    },
+    {
+      "id": "dp38-f184f2ad12d84363-24",
+      "original": "Invalid field startcap",
+      "isolated": null,
+      "before": "Invalid field startcap",
+      "after": null
+    },
+    {
+      "id": "dp38-f184f2ad12d84363-25",
+      "original": "Invalid field startcap",
+      "isolated": null,
+      "before": "Unreachable pointer tool.draw-set.property",
+      "after": "Unreachable pointer tool.draw-set.property"
+    },
+    {
+      "id": "dp38-f184f2ad12d84363-26",
+      "original": "Invalid field startcap",
+      "isolated": null,
+      "before": "Invalid field startcap",
+      "after": null
+    },
+    {
+      "id": "dp38-f184f2ad12d84363-27",
+      "original": "Invalid field startcap",
+      "isolated": null,
+      "before": "Invalid field startcap",
+      "after": null
+    },
+    {
+      "id": "dp38-f184f2ad12d84363-28",
+      "original": "Invalid field startcap",
+      "isolated": null,
+      "before": "Invalid field startcap",
+      "after": null
+    },
+    {
+      "id": "dp38-f184f2ad12d84363-29",
+      "original": "Invalid field startcap",
+      "isolated": null,
+      "before": "Invalid field startcap",
+      "after": null
+    },
+    {
+      "id": "dp38-f184f2ad12d84363-30",
+      "original": "Invalid field startcap",
+      "isolated": null,
+      "before": "Cannot read committed reply \"Oh, um, the arrow \\\"octagon\\\"... could its startcap be circle? Sorry, I mean set startcap to circle.\" The circuit failed the syntax check.",
+      "after": "Cannot read committed reply \"Oh, um, the arrow \\\"octagon\\\"... could its startcap be circle? Sorry, I mean set startcap to circle.\" The circuit failed the syntax check."
+    },
+    {
+      "id": "dp38-f184f2ad12d84363-31",
+      "original": "Invalid field startcap",
+      "isolated": null,
+      "before": "Invalid field startcap",
+      "after": null
+    },
+    {
+      "id": "dp38-9fd91a59804146bf-24",
+      "original": "Invalid field startcap",
+      "isolated": null,
+      "before": "Invalid field startcap",
+      "after": null
+    },
+    {
+      "id": "dp38-9fd91a59804146bf-25",
+      "original": "Invalid field startcap",
+      "isolated": null,
+      "before": "Invalid field startcap",
+      "after": null
+    },
+    {
+      "id": "dp38-9fd91a59804146bf-26",
+      "original": "Invalid field startcap",
+      "isolated": null,
+      "before": "Invalid field startcap",
+      "after": null
+    },
+    {
+      "id": "dp38-9fd91a59804146bf-27",
+      "original": "Invalid field startcap",
+      "isolated": null,
+      "before": "Invalid field startcap",
+      "after": null
+    },
+    {
+      "id": "dp38-9fd91a59804146bf-28",
+      "original": "Invalid field startcap",
+      "isolated": null,
+      "before": "Unreachable pointer tool.draw-set.property",
+      "after": "Unreachable pointer tool.draw-set.property"
+    },
+    {
+      "id": "dp38-9fd91a59804146bf-29",
+      "original": "Invalid field startcap",
+      "isolated": null,
+      "before": "Invalid field startcap",
+      "after": null
+    },
+    {
+      "id": "dp38-9fd91a59804146bf-30",
+      "original": "Invalid field startcap",
+      "isolated": null,
+      "before": "Invalid field startcap",
+      "after": null
+    },
+    {
+      "id": "dp38-9fd91a59804146bf-31",
+      "original": "Invalid field startcap",
+      "isolated": null,
+      "before": "Invalid field startcap",
+      "after": null
+    },
+    {
+      "id": "dp38-4c223bde139fa6a1-24",
+      "original": "Invalid field startcap",
+      "isolated": null,
+      "before": "Invalid field startcap",
+      "after": null
+    },
+    {
+      "id": "dp38-4c223bde139fa6a1-25",
+      "original": "Invalid field startcap",
+      "isolated": null,
+      "before": "Invalid field startcap",
+      "after": null
+    },
+    {
+      "id": "dp38-4c223bde139fa6a1-26",
+      "original": "Invalid field startcap",
+      "isolated": null,
+      "before": "Invalid field startcap",
+      "after": null
+    },
+    {
+      "id": "dp38-4c223bde139fa6a1-27",
+      "original": "Invalid field startcap",
+      "isolated": null,
+      "before": "Invalid field startcap",
+      "after": null
+    },
+    {
+      "id": "dp38-4c223bde139fa6a1-28",
+      "original": "Invalid field startcap",
+      "isolated": null,
+      "before": "Invalid field startcap",
+      "after": null
+    },
+    {
+      "id": "dp38-4c223bde139fa6a1-29",
+      "original": "Invalid field startcap",
+      "isolated": null,
+      "before": "Invalid field startcap",
+      "after": null
+    },
+    {
+      "id": "dp38-4c223bde139fa6a1-30",
+      "original": "Invalid field startcap",
+      "isolated": null,
+      "before": "Invalid field startcap",
+      "after": null
+    },
+    {
+      "id": "dp38-4c223bde139fa6a1-31",
+      "original": "Invalid field startcap",
+      "isolated": null,
+      "before": "Invalid field startcap",
+      "after": null
+    },
+    {
+      "id": "dp38-1b8abce66da52a47-24",
+      "original": "Invalid field endcap",
+      "isolated": null,
+      "before": "Invalid field endcap",
+      "after": null
+    },
+    {
+      "id": "dp38-1b8abce66da52a47-25",
+      "original": "Invalid field endcap",
+      "isolated": null,
+      "before": "Invalid field endcap",
+      "after": null
+    },
+    {
+      "id": "dp38-1b8abce66da52a47-26",
+      "original": "Invalid field endcap",
+      "isolated": null,
+      "before": "Invalid field endcap",
+      "after": null
+    },
+    {
+      "id": "dp38-1b8abce66da52a47-27",
+      "original": "Invalid field endcap",
+      "isolated": null,
+      "before": "Invalid field endcap",
+      "after": null
+    },
+    {
+      "id": "dp38-1b8abce66da52a47-28",
+      "original": "Invalid field endcap",
+      "isolated": null,
+      "before": "Invalid field endcap",
+      "after": null
+    },
+    {
+      "id": "dp38-1b8abce66da52a47-29",
+      "original": "Invalid field endcap",
+      "isolated": null,
+      "before": "Invalid field endcap",
+      "after": null
+    },
+    {
+      "id": "dp38-1b8abce66da52a47-30",
+      "original": "Invalid field endcap",
+      "isolated": null,
+      "before": "Invalid field endcap",
+      "after": null
+    },
+    {
+      "id": "dp38-1b8abce66da52a47-31",
+      "original": "Invalid field endcap",
+      "isolated": null,
+      "before": "Invalid field endcap",
+      "after": null
+    },
+    {
+      "id": "dp38-b9c3613d6e63108a-24",
+      "original": "Invalid field endcap",
+      "isolated": null,
+      "before": "Invalid field endcap",
+      "after": null
+    },
+    {
+      "id": "dp38-b9c3613d6e63108a-25",
+      "original": "Invalid field endcap",
+      "isolated": null,
+      "before": "Invalid field endcap",
+      "after": null
+    },
+    {
+      "id": "dp38-b9c3613d6e63108a-26",
+      "original": "Invalid field endcap",
+      "isolated": null,
+      "before": "Invalid field endcap",
+      "after": null
+    },
+    {
+      "id": "dp38-b9c3613d6e63108a-27",
+      "original": "Invalid field endcap",
+      "isolated": null,
+      "before": "Invalid field endcap",
+      "after": null
+    },
+    {
+      "id": "dp38-b9c3613d6e63108a-28",
+      "original": "Invalid field endcap",
+      "isolated": null,
+      "before": "Invalid field endcap",
+      "after": null
+    },
+    {
+      "id": "dp38-b9c3613d6e63108a-29",
+      "original": "Invalid field endcap",
+      "isolated": null,
+      "before": "Invalid field endcap",
+      "after": null
+    },
+    {
+      "id": "dp38-b9c3613d6e63108a-30",
+      "original": "Invalid field endcap",
+      "isolated": null,
+      "before": "Invalid field endcap",
+      "after": null
+    },
+    {
+      "id": "dp38-b9c3613d6e63108a-31",
+      "original": "Invalid field endcap",
+      "isolated": null,
+      "before": "Invalid field endcap",
+      "after": null
+    },
+    {
+      "id": "dp38-4da6800917c1217a-24",
+      "original": "Invalid field endcap",
+      "isolated": null,
+      "before": "Invalid field endcap",
+      "after": null
+    },
+    {
+      "id": "dp38-4da6800917c1217a-25",
+      "original": "Invalid field endcap",
+      "isolated": null,
+      "before": "Invalid field endcap",
+      "after": null
+    },
+    {
+      "id": "dp38-4da6800917c1217a-26",
+      "original": "Invalid field endcap",
+      "isolated": null,
+      "before": "Invalid field endcap",
+      "after": null
+    },
+    {
+      "id": "dp38-4da6800917c1217a-27",
+      "original": "Invalid field endcap",
+      "isolated": null,
+      "before": "Invalid field endcap",
+      "after": null
+    },
+    {
+      "id": "dp38-4da6800917c1217a-28",
+      "original": "Invalid field endcap",
+      "isolated": null,
+      "before": "Invalid field endcap",
+      "after": null
+    },
+    {
+      "id": "dp38-4da6800917c1217a-29",
+      "original": "Invalid field endcap",
+      "isolated": null,
+      "before": "Invalid field endcap",
+      "after": null
+    },
+    {
+      "id": "dp38-4da6800917c1217a-30",
+      "original": "Invalid field endcap",
+      "isolated": null,
+      "before": "Invalid field endcap",
+      "after": null
+    },
+    {
+      "id": "dp38-4da6800917c1217a-31",
+      "original": "Invalid field endcap",
+      "isolated": null,
+      "before": "Invalid field endcap",
+      "after": null
+    },
+    {
+      "id": "dp38-da951301a1272188-24",
+      "original": "Invalid field endcap",
+      "isolated": null,
+      "before": "Invalid field endcap",
+      "after": null
+    },
+    {
+      "id": "dp38-da951301a1272188-25",
+      "original": "Invalid field endcap",
+      "isolated": null,
+      "before": "Invalid field endcap",
+      "after": null
+    },
+    {
+      "id": "dp38-da951301a1272188-26",
+      "original": "Invalid field endcap",
+      "isolated": null,
+      "before": "Invalid field endcap",
+      "after": null
+    },
+    {
+      "id": "dp38-da951301a1272188-27",
+      "original": "Invalid field endcap",
+      "isolated": null,
+      "before": "Invalid field endcap",
+      "after": null
+    },
+    {
+      "id": "dp38-da951301a1272188-28",
+      "original": "Invalid field endcap",
+      "isolated": null,
+      "before": "Invalid field endcap",
+      "after": null
+    },
+    {
+      "id": "dp38-da951301a1272188-29",
+      "original": "Invalid field endcap",
+      "isolated": null,
+      "before": "Invalid field endcap",
+      "after": null
+    },
+    {
+      "id": "dp38-da951301a1272188-30",
+      "original": "Invalid field endcap",
+      "isolated": null,
+      "before": "Invalid field endcap",
+      "after": null
+    },
+    {
+      "id": "dp38-da951301a1272188-31",
+      "original": "Invalid field endcap",
+      "isolated": null,
+      "before": "Invalid field endcap",
+      "after": null
+    },
+    {
+      "id": "dp38-6abb957feaeca90c-24",
+      "original": "Invalid field endcap",
+      "isolated": null,
+      "before": "Invalid field endcap",
+      "after": null
+    },
+    {
+      "id": "dp38-6abb957feaeca90c-25",
+      "original": "Invalid field endcap",
+      "isolated": null,
+      "before": "Invalid field endcap",
+      "after": null
+    },
+    {
+      "id": "dp38-6abb957feaeca90c-26",
+      "original": "Invalid field endcap",
+      "isolated": null,
+      "before": "Invalid field endcap",
+      "after": null
+    },
+    {
+      "id": "dp38-6abb957feaeca90c-27",
+      "original": "Invalid field endcap",
+      "isolated": null,
+      "before": "Invalid field endcap",
+      "after": null
+    },
+    {
+      "id": "dp38-6abb957feaeca90c-28",
+      "original": "Invalid field endcap",
+      "isolated": null,
+      "before": "Invalid field endcap",
+      "after": null
+    },
+    {
+      "id": "dp38-6abb957feaeca90c-29",
+      "original": "Invalid field endcap",
+      "isolated": null,
+      "before": "Invalid field endcap",
+      "after": null
+    },
+    {
+      "id": "dp38-6abb957feaeca90c-30",
+      "original": "Invalid field endcap",
+      "isolated": null,
+      "before": "Invalid field endcap",
+      "after": null
+    },
+    {
+      "id": "dp38-6abb957feaeca90c-31",
+      "original": "Invalid field endcap",
+      "isolated": null,
+      "before": "Invalid field endcap",
+      "after": null
+    },
+    {
+      "id": "dp38-2a71b55237520d2e-24",
+      "original": "Invalid field endcap",
+      "isolated": null,
+      "before": "Invalid field endcap",
+      "after": null
+    },
+    {
+      "id": "dp38-2a71b55237520d2e-25",
+      "original": "Invalid field endcap",
+      "isolated": null,
+      "before": "Invalid field endcap",
+      "after": null
+    },
+    {
+      "id": "dp38-2a71b55237520d2e-26",
+      "original": "Invalid field endcap",
+      "isolated": null,
+      "before": "Invalid field endcap",
+      "after": null
+    },
+    {
+      "id": "dp38-2a71b55237520d2e-27",
+      "original": "Invalid field endcap",
+      "isolated": null,
+      "before": "Invalid field endcap",
+      "after": null
+    },
+    {
+      "id": "dp38-2a71b55237520d2e-28",
+      "original": "Invalid field endcap",
+      "isolated": null,
+      "before": "Invalid field endcap",
+      "after": null
+    },
+    {
+      "id": "dp38-2a71b55237520d2e-29",
+      "original": "Invalid field endcap",
+      "isolated": null,
+      "before": "Invalid field endcap",
+      "after": null
+    },
+    {
+      "id": "dp38-2a71b55237520d2e-30",
+      "original": "Invalid field endcap",
+      "isolated": null,
+      "before": "Invalid field endcap",
+      "after": null
+    },
+    {
+      "id": "dp38-2a71b55237520d2e-31",
+      "original": "Invalid field endcap",
+      "isolated": null,
+      "before": "Invalid field endcap",
+      "after": null
+    },
+    {
+      "id": "dp38-db9ae4fd299493fa-24",
+      "original": "Invalid field endcap",
+      "isolated": null,
+      "before": "Invalid field endcap",
+      "after": null
+    },
+    {
+      "id": "dp38-db9ae4fd299493fa-25",
+      "original": "Invalid field endcap",
+      "isolated": null,
+      "before": "Invalid field endcap",
+      "after": null
+    },
+    {
+      "id": "dp38-db9ae4fd299493fa-26",
+      "original": "Invalid field endcap",
+      "isolated": null,
+      "before": "Invalid field endcap",
+      "after": null
+    },
+    {
+      "id": "dp38-db9ae4fd299493fa-27",
+      "original": "Invalid field endcap",
+      "isolated": null,
+      "before": "Invalid field endcap",
+      "after": null
+    },
+    {
+      "id": "dp38-db9ae4fd299493fa-28",
+      "original": "Invalid field endcap",
+      "isolated": null,
+      "before": "Invalid field endcap",
+      "after": null
+    },
+    {
+      "id": "dp38-db9ae4fd299493fa-29",
+      "original": "Invalid field endcap",
+      "isolated": null,
+      "before": "Invalid field endcap",
+      "after": null
+    },
+    {
+      "id": "dp38-db9ae4fd299493fa-30",
+      "original": "Invalid field endcap",
+      "isolated": null,
+      "before": "Invalid field endcap",
+      "after": null
+    },
+    {
+      "id": "dp38-db9ae4fd299493fa-31",
+      "original": "Invalid field endcap",
+      "isolated": null,
+      "before": "Invalid field endcap",
+      "after": null
+    },
+    {
+      "id": "dp38-e329a220e8d30d90-24",
+      "original": "Invalid field routing",
+      "isolated": null,
+      "before": "Invalid field routing",
+      "after": null
+    },
+    {
+      "id": "dp38-e329a220e8d30d90-25",
+      "original": "Invalid field routing",
+      "isolated": null,
+      "before": "Invalid field routing",
+      "after": null
+    },
+    {
+      "id": "dp38-e329a220e8d30d90-26",
+      "original": "Invalid field routing",
+      "isolated": null,
+      "before": "Invalid field routing",
+      "after": null
+    },
+    {
+      "id": "dp38-e329a220e8d30d90-27",
+      "original": "Invalid field routing",
+      "isolated": null,
+      "before": "Invalid field routing",
+      "after": null
+    },
+    {
+      "id": "dp38-e329a220e8d30d90-28",
+      "original": "Invalid field routing",
+      "isolated": null,
+      "before": "Invalid field routing",
+      "after": null
+    },
+    {
+      "id": "dp38-e329a220e8d30d90-29",
+      "original": "Invalid field routing",
+      "isolated": null,
+      "before": "Invalid field routing",
+      "after": null
+    },
+    {
+      "id": "dp38-e329a220e8d30d90-30",
+      "original": "Invalid field routing",
+      "isolated": null,
+      "before": "Invalid field routing",
+      "after": null
+    },
+    {
+      "id": "dp38-e329a220e8d30d90-31",
+      "original": "Invalid field routing",
+      "isolated": null,
+      "before": "Invalid field routing",
+      "after": null
+    }
+  ]
+}
