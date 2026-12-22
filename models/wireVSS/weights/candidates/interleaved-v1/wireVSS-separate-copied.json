@@ -1,0 +1,68 @@
+{
+  "mode": "wireVSS",
+  "params": {
+    "arm": "frozen",
+    "source": "a1fe65968253c1482b673fd6d7dd79594d1131515f25265b4454f229381895a3",
+    "menu": "6912ad40e3f93afe7bb16096ef3cff8db8a466b679246fe54b762229ad44b390",
+    "seed": 731,
+    "lr": 0.00015,
+    "passes": 5,
+    "corpus": "separate",
+    "context": "copied",
+    "interviewTurns": 1372,
+    "totalTurns": 9822,
+    "maxMemory": 1021,
+    "maxPositions": 1159,
+    "trainingRecords": "06ef273a8358e399c22de058d1f95c5d7b02920155be69971bb9bda2d97cbfa4",
+    "excludedDecisions": 0,
+    "tableShas": {
+      "008": "ddb8d142fc190b8397e61981e94c8fe184d49f73b819ac5e05196ad8d118e905",
+      "016": "d5b1d30978d2be36c0e3f0d861d16da4b4a5c5777ab93824b0c90716f34624bf"
+    },
+    "detourControls": 4035,
+    "detourPending": true,
+    "interruptions": 380,
+    "interruptDigest": "96a5dc8f8dd210d7198c6104c99536b49cf577b4697440d79dc15357a3990431",
+    "newBatch": 4,
+    "unusedAxisMass": true,
+    "marginalizedOperations": 477,
+    "alternatives": [
+      "tool.profile-infer",
+      "tool.profile-observe"
+    ],
+    "withEarlierAxes": 378
+  },
+  "log": [
+    {
+      "passNumber": 1,
+      "decisions": 29871,
+      "loss": 0.7650587872842061,
+      "seconds": 49.41761234599835
+    },
+    {
+      "passNumber": 2,
+      "decisions": 29871,
+      "loss": 0.530567347200979,
+      "seconds": 85.87127405799401
+    },
+    {
+      "passNumber": 3,
+      "decisions": 29871,
+      "loss": 0.49134916236349196,
+      "seconds": 133.25562067399733
+    },
+    {
+      "passNumber": 4,
+      "decisions": 29871,
+      "loss": 0.44148657062235336,
+      "seconds": 185.97350875999837
+    },
+    {
+      "passNumber": 5,
+      "decisions": 29871,
+      "loss": 0.38430211781475276,
+      "seconds": 218.74128411700076
+    }
+  ],
+  "sha256": "db4c1fc140b96d2e022ad785723793c548c77d9cd95a15e5ff100f19bd4d2ef8"
+}
