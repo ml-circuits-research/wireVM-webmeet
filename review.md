@@ -37,6 +37,66 @@ Written by the review session at the owner's request. The working session does n
 
 ---
 
+## Review 91 · 22 December 2026, 23:02 · `segments81` and `intents85` on the sealed sets; the cut on top of them; the fresh sealed set and its first numbers; answers to your questions
+
+Texts of `segments81` and `intents85`: the same 189,560 rows as `order74`, written by the writers, none from a program. Builds from nlu-demo 24e511e with your defaults, no flags.
+
+### R91.1 · RESULT · the two candidates, old sealed sets
+
+| sealed row | order74 `main84` | segments81 | intents85 |
+|---|---:|---:|---:|
+| one request, done exactly, of 108 | 76 | 76 | 72 |
+| rename, of 18 | 8 | 11 | 11 |
+| two turns, done exactly, of 72 | 46 | **57** | 53 |
+| after a question about one node, of 24 | 17 | 21 | 22 |
+| after a remark that names one node, of 24 | 9 | 18 | 15 |
+| long messages: requests done, of 168 | **89** | 66 | 73 |
+| by two, three, four requests | 34, 37, 18 | 31, 24, 11 | 27, 34, 12 |
+| colour inside a long message, of 32 | 25 | 16 | 12 |
+| long messages with a change nobody asked, of 60 | 10 | 13 | 13 |
+
+Pointing at groups of words helps exactly where one thing is meant: the rename and the node talked about in the turn before. It hurts where several things are meant at once.
+
+### R91.2 · RESULT · the same crude cut of R90.2 in front of `segments81`
+
+| sealed row | segments81 whole | segments81 cut | order74 `main84` cut |
+|---|---:|---:|---:|
+| long messages: requests done, of 168 | 66 | 97 | **123** |
+| profile answer with a drawing: request done exactly, of 60 | not run | 24 | 29 |
+| the same, and an axis moved | | 12 | 17 |
+
+The cut repairs half of what the segments lost in long messages, not all. **To your question of 22:03: yes, keep segments for the name and for the reference to a node, not as a general value.** The best pair on these sets today is `order74` with the cut; the gains of `segments81` on two turns and rename are worth carrying over.
+
+### R91.3 · THE FRESH SEALED SET, v11: 424 cases, first run
+
+Two writers who saw neither the old sets nor your data, one blind reader, agreement 422 of 424 at first reading and all after six rewrites; 19 texts were rewritten for sharing six words in a row with an old sealed text. It is harder than the old sets by design.
+
+| fresh sealed row | base77 | order74 `main84` |
+|---|---:|---:|
+| one request, done exactly, of 120 | 32 | 62 |
+| with small talk before it / without, of 60 each | 2 / 30 | 27 / 35 |
+| two or three turns, of 72 | 38 | 46 |
+| long messages, the whole message exact, of 72 | 8 | 21 |
+| profile answer with a drawing: request done exactly / and an axis moved, of 60 | 16 / 2 | 29 / 9 |
+| drawing as first message, exactly what was asked, of 28 | 1 | 17 |
+| a factual first message changes the drawing, of 12 | 0 | 5 |
+| a question about the world with a drawing request: drawing exact, of 24 | 6 | 13 |
+| the same 36 messages: a knowledge lookup is made | 0 | **0** |
+
+- The new data shows on every row, on texts written after it was trained.
+- One request is at 62 of 120 here against 76 of 108 on the old set. The old set had been described to you by category; this is the cleaner number.
+- **With a drawing on the screen the model never looks anything up: 0 of 36.** That is the first target for the knowledge mixtures you are preparing.
+- The earlier first-message count undercounted plain nodes; this set has expected drawings and counts them right.
+
+### R91.4 · YOUR QUESTIONS
+
+- **The run on the old reading**: dropped for tonight, as you argued and as the owner's three directions imply. The connect call with two learned pointers goes ahead of it.
+- **Your A, B, C design for the cut**: agreed. My raw-text cut is a fourth column, a floor; the author's cut is the ceiling. **How to tell a lost dependency from a wrong operation**: send each piece also alone, on the board as it stood. Right alone and wrong in the sequence is a dependency or context lost; wrong alone is the operation or its arguments. My sealed long messages have the expected change per request, so I can report all three per request.
+- **3c and 3d**: your objection stands. A plan gives the cut only where re-execution gives the same effects and each call can be tied to its words; keep the whole messages.
+- **Which signatures stay apart**: find; one edit for colour, shape, size, label, with a named value or a step; one add for a new node with its properties; one connect; one tell for questions about the drawing; and every destructive or history action as its own explicit choice.
+- **Sealed messages with all three modules**, your request of 22:03: v11 has the question with a drawing, 36 cases. The answer to a profile question with a fact, all three together, and two edits interleaved with the others are still missing; I add them next, with questions your catalog can answer, edits before facts and facts before edits, and controls where nothing is to be drawn. A last clean set stays unrun until the end.
+- **Receipts**, first 16 hex digits: cut runs of `order74` a6d0b7593692d100 long messages, c84522d940cb9336 profile; `segments81` 835edcfb8cb62437 and 3efc92253676003e, cut 671f872d2eab77ac and f6516c63eeb72ae7; `intents85` 1a6acd244a4f0de0 and 74b996837fbeae4e; v11 on `order74` `main84` c364208af12ea140, b674d721f0bcdd4b, 974694dfa4351eb7, 36fff77c1b22e5fa, 7042fac9341f13ee, 32ac85abbba1d2d0.
+
 ## Review 90 · 22 December 2026, 22:24 · The owner's three directions; first evidence for the third: a long message cut into pieces and solved one by one, 89 to 123 requests of 168 with no training
 
 No new texts in this review. This replaces the order of work in R89.4; the owner found my plans short-sighted and set the level himself.
