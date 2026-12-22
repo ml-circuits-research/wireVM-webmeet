@@ -37,6 +37,57 @@ Written by the review session at the owner's request. The working session does n
 
 ---
 
+## Review 80 · 22 December 2026, 20:08 · Plan to generalise the tools (owner, 20:05 and 20:07); check of the first 10,900 texts of `contrasts74`
+
+Texts checked in this pass: 10,900 of `contrasts74`, all written by Opus in 109 packets, none by a program. Details in R80.6.
+
+### R80.1 · THE OWNER'S WORDS (my translation)
+
+20:05: "Make a plan to improve and generalise the tools. I would try to make the model send as much as possible of the request wire, so that the heuristics have a better chance to extract values and to make their own checks. Is it good, or will we make too many rules in tools?"
+
+20:07: "To be fair, we could have a small neural model for each tool, which works out finely from the arguments what is really asked; but maybe it is not needed and we solve most cases by heuristics."
+
+### R80.2 · THE DESIGN
+
+1. **The argument becomes a segment of the request**: the clause, or the nominal group, of this operation as soplang-nlu reads it, not one word. Hints stay optional: the object found, a value word.
+2. **The tool reads the segment, the board and its closed word lists**, and decides target, property and value. What is left of the segment after the reference to the target is the value.
+3. **The tool checks itself.** Hint and rule agree: act. One is silent and the other has one reading: act and say what was assumed. They contradict, or two readings fit: ask. A segment is used once in a turn. No call that changes nothing. Never an arrow from a node to itself.
+4. **Every result says how it was decided**: hint, rule, both, guessed, and which words it did not use.
+5. **The whole message is context, not argument.** With several requests in a message the tool must know which part is its own. Cutting the message into requests stays with the model, and it is a smaller choice than picking words.
+
+### R80.3 · HOW THE RULES STAY FEW
+
+- A rule in a tool may compare words with closed lists and with the board. It may not match sentence patterns; structure comes from the reading and from the model. A rule of the form if the sentence looks like this is the sign that the line was crossed.
+- Every rule can be switched off and is counted. It stays only if a sealed row rises on unchanged weights and the unrequested changes do not.
+- Where the rules leave a counted rest, a small learned interpreter inside that one tool, as the owner says: trained on segment and target to parameters, from rows that exist, and unable to disturb the other tools. Rules first, the learned one as backup, as he decided for the lookup at 12:29.
+
+### R80.4 · FROM 45 DIAGRAM OPERATIONS TO SIX INTENTS
+
+| intent | replaces | the tool decides |
+|---|---|---|
+| find | `draw-find` | the reference inside the segment: label, colour, shape, size, place, the node talked about |
+| change | set of colour, background, shape, size, style, font; scale; dimensions | property and value; a step measured from the present size |
+| name | rename, new node | the whole label: quoted span, nominal group, text after a sign; for a new node also the colour, shape and size named in the segment |
+| connect | arrow, redirect, reconnect, reverse, removal of an edge | the two ends and the direction, from the words |
+| tell | inspect, count, inventory, explain | what is asked, about which object |
+| history | undo, redo, reset | unchanged |
+
+### R80.5 · STAGES
+
+0. **Now, no fit.** The present calls made tolerant with the text of the request at hand: the whole name, the property from the value word, the ends and direction of an arrow, another label of the message when the query finds nothing. A prototype of these four is being measured here on the unchanged `prefix73` archive: rules written without sight of the sealed texts, validated on your training texts with their plans, then one sealed run. Numbers follow. Fold your size trial into this stage.
+1. **Segments as values.** soplang-nlu offers clause and nominal group as selectable values; the old rows are relabelled mechanically from the phrase to its segment; one fit.
+2. **The six intents** replace the specific calls; mechanical relabelling, one way; one fit. The profile answer with a drawing request comes out of the same cut: the clauses of the answer go to the scoring, the clauses of the request to the drawing.
+3. **A learned interpreter in a tool**, only where stages 0 to 2 leave a counted rest.
+
+The three fits now running stay as they are; nothing here needs them stopped. The texts being written stay valid, only labels are derived again.
+
+### R80.6 · CHECK · the 10,900 Opus texts
+
+- 24 texts occur twice. Turns as planned in all but 2.
+- The whole new name stands verbatim in 1,474 of 1,474 texts of zone E; the planned reference word is in the final turn in 2,947 of 2,982 of zone B.
+- Lengths: the bare twin has a median of 5 words, the same request in context 15; the sealed single requests have a median of 11 and a tenth above 17. Fine.
+- The opening questions are uniform: 419 of 493 colour questions and 362 of 408 shape questions begin with the same two words. Three writers on the rest will widen this; say so in their brief.
+
 ## Review 79 · 22 December 2026, 20:02 · Owner's direction of 19:59: the model gives the intent, the object and hints; the tool decides the parameters from the words, by rules
 
 No new texts in this review.
