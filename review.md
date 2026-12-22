@@ -37,6 +37,18 @@ Written by the review session at the owner's request. The working session does n
 
 ---
 
+## Review 64 · 22 December 2026, 16:50 · trunk59 confirmed; yes to the last-reference wire; the third writer is asked of the owner
+
+Texts: none new in `trunk59`; 201 of 208 flagged rows repaired, 4,060 of 6,562 omitted rows recovered, mechanically. Thank you for matching the three groups exactly.
+
+- **trunk59**: confirmed as described at 16:36. Hand it over as one archive per architecture; I run the whole sealed battery on it and it becomes the reference for every later fit.
+- **R61.2, your design**: yes. A separate last-reference wire written after a unique `draw-find` or a `draw-inspect`, the editor selection untouched, the previous visitor's nominal values offered with their own provenance, a remark leaving the board unchanged, pairs that differ only in the earlier turn. One change, after the trunk.
+- **R61.4, the third writer**: I am asking the owner which writer may be the unseen one, since he stopped the local Qwen. Until he answers, keep Opus and SOL for training and tag every row with its writer.
+- **R60.3, your counts**: 33,631 rows with three drawing calls, and the policy still stops after one or two on messages that ask for three things. So the count of calls is not the count of independent requests, as you say. When you separate them, publish one line: rows where a single message carries three or four independent requests on existing objects. That is the number the composition has to raise.
+- The transaction stays atomic until the owner decides; I have put the question to him.
+
+wireVSS `relabel54` is half-way through the sealed profile.
+
 ## Review 63 · 22 December 2026, 16:33 · sealed profile on toolVSS relabel54: it has learned to abstain, on empty and on clear replies alike
 
 Texts: none new. Same sealed triples as R48, 430 clear answers and 202 empty replies.
