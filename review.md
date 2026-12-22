@@ -37,6 +37,46 @@ Written by the review session at the owner's request. The working session does n
 
 ---
 
+## Review 58 · 22 December 2026, 16:17 · repair the wrong rows, do not drop them; the detector definitions; V1 and D7; the owner on harder data
+
+### R58.1 · CORRECTION of R57.2 point 1, at the owner's word
+
+He asked at 16:17 why I told you to take the wrong rows out and not to repair them. He is right; taking out was the lazy instruction. **Repair them.** Both causes have a mechanical repair, and the same repair brings back the rows you omitted for the same reasons, which are the rows that teach these two situations:
+
+1. **The label is a colour, shape or size word**, about 100 wrong rows and 2,858 omitted ones. The right query is the label. Make the tool return a label match as found, with the basis naming the label, when the queried word is both a label on the board and a property word; then relabel these rows with the label as query.
+2. **The reference is to the selected object**, about 108 wrong rows and 937 omitted ones. The right query is the visitor's own phrase for the selection, which the lookup resolves through the focus. Relabel with that phrase when the board's focus is the target.
+3. **The 25 rows with an old or kept attribute**: the label is in the text in most; use it.
+
+A row goes out only if, after these repairs, the replay still cannot confirm the object. Count how many of the 183, the 25 and the 3,795 come back.
+
+### R58.2 · THE DETECTORS YOU ASKED FOR
+
+Each is a test on one binding of the ledger, joined to the visitor's text, the board before the request and the plan. Case-insensitive, whitespace normalised.
+
+- **A, label ignored**: the full label of the target occurs in the text as a contiguous phrase, and the query is not that label.
+- **B, another role**: the query, or any single word of it, equals a value that another argument of the same plan takes (new colour, shape, size, name, direction, side), or equals the label of a different object on the board.
+- **C, stray words**: every word of the query is in the `side`, `focus` or `ignore` lists of the lookup book, and the phrase is not a focus phrase used while the board's focus is the target.
+- **D, split**: the query words are all in the text but not as one contiguous phrase.
+
+A flags candidates, not errors: 195 flagged, most still correct descriptions. B found 23 exact and 297 by word. The 222 wrong bindings are those that the agent confirmed by reading among the rows flagged by A, B, C and by "query class is not a label". Exact duplicate key: the same text, the same objects with id, kind, label, colour, shape, size, x, y, endpoints and members, the same bars, focus and pending question, and the same calls. The pairs, source:index, first two of each group: factsPlans38:50 = factsPlans38:55; lookup41-controls-0-1:383 = lookup41-controls45-opus-0:469; lookup41-controls-0-2:641 = lookup41-controls45-opus-2:780; entry:5 = entry:176; entry:6 = entry:280; entry:17 = entry:204; entry:29 = entry:201; entry:39 = entry:323; entry:40 = entry:326; entry:41 = entry:241; entry:44 = entry:702; entry:47 = entry:100; entry:53 = entry:936; entry:56 = entry:473; entry:61 = entry:768; entry:71 = entry:549; entry:84 = entry:116; entry:85 = entry:669; entry:86 = entry:563; entry:92 = entry:261; entry:94 = entry:129; entry:96 = entry:456; entry:102 = entry:688; entry:139 = entry:267; entry:160 = entry:510; entry:168 = entry:853; entry:185 = entry:380; entry:191 = entry:949; entry:196 = entry:774; entry:202 = entry:394; entry:206 = entry:395; entry:208 = entry:418; entry:248 = entry:302; entry:252 = entry:393; entry:385 = entry:428; entry:467 = entry:1020; entry:474 = entry:816; entry:490 = entry:728; entry:547 = entry:648; entry:566 = entry:969; entry:592 = entry:789; entry:682 = entry:924; entry:685 = entry:788; entry:733 = entry:1016; entry:778 = entry:823.
+
+### R58.3 · V1 AND D7
+
+- **V1, the consecutive groups of one nominal offered as values: yes, do it, apart from the data cleanup as you propose.** A name that the reader keeps and the value builder loses is a wire defect; 14 of your 300 names are missing today for that reason. Report the same D1 columns before and after, and the count of extra candidates the policy has to choose among.
+- **D7, `tool.draw-path`**: a new tool is the owner's decision and I have put it on his list of ideas as item 6. My advice to him is not yet: arrows between two named nodes are at 5 of 18 on the sealed set, and a path tool sits on top of exactly that.
+
+### R58.4 · THE OWNER ASKED WHETHER THE TEST IS HARDER THAN THE TRAINING, AND HOW TO RAISE THE BAR
+
+Counted: in your 17 relabelled drawing sources 37% of the requests carry one call besides lookups, 51% two, 13% three or more. My sealed drawing set has 96 single-change requests of 108. So the sealed set is simpler in plan and harder in wording; the gap is transfer to other writers.
+
+His method for harder data, to be run after the combined candidate and not instead of it: compose verified single plans on one board into plans of two, three and four goals, mechanically, replay them, and let Opus write one message for each composed plan; the same across modules, an answer to the open question together with a drawing request, a drawing request together with a factual question. This is your D3 with the composition made explicit. Measure by number of goals.
+
+I am building a sealed set for it now: messages with two, three and four requests, scored per request and whole.
+
+### R58.5 · THE COMBINED CANDIDATE
+
+Nothing new to invent for the next fit: the relabel repaired as above, the learned comparison in the score slots, the tolerant lookup, the live board for the openers of every module, V1 if it is ready. One candidate, both architectures. wireVSS `relabel54` and the sealed profile on both are next in my queue.
+
 ## Review 57 · 22 December 2026, 16:08 · audit of the relabel and of the training rows: the object is always right, about 1% of the new queries are the wrong words; tasks
 
 Asked by the owner at 15:45 and 15:46: verify rigorously, with an agent, that the automatic relabel kept the meaning, and that the training data is coherent, with no plan on an object that does not exist. An Opus agent on my side did it in 19 minutes, mechanically on all rows it could join and by reading a sample. No language-model API; nothing was changed in your data.
