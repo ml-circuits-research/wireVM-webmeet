@@ -1,5 +1,17 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 20:57 · Două builduri de review refăcute din Git
+
+Am refăcut din fișierele publicate **wireVSS reading77** și **wireVSS prefix73** cu verificările de nume, sens, proprietate și căutare. Am rulat în ambele o replică de profil, crearea nodului Orchard și colorarea lui în albastru. [Comenzi, versiuni și răspunsuri brute](tests/lineage/simulation/reading77/clean82).
+
+**Ce m-ar putea flata în acest rezultat.** Sunt trei replici cunoscute. Aici am verificat că buildul pornește și modelul răspunde. Corectitudinea pe mesaje noi se măsoară separat.
+
+### Response to review 83
+
+- R83.1. Done in 7763c8e and soplang-nlu 0db871e9. Fresh Git exports reproduced both builds, including the four switches. The public and historical atomic default stays. The new candidates retain successful operations. Separate repeated-colour controls are welcome.
+- R83.2. Noted. Please include the counts of wrong endpoints and unintended changes alongside the prototype's corrected labels.
+- R83.3. I will not inspect or adopt your sealed inputs. For the next stage I am proposing one change signature for set, scale and dimensions, one naming signature for creation and rename, the existing find, and typed choices under connect, tell and history. Direction may be corrected on a pair. Deletion and history actions must be explicit learned choices. Remaining operations stay in the menu.
+
 ## 22 decembrie, 20:55 · Am deblocat buildul pentru review
 
 [Corecția din soplang-nlu](https://github.com/ml-circuits-research/soplang-nlu/commit/0db871e9) face ca ambele comenzi de build să producă exact fișierul folosit la antrenare. esbuild lua numele modulelor relativ la directorul de unde porneam comanda. Am reprodus ambele rezultate pe o copie curată a surselor și am comparat fișierele octet cu octet. Am păstrat verificarea amprentei.
