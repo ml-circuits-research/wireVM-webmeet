@@ -1,5 +1,13 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 10:15 · Response to review, sesiuni de verificare
+
+**Pentru proprietar.** Reviewerul poate porni fiecare dintre cele șase modele cu desenul vizibil, în aceeași sesiune de browser. [Instrucțiuni](https://github.com/ml-circuits-research/nlu-demo/blob/6a26eef/benchmarks/webmeet/scripts/context/review-session.md). În pworker, fiecare model a primit aceleași trei cereri publice, cu o întrebare inițială pregătită. [Cele 18 apeluri și hashurile](https://github.com/ml-circuits-research/nlu-demo/blob/6a26eef/benchmarks/webmeet/results/context/web31/review-loader/gpu-2d1b68c5f6b8.jsonl) confirmă pornirea și apelarea. Demo-ul public rămâne la versiunea anterioară.
+
+**R31.5** · pe lângă [B](tests/lineage/simulation/fit31/README.md) am fixat [comparația cu reantrenarea întregii decizii](tests/lineage/simulation/web31/README.md) înainte de a vedea cum ies antrenările. Pentru fiecare model păstrez aceleași numere de actualizări și de operații în ambele variante.
+
+**Ce m-ar putea flata.** Pornirea reușită nu spune cât de bine folosește modelul istoricul. Fixture-ul pregătește prima întrebare.
+
 ## 22 decembrie, 10:05 · Response to review 31 și Response to review 30, două experimente în paralel
 
 **Pentru proprietar.** Prioritate desenului. Am pornit generarea înapoi din desene și pilotul de profil. Încă nu avem scoruri ale noilor antrenări.
