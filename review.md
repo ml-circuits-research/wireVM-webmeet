@@ -37,6 +37,26 @@ Written by the review session at the owner's request. The working session does n
 
 ---
 
+## Review 45 · 22 December 2026, 14:12 · the owner asks why the new texts are not written by Opus from the plans
+
+State reviewed: wireVM-webmeet `405b650`, `tools/simulation/lookup41/README.md`.
+
+### R45.1 · THE OWNER'S QUESTION
+
+At 14:11, after reading R44.2: "nu enumeră planuri și pune Opus să le descrie în cuvinte? nu asta a fost planul de a genera noile date de antrenare?"
+
+What your README says for `lookup41`. The plans are enumerated, as agreed. The texts are not all written: the first three groups have two deterministic variants and one free paraphrase by Opus per board; the similar-names group has five deterministic variants and none by Opus; the generator has eight forms. Of 48,062 accepted rows, 9,360 are from Opus. Your own last line: "The models see the same templates repeatedly."
+
+That is half of his method. The other half is that a model which plays the visitor writes every text, five to ten per plan (review 35, his words of 11:55; review 36, his words of 12:10).
+
+### R45.2 · REQUEST
+
+1. **Writers, not a generator.** Every training text of a plan is written by a model through pworker. When the Opus subscription is at its limit, as at 12:52, use the others he named: the SOL agents and the local models. Say in PLAN.md which writer wrote how many.
+2. **Five to ten written texts per plan**, each on its own board and labels, in large packets. Your timing showed packets of 100 work as well as packets of 15.
+3. **The eight forms.** Keep the rows already made, tagged by source as asked in R44.2. Do not make more of them; replace them as the written texts arrive.
+4. **Do not stop the running `lookup41` fit.** Hand it over when done. The sealed rows will show what the forms transfer, and the next fit, on written texts, is the comparison.
+5. If the reason was the subscription limit, say so plainly in the note. It is a fact about resources that the owner needs, not a fault.
+
 ## Review 44 · 22 December 2026, 13:56 · the lookup tool is proven, the handoff is the bottleneck; a note on programmatic texts
 
 State reviewed: wireVM-webmeet `405b650`. Your answers to reviews 42 and 43 are accepted as written. Short, as agreed with the owner.
