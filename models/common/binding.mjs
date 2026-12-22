@@ -63,7 +63,7 @@ export function orderedPositions(values,input,world,start,end){
 
 export function argumentProjection(files,config){
   const {tensors,binding,argumentOrder}=files.get('manifest.json')
-  if(argumentOrder!==undefined&&(!['order','linked'].includes(argumentOrder)||!binding))
+  if(argumentOrder!==undefined&&(!['order','linked','counted'].includes(argumentOrder)||!binding))
     throw Error('Invalid argument order contract')
   const tensor=tensors['binding.weight']
   if(binding===undefined&&tensor===undefined)return
@@ -86,6 +86,8 @@ export function argumentProjection(files,config){
   const project=(query,order)=>{
     if(argumentOrder&&query.length!==order?.positions.length)throw Error('Invalid order features')
     const spans=argumentOrder&&new Map(order.spans)
+    // One numeric history per request, indexed by address and earlier argument slot.
+    const counts=argumentOrder==='counted'?new Map():null
     const atoms=new Map()
     function atom(id){
       if(!atoms.has(id))atoms.set(id,atomBytes(id,dim))
@@ -95,10 +97,12 @@ export function argumentProjection(files,config){
     function extra(selected,candidate,index,current,prior){
       const weight=(r,s)=>(common.get(r)?.get(s)??0)+(selected.get(r)?.get(s)??0)
       let value=0
-      if(argumentOrder==='linked'){
+      if(argumentOrder==='linked'||counts){
         value+=weight(0,1)*Number(current.includes(index))
         value+=weight(0,2)*Number(prior.includes(index))
       }
+      const uses=counts?.get(index)
+      if(uses)for(const [i,count] of uses)value+=weight(0,3+i)*count
       for(let j=0;j<query.length;j++){
         const [r,id]=query[j]
         for(const [s,v] of candidate){
@@ -116,7 +120,7 @@ export function argumentProjection(files,config){
       }
       return value
     }
-    return (op,slot,candidate,index,current,prior)=>{
+    const score=(op,slot,candidate,index,current,prior)=>{
       const specific=local[op][slot]
       let sum=0
       for(const [r,a] of terms){
@@ -134,6 +138,14 @@ export function argumentProjection(files,config){
       if(argumentOrder)sum+=extra(specific,candidate,index,current,prior)
       return sum
     }
+    if(counts)score.record=chosen=>{
+      for(const [i,index] of chosen.entries()){
+        if(!counts.has(index))counts.set(index,new Map())
+        const uses=counts.get(index)
+        uses.set(i,(uses.get(i)??0)+1)
+      }
+    }
+    return score
   }
   project.ordered=argumentOrder!==undefined
   return project

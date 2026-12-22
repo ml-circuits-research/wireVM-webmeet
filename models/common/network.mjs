@@ -244,6 +244,7 @@ async function network(files,wasm,config,architecture,{trace,alpha,reusePrefix,p
       })
       if(times)profileCost({...times,end:performance.now(),positions:step})
       trace?.({logits:[...logits],scores})
+      projection?.record?.(chosen)
       prior=chosen
       return op?{type:config.ops[op],args}:null
     }
