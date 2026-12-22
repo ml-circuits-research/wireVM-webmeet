@@ -199,7 +199,7 @@ def main(work, source, destination, device):
     assert len(rows) == ready['kept'] == len(keys) == len(base)
     current, gain, quantized, log = fit(menu,rows,base,keys)
     assert digest(source) == audit['sha256']
-    inherited = {k:info['simulation'][k] for k in ('arm','inputCondition','acknowledgement','projection','nominalSpans','relabel','partialResults','discussionFocus','sourceOrder','reader','argumentContext','segmentValues','intentTable','intentLabels') if k in info['simulation']}
+    inherited = {k:info['simulation'][k] for k in ('arm','inputCondition','acknowledgement','projection','nominalSpans','relabel','partialResults','discussionFocus','sourceOrder','reader','argumentContext','segmentValues','intentTable','intentLabels','composeKnowledge','inheritedPrefix') if k in info['simulation']}
     params = dict(inherited, corpus='profile43', source=audit['sha256'], seed=731,
                   context=info['context'], menu=menu['dataset'],
                   inputProjection='pointer', scoreSlots=log['slots'], approved=len(rows),

@@ -89,7 +89,7 @@ def main(mode,stage,extra):
     first=stage in ('initial','querybase','arrowbase','namebase')
     if not first:
         prior={'joint':'initial','find':'initial','query':'querybase','pilot':'joint','pairs':'query',
-               'arrowquery':'arrowbase','arrows':'arrowquery','namequery':'namebase','names':'namequery','lookup':'names','authored':'names','balanced45':'names','mixed51':'lookup','named51':'lookup','relabel54':'lookup','trunk59':'relabel54','align66':'trunk59','compose71':'align66',**dict.fromkeys(comparisons,'trunk59')}[stage]
+               'arrowquery':'arrowbase','arrows':'arrowquery','namequery':'namebase','names':'namequery','lookup':'names','authored':'names','balanced45':'names','mixed51':'lookup','named51':'lookup','relabel54':'lookup','trunk59':'relabel54','align66':'trunk59','compose71':'align66',**dict.fromkeys(comparisons,'trunk59'),'blend86':'order74'}[stage]
         parent=output/f'{mode}-mass38-{prior}-731.zip'
     assert f.digest(parent)==f.read(parent.with_suffix('.json'))['sha256']
     info,state=f.unpack(parent)
@@ -242,11 +242,23 @@ def main(mode,stage,extra):
                 with np.load(base/r['original']/'input4.npz') as old:
                     grouping[key]=old['lens']
     model=f.MODELS[mode]({**menu,'context':info['context']},info['roles'])
+    inherited_prefix=info.get('argumentContext')=='prefix'
+    assert inherited_prefix==(stage=='blend86')
+    if inherited_prefix:
+        with torch.random.fork_rng(devices=[]):
+            model.enable_argument_context(prefix=True)
+        extra_keys={'previous.weight','earlier.0.weight','earlier.1.weight'}
+        assert extra_keys<=state.keys() and all(torch.count_nonzero(state[k]) for k in extra_keys)
     model.load_state_dict(state,strict=True)
+    if inherited_prefix:
+        assert all(torch.equal(state[k],model.state_dict()[k]) for k in extra_keys)
+        assert info['simulation']['reader']==specs['reader']
+        assert info['simulation']['inputCondition']=='input4' and info['simulation']['sourceOrder']
+        print('Inherited causal prefix',f.digest(parent),flush=True)
     if paired_prefix:
         assert coverage==paired_meta['coverage']
         assert f.digest(parent)==paired_meta['params']['source']
-    if use_prefix:
+    if use_prefix and not inherited_prefix:
         with torch.random.fork_rng(devices=[]):
             model.enable_argument_context(prefix=True)
         extra_keys=set(model.state_dict())-state.keys()
@@ -340,6 +352,7 @@ def main(mode,stage,extra):
         params.update(argumentContext='prefix',partialResults=True,discussionFocus=True,
                       sourceOrder=stage!='base77',reader=specs['reader'])
     if stage in ('segments81','intents85'):params.update(segmentValues=True)
+    if stage=='blend86':params.update(composeKnowledge=True,inheritedPrefix=True)
     if stage=='intents85':
         extension['intentTable']=intent_table
         params.update(intentTable=specs['intentLabels']['menu'],intentLabels=specs['intentLabels']['labels'])

@@ -74,6 +74,10 @@ for mode in modes:
         assert digest(base/'order74/schedule.json')==spec['control']
     if stage=='align66':
         assert joint['schedule']==spec['batches']==read(old.with_suffix('.json'))['params']['joint']['schedule']
+    if stage=='blend86':
+        assert spec['parent']=='order74' and spec['blend']['baseRows']==parent['rows']
+        assert params['inheritedPrefix'] and joint['inheritedPrefix']
+        assert params['composeKnowledge'] and joint['composeKnowledge']
     assert digest(old) == spec['parents'][mode] == params['parent'] == joint['source']
     assert params['relabel'] == joint['relabel'] == digest(here/'schedule.json')
     assert params['inputCondition'] == joint['inputCondition'] == 'input4'

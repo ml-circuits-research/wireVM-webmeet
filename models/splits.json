@@ -5,6 +5,12 @@
   "pins": "common/training/sources.json",
   "base": "sop-llm-dataset/datasets/common/assistant/editor-circuits-v1",
   "simulation": {
+    "blend86": {
+      "unit": "An entire board family across connections86, renames86, twins88 and interleave88, including all writer variants and prior turns.",
+      "train": "Inherit order74 with all verified opening86 replacements at their original indices. Add all four authored packs after real execution and whole-family overlap separation. No catalog-only question supplement.",
+      "development": "Every family with a normalized full visitor turn found in the public cases stays in development across all four packs. Preserve all assignments, rejected cases and original packs. The schedule records hashes and filtered view indices.",
+      "sealed": "The independent reviewer holds the hidden messages. No requests, labels or information about their boundaries are available to training."
+    },
     "decomposition90": {
       "unit": "Intact visitor request including every dependent action and the initial board. All parts share one assignment.",
       "train": "None. No message, boundary or expected effect from this suite can enter training.",
@@ -25,7 +31,7 @@
     },
     "openings86": {
       "unit": "Keep earlier first messages by their original training family. A catalog question has one session. Match only on the prior train split.",
-      "train": "Compare the same exact order74 rows replacing 969 approved greetings and invitations and 118 factual starts by ordered replay, preserving weights, supervision and the original index of every example. A separate supplement uses verified one-turn training questions from knowledge/assistant/editor-capabilities-v1/knowledge.",
+      "train": "Compare the same exact order74 rows replacing 969 approved greetings and invitations and 118 factual starts by ordered replay, preserving weights, supervision and the original index of every example. The separate catalog supplement is retained as a preparation artifact and is outside the scheduled fit.",
       "development": "Compare normalized hashes to public case files. No public grades enter the selection. Visible evaluation material stays in development.",
       "sealed": "Held by the independent reviewer."
     },

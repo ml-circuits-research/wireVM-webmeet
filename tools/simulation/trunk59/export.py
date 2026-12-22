@@ -31,6 +31,9 @@ with zipfile.ZipFile(src) as z:
         assert params['sourceOrder']==(stage!='base77')
         assert params['reader']==read(schedule)['reader']
         assert params.get('segmentValues',False)==(stage in ('segments81','intents85'))
+        if stage=='blend86':
+            assert params['composeKnowledge'] and params['inheritedPrefix']
+            assert params['parent']==sha(root/'models/wireVSS/weights/candidates/mass38/wireVSS-mass38-order74-731.zip')
         if stage=='intents85':
             assert info['intentTable']==read(audit/'menu.json')
             assert params['intentTable']==sha(audit/'menu.json')

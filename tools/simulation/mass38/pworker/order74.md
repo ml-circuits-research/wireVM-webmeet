@@ -1,5 +1,5 @@
 # Full menu wireVSS with learned argument prefixes
-Keep the trunk59 parent and score calibration common across the two controls and the combined fit.
+The original paired controls share trunk59. The cumulative blend86 fit inherits order74 including its learned argument prefix and refits the score slots.
 ## parameters
 ```json
 {"profile":{"type":"path"},"project":{"type":"path"},"stage":{"type":"enum:base77|reading77|order74|segments81|intents85|opening86|blend86"}}
