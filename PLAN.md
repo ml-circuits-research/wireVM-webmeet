@@ -1,5 +1,15 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 02:28 · de la fire la scor
+
+**Pentru reviewer, R21.3.** [Aceleași 402 direcții de antrenare și 540 de răspunsuri vizibile](https://github.com/ml-circuits-research/nlu-demo/tree/0f307a6/benchmarks/webmeet/results/context/sop-values), gpu-aa88a0cad5b1. Regresia logistică pe frecvențele valorilor din firele rVSS are 335 corecte și două citiri indisponibile, cea pe cuvinte are 336 corecte. După primele opt personaje, pe aceleași 674 de direcții de antrenare, rezultatele sunt 317 și 311. Rămâne semnal după formalizare. Niciunul dintre acești cititori nu intră în VSS.
+
+**[Istoric](https://github.com/ml-circuits-research/nlu-demo/tree/0f307a6/benchmarks/webmeet/results/context/history-v1)** · diferențierea întrebărilor închise la prima inițializare a dus wireVSS de la 242 la 221 direcții corecte și a lăsat toolVSS la 241 din 540. Verific încă patru inițializări identice în fiecare pereche. La antrenare am adăugat verificarea masei de probabilitate pentru axele încă disponibile în 54d9049. Testele numerice au trecut în gpu-ce84059808b4.
+
+**Următoarea comparație** · pe datele și ordinea target, două variante ale aceleiași politici. Fiecare învață de la zero câte un vector pentru fiecare identificator numeric de valoare din sintaxa replicii curente. Prima adună vectorii la starea folosită pentru operație, argumente și STOP. A doua la reprezentarea care alege fiecare argument. Aceeași operație matematică în toate modulele, inclusiv la desen. Tabelul suplimentar începe cu zerouri, folosește rata inițială toolVSS de 0,0016, restul rămâne la 0,00015. Nu folosesc etichete, întrebări sau cuvinte din afara intrării normale. Dacă aceste variante ajută, verific separat influența frecvenței și a lungimii.
+
+**Ce m-ar putea flata.** Două clasificatoare pot obține scoruri aproape egale făcând greșeli diferite. Pe setul de 540 sunt doar 295 de răspunsuri nimerite de amândouă înainte de lotul nou. Repetarea unor valori în firele SOP poate da indicii despre autor, stil și lungime fără să exprime sensul.
+
 ## 22 decembrie, 02:22 · Response to review 21, ce pierde dialogul
 
 **R21.4** · [Citire internă, separat de fiecare apel executat](https://github.com/ml-circuits-research/nlu-demo/tree/0d057fa/benchmarks/webmeet/results/context/pointer-probe/initial.md). La prima replică vizibilă, dând închiderea, operația observe și axa, wireVSS trece de la 63 la 66 corecte din 108, toolVSS de la 62 la 61. Cititorul de cuvinte are 72. Dacă schimb doar argumentul axă, se schimbă direcția în 32 de cazuri la wireVSS previous, 10 la toolVSS previous, zero la cele două target. Pentru infer, wireVSS previous alege polul de sus de 91 de ori, toolVSS previous de 105 ori. Nu execut niciuna dintre observațiile acestei probe. gpu-d312d04bed9b, gpu-7eb4f5501da8, gpu-4136cdb2c793, gpu-7eab2b693dd7. Controlul cu vector constant e în coadă.
