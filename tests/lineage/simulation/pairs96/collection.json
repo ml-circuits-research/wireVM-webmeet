@@ -1,0 +1,171 @@
+{
+  "stage": "pairs96",
+  "source": "contrasts96",
+  "control": "919eae928db8458a9fb69a3babed7e6396d143c3b5c7f9bc1136b65fa2b05a46",
+  "reader": {
+    "model": "23342f01014c631b3e9fc6275711ea44344f70e47f6b5e6bf7aa76facdc66f1c",
+    "bundle": "0ebcc5f74057f06b59b13b179a419dd2e52aab478b070652a4f1ce0e428cd93e"
+  },
+  "menu": "dcf9aa0f163d46946437f9138a52f52a9597503284c7c88c41b9e48401b79ec6",
+  "header": "c36d09b037ccdbd3e6c77fad5629ed92257db5710fc0574da32284dc017c4376",
+  "shards": {
+    "contrasts96-0": {
+      "rows": 1375,
+      "accepted": "f7deadbac0c9a840c4b129516d5aeec6809cf39debf3e904f47ac16010746013",
+      "families": 59,
+      "operations": {
+        "tool.draw-find": 937,
+        "tool.draw-arrow": 280,
+        "tool.dialog-reply": 689,
+        "tool.draw-rename": 158,
+        "tool.draw-set": 153,
+        "tool.draw-scale": 66,
+        "tool.draw-node": 29,
+        "STOP": 1375
+      },
+      "decisions": 3687,
+      "kinds": {
+        "edit": 686,
+        "remark": 689
+      }
+    },
+    "contrasts96-1": {
+      "rows": 1392,
+      "accepted": "caf8e8c2dbc32ad8693d25ea3200b889c007f94a84ab43e1164cfa4a4069d67a",
+      "families": 60,
+      "operations": {
+        "tool.draw-find": 937,
+        "tool.draw-rename": 152,
+        "tool.dialog-reply": 702,
+        "tool.draw-node": 26,
+        "tool.draw-scale": 78,
+        "tool.draw-set": 161,
+        "tool.draw-arrow": 273,
+        "STOP": 1392
+      },
+      "decisions": 3721,
+      "kinds": {
+        "edit": 690,
+        "remark": 702
+      }
+    },
+    "contrasts96-2": {
+      "rows": 1392,
+      "accepted": "60fef5982e99ceb7ef2a750f6eb3c6996831db152a0d4525a294eceb978200c0",
+      "families": 60,
+      "operations": {
+        "tool.draw-find": 938,
+        "tool.draw-set": 144,
+        "tool.dialog-reply": 700,
+        "tool.draw-rename": 154,
+        "tool.draw-arrow": 273,
+        "tool.draw-scale": 94,
+        "tool.draw-node": 27,
+        "STOP": 1392
+      },
+      "decisions": 3722,
+      "kinds": {
+        "edit": 692,
+        "remark": 700
+      }
+    },
+    "contrasts96-3": {
+      "rows": 1392,
+      "accepted": "dacf69159bcfbd3553e8262ec308945e7f6dc79c4edff95927f7a3def915b822",
+      "families": 60,
+      "operations": {
+        "tool.draw-find": 981,
+        "tool.draw-set": 149,
+        "tool.dialog-reply": 701,
+        "tool.draw-rename": 142,
+        "tool.draw-arrow": 308,
+        "tool.draw-scale": 74,
+        "tool.draw-node": 18,
+        "STOP": 1392
+      },
+      "decisions": 3765,
+      "kinds": {
+        "edit": 691,
+        "remark": 701
+      }
+    },
+    "contrasts96-4": {
+      "rows": 1392,
+      "accepted": "b0eff356105c92b6a8db190a9886ed8c7328090aca2a000634177219aeca54cf",
+      "families": 60,
+      "operations": {
+        "tool.draw-find": 963,
+        "tool.draw-scale": 59,
+        "tool.dialog-reply": 701,
+        "tool.draw-rename": 153,
+        "tool.draw-arrow": 299,
+        "tool.draw-set": 153,
+        "tool.draw-node": 27,
+        "STOP": 1392
+      },
+      "decisions": 3747,
+      "kinds": {
+        "edit": 691,
+        "remark": 701
+      }
+    }
+  },
+  "counts": {
+    "attempts": 7000,
+    "verified": 6943,
+    "rejected": 57,
+    "reserved": 0,
+    "retained": 6943,
+    "families": 299,
+    "byKind": {
+      "edit": 3450,
+      "remark": 3493
+    },
+    "distinctMessages": 6932
+  },
+  "pairs": {
+    "all": {
+      "complete": 3443,
+      "remark-only": 50,
+      "edit-only": 7
+    },
+    "train": {
+      "complete": 3443,
+      "remark-only": 50,
+      "edit-only": 7
+    }
+  },
+  "operations": {
+    "tool.draw-find": 4756,
+    "tool.draw-arrow": 1433,
+    "tool.dialog-reply": 3493,
+    "tool.draw-rename": 759,
+    "tool.draw-set": 760,
+    "tool.draw-scale": 371,
+    "tool.draw-node": 127,
+    "STOP": 6943
+  },
+  "rows": 6943,
+  "excludedParents": [
+    "connections86-places-167"
+  ],
+  "inheritedTrainingRows": {},
+  "coverage": "3425b785b60d0882ae41a89ae90e044aba908df7120c859acf4f3aad17e9b3fa",
+  "replay": "a05b3c42ebdec8b7b3c018e81af2714b3e0ed4b52ec13123ae1f9c1a06464a2f",
+  "overlap": "93df35324ccefaf3ef731dac1c0d5d1f3a273fb6e1ac8eda3572a35183a42de8",
+  "implementation": {
+    "tools/simulation/pairs96/collect.py": "814aacf17f07252a0331c62e19292b25388b4f28218b58aa6eb8453d8b879a16",
+    "tools/simulation/pairs96/mentions.mjs": "0c125c1c098d38befe46fda518438a76e0666fc522a7fe99c9a3398601de9dd9",
+    "tools/simulation/pairs96/roster.mjs": "d7dc84db479d3daf1cd13f53732184dee040cd55697edb563665267638913728",
+    "tools/simulation/pairs96/assign.mjs": "364d2006e697ef25afa7ad5bbe115d668721e88ade57e02a0ea104d5688a6007",
+    "tools/simulation/contrasts74/pack.py": "9b4009bea48b1e80d24b26914d2a22b0c45c024321795a37b71f313c3bc8fc5b",
+    "tools/simulation/contrasts74/replay.mjs": "3153881b61cb811dce51f64d6c670636feef1f56ac3c19ab2c0fccbd754cd1f7",
+    "tools/simulation/contrasts74/reader.mjs": "2b14f35bd1b44efe6c10a843446bf2d1015da9678c77681829d1c8306ff549a9",
+    "tools/simulation/contrasts74/equivalent.mjs": "b51d1e28333cf4003992f7b5977a23c48b0863d755598888148e4ce7b8195dfd",
+    "tools/simulation/openings86/blend.py": "cd64be5717b5fba1841c5fc18241543c90d2dbbfa377852973f1b95d194fc72a",
+    "tools/simulation/twins88/pack.py": "aeea25ae272b3a96b281487fb38d2324b068b7656a66f57397ed002a1cbf922e",
+    "tools/simulation/author38/submitted.mjs": "08b8b6e9cf1d2b082d2706d51f14b7d102f105d0528bddc0f0acc9bbb0ec5eca",
+    "tools/simulation/author38/recover.mjs": "473fdb2ce6bd784f22667e1c3a31b474ff8b070df8de890175ad33295c4e6436",
+    "tools/simulation/author38/result.mjs": "6cd718f90c772de9c216093c7b80d92540a2c72710eeeccc06dcfc5e6a907abf"
+  }
+}

@@ -1,0 +1,1468 @@
+{
+  "stage": "pairs96",
+  "source": "contrasts96",
+  "control": "919eae928db8458a9fb69a3babed7e6396d143c3b5c7f9bc1136b65fa2b05a46",
+  "reader": {
+    "model": "23342f01014c631b3e9fc6275711ea44344f70e47f6b5e6bf7aa76facdc66f1c",
+    "bundle": "0ebcc5f74057f06b59b13b179a419dd2e52aab478b070652a4f1ce0e428cd93e"
+  },
+  "menu": "dcf9aa0f163d46946437f9138a52f52a9597503284c7c88c41b9e48401b79ec6",
+  "header": "c36d09b037ccdbd3e6c77fad5629ed92257db5710fc0574da32284dc017c4376",
+  "shards": {
+    "contrasts96-0": {
+      "rows": 1375,
+      "accepted": "f7deadbac0c9a840c4b129516d5aeec6809cf39debf3e904f47ac16010746013",
+      "families": 59,
+      "operations": {
+        "tool.draw-find": 937,
+        "tool.draw-arrow": 280,
+        "tool.dialog-reply": 689,
+        "tool.draw-rename": 158,
+        "tool.draw-set": 153,
+        "tool.draw-scale": 66,
+        "tool.draw-node": 29,
+        "STOP": 1375
+      },
+      "decisions": 3687,
+      "kinds": {
+        "edit": 686,
+        "remark": 689
+      }
+    },
+    "contrasts96-1": {
+      "rows": 1392,
+      "accepted": "caf8e8c2dbc32ad8693d25ea3200b889c007f94a84ab43e1164cfa4a4069d67a",
+      "families": 60,
+      "operations": {
+        "tool.draw-find": 937,
+        "tool.draw-rename": 152,
+        "tool.dialog-reply": 702,
+        "tool.draw-node": 26,
+        "tool.draw-scale": 78,
+        "tool.draw-set": 161,
+        "tool.draw-arrow": 273,
+        "STOP": 1392
+      },
+      "decisions": 3721,
+      "kinds": {
+        "edit": 690,
+        "remark": 702
+      }
+    },
+    "contrasts96-2": {
+      "rows": 1392,
+      "accepted": "60fef5982e99ceb7ef2a750f6eb3c6996831db152a0d4525a294eceb978200c0",
+      "families": 60,
+      "operations": {
+        "tool.draw-find": 938,
+        "tool.draw-set": 144,
+        "tool.dialog-reply": 700,
+        "tool.draw-rename": 154,
+        "tool.draw-arrow": 273,
+        "tool.draw-scale": 94,
+        "tool.draw-node": 27,
+        "STOP": 1392
+      },
+      "decisions": 3722,
+      "kinds": {
+        "edit": 692,
+        "remark": 700
+      }
+    },
+    "contrasts96-3": {
+      "rows": 1392,
+      "accepted": "dacf69159bcfbd3553e8262ec308945e7f6dc79c4edff95927f7a3def915b822",
+      "families": 60,
+      "operations": {
+        "tool.draw-find": 981,
+        "tool.draw-set": 149,
+        "tool.dialog-reply": 701,
+        "tool.draw-rename": 142,
+        "tool.draw-arrow": 308,
+        "tool.draw-scale": 74,
+        "tool.draw-node": 18,
+        "STOP": 1392
+      },
+      "decisions": 3765,
+      "kinds": {
+        "edit": 691,
+        "remark": 701
+      }
+    },
+    "contrasts96-4": {
+      "rows": 1392,
+      "accepted": "b0eff356105c92b6a8db190a9886ed8c7328090aca2a000634177219aeca54cf",
+      "families": 60,
+      "operations": {
+        "tool.draw-find": 963,
+        "tool.draw-scale": 59,
+        "tool.dialog-reply": 701,
+        "tool.draw-rename": 153,
+        "tool.draw-arrow": 299,
+        "tool.draw-set": 153,
+        "tool.draw-node": 27,
+        "STOP": 1392
+      },
+      "decisions": 3747,
+      "kinds": {
+        "edit": 691,
+        "remark": 701
+      }
+    }
+  },
+  "counts": {
+    "attempts": 7000,
+    "verified": 6943,
+    "rejected": 57,
+    "reserved": 0,
+    "retained": 6943,
+    "families": 299,
+    "byKind": {
+      "edit": 3450,
+      "remark": 3493
+    },
+    "distinctMessages": 6932
+  },
+  "pairs": {
+    "all": {
+      "complete": 3443,
+      "remark-only": 50,
+      "edit-only": 7
+    },
+    "train": {
+      "complete": 3443,
+      "remark-only": 50,
+      "edit-only": 7
+    }
+  },
+  "operations": {
+    "tool.draw-find": 4756,
+    "tool.draw-arrow": 1433,
+    "tool.dialog-reply": 3493,
+    "tool.draw-rename": 759,
+    "tool.draw-set": 760,
+    "tool.draw-scale": 371,
+    "tool.draw-node": 127,
+    "STOP": 6943
+  },
+  "rows": 6943,
+  "excludedParents": [
+    "connections86-places-167"
+  ],
+  "inheritedTrainingRows": {},
+  "coverage": "3425b785b60d0882ae41a89ae90e044aba908df7120c859acf4f3aad17e9b3fa",
+  "replay": "a05b3c42ebdec8b7b3c018e81af2714b3e0ed4b52ec13123ae1f9c1a06464a2f",
+  "overlap": "93df35324ccefaf3ef731dac1c0d5d1f3a273fb6e1ac8eda3572a35183a42de8",
+  "implementation": {
+    "tools/simulation/pairs96/collect.py": "814aacf17f07252a0331c62e19292b25388b4f28218b58aa6eb8453d8b879a16",
+    "tools/simulation/pairs96/mentions.mjs": "0c125c1c098d38befe46fda518438a76e0666fc522a7fe99c9a3398601de9dd9",
+    "tools/simulation/pairs96/roster.mjs": "d7dc84db479d3daf1cd13f53732184dee040cd55697edb563665267638913728",
+    "tools/simulation/pairs96/assign.mjs": "364d2006e697ef25afa7ad5bbe115d668721e88ade57e02a0ea104d5688a6007",
+    "tools/simulation/contrasts74/pack.py": "9b4009bea48b1e80d24b26914d2a22b0c45c024321795a37b71f313c3bc8fc5b",
+    "tools/simulation/contrasts74/replay.mjs": "3153881b61cb811dce51f64d6c670636feef1f56ac3c19ab2c0fccbd754cd1f7",
+    "tools/simulation/contrasts74/reader.mjs": "2b14f35bd1b44efe6c10a843446bf2d1015da9678c77681829d1c8306ff549a9",
+    "tools/simulation/contrasts74/equivalent.mjs": "b51d1e28333cf4003992f7b5977a23c48b0863d755598888148e4ce7b8195dfd",
+    "tools/simulation/openings86/blend.py": "cd64be5717b5fba1841c5fc18241543c90d2dbbfa377852973f1b95d194fc72a",
+    "tools/simulation/twins88/pack.py": "aeea25ae272b3a96b281487fb38d2324b068b7656a66f57397ed002a1cbf922e",
+    "tools/simulation/author38/submitted.mjs": "08b8b6e9cf1d2b082d2706d51f14b7d102f105d0528bddc0f0acc9bbb0ec5eca",
+    "tools/simulation/author38/recover.mjs": "473fdb2ce6bd784f22667e1c3a31b474ff8b070df8de890175ad33295c4e6436",
+    "tools/simulation/author38/result.mjs": "6cd718f90c772de9c216093c7b80d92540a2c72710eeeccc06dcfc5e6a907abf"
+  },
+  "collection": "2f8f965af9e7196c35ec725355f9849a63f5cfdd068cc2d3ad9fe628f930ce5b",
+  "sources": {
+    "mass38/contrasts96-0": {
+      "rows": 1375,
+      "trace": "da062b10f26baee7b6400df736a58f846814c2f0c3a4bf030cff29cf8a016e31",
+      "accepted": "f7deadbac0c9a840c4b129516d5aeec6809cf39debf3e904f47ac16010746013",
+      "packed": "3a23fd68bc54352cd2fac7d52ef4f189a2a10f951c6093dfcd6017764298787f",
+      "overlap": "ad17223d4a6a5b7b2c0e8f9af1c5b7dfaecafc39641eacd8fb5dae81bf1e2a7b",
+      "metadata": "01079b7500e4523a27a7bc200960de1a4a228068ed82eed5cd29ef85623d90f3",
+      "encoder": "c69a3b727855bdb5ff291d0ba7f43c2e0e4ec4ad9cd2e233b172045811c095bb",
+      "writer": "contrasts96",
+      "zone": "P"
+    },
+    "mass38/contrasts96-1": {
+      "rows": 1392,
+      "trace": "43a9e3aed21fc54439c323106960a0ec4e4ed404e210fdd3beaa407c1460e16d",
+      "accepted": "caf8e8c2dbc32ad8693d25ea3200b889c007f94a84ab43e1164cfa4a4069d67a",
+      "packed": "cefcdb076c086a7fcac1b284cc2a9d83a40cf041bfd8e265d7ab332c4296b87f",
+      "overlap": "620f3bd6abaeba86ae8bd47fb9931c5940b262a0c718e11fa516097938b961f8",
+      "metadata": "7682a1c61197efe47445069c1a58d3e598e52a789bc7319aea73b8086bceb9e0",
+      "encoder": "c69a3b727855bdb5ff291d0ba7f43c2e0e4ec4ad9cd2e233b172045811c095bb",
+      "writer": "contrasts96",
+      "zone": "P"
+    },
+    "mass38/contrasts96-2": {
+      "rows": 1392,
+      "trace": "69c3417d7cbf3e70bd68a7d1f60d006e66637c8f270a461264c6ebf5cb435323",
+      "accepted": "60fef5982e99ceb7ef2a750f6eb3c6996831db152a0d4525a294eceb978200c0",
+      "packed": "862e4029e2dcf753abcd3b37b0c5a0fe2241d1ee840a4e509518c6172c67304f",
+      "overlap": "2a5e48d07a641a16b01fad3aa231067d3529da3455f95e26291cc4ed516c0bde",
+      "metadata": "7c18ccd447c2cd9b54f980bfa52452018c59c64b65df08327f504b4c2cbe701d",
+      "encoder": "c69a3b727855bdb5ff291d0ba7f43c2e0e4ec4ad9cd2e233b172045811c095bb",
+      "writer": "contrasts96",
+      "zone": "P"
+    },
+    "mass38/contrasts96-3": {
+      "rows": 1392,
+      "trace": "6de2ab519966c114ac22c21ba2f13e3aaea01cf8e061e66e09c099a0fe4f81ca",
+      "accepted": "dacf69159bcfbd3553e8262ec308945e7f6dc79c4edff95927f7a3def915b822",
+      "packed": "b5a549d2bcc4218e1ccab3419a50390dea16ee0c1936e0df7f91515ee8cf9213",
+      "overlap": "d187b28d9c251b59ddb4ea185d162a948089f5eded2b9b9b1cfc519828211539",
+      "metadata": "12f1c23cc4f4148dee8cff1c2da510d6dab6338eb531e2a113dae9edec842126",
+      "encoder": "c69a3b727855bdb5ff291d0ba7f43c2e0e4ec4ad9cd2e233b172045811c095bb",
+      "writer": "contrasts96",
+      "zone": "P"
+    },
+    "mass38/contrasts96-4": {
+      "rows": 1392,
+      "trace": "0e631360f990e41fd8383a4f7687dc3e32df35535e9a3ac4b263a42283d5b899",
+      "accepted": "b0eff356105c92b6a8db190a9886ed8c7328090aca2a000634177219aeca54cf",
+      "packed": "1045fbc878c4e2155c75603dd2df64fb3697bf55a28a8cfc400a9445172a0d37",
+      "overlap": "70c0e76a8a487e8a0a1c1c7355f6d248a2a71d467cf017b012311e66718d57dd",
+      "metadata": "bfcc0e43ee02f4d487205427d6b42448a3d1448ea3affde5df712c6b39d19b9e",
+      "encoder": "c69a3b727855bdb5ff291d0ba7f43c2e0e4ec4ad9cd2e233b172045811c095bb",
+      "writer": "contrasts96",
+      "zone": "P"
+    }
+  },
+  "proofs": {
+    "mass38/contrasts96-0": "3e4829f26b99022b0146bc1708e09aad5e3f3bdb48cd2e6206f8aaecfe3d852b",
+    "mass38/contrasts96-1": "031ac8a0b02f0c53cc94782c925b98716854fc41ae9824a90262d19e8ec83dbf",
+    "mass38/contrasts96-2": "8959ed0420a27f7b652c1e6bdb40765e2bdb5c95c1c033cedfbc70bfd7aecc09",
+    "mass38/contrasts96-3": "9a56b5ff0f8dda4a3ad96f4cb4d94af475e63db87698d3c27c6f48f8827b04c1",
+    "mass38/contrasts96-4": "a722cdbc52e006b336a5d02986291e9147697a438b49fe2e79b974c1235b0587"
+  },
+  "zone": "P",
+  "summary": {
+    "attempts": 7000,
+    "verified": 6943,
+    "situations": 6943,
+    "families": 299,
+    "turns": 6943,
+    "decisions": 18642,
+    "withHistory": 0,
+    "operations": {
+      "STOP": 6943,
+      "tool.dialog-reply": 3493,
+      "tool.draw-arrow": 1433,
+      "tool.draw-find": 4756,
+      "tool.draw-node": 127,
+      "tool.draw-rename": 759,
+      "tool.draw-scale": 371,
+      "tool.draw-set": 760
+    },
+    "writers": {
+      "claude-opus-5-5": 6943
+    }
+  },
+  "packing": {
+    "tools/simulation/pairs96/pack.py": "25f9ad4d297bf771cb5ca3420094dbcecdcc3b0107fef9b6c1e2c805813d303e",
+    "tools/simulation/fit.py": "8bc0892b6d1d53eea0d30d466823b2378c33329666c0a667d4c047c0ada751bc",
+    "tools/simulation/fit31/prepare.py": "e710d34f91116ccf943c013895287ebd5085744d0a66126b114c8770ea6b0cf0",
+    "tools/simulation/fit31/encode.mjs": "c69a3b727855bdb5ff291d0ba7f43c2e0e4ec4ad9cd2e233b172045811c095bb",
+    "tools/context/encode.mjs": "cfcd5bfa0856507aa6545795034fff3ddc08e2a50b81c9cec4265493ce5e4216",
+    "tools/context/fit.py": "81de8de78ff107afdb53045c7567c79103f0c5f8f3a23b2c6be148668a7c517e",
+    "models/common/encoder.mjs": "c5df834b165f8c8b4458354b643bcc1e71028bd52b6e29e0c6b23466d1b94351",
+    "wireVMTools/common/policy-contract.mjs": "bf9a8afbe9c7d39daadc76c5e57f4d6fe6ce0dd7534d26e61c632c0b154950c9"
+  },
+  "decisions": 18642,
+  "families": {
+    "connections86-creative-0": {
+      "edit": 11,
+      "remark": 11
+    },
+    "connections86-creative-1": {
+      "edit": 11,
+      "remark": 11
+    },
+    "connections86-creative-10": {
+      "edit": 11,
+      "remark": 11
+    },
+    "connections86-creative-11": {
+      "edit": 11,
+      "remark": 10
+    },
+    "connections86-creative-12": {
+      "edit": 11,
+      "remark": 12
+    },
+    "connections86-creative-13": {
+      "edit": 11,
+      "remark": 11
+    },
+    "connections86-creative-14": {
+      "edit": 11,
+      "remark": 11
+    },
+    "connections86-creative-15": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-creative-16": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-creative-17": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-creative-18": {
+      "edit": 11,
+      "remark": 11
+    },
+    "connections86-creative-19": {
+      "edit": 11,
+      "remark": 12
+    },
+    "connections86-creative-2": {
+      "edit": 11,
+      "remark": 12
+    },
+    "connections86-creative-20": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-creative-21": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-creative-22": {
+      "edit": 11,
+      "remark": 11
+    },
+    "connections86-creative-23": {
+      "remark": 12,
+      "edit": 10
+    },
+    "connections86-creative-24": {
+      "edit": 10,
+      "remark": 11
+    },
+    "connections86-creative-25": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-creative-26": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-creative-27": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-creative-28": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-creative-29": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-creative-3": {
+      "edit": 11,
+      "remark": 11
+    },
+    "connections86-creative-30": {
+      "edit": 10,
+      "remark": 11
+    },
+    "connections86-creative-31": {
+      "edit": 10,
+      "remark": 11
+    },
+    "connections86-creative-32": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-creative-33": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-creative-34": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-creative-35": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-creative-36": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-creative-37": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-creative-38": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-creative-39": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-creative-4": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-creative-40": {
+      "edit": 11,
+      "remark": 11
+    },
+    "connections86-creative-41": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-creative-42": {
+      "edit": 11,
+      "remark": 11
+    },
+    "connections86-creative-43": {
+      "edit": 11,
+      "remark": 11
+    },
+    "connections86-creative-44": {
+      "edit": 11,
+      "remark": 11
+    },
+    "connections86-creative-45": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-creative-46": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-creative-47": {
+      "edit": 11,
+      "remark": 11
+    },
+    "connections86-creative-48": {
+      "edit": 11,
+      "remark": 11
+    },
+    "connections86-creative-49": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-creative-5": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-creative-50": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-creative-51": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-creative-52": {
+      "edit": 11,
+      "remark": 12
+    },
+    "connections86-creative-53": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-creative-54": {
+      "edit": 11,
+      "remark": 11
+    },
+    "connections86-creative-55": {
+      "edit": 12,
+      "remark": 11
+    },
+    "connections86-creative-56": {
+      "edit": 11,
+      "remark": 11
+    },
+    "connections86-creative-57": {
+      "edit": 11,
+      "remark": 12
+    },
+    "connections86-creative-58": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-creative-59": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-creative-6": {
+      "edit": 11,
+      "remark": 11
+    },
+    "connections86-creative-60": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-creative-61": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-creative-62": {
+      "edit": 11,
+      "remark": 11
+    },
+    "connections86-creative-63": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-creative-64": {
+      "edit": 11,
+      "remark": 11
+    },
+    "connections86-creative-65": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-creative-66": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-creative-67": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-creative-68": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-creative-69": {
+      "edit": 11,
+      "remark": 12
+    },
+    "connections86-creative-7": {
+      "edit": 11,
+      "remark": 11
+    },
+    "connections86-creative-70": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-creative-71": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-creative-72": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-creative-73": {
+      "edit": 11,
+      "remark": 11
+    },
+    "connections86-creative-74": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-creative-75": {
+      "edit": 11,
+      "remark": 11
+    },
+    "connections86-creative-76": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-creative-77": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-creative-78": {
+      "edit": 11,
+      "remark": 10
+    },
+    "connections86-creative-79": {
+      "edit": 11,
+      "remark": 12
+    },
+    "connections86-creative-8": {
+      "edit": 11,
+      "remark": 11
+    },
+    "connections86-creative-80": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-creative-81": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-creative-82": {
+      "edit": 11,
+      "remark": 12
+    },
+    "connections86-creative-83": {
+      "edit": 11,
+      "remark": 11
+    },
+    "connections86-creative-84": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-creative-85": {
+      "edit": 11,
+      "remark": 12
+    },
+    "connections86-creative-86": {
+      "edit": 11,
+      "remark": 11
+    },
+    "connections86-creative-87": {
+      "edit": 11,
+      "remark": 11
+    },
+    "connections86-creative-88": {
+      "edit": 10,
+      "remark": 11
+    },
+    "connections86-creative-89": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-creative-9": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-creative-90": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-creative-91": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-creative-92": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-creative-93": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-creative-94": {
+      "edit": 11,
+      "remark": 12
+    },
+    "connections86-creative-95": {
+      "edit": 11,
+      "remark": 11
+    },
+    "connections86-creative-96": {
+      "edit": 11,
+      "remark": 11
+    },
+    "connections86-creative-97": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-creative-98": {
+      "remark": 11,
+      "edit": 10
+    },
+    "connections86-creative-99": {
+      "edit": 11,
+      "remark": 11
+    },
+    "connections86-places-100": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-places-101": {
+      "edit": 11,
+      "remark": 12
+    },
+    "connections86-places-102": {
+      "edit": 10,
+      "remark": 12
+    },
+    "connections86-places-103": {
+      "edit": 11,
+      "remark": 11
+    },
+    "connections86-places-104": {
+      "edit": 10,
+      "remark": 11
+    },
+    "connections86-places-105": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-places-106": {
+      "edit": 11,
+      "remark": 11
+    },
+    "connections86-places-107": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-places-108": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-places-109": {
+      "edit": 11,
+      "remark": 11
+    },
+    "connections86-places-110": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-places-111": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-places-112": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-places-113": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-places-114": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-places-115": {
+      "edit": 10,
+      "remark": 11
+    },
+    "connections86-places-116": {
+      "remark": 12,
+      "edit": 11
+    },
+    "connections86-places-117": {
+      "edit": 11,
+      "remark": 11
+    },
+    "connections86-places-118": {
+      "edit": 12,
+      "remark": 11
+    },
+    "connections86-places-119": {
+      "edit": 11,
+      "remark": 11
+    },
+    "connections86-places-120": {
+      "edit": 11,
+      "remark": 12
+    },
+    "connections86-places-121": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-places-122": {
+      "edit": 11,
+      "remark": 11
+    },
+    "connections86-places-123": {
+      "edit": 11,
+      "remark": 11
+    },
+    "connections86-places-124": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-places-125": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-places-126": {
+      "edit": 11,
+      "remark": 11
+    },
+    "connections86-places-127": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-places-128": {
+      "edit": 11,
+      "remark": 11
+    },
+    "connections86-places-129": {
+      "edit": 11,
+      "remark": 12
+    },
+    "connections86-places-130": {
+      "edit": 11,
+      "remark": 11
+    },
+    "connections86-places-131": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-places-132": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-places-133": {
+      "edit": 11,
+      "remark": 12
+    },
+    "connections86-places-134": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-places-135": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-places-136": {
+      "edit": 11,
+      "remark": 11
+    },
+    "connections86-places-137": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-places-138": {
+      "edit": 11,
+      "remark": 11
+    },
+    "connections86-places-139": {
+      "remark": 11,
+      "edit": 10
+    },
+    "connections86-places-140": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-places-141": {
+      "edit": 11,
+      "remark": 11
+    },
+    "connections86-places-142": {
+      "edit": 10,
+      "remark": 11
+    },
+    "connections86-places-143": {
+      "edit": 11,
+      "remark": 11
+    },
+    "connections86-places-144": {
+      "edit": 11,
+      "remark": 12
+    },
+    "connections86-places-145": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-places-146": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-places-147": {
+      "edit": 11,
+      "remark": 11
+    },
+    "connections86-places-148": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-places-149": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-places-150": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-places-151": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-places-152": {
+      "edit": 11,
+      "remark": 11
+    },
+    "connections86-places-153": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-places-154": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-places-155": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-places-156": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-places-157": {
+      "edit": 10,
+      "remark": 11
+    },
+    "connections86-places-158": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-places-159": {
+      "edit": 11,
+      "remark": 12
+    },
+    "connections86-places-160": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-places-161": {
+      "edit": 11,
+      "remark": 11
+    },
+    "connections86-places-162": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-places-163": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-places-164": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-places-165": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-places-166": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-places-168": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-places-169": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-places-170": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-places-171": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-places-172": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-places-173": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-places-174": {
+      "edit": 11,
+      "remark": 11
+    },
+    "connections86-places-175": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-places-176": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-places-177": {
+      "edit": 11,
+      "remark": 11
+    },
+    "connections86-places-178": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-places-179": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-places-180": {
+      "remark": 11,
+      "edit": 10
+    },
+    "connections86-places-181": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-places-182": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-places-183": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-places-184": {
+      "edit": 11,
+      "remark": 11
+    },
+    "connections86-places-185": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-places-186": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-places-187": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-places-188": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-places-189": {
+      "edit": 11,
+      "remark": 11
+    },
+    "connections86-places-190": {
+      "edit": 11,
+      "remark": 11
+    },
+    "connections86-places-191": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-places-192": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-places-193": {
+      "edit": 11,
+      "remark": 11
+    },
+    "connections86-places-194": {
+      "edit": 11,
+      "remark": 12
+    },
+    "connections86-places-195": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-places-196": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-places-197": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-places-198": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-places-199": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-work-200": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-work-201": {
+      "edit": 11,
+      "remark": 11
+    },
+    "connections86-work-202": {
+      "edit": 11,
+      "remark": 11
+    },
+    "connections86-work-203": {
+      "edit": 14,
+      "remark": 14
+    },
+    "connections86-work-204": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-work-205": {
+      "edit": 11,
+      "remark": 12
+    },
+    "connections86-work-206": {
+      "edit": 11,
+      "remark": 11
+    },
+    "connections86-work-207": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-work-208": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-work-209": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-work-210": {
+      "edit": 11,
+      "remark": 11
+    },
+    "connections86-work-211": {
+      "edit": 10,
+      "remark": 11
+    },
+    "connections86-work-212": {
+      "edit": 11,
+      "remark": 11
+    },
+    "connections86-work-213": {
+      "edit": 10,
+      "remark": 11
+    },
+    "connections86-work-214": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-work-215": {
+      "remark": 12,
+      "edit": 11
+    },
+    "connections86-work-216": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-work-217": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-work-218": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-work-219": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-work-220": {
+      "edit": 11,
+      "remark": 11
+    },
+    "connections86-work-221": {
+      "edit": 11,
+      "remark": 12
+    },
+    "connections86-work-222": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-work-223": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-work-224": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-work-225": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-work-226": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-work-227": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-work-228": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-work-229": {
+      "edit": 9,
+      "remark": 11
+    },
+    "connections86-work-230": {
+      "edit": 11,
+      "remark": 11
+    },
+    "connections86-work-231": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-work-232": {
+      "edit": 11,
+      "remark": 11
+    },
+    "connections86-work-233": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-work-234": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-work-235": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-work-236": {
+      "edit": 11,
+      "remark": 11
+    },
+    "connections86-work-237": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-work-238": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-work-239": {
+      "edit": 11,
+      "remark": 12
+    },
+    "connections86-work-240": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-work-241": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-work-242": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-work-243": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-work-244": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-work-245": {
+      "edit": 11,
+      "remark": 11
+    },
+    "connections86-work-246": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-work-247": {
+      "edit": 11,
+      "remark": 12
+    },
+    "connections86-work-248": {
+      "edit": 11,
+      "remark": 11
+    },
+    "connections86-work-249": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-work-250": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-work-251": {
+      "edit": 11,
+      "remark": 11
+    },
+    "connections86-work-252": {
+      "edit": 10,
+      "remark": 12
+    },
+    "connections86-work-253": {
+      "edit": 11,
+      "remark": 12
+    },
+    "connections86-work-254": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-work-255": {
+      "edit": 10,
+      "remark": 11
+    },
+    "connections86-work-256": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-work-257": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-work-258": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-work-259": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-work-260": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-work-261": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-work-262": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-work-263": {
+      "edit": 11,
+      "remark": 12
+    },
+    "connections86-work-264": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-work-265": {
+      "edit": 11,
+      "remark": 11
+    },
+    "connections86-work-266": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-work-267": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-work-268": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-work-269": {
+      "edit": 10,
+      "remark": 11
+    },
+    "connections86-work-270": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-work-271": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-work-272": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-work-273": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-work-274": {
+      "edit": 11,
+      "remark": 11
+    },
+    "connections86-work-275": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-work-276": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-work-277": {
+      "edit": 12,
+      "remark": 11
+    },
+    "connections86-work-278": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-work-279": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-work-280": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-work-281": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-work-282": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-work-283": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-work-284": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-work-285": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-work-286": {
+      "edit": 11,
+      "remark": 11
+    },
+    "connections86-work-287": {
+      "edit": 11,
+      "remark": 12
+    },
+    "connections86-work-288": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-work-289": {
+      "edit": 11,
+      "remark": 11
+    },
+    "connections86-work-290": {
+      "edit": 11,
+      "remark": 11
+    },
+    "connections86-work-291": {
+      "edit": 11,
+      "remark": 11
+    },
+    "connections86-work-292": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-work-293": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-work-294": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-work-295": {
+      "edit": 12,
+      "remark": 11
+    },
+    "connections86-work-296": {
+      "edit": 12,
+      "remark": 11
+    },
+    "connections86-work-297": {
+      "edit": 10,
+      "remark": 11
+    },
+    "connections86-work-298": {
+      "edit": 12,
+      "remark": 12
+    },
+    "connections86-work-299": {
+      "edit": 11,
+      "remark": 11
+    }
+  }
+}
