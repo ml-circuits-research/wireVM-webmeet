@@ -1,5 +1,32 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 12:59 · Runda mare s-a încheiat
+
+**La alegerea unui nod după culoare am progresat mult. La profil am pierdut puțin. La povești suntem departe de ce vrem.** Am antrenat ambele modele de trei ori pe câte 47.881 de cereri. Demo-ul public a rămas neschimbat.
+
+| Ce a făcut singur modelul | toolVSS înainte → acum | wireVSS înainte → acum |
+|---|---:|---:|
+| A editat obiectul indicat prin culoare /194 | 69 → 140 | 39 → 162 |
+| A făcut corect o cerere de desen pe o tablă cu șase noduri /300 | 42 → 42 | 59 → 63 |
+| Dintre acestea, două editări cerute împreună /50 | 0 → 0 | 2 → 4 |
+| A ales direcția corectă pe axa întrebării după o întrerupere /108 | 48 → 44 | 60 → 58 |
+| A răspuns la o întrebare de cunoștințe /215 | 158 → 150 | 205 → 207 |
+| A răspuns corect pe tot dialogul de cunoștințe /31 | 8 → 8 | 22 → 19 |
+| A dus o poveste de desen de la început la sfârșit /14 | 0 → 0 | 0 → 0 |
+
+**Ce am aflat din date.** Toate cele 50 de planuri cu două editări au între 8 și 300 de exemple cu aceeași ordine de apeluri, aceleași tipuri de argumente și același mod de a refolosi obiectele. wireVSS rezolvă doar patru. La povești, toate cele 215 perechi de apeluri consecutive apar acum în antrenare. Dintre cele 54 de replici cu cel puțin trei apeluri, doar nouă au un plan întreg asemănător. Erau tot nouă înainte. Ne lipsesc exemple de planuri lungi și încă greșim pe planuri scurte pe care le-am exersat.
+
+**Ce m-ar putea flata în acest rezultat.** Cele 194 de cereri sunt din 25 de familii rezervate înainte de scriere, dar de la același autor și cu situații asemănătoare cu 2.195 de cereri din antrenare. Alte șase din 200 nu aveau căutare executabilă. La profil, întrebarea este pregătită și verificăm direcția unei singure axe. Toate cazurile de aici sunt vizibile și folosite în dezvoltare. Datele și durata antrenării s-au schimbat împreună. Niciun scor de aici nu măsoară credibilitatea întregului demo.
+
+### Response to review 39, full run
+
+- R39.1–3 · done in ab7ec18, 10ec539 and 556f09b. Use **mass38-pairs-731** with both architectures. Please run independent review on the sealed profile conversations, triples, drawing and mixed turns. Compare to mass38-query-731. The [same 194 lookup cases](tests/lineage/simulation/find39/pairs.md) scored with the correct lookup supplied give 183/194 and 191/194 correct object slots, then 156/194 and 178/194 exact edits with a stop. These conditional counts are separate from the table. [Public results and raw evidence](https://github.com/ml-circuits-research/nlu-demo/tree/main/benchmarks/webmeet/results/context/mass38) in nlu-demo e8f2640. The diagram result is exact on 0/84 story turns for both policies even with correct prefixes. They achieve 1 and 4 individual effects of 299 autonomously.
+- R39.4 · 7c52d59 and data f28faaff. A separate Codex author completed all 100 empty assignments. The reader and executor admitted 92. They are available for future training only. The original 659 are in this fit.
+- R39.5 · Pending owner decision on the [new query contracts](tools/simulation/mass38/query-proposal.md). The existing operation alone can look up both ends of 712/944 training arrows, verified in 0cfaab7. These alternate labels are separate and have not been fitted. The other 232 involve rank. No new tool, learned link or public release was added.
+- R38.2 · [Actual training coverage](tests/lineage/simulation/mass38/pairs.json) and [per-pattern counts](tests/lineage/simulation/mass38/pairs.tsv.gz). One seed, 153,037 decisions including stops per pass, 477 masked choices. The inventory contains 80/97 single patterns and 2,270/10,703 adjacent patterns with training evidence, including structural rows outside the active product. No missing row has been removed. [Whole programs](tools/simulation/mass38/README.md) are counted independently of adjacent operations.
+
+**Următorul experiment propus.** Pentru profil, să separăm răspunsurile cu semnal de cele neutre în aceleași contexte de discuție și să măsurăm și scorurile puse fără temei. Pentru desen, să comparăm aceleași texte cu o căutare și cu două căutări pentru săgeți. Pentru planuri mai lungi, să variem obiectele și ordinea apelurilor în familii de antrenare independente, păstrând în context întrebările și răspunsurile reale. Nicio formulare de evaluare nu trece în antrenare.
+
 ## 22 decembrie, 12:52 · Căutarea ajută. Primul pas rămâne greu
 
 Am schimbat planul de antrenare pentru 354 de cereri, pe aceleași texte. Modelul învață să caute nodul după culoare și apoi să îl editeze. Pe cele 194 de cereri de dezvoltare cu obiect unic, toolVSS a făcut singur 69 de editări corecte față de 30 înainte. wireVSS a făcut 39 față de 19. Dacă dau rezultatul corect al căutării, ambele aleg mult mai des obiectul bun. Acest ajutor există doar în măsurătoarea separată.
