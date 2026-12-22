@@ -33,9 +33,10 @@ export function reserve(path,record){
   writeFileSync(path,JSON.stringify(record)+'\n',{flag:'wx'})
 }
 export function beforeWriting(campaign,packet){
+  assert(campaign!=='opuspairs96','The dry allocation contains a held family. Only the released roster can be sent.')
   assert(campaign!=='opuscontrast74','Dispatch closed after reserved packets. Unsent items require a disjoint reassignment ledger.')
   assert(!/(?:mix(?:ed|dev|fill|catch)72|60)$/.test(campaign),'Archived shared assignments are read only')
-  const batchesBySuffix={contrast86:'connections86',rename86:'renames86',twins88:'twins88',interleave88:'interleave88'}
+  const batchesBySuffix={contrast86:'connections86',rename86:'renames86',twins88:'twins88',interleave88:'interleave88',contrasts96:'contrasts96'}
   const suffix=Object.keys(batchesBySuffix).find(key=>campaign.endsWith(key))
   if(suffix){
     const root='../'+batchesBySuffix[suffix]+'/'

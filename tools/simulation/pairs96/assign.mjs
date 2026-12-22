@@ -11,8 +11,8 @@ Return {"messages":[{"key":0,"say":"..."}, ...]} as valid JSON, 100 different nu
 For editKey, use the setting, frame and order as writing directions. A colour changes the outline, background means the interior fill, size is a named size, and scale is one relative step. Arrow always runs from the reference marked from to the reference marked to. A rename gives the new label. Node creates one named node. Use only the specified target description, even when that means a pronoun or a position, so a descriptive reference never reveals the hidden name.
 For remarkKey, describe or recall something naturally. Do not ask the app to do anything. Make it plausible even when it refers to a previous draft or an idea that was dropped. Avoid making every remark a refusal or negation. A statement about a past change, an anecdote, a thing someone tried, or a preference can sound very close to a request.
 In both keys keep all spans verbatim with their case, numbers, spaces and punctuation, including the colour or new name when present. Punctuation around a span is fine. The order of mention may change. Vary the cadence and syntax, questions, fragments, imperatives, casual comments before or after an edit, professional shorthand, a reason for one change. No repeated sentence molds or fixed opening. Let names sound like part of a real conversation. Each message stands alone.`
-const campaign='opuspairs96'
-const top='../pairs96/'
+const campaign='opuscontrasts96'
+const top='../contrasts96/'
 const [meta]=load(top+'allocation.json')
 const raw=gunzipSync(readFileSync(file(top+'plans.jsonl.gz'))).toString()
 assert.equal(digest(raw),meta.sha256)

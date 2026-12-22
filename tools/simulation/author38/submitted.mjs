@@ -5,7 +5,7 @@ import {existsSync} from 'node:fs'
 import {file,load,digest} from '../backward31/core.mjs'
 import {recoverAnswer} from './recover.mjs'
 
-const paths=new Set(['twins88','interleave88'])
+const paths=new Set(['twins88','interleave88','contrasts96'])
 export function packet(source,i){
   assert(paths.has(source)&&Number.isInteger(i)&&i>=0)
   const top='../'+source+'/'
