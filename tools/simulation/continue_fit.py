@@ -5,23 +5,27 @@ import time
 import numpy as np
 import torch
 from fit import ROOT, Batches, digest, unpack, load_policy, loss, pack_weights
-from mixed import load, order, OBSERVE
+from mixed import load, order, OBSERVE, MemoryWireVSS
 import unused_axes
 
 
-def train(mode, ledger, prepare, *, continuation=None):
+def train(mode, ledger, prepare, *, continuation=None, split=False):
     torch.set_num_threads(1)
     torch.set_num_interop_threads(1)
     suffix = "sum" if mode == "toolVSS" else "copied"
     family, arm_name = continuation or ("abstain-v1","abstain16")
+    if split:
+        assert mode=="wireVSS" and continuation==("split-control","control16")
+        suffix = "split"
     folder = ROOT/"runs"/family
     folder.mkdir(exist_ok=True,parents=True)
-    source = ROOT/"models"/mode/"weights/candidates/interleaved-v1"/(mode+"-interleaved-"+suffix+".zip")
+    parent = "latency-v1" if split else "interleaved-v1"
+    source = ROOT/"models"/mode/"weights/candidates"/parent/(mode+"-interleaved-"+suffix+".zip")
     info,state = unpack(source)
     source_sha = digest(source)
     assert source_sha == json.loads(source.with_suffix(".json").read_bytes())["sha256"]
     manifest = info["simulation"]
-    menu,arrays,_,weights,mask,turns,tables = load(mode, "interleaved")
+    menu,arrays,memory,weights,mask,turns,tables = load(mode, "interleaved")
     assert manifest["tableShas"] == tables and manifest["interruptDigest"] == arrays["interruptDigest"]
     menu = {**menu, "context":suffix}
     assert menu["dataset"] == info["dataset"] and turns == 1372 and manifest["totalTurns"] == 9822
@@ -41,9 +45,17 @@ def train(mode, ledger, prepare, *, continuation=None):
     if continuation is None:
         variants.insert(0,("control16",original,prior))
     else:
-        base = ROOT/"models"/mode/"weights/candidates/abstain-v1"/(mode+"-control16-"+suffix+".json")
+        base = ROOT/"models"/mode/"weights/candidates/abstain-v1"/(mode+"-control16-"+("copied" if split else suffix)+".json")
         control = json.loads(base.read_bytes())["params"]
-        assert control["source"] == source_sha
+        if split:
+            copied = ROOT/"models"/mode/"weights/candidates/interleaved-v1"/(mode+"-interleaved-copied.json")
+            archived = json.loads(copied.read_bytes())
+            assert archived["sha256"] == control["source"]
+            assert info["keyCache"]=="exact-prefix" and manifest["context"]=="split"
+            assert {**manifest,"context":"copied"} == archived["params"]
+            assert np.array_equal(revised,original) and extra is prior
+        else:
+            assert control["source"] == source_sha
         assert control["order"] == hashlib.sha256(sequence.tobytes()).hexdigest()
         assert control["lossWeights"] == hashlib.sha256(original.tobytes()).hexdigest()
     for arm, scales, restrictions in variants:
@@ -58,7 +70,7 @@ def train(mode, ledger, prepare, *, continuation=None):
                     order=hashlib.sha256(sequence.tobytes()).hexdigest(),
                     ledger=digest(ROOT/"tests/lineage/simulation/abstention.json"),
                     lossWeights=hashlib.sha256(scales.tobytes()).hexdigest())
-        model = load_policy(menu,batches,info,state)
+        model = load_policy(menu,batches,info,state,MemoryWireVSS if split else None)
         assert info["roles"] == batches.roles
         assert all(torch.equal(model.state_dict()[k],v) for k,v in state.items())
         for part in (model.words,model.lexical):
@@ -77,7 +89,12 @@ def train(mode, ledger, prepare, *, continuation=None):
             for offset in range(0,len(idx),width):
                 sub = idx[offset:offset+width]
                 positions = np.concatenate([np.arange(batches.before[j],batches.before[j]+batches.actions[j]) for j in sub])
-                value = loss(model,batches.batch(sub),coefficients[positions],
+                batch = batches.batch(sub)
+                if split:
+                    model.world_lengths = torch.as_tensor(memory[sub])[batch[3]]
+                    model.shared_prefix = int(memory[sub].min())
+                    assert (model.world_lengths<batch[4][:,1]).all()
+                value = loss(model,batch,coefficients[positions],
                              operation_mask=op_mask[positions],alternatives=alternatives,
                              prior_axes=unused_axes.select(restrictions,positions))
                 assert torch.isfinite(value)
@@ -91,7 +108,8 @@ def train(mode, ledger, prepare, *, continuation=None):
         assert num == len(arrays["gold"]) == 29871
         record = dict(passNumber=1,decisions=num,updates=len(schedule),loss=total/num,seconds=time.monotonic()-start)
         pack_weights(path,model.state_dict(),dict(mode=mode,variant="twice",roles=batches.roles,
-                     dataset=menu["dataset"],context=suffix,simulation=meta))
+                     dataset=menu["dataset"],context=suffix,simulation=meta,
+                     **({"keyCache":"exact-prefix"} if split else {})))
         with path.with_suffix(".json").open("x") as f:
             json.dump(dict(mode=mode,params=meta,log=[record],sha256=digest(path)),f,indent=2)
             f.write("\n")

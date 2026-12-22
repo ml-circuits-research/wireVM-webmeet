@@ -9,3 +9,9 @@ Run via pworker in wireVM-webmeet with OMP_NUM_THREADS=2, OPENBLAS_NUM_THREADS=1
     python -Bu tools/simulation/mixed.py runs/latency-v1 wireVSS interleaved split
 
 Report wall time over model.run including world encoding and transaction execution. Exclude archive loading and the already recorded syntax reading. Include attempted turns, decision counts, denominators and medians at replies 1, 5 and 10. Log context size, prefix reuse and every failure. Host load and different numbers of survivors make uncontrolled timing comparisons uncertain.
+
+## Matched continuation
+
+Repeat the CPU continuation that produced control16 from interleaved, using the new interleaved split parent. The two conditions share the order, learning rate, loss weights, initialization of their five-pass training, examples and reference prefixes. Reuse is enabled in the split candidate. Verify the training manifest against the copied parent and both order and loss weights against the original control16. Score all scheduled visible replies and the 20 training-side latency visitors, the short boards and the knowledge review. The two parents were trained separately with different attention. Comparing them does not isolate the execution cache.
+
+    python -Bu tools/simulation/split_control.py
