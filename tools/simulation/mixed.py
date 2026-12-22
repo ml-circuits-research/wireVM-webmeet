@@ -33,7 +33,7 @@ def supervision(calls,complete=False):
         previous=k
     return result
 
-def load(mode,corpus,*,retain_atoms=False):
+def load(mode,corpus,*,retain_atoms=False,retain_current=False):
     controls=list(rehearsal_data())
     if corpus in PAIRED:
         # Identical first-pass controls. One question per entire repeated
@@ -50,7 +50,7 @@ def load(mode,corpus,*,retain_atoms=False):
         controls=[dict(interruptionGroup=i) for i in range(229)]+controls
     memory=[]
     arm=corpus if corpus in DEFINITIONS|HISTORIES else 'frozen'
-    current=[] if corpus in INPUTS else None
+    current=[] if corpus in INPUTS or retain_current else None
     replay='target' if corpus in ARGUMENTS|INPUTS|BALANCE else 'tables8' if corpus in BOUNDARY else corpus
     with subprocess.Popen(['node',Path(__file__).with_name('encode.mjs'),mode,arm,replay,'values' if current is not None else ''],
                          stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True) as child:
