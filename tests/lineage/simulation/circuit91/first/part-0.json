@@ -1,0 +1,35 @@
+{
+  "shard": 0,
+  "shards": 96,
+  "source": "mass38/order74-refresh-lookup41-compound-0-1-opus-0",
+  "script": "187d7fd2df32f42a52c999d37c637d40e1fc2ff9b303aa937073e8c2f46f863b",
+  "assignments": "2b87f1bb60ae33d6d5300a196c3508b88ffa8c4ce22d93d9fdb2654bd2987964",
+  "sourceSchedule": "deb26762fbb8d66c347a1ee55dce38dfef3a7fc18e1e5579d3ced4a9cedba302",
+  "reader": {
+    "model": "23342f01014c631b3e9fc6275711ea44344f70e47f6b5e6bf7aa76facdc66f1c",
+    "bundle": "0ebcc5f74057f06b59b13b179a419dd2e52aab478b070652a4f1ce0e428cd93e"
+  },
+  "condition": "input4",
+  "parameterRules": {
+    "name": true,
+    "arrow": true,
+    "property": true,
+    "size": true
+  },
+  "menu": "3d28ebd6e653fa402a98ebd0df70f3391049d240884c293cdcb724beb066e043",
+  "projection": "ec6155cf801cf923dc20c3e8032320eed6c515e318d3283f01cf6c727f9f3700",
+  "planned": 1851,
+  "rows": 20,
+  "labels": {
+    "split": 20
+  },
+  "accepted": {
+    "split": 20
+  },
+  "errors": {},
+  "units": 59,
+  "decisions": 180,
+  "history": 39,
+  "priorReplies": 39,
+  "raw": "b20b6de17863e306fb3f0e38500909cc30d094109f0a666522de6d228eb3add0"
+}
