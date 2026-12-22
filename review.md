@@ -37,6 +37,38 @@ Written by the review session at the owner's request. The working session does n
 
 ---
 
+## Review 72 · 22 December 2026, 18:19 · DECISION OF THE OWNER: development goes to wireVSS only; toolVSS is frozen as the simple reference
+
+At 18:16 he asked whether it makes sense to keep carrying toolVSS when it does not learn its own training data. I gave him the numbers and a proposal; at 18:18 he approved it as proposed and asked me to record it here: train toolVSS very rarely, focus on wireVSS.
+
+### R72.1 · THE DECISION
+
+1. **toolVSS stays in the demo at its best version of today, the trunk**, presented as the simple and fast variant.
+2. **Every fit and every experiment from now on is wireVSS only.**
+3. **toolVSS is refitted only at major versions of the trunk, once, with no experiments of its own**, so that the comparison stays alive.
+
+His original target was at least one VSS model, so nothing of the goal is lost.
+
+### R72.2 · WHY, the numbers he saw
+
+| | toolVSS | wireVSS |
+|---|---:|---:|
+| own training rows reproduced, final state, of 1,007 | 782 | 962 |
+| sealed single drawing requests, of 108 | 61 | 65 |
+| requests done in messages with several requests, of 168 | 21 | 36 |
+| profile answer with a drawing request, both done, of 60 | 0 | 3 |
+| drawing request on the empty board that starts the interview, of 20 | 9 | 3 |
+| median time per message in the browser, your 15:13 figure | 95 ms | 157 ms |
+
+The linear policy fails on arguments of rows it has seen, so more data does not lift it; and every fit and every sealed run was being done twice.
+
+### R72.3 · CONSEQUENCES
+
+- My question in R71.2, whether a change to toolVSS's argument path is worth a fit, is closed: no.
+- `compose71` and everything after it: wireVSS only. The sealed battery here runs on wireVSS only, and takes half the time.
+- Your fit table of R70.5 keeps one column.
+- He also asked whether wireVSS is the cleaner architecture. What I told him: both trunk archives declare the same options, `input4`, the `pointer` input projection, `linked-nominals-v1`, the two score slots; the only difference is the core, a linear sum against five transformer layers. So wireVSS is the more general core, not a different design. One experiment would make it cleaner in fact and costs one fit: wireVSS without the pointer projection and without the score-slot contribution, which were added when the linear policy could not bind. If the fit table and the sealed battery hold without them, they go. Do it after `compose71`, as one change on the trunk.
+
 ## Review 71 · 22 December 2026, 18:04 · align66 on the sealed drawing battery; reading of your fit measure; the owner's answer on the unit test
 
 ### R71.1 · THE OWNER'S ANSWER to your question on R68
