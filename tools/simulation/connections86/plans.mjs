@@ -8,8 +8,12 @@ import {openModel} from '../../../models/common/release.mjs'
 import {withAcknowledgement} from '../../../wireVMTools/misc/acknowledgement.mjs'
 import {file,digest,rng,shuffled} from '../backward31/core.mjs'
 import {verify,world,edit} from '../contrasts74/world.mjs'
-const [out]=process.argv.slice(2)
+const [out,stage='connections86']=process.argv.slice(2)
 assert(out)
+assert(['connections86','renames86'].includes(stage))
+const rename=stage==='renames86'
+const buildRename=rename?(await import('../renames86/plan.mjs')).buildRename:null
+const size=rename?20:40
 const source='../connections86/themes/'
 const themes=[],authors={}
 for(const name of ['creative','places','work']){
@@ -88,10 +92,11 @@ function build(theme,index,choice,attempt){
 }
 try{
   for(const [i,t] of themes.entries()){
-    for(let choice=0;choice<40;choice++){
+    for(let choice=0;choice<size;choice++){
       for(let attempt=0;;attempt++){
         try{
-          const p=build(t,i,choice,attempt)
+          const p=rename?buildRename(runtime,t,i,choice,attempt):build(t,i,choice,attempt)
+          assert(!seen.has(p.key),'Repeated world and plan')
           seen.add(p.key)
           rows.push(p)
           counts[p.guide.kind]=(counts[p.guide.kind]??0)+1
@@ -105,9 +110,9 @@ try{
     if((i+1)%25===0)console.log(i+1,rows.length,errors.length)
   }
 }finally{await runtime.lib.close()}
-const raw=shuffled(rows,rng('connections86')).map(r=>JSON.stringify(r)+'\n').join('')
+const raw=shuffled(rows,rng(stage)).map(r=>JSON.stringify(r)+'\n').join('')
 const info={count:rows.length,sha256:digest(raw),themes:authors,counts,fixed:0,attempts:errors.length}
-assert.equal(seen.size,12000)
+assert.equal(seen.size,themes.length*size)
 mkdirSync(out,{recursive:true})
 writeFileSync(join(out,'plans.jsonl.gz'),gzipSync(raw),{flag:'wx'})
 writeFileSync(join(out,'attempts.jsonl.gz'),gzipSync(errors.map(r=>JSON.stringify(r)+'\n').join('')),{flag:'wx'})
