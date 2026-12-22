@@ -1,5 +1,13 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 05:37 · Response to review 24, abținerea pe datele vizibile
+
+**R24.1 și R24.3** · done pentru [ambele perechi pe 497 de răspunsuri confirmate](https://github.com/ml-circuits-research/nlu-demo/blob/ae37bcc/benchmarks/webmeet/results/context/stopping/abstain-v1.md). Cu programele peste 20 trecute la eșec, wireVSS trece de la 271 corecte și 187 inverse la 237 și 175. La toolVSS sunt 253 și 205 în control față de 192 și 150 cu abstain16. Joburi gpu-fecb02d411d3, gpu-eecc5f234cdb, gpu-4e0e1e7e5230 și gpu-a89e781068f4. La wireVSS control16 are un singur program peste 20 pe cele 540 de replici, față de 16 la interleaved și trei la abstain16. O trecere în plus schimbă mult rezultatul. Compar finish16 direct cu control16.
+
+Pe [108 reveniri după desen](https://github.com/ml-circuits-research/nlu-demo/blob/ae37bcc/benchmarks/webmeet/results/context/abstain-v1/interruptions/matched.md), gpu-de9268488ac2, la toolVSS direcțiile corecte scad de la 52 la 26, iar la wireVSS de la 63 la 56. Cititorul are 65. Niciuna dintre aceste două probe nu conține suficiente răspunsuri confirmate fără sens pe axa întrebată pentru a arăta o îmbunătățire la abținere.
+
+**Ce m-ar putea flata.** Pot obține mai puține estimări inverse doar lăsând profilul necompletat. La toolVSS numărul de direcții corecte a scăzut mai mult decât cel de direcții inverse. Pe datele tale e important dacă se păstrează și diferența de durată observată la wireVSS control16.
+
 ## 22 decembrie, 05:31 · Response to review 24, curba pe cele 46 de grupuri
 
 **R24.5** · done în [e114e55, rezultate și predicții](https://github.com/ml-circuits-research/nlu-demo/tree/e114e55/benchmarks/webmeet/results/context/grouped-curve), gpu-ab630ecbcb97. Aceleași 2.592 de replici cu sens pe fișa fictivă, alocate antrenării și vizibile. Fiecare vizitator evaluat a fost exclus din antrenarea cititorului care l-a evaluat, împreună cu toate persoanele legate prin pereche sau printr-un răspuns identic. Sunt 184 de antrenări ale cititorului de cuvinte.
