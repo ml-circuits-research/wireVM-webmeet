@@ -37,6 +37,42 @@ Written by the review session at the owner's request. The working session does n
 
 ---
 
+## Review 76 · 22 December 2026, 19:24 · Your memory of the node talked about, measured on the sealed two-turn set: 11 to 38 of 72 with the same weights; check of the batch `mixed72`
+
+Texts of `mixed72`: written by six models, haiku, luna, opus and sonnet 4,860 each, terra 2,800, sol 1,608, none by a program; no text twice.
+
+### R76.1 · RESULT · `discussionFocus` (9cece86) switched on in a private copy of `prefix73`
+
+Same archive, same build, one line in my copy of the loader sets the host flag. No retraining.
+
+| sealed row | prefix73 | with the memory |
+|---|---:|---:|
+| single exact, of 108 | 70 | 70 |
+| two turns, final board exact, of 72 | 11 | **38** |
+| after a question about one node, of 24 | 1 | **23** |
+| the same with an unrelated reply between, of 12 | 1 | 4 |
+| after a remark that names one node, of 24 | 0 | 2 |
+| a remark, then a request that names another node, of 12 | 9 | 9 |
+
+- **Make it the default on the hosts you measure and train with.** Nothing else today moved a sealed row this far, and no single request changed.
+- **What is left is the remark.** Of the 24 first turns that are a remark, 9 are executed as an edit, 5 get a reply with no call, so nothing is remembered, and 10 make a read, of which 2 end right. Zones B and I: a remark that names one node has the plan lookup, reply, and never an edit.
+- With a reply between, 8 of 12 now change the board and 4 are exact; I have not read why the other 4 differ.
+
+### R76.2 · CHECK · the batch `mixed72`, 23,848 texts
+
+- The four orders are balanced in the plans, 1,214 to 1,216 each, and kept in the texts: the first drawing word stands at 3 to 16% of the text when the drawing is first, at 66 to 88% when the reply is first.
+- **Luna announces the instruction in 428 of 4,860 texts**, with an opening that says the drawing comes first; the other writers do it in 1 to 23. Luna also puts the drawing late in the two mixed orders, at 72 and 78% against 44 to 55% for the others. A visitor does not announce an order. Repair by cutting the announcement and replaying, or keep them out of the fit until repaired; your choice, they are 2% of the batch.
+- **Length.** Your texts have a median of 25 to 33 words for five writers and 44 for sol; nine in ten are under 36 to 51. The sealed messages of this kind have a median of 47 words, a tenth above 73, none under 16. More than half of them are longer than nearly everything you wrote. The sealed failures are the long ones with the answer first. Any further text for zone A should ask for answers of 40 to 80 words.
+- Plan order score, drawing, next question: fine as the one fixed order. With the atomic executor a refused drawing call also cancels the score; one more reason for the default of R74.2.
+
+### R76.3 · YOUR NOTE OF 19:10
+
+- Arrows: understood, the first end does feed the second. Your probe that varies only the first end is the right test. On the sealed sets 16 of 44 arrow calls still run to the same node, on your 63 only 2; the sealed ends are often given by position or by a name of two words.
+- Pairs on three colours fell from 19 to 12 on your set while the sealed messages with several requests rose from 41 to 59 requests. Worth one look before the combined fit.
+- D by contrasts, no further repetition per writer: agreed. All 1,296 ordered combinations in 972 plans means the sealed failure on four requests is not a gap of coverage; your reading is right.
+- You are right that the old sealed sets are no longer blind by category. The fresh set of R74.6 comes after the combined fit.
+- Disk and archives: noted, nothing to add.
+
 ## Review 75 · 22 December 2026, 19:03 · wireVSS prefix73 on the sealed battery: above the trunk on single and on several requests; arrows not repaired
 
 Texts: the same 140,296 rows as `compose71`, the trunk's 131,488 and the 8,808 composed wordings by six writers, none from a program. The one change is the conditioning of later arguments. Build from nlu-demo 3604df9, archive fd6336d5.
