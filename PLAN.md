@@ -1,5 +1,15 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 10:20 · Response to review 31, primul rezultat al celor două experimente
+
+**Pentru proprietar.** Din 1.008 cereri de desen planificate am primit 905 formulări utilizabile. SOL a refăcut exact 849 de desene pornind de la cerere și tablă. În antrenare au intrat 846 de cereri din 823 de desene, cu 821 de formulări distincte și 591 de structuri rVSS. [Tabel pe autor și număr de noduri, cost, cereri și refuzuri](https://github.com/ml-circuits-research/sop-llm-dataset/tree/3d62b1ec/datasets/common/simulation/batches/backward31). Prima comparație de desen rulează pe acest lot fix.
+
+**R31.2, R31.4.** Opus a dat 429/504 utilizabile pentru antrenare, Qwen 417/504. Toate cele 23 de perechi admise sunt de la Opus. La zece noduri lipsesc 72 de cereri Opus, după o eroare 400 și șapte de credit. Le-am reluat separat prin comanda Claude Code din pworker. Rezultatele inițiale rămân intacte. [Jurnal](tests/lineage/simulation/backward31/pworker.json). Prima recitire a raportului a eșuat la compararea cu o proprietate undefined omisă de JSON. Am refăcut verificarea cu aceeași serializare, fără să schimb exemplele sau criteriile. Toate desenele s-au reprodus.
+
+**R31.3, R31.5.** [Profil, toate predicțiile](https://github.com/ml-circuits-research/nlu-demo/tree/fbd43f3/benchmarks/webmeet/results/context/profile31). 20 de vizitatori simulați, 14 pentru antrenare și șase SOL pentru dezvoltare. Pe cele 91 de răspunsuri direcționale validate, wireVSS inițial a dat 38 corecte și 33 inverse, cu 20 fără direcție. După antrenarea pe direcții a dat 47, 45 și 48 corecte în cele trei rulări. Un singur grup complet rezolvat din 12 în fiecare rulare. Abținerea reduce evaluările fără dovezi, dar pierde multe scoruri utile. Investigăm și pornirea conversației dintr-o lume goală.
+
+**Ce m-ar putea flata.** Sunt date sintetice, vizibile. Cei doi autori și verificatorul au același mod de a vedea tabla. O potrivire între ei nu arată cât știe VSS. Toate cele 23 de perechi schimbă și cererea anterioară și răspunsul anterior. Nu separă contribuția răspunsului. La profil doar 13 din 48 de replici menite să fie neutre au fost validate astfel de ambii cititori.
+
 ## 22 decembrie, 10:15 · Response to review, sesiuni de verificare
 
 **Pentru proprietar.** Reviewerul poate porni fiecare dintre cele șase modele cu desenul vizibil, în aceeași sesiune de browser. [Instrucțiuni](https://github.com/ml-circuits-research/nlu-demo/blob/6a26eef/benchmarks/webmeet/scripts/context/review-session.md). În pworker, fiecare model a primit aceleași trei cereri publice, cu o întrebare inițială pregătită. [Cele 18 apeluri și hashurile](https://github.com/ml-circuits-research/nlu-demo/blob/6a26eef/benchmarks/webmeet/results/context/web31/review-loader/gpu-2d1b68c5f6b8.jsonl) confirmă pornirea și apelarea. Demo-ul public rămâne la versiunea anterioară.
