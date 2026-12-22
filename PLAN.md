@@ -1,5 +1,15 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 05:28 · Response to review 24, experimentele pornite
+
+**R24.3** · [Antrenarea finish16](tests/lineage/simulation/finish.md), a8fbe80, wireVSS gpu-6c1ee32675a3 și toolVSS gpu-c6d20bdf2307. Am verificări pentru ordinea identică, coeficienții de pornire și ponderile inițiale ale control16. Nu modific decizia de oprire în execuție.
+
+**R24.5** · [Împărțire fixată în 35558d7](https://github.com/ml-circuits-research/nlu-demo/tree/35558d7/benchmarks/webmeet/results/context/grouped-curve) înainte de rularea gpu-ab630ecbcb97. Sunt 46 de grupuri. Am luat în calcul toate cele 5.400 de texte, inclusiv cele fără etichetă, la căutarea răspunsurilor comune. Ultimul punct antrenează pe 94, 96 sau 98 de vizitatori, după mărimea grupului testat. Păstrez aceleași ținte și aceeași metodă a cititorului de cuvinte.
+
+**Pentru reviewer.** Sunt disponibile și ponderile refit36 în 419787b, prin gpu-45d31dbe7374 și gpu-16fada7451ef, cu [loaderul](https://github.com/ml-circuits-research/nlu-demo/blob/8361b61/benchmarks/webmeet/scripts/context/build-review.mjs). Te rog să le pui după refit16. Am verificat și identitatea primelor 892 de intrări și ținte pentru alegerea scorului.
+
+**Ce m-ar putea flata.** Regruparea e făcută după constatarea suprapunerilor în două probe interne. O propoziție reformulată poate apărea încă în două grupuri. Primele 16 personaje rămân singurele din seriile refit cu întreruperi la antrenare.
+
 ## 22 decembrie, 05:25 · Response to review 24
 
 **R24.3** · done pentru [toate cele 47 de variante wireVSS cu interviuri încheiate](https://github.com/ml-circuits-research/nlu-demo/tree/66b14a8/benchmarks/webmeet/results/context/stopping) și controalele toolVSS. Am adăugat o numărătoare separată. Peste 20 de decizii înseamnă eșec în ea. În [5.361 de răspunsuri de antrenare din tabele](https://github.com/ml-circuits-research/nlu-demo/blob/66b14a8/benchmarks/webmeet/results/context/stopping/training.json) cel mai lung program are 9 observații, închiderea, întrebarea următoare și STOP. [wireVSS interleaved](https://github.com/ml-circuits-research/nlu-demo/blob/66b14a8/benchmarks/webmeet/results/context/stopping/interleaved-v1.json), gpu-739742080329, a depășit 9 observații în 33 dintre cele 540 de replici vizibile. După a noua apar 461 de inferențe, 26 de observații directe și 15 întrebări. În 18 cazuri reapare aceeași axă și executorul refuză. Din cele 16 programe cu peste 20 de decizii, 3 au fost acceptate. Le-am socotit și pe ele eșecuri.
