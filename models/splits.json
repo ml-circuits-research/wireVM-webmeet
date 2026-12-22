@@ -5,6 +5,12 @@
   "pins": "common/training/sources.json",
   "base": "sop-llm-dataset/datasets/common/assistant/editor-circuits-v1",
   "simulation": {
+    "segments81": {
+      "unit": "Same conversation families and split as order74, relabelled offline after SOP projection.",
+      "train": "order74 with the same minibatches, unchanged verified effects and per-plan weights. Segment values are chosen only in training and replayed on the real executor.",
+      "development": "The public short, lookup, transfer, profile, knowledge and parameters79 cases. The 300 visible parameters79 messages are for tool development only.",
+      "sealed": "Wording and grading remain with the independent reviewer."
+    },
     "order74": {
       "unit": "All turns and paraphrases stay with their source conversation. All newly assigned B through J scenes are training-only.",
       "train": "Start from wireVSS trunk59 with the compose71 selection. Use mixed72 train infer answers only, the revision77 assignments in contrasts74 and no secondary author per assignment. Refit only profile score slots on profile43 after joint training.",

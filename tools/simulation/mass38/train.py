@@ -11,7 +11,7 @@ spec.loader.exec_module(f)
 base=f.ROOT/'runs'
 output=base/'mass38'
 seed=731
-comparisons=('base77','reading77','order74')
+comparisons=('base77','reading77','order74','segments81')
 cumulative=('trunk59','align66','compose71',*comparisons)
 common=['exchanges-v1','stories35/scene','mass38/balanced34','mass38/drawPlans38','mass38/factsPlans38','conversationPlans38/knowledge']
 more=['conversationPlans38/'+n for n in ('observeFast','infer','flows','supplement')]
@@ -222,13 +222,13 @@ def main(mode,stage,extra):
                 enumerate(zip(sources,sets,strict=True)) if key in scale_by_source}
         for i in scales:
             if np.any(bonuses[i]):
-                assert stage=='order74' and sources[i].startswith('mass38/order74-A-')
+                assert stage in ('order74','segments81') and sources[i].startswith('mass38/'+stage+'-A-')
                 bonuses[i]*=scales[i]
         expected=specs if stage=='balanced45' else f.read(audit.parent/'lookup41/balanced45/schedule.json')
         assert abs(sum(float(x.sum(dtype=np.float64)) for x in scales.values())-specs.get('weightedDecisions',expected['decisions']))<1
     else:scales={}
     grouping={}
-    if stage=='reading77':
+    if stage in ('reading77','segments81'):
         for key,r in specs['refreshed'].items():
             with np.load(base/r['original']/'input4.npz') as old:
                 grouping[key]=old['lens']
@@ -273,6 +273,9 @@ def main(mode,stage,extra):
         if stage in ('base77','reading77'):
             ref=f.read(output/'wireVSS-mass38-prefix73-731.json')
             assert schedule[-1]==ref['params']['schedule'][epoch]
+        if stage=='segments81':
+            control=f.read(output/'wireVSS-mass38-order74-731.json')
+            assert schedule[-1]==control['params']['joint']['schedule'][epoch]
         if stage=='align66':
             assert schedule[-1]==specs['batches'][epoch]
         n=0;total=0.
@@ -325,6 +328,7 @@ def main(mode,stage,extra):
         extension['argumentContext']='prefix'
         params.update(argumentContext='prefix',partialResults=True,discussionFocus=True,
                       sourceOrder=stage!='base77',reader=specs['reader'])
+    if stage=='segments81':params.update(segmentValues=True)
     if paired_prefix:
         assert params==paired_meta['params']
         extension['argumentContext']='prefix'

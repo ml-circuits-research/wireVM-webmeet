@@ -2,7 +2,7 @@
 Keep the trunk59 parent and score calibration common across the two controls and the combined fit.
 ## parameters
 ```json
-{"profile":{"type":"path"},"project":{"type":"path"},"stage":{"type":"enum:base77|reading77|order74"}}
+{"profile":{"type":"path"},"project":{"type":"path"},"stage":{"type":"enum:base77|reading77|order74|segments81"}}
 ```
 ## command
 ```bash

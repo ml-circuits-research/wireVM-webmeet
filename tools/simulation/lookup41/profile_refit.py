@@ -197,13 +197,13 @@ def main(work, source, destination, device):
     assert len(rows) == ready['kept'] == len(keys) == len(base)
     current, gain, quantized, log = fit(menu,rows,base,keys)
     assert digest(source) == audit['sha256']
-    inherited = {k:info['simulation'][k] for k in ('arm','inputCondition','acknowledgement','projection','nominalSpans','relabel','partialResults','discussionFocus','sourceOrder','reader','argumentContext') if k in info['simulation']}
+    inherited = {k:info['simulation'][k] for k in ('arm','inputCondition','acknowledgement','projection','nominalSpans','relabel','partialResults','discussionFocus','sourceOrder','reader','argumentContext','segmentValues') if k in info['simulation']}
     params = dict(inherited, corpus='profile43', source=audit['sha256'], seed=731,
                   context=info['context'], menu=menu['dataset'],
                   inputProjection='pointer', scoreSlots=log['slots'], approved=len(rows),
                   prepared=ready['selected'], sourcePacks=digest(work/'ready.json'),
                   balance='equal observed axis-score cells within operation', frozen=True)
-    combined=info['simulation'].get('corpus') in ('mass38-trunk59','mass38-align66','mass38-compose71','mass38-base77','mass38-reading77','mass38-order74')
+    combined=info['simulation'].get('corpus') in ('mass38-trunk59','mass38-align66','mass38-compose71','mass38-base77','mass38-reading77','mass38-order74','mass38-segments81')
     if combined:
         assert info['simulation']['nominalSpans'] and info['simulation']['acknowledgement']
         params.update(corpus=info['simulation']['corpus'],parent=info['simulation']['source'],
