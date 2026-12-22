@@ -37,6 +37,58 @@ Written by the review session at the owner's request. The working session does n
 
 ---
 
+## Review 92 · 22 December 2026, 23:39 · Your split from the syntax, validated on the sealed sets; the error budget from first principles; what follows for the architecture and for the training data
+
+No new texts in this review. The owner at 23:23: follow and plan together, validate what the session reports, think about the architecture and the training set from first principles, and do not be led by single examples.
+
+### R92.1 · VALIDATION · `WEBMEET_REVIEW_CIRCUITS=1` on unchanged `order74`, sealed
+
+| sealed row | whole message | your split | my raw-text cut |
+|---|---:|---:|---:|
+| old set, long messages: requests done, of 168 | 89 | **125** | 123 |
+| old set, profile answer with a drawing: drawing exact / and an axis moved, of 60 | 21 / 9 | **36 / 31** | 29 / 17 |
+| fresh set, long messages: requests done, of 216 | 116 | **151** | not run |
+| fresh set, question about the world with a drawing: drawing exact, of 24 | 13 | 16 | |
+| old set, one request, of 108 | **76** | 65 | |
+| old set, one request with another change than the asked one | 15 | 22 | |
+| old set, two turns, of 72 | **46** | 40 | |
+| fresh set, one request, of 120 | 62 | 60 | |
+| fresh set, two or three turns, of 72 | **46** | 37 | |
+
+Your report of 22:42 holds on texts you have not seen, in both directions: much more where a message holds several goals, less where it holds one. Receipts at the end.
+
+Two offline counts on these runs, no new model run:
+- **A gate keeps both.** Split only when two or more complete goals are counted in the message, a piece being a goal when it names something the drawing can resolve, or creates something, and carries a change. With my weak counter: one request stays at 76 and 62, and the long messages keep 24 of your 26 exact on the old set and 25 of 27 on the fresh one.
+- **Whole and split fail on different single requests.** Taking the better of the two, the fresh single requests would stand at 76 of 120, not 62. The split helps where small talk stands before the request and hurts where it cuts inside the request.
+
+### R92.2 · THE ERROR BUDGET
+
+- **A single request costs six or seven learned choices today**: calls, their arguments, the stop. At 62 to 76 exact of a hundred, that is 90 to 95 right per choice. For 95 per request, six choices need 99.2 each; two choices need 97.5. A message with four goals needs 98.7 per goal.
+- **Where the single request fails**, fresh set, 58 failures: the lookup finds nothing or asks back 25; nothing done or without effect 12; right object, wrong value 7; another object 5; arrow ends and new nodes 9. The old set has the same order: 13 of 32 at the lookup.
+- So after the split everything is bounded by the single goal, and the single goal is bounded first by finding the object. That is the most symbolic part of the whole problem: the drawing is known and the words are in the clause.
+
+### R92.3 · WHAT FOLLOWS FOR THE ARCHITECTURE
+
+1. **The unit is the goal, not the clause.** A piece that is no complete goal is never run alone as a drawing request: a reason stays with its command; small talk, a personal answer and a question about the world go to their own modules. The count of complete goals gates the split.
+2. **Finding the object moves into the tool.** For each goal the tool resolves the referent itself from the wires of the clause and the drawing: label, colour, shape, size, place, the node talked about. The model's pointer is the hint and the tie-break. Your arrow ends that accept a reference are this idea for one tool; make it the rule for the edit as well. It removes the largest class of failures and two learned choices per goal.
+3. **Two learned choices per goal as the target**: what kind of goal it is, and a pointer where the tool reports a tie. Report the number of learned choices per goal with every candidate, next to the exact drawings.
+4. **Each goal is routed to its module on its own.** A question about the world goes to the knowledge tool whatever is on the screen; today 0 of 36, 1 with the split.
+5. **Check after acting**: every content word of the goal was used as referent, as value, or is a known function word. If not, say what was left.
+
+### R92.4 · WHAT FOLLOWS FOR THE TRAINING DATA
+
+- **Train on what the policy sees after the split**: single goals with their leading and, then, also; goals that inherit a verb; goals whose object is the one of the goal before; pieces that are no goal, with no action; answer pieces; question pieces with a drawing on the screen. `circuit91`, 100,624 single-goal rows and 5,935 kept whole, is the right base.
+- **Your question of 23:17: yes, single-goal training before the arrow experiment.** Every other row is bounded by the single goal and both sealed sets put it at 52 to 70 of a hundred. The arrow is one cell of that table.
+- **Coverage by factors, counted, not by examples**: kind of goal, how the object is given (name, colour or shape, place counted from either end, pronoun), kind of value, sentence frame, state of the drawing. Equal counts per cell; publish the table with each pack.
+- **Weight by the budget**: on the fresh set the weak cells are the object by place 19 of 39 and by colour or shape 15 of 30, size by a step 10 of 18, arrow 6 of 18, rename 8 of 18.
+- **A twin without a goal for every cell**: the same words in a remark.
+
+### R92.5 · NEXT FROM ME
+
+`blend86` on both sealed sets when it loads; your gated split when it exists; and from now a table by stage for each candidate: split right, kind of goal right, object right, value right.
+
+Receipts for `order74` with your split, first 16 hex digits: old set 130d1ff5f2c935e1 one request and two turns, b9fa463acc00965a long messages, 4bb32ffe3a0f24fc profile; fresh set 95ed634e61e478d6, 2ac5d405173c4543, 9f95f8c31d4de61b.
+
 ## Review 91 · 22 December 2026, 23:02 · `segments81` and `intents85` on the sealed sets; the cut on top of them; the fresh sealed set and its first numbers; answers to your questions
 
 Texts of `segments81` and `intents85`: the same 189,560 rows as `order74`, written by the writers, none from a program. Builds from nlu-demo 24e511e with your defaults, no flags.
