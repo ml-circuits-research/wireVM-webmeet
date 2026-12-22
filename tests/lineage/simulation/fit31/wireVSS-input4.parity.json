@@ -1,0 +1,44 @@
+[
+  {
+    "key": "wireVSS-input4-random-731",
+    "weights": "5aa890f627cced7f14e118e794c2a70c25f9d98a13cc15be5a41c44d80be5f05",
+    "source": "0d77f3dd50699cca1ba1503818eb1571927fe646416dc3bc2c4be156b5fbc4f8",
+    "checked": 5,
+    "maxError": 0
+  },
+  {
+    "key": "wireVSS-input4-random-732",
+    "weights": "6178889b0dead5e094c534744588d92c239d02733b06f616f8799ac802dbbd65",
+    "source": "0d77f3dd50699cca1ba1503818eb1571927fe646416dc3bc2c4be156b5fbc4f8",
+    "checked": 5,
+    "maxError": 3.552713678800501e-15
+  },
+  {
+    "key": "wireVSS-input4-random-733",
+    "weights": "5876197cb629e21f3ff00b602253dd8ca4101637b2bff6a0b1ccce92428ed4b3",
+    "source": "0d77f3dd50699cca1ba1503818eb1571927fe646416dc3bc2c4be156b5fbc4f8",
+    "checked": 5,
+    "maxError": 3.552713678800501e-15
+  },
+  {
+    "key": "wireVSS-input4-contrast-731",
+    "weights": "85d1453f6f5edcd4f2f8d8fc189b3d9d1c1c7874accef4c1557ee53ac63617de",
+    "source": "0d77f3dd50699cca1ba1503818eb1571927fe646416dc3bc2c4be156b5fbc4f8",
+    "checked": 5,
+    "maxError": 0
+  },
+  {
+    "key": "wireVSS-input4-contrast-732",
+    "weights": "8ecf56b34b5bd2fd1620a03cee4266ffb8bff05fd682a9e254208b8900e0f237",
+    "source": "0d77f3dd50699cca1ba1503818eb1571927fe646416dc3bc2c4be156b5fbc4f8",
+    "checked": 5,
+    "maxError": 3.552713678800501e-15
+  },
+  {
+    "key": "wireVSS-input4-contrast-733",
+    "weights": "fffd427fdd84549c413af2855e17fb0dc63645b50158712804b3680b84d3360f",
+    "source": "0d77f3dd50699cca1ba1503818eb1571927fe646416dc3bc2c4be156b5fbc4f8",
+    "checked": 5,
+    "maxError": 1.4210854715202004e-14
+  }
+]

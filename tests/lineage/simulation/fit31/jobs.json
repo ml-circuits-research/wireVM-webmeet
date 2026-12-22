@@ -1,0 +1,110 @@
+{
+  "system": "pworker",
+  "jobs": {
+    "fit-toolVSS-input1": {
+      "id": "gpu-4fa1eedb44ee",
+      "exit": 0,
+      "logSha256": "54db09fb9ffad505407746d80681474d9af368b5b5ef8f1c89273531f0b0fac8",
+      "payload": [
+        "cd wireVM-webmeet",
+        "bash tools/simulation/fit31/run.sh fit toolVSS input1"
+      ]
+    },
+    "fit-toolVSS-input4": {
+      "id": "gpu-f7cfbca0aa30",
+      "exit": 0,
+      "logSha256": "e60417e36f5634dbb78841bbc2dc14d57c36a09d7c7ac32d5d5e4e8c83281be9",
+      "payload": [
+        "cd wireVM-webmeet",
+        "bash tools/simulation/fit31/run.sh fit toolVSS input4"
+      ]
+    },
+    "fit-toolVSS-input5": {
+      "id": "gpu-71d826cc40aa",
+      "exit": 0,
+      "logSha256": "734610290f3d80b673fa592b0a54c2d804a386d6299945630792fad091eb4f45",
+      "payload": [
+        "cd wireVM-webmeet",
+        "bash tools/simulation/fit31/run.sh fit toolVSS input5"
+      ]
+    },
+    "fit-wireVSS-input1": {
+      "id": "gpu-c0f3cf33f283",
+      "exit": 0,
+      "logSha256": "bcb123d020df29b03849678ddcfd51d1a81524a74356ea5b71f8a011d9bd68a2",
+      "payload": [
+        "cd wireVM-webmeet",
+        "bash tools/simulation/fit31/run.sh fit wireVSS input1"
+      ]
+    },
+    "fit-wireVSS-input4": {
+      "id": "gpu-7372cbc70c8c",
+      "exit": 0,
+      "logSha256": "037eed87b7d00a96c3648ad335501dbe87b260da600d1ee3930698522dc09676",
+      "payload": [
+        "cd wireVM-webmeet",
+        "bash tools/simulation/fit31/run.sh fit wireVSS input4"
+      ]
+    },
+    "fit-wireVSS-input5": {
+      "id": "gpu-a3563a37d3c6",
+      "exit": 0,
+      "logSha256": "b225b101e4f77e44ba806342f2ca9e25a923d504db12c6897b981b25b190ec0a",
+      "payload": [
+        "cd wireVM-webmeet",
+        "bash tools/simulation/fit31/run.sh fit wireVSS input5"
+      ]
+    },
+    "fixture": {
+      "id": "gpu-f5aba6b75042",
+      "exit": 0,
+      "logSha256": "bdf2d39af28c241c130795b7f611594db59e07495c9cfb463d8947703c3a97a7",
+      "structuralOnly": "Structural pack check on the first 12 reachable author rows before validation."
+    },
+    "parity": {
+      "id": "gpu-2ef04a73d508",
+      "exit": 0,
+      "logSha256": "77f6f622ee59058ace95e29a2813a0d663ebbd8afc4a2fadafa9fe333d48e6fc",
+      "structuralOnly": "Structural wireVSS smoke, JS parity and reconstruction on the synthetic fixtures."
+    },
+    "prepare-input1": {
+      "id": "gpu-fc7f910c0622",
+      "exit": 0,
+      "logSha256": "00dbe69bc0a8ae86f8e9c07c2ccf733feb1ea59cd2f0d0f9bdd0742b994e071d",
+      "payload": [
+        "cd wireVM-webmeet",
+        "bash tools/simulation/fit31/run.sh prepare input1"
+      ]
+    },
+    "prepare-input4": {
+      "id": "gpu-58b8d4b05278",
+      "exit": 0,
+      "logSha256": "47cac4e2f8dc0453ee551128477a7ad33ec8f4787ef6b6838b8ee15190f98228",
+      "payload": [
+        "cd wireVM-webmeet",
+        "bash tools/simulation/fit31/run.sh prepare input4"
+      ]
+    },
+    "prepare-input5": {
+      "id": "gpu-3d6433c3f133",
+      "exit": 0,
+      "logSha256": "9b86949b3893b167975ae85c728adf685092dcb7c1d77adb90e4696cae8c71f8",
+      "payload": [
+        "cd wireVM-webmeet",
+        "bash tools/simulation/fit31/run.sh prepare input5"
+      ]
+    },
+    "smoke": {
+      "id": "gpu-d3a13e88ca24",
+      "exit": 1,
+      "logSha256": "967704a61c3d0f4b241a5a1ed53490fe1f0f817dcb47504a9cd435435f88cfcb",
+      "structuralOnly": "Synthetic input replay failed on scene serialization order before model training. Fixed by comparing equal scene values, then hashing the in-memory object."
+    },
+    "smoke2": {
+      "id": "gpu-8513a589f174",
+      "exit": 0,
+      "logSha256": "c010a2eaa7fe1f38365457acb7416161606b8b0f1e7f1d199e59c1f591335bdb",
+      "structuralOnly": "Corrected structural smoke with synthetic fixtures for all inputs and one toolVSS projection group."
+    }
+  }
+}

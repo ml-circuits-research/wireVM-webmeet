@@ -1,0 +1,44 @@
+[
+  {
+    "key": "wireVSS-input1-random-731",
+    "weights": "e7b4059f8cc46f388fa5475cc33c60bf6b5a8f6f405686807e1f1bd3448713ca",
+    "source": "03ec8f5edce60bf532eed57ac2836910bb2928a2bb4e2366414463ed2a404760",
+    "checked": 5,
+    "maxError": 0
+  },
+  {
+    "key": "wireVSS-input1-random-732",
+    "weights": "73003e34fe67bb187ea4c8f509ba71e39ee0d58b39a6c05659d7772cdb28e269",
+    "source": "03ec8f5edce60bf532eed57ac2836910bb2928a2bb4e2366414463ed2a404760",
+    "checked": 5,
+    "maxError": 0
+  },
+  {
+    "key": "wireVSS-input1-random-733",
+    "weights": "fb549eb0d05b71f0798fed9f563325a553998dd7e94364fccef4f52a5ddd7b76",
+    "source": "03ec8f5edce60bf532eed57ac2836910bb2928a2bb4e2366414463ed2a404760",
+    "checked": 5,
+    "maxError": 1.0658141036401503e-14
+  },
+  {
+    "key": "wireVSS-input1-contrast-731",
+    "weights": "c3acfd3edd40e73dd9729988affee61f7dea2c7855b57de73cbf559c7ee77565",
+    "source": "03ec8f5edce60bf532eed57ac2836910bb2928a2bb4e2366414463ed2a404760",
+    "checked": 5,
+    "maxError": 0
+  },
+  {
+    "key": "wireVSS-input1-contrast-732",
+    "weights": "3ea827b7c10bc356f20c1f6a6a151dacf40935e34823aac6385aa75f541c102d",
+    "source": "03ec8f5edce60bf532eed57ac2836910bb2928a2bb4e2366414463ed2a404760",
+    "checked": 5,
+    "maxError": 3.552713678800501e-15
+  },
+  {
+    "key": "wireVSS-input1-contrast-733",
+    "weights": "23120eab5fc0d8fd2b7aac1d7b4afe5da0db7f04e37207a2f21e6224b1c430b7",
+    "source": "03ec8f5edce60bf532eed57ac2836910bb2928a2bb4e2366414463ed2a404760",
+    "checked": 5,
+    "maxError": 7.105427357601002e-15
+  }
+]

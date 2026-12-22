@@ -1,0 +1,44 @@
+[
+  {
+    "key": "toolVSS-input1-random-731",
+    "weights": "934e28a101390242f6df0e9c9da656750fbcea701a6dad523a1f09f81909058c",
+    "source": "9dc32102c1003278735c417d709c2157e4b605a6dead59039c870b6071edcc94",
+    "checked": 5,
+    "maxError": 0
+  },
+  {
+    "key": "toolVSS-input1-random-732",
+    "weights": "1bfa1dad23dcd10b1cc5d4569e1fbf379960a70e161bc6fb666661606a2812f3",
+    "source": "9dc32102c1003278735c417d709c2157e4b605a6dead59039c870b6071edcc94",
+    "checked": 5,
+    "maxError": 1.7763568394002505e-15
+  },
+  {
+    "key": "toolVSS-input1-random-733",
+    "weights": "d567e563cf0dd332d9fbef6e89987e71308bc7b629930ff8a3ab0123f3d9ac9e",
+    "source": "9dc32102c1003278735c417d709c2157e4b605a6dead59039c870b6071edcc94",
+    "checked": 5,
+    "maxError": 3.552713678800501e-15
+  },
+  {
+    "key": "toolVSS-input1-contrast-731",
+    "weights": "92977a8e04cd1e71c3f0a0ec62cc6fc3030a72c0aa35a2f5b18ad02b0be510da",
+    "source": "9dc32102c1003278735c417d709c2157e4b605a6dead59039c870b6071edcc94",
+    "checked": 5,
+    "maxError": 0
+  },
+  {
+    "key": "toolVSS-input1-contrast-732",
+    "weights": "23a94aa71fdba9df9b9bc8703fe25351c78322499d3b7104ebed948379fdfa61",
+    "source": "9dc32102c1003278735c417d709c2157e4b605a6dead59039c870b6071edcc94",
+    "checked": 5,
+    "maxError": 3.552713678800501e-15
+  },
+  {
+    "key": "toolVSS-input1-contrast-733",
+    "weights": "56a73ab228eb6d1479b9fe130afa3f7523b199338bc3b47d9ebffc1725c40c29",
+    "source": "9dc32102c1003278735c417d709c2157e4b605a6dead59039c870b6071edcc94",
+    "checked": 5,
+    "maxError": 7.105427357601002e-15
+  }
+]
