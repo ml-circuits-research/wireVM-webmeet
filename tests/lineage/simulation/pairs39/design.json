@@ -1,0 +1,22 @@
+{
+  "dependencies": {
+    "pairs.tsv": "e8ba7dd91747864e5de5997bbc8b5845c734c004f8eb10046931b70274787801",
+    "plans.tsv.gz": "7cb9c2f72754a260a38ba7dd146ef7105c6669e913c0f34c5177993f4c7f266e",
+    "rows.jsonl": "cbe0efa71da4b5202718df0673c12b92fd09e8ba924f52e5d7279f10795614fc"
+  },
+  "disposition": {
+    "abstract object handle": 980,
+    "attempt": 2288,
+    "earlier reply not delivered by a two-call drawing transaction": 626,
+    "first removes referenced object": 91,
+    "first selection is not consumed by second call": 224,
+    "first selection overwritten before reply": 158,
+    "no single-action witness for the required types or equality": 980,
+    "requires an earlier transaction or pending state": 699,
+    "second clear erases first effect": 34
+  },
+  "inventory": "449cd2c316d0650b6c1521d95f4cd741383cf01ebdcfa9311b52e795417dc8ca",
+  "ordered": 2025,
+  "patterns": 6080,
+  "width": 8
+}

@@ -1,0 +1,10 @@
+{
+  "campaign": "pairsauthor39",
+  "inputs": "2fd1b24e47ff8041696ddd90886cea788c1afda8ce7db2d9a626575395288151",
+  "rows": 1000,
+  "order": ["packet % 4", "packet", "key"],
+  "unit": "parent",
+  "stop": "Finish the family containing the 1000th complete replay. Include every earlier accepted turn. Preserve packet failures and abstentions separately.",
+  "split": "train",
+  "subsetOf": "full"
+}
