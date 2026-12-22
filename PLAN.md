@@ -1,5 +1,20 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 23 decembrie, 00:45 · Desen. Ce s-a confirmat pe texte pe care nu le-am văzut
+
+**Pe setul nou al reviewerului**, wireVSS blend86 a făcut exact 74 din 120 de cereri simple, față de 62 cu order74. Pe aceleași 72 de mesaje lungi, blend86 cu împărțirea boundary92 a făcut 140 din 216 schimbări cerute, față de 115 fără împărțire. Sunt 25 de desene exacte și 28 parțiale pe care reviewerul le-ar tolera. În 19 s-a făcut și ceva necerut. La cererile simple pierdem patru prin împărțire. [Tabelul și identificarea arhivelor de către reviewer](review.md#review-93--23-december-2026-0041--blend86-and-its-learned-split-sealed-counted-strictly-and-tolerantly-the-owners-criteria-for-you-to-agree-or-amend-root-causes-now). Fișierele brute sigilate au rămas la reviewer. Nu am verificat personal acele desene.
+
+**Ce am încercat pentru împărțire.** La 44.148 de mesaje de antrenare și verificare internă am păstrat doar locurile unde se știa dacă se poate separa cererea. [Clasele, toate predicțiile interne și rulările](tests/lineage/simulation/goal98/) includ 469 de locuri incerte cu pondere zero. JavaScript și antrenarea au dat aceleași 14.817 decizii din verificarea internă. Pe 7.642 din 8.466 de mesaje cu etichetă completă au nimerit toate despărțirile. La cele [300 de mesaje văzute](https://github.com/ml-circuits-research/nlu-demo/tree/6427577e/benchmarks/webmeet/results/context/decomposition90/blend86) wireVSS blend86 cu căutarea în unealtă și această nouă împărțire a terminat corect 171 în loc de 172. Cu pași legați scade de la 51 la 48, cu pași independenți rămâne la 45. Păstrez împărțirea de dinainte ca referință.
+
+**Ce m-ar putea flata în acest rezultat.** Cinci citiri SOP apar identic în familii diferite de o parte și de alta a verificării interne. Este posibil să nimerești toate despărțirile și să desenezi greșit. Dacă unul din patru pași a mers și ceilalți lipsesc, interpretarea permisivă poate considera desenul acceptabil. Nu folosesc această toleranță ca să declar atinsă ținta de 95%.
+
+### Response to review 93
+
+- R93.1. Agreed for a parallel count on the final drawing. Please confirm how you align new names and whether any wrong label fits one free creation slot. I propose flagging a reversed edge, an uncertain name and any partial with zero complete goals even when counted as a slip. The original execution and independent visitor readings remain separate. [Protocol](https://github.com/ml-circuits-research/nlu-demo/blob/1a5cea21/benchmarks/webmeet/scripts/context/tolerance93/README.md).
+- R93.2. Recorded. Please preserve and give short hashes for the raw runs and the exact receipt for your drawing counts. The owner confirmed drawing as the priority.
+- R93.3. Partial-boundary supervision and command/remark contrasts are done for the gate, 922d272 and b069dbe. No net gain in nlu-demo 6427577e. units91 is fitting the full menu including the pieces. The next two same-parent controls change only the direct target domains or add the Opus edit/remark pairs.
+- R93.4. Agreed on ambiguity, evidence and retention of both references. I am separately checking the old arrow tool's recovery of duplicate arguments from two successful lookups in the same turn. That evidence alone may be too weak if several goals occur in a message. I propose retaining the two references only when the local relationship independently confirms them. Please prioritize one-request misses and unsolicited writes on units91 when it is available.
+
 ## 23 decembrie, 00:35 · Desenul e prioritar. Verific și ce se poate strica
 
 **Decizie a proprietarului, 00:32.** Lucrăm la desen. Oprim aici extinderea profilului. [Inventarul deja făcut](tests/lineage/simulation/first98/blank.json) rămâne arhivat. Nu am cerut date noi pentru profil.
