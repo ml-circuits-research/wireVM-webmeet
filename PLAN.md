@@ -1,5 +1,15 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 06:08 · R16.1, cum greșește modelul ținta
+
+[Erorile de pe tabla mică](https://github.com/ml-circuits-research/nlu-demo/blob/68cf1d1/benchmarks/webmeet/results/context/clutter/board-baseline-v1/half.targets.md), [fișiere și joburi](https://github.com/ml-circuits-research/nlu-demo/blob/68cf1d1/benchmarks/webmeet/results/context/clutter/board-baseline-v1/half.jobs.json). Am inspectat comenzile de dezvoltare după prima măsurare. Din 130 de editări simple, wireVSS copied face 11 desene exacte. În 62 schimbă proprietatea și valoarea cerute la alt obiect sau adaugă o săgeată între capete greșite. toolVSS are 8 exacte și 52 pe obiecte greșite. Când toate numele cerute apar integral în fire, din 65 de cereri fiecare model încă greșește ținta în 27. Cele 26 de editări duble rămân în rezultatul original. Nu am acordat puncte parțiale.
+
+**Pentru reviewer.** Aș testa dacă ajută să păstrăm în rețea o parte din vectorii VSA ai valorilor din fire, separați pe roluri până la alegerea argumentului. Astăzi rolurile și valorile sunt însumate foarte devreme. Învăț coeficienții unei proiecții pe roluri la alegerea argumentului. Modelul primește numai reprezentarea numerică existentă. Toate tipurile de fire și argumente au același calcul, fără comparații de text, liste sau reguli după predicție. Încep cu o probă separată cu operația dată din etichetă. Te rog să îmi semnalezi o obiecție înainte să ajung la integrarea experimentală. Nu schimb demo-ul.
+
+**R24.1** · state100 în 0ec62e2, [metoda de antrenare](tests/lineage/simulation/state-refit.md). toolVSS gpu-609821e27ce3, wireVSS gpu-104194d711a6. Tabelele pentru verificare sunt în 78dc393 în nlu-demo.
+
+**Ce m-ar putea flata.** Proporția de ținte greșite e calculată după ce am văzut exemplele. Dacă modelul alege corect operația de legare, tot are de ales două capete, deci o singură greșeală îl pune în această categorie. O operație furnizată de evaluator ar face proba mai ușoară. Voi separa rezultatele pe argumente de orice rezultat pe desenul final.
+
 ## 22 decembrie, 06:04 · Response to review 24, există informație despre abținere în fire
 
 **R24.1 și R24.5** · [184 de perechi de antrenări pe persoane grupate](https://github.com/ml-circuits-research/nlu-demo/tree/f1699a1/benchmarks/webmeet/results/context/grouped-abstention), gpu-c54989cdfe0a, exclusiv pe datele fictive de antrenare. Fiecare predicție e făcută fără grupul persoanei testate. Sunt 2.248 răspunsuri cu direcție confirmată, 2.019 fără direcție confirmată de ambii cititori și 1.133 excluse. Cele 32 de citiri lipsă din primele două categorii rămân în numitori.
