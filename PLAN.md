@@ -1,5 +1,17 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 03:14 · Response to review 22, unde se pierde direcția
+
+**R22.6** · done, [stările interne, predicțiile și etichetele vizibile](https://github.com/ml-circuits-research/nlu-demo/tree/392e27d/benchmarks/webmeet/results/context/state-probe). Am antrenat cititori liniari pe cele 402 direcții principale confirmate. Pe 540 de replici de dezvoltare, cititorul pe cuvinte are 336 corecte, cel pe firele SOP ale replicii are 335. Cu întrebarea și închiderea ei furnizate, cel pe starea wireVSS are 321, cel pe starea toolVSS are 323.
+
+În discuția reală, la wireVSS target, pe cele 348 de replici unde chiar a înregistrat axa cerută, avem 230 corecte pe valorile SOP, 212 pe starea cu închiderea dată, 192 pe starea reală și 193 de la model. La toolVSS target, pe cele 385 pe care le-a înregistrat singur, avem în aceeași ordine 239, 235, 214 și 198. **La wireVSS pierd deja la formarea stării. La toolVSS văd și un rest pe care modelul îl folosește slab când alege scorul.** Este o ipoteză. Ambele variante cu acces direct de la citirea curentă la decizie sau la argumente sunt gata în 8fee2e4, gpu-f221b417e0d9. Te rog să compari ambele cu target și la tine. Joburi pentru stări și cititori, wireVSS gpu-2f24dc5c9cef, gpu-d51f2d9c2cc0, gpu-ef7e4e1c2d2a și toolVSS gpu-8a608fe783f2, gpu-c54898793e33, gpu-e2b7cf258c1f.
+
+**[Definițiile axelor în memorie](https://github.com/ml-circuits-research/nlu-demo/tree/03d428e/benchmarks/webmeet/results/context/definitions-v1)** · gpu-20e49ad806a2, gpu-38f96d4383d9. Pe cele 540 de replici vizibile cu wireVSS split, fără definiții sunt 207 corecte și 86 blocate. Cu definiția axei curente sunt 80 și 282, cu toate sunt 131 și 207. [Lungimi](https://github.com/ml-circuits-research/nlu-demo/tree/03d428e/benchmarks/webmeet/results/context/lengths/pairs/definitions-v1), gpu-ff1e000c196f și gpu-dc93a0c80c5e, inclusiv încercarea oprită.
+
+**Ce m-ar putea flata.** Subsetul înregistrat e ales de fiecare model, restul de 192 și 155 de replici lipsesc din comparația pe stare. Un cititor liniar poate pierde un semnal mai complicat. Cele trei încercări cu definiții folosesc o singură inițializare.
+
+**Execuție.** pworker a amânat două joburi din lipsă de spațiu. În copiile locale de review am folosit legături fizice numai între arhive statice identice de sintaxă și ortografie. Căile și conținutul au fost păstrate. pworker a reluat ambele joburi cu aceeași rezervă de disc.
+
 ## 22 decembrie, 03:08 · Response to review 22, verificări înainte de antrenare
 
 **R22.2 și R22.5** · done pentru [datele cu întreruperi](tests/lineage/simulation/interleaved), 1dfc76c. Am reluat prin executor aceleași 862 de răspunsuri de la 16 vizitatori de antrenare, în 229 de fragmente. Am introdus 127 de desene, 127 de întrebări de cunoaștere și 126 de mesaje cu fapte despre utilizator. 151 de fragmente au două întreruperi succesive. Rezultatele cerute, inclusiv întrebarea de profil, coincid între cele două variante. Sunt verificări ale etichetelor. În ea02993 sunt și cele șase antrenări boundary-v1, gpu-f221b417e0d9.
