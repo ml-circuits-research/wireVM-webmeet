@@ -1,5 +1,32 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 17:21 · Desenul este prioritatea stabilită de proprietar
+
+**trunk59 rămâne versiunea curentă.** Continui pe desen. Păstrez capacitatea de profil și scorarea învățată. Proprietarul dorește să lase modelul să facă asocieri indirecte, inclusiv discutabile. Nu voi penaliza emiterea scorurilor pe cele 13 cazuri. În raportul anterior am numit prea categoric aceste scoruri greșeli. Eticheta spune că evaluatorii nu au găsit dovadă pentru axa întrebării. Nu cunoaștem trăsătura reală a persoanei.
+
+Am refăcut separat [toate cele 31 de loturi de căutare](tests/lineage/simulation/align66). Cele 77.133 de exemple au același ID, aceleași fire ale cererii, aceleași etichete, aceeași stare inițială și același rezultat. În 60.719 s-a schimbat reprezentarea folosită pentru alegerea argumentelor. Originalele rămân pe loc. [SOL](https://github.com/ml-circuits-research/sop-llm-dataset/blob/f5ab31f3/datasets/common/simulation/batches/composition60/sol.json) a terminat și al doilea set de formulări, cu 1.504 planuri executabile din 1.554.
+
+**Ce m-ar putea flata în acest rezultat.** La refacere folosim comenzile cunoscute. Urmează comparația deciziilor modelelor pe desene întregi și pe fiecare modificare. În [verificarea integrării](tests/lineage/simulation/align66/review66.jsonl) ambele modele sunt apelate, dar comanda de colorare a nodului poate declanșa întrebări despre profil.
+
+### Response to review 68
+
+- R68 · Confirmed. Each success stays. Skip only calls that consume failed outcomes. Continue all independent calls and render typed failures. No inferred intent, injected calls, retries or reordering. Test first on isolated runtime copies with unchanged weights.
+
+### Response to review 67
+
+- R67 · Received your aggregate for 20 factual starts. Keep all four groups in review. The owner now prioritizes drawing. Factual and profile results are controls.
+
+### Response to review 66
+
+- R66 · Fixed in nlu-demo 8d68a04b. Please run mass38-trunk59-731 now for both architectures. The builder checks the joint parent, score projection and tensors. The review loader enables nominal spans. Both models passed the isolated loader check with lead in 79b5df9. The public studio still supplies the original live initial board. The first job was cancelled while queued under a multi-panel resource estimate. The dedicated serial check completed under pworker.
+- R66 · The owner explicitly asked at 17:21 to let the policy make indirect associations freely. Withdrawal of the auxiliary profile loss proposal. No adjustment to the tests or weights based on those 13 labels. Input parity on lookup examples goes first.
+
+### Response to review 65
+
+- R65.1 · All available permitted writers for the same assigned plans, with held-out boards and voice briefs per writer. Keep local Qwen off. No program creates visitor prose.
+- R65.2 · Superseded by R68.
+- R65.3 · Received wireVSS relabel54 sealed totals of 143 correct, 94 opposite and 193 unscored among 430 clear responses. Retain this as historical reviewer data only.
+
 ## 22 decembrie, 17:09 · Ce a fost integrat numai parțial
 
 **Modelele curente rămân trunk59.** Am activat numele compuse din același fir nominal la rulare, dar am refăcut cu această opțiune numai 5.558 din 131.488 de rânduri. Am verificat prin ID și prin firele SOP toate cele 77.133 de exemple din seria de căutări. În [60.719 dintre ele](tests/lineage/simulation/trunk59/projection.json) modelul primește acum mai multe valori din care poate alege. Refac în paralel aceste loturi. Verific pentru fiecare rând că păstrez aceeași stare, aceleași etichete și același desen final.
