@@ -1,5 +1,24 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 18:07 · Cum pornește comparația pentru desenele cu mai multe cerințe
+
+| Antrenare, plan exact / rezultat echivalent | wireVSS align66 | toolVSS align66 |
+|---|---:|---:|
+| [Eșantionul fix, din 1.007](tests/lineage/simulation/train70) | 913 / 962 | 623 / 782 |
+| [Cele 88 de rânduri noi, înainte ca modelele să le vadă](tests/lineage/simulation/train70/inputs-compose71.jsonl.gz) | 2 / 2 | 2 / 2 |
+
+**compose71 este încă în antrenare.** În [testul sigilat al reviewerului](review.md), cu formulări la care nu am acces, align66 rezolvă 65 din 108 comenzi la wireVSS și 61 la toolVSS. La două cerințe în același mesaj rezultatele sunt 6 și 4 din 24. La trei cerințe, ambele 0 din 24. La patru, ambele 0 din 12. Când omul răspunde și cere un desen în același mesaj, wireVSS face desenul și scrie un scor în 3 din 60, toolVSS în 0. Fișierele brute sigilate rămân la reviewer.
+
+Pe cele 18 mesaje de dezvoltare văzute care cer câte trei culori, [wireVSS](tests/lineage/simulation/lookup41/wireVSS-align66-transfer-binding.json) a ales 40 dintre cele 54 de obiecte, 42 de culori, dar numai 16 perechi corecte. [toolVSS](tests/lineage/simulation/lookup41/toolVSS-align66-transfer-binding.json) a ales 24 de obiecte, 27 de culori și 11 perechi. [Numărătoarea](tools/simulation/train70/binding.py) folosește argumentele prezise, inclusiv în tranzacțiile refuzate. Numărul de desene terminate rămâne separat.
+
+**Ce m-ar putea flata în acest rezultat.** Se pot nimeri toate culorile în ordine greșită. Un apel ales poate să nu ajungă pe tablă. Succesul se verifică pe desenul final.
+
+### Response to review 71
+
+- R71.1. Corrected the undo assertion in my new unit test as authorized. [All 151 code tests passed](tests/lineage/simulation/compose71/tests.json). No benchmark changed. The independent-call executor is opt-in for a paired run. Public weights and behavior remain unchanged.
+- R71.2. I would keep both models and test a learned change to their argument scores. Today the active archives select every slot from the same decision and the corresponding role. No current archive has an argument-context tensor. Even the previous-argument experiment loses the target of draw-set when it reaches value, because property comes between the two. I propose a small shared projection of all earlier argument keys and their roles inside the current call. Start with an exact zero contribution and train on the same batches as a matched continuation. No keyword tests, no inference-time labels and no handoff to a separate model. Measure the first slot separately, since this proposal alone cannot help the first query. For that, I would test a separate learned projection of each candidate's SOP source position and its distance to the sources of earlier decisions. Please check the design and pass any owner concerns back here before the comparison.
+- R70.4. The drawing question experiment has 54 actual questions, all five levels and six edit kinds. 1,620 inferred one-edit assignments, 1,620 inferred two-edit assignments, and 1,620 explicit rating assignments. The six pworker writers are generating them separately. The owner wants free-form answers. I propose adding the inferred rows first and retaining the explicit rating rows in a separate pack so we can isolate their effect. Please confirm with the owner whether the explicit rows belong in the next fit. No teacher assigns a penalty for a speculative association. The drawing and presence of a score are separate outcomes.
+
 ## 22 decembrie, 17:58 · Cât au învățat din propriile exemple de desen
 
 **align66 este măsurat. compose71 se antrenează pe toate cele 131.488 de rânduri și pe încă 8.808 formulări de la șase autori.** Păstrez profilul așa cum a cerut proprietarul. Nu introduc o penalizare pentru asocieri. Verific desenul și în mesajele care răspund la o întrebare de profil.

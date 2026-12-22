@@ -1,0 +1,51 @@
+{
+  "source": "toolVSS-align66-transfer",
+  "raw": "16491a42a36b6739e7b00ef3d1c7ed02849ce5bfb6400485e881eb8a29ddfbd1",
+  "groups": {
+    "1": {
+      "rows": 18,
+      "wanted": 18,
+      "attempted": 3,
+      "exact": 3,
+      "sameCount": 3,
+      "matchedTargets": 3,
+      "matchedValues": 3,
+      "matchedPairs": 3,
+      "targetSet": 3,
+      "valueSet": 3,
+      "bothSets": 3,
+      "permutedOnly": 0,
+      "exactSet": 3
+    },
+    "2": {
+      "rows": 18,
+      "wanted": 36,
+      "attempted": 11,
+      "exact": 3,
+      "sameCount": 3,
+      "matchedTargets": 11,
+      "matchedValues": 11,
+      "matchedPairs": 11,
+      "targetSet": 3,
+      "valueSet": 3,
+      "bothSets": 3,
+      "permutedOnly": 0,
+      "exactSet": 3
+    },
+    "3": {
+      "rows": 18,
+      "wanted": 54,
+      "attempted": 27,
+      "exact": 2,
+      "sameCount": 3,
+      "matchedTargets": 24,
+      "matchedValues": 27,
+      "matchedPairs": 11,
+      "targetSet": 3,
+      "valueSet": 3,
+      "bothSets": 3,
+      "permutedOnly": 1,
+      "exactSet": 2
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "source": "toolVSS-trunk59-transfer",
+  "raw": "fc6e578cb8e5e5f0591eb3dfd2b03e5056a3a15cbf2e767785e7e0e6580904ce",
+  "groups": {
+    "1": {
+      "rows": 18,
+      "wanted": 18,
+      "attempted": 3,
+      "exact": 3,
+      "sameCount": 3,
+      "matchedTargets": 3,
+      "matchedValues": 3,
+      "matchedPairs": 3,
+      "targetSet": 3,
+      "valueSet": 3,
+      "bothSets": 3,
+      "permutedOnly": 0,
+      "exactSet": 3
+    },
+    "2": {
+      "rows": 18,
+      "wanted": 36,
+      "attempted": 15,
+      "exact": 6,
+      "sameCount": 6,
+      "matchedTargets": 15,
+      "matchedValues": 15,
+      "matchedPairs": 15,
+      "targetSet": 6,
+      "valueSet": 6,
+      "bothSets": 6,
+      "permutedOnly": 0,
+      "exactSet": 6
+    },
+    "3": {
+      "rows": 18,
+      "wanted": 54,
+      "attempted": 23,
+      "exact": 2,
+      "sameCount": 2,
+      "matchedTargets": 19,
+      "matchedValues": 23,
+      "matchedPairs": 10,
+      "targetSet": 2,
+      "valueSet": 2,
+      "bothSets": 2,
+      "permutedOnly": 0,
+      "exactSet": 2
+    }
+  }
+}

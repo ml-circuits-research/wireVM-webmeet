@@ -1,0 +1,51 @@
+{
+  "source": "wireVSS-trunk59-transfer",
+  "raw": "837b38fe0ca97bef4f095abbb8f0e7485080dc468470a903cb93eadeb57f78c1",
+  "groups": {
+    "1": {
+      "rows": 18,
+      "wanted": 18,
+      "attempted": 7,
+      "exact": 7,
+      "sameCount": 7,
+      "matchedTargets": 7,
+      "matchedValues": 7,
+      "matchedPairs": 7,
+      "targetSet": 7,
+      "valueSet": 7,
+      "bothSets": 7,
+      "permutedOnly": 0,
+      "exactSet": 7
+    },
+    "2": {
+      "rows": 18,
+      "wanted": 36,
+      "attempted": 17,
+      "exact": 8,
+      "sameCount": 8,
+      "matchedTargets": 17,
+      "matchedValues": 17,
+      "matchedPairs": 17,
+      "targetSet": 8,
+      "valueSet": 8,
+      "bothSets": 8,
+      "permutedOnly": 0,
+      "exactSet": 8
+    },
+    "3": {
+      "rows": 18,
+      "wanted": 54,
+      "attempted": 34,
+      "exact": 5,
+      "sameCount": 8,
+      "matchedTargets": 34,
+      "matchedValues": 31,
+      "matchedPairs": 22,
+      "targetSet": 8,
+      "valueSet": 5,
+      "bothSets": 5,
+      "permutedOnly": 0,
+      "exactSet": 5
+    }
+  }
+}
