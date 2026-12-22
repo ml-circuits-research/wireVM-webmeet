@@ -141,6 +141,27 @@ export async function interviewPolicy(runtime,settings,{available=settings.bank,
         capacity()
       }catch(error){ended=true;throw error}
     }
+    function savepoint(){
+      require(!ended,'Transaction closed')
+      const undo=base.savepoint(),undoInterview=tx.savepoint()
+      const start=published.length,n=count,hadBase=baseUsed,aliases=new Map(renamed)
+      return ()=>{
+        undo()
+        undoInterview()
+        for(const w of published.splice(start))mem.delete(w.id)
+        renamed.clear()
+        for(const [k,v] of aliases)renamed.set(k,v)
+        count=n
+        baseUsed=hadBase
+        ended=false
+      }
+    }
+    function reject(row){
+      require(!ended&&row.type==='host.rejection'&&row.id==='t'+(count+1),'Invalid rejection')
+      count++
+      publish(row)
+      capacity()
+    }
     function finish(){
       require(!ended&&count,'Empty or closed transaction')
       ended=true
@@ -160,7 +181,8 @@ export async function interviewPolicy(runtime,settings,{available=settings.bank,
       return {...result,session,interviewQuestion:profileState.question,
         response:[result.response,profileState.question].filter(Boolean).join('\n')}
     }
-    return {...base,markers:[...base.markers,...extra],openReadingCount:now.length,historyParts:{current,now,live},published,step,finish}
+    return {...base,markers:[...base.markers,...extra],openReadingCount:now.length,historyParts:{current,now,live},published,step,finish,
+      ...active.partialResults?{savepoint,reject}:{}}
   }
   return {...runtime,conversation,host:active,lib:{...lib,config},tools:{...registry,owner,check},decorate,interview:tools}
 }

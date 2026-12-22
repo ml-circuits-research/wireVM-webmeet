@@ -1,0 +1,54 @@
+// Host observations describe a single attempted operation. A rejection supplies
+// no editable address and cannot be mistaken for a successful tool result.
+import {atom,str,wire,get,all} from './wires.mjs'
+import {validateWire} from './sop-world-instance.mjs'
+import profile from './rejection-profile.mjs'
+
+export function rejection(position,{type,args},issue,status='failed',missing=[]){
+  const row=wire('t'+position,'host.rejection',
+    atom('position',position),str('operation',type),atom('status',status),str('issue',issue),
+    ...Object.entries(args).map(([slot,key])=>str('argument',slot+'=$'+key)),
+    ...missing.map(key=>str('unavailable',key)))
+  validateWire(profile,row)
+  return row
+}
+
+export function record(position,type,rows){
+  const result=rows.find(w=>w.type==='draw.result')
+  const lookup=rows.find(w=>w.type==='draw.outcome')
+  const error=rows.find(w=>w.type==='host.rejection')
+  const detail=error??result??lookup
+  const status=detail?get(detail,'status'):'done'
+  const action={position,type,status,rows:rows.map(w=>w.id)}
+  if(error)action.issue=get(error,'issue')
+  if(result)action.description=get(result,'text')
+  if(lookup){
+    action.matches=all(lookup,'object')
+    action.basis=all(lookup,'basis')
+  }
+  return action
+}
+
+const name=type=>type.replace('tool.draw-','').replace('tool.','').replaceAll('-',' ')
+export function describeReceipt(r){
+  if(r.issue)return 'Could not '+name(r.type)+' ('+r.position+'). '+r.issue
+  if(r.status==='missing')return 'No matching object for lookup '+r.position+'.'
+  if(r.status==='ambiguous')return 'Several objects match lookup '+r.position+'.'
+  if(r.status==='conflict')return 'The hints for lookup '+r.position+' conflict.'
+  return r.description??''
+}
+
+// Presentation follows the actual calls. The caller keeps a separate copy of
+// the approved tool answers, including any follow-up question, for history.
+export function summarize(result,receipts){
+  const failed=receipts.filter(r=>r.issue)
+  const reports=receipts.map(describeReceipt).filter(Boolean)
+  if((failed.length||reports.length>1)&&reports.length){
+    const question=result.interviewQuestion
+    const other=result.response?.split('\n').filter(t=>t!==question&&!reports.includes(t))??[]
+    if(result.observations.some(w=>w.type==='knowledge.answer'))reports.push(...other)
+    if(question)reports.push(question)
+    result.response=reports.join('\n')
+  }
+  return {...result,receipts,partial:failed.length>0}
+}

@@ -212,7 +212,21 @@ export function begin(c,parse,s,sentences,provided=[]){
     }
   }
   const step=guarded(performStep),preview=guarded(performPreview,true),verify=guarded(performVerify,true),finish=guarded(performFinish)
-  return {state,inputs,step,finish,events,calls,preview,verify,get circuit(){return graph},
+  // The joint policy can isolate one failed provider call. The graph and
+  // scene are persistent values. Restore only unpublished state from this step.
+  function savepoint(){
+    check(!finished&&!aborted,'Transaction has ended')
+    const old={graph,scene,focus,pending,names,world,d,revision,matches,response,history,reply,svg}
+    const n=events.length,m=calls.length
+    return ()=>{
+      check(!finished,'Transaction has ended')
+      for(const w of events.splice(n))mem.delete(w.id)
+      calls.length=m
+      ;({graph,scene,focus,pending,names,world,d,revision,matches,response,history,reply,svg}=old)
+      aborted=false
+    }
+  }
+  return {state,inputs,step,finish,events,calls,preview,verify,...c.partialResults?{savepoint}:{},get circuit(){return graph},
     get projection(){check(!aborted,'Transaction has ended');return {scene,focus,pending,names,world,revision,response,reply,svg}}}
 }
 export const program=calls=>calls.map(serialize).join('\n')

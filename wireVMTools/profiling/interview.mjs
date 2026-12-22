@@ -83,7 +83,16 @@ export function interviewTools({base,ops,state,constants,bank},available=bank){
       return added.slice(start)
     }
     function finish(){return {world:world.patch('state',{put:added}),added,question}}
-    return {step,finish}
+    function savepoint(){
+      const count=added.length,previous={answer,question},axes=new Set(used)
+      return ()=>{
+        for(const w of added.splice(count))if(!sources.includes(w))memory.delete(w.id)
+        used.clear()
+        for(const axis of axes)used.add(axis)
+        ;({answer,question}=previous)
+      }
+    }
+    return {step,finish,savepoint}
   }
   function execute(world,turn,sources,calls){
     const tx=transaction(world,turn,sources)

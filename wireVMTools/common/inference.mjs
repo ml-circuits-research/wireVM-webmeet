@@ -3,6 +3,7 @@ import {inputValues} from '../../models/common/encoder.mjs'
 import {begin,parseProgram} from './vm.mjs'
 import {represent,serialize,get,all} from './wires.mjs'
 import {checkAction} from './policy-contract.mjs'
+import {rejection,record,summarize,describeReceipt} from './receipts.mjs'
 import {open,modelInputs} from '../profiling/frames.mjs'
 
 export function request(runtime,state,reading,text){
@@ -27,23 +28,90 @@ export function request(runtime,state,reading,text){
   }
   async function predict(model){
     let raw='',decisions=0
+    const independent=host.partialResults===true
+    const receipts=[],unavailable=new Set()
+    const result=()=>({decisions,calls,observations,raw})
+    // A failed decision occupies its own position. It grants no handle. Never
+    // infer which other call depended on it from order or from the input.
+    function reject(item,issue,status,missing){
+      const row=rejection(calls.length,item,issue,status,missing)
+      unavailable.add(row.id)
+      receipts.push(record(calls.length,item.type,[row]))
+      observations.push(row)
+      tx.reject(row)
+      enc.add([row])
+    }
+    async function attempt(item){
+      if(!independent)return step(item)
+      if(calls.length>=menu.limit)throw Error('Operation limit exceeded')
+      const restore=tx.savepoint()
+      const offset=tx.published.length
+      const missing=Object.values(item.args).filter(id=>unavailable.has(id))
+      calls.push(item)
+      if(missing.length){
+        reject(item,'Unavailable result '+missing.join(', ')+'.','skipped',missing)
+        return
+      }
+      try{
+        runtime.tools.check(item.type)
+        checkAction(menu,item)
+        await tx.step(item)
+      }catch(error){
+        restore()
+        reject(item,error.message,'failed')
+        return
+      }
+      const rows=tx.published.slice(offset)
+      for(const w of rows)if(w.type==='draw.outcome'&&['missing','ambiguous','conflict'].includes(get(w,'status')))
+        unavailable.add(w.id)
+      receipts.push(record(calls.length,item.type,rows))
+      observations.push(...rows)
+      enc.add(rows)
+    }
+    let finishing=false
+    function commit(){
+      finishing=true
+      const finished={...tx.finish(),...result()}
+      return independent?summarize(finished,receipts):finished
+    }
     try{
+      if(independent&&(!tx.reject||!tx.savepoint))throw Error('Missing independent call contract')
       if(model.generate){
         decisions++
         raw=await model.generate(board)
-        for(const item of parseProgram(raw))await step(item)
+        for(const item of parseProgram(raw))await attempt(item)
       }else{
         const choose=model.begin()
         for(;;){
           decisions++
           const next=choose(enc)
           if(!next)break
-          await step(next)
+          await attempt(next)
         }
       }
-      return {...tx.finish(),decisions,calls,observations,raw}
+      if(independent&&receipts.length&&receipts.every(r=>r.issue))
+        throw Error(receipts.map(describeReceipt).join('\n'))
+      return commit()
     }catch(err){
-      return {session:state,decisions,error:err.message,response:'',raw,calls,observations}
+      if(independent&&!finishing&&receipts.some(r=>!r.issue)){
+        // No STOP is credited when the decoder cannot complete a decision.
+        if(err.attempt){
+          const {type,args,slot}=err.attempt
+          const row=rejection(calls.length+1,{type,args},err.message,'incomplete',[slot])
+          observations.push(row)
+          receipts.push(record(calls.length+1,type,[row]))
+        }
+        try{
+          const saved=commit()
+          if(!err.attempt)saved.response=[saved.response,err.message].filter(Boolean).join('\n')
+          return {...saved,partial:true,interrupted:err.message}
+        }catch(failure){
+          err=failure
+        }
+      }
+      const refused={session:state,decisions,error:err.message,response:'',raw,calls,observations}
+      if(independent)refused.receipts=receipts
+      return refused
     }
   }
   return {board,enc,markers:tx.markers??[],stateWires:tx.state,inputWires:tx.inputs,step,predict,observations,finish:tx.finish}
@@ -62,7 +130,8 @@ export function evidence(result){
     const turn=get(w,'turn')
     return ['Session',get(w,'subject'),get(w,'field'),get(w,'status'),turn!==''?'stored turn '+turn:''].filter(Boolean).join(' · ')
   })
-  const labels=result.calls.map(({type,args})=>type==='tool.dialog-reply'?'Reply catalogue · '+args.choice:
+  const labels=result.calls.map(({type,args},i)=>result.receipts?.[i]?.issue?
+    'Rejected · '+type+' · '+result.receipts[i].issue:type==='tool.dialog-reply'?'Reply catalogue · '+args.choice:
     type.startsWith('tool.draw-')?'Drawing · '+type:'Session · '+type)
   return [...new Set(labels)]
 }

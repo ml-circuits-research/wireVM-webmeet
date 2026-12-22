@@ -646,3 +646,13 @@ models/profiling/interview.mjs,protocol,"[""type=tool.profile-ask"",""args""]",T
 models/profiling/interview.mjs,protocol,"[""session"",""decisions"",""calls"",""observations"",""response="",""changed""]",Typed calls and result fields for learned interview outputs.
 models/profiling/interview.mjs,protocol,"[""session"",""error"",""decisions"",""calls"",""observations"",""response=""]",Typed calls and result fields for learned interview outputs.
 wireVMTools/misc/acknowledgement.mjs,protocol,"[""name=acknowledgement"",""owns"",""install""]",Opt-in module declaration for the existing speech.ack constant.
+wireVMTools/common/inference.mjs,protocol,"[""missing"",""ambiguous"",""conflict""]",Fields and statuses of the typed host rejection and lookup outcomes.
+wireVMTools/common/rejection-profile.mjs,protocol,"[""scopes"",""fields"",""bases""]",Fields and statuses of the typed host rejection and lookup outcomes.
+wireVMTools/common/rejection-profile.mjs,protocol,"[""position"",""operation"",""status"",""issue"",""argument"",""unavailable""]",Fields and statuses of the typed host rejection and lookup outcomes.
+wireVMTools/common/rejection-profile.mjs,protocol,"[""kind"",""min"",""required""]",Fields and statuses of the typed host rejection and lookup outcomes.
+wireVMTools/common/rejection-profile.mjs,protocol,"[""kind"",""required""]",Fields and statuses of the typed host rejection and lookup outcomes.
+wireVMTools/common/rejection-profile.mjs,protocol,"[""enum"",""required""]",Fields and statuses of the typed host rejection and lookup outcomes.
+wireVMTools/common/rejection-profile.mjs,protocol,"[""failed"",""skipped"",""incomplete""]",Fields and statuses of the typed host rejection and lookup outcomes.
+wireVMTools/common/rejection-profile.mjs,protocol,"[""kind"",""required""]",Fields and statuses of the typed host rejection and lookup outcomes.
+wireVMTools/common/rejection-profile.mjs,protocol,"[""kind"",""many""]",Fields and statuses of the typed host rejection and lookup outcomes.
+wireVMTools/common/rejection-profile.mjs,protocol,"[""kind"",""many""]",Fields and statuses of the typed host rejection and lookup outcomes.

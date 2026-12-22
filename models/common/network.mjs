@@ -242,7 +242,7 @@ async function network(files,wasm,config,architecture,{trace,alpha,reusePrefix,p
         if(at===-1){
           if(times)profileCost({...times,end:performance.now(),positions:step})
           trace?.({logits:[...logits],scores})
-          throw Error('Missing argument for '+slot)
+          throw Object.assign(Error('Missing argument for '+slot),{attempt:{type:config.ops[op],args,slot}})
         }
         args[slot]=rep.handles[at]
         chosen?.push(at)

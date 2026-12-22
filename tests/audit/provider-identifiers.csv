@@ -1,7 +1,7 @@
 source,symbols,meaning
 models/common/reference-policy.mjs,"[""control"",""roles""]","Runtime protocol fields, model identifiers and value types."
 models/common/runtime.mjs,"[""linked"",""twice""]","Runtime protocol fields, model identifiers and value types."
-wireVMTools/common/inference.mjs,"[""calls"",""decisions"",""error"",""observations"",""raw"",""response="",""session""]","Runtime protocol fields, model identifiers and value types."
+wireVMTools/common/inference.mjs,"[""ambiguous"",""calls"",""conflict"",""decisions"",""error"",""missing"",""observations"",""raw"",""response="",""session""]",Fields and statuses of the typed host rejection and lookup outcomes.
 wireVMTools/common/knowledge-context.mjs,"[""atom"",""domain"",""id"",""slots"",""type=knowledge.source""]","Runtime protocol fields, model identifiers and value types."
 wireVMTools/common/parser.mjs,"[""\""=\"""",""/=/"",""\\=\\"",""attrs"",""b=\b"",""f=\f"",""id"",""kind=atom"",""kind=ref"",""kind=string"",""kind=var"",""n=\n"",""pattern"",""r=\r"",""t=\t"",""type="",""v""]","SOP wire grammar, token categories and string escapes."
 wireVMTools/common/restore-menu.mjs,"[""plain"",""typed""]","Runtime protocol fields, model identifiers and value types."
@@ -31,3 +31,4 @@ wireVMTools/profiling/questions/contract.mjs,"[""Cancelled."",""May I delete {la
 wireVMTools/profiling/questions/provider.mjs,"[""act=act.write"",""dialog.predicate"",""field"",""subject"",""targets"",""type=bulk-delete"",""value""]","Fact store fields, role types, result statuses and transaction keys."
 models/profiling/interview.mjs,"[""args"",""calls"",""changed"",""decisions"",""error"",""observations"",""question"",""response="",""session"",""status=status.answered"",""type=tool.profile-ask"",""type=tool.profile-close""]",Typed calls and result fields for learned interview outputs.
 wireVMTools/misc/acknowledgement.mjs,"[""name=acknowledgement"",""owns"",""install""]",Opt-in module declaration for the existing speech.ack constant.
+wireVMTools/common/rejection-profile.mjs,"[""argument"",""bases"",""enum"",""failed"",""fields"",""incomplete"",""issue"",""kind"",""many"",""min"",""operation"",""position"",""required"",""scopes"",""skipped"",""status"",""unavailable""]",Fields and statuses of the typed host rejection and lookup outcomes.

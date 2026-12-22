@@ -270,7 +270,21 @@ export function open(c,lib,parse,s,sentences){
     need(mem.size<=c.workingWires,'Working memory exceeded')
     return out.map(w=>mem.get(w.id))
   }
-  return {inputs:vm.inputs,state:vm.state,markers,published,mem,
+  function savepoint(){
+    need(!busy&&!aborted,'Inactive request')
+    const undo=vm.savepoint()
+    const size=published.length,prior={n,terminal},batches=new Map(snapshots)
+    return ()=>{
+      need(!busy,'Await the current operation')
+      undo()
+      for(const w of published.splice(size))mem.delete(w.id)
+      snapshots.clear()
+      for(const [k,v] of batches)snapshots.set(k,v)
+      ;({n,terminal}=prior)
+      aborted=false
+    }
+  }
+  return {inputs:vm.inputs,state:vm.state,markers,published,mem,...c.partialResults?{savepoint}:{},
     snapshot:id=>snapshots.get(id),
     step(item){try{return execute(item)}catch(e){aborted=true;throw e}},
     finish(){
