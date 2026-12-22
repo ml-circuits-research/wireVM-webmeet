@@ -1,0 +1,54 @@
+{
+  "file": "raw.tar.zst",
+  "sha256": "ec6299af12a37de18e1c511cb29ccd69dc8fad0547e9aefdec64628034efff14",
+  "tables": {
+    "blend86/goals.tsv": {
+      "original": "261fa7ff9cbdbc83f07332f1d74a8a2f8a0bfc5fbe84960682b645c502a993a6",
+      "tsv": "8e7f895e27a43c8c78f735b6193c7b0f6a819affd3a269d8e0f22ff348343131"
+    },
+    "units91/goals.tsv": {
+      "original": "1a808b25719e699ce582baee11a6a9224af8b508c6ce3c7c75fb3a4c875d60fd",
+      "tsv": "5d5b1a9fe8e62749dad671a589c3cd1712e322be665f2cc1700d21c4f68a68e9"
+    },
+    "endpoints91/goals.tsv": {
+      "original": "31b0f367b933619fdf7fb51f9f3bd3ff03aa76d644ed70de30bcfee37c27270b",
+      "tsv": "73eafeae92b8d135365662d07bb8ea107be4d606b7aeec6cbc0c4c4ffc1a0174"
+    },
+    "blend86/lookups.tsv": {
+      "original": "11ed1b39e0e907fead3211d385855b1d67e2530b0b559661e119ed3a898db1d3",
+      "tsv": "56008f4302e3e4ea57ab60fe4fbcea6883c8a9929c0fc00f406aab95a43e3eef"
+    },
+    "units91/lookups.tsv": {
+      "original": "2a03c75372b1aff8051b3b788ac6449148d7fdd50053fcd181f0e2030570a036",
+      "tsv": "2afb755338a8218cd12b046026148597eab86bf807335fef382b48ca09b495b9"
+    },
+    "endpoints91/lookups.tsv": {
+      "original": "edb08a680949807124eca608b3a1c91e83b63d1754c4c81b52f401c932d1f006",
+      "tsv": "1a915389741f1f1159e8e9d13677d270093a899c9733b044bb01eadccbe07737"
+    },
+    "blend86/rows.tsv": {
+      "original": "b6effa41f10558f839a6ea49f1ebb025b2a35778f9234d6852e2d7a5a30293c3",
+      "tsv": "12279b76d629bd4b8aa47d75fe4c2599fb10d3220043f66d6de1dfe2c4526d6d"
+    },
+    "units91/rows.tsv": {
+      "original": "fdcccb822596f64ec021f11d3e9b8238e5297e149dd419b6b4ee189d6cd8f329",
+      "tsv": "5e4a0713fa02dc014b50919aeefff1b1396b40552623384fb7f07cb0d89ccbf1"
+    },
+    "endpoints91/rows.tsv": {
+      "original": "25d5ee2513f735b70d76b57780b07aa8f5f51f8a3a36a8d658f3cd6ec1c25e5f",
+      "tsv": "a3de46310139db35df31070fa38a8f90bcc5cf9e620a403e4f5b58bbfdbb16c7"
+    },
+    "blend86/targets.tsv": {
+      "original": "812fdaddb8b09bb2574a8024869fa0232d1accfe5965458c12043586d0169958",
+      "tsv": "57183e8a84bce62d83ead2b7d78dd190f165d492ffb2ba936ba4f56bfb6a7e1a"
+    },
+    "units91/targets.tsv": {
+      "original": "cd1d5641e86b78b673fd662ceaea10ab9897649338c9a2cbf494c0f2bb473fec",
+      "tsv": "e4c438a8abe4e2bd32197369a32b3961bb675ccf5e84349cf37f2d5722b39d47"
+    },
+    "endpoints91/targets.tsv": {
+      "original": "cd89bdb0332720224576674c37e6d8acabd3991c242dd8423f1116509a856434",
+      "tsv": "9183123b70738e154453413a47ed7d383346848f38bdc2c587e4e827e4810b5c"
+    }
+  }
+}

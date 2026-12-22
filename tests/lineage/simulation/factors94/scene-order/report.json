@@ -1,0 +1,62 @@
+{
+  "additionalEvidence": {
+    "history": 7840,
+    "orderOnlyDigest": 1568
+  },
+  "countsIncludingRecoveredSnapshots": {
+    "bars": {
+      "equal": 42612,
+      "unresolved": 9617
+    },
+    "directedEdges": {
+      "equal": 42612,
+      "unresolved": 9617
+    },
+    "focus": {
+      "different": 8028,
+      "equal": 9297,
+      "unresolved": 34904
+    },
+    "geometry": {
+      "equal": 42612,
+      "unresolved": 9617
+    },
+    "idsAndKinds": {
+      "equal": 42612,
+      "unresolved": 9617
+    },
+    "scene": {
+      "equal": 42612,
+      "unresolved": 9617
+    }
+  },
+  "note": "Lossless order-only digest witnesses remain unresolved without a post snapshot.",
+  "original": {
+    "bars": {
+      "equal": 34772,
+      "unresolved": 17457
+    },
+    "directedEdges": {
+      "equal": 34772,
+      "unresolved": 17457
+    },
+    "focus": {
+      "different": 188,
+      "equal": 9297,
+      "unresolved": 42744
+    },
+    "geometry": {
+      "equal": 34772,
+      "unresolved": 17457
+    },
+    "idsAndKinds": {
+      "equal": 34772,
+      "unresolved": 17457
+    },
+    "scene": {
+      "equal": 34772,
+      "unresolved": 17457
+    }
+  },
+  "stage": "blend86"
+}

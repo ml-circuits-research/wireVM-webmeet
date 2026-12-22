@@ -1,0 +1,526 @@
+{
+  "candidates": 52229,
+  "counts": {
+    "bars": {
+      "equal": 34772,
+      "unresolved": 17457
+    },
+    "directedEdges": {
+      "equal": 34772,
+      "unresolved": 17457
+    },
+    "focus": {
+      "different": 188,
+      "equal": 9297,
+      "unresolved": 42744
+    },
+    "geometry": {
+      "equal": 34772,
+      "unresolved": 17457
+    },
+    "idsAndKinds": {
+      "equal": 34772,
+      "unresolved": 17457
+    },
+    "scene": {
+      "equal": 34772,
+      "unresolved": 17457
+    }
+  },
+  "evidence": {
+    "conversationPlans38/infer": {
+      "counts": {
+        "session": 2118
+      },
+      "path": "sop-llm-dataset/datasets/common/simulation/batches/conversationPlans38/infer/records.jsonl.gz"
+    },
+    "conversationPlans38/multi": {
+      "counts": {
+        "session": 1826
+      },
+      "path": "sop-llm-dataset/datasets/common/simulation/batches/conversationPlans38/multi/records.jsonl.gz"
+    },
+    "conversationPlans38/multiFill": {
+      "counts": {
+        "session": 125
+      },
+      "path": "sop-llm-dataset/datasets/common/simulation/batches/conversationPlans38/multiFill/records.jsonl.gz"
+    },
+    "conversationPlans38/multiShort": {
+      "counts": {
+        "session": 20
+      },
+      "path": "sop-llm-dataset/datasets/common/simulation/batches/conversationPlans38/multiShort/records.jsonl.gz"
+    },
+    "conversationPlans38/neutral": {
+      "counts": {
+        "session": 1720
+      },
+      "path": "sop-llm-dataset/datasets/common/simulation/batches/conversationPlans38/neutral/records.jsonl.gz"
+    },
+    "conversationPlans38/observeFast": {
+      "counts": {
+        "session": 1989
+      },
+      "path": "sop-llm-dataset/datasets/common/simulation/batches/conversationPlans38/observe/records.jsonl.gz"
+    },
+    "conversationPlans38/refusal": {
+      "counts": {
+        "session": 432
+      },
+      "path": "sop-llm-dataset/datasets/common/simulation/batches/conversationPlans38/refusal/records.jsonl.gz"
+    },
+    "conversationPlans38/supplement": {
+      "counts": {
+        "session": 140
+      },
+      "path": "sop-llm-dataset/datasets/common/simulation/batches/conversationPlans38/supplement/records.jsonl.gz"
+    },
+    "interrupted39": {
+      "counts": {
+        "missingSceneArchive": 4270
+      },
+      "reason": "missingSceneArchive"
+    },
+    "live50/infer": {
+      "counts": {
+        "incompatibleDigest": 2672
+      },
+      "path": "sop-llm-dataset/datasets/common/simulation/batches/response48/infer/records.jsonl.gz"
+    },
+    "live50/neutral": {
+      "counts": {
+        "incompatibleDigest": 534
+      },
+      "path": "sop-llm-dataset/datasets/common/simulation/batches/response48/neutral/records.jsonl.gz"
+    },
+    "live50/refusal": {
+      "counts": {
+        "incompatibleDigest": 539
+      },
+      "path": "sop-llm-dataset/datasets/common/simulation/batches/response48/refusal/records.jsonl.gz"
+    },
+    "mass38/blend86-connections86-3": {
+      "counts": {
+        "noAfterScene": 184
+      },
+      "path": "wireVM-webmeet/runs/connections86-3/scene.jsonl"
+    },
+    "mass38/blend86-interleave88-1": {
+      "counts": {
+        "noAfterScene": 71
+      },
+      "path": "wireVM-webmeet/runs/interleave88-1/scene.jsonl"
+    },
+    "mass38/blend86-renames86-3": {
+      "counts": {
+        "noAfterScene": 122
+      },
+      "path": "wireVM-webmeet/runs/renames86-3/scene.jsonl"
+    },
+    "mass38/blend86-twins88-1": {
+      "counts": {
+        "noAfterScene": 157
+      },
+      "path": "wireVM-webmeet/runs/twins88-1/scene.jsonl"
+    },
+    "mass38/connections86-0": {
+      "counts": {
+        "noAfterScene": 193
+      },
+      "path": "wireVM-webmeet/runs/connections86-0/scene.jsonl"
+    },
+    "mass38/connections86-1": {
+      "counts": {
+        "noAfterScene": 191
+      },
+      "path": "wireVM-webmeet/runs/connections86-1/scene.jsonl"
+    },
+    "mass38/connections86-2": {
+      "counts": {
+        "noAfterScene": 188
+      },
+      "path": "wireVM-webmeet/runs/connections86-2/scene.jsonl"
+    },
+    "mass38/connections86-4": {
+      "counts": {
+        "noAfterScene": 191
+      },
+      "path": "wireVM-webmeet/runs/connections86-4/scene.jsonl"
+    },
+    "mass38/connections86-5": {
+      "counts": {
+        "noAfterScene": 196
+      },
+      "path": "wireVM-webmeet/runs/connections86-5/scene.jsonl"
+    },
+    "mass38/interleave88-0": {
+      "counts": {
+        "noAfterScene": 84
+      },
+      "path": "wireVM-webmeet/runs/interleave88-0/scene.jsonl"
+    },
+    "mass38/interleave88-2": {
+      "counts": {
+        "noAfterScene": 77
+      },
+      "path": "wireVM-webmeet/runs/interleave88-2/scene.jsonl"
+    },
+    "mass38/interleave88-3": {
+      "counts": {
+        "noAfterScene": 67
+      },
+      "path": "wireVM-webmeet/runs/interleave88-3/scene.jsonl"
+    },
+    "mass38/interleave88-4": {
+      "counts": {
+        "noAfterScene": 88
+      },
+      "path": "wireVM-webmeet/runs/interleave88-4/scene.jsonl"
+    },
+    "mass38/interleave88-5": {
+      "counts": {
+        "noAfterScene": 103
+      },
+      "path": "wireVM-webmeet/runs/interleave88-5/scene.jsonl"
+    },
+    "mass38/order74-B-contrast-0": {
+      "counts": {
+        "noAfterScene": 995
+      },
+      "path": "wireVM-webmeet/runs/order74-B-contrast-0/scene.jsonl"
+    },
+    "mass38/order74-B-contrast-1": {
+      "counts": {
+        "noAfterScene": 990
+      },
+      "path": "wireVM-webmeet/runs/order74-B-contrast-1/scene.jsonl"
+    },
+    "mass38/order74-B-contrast-2": {
+      "counts": {
+        "noAfterScene": 985
+      },
+      "path": "wireVM-webmeet/runs/order74-B-contrast-2/scene.jsonl"
+    },
+    "mass38/order74-B-contrast-3": {
+      "counts": {
+        "noAfterScene": 995
+      },
+      "path": "wireVM-webmeet/runs/order74-B-contrast-3/scene.jsonl"
+    },
+    "mass38/order74-B-contrast-4": {
+      "counts": {
+        "noAfterScene": 986
+      },
+      "path": "wireVM-webmeet/runs/order74-B-contrast-4/scene.jsonl"
+    },
+    "mass38/order74-B-contrast-5": {
+      "counts": {
+        "noAfterScene": 991
+      },
+      "path": "wireVM-webmeet/runs/order74-B-contrast-5/scene.jsonl"
+    },
+    "mass38/order74-I-contrast": {
+      "counts": {
+        "noAfterScene": 580
+      },
+      "path": "wireVM-webmeet/runs/order74-I-contrast/scene.jsonl"
+    },
+    "mass38/order74-refresh-lookup41-controls-0-0": {
+      "counts": {
+        "scene": 1953
+      },
+      "path": "wireVM-webmeet/runs/order74-refresh-lookup41-controls-0-0/scene.jsonl"
+    },
+    "mass38/order74-refresh-lookup41-controls-0-1": {
+      "counts": {
+        "scene": 1959
+      },
+      "path": "wireVM-webmeet/runs/order74-refresh-lookup41-controls-0-1/scene.jsonl"
+    },
+    "mass38/order74-refresh-lookup41-controls-0-2": {
+      "counts": {
+        "scene": 1951
+      },
+      "path": "wireVM-webmeet/runs/order74-refresh-lookup41-controls-0-2/scene.jsonl"
+    },
+    "mass38/order74-refresh-lookup41-controls45-opus-0": {
+      "counts": {
+        "scene": 2395
+      },
+      "path": "wireVM-webmeet/runs/order74-refresh-lookup41-controls45-opus-0/scene.jsonl"
+    },
+    "mass38/order74-refresh-lookup41-controls45-opus-1": {
+      "counts": {
+        "scene": 2403
+      },
+      "path": "wireVM-webmeet/runs/order74-refresh-lookup41-controls45-opus-1/scene.jsonl"
+    },
+    "mass38/order74-refresh-lookup41-controls45-opus-2": {
+      "counts": {
+        "scene": 2401
+      },
+      "path": "wireVM-webmeet/runs/order74-refresh-lookup41-controls45-opus-2/scene.jsonl"
+    },
+    "mass38/order74-refresh-lookup41-neighbours-0-1-2-3-4-0": {
+      "counts": {
+        "scene": 38
+      },
+      "path": "wireVM-webmeet/runs/order74-refresh-lookup41-neighbours-0-1-2-3-4-0/scene.jsonl"
+    },
+    "mass38/order74-refresh-lookup41-neighbours-0-1-2-3-4-1": {
+      "counts": {
+        "scene": 77
+      },
+      "path": "wireVM-webmeet/runs/order74-refresh-lookup41-neighbours-0-1-2-3-4-1/scene.jsonl"
+    },
+    "mass38/order74-refresh-lookup41-neighbours-0-1-2-3-4-2": {
+      "counts": {
+        "scene": 34
+      },
+      "path": "wireVM-webmeet/runs/order74-refresh-lookup41-neighbours-0-1-2-3-4-2/scene.jsonl"
+    },
+    "mass38/order74-refresh-lookup41-neighbours45-agent45-0": {
+      "counts": {
+        "scene": 2
+      },
+      "path": "wireVM-webmeet/runs/order74-refresh-lookup41-neighbours45-agent45-0/scene.jsonl"
+    },
+    "mass38/order74-refresh-lookup41-neighbours45-opus-0": {
+      "counts": {
+        "scene": 38
+      },
+      "path": "wireVM-webmeet/runs/order74-refresh-lookup41-neighbours45-opus-0/scene.jsonl"
+    },
+    "mass38/order74-refresh-lookup41-neighbours45-opus-1": {
+      "counts": {
+        "scene": 39
+      },
+      "path": "wireVM-webmeet/runs/order74-refresh-lookup41-neighbours45-opus-1/scene.jsonl"
+    },
+    "mass38/order74-refresh-lookup41-neighbours45-opus-2": {
+      "counts": {
+        "scene": 78
+      },
+      "path": "wireVM-webmeet/runs/order74-refresh-lookup41-neighbours45-opus-2/scene.jsonl"
+    },
+    "mass38/order74-refresh-lookup41-plans-0-1-opus-0": {
+      "counts": {
+        "scene": 1792
+      },
+      "path": "wireVM-webmeet/runs/order74-refresh-lookup41-plans-0-1-opus-0/scene.jsonl"
+    },
+    "mass38/order74-refresh-lookup41-plans-0-1-opus-1": {
+      "counts": {
+        "scene": 1903
+      },
+      "path": "wireVM-webmeet/runs/order74-refresh-lookup41-plans-0-1-opus-1/scene.jsonl"
+    },
+    "mass38/order74-refresh-lookup41-plans-0-1-opus-2": {
+      "counts": {
+        "scene": 1855
+      },
+      "path": "wireVM-webmeet/runs/order74-refresh-lookup41-plans-0-1-opus-2/scene.jsonl"
+    },
+    "mass38/order74-refresh-lookup41-plans45-opus-0": {
+      "counts": {
+        "scene": 207
+      },
+      "path": "wireVM-webmeet/runs/order74-refresh-lookup41-plans45-opus-0/scene.jsonl"
+    },
+    "mass38/order74-refresh-lookup41-plans45-opus-1": {
+      "counts": {
+        "scene": 208
+      },
+      "path": "wireVM-webmeet/runs/order74-refresh-lookup41-plans45-opus-1/scene.jsonl"
+    },
+    "mass38/order74-refresh-lookup41-plans45-opus-2": {
+      "counts": {
+        "scene": 223
+      },
+      "path": "wireVM-webmeet/runs/order74-refresh-lookup41-plans45-opus-2/scene.jsonl"
+    },
+    "mass38/order74-refresh-lookup41-relative-0-1-opus-0": {
+      "counts": {
+        "scene": 644
+      },
+      "path": "wireVM-webmeet/runs/order74-refresh-lookup41-relative-0-1-opus-0/scene.jsonl"
+    },
+    "mass38/order74-refresh-lookup41-relative-0-1-opus-1": {
+      "counts": {
+        "scene": 711
+      },
+      "path": "wireVM-webmeet/runs/order74-refresh-lookup41-relative-0-1-opus-1/scene.jsonl"
+    },
+    "mass38/order74-refresh-lookup41-relative-0-1-opus-2": {
+      "counts": {
+        "scene": 791
+      },
+      "path": "wireVM-webmeet/runs/order74-refresh-lookup41-relative-0-1-opus-2/scene.jsonl"
+    },
+    "mass38/order74-refresh-lookup41-relative45-opus-0": {
+      "counts": {
+        "scene": 1187
+      },
+      "path": "wireVM-webmeet/runs/order74-refresh-lookup41-relative45-opus-0/scene.jsonl"
+    },
+    "mass38/order74-refresh-lookup41-relative45-opus-1": {
+      "counts": {
+        "scene": 1106
+      },
+      "path": "wireVM-webmeet/runs/order74-refresh-lookup41-relative45-opus-1/scene.jsonl"
+    },
+    "mass38/order74-refresh-lookup41-relative45-opus-2": {
+      "counts": {
+        "scene": 1113
+      },
+      "path": "wireVM-webmeet/runs/order74-refresh-lookup41-relative45-opus-2/scene.jsonl"
+    },
+    "mass38/renames86-0": {
+      "counts": {
+        "noAfterScene": 124
+      },
+      "path": "wireVM-webmeet/runs/renames86-0/scene.jsonl"
+    },
+    "mass38/renames86-1": {
+      "counts": {
+        "noAfterScene": 126
+      },
+      "path": "wireVM-webmeet/runs/renames86-1/scene.jsonl"
+    },
+    "mass38/renames86-2": {
+      "counts": {
+        "noAfterScene": 131
+      },
+      "path": "wireVM-webmeet/runs/renames86-2/scene.jsonl"
+    },
+    "mass38/renames86-4": {
+      "counts": {
+        "noAfterScene": 130
+      },
+      "path": "wireVM-webmeet/runs/renames86-4/scene.jsonl"
+    },
+    "mass38/renames86-5": {
+      "counts": {
+        "noAfterScene": 122
+      },
+      "path": "wireVM-webmeet/runs/renames86-5/scene.jsonl"
+    },
+    "mass38/twins88-0": {
+      "counts": {
+        "noAfterScene": 158
+      },
+      "path": "wireVM-webmeet/runs/twins88-0/scene.jsonl"
+    },
+    "mass38/twins88-2": {
+      "counts": {
+        "noAfterScene": 183
+      },
+      "path": "wireVM-webmeet/runs/twins88-2/scene.jsonl"
+    },
+    "openings86/paired/trunk59-a-changed-0": {
+      "counts": {
+        "missingSceneArchive": 7
+      },
+      "reason": "missingSceneArchive"
+    },
+    "openings86/paired/trunk59-a-changed-1": {
+      "counts": {
+        "missingSceneArchive": 10
+      },
+      "reason": "missingSceneArchive"
+    },
+    "openings86/paired/trunk59-a-changed-2": {
+      "counts": {
+        "missingSceneArchive": 8
+      },
+      "reason": "missingSceneArchive"
+    },
+    "openings86/paired/trunk59-a-changed-3": {
+      "counts": {
+        "missingSceneArchive": 9
+      },
+      "reason": "missingSceneArchive"
+    },
+    "trunk59/s1/bound54-mass38-drawFill39": {
+      "counts": {
+        "scene": 3
+      },
+      "path": "wireVM-webmeet/runs/drawFill39/scene.jsonl"
+    },
+    "trunk59/s1/bound54-mass38-drawPlans38": {
+      "counts": {
+        "scene": 176
+      },
+      "path": "wireVM-webmeet/runs/drawPlans38/scene.jsonl"
+    },
+    "trunk59/s1/bound54-mass38-pairs39-00": {
+      "counts": {
+        "scene": 44
+      },
+      "path": "wireVM-webmeet/runs/pairs39-00/scene.jsonl"
+    },
+    "trunk59/s1/bound54-mass38-pairs39-01": {
+      "counts": {
+        "scene": 11
+      },
+      "path": "wireVM-webmeet/runs/pairs39-01/scene.jsonl"
+    },
+    "trunk59/s1/bound54-mass38-pairs39-02": {
+      "counts": {
+        "scene": 13
+      },
+      "path": "wireVM-webmeet/runs/pairs39-02/scene.jsonl"
+    },
+    "trunk59/s1/bound54-mass38-pairs39-03": {
+      "counts": {
+        "scene": 7
+      },
+      "path": "wireVM-webmeet/runs/pairs39-03/scene.jsonl"
+    },
+    "trunk59/s1/bound54-mass38-pairs39-04": {
+      "counts": {
+        "scene": 31
+      },
+      "path": "wireVM-webmeet/runs/pairs39-04/scene.jsonl"
+    },
+    "trunk59/s1/bound54-mass38-pairs39-05": {
+      "counts": {
+        "scene": 20
+      },
+      "path": "wireVM-webmeet/runs/pairs39-05/scene.jsonl"
+    },
+    "trunk59/s1/bound54-mass38-pairs39-06": {
+      "counts": {
+        "scene": 39
+      },
+      "path": "wireVM-webmeet/runs/pairs39-06/scene.jsonl"
+    },
+    "trunk59/s1/bound54-mass38-pairs39-07": {
+      "counts": {
+        "scene": 28
+      },
+      "path": "wireVM-webmeet/runs/pairs39-07/scene.jsonl"
+    },
+    "trunk59/s1/conversationPlans38-returns": {
+      "counts": {
+        "session": 858
+      },
+      "path": "sop-llm-dataset/datasets/common/simulation/batches/conversationPlans38/returns/records.jsonl.gz"
+    },
+    "trunk59/s1/relabel54-conversationPlans38-flows": {
+      "counts": {
+        "session": 64
+      },
+      "path": "sop-llm-dataset/datasets/common/simulation/batches/conversationPlans38/flows/records.jsonl.gz"
+    }
+  },
+  "routes": {
+    "incompatibleDigest": 3745,
+    "missingSceneArchive": 4304,
+    "noAfterScene": 9408,
+    "scene": 25480,
+    "session": 9292
+  },
+  "stage": "blend86"
+}
