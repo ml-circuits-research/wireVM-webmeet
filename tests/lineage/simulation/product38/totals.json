@@ -1,0 +1,32 @@
+{
+  "menu": "dcf9aa0f163d46946437f9138a52f52a9597503284c7c88c41b9e48401b79ec6",
+  "operations": {
+    "profiling": 23,
+    "disabled": 1,
+    "diagram": 45,
+    "knowledge": 2
+  },
+  "stop": "STOP",
+  "typed": {
+    "profiling": 23,
+    "disabled": 1,
+    "diagram": 66,
+    "knowledge": 2
+  },
+  "typedSingle": 92,
+  "typedPairs": 8464,
+  "identityPatterns": {
+    "single": 97,
+    "shared": 1294,
+    "disjoint": 4489,
+    "n/a": 4920
+  },
+  "referenceRows": 1050,
+  "byStatus": {
+    "wanted": 10606,
+    "registry-disabled": 194
+  },
+  "ownerExclusions": [],
+  "verifiedTrainingQuota": null,
+  "meaning": "Structural enumeration only. No type match proves a successful transaction or a training example."
+}

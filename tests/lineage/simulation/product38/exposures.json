@@ -1,0 +1,86 @@
+{
+  "inputs": {
+    "exchange": {
+      "source": "exchanges-v1/input4",
+      "trace": "a00caed6645efc229b9c2a85816781cbd273c312f8253416113ec374ed5aba33",
+      "excludedPrefix": 0,
+      "rows": 9822
+    },
+    "order32": {
+      "source": "order32/scene/input1",
+      "trace": "feb3eb79d203af3c105d9ee7ce0df0c06b6a8c21fad0e7775414b201a25e569f",
+      "excludedPrefix": 0,
+      "rows": 1804
+    },
+    "balancedExtra": {
+      "source": "balanced34/scene/input1",
+      "trace": "98638686b791adcb394cbf1750927bcb0f9e031baee4d6d09f69efd06a6e1734",
+      "excludedPrefix": 1804,
+      "rows": 1505
+    },
+    "stories35": {
+      "source": "stories35/scene/input4",
+      "trace": "b4c09749ab2228e79f360df3794c7e46305981f37aa1f974d985ce7f25ad88bf",
+      "excludedPrefix": 0,
+      "rows": 2488
+    },
+    "fixedWorldPilot": {
+      "source": "variants37/scene/input4",
+      "trace": "291c3b5880e88ca0199335656200802ebe043a804474b2418078ca5784d37450",
+      "excludedPrefix": 0,
+      "rows": 1360
+    },
+    "clutter/requests.jsonl": "9ca48d7ce1d48db94ae1842e7f5c8cf251303af142f4ee91dd75ec79e8b4be40",
+    "stories35/proof.jsonl": "fe79aefc2338ef6d616c4a8f75aabfa7f90d24399dd4dbda0441b1aeed84e2a5",
+    "stories35/goals.jsonl": "9d6dc865463fbbf934d799b93ce5bd3e357340f302ce4e6e9c90884b9f94617e"
+  },
+  "turns": {
+    "exchange": 9822,
+    "order32": 1804,
+    "balancedExtra": 1505,
+    "stories35": 2488,
+    "fixedWorldPilot": 1360,
+    "short300": 300,
+    "stories84": 84
+  },
+  "patterns": {
+    "single": {
+      "wanted.observed": 69,
+      "exchange.seen": 69,
+      "exchange.whole": 42,
+      "order32.seen": 5,
+      "order32.whole": 5,
+      "balancedExtra.seen": 5,
+      "balancedExtra.whole": 5,
+      "stories35.seen": 5,
+      "stories35.whole": 2,
+      "fixedWorldPilot.seen": 5,
+      "fixedWorldPilot.whole": 5,
+      "short300.seen": 4,
+      "short300.whole": 4,
+      "stories84.seen": 8,
+      "stories84.whole": 0,
+      "registry-disabled.unseen": 1,
+      "wanted.unseen": 27
+    },
+    "pair": {
+      "wanted.unseen": 10437,
+      "exchange.seen": 56,
+      "exchange.whole": 27,
+      "order32.seen": 9,
+      "order32.whole": 9,
+      "balancedExtra.seen": 0,
+      "balancedExtra.whole": 0,
+      "stories35.seen": 16,
+      "stories35.whole": 9,
+      "fixedWorldPilot.seen": 31,
+      "fixedWorldPilot.whole": 24,
+      "short300.seen": 12,
+      "short300.whole": 12,
+      "stories84.seen": 40,
+      "stories84.whole": 17,
+      "registry-disabled.unseen": 193,
+      "wanted.observed": 73
+    }
+  }
+}
