@@ -1,0 +1,28 @@
+{
+  "name": "lookup41-compound-0-1-opus",
+  "input": "f09c5ab75425738432ca12bd043068e5eb32e3313daeb0924b85ccdbf6b73f3f",
+  "attempts": 7200,
+  "rejected": {
+    "unavailable description": 900,
+    "overlap": 152,
+    "incorrect lookup": 11,
+    "Unreachable pointer tool.draw-rename.name": 11,
+    "Unreachable pointer tool.draw-set.value": 92,
+    "Cannot read committed reply ": 6,
+    "duplicate on same board": 2
+  },
+  "excludedParents": [],
+  "rows": 6026,
+  "origins": 2256,
+  "uniqueText": 6026,
+  "parents": 1093,
+  "writer": {
+    "codex-grammar": 4116,
+    "claude-code-opus": 1910
+  },
+  "shards": {
+    "lookup41-compound-0-1-opus-0": 2009,
+    "lookup41-compound-0-1-opus-1": 2008,
+    "lookup41-compound-0-1-opus-2": 2009
+  }
+}

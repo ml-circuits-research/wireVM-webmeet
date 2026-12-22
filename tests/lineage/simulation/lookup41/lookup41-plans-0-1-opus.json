@@ -1,0 +1,27 @@
+{
+  "name": "lookup41-plans-0-1-opus",
+  "input": "2114a71ba63810d9e3362e686fee95d996bbe67bff5da33785c3f1d5e3b35f2f",
+  "attempts": 15312,
+  "rejected": {
+    "unavailable description": 1652,
+    "overlap": 163,
+    "Cannot read committed reply ": 17,
+    "Unreachable pointer tool.draw-rename.name": 5,
+    "duplicate on same board": 1097,
+    "Unreachable pointer tool.draw-set.value": 7
+  },
+  "excludedParents": [],
+  "rows": 12371,
+  "origins": 4866,
+  "uniqueText": 11661,
+  "parents": 1266,
+  "writer": {
+    "codex-grammar": 8903,
+    "claude-code-opus": 3468
+  },
+  "shards": {
+    "lookup41-plans-0-1-opus-0": 4121,
+    "lookup41-plans-0-1-opus-1": 4129,
+    "lookup41-plans-0-1-opus-2": 4121
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "name": "lookup41-controls-0",
+  "input": "a46f386450148bd1efb36c45bfc5dfd6f3357fcc5a2779abb3742f52f1a45ae8",
+  "attempts": 5896,
+  "rejected": {
+    "Cannot read committed reply ": 30,
+    "unavailable description": 3
+  },
+  "excludedParents": [],
+  "rows": 5863,
+  "origins": 5863,
+  "uniqueText": 5863,
+  "parents": 737,
+  "writer": {
+    "codex-grammar": 5863
+  },
+  "shards": {
+    "lookup41-controls-0-0": 1953,
+    "lookup41-controls-0-1": 1959,
+    "lookup41-controls-0-2": 1951
+  }
+}
