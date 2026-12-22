@@ -1,4 +1,4 @@
-"""Verify both published archives against the same training schedule, using committed files only."""
+"""Verify the published archives against their training schedule, using committed files only."""
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -26,7 +26,8 @@ else:
 report = dict(parentRows=parent['rows'], rows=spec['rows'], sources=len(sources),
               missingOperations=spec['missing'], archives={})
 common = None
-for mode in ('wireVSS', 'toolVSS'):
+modes=('wireVSS','toolVSS') if stage in ('trunk59','align66') else ('wireVSS',)
+for mode in modes:
     directory = root/'models'/mode/'weights/candidates/mass38'
     prefix = mode+'-mass38-'
     archive = directory/(prefix+stage+'-731.zip')
@@ -64,7 +65,10 @@ for mode in ('wireVSS', 'toolVSS'):
     report['archives'][mode] = dict(parent=digest(old), archive=digest(archive),
         manifest=digest(archive.with_suffix('.json')), passes=joint['passes'],
         decisionsPerPass=decisions, maskedPerPass=masked, scoreLabels=params['approved'])
-report['equalCoverageOrderAndScoreCounts'] = True
+if len(modes)>1:
+    report['equalCoverageOrderAndScoreCounts'] = True
+else:
+    report['scope'] = 'wireVSS only, review 72'
 output = here/'audit.json'
 if output.exists():
     assert read(output) == report

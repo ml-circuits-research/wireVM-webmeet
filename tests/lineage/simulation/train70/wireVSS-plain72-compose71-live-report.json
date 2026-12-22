@@ -1,0 +1,322 @@
+{
+  "mode": "wireVSS",
+  "stage": "plain72",
+  "cohort": "compose71",
+  "option": "live",
+  "archive": "2c5c3b2777d4b3b8d9cc2b03e16adb667be4b78ed26b364c58041d0c82f8649c",
+  "inputs": "64e839afc924e5e3176a9343b81e23ee4deb6e0b91adcc454f668858a7b32da2",
+  "receipts": {
+    "wireVSS-plain72-compose71-live-0-2": {
+      "raw": "46a2494d5c5f0d1d516505c593970724542b4c57989d6a1a0623699977146ff4",
+      "script": "9889b64a10b5f4f3b6a236af394a5f9f7f587c4db35a465801d38988a1936e28"
+    },
+    "wireVSS-plain72-compose71-live-1-2": {
+      "raw": "76434f8a515adae7fa9cbf99406b9a0c651117b1f30a8cb53dbbf7d8724c2091",
+      "script": "9889b64a10b5f4f3b6a236af394a5f9f7f587c4db35a465801d38988a1936e28"
+    }
+  },
+  "overall": {
+    "rows": 88,
+    "exact": 49,
+    "sameState": 53,
+    "sameScene": 53,
+    "equivalent": 53,
+    "failed": 10,
+    "unchangedInput": 88,
+    "equivalentOtherPlan": 4,
+    "firstDifferenceOnFailure": {
+      "argument": 26,
+      "operation": 9
+    },
+    "interruption": 0,
+    "failedArguments": {
+      "query": 12,
+      "name": 9,
+      "property": 2,
+      "value": 1,
+      "to": 1,
+      "from": 1
+    },
+    "medianMs": 1707.64
+  },
+  "count": {
+    "2": {
+      "rows": 3,
+      "exact": 3,
+      "sameState": 3,
+      "sameScene": 3,
+      "equivalent": 3,
+      "failed": 0,
+      "unchangedInput": 3,
+      "equivalentOtherPlan": 0,
+      "firstDifferenceOnFailure": {},
+      "interruption": 0,
+      "failedArguments": {},
+      "medianMs": 407.02
+    },
+    "3": {
+      "rows": 14,
+      "exact": 9,
+      "sameState": 9,
+      "sameScene": 9,
+      "equivalent": 9,
+      "failed": 0,
+      "unchangedInput": 14,
+      "equivalentOtherPlan": 0,
+      "firstDifferenceOnFailure": {
+        "argument": 5
+      },
+      "interruption": 0,
+      "failedArguments": {
+        "query": 3,
+        "name": 2
+      },
+      "medianMs": 1135.06
+    },
+    "4": {
+      "rows": 71,
+      "exact": 37,
+      "sameState": 41,
+      "sameScene": 41,
+      "equivalent": 41,
+      "failed": 10,
+      "unchangedInput": 71,
+      "equivalentOtherPlan": 4,
+      "firstDifferenceOnFailure": {
+        "argument": 21,
+        "operation": 9
+      },
+      "interruption": 0,
+      "failedArguments": {
+        "query": 9,
+        "name": 7,
+        "property": 2,
+        "value": 1,
+        "to": 1,
+        "from": 1
+      },
+      "medianMs": 1762.85
+    }
+  },
+  "reference": {
+    "full label": {
+      "rows": 88,
+      "exact": 49,
+      "sameState": 53,
+      "sameScene": 53,
+      "equivalent": 53,
+      "failed": 10,
+      "unchangedInput": 88,
+      "equivalentOtherPlan": 4,
+      "firstDifferenceOnFailure": {
+        "argument": 26,
+        "operation": 9
+      },
+      "interruption": 0,
+      "failedArguments": {
+        "query": 12,
+        "name": 9,
+        "property": 2,
+        "value": 1,
+        "to": 1,
+        "from": 1
+      },
+      "medianMs": 1707.64
+    }
+  },
+  "source": {
+    "mass38/composition60-haiku": {
+      "rows": 15,
+      "exact": 11,
+      "sameState": 11,
+      "sameScene": 11,
+      "equivalent": 11,
+      "failed": 0,
+      "unchangedInput": 15,
+      "equivalentOtherPlan": 0,
+      "firstDifferenceOnFailure": {
+        "argument": 2,
+        "operation": 2
+      },
+      "interruption": 0,
+      "failedArguments": {
+        "query": 1,
+        "name": 1
+      },
+      "medianMs": 1877.26
+    },
+    "mass38/composition60-luna": {
+      "rows": 13,
+      "exact": 5,
+      "sameState": 7,
+      "sameScene": 7,
+      "equivalent": 7,
+      "failed": 3,
+      "unchangedInput": 13,
+      "equivalentOtherPlan": 2,
+      "firstDifferenceOnFailure": {
+        "argument": 4,
+        "operation": 2
+      },
+      "interruption": 0,
+      "failedArguments": {
+        "query": 2,
+        "name": 1,
+        "property": 1
+      },
+      "medianMs": 928.83
+    },
+    "mass38/composition60-opus": {
+      "rows": 15,
+      "exact": 7,
+      "sameState": 7,
+      "sameScene": 7,
+      "equivalent": 7,
+      "failed": 3,
+      "unchangedInput": 15,
+      "equivalentOtherPlan": 0,
+      "firstDifferenceOnFailure": {
+        "argument": 4,
+        "operation": 4
+      },
+      "interruption": 0,
+      "failedArguments": {
+        "query": 2,
+        "name": 1,
+        "value": 1
+      },
+      "medianMs": 1714.41
+    },
+    "mass38/composition60-sol": {
+      "rows": 15,
+      "exact": 6,
+      "sameState": 7,
+      "sameScene": 7,
+      "equivalent": 7,
+      "failed": 3,
+      "unchangedInput": 15,
+      "equivalentOtherPlan": 1,
+      "firstDifferenceOnFailure": {
+        "argument": 8
+      },
+      "interruption": 0,
+      "failedArguments": {
+        "name": 3,
+        "query": 3,
+        "property": 1,
+        "to": 1
+      },
+      "medianMs": 1749.63
+    },
+    "mass38/composition60-sonnet": {
+      "rows": 15,
+      "exact": 10,
+      "sameState": 11,
+      "sameScene": 11,
+      "equivalent": 11,
+      "failed": 0,
+      "unchangedInput": 15,
+      "equivalentOtherPlan": 1,
+      "firstDifferenceOnFailure": {
+        "argument": 3,
+        "operation": 1
+      },
+      "interruption": 0,
+      "failedArguments": {
+        "query": 3
+      },
+      "medianMs": 1738.82
+    },
+    "mass38/composition60-terra": {
+      "rows": 15,
+      "exact": 10,
+      "sameState": 10,
+      "sameScene": 10,
+      "equivalent": 10,
+      "failed": 1,
+      "unchangedInput": 15,
+      "equivalentOtherPlan": 0,
+      "firstDifferenceOnFailure": {
+        "argument": 5
+      },
+      "interruption": 0,
+      "failedArguments": {
+        "name": 3,
+        "query": 1,
+        "from": 1
+      },
+      "medianMs": 1656.11
+    }
+  },
+  "disjoint": {
+    "False": {
+      "rows": 48,
+      "exact": 21,
+      "sameState": 21,
+      "sameScene": 21,
+      "equivalent": 21,
+      "failed": 9,
+      "unchangedInput": 48,
+      "equivalentOtherPlan": 0,
+      "firstDifferenceOnFailure": {
+        "argument": 20,
+        "operation": 7
+      },
+      "interruption": 0,
+      "failedArguments": {
+        "name": 9,
+        "query": 6,
+        "property": 2,
+        "value": 1,
+        "to": 1,
+        "from": 1
+      },
+      "medianMs": 1658.99
+    },
+    "True": {
+      "rows": 40,
+      "exact": 28,
+      "sameState": 32,
+      "sameScene": 32,
+      "equivalent": 32,
+      "failed": 1,
+      "unchangedInput": 40,
+      "equivalentOtherPlan": 4,
+      "firstDifferenceOnFailure": {
+        "argument": 6,
+        "operation": 2
+      },
+      "interruption": 0,
+      "failedArguments": {
+        "query": 6
+      },
+      "medianMs": 1815.02
+    }
+  },
+  "history": {
+    "False": {
+      "rows": 88,
+      "exact": 49,
+      "sameState": 53,
+      "sameScene": 53,
+      "equivalent": 53,
+      "failed": 10,
+      "unchangedInput": 88,
+      "equivalentOtherPlan": 4,
+      "firstDifferenceOnFailure": {
+        "argument": 26,
+        "operation": 9
+      },
+      "interruption": 0,
+      "failedArguments": {
+        "query": 12,
+        "name": 9,
+        "property": 2,
+        "value": 1,
+        "to": 1,
+        "from": 1
+      },
+      "medianMs": 1707.64
+    }
+  }
+}

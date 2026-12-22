@@ -1,0 +1,74 @@
+[
+  {
+    "task": "b31-train70-wireVSS-compose71-compose71-live-0-2",
+    "id": "gpu-b2f25207a557",
+    "state": "done",
+    "queued": "2026-12-22T17:11:25.441Z",
+    "start": "2026-12-22T17:11:47.851Z",
+    "end": "2026-12-22T17:13:18.246Z",
+    "exit": 0
+  },
+  {
+    "task": "b31-train70-wireVSS-compose71-compose71-live-1-2",
+    "id": "gpu-8d0435da76e7",
+    "state": "done",
+    "queued": "2026-12-22T17:11:25.544Z",
+    "start": "2026-12-22T17:11:47.864Z",
+    "end": "2026-12-22T17:13:26.374Z",
+    "exit": 0
+  },
+  {
+    "task": "b31-train70-wireVSS-compose71-compose71-packed-0-2",
+    "id": "gpu-20b07ffe595c",
+    "state": "done",
+    "queued": "2026-12-22T17:11:25.657Z",
+    "start": "2026-12-22T17:11:47.874Z",
+    "end": "2026-12-22T17:13:31.425Z",
+    "exit": 0
+  },
+  {
+    "task": "b31-train70-wireVSS-compose71-compose71-packed-1-2",
+    "id": "gpu-d565f662d05b",
+    "state": "done",
+    "queued": "2026-12-22T17:11:25.737Z",
+    "start": "2026-12-22T17:11:47.885Z",
+    "end": "2026-12-22T17:13:26.053Z",
+    "exit": 0
+  },
+  {
+    "task": "b31-train70-wireVSS-compose71-trunk59-live-0-2",
+    "id": "gpu-53bd4a9b9c8d",
+    "state": "done",
+    "queued": "2026-12-22T17:11:25.831Z",
+    "start": "2026-12-22T17:11:47.896Z",
+    "end": "2026-12-22T17:23:38.278Z",
+    "exit": 0
+  },
+  {
+    "task": "b31-train70-wireVSS-compose71-trunk59-live-1-2",
+    "id": "gpu-0759c2cefc58",
+    "state": "done",
+    "queued": "2026-12-22T17:11:25.925Z",
+    "start": "2026-12-22T17:11:47.908Z",
+    "end": "2026-12-22T17:23:48.754Z",
+    "exit": 0
+  },
+  {
+    "task": "b31-train70-wireVSS-compose71-trunk59-packed-0-2",
+    "id": "gpu-2ccb42510268",
+    "state": "done",
+    "queued": "2026-12-22T17:11:26.036Z",
+    "start": "2026-12-22T17:11:47.923Z",
+    "end": "2026-12-22T17:23:22.639Z",
+    "exit": 0
+  },
+  {
+    "task": "b31-train70-wireVSS-compose71-trunk59-packed-1-2",
+    "id": "gpu-8f8c284f0c60",
+    "state": "done",
+    "queued": "2026-12-22T17:11:26.147Z",
+    "start": "2026-12-22T17:11:47.931Z",
+    "end": "2026-12-22T17:23:45.315Z",
+    "exit": 0
+  }
+]

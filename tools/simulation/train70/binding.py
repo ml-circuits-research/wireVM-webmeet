@@ -11,7 +11,7 @@ fixture = (base/'transfer.jsonl').read_bytes()
 assert sha256(fixture).hexdigest() == 'e4f28023454bf5f6435527a10807325562549fa71e97ec7e54d66d4026b5c170'
 cases = {r['id']:r for r in map(json.loads,fixture.splitlines())}
 for stage in sys.argv[1:]:
-    for mode in ['wireVSS','toolVSS']:
+    for mode in (['wireVSS','toolVSS'] if stage in ('trunk59','align66') else ['wireVSS']):
         name = mode+'-'+stage+'-transfer'
         body = gzip.decompress((base/(name+'.jsonl.gz')).read_bytes())
         log = list(map(json.loads,body.splitlines()))

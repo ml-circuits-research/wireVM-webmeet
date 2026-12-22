@@ -1,0 +1,21 @@
+{
+  "archives": {
+    "wireVSS": {
+      "archive": "2c5c3b2777d4b3b8d9cc2b03e16adb667be4b78ed26b364c58041d0c82f8649c",
+      "parent": "6a1aea020c6d1a4c3c6e662be127973e5136436a03d90e347da93c99e2559736",
+      "actualTrainingParent": "64162e17b5ab581858cec46a51d4a5832861d614823e762969f6b0cf2b89b477",
+      "sharedBytes": 5177912,
+      "sharedSha256": "6b303e03d5c952184fca25b92ba60651c29eb21cd9314931bb3dddb1a3bdfe4b",
+      "sharedTensors": 79,
+      "decisions": 683417,
+      "disabledGains": {
+        "269": 1.4038666486740112,
+        "273": 1.3474785089492798
+      },
+      "totalGains": 288,
+      "nextToProfileCalibration": 6741319,
+      "archiveBytes": 4866200
+    }
+  },
+  "schedule": "c7785bbecbe8ed87e67a1319a0266542585368af2ba8a55a3c0f819f5bfa2e43"
+}

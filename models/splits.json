@@ -5,6 +5,12 @@
   "pins": "common/training/sources.json",
   "base": "sop-llm-dataset/datasets/common/assistant/editor-circuits-v1",
   "simulation": {
+    "plain72": {
+      "unit": "Exactly the wireVSS compose71 archived joint fit before the two score adjustments.",
+      "train": "Same examples, input, minibatches and seed. No new fit, no extra projection, no per-slot gains.",
+      "development": "Same train70, frozen diagram, transfer and question panels, using the identical unmodified inputs.",
+      "sealed": "Held by reviewer. No example or label supplied."
+    },
     "mixed72": {
       "unit": "Complete board, question and response assignment before writer selection.",
       "root": "sop-llm-dataset/datasets/common/simulation/batches/mixed72",

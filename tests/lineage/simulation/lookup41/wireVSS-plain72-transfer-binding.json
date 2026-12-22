@@ -1,0 +1,51 @@
+{
+  "source": "wireVSS-plain72-transfer",
+  "raw": "fe486e61a24e4cbc09bef18e9afedc41ee4b473664ffdaa64d72bebbb7f8918c",
+  "groups": {
+    "1": {
+      "rows": 18,
+      "wanted": 18,
+      "attempted": 10,
+      "exact": 10,
+      "sameCount": 10,
+      "matchedTargets": 10,
+      "matchedValues": 10,
+      "matchedPairs": 10,
+      "targetSet": 10,
+      "valueSet": 10,
+      "bothSets": 10,
+      "permutedOnly": 0,
+      "exactSet": 10
+    },
+    "2": {
+      "rows": 18,
+      "wanted": 36,
+      "attempted": 13,
+      "exact": 4,
+      "sameCount": 4,
+      "matchedTargets": 13,
+      "matchedValues": 13,
+      "matchedPairs": 13,
+      "targetSet": 4,
+      "valueSet": 4,
+      "bothSets": 4,
+      "permutedOnly": 0,
+      "exactSet": 4
+    },
+    "3": {
+      "rows": 18,
+      "wanted": 54,
+      "attempted": 40,
+      "exact": 4,
+      "sameCount": 9,
+      "matchedTargets": 37,
+      "matchedValues": 40,
+      "matchedPairs": 19,
+      "targetSet": 7,
+      "valueSet": 9,
+      "bothSets": 7,
+      "permutedOnly": 3,
+      "exactSet": 4
+    }
+  }
+}

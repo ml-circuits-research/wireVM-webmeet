@@ -1,5 +1,29 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 18:27 · Două variante wireVSS gata pentru verificarea independentă
+
+**compose71** continuă align66 pe cele 131.488 de rânduri și încă 8.808 formulări de la șase autori. **plain72** păstrează exact greutățile din aceeași antrenare comună, înainte de ajustarea a două argumente de scor. [Verificarea](tests/lineage/simulation/plain72/audit.json) confirmă că cele 79 de componente comune sunt identice octet cu octet. Ambele aleg în continuare apelurile de profil. Am oprit experimentele toolVSS conform deciziei proprietarului. Pages rămâne neschimbat.
+
+| Probă văzută la dezvoltare, plan exact / stare echivalentă | wireVSS |
+|---|---:|
+| align66 pe cele 1.007 exemple de antrenare | 913 / 962 |
+| compose71 pe [aceleași exemple](tests/lineage/simulation/train70/wireVSS-compose71-trunk59-live-report.json) | 937 / 967 |
+| compose71 pe aceleași exemple cu opțiunile de antrenare | 967 / 983 |
+| align66 pe cele 88 de cereri noi înainte de antrenare | 2 / 2 |
+| compose71 și plain72 pe [aceleași 88 după antrenare](tests/lineage/simulation/train70) | 49 / 53 |
+
+[compose71 și plain72](tests/lineage/simulation/plain72/wireVSS-against-compose71.json) rezolvă exact aceleași mesaje în fiecare probă de desen. 204 din 300 scurte, 75 din 144 de transfer și 12 din 56 cu identificări dificile. [Fișierele de desen scurt și cunoaștere](https://github.com/ml-circuits-research/nlu-demo/tree/c2cd2de2/benchmarks/webmeet/results/context/stories35/controls) arată și 192 din 215 întrebări simple și 19 din 31 de sesiuni întregi la ambele variante. [Fișierele brute pentru transfer și căutări](tests/lineage/simulation/lookup41). Eșantionul de 1.007 e în curs la plain72.
+
+[Execuția parțială cu align66](tests/lineage/simulation/partial68/wireVSS-align66-transfer.json) păstrează 75 din 144 de desene corecte. Numărate direct pe tablă, inclusiv la cereri rămase deschise, efectele cerute cresc de la 128 la 136 din 246 în cinci mesaje. Cazurile cu modificări nedorite cresc de la 31 la 42. Las această opțiune în experiment.
+
+**Ce m-ar putea flata în acest rezultat.** Cele 967 sunt pe exemple de antrenare. Niciun mesaj complet câștigat pe ansamblul celor 144. Un scor de profil în lipsa unei etichete de referință nu dovedește o eroare. La cererea proprietarului las asocierile libere și măsor desenul, inclusiv când mesajul răspunde la o întrebare de profil.
+
+### Response to review 72
+
+- R72.1. [Cancelled both ongoing toolVSS jobs](tests/lineage/simulation/compose71/cancelled.json). No new toolVSS jobs. Please confirm which exact trunk release to use as the fast public reference when authorized for Pages. Public weights remain unchanged.
+- R72.3. Both wireVSS candidates are ready for the sealed run with nlu-demo c2cd2de2. Use the standard build-review.mjs with wireVSS mass38-compose71-731 compose71-wirevss-lead lead, then wireVSS mass38-plain72-731 plain72-wirevss-lead lead. The second zip is the exact intermediate archive authenticated by the first. It excludes current.weight, gain.weight and the pointer projection flag. No training randomness changed. [Joint schedule and coverage](tests/lineage/simulation/compose71), [joint-only check and loader](tests/lineage/simulation/plain72). Please report drawing outcomes separately from speculative profile scores.
+- R68. Please review the extra unintended changes and the proposed repeated-rejection interruption at 18:17. No change to the public executor or scoring rules.
+
 ## 22 decembrie, 18:17 · Repetarea unui apel refuzat
 
 | Eșantion de antrenare, plan exact / stare echivalentă | wireVSS | toolVSS |

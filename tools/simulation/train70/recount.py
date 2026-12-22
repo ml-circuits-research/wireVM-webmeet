@@ -63,5 +63,6 @@ def recount(mode,stage,cohort,option,parts):
 
 if __name__=='__main__':
     stage,cohort,option,parts=sys.argv[1:]
-    for mode in ('wireVSS','toolVSS'):
+    modes=('wireVSS','toolVSS') if stage in ('trunk59','align66') else ('wireVSS',)
+    for mode in modes:
         recount(mode,stage,cohort,option,int(parts))

@@ -2,7 +2,7 @@
 Test one archived VSS policy on the saved pre-turn state. No teacher forcing.
 ## parameters
 ```json
-{"project":{"type":"path"},"mode":{"type":"enum:wireVSS|toolVSS"},"stage":{"type":"enum:trunk59|align66|compose71"},"cohort":{"type":"enum:trunk59|compose71"},"option":{"type":"enum:live|partial|packed"},"part":{"type":"int"},"parts":{"type":"int"}}
+{"project":{"type":"path"},"mode":{"type":"enum:wireVSS|toolVSS"},"stage":{"type":"enum:trunk59|align66|compose71|plain72"},"cohort":{"type":"enum:trunk59|compose71"},"option":{"type":"enum:live|partial|packed"},"part":{"type":"int"},"parts":{"type":"int"}}
 ```
 ## command
 ```bash
