@@ -1,0 +1,849 @@
+{
+  "files": {
+    "lookup": "9dd38ddd4c1047c9c03cb4ddaee14a22d2405e3d93afb717a71292db3253f08c",
+    "lookup-book": "b67cabd9b7522b05a648112e2d6da08f0f72e816a5f4590eb5266100d7bc917f",
+    "draw": "8d14617827830027bab7a1109e3a5034f2db6536de5013f4c03ead34e2759e2c"
+  },
+  "groups": {
+    "main": {
+      "file": "plans.jsonl.gz",
+      "hash": "2114a71ba63810d9e3362e686fee95d996bbe67bff5da33785c3f1d5e3b35f2f",
+      "rows": 5104,
+      "hints": 5588,
+      "matched": 5588,
+      "committed": 5041,
+      "accepted": 5041,
+      "failures": [
+        {
+          "id": "lookup41-names-fd65248db2dfd18e-2",
+          "step": 2,
+          "error": "GreenPass darisaUH971 and S448J would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-0fe4fd0441232ccd-1",
+          "step": 2,
+          "error": "TiZanno and T896Q kitelitiC778K would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-5b1d2659265b25bd-2",
+          "step": 2,
+          "error": "Elise Request and Aiko would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-ee9eeb4f293ba4aa-1",
+          "step": 2,
+          "error": "Iris Khan and Nadia would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-be868308a8a7ea8e-3",
+          "step": 2,
+          "error": "natelakoTF538U Brief and Trial Fatima would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-080c9dcd22b0d09e-3",
+          "step": 2,
+          "error": "TwinBoat and kodorminzanB337V History would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-81a82e0ce93e11e3-2",
+          "step": 2,
+          "error": "Port Louis and TacorBo vinenvenK852C would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-2cc2b368a9787397-0",
+          "step": 2,
+          "error": "Ankara W949 and Request would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-f951b56efeeb1cbd-1",
+          "step": 2,
+          "error": "Lador and Intake would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-6b574bd677c03a81-0",
+          "step": 2,
+          "error": "NasuRi Review and Budget KoLaveMin would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-8948c6ea9cfcce52-1",
+          "step": 2,
+          "error": "Sara Smith and TH398Q Smith would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-38d28e998f85fa2d-2",
+          "step": 2,
+          "error": "Server Sergio and HighPark would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-90fe95a46102fe99-1",
+          "step": 2,
+          "error": "Zanvinzanva E740P and Mexico City would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-035cb0f9f72a8754-3",
+          "step": 2,
+          "error": "VaBono OrangeSquare and Hong Kong would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-9e857ef79717ead7-3",
+          "step": 2,
+          "error": "VinRateli ND648 and Lano would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-8687f0f084302fce-1",
+          "step": 2,
+          "error": "Mexico City and FieldSquare would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-785313b45b1443a3-0",
+          "step": 2,
+          "error": "vasukakoH226 Office and Accra Archive would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-36edbd7ae74844dd-0",
+          "step": 2,
+          "error": "RubyPort and RifeZan would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-d7181f33c2e16344-3",
+          "step": 2,
+          "error": "Approval Request and Amir Review would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-6c851082ea9e8229-1",
+          "step": 2,
+          "error": "Cairo and Madrid Hub would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-1e0b294b3c553654-0",
+          "step": 2,
+          "error": "Felix Verona and Booking would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-72c322682ade5c0e-0",
+          "step": 2,
+          "error": "lozanraG465 and Lviv History would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-c5d085d2f3992fc9-0",
+          "step": 2,
+          "error": "NaKuLi Request and Notaki Queue would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-47fed3c3cb0a849d-1",
+          "step": 2,
+          "error": "Accra and Dorven E683 would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-5ee05fd9f7b45b6d-1",
+          "step": 2,
+          "error": "Nadia Chen and Porto Chen would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-dabd04d4b8c63889-3",
+          "step": 2,
+          "error": "vatikudorB290F and Kofezanku AX48 would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-31b3bf2c87871f35-2",
+          "step": 2,
+          "error": "Guest and R404H would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-fa3cb4fb72f4e74b-2",
+          "step": 2,
+          "error": "KuvaTiva Dorlisa and Dorlisa would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-adbf5bca9b0f65df-1",
+          "step": 2,
+          "error": "Trial and tevesaminHE626 would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-adbf5bca9b0f65df-2",
+          "step": 2,
+          "error": "Lisan and QuietWay would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-f11efd8f4e1940c9-1",
+          "step": 2,
+          "error": "Form Ticket and Amir Moreau would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-0445a42f62ceabee-1",
+          "step": 2,
+          "error": "ullaulK136L and CorlunaTa RX322G would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-0354afb49fb7ec1a-3",
+          "step": 2,
+          "error": "StoneAtlas and Cape Town would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-bf5ee4d3385a8db4-2",
+          "step": 2,
+          "error": "Madrid and London Brief would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-5719e27b25419782-0",
+          "step": 2,
+          "error": "LusanluLa Riga and Delivery would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-cea4630d174d80a1-0",
+          "step": 2,
+          "error": "HillBank and Search would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-22b6df74c09d8237-0",
+          "step": 2,
+          "error": "morraloLN181 and Alba Vega would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-d1f5843887f66e93-2",
+          "step": 2,
+          "error": "VaKota Tisavi and New Delhi would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-d1f5843887f66e93-3",
+          "step": 2,
+          "error": "Zilikasan CU16 and veboQC819N Lisbon would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-862ec440dd9cd06c-1",
+          "step": 2,
+          "error": "kokiJW779 and Kinonamor Kobe would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-e3a9e05c5d1cd522-2",
+          "step": 2,
+          "error": "Bern Plan and rirasutePB735B QK164 would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-07193fe80e27c84d-2",
+          "step": 2,
+          "error": "DF417L sakuliziRM957L and VeSanlova would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-83a62b91b53b0e59-1",
+          "step": 2,
+          "error": "Vendor Station and CottonCone Zanvabosu would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-6fc534a4d7842b3c-0",
+          "step": 2,
+          "error": "San Diego and vevamorW744W would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-9f7467f1d40a41ec-0",
+          "step": 2,
+          "error": "VeVinvenmor FE731Q and Morcor Counter would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-18c994c64cc5f657-0",
+          "step": 2,
+          "error": "Priority History and Anna Nelson would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-d4a793097004a99a-3",
+          "step": 2,
+          "error": "EQ813A Team and V419N Ticket would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-13f0e6f89aca6d7d-2",
+          "step": 2,
+          "error": "nakanaQR520W and HL846 would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-36617df99d8a378b-2",
+          "step": 2,
+          "error": "Porto and Zara Tunis would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-b5d68cfc1e44d3e6-2",
+          "step": 2,
+          "error": "Durham Hub and Payment would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-e85d040107c7a27a-3",
+          "step": 2,
+          "error": "Event and Checkout would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-f752c6f7b69e6c86-2",
+          "step": 2,
+          "error": "VinzivaVen and bokiluWM925E would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-47dcc545dfdc6c2d-2",
+          "step": 2,
+          "error": "Dublin and London would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-0169e6e773b9a30c-2",
+          "step": 3,
+          "error": "ZiVenSu Vamorsa and Nala Smith would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-dd21296ad16da2a3-3",
+          "step": 3,
+          "error": "NokuKiVen and Durham Station would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-3c7d3b5d06dc7d09-0",
+          "step": 3,
+          "error": "EnVinramin bosaC497 and Visitor would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-2c047d0e371509ff-3",
+          "step": 3,
+          "error": "FieldSky and Felix PondIsle would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-6dbcf503ce40ca6e-0",
+          "step": 3,
+          "error": "Venta Felix and Nairobi Board would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-00eb9845b812e119-3",
+          "step": 3,
+          "error": "Tivesan G126L and Zagreb would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-62b3edeb8f0d9a6b-0",
+          "step": 3,
+          "error": "San H948G and Elise would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-63db231b8ca9a2cc-2",
+          "step": 3,
+          "error": "Team Board and ZQ247 RizanlaVin would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-746ad7886d9602d9-2",
+          "step": 3,
+          "error": "Tunis and GrandDock would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-63869d9217d03a67-2",
+          "step": 3,
+          "error": "Account Archive and ZanboKaku would overlap.",
+          "mismatch": []
+        }
+      ]
+    },
+    "compound": {
+      "file": "compound.jsonl.gz",
+      "hash": "f09c5ab75425738432ca12bd043068e5eb32e3313daeb0924b85ccdbf6b73f3f",
+      "rows": 2400,
+      "hints": 7480,
+      "matched": 7476,
+      "committed": 2340,
+      "accepted": 2336,
+      "failures": [
+        {
+          "id": "lookup41-names-338e22f26052fff2-1",
+          "step": 4,
+          "error": "luraS742 and VaLilaDa WY987U would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-626948c05bbf0305-1",
+          "step": 6,
+          "error": "Kuku and vefeN133 Centre would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-2f4ddb12ff9cf72f-0",
+          "step": 6,
+          "error": "Upload and davintevinCD561 Riga would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-4749925029f6ff65-1",
+          "step": 6,
+          "error": "LakeYard locormorK170 and Carlos would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-0aaab8d0f1491f5f-2",
+          "step": 4,
+          "error": "Storage Request and sanenkoluSN967 Fatima would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-f0c7a22f95014ef0-0",
+          "step": 6,
+          "error": "WindPlane DeepFord and WindPlane would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-6b679f733069b1de-0",
+          "step": 6,
+          "error": "Sanbo and Jakarta Status would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-1c82b592a22d4ec2-0",
+          "step": 6,
+          "error": "U671 and DorUlEn would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-79dd62def646f67e-1",
+          "step": 6,
+          "error": "kuluvenZR283F and Supply OnyxMarsh would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-103e5fe69d989bdf-1",
+          "step": 6,
+          "error": "New Delhi and ValeRain Vensu would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-34666aa48dd259ea-1",
+          "step": 6,
+          "error": "LB612V and FlintCliff would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-9e6df1f46fd84e36-0",
+          "step": 6,
+          "error": "Geneva and bovedaluHV258E Queue would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-bf5ca4fe97607dbe-3",
+          "step": 4,
+          "error": "Sensor Hub and ladorZ723Y would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-76aa80de56499d85-0",
+          "step": 6,
+          "error": "Bremen and K153X would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-ff85ff8460724d7e-1",
+          "step": 7,
+          "error": "Telo Review and Ravi NoRa would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-3e7517429df318f2-1",
+          "step": 7,
+          "error": "KoLiminen tavilosaLV243T and RivisaKi would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-454d5cb24024b23f-2",
+          "step": 4,
+          "error": "ValleySignal and Enno P299 would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-59eb7516f0758ab9-1",
+          "step": 6,
+          "error": "RiTa ZivaRira and Sara Costa would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-e2b32c1acb793be7-0",
+          "step": 7,
+          "error": "Venvidorcor and Cairo would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-e0cfd6e2b47aaa3b-1",
+          "step": 6,
+          "error": "R693A and Ezra Account would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-ab43555e05f44ea4-0",
+          "step": 6,
+          "error": "Oslo Desk and Zanvibo would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-e9e29c927dab9e32-1",
+          "step": 6,
+          "error": "Zara Backup and vincorkoK964J Room would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-e22a3750febadbc3-1",
+          "step": 6,
+          "error": "HalfIsle and Status would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-b22c064960afbc75-0",
+          "step": 7,
+          "error": "Tunis Team and VJ651 would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-49cde371aea339d1-0",
+          "step": 7,
+          "mismatch": [
+            {
+              "at": 3,
+              "actual": {
+                "objects": [
+                  "obj1",
+                  "obj7"
+                ],
+                "status": "ambiguous"
+              },
+              "objects": [
+                "obj1"
+              ],
+              "status": "found"
+            }
+          ]
+        },
+        {
+          "id": "lookup41-names-0b0b6d5eedc0bef3-1",
+          "step": 7,
+          "error": "Venvilocor CherryWatch and RatiluZi would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-54a15ae8fccebc39-1",
+          "step": 6,
+          "error": "Ilya Smith and C375M would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-fe4eac82e8eb99aa-1",
+          "step": 7,
+          "error": "Y861N and fevaQT553W would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-f4c1ba484f457637-0",
+          "step": 6,
+          "error": "AzureMill and Sergio Novak would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-675efa4f221a3e54-0",
+          "step": 4,
+          "error": "Task and minzivaR767 Service would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-30ffa108d677f507-0",
+          "step": 6,
+          "error": "susanW832 and MinLucorSu FD425R would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-35f8682c3007241b-0",
+          "step": 6,
+          "error": "San Pedro and Porto History would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-fa39c9fb5508112a-0",
+          "step": 7,
+          "error": "ElmFern and vennafedaC395 Ticket would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-426ad89f3afea58a-0",
+          "step": 6,
+          "error": "Boka and Study Desk would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-0e6bb28f958c22c9-0",
+          "step": 6,
+          "error": "UG115C Camera and CorNo B301W would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-69ce458fa41da2bf-3",
+          "step": 4,
+          "error": "New Delhi and Naka JX239 would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-93c8c3d1d8b5c869-1",
+          "step": 6,
+          "error": "Turin Brief and NoenboVa would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-afdf052971c1cad5-1",
+          "step": 6,
+          "error": "Cape Town and Nalivesa Z53S would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-f9f88a1b34422bf1-0",
+          "step": 6,
+          "error": "Budget and Zara Nakamura would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-6f56a847b258ecba-0",
+          "step": 6,
+          "error": "vedasaRW935A Team and Nala Rossi would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-13785a85a12cd0f3-0",
+          "step": 4,
+          "error": "Minvencor and ZikoLu W994R would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-13785a85a12cd0f3-1",
+          "step": 4,
+          "error": "New Delhi and Order Service would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-61a6fcf71b5a4313-1",
+          "step": 6,
+          "error": "VeUl and Ulminenmin UM891U would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-255f23a70a54e567-1",
+          "step": 6,
+          "error": "Audit Ticket and Turin would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-4f8a90b2dc3e0f3a-0",
+          "step": 6,
+          "error": "Sanveteul FV935 and laviliFP925 would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-daebbce8d5c27686-1",
+          "step": 6,
+          "error": "lirilakaDA679T and Porto would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-5f7df5822698cc4a-1",
+          "step": 7,
+          "error": "Mina Martins and Vasuenvin corvinlaC901C would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-055041c879bac45d-0",
+          "step": 6,
+          "error": "PM360 and CedarDeck Service would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-189c715cadd90a47-1",
+          "step": 6,
+          "error": "ZiliZan and Ilya Osaka would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-0fc8689ebbf7746b-2",
+          "step": 4,
+          "error": "MorsaDalo and ForestLight would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-966f23ecd6df9573-0",
+          "step": 6,
+          "error": "zannasuK673 and kominviteLG287C would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-ee9f05faa9713560-0",
+          "step": 6,
+          "error": "Request Archive and Kampala Brief would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-ee9f05faa9713560-1",
+          "step": 6,
+          "error": "OnyxMarsh Hub and SandRoot would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-fd0b394d214fcb32-0",
+          "step": 6,
+          "error": "San Jose and MinVinzansu Kampala would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-438b79ff458e7ecd-2",
+          "step": 4,
+          "error": "Cairo Team and Buenos Aires would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-36042a59aca9cc06-0",
+          "step": 7,
+          "mismatch": [
+            {
+              "at": 3,
+              "actual": {
+                "objects": [
+                  "obj6",
+                  "obj22"
+                ],
+                "status": "ambiguous"
+              },
+              "objects": [
+                "obj6"
+              ],
+              "status": "found"
+            }
+          ]
+        },
+        {
+          "id": "lookup41-names-88b47477c5a799ee-1",
+          "step": 7,
+          "error": "Sucorlo and EM592H would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-51ba861201f8e3d5-1",
+          "step": 7,
+          "error": "venkiEG705 and ArcticYard Counter would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-46f0c25f02d8e63f-0",
+          "step": 7,
+          "error": "Susakisa and Zanultamin K606Y would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-1d2f0a00a94e1680-1",
+          "step": 8,
+          "error": "KaDa and SkyCity HiddenHall would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-0a1a62a2fadf4208-0",
+          "step": 7,
+          "error": "OnyxFern TaTaTezi and RaTeti S915 would overlap.",
+          "mismatch": []
+        },
+        {
+          "id": "lookup41-names-25c5d67563296817-0",
+          "step": 7,
+          "mismatch": [
+            {
+              "at": 3,
+              "actual": {
+                "objects": [
+                  "obj2",
+                  "obj7"
+                ],
+                "status": "ambiguous"
+              },
+              "objects": [
+                "obj2"
+              ],
+              "status": "found"
+            }
+          ]
+        },
+        {
+          "id": "lookup41-names-b383962c8afda214-0",
+          "step": 7,
+          "mismatch": [
+            {
+              "at": 2,
+              "actual": {
+                "objects": [
+                  "obj5",
+                  "obj7"
+                ],
+                "status": "ambiguous"
+              },
+              "objects": [
+                "obj5"
+              ],
+              "status": "found"
+            }
+          ]
+        },
+        {
+          "id": "lookup41-names-631ee62a5305b9bd-1",
+          "step": 8,
+          "error": "T704 and Lina Torres would overlap.",
+          "mismatch": []
+        }
+      ]
+    }
+  }
+}

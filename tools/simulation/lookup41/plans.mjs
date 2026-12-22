@@ -67,10 +67,39 @@ for(const side of axes)negatives.push({tag:'side',side,case:'tie'},{tag:'ordinal
 for(const extremum of ['smallest','largest'])negatives.push({tag:'extremum',extremum,case:'tie'})
 negatives.push({tag:'rank',rank:'middle',case:'even'},{tag:'kind',kind:true,case:'multiple'},
   {tag:'colour',case:'labelColour'},{tag:'colour',case:'sameObject'})
-const pickName=(r,used,long)=>{
+// Named targets, other nodes and rename values use the same distribution.
+// An explicit label length in the plan restricts word count only.
+const people='Alba Malik Hugo Lina Niko Eva Esther Mina Oscar Tariq Sergio Aiko Carlos Noor Priya Victor Alice Tomas Zara Felix Iris Nadia Kai Elise Roman Salma Sara Lucian Anna Nala Ezra Dario Ilya Amir Fatima'.split(' ')
+const surnames='Chen Tanaka Martins Khan Takeda Smith Singh Mueller Costa Stein Wilson Rossi Bernard Nakamura Moreau Ionescu Vega Karimov Torres Ivanov Park Diaz Nelson Novak'.split(' ')
+const places='Bergen Lviv Yokohama Porto Riga Lisbon Zagreb Verona Cairo Madrid Quito Ankara Geneva Durham Vienna Turin Kobe Nairobi Toronto Palermo Oslo Zurich Tunis Kampala Antwerp Osaka Bremen Seville Dublin Vienna Bern Jakarta Accra London'.split(' ')
+const cities=['New York','San Jose','Hong Kong','Cape Town','San Diego','Mexico City','New Delhi','Los Angeles','Buenos Aires','Kuala Lumpur','Port Louis','Salt Lake','San Pedro','Monte Carlo']
+const syllables='la vi ri en sa te ku no ti lo lu va da ka ko san dor mor zan ve ki li ra ven ul ta vin bo min na va zi fe cor su'.split(' ')
+const letters='ABCDEFGHJKLMNPQRSTUVWXYZ'
+const code=r=>choose(r,letters)+(r(2)?choose(r,letters):'')+String(10+r(990))+(r(2)?choose(r,letters):'')
+const nonce=r=>{
+  const parts=Array.from({length:2+r(3)},()=>choose(r,syllables))
+  return parts.map((s,i)=>(i===0||r(3)===0)?s[0].toUpperCase()+s.slice(1):s).join('')
+}
+function sampleName(r,long){
+  const one=()=>choose(r,[()=>choose(r,people),()=>choose(r,places),()=>choose(r,words),()=>choose(r,labelPool),
+    ()=>code(r),()=>nonce(r),()=>nonce(r),()=>nonce(r).toLowerCase()+code(r)])()
+  if(!long)return one()
+  return choose(r,[()=>one()+' '+one(),()=>one()+' '+choose(r,suffix),()=>choose(r,cities),
+    ()=>choose(r,people)+' '+choose(r,surnames),()=>choose(r,places)+' '+choose(r,suffix),
+    ()=>choose(r,words)+' '+choose(r,suffix),()=>nonce(r)+' '+code(r)])()
+}
+function pickName(r,used,long=!!r(2),share){
   for(;;){
-    const a=choose(r,words),name=long?a+' '+other(r,suffix,[a]):a
-    if(!used.has(name)){used.add(name);return name}
+    let name=sampleName(r,long)
+    if(share){
+      const parts=share.split(' ')
+      name=r(2)?parts[0]+' '+sampleName(r,false):sampleName(r,false)+' '+parts.at(-1)
+    }
+    const key=name.toLowerCase()
+    if(!used.has(key)&&new Set(key.split(' ')).size===key.split(' ').length){
+      used.add(key)
+      return name
+    }
   }
 }
 const attrs={
@@ -80,13 +109,11 @@ const attrs={
 const sign=x=>['right','bottom'].includes(x)?-1:1
 function board(r,n,vertical){
   const used=new Set()
-  const fresh=()=>{
-    let name
-    do{name=choose(r,labelPool)}while(used.has(name))
-    used.add(name)
-    return name
+  const scene=initial(Array.from({length:n},()=>[pickName(r,used),choose(r,colours)]))
+  if(n>=4){
+    const [a,b]=shuffled(scene.objects,r)
+    b.label=pickName(r,used,true,a.label)
   }
-  const scene=initial(Array.from({length:n},()=>[fresh(),choose(r,colours)]))
   const order=shuffled(scene.objects,r)
   const x0=r(400)-400,y0=r(290)-290
   for(const [i,o] of order.entries()){
@@ -182,9 +209,8 @@ function single(s,action,r,v){
     f.label=pickName(r,used,tag==='phrase')
     if(s.case!=='missing')selected.label=f.label
     if(tag==='phrase'){
-      const [first,last]=f.label.split(' ')
-      peers[0].label=first+' '+other(r,suffix,[first,last])
-      peers[1].label=other(r,words,[first,last])+' '+last
+      peers[0].label=pickName(r,used,true,f.label)
+      peers[1].label=pickName(r,used,true,f.label)
     }
   }
   if(s.kind||(!f.label&&!f.shape&&v%2===1))f.kind='node'
@@ -224,7 +250,7 @@ function single(s,action,r,v){
 // Assign mutually discriminating node descriptions. Non-target nodes are
 // sampled outside each reserved attribute, then near misses share one facet.
 function independent(tags,r,v){
-  const n=choose(r,[6,8,10,12,16,20]),vertical=!!r(2)
+  const n=choose(r,[6,8,10,12,16,20].filter(n=>n>=tags.length+2)),vertical=!!r(2)
   const {scene,order,used}=board(r,n,vertical)
   const targets=shuffled(order,r).slice(0,tags.length)
   const reserved={colour:[],size:[],shape:[]}
@@ -265,7 +291,7 @@ const base=[]
 for(const spec of [...families,...negatives])for(const action of opNames)base.push({spec,action})
 for(const from of roots)for(const to of roots)base.push({action:'arrow',from,to})
 const keyOf=c=>pattern(c.type)
-const idOf=spec=>'lookup41-'+digest(spec).slice(0,16)
+const idOf=spec=>'lookup41-names-'+digest(spec).slice(0,16)
 function *singles(){
   for(const item of base){
     const parent=idOf(item)
@@ -276,6 +302,61 @@ function *singles(){
         ['arrow',item.from,item.to].join('/')
       const calls=callsFor(goal.hints,goal.intent)
       yield {id,parent,split:'train',scenario,focus:'',history:[],...goal,calls,keys:calls.map(keyOf)}
+    }
+  }
+}
+// Compose independently addressed goals. Earlier actions cannot change
+// an attribute used by a later reference or delete a later endpoint.
+function compose(actions,r,v){
+  const tags=[]
+  let changedScale=false,changedCount=false,sizeSlots=0
+  const groups=actions.map(action=>{
+    const count=action==='arrow'?2:1
+    const indexes=[]
+    for(let i=0;i<count;i++){
+      const pool=roots.filter(t=>
+        (!(changedScale||sizeSlots>=3)||!(attrs[t]??[]).includes('size'))&&
+        (!changedCount||!['ordinal','ordinalSide'].includes(t)))
+      const tag=choose(r,pool)
+      if((attrs[tag]??[]).includes('size'))sizeSlots++
+      indexes.push(tags.length)
+      tags.push(tag)
+    }
+    if(['copy','delete','arrow'].includes(action))changedCount=true
+    if(['grow','shrink'].includes(action))changedScale=true
+    return {action,indexes}
+  })
+  const {scene,targets,used,features}=independent(tags,r,v)
+  // Make one property name insufficient. One otherwise matching distractor
+  // remains on the opposite side of the selected node.
+  if(v%2===1){
+    const slot=tags.findIndex(t=>['colour','shape','colourShape'].includes(t))
+    if(slot>=0){
+      const peer=scene.objects.find(o=>!targets.includes(o))
+      const target=targets[slot],f=features[slot]
+      for(const k of attrs[tags[slot]])peer[k]=target[k]
+      f.side=target.x===peer.x?(target.y<peer.y?'top':'bottom'):(target.x<peer.x?'left':'right')
+    }
+  }
+  const intents=groups.map(({action,indexes})=>{
+    const hints=indexes.map((k,j)=>describe(action==='arrow'?(j?'to':'from'):'target',features[k],[targets[k]],v))
+    const intent=intentFor(action,r,used,indexes.map(k=>targets[k]))
+    if(vocabulary[action]){
+      const locked=[targets[indexes[0]][action],...features.map(f=>f[action])]
+      intent.value=other(r,vocabulary[action],locked)
+    }
+    return {hints,intent,calls:callsFor(hints,intent)}
+  })
+  return {scene,intents,hints:intents.flatMap(i=>i.hints),calls:intents.flatMap(i=>i.calls)}
+}
+function *compound(){
+  const actions=['colour','shape','size','background','rename','grow','shrink','delete','copy','arrow']
+  for(const a of actions)for(const b of actions)for(const c of [null,...actions]){
+    const order=[a,b,c].filter(Boolean),parent=idOf({order})
+    for(let v=0;v<(c?2:4);v++){
+      const id=parent+'-'+v,parts=compose(order,rng(id),v)
+      yield {id,parent,split:'train',scenario:'compound/'+order.join('/'),focus:'',history:[],...parts,
+        keys:parts.calls.map(keyOf)}
     }
   }
 }
@@ -322,6 +403,8 @@ function write(name,source){
 }
 export {callsFor,pattern}
 if(process.argv[1]===fileURLToPath(import.meta.url)){
-  mkdirSync(new URL("initial/",out),{recursive:true})
-  write('initial/plans.jsonl.gz',singles())
+  mkdirSync(out,{recursive:true})
+  const main=write('plans.jsonl.gz',singles())
+  const extra=write('compound.jsonl.gz',compound())
+  publish('coverage.json',JSON.stringify({product:digest(patterns),main,compound:extra},null,2)+'\n')
 }
