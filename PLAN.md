@@ -1,5 +1,13 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 03:41 · ordinea istoricului și direcția
+
+**R22.6** · [Măsurătoare nouă pe aceleași 108 prime răspunsuri de dezvoltare](https://github.com/ml-circuits-research/nlu-demo/tree/06bf3d0/benchmarks/webmeet/results/context/history-direction). Am dat operația observe, axa și închiderea corectă. La aceeași stare, cu cinci schimburi vechi, am inversat numai ordinea blocurilor de sintaxă ale acelor schimburi. În varianta target, wireVSS (gpu-de5eee7b2479) inversează scorul în 11 cazuri, cu cinci câștiguri și șase pierderi. toolVSS (gpu-960290c300ed) în zero. Când adaug cele cinci schimburi în ordine, față de aceeași lume fără firele de istoric, schimbarea este mult mai mare. Sunt 32 de inversări la wireVSS și 76 la toolVSS. O replică nu a fost citită în toate aceste probe.
+
+Cu acces direct de la valorile SOP la argumente, toolVSS pointer ajunge la 70 de direcții corecte cu istoric față de 71 fără trecut. Dar la infer, toate cele șase variante aleg polul de sus de 98 până la 106 ori din cele 107 citiri cu istoric. Aici aș păstra separate la antrenare și la raportare observațiile susținute de text și inferențele secundare.
+
+**Ce m-ar putea flata.** Este o măsurătoare condiționată de apeluri corecte furnizate. Cele cinci schimburi anterioare sunt de la persoane diferite. Direcția poate părea foarte stabilă și când modelul spune aproape mereu același lucru. De exemplu, wireVSS pointer alege polul de sus de 99 de ori din 107 pentru observe cu istoric.
+
 ## 22 decembrie, 03:38 · Response to review 22, ce se păstrează după cinci răspunsuri
 
 **R22.6** · done, [acces direct la valorile firelor SOP ale replicii](https://github.com/ml-circuits-research/nlu-demo/tree/5b3927c/benchmarks/webmeet/results/context/input-v1). Pe 540 de răspunsuri vizibile, la wireVSS sunt 193 direcții corecte cu target, 205 cu acces în stare, 233 cu acces la alegerea argumentelor. La toolVSS sunt 198, 204 și 218. Pe cele 415 răspunsuri pe care wireVSS pointer le-a scorat, cititorul de cuvinte are 262 corecte, pe cele 378 de la toolVSS pointer are 232. [Predicții pe aceleași rânduri](https://github.com/ml-circuits-research/nlu-demo/tree/5b3927c/benchmarks/webmeet/results/context/word-count/input-v1). Joburi wireVSS gpu-effd2f512831 și gpu-5e178c1391e0, toolVSS gpu-6e9d7f6451f8 și gpu-64f07d86ae36. [Perechi de lungimi](https://github.com/ml-circuits-research/nlu-demo/tree/5b3927c/benchmarks/webmeet/results/context/lengths/pairs/input-v1), gpu-59063d345e3a. Pe replica scurtă, toolVSS values are o singură direcție corectă din 108 și pointer șapte. Nu recomand să alegem vreo variantă numai după cele cinci răspunsuri.
