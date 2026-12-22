@@ -29,6 +29,7 @@ async function send(path,body,tags={}){
   }
   return res.json()
 }
+export {send as sendSol}
 export function requestFor(say,example){
   const input=digest(say)
   const signs={}

@@ -1,0 +1,53 @@
+{
+  "mode": "wireVSS",
+  "params": {
+    "arm": "frozen",
+    "source": "a1fe65968253c1482b673fd6d7dd79594d1131515f25265b4454f229381895a3",
+    "menu": "6912ad40e3f93afe7bb16096ef3cff8db8a466b679246fe54b762229ad44b390",
+    "seed": 731,
+    "lr": 0.00015,
+    "passes": 5,
+    "corpus": "agreed",
+    "context": "copied",
+    "interviewTurns": 510,
+    "totalTurns": 4545,
+    "maskedOperations": 31,
+    "maxMemory": 627,
+    "maxPositions": 1156,
+    "trainingRecords": "06ef273a8358e399c22de058d1f95c5d7b02920155be69971bb9bda2d97cbfa4",
+    "excludedDecisions": 0
+  },
+  "log": [
+    {
+      "passNumber": 1,
+      "decisions": 13972,
+      "loss": 0.9367639238543698,
+      "seconds": 10.561290001001908
+    },
+    {
+      "passNumber": 2,
+      "decisions": 13972,
+      "loss": 0.637658354195742,
+      "seconds": 19.602308964000258
+    },
+    {
+      "passNumber": 3,
+      "decisions": 13972,
+      "loss": 0.5754853679204304,
+      "seconds": 28.675536356997327
+    },
+    {
+      "passNumber": 4,
+      "decisions": 13972,
+      "loss": 0.5122488784242366,
+      "seconds": 37.984958362001635
+    },
+    {
+      "passNumber": 5,
+      "decisions": 13972,
+      "loss": 0.44672828264586256,
+      "seconds": 47.21621331100323
+    }
+  ],
+  "sha256": "cf6734299d08ee6470cd7b1ccd6d2598cc04249535a69b5d716274c810c61138"
+}

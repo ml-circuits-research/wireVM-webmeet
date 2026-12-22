@@ -17,9 +17,10 @@ import {stories,storyRequest,openingProposal} from './story.mjs'
 import release from '../../../nlu-demo/docs/build/manifest.mjs'
 
 const [batch,mode,design='original']=process.argv.slice(2)
-assert(['original','brief','brief-transport','story'].includes(design))
+assert(['original','brief','brief-transport','story','live6'].includes(design))
+const six=design==='live6'?await import('./live6/index.mjs'):null
 const story=design==='story'
-const transport=story||design==='brief-transport'
+const transport=!!six||story||design==='brief-transport'
 const brief=design==='brief'||transport
 assert(/^[a-z0-9-]+$/.test(batch)&&['collect','verify','check'].includes(mode))
 const dir=join(home,'batches',batch)
@@ -83,7 +84,7 @@ function parseVisitor(raw,kind){
   return {say,edits}
 }
 async function collectionFiles(){
-  const sources=[...(story?['story.mjs']:[]),...(transport?['writer-json.mjs']:[]),'live.mjs','brief.mjs','character.mjs','record.mjs','../interview/observations.mjs',
+  const sources=[...(six?.sources??[]),...(story?['story.mjs']:[]),...(transport?['writer-json.mjs']:[]),'live.mjs','brief.mjs','character.mjs','record.mjs','../interview/observations.mjs',
     '../interview/briefs.mjs','../interview/opus.mjs','../interview/sol.mjs']
   return Object.fromEntries(await Promise.all(sources.map(async name=>
     [name,digest(await readFile(new URL(name,import.meta.url)))])))
@@ -98,7 +99,7 @@ async function check(){
     const {state}=story?await emptyProfile(runtime,v):await prepare(runtime,v,4096)
     const current=state.interviewView.questions.at(-1)
     const kinds=s.agenda.split(' ')
-    const q=(story?storyRequest:briefRequest)(s,v,current,[],[],kinds[0],ref,0,[])
+    const q=(six?.request??(story?storyRequest:briefRequest))(s,v,current,[],[],kinds[0],ref,0,six?state.interviewView:[])
     const context=JSON.parse(q.text.split('\n')[0])
     assert.equal(context.openQuestion,current?.prompt)
     assert.equal(new Set(context.privateBackground).size,Object.keys(v.reference).length)
@@ -123,11 +124,12 @@ async function collect(){
   assert.equal(digest(bytes),release.files['nlu/rvss.zip'].sha256)
   const reader=await createReader({strategy:rvss,readings:1,modelUrl:Uint8Array.from(bytes).buffer})
   const writer=await openWriter(dir,total,style)
-  let rater,ok=false,done=0,failed=0
+  let rater,corrections,ok=false,done=0,failed=0
   const reports=[],lines=[]
   try{
     rater=await openRater(dir,schedule.flatMap(s=>s.agenda.split(' ')).filter(v=>v==='both'||v==='answer'||v==='open').length)
-    await save('jobs.json',{design,...(transport?{transport:'single-json-block'}:{}),author:writer.id,provider:writer.upstream,model:writer.model,style,rater:rater.id,
+    if(six)corrections=await six.open(dir,schedule)
+    await save('jobs.json',{design,...(six?{corrections:corrections.jobs}:{}),...(transport?{transport:'single-json-block'}:{}),author:writer.id,provider:writer.upstream,model:writer.model,style,rater:rater.id,
       ...(brief?{files:await collectionFiles(),raterContext:story?'reply-and-question-if-open':'question-and-reply',reference:story?'partial-character':'complete-profile'}:{}),
       reader:digest(bytes),profiles:hash(schedule.map(s=>visitor(s.visitor).reference)),agenda:hash(schedule),script:digest(await readFile(import.meta.filename)),total})
     console.log('Registered',writer.id,rater.id,total)
@@ -146,7 +148,7 @@ async function collect(){
           ...(brief?{x:o.x,size:o.size}:{})}))
         const attempt={id:s.id,index:i+1,kind,question:current}
         try{
-          const q=brief?(story?storyRequest:briefRequest)(s,v,current,display,history,kind,ref,i,state.interviewView.observations):
+          const q=brief?(six?.request??(story?storyRequest:briefRequest))(s,v,current,display,history,kind,ref,i,six?state.interviewView:state.interviewView.observations):
             requestFor(s,v,current,display,history,kind,ref,i)
           attempt.request=q
           const raw=await writer.complete(q,{intended:[],reference:v.reference})
@@ -155,6 +157,7 @@ async function collect(){
           const part=parseVisitor(body,kind)
           attempt.input=digest(part.say)
           if(brief)validateReply(part,body,q,state)
+          if(six)six.checkTarget(part,q,attempt)
           const parsed=await reader.propose(part.say)
           part.syntax=parsed.candidates[0]?.sop
           attempt.readerError=parsed.error
@@ -163,7 +166,8 @@ async function collect(){
           else if(kind==='draw')part.proposal=[]
           else{
             const rating=await rater.rate(part.say,brief?current?.prompt??null:null)
-            const proposal=kind==='open'?openingProposal(part,v,rating.scores):brief?briefProposal(state,i+1,part,v.reference,rating.scores):
+            const proposal=six?await six.propose({state,n:i+1,part,reference:v.reference,rating,attempt,corrections,history}):
+              kind==='open'?openingProposal(part,v,rating.scores):brief?briefProposal(state,i+1,part,v.reference,rating.scores):
               propose(current,i+1,part.syntax,Object.fromEntries(q.intended.map(id=>[id,v.reference[id]])),rating.scores)
             part.proposal=proposal.calls
             attempt.rejected=proposal.rejected
@@ -199,7 +203,7 @@ async function collect(){
     await save('manifest.json',{version:2,source:'live',split:'train',policyDecisions:false,sha256:digest(stream),reports})
     ok=true
   }finally{
-    await Promise.allSettled([reader.close(),writer.finish(ok?'completed':'failed'),rater?.finish(ok)])
+    await Promise.allSettled([reader.close(),writer.finish(ok?'completed':'failed'),rater?.finish(ok),corrections?.finish(ok)])
     console.log('Author responses',done,'failed interviews',failed)
   }
 }

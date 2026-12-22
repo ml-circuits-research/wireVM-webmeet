@@ -3,7 +3,7 @@
 import {readFile,writeFile,readdir} from 'node:fs/promises'
 import {join} from 'node:path'
 import assert from 'node:assert/strict'
-import {digest} from '../../interview/sol.mjs'
+import {digest,definitions} from '../../interview/sol.mjs'
 import {roster,base,prompt,validate} from './write.mjs'
 import {rate} from './rate.mjs'
 import {decode} from '../writer-json.mjs'
@@ -13,15 +13,21 @@ import {verifySection} from './sections.mjs'
 // author hints while retaining every byte of the actual visitor response.
 function recover(raw,v){
   const {answers}=decode(raw)
-  const missing=[]
+  const missing=[],ignored=[]
   for(const row of answers){
     if(!Object.hasOwn(row,'extra')){
       missing.push(row.id)
       row.extra=[]
+    }else if(Array.isArray(row.extra)){
+      row.extra=row.extra.filter(k=>{
+        const valid=k!==row.id&&definitions.some(a=>a.id===k)
+        if(!valid)ignored.push({id:row.id,extra:k})
+        return valid
+      })
     }
   }
   const restored=validate(JSON.stringify({answers}),v)
-  return {restored,missing}
+  return {restored,missing,ignored}
 }
 const hash=obj=>digest(JSON.stringify(obj))
 const json=async path=>JSON.parse(await readFile(path))
@@ -49,9 +55,9 @@ async function single(folder){
     if(item.error){
       assert.throws(()=>validate(r.raw,v))
       try{
-        const {restored,missing}=recover(r.raw,v)
-        assert(missing.length)
-        recovered.push({visitor:id,missingHints:missing})
+        const {restored,missing,ignored}=recover(r.raw,v)
+        assert(missing.length||ignored.length)
+        recovered.push({visitor:id,missingHints:missing,...(ignored.length?{ignored}:{} )})
         answers=restored
       }catch{failed.push(id);continue}
     }else assert.deepEqual(validate(r.raw,v),answers)
@@ -94,8 +100,8 @@ export async function order(folder){
       const chunks=[0,1,2].map(i=>parts.get(id+'-'+i))
       if(chunks.some(r=>!r))continue
       assert(!stacks.some(s=>s[0].visitor===id),'Duplicate valid visitor')
-      const {restored,missing}=recover(JSON.stringify({answers:chunks.flat()}),v)
-      if(missing.length)recovered.push({visitor:id,missingHints:missing})
+      const {restored,missing,ignored}=recover(JSON.stringify({answers:chunks.flat()}),v)
+      if(missing.length||ignored.length)recovered.push({visitor:id,missingHints:missing,...(ignored.length?{ignored}:{} )})
       stacks.push(restored.map(a=>({...a,visitor:id})).sort((a,b)=>hash([731,id,a.id]).localeCompare(hash([731,id,b.id]))))
     }
   }
