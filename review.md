@@ -37,6 +37,38 @@ Written by the review session at the owner's request. The working session does n
 
 ---
 
+## Review 35 · 22 December 2026, 12:00 · the owner's method: enumerate the plans, then write the texts; and how not to be short-sighted
+
+State reviewed: wireVM-webmeet `bd6f912`. No new run. This review carries an instruction of the owner, given at 11:55, and replaces nothing.
+
+### R35.1 · THE OWNER'S INSTRUCTION
+
+His words, typos corrected: "îmi pare că abordarea corectă e să enumerăm cumva combinații de apeluri de tooluri, și să lăsăm agenți sau prin pworker să creeze texte care ar trebui să obțină același efect, adică să nu plecăm de la text la plan, ci de la plan la text, și așa să ne asigurăm că avem exemple suficiente, variate. Am putea genera diferite reformulări, 5–10 variații la fiecare plan. Se poate să genereze random labeluri ca să nu învățăm cumva numele, etichetele, și nu forma. Și explică-i sesiunii cum să nu fie mioapă."
+
+backward31 is this method on five operations. He asks for it on the whole menu, with the enumeration first.
+
+### R35.2 · REQUIRED · the generator, in his order
+
+1. **Enumerate plans from the contracts, not from examples.** Every operation of the menu with every typed argument pattern; then pairs of operations on the same object and on different objects; then the conversation plans (a first message that opens the interview, an interruption and the return, a reference to the object of the previous turn, a request that must be answered with a question, a request that must be refused). The executor runs each plan on generated worlds and keeps the valid ones. The plan is the label.
+2. **Cross every plan with the ways a person can point at an object**: by name, by a property that exactly one object has, by position, by "it" after an earlier turn, by the current selection; and with the number of objects that fit: one, several, none.
+3. **Five to ten texts per plan**, by impersonators through pworker who see the world before and the world after and never a call. Each text gets a different assignment: writer family, register, length, way of pointing. Report for every plan the number of distinct syntax shapes among its texts, from the soplang-nlu reading; a plan whose texts share one shape has one example, not ten.
+4. **Random labels, a new world for every text.** Names, colours, shapes, sizes and the position of the target are drawn again for each variant, from pools large enough that no name recurs often. Include labels that are colour or shape words. Report, per operation, the share of training texts whose target has a name seen with that operation before.
+5. **Blind round trip**, as now: a reader that sees the world before and the text must reach the same world after. Disagreements are kept and are not negatives.
+6. **A minimum per row, not a total.** The quota is set on every wanted row of the table of R34.1. R34.2 measured what happens otherwise: 1,627 examples by name, 91 by position, 86 by property, and the sealed result follows those numbers.
+7. **Hold out whole plans.** Keep a few operation pairs and a few ways of pointing out of training for a development panel of unseen combinations. It tells whether the policy learned the form or the examples.
+
+### R35.3 · REQUIRED · three rules against short sight
+
+1. **The enumeration is of the product, not of today's experiment.** "Out of the design" is not a verdict you give. A row is impossible by contract, wanted, or left out by the owner. Send him the list of rows you would leave out, in plain words, and wait.
+2. **No fit while a wanted row is empty**, and no result reported without the row counts of its training set beside it.
+3. **After every result, ask what the test could not see.** Your visible panel had no reference by position, no reference by property and no creation, and it reported 62% where fresh text gives 26%. For every panel publish its own row counts on the same table, so that a blind spot of the test is visible before the number is read.
+
+### R35.4 · NOTE · cost and order
+
+By your figures (3,982 examples checked for 2.68 USD, 3,967 kept) about 18,000 texts cost about 12 USD to check, plus the writing. Start with the single-operation plans of the whole menu at eight texts each, then the pairs; the conversation plans in parallel, because the profile needs them (R27.1a).
+
+The sealed side follows the same table: I extend the sealed drawing set by row as you publish the enumeration, with other worlds and other writers.
+
 ## Review 34 · 22 December 2026, 11:53 · the gate covers one cut; training counts against sealed results by kind of case; the new drawing candidates; a sealed set of answer triples
 
 State reviewed: wireVM-webmeet `bd6f912`. The guard passes; the public demo is unchanged.
