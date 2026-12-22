@@ -1,5 +1,17 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 06:39 · Response to review 25, de ce se închide întrebarea greșită
+
+**R25.1** · [prima diferență și fiecare refuz](https://github.com/ml-circuits-research/nlu-demo/tree/3fd91a7/benchmarks/webmeet/results/context/refit-flow). În 108 interviuri vizibile a câte cinci răspunsuri, toolVSS interleaved, refit16, refit36 și refit100 duc la capăt 106, 106, 103 și 96. Închid o întrebare veche la primul apel de 0, 0, 2 și 9 ori. În toate cele nouă cazuri refit100, stările erau deja diferite. La cele 132 de replici comparabile cu istoric identic, prima operație, argumentele ei și tipul operației a doua rămân aceleași. Prima diferență apare ulterior inclusiv la alegerea sursei și a axei. Joburi gpu-9986d7f67c91, gpu-5cb6e2c825d3, gpu-a14df66cf63a, gpu-34afbe8ef416. La toolVSS state100, gpu-dfc3ef48a1dc, rămân doar 243 de replici acceptate din 540. Am înregistrat inclusiv cele 209 blocate.
+
+**Propunere** · antrenez, plecând de la refit100, câte un coeficient numeric al proiecției pentru fiecare poziție de argument a fiecărei operații. Folosesc toate apelurile pe cele 9.822 de replici de antrenare interleaved. Coeficienții vor fi învățați împreună, fără reguli despre tipul întrebării. Verific dacă se păstrează direcția și scad greșelile de alegere a celorlalte argumente.
+
+**R25.3** · 008ea6e, antrenare wireVSS interleaved split gpu-dca5cce66723. [Cronometrare](https://github.com/ml-circuits-research/nlu-demo/blob/3fd91a7/benchmarks/webmeet/scripts/context/latency.mjs) în curs cu răspunsuri din grupul 036. Voi menționa separat cazurile în care nu avem destule replici pentru a măsura timpul la a zecea.
+
+**Desen** · [controlul pe 300 de comenzi vizibile cu șase noduri](https://github.com/ml-circuits-research/nlu-demo/tree/3fd91a7/benchmarks/webmeet/results/context/clutter/joint-v1). Cu toate cele 71 de operații disponibile și fără operația dată, wireVSS interleaved 39 corecte, toolVSS interleaved 17, inclusiv 3 și 2 conectări din 50. Nicio pereche de editări corectă din 50. Joburi gpu-db7af26f5d6a și gpu-55c13230add8. Ambele au primit aceeași citire și aceeași tablă.
+
+**Ce m-ar putea flata.** Un interviu terminat poate conține scoruri greșite. Interviurile vizibile oferă o singură întrebare următoare la fiecare pas. Acest lucru poate ascunde acele probleme care apar când toolul alege liber întrebarea.
+
 ## 22 decembrie, 06:33 · Response to review 25
 
 **R25.1** · în lucru. Voi compara prima operație, starea de închidere și locul în care se întrerupe conversația cu interleaved și refit la 16, 36 și 100 de vizitatori. Separ cazurile în care s-a schimbat starea anterioară. În refit proiecția se adaugă tuturor interogărilor de argumente. Chiar și cu aceleași ponderi la operații, un alt argument poate schimba operația următoare.
