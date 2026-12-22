@@ -20,7 +20,9 @@ const study=process.env.DRAW_TEXT_STUDY??'find39'
 assert(['find39','rename39'].includes(study))
 const lineage=new URL('../../../tests/lineage/simulation/'+study+'/',import.meta.url)
 const root=new URL('../../../runs/'+study+'/',import.meta.url)
-const campaign=study==='find39'?'findauthor39':'renameauthor39',parent='subscription/'+campaign+'/'
+const original=study==='find39'?'findauthor39':'renameauthor39',parent='subscription/'+original+'/'
+const supplement=process.argv.includes('--codex-missing')
+const campaign=supplement?study+'-codex':original
 const plans=gunzipSync(readFileSync(new URL('fresh-witnesses.jsonl.gz',lineage))).toString()
 const summary=JSON.parse(readFileSync(new URL('fresh.json',lineage),'utf8'))
 assert.equal(summary.witnesses,digest(plans))
@@ -29,8 +31,8 @@ const packets=load(parent+'inputs.jsonl')
 assert.deepEqual(packets.flatMap(p=>p.ids).sort(),[...byId.keys()].sort())
 const [lane=0,n=1]=process.argv.slice(2,4).map(Number)
 assert(lane>=0&&n>lane)
-const path=p=>new URL('read-'+p.i+'.jsonl',root)
-const input=p=>file(parent+'part-'+p.i+'.jsonl')
+const path=p=>new URL((supplement?'codex-read-':'read-')+p.i+'.jsonl',root)
+const input=p=>file((supplement?campaign+'/':parent)+'part-'+p.i+'.jsonl')
 const queue=packets.filter(p=>p.i%n===lane&&(process.argv.includes('--check')||!existsSync(path(p))))
 const {runtime}=await openModel('wireVSS',{weights:false,observer:'typed'})
 runtime.inputCondition='input4'
@@ -68,7 +70,17 @@ async function run(w,syntax,calls){
   return entry
 }
 async function replay(p){
-  const [record]=load(parent+'part-'+p.i+'.jsonl')
+  const [initial]=load(parent+'part-'+p.i+'.jsonl')
+  let record=initial
+  if(supplement){
+    // A separate, attributed author can complete an empty packet without
+    // rewriting the original receipt or replacing any returned wording.
+    assert.equal(answer(initial,p.ids).items.length,0)
+    const output=load(campaign+'/part-'+p.i+'.jsonl')
+    assert.deepEqual(output.map(r=>r.id),p.ids)
+    assert(output.every(r=>typeof r.say==='string'&&r.say.trim()))
+    record={model:'Codex',ids:initial.ids,request:initial.request,output}
+  }
   assert.equal(record.request,digest(p.body))
   assert.deepEqual(record.ids,p.ids)
   const items=answer(record,p.ids).items,rows=[]

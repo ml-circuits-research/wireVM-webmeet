@@ -23,3 +23,14 @@ Pworker job `gpu-08ce88314060` ran the reader on two lanes. The real rVSS readin
 ## Limits
 
 The author returned 700 of 800 planned messages. The eighth packet hit the subscription limit. Of 700 readings, 659 exposed the correct complete name through a nominal and passed the executor. For 41 readings each word was available individually but the exact phrase was unavailable. This tests reachability of typed supervision. There was no autonomous tool selection or independent semantic grading. The data are all visible training material. The full breakdown, failures and receipts are under `sop-llm-dataset/datasets/common/simulation/batches/backward31/subscription/rename39`.
+
+## Empty packet supplement
+
+The independent Codex packet in backward31/rename39-codex covers the 100 missing briefs. The supplementary reader verifies that the original packet returned no items and checks every ID in order. It writes a separate trace, retains all failures and does not replace a single Opus message. Reproduce in pworker from wireVM-webmeet with the following commands.
+
+```sh
+DRAW_TEXT_STUDY=rename39 node tools/simulation/find39/read.mjs 7 8 --codex-missing --check
+node tools/simulation/rename39/merge.mjs --codex-missing
+```
+
+The combined count is 751 executable labels across 800 authored requests. Only the original 659 were scheduled for mass38 pairs. A future training run can pack the supplemental 92 separately with mass38/pack.py rename39-codex. Keep their parent assignments.

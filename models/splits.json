@@ -13,6 +13,7 @@
         "factsPlans38/accepted.jsonl.gz",
         "backward31/subscription/drawsingles38, drawfill39 and drawschema39 accepted turns",
         "pairs39 accepted turns and separately recovered revision turns. Pilot parents are a subset of the main pack.",
+        "backward31/subscription/rename39 and backward31/rename39-codex accepted turns. Codex supplements inherit the same parents and are outside the mass38 pairs run.",
         "backward31/subscription/find39 training streams only. Never concatenate alternative programs for one parent."
       ],
       "development": [

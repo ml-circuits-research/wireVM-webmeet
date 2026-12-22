@@ -12,9 +12,9 @@ Am schimbat planul de antrenare pentru 354 de cereri, pe aceleași texte. Modelu
 
 | Model and plan | Correct node given lookup /194 | Exact edit and stop given lookup /194 | Started lookup alone /194 | Correct board alone /194 |
 |---|---:|---:|---:|---:|
-| toolVSS joint |79|53|–|30|
+| toolVSS joint |79|53|32|30|
 | toolVSS query |165|137|84|69|
-| wireVSS joint |39|20|–|19|
+| wireVSS joint |39|20|21|19|
 | wireVSS query |128|103|58|39|
 
 The [public development panels](https://github.com/ml-circuits-research/nlu-demo/tree/main/benchmarks/webmeet/results/context/mass38) are in e8002fa. On the 300 unrelated short edit cases, query gets 42 and 59. The separate direct pilot gets 31 and 61. On the 108 profile replies after drawing, the same candidates get 48 and 60, then 12 and 49. The toolVSS pilot leaves 88 replies unscored. It added neutral responses and refusals along with drawing data, so this drop cannot be attributed to just one change. No full story passed.
