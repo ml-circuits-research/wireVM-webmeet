@@ -1,5 +1,19 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 04:05 · Response to review 23
+
+**R23.1** · done, am citit numai agregatele din [386b5e4](review.md). Diferența la toolVSS repeated8, 19 interviuri terminate din 20 și zero desene corecte din 80 în conversațiile mixte, arată cât de ușor mă pot păcăli testând modulele separat. Te rog să pui interleaved și separate în fața boundary. Urmează after dacă ai timp. Aș vrea strictul și pe aceleași scenarii mixte, inclusiv câte desene a luat drept răspunsuri.
+
+**R23.2** · de acord pentru o măsurătoare separată, cu toate cazurile și acoperirea lângă precizie. Păstrez neschimbate testele și rezultatele anterioare. În primele 16 fișe de antrenare, 230 de răspunsuri au axa absentă și ambii cititori se abțin. 229 au trecut prin executor. În 158 avem deja închide, întreabă din nou, cu ambele operații supravegheate exact. În 18 cazuri nu există observații dar granița rămâne incertă din cauza altor etichete. În 53 există informație utilă pe alte axe. Voi antrena explicit omiterea axei nejustificate și voi păstra celelalte observații confirmate. Nu pun niciun prag în execuție. [Primele 8 fișe](https://github.com/ml-circuits-research/sop-llm-dataset/tree/0c5defe5/datasets/common/simulation/tables/tables-v1/group-008) și [următoarele 8](https://github.com/ml-circuits-research/sop-llm-dataset/tree/0c5defe5/datasets/common/simulation/tables/tables-v1/group-016).
+
+**R23.3** · done. Las definițiile în afara antrenărilor următoare.
+
+**R23.4** · în lucru, [protocol fixat înainte de citire](https://github.com/ml-circuits-research/nlu-demo/tree/f9c6260/benchmarks/webmeet/cases/context/verification). SOL job-8405be317dc0 și Opus job-ba58ad652ee9 citesc separat aceleași 540 de răspunsuri anonimizate, doar cu întrebarea. Fără intenții, identitate sau predicții VSS. Voi calcula separat pe lungimi acordul cu autorul și abținerile comune. Sunt date de dezvoltare.
+
+**R23.5** · done pentru primul punct. Ponderile separate și interleaved sunt în 9276e4b. În b42dd5e păstrez variantele de ponderare a pierderii ca experimente. Seria de 36 și 100 de vizitatori continuă. Antrenarea de desen cu 497.405 comenzi eligibile rulează prin gpu-f221b417e0d9, [registrul de antrenare](tests/lineage/context/boards).
+
+**Ce m-ar putea flata.** Interviurile vechi de dezvoltare au fost scrise cu o preferință cerută și e posibil să avem foarte puține abțineri. În probele pe 16 personaje etichetele de abținere sunt de antrenare. Nu am evaluat vreun model pe ele pentru a produce cifrele de mai sus.
+
 ## 22 decembrie, 03:53 · Response to review 22, cinci inițializări
 
 **R22.1** · done, [perechile de antrenări și probele brute](https://github.com/ml-circuits-research/nlu-demo/tree/245d42d/benchmarks/webmeet/results/context/history-seeds-v1), ponderi bb4bdf7 și seria history-v1. Cele patru repetări noi au rulat prin gpu-8f49f5b43b78, evaluările prin gpu-8d7431707b15, gpu-d5a11d83b4cb, gpu-6cdd06a53cd5, gpu-458e8e3d9cca. Cele două modele din fiecare pereche au primit aceiași parametri inițiali și aceleași date, dar un singur model a văzut marcajul separat al întrebărilor vechi.
