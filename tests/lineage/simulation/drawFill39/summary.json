@@ -1,0 +1,17 @@
+{
+  "original": "8d03565126e184547af91aad2152c8b4744562c1da715893f2debe4530238292",
+  "witnesses": "aa9b363baf4d4389a1ce97ea89f3c02e00605fc2831511b82ec8fdfa3257741e",
+  "allocation": "03252177d4e6c2d9e2670a4cff132d42319f0d6dc60ab172b7fc511e49c12300",
+  "groups": {
+    "drawFill39": {
+      "drafts": 119,
+      "system": "5531ac3a01169515dd49b5792c237ac3134c563c344eaeb2953e57f95ee4f303",
+      "briefs": "f6cbb47f534c22c6001f86559443ad15c093ffde02afacd06c667e2636e10f40"
+    },
+    "drawSchema39": {
+      "drafts": 120,
+      "system": "5531ac3a01169515dd49b5792c237ac3134c563c344eaeb2953e57f95ee4f303",
+      "briefs": "5d6913fc790ecf94453af2300beec10140a87698d61b81780351686aba451fb8"
+    }
+  }
+}

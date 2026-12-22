@@ -4,8 +4,8 @@ import {readFileSync,existsSync,writeFileSync} from 'node:fs'
 import {gzipSync,gunzipSync} from 'node:zlib'
 import {digest,file,load,mk} from '../backward31/core.mjs'
 import {sentences} from '../../../models/common/training/translate.mjs'
-import {byId,valid,lines,publish,text} from './pool.mjs'
-import {source,destination,packets,cache,cohort,completed} from './records.mjs'
+import {byId,lines,publish,text} from './pool.mjs'
+import {source,destination,packets,cache,cohort,completed,runs,valid} from './records.mjs'
 import {pathToFileURL} from 'node:url'
 import {contract} from './menu.mjs'
 const brief=load(source+'plans.jsonl')
@@ -154,5 +154,5 @@ const report={contract,reader:records[0].reader,menu:records[0].menu,briefs:dige
   worlds:valid.length,plans:groups.size,totals,operations,byReference,byWidth,errors,
   admittedWithinPlan:admissions,shapesWithinPlan:distribution,admittedShapes:allShapes.size,exposure,hashes}
 publish('report.json',JSON.stringify(report,null,2)+'\n',dir)
-publish('scene.jsonl',training)
+publish('scene.jsonl',training,runs)
 console.log({totals,byWidth,errors,admissions,distribution,hashes})
