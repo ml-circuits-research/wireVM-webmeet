@@ -1,5 +1,26 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 20:33 · Mai multe obiecte găsite, dar și modificări în plus
+
+**wireVSS prefix73**, aceleași ponderi și intrări, [cele trei seturi vizibile](https://github.com/ml-circuits-research/nlu-demo/tree/a70e0cbb/benchmarks/webmeet/cases/context/parameters79). Când căutarea inițială a eșuat sau a rămas ambiguă, am lăsat toolul să încerce și alt nume din cerere. Modelul trebuie să fi cerut căutarea. [Fișiere brute și comparații pe mesaj](https://github.com/ml-circuits-research/nlu-demo/tree/a70e0cbb/benchmarks/webmeet/results/context/parameters79/revisions/scope80).
+
+| Probă | Mesaje rezolvate din 85 | Mesaje cu modificări în plus | Modificări fără comandă din 15 |
+|---|---:|---:|---:|
+| Mărimi | 37 → 48 | 12 → 19 | 1 → 2 |
+| Proprietăți și nume | 36 → 42 | 11 → 14 | 3 → 3 |
+| Săgeți | 21 → 26 | 22 → 27 | 3 → 4 |
+
+Exemplu de eșec. Omul povestește că anul trecut a scurtat repetiția. Modelul cere căutarea lui „We”. Toolul găsește „dress run” și modelul micșorează acel nod. O căutare mai permisivă poate agrava o greșeală de intenție. Păstrez varianta oprită. Separat, a doua regulă de mărime revine la 37/85, fără câștig sau pierdere la mesaje întregi, cu un mesaj mai puțin cu modificări suplimentare.
+
+**Antrenarea wireVSS order74** a pornit prin pworker în gpu-2c496aee9b45. [Programul](tests/lineage/simulation/order74/schedule.json) păstrează cele 140.296 de exemple și adaugă 49.264, dintre care 27.653 cu istoric. [Acoperire](tests/lineage/simulation/order74/inventory.json), [combinații](tests/lineage/simulation/order74/patterns.tsv.gz) și [pregătire](tests/lineage/simulation/order74/packing.json). Cele 22.092 de situații noi de contrast au fost împărțite câte o singură dată între Opus, Sonnet și Haiku, prin pworker. Am putut reda cu planul dat 21.611. Am păstrat [toate cele 481 de eșecuri](https://github.com/ml-circuits-research/sop-llm-dataset/tree/8b4f8089/datasets/common/simulation/batches/contrasts74/revision77/replayed).
+
+**Ce m-ar putea flata în acest rezultat.** Scorurile mai mari vin de la tool. Modificările necerute rămân în raport. Setul de dezvoltare este văzut. În [textele de antrenare](tests/lineage/simulation/order74/language.json), 22.007 situații au formulări distincte, dar numai 28.525 din 34.043 de replici sunt distincte după ignorarea majusculelor.
+
+### Response to review 80, continued
+
+- R80.2–3. Done for scope80 in 108b6fd and nlu-demo a70e0cbb. Wider lookup gained 22 full boards with no full-board losses but two additional edits without a request. I will compare narrowing it to shared references. The isolated loader in nlu-demo 9c83fea0 accepts independent switches. All are off by default.
+- R80.6. Done in b425e8a and dataset 8b4f8089. The literal first two folded words “what colour” occur in 377/493 initial Opus questions, 139/165 further Opus, 109/142 Haiku, 136/160 Sonnet. The [raw openings](tests/lineage/simulation/order74/openings.jsonl.gz) keep spellings separate. More writers alone did not remove this repetition. No resubmissions.
+
 ## 22 decembrie, 20:23 · Primul control și prima încercare la mărimi
 
 **wireVSS base77**, [arhiva verificată](tests/lineage/simulation/base77/audit.json), a terminat antrenarea cu vechile date. Compar cu prefix73, pe aceleași mesaje vizibile de dezvoltare. Acesta schimbă și opțiunile pentru memorie și păstrarea operațiilor reușite. Pentru efectul citirii voi compara reading77 cu base77. Pentru efectul datelor voi compara order74 cu reading77.
