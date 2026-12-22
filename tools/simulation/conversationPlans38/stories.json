@@ -1,0 +1,98 @@
+[
+  {
+    "axis":"lead", "rating":4, "revised":3, "first":"Volunteers","second":"Rota","colour":"blue","direction":"to",
+    "start":"We're organising a street fair. Can we start my profile while I've got a minute?",
+    "aside":"Hang on, I need a picture for the committee too. Put a box called Volunteers on the board.",
+    "answer":"Back to what you asked. I usually pull everyone into a circle and get us to pick a first job. I'd put my leadership at 4 on that basis. Carry on with the interview.",
+    "correct":"Wait, I really only take charge with friends. I'd revise that leadership rating to 3 and make the box I just drew blue.",
+    "drop":"Drop my leadership rating altogether, please. I'll come back to it later. For the fair, add a node for Rota.",
+    "link":"I want an arrow going out of Volunteers, but I haven't told you where it ends yet.",
+    "complete":"Point it at Rota.",
+    "decline":"Let's leave the question you asked before the drawing alone and try a different topic.",
+    "uncertain":"I honestly can't tell. No real pattern there. Let's go to the next question."
+  },
+  {
+    "axis":"social", "rating":2, "revised":1, "first":"Kitchen","second":"Garden","colour":"green","direction":"from",
+    "start":"The dinner guests are gone. I've got some quiet time for that profile interview if you want to start.",
+    "aside":"Before I answer, can you sketch the party layout? Start with a node named Kitchen.",
+    "answer":"You asked what recharges me. Tea with my sister is lovely, but a tableful of people wears me out. I'd give my social energy a 2 these days. Go on with the questions.",
+    "correct":"Actually, even my sister gets sent home before dessert when I'm that tired. Change it to 1 for social energy, and turn that last node green.",
+    "drop":"Would you take the score for social energy off my profile? Let's put Garden on the drawing as another box while we're here.",
+    "link":"A path ends at Kitchen. Draw the arrow into it once we've settled the starting point.",
+    "complete":"From Garden, that was the plan.",
+    "decline":"I don't feel like getting into the other personal question you asked. Could you switch subjects?",
+    "uncertain":"Nothing comes to mind either way on that one. Ask me another."
+  },
+  {
+    "axis":"practical", "rating":5, "revised":4, "first":"Motor","second":"Belt","colour":"red","direction":"to",
+    "start":"I'm in the shed taking a break from a repair. Ask me something to get my profile going.",
+    "aside":"Give me a second to mark up a drawing. I need Motor as a box first.",
+    "answer":"Funny you asked. I rebuilt an old fan just for the joy of hearing it purr. I'd rate my hands-on streak a 5 today. Shall we get back to the profile?",
+    "correct":"Maybe knock the hands-on rating down to 4 since I still get someone else to do the wiring. Make that last box red as well.",
+    "drop":"Actually forget the rating I just gave you. I'd like a box called Belt next.",
+    "link":"Let's start an arrow at Motor. I still need to pick its other end.",
+    "complete":"Belt, please. That's the part it drives.",
+    "decline":"The personal question is a bit close to home today. Pass on that and change the subject.",
+    "uncertain":"Hard to say. It varies too much for a score. Keep going."
+  },
+  {
+    "axis":"creative", "rating":3, "revised":4, "first":"Kiln","second":"Mould","colour":"purple","direction":"from",
+    "start":"I've just come out of a ceramics class. Want to kick off my profile with a question?",
+    "aside":"Sorry, one thing I need to jot down before I forget. Add a node called Kiln to my drawing.",
+    "answer":"My free afternoon? Probably making mugs from a pattern, with a handle I invented. Put me at 3 for creativity and pick up the interview again.",
+    "correct":"Come to think of it I design all the glazes myself. I'd change creativity to 4 and colour that node purple.",
+    "drop":"Take the creativity score back out. I don't think a number does it justice. Could I have another node, Mould?",
+    "link":"I know the arrow should end at Kiln. We need to decide where it comes from.",
+    "complete":"Start that one at Mould.",
+    "decline":"Can we skip what you asked me earlier and go somewhere else with this conversation?",
+    "uncertain":"I have no clue which way I'd lean on this. Give me the next question."
+  },
+  {
+    "axis":"nature", "rating":4, "revised":5, "first":"Harbour","second":"Cliff","colour":"orange","direction":"to",
+    "start":"I'm on the ferry home. I'd love to start filling out that profile, if you could ask the questions.",
+    "aside":"Actually, can I get a route on screen first? Draw one box, Harbour.",
+    "answer":"About the place I'd go back to, the cliffs above the harbour win every time. The outdoors is a 4 for me. Let's get back to those questions.",
+    "correct":"Who am I kidding? I'm there in every kind of weather. I'd make that outdoors score a 5 after all. Turn the box orange too.",
+    "drop":"On second thought remove my outdoors score entirely. The next spot on the map needs a node named Cliff.",
+    "link":"I'd like an arrow starting at Harbour. Can you check with me about where to send it?",
+    "complete":"Cliff is the destination.",
+    "decline":"I'd prefer not to answer the question you had for me. Happy to try a different topic.",
+    "uncertain":"That's a toss-up and I couldn't give you an example. Let's move along to the next one."
+  },
+  {
+    "axis":"travel", "rating":2, "revised":3, "first":"Station","second":"Lodge","colour":"blue","direction":"from",
+    "start":"I'm between trains and I keep meaning to make a profile. Want to interview me while I wait?",
+    "aside":"Can I interrupt for a second? Pop a Station box on the board so I can plan the return trip.",
+    "answer":"As for your question, Venice felt surprisingly ordinary away from the crowds. I rarely go far though, so my interest in travel sits at 2 most months. Back to you.",
+    "correct":"I've left out all my weekend trips. Travel ought to be 3 instead. And can you do that box in blue?",
+    "drop":"Scratch the travel score for now. Add a second box called Lodge.",
+    "link":"I need the arrow pointing at Station, with the origin left for me to choose.",
+    "complete":"It comes from Lodge.",
+    "decline":"Can I pass on your earlier question? Let's talk about something different.",
+    "uncertain":"It could go either way. That's all I've got for that one. What's next?"
+  },
+  {
+    "axis":"risk", "rating":1, "revised":2, "first":"Payroll","second":"Savings","colour":"green","direction":"to",
+    "start":"I'm trying to work out what sort of founder I am. Get me started with a profile question?",
+    "aside":"First I need a quick diagram for a meeting. Let's put Payroll in its own node.",
+    "answer":"Thinking back to your question, I kept my day job even after we had paying customers. Put my appetite for risk at 1 for now. Let's carry on.",
+    "correct":"I did pay for the prototype with my own savings. Bump risk appetite to 2 and make the node green.",
+    "drop":"Could we withdraw that risk rating? Still thinking about it. Add Savings as its own box.",
+    "link":"I want to show money leaving Payroll with an arrow. Ask me where the money goes before you draw it.",
+    "complete":"Over to Savings.",
+    "decline":"I won't go into that last interview question. I'd rather you ask me about a different subject.",
+    "uncertain":"Well, it depends so much on the circumstances that I couldn't say. On to the next."
+  },
+  {
+    "axis":"reading", "rating":5, "revised":3, "first":"Shelf","second":"Returns","colour":"red","direction":"from",
+    "start":"Library's quiet this morning. I'm here for the little interview about myself. You can start.",
+    "aside":"Hold that thought. On my diagram I need a box labelled Shelf.",
+    "answer":"A book that stayed with me was a memoir of growing up on a fishing boat. I read every night, so I'd say 5 for reading. Let's continue the interview.",
+    "correct":"It's really audiobooks half the time. Can I change my reading score to 3 and have you colour the last box red?",
+    "drop":"Please leave reading unrated after all. Take my score off. We also need a node called Returns.",
+    "link":"Could we draw an arrow ending at Shelf? I'll specify the starting point in a moment.",
+    "complete":"Returns is where it should begin.",
+    "decline":"Let's skip your profile question from before and try a new subject.",
+    "uncertain":"I can't give a useful answer to that. Go ahead and ask the next question."
+  }
+]

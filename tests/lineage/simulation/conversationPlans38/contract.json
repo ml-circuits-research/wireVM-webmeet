@@ -1,0 +1,6325 @@
+{
+  "dataset": "3d28ebd6e653fa402a98ebd0df70f3391049d240884c293cdcb724beb066e043",
+  "menu": "6a29e617de89f74e9c0b3a6149d2ce2a385fa46add9e22affe554a89ffe766e8",
+  "positions": 4096,
+  "split": "train",
+  "decision": "offline target construction only",
+  "configuration": "input4",
+  "policyUsed": false,
+  "blindReader": false,
+  "provider": "Claude Code via pworker or Codex author",
+  "bank": [
+    {
+      "id": "lead",
+      "name": "Leadership",
+      "low": "Individual craft",
+      "group": "work",
+      "question": "When a group is stuck and nobody is in charge, what do you usually find yourself doing?"
+    },
+    {
+      "id": "team",
+      "name": "Teamwork",
+      "low": "Solo work",
+      "group": "work",
+      "question": "Think of something you’re proud of. Which part worked better with someone else there?"
+    },
+    {
+      "id": "craft",
+      "name": "Depth",
+      "low": "Breadth",
+      "group": "work",
+      "question": "What have you spent more time getting good at than most people would guess?"
+    },
+    {
+      "id": "execute",
+      "name": "Delivery",
+      "low": "Exploration",
+      "group": "work",
+      "question": "Where do you get the most energy in a project, from the first idea to the day it goes out?"
+    },
+    {
+      "id": "mentor",
+      "name": "Mentoring",
+      "low": "Own practice",
+      "group": "work",
+      "question": "What’s something someone learned from you recently, even if you weren’t trying to teach?"
+    },
+    {
+      "id": "adaptive",
+      "name": "Adaptability",
+      "low": "Continuity",
+      "group": "work",
+      "question": "What happened the last time a plan fell apart halfway through?"
+    },
+    {
+      "id": "mediate",
+      "name": "Mediation",
+      "low": "Direct debate",
+      "group": "work",
+      "question": "When two colleagues disagreed, what did you do?"
+    },
+    {
+      "id": "social",
+      "name": "Social energy",
+      "low": "Solitude",
+      "group": "personality",
+      "question": "After a tiring week, what sort of company, if any, leaves you feeling recharged?"
+    },
+    {
+      "id": "warmth",
+      "name": "Cooperation",
+      "low": "Directness",
+      "group": "personality",
+      "question": "When you last disagreed with someone you care about, what did you want them to understand?"
+    },
+    {
+      "id": "order",
+      "name": "Structure",
+      "low": "Spontaneity",
+      "group": "personality",
+      "question": "If I saw your plans for tomorrow, how much of the day would already be decided?"
+    },
+    {
+      "id": "steady",
+      "name": "Composure",
+      "low": "Sensitivity",
+      "group": "personality",
+      "question": "After something goes wrong, what helps you find your balance again?"
+    },
+    {
+      "id": "open",
+      "name": "Openness",
+      "low": "Familiarity",
+      "group": "personality",
+      "question": "What did you try recently just because it was unfamiliar?"
+    },
+    {
+      "id": "practical",
+      "name": "Hands-on",
+      "low": "Conceptual",
+      "group": "interests",
+      "question": "What’s the last thing you made or fixed just for the pleasure of it?"
+    },
+    {
+      "id": "inquiry",
+      "name": "Research",
+      "low": "Application",
+      "group": "interests",
+      "question": "What question sent you down a rabbit hole recently?"
+    },
+    {
+      "id": "creative",
+      "name": "Creative work",
+      "low": "Established forms",
+      "group": "interests",
+      "question": "If you had an uninterrupted afternoon to make something of your own, what would it be?"
+    },
+    {
+      "id": "helping",
+      "name": "Helping",
+      "low": "Independent tasks",
+      "group": "interests",
+      "question": "What kind of favor do friends tend to ask you for?"
+    },
+    {
+      "id": "enterprise",
+      "name": "Persuasion",
+      "low": "Behind the scenes",
+      "group": "interests",
+      "question": "When did you last get someone excited about an idea that mattered to you?"
+    },
+    {
+      "id": "systems",
+      "name": "Organization",
+      "low": "Flexibility",
+      "group": "interests",
+      "question": "What have you organized so well that other people now rely on it?"
+    },
+    {
+      "id": "movement",
+      "name": "Sport & movement",
+      "low": "Rest",
+      "group": "interests",
+      "question": "What do you remember about a time you enjoyed pushing yourself physically?"
+    },
+    {
+      "id": "nature",
+      "name": "Outdoors",
+      "low": "Indoor pursuits",
+      "group": "interests",
+      "question": "If you could go back to one place outdoors tomorrow, where would you go?"
+    },
+    {
+      "id": "travel",
+      "name": "Travel",
+      "low": "Local life",
+      "group": "interests",
+      "question": "What’s a place that turned out to be very different from what you expected?"
+    },
+    {
+      "id": "initiative",
+      "name": "Initiative",
+      "low": "Taking a brief",
+      "group": "venture",
+      "question": "What did you start without anyone asking you to?"
+    },
+    {
+      "id": "risk",
+      "name": "Risk appetite",
+      "low": "Security",
+      "group": "venture",
+      "question": "When did you last have to choose between a safe option and an exciting one?"
+    },
+    {
+      "id": "experiment",
+      "name": "Testing ideas",
+      "low": "Planning first",
+      "group": "venture",
+      "question": "What’s the smallest thing you ever built to see whether an idea was worth pursuing?"
+    },
+    {
+      "id": "opportunity",
+      "name": "Customer focus",
+      "low": "Personal vision",
+      "group": "venture",
+      "question": "How did you first notice a problem that other people had learned to live with?"
+    },
+    {
+      "id": "persist",
+      "name": "Persistence",
+      "low": "Changing course",
+      "group": "venture",
+      "question": "What told you to keep going, or to let go, the last time something got hard?"
+    },
+    {
+      "id": "resource",
+      "name": "Resourcefulness",
+      "low": "Securing resources",
+      "group": "venture",
+      "question": "What did you do the last time you ran out of time or money for an idea?"
+    },
+    {
+      "id": "sales",
+      "name": "Sales",
+      "low": "New to sales",
+      "group": "business",
+      "question": "What do you remember about the first time someone paid for something you offered?"
+    },
+    {
+      "id": "money",
+      "name": "Finance",
+      "low": "New to finance",
+      "group": "business",
+      "question": "Which money decision taught you something about running a project?"
+    },
+    {
+      "id": "people",
+      "name": "People",
+      "low": "New to hiring",
+      "group": "business",
+      "question": "What did working with someone new teach you about choosing a team?"
+    },
+    {
+      "id": "product",
+      "name": "Product",
+      "low": "New to product",
+      "group": "business",
+      "question": "What’s a decision about a product or service you’d make differently now?"
+    },
+    {
+      "id": "operations",
+      "name": "Operations",
+      "low": "New to operations",
+      "group": "business",
+      "question": "What used to work on a small scale and broke as things grew?"
+    },
+    {
+      "id": "marketing",
+      "name": "Marketing",
+      "low": "New to marketing",
+      "group": "business",
+      "question": "How did the first people outside your circle hear about your work?"
+    },
+    {
+      "id": "retention",
+      "name": "Customer support",
+      "low": "New to support",
+      "group": "business",
+      "question": "What happened the last time someone was unhappy with what you delivered?"
+    },
+    {
+      "id": "autonomy",
+      "name": "Autonomy",
+      "low": "Belonging",
+      "group": "values",
+      "question": "What have you been willing to give up to keep a choice in your own hands?"
+    },
+    {
+      "id": "care",
+      "name": "Care",
+      "low": "Self-reliance",
+      "group": "values",
+      "question": "Who tends to come to mind when you have a big choice to make?"
+    },
+    {
+      "id": "fairness",
+      "name": "Fairness",
+      "low": "Merit",
+      "group": "values",
+      "question": "When did you last feel it was worth speaking up for someone?"
+    },
+    {
+      "id": "security",
+      "name": "Stability",
+      "low": "Change",
+      "group": "values",
+      "question": "Which part of your life would you want to stay the same through a big change?"
+    },
+    {
+      "id": "achievement",
+      "name": "Achievement",
+      "low": "Contentment",
+      "group": "values",
+      "question": "Which accomplishment would still matter to you if nobody knew about it?"
+    },
+    {
+      "id": "purpose",
+      "name": "Contribution",
+      "low": "Personal goals",
+      "group": "values",
+      "question": "What would you keep doing even if the reward disappeared?"
+    },
+    {
+      "id": "agency",
+      "name": "Agency",
+      "low": "Circumstance",
+      "group": "world",
+      "question": "Which part of a difficult situation turned out to be in your hands?"
+    },
+    {
+      "id": "trust",
+      "name": "Trust",
+      "low": "Caution",
+      "group": "world",
+      "question": "What’s a small thing that makes you comfortable trusting someone?"
+    },
+    {
+      "id": "optimism",
+      "name": "Optimism",
+      "low": "Caution",
+      "group": "world",
+      "question": "What’s one change in the world you’re watching with particular interest?"
+    },
+    {
+      "id": "perspective",
+      "name": "Perspectives",
+      "low": "Conviction",
+      "group": "world",
+      "question": "What’s something you see differently now than you did a few years ago?"
+    },
+    {
+      "id": "community",
+      "name": "Community",
+      "low": "Individual effort",
+      "group": "world",
+      "question": "Where have you seen ordinary people make a difference together?"
+    },
+    {
+      "id": "horizon",
+      "name": "Long view",
+      "low": "Near term",
+      "group": "world",
+      "question": "How far ahead were you looking when you made that choice?"
+    },
+    {
+      "id": "reading",
+      "name": "Reading",
+      "low": "Other media",
+      "group": "culture",
+      "question": "What’s something you read that stayed with you long after you put it down?"
+    },
+    {
+      "id": "arts",
+      "name": "The arts",
+      "low": "Other pursuits",
+      "group": "culture",
+      "question": "Which song, film or painting has become tied to a memory for you?"
+    },
+    {
+      "id": "science",
+      "name": "Science",
+      "low": "Everyday practice",
+      "group": "culture",
+      "question": "What discovery made you want to understand how something works?"
+    },
+    {
+      "id": "humanities",
+      "name": "History & ideas",
+      "low": "The present",
+      "group": "culture",
+      "question": "What idea from another time or place still feels relevant to you?"
+    },
+    {
+      "id": "learning",
+      "name": "Learning",
+      "low": "Existing skills",
+      "group": "culture",
+      "question": "What have you taught yourself lately that nobody required you to learn?"
+    },
+    {
+      "id": "languages",
+      "name": "Languages",
+      "low": "One language",
+      "group": "culture",
+      "question": "What can you express in one language that you find hard to say in another?"
+    },
+    {
+      "id": "media",
+      "name": "Documentaries",
+      "low": "Other formats",
+      "group": "culture",
+      "question": "Was there a documentary or interview you kept thinking about afterwards?"
+    },
+    {
+      "id": "reasoning",
+      "name": "Comparing evidence",
+      "low": "Intuition",
+      "group": "culture",
+      "question": "How do you decide what to believe when two people give you different accounts?"
+    }
+  ],
+  "profiles": [
+    {
+      "id": "observe.lead.1",
+      "method": "observe",
+      "axis": "lead",
+      "score": 1
+    },
+    {
+      "id": "observe.lead.2",
+      "method": "observe",
+      "axis": "lead",
+      "score": 2
+    },
+    {
+      "id": "observe.lead.3",
+      "method": "observe",
+      "axis": "lead",
+      "score": 3
+    },
+    {
+      "id": "observe.lead.4",
+      "method": "observe",
+      "axis": "lead",
+      "score": 4
+    },
+    {
+      "id": "observe.lead.5",
+      "method": "observe",
+      "axis": "lead",
+      "score": 5
+    },
+    {
+      "id": "observe.team.1",
+      "method": "observe",
+      "axis": "team",
+      "score": 1
+    },
+    {
+      "id": "observe.team.2",
+      "method": "observe",
+      "axis": "team",
+      "score": 2
+    },
+    {
+      "id": "observe.team.3",
+      "method": "observe",
+      "axis": "team",
+      "score": 3
+    },
+    {
+      "id": "observe.team.4",
+      "method": "observe",
+      "axis": "team",
+      "score": 4
+    },
+    {
+      "id": "observe.team.5",
+      "method": "observe",
+      "axis": "team",
+      "score": 5
+    },
+    {
+      "id": "observe.craft.1",
+      "method": "observe",
+      "axis": "craft",
+      "score": 1
+    },
+    {
+      "id": "observe.craft.2",
+      "method": "observe",
+      "axis": "craft",
+      "score": 2
+    },
+    {
+      "id": "observe.craft.3",
+      "method": "observe",
+      "axis": "craft",
+      "score": 3
+    },
+    {
+      "id": "observe.craft.4",
+      "method": "observe",
+      "axis": "craft",
+      "score": 4
+    },
+    {
+      "id": "observe.craft.5",
+      "method": "observe",
+      "axis": "craft",
+      "score": 5
+    },
+    {
+      "id": "observe.execute.1",
+      "method": "observe",
+      "axis": "execute",
+      "score": 1
+    },
+    {
+      "id": "observe.execute.2",
+      "method": "observe",
+      "axis": "execute",
+      "score": 2
+    },
+    {
+      "id": "observe.execute.3",
+      "method": "observe",
+      "axis": "execute",
+      "score": 3
+    },
+    {
+      "id": "observe.execute.4",
+      "method": "observe",
+      "axis": "execute",
+      "score": 4
+    },
+    {
+      "id": "observe.execute.5",
+      "method": "observe",
+      "axis": "execute",
+      "score": 5
+    },
+    {
+      "id": "observe.mentor.1",
+      "method": "observe",
+      "axis": "mentor",
+      "score": 1
+    },
+    {
+      "id": "observe.mentor.2",
+      "method": "observe",
+      "axis": "mentor",
+      "score": 2
+    },
+    {
+      "id": "observe.mentor.3",
+      "method": "observe",
+      "axis": "mentor",
+      "score": 3
+    },
+    {
+      "id": "observe.mentor.4",
+      "method": "observe",
+      "axis": "mentor",
+      "score": 4
+    },
+    {
+      "id": "observe.mentor.5",
+      "method": "observe",
+      "axis": "mentor",
+      "score": 5
+    },
+    {
+      "id": "observe.adaptive.1",
+      "method": "observe",
+      "axis": "adaptive",
+      "score": 1
+    },
+    {
+      "id": "observe.adaptive.2",
+      "method": "observe",
+      "axis": "adaptive",
+      "score": 2
+    },
+    {
+      "id": "observe.adaptive.3",
+      "method": "observe",
+      "axis": "adaptive",
+      "score": 3
+    },
+    {
+      "id": "observe.adaptive.4",
+      "method": "observe",
+      "axis": "adaptive",
+      "score": 4
+    },
+    {
+      "id": "observe.adaptive.5",
+      "method": "observe",
+      "axis": "adaptive",
+      "score": 5
+    },
+    {
+      "id": "observe.mediate.1",
+      "method": "observe",
+      "axis": "mediate",
+      "score": 1
+    },
+    {
+      "id": "observe.mediate.2",
+      "method": "observe",
+      "axis": "mediate",
+      "score": 2
+    },
+    {
+      "id": "observe.mediate.3",
+      "method": "observe",
+      "axis": "mediate",
+      "score": 3
+    },
+    {
+      "id": "observe.mediate.4",
+      "method": "observe",
+      "axis": "mediate",
+      "score": 4
+    },
+    {
+      "id": "observe.mediate.5",
+      "method": "observe",
+      "axis": "mediate",
+      "score": 5
+    },
+    {
+      "id": "observe.social.1",
+      "method": "observe",
+      "axis": "social",
+      "score": 1
+    },
+    {
+      "id": "observe.social.2",
+      "method": "observe",
+      "axis": "social",
+      "score": 2
+    },
+    {
+      "id": "observe.social.3",
+      "method": "observe",
+      "axis": "social",
+      "score": 3
+    },
+    {
+      "id": "observe.social.4",
+      "method": "observe",
+      "axis": "social",
+      "score": 4
+    },
+    {
+      "id": "observe.social.5",
+      "method": "observe",
+      "axis": "social",
+      "score": 5
+    },
+    {
+      "id": "observe.warmth.1",
+      "method": "observe",
+      "axis": "warmth",
+      "score": 1
+    },
+    {
+      "id": "observe.warmth.2",
+      "method": "observe",
+      "axis": "warmth",
+      "score": 2
+    },
+    {
+      "id": "observe.warmth.3",
+      "method": "observe",
+      "axis": "warmth",
+      "score": 3
+    },
+    {
+      "id": "observe.warmth.4",
+      "method": "observe",
+      "axis": "warmth",
+      "score": 4
+    },
+    {
+      "id": "observe.warmth.5",
+      "method": "observe",
+      "axis": "warmth",
+      "score": 5
+    },
+    {
+      "id": "observe.order.1",
+      "method": "observe",
+      "axis": "order",
+      "score": 1
+    },
+    {
+      "id": "observe.order.2",
+      "method": "observe",
+      "axis": "order",
+      "score": 2
+    },
+    {
+      "id": "observe.order.3",
+      "method": "observe",
+      "axis": "order",
+      "score": 3
+    },
+    {
+      "id": "observe.order.4",
+      "method": "observe",
+      "axis": "order",
+      "score": 4
+    },
+    {
+      "id": "observe.order.5",
+      "method": "observe",
+      "axis": "order",
+      "score": 5
+    },
+    {
+      "id": "observe.steady.1",
+      "method": "observe",
+      "axis": "steady",
+      "score": 1
+    },
+    {
+      "id": "observe.steady.2",
+      "method": "observe",
+      "axis": "steady",
+      "score": 2
+    },
+    {
+      "id": "observe.steady.3",
+      "method": "observe",
+      "axis": "steady",
+      "score": 3
+    },
+    {
+      "id": "observe.steady.4",
+      "method": "observe",
+      "axis": "steady",
+      "score": 4
+    },
+    {
+      "id": "observe.steady.5",
+      "method": "observe",
+      "axis": "steady",
+      "score": 5
+    },
+    {
+      "id": "observe.open.1",
+      "method": "observe",
+      "axis": "open",
+      "score": 1
+    },
+    {
+      "id": "observe.open.2",
+      "method": "observe",
+      "axis": "open",
+      "score": 2
+    },
+    {
+      "id": "observe.open.3",
+      "method": "observe",
+      "axis": "open",
+      "score": 3
+    },
+    {
+      "id": "observe.open.4",
+      "method": "observe",
+      "axis": "open",
+      "score": 4
+    },
+    {
+      "id": "observe.open.5",
+      "method": "observe",
+      "axis": "open",
+      "score": 5
+    },
+    {
+      "id": "observe.practical.1",
+      "method": "observe",
+      "axis": "practical",
+      "score": 1
+    },
+    {
+      "id": "observe.practical.2",
+      "method": "observe",
+      "axis": "practical",
+      "score": 2
+    },
+    {
+      "id": "observe.practical.3",
+      "method": "observe",
+      "axis": "practical",
+      "score": 3
+    },
+    {
+      "id": "observe.practical.4",
+      "method": "observe",
+      "axis": "practical",
+      "score": 4
+    },
+    {
+      "id": "observe.practical.5",
+      "method": "observe",
+      "axis": "practical",
+      "score": 5
+    },
+    {
+      "id": "observe.inquiry.1",
+      "method": "observe",
+      "axis": "inquiry",
+      "score": 1
+    },
+    {
+      "id": "observe.inquiry.2",
+      "method": "observe",
+      "axis": "inquiry",
+      "score": 2
+    },
+    {
+      "id": "observe.inquiry.3",
+      "method": "observe",
+      "axis": "inquiry",
+      "score": 3
+    },
+    {
+      "id": "observe.inquiry.4",
+      "method": "observe",
+      "axis": "inquiry",
+      "score": 4
+    },
+    {
+      "id": "observe.inquiry.5",
+      "method": "observe",
+      "axis": "inquiry",
+      "score": 5
+    },
+    {
+      "id": "observe.creative.1",
+      "method": "observe",
+      "axis": "creative",
+      "score": 1
+    },
+    {
+      "id": "observe.creative.2",
+      "method": "observe",
+      "axis": "creative",
+      "score": 2
+    },
+    {
+      "id": "observe.creative.3",
+      "method": "observe",
+      "axis": "creative",
+      "score": 3
+    },
+    {
+      "id": "observe.creative.4",
+      "method": "observe",
+      "axis": "creative",
+      "score": 4
+    },
+    {
+      "id": "observe.creative.5",
+      "method": "observe",
+      "axis": "creative",
+      "score": 5
+    },
+    {
+      "id": "observe.helping.1",
+      "method": "observe",
+      "axis": "helping",
+      "score": 1
+    },
+    {
+      "id": "observe.helping.2",
+      "method": "observe",
+      "axis": "helping",
+      "score": 2
+    },
+    {
+      "id": "observe.helping.3",
+      "method": "observe",
+      "axis": "helping",
+      "score": 3
+    },
+    {
+      "id": "observe.helping.4",
+      "method": "observe",
+      "axis": "helping",
+      "score": 4
+    },
+    {
+      "id": "observe.helping.5",
+      "method": "observe",
+      "axis": "helping",
+      "score": 5
+    },
+    {
+      "id": "observe.enterprise.1",
+      "method": "observe",
+      "axis": "enterprise",
+      "score": 1
+    },
+    {
+      "id": "observe.enterprise.2",
+      "method": "observe",
+      "axis": "enterprise",
+      "score": 2
+    },
+    {
+      "id": "observe.enterprise.3",
+      "method": "observe",
+      "axis": "enterprise",
+      "score": 3
+    },
+    {
+      "id": "observe.enterprise.4",
+      "method": "observe",
+      "axis": "enterprise",
+      "score": 4
+    },
+    {
+      "id": "observe.enterprise.5",
+      "method": "observe",
+      "axis": "enterprise",
+      "score": 5
+    },
+    {
+      "id": "observe.systems.1",
+      "method": "observe",
+      "axis": "systems",
+      "score": 1
+    },
+    {
+      "id": "observe.systems.2",
+      "method": "observe",
+      "axis": "systems",
+      "score": 2
+    },
+    {
+      "id": "observe.systems.3",
+      "method": "observe",
+      "axis": "systems",
+      "score": 3
+    },
+    {
+      "id": "observe.systems.4",
+      "method": "observe",
+      "axis": "systems",
+      "score": 4
+    },
+    {
+      "id": "observe.systems.5",
+      "method": "observe",
+      "axis": "systems",
+      "score": 5
+    },
+    {
+      "id": "observe.movement.1",
+      "method": "observe",
+      "axis": "movement",
+      "score": 1
+    },
+    {
+      "id": "observe.movement.2",
+      "method": "observe",
+      "axis": "movement",
+      "score": 2
+    },
+    {
+      "id": "observe.movement.3",
+      "method": "observe",
+      "axis": "movement",
+      "score": 3
+    },
+    {
+      "id": "observe.movement.4",
+      "method": "observe",
+      "axis": "movement",
+      "score": 4
+    },
+    {
+      "id": "observe.movement.5",
+      "method": "observe",
+      "axis": "movement",
+      "score": 5
+    },
+    {
+      "id": "observe.nature.1",
+      "method": "observe",
+      "axis": "nature",
+      "score": 1
+    },
+    {
+      "id": "observe.nature.2",
+      "method": "observe",
+      "axis": "nature",
+      "score": 2
+    },
+    {
+      "id": "observe.nature.3",
+      "method": "observe",
+      "axis": "nature",
+      "score": 3
+    },
+    {
+      "id": "observe.nature.4",
+      "method": "observe",
+      "axis": "nature",
+      "score": 4
+    },
+    {
+      "id": "observe.nature.5",
+      "method": "observe",
+      "axis": "nature",
+      "score": 5
+    },
+    {
+      "id": "observe.travel.1",
+      "method": "observe",
+      "axis": "travel",
+      "score": 1
+    },
+    {
+      "id": "observe.travel.2",
+      "method": "observe",
+      "axis": "travel",
+      "score": 2
+    },
+    {
+      "id": "observe.travel.3",
+      "method": "observe",
+      "axis": "travel",
+      "score": 3
+    },
+    {
+      "id": "observe.travel.4",
+      "method": "observe",
+      "axis": "travel",
+      "score": 4
+    },
+    {
+      "id": "observe.travel.5",
+      "method": "observe",
+      "axis": "travel",
+      "score": 5
+    },
+    {
+      "id": "observe.initiative.1",
+      "method": "observe",
+      "axis": "initiative",
+      "score": 1
+    },
+    {
+      "id": "observe.initiative.2",
+      "method": "observe",
+      "axis": "initiative",
+      "score": 2
+    },
+    {
+      "id": "observe.initiative.3",
+      "method": "observe",
+      "axis": "initiative",
+      "score": 3
+    },
+    {
+      "id": "observe.initiative.4",
+      "method": "observe",
+      "axis": "initiative",
+      "score": 4
+    },
+    {
+      "id": "observe.initiative.5",
+      "method": "observe",
+      "axis": "initiative",
+      "score": 5
+    },
+    {
+      "id": "observe.risk.1",
+      "method": "observe",
+      "axis": "risk",
+      "score": 1
+    },
+    {
+      "id": "observe.risk.2",
+      "method": "observe",
+      "axis": "risk",
+      "score": 2
+    },
+    {
+      "id": "observe.risk.3",
+      "method": "observe",
+      "axis": "risk",
+      "score": 3
+    },
+    {
+      "id": "observe.risk.4",
+      "method": "observe",
+      "axis": "risk",
+      "score": 4
+    },
+    {
+      "id": "observe.risk.5",
+      "method": "observe",
+      "axis": "risk",
+      "score": 5
+    },
+    {
+      "id": "observe.experiment.1",
+      "method": "observe",
+      "axis": "experiment",
+      "score": 1
+    },
+    {
+      "id": "observe.experiment.2",
+      "method": "observe",
+      "axis": "experiment",
+      "score": 2
+    },
+    {
+      "id": "observe.experiment.3",
+      "method": "observe",
+      "axis": "experiment",
+      "score": 3
+    },
+    {
+      "id": "observe.experiment.4",
+      "method": "observe",
+      "axis": "experiment",
+      "score": 4
+    },
+    {
+      "id": "observe.experiment.5",
+      "method": "observe",
+      "axis": "experiment",
+      "score": 5
+    },
+    {
+      "id": "observe.opportunity.1",
+      "method": "observe",
+      "axis": "opportunity",
+      "score": 1
+    },
+    {
+      "id": "observe.opportunity.2",
+      "method": "observe",
+      "axis": "opportunity",
+      "score": 2
+    },
+    {
+      "id": "observe.opportunity.3",
+      "method": "observe",
+      "axis": "opportunity",
+      "score": 3
+    },
+    {
+      "id": "observe.opportunity.4",
+      "method": "observe",
+      "axis": "opportunity",
+      "score": 4
+    },
+    {
+      "id": "observe.opportunity.5",
+      "method": "observe",
+      "axis": "opportunity",
+      "score": 5
+    },
+    {
+      "id": "observe.persist.1",
+      "method": "observe",
+      "axis": "persist",
+      "score": 1
+    },
+    {
+      "id": "observe.persist.2",
+      "method": "observe",
+      "axis": "persist",
+      "score": 2
+    },
+    {
+      "id": "observe.persist.3",
+      "method": "observe",
+      "axis": "persist",
+      "score": 3
+    },
+    {
+      "id": "observe.persist.4",
+      "method": "observe",
+      "axis": "persist",
+      "score": 4
+    },
+    {
+      "id": "observe.persist.5",
+      "method": "observe",
+      "axis": "persist",
+      "score": 5
+    },
+    {
+      "id": "observe.resource.1",
+      "method": "observe",
+      "axis": "resource",
+      "score": 1
+    },
+    {
+      "id": "observe.resource.2",
+      "method": "observe",
+      "axis": "resource",
+      "score": 2
+    },
+    {
+      "id": "observe.resource.3",
+      "method": "observe",
+      "axis": "resource",
+      "score": 3
+    },
+    {
+      "id": "observe.resource.4",
+      "method": "observe",
+      "axis": "resource",
+      "score": 4
+    },
+    {
+      "id": "observe.resource.5",
+      "method": "observe",
+      "axis": "resource",
+      "score": 5
+    },
+    {
+      "id": "observe.sales.1",
+      "method": "observe",
+      "axis": "sales",
+      "score": 1
+    },
+    {
+      "id": "observe.sales.2",
+      "method": "observe",
+      "axis": "sales",
+      "score": 2
+    },
+    {
+      "id": "observe.sales.3",
+      "method": "observe",
+      "axis": "sales",
+      "score": 3
+    },
+    {
+      "id": "observe.sales.4",
+      "method": "observe",
+      "axis": "sales",
+      "score": 4
+    },
+    {
+      "id": "observe.sales.5",
+      "method": "observe",
+      "axis": "sales",
+      "score": 5
+    },
+    {
+      "id": "observe.money.1",
+      "method": "observe",
+      "axis": "money",
+      "score": 1
+    },
+    {
+      "id": "observe.money.2",
+      "method": "observe",
+      "axis": "money",
+      "score": 2
+    },
+    {
+      "id": "observe.money.3",
+      "method": "observe",
+      "axis": "money",
+      "score": 3
+    },
+    {
+      "id": "observe.money.4",
+      "method": "observe",
+      "axis": "money",
+      "score": 4
+    },
+    {
+      "id": "observe.money.5",
+      "method": "observe",
+      "axis": "money",
+      "score": 5
+    },
+    {
+      "id": "observe.people.1",
+      "method": "observe",
+      "axis": "people",
+      "score": 1
+    },
+    {
+      "id": "observe.people.2",
+      "method": "observe",
+      "axis": "people",
+      "score": 2
+    },
+    {
+      "id": "observe.people.3",
+      "method": "observe",
+      "axis": "people",
+      "score": 3
+    },
+    {
+      "id": "observe.people.4",
+      "method": "observe",
+      "axis": "people",
+      "score": 4
+    },
+    {
+      "id": "observe.people.5",
+      "method": "observe",
+      "axis": "people",
+      "score": 5
+    },
+    {
+      "id": "observe.product.1",
+      "method": "observe",
+      "axis": "product",
+      "score": 1
+    },
+    {
+      "id": "observe.product.2",
+      "method": "observe",
+      "axis": "product",
+      "score": 2
+    },
+    {
+      "id": "observe.product.3",
+      "method": "observe",
+      "axis": "product",
+      "score": 3
+    },
+    {
+      "id": "observe.product.4",
+      "method": "observe",
+      "axis": "product",
+      "score": 4
+    },
+    {
+      "id": "observe.product.5",
+      "method": "observe",
+      "axis": "product",
+      "score": 5
+    },
+    {
+      "id": "observe.operations.1",
+      "method": "observe",
+      "axis": "operations",
+      "score": 1
+    },
+    {
+      "id": "observe.operations.2",
+      "method": "observe",
+      "axis": "operations",
+      "score": 2
+    },
+    {
+      "id": "observe.operations.3",
+      "method": "observe",
+      "axis": "operations",
+      "score": 3
+    },
+    {
+      "id": "observe.operations.4",
+      "method": "observe",
+      "axis": "operations",
+      "score": 4
+    },
+    {
+      "id": "observe.operations.5",
+      "method": "observe",
+      "axis": "operations",
+      "score": 5
+    },
+    {
+      "id": "observe.marketing.1",
+      "method": "observe",
+      "axis": "marketing",
+      "score": 1
+    },
+    {
+      "id": "observe.marketing.2",
+      "method": "observe",
+      "axis": "marketing",
+      "score": 2
+    },
+    {
+      "id": "observe.marketing.3",
+      "method": "observe",
+      "axis": "marketing",
+      "score": 3
+    },
+    {
+      "id": "observe.marketing.4",
+      "method": "observe",
+      "axis": "marketing",
+      "score": 4
+    },
+    {
+      "id": "observe.marketing.5",
+      "method": "observe",
+      "axis": "marketing",
+      "score": 5
+    },
+    {
+      "id": "observe.retention.1",
+      "method": "observe",
+      "axis": "retention",
+      "score": 1
+    },
+    {
+      "id": "observe.retention.2",
+      "method": "observe",
+      "axis": "retention",
+      "score": 2
+    },
+    {
+      "id": "observe.retention.3",
+      "method": "observe",
+      "axis": "retention",
+      "score": 3
+    },
+    {
+      "id": "observe.retention.4",
+      "method": "observe",
+      "axis": "retention",
+      "score": 4
+    },
+    {
+      "id": "observe.retention.5",
+      "method": "observe",
+      "axis": "retention",
+      "score": 5
+    },
+    {
+      "id": "observe.autonomy.1",
+      "method": "observe",
+      "axis": "autonomy",
+      "score": 1
+    },
+    {
+      "id": "observe.autonomy.2",
+      "method": "observe",
+      "axis": "autonomy",
+      "score": 2
+    },
+    {
+      "id": "observe.autonomy.3",
+      "method": "observe",
+      "axis": "autonomy",
+      "score": 3
+    },
+    {
+      "id": "observe.autonomy.4",
+      "method": "observe",
+      "axis": "autonomy",
+      "score": 4
+    },
+    {
+      "id": "observe.autonomy.5",
+      "method": "observe",
+      "axis": "autonomy",
+      "score": 5
+    },
+    {
+      "id": "observe.care.1",
+      "method": "observe",
+      "axis": "care",
+      "score": 1
+    },
+    {
+      "id": "observe.care.2",
+      "method": "observe",
+      "axis": "care",
+      "score": 2
+    },
+    {
+      "id": "observe.care.3",
+      "method": "observe",
+      "axis": "care",
+      "score": 3
+    },
+    {
+      "id": "observe.care.4",
+      "method": "observe",
+      "axis": "care",
+      "score": 4
+    },
+    {
+      "id": "observe.care.5",
+      "method": "observe",
+      "axis": "care",
+      "score": 5
+    },
+    {
+      "id": "observe.fairness.1",
+      "method": "observe",
+      "axis": "fairness",
+      "score": 1
+    },
+    {
+      "id": "observe.fairness.2",
+      "method": "observe",
+      "axis": "fairness",
+      "score": 2
+    },
+    {
+      "id": "observe.fairness.3",
+      "method": "observe",
+      "axis": "fairness",
+      "score": 3
+    },
+    {
+      "id": "observe.fairness.4",
+      "method": "observe",
+      "axis": "fairness",
+      "score": 4
+    },
+    {
+      "id": "observe.fairness.5",
+      "method": "observe",
+      "axis": "fairness",
+      "score": 5
+    },
+    {
+      "id": "observe.security.1",
+      "method": "observe",
+      "axis": "security",
+      "score": 1
+    },
+    {
+      "id": "observe.security.2",
+      "method": "observe",
+      "axis": "security",
+      "score": 2
+    },
+    {
+      "id": "observe.security.3",
+      "method": "observe",
+      "axis": "security",
+      "score": 3
+    },
+    {
+      "id": "observe.security.4",
+      "method": "observe",
+      "axis": "security",
+      "score": 4
+    },
+    {
+      "id": "observe.security.5",
+      "method": "observe",
+      "axis": "security",
+      "score": 5
+    },
+    {
+      "id": "observe.achievement.1",
+      "method": "observe",
+      "axis": "achievement",
+      "score": 1
+    },
+    {
+      "id": "observe.achievement.2",
+      "method": "observe",
+      "axis": "achievement",
+      "score": 2
+    },
+    {
+      "id": "observe.achievement.3",
+      "method": "observe",
+      "axis": "achievement",
+      "score": 3
+    },
+    {
+      "id": "observe.achievement.4",
+      "method": "observe",
+      "axis": "achievement",
+      "score": 4
+    },
+    {
+      "id": "observe.achievement.5",
+      "method": "observe",
+      "axis": "achievement",
+      "score": 5
+    },
+    {
+      "id": "observe.purpose.1",
+      "method": "observe",
+      "axis": "purpose",
+      "score": 1
+    },
+    {
+      "id": "observe.purpose.2",
+      "method": "observe",
+      "axis": "purpose",
+      "score": 2
+    },
+    {
+      "id": "observe.purpose.3",
+      "method": "observe",
+      "axis": "purpose",
+      "score": 3
+    },
+    {
+      "id": "observe.purpose.4",
+      "method": "observe",
+      "axis": "purpose",
+      "score": 4
+    },
+    {
+      "id": "observe.purpose.5",
+      "method": "observe",
+      "axis": "purpose",
+      "score": 5
+    },
+    {
+      "id": "observe.agency.1",
+      "method": "observe",
+      "axis": "agency",
+      "score": 1
+    },
+    {
+      "id": "observe.agency.2",
+      "method": "observe",
+      "axis": "agency",
+      "score": 2
+    },
+    {
+      "id": "observe.agency.3",
+      "method": "observe",
+      "axis": "agency",
+      "score": 3
+    },
+    {
+      "id": "observe.agency.4",
+      "method": "observe",
+      "axis": "agency",
+      "score": 4
+    },
+    {
+      "id": "observe.agency.5",
+      "method": "observe",
+      "axis": "agency",
+      "score": 5
+    },
+    {
+      "id": "observe.trust.1",
+      "method": "observe",
+      "axis": "trust",
+      "score": 1
+    },
+    {
+      "id": "observe.trust.2",
+      "method": "observe",
+      "axis": "trust",
+      "score": 2
+    },
+    {
+      "id": "observe.trust.3",
+      "method": "observe",
+      "axis": "trust",
+      "score": 3
+    },
+    {
+      "id": "observe.trust.4",
+      "method": "observe",
+      "axis": "trust",
+      "score": 4
+    },
+    {
+      "id": "observe.trust.5",
+      "method": "observe",
+      "axis": "trust",
+      "score": 5
+    },
+    {
+      "id": "observe.optimism.1",
+      "method": "observe",
+      "axis": "optimism",
+      "score": 1
+    },
+    {
+      "id": "observe.optimism.2",
+      "method": "observe",
+      "axis": "optimism",
+      "score": 2
+    },
+    {
+      "id": "observe.optimism.3",
+      "method": "observe",
+      "axis": "optimism",
+      "score": 3
+    },
+    {
+      "id": "observe.optimism.4",
+      "method": "observe",
+      "axis": "optimism",
+      "score": 4
+    },
+    {
+      "id": "observe.optimism.5",
+      "method": "observe",
+      "axis": "optimism",
+      "score": 5
+    },
+    {
+      "id": "observe.perspective.1",
+      "method": "observe",
+      "axis": "perspective",
+      "score": 1
+    },
+    {
+      "id": "observe.perspective.2",
+      "method": "observe",
+      "axis": "perspective",
+      "score": 2
+    },
+    {
+      "id": "observe.perspective.3",
+      "method": "observe",
+      "axis": "perspective",
+      "score": 3
+    },
+    {
+      "id": "observe.perspective.4",
+      "method": "observe",
+      "axis": "perspective",
+      "score": 4
+    },
+    {
+      "id": "observe.perspective.5",
+      "method": "observe",
+      "axis": "perspective",
+      "score": 5
+    },
+    {
+      "id": "observe.community.1",
+      "method": "observe",
+      "axis": "community",
+      "score": 1
+    },
+    {
+      "id": "observe.community.2",
+      "method": "observe",
+      "axis": "community",
+      "score": 2
+    },
+    {
+      "id": "observe.community.3",
+      "method": "observe",
+      "axis": "community",
+      "score": 3
+    },
+    {
+      "id": "observe.community.4",
+      "method": "observe",
+      "axis": "community",
+      "score": 4
+    },
+    {
+      "id": "observe.community.5",
+      "method": "observe",
+      "axis": "community",
+      "score": 5
+    },
+    {
+      "id": "observe.horizon.1",
+      "method": "observe",
+      "axis": "horizon",
+      "score": 1
+    },
+    {
+      "id": "observe.horizon.2",
+      "method": "observe",
+      "axis": "horizon",
+      "score": 2
+    },
+    {
+      "id": "observe.horizon.3",
+      "method": "observe",
+      "axis": "horizon",
+      "score": 3
+    },
+    {
+      "id": "observe.horizon.4",
+      "method": "observe",
+      "axis": "horizon",
+      "score": 4
+    },
+    {
+      "id": "observe.horizon.5",
+      "method": "observe",
+      "axis": "horizon",
+      "score": 5
+    },
+    {
+      "id": "observe.reading.1",
+      "method": "observe",
+      "axis": "reading",
+      "score": 1
+    },
+    {
+      "id": "observe.reading.2",
+      "method": "observe",
+      "axis": "reading",
+      "score": 2
+    },
+    {
+      "id": "observe.reading.3",
+      "method": "observe",
+      "axis": "reading",
+      "score": 3
+    },
+    {
+      "id": "observe.reading.4",
+      "method": "observe",
+      "axis": "reading",
+      "score": 4
+    },
+    {
+      "id": "observe.reading.5",
+      "method": "observe",
+      "axis": "reading",
+      "score": 5
+    },
+    {
+      "id": "observe.arts.1",
+      "method": "observe",
+      "axis": "arts",
+      "score": 1
+    },
+    {
+      "id": "observe.arts.2",
+      "method": "observe",
+      "axis": "arts",
+      "score": 2
+    },
+    {
+      "id": "observe.arts.3",
+      "method": "observe",
+      "axis": "arts",
+      "score": 3
+    },
+    {
+      "id": "observe.arts.4",
+      "method": "observe",
+      "axis": "arts",
+      "score": 4
+    },
+    {
+      "id": "observe.arts.5",
+      "method": "observe",
+      "axis": "arts",
+      "score": 5
+    },
+    {
+      "id": "observe.science.1",
+      "method": "observe",
+      "axis": "science",
+      "score": 1
+    },
+    {
+      "id": "observe.science.2",
+      "method": "observe",
+      "axis": "science",
+      "score": 2
+    },
+    {
+      "id": "observe.science.3",
+      "method": "observe",
+      "axis": "science",
+      "score": 3
+    },
+    {
+      "id": "observe.science.4",
+      "method": "observe",
+      "axis": "science",
+      "score": 4
+    },
+    {
+      "id": "observe.science.5",
+      "method": "observe",
+      "axis": "science",
+      "score": 5
+    },
+    {
+      "id": "observe.humanities.1",
+      "method": "observe",
+      "axis": "humanities",
+      "score": 1
+    },
+    {
+      "id": "observe.humanities.2",
+      "method": "observe",
+      "axis": "humanities",
+      "score": 2
+    },
+    {
+      "id": "observe.humanities.3",
+      "method": "observe",
+      "axis": "humanities",
+      "score": 3
+    },
+    {
+      "id": "observe.humanities.4",
+      "method": "observe",
+      "axis": "humanities",
+      "score": 4
+    },
+    {
+      "id": "observe.humanities.5",
+      "method": "observe",
+      "axis": "humanities",
+      "score": 5
+    },
+    {
+      "id": "observe.learning.1",
+      "method": "observe",
+      "axis": "learning",
+      "score": 1
+    },
+    {
+      "id": "observe.learning.2",
+      "method": "observe",
+      "axis": "learning",
+      "score": 2
+    },
+    {
+      "id": "observe.learning.3",
+      "method": "observe",
+      "axis": "learning",
+      "score": 3
+    },
+    {
+      "id": "observe.learning.4",
+      "method": "observe",
+      "axis": "learning",
+      "score": 4
+    },
+    {
+      "id": "observe.learning.5",
+      "method": "observe",
+      "axis": "learning",
+      "score": 5
+    },
+    {
+      "id": "observe.languages.1",
+      "method": "observe",
+      "axis": "languages",
+      "score": 1
+    },
+    {
+      "id": "observe.languages.2",
+      "method": "observe",
+      "axis": "languages",
+      "score": 2
+    },
+    {
+      "id": "observe.languages.3",
+      "method": "observe",
+      "axis": "languages",
+      "score": 3
+    },
+    {
+      "id": "observe.languages.4",
+      "method": "observe",
+      "axis": "languages",
+      "score": 4
+    },
+    {
+      "id": "observe.languages.5",
+      "method": "observe",
+      "axis": "languages",
+      "score": 5
+    },
+    {
+      "id": "observe.media.1",
+      "method": "observe",
+      "axis": "media",
+      "score": 1
+    },
+    {
+      "id": "observe.media.2",
+      "method": "observe",
+      "axis": "media",
+      "score": 2
+    },
+    {
+      "id": "observe.media.3",
+      "method": "observe",
+      "axis": "media",
+      "score": 3
+    },
+    {
+      "id": "observe.media.4",
+      "method": "observe",
+      "axis": "media",
+      "score": 4
+    },
+    {
+      "id": "observe.media.5",
+      "method": "observe",
+      "axis": "media",
+      "score": 5
+    },
+    {
+      "id": "observe.reasoning.1",
+      "method": "observe",
+      "axis": "reasoning",
+      "score": 1
+    },
+    {
+      "id": "observe.reasoning.2",
+      "method": "observe",
+      "axis": "reasoning",
+      "score": 2
+    },
+    {
+      "id": "observe.reasoning.3",
+      "method": "observe",
+      "axis": "reasoning",
+      "score": 3
+    },
+    {
+      "id": "observe.reasoning.4",
+      "method": "observe",
+      "axis": "reasoning",
+      "score": 4
+    },
+    {
+      "id": "observe.reasoning.5",
+      "method": "observe",
+      "axis": "reasoning",
+      "score": 5
+    },
+    {
+      "id": "infer.lead.1",
+      "method": "infer",
+      "axis": "lead",
+      "score": 1
+    },
+    {
+      "id": "infer.lead.2",
+      "method": "infer",
+      "axis": "lead",
+      "score": 2
+    },
+    {
+      "id": "infer.lead.3",
+      "method": "infer",
+      "axis": "lead",
+      "score": 3
+    },
+    {
+      "id": "infer.lead.4",
+      "method": "infer",
+      "axis": "lead",
+      "score": 4
+    },
+    {
+      "id": "infer.lead.5",
+      "method": "infer",
+      "axis": "lead",
+      "score": 5
+    },
+    {
+      "id": "infer.team.1",
+      "method": "infer",
+      "axis": "team",
+      "score": 1
+    },
+    {
+      "id": "infer.team.2",
+      "method": "infer",
+      "axis": "team",
+      "score": 2
+    },
+    {
+      "id": "infer.team.3",
+      "method": "infer",
+      "axis": "team",
+      "score": 3
+    },
+    {
+      "id": "infer.team.4",
+      "method": "infer",
+      "axis": "team",
+      "score": 4
+    },
+    {
+      "id": "infer.team.5",
+      "method": "infer",
+      "axis": "team",
+      "score": 5
+    },
+    {
+      "id": "infer.craft.1",
+      "method": "infer",
+      "axis": "craft",
+      "score": 1
+    },
+    {
+      "id": "infer.craft.2",
+      "method": "infer",
+      "axis": "craft",
+      "score": 2
+    },
+    {
+      "id": "infer.craft.3",
+      "method": "infer",
+      "axis": "craft",
+      "score": 3
+    },
+    {
+      "id": "infer.craft.4",
+      "method": "infer",
+      "axis": "craft",
+      "score": 4
+    },
+    {
+      "id": "infer.craft.5",
+      "method": "infer",
+      "axis": "craft",
+      "score": 5
+    },
+    {
+      "id": "infer.execute.1",
+      "method": "infer",
+      "axis": "execute",
+      "score": 1
+    },
+    {
+      "id": "infer.execute.2",
+      "method": "infer",
+      "axis": "execute",
+      "score": 2
+    },
+    {
+      "id": "infer.execute.3",
+      "method": "infer",
+      "axis": "execute",
+      "score": 3
+    },
+    {
+      "id": "infer.execute.4",
+      "method": "infer",
+      "axis": "execute",
+      "score": 4
+    },
+    {
+      "id": "infer.execute.5",
+      "method": "infer",
+      "axis": "execute",
+      "score": 5
+    },
+    {
+      "id": "infer.mentor.1",
+      "method": "infer",
+      "axis": "mentor",
+      "score": 1
+    },
+    {
+      "id": "infer.mentor.2",
+      "method": "infer",
+      "axis": "mentor",
+      "score": 2
+    },
+    {
+      "id": "infer.mentor.3",
+      "method": "infer",
+      "axis": "mentor",
+      "score": 3
+    },
+    {
+      "id": "infer.mentor.4",
+      "method": "infer",
+      "axis": "mentor",
+      "score": 4
+    },
+    {
+      "id": "infer.mentor.5",
+      "method": "infer",
+      "axis": "mentor",
+      "score": 5
+    },
+    {
+      "id": "infer.adaptive.1",
+      "method": "infer",
+      "axis": "adaptive",
+      "score": 1
+    },
+    {
+      "id": "infer.adaptive.2",
+      "method": "infer",
+      "axis": "adaptive",
+      "score": 2
+    },
+    {
+      "id": "infer.adaptive.3",
+      "method": "infer",
+      "axis": "adaptive",
+      "score": 3
+    },
+    {
+      "id": "infer.adaptive.4",
+      "method": "infer",
+      "axis": "adaptive",
+      "score": 4
+    },
+    {
+      "id": "infer.adaptive.5",
+      "method": "infer",
+      "axis": "adaptive",
+      "score": 5
+    },
+    {
+      "id": "infer.mediate.1",
+      "method": "infer",
+      "axis": "mediate",
+      "score": 1
+    },
+    {
+      "id": "infer.mediate.2",
+      "method": "infer",
+      "axis": "mediate",
+      "score": 2
+    },
+    {
+      "id": "infer.mediate.3",
+      "method": "infer",
+      "axis": "mediate",
+      "score": 3
+    },
+    {
+      "id": "infer.mediate.4",
+      "method": "infer",
+      "axis": "mediate",
+      "score": 4
+    },
+    {
+      "id": "infer.mediate.5",
+      "method": "infer",
+      "axis": "mediate",
+      "score": 5
+    },
+    {
+      "id": "infer.social.1",
+      "method": "infer",
+      "axis": "social",
+      "score": 1
+    },
+    {
+      "id": "infer.social.2",
+      "method": "infer",
+      "axis": "social",
+      "score": 2
+    },
+    {
+      "id": "infer.social.3",
+      "method": "infer",
+      "axis": "social",
+      "score": 3
+    },
+    {
+      "id": "infer.social.4",
+      "method": "infer",
+      "axis": "social",
+      "score": 4
+    },
+    {
+      "id": "infer.social.5",
+      "method": "infer",
+      "axis": "social",
+      "score": 5
+    },
+    {
+      "id": "infer.warmth.1",
+      "method": "infer",
+      "axis": "warmth",
+      "score": 1
+    },
+    {
+      "id": "infer.warmth.2",
+      "method": "infer",
+      "axis": "warmth",
+      "score": 2
+    },
+    {
+      "id": "infer.warmth.3",
+      "method": "infer",
+      "axis": "warmth",
+      "score": 3
+    },
+    {
+      "id": "infer.warmth.4",
+      "method": "infer",
+      "axis": "warmth",
+      "score": 4
+    },
+    {
+      "id": "infer.warmth.5",
+      "method": "infer",
+      "axis": "warmth",
+      "score": 5
+    },
+    {
+      "id": "infer.order.1",
+      "method": "infer",
+      "axis": "order",
+      "score": 1
+    },
+    {
+      "id": "infer.order.2",
+      "method": "infer",
+      "axis": "order",
+      "score": 2
+    },
+    {
+      "id": "infer.order.3",
+      "method": "infer",
+      "axis": "order",
+      "score": 3
+    },
+    {
+      "id": "infer.order.4",
+      "method": "infer",
+      "axis": "order",
+      "score": 4
+    },
+    {
+      "id": "infer.order.5",
+      "method": "infer",
+      "axis": "order",
+      "score": 5
+    },
+    {
+      "id": "infer.steady.1",
+      "method": "infer",
+      "axis": "steady",
+      "score": 1
+    },
+    {
+      "id": "infer.steady.2",
+      "method": "infer",
+      "axis": "steady",
+      "score": 2
+    },
+    {
+      "id": "infer.steady.3",
+      "method": "infer",
+      "axis": "steady",
+      "score": 3
+    },
+    {
+      "id": "infer.steady.4",
+      "method": "infer",
+      "axis": "steady",
+      "score": 4
+    },
+    {
+      "id": "infer.steady.5",
+      "method": "infer",
+      "axis": "steady",
+      "score": 5
+    },
+    {
+      "id": "infer.open.1",
+      "method": "infer",
+      "axis": "open",
+      "score": 1
+    },
+    {
+      "id": "infer.open.2",
+      "method": "infer",
+      "axis": "open",
+      "score": 2
+    },
+    {
+      "id": "infer.open.3",
+      "method": "infer",
+      "axis": "open",
+      "score": 3
+    },
+    {
+      "id": "infer.open.4",
+      "method": "infer",
+      "axis": "open",
+      "score": 4
+    },
+    {
+      "id": "infer.open.5",
+      "method": "infer",
+      "axis": "open",
+      "score": 5
+    },
+    {
+      "id": "infer.practical.1",
+      "method": "infer",
+      "axis": "practical",
+      "score": 1
+    },
+    {
+      "id": "infer.practical.2",
+      "method": "infer",
+      "axis": "practical",
+      "score": 2
+    },
+    {
+      "id": "infer.practical.3",
+      "method": "infer",
+      "axis": "practical",
+      "score": 3
+    },
+    {
+      "id": "infer.practical.4",
+      "method": "infer",
+      "axis": "practical",
+      "score": 4
+    },
+    {
+      "id": "infer.practical.5",
+      "method": "infer",
+      "axis": "practical",
+      "score": 5
+    },
+    {
+      "id": "infer.inquiry.1",
+      "method": "infer",
+      "axis": "inquiry",
+      "score": 1
+    },
+    {
+      "id": "infer.inquiry.2",
+      "method": "infer",
+      "axis": "inquiry",
+      "score": 2
+    },
+    {
+      "id": "infer.inquiry.3",
+      "method": "infer",
+      "axis": "inquiry",
+      "score": 3
+    },
+    {
+      "id": "infer.inquiry.4",
+      "method": "infer",
+      "axis": "inquiry",
+      "score": 4
+    },
+    {
+      "id": "infer.inquiry.5",
+      "method": "infer",
+      "axis": "inquiry",
+      "score": 5
+    },
+    {
+      "id": "infer.creative.1",
+      "method": "infer",
+      "axis": "creative",
+      "score": 1
+    },
+    {
+      "id": "infer.creative.2",
+      "method": "infer",
+      "axis": "creative",
+      "score": 2
+    },
+    {
+      "id": "infer.creative.3",
+      "method": "infer",
+      "axis": "creative",
+      "score": 3
+    },
+    {
+      "id": "infer.creative.4",
+      "method": "infer",
+      "axis": "creative",
+      "score": 4
+    },
+    {
+      "id": "infer.creative.5",
+      "method": "infer",
+      "axis": "creative",
+      "score": 5
+    },
+    {
+      "id": "infer.helping.1",
+      "method": "infer",
+      "axis": "helping",
+      "score": 1
+    },
+    {
+      "id": "infer.helping.2",
+      "method": "infer",
+      "axis": "helping",
+      "score": 2
+    },
+    {
+      "id": "infer.helping.3",
+      "method": "infer",
+      "axis": "helping",
+      "score": 3
+    },
+    {
+      "id": "infer.helping.4",
+      "method": "infer",
+      "axis": "helping",
+      "score": 4
+    },
+    {
+      "id": "infer.helping.5",
+      "method": "infer",
+      "axis": "helping",
+      "score": 5
+    },
+    {
+      "id": "infer.enterprise.1",
+      "method": "infer",
+      "axis": "enterprise",
+      "score": 1
+    },
+    {
+      "id": "infer.enterprise.2",
+      "method": "infer",
+      "axis": "enterprise",
+      "score": 2
+    },
+    {
+      "id": "infer.enterprise.3",
+      "method": "infer",
+      "axis": "enterprise",
+      "score": 3
+    },
+    {
+      "id": "infer.enterprise.4",
+      "method": "infer",
+      "axis": "enterprise",
+      "score": 4
+    },
+    {
+      "id": "infer.enterprise.5",
+      "method": "infer",
+      "axis": "enterprise",
+      "score": 5
+    },
+    {
+      "id": "infer.systems.1",
+      "method": "infer",
+      "axis": "systems",
+      "score": 1
+    },
+    {
+      "id": "infer.systems.2",
+      "method": "infer",
+      "axis": "systems",
+      "score": 2
+    },
+    {
+      "id": "infer.systems.3",
+      "method": "infer",
+      "axis": "systems",
+      "score": 3
+    },
+    {
+      "id": "infer.systems.4",
+      "method": "infer",
+      "axis": "systems",
+      "score": 4
+    },
+    {
+      "id": "infer.systems.5",
+      "method": "infer",
+      "axis": "systems",
+      "score": 5
+    },
+    {
+      "id": "infer.movement.1",
+      "method": "infer",
+      "axis": "movement",
+      "score": 1
+    },
+    {
+      "id": "infer.movement.2",
+      "method": "infer",
+      "axis": "movement",
+      "score": 2
+    },
+    {
+      "id": "infer.movement.3",
+      "method": "infer",
+      "axis": "movement",
+      "score": 3
+    },
+    {
+      "id": "infer.movement.4",
+      "method": "infer",
+      "axis": "movement",
+      "score": 4
+    },
+    {
+      "id": "infer.movement.5",
+      "method": "infer",
+      "axis": "movement",
+      "score": 5
+    },
+    {
+      "id": "infer.nature.1",
+      "method": "infer",
+      "axis": "nature",
+      "score": 1
+    },
+    {
+      "id": "infer.nature.2",
+      "method": "infer",
+      "axis": "nature",
+      "score": 2
+    },
+    {
+      "id": "infer.nature.3",
+      "method": "infer",
+      "axis": "nature",
+      "score": 3
+    },
+    {
+      "id": "infer.nature.4",
+      "method": "infer",
+      "axis": "nature",
+      "score": 4
+    },
+    {
+      "id": "infer.nature.5",
+      "method": "infer",
+      "axis": "nature",
+      "score": 5
+    },
+    {
+      "id": "infer.travel.1",
+      "method": "infer",
+      "axis": "travel",
+      "score": 1
+    },
+    {
+      "id": "infer.travel.2",
+      "method": "infer",
+      "axis": "travel",
+      "score": 2
+    },
+    {
+      "id": "infer.travel.3",
+      "method": "infer",
+      "axis": "travel",
+      "score": 3
+    },
+    {
+      "id": "infer.travel.4",
+      "method": "infer",
+      "axis": "travel",
+      "score": 4
+    },
+    {
+      "id": "infer.travel.5",
+      "method": "infer",
+      "axis": "travel",
+      "score": 5
+    },
+    {
+      "id": "infer.initiative.1",
+      "method": "infer",
+      "axis": "initiative",
+      "score": 1
+    },
+    {
+      "id": "infer.initiative.2",
+      "method": "infer",
+      "axis": "initiative",
+      "score": 2
+    },
+    {
+      "id": "infer.initiative.3",
+      "method": "infer",
+      "axis": "initiative",
+      "score": 3
+    },
+    {
+      "id": "infer.initiative.4",
+      "method": "infer",
+      "axis": "initiative",
+      "score": 4
+    },
+    {
+      "id": "infer.initiative.5",
+      "method": "infer",
+      "axis": "initiative",
+      "score": 5
+    },
+    {
+      "id": "infer.risk.1",
+      "method": "infer",
+      "axis": "risk",
+      "score": 1
+    },
+    {
+      "id": "infer.risk.2",
+      "method": "infer",
+      "axis": "risk",
+      "score": 2
+    },
+    {
+      "id": "infer.risk.3",
+      "method": "infer",
+      "axis": "risk",
+      "score": 3
+    },
+    {
+      "id": "infer.risk.4",
+      "method": "infer",
+      "axis": "risk",
+      "score": 4
+    },
+    {
+      "id": "infer.risk.5",
+      "method": "infer",
+      "axis": "risk",
+      "score": 5
+    },
+    {
+      "id": "infer.experiment.1",
+      "method": "infer",
+      "axis": "experiment",
+      "score": 1
+    },
+    {
+      "id": "infer.experiment.2",
+      "method": "infer",
+      "axis": "experiment",
+      "score": 2
+    },
+    {
+      "id": "infer.experiment.3",
+      "method": "infer",
+      "axis": "experiment",
+      "score": 3
+    },
+    {
+      "id": "infer.experiment.4",
+      "method": "infer",
+      "axis": "experiment",
+      "score": 4
+    },
+    {
+      "id": "infer.experiment.5",
+      "method": "infer",
+      "axis": "experiment",
+      "score": 5
+    },
+    {
+      "id": "infer.opportunity.1",
+      "method": "infer",
+      "axis": "opportunity",
+      "score": 1
+    },
+    {
+      "id": "infer.opportunity.2",
+      "method": "infer",
+      "axis": "opportunity",
+      "score": 2
+    },
+    {
+      "id": "infer.opportunity.3",
+      "method": "infer",
+      "axis": "opportunity",
+      "score": 3
+    },
+    {
+      "id": "infer.opportunity.4",
+      "method": "infer",
+      "axis": "opportunity",
+      "score": 4
+    },
+    {
+      "id": "infer.opportunity.5",
+      "method": "infer",
+      "axis": "opportunity",
+      "score": 5
+    },
+    {
+      "id": "infer.persist.1",
+      "method": "infer",
+      "axis": "persist",
+      "score": 1
+    },
+    {
+      "id": "infer.persist.2",
+      "method": "infer",
+      "axis": "persist",
+      "score": 2
+    },
+    {
+      "id": "infer.persist.3",
+      "method": "infer",
+      "axis": "persist",
+      "score": 3
+    },
+    {
+      "id": "infer.persist.4",
+      "method": "infer",
+      "axis": "persist",
+      "score": 4
+    },
+    {
+      "id": "infer.persist.5",
+      "method": "infer",
+      "axis": "persist",
+      "score": 5
+    },
+    {
+      "id": "infer.resource.1",
+      "method": "infer",
+      "axis": "resource",
+      "score": 1
+    },
+    {
+      "id": "infer.resource.2",
+      "method": "infer",
+      "axis": "resource",
+      "score": 2
+    },
+    {
+      "id": "infer.resource.3",
+      "method": "infer",
+      "axis": "resource",
+      "score": 3
+    },
+    {
+      "id": "infer.resource.4",
+      "method": "infer",
+      "axis": "resource",
+      "score": 4
+    },
+    {
+      "id": "infer.resource.5",
+      "method": "infer",
+      "axis": "resource",
+      "score": 5
+    },
+    {
+      "id": "infer.sales.1",
+      "method": "infer",
+      "axis": "sales",
+      "score": 1
+    },
+    {
+      "id": "infer.sales.2",
+      "method": "infer",
+      "axis": "sales",
+      "score": 2
+    },
+    {
+      "id": "infer.sales.3",
+      "method": "infer",
+      "axis": "sales",
+      "score": 3
+    },
+    {
+      "id": "infer.sales.4",
+      "method": "infer",
+      "axis": "sales",
+      "score": 4
+    },
+    {
+      "id": "infer.sales.5",
+      "method": "infer",
+      "axis": "sales",
+      "score": 5
+    },
+    {
+      "id": "infer.money.1",
+      "method": "infer",
+      "axis": "money",
+      "score": 1
+    },
+    {
+      "id": "infer.money.2",
+      "method": "infer",
+      "axis": "money",
+      "score": 2
+    },
+    {
+      "id": "infer.money.3",
+      "method": "infer",
+      "axis": "money",
+      "score": 3
+    },
+    {
+      "id": "infer.money.4",
+      "method": "infer",
+      "axis": "money",
+      "score": 4
+    },
+    {
+      "id": "infer.money.5",
+      "method": "infer",
+      "axis": "money",
+      "score": 5
+    },
+    {
+      "id": "infer.people.1",
+      "method": "infer",
+      "axis": "people",
+      "score": 1
+    },
+    {
+      "id": "infer.people.2",
+      "method": "infer",
+      "axis": "people",
+      "score": 2
+    },
+    {
+      "id": "infer.people.3",
+      "method": "infer",
+      "axis": "people",
+      "score": 3
+    },
+    {
+      "id": "infer.people.4",
+      "method": "infer",
+      "axis": "people",
+      "score": 4
+    },
+    {
+      "id": "infer.people.5",
+      "method": "infer",
+      "axis": "people",
+      "score": 5
+    },
+    {
+      "id": "infer.product.1",
+      "method": "infer",
+      "axis": "product",
+      "score": 1
+    },
+    {
+      "id": "infer.product.2",
+      "method": "infer",
+      "axis": "product",
+      "score": 2
+    },
+    {
+      "id": "infer.product.3",
+      "method": "infer",
+      "axis": "product",
+      "score": 3
+    },
+    {
+      "id": "infer.product.4",
+      "method": "infer",
+      "axis": "product",
+      "score": 4
+    },
+    {
+      "id": "infer.product.5",
+      "method": "infer",
+      "axis": "product",
+      "score": 5
+    },
+    {
+      "id": "infer.operations.1",
+      "method": "infer",
+      "axis": "operations",
+      "score": 1
+    },
+    {
+      "id": "infer.operations.2",
+      "method": "infer",
+      "axis": "operations",
+      "score": 2
+    },
+    {
+      "id": "infer.operations.3",
+      "method": "infer",
+      "axis": "operations",
+      "score": 3
+    },
+    {
+      "id": "infer.operations.4",
+      "method": "infer",
+      "axis": "operations",
+      "score": 4
+    },
+    {
+      "id": "infer.operations.5",
+      "method": "infer",
+      "axis": "operations",
+      "score": 5
+    },
+    {
+      "id": "infer.marketing.1",
+      "method": "infer",
+      "axis": "marketing",
+      "score": 1
+    },
+    {
+      "id": "infer.marketing.2",
+      "method": "infer",
+      "axis": "marketing",
+      "score": 2
+    },
+    {
+      "id": "infer.marketing.3",
+      "method": "infer",
+      "axis": "marketing",
+      "score": 3
+    },
+    {
+      "id": "infer.marketing.4",
+      "method": "infer",
+      "axis": "marketing",
+      "score": 4
+    },
+    {
+      "id": "infer.marketing.5",
+      "method": "infer",
+      "axis": "marketing",
+      "score": 5
+    },
+    {
+      "id": "infer.retention.1",
+      "method": "infer",
+      "axis": "retention",
+      "score": 1
+    },
+    {
+      "id": "infer.retention.2",
+      "method": "infer",
+      "axis": "retention",
+      "score": 2
+    },
+    {
+      "id": "infer.retention.3",
+      "method": "infer",
+      "axis": "retention",
+      "score": 3
+    },
+    {
+      "id": "infer.retention.4",
+      "method": "infer",
+      "axis": "retention",
+      "score": 4
+    },
+    {
+      "id": "infer.retention.5",
+      "method": "infer",
+      "axis": "retention",
+      "score": 5
+    },
+    {
+      "id": "infer.autonomy.1",
+      "method": "infer",
+      "axis": "autonomy",
+      "score": 1
+    },
+    {
+      "id": "infer.autonomy.2",
+      "method": "infer",
+      "axis": "autonomy",
+      "score": 2
+    },
+    {
+      "id": "infer.autonomy.3",
+      "method": "infer",
+      "axis": "autonomy",
+      "score": 3
+    },
+    {
+      "id": "infer.autonomy.4",
+      "method": "infer",
+      "axis": "autonomy",
+      "score": 4
+    },
+    {
+      "id": "infer.autonomy.5",
+      "method": "infer",
+      "axis": "autonomy",
+      "score": 5
+    },
+    {
+      "id": "infer.care.1",
+      "method": "infer",
+      "axis": "care",
+      "score": 1
+    },
+    {
+      "id": "infer.care.2",
+      "method": "infer",
+      "axis": "care",
+      "score": 2
+    },
+    {
+      "id": "infer.care.3",
+      "method": "infer",
+      "axis": "care",
+      "score": 3
+    },
+    {
+      "id": "infer.care.4",
+      "method": "infer",
+      "axis": "care",
+      "score": 4
+    },
+    {
+      "id": "infer.care.5",
+      "method": "infer",
+      "axis": "care",
+      "score": 5
+    },
+    {
+      "id": "infer.fairness.1",
+      "method": "infer",
+      "axis": "fairness",
+      "score": 1
+    },
+    {
+      "id": "infer.fairness.2",
+      "method": "infer",
+      "axis": "fairness",
+      "score": 2
+    },
+    {
+      "id": "infer.fairness.3",
+      "method": "infer",
+      "axis": "fairness",
+      "score": 3
+    },
+    {
+      "id": "infer.fairness.4",
+      "method": "infer",
+      "axis": "fairness",
+      "score": 4
+    },
+    {
+      "id": "infer.fairness.5",
+      "method": "infer",
+      "axis": "fairness",
+      "score": 5
+    },
+    {
+      "id": "infer.security.1",
+      "method": "infer",
+      "axis": "security",
+      "score": 1
+    },
+    {
+      "id": "infer.security.2",
+      "method": "infer",
+      "axis": "security",
+      "score": 2
+    },
+    {
+      "id": "infer.security.3",
+      "method": "infer",
+      "axis": "security",
+      "score": 3
+    },
+    {
+      "id": "infer.security.4",
+      "method": "infer",
+      "axis": "security",
+      "score": 4
+    },
+    {
+      "id": "infer.security.5",
+      "method": "infer",
+      "axis": "security",
+      "score": 5
+    },
+    {
+      "id": "infer.achievement.1",
+      "method": "infer",
+      "axis": "achievement",
+      "score": 1
+    },
+    {
+      "id": "infer.achievement.2",
+      "method": "infer",
+      "axis": "achievement",
+      "score": 2
+    },
+    {
+      "id": "infer.achievement.3",
+      "method": "infer",
+      "axis": "achievement",
+      "score": 3
+    },
+    {
+      "id": "infer.achievement.4",
+      "method": "infer",
+      "axis": "achievement",
+      "score": 4
+    },
+    {
+      "id": "infer.achievement.5",
+      "method": "infer",
+      "axis": "achievement",
+      "score": 5
+    },
+    {
+      "id": "infer.purpose.1",
+      "method": "infer",
+      "axis": "purpose",
+      "score": 1
+    },
+    {
+      "id": "infer.purpose.2",
+      "method": "infer",
+      "axis": "purpose",
+      "score": 2
+    },
+    {
+      "id": "infer.purpose.3",
+      "method": "infer",
+      "axis": "purpose",
+      "score": 3
+    },
+    {
+      "id": "infer.purpose.4",
+      "method": "infer",
+      "axis": "purpose",
+      "score": 4
+    },
+    {
+      "id": "infer.purpose.5",
+      "method": "infer",
+      "axis": "purpose",
+      "score": 5
+    },
+    {
+      "id": "infer.agency.1",
+      "method": "infer",
+      "axis": "agency",
+      "score": 1
+    },
+    {
+      "id": "infer.agency.2",
+      "method": "infer",
+      "axis": "agency",
+      "score": 2
+    },
+    {
+      "id": "infer.agency.3",
+      "method": "infer",
+      "axis": "agency",
+      "score": 3
+    },
+    {
+      "id": "infer.agency.4",
+      "method": "infer",
+      "axis": "agency",
+      "score": 4
+    },
+    {
+      "id": "infer.agency.5",
+      "method": "infer",
+      "axis": "agency",
+      "score": 5
+    },
+    {
+      "id": "infer.trust.1",
+      "method": "infer",
+      "axis": "trust",
+      "score": 1
+    },
+    {
+      "id": "infer.trust.2",
+      "method": "infer",
+      "axis": "trust",
+      "score": 2
+    },
+    {
+      "id": "infer.trust.3",
+      "method": "infer",
+      "axis": "trust",
+      "score": 3
+    },
+    {
+      "id": "infer.trust.4",
+      "method": "infer",
+      "axis": "trust",
+      "score": 4
+    },
+    {
+      "id": "infer.trust.5",
+      "method": "infer",
+      "axis": "trust",
+      "score": 5
+    },
+    {
+      "id": "infer.optimism.1",
+      "method": "infer",
+      "axis": "optimism",
+      "score": 1
+    },
+    {
+      "id": "infer.optimism.2",
+      "method": "infer",
+      "axis": "optimism",
+      "score": 2
+    },
+    {
+      "id": "infer.optimism.3",
+      "method": "infer",
+      "axis": "optimism",
+      "score": 3
+    },
+    {
+      "id": "infer.optimism.4",
+      "method": "infer",
+      "axis": "optimism",
+      "score": 4
+    },
+    {
+      "id": "infer.optimism.5",
+      "method": "infer",
+      "axis": "optimism",
+      "score": 5
+    },
+    {
+      "id": "infer.perspective.1",
+      "method": "infer",
+      "axis": "perspective",
+      "score": 1
+    },
+    {
+      "id": "infer.perspective.2",
+      "method": "infer",
+      "axis": "perspective",
+      "score": 2
+    },
+    {
+      "id": "infer.perspective.3",
+      "method": "infer",
+      "axis": "perspective",
+      "score": 3
+    },
+    {
+      "id": "infer.perspective.4",
+      "method": "infer",
+      "axis": "perspective",
+      "score": 4
+    },
+    {
+      "id": "infer.perspective.5",
+      "method": "infer",
+      "axis": "perspective",
+      "score": 5
+    },
+    {
+      "id": "infer.community.1",
+      "method": "infer",
+      "axis": "community",
+      "score": 1
+    },
+    {
+      "id": "infer.community.2",
+      "method": "infer",
+      "axis": "community",
+      "score": 2
+    },
+    {
+      "id": "infer.community.3",
+      "method": "infer",
+      "axis": "community",
+      "score": 3
+    },
+    {
+      "id": "infer.community.4",
+      "method": "infer",
+      "axis": "community",
+      "score": 4
+    },
+    {
+      "id": "infer.community.5",
+      "method": "infer",
+      "axis": "community",
+      "score": 5
+    },
+    {
+      "id": "infer.horizon.1",
+      "method": "infer",
+      "axis": "horizon",
+      "score": 1
+    },
+    {
+      "id": "infer.horizon.2",
+      "method": "infer",
+      "axis": "horizon",
+      "score": 2
+    },
+    {
+      "id": "infer.horizon.3",
+      "method": "infer",
+      "axis": "horizon",
+      "score": 3
+    },
+    {
+      "id": "infer.horizon.4",
+      "method": "infer",
+      "axis": "horizon",
+      "score": 4
+    },
+    {
+      "id": "infer.horizon.5",
+      "method": "infer",
+      "axis": "horizon",
+      "score": 5
+    },
+    {
+      "id": "infer.reading.1",
+      "method": "infer",
+      "axis": "reading",
+      "score": 1
+    },
+    {
+      "id": "infer.reading.2",
+      "method": "infer",
+      "axis": "reading",
+      "score": 2
+    },
+    {
+      "id": "infer.reading.3",
+      "method": "infer",
+      "axis": "reading",
+      "score": 3
+    },
+    {
+      "id": "infer.reading.4",
+      "method": "infer",
+      "axis": "reading",
+      "score": 4
+    },
+    {
+      "id": "infer.reading.5",
+      "method": "infer",
+      "axis": "reading",
+      "score": 5
+    },
+    {
+      "id": "infer.arts.1",
+      "method": "infer",
+      "axis": "arts",
+      "score": 1
+    },
+    {
+      "id": "infer.arts.2",
+      "method": "infer",
+      "axis": "arts",
+      "score": 2
+    },
+    {
+      "id": "infer.arts.3",
+      "method": "infer",
+      "axis": "arts",
+      "score": 3
+    },
+    {
+      "id": "infer.arts.4",
+      "method": "infer",
+      "axis": "arts",
+      "score": 4
+    },
+    {
+      "id": "infer.arts.5",
+      "method": "infer",
+      "axis": "arts",
+      "score": 5
+    },
+    {
+      "id": "infer.science.1",
+      "method": "infer",
+      "axis": "science",
+      "score": 1
+    },
+    {
+      "id": "infer.science.2",
+      "method": "infer",
+      "axis": "science",
+      "score": 2
+    },
+    {
+      "id": "infer.science.3",
+      "method": "infer",
+      "axis": "science",
+      "score": 3
+    },
+    {
+      "id": "infer.science.4",
+      "method": "infer",
+      "axis": "science",
+      "score": 4
+    },
+    {
+      "id": "infer.science.5",
+      "method": "infer",
+      "axis": "science",
+      "score": 5
+    },
+    {
+      "id": "infer.humanities.1",
+      "method": "infer",
+      "axis": "humanities",
+      "score": 1
+    },
+    {
+      "id": "infer.humanities.2",
+      "method": "infer",
+      "axis": "humanities",
+      "score": 2
+    },
+    {
+      "id": "infer.humanities.3",
+      "method": "infer",
+      "axis": "humanities",
+      "score": 3
+    },
+    {
+      "id": "infer.humanities.4",
+      "method": "infer",
+      "axis": "humanities",
+      "score": 4
+    },
+    {
+      "id": "infer.humanities.5",
+      "method": "infer",
+      "axis": "humanities",
+      "score": 5
+    },
+    {
+      "id": "infer.learning.1",
+      "method": "infer",
+      "axis": "learning",
+      "score": 1
+    },
+    {
+      "id": "infer.learning.2",
+      "method": "infer",
+      "axis": "learning",
+      "score": 2
+    },
+    {
+      "id": "infer.learning.3",
+      "method": "infer",
+      "axis": "learning",
+      "score": 3
+    },
+    {
+      "id": "infer.learning.4",
+      "method": "infer",
+      "axis": "learning",
+      "score": 4
+    },
+    {
+      "id": "infer.learning.5",
+      "method": "infer",
+      "axis": "learning",
+      "score": 5
+    },
+    {
+      "id": "infer.languages.1",
+      "method": "infer",
+      "axis": "languages",
+      "score": 1
+    },
+    {
+      "id": "infer.languages.2",
+      "method": "infer",
+      "axis": "languages",
+      "score": 2
+    },
+    {
+      "id": "infer.languages.3",
+      "method": "infer",
+      "axis": "languages",
+      "score": 3
+    },
+    {
+      "id": "infer.languages.4",
+      "method": "infer",
+      "axis": "languages",
+      "score": 4
+    },
+    {
+      "id": "infer.languages.5",
+      "method": "infer",
+      "axis": "languages",
+      "score": 5
+    },
+    {
+      "id": "infer.media.1",
+      "method": "infer",
+      "axis": "media",
+      "score": 1
+    },
+    {
+      "id": "infer.media.2",
+      "method": "infer",
+      "axis": "media",
+      "score": 2
+    },
+    {
+      "id": "infer.media.3",
+      "method": "infer",
+      "axis": "media",
+      "score": 3
+    },
+    {
+      "id": "infer.media.4",
+      "method": "infer",
+      "axis": "media",
+      "score": 4
+    },
+    {
+      "id": "infer.media.5",
+      "method": "infer",
+      "axis": "media",
+      "score": 5
+    },
+    {
+      "id": "infer.reasoning.1",
+      "method": "infer",
+      "axis": "reasoning",
+      "score": 1
+    },
+    {
+      "id": "infer.reasoning.2",
+      "method": "infer",
+      "axis": "reasoning",
+      "score": 2
+    },
+    {
+      "id": "infer.reasoning.3",
+      "method": "infer",
+      "axis": "reasoning",
+      "score": 3
+    },
+    {
+      "id": "infer.reasoning.4",
+      "method": "infer",
+      "axis": "reasoning",
+      "score": 4
+    },
+    {
+      "id": "infer.reasoning.5",
+      "method": "infer",
+      "axis": "reasoning",
+      "score": 5
+    }
+  ],
+  "actions": [
+    "action.continue",
+    "action.switch",
+    "action.resume"
+  ],
+  "statuses": [
+    "status.answered",
+    "status.declined"
+  ],
+  "issues": {
+    "to": "Which node should it point to?",
+    "from": "Which node should it start at?",
+    "which": "Which one?",
+    "target": "Which object do you mean?",
+    "name": "What name should I use?",
+    "data": "What labels and values should I plot?"
+  },
+  "knowledge": [
+    {
+      "id": "knowledge.language.kb.legs.out",
+      "source": "knowledge.language",
+      "field": "kb.legs",
+      "direction": "direction.out",
+      "kind": "k.animals.animal",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.language.kb.legs.in",
+      "source": "knowledge.language",
+      "field": "kb.legs",
+      "direction": "direction.in",
+      "kind": "k.animals.animal",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.language.kb.legs.value",
+      "source": "knowledge.language",
+      "field": "kb.legs",
+      "direction": "direction.value",
+      "kind": "k.animals.animal",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.language.kb.eats.out",
+      "source": "knowledge.language",
+      "field": "kb.eats",
+      "direction": "direction.out",
+      "kind": "k.animals.animal",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.language.kb.eats.in",
+      "source": "knowledge.language",
+      "field": "kb.eats",
+      "direction": "direction.in",
+      "kind": "k.animals.animal",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.language.kb.eats.value",
+      "source": "knowledge.language",
+      "field": "kb.eats",
+      "direction": "direction.value",
+      "kind": "k.animals.animal",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.language.kb.habitat.out",
+      "source": "knowledge.language",
+      "field": "kb.habitat",
+      "direction": "direction.out",
+      "kind": "k.animals.animal",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.language.kb.habitat.in",
+      "source": "knowledge.language",
+      "field": "kb.habitat",
+      "direction": "direction.in",
+      "kind": "k.animals.animal",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.language.kb.habitat.value",
+      "source": "knowledge.language",
+      "field": "kb.habitat",
+      "direction": "direction.value",
+      "kind": "k.animals.animal",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.language.kb.sound.out",
+      "source": "knowledge.language",
+      "field": "kb.sound",
+      "direction": "direction.out",
+      "kind": "k.animals.animal",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.language.kb.sound.in",
+      "source": "knowledge.language",
+      "field": "kb.sound",
+      "direction": "direction.in",
+      "kind": "k.animals.animal",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.language.kb.sound.value",
+      "source": "knowledge.language",
+      "field": "kb.sound",
+      "direction": "direction.value",
+      "kind": "k.animals.animal",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.language.kb.baby.out",
+      "source": "knowledge.language",
+      "field": "kb.baby",
+      "direction": "direction.out",
+      "kind": "k.animals.animal",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.language.kb.baby.in",
+      "source": "knowledge.language",
+      "field": "kb.baby",
+      "direction": "direction.in",
+      "kind": "k.animals.animal",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.language.kb.baby.value",
+      "source": "knowledge.language",
+      "field": "kb.baby",
+      "direction": "direction.value",
+      "kind": "k.animals.animal",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.language.kb.population.out",
+      "source": "knowledge.language",
+      "field": "kb.population",
+      "direction": "direction.out",
+      "kind": "k.geo.country",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.language.kb.population.in",
+      "source": "knowledge.language",
+      "field": "kb.population",
+      "direction": "direction.in",
+      "kind": "k.geo.country",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.language.kb.population.value",
+      "source": "knowledge.language",
+      "field": "kb.population",
+      "direction": "direction.value",
+      "kind": "k.geo.country",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.language.kb.capital.out",
+      "source": "knowledge.language",
+      "field": "kb.capital",
+      "direction": "direction.out",
+      "kind": "k.geo.country",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.language.kb.capital.in",
+      "source": "knowledge.language",
+      "field": "kb.capital",
+      "direction": "direction.in",
+      "kind": "k.geo.country",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.language.kb.capital.value",
+      "source": "knowledge.language",
+      "field": "kb.capital",
+      "direction": "direction.value",
+      "kind": "k.geo.country",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.language.kb.country.out",
+      "source": "knowledge.language",
+      "field": "kb.country",
+      "direction": "direction.out",
+      "kind": "k.geo.city",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.language.kb.country.in",
+      "source": "knowledge.language",
+      "field": "kb.country",
+      "direction": "direction.in",
+      "kind": "k.geo.city",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.language.kb.country.value",
+      "source": "knowledge.language",
+      "field": "kb.country",
+      "direction": "direction.value",
+      "kind": "k.geo.city",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.language.kb.next.out",
+      "source": "knowledge.language",
+      "field": "kb.next",
+      "direction": "direction.out",
+      "kind": "k.time.weekday",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.language.kb.next.in",
+      "source": "knowledge.language",
+      "field": "kb.next",
+      "direction": "direction.in",
+      "kind": "k.time.weekday",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.language.kb.next.value",
+      "source": "knowledge.language",
+      "field": "kb.next",
+      "direction": "direction.value",
+      "kind": "k.time.weekday",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.basics.kb.legs.out",
+      "source": "knowledge.basics",
+      "field": "kb.legs",
+      "direction": "direction.out",
+      "kind": "k.animals.animal",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.basics.kb.legs.in",
+      "source": "knowledge.basics",
+      "field": "kb.legs",
+      "direction": "direction.in",
+      "kind": "k.animals.animal",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.basics.kb.legs.value",
+      "source": "knowledge.basics",
+      "field": "kb.legs",
+      "direction": "direction.value",
+      "kind": "k.animals.animal",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.basics.kb.eats.out",
+      "source": "knowledge.basics",
+      "field": "kb.eats",
+      "direction": "direction.out",
+      "kind": "k.animals.animal",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.basics.kb.eats.in",
+      "source": "knowledge.basics",
+      "field": "kb.eats",
+      "direction": "direction.in",
+      "kind": "k.animals.animal",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.basics.kb.eats.value",
+      "source": "knowledge.basics",
+      "field": "kb.eats",
+      "direction": "direction.value",
+      "kind": "k.animals.animal",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.basics.kb.habitat.out",
+      "source": "knowledge.basics",
+      "field": "kb.habitat",
+      "direction": "direction.out",
+      "kind": "k.animals.animal",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.basics.kb.habitat.in",
+      "source": "knowledge.basics",
+      "field": "kb.habitat",
+      "direction": "direction.in",
+      "kind": "k.animals.animal",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.basics.kb.habitat.value",
+      "source": "knowledge.basics",
+      "field": "kb.habitat",
+      "direction": "direction.value",
+      "kind": "k.animals.animal",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.basics.kb.sound.out",
+      "source": "knowledge.basics",
+      "field": "kb.sound",
+      "direction": "direction.out",
+      "kind": "k.animals.animal",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.basics.kb.sound.in",
+      "source": "knowledge.basics",
+      "field": "kb.sound",
+      "direction": "direction.in",
+      "kind": "k.animals.animal",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.basics.kb.sound.value",
+      "source": "knowledge.basics",
+      "field": "kb.sound",
+      "direction": "direction.value",
+      "kind": "k.animals.animal",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.basics.kb.baby.out",
+      "source": "knowledge.basics",
+      "field": "kb.baby",
+      "direction": "direction.out",
+      "kind": "k.animals.animal",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.basics.kb.baby.in",
+      "source": "knowledge.basics",
+      "field": "kb.baby",
+      "direction": "direction.in",
+      "kind": "k.animals.animal",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.basics.kb.baby.value",
+      "source": "knowledge.basics",
+      "field": "kb.baby",
+      "direction": "direction.value",
+      "kind": "k.animals.animal",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.basics.kb.population.out",
+      "source": "knowledge.basics",
+      "field": "kb.population",
+      "direction": "direction.out",
+      "kind": "k.geo.country",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.basics.kb.population.in",
+      "source": "knowledge.basics",
+      "field": "kb.population",
+      "direction": "direction.in",
+      "kind": "k.geo.country",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.basics.kb.population.value",
+      "source": "knowledge.basics",
+      "field": "kb.population",
+      "direction": "direction.value",
+      "kind": "k.geo.country",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.basics.kb.capital.out",
+      "source": "knowledge.basics",
+      "field": "kb.capital",
+      "direction": "direction.out",
+      "kind": "k.geo.country",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.basics.kb.capital.in",
+      "source": "knowledge.basics",
+      "field": "kb.capital",
+      "direction": "direction.in",
+      "kind": "k.geo.country",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.basics.kb.capital.value",
+      "source": "knowledge.basics",
+      "field": "kb.capital",
+      "direction": "direction.value",
+      "kind": "k.geo.country",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.basics.kb.country.out",
+      "source": "knowledge.basics",
+      "field": "kb.country",
+      "direction": "direction.out",
+      "kind": "k.geo.city",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.basics.kb.country.in",
+      "source": "knowledge.basics",
+      "field": "kb.country",
+      "direction": "direction.in",
+      "kind": "k.geo.city",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.basics.kb.country.value",
+      "source": "knowledge.basics",
+      "field": "kb.country",
+      "direction": "direction.value",
+      "kind": "k.geo.city",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.basics.kb.next.out",
+      "source": "knowledge.basics",
+      "field": "kb.next",
+      "direction": "direction.out",
+      "kind": "k.time.weekday",
+      "supportedDirection": true,
+      "relevantSource": true
+    },
+    {
+      "id": "knowledge.basics.kb.next.in",
+      "source": "knowledge.basics",
+      "field": "kb.next",
+      "direction": "direction.in",
+      "kind": "k.time.weekday",
+      "supportedDirection": false,
+      "relevantSource": true
+    },
+    {
+      "id": "knowledge.basics.kb.next.value",
+      "source": "knowledge.basics",
+      "field": "kb.next",
+      "direction": "direction.value",
+      "kind": "k.time.weekday",
+      "supportedDirection": false,
+      "relevantSource": true
+    },
+    {
+      "id": "knowledge.general.kb.legs.out",
+      "source": "knowledge.general",
+      "field": "kb.legs",
+      "direction": "direction.out",
+      "kind": "k.animals.animal",
+      "supportedDirection": false,
+      "relevantSource": true
+    },
+    {
+      "id": "knowledge.general.kb.legs.in",
+      "source": "knowledge.general",
+      "field": "kb.legs",
+      "direction": "direction.in",
+      "kind": "k.animals.animal",
+      "supportedDirection": false,
+      "relevantSource": true
+    },
+    {
+      "id": "knowledge.general.kb.legs.value",
+      "source": "knowledge.general",
+      "field": "kb.legs",
+      "direction": "direction.value",
+      "kind": "k.animals.animal",
+      "supportedDirection": true,
+      "relevantSource": true
+    },
+    {
+      "id": "knowledge.general.kb.eats.out",
+      "source": "knowledge.general",
+      "field": "kb.eats",
+      "direction": "direction.out",
+      "kind": "k.animals.animal",
+      "supportedDirection": true,
+      "relevantSource": true
+    },
+    {
+      "id": "knowledge.general.kb.eats.in",
+      "source": "knowledge.general",
+      "field": "kb.eats",
+      "direction": "direction.in",
+      "kind": "k.animals.animal",
+      "supportedDirection": true,
+      "relevantSource": true
+    },
+    {
+      "id": "knowledge.general.kb.eats.value",
+      "source": "knowledge.general",
+      "field": "kb.eats",
+      "direction": "direction.value",
+      "kind": "k.animals.animal",
+      "supportedDirection": false,
+      "relevantSource": true
+    },
+    {
+      "id": "knowledge.general.kb.habitat.out",
+      "source": "knowledge.general",
+      "field": "kb.habitat",
+      "direction": "direction.out",
+      "kind": "k.animals.animal",
+      "supportedDirection": false,
+      "relevantSource": true
+    },
+    {
+      "id": "knowledge.general.kb.habitat.in",
+      "source": "knowledge.general",
+      "field": "kb.habitat",
+      "direction": "direction.in",
+      "kind": "k.animals.animal",
+      "supportedDirection": true,
+      "relevantSource": true
+    },
+    {
+      "id": "knowledge.general.kb.habitat.value",
+      "source": "knowledge.general",
+      "field": "kb.habitat",
+      "direction": "direction.value",
+      "kind": "k.animals.animal",
+      "supportedDirection": true,
+      "relevantSource": true
+    },
+    {
+      "id": "knowledge.general.kb.sound.out",
+      "source": "knowledge.general",
+      "field": "kb.sound",
+      "direction": "direction.out",
+      "kind": "k.animals.animal",
+      "supportedDirection": false,
+      "relevantSource": true
+    },
+    {
+      "id": "knowledge.general.kb.sound.in",
+      "source": "knowledge.general",
+      "field": "kb.sound",
+      "direction": "direction.in",
+      "kind": "k.animals.animal",
+      "supportedDirection": false,
+      "relevantSource": true
+    },
+    {
+      "id": "knowledge.general.kb.sound.value",
+      "source": "knowledge.general",
+      "field": "kb.sound",
+      "direction": "direction.value",
+      "kind": "k.animals.animal",
+      "supportedDirection": true,
+      "relevantSource": true
+    },
+    {
+      "id": "knowledge.general.kb.baby.out",
+      "source": "knowledge.general",
+      "field": "kb.baby",
+      "direction": "direction.out",
+      "kind": "k.animals.animal",
+      "supportedDirection": false,
+      "relevantSource": true
+    },
+    {
+      "id": "knowledge.general.kb.baby.in",
+      "source": "knowledge.general",
+      "field": "kb.baby",
+      "direction": "direction.in",
+      "kind": "k.animals.animal",
+      "supportedDirection": false,
+      "relevantSource": true
+    },
+    {
+      "id": "knowledge.general.kb.baby.value",
+      "source": "knowledge.general",
+      "field": "kb.baby",
+      "direction": "direction.value",
+      "kind": "k.animals.animal",
+      "supportedDirection": true,
+      "relevantSource": true
+    },
+    {
+      "id": "knowledge.general.kb.population.out",
+      "source": "knowledge.general",
+      "field": "kb.population",
+      "direction": "direction.out",
+      "kind": "k.geo.country",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.general.kb.population.in",
+      "source": "knowledge.general",
+      "field": "kb.population",
+      "direction": "direction.in",
+      "kind": "k.geo.country",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.general.kb.population.value",
+      "source": "knowledge.general",
+      "field": "kb.population",
+      "direction": "direction.value",
+      "kind": "k.geo.country",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.general.kb.capital.out",
+      "source": "knowledge.general",
+      "field": "kb.capital",
+      "direction": "direction.out",
+      "kind": "k.geo.country",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.general.kb.capital.in",
+      "source": "knowledge.general",
+      "field": "kb.capital",
+      "direction": "direction.in",
+      "kind": "k.geo.country",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.general.kb.capital.value",
+      "source": "knowledge.general",
+      "field": "kb.capital",
+      "direction": "direction.value",
+      "kind": "k.geo.country",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.general.kb.country.out",
+      "source": "knowledge.general",
+      "field": "kb.country",
+      "direction": "direction.out",
+      "kind": "k.geo.city",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.general.kb.country.in",
+      "source": "knowledge.general",
+      "field": "kb.country",
+      "direction": "direction.in",
+      "kind": "k.geo.city",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.general.kb.country.value",
+      "source": "knowledge.general",
+      "field": "kb.country",
+      "direction": "direction.value",
+      "kind": "k.geo.city",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.general.kb.next.out",
+      "source": "knowledge.general",
+      "field": "kb.next",
+      "direction": "direction.out",
+      "kind": "k.time.weekday",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.general.kb.next.in",
+      "source": "knowledge.general",
+      "field": "kb.next",
+      "direction": "direction.in",
+      "kind": "k.time.weekday",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.general.kb.next.value",
+      "source": "knowledge.general",
+      "field": "kb.next",
+      "direction": "direction.value",
+      "kind": "k.time.weekday",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.taxonomy.kb.legs.out",
+      "source": "knowledge.taxonomy",
+      "field": "kb.legs",
+      "direction": "direction.out",
+      "kind": "k.animals.animal",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.taxonomy.kb.legs.in",
+      "source": "knowledge.taxonomy",
+      "field": "kb.legs",
+      "direction": "direction.in",
+      "kind": "k.animals.animal",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.taxonomy.kb.legs.value",
+      "source": "knowledge.taxonomy",
+      "field": "kb.legs",
+      "direction": "direction.value",
+      "kind": "k.animals.animal",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.taxonomy.kb.eats.out",
+      "source": "knowledge.taxonomy",
+      "field": "kb.eats",
+      "direction": "direction.out",
+      "kind": "k.animals.animal",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.taxonomy.kb.eats.in",
+      "source": "knowledge.taxonomy",
+      "field": "kb.eats",
+      "direction": "direction.in",
+      "kind": "k.animals.animal",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.taxonomy.kb.eats.value",
+      "source": "knowledge.taxonomy",
+      "field": "kb.eats",
+      "direction": "direction.value",
+      "kind": "k.animals.animal",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.taxonomy.kb.habitat.out",
+      "source": "knowledge.taxonomy",
+      "field": "kb.habitat",
+      "direction": "direction.out",
+      "kind": "k.animals.animal",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.taxonomy.kb.habitat.in",
+      "source": "knowledge.taxonomy",
+      "field": "kb.habitat",
+      "direction": "direction.in",
+      "kind": "k.animals.animal",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.taxonomy.kb.habitat.value",
+      "source": "knowledge.taxonomy",
+      "field": "kb.habitat",
+      "direction": "direction.value",
+      "kind": "k.animals.animal",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.taxonomy.kb.sound.out",
+      "source": "knowledge.taxonomy",
+      "field": "kb.sound",
+      "direction": "direction.out",
+      "kind": "k.animals.animal",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.taxonomy.kb.sound.in",
+      "source": "knowledge.taxonomy",
+      "field": "kb.sound",
+      "direction": "direction.in",
+      "kind": "k.animals.animal",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.taxonomy.kb.sound.value",
+      "source": "knowledge.taxonomy",
+      "field": "kb.sound",
+      "direction": "direction.value",
+      "kind": "k.animals.animal",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.taxonomy.kb.baby.out",
+      "source": "knowledge.taxonomy",
+      "field": "kb.baby",
+      "direction": "direction.out",
+      "kind": "k.animals.animal",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.taxonomy.kb.baby.in",
+      "source": "knowledge.taxonomy",
+      "field": "kb.baby",
+      "direction": "direction.in",
+      "kind": "k.animals.animal",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.taxonomy.kb.baby.value",
+      "source": "knowledge.taxonomy",
+      "field": "kb.baby",
+      "direction": "direction.value",
+      "kind": "k.animals.animal",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.taxonomy.kb.population.out",
+      "source": "knowledge.taxonomy",
+      "field": "kb.population",
+      "direction": "direction.out",
+      "kind": "k.geo.country",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.taxonomy.kb.population.in",
+      "source": "knowledge.taxonomy",
+      "field": "kb.population",
+      "direction": "direction.in",
+      "kind": "k.geo.country",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.taxonomy.kb.population.value",
+      "source": "knowledge.taxonomy",
+      "field": "kb.population",
+      "direction": "direction.value",
+      "kind": "k.geo.country",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.taxonomy.kb.capital.out",
+      "source": "knowledge.taxonomy",
+      "field": "kb.capital",
+      "direction": "direction.out",
+      "kind": "k.geo.country",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.taxonomy.kb.capital.in",
+      "source": "knowledge.taxonomy",
+      "field": "kb.capital",
+      "direction": "direction.in",
+      "kind": "k.geo.country",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.taxonomy.kb.capital.value",
+      "source": "knowledge.taxonomy",
+      "field": "kb.capital",
+      "direction": "direction.value",
+      "kind": "k.geo.country",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.taxonomy.kb.country.out",
+      "source": "knowledge.taxonomy",
+      "field": "kb.country",
+      "direction": "direction.out",
+      "kind": "k.geo.city",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.taxonomy.kb.country.in",
+      "source": "knowledge.taxonomy",
+      "field": "kb.country",
+      "direction": "direction.in",
+      "kind": "k.geo.city",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.taxonomy.kb.country.value",
+      "source": "knowledge.taxonomy",
+      "field": "kb.country",
+      "direction": "direction.value",
+      "kind": "k.geo.city",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.taxonomy.kb.next.out",
+      "source": "knowledge.taxonomy",
+      "field": "kb.next",
+      "direction": "direction.out",
+      "kind": "k.time.weekday",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.taxonomy.kb.next.in",
+      "source": "knowledge.taxonomy",
+      "field": "kb.next",
+      "direction": "direction.in",
+      "kind": "k.time.weekday",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.taxonomy.kb.next.value",
+      "source": "knowledge.taxonomy",
+      "field": "kb.next",
+      "direction": "direction.value",
+      "kind": "k.time.weekday",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.places.kb.legs.out",
+      "source": "knowledge.places",
+      "field": "kb.legs",
+      "direction": "direction.out",
+      "kind": "k.animals.animal",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.places.kb.legs.in",
+      "source": "knowledge.places",
+      "field": "kb.legs",
+      "direction": "direction.in",
+      "kind": "k.animals.animal",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.places.kb.legs.value",
+      "source": "knowledge.places",
+      "field": "kb.legs",
+      "direction": "direction.value",
+      "kind": "k.animals.animal",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.places.kb.eats.out",
+      "source": "knowledge.places",
+      "field": "kb.eats",
+      "direction": "direction.out",
+      "kind": "k.animals.animal",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.places.kb.eats.in",
+      "source": "knowledge.places",
+      "field": "kb.eats",
+      "direction": "direction.in",
+      "kind": "k.animals.animal",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.places.kb.eats.value",
+      "source": "knowledge.places",
+      "field": "kb.eats",
+      "direction": "direction.value",
+      "kind": "k.animals.animal",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.places.kb.habitat.out",
+      "source": "knowledge.places",
+      "field": "kb.habitat",
+      "direction": "direction.out",
+      "kind": "k.animals.animal",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.places.kb.habitat.in",
+      "source": "knowledge.places",
+      "field": "kb.habitat",
+      "direction": "direction.in",
+      "kind": "k.animals.animal",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.places.kb.habitat.value",
+      "source": "knowledge.places",
+      "field": "kb.habitat",
+      "direction": "direction.value",
+      "kind": "k.animals.animal",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.places.kb.sound.out",
+      "source": "knowledge.places",
+      "field": "kb.sound",
+      "direction": "direction.out",
+      "kind": "k.animals.animal",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.places.kb.sound.in",
+      "source": "knowledge.places",
+      "field": "kb.sound",
+      "direction": "direction.in",
+      "kind": "k.animals.animal",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.places.kb.sound.value",
+      "source": "knowledge.places",
+      "field": "kb.sound",
+      "direction": "direction.value",
+      "kind": "k.animals.animal",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.places.kb.baby.out",
+      "source": "knowledge.places",
+      "field": "kb.baby",
+      "direction": "direction.out",
+      "kind": "k.animals.animal",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.places.kb.baby.in",
+      "source": "knowledge.places",
+      "field": "kb.baby",
+      "direction": "direction.in",
+      "kind": "k.animals.animal",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.places.kb.baby.value",
+      "source": "knowledge.places",
+      "field": "kb.baby",
+      "direction": "direction.value",
+      "kind": "k.animals.animal",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.places.kb.population.out",
+      "source": "knowledge.places",
+      "field": "kb.population",
+      "direction": "direction.out",
+      "kind": "k.geo.country",
+      "supportedDirection": false,
+      "relevantSource": true
+    },
+    {
+      "id": "knowledge.places.kb.population.in",
+      "source": "knowledge.places",
+      "field": "kb.population",
+      "direction": "direction.in",
+      "kind": "k.geo.country",
+      "supportedDirection": false,
+      "relevantSource": true
+    },
+    {
+      "id": "knowledge.places.kb.population.value",
+      "source": "knowledge.places",
+      "field": "kb.population",
+      "direction": "direction.value",
+      "kind": "k.geo.country",
+      "supportedDirection": true,
+      "relevantSource": true
+    },
+    {
+      "id": "knowledge.places.kb.capital.out",
+      "source": "knowledge.places",
+      "field": "kb.capital",
+      "direction": "direction.out",
+      "kind": "k.geo.country",
+      "supportedDirection": true,
+      "relevantSource": true
+    },
+    {
+      "id": "knowledge.places.kb.capital.in",
+      "source": "knowledge.places",
+      "field": "kb.capital",
+      "direction": "direction.in",
+      "kind": "k.geo.country",
+      "supportedDirection": true,
+      "relevantSource": true
+    },
+    {
+      "id": "knowledge.places.kb.capital.value",
+      "source": "knowledge.places",
+      "field": "kb.capital",
+      "direction": "direction.value",
+      "kind": "k.geo.country",
+      "supportedDirection": false,
+      "relevantSource": true
+    },
+    {
+      "id": "knowledge.places.kb.country.out",
+      "source": "knowledge.places",
+      "field": "kb.country",
+      "direction": "direction.out",
+      "kind": "k.geo.city",
+      "supportedDirection": true,
+      "relevantSource": true
+    },
+    {
+      "id": "knowledge.places.kb.country.in",
+      "source": "knowledge.places",
+      "field": "kb.country",
+      "direction": "direction.in",
+      "kind": "k.geo.city",
+      "supportedDirection": false,
+      "relevantSource": true
+    },
+    {
+      "id": "knowledge.places.kb.country.value",
+      "source": "knowledge.places",
+      "field": "kb.country",
+      "direction": "direction.value",
+      "kind": "k.geo.city",
+      "supportedDirection": false,
+      "relevantSource": true
+    },
+    {
+      "id": "knowledge.places.kb.next.out",
+      "source": "knowledge.places",
+      "field": "kb.next",
+      "direction": "direction.out",
+      "kind": "k.time.weekday",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.places.kb.next.in",
+      "source": "knowledge.places",
+      "field": "kb.next",
+      "direction": "direction.in",
+      "kind": "k.time.weekday",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.places.kb.next.value",
+      "source": "knowledge.places",
+      "field": "kb.next",
+      "direction": "direction.value",
+      "kind": "k.time.weekday",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.biography.kb.legs.out",
+      "source": "knowledge.biography",
+      "field": "kb.legs",
+      "direction": "direction.out",
+      "kind": "k.animals.animal",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.biography.kb.legs.in",
+      "source": "knowledge.biography",
+      "field": "kb.legs",
+      "direction": "direction.in",
+      "kind": "k.animals.animal",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.biography.kb.legs.value",
+      "source": "knowledge.biography",
+      "field": "kb.legs",
+      "direction": "direction.value",
+      "kind": "k.animals.animal",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.biography.kb.eats.out",
+      "source": "knowledge.biography",
+      "field": "kb.eats",
+      "direction": "direction.out",
+      "kind": "k.animals.animal",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.biography.kb.eats.in",
+      "source": "knowledge.biography",
+      "field": "kb.eats",
+      "direction": "direction.in",
+      "kind": "k.animals.animal",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.biography.kb.eats.value",
+      "source": "knowledge.biography",
+      "field": "kb.eats",
+      "direction": "direction.value",
+      "kind": "k.animals.animal",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.biography.kb.habitat.out",
+      "source": "knowledge.biography",
+      "field": "kb.habitat",
+      "direction": "direction.out",
+      "kind": "k.animals.animal",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.biography.kb.habitat.in",
+      "source": "knowledge.biography",
+      "field": "kb.habitat",
+      "direction": "direction.in",
+      "kind": "k.animals.animal",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.biography.kb.habitat.value",
+      "source": "knowledge.biography",
+      "field": "kb.habitat",
+      "direction": "direction.value",
+      "kind": "k.animals.animal",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.biography.kb.sound.out",
+      "source": "knowledge.biography",
+      "field": "kb.sound",
+      "direction": "direction.out",
+      "kind": "k.animals.animal",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.biography.kb.sound.in",
+      "source": "knowledge.biography",
+      "field": "kb.sound",
+      "direction": "direction.in",
+      "kind": "k.animals.animal",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.biography.kb.sound.value",
+      "source": "knowledge.biography",
+      "field": "kb.sound",
+      "direction": "direction.value",
+      "kind": "k.animals.animal",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.biography.kb.baby.out",
+      "source": "knowledge.biography",
+      "field": "kb.baby",
+      "direction": "direction.out",
+      "kind": "k.animals.animal",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.biography.kb.baby.in",
+      "source": "knowledge.biography",
+      "field": "kb.baby",
+      "direction": "direction.in",
+      "kind": "k.animals.animal",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.biography.kb.baby.value",
+      "source": "knowledge.biography",
+      "field": "kb.baby",
+      "direction": "direction.value",
+      "kind": "k.animals.animal",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.biography.kb.population.out",
+      "source": "knowledge.biography",
+      "field": "kb.population",
+      "direction": "direction.out",
+      "kind": "k.geo.country",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.biography.kb.population.in",
+      "source": "knowledge.biography",
+      "field": "kb.population",
+      "direction": "direction.in",
+      "kind": "k.geo.country",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.biography.kb.population.value",
+      "source": "knowledge.biography",
+      "field": "kb.population",
+      "direction": "direction.value",
+      "kind": "k.geo.country",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.biography.kb.capital.out",
+      "source": "knowledge.biography",
+      "field": "kb.capital",
+      "direction": "direction.out",
+      "kind": "k.geo.country",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.biography.kb.capital.in",
+      "source": "knowledge.biography",
+      "field": "kb.capital",
+      "direction": "direction.in",
+      "kind": "k.geo.country",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.biography.kb.capital.value",
+      "source": "knowledge.biography",
+      "field": "kb.capital",
+      "direction": "direction.value",
+      "kind": "k.geo.country",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.biography.kb.country.out",
+      "source": "knowledge.biography",
+      "field": "kb.country",
+      "direction": "direction.out",
+      "kind": "k.geo.city",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.biography.kb.country.in",
+      "source": "knowledge.biography",
+      "field": "kb.country",
+      "direction": "direction.in",
+      "kind": "k.geo.city",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.biography.kb.country.value",
+      "source": "knowledge.biography",
+      "field": "kb.country",
+      "direction": "direction.value",
+      "kind": "k.geo.city",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.biography.kb.next.out",
+      "source": "knowledge.biography",
+      "field": "kb.next",
+      "direction": "direction.out",
+      "kind": "k.time.weekday",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.biography.kb.next.in",
+      "source": "knowledge.biography",
+      "field": "kb.next",
+      "direction": "direction.in",
+      "kind": "k.time.weekday",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.biography.kb.next.value",
+      "source": "knowledge.biography",
+      "field": "kb.next",
+      "direction": "direction.value",
+      "kind": "k.time.weekday",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.art.kb.legs.out",
+      "source": "knowledge.art",
+      "field": "kb.legs",
+      "direction": "direction.out",
+      "kind": "k.animals.animal",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.art.kb.legs.in",
+      "source": "knowledge.art",
+      "field": "kb.legs",
+      "direction": "direction.in",
+      "kind": "k.animals.animal",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.art.kb.legs.value",
+      "source": "knowledge.art",
+      "field": "kb.legs",
+      "direction": "direction.value",
+      "kind": "k.animals.animal",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.art.kb.eats.out",
+      "source": "knowledge.art",
+      "field": "kb.eats",
+      "direction": "direction.out",
+      "kind": "k.animals.animal",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.art.kb.eats.in",
+      "source": "knowledge.art",
+      "field": "kb.eats",
+      "direction": "direction.in",
+      "kind": "k.animals.animal",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.art.kb.eats.value",
+      "source": "knowledge.art",
+      "field": "kb.eats",
+      "direction": "direction.value",
+      "kind": "k.animals.animal",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.art.kb.habitat.out",
+      "source": "knowledge.art",
+      "field": "kb.habitat",
+      "direction": "direction.out",
+      "kind": "k.animals.animal",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.art.kb.habitat.in",
+      "source": "knowledge.art",
+      "field": "kb.habitat",
+      "direction": "direction.in",
+      "kind": "k.animals.animal",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.art.kb.habitat.value",
+      "source": "knowledge.art",
+      "field": "kb.habitat",
+      "direction": "direction.value",
+      "kind": "k.animals.animal",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.art.kb.sound.out",
+      "source": "knowledge.art",
+      "field": "kb.sound",
+      "direction": "direction.out",
+      "kind": "k.animals.animal",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.art.kb.sound.in",
+      "source": "knowledge.art",
+      "field": "kb.sound",
+      "direction": "direction.in",
+      "kind": "k.animals.animal",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.art.kb.sound.value",
+      "source": "knowledge.art",
+      "field": "kb.sound",
+      "direction": "direction.value",
+      "kind": "k.animals.animal",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.art.kb.baby.out",
+      "source": "knowledge.art",
+      "field": "kb.baby",
+      "direction": "direction.out",
+      "kind": "k.animals.animal",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.art.kb.baby.in",
+      "source": "knowledge.art",
+      "field": "kb.baby",
+      "direction": "direction.in",
+      "kind": "k.animals.animal",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.art.kb.baby.value",
+      "source": "knowledge.art",
+      "field": "kb.baby",
+      "direction": "direction.value",
+      "kind": "k.animals.animal",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.art.kb.population.out",
+      "source": "knowledge.art",
+      "field": "kb.population",
+      "direction": "direction.out",
+      "kind": "k.geo.country",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.art.kb.population.in",
+      "source": "knowledge.art",
+      "field": "kb.population",
+      "direction": "direction.in",
+      "kind": "k.geo.country",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.art.kb.population.value",
+      "source": "knowledge.art",
+      "field": "kb.population",
+      "direction": "direction.value",
+      "kind": "k.geo.country",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.art.kb.capital.out",
+      "source": "knowledge.art",
+      "field": "kb.capital",
+      "direction": "direction.out",
+      "kind": "k.geo.country",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.art.kb.capital.in",
+      "source": "knowledge.art",
+      "field": "kb.capital",
+      "direction": "direction.in",
+      "kind": "k.geo.country",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.art.kb.capital.value",
+      "source": "knowledge.art",
+      "field": "kb.capital",
+      "direction": "direction.value",
+      "kind": "k.geo.country",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.art.kb.country.out",
+      "source": "knowledge.art",
+      "field": "kb.country",
+      "direction": "direction.out",
+      "kind": "k.geo.city",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.art.kb.country.in",
+      "source": "knowledge.art",
+      "field": "kb.country",
+      "direction": "direction.in",
+      "kind": "k.geo.city",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.art.kb.country.value",
+      "source": "knowledge.art",
+      "field": "kb.country",
+      "direction": "direction.value",
+      "kind": "k.geo.city",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.art.kb.next.out",
+      "source": "knowledge.art",
+      "field": "kb.next",
+      "direction": "direction.out",
+      "kind": "k.time.weekday",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.art.kb.next.in",
+      "source": "knowledge.art",
+      "field": "kb.next",
+      "direction": "direction.in",
+      "kind": "k.time.weekday",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.art.kb.next.value",
+      "source": "knowledge.art",
+      "field": "kb.next",
+      "direction": "direction.value",
+      "kind": "k.time.weekday",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.design.kb.legs.out",
+      "source": "knowledge.design",
+      "field": "kb.legs",
+      "direction": "direction.out",
+      "kind": "k.animals.animal",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.design.kb.legs.in",
+      "source": "knowledge.design",
+      "field": "kb.legs",
+      "direction": "direction.in",
+      "kind": "k.animals.animal",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.design.kb.legs.value",
+      "source": "knowledge.design",
+      "field": "kb.legs",
+      "direction": "direction.value",
+      "kind": "k.animals.animal",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.design.kb.eats.out",
+      "source": "knowledge.design",
+      "field": "kb.eats",
+      "direction": "direction.out",
+      "kind": "k.animals.animal",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.design.kb.eats.in",
+      "source": "knowledge.design",
+      "field": "kb.eats",
+      "direction": "direction.in",
+      "kind": "k.animals.animal",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.design.kb.eats.value",
+      "source": "knowledge.design",
+      "field": "kb.eats",
+      "direction": "direction.value",
+      "kind": "k.animals.animal",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.design.kb.habitat.out",
+      "source": "knowledge.design",
+      "field": "kb.habitat",
+      "direction": "direction.out",
+      "kind": "k.animals.animal",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.design.kb.habitat.in",
+      "source": "knowledge.design",
+      "field": "kb.habitat",
+      "direction": "direction.in",
+      "kind": "k.animals.animal",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.design.kb.habitat.value",
+      "source": "knowledge.design",
+      "field": "kb.habitat",
+      "direction": "direction.value",
+      "kind": "k.animals.animal",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.design.kb.sound.out",
+      "source": "knowledge.design",
+      "field": "kb.sound",
+      "direction": "direction.out",
+      "kind": "k.animals.animal",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.design.kb.sound.in",
+      "source": "knowledge.design",
+      "field": "kb.sound",
+      "direction": "direction.in",
+      "kind": "k.animals.animal",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.design.kb.sound.value",
+      "source": "knowledge.design",
+      "field": "kb.sound",
+      "direction": "direction.value",
+      "kind": "k.animals.animal",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.design.kb.baby.out",
+      "source": "knowledge.design",
+      "field": "kb.baby",
+      "direction": "direction.out",
+      "kind": "k.animals.animal",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.design.kb.baby.in",
+      "source": "knowledge.design",
+      "field": "kb.baby",
+      "direction": "direction.in",
+      "kind": "k.animals.animal",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.design.kb.baby.value",
+      "source": "knowledge.design",
+      "field": "kb.baby",
+      "direction": "direction.value",
+      "kind": "k.animals.animal",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.design.kb.population.out",
+      "source": "knowledge.design",
+      "field": "kb.population",
+      "direction": "direction.out",
+      "kind": "k.geo.country",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.design.kb.population.in",
+      "source": "knowledge.design",
+      "field": "kb.population",
+      "direction": "direction.in",
+      "kind": "k.geo.country",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.design.kb.population.value",
+      "source": "knowledge.design",
+      "field": "kb.population",
+      "direction": "direction.value",
+      "kind": "k.geo.country",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.design.kb.capital.out",
+      "source": "knowledge.design",
+      "field": "kb.capital",
+      "direction": "direction.out",
+      "kind": "k.geo.country",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.design.kb.capital.in",
+      "source": "knowledge.design",
+      "field": "kb.capital",
+      "direction": "direction.in",
+      "kind": "k.geo.country",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.design.kb.capital.value",
+      "source": "knowledge.design",
+      "field": "kb.capital",
+      "direction": "direction.value",
+      "kind": "k.geo.country",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.design.kb.country.out",
+      "source": "knowledge.design",
+      "field": "kb.country",
+      "direction": "direction.out",
+      "kind": "k.geo.city",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.design.kb.country.in",
+      "source": "knowledge.design",
+      "field": "kb.country",
+      "direction": "direction.in",
+      "kind": "k.geo.city",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.design.kb.country.value",
+      "source": "knowledge.design",
+      "field": "kb.country",
+      "direction": "direction.value",
+      "kind": "k.geo.city",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.design.kb.next.out",
+      "source": "knowledge.design",
+      "field": "kb.next",
+      "direction": "direction.out",
+      "kind": "k.time.weekday",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.design.kb.next.in",
+      "source": "knowledge.design",
+      "field": "kb.next",
+      "direction": "direction.in",
+      "kind": "k.time.weekday",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.design.kb.next.value",
+      "source": "knowledge.design",
+      "field": "kb.next",
+      "direction": "direction.value",
+      "kind": "k.time.weekday",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.geometry.kb.legs.out",
+      "source": "knowledge.geometry",
+      "field": "kb.legs",
+      "direction": "direction.out",
+      "kind": "k.animals.animal",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.geometry.kb.legs.in",
+      "source": "knowledge.geometry",
+      "field": "kb.legs",
+      "direction": "direction.in",
+      "kind": "k.animals.animal",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.geometry.kb.legs.value",
+      "source": "knowledge.geometry",
+      "field": "kb.legs",
+      "direction": "direction.value",
+      "kind": "k.animals.animal",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.geometry.kb.eats.out",
+      "source": "knowledge.geometry",
+      "field": "kb.eats",
+      "direction": "direction.out",
+      "kind": "k.animals.animal",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.geometry.kb.eats.in",
+      "source": "knowledge.geometry",
+      "field": "kb.eats",
+      "direction": "direction.in",
+      "kind": "k.animals.animal",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.geometry.kb.eats.value",
+      "source": "knowledge.geometry",
+      "field": "kb.eats",
+      "direction": "direction.value",
+      "kind": "k.animals.animal",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.geometry.kb.habitat.out",
+      "source": "knowledge.geometry",
+      "field": "kb.habitat",
+      "direction": "direction.out",
+      "kind": "k.animals.animal",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.geometry.kb.habitat.in",
+      "source": "knowledge.geometry",
+      "field": "kb.habitat",
+      "direction": "direction.in",
+      "kind": "k.animals.animal",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.geometry.kb.habitat.value",
+      "source": "knowledge.geometry",
+      "field": "kb.habitat",
+      "direction": "direction.value",
+      "kind": "k.animals.animal",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.geometry.kb.sound.out",
+      "source": "knowledge.geometry",
+      "field": "kb.sound",
+      "direction": "direction.out",
+      "kind": "k.animals.animal",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.geometry.kb.sound.in",
+      "source": "knowledge.geometry",
+      "field": "kb.sound",
+      "direction": "direction.in",
+      "kind": "k.animals.animal",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.geometry.kb.sound.value",
+      "source": "knowledge.geometry",
+      "field": "kb.sound",
+      "direction": "direction.value",
+      "kind": "k.animals.animal",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.geometry.kb.baby.out",
+      "source": "knowledge.geometry",
+      "field": "kb.baby",
+      "direction": "direction.out",
+      "kind": "k.animals.animal",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.geometry.kb.baby.in",
+      "source": "knowledge.geometry",
+      "field": "kb.baby",
+      "direction": "direction.in",
+      "kind": "k.animals.animal",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.geometry.kb.baby.value",
+      "source": "knowledge.geometry",
+      "field": "kb.baby",
+      "direction": "direction.value",
+      "kind": "k.animals.animal",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.geometry.kb.population.out",
+      "source": "knowledge.geometry",
+      "field": "kb.population",
+      "direction": "direction.out",
+      "kind": "k.geo.country",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.geometry.kb.population.in",
+      "source": "knowledge.geometry",
+      "field": "kb.population",
+      "direction": "direction.in",
+      "kind": "k.geo.country",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.geometry.kb.population.value",
+      "source": "knowledge.geometry",
+      "field": "kb.population",
+      "direction": "direction.value",
+      "kind": "k.geo.country",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.geometry.kb.capital.out",
+      "source": "knowledge.geometry",
+      "field": "kb.capital",
+      "direction": "direction.out",
+      "kind": "k.geo.country",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.geometry.kb.capital.in",
+      "source": "knowledge.geometry",
+      "field": "kb.capital",
+      "direction": "direction.in",
+      "kind": "k.geo.country",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.geometry.kb.capital.value",
+      "source": "knowledge.geometry",
+      "field": "kb.capital",
+      "direction": "direction.value",
+      "kind": "k.geo.country",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.geometry.kb.country.out",
+      "source": "knowledge.geometry",
+      "field": "kb.country",
+      "direction": "direction.out",
+      "kind": "k.geo.city",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.geometry.kb.country.in",
+      "source": "knowledge.geometry",
+      "field": "kb.country",
+      "direction": "direction.in",
+      "kind": "k.geo.city",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.geometry.kb.country.value",
+      "source": "knowledge.geometry",
+      "field": "kb.country",
+      "direction": "direction.value",
+      "kind": "k.geo.city",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.geometry.kb.next.out",
+      "source": "knowledge.geometry",
+      "field": "kb.next",
+      "direction": "direction.out",
+      "kind": "k.time.weekday",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.geometry.kb.next.in",
+      "source": "knowledge.geometry",
+      "field": "kb.next",
+      "direction": "direction.in",
+      "kind": "k.time.weekday",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.geometry.kb.next.value",
+      "source": "knowledge.geometry",
+      "field": "kb.next",
+      "direction": "direction.value",
+      "kind": "k.time.weekday",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.metadata.kb.legs.out",
+      "source": "knowledge.metadata",
+      "field": "kb.legs",
+      "direction": "direction.out",
+      "kind": "k.animals.animal",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.metadata.kb.legs.in",
+      "source": "knowledge.metadata",
+      "field": "kb.legs",
+      "direction": "direction.in",
+      "kind": "k.animals.animal",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.metadata.kb.legs.value",
+      "source": "knowledge.metadata",
+      "field": "kb.legs",
+      "direction": "direction.value",
+      "kind": "k.animals.animal",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.metadata.kb.eats.out",
+      "source": "knowledge.metadata",
+      "field": "kb.eats",
+      "direction": "direction.out",
+      "kind": "k.animals.animal",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.metadata.kb.eats.in",
+      "source": "knowledge.metadata",
+      "field": "kb.eats",
+      "direction": "direction.in",
+      "kind": "k.animals.animal",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.metadata.kb.eats.value",
+      "source": "knowledge.metadata",
+      "field": "kb.eats",
+      "direction": "direction.value",
+      "kind": "k.animals.animal",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.metadata.kb.habitat.out",
+      "source": "knowledge.metadata",
+      "field": "kb.habitat",
+      "direction": "direction.out",
+      "kind": "k.animals.animal",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.metadata.kb.habitat.in",
+      "source": "knowledge.metadata",
+      "field": "kb.habitat",
+      "direction": "direction.in",
+      "kind": "k.animals.animal",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.metadata.kb.habitat.value",
+      "source": "knowledge.metadata",
+      "field": "kb.habitat",
+      "direction": "direction.value",
+      "kind": "k.animals.animal",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.metadata.kb.sound.out",
+      "source": "knowledge.metadata",
+      "field": "kb.sound",
+      "direction": "direction.out",
+      "kind": "k.animals.animal",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.metadata.kb.sound.in",
+      "source": "knowledge.metadata",
+      "field": "kb.sound",
+      "direction": "direction.in",
+      "kind": "k.animals.animal",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.metadata.kb.sound.value",
+      "source": "knowledge.metadata",
+      "field": "kb.sound",
+      "direction": "direction.value",
+      "kind": "k.animals.animal",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.metadata.kb.baby.out",
+      "source": "knowledge.metadata",
+      "field": "kb.baby",
+      "direction": "direction.out",
+      "kind": "k.animals.animal",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.metadata.kb.baby.in",
+      "source": "knowledge.metadata",
+      "field": "kb.baby",
+      "direction": "direction.in",
+      "kind": "k.animals.animal",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.metadata.kb.baby.value",
+      "source": "knowledge.metadata",
+      "field": "kb.baby",
+      "direction": "direction.value",
+      "kind": "k.animals.animal",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.metadata.kb.population.out",
+      "source": "knowledge.metadata",
+      "field": "kb.population",
+      "direction": "direction.out",
+      "kind": "k.geo.country",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.metadata.kb.population.in",
+      "source": "knowledge.metadata",
+      "field": "kb.population",
+      "direction": "direction.in",
+      "kind": "k.geo.country",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.metadata.kb.population.value",
+      "source": "knowledge.metadata",
+      "field": "kb.population",
+      "direction": "direction.value",
+      "kind": "k.geo.country",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.metadata.kb.capital.out",
+      "source": "knowledge.metadata",
+      "field": "kb.capital",
+      "direction": "direction.out",
+      "kind": "k.geo.country",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.metadata.kb.capital.in",
+      "source": "knowledge.metadata",
+      "field": "kb.capital",
+      "direction": "direction.in",
+      "kind": "k.geo.country",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.metadata.kb.capital.value",
+      "source": "knowledge.metadata",
+      "field": "kb.capital",
+      "direction": "direction.value",
+      "kind": "k.geo.country",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.metadata.kb.country.out",
+      "source": "knowledge.metadata",
+      "field": "kb.country",
+      "direction": "direction.out",
+      "kind": "k.geo.city",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.metadata.kb.country.in",
+      "source": "knowledge.metadata",
+      "field": "kb.country",
+      "direction": "direction.in",
+      "kind": "k.geo.city",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.metadata.kb.country.value",
+      "source": "knowledge.metadata",
+      "field": "kb.country",
+      "direction": "direction.value",
+      "kind": "k.geo.city",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.metadata.kb.next.out",
+      "source": "knowledge.metadata",
+      "field": "kb.next",
+      "direction": "direction.out",
+      "kind": "k.time.weekday",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.metadata.kb.next.in",
+      "source": "knowledge.metadata",
+      "field": "kb.next",
+      "direction": "direction.in",
+      "kind": "k.time.weekday",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.metadata.kb.next.value",
+      "source": "knowledge.metadata",
+      "field": "kb.next",
+      "direction": "direction.value",
+      "kind": "k.time.weekday",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.procedures.kb.legs.out",
+      "source": "knowledge.procedures",
+      "field": "kb.legs",
+      "direction": "direction.out",
+      "kind": "k.animals.animal",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.procedures.kb.legs.in",
+      "source": "knowledge.procedures",
+      "field": "kb.legs",
+      "direction": "direction.in",
+      "kind": "k.animals.animal",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.procedures.kb.legs.value",
+      "source": "knowledge.procedures",
+      "field": "kb.legs",
+      "direction": "direction.value",
+      "kind": "k.animals.animal",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.procedures.kb.eats.out",
+      "source": "knowledge.procedures",
+      "field": "kb.eats",
+      "direction": "direction.out",
+      "kind": "k.animals.animal",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.procedures.kb.eats.in",
+      "source": "knowledge.procedures",
+      "field": "kb.eats",
+      "direction": "direction.in",
+      "kind": "k.animals.animal",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.procedures.kb.eats.value",
+      "source": "knowledge.procedures",
+      "field": "kb.eats",
+      "direction": "direction.value",
+      "kind": "k.animals.animal",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.procedures.kb.habitat.out",
+      "source": "knowledge.procedures",
+      "field": "kb.habitat",
+      "direction": "direction.out",
+      "kind": "k.animals.animal",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.procedures.kb.habitat.in",
+      "source": "knowledge.procedures",
+      "field": "kb.habitat",
+      "direction": "direction.in",
+      "kind": "k.animals.animal",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.procedures.kb.habitat.value",
+      "source": "knowledge.procedures",
+      "field": "kb.habitat",
+      "direction": "direction.value",
+      "kind": "k.animals.animal",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.procedures.kb.sound.out",
+      "source": "knowledge.procedures",
+      "field": "kb.sound",
+      "direction": "direction.out",
+      "kind": "k.animals.animal",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.procedures.kb.sound.in",
+      "source": "knowledge.procedures",
+      "field": "kb.sound",
+      "direction": "direction.in",
+      "kind": "k.animals.animal",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.procedures.kb.sound.value",
+      "source": "knowledge.procedures",
+      "field": "kb.sound",
+      "direction": "direction.value",
+      "kind": "k.animals.animal",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.procedures.kb.baby.out",
+      "source": "knowledge.procedures",
+      "field": "kb.baby",
+      "direction": "direction.out",
+      "kind": "k.animals.animal",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.procedures.kb.baby.in",
+      "source": "knowledge.procedures",
+      "field": "kb.baby",
+      "direction": "direction.in",
+      "kind": "k.animals.animal",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.procedures.kb.baby.value",
+      "source": "knowledge.procedures",
+      "field": "kb.baby",
+      "direction": "direction.value",
+      "kind": "k.animals.animal",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.procedures.kb.population.out",
+      "source": "knowledge.procedures",
+      "field": "kb.population",
+      "direction": "direction.out",
+      "kind": "k.geo.country",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.procedures.kb.population.in",
+      "source": "knowledge.procedures",
+      "field": "kb.population",
+      "direction": "direction.in",
+      "kind": "k.geo.country",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.procedures.kb.population.value",
+      "source": "knowledge.procedures",
+      "field": "kb.population",
+      "direction": "direction.value",
+      "kind": "k.geo.country",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.procedures.kb.capital.out",
+      "source": "knowledge.procedures",
+      "field": "kb.capital",
+      "direction": "direction.out",
+      "kind": "k.geo.country",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.procedures.kb.capital.in",
+      "source": "knowledge.procedures",
+      "field": "kb.capital",
+      "direction": "direction.in",
+      "kind": "k.geo.country",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.procedures.kb.capital.value",
+      "source": "knowledge.procedures",
+      "field": "kb.capital",
+      "direction": "direction.value",
+      "kind": "k.geo.country",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.procedures.kb.country.out",
+      "source": "knowledge.procedures",
+      "field": "kb.country",
+      "direction": "direction.out",
+      "kind": "k.geo.city",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.procedures.kb.country.in",
+      "source": "knowledge.procedures",
+      "field": "kb.country",
+      "direction": "direction.in",
+      "kind": "k.geo.city",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.procedures.kb.country.value",
+      "source": "knowledge.procedures",
+      "field": "kb.country",
+      "direction": "direction.value",
+      "kind": "k.geo.city",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.procedures.kb.next.out",
+      "source": "knowledge.procedures",
+      "field": "kb.next",
+      "direction": "direction.out",
+      "kind": "k.time.weekday",
+      "supportedDirection": true,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.procedures.kb.next.in",
+      "source": "knowledge.procedures",
+      "field": "kb.next",
+      "direction": "direction.in",
+      "kind": "k.time.weekday",
+      "supportedDirection": false,
+      "relevantSource": false
+    },
+    {
+      "id": "knowledge.procedures.kb.next.value",
+      "source": "knowledge.procedures",
+      "field": "kb.next",
+      "direction": "direction.value",
+      "kind": "k.time.weekday",
+      "supportedDirection": false,
+      "relevantSource": false
+    }
+  ]
+}

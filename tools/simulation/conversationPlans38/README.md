@@ -1,0 +1,38 @@
+# Executable conversation plans
+
+These scripts construct offline targets for training. They make **zero policy predictions**. No generated program goes to the browser. The active contract is the unweighted typed editor with input4, including the live world, earlier visitor and tool turns in order, and the current request. The frozen menu and witnesses are under [tests/lineage/simulation/conversationPlans38](../../../tests/lineage/simulation/conversationPlans38). The corresponding training data live in sop-llm-dataset under `datasets/common/simulation/batches/conversationPlans38`.
+
+## What was proved
+
+- `freeze.mjs` checks the exact 72-entry menu including STOP. It enumerates both interview methods on all 54 axes and all five scores, and the full 11 × 9 × 3 source, field and direction table.
+- `probes.mjs` runs 1,181 structured plans through the actual executor, including deliberate failures. Each slot witness is an isolated term or numeral read through soplang-nlu. These witnesses are audit only. No synthetic syntax is injected. The receipt records every attempted binding, target, committed state and utterance. Missing pointers, rejection and silence are distinct outcomes.
+- All 540 interview answers are reachable given an actual preceding question, closure, score and request for the next question. The policy cannot name the next axis directly. The question tool chooses among available axes using its own ranking. Fixtures prioritise a selected first axis only to break ties with the complete 54-item bank available.
+- Only 12 of 297 knowledge retrieval combinations returned evidence. The executor rejected 165 unavailable directions. Another 120 had no evidence for the chosen field and domain. Supported fields describe animals, countries, cities and weekdays. A second answer in a single knowledge transaction failed.
+- Standalone closes, retractions and replacements commit silently. Training requires a visible reply. An open link can be completed only for the from and to prompts. A visitor decline, cancelling a drawing and a refusal by the assistant are different actions. The general scope reply is disabled, and STOP alone fails. The executor also allows asking again while a question is open and assigning a score on a declined question. These are recorded controls, excluded from supervision.
+- `returnProbe.mjs` demonstrates a selection bias after a retraction and topic switch. The default tie order would return leadership 376 times and social energy 56 times in 432 planned stories. The preliminary returnauthor38 packet was left unsent. `balanced.mjs` instead records full bank permutations for the return cohort. A second tie priority is placed in another group while the initial question and original scored answer stay byte-identical. All 432 resulting follow-up questions were executed before writing. Each axis occurs eight times as the initial topic and eight times after a switch.
+
+## Training cohorts
+
+Campaigns use Claude Code Opus under pworker, except for the hand-authored openers and flows written by Codex. Raw requests, exact replies, usage and transport errors are in the sibling dataset directory `backward31/subscription/<campaign>`. No second LLM grades replies. A successful replay proves that the targets are encodable and executable. It does not prove that a human would assign the same scores.
+
+| Directory | Source | Actual training exposures |
+| --- | --- | --- |
+| observe | observe38 | 1,989 of 2,160 intended explicit ratings. 147 missing replies, 15 failed SOP readings and nine missing numeral bindings. |
+| supplement | observeplus38 | 140 additional replies for missing transport slots. Combined support per axis and score is six in one row, seven in 29 rows and eight in 240 rows. |
+| knowledge | sources38 | 118 of 120 returned evidence. At least eight distinct SOP structures per approved row. Two inverse food requests lacked evidence. |
+| flows | openings.txt, stories.json, clarifications.json and flows.mjs | 120 accepted sessions, 216 distinct encoded messages after suppressing 48 identical prefixes. The eight ten-turn stories cover a real follow-up, correction, withdrawal, a drawing question, an intervening factual query, link completion, a decline and an uninformative answer. |
+| multi | multiaxis38 | 1,431 unordered pairs and 540 triples planned. Every axis appears 83 times before filtering, with 16 or 17 per score. These are intended latent scores, without explicit ratings in the story. |
+| returns | returnbalanced38 | 432 five-turn plans. New opener, previous genuine answer, withdrawal and topic switch, drawing interruption, then an answer to the switched question. Reused previous answers are replayed for context only. |
+
+`summary.json` in each directory lists actual accepted and rejected rows. `records.jsonl.gz` includes both, with `accepted` separating them. Entries include the initial state, committed post-state after each turn, all published typed wires, numeric pointers, STOP, exact visitor and assistant syntax and each physical exchange. Public constants are referenced through the frozen contract. `collect.mjs` preserves missing keys and accepts a malformed response containing exactly one complete standalone JSON line covering every requested key. The original raw payload and transport error remain in the archive. No visitor text is corrected.
+
+## Reproduction
+
+Use the workspace root, a clean output directory and the same project assets. Run all commands that use the reader, executor or author through pworker. The scripts consume no API credentials. The exact jobs, timestamps and log digests are recorded in the lineage directory. A reviewer can use archived author outputs directly.
+
+- Verify the contract and mechanical witnesses with `node wireVM-webmeet/tools/simulation/conversationPlans38/freeze.mjs --check` and `probes.mjs --check`.
+- Verify the author packets with `author.mjs observe --check`, `knowledge.mjs --check`, `supplement.mjs --check`, `multi.mjs --check` and `returnAuthor.mjs --balanced --check`. Use `collect.mjs <campaign> <cohort> --check` to confirm the archived transport. Use `flows.mjs --check` for the Codex-authored cohort.
+- Verify the follow-up probes with `returnProbe.mjs <observe-directory> --check` and `balanced.mjs <observe-directory> --check`.
+- Use `replay.mjs <mode> <source.jsonl> <directory> --check` to read each visitor again, run all calls from a blank world, re-read visible tool replies and compare every record. Modes are observe for explicit ratings and supplement, knowledge for sourced queries, plans for flows and returns, and multi for multiple inferred scores. For returns use requests.jsonl. Separately authored infer, neutral and refusal use the same interface with mode equal to the directory name.
+- `pack.py <directory> <new-output-directory>` calls the same fit31 packer with compressed NPZ output. It replays every accepted turn, checks the original states, target addresses, assistant text and exchanges, and keeps the complete prior history. The observation and inference decks encode only answer turns, since the opening lines are trained in flows. `returnEncode.mjs` uses the archived full tie order for the new return cohort. It checks the exact original transcript and all targets before packing.
+- `audit.py <cohort> --check` recounts support from local packs under `runs/conversationPlans38/<cohort>`. Answers and prompts are training material. SOP shape hashes omit literal strings but retain typed structure. They do not establish independent scenarios, independent writers or model accuracy. For the five-worker staging check, `parity.py` compares the uncompressed records, trace and actual packed bytes to the stable serial observe source.

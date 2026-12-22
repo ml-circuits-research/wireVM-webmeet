@@ -1,0 +1,802 @@
+{
+  "input": "input4",
+  "accepted": "adef827e9bbb503aadaaf14b82bbdc6510a28623a8751193e72caec72896c6f4",
+  "trace": "d36d2a148c38630e4c2d7d13227a7e1c65fc91c3a3b1e199eee979d71357ee8a",
+  "encoder": "56e2cdc016403a333282b41985f270a164df04096e1bcd4df6afa4ccaf5495bc",
+  "packed": "b9921f5ae3b75e5c843c9ef9cd8f965824eabeecc8cff3352b3ba1c7395382db",
+  "rows": 216,
+  "parents": 11,
+  "withHistory": 136,
+  "writer": {
+    "Codex": 216
+  },
+  "decisions": 504,
+  "operations": {
+    "tool.profile-ask": 80,
+    "tool.draw-node": 32,
+    "tool.profile-close": 24,
+    "tool.profile-observe": 16,
+    "tool.profile-retract": 16,
+    "tool.draw-set": 8,
+    "tool.draw-ask-link": 24,
+    "tool.knowledge-find": 8,
+    "tool.knowledge-get": 8,
+    "tool.draw-complete-link": 24,
+    "tool.draw-ask": 40,
+    "tool.draw-cancel": 8
+  },
+  "messages": 216,
+  "profileOpenersEncodedSeparately": false,
+  "identicalTrainingPrefixesSuppressed": 48,
+  "inputHash": "0f7e5369eb5b8b4146bba6d71707122da535e32dac2adb9a0bce66e3ed704c23",
+  "attempts": 120,
+  "admitted": 120,
+  "errors": {},
+  "distinctSOPForms": 210,
+  "distinctMessages": 216,
+  "reusedOpenings": 0,
+  "highestOpeningMultiplicity": 0,
+  "ratings": {
+    "lead": [
+      0,
+      0,
+      1,
+      1,
+      0
+    ],
+    "team": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "craft": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "execute": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "mentor": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "adaptive": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "mediate": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "social": [
+      1,
+      1,
+      0,
+      0,
+      0
+    ],
+    "warmth": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "order": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "steady": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "open": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "practical": [
+      0,
+      0,
+      0,
+      1,
+      1
+    ],
+    "inquiry": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "creative": [
+      0,
+      0,
+      1,
+      1,
+      0
+    ],
+    "helping": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "enterprise": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "systems": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "movement": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "nature": [
+      0,
+      0,
+      0,
+      1,
+      1
+    ],
+    "travel": [
+      0,
+      1,
+      1,
+      0,
+      0
+    ],
+    "initiative": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "risk": [
+      1,
+      1,
+      0,
+      0,
+      0
+    ],
+    "experiment": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "opportunity": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "persist": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "resource": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "sales": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "money": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "people": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "product": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "operations": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "marketing": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "retention": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "autonomy": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "care": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "fairness": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "security": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "achievement": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "purpose": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "agency": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "trust": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "optimism": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "perspective": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "community": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "horizon": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "reading": [
+      0,
+      0,
+      1,
+      0,
+      1
+    ],
+    "arts": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "science": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "humanities": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "learning": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "languages": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "media": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "reasoning": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "distinctFormsPerRating": {
+    "lead": [
+      0,
+      0,
+      1,
+      1,
+      0
+    ],
+    "team": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "craft": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "execute": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "mentor": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "adaptive": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "mediate": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "social": [
+      1,
+      1,
+      0,
+      0,
+      0
+    ],
+    "warmth": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "order": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "steady": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "open": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "practical": [
+      0,
+      0,
+      0,
+      1,
+      1
+    ],
+    "inquiry": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "creative": [
+      0,
+      0,
+      1,
+      1,
+      0
+    ],
+    "helping": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "enterprise": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "systems": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "movement": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "nature": [
+      0,
+      0,
+      0,
+      1,
+      1
+    ],
+    "travel": [
+      0,
+      1,
+      1,
+      0,
+      0
+    ],
+    "initiative": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "risk": [
+      1,
+      1,
+      0,
+      0,
+      0
+    ],
+    "experiment": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "opportunity": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "persist": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "resource": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "sales": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "money": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "people": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "product": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "operations": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "marketing": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "retention": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "autonomy": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "care": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "fairness": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "security": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "achievement": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "purpose": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "agency": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "trust": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "optimism": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "perspective": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "community": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "horizon": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "reading": [
+      0,
+      0,
+      1,
+      0,
+      1
+    ],
+    "arts": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "science": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "humanities": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "learning": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "languages": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "media": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "reasoning": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "askedFirst": {},
+  "unorderedPairs": 0,
+  "unorderedTriples": 0
+}

@@ -1,0 +1,189 @@
+{
+  "product": "c9268104313ee93f733a4f6ea29af278ae97da3677e6ea2052f744ffaa942253",
+  "source": "651aaaba8609c19efb17e078af2e7d91de2d0a13a1b218eda2863f81c7392b0f",
+  "uncompressed": "25e102035cc323c401370b9fd86a4f428a91e38e3ea69cec4afa76a6c49d23da",
+  "rows": 1181,
+  "summary": {
+    "observe": {
+      "plans": 270,
+      "committed": 270,
+      "noBadPointer": 270,
+      "spokenAndAddressable": 270,
+      "errors": {}
+    },
+    "infer": {
+      "plans": 270,
+      "committed": 270,
+      "noBadPointer": 270,
+      "spokenAndAddressable": 270,
+      "errors": {}
+    },
+    "opener": {
+      "plans": 3,
+      "committed": 3,
+      "noBadPointer": 3,
+      "spokenAndAddressable": 3,
+      "errors": {}
+    },
+    "openingTie": {
+      "plans": 162,
+      "committed": 162,
+      "noBadPointer": 162,
+      "spokenAndAddressable": 162,
+      "errors": {}
+    },
+    "closeAndAsk": {
+      "plans": 6,
+      "committed": 6,
+      "noBadPointer": 6,
+      "spokenAndAddressable": 6,
+      "errors": {}
+    },
+    "unclosedQuestion": {
+      "plans": 3,
+      "committed": 3,
+      "noBadPointer": 3,
+      "spokenAndAddressable": 3,
+      "errors": {}
+    },
+    "interruptDrawing": {
+      "plans": 3,
+      "committed": 3,
+      "noBadPointer": 3,
+      "spokenAndAddressable": 3,
+      "errors": {}
+    },
+    "interruptKnowledge": {
+      "plans": 3,
+      "committed": 3,
+      "noBadPointer": 3,
+      "spokenAndAddressable": 3,
+      "errors": {}
+    },
+    "closeOnly": {
+      "plans": 2,
+      "committed": 2,
+      "noBadPointer": 2,
+      "spokenAndAddressable": 0,
+      "errors": {}
+    },
+    "retract": {
+      "plans": 54,
+      "committed": 54,
+      "noBadPointer": 54,
+      "spokenAndAddressable": 0,
+      "errors": {}
+    },
+    "correct": {
+      "plans": 54,
+      "committed": 54,
+      "noBadPointer": 54,
+      "spokenAndAddressable": 0,
+      "errors": {}
+    },
+    "knowledge": {
+      "plans": 297,
+      "committed": 12,
+      "noBadPointer": 297,
+      "spokenAndAddressable": 12,
+      "errors": {
+        "step Direction not available for field": 165,
+        "step No evidence for that field and direction": 120
+      }
+    },
+    "knowledgeBoundary": {
+      "plans": 8,
+      "committed": 2,
+      "noBadPointer": 7,
+      "spokenAndAddressable": 2,
+      "errors": {
+        "step Bad reference batch=$batch.t1 (missing)": 1,
+        "commit Empty plan": 1,
+        "step No evidence for that field and direction": 1,
+        "step Library unavailable": 1,
+        "step Read-only library transaction": 1,
+        "step Use a library result before committing": 1
+      }
+    },
+    "clarify": {
+      "plans": 6,
+      "committed": 6,
+      "noBadPointer": 6,
+      "spokenAndAddressable": 6,
+      "errors": {}
+    },
+    "clarifyLink": {
+      "plans": 6,
+      "committed": 2,
+      "noBadPointer": 6,
+      "spokenAndAddressable": 2,
+      "errors": {
+        "step Missing direction or anchor": 4
+      }
+    },
+    "selection": {
+      "plans": 3,
+      "committed": 3,
+      "noBadPointer": 3,
+      "spokenAndAddressable": 3,
+      "errors": {}
+    },
+    "findThenCancel": {
+      "plans": 3,
+      "committed": 3,
+      "noBadPointer": 3,
+      "spokenAndAddressable": 3,
+      "errors": {}
+    },
+    "findThenLink": {
+      "plans": 6,
+      "committed": 6,
+      "noBadPointer": 6,
+      "spokenAndAddressable": 6,
+      "errors": {}
+    },
+    "clarifyBoundary": {
+      "plans": 3,
+      "committed": 1,
+      "noBadPointer": 3,
+      "spokenAndAddressable": 1,
+      "errors": {
+        "step No open link": 2
+      }
+    },
+    "prior": {
+      "plans": 6,
+      "committed": 4,
+      "noBadPointer": 4,
+      "spokenAndAddressable": 4,
+      "errors": {
+        "step Bad reference target=$obj1 (missing)": 2
+      }
+    },
+    "refusal": {
+      "plans": 3,
+      "committed": 1,
+      "noBadPointer": 3,
+      "spokenAndAddressable": 1,
+      "errors": {
+        "step This action is outside the enabled modules (diagram, profiling, knowledge).": 1,
+        "commit Empty or closed transaction": 1
+      }
+    },
+    "profileBoundary": {
+      "plans": 10,
+      "committed": 3,
+      "noBadPointer": 7,
+      "spokenAndAddressable": 3,
+      "errors": {
+        "step Repeated score for this turn": 1,
+        "step Repeated interview question": 1,
+        "step Bad reference question=$profile.question.1.0 (missing)": 1,
+        "step Question already closed or not yet asked": 1,
+        "step Already retracted": 1,
+        "step Bad reference source=$source.1.u0.x0 (profile.source)": 1,
+        "step Bad reference observation=$profile.observation.1.0 (missing)": 1
+      }
+    }
+  }
+}

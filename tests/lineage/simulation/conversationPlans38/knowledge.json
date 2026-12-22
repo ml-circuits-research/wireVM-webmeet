@@ -1,0 +1,30 @@
+{
+  "input": "input4",
+  "accepted": "bdefc28fcb80d0e1e5916ecf631da67f8dd9b883782303a9921a85c73b9d689a",
+  "trace": "5f9656f1bcd67eca720e22400ecbd5c8293c36a4cd79deac8a49941f4ff35ebb",
+  "encoder": "56e2cdc016403a333282b41985f270a164df04096e1bcd4df6afa4ccaf5495bc",
+  "packed": "f37d9f07257367b4aa6ec58d10c9724d8bc5d650fff69952f21e1823f5012198",
+  "rows": 118,
+  "parents": 12,
+  "withHistory": 0,
+  "writer": {
+    "Claude Code Opus": 118
+  },
+  "decisions": 354,
+  "operations": {
+    "tool.knowledge-find": 118,
+    "tool.knowledge-get": 118
+  },
+  "messages": 118,
+  "profileOpenersEncodedSeparately": false,
+  "inputHash": "592409ab69b2f6b2b3c8e16f115b3895f5d9128f4d7c55aa1b5b5d4f8aac35d0",
+  "attempts": 120,
+  "admitted": 118,
+  "errors": {
+    "step No evidence for that field and direction": 2
+  },
+  "distinctSOPForms": 114,
+  "distinctMessages": 118,
+  "reusedOpenings": 0,
+  "highestOpeningMultiplicity": 0
+}
