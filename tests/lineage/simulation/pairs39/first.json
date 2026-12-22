@@ -1,0 +1,230 @@
+{
+  "byOperation": {
+    "tool.draw-all": {
+      "accepted": 13,
+      "failed": 3
+    },
+    "tool.draw-arrow": {
+      "accepted": 91,
+      "failed": 1
+    },
+    "tool.draw-ask": {
+      "accepted": 8
+    },
+    "tool.draw-at": {
+      "accepted": 37,
+      "failed": 3
+    },
+    "tool.draw-bar": {
+      "accepted": 56
+    },
+    "tool.draw-bend": {
+      "accepted": 28,
+      "failed": 12
+    },
+    "tool.draw-clear": {
+      "accepted": 16
+    },
+    "tool.draw-clear-chart": {
+      "accepted": 64
+    },
+    "tool.draw-copy": {
+      "accepted": 31,
+      "failed": 1
+    },
+    "tool.draw-count": {
+      "accepted": 23,
+      "failed": 1
+    },
+    "tool.draw-delete": {
+      "accepted": 133,
+      "failed": 3
+    },
+    "tool.draw-dimensions": {
+      "accepted": 16
+    },
+    "tool.draw-examples": {
+      "accepted": 24
+    },
+    "tool.draw-export": {
+      "accepted": 15,
+      "failed": 1
+    },
+    "tool.draw-find": {
+      "accepted": 22,
+      "failed": 2
+    },
+    "tool.draw-group": {
+      "accepted": 48
+    },
+    "tool.draw-help": {
+      "accepted": 39,
+      "failed": 1
+    },
+    "tool.draw-include": {
+      "accepted": 16
+    },
+    "tool.draw-inspect": {
+      "accepted": 53,
+      "failed": 3
+    },
+    "tool.draw-inventory": {
+      "accepted": 14,
+      "failed": 2
+    },
+    "tool.draw-layout": {
+      "accepted": 45,
+      "failed": 3
+    },
+    "tool.draw-move": {
+      "accepted": 55,
+      "failed": 1
+    },
+    "tool.draw-node": {
+      "accepted": 40
+    },
+    "tool.draw-pair": {
+      "accepted": 24
+    },
+    "tool.draw-place": {
+      "accepted": 42
+    },
+    "tool.draw-reconnect": {
+      "accepted": 67,
+      "failed": 1
+    },
+    "tool.draw-redirect": {
+      "accepted": 85,
+      "failed": 3
+    },
+    "tool.draw-remove": {
+      "accepted": 130,
+      "failed": 6
+    },
+    "tool.draw-rename": {
+      "accepted": 199,
+      "failed": 1
+    },
+    "tool.draw-reverse": {
+      "accepted": 72
+    },
+    "tool.draw-scale": {
+      "accepted": 40
+    },
+    "tool.draw-select": {
+      "accepted": 88
+    },
+    "tool.draw-set": {
+      "accepted": 139,
+      "failed": 5
+    },
+    "tool.draw-shape": {
+      "accepted": 47,
+      "failed": 1
+    },
+    "tool.draw-shift": {
+      "accepted": 36,
+      "failed": 4
+    },
+    "tool.draw-stretch": {
+      "accepted": 36,
+      "failed": 12
+    },
+    "tool.draw-swap": {
+      "accepted": 76,
+      "failed": 4
+    },
+    "tool.draw-ungroup": {
+      "accepted": 40
+    }
+  },
+  "counts": {
+    "accepted": 1004,
+    "failed": 37
+  },
+  "distinctText": 1004,
+  "form": {
+    "direct": 858,
+    "extended": 146
+  },
+  "inputs": "2fd1b24e47ff8041696ddd90886cea788c1afda8ce7db2d9a626575395288151",
+  "labelsPerFamily": {
+    "4": 1,
+    "5": 6,
+    "6": 5,
+    "7": 12,
+    "8": 107
+  },
+  "menu": "3d28ebd6e653fa402a98ebd0df70f3391049d240884c293cdcb724beb066e043",
+  "name": "first",
+  "offeredParents": 131,
+  "packets": [
+    {
+      "index": 0,
+      "receipt": "85af87e667638d998386b1cdf6c910ce9c497b79f8c1d93312bb42854b4af58b",
+      "replay": "540fea10a73170fe6c4d65bcdcbc52efff78a21e8eda7c7f794063448f548e34"
+    },
+    {
+      "index": 4,
+      "receipt": "5503a18bb9b972834a9c9492c7ad4100c5a263c8779ad56b2389795b6e6519fc",
+      "replay": "ce23f46403212cb7b56223b4bdce516a3aeaac4252f0d0606152c4cfdc8e4707"
+    },
+    {
+      "index": 8,
+      "receipt": "fdc9371962aa9c6f1d0050f791c5b1399f65a6c76bbabfd95ef6800039042deb",
+      "replay": "8afa380f392b904718939e04ed7c80e6bc7ec60811411b1d617f525f69afd493"
+    },
+    {
+      "index": 12,
+      "receipt": "23c244637093c4dc81c85f37d7eaa7822a9a177f12eb16795e03583a1ee78e73",
+      "replay": "310ec08f087064fc3b48fb107ce8db7d43a91527eca846b23a7dcd7067a455f6"
+    },
+    {
+      "index": 16,
+      "receipt": "873ce0f88f210b1b7e3b8fb42c900f44d8a36d4b1b6d5fa53eb21cc9a5700920",
+      "replay": "9f0da123b9523ca6806a320761557506cbe555c21595ceb0b1c2011fb9fc3815"
+    },
+    {
+      "index": 20,
+      "receipt": "1e8e248bc8ecad8fa702c516d2be2d1053389d6e25cc5c45a792bd73a45aed81",
+      "replay": "341eea1dcc8b94ae009e7e35dab4f0f4f8b75484186809225593af36ed8e3ed9"
+    },
+    {
+      "index": 24,
+      "receipt": "4cf594e9f15427296ad74e19990d96ae4b1641ef054234463440f249be7d7ee9",
+      "replay": "98b867df29f656008d2b4483899332fe15c11519f68a23db4ba859ab434278ca"
+    },
+    {
+      "index": 28,
+      "receipt": "600bbc93d82f8903468556a0b22fe1093ba91247780034801a890b74f21e7f65",
+      "replay": "63349d33504186eee344fd400acb03ee9fd25eba062dbb58791ecb1b1a37afa6"
+    },
+    {
+      "index": 32,
+      "receipt": "a863bce2d41efb4df6bfbd2bd9b46458cb9808d532be854d6525f88930d89d30",
+      "replay": "bf38e44faca206bf3f970fdb70cb4ba8dcd7c1545502521cb8634a4390dc24ca"
+    },
+    {
+      "index": 36,
+      "receipt": "2ce88ba764a5f5a53546bb3a8b691ecd9815f89b9177a01650b1548c62197344",
+      "replay": "fbfc9b869899fa49f5e7c2d4baf3fa064a679a3568470bee8523ce1ca7cc252f"
+    },
+    {
+      "index": 40,
+      "receipt": "f478d44b965f0230cd03cc09cb467a081f69a561c01801191d7b7da4d59ff6bc",
+      "replay": "d7ff99067d7523e4de282c02787a1866caf446ebdb18c615e720106af3f3bd2a"
+    }
+  ],
+  "parents": 131,
+  "reader": "23342f01014c631b3e9fc6275711ea44344f70e47f6b5e6bf7aa76facdc66f1c",
+  "scene": "10f1ca936d84028d2334677a9e9ec0ef23d2c402c0c27e7a82440d970c2e33c6",
+  "source": "pairsauthor39",
+  "split": "train",
+  "stages": {
+    "pointer": 33,
+    "reading": 4
+  },
+  "writer": {
+    "claude-opus-5-5": 1004
+  }
+}

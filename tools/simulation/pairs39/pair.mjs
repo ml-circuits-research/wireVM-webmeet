@@ -155,7 +155,8 @@ export function attempt(runtime,p,index,v,trial,log){
   let added=null
   for(const j of [0,1]){
     const item=recipes[j],row=selected[j],op=pattern[j]
-    const q=item.call
+    // Some singleton recipes reuse a constant revision object. Each step owns its arguments.
+    const q=structuredClone(item.call)
     const before=tx.projection
     const args=q.args
     if(args.revision)args.revision=before.revision
