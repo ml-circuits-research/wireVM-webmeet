@@ -27,7 +27,7 @@ const base=await policy(runtime,arm)
 const codec=encoder(base)
 const convert=translator(runtime.lib)
 const interleaved=['separate','interleaved'].includes(corpus)
-const tableSize=({separate:16,interleaved:16,tables8:8,tables100:100,pending8:8,repeated8:8})[corpus]
+const tableSize=({separate:16,interleaved:16,tables8:8,tables36:36,tables100:100,pending8:8,repeated8:8})[corpus]
 const definition=definitions.includes(arm)
 if(definition)assert(mode==='wireVSS'&&corpus===arm)
 const history=histories.includes(arm)

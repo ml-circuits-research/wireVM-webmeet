@@ -8,7 +8,7 @@ from fit import (ROOT,pack,load_policy,unpack,read,digest,rehearsal_data,schedul
 from wireVSS.training.memory import MemoryWireVSS
 
 OBSERVE={'tool.profile-infer','tool.profile-observe'}
-TABLE_SIZES={'tables8':8,'tables100':100,'repeated8':8,'pending8':8}
+TABLE_SIZES={'tables8':8,'tables36':36,'tables100':100,'repeated8':8,'pending8':8}
 BOUNDARY={'unused8','batch8','both8'}
 TABLE_SIZES.update(dict.fromkeys(BOUNDARY,8))
 INTERLEAVED={'separate','interleaved'}
