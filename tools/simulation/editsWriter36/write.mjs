@@ -14,6 +14,8 @@ named-context = a person with a reason for a change, using current labels. Vary 
 relative-position = refer by row order or relation to the other item. Avoid naming the target if its position suffices.
 free = a different natural reading you might hear in a design meeting. Avoid canned introductions.
 Return {"messages":[{"key":0,"requests":["..."]}]} with the requested number of strings per key. Write no commentary.`
+const retryBrief=`
+Write a fresh, very clear formulation. Keep each request natural. Quote a new multiword label as a single title. Use the exact lowercase colour or shape words shown. Avoid implying a required order when asking for independent changes. Use a single size step for an adjacent size and explicitly request two steps for a two-level change. A two-way pair of arrows needs both directions. Never add a change to an unchanged item.`
 const missing=new Map()
 if(round===37)for(const r of load(first+'verification.jsonl')){
   if(!r.accepted){
@@ -32,7 +34,7 @@ for(let k=0;k<groups.length;k+=4){
     assignments.push({parent:p.id,split:'train',styles:list,writerPacket:packets.length,key})
     return {key,before:snapshot(p.scene),after:snapshot(p.goal),styles:list}
   })
-  packets.push(packet(packets.length,batch.map(p=>p.id),system,examples))
+  packets.push(packet(packets.length,batch.map(p=>p.id),round===36?system:system+retryBrief,examples))
 }
 assert(groups.length)
 if(round===36)save(first+'plans.jsonl',plans)
