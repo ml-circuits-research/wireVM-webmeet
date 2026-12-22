@@ -1,0 +1,18 @@
+[
+  {
+    "name": "wireVSS-input4-random-731",
+    "allocation": "repeat",
+    "weights": "b12c4d8dbd319137533ebf80c0ba344030e7896e7122df747b0a22bfd8194094",
+    "source": "2f902a97f2387f1f561d00ae701755ff596eadddbec6c5e424d5e1322ce5d36e",
+    "checked": 5,
+    "maxError": 0
+  },
+  {
+    "name": "wireVSS-input4-contrast-731",
+    "allocation": "repeat",
+    "weights": "59fa629e9c544334316bbc7093b31756ebbbd03e122c5fdd1c92b9326e7fb04b",
+    "source": "2f902a97f2387f1f561d00ae701755ff596eadddbec6c5e424d5e1322ce5d36e",
+    "checked": 5,
+    "maxError": 0
+  }
+]

@@ -1,0 +1,145 @@
+{
+  "system": "pworker",
+  "predictions": {
+    "toolVSS-input4-references34-repeat-contrast-731": "gpu-a149d4bf6fbe",
+    "toolVSS-input4-references34-repeat-contrast-732": "gpu-d5c3e039fb7c",
+    "toolVSS-input4-references34-repeat-contrast-733": "gpu-768f3c3736c6",
+    "toolVSS-input4-references34-explicit-contrast-731": "gpu-bd8a7022da09",
+    "toolVSS-input4-references34-explicit-contrast-732": "gpu-dc389122b8b2",
+    "toolVSS-input4-references34-explicit-contrast-733": "gpu-7b5a5ea2b592",
+    "wireVSS-input4-references34-repeat-contrast-731": "gpu-c510f2f39e61",
+    "wireVSS-input4-references34-repeat-contrast-732": "gpu-a19bb4778950",
+    "wireVSS-input4-references34-repeat-contrast-733": "gpu-2baf6268b9e1",
+    "wireVSS-input4-references34-explicit-contrast-731": "gpu-b02dfb1b7841",
+    "wireVSS-input4-references34-explicit-contrast-732": "gpu-6cf4921b05ea",
+    "wireVSS-input4-references34-explicit-contrast-733": "gpu-302885965366"
+  },
+  "jobs": {
+    "smoke1": {
+      "id": "gpu-1332e6dd3321",
+      "purpose": "Packed eight previously accepted training examples with no parameter changes.",
+      "exit": 0,
+      "elapsedSeconds": 4.034,
+      "startedAt": "2026-12-22T09:55:40.712Z",
+      "endedAt": "2026-12-22T09:55:44.746Z",
+      "logSha256": "06d42ab9e5c199de6925809e487cda8c82e14723e8afc1a49b939cbd4ddda1a5"
+    },
+    "prepare": {
+      "id": "gpu-090d79da57e2",
+      "purpose": "Verified and packed matched controls and original training branches.",
+      "exit": 0,
+      "elapsedSeconds": 87.502,
+      "startedAt": "2026-12-22T09:59:40.775Z",
+      "endedAt": "2026-12-22T10:01:08.277Z",
+      "logSha256": "e737659a40399624e706bf104ad8189dfb2d05441c8a31575af58916270f3746"
+    },
+    "toolVSS-repeat-731": {
+      "id": "gpu-a149d4bf6fbe",
+      "purpose": "Matched two-turn continuation, original projection and parity, 48 reference pairs and 300 single-request fresh boards",
+      "exit": 0,
+      "elapsedSeconds": 105.651,
+      "startedAt": "2026-12-22T10:01:10.794Z",
+      "endedAt": "2026-12-22T10:02:56.445Z",
+      "logSha256": "de9fcedd434d46710a734d19c4e565384ed97ffa3ed50d5a85a110cc3ddeb99a"
+    },
+    "toolVSS-repeat-732": {
+      "id": "gpu-d5c3e039fb7c",
+      "purpose": "Matched two-turn continuation, original projection and parity, 48 reference pairs and 300 single-request fresh boards",
+      "exit": 0,
+      "elapsedSeconds": 63.185,
+      "startedAt": "2026-12-22T10:04:25.738Z",
+      "endedAt": "2026-12-22T10:05:28.923Z",
+      "logSha256": "69a773a748afae13afc67e44abf9c9a34e311865ca19705c5b29218832d63c20"
+    },
+    "toolVSS-repeat-733": {
+      "id": "gpu-768f3c3736c6",
+      "purpose": "Matched two-turn continuation, original projection and parity, 48 reference pairs and 300 single-request fresh boards",
+      "exit": 0,
+      "elapsedSeconds": 75.815,
+      "startedAt": "2026-12-22T10:05:55.764Z",
+      "endedAt": "2026-12-22T10:07:11.579Z",
+      "logSha256": "fea0b8fbde7a529bf151f2c5eefd5ef95ad9b9b65f773bea56ecba3761b967c5"
+    },
+    "toolVSS-explicit-731": {
+      "id": "gpu-bd8a7022da09",
+      "purpose": "Matched two-turn continuation, original projection and parity, 48 reference pairs and 300 single-request fresh boards",
+      "exit": 0,
+      "elapsedSeconds": 99.374,
+      "startedAt": "2026-12-22T10:01:25.761Z",
+      "endedAt": "2026-12-22T10:03:05.135Z",
+      "logSha256": "a757b15ae4d356f70de187a67dc47acbaaa5ef2bd92540680973a38d1054de74"
+    },
+    "toolVSS-explicit-732": {
+      "id": "gpu-dc389122b8b2",
+      "purpose": "Matched two-turn continuation, original projection and parity, 48 reference pairs and 300 single-request fresh boards",
+      "exit": 0,
+      "elapsedSeconds": 62.202,
+      "startedAt": "2026-12-22T10:04:40.770Z",
+      "endedAt": "2026-12-22T10:05:42.972Z",
+      "logSha256": "c868d1439e5fc3c6f05f11dd8da131157c1b69ff202083eb7b12397e03717358"
+    },
+    "toolVSS-explicit-733": {
+      "id": "gpu-7b5a5ea2b592",
+      "purpose": "Matched two-turn continuation, original projection and parity, 48 reference pairs and 300 single-request fresh boards",
+      "exit": 0,
+      "elapsedSeconds": 68.336,
+      "startedAt": "2026-12-22T10:06:10.754Z",
+      "endedAt": "2026-12-22T10:07:19.090Z",
+      "logSha256": "a4d4021aa6cf317484db706624fd147510aa2ee5383e8ad33fa844ab32b1b264"
+    },
+    "wireVSS-repeat-731": {
+      "id": "gpu-c510f2f39e61",
+      "purpose": "Matched two-turn continuation, original projection and parity, 48 reference pairs and 300 single-request fresh boards",
+      "exit": 0,
+      "elapsedSeconds": 178.338,
+      "startedAt": "2026-12-22T10:01:10.764Z",
+      "endedAt": "2026-12-22T10:04:09.102Z",
+      "logSha256": "0a83bde54655e691f9d844d25c5ec76ae98ac2e080ad4fc011dc98364625df9e"
+    },
+    "wireVSS-repeat-732": {
+      "id": "gpu-a19bb4778950",
+      "purpose": "Matched two-turn continuation, original projection and parity, 48 reference pairs and 300 single-request fresh boards",
+      "exit": 0,
+      "elapsedSeconds": 133.734,
+      "startedAt": "2026-12-22T10:03:25.742Z",
+      "endedAt": "2026-12-22T10:05:39.476Z",
+      "logSha256": "095b5246c2163a458c3e828b7d09188bb472a065453fd3457038cd1e21462296"
+    },
+    "wireVSS-repeat-733": {
+      "id": "gpu-2baf6268b9e1",
+      "purpose": "Matched two-turn continuation, original projection and parity, 48 reference pairs and 300 single-request fresh boards",
+      "exit": 0,
+      "elapsedSeconds": 110.018,
+      "startedAt": "2026-12-22T10:05:40.732Z",
+      "endedAt": "2026-12-22T10:07:30.750Z",
+      "logSha256": "e1a78a336d7e2a38d87e7d8c8bbe33a72ddfe7c6595d9dd4a52c39001f5f4418"
+    },
+    "wireVSS-explicit-731": {
+      "id": "gpu-b02dfb1b7841",
+      "purpose": "Matched two-turn continuation, original projection and parity, 48 reference pairs and 300 single-request fresh boards",
+      "exit": 0,
+      "elapsedSeconds": 177.582,
+      "startedAt": "2026-12-22T10:01:10.778Z",
+      "endedAt": "2026-12-22T10:04:08.360Z",
+      "logSha256": "3561ef6e8716bd51aa4630e6a049670b241c65c4870646242daa7eb9fc11c3f3"
+    },
+    "wireVSS-explicit-732": {
+      "id": "gpu-6cf4921b05ea",
+      "purpose": "Matched two-turn continuation, original projection and parity, 48 reference pairs and 300 single-request fresh boards",
+      "exit": 0,
+      "elapsedSeconds": 128.628,
+      "startedAt": "2026-12-22T10:03:40.775Z",
+      "endedAt": "2026-12-22T10:05:49.403Z",
+      "logSha256": "3f443ce9353db5616c7a7299f99f28c3d9d050a89f58b6d69a01acb25cfe6e7a"
+    },
+    "wireVSS-explicit-733": {
+      "id": "gpu-302885965366",
+      "purpose": "Matched two-turn continuation, original projection and parity, 48 reference pairs and 300 single-request fresh boards",
+      "exit": 0,
+      "elapsedSeconds": 108.963,
+      "startedAt": "2026-12-22T10:05:55.752Z",
+      "endedAt": "2026-12-22T10:07:44.715Z",
+      "logSha256": "c8724c3dad64fbc7d0d9b9b5696cac310524c74239c41711e72dfe73ede3a2c8"
+    }
+  }
+}

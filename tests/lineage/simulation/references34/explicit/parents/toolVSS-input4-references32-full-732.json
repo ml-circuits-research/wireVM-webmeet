@@ -1,0 +1,53 @@
+{
+  "name": "toolVSS-input4-references32-full-732",
+  "mode": "toolVSS",
+  "params": {
+    "study": "references34",
+    "allocation": "explicit",
+    "paired": "529cb3284d9949c2cc9c95bcbf071692cc7a5982da229744bf84f015e95151a6",
+    "source": "81cce79038f492ecfc9b1fdc217cfc24d1af2fd01559d29a7bf3382782fa6074",
+    "schedule": "529cb3284d9949c2cc9c95bcbf071692cc7a5982da229744bf84f015e95151a6",
+    "menu": "3d28ebd6e653fa402a98ebd0df70f3391049d240884c293cdcb724beb066e043",
+    "branches": 838,
+    "data": "a0066724b3483fd719b4caeb0200679cd6021392a542679e6c85f2d14eb9e4a1",
+    "newTrace": "beaaf9886341af201e555a0bb43e4cb3998c9ca1314906e766eea3f2cf42f4c6",
+    "parentTrace": "a00caed6645efc229b9c2a85816781cbd273c312f8253416113ec374ed5aba33",
+    "complete": 9345,
+    "smoke": false,
+    "seed": 732,
+    "supervision": "full",
+    "arm": "frozen",
+    "context": "sum",
+    "passes": 3,
+    "inputCondition": "input4",
+    "lr": 0.00015
+  },
+  "log": [
+    {
+      "epoch": 1,
+      "decisions": 8227,
+      "new": 3352,
+      "steps": 280,
+      "loss": 1.080339116510287,
+      "seconds": 6.746449355996447
+    },
+    {
+      "epoch": 2,
+      "decisions": 8302,
+      "new": 3352,
+      "steps": 280,
+      "loss": 0.4775637224162293,
+      "seconds": 12.389480411002296
+    },
+    {
+      "epoch": 3,
+      "decisions": 8308,
+      "new": 3352,
+      "steps": 280,
+      "loss": 0.41021763616034185,
+      "seconds": 17.994478220003657
+    }
+  ],
+  "sha256": "636f1e66fdbe44c23161feab51b770365b21eec3bebe9a35bfc1f0feac473b8c",
+  "delta": "c980338ac4e8001f52130ae8423c8fe9ab895aa298934aeb79f82cb16c160957"
+}
