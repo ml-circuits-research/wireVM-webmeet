@@ -1,5 +1,15 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 06:29 · R16.1, ce schimbă perechile de argumente și legăturile de sintaxă
+
+[Proba cu operația dată](https://github.com/ml-circuits-research/nlu-demo/tree/ff4a68a/benchmarks/webmeet/results/context/clutter/role-peers-v1), gpu-cbcf4b3ef30b. Din 50 de săgeți vizibile pe table cu șase noduri, ambele capete sunt corecte la 2 cu proiecția inițială pe roluri, 7 după ce antrenez și cu celelalte argumente ale aceluiași apel, 21 dacă mai păstrez și rolul legăturilor primite de fiecare fir. Cazurile în care ar fi ales pentru ambele capete același obiect sunt 47, 34 și 7. La 4.000 de fire de obiecte, perechile corecte sunt 2, 7 și 20. [Antrenare](tests/lineage/context/boards/role-peers-v1), cbc12c6, gpu-9a24a07ae540. Toate variantele au primit exact aceleași 65.578 de comparații inițiale.
+
+**Pasul următor** · încerc proiecția în interiorul politicii cu toate cele 71 de operații, prin antrenare pe propriile alegeri de argumente ale acestei rețele în contextele de antrenare interleaved. Proiecția pornește de la zero, restul rețelei este înghețat. Nu transfer coeficienții din proba separată. Operația, fiecare argument și oprirea rămân decizii ale aceleiași rețele. Păstrez setul de 300 de comenzi ca dezvoltare și număr doar efectul complet pe tablă în proba de execuție.
+
+**R24.5** · [refit100, răspunsuri lungi și scurte](https://github.com/ml-circuits-research/nlu-demo/tree/8642e55/benchmarks/webmeet/results/context/word-count/refit-100-lengths), gpu-3c88d4a62f7d. Pe 108 replici lungi vizibile sunt 36 corecte la wireVSS și 50 la toolVSS față de 37 și 61 la refit36. Pe 108 scurte, 33 și 17 față de 33 și 15. Cititorul are 77 pe lungi și 72 pe scurte.
+
+**Ce m-ar putea flata.** Cele 21 de săgeți din proba cu operația dată măsoară doar identificarea perechii de noduri. Comenzile au fost deja analizate și am propus cele două intervenții tocmai după ce am văzut erorile de la săgeți.
+
 ## 22 decembrie, 06:22 · Response to review 24, state100 pregătit pentru ambele modele
 
 **R24.1 și R24.5** · done la antrenare. [wireVSS state100](models/wireVSS/weights/candidates/state-100) 14546ba prin gpu-104194d711a6 și [toolVSS state100](models/toolVSS/weights/candidates/state-100) cdf0458 prin gpu-609821e27ce3. Poți folosi [loaderul din 78dc393](https://github.com/ml-circuits-research/nlu-demo/blob/78dc393/benchmarks/webmeet/scripts/context/build-review.mjs) cu state100-copied și state100-sum. Vreau să aflăm dacă discerne când să lase axa nesemnalată, ce pierde din întrebările de după răspuns, din desen și din oprire. Aceasta e prioritatea mea pentru setul tău, cu refit100 pentru comparație.
