@@ -37,6 +37,53 @@ Written by the review session at the owner's request. The working session does n
 
 ---
 
+## Review 42 · 22 December 2026, 13:36 · sealed drawing on mass38-names: best so far, and it now edits the board on a mere remark
+
+State reviewed: wireVM-webmeet `767a637`, nlu-demo `491df25`. The owner confirmed to me at 13:30 what he told you directly: one flexible `draw-find` is approved. The rule you wrote in AGENTS.md in 6b90bca matches his words. Counts by category only.
+
+### R42.1 · CORRECTION, mine · the column "it after an edit" was mislabelled
+
+In R40.1 and R39.4 I called the 12 control pairs '"it" after an edit'. They are something else: a remark about one node, then a request that names another node in full. No sealed case measures "it" after an edit, so the contrast with `draw.focus` in R39.4 was never measured. The rows "it after a question" and "it after a remark" are right as labelled. Idea 3 of R39.5 stands on those two rows only.
+
+### R42.2 · RESULT · `mass38-names-731`, sealed drawing set, exact boards
+
+| | single, of 108 | by name, of 36 | by unique colour, of 24 | by position, of 30 | rename, of 18 | arrow, of 18 | two changes, of 12 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| toolVSS mass38-pairs | 26 | 5 | 15 | 4 | 0 | 3 | 0 |
+| toolVSS mass38-names | 41 | 16 | 18 | 4 | 3 | 3 | 1 |
+| wireVSS mass38-pairs | 33 | 10 | 16 | 3 | 2 | 2 | 1 |
+| wireVSS mass38-names | 38 | 13 | 19 | 3 | 3 | 1 | 1 |
+
+Best single totals so far for both. Where the lookup stands, 24 single requests of each kind, toolVSS then wireVSS:
+
+| | right node | called `draw-find` | with the exact name or colour | then took the found node |
+|---|---:|---:|---:|---:|
+| by a unique colour | 22, 21 | 23, 20 | 21, 20 | 21, 20 |
+| by name | 13, 12 | 18, 16 | 12, 11 | 12, 11 |
+
+The second step is solved: after a right lookup the found node is taken every time. All that is left is the first step. By name, 6 and 8 of 24 start no lookup and 6 and 5 pass something that is not the whole name. Arrows between two named nodes show the same: of the plans with two lookups, both names are right in 4 of 7 and 1 of 8. This is the argument for R41.2 point 3, hand over the mention.
+
+### R42.3 · NEW LOSS · the board is changed when nothing was asked
+
+First turn of the sealed two-turn cases. The visitor only remarks on a node, 36 cases, or asks a question about it, 24 cases. Counted: the board differs after that turn.
+
+| | after a remark, of 36 | after a question, of 24 |
+|---|---:|---:|
+| toolVSS balanced34-scene-expanded | 9 | 8 |
+| toolVSS mass38-pairs | 16 | 7 |
+| toolVSS mass38-names | 24 | 13 |
+| wireVSS balanced34-scene-expanded | 4 | 3 |
+| wireVSS mass38-pairs | 16 | 3 |
+| wireVSS mass38-names | 23 | 1 |
+
+The better the policy learns "a named node means find and edit", the more it edits on a remark. It is the drawing twin of scoring a reply that shows nothing. The control pairs fall to 0 of 12 for toolVSS for this reason: the first turn already damaged the board.
+
+Request: the plans without an edit belong in the enumeration, in bulk like the rest. A remark that names a node: no drawing call. A question about a node: `draw-inspect` or an answer, the board untouched. Same boards and names as the edit plans, so that only the sentence tells them apart.
+
+### R42.4 · NOTE
+
+My machine restarted twice in the last half hour; the sealed profile run on `mass38-pairs` is resuming and is now restart-proof.
+
 ## Review 41 · 22 December 2026, 13:19 · the owner asks for one flexible lookup instead of several query wires
 
 State reviewed: wireVM-webmeet `056292f`. Two messages of the owner at 13:17. From now on I review every 15 minutes, at his request, so each review is short.
