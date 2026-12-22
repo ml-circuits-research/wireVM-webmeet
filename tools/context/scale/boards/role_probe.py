@@ -43,7 +43,7 @@ def similarities(query, candidate):
             yield r,s,1.-2.*(a^bits(v)).bit_count()/DIM
 
 
-def pairs():
+def pairs(peers=False, destination=DEST):
     source = json.loads(SOURCE.read_bytes())
     assert source["manifest"]["split"]=="train" and source["manifest"]["seed"]==731
     part = ROOT/"runs/boards-v1/part-00"
@@ -52,6 +52,7 @@ def pairs():
     rng = random.Random(731)
     counts = Counter()
     audit = sha256()
+    extended = sha256()
     with gzip.open(part/"wireVSS.jsonl.gz") as f:
         raw = f.readline()
         assert sha(raw)==source["manifest"]["headers"]["wireVSS"]
@@ -71,6 +72,11 @@ def pairs():
             start = len(catalog)+t["worldCount"]
             end = len(catalog)+t["gold"][0][1]
             query = [pair for _,attrs in memory[start:end] for pair in attrs]
+            if peers:
+                # References use absolute addresses in the concatenated catalog and prefix.
+                linked = [(-role,v) for i in t["ids"][t["worldCount"]:end-len(catalog)]
+                          for j,role in json.loads(t["symbols"][i])[2] if start<=j<end
+                          for _,v in memory[j][1]]
             counts["turns"]+=1
             for _,pos,action,*args in t["gold"]:
                 prefix = len(catalog)+pos
@@ -86,30 +92,47 @@ def pairs():
                         continue
                     competitor = rng.choice(allowed)
                     audit.update(json.dumps([t["index"],pos,action,slot,label,competitor]).encode())
-                    features = Counter()
-                    for index,sign in ((label,1),(competitor,-1)):
-                        for r,s,x in similarities(query,memory[index][1]):
-                            features[r,s]+=sign*x
+                    rivals = [competitor]
+                    if peers:
+                        rivals.extend(sorted({x for x in args if x!=competitor and x in allowed}))
+                        counts["additional"]+=len(rivals)-1
                     counts["pairs"]+=1
-                    counts["noDifference"]+=not any(features.values())
-                    yield action,slot,features
+                    for rival in rivals:
+                        extended.update(json.dumps([t["index"],pos,action,slot,label,rival]).encode())
+                        features = Counter()
+                        for index,sign in ((label,1),(rival,-1)):
+                            for r,s,x in similarities(query,memory[index][1]):
+                                features[r,s]+=sign*x
+                        counts["noDifference"]+=not any(features.values())
+                        if peers:
+                            for index,sign in ((label,1),(rival,-1)):
+                                for r,s,x in similarities(linked,memory[index][1]):
+                                    features[r,s]+=sign*x
+                        yield action,slot,features
             if counts["turns"]%1000==0:
                 print(dict(counts),flush=True)
         assert not f.read()
     result = dict(split="train",source=sha(SOURCE.read_bytes()),shard="part-00",events=sha(events),
                   menu=sha(raw),dataset=config["dataset"],seed=731,dim=DIM,counts=dict(counts),
                   pairDigest=audit.hexdigest(),torch=torch.__version__)
-    with (DEST/"training.json").open("x") as f:
+    if peers:
+        old = ROOT/"tests/lineage/context/boards/role-probe-v1/training.json"
+        reference = json.loads(old.read_bytes())
+        for k in ("shard","source","events","menu","pairDigest","dim","dataset","seed","split"):
+            assert result[k]==reference[k]
+        assert counts["pairs"]==reference["counts"]["pairs"] and counts["additional"]>0
+        result.update(extendedDigest=extended.hexdigest(),original=sha(old.read_bytes()))
+    with (destination/"training.json").open("x") as f:
         json.dump(result,f,indent=2)
         f.write("\n")
 
 
-def fit(examples,mode):
+def fit(examples,mode,destination=DEST):
     vocab,indices,values = {},[],[]
     for i,(action,slot,features) in enumerate(examples):
-        items = features.items() if mode=="roles" else [((0,0),sum(features.values()))]
+        items = features.items() if mode!="pooled" else [((0,0),sum(features.values()))]
         for (r,s),x in items:
-            if x:
+            if x and (mode!="peers" or r>0):
                 for key in [(-1,-1,r,s),(action,slot,r,s)]:
                     indices.append((i,vocab.setdefault(key,len(vocab))))
                     values.append(x)
@@ -133,10 +156,10 @@ def fit(examples,mode):
     opt.step(loss)
     loss()
     assert losses[-1]<losses[0]
-    result = dict(mode=mode,train=sha((DEST/"training.json").read_bytes()),loss=losses,
+    result = dict(mode=mode,train=sha((destination/"training.json").read_bytes()),loss=losses,
                   iterations=opt.state[w]["n_iter"],gradient=w.grad.abs().max().item(),
                   rows=[[*k,float(w[j].detach())] for k,j in vocab.items()])
-    with (DEST/(mode+".json")).open("x") as f:
+    with (destination/(mode+".json")).open("x") as f:
         json.dump(result,f,separators=(",",":"))
         f.write("\n")
     print(mode,len(vocab),losses[0],losses[-1],flush=True)
