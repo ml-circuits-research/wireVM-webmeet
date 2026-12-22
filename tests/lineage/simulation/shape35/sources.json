@@ -1,0 +1,2692 @@
+{
+  "catalog": {
+    "arrow": "arrow",
+    "box": "rounded",
+    "callout": "callout",
+    "chevron": "chevron",
+    "circle": "circle",
+    "cloud": "cloud",
+    "cross": "cross",
+    "database": "database",
+    "diamond": "diamond",
+    "disk": "circle",
+    "document": "document",
+    "ellipse": "ellipse",
+    "hexagon": "hexagon",
+    "node": "rounded",
+    "note": "note",
+    "octagon": "octagon",
+    "oval": "ellipse",
+    "parallelogram": "parallelogram",
+    "pentagon": "pentagon",
+    "rectangle": "rectangle",
+    "rhombus": "diamond",
+    "rounded": "rounded",
+    "shield": "shield",
+    "square": "square",
+    "star": "star",
+    "terminator": "terminator",
+    "trapezoid": "trapezoid",
+    "triangle": "triangle"
+  },
+  "counts": {
+    "backward31.balanced": {
+      "aliases": {
+        "circle": {
+          "existing": 29,
+          "label": 29
+        },
+        "cloud": {
+          "existing": 18,
+          "label": 18
+        },
+        "diamond": {
+          "existing": 22,
+          "label": 22
+        },
+        "document": {
+          "existing": 17,
+          "label": 17
+        },
+        "ellipse": {
+          "existing": 29,
+          "label": 29
+        },
+        "hexagon": {
+          "existing": 18,
+          "label": 18
+        },
+        "square": {
+          "existing": 29,
+          "label": 29
+        },
+        "star": {
+          "existing": 26,
+          "label": 26
+        },
+        "triangle": {
+          "existing": 27,
+          "label": 27
+        }
+      },
+      "how": {
+        "existing": {
+          "name": 72,
+          "position": 72,
+          "property": 71
+        },
+        "label": {
+          "creation": 215
+        }
+      },
+      "literals": {
+        "literal.circle": {
+          "existing": 29,
+          "label": 29
+        },
+        "literal.cloud": {
+          "existing": 18,
+          "label": 18
+        },
+        "literal.diamond": {
+          "existing": 22,
+          "label": 22
+        },
+        "literal.document": {
+          "existing": 17,
+          "label": 17
+        },
+        "literal.ellipse": {
+          "existing": 29,
+          "label": 29
+        },
+        "literal.hexagon": {
+          "existing": 18,
+          "label": 18
+        },
+        "literal.square": {
+          "existing": 29,
+          "label": 29
+        },
+        "literal.star": {
+          "existing": 26,
+          "label": 26
+        },
+        "literal.triangle": {
+          "existing": 27,
+          "label": 27
+        }
+      },
+      "origin": {
+        "existing": {
+          "before": 215
+        }
+      },
+      "sharedLiteralIDs": [
+        "literal.circle",
+        "literal.cloud",
+        "literal.diamond",
+        "literal.document",
+        "literal.ellipse",
+        "literal.hexagon",
+        "literal.square",
+        "literal.star",
+        "literal.triangle"
+      ],
+      "source": {
+        "opus": {
+          "existing": 215,
+          "label": 215
+        }
+      },
+      "step": {
+        "existing": {
+          "1": 215
+        },
+        "label": {
+          "1": 215
+        }
+      },
+      "total": {
+        "affectedTurns": 430,
+        "allNodeLabels": 429,
+        "drawTurns": 1505,
+        "existing": 215,
+        "label": 215,
+        "turns": 1505
+      }
+    },
+    "backward31.control": {
+      "aliases": {
+        "circle": {
+          "existing": 10
+        },
+        "cloud": {
+          "existing": 16
+        },
+        "diamond": {
+          "existing": 10
+        },
+        "document": {
+          "existing": 14
+        },
+        "ellipse": {
+          "existing": 14
+        },
+        "hexagon": {
+          "existing": 16
+        },
+        "square": {
+          "existing": 10
+        },
+        "star": {
+          "existing": 20
+        },
+        "triangle": {
+          "existing": 16
+        }
+      },
+      "how": {
+        "existing": {
+          "name": 126
+        }
+      },
+      "literals": {
+        "literal.circle": {
+          "existing": 10
+        },
+        "literal.cloud": {
+          "existing": 16
+        },
+        "literal.diamond": {
+          "existing": 10
+        },
+        "literal.document": {
+          "existing": 14
+        },
+        "literal.ellipse": {
+          "existing": 14
+        },
+        "literal.hexagon": {
+          "existing": 16
+        },
+        "literal.square": {
+          "existing": 10
+        },
+        "literal.star": {
+          "existing": 20
+        },
+        "literal.triangle": {
+          "existing": 16
+        }
+      },
+      "origin": {
+        "existing": {
+          "before": 126
+        }
+      },
+      "sharedLiteralIDs": [],
+      "source": {
+        "opus": {
+          "existing": 126
+        }
+      },
+      "step": {
+        "existing": {
+          "1": 126
+        }
+      },
+      "total": {
+        "affectedTurns": 126,
+        "drawTurns": 384,
+        "existing": 126,
+        "turns": 384
+      }
+    },
+    "backward31.memory": {
+      "aliases": {
+        "circle": {
+          "existing": 10
+        },
+        "cloud": {
+          "existing": 16
+        },
+        "diamond": {
+          "existing": 10
+        },
+        "document": {
+          "existing": 14
+        },
+        "ellipse": {
+          "existing": 14
+        },
+        "hexagon": {
+          "existing": 16
+        },
+        "square": {
+          "existing": 10
+        },
+        "star": {
+          "existing": 20
+        },
+        "triangle": {
+          "existing": 16
+        }
+      },
+      "how": {
+        "existing": {
+          "pronoun": 126
+        }
+      },
+      "literals": {
+        "literal.circle": {
+          "existing": 10
+        },
+        "literal.cloud": {
+          "existing": 16
+        },
+        "literal.diamond": {
+          "existing": 10
+        },
+        "literal.document": {
+          "existing": 14
+        },
+        "literal.ellipse": {
+          "existing": 14
+        },
+        "literal.hexagon": {
+          "existing": 16
+        },
+        "literal.square": {
+          "existing": 10
+        },
+        "literal.star": {
+          "existing": 20
+        },
+        "literal.triangle": {
+          "existing": 16
+        }
+      },
+      "origin": {
+        "existing": {
+          "before": 126
+        }
+      },
+      "sharedLiteralIDs": [],
+      "source": {
+        "opus": {
+          "existing": 126
+        }
+      },
+      "step": {
+        "existing": {
+          "1": 126
+        }
+      },
+      "total": {
+        "affectedTurns": 126,
+        "drawTurns": 384,
+        "existing": 126,
+        "turns": 384
+      }
+    },
+    "backward31.multiple": {
+      "aliases": {
+        "circle": {
+          "existing": 34
+        },
+        "cloud": {
+          "existing": 35
+        },
+        "diamond": {
+          "existing": 43
+        },
+        "document": {
+          "existing": 39
+        },
+        "ellipse": {
+          "existing": 32
+        },
+        "hexagon": {
+          "existing": 36
+        },
+        "square": {
+          "existing": 33
+        },
+        "star": {
+          "existing": 46
+        },
+        "triangle": {
+          "existing": 38
+        }
+      },
+      "how": {
+        "existing": {
+          "name": 336
+        }
+      },
+      "literals": {
+        "literal.circle": {
+          "existing": 34
+        },
+        "literal.cloud": {
+          "existing": 35
+        },
+        "literal.diamond": {
+          "existing": 43
+        },
+        "literal.document": {
+          "existing": 39
+        },
+        "literal.ellipse": {
+          "existing": 32
+        },
+        "literal.hexagon": {
+          "existing": 36
+        },
+        "literal.square": {
+          "existing": 33
+        },
+        "literal.star": {
+          "existing": 46
+        },
+        "literal.triangle": {
+          "existing": 38
+        }
+      },
+      "origin": {
+        "existing": {
+          "before": 336
+        }
+      },
+      "sharedLiteralIDs": [],
+      "source": {
+        "opus": {
+          "existing": 336
+        }
+      },
+      "step": {
+        "existing": {
+          "1": 193,
+          "2": 143
+        }
+      },
+      "total": {
+        "affectedTurns": 288,
+        "drawTurns": 957,
+        "existing": 336,
+        "turns": 957
+      }
+    },
+    "backward31.original": {
+      "aliases": {
+        "circle": {
+          "existing": 28
+        },
+        "cloud": {
+          "existing": 23
+        },
+        "diamond": {
+          "existing": 23
+        },
+        "document": {
+          "existing": 32
+        },
+        "ellipse": {
+          "existing": 23
+        },
+        "hexagon": {
+          "existing": 17
+        },
+        "square": {
+          "existing": 20
+        },
+        "star": {
+          "existing": 24
+        },
+        "triangle": {
+          "existing": 27
+        }
+      },
+      "how": {
+        "existing": {
+          "name": 162,
+          "position": 22,
+          "pronoun": 16,
+          "property": 17
+        }
+      },
+      "literals": {
+        "literal.circle": {
+          "existing": 28
+        },
+        "literal.cloud": {
+          "existing": 23
+        },
+        "literal.diamond": {
+          "existing": 23
+        },
+        "literal.document": {
+          "existing": 32
+        },
+        "literal.ellipse": {
+          "existing": 23
+        },
+        "literal.hexagon": {
+          "existing": 17
+        },
+        "literal.square": {
+          "existing": 20
+        },
+        "literal.star": {
+          "existing": 24
+        },
+        "literal.triangle": {
+          "existing": 27
+        }
+      },
+      "origin": {
+        "existing": {
+          "before": 217
+        }
+      },
+      "sharedLiteralIDs": [],
+      "source": {
+        "opus": {
+          "existing": 115
+        },
+        "qwen": {
+          "existing": 102
+        }
+      },
+      "step": {
+        "existing": {
+          "1": 196,
+          "2": 21
+        }
+      },
+      "total": {
+        "affectedTurns": 217,
+        "allNodeLabels": 68,
+        "drawTurns": 846,
+        "existing": 217,
+        "turns": 846
+      }
+    },
+    "backward31.retry": {
+      "aliases": {
+        "cloud": {
+          "existing": 3
+        },
+        "diamond": {
+          "existing": 2
+        },
+        "document": {
+          "existing": 1
+        },
+        "ellipse": {
+          "existing": 4
+        },
+        "hexagon": {
+          "existing": 2
+        },
+        "square": {
+          "existing": 1
+        },
+        "star": {
+          "existing": 3
+        },
+        "triangle": {
+          "existing": 1
+        }
+      },
+      "how": {
+        "existing": {
+          "name": 6,
+          "position": 1,
+          "pronoun": 8,
+          "property": 2
+        }
+      },
+      "literals": {
+        "literal.cloud": {
+          "existing": 3
+        },
+        "literal.diamond": {
+          "existing": 2
+        },
+        "literal.document": {
+          "existing": 1
+        },
+        "literal.ellipse": {
+          "existing": 4
+        },
+        "literal.hexagon": {
+          "existing": 2
+        },
+        "literal.square": {
+          "existing": 1
+        },
+        "literal.star": {
+          "existing": 3
+        },
+        "literal.triangle": {
+          "existing": 1
+        }
+      },
+      "origin": {
+        "existing": {
+          "before": 17
+        }
+      },
+      "sharedLiteralIDs": [],
+      "source": {
+        "opus": {
+          "existing": 17
+        }
+      },
+      "step": {
+        "existing": {
+          "1": 14,
+          "2": 3
+        }
+      },
+      "total": {
+        "affectedTurns": 17,
+        "allNodeLabels": 3,
+        "drawTurns": 71,
+        "existing": 17,
+        "turns": 71
+      }
+    },
+    "backward31.stories": {
+      "aliases": {
+        "circle": {
+          "existing": 47
+        },
+        "cloud": {
+          "existing": 57
+        },
+        "diamond": {
+          "existing": 58
+        },
+        "document": {
+          "existing": 59
+        },
+        "ellipse": {
+          "existing": 61
+        },
+        "hexagon": {
+          "existing": 55
+        },
+        "square": {
+          "existing": 51
+        },
+        "star": {
+          "existing": 60
+        },
+        "triangle": {
+          "existing": 59
+        }
+      },
+      "how": {
+        "existing": {
+          "unrecorded": 507
+        }
+      },
+      "literals": {
+        "literal.circle": {
+          "existing": 47
+        },
+        "literal.cloud": {
+          "existing": 57
+        },
+        "literal.diamond": {
+          "existing": 58
+        },
+        "literal.document": {
+          "existing": 59
+        },
+        "literal.ellipse": {
+          "existing": 61
+        },
+        "literal.hexagon": {
+          "existing": 55
+        },
+        "literal.square": {
+          "existing": 51
+        },
+        "literal.star": {
+          "existing": 60
+        },
+        "literal.triangle": {
+          "existing": 59
+        }
+      },
+      "origin": {
+        "existing": {
+          "before": 507
+        }
+      },
+      "sharedLiteralIDs": [],
+      "source": {
+        "opus": {
+          "existing": 507
+        }
+      },
+      "step": {
+        "existing": {
+          "1": 210,
+          "2": 297
+        }
+      },
+      "total": {
+        "affectedTurns": 507,
+        "allNodeLabels": 950,
+        "drawTurns": 1161,
+        "existing": 507,
+        "turns": 1161
+      }
+    },
+    "backward31.timeline": {
+      "aliases": {
+        "circle": {
+          "existing": 29
+        },
+        "cloud": {
+          "existing": 26
+        },
+        "diamond": {
+          "existing": 42
+        },
+        "document": {
+          "existing": 30
+        },
+        "ellipse": {
+          "existing": 29
+        },
+        "hexagon": {
+          "existing": 32
+        },
+        "square": {
+          "existing": 26
+        },
+        "star": {
+          "existing": 43
+        },
+        "triangle": {
+          "existing": 29
+        }
+      },
+      "how": {
+        "existing": {
+          "name": 286
+        }
+      },
+      "literals": {
+        "literal.circle": {
+          "existing": 29
+        },
+        "literal.cloud": {
+          "existing": 26
+        },
+        "literal.diamond": {
+          "existing": 42
+        },
+        "literal.document": {
+          "existing": 30
+        },
+        "literal.ellipse": {
+          "existing": 29
+        },
+        "literal.hexagon": {
+          "existing": 32
+        },
+        "literal.square": {
+          "existing": 26
+        },
+        "literal.star": {
+          "existing": 43
+        },
+        "literal.triangle": {
+          "existing": 29
+        }
+      },
+      "origin": {
+        "existing": {
+          "before": 286
+        }
+      },
+      "sharedLiteralIDs": [],
+      "source": {
+        "opus": {
+          "existing": 286
+        }
+      },
+      "step": {
+        "existing": {
+          "1": 144,
+          "2": 142
+        }
+      },
+      "total": {
+        "affectedTurns": 239,
+        "drawTurns": 666,
+        "existing": 286,
+        "turns": 666
+      }
+    },
+    "editor.context": {
+      "aliases": {
+        "cloud": {
+          "label": 7
+        }
+      },
+      "how": {
+        "label": {
+          "unrecorded": 7
+        }
+      },
+      "literals": {
+        "literal.Cloud": {
+          "label": 7
+        }
+      },
+      "origin": {},
+      "sharedLiteralIDs": [],
+      "source": {
+        "generated": {
+          "label": 7
+        }
+      },
+      "step": {
+        "label": {
+          "1": 7
+        }
+      },
+      "total": {
+        "affectedTurns": 7,
+        "allNodeLabels": 5553,
+        "drawTurns": 29635,
+        "label": 7,
+        "turns": 40425
+      }
+    },
+    "editor.train": {
+      "aliases": {
+        "arrow": {
+          "existing": 197,
+          "new": 212
+        },
+        "box": {
+          "primitive": 165
+        },
+        "callout": {
+          "existing": 184,
+          "new": 196
+        },
+        "chevron": {
+          "existing": 169,
+          "new": 174
+        },
+        "circle": {
+          "existing": 363,
+          "new": 3010,
+          "primitive": 158
+        },
+        "cloud": {
+          "existing": 172,
+          "label": 359,
+          "new": 172,
+          "relabel": 71
+        },
+        "cross": {
+          "existing": 175,
+          "new": 180
+        },
+        "database": {
+          "existing": 183,
+          "label": 1,
+          "new": 174
+        },
+        "diamond": {
+          "existing": 357,
+          "new": 3119,
+          "primitive": 154
+        },
+        "document": {
+          "existing": 179,
+          "new": 179
+        },
+        "ellipse": {
+          "existing": 385,
+          "new": 2768,
+          "primitive": 159
+        },
+        "hexagon": {
+          "existing": 329,
+          "new": 2591,
+          "primitive": 154
+        },
+        "node": {
+          "primitive": 156
+        },
+        "note": {
+          "existing": 181,
+          "label": 1,
+          "new": 170
+        },
+        "octagon": {
+          "existing": 211,
+          "new": 449
+        },
+        "oval": {
+          "existing": 204,
+          "new": 2297,
+          "primitive": 156
+        },
+        "parallelogram": {
+          "existing": 180,
+          "new": 174
+        },
+        "pentagon": {
+          "existing": 175,
+          "new": 471
+        },
+        "rectangle": {
+          "existing": 352,
+          "new": 2865,
+          "primitive": 227
+        },
+        "rounded": {
+          "primitive": 130
+        },
+        "shield": {
+          "existing": 176,
+          "new": 171
+        },
+        "square": {
+          "existing": 372,
+          "new": 2356,
+          "primitive": 143
+        },
+        "star": {
+          "existing": 395,
+          "label": 2,
+          "new": 2827,
+          "primitive": 172
+        },
+        "terminator": {
+          "existing": 166,
+          "new": 185
+        },
+        "trapezoid": {
+          "existing": 185,
+          "new": 180
+        },
+        "triangle": {
+          "existing": 342,
+          "new": 2904,
+          "primitive": 137
+        }
+      },
+      "how": {
+        "existing": {
+          "unrecorded": 5632
+        },
+        "label": {
+          "unrecorded": 363
+        },
+        "new": {
+          "unrecorded": 27824
+        },
+        "primitive": {
+          "unrecorded": 1911
+        },
+        "relabel": {
+          "unrecorded": 71
+        }
+      },
+      "literals": {
+        "literal.Cloud": {
+          "label": 359,
+          "relabel": 71
+        },
+        "literal.Database": {
+          "label": 1
+        },
+        "literal.Note": {
+          "label": 1
+        },
+        "literal.Star": {
+          "label": 2
+        },
+        "literal.arrow": {
+          "existing": 197,
+          "new": 212
+        },
+        "literal.box": {
+          "primitive": 165
+        },
+        "literal.callout": {
+          "existing": 184,
+          "new": 196
+        },
+        "literal.chevron": {
+          "existing": 169,
+          "new": 174
+        },
+        "literal.circle": {
+          "existing": 363,
+          "new": 3010,
+          "primitive": 158
+        },
+        "literal.cloud": {
+          "existing": 172,
+          "new": 172
+        },
+        "literal.cross": {
+          "existing": 175,
+          "new": 180
+        },
+        "literal.database": {
+          "existing": 183,
+          "new": 174
+        },
+        "literal.diamond": {
+          "existing": 357,
+          "new": 3119,
+          "primitive": 154
+        },
+        "literal.document": {
+          "existing": 179,
+          "new": 179
+        },
+        "literal.ellipse": {
+          "existing": 385,
+          "new": 2768,
+          "primitive": 159
+        },
+        "literal.hexagon": {
+          "existing": 329,
+          "new": 2591,
+          "primitive": 154
+        },
+        "literal.node": {
+          "primitive": 156
+        },
+        "literal.note": {
+          "existing": 181,
+          "new": 170
+        },
+        "literal.octagon": {
+          "existing": 211,
+          "new": 449
+        },
+        "literal.oval": {
+          "existing": 204,
+          "new": 2297,
+          "primitive": 156
+        },
+        "literal.parallelogram": {
+          "existing": 180,
+          "new": 174
+        },
+        "literal.pentagon": {
+          "existing": 175,
+          "new": 471
+        },
+        "literal.rectangle": {
+          "existing": 352,
+          "new": 2865,
+          "primitive": 227
+        },
+        "literal.rounded": {
+          "primitive": 130
+        },
+        "literal.shield": {
+          "existing": 176,
+          "new": 171
+        },
+        "literal.square": {
+          "existing": 372,
+          "new": 2356,
+          "primitive": 143
+        },
+        "literal.star": {
+          "existing": 395,
+          "new": 2827,
+          "primitive": 172
+        },
+        "literal.terminator": {
+          "existing": 166,
+          "new": 185
+        },
+        "literal.trapezoid": {
+          "existing": 185,
+          "new": 180
+        },
+        "literal.triangle": {
+          "existing": 342,
+          "new": 2904,
+          "primitive": 137
+        }
+      },
+      "origin": {
+        "existing": {
+          "before": 5632
+        },
+        "new": {
+          "tool.draw-node": 27824
+        }
+      },
+      "sharedLiteralIDs": [],
+      "source": {
+        "generated": {
+          "existing": 1690,
+          "label": 351,
+          "new": 21846,
+          "primitive": 1717,
+          "relabel": 71
+        },
+        "studio-shapes": {
+          "existing": 3942,
+          "new": 4001
+        },
+        "webmeet-diagram": {
+          "label": 12,
+          "new": 1962,
+          "primitive": 163
+        },
+        "webmeet-drawing": {
+          "new": 15,
+          "primitive": 31
+        }
+      },
+      "step": {
+        "existing": {
+          "1": 5632
+        },
+        "label": {
+          "1": 363
+        },
+        "new": {
+          "2": 27824
+        },
+        "primitive": {
+          "1": 1911
+        },
+        "relabel": {
+          "1": 71
+        }
+      },
+      "total": {
+        "affectedTurns": 35532,
+        "allNodeLabels": 44997,
+        "drawTurns": 426669,
+        "existing": 5632,
+        "label": 363,
+        "new": 27824,
+        "primitive": 1911,
+        "relabel": 71,
+        "turns": 895889
+      }
+    }
+  },
+  "creators": [
+    "tool.draw-arrow",
+    "tool.draw-complete-link",
+    "tool.draw-copy",
+    "tool.draw-group",
+    "tool.draw-node",
+    "tool.draw-shape"
+  ],
+  "evidenceSHA256": "a97d9fe7db56bea848e8f4b01c317c90592cc96eeb1e5b9319538804d4ce17ff",
+  "notes": {
+    "balancedSiblings": {
+      "all": {
+        "p.colour": 214,
+        "p.shape": 215
+      },
+      "how": {
+        "name": 72,
+        "position": 72,
+        "property": 71
+      },
+      "literalIDs": {
+        "literal.circle": 29,
+        "literal.cloud": 18,
+        "literal.diamond": 22,
+        "literal.document": 17,
+        "literal.ellipse": 29,
+        "literal.hexagon": 18,
+        "literal.square": 29,
+        "literal.star": 26,
+        "literal.triangle": 27
+      },
+      "pairs": [
+        {
+          "address": "literal.diamond",
+          "edit": "b32-balanced-opus-4-3-0",
+          "how": "name",
+          "label": "create-b32-balanced-opus-4-3-0",
+          "scene": "62c0978e7cef870322036672483c88edcedd34db2af59f9fb39303eeb65e9176"
+        },
+        {
+          "address": "literal.diamond",
+          "edit": "b32-balanced-opus-4-4-0",
+          "how": "position",
+          "label": "create-b32-balanced-opus-4-4-0",
+          "scene": "c5c74ffd640c04065fdac8c7af8ca9c2cf33e4dd5d65c1354eba51c29e6b03f8"
+        },
+        {
+          "address": "literal.circle",
+          "edit": "b32-balanced-opus-4-5-0",
+          "how": "property",
+          "label": "create-b32-balanced-opus-4-5-0",
+          "scene": "652538f52dbcf823d5c20dcacb2717e21e47152b853ecbf1551d7961d95650c1"
+        },
+        {
+          "address": "literal.ellipse",
+          "edit": "b32-balanced-opus-4-18-0",
+          "how": "name",
+          "label": "create-b32-balanced-opus-4-18-0",
+          "scene": "efe9bcc0749f65a3e3a257c55623d57769d6a2cfcb67acd9c157f26b02b4917d"
+        },
+        {
+          "address": "literal.cloud",
+          "edit": "b32-balanced-opus-4-19-0",
+          "how": "position",
+          "label": "create-b32-balanced-opus-4-19-0",
+          "scene": "6c7bba2e49690b74b04b35dbadefb401e440a097040ceb8a923b929d652a6be0"
+        },
+        {
+          "address": "literal.triangle",
+          "edit": "b32-balanced-opus-4-20-0",
+          "how": "property",
+          "label": "create-b32-balanced-opus-4-20-0",
+          "scene": "85f1f2f311a4972ad5731527f1e395eb3aa9334540740d663a8599d427e81abe"
+        },
+        {
+          "address": "literal.diamond",
+          "edit": "b32-balanced-opus-4-33-0",
+          "how": "name",
+          "label": "create-b32-balanced-opus-4-33-0",
+          "scene": "7487b92815338100032423b571b6d1a213754e719fa91a824d7b23114c4c08dd"
+        },
+        {
+          "address": "literal.diamond",
+          "edit": "b32-balanced-opus-4-34-0",
+          "how": "position",
+          "label": "create-b32-balanced-opus-4-34-0",
+          "scene": "467d3a0f13a80a12d6be3506e0901f7444659bb13155b380971adbaadef575e4"
+        },
+        {
+          "address": "literal.square",
+          "edit": "b32-balanced-opus-4-35-0",
+          "how": "property",
+          "label": "create-b32-balanced-opus-4-35-0",
+          "scene": "c044e92e7b6ac1f68eadeeeae35e3ca9d17a7fa839502f603bc54a63cf294702"
+        },
+        {
+          "address": "literal.star",
+          "edit": "b32-balanced-opus-4-48-0",
+          "how": "name",
+          "label": "create-b32-balanced-opus-4-48-0",
+          "scene": "4046bd14a4be2293c8ff837d9d348b009aea5ce53fe4da88d03b32efab8b27ca"
+        },
+        {
+          "address": "literal.ellipse",
+          "edit": "b32-balanced-opus-4-49-0",
+          "how": "position",
+          "label": "create-b32-balanced-opus-4-49-0",
+          "scene": "5b39d101ac7ecc57528c657fc3170ed2797092cd9b4d9d1ad29ac42a56e8f3cb"
+        },
+        {
+          "address": "literal.square",
+          "edit": "b32-balanced-opus-4-50-0",
+          "how": "property",
+          "label": "create-b32-balanced-opus-4-50-0",
+          "scene": "c1dd81a8e04edcf6f2d3d24477e503f676484034ebd8beba64df93e2a55660ba"
+        },
+        {
+          "address": "literal.star",
+          "edit": "b32-balanced-opus-4-63-0",
+          "how": "name",
+          "label": "create-b32-balanced-opus-4-63-0",
+          "scene": "9318e03ae2e668771a21627411df3dfd8c5de40313ee3bae80aa40b3de1bd3d6"
+        },
+        {
+          "address": "literal.square",
+          "edit": "b32-balanced-opus-4-64-0",
+          "how": "position",
+          "label": "create-b32-balanced-opus-4-64-0",
+          "scene": "e61186a482f9ea89ef3e75c7fb3b18a7bdf3177497ed80d43dcd8d7bedcde6d1"
+        },
+        {
+          "address": "literal.circle",
+          "edit": "b32-balanced-opus-4-65-0",
+          "how": "property",
+          "label": "create-b32-balanced-opus-4-65-0",
+          "scene": "2c7f9b39608ef77cfec69c9c664159c9dc95228e876e22acbf6078e30d558085"
+        },
+        {
+          "address": "literal.cloud",
+          "edit": "b32-balanced-opus-4-78-0",
+          "how": "name",
+          "label": "create-b32-balanced-opus-4-78-0",
+          "scene": "73652f2252de5b528f88a26211f8ea3b105a888d36dfeaae276d6aa7644928a0"
+        },
+        {
+          "address": "literal.ellipse",
+          "edit": "b32-balanced-opus-4-79-0",
+          "how": "position",
+          "label": "create-b32-balanced-opus-4-79-0",
+          "scene": "e097da6bc2ca4e9bd0a59ba688ee7ccb23cb10717b1aff7b1b85553a5df94bd9"
+        },
+        {
+          "address": "literal.hexagon",
+          "edit": "b32-balanced-opus-4-80-0",
+          "how": "property",
+          "label": "create-b32-balanced-opus-4-80-0",
+          "scene": "ce994ddbade7448bddc3581b269dff17df9fe872fc71bf69dd7aae112c8f8420"
+        },
+        {
+          "address": "literal.circle",
+          "edit": "b32-balanced-opus-4-93-0",
+          "how": "name",
+          "label": "create-b32-balanced-opus-4-93-0",
+          "scene": "889ae4f5376bf99ea5a1e901f42c21bb7bfcd986a0a26cd7c07fe522f26fa81d"
+        },
+        {
+          "address": "literal.cloud",
+          "edit": "b32-balanced-opus-4-94-0",
+          "how": "position",
+          "label": "create-b32-balanced-opus-4-94-0",
+          "scene": "946acf08fa826857f26cf67b09a026373c22129f03ecc6925085cd812a7837c5"
+        },
+        {
+          "address": "literal.circle",
+          "edit": "b32-balanced-opus-4-95-0",
+          "how": "property",
+          "label": "create-b32-balanced-opus-4-95-0",
+          "scene": "68f6f671b9edd81edd6eac344873875158360db555110b393d6354786d447c0f"
+        },
+        {
+          "address": "literal.square",
+          "edit": "b32-balanced-opus-4-108-0",
+          "how": "name",
+          "label": "create-b32-balanced-opus-4-108-0",
+          "scene": "35f43571d5bf6103e2f1f96ba4f7e28c260f381db0a37101b3300f7f7421a678"
+        },
+        {
+          "address": "literal.square",
+          "edit": "b32-balanced-opus-4-109-0",
+          "how": "position",
+          "label": "create-b32-balanced-opus-4-109-0",
+          "scene": "f44b659a3fa46bc08f2e36f9cedcd28ca674339569792810020016a23119cd1e"
+        },
+        {
+          "address": "literal.diamond",
+          "edit": "b32-balanced-opus-4-110-0",
+          "how": "property",
+          "label": "create-b32-balanced-opus-4-110-0",
+          "scene": "a62dcc43a05ccadf085f8d5343295609c8999da32fe1db5d87577921fd718fc7"
+        },
+        {
+          "address": "literal.star",
+          "edit": "b32-balanced-opus-4-123-0",
+          "how": "name",
+          "label": "create-b32-balanced-opus-4-123-0",
+          "scene": "324e1c55a7122e246d3ee749c21b52350f8c52e29b8883b400fd1f4774391181"
+        },
+        {
+          "address": "literal.diamond",
+          "edit": "b32-balanced-opus-4-124-0",
+          "how": "position",
+          "label": "create-b32-balanced-opus-4-124-0",
+          "scene": "9141bdb7c2b43e4cbae33a0af5e55f30afb5cc9503af02fc54f537d8b6f63446"
+        },
+        {
+          "address": "literal.circle",
+          "edit": "b32-balanced-opus-4-125-0",
+          "how": "property",
+          "label": "create-b32-balanced-opus-4-125-0",
+          "scene": "34234970b1a26cd6f3993c4be649d14e95694649f3bd881d61679a836932d14c"
+        },
+        {
+          "address": "literal.triangle",
+          "edit": "b32-balanced-opus-4-138-0",
+          "how": "name",
+          "label": "create-b32-balanced-opus-4-138-0",
+          "scene": "a5cde2c503def019a1bbfc2df4d623fcf774cd03a9bfc71180b75fe929c46cfa"
+        },
+        {
+          "address": "literal.ellipse",
+          "edit": "b32-balanced-opus-4-139-0",
+          "how": "position",
+          "label": "create-b32-balanced-opus-4-139-0",
+          "scene": "b5855585c76f8579f4215e39c55a82ce1ef500acdfde7e113469aedcc4de2396"
+        },
+        {
+          "address": "literal.ellipse",
+          "edit": "b32-balanced-opus-4-140-0",
+          "how": "property",
+          "label": "create-b32-balanced-opus-4-140-0",
+          "scene": "20ea40d7734132cfc4ac9a914d298d46656fba70e37b1028f43d4d88d60da88c"
+        },
+        {
+          "address": "literal.triangle",
+          "edit": "b32-balanced-opus-4-153-0",
+          "how": "name",
+          "label": "create-b32-balanced-opus-4-153-0",
+          "scene": "5b1871626bc4f6b48fcd0d1a292997fc8b5d77882fb6b0715bd7c8621e318538"
+        },
+        {
+          "address": "literal.triangle",
+          "edit": "b32-balanced-opus-4-154-0",
+          "how": "position",
+          "label": "create-b32-balanced-opus-4-154-0",
+          "scene": "2a725f482a7bec8ee9082a4e55b58af466274365e9f0d774d68f6c8fecb48c85"
+        },
+        {
+          "address": "literal.document",
+          "edit": "b32-balanced-opus-4-155-0",
+          "how": "property",
+          "label": "create-b32-balanced-opus-4-155-0",
+          "scene": "d9a55edc1015547459aa8efd53ec856309a0a583995e34c6aafd16cd3967e19e"
+        },
+        {
+          "address": "literal.circle",
+          "edit": "b32-balanced-opus-4-168-0",
+          "how": "name",
+          "label": "create-b32-balanced-opus-4-168-0",
+          "scene": "de698b693ea7d8e0fdc4ab02bd7425aa31dba81278cb8bc2452965a29148e6b6"
+        },
+        {
+          "address": "literal.star",
+          "edit": "b32-balanced-opus-4-169-0",
+          "how": "position",
+          "label": "create-b32-balanced-opus-4-169-0",
+          "scene": "f34cbbe2b94098a11e3dca10295fa21d27137676d8501ba597bbe20adf50558a"
+        },
+        {
+          "address": "literal.square",
+          "edit": "b32-balanced-opus-4-170-0",
+          "how": "property",
+          "label": "create-b32-balanced-opus-4-170-0",
+          "scene": "0e4c9a987e181f4112f74ad09ad6cddd7161aad8d3ccb6b2a37f622f81daceb9"
+        },
+        {
+          "address": "literal.ellipse",
+          "edit": "b32-balanced-opus-4-183-0",
+          "how": "name",
+          "label": "create-b32-balanced-opus-4-183-0",
+          "scene": "64a98e1213e7651d254e1fc28e023d2bc5ef2149ccd0db5200cc2df7e78f4f01"
+        },
+        {
+          "address": "literal.star",
+          "edit": "b32-balanced-opus-4-184-0",
+          "how": "position",
+          "label": "create-b32-balanced-opus-4-184-0",
+          "scene": "a29bd82ec202424e82d3ce12b9eb622898b68ce3a5e2d4861117c4b58dc95ae6"
+        },
+        {
+          "address": "literal.cloud",
+          "edit": "b32-balanced-opus-4-185-0",
+          "how": "property",
+          "label": "create-b32-balanced-opus-4-185-0",
+          "scene": "b7dac320378f74952e2a4747083baec3c6fd0125e4ceca356ade920241419d4b"
+        },
+        {
+          "address": "literal.diamond",
+          "edit": "b32-balanced-opus-4-198-0",
+          "how": "name",
+          "label": "create-b32-balanced-opus-4-198-0",
+          "scene": "861d8a7ce9c9a8f556bd2827ff1aef839a6b9f0a1641a3078c3f99fe26613de5"
+        },
+        {
+          "address": "literal.document",
+          "edit": "b32-balanced-opus-4-199-0",
+          "how": "position",
+          "label": "create-b32-balanced-opus-4-199-0",
+          "scene": "582cb27a8be951d584c1558fecb59d86f4daa7b468944c2be23deee4802b571e"
+        },
+        {
+          "address": "literal.star",
+          "edit": "b32-balanced-opus-4-200-0",
+          "how": "property",
+          "label": "create-b32-balanced-opus-4-200-0",
+          "scene": "e4ce049596e492ec91d8bd67b8942ed6d5af36f099b6dac63d9a6f1ba57c7399"
+        },
+        {
+          "address": "literal.square",
+          "edit": "b32-balanced-opus-4-213-0",
+          "how": "name",
+          "label": "create-b32-balanced-opus-4-213-0",
+          "scene": "95a90551c800112c6b9cc323ee3b84b0dc2242ebea927217473383e463d4936f"
+        },
+        {
+          "address": "literal.document",
+          "edit": "b32-balanced-opus-4-214-0",
+          "how": "position",
+          "label": "create-b32-balanced-opus-4-214-0",
+          "scene": "e0c8618a1b3111e2a80d44b70a709fbf32946f0b57038b33f38aac8c211f78f9"
+        },
+        {
+          "address": "literal.circle",
+          "edit": "b32-balanced-opus-4-215-0",
+          "how": "property",
+          "label": "create-b32-balanced-opus-4-215-0",
+          "scene": "34c8b133441aaac19f0d1c66cc92b3b65f6207a382ad0050c1ad44217b6a5636"
+        },
+        {
+          "address": "literal.square",
+          "edit": "b32-balanced-opus-4-228-0",
+          "how": "name",
+          "label": "create-b32-balanced-opus-4-228-0",
+          "scene": "ca7ef422c23f98932fdc7672f41b680148d5030ddceacf6179ef33d1b7caaac9"
+        },
+        {
+          "address": "literal.cloud",
+          "edit": "b32-balanced-opus-4-229-0",
+          "how": "position",
+          "label": "create-b32-balanced-opus-4-229-0",
+          "scene": "0d0c96afd8e7cb35a6e92e96d72cd5da43ceaa6fcbeed5802ab0c7dd2a1b0dac"
+        },
+        {
+          "address": "literal.star",
+          "edit": "b32-balanced-opus-4-230-0",
+          "how": "property",
+          "label": "create-b32-balanced-opus-4-230-0",
+          "scene": "c269a871373314141ba0edfeaa8b974779c4b680c8108c42f7b4dbb2ff3faca3"
+        },
+        {
+          "address": "literal.circle",
+          "edit": "b32-balanced-opus-4-243-0",
+          "how": "name",
+          "label": "create-b32-balanced-opus-4-243-0",
+          "scene": "787f8ac0d05f6a1d5eac85bbecdbd1271ed64170f231998681fbcf0b684c8d3c"
+        },
+        {
+          "address": "literal.square",
+          "edit": "b32-balanced-opus-4-244-0",
+          "how": "position",
+          "label": "create-b32-balanced-opus-4-244-0",
+          "scene": "3ce1896373b27547e6d21b2f6faef996f40b2eb94541fc80be1a459a5930e738"
+        },
+        {
+          "address": "literal.circle",
+          "edit": "b32-balanced-opus-4-245-0",
+          "how": "property",
+          "label": "create-b32-balanced-opus-4-245-0",
+          "scene": "59c8849ac444c5fa06149e10c8608e5c327d1311151c1c7e411eb6a4baebaa86"
+        },
+        {
+          "address": "literal.hexagon",
+          "edit": "b32-balanced-opus-4-258-0",
+          "how": "name",
+          "label": "create-b32-balanced-opus-4-258-0",
+          "scene": "3a9b7bc72f01fc8775e127257058378560814b87add87ed4981912cd8889dd6e"
+        },
+        {
+          "address": "literal.square",
+          "edit": "b32-balanced-opus-4-259-0",
+          "how": "position",
+          "label": "create-b32-balanced-opus-4-259-0",
+          "scene": "707b4b72c825e0ab37f1d3422495e81778e1d92853715ef5735ed8e9c0cc04d5"
+        },
+        {
+          "address": "literal.ellipse",
+          "edit": "b32-balanced-opus-4-260-0",
+          "how": "property",
+          "label": "create-b32-balanced-opus-4-260-0",
+          "scene": "4616a35fd7039bce5fb0798b5b8a9b05e7091db5b1a6b588b5f0622f6b47c0eb"
+        },
+        {
+          "address": "literal.ellipse",
+          "edit": "b32-balanced-opus-4-273-0",
+          "how": "name",
+          "label": "create-b32-balanced-opus-4-273-0",
+          "scene": "ed33a30f1a5b2cf61d40dcea58a96d891d678e3846399fd9f10314c116a9cee0"
+        },
+        {
+          "address": "literal.document",
+          "edit": "b32-balanced-opus-4-274-0",
+          "how": "position",
+          "label": "create-b32-balanced-opus-4-274-0",
+          "scene": "93a5bcc2801169798ee2f16d2309d82945738be621542aabb47bb8f0e05c4ace"
+        },
+        {
+          "address": "literal.square",
+          "edit": "b32-balanced-opus-4-275-0",
+          "how": "property",
+          "label": "create-b32-balanced-opus-4-275-0",
+          "scene": "541e2711df6cb461ebfac67d64b4aafe7cf7246053386e21bdd4eb1122658103"
+        },
+        {
+          "address": "literal.diamond",
+          "edit": "b32-balanced-opus-4-288-0",
+          "how": "name",
+          "label": "create-b32-balanced-opus-4-288-0",
+          "scene": "4f763a207ce5a94f5dd320b2f959f112ee2df99d66e08791077b20350edcf735"
+        },
+        {
+          "address": "literal.circle",
+          "edit": "b32-balanced-opus-4-289-0",
+          "how": "position",
+          "label": "create-b32-balanced-opus-4-289-0",
+          "scene": "3fda0ec096c3dc2e4a2201da95c34ff633972cf86009007e2b08c87cfbe94a65"
+        },
+        {
+          "address": "literal.diamond",
+          "edit": "b32-balanced-opus-4-290-0",
+          "how": "property",
+          "label": "create-b32-balanced-opus-4-290-0",
+          "scene": "090e30c4c0ede565fd75dd6cc69dc1c5490c2d9ca56d5d4a11318829d522be46"
+        },
+        {
+          "address": "literal.document",
+          "edit": "b32-balanced-opus-4-303-0",
+          "how": "name",
+          "label": "create-b32-balanced-opus-4-303-0",
+          "scene": "372dc91cf66324acffaf367ec2e43e29168419d7ec7c4c43661b3f49d1d535a2"
+        },
+        {
+          "address": "literal.cloud",
+          "edit": "b32-balanced-opus-4-304-0",
+          "how": "position",
+          "label": "create-b32-balanced-opus-4-304-0",
+          "scene": "bbbaa85d0084791820afa95adf7514de6913e6472a8af09c301baeaeb0a7f377"
+        },
+        {
+          "address": "literal.star",
+          "edit": "b32-balanced-opus-4-305-0",
+          "how": "property",
+          "label": "create-b32-balanced-opus-4-305-0",
+          "scene": "9e3264a5320536d32412caf4a3b52e7077ff60509ea1a1fc6ae5b0fa57fe237a"
+        },
+        {
+          "address": "literal.hexagon",
+          "edit": "b32-balanced-opus-4-318-0",
+          "how": "name",
+          "label": "create-b32-balanced-opus-4-318-0",
+          "scene": "205e0c6288e9c46aaa134dd4cf99a434c104c751e8b155bc6861c8520e91a408"
+        },
+        {
+          "address": "literal.hexagon",
+          "edit": "b32-balanced-opus-4-319-0",
+          "how": "position",
+          "label": "create-b32-balanced-opus-4-319-0",
+          "scene": "b021bc9f6e99033c836cddc906262f4dd886810c6280490b26c1ae6c2eb169c9"
+        },
+        {
+          "address": "literal.circle",
+          "edit": "b32-balanced-opus-4-320-0",
+          "how": "property",
+          "label": "create-b32-balanced-opus-4-320-0",
+          "scene": "f6a9ed9fa7ba9394393dadd44bb409afb2b13b442b2142ff259cba77856c1eef"
+        },
+        {
+          "address": "literal.ellipse",
+          "edit": "b32-balanced-opus-4-333-0",
+          "how": "name",
+          "label": "create-b32-balanced-opus-4-333-0",
+          "scene": "d53280c1b3c0fb603250ca81ad06ae887c63298e3e85b68f4d3d8bc9c7bea107"
+        },
+        {
+          "address": "literal.ellipse",
+          "edit": "b32-balanced-opus-4-334-0",
+          "how": "position",
+          "label": "create-b32-balanced-opus-4-334-0",
+          "scene": "46056aa9405d640b5a164a12b3b479a6cc62eb79c33fe0a5cab46e204f318a47"
+        },
+        {
+          "address": "literal.triangle",
+          "edit": "b32-balanced-opus-4-335-0",
+          "how": "property",
+          "label": "create-b32-balanced-opus-4-335-0",
+          "scene": "6ed59fc03148519620ac5f4af9a6c63f204c4d1da7603ceb210f5a383ee29014"
+        },
+        {
+          "address": "literal.ellipse",
+          "edit": "b32-balanced-opus-4-348-0",
+          "how": "name",
+          "label": "create-b32-balanced-opus-4-348-0",
+          "scene": "f5325e786687c8e491b4ef077ceeb7e37414165954282a582c32b41f0ee8d3d9"
+        },
+        {
+          "address": "literal.document",
+          "edit": "b32-balanced-opus-4-349-0",
+          "how": "position",
+          "label": "create-b32-balanced-opus-4-349-0",
+          "scene": "b9457f4dc814184b7d3e0354cf1f287143fe19074260ad75cc94453f82820769"
+        },
+        {
+          "address": "literal.square",
+          "edit": "b32-balanced-opus-4-350-0",
+          "how": "property",
+          "label": "create-b32-balanced-opus-4-350-0",
+          "scene": "85ac9c0ce5267207057396ab910d13f5204a13cb05042e4421667ee6bffa1efa"
+        },
+        {
+          "address": "literal.cloud",
+          "edit": "b32-balanced-opus-6-3-0",
+          "how": "name",
+          "label": "create-b32-balanced-opus-6-3-0",
+          "scene": "97ff08433bbc2925a464bf2cd325399685ac3f0db377627f5d8c5da09a3104f6"
+        },
+        {
+          "address": "literal.hexagon",
+          "edit": "b32-balanced-opus-6-4-0",
+          "how": "position",
+          "label": "create-b32-balanced-opus-6-4-0",
+          "scene": "a5f0dea43a1974e1c71e6af8dc8020b379fe97c8d229e53f2d903181f69b021e"
+        },
+        {
+          "address": "literal.star",
+          "edit": "b32-balanced-opus-6-5-0",
+          "how": "property",
+          "label": "create-b32-balanced-opus-6-5-0",
+          "scene": "f1a5fe3eb16c0d516628c72578b9e850e17d2a3ae0b076e91211f3c567723d32"
+        },
+        {
+          "address": "literal.triangle",
+          "edit": "b32-balanced-opus-6-18-0",
+          "how": "name",
+          "label": "create-b32-balanced-opus-6-18-0",
+          "scene": "20537f3e845e84ca368a4abd8ae6f3701e66aef26c16e72c2714bff19d98cfb2"
+        },
+        {
+          "address": "literal.triangle",
+          "edit": "b32-balanced-opus-6-19-0",
+          "how": "position",
+          "label": "create-b32-balanced-opus-6-19-0",
+          "scene": "c3826807a33440f27c8e499250292d64df9f682ede185801aadf1d2b750a8963"
+        },
+        {
+          "address": "literal.cloud",
+          "edit": "b32-balanced-opus-6-20-0",
+          "how": "property",
+          "label": "create-b32-balanced-opus-6-20-0",
+          "scene": "429cfab19ec62a53575338a2b237fc2ba76ee33c622d03342f6c2a4b4790adb7"
+        },
+        {
+          "address": "literal.ellipse",
+          "edit": "b32-balanced-opus-6-33-0",
+          "how": "name",
+          "label": "create-b32-balanced-opus-6-33-0",
+          "scene": "abe8d1a6ef8a0ec6973a47f374f05bb16869de5816ea2bf6b9cc28c036b14e87"
+        },
+        {
+          "address": "literal.triangle",
+          "edit": "b32-balanced-opus-6-34-0",
+          "how": "position",
+          "label": "create-b32-balanced-opus-6-34-0",
+          "scene": "20ac47af7a816bd35394b70cc327adf5765611a7382387947c47e9b63a52bffe"
+        },
+        {
+          "address": "literal.square",
+          "edit": "b32-balanced-opus-6-35-0",
+          "how": "property",
+          "label": "create-b32-balanced-opus-6-35-0",
+          "scene": "64b8d7797c3d81e234d85ea9ec8cc8738c0df032d3833b32f57f805328540b49"
+        },
+        {
+          "address": "literal.square",
+          "edit": "b32-balanced-opus-6-48-0",
+          "how": "name",
+          "label": "create-b32-balanced-opus-6-48-0",
+          "scene": "22932d94ba234ddfb25c3acdf2362629ddc8738f0fab8c942069b69bbd4e5c76"
+        },
+        {
+          "address": "literal.star",
+          "edit": "b32-balanced-opus-6-49-0",
+          "how": "position",
+          "label": "create-b32-balanced-opus-6-49-0",
+          "scene": "920e6f0fa8e0ad70a5f8dd94d5b02fdc16de686b5b85e91640c2522ae2f90ffa"
+        },
+        {
+          "address": "literal.ellipse",
+          "edit": "b32-balanced-opus-6-50-0",
+          "how": "property",
+          "label": "create-b32-balanced-opus-6-50-0",
+          "scene": "8fabba29a01392f98487575da4f2ce4488e1299d02ee48fca26767e6f2588fa5"
+        },
+        {
+          "address": "literal.document",
+          "edit": "b32-balanced-opus-6-63-0",
+          "how": "name",
+          "label": "create-b32-balanced-opus-6-63-0",
+          "scene": "7ffe004fb8f3d281266c5843cc5eccda2b5a8ae03cc00840584b944faa992dd9"
+        },
+        {
+          "address": "literal.hexagon",
+          "edit": "b32-balanced-opus-6-64-0",
+          "how": "position",
+          "label": "create-b32-balanced-opus-6-64-0",
+          "scene": "66cf5ddaf458099c206cd2ef05580b86fba59f6b7fda169ef50a7cb3af2666a2"
+        },
+        {
+          "address": "literal.ellipse",
+          "edit": "b32-balanced-opus-6-65-0",
+          "how": "property",
+          "label": "create-b32-balanced-opus-6-65-0",
+          "scene": "c496ddc31fa64213be35289d093cecafa38939988d524087ced4ecf3feb3de34"
+        },
+        {
+          "address": "literal.hexagon",
+          "edit": "b32-balanced-opus-6-78-0",
+          "how": "name",
+          "label": "create-b32-balanced-opus-6-78-0",
+          "scene": "f774bb6cd9182f3d02fcd2ca79f2bd5582a166141d0edc38cc45b1da9d721c9b"
+        },
+        {
+          "address": "literal.diamond",
+          "edit": "b32-balanced-opus-6-79-0",
+          "how": "position",
+          "label": "create-b32-balanced-opus-6-79-0",
+          "scene": "1890b32afa620fbe053b9608d7dffa210a3cbf63ca466fb0078fe236a351e8fd"
+        },
+        {
+          "address": "literal.diamond",
+          "edit": "b32-balanced-opus-6-80-0",
+          "how": "property",
+          "label": "create-b32-balanced-opus-6-80-0",
+          "scene": "b2e37991e4e36691bd9b14ad3041c950705370d806815580aab6938c244a4943"
+        },
+        {
+          "address": "literal.ellipse",
+          "edit": "b32-balanced-opus-6-93-0",
+          "how": "name",
+          "label": "create-b32-balanced-opus-6-93-0",
+          "scene": "7c40ae4cba2706e2dd607e75e38bcb3374acdc474f57ee34b9af2f45b0299485"
+        },
+        {
+          "address": "literal.diamond",
+          "edit": "b32-balanced-opus-6-94-0",
+          "how": "position",
+          "label": "create-b32-balanced-opus-6-94-0",
+          "scene": "379f35aaa583c42fc0da26462c55d316c72f8f5eac4d7dca0734d2d558da3033"
+        },
+        {
+          "address": "literal.circle",
+          "edit": "b32-balanced-opus-6-95-0",
+          "how": "property",
+          "label": "create-b32-balanced-opus-6-95-0",
+          "scene": "a56968f8ec560cd3b133da697f0bcc057db071838cda88bc8050d8c5e7f38d0d"
+        },
+        {
+          "address": "literal.hexagon",
+          "edit": "b32-balanced-opus-6-108-0",
+          "how": "name",
+          "label": "create-b32-balanced-opus-6-108-0",
+          "scene": "9063c51c7cea8f7b2e8107f0783a368db47e390ddb928721b18285aea8caa966"
+        },
+        {
+          "address": "literal.square",
+          "edit": "b32-balanced-opus-6-109-0",
+          "how": "position",
+          "label": "create-b32-balanced-opus-6-109-0",
+          "scene": "c137129e7b68080eaf236d22ec0c04b972e96b66d4578b105f80f6eeb44cc28f"
+        },
+        {
+          "address": "literal.circle",
+          "edit": "b32-balanced-opus-6-110-0",
+          "how": "property",
+          "label": "create-b32-balanced-opus-6-110-0",
+          "scene": "4a36005c70b59442d1f3850c75e434f986087ff57484d7155565f045d7b80fe6"
+        },
+        {
+          "address": "literal.triangle",
+          "edit": "b32-balanced-opus-6-123-0",
+          "how": "name",
+          "label": "create-b32-balanced-opus-6-123-0",
+          "scene": "9a7b9e16a6a264115b7b7cc029f2a7a6b7c189e28ba631596366d8edc78ebfe5"
+        },
+        {
+          "address": "literal.square",
+          "edit": "b32-balanced-opus-6-124-0",
+          "how": "position",
+          "label": "create-b32-balanced-opus-6-124-0",
+          "scene": "cc0acc98d919477cb1fc361bc048b058e696f3aeabbecb9200d774c5ed3b47d8"
+        },
+        {
+          "address": "literal.hexagon",
+          "edit": "b32-balanced-opus-6-125-0",
+          "how": "property",
+          "label": "create-b32-balanced-opus-6-125-0",
+          "scene": "463d83c18cdaf75d8e4d2b4281d341b41d238a8e01bf43451e0a5b78228e41c3"
+        },
+        {
+          "address": "literal.cloud",
+          "edit": "b32-balanced-opus-6-138-0",
+          "how": "name",
+          "label": "create-b32-balanced-opus-6-138-0",
+          "scene": "592b68505d026abb8ed739a7f162cb66a48305dd20e96b3ecd2dea075a631d17"
+        },
+        {
+          "address": "literal.document",
+          "edit": "b32-balanced-opus-6-139-0",
+          "how": "position",
+          "label": "create-b32-balanced-opus-6-139-0",
+          "scene": "7df2bab0a54bc5950ceb6ac935eb800e9ee5243f8138ad1f69e4b523c95a732b"
+        },
+        {
+          "address": "literal.cloud",
+          "edit": "b32-balanced-opus-6-140-0",
+          "how": "property",
+          "label": "create-b32-balanced-opus-6-140-0",
+          "scene": "0f8819f50d4746a7297e4e21159ee41bd1c69c0e7b54a9dd6f42f394ac9c2847"
+        },
+        {
+          "address": "literal.circle",
+          "edit": "b32-balanced-opus-6-153-0",
+          "how": "name",
+          "label": "create-b32-balanced-opus-6-153-0",
+          "scene": "39eb87b1c1dcafa3725ef173cfae2da5e99e97304b731022f4ae631670f54ae7"
+        },
+        {
+          "address": "literal.star",
+          "edit": "b32-balanced-opus-6-154-0",
+          "how": "position",
+          "label": "create-b32-balanced-opus-6-154-0",
+          "scene": "54ea46cdd56ec455469f262e20db84c2ae6699fa6fdf6826f32ad5765ac1488a"
+        },
+        {
+          "address": "literal.triangle",
+          "edit": "b32-balanced-opus-6-155-0",
+          "how": "property",
+          "label": "create-b32-balanced-opus-6-155-0",
+          "scene": "74a947a0091bd5de8b9f87d16b1c081bf7341584b4d8eba3e445535eb0b79857"
+        },
+        {
+          "address": "literal.circle",
+          "edit": "b32-balanced-opus-6-168-0",
+          "how": "name",
+          "label": "create-b32-balanced-opus-6-168-0",
+          "scene": "110450685e7554b5d1c8a3d5959258c8b04f7163f274c3b4fdc55465dd1700ce"
+        },
+        {
+          "address": "literal.star",
+          "edit": "b32-balanced-opus-6-169-0",
+          "how": "position",
+          "label": "create-b32-balanced-opus-6-169-0",
+          "scene": "313535b65fb86d986bd5508157e0981f225a8292ac560b2b6719490e7ffdce8f"
+        },
+        {
+          "address": "literal.ellipse",
+          "edit": "b32-balanced-opus-6-170-0",
+          "how": "property",
+          "label": "create-b32-balanced-opus-6-170-0",
+          "scene": "d7043bb969102085a3da699c79b16919bd6b73edccea4a4e9bc0473a95de826b"
+        },
+        {
+          "address": "literal.star",
+          "edit": "b32-balanced-opus-6-183-0",
+          "how": "name",
+          "label": "create-b32-balanced-opus-6-183-0",
+          "scene": "30476416cca382c70f163b4517d6cd45d7a4a8dc0499c00d10cb736e4a0dce75"
+        },
+        {
+          "address": "literal.star",
+          "edit": "b32-balanced-opus-6-184-0",
+          "how": "position",
+          "label": "create-b32-balanced-opus-6-184-0",
+          "scene": "56e6a2a03a701d2e420c6a5baf346ff9dfbafe32a6b01b050daf54737fc4bc5b"
+        },
+        {
+          "address": "literal.cloud",
+          "edit": "b32-balanced-opus-6-185-0",
+          "how": "property",
+          "label": "create-b32-balanced-opus-6-185-0",
+          "scene": "b3f86c8144d67d1bf90ef1d3937c3f1e7d44093cd099e75c7431dbe38fb21464"
+        },
+        {
+          "address": "literal.square",
+          "edit": "b32-balanced-opus-6-198-0",
+          "how": "name",
+          "label": "create-b32-balanced-opus-6-198-0",
+          "scene": "5b6f35bb75e53912a75dff9e4ca86ee638b11aee92ef6386e2792211bd722b97"
+        },
+        {
+          "address": "literal.circle",
+          "edit": "b32-balanced-opus-6-199-0",
+          "how": "position",
+          "label": "create-b32-balanced-opus-6-199-0",
+          "scene": "62ef33893fc12a28253a11927ac787c780aa7dd29da1d21ef3f2349b5d84a56a"
+        },
+        {
+          "address": "literal.diamond",
+          "edit": "b32-balanced-opus-6-200-0",
+          "how": "property",
+          "label": "create-b32-balanced-opus-6-200-0",
+          "scene": "4db214c67c9c5e2a450a35e55e74aca4e9d3cbf8251678f086d646bf5bfdb7a5"
+        },
+        {
+          "address": "literal.document",
+          "edit": "b32-balanced-opus-6-213-0",
+          "how": "name",
+          "label": "create-b32-balanced-opus-6-213-0",
+          "scene": "ecb7bd9710964573437ccc216641089bacc1feff6f2683fbfbf4ee8f460c256a"
+        },
+        {
+          "address": "literal.star",
+          "edit": "b32-balanced-opus-6-214-0",
+          "how": "position",
+          "label": "create-b32-balanced-opus-6-214-0",
+          "scene": "af12c3d42889017eb3ba0b558d088e97f9e5127312dc9d5a7df0a3157aa64493"
+        },
+        {
+          "address": "literal.square",
+          "edit": "b32-balanced-opus-6-228-0",
+          "how": "name",
+          "label": "create-b32-balanced-opus-6-228-0",
+          "scene": "0511ef9b688d629e86666b66ec561e3d60d66aa99d18e9c504c92d008c673152"
+        },
+        {
+          "address": "literal.square",
+          "edit": "b32-balanced-opus-6-229-0",
+          "how": "position",
+          "label": "create-b32-balanced-opus-6-229-0",
+          "scene": "726afb6a29a2690d8ebe338077b4bd9ab3aae86975e33baaf52ccf4daccac61d"
+        },
+        {
+          "address": "literal.ellipse",
+          "edit": "b32-balanced-opus-6-230-0",
+          "how": "property",
+          "label": "create-b32-balanced-opus-6-230-0",
+          "scene": "13d64f1f0143730e3b400b4b01a2e33d197ecd825028b941637f23ee681e45d3"
+        },
+        {
+          "address": "literal.square",
+          "edit": "b32-balanced-opus-6-243-0",
+          "how": "name",
+          "label": "create-b32-balanced-opus-6-243-0",
+          "scene": "a32062436183f4cb57a53af585d30de9f3e92b6fc2263675b865feba79a694bd"
+        },
+        {
+          "address": "literal.star",
+          "edit": "b32-balanced-opus-6-244-0",
+          "how": "position",
+          "label": "create-b32-balanced-opus-6-244-0",
+          "scene": "ee6a52476caf20d364b357907a831b142c94de3a7237f855c0b8eb656243a51e"
+        },
+        {
+          "address": "literal.cloud",
+          "edit": "b32-balanced-opus-6-245-0",
+          "how": "property",
+          "label": "create-b32-balanced-opus-6-245-0",
+          "scene": "7a369d39487af99c0de875b75b6a78627462784c746164d60aff27ee14162fa0"
+        },
+        {
+          "address": "literal.ellipse",
+          "edit": "b32-balanced-opus-6-258-0",
+          "how": "name",
+          "label": "create-b32-balanced-opus-6-258-0",
+          "scene": "ddd7b55a1d0eb170d42122afac28a5edad428a14247cc53f12361585d5694e6f"
+        },
+        {
+          "address": "literal.ellipse",
+          "edit": "b32-balanced-opus-6-259-0",
+          "how": "position",
+          "label": "create-b32-balanced-opus-6-259-0",
+          "scene": "7fe49dc36a6d2840712ed3edcdba7c9dde003a711deeda5b7a3cfbd097ae047a"
+        },
+        {
+          "address": "literal.triangle",
+          "edit": "b32-balanced-opus-6-260-0",
+          "how": "property",
+          "label": "create-b32-balanced-opus-6-260-0",
+          "scene": "f3ef1043db7b9c9113313a5f355b72a1dd144234ecb20ee8b4eb2cd98adcd32a"
+        },
+        {
+          "address": "literal.cloud",
+          "edit": "b32-balanced-opus-6-273-0",
+          "how": "name",
+          "label": "create-b32-balanced-opus-6-273-0",
+          "scene": "8268ccfd9382d2bccfa195c91c7b5200269d70f8adec23099c9abf64f67b3d0c"
+        },
+        {
+          "address": "literal.circle",
+          "edit": "b32-balanced-opus-6-274-0",
+          "how": "position",
+          "label": "create-b32-balanced-opus-6-274-0",
+          "scene": "4561d478af8d853faa7002fd0677f5cd3fb6fb34b4150e804d7b47b806d5581c"
+        },
+        {
+          "address": "literal.square",
+          "edit": "b32-balanced-opus-6-275-0",
+          "how": "property",
+          "label": "create-b32-balanced-opus-6-275-0",
+          "scene": "3e13316f100815e672a17171002a415230bded8c0a20f06986d707457375a459"
+        },
+        {
+          "address": "literal.triangle",
+          "edit": "b32-balanced-opus-6-288-0",
+          "how": "name",
+          "label": "create-b32-balanced-opus-6-288-0",
+          "scene": "f0d2c708291a65e73b3396b20adba67b83602f6d8f00cee1c40b83159c4b9c38"
+        },
+        {
+          "address": "literal.circle",
+          "edit": "b32-balanced-opus-6-289-0",
+          "how": "position",
+          "label": "create-b32-balanced-opus-6-289-0",
+          "scene": "373c7948c923899b31879045cd63d22744fcbee44da3f10c305908836ed48ad1"
+        },
+        {
+          "address": "literal.diamond",
+          "edit": "b32-balanced-opus-6-290-0",
+          "how": "property",
+          "label": "create-b32-balanced-opus-6-290-0",
+          "scene": "a12b03b1536c2f9d439a5e153acab8575bb46c335299f008d8e7c69559d04107"
+        },
+        {
+          "address": "literal.star",
+          "edit": "b32-balanced-opus-6-303-0",
+          "how": "name",
+          "label": "create-b32-balanced-opus-6-303-0",
+          "scene": "4b591d72b14ab1027afe59500fc52b007e47b64e68412dc27d90cc540b68461f"
+        },
+        {
+          "address": "literal.document",
+          "edit": "b32-balanced-opus-6-304-0",
+          "how": "position",
+          "label": "create-b32-balanced-opus-6-304-0",
+          "scene": "81db40f0f6b938eaa04924b6c2172e51d3633997ce646b1aedee968fcd2ded6c"
+        },
+        {
+          "address": "literal.ellipse",
+          "edit": "b32-balanced-opus-6-305-0",
+          "how": "property",
+          "label": "create-b32-balanced-opus-6-305-0",
+          "scene": "64673f3bd60339ba1f787699b1c98c84c81501f0aa85198a125747421b629244"
+        },
+        {
+          "address": "literal.hexagon",
+          "edit": "b32-balanced-opus-6-318-0",
+          "how": "name",
+          "label": "create-b32-balanced-opus-6-318-0",
+          "scene": "d53050d38e68b9f7005293f1b097e857dba934b2be3a4a7328790248d934e790"
+        },
+        {
+          "address": "literal.ellipse",
+          "edit": "b32-balanced-opus-6-319-0",
+          "how": "position",
+          "label": "create-b32-balanced-opus-6-319-0",
+          "scene": "94d41191ec9a3cf22df2177dd58a472bab3a5c09447745afa4cfc0ee0e17542d"
+        },
+        {
+          "address": "literal.document",
+          "edit": "b32-balanced-opus-6-320-0",
+          "how": "property",
+          "label": "create-b32-balanced-opus-6-320-0",
+          "scene": "e4586b6bc82e168b6499f470cddbf74f68e09b67cb2f69c6f681367e2a4ed224"
+        },
+        {
+          "address": "literal.ellipse",
+          "edit": "b32-balanced-opus-6-333-0",
+          "how": "name",
+          "label": "create-b32-balanced-opus-6-333-0",
+          "scene": "39278e4f2c18f1942d5183f96fe76eafefc11c3da18cf7150a13d3b8b870de4c"
+        },
+        {
+          "address": "literal.hexagon",
+          "edit": "b32-balanced-opus-6-334-0",
+          "how": "position",
+          "label": "create-b32-balanced-opus-6-334-0",
+          "scene": "7f5e65c66ba54f1fda3b6edb469202ac4cd5ca85efe1af0083c1564fa23866cb"
+        },
+        {
+          "address": "literal.document",
+          "edit": "b32-balanced-opus-6-335-0",
+          "how": "property",
+          "label": "create-b32-balanced-opus-6-335-0",
+          "scene": "684c940242a7684c513d72bd11ed2fded3b10216df06f51d3de920232b333ce3"
+        },
+        {
+          "address": "literal.star",
+          "edit": "b32-balanced-opus-6-348-0",
+          "how": "name",
+          "label": "create-b32-balanced-opus-6-348-0",
+          "scene": "a20723aa120132a74279713ecc347bb187bd109f132d27ad6e0e9bb20c6516f1"
+        },
+        {
+          "address": "literal.diamond",
+          "edit": "b32-balanced-opus-6-349-0",
+          "how": "position",
+          "label": "create-b32-balanced-opus-6-349-0",
+          "scene": "c2cf169a09d56a7357cd26585ef729c11e1b05f746a54309644e424be742dda5"
+        },
+        {
+          "address": "literal.ellipse",
+          "edit": "b32-balanced-opus-6-350-0",
+          "how": "property",
+          "label": "create-b32-balanced-opus-6-350-0",
+          "scene": "85d022764e24d9a4c3b9e93ac99a951cf13f494136f9f5c17ce8b18d1d5f640d"
+        },
+        {
+          "address": "literal.circle",
+          "edit": "b32-balanced-opus-10-3-0",
+          "how": "name",
+          "label": "create-b32-balanced-opus-10-3-0",
+          "scene": "6233cba616d7595b8dd30b8a2e6f8b685cc82f52cf557521cd1c62cca5b151d3"
+        },
+        {
+          "address": "literal.circle",
+          "edit": "b32-balanced-opus-10-4-0",
+          "how": "position",
+          "label": "create-b32-balanced-opus-10-4-0",
+          "scene": "33019717d590851ff8c13d8a95732aa8c96b34c1091514ee28c355e499ba8d64"
+        },
+        {
+          "address": "literal.star",
+          "edit": "b32-balanced-opus-10-5-0",
+          "how": "property",
+          "label": "create-b32-balanced-opus-10-5-0",
+          "scene": "c1259479dda3ac0f32f9fc6dca4b44fe39b508b5a941a742f65c9c560aa11585"
+        },
+        {
+          "address": "literal.triangle",
+          "edit": "b32-balanced-opus-10-18-0",
+          "how": "name",
+          "label": "create-b32-balanced-opus-10-18-0",
+          "scene": "7b803b308a5a90310de35bc6edc6602330b65b32e4dd6063e5aff217c1a1d52b"
+        },
+        {
+          "address": "literal.circle",
+          "edit": "b32-balanced-opus-10-19-0",
+          "how": "position",
+          "label": "create-b32-balanced-opus-10-19-0",
+          "scene": "437269bdceb3b5c46d773324a02a3119a1a257afdb4a916bfe96d436e0c733e3"
+        },
+        {
+          "address": "literal.diamond",
+          "edit": "b32-balanced-opus-10-20-0",
+          "how": "property",
+          "label": "create-b32-balanced-opus-10-20-0",
+          "scene": "92b2c3927d7f5db8a29e217f0e08b2bcd3029e7daf919f6721d6a5eaaba45692"
+        },
+        {
+          "address": "literal.triangle",
+          "edit": "b32-balanced-opus-10-33-0",
+          "how": "name",
+          "label": "create-b32-balanced-opus-10-33-0",
+          "scene": "6c332e36fd38ddb202bd90d2a36e599cc90398ffc4a4eeb2911ecbe7cb7eee91"
+        },
+        {
+          "address": "literal.star",
+          "edit": "b32-balanced-opus-10-34-0",
+          "how": "position",
+          "label": "create-b32-balanced-opus-10-34-0",
+          "scene": "99323fd2c91843422c19015f795c1955960597fb768a097631d5de154ae557eb"
+        },
+        {
+          "address": "literal.square",
+          "edit": "b32-balanced-opus-10-35-0",
+          "how": "property",
+          "label": "create-b32-balanced-opus-10-35-0",
+          "scene": "c59a58f9d125fbf9f9fc2c919b0bbc324e276b2aacae5fa9d3cd4785e7ab02c5"
+        },
+        {
+          "address": "literal.square",
+          "edit": "b32-balanced-opus-10-48-0",
+          "how": "name",
+          "label": "create-b32-balanced-opus-10-48-0",
+          "scene": "544bf48e4d0dfbfc8da2e3a5ad201f9b93609da46b069b0f40cb32ad84497d7a"
+        },
+        {
+          "address": "literal.cloud",
+          "edit": "b32-balanced-opus-10-49-0",
+          "how": "position",
+          "label": "create-b32-balanced-opus-10-49-0",
+          "scene": "48b55afba6af2107d9e68cea62e0b7a3fcf0c4ffcc019ddd4541e0784b9c14f7"
+        },
+        {
+          "address": "literal.cloud",
+          "edit": "b32-balanced-opus-10-50-0",
+          "how": "property",
+          "label": "create-b32-balanced-opus-10-50-0",
+          "scene": "7adb3decf0e1284daab14bb08b119c1661f5a7cc365789f8590d15d17463d3ad"
+        },
+        {
+          "address": "literal.document",
+          "edit": "b32-balanced-opus-10-63-0",
+          "how": "name",
+          "label": "create-b32-balanced-opus-10-63-0",
+          "scene": "79eade08484467f589c7f4211fb6b41e347bfb6f953f8a762da4d215aa79462e"
+        },
+        {
+          "address": "literal.triangle",
+          "edit": "b32-balanced-opus-10-64-0",
+          "how": "position",
+          "label": "create-b32-balanced-opus-10-64-0",
+          "scene": "2f66e58a780d70bd6bf61568b0360205c716fef6cd8f81756dbb4cdb044fbc21"
+        },
+        {
+          "address": "literal.triangle",
+          "edit": "b32-balanced-opus-10-65-0",
+          "how": "property",
+          "label": "create-b32-balanced-opus-10-65-0",
+          "scene": "2296145336dfcd89f53b8375c2fc79237975899f01755e785e56baced259549d"
+        },
+        {
+          "address": "literal.diamond",
+          "edit": "b32-balanced-opus-10-78-0",
+          "how": "name",
+          "label": "create-b32-balanced-opus-10-78-0",
+          "scene": "289377929b059cf0198829f2ee727f41fdf85d5c2c7e3fa332f6bb051f987ee0"
+        },
+        {
+          "address": "literal.star",
+          "edit": "b32-balanced-opus-10-79-0",
+          "how": "position",
+          "label": "create-b32-balanced-opus-10-79-0",
+          "scene": "0ae8d3118d9da6a89af0c6256185e8285df2b05eeaabdc19e70f362b052e0f30"
+        },
+        {
+          "address": "literal.diamond",
+          "edit": "b32-balanced-opus-10-80-0",
+          "how": "property",
+          "label": "create-b32-balanced-opus-10-80-0",
+          "scene": "475320d62c8e44b2c3bdc50d2d58fbfe2d6781d3bddd2b03853eadadb1e1783f"
+        },
+        {
+          "address": "literal.star",
+          "edit": "b32-balanced-opus-10-93-0",
+          "how": "name",
+          "label": "create-b32-balanced-opus-10-93-0",
+          "scene": "a48e91542f7f55db1b95e38b08d0246a284ef61a0b1d9a45a6860679a7e2fbb9"
+        },
+        {
+          "address": "literal.circle",
+          "edit": "b32-balanced-opus-10-94-0",
+          "how": "position",
+          "label": "create-b32-balanced-opus-10-94-0",
+          "scene": "ca39798b3d3dcc07a373abe18e23e06eed3b7156af9b8296a761082aa259bf8f"
+        },
+        {
+          "address": "literal.ellipse",
+          "edit": "b32-balanced-opus-10-95-0",
+          "how": "property",
+          "label": "create-b32-balanced-opus-10-95-0",
+          "scene": "450dea42bd088291e664ffec6b3b3118dc5dcea55b773460a475846bddcea4b2"
+        },
+        {
+          "address": "literal.triangle",
+          "edit": "b32-balanced-opus-10-108-0",
+          "how": "name",
+          "label": "create-b32-balanced-opus-10-108-0",
+          "scene": "264272c1d61da1b06c39d6b15be52787a5e161c875f2e8b6cbee05c8562edea4"
+        },
+        {
+          "address": "literal.circle",
+          "edit": "b32-balanced-opus-10-109-0",
+          "how": "position",
+          "label": "create-b32-balanced-opus-10-109-0",
+          "scene": "e9e76fbf60d1531c39e210f5de6915771d7b4577e8444a2875e19e137a9e2057"
+        },
+        {
+          "address": "literal.ellipse",
+          "edit": "b32-balanced-opus-10-110-0",
+          "how": "property",
+          "label": "create-b32-balanced-opus-10-110-0",
+          "scene": "04684e9079cbaea527811d0d50e4d8175a24e96a601bde5abcda8423baeb9bf2"
+        },
+        {
+          "address": "literal.ellipse",
+          "edit": "b32-balanced-opus-10-123-0",
+          "how": "name",
+          "label": "create-b32-balanced-opus-10-123-0",
+          "scene": "74372a80b5f7828c311d945fa3129ea8212c629c20726e7894d9e892fc0abab7"
+        },
+        {
+          "address": "literal.star",
+          "edit": "b32-balanced-opus-10-124-0",
+          "how": "position",
+          "label": "create-b32-balanced-opus-10-124-0",
+          "scene": "84c894ebfcf9f00644813dee443a6269d7b28e46656b49a1cb3adee840d6a472"
+        },
+        {
+          "address": "literal.star",
+          "edit": "b32-balanced-opus-10-125-0",
+          "how": "property",
+          "label": "create-b32-balanced-opus-10-125-0",
+          "scene": "1ca41e1e58a8a3cd8e0878c0557dcdf14a4e95a5288f74358bdfb4e223441f61"
+        },
+        {
+          "address": "literal.hexagon",
+          "edit": "b32-balanced-opus-10-138-0",
+          "how": "name",
+          "label": "create-b32-balanced-opus-10-138-0",
+          "scene": "dd1b5eb3f50a74caffbc1f128e43f57138cb0c02ba4370a250c31a6606c50aba"
+        },
+        {
+          "address": "literal.square",
+          "edit": "b32-balanced-opus-10-139-0",
+          "how": "position",
+          "label": "create-b32-balanced-opus-10-139-0",
+          "scene": "ca4436fc49ef5d1061af64b38078f49fe9af74d9b0a181c097d0e896e82865fa"
+        },
+        {
+          "address": "literal.star",
+          "edit": "b32-balanced-opus-10-140-0",
+          "how": "property",
+          "label": "create-b32-balanced-opus-10-140-0",
+          "scene": "9557bf61109730f315fc1495676a0a5fa9be7ce29ccc5d32a3f7474357773205"
+        },
+        {
+          "address": "literal.circle",
+          "edit": "b32-balanced-opus-10-153-0",
+          "how": "name",
+          "label": "create-b32-balanced-opus-10-153-0",
+          "scene": "98b3bc7131398366a8614a128d53cf0894ae28d6604ad89390d6646ae39a3365"
+        },
+        {
+          "address": "literal.star",
+          "edit": "b32-balanced-opus-10-154-0",
+          "how": "position",
+          "label": "create-b32-balanced-opus-10-154-0",
+          "scene": "26e64ecaa960b53d60edb845039a20344c4d6c04e4c89b4b8537e81565b7b29b"
+        },
+        {
+          "address": "literal.triangle",
+          "edit": "b32-balanced-opus-10-155-0",
+          "how": "property",
+          "label": "create-b32-balanced-opus-10-155-0",
+          "scene": "65ef80ddc401fe6c37305540ff8ef5d10d9f4552da34f16db48778722612e1d1"
+        },
+        {
+          "address": "literal.hexagon",
+          "edit": "b32-balanced-opus-10-168-0",
+          "how": "name",
+          "label": "create-b32-balanced-opus-10-168-0",
+          "scene": "2ddd12a9e8578552eb462cae22e4b515cd228c8987c20a6b0dfe7a3e156eaf15"
+        },
+        {
+          "address": "literal.circle",
+          "edit": "b32-balanced-opus-10-169-0",
+          "how": "position",
+          "label": "create-b32-balanced-opus-10-169-0",
+          "scene": "ab579648035d291452ad145278149a520e3671f89bb8d27093846e959f982fba"
+        },
+        {
+          "address": "literal.circle",
+          "edit": "b32-balanced-opus-10-170-0",
+          "how": "property",
+          "label": "create-b32-balanced-opus-10-170-0",
+          "scene": "467d74c7e3127b533cae938c4a0f32a403cb6f8c3cc8e3d4201eff10d587b7b4"
+        },
+        {
+          "address": "literal.triangle",
+          "edit": "b32-balanced-opus-10-183-0",
+          "how": "name",
+          "label": "create-b32-balanced-opus-10-183-0",
+          "scene": "00b864c5a27e5e4c5502411486280a72c1c68ab32709631f642fc8d0239ca1d2"
+        },
+        {
+          "address": "literal.document",
+          "edit": "b32-balanced-opus-10-184-0",
+          "how": "position",
+          "label": "create-b32-balanced-opus-10-184-0",
+          "scene": "1f578e2a8de13da8cf7cbb9658ccf5ca032363228ba60a272bddeee5dbf5a63d"
+        },
+        {
+          "address": "literal.hexagon",
+          "edit": "b32-balanced-opus-10-185-0",
+          "how": "property",
+          "label": "create-b32-balanced-opus-10-185-0",
+          "scene": "34a6cf0dc626e7ee445e644017bb1680be9315c90429558e1414b72f7b7c78a2"
+        },
+        {
+          "address": "literal.ellipse",
+          "edit": "b32-balanced-opus-10-198-0",
+          "how": "name",
+          "label": "create-b32-balanced-opus-10-198-0",
+          "scene": "9bb9b687680369f6acd61199b7c0a7c573499b4c4b6fe8fa7c3a4b7d3767b288"
+        },
+        {
+          "address": "literal.triangle",
+          "edit": "b32-balanced-opus-10-199-0",
+          "how": "position",
+          "label": "create-b32-balanced-opus-10-199-0",
+          "scene": "a9843ae1c72cbf7b214ed2f49cb64189c86020fe53354e878b9f5c82b240004b"
+        },
+        {
+          "address": "literal.hexagon",
+          "edit": "b32-balanced-opus-10-200-0",
+          "how": "property",
+          "label": "create-b32-balanced-opus-10-200-0",
+          "scene": "0ef62b11324e5e03f3af8b695e230e783c669f7031b827c9b3b618b1ae59aa4d"
+        },
+        {
+          "address": "literal.square",
+          "edit": "b32-balanced-opus-10-213-0",
+          "how": "name",
+          "label": "create-b32-balanced-opus-10-213-0",
+          "scene": "93696fa8bda66a7e026490226404e0661a2b8aea7d44d03e3ee3be1751c9a731"
+        },
+        {
+          "address": "literal.hexagon",
+          "edit": "b32-balanced-opus-10-214-0",
+          "how": "position",
+          "label": "create-b32-balanced-opus-10-214-0",
+          "scene": "c37b0a855e07f04c15aba397737fef4219e88e0521fa153af15d393b734adfa9"
+        },
+        {
+          "address": "literal.cloud",
+          "edit": "b32-balanced-opus-10-215-0",
+          "how": "property",
+          "label": "create-b32-balanced-opus-10-215-0",
+          "scene": "743f48fdc3cd4e575fbab7c297055bd123ffe498bc262a24bf1342590e65923f"
+        },
+        {
+          "address": "literal.ellipse",
+          "edit": "b32-balanced-opus-10-228-0",
+          "how": "name",
+          "label": "create-b32-balanced-opus-10-228-0",
+          "scene": "8e90e5ee74ae7350fc136afc977c17d356fbd65473a1337ed554e2bdef372769"
+        },
+        {
+          "address": "literal.document",
+          "edit": "b32-balanced-opus-10-229-0",
+          "how": "position",
+          "label": "create-b32-balanced-opus-10-229-0",
+          "scene": "ff5acdb11a6c07dbb39de00eeb2289e0d689fd225aa709c8db521b6ce4867bb4"
+        },
+        {
+          "address": "literal.square",
+          "edit": "b32-balanced-opus-10-230-0",
+          "how": "property",
+          "label": "create-b32-balanced-opus-10-230-0",
+          "scene": "0dde96008aac7ac2ea30e823ae3d47e70391003365e55ac5af9fd7e5f6562302"
+        },
+        {
+          "address": "literal.triangle",
+          "edit": "b32-balanced-opus-10-243-0",
+          "how": "name",
+          "label": "create-b32-balanced-opus-10-243-0",
+          "scene": "bcc68b52b92471e980a845a49269cb9db6b26fa6b3adf2f5db2d34d5c7d5d273"
+        },
+        {
+          "address": "literal.circle",
+          "edit": "b32-balanced-opus-10-244-0",
+          "how": "position",
+          "label": "create-b32-balanced-opus-10-244-0",
+          "scene": "1317da2d3949423a6eee62cce2d8bdf66a3f567be7e3ffe06505d2735ad19e1f"
+        },
+        {
+          "address": "literal.hexagon",
+          "edit": "b32-balanced-opus-10-245-0",
+          "how": "property",
+          "label": "create-b32-balanced-opus-10-245-0",
+          "scene": "fcf437c2546fc8532d50fabad5826a77c27b74292acd96c30a5022aba5cc5f81"
+        },
+        {
+          "address": "literal.ellipse",
+          "edit": "b32-balanced-opus-10-258-0",
+          "how": "name",
+          "label": "create-b32-balanced-opus-10-258-0",
+          "scene": "42f65f1ae0427ac3f7e282eab8fec82d4173f5373e8582266bcf0321a3ab9740"
+        },
+        {
+          "address": "literal.square",
+          "edit": "b32-balanced-opus-10-259-0",
+          "how": "position",
+          "label": "create-b32-balanced-opus-10-259-0",
+          "scene": "63ca008977a8fe76be6429b4c9b77a89a747976f07be5daada7eb67466253cf8"
+        },
+        {
+          "address": "literal.diamond",
+          "edit": "b32-balanced-opus-10-260-0",
+          "how": "property",
+          "label": "create-b32-balanced-opus-10-260-0",
+          "scene": "2c6e6180242de03b289253ced50bca0cfcc655c0561e56e5743f65b2ff71503a"
+        },
+        {
+          "address": "literal.square",
+          "edit": "b32-balanced-opus-10-273-0",
+          "how": "name",
+          "label": "create-b32-balanced-opus-10-273-0",
+          "scene": "e4ebc6f0d305067bf965c4b09cbb2b567b92f8281660b295f5062928b03c89cf"
+        },
+        {
+          "address": "literal.circle",
+          "edit": "b32-balanced-opus-10-274-0",
+          "how": "position",
+          "label": "create-b32-balanced-opus-10-274-0",
+          "scene": "61dc7cf1dc02c435595799cab2e0b68a54bc2b2d00e16b6f6ac9c0c6b10790fc"
+        },
+        {
+          "address": "literal.square",
+          "edit": "b32-balanced-opus-10-275-0",
+          "how": "property",
+          "label": "create-b32-balanced-opus-10-275-0",
+          "scene": "010dffdbee0229a111e531b3c93c2c0cb38971bca43d81efcbb04c370871bd2d"
+        },
+        {
+          "address": "literal.hexagon",
+          "edit": "b32-balanced-opus-10-288-0",
+          "how": "name",
+          "label": "create-b32-balanced-opus-10-288-0",
+          "scene": "a5fe60cf3641b9656fa071d2e9de90dc6f882330a6388b85080816fbe37c500b"
+        },
+        {
+          "address": "literal.cloud",
+          "edit": "b32-balanced-opus-10-289-0",
+          "how": "position",
+          "label": "create-b32-balanced-opus-10-289-0",
+          "scene": "091543984073f828b3b1869e3526920e6225f24a507e2e5eef78eb3d8300b541"
+        },
+        {
+          "address": "literal.diamond",
+          "edit": "b32-balanced-opus-10-290-0",
+          "how": "property",
+          "label": "create-b32-balanced-opus-10-290-0",
+          "scene": "a34159d1671b168bbf383839f9e2f66e477b515bb1fd3ad201526467ca31a0fd"
+        },
+        {
+          "address": "literal.triangle",
+          "edit": "b32-balanced-opus-10-303-0",
+          "how": "name",
+          "label": "create-b32-balanced-opus-10-303-0",
+          "scene": "3874d681e05cdeaaaa9aa7aa1e061a09425ba94fd39c4e8dae9b4363d23b7b06"
+        },
+        {
+          "address": "literal.triangle",
+          "edit": "b32-balanced-opus-10-304-0",
+          "how": "position",
+          "label": "create-b32-balanced-opus-10-304-0",
+          "scene": "faccd3ede3f738f63a4f0df45cba2f0534e39047b764f7d88fd28874ce6e72da"
+        },
+        {
+          "address": "literal.triangle",
+          "edit": "b32-balanced-opus-10-305-0",
+          "how": "property",
+          "label": "create-b32-balanced-opus-10-305-0",
+          "scene": "1b69fc9448b8856c50a5ce8f7f0866080d37e847f0f49a630715bdd9e508a4eb"
+        },
+        {
+          "address": "literal.triangle",
+          "edit": "b32-balanced-opus-10-318-0",
+          "how": "name",
+          "label": "create-b32-balanced-opus-10-318-0",
+          "scene": "652d1d6d3eb03b8977bb58b0543aae0cc515d0a312ca5632a9d4512b1576c76b"
+        },
+        {
+          "address": "literal.diamond",
+          "edit": "b32-balanced-opus-10-319-0",
+          "how": "position",
+          "label": "create-b32-balanced-opus-10-319-0",
+          "scene": "cc9f27febd3302b291919c646f54966f0d9262e5bb88f431381e9b64133ade2c"
+        },
+        {
+          "address": "literal.triangle",
+          "edit": "b32-balanced-opus-10-320-0",
+          "how": "property",
+          "label": "create-b32-balanced-opus-10-320-0",
+          "scene": "18f4927ad84b5f1c70c5f152cacf83bcd61b29650bf7dd5de16de7b8e1f04a87"
+        },
+        {
+          "address": "literal.circle",
+          "edit": "b32-balanced-opus-10-333-0",
+          "how": "name",
+          "label": "create-b32-balanced-opus-10-333-0",
+          "scene": "abf07396b71d3f40913f0b0a71750a57238b6d8632c95cb53bc66f9990dc9758"
+        },
+        {
+          "address": "literal.cloud",
+          "edit": "b32-balanced-opus-10-334-0",
+          "how": "position",
+          "label": "create-b32-balanced-opus-10-334-0",
+          "scene": "ecdbd7576132273728f76dd79a12fe1e515715edf2cc43b97ac3bfdafda5da4b"
+        },
+        {
+          "address": "literal.triangle",
+          "edit": "b32-balanced-opus-10-335-0",
+          "how": "property",
+          "label": "create-b32-balanced-opus-10-335-0",
+          "scene": "c5f01b9288c0cefe18e2fcefac19609cb10f29ccac2a5128a05311c4f9226f3e"
+        },
+        {
+          "address": "literal.document",
+          "edit": "b32-balanced-opus-10-348-0",
+          "how": "name",
+          "label": "create-b32-balanced-opus-10-348-0",
+          "scene": "45f97bdd793b410377850b9ddc26bfb11092e4eaca47f2a2782d17f12d2f34bd"
+        },
+        {
+          "address": "literal.document",
+          "edit": "b32-balanced-opus-10-349-0",
+          "how": "position",
+          "label": "create-b32-balanced-opus-10-349-0",
+          "scene": "b5751b20514de43f446f22aa854e2f8ac31f455d0d328f9169fb35dc82c69599"
+        },
+        {
+          "address": "literal.diamond",
+          "edit": "b32-balanced-opus-10-350-0",
+          "how": "property",
+          "label": "create-b32-balanced-opus-10-350-0",
+          "scene": "23b851cf2ecf6d4ea494b759fe17c0fffde7b8a33797e07f98b386c140fdf4e5"
+        }
+      ]
+    }
+  },
+  "sources": {
+    "sop-llm-dataset/datasets/common/assistant/editor-circuits-v1/edition.json": "a6a2078c1adde2aaeb48df7d565673669ab21ca85e798bbefe95a94c23d84b56",
+    "sop-llm-dataset/datasets/common/assistant/editor-circuits-v1/manifest.csv": "b0814b008b4d0ff4e238d4409da202b30a627ac27b1c66c5492a9801008b3841",
+    "sop-llm-dataset/datasets/common/simulation/batches/backward31/accepted.jsonl": "2f4ddff6cd6a705dc73498b9ed68e0a5b7baa8c562f4d9bd3749257a4a9f86ba",
+    "sop-llm-dataset/datasets/common/simulation/batches/backward31/subscription/balanced/accepted.jsonl": "8b53aea000ac9bbca9eb1a1c138e98a5bc32524f88452c25506e46c6afc0327a",
+    "sop-llm-dataset/datasets/common/simulation/batches/backward31/subscription/balanced/goals.jsonl": "26f6e64951865228b15f478ea891602bf0d503f01e0b90c6bbe992ac09fec537",
+    "sop-llm-dataset/datasets/common/simulation/batches/backward31/subscription/control/accepted.jsonl": "730665366af1a17221c19e6bfa4b2fde7caf93a4314df6836fc9d284722e2f79",
+    "sop-llm-dataset/datasets/common/simulation/batches/backward31/subscription/memory/accepted.jsonl": "32c8ccfaba16384aab30a4b80650b01a3e490a84f891def687a9e44903243231",
+    "sop-llm-dataset/datasets/common/simulation/batches/backward31/subscription/multiple/accepted.jsonl": "bf180e4aeb252902d35255de38c925eec03c0c0020e34b1d821a006bbaba800b",
+    "sop-llm-dataset/datasets/common/simulation/batches/backward31/subscription/retry/accepted.jsonl": "6c9141710ff270bde5f146674f40f974e8486ec460c181199d3ccb5af97403d2",
+    "sop-llm-dataset/datasets/common/simulation/batches/backward31/subscription/stories/accepted.jsonl": "cf25ff25b69659aed4cb02c6fa1fe2cca7f79a4bb91621d7a76ec536a3247986",
+    "sop-llm-dataset/datasets/common/simulation/batches/backward31/subscription/timeline/accepted.jsonl": "687529b2f96aa52d4e2a383047785604bd90888dd5637a614af79dbc73bb68a1",
+    "sop-llm-dataset/worlds/diagram/editor/catalog.sop": "8e4dd524a610278474599875ac25f25dbc6b91a05ae429ae96e6a2e517a56eac",
+    "sop-llm-dataset/worlds/diagram/editor/effects.sop": "f41f303b6b8e3aa6d1633d992b7b5f7553c7621ce7eaac0184bfe7478e926134",
+    "sop-llm-dataset/worlds/diagram/editor/values.sop": "3a9d762f115adbd227deba3c99a8f0aecc6cea1e6c9b06cf4240f362150f156c"
+  }
+}
