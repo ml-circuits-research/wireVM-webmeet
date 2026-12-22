@@ -1,0 +1,37 @@
+{
+  "mode": "toolVSS",
+  "name": "toolVSS-blend31-input1-backward-731",
+  "params": {
+    "source": "9dc32102c1003278735c417d709c2157e4b605a6dead59039c870b6071edcc94",
+    "menu": "5918b9133db8b286962ed6fdee5557ee3858254fc746c74ecd124906d144f6a4",
+    "schedule": "9d7fc9f7a610364b7a27d8fea1dd229757336ed87deb2b18b517051a278ef79f",
+    "newTrace": "a33b525d3efe4f1497c279a86f7da66a54fc13f82e8fd24505ad05b7ba18ea86",
+    "parentTrace": "c2bcab5941ebb45316d578276f93f1f016656f5a0dd3522215fb3dca070bab20",
+    "eligible": 846,
+    "accepted": "2f4ddff6cd6a705dc73498b9ed68e0a5b7baa8c562f4d9bd3749257a4a9f86ba",
+    "complete": 9345,
+    "alternatives": {
+      "3": 342,
+      "2": 1686,
+      "4": 208,
+      "5": 28
+    },
+    "seed": 731,
+    "corpus": "backward",
+    "arm": "frozen",
+    "context": "sum",
+    "passes": 3,
+    "inputCondition": "input1",
+    "lr": 0.00015,
+    "projection": "contrast",
+    "projectionFile": "9c89a226b784f78044a514e320728a25c3963bec931d730bc215bbda0c016f3d",
+    "projectionArchive": "92977a8e04cd1e71c3f0a0ec62cc6fc3030a72c0aa35a2f5b18ad02b0be510da",
+    "continued": "4f008081bd15811da1c308a3421c586c1db65e792d3b357b06c9b70d5daf1af0"
+  },
+  "sha256": "f2ab70ac9be979c961412e412a3a3f5a9af55278a8af2ed350570afbe094c10e",
+  "source": "toolVSS-web31-input1-backward-731",
+  "projection": "toolVSS-input1-contrast-731",
+  "coordinates": 747,
+  "tensor": "b3847d0b87f74ef2fbd138eadaa3dfda1af75f45c34c61599e0b849ed3c5e84a",
+  "assembler": "1e76bf981f19d82b122216ba7179fd78c2ce97c5a13607ab2344f324881a7252"
+}
