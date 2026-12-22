@@ -1,0 +1,34 @@
+{
+  "sha256": "e405271fe817a9084d8e052355120185c995036c014ba8613637fc79c44529a2",
+  "delta": "93c01552f5d1b3c42e6866a35ff66afa280c839e6280516a695edd80ff793c43",
+  "model": "wireVSS-group-732",
+  "params": {
+    "source": "75a19e927f92252d6966fff543ed2327153123ab5211d32a7e66052814c32626",
+    "data": "79d0d4f0ee8dca3bd5ae9526be4a77b103254b06ceb639dc7483748bc3d971ea",
+    "context": "copied",
+    "menu": "6912ad40e3f93afe7bb16096ef3cff8db8a466b679246fe54b762229ad44b390",
+    "turns": 586,
+    "decisions": 1876,
+    "training": "729a23f009fe73ea83c8b08bca737713f23a543a1a4a84ca2833502249251677",
+    "transform": "8115fbf25f75d3572e9114ee6ec4e76dfc0e84043d525c2dcbaa95c483831334",
+    "mode": "wireVSS",
+    "fit": "group",
+    "corpus": "profile31",
+    "arm": "frozen",
+    "seed": 732,
+    "groupValues": true,
+    "epochs": 5,
+    "used": 586,
+    "order": "c998aed0a705507784f97c3350f74b52b8a1d3d66c4ffc9c0d7cd9ca3ce9897f",
+    "features": "d41808178778071ee04c7abef73ce613dcd68aeed19bad9c67f0416d1acd4438",
+    "torch": "2.14.0+cu130"
+  },
+  "lossPerScheduledDecision": [
+    0.465330601310425,
+    0.3902169804709772,
+    0.29484817627142235,
+    0.287459104668909,
+    0.24501152333420223
+  ],
+  "fitSeconds": 4.163447792001534
+}

@@ -1,0 +1,34 @@
+{
+  "sha256": "da5a56beb43cb0a1a9ffdf2b126eac4f3d1a3f2665b6ca83a8876889a8bf0b67",
+  "delta": "0a22287c7beda454ebc8f15851336d17969c172b246dd6ab3f2ec865a8d5162f",
+  "model": "toolVSS-group-732",
+  "params": {
+    "source": "9ae9ef0c95cffd0564fdc0ace23036f3c3c20f66587e2209d5c854a8581830e9",
+    "data": "79d0d4f0ee8dca3bd5ae9526be4a77b103254b06ceb639dc7483748bc3d971ea",
+    "context": "sum",
+    "menu": "6912ad40e3f93afe7bb16096ef3cff8db8a466b679246fe54b762229ad44b390",
+    "turns": 586,
+    "decisions": 1876,
+    "training": "729a23f009fe73ea83c8b08bca737713f23a543a1a4a84ca2833502249251677",
+    "transform": "8115fbf25f75d3572e9114ee6ec4e76dfc0e84043d525c2dcbaa95c483831334",
+    "mode": "toolVSS",
+    "fit": "group",
+    "corpus": "profile31",
+    "arm": "frozen",
+    "seed": 732,
+    "groupValues": true,
+    "epochs": 5,
+    "used": 586,
+    "order": "c998aed0a705507784f97c3350f74b52b8a1d3d66c4ffc9c0d7cd9ca3ce9897f",
+    "features": "d41808178778071ee04c7abef73ce613dcd68aeed19bad9c67f0416d1acd4438",
+    "torch": "2.14.0+cu130"
+  },
+  "lossPerScheduledDecision": [
+    0.4807761628180742,
+    0.42516296383302243,
+    0.4486428520668036,
+    0.5111405245149567,
+    0.5466805209101898
+  ],
+  "fitSeconds": 4.128697344000102
+}

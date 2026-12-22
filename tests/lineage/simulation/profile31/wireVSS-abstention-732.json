@@ -1,0 +1,34 @@
+{
+  "sha256": "54d76f57e6830c2fe49b13754f030ee307639ba3fffc3cc2d7944b037fb3e9d7",
+  "delta": "f494bb9b4f0b17c71fa72d5eb9165458ca8161a89c23ae876bf5d5f209ad3e82",
+  "model": "wireVSS-abstention-732",
+  "params": {
+    "source": "75a19e927f92252d6966fff543ed2327153123ab5211d32a7e66052814c32626",
+    "data": "79d0d4f0ee8dca3bd5ae9526be4a77b103254b06ceb639dc7483748bc3d971ea",
+    "context": "copied",
+    "menu": "6912ad40e3f93afe7bb16096ef3cff8db8a466b679246fe54b762229ad44b390",
+    "turns": 586,
+    "decisions": 1876,
+    "training": "729a23f009fe73ea83c8b08bca737713f23a543a1a4a84ca2833502249251677",
+    "transform": "8115fbf25f75d3572e9114ee6ec4e76dfc0e84043d525c2dcbaa95c483831334",
+    "mode": "wireVSS",
+    "fit": "abstention",
+    "corpus": "profile31",
+    "arm": "frozen",
+    "seed": 732,
+    "groupValues": false,
+    "epochs": 5,
+    "used": 586,
+    "order": "c998aed0a705507784f97c3350f74b52b8a1d3d66c4ffc9c0d7cd9ca3ce9897f",
+    "features": "6b196094d83e943be6b507e3129001a9bb52937f386213cf6225ef2ad78a5b1e",
+    "torch": "2.14.0+cu130"
+  },
+  "lossPerScheduledDecision": [
+    0.451172263985043,
+    0.23936661925393315,
+    0.16444647765116716,
+    0.13523791668249535,
+    0.13078025113672082
+  ],
+  "fitSeconds": 3.363788282003952
+}

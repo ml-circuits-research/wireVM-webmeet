@@ -1,0 +1,34 @@
+{
+  "sha256": "df40d1b428f5b1ae269ee641b9e60d5489b7b4a666f7d1064f072448e9fb11d3",
+  "delta": "a4cc8a589563a706ffd2523ce33e716d0f558480ad7c746bec6c606a7fc323ff",
+  "model": "toolVSS-abstention-733",
+  "params": {
+    "source": "9ae9ef0c95cffd0564fdc0ace23036f3c3c20f66587e2209d5c854a8581830e9",
+    "data": "79d0d4f0ee8dca3bd5ae9526be4a77b103254b06ceb639dc7483748bc3d971ea",
+    "context": "sum",
+    "menu": "6912ad40e3f93afe7bb16096ef3cff8db8a466b679246fe54b762229ad44b390",
+    "turns": 586,
+    "decisions": 1876,
+    "training": "729a23f009fe73ea83c8b08bca737713f23a543a1a4a84ca2833502249251677",
+    "transform": "8115fbf25f75d3572e9114ee6ec4e76dfc0e84043d525c2dcbaa95c483831334",
+    "mode": "toolVSS",
+    "fit": "abstention",
+    "corpus": "profile31",
+    "arm": "frozen",
+    "seed": 733,
+    "groupValues": false,
+    "epochs": 5,
+    "used": 586,
+    "order": "885cccca5b64272a5055fb281b7f6f2159162616e05ed61409c2200ed48c7715",
+    "features": "6b196094d83e943be6b507e3129001a9bb52937f386213cf6225ef2ad78a5b1e",
+    "torch": "2.14.0+cu130"
+  },
+  "lossPerScheduledDecision": [
+    0.46134940310215544,
+    0.2468355138744436,
+    0.20188627790794697,
+    0.1896951597994134,
+    0.16855331956804084
+  ],
+  "fitSeconds": 3.2615518499951577
+}
