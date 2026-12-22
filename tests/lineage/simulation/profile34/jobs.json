@@ -1,0 +1,300 @@
+{
+  "toolVSS-fit": {
+    "id": "gpu-0e324b577d11",
+    "command": "$HOME/nlp-venv/bin/python -Bu wireVM-webmeet/tools/simulation/profile34/fit34.py toolVSS",
+    "queued": "2026-12-22T09:40:51.226Z",
+    "started": "2026-12-22T09:42:25.668Z",
+    "ended": "2026-12-22T09:44:23.751Z",
+    "exit": 0,
+    "durationMs": 118083,
+    "output": [
+      "Replayed 1 16 1553",
+      "Replayed 17 272 22423",
+      "Replayed 33 528 30066",
+      "Replayed 49 784 36307",
+      "Replayed 65 1040 39915",
+      "Replayed 81 1202 43011",
+      "Replayed 97 1242 43753",
+      "Replayed 113 1276 44404",
+      "Replayed 129 1292 44758",
+      "Replayed 145 1316 45138",
+      "Replayed 161 1346 45616",
+      "Replayed 177 1383 46215",
+      "Replayed 193 1417 46748",
+      "Replayed 209 1441 47100",
+      "Replayed 225 1466 47374",
+      "Replayed 241 1491 47560",
+      "Replayed 257 1510 47715",
+      "Replayed 273 1526 47866",
+      "Replayed 289 1548 48080",
+      "Replayed 305 1570 48245",
+      "Replayed 321 1592 48414",
+      "packed Counter({'backward': 846, 'rehearsal': 241, 'direction': 205, 'knowledge': 173, 'abstain': 84, 'social': 42, 'node': 14})",
+      "Replayed 1 16 1718",
+      "Replayed 17 272 21056",
+      "cached 0 1605",
+      "cached 100 1605",
+      "cached 200 1605",
+      "cached 300 1605",
+      "cached 400 1605",
+      "cached 500 1605",
+      "cached 600 1605",
+      "cached 700 1605",
+      "cached 800 1605",
+      "cached 900 1605",
+      "cached 1000 1605",
+      "cached 1100 1605",
+      "cached 1200 1605",
+      "cached 1300 1605",
+      "cached 1400 1605",
+      "cached 1500 1605",
+      "cached 1600 1605",
+      "/tmp/tmpm83jypu1/op.zip 13867 6185ddfb7de5ee21b088353475a8f3a3e230ca86323350f403d4b0630e7589d0",
+      "toolVSS-request-731 {'explicit': 14, 'activeClose': 287, 'blankClose': 287}",
+      "/tmp/tmpzdnczkds/op.zip 13865 b41e4b74cd8c1098f286dfb34067687f81f8807552195961560299c0117ab900",
+      "toolVSS-partial-731 {'explicit': 14, 'activeClose': 155, 'blankClose': 148}",
+      "/tmp/tmpsrhos26z/op.zip 13868 7beee5866a4ecfca2c8ca0741d32888dd60c765aa65586f2fc9869d52c282948",
+      "toolVSS-request-732 {'explicit': 14, 'activeClose': 286, 'blankClose': 286}",
+      "/tmp/tmph6ymv273/op.zip 13873 d2ec7bc0a3aa9e4a59d3d09409ccd7a946bc685c0a98879c11fd7c63220642e7",
+      "toolVSS-partial-732 {'explicit': 14, 'activeClose': 155, 'blankClose': 148}",
+      "/tmp/tmpbnii4naf/op.zip 13864 4fc9c90a186a3c10f9bbfc0da69aeb707d9ae36695ae5c56e0911ef9be979126",
+      "toolVSS-request-733 {'explicit': 14, 'activeClose': 288, 'blankClose': 288}",
+      "/tmp/tmp5bnfyoo4/op.zip 13870 c8c5154220e1e6209e417b6e2f38345f13c1ab191311cf686bc8a4f7eec3934e",
+      "toolVSS-partial-733 {'explicit': 14, 'activeClose': 238, 'blankClose': 235}"
+    ],
+    "logSha256": "8a4a040bc1b800d333405bc7991b17e898651f5375afd297dc4a66afebc2c161"
+  },
+  "toolVSS-partial-731": {
+    "id": "gpu-9d81a51e63c6",
+    "command": "node nlu-demo/benchmarks/webmeet/scripts/context/profile34/run.mjs toolVSS 731 partial",
+    "queued": "2026-12-22T09:43:36.629Z",
+    "started": "2026-12-22T09:44:25.699Z",
+    "ended": "2026-12-22T09:45:13.673Z",
+    "exit": 0,
+    "durationMs": 47974,
+    "output": [
+      "toolVSS-partial-731 profile complete",
+      "toolVSS-partial-731 complete"
+    ],
+    "logSha256": "d0281300abedfe48d45610c8732ca9de219c4ad673cca3923de743442992d31f"
+  },
+  "toolVSS-partial-732": {
+    "id": "gpu-e52612fa9854",
+    "command": "node nlu-demo/benchmarks/webmeet/scripts/context/profile34/run.mjs toolVSS 732 partial",
+    "queued": "2026-12-22T09:44:01.578Z",
+    "started": "2026-12-22T09:45:10.686Z",
+    "ended": "2026-12-22T09:45:57.490Z",
+    "exit": 0,
+    "durationMs": 46804,
+    "output": [
+      "toolVSS-partial-732 profile complete",
+      "toolVSS-partial-732 complete"
+    ],
+    "logSha256": "f44aebe5c76e8ab019beada64be29cfd9dc13220f40f23d0f1ec1951c8f4f461"
+  },
+  "toolVSS-partial-733": {
+    "id": "gpu-4beea44275a5",
+    "command": "node nlu-demo/benchmarks/webmeet/scripts/context/profile34/run.mjs toolVSS 733 partial",
+    "queued": "2026-12-22T09:44:26.504Z",
+    "started": "2026-12-22T09:45:55.687Z",
+    "ended": "2026-12-22T09:46:58.248Z",
+    "exit": 0,
+    "durationMs": 62561,
+    "output": [
+      "toolVSS-partial-733 profile complete",
+      "toolVSS-partial-733 complete"
+    ],
+    "logSha256": "e0c5a4679594449c7a66e4e290fdff326fcf7ef7e8d5acb41e4e62560ce47882"
+  },
+  "toolVSS-request-731": {
+    "id": "gpu-41a1fef27d63",
+    "command": "node nlu-demo/benchmarks/webmeet/scripts/context/profile34/run.mjs toolVSS 731 request",
+    "queued": "2026-12-22T09:43:24.402Z",
+    "started": "2026-12-22T09:44:25.681Z",
+    "ended": "2026-12-22T09:45:16.063Z",
+    "exit": 0,
+    "durationMs": 50382,
+    "output": [
+      "toolVSS-request-731 profile complete",
+      "toolVSS-request-731 complete"
+    ],
+    "logSha256": "e2db2a7a1f8f3377d3e462dfedb0d65660673838533a03be27c63c3374b97bbc"
+  },
+  "toolVSS-request-732": {
+    "id": "gpu-2d5746658c7b",
+    "command": "node nlu-demo/benchmarks/webmeet/scripts/context/profile34/run.mjs toolVSS 732 request",
+    "queued": "2026-12-22T09:43:49.097Z",
+    "started": "2026-12-22T09:44:40.695Z",
+    "ended": "2026-12-22T09:45:29.922Z",
+    "exit": 0,
+    "durationMs": 49227,
+    "output": [
+      "toolVSS-request-732 profile complete",
+      "toolVSS-request-732 complete"
+    ],
+    "logSha256": "4fae5be254a4f9b573eb61371019da723775ddf6b6bab450c788e53ea853aa9b"
+  },
+  "toolVSS-request-733": {
+    "id": "gpu-5fd0139b704f",
+    "command": "node nlu-demo/benchmarks/webmeet/scripts/context/profile34/run.mjs toolVSS 733 request",
+    "queued": "2026-12-22T09:44:14.036Z",
+    "started": "2026-12-22T09:45:40.684Z",
+    "ended": "2026-12-22T09:46:36.916Z",
+    "exit": 0,
+    "durationMs": 56232,
+    "output": [
+      "toolVSS-request-733 profile complete",
+      "toolVSS-request-733 complete"
+    ],
+    "logSha256": "d0ebe0dcada7c5c110fc09167c4ebde16463985c0e39b5bafa70cde1b9c6e36e"
+  },
+  "wireVSS-fit": {
+    "id": "gpu-aca60519d7ad",
+    "command": "$HOME/nlp-venv/bin/python -Bu wireVM-webmeet/tools/simulation/profile34/fit34.py wireVSS",
+    "queued": "2026-12-22T09:40:51.124Z",
+    "started": "2026-12-22T09:42:10.674Z",
+    "ended": "2026-12-22T09:44:41.594Z",
+    "exit": 0,
+    "durationMs": 150920,
+    "output": [
+      "Replayed 1 16 1553",
+      "Replayed 17 272 22423",
+      "Replayed 33 528 30066",
+      "Replayed 49 784 36307",
+      "Replayed 65 1040 39915",
+      "Replayed 81 1202 43011",
+      "Replayed 97 1242 43753",
+      "Replayed 113 1276 44404",
+      "Replayed 129 1292 44758",
+      "Replayed 145 1316 45138",
+      "Replayed 161 1346 45616",
+      "Replayed 177 1383 46215",
+      "Replayed 193 1417 46748",
+      "Replayed 209 1441 47100",
+      "Replayed 225 1466 47374",
+      "Replayed 241 1491 47560",
+      "Replayed 257 1510 47715",
+      "Replayed 273 1526 47866",
+      "Replayed 289 1548 48080",
+      "Replayed 305 1570 48245",
+      "Replayed 321 1592 48414",
+      "packed Counter({'backward': 846, 'rehearsal': 241, 'direction': 205, 'knowledge': 173, 'abstain': 84, 'social': 42, 'node': 14})",
+      "Replayed 1 16 1718",
+      "Replayed 17 272 21056",
+      "cached 0 1605",
+      "cached 100 1605",
+      "cached 200 1605",
+      "cached 300 1605",
+      "cached 400 1605",
+      "cached 500 1605",
+      "cached 600 1605",
+      "cached 700 1605",
+      "cached 800 1605",
+      "cached 900 1605",
+      "cached 1000 1605",
+      "cached 1100 1605",
+      "cached 1200 1605",
+      "cached 1300 1605",
+      "cached 1400 1605",
+      "cached 1500 1605",
+      "cached 1600 1605",
+      "/tmp/tmptp9v4fi3/op.zip 14007 fbd92a761663965e0990a25a0b251c230bc8eac7666235dc3e9e65fb344d7f1a",
+      "wireVSS-request-731 {'explicit': 14, 'activeClose': 289, 'blankClose': 289}",
+      "/tmp/tmpsy4n9_mw/op.zip 14011 bc192fb3908b1f6b77adeb51e5f9c30363f77b0dcbcb64a5bcb9ae09aca7d992",
+      "wireVSS-partial-731 {'explicit': 14, 'activeClose': 255, 'blankClose': 150}",
+      "/tmp/tmpri0sq8df/op.zip 14004 51f887a5a4e8ca91fbe1c1f9266d4200178572acb46e86b9608bcca8f067bf30",
+      "wireVSS-request-732 {'explicit': 14, 'activeClose': 289, 'blankClose': 289}",
+      "/tmp/tmp5gonj0xl/op.zip 14018 ded22938a0d25bca13c6c18a37d32b98ac654eac3150a9f1a0b7bc8507375dd9",
+      "wireVSS-partial-732 {'explicit': 14, 'activeClose': 221, 'blankClose': 106}",
+      "/tmp/tmpkbn_u9_z/op.zip 14012 fb8ce759cd34c83d3b6dd3a96a74a3fd1e48607b1e903a5e74bc1edf3ca9d35d",
+      "wireVSS-request-733 {'explicit': 14, 'activeClose': 289, 'blankClose': 289}",
+      "/tmp/tmpzy7rjauu/op.zip 14029 bac773f31c8e389631627f1211c32ff8a198191dc61ad0c78841b53f849c4762",
+      "wireVSS-partial-733 {'explicit': 14, 'activeClose': 263, 'blankClose': 161}"
+    ],
+    "logSha256": "cbd0834ff39c0ced4beb2697a3895cbc966918c53ef9ec5823f195c432b42d59"
+  },
+  "wireVSS-partial-731": {
+    "id": "gpu-447115dc6adb",
+    "command": "node nlu-demo/benchmarks/webmeet/scripts/context/profile34/run.mjs wireVSS 731 partial",
+    "queued": "2026-12-22T09:43:49.361Z",
+    "started": "2026-12-22T09:44:55.669Z",
+    "ended": "2026-12-22T09:48:16.450Z",
+    "exit": 0,
+    "durationMs": 200781,
+    "output": [
+      "wireVSS-partial-731 profile complete",
+      "wireVSS-partial-731 complete"
+    ],
+    "logSha256": "41cd4338ba7ad9fb36f84fac331f065e534283da2f592b3085d45c894c864556"
+  },
+  "wireVSS-partial-732": {
+    "id": "gpu-14f552073e41",
+    "command": "node nlu-demo/benchmarks/webmeet/scripts/context/profile34/run.mjs wireVSS 732 partial",
+    "queued": "2026-12-22T09:44:14.322Z",
+    "started": "2026-12-22T09:45:40.693Z",
+    "ended": "2026-12-22T09:48:52.975Z",
+    "exit": 0,
+    "durationMs": 192282,
+    "output": [
+      "wireVSS-partial-732 profile complete",
+      "wireVSS-partial-732 complete"
+    ],
+    "logSha256": "f09316f3a2cc96c8f7c2e8e4d0cd2a55231d7e6530fb70bd9a75cd1be7377d1c"
+  },
+  "wireVSS-partial-733": {
+    "id": "gpu-45e6fbe0cc8f",
+    "command": "node nlu-demo/benchmarks/webmeet/scripts/context/profile34/run.mjs wireVSS 733 partial",
+    "queued": "2026-12-22T09:44:51.102Z",
+    "started": "2026-12-22T09:45:55.713Z",
+    "ended": "2026-12-22T09:49:09.050Z",
+    "exit": 0,
+    "durationMs": 193337,
+    "output": [
+      "wireVSS-partial-733 profile complete",
+      "wireVSS-partial-733 complete"
+    ],
+    "logSha256": "01460031dbbdf5ae4ae86b4040b0ccc833f3461bd6fcd14f86ba0e3dc0d20086"
+  },
+  "wireVSS-request-731": {
+    "id": "gpu-5951ded443ff",
+    "command": "node nlu-demo/benchmarks/webmeet/scripts/context/profile34/run.mjs wireVSS 731 request",
+    "queued": "2026-12-22T09:43:36.903Z",
+    "started": "2026-12-22T09:44:40.681Z",
+    "ended": "2026-12-22T09:47:56.507Z",
+    "exit": 0,
+    "durationMs": 195826,
+    "output": [
+      "wireVSS-request-731 profile complete",
+      "wireVSS-request-731 complete"
+    ],
+    "logSha256": "98ba00a03a55795e0318281feb40d8891526a5c2cd42a4a918879c341673e3b5"
+  },
+  "wireVSS-request-732": {
+    "id": "gpu-1dc2674c29a4",
+    "command": "node nlu-demo/benchmarks/webmeet/scripts/context/profile34/run.mjs wireVSS 732 request",
+    "queued": "2026-12-22T09:44:01.845Z",
+    "started": "2026-12-22T09:45:10.697Z",
+    "ended": "2026-12-22T09:48:30.890Z",
+    "exit": 0,
+    "durationMs": 200193,
+    "output": [
+      "wireVSS-request-732 profile complete",
+      "wireVSS-request-732 complete"
+    ],
+    "logSha256": "5f3c6fec2aea57f1f18be2a87cf7904fa720dbb4b892ddd9acbbddadeeaa2e6e"
+  },
+  "wireVSS-request-733": {
+    "id": "gpu-fb249172615b",
+    "command": "node nlu-demo/benchmarks/webmeet/scripts/context/profile34/run.mjs wireVSS 733 request",
+    "queued": "2026-12-22T09:44:26.789Z",
+    "started": "2026-12-22T09:45:55.698Z",
+    "ended": "2026-12-22T09:49:10.992Z",
+    "exit": 0,
+    "durationMs": 195294,
+    "output": [
+      "wireVSS-request-733 profile complete",
+      "wireVSS-request-733 complete"
+    ],
+    "logSha256": "6165cc2768a881f46ac078ae2ab0f7d84e618bd5e528a7deb7e5c2f98b5c356e"
+  }
+}
