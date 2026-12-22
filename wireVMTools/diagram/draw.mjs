@@ -1,11 +1,11 @@
 import {wire,str,atom,ref} from '../common/wires.mjs'
 import {handle,view,bar,question} from '../common/state.mjs'
 import {edit,lookup,requireThat as check} from './scene.mjs'
+import {findObjects} from './lookup.mjs'
 import {render} from './svg.mjs'
 import {sha256} from './drawing-hashes.mjs'
 const encoder=new TextEncoder()
 export const digest=svg=>Array.from(sha256(encoder.encode(svg)),b=>b.toString(16).padStart(2,'0')).join('')
-const lower=s=>s.toLowerCase()
 function describe(o){
   return o.kind==='node'?o.label+' ('+o.shape+', '+o.colour+', '+o.size+', x='+o.x+', y='+o.y+')':o.kind+' '+(o.label||o.id)
 }
@@ -53,15 +53,15 @@ export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same},draft){
     check(new Set(list).size===list.length,'Select distinct nodes.')
     add('selection',ref('source',by),...list.map(k=>ref('member',k)))
   }else if(op==='find'){
-    const query=lower(a.query)
-    matches=scene.objects.filter(o=>o.kind==='node'&&(lower(o.label)===query||o.colour===query)).map(o=>o.id)
-    response=matches.map(k=>item(k).label).join(', ')||'No match.'
-    add('outcome',ref('by',by),ref('revision',revision),atom('status',!matches.length?'missing':matches.length===1?'found':'ambiguous'),
-        ...matches.map(k=>ref('object',k)))
+    const result=findObjects(c,scene,a.query,focus)
+    matches=result.objects
+    response=matches.map(k=>item(k).label||item(k).kind+' '+k).join(', ')||'No match.'
+    add('outcome',ref('by',by),ref('revision',revision),atom('status',result.status),
+        ...matches.map(k=>ref('object',k)),...result.basis.map(reason=>str('basis',reason)))
   }else if(op==='ask'||op==='ask-link'){
     pending=[a.problem,a.anchor||'',matches]
     put(question(id(),pending))
-    const custom=(a.problem==='which'&&matches.length)||(a.anchor&&matches.length>1)
+    const custom=(a.problem==='which'&&matches.length>1)||(a.anchor&&matches.length>1)
     answer(custom?'Which one, '+matches.map(k=>item(k).label).join(' or ')+'?':c.book.issue[a.problem],'question')
   }else if(op==='select'){
     focus=a.target

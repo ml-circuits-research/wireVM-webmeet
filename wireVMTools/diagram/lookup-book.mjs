@@ -128,6 +128,25 @@ export default {
     "lower": "bottom",
     "south": "bottom"
   },
+  "relative": {
+    "to the left of": "left",
+    "on the left of": "left",
+    "left of": "left",
+    "to the right of": "right",
+    "on the right of": "right",
+    "right of": "right",
+    "above": "top",
+    "over": "top",
+    "below": "bottom",
+    "under": "bottom"
+  },
+  "focus": [
+    "it",
+    "that",
+    "this",
+    "the selection",
+    "the selected node"
+  ],
   "ordinal": {
     "1st": 1,
     "2nd": 2,

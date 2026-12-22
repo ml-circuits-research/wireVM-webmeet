@@ -58,5 +58,10 @@
   "profiling/facts.mjs": [
     "/\\{(\\w+)\\}/g",
     "/^[aeiou]/i"
+  ],
+  "diagram/lookup.mjs": [
+    "/\\s+/gu",
+    "/^[\"'“‘](.*)[\"'”’]$/u",
+    "/^\\d+$/u"
   ]
 }

@@ -29,6 +29,46 @@ export function turn(words,index,speaker){
   return [wire(id,'channel.turn',atom('speaker',speaker),atom('listener',speaker==='user'?'assistant':'user'),
     atom('index',index),...sentences.map(w=>ref('member',w.id))),...sentences]
 }
+// Offer phrases linked by SOP as additional value pointers. This projection
+// applies to all operations and uses only reader structure. No pointer is chosen
+// here. A clause attachment can link each nominal complement to the relation.
+function linkedValues(syntax,nominal,sources){
+  const wires=new Map(syntax.map(w=>[w.id,w]))
+  const links=new Map()
+  for(const r of syntax){
+    if(r.type!=='syntax.relation'||all(r,'negation').length)continue
+    const a=wires.get(get(r,'from')),b=wires.get(get(r,'to'))
+    const marker=all(r,'marker')
+    if(!marker.length||!a||b?.type!==nominal.type)continue
+    const ids=a.type==='syntax.clause'?all(a,'complement'):[a.id]
+    for(const id of ids){
+      const head=wires.get(id)
+      if(head?.type!==nominal.type||head===b)continue
+      if(!links.has(id))links.set(id,[])
+      links.get(id).push({r,b,marker})
+    }
+  }
+  const phrase=w=>[...all(w,nominal.parts),get(w,nominal.head)]
+  function extend(id,parts,ids){
+    for(const {r,b,marker} of links.get(id)??[]){
+      if(ids.includes(b.id))continue
+      const next=[...parts,...marker,...phrase(b)]
+      const evidence=[...ids,r.id,b.id]
+      // A dependent at the end of a relation can be copied separately
+      // when the reader has also attached a further head to that nominal.
+      for(const end of new Set([next.length,parts.length+marker.length+all(b,nominal.parts).length])){
+        if(end<=parts.length+marker.length)continue
+        const value=next.slice(0,end).join(' ')
+        if(!sources.has(value))sources.set(value,new Set())
+        for(const key of evidence)sources.get(value).add(key)
+      }
+      // Only follow the explicit nominal chain. Multiple continuations are
+      // alternative attachments. Each still gets an independent pointer.
+      if(links.get(b.id)?.length===1)extend(b.id,next,evidence)
+    }
+  }
+  for(const id of links.keys())extend(id,phrase(wires.get(id)),[id])
+}
 export function perception(config,sentences,index){
   const syntax=sentences.flatMap((a,i)=>turn(a,i,'user').slice(1))
   const user=wire('user','channel.turn',atom('speaker','user'),atom('listener','assistant'),atom('index',index),
@@ -52,6 +92,7 @@ export function perception(config,sentences,index){
       sources.get(value).add(w.id)
     }
   }
+  if(config.valueProjection!=='nominal-v1')linkedValues(syntax,config.copyGroup,sources)
   for(const value of [...sources.keys()].sort(sort)){
     const ids=[...sources.get(value)],key=handle(value)
     let source=ids[0]

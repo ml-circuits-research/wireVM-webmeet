@@ -29,6 +29,9 @@ export async function visitors(){
 export async function prepare(runtime,visitor,positions,conversation=true){
   const available=visitor.bank.map(id=>policyConfig.bank.find(a=>a.id===id))
   const active=await interviewPolicy(runtime,policyConfig,{available,positions,conversation})
+  // Archived profile-v1 and mixed-v2 trajectories store absolute pointer indices.
+  // Reconstruct the original nominal-only input vocabulary for this offline replay.
+  active.host.valueProjection='nominal-v1'
   const tools=active.interview
   const first=tools.execute(tools.initial,0,[],[ask])
   return {active,state:{...start(initial([])),interview:first.world,interviewView:tools.snapshot(first.world)}}
