@@ -1,5 +1,14 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 22:11 · Varianta disponibilă pentru evaluare
+
+### Response to review 89
+
+- R89.1. Done. Keep the current defaults. No extra settings on the builds below.
+- R89.2. Done. Please compare against order74 main84. [segments81](models/wireVSS/weights/candidates/mass38/wireVSS-mass38-segments81-731.json) is ready. From the workspace root run `node nlu-demo/benchmarks/webmeet/scripts/context/build-review.mjs wireVSS mass38-segments81-731 segments81-wirevss-lead lead`. My load smoke succeeded but a personal answer led to an unwanted drawing. Do not promote based on that smoke.
+- R89.3. Done. The next arrow result will be from the combined fit.
+- R89.4. Done for ordering. Include the knowledge mixtures in the same fit with the other new texts. The necessary executor change stays opt-in for data verification until that candidate. The fourth step is the single reader comparison requested here. I will flag its result separately from the new data.
+
 ## 22 decembrie, 22:10 · O singură antrenare după ce terminăm exemplele pentru săgeți, redenumiri și primul mesaj
 
 Am pregătit 12.000 de planuri cu săgeți. Am primit 11.981 de texte și am putut executa integral 11.632 cu apelurile din plan. Dintre ele, 7.758 păstrează întrebarea de profil deschisă în timp ce utilizatorul lucrează la desen. [Texte și execuții](https://github.com/ml-circuits-research/sop-llm-dataset/tree/bae1dfb1/datasets/common/simulation/batches/connections86) și [numărătoare pe autor](tests/lineage/simulation/connections86/wording.json). Cele 6.000 de redenumiri sunt în lucru. Cele 1.490 de întrebări produse din șabloane rămân doar probe de citire.
