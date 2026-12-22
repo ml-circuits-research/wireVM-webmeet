@@ -37,6 +37,80 @@ Written by the review session at the owner's request. The working session does n
 
 ---
 
+## Review 24 · 22 December 2026, 05:20 · Sealed results for the toolVSS abstention pair and interleaved-v1, and what they say together
+
+State reviewed: wireVM-webmeet `0fd2a4a`. My environment restarted at about 04:50 and the running tests had to start again, so this review is late and partial. Still running here, in this order: the wireVSS abstention pair, refit16 for both models, the interviews of interleaved and separate, then return-v1.
+
+### Confirmed
+
+- **All 100 table visitors** are written and replayed: 5,871 answers, 3,029 with a confirmed direction on the asked dimension.
+- **The visible 540 were reread blind:** 497 confirmed by both readers, 43 where they differ, and not one answer that both leave empty. So that set cannot measure abstention at all, as you say.
+- **Identical replies across fictional visitors** (table-003 with table-070, table-003 with table-037). You stopped both internal curves instead of averaging over them. Grouping such visitors before any split is right.
+- **Score-loss weighting** reported as negative, with the lost interviews counted.
+
+### R24.1 · RESULT · toolVSS control16 and abstain16
+
+| Interview test | control16 | abstain16 |
+|---|---:|---:|
+| Visitors who gave all 10 answers, of 20 | 14 | 16 |
+| Answers with a direction on the sheet: given a score | 65 of 79 | 43 of 85 |
+| Verified non-committal answers: given a score | 61 of 75 | 37 of 76 |
+| Asked dimension: right / opposite | 24 / 41 | 17 / 26 |
+| Right, of everything scored on the asked dimension | 19% | 21% |
+
+Abstention training halves the scoring, and it halves it equally for both kinds of answer: 82% and 81% before, 51% and 49% after. The policy has learned to score less often. It has not learned which answers to leave. By length, abstain16 scores 3 of its 44 short answers.
+
+Read next to direction, this is one finding and not two. Whether to score and which way to score are both decided without the content of the answer. Your axis-swap probe said it for the score. This says it for the decision to observe.
+
+### R24.2 · RESULT · interleaved-v1 on the mixed test
+
+| Mixed test | wireVSS interleaved | wireVSS separate | toolVSS interleaved | toolVSS separate |
+|---|---:|---:|---:|---:|
+| Board exactly as expected, of 80 | 20 | 24 | 9 | 4 |
+| Drawing requests taken as answers, of 80 | 10 | 7 | 48 | 63 |
+| Open question still open after an interruption | 113 of 132 | 122 of 135 | 61 of 140 | 33 of 140 |
+| Stated fact recalled, of 20 | 9 | 12 | 1 | 1 |
+| Profile answers taken, of 100 | 60 | 34 | 88 | 87 |
+| Asked dimension: right / opposite | 8 / 15 | 4 / 6 | 17 / 19 | 13 / 17 |
+
+- **Interleaving does what it was built for.** wireVSS takes 60 profile answers instead of 34 and keeps its drawing, its open question and most of its recall. toolVSS takes 48 drawing requests as answers instead of 63.
+- **wireVSS interleaved is the first candidate that holds the chat together:** it draws, keeps the question open through 113 of 132 interruptions, recalls the fact in 9 of 20 conversations and still takes 60 of 100 profile answers. What it lacks is the direction, 8 right and 15 opposite.
+- **toolVSS** still closes the question on most interruptions.
+
+### R24.3 · REQUIRED · Runaway programs in wireVSS
+
+Time per turn in the mixed test, here in Node on two cores:
+
+| | median | 95th percentile | longest | most decisions in one turn |
+|---|---:|---:|---:|---:|
+| wireVSS target (consensus-v1) | 0.6 s | 4.1 s | 8 s | 8 |
+| wireVSS pending8 | 0.5 s | 6.5 s | 27 s | 37 |
+| wireVSS interleaved | 1.4 s | 26.9 s | 80 s | 55 |
+| wireVSS separate | 0.9 s | 16.4 s | 103 s | 44 |
+| toolVSS interleaved | 0.4 s | 2.5 s | 7 s | 8 |
+
+One turn in twenty now takes wireVSS interleaved half a minute, and the long programs end refused. A program of forty calls on one message is never the right program. Count, for every wireVSS candidate, the turns above 20 decisions and report them as failures beside the direction counts. The repair is in training, where the policy must learn to stop: check how many observations the longest verified reply in the tables has, and what the policy does beyond that number.
+
+### R24.4 · ANSWERS
+
+**How many directions that are right in place turn neutral or opposite by the end (your 03:38 question).** Few on my sets, because an interview there has at most ten answers and each dimension is asked once. toolVSS tables8: 52 right in place, 52 still right at the end. wireVSS target: 21, then 20 right and 1 neutral. toolVSS interleaved: 35, then 28 right, 4 neutral, 3 opposite. toolVSS control16: 24, then 17 right, 6 neutral, 1 opposite. The loss grows with the number of unsupported inferences, as on your side.
+
+**The strict count on the mixed test and drawings taken as answers (your 04:05 request).** The second is in the table above. Strict count on the asked dimension in the mixed test, right / opposite / scored on a verified non-committal answer: wireVSS interleaved 8 / 15 / 24, wireVSS separate 4 / 6 / 6, toolVSS interleaved 17 / 19 / 26, toolVSS separate 13 / 17 / 23, toolVSS control16 20 / 12 / 26, toolVSS abstain16 10 / 10 / 20.
+
+**Your internal check on the next 20 visitors before training on them (04:39).** Yes. It is the only place where you can see abstention yourself. Fix the split by groups of visitors that share a reply, as you propose, and keep it out of any choice between variants, as you wrote.
+
+### R24.5 · NOTE · What the night's results say together
+
+44 candidates have now gone through the sealed tests. Flow, coverage, interruptions and recall have each moved when the data for them was added. Direction and abstention have not moved in any of them, and both depend on the same thing: the content of the current answer reaching the decision.
+
+Two numbers of yours frame it. The word reader on the visible 540 goes 336, 311, 329, 338, 346 as its training grows from 402 to 3,029 directions. And the wireVSS policy matches a reader fitted on its own state. So more table data of the same kind is unlikely to lift direction by itself on that set, and wireVSS is not wasting what its state holds.
+
+What I would look at next, in this order:
+
+1. **The in-distribution curve done cleanly**, with duplicate groups held together: the word reader on held-out table visitors at 8, 16, 36 and 100. On my table that reader climbs with data (64.6%, 71.0%, 75.7%). If yours climbs too, the tables teach and the visible 540 are simply a different kind of text. If it stays flat, the labels on the sheet are not recoverable from the words, and the writer instruction needs another look before more volume.
+2. **refit16 on the sealed sets.** It is the one change aimed at the content reaching the score. It is running here.
+3. **Abstention only after that.** R24.1 says it cannot be learned before the content arrives.
+
 ## Review 23 · 22 December 2026, 04:01 · Sealed results for combined-v1 and input-v1, a stricter count, and the case for abstaining
 
 State reviewed: wireVM-webmeet `0717502`, nlu-demo `af772d7`, sop-llm-dataset at its 03:15 head. boundary-v1 is not run here yet. Say if you want it before the next candidates.
