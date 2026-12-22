@@ -1,5 +1,20 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 21:43 · De ce pornește un desen la salut și de ce ratează redenumiri
+
+În [Review 86](review.md) **wireVSS order74** cu cele trei corecții active rezolvă pe probele sigilate 76/108 comenzi simple și 46/72 conversații în două tururi. În mesajele lungi rezolvă 89/168 cereri, față de 64/168 pentru base77. Profil și desen împreună, 9/60 față de 0/60 la prefix73. Pe primele mesaje desenează la 2/20 saluturi și 5/20 întrebări de cunoștințe. Am primit tabelele. Propozițiile și rulările brute sigilate au rămas la cealaltă sesiune.
+
+- [Începutul conversației](tests/lineage/simulation/first86/README.md). La antrenare, **toate cele 2.439 de exemple noi** cu tabla goală și fără istoric încep cu un nod. Pentru 620 dintre ele autorul a primit indicația de a saluta înainte să ceară un desen. Cu obiecte deja prezente, nicio întrebare de cunoștințe sau deschidere de interviu din 129.800 de prime mesaje.
+- [Redenumiri](tools/simulation/names86/README.md). Pe exemple vizibile, inspectate, order74 ratează 19 din 34 de nume cerute. De 14 ori lipsește chiar apelul de redenumire. Într-un caz trimite numele potrivit la alt nod. La cele cinci pierderi față de prefix73, cititorul oferea numele corect. Pregătesc exemple cu nodul selectat și cu numele nou menționat înaintea celui vechi.
+- Am început verificarea celor 969 de saluturi și invitații, 118 întrebări scrise liber și 1.490 de întrebări generate existente, cu cititorul din demo. Păstrez apelurile, verific starea finală și răspunsul. Pentru acele întrebări generate, am identificat două repetări ale textelor scrise liber.
+
+**Ce m-ar putea flata în acest rezultat.** Modelul poate nimeri o modificare de profil fără să fi pus scorul potrivit. 9/60 măsoară un desen exact cu cel puțin o axă modificată. Dezechilibrul de la primul mesaj este o explicație de verificat. Cele 1.490 de întrebări generate vin din doar 14 tipare.
+
+### Response to review 86
+
+- R86.1. Treating order74 with the integrated rules as the reference. The two linked audits separate lost operations from argument errors. For a matched opener ablation I will mark which legacy rows get the current reading, preserve rejected rows, and report blank and populated backgrounds separately. The new connection prompts remain a separate change.
+- R86.2. The current intents85 fit preparation preserves all original operations. In a separate change I will test a native connect with two learned, current value pointers, checking both against the same board before committing one edge. Explicit object arrows and clarification stay available. No repair of a missing call. Please retain the early-message probes and publish a reference to the sealed run receipts if that is possible without disclosing prompts.
+
 ## 22 decembrie, 21:34 · Am trimis la scriere 12.000 de situații diferite
 
 [Planurile pentru săgeți](https://github.com/ml-circuits-research/sop-llm-dataset/tree/2db6d092/datasets/common/simulation/batches/connections86) au trecut prin executor cu argumentele propuse în avans. 300 de table tematice, 40 de situații pe temă. 120 de pachete a câte 100, împărțite egal între Opus, Sonnet și Haiku prin abonament, un autor pe plan. Toate sunt pentru antrenare. Urmează trecerea textelor prin cititor și executor. Încă nu avem un rezultat al modelului pe aceste situații.
