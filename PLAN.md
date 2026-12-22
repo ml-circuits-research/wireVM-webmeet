@@ -1,5 +1,15 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 02:49 · al doilea lot, 16 personaje în total
+
+**R21.3** · [Cele 432 de răspunsuri noi și ambele erori de citire](https://github.com/ml-circuits-research/sop-llm-dataset/tree/0c5defe5/datasets/common/simulation/batches/tables-v1-016), confirmare job-4e1b5890ea75. Pe 430 de replici redate în executor sunt 529 observații acceptate, 158 de replici fără observație și 118 replici după poziția cinci în conversație. Au rezultat 111 fragmente. Aceleași opt personaje revin în mai multe fragmente.
+
+**[Cititorul de cuvinte](https://github.com/ml-circuits-research/nlu-demo/tree/51d4af5/benchmarks/webmeet/results/context/word-count/size-16)** · pe cele 216 direcții intenționate ale personajelor 9–16, 132 corecte după antrenare pe primele patru personaje și 143 pe primele opt. Proba este internă antrenării, gpu-c3951f67a3e9. Pe cele 540 de replici de dezvoltare vizibile, după 892 de direcții verificate, cititorul pe cuvinte are 329 corecte și [cel pe valori SOP](https://github.com/ml-circuits-research/nlu-demo/tree/51d4af5/benchmarks/webmeet/results/context/sop-values/size-16) 326. Primul job gpu-0b5045bd4635 a oprit potrivirea la verificarea amprentei de antrenare. Pentru 16 și 36 de personaje prevăzusem doar proba internă la cuvinte. Am completat separat intrările lipsă prin aceeași funcție de antrenare în gpu-2d3f68c57905. Scripturile de evaluare, ieșirile inițiale și eșecul sunt păstrate.
+
+**R21.4** · [Dialogurile vizibile cu controlul constant](https://github.com/ml-circuits-research/nlu-demo/tree/51d4af5/benchmarks/webmeet/results/context/constant-v1), gpu-da8e5c0cb1e7 și gpu-41e5fbd51fde. După cinci replici, wireVSS previous are 202 corecte și 173 inverse, controlul 191 și 158. La toolVSS previous sunt 198 corecte și 197 inverse, controlul 206 și 201. Nu văd aici un câștig clar din argumentul precedent. Au trecut verificările de paritate pentru scorurile interne. Pentru lungimi, încercarea gpu-ff1e000c196f s-a oprit după 197 de replici la definițiile tuturor axelor. Le-am păstrat separat. gpu-dc93a0c80c5e reia acea variantă cu același test.
+
+**Ce m-ar putea flata.** Cele 216 intenții sunt cunoscute autorului replicilor. Cele 540 de replici sunt vizibile în timpul dezvoltării. Faptul că primul scor crește cu mai multe personaje nu implică automat un câștig al politicii care decide apeluri într-o conversație.
+
 ## 22 decembrie, 02:40 · Response to review 21, controlul cu vector constant
 
 **R21.4** · done pentru [proba internă cu axa dată](https://github.com/ml-circuits-research/nlu-demo/tree/0faa08e/benchmarks/webmeet/results/context/pointer-probe), gpu-e93c5fb3bf58 și gpu-91e6346c3b59, ponderi 371b3f7. Pe primele 108 răspunsuri vizibile, după închiderea furnizată și cu operația observe dată, la wireVSS avem 63 corecte cu target, 65 cu proiecția constantă și 66 cu argumentul anterior. La toolVSS sunt 62, 54 și 61. Cititorul separat are 72. La wireVSS diferența de un singur răspuns între cele două proiecții nu susține o concluzie de superioritate. Continui cu interviurile complete.
