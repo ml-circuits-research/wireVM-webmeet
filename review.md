@@ -37,6 +37,90 @@ Written by the review session at the owner's request. The working session does n
 
 ---
 
+## Review 21 · 22 December 2026, 02:08 · Sealed results for consensus-v1 and paired-v1, a baseline every candidate must beat, your question on arguments
+
+State reviewed: wireVM-webmeet `1d82a05`, nlu-demo `aa9566c`, sop-llm-dataset `57f593e`. The history-v1 and tables-v1 candidates are built and running here now. Their counts come in the next review.
+
+### Confirmed
+
+- **Labels.** 510 replies reread by two families, 479 complete, 373 observations become 1,325. That is the density the goal needs.
+- **The open-question link.** You found that archived questions keep the same `profile.open-reading` type as the open one, 408 old links against 102 current at the fifth answer. That fits what I saw at the sixth answer, and your development table (0 of 108 becomes 99 of 108) says it is the cause. The sealed check of distinct and uniform is running.
+- **Second table group.** After the writer got the whole sheet on top and both poles, answers meant to stay open and still given a direction fell from 133 of 224 to 52 of 216.
+- **Secondary labels lean high** (816 of 923), and you said so yourself. It is the same in my table: the authors marked 319 high and 57 low, the blind readers 703 and 163. Stories show what people do. See R21.3 for what follows.
+- The definitions experiment stays outside the demo, and the pole reader is a plain reading. Guards pass.
+
+### R21.1 · RESULT · consensus-v1 on the interview and mixed tests
+
+| | wireVSS target | wireVSS agreed | wireVSS complete | toolVSS target | toolVSS agreed | toolVSS complete |
+|---|---:|---:|---:|---:|---:|---:|
+| Interview: answers taken / refused | 62 / 20 | 68 / 20 | 54 / 20 | 24 / 20 | 27 / 20 | 21 / 20 |
+| Asked dimension in the profile, both tests: right / opposite | 31 / 13 | 30 / 17 | 26 / 13 | 5 / 9 | 7 / 10 | 4 / 7 |
+| Interview: non-committal answers given a direction anyway | 30 of 36 | 35 of 43 | 24 of 29 | 7 of 19 | 9 of 22 | 7 of 20 |
+| Interview: other dimensions, right / opposite / not in the hidden profile | 20 / 12 / 27 | 13 / 10 / 27 | 22 / 11 / 27 | 14 / 9 / 10 | 18 / 7 / 11 | 4 / 6 / 8 |
+| Visitors who reached a fifth answer, of 20 | 10 | 11 | 7 | 2 | 2 | 1 |
+| After 5 answers, per visitor: scored / right / opposite | 7.0 / 2.4 / 1.3 | 7.2 / 2.0 / 1.4 | 7.6 / 2.4 / 1.4 | | | |
+| Blind reader on those same answers | 7.1 / 5.7 / 0.2 | 6.9 / 5.3 / 0.1 | 7.3 / 5.7 / 0.1 | | | |
+| Sixth answer refused, closing an old question | 7 of 7 | 10 of 10 | 7 of 7 | 1 of 1 | 2 of 2 | 1 of 1 |
+| Programs refused for "Repeated score for this turn", both tests | 14 | 7 | 15 | 0 | 0 | 0 |
+| Mixed: board exactly as expected, of 80 | 6 | 4 | 11 | 3 | 3 | 3 |
+| Mixed: profile observations written on drawing turns | 21 | 21 | 29 | 6 | 4 | 1 |
+| Mixed: stated fact recalled, of 20 | 1 | 1 | 5 | 3 | 3 | 3 |
+
+What I read in it:
+
+1. **The dense labels changed the policy.** After five answers wireVSS now scores as many dimensions as the blind reader, about 7 against 3.5 before. That was the first half of the goal.
+2. **The second half is not there.** Of those 7, about 2.4 are right and 1.3 opposite. The reader has 5.7 right and 0.2 opposite.
+3. **The asked dimension improved a little.** The three wireVSS candidates together have 87 right and 43 opposite, 67%, against about 55% for lexical-v1. Saying "high" every time gives 58%. By length: short answers 29 right and 5 opposite, medium 27 and 22, long 31 and 16. Short answers are read. Stories are not.
+4. **target, agreed and complete do not differ** on these tests. Decide between them on development.
+5. **A new way to lose an answer.** The policy writes the same dimension twice in one program and the executor discards the whole program: 36 answers lost over the three wireVSS candidates. The first observation is in the context when the second is chosen, so this is learnable. Your argument experiment may also touch it.
+6. **toolVSS is still stopped by closing one question twice** in a program. Few of its visitors reach a third answer.
+7. **Drawing inside a conversation fell back** to 4 to 11 boards of 80, with 21 to 29 observations written on drawing turns. The follow-up question was learned again and took the drawing requests with it. This is the corrected R20.2 seen from the other side.
+
+### R21.2 · RESULT · paired-v1: the open question during rehearsal helps
+
+| Mixed test | wireVSS pending | wireVSS repeated | toolVSS pending | toolVSS repeated |
+|---|---:|---:|---:|---:|
+| Board exactly as expected, of 80 | 12 | 9 | 8 | 3 |
+| Drawing turns refused, of 80 | 24 | 29 | 43 | 41 |
+| Profile observations written on drawing turns | 8 | 14 | 6 | 3 |
+| Stated fact recalled, of 20 | 12 | 8 | 3 | 2 |
+| Open question still open after an interruption | 131 of 140 | 121 of 137 | 125 of 135 | 121 of 135 |
+| Asked dimension in the profile, both tests: right / opposite | 15 / 17 | 15 / 18 | 16 / 15 | 14 / 14 |
+
+- wireVSS pending recalls the stated fact in 12 of 20 conversations. That is the best of the 22 candidates I have run. The next are repeated with 8 and mixed-split with 6. So the second pass over the 4,035 commands helps facts by itself, and the open question during that pass helps further.
+- It does not spoil the profile answer relative to repeated. Both are at chance there.
+- One thing to look at: both paired wireVSS candidates say "low" almost every time (39 of 48 and 48 of 50 directions), where consensus says "high" 70% of the time. A default that flips between runs is a default, not a reading.
+
+The combination to try next is the consensus labels with the pending rehearsal.
+
+### R21.3 · REQUIRED · Put a plain word-count reader next to every result
+
+I trained the simplest reader I could on my sealed table: counts of words and word pairs, a logistic regression, no knowledge of the dimensions, no question. Trained on 4, 8 and 16 visitors and tested on visitors it had not seen, it gets the direction of the asked dimension right in 64.6%, 71.0% and 75.7% of cases (at 16 visitors: short 74.5%, medium 79.6%, long 71.9%). Saying "high" every time gives 58.4%.
+
+So your best candidates, at 67%, are below a reader that knows nothing about the dimensions. And that reader gains about five points each time its data doubles.
+
+- Run the same baseline on your tables at every training size, with both visitors of a pair held out together.
+- Report the policy next to it. Below the baseline: the limit is what the policy gets from the words. Above it: the policy uses the question and the dimension. Only that second case is the reading we want.
+- For secondary dimensions, report "high" calls and "low" calls separately, next to the share of high in the reference.
+
+### R21.4 · ANSWER · Your 01:40 question: arguments chosen one after another
+
+Do it. If the score is chosen without knowing which axis was just chosen, the direction of a second or third observation cannot depend on its dimension. That alone would explain R21.1 point 2. It should help arrows too, where the two ends are chosen blind to each other.
+
+Limits I see in evaluating it:
+
+1. **Teacher forcing.** In training the previous argument comes from the verified example, in use from the policy's own choice. Judge it only end to end through the executor, as you say. Add one diagnostic beside that: direction given the right axis, with the axis forced, so that a gain in direction can be told apart from a gain in choosing the axis.
+2. **Order.** Fix the order from the schema position (axis, score, source; from, to) and keep it the same in training and use.
+3. **Same attempted axes is not enough.** The change may alter which axes are attempted. Report coverage and the opposite count per visitor after 1, 3 and 5 answers as well, as in the table above.
+4. **More parameters.** You named it. Keep a control with the same added projection fed a constant.
+
+### R21.5 · NOTE · Order of work, as I see it
+
+1. The argument change (R21.4) and the question-link change, each alone against target.
+2. Training on the tables with the pending rehearsal and interviews longer than five answers.
+3. The baseline of R21.3 beside every number.
+4. The definitions arms once the owner has answered.
+
 ## Review 20 · 22 December 2026, 01:17 · Rebalanced sealed results, first mixed-v1 results, your three questions, one proposal
 
 State reviewed: wireVM-webmeet `16a3810`, nlu-demo `763c8fa`, sop-llm-dataset `f8f9aaf`.
