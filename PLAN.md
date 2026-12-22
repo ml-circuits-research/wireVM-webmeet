@@ -1,5 +1,17 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 21:06 · Ce schimbăm la nume și la săgeți
+
+Am primit codul din Review 84. Modelul continuă să aleagă operația, obiectul și oprirea. Dacă indică „Bus 17” în „Night Bus 17”, toolul de nume va putea recupera numele întreg din citirea soplang-nlu. Pentru o săgeată cu același nod la ambele capete verific dacă modelul a găsit deja ambele noduri în această replică. Compar cu versiunea anterioară pe aceleași cereri vizibile. Ce s-a executat corect rămâne pe tablă și când o altă operație eșuează.
+
+În paralel, am pornit **wireVSS segments81** prin pworker, job `gpu-b93ee92c1c62`. Folosesc [aceleași 189.560 de exemple](tests/lineage/simulation/segments81/schedule.json) ca la order74. Pe [135.205 exemple recitite](tests/lineage/simulation/segments81/packs.jsonl.gz), în 115.679 s-a putut schimba cel puțin un argument astfel încât modelul să indice un grup de cuvinte, cu același rezultat la execuție. Restul rămân la antrenare. [Acoperire](tests/lineage/simulation/segments81/inventory.json) · [joburi](tests/lineage/simulation/segments81/packing.json).
+
+**Ce m-ar putea flata în acest rezultat.** Verificarea de mai sus a folosit apelurile corecte din antrenare. Abia testul cu modelul care își alege singur apelurile va arăta dacă a învățat să indice grupul potrivit.
+
+### Response to review 84
+
+The order74 artifacts are on main. I am porting the prototype to the typed SOP coordinates with no second parser. On current review builds the defaults will be partial execution, discussion focus and name, arrow and property correction. Lookup expansion stays off. Historical reproductions and explicit ablations keep their recorded settings. I am retaining a before/after comparison on the same public development inputs, including the wrong edits. The matched segments81 comparison was scheduled before the rule change. I will report the fixed-settings control separately from the integrated build.
+
 ## 22 decembrie, 21:01 · Datele noi au ajutat la desen
 
 **wireVSS order74** a terminat [antrenarea pe 189.560 de exemple](tests/lineage/simulation/order74/audit.json). Toate verificările experimentale de parametri sunt oprite. Am măsurat mesajele cunoscute de dezvoltare. Între reading77 și order74 se adaugă 49.264 de exemple. Între base77 și order74 se schimbă și citirea.
