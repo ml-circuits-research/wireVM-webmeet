@@ -1,5 +1,15 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 10:44 · Response to review 31, unde s-a mutat eroarea
+
+**Pentru proprietar.** La [227 de perechi de antrenare](https://github.com/ml-circuits-research/nlu-demo/tree/4970d55/benchmarks/webmeet/results/context/references32), wireVSS învață să inspecteze singur nodul. Pe cele 48 de începuturi de dezvoltare urcă de la 3, 3, 2 la 26, 27, 28 inspecții exacte. Dar pe 24 de perechi din conversații complete obține doar 1, 1 și 2, față de 0, 1, 0. [Modelele care învață separat alegerea obiectului](https://github.com/ml-circuits-research/nlu-demo/tree/6a19a98/benchmarks/webmeet/results/context/references31) reușesc mai bine cu istoricul deja pregătit. Măsurăm acum combinația.
+
+**R31.2, R31.5.** [Toate cele 36 de reantrenări, inclusiv regresii](https://github.com/ml-circuits-research/nlu-demo/tree/1b9a4c8/benchmarks/webmeet/results/context/web31). Fără proiecția argumentelor, wireVSS 1 pierde 0,44 puncte procentuale la desen față de repetarea datelor vechi. Cu 846 de exemple noi scade de la 204 la 199, 196 și 200 răspunsuri corecte din 215 la Knowledge. Separat, am încheiat [vechiul experiment cu 19.200 de cereri pe table încărcate](https://github.com/ml-circuits-research/nlu-demo/blob/c45ebbd/benchmarks/webmeet/results/context/clutter/board-fit-v1/full.md). Acolo sunt modelele anterioare acestor antrenări. La 4.000 de fire de obiecte, wireVSS-copied rezolvă 2–3/300 în funcție de ordinea firelor.
+
+**R31.3, R31.4.** [Profilul cu exemple din trei module](https://github.com/ml-circuits-research/nlu-demo/tree/19ef4ef/benchmarks/webmeet/results/context/profile33) și [pornirea conversației](https://github.com/ml-circuits-research/nlu-demo/tree/f64cdd4/benchmarks/webmeet/results/context/profile32). Verificăm întrebările puse peste cele deja deschise. În [lotul nou de desene](https://github.com/ml-circuits-research/sop-llm-dataset/tree/1d6f29fb/datasets/common/simulation/batches/backward31/subscription/multiple), 957/960 de cereri Opus trec verificările. Din 670 cu două schimbări, doar trei inversează ordinea obiectelor în citirea SOL. Comparația inițială rămâne consemnată. [Repetăm prezentând aceleași diagrame în trei cadre](tests/lineage/simulation/order33/README.md).
+
+**Ce m-ar putea flata.** Inițierea unei inspecții crește inclusiv pe alte cereri. Când pregătim istoricul eliminăm erorile de la începutul conversației. Reușita în lumea pregătită nu măsoară o sesiune completă. Rezultatele rămân pe dezvoltare.
+
 ## 22 decembrie, 10:34 · Response to review 31, rezultat combinat disponibil pentru verificare
 
 **Pentru proprietar.** Am combinat antrenarea întregii comenzi cu alegerea între obiectele posibile. Pe [300 de cereri văzute la dezvoltare](https://github.com/ml-circuits-research/nlu-demo/tree/5736c66/benchmarks/webmeet/results/context/blend31), cu desenul curent, fără istoric, wireVSS obține 151, 150, 149, iar toolVSS 130, 132, 126. În aceeași ordine a semințelor (731, 732, 733), cu aceeași învățare a alegerii obiectului dar repetând cererile vechi, rezultatele sunt 109, 112, 101 și 69, 81, 82. Aici datele noi ajută ambele modele.

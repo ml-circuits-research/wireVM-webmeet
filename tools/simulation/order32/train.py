@@ -13,15 +13,21 @@ from common.training.export import pack_weights
 root=fit.ROOT
 read=fit.read
 digest=fit.digest
-out=root/'runs/order32'
+study='order33' if '--paired' in sys.argv else 'order32'
+out=root/'runs'/study
 
 def schedule(seed,labels,base,complete):
     rng=np.random.default_rng(seed)
     epochs=[]
     pools={n:np.flatnonzero(labels.actions[:base]==n) for n in (2,3)}
+    prior=None
+    if study=='order33':
+        items=[json.loads(line) for line in (out/'order.jsonl').read_bytes().splitlines()]
+        prior=np.array(list(range(base))+[row['original'] for row in items if 'skip' not in row])
+        assert len(prior)==len(labels.actions) and max(prior)<base
     for _ in range(3):
         ids=rng.permutation(len(labels.actions))
-        repeats=np.array([j if j<base else rng.choice(pools[labels.actions[j]]) for j in ids])
+        repeats=prior[ids] if prior is not None else np.array([j if j<base else rng.choice(pools[labels.actions[j]]) for j in ids])
         assert np.array_equal(labels.actions[ids],labels.actions[repeats])
         replay=rng.choice(complete,size=len(ids),replace=False)
         batches=[]
@@ -60,7 +66,7 @@ def run(mode,seed):
     plan=schedule(seed,source,base,complete)
     schedule_hash=fit.sha([[[k,a.tolist(),b.tolist()] for k,a,b in epoch] for epoch in plan])
     for arm in ('repeat','scene','request'):
-        dest=out/f'{mode}-order32-{arm}-{seed}.zip'
+        dest=out/f'{mode}-{study}-{arm}-{seed}.zip'
         if dest.exists():
             assert digest(dest)==read(dest.with_suffix('.json'))['sha256']
             continue

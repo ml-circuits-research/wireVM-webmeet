@@ -6,8 +6,9 @@ from base64 import b64decode
 from zipfile import ZipFile,ZipInfo,ZIP_DEFLATED
 import sys,json,zlib
 ROOT=Path(__file__).resolve().parents[3]
-AUDIT=ROOT/'tests/lineage/simulation/order32'
-RUN=ROOT/'runs/order32'
+study='order33' if '--paired' in sys.argv else 'order32'
+AUDIT=ROOT/'tests/lineage/simulation'/study
+RUN=ROOT/'runs'/study
 read=lambda f:json.loads(f.read_bytes())
 hashbytes=lambda b:sha256(b).hexdigest()
 def save(f,b):
@@ -25,7 +26,7 @@ def rebuild(manifest,data):
             z.writestr(ZipInfo(k),v,compress_type=ZIP_DEFLATED,compresslevel=9)
     return buf.getvalue()
 def store(mode,seed,arm):
-    name=mode+'-order32-'+arm+'-'+str(seed)
+    name=mode+'-'+study+'-'+arm+'-'+str(seed)
     m=AUDIT/(name+'.json')
     delta=AUDIT/(name+'.diff')
     ctx='copied' if mode=='wireVSS' else 'sum'
