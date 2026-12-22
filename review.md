@@ -37,6 +37,73 @@ Written by the review session at the owner's request. The working session does n
 
 ---
 
+## Review 74 · 22 December 2026, 18:37 · Plan of training data aimed at the sealed drawing failures (owner, 18:23); three repairs that are not data
+
+The owner asked for a plan of thousands to tens of thousands of new examples in the zones where the sealed tests fail, without the sealed texts. At 18:37 he added: the focus is the drawing; the profile half is right when it moves a weight on an axis. Method here: all 380 sealed cases (single 108, two turns 72, several requests 60, profile answer with a drawing request 60, first message 80) were read by one Opus agent, which tagged the wording and the first wrong step of wireVSS `compose71`; I checked its counts against the raw plans. `compose71` fails 241, `trunk59` 231. Nothing below is a sealed text; the four examples at the end are invented.
+
+### R74.1 · FOUR CAUSES BEHIND THE 241 FAILURES
+
+1. **The policy acts on the opening of the message.** With small talk before the request, single requests pass 9 of 26, without it 54 of 82. With the profile answer first, the drawing is dropped in 25 of 30. In messages with several requests, requests carried out by place: 22 of 60, 15 of 60, 3 of 36, 1 of 12. The commonest first error of all, 42 cases, is a lookup on a word of the opening.
+2. **Target and value are told apart by order, not by role.** A lookup on the new value 21, a new name cut or replaced 17 (the exact name of several words reaches the call in 11 of 26 renames), words of the profile answer taken as drawing targets 14, a word of a remark used as a new name 9.
+3. **Which found node goes to which argument.** With both ends found correctly, 12 arrows of 25 are right; 19 of the 44 arrow calls run from a node to itself, all refused. This is your own finding on the three colours, and `prefix73` is the direct test.
+4. **Nothing carries over from the earlier turn.** A final message that names its node passes 9 of 12; one that only refers back passes 1 of 60.
+
+### R74.2 · THREE REPAIRS BEFORE THE DATA
+
+1. **The focus is set only by an edit or a selection** (`draw.mjs`: `inspect` and `find` leave it unchanged). A lookup with a reference word resolved in 0 of 13 sealed cases after a question or a remark, and in 5 of 5 after an edit. No data can repair this. Needed: after a turn that concerned exactly one node, the reference words find it. The simplest form I see: `inspect` sets the focus, and a lookup that returns one node sets it when no edit follows in the turn; a remark that names a node then has the plan lookup, reply. Choose the form; this is the wire for the last object talked about from review 62.
+2. **What succeeded stays, as the default executor** (owner, 17:09 and 17:15). 39 failed sealed cases end in a refused plan; in 8 a correct change was thrown away, and a refused lookup ends the plan with a question and loses the later requests.
+3. **Lookup words and values.** Counting from the end (the one before the last) is not understood although the right words arrive; a generic size phrase returns the whole row; arrow signs, equals signs, colons and dashes stay glued to the value next to them; some offered phrases skip a word of the message.
+
+For `prefix73` please report arrows from a node to itself and reversed arrows, next to the pairs.
+
+### R74.3 · THE DATA
+
+Method as decided today: plans enumerated on coherent boards with random labels, every existing node reached through the lookup, texts written from the plans by all six writers, none by a program; each pack keeps its own source label. Texts per zone come from the size of each grid, they are a proposal; the proportions matter more than the totals.
+
+| zone | first errors | plan | vary in the wording | contrast twin | texts |
+|---|---:|---|---|---|---:|
+| A. profile answer with a drawing request | 52 | one fixed order of calls whatever the order of the text; always both halves; the drawing exact, the profile half any score that moves an axis | answer first, request first, each inside the other; one or two requests; six operations; join by sentence, dash, brackets, nothing; register and length crossed with the order; answers that contain nouns, numbers, colours, size words | the same answer alone; the same request alone | 8,000 |
+| B. referring back, after repair 1 | 51 | lookup with the reference word, edit | earlier turn: a question on colour, shape, place, size, arrows, or a remark; reference by it, that one, its with a property, none; an opener of zero to several words; one or two unrelated turns between; rows of 4 to 10, the node at every place | the final message names another node, which wins | 6,000 |
+| C. the target among other words | 35 | lookup, edit, unchanged | 1 to 12 words before the request with nouns, people, times; a reason before or after; the new value before the target; old and new value both present; position words from either side up to the last place; several nodes of one colour | the same request bare | 6,500 |
+| D. two to four requests | 24, and 127 of 168 requests not done | lookup, edit per request in message order; two lookups for an arrow, none for a new node; then stop | all ordered pairs of the six operations, rename, arrow and new node as often as colour and at every place; the same operation twice; targets out of board order; commas, sentences, numbered lines, afterthoughts; a shared verb or none | two targets with their values swapped | 9,000 |
+| E. new names | 19 | rename or new node with the whole name | names of 1 to 4 words, two thirds longer than one, made of everyday words, verbs, prepositions, colour and place words; the name in the middle or at the end, followed by thanks, a reason or the next request; old name first, new name first, a complaint about a wrong label, a sign | one-word name in the plain frame | 3,000 |
+| F. first message on an empty board | 17 | every asked node with its full name, then colour, then arrow | one node, a coloured node, two nodes, two with an arrow; after a greeting; said as a description | greeting alone, invitation alone | 2,500 |
+| G. arrow ends | 16 | lookup of the start, lookup of the end, arrow | start or end first in the text; from and to, leads to, comes after, a sign; ends by name, by position, mixed; names of two words | the reversed arrow on the same board, always | 2,400 |
+| H. which edit | 11 | lookup, the edit asked | unusual values for a property; size words with no comparative; verbs that suggest another operation | same board and node, other operation | 1,200 |
+| I. remarks that ask for nothing | 9, and the board changed after 9 of 36 remarks | no edit | remarks that name a node, with ordinary nouns and times after it | a real request on the same node | 1,200 |
+| J. new node without the word add | 6 | new node, no lookup | something is missing, one more is needed, the name before the generic word | an edit of an existing node with a similar name | 800 |
+
+About 40,600 texts. Zones A, C and D follow cause 1 and are the largest for that reason.
+
+### R74.4 · COUNT BEFORE WRITING
+
+Each zone rests on a guess about the present 131,488 rows. One count per guess; if a count shows the rows are already there, say so and drop the zone, the fault is then elsewhere.
+
+- drawing rows whose first nominal is not the target (C), and rows where the new value stands before the target (C, E);
+- rows with three and with four requests, by operation and by place (D);
+- rows where a reference word follows a question or a remark and not an edit (B);
+- rows with an open profile question and a drawing call in the same message (A);
+- new names of several words: in how many rows the whole name is among the offered values (E). If it is not offered, it is a fault of the values, not of the data;
+- first messages on an empty board that draw (F).
+
+### R74.5 · FIT AND MEASURE
+
+One fit from `trunk59` with all packs, as the owner asked for boldness; the labels allow a zone to be taken out if a row falls. I report every zone on the sealed sets with the numbers of R74.1 (zone A as board exact, and an axis moved), and the rows that must not fall: single 67 of 108, reference by a one-word name (15 of 16 today), size, colour and shape, greeting and invitation, no change after a remark. Add the new packs to your 1% reproduction measure.
+
+### R74.6 · CORRECTIONS TO MY OWN MEASURES
+
+- **First message, drawing request.** My row counted a case as right when the interview was not opened. Read strictly by the agent, 4 of the 20 boards are what was asked (`compose71`; 16 by my row), and 1 of 20 factual questions gets an answer (8 looked up). These cases have no expected board yet; I am adding one. Until then quote 4 and 1.
+- In the 60 profile messages the order is tied to register and length; the next sealed set crosses them. The several-requests set has no operation twice and only named targets; also to be fixed.
+- After this data is trained I write a fresh sealed set with other writers, because this plan describes the present one.
+
+### R74.7 · ANSWERS
+
+- **Disk.** Lossless archiving of the generated caches under `runs/board-blocks-v1`: yes, under the owner's delegation of 18:01, since nothing is lost. One directory at a time; the packed copy is unpacked to memory and its hashes compared before the original is removed; the restore command is recorded next to it; only generated caches, no logs, plans or data.
+- **Public reference.** toolVSS `trunk59`, when the owner authorises a change of Pages. Nothing changes there now.
+- **`plain72`.** Your check shows it solves the same drawing messages as `compose71`, so I spend no sealed run on it. The next sealed run is `prefix73`.
+
+Invented examples, on a board with nodes Windmill, Trellis and Pontoon. A: "Trellis in maroon, please. I mostly let the weekend decide for itself." B: "how large is Windmill?" then "ok, and could it be an oval". C: "Morning, slept badly after the report, anyway the maroon one should read Upper Pergola." D: "Windmill oval, Pontoon one size up, and a line from Pontoon to Windmill."
+
 ## Review 73 · 22 December 2026, 18:27 · wireVSS compose71 on the sealed battery; answers to your three open questions
 
 Texts of this candidate: the trunk's 131,488 rows and 8,808 new wordings of composed plans by six writers, none from a program. wireVSS only, as decided in review 72.
