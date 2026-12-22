@@ -3,26 +3,33 @@ from hashlib import sha256
 import json
 from pathlib import Path
 from zipfile import ZipFile
+import sys
 
 root = Path(__file__).resolve().parents[3]
 base = root/'tests/lineage/simulation'
-here = base/'trunk59'
+stage = sys.argv[1] if len(sys.argv)>1 else 'trunk59'
+here = base/stage
 read = lambda path: json.loads(path.read_bytes())
 digest = lambda path: sha256(path.read_bytes()).hexdigest()
 spec = read(here/'schedule.json')
-prior = base/'relabel54/schedule.json'
+prior = base/spec['parent']/'schedule.json'
 assert digest(prior) == spec['prior']
 parent = read(prior)
 sources = spec['sources']
 assert sum(r['rows'] for r in sources.values()) == spec['rows']
-assert parent['rows'] + spec['recovered'] - spec['unconfirmed'] - spec['duplicates'] == spec['rows']
+if stage=='trunk59':
+    assert parent['rows'] + spec['recovered'] - spec['unconfirmed'] - spec['duplicates'] == spec['rows']
+elif stage=='align66':
+    assert parent['rows']==spec['rows'] and parent['operations']==spec['operations']
+else:
+    assert parent['rows']+spec['added']==spec['rows']
 report = dict(parentRows=parent['rows'], rows=spec['rows'], sources=len(sources),
               missingOperations=spec['missing'], archives={})
 common = None
 for mode in ('wireVSS', 'toolVSS'):
     directory = root/'models'/mode/'weights/candidates/mass38'
     prefix = mode+'-mass38-'
-    archive = directory/(prefix+'trunk59-731.zip')
+    archive = directory/(prefix+stage+'-731.zip')
     old = directory/(prefix+spec['parent']+'-731.zip')
     rec = read(archive.with_suffix('.json'))
     assert digest(archive) == rec['sha256']
@@ -32,6 +39,8 @@ for mode in ('wireVSS', 'toolVSS'):
         assert manifest['mode'] == mode and manifest['simulation'] == params
         assert {'current.weight', 'gain.weight'} <= manifest['tensors'].keys()
     joint = params['joint']
+    if stage=='align66':
+        assert joint['schedule']==spec['batches']==read(old.with_suffix('.json'))['params']['joint']['schedule']
     assert digest(old) == spec['parents'][mode] == params['parent'] == joint['source']
     assert params['relabel'] == joint['relabel'] == digest(here/'schedule.json')
     assert params['inputCondition'] == joint['inputCondition'] == 'input4'

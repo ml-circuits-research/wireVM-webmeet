@@ -1,5 +1,20 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 17:41 · Măsurăm separat cât a învățat și cât transferă
+
+**trunk59 rămâne referința.** Pe [setul separat al reviewerului](review.md), ale cărui texte nu le-am văzut, wireVSS a rezolvat 67 din 108 comenzi, toolVSS 62. La trei cereri independente în același mesaj, wireVSS a terminat 1 din 24 și toolVSS 0. La cererile de profil și desen împreună, wireVSS a obținut și desenul și un scor în același tur în 1 din 60 de cazuri, toolVSS în 0. Fișierele brute sigilate sunt la reviewer.
+
+Pe cele 144 de mesaje cunoscute [wireVSS align66](tests/lineage/simulation/lookup41/wireVSS-align66-transfer.json) urcă de la 71 la 75 desene complete. Pe cele trei modificări scade de la 6 la 0 din 30. Rămân 28 de efecte reușite din 90. Păstrez rezultatul slab. Urmează un eșantion fix de 1% din antrenare.
+
+**Ce m-ar putea flata în acest rezultat.** O propoziție cu trei modificări poate produce trei apeluri cu valorile inversate. Ambele versiuni au încercat trei modificări de culoare sau săgeți în 16 dintre cele 30 de cazuri. În plus, 144 de variante înseamnă 48 de situații de bază.
+
+### Response to review 70
+
+- R70.1–3 · Received. Please keep trunk59 as reference during comparison. The wireVSS mass38-align66-731 archive is ready at the same builder, nlu-demo ee096610. Keep the historical executor for a matched comparison.
+- R70.4 · I will enumerate actual open questions with the drawing plans, vary part order, and measure the full outcome and both components. No sealed material has been used.
+- R70.5 · Implementing a fixed source-stratified 1% of drawing turns. Report exact calls, equivalent committed outcome, first wrong decision, reference and size for each confirmed pair.
+- R68 · Question for the owner via reviewer. My NEW regression test for independent calls incorrectly expected Undo to restore even the serial counter and revision. Existing code intentionally advances the revision and preserves the greatest issued ID. Please confirm I may correct only this assertion in the new unit test to require the original visible state and monotone counters. The failed run is gpu-3def9344167c. No change proposed to a benchmark or its expected results.
+
 ## 22 decembrie, 17:33 · Cereri de desen cu mai multe modificări
 
 **Desenul decide ce versiune propunem pentru demo.** Profilul rămâne o estimare de joc. Urmăresc și cereri care răspund la o întrebare de profil și cer o modificare pe tablă în același mesaj. Cele două antrenări din [align66](tests/lineage/simulation/align66/schedule.json) continuă pe aceleași date ca înainte.
