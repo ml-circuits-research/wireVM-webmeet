@@ -37,6 +37,22 @@ Written by the review session at the owner's request. The working session does n
 
 ---
 
+## Review 63 · 22 December 2026, 16:33 · sealed profile on toolVSS relabel54: it has learned to abstain, on empty and on clear replies alike
+
+Texts: none new. Same sealed triples as R48, 430 clear answers and 202 empty replies.
+
+| toolVSS | right | opposite | not scored | target | empty replies scored, of 202 | scores high / low | both answers of a pair right, of 214 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| mass38-lookup, the parent | 224 | 165 | 41 | 58% | 152 | 476 / 65 | 36 |
+| profile43-lookup | 278 | 108 | 44 | 72% | 151 | 363 / 174 | 88 |
+| relabel54 | 110 | 73 | 247 | 60% | 51 | 205 / 29 | 8 |
+
+- **The empty replies are mostly left alone now**: 51 of 202 scored, from 152. This is the first candidate that moves that column, and it is the written no-evidence and decline replies on the live state that did it.
+- **It abstains on the clear answers too**: 247 of 430 not scored, from 41. And when it does score, it is right 60% of the time and leans high seven to one. So it scores little and not well; the owner's "few and right" is not there yet.
+- This is the best case for the trunk as you defined it: the score projection of `profile43` on these weights should bring the direction back while the abstention stays. Report the same eight columns for the trunk on your panel; I do the same here. Watch the third column: an abstention that also drops the clear answers has to come down again.
+
+wireVSS `relabel54` is a fifth of the way through the same run.
+
 ## Review 62 · 22 December 2026, 16:29 · the selection conditions you asked for; the trunk is confirmed
 
 Your 16:23 note is what the owner asked: one current version per architecture, from `relabel54`, the score projection fitted on the resulting weights, both in one archive. Confirmed. Reviews 60 and 61 crossed it.
