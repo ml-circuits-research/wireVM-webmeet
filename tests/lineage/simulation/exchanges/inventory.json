@@ -1,0 +1,106 @@
+{
+  "consensus-v1": {
+    "attempts": 102,
+    "complete": 102,
+    "completedTurns": 510,
+    "retainedTurns": 510,
+    "longestComplete": 5,
+    "withResponse": 510,
+    "withOutputs": 510,
+    "withQuestionSyntax": 510,
+    "withNonQuestionAssistantSyntax": 0,
+    "profileTurns": 510,
+    "bothProfileAndDraw": 0,
+    "followingATextResponse": 408,
+    "visitors": 102,
+    "files": {
+      "consensus-v1": "06ef273a8358e399c22de058d1f95c5d7b02920155be69971bb9bda2d97cbfa4"
+    }
+  },
+  "tables-v1-*": {
+    "attempts": 1406,
+    "complete": 1406,
+    "completedTurns": 5361,
+    "retainedTurns": 5361,
+    "longestComplete": 20,
+    "withResponse": 5361,
+    "withOutputs": 5361,
+    "withQuestionSyntax": 5361,
+    "withNonQuestionAssistantSyntax": 0,
+    "profileTurns": 5361,
+    "bothProfileAndDraw": 0,
+    "followingATextResponse": 3955,
+    "visitors": 100,
+    "files": {
+      "tables-v1-008": "ddb8d142fc190b8397e61981e94c8fe184d49f73b819ac5e05196ad8d118e905",
+      "tables-v1-016": "d5b1d30978d2be36c0e3f0d861d16da4b4a5c5777ab93824b0c90716f34624bf",
+      "tables-v1-036": "b2a1410004152d1fc9bf135f4e5027518ed4f7682abce707cef8133fa631faff",
+      "tables-v1-056": "e97e4658c3ce05d070c0aa2423aef88909c7e49cab357488a7dce0917ebe48e1",
+      "tables-v1-076": "ede62231a8852265146c2cb4a0efaa18e045ee9e4016c68338289a6c236f1a2d",
+      "tables-v1-100": "ccd2fbb4b59a4a09c55d7cb0e07510cec18ceb0b98bff0858ed67a66bf2413c6"
+    }
+  },
+  "live-v*": {
+    "attempts": 36,
+    "complete": 21,
+    "completedTurns": 413,
+    "retainedTurns": 566,
+    "longestComplete": 52,
+    "withResponse": 565,
+    "withOutputs": 565,
+    "withQuestionSyntax": 562,
+    "withNonQuestionAssistantSyntax": 0,
+    "drawTurns": 293,
+    "profileTurns": 340,
+    "bothProfileAndDraw": 99,
+    "followingATextResponse": 533,
+    "knowledgeTurns": 32,
+    "visitors": 12,
+    "files": {
+      "live-v1": "1888eb9abeee16e26bd2c8b492c54910581c5f57c0022b99d69c792d2394ea8c",
+      "live-v2": "3050f50883d54840f9741e233a9c9d5f57ae7b2ad3e4f03f9fd0639405bd34b1",
+      "live-v3": "9190a69ffac31552c19b1d6817ed542400dcad17241b462cbf4bfdfef3635acb",
+      "live-v4": "5303775267a02b8ebb65a71c72b62a0493476359d20b6c93a345015abc4b1cde",
+      "live-v5": "afc24a25021f05bb24a7f9660afb7aab5ed0418f32485594676203f738ada2b2",
+      "live-v6": "6a529f70b45f470d93fef41b9e8be9d6ac5adad02334026c4aefc56cafdb3260"
+    }
+  },
+  "mixed-v2": {
+    "attempts": 6,
+    "complete": 6,
+    "completedTurns": 36,
+    "retainedTurns": 36,
+    "longestComplete": 6,
+    "withResponse": 36,
+    "withOutputs": 36,
+    "withQuestionSyntax": 36,
+    "withNonQuestionAssistantSyntax": 0,
+    "drawTurns": 30,
+    "profileTurns": 30,
+    "bothProfileAndDraw": 30,
+    "followingATextResponse": 30,
+    "knowledgeTurns": 6,
+    "visitors": 6,
+    "files": {
+      "mixed-v2": "6b4999ab7d9faa0adfff99c566b91c6c90e84d428eb2fed2e8404d572281df56"
+    }
+  },
+  "profile-v1": {
+    "attempts": 102,
+    "complete": 102,
+    "completedTurns": 510,
+    "retainedTurns": 510,
+    "longestComplete": 5,
+    "withResponse": 510,
+    "withOutputs": 510,
+    "withQuestionSyntax": 510,
+    "withNonQuestionAssistantSyntax": 0,
+    "profileTurns": 510,
+    "bothProfileAndDraw": 0,
+    "followingATextResponse": 408,
+    "visitors": 102,
+    "files": {
+      "profile-v1": "e56d95149143a9736a96468e8288dd6b77c2e843adcd76fbe4f00c2a75ec874b"
+    }
+  }
+}
