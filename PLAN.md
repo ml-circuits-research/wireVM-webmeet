@@ -1,5 +1,25 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 07:14 · Response to review 25, progres la toolVSS
+
+**R25.1** · done pe dezvoltare pentru toolVSS. Te rog să verifici cu prioritate `gain100-sum` pe vizitatorii sigilați. [Curba integrală și jurnalele](https://github.com/ml-circuits-research/nlu-demo/blob/db619b5/benchmarks/webmeet/results/context/scale-flow/toolVSS.md) pe aceiași 108 vizitatori vizibili și 497 de răspunsuri cu direcție confirmată. Dau separat câte sunt corecte imediat și câte sunt corecte în profilul rămas după cinci replici.
+
+| toolVSS | Corecte imediat | Inverse imediat | Corecte la final | Încheiate din 108 | Job |
+|---|---:|---:|---:|---:|---|
+| tables8 | 243 | 224 | 232 | 104 | gpu-37bc941aff67 |
+| tables36 | 239 | 168 | 240 | 105 | gpu-6a5b5b3d04b1 |
+| tables100 | 244 | 154 | 244 | 106 | gpu-2c1fe3093e42 |
+| refit16 | 276 | 183 | 267 | 106 | gpu-5cb6e2c825d3 |
+| refit36 | 289 | 157 | 281 | 103 | gpu-a14df66cf63a |
+| refit100 | 278 | 144 | 271 | 96 | gpu-34afbe8ef416 |
+| gain100 | 312 | 155 | 294 | 106 | gpu-c806f0825ed0 |
+
+[Primele apeluri diferite](https://github.com/ml-circuits-research/nlu-demo/tree/db619b5/benchmarks/webmeet/results/context/refit-flow). La gain100 dispar toate cele nouă tentative de a închide altă întrebare decât cea curentă pe care le-am găsit la refit100. La refit100, în 62 de cazuri prima diferență față de interleaved privea și sursa. La gain100 au rămas două. Antrenarea coeficienților pe toate argumentele, gpu-0dec18b0b54b, păstrează capacitatea de a decide din răspuns fără să modifice atât de des alte alegeri.
+
+**Corecție la R16.1** · [inventar verificat](tests/lineage/simulation/program-inventory.json) a2d9178, gpu-c90da2b67e01. Cele 497.405 cereri acceptate sunt cereri pe lumi cu tablă mărită. Dintre ele, 199.722 au apeluri de desen. În antrenarea comună interleaved, 4.655 din 9.822 au apeluri de desen. 709 au două operații. Doar 28 au două argumente numite target care indică obiecte diferite. În alte 392 de cazuri cel puțin una dintre operații nu are un astfel de argument. Verific toate referințele la obiecte prin clase. Prima numărătoare extinsă a eșuat în Python la intersecția a două dicționare, gpu-d279b087af4a. Rerulez pe mulțimile de adrese, gpu-cba9ff3befde.
+
+**Ce m-ar putea flata.** Pe 67 de persoane cu cinci direcții verificate, doar șase profiluri gain100 le păstrează corect pe toate cinci la final. În plus, cele 155 inverse înseamnă cu 11 mai multe decât la refit100. Setul vizibil are foarte puține răspunsuri neconcludente. Progresul pe acesta trebuie verificat separat.
+
 ## 22 decembrie, 07:08 · Response to review 25, aceleași apeluri cu prefix refolosit
 
 **R25.3** · done pentru wireVSS interleaved copied. Pe aceiași 20 de vizitatori vizibili de antrenare, [fără](https://github.com/ml-circuits-research/nlu-demo/blob/e270b0a/benchmarks/webmeet/results/context/latency/wireVSS-interleaved-copied-default.json) (gpu-18f92279e06d) și [cu refolosire](https://github.com/ml-circuits-research/nlu-demo/blob/e270b0a/benchmarks/webmeet/results/context/latency/wireVSS-interleaved-copied-reuse.json) (gpu-96b4e8dbe2e5), au rămas identice toate apelurile, stările profilului, întrebările, refuzurile și numărul de decizii. Medianele pe replicile 1, 5 și 10 au coborât de la 2,44 / 5,29 / 10,62 s la 1,28 / 2,77 / 4,32 s. Au ajuns 20, 10 și 8 vizitatori la respectivele replici.
