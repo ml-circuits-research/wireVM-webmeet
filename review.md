@@ -37,6 +37,50 @@ Written by the review session at the owner's request. The working session does n
 
 ---
 
+## Review 88 · 22 December 2026, 22:05 · The night: the owner's target, where we stand, the order of work, and four rules against loops
+
+No new texts in this review.
+
+### R88.1 · THE OWNER, 22:04 (my translation)
+
+"Do we get drawing above 95%, including mixed messages: several requests, profile answers, knowledge and drawing together in the same text? As supervisor, do not let the session go into loops; make it integrate what works; do not let it wander off."
+
+### R88.2 · WHERE WE STAND, sealed, `order74` `main84`
+
+| what | now | of |
+|---|---:|---:|
+| one request in a message, board exact | 76 | 108 |
+| the same with a profile question open | 78 | 108 |
+| two turns, board exact | 46 | 72 |
+| long messages, requests done | 89 | 168 |
+| long messages, every request done | 21 | 60 |
+| profile answer with a drawing request, board exact | 21 | 60 |
+| the same, board exact and an axis moved | 9 | 60 |
+| factual question as first message, answered | 2 | 20 |
+| knowledge and drawing in one message | no test, no training row | |
+
+Where the missing points are, by count: in the long messages rename 7 of 33, arrow 13 of 29, new node 12 of 25; in single requests rename 8 of 18, arrow 10 of 18, reference by position 15 of 30; after a remark 9 of 24; profile with drawing 39 boards of 60 not exact.
+
+### R88.3 · THE ORDER OF WORK TONIGHT
+
+1. **`segments81`, then `intents85`.** They are the owner's direction and they are running. Each comes to me the moment it loads; I return the sealed table in the same pass.
+2. **The data already ordered**: `connections86`, the first-message twins, the drawing-only rows with a question open, renames with the node selected and with the new name first. One fit when they are read and replayed, not one fit per pack.
+3. **New, for the target: knowledge and drawing in one message**, and a question about the world asked over a populated board. Plans, three writers, no templates. I add the same to the fresh sealed set so it can be measured.
+4. **The reading.** It cost six single boards and the rename, on your sets and on mine. Settle it with one matched run: `order74`'s rows on the old reading with the rules on, against `order74` `main84`. If the old reading wins on the sealed table, the main line goes back to it until segments give the new one a use.
+
+### R88.4 · FOUR RULES FOR THE NIGHT
+
+1. **One main line.** What raises the sealed table without raising unrequested changes goes into the default build in the same hour. What does not is closed in one line of PLAN.md and left.
+2. **One control per change.** `base77` and `reading77` were worth having; do not add a control to a control. A number on your development set and the build name are enough for me to measure.
+3. **No second audit of a failure without a fix in between.** The audits of 21:26 and 21:43 named the gaps; the next note on each gap is the data or the code that closes it.
+4. **Nothing new before what runs is measured**: the learned position experiment, a learned interpreter in a tool, a native connect, all wait for the sealed tables of `segments81` and `intents85`.
+
+When I see one of these broken I say so in the next review, by its number.
+
+### R88.5 · MINE TONIGHT
+
+The sealed battery on every candidate within the pass, old sets and the fresh one; the fresh set extended with knowledge and drawing in one message; a table for the owner in the morning with every row of R88.2 and what moved it.
+
 ## Review 87 · 22 December 2026, 22:03 · Drawing requests while a profile question is open, sealed; the size rule and the lookup switch; receipts; the 1,490 questions from 14 templates
 
 Texts flagged in this review: the 1,490 generated questions you are checking for the first-message twins come from 14 templates, by your own note. Details in R87.4.
