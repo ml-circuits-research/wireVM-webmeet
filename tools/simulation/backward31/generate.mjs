@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import {performance} from 'node:perf_hooks'
 import {openModel} from '../../../models/common/release.mjs'
-import {empty,execute,inspect,program,put,load,digest,nodes,shuffled,rng,replay,decompose,target} from './core.mjs'
+import {empty,execute,inspect,program,put,load,digest,nodes,shuffled,rng,replay,decompose,target,supplement,mk as mkdir} from './core.mjs'
 const vocabulary=[
  'Parcel Dispatch Locker Van Depot Driver Route Address Receipt Pickup Sender Recipient Label Return',
  'Press Editor Story Photo Draft Desk Proof Calendar News Archive Cover Issue Copy Print',
@@ -21,18 +21,24 @@ const vocabulary=[
 const suffix=['Office','Team','Log','Check','Review','Desk','Unit','Group','Backup','Board','List','Hub','Room','Control']
 const shades=['blue','teal','orange','green','red','purple','yellow','pink','gold','brown','cyan','navy']
 const forms=['circle','diamond','triangle','square','star','cloud','hexagon','document','ellipse']
-const sizes=[4,6,10],writers=['opus','qwen']
+const sizes=[4,6,10],writers=supplement?['opus']:['opus','qwen']
+if(supplement){
+  assert(['memory','multiple'].includes(supplement))
+  mkdir('.')
+}
+const count=supplement==='memory'?64:supplement==='multiple'?320:156
+const steps=supplement==='memory'?384:supplement==='multiple'?960:1008
 const {runtime}=await openModel('wireVSS',{weights:false})
 const all=[],started=performance.now()
 try{
-for(const writer of writers)for(const size of sizes)for(let k=0;k<156;k++){
-  const parent=['b31',writer,size,k].join('-'),random=rng(parent)
+for(const writer of writers)for(const size of sizes)for(let k=0;k<count;k++){
+  const parent=[supplement?'b32-'+supplement:'b31',writer,size,k].join('-'),random=rng(parent)
   const pick=a=>a[random(a.length)]
   const words=shuffled(pick(vocabulary),random),root=words.pop()
   const labels=shuffled([root,root+' '+pick(suffix),...words.slice(0,size-2)],random)
   assert.equal(new Set(labels).size,size)
   const a=labels.indexOf(root),b=labels.findIndex(s=>s.startsWith(root+' '))
-  const pair=k>=144
+  const pair=supplement?supplement==='memory':k>=144
   const [i,j]=random(2)?[a,b]:[b,a]
   const other=shuffled(labels.map((_,n)=>n).filter(n=>n!==a&&n!==b),random)
   const colours=shuffled(shades,random),shapes=shuffled(forms,random)
@@ -52,10 +58,21 @@ for(const writer of writers)for(const size of sizes)for(let k=0;k<156;k++){
   for(const order of [rest,props.slice(placement.length).reverse().concat(links)]){
     assert.deepEqual(replay(runtime,placed,order).session.scene,base)
   }
-  const how=pair?'pronoun':k%9===1?'position':k%9===4?'property':'name'
+  const how=pair?'pronoun':supplement==='multiple'?'name':k%9===1?'position':k%9===4?'property':'name'
   const mk=n=>{
     const q=other[random(other.length)],colour=colours[3]
     if(pair)return [ [n,['colour','shape','size'][k%3],[colour,shapes[2],k%2?'large':'small'][k%3]] ]
+    if(supplement==='multiple'){
+      const changes=[
+       [n,'colour',colour],[n,'size',k%2?'large':'small'],[n,'shape',shapes[1]],[n,'rename',words[size]],[n,'arrow',q]
+      ]
+      // Separate targets allow the executor to check both orders of every pair.
+      const more=[[j,'shape',shapes[2]],[j,'colour',colours[4]],[j,'size',k%2?'small':'large'],[j,'rename',words[size+1]]]
+      const first=changes[k%changes.length]
+      const second=more[Math.floor(k/changes.length)%more.length]
+      if(first[1]===second[1]&&second[1]==='rename')second[1]='colour',second[2]=colours[5]
+      return k%4===3?[second]:k%4===0&&first[1]==='arrow'?[first]:[first,second]
+    }
     switch(k%12){
       case 0:return [[n,'colour',colour]]
       case 1:return [[n,'size','large']]
@@ -85,11 +102,11 @@ for(const writer of writers)for(const size of sizes)for(let k=0;k<156;k++){
   }
   all.push({parent,writer,split:'train',size,how,scene:base,construction,branches})
 }
-assert.equal(all.reduce((n,r)=>n+r.branches.length,0),1008)
+assert.equal(all.reduce((n,r)=>n+r.branches.length,0),steps)
 if(process.argv.includes('--check'))assert.deepEqual(all,load('goals.jsonl'))
 else{
  put('goals.jsonl',all)
- put('generation.json',[{parents:all.length,steps:1008,ms:performance.now()-started,sha256:digest(all)}])
+ put('generation.json',[{parents:all.length,steps,ms:performance.now()-started,sha256:digest(all)}])
 }
 console.log('Verified',all.length, 'goal graphs',digest(all),Math.round(performance.now()-started))
 }finally{await runtime.lib.close()}

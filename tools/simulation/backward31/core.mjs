@@ -7,7 +7,10 @@ import {dataset} from '../../../models/common/release.mjs'
 import {add,start} from '../../../wireVMTools/diagram/scene.mjs'
 import {begin} from '../../../wireVMTools/common/vm.mjs'
 import {wire,str,ref,handle} from '../../../wireVMTools/common/wires.mjs'
-export const folder=join(dataset,'datasets/common/simulation/batches/backward31')
+export const root=join(dataset,'datasets/common/simulation/batches/backward31')
+export const supplement=process.env.WEBMEET_SUPPLEMENT
+if(supplement)assert(/^[a-z]+[0-9]*$/.test(supplement))
+export const folder=supplement?join(root,'subscription',supplement):root
 export const file=p=>join(folder,p)
 export const load=p=>readFileSync(file(p),'utf8').trimEnd().split('\n').map(JSON.parse)
 export const put=(p,rows)=>writeFileSync(file(p),rows.map(r=>JSON.stringify(r)).join('\n')+'\n',{flag:'wx'})

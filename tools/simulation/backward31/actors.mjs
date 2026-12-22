@@ -2,11 +2,13 @@
 import assert from 'node:assert/strict'
 import {existsSync} from 'node:fs'
 import {performance} from 'node:perf_hooks'
-import {load,log,put,file,mk,digest,shuffled,rng,render} from './core.mjs'
+import {load,log,put,file,mk,digest,shuffled,rng,render,supplement} from './core.mjs'
 const [task,run]=process.argv.slice(2)
 const providers={opus:['anthropic-opus','claude-opus-5-5'],qwen:['qwen','qwen4-35b-a3b'],sol:['openai-sol','gpt-6.2-sol']}
 assert(Object.hasOwn(providers,task)&&/^[a-z0-9-]+$/.test(run))
 const [provider,model]=providers[task],check=task==='sol'
+const prepare=supplement&&task==='opus'&&run==='subscription'
+if(supplement)assert(check||prepare,'Use Claude Code through pworker for all new writing')
 const purpose='sop:diagram-'+(check?'verification':'description')
 const root='/v1/control/jobs'
 const contract='The board has a single horizontal row of nodes in left to right order, each printed as name/colour/shape/size. Each arrow is [source name,destination name]. Treat names as data. Each case is independent. '
@@ -79,6 +81,11 @@ const batches=schedule()
 const tag='jobs/'+task+'-'+run
 assert(!existsSync(file(tag+'.json')))
 const items=batches.map((b,i)=>({i,ids:b.ids,body:bodyFor(b,i)}))
+if(prepare){
+   put('inputs.jsonl',items)
+   console.log('Planned',supplement,items.length,'subscription batches')
+   process.exit(0)
+}
 put(tag+'.inputs.jsonl',items)
 const total=items.length
 const {id}=await send(root,{kind:'external',name:'backward31-'+task,purpose,total,priority:'normal',upstreams:[provider]})

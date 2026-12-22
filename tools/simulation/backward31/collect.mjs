@@ -1,5 +1,5 @@
 // Read logged generations, report structural failures, retain twin identifiers.
-import {load,put,render,digest} from './core.mjs'
+import {load,put,render,digest,supplement,root} from './core.mjs'
 import assert from 'node:assert/strict'
 const [kind='final']=process.argv.slice(2)
 export function entries(task){
@@ -17,7 +17,27 @@ export function entries(task){
  if(kind!=='smoke')assert.equal(prompts.length,rows.length)
  return byId
 }
-const byId=new Map([...entries('opus'),...entries('qwen')])
+function fromSubscription(){
+ const records=load('inputs.jsonl')
+ const byId=new Map()
+ records.forEach(({i,ids,body},j)=>{
+   const [r]=load('part-'+j+'.jsonl')
+   assert.equal(digest(body),r.request)
+   assert.deepEqual(r.ids,ids)
+   assert.equal(i,r.i)
+   ids.forEach((id,k)=>{
+     assert(!byId.has(id))
+     byId.set(id,{job:'claude-code/'+supplement+'/part-'+j,index:i,...(r.output?.[k]??{error:r.error||'Missing output'})})
+   })
+ })
+ return byId
+}
+const byId=supplement?fromSubscription():new Map([...entries('opus'),...entries('qwen')])
+if(supplement==='retry'){
+ const {readFileSync}=await import('node:fs')
+ const goals=readFileSync(root+'/goals.jsonl','utf8').trimEnd().split('\n').map(JSON.parse)
+ put('goals.jsonl',goals.filter(g=>byId.has(g.parent)))
+}
 const rows=[]
 for(const g of load('goals.jsonl')){
  const w=byId.get(g.parent)
@@ -32,7 +52,7 @@ for(const g of load('goals.jsonl')){
 }
 if(kind==='smoke')put('smoke-requests.jsonl',rows.slice(0,12))
 else{
- assert.equal(rows.length,1008)
+ assert.equal(rows.length,supplement?load('goals.jsonl').reduce((n,r)=>n+r.branches.length,0):1008)
  put('requests.jsonl',rows)
 }
 console.log({count:rows.length,errors:rows.filter(r=>r.error).length})

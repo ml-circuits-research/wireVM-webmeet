@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 import {isDeepStrictEqual as equal} from 'node:util'
 import {readFileSync} from 'node:fs'
 import {openModel} from '../../../models/common/release.mjs'
-import {load,put,digest,nodes,replay,render} from './core.mjs'
+import {load,put,digest,nodes,replay,render,file} from './core.mjs'
 const bench=new URL('../../../../nlu-demo/benchmarks/webmeet/cases/context/',import.meta.url)
 const held=new Set()
 const key=s=>s.normalize('NFC').trim().replace(/\s+/gu,' ').toLowerCase()
@@ -14,7 +14,7 @@ for(const r of labels('references31/pairs.jsonl'))
  for(const s of [r.last,r.detour,...r.branches.map(b=>b.request)])if(s)held.add(key(s))
 const goals=new Map(load('goals.jsonl').map(t=>[t.parent,t]))
 const requests=load('requests.jsonl')
-const lines=p=>{const s=readFileSync(new URL('../../../../sop-llm-dataset/datasets/common/simulation/batches/backward31/'+p,import.meta.url),'utf8').trim();return s?s.split('\n').map(JSON.parse):[]}
+const lines=p=>{const s=readFileSync(file(p),'utf8').trim();return s?s.split('\n').map(JSON.parse):[]}
 const usable=new Map(lines('reachable.jsonl').map(r=>[r.id,r]))
 const unreachable=new Map(lines('unreachable.jsonl').map(r=>[r.id,r.error]))
 assert.equal(usable.size+unreachable.size,requests.length)
@@ -101,7 +101,7 @@ for(const [parent,rows] of groups){
    accepted.push(r)
  }
 }
-assert.equal(results.length,1008)
+assert.equal(results.length,[...goals.values()].reduce((n,r)=>n+r.branches.length,0))
 const records=[['verification.jsonl',results],['accepted.jsonl',accepted]]
 for(const [f,data] of records){
  if(process.argv.includes('--check'))assert.deepEqual(load(f),JSON.parse(JSON.stringify(data)))
