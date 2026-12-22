@@ -1,0 +1,170 @@
+{
+  "all": {
+    "counts": {
+      "bothTargetDifferent": 28,
+      "disjoint": 28,
+      "identical": 289,
+      "multipleExisting": 193,
+      "oneDifferentObjectEach": 28,
+      "oneOrBothEmpty": 363,
+      "overlap": 29,
+      "referencesNewObject": 144,
+      "total": 709
+    },
+    "programs": {
+      "tool.draw-all tool.draw-layout oneOrBothEmpty": 5,
+      "tool.draw-arrow tool.draw-arrow overlap": 29,
+      "tool.draw-at tool.draw-dimensions identical": 8,
+      "tool.draw-bar tool.draw-bar oneOrBothEmpty": 16,
+      "tool.draw-find tool.draw-arrow oneOrBothEmpty": 26,
+      "tool.draw-find tool.draw-ask-link oneOrBothEmpty": 62,
+      "tool.draw-node tool.draw-arrow oneOrBothEmpty": 17,
+      "tool.draw-node tool.draw-place oneOrBothEmpty": 49,
+      "tool.draw-node tool.draw-set oneOrBothEmpty": 54,
+      "tool.draw-pair tool.draw-group oneOrBothEmpty": 79,
+      "tool.draw-pair tool.draw-layout oneOrBothEmpty": 31,
+      "tool.draw-scale tool.draw-set identical": 72,
+      "tool.draw-set tool.draw-scale identical": 15,
+      "tool.draw-set tool.draw-set disjoint": 28,
+      "tool.draw-shape tool.draw-set oneOrBothEmpty": 24,
+      "tool.draw-shift tool.draw-shift identical": 144,
+      "tool.draw-stretch tool.draw-stretch identical": 50
+    },
+    "slots": {
+      "anchor": 111,
+      "first": 110,
+      "from": 89,
+      "second": 110,
+      "target": 634,
+      "to": 96
+    }
+  },
+  "digest": "6a2de19cdecf62f1284024c56b5bdb0ab86134f40c0aaf4eee73cd15178c0484",
+  "interruptions": {
+    "counts": {
+      "bothTargetDifferent": 2,
+      "disjoint": 2,
+      "identical": 15,
+      "multipleExisting": 5,
+      "oneDifferentObjectEach": 2,
+      "oneOrBothEmpty": 7,
+      "overlap": 1,
+      "referencesNewObject": 4,
+      "total": 25
+    },
+    "programs": {
+      "tool.draw-all tool.draw-layout oneOrBothEmpty": 1,
+      "tool.draw-arrow tool.draw-arrow overlap": 1,
+      "tool.draw-node tool.draw-arrow oneOrBothEmpty": 1,
+      "tool.draw-node tool.draw-place oneOrBothEmpty": 1,
+      "tool.draw-node tool.draw-set oneOrBothEmpty": 2,
+      "tool.draw-pair tool.draw-group oneOrBothEmpty": 1,
+      "tool.draw-pair tool.draw-layout oneOrBothEmpty": 1,
+      "tool.draw-scale tool.draw-set identical": 4,
+      "tool.draw-set tool.draw-scale identical": 1,
+      "tool.draw-set tool.draw-set disjoint": 2,
+      "tool.draw-shift tool.draw-shift identical": 8,
+      "tool.draw-stretch tool.draw-stretch identical": 2
+    },
+    "slots": {
+      "anchor": 1,
+      "first": 2,
+      "from": 3,
+      "second": 2,
+      "target": 34,
+      "to": 2
+    }
+  },
+  "interviews": {
+    "counts": {},
+    "programs": {},
+    "slots": {}
+  },
+  "objectClasses": [
+    8,
+    9,
+    11,
+    12
+  ],
+  "rehearsal": {
+    "counts": {
+      "bothTargetDifferent": 13,
+      "disjoint": 13,
+      "identical": 137,
+      "multipleExisting": 94,
+      "oneDifferentObjectEach": 13,
+      "oneOrBothEmpty": 178,
+      "overlap": 14,
+      "referencesNewObject": 70,
+      "total": 342
+    },
+    "programs": {
+      "tool.draw-all tool.draw-layout oneOrBothEmpty": 2,
+      "tool.draw-arrow tool.draw-arrow overlap": 14,
+      "tool.draw-at tool.draw-dimensions identical": 4,
+      "tool.draw-bar tool.draw-bar oneOrBothEmpty": 8,
+      "tool.draw-find tool.draw-arrow oneOrBothEmpty": 13,
+      "tool.draw-find tool.draw-ask-link oneOrBothEmpty": 31,
+      "tool.draw-node tool.draw-arrow oneOrBothEmpty": 8,
+      "tool.draw-node tool.draw-place oneOrBothEmpty": 24,
+      "tool.draw-node tool.draw-set oneOrBothEmpty": 26,
+      "tool.draw-pair tool.draw-group oneOrBothEmpty": 39,
+      "tool.draw-pair tool.draw-layout oneOrBothEmpty": 15,
+      "tool.draw-scale tool.draw-set identical": 34,
+      "tool.draw-set tool.draw-scale identical": 7,
+      "tool.draw-set tool.draw-set disjoint": 13,
+      "tool.draw-shape tool.draw-set oneOrBothEmpty": 12,
+      "tool.draw-shift tool.draw-shift identical": 68,
+      "tool.draw-stretch tool.draw-stretch identical": 24
+    },
+    "slots": {
+      "anchor": 55,
+      "first": 54,
+      "from": 43,
+      "second": 54,
+      "target": 300,
+      "to": 47
+    }
+  },
+  "rehearsalWithQuestion": {
+    "counts": {
+      "bothTargetDifferent": 13,
+      "disjoint": 13,
+      "identical": 137,
+      "multipleExisting": 94,
+      "oneDifferentObjectEach": 13,
+      "oneOrBothEmpty": 178,
+      "overlap": 14,
+      "referencesNewObject": 70,
+      "total": 342
+    },
+    "programs": {
+      "tool.draw-all tool.draw-layout oneOrBothEmpty": 2,
+      "tool.draw-arrow tool.draw-arrow overlap": 14,
+      "tool.draw-at tool.draw-dimensions identical": 4,
+      "tool.draw-bar tool.draw-bar oneOrBothEmpty": 8,
+      "tool.draw-find tool.draw-arrow oneOrBothEmpty": 13,
+      "tool.draw-find tool.draw-ask-link oneOrBothEmpty": 31,
+      "tool.draw-node tool.draw-arrow oneOrBothEmpty": 8,
+      "tool.draw-node tool.draw-place oneOrBothEmpty": 24,
+      "tool.draw-node tool.draw-set oneOrBothEmpty": 26,
+      "tool.draw-pair tool.draw-group oneOrBothEmpty": 39,
+      "tool.draw-pair tool.draw-layout oneOrBothEmpty": 15,
+      "tool.draw-scale tool.draw-set identical": 34,
+      "tool.draw-set tool.draw-scale identical": 7,
+      "tool.draw-set tool.draw-set disjoint": 13,
+      "tool.draw-shape tool.draw-set oneOrBothEmpty": 12,
+      "tool.draw-shift tool.draw-shift identical": 68,
+      "tool.draw-stretch tool.draw-stretch identical": 24
+    },
+    "slots": {
+      "anchor": 55,
+      "first": 54,
+      "from": 43,
+      "second": 54,
+      "target": 300,
+      "to": 47
+    }
+  },
+  "split": "train"
+}

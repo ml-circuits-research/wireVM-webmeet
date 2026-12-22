@@ -2,6 +2,7 @@
 from collections import Counter
 from hashlib import sha256
 import json
+import sys
 from fit import ROOT
 from mixed import load
 
@@ -64,7 +65,11 @@ if __name__=='__main__':
     assert sections['rehearsal']==sections['rehearsalWithQuestion']
     assert sections['all']['counts']['total']==previous['all']['lengths']['2']
     output=dict(split='train',digest=previous['digest'],objectClasses=[i for i,m in enumerate(types) if m],**sections)
-    with source.with_name('object-inventory.json').open('x') as f:
-        json.dump(output,f,indent=2,sort_keys=True)
-        f.write('\n')
+    path=source.with_name('object-inventory.json')
+    if '--check' in sys.argv:
+        assert output==json.loads(path.read_bytes())
+    else:
+        with path.open('x') as f:
+            json.dump(output,f,indent=2,sort_keys=True)
+            f.write('\n')
     print(output['all']['counts'])

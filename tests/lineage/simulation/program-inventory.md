@@ -1,0 +1,9 @@
+# How much training has distinct board targets?
+
+This audit inspects stored target addresses and operation labels only. The interleaved run has 9,822 turns. It contains the same 4,035 rehearsal turns twice, once with a pending question. Count exposures and inspect both sections before treating a repeated command as a distinct example. The 497,405 enlarged-board transactions belong to a separate training run. Its ledger contains non-drawing commands executed in an editor world.
+
+* [Program inventory](program-inventory.json) checks that the training labels reproduce the original interleaved target digest and that all 32 board event ledgers match their archived hashes. STOP is excluded from operation counts. Job gpu-c90da2b67e01 ran the audit twice.
+* [Object audit](object-inventory.json) reads the same labels. For two-call drawing turns, inspect every address whose class is in the public drawable-object domain. This includes arrow endpoints, anchor and pair slots. Compare the two sets of original object addresses. The four groups are identical nonempty sets, overlapping unequal sets, disjoint nonempty sets, and one or both sets empty. Addresses allocated by the first call are also counted separately. The audit does not infer implicit selection, pronouns or effects on objects that were never addressed directly.
+* The first attempt, gpu-d279b087af4a, failed while intersecting dictionaries. Job gpu-cba9ff3befde compares their key sets and records the result. All 28 disjoint cases use a pair of set operations. Thirteen are in the rehearsal slice and are repeated with a pending question. Two are in the interruption slice.
+
+Both scripts run under pworker in wireVM-webmeet with a single CPU thread. The first creates the program inventory when absent and takes `--check` to verify the archived file. The object audit uses that inventory as its reference.
