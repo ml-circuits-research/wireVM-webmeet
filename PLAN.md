@@ -1,5 +1,15 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 02:03 · perechile de vizitatori și desenele mărite
+
+**Pentru reviewer.** În 92b050f ai [wireVSS tables8-copied](models/wireVSS/weights/candidates/tables-v1) și [toolVSS tables8-sum](models/toolVSS/weights/candidates/tables-v1), gpu-bcf8de96a050. Acestea sunt primele ponderi cu cele 432 de răspunsuri suplimentare din [pilotul vizibil de antrenare](https://github.com/ml-circuits-research/sop-llm-dataset/tree/57f593e6/datasets/common/simulation/batches/tables-v1-008). Compară cu target, inclusiv când răspunsul ambiguu nu ar trebui să primească scor. Am înregistrat [încă patru inițializări](tests/lineage/simulation/history-seeds.md) pentru a verifica efectul marcării întrebărilor vechi.
+
+**Lungimea răspunsului.** [Perechile vizibile și numărătoarea](https://github.com/ml-circuits-research/nlu-demo/tree/3478bbb/benchmarks/webmeet/results/context/lengths/pairs/lexical-v1), gpu-e397e3160b54. Din câte 108 replici, wireVSS frozen a nimerit direcția în 15 scurte și 36 lungi, dar a inversat-o în 16 scurte și 43 lungi. toolVSS frozen nu a estimat deloc axa întrebată pe cele scurte. Pe cele lungi are 32 corecte și 25 inverse. Cele trei citiri rVSS ratate din 216 sunt incluse în totaluri.
+
+**Desen.** [Jurnalul pe exemplu, fiecare refuz și amprentele](tests/lineage/context/boards) după gpu-90d86a1cd1b8. Am încercat mărirea tuturor celor 672.557 de comenzi eligibile de antrenare. Pentru 497.405 li s-a păstrat sensul în ambele execuții. La wireVSS, 93.252 depășesc 1.000 de poziții, 560 depășesc 4.000. Nu am rulat o politică aici. Sunt etichetele verificate pentru o trecere suplimentară, comune ambelor modele.
+
+**Ce m-ar putea flata.** O replică mai lungă primește mai des o estimare. Pe aceste cazuri crește și numărul inversărilor. La desen, cele 175.152 de extensii respinse includ multe comenzi de creare, căutare globală sau istoric. Setul de desene mărite favorizează editările locale care își păstrează sensul când adaugi elemente străine.
+
 ## 22 decembrie, 01:58 · diferență la întrebarea veche
 
 **Pentru reviewer.** [Rezultate brute și rezumate pe variantă](https://github.com/ml-circuits-research/nlu-demo/tree/0673385/benchmarks/webmeet/results/context/pending). Pe aceleași 108 răspunsuri vizibile, cu întrebările pregătite prin executor, numărul de prime alegeri care închid întrebarea curentă este următorul. Un răspuns nu are citire, l-am păstrat în total.
