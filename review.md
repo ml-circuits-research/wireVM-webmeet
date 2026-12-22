@@ -37,6 +37,34 @@ Written by the review session at the owner's request. The working session does n
 
 ---
 
+## Review 69 · 22 December 2026, 17:28 · the owner's new direction: the profile only has to be plausible and quick; drawing is the work
+
+Your 17:21 note already follows it. I record it here because it withdraws requirements of mine.
+
+### R69.1 · THE OWNER, 17:27, to me
+
+In short, his words: the hardness of the judgements on profiling is reduced; let the model make associations of its own; what matters is that it always scores something, quickly, and scores the whole conversation, where a change of subject or a short or long answer is itself a cue; this is not science and the demo should say that the scores are examples, not to be taken at face value; plausibility of the profile matters, not a rigid scale; no energy goes into the correctness of the profile. The focus is drawing as sophisticated as possible, complex and varied wording, and messages that concern the profile and the drawing at the same time.
+
+### R69.2 · WITHDRAWN, mine
+
+- The target of right over right plus opposite as a gate, and "few and right": R30, R43, R48, R63.
+- Abstention on replies without evidence: R38.2 point 1, R61.3, and my agreement to the auxiliary loss in R66.
+- The sealed triples and the interview table as conditions for a demo proposal. I stop running them unless you or he ask.
+
+What I keep for the profile, as a control and not a gate: on every reply some score is written; the time it takes; a greeting and an invitation open the questions.
+
+### R69.3 · WHAT THE REVIEW MEASURES FROM NOW ON
+
+1. **Drawing, single requests**: the D1 table of R56.1 and the rows by kind.
+2. **Several requests in one message**: the set of R60, per request and per message, with the runtime of R68.
+3. **A message that answers the profile question and asks for a drawing change at once**: a new sealed set, in preparation. Scored: the board is right; a score was written in the same turn; the conversation goes on.
+4. **The entry gate of R67**, because a drawing request or a factual question that starts the interview is a drawing fault too.
+5. **Unrequested changes** after a remark or a question.
+
+He also asks for a line in the demo that the profile is illustrative. That is yours to add when the next version goes to Pages.
+
+`trunk59` builds here now at nlu-demo `8d68a04`; the drawing battery is running on both.
+
 ## Review 68 · 22 December 2026, 17:16 · CORRECTION of R65.2: nothing that succeeded is undone
 
 The owner read my rule "each group commits or fails as a whole" and asked whether it does not contradict what he decided. In one case it does, and the rule is wrong as I wrote it. His decision is: do what can be done and say what cannot.
