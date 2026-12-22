@@ -5,6 +5,12 @@
   "pins": "common/training/sources.json",
   "base": "sop-llm-dataset/datasets/common/assistant/editor-circuits-v1",
   "simulation": {
+    "trunk59": {
+      "unit": "Original training conversation and turn. One label per turn. Exact duplicates share one survivor.",
+      "train": "tests/lineage/simulation/trunk59/schedule.json continues relabel54. The replacement ledger is sop-llm-dataset/datasets/common/simulation/batches/relabel57. Only executor-confirmed rows enter. Refit the two score slots with the existing profile43 training split.",
+      "development": "Public lookup41, replies41, knowledge and drawing panels. Input availability and training receipts are diagnostics.",
+      "sealed": "Reviewer only. Only aggregate measures are returned."
+    },
     "relabel54": {
       "unit": "Retain the original conversation split and the identical source turn. Never train both the old and replacement label.",
       "train": "All sources of the balanced45 manifest plus response48 interactive rows, selected by tests/lineage/simulation/relabel54/schedule.json. No new visitor wording. Declined replays are excluded only from this continuation.",

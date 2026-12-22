@@ -193,12 +193,17 @@ def main(work, source, destination, device):
     assert len(rows) == ready['kept'] == len(keys) == len(base)
     current, gain, quantized, log = fit(menu,rows,base,keys)
     assert digest(source) == audit['sha256']
-    inherited = {k:info['simulation'][k] for k in ('arm','inputCondition','acknowledgement','projection') if k in info['simulation']}
+    inherited = {k:info['simulation'][k] for k in ('arm','inputCondition','acknowledgement','projection','nominalSpans','relabel') if k in info['simulation']}
     params = dict(inherited, corpus='profile43', source=audit['sha256'], seed=731,
                   context=info['context'], menu=menu['dataset'],
                   inputProjection='pointer', scoreSlots=log['slots'], approved=len(rows),
                   prepared=ready['selected'], sourcePacks=digest(work/'ready.json'),
                   balance='equal observed axis-score cells within operation', frozen=True)
+    combined=info['simulation'].get('corpus')=='mass38-trunk59'
+    if combined:
+        assert info['simulation']['nominalSpans'] and info['simulation']['acknowledgement']
+        params.update(corpus='mass38-trunk59',parent=info['simulation']['source'],
+                      profileTraining='profile43',joint=info['simulation'])
     extra = {k:v for k,v in info.items() if k not in ('simulation','tensors')}
     extra.update(simulation=params,inputProjection='pointer')
     pack_weights(destination,{**state,'current.weight':current,'gain.weight':gain},extra)
@@ -213,6 +218,9 @@ def main(work, source, destination, device):
     report = dict(name=destination.stem,mode=info['mode'],params=params,log=log,trace=ready,
                   seconds=dict(prefixes=elapsed,total=time.monotonic()-clock),
                   roles=role_log,torch=torch.__version__,device=device,sha256=digest(destination))
+    if combined:
+        report.update({k:audit[k] for k in ('coverage','ops','missing')})
+        report['jointLog']=audit['log']
     save(destination.with_suffix('.json'),report)
     print(destination,log['gains'],report['seconds'],report['sha256'],flush=True)
 

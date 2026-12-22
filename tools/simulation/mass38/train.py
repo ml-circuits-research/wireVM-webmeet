@@ -68,7 +68,7 @@ def directional_bonus(sets,menu):
     return bonuses,report
 
 def main(mode,stage,extra):
-    assert mode in ('toolVSS','wireVSS') and stage in ('initial','joint','find','querybase','query','pilot','pairs','lookup','authored','balanced45','mixed51','named51','relabel54',*control_stage)
+    assert mode in ('toolVSS','wireVSS') and stage in ('initial','joint','find','querybase','query','pilot','pairs','lookup','authored','balanced45','mixed51','named51','relabel54','trunk59',*control_stage)
     torch.set_num_threads(2)
     torch.manual_seed(seed)
     context='copied' if mode=='wireVSS' else 'sum'
@@ -76,11 +76,13 @@ def main(mode,stage,extra):
     first=stage in ('initial','querybase','arrowbase','namebase')
     if not first:
         prior={'joint':'initial','find':'initial','query':'querybase','pilot':'joint','pairs':'query',
-               'arrowquery':'arrowbase','arrows':'arrowquery','namequery':'namebase','names':'namequery','lookup':'names','authored':'names','balanced45':'names','mixed51':'lookup','named51':'lookup','relabel54':'lookup'}[stage]
+               'arrowquery':'arrowbase','arrows':'arrowquery','namequery':'namebase','names':'namequery','lookup':'names','authored':'names','balanced45':'names','mixed51':'lookup','named51':'lookup','relabel54':'lookup','trunk59':'relabel54'}[stage]
         parent=output/f'{mode}-mass38-{prior}-731.zip'
     assert f.digest(parent)==f.read(parent.with_suffix('.json'))['sha256']
     info,state=f.unpack(parent)
     dest=output/f'{mode}-mass38-{stage}-{seed}.zip'
+    if stage=='trunk59':
+        dest=base/'trunk59'/(dest.stem+'-joint.zip')
     assert not dest.exists()
     sources=common+([] if first else more)+extra
     scale_by_source={}
@@ -93,16 +95,20 @@ def main(mode,stage,extra):
         sources=list(specs['sources'])
         for key in sources:
             assert f.digest(base/key/'input4.jsonl')==specs['sources'][key]['trace']
-    elif stage=='relabel54':
+    elif stage in ('relabel54','trunk59'):
         assert not extra
-        audit=f.ROOT/'tests/lineage/simulation/relabel54'
+        audit=f.ROOT/'tests/lineage/simulation'/stage
         specs=f.read(audit/'schedule.json')
-        assert specs['parent']=='lookup' and specs['stage']==stage
+        assert specs['parent']==prior and specs['stage']==stage
+        if stage=='trunk59':
+            assert f.digest(parent)==specs['parents'][mode]
+            assert specs['prior']==f.digest(audit.parent/prior/'schedule.json')
         sources=list(specs['sources'])
         for key,entry in specs['sources'].items():
             assert f.digest(base/key/'input4.jsonl')==entry['trace']
             if 'weights' in entry:
                 path=audit.parent/'lookup41/balanced45'/(Path(key).name+'.f32')
+                if 'weightFile' in entry:path=audit/entry['weightFile']
                 assert f.digest(path)==entry['weights']
                 scale_by_source[key]=np.fromfile(path,dtype='<f4')
                 assert len(scale_by_source[key])==entry['rows']
@@ -178,13 +184,13 @@ def main(mode,stage,extra):
         coverage[name]=dict(rows=len(b.actions),decisions=len(mask),masked=int((mask==0).sum()),trace=m['trace'],data=m.get('accepted'),operations=ops)
         sets.append((b,mask))
         print(name,len(b.actions),len(mask),int((mask==0).sum()),flush=True)
-    if stage in ('lookup','authored','balanced45','mixed51','named51','relabel54'):
+    if stage in ('lookup','authored','balanced45','mixed51','named51','relabel54','trunk59'):
         bonuses,balance=directional_bonus(sets,menu)
         print('Profile score balance',balance,flush=True)
-    if stage=='relabel54':
+    if stage in ('relabel54','trunk59'):
         assert sum(v['rows'] for v in coverage.values())==specs['rows']
         assert counts==Counter(specs['operations'])
-    if stage in ('balanced45','relabel54'):
+    if stage in ('balanced45','relabel54','trunk59'):
         # Assign the same total mass to each plan and then share it across
         # available writers and distinct wording. No rows are discarded.
         scales={i:np.repeat(scale_by_source[key],batch.actions) for i,(key,(batch,_)) in
@@ -227,7 +233,7 @@ def main(mode,stage,extra):
             opt.zero_grad(set_to_none=True)
             with torch.autocast('cuda',dtype=torch.bfloat16):
                 bonus=None
-                if stage in ('lookup','authored','balanced45','mixed51','named51','relabel54'):
+                if stage in ('lookup','authored','balanced45','mixed51','named51','relabel54','trunk59'):
                     bonus=torch.zeros((count,batch[-1].shape[1]-3),device='cuda')
                     bonus[:,1]=torch.as_tensor(bonuses[k][which],device='cuda')
                 mass=(torch.as_tensor(scales[k][which],device='cuda',dtype=torch.float32)
@@ -245,11 +251,12 @@ def main(mode,stage,extra):
         print(log[-1],flush=True)
     params=dict(source=f.digest(parent),menu=info['dataset'],arm='frozen',context=info['context'],corpus='mass38-'+stage,
                 seed=seed,schedule=schedule,inputCondition='input4',passes=passes,lr=.00015,steps=len(plan))
-    if stage in ('lookup','authored','balanced45','mixed51','named51','relabel54'):
+    if stage in ('lookup','authored','balanced45','mixed51','named51','relabel54','trunk59'):
         params.update(acknowledgement=True,profileBalance=balance,projection='linked-nominals-v1')
+    if stage=='trunk59':params.update(nominalSpans=True)
     if stage=='balanced45':
         params.update(planBalance=f.digest(audit/'schedule.json'),added=specs['new'])
-    if stage=='relabel54':
+    if stage in ('relabel54','trunk59'):
         params.update(relabel=f.digest(audit/'schedule.json'))
     if paired:
         assert sorted(specs['missing'])==sorted(op for op in menu['ops'][1:] if not counts[op])
