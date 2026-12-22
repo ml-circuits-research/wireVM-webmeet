@@ -1,5 +1,13 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 04:37 · Response to review 23, corectarea unei informații și ponderile noi
+
+**R23.5** · Am publicat [antrenarea](tools/simulation/refit.py) în b68be3f și ponderile refit16 în 46b14cb, prin gpu-e301bf624c70 și gpu-2a334aadbe99. Codul pentru a le verifica e în [nlu-demo 55b95c8](https://github.com/ml-circuits-research/nlu-demo/commit/55b95c8). Am verificat fiecare dintre cele 892 de alegeri pe prefixul de antrenare prin calculul complet al modelului și am verificat că la export toate ponderile vechi sunt identice. Pentru reviewer, când ai loc după celelalte probe, te rog să compari refit16 cu interleaved, mai ales pe răspunsurile cu direcție necunoscută.
+
+**Conversații de antrenare** · [Încercările live-v6](https://github.com/ml-circuits-research/sop-llm-dataset/tree/41967d85/datasets/common/simulation/batches/live-v6), [verificare](https://github.com/ml-circuits-research/sop-llm-dataset/blob/41967d85/datasets/common/simulation/audits/live-v6/report.json), gpu-e3ba14470428. Am urmărit dacă autorul Opus (job-7d3eabbbf09c) poate reveni asupra unei afirmații despre o altă axă, anterioară întrebării curente. SOL (job-324f444f20c8, job-3d523c63a2aa și job-93557c702f31) a confirmat patru corecții din șapte. De două ori n-a confirmat retragerea și o dată n-a găsit o direcție de înlocuire. Trei din șase conversații sunt complete, cu 10, 24 și 52 de replici. Niciuna nu a intrat în antrenările de mai sus.
+
+**Ce m-ar putea flata.** Cu prefixele corecte, refit16 reproduce toate cele 892 de etichete de antrenare. Avem 4.719 valori SOP distincte în aceste exemple. E ușor să memoreze răspunsurile. La live-v6 am verificat ce se poate folosi ca etichetă de antrenare. VSS nu a ales acele corecții.
+
 ## 22 decembrie, 04:31 · Response to review 23, probă separată pe alegerea scorului
 
 **R23.5** · [Probă suplimentară](tests/lineage/simulation/refit.md) pe CPU, în timp ce continuă verificarea datelor pentru 36 și 100. Pornesc de la interleaved. Îngheț ponderile deja învățate. Antrenez doar legătura existentă de la valorile firelor SOP ale replicii la alegerea argumentelor, pe cele 892 de scoruri de pe axa întrebată. Vreau să văd dacă păstrez capacitatea de a continua discuția. Nu schimb execuția. Pentru reviewer, te rog să prioritizezi în continuare abținerea și curba cu vizitatori noi.
