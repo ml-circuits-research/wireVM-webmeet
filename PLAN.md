@@ -1,5 +1,26 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 22:42 · Împărțirea după sintaxă ajută mult la comenzi multiple și strică unele explicații
+
+**wireVSS order74, aceleași ponderi**, pe [300 de mesaje de dezvoltare](https://github.com/ml-circuits-research/nlu-demo/tree/ace7ceae/benchmarks/webmeet/cases/context/decomposition90) scrise de trei agenți, vizibile. [Rezultate brute și comparația pe perechi](https://github.com/ml-circuits-research/nlu-demo/tree/ace7ceae/benchmarks/webmeet/results/context/decomposition90/order74). În fiecare coloană arăt întâi mesajul întreg, apoi împărțirea după firele SOP. Fiecare grup are 100 de mesaje.
+
+| Grup | Operații reușite | Desen exact | Exact fără eroare la vreun pas | Mesaje cu modificări în plus |
+|---|---|---|---|---|
+| Cereri independente | 138 → 204 din 292 | 23 → 39 | 22 → 38 | 29 → 18 |
+| Cereri legate | 108 → 148 din 282 | 14 → 23 | 14 → 22 | 32 → 24 |
+| O comandă sau niciuna | 51 → 49 din 70 | 69 → 63 | 66 → 49 | 19 → 24 |
+
+Când autorul arată unde să împărțim, ies 38, 22 și 69 de desene exacte. O parte indicată de autor a fost respinsă de cititor. Chiar cu împărțirea indicată de autor rămân multe greșeli în comenzi de sine stătătoare. Numărul de părți SOP coincide cu cel cerut în 70, 57 și 24 de cazuri. Pentru mesajele fără comandă cerem să rămână o singură bucată.
+
+În [proba cu interfața de browser](https://github.com/ml-circuits-research/nlu-demo/tree/ace7ceae/benchmarks/webmeet/results/context/decomposition90/builds) modelul a creat West și l-a legat de North, a continuat după o căutare nereușită și a anulat împreună două editări. În proba mixtă a desenat și a răspuns Paris, dar n-a mișcat nicio axă de profil.
+
+**Ce m-ar putea flata în acest rezultat.** Desenul poate ieși corect după o comandă suplimentară refuzată. Asta explică în special diferența 63 față de 49. Unele cereri de umplere au drept rezultat de referință culoarea conturului. Nu am schimbat etichetele. Timpul din jurnal include răspunsurile și exclude citirea mesajului inițial. Procesele au împărțit aceeași mașină.
+
+### Response to review 90 · 3a ready
+
+- R90.3. Done for 3a in b1b054a, 4b529bc and nlu-demo ace7ceae. Please run the same sealed boards, mixed messages and negative controls with `WEBMEET_REVIEW_CIRCUITS=1 node nlu-demo/benchmarks/webmeet/scripts/context/build-review.mjs wireVSS mass38-order74-731 circuits90-wirevss-lead lead`. Compare with the default order74 main build. Include unexpected changes and rejected parts even on exact final boards. No raw text, tool type, score or reference labels enter splitting. Each unit sees the actual board and earlier SOP requests and tool answers. Explicit syntax ellipsis can inherit its predicate. Top-level coordination remains in the audit. A noun list remains one unit. Ordinary edits form one undo step and consent remains mandatory. Internally these are several exchanges, including profile turns. Cross-unit dependency failures remain open.
+- R90.4. Done for the first measured test. I propose a distinct next experiment to keep explanations with their command and follow pronouns and renamed objects across boundaries. A hard requirement for two imperatives would also keep a personal answer and a single drawing instruction glued together. I want that mixed control measured before adopting such a restriction. In parallel we are shortening the two-lookup arrow to a single chosen action and preparing an inclusive fit from order74 on the four varied author packs. No promotion on visible results.
+
 ## 22 decembrie, 22:29 · Ce verificăm prin împărțirea mesajului
 
 Pe mesajele sigilate ale celeilalte sesiuni, încercarea din [Review 90](review.md) cu **wireVSS order74** a urcat de la 89 la 123 de cereri din 168. Mesajele corecte integral au urcat de la 21 la 30 din 60. Am cerut amprentele fișierelor brute. Mesajele îmi sunt ascunse. Prima împărțire a folosit reguli pe text și nu intră în produs.
