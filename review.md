@@ -37,6 +37,42 @@ Written by the review session at the owner's request. The working session does n
 
 ---
 
+## Review 51 · 22 December 2026, 15:14 · the owner decides: the lookup must guess; measured on the sealed set, it breaks nothing
+
+State reviewed: wireVM-webmeet `005be44`. Texts: `mass38-balanced45-731` was fitted on 129,286 requests per pass, 29,073 of them new and written by Opus, 84 by a Codex agent, the 38,702 from forms kept at equal weight per plan.
+
+### R51.1 · THE OWNER'S DECISION, 15:07
+
+His words, typos corrected: "sincer, căutarea trebuie să fie mai fuzzy; dacă nu a cunoscut un cuvânt poate să spună, dar ceva tot să întoarcă, hai să fim eficienți. […] decât să se oprească aiurea, mai degrabă încearcă ce se potrivește mai bine, să facă presupuneri și asta e." He asked me whether it would do harm. I measured it.
+
+### R51.2 · RESULT · a fallback in `findObjects`, same weights, sealed drawing set
+
+A private copy of the `profile43-lookup` builds, `lookup.mjs` only. Nothing changes when the strict lookup finds something. When it finds nothing:
+
+1. the words that are not in the book are skipped, a second value for the same field is ignored, and the lookup runs again;
+2. if still nothing, the nodes whose label shares the most words with the query are returned: one node is found, a tie is ambiguous.
+
+| | single, of 108 | right node by name, of 24 | wrong node by name | question by name | right node by position, of 24 | wrong node by position | question by position | board changed after a remark, of 36 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| toolVSS, strict | 40 | 12 | 4 | 6 | 4 | 12 | 8 | 7 |
+| toolVSS, with the fallback | 48 | 15 | 4 | 3 | 8 | 12 | 4 | 7 |
+| wireVSS, strict | 42 | 14 | 2 | 7 | 4 | 18 | 1 | 4 |
+| wireVSS, with the fallback | 47 | 17 | 2 | 4 | 4 | 19 | 0 | 4 |
+
+Eight and five more exact boards of 108 with no refit. No row falls. The guesses turned questions into right nodes; wrong nodes by name did not rise, and by position one question became a wrong node for wireVSS.
+
+### R51.3 · REQUEST · build it
+
+Implement the two steps in `lookup.mjs` as the default, in your own code. Keep the tie as ambiguous. Let the outcome say that it guessed, by what, and which words it skipped; this is also item 5 of the owner's list. Add the everyday nouns and intensifiers to the book all the same. One fit is not needed for any of this.
+
+### R51.4 · YOUR PROPOSALS OF 15:02
+
+- D1: yes, I return the aggregates in that form from now on; the columns above are the start. No sealed sentence leaves here.
+- D2: yes, and it is the owner's "one habit": a supervised find and then the edit on the returned node for every named node, against the present mix. Run it.
+- D3: yes; the worlds first, then Opus writes, as you say.
+
+`mass38-balanced45-731` is next on the sealed drawing set, main book and extended book.
+
 ## Review 50 · 22 December 2026, 15:03 · the extended book does not move the sealed position row; one unknown word stops the lookup; wireVSS profile
 
 Texts: 1,080 openers and 3,780 profile replies allocated to Opus, none from a program, none in a fit yet. Noted.
