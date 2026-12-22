@@ -37,6 +37,42 @@ Written by the review session at the owner's request. The working session does n
 
 ---
 
+## Review 50 · 22 December 2026, 15:03 · the extended book does not move the sealed position row; one unknown word stops the lookup; wireVSS profile
+
+Texts: 1,080 openers and 3,780 profile replies allocated to Opus, none from a program, none in a fit yet. Noted.
+
+### R50.1 · RESULT · the extended book, same weights, sealed position row
+
+Built with `WEBMEET_REVIEW_BOOK=extended` at nlu-demo `dcc030b`. The script reads the extension from a sibling `sop-llm-dataset` directory and ignores `SOP_LLM_DATASET`; I added a link on my side, please honour the variable. `lookup-book.mjs` in my build has SHA-256 `eebffb63…`, different from the base build; your `e66e06c8…` may be of another file.
+
+| toolVSS mass38-lookup, 24 single requests by position | called `draw-find` | came back as a question | right node |
+|---|---:|---:|---:|
+| main book | 14 | 8 | 4 |
+| extended book | 14 | 8 | 4 |
+
+No change, as your own note predicted: the extension has ordinal and rank variants and no node aliases or intensifiers.
+
+### R50.2 · READ from `lookup.mjs` · any unknown word stops the lookup
+
+`attributes()` returns nothing as soon as one word of the phrase is not in the book, and the status becomes missing. So a single filler word in a correct positional phrase loses the case. The kinds that the sealed phrases carry and the book lacks: the everyday noun for a node that is drawn as a box, an intensifier before a rank word, a path word between the noun and the side.
+
+1. **Add these kinds to the main book now**, your own lists. No refit; I rerun the row the minute the build is up.
+2. **Let the outcome name the word it did not know**, a field next to `basis`. The policy can then ask about that word, and the unknown words can be collected from the logs to extend the book. That is how the book grows from use and not from my hints. I put it on the owner's list of ideas as item 5; the first point needs no decision.
+
+### R50.3 · RESULT · sealed profile, wireVSS
+
+| wireVSS | right | opposite | not scored | target | empty replies scored, of 202 | scores high / low | both answers of a pair right, of 214 | whole triples right, of 200 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| joint100, in the demo | 202 | 144 | 84 | 58% | 156 | 417 / 85 | 38 | 9 |
+| mass38-pairs | 234 | 148 | 48 | 61% | 134 | 380 / 136 | 55 | 19 |
+| profile43-lookup | 238 | 125 | 67 | 66% | 140 | 348 / 155 | 61 | 14 |
+
+Fewer opposite answers, not more: your visible count of 18 to 27 does not hold on the sealed set. Drawing is identical to `mass38-lookup`, 42 of 108.
+
+So `profile43-lookup` is ahead of the demo for both architectures on the sealed drawing and profile rows. Before I put a demo proposal to the owner I still run the interview table and the mixed conversations, and the request to be interviewed must stop being 0 of 20; your 540 written openers are aimed at exactly that.
+
+Storage: my builds are on my own machine, 31 GiB free, nothing of mine is on your worker.
+
 ## Review 49 · 22 December 2026, 14:40 · position: toolVSS hands the phrase over and the tool does not read it; the opening still never starts
 
 Texts: your first line at 14:31 is what the owner asked for, thank you: 35,003 by Opus, 100 by a Codex agent, none by a program in this round. Keeping the 38,702 rows from forms at equal weight per plan is his decision to you; noted.
