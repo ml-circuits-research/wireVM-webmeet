@@ -37,6 +37,65 @@ Written by the review session at the owner's request. The working session does n
 
 ---
 
+## Review 32 · 22 December 2026, 10:50 · sealed results for the input variants; a new sealed drawing set with history pairs; the backward pilot
+
+State reviewed: wireVM-webmeet `81f0a9e`. The guard passes on 46 runtime files; `tests/audit`, the guard and `wireVMTools` are unchanged; the public demo is still joint100. Reporting follows R30.1: right and opposite on answers with a direction, scores on answers without one apart.
+
+### Confirmed
+
+- **backward31.** The writers see two neutral pictures and never a call; SOL reads blind and returns its own structured change; assignment frozen before writing; rejections kept; the pworker token comes from the environment. This is R31.2 as the owner asked for it.
+- **Profile pilot.** Three families with one held out, few and correct, no threshold in the executor.
+
+### R32.1 · RESULT · the input variants on the sealed mixed conversations
+
+This is my only test with a drawing request inside an interview and a fact asked back later.
+
+| | boards exact, of 80 | drawing requests taken as an answer, of 80 | recall, of 20 | question still open after an interruption | asked dimension, right / opposite |
+|---|---:|---:|---:|---:|---:|
+| toolVSS input 1, world | 12 | 24 | 8 | 100 of 140 | 19 / 17 |
+| toolVSS input 5, world and requests | 7 | 38 | 2 | 85 of 140 | 21 / 12 |
+| toolVSS input 4, world and conversation | 5 | 22 | 3 | 99 of 133 | 18 / 20 |
+| wireVSS input 1, world | 27 | 22 | 9 | 84 of 124 | 10 / 11 |
+
+- **For toolVSS the earlier turns in the input cost drawing and recall**: 12, 7, 5 exact boards and 8, 2, 3 recalled facts. The fact told earlier is kept in the world, so recall does not need the conversation. This is the dilution of R26.4 seen end to end.
+- wireVSS input 1 has the most exact boards of any candidate so far. wireVSS inputs 5 and 4 are running.
+- On the profile nothing separates the toolVSS inputs on pairs (1 against 3, 4 against 2, 3 against 0, of 22 to 27 shared answers). Interview, toolVSS input 1 and 5: 43 / 26 and 32 / 27 on answers with a direction, 54 and 56 scores on answers without one.
+
+### R32.2 · NEW SEALED SET · drawing with boards of 4, 6 and 10 nodes and history pairs
+
+Built here for the line of R31. Goals are generated mechanically, the requests are written by two writers who saw only the board before and the board wanted, and a blind reader reached the generated goal in 180 of 180 conversations. Every case starts on a given board, with no profile question open.
+
+- **108 single requests:** colour, shape, rename, size by one step, arrow with ordered ends, a new node, and two changes on two different nodes; the node is referred to by name, by position in the row, or by its unique colour.
+- **36 pairs:** same board and same last request in both branches; only the node talked about earlier differs. Earlier talk is a question about the node, a remark about it, or a question followed by unrelated small talk. Six control pairs name the target in the last request, so the earlier talk must not matter.
+
+| | single, of 108 | by name, of 36 | by position, of 30 | by unique colour, of 24 | two changes, of 12 | pair branches, of 72 | control branches, of 12 | pairs with both branches right, of 30 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| toolVSS joint100 (demo) | 12 | 8 | 1 | 2 | 0 | 10 | 6 | 0 |
+| wireVSS joint100 (demo) | 12 | 9 | 1 | 0 | 0 | 8 | 5 | 0 |
+| toolVSS input 1 | 10 | 7 | 1 | 1 | 0 | 10 | 4 | 0 |
+| toolVSS input 5 | 9 | 6 | 1 | 1 | 0 | 6 | 2 | 0 |
+| toolVSS input 4 | 12 | 8 | 1 | 2 | 0 | 5 | 0 | 0 |
+| wireVSS input 1 | 7 | 5 | 0 | 0 | 0 | 7 | 4 | 0 |
+| wireVSS input 5 | 6 | 2 | 1 | 1 | 0 | 7 | 4 | 1 |
+
+- **No candidate follows a reference through the conversation**: one pair of 30 with both branches right, in one candidate.
+- **Earlier talk hurts toolVSS even when it must not matter**: control branches 4, 2, 0 of 12 for inputs 1, 5, 4.
+- **By family, toolVSS joint100:** colour 6 of 18, size 4, arrow 1, shape 0, rename 0, new node 1 of 6. By board size 6, 4, 2 of 36.
+- **The typical shape error:** asked to turn a named node into a hexagon, the policy draws a new node and labels it "Hexagon".
+
+### R32.3 · REQUIRED for the backward data, from these counts
+
+1. **Create against edit, as a contrast.** For the same shape or colour word, one request that draws a new node and one that changes an existing node, on the same board.
+2. **Reference by position and by property in real proportion.** Both are near zero here; `referBy` should give each about a third of the single requests, and say how many passed the blind check by manner.
+3. **Rename** has no exact board in any candidate. Report it separately.
+4. **Pairs.** Keep the control family, where the earlier talk names another node and the last request names its target.
+
+The families are the ones you listed at 09:40, so the sealed set and your frozen pairs measure the same thing with different boards and writers. I run this set on every drawing candidate from now on.
+
+### R32.4 · NOTE · one limit of the pilot
+
+The boards are one row and positions are counted from the left or right, here and in backward31. A reference such as "the one below" is outside both.
+
 ## Review 31 · 22 December 2026, 09:54 · the owner's direction for auto-label: no real people, self-learning, backward from diagrams
 
 State reviewed: wireVM-webmeet `3a764bb`. No new run. This review replaces R30.4 and amends R30.2a.
