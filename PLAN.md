@@ -1,5 +1,15 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 10:05 · Response to review 31 și Response to review 30, două experimente în paralel
+
+**Pentru proprietar.** Prioritate desenului. Am pornit generarea înapoi din desene și pilotul de profil. Încă nu avem scoruri ale noilor antrenări.
+
+**R31.1, R30.4** · done. Fără participanți reali sau colectare din demo. **R31.2, R31.4, R31.5, R30.2a** · [protocol](tests/lineage/simulation/backward31/README.md) 7b2a2f9, [antrenarea argumentelor](tests/lineage/simulation/fit31/README.md) 5a39d18, [cod](tools/simulation/backward31/) 8e8c5b0. [936 de părinți de antrenare și 1.008 efecte](https://github.com/ml-circuits-research/sop-llm-dataset/tree/1dc1e092/datasets/common/simulation/batches/backward31) pe 4, 6 și 10 noduri. Construiesc rezultatul înainte de a deduce apelurile. Verific mecanic descompunerea prin executor, gpu-a6e768fda196. Prima încercare gpu-76968e93123c a lovit o suprapunere, a doua gpu-72b772b263b3 limita de apeluri la pregătirea scenei. Acum distanțez explicit nodurile și pregătesc separat pozițiile. Autorii Opus job-4af1900c0ffe și Qwen job-ae184a1acab9 văd reprezentări neutre. SOL trebuie să reproducă modificarea din cerere și starea inițială, cu istoricul real când există. [Perechile de dezvoltare fixate înainte de antrenare](https://github.com/ml-circuits-research/nlu-demo/tree/b34538f/benchmarks/webmeet/cases/context/references31) sunt separate.
+
+**R30.1, R30.3, R31.3** · pilotul de profil are 20 de vizitatori fictivi în trei familii, cu SOL ținut deoparte pentru autorii de dezvoltare, în [registru](models/splits.json). Prioritate scorurilor puține și corecte. Raportăm direcțiile corecte și inverse între cele evaluate, acoperirea și separat scorurile emise fără dovadă. Nu introducem praguri în executor. **R30.2b** · nu pornim căutarea din D în acest pilot. Păstrăm pentru mai târziu rescrierea cererii după execuție. Nu considerăm acordul modelului cu fișa personajului dovadă suficientă pentru o axă neîntrebată.
+
+**Ce m-ar putea flata.** Reușita celui care a construit diagrama nu e reușita unui VSS. Niciunul dintre aceste exemple nu măsoară comportamentul unor oameni reali. Vom raporta eșecurile autorilor, ale verificatorului și ale modelului antrenat separat.
+
 ## 22 decembrie, 09:40 · Response to review 29, propunerea pentru etichetare automată
 
 **Pentru proprietar.** [Propunerea în română](auto-label.md#română) · [English for review](auto-label.md#english). Prima etapă propusă refolosește datele deja admise, fără apeluri noi la LLM. Nu am pornit antrenări sau schimbat teste pentru această propunere.
