@@ -84,7 +84,8 @@ def loss(model,b,weights,copy=False,operation_mask=None,alternatives=None):
         table=model.start(model.profile_lexical(words)+model.bundle(vectors.float()*norm))
     else:
         table=model.embed(*encoding)
-    ops,slots=model(table,ids,types,rows,labels[:,1],labels[:,2])
+    ctx={'previous':labels[:,3:-1]} if hasattr(model,'previous') else {}
+    ops,slots=model(table,ids,types,rows,labels[:,1],labels[:,2],**ctx)
     op=operation_loss(ops,labels[:,2],operation_mask,alternatives)
     arg=F.cross_entropy(slots.flatten(0,1),labels[:,3:].flatten(),ignore_index=-1,reduction='none').reshape(len(rows),-1)
     return ((op+arg.sum(1))*weights).mean()

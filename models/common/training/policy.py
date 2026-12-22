@@ -32,7 +32,23 @@ class EditorPolicy(nn.Module):
         words=self.words(terms).sum(-2)*n
         return self.start(self.lexical(words)+self.bundle(vectors.float()*n))
 
-    def forward(self,table,inputs,types,batch,steps,actions=None):
+    def enable_argument_context(self):
+        # Optional joint policy. Every operation uses the same projection.
+        # A zero start reproduces the independent pointer decoder exactly.
+        self.previous=nn.Linear(WIDTH,WIDTH,bias=False,device=self.keys.weight.device)
+        nn.init.zeros_(self.previous.weight)
+
+    def conditioned_roles(self,roles,keys,previous):
+        # Input i can access only the pointer selected at i-1. During training
+        # use the preceding validated label. Missing arguments have no key.
+        if previous is None or previous.shape!=(len(roles),self.arity-1):
+            raise ValueError('Expected shifted argument pointers')
+        rows=torch.arange(len(roles),device=keys.device)
+        values=keys[rows[:,None],previous.clamp_min(0)]
+        updates=self.previous(values)*(previous>=0).unsqueeze(-1)
+        return torch.cat([roles[:,:1],roles[:,1:]+updates],dim=1)
+
+    def forward(self,table,inputs,types,batch,steps,actions=None,previous=None):
         ids,graph=inputs
         constants=table[1:self.constants+1].expand(len(batch),-1,-1)
         x=propagate(torch.cat((constants,table[ids[batch]]),dim=1),graph,self.messages,self.passes)
@@ -43,8 +59,10 @@ class EditorPolicy(nn.Module):
         ops=self.op(state)
         chosen=ops.argmax(-1) if actions is None else actions
         roles=self.role(self.arity*chosen[:,None]+torch.arange(self.arity,device=rep.device))
-        q=self.query(torch.cat([state[:,None,:].expand_as(roles),roles],dim=-1))
         keys=self.keys(torch.cat([x[:,:self.constants],wires],dim=1))
+        if hasattr(self,'previous'):
+            roles=self.conditioned_roles(roles,keys,previous)
+        q=self.query(torch.cat([state[:,None,:].expand_as(roles),roles],dim=-1))
         scores=torch.bmm(q,keys.transpose(1,2))/WIDTH**.5
         available=torch.arange(scores.shape[2],device=rep.device)[None,:]<(self.constants+steps[:,None])
         allowed=self.domain[chosen].gather(2,types[batch,None,:].expand(-1,self.arity,-1).long())

@@ -12,7 +12,7 @@ TABLES={'tables8','tables100'}
 PAIRED={'repeated','pending'}
 DEFINITIONS={'defnone','defasked','defall'}
 HISTORIES={'uniform','distinct'}
-MARGINAL=TABLES|PAIRED|DEFINITIONS|HISTORIES|{'target'}
+MARGINAL=TABLES|PAIRED|DEFINITIONS|HISTORIES|{'target','previous'}
 def supervision(calls,complete=False):
     # The call that follows the last supported observation is an unknown
     # boundary. No silence label is inferred from a missing annotation.
@@ -37,7 +37,8 @@ def load(mode,corpus):
                      for row,k in zip(controls,ids)]
     memory=[]
     arm=corpus if corpus in DEFINITIONS|HISTORIES else 'frozen'
-    with subprocess.Popen(['node',Path(__file__).with_name('encode.mjs'),mode,arm,corpus],
+    replay='target' if corpus=='previous' else corpus
+    with subprocess.Popen(['node',Path(__file__).with_name('encode.mjs'),mode,arm,replay],
                          stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True) as child:
         header=read(child)
         groups=header['index']
@@ -131,6 +132,9 @@ def fit(mode,corpus,context,folder,prepared):
         params.update(arm=corpus,init=h.hexdigest(),roles=batches.roles)
     if corpus in DEFINITIONS:
         params.update(positions=positions,microbatch=4,maxWorkspace=int(max(batches.lens-memory)))
+    if corpus=='previous':
+        model.enable_argument_context()
+        params.update(argumentContext='previous',replay='target')
     if corpus in TABLES:params['tableShas']=table_shas
     if corpus in PAIRED:
         params['detourControls']=4035
@@ -178,8 +182,11 @@ def fit(mode,corpus,context,folder,prepared):
         assert num==np.count_nonzero(weights)
         log.append(dict(passNumber=epoch+1,decisions=num,loss=total/num,seconds=time.monotonic()-t0))
         print(name,log[-1],flush=True)
+    if corpus=='previous':
+        assert torch.count_nonzero(model.previous.weight)>0
     pack_weights(out,{k:v.cpu() for k,v in model.state_dict().items()},
                  dict(mode=mode,variant='twice',roles=batches.roles,dataset=menu['dataset'],context=context,simulation=params,
+                 **({'argumentContext':'previous'} if corpus=='previous' else {}),
                  **({'keyCache':'exact-prefix','positions':positions} if corpus in DEFINITIONS else {})))
     out.with_suffix('.json').write_text(json.dumps(dict(mode=mode,params=params,log=log,sha256=digest(out)),indent=2)+'\n')
 

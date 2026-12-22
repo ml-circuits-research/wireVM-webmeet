@@ -54,7 +54,11 @@ async function network(files,wasm,config,architecture,{trace,alpha,reusePrefix,p
   if(dataset!==config.dataset)throw Error('Incompatible editor catalog')
   const math=await tensorsFor(wasm,tensors,body)
   const {width,wordWidth,mat,row,norm,ff}=math
-  const {context}=files.get('manifest.json')
+  const {context,argumentContext}=files.get('manifest.json')
+  if(argumentContext!==undefined&&argumentContext!=='previous')throw Error('Unknown argument context')
+  if((argumentContext==='previous')!==!!tensors['previous.weight'])throw Error('Missing argument context contract')
+  if(argumentContext&&tensors['previous.weight'].shape.join(',')!==[width,width].join(','))
+    throw Error('Wrong argument context dimensions')
   const beginSequence=architecture(math,{alpha,context,reusePrefix})
   const cache=new Map()
   const alternate=!!tensors['profile_words.weight']
@@ -144,8 +148,13 @@ async function network(files,wasm,config,architecture,{trace,alpha,reusePrefix,p
       const logits=mat('op',state)
       const op=peak(logits)
       const args={},scores=[]
+      let previous
       config.slots[op].forEach((slot,i)=>{
-        const q=ff('query',join(state,row('role',stride*op+i)))
+        const role=row('role',stride*op+i)
+        // The current model's preceding pointer is the only extra input.
+        // Preserve the immutable role table across actions and sessions.
+        const conditioned=previous?add(role.slice(),mat('previous',previous)):role
+        const q=ff('query',join(state,conditioned))
         let at=-1,score=-Infinity
         const allowed={}
         for(let j=0;j<keys.length-1;j++){
@@ -161,6 +170,7 @@ async function network(files,wasm,config,architecture,{trace,alpha,reusePrefix,p
           throw Error('Missing argument for '+slot)
         }
         args[slot]=rep.handles[at]
+        if(argumentContext)previous=keys[at]
       })
       if(times)profileCost({...times,end:performance.now(),positions:step})
       trace?.({logits:[...logits],scores})
