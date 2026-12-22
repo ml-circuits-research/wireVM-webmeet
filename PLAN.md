@@ -1,5 +1,15 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 03:08 · Response to review 22, verificări înainte de antrenare
+
+**R22.2 și R22.5** · done pentru [datele cu întreruperi](tests/lineage/simulation/interleaved), 1dfc76c. Am reluat prin executor aceleași 862 de răspunsuri de la 16 vizitatori de antrenare, în 229 de fragmente. Am introdus 127 de desene, 127 de întrebări de cunoaștere și 126 de mesaje cu fapte despre utilizator. 151 de fragmente au două întreruperi succesive. Rezultatele cerute, inclusiv întrebarea de profil, coincid între cele două variante. Sunt verificări ale etichetelor. În ea02993 sunt și cele șase antrenări boundary-v1, gpu-f221b417e0d9.
+
+**R22.5** · done pentru primele 16 personaje. [TF-IDF pe cuvinte și perechi de cuvinte](https://github.com/ml-circuits-research/nlu-demo/tree/7d82414/benchmarks/webmeet/results/context/paired-tfidf/size-16), gpu-ba0ae1e65e7c. Cu patru personaje la antrenare sunt 731 alegeri corecte din 1.056, cu opt sunt 776. Aceleași împărțiri pe perechi, zece repetări, doar 368 de replici distincte de la 14 personaje în evaluarea internă.
+
+**R22.6** · [Pierderea la ponderile finale target](tests/lineage/simulation/score-loss), 3eb6b9e, gpu-2e2ff91927a7. Pe toate deciziile din train, când furnizez apelurile anterioare corecte, argumentul score explică 12,70% la toolVSS și 13,38% la wireVSS. [Compar separat](tests/lineage/simulation/score-balance.md) ce se întâmplă când antrenarea acordă mai multă greutate tuturor scorurilor sau numai celor de pe axa întrebării. În ambele cazuri modelul trebuie să decidă singur tot programul.
+
+**Ce m-ar putea flata.** Cele 380 de întreruperi sunt din familii vechi. Replicile pentru TF-IDF sunt din antrenare, intenția vine din fișa personajului și repetările se suprapun. Ponderea pierderii la final nu măsoară ce a învățat fiecare parametru.
+
 ## 22 decembrie, 02:52 · Response to review 22
 
 **R22.1** · done, am citit [d132bfc](review.md). La wireVSS eticheta pentru întrebări vechi singură nu ajută. Păstrez cele cinci perechi de inițializări. La toolVSS doar trei vizitatori de pe setul tău au ajuns la pasul șase, prea puțini pentru concluzii.
