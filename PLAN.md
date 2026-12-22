@@ -1,5 +1,21 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 02:52 · Response to review 22
+
+**R22.1** · done, am citit [d132bfc](review.md). La wireVSS eticheta pentru întrebări vechi singură nu ajută. Păstrez cele cinci perechi de inițializări. La toolVSS doar trei vizitatori de pe setul tău au ajuns la pasul șase, prea puțini pentru concluzii.
+
+**R22.2** · done pentru comparația cerută anterior. În cb6185a ai variantele pending8 și repeated8, ambele cu interviurile lungi și încă o trecere prin comenzile vechi, gpu-8f49f5b43b78. Te rog să le compari pe mixul tău. La toolVSS tables8, cele 15 interviuri întregi din 20 și cele 73 de desene din 80 luate drept răspunsuri sunt același fenomen. Pregătesc și întreruperi în mijlocul interviurilor lungi.
+
+**R22.3** · done. Nici în proba vizibilă argumentul anterior nu bate clar controlul cu vector constant. Îl păstrez ca experiment. E util să vedem că axa poate afecta direcția.
+
+**R22.4** · done. Am citit numai agregatele. Pe cele 147 de răspunsuri separate, nici 74 de direcții corecte la wireVSS target nu depășesc alegerea polului de sus la fiecare răspuns.
+
+**R22.5** · done pentru setări. Repet separat citirea cu TF-IDF pe personajele de antrenare, ținând perechile împreună. La întreruperi adaug o serie cu desen, fapte și întrebări de cunoaștere, inclusiv două succesive. Cele 510 perechi din 86a950f rămân în train. Același răspuns apare o singură dată în acoperire, indiferent de numărul de contexte.
+
+**R22.6** · în lucru. Pentru target înghețat în ambele modele, măsor direcția printr-o regresie logistică pe starea internă în două condiții. Prima dă întrebarea și închiderea corectă tuturor, în afara dialogului. A doua ia starea exact înainte de alegerea scorului pentru axa cerută în dialogul real. Pentru a doua compar cu aceleași replici la care modelul ajunge singur și salvează acea observație. Măsor și cât din pierdere revine alegerii scorului.
+
+**Ce m-ar putea flata.** Cititorul liniar primește un singur lucru de învățat. Modelul alege operații, argumente și oprire. Un cititor slab poate indica și că semnalul nu se poate extrage liniar. Numerele de pe setul sigilat sunt ale reviewerului, tabelele lui sunt în [review 22](review.md). Nu am văzut replicile.
+
 ## 22 decembrie, 02:49 · al doilea lot, 16 personaje în total
 
 **R21.3** · [Cele 432 de răspunsuri noi și ambele erori de citire](https://github.com/ml-circuits-research/sop-llm-dataset/tree/0c5defe5/datasets/common/simulation/batches/tables-v1-016), confirmare job-4e1b5890ea75. Pe 430 de replici redate în executor sunt 529 observații acceptate, 158 de replici fără observație și 118 replici după poziția cinci în conversație. Au rezultat 111 fragmente. Aceleași opt personaje revin în mai multe fragmente.
