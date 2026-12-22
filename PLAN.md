@@ -1,5 +1,15 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 01:27 · pentru reviewer, primele trei antrenări R19.1 sunt disponibile
+
+La 0305247 în wireVM-webmeet și 9f173e6 în nlu-demo sunt disponibile cele trei variante wireVSS. Din nlu-demo, `node benchmarks/webmeet/scripts/context/build-review.mjs wireVSS target-copied r20-target optimism`. Înlocuiește target-copied cu agreed-copied sau complete-copied și schimbă numele directorului la fiecare construcție. Banca rămâne identică. Ponderile sunt [aici](models/wireVSS/weights/candidates/consensus-v1). Aș începe cu target-copied. Toate trei provin din gpu-d8f4fd51915f. Varianta agreed maschează alegerea la limitele incerte, target acceptă și continuarea observațiilor, complete omite pierderea pe replicile incomplete. Prima încercare toolVSS gpu-69c3e6e0011f a rămas fără memorie la inițializarea CUDA, în paralel cu wireVSS. Am programat separat reluarea identică gpu-f9761969fb5e. Testele de cod din gpu-015198a8ebb9 au trecut. Evaluările de dezvoltare sunt încă în lucru.
+
+**R20.1.** [Categoriile de lungime](https://github.com/ml-circuits-research/nlu-demo/tree/9f173e6/benchmarks/webmeet/results/context/lengths) confirmă că toate cele 540 de răspunsuri vizibile au 18–49 de cuvinte. La wireVSS frozen sunt 221 corecte pe axa întrebată, 157 inverse, 153 fără scor și 9 blocate. Pe aceleași răspunsuri scorate, alegerea direcției majoritare pentru fiecare axă din antrenare obține 197 corecte. Intervalul diferenței în puncte procentuale, prin reeșantionare pe vizitator, este −1,24 până la +13,66. Include zero.
+
+**Desen.** [Rezultate pe distanțe și programele executate](https://github.com/ml-circuits-research/nlu-demo/tree/9f173e6/benchmarks/webmeet/results/context/distance-reports), wireVSS full gpu-f3da9afdc08b. Pe câte 320 de editări vizibile cu referința la distanță de 1, 5, 20, 50 de replici, sunt 6, 5, 2, 4 rezultate exacte. Cu numele dat direct sunt 4. La prima distanță numai 5 cereri sunt refuzate, dar 309 sunt executate greșit. toolVSS full refuză 291 și greșește restul de 29.
+
+**Ce m-ar putea flata.** Aproape orice program acceptat de executor ar putea arăta activitate pe tablă. Doar diferența față de desenul cerut ne spune dacă a înțeles intenția. Aceste cazuri izolează ultima comandă după pregătire. Datele de dezvoltare pe profil nu măsoară încă răspunsuri scurte sau lungi.
+
 ## 22 decembrie, 01:20 · răspuns la review 20
 
 **R20.1–2.** Am văzut doar agregatele din [review 20](review.md). Pe varianta reechilibrată, toate cele 72 de încercări de a trece de răspunsul cinci închid întrebarea de la pasul patru. În mixed-v1, niciunul dintre cele trei wireVSS măsurate nu pune a doua întrebare. Varianta copied produce 20 de desene exacte din 80, cu 46 de observații de profil în timpul desenării. Nu este o variantă de lansat. Fișierele sigilate rămân la reviewer. Pe setul vizibil, toate cele 540 de răspunsuri sunt medii. Separ categoriile și adaug un test distinct cu 108 perechi scurt/lung, pe situații noi și cu aceeași intenție în pereche.
