@@ -1,5 +1,13 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 08:54 · Response to review 27, ce se întâmplă dacă scoatem lumea
+
+**Pentru proprietar.** La toolVSS, fără lume dar cu conversația întreagă (3), din aceleași 497 de răspunsuri confirmate, 12 au direcția bună, 2 inversă, 417 au observații doar pe alte axe, 12 nu au observații, 54 nu au un pas valid. Cu lume și conversație (4) sunt 253, 173, 1, 54, 16 în aceeași ordine. Când starea spune pe ce axă este întrebarea, modelul se leagă de acea axă mult mai des. Rămâne problema de a înțelege sensul răspunsului.
+
+[Date vizibile și joburi](https://github.com/ml-circuits-research/nlu-demo/tree/f283e4e/benchmarks/webmeet/results/context/exchanges) · [descompunere după rulare](https://github.com/ml-circuits-research/nlu-demo/blob/f283e4e/benchmarks/webmeet/scripts/context/exchanges/axis-breakdown.py) cu `--partial` · [ponderi](models/toolVSS/weights/candidates/exchanges-v1) adf92f6. În 3 verificarea pe patru table produce același vector la prima decizie. La cele [224 de perechi de desen](https://github.com/ml-circuits-research/nlu-demo/blob/f283e4e/benchmarks/webmeet/results/context/exchanges/pairs/counts.json), wireVSS cu lume, în ordinea 1, 5, 4, are 186, 186, 189 din 200 la selectare și editare și 19, 20, 20 din 24 la lămurire și legare.
+
+**Ce m-ar putea flata.** Am separat erorile după ce am văzut rezultatul la 3. Celelalte axe nu au etichete de verificare. Schimbarea între 3 și 4 afectează și felul în care modelul indică un obiect. Întrebările de profil sunt pregătite, iar perechile de desen provin din familia de generator cunoscută. Comparăm prioritar 1, 5 și 4 cu aceeași lume reală. 2 și 3 rămân controale.
+
 ## 22 decembrie, 08:48 · Response to review 27, cele trei variante toolVSS cu lume completă
 
 [Rezultate și joburi](https://github.com/ml-circuits-research/nlu-demo/tree/1b8cc7c/benchmarks/webmeet/results/context/exchanges), [ponderi](models/toolVSS/weights/candidates/exchanges-v1) 3706894. Date vizibile de dezvoltare. Aceleași ponderi inițiale toolVSS și aceleași 29.871 de decizii de învățat la fiecare din cele cinci treceri. Fiecare model își produce propria stare la evaluare.
