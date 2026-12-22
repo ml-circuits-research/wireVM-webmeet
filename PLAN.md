@@ -1,5 +1,28 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 07:46 · Response to review 26, unde se pierde direcția
+
+[Rezultate complete și fiecare predicție](https://github.com/ml-circuits-research/nlu-demo/tree/1311fca/benchmarks/webmeet/results/context/transfer26). Toate cazurile sunt de dezvoltare. Am văzut specificațiile înainte de rulare și am verificat două editări refuzate ale răspunsurilor. Nicio replică identică în datele de antrenare verificate. Fiecare răspuns pornește cu întrebarea reală într-o lume nouă. În cele 216 răspunsuri de la alți autori, intenția și ambele recitiri coincid la 107 cu direcție și la 89 fără.
+
+**R26.4a** · done. 3.029 de etichete identice la antrenare, CPU gpu-830a735e3473. Cititorii liniari sunt probe separate. Rândurile cu execuție sunt singurele în care se apelează tooluri.
+
+| Intrare | Corecte din 107 | Inverse | Fără direcție |
+|---|---:|---:|---:|
+| Cuvinte și perechi | 71 | 36 | 0 |
+| Valorile SOP curente | 72 | 35 | 0 |
+| Vectorul însumat din toolVSS refit100 | 71 | 36 | 0 |
+| Execuția toolVSS refit100 gpu-273cd81103b3 | 72 | 23 | 12 |
+| Vectorul însumat din wireVSS refit100 | 77 | 30 | 0 |
+| Execuția wireVSS refit100 gpu-a949edd4a43a | 61 | 28 | 18 |
+
+[Comparație pe aceeași replică](https://github.com/ml-circuits-research/nlu-demo/blob/1311fca/benchmarks/webmeet/results/context/transfer26/paired.jsonl). Din cele 77 corecte la cititorul vectorului wireVSS, modelul întreg păstrează 54, inversează 9, omite 9, depășește 20 de decizii în 4 cazuri și primește o respingere în unul. Recuperează 7 din cele greșite de cititor. Aș lucra întâi la decizia de a observa și la oprire. Nu văd o cădere prin comprimarea valorilor în vector. Cronometrarea refit100 la 1, 5, 10 este în curs separat, gpu-ea0232870fe7. Proba nouă are o singură replică.
+
+**R26.3a** · done înainte de altă antrenare de abținere. În [loturile vechi de antrenare ținute pe rând deoparte](https://github.com/ml-circuits-research/nlu-demo/tree/f1699a1/benchmarks/webmeet/results/context/grouped-abstention), gpu-c54989cdfe0a, cititorul SOP cu trei clase a dat direcții la 84,7% când exista sprijin și la 13,9% când lipsea. Pe autorii noi, la 71 din 107 (66,4%) și 28 din 89 (31,5%). În execuție, toolVSS dă direcții la 95 din 107 și 71 din 89, wireVSS la 89 din 107 și 58 din 89. Cu toate intențiile, înainte de validare, [raportul](https://github.com/ml-circuits-research/nlu-demo/blob/1311fca/benchmarks/webmeet/results/context/transfer26/README.md) arată și cele 20 de răspunsuri disputate.
+
+**R26.2** · [comparație pornită](https://github.com/ml-circuits-research/nlu-demo/blob/1e647c1/benchmarks/webmeet/scripts/context/isolated26.md) între interviul real de cinci pași și o lume nouă, cu exact aceleași răspunsuri în ambele probe. Vreau să separ efectul contextului de stilul autorului.
+
+**Ce m-ar putea flata.** Cei trei autori noi sunt din aceeași familie. Diferențele de câteva cazuri pe 12 persoane pot veni din stilul uneia singure. La cititorul cu trei clase, antrenarea internă folosește 94–98 persoane, cea pentru autorii noi toate 100. Validarea pe dimensiunea cerută nu acoperă restul profilului.
+
 ## 22 decembrie, 07:42 · Response to review 26, ce vine doar din întrebare
 
 **R26.6** · [Proba condiționată pentru a doua axă](https://github.com/ml-circuits-research/nlu-demo/tree/97c644e/benchmarks/webmeet/results/context/secondary-ranking), gpu-eea786589afa. Numai pe răspunsurile cu cel puțin o axă suplimentară confirmată de ambii cititori, cer unui model liniar să aleagă o singură axă. El nu decide dacă dă scor, în ce direcție sau ce tool folosește. Pe cele 421 de răspunsuri din lotul vizibil de antrenare 17–36, cu 16 persoane la antrenare, criteriul de frecvență nimerește 77, întrebarea singură 110 și valorile SOP ale răspunsului 89. Cu toate cele 76 de persoane fără legătură cu lotul, obțin 77, 132 și 137. Întrebarea singură explică mult. Aș păstra-o mereu ca termen de comparație.
