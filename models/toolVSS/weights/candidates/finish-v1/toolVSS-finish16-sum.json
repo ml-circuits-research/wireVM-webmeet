@@ -1,0 +1,46 @@
+{
+  "mode": "toolVSS",
+  "params": {
+    "corpus": "finish16",
+    "arm": "frozen",
+    "source": "9ae9ef0c95cffd0564fdc0ace23036f3c3c20f66587e2209d5c854a8581830e9",
+    "context": "sum",
+    "seed": 731,
+    "passes": 1,
+    "menu": "6912ad40e3f93afe7bb16096ef3cff8db8a466b679246fe54b762229ad44b390",
+    "interviewTurns": 1372,
+    "totalTurns": 9822,
+    "lr": 0.00015,
+    "tableShas": {
+      "008": "ddb8d142fc190b8397e61981e94c8fe184d49f73b819ac5e05196ad8d118e905",
+      "016": "d5b1d30978d2be36c0e3f0d861d16da4b4a5c5777ab93824b0c90716f34624bf"
+    },
+    "interruptDigest": "5bab16c1350c20a4bb1c8430b4d74f0f877832fa069882d24fc5bff80b42adaf",
+    "supervision": {
+      "scope": "verified decisions immediately after a profile observation",
+      "nextObservation": 1425,
+      "nextQuestion": 705,
+      "unknown": 378,
+      "originalMass": [
+        1175.061016857624,
+        705.0
+      ],
+      "balancedMass": 940.030508428812
+    },
+    "device": "cpu",
+    "torch": "2.14.0+cu130",
+    "order": "052f23d45064536f4507c21fc1b6282b240368d909125d03277a3b54d5ebe267",
+    "ledger": "1e8791194039e9d0a8549fda533113f0216960c8cd46e1614cef65ba11dcc657",
+    "lossWeights": "d176d980581e91ce91c93e4b18e97d642b64aba9c6d5c70b5e85f6b2faa24590"
+  },
+  "log": [
+    {
+      "passNumber": 1,
+      "decisions": 29871,
+      "updates": 692,
+      "loss": 0.42864258373878666,
+      "seconds": 447.8043631400069
+    }
+  ],
+  "sha256": "bf50ceebb7b96ad845f86943471771a04b4c920cc217376166af45372e910243"
+}
