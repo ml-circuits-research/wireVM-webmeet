@@ -21,7 +21,8 @@ assert(body.messages.length===1&&body.messages[0].role==='user')
 const out=base+'/part-'+part+'.jsonl'
 assert(!existsSync(file(out)))
 const prompt=body.system+'\nReturn the JSON object directly. Do not use markdown fences.\n'+body.messages[0].content
-const args=['--print','--safe-mode','--model','opus','--no-session-persistence','--tools','','--strict-mcp-config','--disable-slash-commands','--output-format','json','--effort','low']
+const writer=campaign.startsWith('sonnet')?'sonnet':campaign.startsWith('haiku')?'haiku':'opus'
+const args=['--print','--safe-mode','--model',writer,'--no-session-persistence','--tools','','--strict-mcp-config','--disable-slash-commands','--output-format','json','--effort','low']
 const env={HOME:process.env.HOME,LANG:'C.UTF-8',PATH:process.env.HOME+'/.local/bin:'+process.env.PATH}
 const cwd=mkdtempSync(join(tmpdir(),'board-writer-'))
 const result={i,ids,provider:'claude-code',args,request:digest(body),prompt:digest(prompt)}
@@ -35,7 +36,7 @@ try{
  result.code=await new Promise((resolve,reject)=>{child.on('error',reject).on('close',resolve)})
  const {result:text,is_error,modelUsage,usage,subtype,stop_reason,num_turns}=JSON.parse(raw)
  Object.assign(result,{raw:text,modelUsage,usage,subtype,stop_reason,num_turns})
- result.model=Object.keys(modelUsage??{}).find(k=>k.includes('opus'))
+ result.model=Object.keys(modelUsage??{}).find(k=>k.includes(writer))
  assert(result.model&&!is_error&&result.code===0&&num_turns===1)
  const {messages}=JSON.parse(text)
  assert(Array.isArray(messages))

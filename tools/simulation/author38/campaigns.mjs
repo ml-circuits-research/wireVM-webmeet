@@ -1,4 +1,9 @@
 export const jobs={
+  sonnet60:['sonnetcompose60','composition60'],
+  haiku60:['haikucompose60','composition60'],
+  sonnetdev60:['sonnetdev60','composition60'],
+  haikudev60:['haikudev60','composition60'],
+  opusdev60:['opusdev60','composition60'],
   composition60:['composeauthor60','composition60'],
   entry49:['entryauthor49','entry49'],
   response48:['responseauthor48','response48'],

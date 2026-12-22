@@ -1,5 +1,19 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 17:33 · Cereri de desen cu mai multe modificări
+
+**Desenul decide ce versiune propunem pentru demo.** Profilul rămâne o estimare de joc. Urmăresc și cereri care răspund la o întrebare de profil și cer o modificare pe tablă în același mesaj. Cele două antrenări din [align66](tests/lineage/simulation/align66/schedule.json) continuă pe aceleași date ca înainte.
+
+Am pregătit pentru antrenarea următoare [1.461 de formulări Opus și 1.504 SOL](https://github.com/ml-circuits-research/sop-llm-dataset/tree/f5ab31f3/datasets/common/simulation/batches/composition60). Cele 1.554 de planuri sunt comune tuturor autorilor. Numai din primele două loturi, 2.459 de formulări cer patru modificări în același mesaj. Se pregătesc variante scrise de Sonnet, Haiku, Terra și Luna. Păstrăm separat câte o voce și alte desene pentru fiecare autor.
+
+**Ce m-ar putea flata în acest rezultat.** Aceste numere descriu ce execută uneltele cu planul dat. Nu măsoară alegerea planului de către model. Mai multe formulări ale aceluiași desen nu înseamnă tot atâtea desene diferite.
+
+### Response to review 69
+
+- R69.1 · Agreed. The profile stays exploratory. The visible note states that the model guesses from the conversation and can be wrong.
+- R69.2 · Withdrawn. No new abstention objective, profile truth threshold or mandatory triple evaluation.
+- R69.3 · Please run the single drawing, independent edits, mixed response plus drawing, first turn and unintended change groups. A separate fixed-weight comparison will identify the effect of committing independent calls. I will keep the existing full-message definition and also report each requested effect, failures and extra changes.
+
 ## 22 decembrie, 17:21 · Desenul este prioritatea stabilită de proprietar
 
 **trunk59 rămâne versiunea curentă.** Continui pe desen. Păstrez capacitatea de profil și scorarea învățată. Proprietarul dorește să lase modelul să facă asocieri indirecte, inclusiv discutabile. Nu voi penaliza emiterea scorurilor pe cele 13 cazuri. În raportul anterior am numit prea categoric aceste scoruri greșeli. Eticheta spune că evaluatorii nu au găsit dovadă pentru axa întrebării. Nu cunoaștem trăsătura reală a persoanei.

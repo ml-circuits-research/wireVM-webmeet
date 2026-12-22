@@ -14,9 +14,9 @@
     "composition60": {
       "unit": "One typed scene and sequence of disjoint changes, before the writer is chosen. Retain all versions of a parent in one split.",
       "root": "sop-llm-dataset/datasets/common/simulation/batches/composition60",
-      "train": "Opus and SOL may describe only train parents. Replay accepted rows are candidates for future training. None were used in trunk59.",
+      "train": "All six writers specified in SOURCES.md describe the same train parents with the original brief. Replay accepted rows are candidates for future training. None were used in trunk59.",
       "development": "The existing lookup41, replies41, knowledge and diagram controls. Training replay is a data check only.",
-      "reserved": "Separate writer-transfer scenes, same sequences. No writer assigned yet. Keep transfer parents out of fitting.",
+      "reserved": "Separate writer-transfer scenes, same sequences. Each writer receives a separate held-out writing brief. Keep transfer parents out of fitting.",
       "sealed": "Reviewer only. No sealed prompts, labels or decisions are imported."
     },
     "trunk59": {

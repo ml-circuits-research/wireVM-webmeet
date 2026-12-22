@@ -48,3 +48,7 @@ The owner authorized the installed Claude Code agent under the Claude subscripti
 ### Conversation continuations and verification
 
 The same owner-approved Claude Code subscription via pworker supplies fictional workflows, English messages and a separate blind reconstruction from a previous conversation and a proposed next message. The mixed profiling pilot also uses the independent subscription reader for the question-bank inquiry. Store the original prompts, receipts, incomplete attempts and interpreter verdicts in sop-llm-dataset. The interrupted local Qwen reading is retained for audit and excluded from admission. The owner-approved Codex agents contribute synthetic mixed training examples and, in a separate role, independent development stories and perturbations. Their outputs are identified in the respective manifests. No external agent makes a tool choice during VSS inference.
+
+### Independent edits, review 65
+
+The owner authorized multiple writers on the same fictional plans. For composition60 use Opus, Sonnet and Haiku through the installed Claude Code subscription as pworker jobs. Use the registered pworker upstreams openai-sol, openai-terra and openai-luna without fallback. Log the actual model and attempt, including failures. Each writer gets just the writing brief and ordered edits on synthetic labels. A separate brief is reserved for each writer on disjoint development boards. No writer grades either VSS policy, supplies a runtime answer, or receives independent review cases.
