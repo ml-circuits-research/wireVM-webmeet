@@ -12,26 +12,36 @@ from torch.nn.functional import cross_entropy
 from fit import ROOT, Batches, digest, load_policy, pack, pack_weights, read, unpack
 
 
-def training(mode, params):
+def training(mode, params, endpoint):
     # Collect the same typed primary pointers as the independent count control.
     # No development data, word reader or predictions enter this process.
     home = ROOT.parent / "sop-llm-dataset/datasets/common/simulation/batches"
     expected = []
-    for suffix in ["consensus-v1", "tables-v1-008", "tables-v1-016"]:
+    groups = [f"{n:03}" for n in (8,16,36,56,76,100) if n<=endpoint]
+    hashes = {}
+    for suffix in ["consensus-v1", *("tables-v1-"+n for n in groups)]:
         path = home / suffix / "records.jsonl.gz"
-        checksum = params["trainingRecords"] if suffix == "consensus-v1" else params["tableShas"][suffix[-3:]]
-        assert digest(path) == checksum
+        if suffix == "consensus-v1":
+            assert digest(path) == params["trainingRecords"]
+        else:
+            key = suffix[-3:]
+            hashes[key] = digest(path)
+            if key in params["tableShas"]:
+                assert hashes[key] == params["tableShas"][key]
         for line in gzip.open(path):
             session = json.loads(line)
             assert session["accepted"] and session["split"] == "train"
             for t in session["turns"]:
                 expected.append(("axis."+t["open"]["axis"], t["steps"]))
-    assert len(expected) == params["interviewTurns"] == 1372
+    assert params["interviewTurns"] == 1372
+    assert len(expected) == {16:1372,36:2448,100:5871}[endpoint]
+    corpus = "interleaved" if endpoint==16 else "refit"+str(endpoint)
     values = []
-    cmd = ["node", Path(__file__).with_name("encode.mjs"), mode, "frozen", "interleaved", "values"]
+    cmd = ["node", Path(__file__).with_name("encode.mjs"), mode, "frozen", corpus, "values"]
     with subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True) as worker:
         header = read(worker)
         assert header["interruptDigest"] == params["interruptDigest"] and header["interruptionCount"] == 380
+        assert header["tableShas"] == hashes
         groups = header["index"]
         arrays = pack(worker, header, [{"visitor": i} for i in range(len(groups))], current_values=values)
         worker.stdin.close()
@@ -53,7 +63,7 @@ def training(mode, params):
             choices.append(offset+j)
             positions.append(slot)
         offset += len(calls)+1
-    assert len(choices) == 892 and offset == len(arrays["gold"])
+    assert len(choices) == {16:892,36:1390,100:3029}[endpoint] and offset == len(arrays["gold"])
     # Batches rebuilds the incoming graph at the labelled decision index.
     # Keep all preceding wires, omitting redundant forward passes at other indices.
     arrays["gold"] = arrays["gold"][choices]
@@ -61,7 +71,13 @@ def training(mode, params):
     assert np.all(np.diff(turns)>0)
     inputs = [values[i] for i in turns]
     assert all(inputs) and all(0 < x < menu["bins"] for row in inputs for x in row)
-    return menu, arrays, turns, inputs, positions
+    if endpoint>16:
+        old = ROOT/"models"/mode/"weights/candidates/refit-v1"
+        prior = json.loads(next(old.glob(mode+"-refit16-*.json")).read_bytes())["params"]
+        assert np.sum(turns<1372) == 892
+        assert sha256(json.dumps(inputs[:892]).encode()).hexdigest() == prior["inputSHA"]
+        assert sha256(arrays["gold"][:892].tobytes()).hexdigest() == prior["targetsSHA"]
+    return menu, arrays, turns, inputs, positions, hashes
 
 
 @torch.no_grad()
@@ -125,19 +141,21 @@ def optimize(values, scores, keys, labels):
     return vocab, weights.detach().float(), fitted, stats
 
 
-def fit(mode):
+def fit(mode, endpoint=16):
     torch.set_num_threads(1)
     torch.set_num_interop_threads(1)
     torch.manual_seed(731)
     suffix = "sum" if mode == "toolVSS" else "copied"
     source = ROOT/"models"/mode/"weights/candidates/interleaved-v1"/(mode+"-interleaved-"+suffix+".zip")
-    out = ROOT/"runs/refit-v1"/(mode+"-refit16-"+suffix+".zip")
+    family = "refit-v1" if endpoint==16 else "refit-"+str(endpoint)
+    arm = "refit"+str(endpoint)
+    out = ROOT/"runs"/family/(mode+"-"+arm+"-"+suffix+".zip")
     out.parent.mkdir(exist_ok=True)
     assert not out.exists() and not out.with_suffix(".json").exists()
     info, state = unpack(source)
     params = info["simulation"]
     assert digest(source) == json.loads(source.with_suffix(".json").read_bytes())["sha256"]
-    menu, arrays, turns, values, positions = training(mode,params)
+    menu, arrays, turns, values, positions, hashes = training(mode,params,endpoint)
     batches = Batches(menu,arrays,"cpu",1)
     model = load_policy(dict(menu,context=suffix),batches,info,state).eval()
     assert batches.roles == info["roles"]
@@ -161,8 +179,8 @@ def fit(mode):
         torch.testing.assert_close(actual,fitted[i],rtol=1e-4,atol=1e-4)
         if i%50 == 0:
             print(mode,i,len(turns),"full model parity",flush=True)
-    meta = dict(corpus="refit16",context=suffix,arm="frozen",source=digest(source),seed=731,
-                menu=menu["dataset"],trainingRecords=params["trainingRecords"],tableShas=params["tableShas"],
+    meta = dict(corpus=arm,context=suffix,arm="frozen",source=digest(source),seed=731,
+                menu=menu["dataset"],trainingRecords=params["trainingRecords"],tableShas=hashes,
                 interruptDigest=params["interruptDigest"],inputProjection="pointer",frozen=True,
                 approved=len(turns),inputSHA=sha256(json.dumps(values).encode()).hexdigest(),
                 targetsSHA=sha256(arrays["gold"].tobytes()).hexdigest(),torch=torch.__version__)
@@ -180,4 +198,6 @@ def fit(mode):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("mode",choices=["toolVSS","wireVSS"])
-    fit(parser.parse_args().mode)
+    parser.add_argument("--through",type=int,choices=[16,36,100],default=16)
+    args = parser.parse_args()
+    fit(args.mode, args.through)
