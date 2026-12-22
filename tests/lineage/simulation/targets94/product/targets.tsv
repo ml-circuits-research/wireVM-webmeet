@@ -1,0 +1,22 @@
+operation	class	binding	train	masked
+tool.draw-rename	draw.edge	after lookup	394	0
+tool.draw-rename	draw.edge	object pointer	237	0
+tool.draw-rename	draw.group	after lookup	365	0
+tool.draw-rename	draw.group	object pointer	225	0
+tool.draw-rename	draw.node	after lookup	7242	0
+tool.draw-rename	draw.node	object pointer	368	0
+tool.draw-rename	draw.object	after lookup	0	0
+tool.draw-rename	draw.object	object pointer	0	0
+tool.draw-rename	vm.value	current hint	28398	0
+tool.draw-scale	draw.node	after lookup	2575	0
+tool.draw-scale	draw.node	object pointer	724	0
+tool.draw-scale	vm.value	current hint	26718	0
+tool.draw-set	draw.edge	after lookup	740	0
+tool.draw-set	draw.edge	object pointer	229	0
+tool.draw-set	draw.group	after lookup	602	0
+tool.draw-set	draw.group	object pointer	234	0
+tool.draw-set	draw.node	after lookup	13041	0
+tool.draw-set	draw.node	object pointer	1944	0
+tool.draw-set	draw.object	after lookup	0	0
+tool.draw-set	draw.object	object pointer	0	0
+tool.draw-set	vm.value	current hint	80765	0

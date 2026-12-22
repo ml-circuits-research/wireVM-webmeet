@@ -1,0 +1,25 @@
+operation	active	scope	steps	stepsOfferingValues	valuePointers
+tool.draw-set	True	world	97555	0	0
+tool.draw-set	True	history	97555	0	0
+tool.draw-set	True	current	97555	97555	5085995
+tool.draw-set	True	earlier result	97555	0	0
+tool.draw-set	False	world	0	0	0
+tool.draw-set	False	history	0	0	0
+tool.draw-set	False	current	0	0	0
+tool.draw-set	False	earlier result	0	0	0
+tool.draw-scale	True	world	30017	0	0
+tool.draw-scale	True	history	30017	0	0
+tool.draw-scale	True	current	30017	30017	1540194
+tool.draw-scale	True	earlier result	30017	0	0
+tool.draw-scale	False	world	0	0	0
+tool.draw-scale	False	history	0	0	0
+tool.draw-scale	False	current	0	0	0
+tool.draw-scale	False	earlier result	0	0	0
+tool.draw-rename	True	world	37229	0	0
+tool.draw-rename	True	history	37229	0	0
+tool.draw-rename	True	current	37229	37229	1871364
+tool.draw-rename	True	earlier result	37229	0	0
+tool.draw-rename	False	world	0	0	0
+tool.draw-rename	False	history	0	0	0
+tool.draw-rename	False	current	0	0	0
+tool.draw-rename	False	earlier result	0	0	0

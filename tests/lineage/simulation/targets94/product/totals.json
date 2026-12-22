@@ -1,0 +1,32 @@
+{
+  "menu": "1853fd286ad4d5c3601097725e83fa0da8beeabd1a8e52b1e476703f320037e5",
+  "stop": "STOP",
+  "operations": {
+    "profiling": 23,
+    "disabled": 1,
+    "diagram": 45,
+    "knowledge": 2
+  },
+  "typed": {
+    "profiling": 23,
+    "disabled": 1,
+    "diagram": 69,
+    "knowledge": 2
+  },
+  "typedSingle": 95,
+  "typedPairs": 9025,
+  "referenceRows": 1095,
+  "identityPatterns": {
+    "single": 100,
+    "shared": 1303,
+    "disjoint": 4900,
+    "n/a": 5100
+  },
+  "byStatus": {
+    "wanted": 11203,
+    "registry-disabled": 200
+  },
+  "ownerExclusions": [],
+  "verifiedTrainingQuota": null,
+  "meaning": "Identity means the same pointer. Different pointers may still denote one object."
+}
