@@ -29,7 +29,7 @@ def unpack(file):
         state[k]=torch.from_numpy(x)
     return info,state
 
-def pack(child,header,groups,memory=None,current_values=None):
+def pack(child,header,groups,memory=None,current_values=None,*,retain_atoms=False):
     menu=header['config']
     keys={'[0,[[0,0,0]],[]]':0}
     for s in header['constants']:keys[s]=len(keys)
@@ -61,9 +61,13 @@ def pack(child,header,groups,memory=None,current_values=None):
     pairs=np.array(pairs,dtype=np.uint32)
     sizes=np.array(sizes,np.int32)
     vectors=bind(child,pairs,np.cumsum(sizes)-sizes,menu['dim'])
-    return dict(wire=np.concatenate(wires),gold=np.concatenate(gold),lens=np.array(lens,np.int32),
+    arrays=dict(wire=np.concatenate(wires),gold=np.concatenate(gold),lens=np.array(lens,np.int32),
         dev=np.zeros(len(lens),bool),types=np.array(types,np.int32),sizes=sizes,offset=np.array(offset),
         terms=pairs[:,2],vectors=vectors,edges=np.array(edges))
+
+    if retain_atoms:
+        arrays['atoms']=pairs[:,:2]
+    return arrays
 
 def remap_roles(batches,roles):
     # Retain even the original role weights which this particular sample never uses.

@@ -33,7 +33,7 @@ def supervision(calls,complete=False):
         previous=k
     return result
 
-def load(mode,corpus):
+def load(mode,corpus,*,retain_atoms=False):
     controls=list(rehearsal_data())
     if corpus in PAIRED:
         # Identical first-pass controls. One question per entire repeated
@@ -56,7 +56,7 @@ def load(mode,corpus):
                          stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True) as child:
         header=read(child)
         groups=header['index']
-        arrays=pack(child,header,[{'visitor':i} for i in range(len(groups))]+controls,memory,current)
+        arrays=pack(child,header,[{'visitor':i} for i in range(len(groups))]+controls,memory,current,retain_atoms=retain_atoms)
         child.stdin.close()
         if child.wait():raise RuntimeError('Failed to reproduce training calls')
     if current is not None:
