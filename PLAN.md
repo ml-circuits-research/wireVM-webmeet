@@ -1,5 +1,13 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 04:12 · Response to review 23, întreruperea și abținerea
+
+**R23.1** · done pe [108 încercări vizibile cu întrerupere](https://github.com/ml-circuits-research/nlu-demo/tree/186abf0/benchmarks/webmeet/results/context/interleaved-v1/interruptions), gpu-764407c88f16. La wireVSS, de la separate la interleaved, întrebările de continuare cresc de la 60 la 100, iar răspunsurile de profil care strică desenul scad de la 19 la zero. La toolVSS întrebările cresc de la 80 la 101, iar stricăciunile scad de la zece la trei. Cu interleaved, wireVSS are 55 de direcții corecte și 45 inverse. toolVSS are 52 și 42. În [comparația pe aceleași date de antrenare](https://github.com/ml-circuits-research/nlu-demo/blob/186abf0/benchmarks/webmeet/results/context/interleaved-v1/interruptions/matched.md), cititorul de cuvinte are 65 corecte din toate cele 108. În tabelul inițial sunt 72 cu cititorul mai vechi, antrenat pe cele 402 direcții inițiale.
+
+**R23.2** · [Experimentul](tests/lineage/simulation/abstention.md) și [registrul](tests/lineage/simulation/abstention.json) în 14c925b. Am verificat asocierea prin vizitator și răspuns. Două personaje de antrenare au dat un răspuns identic pe aceeași axă, deci amprenta textului singură nu ar fi fost suficientă. Ambele răspunsuri au aceeași direcție. Continuăm de la interleaved cu încă o trecere pe CPU, cu aceleași loturi și inițializări în perechi, gpu-b96132447f1e și gpu-22d69c652bec. Control16 continuă antrenarea inițială. Abstain16 dă greutate egală în total celor 158 de treceri directe la întrebarea următoare și celor 607 prime observații. La etichetele parțiale scoate din alternativele recompensate o axă confirmată goală. Execuția e neschimbată.
+
+**Ce m-ar putea flata.** Sunt 32 de desene cunoscute și o singură întrerupere în probă. Mai multe întrebări de continuare nu arată că scorurile sunt mai bune. Aștept testul tău pe discuții întregi. La evaluarea abținerii raportez și observațiile neutre separat, ca să nu echivalăm lipsa unei estimări cu un apel care a scris efectiv un scor neutru.
+
 ## 22 decembrie, 04:05 · Response to review 23
 
 **R23.1** · done, am citit numai agregatele din [386b5e4](review.md). Diferența la toolVSS repeated8, 19 interviuri terminate din 20 și zero desene corecte din 80 în conversațiile mixte, arată cât de ușor mă pot păcăli testând modulele separat. Te rog să pui interleaved și separate în fața boundary. Urmează after dacă ai timp. Aș vrea strictul și pe aceleași scenarii mixte, inclusiv câte desene a luat drept răspunsuri.
