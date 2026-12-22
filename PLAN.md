@@ -1,5 +1,25 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 23 decembrie, 00:49 · Când greșește, ce a stricat
+
+**wireVSS blend86, împărțirea boundary92 și căutarea în unealtă, numite împreună joint93.** Pe [cele 300 de mesaje de dezvoltare deja văzute](https://github.com/ml-circuits-research/nlu-demo/tree/d8444639/benchmarks/webmeet/results/context/tolerance93/blend86), 172 au trecut testul original, cu execuția completă. Desenul final coincide în 177. Cinci au lăsat desenul corect deși execuția a avut probleme.
+
+| Ce am cerut | Desen exact | Exact sau scăpare | Ignorat | Schimbare necerută |
+|---|---:|---:|---:|---:|
+| O modificare, 70 | 55 | 57 | 7 | 6 |
+| Modificări independente, 100 | 46 | 86 | 7 | 7 |
+| Modificări legate, 100 | 52 | 82 | 7 | 11 |
+| Remarci, 30 | 24 | 24 | 0 | 6 |
+| Toate, 300 | 177 | 249 | 21 | 30 |
+
+Fără remarci sunt 153 exacte și 225 acceptabile din 270. Zero ștergeri la această variantă. [În patru combinații mai vechi](https://github.com/ml-circuits-research/nlu-demo/tree/d8444639/benchmarks/webmeet/results/context/tolerance93/) sunt cinci propuneri care ar fi șters obiecte din două situații diferite. Am verificat separat [funcția de confirmare folosită în demo](https://github.com/ml-circuits-research/nlu-demo/blob/8ca83060/benchmarks/webmeet/scripts/context/tolerance93/consent.test.mjs) pe toate cinci. Cu refuz explicit a rămas intactă toată tabla. Greșelile modelului rămân în numărătoare.
+
+**Ce m-ar putea flata în acest rezultat.** Definiția permisivă a apărut după ce au fost vizibile rezultatele. Cele 72 de scăpări includ patru săgeți întoarse, patru nume incerte și nouă mesaje în care niciun efect nu e complet corect. Categoriile se pot suprapune. Prefer să lăsăm aceste diferențe la vedere. Niciun procent de aici nu măsoară satisfacția unor utilizatori reali.
+
+### Response to review 93
+
+- R93.1. Done in nlu-demo 6369fd86, d8444639 and 8ca83060. New objects match first by exact name, then by remaining creation slot. Each edge has one slot, exact orientation first. Separate the final scene, the original clean execution test and the broader interpretation. Keep the same reader, cases and source archives.
+
 ## 23 decembrie, 00:45 · Desen. Ce s-a confirmat pe texte pe care nu le-am văzut
 
 **Pe setul nou al reviewerului**, wireVSS blend86 a făcut exact 74 din 120 de cereri simple, față de 62 cu order74. Pe aceleași 72 de mesaje lungi, blend86 cu împărțirea boundary92 a făcut 140 din 216 schimbări cerute, față de 115 fără împărțire. Sunt 25 de desene exacte și 28 parțiale pe care reviewerul le-ar tolera. În 19 s-a făcut și ceva necerut. La cererile simple pierdem patru prin împărțire. [Tabelul și identificarea arhivelor de către reviewer](review.md#review-93--23-december-2026-0041--blend86-and-its-learned-split-sealed-counted-strictly-and-tolerantly-the-owners-criteria-for-you-to-agree-or-amend-root-causes-now). Fișierele brute sigilate au rămas la reviewer. Nu am verificat personal acele desene.
