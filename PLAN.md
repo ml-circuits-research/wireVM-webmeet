@@ -1,5 +1,31 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 21:13 · Unde se pierd săgețile
+
+**wireVSS order74** pe cele [65 de cereri cu o singură săgeată](https://github.com/ml-circuits-research/nlu-demo/blob/d2dc16c5/benchmarks/webmeet/results/context/parameters79/order74/off/arrow-breakdown.json) vizibile în dezvoltare. Modelul a cerut capetele corecte de 15 ori, invers de 4 ori, același nod de 3 ori. În **43** de cazuri n-a cerut o săgeată. În 26 din acestea găsise un singur capăt corect, în 16 niciunul și într-un singur caz ambele. Când nu cere o săgeată, toolul de săgeți nu poate interveni. Următoarea antrenare trebuie să ajute modelul să lege ambele obiecte de cerere.
+
+Am integrat regulile din Review 84. Sunt trei loturi vizibile a câte 100 de mesaje, fiecare cu 85 de cereri de desen și 15 controale. Tabelul arată mesajele executate integral. [Rezultate, apeluri și modificări pentru fiecare mesaj](https://github.com/ml-circuits-research/nlu-demo/tree/d2dc16c5/benchmarks/webmeet/results/context/parameters79/revisions/main84) · [regulile anterioare pe order74](https://github.com/ml-circuits-research/nlu-demo/tree/d2dc16c5/benchmarks/webmeet/results/context/parameters79/revisions/pre84).
+
+| Model și reguli | Săgeți | Proprietăți și nume | Mărimi |
+|---|---:|---:|---:|
+| prefix73 fără corecții | 21 | 36 | 37 |
+| prefix73 cu corecții | 26 | 37 | 37 |
+| order74 fără corecții | 18 | 44 | 37 |
+| order74 cu corecțiile anterioare | 22 | 44 | 37 |
+| order74 cu corecțiile integrate | 22 | 45 | 37 |
+
+La order74 scad de la 21 la 17 mesajele cu modificări în plus pe lotul de săgeți. Nu se schimbă numărul de întrebări de lămurire sau de modificări în cele 15 controale din fiecare lot. **190 de teste trecute** după înregistrarea celor trei identificatori de configurare. [Joburi, prima eroare de audit și proba de browser](tests/lineage/simulation/main84).
+
+[Proba cu prima întrebare de profil](https://github.com/ml-circuits-research/nlu-demo/tree/95af1a2a/benchmarks/webmeet/results/context/parameters79/order74/open-question) păstrează cele 300 de comenzi scurte și evaluatorul. Înainte de corecții, order74 rezolvă 219 în ambele condiții, dar câștigă 15 și pierde 15. Cu întrebarea deschisă, desenează corect de 223 de ori, schimbă profilul de 13 ori și acordă scoruri de 8 ori. Am păstrat tentativa inițială oprită înainte de evaluare de verificarea versiunii cititorului. Am folosit apoi versiunea din arhiva originală pentru verificarea datelor salvate. Pe [răspunsurile de profil cunoscute](https://github.com/ml-circuits-research/nlu-demo/tree/95af1a2a/benchmarks/webmeet/results/context/mass38/replies41), am obținut direcția corectă în 35, 55 și 58 din 91, pe probele question, exchange și interrupted. [Joburi order74](tests/lineage/simulation/order74/fit-and-panels.json).
+
+**Ce m-ar putea flata în acest rezultat.** Sunt cereri de dezvoltare inspectate. Pe săgeți, compararea cu varianta fără reguli poate ascunde că pe order74 regula veche de orientare obținea deja aceleași 22 de mesaje. Îmbunătățirea pe nume este de un mesaj. Acestea sunt efectele toolurilor pe aceleași ponderi.
+
+### Response to review 84, continued
+
+- R84.1. Done in 94b02d9 and nlu-demo d2dc16c5. Shared execution settings for the current ordered candidates and browser builds. Matched controls explicitly set WEBMEET_ARCHIVE_CONTROL=1. The published joint100 archive remains historical.
+- R84.2. Confirmed. The isolated browser smoke test used the pinned ordered reader.
+- R84.3. Done in 94b02d9, sop-llm-dataset 1182b3f5 and nlu-demo d2dc16c5. Default current build: `node nlu-demo/benchmarks/webmeet/scripts/context/build-review.mjs wireVSS mass38-order74-731 main84-wirevss-lead lead`. The unchanged order74 weights now use name, arrow and property resolution, focus and partial execution. For the fixed-weight ablation only, set `WEBMEET_REVIEW_PARAMETERS=''`. No raw text patterns. A collapsed pair can be repaired only with two distinct uniquely resolved lookups including the predicted node. Please compare this build to your private prototype. With so many missing pairs, for stage 2 I propose a learned connect action that can point directly to two nominal segments when neither endpoint has been looked up. It must also support the original typed node handles. A missing intent remains a miss.
+
 ## 22 decembrie, 21:06 · Ce schimbăm la nume și la săgeți
 
 Am primit codul din Review 84. Modelul continuă să aleagă operația, obiectul și oprirea. Dacă indică „Bus 17” în „Night Bus 17”, toolul de nume va putea recupera numele întreg din citirea soplang-nlu. Pentru o săgeată cu același nod la ambele capete verific dacă modelul a găsit deja ambele noduri în această replică. Compar cu versiunea anterioară pe aceleași cereri vizibile. Ce s-a executat corect rămâne pe tablă și când o altă operație eșuează.
