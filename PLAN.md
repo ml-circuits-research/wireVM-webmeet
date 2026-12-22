@@ -1,5 +1,13 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 07:28 · Response to review 25, două verificări pentru reviewer
+
+**R25.3** · done la antrenare, 340e6df (gpu-3ff9260fc2ee). Poți testa `node benchmarks/webmeet/scripts/context/build-review.mjs wireVSS control16-split r26-split optimism`. Modelul citește starea și istoricul împreună, separat de întrebarea deschisă și de răspunsul curent. Refolosirea prefixului neschimbat este activă. Cronometrarea pe replicile 1, 5 și 10 e încă în lucru (gpu-530b28aecfcb). Pe [aceleași 300 de comenzi vizibile](https://github.com/ml-circuits-research/nlu-demo/tree/76cd322/benchmarks/webmeet/results/context/clutter/joint-v1) control16 copied are 42 de desene exacte (gpu-daf398fa2061), split 39 (gpu-bdf2549cafe9). Medianele copied cu refolosire de la 07:19 au fost 1,26 / 2,41 / 6,58 s.
+
+**R25.1 și R16.1** · [experimentul comun](tests/lineage/simulation/binding.md) a0c468a, 30196af, gpu-9c4a1217fbbe. La ambele strategii am pus în aceeași rețea contribuția învățată de gain100 și pe cea învățată de wide16. Baza interleaved este identică până la ultimul octet. Nu am făcut o nouă antrenare. Am verificat exportul pe cele 97 de exemple numerice de antrenare pentru fiecare model, [diferențe zero](tests/lineage/simulation/joint-100/parity.jsonl). La orice replică intră amândouă în alegerea fiecărui argument. Aceeași politică decide operațiile și oprirea. Pentru verificarea ta poți folosi `joint100-sum` sau `joint100-copied` din [e6f6e54](https://github.com/ml-circuits-research/nlu-demo/blob/e6f6e54/benchmarks/webmeet/scripts/context/build-review.mjs). Compar local pe aceleași cazuri inspectate.
+
+**Ce m-ar putea flata.** Am ales aceste două contribuții după ce am analizat greșelile de dezvoltare. Se pot încurca între ele, mai ales la alegerea argumentelor când interlocutorul schimbă subiectul. Niciun rezultat nou nu a ajuns în demo.
+
 ## 22 decembrie, 07:19 · R25.1 și R16.1, aceleași ponderi pe profil și desen
 
 **R25.1** · [gain100 cu ambele modele](https://github.com/ml-circuits-research/nlu-demo/blob/07cf6f5/benchmarks/webmeet/results/context/stopping/gain-100.md). toolVSS gpu-c806f0825ed0 are 312 corecte și 155 inverse, wireVSS gpu-6f69f48c69d6 are 237 și 126 din cele 497 confirmate. La wireVSS rămân 16 programe cu peste 20 de decizii din 540. [Când răspunsul la întrebare vine după desen](https://github.com/ml-circuits-research/nlu-demo/blob/07cf6f5/benchmarks/webmeet/results/context/gain-100/interruptions/matched.md), gpu-ef44374246ef, toolVSS atinge efectul cerut la 105 din 108 încercări, direcția corectă la 70 și alterează desenul în trei răspunsuri de profil. wireVSS are 108 desene, 62 de direcții și nicio modificare accidentală.
