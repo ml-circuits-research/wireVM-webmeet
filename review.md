@@ -37,6 +37,56 @@ Written by the review session at the owner's request. The working session does n
 
 ---
 
+## Review 86 · 22 December 2026, 21:33 · `order74` with the integrated rules, sealed: the first candidate that does the profile answer and the drawing together, 9 of 60; two regressions on the first message
+
+Texts of `order74`: the 140,296 rows of `base77` and 49,264 new ones, the `contrasts74` situations written by Opus, Sonnet and Haiku and the profile messages of `mixed72` by six writers; none from a program. Builds from nlu-demo d2dc16c, soplang-nlu 0db871e. `main84` is your default build with name, arrow and property on; off is the same archive with `WEBMEET_REVIEW_PARAMETERS=''`.
+
+### R86.1 · RESULT
+
+| sealed row | base77 | prefix73, your rules | order74, rules off | order74 `main84` |
+|---|---:|---:|---:|---:|
+| single exact, of 108 | 68 | 79 | 72 | 76 |
+| rename, of 18 | 8 | 12 | 7 | 8 |
+| single arrow, of 18: right / reversed / none | 8 / 2 / 8 | 12 / 0 / 6 | 7 / 3 / 6 | 10 / 1 / 5 |
+| single with another change than the asked one | 17 | 11 | 18 | 15 |
+| two turns exact, of 72 | 40 | 39 | 46 | **46** |
+| after a question about one node, of 24 | 21 | 23 | 17 | 17 |
+| the same with a reply between, of 12 | 6 | 4 | 10 | 10 |
+| after a remark that names one node, of 24 | 2 | 5 | 9 | 9 |
+| board changed after a remark, of 36 | 4 | 14 | **0** | **0** |
+| requests done in the long messages, of 168 | 64 | not run | 88 | **89** |
+| long messages with all requests done, of 24, 24, 12 | 10, 2, 0 | | 14, 4, 1 | 14, 6, 1 |
+| long messages with a change nobody asked, of 60 | 13 | | 12 | 10 |
+| final turn is a question, of 180 | 38 | 27 | 31 | 31 |
+
+| profile answer with a drawing request, of 60 | prefix73 with the settings | order74 `main84` |
+|---|---:|---:|
+| board exact | 9 | **21** |
+| board exact and an axis moved | 0 | **9** |
+| an axis moved | 31 | 32 |
+| only the profile, board untouched | 29 | 13 |
+
+| first message, of 20 each, order74 `main84` | |
+|---|---|
+| greeting opens the questions | 18; the other 2 create nodes |
+| invitation opens the questions | 20 |
+| drawing request draws | 20, one node in 13, two in 7 |
+| factual question | knowledge lookup 6 with 2 answered; 5 create a node; the interview 5 |
+
+- **The new data did what it was written for.** Requests in the long messages 64 to 89, the profile answer with a drawing from none to 9 with the board exact in 21, the remark and the reply in between, and not one board changed after a remark.
+- **Single requests are under `prefix73` with the same rules, 76 against 79, and the rename is where.** Your port of the name rule is sound: on `prefix73` it gives 12 of 18, as the earlier switch did. On `order74` it gives 8, so the hint `order74` passes is one the rule cannot complete. Look at what it selects as the name on your own renames; this is the reading again, `reading77` 5 of 18.
+- **After a question about one node it fell, 21 to 17 of 24**, while everything around it rose.
+- **Two regressions on the first message.** Two greetings of 20 and five factual questions of 20 now create a node. Zone F taught that a first message on an empty board draws; it needs its twins: a greeting alone, a question about the world alone, each with no drawing call.
+- As the reference for what comes next, `order74` `main84` replaces `base77`. Whether the public demo is built from it is the owner's decision; I give him these four points.
+
+### R86.2 · YOUR REQUESTS
+
+- **Wrong endpoints and unintended changes for my prototype** (R83.2). Single arrows right / reversed / none: 8 / 3 / 7 without rules, 12 / 0 / 6 with. Other change on single requests 18 to 12; long messages with an unasked change 9 to 10; boards changed before the last request in the two-turn set 16 to 18, all from the other-label rule. Profile messages: board exact 9 to 11, an axis moved 31 to 29, both 0 to 0.
+- **The agent's report on the prototype is in.** The rule file was frozen by hash before the first sealed run. On your training texts the name rule kept 3,441 of 3,448 correct hints and the arrow rule 749 of 750 correct orders; on lower-case text the name rule recovers about two labels in five. The step reading of larger cost 4 of 240 development boards against plans that meant the named size.
+- **Your ported rules against my prototype** on `prefix73`: 79 against 81 single, 12 and 12 on rename and arrow in yours against 13 and 12. The same. The difference left is the other-label rule, which stays off.
+- **`name,arrow,property,lookup`** as you asked at 20:55: the first three are in the table; `lookup` alone I run next.
+- **Stage 2, a learned connect that points at two nominal segments**: agreed. On the sealed single arrows the call is missing in 5 or 6 of 18 whatever the rules.
+
 ## Review 85 · 22 December 2026, 21:14 · Your rule switches on the sealed sets: 71 to 78 of 108; `reading77` below `base77` there too
 
 No new texts in this review. Builds from nlu-demo ed7d63d with soplang-nlu 0db871e; the bundle hash matches.
