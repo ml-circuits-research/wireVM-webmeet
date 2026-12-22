@@ -1,0 +1,1833 @@
+{
+  "weights": "fd6336d54afaa90d07da500284fa70ad9db3d534e1bb2a5229d34924634036c1",
+  "raw": "fdaa4ef9ca448f0c5e64e2dc6b8ce65a2db8dea6bd62d32e5e912a86e66058a1",
+  "counts": {
+    "arrows": 52,
+    "differentScores": 52,
+    "differentChoice": 7,
+    "atDestination": 50,
+    "retainsDestination": 44
+  },
+  "probes": [
+    {
+      "id": "transfer41-02-original",
+      "from": "obj1",
+      "to": "obj4",
+      "alternatives": [
+        {
+          "from": "obj2",
+          "to": "obj4",
+          "delta": 13.848401421763775,
+          "margin": -8.341279109005228,
+          "originalTo": false
+        },
+        {
+          "from": "obj3",
+          "to": "obj4",
+          "delta": 7.106553942853942,
+          "margin": -2.234499134047752,
+          "originalTo": false
+        },
+        {
+          "from": "obj4",
+          "to": "obj4",
+          "delta": 3.2470072855838055,
+          "margin": 0,
+          "originalTo": true
+        },
+        {
+          "from": "obj5",
+          "to": "obj4",
+          "delta": 13.228277802728655,
+          "margin": -10.727586784843211,
+          "originalTo": false
+        }
+      ]
+    },
+    {
+      "id": "transfer41-02-swapped",
+      "from": "obj4",
+      "to": "obj1",
+      "alternatives": [
+        {
+          "from": "obj1",
+          "to": "obj1",
+          "delta": 4.405998527087515,
+          "margin": 0,
+          "originalTo": true
+        },
+        {
+          "from": "obj2",
+          "to": "obj1",
+          "delta": 18.511862286350258,
+          "margin": -14.801674075102653,
+          "originalTo": false
+        },
+        {
+          "from": "obj3",
+          "to": "obj1",
+          "delta": 24.366635145150447,
+          "margin": -23.684185565706528,
+          "originalTo": false
+        },
+        {
+          "from": "obj5",
+          "to": "obj1",
+          "delta": 11.974466206062182,
+          "margin": -6.353580789215464,
+          "originalTo": false
+        }
+      ]
+    },
+    {
+      "id": "transfer41-02-permuted",
+      "from": "obj2",
+      "to": "obj5",
+      "alternatives": [
+        {
+          "from": "obj1",
+          "to": "obj5",
+          "delta": 8.47092522048905,
+          "margin": -5.4443979432516585,
+          "originalTo": false
+        },
+        {
+          "from": "obj3",
+          "to": "obj5",
+          "delta": 11.726883087622994,
+          "margin": -5.294253901866327,
+          "originalTo": false
+        },
+        {
+          "from": "obj4",
+          "to": "obj5",
+          "delta": 3.7448025444805086,
+          "margin": 0.41391136869297895,
+          "originalTo": false
+        },
+        {
+          "from": "obj5",
+          "to": "obj5",
+          "delta": 2.6822096771359583,
+          "margin": 0,
+          "originalTo": true
+        }
+      ]
+    },
+    {
+      "id": "transfer41-06-original",
+      "from": "obj1",
+      "to": "obj5",
+      "alternatives": [
+        {
+          "from": "obj2",
+          "to": "obj5",
+          "delta": 14.608370761329468,
+          "margin": -13.177172342975425,
+          "originalTo": false
+        },
+        {
+          "from": "obj3",
+          "to": "obj5",
+          "delta": 10.859235774539393,
+          "margin": -7.543383568904517,
+          "originalTo": false
+        },
+        {
+          "from": "obj4",
+          "to": "obj5",
+          "delta": 15.13168737908748,
+          "margin": -10.481645466846558,
+          "originalTo": false
+        },
+        {
+          "from": "obj5",
+          "to": "obj5",
+          "delta": 6.271444324539885,
+          "margin": 0,
+          "originalTo": true
+        }
+      ]
+    },
+    {
+      "id": "transfer41-06-swapped",
+      "from": "obj1",
+      "to": "obj5",
+      "alternatives": [
+        {
+          "from": "obj2",
+          "to": "obj5",
+          "delta": 20.43995702995992,
+          "margin": -21.964737767045996,
+          "originalTo": false
+        },
+        {
+          "from": "obj3",
+          "to": "obj5",
+          "delta": 18.80563326577527,
+          "margin": -15.913540263538849,
+          "originalTo": false
+        },
+        {
+          "from": "obj4",
+          "to": "obj5",
+          "delta": 11.286306605796035,
+          "margin": -12.516663858804144,
+          "originalTo": false
+        },
+        {
+          "from": "obj5",
+          "to": "obj5",
+          "delta": 2.958670439887463,
+          "margin": 0,
+          "originalTo": true
+        }
+      ]
+    },
+    {
+      "id": "transfer41-06-permuted",
+      "from": "obj2",
+      "to": "obj1",
+      "alternatives": [
+        {
+          "from": "obj1",
+          "to": "obj1",
+          "delta": 9.764172432732359,
+          "margin": 0,
+          "originalTo": true
+        },
+        {
+          "from": "obj3",
+          "to": "obj1",
+          "delta": 11.77156707775265,
+          "margin": -8.41863191763592,
+          "originalTo": false
+        },
+        {
+          "from": "obj4",
+          "to": "obj1",
+          "delta": 6.829463576645971,
+          "margin": -1.0334683034421204,
+          "originalTo": false
+        },
+        {
+          "from": "obj5",
+          "to": "obj1",
+          "delta": 13.998488657807926,
+          "margin": -7.561577505006483,
+          "originalTo": false
+        }
+      ]
+    },
+    {
+      "id": "transfer41-11-original",
+      "from": "obj1",
+      "to": "obj5",
+      "alternatives": [
+        {
+          "from": "obj2",
+          "to": "obj5",
+          "delta": 19.183250057177226,
+          "margin": -21.729071325704496,
+          "originalTo": false
+        },
+        {
+          "from": "obj3",
+          "to": "obj5",
+          "delta": 17.417351496464015,
+          "margin": -18.843284137225993,
+          "originalTo": false
+        },
+        {
+          "from": "obj4",
+          "to": "obj5",
+          "delta": 15.676495633258405,
+          "margin": -14.930220435155945,
+          "originalTo": false
+        },
+        {
+          "from": "obj5",
+          "to": "obj5",
+          "delta": 8.300640845164043,
+          "margin": 0,
+          "originalTo": true
+        }
+      ]
+    },
+    {
+      "id": "transfer41-11-swapped",
+      "from": "obj1",
+      "to": "obj5",
+      "alternatives": [
+        {
+          "from": "obj2",
+          "to": "obj5",
+          "delta": 4.91328985847489,
+          "margin": -6.586955939874301,
+          "originalTo": false
+        },
+        {
+          "from": "obj3",
+          "to": "obj5",
+          "delta": 6.690801682982425,
+          "margin": -3.962724771256738,
+          "originalTo": false
+        },
+        {
+          "from": "obj4",
+          "to": "obj5",
+          "delta": 3.4273079057881057,
+          "margin": 0.9937274652500037,
+          "originalTo": false
+        },
+        {
+          "from": "obj5",
+          "to": "obj5",
+          "delta": 6.092871641520745,
+          "margin": 0,
+          "originalTo": true
+        }
+      ]
+    },
+    {
+      "id": "transfer41-11-permuted",
+      "from": "obj3",
+      "to": "obj2",
+      "alternatives": [
+        {
+          "from": "obj1",
+          "to": "obj2",
+          "delta": 14.001376675860797,
+          "margin": -10.056336182235398,
+          "originalTo": false
+        },
+        {
+          "from": "obj2",
+          "to": "obj2",
+          "delta": 4.776953945103483,
+          "margin": 0,
+          "originalTo": true
+        },
+        {
+          "from": "obj4",
+          "to": "obj2",
+          "delta": 17.871212802496572,
+          "margin": -17.93037062241288,
+          "originalTo": false
+        },
+        {
+          "from": "obj5",
+          "to": "obj2",
+          "delta": 14.613583316070972,
+          "margin": -14.183324933162837,
+          "originalTo": false
+        }
+      ]
+    },
+    {
+      "id": "transfer41-13-original",
+      "from": "obj4",
+      "to": "obj3",
+      "alternatives": [
+        {
+          "from": "obj1",
+          "to": "obj3",
+          "delta": 11.326735037819716,
+          "margin": -9.876892710188443,
+          "originalTo": false
+        },
+        {
+          "from": "obj2",
+          "to": "obj3",
+          "delta": 11.360326034858844,
+          "margin": -9.16178262580189,
+          "originalTo": false
+        },
+        {
+          "from": "obj3",
+          "to": "obj3",
+          "delta": 4.273853464178671,
+          "margin": 0,
+          "originalTo": true
+        },
+        {
+          "from": "obj5",
+          "to": "obj3",
+          "delta": 4.879206376961896,
+          "margin": -0.3780523355514589,
+          "originalTo": false
+        }
+      ]
+    },
+    {
+      "id": "transfer41-13-swapped",
+      "from": "obj3",
+      "to": "obj4",
+      "alternatives": [
+        {
+          "from": "obj1",
+          "to": "obj4",
+          "delta": 8.975526303446074,
+          "margin": -3.366423100440116,
+          "originalTo": false
+        },
+        {
+          "from": "obj2",
+          "to": "obj4",
+          "delta": 16.022726138320692,
+          "margin": -18.14079888523451,
+          "originalTo": false
+        },
+        {
+          "from": "obj4",
+          "to": "obj4",
+          "delta": 5.978971153330981,
+          "margin": 0,
+          "originalTo": true
+        },
+        {
+          "from": "obj5",
+          "to": "obj4",
+          "delta": 3.4536750053337215,
+          "margin": -4.025052229398831,
+          "originalTo": false
+        }
+      ]
+    },
+    {
+      "id": "transfer41-13-permuted",
+      "from": "obj3",
+      "to": "obj2",
+      "alternatives": [
+        {
+          "from": "obj1",
+          "to": "obj2",
+          "delta": 4.47348865446321,
+          "margin": 1.6022593457001761,
+          "originalTo": false
+        },
+        {
+          "from": "obj2",
+          "to": "obj2",
+          "delta": 6.1849118662656934,
+          "margin": 0,
+          "originalTo": true
+        },
+        {
+          "from": "obj4",
+          "to": "obj2",
+          "delta": 7.1103792884446335,
+          "margin": 0.006616040040285043,
+          "originalTo": false
+        },
+        {
+          "from": "obj5",
+          "to": "obj2",
+          "delta": 14.073817931079674,
+          "margin": -10.874019411819702,
+          "originalTo": false
+        }
+      ]
+    },
+    {
+      "id": "transfer41-15-original",
+      "from": "obj5",
+      "to": "obj3",
+      "alternatives": [
+        {
+          "from": "obj1",
+          "to": "obj3",
+          "delta": 14.980136512891114,
+          "margin": -15.838899757506177,
+          "originalTo": false
+        },
+        {
+          "from": "obj2",
+          "to": "obj5",
+          "delta": 20.684438874896294,
+          "margin": -16.09192934567249,
+          "originalTo": false
+        },
+        {
+          "from": "obj3",
+          "to": "obj5",
+          "delta": 3.904772730373425,
+          "margin": 0,
+          "originalTo": true
+        },
+        {
+          "from": "obj4",
+          "to": "obj5",
+          "delta": 18.290474781347292,
+          "margin": -19.181897572085482,
+          "originalTo": false
+        }
+      ]
+    },
+    {
+      "id": "transfer41-15-swapped",
+      "from": "obj5",
+      "to": "obj5",
+      "alternatives": [
+        {
+          "from": "obj1",
+          "to": "obj5",
+          "delta": 12.529433005831365,
+          "margin": -16.22842503217639,
+          "originalTo": false
+        },
+        {
+          "from": "obj2",
+          "to": "obj5",
+          "delta": 11.674750401095068,
+          "margin": -16.304832712785668,
+          "originalTo": false
+        },
+        {
+          "from": "obj3",
+          "to": "obj5",
+          "delta": 1.2518214442987339,
+          "margin": -1.4431254255060573,
+          "originalTo": false
+        },
+        {
+          "from": "obj4",
+          "to": "obj5",
+          "delta": 14.465943881007306,
+          "margin": -16.22273324796724,
+          "originalTo": false
+        }
+      ]
+    },
+    {
+      "id": "transfer41-15-permuted",
+      "from": "obj2",
+      "to": "obj5",
+      "alternatives": [
+        {
+          "from": "obj1",
+          "to": "obj2",
+          "delta": 16.989153783613617,
+          "margin": -17.997314456451733,
+          "originalTo": false
+        },
+        {
+          "from": "obj3",
+          "to": "obj5",
+          "delta": 14.329842188527046,
+          "margin": -16.08521145966359,
+          "originalTo": false
+        },
+        {
+          "from": "obj4",
+          "to": "obj2",
+          "delta": 16.493122253146865,
+          "margin": -11.534812722890969,
+          "originalTo": false
+        },
+        {
+          "from": "obj5",
+          "to": "obj2",
+          "delta": 9.107449040363,
+          "margin": 0,
+          "originalTo": true
+        }
+      ]
+    },
+    {
+      "id": "transfer41-19-original",
+      "from": "obj2",
+      "to": "obj5",
+      "alternatives": [
+        {
+          "from": "obj1",
+          "to": "obj5",
+          "delta": 17.540965584412,
+          "margin": -17.43090533628788,
+          "originalTo": false
+        },
+        {
+          "from": "obj3",
+          "to": "obj5",
+          "delta": 13.884247925591389,
+          "margin": -11.643813735936632,
+          "originalTo": false
+        },
+        {
+          "from": "obj4",
+          "to": "obj5",
+          "delta": 7.100842426569454,
+          "margin": -4.047605823766183,
+          "originalTo": false
+        },
+        {
+          "from": "obj5",
+          "to": "obj2",
+          "delta": 7.191205283866964,
+          "margin": 0,
+          "originalTo": true
+        }
+      ]
+    },
+    {
+      "id": "transfer41-19-swapped",
+      "from": "obj5",
+      "to": "obj2",
+      "alternatives": [
+        {
+          "from": "obj1",
+          "to": "obj5",
+          "delta": 9.8624610824224,
+          "margin": -3.2168670388886085,
+          "originalTo": false
+        },
+        {
+          "from": "obj2",
+          "to": "obj5",
+          "delta": 11.622817061472137,
+          "margin": 0,
+          "originalTo": true
+        },
+        {
+          "from": "obj3",
+          "to": "obj2",
+          "delta": 16.648871088746738,
+          "margin": -10.964344497219734,
+          "originalTo": false
+        },
+        {
+          "from": "obj4",
+          "to": "obj2",
+          "delta": 14.445692133249388,
+          "margin": -9.396372573360296,
+          "originalTo": false
+        }
+      ]
+    },
+    {
+      "id": "transfer41-19-permuted",
+      "from": "obj4",
+      "to": "obj2",
+      "alternatives": [
+        {
+          "from": "obj1",
+          "to": "obj2",
+          "delta": 6.517449177406231,
+          "margin": 0.8471378313849698,
+          "originalTo": false
+        },
+        {
+          "from": "obj2",
+          "to": "obj4",
+          "delta": 7.81367269958848,
+          "margin": 0,
+          "originalTo": true
+        },
+        {
+          "from": "obj3",
+          "to": "obj2",
+          "delta": 18.35238349906902,
+          "margin": -14.883461548747036,
+          "originalTo": false
+        },
+        {
+          "from": "obj5",
+          "to": "obj2",
+          "delta": 11.661895673993449,
+          "margin": -4.7096268784499955,
+          "originalTo": false
+        }
+      ]
+    },
+    {
+      "id": "transfer41-22-original",
+      "from": "obj1",
+      "to": "obj5",
+      "alternatives": [
+        {
+          "from": "obj2",
+          "to": "obj5",
+          "delta": 10.791622563345122,
+          "margin": -8.637436083777487,
+          "originalTo": false
+        },
+        {
+          "from": "obj3",
+          "to": "obj5",
+          "delta": 16.4828123022172,
+          "margin": -13.641229716453147,
+          "originalTo": false
+        },
+        {
+          "from": "obj4",
+          "to": "obj5",
+          "delta": 7.866915820273707,
+          "margin": -3.25518750285368,
+          "originalTo": false
+        },
+        {
+          "from": "obj5",
+          "to": "obj5",
+          "delta": 5.2964268171448285,
+          "margin": 0,
+          "originalTo": true
+        }
+      ]
+    },
+    {
+      "id": "transfer41-22-original",
+      "from": "obj4",
+      "to": "obj3",
+      "alternatives": [
+        {
+          "from": "obj1",
+          "to": "obj3",
+          "delta": 8.327149621683304,
+          "margin": -1.690487343721152,
+          "originalTo": false
+        },
+        {
+          "from": "obj2",
+          "to": "obj3",
+          "delta": 10.520608678863447,
+          "margin": -14.804935107306065,
+          "originalTo": false
+        },
+        {
+          "from": "obj3",
+          "to": "obj3",
+          "delta": 4.83957852249023,
+          "margin": 0,
+          "originalTo": true
+        },
+        {
+          "from": "obj5",
+          "to": "obj3",
+          "delta": 12.608258573622713,
+          "margin": 12.693376480923256,
+          "originalTo": false
+        }
+      ]
+    },
+    {
+      "id": "transfer41-22-swapped",
+      "from": "obj5",
+      "to": "obj1",
+      "alternatives": [
+        {
+          "from": "obj1",
+          "to": "obj5",
+          "delta": 5.1241987329721095,
+          "margin": 0,
+          "originalTo": true
+        },
+        {
+          "from": "obj2",
+          "to": "obj1",
+          "delta": 13.934514340600884,
+          "margin": -15.62455656989846,
+          "originalTo": false
+        },
+        {
+          "from": "obj3",
+          "to": "obj1",
+          "delta": 11.795454618368552,
+          "margin": -5.808986107247939,
+          "originalTo": false
+        },
+        {
+          "from": "obj4",
+          "to": "obj1",
+          "delta": 11.82413966714865,
+          "margin": -8.067562482884362,
+          "originalTo": false
+        }
+      ]
+    },
+    {
+      "id": "transfer41-22-swapped",
+      "from": "obj4",
+      "to": "obj3",
+      "alternatives": [
+        {
+          "from": "obj1",
+          "to": "obj3",
+          "delta": 11.694417004978156,
+          "margin": 3.9005402827729085,
+          "originalTo": false
+        },
+        {
+          "from": "obj2",
+          "to": "obj3",
+          "delta": 22.781035395426578,
+          "margin": -20.064810921735855,
+          "originalTo": false
+        },
+        {
+          "from": "obj3",
+          "to": "obj3",
+          "delta": 5.026343396874694,
+          "margin": 0,
+          "originalTo": true
+        },
+        {
+          "from": "obj5",
+          "to": "obj3",
+          "delta": 6.229537952275674,
+          "margin": -8.6912348856128,
+          "originalTo": false
+        }
+      ]
+    },
+    {
+      "id": "transfer41-22-permuted",
+      "from": "obj2",
+      "to": "obj1",
+      "alternatives": [
+        {
+          "from": "obj1",
+          "to": "obj1",
+          "delta": 7.311797721095541,
+          "margin": 0,
+          "originalTo": true
+        },
+        {
+          "from": "obj3",
+          "to": "obj1",
+          "delta": 7.409914406810806,
+          "margin": -3.2901023138587107,
+          "originalTo": false
+        },
+        {
+          "from": "obj4",
+          "to": "obj1",
+          "delta": 11.001634323397276,
+          "margin": -8.94700282427386,
+          "originalTo": false
+        },
+        {
+          "from": "obj5",
+          "to": "obj1",
+          "delta": 7.386258241533014,
+          "margin": -2.3707731636512506,
+          "originalTo": false
+        }
+      ]
+    },
+    {
+      "id": "transfer41-22-permuted",
+      "from": "obj5",
+      "to": "obj4",
+      "alternatives": [
+        {
+          "from": "obj1",
+          "to": "obj4",
+          "delta": 13.736934723249124,
+          "margin": 12.048244509871719,
+          "originalTo": false
+        },
+        {
+          "from": "obj2",
+          "to": "obj4",
+          "delta": 11.414215337733427,
+          "margin": -5.129052895918363,
+          "originalTo": false
+        },
+        {
+          "from": "obj3",
+          "to": "obj4",
+          "delta": 8.10080159580481,
+          "margin": -12.010053610896577,
+          "originalTo": false
+        },
+        {
+          "from": "obj4",
+          "to": "obj4",
+          "delta": 2.357068754458357,
+          "margin": 0,
+          "originalTo": true
+        }
+      ]
+    },
+    {
+      "id": "transfer41-23-original",
+      "from": "obj5",
+      "to": "obj2",
+      "alternatives": [
+        {
+          "from": "obj1",
+          "to": "obj2",
+          "delta": 7.033012629523412,
+          "margin": -8.935559714739057,
+          "originalTo": false
+        },
+        {
+          "from": "obj2",
+          "to": "obj2",
+          "delta": 5.307136377083544,
+          "margin": 0,
+          "originalTo": true
+        },
+        {
+          "from": "obj3",
+          "to": "obj2",
+          "delta": 8.831210073687956,
+          "margin": -9.145498538067777,
+          "originalTo": false
+        },
+        {
+          "from": "obj4",
+          "to": "obj2",
+          "delta": 9.18992947634269,
+          "margin": 1.8862391490203336,
+          "originalTo": false
+        }
+      ]
+    },
+    {
+      "id": "transfer41-23-swapped",
+      "from": "obj5",
+      "to": "obj2",
+      "alternatives": [
+        {
+          "from": "obj1",
+          "to": "obj2",
+          "delta": 11.087485501018996,
+          "margin": -5.498633699756432,
+          "originalTo": false
+        },
+        {
+          "from": "obj2",
+          "to": "obj2",
+          "delta": 4.03170191373734,
+          "margin": 0,
+          "originalTo": true
+        },
+        {
+          "from": "obj3",
+          "to": "obj2",
+          "delta": 13.561109391485104,
+          "margin": -10.411479157743017,
+          "originalTo": false
+        },
+        {
+          "from": "obj4",
+          "to": "obj2",
+          "delta": 10.245301201972836,
+          "margin": 4.159336530223015,
+          "originalTo": false
+        }
+      ]
+    },
+    {
+      "id": "transfer41-23-permuted",
+      "from": "obj2",
+      "to": "obj4",
+      "alternatives": [
+        {
+          "from": "obj1",
+          "to": "obj4",
+          "delta": 9.705353254392065,
+          "margin": 3.2978701447703784,
+          "originalTo": false
+        },
+        {
+          "from": "obj3",
+          "to": "obj4",
+          "delta": 8.590211063011573,
+          "margin": -8.800789621248732,
+          "originalTo": false
+        },
+        {
+          "from": "obj4",
+          "to": "obj4",
+          "delta": 7.992630637204804,
+          "margin": 0,
+          "originalTo": true
+        },
+        {
+          "from": "obj5",
+          "to": "obj4",
+          "delta": 9.530189610527309,
+          "margin": -8.482045393542876,
+          "originalTo": false
+        }
+      ]
+    },
+    {
+      "id": "transfer41-28-original",
+      "from": "obj5",
+      "to": "obj4",
+      "alternatives": [
+        {
+          "from": "obj1",
+          "to": "obj4",
+          "delta": 12.356295168776768,
+          "margin": -15.392805771818075,
+          "originalTo": false
+        },
+        {
+          "from": "obj2",
+          "to": "obj4",
+          "delta": 3.748215504874894,
+          "margin": 2.715335549525534,
+          "originalTo": false
+        },
+        {
+          "from": "obj3",
+          "to": "obj4",
+          "delta": 16.476066786043468,
+          "margin": -22.177597741823647,
+          "originalTo": false
+        },
+        {
+          "from": "obj4",
+          "to": "obj4",
+          "delta": 6.464090328832128,
+          "margin": 0,
+          "originalTo": true
+        }
+      ]
+    },
+    {
+      "id": "transfer41-28-swapped",
+      "from": "obj5",
+      "to": "obj4",
+      "alternatives": [
+        {
+          "from": "obj1",
+          "to": "obj4",
+          "delta": 13.211227119451998,
+          "margin": -9.199194614128288,
+          "originalTo": false
+        },
+        {
+          "from": "obj2",
+          "to": "obj4",
+          "delta": 21.184789809938763,
+          "margin": -23.159622241585794,
+          "originalTo": false
+        },
+        {
+          "from": "obj3",
+          "to": "obj4",
+          "delta": 17.89647128133136,
+          "margin": -16.490722631757137,
+          "originalTo": false
+        },
+        {
+          "from": "obj4",
+          "to": "obj4",
+          "delta": 5.996245603087296,
+          "margin": 0,
+          "originalTo": true
+        }
+      ]
+    },
+    {
+      "id": "transfer41-28-permuted",
+      "from": "obj3",
+      "to": "obj2",
+      "alternatives": [
+        {
+          "from": "obj1",
+          "to": "obj2",
+          "delta": 13.258199579626073,
+          "margin": -14.870442240534274,
+          "originalTo": false
+        },
+        {
+          "from": "obj2",
+          "to": "obj2",
+          "delta": 5.247277407875643,
+          "margin": 0,
+          "originalTo": true
+        },
+        {
+          "from": "obj4",
+          "to": "obj2",
+          "delta": 13.060481577060877,
+          "margin": -12.269792576569344,
+          "originalTo": false
+        },
+        {
+          "from": "obj5",
+          "to": "obj2",
+          "delta": 7.113682971981618,
+          "margin": 6.838294600240616,
+          "originalTo": false
+        }
+      ]
+    },
+    {
+      "id": "transfer41-30-original",
+      "from": "obj1",
+      "to": "obj2",
+      "alternatives": [
+        {
+          "from": "obj2",
+          "to": "obj2",
+          "delta": 6.908077297858526,
+          "margin": 0,
+          "originalTo": true
+        },
+        {
+          "from": "obj3",
+          "to": "obj2",
+          "delta": 10.609281649922238,
+          "margin": -10.052577445472451,
+          "originalTo": false
+        },
+        {
+          "from": "obj4",
+          "to": "obj2",
+          "delta": 20.334298054028366,
+          "margin": -16.292333280802723,
+          "originalTo": false
+        },
+        {
+          "from": "obj5",
+          "to": "obj2",
+          "delta": 15.238660832981068,
+          "margin": -13.971804994858957,
+          "originalTo": false
+        }
+      ]
+    },
+    {
+      "id": "transfer41-30-swapped",
+      "from": "obj1",
+      "to": "obj2",
+      "alternatives": [
+        {
+          "from": "obj2",
+          "to": "obj2",
+          "delta": 5.855452655829367,
+          "margin": 0,
+          "originalTo": true
+        },
+        {
+          "from": "obj3",
+          "to": "obj2",
+          "delta": 21.7280414005973,
+          "margin": -18.25118690625709,
+          "originalTo": false
+        },
+        {
+          "from": "obj4",
+          "to": "obj2",
+          "delta": 28.052803048783794,
+          "margin": -26.850464438503387,
+          "originalTo": false
+        },
+        {
+          "from": "obj5",
+          "to": "obj2",
+          "delta": 10.394425951537272,
+          "margin": -8.829470326484476,
+          "originalTo": false
+        }
+      ]
+    },
+    {
+      "id": "transfer41-30-permuted",
+      "from": "obj2",
+      "to": "obj3",
+      "alternatives": [
+        {
+          "from": "obj1",
+          "to": "obj3",
+          "delta": 10.681299238408187,
+          "margin": -8.96959635221404,
+          "originalTo": false
+        },
+        {
+          "from": "obj3",
+          "to": "obj3",
+          "delta": 7.452840072306856,
+          "margin": 0,
+          "originalTo": true
+        },
+        {
+          "from": "obj4",
+          "to": "obj3",
+          "delta": 9.773568627058324,
+          "margin": -10.552569842098002,
+          "originalTo": false
+        },
+        {
+          "from": "obj5",
+          "to": "obj3",
+          "delta": 19.67234786575456,
+          "margin": -15.293478903236057,
+          "originalTo": false
+        }
+      ]
+    },
+    {
+      "id": "transfer41-32-original",
+      "from": "obj1",
+      "to": "obj3",
+      "alternatives": [
+        {
+          "from": "obj2",
+          "to": "obj3",
+          "delta": 14.588408006264729,
+          "margin": -8.82330785522511,
+          "originalTo": false
+        },
+        {
+          "from": "obj3",
+          "to": "obj3",
+          "delta": 6.242420237680085,
+          "margin": 0,
+          "originalTo": true
+        },
+        {
+          "from": "obj4",
+          "to": "obj3",
+          "delta": 15.301645236118745,
+          "margin": -13.453586813223055,
+          "originalTo": false
+        },
+        {
+          "from": "obj5",
+          "to": "obj3",
+          "delta": 6.659129606821125,
+          "margin": -5.164182729322874,
+          "originalTo": false
+        }
+      ]
+    },
+    {
+      "id": "transfer41-32-swapped",
+      "from": "obj1",
+      "to": "obj3",
+      "alternatives": [
+        {
+          "from": "obj2",
+          "to": "obj3",
+          "delta": 18.404770652140208,
+          "margin": -26.810325292488116,
+          "originalTo": false
+        },
+        {
+          "from": "obj3",
+          "to": "obj3",
+          "delta": 4.816280947989334,
+          "margin": 0,
+          "originalTo": true
+        },
+        {
+          "from": "obj4",
+          "to": "obj3",
+          "delta": 18.130658046394935,
+          "margin": -20.65765289383331,
+          "originalTo": false
+        },
+        {
+          "from": "obj5",
+          "to": "obj3",
+          "delta": 10.928237204862988,
+          "margin": -12.265047261801172,
+          "originalTo": false
+        }
+      ]
+    },
+    {
+      "id": "transfer41-32-permuted",
+      "from": "obj4",
+      "to": "obj1",
+      "alternatives": [
+        {
+          "from": "obj1",
+          "to": "obj1",
+          "delta": 4.208793865457579,
+          "margin": 0,
+          "originalTo": true
+        },
+        {
+          "from": "obj2",
+          "to": "obj1",
+          "delta": 17.415564114525594,
+          "margin": -16.88585657043069,
+          "originalTo": false
+        },
+        {
+          "from": "obj3",
+          "to": "obj1",
+          "delta": 6.893092342386467,
+          "margin": -5.415151797670326,
+          "originalTo": false
+        },
+        {
+          "from": "obj5",
+          "to": "obj1",
+          "delta": 14.226155745814566,
+          "margin": -10.593777117311689,
+          "originalTo": false
+        }
+      ]
+    },
+    {
+      "id": "transfer41-33-original",
+      "from": "obj5",
+      "to": "obj1",
+      "alternatives": [
+        {
+          "from": "obj1",
+          "to": "obj1",
+          "delta": 5.715626752837217,
+          "margin": 0,
+          "originalTo": true
+        },
+        {
+          "from": "obj2",
+          "to": "obj1",
+          "delta": 10.223838845074503,
+          "margin": -12.918567261605624,
+          "originalTo": false
+        },
+        {
+          "from": "obj3",
+          "to": "obj1",
+          "delta": 12.364253150318191,
+          "margin": -11.540195425016641,
+          "originalTo": false
+        },
+        {
+          "from": "obj4",
+          "to": "obj1",
+          "delta": 8.587402829483146,
+          "margin": -7.3602220988378235,
+          "originalTo": false
+        }
+      ]
+    },
+    {
+      "id": "transfer41-33-swapped",
+      "from": "obj5",
+      "to": "obj1",
+      "alternatives": [
+        {
+          "from": "obj1",
+          "to": "obj1",
+          "delta": 13.468010915788113,
+          "margin": 0,
+          "originalTo": true
+        },
+        {
+          "from": "obj2",
+          "to": "obj1",
+          "delta": 7.723960758828625,
+          "margin": -8.537767434001466,
+          "originalTo": false
+        },
+        {
+          "from": "obj3",
+          "to": "obj1",
+          "delta": 10.650008562512753,
+          "margin": -10.932801830847737,
+          "originalTo": false
+        },
+        {
+          "from": "obj4",
+          "to": "obj1",
+          "delta": 4.516802896852795,
+          "margin": -2.2384780165800464,
+          "originalTo": false
+        }
+      ]
+    },
+    {
+      "id": "transfer41-33-permuted",
+      "from": "obj4",
+      "to": "obj5",
+      "alternatives": [
+        {
+          "from": "obj1",
+          "to": "obj5",
+          "delta": 10.542821696940663,
+          "margin": -10.79315187905545,
+          "originalTo": false
+        },
+        {
+          "from": "obj2",
+          "to": "obj5",
+          "delta": 14.920956841957683,
+          "margin": -14.754179107853602,
+          "originalTo": false
+        },
+        {
+          "from": "obj3",
+          "to": "obj5",
+          "delta": 9.669643971264115,
+          "margin": -8.223471868221559,
+          "originalTo": false
+        },
+        {
+          "from": "obj5",
+          "to": "obj5",
+          "delta": 3.9794212300532195,
+          "margin": 0,
+          "originalTo": true
+        }
+      ]
+    },
+    {
+      "id": "transfer41-37-original",
+      "from": "obj2",
+      "to": "obj4",
+      "alternatives": [
+        {
+          "from": "obj1",
+          "to": "obj4",
+          "delta": 7.940777233974619,
+          "margin": 9.30258237214187,
+          "originalTo": false
+        },
+        {
+          "from": "obj3",
+          "to": "obj4",
+          "delta": 8.488492194974746,
+          "margin": -6.317458762969622,
+          "originalTo": false
+        },
+        {
+          "from": "obj4",
+          "to": "obj4",
+          "delta": 9.966570470048019,
+          "margin": 0,
+          "originalTo": true
+        },
+        {
+          "from": "obj5",
+          "to": "obj4",
+          "delta": 5.563848902085233,
+          "margin": 1.3405382685132992,
+          "originalTo": false
+        }
+      ]
+    },
+    {
+      "id": "transfer41-37-swapped",
+      "from": "obj2",
+      "to": "obj4",
+      "alternatives": [
+        {
+          "from": "obj1",
+          "to": "obj4",
+          "delta": 14.957662885855179,
+          "margin": -20.084614349806216,
+          "originalTo": false
+        },
+        {
+          "from": "obj3",
+          "to": "obj4",
+          "delta": 5.968750955792196,
+          "margin": -10.49756781490197,
+          "originalTo": false
+        },
+        {
+          "from": "obj4",
+          "to": "obj4",
+          "delta": 2.629438074699223,
+          "margin": 0,
+          "originalTo": true
+        },
+        {
+          "from": "obj5",
+          "to": "obj4",
+          "delta": 11.40347829255171,
+          "margin": -15.453001266053263,
+          "originalTo": false
+        }
+      ]
+    },
+    {
+      "id": "transfer41-37-permuted",
+      "from": "obj1",
+      "to": "obj3",
+      "alternatives": [
+        {
+          "from": "obj2",
+          "to": "obj3",
+          "delta": 13.096924108655458,
+          "margin": -15.978093675900098,
+          "originalTo": false
+        },
+        {
+          "from": "obj3",
+          "to": "obj3",
+          "delta": 6.3340735538982145,
+          "margin": 0,
+          "originalTo": true
+        },
+        {
+          "from": "obj4",
+          "to": "obj3",
+          "delta": 5.65197439271763,
+          "margin": -4.108084207478086,
+          "originalTo": false
+        },
+        {
+          "from": "obj5",
+          "to": "obj3",
+          "delta": 4.430727047830423,
+          "margin": -0.7462602572996957,
+          "originalTo": false
+        }
+      ]
+    },
+    {
+      "id": "transfer41-44-original",
+      "from": "obj4",
+      "to": "obj1",
+      "alternatives": [
+        {
+          "from": "obj1",
+          "to": "obj1",
+          "delta": 9.271332129168108,
+          "margin": 0,
+          "originalTo": true
+        },
+        {
+          "from": "obj2",
+          "to": "obj1",
+          "delta": 12.438217027581267,
+          "margin": -15.498875714815576,
+          "originalTo": false
+        },
+        {
+          "from": "obj3",
+          "to": "obj1",
+          "delta": 4.53822276069959,
+          "margin": 0.7553837675438615,
+          "originalTo": false
+        },
+        {
+          "from": "obj5",
+          "to": "obj1",
+          "delta": 6.787348849211579,
+          "margin": -3.028276835614058,
+          "originalTo": false
+        }
+      ]
+    },
+    {
+      "id": "transfer41-44-swapped",
+      "from": "obj4",
+      "to": "obj1",
+      "alternatives": [
+        {
+          "from": "obj1",
+          "to": "obj1",
+          "delta": 12.253229882909334,
+          "margin": 0,
+          "originalTo": true
+        },
+        {
+          "from": "obj2",
+          "to": "obj1",
+          "delta": 8.354727249729649,
+          "margin": -2.36593502232499,
+          "originalTo": false
+        },
+        {
+          "from": "obj3",
+          "to": "obj1",
+          "delta": 13.88424469879449,
+          "margin": -6.702336989373123,
+          "originalTo": false
+        },
+        {
+          "from": "obj5",
+          "to": "obj1",
+          "delta": 17.131845294057825,
+          "margin": -8.45876403874992,
+          "originalTo": false
+        }
+      ]
+    },
+    {
+      "id": "transfer41-44-permuted",
+      "from": "obj2",
+      "to": "obj4",
+      "alternatives": [
+        {
+          "from": "obj1",
+          "to": "obj4",
+          "delta": 7.781735308993781,
+          "margin": 3.330954030060262,
+          "originalTo": false
+        },
+        {
+          "from": "obj3",
+          "to": "obj4",
+          "delta": 6.008581219097671,
+          "margin": -1.6731615683369938,
+          "originalTo": false
+        },
+        {
+          "from": "obj4",
+          "to": "obj4",
+          "delta": 9.807484601798933,
+          "margin": 0,
+          "originalTo": true
+        },
+        {
+          "from": "obj5",
+          "to": "obj4",
+          "delta": 7.555806091865591,
+          "margin": -12.632918765663312,
+          "originalTo": false
+        }
+      ]
+    },
+    {
+      "id": "transfer41-46-original",
+      "from": "obj2",
+      "to": "obj3",
+      "alternatives": [
+        {
+          "from": "obj1",
+          "to": "obj2",
+          "delta": 10.40936934826911,
+          "margin": -7.265028451073476,
+          "originalTo": false
+        },
+        {
+          "from": "obj3",
+          "to": "obj3",
+          "delta": 9.408943542361087,
+          "margin": 0,
+          "originalTo": true
+        },
+        {
+          "from": "obj4",
+          "to": "obj3",
+          "delta": 8.853504058637164,
+          "margin": -3.631730078064031,
+          "originalTo": false
+        },
+        {
+          "from": "obj5",
+          "to": "obj2",
+          "delta": 13.869796903226671,
+          "margin": -10.737352298669087,
+          "originalTo": false
+        }
+      ]
+    },
+    {
+      "id": "transfer41-46-swapped",
+      "from": "obj2",
+      "to": "obj3",
+      "alternatives": [
+        {
+          "from": "obj1",
+          "to": "obj3",
+          "delta": 8.86510256925438,
+          "margin": 0.48506978297985626,
+          "originalTo": false
+        },
+        {
+          "from": "obj3",
+          "to": "obj3",
+          "delta": 3.2231226618612574,
+          "margin": 0,
+          "originalTo": true
+        },
+        {
+          "from": "obj4",
+          "to": "obj3",
+          "delta": 12.65059078289947,
+          "margin": -7.207926548212413,
+          "originalTo": false
+        },
+        {
+          "from": "obj5",
+          "to": "obj3",
+          "delta": 18.90876221454873,
+          "margin": -13.914407891511928,
+          "originalTo": false
+        }
+      ]
+    },
+    {
+      "id": "transfer41-46-permuted",
+      "from": "obj3",
+      "to": "obj4",
+      "alternatives": [
+        {
+          "from": "obj1",
+          "to": "obj4",
+          "delta": 10.654201903247902,
+          "margin": -7.140703265701667,
+          "originalTo": false
+        },
+        {
+          "from": "obj2",
+          "to": "obj4",
+          "delta": 12.54756050676017,
+          "margin": -11.590087008197585,
+          "originalTo": false
+        },
+        {
+          "from": "obj4",
+          "to": "obj4",
+          "delta": 7.742458669078928,
+          "margin": 0,
+          "originalTo": true
+        },
+        {
+          "from": "obj5",
+          "to": "obj4",
+          "delta": 8.180248925846207,
+          "margin": -3.6985543208522884,
+          "originalTo": false
+        }
+      ]
+    },
+    {
+      "id": "transfer41-48-original",
+      "from": "obj4",
+      "to": "obj1",
+      "alternatives": [
+        {
+          "from": "obj1",
+          "to": "obj1",
+          "delta": 2.7751281632816696,
+          "margin": 0,
+          "originalTo": true
+        },
+        {
+          "from": "obj2",
+          "to": "obj1",
+          "delta": 2.8958783320146555,
+          "margin": 1.2716264446156016,
+          "originalTo": false
+        },
+        {
+          "from": "obj3",
+          "to": "obj1",
+          "delta": 7.146681047129988,
+          "margin": -5.355128669451489,
+          "originalTo": false
+        },
+        {
+          "from": "obj5",
+          "to": "obj1",
+          "delta": 10.419614233084417,
+          "margin": -5.156569799929869,
+          "originalTo": false
+        }
+      ]
+    },
+    {
+      "id": "transfer41-48-swapped",
+      "from": "obj4",
+      "to": "obj1",
+      "alternatives": [
+        {
+          "from": "obj1",
+          "to": "obj1",
+          "delta": 3.2980106775071008,
+          "margin": 0,
+          "originalTo": true
+        },
+        {
+          "from": "obj2",
+          "to": "obj1",
+          "delta": 2.9441992245215207,
+          "margin": -3.720122325884965,
+          "originalTo": false
+        },
+        {
+          "from": "obj3",
+          "to": "obj1",
+          "delta": 8.949014684814692,
+          "margin": -13.341950499202554,
+          "originalTo": false
+        },
+        {
+          "from": "obj5",
+          "to": "obj1",
+          "delta": 8.736417442513442,
+          "margin": -12.89296676100087,
+          "originalTo": false
+        }
+      ]
+    },
+    {
+      "id": "transfer41-48-permuted",
+      "from": "obj2",
+      "to": "obj4",
+      "alternatives": [
+        {
+          "from": "obj1",
+          "to": "obj4",
+          "delta": 6.18227005599347,
+          "margin": 1.8790828469290872,
+          "originalTo": false
+        },
+        {
+          "from": "obj3",
+          "to": "obj4",
+          "delta": 10.00830971110613,
+          "margin": -6.324177029840357,
+          "originalTo": false
+        },
+        {
+          "from": "obj4",
+          "to": "obj4",
+          "delta": 5.2021781380894865,
+          "margin": 0,
+          "originalTo": true
+        },
+        {
+          "from": "obj5",
+          "to": "obj4",
+          "delta": 3.021833970399747,
+          "margin": 1.4763828577679696,
+          "originalTo": false
+        }
+      ]
+    },
+    {
+      "id": "transfer41-48-permuted",
+      "from": "obj5",
+      "to": "obj5",
+      "alternatives": [
+        {
+          "from": "obj1",
+          "to": "obj5",
+          "delta": 6.8746383460950256,
+          "margin": -9.953786370426972,
+          "originalTo": false
+        },
+        {
+          "from": "obj2",
+          "to": "obj5",
+          "delta": 12.154614804698753,
+          "margin": 3.1054768899045904,
+          "originalTo": false
+        },
+        {
+          "from": "obj3",
+          "to": "obj5",
+          "delta": 9.97992591491515,
+          "margin": -10.771703912710063,
+          "originalTo": false
+        },
+        {
+          "from": "obj4",
+          "to": "obj5",
+          "delta": 9.73249594421188,
+          "margin": -1.8218868616046677,
+          "originalTo": false
+        }
+      ]
+    }
+  ]
+}

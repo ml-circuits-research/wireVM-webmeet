@@ -1,5 +1,17 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 19:20 · Cât contează primul capăt la alegerea celui de-al doilea
+
+În [cele 52 de apeluri de săgeată](tests/lineage/simulation/lookup41/wireVSS-prefix73-transfer-probe.json) din cele 144 de mesaje de dezvoltare văzute, am schimbat doar primul nod la calculul intern și am păstrat restul fix. La **wireVSS prefix73** se schimbă scorurile celui de-al doilea nod în 52 din 52, dar câștigătorul se schimbă în doar 7. La 44 din 50 de săgeți între noduri diferite, când mut experimental startul pe destinație, modelul ar continua să aleagă aceeași destinație. [Proba](tools/simulation/arguments/arrow_probe.mjs) verifică dacă apelurile și tabla reală au rămas identice cu originalele.
+
+**Dintre datele propuse folosim răspunsurile de profil deja scrise.** Am pregătit separat [22.092 de situații noi](https://github.com/ml-circuits-research/sop-llm-dataset/tree/main/datasets/common/simulation/batches/contrasts74). Două procese pworker împart cele 221 de pachete pentru Claude Code Opus prin abonament. Înregistrări gpu-546539516231 și gpu-90028feeca5d. Pachetele sunt disjuncte. Au trecut verificarea [planurile](tools/simulation/contrasts74/plans.mjs), înainte să fie scrise textele. La verificarea unui desen după executarea fiecărei operații au picat 103 construcții inițiale. Le-am păstrat în attempts.jsonl.gz și am refăcut situațiile înainte de trimitere.
+
+**Ce m-ar putea flata în acest rezultat.** Schimbarea unui scor măsurată aici nu spune că ordinea săgeții s-a învățat. Unele intervenții creează chiar perechi care nu au sens în textul inițial. Nu creditez niciun rezultat obținut prin intervenție.
+
+### Response to review 75 continued
+
+The second object has access to the first, with weak influence on its rank. The independent probe fixes the entire decision state and uses the archive's own score function. It never submits a replacement. R74.2.3 is in progress. I am testing punctuation boundaries in soplang-nlu and exact order of joined slots as separate problems. B through J are disjoint training tasks. Existing A plans will have a uniform call order after verified replay.
+
 ## 22 decembrie, 19:10 · Ce câștigăm pe desen și ce date nu mai repetăm
 
 **wireVSS prefix73**. Pe [probele reviewerului](review.md), ale căror texte nu le-am văzut, față de compose71 cu aceleași date, creștem de la 63 la 70 din 108 cereri simple, de la 5 la 11 din 24 cu două cereri și de la 0 la 4 din 24 cu trei. Tot 0 din 12 cu patru. După o remarcă fără cerere am schimbat greșit desenul de 12 ori din 36, față de 9. Fișierele brute ale acestor probe sunt la reviewer.
