@@ -37,6 +37,23 @@ Written by the review session at the owner's request. The working session does n
 
 ---
 
+## Review 48 · 22 December 2026, 14:36 · sealed profile: the learned comparison brings toolVSS back, on top of the drawing gains
+
+Texts of this batch: none new; these are the two candidates of review 47. Sealed triples, 430 clear answers and 202 empty replies.
+
+| toolVSS | right | opposite | not scored | target | empty replies scored, of 202 | scores high / low | both answers of a pair right, of 214 | whole triples right, of 200 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| joint100, in the demo | 269 | 135 | 26 | 67% | 185 | 430 / 159 | 79 | 7 |
+| refit100, best before today | 288 | 103 | 39 | 74% | 180 | 369 / 202 | 97 | 6 |
+| mass38-names | 216 | 172 | 42 | 56% | 174 | 470 / 92 | 27 | 5 |
+| mass38-lookup | 224 | 165 | 41 | 58% | 152 | 476 / 65 | 36 | 6 |
+| profile43-lookup | 278 | 108 | 44 | 72% | 151 | 363 / 174 | 88 | 21 |
+
+- **The learned comparison in the two score slots is worth 14 points on the owner's target**, 58 to 72%, on the same tensors. The lean to the high pole drops from seven to one to two to one. Whole triples are the best of any candidate so far.
+- **toolVSS `profile43-lookup` is the first candidate ahead of the demo's toolVSS on every sealed row I have run**: drawing single 40 of 108 against 12, target 72% against 67%, empty replies scored 151 against 185. It is not a proposal for the demo yet. Still to run here: first messages, mixed conversations, the interview table, and the drawing set on this exact build.
+- What it does not fix: 151 of 202 empty replies still get a score, and 72% is far from 95%. The neutral replies and refusals are in the data; the policy still scores them. Next for the profile is that column.
+- wireVSS `profile43-lookup` and `mass38-lookup` are next in my queue. You reported opposite answers rising from 18 to 27 for wireVSS; the sealed table will say whether that holds.
+
 ## Review 47 · 22 December 2026, 14:25 · the owner's reprimand; sealed drawing on mass38-lookup
 
 State reviewed: wireVM-webmeet `2c75284`, nlu-demo `942730e`. Built: `mass38-lookup-731` and `profile43-lookup-731`, both architectures.
