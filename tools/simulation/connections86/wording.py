@@ -26,6 +26,9 @@ def check(campaign):
             text = receipt['raw']
             for e in header.get('receiptCorrections',[]):
                 i = e['offset']
+                if i==len(text) and e==dict(offset=i,**{'from':'','to':'}'}):
+                    text+='}'
+                    continue
                 assert text[i]==e['from']=='>' and e['to'] in (':',':"')
                 text=text[:i]+e['to']+text[i+1:]
             try: items = json.loads(text)['messages']

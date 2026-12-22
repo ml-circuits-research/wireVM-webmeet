@@ -179,40 +179,8 @@ async function replay(row,say){
   }
   row.accepted=true
 }
-// A writer attached a literal numeric correction to a quoted JSON field.
-// Keep its receipt verbatim. No writer output is ever evaluated as code.
-export function recoverAnswer(receipt,ids){
-  const direct=answer(receipt,ids)
-  if(direct.items.length||!receipt.raw||receipt.subtype!=='success')return direct
-  // Repair a JSON delimiter only when the parser identifies this exact
-  // location outside the quoted value. Keep the original receipt immutable.
-  let draft=receipt.raw
-  const delimiters=[]
-  while(delimiters.length<ids.length){
-    try{JSON.parse(draft);break}catch(e){
-      const offset=Number(e.message.match(/position (\d+)/)?.[1])
-      if(draft.slice(offset-5,offset+1)!=='"say">')break
-      const to=draft[offset+1]==='"'?':':':"'
-      draft=draft.slice(0,offset)+to+draft.slice(offset+1)
-      delimiters.push({offset,from:'>',to})
-    }
-  }
-  if(delimiters.length){
-    const fixed=answer({...receipt,raw:draft},ids)
-    if(fixed.items.length)return {...fixed,edits:delimiters}
-  }
-  const edits=[]
-  const raw=receipt.raw.replace(/"say":("(?:[^"\\]|\\.)*")\.replace\("(\d+)","(\d+)"\)/g,
-    (source,quoted,from,to)=>{
-      const value=JSON.parse(quoted)
-      if(value.split(from).length!==2)return source
-      edits.push({from,to})
-      return '"say":'+JSON.stringify(value.replace(from,to))
-    })
-  if(!edits.length)return direct
-  const fixed=answer({...receipt,raw},ids)
-  return fixed.items.length?{...fixed,edits}:direct
-}
+import {recoverAnswer} from '../author38/recover.mjs'
+export {recoverAnswer}
 async function processGroup(slug,sourceHash,items,inherit=true,edits){
   const path=join(out,slug)
   let previous,old
