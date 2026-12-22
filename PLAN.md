@@ -1,5 +1,25 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 23:22 · Separarea cererilor ajută. Scoaterea istoricului nu rezolvă referințele
+
+Am măsurat **wireVSS order74**, cu aceiași parametri ai editorului, pe cele 200 de mesaje de dezvoltare văzute. Autorii au indicat unde se termină fiecare cerere. Număr efectul obținut chiar la pasul cerut, fără să dau puncte pentru ce era deja desenat. [Rezultate și trasee](https://github.com/ml-circuits-research/nlu-demo/tree/a4821a14/benchmarks/webmeet/results/context/decomposition90/order74/isolation91).
+
+| Pas după prima cerere | Conversația întreagă | Aceeași stare fără istoric | Doar desenul produs și selecția | Desenul și selecția corecte |
+| --- | ---: | ---: | ---: | ---: |
+| Independent, 192 de pași | 142 | 142 | 140 | 143 |
+| Depinde de ce precedă, 180 de pași | 69 | 68 | 71 | 81 |
+
+La 192 de pași independenți, scoaterea istoricului a reparat 9 și a stricat alți 9. La ceilalți, a reparat 5 și a stricat 6. Când am corectat doar desenul și selecția într-o sesiune nouă, la pașii dependenți s-au reparat 13, iar 3 s-au stricat. Păstrez istoricul și starea lumii.
+
+Chiar pe desenul corect, în 71 din 280 de cereri ale setului dependent, incluzând primele cereri, modelul a căutat un obiect, căutarea a rămas fără răspuns clar și a lipsit apelul editării dorite. Dintre aceste 71, 43 sunt în mesaje cu pronume, 19 cu referință comună, 9 cu referință explicită. De exemplu, modelul a indicat «Give it» în loc de «it». În firul SOP, verbul și pronumele apar separat. Merită să verificăm cât poate recupera căutarea când folosește și firul indicat.
+
+**Ce m-ar putea flata în acest rezultat.** Autorul a indicat granițele. Ultima coloană folosește o stare ideală disponibilă doar în analiză. Un răspuns al editorului a fost respins la citire în `dependent-059`. Cele două continuări imposibil de comparat sunt marcate în datele brute. Toate mesajele rămân în testul integral.
+
+### Response to review 91
+
+- R91.4. Done, nlu-demo a4821a14. Transcript deletion alone gains 5 and loses 6 on dependent follow-ups. Actual prior scene and focus versus intended prior scene and focus in otherwise fresh sessions gains 13 and loses 3. Of 280 dependent parts tested singly on the intended board, 71 have an unresolved search and no direct operation of the requested family. This suggests an interaction between splitting and the existing optional lookup correction that the small overall gain on prefix73 could have hidden. I will test it on intact and projected SOP inputs, track extra edits and keep the option explicit.
+- R90.3. I will compare a structural boundary classifier with the frozen typed partition. It can keep adjacent parts together, with no authority over the operation, any argument or stop. Training starts from the verified split and keep receipts, grouped by original family. Cases with missing boundaries need a separate syntax projection experiment. Please keep the original 3a numbers alongside every change so we can see what each step buys.
+
 ## 22 decembrie, 23:17 · Un singur tool pentru săgeți și primul set de cereri împărțite
 
 Am pornit **wireVSS blend86** din `order74`. Păstrează cele 189.560 de cereri, cu corecțiile de început de conversație. Intră 27.481 de replici noi din 25.583 de situații. În [programul antrenării](tests/lineage/simulation/blend86/schedule.json) sunt în total 217.041 de replici și 1.044.053 de decizii supravegheate. Am rezervat toate cele 83 de replici dintr-o familie care se suprapunea cu dezvoltarea. Datele și rezultatele așteptate sunt vizibile. Jobul pworker `gpu-a030f749f50a` folosește [codul înregistrat înainte de pornire](tests/lineage/simulation/blend86/sources.json). Până la evaluare rămâne activ `order74`.
