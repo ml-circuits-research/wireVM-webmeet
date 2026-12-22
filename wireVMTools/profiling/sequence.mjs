@@ -62,7 +62,7 @@ function previousReply(inputs,index){
     wire(scoped(w.id),w.type,...w.slots.map(([k,t,v])=>t==='ref'?ref(k,scoped(v)):[k,t,v])))
 }
 
-export async function interviewPolicy(runtime,settings,{available=settings.bank,conversation=true,positions=runtime.lib.config.positions}={}){
+export async function interviewPolicy(runtime,settings,{available=settings.bank,conversation=true,positions=runtime.lib.config.positions,windowSize=positions}={}){
   const {lib,host,tools:registry}=runtime
   require(!runtime.decorate&&lib.config.ops.length===67,'Expected original typed editor')
   const tools=interviewTools(settings,available)
@@ -72,6 +72,7 @@ export async function interviewPolicy(runtime,settings,{available=settings.bank,
   // At least a call wire and a decision are added per step. The visible window
   // bounds this loop even if a policy never chooses STOP.
   require(Number.isSafeInteger(positions)&&positions>0,'Invalid position count')
+  require(Number.isSafeInteger(windowSize)&&windowSize>=1&&windowSize<=positions,'Invalid context size')
   config.positions=positions
   config.limit=positions
   config.workingWires=Math.max(host.workingWires,positions+catalog.size)
@@ -93,7 +94,8 @@ export async function interviewPolicy(runtime,settings,{available=settings.bank,
     const now=conversation?open.flatMap(q=>questions(world,q)):[]
     const past=state.interviewHistory??[]
     const blocks=[]
-    let remaining=positions-1-base.state.length-base.inputs.length-base.markers.length-current.length-now.length-live.length
+    let remaining=windowSize-1-base.state.length-base.inputs.length-base.markers.length-current.length-now.length-live.length
+    if(windowSize<positions&&remaining<0)throw Error('Current state and input exceed the selected context size.')
     if(conversation)for(let i=past.length-1;i>=0;i--){
       if(past[i].length>remaining)break
       blocks.unshift(past[i])
@@ -107,7 +109,7 @@ export async function interviewPolicy(runtime,settings,{available=settings.bank,
     let count=0,baseUsed=false,ended=false
     function capacity(){
       require(mem.size<=config.workingWires,'Working memory exceeded')
-      require(mem.size-catalog.size+count+1<=positions,'Position budget exceeded')
+      require(mem.size-catalog.size+count+1<=windowSize,'Position budget exceeded')
     }
     function publish(w){
       require(!mem.has(w.id),'Duplicate output '+w.id)

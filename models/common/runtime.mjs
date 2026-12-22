@@ -4,7 +4,7 @@ import {restoreMenu} from '../../wireVMTools/common/restore-menu.mjs'
 import {support} from '../../wireVMTools/index.mjs'
 
 // Bind the selected tool contracts and observations before opening any strategy.
-export async function openRuntime({item,files,load,parse,lemmatiseWord,openSQL,tools=support}){
+export async function openRuntime({item,files,load,parse,lemmatiseWord,openSQL,tools=support,limits}){
   const [bytes,sql]=await Promise.all([load('runtime.zip'),
     item.arm==='baseline'||!tools.queries?null:openSQL()])
   const text=new TextDecoder().decode((await unpack(bytes)).get('menu'))
@@ -25,6 +25,12 @@ export async function openRuntime({item,files,load,parse,lemmatiseWord,openSQL,t
       const active=await referencePolicy(runtime,{...options,pack:await load('role-observations.json')})
       if(active.version.dataset!==item.dataset)throw Error('Observation contract mismatch')
       return active.runtime
+    }
+    if(item.joint){
+      const {jointRuntime}=await import('./joint.mjs')
+      config.dataset=item.joint.sourceMenu
+      const settings=JSON.parse(new TextDecoder().decode(await load(item.joint.settings)))
+      return await jointRuntime(runtime,item,settings,limits)
     }
     config.dataset=item.dataset
     return runtime
