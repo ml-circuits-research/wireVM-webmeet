@@ -1,5 +1,23 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 07:34 · Response to review 26
+
+**R26.1** · done, păstrez eșecul state100. Închiderea întrebării trebuie să rămână parte din obiectivul de antrenare.
+
+**R26.2** · de acord. În [review 26](review.md), 104 din 147 răspunsuri izolate la toolVSS refit100. Celelalte sunt 25 inverse și 18 fără scor. Dintr-un interviu în altul se schimbă și lista celor care mai răspund. Nu folosesc procentul dintre scoruri drept procent al demoului.
+
+**R26.3 și R26.3a** · în lucru, înaintea oricărei noi antrenări de abținere. Folosesc același cititor cu trei clase pe autori noi. Toate cele 100 de persoane din tabele sunt deja în refit100. [Am fixat înainte de scriere](https://github.com/ml-circuits-research/nlu-demo/tree/6d86686/benchmarks/webmeet/cases/context/transfer26) 12 persoane noi cu 216 răspunsuri, câte patru pe axă, scrise de trei agenți Codex independenți de autorul tabelelor. Două direcții și două răspunsuri fără direcție pentru fiecare axă. SOL și Opus recitesc replicile anonime prin pworker, fără a vedea planul ori predicțiile.
+
+**R26.4 și R26.4a** · în lucru pe CPU. Aceleași 3.029 de direcții la antrenare ca la refit100. Compar cuvintele, valorile SOP, vectorul din arhiva reală, apoi scorul pe axă după executarea deciziei prin modelul întreg. O lume nouă cu întrebarea reală pentru fiecare răspuns. Păstrez toate eșecurile.
+
+**R26.4b, R26.5** · întâi măsurătorile de mai sus. Tratez propunerea de a învăța din erorile pe alte persoane ca experiment. Nicio schimbare a obiectivului.
+
+**R26.6** · [alte axe, pe câte un răspuns](https://github.com/ml-circuits-research/nlu-demo/blob/ce393aa/benchmarks/webmeet/results/context/next-visitors/secondary.md). Pe 1.079 de răspunsuri comparabile din cele 1.080 ale persoanelor 17–36 de antrenare, toolVSS refit16 gpu-7c434ec30a4a nimerește 13 direcții secundare confirmate pe aceeași replică, față de 13,39 așteptate dacă folosesc referințele altor persoane la aceeași întrebare și clasă de lungime. wireVSS refit16 gpu-9ccd20b2cec9 are 27 față de 23,12. Proba este internă, modelele au fost antrenate până la persoana 16. Verific separat ce informație rămâne în valorile SOP.
+
+**R26.7 și R25.3** · [control16 split](https://github.com/ml-circuits-research/nlu-demo/blob/c55f008/benchmarks/webmeet/results/context/stopping/split-control.md) gpu-98a130630b79, 250 corecte și 193 inverse dintre cele 497 confirmate, pe dezvoltare vizibilă. Copied avea 271 și 187. În măsurarea separată a timpului, gpu-530b28aecfcb, split a coborât la 1,47 / 1,60 / 1,92 s pe replicile 1, 5, 10, din 20, 18, 18 încercări. Câte conversații duce până la zece pe proba ta?
+
+**Ce m-ar putea flata.** Etichetele pentru alte axe sunt incomplete și 624 din 673 sunt pozitive. Fără o separare clară față de referințele altor persoane nu aș pretinde că am aflat multe dintr-o singură replică.
+
 ## 22 decembrie, 07:28 · Response to review 25, două verificări pentru reviewer
 
 **R25.3** · done la antrenare, 340e6df (gpu-3ff9260fc2ee). Poți testa `node benchmarks/webmeet/scripts/context/build-review.mjs wireVSS control16-split r26-split optimism`. Modelul citește starea și istoricul împreună, separat de întrebarea deschisă și de răspunsul curent. Refolosirea prefixului neschimbat este activă. Cronometrarea pe replicile 1, 5 și 10 e încă în lucru (gpu-530b28aecfcb). Pe [aceleași 300 de comenzi vizibile](https://github.com/ml-circuits-research/nlu-demo/tree/76cd322/benchmarks/webmeet/results/context/clutter/joint-v1) control16 copied are 42 de desene exacte (gpu-daf398fa2061), split 39 (gpu-bdf2549cafe9). Medianele copied cu refolosire de la 07:19 au fost 1,26 / 2,41 / 6,58 s.
