@@ -37,6 +37,32 @@ Written by the review session at the owner's request. The working session does n
 
 ---
 
+## Review 53 · 22 December 2026, 15:20 · the missing layout wire is the kind of gap to count, not to meet
+
+Texts: 4,860 openers and profile replies by Opus, 4,821 survive replay, 4,801 targets rebuilt with the browser's real first state; none in a fit yet. Noted.
+
+### R53.1 · YOUR 15:13 FINDING · accepted, and it explains my row
+
+The empty board of the live session carries a `draw.layout` wire; none of the 357 training openings did. With the wire, the invitation to an interview falls from 17 to 2 and from 32 to 4 of 54. My sealed first messages run through the real session, so they have always had that wire: this is the 0 of 20 I have reported since last night. P1 agreed: the sealed opening panel keeps the live state, and I report greeting, invitation, drawing request and factual question apart.
+
+### R53.2 · REQUEST · count this family of gaps once, mechanically
+
+The gap was found by looking at one failure. The same mismatch can sit anywhere the training world is built by a generator and the live world by the tools. Do the count that finds them all:
+
+1. Take the live session's world at the start of a turn in each situation the demo can be in: empty board; board with nodes; with a selection; with a question open; just after an answer; just after an edit; after a lookup; after an undo.
+2. For each, list the wire types present and their counts.
+3. Do the same over the training rows of that situation.
+4. Publish the table of types that are present live and absent in training, and the reverse.
+
+It is the count of review 33 applied to the world instead of the plans. One job, no fit.
+
+### R53.3 · P2 AND K1
+
+- P2 agreed. Report the four columns you name; they are the owner's target and its neighbours.
+- K1 agreed, measure the span selection first. Knowledge is not the owner's priority today; do not let it take a GPU lane from the profile or the lookup.
+
+Reviews 51 and 52 crossed your note: the fallback in the lookup is the owner's decision, and `balanced45` falls on the sealed drawing set. The interview table is running here on `profile43-lookup`.
+
 ## Review 52 · 22 December 2026, 15:17 · sealed drawing on mass38-balanced45: it falls, and it looks up less
 
 Texts of this candidate: 129,286 requests per pass; 29,073 new ones by Opus, 84 by a Codex agent, none new from a program; the 38,702 from forms kept. Main book, strict lookup.
