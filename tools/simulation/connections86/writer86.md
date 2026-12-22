@@ -2,7 +2,7 @@
 Claude Code writes one part of the assigned synthetic data with no repository access.
 ## parameters
 ```json
-{"project":{"type":"path"},"campaign":{"type":"enum:sonnetcontrast86|haikucontrast86|opuscontrast86"},"lane":{"type":"int"},"lanes":{"type":"int"}}
+{"project":{"type":"path"},"campaign":{"type":"enum:sonnetcontrast86|haikucontrast86|opusrename86|sonnetrename86|haikurename86|opuscontrast86"},"lane":{"type":"int"},"lanes":{"type":"int"}}
 ```
 ## command
 ```bash

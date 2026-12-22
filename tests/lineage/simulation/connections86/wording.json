@@ -1,0 +1,421 @@
+{
+  "replay": "2723db98f7a129eb36b18ea49e7967fcb4f43102f90fd2d09173677403c63a9a",
+  "assignments": "32935996a98789c3e764086ae076218936d6842ee56de0eeb1a2d97122e01417",
+  "groups": {
+    "claude-haiku-5-5": {
+      "authored": {
+        "assigned": 4000,
+        "withWording": 4000,
+        "distinct": 4000,
+        "firstTwoWords": 2421,
+        "mostFrequent": [
+          [
+            "can you",
+            79
+          ],
+          [
+            "the selected",
+            62
+          ],
+          [
+            "what does",
+            52
+          ],
+          [
+            "the selection",
+            49
+          ],
+          [
+            "this one",
+            45
+          ],
+          [
+            "what's the",
+            43
+          ],
+          [
+            "i want",
+            41
+          ],
+          [
+            "the same",
+            41
+          ],
+          [
+            "that one",
+            36
+          ],
+          [
+            "what is",
+            30
+          ],
+          [
+            "connect the",
+            24
+          ],
+          [
+            "show me",
+            20
+          ],
+          [
+            "it should",
+            18
+          ],
+          [
+            "quick one",
+            15
+          ],
+          [
+            "pull up",
+            14
+          ]
+        ]
+      },
+      "replayed": {
+        "assigned": 3876,
+        "withWording": 3876,
+        "distinct": 3876,
+        "firstTwoWords": 2359,
+        "mostFrequent": [
+          [
+            "can you",
+            76
+          ],
+          [
+            "the selected",
+            62
+          ],
+          [
+            "what does",
+            49
+          ],
+          [
+            "the selection",
+            48
+          ],
+          [
+            "this one",
+            45
+          ],
+          [
+            "what's the",
+            43
+          ],
+          [
+            "the same",
+            40
+          ],
+          [
+            "i want",
+            38
+          ],
+          [
+            "that one",
+            36
+          ],
+          [
+            "what is",
+            25
+          ],
+          [
+            "connect the",
+            24
+          ],
+          [
+            "show me",
+            20
+          ],
+          [
+            "it should",
+            17
+          ],
+          [
+            "quick one",
+            15
+          ],
+          [
+            "fix the",
+            13
+          ]
+        ]
+      }
+    },
+    "claude-opus-5-5": {
+      "authored": {
+        "assigned": 4000,
+        "withWording": 4000,
+        "distinct": 4000,
+        "firstTwoWords": 2587,
+        "mostFrequent": [
+          [
+            "this one",
+            49
+          ],
+          [
+            "the selected",
+            46
+          ],
+          [
+            "show me",
+            43
+          ],
+          [
+            "what's on",
+            41
+          ],
+          [
+            "tell me",
+            40
+          ],
+          [
+            "that one",
+            39
+          ],
+          [
+            "i want",
+            38
+          ],
+          [
+            "can you",
+            36
+          ],
+          [
+            "the selection",
+            35
+          ],
+          [
+            "there's no",
+            31
+          ],
+          [
+            "what does",
+            23
+          ],
+          [
+            "what's linked",
+            22
+          ],
+          [
+            "i'd like",
+            22
+          ],
+          [
+            "since the",
+            22
+          ],
+          [
+            "arrow from",
+            21
+          ]
+        ]
+      },
+      "replayed": {
+        "assigned": 3880,
+        "withWording": 3880,
+        "distinct": 3880,
+        "firstTwoWords": 2516,
+        "mostFrequent": [
+          [
+            "this one",
+            48
+          ],
+          [
+            "the selected",
+            46
+          ],
+          [
+            "show me",
+            42
+          ],
+          [
+            "what's on",
+            41
+          ],
+          [
+            "tell me",
+            40
+          ],
+          [
+            "that one",
+            39
+          ],
+          [
+            "i want",
+            37
+          ],
+          [
+            "can you",
+            36
+          ],
+          [
+            "the selection",
+            34
+          ],
+          [
+            "there's no",
+            31
+          ],
+          [
+            "what does",
+            23
+          ],
+          [
+            "what's linked",
+            22
+          ],
+          [
+            "i'd like",
+            22
+          ],
+          [
+            "since the",
+            21
+          ],
+          [
+            "arrow from",
+            20
+          ]
+        ]
+      }
+    },
+    "claude-sonnet-5-5": {
+      "authored": {
+        "assigned": 4000,
+        "withWording": 3981,
+        "distinct": 3981,
+        "firstTwoWords": 2525,
+        "mostFrequent": [
+          [
+            "what does",
+            85
+          ],
+          [
+            "what is",
+            46
+          ],
+          [
+            "add an",
+            44
+          ],
+          [
+            "tell me",
+            42
+          ],
+          [
+            "i want",
+            42
+          ],
+          [
+            "the selected",
+            40
+          ],
+          [
+            "there's no",
+            31
+          ],
+          [
+            "fix the",
+            30
+          ],
+          [
+            "draw an",
+            30
+          ],
+          [
+            "for the",
+            30
+          ],
+          [
+            "arrow from",
+            26
+          ],
+          [
+            "what's connected",
+            25
+          ],
+          [
+            "i'd like",
+            24
+          ],
+          [
+            "after the",
+            23
+          ],
+          [
+            "what's linked",
+            23
+          ]
+        ]
+      },
+      "replayed": {
+        "assigned": 3876,
+        "withWording": 3876,
+        "distinct": 3876,
+        "firstTwoWords": 2462,
+        "mostFrequent": [
+          [
+            "what does",
+            85
+          ],
+          [
+            "what is",
+            46
+          ],
+          [
+            "add an",
+            44
+          ],
+          [
+            "tell me",
+            42
+          ],
+          [
+            "i want",
+            42
+          ],
+          [
+            "the selected",
+            40
+          ],
+          [
+            "there's no",
+            31
+          ],
+          [
+            "draw an",
+            30
+          ],
+          [
+            "for the",
+            30
+          ],
+          [
+            "fix the",
+            29
+          ],
+          [
+            "what's connected",
+            25
+          ],
+          [
+            "arrow from",
+            24
+          ],
+          [
+            "i'd like",
+            24
+          ],
+          [
+            "after the",
+            22
+          ],
+          [
+            "what's linked",
+            22
+          ]
+        ]
+      }
+    }
+  },
+  "wording": "a812330e5696f381e4a97534820c0b06cbea81fc849c4710d7b5f28b9cb6fe0f"
+}

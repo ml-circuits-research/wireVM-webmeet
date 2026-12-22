@@ -1,0 +1,157 @@
+{
+  "entryauthor49": {
+    "archive": "52c63a601bedf9abf854cc5df86ecabebbbba94a44f8a1b718cada7280b1fcb8",
+    "assigned": 1080,
+    "exactTextMatches": 969,
+    "idDigest": "d53fc4207a33cdab6837690b163cb1c624acb6fdd10df3ecbda9f2496db94e6f",
+    "intents": {
+      "greet": 448,
+      "interview": 521
+    },
+    "job": "gpu-6f02f65018bd",
+    "jobManifest": "43bf47d9279117dd4116c544a76ac52dc61cca17182e997820d38cb48ed08ecb",
+    "model": "claude-opus-5-5",
+    "packets": [
+      {
+        "index": 0,
+        "receipt": "071b39b4a70c57ba2ea172ec0e1d0722f452c85ff68d7f0aba8a62636bac60a3",
+        "request": "6a3bf3d69a01c11db78a7c2f9c732aba58f884e2440959bc61bf8e777f264412",
+        "selected": 98,
+        "sent": 100
+      },
+      {
+        "index": 1,
+        "receipt": "ac5761e305d569b5e3c19d2eb36297b4cdf09537d9df1fb9caea9ed0aa226f50",
+        "request": "d671cfba62898d1e6b3b90219d333792f606f921f4601d61912e6193cc0721c6",
+        "selected": 94,
+        "sent": 100
+      },
+      {
+        "index": 2,
+        "receipt": "5270c816edeee70e79778788216c0cb0da53d1ddccd37aaeb52852cb2e542600",
+        "request": "b7957f5370015681e3d1c5c83f86fac20e0f76742a3a40866bb76a4f2378c6a9",
+        "selected": 91,
+        "sent": 100
+      },
+      {
+        "index": 3,
+        "receipt": "e0f76ef103e93f96ca33448ff505a093bae5c0a5de353bd0945c41b5fa487586",
+        "request": "abdfde6d1094ae2bc63b8aa74e5732c17ccc45d9993183ae768ab64ad6e9fb61",
+        "selected": 92,
+        "sent": 100
+      },
+      {
+        "index": 4,
+        "receipt": "84fdff24f5b4b2779d3ec83e66c8ff84db6a4cf10a323ee7cfa073b7c29e4730",
+        "request": "2f90f1e1fb6e731700a5c48109d3539bfb14bf6703cdb33f6e287e466c4a213b",
+        "selected": 83,
+        "sent": 100
+      },
+      {
+        "index": 5,
+        "receipt": "617c9c4e806795e339c52d85511ce212d4fafe3c1afff66ccfe79f95f7cef27f",
+        "request": "80e62e3adf724e78b76d61d1f919e64954fc5a4bb18f6dc2375b8b76e25bc199",
+        "selected": 90,
+        "sent": 100
+      },
+      {
+        "index": 6,
+        "receipt": "3590511e58f55d00f344bf1eebd19b61a7197302478fa9b50fa8b2962d79656a",
+        "request": "69ac6bb838b04e6f415a0ffc500cd66eedc79755bf288ef342c4bfdc34afc484",
+        "selected": 90,
+        "sent": 100
+      },
+      {
+        "index": 7,
+        "receipt": "141664ee631f8be8e30057a564b99f7a8204bd905690ca411c84f96d6c905fbe",
+        "request": "406bf1640e0f88cf8be89d76653537896b2f25f9463e5412a90f097599bbd332",
+        "selected": 88,
+        "sent": 100
+      },
+      {
+        "index": 8,
+        "receipt": "fd55b8a0bc692c256236d873c45802008442dd04060b271f85ad6136251b68b1",
+        "request": "09c41f2d40fd88efb5267eda3eb82e442e494df40d807a65db56733a96ac0db5",
+        "selected": 86,
+        "sent": 100
+      },
+      {
+        "index": 9,
+        "receipt": "d1aded1a35aa0a723dd2bb6acb3c986f05092d08c1108a635060ba715dc43f6c",
+        "request": "dcce78ed1533df64ee42cd45412c9e3769f008acd84a018534cef51a0ea76523",
+        "selected": 86,
+        "sent": 100
+      },
+      {
+        "index": 10,
+        "receipt": "6e8a4d2d2520ae9881e161d590229dea81d63dc780f1e4829881ded309bd6ecc",
+        "request": "b3b0ec43cce440b1f1a04d9aa82cc80d9943b9360deb72e4663c8ff145bfc5c2",
+        "selected": 71,
+        "sent": 80
+      }
+    ],
+    "provider": "claude-code",
+    "requests": "4edca94410de1eea1a7bdf4d6a7ba1370158c174a56cbcaebf6e026dfb140ba9",
+    "retained": 969
+  },
+  "schedule": "deb26762fbb8d66c347a1ee55dce38dfef3a7fc18e1e5579d3ced4a9cedba302",
+  "sources38": {
+    "archive": "bdefc28fcb80d0e1e5916ecf631da67f8dd9b883782303a9921a85c73b9d689a",
+    "assigned": 120,
+    "exactTextMatches": 118,
+    "idDigest": "9c45d2f8f9f1a537ad1fca913a82c760dffc118066e4f7c2e8700a00c6684426",
+    "intents": {
+      "knowledge": 118
+    },
+    "job": "gpu-41910b3195f2",
+    "jobManifest": "98afb84df0b83250b1db15c1d4e103bed12fa60b9308584410b26ec82eb86d59",
+    "model": "claude-opus-5-5",
+    "packets": [
+      {
+        "index": 0,
+        "receipt": "ba02c809e49bf4ca75530f8ea91511cb8cdfaeef9638b1cd8569b3c39b9110c1",
+        "request": "be11f87f1088ed82e1a3cb24cadbcea7dfb9e344be6200ce6e33e270015ebcde",
+        "selected": 20,
+        "sent": 20
+      },
+      {
+        "index": 1,
+        "receipt": "9ee9d8f66fda85046e8c2a2f7326de653af8792b4f06cf7266876e1cce462144",
+        "request": "79c4038c93265149a50dfd19c683ecd27e158acbeb9ab2dca91583de4ec95605",
+        "selected": 20,
+        "sent": 20
+      },
+      {
+        "index": 2,
+        "receipt": "5fbc3735f668dbb86703e309327d7121c27934999c7f007dfc58666d9701d2dc",
+        "request": "82a0eb93d43887dd9b6906e9bf07772069cacd2daa0fb3d7db106d9ffd18ad2d",
+        "selected": 19,
+        "sent": 20
+      },
+      {
+        "index": 3,
+        "receipt": "28d6c93f4bd0383065559a4664b5b338ad39756441a21ad5b95a7ea13e73025d",
+        "request": "c80378f837ed19e96bf84351922c5987007805ca7fc2c7ffc6e39c0a9e492e97",
+        "selected": 19,
+        "sent": 20
+      },
+      {
+        "index": 4,
+        "receipt": "9d13963eda1ac22853b15b94aa7cab06dc2a8db7b7bf172f82e162a1cda02f4a",
+        "request": "239234226da0de91129f73d94d262303a1a2a135940fdb675c87c84a4a5b4454",
+        "selected": 20,
+        "sent": 20
+      },
+      {
+        "index": 5,
+        "receipt": "c766229bd63cf49ac90c9a542e67ebf6d1cf4cf3fbd87c6ebe38754b481be895",
+        "request": "5c0b97fb86f1723a60b53b40ceb22b284e2cbbf13c45e1fa10b8f4a4619679e1",
+        "selected": 20,
+        "sent": 20
+      }
+    ],
+    "provider": "claude-code",
+    "requests": "cafe42d8810240c0d3008c2f9a8d3f8dfbbdfde785afc32928c33e9b44ed6391",
+    "retained": 118
+  }
+}

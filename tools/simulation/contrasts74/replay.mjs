@@ -301,7 +301,7 @@ try{
       assert.deepEqual(receipt.ids,packet.ids)
       if(i<lock.fixed)assert.equal(digest(receipt),lock.receipts[i])
       else assert.equal(claim.group,i)
-      const valid=receipt.code===0&&receipt.num_turns===1&&receipt.model?.includes(campaign.split('contrast')[0])
+      const valid=receipt.code===0&&receipt.num_turns===1&&receipt.model?.includes(campaign.split(source==='renames86'?'rename':'contrast')[0])
       const {items,edits}=valid?recoverAnswer(receipt,packet.ids):{items:[]}
       await processGroup('contrast-'+i,digest(receipt),packet.ids.map((id,j)=>({
         id,writer:receipt.model??campaign,say:items[j]?.say})),i<lock.fixed,edits)
