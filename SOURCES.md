@@ -53,6 +53,10 @@ The same owner-approved Claude Code subscription via pworker supplies fictional 
 
 The owner authorized multiple writers on the same fictional plans. For composition60 use Opus, Sonnet and Haiku through the installed Claude Code subscription as pworker jobs. Use the registered pworker upstreams openai-sol, openai-terra and openai-luna without fallback. Log the actual model and attempt, including failures. Each writer gets just the writing brief and ordered edits on synthetic labels. A separate brief is reserved for each writer on disjoint development boards. No writer grades either VSS policy, supplies a runtime answer, or receives independent review cases.
 
+### Drawing in the middle of an interview, review 70
+
+The same six registered pworker writers receive a real tool question, a fictional response direction, a writing brief and one or two changes to a synthetic board. No real profile or visitor message is sent. Claude uses the subscription command. Other writers use their named upstreams without fallback. No author judges the result. Numeric self-ratings are assigned separately from inferences. Retain both sources and their identities.
+
 ### Browser checks
 
 The existing nlu-demo test harness imports the installed Playwright Core dependency from external-data/wirevm/browser-tools/node_modules/playwright-core and drives system Chromium. These are test tools only. The files under test come from nlu-demo/docs or the published Pages release. No outside model, data, fixture or code from sop-wireVM enters the demo.

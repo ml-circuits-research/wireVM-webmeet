@@ -5,6 +5,13 @@
   "pins": "common/training/sources.json",
   "base": "sop-llm-dataset/datasets/common/assistant/editor-circuits-v1",
   "simulation": {
+    "mixed72": {
+      "unit": "Complete board, question and response assignment before writer selection.",
+      "root": "sop-llm-dataset/datasets/common/simulation/batches/mixed72",
+      "train": "Candidates only. Each writer receives 4,860 assigned plans. Distinguish free responses with one or two edits from explicit self-ratings.",
+      "development": "972 independent boards and one different writing brief per author under writer-transfer.",
+      "sealed": "Reviewer only. No review prompts or decision histories are shared."
+    },
     "compose71": {
       "unit": "Original align66 assignments plus complete, previously assigned composition60 training parents.",
       "train": "tests/lineage/simulation/compose71/schedule.json keeps every align66 row and adds accepted training wording from six authors. Each new typed plan has equal total weight across its writers and decisions.",

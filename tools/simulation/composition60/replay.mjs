@@ -11,7 +11,7 @@ import {replay} from '../lookup41/replay-plan.mjs'
 import {load,digest,file} from '../backward31/core.mjs'
 
 import {answer} from '../author38/result.mjs'
-const [writer,out,split='train']=process.argv.slice(2)
+const [writer,out,split='train',firstPass]=process.argv.slice(2)
 const claude=['opus','sonnet','haiku'].includes(writer)
 assert((claude||['sol','terra','luna'].includes(writer))&&['train','dev'].includes(split))
 const campaign=split==='dev'?writer+'dev60':['opus','sol'].includes(writer)?'composeauthor60':writer+'compose60'
@@ -39,6 +39,38 @@ for(const packet of packets){
   }
 }
 assert.equal(new Set(inputs.map(r=>r.parent)).size,plans.size)
+// A development completion is limited to ids with no valid original text.
+// The original receipt and failure remain available for independent audits.
+let completion
+if(firstPass){
+  assert.equal(split,'dev')
+  const prior=gunzipSync(readFileSync(join(firstPass,writer+'.jsonl.gz'))).toString()
+  const previous=prior.trimEnd().split('\n').map(JSON.parse)
+  const dst='subscription/'+writer+'fill60/'
+  const repair=load(dst+'inputs.jsonl'),spec=load(dst+'allocation.json')[0]
+  assert.equal(spec.previous,allocation.inputs)
+  assert.equal(spec.priorReplay,digest(prior))
+  assert.equal(spec.inputs,digest(repair))
+  assert.deepEqual(inputs.filter(r=>!r.say).map(r=>r.parent),repair.flatMap(p=>p.ids))
+  assert.deepEqual(inputs.map(r=>[r.parent,r.say]),previous.map(r=>[r.parent,r.say]))
+  for(const packet of repair){
+    const receipt=load(dst+(claude?'part':writer)+'-'+packet.i+'.jsonl')[0]
+    assert.equal(receipt.request,digest(packet.body))
+    assert.deepEqual(receipt.ids,packet.ids)
+    if(claude)assert(receipt.num_turns===1&&receipt.code===0&&receipt.model?.includes(writer))
+    const {items}=answer(receipt,receipt.ids)
+    for(const [index,parent] of packet.ids.entries()){
+      const row=inputs.find(r=>r.parent===parent)
+      assert(!row.say)
+      if(items[index]?.say){
+        row.say=items[index].say
+        row.writer=receipt.model
+        row.completion={packet:packet.i,index}
+      }
+    }
+  }
+  completion={packets:spec.inputs,priorReplay:spec.priorReplay,assigned:spec.n}
+}
 const web=new URL('../../../../nlu-demo/docs/build/nlu/',import.meta.url)
 const bundle=new URL('../../../../soplang-nlu/portableLib/dist/soplang-nlu.mjs',import.meta.url)
 const sha=b=>createHash('sha256').update(b).digest('hex')
@@ -91,7 +123,7 @@ try{
 }finally{await reader.close();await runtime.lib.close()}
 const body=inputs.map(r=>JSON.stringify(r)+'\n').join('')
 const info={writer,...split==='dev'?{split:'writer-transfer'}:{},plans:allocation.source,packets:allocation.inputs,reader:readerInfo.model,bundle:readerInfo.bundle,
-  raw:digest(body),counts,failures}
+  raw:digest(body),counts,failures,completion}
 writeFileSync(join(out,writer+'.jsonl.gz'),gzipSync(body),{flag:'wx'})
 writeFileSync(join(out,writer+'.json'),JSON.stringify(info,null,2)+'\n',{flag:'wx'})
 console.log(info)
