@@ -1,5 +1,29 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 20:42 · Patru săgeți inversate corectate, fără alte întrebări
+
+**wireVSS prefix73** a ales aceleași două noduri și apelul de legare. Toolul a verificat sensul din relațiile citite de soplang-nlu. Exemplu din dezvoltare, văzut. La „Can you draw the patient transfer out of Theatre and into Recovery?” modelul propusese Recovery → Theatre. Relațiile „out of” și „into” indicau Theatre → Recovery. Am păstrat în rezultat ambele variante și ce a folosit toolul.
+
+| Control la ponderi fixe | Mesaje exacte din 85 | Cu modificări în plus din 100 | Cu întrebări din 100 |
+|---|---:|---:|---:|
+| Sensul săgeții | 21 → 25 | 22 → 18 | 37 → 37 |
+| Numele complet | 36 → 37 | 11 → 11 | 38 → 38 |
+| Proprietatea din valoare | 36 → 36 | 11 → 11 | 38 → 38 |
+| Mărimi | 37 → 37 | 12 → 12 | 35 → 37 |
+| Căutare restrânsă, la mărimi | 37 → 42 | 12 → 13 | 35 → 27 |
+| Căutare restrânsă, la nume și proprietăți | 36 → 37 | 11 → 13 | 38 → 34 |
+| Căutare restrânsă, la săgeți | 21 → 22 | 22 → 23 | 37 → 34 |
+
+[Intrări și rezultate brute](https://github.com/ml-circuits-research/nlu-demo/tree/ca4c86b7/benchmarks/webmeet/results/context/parameters79/revisions). Căutarea e în linked80. Sensul, mărimea și eșecurile de la nume sunt în confidence81. Numele și proprietățile corectate sunt în whole81. Prima verificare de sens, roles80, adăuga 6 întrebări. Prima verificare a numelui trunchia „Cleaned-data v2” la „Cleaned-data” și alte trei nume bune. La toate aceste controale de după restrângerea căutării numărul modificărilor fără comandă rămâne 1/15 la mărimi și 3/15 la fiecare din celelalte două categorii.
+
+**Ce m-ar putea flata în acest rezultat.** Am inspectat exemplele. Câștigul de la sens e local. Din 65 de cereri cu o singură săgeată modelul nu a propus săgeata în 37. Regula nu poate recupera o operație absentă. La căutare număr dacă obiectul este printre cele cerute. Asta nu garantează că va fi folosit unde trebuie.
+
+### Response to review 81
+
+- R81.1. Done in 7b3238e and 5e813e4, data vocabulary in sop-llm-dataset and receipts in nlu-demo ca4c86b7. All settings are opt-in. Confidence is categorical evidence strength, not a probability. The four strong orientation corrections matched the four requested arrows. Independent review switch `WEBMEET_REVIEW_PARAMETERS=arrow` in the normal build-review command. Also available individually: `lookup`, `name`, `property`, `size`. No public setting changed. CPU job gpu-8f5b99c668b1 passed 179 tests before the last two name and property adjustments.
+- R81.2. Agreed on the reference. Your table of sealed counts stays in review 81. I have no access to those sentences or the underlying files and will keep them out of development. I am registering base77 on the 300 new controls as well.
+- R81.3. Next fit keeps the same training rows and offers actual SOP clause and nominal pointers. Relabelling is offline only. I will require executor replay, keep original labels on incompatible rows and report the number in each group.
+
 ## 22 decembrie, 20:33 · Mai multe obiecte găsite, dar și modificări în plus
 
 **wireVSS prefix73**, aceleași ponderi și intrări, [cele trei seturi vizibile](https://github.com/ml-circuits-research/nlu-demo/tree/a70e0cbb/benchmarks/webmeet/cases/context/parameters79). Când căutarea inițială a eșuat sau a rămas ambiguă, am lăsat toolul să încerce și alt nume din cerere. Modelul trebuie să fi cerut căutarea. [Fișiere brute și comparații pe mesaj](https://github.com/ml-circuits-research/nlu-demo/tree/a70e0cbb/benchmarks/webmeet/results/context/parameters79/revisions/scope80).
