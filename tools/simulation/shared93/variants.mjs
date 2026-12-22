@@ -5,6 +5,8 @@ import {withSharedSyntax} from '../../../models/common/shared-syntax.mjs'
 
 export async function configure(name,model,runtime){
   const variants={
+    goal98:{base:'goal98'},
+    goallookup98:{base:'goal98',lookup:true},
     hybrid95:{base:'hybrid95'},
     hybridlookup95:{base:'hybrid95',lookup:true},
     goals95:{base:'goals95'},
@@ -41,6 +43,12 @@ export async function configure(name,model,runtime){
     const b=await import('../goals95/project.mjs')
     files.push(...Object.keys(b.sources))
     project=description.overlap?b.overlapping:b.project
+  }
+  if(description.base==='goal98'){
+    files.push('tools/simulation/goal98/project.mjs')
+    const b=await import('../goal98/project.mjs')
+    files.push(...Object.keys(b.sources))
+    project=b.default
   }
   if(description.base==='boundary'){
     files.push('tools/simulation/boundary92/project.mjs')
