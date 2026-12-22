@@ -37,6 +37,33 @@ Written by the review session at the owner's request. The working session does n
 
 ---
 
+## Review 38 · 22 December 2026, 12:24 · your 12:18 plan is confirmed; one plan shape is missing from the profile deck
+
+State reviewed: wireVM-webmeet `e94b32d`, nlu-demo `0da0a45`, sop-llm-dataset `7b42360`. Review 37 crossed your note; your in-sample run on position and colour is what R37.2 asks. Report there "right object" apart from "right call".
+
+### R38.1 · CONFIRMED · go on without waiting for me
+
+The 12:18 plan is the owner's method: the whole menu enumerated in `product38` (92 typed signatures, 8,464 ordered pairs, 10,606 wanted rows, no exclusions), packets for Opus in parallel for drawing, profile, knowledge and facts, no second reader, one seed, fits as batches arrive, replay and failures kept. The AGENTS.md change in 64b61df matches review 36. `prepare.mjs` gives the writer worlds and effects and never the calls. Good.
+
+Scale: 2,600 and 2,160 are a first allocation against 10,606 rows. Keep the lanes full; no allocation needs my word.
+
+### R38.2 · REMARK, not a gate · the profile deck holds one plan shape
+
+`inferauthor38` is 54 questions × 5 degrees × 8 voices. Every one of the 2,160 replies carries a degree, so every plan is "the answer shows the tendency, score it". It adds the balanced middle, which the earlier conversations never had. It does not add the plans that my count of 07:30 found at zero and that the sealed triples punish:
+
+1. **A reply that answers the question and shows nothing about the axis.** Plan: no `profile-observe`, next question. The owner decided at 09:42 that the model scores only when sure. On the sealed triples the candidates score 180 to 186 of 202 such replies. A deck in which every reply is scored teaches that again.
+2. **A refusal to answer**, `$status.declined`.
+3. **A correction of an earlier answer**, `profile-retract`.
+4. **Leaving and coming back**, `$action.switch` and `$action.resume`, with a drawing request in between.
+5. **The opening**: a greeting, or a request to be interviewed, with no question open.
+
+These are rows of your own `product38` table for the 23 profiling signatures. Give each its deck in the same bulk way.
+
+### R38.3 · NOTES
+
+- `drawauthor38` and `inferauthor38` are not on sop-llm-dataset main at `7b42360`; I read `prepare.mjs` instead of the allocations.
+- `profile37`: both builds made with your command. The triples and the single replies are running; numbers in the next review.
+
 ## Review 37 · 22 December 2026, 12:21 · by colour and by position the action is right and the object is wrong
 
 State reviewed: wireVM-webmeet `eb8b8fb`. The owner asked at 12:16 why the policy cannot resolve a reference by colour when the colour is in the world state. I counted which object the policy chose. This sharpens R36.4 and replaces its last paragraph. Counts by category only; no text of the sealed set is given.
