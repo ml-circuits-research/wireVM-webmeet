@@ -104,12 +104,12 @@ async function one(active,state,syntax,calls,stored){
   const tx=request(active,state,sentences(syntax)),targets=[]
   const config=active.lib.config
   const exact=stored&&mode==='wireVSS'&&(['full','lexical'].includes(arm)||agreed)
-  // Definitions occupy a read-only prefix before every dynamic wire.
-  // Only the step number and non-catalog references can move by its length.
+  // Definitions occupy a read-only prefix after the original board state.
+  // Only the step number and references after that boundary move by its length.
   function expected(label){
     const n=tx.enc.definitionCount
     if(!n)return label
-    return label.map((x,i)=>(i===0||(i>=2&&x>=config.public.length))?x+n:x)
+    return label.map((x,i)=>(i===0||(i>=2&&x>=config.public.length+tx.stateWires.length))?x+n:x)
   }
   if(exact){
     assert.deepEqual(tx.stateWires.map(serialize),stored.visible.state)

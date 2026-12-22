@@ -80,7 +80,7 @@ export async function withDefinitions(runtime,condition,available){
   // embedding never adds any of the reference examples to the control arm.
   active.definitionRoles=()=>{
     const transform=space(config)
-    return [...new Set(represent(config,source.all,[]).features
+    return [...new Set(represent(config,[],source.all).features
       .flatMap(f=>transform(f).edges.map(([,role])=>role)))].sort((a,b)=>a-b)
   }
   active.projection={encode(tx){
@@ -91,8 +91,8 @@ export async function withDefinitions(runtime,condition,available){
     const axes=past.filter(w=>w.type==='profile.question'&&ids.has(w.id)).map(w=>get(w,'axis'))
     assert.equal(axes.length,ids.size)
     const extra=condition==='all'?source.all:condition==='asked'?axes.flatMap(axis=>source.table.get(axis)):[]
-    const enc=represent(config,[...extra,...tx.state],[...past,...tx.inputs,...live])
-    enc.worldCount+=past.length-tx.openReadingCount
+    const enc=represent(config,tx.state,[...extra,...past,...tx.inputs,...live])
+    enc.worldCount+=extra.length+past.length-tx.openReadingCount
     enc.definitionCount=extra.length
     return enc
   }}
