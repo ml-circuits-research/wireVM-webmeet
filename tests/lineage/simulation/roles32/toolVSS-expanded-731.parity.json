@@ -1,0 +1,20 @@
+[
+  {
+    "name": "toolVSS-roles32-expanded-all-731",
+    "sha256": "9e5c633890733ce1795f2e69bbfe084f51783db91bb278e5d982ed472b181224",
+    "maxError": 0,
+    "probes": 17
+  },
+  {
+    "name": "toolVSS-roles32-expanded-order-731",
+    "sha256": "b99883276c35d5a3c419a7ee650e2fd9b391df5bf2a0ff82128b36ac3395248c",
+    "maxError": 1.4210854715202004e-14,
+    "probes": 17
+  },
+  {
+    "name": "toolVSS-roles32-expanded-linked-731",
+    "sha256": "4b4b4bbecbe16ddfe7a8cdc490ec60bd6daabc1ebda4d330fc93bb3bc54ec6f5",
+    "maxError": 1.0658141036401503e-14,
+    "probes": 17
+  }
+]

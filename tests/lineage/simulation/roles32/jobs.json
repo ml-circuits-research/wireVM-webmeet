@@ -1,0 +1,151 @@
+{
+  "system": "pworker",
+  "jobs": {
+    "corrected-toolVSS-base-731": {
+      "id": "gpu-f0119a4b2edd",
+      "exit": 0,
+      "logSha256": "3096264dc3fe80247884741a98bb29486b6fd4f566c884f185faba06471cb8ec",
+      "payload": [
+        "cd wireVM-webmeet",
+        "bash tools/simulation/roles32/run.sh toolVSS base 731"
+      ]
+    },
+    "cross-toolVSS-base-731": {
+      "id": "gpu-62c666b2c70c",
+      "exit": 0,
+      "logSha256": "b3c7747e056eb527b05a92ace2b946697b1cd8036e0cb8d2e50b7bea36291125",
+      "payload": [
+        "cd wireVM-webmeet",
+        "node tools/simulation/roles32/cross.mjs toolVSS base 731"
+      ]
+    },
+    "fit-toolVSS-base-731": {
+      "id": "gpu-c5938a247bf7",
+      "exit": 1,
+      "logSha256": "2862a15a9a9ae5a4c3086180b9c86177fc9858c45625b9b6bf4c1edb8d32a622",
+      "payload": [
+        "cd wireVM-webmeet",
+        "bash tools/simulation/roles32/run.sh toolVSS base 731"
+      ],
+      "failure": "Manifest verification expected tuples after JSON decoding. The retry compares serialized bytes with the original archive digest reproduced.",
+      "archiveSha256": "aa849a48775a716308c7403e2af8f17c253200a0480f8d98a66614f4a9a299b3"
+    },
+    "fit-toolVSS-base-732": {
+      "id": "gpu-27272b5b0dff",
+      "exit": 0,
+      "logSha256": "e5ffd1644fc02bb2749cbd7a3198f31220524d81cebade764c21e8b66a7ca8c0",
+      "payload": [
+        "cd wireVM-webmeet",
+        "bash tools/simulation/roles32/run.sh toolVSS base 732"
+      ]
+    },
+    "fit-toolVSS-base-733": {
+      "id": "gpu-770ff71fe499",
+      "exit": 0,
+      "logSha256": "fd1ee2930c15e3be461d253fadaf51720077abf70d1a24dc56a5e12c125fc732",
+      "payload": [
+        "cd wireVM-webmeet",
+        "bash tools/simulation/roles32/run.sh toolVSS base 733"
+      ]
+    },
+    "fit-toolVSS-expanded-731": {
+      "id": "gpu-952331b43395",
+      "exit": 0,
+      "logSha256": "b285b100e8b650447be37f42cd2c5344ac5a2788a731dc113cb05b18f399d1cf",
+      "payload": [
+        "cd wireVM-webmeet",
+        "bash tools/simulation/roles32/run.sh toolVSS expanded 731"
+      ]
+    },
+    "fit-toolVSS-expanded-732": {
+      "id": "gpu-99f241871514",
+      "exit": 0,
+      "logSha256": "ff8429a33eb568b753f9dd5c6ecc402bd0934ecf27a511bb82bdc2773519ca53",
+      "payload": [
+        "cd wireVM-webmeet",
+        "bash tools/simulation/roles32/run.sh toolVSS expanded 732"
+      ]
+    },
+    "fit-toolVSS-expanded-733": {
+      "id": "gpu-6a79595b3d30",
+      "exit": 0,
+      "logSha256": "9726d559cb029a5ffb6166692478e7337b4400a53ee364e615cc7bcf69a207a5",
+      "payload": [
+        "cd wireVM-webmeet",
+        "bash tools/simulation/roles32/run.sh toolVSS expanded 733"
+      ]
+    },
+    "fit-wireVSS-base-731": {
+      "id": "gpu-400e0780cef6",
+      "exit": 0,
+      "logSha256": "dda62638e571be58181e5fc42634ed9c768e0c87d2a75eede9eb8051d0856036",
+      "payload": [
+        "cd wireVM-webmeet",
+        "bash tools/simulation/roles32/run.sh wireVSS base 731"
+      ]
+    },
+    "fit-wireVSS-base-732": {
+      "id": "gpu-466149c46e0d",
+      "exit": 0,
+      "logSha256": "fe96d169d2f896c535cda8de8ae46b89967343926970ce92f064a6b819763ff2",
+      "payload": [
+        "cd wireVM-webmeet",
+        "bash tools/simulation/roles32/run.sh wireVSS base 732"
+      ]
+    },
+    "fit-wireVSS-base-733": {
+      "id": "gpu-5e9bb56810dc",
+      "exit": 0,
+      "logSha256": "6252728b71aa701148742b180347fd7e9b8e2cabb5a90df29ec15fdcda724092",
+      "payload": [
+        "cd wireVM-webmeet",
+        "bash tools/simulation/roles32/run.sh wireVSS base 733"
+      ]
+    },
+    "fit-wireVSS-expanded-731": {
+      "id": "gpu-124ce8896e67",
+      "exit": 0,
+      "logSha256": "8ef23a45533956f7e3c9b0202cdd15627db528e96bff4ab1582ab8e8a4ae85a2",
+      "payload": [
+        "cd wireVM-webmeet",
+        "bash tools/simulation/roles32/run.sh wireVSS expanded 731"
+      ]
+    },
+    "fit-wireVSS-expanded-732": {
+      "id": "gpu-6b666320eb78",
+      "exit": 0,
+      "logSha256": "8599fba5bbcb6bd544adadb06e348f60a13db66bf5931946ada4331da94d115f",
+      "payload": [
+        "cd wireVM-webmeet",
+        "bash tools/simulation/roles32/run.sh wireVSS expanded 732"
+      ]
+    },
+    "fit-wireVSS-expanded-733": {
+      "id": "gpu-9ba69721df3c",
+      "exit": 0,
+      "logSha256": "bf941331cb5c687847c0c000a8a2819654cc171989c0a6783c5ff6a6039a1479",
+      "payload": [
+        "cd wireVM-webmeet",
+        "bash tools/simulation/roles32/run.sh wireVSS expanded 733"
+      ]
+    },
+    "prepare-expanded": {
+      "id": "gpu-52c94be8fb0a",
+      "exit": 0,
+      "logSha256": "84151d295274c4e199dec87400d1b75ebe3d589021fd3c267df6adffd787932b",
+      "payload": [
+        "cd wireVM-webmeet",
+        "\"$PYTHON\" -Bu tools/simulation/roles32/expanded.py"
+      ]
+    },
+    "unit-roles32": {
+      "id": "gpu-7031646f1429",
+      "exit": 0,
+      "logSha256": "c489cdbfd8c769fdde538d97173d4bfd3c780c855352434b9905882149d73cd7",
+      "payload": [
+        "cd wireVM-webmeet",
+        "node --test tests/models/projections.test.mjs tests/lineage/simulation/roles32/ordered.test.mjs tests/simulation/{exchanges,input-values}.test.mjs"
+      ]
+    }
+  }
+}

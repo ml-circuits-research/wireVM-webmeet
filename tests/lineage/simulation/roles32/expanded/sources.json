@@ -1,0 +1,31 @@
+{
+  "inputs": [
+    {
+      "path": "accepted.jsonl",
+      "sha256": "2f4ddff6cd6a705dc73498b9ed68e0a5b7baa8c562f4d9bd3749257a4a9f86ba",
+      "rows": 846,
+      "speakers": {
+        "opus": 429,
+        "qwen": 417
+      }
+    },
+    {
+      "path": "subscription/retry/accepted.jsonl",
+      "sha256": "6c9141710ff270bde5f146674f40f974e8486ec460c181199d3ccb5af97403d2",
+      "rows": 71,
+      "speakers": {
+        "opus": 71
+      }
+    },
+    {
+      "path": "subscription/multiple/accepted.jsonl",
+      "sha256": "bf180e4aeb252902d35255de38c925eec03c0c0020e34b1d821a006bbaba800b",
+      "rows": 957,
+      "speakers": {
+        "opus": 957
+      }
+    }
+  ],
+  "accepted": "d01da6b2b9ff50956cce41836d2058f2f40f29d09e24342cde7a1b845f2ccf4c",
+  "rows": 1874
+}

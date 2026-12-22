@@ -1,0 +1,20 @@
+[
+  {
+    "name": "wireVSS-roles32-expanded-all-731",
+    "sha256": "f38256bb9ac92676c366039057917c4e78fe00ab3c1b8fe2e267ba901811753d",
+    "maxError": 0,
+    "probes": 17
+  },
+  {
+    "name": "wireVSS-roles32-expanded-order-731",
+    "sha256": "c888bcdcebf0bd4b74d1ce167a403d540032765e3c9fd41727721562b99bf8c0",
+    "maxError": 1.4210854715202004e-14,
+    "probes": 17
+  },
+  {
+    "name": "wireVSS-roles32-expanded-linked-731",
+    "sha256": "1e930b0c9379091c32ac0c3877427d8f9cea8532096825efb918b4164d3d7b3f",
+    "maxError": 7.105427357601002e-15,
+    "probes": 17
+  }
+]
