@@ -1,0 +1,104 @@
+// Real rVSS readings and original typed effects only. A failed search does not
+// remove a legal one-step label from its matched control.
+import assert from 'node:assert/strict'
+import {readFileSync,existsSync} from 'node:fs'
+import {setTimeout as sleep} from 'node:timers/promises'
+import {gunzipSync} from 'node:zlib'
+import {openModel} from '../../../models/common/release.mjs'
+import {sentences} from '../../../models/common/training/translate.mjs'
+import {request} from '../../../wireVMTools/common/inference.mjs'
+import {wireTarget} from '../../../wireVMTools/common/policy-contract.mjs'
+import {get,all} from '../../../wireVMTools/common/wires.mjs'
+import {start} from '../../../wireVMTools/diagram/scene.mjs'
+import {digest,file,load} from '../backward31/core.mjs'
+import {readReply,readerHash,closeReader} from '../exchanges/reader.mjs'
+import {answer} from '../author38/result.mjs'
+import {policy} from '../arms.mjs'
+import {publish,text,lines} from '../drawPlans38/pool.mjs'
+
+const lineage=new URL('../../../tests/lineage/simulation/find39/',import.meta.url)
+const root=new URL('../../../runs/find39/',import.meta.url)
+const campaign='findauthor39',parent='subscription/'+campaign+'/'
+const plans=gunzipSync(readFileSync(new URL('fresh-witnesses.jsonl.gz',lineage))).toString()
+const summary=JSON.parse(readFileSync(new URL('fresh.json',lineage),'utf8'))
+assert.equal(summary.witnesses,digest(plans))
+const byId=new Map(lines(plans).map(w=>[w.id,w]))
+const packets=load(parent+'inputs.jsonl')
+assert.deepEqual(packets.flatMap(p=>p.ids).sort(),[...byId.keys()].sort())
+const [lane=0,n=1]=process.argv.slice(2,4).map(Number)
+assert(lane>=0&&n>lane)
+const path=p=>new URL('read-'+p.i+'.jsonl',root)
+const input=p=>file(parent+'part-'+p.i+'.jsonl')
+const queue=packets.filter(p=>p.i%n===lane&&(process.argv.includes('--check')||!existsSync(path(p))))
+const {runtime}=await openModel('wireVSS',{weights:false,observer:'typed'})
+runtime.inputCondition='input4'
+const active=await policy(runtime,'frozen')
+const cfg=active.lib.config
+async function run(w,syntax,calls){
+  const entry={targets:[]}
+  let stage='open'
+  try{
+    const tx=request(active,start(w.scene),syntax)
+    for(const call of calls){
+      stage='pointer'
+      entry.targets.push(wireTarget(cfg,tx.enc,call))
+      stage='step'
+      await tx.step(call)
+      if(call.type==='tool.draw-find'){
+        const outcome=tx.observations.find(item=>item.type==='draw.outcome')
+        entry.finding={id:outcome.id,objects:all(outcome,'object'),status:get(outcome,'status')}
+        assert.deepEqual(entry.finding.objects,[w.target])
+        assert.equal(entry.finding.status,'found')
+      }
+    }
+    stage='finish'
+    entry.targets.push(wireTarget(cfg,tx.enc,null))
+    const actual=await active.remember({...tx.finish(),observations:tx.observations,calls})
+    assert.deepEqual(actual.session.scene,w.after)
+    assert.equal(actual.presentation.text,w.reply)
+    assert(actual.replySyntax)
+    entry.replySyntax=actual.replySyntax
+    entry.after=digest(actual.session.scene)
+  }catch(e){
+    entry.stage=stage
+    entry.error=e.message
+  }
+  return entry
+}
+async function replay(p){
+  const [record]=load(parent+'part-'+p.i+'.jsonl')
+  assert.equal(record.request,digest(p.body))
+  assert.deepEqual(record.ids,p.ids)
+  const items=answer(record,p.ids).items,rows=[]
+  for(const [key,id] of p.ids.entries()){
+    const item=items[key],w=byId.get(id)
+    const row={id,parent:w.parent,receipt:{campaign,index:p.i,key},author:record.model,
+      prompt:record.request,reader:readerHash,menu:cfg.dataset}
+    rows.push(row)
+    if(typeof item?.say!=='string'||!item.say.trim()){
+      row.error=item?.error??record.error??'missing reply'
+      continue
+    }
+    row.say=item.say.trim()
+    try{row.syntax=await readReply(row.say)}catch(e){row.error=e.message;continue}
+    const syntax=sentences(row.syntax)
+    row.direct=await run(w,syntax,w.calls)
+    if(w.search)row.search=await run(w,syntax,w.search)
+    if(row.search?.after)assert.equal(row.search.after,row.direct.after)
+  }
+  publish(path(p),text(rows))
+  console.log('packet',p.i,'direct',rows.filter(r=>r.direct?.after).length,'find',rows.filter(r=>r.search?.after).length,
+    'pending',queue.length,'RSS',Math.ceil(process.memoryUsage().rss/1048576))
+}
+try{
+  while(queue.length){
+    const packet=queue.find(p=>existsSync(input(p))&&readFileSync(input(p),'utf8').endsWith('\n'))
+    if(!packet){
+      if(!process.argv.includes('--wait'))break
+      await sleep(4000)
+      continue
+    }
+    await replay(packet)
+    queue.splice(queue.indexOf(packet),1)
+  }
+}finally{await closeReader();await runtime.lib.close()}

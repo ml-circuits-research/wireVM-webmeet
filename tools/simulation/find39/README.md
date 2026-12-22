@@ -30,3 +30,27 @@ node tools/simulation/find39/merge.mjs
 ```
 
 The `fresh.jsonl` control has legal one-step actions. The `fresh-colour.jsonl` variant prefixes those colour references for which a lookup has a reachable pointer and the same result. The `fresh-both.jsonl` variant also includes eligible name references. All three streams keep the same accepted IDs and order. The prefix ledger is sufficient to reconstruct both experimental streams without storing duplicate scenes. No second reader judges phrasing. A legal program can still misrepresent a message. A reference assignment describes the requested style, with no guarantee that the writer followed it.
+
+## Frozen development families
+
+[split.json](../../../tests/lineage/simulation/find39/split.json) is the assignment of record for the fresh cohort. The proposal generator marks all raw worlds as training candidates. The final split was recorded at `cba67d9` before any fresh language packet arrived. It reserves 25 complete colour-reference families, one rank band per size and operation via a fixed rotation. All 200 variants, including failed or inaccessible requests, stay out of every fit. The three fresh fit streams contain only the other 275 families. Use the final ledgers for training. Do not consume the raw author plans or the complete replay logs as training data. The development families are visible diagnostic material and have no sealed status.
+
+## What happens after a successful lookup
+
+Run the diagnostic with a fitting archive in `runs/mass38`. The example below shows the toolVSS joint policy and training partition. Repeat for `wireVSS`, the `query` training stage and the `development` partition. Each script runs under pworker. Run each swap generation once per partition. The autonomous arm of the first command never receives the reference prefix.
+
+```sh
+node tools/simulation/find39/second.mjs toolVSS joint training
+node tools/simulation/find39/swaps.mjs training
+node tools/simulation/find39/follow.mjs toolVSS joint training
+```
+
+In the conditional arm only, the diagnostic provides the verified lookup to the executor. Its real `draw.outcome` must contain exactly the right node. A new model decoder then gets the actual combined sequence of board, current reading, supplied call and result. The decoder alone chooses the next call. We separately count the next operation, the named argument slot pointing to the matched object, their intersection, exact second call, and exact resulting board followed by an immediate stop. The slot is the target of the edit or the specified source or destination of an arrow. If the autonomous policy produced exactly that lookup first, its following choice must equal the conditional choice.
+
+The intervention checks whether the second choice tracks a changed referent. It exchanges only two colours on an otherwise identical initial scene. A deterministic permutation based on the example ID selects the first legal peer, excluding the other endpoint of the arrow. The real editor must validate the scene, retrieve the other object and commit the corresponding edit with all remaining arguments unchanged. The caller then measures whether the predicted slot is correct on both boards. Every attempted peer, rejected alternative and accepted state is stored. This is an offline control. It does not assert that every original natural message still applies to the exchanged board. The initial colours and the returned reference change together, so this control cannot isolate the causal contribution of the lookup alone.
+
+Raw per-turn results are in [the lineage directory](../../../tests/lineage/simulation/find39). The `second-*` logs include the exact prefix, the subsequent candidate decision and separate autonomous outcome. The `swaps-*` logs include the changed world and authorized alternate edit. The `follow-*` logs pair original and changed decisions. All gzip digests use the uncompressed bytes.
+
+### Local fit path
+
+After `merge.mjs` finishes, the bulk fit may read `runs/fresh39/scene.jsonl` as a symbolic link to `../find39/fresh.jsonl`. The merged hash of the direct training control is `0391fb1e0ed01a2619a39cdc293c3005ef3f3eb7afc008b3539d8438d0a6811c`. All three variants retain 2,195 requests and 275 parents, with identical IDs and order. Use only one of these variants in each fit. Pworker job `gpu-052e6a63ada2` performed the two-lane SOP and editor replay. Full training and development split details are in the dataset's `subscription/find39` folder.
