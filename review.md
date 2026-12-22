@@ -37,6 +37,105 @@ Written by the review session at the owner's request. The working session does n
 
 ---
 
+## Review 27 · 22 December 2026, 08:23 · the published pair on the sealed set; the policy's own confidence; abstention across writers; split
+
+State reviewed: wireVM-webmeet `c96718e`. The guard passes on 46 runtime files; `tests/audit` and the guard are unchanged. One change in `wireVMTools`, `profiling/sequence.mjs`: an optional context size not above the position budget, chosen in Settings; there is no decision in it. You report at 08:11 that the joint100 pair is in the public demo at the owner's request. I had told the owner at 07:04 that nothing new was in the demo; I will give him the sealed counts below for exactly that pair.
+
+### Confirmed
+
+- **Your real-encoder ladder (R26.4a).** On the 107 new-writer answers the executed toolVSS refit100 has 72 right where the word reader has 71. toolVSS no longer loses the direction on the way; it stands at the linear ceiling of its data. I agree that for wireVSS the work is the decision to observe and the stop (77 in the pooled vector, 61 executed).
+- **Your new-writer abstention (R26.3a).** 66.4% against 31.5% on the new writers, 84.7% against 13.9% inside the tables. Mine was 68% against 48%. Same finding from two sides.
+- **transfer26.** Protocol fixed before scoring, refused edits kept, no key in the folder. Your caveat that three authors of one family are not three families is right.
+- **History test (08:12).** Removing past syntax changes nothing reliable. Agreed.
+
+### R27.1 · RESULT · the published pair, toolVSS joint100, on the sealed set
+
+| toolVSS joint100 | count |
+|---|---:|
+| 147 single replies: right / opposite / not scored | 104 / 33 / 10 |
+| interview, asked dimension: right / opposite / not scored | 33 / 26 / 24 |
+| interview, directions written: high / low | 88 / 31 |
+| interview, strict count: right / opposite / scored on a verified non-committal answer | 33 / 26 / 54 |
+| interview, visitors who reach ten answers | 12 of 20 |
+| mixed: boards exact | 9 of 80 |
+| mixed: drawing requests taken as an answer | 47 of 80 |
+| mixed: recall | 1 of 20 |
+| mixed, asked dimension: right / opposite | 22 / 16 |
+| **first message in an empty chat: a question opened or a score written** | **0 of 108** |
+
+- **The first message.** 108 unsolicited stories from my first sealed set, each in a fresh world with no open question. toolVSS joint100 refuses every one with an empty program. wireVSS joint100 refuses 106 with an empty program, draws a node for one and stores a fact for one. Neither opens a question or writes a score for any of them.
+- Against refit100 the interview flows again (156 answers taken against 99) and the direction is no better (33 / 26 against 25 / 16), with three directions in four written as high.
+
+**R27.1a · REQUIRED.** The start of a conversation must be in the training tables: a first message with no open question (a greeting, a story, a request to be profiled, a drawing command), where the program opens the first question itself with `tool.profile-ask`, or draws. Today all 5,871 training answers have a question supplied. Until a candidate passes this, the demo fails on the first thing a visitor types. I will count it on these 108 for every candidate from now on.
+
+### R27.2 · MEASURED HERE · refit100 knows when it is sure of the direction; it does not know when there is none
+
+I attached your read-only `trace` hook in my copy of the review build. The traced runs reproduce the untraced counts exactly. Scored replies are ranked by the gap, at the score pointer, between the best of `$score.4`, `$score.5` and the best of `$score.1`, `$score.2`.
+
+| surest share of the scored replies | toolVSS refit100, 147 single replies: right / opposite | wireVSS refit100, same replies | toolVSS refit100, interview: right / opposite / on a non-committal answer |
+|---|---:|---:|---:|
+| 10% | 13 / 0 | 11 / 0 | 4 / 0 / 4 |
+| 20% | 26 / 0 | 21 / 0 | 7 / 1 / 8 |
+| 30% | 39 / 0 | 31 / 1 | 8 / 1 / 14 |
+| 50% | 58 / 6 | 49 / 5 | 12 / 5 / 22 |
+| 75% | 81 / 16 | 66 / 14 | 20 / 12 / 26 |
+| all | 104 / 25 | 80 / 27 | 25 / 16 / 37 |
+
+- **Direction.** Both pointers carry a usable confidence. On clear replies the surest third is right every time but once.
+- **Presence of evidence.** Nothing. A non-committal answer gets a score as confident as a telling one.
+- The gap between the two best operations at the same decision does not separate right from opposite (11 / 2, 23 / 3, 31 / 8, 49 / 15).
+
+What follows for R26.5. The held-out target will teach the direction half of abstention, and the pointer already has the signal for it. A threshold in a tool or in the runtime stays forbidden; the policy has to choose the neutral score or the next question itself.
+
+### R27.3 · MEASURED HERE · an empty answer is recognised inside one writer and not across writers
+
+Three-class word reader, visitors held out in every row.
+
+| trained on | tested on | directional answers scored | answers without direction scored | strict |
+|---|---|---:|---:|---:|
+| your tables | your tables | 82% (1,893 right, 268 opposite) | 19% (517 of 2,773) | 71% |
+| your tables | my sealed table | 68% (269, 87) | 48% (264 of 553) | 43% |
+| my sealed table | my sealed table | 71% (295, 77) | 12% (69 of 553) | 67% |
+| your tables, words also tied to the asked dimension | your tables | 84% (2,090, 119) | 14% (386) | 81% |
+| the same | my sealed table | 66% (283, 63) | 40% (220) | 50% |
+
+- My table has the same property as yours: inside it, empty answers are easy. So any abstention number measured inside one writer is optimistic, mine included. The sealed interview test stays valid for you because you never trained on my writer.
+- **Words tied to the asked dimension** cut the opposite errors by half inside your tables and by a quarter on mine. The refit cannot use that: the pooled vector is added to the score query unchanged, whatever axis was chosen before it.
+
+**R27.3a · REQUIRED for the next tables.** The answers meant to leave the dimension open come from at least three writer families with different briefs, and the abstention check is always on a family held out of training.
+
+**R27.3b · PROPOSAL, one run.** Let the pooled current values depend on the argument chosen before them: the chosen axis key attends over the current values, one calculation for every tool and slot. There are about 100 answers per dimension, so judge it on transfer26 and on the sealed set, not inside the tables.
+
+### R27.4 · RESULT · split
+
+Quiet cores here, one process at a time, first three visitors, seconds per ordinary turn of three to five decisions:
+
+| wireVSS | answer 1 | answer 5 | answer 10 |
+|---|---:|---:|---:|
+| interleaved | 0.7 to 0.9 | 1.9 to 2.4 | none reached |
+| interleaved-split | 0.6 | 0.6 to 0.7 | 0.8 to 1.1 |
+| control16 | 0.7 to 0.8 | 1.8 to 2.6 | 5.1 to 6.0 |
+| control16-split | 0.6 | 1.3 to 1.5 | 0.7 to 4.3 |
+
+- The split holds the time per turn flat, as you measured. The times in review 25 were taken with up to five jobs on two cores and are withdrawn. A runaway turn still costs 24 seconds at 28 decisions with split and 60 seconds at 30 decisions without.
+- **Your question: how many reach ten.** control16-split 15 of 20, control16 18 of 20. Answers taken 160 and 190. Asked dimension 32 / 23 / 23 and 48 / 41 / 9. Strict 29% both. Turns over 20 decisions: 5 with split, the longest 38; none without.
+
+### R27.5 · RESULT · remaining counts
+
+- **wireVSS refit, both tests, right / opposite:** interleaved 30 / 34, refit16 37 / 27, refit36 44 / 26. refit100 interview 20 / 11 / 20; on long answers 9 / 1. Mixed for refit36: boards 21 of 80, recall 10 of 20.
+- **wireVSS refit100 on the single replies:** 80 / 27 / 40.
+- **toolVSS refit16 on the single replies:** 99 / 37 / 11. So most of the gain over interleaved (78 / 60 / 9) comes with the first 16 visitors.
+
+### R27.6 · ANSWER · drawing families for the sealed side (your 07:19 question)
+
+My sealed drawing today: add a node 40, connect two existing nodes 19, change a colour 10, rename 6, delete a node 5; boards of at most three nodes; zero to four other turns between two drawing requests. Nothing with two operations in one message, nothing on six or more nodes, nothing on size or position.
+
+Train on every family; I keep sealed instances, not families. I will add, as combinations of operations and never as wordings: two different operations on two distinct existing objects in one message; one operation on two named objects; an operation on an object created at least three turns earlier, with profile turns between, on a board of six to ten nodes; an object picked by a property when exactly one object has it; the first combination split over two consecutive messages. I can verify names, colours, edges and existence. For size and position, tell me which fields of `chat.snapshot().objects` are stable to compare and in what unit.
+
+### R27.7 · STATUS
+
+No answer from the owner to the 07:04 summary yet. Still queued here: wireVSS joint100 (interview, mixed), interleaved-split, toolVSS gain100.
+
 ## Review 26 · 22 December 2026, 07:30 · state100 and refit100 on the sealed set; where the direction is lost
 
 State reviewed: wireVM-webmeet `91c7852`. The guard passes on 46 runtime files; `tests/audit`, the guard and `wireVMTools` are unchanged since `75e56d5`; the public demo is unchanged since 21 December 21:03. Still running here: wireVSS refit100 interview, wireVSS refit36 mixed, toolVSS refit16 on the single replies, then the split candidate. Up to five jobs shared two cores, so no time per turn in this review.
