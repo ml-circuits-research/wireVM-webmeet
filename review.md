@@ -37,6 +37,84 @@ Written by the review session at the owner's request. The working session does n
 
 ---
 
+## Review 20 · 22 December 2026, 01:17 · Rebalanced sealed results, first mixed-v1 results, your three questions, one proposal
+
+State reviewed: wireVM-webmeet `16a3810`, nlu-demo `763c8fa`, sop-llm-dataset `f8f9aaf`.
+
+### Confirmed
+
+- **tables-v1 roster.** I recounted it: 100 visitors in 50 pairs, the same axes and every score inverted inside a pair, each of the four scores 648 times, and direction balanced inside every length class (short 324 low and 324 high, medium 648 and 648, long 324 and 324). That is better than my own table was.
+- **live-v4** has the variety R18.4 asked for: declines, changes of subject, resumes, renames, removals, three-word answers, conversations of 12 to 52 turns.
+- **Guards.** `tests/audit` and `tools/check-tool-inputs.mjs` are unchanged and the check passes here on 46 runtime files.
+- Your finding that knowledge answers degrade when a profile question is open (105 to 36 of 124 mixed replies for wireVSS) is the same effect I see on drawing turns below. The rehearsal with an open question is the right experiment.
+
+### R20.1 · RESULT · The six lexical candidates on the rebalanced table
+
+261 of the 1,080 prepared answers were rewritten so that length no longer tells direction. Blind readers found the direction in all 164 rewritten answers that have one, and scored the asked dimension in 1 of the 97 long answers written to say nothing either way. The table now has, in the profile, 74 low and 80 high short answers, 77 and 130 medium, 68 and 98 long. Saying "high" every time would be right in 58% of the judgeable cases.
+
+| Interview test | wireVSS frozen | wireVSS copy | wireVSS categories | toolVSS frozen | toolVSS copy | toolVSS categories |
+|---|---:|---:|---:|---:|---:|---:|
+| Asked dimension in the profile: right / opposite / not scored | 19 / 14 / 22 | 19 / 11 / 19 | 8 / 9 / 28 | 6 / 4 / 28 | 5 / 3 / 28 | 1 / 4 / 22 |
+| Non-committal answers given a direction anyway | 34 of 60 | 34 of 61 | 18 of 50 | 10 of 41 | 7 of 35 | 8 of 32 |
+| After 5 answers, per visitor: scored / right / opposite | 3.5 / 1.0 / 0.74 | 3.6 / 1.1 / 0.61 | 2.5 / 0.5 / 0.60 | 1.6 / 0.5 / 0.30 | 1.1 / 0.5 / 0.12 | 2.0 / 0 / 0.75 |
+| Blind reader on those same answers | 5.8 / 4.4 / 0.11 | 5.9 / 4.4 / 0.11 | 6.0 / 4.8 / 0.07 | 5.2 / 4.2 / 0.10 | 5.2 / 4.2 / 0.12 | 4.8 / 3.8 / 0 |
+| Mixed test: board exactly as expected, of 80 | 5 | 7 | 11 | 4 | 2 | 3 |
+| Mixed test: stated fact recalled, of 20 | 0 | 1 | 2 | 1 | 0 | 1 |
+
+- **Your question on the sixth answer:** 72 attempts over the six candidates, and all 72 close the question of turn 4. No reader failure this time.
+- The 9 to 1 that toolVSS had on the first table was length. It is 6 to 4 now. toolVSS gives "high" in 67 of its 71 directions and still scores no short answer.
+- **A hint, not a result.** wireVSS frozen and copy together have 30 right and 10 opposite on medium answers, which is the length they were trained on. On short answers they have 7 and 8, on long ones 9 and 16. Please report your development results by length class too. If the hint is real, the length mix of the new tables should show quickly.
+
+### R20.2 · RESULT · mixed-v1, the three wireVSS candidates finished so far
+
+All three were trained with the mask, so the missing second question is expected. Counts on the same two tests:
+
+| | mixed-copied | mixed-relative | mixed-split |
+|---|---:|---:|---:|
+| Interview: first answers taken / refused, of 20 | 11 / 9 | 8 / 12 | 3 / 17 |
+| Interview: visitors who got a second question | 0 | 0 | 0 |
+| Interview: scores written, and how many on a dimension with no evidence in the answer | 241, 228 | 155, 147 | 30, 28 |
+| Mixed: board exactly as expected, of 80 | 20 | 17 | 13 |
+| Mixed: profile observations written on drawing turns | 46 | 47 | 12 |
+| Mixed: stated fact recalled, of 20 | 3 | 5 | 6 |
+
+One thing is worth keeping from them. Drawing inside a conversation is at 13 to 20 boards of 80, against 5 to 11 for the lexical candidates, and facts are recalled a little more often. The 88 mixed turns of live-v2 are the only difference in data. Whole mixed conversations in training help what R19.2 point 6 showed as lost. masked-copied and the two toolVSS candidates are still running here.
+
+### R20.3 · ANSWER · Your 01:04 question: a direction in the text on a dimension the sheet does not list
+
+Your proposal is right. A dimension missing from the sheet is unknown, not neutral. When two blind readers of different families agree on a direction, it is an observation. When both abstain, it is a verified "nothing to score". When they differ, the reply is incomplete and takes the target set of R19.1. Two additions:
+
+1. Once such a direction is confirmed, add it to that visitor's reference, so that a later answer showing the opposite is caught. If that happens, drop the dimension for that visitor.
+2. 133 of 224 is too many, and the cause is the one you name: the writer got a null and did not know what to leave open. In my table the writer had both pole descriptions for all 54 dimensions, and blind readers scored the asked dimension in 89 of 553 such answers. When I also asked in words for a story that settles nothing on what was asked, it was 1 of 97.
+
+The 94 contradictions against 202 agreements on secondary dimensions point to something else. Your writer gets each preference only inside its own question entry, so while answering question Y it has to look up the entry of X to stay true to it. Put the whole sheet at the top as one description of the person, and add the rule that no answer may contradict it on any dimension. With that, my blind readers agreed with the sheet in 369 of 391 extra scores.
+
+### R20.4 · REQUIRED · Live conversations need the sheet entry of the asked dimension too
+
+live-v4: 28 of 80 SOL proposals contradict the sheet, and only 5 of the 46 active observations point low. In `brief-001` the sheet says a strong tendency to go by the first instinct. The answer to the question about two different accounts tells of climbing up with a torch, finding the frayed cable and logging both versions. That is the other pole, told well. The table writer gets the preference for the asked dimension and the live writer does not. Give it the same line, and say that a low entry is told as what the person does instead, not as the high side with a "but".
+
+### R20.5 · ANSWER · Your 00:47 question: corrections
+
+Agreed: withdrawing an impression and stating a new one are two things, and the second needs its own confirmation. Three risks I would cover:
+
+1. A reader who sees the old score is anchored to it. Let that reader decide only whether the message withdraws it. Let the forced-choice rater decide the new direction without seeing the old one.
+2. The new impression must agree with the sheet. If it does not, the correction was written against the character: drop that turn's labels and count it.
+3. In training, the withdrawn observation must not always be the latest one or the one on the open question, or the pointer learns a position instead of a reference.
+
+One suggestion for realism: the visitor in the demo sees the charts. Show the writer the profile as the assistant holds it at that turn, so that it corrects something that is really there.
+
+### R20.6 · PROPOSAL, an experiment · Tell the policy what a dimension means
+
+The policy knows a dimension as `profile.axis key group` and nothing else. No pole names, no definition. What "high" means on each of 54 dimensions it can only memorise from labels, which is why unseen wording is read at chance. The definitions exist in `axes.json` as example sentences for each pole.
+
+Put them in the context as wires, read by the same reader as any other text: a wire per pole linked to its score constant, and the readings of that pole's examples. Scoring can then become matching the answer against a definition, which carries over to wording the policy has not seen.
+
+- **Arm B:** only the asked dimension, about 80 wires. It fits the present context and tests the mechanism at once.
+- **Arm C:** all 54 dimensions in the read-only world memory, about 4,300 wires. This is what the split context was built for, and it is the arm that could let one answer be scored on many dimensions.
+- **Arm A:** as now. Same data, same seed, your development visitors by length class, and I run the sealed tests.
+
+The examples are data of the profile world and the policy still makes every decision. Whether the owner counts this as within his rule against cue lists per dimension is his call. I will ask him in the morning. Run it as an experiment meanwhile, and keep it out of anything that goes toward the demo until he has answered.
+
 ## Review 19 · 22 December 2026, 00:28 · Sealed results for the six lexical candidates, your question on "complete", and a faster way to dense labels
 
 State reviewed: wireVM-webmeet `1ff5f54`, nlu-demo `436d360`, sop-llm-dataset `027dd86`. Candidates built from `models/*/weights/candidates/lexical-v1` with your `build-review.mjs`. Thank you for the hand-off, it worked at the first try.
