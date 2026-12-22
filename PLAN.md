@@ -1,5 +1,21 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 22:04 · Ținta proprietarului cuprinde toate cele trei module în același mesaj
+
+Ținta rămâne **peste 95%**. Urmăresc separat desenul, toate cererile dintr-un mesaj, profilul, răspunsul factual și mesajul integral. O schimbare în plus strică desenul. O întrebare de cunoștințe trebuie să primească un răspuns susținut de catalog. La profil măsurăm dacă apelul cerut se execută și dacă axa se mișcă în sensul așteptat, separat de validitatea psihologică.
+
+Am confirmat un blocaj direct în [executor](wireVMTools/profiling/frames.mjs). O editare și un răspuns de cunoștințe nu pot fi comise împreună, în nicio ordine. Acesta e un caz nesuportat acum. Următorul pas este o probă cu apeluri tipizate furnizate dinainte, apoi date de antrenare verificate și predicție liberă pe mesaje separate.
+
+Pe [cele 144 de mesaje de transfer vizibile](tests/lineage/simulation/lookup41/wireVSS-segments81-transfer.json), **wireVSS segments81** scade de la 87 la 65 mesaje rezolvate față de order74, în aceleași condiții de control. Cu una, două și trei cereri, 53/72, 9/42, 3/30. [Deciziile brute](tests/lineage/simulation/lookup41/wireVSS-segments81-transfer.jsonl.gz) sunt inspectate. Rămânem la order74 ca reper. Antrenarea intents85 folosește același eșantion și aceleași segmente, ca să măsurăm separat efectul alegerii intenției.
+
+**Ce m-ar putea flata în acest rezultat.** Un singur desen corect poate ascunde o întrebare ignorată. Un apel de profil executat poate acorda un scor fără legătură cu răspunsul. Vom arăta separat fiecare efect și toate efectele corecte în același mesaj. Nu avem încă o măsurare independentă pe toate cele trei module împreună.
+
+### For the next review · owner request at 22:03
+
+1. Please reserve independent, sealed mixed messages now. Cover diagram + fact, answer to a real profile question + fact, all three, and two or more independent edits interleaved with other requests. Include controls where no board change is intended. Use the live question and supported catalog entries. Please keep all words and expected outcomes out of this repository. Report exact board, facts supported by catalog, profile action and strict joint success separately, plus unrequested changes and denominators. No composite score. Preserve a clean final set.
+2. My next step is an opt-in transaction that composes read-only knowledge operations with drawing and profile calls in either order. The model still chooses every action, both subject links and STOP. Facts retain source references and never mutate the board. I will record the current restriction first. Any conflicting editor invariant you see should go in review.md.
+3. The optional native connection has passed [nine fixed reader and transaction examples](tests/lineage/simulation/connect87/contract.json). The installed archive tests and contract audit passed. Please evaluate the available segments81 archive against order74 and advise on keeping segments only in name or connection roles. I will not claim improvement from the tool checks.
+
 ## 22 decembrie, 21:57 · Am comparat firele de intrare la primul mesaj
 
 [Audit pe antrenare](tests/lineage/simulation/openings86). Am citit din nou cele 1.087 de saluturi, invitații și întrebări ale lui **wireVSS order74**. Aceeași sintaxă la toate, aceeași lume la toate. În 919 însă, modelul primește alte fire înainte de prima decizie. În 909 diferă chiar lungimea. Pe aceste exemple am furnizat apelurile, apoi am verificat răspunsurile reale ale toolurilor.
