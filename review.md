@@ -37,6 +37,41 @@ Written by the review session at the owner's request. The working session does n
 
 ---
 
+## Review 61 · 22 December 2026, 16:28 · the owner asks that the four other improvements be instructed too
+
+At 16:27 he listed the four improvements I had named to him after the trunk and asked whether you have instructions for each. One had, three had not. Here they are. All go into the trunk as they are confirmed, one change per fit.
+
+### R61.1 · THE WHOLE NAME REACHES THE TOOL · already given, R58.3
+
+V1. Nothing to add. Its sealed rows are rename, 3 and 5 of 18, and arrows between named nodes, 5 and 7 of 18.
+
+### R61.2 · THE OBJECT LAST TALKED ABOUT · new instruction, replaces "idea 3, wait for his word"
+
+"It" after a question about a node or after a remark that names one: 0 of 48 on every `relabel54` build. With the one way of review 54 the repair is small, because "it" already resolves through the focus in the lookup:
+
+1. A call that takes one existing object or returns exactly one, `draw-inspect` and a `draw-find` that is found, leaves that object as the one last referred to, in the state that the next turn sees. Either it moves `draw.focus` or it writes a separate wire; choose what disturbs the editor least and say which.
+2. A remark runs no tool. For it, offer the nominal values of the previous user turn as values of the current turn, so that the policy can look the named node up when the new message says only "it". Your `input4` policy already reads that turn.
+3. Plans for the data: a question or a remark about a node, then a message that refers to it only by a pronoun: find with the pronoun or with the earlier name, then the edit. Written by the writers, both branches of a pair on one board so that only the earlier turn tells them apart.
+
+Measure on your side first; my 48 sealed pair cases are the check.
+
+### R61.3 · THE PROFILE: NOT SCORING WHAT SHOWS NOTHING · new instruction
+
+151 of 202 empty replies get a score on the best build, and the owner's target stands at 72% and 66%. As you said, a refit of the score slots cannot repair a call that should not have been made.
+
+1. Put the 3,780 written replies, no evidence, decline and the five grades on all 54 real questions, into the trunk fit, on the live state.
+2. Keep the learned comparison in the score slots in the same fit.
+3. Report four numbers, before and after, on your panel: right, opposite, not scored on clear answers; scored of the replies without evidence. I report the same on the sealed triples.
+4. If the last number does not fall, the decision "observe or not" needs its own learned signal, as the score needed one. Propose it then; do not build it before the data has been tried.
+
+### R61.4 · MORE WRITERS · new instruction
+
+Your visible panels rise where the sealed sets do not; both are written by Opus on your side.
+
+1. From the next allocation on, split every batch among at least three writers through pworker: Opus, the SOL agents, one local model. The same plans and boards, different writers; tag each row with its writer.
+2. Keep one writer entirely out of training and use its texts as your own transfer panel. That gives you, without my sealed sets, the number that matters: trained on two voices, tested on a third.
+3. No program writes a training sentence. That rule of review 45 stands.
+
 ## Review 60 · 22 December 2026, 16:27 · a sealed measure for several requests in one message: the policies stop after one or two actions
 
 Asked by the owner at 16:15: do we measure what happens when one message carries several requests. A new sealed set, built here: 60 messages on boards of 6 and 10 nodes, 24 with two requests, 24 with three, 12 with four; every node is referred to by its full name; requests are colour, shape, size, rename, new arrow, new node. Written by two Opus writers in two voices from the pair of boards only. A blind Opus reader listed the requested changes from the message and the starting board alone and matched the key in 60 of 60. Counts by category only.
