@@ -1,0 +1,72 @@
+{
+  "mode": "wireVSS",
+  "params": {
+    "arm": "frozen",
+    "source": "a1fe65968253c1482b673fd6d7dd79594d1131515f25265b4454f229381895a3",
+    "menu": "13a28f070ba48eafd0c82deb15d714b85a4564d607695653ecc137d00406f10b",
+    "seed": 731,
+    "lr": 0.00015,
+    "passes": 5,
+    "corpus": "interleaved",
+    "context": "copied",
+    "interviewTurns": 1372,
+    "totalTurns": 9822,
+    "maxMemory": 82,
+    "maxPositions": 1090,
+    "outputAddresses": "ordinal-v1",
+    "inputCondition": "input2",
+    "init": "0ef2b89b5c75ebacc4b43a60cf758fea6fb8a15ffc28692b29a204afcb2763af",
+    "trace": "7a983256e0af0208a94378eaa1443ec2917e9e58baa084a92d5548bf10414052",
+    "trainingRecords": "06ef273a8358e399c22de058d1f95c5d7b02920155be69971bb9bda2d97cbfa4",
+    "excludedDecisions": 0,
+    "tableShas": {
+      "008": "ddb8d142fc190b8397e61981e94c8fe184d49f73b819ac5e05196ad8d118e905",
+      "016": "d5b1d30978d2be36c0e3f0d861d16da4b4a5c5777ab93824b0c90716f34624bf"
+    },
+    "detourControls": 4035,
+    "detourPending": true,
+    "interruptions": 380,
+    "interruptDigest": "5bab16c1350c20a4bb1c8430b4d74f0f877832fa069882d24fc5bff80b42adaf",
+    "newBatch": 4,
+    "unusedAxisMass": true,
+    "marginalizedOperations": 477,
+    "alternatives": [
+      "tool.profile-infer",
+      "tool.profile-observe"
+    ],
+    "withEarlierAxes": 378
+  },
+  "log": [
+    {
+      "passNumber": 1,
+      "decisions": 29871,
+      "loss": 1.1798721466061741,
+      "seconds": 58.26364905099035
+    },
+    {
+      "passNumber": 2,
+      "decisions": 29871,
+      "loss": 0.8850689501547483,
+      "seconds": 114.79889584599005
+    },
+    {
+      "passNumber": 3,
+      "decisions": 29871,
+      "loss": 0.7834486281889621,
+      "seconds": 171.71411694899143
+    },
+    {
+      "passNumber": 4,
+      "decisions": 29871,
+      "loss": 0.6618304542301928,
+      "seconds": 227.08898645199952
+    },
+    {
+      "passNumber": 5,
+      "decisions": 29871,
+      "loss": 0.5478019964833718,
+      "seconds": 283.6399008820008
+    }
+  ],
+  "sha256": "7e7b25ea98a45943490c8a251567873e23316712f52287b2f329acceff167ef3"
+}
