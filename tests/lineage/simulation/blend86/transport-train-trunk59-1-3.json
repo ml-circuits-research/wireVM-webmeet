@@ -1,0 +1,90 @@
+{
+  "parameterRules": [],
+  "weights": "acdc41676d8abe9d8d7cc6b1192d003e8c325727df5829ad7e1ca92201ab16a9",
+  "reader": {
+    "model": "23342f01014c631b3e9fc6275711ea44344f70e47f6b5e6bf7aa76facdc66f1c",
+    "bundle": "0ebcc5f74057f06b59b13b179a419dd2e52aab478b070652a4f1ce0e428cd93e"
+  },
+  "suite": "train",
+  "options": [
+    "trunk59",
+    "1",
+    "3"
+  ],
+  "grader": "9889b64a10b5f4f3b6a236af394a5f9f7f587c4db35a465801d38988a1936e28",
+  "adapted": "79e107dec03f8fa8c8a20ed2bbf632038fb4fadd5bbf60d5781b1edf40f9274f",
+  "driver": "1f872dae3c37e40ebfe98eb03c17ad5f75e2979d761b75b8477926542d8ec653",
+  "handed": 336,
+  "differences": [
+    {
+      "id": "trunk59/s1/bound54-exchanges-v1#6213/exchange-6213",
+      "prior": "@x0 syntax.nominal dependent=\"next\" head=\"position\" @x1 syntax.clause form=fragment modifier=\"Sales\" modifier=\"left\" complement=$x0 @x2 syntax.relation marker=\"of\" from=$x1 to=$x3 @x3 syntax.nominal head=\"Panel\"",
+      "syntax": "@x0 syntax.nominal dependent=\"next\" head=\"position\"\n@x1 syntax.clause form=fragment modifier=\"Sales\" modifier=\"left\" complement=$x0\n@x2 syntax.relation marker=\"of\" from=$x1 to=$x3\n@x3 syntax.nominal head=\"Panel\""
+    },
+    {
+      "id": "trunk59/s1/bound54-exchanges-v1#3270/exchange-3270",
+      "prior": "@x0 syntax.nominal dependent=\"The\" dependent=\"green\" head=\"node\" @x1 syntax.clause form=declarative auxiliary=\"should\" verb=\"point\" subject=$x0 @x2 syntax.relation marker=\"to\" from=$x1 to=$x3 @x3 syntax.nominal head=\"South\"",
+      "syntax": "@x0 syntax.nominal dependent=\"The\" dependent=\"green\" head=\"node\"\n@x1 syntax.clause form=declarative auxiliary=\"should\" verb=\"point\" subject=$x0\n@x2 syntax.relation marker=\"to\" from=$x1 to=$x3\n@x3 syntax.nominal head=\"South\""
+    },
+    {
+      "id": "trunk59/s1/bound54-exchanges-v1#3156/exchange-3156",
+      "prior": "@x0 syntax.clause form=imperative verb=\"Create\" complement=$x1 @x1 syntax.nominal dependent=\"a\" head=\"document\" @x3 syntax.clause form=nonfinite verb=\"named\" complement=$x4 @x4 syntax.nominal head=\"Approve\" @x2 syntax.relation from=$x1 to=$x3",
+      "syntax": "@x0 syntax.clause form=imperative verb=\"Create\" complement=$x1\n@x1 syntax.nominal dependent=\"a\" head=\"document\"\n@x3 syntax.clause form=nonfinite verb=\"named\" complement=$x4\n@x4 syntax.nominal head=\"Approve\"\n@x2 syntax.relation from=$x1 to=$x3"
+    },
+    {
+      "id": "trunk59/s1/bound54-exchanges-v1#3333/exchange-3333",
+      "prior": "@w1 syntax.clause form=imperative verb=\"Place\" complement=$w2 @w2 syntax.nominal head=\"Hub\" @w3 syntax.relation marker=\"at\" from=$w1 to=$w4 @w4 syntax.nominal head=\"x\" @w5 syntax.clause form=imperative verb=\"coordinate\" complement=$w7 @w6 syntax.nominal head=\"-28\" @w7 syntax.coordination conjunction=\"and\" conjunct=$w6 conjunct=$w8 @w8 syntax.nominal head=\"y\" @w9 syntax.clause form=imperative verb=\"coordinate\" complement=$w10 @w10 syntax.nominal head=\"-8\" @w11 syntax.clause form=imperative verb=\"Make\" complement=$w16 @w12 syntax.nominal head=\"Hub\" @w13 syntax.relation marker=\"'s\" from=$w14 to=$w12 @w14 syntax.nominal head=\"width\" @w15 syntax.nominal head=\"258\" @w16 syntax.coordination conjunction=\"and\" conjunct=$w14 conjunct=$w17 @w17 syntax.nominal head=\"height\" @w18 syntax.nominal head=\"97\" @w19 syntax.relation from=$w14 to=$w15 @w20 syntax.relation from=$w17 to=$w18",
+      "syntax": "@w1 syntax.clause form=imperative verb=\"Place\" complement=$w2\n@w2 syntax.nominal head=\"Hub\"\n@w3 syntax.relation marker=\"at\" from=$w1 to=$w4\n@w4 syntax.nominal head=\"x\"\n@w5 syntax.clause form=imperative verb=\"coordinate\" complement=$w7\n@w6 syntax.nominal head=\"-28\"\n@w7 syntax.coordination conjunction=\"and\" conjunct=$w6 conjunct=$w8\n@w8 syntax.nominal head=\"y\"\n@w9 syntax.clause form=imperative verb=\"coordinate\" complement=$w10\n@w10 syntax.nominal head=\"-8\"\n@w11 syntax.clause form=imperative verb=\"Make\" complement=$w16\n@w12 syntax.nominal head=\"Hub\"\n@w13 syntax.relation marker=\"'s\" from=$w14 to=$w12\n@w14 syntax.nominal head=\"width\"\n@w15 syntax.nominal head=\"258\"\n@w16 syntax.coordination conjunction=\"and\" conjunct=$w14 conjunct=$w17\n@w17 syntax.nominal head=\"height\"\n@w18 syntax.nominal head=\"97\"\n@w19 syntax.relation from=$w14 to=$w15\n@w20 syntax.relation from=$w17 to=$w18"
+    },
+    {
+      "id": "trunk59/s1/bound54-exchanges-v1#8947/exchange-8947",
+      "prior": "@x0 syntax.clause form=imperative verb=\"Connect\" complement=$x1 @x1 syntax.nominal head=\"Design\" @x2 syntax.relation marker=\"to\" from=$x1 to=$x3 @x3 syntax.nominal head=\"Order\"",
+      "syntax": "@x0 syntax.clause form=imperative verb=\"Connect\" complement=$x1\n@x1 syntax.nominal head=\"Design\"\n@x2 syntax.relation marker=\"to\" from=$x1 to=$x3\n@x3 syntax.nominal head=\"Order\""
+    },
+    {
+      "id": "trunk59/s1/bound54-exchanges-v1#4904/exchange-4904",
+      "prior": "@x0 syntax.clause form=imperative verb=\"Insert\" complement=$x1 @x1 syntax.nominal dependent=\"a\" head=\"oval\" @x3 syntax.clause form=nonfinite verb=\"called\" complement=$x4 @x4 syntax.nominal head=\"Alert\" @x5 syntax.relation marker=\"on\" from=$x0 to=$x6 @x6 syntax.nominal dependent=\"the\" dependent=\"left\" head=\"side\" @x7 syntax.relation marker=\"of\" from=$x6 to=$x8 @x8 syntax.nominal head=\"Sale\" @x2 syntax.relation from=$x1 to=$x3",
+      "syntax": "@x0 syntax.clause form=imperative verb=\"Insert\" complement=$x1\n@x1 syntax.nominal dependent=\"a\" head=\"oval\"\n@x3 syntax.clause form=nonfinite verb=\"called\" complement=$x4\n@x4 syntax.nominal head=\"Alert\"\n@x5 syntax.relation marker=\"on\" from=$x0 to=$x6\n@x6 syntax.nominal dependent=\"the\" dependent=\"left\" head=\"side\"\n@x7 syntax.relation marker=\"of\" from=$x6 to=$x8\n@x8 syntax.nominal head=\"Sale\"\n@x2 syntax.relation from=$x1 to=$x3"
+    },
+    {
+      "id": "trunk59/s1/bound54-exchanges-v1#7647/exchange-7647",
+      "prior": "@x0 syntax.clause form=imperative discourse=\"Please\" verb=\"make\" modifier=\"narrower\" complement=$x1 complement=$x2 @x1 syntax.nominal head=\"Output\" @x2 syntax.nominal dependent=\"16\" head=\"pixels\" @x3 syntax.coordination conjunction=\"and\" conjunct=$x0 conjunct=$x5 @x4 syntax.nominal dependent=\"22\" head=\"pixels\" @x5 syntax.clause form=fragment modifier=\"taller\" complement=$x4 ellipsis=$x0 @x7 syntax.clause form=nonfinite verb=\"keeping\" complement=$x8 @x8 syntax.nominal dependent=\"the\" dependent=\"bottom\" dependent=\"right\" head=\"corner\" @x9 syntax.relation marker=\"in\" from=$x7 to=$x10 @x10 syntax.nominal head=\"place\" @x6 syntax.relation from=$x3 to=$x7",
+      "syntax": "@x0 syntax.clause form=imperative discourse=\"Please\" verb=\"make\" modifier=\"narrower\" complement=$x1 complement=$x2\n@x1 syntax.nominal head=\"Output\"\n@x2 syntax.nominal dependent=\"16\" head=\"pixels\"\n@x3 syntax.coordination conjunction=\"and\" conjunct=$x0 conjunct=$x5\n@x4 syntax.nominal dependent=\"22\" head=\"pixels\"\n@x5 syntax.clause form=fragment modifier=\"taller\" complement=$x4 ellipsis=$x0\n@x7 syntax.clause form=nonfinite verb=\"keeping\" complement=$x8\n@x8 syntax.nominal dependent=\"the\" dependent=\"bottom\" dependent=\"right\" head=\"corner\"\n@x9 syntax.relation marker=\"in\" from=$x7 to=$x10\n@x10 syntax.nominal head=\"place\"\n@x6 syntax.relation from=$x3 to=$x7"
+    },
+    {
+      "id": "trunk59/s1/bound54-exchanges-v1#4621/exchange-4621",
+      "prior": "@x0 syntax.clause form=imperative verb=\"Arrange\" complement=$x3 @x1 syntax.nominal head=\"Reply\" @x2 syntax.nominal head=\"Pump\" @x3 syntax.coordination conjunction=\"and\" conjunct=$x1 conjunct=$x2 conjunct=$x4 @x4 syntax.nominal head=\"Sale\" @x5 syntax.relation marker=\"in\" from=$x0 to=$x6 @x6 syntax.nominal dependent=\"a\" head=\"column\"",
+      "syntax": "@x0 syntax.clause form=imperative verb=\"Arrange\" complement=$x3\n@x1 syntax.nominal head=\"Reply\"\n@x2 syntax.nominal head=\"Pump\"\n@x3 syntax.coordination conjunction=\"and\" conjunct=$x1 conjunct=$x2 conjunct=$x4\n@x4 syntax.nominal head=\"Sale\"\n@x5 syntax.relation marker=\"in\" from=$x0 to=$x6\n@x6 syntax.nominal dependent=\"a\" head=\"column\""
+    },
+    {
+      "id": "trunk59/s1/bound54-exchanges-v1#7252/exchange-7252",
+      "prior": "@x0 syntax.clause form=imperative verb=\"Put\" complement=$x1 @x1 syntax.nominal dependent=\"a\" dependent=\"new\" head=\"node\" @x3 syntax.clause form=nonfinite verb=\"called\" complement=$x4 @x4 syntax.nominal head=\"Done\" @x5 syntax.relation marker=\"to\" from=$x0 to=$x6 @x6 syntax.nominal dependent=\"the\" head=\"right\" @x7 syntax.relation marker=\"of\" from=$x6 to=$x8 @x8 syntax.nominal head=\"Backend\" @x2 syntax.relation from=$x1 to=$x3",
+      "syntax": "@x0 syntax.clause form=imperative verb=\"Put\" complement=$x1\n@x1 syntax.nominal dependent=\"a\" dependent=\"new\" head=\"node\"\n@x3 syntax.clause form=nonfinite verb=\"called\" complement=$x4\n@x4 syntax.nominal head=\"Done\"\n@x5 syntax.relation marker=\"to\" from=$x0 to=$x6\n@x6 syntax.nominal dependent=\"the\" head=\"right\"\n@x7 syntax.relation marker=\"of\" from=$x6 to=$x8\n@x8 syntax.nominal head=\"Backend\"\n@x2 syntax.relation from=$x1 to=$x3"
+    },
+    {
+      "id": "trunk59/s1/bound54-exchanges-v1#6970/exchange-6970",
+      "prior": "@x0 syntax.nominal head=\"I\" @x1 syntax.clause form=declarative verb=\"need\" subject=$x0 @x2 syntax.nominal head=\"it\" @x4 syntax.clause form=nonfinite verb=\"labeled\" subject=$x2 complement=$x5 @x5 syntax.nominal head=\"Test\" @x6 syntax.relation marker=\"on\" from=$x4 to=$x7 @x7 syntax.nominal dependent=\"the\" head=\"board\" @x3 syntax.relation from=$x1 to=$x4",
+      "syntax": "@x0 syntax.nominal head=\"I\"\n@x1 syntax.clause form=declarative verb=\"need\" subject=$x0\n@x2 syntax.nominal head=\"it\"\n@x4 syntax.clause form=nonfinite verb=\"labeled\" subject=$x2 complement=$x5\n@x5 syntax.nominal head=\"Test\"\n@x6 syntax.relation marker=\"on\" from=$x4 to=$x7\n@x7 syntax.nominal dependent=\"the\" head=\"board\"\n@x3 syntax.relation from=$x1 to=$x4"
+    },
+    {
+      "id": "trunk59/s1/bound54-exchanges-v1#7975/exchange-7975",
+      "prior": "@x0 syntax.clause form=imperative verb=\"Add\" complement=$x1 @x1 syntax.nominal dependent=\"a\" head=\"circle\" @x3 syntax.clause form=nonfinite verb=\"called\" complement=$x4 @x4 syntax.nominal head=\"Invoice\" @x5 syntax.clause form=imperative verb=\"place\" complement=$x6 @x6 syntax.nominal head=\"it\" @x7 syntax.relation marker=\"below\" from=$x5 to=$x8 @x8 syntax.nominal head=\"Trigger\" @x9 syntax.coordination conjunction=\"and\" conjunct=$x0 conjunct=$x5 conjunct=$x10 @x10 syntax.clause form=imperative verb=\"connect\" complement=$x11 @x11 syntax.nominal head=\"Trigger\" @x12 syntax.relation marker=\"to\" from=$x10 to=$x13 @x13 syntax.nominal head=\"Invoice\" @x2 syntax.relation from=$x1 to=$x3",
+      "syntax": "@x0 syntax.clause form=imperative verb=\"Add\" complement=$x1\n@x1 syntax.nominal dependent=\"a\" head=\"circle\"\n@x3 syntax.clause form=nonfinite verb=\"called\" complement=$x4\n@x4 syntax.nominal head=\"Invoice\"\n@x5 syntax.clause form=imperative verb=\"place\" complement=$x6\n@x6 syntax.nominal head=\"it\"\n@x7 syntax.relation marker=\"below\" from=$x5 to=$x8\n@x8 syntax.nominal head=\"Trigger\"\n@x9 syntax.coordination conjunction=\"and\" conjunct=$x0 conjunct=$x5 conjunct=$x10\n@x10 syntax.clause form=imperative verb=\"connect\" complement=$x11\n@x11 syntax.nominal head=\"Trigger\"\n@x12 syntax.relation marker=\"to\" from=$x10 to=$x13\n@x13 syntax.nominal head=\"Invoice\"\n@x2 syntax.relation from=$x1 to=$x3"
+    },
+    {
+      "id": "trunk59/s1/bound54-exchanges-v1#3595/exchange-3595",
+      "prior": "@x0 syntax.clause form=imperative verb=\"Use\" complement=$x1 @x1 syntax.nominal dependent=\"a\" dependent=\"large\" head=\"size\" @x2 syntax.relation marker=\"for\" from=$x0 to=$x3 @x3 syntax.nominal head=\"Flint\"",
+      "syntax": "@x0 syntax.clause form=imperative verb=\"Use\" complement=$x1\n@x1 syntax.nominal dependent=\"a\" dependent=\"large\" head=\"size\"\n@x2 syntax.relation marker=\"for\" from=$x0 to=$x3\n@x3 syntax.nominal head=\"Flint\""
+    },
+    {
+      "id": "trunk59/s1/bound54-exchanges-v1#4528/exchange-4528",
+      "prior": "@x0 syntax.clause form=imperative verb=\"Slide\" modifier=\"just\" complement=$x1 @x1 syntax.nominal head=\"Reply\" @x2 syntax.relation marker=\"to\" from=$x0 to=$x3 @x3 syntax.nominal dependent=\"the\" head=\"left\" @x4 syntax.relation marker=\"of\" from=$x3 to=$x5 @x5 syntax.nominal dependent=\"Stream\" head=\"plaease\"",
+      "syntax": "@x0 syntax.clause form=imperative verb=\"Slide\" modifier=\"just\" complement=$x1\n@x1 syntax.nominal head=\"Reply\"\n@x2 syntax.relation marker=\"to\" from=$x0 to=$x3\n@x3 syntax.nominal dependent=\"the\" head=\"left\"\n@x4 syntax.relation marker=\"of\" from=$x3 to=$x5\n@x5 syntax.nominal dependent=\"Stream\" head=\"plaease\""
+    },
+    {
+      "id": "trunk59/s1/bound54-mass38-pairs39-06#387/pair39-20d6b15b653549aa-2",
+      "prior": "@w1 syntax.clause form=interrogative auxiliary=\"Can\" verb=\"swap\" subject=$w2 complement=$w3\n@w2 syntax.nominal head=\"you\"\n@w3 syntax.nominal dependent=\"the\" dependent=\"sixth\" head=\"node\"\n@w4 syntax.relation marker=\"from\" from=$w1 to=$w5\n@w5 syntax.nominal dependent=\"the\" head=\"left\"\n@w6 syntax.relation marker=\"with\" from=$w1 to=$w7\n@w7 syntax.nominal dependent=\"the\" dependent=\"eighth\" head=\"one\"\n@w8 syntax.clause form=imperative modifier=\"Then\" verb=\"draw\" complement=$w9\n@w9 syntax.nominal dependent=\"an\" head=\"arrow\"\n@w10 syntax.relation marker=\"from\" from=$w8 to=$w11\n@w11 syntax.nominal dependent=\"the\" dependent=\"sixth\" dependent=\"from\" dependent=\"left\" head=\"one\"\n@w12 syntax.relation marker=\"to\" from=$w8 to=$w13\n@w13 syntax.nominal dependent=\"the\" head=\"eighth\"\n@w14 syntax.relation marker=\"so\" from=$w8 to=$w16\n@w15 syntax.nominal head=\"RockFlag\"\n@w16 syntax.clause form=declarative verb=\"points\" subject=$w15\n@w17 syntax.relation marker=\"at\" from=$w16 to=$w18\n@w18 syntax.nominal head=\"DuneFlow\"",
+      "syntax": "@w1 syntax.clause form=interrogative auxiliary=\"Can\" verb=\"swap\" subject=$w2 complement=$w3\n@w2 syntax.nominal head=\"you\"\n@w3 syntax.nominal dependent=\"the\" dependent=\"sixth\" head=\"node\"\n@w4 syntax.relation marker=\"from\" from=$w1 to=$w5\n@w5 syntax.nominal dependent=\"the\" head=\"left\"\n@w6 syntax.relation marker=\"with\" from=$w1 to=$w7\n@w7 syntax.nominal dependent=\"the\" dependent=\"eighth\" head=\"one\"\n@w8 syntax.clause form=imperative modifier=\"Then\" verb=\"draw\" complement=$w9\n@w9 syntax.nominal dependent=\"an\" head=\"arrow\"\n@w10 syntax.relation marker=\"from\" from=$w8 to=$w11\n@w11 syntax.nominal dependent=\"the\" dependent=\"sixth-from-left\" head=\"one\"\n@w12 syntax.relation marker=\"to\" from=$w8 to=$w13\n@w13 syntax.nominal dependent=\"the\" head=\"eighth\"\n@w14 syntax.relation marker=\"so\" from=$w8 to=$w16\n@w15 syntax.nominal head=\"RockFlag\"\n@w16 syntax.clause form=declarative verb=\"points\" subject=$w15\n@w17 syntax.relation marker=\"at\" from=$w16 to=$w18\n@w18 syntax.nominal head=\"DuneFlow\""
+    }
+  ]
+}
