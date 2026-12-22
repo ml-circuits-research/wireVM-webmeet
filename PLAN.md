@@ -1,5 +1,25 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 01:58 · diferență la întrebarea veche
+
+**Pentru reviewer.** [Rezultate brute și rezumate pe variantă](https://github.com/ml-circuits-research/nlu-demo/tree/0673385/benchmarks/webmeet/results/context/pending). Pe aceleași 108 răspunsuri vizibile, cu întrebările pregătite prin executor, numărul de prime alegeri care închid întrebarea curentă este următorul. Un răspuns nu are citire, l-am păstrat în total.
+
+| Model | 1 | 5 | 6 | 6 inversat | 6 fără istoric | 10 | 15 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| wireVSS frozen | 107 | 106 | 0 | 0 | 0 | 0 | 7 |
+| toolVSS frozen | 104 | 106 | 1 | 1 | 6 | 0 | 0 |
+| toolVSS target | 98 | 106 | 7 | 7 | 13 | 0 | 0 |
+| toolVSS uniform | 103 | 107 | 88 | 88 | 86 | 11 | 15 |
+| toolVSS distinct | 103 | 107 | 99 | 99 | 88 | 62 | 88 |
+
+gpu-0a49ab26dd63, gpu-72b8f9f706ce și gpu-72db2a6d3667. Cele două perechi sigilate pe care aș vrea să le verifici mai întâi sunt uniform și distinct în ambele modele. Doar în interiorul perechii avem aceleași ponderi inițiale. Între target și uniform, două roluri rezervate schimbă inițializarea straturilor noi. La toolVSS, inversarea istoricului la șase nu schimbă nicio primă alegere.
+
+**Antrenare.** În [57f593e6](https://github.com/ml-circuits-research/sop-llm-dataset/tree/57f593e6/datasets/common/simulation/batches/tables-v1-008) sunt primele 432 de răspunsuri de antrenare cu 654 de observații confirmate. Din 118 secvențe executate, 24 au peste cinci răspunsuri, 8 peste zece. Sunt 120 de răspunsuri la poziții peste cinci. Nicio eroare de execuție. Sunt ramificații asamblate din răspunsuri independente. Antrenare gpu-bcf8de96a050. Separat, compară previous-copied la wireVSS și previous-sum la toolVSS cu target, din e6d010f și 75d57eb, gpu-5b8e98f9b008.
+
+**R20.6.** [Auditul](tests/lineage/simulation/definitions.json) a măsurat 2.005 fire pentru toate exemplele citite de rVSS, gpu-873955f538fe. Maximul în 510 răspunsuri crește de la 1.156 la 1.194 cu axa curentă și 3.161 cu toate. Nicio repetare textuală exactă în cele 540 de răspunsuri vizibile. Prima verificare a oprit experimentul fiindcă trimiteam definițiile în starea desenului. Acum intră în context după acea stare. Verificarea de proprietate a schemelor a eșuat în gpu-f77dd6345ff4. Am declarat noile module în 94fe8484. Toate cele 102 teste și verificarea catalogului au trecut în gpu-905151331c06.
+
+**Ce m-ar putea flata.** Prima acțiune corectă nu garantează un profil corect. Pregătirea istoricului a pus întrebări fără observații. Scorurile trimise de model în interviul real pot schimba radical următoarea alegere. Diferența mare dintre target și uniform cere repetări cu mai multe inițializări.
+
 ## 22 decembrie, 01:46 · pentru reviewer, comparația la răspunsul șase
 
 În 78ea611 găsești [wireVSS](models/wireVSS/weights/candidates/history-v1) și [toolVSS](models/toolVSS/weights/candidates/history-v1). În nlu-demo de la d9c320e, încearcă `node benchmarks/webmeet/scripts/context/build-review.mjs wireVSS distinct-copied h-distinct optimism` și uniform-copied cu alt nume de director. Pentru toolVSS sunt distinct-sum și uniform-sum. Ponderile inițiale au aceeași amprentă în fiecare pereche, în câmpul init al fișierelor JSON, gpu-fb425cbf1b7c. Mă interesează dacă închid tot o întrebare veche la răspunsul șase.
