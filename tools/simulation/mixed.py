@@ -8,11 +8,13 @@ from fit import (ROOT,pack,load_policy,unpack,read,digest,rehearsal_data,schedul
 from wireVSS.training.memory import MemoryWireVSS
 
 OBSERVE={'tool.profile-infer','tool.profile-observe'}
-TABLES={'tables8','tables100'}
-PAIRED={'repeated','pending'}
+TABLE_SIZES={'tables8':8,'tables100':100,'repeated8':8,'pending8':8}
+TABLES=set(TABLE_SIZES)
+ARGUMENTS={'previous','constant'}
+PAIRED={'repeated','pending','repeated8','pending8'}
 DEFINITIONS={'defnone','defasked','defall'}
 HISTORIES={'uniform','distinct'}
-MARGINAL=TABLES|PAIRED|DEFINITIONS|HISTORIES|{'target','previous'}
+MARGINAL=TABLES|PAIRED|DEFINITIONS|HISTORIES|ARGUMENTS|{'target'}
 def supervision(calls,complete=False):
     # The call that follows the last supported observation is an unknown
     # boundary. No silence label is inferred from a missing annotation.
@@ -33,11 +35,11 @@ def load(mode,corpus):
         ids=np.arange(len(controls))%54
         rng.shuffle(ids)
         assert ids.tolist()==json.loads((ROOT/'tests/lineage/simulation/detour/question-order.json').read_text())
-        controls += [dict(row,question=int(k),withQuestion=corpus=='pending')
+        controls += [dict(row,question=int(k),withQuestion=corpus.startswith('pending'))
                      for row,k in zip(controls,ids)]
     memory=[]
     arm=corpus if corpus in DEFINITIONS|HISTORIES else 'frozen'
-    replay='target' if corpus=='previous' else corpus
+    replay='target' if corpus in ARGUMENTS else corpus
     with subprocess.Popen(['node',Path(__file__).with_name('encode.mjs'),mode,arm,replay],
                          stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True) as child:
         header=read(child)
@@ -54,7 +56,7 @@ def load(mode,corpus):
         assert len(menu['historyRoles'])==2
     calls=[row for g in groups for row in g]
     if corpus in TABLES:
-        assert 510<len(calls)<=510+int(corpus[6:])*54
+        assert 510<len(calls)<=510+TABLE_SIZES[corpus]*54
     else:assert len(calls)==(598 if corpus=='mixed' else 510)
     assert len(memory)==len(calls)+4035*(2 if corpus in PAIRED else 1)
     complete=header['complete']
@@ -133,13 +135,14 @@ def fit(mode,corpus,context,folder,prepared,*,initialization=731):
         if initialization!=731:params['initialization']=initialization
     if corpus in DEFINITIONS:
         params.update(positions=positions,microbatch=4,maxWorkspace=int(max(batches.lens-memory)))
-    if corpus=='previous':
+    if corpus in ARGUMENTS:
         model.enable_argument_context()
-        params.update(argumentContext='previous',replay='target')
+        model.constant_argument=corpus=='constant'
+        params.update(argumentContext=corpus,replay='target')
     if corpus in TABLES:params['tableShas']=table_shas
     if corpus in PAIRED:
         params['detourControls']=4035
-        params['detourPending']=corpus=='pending'
+        params['detourPending']=corpus.startswith('pending')
     alternatives=None
     if corpus in MARGINAL:
         ids=[menu['ops'].index(op) for op in sorted(OBSERVE)]
@@ -183,11 +186,11 @@ def fit(mode,corpus,context,folder,prepared,*,initialization=731):
         assert num==np.count_nonzero(weights)
         log.append(dict(passNumber=epoch+1,decisions=num,loss=total/num,seconds=time.monotonic()-t0))
         print(name,log[-1],flush=True)
-    if corpus=='previous':
+    if corpus in ARGUMENTS:
         assert torch.count_nonzero(model.previous.weight)>0
     pack_weights(out,{k:v.cpu() for k,v in model.state_dict().items()},
                  dict(mode=mode,variant='twice',roles=batches.roles,dataset=menu['dataset'],context=context,simulation=params,
-                 **({'argumentContext':'previous'} if corpus=='previous' else {}),
+                 **({'argumentContext':corpus} if corpus in ARGUMENTS else {}),
                  **({'keyCache':'exact-prefix','positions':positions} if corpus in DEFINITIONS else {})))
     out.with_suffix('.json').write_text(json.dumps(dict(mode=mode,params=params,log=log,sha256=digest(out)),indent=2)+'\n')
 

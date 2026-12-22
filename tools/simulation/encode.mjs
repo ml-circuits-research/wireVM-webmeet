@@ -26,7 +26,7 @@ const {runtime}=await openModel(mode,{weights:false,observer:observer(arm)})
 const base=await policy(runtime,arm)
 const codec=encoder(base)
 const convert=translator(runtime.lib)
-const tableSize=({tables8:8,tables100:100})[corpus]
+const tableSize=({tables8:8,tables100:100,pending8:8,repeated8:8})[corpus]
 const definition=definitions.includes(arm)
 if(definition)assert(mode==='wireVSS'&&corpus===arm)
 const history=histories.includes(arm)
@@ -155,7 +155,7 @@ try{
       }
       assert.equal(state.interview.toSOP(),s.final.profile)
     }else if(q.question!==undefined){
-      assert(['repeated','pending'].includes(corpus)&&q.withQuestion===(corpus==='pending'))
+      assert(['repeated','pending','repeated8','pending8'].includes(corpus)&&q.withQuestion===corpus.startsWith('pending'))
       rows.push(...await detour(runtime,base,convert,q,one))
     }else if(q.editor){
       const steps=[]

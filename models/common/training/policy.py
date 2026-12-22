@@ -45,6 +45,8 @@ class EditorPolicy(nn.Module):
             raise ValueError('Expected shifted argument pointers')
         rows=torch.arange(len(roles),device=keys.device)
         values=keys[rows[:,None],previous.clamp_min(0)]
+        if getattr(self,'constant_argument',False):
+            values=torch.ones_like(values)
         updates=self.previous(values)*(previous>=0).unsqueeze(-1)
         return torch.cat([roles[:,:1],roles[:,1:]+updates],dim=1)
 
