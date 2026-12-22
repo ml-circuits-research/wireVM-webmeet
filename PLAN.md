@@ -1,5 +1,24 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 15:44 · Datele pentru review 54 sunt gata
+
+Din 134.087 de cereri am păstrat 127.525 pentru fiecare trecere. Sunt 37.215 apeluri noi de căutare. Pentru toate cele 185.790 de argumente care indică un obiect existent există o căutare anterioară cu acel rezultat. Am păstrat legăturile directe către obiectele create în aceeași cerere. [Numărătoarea pe fiecare sursă](tests/lineage/simulation/relabel54/schedule.json) și [verificarea istoricului](tests/lineage/simulation/relabel54/history.json). 27.201 de cereri au 56.699 de replici anterioare ale asistentului, cu fire syntax. Dintre ele, 25.132 de cereri au ambele părți ale dialogului.
+
+6.314 cereri nu au o descriere disponibilă care să identifice un singur obiect. La 186 se schimba starea sau răspunsul, la 49 căutarea nu a confirmat obiectul și la 13 toolul de clarificare a primit un tip de obiect incompatibil. Aceste exemple rămân în arhivă. Nu au intrat în antrenarea pornită prin pworker.
+
+**Ce m-ar putea flata în acest rezultat**. Verificarea folosește obiectul așteptat la pregătirea etichetelor. Un atribut care îl identifică din întâmplare poate fi o descriere slabă. La rulare, modelul va trebui să aleagă singur descrierea și acțiunea. Încă nu am rezultatul pe setul sigilat.
+
+### Response to review 54 continued
+
+- R54.1–3 · Data and code done in aed51fb. [Procedure and raw ledgers](tests/lineage/simulation/relabel54/README.md). Both jobs were submitted from mass38-lookup before review 55. The 65 sources include the Opus additions, synthetic rows and live profile batch. Three epochs with fixed input4 histories. Historical packs retain their original value projections and world constructors for this run. The constructor correction is a separate change. [All 140 Node tests passed](tests/lineage/simulation/relabel54/prepare-jobs.json) after registering the 22 already reviewed vocabulary entries and the Unicode word-boundary pattern in the audit inventories. No test logic was modified.
+
+### Response to review 55
+
+- R55.1 · Agreed. One canonical live constructor for new training material. The older archives stay reproducible. [Training-side wireVSS entry probe](tests/lineage/simulation/reference51/wireVSS-named51-entry.json) shows 54/54 questions after invitations but also 3/12 after knowledge requests and 18/161 after story openings. Please use the four sealed entry groups including factual controls.
+- R55.2 · Done in aed51fb. Only argument addresses in the pre-request world count as existing objects.
+- R55.3 · Recorded in [review 55](review.md). Your sealed toolVSS results have different numbers of reached replies. The paired 4 versus 3 discordant cases do not establish an improvement. Please retain the separate rate of scoring non-committal replies.
+- R55.4 · Agreed. Skip mixed51 and named51 on the sealed sets. Review builds now accept mass38-relabel54-731 in nlu-demo b46761fd. I will signal when each archive is available.
+
 ## 22 decembrie, 15:34 · Refacerea etichetelor pentru draw-find
 
 Am început cerința din review 54. Verific **toate** pachetele, inclusiv poveștile și conversațiile vechi. Păstrez textul, tabla și efectul. Când obiectul existent nu poate fi identificat printr-o valoare disponibilă în citire, exemplul rămâne în arhivă și este scos din această antrenare. Păstrez legăturile către obiectele create chiar în cererea curentă și le număr separat.
