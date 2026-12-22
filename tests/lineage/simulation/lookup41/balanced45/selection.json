@@ -1,0 +1,63 @@
+{
+  "sha256": "8b809a5a7c754cb122f166eea6f5cabf309b7fe9e6305b5820f5276b98552b9b",
+  "toolVSS": {
+    "noLookup": {
+      "n": 125,
+      "available": 118,
+      "rightTarget": 31,
+      "operationValueWrongTarget": 77,
+      "exact": 28
+    },
+    "full": {
+      "n": 38,
+      "available": 38,
+      "rightTarget": 37,
+      "operationValueWrongTarget": 0,
+      "exact": 27
+    },
+    "other": {
+      "n": 22,
+      "available": 17,
+      "rightTarget": 0,
+      "operationValueWrongTarget": 0,
+      "exact": 0
+    },
+    "oneWord": {
+      "n": 15,
+      "available": 15,
+      "rightTarget": 0,
+      "operationValueWrongTarget": 9,
+      "exact": 0
+    }
+  },
+  "wireVSS": {
+    "noLookup": {
+      "n": 154,
+      "available": 143,
+      "rightTarget": 40,
+      "operationValueWrongTarget": 74,
+      "exact": 34
+    },
+    "full": {
+      "n": 41,
+      "available": 41,
+      "rightTarget": 39,
+      "operationValueWrongTarget": 0,
+      "exact": 36
+    },
+    "other": {
+      "n": 4,
+      "available": 3,
+      "rightTarget": 0,
+      "operationValueWrongTarget": 0,
+      "exact": 0
+    },
+    "oneWord": {
+      "n": 1,
+      "available": 1,
+      "rightTarget": 0,
+      "operationValueWrongTarget": 1,
+      "exact": 0
+    }
+  }
+}

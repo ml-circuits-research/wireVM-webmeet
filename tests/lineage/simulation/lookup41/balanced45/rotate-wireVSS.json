@@ -1,0 +1,39 @@
+{
+  "mode": "wireVSS",
+  "weights": "1c745ed0e8a3384d9d97a3671a0b661465928b1c6e8b411f598bac35cda0c668",
+  "reference": "6841420d0bfb85643a581a43b07a42bd8bf9bdf2386b89230cff8630c8fedff0",
+  "raw": "7e62a54872b83c6a94b33b04b4ca7ae71ca276601bee48748bd010f61543dd92",
+  "excluded": 7,
+  "all": {
+    "n": 234,
+    "original": 205,
+    "after": 188,
+    "sameId": 4,
+    "both": 188,
+    "stale": 2
+  },
+  "changed": {
+    "n": 233,
+    "original": 204,
+    "after": 187,
+    "sameId": 4,
+    "both": 187,
+    "stale": 2
+  },
+  "single": {
+    "n": 190,
+    "original": 168,
+    "after": 161,
+    "sameId": 4,
+    "both": 161,
+    "stale": 2
+  },
+  "arrow": {
+    "n": 43,
+    "original": 36,
+    "after": 26,
+    "sameId": 0,
+    "both": 26,
+    "stale": 0
+  }
+}

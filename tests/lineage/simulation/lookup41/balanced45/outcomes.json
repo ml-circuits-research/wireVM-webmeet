@@ -1,0 +1,696 @@
+{
+  "toolVSS": {
+    "authored": {
+      "cases-base": {
+        "raw": "reader44/toolVSS-authored-cases.jsonl.gz",
+        "sha256": "4de1c3f03879707d8893ca3099e88cbb60b805d53f9789166f9521b427758a00",
+        "total": 56,
+        "passed": 9,
+        "gained": [
+          "o11"
+        ],
+        "lost": [
+          "o14"
+        ],
+        "available": 44,
+        "firstLookup": 41,
+        "fullHint": 25,
+        "exactLookup": 8
+      },
+      "cases-extended": {
+        "raw": "reader44/toolVSS-authored-cases.jsonl.gz",
+        "sha256": "4de1c3f03879707d8893ca3099e88cbb60b805d53f9789166f9521b427758a00",
+        "total": 56,
+        "passed": 19,
+        "gained": [
+          "o01",
+          "o11"
+        ],
+        "lost": [
+          "c02",
+          "c05",
+          "c13",
+          "c14",
+          "o02",
+          "o12",
+          "o13",
+          "o14"
+        ],
+        "available": 44,
+        "firstLookup": 41,
+        "fullHint": 25,
+        "exactLookup": 18
+      },
+      "transfer-base": {
+        "raw": "reader44/toolVSS-authored-transfer.jsonl.gz",
+        "sha256": "92508273662c4eb7559d714bf06336333b913dbe74cb74fd617e034f15813a0a",
+        "total": 144,
+        "passed": 23,
+        "gained": [
+          "transfer41-02-swapped",
+          "transfer41-20-swapped",
+          "transfer41-28-swapped",
+          "transfer41-44-swapped"
+        ],
+        "lost": [
+          "transfer41-04-original",
+          "transfer41-04-permuted",
+          "transfer41-04-swapped",
+          "transfer41-05-original",
+          "transfer41-05-permuted",
+          "transfer41-05-swapped",
+          "transfer41-12-original",
+          "transfer41-12-permuted",
+          "transfer41-12-swapped",
+          "transfer41-18-original",
+          "transfer41-18-permuted",
+          "transfer41-18-swapped",
+          "transfer41-20-original",
+          "transfer41-20-permuted",
+          "transfer41-27-original",
+          "transfer41-27-permuted",
+          "transfer41-27-swapped",
+          "transfer41-30-original",
+          "transfer41-30-permuted",
+          "transfer41-33-original",
+          "transfer41-33-permuted",
+          "transfer41-36-original",
+          "transfer41-36-permuted",
+          "transfer41-36-swapped",
+          "transfer41-41-original",
+          "transfer41-41-permuted",
+          "transfer41-41-swapped"
+        ],
+        "checks": {
+          "total": 36,
+          "passed": 13,
+          "gained": [
+            "transfer41-20-swapped"
+          ],
+          "lost": [
+            "transfer41-04-original",
+            "transfer41-04-permuted",
+            "transfer41-04-swapped",
+            "transfer41-12-original",
+            "transfer41-12-permuted",
+            "transfer41-12-swapped",
+            "transfer41-18-original",
+            "transfer41-18-permuted",
+            "transfer41-18-swapped",
+            "transfer41-20-original",
+            "transfer41-20-permuted",
+            "transfer41-27-original",
+            "transfer41-27-permuted",
+            "transfer41-27-swapped",
+            "transfer41-36-original",
+            "transfer41-36-permuted",
+            "transfer41-36-swapped",
+            "transfer41-41-original",
+            "transfer41-41-permuted",
+            "transfer41-41-swapped"
+          ]
+        },
+        "other": {
+          "total": 108,
+          "passed": 10,
+          "gained": [
+            "transfer41-02-swapped",
+            "transfer41-28-swapped",
+            "transfer41-44-swapped"
+          ],
+          "lost": [
+            "transfer41-05-original",
+            "transfer41-05-permuted",
+            "transfer41-05-swapped",
+            "transfer41-30-original",
+            "transfer41-30-permuted",
+            "transfer41-33-original",
+            "transfer41-33-permuted"
+          ]
+        },
+        "unrequested": [
+          "transfer41-12-original",
+          "transfer41-12-permuted",
+          "transfer41-41-original",
+          "transfer41-41-swapped",
+          "transfer41-41-permuted"
+        ],
+        "two": {
+          "n": 42,
+          "pass": 0,
+          "changed": 9,
+          "failed": 11,
+          "succeeded": 3,
+          "goals": 84
+        },
+        "three": {
+          "n": 30,
+          "pass": 0,
+          "changed": 7,
+          "failed": 12,
+          "succeeded": 2,
+          "goals": 90
+        },
+        "stable": 6,
+        "goals": 246,
+        "succeeded": 28
+      }
+    },
+    "lookup": {
+      "cases-base": {
+        "raw": "reader44/toolVSS-lookup-cases.jsonl.gz",
+        "sha256": "1b92fe0a32a5f1757104291422c0d6a4374deacbf48af04ff4acf2d6a66940ca",
+        "total": 56,
+        "passed": 9,
+        "gained": [],
+        "lost": [],
+        "available": 44,
+        "firstLookup": 50,
+        "fullHint": 26,
+        "exactLookup": 9
+      },
+      "cases-extended": {
+        "raw": "reader44/toolVSS-lookup-cases.jsonl.gz",
+        "sha256": "1b92fe0a32a5f1757104291422c0d6a4374deacbf48af04ff4acf2d6a66940ca",
+        "total": 56,
+        "passed": 25,
+        "gained": [],
+        "lost": [],
+        "available": 44,
+        "firstLookup": 50,
+        "fullHint": 26,
+        "exactLookup": 25
+      },
+      "transfer-base": {
+        "raw": "reader44/toolVSS-lookup-transfer.jsonl.gz",
+        "sha256": "94a300c5170f4ae36fbc4de6ab929c15add79567c378633f87e6b45d5a819343",
+        "total": 144,
+        "passed": 46,
+        "gained": [],
+        "lost": [],
+        "checks": {
+          "total": 36,
+          "passed": 32,
+          "gained": [],
+          "lost": []
+        },
+        "other": {
+          "total": 108,
+          "passed": 14,
+          "gained": [],
+          "lost": []
+        },
+        "unrequested": [],
+        "two": {
+          "n": 42,
+          "pass": 5,
+          "changed": 10,
+          "failed": 7,
+          "succeeded": 14,
+          "goals": 84
+        },
+        "three": {
+          "n": 30,
+          "pass": 0,
+          "changed": 11,
+          "failed": 4,
+          "succeeded": 1,
+          "goals": 90
+        },
+        "stable": 14,
+        "goals": 246,
+        "succeeded": 56
+      }
+    },
+    "balanced45": {
+      "cases-base": {
+        "raw": "toolVSS-balanced45-cases.jsonl.gz",
+        "sha256": "1c7015c1a4d777fe2826c2fb2b49359aafaeac068095f8d474106bd0777366ea",
+        "total": 56,
+        "passed": 8,
+        "gained": [],
+        "lost": [
+          "k11"
+        ],
+        "available": 44,
+        "firstLookup": 46,
+        "fullHint": 21,
+        "exactLookup": 8
+      },
+      "cases-extended": {
+        "raw": "toolVSS-balanced45-cases.jsonl.gz",
+        "sha256": "1c7015c1a4d777fe2826c2fb2b49359aafaeac068095f8d474106bd0777366ea",
+        "total": 56,
+        "passed": 22,
+        "gained": [
+          "o01"
+        ],
+        "lost": [
+          "c02",
+          "k11",
+          "o08",
+          "o12"
+        ],
+        "available": 44,
+        "firstLookup": 46,
+        "fullHint": 21,
+        "exactLookup": 21
+      },
+      "transfer-base": {
+        "raw": "toolVSS-balanced45-transfer.jsonl.gz",
+        "sha256": "0419e84bfbe71b36e0cc7b3fd47a30618185072b7d75bf941e3b110c3089a57b",
+        "total": 144,
+        "passed": 50,
+        "gained": [
+          "transfer41-02-original",
+          "transfer41-02-permuted",
+          "transfer41-02-swapped",
+          "transfer41-06-permuted",
+          "transfer41-28-original",
+          "transfer41-28-permuted"
+        ],
+        "lost": [
+          "transfer41-42-original",
+          "transfer41-42-permuted"
+        ],
+        "checks": {
+          "total": 36,
+          "passed": 32,
+          "gained": [],
+          "lost": []
+        },
+        "other": {
+          "total": 108,
+          "passed": 18,
+          "gained": [
+            "transfer41-02-original",
+            "transfer41-02-permuted",
+            "transfer41-02-swapped",
+            "transfer41-06-permuted",
+            "transfer41-28-original",
+            "transfer41-28-permuted"
+          ],
+          "lost": [
+            "transfer41-42-original",
+            "transfer41-42-permuted"
+          ]
+        },
+        "unrequested": [],
+        "two": {
+          "n": 42,
+          "pass": 6,
+          "changed": 15,
+          "failed": 11,
+          "succeeded": 18,
+          "goals": 84
+        },
+        "three": {
+          "n": 30,
+          "pass": 0,
+          "changed": 10,
+          "failed": 10,
+          "succeeded": 3,
+          "goals": 90
+        },
+        "stable": 14,
+        "goals": 246,
+        "succeeded": 65
+      }
+    }
+  },
+  "wireVSS": {
+    "authored": {
+      "cases-base": {
+        "raw": "reader44/wireVSS-authored-cases.jsonl.gz",
+        "sha256": "31cbcb6a80b234d4dc4bd617231dc1935fd6f456fb72f9108e1627cccddf9b5e",
+        "total": 56,
+        "passed": 9,
+        "gained": [
+          "k07",
+          "s11"
+        ],
+        "lost": [
+          "k03",
+          "o02",
+          "o05"
+        ],
+        "available": 44,
+        "firstLookup": 43,
+        "fullHint": 19,
+        "exactLookup": 7
+      },
+      "cases-extended": {
+        "raw": "reader44/wireVSS-authored-cases.jsonl.gz",
+        "sha256": "31cbcb6a80b234d4dc4bd617231dc1935fd6f456fb72f9108e1627cccddf9b5e",
+        "total": 56,
+        "passed": 20,
+        "gained": [
+          "k07",
+          "s03",
+          "s11"
+        ],
+        "lost": [
+          "c02",
+          "c09",
+          "k03",
+          "o02",
+          "o05",
+          "o08",
+          "s06",
+          "s10"
+        ],
+        "available": 44,
+        "firstLookup": 43,
+        "fullHint": 19,
+        "exactLookup": 19
+      },
+      "transfer-base": {
+        "raw": "reader44/wireVSS-authored-transfer.jsonl.gz",
+        "sha256": "6955f1828594b068c7ce5bea803cb0e9216db11b734d9fcd101141c62b7d2ed8",
+        "total": 144,
+        "passed": 31,
+        "gained": [
+          "transfer41-01-original",
+          "transfer41-01-permuted",
+          "transfer41-01-swapped",
+          "transfer41-02-swapped",
+          "transfer41-20-original",
+          "transfer41-20-permuted",
+          "transfer41-44-original",
+          "transfer41-44-permuted"
+        ],
+        "lost": [
+          "transfer41-02-original",
+          "transfer41-02-permuted",
+          "transfer41-04-original",
+          "transfer41-04-permuted",
+          "transfer41-04-swapped",
+          "transfer41-05-original",
+          "transfer41-05-permuted",
+          "transfer41-05-swapped",
+          "transfer41-12-original",
+          "transfer41-12-permuted",
+          "transfer41-12-swapped",
+          "transfer41-18-original",
+          "transfer41-18-permuted",
+          "transfer41-18-swapped",
+          "transfer41-27-original",
+          "transfer41-27-permuted",
+          "transfer41-27-swapped",
+          "transfer41-30-original",
+          "transfer41-30-permuted",
+          "transfer41-30-swapped",
+          "transfer41-33-original",
+          "transfer41-33-permuted",
+          "transfer41-36-original",
+          "transfer41-36-permuted",
+          "transfer41-36-swapped",
+          "transfer41-38-swapped",
+          "transfer41-43-original",
+          "transfer41-43-permuted",
+          "transfer41-43-swapped"
+        ],
+        "checks": {
+          "total": 36,
+          "passed": 11,
+          "gained": [
+            "transfer41-20-original",
+            "transfer41-20-permuted"
+          ],
+          "lost": [
+            "transfer41-04-original",
+            "transfer41-04-permuted",
+            "transfer41-04-swapped",
+            "transfer41-12-original",
+            "transfer41-12-permuted",
+            "transfer41-12-swapped",
+            "transfer41-18-original",
+            "transfer41-18-permuted",
+            "transfer41-18-swapped",
+            "transfer41-27-original",
+            "transfer41-27-permuted",
+            "transfer41-27-swapped",
+            "transfer41-36-original",
+            "transfer41-36-permuted",
+            "transfer41-36-swapped",
+            "transfer41-43-original",
+            "transfer41-43-permuted",
+            "transfer41-43-swapped"
+          ]
+        },
+        "other": {
+          "total": 108,
+          "passed": 20,
+          "gained": [
+            "transfer41-01-original",
+            "transfer41-01-permuted",
+            "transfer41-01-swapped",
+            "transfer41-02-swapped",
+            "transfer41-44-original",
+            "transfer41-44-permuted"
+          ],
+          "lost": [
+            "transfer41-02-original",
+            "transfer41-02-permuted",
+            "transfer41-05-original",
+            "transfer41-05-permuted",
+            "transfer41-05-swapped",
+            "transfer41-30-original",
+            "transfer41-30-permuted",
+            "transfer41-30-swapped",
+            "transfer41-33-original",
+            "transfer41-33-permuted",
+            "transfer41-38-swapped"
+          ]
+        },
+        "unrequested": [
+          "transfer41-27-original",
+          "transfer41-27-permuted",
+          "transfer41-41-original",
+          "transfer41-41-swapped",
+          "transfer41-41-permuted"
+        ],
+        "two": {
+          "n": 42,
+          "pass": 3,
+          "changed": 12,
+          "failed": 13,
+          "succeeded": 7,
+          "goals": 84
+        },
+        "three": {
+          "n": 30,
+          "pass": 0,
+          "changed": 7,
+          "failed": 10,
+          "succeeded": 4,
+          "goals": 90
+        },
+        "stable": 9,
+        "goals": 246,
+        "succeeded": 39
+      }
+    },
+    "lookup": {
+      "cases-base": {
+        "raw": "reader44/wireVSS-lookup-cases.jsonl.gz",
+        "sha256": "8a6df8cba3c50c3210b4cb53132cd2c6d2222cc7c4257c8b58d7efa45ff7c6b7",
+        "total": 56,
+        "passed": 10,
+        "gained": [],
+        "lost": [],
+        "available": 44,
+        "firstLookup": 42,
+        "fullHint": 27,
+        "exactLookup": 8
+      },
+      "cases-extended": {
+        "raw": "reader44/wireVSS-lookup-cases.jsonl.gz",
+        "sha256": "8a6df8cba3c50c3210b4cb53132cd2c6d2222cc7c4257c8b58d7efa45ff7c6b7",
+        "total": 56,
+        "passed": 25,
+        "gained": [],
+        "lost": [],
+        "available": 44,
+        "firstLookup": 42,
+        "fullHint": 27,
+        "exactLookup": 24
+      },
+      "transfer-base": {
+        "raw": "reader44/wireVSS-lookup-transfer.jsonl.gz",
+        "sha256": "8508800ad0bfc0fa3522a0319b764dafc5a880f5d5131e8efa93586206456204",
+        "total": 144,
+        "passed": 52,
+        "gained": [],
+        "lost": [],
+        "checks": {
+          "total": 36,
+          "passed": 27,
+          "gained": [],
+          "lost": []
+        },
+        "other": {
+          "total": 108,
+          "passed": 25,
+          "gained": [],
+          "lost": []
+        },
+        "unrequested": [
+          "transfer41-41-original",
+          "transfer41-41-swapped",
+          "transfer41-41-permuted"
+        ],
+        "two": {
+          "n": 42,
+          "pass": 10,
+          "changed": 19,
+          "failed": 9,
+          "succeeded": 25,
+          "goals": 84
+        },
+        "three": {
+          "n": 30,
+          "pass": 0,
+          "changed": 5,
+          "failed": 5,
+          "succeeded": 3,
+          "goals": 90
+        },
+        "stable": 16,
+        "goals": 246,
+        "succeeded": 70
+      }
+    },
+    "balanced45": {
+      "cases-base": {
+        "raw": "wireVSS-balanced45-cases.jsonl.gz",
+        "sha256": "0ba3532aaac40fc54becfe39e80d1e0b4db8fde809409288613b3fbe4f41ab1f",
+        "total": 56,
+        "passed": 10,
+        "gained": [
+          "k02",
+          "k07",
+          "s01"
+        ],
+        "lost": [
+          "k03",
+          "o02",
+          "o05"
+        ],
+        "available": 44,
+        "firstLookup": 40,
+        "fullHint": 22,
+        "exactLookup": 7
+      },
+      "cases-extended": {
+        "raw": "wireVSS-balanced45-cases.jsonl.gz",
+        "sha256": "0ba3532aaac40fc54becfe39e80d1e0b4db8fde809409288613b3fbe4f41ab1f",
+        "total": 56,
+        "passed": 24,
+        "gained": [
+          "c05",
+          "k02",
+          "k07",
+          "o12",
+          "s01",
+          "s13"
+        ],
+        "lost": [
+          "c03",
+          "c14",
+          "k03",
+          "o02",
+          "o05",
+          "s05",
+          "s10"
+        ],
+        "available": 44,
+        "firstLookup": 40,
+        "fullHint": 22,
+        "exactLookup": 21
+      },
+      "transfer-base": {
+        "raw": "wireVSS-balanced45-transfer.jsonl.gz",
+        "sha256": "385105f80229c3a0143c47ed3f6ed085d124e091622729f051855aae8aaeccc8",
+        "total": 144,
+        "passed": 55,
+        "gained": [
+          "transfer41-06-original",
+          "transfer41-06-swapped",
+          "transfer41-10-original",
+          "transfer41-10-permuted",
+          "transfer41-11-swapped",
+          "transfer41-20-swapped",
+          "transfer41-38-original",
+          "transfer41-38-permuted",
+          "transfer41-44-original",
+          "transfer41-44-permuted"
+        ],
+        "lost": [
+          "transfer41-02-original",
+          "transfer41-02-permuted",
+          "transfer41-42-original",
+          "transfer41-42-permuted",
+          "transfer41-45-original",
+          "transfer41-45-permuted",
+          "transfer41-45-swapped"
+        ],
+        "checks": {
+          "total": 36,
+          "passed": 30,
+          "gained": [
+            "transfer41-10-original",
+            "transfer41-10-permuted",
+            "transfer41-20-swapped"
+          ],
+          "lost": []
+        },
+        "other": {
+          "total": 108,
+          "passed": 25,
+          "gained": [
+            "transfer41-06-original",
+            "transfer41-06-swapped",
+            "transfer41-11-swapped",
+            "transfer41-38-original",
+            "transfer41-38-permuted",
+            "transfer41-44-original",
+            "transfer41-44-permuted"
+          ],
+          "lost": [
+            "transfer41-02-original",
+            "transfer41-02-permuted",
+            "transfer41-42-original",
+            "transfer41-42-permuted",
+            "transfer41-45-original",
+            "transfer41-45-permuted",
+            "transfer41-45-swapped"
+          ]
+        },
+        "unrequested": [
+          "transfer41-41-original",
+          "transfer41-41-permuted"
+        ],
+        "two": {
+          "n": 42,
+          "pass": 11,
+          "changed": 21,
+          "failed": 6,
+          "succeeded": 25,
+          "goals": 84
+        },
+        "three": {
+          "n": 30,
+          "pass": 0,
+          "changed": 18,
+          "failed": 0,
+          "succeeded": 4,
+          "goals": 90
+        },
+        "stable": 16,
+        "goals": 246,
+        "succeeded": 73
+      }
+    }
+  }
+}

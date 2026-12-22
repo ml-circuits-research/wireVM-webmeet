@@ -6,9 +6,9 @@ rows={r['id']:r for r in map(json.loads,(root/'transfer.jsonl').read_bytes().spl
 stage=sys.argv[1]
 def save(name,text):
     path=root/name
-    if path.exists():assert path.read_text()==text
+    if path.exists():assert path.read_text().rstrip()==text.rstrip()
     else:
-        with path.open('x') as f:f.write(text)
+        with path.open('x') as f:f.write(text.rstrip()+'\n')
 def change(before,after):
     names={'obj'+str(i+1):x['label'] for i,x in enumerate(before)}
     result=[]

@@ -1,0 +1,13 @@
+{
+  "mode": "wireVSS",
+  "weights": "1c745ed0e8a3384d9d97a3671a0b661465928b1c6e8b411f598bac35cda0c668",
+  "selection": "3b6de9ee6ba6d948d126e73cd582a1574d90f5129344a66696f8854d4be2405f",
+  "raw": "6841420d0bfb85643a581a43b07a42bd8bf9bdf2386b89230cff8630c8fedff0",
+  "n": 241,
+  "differentInput": 241,
+  "original": 204,
+  "reversed": 204,
+  "both": 199,
+  "lost": 5,
+  "gained": 5
+}

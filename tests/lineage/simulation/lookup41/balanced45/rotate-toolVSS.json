@@ -1,0 +1,39 @@
+{
+  "mode": "toolVSS",
+  "weights": "57fbe06cb56e06ed700db52790f8ed212a9fb714de52bc188a993d13d1fafbd9",
+  "reference": "1e2d8545bb8dc1a8ef54e9da19967ec8c51e5a10f514a647bd8c36e7d462b90c",
+  "raw": "536724defa7e8d876c9e137e2a84751fd3b6e47fac983a5df692508875679446",
+  "excluded": 7,
+  "all": {
+    "n": 234,
+    "original": 168,
+    "after": 168,
+    "sameId": 7,
+    "both": 155,
+    "stale": 2
+  },
+  "changed": {
+    "n": 233,
+    "original": 167,
+    "after": 167,
+    "sameId": 7,
+    "both": 154,
+    "stale": 2
+  },
+  "single": {
+    "n": 190,
+    "original": 150,
+    "after": 149,
+    "sameId": 6,
+    "both": 144,
+    "stale": 2
+  },
+  "arrow": {
+    "n": 43,
+    "original": 17,
+    "after": 18,
+    "sameId": 1,
+    "both": 10,
+    "stale": 0
+  }
+}
