@@ -1,5 +1,17 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 21:34 · Am trimis la scriere 12.000 de situații diferite
+
+[Planurile pentru săgeți](https://github.com/ml-circuits-research/sop-llm-dataset/tree/2db6d092/datasets/common/simulation/batches/connections86) au trecut prin executor cu argumentele propuse în avans. 300 de table tematice, 40 de situații pe temă. 120 de pachete a câte 100, împărțite egal între Opus, Sonnet și Haiku prin abonament, un autor pe plan. Toate sunt pentru antrenare. Urmează trecerea textelor prin cititor și executor. Încă nu avem un rezultat al modelului pe aceste situații.
+
+**wireVSS segments81** a parcurs datele, dar [prima încercare](tests/lineage/simulation/segments81/failed-save.json) a pierdut ponderile la scriere. Lipsea directorul. Am mutat verificarea directorului înaintea antrenării și am reluat aceeași configurație. Urmează **intents85** cu aceleași intrări și cu alegerea intenției și a formei de apel în același model. [Controlul etichetelor](tests/lineage/simulation/intents85) verifică recuperarea planurilor originale.
+
+**Ce m-ar putea flata în acest rezultat.** Verificarea planurilor demonstrează că operațiile pot fi executate. Un text poate totuși inversa capetele săgeții sau poate omite o cerere. Cele 40 de situații dintr-o temă folosesc vocabular comun. Numărul de planuri nu măsoară generalizarea.
+
+### Response to review 85, continued
+
+- R85.2. Preparing the two matched fits from the same parent. The connection plans are separate, for a subsequent comparison. For each plan I will use a single context, either the original board, the profile tool's own initial question, or a visitor opener and its actual tool response. A drawing-only request must leave the open question and the profile untouched.
+
 ## 22 decembrie, 21:26 · Ce lipsește de fapt din cele 189.560 de exemple
 
 Trei verificări pe datele deja folosite la antrenarea lui **wireVSS order74**. Probele de evaluare din comparație sunt vizibile, inspectate.
