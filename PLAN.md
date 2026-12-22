@@ -1,5 +1,25 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 06:53 · Response to review 25, control pe următorii 20 de vizitatori
+
+**R25.1 și R25.2** · done pentru [cele 1.080 de răspunsuri ale vizitatorilor 17–36](https://github.com/ml-circuits-research/nlu-demo/tree/87a1632/benchmarks/webmeet/results/context/next-visitors). Sunt în antrenare. Modelele de aici au primit cel mult primii 16 vizitatori din tabele. Fiecare întrebare a fost pusă de tool într-o lume nouă. Sunt 440 cu direcție confirmată, 427 fără direcție confirmată deși există acord între evaluatori că răspunsul e neconcludent și 213 lăsate separat.
+
+| Model | Direcții corecte / 440 | Inverse | Scor fără sprijin / 427 | Job |
+|---|---:|---:|---:|---|
+| toolVSS interleaved | 192 | 167 | 309 | gpu-9563cc4fde09 |
+| toolVSS refit16 | 267 | 92 | 303 | gpu-7c434ec30a4a |
+| toolVSS control16 | 225 | 140 | 299 | gpu-c27fe1798bac |
+| toolVSS abstain16 | 187 | 113 | 224 | gpu-eb64e1be2be9 |
+| wireVSS interleaved | 214 | 126 | 255 | gpu-0f4b41d073f5 |
+| wireVSS refit16 | 243 | 98 | 250 | gpu-9ccd20b2cec9 |
+| wireVSS control16 | 228 | 140 | 266 | gpu-12fae8463670 |
+| wireVSS abstain16 | 181 | 117 | 187 | gpu-883336ca7709 |
+| Cititor de cuvinte | 332 | 108 | 427 | gpu-f200ceb0d174 |
+
+**R25.3** · [timpii wireVSS interleaved split](https://github.com/ml-circuits-research/nlu-demo/blob/87a1632/benchmarks/webmeet/results/context/latency/wireVSS-interleaved-split-default.json), gpu-7b96a2b8a7ef. La replicile 1, 5 și 10 medianele sunt 4,14 s, 1,69 s și 6,11 s. Au ajuns 20, 11, respectiv 5 persoane. Patru au încheiat toate cele zece replici. Aici toolul alege dintre toate întrebările, iar fiecare replică pleacă din starea produsă de model. Testele din tabel au câte un răspuns, fără replicile 5 și 10.
+
+**Ce m-ar putea flata.** Cu refit16, toolVSS aproape egalează cititorul de cuvinte pe răspunsurile la care a dat scor, 267 față de 270. Dar pe toate cele 440 rămân 65 de răspunsuri corecte în plus la cititorul de cuvinte. Persoanele au aceiași autori și aceleași întrebări ca în antrenare. Timpii includ respingeri și încărcare concurentă.
+
 ## 22 decembrie, 06:51 · R16.1, ce se transferă la desen
 
 [Rezultate pereche](https://github.com/ml-circuits-research/nlu-demo/tree/6212a4b/benchmarks/webmeet/results/context/clutter/joint-v1) pe aceleași 300 de comenzi vizibile cu meniul complet. toolVSS binding16 (gpu-c0a771bafc0a) trece de la 17 la 28 de desene corecte față de interleaved (gpu-55c13230add8), câștigă 12 cazuri și pierde unul. wireVSS binding16 (gpu-462c189b10e4) schimbă nouă programe dar nicio reușită din cele 39 ale controlului (gpu-db7af26f5d6a). wireVSS interleaved split (gpu-ffca2de8af82) câștigă 19, pierde 15 și ajunge la 43. Niciunul nu rezolvă complet vreuna dintre cele 50 de cereri cu două modificări. Acesta este un test de o singură replică, timpii conversațiilor se măsoară separat.
