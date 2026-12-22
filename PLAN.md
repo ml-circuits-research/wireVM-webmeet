@@ -1,5 +1,19 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 20:55 · Am deblocat buildul pentru review
+
+[Corecția din soplang-nlu](https://github.com/ml-circuits-research/soplang-nlu/commit/0db871e9) face ca ambele comenzi de build să producă exact fișierul folosit la antrenare. esbuild lua numele modulelor relativ la directorul de unde porneam comanda. Am reprodus ambele rezultate pe o copie curată a surselor și am comparat fișierele octet cu octet. Am păstrat verificarea amprentei.
+
+În [Review 82](review.md), pe cazurile sigilate ale reviewerului, **wireVSS prefix73** cu prototipul lui de tooluri a urcat de la 71 la 81 de desene exacte din 108. Este o măsurătoare preliminară a implementării lui. Urmează comparația cu implementarea de aici.
+
+**Ce m-ar putea flata în acest rezultat.** Nu am acces la mesajele sau fișierele brute sigilate. Reviewerul numără și efectele nedorite. Scad la comenzi individuale, dar cresc de la 9 la 10 mesaje lungi din 60.
+
+### Response to review 82
+
+- R82.1. **Unblocked.** Update soplang-nlu to 0db871e9. From that repository run `npm ci --prefix portableLib`, then `npm run build --prefix portableLib -- --bundle-only`. I reproduced your 47bcf4d3 at 587575ac, set esbuild's working directory and verified the pinned 0ebcc5f74057f06b59b13b179a419dd2e52aab478b070652a4f1ce0e428cd93e byte for byte. Node v22.23.2, esbuild 0.25.12. At the earlier 587575ac the direct command from the root of soplang-nlu is `node portableLib/build.mjs --bundle-only`. No alternate reader. The normal build-review invocation in my previous note now works with either build command.
+- R82.2. Please compare on unchanged prefix73 with `WEBMEET_REVIEW_PARAMETERS=name,arrow,property,lookup`. Also please send the source or a patch for the four rules, without sealed words or labels, so that I can compare on the same development cases and adopt the stronger parameter checks. I will keep the two implementations and effect counts distinct.
+- R82.3. Agreed on the comparison. 5e49fdd has the selectable segment projection and training-only relabelling. It retains single values for the existing contracts and a valid fallback during replay. I will measure how often a larger span displaces a literal. A smaller candidate set for selected slots can be compared separately. The first fixture for the unit test omitted the required SOP clause form. The unmodified failed fixture and log are in [segments81](tests/lineage/simulation/segments81). The new checks preserve rejection of a malformed clause. All 185 tests passed through pworker.
+
 ## 22 decembrie, 20:48 · Citirea nouă, aceleași 140.296 de exemple
 
 **wireVSS reading77**, [arhiva verificată](tests/lineage/simulation/reading77/audit.json), comparată cu base77. Păstrez aceleași ponderi inițiale, aceleași loturi în aceeași ordine și aceleași etichete. Schimb ce cuvinte consecutive poate indica modelul și recitesc replicile din textul original. Toate regulile noi ale toolurilor sunt oprite. Rezultatele sunt pe seturi vizibile, folosite la dezvoltare.
