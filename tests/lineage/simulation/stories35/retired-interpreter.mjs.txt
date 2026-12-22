@@ -1,0 +1,102 @@
+// A single current user request, its actual preceding exchanges and its starting board.
+// The interpreter never sees tool calls, subsequent frames or any intended result.
+import {setTimeout as wait} from 'node:timers/promises'
+import {existsSync} from 'node:fs'
+import assert from 'node:assert/strict'
+import {mk,load,file,log,put,digest,render} from '../backward31/core.mjs'
+const root='subscription/stories/'
+const pilot=process.argv.includes('--pilot')
+const name=pilot?'pilot':'qwen'
+const target=root+name+'/'
+const current=load(root+'boards.jsonl').map(t=>t.turns.map(r=>render(r.scene)))
+mk(target)
+const provider='qwen',model='qwen4-35b-a3b',purpose='sop:diagram-verification'
+const system='You independently interpret the LAST whiteboard request. The initial row gives current nodes in display order as name/colour/shape/size, arrows are directional. Past exchanges give context only. Output only changes requested in the current message. Read exact labels, including spaces and case. If ambiguous respond {"changes":[]}. Reply as JSON {"changes":[["add","","Intake"],["add","","Second Step"],["arrow","Intake","Second Step"]]}. Each triple is [field,target,value]. field is one of add, arrow, rename, colour, shape, size. target is exact existing name or new name just added, empty string for add. value is the new label for add or rename, destination name for arrow. For colour or shape use a single lower-case English word. Size up means large, down means small. A new box defaults to grey rounded medium, only add it once. Return all requested changes. Put additions first in order of introduction. Do not repeat earlier edits.'
+const route='/v1/control/jobs'
+async function post(url,body,tags={}){
+ const headers={'content-type':'application/json','x-client-name':'webmeet-stories35',...tags}
+ if(process.env.PWORKER_TOKEN)headers.authorization='Bearer '+process.env.PWORKER_TOKEN
+ const r=await fetch('http://127.0.0.1:18080'+url,{method:'POST',headers,body:JSON.stringify(body),redirect:'error',credentials:'omit',signal:AbortSignal.timeout(300000)})
+ const data=await r.json()
+ if(!r.ok)throw Error('pworker '+r.status+' '+(data.error?.code??data.error?.type??'unavailable'))
+ if(url.startsWith('/u/')){
+   assert.equal(r.headers.get('x-pworker-upstream'),provider)
+   assert(!r.headers.has('x-pworker-fallback')&&r.headers.get('x-pworker-cache')!=='hit')
+   assert.equal(data.model,model)
+ }
+ return data
+}
+const change={type:'array',items:{type:'string'},minItems:3,maxItems:3}
+const schema={type:'object',properties:{changes:{type:'array',items:change}},additionalProperties:false,required:['changes']}
+function item(i,j,records){
+ const {id,say}=records[j]
+ const prompt={board:current[i][j],past:records.slice(0,j).map(({say,reply})=>[say,reply]),current:say}
+ const messages=[{role:'system',content:system},{role:'user',content:JSON.stringify(prompt)}]
+ const body={model,messages,response_format:{type:'json_schema',json_schema:{name:'diagram',strict:true,schema}},
+    stream:false,temperature:0,seed:731,max_tokens:700,chat_template_kwargs:{enable_thinking:false}}
+ return {id,i,j,body}
+}
+const first=load(root+'replay/0.json')[0].records
+const nPilot=Math.min(3,first.length)
+const pilotItems=first.slice(0,nPilot).map((r,j)=>item(0,j,first))
+if(!pilot){
+ const approved=load(root+'pilot/outputs.jsonl')
+ assert(approved.length===nPilot&&approved.every(t=>!t.error))
+}
+const run=process.argv.find(v=>v.startsWith('--run='))?.slice(6)??'first'
+assert(/^[a-z]+$/.test(run))
+const manifest=target+run+'.json'
+assert(!existsSync(file(manifest)))
+const finished=new Set(existsSync(file(target+'outputs.jsonl'))?load(target+'outputs.jsonl').map(q=>q.id):[])
+const total=pilot?nPilot:current.flat().length-nPilot
+const {id}=await post(route,{kind:'external',name:'stories35-'+name,purpose,total,priority:'normal',upstreams:[provider]})
+const tags={'x-pworker-job':id,'x-pworker-purpose':purpose,'x-pworker-cache':'off','x-pworker-priority':'normal','x-pworker-no-fallback':'1'}
+put(manifest,[{id,provider,model,purpose,total,run,skippedPreviouslyFinished:finished.size}])
+let done=0,failed=0,skipped=0
+const queue=[]
+async function read(t){
+ if(finished.has(t.id))return
+ const rec={id:t.id,i:t.i,j:t.j,job:id,request:digest(t.body)}
+ log(target+'inputs.jsonl',{...t,job:id})
+ const start=performance.now()
+ try{
+  const res=await post('/u/qwen/v1/chat/completions',t.body,tags)
+  rec.usage=res.usage
+  rec.raw=res.choices[0].message.content
+  rec.stop=res.choices[0].finish_reason
+  assert.equal(rec.stop,'stop')
+  rec.changes=JSON.parse(rec.raw).changes
+  assert(Array.isArray(rec.changes))
+  done++
+ }catch(e){rec.error=String(e.message).slice(0,200);failed++}
+ rec.ms=Math.round(performance.now()-start)
+ log(target+'outputs.jsonl',rec)
+ if(pilot||rec.error||!((done+failed)%25))console.log(t.id,done,failed,rec.ms,rec.error??'')
+ if(!((done+failed)%25))await post(route+'/'+id+'/progress',{done,failed})
+}
+let closed=false
+async function produce(){
+ try{
+  if(pilot){queue.push(...pilotItems);return}
+  for(let i=0;i<current.length;i++){
+    const input=root+'replay/'+i+'.json'
+    while(!existsSync(file(input)))await wait(1500)
+    const {records}=load(input)[0]
+    skipped+=current[i].length-records.length
+    for(let j=i?0:nPilot;j<records.length;j++)queue.push(item(i,j,records))
+  }
+ }finally{closed=true}
+}
+try{
+ await Promise.all([produce(),...Array.from({length:pilot?1:6},async()=>{
+  while(!closed||queue.length){
+    if(!queue.length){await wait(500);continue}
+    await read(queue.shift())
+    if(!done&&failed>=6)throw Error('Check availability')
+  }
+ })])
+}finally{
+ await post(route+'/'+id+'/progress',{done,failed})
+ await post(route+'/'+id+'/finish',{state:done+failed+finished.size+skipped===total?'completed':'failed'})
+ console.log(id,done,failed,skipped)
+}

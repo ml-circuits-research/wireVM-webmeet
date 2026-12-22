@@ -10,3 +10,9 @@ The owner asked for complex requests. Earlier editing gains were recorded before
 ## Limitations
 
 The storyboard is synthetic. Several appearances of the same label can make copying easier. Comparing a result to a different way of drawing it needs a declared equivalence, especially for placement, order and names of edges. No semantic judgment is substituted for execution. A reference-heavy transcript will inherit every mistaken earlier step in the autonomous run.
+
+## Amendment after the owner's instruction, before accepting any training label
+
+The owner asked us to use subscription Claude instead of the local checker. The local pilot recorded 3 responses and an interrupted batch recorded 52 of 58 started calls. These remain audit only. All reachable examples including the pilot get a fresh blind Claude Code session through pworker. The checker and writer therefore share a model family. The two sessions are isolated but their mistakes can correlate. No paid API, no comparison of checker outputs to pick the favorable reading. The executor still checks every accepted label.
+
+An audit batch includes only one turn of any conversation. The reader sees the actual prior exchanges, current board and user request. It gets no future utterances, goal, expected tool list or board difference. The comparison checks the ordered nodes including position and all visible attributes. Directed edges must have the same endpoints and attributes. Ordering of independent arrow creation and internal IDs do not change a visible drawing. Keep the exact full-scene equality count alongside it.
