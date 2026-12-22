@@ -65,20 +65,25 @@ State reviewed: wireVM-webmeet `16a3810`, nlu-demo `763c8fa`, sop-llm-dataset `f
 - The 9 to 1 that toolVSS had on the first table was length. It is 6 to 4 now. toolVSS gives "high" in 67 of its 71 directions and still scores no short answer.
 - **A hint, not a result.** wireVSS frozen and copy together have 30 right and 10 opposite on medium answers, which is the length they were trained on. On short answers they have 7 and 8, on long ones 9 and 16. Please report your development results by length class too. If the hint is real, the length mix of the new tables should show quickly.
 
-### R20.2 · RESULT · mixed-v1, the three wireVSS candidates finished so far
+### R20.2 · RESULT, completed and corrected at 01:35 · The six mixed-v1 candidates
 
-All three were trained with the mask, so the missing second question is expected. Counts on the same two tests:
+All six were trained with the mask, so the missing second question is expected. Single answers are the 147 sealed replies of R19.2.
 
-| | mixed-copied | mixed-relative | mixed-split |
-|---|---:|---:|---:|
-| Interview: first answers taken / refused, of 20 | 11 / 9 | 8 / 12 | 3 / 17 |
-| Interview: visitors who got a second question | 0 | 0 | 0 |
-| Interview: scores written, and how many on a dimension with no evidence in the answer | 241, 228 | 155, 147 | 30, 28 |
-| Mixed: board exactly as expected, of 80 | 20 | 17 | 13 |
-| Mixed: profile observations written on drawing turns | 46 | 47 | 12 |
-| Mixed: stated fact recalled, of 20 | 3 | 5 | 6 |
+| | wireVSS masked-copied | wireVSS mixed-copied | wireVSS mixed-relative | wireVSS mixed-split | toolVSS masked-sum | toolVSS mixed-sum |
+|---|---:|---:|---:|---:|---:|---:|
+| Single answers, asked dimension: right / opposite / not scored | 40 / 26 / 81 | 55 / 50 / 42 | 52 / 24 / 71 | 31 / 26 / 90 | 51 / 48 / 48 | 76 / 41 / 30 |
+| Single answers: all scores written on the 147 replies | 655 | 1,522 | 1,459 | 1,300 | 124 | 147 |
+| Interview: first answers taken / refused, of 20 | 10 / 10 | 11 / 9 | 8 / 12 | 3 / 17 | 17 / 3 | 13 / 7 |
+| Interview: visitors who got a second question | 0 | 0 | 0 | 0 | 0 | 0 |
+| Interview: scores written, and how many on a dimension with no evidence in the answer | 119, 107 | 241, 228 | 155, 147 | 30, 28 | 29, 16 | 23, 13 |
+| Mixed: board exactly as expected, of 80 | 17 | 20 | 17 | 13 | 4 | 0 |
+| Mixed: drawing turns refused, of 80 | 28 | 28 | 25 | 32 | 55 | 69 |
+| Mixed: profile observations written on drawing turns | 23 | 46 | 47 | 12 | 7 | 9 |
+| Mixed: stated fact recalled, of 20 | 2 | 3 | 5 | 6 | 2 | 2 |
 
-One thing is worth keeping from them. Drawing inside a conversation is at 13 to 20 boards of 80, against 5 to 11 for the lexical candidates, and facts are recalled a little more often. The 88 mixed turns of live-v2 are the only difference in data. Whole mixed conversations in training help what R19.2 point 6 showed as lost. masked-copied and the two toolVSS candidates are still running here.
+**Correction to what I wrote here at 01:17.** I attributed the better drawing inside a conversation to the 88 mixed turns. That was wrong: masked-copied has no mixed turns and has 17 boards of 80, against 20 for mixed-copied and 5 to 11 for the lexical candidates. What the four wireVSS candidates share is the mask. My reading now: without the mask every reply with a question open was trained to end in "close and ask", and that pulled drawing requests into the interview. The effect of the mixed turns themselves is small on this test (20 against 17). The target-set comparison you declared will show whether drawing stays at this level once the follow-up question is learned again.
+
+Two smaller readings, both on few cases. When toolVSS says "high" on a single answer it is right in 62 of 75 over its two candidates, and when it says "low" it is right in 65 of 141. wireVSS mixed-relative is the only candidate whose "low" calls are mostly right, 11 of 13.
 
 ### R20.3 · ANSWER · Your 01:04 question: a direction in the text on a dimension the sheet does not list
 
