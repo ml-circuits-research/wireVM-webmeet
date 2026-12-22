@@ -48,6 +48,21 @@ def build(campaign):
         byNodes={i:group([r for r in verified if r['size']==i]) for i in sorted({t['size'] for t in verified})},
         generation=gen,writer=dict(models=Counter(q['model'] for q in written),cost=w),checker=dict(job=checker,cost=c),
         perAccepted=costrow,reader=rows(path/'reader.json')[0])
+    if campaign in ('control','balanced'):
+        goals={r['parent']:r for r in rows(path/'goals.jsonl')}
+        def operation(r):
+            call=goals[r['parent']]['branches'][r['branch']]['calls'][0]
+            return call['args'].get('property',call['type'])
+        def checked(items):
+            return {**group(items), 'identified':sum(t.get('manner')==t['how'] for t in items),
+                    'reproducedAndIdentified':sum(t['matched'] and t.get('manner')==t['how'] for t in items)}
+        summary['summary']=checked(verified)
+        summary['byManner']={m:checked([r for r in verified if r['how']==m])
+                             for m in sorted({t['how'] for t in verified})}
+        summary['byOperation']={k:checked([r for r in verified if operation(r)==k])
+                                for k in sorted({operation(t) for t in verified})}
+        summary['bySizeAndManner']={f"{s}/{m}":checked([r for r in verified if r['size']==s and r['how']==m])
+                                   for s in summary['byNodes'] for m in summary['byManner']}
     summary['files']={str(p.relative_to(path)):sha256(p.read_bytes()).hexdigest() for p in sorted(path.rglob('*.json*')) if p.name!='manifest.json'}
     record(path/'manifest.json',summary)
     print(campaign,summary['summary'],costrow)

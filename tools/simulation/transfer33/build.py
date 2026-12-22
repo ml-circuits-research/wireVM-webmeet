@@ -6,8 +6,6 @@ from base64 import b64decode
 from io import BytesIO
 import json,sys
 root=Path(__file__).resolve().parents[3]
-audit=root/'tests/lineage/simulation/transfer33'
-work=root/'runs/transfer33'
 read=lambda f:json.loads(f.read_bytes())
 digest=lambda d:sha256(d).hexdigest()
 def save(path,b):
@@ -16,21 +14,33 @@ def save(path,b):
     else:
         path.parent.mkdir(exist_ok=True,parents=True)
         with path.open('xb') as f:f.write(b)
-def build(mode,study,seed):
-    assert mode in ('toolVSS','wireVSS') and study in ('order32','order33') and seed in (731,732,733)
-    arm='scene' if study=='order32' else 'request'
+def build(mode,study,seed,*,arm=None,projection=None):
+    if study=='balanced34':
+        assert mode in ('toolVSS','wireVSS') and seed in (731,732,733)
+        assert arm in ('repeat','scene') and projection in ('existing','expanded')
+        name=f'{mode}-{study}-{arm}-{projection}-{seed}'
+        target=study
+    else:
+        name=f'{mode}-transfer33-{study}-{seed}'
+        target='transfer33'
+        assert mode in ('toolVSS','wireVSS') and study in ('order32','order33') and seed in (731,732,733)
+        arm='scene' if study=='order32' else 'request'
+    audit=root/'tests/lineage/simulation'/target
+    work=root/'runs'/target
     source=f'{mode}-{study}-{arm}-{seed}'
     zipfile=root/f'runs/{study}/{source}.zip'
     prior=read(zipfile.with_suffix('.json'))
     assert digest(zipfile.read_bytes())==prior['sha256']
     modeldir=root/'models'/mode/'weights/candidates'
-    key=mode+'-transfer32-expanded-linked.json'
-    path=modeldir/'transfer32'/key
-    if not path.exists():path=root/'runs/transfer32'/key
-    parity_name=f'{mode}-expanded.parity.json'
-    check=root/'tests/lineage/simulation/transfer32'/parity_name
+    updated=projection=='expanded'
+    location='balancedPointer34' if updated else 'transfer32'
+    key=mode+('-balancedPointer34-linked.json' if updated else '-transfer32-expanded-linked.json')
+    path=modeldir/location/key
+    if not path.exists():path=root/'runs'/location/key
+    parity_name=key.replace('.json','.parity.json') if updated else f'{mode}-expanded.parity.json'
+    check=root/'tests/lineage/simulation'/location/parity_name
     if not check.exists():
-        check=root/'runs/transfer32'/parity_name
+        check=root/'runs'/location/parity_name
         import time
         for _ in range(90):
             if check.exists():break
@@ -50,7 +60,7 @@ def build(mode,study,seed):
     assert meta==prior['params'] and meta['seed']==seed and meta['inputCondition']=='input1'
     assert meta['arm']=='frozen' and m['mode']==mode and meta['menu']==m['dataset']
     p=head['params']
-    assert p['tranche']=='expanded' and p['projection']=='linked' and p['menu']==m['dataset']
+    assert p['tranche']==('balanced' if updated else 'expanded') and p['projection']=='linked' and p['menu']==m['dataset']
     tensor=m['tensors']['binding.weight']
     cut=tensor['offset']
     assert weights[cut:]==b64decode(old['binding']['float32le'],validate=True)
@@ -62,7 +72,9 @@ def build(mode,study,seed):
     m['argumentOrder']='linked'
     meta.update(projection='linked',contrastArchive=old['sha256'],projectionFile=digest(path.read_bytes()),
                 projectionArchive=head['sha256'],continued=prior['sha256'])
-    name=f'{mode}-transfer33-{study}-{seed}'
+    if study=='balanced34':
+        assert meta['corpus']==arm and p['inputCondition']=='input1'
+        meta.update(study=study,pointer=projection)
     blob=BytesIO()
     with ZipFile(blob,'w') as z:
         for k,v in [('manifest.json',json.dumps(m,ensure_ascii=False,separators=(',',':')).encode()),('weights',weights[:cut]+vector)]:

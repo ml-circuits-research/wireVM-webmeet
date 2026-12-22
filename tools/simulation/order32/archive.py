@@ -6,7 +6,7 @@ from base64 import b64decode
 from zipfile import ZipFile,ZipInfo,ZIP_DEFLATED
 import sys,json,zlib
 ROOT=Path(__file__).resolve().parents[3]
-study='order33' if '--paired' in sys.argv else 'order32'
+study='balanced34' if '--balanced' in sys.argv else 'order33' if '--paired' in sys.argv else 'order32'
 AUDIT=ROOT/'tests/lineage/simulation'/study
 RUN=ROOT/'runs'/study
 read=lambda f:json.loads(f.read_bytes())
@@ -66,9 +66,11 @@ def store(mode,seed,arm):
 if __name__=='__main__':
     if '--save' in sys.argv:
         for f in ('order.jsonl','summary.jsonl','request/overlap.json','scene/overlap.json','request/input1.json','scene/input1.json'):
+            if study=='balanced34' and f.startswith('request/'):continue
             save(AUDIT/f,(RUN/f).read_bytes())
     for mode in ('toolVSS','wireVSS'):
         for seed in (731,732,733):
-            rows=[store(mode,seed,k) for k in ('repeat','scene','request')]
-            assert rows[0]==rows[1]==rows[2]
+            variants=('repeat','scene') if study=='balanced34' else ('repeat','scene','request')
+            rows=[store(mode,seed,k) for k in variants]
+            assert all(r==rows[0] for r in rows)
             print(mode,seed,rows[0][1])

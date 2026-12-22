@@ -1,0 +1,29 @@
+{
+  "name": "toolVSS-transfer33-order33-733",
+  "mode": "toolVSS",
+  "params": {
+    "source": "9dc32102c1003278735c417d709c2157e4b605a6dead59039c870b6071edcc94",
+    "menu": "5918b9133db8b286962ed6fdee5557ee3858254fc746c74ecd124906d144f6a4",
+    "schedule": "7056568302a95abbd987271800501d89969807a5d9ba1d214564846f5a08e540",
+    "inputCondition": "input1",
+    "arm": "frozen",
+    "context": "sum",
+    "corpus": "request",
+    "seed": 733,
+    "steps": 412,
+    "lr": 0.00015,
+    "passes": 3,
+    "parentTrace": "c2bcab5941ebb45316d578276f93f1f016656f5a0dd3522215fb3dca070bab20",
+    "training": "db2d4f748aa4caafef17ceaa4180017f0997eab5912a84688b770f2aca9d332e",
+    "projectionFile": "6543db70cc7209b0943fa7352c000370b88de27d33e16ac03e6775aea88baca8",
+    "projectionArchive": "2267e3e9bd9275e4df9ffb2c130be727cf91538f9b35d6710986d0d5e438bb2b",
+    "projection": "linked",
+    "contrastArchive": "56a73ab228eb6d1479b9fe130afa3f7523b199338bc3b47d9ebffc1725c40c29",
+    "continued": "20754e843f1ae3de4feb11da2130d765bdd998b94376def0007e6013a1c7efd2"
+  },
+  "source": "toolVSS-order33-request-733",
+  "clean": "toolVSS-transfer32-expanded-linked.json",
+  "unchanged": "12b8af943795b70fa20b735b6aecacb5181fb3a898db5b2077b1386b3679b0af",
+  "argument": "4d024da22c8122523e2488ba4917f2381353202a2b2b597d99d0c3d18f0b7dc5",
+  "sha256": "6d2bf7a277224deeef2687721ca3a26afabac98c91e7926dcfe5fe95cf4f8aa3"
+}

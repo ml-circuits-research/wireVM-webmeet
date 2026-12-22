@@ -1,0 +1,42 @@
+{
+  "mode": "toolVSS",
+  "name": "toolVSS-order33-request-732",
+  "params": {
+    "source": "9dc32102c1003278735c417d709c2157e4b605a6dead59039c870b6071edcc94",
+    "menu": "5918b9133db8b286962ed6fdee5557ee3858254fc746c74ecd124906d144f6a4",
+    "schedule": "b5abf79de88d5f174290b45a1c958b82cf90d54bbd5be05fb9f5b4bfbc9ed492",
+    "inputCondition": "input1",
+    "arm": "frozen",
+    "context": "sum",
+    "corpus": "request",
+    "seed": 732,
+    "steps": 412,
+    "lr": 0.00015,
+    "passes": 3,
+    "parentTrace": "c2bcab5941ebb45316d578276f93f1f016656f5a0dd3522215fb3dca070bab20",
+    "training": "db2d4f748aa4caafef17ceaa4180017f0997eab5912a84688b770f2aca9d332e",
+    "projectionFile": "12fdde3eb25da1c37deab7fc88f4f4d521fd3a133f44f5c41ad76dc6fc1349a9",
+    "projectionArchive": "23a94aa71fdba9df9b9bc8703fe25351c78322499d3b7104ebed948379fdfa61"
+  },
+  "log": [
+    {
+      "epoch": 1,
+      "decisions": 13636,
+      "loss": 1.6014246212557295,
+      "seconds": 6.679085469993879
+    },
+    {
+      "epoch": 2,
+      "decisions": 13765,
+      "loss": 0.6140740433669183,
+      "seconds": 13.777659471990773
+    },
+    {
+      "epoch": 3,
+      "decisions": 13745,
+      "loss": 0.5050730247639758,
+      "seconds": 23.20740614600072
+    }
+  ],
+  "sha256": "5d87f2921d61d9409ffa4ec625fdce8dcc1d9472b14ea05337a00b835068784b"
+}

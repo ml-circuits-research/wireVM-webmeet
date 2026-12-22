@@ -13,7 +13,7 @@ from common.training.export import pack_weights
 root=fit.ROOT
 read=fit.read
 digest=fit.digest
-study='order33' if '--paired' in sys.argv else 'order32'
+study='balanced34' if '--balanced' in sys.argv else 'order33' if '--paired' in sys.argv else 'order32'
 out=root/'runs'/study
 
 def schedule(seed,labels,base,complete):
@@ -55,17 +55,18 @@ def run(mode,seed):
     assert info['simulation']['trace']==meta['trace']
     complete=np.flatnonzero(np.minimum.reduceat(mask,old.before)>0)
     dataset={}
-    for k in ('scene','request'):
+    for k in (('scene',) if study=='balanced34' else ('scene','request')):
         assert not read(out/k/'overlap.json')['matches']
         d,m,_=fit.data(out/k/'input1',info)
         assert digest(out/(k+'.jsonl'))==m['accepted']
         assert len(d.actions)>base and np.all(np.isin(d.actions,[2,3]))
         dataset[k]=(d,m)
     source=dataset['scene'][0]
-    assert np.array_equal(source.actions,dataset['request'][0].actions)
+    if study=='balanced34':assert np.all(source.actions[base:]==2)
+    else:assert np.array_equal(source.actions,dataset['request'][0].actions)
     plan=schedule(seed,source,base,complete)
     schedule_hash=fit.sha([[[k,a.tolist(),b.tolist()] for k,a,b in epoch] for epoch in plan])
-    for arm in ('repeat','scene','request'):
+    for arm in ('repeat',*dataset):
         dest=out/f'{mode}-{study}-{arm}-{seed}.zip'
         if dest.exists():
             assert digest(dest)==read(dest.with_suffix('.json'))['sha256']
