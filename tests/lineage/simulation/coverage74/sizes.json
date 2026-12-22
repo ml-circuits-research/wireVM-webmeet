@@ -1,0 +1,171 @@
+{
+  "scope": "Visible training rows with a positive drawing operation. The word count can include a name or a digression. No attribution for multiple mentions.",
+  "kinds": {
+    "composition60": {
+      "named large": 830,
+      "named larger": 918,
+      "named huge": 985,
+      "named medium": 929,
+      "named small": 881,
+      "named tiny": 954
+    },
+    "trunk59": {
+      "grow": 13600,
+      "shrink": 13744,
+      "named small": 1976,
+      "named large": 2104,
+      "named huge": 1877,
+      "named medium": 1804,
+      "named tiny": 1924,
+      "named larger": 1770
+    }
+  },
+  "words": {
+    "composition60": {
+      "large": {
+        "named large": 461,
+        "several size calls": 11
+      },
+      "several mentions": {
+        "several size calls": 991,
+        "named small": 41,
+        "named tiny": 65,
+        "named huge": 2,
+        "named larger": 1,
+        "named medium": 2
+      },
+      "larger": {
+        "named larger": 583,
+        "several size calls": 10
+      },
+      "medium": {
+        "named medium": 524,
+        "several size calls": 13
+      },
+      "tiny": {
+        "named tiny": 542,
+        "several size calls": 4
+      },
+      "small": {
+        "named small": 517,
+        "several size calls": 7
+      },
+      "huge": {
+        "named huge": 533,
+        "several size calls": 14
+      }
+    },
+    "trunk59": {
+      "one size bigger": {
+        "grow": 185
+      },
+      "a size smaller": {
+        "shrink": 54,
+        "several size calls": 2
+      },
+      "several mentions": {
+        "grow": 3123,
+        "shrink": 2798,
+        "named small": 501,
+        "named tiny": 673,
+        "named large": 477,
+        "named medium": 587,
+        "several size calls": 6506,
+        "named huge": 477,
+        "named larger": 702
+      },
+      "no size word": {
+        "grow": 1285,
+        "shrink": 931,
+        "several size calls": 265
+      },
+      "shrink": {
+        "shrink": 2278,
+        "several size calls": 182
+      },
+      "bigger": {
+        "grow": 832,
+        "several size calls": 6
+      },
+      "small": {
+        "named small": 515,
+        "shrink": 166,
+        "grow": 92,
+        "several size calls": 98
+      },
+      "large": {
+        "named large": 590,
+        "grow": 437,
+        "several size calls": 77,
+        "shrink": 100
+      },
+      "huge": {
+        "named huge": 472,
+        "grow": 79,
+        "shrink": 56,
+        "several size calls": 53
+      },
+      "one step larger": {
+        "grow": 18
+      },
+      "smaller": {
+        "shrink": 934,
+        "several size calls": 73
+      },
+      "one size smaller": {
+        "shrink": 377,
+        "several size calls": 2
+      },
+      "medium": {
+        "named medium": 428,
+        "shrink": 78,
+        "grow": 117,
+        "several size calls": 86
+      },
+      "one size larger": {
+        "grow": 227,
+        "several size calls": 1
+      },
+      "tiny": {
+        "named tiny": 382,
+        "shrink": 75,
+        "grow": 128,
+        "several size calls": 75
+      },
+      "a size larger": {
+        "grow": 12,
+        "named larger": 1
+      },
+      "a step larger": {
+        "grow": 4
+      },
+      "larger": {
+        "named larger": 416,
+        "several size calls": 161,
+        "shrink": 81,
+        "grow": 282
+      },
+      "a size bigger": {
+        "grow": 40
+      },
+      "grow": {
+        "grow": 1481,
+        "several size calls": 105
+      },
+      "a step smaller": {
+        "shrink": 10
+      },
+      "a step bigger": {
+        "grow": 5
+      },
+      "one step bigger": {
+        "grow": 4
+      },
+      "one step smaller": {
+        "shrink": 6
+      }
+    }
+  },
+  "raw": "afc5f3301687348ab40e2c06c0f85f5e98c40a09b250d606d234875127dc60d6",
+  "rows": 34529
+}

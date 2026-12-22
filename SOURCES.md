@@ -60,3 +60,7 @@ The same six registered pworker writers receive a real tool question, a fictiona
 ### Browser checks
 
 The existing nlu-demo test harness imports the installed Playwright Core dependency from external-data/wirevm/browser-tools/node_modules/playwright-core and drives system Chromium. These are test tools only. The files under test come from nlu-demo/docs or the published Pages release. No outside model, data, fixture or code from sop-wireVM enters the demo.
+
+### Contrasting diagram assignments, reviews 74 and 77
+
+Each verified scene and ordered action sequence belongs to a single subscription author. The retained first 109 batches are Claude Code Opus. After that boundary use disjoint Sonnet, Haiku and Opus batches on the same subscription through pworker. No reruns of a dispatched request. The controlling register is datasets/common/simulation/batches/contrasts74/revision77/assignments.jsonl. Use the associated order file for packet IDs. All data are synthetic training inputs. No writer sees sealed prompts or scores a policy.

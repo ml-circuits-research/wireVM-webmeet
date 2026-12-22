@@ -288,8 +288,8 @@ function apply(config,scene,op,a){
       require(item.kind!=='edge'||key==='colour','No background on edges')
       return change(item,{[key]:v})
     }
-    if(key==='size'&&item.kind==='node'&&Object.hasOwn(book.scale,a.value))
-      return change(item,{size:a.value,width:0,height:0})
+    if(key==='size'&&item.kind==='node'&&Object.hasOwn(book.scale,v))
+      return change(item,{size:v,width:0,height:0})
     require(key==='style'&&item.kind==='edge'&&Object.hasOwn(cat.style,v),'Cannot set '+key+' to '+a.value+' on '+(item.label||item.kind)+'.')
     return change(item,{style:v})
   }

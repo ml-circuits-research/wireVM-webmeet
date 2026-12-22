@@ -83,7 +83,8 @@ export function edit(action,objects=[],names=[],value){
   if(action==='arrow')calls.push(tool('arrow',{from:target,to:objects[1].id}))
   else if(action==='node'||action==='rename')calls.push(tool(action,{...(target?{target}:{}),name:literal(value)}))
   else if(action==='inspect')calls.push(tool(action,{target}))
-  else if(action==='remark')calls.push({type:'tool.dialog-reply',args:{choice:'speech.ack',source:'user'}})
+  else if(action==='scale')calls.push(tool(action,{target,direction:'p.'+value}))
+  else if(action==='remark'||action==='aside')calls.push({type:'tool.dialog-reply',args:{choice:'speech.ack',source:'user'}})
   else if(action==='count')calls.push(tool(action,{kind:literal(value)}))
   else calls.push(tool('set',{target,property:'p.'+action,value:literal(value)}))
   return {intent:{action,...value!==undefined?{value}:{}},hints,calls}
@@ -116,7 +117,7 @@ export function verify(runtime,scene,turns){
     }
     const next=run(true)
     assert.deepEqual(next.scene,run(false).scene)
-    const changes=intents.some(g=>actions.includes(g.intent.action))
+    const changes=intents.some(g=>[...actions,'scale','background'].includes(g.intent.action))
     if(changes)assert.notDeepEqual(next.scene.objects,s.scene.objects)
     else assert.deepEqual(next.scene,s.scene)
     if(!changes&&intents[0].hints.length===1)assert.equal(next.focus,intents[0].hints[0].objects[0])

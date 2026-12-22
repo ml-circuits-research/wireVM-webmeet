@@ -65,6 +65,7 @@ def build(folder,writer,zone,preview=False):
     mixed=zone=='A'
     assert (writer=='contrast')!=mixed
     top=data/('mixed72' if mixed else 'contrasts74')
+    if not mixed and os.environ.get('WEBMEET_REVISION')=='77':top=top/'revision77'
     proof=read(top/'allocation.json')
     if mixed:
         count=read(top/'train'/(writer+'.json'))['counts']['infer']['n']

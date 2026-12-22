@@ -174,6 +174,12 @@ export function findTarget(c,scene,query,focus=''){
   const text=unquote(normalize(query))
   const names=scene.objects.filter(o=>text&&o.label&&normalize(o.label)===text)
   if(names.length){
+    // A reference may name a different object than the previous discussion.
+    // Keep both readings of a bare reference. A quoted label is explicit.
+    if(c.discussionFocus&&focus&&normalize(query)===text&&references.focus.includes(text)&&
+       !names.some(o=>o.id===focus)&&scene.objects.some(o=>o.id===focus)){
+      return findObjects(c,scene,query,focus)
+    }
     return {status:names.length===1?'found':'ambiguous',
       objects:names.map(o=>o.id),basis:names.map(()=>'label')}
   }

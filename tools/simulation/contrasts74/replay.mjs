@@ -17,10 +17,13 @@ import {answer} from '../author38/result.mjs'
 import {policy} from '../arms.mjs'
 import {aligned,readReply,readerId,close} from './reader.mjs'
 const [source,out,first='0',stride='1',end='Infinity']=process.argv.slice(2)
-const mixed=source!=='contrasts'
+const updated=source==='revision77'
+const mixed=!updated&&source!=='contrasts'
+const prior=process.env.WEBMEET_ANNOTATIONS
+const fix=(prior||updated)?await import('./equivalent.mjs'):null
 import {repair} from './repair.mjs'
 assert(mixed?['opus','sonnet','haiku','luna','terra','sol'].includes(source):true)
-const top=mixed?'../mixed72/':'../contrasts74/'
+const top=mixed?'../mixed72/':updated?'../contrasts74/revision77/':'../contrasts74/'
 const json=name=>JSON.parse(readFileSync(file(top+name+'.json')))
 const readRows=(name,key)=>{
   const body=gunzipSync(readFileSync(file(top+name+'.jsonl.gz'))).toString()
@@ -29,6 +32,9 @@ const readRows=(name,key)=>{
 }
 const lock=json('allocation')
 const plans=new Map(readRows('plans',lock.sha256).filter(p=>p.split==='train').map(p=>[p.id,p]))
+const changes=updated?load(top+'revisions.jsonl'):[]
+if(updated)assert.equal(digest(changes),lock.changes)
+const changed=new Set(changes.map(r=>r.id))
 const bank=[...policyConfig.bank]
 const {runtime}=await openModel('wireVSS',{weights:false,tools:withAcknowledgement,observer:'typed'})
 Object.assign(runtime.host,{nominalSpans:true,sourceOrder:true,discussionFocus:true,partialResults:true})
@@ -40,6 +46,10 @@ function query(turn,hint){
   const options=[name,'the '+name,name+' one','the '+name+' one']
   // Match the preassigned value only. The actual lookup must still return the assigned object.
   const a=turn.inputWires.filter(w=>w.type==='vm.value'&&options.includes(clean(get(w,'text'))))
+  if(!a.length&&fix){
+    const id=fix.sameQuery(turn,hint.phrase)
+    if(id)return id
+  }
   if(!a.length)throw Error('No offered query: '+hint.phrase)
   return a.sort((x,y)=>get(y,'text').length-get(x,'text').length)[0].id
 }
@@ -60,6 +70,7 @@ async function execute(state,definition,say,record){
       t.args.query=query(tx,h)
       expected.push(h)
     }
+    if(fix&&t.type==='tool.draw-set')t.args.value=fix.sameProperty(tx,t.args.value)
     if(t.type==='tool.draw-count'){
       const kind=definition.intents.find(g=>g.intent.action==='count').intent.value
       assert.equal(t.args.kind,literal(kind))
@@ -156,34 +167,57 @@ async function replay(row,say){
   }
   row.accepted=true
 }
-async function processGroup(slug,sourceHash,items){
+async function processGroup(slug,sourceHash,items,inherit=true){
   const path=join(out,slug)
+  let previous,old
+  if(prior&&inherit){
+    assert(prior!==out)
+    previous=JSON.parse(readFileSync(join(prior,slug+'.json')))
+    assert.equal(previous.sourceHash,sourceHash)
+    assert.equal(previous.plans,updated?lock.source:lock.sha256)
+    assert.deepEqual(previous.reader,readerId)
+    const body=gunzipSync(readFileSync(join(prior,slug+'.jsonl.gz'))).toString()
+    assert.equal(digest(body),previous.raw)
+    old=body.trimEnd().split('\n').map(JSON.parse)
+    assert.deepEqual(old.map(r=>r.id),items.map(r=>r.id))
+  }
   if(existsSync(path+'.json')){
     const saved=JSON.parse(readFileSync(path+'.json'))
     assert.equal(saved.sourceHash,sourceHash)
+    assert.equal(saved.prior,previous?.raw)
     assert.equal(saved.plans,lock.sha256)
     assert.deepEqual(saved.reader,readerId)
     return
   }
   const rows=[],counts={},errors={}
   for(const {id,writer,say} of items){
-    const r={id,writer,accepted:false}
-    rows.push(r)
+    const before=old?.[rows.length]
+    let r={id,writer,accepted:false}
     const revised=mixed&&say?repair(say):say
     if(revised!==say)r.removedPrefix=say.slice(0,say.length-revised.length)
-    try{await replay(r,revised)}
-    catch(e){
+    try{
+      if(before?.accepted&&!changed.has(id))r=before
+      else{
+        await replay(r,revised)
+        if(before&&!before.accepted)r.repaired=before.error
+      }
+    }catch(e){
       r.error=e.message.slice(0,200)
       const key=r.error.split(/[:\n]/)[0]
       errors[key]=(errors[key]??0)+1
       if(!r.turns.length||rows.length<=2)console.log(r.id,r.error)
     }
+    rows.push(r)
     const z=counts[r.zone]??={n:0,accepted:0}
     z.n++
     if(r.accepted)z.accepted++
   }
   const body=rows.map(r=>JSON.stringify(r)+'\n').join('')
   const report={slug,plans:lock.sha256,sourceHash,reader:readerId,raw:digest(body),counts,errors}
+  if(previous){
+    report.prior=previous.raw
+    report.repaired=rows.filter(r=>r.repaired).length
+  }
   writeFileSync(path+'.jsonl.gz',gzipSync(body),{flag:'wx'})
   writeFileSync(path+'.json',JSON.stringify(report,null,2)+'\n',{flag:'wx'})
   console.log(slug,rows.filter(r=>r.accepted).length,'of',rows.length,errors)
@@ -195,6 +229,35 @@ try{
     const rows=readRows(name,meta.raw).filter(r=>plans.get(r.parent).profile.method==='infer')
     for(let i=+first;100*i<rows.length&&i<Number(end);i+=Number(stride)){
       await processGroup(source+'-'+i,meta.raw,rows.slice(100*i,100*(i+1)).map(r=>({id:r.parent,writer:r.writer,say:r.say})))
+    }
+  }else if(updated){
+    const order=load(top+'order.jsonl')
+    const packs=new Map()
+    for(let i=+first;i<order.length&&i<Number(end);i+=Number(stride)){
+      const {campaign,part,request:proof}=order[i]
+      const dir='subscription/'+campaign+'/'
+      const output=dir+'part-'+part+'.jsonl'
+      if(!existsSync(file(output)))continue
+      if(!packs.has(campaign)){
+        const [a]=load(dir+'allocation.json')
+        const batch=load(dir+'inputs.jsonl')
+        assert.equal(digest(batch),a.inputs)
+        assert.equal(a.plans,i<lock.fixed?lock.source:lock.sha256)
+        if(i>=lock.fixed)assert.equal(a.order,digest(order))
+        packs.set(campaign,batch)
+      }
+      const packet=packs.get(campaign)[part],[receipt]=load(output)
+      const [claim]=load(dir+'sent-'+part+'.json')
+      assert.equal(claim.packet,digest(packet))
+      assert.equal(proof,claim.packet)
+      assert.equal(receipt.request,digest(packet.body))
+      assert.deepEqual(receipt.ids,packet.ids)
+      if(i<lock.fixed)assert.equal(digest(receipt),lock.receipts[i])
+      else assert.equal(claim.group,i)
+      const valid=receipt.code===0&&receipt.num_turns===1&&receipt.model?.includes(campaign.split('contrast')[0])
+      const {items}=valid?answer(receipt,packet.ids):{items:[]}
+      await processGroup('contrast-'+i,digest(receipt),packet.ids.map((id,j)=>({
+        id,writer:receipt.model??campaign,say:items[j]?.say})),i<lock.fixed)
     }
   }else{
     const dir='subscription/opuscontrast74/'

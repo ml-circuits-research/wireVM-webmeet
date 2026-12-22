@@ -33,7 +33,39 @@ export function reserve(path,record){
   writeFileSync(path,JSON.stringify(record)+'\n',{flag:'wx'})
 }
 export function beforeWriting(campaign,packet){
+  assert(campaign!=='opuscontrast74','Dispatch closed after reserved packets. Unsent items require a disjoint reassignment ledger.')
   assert(!/(?:mix(?:ed|dev|fill|catch)72|60)$/.test(campaign),'Archived shared assignments are read only')
+  if(campaign.endsWith('contrast77')){
+    const top='../contrasts74/revision77/'
+    const [proof]=load(top+'allocation.json')
+    const assignments=load(top+'assignments.jsonl')
+    const order=load(top+'order.jsonl')
+    const batches={}
+    for(const c of new Set(assignments.map(r=>r.campaign))){
+      const dir='subscription/'+c+'/'
+      const requests=load(dir+'inputs.jsonl')
+      if(c==='opuscontrast74'){
+        assert.equal(digest(requests),proof.inputs)
+        batches[c]=requests.slice(0,proof.fixed)
+      }else{
+        assert(['sonnetcontrast77','haikucontrast77','opuscontrast77'].includes(c))
+        const [meta]=load(dir+'allocation.json')
+        assert.equal(meta.index,digest(assignments))
+        assert.equal(meta.inputs,digest(requests))
+        assert.equal(meta.order,digest(order))
+        assert.equal(meta.plans,proof.sha256)
+        batches[c]=requests
+      }
+    }
+    assert.equal(validateAssignments(batches,assignments),proof.count)
+    assert.deepEqual(batches[campaign][packet.i],packet)
+    const group=order.findIndex(k=>k.campaign===campaign&&k.part===packet.i)
+    assert(group>=proof.fixed&&order[group].request===digest(packet))
+    assert(!existsSync(file('subscription/opuscontrast74/sent-'+group+'.json')))
+    reserve(file('subscription/'+campaign+'/sent-'+packet.i+'.json'),
+      {campaign,group,i:packet.i,packet:digest(packet),index:digest(assignments)})
+    return
+  }
   if(!campaign.endsWith('74'))return
   const dir='subscription/'+campaign+'/'
   const proof=load(dir+'allocation.json')[0]

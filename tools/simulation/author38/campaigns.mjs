@@ -1,4 +1,7 @@
 export const jobs={
+  sonnetcontrast77:['sonnetcontrast77','revision77'],
+  haikucontrast77:['haikucontrast77','revision77'],
+  opuscontrast77:['opuscontrast77','revision77'],
   opuscontrast74:['opuscontrast74','contrasts74'],
   opusmixfill72:['opusmixfill72','mixed72'],
   opusmixcatch72:['opusmixcatch72','mixed72'],

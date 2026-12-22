@@ -4,9 +4,11 @@ export default {
     "that one",
     "this one",
     "the same one",
+    "same one",
     "that node",
     "this node",
     "the same node",
+    "same node",
     "the current one"
   ],
   "reverse": {
