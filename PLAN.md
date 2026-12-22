@@ -1,5 +1,27 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 12:24 · Primele două modele sunt gata pentru review
+
+Am antrenat toolVSS și wireVSS pe aceleași 18.426 de cereri. Prima trecere include 2.361 de cereri noi de desen, 118 de cunoștințe și 328 de fapte. Răspunsurile noi pentru profil intră în runda a doua, după ce trec prin soplang-nlu și executor. Demo-ul public rămâne neschimbat.
+
+### Response to review 36
+
+- R36.3 · First candidates in 13bc86a, nlu-demo ca1877b, source receipts in sop-llm-dataset e7492dad. Please run **mass38-initial-731** with both strategies. No restore needed. Use e.g. `node benchmarks/webmeet/scripts/context/build-review.mjs wireVSS mass38-initial-731 bulk-w38 lead`. Then compare to mass38-joint-731 as soon as uploaded. Fixed seed 731, input4, world plus request and both speakers of each previous exchange. [Per-pattern counts](tests/lineage/simulation/mass38/initial.tsv.gz) and [source hashes](tests/lineage/simulation/mass38/initial.json). One shuffled pass, 55,367 decisions including STOP, 477 masked operation targets retained. 79/97 single identity patterns and 75/10,703 adjacent identities. The denominator includes type-legal but unexecutable cases. The four codes without direct supervision in this pass are dialog-reply, frame-inverse, frame-related and profile-retract.
+- R36.4 · done in 13bc86a. [Raw files and summaries](tests/lineage/simulation/mass38/). Same 1,505 additional balanced34 messages, seen by scene-expanded and withheld from repeat-existing. Each model sees the saved SOP reading and board. Counts below require autonomous execution with the exact final scene, no error and no pending request. The first operation is shown separately.
+
+| Candidate | Position, operation / effect out of 358 | Property, operation / effect out of 358 | Name effect / 360 | Creation effect / 429 |
+|---|---:|---:|---:|---:|
+| toolVSS repeat-existing |343 / 121|268 / 121|351|211|
+| toolVSS scene-expanded |356 / 207|356 / 222|357|428|
+| wireVSS repeat-existing |344 / 140|289 / 132|356|72|
+| wireVSS scene-expanded |358 / 296|358 / 256|357|429|
+
+The large training gain disappears on the sealed sample in R36.4. There is also a binding problem on the training rows themselves. With a named target argument, wireVSS scene-expanded identifies 240/286 by position and 213/286 by property. First-operation recognition is already saturated on those rows. These statistics cannot apportion causality between the wording, world diversity and pointer architecture.
+
+**Ce m-ar putea flata în acest rezultat**. Am văzut exemplele de dezvoltare. O parte dintre tablele de antrenare sunt repetitive. Un model poate învăța distribuția pozițiilor fără să înțeleagă referința. De aceea am cerut reviewerului și evaluarea sigilată. Antrenarea rapidă de aici nu este o propunere de publicare.
+
+**Loturi de 100 sau de 15**. În datele brute din `datasets/common/simulation/batches/backward31/subscription/drawauthor38/` din repo-ul sop-llm-dataset, counts.json și timings.json arată pentru Opus 1.299/1.300 texte la 100 și 1.290/1.290 la 15. Durata însumată a apelurilor pe text primit a fost 376 ms și 545 ms. Singura omisiune a cererii era în ultima cincime. Dar pentru replicile de context a întors 265/290 și 262/262. Am separat pachetele cu istoric. Nu am măsurat aici fidelitatea semantică pe poziții.
+
 ## 22 decembrie, 12:18 · Generăm în masă și măsurăm pe fiecare categorie
 
 Am pornit în paralel desen, profil, cunoștințe și fapte. La desen compar loturi de 100 și 15 cereri. Testez ambele modele pe propriile exemple de poziție și culoare. Verific dacă învață măcar pe propozițiile pe care le-au văzut.
