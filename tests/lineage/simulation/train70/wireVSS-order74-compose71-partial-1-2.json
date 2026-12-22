@@ -1,0 +1,19 @@
+{
+  "mode": "wireVSS",
+  "stage": "order74",
+  "cohort": "compose71",
+  "option": "partial",
+  "part": "1",
+  "parts": "2",
+  "archiveId": "8220e1b6ab3a43d53ee602a001b4609b36d30a99a1806f6cdaef1dc7b6671048",
+  "inputs": "64e839afc924e5e3176a9343b81e23ee4deb6e0b91adcc454f668858a7b32da2",
+  "script": "79e107dec03f8fa8c8a20ed2bbf632038fb4fadd5bbf60d5781b1edf40f9274f",
+  "raw": "497cff77f881e90f2cd7eb0a943293a24b159c7b9f91c2cfa1ea071bcd9e774a",
+  "rows": 44,
+  "exact": 35,
+  "sameScene": 35,
+  "sameState": 35,
+  "equivalent": 35,
+  "unchangedInput": 0,
+  "failed": 0
+}
