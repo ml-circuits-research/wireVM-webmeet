@@ -32,6 +32,10 @@ class EditorPolicy(nn.Module):
         words=self.words(terms).sum(-2)*n
         return self.start(self.lexical(words)+self.bundle(vectors.float()*n))
 
+    def enable_intents(self,table):
+        from .intents import Intents
+        self.intent=Intents(table,self.op,self.domain.shape[2])
+
     def enable_input_projection(self,bins,path):
         if path!='values' and path!='pointer':
             raise ValueError('Unknown input projection')
@@ -67,7 +71,7 @@ class EditorPolicy(nn.Module):
             conditioned=torch.cat((conditioned[:,:offset],conditioned[:,offset:]+prefix),dim=1)
         return torch.cat((roles[:,:1],conditioned),dim=1)
 
-    def forward(self,table,inputs,types,batch,steps,actions=None,previous=None,training_features=False,current_values=None):
+    def forward(self,table,inputs,types,batch,steps,actions=None,previous=None,training_features=False,current_values=None,forms=None):
         ids,graph=inputs
         constants=table[1:self.constants+1].expand(len(batch),-1,-1)
         x=propagate(torch.cat((constants,table[ids[batch]]),dim=1),graph,self.messages,self.passes)
@@ -92,8 +96,13 @@ class EditorPolicy(nn.Module):
             if self.input_projection=='values':
                 state=state+pooled
         ops=self.op(state)
-        chosen=ops.argmax(-1) if actions is None else actions
+        if hasattr(self,'intent') and actions is None:
+            chosen,forms=self.intent.choose(state,ops)
+        else:
+            chosen=ops.argmax(-1) if actions is None else actions
         roles=self.role(self.arity*chosen[:,None]+torch.arange(self.arity,device=rep.device))
+        if forms is not None:
+            roles=self.intent.condition(roles,forms)
         keys=self.keys(torch.cat([x[:,:self.constants],wires],dim=1))
         if hasattr(self,'previous'):
             roles=self.conditioned_roles(roles,keys,previous)
@@ -103,6 +112,8 @@ class EditorPolicy(nn.Module):
         scores=torch.bmm(q,keys.transpose(1,2))/WIDTH**.5
         available=torch.arange(scores.shape[2],device=rep.device)[None,:]<(self.constants+steps[:,None])
         allowed=self.domain[chosen].gather(2,types[batch,None,:].expand(-1,self.arity,-1).long())
+        if forms is not None:
+            allowed[:,0]&=self.intent.allowed[forms].gather(1,types[batch].long())
         output=ops,scores.masked_fill(~(allowed&available[:,None,:]),-1e4)
         if training_features:
             return (*output,state,keys,available)

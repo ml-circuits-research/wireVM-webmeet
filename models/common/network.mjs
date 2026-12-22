@@ -5,6 +5,7 @@ import {request} from '../../wireVMTools/common/inference.mjs'
 import {encodeCircuit,constantFeatures,bundle,atomBytes} from './encoder.mjs'
 import {unpack} from './archive.mjs'
 import {messages} from './propagation.mjs'
+import {intentDecoder} from './intents.mjs'
 import {sourceLayer} from './source-features.mjs'
 import {space} from './space.mjs'
 import {argumentProjection,inputRoles,valueRoles,orderedPositions} from './binding.mjs'
@@ -57,6 +58,7 @@ async function network(files,wasm,config,architecture,{trace,alpha,reusePrefix,p
   const math=await tensorsFor(wasm,tensors,body)
   const {width,wordWidth,mat,row,norm,ff}=math
   const metadata=files.get('manifest.json')
+  const chooseIntent=intentDecoder(metadata.intentTable,config,tensors,math)
   const worldInput=metadata.worldOperationInput!==undefined||tensors['worldOps.weight']!==undefined
     ?(await import('./world-operations.mjs')).worldOperations(
       metadata,config.public.length,config.classes.length,config.ops.length,row):null
@@ -214,7 +216,8 @@ async function network(files,wasm,config,architecture,{trace,alpha,reusePrefix,p
       trace?.snapshot?.(decision.slice())
       const logits=mat('op',decision)
       if(worldLogits)add(logits,worldLogits)
-      const op=peak(logits)
+      const intent=chooseIntent?.(decision,logits)
+      const op=intent?.operation??peak(logits)
       // Read-only diagnostic on a frozen state. Expose numbers, never internal arrays.
       // A probe cannot submit a call or change the pointers used below.
       if(trace?.inspect)trace.inspect((operation,slot,preceding)=>{
@@ -240,13 +243,13 @@ async function network(files,wasm,config,architecture,{trace,alpha,reusePrefix,p
         const role=row('role',stride*op+i)
         // The control ignores the previous selection and feeds the same projection ones.
         // Preserve the immutable role table across actions and sessions.
-        const conditioned=argumentRole(role,selected,keys)
+        const conditioned=argumentRole(intent&&i===0?intent.specialize(role):role,selected,keys)
         const q=ff('query',join(decision,conditioned))
         if(inputProjection==='pointer')addScaled(q,pooled,gains?.[stride*op+i])
         let at=-1,score=-Infinity
         const allowed={}
         for(let j=0;j<keys.length-1;j++){
-          if(!config.domain[op][i][rep.types[j]])continue
+          if(!config.domain[op][i][rep.types[j]]||intent&&i===0&&!intent.permitted(rep.types[j]))continue
           let z=dot(q,keys[j])
           if(sourceScores)z+=Math.sqrt(width)*sourceScores.score(op,i,j,z/Math.sqrt(width))
           if(projection)z+=Math.sqrt(width)*projection(op,i,values[j],j,chosen,prior)
@@ -256,19 +259,19 @@ async function network(files,wasm,config,architecture,{trace,alpha,reusePrefix,p
         scores.push(allowed)
         if(at===-1){
           if(times)profileCost({...times,end:performance.now(),positions:step})
-          trace?.({logits:[...logits],scores})
-          throw Object.assign(Error('Missing argument for '+slot),{attempt:{type:config.ops[op],args,slot}})
+          trace?.({logits:[...logits],scores,...intent?{intent:intent.diagnostics()}: {}})
+          throw Object.assign(Error('Missing argument for '+slot),{attempt:{type:config.ops[op],args,slot,...intent?{intent:intent.record}:{}}})
         }
         args[slot]=rep.handles[at]
         chosen?.push(at)
         selected?.push(at)
       })
       if(times)profileCost({...times,end:performance.now(),positions:step})
-      trace?.({logits:[...logits],scores})
+      trace?.({logits:[...logits],scores,...intent?{intent:intent.diagnostics()}: {}})
       projection?.record?.(chosen)
       sourceScores?.record(chosen)
       prior=chosen
-      return op?{type:config.ops[op],args}:null
+      return op?{type:config.ops[op],args,...intent?{intent:intent.record}:{}}:null
     }
   }}
 }

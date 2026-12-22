@@ -1,0 +1,483 @@
+{
+  "version": 1,
+  "intents": [
+    "find",
+    "change",
+    "name",
+    "connect",
+    "tell",
+    "history",
+    "STOP",
+    "tool.dialog-ask",
+    "tool.dialog-owner",
+    "tool.dialog-pending",
+    "tool.dialog-pick",
+    "tool.dialog-reply",
+    "tool.dialog-report",
+    "tool.dialog-resolve",
+    "tool.draw-all",
+    "tool.draw-ask",
+    "tool.draw-ask-link",
+    "tool.draw-at",
+    "tool.draw-bar",
+    "tool.draw-bend",
+    "tool.draw-cancel",
+    "tool.draw-clear",
+    "tool.draw-clear-chart",
+    "tool.draw-copy",
+    "tool.draw-delete",
+    "tool.draw-examples",
+    "tool.draw-export",
+    "tool.draw-group",
+    "tool.draw-help",
+    "tool.draw-include",
+    "tool.draw-layout",
+    "tool.draw-move",
+    "tool.draw-pair",
+    "tool.draw-place",
+    "tool.draw-remove",
+    "tool.draw-select",
+    "tool.draw-shape",
+    "tool.draw-shift",
+    "tool.draw-stretch",
+    "tool.draw-swap",
+    "tool.draw-ungroup",
+    "tool.frame-link",
+    "tool.frame-find",
+    "tool.frame-set",
+    "tool.frame-lookup",
+    "tool.frame-confirm",
+    "tool.frame-address",
+    "tool.frame-update",
+    "tool.frame-get",
+    "tool.frame-inverse",
+    "tool.frame-related",
+    "tool.identity-also",
+    "tool.identity-except",
+    "tool.knowledge-find",
+    "tool.knowledge-get",
+    "tool.profile-observe",
+    "tool.profile-infer",
+    "tool.profile-retract",
+    "tool.profile-ask",
+    "tool.profile-close"
+  ],
+  "forms": [
+    {
+      "intent": 6,
+      "operation": 0,
+      "form": "direct"
+    },
+    {
+      "intent": 7,
+      "operation": 1,
+      "form": "direct"
+    },
+    {
+      "intent": 8,
+      "operation": 2,
+      "form": "direct"
+    },
+    {
+      "intent": 9,
+      "operation": 3,
+      "form": "direct"
+    },
+    {
+      "intent": 10,
+      "operation": 4,
+      "form": "direct"
+    },
+    {
+      "intent": 11,
+      "operation": 5,
+      "form": "direct"
+    },
+    {
+      "intent": 12,
+      "operation": 6,
+      "form": "direct"
+    },
+    {
+      "intent": 13,
+      "operation": 7,
+      "form": "direct"
+    },
+    {
+      "intent": 14,
+      "operation": 8,
+      "form": "direct"
+    },
+    {
+      "intent": 3,
+      "operation": 9,
+      "form": "create"
+    },
+    {
+      "intent": 15,
+      "operation": 10,
+      "form": "direct"
+    },
+    {
+      "intent": 16,
+      "operation": 11,
+      "form": "direct"
+    },
+    {
+      "intent": 17,
+      "operation": 12,
+      "form": "direct"
+    },
+    {
+      "intent": 18,
+      "operation": 13,
+      "form": "direct"
+    },
+    {
+      "intent": 19,
+      "operation": 14,
+      "form": "direct"
+    },
+    {
+      "intent": 20,
+      "operation": 15,
+      "form": "direct"
+    },
+    {
+      "intent": 21,
+      "operation": 16,
+      "form": "direct"
+    },
+    {
+      "intent": 22,
+      "operation": 17,
+      "form": "direct"
+    },
+    {
+      "intent": 3,
+      "operation": 18,
+      "form": "answer"
+    },
+    {
+      "intent": 23,
+      "operation": 19,
+      "form": "direct"
+    },
+    {
+      "intent": 4,
+      "operation": 20,
+      "form": "count"
+    },
+    {
+      "intent": 24,
+      "operation": 21,
+      "form": "direct",
+      "exceptType": 8
+    },
+    {
+      "intent": 1,
+      "operation": 22,
+      "form": "dimensions"
+    },
+    {
+      "intent": 25,
+      "operation": 23,
+      "form": "direct"
+    },
+    {
+      "intent": 4,
+      "operation": 24,
+      "form": "explain"
+    },
+    {
+      "intent": 26,
+      "operation": 25,
+      "form": "direct"
+    },
+    {
+      "intent": 0,
+      "operation": 26,
+      "form": "lookup"
+    },
+    {
+      "intent": 27,
+      "operation": 27,
+      "form": "direct"
+    },
+    {
+      "intent": 28,
+      "operation": 28,
+      "form": "direct"
+    },
+    {
+      "intent": 29,
+      "operation": 29,
+      "form": "direct"
+    },
+    {
+      "intent": 4,
+      "operation": 30,
+      "form": "inspect"
+    },
+    {
+      "intent": 4,
+      "operation": 31,
+      "form": "list"
+    },
+    {
+      "intent": 30,
+      "operation": 32,
+      "form": "direct"
+    },
+    {
+      "intent": 31,
+      "operation": 33,
+      "form": "direct"
+    },
+    {
+      "intent": 2,
+      "operation": 34,
+      "form": "create"
+    },
+    {
+      "intent": 32,
+      "operation": 35,
+      "form": "direct"
+    },
+    {
+      "intent": 33,
+      "operation": 36,
+      "form": "direct"
+    },
+    {
+      "intent": 3,
+      "operation": 37,
+      "form": "source"
+    },
+    {
+      "intent": 3,
+      "operation": 38,
+      "form": "destination"
+    },
+    {
+      "intent": 5,
+      "operation": 39,
+      "form": "redo"
+    },
+    {
+      "intent": 34,
+      "operation": 40,
+      "form": "direct",
+      "exceptType": 8
+    },
+    {
+      "intent": 2,
+      "operation": 41,
+      "form": "rename"
+    },
+    {
+      "intent": 5,
+      "operation": 42,
+      "form": "reset"
+    },
+    {
+      "intent": 3,
+      "operation": 43,
+      "form": "reverse"
+    },
+    {
+      "intent": 1,
+      "operation": 44,
+      "form": "relative"
+    },
+    {
+      "intent": 35,
+      "operation": 45,
+      "form": "direct"
+    },
+    {
+      "intent": 1,
+      "operation": 46,
+      "form": "property"
+    },
+    {
+      "intent": 36,
+      "operation": 47,
+      "form": "direct"
+    },
+    {
+      "intent": 37,
+      "operation": 48,
+      "form": "direct"
+    },
+    {
+      "intent": 38,
+      "operation": 49,
+      "form": "direct"
+    },
+    {
+      "intent": 39,
+      "operation": 50,
+      "form": "direct"
+    },
+    {
+      "intent": 5,
+      "operation": 51,
+      "form": "undo"
+    },
+    {
+      "intent": 40,
+      "operation": 52,
+      "form": "direct"
+    },
+    {
+      "intent": 41,
+      "operation": 53,
+      "form": "direct"
+    },
+    {
+      "intent": 42,
+      "operation": 54,
+      "form": "direct"
+    },
+    {
+      "intent": 43,
+      "operation": 55,
+      "form": "direct"
+    },
+    {
+      "intent": 44,
+      "operation": 56,
+      "form": "direct"
+    },
+    {
+      "intent": 45,
+      "operation": 57,
+      "form": "direct"
+    },
+    {
+      "intent": 46,
+      "operation": 58,
+      "form": "direct"
+    },
+    {
+      "intent": 47,
+      "operation": 59,
+      "form": "direct"
+    },
+    {
+      "intent": 48,
+      "operation": 60,
+      "form": "direct"
+    },
+    {
+      "intent": 49,
+      "operation": 61,
+      "form": "direct"
+    },
+    {
+      "intent": 50,
+      "operation": 62,
+      "form": "direct"
+    },
+    {
+      "intent": 51,
+      "operation": 63,
+      "form": "direct"
+    },
+    {
+      "intent": 52,
+      "operation": 64,
+      "form": "direct"
+    },
+    {
+      "intent": 53,
+      "operation": 65,
+      "form": "direct"
+    },
+    {
+      "intent": 54,
+      "operation": 66,
+      "form": "direct"
+    },
+    {
+      "intent": 55,
+      "operation": 67,
+      "form": "direct"
+    },
+    {
+      "intent": 56,
+      "operation": 68,
+      "form": "direct"
+    },
+    {
+      "intent": 57,
+      "operation": 69,
+      "form": "direct"
+    },
+    {
+      "intent": 58,
+      "operation": 70,
+      "form": "direct"
+    },
+    {
+      "intent": 59,
+      "operation": 71,
+      "form": "direct"
+    },
+    {
+      "intent": 1,
+      "operation": 26,
+      "form": "resolve-target",
+      "bind": [
+        "target"
+      ]
+    },
+    {
+      "intent": 2,
+      "operation": 26,
+      "form": "resolve-target",
+      "bind": [
+        "target"
+      ]
+    },
+    {
+      "intent": 3,
+      "operation": 26,
+      "form": "resolve-start",
+      "bind": [
+        "from",
+        "start"
+      ]
+    },
+    {
+      "intent": 3,
+      "operation": 26,
+      "form": "resolve-end",
+      "bind": [
+        "to"
+      ]
+    },
+    {
+      "intent": 4,
+      "operation": 26,
+      "form": "resolve-target",
+      "bind": [
+        "target"
+      ]
+    },
+    {
+      "intent": 3,
+      "operation": 40,
+      "form": "remove-edge",
+      "onlyType": 8
+    },
+    {
+      "intent": 3,
+      "operation": 21,
+      "form": "delete-edge",
+      "onlyType": 8
+    }
+  ],
+  "source": "2b7c31fef61ccfff522233e553ccc6892175f5e248dc7bd2d48de1a20aed3f45"
+}

@@ -5,6 +5,18 @@
   "pins": "common/training/sources.json",
   "base": "sop-llm-dataset/datasets/common/assistant/editor-circuits-v1",
   "simulation": {
+    "connections86": {
+      "unit": "All variants of a board theme, all turns and all context variants of each verified plan form one training family.",
+      "train": "Three independent original label collections, typed plans verified by the editor, one subscription writer per plan. Preserve original writer receipts including failures. A question from the real profile tool may remain open during a drawing-only turn.",
+      "development": "Existing public controls only. No user wording or labels copied from the controls.",
+      "sealed": "The independent reviewer owns the wording and scoring."
+    },
+    "intents85": {
+      "unit": "Same families, all steps and original split as segments81.",
+      "train": "Same traces and batches. Derive each intent and typed form from the executed action and the unique consumer of a lookup result, as training targets only. All original operations and STOP targets are recovered exactly.",
+      "development": "Same frozen public controls and parameter ablations. Inspected examples stay in development.",
+      "sealed": "The independent reviewer owns the wording and scoring."
+    },
     "segments81": {
       "unit": "Same conversation families and split as order74, relabelled offline after SOP projection.",
       "train": "order74 with the same minibatches, unchanged verified effects and per-plan weights. Segment values are chosen only in training and replayed on the real executor.",

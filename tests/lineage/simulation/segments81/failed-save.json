@@ -1,0 +1,11 @@
+[
+  {
+    "task": "b31-segments81wireVSS",
+    "id": "gpu-b93ee92c1c62",
+    "state": "failed",
+    "queued": "2026-12-22T20:04:27.493Z",
+    "start": "2026-12-22T20:04:37.561Z",
+    "end": "2026-12-22T20:30:54.995Z",
+    "exit": 1
+  }
+]

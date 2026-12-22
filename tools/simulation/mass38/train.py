@@ -11,7 +11,7 @@ spec.loader.exec_module(f)
 base=f.ROOT/'runs'
 output=base/'mass38'
 seed=731
-comparisons=('base77','reading77','order74','segments81')
+comparisons=('base77','reading77','order74','segments81','intents85')
 cumulative=('trunk59','align66','compose71',*comparisons)
 common=['exchanges-v1','stories35/scene','mass38/balanced34','mass38/drawPlans38','mass38/factsPlans38','conversationPlans38/knowledge']
 more=['conversationPlans38/'+n for n in ('observeFast','infer','flows','supplement')]
@@ -103,6 +103,7 @@ def main(mode,stage,extra):
     dest=output/f'{mode}-mass38-{run}-{seed}.zip'
     if stage in cumulative and not paired_prefix:
         dest=base/stage/(dest.stem+'-joint.zip')
+    dest.parent.mkdir(parents=True,exist_ok=True)
     assert not dest.exists()
     sources=common+([] if first else more)+extra
     scale_by_source={}
@@ -222,13 +223,13 @@ def main(mode,stage,extra):
                 enumerate(zip(sources,sets,strict=True)) if key in scale_by_source}
         for i in scales:
             if np.any(bonuses[i]):
-                assert stage in ('order74','segments81') and sources[i].startswith('mass38/'+stage+'-A-')
+                assert stage in ('order74','segments81','intents85') and sources[i].startswith('mass38/'+('segments81' if stage=='intents85' else stage)+'-A-')
                 bonuses[i]*=scales[i]
         expected=specs if stage=='balanced45' else f.read(audit.parent/'lookup41/balanced45/schedule.json')
         assert abs(sum(float(x.sum(dtype=np.float64)) for x in scales.values())-specs.get('weightedDecisions',expected['decisions']))<1
     else:scales={}
     grouping={}
-    if stage in ('reading77','segments81'):
+    if stage in ('reading77','segments81','intents85'):
         for key,r in specs['refreshed'].items():
             with np.load(base/r['original']/'input4.npz') as old:
                 grouping[key]=old['lens']
@@ -250,6 +251,11 @@ def main(mode,stage,extra):
         assert extra_keys=={'previous.weight','earlier.0.weight','earlier.1.weight'}
         assert all(not torch.count_nonzero(model.state_dict()[k]) for k in extra_keys)
         print('Causal prefix',paired_meta['sha256'] if paired_prefix else stage,flush=True)
+    if stage=='intents85':
+        from intents85.batches import load
+        intent_table,intent_targets=load(audit,specs,sources,sets)
+        model.enable_intents(intent_table)
+        print('Intent labels',specs['intentLabels']['labels'],len(intent_table['forms']),flush=True)
     model=model.cuda()
     for part in (model.words,model.lexical):part.requires_grad_(False)
     opt=torch.optim.AdamW([p for p in model.parameters() if p.requires_grad],lr=.00015)
@@ -273,7 +279,7 @@ def main(mode,stage,extra):
         if stage in ('base77','reading77'):
             ref=f.read(output/'wireVSS-mass38-prefix73-731.json')
             assert schedule[-1]==ref['params']['schedule'][epoch]
-        if stage=='segments81':
+        if stage in ('segments81','intents85'):
             control=f.read(output/'wireVSS-mass38-order74-731.json')
             assert schedule[-1]==control['params']['joint']['schedule'][epoch]
         if stage=='align66':
@@ -296,7 +302,10 @@ def main(mode,stage,extra):
                     bonus[:,1]=torch.as_tensor(bonuses[k][which],device='cuda')
                 mass=(torch.as_tensor(scales[k][which],device='cuda',dtype=torch.float32)
                       if k in scales else torch.ones(count,device='cuda'))
-                value=f.loss(model,batch,mass,operation_mask=opmask,argument_bonus=bonus)
+                forms=None
+                if stage=='intents85':
+                    forms=torch.as_tensor(intent_targets[k][which],device='cuda',dtype=torch.long)
+                value=f.loss(model,batch,mass,operation_mask=opmask,argument_bonus=bonus,forms=forms)
             assert torch.isfinite(value)
             value.backward()
             torch.nn.utils.clip_grad_norm_(model.parameters(),1.,error_if_nonfinite=True)
@@ -328,7 +337,10 @@ def main(mode,stage,extra):
         extension['argumentContext']='prefix'
         params.update(argumentContext='prefix',partialResults=True,discussionFocus=True,
                       sourceOrder=stage!='base77',reader=specs['reader'])
-    if stage=='segments81':params.update(segmentValues=True)
+    if stage in ('segments81','intents85'):params.update(segmentValues=True)
+    if stage=='intents85':
+        extension['intentTable']=intent_table
+        params.update(intentTable=specs['intentLabels']['menu'],intentLabels=specs['intentLabels']['labels'])
     if paired_prefix:
         assert params==paired_meta['params']
         extension['argumentContext']='prefix'

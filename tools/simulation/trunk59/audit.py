@@ -21,7 +21,7 @@ if stage=='trunk59':
     assert parent['rows'] + spec['recovered'] - spec['unconfirmed'] - spec['duplicates'] == spec['rows']
 elif stage=='align66':
     assert parent['rows']==spec['rows'] and parent['operations']==spec['operations']
-elif stage in ('base77','reading77','order74','segments81'):
+elif stage in ('base77','reading77','order74','segments81','intents85'):
     selection = base/'compose71/schedule.json'
     assert digest(selection)==spec['previousSelection']
     assert read(selection)['rows']+spec.get('added',0)==spec['rows']
@@ -44,7 +44,7 @@ for mode in modes:
         manifest = json.loads(z.read('manifest.json'))
         assert manifest['mode'] == mode and manifest['simulation'] == params
         assert {'current.weight', 'gain.weight'} <= manifest['tensors'].keys()
-        if stage in ('base77','reading77','order74','segments81'):
+        if stage in ('base77','reading77','order74','segments81','intents85'):
             assert manifest['argumentContext']==params['argumentContext']=='prefix'
             assert params['discussionFocus'] and params['partialResults']
             assert params['sourceOrder']==(stage!='base77') and params['reader']==spec['reader']
@@ -53,6 +53,15 @@ for mode in modes:
     if stage in ('base77','reading77'):
         original = read(directory/(prefix+'prefix73-731.json'))
         assert joint['schedule']==original['params']['schedule']
+    if stage=='intents85':
+        matched=read(directory/(prefix+'segments81-731.json'))
+        assert spec['intentControl']==digest(base/'segments81/schedule.json')
+        assert manifest['intentTable']==read(here/'menu.json')
+        assert params['intentTable']==joint['intentTable']==digest(here/'menu.json')
+        assert params['intentLabels']==joint['intentLabels']==digest(here/'forms.bin.gz')
+        assert joint['schedule']==matched['params']['joint']['schedule']
+        assert params['segmentValues'] and joint['segmentValues']
+        assert manifest['tensors']['intent.goal.weight']['shape'][0]==len(manifest['intentTable']['intents'])
     if stage=='segments81':
         matched=read(directory/(prefix+'order74-731.json'))
         assert joint['schedule']==matched['params']['joint']['schedule']

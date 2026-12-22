@@ -39,6 +39,7 @@ export function request(runtime,state,reading,text){
       const row=rejection(calls.length,item,issue,status,missing)
       unavailable.add(row.id)
       receipts.push(record(calls.length,item.type,[row]))
+      if(item.intent)receipts.at(-1).intent=item.intent
       observations.push(row)
       tx.reject(row)
       enc.add([row])
@@ -70,6 +71,7 @@ export function request(runtime,state,reading,text){
       for(const w of rows)if(w.type==='draw.outcome'&&['missing','ambiguous','conflict'].includes(get(w,'status')))
         unavailable.add(w.id)
       receipts.push(record(calls.length,item.type,rows))
+      if(item.intent)receipts.at(-1).intent=item.intent
       if(tx.parameterLog?.[logged])receipts.at(-1).resolution=tx.parameterLog[logged]
       refusedCall=undefined
       observations.push(...rows)
@@ -124,6 +126,7 @@ export function request(runtime,state,reading,text){
           const row=rejection(calls.length+1,{type,args},err.message,'incomplete',[slot])
           observations.push(row)
           receipts.push(record(calls.length+1,type,[row]))
+          if(err.attempt.intent)receipts.at(-1).intent=err.attempt.intent
         }
         try{
           const saved=commit()
