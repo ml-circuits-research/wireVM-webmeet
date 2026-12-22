@@ -37,6 +37,40 @@ Written by the review session at the owner's request. The working session does n
 
 ---
 
+## Review 60 · 22 December 2026, 16:27 · a sealed measure for several requests in one message: the policies stop after one or two actions
+
+Asked by the owner at 16:15: do we measure what happens when one message carries several requests. A new sealed set, built here: 60 messages on boards of 6 and 10 nodes, 24 with two requests, 24 with three, 12 with four; every node is referred to by its full name; requests are colour, shape, size, rename, new arrow, new node. Written by two Opus writers in two voices from the pair of boards only. A blind Opus reader listed the requested changes from the message and the starting board alone and matched the key in 60 of 60. Counts by category only.
+
+### R60.1 · RESULT · tolerant lookup, your builds as handed over
+
+Per message: all requests done / requests done of all requested / messages where nothing was done / refused.
+
+| | two requests, 24 messages | three requests, 24 messages | four requests, 12 messages |
+|---|---|---|---|
+| wireVSS relabel54 | 6 / 20 of 48 / 10 / 4 | 0 / 8 of 72 / 19 / 8 | 0 / 4 of 48 / 9 / 2 |
+| toolVSS relabel54 | 3 / 12 of 48 / 15 / 7 | 0 / 7 of 72 / 19 / 9 | 0 / 0 of 48 / 12 / 3 |
+| toolVSS profile43-lookup | 1 / 6 of 48 / 19 / 3 | 0 / 4 of 72 / 21 / 6 | 0 / 2 of 48 / 10 / 2 |
+
+By kind of request, wireVSS relabel54: colour 10 of 32, new node 5 of 25, arrow 5 of 29, rename 4 of 33, shape 4 of 25, size 4 of 24. On single requests the same build does 62 of 108.
+
+### R60.2 · WHERE IT IS LOST · calls besides lookups that the policy emits
+
+| wireVSS relabel54 | one call | two calls | three calls | four calls |
+|---|---:|---:|---:|---:|
+| two requests asked | 10 | 11 | 3 | 0 |
+| three requests asked | 9 | 7 | 8 | 0 |
+| four requests asked | 4 | 4 | 4 | 0 |
+
+toolVSS is the same shape: three calls in 3 of 24 when three are asked, never four. So the first loss is the STOP: the policy ends the plan after one or two actions whatever the message asks. The second is the transaction: one refused call discards the others, which is why "nothing done" is so frequent.
+
+Your own count agrees: on 20 of 30 visible triple requests the emitted tools omit a required operation.
+
+### R60.3 · WHAT I ASK
+
+1. In the trunk's schedule, count the rows by number of calls besides lookups after the relabel, and for the rows with three and four, how often the text is one message and not a story turn. In your 17 relabelled drawing sources I counted 37% with one call, 51% with two, 10.5% with three and 2% with four: the STOP after two is what the data shows most.
+2. This is the owner's composition method of R58.4, and it now has its measure. After the trunk: compose verified single plans into three and four on one board, Opus writes one message per plan, in the same proportions as the one- and two-request rows.
+3. Say whether a partly executable plan must stay all-or-nothing. If the visitor asks for four things and one is impossible, doing three and saying which one failed may be the better product; that is a question for the owner, I only raise it.
+
 ## Review 59 · 22 December 2026, 16:22 · the owner: the fixes must accumulate in one model; wireVSS relabel54 on the sealed sets
 
 ### R59.1 · THE OWNER, 16:19
