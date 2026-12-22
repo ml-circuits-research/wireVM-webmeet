@@ -14,10 +14,11 @@ TABLE_SIZES.update(dict.fromkeys(BOUNDARY,8))
 TABLES=set(TABLE_SIZES)
 ARGUMENTS={'previous','constant'}
 INPUTS={'values','pointer'}
+RETURNS={'before','after'}
 PAIRED={'repeated','pending','repeated8','pending8'}
 DEFINITIONS={'defnone','defasked','defall'}
 HISTORIES={'uniform','distinct'}
-MARGINAL=TABLES|PAIRED|DEFINITIONS|HISTORIES|INPUTS|ARGUMENTS|{'target'}
+MARGINAL=TABLES|PAIRED|DEFINITIONS|HISTORIES|RETURNS|INPUTS|ARGUMENTS|{'target'}
 def supervision(calls,complete=False):
     # The call that follows the last supported observation is an unknown
     # boundary. No silence label is inferred from a missing annotation.
@@ -40,6 +41,8 @@ def load(mode,corpus):
         assert ids.tolist()==json.loads((ROOT/'tests/lineage/simulation/detour/question-order.json').read_text())
         controls += [dict(row,question=int(k),withQuestion=corpus.startswith('pending'))
                      for row,k in zip(controls,ids)]
+    if corpus in RETURNS:
+        controls=[dict(drawingGroup=i) for i in range(102)]+controls
     memory=[]
     arm=corpus if corpus in DEFINITIONS|HISTORIES else 'frozen'
     current=[] if corpus in INPUTS else None
@@ -62,10 +65,13 @@ def load(mode,corpus):
         menu['historyRoles']=header['historyRoles']
         assert len(menu['historyRoles'])==2
     calls=[row for g in groups for row in g]
-    if corpus in TABLES:
+    if corpus in RETURNS:
+        assert len(calls)==1020 and len(groups)==204
+        arrays['returnDigest']=header['returnDigest']
+    elif corpus in TABLES:
         assert 510<len(calls)<=510+TABLE_SIZES[corpus]*54
     else:assert len(calls)==(598 if corpus=='mixed' else 510)
-    assert len(memory)==len(calls)+4035*(2 if corpus in PAIRED else 1)
+    assert len(memory)==len(calls)+4035*(2 if corpus in PAIRED else 1)+(510 if corpus in RETURNS else 0)
     complete=header['complete']
     assert len(complete)==len(calls)
     mask=[flag for row,known in zip(calls,complete) for flag in supervision(row,known)]
@@ -150,7 +156,9 @@ def fit(mode,corpus,context,folder,prepared,*,initialization=731):
     if corpus in PAIRED:
         params['detourControls']=4035
         params['detourPending']=corpus.startswith('pending')
-    width_new=4 if corpus in ('batch8','both8') else 1
+    if corpus in RETURNS:
+        params.update(interruptionPairs=510,returnDigest=arrays['returnDigest'],newBatch=4)
+    width_new=4 if corpus in ('batch8','both8') or corpus in RETURNS else 1
     if corpus in BOUNDARY:
         params.update(newBatch=width_new,unusedAxisMass=corpus in ('unused8','both8'))
     prior=None

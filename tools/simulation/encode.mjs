@@ -31,7 +31,8 @@ const definition=definitions.includes(arm)
 if(definition)assert(mode==='wireVSS'&&corpus===arm)
 const history=histories.includes(arm)
 if(history)assert(corpus===arm)
-const agreed=history||definition||!!tableSize||['repeated','pending','agreed','target','complete'].includes(corpus)
+const returning=corpus==='before'||corpus==='after'
+const agreed=returning||history||definition||!!tableSize||['repeated','pending','agreed','target','complete'].includes(corpus)
 const dir=join(home,agreed?'batches/consensus-v1':'batches/profile-v1')
 const raw=gunzipSync(await readFile(join(dir,'records.jsonl.gz')))
 const manifest=JSON.parse(await readFile(join(dir,'manifest.json')))
@@ -99,7 +100,8 @@ if(tableSize){
   assert.deepEqual(Array.from(ids).sort(),Array.from({length:tableSize},(_,i)=>'table-'+String(i+1).padStart(3,'0')))
 }
 const complete=sessions.flatMap(s=>s.turns.map(t=>agreed&&t.complete===true))
-console.log(JSON.stringify({...codec.header,index,complete,tableShas,definitionRoles:base.definitionRoles?.(),historyRoles:base.historyRoles,openType:base.lib.config.classes.indexOf('profile.open-reading')}))
+const pairedReturn=returning?await (await import('./return.mjs')).returnTraining(runtime,sessions,index,complete,corpus):null
+console.log(JSON.stringify({...codec.header,index,complete,tableShas,returnDigest:pairedReturn?.checksum,definitionRoles:base.definitionRoles?.(),historyRoles:base.historyRoles,openType:base.lib.config.classes.indexOf('profile.open-reading')}))
 async function one(active,state,syntax,calls,stored){
   const tx=request(active,state,sentences(syntax)),targets=[]
   const config=active.lib.config
@@ -133,7 +135,11 @@ try{
     const q=JSON.parse(line)
     if(q.seeds){console.log(JSON.stringify(codec.atoms(q.seeds)));continue}
     const rows=[]
-    if(q.visitor!==undefined){
+    if(pairedReturn&&q.visitor>=sessions.length){
+      rows.push(...await pairedReturn.answers(q.visitor-sessions.length,one))
+    }else if(pairedReturn&&q.drawingGroup!==undefined){
+      rows.push(...pairedReturn.controls(q.drawingGroup))
+    }else if(q.visitor!==undefined){
       const s=sessions[q.visitor]
       const scheduled=agreed&&q.visitor<scheduledCount
       const available=scheduled?[policyConfig.bank.find(a=>a.question===s.turns[0].open.prompt)]:
