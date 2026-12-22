@@ -61,6 +61,8 @@ def collect(work, info, state, device):
         assert menu['ops'][1:] == OPS[1:]
         if model is None:
             model = MODELS[info['mode']]({**menu,'context':info['context']}, info['roles'])
+            if info.get('argumentContext')=='prefix':
+                model.enable_argument_context(prefix=True)
             model.load_state_dict(state, strict=True)
             model.requires_grad_(False)
             model.eval().to(device)
@@ -77,8 +79,9 @@ def collect(work, info, state, device):
             enc,inp,types,positions,targets = b.batch(turns[selected])
             assert len(targets) == len(selected)
             assert torch.equal(positions,torch.arange(len(selected),device=device))
+            previous=targets[:,3:-1] if info.get('argumentContext')=='prefix' else None
             _,logits,_,k,available = model(model.embed(*enc),inp,types,positions,targets[:,1],
-                                          targets[:,2],training_features=True)
+                                          targets[:,2],previous=previous,training_features=True)
             chosen = [rows[j] for j in selected]
             slots = torch.tensor([r['slot'] for r in chosen], device=device)
             domain = model.domain[targets[:,2],slots].gather(1, types.long()) & available
@@ -186,20 +189,21 @@ def main(work, source, destination, device):
     assert info['simulation']['inputCondition'] == 'input4'
     assert info['simulation']['arm'] == 'frozen'
     assert 'inputProjection' not in info and 'current.weight' not in state and 'gain.weight' not in state
-    assert not any(k in info for k in ('argumentContext','binding','argumentOrder'))
+    assert info.get('argumentContext') in (None,'prefix')
+    assert not any(k in info for k in ('binding','argumentOrder'))
     ready = json.loads((work/'ready.json').read_bytes())
     menu, rows, base, keys, role_log = collect(work,info,state,device)
     elapsed = time.monotonic()-clock
     assert len(rows) == ready['kept'] == len(keys) == len(base)
     current, gain, quantized, log = fit(menu,rows,base,keys)
     assert digest(source) == audit['sha256']
-    inherited = {k:info['simulation'][k] for k in ('arm','inputCondition','acknowledgement','projection','nominalSpans','relabel') if k in info['simulation']}
+    inherited = {k:info['simulation'][k] for k in ('arm','inputCondition','acknowledgement','projection','nominalSpans','relabel','partialResults','discussionFocus','sourceOrder','reader','argumentContext') if k in info['simulation']}
     params = dict(inherited, corpus='profile43', source=audit['sha256'], seed=731,
                   context=info['context'], menu=menu['dataset'],
                   inputProjection='pointer', scoreSlots=log['slots'], approved=len(rows),
                   prepared=ready['selected'], sourcePacks=digest(work/'ready.json'),
                   balance='equal observed axis-score cells within operation', frozen=True)
-    combined=info['simulation'].get('corpus') in ('mass38-trunk59','mass38-align66','mass38-compose71')
+    combined=info['simulation'].get('corpus') in ('mass38-trunk59','mass38-align66','mass38-compose71','mass38-base77','mass38-reading77','mass38-order74')
     if combined:
         assert info['simulation']['nominalSpans'] and info['simulation']['acknowledgement']
         params.update(corpus=info['simulation']['corpus'],parent=info['simulation']['source'],

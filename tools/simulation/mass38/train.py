@@ -11,7 +11,8 @@ spec.loader.exec_module(f)
 base=f.ROOT/'runs'
 output=base/'mass38'
 seed=731
-cumulative=('trunk59','align66','compose71')
+comparisons=('base77','reading77','order74')
+cumulative=('trunk59','align66','compose71',*comparisons)
 common=['exchanges-v1','stories35/scene','mass38/balanced34','mass38/drawPlans38','mass38/factsPlans38','conversationPlans38/knowledge']
 more=['conversationPlans38/'+n for n in ('observeFast','infer','flows','supplement')]
 control_stage={prefix+suffix:baseline for prefix in ('arrow','name') for suffix,baseline in
@@ -71,8 +72,10 @@ def directional_bonus(sets,menu):
 def main(mode,stage,extra):
     # Use exactly the archived joint schedule, RNG and parent in the paired fit.
     run=stage
-    prefix=run=='prefix73'
-    if prefix:
+    paired_prefix=run=='prefix73'
+    use_prefix=paired_prefix or run in comparisons
+    if run in comparisons:assert mode=='wireVSS' and not extra
+    if paired_prefix:
         assert mode=='wireVSS' and not extra
         stage='compose71'
         control=f.ROOT/'models/wireVSS/weights/candidates/mass38/wireVSS-mass38-plain72-731.zip'
@@ -86,11 +89,11 @@ def main(mode,stage,extra):
     first=stage in ('initial','querybase','arrowbase','namebase')
     if not first:
         prior={'joint':'initial','find':'initial','query':'querybase','pilot':'joint','pairs':'query',
-               'arrowquery':'arrowbase','arrows':'arrowquery','namequery':'namebase','names':'namequery','lookup':'names','authored':'names','balanced45':'names','mixed51':'lookup','named51':'lookup','relabel54':'lookup','trunk59':'relabel54','align66':'trunk59','compose71':'align66'}[stage]
+               'arrowquery':'arrowbase','arrows':'arrowquery','namequery':'namebase','names':'namequery','lookup':'names','authored':'names','balanced45':'names','mixed51':'lookup','named51':'lookup','relabel54':'lookup','trunk59':'relabel54','align66':'trunk59','compose71':'align66',**dict.fromkeys(comparisons,'trunk59')}[stage]
         parent=output/f'{mode}-mass38-{prior}-731.zip'
     assert f.digest(parent)==f.read(parent.with_suffix('.json'))['sha256']
     info,state=f.unpack(parent)
-    if stage in ('align66','compose71'):
+    if stage in ('align66','compose71',*comparisons):
         # The score parameters are calibrated after the joint fit. Reuse
         # every other tensor directly from the verified combined parent.
         assert info['simulation']['profileTraining']=='profile43'
@@ -98,7 +101,7 @@ def main(mode,stage,extra):
         assert all(k in state for k in ('gain.weight','current.weight'))
         state={k:v for k,v in state.items() if k not in ('gain.weight','current.weight')}
     dest=output/f'{mode}-mass38-{run}-{seed}.zip'
-    if stage in cumulative and not prefix:
+    if stage in cumulative and not paired_prefix:
         dest=base/stage/(dest.stem+'-joint.zip')
     assert not dest.exists()
     sources=common+([] if first else more)+extra
@@ -117,6 +120,10 @@ def main(mode,stage,extra):
         audit=f.ROOT/'tests/lineage/simulation'/stage
         specs=f.read(audit/'schedule.json')
         assert specs['parent']==prior and specs['stage']==stage
+        if stage in comparisons:
+            inventory=f.read(audit/'inventory.json')
+            assert inventory['schedule']==f.digest(audit/'schedule.json')
+            assert inventory['menu']==f.digest(audit.parent/'product38/menu.json')
         if stage in cumulative:
             assert f.digest(parent)==specs['parents'][mode]
             assert specs['prior']==f.digest(audit.parent/prior/'schedule.json')
@@ -126,7 +133,7 @@ def main(mode,stage,extra):
             if 'weights' in entry:
                 path=audit.parent/'lookup41/balanced45'/(Path(key).name+'.f32')
                 if 'weightFile' in entry:
-                    path=(audit.parent if stage in ('align66','compose71') else audit)/entry['weightFile']
+                    path=(audit.parent if stage in ('align66','compose71',*comparisons) else audit)/entry['weightFile']
                 assert f.digest(path)==entry['weights']
                 scale_by_source[key]=np.fromfile(path,dtype='<f4')
                 assert len(scale_by_source[key])==entry['rows']
@@ -187,8 +194,8 @@ def main(mode,stage,extra):
     rng=np.random.default_rng(seed)
     sets=[];coverage={};counts=Counter()
     for name in sources:
-        prefix=base/name/'input4'
-        b,m,mask=f.data(prefix,info)
+        pack_path=base/name/'input4'
+        b,m,mask=f.data(pack_path,info)
         if stage in control_stage:
             original=next((k for k,v in replacements(stage).items() if v==name),name)
             assert len(b.actions)==control['coverage'][original]['rows']
@@ -213,11 +220,18 @@ def main(mode,stage,extra):
         # available writers and distinct wording. No rows are discarded.
         scales={i:np.repeat(scale_by_source[key],batch.actions) for i,(key,(batch,_)) in
                 enumerate(zip(sources,sets,strict=True)) if key in scale_by_source}
-        assert all(not np.any(bonuses[i]) for i in scales)
+        for i in scales:
+            if np.any(bonuses[i]):
+                assert stage=='order74' and sources[i].startswith('mass38/order74-A-')
+                bonuses[i]*=scales[i]
         expected=specs if stage=='balanced45' else f.read(audit.parent/'lookup41/balanced45/schedule.json')
         assert abs(sum(float(x.sum(dtype=np.float64)) for x in scales.values())-specs.get('weightedDecisions',expected['decisions']))<1
     else:scales={}
     grouping={}
+    if stage=='reading77':
+        for key,r in specs['refreshed'].items():
+            with np.load(base/r['original']/'input4.npz') as old:
+                grouping[key]=old['lens']
     if stage=='align66':
         for key,r in specs['sources'].items():
             if 'original' in r:
@@ -226,15 +240,16 @@ def main(mode,stage,extra):
                     grouping[key]=old['lens']
     model=f.MODELS[mode]({**menu,'context':info['context']},info['roles'])
     model.load_state_dict(state,strict=True)
-    if prefix:
+    if paired_prefix:
         assert coverage==paired_meta['coverage']
         assert f.digest(parent)==paired_meta['params']['source']
+    if use_prefix:
         with torch.random.fork_rng(devices=[]):
             model.enable_argument_context(prefix=True)
         extra_keys=set(model.state_dict())-state.keys()
         assert extra_keys=={'previous.weight','earlier.0.weight','earlier.1.weight'}
         assert all(not torch.count_nonzero(model.state_dict()[k]) for k in extra_keys)
-        print('Paired prefix control',paired_meta['sha256'],flush=True)
+        print('Causal prefix',paired_meta['sha256'] if paired_prefix else stage,flush=True)
     model=model.cuda()
     for part in (model.words,model.lexical):part.requires_grad_(False)
     opt=torch.optim.AdamW([p for p in model.parameters() if p.requires_grad],lr=.00015)
@@ -254,7 +269,10 @@ def main(mode,stage,extra):
                 plan.append((k,ids[j:j+24]))
         rng.shuffle(plan)
         schedule.append(f.sha([(k,ids.tolist()) for k,ids in plan]))
-        if prefix:assert schedule[-1]==paired_meta['params']['schedule'][epoch]
+        if paired_prefix:assert schedule[-1]==paired_meta['params']['schedule'][epoch]
+        if stage in ('base77','reading77'):
+            ref=f.read(output/'wireVSS-mass38-prefix73-731.json')
+            assert schedule[-1]==ref['params']['schedule'][epoch]
         if stage=='align66':
             assert schedule[-1]==specs['batches'][epoch]
         n=0;total=0.
@@ -303,7 +321,11 @@ def main(mode,stage,extra):
             assert params[k]==control['params'][k]
         params['matchedControl']=control['sha256']
     extension={}
-    if prefix:
+    if stage in comparisons:
+        extension['argumentContext']='prefix'
+        params.update(argumentContext='prefix',partialResults=True,discussionFocus=True,
+                      sourceOrder=stage!='base77',reader=specs['reader'])
+    if paired_prefix:
         assert params==paired_meta['params']
         extension['argumentContext']='prefix'
         params.update(matchedControl=paired_meta['sha256'],argumentContext='prefix',corpus='mass38-'+run)
@@ -311,7 +333,7 @@ def main(mode,stage,extra):
         dict(mode=mode,dataset=info['dataset'],variant='twice',roles=info['roles'],context=info['context'],simulation=params,**extension))
     check,after=f.unpack(dest)
     assert check['simulation']==params and set(model.state_dict())==set(after)
-    if prefix:
+    if use_prefix:
         assert check['argumentContext']=='prefix' and all(torch.count_nonzero(after[k]) for k in extra_keys)
     else:assert set(state)==set(after)
     assert all(torch.isfinite(x).all() for x in after.values())

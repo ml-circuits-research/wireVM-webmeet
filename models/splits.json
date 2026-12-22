@@ -5,6 +5,13 @@
   "pins": "common/training/sources.json",
   "base": "sop-llm-dataset/datasets/common/assistant/editor-circuits-v1",
   "simulation": {
+    "order74": {
+      "unit": "All turns and paraphrases stay with their source conversation. All newly assigned B through J scenes are training-only.",
+      "train": "Start from wireVSS trunk59 with the compose71 selection. Use mixed72 train infer answers only, the revision77 assignments in contrasts74 and no secondary author per assignment. Refit only profile score slots on profile43 after joint training.",
+      "controls": "base77 uses the compose71 packs unchanged. reading77 keeps that selection and changes the reader projection on lookup41 and composition60. Both controls keep the original grouping, trunk59 parent, prefix decoder, discussion focus and partial results.",
+      "development": "Fixed visible controls and the train70 reproduction sample, scored separately. Original mixed72 and composition60 development families are never eligible for training.",
+      "sealed": "Held by the review session. The older categories are known to the trainer. Fresh cases follow the combined fit."
+    },
     "prefix73": {
       "unit": "Matched diagnostic using the same compose71 schedule, parent align66 and original seed as plain72.",
       "train": "The only addition is learned access to earlier arguments of the same call, with zero initial contribution.",
