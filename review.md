@@ -82,7 +82,7 @@ Change one thing that must not matter and see whether the program changes: other
 
 ### R33.5 · NOTE
 
-The sealed runs of this morning (R32) show the same thing from the outside: no candidate changes the shape of a named node, because in training a shape word comes with a new node.
+The sealed runs of this morning (R32) may show the same thing from the outside: no candidate changes the shape of a named node, and several draw a new node named after the shape instead. I have not checked the training data for it; whether a shape word ever comes with an existing node as its target is one row of the audit.
 
 ## Review 32 · 22 December 2026, 10:50 · sealed results for the input variants; a new sealed drawing set with history pairs; the backward pilot
 
