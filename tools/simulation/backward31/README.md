@@ -43,3 +43,5 @@ done
 ```
 
 For the following steps set WEBMEET_SUPPLEMENT back to the campaign name. Run `collect.mjs` to associate every generation with its board. Run `actors.mjs sol a` once to submit the independent verification work through the registered pworker route. In parallel, submit `read.mjs` then `replay.mjs` as a pworker job. Once both have finished, submit `validate.mjs` once to write the decisions and again with `--check`. All files are exclusive writes. The retry campaign used only the original eight failed Opus batches with inherited seeds. The first batch and its hashes remain unchanged.
+
+The timeline cohort inherits the two-edit parents of multiple. Its preparation uses `WEBMEET_SUPPLEMENT=timeline node timeline.mjs` in this directory via pworker. That command creates the neutral three-frame packets and checks the reversed order by execution. Use the same four author jobs with the timeline batch. Collection, blind verification, reading and replay proceed as above. Append `timeline` to the supplement recount command to verify its manifest.
