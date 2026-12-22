@@ -30,8 +30,41 @@ export function inputRoles(values,input,start,end){
   return query
 }
 
+// Optional order channels for the learned pointer. These use the same
+// numeric SOP atom IDs, graph references and causal addresses as the policy.
+const channel=2**34
+export function orderedPositions(values,input,world,start,end){
+  const roles=new Map()
+  for(let i=world;i<start;i++){
+    for(const [s,u] of values[i]){
+      if(!roles.has(u))roles.set(u,new Set())
+      roles.get(u).add(s)
+    }
+  }
+  const positions=[],spans=new Map()
+  for(let i=start;i<end;i++){
+    for(const [,u] of values[i]){
+      positions.push([i-start,0])
+      for(const s of roles.get(u)??[]){
+        if(!spans.has(s))spans.set(s,[i-start,i-start])
+        spans.get(s)[1]=i-start
+      }
+    }
+  }
+  for(let i=start;i<end;i++){
+    for(const [target] of input[i].edges){
+      if(target>=start&&target<end){
+        for(const _ of values[target])positions.push([target-start,Math.sign(target-i)])
+      }
+    }
+  }
+  return {positions,length:end-start,spans:[...spans]}
+}
+
 export function argumentProjection(files,config){
-  const {tensors,binding}=files.get('manifest.json')
+  const {tensors,binding,argumentOrder}=files.get('manifest.json')
+  if(argumentOrder!==undefined&&(!['order','linked'].includes(argumentOrder)||!binding))
+    throw Error('Invalid argument order contract')
   const tensor=tensors['binding.weight']
   if(binding===undefined&&tensor===undefined)return
   if(!Array.isArray(binding)||!binding.length||tensor?.shape.length!==1||
@@ -50,14 +83,40 @@ export function argumentProjection(files,config){
     if(channels.get(r).has(s))throw Error('Repeated binding coordinate')
     channels.get(r).set(s,weights[i])
   }
-  return query=>{
+  const project=(query,order)=>{
+    if(argumentOrder&&query.length!==order?.positions.length)throw Error('Invalid order features')
+    const spans=argumentOrder&&new Map(order.spans)
     const atoms=new Map()
     function atom(id){
       if(!atoms.has(id))atoms.set(id,atomBytes(id,dim))
       return atoms.get(id)
     }
     const terms=query.map(([r,id])=>[r,atom(id)])
-    return (op,slot,candidate)=>{
+    function extra(selected,candidate,index,current,prior){
+      const weight=(r,s)=>(common.get(r)?.get(s)??0)+(selected.get(r)?.get(s)??0)
+      let value=0
+      if(argumentOrder==='linked'){
+        value+=weight(0,1)*Number(current.includes(index))
+        value+=weight(0,2)*Number(prior.includes(index))
+      }
+      for(let j=0;j<query.length;j++){
+        const [r,id]=query[j]
+        for(const [s,v] of candidate){
+          if(id!==v)continue
+          const [at,direction]=order.positions[j]
+          const [lo,hi]=spans.get(s)??[at,at]
+          const position=order.length>1?2*at/(order.length-1)-1:0
+          const relative=hi>lo?2*(at-lo)/(hi-lo)-1:0
+          const factors=[1,position,relative,direction,position*Number(prior.length>0),relative*Number(prior.length>0)]
+          for(let i=0;i<factors.length;i++){
+            const code=channel*(i+1)
+            value+=factors[i]*(weight(code+r,s)+(r>0?weight(code,s):0))
+          }
+        }
+      }
+      return value
+    }
+    return (op,slot,candidate,index,current,prior)=>{
       const specific=local[op][slot]
       let sum=0
       for(const [r,a] of terms){
@@ -72,7 +131,10 @@ export function argumentProjection(files,config){
           sum+=w*(1-2*distance/dim)
         }
       }
+      if(argumentOrder)sum+=extra(specific,candidate,index,current,prior)
       return sum
     }
   }
+  project.ordered=argumentOrder!==undefined
+  return project
 }
