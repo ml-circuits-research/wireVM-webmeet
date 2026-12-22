@@ -1,0 +1,589 @@
+{
+  "affectedRejectedLogs": [
+    {
+      "parent": "pair39-80f6b8ea56785d6d",
+      "reason": "unchanged drawing",
+      "trial": 0,
+      "variant": 0
+    },
+    {
+      "parent": "pair39-80f6b8ea56785d6d",
+      "reason": "unchanged drawing",
+      "trial": 1,
+      "variant": 0
+    },
+    {
+      "parent": "pair39-80f6b8ea56785d6d",
+      "reason": "unchanged drawing",
+      "trial": 2,
+      "variant": 0
+    },
+    {
+      "parent": "pair39-80f6b8ea56785d6d",
+      "reason": "unchanged drawing",
+      "trial": 3,
+      "variant": 0
+    },
+    {
+      "parent": "pair39-80f6b8ea56785d6d",
+      "reason": "unchanged drawing",
+      "trial": 0,
+      "variant": 1
+    },
+    {
+      "parent": "pair39-80f6b8ea56785d6d",
+      "reason": "unchanged drawing",
+      "trial": 1,
+      "variant": 1
+    },
+    {
+      "parent": "pair39-80f6b8ea56785d6d",
+      "reason": "unchanged drawing",
+      "trial": 2,
+      "variant": 1
+    },
+    {
+      "parent": "pair39-80f6b8ea56785d6d",
+      "reason": "unchanged drawing",
+      "trial": 3,
+      "variant": 1
+    },
+    {
+      "parent": "pair39-80f6b8ea56785d6d",
+      "reason": "unchanged drawing",
+      "trial": 0,
+      "variant": 2
+    },
+    {
+      "parent": "pair39-80f6b8ea56785d6d",
+      "reason": "unchanged drawing",
+      "trial": 1,
+      "variant": 2
+    },
+    {
+      "parent": "pair39-80f6b8ea56785d6d",
+      "reason": "unchanged drawing",
+      "trial": 2,
+      "variant": 2
+    },
+    {
+      "parent": "pair39-80f6b8ea56785d6d",
+      "reason": "unchanged drawing",
+      "trial": 3,
+      "variant": 2
+    },
+    {
+      "parent": "pair39-80f6b8ea56785d6d",
+      "reason": "unchanged drawing",
+      "trial": 0,
+      "variant": 3
+    },
+    {
+      "parent": "pair39-80f6b8ea56785d6d",
+      "reason": "unchanged drawing",
+      "trial": 1,
+      "variant": 3
+    },
+    {
+      "parent": "pair39-80f6b8ea56785d6d",
+      "reason": "unchanged drawing",
+      "trial": 2,
+      "variant": 3
+    },
+    {
+      "parent": "pair39-80f6b8ea56785d6d",
+      "reason": "unchanged drawing",
+      "trial": 3,
+      "variant": 3
+    },
+    {
+      "parent": "pair39-80f6b8ea56785d6d",
+      "reason": "unchanged drawing",
+      "trial": 0,
+      "variant": 4
+    },
+    {
+      "parent": "pair39-80f6b8ea56785d6d",
+      "reason": "unchanged drawing",
+      "trial": 1,
+      "variant": 4
+    },
+    {
+      "parent": "pair39-80f6b8ea56785d6d",
+      "reason": "unchanged drawing",
+      "trial": 2,
+      "variant": 4
+    },
+    {
+      "parent": "pair39-80f6b8ea56785d6d",
+      "reason": "unchanged drawing",
+      "trial": 3,
+      "variant": 4
+    },
+    {
+      "parent": "pair39-80f6b8ea56785d6d",
+      "reason": "unchanged drawing",
+      "trial": 0,
+      "variant": 5
+    },
+    {
+      "parent": "pair39-80f6b8ea56785d6d",
+      "reason": "unchanged drawing",
+      "trial": 1,
+      "variant": 5
+    },
+    {
+      "parent": "pair39-80f6b8ea56785d6d",
+      "reason": "unchanged drawing",
+      "trial": 2,
+      "variant": 5
+    },
+    {
+      "parent": "pair39-80f6b8ea56785d6d",
+      "reason": "unchanged drawing",
+      "trial": 3,
+      "variant": 5
+    },
+    {
+      "parent": "pair39-80f6b8ea56785d6d",
+      "reason": "unchanged drawing",
+      "trial": 0,
+      "variant": 6
+    },
+    {
+      "parent": "pair39-80f6b8ea56785d6d",
+      "reason": "unchanged drawing",
+      "trial": 1,
+      "variant": 6
+    },
+    {
+      "parent": "pair39-80f6b8ea56785d6d",
+      "reason": "unchanged drawing",
+      "trial": 2,
+      "variant": 6
+    },
+    {
+      "parent": "pair39-80f6b8ea56785d6d",
+      "reason": "unchanged drawing",
+      "trial": 3,
+      "variant": 6
+    },
+    {
+      "parent": "pair39-80f6b8ea56785d6d",
+      "reason": "unchanged drawing",
+      "trial": 0,
+      "variant": 7
+    },
+    {
+      "parent": "pair39-80f6b8ea56785d6d",
+      "reason": "unchanged drawing",
+      "trial": 1,
+      "variant": 7
+    },
+    {
+      "parent": "pair39-80f6b8ea56785d6d",
+      "reason": "unchanged drawing",
+      "trial": 2,
+      "variant": 7
+    },
+    {
+      "parent": "pair39-80f6b8ea56785d6d",
+      "reason": "unchanged drawing",
+      "trial": 3,
+      "variant": 7
+    },
+    {
+      "parent": "pair39-23ab157ee9d073a9",
+      "reason": "Not enough nodes",
+      "trial": 0,
+      "variant": 0
+    },
+    {
+      "parent": "pair39-23ab157ee9d073a9",
+      "reason": "Not enough nodes",
+      "trial": 1,
+      "variant": 0
+    },
+    {
+      "parent": "pair39-23ab157ee9d073a9",
+      "reason": "Not enough nodes",
+      "trial": 2,
+      "variant": 0
+    },
+    {
+      "parent": "pair39-23ab157ee9d073a9",
+      "reason": "Not enough nodes",
+      "trial": 3,
+      "variant": 0
+    },
+    {
+      "parent": "pair39-23ab157ee9d073a9",
+      "reason": "Not enough nodes",
+      "trial": 0,
+      "variant": 1
+    },
+    {
+      "parent": "pair39-23ab157ee9d073a9",
+      "reason": "Not enough nodes",
+      "trial": 1,
+      "variant": 1
+    },
+    {
+      "parent": "pair39-23ab157ee9d073a9",
+      "reason": "Not enough nodes",
+      "trial": 2,
+      "variant": 1
+    },
+    {
+      "parent": "pair39-23ab157ee9d073a9",
+      "reason": "Not enough nodes",
+      "trial": 3,
+      "variant": 1
+    },
+    {
+      "parent": "pair39-23ab157ee9d073a9",
+      "reason": "Not enough nodes",
+      "trial": 0,
+      "variant": 2
+    },
+    {
+      "parent": "pair39-23ab157ee9d073a9",
+      "reason": "Not enough nodes",
+      "trial": 1,
+      "variant": 2
+    },
+    {
+      "parent": "pair39-23ab157ee9d073a9",
+      "reason": "Not enough nodes",
+      "trial": 2,
+      "variant": 2
+    },
+    {
+      "parent": "pair39-23ab157ee9d073a9",
+      "reason": "Not enough nodes",
+      "trial": 3,
+      "variant": 2
+    },
+    {
+      "parent": "pair39-23ab157ee9d073a9",
+      "reason": "Not enough nodes",
+      "trial": 0,
+      "variant": 3
+    },
+    {
+      "parent": "pair39-23ab157ee9d073a9",
+      "reason": "Not enough nodes",
+      "trial": 1,
+      "variant": 3
+    },
+    {
+      "parent": "pair39-23ab157ee9d073a9",
+      "reason": "Not enough nodes",
+      "trial": 2,
+      "variant": 3
+    },
+    {
+      "parent": "pair39-23ab157ee9d073a9",
+      "reason": "Not enough nodes",
+      "trial": 3,
+      "variant": 3
+    },
+    {
+      "parent": "pair39-23ab157ee9d073a9",
+      "reason": "Not enough nodes",
+      "trial": 0,
+      "variant": 4
+    },
+    {
+      "parent": "pair39-23ab157ee9d073a9",
+      "reason": "Not enough nodes",
+      "trial": 1,
+      "variant": 4
+    },
+    {
+      "parent": "pair39-23ab157ee9d073a9",
+      "reason": "Not enough nodes",
+      "trial": 2,
+      "variant": 4
+    },
+    {
+      "parent": "pair39-23ab157ee9d073a9",
+      "reason": "Not enough nodes",
+      "trial": 3,
+      "variant": 4
+    },
+    {
+      "parent": "pair39-23ab157ee9d073a9",
+      "reason": "Not enough nodes",
+      "trial": 0,
+      "variant": 5
+    },
+    {
+      "parent": "pair39-23ab157ee9d073a9",
+      "reason": "Not enough nodes",
+      "trial": 1,
+      "variant": 5
+    },
+    {
+      "parent": "pair39-23ab157ee9d073a9",
+      "reason": "Not enough nodes",
+      "trial": 2,
+      "variant": 5
+    },
+    {
+      "parent": "pair39-23ab157ee9d073a9",
+      "reason": "Not enough nodes",
+      "trial": 3,
+      "variant": 5
+    },
+    {
+      "parent": "pair39-23ab157ee9d073a9",
+      "reason": "Not enough nodes",
+      "trial": 0,
+      "variant": 6
+    },
+    {
+      "parent": "pair39-23ab157ee9d073a9",
+      "reason": "Not enough nodes",
+      "trial": 1,
+      "variant": 6
+    },
+    {
+      "parent": "pair39-23ab157ee9d073a9",
+      "reason": "Not enough nodes",
+      "trial": 2,
+      "variant": 6
+    },
+    {
+      "parent": "pair39-23ab157ee9d073a9",
+      "reason": "Not enough nodes",
+      "trial": 3,
+      "variant": 6
+    },
+    {
+      "parent": "pair39-23ab157ee9d073a9",
+      "reason": "Not enough nodes",
+      "trial": 0,
+      "variant": 7
+    },
+    {
+      "parent": "pair39-23ab157ee9d073a9",
+      "reason": "Not enough nodes",
+      "trial": 1,
+      "variant": 7
+    },
+    {
+      "parent": "pair39-23ab157ee9d073a9",
+      "reason": "Not enough nodes",
+      "trial": 2,
+      "variant": 7
+    },
+    {
+      "parent": "pair39-23ab157ee9d073a9",
+      "reason": "Not enough nodes",
+      "trial": 3,
+      "variant": 7
+    },
+    {
+      "parent": "pair39-bc013bd6ee2b509f",
+      "reason": "unchanged drawing",
+      "trial": 0,
+      "variant": 0
+    },
+    {
+      "parent": "pair39-bc013bd6ee2b509f",
+      "reason": "unchanged drawing",
+      "trial": 1,
+      "variant": 0
+    },
+    {
+      "parent": "pair39-bc013bd6ee2b509f",
+      "reason": "unchanged drawing",
+      "trial": 2,
+      "variant": 0
+    },
+    {
+      "parent": "pair39-bc013bd6ee2b509f",
+      "reason": "unchanged drawing",
+      "trial": 3,
+      "variant": 0
+    },
+    {
+      "parent": "pair39-bc013bd6ee2b509f",
+      "reason": "unchanged drawing",
+      "trial": 0,
+      "variant": 1
+    },
+    {
+      "parent": "pair39-bc013bd6ee2b509f",
+      "reason": "unchanged drawing",
+      "trial": 1,
+      "variant": 1
+    },
+    {
+      "parent": "pair39-bc013bd6ee2b509f",
+      "reason": "unchanged drawing",
+      "trial": 2,
+      "variant": 1
+    },
+    {
+      "parent": "pair39-bc013bd6ee2b509f",
+      "reason": "unchanged drawing",
+      "trial": 3,
+      "variant": 1
+    },
+    {
+      "parent": "pair39-bc013bd6ee2b509f",
+      "reason": "unchanged drawing",
+      "trial": 0,
+      "variant": 2
+    },
+    {
+      "parent": "pair39-bc013bd6ee2b509f",
+      "reason": "unchanged drawing",
+      "trial": 1,
+      "variant": 2
+    },
+    {
+      "parent": "pair39-bc013bd6ee2b509f",
+      "reason": "unchanged drawing",
+      "trial": 2,
+      "variant": 2
+    },
+    {
+      "parent": "pair39-bc013bd6ee2b509f",
+      "reason": "unchanged drawing",
+      "trial": 3,
+      "variant": 2
+    },
+    {
+      "parent": "pair39-bc013bd6ee2b509f",
+      "reason": "unchanged drawing",
+      "trial": 0,
+      "variant": 3
+    },
+    {
+      "parent": "pair39-bc013bd6ee2b509f",
+      "reason": "unchanged drawing",
+      "trial": 1,
+      "variant": 3
+    },
+    {
+      "parent": "pair39-bc013bd6ee2b509f",
+      "reason": "unchanged drawing",
+      "trial": 2,
+      "variant": 3
+    },
+    {
+      "parent": "pair39-bc013bd6ee2b509f",
+      "reason": "unchanged drawing",
+      "trial": 3,
+      "variant": 3
+    },
+    {
+      "parent": "pair39-bc013bd6ee2b509f",
+      "reason": "unchanged drawing",
+      "trial": 0,
+      "variant": 4
+    },
+    {
+      "parent": "pair39-bc013bd6ee2b509f",
+      "reason": "unchanged drawing",
+      "trial": 1,
+      "variant": 4
+    },
+    {
+      "parent": "pair39-bc013bd6ee2b509f",
+      "reason": "unchanged drawing",
+      "trial": 2,
+      "variant": 4
+    },
+    {
+      "parent": "pair39-bc013bd6ee2b509f",
+      "reason": "unchanged drawing",
+      "trial": 3,
+      "variant": 4
+    },
+    {
+      "parent": "pair39-bc013bd6ee2b509f",
+      "reason": "unchanged drawing",
+      "trial": 0,
+      "variant": 5
+    },
+    {
+      "parent": "pair39-bc013bd6ee2b509f",
+      "reason": "unchanged drawing",
+      "trial": 1,
+      "variant": 5
+    },
+    {
+      "parent": "pair39-bc013bd6ee2b509f",
+      "reason": "unchanged drawing",
+      "trial": 2,
+      "variant": 5
+    },
+    {
+      "parent": "pair39-bc013bd6ee2b509f",
+      "reason": "unchanged drawing",
+      "trial": 3,
+      "variant": 5
+    },
+    {
+      "parent": "pair39-bc013bd6ee2b509f",
+      "reason": "unchanged drawing",
+      "trial": 0,
+      "variant": 6
+    },
+    {
+      "parent": "pair39-bc013bd6ee2b509f",
+      "reason": "unchanged drawing",
+      "trial": 1,
+      "variant": 6
+    },
+    {
+      "parent": "pair39-bc013bd6ee2b509f",
+      "reason": "unchanged drawing",
+      "trial": 2,
+      "variant": 6
+    },
+    {
+      "parent": "pair39-bc013bd6ee2b509f",
+      "reason": "unchanged drawing",
+      "trial": 3,
+      "variant": 6
+    },
+    {
+      "parent": "pair39-bc013bd6ee2b509f",
+      "reason": "unchanged drawing",
+      "trial": 0,
+      "variant": 7
+    },
+    {
+      "parent": "pair39-bc013bd6ee2b509f",
+      "reason": "unchanged drawing",
+      "trial": 1,
+      "variant": 7
+    },
+    {
+      "parent": "pair39-bc013bd6ee2b509f",
+      "reason": "unchanged drawing",
+      "trial": 2,
+      "variant": 7
+    },
+    {
+      "parent": "pair39-bc013bd6ee2b509f",
+      "reason": "unchanged drawing",
+      "trial": 3,
+      "variant": 7
+    }
+  ],
+  "counts": {
+    "attempts": 22172,
+    "attemptsIdentical": 22036,
+    "attemptsRevised": 136,
+    "typed": 17230,
+    "typedIdentical": 17190,
+    "typedRevised": 40
+  },
+  "differencesOutsideFirstRevision": 0
+}

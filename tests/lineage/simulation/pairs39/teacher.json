@@ -1,0 +1,75 @@
+{
+  "counts": {
+    "acceptedLabelsPerPattern": {
+      "0": 3930,
+      "1": 4,
+      "2": 7,
+      "3": 21,
+      "4": 53,
+      "5": 76,
+      "6": 116,
+      "7": 199,
+      "8": 1674
+    },
+    "normalisedDistinctLabelsPerPattern": {
+      "0": 3930,
+      "1": 4,
+      "2": 7,
+      "3": 21,
+      "4": 53,
+      "5": 76,
+      "6": 116,
+      "7": 199,
+      "8": 1674
+    }
+  },
+  "failureOccurrences": {
+    "Unreachable pointer tool.draw-at.x": 21,
+    "Unreachable pointer tool.draw-bend.distance": 195,
+    "Unreachable pointer tool.draw-clear-chart.revision": 24,
+    "Unreachable pointer tool.draw-clear.revision": 16,
+    "Unreachable pointer tool.draw-dimensions.width": 88,
+    "Unreachable pointer tool.draw-find.query": 5,
+    "Unreachable pointer tool.draw-set.value": 55,
+    "Unreachable pointer tool.draw-shift.distance": 249,
+    "Unreachable pointer tool.draw-stretch.distance": 352,
+    "reading": 70,
+    "reply": 1
+  },
+  "noMainLabel": {
+    "abstract object handle": 980,
+    "earlier reply not delivered by a two-call drawing transaction": 626,
+    "first removes referenced object": 91,
+    "first selection is not consumed by second call": 224,
+    "first selection overwritten before reply": 158,
+    "no accepted execution": 125,
+    "no single-action witness for the required types or equality": 980,
+    "requires an earlier transaction or pending state": 699,
+    "second clear erases first effect": 34,
+    "teacher replay failed for the whole pattern": 13
+  },
+  "operations": "7d5d2b1385114ee66fe9166bd542a23eb0ebeffa435d66f4f190b5b31ecd054c",
+  "orders": {
+    "accepted": 970,
+    "accepted or corrected patterns": 975,
+    "accepted patterns": 970,
+    "action-only": 1,
+    "failed": 307,
+    "offered": 977,
+    "patterns": 2025,
+    "supplement-revision": 5,
+    "witnessed": 977
+  },
+  "patterns": "b50a3db342f4e28e88ecddd8cbda7d9032e12e20bf564f448c38db4f225a1f22",
+  "signatures": {
+    "accepted": 16154,
+    "accepted or corrected patterns": 2155,
+    "accepted patterns": 2150,
+    "action-only": 1,
+    "failed": 1075,
+    "offered": 17230,
+    "patterns": 6080,
+    "supplement-revision": 40,
+    "witnessed": 2163
+  }
+}

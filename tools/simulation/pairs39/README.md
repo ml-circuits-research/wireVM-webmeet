@@ -16,11 +16,19 @@ All paths below are relative to wireVM-webmeet unless a second repository is nam
 * During replay, readReply uses the frozen soplang-nlu rVSS reader. The actual current board, selection and visitor syntax go to the joint input4 policy interface. Every labelled call and stop must have a valid pointer. No typed literal controls are supplied at this stage. The real committed scene, focus, question and reply must agree with the typed witness. A turn is complete only if the tool reply also has a matching reading. The scripts never ask a VSS policy to make a prediction.
 * pilot.json fixed the packet order and whole-family rule before any receipt arrived. The first 1,000 complete turns finish the current parent at 1,004 accepted messages. This subset includes 131 parents from 1,041 attempts, with 33 unreachable pointers and four failed input readings. It is a prefix of the full training sequence. The two files must not be concatenated. Before fitting, mass38/pack.py separately excludes entire families that overlap the public development text.
 
+## What reached training
+
+All 180 packets returned 17,230 requests. The main file has 16,154 complete teacher replays, including 13,735 two-call plans and 2,419 longer plans. There were 70 input reading failures, 1,005 unreachable pointers and one committed action missing its reply reading. Of the pointer failures, 796 involved distances on stretch, shift or bend. The archive keeps the failed and action-only rows distinct. jobs.json lists each pworker attempt, including two queued reservations that never ran and their replacement CPU jobs.
+
+The main cohort covers 970 of 2,025 ordered operation pairs and 2,150 of 6,080 argument patterns. With the separate revision correction these become 975 orders and 2,155 patterns. In the main set 2,065 patterns have five to eight complete variations, 85 have one to four and 3,930 have none. Table operations.tsv covers every operation order. For the full argument identity join teacher-coverage.jsonl.gz with design.jsonl.gz on parent and id. The offered, failed and action-only counts refer to the original release. The supplement has its own column. The accepted counts precede any public-text exclusions by the training packer.
+
 ## First revision correction
 
 The original singleton generator reuses an object for calls whose sole argument is the current revision. In five ordered families the executor saw the correct first revision, then the second step mutated the saved first call from rev to d1. This affected 40 of the 17,230 archived typed witnesses. The ordinary SOP replay rejects these first pointers. All original bytes and all failures stay in place. No such record is eligible for the main or pilot training data.
 
 The generator now copies each call before binding it. The separate revision-audit.json identifies every affected ID, re-executes the two operations on the same initial state and checks the entire output object. The board, prompt, rendered image, answer and every other call argument must equal the original. The corrected supplement uses the exact same writer receipt and syntax, with no new writing or changes to the held-out tests. Its output is separate from the full training file.
+
+The full regeneration in alias-check.json compared all 22,172 attempts. 17,190 of 17,230 stored witnesses were byte-identical. Alongside the 40 affected witnesses, 96 already rejected attempts had also stored the wrong first revision. No other fields differed after accounting for the corrected first pointer and its digest. All 40 correction requests passed the separate SOP replay. The supplement is disjoint from the accepted records in the main cohort and has exactly the same IDs as those 40 failures.
 
 ## Rebuild
 

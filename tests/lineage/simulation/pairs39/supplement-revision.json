@@ -1,0 +1,14 @@
+{
+  "packets": [
+    14,
+    22,
+    57,
+    88,
+    139
+  ],
+  "accepted": 40,
+  "archive": "f57feeb1297d2d5dec4e369793f7770faf8a0b6f594d524ec9cfa42fc32f4494",
+  "scene": "7a4d574f07c7b42f9f06edcf959fd74cf0ba7bcc77dac48d26f1cc8bc5dc2a20",
+  "source": "failed.jsonl.gz",
+  "includedInBase": false
+}
