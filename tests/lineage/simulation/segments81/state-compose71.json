@@ -1,0 +1,16 @@
+{
+  "stage": "segments81",
+  "cohort": "compose71",
+  "source": {
+    "wireVSS-segments81-compose71-partial-0-2": {
+      "raw": "992921f6a42aaf2476580af8543121e52d18d48529fc1c76a72aa326a1a85774",
+      "script": "79e107dec03f8fa8c8a20ed2bbf632038fb4fadd5bbf60d5781b1edf40f9274f"
+    },
+    "wireVSS-segments81-compose71-partial-1-2": {
+      "raw": "5a745cf9d273ef038f187e31b1e0f6b827f4443552783e03cc6de032dd16fa70",
+      "script": "79e107dec03f8fa8c8a20ed2bbf632038fb4fadd5bbf60d5781b1edf40f9274f"
+    }
+  },
+  "difference": [],
+  "changes": {}
+}
