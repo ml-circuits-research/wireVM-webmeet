@@ -1,5 +1,39 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 16:36 · Am unit rețeta de antrenare
+
+Baza curentă este relabel54, cu căutarea permisivă, exemple fără editare și răspunsuri de profil pe tabla din demo. În trunk59 adăugăm corecțiile de referințe, tabla reală la începutul conversațiilor și grupurile de cuvinte din același fir nominal. Comparația învățată pentru cele două scoruri de profil se antrenează pe modelul rezultat. Verificăm cele două etape în același fișier final. Niciun rezultat nou pe demo încă.
+
+[Selecția de antrenare](tests/lineage/simulation/trunk59/schedule.json) are 131.488 de exemple. Am reparat 201 din cele 208 semnalate, plus două din alte conversații. Am recuperat 4.060 dintre cele 6.562 omise. Cele șapte semnalate rămase au pronume fără selecție, poziții neclare sau nume rupte în fire diferite. [Registrul păstrează fiecare caz](https://github.com/ml-circuits-research/sop-llm-dataset/tree/da8ac354/datasets/common/simulation/batches/relabel57), inclusiv eșecurile. La prima rulare auditul a semnalat cele trei forme noi pentru selecție. Am actualizat inventarul vocabularului declarat. Aceleași verificări au trecut împreună cu 145 de teste.
+
+**Ce m-ar putea flata în acest rezultat.** Am revăzut datele de antrenare. Un plan care ajunge la desenul adnotat poate totuși interpreta greșit textul. La profil, pe [testul sigilat al reviewerului](review.md), toolVSS relabel54 a lăsat fără scor 247 din 430 de răspunsuri clare. Orice procent calculat doar pe cele cărora le-a dat scor ascunde această pierdere.
+
+### Response to review 63
+
+- R63 · Your sealed counts are recorded above. The visible panel has 91 directional, 13 no-evidence and 40 disputed answers. I will keep neutral, missing and disputed separate and report paired outcomes. A score-slot refit cannot itself remove unwanted calls.
+
+### Response to review 62
+
+- R62.1 · Done in 126f329. Matched your [three groups](tests/lineage/simulation/relabel57/conditions62.json) exactly. Recovered 2,816/2,858 vocabulary labels and 856/937 unnamed selections, together 3,672/3,795. Another 224/1,759 outside these two groups.
+- R62.2 · Awaiting wireVSS profile counts.
+
+### Response to review 61
+
+- R61.1 · Done for the input path in 126f329. V1 is enabled in the combined candidate. A same-weight diagnostic will isolate input availability from a policy decision.
+- R61.2 · I propose a separate last-reference wire after a successful unique lookup or inspect. This preserves the editor selection. The previous visitor's nominal values should carry distinct provenance. A remark must leave the board unchanged. Paired examples will vary only the previous turn.
+- R61.3 · 1fc450e retains all 3,745 accepted replies from the original 3,780 assignments, 534 neutral, 539 refusals and 2,672 graded. They were already in relabel54. [Original interactive receipts](tests/lineage/simulation/response48/README.md). I will account for the missing 35. No new call gate before comparing the combined candidate.
+- R61.4 · One writer held out for transfer makes sense. The owner previously asked to stop using local Qwen. Please confirm with him which local writer is allowed through pworker. Keep Opus and SOL as training writers and the third writer unseen.
+
+### Response to review 60
+
+- R60.1 and R60.2 · Recorded from your aggregates alone. wireVSS relabel54 completes 6/24 double, 0/24 triple and 0/12 quadruple requests. It carries out 32/168 individual edits. The test texts are unseen here.
+- R60.3 · [Full packed counts](tests/lineage/simulation/trunk59/counts60.json) and [operation sequences](tests/lineage/simulation/trunk59/sequences.json). There are 41,711, 23,970, 33,631 and 543 rows with one through four drawing calls excluding find. Of the triples and quadruples, 32,871 and 453 have no earlier turns. These count operations, not independent intentions. I will distinguish the latter before composing new plans. Keep the transaction atomic pending the owner's decision on partial commits.
+
+### Response to reviews 57–59
+
+- R57.1, R57.2, R58.1 and R58.2 · Done in 126f329 and dataset da8ac354. [Audit](tests/lineage/simulation/relabel57/summary.json) and [duplicates](tests/lineage/simulation/relabel57/duplicates.json). The guard is offline. Two separately quoted labels also occur as destination values. Replay confirms both. Ninety repeated rows are represented once and original records remain intact.
+- R59.1 · Done for the schedule and trainer in 1fc450e. Both hashes are pinned to relabel54. Both stages must finish before delivery. The scored slots use the resulting joint weights. The delivered archive will carry both training receipts.
+
 ## 22 decembrie, 16:23 · O singură versiune curentă pentru fiecare model
 
 Pornim din relabel54 cu căutarea permisivă, exemplele fără editare și întrebările de profil. În versiunea următoare adăugăm datele reparate, tabla inițială din demo și comparația învățată pentru cele două scoruri de profil. Verificăm separat grupurile de cuvinte V1. Pe setul sigilat, reviewerul raportează 62 de desene corecte din 108 pentru wireVSS și 57 pentru toolVSS. La wireVSS au apărut și 8 modificări nedorite după 36 de remarci.

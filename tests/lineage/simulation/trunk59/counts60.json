@@ -1,0 +1,1687 @@
+{
+  "method": "Unmasked calls except STOP and draw-find. Drawing counts only draw operations. No history does not prove a one-turn document.",
+  "totals": {
+    "all": {
+      "3": 45108,
+      "6": 195,
+      "4": 2253,
+      "5": 897,
+      "2": 32204,
+      "8": 113,
+      "7": 284,
+      "1": 50243,
+      "10": 3,
+      "9": 155,
+      "11": 1,
+      "0": 32
+    },
+    "all-withHistory": {
+      "3": 12189,
+      "6": 91,
+      "4": 1800,
+      "5": 708,
+      "2": 9057,
+      "8": 14,
+      "7": 37,
+      "1": 3424,
+      "10": 3,
+      "9": 7,
+      "11": 1
+    },
+    "noDrawing": {
+      "0": 30846
+    },
+    "noDrawing-withHistory": {
+      "0": 22229
+    },
+    "drawing": {
+      "2": 23970,
+      "1": 41711,
+      "3": 33631,
+      "4": 543,
+      "5": 189,
+      "9": 148,
+      "7": 247,
+      "6": 104,
+      "8": 99
+    },
+    "drawing-withHistory": {
+      "2": 1312,
+      "1": 2940,
+      "3": 760,
+      "4": 90
+    },
+    "drawingOnly": {
+      "2": 23970,
+      "1": 41695,
+      "3": 33631,
+      "4": 543,
+      "5": 189,
+      "9": 148,
+      "7": 247,
+      "6": 104,
+      "8": 99
+    },
+    "drawingOnly-withHistory": {
+      "2": 1312,
+      "1": 2924,
+      "3": 760,
+      "4": 90
+    },
+    "all-noHistory": {
+      "2": 23147,
+      "1": 46819,
+      "3": 32919,
+      "4": 453,
+      "0": 32,
+      "5": 189,
+      "9": 148,
+      "7": 247,
+      "6": 104,
+      "8": 99
+    },
+    "drawing-noHistory": {
+      "2": 22658,
+      "1": 38771,
+      "3": 32871,
+      "4": 453,
+      "5": 189,
+      "9": 148,
+      "7": 247,
+      "6": 104,
+      "8": 99
+    },
+    "drawingOnly-noHistory": {
+      "2": 22658,
+      "1": 38771,
+      "3": 32871,
+      "4": 453,
+      "5": 189,
+      "9": 148,
+      "7": 247,
+      "6": 104,
+      "8": 99
+    },
+    "noDrawing-noHistory": {
+      "0": 8617
+    }
+  },
+  "sources": {
+    "trunk59/s1/bound54-exchanges-v1": {
+      "all": {
+        "3": 2033,
+        "6": 91,
+        "4": 339,
+        "5": 168,
+        "2": 3039,
+        "8": 14,
+        "7": 37,
+        "1": 3418,
+        "10": 3,
+        "9": 7,
+        "11": 1
+      },
+      "all-withHistory": {
+        "3": 1811,
+        "6": 91,
+        "4": 311,
+        "5": 168,
+        "2": 2399,
+        "8": 14,
+        "7": 37,
+        "1": 2528,
+        "10": 3,
+        "9": 7,
+        "11": 1
+      },
+      "noDrawing": {
+        "0": 5167
+      },
+      "noDrawing-withHistory": {
+        "0": 4690
+      },
+      "drawing": {
+        "2": 621,
+        "1": 2868,
+        "3": 434,
+        "4": 60
+      },
+      "drawing-withHistory": {
+        "2": 328,
+        "1": 2084,
+        "3": 236,
+        "4": 32
+      },
+      "all-noHistory": {
+        "2": 640,
+        "1": 890,
+        "3": 222,
+        "4": 28
+      },
+      "drawing-noHistory": {
+        "2": 293,
+        "1": 784,
+        "3": 198,
+        "4": 28
+      },
+      "noDrawing-noHistory": {
+        "0": 477
+      }
+    },
+    "trunk59/s1/bound54-stories35-scene": {
+      "all": {
+        "2": 979,
+        "4": 58,
+        "1": 99,
+        "3": 518
+      },
+      "all-withHistory": {
+        "2": 979,
+        "4": 58,
+        "1": 99,
+        "3": 518
+      },
+      "drawing": {
+        "2": 979,
+        "4": 58,
+        "1": 99,
+        "3": 518
+      },
+      "drawing-withHistory": {
+        "2": 979,
+        "4": 58,
+        "1": 99,
+        "3": 518
+      }
+    },
+    "trunk59/s1/relabel54-mass38-name39-balanced": {
+      "all": {
+        "1": 2425,
+        "2": 776
+      },
+      "all-noHistory": {
+        "1": 2425,
+        "2": 776
+      },
+      "drawing": {
+        "1": 2425,
+        "2": 776
+      },
+      "drawing-noHistory": {
+        "1": 2425,
+        "2": 776
+      }
+    },
+    "trunk59/s1/bound54-mass38-drawPlans38": {
+      "all": {
+        "1": 1466,
+        "0": 30,
+        "2": 131,
+        "3": 3
+      },
+      "all-noHistory": {
+        "1": 1257,
+        "0": 30,
+        "2": 130,
+        "3": 3
+      },
+      "drawing": {
+        "1": 1466,
+        "2": 131,
+        "3": 3
+      },
+      "drawing-noHistory": {
+        "1": 1257,
+        "2": 130,
+        "3": 3
+      },
+      "all-withHistory": {
+        "1": 209,
+        "2": 1
+      },
+      "drawing-withHistory": {
+        "1": 209,
+        "2": 1
+      },
+      "noDrawing": {
+        "0": 30
+      },
+      "noDrawing-noHistory": {
+        "0": 30
+      }
+    },
+    "trunk59/s1/mass38-factsPlans38": {
+      "all": {
+        "1": 71,
+        "2": 128,
+        "3": 128
+      },
+      "all-noHistory": {
+        "1": 15,
+        "2": 24,
+        "3": 24
+      },
+      "noDrawing": {
+        "0": 327
+      },
+      "noDrawing-noHistory": {
+        "0": 63
+      },
+      "all-withHistory": {
+        "1": 56,
+        "2": 104,
+        "3": 104
+      },
+      "noDrawing-withHistory": {
+        "0": 264
+      }
+    },
+    "trunk59/s1/conversationPlans38-knowledge": {},
+    "conversationPlans38/observeFast": {
+      "all": {
+        "3": 1989
+      },
+      "all-withHistory": {
+        "3": 1989
+      },
+      "noDrawing": {
+        "0": 1989
+      },
+      "noDrawing-withHistory": {
+        "0": 1989
+      }
+    },
+    "conversationPlans38/infer": {
+      "all": {
+        "3": 2118
+      },
+      "all-withHistory": {
+        "3": 2118
+      },
+      "noDrawing": {
+        "0": 2118
+      },
+      "noDrawing-withHistory": {
+        "0": 2118
+      }
+    },
+    "trunk59/s1/relabel54-conversationPlans38-flows": {
+      "all": {
+        "1": 64,
+        "3": 15,
+        "2": 32
+      },
+      "all-withHistory": {
+        "1": 64,
+        "3": 15,
+        "2": 32
+      },
+      "drawing": {
+        "1": 79
+      },
+      "drawing-withHistory": {
+        "1": 79
+      },
+      "noDrawing": {
+        "0": 32
+      },
+      "noDrawing-withHistory": {
+        "0": 32
+      }
+    },
+    "conversationPlans38/supplement": {
+      "all": {
+        "3": 140
+      },
+      "all-withHistory": {
+        "3": 140
+      },
+      "noDrawing": {
+        "0": 140
+      },
+      "noDrawing-withHistory": {
+        "0": 140
+      }
+    },
+    "trunk59/s1/bound54-mass38-drawFill39": {
+      "all": {
+        "1": 72,
+        "0": 2
+      },
+      "all-withHistory": {
+        "1": 21
+      },
+      "drawing": {
+        "1": 72
+      },
+      "drawing-withHistory": {
+        "1": 21
+      },
+      "all-noHistory": {
+        "1": 51,
+        "0": 2
+      },
+      "drawing-noHistory": {
+        "1": 51
+      },
+      "noDrawing": {
+        "0": 2
+      },
+      "noDrawing-noHistory": {
+        "0": 2
+      }
+    },
+    "relabel54/mass38-drawSchema39": {
+      "all": {
+        "1": 58
+      },
+      "all-noHistory": {
+        "1": 50
+      },
+      "drawing": {
+        "1": 58
+      },
+      "drawing-noHistory": {
+        "1": 50
+      },
+      "all-withHistory": {
+        "1": 8
+      },
+      "drawing-withHistory": {
+        "1": 8
+      }
+    },
+    "trunk59/s1/relabel54-mass38-name39-fresh": {
+      "all": {
+        "1": 1997
+      },
+      "all-noHistory": {
+        "1": 1997
+      },
+      "drawing": {
+        "1": 1997
+      },
+      "drawing-noHistory": {
+        "1": 1997
+      }
+    },
+    "mass38/pairs39-revision": {
+      "all": {
+        "2": 32,
+        "3": 8
+      },
+      "all-noHistory": {
+        "2": 32,
+        "3": 8
+      },
+      "drawing": {
+        "2": 32,
+        "3": 8
+      },
+      "drawing-noHistory": {
+        "2": 32,
+        "3": 8
+      }
+    },
+    "trunk59/s1/bound54-mass38-pairs39-00": {
+      "all": {
+        "3": 285,
+        "2": 1142,
+        "1": 18,
+        "4": 22
+      },
+      "all-noHistory": {
+        "3": 285,
+        "2": 1142,
+        "1": 18,
+        "4": 22
+      },
+      "drawing": {
+        "3": 285,
+        "2": 1142,
+        "1": 18,
+        "4": 22
+      },
+      "drawing-noHistory": {
+        "3": 285,
+        "2": 1142,
+        "1": 18,
+        "4": 22
+      }
+    },
+    "trunk59/s1/bound54-mass38-pairs39-01": {
+      "all": {
+        "3": 162,
+        "2": 1179,
+        "1": 19,
+        "4": 43
+      },
+      "all-noHistory": {
+        "3": 162,
+        "2": 1179,
+        "1": 19,
+        "4": 43
+      },
+      "drawing": {
+        "3": 162,
+        "2": 1179,
+        "1": 19,
+        "4": 43
+      },
+      "drawing-noHistory": {
+        "3": 162,
+        "2": 1179,
+        "1": 19,
+        "4": 43
+      }
+    },
+    "trunk59/s1/bound54-mass38-pairs39-02": {
+      "all": {
+        "2": 1185,
+        "3": 168,
+        "1": 40,
+        "4": 44
+      },
+      "all-noHistory": {
+        "2": 1185,
+        "3": 168,
+        "1": 40,
+        "4": 44
+      },
+      "drawing": {
+        "2": 1185,
+        "3": 168,
+        "1": 40,
+        "4": 44
+      },
+      "drawing-noHistory": {
+        "2": 1185,
+        "3": 168,
+        "1": 40,
+        "4": 44
+      }
+    },
+    "trunk59/s1/bound54-mass38-pairs39-03": {
+      "all": {
+        "2": 1163,
+        "4": 35,
+        "3": 210,
+        "1": 19,
+        "5": 7
+      },
+      "all-noHistory": {
+        "2": 1163,
+        "4": 35,
+        "3": 210,
+        "1": 19,
+        "5": 7
+      },
+      "drawing": {
+        "2": 1163,
+        "4": 35,
+        "3": 210,
+        "1": 19,
+        "5": 7
+      },
+      "drawing-noHistory": {
+        "2": 1163,
+        "4": 35,
+        "3": 210,
+        "1": 19,
+        "5": 7
+      }
+    },
+    "trunk59/s1/bound54-mass38-pairs39-04": {
+      "all": {
+        "2": 1152,
+        "3": 218,
+        "1": 39,
+        "4": 24
+      },
+      "all-noHistory": {
+        "2": 1152,
+        "3": 218,
+        "1": 39,
+        "4": 24
+      },
+      "drawing": {
+        "2": 1152,
+        "3": 218,
+        "1": 39,
+        "4": 24
+      },
+      "drawing-noHistory": {
+        "2": 1152,
+        "3": 218,
+        "1": 39,
+        "4": 24
+      }
+    },
+    "trunk59/s1/bound54-mass38-pairs39-05": {
+      "all": {
+        "2": 1271,
+        "3": 113,
+        "4": 26,
+        "5": 7,
+        "1": 9
+      },
+      "all-noHistory": {
+        "2": 1271,
+        "3": 113,
+        "4": 26,
+        "5": 7,
+        "1": 9
+      },
+      "drawing": {
+        "2": 1271,
+        "3": 113,
+        "4": 26,
+        "5": 7,
+        "1": 9
+      },
+      "drawing-noHistory": {
+        "2": 1271,
+        "3": 113,
+        "4": 26,
+        "5": 7,
+        "1": 9
+      }
+    },
+    "trunk59/s1/bound54-mass38-pairs39-06": {
+      "all": {
+        "2": 1194,
+        "3": 153,
+        "4": 70,
+        "1": 16
+      },
+      "all-noHistory": {
+        "2": 1194,
+        "3": 153,
+        "4": 70,
+        "1": 16
+      },
+      "drawing": {
+        "2": 1194,
+        "3": 153,
+        "4": 70,
+        "1": 16
+      },
+      "drawing-noHistory": {
+        "2": 1194,
+        "3": 153,
+        "4": 70,
+        "1": 16
+      }
+    },
+    "trunk59/s1/bound54-mass38-pairs39-07": {
+      "all": {
+        "3": 171,
+        "2": 1120,
+        "4": 69,
+        "1": 53
+      },
+      "all-noHistory": {
+        "3": 171,
+        "2": 1120,
+        "4": 69,
+        "1": 53
+      },
+      "drawing": {
+        "3": 171,
+        "2": 1120,
+        "4": 69,
+        "1": 53
+      },
+      "drawing-noHistory": {
+        "3": 171,
+        "2": 1120,
+        "4": 69,
+        "1": 53
+      }
+    },
+    "conversationPlans38/multi": {
+      "all": {
+        "4": 1325,
+        "5": 501
+      },
+      "all-withHistory": {
+        "4": 1325,
+        "5": 501
+      },
+      "noDrawing": {
+        "0": 1826
+      },
+      "noDrawing-withHistory": {
+        "0": 1826
+      }
+    },
+    "conversationPlans38/multiFill": {
+      "all": {
+        "5": 34,
+        "4": 91
+      },
+      "all-withHistory": {
+        "5": 34,
+        "4": 91
+      },
+      "noDrawing": {
+        "0": 125
+      },
+      "noDrawing-withHistory": {
+        "0": 125
+      }
+    },
+    "conversationPlans38/multiShort": {
+      "all": {
+        "4": 15,
+        "5": 5
+      },
+      "all-withHistory": {
+        "4": 15,
+        "5": 5
+      },
+      "noDrawing": {
+        "0": 20
+      },
+      "noDrawing-withHistory": {
+        "0": 20
+      }
+    },
+    "trunk59/s1/conversationPlans38-returns": {
+      "all": {
+        "3": 697,
+        "1": 429,
+        "2": 161
+      },
+      "all-withHistory": {
+        "3": 697,
+        "1": 429,
+        "2": 161
+      },
+      "noDrawing": {
+        "0": 858
+      },
+      "noDrawing-withHistory": {
+        "0": 858
+      },
+      "drawing": {
+        "1": 429
+      },
+      "drawing-withHistory": {
+        "1": 429
+      }
+    },
+    "conversationPlans38/neutral": {
+      "all": {
+        "2": 1720
+      },
+      "all-withHistory": {
+        "2": 1720
+      },
+      "noDrawing": {
+        "0": 1720
+      },
+      "noDrawing-withHistory": {
+        "0": 1720
+      }
+    },
+    "conversationPlans38/refusal": {
+      "all": {
+        "2": 432
+      },
+      "all-withHistory": {
+        "2": 432
+      },
+      "noDrawing": {
+        "0": 432
+      },
+      "noDrawing-withHistory": {
+        "0": 432
+      }
+    },
+    "relabel54/mass38-rename39": {
+      "all": {
+        "1": 658
+      },
+      "all-noHistory": {
+        "1": 658
+      },
+      "drawing": {
+        "1": 658
+      },
+      "drawing-noHistory": {
+        "1": 658
+      }
+    },
+    "interrupted39": {
+      "all": {
+        "3": 2118,
+        "2": 2152
+      },
+      "all-withHistory": {
+        "3": 2118,
+        "2": 2152
+      },
+      "noDrawing": {
+        "0": 4270
+      },
+      "noDrawing-withHistory": {
+        "0": 4270
+      }
+    },
+    "mass38/lookup41-plans-0-1-opus-0": {
+      "all": {
+        "1": 4121
+      },
+      "all-noHistory": {
+        "1": 4121
+      },
+      "drawing": {
+        "1": 4121
+      },
+      "drawing-noHistory": {
+        "1": 4121
+      }
+    },
+    "mass38/lookup41-plans-0-1-opus-1": {
+      "all": {
+        "1": 4129
+      },
+      "all-noHistory": {
+        "1": 4129
+      },
+      "drawing": {
+        "1": 4129
+      },
+      "drawing-noHistory": {
+        "1": 4129
+      }
+    },
+    "mass38/lookup41-plans-0-1-opus-2": {
+      "all": {
+        "1": 4121
+      },
+      "all-noHistory": {
+        "1": 4121
+      },
+      "drawing": {
+        "1": 4121
+      },
+      "drawing-noHistory": {
+        "1": 4121
+      }
+    },
+    "mass38/lookup41-compound-0-1-opus-0": {
+      "all": {
+        "3": 1628,
+        "2": 381
+      },
+      "all-noHistory": {
+        "3": 1628,
+        "2": 381
+      },
+      "drawing": {
+        "3": 1628,
+        "2": 381
+      },
+      "drawing-noHistory": {
+        "3": 1628,
+        "2": 381
+      }
+    },
+    "mass38/lookup41-compound-0-1-opus-1": {
+      "all": {
+        "3": 1633,
+        "2": 375
+      },
+      "all-noHistory": {
+        "3": 1633,
+        "2": 375
+      },
+      "drawing": {
+        "3": 1633,
+        "2": 375
+      },
+      "drawing-noHistory": {
+        "3": 1633,
+        "2": 375
+      }
+    },
+    "mass38/lookup41-compound-0-1-opus-2": {
+      "all": {
+        "3": 1723,
+        "2": 286
+      },
+      "all-noHistory": {
+        "3": 1723,
+        "2": 286
+      },
+      "drawing": {
+        "3": 1723,
+        "2": 286
+      },
+      "drawing-noHistory": {
+        "3": 1723,
+        "2": 286
+      }
+    },
+    "mass38/lookup41-relative-0-1-opus-0": {
+      "all": {
+        "1": 1049,
+        "3": 1357,
+        "2": 1320
+      },
+      "all-noHistory": {
+        "1": 1049,
+        "3": 1357,
+        "2": 1320
+      },
+      "drawing": {
+        "1": 1049,
+        "3": 1357,
+        "2": 1320
+      },
+      "drawing-noHistory": {
+        "1": 1049,
+        "3": 1357,
+        "2": 1320
+      }
+    },
+    "mass38/lookup41-relative-0-1-opus-1": {
+      "all": {
+        "1": 1049,
+        "2": 1367,
+        "3": 1309
+      },
+      "all-noHistory": {
+        "1": 1049,
+        "2": 1367,
+        "3": 1309
+      },
+      "drawing": {
+        "1": 1049,
+        "2": 1367,
+        "3": 1309
+      },
+      "drawing-noHistory": {
+        "1": 1049,
+        "2": 1367,
+        "3": 1309
+      }
+    },
+    "mass38/lookup41-relative-0-1-opus-2": {
+      "all": {
+        "2": 1395,
+        "1": 1061,
+        "3": 1269
+      },
+      "all-noHistory": {
+        "2": 1395,
+        "1": 1061,
+        "3": 1269
+      },
+      "drawing": {
+        "2": 1395,
+        "1": 1061,
+        "3": 1269
+      },
+      "drawing-noHistory": {
+        "2": 1395,
+        "1": 1061,
+        "3": 1269
+      }
+    },
+    "mass38/lookup41-controls-0-0": {
+      "all": {
+        "1": 1953
+      },
+      "all-noHistory": {
+        "1": 1953
+      },
+      "drawing": {
+        "1": 980
+      },
+      "drawing-noHistory": {
+        "1": 980
+      },
+      "noDrawing": {
+        "0": 973
+      },
+      "noDrawing-noHistory": {
+        "0": 973
+      }
+    },
+    "mass38/lookup41-controls-0-1": {
+      "all": {
+        "1": 1959
+      },
+      "all-noHistory": {
+        "1": 1959
+      },
+      "drawing": {
+        "1": 983
+      },
+      "drawing-noHistory": {
+        "1": 983
+      },
+      "noDrawing": {
+        "0": 976
+      },
+      "noDrawing-noHistory": {
+        "0": 976
+      }
+    },
+    "mass38/lookup41-controls-0-2": {
+      "all": {
+        "1": 1951
+      },
+      "all-noHistory": {
+        "1": 1951
+      },
+      "drawing": {
+        "1": 981
+      },
+      "drawing-noHistory": {
+        "1": 981
+      },
+      "noDrawing": {
+        "0": 970
+      },
+      "noDrawing-noHistory": {
+        "0": 970
+      }
+    },
+    "mass38/lookup41-neighbours-0-1-2-3-4-0": {
+      "all": {
+        "3": 3185,
+        "1": 634,
+        "2": 390
+      },
+      "all-noHistory": {
+        "3": 3185,
+        "1": 634,
+        "2": 390
+      },
+      "drawing": {
+        "3": 3185,
+        "1": 634,
+        "2": 390
+      },
+      "drawing-noHistory": {
+        "3": 3185,
+        "1": 634,
+        "2": 390
+      }
+    },
+    "mass38/lookup41-neighbours-0-1-2-3-4-1": {
+      "all": {
+        "3": 2987,
+        "1": 737,
+        "2": 485
+      },
+      "all-noHistory": {
+        "3": 2987,
+        "1": 737,
+        "2": 485
+      },
+      "drawing": {
+        "3": 2987,
+        "1": 737,
+        "2": 485
+      },
+      "drawing-noHistory": {
+        "3": 2987,
+        "1": 737,
+        "2": 485
+      }
+    },
+    "mass38/lookup41-neighbours-0-1-2-3-4-2": {
+      "all": {
+        "1": 855,
+        "3": 2893,
+        "2": 460
+      },
+      "all-noHistory": {
+        "1": 855,
+        "3": 2893,
+        "2": 460
+      },
+      "drawing": {
+        "1": 855,
+        "3": 2893,
+        "2": 460
+      },
+      "drawing-noHistory": {
+        "1": 855,
+        "3": 2893,
+        "2": 460
+      }
+    },
+    "mass38/lookup41-plans45-opus-0": {
+      "all": {
+        "1": 541
+      },
+      "all-noHistory": {
+        "1": 541
+      },
+      "drawing": {
+        "1": 541
+      },
+      "drawing-noHistory": {
+        "1": 541
+      }
+    },
+    "mass38/lookup41-plans45-opus-1": {
+      "all": {
+        "1": 541
+      },
+      "all-noHistory": {
+        "1": 541
+      },
+      "drawing": {
+        "1": 541
+      },
+      "drawing-noHistory": {
+        "1": 541
+      }
+    },
+    "mass38/lookup41-plans45-opus-2": {
+      "all": {
+        "1": 542
+      },
+      "all-noHistory": {
+        "1": 542
+      },
+      "drawing": {
+        "1": 542
+      },
+      "drawing-noHistory": {
+        "1": 542
+      }
+    },
+    "mass38/lookup41-compound45-opus-0": {
+      "all": {
+        "3": 961,
+        "2": 54
+      },
+      "all-noHistory": {
+        "3": 961,
+        "2": 54
+      },
+      "drawing": {
+        "3": 961,
+        "2": 54
+      },
+      "drawing-noHistory": {
+        "3": 961,
+        "2": 54
+      }
+    },
+    "mass38/lookup41-compound45-opus-1": {
+      "all": {
+        "3": 968,
+        "2": 45
+      },
+      "all-noHistory": {
+        "3": 968,
+        "2": 45
+      },
+      "drawing": {
+        "3": 968,
+        "2": 45
+      },
+      "drawing-noHistory": {
+        "3": 968,
+        "2": 45
+      }
+    },
+    "mass38/lookup41-compound45-opus-2": {
+      "all": {
+        "3": 968,
+        "2": 45
+      },
+      "all-noHistory": {
+        "3": 968,
+        "2": 45
+      },
+      "drawing": {
+        "3": 968,
+        "2": 45
+      },
+      "drawing-noHistory": {
+        "3": 968,
+        "2": 45
+      }
+    },
+    "mass38/lookup41-relative45-opus-0": {
+      "all": {
+        "1": 897,
+        "2": 377,
+        "3": 329
+      },
+      "all-noHistory": {
+        "1": 897,
+        "2": 377,
+        "3": 329
+      },
+      "drawing": {
+        "1": 897,
+        "2": 377,
+        "3": 329
+      },
+      "drawing-noHistory": {
+        "1": 897,
+        "2": 377,
+        "3": 329
+      }
+    },
+    "mass38/lookup41-relative45-opus-1": {
+      "all": {
+        "2": 375,
+        "3": 402,
+        "1": 825
+      },
+      "all-noHistory": {
+        "2": 375,
+        "3": 402,
+        "1": 825
+      },
+      "drawing": {
+        "2": 375,
+        "3": 402,
+        "1": 825
+      },
+      "drawing-noHistory": {
+        "2": 375,
+        "3": 402,
+        "1": 825
+      }
+    },
+    "mass38/lookup41-relative45-opus-2": {
+      "all": {
+        "1": 870,
+        "3": 343,
+        "2": 386
+      },
+      "all-noHistory": {
+        "1": 870,
+        "3": 343,
+        "2": 386
+      },
+      "drawing": {
+        "1": 870,
+        "3": 343,
+        "2": 386
+      },
+      "drawing-noHistory": {
+        "1": 870,
+        "3": 343,
+        "2": 386
+      }
+    },
+    "trunk59/s1/mass38-lookup41-controls45-opus-0": {
+      "all": {
+        "1": 2395
+      },
+      "all-noHistory": {
+        "1": 2395
+      },
+      "drawing": {
+        "1": 1172
+      },
+      "drawing-noHistory": {
+        "1": 1172
+      },
+      "noDrawing": {
+        "0": 1223
+      },
+      "noDrawing-noHistory": {
+        "0": 1223
+      }
+    },
+    "mass38/lookup41-controls45-opus-1": {
+      "all": {
+        "1": 2403
+      },
+      "all-noHistory": {
+        "1": 2403
+      },
+      "drawing": {
+        "1": 1173
+      },
+      "drawing-noHistory": {
+        "1": 1173
+      },
+      "noDrawing": {
+        "0": 1230
+      },
+      "noDrawing-noHistory": {
+        "0": 1230
+      }
+    },
+    "trunk59/s1/mass38-lookup41-controls45-opus-2": {
+      "all": {
+        "1": 2401
+      },
+      "all-noHistory": {
+        "1": 2401
+      },
+      "drawing": {
+        "1": 1172
+      },
+      "drawing-noHistory": {
+        "1": 1172
+      },
+      "noDrawing": {
+        "0": 1229
+      },
+      "noDrawing-noHistory": {
+        "0": 1229
+      }
+    },
+    "mass38/lookup41-neighbours45-opus-0": {
+      "all": {
+        "3": 3079,
+        "1": 654,
+        "2": 373
+      },
+      "all-noHistory": {
+        "3": 3079,
+        "1": 654,
+        "2": 373
+      },
+      "drawing": {
+        "3": 3079,
+        "1": 654,
+        "2": 373
+      },
+      "drawing-noHistory": {
+        "3": 3079,
+        "1": 654,
+        "2": 373
+      }
+    },
+    "mass38/lookup41-neighbours45-opus-1": {
+      "all": {
+        "3": 2971,
+        "2": 466,
+        "1": 672
+      },
+      "all-noHistory": {
+        "3": 2971,
+        "2": 466,
+        "1": 672
+      },
+      "drawing": {
+        "3": 2971,
+        "2": 466,
+        "1": 672
+      },
+      "drawing-noHistory": {
+        "3": 2971,
+        "2": 466,
+        "1": 672
+      }
+    },
+    "mass38/lookup41-neighbours45-opus-2": {
+      "all": {
+        "1": 921,
+        "3": 2739,
+        "2": 444
+      },
+      "all-noHistory": {
+        "1": 921,
+        "3": 2739,
+        "2": 444
+      },
+      "drawing": {
+        "1": 921,
+        "3": 2739,
+        "2": 444
+      },
+      "drawing-noHistory": {
+        "1": 921,
+        "3": 2739,
+        "2": 444
+      }
+    },
+    "mass38/lookup41-neighbours45-agent45-0": {
+      "all": {
+        "3": 54,
+        "1": 14,
+        "2": 16
+      },
+      "all-noHistory": {
+        "3": 54,
+        "1": 14,
+        "2": 16
+      },
+      "drawing": {
+        "3": 54,
+        "1": 14,
+        "2": 16
+      },
+      "drawing-noHistory": {
+        "3": 54,
+        "1": 14,
+        "2": 16
+      }
+    },
+    "trunk59/s1/live50-entry": {
+      "all": {
+        "1": 969
+      },
+      "all-noHistory": {
+        "1": 969
+      },
+      "noDrawing": {
+        "0": 969
+      },
+      "noDrawing-noHistory": {
+        "0": 969
+      }
+    },
+    "live50/neutral": {
+      "all": {
+        "2": 534
+      },
+      "all-withHistory": {
+        "2": 534
+      },
+      "noDrawing": {
+        "0": 534
+      },
+      "noDrawing-withHistory": {
+        "0": 534
+      }
+    },
+    "live50/refusal": {
+      "all": {
+        "2": 539
+      },
+      "all-withHistory": {
+        "2": 539
+      },
+      "noDrawing": {
+        "0": 539
+      },
+      "noDrawing-withHistory": {
+        "0": 539
+      }
+    },
+    "live50/infer": {
+      "all": {
+        "3": 2672
+      },
+      "all-withHistory": {
+        "3": 2672
+      },
+      "noDrawing": {
+        "0": 2672
+      },
+      "noDrawing-withHistory": {
+        "0": 2672
+      }
+    },
+    "trunk59/a/changed-0": {
+      "all": {
+        "3": 96,
+        "1": 252,
+        "2": 777,
+        "4": 23,
+        "5": 40,
+        "9": 39,
+        "7": 58,
+        "6": 26,
+        "8": 31
+      },
+      "all-withHistory": {
+        "3": 2,
+        "2": 2,
+        "1": 1
+      },
+      "drawing": {
+        "1": 164,
+        "2": 747,
+        "3": 95,
+        "4": 23,
+        "5": 40,
+        "9": 39,
+        "7": 58,
+        "6": 26,
+        "8": 31
+      },
+      "drawing-withHistory": {
+        "1": 2,
+        "2": 2,
+        "3": 1
+      },
+      "all-noHistory": {
+        "1": 251,
+        "2": 775,
+        "3": 94,
+        "4": 23,
+        "5": 40,
+        "9": 39,
+        "7": 58,
+        "6": 26,
+        "8": 31
+      },
+      "drawing-noHistory": {
+        "1": 162,
+        "2": 745,
+        "3": 94,
+        "4": 23,
+        "5": 40,
+        "9": 39,
+        "7": 58,
+        "6": 26,
+        "8": 31
+      },
+      "noDrawing": {
+        "0": 119
+      },
+      "noDrawing-noHistory": {
+        "0": 119
+      }
+    },
+    "trunk59/a/changed-1": {
+      "all": {
+        "1": 246,
+        "2": 776,
+        "4": 26,
+        "3": 101,
+        "9": 38,
+        "5": 47,
+        "7": 62,
+        "6": 28,
+        "8": 18
+      },
+      "all-noHistory": {
+        "1": 243,
+        "2": 775,
+        "4": 26,
+        "3": 100,
+        "9": 38,
+        "5": 47,
+        "7": 62,
+        "6": 28,
+        "8": 18
+      },
+      "drawing": {
+        "1": 156,
+        "2": 747,
+        "4": 26,
+        "3": 101,
+        "9": 38,
+        "5": 47,
+        "7": 62,
+        "6": 28,
+        "8": 18
+      },
+      "drawing-noHistory": {
+        "1": 153,
+        "2": 746,
+        "4": 26,
+        "3": 100,
+        "9": 38,
+        "5": 47,
+        "7": 62,
+        "6": 28,
+        "8": 18
+      },
+      "all-withHistory": {
+        "1": 3,
+        "3": 1,
+        "2": 1
+      },
+      "drawing-withHistory": {
+        "1": 3,
+        "3": 1,
+        "2": 1
+      },
+      "noDrawing": {
+        "0": 119
+      },
+      "noDrawing-noHistory": {
+        "0": 119
+      }
+    },
+    "trunk59/a/changed-2": {
+      "all": {
+        "1": 253,
+        "2": 772,
+        "3": 97,
+        "4": 25,
+        "5": 48,
+        "7": 61,
+        "9": 32,
+        "6": 30,
+        "8": 23
+      },
+      "all-noHistory": {
+        "1": 249,
+        "2": 772,
+        "3": 96,
+        "4": 25,
+        "5": 48,
+        "7": 61,
+        "9": 32,
+        "6": 30,
+        "8": 23
+      },
+      "drawing": {
+        "1": 164,
+        "2": 743,
+        "3": 97,
+        "4": 25,
+        "5": 48,
+        "7": 61,
+        "9": 32,
+        "6": 30,
+        "8": 23
+      },
+      "drawing-noHistory": {
+        "1": 160,
+        "2": 743,
+        "3": 96,
+        "4": 25,
+        "5": 48,
+        "7": 61,
+        "9": 32,
+        "6": 30,
+        "8": 23
+      },
+      "all-withHistory": {
+        "1": 4,
+        "3": 1
+      },
+      "drawing-withHistory": {
+        "1": 4,
+        "3": 1
+      },
+      "noDrawing": {
+        "0": 118
+      },
+      "noDrawing-noHistory": {
+        "0": 118
+      }
+    },
+    "trunk59/a/changed-3": {
+      "all": {
+        "1": 256,
+        "3": 97,
+        "2": 778,
+        "4": 18,
+        "7": 66,
+        "5": 40,
+        "9": 39,
+        "6": 20,
+        "8": 27
+      },
+      "all-noHistory": {
+        "1": 254,
+        "3": 94,
+        "2": 777,
+        "4": 18,
+        "7": 66,
+        "5": 40,
+        "9": 39,
+        "6": 20,
+        "8": 27
+      },
+      "drawing": {
+        "1": 167,
+        "3": 97,
+        "2": 748,
+        "4": 18,
+        "7": 66,
+        "5": 40,
+        "9": 39,
+        "6": 20,
+        "8": 27
+      },
+      "drawing-noHistory": {
+        "1": 165,
+        "3": 94,
+        "2": 747,
+        "4": 18,
+        "7": 66,
+        "5": 40,
+        "9": 39,
+        "6": 20,
+        "8": 27
+      },
+      "all-withHistory": {
+        "2": 1,
+        "1": 2,
+        "3": 3
+      },
+      "drawing-withHistory": {
+        "2": 1,
+        "1": 2,
+        "3": 3
+      },
+      "noDrawing": {
+        "0": 119
+      },
+      "noDrawing-noHistory": {
+        "0": 119
+      }
+    },
+    "trunk59/b/changed-0": {
+      "all": {
+        "1": 2
+      },
+      "all-noHistory": {
+        "1": 2
+      },
+      "drawing": {
+        "1": 2
+      },
+      "drawing-noHistory": {
+        "1": 2
+      }
+    }
+  }
+}
