@@ -5,6 +5,24 @@
   "pins": "common/training/sources.json",
   "base": "sop-llm-dataset/datasets/common/assistant/editor-circuits-v1",
   "simulation": {
+    "decomposition90": {
+      "unit": "Intact visitor request including every dependent action and the initial board. All parts share one assignment.",
+      "train": "None. No message, boundary or expected effect from this suite can enter training.",
+      "development": "nlu-demo/benchmarks/webmeet/cases/context/decomposition90, 100 controls, 100 independent and 100 dependent messages. The authors' boundaries are a diagnostic only. Inference sees the original SOP reading.",
+      "sealed": "Held by the independent review session. The raw-text pilot is not eligible as a policy."
+    },
+    "interleave88": {
+      "unit": "A verified message with its board theme, fact records and complete profile opening. All parents already belong to the training split.",
+      "train": "One free writer per situation in datasets/common/simulation/batches/interleave88. Preserve both the pre-author proofs and all attempts. Verify board, proof sources, interview answers and questions against actual typed execution after reading.",
+      "development": "No sealed prompts or controls. Exclude public overlaps and preserve the receipts.",
+      "sealed": "Reserved by the review session."
+    },
+    "twins88": {
+      "unit": "A first message and its complete starting scene. Populated boards inherit the connections86 training family.",
+      "train": "Three thousand greeting, invitation and factual situations. Only fresh visitor wording can train the policy. Catalog examples supply proof targets only.",
+      "development": "No sealed prompts or controls. Check exact overlaps before packing.",
+      "sealed": "Reserved by the review session."
+    },
     "openings86": {
       "unit": "Keep earlier first messages by their original training family. A catalog question has one session. Match only on the prior train split.",
       "train": "Compare the same exact order74 rows replacing 969 approved greetings and invitations and 118 factual starts by ordered replay, preserving weights, supervision and the original index of every example. A separate supplement uses verified one-turn training questions from knowledge/assistant/editor-capabilities-v1/knowledge.",

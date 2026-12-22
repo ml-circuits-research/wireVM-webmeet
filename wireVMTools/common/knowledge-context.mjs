@@ -90,7 +90,7 @@ export function knowledgeTool(catalog,SQL,fetchBytes,{capacity=2,lemmatiseWord}=
     cache.set(file,db)
     return db
   }
-  async function execute(call,values){
+  async function execute(call,values,includeLiteral){
     const mem=new Map([...sources,...values].map(w=>[w.id,w]))
     require(mem.size===sources.length+values.length&&!mem.has(call.id),'Duplicate input')
     require(call.type==='tool.knowledge-find','Wrong call')
@@ -132,8 +132,12 @@ export function knowledgeTool(catalog,SQL,fetchBytes,{capacity=2,lemmatiseWord}=
           }
         }
       }
+      // Keep the selected match first. A subject lemma can outrank a
+      // literal value of an inverse relation. Preserve that evidence
+      // in the same bounded batch, without a second model decision.
+      if(includeLiteral)databases.sort((a,b)=>Number(b.form===matched)-Number(a.form===matched))
       for(const {form,rows,item} of databases){
-        if(form!==matched)continue
+        if(form!==matched&&!(includeLiteral&&form===term))continue
         if(!matched)break
         const db=await load(item)
         for(const row of rows){
@@ -177,8 +181,8 @@ export function knowledgeTool(catalog,SQL,fetchBytes,{capacity=2,lemmatiseWord}=
     return {context,assertions,more,bySource,term,matched,basis,alias,citations:Object.fromEntries(evidence)}
   }
   let tail=Promise.resolve()
-  const run=(call,values)=>{
-    const job=tail.then(()=>execute(call,values))
+  const run=(call,values,includeLiteral=false)=>{
+    const job=tail.then(()=>execute(call,values,includeLiteral))
     tail=job.catch(()=>{})
     return job
   }

@@ -73,6 +73,8 @@ async function prepare(row) {
     if(row.legacyReceipt)assert(!row.history.length&&!row.expectedStart)
     active.host.sourceOrder=!!row.sourceOrder
     active.host.discussionFocus=!!row.sourceOrder
+    active.host.composeKnowledge=!!row.composeKnowledge
+    if(row.composeKnowledge)assert(row.sourceOrder&&process.env.WEBMEET_COMPOSE_KNOWLEDGE==='1')
   }
   // Only the previous turn selects the question order. All questions stay available.
   const first=row.openingAxis

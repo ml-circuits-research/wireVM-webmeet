@@ -1,0 +1,421 @@
+{
+  "replay": "b500c38ef2a49dd08074c3384c981a12a6b5de63f666c9f0176a8156cc93fe29",
+  "assignments": "d34894c0f4322a22e6b29ec1aefc418a4e08efec9f6c5c1aae78fb50baaba10b",
+  "groups": {
+    "claude-haiku-5-5": {
+      "authored": {
+        "assigned": 2000,
+        "withWording": 2000,
+        "distinct": 2000,
+        "firstTwoWords": 1207,
+        "mostFrequent": [
+          [
+            "rename the",
+            126
+          ],
+          [
+            "what does",
+            59
+          ],
+          [
+            "what's the",
+            52
+          ],
+          [
+            "what is",
+            44
+          ],
+          [
+            "can you",
+            40
+          ],
+          [
+            "please rename",
+            38
+          ],
+          [
+            "could you",
+            36
+          ],
+          [
+            "rename that",
+            35
+          ],
+          [
+            "change of",
+            30
+          ],
+          [
+            "for the",
+            25
+          ],
+          [
+            "rename it",
+            24
+          ],
+          [
+            "quick update",
+            16
+          ],
+          [
+            "rename this",
+            14
+          ],
+          [
+            "guide to",
+            14
+          ],
+          [
+            "notes on",
+            14
+          ]
+        ]
+      },
+      "replayed": {
+        "assigned": 1733,
+        "withWording": 1733,
+        "distinct": 1733,
+        "firstTwoWords": 1084,
+        "mostFrequent": [
+          [
+            "rename the",
+            106
+          ],
+          [
+            "what does",
+            52
+          ],
+          [
+            "what's the",
+            47
+          ],
+          [
+            "what is",
+            38
+          ],
+          [
+            "can you",
+            36
+          ],
+          [
+            "could you",
+            32
+          ],
+          [
+            "rename that",
+            28
+          ],
+          [
+            "please rename",
+            27
+          ],
+          [
+            "change of",
+            25
+          ],
+          [
+            "rename it",
+            20
+          ],
+          [
+            "for the",
+            20
+          ],
+          [
+            "quick update",
+            14
+          ],
+          [
+            "notes on",
+            14
+          ],
+          [
+            "plan for",
+            11
+          ],
+          [
+            "rename this",
+            10
+          ]
+        ]
+      }
+    },
+    "claude-opus-5-5": {
+      "authored": {
+        "assigned": 2000,
+        "withWording": 2000,
+        "distinct": 2000,
+        "firstTwoWords": 1046,
+        "mostFrequent": [
+          [
+            "for the",
+            89
+          ],
+          [
+            "what does",
+            68
+          ],
+          [
+            "what's in",
+            59
+          ],
+          [
+            "rename the",
+            56
+          ],
+          [
+            "what's the",
+            41
+          ],
+          [
+            "change of",
+            40
+          ],
+          [
+            "what's on",
+            35
+          ],
+          [
+            "can you",
+            34
+          ],
+          [
+            "we agreed",
+            31
+          ],
+          [
+            "quick update",
+            27
+          ],
+          [
+            "plans changed",
+            18
+          ],
+          [
+            "what is",
+            16
+          ],
+          [
+            "please rename",
+            15
+          ],
+          [
+            "we all",
+            15
+          ],
+          [
+            "the node",
+            14
+          ]
+        ]
+      },
+      "replayed": {
+        "assigned": 1828,
+        "withWording": 1828,
+        "distinct": 1828,
+        "firstTwoWords": 963,
+        "mostFrequent": [
+          [
+            "for the",
+            82
+          ],
+          [
+            "what does",
+            64
+          ],
+          [
+            "what's in",
+            56
+          ],
+          [
+            "rename the",
+            50
+          ],
+          [
+            "what's the",
+            38
+          ],
+          [
+            "what's on",
+            34
+          ],
+          [
+            "change of",
+            34
+          ],
+          [
+            "can you",
+            30
+          ],
+          [
+            "we agreed",
+            28
+          ],
+          [
+            "quick update",
+            24
+          ],
+          [
+            "what is",
+            16
+          ],
+          [
+            "plans changed",
+            16
+          ],
+          [
+            "we all",
+            14
+          ],
+          [
+            "rename this",
+            13
+          ],
+          [
+            "please rename",
+            13
+          ]
+        ]
+      }
+    },
+    "claude-sonnet-5-5": {
+      "authored": {
+        "assigned": 2000,
+        "withWording": 1999,
+        "distinct": 1999,
+        "firstTwoWords": 1004,
+        "mostFrequent": [
+          [
+            "for the",
+            100
+          ],
+          [
+            "change of",
+            93
+          ],
+          [
+            "the group",
+            72
+          ],
+          [
+            "what does",
+            66
+          ],
+          [
+            "rename the",
+            53
+          ],
+          [
+            "what is",
+            53
+          ],
+          [
+            "a colleague",
+            40
+          ],
+          [
+            "can you",
+            34
+          ],
+          [
+            "quick update",
+            32
+          ],
+          [
+            "please rename",
+            32
+          ],
+          [
+            "tell me",
+            27
+          ],
+          [
+            "the old",
+            23
+          ],
+          [
+            "let's use",
+            20
+          ],
+          [
+            "my colleague",
+            16
+          ],
+          [
+            "what's the",
+            16
+          ]
+        ]
+      },
+      "replayed": {
+        "assigned": 1762,
+        "withWording": 1762,
+        "distinct": 1762,
+        "firstTwoWords": 893,
+        "mostFrequent": [
+          [
+            "for the",
+            95
+          ],
+          [
+            "change of",
+            81
+          ],
+          [
+            "the group",
+            67
+          ],
+          [
+            "what does",
+            55
+          ],
+          [
+            "rename the",
+            51
+          ],
+          [
+            "what is",
+            41
+          ],
+          [
+            "a colleague",
+            37
+          ],
+          [
+            "can you",
+            29
+          ],
+          [
+            "quick update",
+            27
+          ],
+          [
+            "please rename",
+            27
+          ],
+          [
+            "tell me",
+            23
+          ],
+          [
+            "the old",
+            21
+          ],
+          [
+            "let's use",
+            17
+          ],
+          [
+            "my colleague",
+            15
+          ],
+          [
+            "the selected",
+            13
+          ]
+        ]
+      }
+    }
+  },
+  "wording": "17c2b8c2c935f2a57b099b72d95e37ee6f9b3f280371575299720ec8eb602dd6"
+}

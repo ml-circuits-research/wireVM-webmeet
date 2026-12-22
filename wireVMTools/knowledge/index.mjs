@@ -11,8 +11,8 @@ export default {
 
 function queries(provider,descriptors){
   function need(ok,message){if(!ok)throw Error(message)}
-  async function find(call,inputs,fields=descriptors){
-    const snapshot=await provider.run(call,inputs)
+  async function find(call,inputs,fields=descriptors,includeLiteral=false){
+    const snapshot=await provider.run(call,inputs,includeLiteral)
     const {context,assertions,term,matched,more,citations}=snapshot
     const raw=[...context,...assertions]
     const batch=wire('batch.'+call.id,'knowledge.batch',ref('by',call.id),ref('source',get(call,'source')),
@@ -31,19 +31,23 @@ function queries(provider,descriptors){
     }
     return {snapshot,results}
   }
-  function answer(call,mem,render){
+  function answer(call,mem,render,includeLiteral=false){
     const batch=mem.get(get(call,'batch')),f=mem.get(get(call,'field'))
     const direction=get(mem.get(get(call,'direction')),'name')
     need(all(f,'act').includes(direction),'Direction not available for field')
-    const term=get(batch,'matched')
     const proofs=[],lines=new Set()
-    for(const w of mem.values()){
-      if(w.type!=='knowledge.fact'||get(w,'batch')!==batch.id||get(w,'field')!==f.id)continue
-      const values=all(w,'value'),subject=get(w,'subject'),inverse=direction==='in'
-      if(!(inverse?values:[subject]).some(v=>normalizeTerm(v)===term))continue
-      proofs.push(ref('proof',w.id))
-      const message=render?render(f,direction,subject,values,term):inverse?subject:values.join(', ')
-      lines.add(message+' ['+all(w,'source').join(', ')+']')
+    const terms=[get(batch,'matched')]
+    if(includeLiteral&&direction==='in'&&terms[0]!==get(batch,'term'))terms.push(get(batch,'term'))
+    for(const term of terms){
+      for(const w of mem.values()){
+        if(w.type!=='knowledge.fact'||get(w,'batch')!==batch.id||get(w,'field')!==f.id)continue
+        const values=all(w,'value'),subject=get(w,'subject'),inverse=direction==='in'
+        if(!(inverse?values:[subject]).some(v=>normalizeTerm(v)===term))continue
+        proofs.push(ref('proof',w.id))
+        const message=render?render(f,direction,subject,values,term):inverse?subject:values.join(', ')
+        lines.add(message+' ['+all(w,'source').join(', ')+']')
+      }
+      if(lines.size)break
     }
     need(lines.size,'No evidence for that field and direction')
     return wire('answer.'+call.id,'knowledge.answer',ref('by',call.id),str('text',[...lines].join(' / ')),...proofs)

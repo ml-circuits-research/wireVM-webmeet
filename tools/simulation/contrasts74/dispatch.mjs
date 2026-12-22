@@ -35,14 +35,15 @@ export function reserve(path,record){
 export function beforeWriting(campaign,packet){
   assert(campaign!=='opuscontrast74','Dispatch closed after reserved packets. Unsent items require a disjoint reassignment ledger.')
   assert(!/(?:mix(?:ed|dev|fill|catch)72|60)$/.test(campaign),'Archived shared assignments are read only')
-  if(campaign.endsWith('contrast86')||campaign.endsWith('rename86')){
-    const rename=campaign.endsWith('rename86')
-    const root=rename?'../renames86/':'../connections86/'
+  const batchesBySuffix={contrast86:'connections86',rename86:'renames86',twins88:'twins88',interleave88:'interleave88'}
+  const suffix=Object.keys(batchesBySuffix).find(key=>campaign.endsWith(key))
+  if(suffix){
+    const root='../'+batchesBySuffix[suffix]+'/'
     const index=load(root+'assignments.jsonl'),order=load(root+'order.jsonl')
     const [summary]=load(root+'allocation.json')
     const batches={}
     for(const c of new Set(index.map(row=>row.campaign))){
-      assert(['sonnet','haiku','opus'].some(v=>c===v+(rename?'rename86':'contrast86')))
+      assert(['sonnet','haiku','opus'].some(v=>c===v+suffix))
       const base='subscription/'+c+'/'
       const [entry]=load(base+'allocation.json')
       const items=load(base+'inputs.jsonl')

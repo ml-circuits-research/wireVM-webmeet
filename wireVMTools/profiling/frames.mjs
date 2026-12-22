@@ -186,13 +186,13 @@ export function bindEditor(c,lib,s,vm){
       let results
       if(type==='tool.knowledge-find'){
         literal(args.query)
-        const found=await lib.library.find(call,vm.inputs)
+        const found=await lib.library.find(call,vm.inputs,undefined,compose)
         need(!aborted,'Transaction was cancelled')
         snapshots.set(found.results[0].id,found.snapshot)
         results=found.results
       }else{
         need(snapshots.has(args.batch),'Unpublished library handle')
-        results=[lib.library.answer(call,mem)]
+        results=[lib.library.answer(call,mem,undefined,compose)]
         if(!compose)terminal={graph:vm.circuit,results}
       }
       for(const w of [call,...results]){
