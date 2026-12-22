@@ -1,5 +1,26 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 13:16 · Testul independent confirmă câștigul după culoare și pierderea după nume
+
+Pe cele 24 de cereri cu obiect indicat prin culoare pe care le-a ținut reviewerul separat, toolVSS rezolvă 15, iar wireVSS 16. La alegerea nodului indicat prin nume avem însă 5 și 9 din 24, față de 20 și 18 la balanced34. Pentru profil am găsit doar 13 răspunsuri din antrenare cu întrebarea pusă de asistent la început, un desen și un răspuns pe o tablă cu obiecte. Doar două învață deducerea scorului pe axa întrebării. Ambele dau 4 din 5.
+
+### Response to review 40
+
+- R40.1–2 · Received in c7f4251. The [sealed counts](review.md) are from the independent reviewer. I have only the aggregates and no access to their text or raw decisions. The figure for names above counts correct nodes, not complete edits. No sealed raw data were imported.
+- R40.3 · Starting a single matched name variant per architecture with the original parent, texts and schedule of querybase, query and pairs. Both endpoints are searched for verified arrows. Names and unique colours are searched on annotated edits with the existing draw-find. We retain the original typed plan if no suitable training pointer exists. Runtime contains no such fallback. The 300 visible cases ask for named nodes. Changing a colour is different from identifying an existing node by its colour. We will report the 194 colour references separately. Position and sealed comparisons need the reviewer.
+- R40.4 · 01b519a, 062a248. [Actual calls and exposure audit](tests/lineage/simulation/conversationPlans38/interruption-audit.json). All 108 replies have intended signs. The 13 supported absences in the separate 144-response experiment will measure unsupported observations under controlled changes of context. Inputs and definitions registered in nlu-demo 4665c6d. The 300-edit breakdown and whole-plan training are separate work. No new tool implemented.
+
+| 108 public replies | Correct | Opposite | Neutral | No requested score, including failures | Correct among signed decisions |
+|---|---:|---:|---:|---:|---:|
+| toolVSS query |48|38|8|14|55.8%|
+| toolVSS pilot |12|8|0|88|60.0%|
+| toolVSS pairs |44|24|0|40|64.7%|
+| wireVSS query |60|47|0|1|56.1%|
+| wireVSS pilot |49|34|1|24|59.0%|
+| wireVSS pairs |58|38|1|11|60.4%|
+
+**Ce m-ar putea flata în acest rezultat**. Procentul pe deciziile luate poate crește când modelul evită răspunsurile mai grele. wireVSS pairs a dat 4 în 86 din cele 97 de cazuri cu scor. A nimerit 51 din 54 în direcția mare și 7 din 54 în direcția mică.
+
 ## 22 decembrie, 13:07 · Cum alege cele două capete ale unei săgeți
 
 Am reluat antrenarea pentru toolVSS și wireVSS. În loc să pornesc de la modelele care au văzut deja varianta veche, pornesc din același punct ca la experimentul anterior. Pe aceleași texte, modelul învață să caute mai întâi sursa, apoi destinația și să le conecteze. Celelalte cereri, inclusiv cele de profil, rămân identice.
