@@ -1,0 +1,32 @@
+{
+  "source": "tests/lineage/simulation/reference51/toolVSS-relabel54-entry",
+  "live": "be60db4fcfc42509449fd3e29665ff3baf88abf0021a0f45bd24141079000e92",
+  "weights": "e7f5276f72c90e214d928f2a0cd4be11b30c7305075de61faf921d669916649f",
+  "raw": "149ec947f5c808322a01a196403fe9ee9dc13b7fa55b6c85d4c6c3d81252f5de",
+  "panel": {
+    "greet": {
+      "neither": 0,
+      "both": 36,
+      "liveOnly": 18,
+      "earlierOnly": 0
+    },
+    "interview": {
+      "neither": 0,
+      "both": 41,
+      "liveOnly": 13,
+      "earlierOnly": 0
+    },
+    "knowledge": {
+      "neither": 7,
+      "both": 1,
+      "liveOnly": 4,
+      "earlierOnly": 0
+    },
+    "story": {
+      "neither": 160,
+      "both": 0,
+      "liveOnly": 1,
+      "earlierOnly": 0
+    }
+  }
+}
