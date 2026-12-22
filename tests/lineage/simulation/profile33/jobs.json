@@ -1,0 +1,380 @@
+{
+  "toolVSS-control-731": {
+    "id": "gpu-c75da3848db4",
+    "command": "node nlu-demo/benchmarks/webmeet/scripts/context/profile33/run.mjs toolVSS 731 control",
+    "queued": "2026-12-22T09:34:38.809Z",
+    "started": "2026-12-22T09:34:40.658Z",
+    "ended": "2026-12-22T09:36:14.176Z",
+    "exit": 0,
+    "durationMs": 93518,
+    "output": [
+      "toolVSS-control-731 profile complete",
+      "toolVSS-control-731 complete"
+    ],
+    "logSha256": "b4d343a934a3164f080b082dc7c80a77f39f9d203f44ef80ba5309c25ae7d648"
+  },
+  "toolVSS-control-732": {
+    "id": "gpu-da04c0e5e2aa",
+    "command": "node nlu-demo/benchmarks/webmeet/scripts/context/profile33/run.mjs toolVSS 732 control",
+    "queued": "2026-12-22T09:35:15.352Z",
+    "started": "2026-12-22T09:35:25.681Z",
+    "ended": "2026-12-22T09:36:57.816Z",
+    "exit": 0,
+    "durationMs": 92135,
+    "output": [
+      "toolVSS-control-732 profile complete",
+      "toolVSS-control-732 complete"
+    ],
+    "logSha256": "302dd6c2baa9ae2d0b58855f7011816784b6935d7cc077d1626446a6c5ac9f89"
+  },
+  "toolVSS-control-733": {
+    "id": "gpu-6091e1f525f9",
+    "command": "node nlu-demo/benchmarks/webmeet/scripts/context/profile33/run.mjs toolVSS 733 control",
+    "queued": "2026-12-22T09:35:52.549Z",
+    "started": "2026-12-22T09:36:10.678Z",
+    "ended": "2026-12-22T09:37:42.170Z",
+    "exit": 0,
+    "durationMs": 91492,
+    "output": [
+      "toolVSS-control-733 profile complete",
+      "toolVSS-control-733 complete"
+    ],
+    "logSha256": "eeb9bc9eff77dea95621bb6ed806cdbec37828a3677dbdaba961b947f124dfbe"
+  },
+  "toolVSS-fit": {
+    "id": "gpu-035574bd546d",
+    "command": "$HOME/nlp-venv/bin/python -Bu wireVM-webmeet/tools/simulation/profile33/fit33.py toolVSS",
+    "queued": "2026-12-22T09:32:34.923Z",
+    "started": "2026-12-22T09:32:55.633Z",
+    "ended": "2026-12-22T09:36:02.103Z",
+    "exit": 0,
+    "durationMs": 186470,
+    "output": [
+      "Replayed 1 16 1553",
+      "Replayed 17 272 22423",
+      "Replayed 33 528 30066",
+      "Replayed 49 784 36307",
+      "Replayed 65 1040 39915",
+      "Replayed 81 1202 43011",
+      "Replayed 97 1242 43753",
+      "Replayed 113 1276 44404",
+      "Replayed 129 1292 44758",
+      "Replayed 145 1316 45138",
+      "Replayed 161 1346 45616",
+      "Replayed 177 1383 46215",
+      "Replayed 193 1417 46748",
+      "Replayed 209 1441 47100",
+      "Replayed 225 1466 47374",
+      "Replayed 241 1491 47560",
+      "Replayed 257 1510 47715",
+      "Replayed 273 1526 47866",
+      "Replayed 289 1548 48080",
+      "Replayed 305 1570 48245",
+      "Replayed 321 1592 48414",
+      "packed Counter({'backward': 846, 'rehearsal': 241, 'direction': 205, 'knowledge': 173, 'abstain': 84, 'social': 42, 'node': 14})",
+      "cached 0 1605",
+      "cached 100 1605",
+      "cached 200 1605",
+      "cached 300 1605",
+      "cached 400 1605",
+      "cached 500 1605",
+      "cached 600 1605",
+      "cached 700 1605",
+      "cached 800 1605",
+      "cached 900 1605",
+      "cached 1000 1605",
+      "cached 1100 1605",
+      "cached 1200 1605",
+      "cached 1300 1605",
+      "cached 1400 1605",
+      "cached 1500 1605",
+      "cached 1600 1605",
+      "/tmp/tmpi58s_wpp/op.zip 13853 815cb82445c5b45fd5f2f40bbdb966d16250efd9e71688c286c86a5ec888aea8",
+      "toolVSS-control-731 {'abstain': {'total': 84, 'firstRight': 84}, 'backward': {'total': 846, 'firstRight': 692}, 'direction': {'total': 205, 'firstRight': 205}, 'knowledge': {'total': 173, 'firstRight': 173}, 'node': {'total': 14, 'firstRight': 13}, 'rehearsal': {'total': 241, 'firstRight': 241}, 'social': {'total': 42, 'firstRight': 0}}",
+      "/tmp/tmp3kcchndw/op.zip 13866 19665dcc2547998730f105f2db9b7909bcebabd81fc3b65bfa754f468b620186",
+      "toolVSS-joint-731 {'abstain': {'total': 84, 'firstRight': 75}, 'backward': {'total': 846, 'firstRight': 693}, 'direction': {'total': 205, 'firstRight': 189}, 'knowledge': {'total': 173, 'firstRight': 173}, 'node': {'total': 14, 'firstRight': 13}, 'rehearsal': {'total': 241, 'firstRight': 241}, 'social': {'total': 42, 'firstRight': 33}}",
+      "/tmp/tmpj64ca2df/op.zip 13844 f815cedee2a729c8ff5e6074f85eb7dd41b981ae5a30f3b876a1ac593ae3e4ae",
+      "toolVSS-control-732 {'abstain': {'total': 84, 'firstRight': 84}, 'backward': {'total': 846, 'firstRight': 654}, 'direction': {'total': 205, 'firstRight': 205}, 'knowledge': {'total': 173, 'firstRight': 173}, 'node': {'total': 14, 'firstRight': 13}, 'rehearsal': {'total': 241, 'firstRight': 241}, 'social': {'total': 42, 'firstRight': 0}}",
+      "/tmp/tmp2lcqiv3x/op.zip 13854 1018037045abbef0af3057bd7e1396f77bdd2a0d97e87e7f1abbe7d33662259b",
+      "toolVSS-joint-732 {'abstain': {'total': 84, 'firstRight': 75}, 'backward': {'total': 846, 'firstRight': 666}, 'direction': {'total': 205, 'firstRight': 188}, 'knowledge': {'total': 173, 'firstRight': 173}, 'node': {'total': 14, 'firstRight': 13}, 'rehearsal': {'total': 241, 'firstRight': 241}, 'social': {'total': 42, 'firstRight': 34}}",
+      "/tmp/tmpogh9j24p/op.zip 13852 1aee63401ec155cc7686d9698c1d970b03efc694e0ab94d62b1341efc3b9c6cd",
+      "toolVSS-control-733 {'abstain': {'total': 84, 'firstRight': 84}, 'backward': {'total': 846, 'firstRight': 702}, 'direction': {'total': 205, 'firstRight': 205}, 'knowledge': {'total': 173, 'firstRight': 173}, 'node': {'total': 14, 'firstRight': 13}, 'rehearsal': {'total': 241, 'firstRight': 241}, 'social': {'total': 42, 'firstRight': 0}}",
+      "/tmp/tmpx7qs_9sb/op.zip 13866 d72867dfed17df7168837ab0bf4759d72065a2fc08a2850aa1dc1df337f07b4f",
+      "toolVSS-joint-733 {'abstain': {'total': 84, 'firstRight': 84}, 'backward': {'total': 846, 'firstRight': 688}, 'direction': {'total': 205, 'firstRight': 203}, 'knowledge': {'total': 173, 'firstRight': 173}, 'node': {'total': 14, 'firstRight': 13}, 'rehearsal': {'total': 241, 'firstRight': 241}, 'social': {'total': 42, 'firstRight': 29}}"
+    ],
+    "logSha256": "761f3a010614d0bf1d19c7fbe1f9de6b08fcda644804575e5ead3484082000fe"
+  },
+  "toolVSS-joint-731": {
+    "id": "gpu-920cab3d5377",
+    "command": "node nlu-demo/benchmarks/webmeet/scripts/context/profile33/run.mjs toolVSS 731 joint",
+    "queued": "2026-12-22T09:35:03.043Z",
+    "started": "2026-12-22T09:35:25.667Z",
+    "ended": "2026-12-22T09:36:55.774Z",
+    "exit": 0,
+    "durationMs": 90107,
+    "output": [
+      "toolVSS-joint-731 profile complete",
+      "toolVSS-joint-731 complete"
+    ],
+    "logSha256": "0aea3a709c2814cf84399e824d00619be4ab6b71a94aec38631da38f37cdb9f8"
+  },
+  "toolVSS-joint-732": {
+    "id": "gpu-ceacc838b948",
+    "command": "node nlu-demo/benchmarks/webmeet/scripts/context/profile33/run.mjs toolVSS 732 joint",
+    "queued": "2026-12-22T09:35:39.973Z",
+    "started": "2026-12-22T09:35:55.667Z",
+    "ended": "2026-12-22T09:37:25.080Z",
+    "exit": 0,
+    "durationMs": 89413,
+    "output": [
+      "toolVSS-joint-732 profile complete",
+      "toolVSS-joint-732 complete"
+    ],
+    "logSha256": "9e7809714b8a1e6f5b1066f39f1efe3996a251e2e5bb0445d35a8496aaaacd77"
+  },
+  "toolVSS-joint-733": {
+    "id": "gpu-e459b1346819",
+    "command": "node nlu-demo/benchmarks/webmeet/scripts/context/profile33/run.mjs toolVSS 733 joint",
+    "queued": "2026-12-22T09:36:05.278Z",
+    "started": "2026-12-22T09:36:25.774Z",
+    "ended": "2026-12-22T09:38:07.101Z",
+    "exit": 0,
+    "durationMs": 101327,
+    "output": [
+      "toolVSS-joint-733 profile complete",
+      "toolVSS-joint-733 complete"
+    ],
+    "logSha256": "e6e0048e054f467f3329b7315ce10b026c66e66e14ab0b9dd4367c91efa4ebd6"
+  },
+  "toolVSS-parent-731": {
+    "id": "gpu-0707aee7f663",
+    "command": "node nlu-demo/benchmarks/webmeet/scripts/context/profile33/run.mjs toolVSS 731 parent",
+    "queued": "2026-12-22T09:33:22.370Z",
+    "started": "2026-12-22T09:33:40.647Z",
+    "ended": "2026-12-22T09:35:22.277Z",
+    "exit": 0,
+    "durationMs": 101630,
+    "output": [
+      "toolVSS-parent-731 profile complete",
+      "toolVSS-parent-731 complete"
+    ],
+    "logSha256": "05731ca41d0806d561c76259dc578f9b3199cb4954639a9c5b779e1db2ef31d6"
+  },
+  "toolVSS-parent-732": {
+    "id": "gpu-5a4c9dacecb1",
+    "command": "node nlu-demo/benchmarks/webmeet/scripts/context/profile33/run.mjs toolVSS 732 parent",
+    "queued": "2026-12-22T09:33:22.565Z",
+    "started": "2026-12-22T09:33:40.666Z",
+    "ended": "2026-12-22T09:35:22.246Z",
+    "exit": 0,
+    "durationMs": 101580,
+    "output": [
+      "toolVSS-parent-732 profile complete",
+      "toolVSS-parent-732 complete"
+    ],
+    "logSha256": "d97d8cb0e5b0cf4db5aec60d30f9a8c01cfe950a9fbae13a138ae9ab9f1fd6a9"
+  },
+  "toolVSS-parent-733": {
+    "id": "gpu-45e5e0ee7171",
+    "command": "node nlu-demo/benchmarks/webmeet/scripts/context/profile33/run.mjs toolVSS 733 parent",
+    "queued": "2026-12-22T09:33:22.762Z",
+    "started": "2026-12-22T09:33:55.641Z",
+    "ended": "2026-12-22T09:35:34.844Z",
+    "exit": 0,
+    "durationMs": 99203,
+    "output": [
+      "toolVSS-parent-733 profile complete",
+      "toolVSS-parent-733 complete"
+    ],
+    "logSha256": "9bb553da83b91a78209a424984eeab8ba4faed9a2bc7dd0e4b666e871f58e05a"
+  },
+  "wireVSS-control-731": {
+    "id": "gpu-e2452016d6d0",
+    "command": "node nlu-demo/benchmarks/webmeet/scripts/context/profile33/run.mjs wireVSS 731 control",
+    "queued": "2026-12-22T09:35:27.733Z",
+    "started": "2026-12-22T09:35:40.654Z",
+    "ended": "2026-12-22T09:39:45.646Z",
+    "exit": 0,
+    "durationMs": 244992,
+    "output": [
+      "wireVSS-control-731 profile complete",
+      "wireVSS-control-731 complete"
+    ],
+    "logSha256": "bba5b27db6314e30f3c59e304877dfcf683cc11c211fca7bf4fa20412caa3a12"
+  },
+  "wireVSS-control-732": {
+    "id": "gpu-a660d8c9257d",
+    "command": "node nlu-demo/benchmarks/webmeet/scripts/context/profile33/run.mjs wireVSS 732 control",
+    "queued": "2026-12-22T09:35:52.982Z",
+    "started": "2026-12-22T09:36:10.693Z",
+    "ended": "2026-12-22T09:40:17.296Z",
+    "exit": 0,
+    "durationMs": 246603,
+    "output": [
+      "wireVSS-control-732 profile complete",
+      "wireVSS-control-732 complete"
+    ],
+    "logSha256": "24aaa2d58c4feb6dd432dc948a143c5faff06e4cc53aa771278f6ee634c71040"
+  },
+  "wireVSS-control-733": {
+    "id": "gpu-8519ab5632f3",
+    "command": "node nlu-demo/benchmarks/webmeet/scripts/context/profile33/run.mjs wireVSS 733 control",
+    "queued": "2026-12-22T09:36:30.711Z",
+    "started": "2026-12-22T09:36:40.787Z",
+    "ended": "2026-12-22T09:40:25.361Z",
+    "exit": 0,
+    "durationMs": 224574,
+    "output": [
+      "wireVSS-control-733 profile complete",
+      "wireVSS-control-733 complete"
+    ],
+    "logSha256": "94a1b52b5a3fcbdc400c0517846d9f2f3670a5273cd60429078b9097ed0c7cff"
+  },
+  "wireVSS-fit": {
+    "id": "gpu-19af433f99fc",
+    "command": "$HOME/nlp-venv/bin/python -Bu wireVM-webmeet/tools/simulation/profile33/fit33.py wireVSS",
+    "queued": "2026-12-22T09:32:34.749Z",
+    "started": "2026-12-22T09:32:55.624Z",
+    "ended": "2026-12-22T09:36:52.040Z",
+    "exit": 0,
+    "durationMs": 236416,
+    "output": [
+      "Replayed 1 16 1553",
+      "Replayed 17 272 22423",
+      "Replayed 33 528 30066",
+      "Replayed 49 784 36307",
+      "Replayed 65 1040 39915",
+      "Replayed 81 1202 43011",
+      "Replayed 97 1242 43753",
+      "Replayed 113 1276 44404",
+      "Replayed 129 1292 44758",
+      "Replayed 145 1316 45138",
+      "Replayed 161 1346 45616",
+      "Replayed 177 1383 46215",
+      "Replayed 193 1417 46748",
+      "Replayed 209 1441 47100",
+      "Replayed 225 1466 47374",
+      "Replayed 241 1491 47560",
+      "Replayed 257 1510 47715",
+      "Replayed 273 1526 47866",
+      "Replayed 289 1548 48080",
+      "Replayed 305 1570 48245",
+      "Replayed 321 1592 48414",
+      "packed Counter({'backward': 846, 'rehearsal': 241, 'direction': 205, 'knowledge': 173, 'abstain': 84, 'social': 42, 'node': 14})",
+      "cached 0 1605",
+      "cached 100 1605",
+      "cached 200 1605",
+      "cached 300 1605",
+      "cached 400 1605",
+      "cached 500 1605",
+      "cached 600 1605",
+      "cached 700 1605",
+      "cached 800 1605",
+      "cached 900 1605",
+      "cached 1000 1605",
+      "cached 1100 1605",
+      "cached 1200 1605",
+      "cached 1300 1605",
+      "cached 1400 1605",
+      "cached 1500 1605",
+      "cached 1600 1605",
+      "/tmp/tmp43y_rql9/op.zip 14000 020edf1951d404320d68f0ef628c0e3272a118b1607e38a8c8280b7712eb1313",
+      "wireVSS-control-731 {'abstain': {'total': 84, 'firstRight': 84}, 'backward': {'total': 846, 'firstRight': 748}, 'direction': {'total': 205, 'firstRight': 205}, 'knowledge': {'total': 173, 'firstRight': 173}, 'node': {'total': 14, 'firstRight': 13}, 'rehearsal': {'total': 241, 'firstRight': 241}, 'social': {'total': 42, 'firstRight': 0}}",
+      "/tmp/tmp7pprplf8/op.zip 14030 7b26279712514a14a432ad9289344164b1c93644044f638d4152a00a12b7c083",
+      "wireVSS-joint-731 {'abstain': {'total': 84, 'firstRight': 84}, 'backward': {'total': 846, 'firstRight': 731}, 'direction': {'total': 205, 'firstRight': 203}, 'knowledge': {'total': 173, 'firstRight': 173}, 'node': {'total': 14, 'firstRight': 13}, 'rehearsal': {'total': 241, 'firstRight': 241}, 'social': {'total': 42, 'firstRight': 40}}",
+      "/tmp/tmphdzzk5ds/op.zip 14008 f87686b5e0eb640c9b0435ced70d4d886dd0f470d6e047d2e4992b32325dda12",
+      "wireVSS-control-732 {'abstain': {'total': 84, 'firstRight': 84}, 'backward': {'total': 846, 'firstRight': 751}, 'direction': {'total': 205, 'firstRight': 205}, 'knowledge': {'total': 173, 'firstRight': 173}, 'node': {'total': 14, 'firstRight': 13}, 'rehearsal': {'total': 241, 'firstRight': 241}, 'social': {'total': 42, 'firstRight': 0}}",
+      "/tmp/tmp45avo4ez/op.zip 14022 5e1c423b1dd146c7ae1802af74d107339221368571d35c848a8c05bb6bfa8db0",
+      "wireVSS-joint-732 {'abstain': {'total': 84, 'firstRight': 74}, 'backward': {'total': 846, 'firstRight': 742}, 'direction': {'total': 205, 'firstRight': 187}, 'knowledge': {'total': 173, 'firstRight': 173}, 'node': {'total': 14, 'firstRight': 13}, 'rehearsal': {'total': 241, 'firstRight': 241}, 'social': {'total': 42, 'firstRight': 41}}",
+      "/tmp/tmpja1hxnsd/op.zip 14015 753502aaf5701b122de906d17c1dc02a39e4b6c9828cb4102386d0106b975410",
+      "wireVSS-control-733 {'abstain': {'total': 84, 'firstRight': 84}, 'backward': {'total': 846, 'firstRight': 743}, 'direction': {'total': 205, 'firstRight': 205}, 'knowledge': {'total': 173, 'firstRight': 173}, 'node': {'total': 14, 'firstRight': 13}, 'rehearsal': {'total': 241, 'firstRight': 241}, 'social': {'total': 42, 'firstRight': 0}}",
+      "/tmp/tmp3t8gbs3q/op.zip 14008 24bdc9d69a5c0798c8eb085541bf6853e4561539aa2949fbc5d2d11dd4364e33",
+      "wireVSS-joint-733 {'abstain': {'total': 84, 'firstRight': 84}, 'backward': {'total': 846, 'firstRight': 743}, 'direction': {'total': 205, 'firstRight': 204}, 'knowledge': {'total': 173, 'firstRight': 173}, 'node': {'total': 14, 'firstRight': 13}, 'rehearsal': {'total': 241, 'firstRight': 241}, 'social': {'total': 42, 'firstRight': 39}}"
+    ],
+    "logSha256": "a738e48c74a8434260bf131b405ff398eb4b2f41281254c59b030533db825e47"
+  },
+  "wireVSS-joint-731": {
+    "id": "gpu-68d6515164a3",
+    "command": "node nlu-demo/benchmarks/webmeet/scripts/context/profile33/run.mjs wireVSS 731 joint",
+    "queued": "2026-12-22T09:35:40.272Z",
+    "started": "2026-12-22T09:35:55.681Z",
+    "ended": "2026-12-22T09:40:03.790Z",
+    "exit": 0,
+    "durationMs": 248109,
+    "output": [
+      "wireVSS-joint-731 profile complete",
+      "wireVSS-joint-731 complete"
+    ],
+    "logSha256": "7cc22f36764eed63b5b94ecc3916d255e18f1ddba2e00897ff6d496e6089c89c"
+  },
+  "wireVSS-joint-732": {
+    "id": "gpu-a25cd73b4b75",
+    "command": "node nlu-demo/benchmarks/webmeet/scripts/context/profile33/run.mjs wireVSS 732 joint",
+    "queued": "2026-12-22T09:36:18.001Z",
+    "started": "2026-12-22T09:36:25.837Z",
+    "ended": "2026-12-22T09:40:19.007Z",
+    "exit": 0,
+    "durationMs": 233170,
+    "output": [
+      "wireVSS-joint-732 profile complete",
+      "wireVSS-joint-732 complete"
+    ],
+    "logSha256": "ffc66d3a1fb53783b1744a97af1884a0ee3aa43e60d204b2a0fe664df810e45c"
+  },
+  "wireVSS-joint-733": {
+    "id": "gpu-571968c1358b",
+    "command": "node nlu-demo/benchmarks/webmeet/scripts/context/profile33/run.mjs wireVSS 733 joint",
+    "queued": "2026-12-22T09:36:55.099Z",
+    "started": "2026-12-22T09:37:10.700Z",
+    "ended": "2026-12-22T09:40:39.614Z",
+    "exit": 0,
+    "durationMs": 208914,
+    "output": [
+      "wireVSS-joint-733 profile complete",
+      "wireVSS-joint-733 complete"
+    ],
+    "logSha256": "4e8990d4eb8381bdf3f603150564de9b6b7b71d37aeec4ed6ae6837e7103d126"
+  },
+  "wireVSS-parent-731": {
+    "id": "gpu-e25a1f417762",
+    "command": "node nlu-demo/benchmarks/webmeet/scripts/context/profile33/run.mjs wireVSS 731 parent",
+    "queued": "2026-12-22T09:33:21.883Z",
+    "started": "2026-12-22T09:33:25.653Z",
+    "ended": "2026-12-22T09:39:47.970Z",
+    "exit": 0,
+    "durationMs": 382317,
+    "output": [
+      "wireVSS-parent-731 profile complete",
+      "wireVSS-parent-731 complete"
+    ],
+    "logSha256": "d8d3cffa7aba1ff034ba1006e675ac1eefc288fac330daa77ab33fe8ede72d71"
+  },
+  "wireVSS-parent-732": {
+    "id": "gpu-f7eda464b3e1",
+    "command": "node nlu-demo/benchmarks/webmeet/scripts/context/profile33/run.mjs wireVSS 732 parent",
+    "queued": "2026-12-22T09:33:22.018Z",
+    "started": "2026-12-22T09:33:25.667Z",
+    "ended": "2026-12-22T09:39:53.790Z",
+    "exit": 0,
+    "durationMs": 388123,
+    "output": [
+      "wireVSS-parent-732 profile complete",
+      "wireVSS-parent-732 complete"
+    ],
+    "logSha256": "1a7ac45c5af9fa95d448ed299a73b9dd1b7a3a78f686c645cbc4627349cb331b"
+  },
+  "wireVSS-parent-733": {
+    "id": "gpu-9841f50582db",
+    "command": "node nlu-demo/benchmarks/webmeet/scripts/context/profile33/run.mjs wireVSS 733 parent",
+    "queued": "2026-12-22T09:33:22.196Z",
+    "started": "2026-12-22T09:33:40.632Z",
+    "ended": "2026-12-22T09:40:24.290Z",
+    "exit": 0,
+    "durationMs": 403658,
+    "output": [
+      "wireVSS-parent-733 profile complete",
+      "wireVSS-parent-733 complete"
+    ],
+    "logSha256": "4af4bb6deda1b751c002fcc576a0cc7f30208e82c2ec0d251ba2c354ccbf1003"
+  }
+}

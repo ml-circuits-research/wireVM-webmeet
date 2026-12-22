@@ -1,0 +1,134 @@
+{
+  "name": "toolVSS-joint-732",
+  "params": {
+    "mode": "toolVSS",
+    "arm": "frozen",
+    "corpus": "profile33",
+    "fit": "joint",
+    "inputCondition": "input1",
+    "context": "sum",
+    "menu": "5918b9133db8b286962ed6fdee5557ee3858254fc746c74ecd124906d144f6a4",
+    "seed": 732,
+    "parent": "toolVSS-input1-contrast-732",
+    "source": "23a94aa71fdba9df9b9bc8703fe25351c78322499d3b7104ebed948379fdfa61",
+    "order": "bc9207356fb5bfc028bb9e20eabec19bee03316587ddfc56c7894c9ca5c22666",
+    "replay": "a445d6a434420a16644f19aa05d1cd625fd623b3d47affd101a0fd478a8f3198",
+    "training": "8a37fa29be63278c71f85f16ce7d685205c9b54c666a2db645245f59b60aa424",
+    "encoder": "371bfd12f656d18e79265e9ca43202fd337ed9a6d86f9c91968d5414316eaec8",
+    "decisions": 4243,
+    "turns": 1605,
+    "active": 4243,
+    "distilled": 3087,
+    "socialWeight": 6.880952380952381,
+    "torch": "2.14.0+cu130"
+  },
+  "sha256": "6f28dfd53715a6930322c2cdd8f3035748a442cd1ecfa8fe190f2355a44d3ab6",
+  "delta": "0c709d3b2041fbdc701f5ff3947830638d83be8d847e534924da0d34837221af",
+  "roles": {
+    "codes": [],
+    "edges": 0
+  },
+  "firstBefore": {
+    "abstain": {
+      "total": 84,
+      "firstRight": 83
+    },
+    "backward": {
+      "total": 846,
+      "firstRight": 420
+    },
+    "direction": {
+      "total": 205,
+      "firstRight": 203
+    },
+    "knowledge": {
+      "total": 173,
+      "firstRight": 173
+    },
+    "node": {
+      "total": 14,
+      "firstRight": 13
+    },
+    "rehearsal": {
+      "total": 241,
+      "firstRight": 241
+    },
+    "social": {
+      "total": 42,
+      "firstRight": 0
+    }
+  },
+  "firstBeforeQuantization": {
+    "abstain": {
+      "total": 84,
+      "firstRight": 75
+    },
+    "backward": {
+      "total": 846,
+      "firstRight": 666
+    },
+    "direction": {
+      "total": 205,
+      "firstRight": 188
+    },
+    "knowledge": {
+      "total": 173,
+      "firstRight": 173
+    },
+    "node": {
+      "total": 14,
+      "firstRight": 13
+    },
+    "rehearsal": {
+      "total": 241,
+      "firstRight": 241
+    },
+    "social": {
+      "total": 42,
+      "firstRight": 34
+    }
+  },
+  "lossPerDecision": [
+    0.8881346682508459,
+    0.5460037375793069,
+    0.4742819622015015,
+    0.4449695922379895,
+    0.42239681620264063,
+    0.40805611851963824,
+    0.3992283450434743,
+    0.38103338864974584,
+    0.38701149675535923,
+    0.3829005713764014,
+    0.37393801838454566,
+    0.3728314284555704,
+    0.3742261627513846,
+    0.37010738443589397,
+    0.3668058746040654,
+    0.3688313350408054,
+    0.35735439492822846,
+    0.35910597883977896,
+    0.36781069700262214,
+    0.357741818657299,
+    0.3505046169132858,
+    0.3506572986938693,
+    0.3575282916163263,
+    0.3553337215755645,
+    0.357048218923654,
+    0.34714091796232177,
+    0.3531453303260509,
+    0.35753756854266117,
+    0.3483143408477461,
+    0.3532233497928174,
+    0.3410870776777978,
+    0.35629114008177404,
+    0.3472681801828494,
+    0.3504210973710292,
+    0.34455051265205666,
+    0.33970500920744906,
+    0.3470449633202743,
+    0.34153613134175576,
+    0.34670809653396456,
+    0.34531385087191485
+  ],
+  "fitSeconds": 16.797843314008787
+}
