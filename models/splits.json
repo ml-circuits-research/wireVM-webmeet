@@ -5,6 +5,13 @@
   "pins": "common/training/sources.json",
   "base": "sop-llm-dataset/datasets/common/assistant/editor-circuits-v1",
   "simulation": {
+    "lookup41": {
+      "unit": "All revisions, control utterances and paraphrases of a typed board plan share its parent.",
+      "train": "sop-llm-dataset/datasets/common/simulation/batches/lookup41 admitted rows only. Candidate utterances and Opus receipts alone are not labels.",
+      "development": ["tests/lineage/simulation/lookup41/cases.jsonl", "nlu-demo/benchmarks/webmeet/cases/context", "tests/lineage/simulation/lookup41/transfer.jsonl"],
+      "reserved": "worlds/diagram/editor/lookup-extension.json. Exclude all complete aliases from fitting. Exclude parents with exact normalized development text before packing.",
+      "sealed": "Reviewer only. No sealed prompts or outputs are available to the trainer."
+    },
     "mass38-39": {
       "root": "sop-llm-dataset/datasets/common/simulation/batches",
       "unit": "Whole typed parent before paraphrase, replacement or alternate query program. This assignment takes precedence over the historical backward31 default.",

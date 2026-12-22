@@ -645,3 +645,4 @@ models/profiling/interview.mjs,protocol,"[""question"",""status=status.answered"
 models/profiling/interview.mjs,protocol,"[""type=tool.profile-ask"",""args""]",Typed calls and result fields for learned interview outputs.
 models/profiling/interview.mjs,protocol,"[""session"",""decisions"",""calls"",""observations"",""response="",""changed""]",Typed calls and result fields for learned interview outputs.
 models/profiling/interview.mjs,protocol,"[""session"",""error"",""decisions"",""calls"",""observations"",""response=""]",Typed calls and result fields for learned interview outputs.
+wireVMTools/misc/acknowledgement.mjs,protocol,"[""name=acknowledgement"",""owns"",""install""]",Opt-in module declaration for the existing speech.ack constant.

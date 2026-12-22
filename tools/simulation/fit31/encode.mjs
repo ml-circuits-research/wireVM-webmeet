@@ -1,3 +1,4 @@
+import {withAcknowledgement} from '../../../wireVMTools/misc/acknowledgement.mjs'
 // Offline replay. Each substituted object is tested on a fresh transaction.
 // A legal pointer is a negative only if the executor commits a conflicting board.
 import assert from 'node:assert/strict'
@@ -19,7 +20,7 @@ import {closeReader} from '../exchanges/reader.mjs'
 
 const [condition, path] = process.argv.slice(2)
 assert(['input1','input4','input5'].includes(condition))
-const {runtime} = await openModel('wireVSS',{weights:false,observer:'typed'})
+const {runtime} = await openModel('wireVSS',{weights:false,tools:process.env.WEBMEET_ACK==='1'?withAcknowledgement:undefined,observer:'typed'})
 runtime.inputCondition = condition
 const active = await policy(runtime, 'frozen')
 const cfg = active.lib.config

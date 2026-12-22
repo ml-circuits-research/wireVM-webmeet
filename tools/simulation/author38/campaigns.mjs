@@ -1,4 +1,7 @@
 export const jobs={
+  lookup:['lookupauthor41','lookup41'],
+  compound:['compoundauthor41','lookup41'],
+  relative:['relativeauthor41','lookup41'],
   infer:['inferauthor38','infer38'],
   draw:['drawauthor38','drawPlans38'],
   fill:['drawfillauthor39','drawFill39'],
