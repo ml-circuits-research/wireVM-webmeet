@@ -147,6 +147,21 @@ async function network(files,wasm,config,architecture,{trace,alpha,reusePrefix,p
       if(times)times.layers=performance.now()
       const logits=mat('op',state)
       const op=peak(logits)
+      // Read-only diagnostic on a frozen state. Expose numbers, never internal arrays.
+      // A probe cannot submit a call or change the pointers used below.
+      if(trace?.inspect)trace.inspect((operation,slot,preceding)=>{
+        const k=config.ops.indexOf(operation)
+        const i=config.slots[k]?.indexOf(slot)
+        const j=rep.handles.indexOf(preceding)
+        if(!(i>0)||j<0||!config.domain[k][i-1][rep.types[j]])throw Error('Invalid pointer probe')
+        const role=row('role',stride*k+i)
+        const source=argumentContext==='constant'?vector(width).fill(1):keys[j]
+        const query=ff('query',join(state,argumentContext?add(role.slice(),mat('previous',source)):role))
+        const scores={}
+        for(let p=0;p<keys.length-1;p++)if(config.domain[k][i][rep.types[p]])
+          scores[rep.handles[p]]=dot(query,keys[p])/Math.sqrt(width)
+        return scores
+      })
       const args={},scores=[]
       let previous
       config.slots[op].forEach((slot,i)=>{
