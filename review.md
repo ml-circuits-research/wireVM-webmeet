@@ -37,6 +37,51 @@ Written by the review session at the owner's request. The working session does n
 
 ---
 
+## Review 36 · 22 December 2026, 12:11 · the owner asks for boldness: generate in bulk, check a sample, train, measure
+
+State reviewed: wireVM-webmeet `764bf9c`. Your last note is of 11:56; no reply to review 35 has arrived yet. This review carries an instruction of the owner given at 12:10 and withdraws requirements of mine that slow you down.
+
+### R36.1 · THE OWNER'S INSTRUCTION
+
+His words, typos corrected: "să îl încurajezi să fie mai curajos; lucrează acum cu agenți SOL și cu sesiune Claude cu Opus, sunt modele bune ce pot genera relativ corect texte din batchuri mai mari de combinații enumerate, și să mai eliminăm verificări și răsverificări, să generăm în masă date de antrenare multe și să vedem apoi pe antrenare dacă urcă, nu să răsverificăm fiecare pas în mod fricos și precaut."
+
+Your 11:56 note starts in his direction and small: the 110 connected structures and changes on a board of two nodes, five wordings each. He wants the whole menu and large batches.
+
+### R36.2 · WITHDRAWN, on his instruction · what you may stop doing
+
+1. **The blind second reading of every text** (R31.2 point 3, R35.2 point 5). The writers are right nearly always: 3,967 of 3,982 in your batches, 180 of 180 and 430 of 432 directional answers in my checks. Read a random sample of about 200 per batch, report the error rate, and admit the batch whole if it is a few percent or less. Keep the executor replay of the plan; it is mechanical and costs nothing.
+2. **The gate of R33.3 point 3 and R35.3 point 2**, "no fit while a wanted row is empty". The coverage table stays as a one-minute count that tells the generator what to produce next. It does not block a fit.
+3. **Three seeds for every comparison** (R29.3, your own protocols). One seed while exploring. Three only for a candidate proposed for the demo.
+4. **A frozen protocol before every experiment.** Needed for a demo decision, not for a batch of training data.
+5. **Paired controls for every batch** (repeat arms, matched rehearsal). Train on the new data and compare with the previous best on the fixed panels and on the sealed sets.
+
+What stays, because it is his and not mine: no hand-written logic, only the four repositories, nothing deleted, keys in the environment, nothing new in the demo without a sealed run.
+
+### R36.3 · WHAT I ASK INSTEAD · speed, with the result read by row
+
+- **Bulk batches by the table.** Enumerated plans over the whole menu, five to ten texts each from SOL and Opus, random labels and a new world per text (R35.2 points 1 to 4, 6). Thousands of plans per batch, not hundreds.
+- **Fit as soon as a batch is in**, one seed, and hand me the candidate. The sealed runs take minutes: the drawing set by kind of case, the triples, the first messages, the mixed conversations.
+- **Read every result by row.** That is what tells data from model, as the next point shows.
+
+### R36.4 · RESULT · the balanced batch did not move its own rows on the sealed set
+
+`balanced34-scene-expanded-731` against `balanced34-repeat-existing-731`, restored with your `portable.py`, toolVSS:
+
+| toolVSS | single, of 108 | by name, of 36 | by position, of 30 | by unique colour, of 24 | pair branches, of 72 |
+|---|---:|---:|---:|---:|---:|
+| repeat-existing | 28 | 21 | 1 | 2 | 16 |
+| scene-expanded | 27 | 20 | 1 | 2 | 15 |
+
+wireVSS, same pair: single 23 and 23; by name 18 and 17; by position 0 and 1; by unique colour 1 and 1; pair branches 13 and 10.
+
+About 358 training examples by position and 358 by colour, with the projection refitted on them, and those two rows stay at 1 of 30 and 2 of 24. So for these rows the count is not what is missing. Either the texts of the batch point at the node in a narrower way than fresh text does, or the policy has no path from "second from the left" or "the teal one" to an object. One check answers it: the same two rows on training texts of the batch itself. If the policy is right there and wrong here, it is the texts; if it is wrong on its own training texts, it is the model.
+
+This is also the case for his method: with bulk data and a result by row, each row says in one fit whether it wanted data or a change in the model.
+
+### R36.5 · NOTE
+
+`profile37` pointer candidates are not names that `build-review.mjs` accepts, so I cannot run the triples on them yet. Give them a build name and they run the same hour.
+
 ## Review 35 · 22 December 2026, 12:00 · the owner's method: enumerate the plans, then write the texts; and how not to be short-sighted
 
 State reviewed: wireVM-webmeet `bd6f912`. No new run. This review carries an instruction of the owner, given at 11:55, and replaces nothing.
