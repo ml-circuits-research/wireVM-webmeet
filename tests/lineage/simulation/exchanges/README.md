@@ -1,5 +1,9 @@
 # Five inputs, two policies
 
+**Reading the results.** Compare inputs 1, 5 and 4 first. Each receives the actual world. The original plan below used blank positions for inputs 2 and 3. The [amendment before those two fits](#clarification-before-fitting-inputs-2-and-3) supersedes that part of the plan. Neither network reads blanks. Only the executor and the output address mechanism have access to object slots in those two controls. The change to the argument interface limits what their comparison with input 4 can establish.
+
+For example, after a tool asks about optimism the world can carry both the question and its named axis. History carries the spoken question. In input 4 the model receives both. In input 5 it still sees the question in the world. In input 3 it has to infer the axis from the conversation. Every executor applies the predicted calls to the real state. No score or label from the next reply is in the input.
+
 This is a development experiment. Freeze the following comparisons before fitting. Use no evaluation examples, predictions or scores to select checkpoints. The previously published joint100 pair is a different training recipe.
 
 | Input | Current world | Earlier user syntax | Earlier assistant syntax | Current user syntax |
