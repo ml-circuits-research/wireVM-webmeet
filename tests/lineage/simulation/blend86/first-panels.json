@@ -1,0 +1,83 @@
+[
+  {
+    "task": "b31-blend86wireVSS",
+    "id": "gpu-a030f749f50a",
+    "state": "done",
+    "queued": "2026-12-22T22:08:23.030Z",
+    "start": "2026-12-22T22:08:39.590Z",
+    "end": "2026-12-22T22:39:31.614Z",
+    "exit": 0
+  },
+  {
+    "task": "b31-fields79blend86offarrow",
+    "id": "gpu-e13cfe65ed1d",
+    "state": "done",
+    "queued": "2026-12-22T22:40:01.185Z",
+    "start": "2026-12-22T22:40:23.085Z",
+    "end": "2026-12-22T22:42:35.008Z",
+    "exit": 0
+  },
+  {
+    "task": "b31-fields79blend86offproperties",
+    "id": "gpu-c7097138eeb5",
+    "state": "done",
+    "queued": "2026-12-22T22:40:01.268Z",
+    "start": "2026-12-22T22:40:23.099Z",
+    "end": "2026-12-22T22:42:27.382Z",
+    "exit": 0
+  },
+  {
+    "task": "b31-fields79blend86offsize",
+    "id": "gpu-bea9c33e9876",
+    "state": "done",
+    "queued": "2026-12-22T22:40:01.088Z",
+    "start": "2026-12-22T22:40:23.073Z",
+    "end": "2026-12-22T22:41:53.182Z",
+    "exit": 0
+  },
+  {
+    "task": "b31-panelblend86cases",
+    "id": "gpu-b6cad559a895",
+    "state": "done",
+    "queued": "2026-12-22T22:40:00.141Z",
+    "start": "2026-12-22T22:40:08.056Z",
+    "end": "2026-12-22T22:40:52.321Z",
+    "exit": 0
+  },
+  {
+    "task": "b31-panelblend86diagram",
+    "id": "gpu-e1f3c09fbb2a",
+    "state": "done",
+    "queued": "2026-12-22T22:40:00.350Z",
+    "start": "2026-12-22T22:40:08.064Z",
+    "end": "2026-12-22T22:43:48.423Z",
+    "exit": 0
+  },
+  {
+    "task": "b31-panelblend86knowledge",
+    "id": "gpu-aa8bf21ddfd8",
+    "state": "done",
+    "queued": "2026-12-22T22:40:00.451Z",
+    "start": "2026-12-22T22:40:08.068Z",
+    "end": "2026-12-22T22:42:34.864Z",
+    "exit": 0
+  },
+  {
+    "task": "b31-panelblend86transfer",
+    "id": "gpu-b02336f7310c",
+    "state": "done",
+    "queued": "2026-12-22T22:40:00.252Z",
+    "start": "2026-12-22T22:40:08.061Z",
+    "end": "2026-12-22T22:42:24.567Z",
+    "exit": 0
+  },
+  {
+    "task": "b31-smokeblend86wirevss-lead",
+    "id": "gpu-77ba695bf954",
+    "state": "done",
+    "queued": "2026-12-22T22:39:59.994Z",
+    "start": "2026-12-22T22:40:08.049Z",
+    "end": "2026-12-22T22:40:12.641Z",
+    "exit": 0
+  }
+]
