@@ -1,0 +1,9 @@
+# Which input address supplies a new label?
+
+Registered after seeing the original stories and the first 731 continuation. In toolVSS most openings already attempt a suitable tool, but twelve first mismatches on fourteen start with the label. The original binding projection trains on object roles. It never supervises copying a new label from a long description.
+
+Use the exact audited stories35 expanded input4 pack and the 731 full continuation of each architecture, with the same original operation, STOP and object logits. Fit an optional learned component of the argument score on slots whose gold targets are always dynamic values. Choose slots by the numeric domain and the audited address counts, never by their names at inference. Measure all public and dynamic alternatives, including addresses that could be selected but were not. The projection must not read text, inspect handles or fill missing calls.
+
+Inputs are numeric graph edges, equality and relative positions of possible value sources, structural role hashes, previous choices, and the score of the same VSS backbone. Use one small shared nonlinear scoring function with learned role features. Three layers of widths 64 and 32 and one output, fitted by softmax on the true candidate set for 20 passes, AdamW at 0.003, seed 731. Hold out no part of the development panel for tuning. Record the exact tensor, causal input digest, registration and JS verification. The archive runs in the ordinary single decision loop. This input head cannot correct an operation or STOP directly.
+
+Report the complete development panel in both histories and all 300 short commands. Compare separately to the same archive without the attachment. Compare first attempted action, first correct call and exact opening, own and prepared effects, and final outcome. Diagnostic study only. Include the observed failures even if accuracy falls. No model promotion.
