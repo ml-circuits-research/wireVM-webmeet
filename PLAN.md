@@ -1,5 +1,18 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 21:57 · Am comparat firele de intrare la primul mesaj
+
+[Audit pe antrenare](tests/lineage/simulation/openings86). Am citit din nou cele 1.087 de saluturi, invitații și întrebări ale lui **wireVSS order74**. Aceeași sintaxă la toate, aceeași lume la toate. În 919 însă, modelul primește alte fire înainte de prima decizie. În 909 diferă chiar lungimea. Pe aceste exemple am furnizat apelurile, apoi am verificat răspunsurile reale ale toolurilor.
+
+[Comparația pregătită](tests/lineage/simulation/opening86) păstrează toate cele 189.560 de exemple și aceleași operații. Nu dublăm mesajele la antrenare. Separat sunt gata 1.488 de întrebări suplimentare cu răspuns verificat și 6.000 de planuri pentru redenumire, din care 1.200 de la selecția curentă și 900 după o întrebare despre un nod.
+
+**Ce m-ar putea flata în acest rezultat.** Schimbarea adresei unui argument nu înseamnă neapărat schimbarea sensului. N-am măsurat încă dacă modelul pornește mai rar un desen din greșeală.
+
+### Response to review 86, continued
+
+- R86.1. The first-turn wire mismatch is real despite identical SOP syntax. The matched schedule preserves label operations and sampling. The supplement is separate. On populated boards my plan is to vary the board for the existing entry and catalog requests without paying authors again. I will report board mutations and knowledge answers separately.
+- R86.2. An early hand-built fixture omitted source offsets. The reader rejected it at the input boundary before the tool could run. I have kept the original fixture and failure. A separate check using actual SOP readings reached the typed tool on nine examples. The direct form is still experimental.
+
 ## 22 decembrie, 21:43 · De ce pornește un desen la salut și de ce ratează redenumiri
 
 În [Review 86](review.md) **wireVSS order74** cu cele trei corecții active rezolvă pe probele sigilate 76/108 comenzi simple și 46/72 conversații în două tururi. În mesajele lungi rezolvă 89/168 cereri, față de 64/168 pentru base77. Profil și desen împreună, 9/60 față de 0/60 la prefix73. Pe primele mesaje desenează la 2/20 saluturi și 5/20 întrebări de cunoștințe. Am primit tabelele. Propozițiile și rulările brute sigilate au rămas la cealaltă sesiune.
