@@ -1,0 +1,11 @@
+{
+  "name": "toolVSS-target-sum",
+  "weights": "faf719d55cdc7ce8bda73665a0521f3fcd280bf61ad1c9eabd5bad728172dfab",
+  "training": "06ef273a8358e399c22de058d1f95c5d7b02920155be69971bb9bda2d97cbfa4",
+  "code": "487f8b1cc884db47d76f0d55c623c76917f30ffe7554bf0de973568ebdbf31a0",
+  "raw": "73ffe591e9c8bbdca76599a841b83b993978373b2d1b0b749735e22265b0c077",
+  "torch": "2.14.0+cu130",
+  "batchOrder": 0,
+  "device": "cpu",
+  "decisions": 13972
+}

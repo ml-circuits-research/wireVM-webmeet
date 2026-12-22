@@ -1,0 +1,11 @@
+{
+  "name": "wireVSS-target-copied",
+  "weights": "a2059f09b66bc8dbc5eeb4ced48dd79dd0d71e663f7b17551d2b71ba8e5dc30f",
+  "training": "06ef273a8358e399c22de058d1f95c5d7b02920155be69971bb9bda2d97cbfa4",
+  "code": "487f8b1cc884db47d76f0d55c623c76917f30ffe7554bf0de973568ebdbf31a0",
+  "raw": "3f92b6cdfc41dd46de51ef0ebf818acd1a1f38685061c751e2ac2d143eadb47d",
+  "torch": "2.14.0+cu130",
+  "batchOrder": 0,
+  "device": "cpu",
+  "decisions": 13972
+}
