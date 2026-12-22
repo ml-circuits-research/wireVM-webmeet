@@ -5,6 +5,16 @@
   "pins": "common/training/sources.json",
   "base": "sop-llm-dataset/datasets/common/assistant/editor-circuits-v1",
   "simulation": {
+    "backward31": {
+      "split": "train",
+      "root": "sop-llm-dataset/datasets/common/simulation/batches/backward31",
+      "assignment": "Partition diagram seeds, paired branches and fictional editors together before authoring. Qwen and Opus write training requests. SOL only verifies these requests. No visible or sealed examples in this training batch."
+    },
+    "profile31": {
+      "train": "sop-llm-dataset/datasets/common/simulation/batches/profile31/manifest.json",
+      "development": "nlu-demo/benchmarks/webmeet/cases/context/profile31/manifest.json",
+      "assignment": "p31-01 to p31-07 Qwen and p31-08 to p31-14 Opus train. p31-15 to p31-20 SOL is held out for this pilot. Inherit the visitor in every branch and retry."
+    },
     "manifest": "sop-llm-dataset/datasets/common/simulation/manifest.json",
     "assignment": "Inherit the training visitor before any derivation. Disjoint development authors and visitors. No sealed data.",
     "simulation-v1": ["profile-v1"],
