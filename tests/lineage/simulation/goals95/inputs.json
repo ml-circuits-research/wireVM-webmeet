@@ -1,0 +1,33 @@
+{
+  "bins": 8193,
+  "manifest": "09f83db2d958d5ad4c34bf872ae7bdbb13544b8f0300af5c41cd4e2efd9effe8",
+  "screen": "173f2f4f9c31d8fd561d1f5771b2bddd07d96ffb24a14698b213d585385d2110",
+  "files": {
+    "models/common/encoder.mjs": "c5df834b165f8c8b4458354b643bcc1e71028bd52b6e29e0c6b23466d1b94351",
+    "tools/simulation/boundary92/features.mjs": "9d126bcd4408e2c4fda64f8424f7fe0fbba029fd78c29c9235dbc4a5cd195b1a",
+    "models/common/circuits.mjs": "ec6155cf801cf923dc20c3e8032320eed6c515e318d3283f01cf6c727f9f3700",
+    "tools/simulation/goals95/features.mjs": "170ee6e26e0e2032d0320c01f45d3b26957f2314d2b866725714f61d6875c90a",
+    "tools/simulation/goals95/collect.mjs": "56550077a194a05c202bbe457761f7b766b9fb3517c41f11b72dc4771ace23cc"
+  },
+  "examples": 40586,
+  "families": 7976,
+  "raw": "c265bffd6933f16276851ee3f3ec6d1dc3e2ac981f717df648b3e127d414a9c5",
+  "counts": {
+    "split-train": {
+      "examples": 28159,
+      "boundaries": 53789
+    },
+    "split-development": {
+      "examples": 6492,
+      "boundaries": 12184
+    },
+    "keep-train": {
+      "examples": 4722,
+      "boundaries": 5331
+    },
+    "keep-development": {
+      "examples": 1213,
+      "boundaries": 1363
+    }
+  }
+}
