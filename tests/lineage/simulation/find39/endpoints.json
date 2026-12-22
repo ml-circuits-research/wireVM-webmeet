@@ -1,0 +1,462 @@
+{
+  "corpus": "fb7cecb1afa2ad95c061c39986fb85e824119e1d4b7f2638a65b25a12fe01c59",
+  "cases": "7dbf7c9c2a4da1ef0b1a4d2bdc068d25126bdf3bf8083d943c30c58ede25f621",
+  "swaps": "30f4ac29d9b635d898462a7de5d043a5dd2d18681590dd66c89cbf2a02c28597",
+  "menu": "3d28ebd6e653fa402a98ebd0df70f3391049d240884c293cdcb724beb066e043",
+  "toolVSS": {
+    "pairs": {
+      "raw": "d14f8f3cd1470147980210d00fc941f04bed36044a1503354ffc0a91f32e8231",
+      "weights": "fe39a96fca5ab5936cbf5c2d9b6d7171614511f689001ba8e352984b470251e3",
+      "all": {
+        "n": 194,
+        "correct": 140
+      },
+      "other": {
+        "n": 154,
+        "correct": 124
+      },
+      "arrows": {
+        "n": 40,
+        "correct": 16,
+        "colourFirst": 35,
+        "nameFirst": 0,
+        "anyTwo": 0,
+        "two": 0,
+        "otherTwo": 0,
+        "both": 0,
+        "sourceFirst": 0,
+        "destinationFirst": 0,
+        "suppliedName": 0,
+        "suppliedExact": 0,
+        "cn": {
+          "n": 0,
+          "correct": 0,
+          "arrow": 0,
+          "colourRole": 0,
+          "nameRole": 0,
+          "exact": 0,
+          "reversed": 0
+        },
+        "nc": {
+          "n": 0,
+          "correct": 0,
+          "arrow": 0,
+          "colourRole": 0,
+          "nameRole": 0,
+          "exact": 0,
+          "reversed": 0
+        }
+      },
+      "colourSource": {
+        "n": 20,
+        "correct": 10,
+        "colourFirst": 18,
+        "nameFirst": 0,
+        "anyTwo": 0,
+        "two": 0,
+        "otherTwo": 0,
+        "both": 0,
+        "sourceFirst": 0,
+        "destinationFirst": 0,
+        "suppliedName": 0,
+        "suppliedExact": 0,
+        "cn": {
+          "n": 0,
+          "correct": 0,
+          "arrow": 0,
+          "colourRole": 0,
+          "nameRole": 0,
+          "exact": 0,
+          "reversed": 0
+        },
+        "nc": {
+          "n": 0,
+          "correct": 0,
+          "arrow": 0,
+          "colourRole": 0,
+          "nameRole": 0,
+          "exact": 0,
+          "reversed": 0
+        }
+      },
+      "colourDestination": {
+        "n": 20,
+        "correct": 6,
+        "colourFirst": 17,
+        "nameFirst": 0,
+        "anyTwo": 0,
+        "two": 0,
+        "otherTwo": 0,
+        "both": 0,
+        "sourceFirst": 0,
+        "destinationFirst": 0,
+        "suppliedName": 0,
+        "suppliedExact": 0,
+        "cn": {
+          "n": 0,
+          "correct": 0,
+          "arrow": 0,
+          "colourRole": 0,
+          "nameRole": 0,
+          "exact": 0,
+          "reversed": 0
+        },
+        "nc": {
+          "n": 0,
+          "correct": 0,
+          "arrow": 0,
+          "colourRole": 0,
+          "nameRole": 0,
+          "exact": 0,
+          "reversed": 0
+        }
+      }
+    },
+    "arrows": {
+      "raw": "7d56d82c2a760103b60027a3d967d235d417fbb646dea6f5132ea280ce0c1e3c",
+      "weights": "23610f1f729369eb73f5d3e959c3337245334e5ef9b8acb99f9a8681bf460a4d",
+      "all": {
+        "n": 194,
+        "correct": 124
+      },
+      "other": {
+        "n": 154,
+        "correct": 113
+      },
+      "arrows": {
+        "n": 40,
+        "correct": 11,
+        "colourFirst": 23,
+        "nameFirst": 15,
+        "anyTwo": 39,
+        "two": 39,
+        "otherTwo": 4,
+        "both": 35,
+        "sourceFirst": 33,
+        "destinationFirst": 2,
+        "suppliedName": 35,
+        "suppliedExact": 10,
+        "cn": {
+          "n": 20,
+          "correct": 9,
+          "arrow": 20,
+          "colourRole": 14,
+          "nameRole": 13,
+          "exact": 9,
+          "reversed": 2
+        },
+        "nc": {
+          "n": 15,
+          "correct": 2,
+          "arrow": 15,
+          "colourRole": 5,
+          "nameRole": 8,
+          "exact": 2,
+          "reversed": 4
+        }
+      },
+      "colourSource": {
+        "n": 20,
+        "correct": 8,
+        "colourFirst": 19,
+        "nameFirst": 0,
+        "anyTwo": 19,
+        "two": 19,
+        "otherTwo": 1,
+        "both": 18,
+        "sourceFirst": 18,
+        "destinationFirst": 0,
+        "suppliedName": 19,
+        "suppliedExact": 8,
+        "cn": {
+          "n": 18,
+          "correct": 8,
+          "arrow": 18,
+          "colourRole": 12,
+          "nameRole": 12,
+          "exact": 8,
+          "reversed": 2
+        },
+        "nc": {
+          "n": 0,
+          "correct": 0,
+          "arrow": 0,
+          "colourRole": 0,
+          "nameRole": 0,
+          "exact": 0,
+          "reversed": 0
+        }
+      },
+      "colourDestination": {
+        "n": 20,
+        "correct": 3,
+        "colourFirst": 4,
+        "nameFirst": 15,
+        "anyTwo": 20,
+        "two": 20,
+        "otherTwo": 3,
+        "both": 17,
+        "sourceFirst": 15,
+        "destinationFirst": 2,
+        "suppliedName": 16,
+        "suppliedExact": 2,
+        "cn": {
+          "n": 2,
+          "correct": 1,
+          "arrow": 2,
+          "colourRole": 2,
+          "nameRole": 1,
+          "exact": 1,
+          "reversed": 0
+        },
+        "nc": {
+          "n": 15,
+          "correct": 2,
+          "arrow": 15,
+          "colourRole": 5,
+          "nameRole": 8,
+          "exact": 2,
+          "reversed": 4
+        }
+      }
+    },
+    "changes": {
+      "gained": {
+        "all": 8,
+        "arrows": 4
+      },
+      "lost": {
+        "all": 24,
+        "arrows": 9
+      }
+    }
+  },
+  "wireVSS": {
+    "pairs": {
+      "raw": "08ccc89b5ada948db5f2acd72325f7d765f36b6489f09451409350c75b8b59c0",
+      "weights": "ab77798fd25e1716898157dc05439435a2f89899216ea5883a98d153afcc9a8b",
+      "all": {
+        "n": 194,
+        "correct": 162
+      },
+      "other": {
+        "n": 154,
+        "correct": 134
+      },
+      "arrows": {
+        "n": 40,
+        "correct": 28,
+        "colourFirst": 37,
+        "nameFirst": 1,
+        "anyTwo": 0,
+        "two": 0,
+        "otherTwo": 0,
+        "both": 0,
+        "sourceFirst": 0,
+        "destinationFirst": 0,
+        "suppliedName": 0,
+        "suppliedExact": 0,
+        "cn": {
+          "n": 0,
+          "correct": 0,
+          "arrow": 0,
+          "colourRole": 0,
+          "nameRole": 0,
+          "exact": 0,
+          "reversed": 0
+        },
+        "nc": {
+          "n": 0,
+          "correct": 0,
+          "arrow": 0,
+          "colourRole": 0,
+          "nameRole": 0,
+          "exact": 0,
+          "reversed": 0
+        }
+      },
+      "colourSource": {
+        "n": 20,
+        "correct": 13,
+        "colourFirst": 18,
+        "nameFirst": 0,
+        "anyTwo": 0,
+        "two": 0,
+        "otherTwo": 0,
+        "both": 0,
+        "sourceFirst": 0,
+        "destinationFirst": 0,
+        "suppliedName": 0,
+        "suppliedExact": 0,
+        "cn": {
+          "n": 0,
+          "correct": 0,
+          "arrow": 0,
+          "colourRole": 0,
+          "nameRole": 0,
+          "exact": 0,
+          "reversed": 0
+        },
+        "nc": {
+          "n": 0,
+          "correct": 0,
+          "arrow": 0,
+          "colourRole": 0,
+          "nameRole": 0,
+          "exact": 0,
+          "reversed": 0
+        }
+      },
+      "colourDestination": {
+        "n": 20,
+        "correct": 15,
+        "colourFirst": 19,
+        "nameFirst": 1,
+        "anyTwo": 0,
+        "two": 0,
+        "otherTwo": 0,
+        "both": 0,
+        "sourceFirst": 0,
+        "destinationFirst": 0,
+        "suppliedName": 0,
+        "suppliedExact": 0,
+        "cn": {
+          "n": 0,
+          "correct": 0,
+          "arrow": 0,
+          "colourRole": 0,
+          "nameRole": 0,
+          "exact": 0,
+          "reversed": 0
+        },
+        "nc": {
+          "n": 0,
+          "correct": 0,
+          "arrow": 0,
+          "colourRole": 0,
+          "nameRole": 0,
+          "exact": 0,
+          "reversed": 0
+        }
+      }
+    },
+    "arrows": {
+      "raw": "458e3d1fe28f09596aab093f146fb13f11e6380de9cd59102a77bf86f41b6683",
+      "weights": "0d9879ccdce30f0b78ec0a013abee6ea62b8aa15a1504c3cd6bb36d4c66cd4c8",
+      "all": {
+        "n": 194,
+        "correct": 166
+      },
+      "other": {
+        "n": 154,
+        "correct": 136
+      },
+      "arrows": {
+        "n": 40,
+        "correct": 30,
+        "colourFirst": 21,
+        "nameFirst": 19,
+        "anyTwo": 39,
+        "two": 39,
+        "otherTwo": 1,
+        "both": 38,
+        "sourceFirst": 36,
+        "destinationFirst": 2,
+        "suppliedName": 34,
+        "suppliedExact": 26,
+        "cn": {
+          "n": 19,
+          "correct": 13,
+          "arrow": 19,
+          "colourRole": 13,
+          "nameRole": 16,
+          "exact": 13,
+          "reversed": 3
+        },
+        "nc": {
+          "n": 19,
+          "correct": 17,
+          "arrow": 19,
+          "colourRole": 17,
+          "nameRole": 19,
+          "exact": 17,
+          "reversed": 0
+        }
+      },
+      "colourSource": {
+        "n": 20,
+        "correct": 14,
+        "colourFirst": 19,
+        "nameFirst": 1,
+        "anyTwo": 19,
+        "two": 19,
+        "otherTwo": 0,
+        "both": 19,
+        "sourceFirst": 18,
+        "destinationFirst": 1,
+        "suppliedName": 19,
+        "suppliedExact": 14,
+        "cn": {
+          "n": 18,
+          "correct": 13,
+          "arrow": 18,
+          "colourRole": 13,
+          "nameRole": 15,
+          "exact": 13,
+          "reversed": 3
+        },
+        "nc": {
+          "n": 1,
+          "correct": 1,
+          "arrow": 1,
+          "colourRole": 1,
+          "nameRole": 1,
+          "exact": 1,
+          "reversed": 0
+        }
+      },
+      "colourDestination": {
+        "n": 20,
+        "correct": 16,
+        "colourFirst": 2,
+        "nameFirst": 18,
+        "anyTwo": 20,
+        "two": 20,
+        "otherTwo": 1,
+        "both": 19,
+        "sourceFirst": 18,
+        "destinationFirst": 1,
+        "suppliedName": 15,
+        "suppliedExact": 12,
+        "cn": {
+          "n": 1,
+          "correct": 0,
+          "arrow": 1,
+          "colourRole": 0,
+          "nameRole": 1,
+          "exact": 0,
+          "reversed": 0
+        },
+        "nc": {
+          "n": 18,
+          "correct": 16,
+          "arrow": 18,
+          "colourRole": 16,
+          "nameRole": 18,
+          "exact": 16,
+          "reversed": 0
+        }
+      }
+    },
+    "changes": {
+      "gained": {
+        "all": 16,
+        "arrows": 8
+      },
+      "lost": {
+        "all": 12,
+        "arrows": 6
+      }
+    }
+  }
+}

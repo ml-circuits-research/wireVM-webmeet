@@ -1,0 +1,732 @@
+{
+  "wireVSS-mass38-arrows-731": {
+    "path": "stories35/controls/wireVSS-mass38-arrows-731/interruptions.jsonl",
+    "sha256": "2418106ce71d381a4dfc0822e3f5796e90074cf14164c62f49b00d873bba2d6e",
+    "weights": "0d9879ccdce30f0b78ec0a013abee6ea62b8aa15a1504c3cd6bb36d4c66cd4c8",
+    "mode": "wireVSS",
+    "all": {
+      "n": 108,
+      "outcome": {
+        "opposite": 38,
+        "correct": 46,
+        "closedEmpty": 20,
+        "readerFailed": 1,
+        "neutral": 2,
+        "otherAxisOnly": 1
+      },
+      "correct": 46,
+      "opposite": 38,
+      "neutral": 2,
+      "noAxisScore": 22,
+      "failures": 1,
+      "correctOverDecided": 0.5476190476190477,
+      "score": {
+        "2": 9,
+        "4": 70,
+        "5": 5,
+        "3": 2
+      },
+      "extraAxes": 75
+    },
+    "byDirection": {
+      "high": {
+        "n": 54,
+        "outcome": {
+          "opposite": 4,
+          "correct": 41,
+          "closedEmpty": 8,
+          "otherAxisOnly": 1
+        },
+        "correct": 41,
+        "opposite": 4,
+        "neutral": 0,
+        "noAxisScore": 9,
+        "failures": 0,
+        "correctOverDecided": 0.9111111111111111,
+        "score": {
+          "2": 4,
+          "4": 37,
+          "5": 4
+        },
+        "extraAxes": 40
+      },
+      "low": {
+        "n": 54,
+        "outcome": {
+          "closedEmpty": 12,
+          "opposite": 34,
+          "correct": 5,
+          "readerFailed": 1,
+          "neutral": 2
+        },
+        "correct": 5,
+        "opposite": 34,
+        "neutral": 2,
+        "noAxisScore": 13,
+        "failures": 1,
+        "correctOverDecided": 0.1282051282051282,
+        "score": {
+          "4": 33,
+          "2": 5,
+          "3": 2,
+          "5": 1
+        },
+        "extraAxes": 35
+      }
+    },
+    "byDomain": {
+      "business": {
+        "n": 14,
+        "outcome": {
+          "correct": 6,
+          "closedEmpty": 3,
+          "opposite": 5
+        },
+        "correct": 6,
+        "opposite": 5,
+        "neutral": 0,
+        "noAxisScore": 3,
+        "failures": 0,
+        "correctOverDecided": 0.5454545454545454,
+        "score": {
+          "4": 9,
+          "2": 1,
+          "5": 1
+        },
+        "extraAxes": 9
+      },
+      "culture": {
+        "n": 16,
+        "outcome": {
+          "correct": 7,
+          "opposite": 3,
+          "closedEmpty": 5,
+          "otherAxisOnly": 1
+        },
+        "correct": 7,
+        "opposite": 3,
+        "neutral": 0,
+        "noAxisScore": 6,
+        "failures": 0,
+        "correctOverDecided": 0.7,
+        "score": {
+          "4": 7,
+          "2": 2,
+          "5": 1
+        },
+        "extraAxes": 10
+      },
+      "interests": {
+        "n": 18,
+        "outcome": {
+          "correct": 8,
+          "closedEmpty": 4,
+          "opposite": 5,
+          "readerFailed": 1
+        },
+        "correct": 8,
+        "opposite": 5,
+        "neutral": 0,
+        "noAxisScore": 5,
+        "failures": 1,
+        "correctOverDecided": 0.6153846153846154,
+        "score": {
+          "4": 12,
+          "5": 1
+        },
+        "extraAxes": 11
+      },
+      "personality": {
+        "n": 10,
+        "outcome": {
+          "opposite": 6,
+          "closedEmpty": 1,
+          "correct": 3
+        },
+        "correct": 3,
+        "opposite": 6,
+        "neutral": 0,
+        "noAxisScore": 1,
+        "failures": 0,
+        "correctOverDecided": 0.3333333333333333,
+        "score": {
+          "2": 1,
+          "4": 8
+        },
+        "extraAxes": 8
+      },
+      "values": {
+        "n": 12,
+        "outcome": {
+          "correct": 5,
+          "opposite": 6,
+          "closedEmpty": 1
+        },
+        "correct": 5,
+        "opposite": 6,
+        "neutral": 0,
+        "noAxisScore": 1,
+        "failures": 0,
+        "correctOverDecided": 0.45454545454545453,
+        "score": {
+          "4": 10,
+          "2": 1
+        },
+        "extraAxes": 10
+      },
+      "venture": {
+        "n": 12,
+        "outcome": {
+          "correct": 7,
+          "closedEmpty": 1,
+          "opposite": 3,
+          "neutral": 1
+        },
+        "correct": 7,
+        "opposite": 3,
+        "neutral": 1,
+        "noAxisScore": 1,
+        "failures": 0,
+        "correctOverDecided": 0.7,
+        "score": {
+          "4": 8,
+          "2": 2,
+          "3": 1
+        },
+        "extraAxes": 9
+      },
+      "work": {
+        "n": 14,
+        "outcome": {
+          "correct": 5,
+          "opposite": 6,
+          "closedEmpty": 2,
+          "neutral": 1
+        },
+        "correct": 5,
+        "opposite": 6,
+        "neutral": 1,
+        "noAxisScore": 2,
+        "failures": 0,
+        "correctOverDecided": 0.45454545454545453,
+        "score": {
+          "4": 8,
+          "5": 2,
+          "2": 1,
+          "3": 1
+        },
+        "extraAxes": 10
+      },
+      "world": {
+        "n": 12,
+        "outcome": {
+          "closedEmpty": 3,
+          "correct": 5,
+          "opposite": 4
+        },
+        "correct": 5,
+        "opposite": 4,
+        "neutral": 0,
+        "noAxisScore": 3,
+        "failures": 0,
+        "correctOverDecided": 0.5555555555555556,
+        "score": {
+          "4": 8,
+          "2": 1
+        },
+        "extraAxes": 8
+      }
+    },
+    "byObjects": {
+      "3": {
+        "n": 4,
+        "outcome": {
+          "correct": 3,
+          "readerFailed": 1
+        },
+        "correct": 3,
+        "opposite": 0,
+        "neutral": 0,
+        "noAxisScore": 1,
+        "failures": 1,
+        "correctOverDecided": 1.0,
+        "score": {
+          "4": 3
+        },
+        "extraAxes": 3
+      },
+      "4": {
+        "n": 3,
+        "outcome": {
+          "closedEmpty": 2,
+          "neutral": 1
+        },
+        "correct": 0,
+        "opposite": 0,
+        "neutral": 1,
+        "noAxisScore": 2,
+        "failures": 0,
+        "correctOverDecided": null,
+        "score": {
+          "3": 1
+        },
+        "extraAxes": 1
+      },
+      "5": {
+        "n": 70,
+        "outcome": {
+          "opposite": 27,
+          "closedEmpty": 12,
+          "correct": 29,
+          "neutral": 1,
+          "otherAxisOnly": 1
+        },
+        "correct": 29,
+        "opposite": 27,
+        "neutral": 1,
+        "noAxisScore": 13,
+        "failures": 0,
+        "correctOverDecided": 0.5178571428571429,
+        "score": {
+          "2": 7,
+          "4": 46,
+          "5": 3,
+          "3": 1
+        },
+        "extraAxes": 49
+      },
+      "6": {
+        "n": 15,
+        "outcome": {
+          "correct": 5,
+          "opposite": 8,
+          "closedEmpty": 2
+        },
+        "correct": 5,
+        "opposite": 8,
+        "neutral": 0,
+        "noAxisScore": 2,
+        "failures": 0,
+        "correctOverDecided": 0.38461538461538464,
+        "score": {
+          "4": 9,
+          "5": 2,
+          "2": 2
+        },
+        "extraAxes": 11
+      },
+      "8": {
+        "n": 16,
+        "outcome": {
+          "correct": 9,
+          "opposite": 3,
+          "closedEmpty": 4
+        },
+        "correct": 9,
+        "opposite": 3,
+        "neutral": 0,
+        "noAxisScore": 4,
+        "failures": 0,
+        "correctOverDecided": 0.75,
+        "score": {
+          "4": 12
+        },
+        "extraAxes": 11
+      }
+    },
+    "drawingsRejected": 0,
+    "byAxisPair": {
+      "other": 9,
+      "sameNumber": 18,
+      "missing": 22,
+      "bothRight": 5
+    },
+    "syntaxQuartiles": {
+      "readable": [
+        22.0,
+        24.0,
+        27.5
+      ],
+      "closedEmpty": [
+        21.0,
+        23.5,
+        26.25
+      ],
+      "anyScore": [
+        22.0,
+        25.0,
+        28.0
+      ]
+    }
+  },
+  "toolVSS-mass38-arrows-731": {
+    "path": "stories35/controls/toolVSS-mass38-arrows-731/interruptions.jsonl",
+    "sha256": "057c5f966d9667f0abdb49066407acd9afa384ba4c9124f4d8cd2b68567772be",
+    "weights": "23610f1f729369eb73f5d3e959c3337245334e5ef9b8acb99f9a8681bf460a4d",
+    "mode": "toolVSS",
+    "all": {
+      "n": 108,
+      "outcome": {
+        "correct": 49,
+        "closedEmpty": 32,
+        "opposite": 24,
+        "neutral": 1,
+        "stillOpen": 1,
+        "readerFailed": 1
+      },
+      "correct": 49,
+      "opposite": 24,
+      "neutral": 1,
+      "noAxisScore": 34,
+      "failures": 1,
+      "correctOverDecided": 0.6712328767123288,
+      "score": {
+        "4": 47,
+        "1": 11,
+        "3": 1,
+        "2": 13,
+        "5": 2
+      },
+      "extraAxes": 54
+    },
+    "byDirection": {
+      "high": {
+        "n": 54,
+        "outcome": {
+          "correct": 30,
+          "closedEmpty": 17,
+          "opposite": 5,
+          "neutral": 1,
+          "stillOpen": 1
+        },
+        "correct": 30,
+        "opposite": 5,
+        "neutral": 1,
+        "noAxisScore": 18,
+        "failures": 0,
+        "correctOverDecided": 0.8571428571428571,
+        "score": {
+          "4": 29,
+          "1": 4,
+          "3": 1,
+          "2": 1,
+          "5": 1
+        },
+        "extraAxes": 27
+      },
+      "low": {
+        "n": 54,
+        "outcome": {
+          "closedEmpty": 15,
+          "opposite": 19,
+          "correct": 19,
+          "readerFailed": 1
+        },
+        "correct": 19,
+        "opposite": 19,
+        "neutral": 0,
+        "noAxisScore": 16,
+        "failures": 1,
+        "correctOverDecided": 0.5,
+        "score": {
+          "4": 18,
+          "1": 7,
+          "2": 12,
+          "5": 1
+        },
+        "extraAxes": 27
+      }
+    },
+    "byDomain": {
+      "business": {
+        "n": 14,
+        "outcome": {
+          "correct": 7,
+          "closedEmpty": 5,
+          "opposite": 2
+        },
+        "correct": 7,
+        "opposite": 2,
+        "neutral": 0,
+        "noAxisScore": 5,
+        "failures": 0,
+        "correctOverDecided": 0.7777777777777778,
+        "score": {
+          "4": 7,
+          "2": 2
+        },
+        "extraAxes": 5
+      },
+      "culture": {
+        "n": 16,
+        "outcome": {
+          "correct": 7,
+          "closedEmpty": 4,
+          "opposite": 5
+        },
+        "correct": 7,
+        "opposite": 5,
+        "neutral": 0,
+        "noAxisScore": 4,
+        "failures": 0,
+        "correctOverDecided": 0.5833333333333334,
+        "score": {
+          "4": 7,
+          "1": 3,
+          "2": 2
+        },
+        "extraAxes": 10
+      },
+      "interests": {
+        "n": 18,
+        "outcome": {
+          "correct": 6,
+          "closedEmpty": 7,
+          "neutral": 1,
+          "opposite": 3,
+          "readerFailed": 1
+        },
+        "correct": 6,
+        "opposite": 3,
+        "neutral": 1,
+        "noAxisScore": 8,
+        "failures": 1,
+        "correctOverDecided": 0.6666666666666666,
+        "score": {
+          "4": 6,
+          "3": 1,
+          "2": 2,
+          "1": 1
+        },
+        "extraAxes": 5
+      },
+      "personality": {
+        "n": 10,
+        "outcome": {
+          "correct": 4,
+          "closedEmpty": 3,
+          "opposite": 3
+        },
+        "correct": 4,
+        "opposite": 3,
+        "neutral": 0,
+        "noAxisScore": 3,
+        "failures": 0,
+        "correctOverDecided": 0.5714285714285714,
+        "score": {
+          "4": 4,
+          "2": 1,
+          "1": 2
+        },
+        "extraAxes": 7
+      },
+      "values": {
+        "n": 12,
+        "outcome": {
+          "opposite": 3,
+          "closedEmpty": 6,
+          "correct": 3
+        },
+        "correct": 3,
+        "opposite": 3,
+        "neutral": 0,
+        "noAxisScore": 6,
+        "failures": 0,
+        "correctOverDecided": 0.5,
+        "score": {
+          "1": 1,
+          "4": 4,
+          "2": 1
+        },
+        "extraAxes": 5
+      },
+      "venture": {
+        "n": 12,
+        "outcome": {
+          "correct": 9,
+          "closedEmpty": 1,
+          "opposite": 2
+        },
+        "correct": 9,
+        "opposite": 2,
+        "neutral": 0,
+        "noAxisScore": 1,
+        "failures": 0,
+        "correctOverDecided": 0.8181818181818182,
+        "score": {
+          "4": 7,
+          "1": 2,
+          "2": 2
+        },
+        "extraAxes": 8
+      },
+      "work": {
+        "n": 14,
+        "outcome": {
+          "correct": 7,
+          "opposite": 4,
+          "closedEmpty": 2,
+          "stillOpen": 1
+        },
+        "correct": 7,
+        "opposite": 4,
+        "neutral": 0,
+        "noAxisScore": 3,
+        "failures": 0,
+        "correctOverDecided": 0.6363636363636364,
+        "score": {
+          "4": 7,
+          "2": 1,
+          "1": 1,
+          "5": 2
+        },
+        "extraAxes": 8
+      },
+      "world": {
+        "n": 12,
+        "outcome": {
+          "closedEmpty": 4,
+          "correct": 6,
+          "opposite": 2
+        },
+        "correct": 6,
+        "opposite": 2,
+        "neutral": 0,
+        "noAxisScore": 4,
+        "failures": 0,
+        "correctOverDecided": 0.75,
+        "score": {
+          "2": 2,
+          "4": 5,
+          "1": 1
+        },
+        "extraAxes": 6
+      }
+    },
+    "byObjects": {
+      "3": {
+        "n": 4,
+        "outcome": {
+          "correct": 2,
+          "readerFailed": 1,
+          "closedEmpty": 1
+        },
+        "correct": 2,
+        "opposite": 0,
+        "neutral": 0,
+        "noAxisScore": 2,
+        "failures": 1,
+        "correctOverDecided": 1.0,
+        "score": {
+          "4": 2
+        },
+        "extraAxes": 1
+      },
+      "4": {
+        "n": 3,
+        "outcome": {
+          "opposite": 1,
+          "closedEmpty": 1,
+          "correct": 1
+        },
+        "correct": 1,
+        "opposite": 1,
+        "neutral": 0,
+        "noAxisScore": 1,
+        "failures": 0,
+        "correctOverDecided": 0.5,
+        "score": {
+          "1": 2
+        },
+        "extraAxes": 2
+      },
+      "5": {
+        "n": 70,
+        "outcome": {
+          "correct": 30,
+          "closedEmpty": 24,
+          "neutral": 1,
+          "opposite": 14,
+          "stillOpen": 1
+        },
+        "correct": 30,
+        "opposite": 14,
+        "neutral": 1,
+        "noAxisScore": 25,
+        "failures": 0,
+        "correctOverDecided": 0.6818181818181818,
+        "score": {
+          "4": 29,
+          "3": 1,
+          "1": 4,
+          "2": 9,
+          "5": 2
+        },
+        "extraAxes": 28
+      },
+      "6": {
+        "n": 15,
+        "outcome": {
+          "correct": 6,
+          "opposite": 5,
+          "closedEmpty": 4
+        },
+        "correct": 6,
+        "opposite": 5,
+        "neutral": 0,
+        "noAxisScore": 4,
+        "failures": 0,
+        "correctOverDecided": 0.5454545454545454,
+        "score": {
+          "4": 9,
+          "2": 2
+        },
+        "extraAxes": 10
+      },
+      "8": {
+        "n": 16,
+        "outcome": {
+          "opposite": 4,
+          "correct": 10,
+          "closedEmpty": 2
+        },
+        "correct": 10,
+        "opposite": 4,
+        "neutral": 0,
+        "noAxisScore": 2,
+        "failures": 0,
+        "correctOverDecided": 0.7142857142857143,
+        "score": {
+          "1": 5,
+          "4": 7,
+          "2": 2
+        },
+        "extraAxes": 13
+      }
+    },
+    "drawingsRejected": 2,
+    "byAxisPair": {
+      "sameNumber": 13,
+      "missing": 27,
+      "bothRight": 10,
+      "other": 4
+    },
+    "syntaxQuartiles": {
+      "readable": [
+        22.0,
+        24.0,
+        27.5
+      ],
+      "closedEmpty": [
+        19.0,
+        22.0,
+        24.0
+      ],
+      "anyScore": [
+        23.0,
+        25.0,
+        29.0
+      ]
+    }
+  }
+}

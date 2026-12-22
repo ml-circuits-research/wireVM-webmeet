@@ -13,19 +13,26 @@ output=base/'mass38'
 seed=731
 common=['exchanges-v1','stories35/scene','mass38/balanced34','mass38/drawPlans38','mass38/factsPlans38','conversationPlans38/knowledge']
 more=['conversationPlans38/'+n for n in ('observeFast','infer','flows','supplement')]
-arrow_control={'arrowbase':'querybase','arrowquery':'query','arrows':'pairs'}
-arrow_sources={'mass38/find39':'mass38/arrow39-balanced','mass38/freshSearch39':'mass38/arrow39-fresh'}
+control_stage={prefix+suffix:baseline for prefix in ('arrow','name') for suffix,baseline in
+               [('base','querybase'),('query','query'),('s','pairs')]}
+def matched_family(stage):
+    return 'name' if stage.startswith('name') else 'arrow'
+
+def replacements(stage):
+    prefix='mass38/'+matched_family(stage)+'39-'
+    return {'mass38/find39':prefix+'balanced','mass38/freshSearch39':prefix+'fresh'}
+
 
 def matched_sources(mode,stage):
-    control=arrow_control[stage]
+    control=control_stage[stage]
     path=output/f'{mode}-mass38-{control}-{seed}'
     meta=f.read(path.with_suffix('.json'))
     assert meta['sha256']==f.digest(path.with_suffix('.zip'))
-    ledger=f.read(f.ROOT/'tests/lineage/simulation/find39/arrow-replay.json')
+    ledger=f.read(f.ROOT/'tests/lineage/simulation/find39'/(matched_family(stage)+'-replay.json'))
     assert ledger['menu']==meta['params']['menu']
     sources=[]
     for key,prior in meta['coverage'].items():
-        target=arrow_sources.get(key,key)
+        target=replacements(stage).get(key,key)
         data=f.read(base/target/'input4.json')
         if key==target:
             assert data['trace']==prior['trace']
@@ -36,22 +43,22 @@ def matched_sources(mode,stage):
     return sources,meta
 
 def main(mode,stage,extra):
-    assert mode in ('toolVSS','wireVSS') and stage in ('initial','joint','find','querybase','query','pilot','pairs',*arrow_control)
+    assert mode in ('toolVSS','wireVSS') and stage in ('initial','joint','find','querybase','query','pilot','pairs',*control_stage)
     torch.set_num_threads(2)
     torch.manual_seed(seed)
     context='copied' if mode=='wireVSS' else 'sum'
     parent=f.ROOT/f'models/{mode}/weights/candidates/exchanges-v1/{mode}-input4-{context}.zip'
-    first=stage in ('initial','querybase','arrowbase')
+    first=stage in ('initial','querybase','arrowbase','namebase')
     if not first:
         prior={'joint':'initial','find':'initial','query':'querybase','pilot':'joint','pairs':'query',
-               'arrowquery':'arrowbase','arrows':'arrowquery'}[stage]
+               'arrowquery':'arrowbase','arrows':'arrowquery','namequery':'namebase','names':'namequery'}[stage]
         parent=output/f'{mode}-mass38-{prior}-731.zip'
     assert f.digest(parent)==f.read(parent.with_suffix('.json'))['sha256']
     info,state=f.unpack(parent)
     dest=output/f'{mode}-mass38-{stage}-{seed}.zip'
     assert not dest.exists()
     sources=common+([] if first else more)+extra
-    if stage in arrow_control:
+    if stage in control_stage:
         assert not extra
         sources,control=matched_sources(mode,stage)
         if first:assert f.digest(parent)==control['params']['source']
@@ -69,8 +76,8 @@ def main(mode,stage,extra):
     for name in sources:
         prefix=base/name/'input4'
         b,m,mask=f.data(prefix,info)
-        if stage in arrow_control:
-            original=next((k for k,v in arrow_sources.items() if v==name),name)
+        if stage in control_stage:
+            original=next((k for k,v in replacements(stage).items() if v==name),name)
             assert len(b.actions)==control['coverage'][original]['rows']
         menu=m['menu']
         assert menu['dataset']==info['dataset']
@@ -122,7 +129,7 @@ def main(mode,stage,extra):
         print(log[-1],flush=True)
     params=dict(source=f.digest(parent),menu=info['dataset'],arm='frozen',context=info['context'],corpus='mass38-'+stage,
                 seed=seed,schedule=schedule,inputCondition='input4',passes=passes,lr=.00015,steps=len(plan))
-    if stage in arrow_control:
+    if stage in control_stage:
         for k in ('seed','passes','lr','steps','context','inputCondition'):
             assert params[k]==control['params'][k]
         params['matchedControl']=control['sha256']
