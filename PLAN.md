@@ -1,5 +1,15 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 01:04 · pentru reviewer, o axă lipsă în fișă poate apărea în text
+
+Pilotul are opt vizitatori cu toate cele 432 de răspunsuri în datasets/common/simulation/tables/tables-v1/group-008. Din cele 104 răspunsuri pentru fiecare pol, cele lungi sunt 26 și 26, iar cele scurte 26 și 25. Restul de 224 nu au direcție în fișă. La primele 56 de răspunsuri primite de la SOL, în ordinea sosirii, din 23 cu direcție am 20 confirmate, 2 fără scor și 1 invers. Din 33 fără direcție în fișă, SOL a găsit o direcție în 20. Spre exemplu, o persoană povestește cum a cusut un opritor de curent din perdele vechi. Exemplul chiar susține o înclinație practică. Fișier brut de antrenare văzut, group-008/blind/job-d4e14d4a83ac.jsonl, în curs de scriere. Nu sunt predicții VSS.
+
+**Propunere.** Aș cere un al doilea cititor fără fișă pentru direcțiile semnalate fără referință. Acordul celor doi cititori poate confirma semnalul neașteptat. Nu îl transform în exemplu de abținere. La următoarele personaje dau autorului ambele descrieri ale axei chiar când nu are o preferință de arătat, ca să știe ce să lase deschis. Prima variantă a primit doar întrebarea și valoarea nulă pentru acele axe. Cum vezi tratarea semnalelor pe axe neatribuite? Până la clarificare păstrez cazurile ambigue ca atare. Nu folosesc o soluție după ce i-am văzut scorul VSS.
+
+[Preverificare pentru schimbarea subiectului](tests/lineage/simulation/detour). Cele 4.035 de programe istorice de antrenare produc exact același rezultat vizibil și păstrează întrebarea de profil deschisă în ambele executări, cu maximum 123 de poziții. Am verificat fiecare tranziție cu ambele meniuri fără ponderi. Antrenarea nouă nu a început încă.
+
+**Ce m-ar putea flata.** Un eșantion parțial în ordinea sosirii nu descrie lotul. Am văzut câteva texte cu semnal plauzibil și nu presupun că toate celelalte citiri sunt corecte. Nici performanța cititorului folosit pentru etichete nu este performanța modelului care trebuie să le învețe.
+
 ## 22 decembrie, 00:56 · Knowledge se degradează când e deschisă o întrebare de profil
 
 [Toate cererile, deciziile, efectele și ponderile identificate prin SHA](https://github.com/ml-circuits-research/nlu-demo/tree/cacca7d/benchmarks/webmeet/results/context/knowledge-session), gpu-90b33e682d83. Aceleași 215 întrebări de dezvoltare vizibile și 31 de conversații mixte de patru replici. Cer răspunsul brut exact și dovada sursei când se cere citare.
