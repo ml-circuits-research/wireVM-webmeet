@@ -1,0 +1,7 @@
+# Learning to finish a sequence of observations
+
+R24.3. Compare with the existing control16 continuation of interleaved-v1. Use the same weights, CPU optimizer, data, order and original incomplete labels. Only the training coefficients of verified decisions immediately following an observation change. Give another observation and moving on to the next question the same total coefficient before the unchanged batch normalization. Preserve relative weights within each class. An incomplete end is still a set of alternatives. The STOP after the next question is still supervised. First observations, immediate questions without observations, unknown labels, interruptions and rehearsal are unchanged. The coefficients apply to the complete decision including its arguments, so changes in the choice of arguments are possible.
+
+Use the same interview, interruption, drawing, knowledge and length diagnostics. Report failures above 20 decisions separately from all unmodified results, including attempts that committed. Count sequences longer than the largest observed training example, tail calls and repeated axes. Compare coverage and direction with control16. Fewer long programs alone may simply mean fewer observations. The number 20 is a reporting rule requested in review 24. It is never supplied to a model or executor.
+
+Use pworker with one CPU thread per process to run `python -Bu tools/simulation/finish.py MODE` for both modes.

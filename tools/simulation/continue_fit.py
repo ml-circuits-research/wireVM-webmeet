@@ -9,11 +9,12 @@ from mixed import load, order, OBSERVE
 import unused_axes
 
 
-def train(mode, ledger, prepare):
+def train(mode, ledger, prepare, *, continuation=None):
     torch.set_num_threads(1)
     torch.set_num_interop_threads(1)
     suffix = "sum" if mode == "toolVSS" else "copied"
-    folder = ROOT/"runs/abstain-v1"
+    family, arm_name = continuation or ("abstain-v1","abstain16")
+    folder = ROOT/"runs"/family
     folder.mkdir(exist_ok=True,parents=True)
     source = ROOT/"models"/mode/"weights/candidates/interleaved-v1"/(mode+"-interleaved-"+suffix+".zip")
     info,state = unpack(source)
@@ -36,7 +37,16 @@ def train(mode, ledger, prepare):
     op_mask = torch.from_numpy(mask)
     batches = Batches(menu,arrays,"cpu",4)
     assert batches.lens.max() == manifest["maxPositions"]
-    for arm, scales, restrictions in [("control16",original,prior), ("abstain16",revised,extra)]:
+    variants = [(arm_name,revised,extra)]
+    if continuation is None:
+        variants.insert(0,("control16",original,prior))
+    else:
+        base = ROOT/"models"/mode/"weights/candidates/abstain-v1"/(mode+"-control16-"+suffix+".json")
+        control = json.loads(base.read_bytes())["params"]
+        assert control["source"] == source_sha
+        assert control["order"] == hashlib.sha256(sequence.tobytes()).hexdigest()
+        assert control["lossWeights"] == hashlib.sha256(original.tobytes()).hexdigest()
+    for arm, scales, restrictions in variants:
         torch.manual_seed(731)
         name = mode+"-"+arm+"-"+suffix
         path = folder/(name+".zip")
@@ -44,7 +54,7 @@ def train(mode, ledger, prepare):
         meta = dict(corpus=arm,arm="frozen",source=source_sha,context=suffix,seed=731,passes=1,
                     menu=menu["dataset"],interviewTurns=turns,totalTurns=manifest["totalTurns"],
                     lr=manifest["lr"],tableShas=tables,interruptDigest=manifest["interruptDigest"],
-                    supervision=details if arm=="abstain16" else None,device="cpu",torch=torch.__version__,
+                    supervision=details if arm==arm_name else None,device="cpu",torch=torch.__version__,
                     order=hashlib.sha256(sequence.tobytes()).hexdigest(),
                     ledger=digest(ROOT/"tests/lineage/simulation/abstention.json"),
                     lossWeights=hashlib.sha256(scales.tobytes()).hexdigest())
