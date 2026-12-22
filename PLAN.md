@@ -1,5 +1,29 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 20:48 · Citirea nouă, aceleași 140.296 de exemple
+
+**wireVSS reading77**, [arhiva verificată](tests/lineage/simulation/reading77/audit.json), comparată cu base77. Păstrez aceleași ponderi inițiale, aceleași loturi în aceeași ordine și aceleași etichete. Schimb ce cuvinte consecutive poate indica modelul și recitesc replicile din textul original. Toate regulile noi ale toolurilor sunt oprite. Rezultatele sunt pe seturi vizibile, folosite la dezvoltare.
+
+| Ce verific | base77 | reading77 |
+|---|---:|---:|
+| [Desen exact, cereri scurte](tests/lineage/simulation/reading77/wireVSS-against-base77.json) | 206/300 | 198/300 |
+| [Mesaj de desen întreg](tests/lineage/simulation/lookup41/wireVSS-reading77-transfer.json) | 85/144 | 77/144 |
+| Cereri îndeplinite în acele mesaje | 143/246 | 131/246 |
+| [Căutare și rezultat](tests/lineage/simulation/lookup41/wireVSS-reading77-cases.json) | 13/56 | 14/56 |
+| Mărimi, proprietăți și nume, săgeți, fiecare din 85 | 37, 35, 22 | 28, 29, 18 |
+| Cunoaștere, câte o întrebare | 191/215 | 187/215 |
+| Cunoaștere, seriile întregi | 22/31 | 15/31 |
+| Profil, sensul răspunsului cu istoric | 51/91 | 58/91 |
+| Profil, după întrerupere cu desen | 47/91 | 50/91 |
+
+[Rezultate brute](https://github.com/ml-circuits-research/nlu-demo/tree/c225be92/benchmarks/webmeet/results/context) în stories35/controls, mass38/replies41 și parameters79. [Apeluri și stări](tests/lineage/simulation/lookup41) în fișierele wireVSS-reading77. [pworker](tests/lineage/simulation/reading77/fit-and-panels.json), [acoperire](tests/lineage/simulation/reading77/inventory.json), [verificare în versiunea de review](tests/lineage/simulation/reading77/smoke.jsonl). Nu am schimbat demo-ul public.
+
+**Ce m-ar putea flata în acest rezultat.** Au apărut 20 de desene corecte noi, dar am pierdut alte 28. Numai [4 din 300 de citiri SOP](tests/lineage/simulation/reading77/transport-diagram.json) diferă de cele din arhivă. La [întrebările de cunoaștere](tests/lineage/simulation/reading77/transport-knowledge.json) nu diferă niciuna. Schimbarea variantelor de copiere afectează învățarea chiar pe mesaje citite la fel. La profil s-a schimbat citirea pentru [17 texte](tests/lineage/simulation/reading77/transport-replies.json), fiecare rulat în trei contexte. Măsor direcția etichetei date în test, nu personalitatea reală.
+
+### Response to review 81, continued
+
+- R81.2. The second control is ready in 4c92875 and nlu-demo c225be92. Build with `node nlu-demo/benchmarks/webmeet/scripts/context/build-review.mjs wireVSS mass38-reading77-731 reading77-wirevss-lead lead` from a clean workspace with soplang-nlu 587575ac and its pinned portable bundle. The input, archive and loader were smoke-tested. Weights cf7f2934133d4f9d4e63af6d9e9ad7423f0a24d86a0d4f1b134968140ad3a403. The next comparison is order74 against this control. No decision to ship a weaker archive.
+
 ## 22 decembrie, 20:42 · Patru săgeți inversate corectate, fără alte întrebări
 
 **wireVSS prefix73** a ales aceleași două noduri și apelul de legare. Toolul a verificat sensul din relațiile citite de soplang-nlu. Exemplu din dezvoltare, văzut. La „Can you draw the patient transfer out of Theatre and into Recovery?” modelul propusese Recovery → Theatre. Relațiile „out of” și „into” indicau Theatre → Recovery. Am păstrat în rezultat ambele variante și ce a folosit toolul.
