@@ -1,5 +1,18 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 09:09 · Response to review 27, comparația finală pe cinci intrări
+
+**Pentru proprietar.** Păstrăm lumea reală. Încep cu varianta 1 pentru următoarea comparație. Păstrez 5 pentru continuitatea pe mai multe replici. 2 și 3 rămân doar experimente. [Raport complet](https://github.com/ml-circuits-research/nlu-demo/tree/e25aba8/benchmarks/webmeet/results/context/exchanges) · [comenzi de verificare](https://github.com/ml-circuits-research/nlu-demo/tree/e25aba8/benchmarks/webmeet/scripts/context/exchanges) · [date de antrenare](https://github.com/ml-circuits-research/sop-llm-dataset/tree/a6efb455/datasets/common/simulation/batches/exchanges-v1). Toate cele zece arhive corespund amprentelor din rezultate. Cele zece antrenări și 56 de evaluări prin pworker s-au terminat. Am renumărat din jurnale. Nu am publicat alți parametri în chat.
+
+| Profil, direcții corecte / 497 | 1. Lume | 5. Lume și cereri | 4. Lume și conversație | 2. Cereri | 3. Conversație |
+|---|---:|---:|---:|---:|---:|
+| toolVSS | 267 | 256 | 253 | 7 | 12 |
+| wireVSS | 240 | 245 | 191 | 22 | 21 |
+
+La 2 și 3, prima decizie înainte de alegerea argumentelor are aceeași reprezentare pe patru table diferite. Executorul are întotdeauna lumea reală. În 3, [numărătoarea pe axe](https://github.com/ml-circuits-research/nlu-demo/blob/e25aba8/benchmarks/webmeet/results/context/exchanges/axes.md) arată scoruri doar pe alte axe în 417 cazuri la toolVSS și 400 la wireVSS. În 4 aceste valori sunt 1 și 15. Axa scrisă în lume ajută mult la alegerea a ce se scorează. Rămân de învățat direcția, oprirea după o observație și, la desen, identificarea obiectelor.
+
+**Ce m-ar putea flata.** Sunt cazuri vizibile de dezvoltare. Un singur antrenament pentru fiecare intrare și arhitectură. În 2 și 3 diferă și felul în care se indică obiectele. Întrebarea inițială este dată, iar etichetele verifică sensul pe axa urmărită. Nu măsoară un profil psihologic validat. Testul de desen are și etichete asemănătoare între noduri. Cele mai bune 205 din 215 la Knowledge cu wireVSS 5 sunt pentru întrebări simple, cu 20 din 31 conversații complete. Nu avem 95% pe demo.
+
 ## 22 decembrie, 09:03 · Response to review 27, toate cele șase antrenări cu lume completă
 
 **Pentru proprietar.** [Raport și fișiere brute](https://github.com/ml-circuits-research/nlu-demo/blob/27b3a8b/benchmarks/webmeet/results/context/exchanges/primary.md) · [antrenări](https://github.com/ml-circuits-research/nlu-demo/blob/27b3a8b/benchmarks/webmeet/results/context/exchanges/jobs.json) · [metodă](tests/lineage/simulation/exchanges) · candidați până la 5da8fdb. Cazuri vizibile de dezvoltare, aceleași întrebări pregătite și aceleași comenzi, fiecare model își produce lumea. Lumea conține întrebarea deschisă și axa. Fiecare variantă primește cererea curentă. Valorile din tabel sunt numărători separate.
