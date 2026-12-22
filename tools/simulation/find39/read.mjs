@@ -8,17 +8,19 @@ import {openModel} from '../../../models/common/release.mjs'
 import {sentences} from '../../../models/common/training/translate.mjs'
 import {request} from '../../../wireVMTools/common/inference.mjs'
 import {wireTarget} from '../../../wireVMTools/common/policy-contract.mjs'
-import {get,all} from '../../../wireVMTools/common/wires.mjs'
+import {get,all,perception} from '../../../wireVMTools/common/wires.mjs'
 import {start} from '../../../wireVMTools/diagram/scene.mjs'
-import {digest,file,load} from '../backward31/core.mjs'
+import {digest,file,load,literal} from '../backward31/core.mjs'
 import {readReply,readerHash,closeReader} from '../exchanges/reader.mjs'
 import {answer} from '../author38/result.mjs'
 import {policy} from '../arms.mjs'
 import {publish,text,lines} from '../drawPlans38/pool.mjs'
 
-const lineage=new URL('../../../tests/lineage/simulation/find39/',import.meta.url)
-const root=new URL('../../../runs/find39/',import.meta.url)
-const campaign='findauthor39',parent='subscription/'+campaign+'/'
+const study=process.env.DRAW_TEXT_STUDY??'find39'
+assert(['find39','rename39'].includes(study))
+const lineage=new URL('../../../tests/lineage/simulation/'+study+'/',import.meta.url)
+const root=new URL('../../../runs/'+study+'/',import.meta.url)
+const campaign=study==='find39'?'findauthor39':'renameauthor39',parent='subscription/'+campaign+'/'
 const plans=gunzipSync(readFileSync(new URL('fresh-witnesses.jsonl.gz',lineage))).toString()
 const summary=JSON.parse(readFileSync(new URL('fresh.json',lineage),'utf8'))
 assert.equal(summary.witnesses,digest(plans))
@@ -82,7 +84,19 @@ async function replay(p){
     row.say=item.say.trim()
     try{row.syntax=await readReply(row.say)}catch(e){row.error=e.message;continue}
     const syntax=sentences(row.syntax)
+    if(study==='rename39'){
+      // Count pointer availability for the assigned name and its component
+      // words. Only the full pointer from the original plan can be executed.
+      const inputs=perception(active.host,syntax,0)
+      const byId=new Map(inputs.map(w=>[w.id,w]))
+      const pointer=byId.get(w.calls[0].args.name)
+      const source=pointer&&byId.get(get(pointer,'source'))
+      assert.equal(literal(w.newName),w.calls[0].args.name)
+      row.names={whole:!!pointer,parts:w.newName.split(' ').map(part=>byId.has(literal(part))),
+        source:source?.type}
+    }
     row.direct=await run(w,syntax,w.calls)
+    if(study==='rename39'&&row.direct.after)assert(row.names.whole)
     if(w.search)row.search=await run(w,syntax,w.search)
     if(row.search?.after)assert.equal(row.search.after,row.direct.after)
   }
