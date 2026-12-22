@@ -6,6 +6,7 @@ import {encodeCircuit,constantFeatures,bundle} from './encoder.mjs'
 import {unpack} from './archive.mjs'
 import {messages} from './propagation.mjs'
 import {space} from './space.mjs'
+import {argumentProjection,inputRoles,valueRoles} from './binding.mjs'
 import {vector,add,join,dot,tensorsFor} from './tensors.mjs'
 
 // An appended call can affect earlier wires through inverse edges. The
@@ -84,6 +85,8 @@ async function network(files,wasm,config,architecture,{trace,alpha,reusePrefix,p
     return {x:embed(z[encoding],prefix),edges:encoding==='linked'?z.edges:[]}
   })()
   const base=constantFeatures(config)
+  const project=argumentProjection(files,config)
+  const publicRoles=project&&base.map(valueRoles)
   const items=base.map(f=>convert(f))
   const questionItems=alternate?base.map(f=>convert(f,'profile_')):null
   const questionKeys=questionItems?.map(r=>mat('keys',r.x))
@@ -106,7 +109,8 @@ async function network(files,wasm,config,architecture,{trace,alpha,reusePrefix,p
     return result
   }
   return {mode,interviewFeatures,mat,begin(){
-    let keys,input,prefix,fixed,pooled
+    let keys,input,prefix,fixed,pooled,projection
+    const values=publicRoles?.slice()
     let advance=beginSequence()
     let step=0,state,lastDelta,previousCount
     return rep=>{
@@ -126,6 +130,11 @@ async function network(files,wasm,config,architecture,{trace,alpha,reusePrefix,p
       }
       if(rep.features.length>config.positions)throw Error('This decision needs '+rep.features.length+' positions. Model limit '+config.positions+'.')
       while(input.length<items.length+rep.features.length)input.push(convert(rep.features[input.length-items.length],prefix))
+      if(project){
+        while(values.length<input.length)values.push(valueRoles(rep.features[values.length-items.length]))
+        // The first decision fixes the input graph. Later calls add candidates only.
+        projection??=project(inputRoles(values,input,items.length+rep.worldCount,input.length-1))
+      }
       let delta
       if(times)times.encoded=performance.now()
       if(encoding==='linked'){
@@ -171,7 +180,7 @@ async function network(files,wasm,config,architecture,{trace,alpha,reusePrefix,p
         if(inputProjection==='pointer')add(query,pooled)
         const scores={}
         for(let p=0;p<keys.length-1;p++)if(config.domain[k][i][rep.types[p]])
-          scores[rep.handles[p]]=dot(query,keys[p])/Math.sqrt(width)
+          scores[rep.handles[p]]=dot(query,keys[p])/Math.sqrt(width)+(projection?.(k,i,values[p])??0)
         return scores
       })
       const args={},scores=[]
@@ -187,7 +196,8 @@ async function network(files,wasm,config,architecture,{trace,alpha,reusePrefix,p
         const allowed={}
         for(let j=0;j<keys.length-1;j++){
           if(!config.domain[op][i][rep.types[j]])continue
-          const z=dot(q,keys[j])
+          let z=dot(q,keys[j])
+          if(projection)z+=Math.sqrt(width)*projection(op,i,values[j])
           if(trace)allowed[rep.handles[j]]=z/Math.sqrt(width)
           if(z>score){score=z;at=j}
         }
