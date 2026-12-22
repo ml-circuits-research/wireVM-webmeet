@@ -85,6 +85,7 @@ export function begin(c,parse,s,sentences,provided=[]){
   const evidence=new Set(inputs.map(w=>w.id))
   const scope=c.connectHints||c.segmentValues||c.parameterRules&&Object.values(c.parameterRules).some(Boolean)?
     requestScope(sentences,c.segmentValues):undefined
+  if(scope&&sentences.preceding)scope.preceding=sentences.preceding
   let {scene,focus,pending,names}=s
   let world=s.world??emptyWorld()
   let d=0,revision='rev',matches=[],response='',history='',reply='',svg=''

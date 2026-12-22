@@ -2,6 +2,7 @@
 // Only its committed state can reach a later partition. The UI adopts the
 // aggregate once, after its normal gesture and reset approval checks.
 import {syntaxCircuits} from './circuits.mjs'
+import {circuitLink} from './circuit-link.mjs'
 
 const lines=items=>items.filter(Boolean).join('\n')
 const lookup=(mapping,value)=>mapping.get(value)??value
@@ -70,7 +71,7 @@ export function assembleCircuits(before,steps,links){
     response:lines(steps.map(r=>r.response||r.error))}
 }
 
-export function installCircuits(model,project=syntaxCircuits){
+export function installCircuits(model,project=syntaxCircuits,{link=false}={}){
   if(model.circuitPolicy)throw Error('Circuits already installed')
   const run=model.run.bind(model)
   model.circuitPolicy=true
@@ -78,9 +79,11 @@ export function installCircuits(model,project=syntaxCircuits){
     const {parts,original}=project(reading)
     if(parts.length<=1)return run(runtime,state,reading)
     const steps=[]
-    let current=state
+    let current=state,preceding
     for(const part of parts){
-      const result=await run(runtime,current,part)
+      const input=preceding?Object.assign([...part],{preceding}):part
+      const result=await run(runtime,current,input)
+      if(link)preceding=circuitLink(preceding,result,steps.length+1)
       if(!result.decisions&&!result.error)throw Error('Missing policy decision')
       steps.push(result)
       if(!result.error&&!result.cancelled)current=result.session

@@ -703,3 +703,6 @@ wireVMTools/diagram/connection-contract.mjs,protocol,"[""must"",""may"",""many""
 wireVMTools/diagram/connection-contract.mjs,protocol,"[""draw.revision"",""draw.edge"",""draw.result""]",Compiled SOP signature and edge effect from diagram/tools/extensions/connect.
 models/common/circuits.mjs,protocol,"[""verb"",""auxiliary"",""negation""]",Copy only a typed predicate and its grammatical polarity across an explicit ellipsis edge.
 models/common/circuits.mjs,protocol,"[""form"",""atom""]",Copy only a typed predicate and its grammatical polarity across an explicit ellipsis edge.
+models/common/circuit-link.mjs,protocol,"[""part"",""status=unresolved""]","Record the preceding editor outcome, its producer and its actual object for a dependent lookup."
+models/common/circuit-link.mjs,protocol,"[""part"",""status=bound"",""object"",""by""]","Record the preceding editor outcome, its producer and its actual object for a dependent lookup."
+wireVMTools/diagram/parameters/anaphora.mjs,protocol,"[""status=missing"",""objects"",""basis""]",Typed missing draw-find outcome when no preceding object was obtained.

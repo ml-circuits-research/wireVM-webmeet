@@ -43,7 +43,8 @@ export async function loadCandidate(mode,path,available,trace,{reusePrefix,profi
   if(circuits){
     if(mode!=='wireVSS'||!active.host.sourceOrder||!active.remember)throw Error('Wrong circuit input')
     const {installCircuits}=await import('../../models/common/circuit-policy.mjs')
-    installCircuits(result.model)
+    if(circuits!==true&&circuits!=='components'&&circuits!=='linked')throw Error('Unknown projection')
+    installCircuits(result.model,undefined,{link:circuits==='linked'})
   }
   return result
 }

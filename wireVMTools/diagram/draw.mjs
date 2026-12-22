@@ -5,6 +5,7 @@ import {lookupObjects} from './lookup.mjs'
 import {selectedScope} from './parameters/scope.mjs'
 import {parameters} from './parameters/index.mjs'
 import {findParameters} from './parameters/references.mjs'
+import {linkedLookup} from './parameters/anaphora.mjs'
 import {connectParameters} from './parameters/connect.mjs'
 import {render} from './svg.mjs'
 import {sha256} from './drawing-hashes.mjs'
@@ -78,9 +79,11 @@ export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same,scope},draft
     add('selection',ref('source',by),...list.map(k=>ref('member',k)))
   }else if(op==='find'){
     const enhanced=scope&&(scope.selected||c.parameterRules?.lookup)
-    const result=enhanced?findParameters(c,scene,a.query,focus,scope):lookupObjects(c,scene,a.query,focus)
+    const direct=enhanced?findParameters(c,scene,a.query,focus,scope):lookupObjects(c,scene,a.query,focus)
+    const linked=scope?.preceding&&!enhanced?linkedLookup(c,scene,a.query,focus,scope,direct):undefined
+    const result=linked??direct
     matches=result.objects
-    if(scope&&!enhanced&&result.status==='found'&&matches.length===1)scope.references.push({id:matches[0],query:a.query})
+    if(scope&&!enhanced&&result.status==='found'&&matches.length===1)scope.references.push({id:matches[0],query:linked?scope.notes.at(-1).resolved.query:a.query})
     response=matches.map(k=>item(k).label||item(k).kind+' '+k).join(', ')||'No match.'
     add('outcome',ref('by',by),ref('revision',revision),atom('status',result.status),
         ...matches.map(k=>ref('object',k)),...result.basis.map(reason=>str('basis',reason)),
