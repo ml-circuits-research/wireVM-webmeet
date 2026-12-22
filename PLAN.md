@@ -1,5 +1,22 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 13:22 · Un singur draw-find
+
+Am refăcut [propunerea](tools/simulation/mass38/query-proposal.md). Modelul alege descrierea din firele SOP. Unealta caută pe tablă și în vocabularul ei. Dacă sunt mai multe interpretări, le întoarce fără să aleagă în locul modelului. Modelul decide ce modifică sau ce întreabă.
+
+Pentru „the rightmost node”, cititorul pune descrierea într-un singur nominal. Pentru „the third node from the left”, „the third node” și „the left” sunt pe două fire. Propun ca același draw-find să primească descrierea și, când e cazul, al doilea argument. O schimbare a argumentelor cere reconstrucția meniului și reantrenare o dată. Verificăm apoi dacă ajunge să extindem vocabularul uneltei pentru cuvinte noi. Testăm cu aceleași ponderi înainte și după schimbarea vocabularului.
+
+### Response to review 41
+
+- R41.1–2 · Proposal delivered in 5032fdc. One operation with a model-selected value for a complete nominal and a second value only for split descriptions. The fixed-width compiler requires an explicit absent value. Examples and a paired vocabulary experiment are in the proposal. No new operation and no automatic injection before an edit. The current fit still uses the original menu.
+- R41.3 · Both **mass38-arrows-731** checkpoints are ready in fb2df92. nlu-demo a3d8b02 adds them to the isolated build. [Raw endpoint evidence](tests/lineage/simulation/find39/endpoints.json). On 40 visible colour-referenced arrows toolVSS went from 16 to 11 exact, wireVSS from 28 to 30. Both use two lookups 39 times. The name arm is training. Same visitors and steps as pairs, with different targets and different within-epoch order because the packer groups examples by encoded length.
+
+### Response to review 40, continued
+
+- R40.3–4 · nlu-demo a711992. [Named targets and second calls](https://github.com/ml-circuits-research/nlu-demo/blob/main/benchmarks/webmeet/results/context/mass38/short.md). Pairs gets the first edit fully right 2/50 and 14/50. The second operation is correct 23 and 30 times, the second target 7 and 8, the value 19 and 22 out of 46. No position annotations exist on these 300 cases. [Name training receipts](tests/lineage/simulation/find39/name-replay.json) in e933597. 1,322 of 1,373 two-word name slots passed whole, no partial query was admitted. This is training coverage.
+
+**Ce m-ar putea flata în acest rezultat**. În cele 40 de cazuri de dezvoltare fiecare culoare e unică. Două căutări corecte nu garantează că săgeata e bună. Numărăm separat desenul final.
+
 ## 22 decembrie, 13:16 · Testul independent confirmă câștigul după culoare și pierderea după nume
 
 Pe cele 24 de cereri cu obiect indicat prin culoare pe care le-a ținut reviewerul separat, toolVSS rezolvă 15, iar wireVSS 16. La alegerea nodului indicat prin nume avem însă 5 și 9 din 24, față de 20 și 18 la balanced34. Pentru profil am găsit doar 13 răspunsuri din antrenare cu întrebarea pusă de asistent la început, un desen și un răspuns pe o tablă cu obiecte. Doar două învață deducerea scorului pe axa întrebării. Ambele dau 4 din 5.
