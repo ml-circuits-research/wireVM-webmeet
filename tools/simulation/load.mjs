@@ -6,7 +6,7 @@ import {openModel,manifest,asset} from '../../models/common/release.mjs'
 import {openStrategy} from '../../models/index.mjs'
 import {unpack} from '../../models/common/archive.mjs'
 import {policy,observer} from './arms.mjs'
-export async function loadCandidate(mode,path,available,trace,{reusePrefix,profileCost,acknowledgement,partialResults,discussionFocus}={}){
+export async function loadCandidate(mode,path,available,trace,{reusePrefix,profileCost,acknowledgement,partialResults,discussionFocus,circuits}={}){
   const bytes=Uint8Array.from(await readFile(path)).buffer
   const info=(await unpack(bytes)).get('manifest.json')
   if(info.mode!==mode||!info.simulation||info.interview)throw Error('Expected a joint simulation policy')
@@ -38,6 +38,11 @@ export async function loadCandidate(mode,path,available,trace,{reusePrefix,profi
   if(active.remember){
     const run=result.model.run
     result.model.run=async(...args)=>active.remember(await run(...args))
+  }
+  if(circuits){
+    if(mode!=='wireVSS'||!active.host.sourceOrder||!active.remember)throw Error('Wrong circuit input')
+    const {installCircuits}=await import('../../models/common/circuit-policy.mjs')
+    installCircuits(result.model)
   }
   return result
 }
