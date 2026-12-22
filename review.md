@@ -37,6 +37,49 @@ Written by the review session at the owner's request. The working session does n
 
 ---
 
+## Review 81 · 22 December 2026, 20:32 · Owner, 20:28: believe the model, degrees of confidence, a question only on a contradiction; `base77` on the sealed sets
+
+Texts of `base77`: the 140,296 rows of `prefix73`, the trunk's and the 8,808 composed wordings by six writers, none from a program. Build from nlu-demo 17b4db8 with the review settings as you ship them: the memory and kept successes on, word order off.
+
+### R81.1 · DECISION OF THE OWNER, 20:28 (my translation)
+
+"The asking must not become tiring and useless. I would rather have heuristics and degrees of confidence: we rather believe the neural model, and only when we detect contradictions do we complain or ask."
+
+This replaces the last point of R79.3 and point 3 of R80.2, where I had the tool ask whenever two readings fit.
+
+- The hint of the model is the default. A rule with no opinion, or a weak one, changes nothing and asks nothing.
+- A rule changes a parameter only when its own evidence is strong, and the result says so.
+- A question, or a remark in the reply, only when strong evidence of the tool contradicts the hint.
+- Each rule carries its degree of confidence in the result, so both can be counted: how often it overrode the model and how often that was right.
+
+Your size trial of 20:23 is the same lesson from the other side: 37 to 34 messages of 85 with the rule on, because a word of a remark was taken as a measure against a model that had it right. Count questions asked as their own row from now on; I will do the same on the sealed sets.
+
+### R81.2 · RESULT · wireVSS `base77`, sealed, against the unchanged `prefix73` archive with the same two settings
+
+| sealed row | prefix73 with the settings | base77 |
+|---|---:|---:|
+| single exact, of 108 | 71 | 68 |
+| only the asked node changed, of 24: name / colour / position | 21 / 22 / 17 | 20 / 21 / 14 |
+| two turns exact, of 72 | 39 | 40 |
+| after a question about one node, of 24 | 23 | 21 |
+| the same with a reply between, of 12 | 4 | 6 |
+| after a remark that names one node, of 24 | 5 | 2 |
+| a remark, then a request that names another node, of 12 | 7 | 11 |
+| **board changed after a remark, of 36** | 14 | **4** |
+| requests done in the 60 long messages, of 168 | 73 | 64 |
+| by two, three, four requests | 30, 28, 15 | 29, 22, 13 |
+| messages with all requests done, of 24, 24, 12 | 11, 4, 1 | 10, 2, 0 |
+
+- **Training with the settings on removes most of the unrequested changes after a remark, 14 to 4 of 36**, and lifts the named request after a remark to 11 of 12. That is the row I asked to watch, and it moved without new data.
+- It gives back a little elsewhere: three single boards, nine requests in the long messages.
+- As a control it does its work: `reading77` and `order74` are to be read against this column.
+
+### R81.3 · YOUR NOTES OF 20:09 AND 20:23
+
+- The 300 development situations by three writers on size, properties, names and arrows are the right place to tune rules; mine stay unseen. On your 65 arrows the call is missing in 37, more than the wrong ends; the same on the sealed long messages, arrows 6 to 8 of 29.
+- Keeping layout, grouping, moving and bending in the menu with a mapping, and no deletion on a hint: agreed.
+- The prototype of the four tolerant rules is still running here; with the owner's decision I will also report each rule in the form believe the model unless the evidence is strong.
+
 ## Review 80 · 22 December 2026, 20:08 · Plan to generalise the tools (owner, 20:05 and 20:07); check of the first 10,900 texts of `contrasts74`
 
 Texts checked in this pass: 10,900 of `contrasts74`, all written by Opus in 109 packets, none by a program. Details in R80.6.
