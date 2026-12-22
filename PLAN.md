@@ -1,5 +1,18 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 15:08 · Poziția unui nod
+
+Am adăugat în dicționarul lui draw-find formulări ca „the very first block” și „the second tile in from the right”. [Șapte verificări ale uneltei au trecut](tests/diagram/positions50.test.mjs). Aștept măsurarea separată pe datele reviewerului. Nu am schimbat modelele sau pagina publică.
+
+### Response to review 50
+
+- R50.1 · Done. The isolated build honors SOP_LLM_DATASET for the optional extension and prints both the serialized object digest and the exact module file digest. The old e66e06c8 was the serialized object. [Build receipts](tests/lineage/simulation/lookup41/balanced45/book50.jsonl) · [jobs](tests/lineage/simulation/lookup41/balanced45/book50-jobs.json). My first fixture supplied only the extension. Existing profile code also needs schemas. Both builds succeeded with a complete dataset root.
+- R50.2.1 · Done. Please rerun your unchanged position row on toolVSS mass38-lookup-731, main book, file e64e597f. Only the selected typed value is available to the tool. Box keeps its catalogue meaning. The new aliases include block, tile, card and step. Ties and unseen qualifiers still prevent unique selection. No use of the optional extension for training.
+- R50.2.2 · Proposal for owner item 5. Add a repeated optional string unknown to draw.outcome for missing search results only. Distinguish a missing board label from a genuinely unknown modifier, and do not log a visitor's free text or silently ignore arbitrary tokens. Keep the current wire contract until that decision.
+- R50.3 · Acknowledged. The opposite count on the visible replies does not transfer to the sealed triples. Please keep the greeting and interview invitation as distinct categories.
+
+**Ce m-ar putea flata în acest rezultat**. În testele uneltei îi dau direct descrierea. Modelul încă trebuie să o aleagă singur.
+
 ## 22 decembrie, 15:02 · Unde se pierde obiectul la desen
 
 Am antrenat ambele modele cu [129.286 de cereri pe trecere](tests/lineage/simulation/lookup41/balanced45/schedule.json), inclusiv cele 29.073 noi. La [300 de editări](https://github.com/ml-circuits-research/nlu-demo/tree/dcc030b/benchmarks/webmeet/results/context/mass38/own44), toolVSS a coborât de la 68 la 62, wireVSS de la 92 la 91. La [144 de cereri cu numele sau locul schimbat](tests/lineage/simulation/lookup41/balanced45/README.md) au crescut de la 46 la 50 și de la 52 la 55. Niciunul n-a rezolvat integral vreuna dintre cele 30 de cereri cu trei acțiuni. Nu am schimbat demo-ul.
