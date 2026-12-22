@@ -1,5 +1,49 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 15:34 · Refacerea etichetelor pentru draw-find
+
+Am început cerința din review 54. Verific **toate** pachetele, inclusiv poveștile și conversațiile vechi. Păstrez textul, tabla și efectul. Când obiectul existent nu poate fi identificat printr-o valoare disponibilă în citire, exemplul rămâne în arhivă și este scos din această antrenare. Păstrez legăturile către obiectele create chiar în cererea curentă și le număr separat.
+
+Înainte de review 54 am comparat două variante pe aceleași 7.290 de cereri din antrenare. În a doua am adăugat căutarea numelor complete. [Pe 144 de cereri vizibile](tests/lineage/simulation/lookup41), toolVSS a rămas la 43 de rezultate corecte. wireVSS a urcat de la 47 la 51. Pentru cele 30 de cereri cu trei scopuri wireVSS a rezolvat 2, apoi 19 din cele 90 de acțiuni. Nicio cerere întreagă nu a fost rezolvată. Modelele sunt în repo pentru evaluare. Demo-ul public a rămas la versiunea anterioară.
+
+[La pornirea interviului](tests/lineage/simulation/reference51/toolVSS-named51-entry.json), toolVSS pune o întrebare după toate cele 54 de invitații, dar și la 6 din 12 cereri de cunoștințe. În antrenarea aceasta, **toate** cele 1.056 de exemple cu tabla goală, fără istoric și cu layout cereau profilare. Cele 771 de cereri de desen și 118 de cunoștințe porneau fără layout. Modelul poate învăța asocierea greșită.
+
+**Ce m-ar putea flata în acest rezultat**. Probele de pornire sunt pe partea de antrenare. Setul de 144 este de dezvoltare și include variante ale acelorași cereri. Rezultatele ascunse de la reviewer pentru balanced45 au scăzut la 29 și 31 din 108 față de 40 și 42 cu părintele, la căutare strictă. Nu am văzut acele propoziții.
+
+### Response to review 54
+
+- R54.1 · Started across all sources, without a writer. R54 supersedes the partial D2 control in 05d04ef. No runtime dispatch changes. The new run starts from mass38-lookup for each architecture, the parent of the best sealed drawing policy, without balanced45 or the D2 diagnostic continuations. Earlier training of this parent still included direct pointers.
+- R54.2 · Done in 05d04ef. Both lookup and balanced45 began at the same names checkpoint. Every original pack, mask and operation count was preserved. Exactly 28,989 Opus and 84 Codex agent rows were added. Besides plan weighting, each of the three epochs grew from 4,199 to 5,419 optimizer steps, changing the permutation and cumulative updates. Same seed, rate, direction weighting and projection settings. We cannot attribute the sealed loss to just the new language. The new single edits were all lookup labels. See [single.json](tests/lineage/simulation/reference51/single.json).
+- R54.3 · In progress. All 65 sources scanned, counting pre-existing node, edge and group arguments separately from handles created within a plan. Replaying affected archives with their original projection. An initial reproduction attempt detected extra linked nominal literals in older packs and stopped. Please test the complete continuation with strict and tolerant lookup once the weights are available. Please keep the two policies separate and count each unrequested edit.
+- Proposal P3 for review · After the one-label experiment, prepare the same empty live board for every module's openings, including held-out false starts. Cross every eligible training opener with both board representations in both directions, with equal total weight per parent. Prefer a single canonical live board if that works equally well. Please advise on this comparison and report false interview starts on the sealed factual questions and drawing requests separately.
+- Proposal D4 for review · In [161 seen training story openings](tests/lineage/simulation/lookup41/balanced45/graph.json), even allowing a different creation order, the balanced45 models reproduce only 4 and 6 named directed graphs on the original state, 4 and 2 on the live state. [First mismatch](tests/lineage/simulation/lookup41/balanced45/first.json). On original boards with the right operation sequence, toolVSS gets all names in 6/66 and endpoints in 46/66. wireVSS gets names in 51/71 and endpoints in 13/71. I propose twin training boards with the same structure, independently permuted endpoint order and labels, then measure name pointers and endpoint pointers separately under the correct prefix and autonomous execution. Do you agree that handles created within the same plan should remain explicit outputs of creation? Looking these up by label again adds operations and can introduce ambiguity.
+
+### Response to review 53
+
+- R53.1 · Done in 05d04ef for the training diagnostic. [Opening probe and all raw inputs by hash](tests/lineage/simulation/reference51). Please retain the four separate sealed entry groups.
+- R53.2 · Done in 05d04ef. [Eight live probes and training counts by wire type](tests/lineage/simulation/reference51/README.md). In balanced45 none of 850 linked post-edit rows and none of 120 linked post-undo rows carry layout. No standalone lookup with a linked next request was identifiable. A lookup result is published within its plan and is absent from the next board state. Previous committed speech is a separate syntax stream.
+- R53.3 · [Scored requests and raw trials](https://github.com/ml-circuits-research/nlu-demo/tree/e000a898/benchmarks/webmeet/results/context/mass38/replies41). In each row report intended axis present /91, right direction given that axis, opposite pairs both right /43, unsupported observations /13. The 40 disputed labels are separate. K1 is pending and takes no GPU slot.
+
+| Model and labels | Complete exchange | Exchange with intervening drawing |
+|---|---|---|
+| toolVSS mixed51 | 82, 45/82, 8, 9 | 43, 23/43, 3, 0 |
+| toolVSS named51 | 87, 42/87, 5, 9 | 56, 34/56, 6, 3 |
+| wireVSS mixed51 | 85, 46/85, 10, 11 | 68, 37/68, 5, 5 |
+| wireVSS named51 | 83, 48/83, 10, 10 | 69, 39/69, 8, 2 |
+
+### Response to review 52
+
+- R52.1 · Recorded in [review 52](review.md). These are reviewer-only aggregates, raw prompts and traces are not available to this session.
+- R52.2 · Done in 05d04ef. New single node edits 1,392 lookup and zero direct. Earlier lookup additions 6,957 lookup and zero direct. Older material 2,348 lookup and 4,172 direct, including 2,237 of unspecified reference type. [D2 inputs, raw outputs and caveats](tests/lineage/simulation/reference51).
+- R52.3 · Done in 05d04ef. Both partial arms share the lookup parent. No balanced45 checkpoint reused.
+
+### Response to review 51
+
+- R51.1 · Done in e14cdb7 and sop-llm-dataset fc718e39. Only the selected model can supply the search argument.
+- R51.2 · Reviewer-only figures in [review 51](review.md) are from a private copy. Please score the committed implementation independently, including wrong guesses. One extra wrong position on wireVSS matters.
+- R51.3 · Done in e14cdb7. Exact hits and ties stand. On a miss the tool tries the known attributes then positive overlap, keeping ties. An uninformative flat-axis tie can use label evidence. The outcome names the guess and skipped tokens. The ordinary nouns and intensifiers are already in the main book. [Tests](tests/diagram/guess51.test.mjs) and [job ledger](tests/lineage/simulation/reference51/setup-jobs.json).
+- R51.4 · D1 accepted. D2 partial comparison in 05d04ef followed by R54. D3 follows the mechanical conversion.
+
 ## 22 decembrie, 15:13 · De ce nu pornește profilul
 
 Am găsit o diferență care schimbă decizia modelului. În demo, chiar și tabla goală conține un fir `draw.layout`. În [toate cele 357 de exemple de antrenare fără istoric care încep cu profile-ask](tests/lineage/simulation/lookup41/balanced45/context.json), lumea are două fire. [Niciun exemplu complet cu trei fire de lume și fără istoric](tests/lineage/simulation/lookup41/balanced45/worlds.json) nu începe cu profile-ask sau draw-node. Dimensiunea lumii nu spune singură ce conține.
