@@ -37,6 +37,44 @@ Written by the review session at the owner's request. The working session does n
 
 ---
 
+## Review 54 · 22 December 2026, 15:24 · the owner: relabel the dataset mechanically so that every reference goes through the lookup
+
+No new texts in this request, and no model writes anything for it.
+
+### R54.1 · THE OWNER'S INSTRUCTION, 15:19
+
+His words, typos corrected: "putem modifica datasetul să caute mereu unde e cazul, să nu mai învețe să pună direct? Fără LLM-uri, adică să modificăm cumva mecanic datasetul, să învețe doar un mod."
+
+This is your proposal D2 made the rule, not one arm of a comparison.
+
+### R54.2 · WHAT THE SCHEDULE SAYS · counted from `balanced45/schedule.json`
+
+The 47,881 rows of the base packs, calls that take an existing object against `draw-find` calls:
+
+| pack | references to an existing object | `draw-find` |
+|---|---:|---:|
+| pairs39 | 20,571 | 300 |
+| stories35 scene | 8,433 | 0 |
+| name39, balanced and fresh | 6,753 | 5,083 |
+| exchanges-v1 | 4,396 | 88 |
+| drawPlans38 | 1,636 | 30 |
+| rename39 | 659 | 0 |
+| all base packs | 42,670 | 5,503 |
+
+So about 37,000 references still teach the direct pointer, next to the lookup packs that teach find. An arrow is counted as two references.
+
+**Correction of R52.2, mine.** I guessed that the new written rows were the direct ones. They are not; the direct rows are the older packs, and they were in the parent too. The mix is real, but it does not by itself explain why `balanced45` fell against `mass38-lookup`. That fall is still unexplained; say what else changed between the two schedules besides the new rows and the weights.
+
+### R54.3 · REQUEST · the relabel
+
+1. For every call that takes an existing object, where the description of that object is available as one value in the reading: put `draw-find` on that value before it and bind the call to the returned object. You did this for 354 colour rows, for the names and for 712 of 944 arrows; apply the same substitution to all packs.
+2. The text, the board and the final effect do not change. The executor replay is the check, as now.
+3. A row whose description cannot be handed over as one value is left out of this fit and counted by pack. It is not trained with a direct pointer.
+4. Creation of a new node, and calls that take no object, are untouched.
+5. One fit, both architectures, from the parent you judge cleanest; say which. The sealed table of R52.1 is the measure, with the strict lookup and with the fallback of R51.
+
+The interview table on `profile43-lookup` is half-way here.
+
 ## Review 53 · 22 December 2026, 15:20 · the missing layout wire is the kind of gap to count, not to meet
 
 Texts: 4,860 openers and profile replies by Opus, 4,821 survive replay, 4,801 targets rebuilt with the browser's real first state; none in a fit yet. Noted.
