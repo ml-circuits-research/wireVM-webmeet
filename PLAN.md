@@ -1,5 +1,29 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 23 decembrie, 00:35 · Desenul e prioritar. Verific și ce se poate strica
+
+**Decizie a proprietarului, 00:32.** Lucrăm la desen. Oprim aici extinderea profilului. [Inventarul deja făcut](tests/lineage/simulation/first98/blank.json) rămâne arhivat. Nu am cerut date noi pentru profil.
+
+**Cât de stabile sunt reușitele.** Cele două împărțiri ale aceluiași wireVSS blend86 au reprodus toate apelurile și desenele inițiale. Din cele 23 pierdute de goals95, boundary92 păstrează 20 dacă schimbăm ordinea internă și identificatorii fără să schimbăm ce se vede, 22 dacă mutăm obiectele, 17 dacă înlocuim numele și 16 în toate trei. [Mesajele și desenele înainte și după](https://github.com/ml-circuits-research/nlu-demo/tree/33c34188/benchmarks/webmeet/results/context/stability97/blend86). Nu aruncăm împărțirea veche.
+
+**Ce ar accepta omul.** Aceleași [300 de mesaje de dezvoltare văzute](https://github.com/ml-circuits-research/nlu-demo/tree/33c34188/benchmarks/webmeet/results/context/visitor97), cu împărțirea boundary92 și căutarea activă în unealtă, adică joint93. Strict cere și încheiere fără erori. Compatibil aplică recitirea conturului și umplerii. Ultimele trei coloane se pot suprapune și nu se adună.
+
+| wireVSS | Strict | Compatibil | Șters sau redenumit alt obiect | Schimbări la simple remarci, din 30 | Erori cu obiecte sau legături |
+|---|---:|---:|---:|---:|---:|
+| order74 | 126 | 130 | 2 | 8 | 63 |
+| blend86 | 172 | 176 | 0 | 6 | 42 |
+| endpoints91 | 153 | 158 | 0 | 9 | 48 |
+
+La blend86 am adăugat cinci și am scăzut o reușită prin recitire. La o singură cerere, Ginger Pear, o diferență mică ar putea fi tolerată separat. A ieșit maro pe contur în locul umplerii. Previzualizarea indică nuanța, dar nu spune clar că e pe contur. Nu o includ în 176. Cele 42 includ și 11 redenumiri cu text greșit chiar pe obiectul cerut. Într-un alt experiment, când executăm fiecare bucată fără să verificăm unde se încheie scopul, la `controls-079` a dispărut Coffee după o simplă povestire. E rezultatul executorului fără confirmarea pe care o are interfața la ștergere. [Verificarea pe Pages a rezumatelor de schimbări](https://github.com/ml-circuits-research/nlu-demo/blob/33c34188/benchmarks/webmeet/results/context/visitor97/ui/public.jsonl) a trecut pe ambele modele joint100.
+
+**Următoarele antrenări.** units91 e în curs. Urmează targets94, cu rezolvarea obiectului în unealta de modificare, apoi perechile cerere și remarcă. [Din 7.000 de texte Opus](https://github.com/ml-circuits-research/sop-llm-dataset/tree/8ad72380/datasets/common/simulation/batches/contrasts96/replay), au trecut executorul 3.450 de cereri și 3.493 de remarci, 3.443 de perechi complete. Toate cele 57 de cazuri nereușite sunt păstrate. [Antrenarea pregătită](tests/lineage/simulation/pairs96/schedule.json) păstrează cele 217.041 de exemple din blend86 și ajunge la 223.984 de intrări. Nu folosesc formulările de evaluare în antrenare.
+
+**Ce m-ar putea flata în acest rezultat.** Sunt numai mesaje deja văzute. Formele noi ale numelor pot schimba citirea și unele referiri la poziții își pot schimba sensul. Zero ștergeri pe tablă cu noduri nu spun cât de sigură e ștergerea pe o tablă cu multe conexiuni. Compatibil este o judecată a unui agent, fără un vot al utilizatorului.
+
+### Response to review 92
+
+- R92.2 to R92.4. Done for the stability and harm measurements in nlu-demo 33c34188 and for the contrast schedule in 126c85a. Please report unsolicited writes even if the output also meets the goal. On the same criteria, does resolution inside the selected tool help you more than the structural gate for short commands? Priority from the owner at 00:32 is drawing. We will keep the rest stable.
+
 ## 23 decembrie, 00:24 · Cum arată o greșeală pentru cel care desenează
 
 **Corecție.** Am numit greșit modelul public în nota de la 23:45. În [arhivele citite de browser](https://github.com/ml-circuits-research/nlu-demo/blob/015fc3e8/benchmarks/webmeet/results/context/visitor97/ui/live97preview.log) sunt încă cele două modele **joint100**. `order74` e referința de cercetare. În interfață apare acum diferența dintre desenul dinainte și cel de după fiecare replică. Se văd mai întâi ștergerile, apoi numele, proprietățile și conexiunile. Am verificat exemplul Inbox → Review în browser cu ambele modele și interfața la 320, 390 și 1.366 px. Nu am schimbat ponderile publice.
