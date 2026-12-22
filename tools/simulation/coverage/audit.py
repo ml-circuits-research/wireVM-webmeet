@@ -37,13 +37,14 @@ def facts(row,wiretypes):
         f.update('matches.'+field+'='+str(n) for n in set(bag.values()))
     return f
 
-def audit(phase):
+def audit(phase,*,base=base,ledger=ledger,selection=None):
+    """Census over an explicit schedule, or the original registered full trace."""
     original=phase=='original'
     pack=base/('original' if original else 'scene')/'input4'
     data=source if original else base/'scene.jsonl'
     info=read(pack.with_suffix('.json'))
     assert info['accepted']==digest(data) and info['trace']==digest(pack.with_suffix('.jsonl'))
-    vocab=read(ledger/'classes.json')
+    vocab=read(root/'tests/lineage/simulation/coverage/classes.json')
     assert vocab['dataset']==info['menu']['dataset']
     menu=info['menu']
     classes=vocab['classes']
@@ -87,6 +88,9 @@ def audit(phase):
     viable={}
     object_types=set(vocab['objects'])
     selected=read(base/'rehearsal.json') if phase=='rehearsal' else range(len(samples))
+    if selection is not None:
+        assert phase in ('one','five')
+        selected=selection
     for i in selected:
         row,record=samples[i],trace[i]
         assert row['id']==record['id'] and row['split']=='train'
@@ -197,6 +201,11 @@ def audit(phase):
         assert set(missing)==set(read(ledger/'original.json')['missing'])
     details=dict(columns=columns,opIndex=colop,records=records,reasons=reasons,
                  addresses=address,unobservedPositions=[result['maximumObservedPosition']+1,menu['positions']])
+    if selection is not None:
+        # Preserve the earlier reuse diagnostic. A language-only experiment has a separate paired-plan gate.
+        result['reuseStudyWouldPass']=result.pop('pass')
+        result['allocation']=sha256(json.dumps(list(selected)).encode()).hexdigest()
+        result['scope']='Descriptive menu census. No certification of general product coverage.'
     store(ledger/(phase+'.json.gz'),details)
     store(ledger/(phase+'.json'),result)
     if phase=='scene':store(base/'coverage.json',result)

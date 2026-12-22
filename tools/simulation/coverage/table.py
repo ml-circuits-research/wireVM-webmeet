@@ -2,12 +2,13 @@
 from pathlib import Path
 import argparse,csv,gzip,json,sys
 parser=argparse.ArgumentParser()
-parser.add_argument('phase',choices=['original','scene','rehearsal'])
+parser.add_argument('phase',choices=['original','scene','rehearsal','one','five'])
 parser.add_argument('--fact',help='Exact situation fact, e.g. all or position=2')
 parser.add_argument('--action',help='Column prefix of an argument or operation')
 parser.add_argument('--warnings',action='store_true')
 a=parser.parse_args()
 ledger=Path(__file__).resolve().parents[3]/'tests/lineage/simulation/coverage'
+if a.phase in ('one','five'):ledger=ledger.parent/'variants37'
 table=json.loads(gzip.decompress((ledger/(a.phase+'.json.gz')).read_bytes()))
 if a.fact and a.fact not in table['records']:
     lo,hi=table['unobservedPositions']

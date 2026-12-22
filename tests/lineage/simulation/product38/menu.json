@@ -1,0 +1,2264 @@
+{
+  "release": "38457fc001ec3ad0",
+  "contracts": [
+    {
+      "mode": "toolVSS",
+      "input": "public",
+      "dataset": "6912ad40e3f93afe7bb16096ef3cff8db8a466b679246fe54b762229ad44b390"
+    },
+    {
+      "mode": "toolVSS",
+      "input": "input1",
+      "dataset": "5918b9133db8b286962ed6fdee5557ee3858254fc746c74ecd124906d144f6a4"
+    },
+    {
+      "mode": "toolVSS",
+      "input": "input4",
+      "dataset": "3d28ebd6e653fa402a98ebd0df70f3391049d240884c293cdcb724beb066e043"
+    },
+    {
+      "mode": "wireVSS",
+      "input": "public",
+      "dataset": "6912ad40e3f93afe7bb16096ef3cff8db8a466b679246fe54b762229ad44b390"
+    },
+    {
+      "mode": "wireVSS",
+      "input": "input1",
+      "dataset": "5918b9133db8b286962ed6fdee5557ee3858254fc746c74ecd124906d144f6a4"
+    },
+    {
+      "mode": "wireVSS",
+      "input": "input4",
+      "dataset": "3d28ebd6e653fa402a98ebd0df70f3391049d240884c293cdcb724beb066e043"
+    }
+  ],
+  "operations": [
+    {
+      "index": 0,
+      "op": "STOP",
+      "owner": "control",
+      "slots": []
+    },
+    {
+      "index": 1,
+      "op": "tool.dialog-ask",
+      "owner": "profiling",
+      "slots": [
+        {
+          "key": "address",
+          "types": [
+            "dialog.address"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "op": "tool.dialog-owner",
+      "owner": "profiling",
+      "slots": [
+        {
+          "key": "subject",
+          "types": [
+            "dialog.subject"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "op": "tool.dialog-pending",
+      "owner": "profiling",
+      "slots": [
+        {
+          "key": "source",
+          "types": [
+            "channel.turn"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "op": "tool.dialog-pick",
+      "owner": "profiling",
+      "slots": [
+        {
+          "key": "choice",
+          "types": [
+            "vm.value"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "op": "tool.dialog-reply",
+      "owner": null,
+      "slots": [
+        {
+          "key": "choice",
+          "types": [
+            "dialog.choice"
+          ]
+        },
+        {
+          "key": "source",
+          "types": [
+            "channel.turn"
+          ]
+        }
+      ],
+      "error": "This action is outside the enabled modules (diagram, profiling, knowledge)."
+    },
+    {
+      "index": 6,
+      "op": "tool.dialog-report",
+      "owner": "profiling",
+      "slots": [
+        {
+          "key": "finding",
+          "types": [
+            "dialog.finding"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "op": "tool.dialog-resolve",
+      "owner": "profiling",
+      "slots": [
+        {
+          "key": "mention",
+          "types": [
+            "vm.value"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "op": "tool.draw-all",
+      "owner": "diagram",
+      "slots": [
+        {
+          "key": "revision",
+          "types": [
+            "draw.revision"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "op": "tool.draw-arrow",
+      "owner": "diagram",
+      "slots": [
+        {
+          "key": "from",
+          "types": [
+            "draw.node"
+          ]
+        },
+        {
+          "key": "to",
+          "types": [
+            "draw.node"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "op": "tool.draw-ask",
+      "owner": "diagram",
+      "slots": [
+        {
+          "key": "problem",
+          "types": [
+            "draw.issue"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 11,
+      "op": "tool.draw-ask-link",
+      "owner": "diagram",
+      "slots": [
+        {
+          "key": "problem",
+          "types": [
+            "draw.issue"
+          ]
+        },
+        {
+          "key": "anchor",
+          "types": [
+            "draw.node"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 12,
+      "op": "tool.draw-at",
+      "owner": "diagram",
+      "slots": [
+        {
+          "key": "target",
+          "types": [
+            "draw.node"
+          ]
+        },
+        {
+          "key": "x",
+          "types": [
+            "vm.value"
+          ]
+        },
+        {
+          "key": "y",
+          "types": [
+            "vm.value"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 13,
+      "op": "tool.draw-bar",
+      "owner": "diagram",
+      "slots": [
+        {
+          "key": "label",
+          "types": [
+            "vm.value"
+          ]
+        },
+        {
+          "key": "amount",
+          "types": [
+            "vm.value"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 14,
+      "op": "tool.draw-bend",
+      "owner": "diagram",
+      "slots": [
+        {
+          "key": "edge",
+          "types": [
+            "draw.edge"
+          ]
+        },
+        {
+          "key": "direction",
+          "types": [
+            "vm.value"
+          ]
+        },
+        {
+          "key": "distance",
+          "types": [
+            "vm.value"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 15,
+      "op": "tool.draw-cancel",
+      "owner": "diagram",
+      "slots": [
+        {
+          "key": "source",
+          "types": [
+            "channel.turn"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 16,
+      "op": "tool.draw-clear",
+      "owner": "diagram",
+      "slots": [
+        {
+          "key": "revision",
+          "types": [
+            "draw.revision"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 17,
+      "op": "tool.draw-clear-chart",
+      "owner": "diagram",
+      "slots": [
+        {
+          "key": "revision",
+          "types": [
+            "draw.revision"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 18,
+      "op": "tool.draw-complete-link",
+      "owner": "diagram",
+      "slots": [
+        {
+          "key": "choice",
+          "types": [
+            "draw.node"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 19,
+      "op": "tool.draw-copy",
+      "owner": "diagram",
+      "slots": [
+        {
+          "key": "target",
+          "types": [
+            "draw.node"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 20,
+      "op": "tool.draw-count",
+      "owner": "diagram",
+      "slots": [
+        {
+          "key": "kind",
+          "types": [
+            "vm.value"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 21,
+      "op": "tool.draw-delete",
+      "owner": "diagram",
+      "slots": [
+        {
+          "key": "target",
+          "types": [
+            "draw.edge",
+            "draw.group",
+            "draw.node",
+            "draw.object"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 22,
+      "op": "tool.draw-dimensions",
+      "owner": "diagram",
+      "slots": [
+        {
+          "key": "target",
+          "types": [
+            "draw.node"
+          ]
+        },
+        {
+          "key": "width",
+          "types": [
+            "vm.value"
+          ]
+        },
+        {
+          "key": "height",
+          "types": [
+            "vm.value"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 23,
+      "op": "tool.draw-examples",
+      "owner": "diagram",
+      "slots": [
+        {
+          "key": "source",
+          "types": [
+            "channel.turn"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 24,
+      "op": "tool.draw-explain",
+      "owner": "diagram",
+      "slots": [
+        {
+          "key": "revision",
+          "types": [
+            "draw.revision"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 25,
+      "op": "tool.draw-export",
+      "owner": "diagram",
+      "slots": [
+        {
+          "key": "revision",
+          "types": [
+            "draw.revision"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 26,
+      "op": "tool.draw-find",
+      "owner": "diagram",
+      "slots": [
+        {
+          "key": "query",
+          "types": [
+            "vm.value"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 27,
+      "op": "tool.draw-group",
+      "owner": "diagram",
+      "slots": [
+        {
+          "key": "members",
+          "types": [
+            "draw.selection"
+          ]
+        },
+        {
+          "key": "name",
+          "types": [
+            "vm.value"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 28,
+      "op": "tool.draw-help",
+      "owner": "diagram",
+      "slots": [
+        {
+          "key": "source",
+          "types": [
+            "channel.turn"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 29,
+      "op": "tool.draw-include",
+      "owner": "diagram",
+      "slots": [
+        {
+          "key": "selection",
+          "types": [
+            "draw.selection"
+          ]
+        },
+        {
+          "key": "member",
+          "types": [
+            "draw.node"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 30,
+      "op": "tool.draw-inspect",
+      "owner": "diagram",
+      "slots": [
+        {
+          "key": "target",
+          "types": [
+            "draw.edge",
+            "draw.group",
+            "draw.node",
+            "draw.object"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 31,
+      "op": "tool.draw-inventory",
+      "owner": "diagram",
+      "slots": [
+        {
+          "key": "revision",
+          "types": [
+            "draw.revision"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 32,
+      "op": "tool.draw-layout",
+      "owner": "diagram",
+      "slots": [
+        {
+          "key": "members",
+          "types": [
+            "draw.selection"
+          ]
+        },
+        {
+          "key": "axis",
+          "types": [
+            "vm.value"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 33,
+      "op": "tool.draw-move",
+      "owner": "diagram",
+      "slots": [
+        {
+          "key": "target",
+          "types": [
+            "draw.edge",
+            "draw.group",
+            "draw.node",
+            "draw.object"
+          ]
+        },
+        {
+          "key": "position",
+          "types": [
+            "vm.value"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 34,
+      "op": "tool.draw-node",
+      "owner": "diagram",
+      "slots": [
+        {
+          "key": "name",
+          "types": [
+            "vm.value"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 35,
+      "op": "tool.draw-pair",
+      "owner": "diagram",
+      "slots": [
+        {
+          "key": "first",
+          "types": [
+            "draw.node"
+          ]
+        },
+        {
+          "key": "second",
+          "types": [
+            "draw.node"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 36,
+      "op": "tool.draw-place",
+      "owner": "diagram",
+      "slots": [
+        {
+          "key": "target",
+          "types": [
+            "draw.node"
+          ]
+        },
+        {
+          "key": "relation",
+          "types": [
+            "vm.value"
+          ]
+        },
+        {
+          "key": "anchor",
+          "types": [
+            "draw.node"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 37,
+      "op": "tool.draw-reconnect",
+      "owner": "diagram",
+      "slots": [
+        {
+          "key": "edge",
+          "types": [
+            "draw.edge"
+          ]
+        },
+        {
+          "key": "start",
+          "types": [
+            "draw.node"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 38,
+      "op": "tool.draw-redirect",
+      "owner": "diagram",
+      "slots": [
+        {
+          "key": "edge",
+          "types": [
+            "draw.edge"
+          ]
+        },
+        {
+          "key": "to",
+          "types": [
+            "draw.node"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 39,
+      "op": "tool.draw-redo",
+      "owner": "diagram",
+      "slots": [
+        {
+          "key": "revision",
+          "types": [
+            "draw.revision"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 40,
+      "op": "tool.draw-remove",
+      "owner": "diagram",
+      "slots": [
+        {
+          "key": "target",
+          "types": [
+            "draw.edge",
+            "draw.group",
+            "draw.node",
+            "draw.object"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 41,
+      "op": "tool.draw-rename",
+      "owner": "diagram",
+      "slots": [
+        {
+          "key": "target",
+          "types": [
+            "draw.edge",
+            "draw.group",
+            "draw.node",
+            "draw.object"
+          ]
+        },
+        {
+          "key": "name",
+          "types": [
+            "vm.value"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 42,
+      "op": "tool.draw-reset",
+      "owner": "diagram",
+      "slots": [
+        {
+          "key": "revision",
+          "types": [
+            "draw.revision"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 43,
+      "op": "tool.draw-reverse",
+      "owner": "diagram",
+      "slots": [
+        {
+          "key": "edge",
+          "types": [
+            "draw.edge"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 44,
+      "op": "tool.draw-scale",
+      "owner": "diagram",
+      "slots": [
+        {
+          "key": "target",
+          "types": [
+            "draw.node"
+          ]
+        },
+        {
+          "key": "direction",
+          "types": [
+            "vm.value"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 45,
+      "op": "tool.draw-select",
+      "owner": "diagram",
+      "slots": [
+        {
+          "key": "target",
+          "types": [
+            "draw.edge",
+            "draw.group",
+            "draw.node",
+            "draw.object"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 46,
+      "op": "tool.draw-set",
+      "owner": "diagram",
+      "slots": [
+        {
+          "key": "target",
+          "types": [
+            "draw.edge",
+            "draw.group",
+            "draw.node",
+            "draw.object"
+          ]
+        },
+        {
+          "key": "property",
+          "types": [
+            "vm.value"
+          ]
+        },
+        {
+          "key": "value",
+          "types": [
+            "vm.value"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 47,
+      "op": "tool.draw-shape",
+      "owner": "diagram",
+      "slots": [
+        {
+          "key": "shape",
+          "types": [
+            "vm.value"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 48,
+      "op": "tool.draw-shift",
+      "owner": "diagram",
+      "slots": [
+        {
+          "key": "target",
+          "types": [
+            "draw.node"
+          ]
+        },
+        {
+          "key": "direction",
+          "types": [
+            "vm.value"
+          ]
+        },
+        {
+          "key": "distance",
+          "types": [
+            "vm.value"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 49,
+      "op": "tool.draw-stretch",
+      "owner": "diagram",
+      "slots": [
+        {
+          "key": "target",
+          "types": [
+            "draw.node"
+          ]
+        },
+        {
+          "key": "change",
+          "types": [
+            "vm.value"
+          ]
+        },
+        {
+          "key": "distance",
+          "types": [
+            "vm.value"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 50,
+      "op": "tool.draw-swap",
+      "owner": "diagram",
+      "slots": [
+        {
+          "key": "target",
+          "types": [
+            "draw.node"
+          ]
+        },
+        {
+          "key": "other",
+          "types": [
+            "draw.node"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 51,
+      "op": "tool.draw-undo",
+      "owner": "diagram",
+      "slots": [
+        {
+          "key": "revision",
+          "types": [
+            "draw.revision"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 52,
+      "op": "tool.draw-ungroup",
+      "owner": "diagram",
+      "slots": [
+        {
+          "key": "target",
+          "types": [
+            "draw.group"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 53,
+      "op": "tool.frame-link",
+      "owner": "profiling",
+      "slots": [
+        {
+          "key": "parent",
+          "types": [
+            "dialog.subject"
+          ]
+        },
+        {
+          "key": "relation",
+          "types": [
+            "frames.relation"
+          ]
+        },
+        {
+          "key": "role",
+          "types": [
+            "vm.value"
+          ]
+        },
+        {
+          "key": "kind",
+          "types": [
+            "dialog.category"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 54,
+      "op": "tool.frame-find",
+      "owner": "profiling",
+      "slots": [
+        {
+          "key": "field",
+          "types": [
+            "dialog.predicate"
+          ]
+        },
+        {
+          "key": "value",
+          "types": [
+            "vm.value"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 55,
+      "op": "tool.frame-set",
+      "owner": "profiling",
+      "slots": [
+        {
+          "key": "subject",
+          "types": [
+            "dialog.subject"
+          ]
+        },
+        {
+          "key": "field",
+          "types": [
+            "dialog.predicate"
+          ]
+        },
+        {
+          "key": "act",
+          "types": [
+            "frames.act"
+          ]
+        },
+        {
+          "key": "value",
+          "types": [
+            "vm.value"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 56,
+      "op": "tool.frame-lookup",
+      "owner": "profiling",
+      "slots": [
+        {
+          "key": "subject",
+          "types": [
+            "dialog.subject"
+          ]
+        },
+        {
+          "key": "field",
+          "types": [
+            "dialog.predicate"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 57,
+      "op": "tool.frame-confirm",
+      "owner": "profiling",
+      "slots": [
+        {
+          "key": "subject",
+          "types": [
+            "dialog.subject"
+          ]
+        },
+        {
+          "key": "field",
+          "types": [
+            "dialog.predicate"
+          ]
+        },
+        {
+          "key": "value",
+          "types": [
+            "vm.value"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 58,
+      "op": "tool.frame-address",
+      "owner": "profiling",
+      "slots": [
+        {
+          "key": "subject",
+          "types": [
+            "dialog.subject"
+          ]
+        },
+        {
+          "key": "field",
+          "types": [
+            "dialog.predicate"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 59,
+      "op": "tool.frame-update",
+      "owner": "profiling",
+      "slots": [
+        {
+          "key": "address",
+          "types": [
+            "dialog.address"
+          ]
+        },
+        {
+          "key": "act",
+          "types": [
+            "frames.act"
+          ]
+        },
+        {
+          "key": "value",
+          "types": [
+            "vm.value"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 60,
+      "op": "tool.frame-get",
+      "owner": "profiling",
+      "slots": [
+        {
+          "key": "address",
+          "types": [
+            "dialog.address"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 61,
+      "op": "tool.frame-inverse",
+      "owner": "profiling",
+      "slots": [
+        {
+          "key": "field",
+          "types": [
+            "dialog.predicate"
+          ]
+        },
+        {
+          "key": "value",
+          "types": [
+            "vm.value"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 62,
+      "op": "tool.frame-related",
+      "owner": "profiling",
+      "slots": [
+        {
+          "key": "subject",
+          "types": [
+            "dialog.subject"
+          ]
+        },
+        {
+          "key": "relation",
+          "types": [
+            "frames.relation"
+          ]
+        },
+        {
+          "key": "direction",
+          "types": [
+            "frames.direction"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 63,
+      "op": "tool.identity-also",
+      "owner": "profiling",
+      "slots": [
+        {
+          "key": "subject",
+          "types": [
+            "dialog.subject"
+          ]
+        },
+        {
+          "key": "parent",
+          "types": [
+            "dialog.subject"
+          ]
+        },
+        {
+          "key": "role",
+          "types": [
+            "vm.value"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 64,
+      "op": "tool.identity-except",
+      "owner": "profiling",
+      "slots": [
+        {
+          "key": "choice",
+          "types": [
+            "vm.value"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 65,
+      "op": "tool.knowledge-find",
+      "owner": "knowledge",
+      "slots": [
+        {
+          "key": "query",
+          "types": [
+            "vm.value"
+          ]
+        },
+        {
+          "key": "source",
+          "types": [
+            "knowledge.source"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 66,
+      "op": "tool.knowledge-get",
+      "owner": "knowledge",
+      "slots": [
+        {
+          "key": "batch",
+          "types": [
+            "knowledge.batch"
+          ]
+        },
+        {
+          "key": "field",
+          "types": [
+            "knowledge.field"
+          ]
+        },
+        {
+          "key": "direction",
+          "types": [
+            "frames.direction"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 67,
+      "op": "tool.profile-observe",
+      "owner": "profiling",
+      "slots": [
+        {
+          "key": "axis",
+          "types": [
+            "profile.axis"
+          ]
+        },
+        {
+          "key": "score",
+          "types": [
+            "profile.score"
+          ]
+        },
+        {
+          "key": "source",
+          "types": [
+            "profile.live-source"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 68,
+      "op": "tool.profile-infer",
+      "owner": "profiling",
+      "slots": [
+        {
+          "key": "axis",
+          "types": [
+            "profile.axis"
+          ]
+        },
+        {
+          "key": "score",
+          "types": [
+            "profile.score"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 69,
+      "op": "tool.profile-retract",
+      "owner": "profiling",
+      "slots": [
+        {
+          "key": "observation",
+          "types": [
+            "profile.observation"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 70,
+      "op": "tool.profile-ask",
+      "owner": "profiling",
+      "slots": [
+        {
+          "key": "action",
+          "types": [
+            "profile.action"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 71,
+      "op": "tool.profile-close",
+      "owner": "profiling",
+      "slots": [
+        {
+          "key": "question",
+          "types": [
+            "profile.question"
+          ]
+        },
+        {
+          "key": "status",
+          "types": [
+            "profile.status"
+          ]
+        }
+      ]
+    }
+  ],
+  "constants": [
+    {
+      "id": "palette",
+      "type": "vm.catalog"
+    },
+    {
+      "id": "p.size",
+      "type": "vm.value"
+    },
+    {
+      "id": "p.colour",
+      "type": "vm.value"
+    },
+    {
+      "id": "p.label",
+      "type": "vm.value"
+    },
+    {
+      "id": "p.background",
+      "type": "vm.value"
+    },
+    {
+      "id": "p.shape",
+      "type": "vm.value"
+    },
+    {
+      "id": "p.style",
+      "type": "vm.value"
+    },
+    {
+      "id": "p.left",
+      "type": "vm.value"
+    },
+    {
+      "id": "p.right",
+      "type": "vm.value"
+    },
+    {
+      "id": "p.up",
+      "type": "vm.value"
+    },
+    {
+      "id": "p.down",
+      "type": "vm.value"
+    },
+    {
+      "id": "p.top",
+      "type": "vm.value"
+    },
+    {
+      "id": "p.bottom",
+      "type": "vm.value"
+    },
+    {
+      "id": "p.farleft",
+      "type": "vm.value"
+    },
+    {
+      "id": "p.farright",
+      "type": "vm.value"
+    },
+    {
+      "id": "p.row",
+      "type": "vm.value"
+    },
+    {
+      "id": "p.column",
+      "type": "vm.value"
+    },
+    {
+      "id": "p.below",
+      "type": "vm.value"
+    },
+    {
+      "id": "p.above",
+      "type": "vm.value"
+    },
+    {
+      "id": "p.grow",
+      "type": "vm.value"
+    },
+    {
+      "id": "p.shrink",
+      "type": "vm.value"
+    },
+    {
+      "id": "p.node",
+      "type": "vm.value"
+    },
+    {
+      "id": "p.edge",
+      "type": "vm.value"
+    },
+    {
+      "id": "p.group",
+      "type": "vm.value"
+    },
+    {
+      "id": "p.object",
+      "type": "vm.value"
+    },
+    {
+      "id": "p.user",
+      "type": "vm.value"
+    },
+    {
+      "id": "p.assistant",
+      "type": "vm.value"
+    },
+    {
+      "id": "p.box",
+      "type": "vm.value"
+    },
+    {
+      "id": "speech.ack",
+      "type": "dialog.choice"
+    },
+    {
+      "id": "speech.affection",
+      "type": "dialog.choice"
+    },
+    {
+      "id": "speech.bye",
+      "type": "dialog.choice"
+    },
+    {
+      "id": "speech.celebrate",
+      "type": "dialog.choice"
+    },
+    {
+      "id": "speech.change",
+      "type": "dialog.choice"
+    },
+    {
+      "id": "speech.clarify",
+      "type": "dialog.choice"
+    },
+    {
+      "id": "speech.company",
+      "type": "dialog.choice"
+    },
+    {
+      "id": "speech.difficult",
+      "type": "dialog.choice"
+    },
+    {
+      "id": "speech.encourage",
+      "type": "dialog.choice"
+    },
+    {
+      "id": "speech.enjoy",
+      "type": "dialog.choice"
+    },
+    {
+      "id": "speech.event-how",
+      "type": "dialog.choice"
+    },
+    {
+      "id": "speech.event-next",
+      "type": "dialog.choice"
+    },
+    {
+      "id": "speech.event-when",
+      "type": "dialog.choice"
+    },
+    {
+      "id": "speech.event-where",
+      "type": "dialog.choice"
+    },
+    {
+      "id": "speech.event-why",
+      "type": "dialog.choice"
+    },
+    {
+      "id": "speech.explain",
+      "type": "dialog.choice"
+    },
+    {
+      "id": "speech.fun",
+      "type": "dialog.choice"
+    },
+    {
+      "id": "speech.future",
+      "type": "dialog.choice"
+    },
+    {
+      "id": "speech.greet",
+      "type": "dialog.choice"
+    },
+    {
+      "id": "speech.interested",
+      "type": "dialog.choice"
+    },
+    {
+      "id": "speech.invite",
+      "type": "dialog.choice"
+    },
+    {
+      "id": "speech.listen",
+      "type": "dialog.choice"
+    },
+    {
+      "id": "speech.meet",
+      "type": "dialog.choice"
+    },
+    {
+      "id": "speech.patience",
+      "type": "dialog.choice"
+    },
+    {
+      "id": "speech.positive",
+      "type": "dialog.choice"
+    },
+    {
+      "id": "speech.relief",
+      "type": "dialog.choice"
+    },
+    {
+      "id": "speech.repair",
+      "type": "dialog.choice"
+    },
+    {
+      "id": "speech.reveal",
+      "type": "dialog.choice"
+    },
+    {
+      "id": "speech.scope",
+      "type": "dialog.choice"
+    },
+    {
+      "id": "speech.self-abilities",
+      "type": "dialog.choice"
+    },
+    {
+      "id": "speech.self-age",
+      "type": "dialog.choice"
+    },
+    {
+      "id": "speech.self-body",
+      "type": "dialog.choice"
+    },
+    {
+      "id": "speech.self-feelings",
+      "type": "dialog.choice"
+    },
+    {
+      "id": "speech.self-identity",
+      "type": "dialog.choice"
+    },
+    {
+      "id": "speech.self-location",
+      "type": "dialog.choice"
+    },
+    {
+      "id": "speech.self-name",
+      "type": "dialog.choice"
+    },
+    {
+      "id": "speech.start",
+      "type": "dialog.choice"
+    },
+    {
+      "id": "speech.support",
+      "type": "dialog.choice"
+    },
+    {
+      "id": "speech.surprise",
+      "type": "dialog.choice"
+    },
+    {
+      "id": "speech.thanks",
+      "type": "dialog.choice"
+    },
+    {
+      "id": "speech.understand",
+      "type": "dialog.choice"
+    },
+    {
+      "id": "speech.well",
+      "type": "dialog.choice"
+    },
+    {
+      "id": "p.grid",
+      "type": "vm.value"
+    },
+    {
+      "id": "p.ring",
+      "type": "vm.value"
+    },
+    {
+      "id": "p.tree",
+      "type": "vm.value"
+    },
+    {
+      "id": "p.flow",
+      "type": "vm.value"
+    },
+    {
+      "id": "p.hub",
+      "type": "vm.value"
+    },
+    {
+      "id": "p.font",
+      "type": "vm.value"
+    },
+    {
+      "id": "p.tip",
+      "type": "vm.value"
+    },
+    {
+      "id": "p.tail",
+      "type": "vm.value"
+    },
+    {
+      "id": "p.route",
+      "type": "vm.value"
+    },
+    {
+      "id": "p.auto",
+      "type": "vm.value"
+    },
+    {
+      "id": "p.wider.centre",
+      "type": "vm.value"
+    },
+    {
+      "id": "p.wider.left",
+      "type": "vm.value"
+    },
+    {
+      "id": "p.wider.right",
+      "type": "vm.value"
+    },
+    {
+      "id": "p.narrower.centre",
+      "type": "vm.value"
+    },
+    {
+      "id": "p.narrower.left",
+      "type": "vm.value"
+    },
+    {
+      "id": "p.narrower.right",
+      "type": "vm.value"
+    },
+    {
+      "id": "p.taller.centre",
+      "type": "vm.value"
+    },
+    {
+      "id": "p.taller.top",
+      "type": "vm.value"
+    },
+    {
+      "id": "p.taller.bottom",
+      "type": "vm.value"
+    },
+    {
+      "id": "p.shorter.centre",
+      "type": "vm.value"
+    },
+    {
+      "id": "p.shorter.top",
+      "type": "vm.value"
+    },
+    {
+      "id": "p.shorter.bottom",
+      "type": "vm.value"
+    },
+    {
+      "id": "party.user",
+      "type": "dialog.subject"
+    },
+    {
+      "id": "party.assistant",
+      "type": "dialog.subject"
+    },
+    {
+      "id": "kind.person",
+      "type": "dialog.category"
+    },
+    {
+      "id": "kind.group",
+      "type": "dialog.category"
+    },
+    {
+      "id": "kind.place",
+      "type": "dialog.category"
+    },
+    {
+      "id": "kind.object",
+      "type": "dialog.category"
+    },
+    {
+      "id": "kind.animal",
+      "type": "dialog.category"
+    },
+    {
+      "id": "kind.event",
+      "type": "dialog.category"
+    },
+    {
+      "id": "kind.activity",
+      "type": "dialog.category"
+    },
+    {
+      "id": "kind.concept",
+      "type": "dialog.category"
+    },
+    {
+      "id": "fresh.person",
+      "type": "dialog.category"
+    },
+    {
+      "id": "fresh.group",
+      "type": "dialog.category"
+    },
+    {
+      "id": "fresh.place",
+      "type": "dialog.category"
+    },
+    {
+      "id": "fresh.object",
+      "type": "dialog.category"
+    },
+    {
+      "id": "fresh.animal",
+      "type": "dialog.category"
+    },
+    {
+      "id": "fresh.event",
+      "type": "dialog.category"
+    },
+    {
+      "id": "fresh.activity",
+      "type": "dialog.category"
+    },
+    {
+      "id": "fresh.concept",
+      "type": "dialog.category"
+    },
+    {
+      "id": "field.name",
+      "type": "dialog.predicate"
+    },
+    {
+      "id": "field.city",
+      "type": "dialog.predicate"
+    },
+    {
+      "id": "field.work",
+      "type": "dialog.predicate"
+    },
+    {
+      "id": "field.hobby",
+      "type": "dialog.predicate"
+    },
+    {
+      "id": "field.likes",
+      "type": "dialog.predicate"
+    },
+    {
+      "id": "field.colour",
+      "type": "dialog.predicate"
+    },
+    {
+      "id": "field.age",
+      "type": "dialog.predicate"
+    },
+    {
+      "id": "field.feeling",
+      "type": "dialog.predicate"
+    },
+    {
+      "id": "field.goal",
+      "type": "dialog.predicate"
+    },
+    {
+      "id": "field.place",
+      "type": "dialog.predicate"
+    },
+    {
+      "id": "field.time",
+      "type": "dialog.predicate"
+    },
+    {
+      "id": "field.cause",
+      "type": "dialog.predicate"
+    },
+    {
+      "id": "field.companion",
+      "type": "dialog.predicate"
+    },
+    {
+      "id": "field.activity",
+      "type": "dialog.predicate"
+    },
+    {
+      "id": "field.type",
+      "type": "dialog.predicate"
+    },
+    {
+      "id": "cue.name",
+      "type": "frames.field"
+    },
+    {
+      "id": "cue.city",
+      "type": "frames.field"
+    },
+    {
+      "id": "cue.work",
+      "type": "frames.field"
+    },
+    {
+      "id": "cue.hobby",
+      "type": "frames.field"
+    },
+    {
+      "id": "cue.likes",
+      "type": "frames.field"
+    },
+    {
+      "id": "cue.colour",
+      "type": "frames.field"
+    },
+    {
+      "id": "cue.age",
+      "type": "frames.field"
+    },
+    {
+      "id": "cue.feeling",
+      "type": "frames.field"
+    },
+    {
+      "id": "cue.goal",
+      "type": "frames.field"
+    },
+    {
+      "id": "cue.place",
+      "type": "frames.field"
+    },
+    {
+      "id": "cue.time",
+      "type": "frames.field"
+    },
+    {
+      "id": "cue.cause",
+      "type": "frames.field"
+    },
+    {
+      "id": "cue.companion",
+      "type": "frames.field"
+    },
+    {
+      "id": "cue.activity",
+      "type": "frames.field"
+    },
+    {
+      "id": "cue.type",
+      "type": "frames.field"
+    },
+    {
+      "id": "act.write",
+      "type": "frames.act"
+    },
+    {
+      "id": "act.correct",
+      "type": "frames.act"
+    },
+    {
+      "id": "act.deny",
+      "type": "frames.act"
+    },
+    {
+      "id": "direction.out",
+      "type": "frames.direction"
+    },
+    {
+      "id": "direction.in",
+      "type": "frames.direction"
+    },
+    {
+      "id": "relation.role",
+      "type": "frames.relation"
+    },
+    {
+      "id": "accept.person",
+      "type": "frames.kind"
+    },
+    {
+      "id": "accept.group",
+      "type": "frames.kind"
+    },
+    {
+      "id": "accept.place",
+      "type": "frames.kind"
+    },
+    {
+      "id": "accept.object",
+      "type": "frames.kind"
+    },
+    {
+      "id": "accept.animal",
+      "type": "frames.kind"
+    },
+    {
+      "id": "accept.event",
+      "type": "frames.kind"
+    },
+    {
+      "id": "accept.activity",
+      "type": "frames.kind"
+    },
+    {
+      "id": "accept.concept",
+      "type": "frames.kind"
+    },
+    {
+      "id": "knowledge.language",
+      "type": "knowledge.source"
+    },
+    {
+      "id": "knowledge.basics",
+      "type": "knowledge.source"
+    },
+    {
+      "id": "knowledge.general",
+      "type": "knowledge.source"
+    },
+    {
+      "id": "knowledge.taxonomy",
+      "type": "knowledge.source"
+    },
+    {
+      "id": "knowledge.places",
+      "type": "knowledge.source"
+    },
+    {
+      "id": "knowledge.biography",
+      "type": "knowledge.source"
+    },
+    {
+      "id": "knowledge.art",
+      "type": "knowledge.source"
+    },
+    {
+      "id": "knowledge.design",
+      "type": "knowledge.source"
+    },
+    {
+      "id": "knowledge.geometry",
+      "type": "knowledge.source"
+    },
+    {
+      "id": "knowledge.metadata",
+      "type": "knowledge.source"
+    },
+    {
+      "id": "knowledge.procedures",
+      "type": "knowledge.source"
+    },
+    {
+      "id": "direction.value",
+      "type": "frames.direction"
+    },
+    {
+      "id": "kb.legs",
+      "type": "knowledge.field"
+    },
+    {
+      "id": "kb.eats",
+      "type": "knowledge.field"
+    },
+    {
+      "id": "kb.habitat",
+      "type": "knowledge.field"
+    },
+    {
+      "id": "kb.sound",
+      "type": "knowledge.field"
+    },
+    {
+      "id": "kb.baby",
+      "type": "knowledge.field"
+    },
+    {
+      "id": "kb.population",
+      "type": "knowledge.field"
+    },
+    {
+      "id": "kb.capital",
+      "type": "knowledge.field"
+    },
+    {
+      "id": "kb.country",
+      "type": "knowledge.field"
+    },
+    {
+      "id": "kb.next",
+      "type": "knowledge.field"
+    },
+    {
+      "id": "score.1",
+      "type": "profile.score"
+    },
+    {
+      "id": "score.2",
+      "type": "profile.score"
+    },
+    {
+      "id": "score.3",
+      "type": "profile.score"
+    },
+    {
+      "id": "score.4",
+      "type": "profile.score"
+    },
+    {
+      "id": "score.5",
+      "type": "profile.score"
+    },
+    {
+      "id": "action.continue",
+      "type": "profile.action"
+    },
+    {
+      "id": "action.switch",
+      "type": "profile.action"
+    },
+    {
+      "id": "action.resume",
+      "type": "profile.action"
+    },
+    {
+      "id": "status.answered",
+      "type": "profile.status"
+    },
+    {
+      "id": "status.declined",
+      "type": "profile.status"
+    },
+    {
+      "id": "axis.lead",
+      "type": "profile.axis"
+    },
+    {
+      "id": "axis.team",
+      "type": "profile.axis"
+    },
+    {
+      "id": "axis.craft",
+      "type": "profile.axis"
+    },
+    {
+      "id": "axis.execute",
+      "type": "profile.axis"
+    },
+    {
+      "id": "axis.mentor",
+      "type": "profile.axis"
+    },
+    {
+      "id": "axis.adaptive",
+      "type": "profile.axis"
+    },
+    {
+      "id": "axis.mediate",
+      "type": "profile.axis"
+    },
+    {
+      "id": "axis.social",
+      "type": "profile.axis"
+    },
+    {
+      "id": "axis.warmth",
+      "type": "profile.axis"
+    },
+    {
+      "id": "axis.order",
+      "type": "profile.axis"
+    },
+    {
+      "id": "axis.steady",
+      "type": "profile.axis"
+    },
+    {
+      "id": "axis.open",
+      "type": "profile.axis"
+    },
+    {
+      "id": "axis.practical",
+      "type": "profile.axis"
+    },
+    {
+      "id": "axis.inquiry",
+      "type": "profile.axis"
+    },
+    {
+      "id": "axis.creative",
+      "type": "profile.axis"
+    },
+    {
+      "id": "axis.helping",
+      "type": "profile.axis"
+    },
+    {
+      "id": "axis.enterprise",
+      "type": "profile.axis"
+    },
+    {
+      "id": "axis.systems",
+      "type": "profile.axis"
+    },
+    {
+      "id": "axis.movement",
+      "type": "profile.axis"
+    },
+    {
+      "id": "axis.nature",
+      "type": "profile.axis"
+    },
+    {
+      "id": "axis.travel",
+      "type": "profile.axis"
+    },
+    {
+      "id": "axis.initiative",
+      "type": "profile.axis"
+    },
+    {
+      "id": "axis.risk",
+      "type": "profile.axis"
+    },
+    {
+      "id": "axis.experiment",
+      "type": "profile.axis"
+    },
+    {
+      "id": "axis.opportunity",
+      "type": "profile.axis"
+    },
+    {
+      "id": "axis.persist",
+      "type": "profile.axis"
+    },
+    {
+      "id": "axis.resource",
+      "type": "profile.axis"
+    },
+    {
+      "id": "axis.sales",
+      "type": "profile.axis"
+    },
+    {
+      "id": "axis.money",
+      "type": "profile.axis"
+    },
+    {
+      "id": "axis.people",
+      "type": "profile.axis"
+    },
+    {
+      "id": "axis.product",
+      "type": "profile.axis"
+    },
+    {
+      "id": "axis.operations",
+      "type": "profile.axis"
+    },
+    {
+      "id": "axis.marketing",
+      "type": "profile.axis"
+    },
+    {
+      "id": "axis.retention",
+      "type": "profile.axis"
+    },
+    {
+      "id": "axis.autonomy",
+      "type": "profile.axis"
+    },
+    {
+      "id": "axis.care",
+      "type": "profile.axis"
+    },
+    {
+      "id": "axis.fairness",
+      "type": "profile.axis"
+    },
+    {
+      "id": "axis.security",
+      "type": "profile.axis"
+    },
+    {
+      "id": "axis.achievement",
+      "type": "profile.axis"
+    },
+    {
+      "id": "axis.purpose",
+      "type": "profile.axis"
+    },
+    {
+      "id": "axis.agency",
+      "type": "profile.axis"
+    },
+    {
+      "id": "axis.trust",
+      "type": "profile.axis"
+    },
+    {
+      "id": "axis.optimism",
+      "type": "profile.axis"
+    },
+    {
+      "id": "axis.perspective",
+      "type": "profile.axis"
+    },
+    {
+      "id": "axis.community",
+      "type": "profile.axis"
+    },
+    {
+      "id": "axis.horizon",
+      "type": "profile.axis"
+    },
+    {
+      "id": "axis.reading",
+      "type": "profile.axis"
+    },
+    {
+      "id": "axis.arts",
+      "type": "profile.axis"
+    },
+    {
+      "id": "axis.science",
+      "type": "profile.axis"
+    },
+    {
+      "id": "axis.humanities",
+      "type": "profile.axis"
+    },
+    {
+      "id": "axis.learning",
+      "type": "profile.axis"
+    },
+    {
+      "id": "axis.languages",
+      "type": "profile.axis"
+    },
+    {
+      "id": "axis.media",
+      "type": "profile.axis"
+    },
+    {
+      "id": "axis.reasoning",
+      "type": "profile.axis"
+    }
+  ]
+}

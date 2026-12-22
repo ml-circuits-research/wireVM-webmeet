@@ -15,3 +15,12 @@ Write code, identifiers, comments and developer notes in English. Maintain the W
 ## Server-side jobs
 
 Use pworker for all server-side model calls, including local generation, evaluation, OpenAI and Anthropic. Register jobs and record the model, purpose and run ID. Schedule GPU workloads through pworker. Keep the public browser-only demo independent.
+
+## Whole-menu training gate
+
+Before any new toolVSS or wireVSS fit, including a continuation or a learned argument projection, follow the owner's instructions in reviews 34 and 35 and the latest PLAN.md.
+
+- Enumerate the full active contract, including control, every typed argument pattern, adjacent calls, reference method and match count, conversation transitions and diagram structures. Recheck the installed menu against the inventory. Subsets used by individual experiments cannot define product coverage.
+- Do not start any fit while a wanted row is empty. Check the actual final training schedule after filtering and split assignment. Unclassified and unsupported rows remain visible and unresolved. No local experiment, reviewer or author can exclude a product row. Only the owner can decide exclusions. Record the owner's decision and scope. Keep evidence for contract impossibility distinct from an untested or failed witness.
+- Generate typed plans first. Verify every intended result in the real executor. Vary the world, labels and form of reference across paraphrases. Group by plan before splitting. Retain failed attempts, unknowns and repeated syntax. Keep all evaluation wording and sealed decisions separate.
+- Publish the training and evaluation coverage tables with any measured result. Answer review.md in PLAN.md. Do not edit review.md. Follow the server-side pworker rule above, including subscription-only Claude Code when generating text.

@@ -1,0 +1,15 @@
+{
+  "families": "b0195120ddfbabb971d405950899af01aa3b03ce3c82a3a23d26cdb1fb50c926",
+  "menu": "3d28ebd6e653fa402a98ebd0df70f3391049d240884c293cdcb724beb066e043",
+  "trace": "291c3b5880e88ca0199335656200802ebe043a804474b2418078ca5784d37450",
+  "accepted": "4d9d3ead518059690b96bb03894e5a29e21366e1ca8ca1c59b9381e849a3d277",
+  "rows": 1360,
+  "decisions": 7390,
+  "parents": 272,
+  "sameTypedPlans": true,
+  "scope": "Paired language study only. Other operations and reuse gaps are unresolved.",
+  "censuses": {
+    "one": "22ce5f4bcf2cff07963cce5ccb495a4d73b2790511a6a76c82810d672b26e33a",
+    "five": "57a1287efed1477ba202b3b768df9536c405a224e2f682a89619447389f9f5a9"
+  }
+}

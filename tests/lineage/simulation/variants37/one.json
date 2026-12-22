@@ -1,0 +1,642 @@
+{
+  "phase": "one",
+  "accepted": "4d9d3ead518059690b96bb03894e5a29e21366e1ca8ca1c59b9381e849a3d277",
+  "trace": "291c3b5880e88ca0199335656200802ebe043a804474b2418078ca5784d37450",
+  "menu": "3d28ebd6e653fa402a98ebd0df70f3391049d240884c293cdcb724beb066e043",
+  "turns": 1360,
+  "decisions": 7390,
+  "operations": {
+    "STOP": {
+      "available": 7390,
+      "chosen": 1360
+    },
+    "tool.dialog-ask": {
+      "available": 0,
+      "chosen": 0
+    },
+    "tool.dialog-owner": {
+      "available": 7390,
+      "chosen": 0
+    },
+    "tool.dialog-pending": {
+      "available": 7390,
+      "chosen": 0
+    },
+    "tool.dialog-pick": {
+      "available": 7390,
+      "chosen": 0
+    },
+    "tool.dialog-reply": {
+      "available": 7390,
+      "chosen": 0
+    },
+    "tool.dialog-report": {
+      "available": 0,
+      "chosen": 0
+    },
+    "tool.dialog-resolve": {
+      "available": 7390,
+      "chosen": 0
+    },
+    "tool.draw-all": {
+      "available": 7390,
+      "chosen": 0
+    },
+    "tool.draw-arrow": {
+      "available": 6840,
+      "chosen": 2445
+    },
+    "tool.draw-ask": {
+      "available": 7390,
+      "chosen": 0
+    },
+    "tool.draw-ask-link": {
+      "available": 6840,
+      "chosen": 0
+    },
+    "tool.draw-at": {
+      "available": 6840,
+      "chosen": 0
+    },
+    "tool.draw-bar": {
+      "available": 7390,
+      "chosen": 0
+    },
+    "tool.draw-bend": {
+      "available": 2485,
+      "chosen": 0
+    },
+    "tool.draw-cancel": {
+      "available": 7390,
+      "chosen": 0
+    },
+    "tool.draw-clear": {
+      "available": 7390,
+      "chosen": 0
+    },
+    "tool.draw-clear-chart": {
+      "available": 7390,
+      "chosen": 0
+    },
+    "tool.draw-complete-link": {
+      "available": 6840,
+      "chosen": 0
+    },
+    "tool.draw-copy": {
+      "available": 6840,
+      "chosen": 0
+    },
+    "tool.draw-count": {
+      "available": 7390,
+      "chosen": 0
+    },
+    "tool.draw-delete": {
+      "available": 6840,
+      "chosen": 0
+    },
+    "tool.draw-dimensions": {
+      "available": 6840,
+      "chosen": 0
+    },
+    "tool.draw-examples": {
+      "available": 7390,
+      "chosen": 0
+    },
+    "tool.draw-explain": {
+      "available": 7390,
+      "chosen": 0
+    },
+    "tool.draw-export": {
+      "available": 7390,
+      "chosen": 0
+    },
+    "tool.draw-find": {
+      "available": 7390,
+      "chosen": 0
+    },
+    "tool.draw-group": {
+      "available": 0,
+      "chosen": 0
+    },
+    "tool.draw-help": {
+      "available": 7390,
+      "chosen": 0
+    },
+    "tool.draw-include": {
+      "available": 0,
+      "chosen": 0
+    },
+    "tool.draw-inspect": {
+      "available": 6840,
+      "chosen": 0
+    },
+    "tool.draw-inventory": {
+      "available": 7390,
+      "chosen": 0
+    },
+    "tool.draw-layout": {
+      "available": 0,
+      "chosen": 0
+    },
+    "tool.draw-move": {
+      "available": 6840,
+      "chosen": 0
+    },
+    "tool.draw-node": {
+      "available": 7390,
+      "chosen": 2235
+    },
+    "tool.draw-pair": {
+      "available": 6840,
+      "chosen": 0
+    },
+    "tool.draw-place": {
+      "available": 6840,
+      "chosen": 0
+    },
+    "tool.draw-reconnect": {
+      "available": 2485,
+      "chosen": 0
+    },
+    "tool.draw-redirect": {
+      "available": 2485,
+      "chosen": 0
+    },
+    "tool.draw-redo": {
+      "available": 7390,
+      "chosen": 0
+    },
+    "tool.draw-remove": {
+      "available": 6840,
+      "chosen": 0
+    },
+    "tool.draw-rename": {
+      "available": 6840,
+      "chosen": 315
+    },
+    "tool.draw-reset": {
+      "available": 7390,
+      "chosen": 0
+    },
+    "tool.draw-reverse": {
+      "available": 2485,
+      "chosen": 0
+    },
+    "tool.draw-scale": {
+      "available": 6840,
+      "chosen": 380
+    },
+    "tool.draw-select": {
+      "available": 6840,
+      "chosen": 0
+    },
+    "tool.draw-set": {
+      "available": 6840,
+      "chosen": 655
+    },
+    "tool.draw-shape": {
+      "available": 7390,
+      "chosen": 0
+    },
+    "tool.draw-shift": {
+      "available": 6840,
+      "chosen": 0
+    },
+    "tool.draw-stretch": {
+      "available": 6840,
+      "chosen": 0
+    },
+    "tool.draw-swap": {
+      "available": 6840,
+      "chosen": 0
+    },
+    "tool.draw-undo": {
+      "available": 7390,
+      "chosen": 0
+    },
+    "tool.draw-ungroup": {
+      "available": 0,
+      "chosen": 0
+    },
+    "tool.frame-link": {
+      "available": 7390,
+      "chosen": 0
+    },
+    "tool.frame-find": {
+      "available": 7390,
+      "chosen": 0
+    },
+    "tool.frame-set": {
+      "available": 7390,
+      "chosen": 0
+    },
+    "tool.frame-lookup": {
+      "available": 7390,
+      "chosen": 0
+    },
+    "tool.frame-confirm": {
+      "available": 7390,
+      "chosen": 0
+    },
+    "tool.frame-address": {
+      "available": 7390,
+      "chosen": 0
+    },
+    "tool.frame-update": {
+      "available": 0,
+      "chosen": 0
+    },
+    "tool.frame-get": {
+      "available": 0,
+      "chosen": 0
+    },
+    "tool.frame-inverse": {
+      "available": 7390,
+      "chosen": 0
+    },
+    "tool.frame-related": {
+      "available": 7390,
+      "chosen": 0
+    },
+    "tool.identity-also": {
+      "available": 7390,
+      "chosen": 0
+    },
+    "tool.identity-except": {
+      "available": 7390,
+      "chosen": 0
+    },
+    "tool.knowledge-find": {
+      "available": 7390,
+      "chosen": 0
+    },
+    "tool.knowledge-get": {
+      "available": 0,
+      "chosen": 0
+    },
+    "tool.profile-observe": {
+      "available": 7390,
+      "chosen": 0
+    },
+    "tool.profile-infer": {
+      "available": 7390,
+      "chosen": 0
+    },
+    "tool.profile-retract": {
+      "available": 0,
+      "chosen": 0
+    },
+    "tool.profile-ask": {
+      "available": 7390,
+      "chosen": 0
+    },
+    "tool.profile-close": {
+      "available": 0,
+      "chosen": 0
+    }
+  },
+  "required": {
+    "createFromBlank": 2235,
+    "linkNew": 4530,
+    "existingObject": 1710,
+    "tool.draw-rename": 315,
+    "tool.draw-set": 655,
+    "tool.draw-scale": 380,
+    "p.shape": 315,
+    "p.colour": 340,
+    "p.grow": 190,
+    "p.shrink": 190
+  },
+  "reuse": [
+    {
+      "stratum": "tool.draw-arrow/tool.draw-arrow.from/5/3/2",
+      "same": 60,
+      "different": 5,
+      "verdict": "wanted",
+      "missing": []
+    },
+    {
+      "stratum": "tool.draw-arrow/tool.draw-arrow.from/6/3/2",
+      "same": 5,
+      "different": 45,
+      "verdict": "wanted",
+      "missing": []
+    },
+    {
+      "stratum": "tool.draw-arrow/tool.draw-arrow.from/6/4/2",
+      "same": 330,
+      "different": 5,
+      "verdict": "wanted",
+      "missing": []
+    },
+    {
+      "stratum": "tool.draw-arrow/tool.draw-arrow.from/7/3/2",
+      "same": 20,
+      "different": 10,
+      "verdict": "wanted",
+      "missing": []
+    },
+    {
+      "stratum": "tool.draw-arrow/tool.draw-arrow.from/7/4/2",
+      "same": 70,
+      "different": 265,
+      "verdict": "wanted",
+      "missing": []
+    },
+    {
+      "stratum": "tool.draw-arrow/tool.draw-arrow.from/7/5/2",
+      "same": 130,
+      "different": 5,
+      "verdict": "wanted",
+      "missing": []
+    },
+    {
+      "stratum": "tool.draw-arrow/tool.draw-arrow.from/8/3/2",
+      "same": 10,
+      "different": 0,
+      "verdict": "wanted",
+      "missing": [
+        "different"
+      ]
+    },
+    {
+      "stratum": "tool.draw-arrow/tool.draw-arrow.from/8/4/2",
+      "same": 110,
+      "different": 185,
+      "verdict": "wanted",
+      "missing": []
+    },
+    {
+      "stratum": "tool.draw-arrow/tool.draw-arrow.from/8/5/2",
+      "same": 40,
+      "different": 95,
+      "verdict": "wanted",
+      "missing": []
+    },
+    {
+      "stratum": "tool.draw-arrow/tool.draw-arrow.from/9/3/2",
+      "same": 5,
+      "different": 0,
+      "verdict": "wanted",
+      "missing": [
+        "different"
+      ]
+    },
+    {
+      "stratum": "tool.draw-arrow/tool.draw-arrow.from/9/4/2",
+      "same": 100,
+      "different": 85,
+      "verdict": "wanted",
+      "missing": []
+    },
+    {
+      "stratum": "tool.draw-arrow/tool.draw-arrow.from/9/5/2",
+      "same": 25,
+      "different": 110,
+      "verdict": "wanted",
+      "missing": []
+    },
+    {
+      "stratum": "tool.draw-arrow/tool.draw-arrow.to/5/3/2",
+      "same": 10,
+      "different": 55,
+      "verdict": "wanted",
+      "missing": []
+    },
+    {
+      "stratum": "tool.draw-arrow/tool.draw-arrow.to/6/3/2",
+      "same": 45,
+      "different": 5,
+      "verdict": "wanted",
+      "missing": []
+    },
+    {
+      "stratum": "tool.draw-arrow/tool.draw-arrow.to/6/4/2",
+      "same": 20,
+      "different": 315,
+      "verdict": "wanted",
+      "missing": []
+    },
+    {
+      "stratum": "tool.draw-arrow/tool.draw-arrow.to/7/3/2",
+      "same": 15,
+      "different": 15,
+      "verdict": "wanted",
+      "missing": []
+    },
+    {
+      "stratum": "tool.draw-arrow/tool.draw-arrow.to/7/4/2",
+      "same": 220,
+      "different": 115,
+      "verdict": "wanted",
+      "missing": []
+    },
+    {
+      "stratum": "tool.draw-arrow/tool.draw-arrow.to/7/5/2",
+      "same": 5,
+      "different": 130,
+      "verdict": "wanted",
+      "missing": []
+    },
+    {
+      "stratum": "tool.draw-arrow/tool.draw-arrow.to/8/3/2",
+      "same": 0,
+      "different": 10,
+      "verdict": "wanted",
+      "missing": [
+        "same"
+      ]
+    },
+    {
+      "stratum": "tool.draw-arrow/tool.draw-arrow.to/8/4/2",
+      "same": 140,
+      "different": 155,
+      "verdict": "wanted",
+      "missing": []
+    },
+    {
+      "stratum": "tool.draw-arrow/tool.draw-arrow.to/8/5/2",
+      "same": 40,
+      "different": 95,
+      "verdict": "wanted",
+      "missing": []
+    },
+    {
+      "stratum": "tool.draw-arrow/tool.draw-arrow.to/9/3/2",
+      "same": 0,
+      "different": 5,
+      "verdict": "wanted",
+      "missing": [
+        "same"
+      ]
+    },
+    {
+      "stratum": "tool.draw-arrow/tool.draw-arrow.to/9/4/2",
+      "same": 70,
+      "different": 115,
+      "verdict": "wanted",
+      "missing": []
+    },
+    {
+      "stratum": "tool.draw-arrow/tool.draw-arrow.to/9/5/2",
+      "same": 65,
+      "different": 70,
+      "verdict": "wanted",
+      "missing": []
+    },
+    {
+      "stratum": "tool.draw-arrow/tool.draw-rename.target/2/3/2",
+      "same": 10,
+      "different": 0,
+      "verdict": "wanted",
+      "missing": [
+        "different"
+      ]
+    },
+    {
+      "stratum": "tool.draw-arrow/tool.draw-set.target/2/3/2",
+      "same": 20,
+      "different": 0,
+      "verdict": "wanted",
+      "missing": [
+        "different"
+      ]
+    },
+    {
+      "stratum": "tool.draw-rename/tool.draw-arrow.from/2/2/1",
+      "same": 20,
+      "different": 10,
+      "verdict": "wanted",
+      "missing": []
+    },
+    {
+      "stratum": "tool.draw-rename/tool.draw-arrow.to/2/2/1",
+      "same": 10,
+      "different": 20,
+      "verdict": "wanted",
+      "missing": []
+    },
+    {
+      "stratum": "tool.draw-rename/tool.draw-rename.target/2/2/1",
+      "same": 0,
+      "different": 10,
+      "verdict": "wanted",
+      "missing": [
+        "same"
+      ]
+    },
+    {
+      "stratum": "tool.draw-rename/tool.draw-scale.target/2/2/1",
+      "same": 40,
+      "different": 20,
+      "verdict": "wanted",
+      "missing": []
+    },
+    {
+      "stratum": "tool.draw-rename/tool.draw-set.target/2/2/1",
+      "same": 0,
+      "different": 40,
+      "verdict": "wanted",
+      "missing": [
+        "same"
+      ]
+    },
+    {
+      "stratum": "tool.draw-scale/tool.draw-arrow.from/2/2/1",
+      "same": 20,
+      "different": 10,
+      "verdict": "wanted",
+      "missing": []
+    },
+    {
+      "stratum": "tool.draw-scale/tool.draw-arrow.to/2/2/1",
+      "same": 10,
+      "different": 20,
+      "verdict": "wanted",
+      "missing": []
+    },
+    {
+      "stratum": "tool.draw-scale/tool.draw-rename.target/2/2/1",
+      "same": 0,
+      "different": 20,
+      "verdict": "wanted",
+      "missing": [
+        "same"
+      ]
+    },
+    {
+      "stratum": "tool.draw-scale/tool.draw-scale.target/2/2/1",
+      "same": 20,
+      "different": 20,
+      "verdict": "wanted",
+      "missing": []
+    },
+    {
+      "stratum": "tool.draw-scale/tool.draw-set.target/2/2/1",
+      "same": 0,
+      "different": 40,
+      "verdict": "wanted",
+      "missing": [
+        "same"
+      ]
+    },
+    {
+      "stratum": "tool.draw-set/tool.draw-arrow.from/2/2/1",
+      "same": 40,
+      "different": 20,
+      "verdict": "wanted",
+      "missing": []
+    },
+    {
+      "stratum": "tool.draw-set/tool.draw-arrow.to/2/2/1",
+      "same": 20,
+      "different": 40,
+      "verdict": "wanted",
+      "missing": []
+    },
+    {
+      "stratum": "tool.draw-set/tool.draw-rename.target/2/2/1",
+      "same": 75,
+      "different": 40,
+      "verdict": "wanted",
+      "missing": []
+    },
+    {
+      "stratum": "tool.draw-set/tool.draw-scale.target/2/2/1",
+      "same": 80,
+      "different": 40,
+      "verdict": "wanted",
+      "missing": []
+    },
+    {
+      "stratum": "tool.draw-set/tool.draw-set.target/2/2/1",
+      "same": 40,
+      "different": 70,
+      "verdict": "wanted",
+      "missing": []
+    }
+  ],
+  "missing": [
+    "tool.draw-arrow/tool.draw-arrow.from/8/3/2/different",
+    "tool.draw-arrow/tool.draw-arrow.from/9/3/2/different",
+    "tool.draw-arrow/tool.draw-arrow.to/8/3/2/same",
+    "tool.draw-arrow/tool.draw-arrow.to/9/3/2/same",
+    "tool.draw-arrow/tool.draw-rename.target/2/3/2/different",
+    "tool.draw-arrow/tool.draw-set.target/2/3/2/different",
+    "tool.draw-rename/tool.draw-rename.target/2/2/1/same",
+    "tool.draw-rename/tool.draw-set.target/2/2/1/same",
+    "tool.draw-scale/tool.draw-rename.target/2/2/1/same",
+    "tool.draw-scale/tool.draw-set.target/2/2/1/same"
+  ],
+  "warnings": {
+    "unavailable": 243295,
+    "zero": 93919,
+    "low": 19,
+    "high": 1
+  },
+  "maximumObservedPosition": 10,
+  "positionBudget": 4096,
+  "reuseStudyWouldPass": false,
+  "allocation": "6765ed6e5f3ede96af5593ca6b4ba45f4f66095122e09f65d84196c8c90e9885",
+  "scope": "Descriptive menu census. No certification of general product coverage."
+}
