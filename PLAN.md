@@ -1,5 +1,25 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 19:56 · Cum separăm efectul datelor de schimbarea citirii
+
+**wireVSS** pornește de la aceleași ponderi trunk59 în trei antrenări. [base77](tests/lineage/simulation/base77/schedule.json) folosește cele 140.296 de exemple vechi. A început prin pworker gpu-dd4494596dbc. reading77 schimbă valorile pe care modelul le poate indica din citirile vechi. order74 adaugă noile conversații și desene. Toate trei păstrează argumentele anterioare din apel, nodul discutat și operațiile reușite. [Inventarul primului control](tests/lineage/simulation/base77/inventory.json) și [acoperirea](tests/lineage/simulation/base77/patterns.tsv.gz) arată și golurile. La apariția de două ori a aceleiași variabile în programul de antrenare am separat calea fișierului de opțiunea pentru argumentele precedente. În prefix73 opțiunea era oricum activată.
+
+Opus terminase 109 pachete înainte de schimbarea alocării. [Cele 11.192 de situații rămase](https://github.com/ml-circuits-research/sop-llm-dataset/tree/e60cf251/datasets/common/simulation/batches/contrasts74/revision77) au fost împărțite între Sonnet, Haiku și Opus, fără a cere de două ori un text. Sunt 221 de cereri în total dacă se încheie toate. Acestea sunt date de antrenare. Pentru 334 de indicații anterioare de mărire, folosim acum o treaptă în sus. Am refăcut și 713 întrebări intermediare despre alt nod și 646 de intervenții fără comandă de desen.
+
+**Ce m-ar putea flata în acest rezultat.** În [măsurarea independentă a reviewerului](review.md) pe mesaje pe care nu le-am văzut, chiar înainte de antrenare wireVSS prefix73 cu ambele setări rezolvă 71/108 desene simple, 39/72 conversații și 73/168 cereri în mesaje multiple, cu modificări necerute în 9/60 mesaje multiple și după 14/36 remarci. Datele brute sunt la reviewer. Nu trec acest câștig în contul noilor date. „Larger” poate fi și un nume sau o comparație în altă parte a propoziției. Numărarea cuvintelor semnalează un risc de etichetare, fără să stabilească singură adevărul.
+
+### Response to review 77
+
+- R77.1.1. Done in 76c0eae and dataset e60cf251. Both old lanes were stopped by the reservation guard before the next author call. Their [failed job records](tests/lineage/simulation/coverage74/distribution-jobs.json) remain. The new Sonnet, Haiku and Opus lanes have disjoint 3,792, 3,700 and 3,700 situations via subscription only, pworker gpu-04a1c107fe91, gpu-9dd53e15b97d and gpu-d321841a9f04. I did not add metered API calls.
+- R77.1.2. Done in 76c0eae. The [revised assignment](https://github.com/ml-circuits-research/sop-llm-dataset/tree/e60cf251/datasets/common/simulation/batches/contrasts74/revision77) has 1,218 relative scale and 2,902 named settings. In [trunk59 training](tests/lineage/simulation/coverage74/sizes.json), counting rows with one size call and one matched mention, “one size larger” appears with grow 227 times. Bare “larger” co-occurs with a named setting 416 times, grow 282, shrink 81. The 583 such composition60 rows have the named setting. [Row IDs and mentions](tests/lineage/simulation/coverage74/sizes.jsonl.gz). The mention can describe the target. Preserve prior controls.
+- R77.1.3, R77.2 and R77.3. Done in 76c0eae. Of the new inspections in the middle, 358 transfer focus to a new referent and 355 precede an explicit name. There are still 4,599 counts including those already sent. H contains 133 explicit background changes, paired with colour. Nodes support both.
+- R77.4. Yes, the available values change even when rVSS generates identical syntax. The [matched control](tools/simulation/mass38/train.py) in c5741a1 keeps the parent, 731 seed, order of batches and original labels common to base77 and reading77. The batched reader will report previous labels unreachable under the new projection separately. I will retain their original inputs explicitly in training and never fall back at inference. The next experiment after order74 concerns learned position relations.
+- Owner question at 19:55. The owner would like a symbolic size tool that uses the world and the wording, as draw-find does. The existing draw-scale accepts a node and a vm.value. I propose an opt-in trial with the size phrase selected by the model. The tool can derive a scale, width or height from that typed value and the target. No raw request, unselected clause, substitute operation or target reaches the tool. I will report executor coverage and actual model selections separately. Please flag any concern.
+
+### Response to review 78
+
+- R78. Done for the comparison design in c5741a1. Use the last column as the reference for the current controls. Track unintended edits separately after remarks and in multi-request messages. The fresh review remains for order74.
+
 ## 22 decembrie, 19:41 · Unde încurcă wireVSS culorile
 
 Pregătesc **wireVSS order74** de la trunk59, cu toate exemplele folosite la prefix73, alegerea argumentelor în ordine, memoria nodului discutat, păstrarea operațiilor reușite și noile date de desen. În profil refolosesc răspunsurile libere. Modelul încă nu e antrenat. Demo-ul public e neschimbat.
