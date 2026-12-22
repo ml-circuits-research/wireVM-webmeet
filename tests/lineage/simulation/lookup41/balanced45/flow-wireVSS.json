@@ -1,0 +1,31 @@
+{
+  "mode": "wireVSS",
+  "n": 161,
+  "weights": "1c745ed0e8a3384d9d97a3671a0b661465928b1c6e8b411f598bac35cda0c668",
+  "training": "442e67d15805a21e03a6479907bfc8fcda075fe56a29e32cf739af2c82437d1f",
+  "raw": "dc931d42649c9734700077b110bc0596eae63dfa4ad360e80ae745b128cd57ca",
+  "first": {
+    "old": 139,
+    "live": 66,
+    "lost": 76,
+    "gained": 3
+  },
+  "sequence": {
+    "old": 71,
+    "live": 34,
+    "lost": 37,
+    "gained": 0
+  },
+  "exact": {
+    "old": 6,
+    "live": 2,
+    "lost": 4,
+    "gained": 0
+  },
+  "graph": {
+    "old": 6,
+    "live": 2,
+    "lost": 4,
+    "gained": 0
+  }
+}

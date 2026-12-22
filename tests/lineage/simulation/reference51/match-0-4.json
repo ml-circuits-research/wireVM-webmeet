@@ -1,0 +1,16 @@
+{
+  "existingLookup": 1016,
+  "noWholeLabel": 913,
+  "noExistingNode": 1275,
+  "paired": 1814,
+  "history": 126,
+  "notUnique": 469,
+  "effect": 99,
+  "rejected Unreachable pointer tool.draw-group.members": 137,
+  "rejected Unreachable pointer tool.draw-include.selection": 70,
+  "rejected Unreachable pointer tool.draw-layout.members": 249,
+  "rejected Unreachable pointer tool.draw-export.revision": 18,
+  "rejected Unreachable pointer tool.draw-all.revision": 22,
+  "rejected Unreachable pointer tool.draw-clear-chart.revision": 20,
+  "rejected Unreachable pointer tool.draw-inventory.revision": 17
+}

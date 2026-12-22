@@ -1,0 +1,52 @@
+{
+  "toolVSS": {
+    "old": {
+      "firstMismatch": {
+        "wrong tool.draw-node arguments": 145,
+        "wrong tool.draw-arrow arguments": 2,
+        "exact plan": 4,
+        "different operation": 9,
+        "extra operation": 1
+      },
+      "sameSequence": 66,
+      "allNodeNames": 6,
+      "allArrowArguments": 46
+    },
+    "live": {
+      "firstMismatch": {
+        "wrong tool.draw-node arguments": 146,
+        "wrong tool.draw-arrow arguments": 2,
+        "exact plan": 4,
+        "different operation": 9
+      },
+      "sameSequence": 73,
+      "allNodeNames": 6,
+      "allArrowArguments": 44
+    }
+  },
+  "wireVSS": {
+    "old": {
+      "firstMismatch": {
+        "wrong tool.draw-arrow arguments": 50,
+        "different operation": 39,
+        "wrong tool.draw-node arguments": 66,
+        "exact plan": 6
+      },
+      "sameSequence": 71,
+      "allNodeNames": 51,
+      "allArrowArguments": 13
+    },
+    "live": {
+      "firstMismatch": {
+        "prefix with error": 71,
+        "wrong tool.draw-node arguments": 52,
+        "different operation": 17,
+        "exact plan": 2,
+        "wrong tool.draw-arrow arguments": 19
+      },
+      "sameSequence": 34,
+      "allNodeNames": 20,
+      "allArrowArguments": 4
+    }
+  }
+}

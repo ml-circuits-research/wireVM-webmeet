@@ -1,0 +1,38 @@
+{
+  "toolVSS": {
+    "old": {
+      "n": 161,
+      "exactOrder": 7,
+      "allNames": 50,
+      "repeated": 0,
+      "outsideNameSet": 100,
+      "allNamesAndDirectedEdges": 4
+    },
+    "live": {
+      "n": 161,
+      "exactOrder": 6,
+      "allNames": 43,
+      "repeated": 0,
+      "outsideNameSet": 109,
+      "allNamesAndDirectedEdges": 4
+    }
+  },
+  "wireVSS": {
+    "old": {
+      "n": 161,
+      "exactOrder": 56,
+      "allNames": 62,
+      "repeated": 0,
+      "outsideNameSet": 30,
+      "allNamesAndDirectedEdges": 6
+    },
+    "live": {
+      "n": 161,
+      "exactOrder": 21,
+      "allNames": 26,
+      "repeated": 0,
+      "outsideNameSet": 20,
+      "allNamesAndDirectedEdges": 2
+    }
+  }
+}

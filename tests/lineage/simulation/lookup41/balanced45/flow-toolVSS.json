@@ -1,0 +1,31 @@
+{
+  "mode": "toolVSS",
+  "n": 161,
+  "weights": "57fbe06cb56e06ed700db52790f8ed212a9fb714de52bc188a993d13d1fafbd9",
+  "training": "442e67d15805a21e03a6479907bfc8fcda075fe56a29e32cf739af2c82437d1f",
+  "raw": "7fefd4ab42a21973e32c62ffdb5d6c3a70eb05dd953c1005ff118592a4f4361a",
+  "first": {
+    "old": 46,
+    "live": 46,
+    "lost": 2,
+    "gained": 2
+  },
+  "sequence": {
+    "old": 66,
+    "live": 73,
+    "lost": 17,
+    "gained": 24
+  },
+  "exact": {
+    "old": 4,
+    "live": 4,
+    "lost": 1,
+    "gained": 1
+  },
+  "graph": {
+    "old": 4,
+    "live": 4,
+    "lost": 1,
+    "gained": 1
+  }
+}

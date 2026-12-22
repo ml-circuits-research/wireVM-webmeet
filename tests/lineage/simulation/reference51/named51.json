@@ -1,0 +1,191 @@
+{
+  "stage": "named51",
+  "parent": "lookup",
+  "sources": {
+    "stories35/scene": {
+      "source": "stories35/scene/input4",
+      "trace": "b4c09749ab2228e79f360df3794c7e46305981f37aa1f974d985ce7f25ad88bf",
+      "excludedPrefix": 0,
+      "rows": 2488
+    },
+    "conversationPlans38/knowledge": {
+      "source": "conversationPlans38/knowledge/input4",
+      "trace": "5f9656f1bcd67eca720e22400ecbd5c8293c36a4cd79deac8a49941f4ff35ebb",
+      "excludedPrefix": 0,
+      "rows": 118
+    },
+    "conversationPlans38/observeFast": {
+      "source": "conversationPlans38/observeFast/input4",
+      "trace": "10b179aef5db5626a6e430982c38a655c9650e935f18d2fb0f14e43e0724a949",
+      "excludedPrefix": 0,
+      "rows": 1989
+    },
+    "interrupted39": {
+      "source": "interrupted39/input4",
+      "trace": "45404802ab173305895fad91a1e4ff526d6126f7bcce2020f05503f76cec5f03",
+      "excludedPrefix": 0,
+      "rows": 4270
+    },
+    "mass38/lookup41-plans45-opus-0": {
+      "source": "mass38/lookup41-plans45-opus-0/input4",
+      "trace": "a48862bc8a4322cda479dbc6e948acbff49c69ef20b1b421089105a30ec8bcf2",
+      "excludedPrefix": 0,
+      "rows": 541
+    },
+    "mass38/lookup41-plans45-opus-1": {
+      "source": "mass38/lookup41-plans45-opus-1/input4",
+      "trace": "ae1ba05d2ccaeaeb419401704de2c9d512f1cab69eda9ee8439e5ace81e0fda2",
+      "excludedPrefix": 0,
+      "rows": 541
+    },
+    "mass38/lookup41-plans45-opus-2": {
+      "source": "mass38/lookup41-plans45-opus-2/input4",
+      "trace": "166df2ff5156832d4abdc210a65a6209373632db1c0cd3af00bd45eb154a3a64",
+      "excludedPrefix": 0,
+      "rows": 542
+    },
+    "mass38/lookup41-controls45-opus-0": {
+      "source": "mass38/lookup41-controls45-opus-0/input4",
+      "trace": "5edec2dc040c177e3345341a50bb602e69f1557d81410481d64e5918cb601cd9",
+      "excludedPrefix": 0,
+      "rows": 2396
+    },
+    "mass38/lookup41-controls45-opus-1": {
+      "source": "mass38/lookup41-controls45-opus-1/input4",
+      "trace": "1794870648c9fd9cf1e4361cc0df2fad80a6e2dcd1e4687cb9ab00850a77dd9f",
+      "excludedPrefix": 0,
+      "rows": 2403
+    },
+    "mass38/lookup41-controls45-opus-2": {
+      "source": "mass38/lookup41-controls45-opus-2/input4",
+      "trace": "227a5c65b741629acf57941ca81b6ab8e0ebe272a09e6d065e2b934e750a83c7",
+      "excludedPrefix": 0,
+      "rows": 2402
+    },
+    "live50/entry": {
+      "source": "live50/entry/input4",
+      "trace": "50d094b160c9b18ea464bc89c684ded3263c2cd9eaab9eea1079d87960e1952a",
+      "excludedPrefix": 0,
+      "rows": 1056
+    },
+    "live50/neutral": {
+      "source": "live50/neutral/input4",
+      "trace": "af57e3d00e2d1ea087513c966ce325dbd61ce87ca7ffedf0858d3800150199e1",
+      "excludedPrefix": 0,
+      "rows": 534
+    },
+    "live50/refusal": {
+      "source": "live50/refusal/input4",
+      "trace": "f007510533cf5ea4a4bc1e5e8c1d066e502caae55147cf64d649d1fd4607a8f7",
+      "excludedPrefix": 0,
+      "rows": 539
+    },
+    "live50/infer": {
+      "source": "live50/infer/input4",
+      "trace": "4df370d3d248ac8c4aa3ad6fe8edcb972efb54aa63910f6de76851492e2e89c5",
+      "excludedPrefix": 0,
+      "rows": 2672
+    },
+    "mass38/named51-0": {
+      "source": "mass38/named51-0/input4",
+      "trace": "a89fd1c4417e01eb6ab56c5d02d9fcc3c3d30269e9cf82a595452f0812031d6a",
+      "excludedPrefix": 0,
+      "rows": 1814
+    },
+    "mass38/named51-1": {
+      "source": "mass38/named51-1/input4",
+      "trace": "dd5b5f2060b30db26602ee80220b4e73b626f381eb2a4db59af7e3014fb09b6a",
+      "excludedPrefix": 0,
+      "rows": 1818
+    },
+    "mass38/named51-2": {
+      "source": "mass38/named51-2/input4",
+      "trace": "ef6bf06c55b89412b9a561298653f26c53fde313a1cc8716fdb1e94d16387cb4",
+      "excludedPrefix": 0,
+      "rows": 1837
+    },
+    "mass38/named51-3": {
+      "source": "mass38/named51-3/input4",
+      "trace": "65a07ecdedd4d3b7ed2ad6f72bfc56ebc8d3671d4b7eab96610eff0c52f48ffc",
+      "excludedPrefix": 0,
+      "rows": 1821
+    }
+  },
+  "operations": {
+    "tool.draw-node": 3812,
+    "tool.draw-arrow": 3913,
+    "tool.draw-set": 3650,
+    "tool.draw-scale": 1177,
+    "tool.draw-rename": 1529,
+    "tool.knowledge-find": 118,
+    "tool.knowledge-get": 118,
+    "tool.profile-close": 10004,
+    "tool.profile-observe": 1989,
+    "tool.profile-ask": 11060,
+    "tool.profile-infer": 4790,
+    "tool.draw-find": 17313,
+    "tool.draw-ask": 461,
+    "tool.draw-select": 524,
+    "tool.draw-delete": 887,
+    "tool.draw-copy": 624,
+    "tool.draw-inspect": 4063,
+    "tool.dialog-reply": 3682,
+    "tool.draw-at": 489,
+    "tool.draw-move": 537,
+    "tool.draw-place": 894,
+    "tool.draw-reconnect": 784,
+    "tool.draw-redirect": 787,
+    "tool.draw-shift": 406,
+    "tool.draw-stretch": 376,
+    "tool.draw-swap": 842,
+    "tool.draw-help": 78,
+    "tool.draw-shape": 123,
+    "tool.draw-count": 80,
+    "tool.draw-remove": 769,
+    "tool.draw-dimensions": 463,
+    "tool.draw-reverse": 226,
+    "tool.draw-examples": 79,
+    "tool.draw-bend": 164,
+    "tool.draw-clear-chart": 85,
+    "tool.draw-ungroup": 199,
+    "tool.draw-bar": 162,
+    "tool.draw-export": 4,
+    "tool.draw-inventory": 6,
+    "tool.draw-pair": 1,
+    "tool.draw-layout": 1
+  },
+  "missing": [
+    "tool.dialog-ask",
+    "tool.dialog-owner",
+    "tool.dialog-pending",
+    "tool.dialog-pick",
+    "tool.dialog-report",
+    "tool.dialog-resolve",
+    "tool.draw-all",
+    "tool.draw-ask-link",
+    "tool.draw-cancel",
+    "tool.draw-clear",
+    "tool.draw-complete-link",
+    "tool.draw-explain",
+    "tool.draw-group",
+    "tool.draw-include",
+    "tool.draw-redo",
+    "tool.draw-reset",
+    "tool.draw-undo",
+    "tool.frame-link",
+    "tool.frame-find",
+    "tool.frame-set",
+    "tool.frame-lookup",
+    "tool.frame-confirm",
+    "tool.frame-address",
+    "tool.frame-update",
+    "tool.frame-get",
+    "tool.frame-inverse",
+    "tool.frame-related",
+    "tool.identity-also",
+    "tool.identity-except",
+    "tool.profile-retract"
+  ],
+  "rows": 29781,
+  "menu": "dcf9aa0f163d46946437f9138a52f52a9597503284c7c88c41b9e48401b79ec6"
+}

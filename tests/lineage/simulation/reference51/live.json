@@ -1,0 +1,448 @@
+{
+  "readerHash": "23342f01014c631b3e9fc6275711ea44344f70e47f6b5e6bf7aa76facdc66f1c",
+  "role": 1823656253,
+  "types": {
+    "29474934": "tool.draw-reverse",
+    "38074332": "tool.halt",
+    "91323818": "draw.revision",
+    "125336994": "tool.draw-rename",
+    "132537941": "knowledge.fact",
+    "140793397": "frames.kind",
+    "152227091": "tool.draw-place",
+    "163853278": "profile.answer",
+    "186894116": "tool.draw-ask-link",
+    "245208328": "frames.match",
+    "267619761": "draw.layout",
+    "280744718": "profile.observation",
+    "322229566": "knowledge.source",
+    "356550747": "dialog.claim",
+    "360886891": "draw.node",
+    "421537842": "draw.issue",
+    "428548490": "dialog.predicate",
+    "483086437": "draw.history",
+    "491663726": "profile.action",
+    "571257630": "tool.dialog-reply",
+    "602685449": "vm.catalog",
+    "625859789": "tool.draw-clear",
+    "633660838": "profile.status",
+    "679205791": "tool.frame-link",
+    "688896599": "draw.svg",
+    "746544929": "profile.open-reading",
+    "747155609": "tool.frame-address",
+    "775539517": "tool.draw-dimensions",
+    "806161924": "tool.draw-inventory",
+    "836527469": "tool.draw-move",
+    "866846906": "dialog.finding",
+    "868536341": "tool.frame-get",
+    "892797222": "tool.draw-layout",
+    "908775721": "profile.source",
+    "921000845": "tool.dialog-write",
+    "929382536": "tool.draw-select",
+    "935254598": "tool.draw-export",
+    "947907863": "tool.draw-examples",
+    "1022166933": "tool.frame-lookup",
+    "1059032845": "knowledge.answer",
+    "1062305908": "tool.draw-inspect",
+    "1066224307": "tool.identity-also",
+    "1153050795": "frames.role",
+    "1160848750": "tool.draw-undo",
+    "1162605043": "tool.dialog-pick",
+    "1179014693": "tool.draw-at",
+    "1196489765": "tool.dialog-find",
+    "1205112924": "tool.frame-match",
+    "1216000666": "draw.pending",
+    "1245212909": "tool.frame-confirm",
+    "1347342943": "frames.relation",
+    "1352547112": "tool.draw-redo",
+    "1359580298": "tool.draw-ungroup",
+    "1419230380": "syntax.relation",
+    "1429839034": "tool.draw-cancel",
+    "1442269547": "syntax.coordination",
+    "1523735974": "tool.dialog-field",
+    "1538924328": "tool.draw-redirect",
+    "1613177649": "frames.value-kind",
+    "1643218937": "profile.exchange",
+    "1667340810": "tool.dialog-read",
+    "1679939221": "tool.draw-bar",
+    "1753058912": "dialog.topic",
+    "1756082627": "tool.draw-group",
+    "1820219928": "tool.dialog-report",
+    "1908258822": "draw.edge",
+    "1983539220": "draw.bar",
+    "2019193029": "tool.dialog-pending",
+    "2036795915": "vm.evidence",
+    "2068769210": "tool.frame-update",
+    "2147824795": "tool.draw-find",
+    "2196680659": "vm.value",
+    "2254964152": "tool.frame-find",
+    "2312046064": "draw.object",
+    "2338811747": "tool.dialog-relate",
+    "2346770740": "tool.draw-include",
+    "2388177924": "dialog.phrase",
+    "2464170677": "tool.draw-shape",
+    "2481939773": "draw.focus",
+    "2500442373": "syntax.clause",
+    "2520453296": "tool.draw-set",
+    "2529621117": "frames.act",
+    "2536624143": "tool.dialog-ask",
+    "2536665597": "tool.draw-copy",
+    "2548528067": "dialog.subject",
+    "2566590089": "draw.outcome",
+    "2612415805": "tool.draw-stretch",
+    "2649629794": "vm.entry",
+    "2661920879": "tool.draw-count",
+    "2679025094": "tool.draw-complete-link",
+    "2707620621": "dialog.clarify",
+    "2712001453": "tool.frame-inverse",
+    "2751399394": "tool.dialog-resolve",
+    "2811793765": "knowledge.field",
+    "2871312400": "tool.draw-render",
+    "2885546920": "tool.dialog-deny",
+    "2886205497": "profile.retraction",
+    "2965495012": "syntax.nominal",
+    "2973831002": "dialog.choice",
+    "2982480952": "frames.direction",
+    "2983393705": "tool.frame-set",
+    "3007031935": "tool.call",
+    "3029288165": "dialog.category",
+    "3045659905": "dialog.question",
+    "3200544927": "tool.draw-reset",
+    "3200549862": "tool.frame-related",
+    "3228929250": "tool.draw-scale",
+    "3231250242": "tool.dialog-test",
+    "3271581952": "profile.question",
+    "3311742878": "dialog.entity",
+    "3318866628": "tool.draw-pair",
+    "3362999891": "tool.draw-help",
+    "3410300171": "tool.knowledge-find",
+    "3470538007": "draw.canvas",
+    "3482339826": "draw.result",
+    "3558259183": "draw.selection",
+    "3564092985": "tool.draw-arrow",
+    "3603422444": "tool.draw-node",
+    "3608662541": "profile.axis",
+    "3624239319": "frames.signal",
+    "3680436050": "draw.group",
+    "3681622712": "tool.draw-clear-chart",
+    "3709351905": "frames.field",
+    "3722051843": "tool.draw-bend",
+    "3750920109": "knowledge.batch",
+    "3754334437": "frames.set",
+    "3770062432": "tool.dialog-correct",
+    "3819296311": "dialog.address",
+    "3827980465": "dialog.mention",
+    "3869804305": "tool.draw-ask",
+    "3923166589": "tool.dialog-owner",
+    "3925109779": "tool.draw-all",
+    "3931486499": "tool.draw-swap",
+    "3937120903": "tool.draw-explain",
+    "3953363118": "draw.view",
+    "3981920038": "profile.score",
+    "3985879038": "dialog.binding",
+    "4034710888": "tool.draw-remove",
+    "4050631029": "tool.observe-types",
+    "4078268467": "vm.result",
+    "4106096428": "tool.knowledge-get",
+    "4121341213": "tool.draw-reconnect",
+    "4129756952": "tool.draw-check",
+    "4143409993": "channel.turn",
+    "4144702116": "tool.draw-shift",
+    "4169932988": "profile.live-source",
+    "4212341756": "knowledge.match",
+    "4237819579": "tool.draw-delete",
+    "4255811569": "frames.receipt",
+    "4292378269": "tool.identity-except"
+  },
+  "probes": {
+    "empty": {
+      "calls": [],
+      "published": [],
+      "world": [
+        "draw.revision",
+        "draw.history",
+        "draw.layout"
+      ],
+      "context": {
+        "condition": "input4",
+        "world": 3,
+        "history": 0,
+        "turns": []
+      }
+    },
+    "nodes": {
+      "calls": [],
+      "published": [],
+      "world": [
+        "draw.revision",
+        "draw.node",
+        "draw.view",
+        "draw.node",
+        "draw.view",
+        "draw.history",
+        "draw.layout"
+      ],
+      "context": {
+        "condition": "input4",
+        "world": 7,
+        "history": 0,
+        "turns": []
+      }
+    },
+    "selection": {
+      "source": "Select Bridge.",
+      "calls": [
+        {
+          "type": "tool.draw-select",
+          "args": {
+            "target": "obj1"
+          }
+        }
+      ],
+      "published": [
+        "tool.draw-select",
+        "draw.focus",
+        "draw.result"
+      ],
+      "world": [
+        "draw.revision",
+        "draw.node",
+        "draw.view",
+        "draw.node",
+        "draw.view",
+        "draw.focus",
+        "draw.history",
+        "draw.layout"
+      ],
+      "context": {
+        "condition": "input4",
+        "world": 8,
+        "history": 13,
+        "turns": [
+          "user",
+          "assistant"
+        ]
+      }
+    },
+    "edit": {
+      "source": "Make Bridge red.",
+      "calls": [
+        {
+          "type": "tool.draw-set",
+          "args": {
+            "target": "obj1",
+            "property": "p.colour",
+            "value": "literal.red"
+          }
+        }
+      ],
+      "published": [
+        "tool.draw-set",
+        "draw.revision",
+        "draw.view",
+        "draw.focus",
+        "draw.result"
+      ],
+      "world": [
+        "draw.revision",
+        "draw.node",
+        "draw.view",
+        "draw.node",
+        "draw.view",
+        "draw.focus",
+        "draw.history",
+        "draw.layout"
+      ],
+      "context": {
+        "condition": "input4",
+        "world": 8,
+        "history": 6,
+        "turns": [
+          "user",
+          "assistant"
+        ]
+      }
+    },
+    "undo": {
+      "source": "Undo.",
+      "calls": [
+        {
+          "type": "tool.draw-undo",
+          "args": {
+            "revision": "rev"
+          }
+        }
+      ],
+      "published": [
+        "tool.draw-undo",
+        "draw.revision",
+        "draw.view",
+        "draw.result"
+      ],
+      "world": [
+        "draw.revision",
+        "draw.node",
+        "draw.view",
+        "draw.node",
+        "draw.view",
+        "draw.history",
+        "draw.layout"
+      ],
+      "context": {
+        "condition": "input4",
+        "world": 7,
+        "history": 10,
+        "turns": [
+          "user",
+          "assistant",
+          "user",
+          "assistant"
+        ]
+      }
+    },
+    "lookup": {
+      "source": "Find Bridge.",
+      "calls": [
+        {
+          "type": "tool.draw-find",
+          "args": {
+            "query": "literal.Bridge"
+          }
+        }
+      ],
+      "published": [
+        "tool.draw-find",
+        "draw.outcome"
+      ],
+      "world": [
+        "draw.revision",
+        "draw.node",
+        "draw.view",
+        "draw.node",
+        "draw.view",
+        "draw.history",
+        "draw.layout"
+      ],
+      "context": {
+        "condition": "input4",
+        "world": 7,
+        "history": 6,
+        "turns": [
+          "user",
+          "assistant"
+        ]
+      }
+    },
+    "question": {
+      "source": "Can we get to know each other?",
+      "calls": [
+        {
+          "type": "tool.profile-ask",
+          "args": {
+            "action": "action.continue"
+          }
+        }
+      ],
+      "published": [
+        "tool.profile-ask",
+        "profile.question",
+        "channel.turn",
+        "syntax.relation",
+        "syntax.nominal",
+        "syntax.clause",
+        "syntax.coordination",
+        "syntax.nominal",
+        "syntax.clause",
+        "syntax.relation",
+        "syntax.nominal",
+        "syntax.nominal",
+        "syntax.clause",
+        "syntax.nominal",
+        "syntax.nominal",
+        "syntax.clause",
+        "syntax.relation",
+        "profile.open-reading"
+      ],
+      "world": [
+        "draw.revision",
+        "draw.history",
+        "draw.layout",
+        "profile.question"
+      ],
+      "context": {
+        "condition": "input4",
+        "world": 4,
+        "history": 21,
+        "turns": [
+          "user",
+          "assistant"
+        ]
+      }
+    },
+    "answer": {
+      "source": "I make time for it every week.",
+      "calls": [
+        {
+          "type": "tool.profile-close",
+          "args": {
+            "question": "profile.question.1.0",
+            "status": "status.answered"
+          }
+        },
+        {
+          "type": "tool.profile-infer",
+          "args": {
+            "axis": "axis.lead",
+            "score": "score.2"
+          }
+        },
+        {
+          "type": "tool.profile-ask",
+          "args": {
+            "action": "action.continue"
+          }
+        }
+      ],
+      "published": [
+        "tool.profile-close",
+        "profile.answer",
+        "tool.profile-infer",
+        "profile.observation",
+        "tool.profile-ask",
+        "profile.question",
+        "channel.turn",
+        "syntax.clause",
+        "syntax.relation",
+        "syntax.nominal",
+        "syntax.nominal",
+        "syntax.clause",
+        "syntax.relation",
+        "syntax.relation",
+        "syntax.nominal",
+        "syntax.clause",
+        "syntax.relation",
+        "syntax.nominal",
+        "profile.open-reading"
+      ],
+      "world": [
+        "draw.revision",
+        "draw.history",
+        "draw.layout",
+        "profile.question",
+        "profile.answer",
+        "profile.observation",
+        "profile.question"
+      ],
+      "context": {
+        "condition": "input4",
+        "world": 7,
+        "history": 40,
+        "turns": [
+          "user",
+          "assistant",
+          "user",
+          "assistant"
+        ]
+      }
+    }
+  }
+}

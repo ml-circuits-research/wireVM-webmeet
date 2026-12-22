@@ -1,0 +1,1465 @@
+{
+  "sources": {
+    "exchanges-v1": {
+      "trace": "a00caed6645efc229b9c2a85816781cbd273c312f8253416113ec374ed5aba33",
+      "counts": {
+        "rows": 9822,
+        "withPriorUser": 5419,
+        "linkedPrevious": 5088,
+        "question": 5787,
+        "answer": 936,
+        "nodes": 8506,
+        "selection": 2128,
+        "edit": 253,
+        "undo": 120,
+        "empty": 35
+      }
+    },
+    "stories35/scene": {
+      "trace": "b4c09749ab2228e79f360df3794c7e46305981f37aa1f974d985ce7f25ad88bf",
+      "counts": {
+        "rows": 2488,
+        "withPriorUser": 1717,
+        "linkedPrevious": 1000,
+        "empty": 771,
+        "nodes": 1717,
+        "selection": 1717,
+        "edit": 589
+      }
+    },
+    "mass38/name39-balanced": {
+      "trace": "b01d8893ae083ba74486f5580803e01ccbcc9fdc246e8698c2e9af318527445e",
+      "counts": {
+        "rows": 3309,
+        "withPriorUser": 0,
+        "linkedPrevious": 0,
+        "nodes": 3309
+      }
+    },
+    "mass38/drawPlans38": {
+      "trace": "3e46b51d2c7b65aa7b0fe5b98ae59a6af60e06409b00e09afa0bf9f35f00c0bf",
+      "counts": {
+        "rows": 2361,
+        "withPriorUser": 486,
+        "linkedPrevious": 0,
+        "nodes": 2361,
+        "selection": 231
+      }
+    },
+    "mass38/factsPlans38": {
+      "trace": "b761a6e5bf2e4ad19f0b2627fa8368a7eceb49ba97271650427d1003d03d24ae",
+      "counts": {
+        "rows": 328,
+        "withPriorUser": 264,
+        "linkedPrevious": 264,
+        "empty": 64
+      }
+    },
+    "conversationPlans38/knowledge": {
+      "trace": "5f9656f1bcd67eca720e22400ecbd5c8293c36a4cd79deac8a49941f4ff35ebb",
+      "counts": {
+        "rows": 118,
+        "withPriorUser": 0,
+        "linkedPrevious": 0,
+        "empty": 118
+      }
+    },
+    "conversationPlans38/observeFast": {
+      "trace": "10b179aef5db5626a6e430982c38a655c9650e935f18d2fb0f14e43e0724a949",
+      "counts": {
+        "rows": 1989,
+        "withPriorUser": 1989,
+        "linkedPrevious": 0,
+        "question": 1989
+      }
+    },
+    "conversationPlans38/infer": {
+      "trace": "45eb1da93a076d1b2ec3663c943d209bdfa711d4866a96bfea70c89427f97d59",
+      "counts": {
+        "rows": 2118,
+        "withPriorUser": 2118,
+        "linkedPrevious": 0,
+        "question": 2118
+      }
+    },
+    "conversationPlans38/flows": {
+      "trace": "d36d2a148c38630e4c2d7d13227a7e1c65fc91c3a3b1e199eee979d71357ee8a",
+      "counts": {
+        "rows": 216,
+        "withPriorUser": 136,
+        "linkedPrevious": 96,
+        "empty": 80,
+        "question": 72,
+        "nodes": 128,
+        "selection": 128,
+        "answer": 16,
+        "edit": 8
+      }
+    },
+    "conversationPlans38/supplement": {
+      "trace": "dee61eb23f0ecccb6c7918aaaf2a8eb952db013b9c6e41f123c30bafd4e999ec",
+      "counts": {
+        "rows": 140,
+        "withPriorUser": 140,
+        "linkedPrevious": 0,
+        "question": 140
+      }
+    },
+    "mass38/drawFill39": {
+      "trace": "1f3ea33cd15f97f1edc672cf3000cbc15aa3d4fca1941b7a5c34e727e3668e7a",
+      "counts": {
+        "rows": 116,
+        "withPriorUser": 35,
+        "linkedPrevious": 0,
+        "nodes": 116,
+        "selection": 24
+      }
+    },
+    "mass38/drawSchema39": {
+      "trace": "94333bd7077a8f933f0630fa7f1b68063638edeb342ef589344f9de117356ca6",
+      "counts": {
+        "rows": 117,
+        "withPriorUser": 29,
+        "linkedPrevious": 0,
+        "nodes": 117,
+        "selection": 14
+      }
+    },
+    "mass38/name39-fresh": {
+      "trace": "5189ff554c2b27ab94750cd3aef758ff93098c01441df4a9a86baf8c718fd449",
+      "counts": {
+        "rows": 2195,
+        "withPriorUser": 0,
+        "linkedPrevious": 0,
+        "nodes": 2195
+      }
+    },
+    "mass38/pairs39-revision": {
+      "trace": "35d190ce6a284c86bb2c8e4e5bab9d50584a55d63ac061e305149ea1fcc7252a",
+      "counts": {
+        "rows": 40,
+        "withPriorUser": 0,
+        "linkedPrevious": 0,
+        "nodes": 40
+      }
+    },
+    "mass38/pairs39-00": {
+      "trace": "65a20a1311e53afd025b9e444a3229fad4257d98ddb7f69d19de58d7fe3d931d",
+      "counts": {
+        "rows": 2018,
+        "withPriorUser": 0,
+        "linkedPrevious": 0,
+        "nodes": 2018,
+        "selection": 230
+      }
+    },
+    "mass38/pairs39-01": {
+      "trace": "474acf0abf0520ed93ff6f50fc805cd6248fe7995421c80e985fb3380a497061",
+      "counts": {
+        "rows": 2017,
+        "withPriorUser": 0,
+        "linkedPrevious": 0,
+        "nodes": 2017,
+        "selection": 237
+      }
+    },
+    "mass38/pairs39-02": {
+      "trace": "a721e4276dec09ce87c1dd65298b7f602040b39a24028c5b2bd3a7ce5f108348",
+      "counts": {
+        "rows": 2019,
+        "withPriorUser": 0,
+        "linkedPrevious": 0,
+        "nodes": 2019,
+        "selection": 241
+      }
+    },
+    "mass38/pairs39-03": {
+      "trace": "b4d16dd455f3827b2ae47372f1ae786d53836d1f18409f8834a869c0036571c5",
+      "counts": {
+        "rows": 2019,
+        "withPriorUser": 0,
+        "linkedPrevious": 0,
+        "nodes": 2019,
+        "selection": 243
+      }
+    },
+    "mass38/pairs39-04": {
+      "trace": "6fa713e36f1be42a5425d4cbfa6fad3dc3735869eb2d41eab95c4453ec48eeb4",
+      "counts": {
+        "rows": 2021,
+        "withPriorUser": 0,
+        "linkedPrevious": 0,
+        "nodes": 2021,
+        "selection": 237
+      }
+    },
+    "mass38/pairs39-05": {
+      "trace": "de56047a47ab96d4a62db7eb6af021811c6561f101fd2ea060f82b7ad3c25645",
+      "counts": {
+        "rows": 2021,
+        "withPriorUser": 0,
+        "linkedPrevious": 0,
+        "nodes": 2021,
+        "selection": 239
+      }
+    },
+    "mass38/pairs39-06": {
+      "trace": "41ab86d25603e43adb7721a73e13988b723deae30479e549389d4ccadabe7c18",
+      "counts": {
+        "rows": 2021,
+        "withPriorUser": 0,
+        "linkedPrevious": 0,
+        "nodes": 2021,
+        "selection": 229
+      }
+    },
+    "mass38/pairs39-07": {
+      "trace": "e1d43bcd7f19fd95e0d20e099b9539c945cc9a24d5c78a1e578743af0cf767fe",
+      "counts": {
+        "rows": 2018,
+        "withPriorUser": 0,
+        "linkedPrevious": 0,
+        "nodes": 2018,
+        "selection": 240
+      }
+    },
+    "conversationPlans38/multi": {
+      "trace": "9df0525e94138f0fdf048602bb096603a0d91caec9b045a3f1c9b936dde213ae",
+      "counts": {
+        "rows": 1826,
+        "withPriorUser": 1826,
+        "linkedPrevious": 0,
+        "question": 1826
+      }
+    },
+    "conversationPlans38/multiFill": {
+      "trace": "527bd4a2fbc7062420a4fb31c4d66663f2d155b8a1e7afacce908ae0f1dd3695",
+      "counts": {
+        "rows": 125,
+        "withPriorUser": 125,
+        "linkedPrevious": 0,
+        "question": 125
+      }
+    },
+    "conversationPlans38/multiShort": {
+      "trace": "33d2307ae46961f60eb89739ed4c12f3959a7bafb3d33e9dab0affda67f48757",
+      "counts": {
+        "rows": 20,
+        "withPriorUser": 20,
+        "linkedPrevious": 0,
+        "question": 20
+      }
+    },
+    "conversationPlans38/returns": {
+      "trace": "3517e556bd4100f4dd37937e87c47c144b385b99ebea1034b61809b6b2ad7c21",
+      "counts": {
+        "rows": 1588,
+        "withPriorUser": 1287,
+        "linkedPrevious": 858,
+        "empty": 301,
+        "question": 1287,
+        "answer": 429,
+        "nodes": 429,
+        "selection": 429
+      }
+    },
+    "conversationPlans38/neutral": {
+      "trace": "f4e69082c4b971167c595c157c7855e876be83bfe44cc4cac95cbda26fb12fb8",
+      "counts": {
+        "rows": 1720,
+        "withPriorUser": 1720,
+        "linkedPrevious": 0,
+        "question": 1720
+      }
+    },
+    "conversationPlans38/refusal": {
+      "trace": "8e91d370ab569285b1070b28cce92c2dce90cd608cfd8690dcab3f829a16e8ce",
+      "counts": {
+        "rows": 432,
+        "withPriorUser": 432,
+        "linkedPrevious": 0,
+        "question": 432
+      }
+    },
+    "mass38/rename39": {
+      "trace": "5aeb0bd45d7f1aed911bea3d8c30e223856e61ee7ff7e713ce5baa545fcfb3d1",
+      "counts": {
+        "rows": 659,
+        "withPriorUser": 0,
+        "linkedPrevious": 0,
+        "nodes": 659
+      }
+    },
+    "interrupted39": {
+      "trace": "45404802ab173305895fad91a1e4ff526d6126f7bcce2020f05503f76cec5f03",
+      "counts": {
+        "rows": 4270,
+        "withPriorUser": 4270,
+        "linkedPrevious": 0,
+        "nodes": 4270,
+        "selection": 4270,
+        "question": 4270
+      }
+    },
+    "mass38/lookup41-plans-0-1-opus-0": {
+      "trace": "f9e4f00313197d55a4d390f37ab6ba0b8d3cb813e53cf7755cc4bf375f1bab2a",
+      "counts": {
+        "rows": 4121,
+        "withPriorUser": 0,
+        "linkedPrevious": 0,
+        "nodes": 4121
+      }
+    },
+    "mass38/lookup41-plans-0-1-opus-1": {
+      "trace": "47e1bf1cd4836ae1ddc9ee8374203993601accf5e0a259a3618da1716fb57d7b",
+      "counts": {
+        "rows": 4129,
+        "withPriorUser": 0,
+        "linkedPrevious": 0,
+        "nodes": 4129
+      }
+    },
+    "mass38/lookup41-plans-0-1-opus-2": {
+      "trace": "b7c366261c8e297e6a92dd5e9e41fab9f366e7c9c2c04ddb6883a62f13fb2295",
+      "counts": {
+        "rows": 4121,
+        "withPriorUser": 0,
+        "linkedPrevious": 0,
+        "nodes": 4121
+      }
+    },
+    "mass38/lookup41-compound-0-1-opus-0": {
+      "trace": "ec6532a516617c9de91cee5e012a4f2d647e40eb9c085378ce8685bb933a6d0a",
+      "counts": {
+        "rows": 2009,
+        "withPriorUser": 0,
+        "linkedPrevious": 0,
+        "nodes": 2009
+      }
+    },
+    "mass38/lookup41-compound-0-1-opus-1": {
+      "trace": "a1a227b7e3c118c6335934901f9096d45fbbf70640875f96a57d36f662e3cfe6",
+      "counts": {
+        "rows": 2008,
+        "withPriorUser": 0,
+        "linkedPrevious": 0,
+        "nodes": 2008
+      }
+    },
+    "mass38/lookup41-compound-0-1-opus-2": {
+      "trace": "52645656a74238d5b53320ba7492b4071267580b0ad84d96927dbb63a30f3646",
+      "counts": {
+        "rows": 2009,
+        "withPriorUser": 0,
+        "linkedPrevious": 0,
+        "nodes": 2009
+      }
+    },
+    "mass38/lookup41-relative-0-1-opus-0": {
+      "trace": "689acbcd8067810c3ef9d1223c6cbe4787c8cb1406865c7dc04eaa1fe185d572",
+      "counts": {
+        "rows": 3726,
+        "withPriorUser": 0,
+        "linkedPrevious": 0,
+        "nodes": 3726,
+        "selection": 1471
+      }
+    },
+    "mass38/lookup41-relative-0-1-opus-1": {
+      "trace": "b290e4d61853e3d68d6e5fd4212e50741bf4c66bcf17fa2478a95d32e17f4608",
+      "counts": {
+        "rows": 3725,
+        "withPriorUser": 0,
+        "linkedPrevious": 0,
+        "nodes": 3725,
+        "selection": 1478
+      }
+    },
+    "mass38/lookup41-relative-0-1-opus-2": {
+      "trace": "2975129b9b74098cedfc9509ed615cb828ec7bedb162abba9e132a24125a8190",
+      "counts": {
+        "rows": 3725,
+        "withPriorUser": 0,
+        "linkedPrevious": 0,
+        "nodes": 3725,
+        "selection": 1418
+      }
+    },
+    "mass38/lookup41-controls-0-0": {
+      "trace": "56b9025da75aef0652a2cb05cf28f18346ec7d0aaa629d840fc6d335ae6b1217",
+      "counts": {
+        "rows": 1953,
+        "withPriorUser": 0,
+        "linkedPrevious": 0,
+        "nodes": 1953
+      }
+    },
+    "mass38/lookup41-controls-0-1": {
+      "trace": "b9fc1ea9aefc77a5304c894e66c42a2a3495f97cff94642f088f68147c1603b4",
+      "counts": {
+        "rows": 1959,
+        "withPriorUser": 0,
+        "linkedPrevious": 0,
+        "nodes": 1959
+      }
+    },
+    "mass38/lookup41-controls-0-2": {
+      "trace": "ffb6cac9e76bfbeec7206c87ab03d1d0e50a15afcacb626f2cce4c4262c7e11c",
+      "counts": {
+        "rows": 1951,
+        "withPriorUser": 0,
+        "linkedPrevious": 0,
+        "nodes": 1951
+      }
+    },
+    "mass38/lookup41-neighbours-0-1-2-3-4-0": {
+      "trace": "82820199772f7902c57fcf218bf7d0ba8be261ec030cb077e607ab440b11598f",
+      "counts": {
+        "rows": 4209,
+        "withPriorUser": 0,
+        "linkedPrevious": 0,
+        "nodes": 4209
+      }
+    },
+    "mass38/lookup41-neighbours-0-1-2-3-4-1": {
+      "trace": "bd6e289e2323e9ebcca04b74611b6b734e7b4894800a7ce65d47bc38873e422a",
+      "counts": {
+        "rows": 4209,
+        "withPriorUser": 0,
+        "linkedPrevious": 0,
+        "nodes": 4209
+      }
+    },
+    "mass38/lookup41-neighbours-0-1-2-3-4-2": {
+      "trace": "bb25dae54ca568f194384809ec7c92c36aef41208ddf6f85fa08d47d7cb9d93f",
+      "counts": {
+        "rows": 4208,
+        "withPriorUser": 0,
+        "linkedPrevious": 0,
+        "nodes": 4208
+      }
+    },
+    "mass38/lookup41-plans45-opus-0": {
+      "trace": "a48862bc8a4322cda479dbc6e948acbff49c69ef20b1b421089105a30ec8bcf2",
+      "counts": {
+        "rows": 541,
+        "withPriorUser": 0,
+        "linkedPrevious": 0,
+        "nodes": 541
+      }
+    },
+    "mass38/lookup41-plans45-opus-1": {
+      "trace": "ae1ba05d2ccaeaeb419401704de2c9d512f1cab69eda9ee8439e5ace81e0fda2",
+      "counts": {
+        "rows": 541,
+        "withPriorUser": 0,
+        "linkedPrevious": 0,
+        "nodes": 541
+      }
+    },
+    "mass38/lookup41-plans45-opus-2": {
+      "trace": "166df2ff5156832d4abdc210a65a6209373632db1c0cd3af00bd45eb154a3a64",
+      "counts": {
+        "rows": 542,
+        "withPriorUser": 0,
+        "linkedPrevious": 0,
+        "nodes": 542
+      }
+    },
+    "mass38/lookup41-compound45-opus-0": {
+      "trace": "3498b8f8a99159578e348ef83e39d2564192bf085887bac79c51e1a1ec033027",
+      "counts": {
+        "rows": 1015,
+        "withPriorUser": 0,
+        "linkedPrevious": 0,
+        "nodes": 1015
+      }
+    },
+    "mass38/lookup41-compound45-opus-1": {
+      "trace": "faa22c2de861e083328e9c02e012903707ca934fce0aed2e44e26aee688871c0",
+      "counts": {
+        "rows": 1013,
+        "withPriorUser": 0,
+        "linkedPrevious": 0,
+        "nodes": 1013
+      }
+    },
+    "mass38/lookup41-compound45-opus-2": {
+      "trace": "b76bb2e672676556f9246d6cb141738bdffc32349a2b6e188099811e637f3e4b",
+      "counts": {
+        "rows": 1013,
+        "withPriorUser": 0,
+        "linkedPrevious": 0,
+        "nodes": 1013
+      }
+    },
+    "mass38/lookup41-relative45-opus-0": {
+      "trace": "cbd437cc0b17afe206de54bc165b7fd347325b0ef75d535193a05a473b37a5e1",
+      "counts": {
+        "rows": 1603,
+        "withPriorUser": 0,
+        "linkedPrevious": 0,
+        "nodes": 1603,
+        "selection": 578
+      }
+    },
+    "mass38/lookup41-relative45-opus-1": {
+      "trace": "d877b047d95b36c6e8de8d2944a38c748775057bfaacf175495a7a026dd305a4",
+      "counts": {
+        "rows": 1602,
+        "withPriorUser": 0,
+        "linkedPrevious": 0,
+        "nodes": 1602,
+        "selection": 668
+      }
+    },
+    "mass38/lookup41-relative45-opus-2": {
+      "trace": "51c718209d5a17fa4c37e11a7e735793e2687931468bc8dddafad2a0504c19e3",
+      "counts": {
+        "rows": 1599,
+        "withPriorUser": 0,
+        "linkedPrevious": 0,
+        "nodes": 1599,
+        "selection": 548
+      }
+    },
+    "mass38/lookup41-controls45-opus-0": {
+      "trace": "5edec2dc040c177e3345341a50bb602e69f1557d81410481d64e5918cb601cd9",
+      "counts": {
+        "rows": 2396,
+        "withPriorUser": 0,
+        "linkedPrevious": 0,
+        "nodes": 2396
+      }
+    },
+    "mass38/lookup41-controls45-opus-1": {
+      "trace": "1794870648c9fd9cf1e4361cc0df2fad80a6e2dcd1e4687cb9ab00850a77dd9f",
+      "counts": {
+        "rows": 2403,
+        "withPriorUser": 0,
+        "linkedPrevious": 0,
+        "nodes": 2403
+      }
+    },
+    "mass38/lookup41-controls45-opus-2": {
+      "trace": "227a5c65b741629acf57941ca81b6ab8e0ebe272a09e6d065e2b934e750a83c7",
+      "counts": {
+        "rows": 2402,
+        "withPriorUser": 0,
+        "linkedPrevious": 0,
+        "nodes": 2402
+      }
+    },
+    "mass38/lookup41-neighbours45-opus-0": {
+      "trace": "aa93292193d491a4faf820920b378e90063b3ee7909bed1412ef991c5b5315ce",
+      "counts": {
+        "rows": 4106,
+        "withPriorUser": 0,
+        "linkedPrevious": 0,
+        "nodes": 4106
+      }
+    },
+    "mass38/lookup41-neighbours45-opus-1": {
+      "trace": "fc33744fe8e1c5b662c782af50efccceea70eab985e22627e74732c57016cf06",
+      "counts": {
+        "rows": 4109,
+        "withPriorUser": 0,
+        "linkedPrevious": 0,
+        "nodes": 4109
+      }
+    },
+    "mass38/lookup41-neighbours45-opus-2": {
+      "trace": "da89f39e63e90694d3e502fb3a6ed027cc2d8171c615372518788511c87d2bc4",
+      "counts": {
+        "rows": 4104,
+        "withPriorUser": 0,
+        "linkedPrevious": 0,
+        "nodes": 4104
+      }
+    },
+    "mass38/lookup41-neighbours45-agent45-0": {
+      "trace": "5fb9f418731f94adf3f009ae40f213b7b54197c160ed9e3c44790ae497622203",
+      "counts": {
+        "rows": 84,
+        "withPriorUser": 0,
+        "linkedPrevious": 0,
+        "nodes": 84
+      }
+    },
+    "live50/entry": {
+      "trace": "50d094b160c9b18ea464bc89c684ded3263c2cd9eaab9eea1079d87960e1952a",
+      "counts": {
+        "rows": 1056,
+        "withPriorUser": 0,
+        "linkedPrevious": 0,
+        "empty": 1056
+      }
+    },
+    "live50/neutral": {
+      "trace": "af57e3d00e2d1ea087513c966ce325dbd61ce87ca7ffedf0858d3800150199e1",
+      "counts": {
+        "rows": 534,
+        "withPriorUser": 534,
+        "linkedPrevious": 0,
+        "question": 534
+      }
+    },
+    "live50/refusal": {
+      "trace": "f007510533cf5ea4a4bc1e5e8c1d066e502caae55147cf64d649d1fd4607a8f7",
+      "counts": {
+        "rows": 539,
+        "withPriorUser": 539,
+        "linkedPrevious": 0,
+        "question": 539
+      }
+    },
+    "live50/infer": {
+      "trace": "4df370d3d248ac8c4aa3ad6fe8edcb972efb54aa63910f6de76851492e2e89c5",
+      "counts": {
+        "rows": 2672,
+        "withPriorUser": 2672,
+        "linkedPrevious": 0,
+        "question": 2672
+      }
+    },
+    "mass38/mixed51-0": {
+      "trace": "10f7424b3ada869250b86565ffb18699b9705d4be42b04f6d4c5eaa2e03e22c1",
+      "counts": {
+        "rows": 1814,
+        "withPriorUser": 0,
+        "linkedPrevious": 0,
+        "nodes": 1814,
+        "selection": 190
+      }
+    },
+    "mass38/mixed51-1": {
+      "trace": "7caaca4465b40cc3afe02df4674d03f17fff60560a266e5ce310a285a3342f7c",
+      "counts": {
+        "rows": 1818,
+        "withPriorUser": 0,
+        "linkedPrevious": 0,
+        "nodes": 1818,
+        "selection": 198
+      }
+    },
+    "mass38/mixed51-2": {
+      "trace": "c4a7478d3e0620be8e4c47c0a112e44d846c6e22c240381dad60c719302b6618",
+      "counts": {
+        "rows": 1837,
+        "withPriorUser": 0,
+        "linkedPrevious": 0,
+        "nodes": 1837,
+        "selection": 194
+      }
+    },
+    "mass38/mixed51-3": {
+      "trace": "436882ac08ae50984d25ab13f430614d21d26b4c2c73b3256ac81480f0668631",
+      "counts": {
+        "rows": 1821,
+        "withPriorUser": 0,
+        "linkedPrevious": 0,
+        "nodes": 1821,
+        "selection": 188
+      }
+    },
+    "mass38/named51-0": {
+      "trace": "a89fd1c4417e01eb6ab56c5d02d9fcc3c3d30269e9cf82a595452f0812031d6a",
+      "counts": {
+        "rows": 1814,
+        "withPriorUser": 0,
+        "linkedPrevious": 0,
+        "nodes": 1814,
+        "selection": 190
+      }
+    },
+    "mass38/named51-1": {
+      "trace": "dd5b5f2060b30db26602ee80220b4e73b626f381eb2a4db59af7e3014fb09b6a",
+      "counts": {
+        "rows": 1818,
+        "withPriorUser": 0,
+        "linkedPrevious": 0,
+        "nodes": 1818,
+        "selection": 198
+      }
+    },
+    "mass38/named51-2": {
+      "trace": "ef6bf06c55b89412b9a561298653f26c53fde313a1cc8716fdb1e94d16387cb4",
+      "counts": {
+        "rows": 1837,
+        "withPriorUser": 0,
+        "linkedPrevious": 0,
+        "nodes": 1837,
+        "selection": 194
+      }
+    },
+    "mass38/named51-3": {
+      "trace": "65a07ecdedd4d3b7ed2ad6f72bfc56ebc8d3671d4b7eab96610eff0c52f48ffc",
+      "counts": {
+        "rows": 1821,
+        "withPriorUser": 0,
+        "linkedPrevious": 0,
+        "nodes": 1821,
+        "selection": 188
+      }
+    }
+  },
+  "entry": {
+    "balanced45": {
+      "layout": {
+        "tool.knowledge-find": 6,
+        "tool.frame-link": 36,
+        "tool.frame-set": 24,
+        "tool.frame-address": 8
+      },
+      "noLayout": {
+        "tool.frame-set": 13,
+        "tool.frame-link": 12,
+        "tool.draw-node": 779,
+        "tool.knowledge-find": 118,
+        "tool.profile-ask": 357,
+        "tool.draw-ask": 16
+      }
+    },
+    "mixed51": {
+      "noLayout": {
+        "tool.draw-node": 771,
+        "tool.knowledge-find": 118
+      },
+      "layout": {
+        "tool.profile-ask": 1056
+      }
+    },
+    "named51": {
+      "noLayout": {
+        "tool.draw-node": 771,
+        "tool.knowledge-find": 118
+      },
+      "layout": {
+        "tool.profile-ask": 1056
+      }
+    }
+  },
+  "panels": {
+    "balanced45": {
+      "empty": {
+        "rows": 1369,
+        "hits": {
+          "draw.revision": 1369,
+          "draw.history": 1369,
+          "draw.layout": 74
+        },
+        "wires": {
+          "draw.revision": 1369,
+          "draw.history": 1369,
+          "draw.layout": 74
+        },
+        "exactCounts": 74,
+        "liveOnly": [],
+        "trainingOnly": []
+      },
+      "nodes": {
+        "rows": 117136,
+        "hits": {
+          "draw.revision": 117136,
+          "draw.node": 117136,
+          "draw.view": 117136,
+          "draw.edge": 25390,
+          "draw.history": 117136,
+          "profile.question": 9350,
+          "profile.answer": 893,
+          "profile.observation": 843,
+          "profile.source": 769,
+          "draw.focus": 16998,
+          "draw.pending": 172,
+          "dialog.entity": 3278,
+          "dialog.claim": 3224,
+          "dialog.mention": 3224,
+          "dialog.topic": 3224,
+          "draw.group": 18965,
+          "draw.bar": 1370,
+          "dialog.question": 54,
+          "dialog.clarify": 44,
+          "draw.layout": 98777,
+          "profile.retraction": 477
+        },
+        "wires": {
+          "draw.revision": 117136,
+          "draw.node": 1111004,
+          "draw.view": 1202655,
+          "draw.edge": 53906,
+          "draw.history": 117136,
+          "profile.question": 11804,
+          "profile.answer": 2454,
+          "profile.observation": 2418,
+          "profile.source": 1261,
+          "draw.focus": 16998,
+          "draw.pending": 172,
+          "dialog.entity": 8937,
+          "dialog.claim": 6563,
+          "dialog.mention": 5445,
+          "dialog.topic": 3224,
+          "draw.group": 37745,
+          "draw.bar": 2740,
+          "dialog.question": 54,
+          "dialog.clarify": 44,
+          "draw.layout": 98777,
+          "profile.retraction": 517
+        },
+        "exactCounts": 0,
+        "liveOnly": [],
+        "trainingOnly": [
+          "dialog.claim",
+          "dialog.clarify",
+          "dialog.entity",
+          "dialog.mention",
+          "dialog.question",
+          "dialog.topic",
+          "draw.bar",
+          "draw.edge",
+          "draw.focus",
+          "draw.group",
+          "draw.pending",
+          "profile.answer",
+          "profile.observation",
+          "profile.question",
+          "profile.retraction",
+          "profile.source"
+        ]
+      },
+      "selection": {
+        "rows": 16998,
+        "hits": {
+          "draw.revision": 16998,
+          "draw.node": 16998,
+          "draw.view": 16998,
+          "draw.edge": 4681,
+          "draw.focus": 16998,
+          "draw.history": 16998,
+          "profile.question": 5990,
+          "profile.answer": 725,
+          "profile.observation": 701,
+          "profile.source": 668,
+          "dialog.entity": 1352,
+          "dialog.claim": 1336,
+          "dialog.mention": 1336,
+          "dialog.topic": 1336,
+          "draw.group": 2300,
+          "draw.pending": 90,
+          "dialog.clarify": 14,
+          "dialog.question": 16,
+          "draw.layout": 8326,
+          "profile.retraction": 477,
+          "draw.bar": 124
+        },
+        "wires": {
+          "draw.revision": 16998,
+          "draw.node": 112301,
+          "draw.view": 130338,
+          "draw.edge": 13572,
+          "draw.focus": 16998,
+          "draw.history": 16998,
+          "profile.question": 8064,
+          "profile.answer": 2074,
+          "profile.observation": 1874,
+          "profile.source": 1059,
+          "dialog.entity": 3421,
+          "dialog.claim": 2785,
+          "dialog.mention": 2325,
+          "dialog.topic": 1336,
+          "draw.group": 4465,
+          "draw.pending": 90,
+          "dialog.clarify": 14,
+          "dialog.question": 16,
+          "draw.layout": 8326,
+          "profile.retraction": 517,
+          "draw.bar": 248
+        },
+        "exactCounts": 0,
+        "liveOnly": [],
+        "trainingOnly": [
+          "dialog.claim",
+          "dialog.clarify",
+          "dialog.entity",
+          "dialog.mention",
+          "dialog.question",
+          "dialog.topic",
+          "draw.bar",
+          "draw.edge",
+          "draw.group",
+          "draw.pending",
+          "profile.answer",
+          "profile.observation",
+          "profile.question",
+          "profile.retraction",
+          "profile.source"
+        ]
+      },
+      "edit": {
+        "rows": 850,
+        "hits": {
+          "draw.revision": 850,
+          "draw.node": 850,
+          "draw.view": 850,
+          "draw.focus": 849,
+          "draw.history": 850,
+          "profile.question": 149,
+          "profile.answer": 19,
+          "profile.source": 15,
+          "profile.observation": 19,
+          "draw.edge": 652,
+          "dialog.entity": 142,
+          "dialog.claim": 142,
+          "dialog.mention": 142,
+          "dialog.topic": 142,
+          "draw.group": 22,
+          "profile.retraction": 8
+        },
+        "wires": {
+          "draw.revision": 850,
+          "draw.node": 4270,
+          "draw.view": 7211,
+          "draw.focus": 849,
+          "draw.history": 850,
+          "profile.question": 181,
+          "profile.answer": 32,
+          "profile.source": 27,
+          "profile.observation": 43,
+          "draw.edge": 2919,
+          "dialog.entity": 280,
+          "dialog.claim": 254,
+          "dialog.mention": 244,
+          "dialog.topic": 142,
+          "draw.group": 22,
+          "profile.retraction": 8
+        },
+        "exactCounts": 0,
+        "liveOnly": [
+          "draw.layout"
+        ],
+        "trainingOnly": [
+          "dialog.claim",
+          "dialog.entity",
+          "dialog.mention",
+          "dialog.topic",
+          "draw.edge",
+          "draw.group",
+          "profile.answer",
+          "profile.observation",
+          "profile.question",
+          "profile.retraction",
+          "profile.source"
+        ]
+      },
+      "undo": {
+        "rows": 120,
+        "hits": {
+          "draw.revision": 120,
+          "draw.node": 120,
+          "draw.view": 120,
+          "draw.focus": 90,
+          "draw.history": 120,
+          "dialog.entity": 82,
+          "dialog.claim": 82,
+          "dialog.mention": 82,
+          "dialog.topic": 82,
+          "profile.question": 60
+        },
+        "wires": {
+          "draw.revision": 120,
+          "draw.node": 474,
+          "draw.view": 474,
+          "draw.focus": 90,
+          "draw.history": 120,
+          "dialog.entity": 180,
+          "dialog.claim": 148,
+          "dialog.mention": 128,
+          "dialog.topic": 82,
+          "profile.question": 60
+        },
+        "exactCounts": 0,
+        "liveOnly": [
+          "draw.layout"
+        ],
+        "trainingOnly": [
+          "dialog.claim",
+          "dialog.entity",
+          "dialog.mention",
+          "dialog.topic",
+          "draw.focus",
+          "profile.question"
+        ]
+      },
+      "lookup": {
+        "rows": 0,
+        "hits": {},
+        "wires": {},
+        "exactCounts": 0,
+        "liveOnly": null,
+        "trainingOnly": null
+      },
+      "question": {
+        "rows": 19786,
+        "hits": {
+          "draw.revision": 19786,
+          "draw.history": 19786,
+          "draw.layout": 1123,
+          "profile.question": 19786,
+          "profile.answer": 2556,
+          "profile.source": 2311,
+          "profile.observation": 2454,
+          "dialog.entity": 2014,
+          "dialog.claim": 1987,
+          "dialog.mention": 1987,
+          "dialog.topic": 1987,
+          "draw.node": 9350,
+          "draw.view": 9350,
+          "draw.edge": 867,
+          "draw.focus": 5990,
+          "draw.pending": 77,
+          "draw.group": 97,
+          "draw.bar": 8,
+          "dialog.question": 27,
+          "dialog.clarify": 29,
+          "profile.retraction": 906
+        },
+        "wires": {
+          "draw.revision": 19786,
+          "draw.history": 19786,
+          "draw.layout": 1123,
+          "profile.question": 26330,
+          "profile.answer": 6544,
+          "profile.source": 4196,
+          "profile.observation": 8138,
+          "dialog.entity": 5129,
+          "dialog.claim": 3905,
+          "dialog.mention": 3289,
+          "dialog.topic": 1987,
+          "draw.node": 25786,
+          "draw.view": 27338,
+          "draw.edge": 1455,
+          "draw.focus": 5990,
+          "draw.pending": 77,
+          "draw.group": 97,
+          "draw.bar": 16,
+          "dialog.question": 27,
+          "dialog.clarify": 29,
+          "profile.retraction": 946
+        },
+        "exactCounts": 240,
+        "liveOnly": [],
+        "trainingOnly": [
+          "dialog.claim",
+          "dialog.clarify",
+          "dialog.entity",
+          "dialog.mention",
+          "dialog.question",
+          "dialog.topic",
+          "draw.bar",
+          "draw.edge",
+          "draw.focus",
+          "draw.group",
+          "draw.node",
+          "draw.pending",
+          "draw.view",
+          "profile.answer",
+          "profile.observation",
+          "profile.retraction",
+          "profile.source"
+        ]
+      },
+      "answer": {
+        "rows": 1381,
+        "hits": {
+          "draw.revision": 1381,
+          "draw.history": 1381,
+          "draw.layout": 677,
+          "profile.question": 1381,
+          "profile.answer": 1381,
+          "profile.source": 1234,
+          "profile.observation": 1321,
+          "dialog.entity": 191,
+          "dialog.claim": 191,
+          "dialog.mention": 191,
+          "dialog.topic": 191,
+          "draw.node": 275,
+          "draw.view": 275,
+          "draw.edge": 75,
+          "draw.focus": 191,
+          "draw.group": 2,
+          "draw.pending": 3,
+          "profile.retraction": 437
+        },
+        "wires": {
+          "draw.revision": 1381,
+          "draw.history": 1381,
+          "draw.layout": 677,
+          "profile.question": 5857,
+          "profile.answer": 4476,
+          "profile.source": 2860,
+          "profile.observation": 6207,
+          "dialog.entity": 277,
+          "dialog.claim": 277,
+          "dialog.mention": 277,
+          "dialog.topic": 191,
+          "draw.node": 1229,
+          "draw.view": 1398,
+          "draw.edge": 167,
+          "draw.focus": 191,
+          "draw.group": 2,
+          "draw.pending": 3,
+          "profile.retraction": 445
+        },
+        "exactCounts": 11,
+        "liveOnly": [],
+        "trainingOnly": [
+          "dialog.claim",
+          "dialog.entity",
+          "dialog.mention",
+          "dialog.topic",
+          "draw.edge",
+          "draw.focus",
+          "draw.group",
+          "draw.node",
+          "draw.pending",
+          "draw.view",
+          "profile.retraction",
+          "profile.source"
+        ]
+      }
+    },
+    "mixed51": {
+      "empty": {
+        "rows": 1945,
+        "hits": {
+          "draw.revision": 1945,
+          "draw.history": 1945,
+          "draw.layout": 1056
+        },
+        "wires": {
+          "draw.revision": 1945,
+          "draw.history": 1945,
+          "draw.layout": 1056
+        },
+        "exactCounts": 1056,
+        "liveOnly": [],
+        "trainingOnly": []
+      },
+      "nodes": {
+        "rows": 22102,
+        "hits": {
+          "draw.revision": 22102,
+          "draw.node": 22102,
+          "draw.view": 22102,
+          "draw.edge": 8606,
+          "draw.focus": 6757,
+          "draw.history": 22102,
+          "profile.question": 4270,
+          "draw.layout": 16009,
+          "draw.group": 6783,
+          "draw.bar": 247
+        },
+        "wires": {
+          "draw.revision": 22102,
+          "draw.node": 159210,
+          "draw.view": 194781,
+          "draw.edge": 22005,
+          "draw.focus": 6757,
+          "draw.history": 22102,
+          "profile.question": 4270,
+          "draw.layout": 16009,
+          "draw.group": 13566,
+          "draw.bar": 494
+        },
+        "exactCounts": 0,
+        "liveOnly": [],
+        "trainingOnly": [
+          "draw.bar",
+          "draw.edge",
+          "draw.focus",
+          "draw.group",
+          "profile.question"
+        ]
+      },
+      "selection": {
+        "rows": 6757,
+        "hits": {
+          "draw.revision": 6757,
+          "draw.node": 6757,
+          "draw.view": 6757,
+          "draw.edge": 2487,
+          "draw.focus": 6757,
+          "draw.history": 6757,
+          "profile.question": 4270,
+          "draw.group": 770,
+          "draw.layout": 770,
+          "draw.bar": 15
+        },
+        "wires": {
+          "draw.revision": 6757,
+          "draw.node": 19548,
+          "draw.view": 30894,
+          "draw.edge": 9806,
+          "draw.focus": 6757,
+          "draw.history": 6757,
+          "profile.question": 4270,
+          "draw.group": 1540,
+          "draw.layout": 770,
+          "draw.bar": 30
+        },
+        "exactCounts": 0,
+        "liveOnly": [],
+        "trainingOnly": [
+          "draw.bar",
+          "draw.edge",
+          "draw.group",
+          "profile.question"
+        ]
+      },
+      "edit": {
+        "rows": 589,
+        "hits": {
+          "draw.revision": 589,
+          "draw.node": 589,
+          "draw.view": 589,
+          "draw.edge": 589,
+          "draw.focus": 589,
+          "draw.history": 589
+        },
+        "wires": {
+          "draw.revision": 589,
+          "draw.node": 3132,
+          "draw.view": 5944,
+          "draw.edge": 2812,
+          "draw.focus": 589,
+          "draw.history": 589
+        },
+        "exactCounts": 0,
+        "liveOnly": [
+          "draw.layout"
+        ],
+        "trainingOnly": [
+          "draw.edge"
+        ]
+      },
+      "undo": {
+        "rows": 0,
+        "hits": {},
+        "wires": {},
+        "exactCounts": 0,
+        "liveOnly": null,
+        "trainingOnly": null
+      },
+      "lookup": {
+        "rows": 0,
+        "hits": {},
+        "wires": {},
+        "exactCounts": 0,
+        "liveOnly": null,
+        "trainingOnly": null
+      },
+      "question": {
+        "rows": 10004,
+        "hits": {
+          "draw.revision": 10004,
+          "draw.history": 10004,
+          "profile.question": 10004,
+          "draw.node": 4270,
+          "draw.view": 4270,
+          "draw.focus": 4270,
+          "draw.layout": 3745
+        },
+        "wires": {
+          "draw.revision": 10004,
+          "draw.history": 10004,
+          "profile.question": 10004,
+          "draw.node": 4270,
+          "draw.view": 4270,
+          "draw.focus": 4270,
+          "draw.layout": 3745
+        },
+        "exactCounts": 3745,
+        "liveOnly": [],
+        "trainingOnly": [
+          "draw.focus",
+          "draw.node",
+          "draw.view"
+        ]
+      },
+      "answer": {
+        "rows": 0,
+        "hits": {},
+        "wires": {},
+        "exactCounts": 0,
+        "liveOnly": null,
+        "trainingOnly": null
+      }
+    },
+    "named51": {
+      "empty": {
+        "rows": 1945,
+        "hits": {
+          "draw.revision": 1945,
+          "draw.history": 1945,
+          "draw.layout": 1056
+        },
+        "wires": {
+          "draw.revision": 1945,
+          "draw.history": 1945,
+          "draw.layout": 1056
+        },
+        "exactCounts": 1056,
+        "liveOnly": [],
+        "trainingOnly": []
+      },
+      "nodes": {
+        "rows": 22102,
+        "hits": {
+          "draw.revision": 22102,
+          "draw.node": 22102,
+          "draw.view": 22102,
+          "draw.edge": 8606,
+          "draw.focus": 6757,
+          "draw.history": 22102,
+          "profile.question": 4270,
+          "draw.layout": 16009,
+          "draw.group": 6783,
+          "draw.bar": 247
+        },
+        "wires": {
+          "draw.revision": 22102,
+          "draw.node": 159210,
+          "draw.view": 194781,
+          "draw.edge": 22005,
+          "draw.focus": 6757,
+          "draw.history": 22102,
+          "profile.question": 4270,
+          "draw.layout": 16009,
+          "draw.group": 13566,
+          "draw.bar": 494
+        },
+        "exactCounts": 0,
+        "liveOnly": [],
+        "trainingOnly": [
+          "draw.bar",
+          "draw.edge",
+          "draw.focus",
+          "draw.group",
+          "profile.question"
+        ]
+      },
+      "selection": {
+        "rows": 6757,
+        "hits": {
+          "draw.revision": 6757,
+          "draw.node": 6757,
+          "draw.view": 6757,
+          "draw.edge": 2487,
+          "draw.focus": 6757,
+          "draw.history": 6757,
+          "profile.question": 4270,
+          "draw.group": 770,
+          "draw.layout": 770,
+          "draw.bar": 15
+        },
+        "wires": {
+          "draw.revision": 6757,
+          "draw.node": 19548,
+          "draw.view": 30894,
+          "draw.edge": 9806,
+          "draw.focus": 6757,
+          "draw.history": 6757,
+          "profile.question": 4270,
+          "draw.group": 1540,
+          "draw.layout": 770,
+          "draw.bar": 30
+        },
+        "exactCounts": 0,
+        "liveOnly": [],
+        "trainingOnly": [
+          "draw.bar",
+          "draw.edge",
+          "draw.group",
+          "profile.question"
+        ]
+      },
+      "edit": {
+        "rows": 589,
+        "hits": {
+          "draw.revision": 589,
+          "draw.node": 589,
+          "draw.view": 589,
+          "draw.edge": 589,
+          "draw.focus": 589,
+          "draw.history": 589
+        },
+        "wires": {
+          "draw.revision": 589,
+          "draw.node": 3132,
+          "draw.view": 5944,
+          "draw.edge": 2812,
+          "draw.focus": 589,
+          "draw.history": 589
+        },
+        "exactCounts": 0,
+        "liveOnly": [
+          "draw.layout"
+        ],
+        "trainingOnly": [
+          "draw.edge"
+        ]
+      },
+      "undo": {
+        "rows": 0,
+        "hits": {},
+        "wires": {},
+        "exactCounts": 0,
+        "liveOnly": null,
+        "trainingOnly": null
+      },
+      "lookup": {
+        "rows": 0,
+        "hits": {},
+        "wires": {},
+        "exactCounts": 0,
+        "liveOnly": null,
+        "trainingOnly": null
+      },
+      "question": {
+        "rows": 10004,
+        "hits": {
+          "draw.revision": 10004,
+          "draw.history": 10004,
+          "profile.question": 10004,
+          "draw.node": 4270,
+          "draw.view": 4270,
+          "draw.focus": 4270,
+          "draw.layout": 3745
+        },
+        "wires": {
+          "draw.revision": 10004,
+          "draw.history": 10004,
+          "profile.question": 10004,
+          "draw.node": 4270,
+          "draw.view": 4270,
+          "draw.focus": 4270,
+          "draw.layout": 3745
+        },
+        "exactCounts": 3745,
+        "liveOnly": [],
+        "trainingOnly": [
+          "draw.focus",
+          "draw.node",
+          "draw.view"
+        ]
+      },
+      "answer": {
+        "rows": 0,
+        "hits": {},
+        "wires": {},
+        "exactCounts": 0,
+        "liveOnly": null,
+        "trainingOnly": null
+      }
+    }
+  }
+}

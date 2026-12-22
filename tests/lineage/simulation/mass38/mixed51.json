@@ -1,0 +1,226 @@
+{
+  "stage": "mixed51",
+  "sources": {
+    "stories35/scene": {
+      "source": "stories35/scene/input4",
+      "trace": "b4c09749ab2228e79f360df3794c7e46305981f37aa1f974d985ce7f25ad88bf",
+      "excludedPrefix": 0,
+      "rows": 2488
+    },
+    "conversationPlans38/knowledge": {
+      "source": "conversationPlans38/knowledge/input4",
+      "trace": "5f9656f1bcd67eca720e22400ecbd5c8293c36a4cd79deac8a49941f4ff35ebb",
+      "excludedPrefix": 0,
+      "rows": 118
+    },
+    "conversationPlans38/observeFast": {
+      "source": "conversationPlans38/observeFast/input4",
+      "trace": "10b179aef5db5626a6e430982c38a655c9650e935f18d2fb0f14e43e0724a949",
+      "excludedPrefix": 0,
+      "rows": 1989
+    },
+    "interrupted39": {
+      "source": "interrupted39/input4",
+      "trace": "45404802ab173305895fad91a1e4ff526d6126f7bcce2020f05503f76cec5f03",
+      "excludedPrefix": 0,
+      "rows": 4270
+    },
+    "mass38/lookup41-plans45-opus-0": {
+      "source": "mass38/lookup41-plans45-opus-0/input4",
+      "trace": "a48862bc8a4322cda479dbc6e948acbff49c69ef20b1b421089105a30ec8bcf2",
+      "excludedPrefix": 0,
+      "rows": 541
+    },
+    "mass38/lookup41-plans45-opus-1": {
+      "source": "mass38/lookup41-plans45-opus-1/input4",
+      "trace": "ae1ba05d2ccaeaeb419401704de2c9d512f1cab69eda9ee8439e5ace81e0fda2",
+      "excludedPrefix": 0,
+      "rows": 541
+    },
+    "mass38/lookup41-plans45-opus-2": {
+      "source": "mass38/lookup41-plans45-opus-2/input4",
+      "trace": "166df2ff5156832d4abdc210a65a6209373632db1c0cd3af00bd45eb154a3a64",
+      "excludedPrefix": 0,
+      "rows": 542
+    },
+    "mass38/lookup41-controls45-opus-0": {
+      "source": "mass38/lookup41-controls45-opus-0/input4",
+      "trace": "5edec2dc040c177e3345341a50bb602e69f1557d81410481d64e5918cb601cd9",
+      "excludedPrefix": 0,
+      "rows": 2396
+    },
+    "mass38/lookup41-controls45-opus-1": {
+      "source": "mass38/lookup41-controls45-opus-1/input4",
+      "trace": "1794870648c9fd9cf1e4361cc0df2fad80a6e2dcd1e4687cb9ab00850a77dd9f",
+      "excludedPrefix": 0,
+      "rows": 2403
+    },
+    "mass38/lookup41-controls45-opus-2": {
+      "source": "mass38/lookup41-controls45-opus-2/input4",
+      "trace": "227a5c65b741629acf57941ca81b6ab8e0ebe272a09e6d065e2b934e750a83c7",
+      "excludedPrefix": 0,
+      "rows": 2402
+    },
+    "live50/entry": {
+      "source": "live50/entry/input4",
+      "trace": "50d094b160c9b18ea464bc89c684ded3263c2cd9eaab9eea1079d87960e1952a",
+      "excludedPrefix": 0,
+      "rows": 1056
+    },
+    "live50/neutral": {
+      "source": "live50/neutral/input4",
+      "trace": "af57e3d00e2d1ea087513c966ce325dbd61ce87ca7ffedf0858d3800150199e1",
+      "excludedPrefix": 0,
+      "rows": 534
+    },
+    "live50/refusal": {
+      "source": "live50/refusal/input4",
+      "trace": "f007510533cf5ea4a4bc1e5e8c1d066e502caae55147cf64d649d1fd4607a8f7",
+      "excludedPrefix": 0,
+      "rows": 539
+    },
+    "live50/infer": {
+      "source": "live50/infer/input4",
+      "trace": "4df370d3d248ac8c4aa3ad6fe8edcb972efb54aa63910f6de76851492e2e89c5",
+      "excludedPrefix": 0,
+      "rows": 2672
+    },
+    "mass38/mixed51-0": {
+      "source": "mass38/mixed51-0/input4",
+      "trace": "10f7424b3ada869250b86565ffb18699b9705d4be42b04f6d4c5eaa2e03e22c1",
+      "excludedPrefix": 0,
+      "rows": 1814
+    },
+    "mass38/mixed51-1": {
+      "source": "mass38/mixed51-1/input4",
+      "trace": "7caaca4465b40cc3afe02df4674d03f17fff60560a266e5ce310a285a3342f7c",
+      "excludedPrefix": 0,
+      "rows": 1818
+    },
+    "mass38/mixed51-2": {
+      "source": "mass38/mixed51-2/input4",
+      "trace": "c4a7478d3e0620be8e4c47c0a112e44d846c6e22c240381dad60c719302b6618",
+      "excludedPrefix": 0,
+      "rows": 1837
+    },
+    "mass38/mixed51-3": {
+      "source": "mass38/mixed51-3/input4",
+      "trace": "436882ac08ae50984d25ab13f430614d21d26b4c2c73b3256ac81480f0668631",
+      "excludedPrefix": 0,
+      "rows": 1821
+    },
+    "clutter/requests.jsonl": "9ca48d7ce1d48db94ae1842e7f5c8cf251303af142f4ee91dd75ec79e8b4be40",
+    "stories35/proof.jsonl": "fe79aefc2338ef6d616c4a8f75aabfa7f90d24399dd4dbda0441b1aeed84e2a5",
+    "stories35/goals.jsonl": "9d6dc865463fbbf934d799b93ce5bd3e357340f302ce4e6e9c90884b9f94617e"
+  },
+  "rows": {
+    "stories35/scene": 2488,
+    "conversationPlans38/knowledge": 118,
+    "conversationPlans38/observeFast": 1989,
+    "interrupted39": 4270,
+    "mass38/lookup41-plans45-opus-0": 541,
+    "mass38/lookup41-plans45-opus-1": 541,
+    "mass38/lookup41-plans45-opus-2": 542,
+    "mass38/lookup41-controls45-opus-0": 2396,
+    "mass38/lookup41-controls45-opus-1": 2403,
+    "mass38/lookup41-controls45-opus-2": 2402,
+    "live50/entry": 1056,
+    "live50/neutral": 534,
+    "live50/refusal": 539,
+    "live50/infer": 2672,
+    "mass38/mixed51-0": 1814,
+    "mass38/mixed51-1": 1818,
+    "mass38/mixed51-2": 1837,
+    "mass38/mixed51-3": 1821,
+    "short300": 300,
+    "stories84": 84
+  },
+  "coverage": {
+    "single": {
+      "total": 97,
+      "covered": 53,
+      "stories35/scene": 5,
+      "conversationPlans38/knowledge": 2,
+      "conversationPlans38/observeFast": 3,
+      "interrupted39": 3,
+      "mass38/lookup41-plans45-opus-0": 10,
+      "mass38/lookup41-plans45-opus-1": 10,
+      "mass38/lookup41-plans45-opus-2": 10,
+      "mass38/lookup41-controls45-opus-0": 3,
+      "mass38/lookup41-controls45-opus-1": 3,
+      "mass38/lookup41-controls45-opus-2": 3,
+      "live50/entry": 1,
+      "live50/neutral": 2,
+      "live50/refusal": 2,
+      "live50/infer": 3,
+      "mass38/mixed51-0": 42,
+      "mass38/mixed51-1": 42,
+      "mass38/mixed51-2": 41,
+      "mass38/mixed51-3": 44,
+      "short300": 4,
+      "stories84": 8
+    },
+    "pair": {
+      "total": 10703,
+      "covered": 1263,
+      "stories35/scene": 16,
+      "conversationPlans38/knowledge": 1,
+      "conversationPlans38/observeFast": 2,
+      "interrupted39": 3,
+      "mass38/lookup41-plans45-opus-0": 10,
+      "mass38/lookup41-plans45-opus-1": 10,
+      "mass38/lookup41-plans45-opus-2": 10,
+      "mass38/lookup41-controls45-opus-0": 1,
+      "mass38/lookup41-controls45-opus-1": 1,
+      "mass38/lookup41-controls45-opus-2": 1,
+      "live50/entry": 0,
+      "live50/neutral": 1,
+      "live50/refusal": 1,
+      "live50/infer": 2,
+      "mass38/mixed51-0": 1073,
+      "mass38/mixed51-1": 1075,
+      "mass38/mixed51-2": 1076,
+      "mass38/mixed51-3": 1065,
+      "short300": 12,
+      "stories84": 40
+    }
+  },
+  "missing": [
+    "tool.dialog-ask",
+    "tool.dialog-owner",
+    "tool.dialog-pending",
+    "tool.dialog-pick",
+    "tool.dialog-report",
+    "tool.dialog-resolve",
+    "tool.draw-all",
+    "tool.draw-ask-link",
+    "tool.draw-cancel",
+    "tool.draw-clear",
+    "tool.draw-complete-link",
+    "tool.draw-explain",
+    "tool.draw-group",
+    "tool.draw-include",
+    "tool.draw-redo",
+    "tool.draw-reset",
+    "tool.draw-undo",
+    "tool.frame-link",
+    "tool.frame-find",
+    "tool.frame-set",
+    "tool.frame-lookup",
+    "tool.frame-confirm",
+    "tool.frame-address",
+    "tool.frame-update",
+    "tool.frame-get",
+    "tool.frame-inverse",
+    "tool.frame-related",
+    "tool.identity-also",
+    "tool.identity-except",
+    "tool.profile-retract"
+  ],
+  "restrictions": {
+    "tool.dialog-reply": {
+      "choice": "speech.ack",
+      "source": "user"
+    }
+  }
+}

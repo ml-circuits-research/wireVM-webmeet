@@ -5,6 +5,12 @@
   "pins": "common/training/sources.json",
   "base": "sop-llm-dataset/datasets/common/assistant/editor-circuits-v1",
   "simulation": {
+    "reference51": {
+      "unit": "Same training parent in either arm. Alternative labels never enter one fit together.",
+      "train": "Exact packed manifests in tests/lineage/simulation/reference51/{mixed51,named51}.json. Training-only scene parents plus approved live response48 records.",
+      "development": "Visible lookup41 cases and transfer, public replies41, diagnostic training probes. No test case added to training.",
+      "sealed": "Reviewer only. No prompts or per-case outputs shared."
+    },
     "response48": {
       "unit": "Complete assigned interview plan and all visitor voices, including any representation of the same conversation.",
       "root": "sop-llm-dataset/datasets/common/simulation/batches/response48",

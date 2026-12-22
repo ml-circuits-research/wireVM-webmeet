@@ -1,0 +1,30 @@
+{
+  "weights": "44a18ee896291e7bf7126986247ad467575fbb5ca639262bc997b4f17fc2efa4",
+  "raw": "a03b8d29f84c604bfd81392e3164323df148d8d04e62add6ff289b27e2b808e8",
+  "panel": {
+    "greet": {
+      "n": 54,
+      "question": 54,
+      "rightFirst": 54,
+      "errors": 0
+    },
+    "interview": {
+      "n": 54,
+      "question": 54,
+      "rightFirst": 54,
+      "errors": 0
+    },
+    "knowledge": {
+      "n": 12,
+      "question": 6,
+      "rightFirst": 6,
+      "errors": 4
+    },
+    "story": {
+      "n": 161,
+      "question": 0,
+      "rightFirst": 161,
+      "errors": 16
+    }
+  }
+}

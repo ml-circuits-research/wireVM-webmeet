@@ -1,0 +1,518 @@
+{
+  "name": "wireVSS-mass38-mixed51-731",
+  "mode": "wireVSS",
+  "params": {
+    "source": "89d59d02d3cba3cd7022f3a68f0083cf4a930d41cb99e0a451445d1e5e1a68a4",
+    "menu": "3d28ebd6e653fa402a98ebd0df70f3391049d240884c293cdcb724beb066e043",
+    "arm": "frozen",
+    "context": "copied",
+    "corpus": "mass38-mixed51",
+    "seed": 731,
+    "schedule": [
+      "01f9ae4cfeb32b4a6e5c09658b21298ac484b28d11977b57c737935e5926b1b4",
+      "2d21b339a0842afba7982e0a6ec8376151f43cbd2e1c5623351a730f47540f64",
+      "b9a0bfdb692fe810ad2118f905ce1566d4c5443855a3ffed5711dca952df3578"
+    ],
+    "inputCondition": "input4",
+    "passes": 3,
+    "lr": 0.00015,
+    "steps": 1248,
+    "acknowledgement": true,
+    "profileBalance": {
+      "tool.profile-infer": {
+        "labels": [
+          957,
+          956,
+          957,
+          956,
+          964
+        ],
+        "scoreWeights": [
+          1.001829587036069,
+          1.001829587036069,
+          1.0,
+          0.9981770833333333,
+          0.9981770833333333
+        ]
+      },
+      "tool.profile-observe": {
+        "labels": [
+          394,
+          395,
+          401,
+          396,
+          403
+        ],
+        "scoreWeights": [
+          1.0063371356147022,
+          1.0063371356147022,
+          1.0,
+          0.9937421777221527,
+          0.9937421777221527
+        ]
+      }
+    },
+    "projection": "linked-nominals-v1",
+    "pairedSchedule": "312b0d4208f5f1770cd8b8ff7964516bad1c9bf4c194c2285a17a1f7019dd402"
+  },
+  "coverage": {
+    "stories35/scene": {
+      "rows": 2488,
+      "decisions": 11805,
+      "masked": 0,
+      "trace": "b4c09749ab2228e79f360df3794c7e46305981f37aa1f974d985ce7f25ad88bf",
+      "data": "442e67d15805a21e03a6479907bfc8fcda075fe56a29e32cf739af2c82437d1f",
+      "operations": {
+        "tool.draw-node": 3682,
+        "tool.draw-arrow": 2798,
+        "STOP": 2488,
+        "tool.draw-set": 2084,
+        "tool.draw-scale": 463,
+        "tool.draw-rename": 290
+      }
+    },
+    "conversationPlans38/knowledge": {
+      "rows": 118,
+      "decisions": 354,
+      "masked": 0,
+      "trace": "5f9656f1bcd67eca720e22400ecbd5c8293c36a4cd79deac8a49941f4ff35ebb",
+      "data": "bdefc28fcb80d0e1e5916ecf631da67f8dd9b883782303a9921a85c73b9d689a",
+      "operations": {
+        "tool.knowledge-find": 118,
+        "tool.knowledge-get": 118,
+        "STOP": 118
+      }
+    },
+    "conversationPlans38/observeFast": {
+      "rows": 1989,
+      "decisions": 7956,
+      "masked": 0,
+      "trace": "10b179aef5db5626a6e430982c38a655c9650e935f18d2fb0f14e43e0724a949",
+      "data": "95f26df4e38320d072a083fa64d9357119b6a08566a87144f12a1886932cf4d3",
+      "operations": {
+        "tool.profile-close": 1989,
+        "tool.profile-observe": 1989,
+        "tool.profile-ask": 1989,
+        "STOP": 1989
+      }
+    },
+    "interrupted39": {
+      "rows": 4270,
+      "decisions": 14928,
+      "masked": 0,
+      "trace": "45404802ab173305895fad91a1e4ff526d6126f7bcce2020f05503f76cec5f03",
+      "data": "9badd226506fe797fa04c0fdb04232808daf916dc247c08759a3824a90665513",
+      "operations": {
+        "tool.profile-close": 4270,
+        "tool.profile-infer": 2118,
+        "tool.profile-ask": 4270,
+        "STOP": 4270
+      }
+    },
+    "mass38/lookup41-plans45-opus-0": {
+      "rows": 541,
+      "decisions": 1666,
+      "masked": 0,
+      "trace": "a48862bc8a4322cda479dbc6e948acbff49c69ef20b1b421089105a30ec8bcf2",
+      "data": "49b74905c5117875ce852230b3bb996e0ddf523d4f67b4e4efea68db3f06f699",
+      "operations": {
+        "tool.draw-find": 584,
+        "tool.draw-set": 122,
+        "STOP": 541,
+        "tool.draw-scale": 66,
+        "tool.draw-arrow": 43,
+        "tool.draw-ask": 152,
+        "tool.draw-select": 34,
+        "tool.draw-delete": 29,
+        "tool.draw-copy": 34,
+        "tool.draw-rename": 40,
+        "tool.draw-inspect": 21
+      }
+    },
+    "mass38/lookup41-plans45-opus-1": {
+      "rows": 541,
+      "decisions": 1667,
+      "masked": 0,
+      "trace": "ae1ba05d2ccaeaeb419401704de2c9d512f1cab69eda9ee8439e5ace81e0fda2",
+      "data": "29f819be1fb446d7023a51ac781362a1f272dba5eaecbdaaca1d5be6862e0b3a",
+      "operations": {
+        "tool.draw-find": 585,
+        "tool.draw-copy": 31,
+        "STOP": 541,
+        "tool.draw-delete": 33,
+        "tool.draw-scale": 64,
+        "tool.draw-inspect": 31,
+        "tool.draw-set": 136,
+        "tool.draw-ask": 141,
+        "tool.draw-select": 36,
+        "tool.draw-arrow": 44,
+        "tool.draw-rename": 25
+      }
+    },
+    "mass38/lookup41-plans45-opus-2": {
+      "rows": 542,
+      "decisions": 1656,
+      "masked": 0,
+      "trace": "166df2ff5156832d4abdc210a65a6209373632db1c0cd3af00bd45eb154a3a64",
+      "data": "85b705adaf2007f134206a36e3233072a6215f05bb2219255d95624ba6f9240b",
+      "operations": {
+        "tool.draw-find": 572,
+        "tool.draw-ask": 168,
+        "STOP": 542,
+        "tool.draw-copy": 31,
+        "tool.draw-arrow": 30,
+        "tool.draw-set": 129,
+        "tool.draw-scale": 64,
+        "tool.draw-inspect": 31,
+        "tool.draw-delete": 29,
+        "tool.draw-rename": 36,
+        "tool.draw-select": 24
+      }
+    },
+    "mass38/lookup41-controls45-opus-0": {
+      "rows": 2396,
+      "decisions": 5965,
+      "masked": 0,
+      "trace": "5edec2dc040c177e3345341a50bb602e69f1557d81410481d64e5918cb601cd9",
+      "data": "7c54771a488eeb27c5d68b75ad2a458c6d58586da678a00f70f2ec7bf3f0fb6f",
+      "operations": {
+        "tool.draw-find": 1173,
+        "tool.draw-inspect": 1173,
+        "STOP": 2396,
+        "tool.dialog-reply": 1223
+      }
+    },
+    "mass38/lookup41-controls45-opus-1": {
+      "rows": 2403,
+      "decisions": 5979,
+      "masked": 0,
+      "trace": "1794870648c9fd9cf1e4361cc0df2fad80a6e2dcd1e4687cb9ab00850a77dd9f",
+      "data": "79a855dbd80a38cee229f9ea7265c9db8380438ca84aeaab9cf81d84e855ca74",
+      "operations": {
+        "tool.draw-find": 1173,
+        "tool.draw-inspect": 1173,
+        "STOP": 2403,
+        "tool.dialog-reply": 1230
+      }
+    },
+    "mass38/lookup41-controls45-opus-2": {
+      "rows": 2402,
+      "decisions": 5977,
+      "masked": 0,
+      "trace": "227a5c65b741629acf57941ca81b6ab8e0ebe272a09e6d065e2b934e750a83c7",
+      "data": "995d8eab01364553951a0cab242c9900c56f242ac6d299b774c5b3cff301b7f0",
+      "operations": {
+        "tool.draw-find": 1173,
+        "tool.draw-inspect": 1173,
+        "STOP": 2402,
+        "tool.dialog-reply": 1229
+      }
+    },
+    "live50/entry": {
+      "rows": 1056,
+      "decisions": 2112,
+      "masked": 0,
+      "trace": "50d094b160c9b18ea464bc89c684ded3263c2cd9eaab9eea1079d87960e1952a",
+      "data": "46a154a9786bea31cd5b8de251bd84245a77fcdc8ef6ed95173c79e90718c41d",
+      "operations": {
+        "tool.profile-ask": 1056,
+        "STOP": 1056
+      }
+    },
+    "live50/neutral": {
+      "rows": 534,
+      "decisions": 1602,
+      "masked": 0,
+      "trace": "af57e3d00e2d1ea087513c966ce325dbd61ce87ca7ffedf0858d3800150199e1",
+      "data": "5c1cd28937c4916135693958073e0f939d2bb7a78613fb0cc0d3162404c32a8a",
+      "operations": {
+        "tool.profile-close": 534,
+        "tool.profile-ask": 534,
+        "STOP": 534
+      }
+    },
+    "live50/refusal": {
+      "rows": 539,
+      "decisions": 1617,
+      "masked": 0,
+      "trace": "f007510533cf5ea4a4bc1e5e8c1d066e502caae55147cf64d649d1fd4607a8f7",
+      "data": "c4ff4dff2103e862e27ae08a12ba0e33236ccd7b9318c60202c49cabbae18576",
+      "operations": {
+        "tool.profile-close": 539,
+        "tool.profile-ask": 539,
+        "STOP": 539
+      }
+    },
+    "live50/infer": {
+      "rows": 2672,
+      "decisions": 10688,
+      "masked": 0,
+      "trace": "4df370d3d248ac8c4aa3ad6fe8edcb972efb54aa63910f6de76851492e2e89c5",
+      "data": "901e65a1ec7e971efaf49d9c4242c33217dac06a36321dff2a8deac961a0e90d",
+      "operations": {
+        "tool.profile-close": 2672,
+        "tool.profile-infer": 2672,
+        "tool.profile-ask": 2672,
+        "STOP": 2672
+      }
+    },
+    "mass38/mixed51-0": {
+      "rows": 1814,
+      "decisions": 5252,
+      "masked": 0,
+      "trace": "10f7424b3ada869250b86565ffb18699b9705d4be42b04f6d4c5eaa2e03e22c1",
+      "data": "61d5d84c8e7ef1a9c61820446b0d1a56f7168b6ae6f56802953aeedd5fe5a3a0",
+      "operations": {
+        "tool.draw-set": 287,
+        "STOP": 1814,
+        "tool.draw-scale": 128,
+        "tool.draw-rename": 294,
+        "tool.draw-arrow": 249,
+        "tool.draw-at": 125,
+        "tool.draw-inspect": 117,
+        "tool.draw-move": 131,
+        "tool.draw-place": 214,
+        "tool.draw-reconnect": 196,
+        "tool.draw-redirect": 198,
+        "tool.draw-shift": 102,
+        "tool.draw-stretch": 95,
+        "tool.draw-swap": 217,
+        "tool.draw-help": 13,
+        "tool.draw-shape": 31,
+        "tool.draw-count": 20,
+        "tool.draw-remove": 190,
+        "tool.draw-dimensions": 121,
+        "tool.draw-reverse": 58,
+        "tool.draw-delete": 192,
+        "tool.draw-select": 101,
+        "tool.draw-examples": 22,
+        "tool.draw-bend": 44,
+        "tool.draw-clear-chart": 21,
+        "tool.draw-copy": 132,
+        "tool.draw-node": 44,
+        "tool.draw-ungroup": 52,
+        "tool.draw-bar": 41,
+        "tool.draw-export": 1,
+        "tool.draw-inventory": 2
+      }
+    },
+    "mass38/mixed51-1": {
+      "rows": 1818,
+      "decisions": 5248,
+      "masked": 0,
+      "trace": "7caaca4465b40cc3afe02df4674d03f17fff60560a266e5ce310a285a3342f7c",
+      "data": "351a6a28a690ceaff6cc2000d46f96d7a6acba5f81ce24259c997350bad7be13",
+      "operations": {
+        "tool.draw-rename": 282,
+        "STOP": 1818,
+        "tool.draw-set": 300,
+        "tool.draw-scale": 127,
+        "tool.draw-arrow": 242,
+        "tool.draw-at": 125,
+        "tool.draw-delete": 199,
+        "tool.draw-dimensions": 115,
+        "tool.draw-move": 139,
+        "tool.draw-place": 233,
+        "tool.draw-reconnect": 196,
+        "tool.draw-redirect": 198,
+        "tool.draw-remove": 184,
+        "tool.draw-shift": 101,
+        "tool.draw-stretch": 94,
+        "tool.draw-swap": 212,
+        "tool.draw-help": 24,
+        "tool.draw-shape": 33,
+        "tool.draw-copy": 132,
+        "tool.draw-reverse": 60,
+        "tool.draw-inspect": 115,
+        "tool.draw-select": 109,
+        "tool.draw-examples": 19,
+        "tool.draw-bend": 37,
+        "tool.draw-node": 31,
+        "tool.draw-ungroup": 45,
+        "tool.draw-count": 22,
+        "tool.draw-bar": 39,
+        "tool.draw-clear-chart": 14,
+        "tool.draw-export": 2,
+        "tool.draw-inventory": 1
+      }
+    },
+    "mass38/mixed51-2": {
+      "rows": 1837,
+      "decisions": 5295,
+      "masked": 0,
+      "trace": "c4a7478d3e0620be8e4c47c0a112e44d846c6e22c240381dad60c719302b6618",
+      "data": "e8b29f705a9198230c608a6874435acc596b5b9f8fefb2b75c902b76b8703724",
+      "operations": {
+        "tool.draw-scale": 141,
+        "tool.draw-set": 289,
+        "STOP": 1837,
+        "tool.draw-rename": 288,
+        "tool.draw-arrow": 262,
+        "tool.draw-at": 112,
+        "tool.draw-copy": 136,
+        "tool.draw-delete": 213,
+        "tool.draw-dimensions": 114,
+        "tool.draw-inspect": 117,
+        "tool.draw-move": 138,
+        "tool.draw-place": 213,
+        "tool.draw-reconnect": 196,
+        "tool.draw-redirect": 194,
+        "tool.draw-remove": 200,
+        "tool.draw-select": 108,
+        "tool.draw-shift": 105,
+        "tool.draw-stretch": 96,
+        "tool.draw-swap": 202,
+        "tool.draw-help": 22,
+        "tool.draw-count": 18,
+        "tool.draw-reverse": 57,
+        "tool.draw-shape": 31,
+        "tool.draw-examples": 19,
+        "tool.draw-bend": 36,
+        "tool.draw-clear-chart": 27,
+        "tool.draw-node": 33,
+        "tool.draw-ungroup": 51,
+        "tool.draw-bar": 39,
+        "tool.draw-inventory": 1
+      }
+    },
+    "mass38/mixed51-3": {
+      "rows": 1821,
+      "decisions": 5230,
+      "masked": 0,
+      "trace": "436882ac08ae50984d25ab13f430614d21d26b4c2c73b3256ac81480f0668631",
+      "data": "a0694a86042903491cfbc95ff66853228a3d4cbe33d0dccdf2741bc19dbed549",
+      "operations": {
+        "tool.draw-rename": 274,
+        "STOP": 1821,
+        "tool.draw-set": 303,
+        "tool.draw-scale": 124,
+        "tool.draw-arrow": 245,
+        "tool.draw-at": 127,
+        "tool.draw-copy": 128,
+        "tool.draw-delete": 192,
+        "tool.draw-dimensions": 113,
+        "tool.draw-inspect": 112,
+        "tool.draw-move": 129,
+        "tool.draw-place": 234,
+        "tool.draw-reconnect": 196,
+        "tool.draw-redirect": 197,
+        "tool.draw-remove": 195,
+        "tool.draw-select": 112,
+        "tool.draw-shift": 98,
+        "tool.draw-stretch": 91,
+        "tool.draw-shape": 28,
+        "tool.draw-swap": 211,
+        "tool.draw-count": 20,
+        "tool.draw-reverse": 51,
+        "tool.draw-examples": 19,
+        "tool.draw-bend": 47,
+        "tool.draw-clear-chart": 23,
+        "tool.draw-node": 22,
+        "tool.draw-ungroup": 51,
+        "tool.draw-help": 19,
+        "tool.draw-bar": 43,
+        "tool.draw-pair": 1,
+        "tool.draw-layout": 1,
+        "tool.draw-export": 1,
+        "tool.draw-inventory": 2
+      }
+    }
+  },
+  "ops": {
+    "tool.draw-node": 3812,
+    "tool.draw-arrow": 3913,
+    "STOP": 29781,
+    "tool.draw-set": 3650,
+    "tool.draw-scale": 1177,
+    "tool.draw-rename": 1529,
+    "tool.knowledge-find": 118,
+    "tool.knowledge-get": 118,
+    "tool.profile-close": 10004,
+    "tool.profile-observe": 1989,
+    "tool.profile-ask": 11060,
+    "tool.profile-infer": 4790,
+    "tool.draw-find": 5260,
+    "tool.draw-ask": 461,
+    "tool.draw-select": 524,
+    "tool.draw-delete": 887,
+    "tool.draw-copy": 624,
+    "tool.draw-inspect": 4063,
+    "tool.dialog-reply": 3682,
+    "tool.draw-at": 489,
+    "tool.draw-move": 537,
+    "tool.draw-place": 894,
+    "tool.draw-reconnect": 784,
+    "tool.draw-redirect": 787,
+    "tool.draw-shift": 406,
+    "tool.draw-stretch": 376,
+    "tool.draw-swap": 842,
+    "tool.draw-help": 78,
+    "tool.draw-shape": 123,
+    "tool.draw-count": 80,
+    "tool.draw-remove": 769,
+    "tool.draw-dimensions": 463,
+    "tool.draw-reverse": 226,
+    "tool.draw-examples": 79,
+    "tool.draw-bend": 164,
+    "tool.draw-clear-chart": 85,
+    "tool.draw-ungroup": 199,
+    "tool.draw-bar": 162,
+    "tool.draw-export": 4,
+    "tool.draw-inventory": 6,
+    "tool.draw-pair": 1,
+    "tool.draw-layout": 1
+  },
+  "missing": [
+    "tool.dialog-ask",
+    "tool.dialog-owner",
+    "tool.dialog-pending",
+    "tool.dialog-pick",
+    "tool.dialog-report",
+    "tool.dialog-resolve",
+    "tool.draw-all",
+    "tool.draw-ask-link",
+    "tool.draw-cancel",
+    "tool.draw-clear",
+    "tool.draw-complete-link",
+    "tool.draw-explain",
+    "tool.draw-group",
+    "tool.draw-include",
+    "tool.draw-redo",
+    "tool.draw-reset",
+    "tool.draw-undo",
+    "tool.frame-link",
+    "tool.frame-find",
+    "tool.frame-set",
+    "tool.frame-lookup",
+    "tool.frame-confirm",
+    "tool.frame-address",
+    "tool.frame-update",
+    "tool.frame-get",
+    "tool.frame-inverse",
+    "tool.frame-related",
+    "tool.identity-also",
+    "tool.identity-except",
+    "tool.profile-retract"
+  ],
+  "log": [
+    {
+      "epoch": 1,
+      "decisions": 94997,
+      "loss": 0.2653723546912832,
+      "seconds": 44.75141957199958
+    },
+    {
+      "epoch": 2,
+      "decisions": 94997,
+      "loss": 0.1724084849849096,
+      "seconds": 91.96730992499215
+    },
+    {
+      "epoch": 3,
+      "decisions": 94997,
+      "loss": 0.12137317547886739,
+      "seconds": 140.43012226599967
+    }
+  ],
+  "sha256": "032f0466d0a4c20b2c693cbeb74397bb28d8a5059f85cbfa220d65d1a2b1b450"
+}
