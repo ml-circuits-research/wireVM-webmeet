@@ -87,14 +87,20 @@ export function sizeParameters(c,scene,op,a,context){
   const scope=targetScope(context,scene,a.target,[a.value,a.direction,a.width,a.height].filter(Boolean))
   const options=candidates(c,scope)
   const prompt='What size would you like for '+subject.label+'?'
+  const keep=reason=>note('size',a,scope,'hint',hint,[],reason,'weak')
   const refuse=reason=>question(note('size',a,scope,'ask',undefined,options.flatMap(x=>x.parts),reason),prompt)
+  const bound=options.filter(o=>o.parts.some(p=>scope.markers.includes(p)||scope.subject.some(q=>q.segment===p.segment)))
+  if(options.length&&!bound.length&&hint)return keep('no measure linked to the subject or hint')
   if(scope.negative&&options.some(o=>o.parts.some(p=>scope.available.some(v=>
     v.segment===p.segment&&v.index<p.index&&book.negative.includes(v.key)))))refuse('negated measure')
   const chosen=options[0]
-  if(options.some(x=>x.value.unclear||!equal(chosen.value,x.value)))refuse('several possible measurements')
+  if(options.some(x=>x.value.unclear)&&hint)return keep('unspecified unit')
+  if(options.some(x=>x.value.unclear||!equal(chosen.value,x.value))){
+    if(hint&&new Set(options.map(x=>x.parts[0].segment)).size>1)return keep('several clauses')
+    refuse('several possible measurements')
+  }
   if(!chosen){
-    if(!hint||scope.used.size&&scope.parts.some(p=>scope.used.has(p.index)&&
-      [a.direction,a.value,a.width,a.height].some(v=>v&&folded(v)===p.key)))refuse('no unused measurement')
+    if(!hint)return
     return note('size',a,scope,'hint',hint,[],'typed measurement')
   }
   const value=chosen.value

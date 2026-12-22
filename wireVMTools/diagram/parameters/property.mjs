@@ -34,6 +34,7 @@ export function propertyParameters(c,scene,a,context){
     choices.push({...value,parts})
     if(pair)i++
   }
+  const keep=reason=>note('property',a,scope,'hint',{property:a.property,value:a.value},[],reason,'weak')
   const refuse=(reason,parts)=>question(note('property',a,scope,'ask',undefined,parts,reason),
     'Which property should I change on '+(item.label||item.kind)+', and to what value?')
   const matching=choices.filter(x=>x.parts.some(p=>markers.includes(p)))
@@ -42,11 +43,14 @@ export function propertyParameters(c,scene,a,context){
   const chosen=options[0]
   const used=options.flatMap(o=>o.parts)
   if(options.some(o=>o.value!==chosen.value||o.property!==chosen.property))
-    refuse('multiple property values',used)
-  if(!chosen&&scope.parts.some(p=>p.key===key&&scope.used.has(p.index)))refuse('value already used',[])
-  if(!chosen&&(!hint||scope.labels.size&&[...scope.labels].some(p=>p.key===key)))return
+    return keep('multiple property values')
+  if(!chosen&&scope.parts.some(p=>p.key===key&&scope.used.has(p.index)))return keep('value already used')
+  if(!chosen&&(!hint||scope.labels.size&&[...scope.labels].some(p=>p.key===key)))return keep('no independent value')
   const {property:kind,value}=chosen??hint
-  if(chosen&&hint&&hint.value!==value&&!matching.length)refuse('conflicting property values',used)
+  if(chosen&&hint&&hint.value!==value&&!matching.length){
+    if(!scope.subject.some(p=>p.segment===chosen.parts[0].segment))return keep('unbound secondary value')
+    refuse('conflicting property values',used)
+  }
   if(used.some(p=>available.some(q=>p.segment===q.segment&&q.index<p.index&&book.negative.includes(q.key))))
     refuse('negated value',used)
   let property=kind
@@ -56,7 +60,7 @@ export function propertyParameters(c,scene,a,context){
     const attached=roles.filter(p=>used.some(q=>q.sentence===p.sentence&&q.wires.some(k=>p.wires.includes(k))))
     const cues=attached.length?attached:roles
     const sides=new Set(cues.map(p=>book.inkRole[p.key]))
-    if(sides.size>1)refuse('conflicting colour surfaces',[...used,...cues])
+    if(sides.size>1)return keep('several colour surfaces')
     property=sides.size?[...sides][0]:a.property==='background'?'background':'colour'
     used.push(...cues)
   }

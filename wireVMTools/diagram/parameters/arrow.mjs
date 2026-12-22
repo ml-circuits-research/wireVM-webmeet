@@ -57,15 +57,18 @@ export function arrowParameters(scene,a,context){
   const scope={parts:local,segment,subject:anchors.flatMap(t=>t.span),guessed:!segment}
   const refuse=reason=>question(note('arrow',a,scope,'ask',undefined,markers,reason),
     'Which node should the arrow start at, and which should it point to?')
-  if(a.from===a.to)refuse('identical endpoints')
+  const keep=(reason,confidence='weak')=>note('arrow',a,scope,'hint',{...a},[],reason,confidence)
+  // An invalid pair still fails the ordinary scene check. Do not turn
+  // that failure into a second question or substitute another node.
+  if(a.from===a.to)return keep('identical endpoints','none')
   const selected=free[0]?.ends
-  if(free.some(e=>e.ends.from!==selected.from))refuse('conflicting endpoint roles')
+  if(free.some(e=>e.ends.from!==selected.from))return keep('multiple orientations')
   if(markers.some(m=>local.some(p=>p.segment===m.segment&&p.index<m.index&&
       !p.literal&&!labels.has(p)&&book.negative.includes(p.key))))refuse('negated connection')
-  if(!selected&&relevant.length)refuse('direction already used')
+  if(!selected&&relevant.length)return keep('direction already used')
   const resolved=selected??{from:a.from,to:a.to}
   if(previous.some(r=>r.resolved?.from===resolved.from&&r.resolved?.to===resolved.to)&&!markers.length)
-    refuse('repeated connection without new evidence')
+    return keep('repeated connection without new evidence')
   return note('arrow',a,scope,!selected?'hint':selected.from===a.from?'both':'rule',resolved,markers,
     !selected?'typed endpoints':selected.from===a.from?'confirmed orientation':'orientation from the endpoint relation')
 }

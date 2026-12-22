@@ -683,3 +683,4 @@ wireVMTools/diagram/parameters/property.mjs,protocol,"[""property=colour"",""val
 wireVMTools/diagram/parameters/property.mjs,protocol,"[""property=shape"",""value""]","Closed diagram parameter vocabulary and field names, scoped to a selected operation. See review 80."
 wireVMTools/diagram/parameters/property.mjs,protocol,"[""property=size"",""value""]","Closed diagram parameter vocabulary and field names, scoped to a selected operation. See review 80."
 wireVMTools/diagram/parameters/property.mjs,protocol,"[""property=style"",""value""]","Closed diagram parameter vocabulary and field names, scoped to a selected operation. See review 80."
+wireVMTools/diagram/parameters/scope.mjs,protocol,"[""decision=ask"",""overrode"",""confidence=strong""]","Closed diagram parameter vocabulary and field names, scoped to a selected operation. See review 80."

@@ -85,14 +85,14 @@ export function targetScope(context,scene,target,hints){
     guessed:!segment,negative:available.some(p=>book.negative.includes(p.key))}
 }
 
-export function note(rule,hint,scope,decision,resolved,chosen,reason){
+export function note(rule,hint,scope,decision,resolved,chosen,reason,confidence=decision==='hint'?'none':'strong'){
   const used=new Set(chosen)
   const scoped=scope.parts
-  return {rule,decision,hint:{...hint},resolved,reason,
+  return {rule,decision,confidence,overrode:decision==='rule',hint:{...hint},resolved,reason,
     segment:scope.segment??null,guessed:scope.guessed,
     consumed:chosen.map(p=>p.index),used:chosen.map(p=>p.value),
     skipped:scoped.filter(p=>!used.has(p)&&!scope.subject.includes(p)).map(p=>p.value)}
 }
 export function question(resolution,prompt){
-  throw Object.assign(Error(prompt),{resolution:{...resolution,decision:'ask'}})
+  throw Object.assign(Error(prompt),{resolution:{...resolution,decision:'ask',overrode:false,confidence:'strong'}})
 }
