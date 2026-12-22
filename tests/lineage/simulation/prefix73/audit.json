@@ -1,0 +1,20 @@
+{
+  "control": "2c5c3b2777d4b3b8d9cc2b03e16adb667be4b78ed26b364c58041d0c82f8649c",
+  "archive": "fd6336d54afaa90d07da500284fa70ad9db3d534e1bb2a5229d34924634036c1",
+  "schedule": "c7785bbecbe8ed87e67a1319a0266542585368af2ba8a55a3c0f819f5bfa2e43",
+  "minibatches": [
+    "18b163d30c0d7720165d5e34b2743d442c1a0479a14d8c8aea59743ca00defd8",
+    "58e6115d7824101b98592ed9f0cac562c30c181f1a1741518f8ed3280f799caa",
+    "e8b424137fdacebf78c25aa32810030e5f3e7439aa1839d73e9fef456dfab304"
+  ],
+  "norms": {
+    "previous.weight": 2.1222681999206543,
+    "earlier.0.weight": 2.173859119415283,
+    "earlier.1.weight": 1.6142048835754395
+  },
+  "decisions": 683417,
+  "missing": [
+    "tool.frame-inverse",
+    "tool.frame-related"
+  ]
+}

@@ -1,0 +1,1362 @@
+{
+  "stage": "plain72",
+  "raw": "fe486e61a24e4cbc09bef18e9afedc41ee4b473664ffdaa64d72bebbb7f8918c",
+  "weights": "2c5c3b2777d4b3b8d9cc2b03e16adb667be4b78ed26b364c58041d0c82f8649c",
+  "counts": {
+    "rowsWithRequestedArrow": 54,
+    "requested": 63,
+    "attempted": 58,
+    "correct": 31,
+    "reversed": 11,
+    "self": 6,
+    "other": 10,
+    "unexpected": 0,
+    "requestedPass": 24
+  },
+  "rows": [
+    {
+      "id": "transfer41-02-original",
+      "wanted": [
+        [
+          "obj1",
+          "obj4"
+        ]
+      ],
+      "actual": [
+        [
+          "obj1",
+          "obj4"
+        ]
+      ],
+      "rowsWithRequestedArrow": 1,
+      "requested": 1,
+      "attempted": 1,
+      "correct": 1,
+      "reversed": 0,
+      "self": 0,
+      "other": 0,
+      "unexpected": 0,
+      "requestedPass": 1
+    },
+    {
+      "id": "transfer41-02-swapped",
+      "wanted": [
+        [
+          "obj1",
+          "obj4"
+        ]
+      ],
+      "actual": [
+        [
+          "obj4",
+          "obj1"
+        ]
+      ],
+      "rowsWithRequestedArrow": 1,
+      "requested": 1,
+      "attempted": 1,
+      "correct": 0,
+      "reversed": 1,
+      "self": 0,
+      "other": 0,
+      "unexpected": 0,
+      "requestedPass": 0
+    },
+    {
+      "id": "transfer41-02-permuted",
+      "wanted": [
+        [
+          "obj2",
+          "obj5"
+        ]
+      ],
+      "actual": [
+        [
+          "obj2",
+          "obj5"
+        ]
+      ],
+      "rowsWithRequestedArrow": 1,
+      "requested": 1,
+      "attempted": 1,
+      "correct": 1,
+      "reversed": 0,
+      "self": 0,
+      "other": 0,
+      "unexpected": 0,
+      "requestedPass": 1
+    },
+    {
+      "id": "transfer41-06-original",
+      "wanted": [
+        [
+          "obj1",
+          "obj5"
+        ]
+      ],
+      "actual": [
+        [
+          "obj1",
+          "obj5"
+        ]
+      ],
+      "rowsWithRequestedArrow": 1,
+      "requested": 1,
+      "attempted": 1,
+      "correct": 1,
+      "reversed": 0,
+      "self": 0,
+      "other": 0,
+      "unexpected": 0,
+      "requestedPass": 1
+    },
+    {
+      "id": "transfer41-06-swapped",
+      "wanted": [
+        [
+          "obj1",
+          "obj5"
+        ]
+      ],
+      "actual": [],
+      "rowsWithRequestedArrow": 1,
+      "requested": 1,
+      "attempted": 0,
+      "correct": 0,
+      "reversed": 0,
+      "self": 0,
+      "other": 0,
+      "unexpected": 0,
+      "requestedPass": 0
+    },
+    {
+      "id": "transfer41-06-permuted",
+      "wanted": [
+        [
+          "obj2",
+          "obj1"
+        ]
+      ],
+      "actual": [
+        [
+          "obj2",
+          "obj1"
+        ]
+      ],
+      "rowsWithRequestedArrow": 1,
+      "requested": 1,
+      "attempted": 1,
+      "correct": 1,
+      "reversed": 0,
+      "self": 0,
+      "other": 0,
+      "unexpected": 0,
+      "requestedPass": 1
+    },
+    {
+      "id": "transfer41-08-original",
+      "wanted": [
+        [
+          "obj1",
+          "obj4"
+        ],
+        [
+          "obj2",
+          "obj5"
+        ]
+      ],
+      "actual": [],
+      "rowsWithRequestedArrow": 1,
+      "requested": 2,
+      "attempted": 0,
+      "correct": 0,
+      "reversed": 0,
+      "self": 0,
+      "other": 0,
+      "unexpected": 0,
+      "requestedPass": 0
+    },
+    {
+      "id": "transfer41-08-swapped",
+      "wanted": [
+        [
+          "obj1",
+          "obj4"
+        ],
+        [
+          "obj2",
+          "obj5"
+        ]
+      ],
+      "actual": [],
+      "rowsWithRequestedArrow": 1,
+      "requested": 2,
+      "attempted": 0,
+      "correct": 0,
+      "reversed": 0,
+      "self": 0,
+      "other": 0,
+      "unexpected": 0,
+      "requestedPass": 0
+    },
+    {
+      "id": "transfer41-08-permuted",
+      "wanted": [
+        [
+          "obj4",
+          "obj2"
+        ],
+        [
+          "obj5",
+          "obj3"
+        ]
+      ],
+      "actual": [],
+      "rowsWithRequestedArrow": 1,
+      "requested": 2,
+      "attempted": 0,
+      "correct": 0,
+      "reversed": 0,
+      "self": 0,
+      "other": 0,
+      "unexpected": 0,
+      "requestedPass": 0
+    },
+    {
+      "id": "transfer41-11-original",
+      "wanted": [
+        [
+          "obj1",
+          "obj5"
+        ]
+      ],
+      "actual": [
+        [
+          "obj1",
+          "obj5"
+        ]
+      ],
+      "rowsWithRequestedArrow": 1,
+      "requested": 1,
+      "attempted": 1,
+      "correct": 1,
+      "reversed": 0,
+      "self": 0,
+      "other": 0,
+      "unexpected": 0,
+      "requestedPass": 1
+    },
+    {
+      "id": "transfer41-11-swapped",
+      "wanted": [
+        [
+          "obj1",
+          "obj5"
+        ]
+      ],
+      "actual": [
+        [
+          "obj1",
+          "obj5"
+        ]
+      ],
+      "rowsWithRequestedArrow": 1,
+      "requested": 1,
+      "attempted": 1,
+      "correct": 1,
+      "reversed": 0,
+      "self": 0,
+      "other": 0,
+      "unexpected": 0,
+      "requestedPass": 1
+    },
+    {
+      "id": "transfer41-11-permuted",
+      "wanted": [
+        [
+          "obj3",
+          "obj2"
+        ]
+      ],
+      "actual": [
+        [
+          "obj3",
+          "obj2"
+        ]
+      ],
+      "rowsWithRequestedArrow": 1,
+      "requested": 1,
+      "attempted": 1,
+      "correct": 1,
+      "reversed": 0,
+      "self": 0,
+      "other": 0,
+      "unexpected": 0,
+      "requestedPass": 1
+    },
+    {
+      "id": "transfer41-13-original",
+      "wanted": [
+        [
+          "obj3",
+          "obj4"
+        ]
+      ],
+      "actual": [
+        [
+          "obj4",
+          "obj3"
+        ]
+      ],
+      "rowsWithRequestedArrow": 1,
+      "requested": 1,
+      "attempted": 1,
+      "correct": 0,
+      "reversed": 1,
+      "self": 0,
+      "other": 0,
+      "unexpected": 0,
+      "requestedPass": 0
+    },
+    {
+      "id": "transfer41-13-swapped",
+      "wanted": [
+        [
+          "obj3",
+          "obj4"
+        ]
+      ],
+      "actual": [
+        [
+          "obj3",
+          "obj4"
+        ]
+      ],
+      "rowsWithRequestedArrow": 1,
+      "requested": 1,
+      "attempted": 1,
+      "correct": 1,
+      "reversed": 0,
+      "self": 0,
+      "other": 0,
+      "unexpected": 0,
+      "requestedPass": 1
+    },
+    {
+      "id": "transfer41-13-permuted",
+      "wanted": [
+        [
+          "obj2",
+          "obj3"
+        ]
+      ],
+      "actual": [
+        [
+          "obj3",
+          "obj2"
+        ]
+      ],
+      "rowsWithRequestedArrow": 1,
+      "requested": 1,
+      "attempted": 1,
+      "correct": 0,
+      "reversed": 1,
+      "self": 0,
+      "other": 0,
+      "unexpected": 0,
+      "requestedPass": 0
+    },
+    {
+      "id": "transfer41-15-original",
+      "wanted": [
+        [
+          "obj3",
+          "obj5"
+        ]
+      ],
+      "actual": [
+        [
+          "obj5",
+          "obj3"
+        ]
+      ],
+      "rowsWithRequestedArrow": 1,
+      "requested": 1,
+      "attempted": 1,
+      "correct": 0,
+      "reversed": 1,
+      "self": 0,
+      "other": 0,
+      "unexpected": 0,
+      "requestedPass": 0
+    },
+    {
+      "id": "transfer41-15-swapped",
+      "wanted": [
+        [
+          "obj3",
+          "obj5"
+        ]
+      ],
+      "actual": [
+        [
+          "obj3",
+          "obj5"
+        ]
+      ],
+      "rowsWithRequestedArrow": 1,
+      "requested": 1,
+      "attempted": 1,
+      "correct": 1,
+      "reversed": 0,
+      "self": 0,
+      "other": 0,
+      "unexpected": 0,
+      "requestedPass": 1
+    },
+    {
+      "id": "transfer41-15-permuted",
+      "wanted": [
+        [
+          "obj5",
+          "obj2"
+        ]
+      ],
+      "actual": [
+        [
+          "obj2",
+          "obj5"
+        ]
+      ],
+      "rowsWithRequestedArrow": 1,
+      "requested": 1,
+      "attempted": 1,
+      "correct": 0,
+      "reversed": 1,
+      "self": 0,
+      "other": 0,
+      "unexpected": 0,
+      "requestedPass": 0
+    },
+    {
+      "id": "transfer41-19-original",
+      "wanted": [
+        [
+          "obj5",
+          "obj2"
+        ]
+      ],
+      "actual": [
+        [
+          "obj5",
+          "obj5"
+        ]
+      ],
+      "rowsWithRequestedArrow": 1,
+      "requested": 1,
+      "attempted": 1,
+      "correct": 0,
+      "reversed": 0,
+      "self": 1,
+      "other": 0,
+      "unexpected": 0,
+      "requestedPass": 0
+    },
+    {
+      "id": "transfer41-19-swapped",
+      "wanted": [
+        [
+          "obj5",
+          "obj2"
+        ]
+      ],
+      "actual": [
+        [
+          "obj5",
+          "obj2"
+        ]
+      ],
+      "rowsWithRequestedArrow": 1,
+      "requested": 1,
+      "attempted": 1,
+      "correct": 1,
+      "reversed": 0,
+      "self": 0,
+      "other": 0,
+      "unexpected": 0,
+      "requestedPass": 1
+    },
+    {
+      "id": "transfer41-19-permuted",
+      "wanted": [
+        [
+          "obj2",
+          "obj4"
+        ]
+      ],
+      "actual": [
+        [
+          "obj4",
+          "obj2"
+        ]
+      ],
+      "rowsWithRequestedArrow": 1,
+      "requested": 1,
+      "attempted": 1,
+      "correct": 0,
+      "reversed": 1,
+      "self": 0,
+      "other": 0,
+      "unexpected": 0,
+      "requestedPass": 0
+    },
+    {
+      "id": "transfer41-22-original",
+      "wanted": [
+        [
+          "obj1",
+          "obj5"
+        ],
+        [
+          "obj3",
+          "obj4"
+        ]
+      ],
+      "actual": [
+        [
+          "obj1",
+          "obj5"
+        ],
+        [
+          "obj4",
+          "obj3"
+        ]
+      ],
+      "rowsWithRequestedArrow": 1,
+      "requested": 2,
+      "attempted": 2,
+      "correct": 1,
+      "reversed": 1,
+      "self": 0,
+      "other": 0,
+      "unexpected": 0,
+      "requestedPass": 0
+    },
+    {
+      "id": "transfer41-22-swapped",
+      "wanted": [
+        [
+          "obj1",
+          "obj5"
+        ],
+        [
+          "obj3",
+          "obj4"
+        ]
+      ],
+      "actual": [
+        [
+          "obj5",
+          "obj1"
+        ],
+        [
+          "obj3",
+          "obj4"
+        ]
+      ],
+      "rowsWithRequestedArrow": 1,
+      "requested": 2,
+      "attempted": 2,
+      "correct": 1,
+      "reversed": 1,
+      "self": 0,
+      "other": 0,
+      "unexpected": 0,
+      "requestedPass": 0
+    },
+    {
+      "id": "transfer41-22-permuted",
+      "wanted": [
+        [
+          "obj2",
+          "obj1"
+        ],
+        [
+          "obj4",
+          "obj5"
+        ]
+      ],
+      "actual": [
+        [
+          "obj2",
+          "obj1"
+        ],
+        [
+          "obj5",
+          "obj4"
+        ]
+      ],
+      "rowsWithRequestedArrow": 1,
+      "requested": 2,
+      "attempted": 2,
+      "correct": 1,
+      "reversed": 1,
+      "self": 0,
+      "other": 0,
+      "unexpected": 0,
+      "requestedPass": 0
+    },
+    {
+      "id": "transfer41-23-original",
+      "wanted": [
+        [
+          "obj2",
+          "obj5"
+        ]
+      ],
+      "actual": [
+        [
+          "obj5",
+          "obj2"
+        ]
+      ],
+      "rowsWithRequestedArrow": 1,
+      "requested": 1,
+      "attempted": 1,
+      "correct": 0,
+      "reversed": 1,
+      "self": 0,
+      "other": 0,
+      "unexpected": 0,
+      "requestedPass": 0
+    },
+    {
+      "id": "transfer41-23-swapped",
+      "wanted": [
+        [
+          "obj2",
+          "obj5"
+        ]
+      ],
+      "actual": [
+        [
+          "obj5",
+          "obj5"
+        ]
+      ],
+      "rowsWithRequestedArrow": 1,
+      "requested": 1,
+      "attempted": 1,
+      "correct": 0,
+      "reversed": 0,
+      "self": 1,
+      "other": 0,
+      "unexpected": 0,
+      "requestedPass": 0
+    },
+    {
+      "id": "transfer41-23-permuted",
+      "wanted": [
+        [
+          "obj4",
+          "obj2"
+        ]
+      ],
+      "actual": [
+        [
+          "obj2",
+          "obj4"
+        ]
+      ],
+      "rowsWithRequestedArrow": 1,
+      "requested": 1,
+      "attempted": 1,
+      "correct": 0,
+      "reversed": 1,
+      "self": 0,
+      "other": 0,
+      "unexpected": 0,
+      "requestedPass": 0
+    },
+    {
+      "id": "transfer41-28-original",
+      "wanted": [
+        [
+          "obj5",
+          "obj4"
+        ]
+      ],
+      "actual": [
+        [
+          "obj5",
+          "obj4"
+        ]
+      ],
+      "rowsWithRequestedArrow": 1,
+      "requested": 1,
+      "attempted": 1,
+      "correct": 1,
+      "reversed": 0,
+      "self": 0,
+      "other": 0,
+      "unexpected": 0,
+      "requestedPass": 1
+    },
+    {
+      "id": "transfer41-28-swapped",
+      "wanted": [
+        [
+          "obj5",
+          "obj4"
+        ]
+      ],
+      "actual": [
+        [
+          "obj5",
+          "obj4"
+        ]
+      ],
+      "rowsWithRequestedArrow": 1,
+      "requested": 1,
+      "attempted": 1,
+      "correct": 1,
+      "reversed": 0,
+      "self": 0,
+      "other": 0,
+      "unexpected": 0,
+      "requestedPass": 1
+    },
+    {
+      "id": "transfer41-28-permuted",
+      "wanted": [
+        [
+          "obj3",
+          "obj2"
+        ]
+      ],
+      "actual": [
+        [
+          "obj3",
+          "obj2"
+        ]
+      ],
+      "rowsWithRequestedArrow": 1,
+      "requested": 1,
+      "attempted": 1,
+      "correct": 1,
+      "reversed": 0,
+      "self": 0,
+      "other": 0,
+      "unexpected": 0,
+      "requestedPass": 1
+    },
+    {
+      "id": "transfer41-30-original",
+      "wanted": [
+        [
+          "obj1",
+          "obj2"
+        ]
+      ],
+      "actual": [
+        [
+          "obj1",
+          "obj2"
+        ]
+      ],
+      "rowsWithRequestedArrow": 1,
+      "requested": 1,
+      "attempted": 1,
+      "correct": 1,
+      "reversed": 0,
+      "self": 0,
+      "other": 0,
+      "unexpected": 0,
+      "requestedPass": 1
+    },
+    {
+      "id": "transfer41-30-swapped",
+      "wanted": [
+        [
+          "obj1",
+          "obj2"
+        ]
+      ],
+      "actual": [
+        [
+          "obj1",
+          "obj2"
+        ]
+      ],
+      "rowsWithRequestedArrow": 1,
+      "requested": 1,
+      "attempted": 1,
+      "correct": 1,
+      "reversed": 0,
+      "self": 0,
+      "other": 0,
+      "unexpected": 0,
+      "requestedPass": 1
+    },
+    {
+      "id": "transfer41-30-permuted",
+      "wanted": [
+        [
+          "obj2",
+          "obj3"
+        ]
+      ],
+      "actual": [
+        [
+          "obj2",
+          "obj3"
+        ]
+      ],
+      "rowsWithRequestedArrow": 1,
+      "requested": 1,
+      "attempted": 1,
+      "correct": 1,
+      "reversed": 0,
+      "self": 0,
+      "other": 0,
+      "unexpected": 0,
+      "requestedPass": 1
+    },
+    {
+      "id": "transfer41-32-original",
+      "wanted": [
+        [
+          "obj1",
+          "obj3"
+        ]
+      ],
+      "actual": [
+        [
+          "obj1",
+          "obj3"
+        ]
+      ],
+      "rowsWithRequestedArrow": 1,
+      "requested": 1,
+      "attempted": 1,
+      "correct": 1,
+      "reversed": 0,
+      "self": 0,
+      "other": 0,
+      "unexpected": 0,
+      "requestedPass": 1
+    },
+    {
+      "id": "transfer41-32-swapped",
+      "wanted": [
+        [
+          "obj1",
+          "obj3"
+        ]
+      ],
+      "actual": [
+        [
+          "obj1",
+          "obj3"
+        ]
+      ],
+      "rowsWithRequestedArrow": 1,
+      "requested": 1,
+      "attempted": 1,
+      "correct": 1,
+      "reversed": 0,
+      "self": 0,
+      "other": 0,
+      "unexpected": 0,
+      "requestedPass": 1
+    },
+    {
+      "id": "transfer41-32-permuted",
+      "wanted": [
+        [
+          "obj4",
+          "obj1"
+        ]
+      ],
+      "actual": [
+        [
+          "obj4",
+          "obj1"
+        ]
+      ],
+      "rowsWithRequestedArrow": 1,
+      "requested": 1,
+      "attempted": 1,
+      "correct": 1,
+      "reversed": 0,
+      "self": 0,
+      "other": 0,
+      "unexpected": 0,
+      "requestedPass": 1
+    },
+    {
+      "id": "transfer41-33-original",
+      "wanted": [
+        [
+          "obj5",
+          "obj1"
+        ]
+      ],
+      "actual": [
+        [
+          "obj5",
+          "obj1"
+        ]
+      ],
+      "rowsWithRequestedArrow": 1,
+      "requested": 1,
+      "attempted": 1,
+      "correct": 1,
+      "reversed": 0,
+      "self": 0,
+      "other": 0,
+      "unexpected": 0,
+      "requestedPass": 1
+    },
+    {
+      "id": "transfer41-33-swapped",
+      "wanted": [
+        [
+          "obj5",
+          "obj1"
+        ]
+      ],
+      "actual": [
+        [
+          "obj5",
+          "obj1"
+        ]
+      ],
+      "rowsWithRequestedArrow": 1,
+      "requested": 1,
+      "attempted": 1,
+      "correct": 1,
+      "reversed": 0,
+      "self": 0,
+      "other": 0,
+      "unexpected": 0,
+      "requestedPass": 1
+    },
+    {
+      "id": "transfer41-33-permuted",
+      "wanted": [
+        [
+          "obj4",
+          "obj5"
+        ]
+      ],
+      "actual": [
+        [
+          "obj4",
+          "obj5"
+        ]
+      ],
+      "rowsWithRequestedArrow": 1,
+      "requested": 1,
+      "attempted": 1,
+      "correct": 1,
+      "reversed": 0,
+      "self": 0,
+      "other": 0,
+      "unexpected": 0,
+      "requestedPass": 1
+    },
+    {
+      "id": "transfer41-37-original",
+      "wanted": [
+        [
+          "obj3",
+          "obj4"
+        ]
+      ],
+      "actual": [
+        [
+          "obj2",
+          "obj4"
+        ]
+      ],
+      "rowsWithRequestedArrow": 1,
+      "requested": 1,
+      "attempted": 1,
+      "correct": 0,
+      "reversed": 0,
+      "self": 0,
+      "other": 1,
+      "unexpected": 0,
+      "requestedPass": 0
+    },
+    {
+      "id": "transfer41-37-swapped",
+      "wanted": [
+        [
+          "obj3",
+          "obj4"
+        ]
+      ],
+      "actual": [
+        [
+          "obj2",
+          "obj4"
+        ]
+      ],
+      "rowsWithRequestedArrow": 1,
+      "requested": 1,
+      "attempted": 1,
+      "correct": 0,
+      "reversed": 0,
+      "self": 0,
+      "other": 1,
+      "unexpected": 0,
+      "requestedPass": 0
+    },
+    {
+      "id": "transfer41-37-permuted",
+      "wanted": [
+        [
+          "obj2",
+          "obj3"
+        ]
+      ],
+      "actual": [
+        [
+          "obj1",
+          "obj3"
+        ]
+      ],
+      "rowsWithRequestedArrow": 1,
+      "requested": 1,
+      "attempted": 1,
+      "correct": 0,
+      "reversed": 0,
+      "self": 0,
+      "other": 1,
+      "unexpected": 0,
+      "requestedPass": 0
+    },
+    {
+      "id": "transfer41-39-original",
+      "wanted": [
+        [
+          "obj1",
+          "obj3"
+        ],
+        [
+          "obj5",
+          "obj4"
+        ]
+      ],
+      "actual": [
+        [
+          "obj4",
+          "obj3"
+        ],
+        [
+          "obj1",
+          "obj5"
+        ]
+      ],
+      "rowsWithRequestedArrow": 1,
+      "requested": 2,
+      "attempted": 2,
+      "correct": 0,
+      "reversed": 0,
+      "self": 0,
+      "other": 2,
+      "unexpected": 0,
+      "requestedPass": 0
+    },
+    {
+      "id": "transfer41-39-swapped",
+      "wanted": [
+        [
+          "obj1",
+          "obj3"
+        ],
+        [
+          "obj5",
+          "obj4"
+        ]
+      ],
+      "actual": [
+        [
+          "obj5",
+          "obj3"
+        ],
+        [
+          "obj1",
+          "obj1"
+        ]
+      ],
+      "rowsWithRequestedArrow": 1,
+      "requested": 2,
+      "attempted": 2,
+      "correct": 0,
+      "reversed": 0,
+      "self": 1,
+      "other": 1,
+      "unexpected": 0,
+      "requestedPass": 0
+    },
+    {
+      "id": "transfer41-39-permuted",
+      "wanted": [
+        [
+          "obj3",
+          "obj5"
+        ],
+        [
+          "obj2",
+          "obj1"
+        ]
+      ],
+      "actual": [
+        [
+          "obj1",
+          "obj5"
+        ],
+        [
+          "obj3",
+          "obj2"
+        ]
+      ],
+      "rowsWithRequestedArrow": 1,
+      "requested": 2,
+      "attempted": 2,
+      "correct": 0,
+      "reversed": 0,
+      "self": 0,
+      "other": 2,
+      "unexpected": 0,
+      "requestedPass": 0
+    },
+    {
+      "id": "transfer41-44-original",
+      "wanted": [
+        [
+          "obj4",
+          "obj1"
+        ]
+      ],
+      "actual": [
+        [
+          "obj4",
+          "obj1"
+        ]
+      ],
+      "rowsWithRequestedArrow": 1,
+      "requested": 1,
+      "attempted": 1,
+      "correct": 1,
+      "reversed": 0,
+      "self": 0,
+      "other": 0,
+      "unexpected": 0,
+      "requestedPass": 1
+    },
+    {
+      "id": "transfer41-44-swapped",
+      "wanted": [
+        [
+          "obj4",
+          "obj1"
+        ]
+      ],
+      "actual": [
+        [
+          "obj4",
+          "obj1"
+        ]
+      ],
+      "rowsWithRequestedArrow": 1,
+      "requested": 1,
+      "attempted": 1,
+      "correct": 1,
+      "reversed": 0,
+      "self": 0,
+      "other": 0,
+      "unexpected": 0,
+      "requestedPass": 1
+    },
+    {
+      "id": "transfer41-44-permuted",
+      "wanted": [
+        [
+          "obj2",
+          "obj4"
+        ]
+      ],
+      "actual": [
+        [
+          "obj4",
+          "obj4"
+        ]
+      ],
+      "rowsWithRequestedArrow": 1,
+      "requested": 1,
+      "attempted": 1,
+      "correct": 0,
+      "reversed": 0,
+      "self": 1,
+      "other": 0,
+      "unexpected": 0,
+      "requestedPass": 0
+    },
+    {
+      "id": "transfer41-46-original",
+      "wanted": [
+        [
+          "obj2",
+          "obj3"
+        ]
+      ],
+      "actual": [
+        [
+          "obj2",
+          "obj3"
+        ]
+      ],
+      "rowsWithRequestedArrow": 1,
+      "requested": 1,
+      "attempted": 1,
+      "correct": 1,
+      "reversed": 0,
+      "self": 0,
+      "other": 0,
+      "unexpected": 0,
+      "requestedPass": 0
+    },
+    {
+      "id": "transfer41-46-swapped",
+      "wanted": [
+        [
+          "obj2",
+          "obj3"
+        ]
+      ],
+      "actual": [
+        [
+          "obj2",
+          "obj3"
+        ]
+      ],
+      "rowsWithRequestedArrow": 1,
+      "requested": 1,
+      "attempted": 1,
+      "correct": 1,
+      "reversed": 0,
+      "self": 0,
+      "other": 0,
+      "unexpected": 0,
+      "requestedPass": 0
+    },
+    {
+      "id": "transfer41-46-permuted",
+      "wanted": [
+        [
+          "obj3",
+          "obj4"
+        ]
+      ],
+      "actual": [
+        [
+          "obj3",
+          "obj4"
+        ]
+      ],
+      "rowsWithRequestedArrow": 1,
+      "requested": 1,
+      "attempted": 1,
+      "correct": 1,
+      "reversed": 0,
+      "self": 0,
+      "other": 0,
+      "unexpected": 0,
+      "requestedPass": 0
+    },
+    {
+      "id": "transfer41-48-original",
+      "wanted": [
+        [
+          "obj4",
+          "obj1"
+        ]
+      ],
+      "actual": [
+        [
+          "obj2",
+          "obj1"
+        ],
+        [
+          "obj1",
+          "obj1"
+        ]
+      ],
+      "rowsWithRequestedArrow": 1,
+      "requested": 1,
+      "attempted": 2,
+      "correct": 0,
+      "reversed": 0,
+      "self": 1,
+      "other": 1,
+      "unexpected": 0,
+      "requestedPass": 0
+    },
+    {
+      "id": "transfer41-48-swapped",
+      "wanted": [
+        [
+          "obj4",
+          "obj1"
+        ]
+      ],
+      "actual": [
+        [
+          "obj4",
+          "obj1"
+        ]
+      ],
+      "rowsWithRequestedArrow": 1,
+      "requested": 1,
+      "attempted": 1,
+      "correct": 1,
+      "reversed": 0,
+      "self": 0,
+      "other": 0,
+      "unexpected": 0,
+      "requestedPass": 0
+    },
+    {
+      "id": "transfer41-48-permuted",
+      "wanted": [
+        [
+          "obj2",
+          "obj4"
+        ]
+      ],
+      "actual": [
+        [
+          "obj5",
+          "obj4"
+        ],
+        [
+          "obj4",
+          "obj4"
+        ]
+      ],
+      "rowsWithRequestedArrow": 1,
+      "requested": 1,
+      "attempted": 2,
+      "correct": 0,
+      "reversed": 0,
+      "self": 1,
+      "other": 1,
+      "unexpected": 0,
+      "requestedPass": 0
+    }
+  ]
+}

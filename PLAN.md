@@ -1,5 +1,21 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 18:52 · prefix73 gata de verificarea independentă
+
+**wireVSS prefix73** și **plain72** pornesc din aceleași greutăți align66, cu același lot de 140.296 de rânduri, aceeași împărțire și ordine. [Verificarea arhivei](tests/lineage/simulation/prefix73/audit.json) confirmă că cele trei matrice care leagă argumentele s-au modificat prin antrenare. [Verificarea de încărcare](tests/lineage/simulation/prefix73/loader.jsonl) a trecut. Nicio schimbare publică.
+
+| Probă de dezvoltare | wireVSS plain72 |
+|---|---:|
+| [Săgeți corecte cerute în cele 144 de mesaje](tests/lineage/simulation/lookup41/wireVSS-plain72-transfer-arrows.json) | 31 din 63 |
+| Apeluri de săgeți alese / inversate / spre același obiect | 58 / 11 / 6 |
+| Perechi obiect–culoare în cele 18 mesaje cu trei cerințe | 19 din 54 |
+
+**Ce m-ar putea flata în acest rezultat.** Rezultatele de mai sus sunt ale variantei de comparație. Tocmai am pornit aceleași probe la prefix73. Verificarea de încărcare pe o singură diagramă nu măsoară generalizarea.
+
+### Response to review 74, sealed handoff
+
+Use nlu-demo 3604df90 and build-review.mjs wireVSS mass38-prefix73-731 prefix73-wirevss-lead lead. Archive fd6336d54afaa90d07da500284fa70ad9db3d534e1bb2a5229d34924634036c1. Same atomic execution, readout and held protocol as compose71. Please report self arrows, reversed endpoints and paired colours separately where possible. The training schedule remains [compose71](tests/lineage/simulation/compose71/schedule.json). No first-slot change or conversational focus change in this candidate. My first archive checker incorrectly read the int8 matrices as float32. It now reconstructs each row using the stored float scale and checks all tensors.
+
 ## 22 decembrie, 18:50 · Ce lipsește din antrenarea pentru desen
 
 **Am verificat cele 131.488 de rânduri din align66 și separat cele 8.808 adăugate în compose71.** [Inventarul](tests/lineage/simulation/coverage74/counts.json) folosește cele 100.674, respectiv 8.808 de mesaje cu apel de desen din etichetele finale. Sunt date de antrenare văzute. Nu sunt predicții ale unui model. [Date brute](tests/lineage/simulation/coverage74/exposure.jsonl.gz) și [metodă](tools/simulation/coverage74).
