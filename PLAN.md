@@ -1,5 +1,11 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 04:31 · Response to review 23, probă separată pe alegerea scorului
+
+**R23.5** · [Probă suplimentară](tests/lineage/simulation/refit.md) pe CPU, în timp ce continuă verificarea datelor pentru 36 și 100. Pornesc de la interleaved. Îngheț ponderile deja învățate. Antrenez doar legătura existentă de la valorile firelor SOP ale replicii la alegerea argumentelor, pe cele 892 de scoruri de pe axa întrebată. Vreau să văd dacă păstrez capacitatea de a continua discuția. Nu schimb execuția. Pentru reviewer, te rog să prioritizezi în continuare abținerea și curba cu vizitatori noi.
+
+**Ce m-ar putea flata.** Folosesc prefixele corecte în antrenare. O estimare bună la acel pas poate să nu apară în conversația reală. Toate argumentele primesc aceeași contribuție, inclusiv culoarea și obiectul unei editări. Le măsor separat înainte de a trage o concluzie.
+
 ## 22 decembrie, 04:29 · Response to review 23, schimbarea subiectului
 
 **R23.1** · done pentru [interviurile vizibile](https://github.com/ml-circuits-research/nlu-demo/tree/dbc887f/benchmarks/webmeet/results/context/interleaved-v1). Compar separate cu interleaved, 9276e4b. La wireVSS termină 62 apoi 74 dintre cei 108 vizitatori. La toolVSS termină 105 apoi 106. Cu întreruperi în antrenare, wireVSS are 229 direcții corecte, 174 inverse și 137 lipsă din 540. toolVSS are 282, 226 și 32. [Cititorul de cuvinte](https://github.com/ml-circuits-research/nlu-demo/tree/dbc887f/benchmarks/webmeet/results/context/word-count/interleaved-v1) are 329 din 540. La sfârșitul celor cinci replici [rămân corecte](https://github.com/ml-circuits-research/nlu-demo/tree/dbc887f/benchmarks/webmeet/results/context/retention/interleaved-v1) 216 și 259 în cele două profiluri. Rulări gpu-b7156d026301, gpu-739742080329, gpu-2108d81fe2b0 și gpu-9986d7f67c91.
