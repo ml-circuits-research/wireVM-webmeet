@@ -241,6 +241,34 @@ function apply(config,scene,op,a){
     return [next({bars:[...bars]}),'']
   }
   const item=find(a.target),id=item.id
+  if(a.measurement||op==='scale'||op==='dimensions'){
+    node(id)
+    const metric=a.measurement??a
+    if(metric.size){
+      require(Object.hasOwn(book.scale,metric.size),'Unknown size')
+      return change(item,{size:metric.size,width:0,height:0})
+    }
+    if(metric.direction!==undefined){
+      const delta=Number(book.delta[metric.direction])
+      require(delta,'Invalid direction')
+      const sizes=Object.keys(book.scale),size=sizes[sizes.indexOf(item.size)+delta]
+      if(!item.width&&size)return change(item,{size})
+      const [width,height]=dimensions(config,item).slice(0,2).map(v=>round(v*1.25**delta))
+      require(Math.max(width,height)<=maxExtent,'SVG pixel precision exceeded')
+      return change(item,{width,height})
+    }
+    let {width,height}=metric
+    if(metric.factor!==undefined||metric.offset!==undefined){
+      const [w,h]=dimensions(config,item)
+      const adjust=v=>round(v*(metric.factor??1)+(metric.offset??0))
+      width=String(metric.axis==='height'?w:adjust(w))
+      height=String(metric.axis==='width'?h:adjust(h))
+    }
+    width=number(width,1,maxExtent)
+    height=number(height,1,maxExtent)
+    require(!['circle','square'].includes(item.shape)||width===height,'Equal sides required')
+    return change(item,{width,height})
+  }
   if(op==='delete'){
     const kept=[]
     for(let o of objects){
@@ -297,20 +325,6 @@ function apply(config,scene,op,a){
   if(op==='copy'){
     const {shape,colour,background,size,width,height,y,font}=item
     return add(scene,'node',fresh(scene,item.label+' copy'),{shape,colour,background,size,width,height,y,font})
-  }
-  if(op==='scale'){
-    const delta=Number(book.delta[a.direction])
-    require(delta,'Invalid direction')
-    const sizes=Object.keys(book.scale),size=sizes[sizes.indexOf(item.size)+delta]
-    if(!item.width&&size)return change(item,{size})
-    const [width,height]=dimensions(config,item).slice(0,2).map(v=>round(v*1.25**delta))
-    require(Math.max(width,height)<=maxExtent,'SVG pixel precision exceeded')
-    return change(item,{width,height})
-  }
-  if(op==='dimensions'){
-    const width=number(a.width,1,maxExtent),height=number(a.height,1,maxExtent)
-    require(!['circle','square'].includes(item.shape)||width===height,'Equal sides required')
-    return change(item,{width,height})
   }
   if(op==='at')return change(item,{x:number(a.x,-100000,100000),y:number(a.y,-100000,100000)})
   if(op==='swap'){

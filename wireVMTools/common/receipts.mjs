@@ -31,6 +31,7 @@ export function record(position,type,rows){
 
 const name=type=>type.replace('tool.draw-','').replace('tool.','').replaceAll('-',' ')
 export function describeReceipt(r){
+  if(r.resolution?.decision==='ask')return r.issue
   if(r.issue)return 'Could not '+name(r.type)+' ('+r.position+'). '+r.issue
   if(r.status==='missing')return 'No matching object for lookup '+r.position+'.'
   if(r.status==='ambiguous')return 'Several objects match lookup '+r.position+'.'

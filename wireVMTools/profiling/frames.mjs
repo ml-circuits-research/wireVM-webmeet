@@ -284,7 +284,7 @@ export function open(c,lib,parse,s,sentences){
       aborted=false
     }
   }
-  return {inputs:vm.inputs,state:vm.state,markers,published,mem,...c.partialResults?{savepoint}:{},
+  return {inputs:vm.inputs,state:vm.state,markers,published,mem,parameterLog:vm.parameterLog,...c.partialResults?{savepoint}:{},
     snapshot:id=>snapshots.get(id),
     step(item){try{return execute(item)}catch(e){aborted=true;throw e}},
     finish(){

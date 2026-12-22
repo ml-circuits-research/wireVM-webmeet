@@ -52,6 +52,13 @@ async function drawingContracts(write){
 async function lookupBook(write=false){
   const book=JSON.parse(await readFile(source,'utf8'))
   await drawingContracts(write)
+  const parameters=JSON.parse(await read('worlds/diagram/editor/parameters.json'))
+  const destination=new URL('../wireVMTools/diagram/parameters/book.mjs',import.meta.url)
+  const artifact='// Generated from worlds/diagram/editor/parameters.json by npm run lookup-book.\n'+
+    'export default '+JSON.stringify(parameters,null,2)+'\n'
+  if(write)await writeFile(destination,artifact)
+  assert.equal(await readFile(destination,'utf8'),artifact,'Stale diagram parameter vocabulary')
+  assert.deepEqual((await import(destination)).default,parameters)
   const references=JSON.parse(await readFile(resolve(dataset,'worlds/diagram/editor/references.json'),'utf8'))
   const overlay=new URL('../wireVMTools/diagram/reference-book.mjs',import.meta.url)
   const exported='// Generated from worlds/diagram/editor/references.json by npm run lookup-book.\n'+

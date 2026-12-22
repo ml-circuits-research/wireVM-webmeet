@@ -5,6 +5,7 @@ import {render,verifyImage} from '../diagram/svg.mjs'
 import {emptyWorld,perform} from '../profiling/facts.mjs'
 import {checkEffect,checkMenu,checkLinks} from './tool-contract.mjs'
 import {direction,draw,digest,discussedNode} from '../diagram/draw.mjs'
+import {requestScope} from '../diagram/parameters/index.mjs'
 // Records can come back from a snapshot with another field order. Arrays stay ordered.
 const same=(a,b)=>a===b||Boolean(a&&b&&typeof a==='object'&&typeof b==='object'&&
   Array.isArray(a)===Array.isArray(b)&&Object.keys(a).length===Object.keys(b).length&&
@@ -82,6 +83,7 @@ export function begin(c,parse,s,sentences,provided=[]){
   checkLinks(state,mem)
   checkLinks(inputs,mem)
   const evidence=new Set(inputs.map(w=>w.id))
+  const scope=c.parameterRules&&Object.values(c.parameterRules).some(Boolean)?requestScope(sentences):undefined
   let {scene,focus,pending,names}=s
   let world=s.world??emptyWorld()
   let d=0,revision='rev',matches=[],response='',history='',reply='',svg=''
@@ -140,7 +142,7 @@ export function begin(c,parse,s,sentences,provided=[]){
       reply=c.catalogReply({c,mem,args,s,parse,put,answer})
     }else{
       ;({scene,focus,pending,revision,matches,history,response,svg}=draw(
-        {c,s,op,args,a,by,id,add,put,mem,evidence,same},
+        {c,s,op,args,a,by,id,add,put,mem,evidence,same,scope},
         {scene,focus,pending,revision,matches,history,response,svg}))
     }
     const changedDocument=scene!==previous.scene||focus!==previous.focus||pending!==previous.pending
@@ -227,16 +229,18 @@ export function begin(c,parse,s,sentences,provided=[]){
   function savepoint(){
     check(!finished&&!aborted,'Transaction has ended')
     const old={graph,scene,focus,pending,names,world,d,revision,matches,response,history,reply,svg}
+    const prior=scope?.notes.length,lookups=scope?.references.length
     const n=events.length,m=calls.length
     return ()=>{
       check(!finished,'Transaction has ended')
       for(const w of events.splice(n))mem.delete(w.id)
       calls.length=m
+      if(scope){scope.notes.length=prior;scope.references.length=lookups}
       ;({graph,scene,focus,pending,names,world,d,revision,matches,response,history,reply,svg}=old)
       aborted=false
     }
   }
-  return {state,inputs,step,finish,events,calls,preview,verify,...c.partialResults?{savepoint}:{},get circuit(){return graph},
+  return {state,inputs,step,finish,events,calls,preview,verify,parameterLog:scope?.notes,...c.partialResults?{savepoint}:{},get circuit(){return graph},
     get projection(){check(!aborted,'Transaction has ended');return {scene,focus,pending,names,world,revision,response,reply,svg}}}
 }
 export const program=calls=>calls.map(serialize).join('\n')

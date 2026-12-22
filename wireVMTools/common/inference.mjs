@@ -48,6 +48,7 @@ export function request(runtime,state,reading,text){
       if(calls.length>=menu.limit)throw Error('Operation limit exceeded')
       const restore=tx.savepoint()
       const offset=tx.published.length
+      const logged=tx.parameterLog?.length
       const missing=Object.values(item.args).filter(id=>unavailable.has(id))
       calls.push(item)
       if(missing.length){
@@ -59,14 +60,17 @@ export function request(runtime,state,reading,text){
         checkAction(menu,item)
         await tx.step(item)
       }catch(error){
+        const resolution=error.resolution??tx.parameterLog?.[logged]
         restore()
         reject(item,error.message,'failed')
+        if(resolution)receipts.at(-1).resolution=resolution
         return
       }
       const rows=tx.published.slice(offset)
       for(const w of rows)if(w.type==='draw.outcome'&&['missing','ambiguous','conflict'].includes(get(w,'status')))
         unavailable.add(w.id)
       receipts.push(record(calls.length,item.type,rows))
+      if(tx.parameterLog?.[logged])receipts.at(-1).resolution=tx.parameterLog[logged]
       refusedCall=undefined
       observations.push(...rows)
       enc.add(rows)
@@ -131,6 +135,8 @@ export function request(runtime,state,reading,text){
       }
       const refused={session:state,decisions,error:err.message,response:'',raw,calls,observations}
       if(independent)refused.receipts=receipts
+      if(receipts.some(r=>r.resolution)&&receipts.every(r=>r.issue))
+        refused.response=receipts.map(describeReceipt).join('\n')
       return refused
     }
   }

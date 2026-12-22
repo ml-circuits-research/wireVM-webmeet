@@ -2,6 +2,7 @@ import {wire,str,atom,ref,get,all} from '../common/wires.mjs'
 import {handle,view,bar,question} from '../common/state.mjs'
 import {edit,lookup,requireThat as check} from './scene.mjs'
 import {lookupObjects} from './lookup.mjs'
+import {parameters} from './parameters/index.mjs'
 import {render} from './svg.mjs'
 import {sha256} from './drawing-hashes.mjs'
 const encoder=new TextEncoder()
@@ -34,7 +35,7 @@ export function direction(s,op){
   return [{...target,serial:Math.max(s.scene.serial,target.serial),revision:s.scene.revision+1},focus]
 }
 
-export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same},draft){
+export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same,scope},draft){
   let {scene,focus,pending,revision,matches,history,response,svg}=draft
   const item=k=>lookup(scene,k)
   function answer(text,status='answer',ids=[],removed=[]){
@@ -73,6 +74,7 @@ export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same},draft){
   }else if(op==='find'){
     const result=lookupObjects(c,scene,a.query,focus)
     matches=result.objects
+    if(scope&&result.status==='found'&&matches.length===1)scope.references.push({id:matches[0],query:a.query})
     response=matches.map(k=>item(k).label||item(k).kind+' '+k).join(', ')||'No match.'
     add('outcome',ref('by',by),ref('revision',revision),atom('status',result.status),
         ...matches.map(k=>ref('object',k)),...result.basis.map(reason=>str('basis',reason)),
@@ -116,6 +118,7 @@ export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same},draft){
       ;[scene,focus]=direction(s,op)
     }else{
       if(op==='bar')check(Object.values(args).every(k=>evidence.has(k)),'Bar chart needs explicit values.')
+      a=parameters(c,scene,op,a,scope)
       const newInTurn=op==='set'&&a.property==='shape'&&!s.scene.objects.some(o=>o.id===a.target)
       ;[scene,focus]=edit(c,scene,op,a,newInTurn)
     }
