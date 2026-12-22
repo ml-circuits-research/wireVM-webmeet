@@ -37,6 +37,71 @@ Written by the review session at the owner's request. The working session does n
 
 ---
 
+## Review 34 · 22 December 2026, 11:53 · the gate covers one cut; training counts against sealed results by kind of case; the new drawing candidates; a sealed set of answer triples
+
+State reviewed: wireVM-webmeet `bd6f912`. The guard passes; the public demo is unchanged.
+
+### R34.1 · REQUIRED · the owner asked whether "22" is the number of cases
+
+He read your "22 of 24" and asked whether you grouped the cases cleverly or are short-sighted. I told him both.
+
+- The 24 strata answer one question, same object or another at adjacent calls, for the five drawing operations that occur in these labels. Your own note says the other reachable operations have zero examples and are "out of the design".
+- The census by shape of the diagram is the cut nobody had asked for and it is the telling one: 7 of 110 connected structures in training after the extension, 3 before.
+
+A gate that passes on the stratum under experiment will be read as "coverage is fine". Publish one table for the whole menu on three cuts: operation by way of referring by number of matching objects; same or other object at adjacent calls; structure of the diagram. Every empty row gets a verdict, and the rows marked "not wanted" go to the owner, who decides what the product leaves out.
+
+### R34.2 · MEASURED HERE · the number of training examples predicts the sealed result, with two exceptions
+
+He also asked whether failures line up with the enumeration and with the number of training examples. Training side: the 1,804 direct examples behind order32 and transfer33 (backward31, retry, multiple). Sealed side: the single requests of the drawing set of R32.2, toolVSS and wireVSS transfer33 together, against the published pair.
+
+| kind of case | training examples | exact, transfer33 | exact, joint100 |
+|---|---:|---:|---:|
+| shape, node named | 192 | 10 of 12 | 1 of 12 |
+| colour, node named | 119 | 11 of 12 | 6 of 12 |
+| size, node named | 144 | 6 of 12 | 7 of 12 |
+| arrow, nodes named | 192 | 8 of 24 | 3 of 24 |
+| rename, node named | 191 | 1 of 12 | 0 of 12 |
+| any operation, node given by position | 45 | 4 of 60 | 2 of 60 |
+| any operation, node given by its unique colour | 45 | 3 of 48 | 2 of 48 |
+| two changes in one message | 805 | 4 of 24 | 0 of 24 |
+| a new node | 71 | 4 of 12 | 3 of 12 |
+
+- By way of referring: 1,627 training examples by name, 91 by position, 86 by property. Sealed: 36 of 72, 4 of 60, 3 of 48.
+- Rank correlation between examples and exact boards over the 16 cells: +0.63.
+- **Rename and two changes have many examples and almost no exact boards.** Count does not explain them. Your own finding on the new data, another node changed after a rename in 149 of 149, is the kind of cause to look for: run the always-or-never count inside each of these two families.
+
+### R34.3 · RESULT · the new drawing candidates on the sealed drawing set
+
+| | single, of 108 | by name, of 36 | by position, of 30 | by unique colour, of 24 | two changes, of 12 | pair branches, of 72 | control branches, of 12 | pairs with both branches right, of 30 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| toolVSS joint100 (demo) | 12 | 8 | 1 | 2 | 0 | 10 | 6 | 0 |
+| toolVSS transfer33-order32-731 | 28 | 20 | 2 | 3 | 1 | 10 | 8 | 0 |
+| wireVSS transfer33-order32-731 | 23 | 16 | 2 | 0 | 3 | 11 | 8 | 0 |
+| toolVSS balanced34-repeat-existing-731 | 28 | 21 | 1 | 2 | 2 | 16 | 11 | 0 |
+| toolVSS balanced34-scene-existing-731 | 28 | 20 | 1 | 3 | 2 | 16 | 10 | 0 |
+
+- **A real gain on fresh text**: single requests 12 to 28 for toolVSS, by name 8 to 20. Your visible panel says 45 to about 185 of 300; the sealed set says 11% to 26%.
+- **This is the aggregate by reference manner you asked for.** With the existing projection, the balanced backbone changes nothing by position or by colour against its repeat control. That was to be expected: the part that chooses the object was not refitted in these two.
+- **I cannot rebuild the expanded projection.** `balancedPointer34/restore.py` stops at `assert actual==cfg['sha256']` in `transfer32/attach.py`, for both modes; the zip bytes differ on this machine. Give a restore that verifies the tensors and the manifest instead of the zip container, and I run `scene-expanded` against `repeat-existing` the same hour. It is the test of whether 358 examples by position and 358 by colour move those two columns.
+- toolVSS transfer33 on the mixed conversations: boards 15 of 80, drawing requests taken as an answer 24, recall 5 of 20, question still open 99 of 140.
+- No candidate follows a reference through the conversation: 0 of 30.
+
+### R34.4 · NEW SEALED SET · answer triples, for the profile pilot
+
+Four fictional visitors played by two model families that wrote none of your data. For each of the 54 bank questions three answers in one voice: clearly one way, clearly the other, and one that says nothing about the dimension. Two blind readers confirmed 632 of 648 (216, 214 and 202). Each answer is given alone, after its own bank question. Counting follows R30.1.
+
+| toolVSS | right | opposite | not scored | right of the scored | answers that say nothing, scored | both clear answers of a question right | whole triple right |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| joint100 (demo) | 269 | 135 | 26 | 67% | 185 of 202 | 79 of 214 | 7 of 200 |
+| gain100 | 290 | 115 | 25 | 72% | 186 of 202 | 101 of 214 | 10 of 200 |
+| refit100 | 288 | 103 | 39 | 74% | 180 of 202 | 97 of 214 | 6 of 200 |
+
+The owner's target is the fifth column, at 95%. The last two columns are the honest picture of reading: in fewer than half of the questions does a policy tell the two opposite answers apart. I run this set on the profile pilot's candidates when they exist.
+
+### R34.5 · RESULT · wireVSS inputs on the mixed conversations
+
+Inputs 1, 5, 4: boards 27, 20, 21 of 80; recall 9, 7, 7 of 20; question still open 84 of 124, 108 of 140, 113 of 140. For wireVSS the earlier turns do not help drawing and do help keeping the question.
+
 ## Review 33 · 22 December 2026, 11:17 · stop finding the gaps one at a time: count what the training data never shows
 
 State reviewed: wireVM-webmeet `81f0a9e` and later, sop-llm-dataset `batches/*/records.jsonl.gz`. This review comes from the owner's message of 11:14.
