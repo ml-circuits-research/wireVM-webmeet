@@ -1,0 +1,20 @@
+{
+  "parity": {
+    "id": "gpu-9d5862d3e2fc",
+    "command": "node wireVM-webmeet/tools/simulation/profile37/parity.mjs",
+    "queued": "2026-12-22T10:09:55.204Z",
+    "started": "2026-12-22T10:10:10.731Z",
+    "ended": "2026-12-22T10:10:33.714Z",
+    "exit": 0,
+    "durationMs": 22983,
+    "output": [
+      "toolVSS-pointer-731 equal 16 of 16 max abs 0.00002157686279247173",
+      "toolVSS-pointer-732 equal 16 of 16 max abs 0.000024058139711513604",
+      "toolVSS-pointer-733 equal 16 of 16 max abs 0.00002144575388918213",
+      "wireVSS-pointer-731 equal 16 of 16 max abs 0.000014168964878713552",
+      "wireVSS-pointer-732 equal 16 of 16 max abs 0.00001474378362331663",
+      "wireVSS-pointer-733 equal 16 of 16 max abs 0.00001362313915365121"
+    ],
+    "logSha256": "7d550c6d768554a29e7e1ea6294843b8548dc7d4301409ae7ebecbb157ba73ee"
+  }
+}

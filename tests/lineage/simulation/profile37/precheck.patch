@@ -1,0 +1,25 @@
+--- precheck
++++ encode
+@@ -22,0 +23,5 @@
++// The old packed addresses belong to profile31's original observation layout.
++// Keep an independent replay for the address check. Fit the actual input1 policy.
++const prior=await openModel(mode,{weights:false,observer:'typed'})
++const bank=[...policyConfig.bank]
++const historical=await policy(prior.runtime,'frozen',bank)
+@@ -57,0 +63,3 @@
++    assert.equal(tx.enc.context.condition,'input1')
++    const old=request(historical,opened(historical.interview,bank,r),sentences(t.syntax))
++    const original=[]
+@@ -64,0 +73,2 @@
++      original.push(wireTarget(historical.lib.config,old.enc,call))
++      await old.step(call)
+@@ -85 +95,5 @@
+-    assert.deepEqual(targets,d.targets)
++    original.push(wireTarget(historical.lib.config,old.enc,null))
++    assert.deepEqual(original,d.targets)
++    assert.equal(old.finish().response,d.response)
++    evidence.targetHash=hash(targets)
++    evidence.legacyHash=hash(original)
+@@ -102 +116 @@
+-}finally{await runtime.lib.close()}
++}finally{await runtime.lib.close();await prior.runtime.lib.close()}

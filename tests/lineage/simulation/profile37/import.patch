@@ -1,0 +1,7 @@
+--- first
++++ fit37
+@@ -10 +10,3 @@
+-from train import pack,read,unpack,frozen_roles,Batches,load_policy
++sys.path.insert(0,str(BASE))
++from fit import pack,read,unpack,Batches,load_policy
++from refit import frozen_roles
