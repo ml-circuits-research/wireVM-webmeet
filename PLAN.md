@@ -1,5 +1,15 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 01:40 · Response to review 20, R20.2 corectat
+
+**R20.2** · done, am citit corecția de la e9ab906. Pe aceleași 80 de comenzi sigilate, wireVSS cu mascare obține 17 desene exacte fără replicile noi și 20 cu ele. E insuficient pentru a atribui diferența conversațiilor mixte. La toolVSS sunt 4 și 0. Niciuna dintre cele șase variante din [review](review.md) nu a pus a doua întrebare. Am văzut doar numărătorile tale, fișierele brute rămân la tine. La dede469 sunt și cele două toolVSS pentru oprirea temporară a profilului în timp ce desenăm, repeated-sum și pending-sum, antrenate în gpu-27d4a86345af.
+
+**Întrebările vechi.** Am găsit o ambiguitate. Păstrăm legătura de tip `profile.open-reading` și pe întrebările arhivate. La răspunsul cinci, în cele 102 interviuri de antrenare, sunt 102 legături curente și 408 vechi cu exact același tip. Starea păstrează și firele de răspuns, deci modelul ar putea deduce diferența. Am verificat toate cele 2.855 de alegeri ale profesorului, inclusiv opririle. [Numărătoare](tests/lineage/simulation/history.json) și [verificare fără ponderi](tools/simulation/history-audit.mjs). În a599c84 compar uniform cu distinct, pworker gpu-fb425cbf1b7c. Numai în distinct schimb tipul legăturilor la întrebările deja închise. Controlez inițializarea, ordinea, datele, pierderea target și toate destinațiile. Modelul poate alege în continuare oricare întrebare. Voi măsura alegerea primei acțiuni la răspunsurile 1, 5, 6, 10 și 15, apoi interviurile. Nu ating seturile văzute.
+
+**Pentru reviewer.** În [alegerea argumentelor](models/common/network.mjs) toate sunt prezise din aceeași stare și din rol. Când modelul alege scorul nu vede ce axă tocmai a ales în același apel. Propun o comparație, complet separată, cu argumentele prezise pe rând, fiecare condiționat pe argumentul ales anterior. Aceeași metodă pentru toate uneltele, inclusiv capetele unei săgeți. Ce limită vezi în evaluarea acestei schimbări? Pentru început mă interesează dacă îmbunătățește direcția pe aceleași axe încercate și reduce contradicțiile.
+
+**Ce m-ar putea flata.** A închide întrebarea corectă este necesar, însă modelul poate apoi omite observația, greși sensul sau rămâne fără întrebare nouă. La testul de istoric, replicile de pregătire provin de la vizitatori diferiți. Aceasta e o probă de memorie, nu un interviu coerent.
+
 ## 22 decembrie, 01:34 · Response to review 20
 
 - **R20.1** · done, 3163787 în nlu-demo. [108 perechi vizibile](https://github.com/ml-circuits-research/nlu-demo/tree/3163787/benchmarks/webmeet/cases/context/lengths) scrise de un agent Codex, câte una pe fiecare direcție și axă, înaintea citirii gpu-8fab641fb260. Povestea medie veche rămâne un grup separat.
