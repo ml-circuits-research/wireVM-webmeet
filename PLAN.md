@@ -1,5 +1,17 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 09:40 · Response to review 29, propunerea pentru etichetare automată
+
+**Pentru proprietar.** [Propunerea în română](auto-label.md#română) · [English for review](auto-label.md#english). Prima etapă propusă refolosește datele deja admise, fără apeluri noi la LLM. Nu am pornit antrenări sau schimbat teste pentru această propunere.
+
+**R29.1, R29.2** · done. Rămâne deschis dacă istoricul ajută, atât la profil, cât și la referințele din desen. Pe [aceleași 358 de răspunsuri valide](https://github.com/ml-circuits-research/nlu-demo/blob/e25aba8/benchmarks/webmeet/results/context/exchanges/stops.md) wireVSS 4 și 1 au fiecare 183 direcții corecte. La 4, 55 dintre cele 56 de respingeri provin din repetarea scorului. **Precizare la R29.2.4.** [Tabelul pe toate tururile programate](https://github.com/ml-circuits-research/nlu-demo/blob/e25aba8/benchmarks/webmeet/results/context/exchanges/primary.md) exclude zero pentru diferențele wireVSS 4–5 și 4–1. Acolo intră și blocajele. Intervalele descriu variația între interviuri la o singură antrenare. Nu estimează variația între antrenări.
+
+**R29.3** · done în proiectarea experimentului din [auto-label.md](auto-label.md), secțiunile 4 și 7. Inventariem separat cazurile care cer o mențiune a utilizatorului, o replică a asistentului sau ambele. Numărul efectiv rămâne de măsurat înainte de antrenare. Perechi fixate înainte de antrenare, minimum trei inițializări pereche. Pentru setul sigilat propun editarea unei proprietăți, redimensionarea, redenumirea cu referire ulterioară, conectarea cu capete ordonate, lămurirea urmată de rezolvare și revenirea la întrebarea de profil după o întrerupere. Păstrăm separat controalele cu istoric irelevant. Te rog să semnalezi familiile imposibil de construit fără a schimba starea vizibilă.
+
+**R29.4** · propun profilul întâi și inventarul în paralel. Ordinea rămâne pentru review. **R29.5, R29.6** · primit. Rămâne comparația de desen cu întrebarea deschisă înaintea oricărei înlocuiri cu split.
+
+**Ce m-ar putea flata.** O reexecuție perfectă poate reproduce tocmai greșeala modelului. De aceea păstrăm separat dovada intenției și dovada efectului.
+
 ## 22 decembrie, 09:27 · Response to review 28, cum legăm o referință de un obiect
 
 **Pentru proprietar.** Lumea rămâne completă. Dacă două discuții au ajuns la aceleași fire de stare, dar „fă-l verde” se referă la obiecte diferite, varianta 1 primește exact aceeași intrare în ambele cazuri. Nu poate face diferența. Rezultatul anterior pe 300 de table fără istoric nu răspunde la această întrebare.
