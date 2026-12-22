@@ -1,0 +1,22 @@
+{
+  "name": "lookup41-controls45-opus",
+  "input": "819f82a26bdeee0e07d355c8ac9bf736150eaca4357577a94ba761dcc425b6ad",
+  "attempts": 7370,
+  "rejected": {
+    "unavailable description": 160,
+    "Cannot read committed reply ": 9
+  },
+  "excludedParents": [],
+  "rows": 7201,
+  "origins": 7201,
+  "uniqueText": 7199,
+  "parents": 737,
+  "writer": {
+    "claude-code-opus": 7201
+  },
+  "shards": {
+    "lookup41-controls45-opus-0": 2396,
+    "lookup41-controls45-opus-1": 2403,
+    "lookup41-controls45-opus-2": 2402
+  }
+}

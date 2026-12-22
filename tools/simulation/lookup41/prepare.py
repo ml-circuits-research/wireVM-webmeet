@@ -33,7 +33,7 @@ def materialize(source,variants,workers,work,restore=False):
             files=list((work/(source+'-'+variant)).glob('*.jsonl'))
             rows=[json.loads(s) for f in files for s in f.read_bytes().splitlines()]
             rows.sort(key=lambda r:r['id'])
-            assert len(rows)==len(plans)*len(variant.split('-'))==len({q['id'] for q in rows})
+            assert len(rows)==(100 if variant=='agent45' else len(plans)*len(variant.split('-')))==len({q['id'] for q in rows})
             save(path,gzip.compress(b''.join(map(compact,rows)),compresslevel=4,mtime=0))
         for r in rows:
             assert plans[r['origin']]['parent']==r['parent'] and r['id'] not in captures
@@ -93,7 +93,7 @@ def materialize(source,variants,workers,work,restore=False):
     def encode(key):
         if not (base/'mass38'/key/'input4.json').exists():
             subprocess.run([sys.executable,'-Bu',here.parent/'mass38/pack.py',key],check=True,
-                env={**os.environ,'WEBMEET_ACK':'1' if source=='controls' else '0'})
+                env={**os.environ,'WEBMEET_ACK':'1' if source in ('controls','controls45') else '0'})
         info=read(base/'mass38'/key/'input4.json')
         assert info['rows']==metadata['shards'][key]
     with ThreadPoolExecutor(workers) as pool:list(pool.map(encode,metadata['shards']))

@@ -1,0 +1,27 @@
+{
+  "name": "lookup41-compound45-opus",
+  "input": "1ae9de907e917570bae524219a3c8059cffe36ad60fa77b5eeaa537c12131565",
+  "attempts": 3588,
+  "rejected": {
+    "unavailable description": 322,
+    "Unreachable pointer tool.draw-set.value": 113,
+    "overlap": 88,
+    "Cannot read committed reply ": 14,
+    "incorrect lookup": 5,
+    "Unreachable pointer tool.draw-rename.name": 4,
+    "The label \u201cScalomsevson208 Jneldavernu\u201d would not fit inside 144 \u00d7 38.": 1
+  },
+  "excludedParents": [],
+  "rows": 3041,
+  "origins": 3041,
+  "uniqueText": 3028,
+  "parents": 1077,
+  "writer": {
+    "claude-code-opus": 3041
+  },
+  "shards": {
+    "lookup41-compound45-opus-0": 1015,
+    "lookup41-compound45-opus-1": 1013,
+    "lookup41-compound45-opus-2": 1013
+  }
+}

@@ -68,7 +68,7 @@ def directional_bonus(sets,menu):
     return bonuses,report
 
 def main(mode,stage,extra):
-    assert mode in ('toolVSS','wireVSS') and stage in ('initial','joint','find','querybase','query','pilot','pairs','lookup','authored',*control_stage)
+    assert mode in ('toolVSS','wireVSS') and stage in ('initial','joint','find','querybase','query','pilot','pairs','lookup','authored','balanced45',*control_stage)
     torch.set_num_threads(2)
     torch.manual_seed(seed)
     context='copied' if mode=='wireVSS' else 'sum'
@@ -76,14 +76,33 @@ def main(mode,stage,extra):
     first=stage in ('initial','querybase','arrowbase','namebase')
     if not first:
         prior={'joint':'initial','find':'initial','query':'querybase','pilot':'joint','pairs':'query',
-               'arrowquery':'arrowbase','arrows':'arrowquery','namequery':'namebase','names':'namequery','lookup':'names','authored':'names'}[stage]
+               'arrowquery':'arrowbase','arrows':'arrowquery','namequery':'namebase','names':'namequery','lookup':'names','authored':'names','balanced45':'names'}[stage]
         parent=output/f'{mode}-mass38-{prior}-731.zip'
     assert f.digest(parent)==f.read(parent.with_suffix('.json'))['sha256']
     info,state=f.unpack(parent)
     dest=output/f'{mode}-mass38-{stage}-{seed}.zip'
     assert not dest.exists()
     sources=common+([] if first else more)+extra
-    if stage=='authored':
+    scale_by_source={}
+    if stage=='balanced45':
+        assert not extra
+        audit=f.ROOT/'tests/lineage/simulation/lookup41/balanced45'
+        specs=f.read(audit/'schedule.json')
+        sources=list(specs['sources'])
+        prior=f.read(output/f'{mode}-mass38-lookup-731.json')
+        assert f.digest(parent)==prior['params']['source']
+        assert set(prior['coverage']) <= set(sources)
+        for name,entry in specs['sources'].items():
+            cfg=f.read(base/name/'input4.json')
+            assert cfg['trace']==entry['trace']
+            if name in prior['coverage']:assert entry['trace']==prior['coverage'][name]['trace']
+            if 'weights' in entry:
+                path=audit/(Path(name).name+'.f32')
+                assert f.digest(path)==entry['weights']
+                scale_by_source[name]=np.fromfile(path,dtype='<f4')
+                assert len(scale_by_source[name])==entry['rows']
+        assert sum(map(len,scale_by_source.values()))==sum(specs['authors'].values())
+    elif stage=='authored':
         assert not extra
         expected=f.read(f.ROOT/'tests/lineage/simulation/lookup41/authored.json')
         prior=f.read(parent.with_suffix('.json'))
@@ -137,9 +156,17 @@ def main(mode,stage,extra):
         coverage[name]=dict(rows=len(b.actions),decisions=len(mask),masked=int((mask==0).sum()),trace=m['trace'],data=m.get('accepted'),operations=ops)
         sets.append((b,mask))
         print(name,len(b.actions),len(mask),int((mask==0).sum()),flush=True)
-    if stage in ('lookup','authored'):
+    if stage in ('lookup','authored','balanced45'):
         bonuses,balance=directional_bonus(sets,menu)
         print('Profile score balance',balance,flush=True)
+    if stage=='balanced45':
+        # Assign the same total mass to each plan and then share it across
+        # available writers and distinct wording. No rows are discarded.
+        scales={i:np.repeat(scale_by_source[key],batch.actions) for i,(key,(batch,_)) in
+                enumerate(zip(sources,sets,strict=True)) if key in scale_by_source}
+        assert all(not np.any(bonuses[i]) for i in scales)
+        assert abs(sum(float(x.sum(dtype=np.float64)) for x in scales.values())-specs['decisions'])<1
+    else:scales={}
     model=f.MODELS[mode]({**menu,'context':info['context']},info['roles'])
     model.load_state_dict(state,strict=True)
     model=model.cuda()
@@ -168,10 +195,12 @@ def main(mode,stage,extra):
             opt.zero_grad(set_to_none=True)
             with torch.autocast('cuda',dtype=torch.bfloat16):
                 bonus=None
-                if stage in ('lookup','authored'):
+                if stage in ('lookup','authored','balanced45'):
                     bonus=torch.zeros((count,batch[-1].shape[1]-3),device='cuda')
                     bonus[:,1]=torch.as_tensor(bonuses[k][which],device='cuda')
-                value=f.loss(model,batch,torch.ones(count,device='cuda'),operation_mask=opmask,argument_bonus=bonus)
+                mass=(torch.as_tensor(scales[k][which],device='cuda',dtype=torch.float32)
+                      if k in scales else torch.ones(count,device='cuda'))
+                value=f.loss(model,batch,mass,operation_mask=opmask,argument_bonus=bonus)
             assert torch.isfinite(value)
             value.backward()
             torch.nn.utils.clip_grad_norm_(model.parameters(),1.,error_if_nonfinite=True)
@@ -184,8 +213,10 @@ def main(mode,stage,extra):
         print(log[-1],flush=True)
     params=dict(source=f.digest(parent),menu=info['dataset'],arm='frozen',context=info['context'],corpus='mass38-'+stage,
                 seed=seed,schedule=schedule,inputCondition='input4',passes=passes,lr=.00015,steps=len(plan))
-    if stage in ('lookup','authored'):
+    if stage in ('lookup','authored','balanced45'):
         params.update(acknowledgement=True,profileBalance=balance,projection='linked-nominals-v1')
+    if stage=='balanced45':
+        params.update(planBalance=f.digest(audit/'schedule.json'),added=specs['new'])
     if stage in control_stage:
         for k in ('seed','passes','lr','steps','context','inputCondition'):
             assert params[k]==control['params'][k]

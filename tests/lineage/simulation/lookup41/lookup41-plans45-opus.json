@@ -1,0 +1,24 @@
+{
+  "name": "lookup41-plans45-opus",
+  "input": "aad590e547a2c1d61f25af7d88770dec28fafb9cf66f811160cdaf03ba907c28",
+  "attempts": 1815,
+  "rejected": {
+    "overlap": 5,
+    "unavailable description": 174,
+    "Unreachable pointer tool.draw-set.value": 11,
+    "Cannot read committed reply ": 1
+  },
+  "excludedParents": [],
+  "rows": 1624,
+  "origins": 1624,
+  "uniqueText": 1594,
+  "parents": 1229,
+  "writer": {
+    "claude-code-opus": 1624
+  },
+  "shards": {
+    "lookup41-plans45-opus-0": 541,
+    "lookup41-plans45-opus-1": 541,
+    "lookup41-plans45-opus-2": 542
+  }
+}

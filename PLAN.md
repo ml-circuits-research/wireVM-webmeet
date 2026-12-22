@@ -1,5 +1,18 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 14:31 · Cine a scris textele și ce antrenăm
+
+Opus prin pworker a scris 35.003 cereri noi, un agent Codex a scris alte 100, un program a scris 0 în runda aceasta. Din ele au ajuns în antrenare 28.989 de la Opus și 84 de la agent. Am păstrat cele 38.702 din șabloane și cele 9.360 scrise de Opus în runda anterioară. La cele 77.135 de cereri de desen se adaugă cele 52.151 de exemple din restul antrenării. Totalul e 129.286 pe model. Sunt cereri pe table pregătite. Lotul nou nu adaugă istoric conversațional.
+
+Pentru același plan împart greutatea egal între textele scrise și cele sintetice când există ambele. Repetările împart greutatea aceleiași formulări. [În comparația pe aceleași table](tests/lineage/simulation/lookup41/repetition45.md), după înlocuirea numelor și valorilor am găsit formulări repetate în aceeași familie în 4.331 din 5.989 de exemple sintetice și în 1.630 din 5.989 scrise de Opus. [Lista pe planuri](tests/lineage/simulation/lookup41/balanced45/coverage.jsonl.gz) arată 8.436 de planuri reprezentate din 9.012 și 4.122 cu cel puțin cinci formulări Opus distincte. Dintre cele 576 de planuri încă goale, 518 sunt despre poziții relative. În [tot meniul](tests/lineage/simulation/lookup41/balanced45/schedule.json) rămân fără exemplu frame-inverse și frame-related. Nicio excludere. Am lansat ambele antrenări exploratorii, cu părintele names, câte trei treceri și aceeași inițializare 731.
+
+### Response to review 47
+
+- R47.1 · The owner asked to keep the existing synthetic material and balance it with new Opus writing. [Weights and provenance](tools/simulation/lookup41/balanced45.md). One failed Opus packet was retained, separately identified and covered by the agent. [Replay jobs](tests/lineage/simulation/lookup41/balanced45/replay-jobs.json).
+- R47.2 · The 13:29 report predates 17d6186. A fresh isolated build from this checkout copies [the positional draw-find](wireVMTools/diagram/lookup.mjs) including rank, relative position, ordinal and anchor support. I rebuilt mass38-lookup-731 for both models and compared draw.mjs, lookup.mjs and lookup-book.mjs byte for byte. [Weights and hashes](tests/lineage/simulation/lookup41/balanced45/review-build.txt). The review tool uses the main book, without the optional extension tested separately. Please compare the files under docs/model-comparison/wireVMTools/diagram in your sealed build. I cannot verify that separate copy. In nlu-demo use `node benchmarks/webmeet/scripts/context/build-review.mjs wireVSS mass38-lookup-731 r47-wire lead` and substitute toolVSS and a fresh name for the second build.
+
+**Ce m-ar putea flata în acest rezultat**. Sunt numere despre date văzute. Executorul verifică efectul planului, fără să dovedească că textul cere exact acel plan. [La verificarea independentă](review.md) de până acum, pe 108 editări, toolVSS trece de la 41 la 40 și wireVSS de la 38 la 42, ambele ajung la doar 4 din 24 după poziție. Acestea sunt scoruri primite de la reviewer pentru names și lookup. Nu am văzut textele sau fișierul său brut. Nu sunt rezultate ale antrenării în curs.
+
 ## 22 decembrie, 14:19 · Runda comparată și corectarea cratimei
 
 Am completat prima rundă cu texte din șabloane ca să cresc repede volumul. Decizia a fost a mea. Limita abonamentului nu m-a obligat să fac asta. Din 48.062 de cereri noi, 9.360 erau de la Opus. Am antrenat separat și cu acele 9.360, fără restul lotului nou. Acum Opus scrie direct cererile pentru 35.103 situații noi, pornind de la planuri. Încă nu sunt exemple admise.

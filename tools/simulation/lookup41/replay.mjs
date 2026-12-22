@@ -38,21 +38,42 @@ if(variation==='free45'){
     assert(!prompts.has(item.origin))
     prompts.set(item.origin,item.say)
   }
+}else if(variation==='agent45'){
+  assert.equal(source,'neighbours45')
+  const body=readFileSync(join(root,'free45/close120.jsonl'),'utf8')
+  assert.equal(digest(body),'ae2d52a8cd2bf324c09a9ccc0d12425b414da3b847883d3acf6d955968928ba0')
+  const folder='subscription/closeauthor45/'
+  const packet=load(folder+'inputs.jsonl')[120]
+  const record=load(folder+'part-120.jsonl')[0]
+  assert(record.error&&record.request===digest(packet.body))
+  assert.deepEqual(record.ids,packet.ids)
+  for(const item of body.trimEnd().split('\n').map(JSON.parse)){
+    assert.equal(item.writer,'codex-agent')
+    assert.equal(item.origin,packet.ids[item.key])
+    assert(!prompts.has(item.origin))
+    prompts.set(item.origin,item.say)
+  }
+  assert.equal(prompts.size,100)
 }else if(variation==='opus'){
-  const campaign=(source==='plans'?'lookup':source)+'author41'
+  const campaign=source.endsWith('45')?(source==='controls45'?'controlauthor45':source==='neighbours45'?'closeauthor45':'variationauthor45'):(source==='plans'?'lookup':source)+'author41'
   const folder='subscription/'+campaign+'/'
   const inputs=load(folder+'inputs.jsonl')
-  assert.equal(digest(data),load(folder+'allocation.json')[0].source)
+  const pin=load(folder+'allocation.json')[0]
+  assert.equal(digest(data),pin.provenance?.[source]??pin.source)
+  assert.equal(digest(inputs),pin.inputs)
   for(const packet of inputs){
     const path=folder+'part-'+packet.i+'.jsonl'
-    if(!existsSync(file(path)))continue
+    if(!existsSync(file(path))){
+      assert(!source.endsWith('45'),'Incomplete source campaign '+campaign)
+      continue
+    }
     const record=load(path)[0]
     assert.equal(record.request,digest(packet.body))
     const {items}=answer(record,packet.ids)
     items.forEach((item,i)=>{if(item?.say&&item.key===i)prompts.set(packet.ids[i],item.say)})
   }
 }
-const {runtime}=await openModel('wireVSS',{weights:false,tools:source==='controls'?withAcknowledgement:undefined,observer:'typed'})
+const {runtime}=await openModel('wireVSS',{weights:false,tools:['controls','controls45'].includes(source)?withAcknowledgement:undefined,observer:'typed'})
 runtime.inputCondition='input4'
 const active=await policy(runtime,'frozen')
 const cfg=active.lib.config
@@ -117,16 +138,16 @@ async function replay(row,record){
 }
 let count=0,ok=0
 const writer=variation==='opus'?'claude-code-opus':'codex-grammar'
-const variants=prompts.size?[variation]:variation==='opus'?['opus']:variation.split('-').map(Number)
+const variants=['free45','agent45','opus'].includes(variation)?[variation]:variation.split('-').map(Number)
 try{
   for(let i=lane;i<rows.length;i+=lanes){
     const row=rows[i]
     assert.equal(row.split,'train')
-    if(variation==='free45'&&!prompts.has(row.id))continue
-    const phrases=variation==='free45'?null:source==='controls'?[row.say]:variation==='opus'?null:utterances(row)
+    if(['free45','agent45'].includes(variation)&&!prompts.has(row.id))continue
+    const phrases=['free45','agent45','opus'].includes(variation)?null:source==='controls'?[row.say]:utterances(row)
     for(const v of variants){
       const say=phrases?phrases[v]:prompts.get(row.id)
-      const rec={id:row.id+'-v'+v,origin:row.id,parent:row.parent,writer:variation==='free45'?'codex-agent':row.writer??writer,say,readerHash,accepted:false}
+      const rec={id:row.id+'-v'+v,origin:row.id,parent:row.parent,writer:['free45','agent45'].includes(variation)?'codex-agent':variation==='opus'?writer:row.writer??writer,say,readerHash,accepted:false}
       try{
         if(!say)throw Error('no utterance')
         await replay(row,rec)

@@ -1,0 +1,20 @@
+{
+  "name": "lookup41-neighbours45-agent45",
+  "input": "9e0e2e9b1f0ed9d6a57ff4e49bf25190fac34dbe043641ac3346ad1fb23f2055",
+  "attempts": 100,
+  "rejected": {
+    "Cannot read committed reply ": 1,
+    "unavailable description": 15
+  },
+  "excludedParents": [],
+  "rows": 84,
+  "origins": 84,
+  "uniqueText": 84,
+  "parents": 80,
+  "writer": {
+    "codex-agent": 84
+  },
+  "shards": {
+    "lookup41-neighbours45-agent45-0": 84
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "name": "lookup41-neighbours45-opus",
+  "input": "9e0e2e9b1f0ed9d6a57ff4e49bf25190fac34dbe043641ac3346ad1fb23f2055",
+  "attempts": 14290,
+  "rejected": {
+    "unavailable description": 1295,
+    "Unreachable pointer tool.draw-set.value": 457,
+    "no utterance": 100,
+    "Cannot read committed reply ": 61,
+    "Unreachable pointer tool.draw-rename.name": 13,
+    "overlap": 35,
+    "incorrect lookup": 10
+  },
+  "excludedParents": [],
+  "rows": 12319,
+  "origins": 12319,
+  "uniqueText": 12100,
+  "parents": 902,
+  "writer": {
+    "claude-code-opus": 12319
+  },
+  "shards": {
+    "lookup41-neighbours45-opus-0": 4106,
+    "lookup41-neighbours45-opus-1": 4109,
+    "lookup41-neighbours45-opus-2": 4104
+  }
+}
