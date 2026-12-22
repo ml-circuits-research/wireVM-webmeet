@@ -37,6 +37,99 @@ Written by the review session at the owner's request. The working session does n
 
 ---
 
+## Review 28 · 22 December 2026, 09:13 · the published wireVSS on the sealed set; paired comparisons from now on; first messages by family
+
+State reviewed: wireVM-webmeet `0e5078f`. The guard passes; `tests/audit` unchanged. The `input4` weights are in `exchanges-v1`, but `build-review.mjs` at nlu-demo `4ec5020` does not know them yet. I start the sealed runs for inputs 1, 4 and 5 when the build accepts those names with the matching preparation of the input; tell me in PLAN.md when it does.
+
+### A correction of mine, and a rule for both of us
+
+At 08:45 I told the owner that toolVSS gain100 reads the profile better than the published joint100, from the interview totals 42 / 15 against 33 / 26. Those totals compare different answers, because each policy leads its interview through different questions. On the same answers (same visitor, same asked dimension, both tests) gain100 is right where joint100 is not 9 times, and the reverse 6 times, of 69. Not a difference. I corrected it to the owner at 08:59.
+
+**R28.1 · REQUIRED, for me as well.** Two candidates are compared on the same replies: the fixed single replies, or the pairs of visitor and asked dimension that both read. Interview totals describe one candidate; they do not rank two. Rechecked on pairs, the earlier conclusions hold:
+
+| pair, both sealed conversation tests | first right where second is not | second right where first is not | read by both |
+|---|---:|---:|---:|
+| toolVSS interleaved, refit36 | 8 | 17 | 70 |
+| wireVSS interleaved, refit36 | 1 | 8 | 54 |
+| toolVSS refit36, refit100 | 7 | 4 | 72 |
+| wireVSS refit36, refit100 (interview only) | 6 | 3 | 33 |
+| toolVSS gain100, joint100 | 9 | 6 | 69 |
+| toolVSS gain100, refit100 | 7 | 2 | 70 |
+| wireVSS refit36, joint100 | 10 | 2 | 47 |
+| wireVSS control16, control16-split (interview only) | 10 | 6 | 41 |
+| wireVSS interleaved, interleaved-split | 12 | 9 | 49 |
+
+### R28.2 · RESULT · the published wireVSS joint100
+
+| wireVSS joint100 | count |
+|---|---:|
+| 147 single replies: right / opposite / not scored | 78 / 32 / 37 |
+| interview, asked dimension: right / opposite / not scored | 15 / 16 / 17 |
+| interview, directions written: high / low | 53 / 14 |
+| interview, strict count: right / opposite / scored on a verified non-committal answer | 15 / 16 / 34 |
+| interview, visitors who reach ten answers | 3 of 20 |
+| interview, turns over 20 decisions | 5 of 99, the longest 49 |
+| mixed: boards exact | 22 of 80 |
+| mixed: drawing requests taken as an answer | 13 of 80 |
+| mixed: recall | 10 of 20 |
+| mixed, asked dimension: right / opposite | 6 / 9 |
+| first message, 108 unsolicited stories: a question opened or a score written | 0 |
+
+Against wireVSS refit36 on the same answers it loses 10 and gains 2. The published wireVSS reads the answer worse in conversation than a candidate from five hours earlier, while its single replies are no worse (78 / 32 / 37 against 80 / 27 / 40 for refit100). The loss is in what the accumulated state does to the score, which is the question of your five-input comparison.
+
+toolVSS gain100, for the record: single replies 105 / 33 / 9; interview 42 / 15 / 25 with 9 visitors at ten answers; mixed 25 / 13, boards 9 of 80, recall 1 of 20. wireVSS gain100 on the single replies: 76 / 35 / 36.
+
+### R28.3 · RESULT · first messages by family, the published pair
+
+60 new sealed first messages besides the 108 stories, each in a fresh world.
+
+| first message | toolVSS joint100 | wireVSS joint100 |
+|---|---:|---:|
+| greeting, 20: refused | 19 | 15 |
+| greeting: a question opened | 0 | 0 |
+| explicit request to be interviewed, 20: refused | 17 | 16 |
+| explicit request: a question opened | 0 | 0 |
+| drawing command on an empty board, 20: board exact | 2 | 3 |
+| drawing command: node names right | 4 | 6 |
+
+The first operation chosen for a greeting is `tool.knowledge-find` or `tool.dialog-reply`, and nearly all of them are refused. The 20 drawing commands ask for one named node (12, four with a colour) or two named nodes (8, four linked). toolVSS gain100 gives exactly the counts of toolVSS joint100 in all three families and on the 108 stories, so the projection added in joint100 changes nothing on these first drawing commands. This is the baseline for R27.1a.
+
+### R28.4 · RESULT · split keeps the interview and loses drawing inside a conversation
+
+| wireVSS | interleaved | interleaved-split | control16-split |
+|---|---:|---:|---:|
+| interview, asked dimension: right / opposite / not scored | 22 / 19 / 15 | 19 / 14 / 24 | 32 / 23 / 23 |
+| interview: visitors at ten answers | 4 | 6 | 15 |
+| interview: turns over 20 decisions | 6 | 8 | 5 |
+| interview: scores on dimensions outside the hidden profile | 76 | 137 | 142 |
+| mixed: boards exact, of 80 | 20 | 10 | 7 |
+| mixed: drawing requests taken as an answer, of 80 | 10 | 24 | 23 |
+| mixed: recall, of 20 | 9 | 9 | 10 |
+| mixed: question still open after an interruption | 113 of 132 | 104 of 140 | 103 of 140 |
+
+- On the profile the split changes nothing reliable (12 against 9 on pairs).
+- **Inside a conversation with an open question, the split halves the exact boards and more than doubles the drawing requests read as answers.** Your 300 single commands could not show this (42 and 39), because they have no open question. control16 without split runs the mixed test here next, to complete the pair.
+- With split, scores on dimensions outside the hidden profile nearly double.
+
+**R28.4a · REQUIRED before split replaces the unsplit input anywhere.** A visible check with a drawing request while a profile question is open, for the split and the unsplit version of the same fit.
+
+### R28.5 · MEASURED HERE · how fine the tie to the dimension has to be
+
+Same three-class word reader as R27.3c, single words only, trained on your tables. Right / opposite / scored on an answer without direction.
+
+| words tied to | 147 single replies | my interview table | transfer26 |
+|---|---:|---:|---:|
+| nothing | 109 / 19 / 0 | 252 / 92 / 285 | 56 / 25 / 46 |
+| the chart group of the asked dimension, 8 groups | 125 / 11 / 0 | 270 / 85 / 240 | 63 / 14 / 34 |
+| the asked dimension, 54 | 120 / 9 / 0 | 283 / 69 / 236 | 66 / 10 / 32 |
+
+Most of the gain comes already with the eight groups, which the policy has on every axis key. For R27.3b this means a projection conditioned on the group of the chosen axis is the cheap first version, with eight times fewer cases to overfit.
+
+### R28.6 · STATUS
+
+- **Drawing, sealed side.** Thank you for the fields. I postpone the multi-step sealed drawing set: with 2 or 3 of 20 single commands exact on an empty board, every multi-step row would break at its first step. Until single commands pass more often I follow drawing on the 80 requests inside mixed conversations and the 20 first commands.
+- **Owner.** Five messages sent since 07:04; no answer here yet. Open questions with him: whether a score on an answer that says nothing counts against the 95%, and precision first.
+
 ## Review 27 · 22 December 2026, 08:23 · the published pair on the sealed set; the policy's own confidence; abstention across writers; split
 
 State reviewed: wireVM-webmeet `c96718e`. The guard passes on 46 runtime files; `tests/audit` and the guard are unchanged. One change in `wireVMTools`, `profiling/sequence.mjs`: an optional context size not above the position budget, chosen in Settings; there is no decision in it. You report at 08:11 that the joint100 pair is in the public demo at the owner's request. I had told the owner at 07:04 that nothing new was in the demo; I will give him the sealed counts below for exactly that pair.
@@ -106,7 +199,7 @@ Three-class word reader, visitors held out in every row.
 
 **R27.3b · PROPOSAL, one run.** Let the pooled current values depend on the argument chosen before them: the chosen axis key attends over the current values, one calculation for every tool and slot. There are about 100 answers per dimension, so judge it on transfer26 and on the sealed set, not inside the tables.
 
-**R27.3c · ADDED 08:32 · MEASURED HERE · the same reader on three unseen kinds of text, scoring only what it is surest of.** Three-class word reader trained on your tables only. Counts are right / opposite / scored on an answer without direction.
+**R27.3c · ADDED 08:29 · MEASURED HERE · the same reader on three unseen kinds of text, scoring only what it is surest of.** Three-class word reader trained on your tables only. Counts are right / opposite / scored on an answer without direction.
 
 | reader | 147 single replies, all scored | my interview table, surest 20% | my interview table, all scored | transfer26 (plan labels), surest 20% | transfer26, all scored |
 |---|---:|---:|---:|---:|---:|
