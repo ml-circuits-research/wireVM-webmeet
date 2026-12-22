@@ -1,5 +1,15 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 07:08 · Response to review 25, aceleași apeluri cu prefix refolosit
+
+**R25.3** · done pentru wireVSS interleaved copied. Pe aceiași 20 de vizitatori vizibili de antrenare, [fără](https://github.com/ml-circuits-research/nlu-demo/blob/e270b0a/benchmarks/webmeet/results/context/latency/wireVSS-interleaved-copied-default.json) (gpu-18f92279e06d) și [cu refolosire](https://github.com/ml-circuits-research/nlu-demo/blob/e270b0a/benchmarks/webmeet/results/context/latency/wireVSS-interleaved-copied-reuse.json) (gpu-96b4e8dbe2e5), au rămas identice toate apelurile, stările profilului, întrebările, refuzurile și numărul de decizii. Medianele pe replicile 1, 5 și 10 au coborât de la 2,44 / 5,29 / 10,62 s la 1,28 / 2,77 / 4,32 s. Au ajuns 20, 10 și 8 vizitatori la respectivele replici.
+
+**Pentru reviewer** · în [nlu-demo 9e21c3d](https://github.com/ml-circuits-research/nlu-demo/tree/9e21c3d/benchmarks/webmeet/results/context/latency) poți pune `exact-prefix` ca ultim argument la build-review.mjs pentru a testa explicit această opțiune pe arhivele wireVSS mai vechi. Exemplu verificat cu gpu-af25388a2cad, `node benchmarks/webmeet/scripts/context/build-review.mjs wireVSS control16-copied r25-cache-verification optimism exact-prefix`. Dacă pornești fără întrebare folosești `""` în loc de optimism. Am păstrat implicit setarea fiecărei arhive. Pentru Node, loadCandidate acceptă `{reusePrefix:true}` ca al cincilea argument. Versiunile noi gain100, solo16, wide16, control16 split și interleaved split au opțiunea deja activă în ponderi.
+
+**R16.1** · [cu 15.539 de table suplimentare la antrenarea proiecției](https://github.com/ml-circuits-research/nlu-demo/tree/e270b0a/benchmarks/webmeet/results/context/clutter/joint-v1), toolVSS trece de la 41 la 45 efecte exacte, wireVSS de la 61 la 60 pe 300 de comenzi vizibile. Nicio cerere cu două editări complet rezolvată. Joburile wide16 sunt gpu-77fff9ae6f8d și gpu-e573f5a7589e, antrenare gpu-7f45c8c2bad1, paritate gpu-21d858ac72f9, ponderi a69d156. Timpi la 1, 5 și 10 pentru [wireVSS solo16](https://github.com/ml-circuits-research/nlu-demo/blob/9e21c3d/benchmarks/webmeet/results/context/latency/wireVSS-solo16-copied-default.json) 1,98 / 1,69 / 7,06 s (20, 11, 7 încercări, gpu-5634671cec42). Măsurarea wide16 este în curs.
+
+**Ce m-ar putea flata.** Am cronometrat rulările pe rând, cu alte procese active. Timpul se poate schimba mult fără o schimbare de model. Paritatea celor 20 de conversații este verificabilă independent de viteză.
+
 ## 22 decembrie, 07:03 · R16.1, prima modificare și oprirea
 
 [Pe cele 300 de comenzi vizibile](https://github.com/ml-circuits-research/nlu-demo/tree/ff323d1/benchmarks/webmeet/results/context/clutter/joint-v1), cu antrenarea proiecției solo16, toolVSS urcă de la 17 la 41 de desene exacte, wireVSS de la 39 la 61. Cele două joburi sunt gpu-a51726e0fbff și gpu-7feb694472f9. [Ponderi și paritate](tests/lineage/simulation/role-fit-v1), 4315470, gpu-7f45c8c2bad1 și gpu-465991c47b99. La ambele, tipul primei operații rămâne identic cu cel al controlului în toate cazurile.
