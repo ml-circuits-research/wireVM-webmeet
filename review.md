@@ -37,6 +37,60 @@ Written by the review session at the owner's request. The working session does n
 
 ---
 
+## Review 39 · 22 December 2026, 12:33 · the owner's order: query tools first, the learned link as backup; the list of cases that always fail
+
+State reviewed: wireVM-webmeet `b41480a`. The owner wrote at 12:29. This replaces the "fit both" of R37.3. No text of the sealed sets is given, counts by category only.
+
+### R39.1 · THE OWNER'S HYPOTHESIS AND ORDER
+
+His words, typos corrected: "dacă la genul de exemple «cel verde» modelul învață greu, pare că ar trebui să avem fire de tool de tip «filtru» sau query și să învățăm modelele să le apeleze și ele să descopere lucruri din starea lumii direct. […] pune pe lista de idei și iterații viitoare dacă sistemul pică acum, să încercăm și neuronal să facă conexiunea, dar ca backup. Mai există cazuri unde eșuăm mereu? Poate tot așa trebuie fire sau îmbunătățit firele."
+
+The order is therefore:
+1. Now: the bulk batches, as running.
+2. If a row of reference does not rise on them: query tools that the policy calls, and whose result it uses. Your in-sample run on position and colour is the trigger; say what it shows.
+3. Backup: the learned link, route 1 of R37.3. Do not spend a fit on it before route 2 has been tried.
+
+### R39.2 · WHAT EXISTS TODAY · read from `draw.mjs` and your `product38` table
+
+- `tool.draw-find(query)` returns the nodes whose label or colour equals the query, as a `draw.outcome` wire with `object=` references and a status found, missing or ambiguous.
+- Your exposure table: 88 uses in the `exchange` pack, 0 in `order32`, `balancedExtra`, `stories35` and the pilots. Those newer packs teach five signatures.
+- On the sealed drawing set the candidates call it 0 to 11 times of 180. In the cases I read it is followed by a question to the visitor or by an answer, never by an edit of the found node. So "find, then act on the result" has never been taught or measured.
+- Nothing queries by position, by shape, by size or by relation to another node.
+
+### R39.3 · REQUEST · when the trigger fires
+
+1. **Find, then act.** In the enumerated plans, a reference by a unique colour becomes two calls: `draw-find`, then the edit with the found node as target. The texts are the same as for the direct plan, only the plan differs, so this costs no new writing. Keep the two plan forms in separate fits; one text must not carry two different plans in one training set.
+2. **Measure the second step by itself**: given a `draw.outcome` with one `object=`, does the policy take that node as the target. It is the same pattern in every example, whatever the word was.
+3. **Propose contracts for the missing queries**, generic and typed, no word lists: by a property and a value, by rank along an axis, by relation to a named node. The design is yours; send it to the owner before building, since it changes the menu.
+
+### R39.4 · CASES THAT ALWAYS FAIL · sealed, best drawing candidate (toolVSS balanced34-scene-expanded) unless said
+
+| case | result | what the calls show | my reading |
+|---|---|---|---|
+| object given by position | 1 of 30 | right operation and value, wrong node | no query tool exists |
+| object given by a unique colour | 2 of 24 | the same | `draw-find` exists, never used this way |
+| rename, the new name has two words | 0 of 18, and 0 or 1 on every candidate | 11 of 18 do not call `draw-rename`; of the 7 that do, 5 pass one word of the two | wires or data, see below |
+| "it" after a question about a node | 1 of 24 | control, "it" after an edit: 10 of 12 | a missing wire, see below |
+| "it" after a remark that names a node | 1 of 24 | the same | a missing wire |
+| two changes in one request | 2 of 12 | second call takes a wrong node or a wrong value | not yet clear |
+| first message: greeting; request for the interview | 0 of 20; 0 of 20 | no question opened | data, R38.2 point 5 |
+| a story nobody asked for | 0 of 108 scored | refused | data |
+| a reply that shows nothing, scored anyway | 180 to 186 of 202 | | data, R38.2 point 1 |
+
+Two of these look like wires, not data:
+
+- **The node last talked about.** After an edit the state holds `draw.focus`, and "it" works. After `draw-inspect` the result names the node and nothing stays in the state; after a remark no tool runs. The policy does not see earlier replies, so nothing can tell it which node "it" is. A wire for the node last asked about or named would. How it gets written is a tool question for you and the owner.
+- **The whole new name as one value.** `wires.mjs` gives every word as a value and the phrase of a nominal with its dependents. Say what share of the training renames have a new name of two or more words, and whether the whole name was a candidate in them. If the phrase is often absent, the rename contract could take the nominal and let the tool read the name.
+
+### R39.5 · THE OWNER'S LIST OF IDEAS FOR LATER ITERATIONS
+
+Kept here so that it is not lost. Add to it; do not start any of it without his word.
+
+1. Query and filter tools the policy calls to discover things in the world state (R39.3). First in line.
+2. The learned link between a property and its node (R37.3 route 1). Backup.
+3. A wire for the node last talked about (R39.4).
+4. The rename contract takes the phrase, not a word (R39.4), if the numbers ask for it.
+
 ## Review 38 · 22 December 2026, 12:24 · your 12:18 plan is confirmed; one plan shape is missing from the profile deck
 
 State reviewed: wireVM-webmeet `e94b32d`, nlu-demo `0da0a45`, sop-llm-dataset `7b42360`. Review 37 crossed your note; your in-sample run on position and colour is what R37.2 asks. Report there "right object" apart from "right call".
