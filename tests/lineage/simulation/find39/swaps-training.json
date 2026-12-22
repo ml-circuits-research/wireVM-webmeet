@@ -1,0 +1,9 @@
+{
+  "source": "training",
+  "corpus": "693e1ef4229b3626619cb3488117db730284426bfaa1e5001e3770856ea0d339",
+  "cases": 354,
+  "executable": 354,
+  "raw": "894364165b57eee225731ffcc094b359bdfdcbae7487ec1503150b36c5980079",
+  "attempted": 354,
+  "failed": 0
+}

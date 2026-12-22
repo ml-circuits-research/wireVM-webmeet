@@ -1,0 +1,124 @@
+{
+  "mode": "wireVSS",
+  "stage": "query",
+  "weights": "68b6ed0526eea94b84489a965ec68cf7c992e1f4a46a7b4d00f25fcd3f26f27c",
+  "seed": 731,
+  "source": "training",
+  "corpus": "693e1ef4229b3626619cb3488117db730284426bfaa1e5001e3770856ea0d339",
+  "pairs": "894364165b57eee225731ffcc094b359bdfdcbae7487ec1503150b36c5980079",
+  "original": "40c96fc9d8cf319ac87041da32684616532ac4cbee46a62143192271971a2d6b",
+  "raw": "db0cd57bfc7b87b505888a2f864083a33a28fd5ce73910edc5f34dee002a464f",
+  "skipped": 0,
+  "groups": {
+    "all": {
+      "pairs": 354,
+      "originalSlot": 354,
+      "swappedSlot": 321,
+      "bothSlots": 321,
+      "bothOperations": 354,
+      "bothOpAndSlot": 321,
+      "bothExact": 315,
+      "retainedOriginalCorrectSlot": 1,
+      "reusedSlotWithAnyTarget": 1
+    },
+    "slot/target": {
+      "pairs": 282,
+      "originalSlot": 282,
+      "swappedSlot": 251,
+      "bothSlots": 251,
+      "bothOperations": 282,
+      "bothOpAndSlot": 251,
+      "bothExact": 251,
+      "retainedOriginalCorrectSlot": 1,
+      "reusedSlotWithAnyTarget": 1
+    },
+    "size/4": {
+      "pairs": 119,
+      "originalSlot": 119,
+      "swappedSlot": 108,
+      "bothSlots": 108,
+      "bothOperations": 119,
+      "bothOpAndSlot": 108,
+      "bothExact": 107,
+      "retainedOriginalCorrectSlot": 0,
+      "reusedSlotWithAnyTarget": 0
+    },
+    "operation/tool.draw-set": {
+      "pairs": 141,
+      "originalSlot": 141,
+      "swappedSlot": 130,
+      "bothSlots": 130,
+      "bothOperations": 141,
+      "bothOpAndSlot": 130,
+      "bothExact": 130,
+      "retainedOriginalCorrectSlot": 0,
+      "reusedSlotWithAnyTarget": 0
+    },
+    "slot/from": {
+      "pairs": 72,
+      "originalSlot": 72,
+      "swappedSlot": 70,
+      "bothSlots": 70,
+      "bothOperations": 72,
+      "bothOpAndSlot": 70,
+      "bothExact": 64,
+      "retainedOriginalCorrectSlot": 0,
+      "reusedSlotWithAnyTarget": 0
+    },
+    "operation/tool.draw-arrow": {
+      "pairs": 72,
+      "originalSlot": 72,
+      "swappedSlot": 70,
+      "bothSlots": 70,
+      "bothOperations": 72,
+      "bothOpAndSlot": 70,
+      "bothExact": 64,
+      "retainedOriginalCorrectSlot": 0,
+      "reusedSlotWithAnyTarget": 0
+    },
+    "operation/tool.draw-scale": {
+      "pairs": 70,
+      "originalSlot": 70,
+      "swappedSlot": 62,
+      "bothSlots": 62,
+      "bothOperations": 70,
+      "bothOpAndSlot": 62,
+      "bothExact": 62,
+      "retainedOriginalCorrectSlot": 1,
+      "reusedSlotWithAnyTarget": 1
+    },
+    "operation/tool.draw-rename": {
+      "pairs": 71,
+      "originalSlot": 71,
+      "swappedSlot": 59,
+      "bothSlots": 59,
+      "bothOperations": 71,
+      "bothOpAndSlot": 59,
+      "bothExact": 59,
+      "retainedOriginalCorrectSlot": 0,
+      "reusedSlotWithAnyTarget": 0
+    },
+    "size/6": {
+      "pairs": 117,
+      "originalSlot": 117,
+      "swappedSlot": 104,
+      "bothSlots": 104,
+      "bothOperations": 117,
+      "bothOpAndSlot": 104,
+      "bothExact": 102,
+      "retainedOriginalCorrectSlot": 1,
+      "reusedSlotWithAnyTarget": 1
+    },
+    "size/10": {
+      "pairs": 118,
+      "originalSlot": 118,
+      "swappedSlot": 109,
+      "bothSlots": 109,
+      "bothOperations": 118,
+      "bothOpAndSlot": 109,
+      "bothExact": 106,
+      "retainedOriginalCorrectSlot": 0,
+      "reusedSlotWithAnyTarget": 0
+    }
+  }
+}
