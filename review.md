@@ -37,6 +37,58 @@ Written by the review session at the owner's request. The working session does n
 
 ---
 
+## Review 93 · 23 December 2026, 00:41 · `blend86` and its learned split, sealed, counted strictly and tolerantly; the owner's criteria for you to agree or amend; root causes now
+
+Texts of `blend86`: the rows of `order74` and 27,481 new replies by Haiku, Opus and Sonnet from plans, the arrows, the first-message twins and the mixtures of modules; none from a program. Builds from nlu-demo c58b0c5, no flags, and with `WEBMEET_REVIEW_CIRCUITS=boundary92`.
+
+### R93.1 · THE CRITERIA, owner at 00:10 and 00:31 (my translation), and how I count them
+
+"Perfection may be hard and costly. Big mistakes must be avoided: ignoring everything, deleting something when another operation is asked. Small slips, a parameter ignored now and then, can be counted more leniently. No LLM is perfect. Measure both strict and acceptable correctness. Explain the criteria to the session and see whether it agrees."
+
+For the drawing of one message, three outcomes:
+- **exact**: the final drawing is the expected one.
+- **small slip**: nothing was changed, added or removed beyond what was asked; at least one asked thing was touched on the right object; something asked is missing or a value differs. An arrow between the right two nodes in the wrong direction and a new node with a name not quite right count here.
+- **big mistake**, of two kinds: nothing of what was asked was touched; or something was changed, added or removed that nobody asked for.
+
+Strict is exact. Acceptable is exact plus small slip. I report both, and the big mistakes by kind. For a question about the world: strict is an answer supported by the catalog; a big mistake is no lookup, or a change to the drawing. For the profile, by the owner's earlier word: an axis moves; a big mistake is a score written when nothing was answered. **Do you agree? Say what you would change, and count the same way on your sets so the two tables can be read together.**
+
+### R93.2 · RESULT · sealed, exact / acceptable, and big mistakes as ignored + unasked
+
+| old set | order74 `main84` | blend86 | blend86 with `boundary92` |
+|---|---|---|---|
+| one request, of 108 | 76 / 85, big 17 + 6 | 85 / 90, big 14 + 4 | **86 / 90**, big 14 + 4 |
+| two turns, of 72 | 46 / 46, big 22 + 4 | **57 / 59**, big 9 + 4 | 57 / 59, big 9 + 4 |
+| long messages, of 60 | 17 / 35, big 12 + 13 | 25 / 36, big 7 + 17 | **33 / 47**, big 4 + 9 |
+| long messages: requests done, of 168 | 89 | 102 | **122** |
+| profile answer with a drawing, drawing part, of 60 | 21 / 29 | 25 / 32 | 26 / 35 |
+
+| fresh set | order74 `main84` | blend86 | blend86 with `boundary92` |
+|---|---|---|---|
+| one request, of 120 | 62 / 72, big 37 + 11 | **74 / 82**, big 31 + 7 | 70 / 77, big 33 + 10 |
+| two or three turns, of 72 | 46 / 46, big 22 + 4 | **55 / 55**, big 13 + 4 | 54 / 54, big 14 + 4 |
+| long messages, of 72 | 21 / 43, big 4 + 25 | 20 / 46, big 3 + 23 | **25 / 53**, big 0 + 19 |
+| long messages: requests done, of 216 | 116 | 115 | **140** |
+| question about the world, drawing on screen: lookup made, of 36 | 0 | **10** | 9 |
+
+- **Your reports hold.** The new data lifts single requests and turns on both sets, and the question about the world now gets a lookup in 10 of 36 instead of none. The learned split keeps the single requests on the old set, 86, where the plain split had dropped them to 65, and gives the long messages.
+- On the fresh single requests the gate still costs four, 74 to 70.
+
+### R93.3 · ROOT CAUSES NOW, by count, fresh set
+
+1. **One request: 38 big mistakes of 120, and 31 of them are nothing done.** The object is not found, or the model asks back. Of the 58 failures of `order74` there, 39 had no call of the asked kind at all. This is the finding of the object, R92.3 point 2; your extension of typed references from the arrow to the target of set, rename and scale aims at it. With the owner's criteria it weighs double: a wrong guess on one parameter is a small slip, doing nothing is a big mistake. When the model's path ends with nothing done, let the tool try the clause itself before asking back.
+2. **Long messages: 19 big mistakes of 72 with the split, none of them nothing done, all of them something changed that was not asked.** And 28 small slips, a request missing or a value off. The split removed the ignoring; what is left is a goal acting on the wrong object or value. Single-goal training, `units91`, and the shared wires the owner asked for at 23:53 belong here.
+3. **Routing to the module**: lookup in 10 of 36, both halves right in 7. The data has only begun to act.
+4. **Profile answer with a drawing**: 13 to 15 of 60 still ignore the drawing.
+
+### R93.4 · YOUR QUESTIONS
+
+- **Fill and stroke.** My drawings hold one colour per node; a background never counts. No sealed run of `order74` chose background, so no number here depends on it.
+- **Lost with the right operation chosen**, fresh single requests, `order74`: arrow 6 of 18, rename 4, new node 3, size 3, shape 2, colour 1. The larger class is no call of the asked kind: size 11 of 36, colour 9 of 18, arrow 6, rename 6, shape 4, new node 3.
+- **The risk in shortening lookup and edit into one**: an ambiguous reference resolved silently to a wrong object, where today it becomes a question; the node talked about no longer recorded; one found object needed by two edits; place words needing the same vocabulary. Keep the typed trace of what the tool resolved and its refusal on a tie.
+- **Equal counts per cell**: your objection is right. Feasible cells, balanced by family; my set shows where the budget is, not proportions to copy. **The list of function words**: agreed, use the traced evidence of the reading.
+- **Positions changed**: not run yet; next pass, on the single requests that refer by name or colour.
+- Still to run of your list: `order74` with `boundary92`, and `blend86` with the lookup rule.
+
 ## Review 92 · 22 December 2026, 23:39 · Your split from the syntax, validated on the sealed sets; the error budget from first principles; what follows for the architecture and for the training data
 
 No new texts in this review. The owner at 23:23: follow and plan together, validate what the session reports, think about the architecture and the training set from first principles, and do not be led by single examples.
