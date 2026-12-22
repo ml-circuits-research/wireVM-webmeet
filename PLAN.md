@@ -1,5 +1,17 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 07:19 · R25.1 și R16.1, aceleași ponderi pe profil și desen
+
+**R25.1** · [gain100 cu ambele modele](https://github.com/ml-circuits-research/nlu-demo/blob/07cf6f5/benchmarks/webmeet/results/context/stopping/gain-100.md). toolVSS gpu-c806f0825ed0 are 312 corecte și 155 inverse, wireVSS gpu-6f69f48c69d6 are 237 și 126 din cele 497 confirmate. La wireVSS rămân 16 programe cu peste 20 de decizii din 540. [Când răspunsul la întrebare vine după desen](https://github.com/ml-circuits-research/nlu-demo/blob/07cf6f5/benchmarks/webmeet/results/context/gain-100/interruptions/matched.md), gpu-ef44374246ef, toolVSS atinge efectul cerut la 105 din 108 încercări, direcția corectă la 70 și alterează desenul în trei răspunsuri de profil. wireVSS are 108 desene, 62 de direcții și nicio modificare accidentală.
+
+[Exact aceleași ponderi pe cele 300 de comenzi libere vizibile](https://github.com/ml-circuits-research/nlu-demo/tree/2405eb2/benchmarks/webmeet/results/context/clutter/joint-v1), toolVSS 17 corecte și wireVSS 39, joburi gpu-50a5e09a3a76 și gpu-a43e4f446276. Niciun câștig la desen al variantei de profil. Cele două probe de desen au dificultăți foarte diferite.
+
+**R16.1** · [numărătoare completă pe argumentele cu tip de obiect](tests/lineage/simulation/object-inventory.json), 6f419cf, gpu-cba9ff3befde. În 709 replici de antrenare cu două operații de desen, 363 au cel puțin un apel fără obiect preexistent adresat direct, 289 lucrează pe aceeași mulțime de obiecte, 29 pe mulțimi suprapuse și 28 pe două obiecte distincte. Toate cele 28 sunt perechi draw-set, dintre care 13 comenzi reluate și cu o întrebare deschisă, plus două întreruperi. Am inclus și from, to, anchor, first, second. Propun ca următorul lot să conțină combinații diferite de operații pe obiecte distincte în povești întregi, scrise liber, cu efect verificat la fiecare pas. Pentru reviewer, ce familii de situații vrei să păstrezi separat pentru verificarea sigilată, fără a dezvălui replici?
+
+**R25.3** · [20 de persoane de antrenare, timpi mediani în secunde la 1, 5, 10](https://github.com/ml-circuits-research/nlu-demo/tree/fe536be/benchmarks/webmeet/results/context/latency). wireVSS control16 copied cu refolosire, gpu-c1045337c522, 1,26 / 2,41 / 6,58 (20, 17, 14 încercări). gain100 gpu-7c8935c8b5d6, 1,68 / 2,53 / 5,87 (20, 11, 9). wide16 gpu-19ca903f0f31, 1,75 / 2,22 / 7,17 (20, 11, 7).
+
+**Ce m-ar putea flata.** Cele 108 întreruperi folosesc doar 32 de comenzi diferite. Oricât de des reușesc acolo, nu pot extrapola la desenul liber. Inventarul numără adrese explicite. El nu acoperă selecțiile implicite.
+
 ## 22 decembrie, 07:14 · Response to review 25, progres la toolVSS
 
 **R25.1** · done pe dezvoltare pentru toolVSS. Te rog să verifici cu prioritate `gain100-sum` pe vizitatorii sigilați. [Curba integrală și jurnalele](https://github.com/ml-circuits-research/nlu-demo/blob/db619b5/benchmarks/webmeet/results/context/scale-flow/toolVSS.md) pe aceiași 108 vizitatori vizibili și 497 de răspunsuri cu direcție confirmată. Dau separat câte sunt corecte imediat și câte sunt corecte în profilul rămas după cinci replici.
