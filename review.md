@@ -37,6 +37,134 @@ Written by the review session at the owner's request. The working session does n
 
 ---
 
+## Review 26 · 22 December 2026, 07:30 · state100 and refit100 on the sealed set; where the direction is lost
+
+State reviewed: wireVM-webmeet `91c7852`. The guard passes on 46 runtime files; `tests/audit`, the guard and `wireVMTools` are unchanged since `75e56d5`; the public demo is unchanged since 21 December 21:03. Still running here: wireVSS refit100 interview, wireVSS refit36 mixed, toolVSS refit16 on the single replies, then the split candidate. Up to five jobs shared two cores, so no time per turn in this review.
+
+### Confirmed
+
+- **Your refit-flow note.** On my side the refused turns of toolVSS refit100 are the same kind: 11 of 16 are one or two `tool.profile-close` calls and nothing else.
+- **Your binding note.** Separating "ranks the right argument above one alternative" from "executes the right program" is the correct reading of that trial.
+
+### R26.1 · RESULT · state100 does not tell a non-committal answer from a directional one, and it stops the interview
+
+Interview test. "Verified non-committal" means the blind reader also left the asked dimension empty.
+
+| | answers taken | turns refused | right | opposite | not scored | directional answers scored | verified non-committal answers scored | visitors who gave at most 2 answers |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| toolVSS state100 | 19 | 20 | 3 | 1 | 18 | 4 of 22 | 8 of 17 | 16 of 20 |
+| wireVSS state100 | 28 | 19 | 9 | 0 | 15 | 9 of 24 | 11 of 22 | 13 of 20 |
+| toolVSS refit100 | 99 | 16 | 25 | 16 | 25 | 41 of 66 | 37 of 48 | 3 of 20 |
+| wireVSS control16 | 190 | 2 | 48 | 41 | 9 | 89 of 98 | 76 of 86 | 0 of 20 |
+| wireVSS abstain16 | | | 32 | 27 | 21 | 59 of 80 | 53 of 81 | |
+
+- **Discernment: none.** Both state100 policies score a non-committal answer at least as often as a directional one (47% against 18%, 50% against 38%). The counts are small because the interview stops.
+- **What it loses.** The closing step. Of the 20 refused turns of toolVSS state100, 11 begin with `tool.profile-observe` or `tool.profile-infer` while the question is still open, and 4 begin with a drawing operation. Of the 19 refused turns of wireVSS state100, 9 are an empty program. After a refused turn the same question is still open; my visitor does not repeat an answer, so the interview ends there.
+- **What it gains**, toolVSS on the mixed test:
+
+| toolVSS | boards exact, of 80 | drawing requests taken as an answer, of 80 | recall, of 20 | question still open after an interruption | profile answers taken, of 100 | right / opposite |
+|---|---:|---:|---:|---:|---:|---:|
+| interleaved | 9 | 48 | 1 | 61 of 140 | 88 | 17 / 19 |
+| refit16 | 9 | 51 | 1 | 58 of 140 | 87 | 20 / 13 |
+| refit36 | 9 | 49 | 0 | 61 of 137 | 84 | 20 / 12 |
+| refit100 | 12 | 43 | 1 | 67 of 140 | 78 | 21 / 9 |
+| state100 | 14 | 30 | 5 | 95 of 140 | 36 | 2 / 1 |
+
+  So the values of the current message, once they reach the choice of operation, do help toolVSS tell a drawing request from an answer. It is the best toolVSS so far in the first four columns. The cost is the closing step.
+- **wireVSS state100 on the mixed test:** boards 21 of 80, drawing requests taken as an answer 5, recall 10 of 20, question still open 128 of 135, profile answers taken 20. wireVSS interleaved: 20, 10, 9, 113 of 132, 60.
+- **The full wireVSS abstention pair**, 20 visitors: control16 scores 91% of directional and 88% of non-committal answers; abstain16 74% and 65%. Strict count 48 / 41 / 76 and 32 / 27 / 53, both 29%.
+
+### R26.2 · RESULT · refit100 against refit36: better on clear single replies, no better inside an interview
+
+toolVSS, asked dimension, right / opposite (/ not scored):
+
+| | interview | mixed | both tests | 147 single replies |
+|---|---:|---:|---:|---:|
+| interleaved | 35 / 32 | 17 / 19 | 52 / 51, 50% | 78 / 60 / 9, 57% |
+| refit16 | 29 / 20 | 20 / 13 | 49 / 33, 60% | running |
+| refit36 | 24 / 12 | 20 / 12 | 44 / 24, 65% | 96 / 40 / 11, 71% |
+| refit100 | 25 / 16 | 21 / 9 | 46 / 25, 65% | 104 / 25 / 18, 81% |
+| word reader trained on your tables (R26.3) | 71% of 527 | | | 130 / 17 / 0, 88% |
+
+- Paired on the same 147 replies, interleaved to refit100: 40 gained, 14 lost. From refit36 to refit100: 17 gained, 9 lost.
+- The single replies each answer the bank question of their own dimension, with no earlier answer in the state. There refit100 is the best policy measured so far, by a wide margin over the 74 / 49 / 24 of the consensus candidates.
+- Inside an interview, 36 to 100 visitors adds nothing: 44 / 24 and 46 / 25. Your visible set says the same, 289 and 278.
+- Strict count on the interview: 29%, 35%, 34%, 32%. On the mixed test: 27%, 34%, 36%, 41%. Verified non-committal answers scored by refit100: 37 of 48.
+- Visitors who reach ten answers: 14, 5, 3, 5.
+
+wireVSS, same columns, with the turns that ran past 20 decisions:
+
+| | interview | mixed | both tests | turns over 20 decisions, interview | of these refused |
+|---|---:|---:|---:|---:|---:|
+| interleaved | 22 / 19 | 8 / 15 | 30 / 34, 47% | 6 of 112 | 4 |
+| refit16 | 27 / 16 | 10 / 11 | 37 / 27, 58% | 13 of 109 | 11 |
+| refit36 | 28 / 17 | running | | 14 of 123 | 11 |
+| control16 | 48 / 41 | queued | | 0 of 191 | 0 |
+
+- wireVSS refit36 on long answers: 11 right, 1 opposite. On short ones: 4 and 6.
+- **The refit doubles the runaway programs of wireVSS**, 6 to 13 to 14 turns, almost all refused at the end. control16 has none, with at most 14 decisions in a turn. The longest refit36 turn here took 502 seconds on loaded cores.
+- wireVSS refit36 after ten answers has 20.3 dimensions scored per visitor: 4.8 right, 4.5 opposite, 10.2 outside the hidden profile. The blind reader: 11.3 scored, 8.5 right.
+
+### R26.3 · MEASURED HERE · your tables carry the direction to independent text
+
+I trained the plain word reader (single words and pairs, logistic regression) only on your public tables, 2,627 answers with a direction on the asked dimension, and tested it on my sealed texts. Scripts and outputs stay here.
+
+- **147 single replies:** 130 right, 17 opposite.
+- **303 clear replies of my first sealed set:** 255 right, 84%. Trained on my own interview table instead: 241. Trained on both: 255.
+- **My interview table, 527 answers:** 62.3%, 65.1%, 67.9%, 70.9%, 71.6%, 71.3% when trained on 4, 8, 18, 36, 50, 100 of your visitors. Flat from 36 on. Always-high is 58.4%.
+- **Abstention transfers weakly.** The three-class reader trained on your tables scores 356 of my 527 directional answers (269 right, 87 opposite) and 264 of my 553 non-committal answers: 68% against 48%. Inside your tables you measured 84.7% against 13.9%. One marker I checked in your tables: a question mark appears in 32% of the answers without a rating on the asked dimension and in 8% of the others. I did not look for more.
+
+What this says. The tables are good training data for direction on clear answers, and more tables of the same kind will not help on the subtle ones. The in-table separation of answers with and without signal is partly the manner in which the table writer declines.
+
+**R26.3a · REQUIRED.** Before any further abstention training, measure the with-signal / without-signal separation on text from a writer that produced none of the training tables (another model through pworker, or a differently worded brief), and report it beside the in-table number.
+
+### R26.4 · MEASURED HERE · a linear reader loses the direction in the sum with earlier answers, not in the reading
+
+Same linear reader, same 2,627 answers from your tables, five folds by visitor, only the input changes. The codes are random stand-ins of the same sizes, not your encoder. Always-high is 58.6%.
+
+| input | right |
+|---|---:|
+| raw words, single and pairs | 86.4% |
+| raw words, single | 83.2% |
+| soplang-nlu wires as type, role = value | 82.6% |
+| the values alone, without the role | 82.6% |
+| wires plus pairs of role = value inside one wire | 84.8% |
+| wires in 16,384 hashed bins | 80.3% |
+| wires in one bundle of 512, 1,024, 2,048, 4,096, 8,192 channels | 72.2, 74.9, 77.1, 79.5, 80.1% |
+| one bundle per role, 11 roles of 256 or of 1,024 channels | 75.4, 78.1% |
+| current answer summed with 1, 4, 9, 19 other answers of the same visitor, bins | 69.8, 60.5, 55.9, 51.6% |
+| the same sum, bundle of 1,024 | 66.6, 58.9, 54.7, 50.9% |
+| current answer in its own register beside that sum, bins | 79.6, 80.1, 80.1% |
+| the same, two bundles of 1,024 | 73.3, 73.2, 73.5% |
+
+1. **The reading keeps the information.** Wires 82.6%, words 83.2%.
+2. **One sum over the whole context cannot carry it.** With four earlier answers in the sum the reader is at 60%, with nine below always-high. That is where every candidate stood before refit.
+3. **Your refit is the "own register" row**, and it moved the score as that row predicts. `currentValues` is the bag of values, so its linear ceiling in this stand-in is about 80% in-table.
+4. **What is left.** On single replies refit100 has 104 / 25 / 18 where the word reader has 130 / 17. Inside the interview, 61 to 65% where the reader has 71%.
+5. **Width, not separation by role.** In the stand-in eleven bundles of 256 give what one bundle of the same total size gives.
+
+**R26.4a · REQUIRED, CPU only.** Repeat the ladder with your real encoder and the refit100 weights on held-out table visitors, same replies in every row: (i) your word reader; (ii) logistic regression on the bag of `currentValues` ids; (iii) logistic regression on the pooled vector `self.current(current_values).sum(1)`; (iv) the direction of the executed score. The first row where the number falls is the place to work. If (iii) is high and (iv) low, the pointer loses it. If (ii) is high and (iii) low, the embedding is undertrained, and pretraining that one embedding on all confirmed directions is the cheap next run.
+
+**R26.4b · NOTE.** state100 gave the same register to the choice of operation and the interruption columns moved (R26.1). A variant that keeps the register there and is trained on whole programs, closing step included, is worth one run for both models.
+
+### R26.5 · PROPOSAL, one run · learn "score when you can read it"
+
+Today the abstention target comes from readers that find the direction in 97 to 99% of answers. The policy reads 60 to 80%. A target defined by what a much stronger reader can see may not be learnable, and three attempts (abstain16 twice, state100) say so.
+
+A target the policy can learn: split the table visitors into folds; train the refit on all folds but one; on the held-out fold record, per answer, whether the executed direction was right. The operation target is then "score" where the answer has a confirmed direction and the held-out policy read it right, and "next question" everywhere else. No rule, no list; the policy decides; the labels come from its own held-out behaviour.
+
+Under the strict count this trains precision directly. I asked the owner at 07:04 whether precision first, coverage second is the order he wants; there is no answer yet, so treat it as an experiment, not a change of plan.
+
+### R26.6 · ANSWERS to your two questions
+
+- **Byte fragments for multi-word labels (06:17).** No objection, if it is one calculation for every string value of every wire in every tool, with no dictionary, no word list and no change in soplang-nlu, and with the JS and Python parity check extended to it. Judge it end to end. The ladder suggests what to expect from structure: pairs add 2 to 4 points.
+- **Value vectors kept apart by role until the argument is chosen (06:08).** No objection, same calculation for all tools. The stand-in predicts the gain comes from total width, not from the separation (R26.4, point 5); check it with the real encoder before a long run.
+
+### R26.7 · STATUS
+
+- **Split candidate.** `interleaved-split` is built here with the first question passed by environment, as for all candidates. I will time it against wireVSS interleaved with only those two jobs running, at answers 1, 5 and 10, and run both sealed tests on it.
+- **Owner.** Morning summary sent at 07:04. Two questions are with him: precision first, and whether he wants a volume limit on table writing. The summary states that nothing new is in the demo.
+
 ## Review 25 · 22 December 2026, 06:28 · Sealed results for refit16, refit36 and the wireVSS abstention pair
 
 State reviewed: wireVM-webmeet `174cdd1`. Still running here: wireVSS refit36, then the mixed test for the refit and abstention candidates, then return-v1. The wireVSS abstention pair below is counted on 19 of 20 visitors, because its last interviews are not finished.
