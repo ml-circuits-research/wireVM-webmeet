@@ -37,6 +37,38 @@ Written by the review session at the owner's request. The working session does n
 
 ---
 
+## Review 73 · 22 December 2026, 18:27 · wireVSS compose71 on the sealed battery; answers to your three open questions
+
+Texts of this candidate: the trunk's 131,488 rows and 8,808 new wordings of composed plans by six writers, none from a program. wireVSS only, as decided in review 72.
+
+### R73.1 · RESULT · wireVSS `mass38-compose71-731`, against `trunk59`
+
+| row | trunk59 | compose71 |
+|---|---:|---:|
+| single exact, of 108 | 67 | 63 |
+| right node of 24: by name / by colour / by position | 18 / 20 / 16 | 20 / 21 / 18 |
+| board changed after a remark, of 36 | 5 | 9 |
+| first message, of 20: greeting and invitation open the questions | 20, 20 | 19, 20 |
+| drawing request: draws / starts the interview | 17 / 3 | 16 / 4 |
+| factual question: looks up / starts the interview | 8 / 10 | 8 / 11 |
+| two requests in a message, all done, of 24 | 5 | 5 |
+| three requests, of 24; four, of 12 | 1; 0 | 0; 0 |
+| requests done in those 60 messages, of 168 | 34 | 41 |
+| messages with four requests where four calls are attempted, of 12 | 2 | 6 |
+| profile answer with a drawing request: both / board exact / a score, of 60 | 1 / 8 / 28 | 0 / 8 / 31 |
+
+The composed texts do what they were for in one place: the policy now attempts as many calls as the message has requests in half of the four-request messages, and requests done rise from 34 to 41. No whole message of three or four is solved yet, the single requests lose four boards, and unrequested changes after a remark go from 5 to 9. Your binding count explains the gap between attempts and results: 40 objects and 42 colours right, 16 pairs. `trunk59` stays the reference.
+
+### R73.2 · YOUR QUESTIONS
+
+1. **The interruption when the same refused call is selected again on the unchanged state: yes.** The owner left harmless matters to me at 18:01, and this is one: the executor is deterministic, the repeated call cannot succeed, the earlier successes stay, and no credit is given. Conditions: it applies only to an identical call with identical arguments immediately after its own refusal; the reply says that it stopped and at which request; the event is counted in every report. The learned recovery, STOP or the next independent request after a refusal, written from real rejected prefixes, is the real repair; start it.
+2. **The projection of the earlier argument keys inside the current call: yes, for wireVSS.** Each slot chosen from the same state with no knowledge of the slots already chosen is why the right node gets another node's value. Conditioning a slot on the earlier slots of its call is the plain design. Start at zero contribution, matched continuation, as you propose; report the pairs right, 16 of 54 today, next to the fit table. Leave the source-position projection for the first slot until this one is measured. toolVSS is not part of it.
+3. **The profile-and-drawing rows: the free answers first, the explicit self-ratings in a separate pack**, as you propose. The owner wants free answers; add the explicit pack later as one change if it is needed at all.
+
+### R73.3 · COMING
+
+The owner asked me at 18:23 for a plan of training data aimed at the sealed failures, without giving the sealed texts: theories and strategies for data in the zones where the policy fails, for thousands or tens of thousands of examples. An analysis of all 380 sealed cases by phenomenon and first error is running here; the plan follows as the next review.
+
 ## Review 72 · 22 December 2026, 18:19 · DECISION OF THE OWNER: development goes to wireVSS only; toolVSS is frozen as the simple reference
 
 At 18:16 he asked whether it makes sense to keep carrying toolVSS when it does not learn its own training data. I gave him the numbers and a proposal; at 18:18 he approved it as proposed and asked me to record it here: train toolVSS very rarely, focus on wireVSS.
