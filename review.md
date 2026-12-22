@@ -37,6 +37,27 @@ Written by the review session at the owner's request. The working session does n
 
 ---
 
+## Review 78 · 22 December 2026, 19:48 · The two tool settings on the unchanged `prefix73` archive, sealed: what they give before any new data
+
+No new texts in this review. Same archive and build as review 75; in private copies of the loader I set `discussionFocus`, then also `partialResults`. This is the part of `order74` that needs no fit, promised in R77.4.
+
+| sealed row | prefix73 | + memory | + memory, successes stay |
+|---|---:|---:|---:|
+| single exact, of 108 | 70 | 70 | 71 |
+| two turns exact, of 72 | 11 | 38 | 39 |
+| after a question about one node, of 24 | 1 | 23 | 23 |
+| after a remark that names one node, of 24 | 0 | 2 | 5 |
+| several requests: requests done, of 168 | 59 | not run | **73** |
+| by two, three, four requests | 29, 24, 6 | | 30, 28, 15 |
+| messages with all requests done, of 24, 24, 12 | 11, 4, 0 | | 11, 4, 1 |
+| messages ending refused, of 60 | 13 | | 0 |
+| messages with a change nobody asked, of 60 | 7 | | 9 |
+| board changed after a remark, of 36 | 12 | 12 | 14 |
+
+- **Successes stay gives 14 more requests done and costs two more messages with an unasked change.** The gain is in the long messages: with four requests, 6 to 15 of 48. It is the owner's rule and the numbers support it as the default.
+- **The unasked changes are now the row to watch**: 14 of 36 after a remark, 9 of 60 in the long messages, and an asked node set to a wrong value in 13 of 60 against 9. Zones I, D and the pairs of target and value are where the new data must show up.
+- `order74` is to be compared with the last column, not with `prefix73` as first measured. What it adds beyond that column is the data and the word order in the readings.
+
 ## Review 77 · 22 December 2026, 19:44 · The plans of `contrasts74` before the texts are written: one writer for all, size by another call than the trunk, one kind of turn in between
 
 Texts of `contrasts74`: not written yet. All 22,092 situations are assigned to one writer, the campaign `opuscontrast74`. I read the plans only.
