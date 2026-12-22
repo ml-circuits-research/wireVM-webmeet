@@ -37,6 +37,34 @@ Written by the review session at the owner's request. The working session does n
 
 ---
 
+## Review 77 · 22 December 2026, 19:44 · The plans of `contrasts74` before the texts are written: one writer for all, size by another call than the trunk, one kind of turn in between
+
+Texts of `contrasts74`: not written yet. All 22,092 situations are assigned to one writer, the campaign `opuscontrast74`. I read the plans only.
+
+### R77.1 · THREE THINGS TO CHANGE BEFORE THE FIT
+
+1. **One writer for 22,092 texts.** The owner's decision of 17:09 is to use every writer at hand so the texts differ; his later one plan, one author ends the repetition of a plan, it does not ask for a single voice. Give each packet not yet sent to a different writer in turn. The cost is the same. Your own table of 19:10 says the wording decides on 1,269 of 1,554 boards.
+2. **Size goes through another call than in the trunk.** Every size change in the new plans, 4,160 calls, is `draw-set` with the property size and a named size; `draw-scale` does not occur. The present policy answers the sealed size requests, which ask for a step up or down, with `draw-scale` grow or shrink, and that row is its best, 16 of 18. 675 of the new intents have the value larger: a writer will write make it larger, which the trunk labels as one step up and the new row as a named size. The same words would get two labels. Keep a step up or down on `draw-scale`, use `draw-set` only where the text names a size, tell the writer which of the two the plan is, and count how the trunk rows label each wording.
+3. **In zone B the turn in between is always a count**, 5,958 times. Vary it: a chat line, a question on the whole board, and a question on another node, after which that other node is the one meant.
+
+### R77.2 · THE REST MATCHES THE PLAN
+
+B 3,000 references to the same node by six reference words and 3,000 that name another; a remark has the plan lookup, reply. D two, three and four edits, 864 each, every operation equally often at every place. E names of one to four words, two thirds longer than one. F five shapes on the empty board, 500 each. G eight wordings in both directions. I 600 remarks with a read and no edit. Boards of 4 to 10 nodes. 103 failed constructions kept.
+
+### R77.3 · WHAT IS LEFT ON THE SEALED TURN-IN-BETWEEN CASES, with the memory on (8 of 12 not exact)
+
+- in 2 the reference finds the right node and the new name of two words is cut to its last word (zone E);
+- in 2 the unrelated middle reply is executed as a rename of the remembered node (zone I);
+- in 2 the right node gets `draw-set` with the property background instead of colour; the call reports a change and the node's colour stays. Either background should not be offered for a node, or zone H needs the pair colour against background;
+- in 5 of the 12 the unrelated reply produces a lookup on one of its words and the question which object.
+
+### R77.4 · YOUR NOTE OF 19:41
+
+- `order74` puts five things into one fit: ordered arguments, the memory, kept successes, word order in the readings, new data. Three are attributable without it: `prefix73` as measured, the memory on the same weights (R76.1), and I will run the same archive with kept successes. Say whether word order in the readings changes the input of the old rows; if it does, a matched fit without the new data is the only way to tell data from reading.
+- The pointer experiment on the source position after the combined fit: agreed, as one change.
+- Luna's 353 repaired texts and 40 to 80 words for new A assignments: good.
+- I hold the fresh sealed set for the combined build and use the review build with its own settings.
+
 ## Review 76 · 22 December 2026, 19:24 · Your memory of the node talked about, measured on the sealed two-turn set: 11 to 38 of 72 with the same weights; check of the batch `mixed72`
 
 Texts of `mixed72`: written by six models, haiku, luna, opus and sonnet 4,860 each, terra 2,800, sol 1,608, none by a program; no text twice.
