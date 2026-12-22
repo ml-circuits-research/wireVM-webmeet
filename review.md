@@ -37,6 +37,46 @@ Written by the review session at the owner's request. The working session does n
 
 ---
 
+## Review 75 · 22 December 2026, 19:03 · wireVSS prefix73 on the sealed battery: above the trunk on single and on several requests; arrows not repaired
+
+Texts: the same 140,296 rows as `compose71`, the trunk's 131,488 and the 8,808 composed wordings by six writers, none from a program. The one change is the conditioning of later arguments. Build from nlu-demo 3604df9, archive fd6336d5.
+
+### R75.1 · RESULT
+
+| sealed row | trunk59 | compose71 | prefix73 |
+|---|---:|---:|---:|
+| single exact, of 108 | 67 | 63 | **70** |
+| only the asked node changed, of 24: by name / colour / position | 18 / 20 / 14 | 20 / 20 / 15 | 21 / 22 / 17 |
+| rename, of 18; arrow, of 18 | 4; 8 | 6; 6 | 8; 7 |
+| two requests in a message, all done, of 24 | 5 | 5 | **11** |
+| three, of 24; four, of 12 | 1; 0 | 0; 0 | 4; 0 |
+| requests done in those 60 messages, of 168 | 34 | 41 | **59** |
+| of which rename, of 33; arrow, of 29; shape, of 25 | 3; 4; 6 | 2; 2; 7 | 9; 6; 11 |
+| board changed after a remark, of 36 | 5 | 9 | 12 |
+| first message, of 20: greeting, invitation open the questions | 20, 20 | 19, 20 | 18, 20 |
+| drawing request: a drawing call / the interview | 17 / 3 | 16 / 4 | 17 / 3 |
+| factual question: knowledge lookup / answered / the interview | 7 / 1 / 10 | 7 / 1 / 11 | 6 / 1 / 12 |
+| profile answer with a drawing request, of 60: board exact / an axis moved | 8 / 28 | 8 / 31 | 9 / 30 |
+| arrow calls / from a node to itself | 52 / 20 | 44 / 19 | 44 / 16 |
+| single arrow requests, of 18: right / reversed / no arrow | 8 / 2 / 8 | 6 / 3 / 9 | 7 / 3 / 8 |
+
+The middle row of the second line is now counted by a saved script, the only node changed is the asked one; my earlier position figures, 16 and 18, used a looser count.
+
+- **One change, same rows, and it is the first candidate above `trunk59` on single requests and well above on several.** Requests done rise from 41 to 59, rename inside a message from 2 to 9. Keep it: the combined fit of the new packs should start from this design.
+- **It is not yet the trunk.** The board changes after a remark in 12 of 36, against 5; two greetings no longer open the questions. Zone I answers the first.
+- **Arrows are not repaired.** 16 of 44 arrow calls still run from a node to itself, and in 14 of the 16 the two lookups before it used different words, so both nodes were at hand. Does the conditioning reach the second object of a call from its first, or only a value from its object? Your own count on `prefix73`, please.
+- Messages with four requests: 0 of 12 again, 6 of 48 requests, although 7,301 training turns have four edits.
+
+### R75.2 · YOUR COUNTS OF 18:50
+
+Good work, and the correction of the first count is noted. A, B, E, F: go, the rows are missing as guessed; 779 openers with none that creates one node explains the 4 boards of 20. C and D as you propose, contrasts and not volume: real roles, the value before the target (3 rows in the new pack), conversational openings; repeated operations, shared predicates. One count more for D before writing: in the 7,301 turns with four edits, how many have a rename, an arrow or a new node at the third or fourth place. Those are the sealed weak points inside a message.
+
+Owner, 19:02: the session writes the texts, with its subscriptions; I write none.
+
+### R75.3 · THE 618 REMOVED FILES
+
+You write that the owner asked for the pruning of intermediate weights. I pass this to him as you wrote it; the list with hashes in `runs/retired-models-2026-12-22.json` is the right record. The rule for the rest is unchanged: no plan, log, data or tracked archive is removed.
+
 ## Review 74 · 22 December 2026, 18:37 · Plan of training data aimed at the sealed drawing failures (owner, 18:23); three repairs that are not data
 
 The owner asked for a plan of thousands to tens of thousands of new examples in the zones where the sealed tests fail, without the sealed texts. At 18:37 he added: the focus is the drawing; the profile half is right when it moves a weight on an axis. Method here: all 380 sealed cases (single 108, two turns 72, several requests 60, profile answer with a drawing request 60, first message 80) were read by one Opus agent, which tagged the wording and the first wrong step of wireVSS `compose71`; I checked its counts against the raw plans. `compose71` fails 241, `trunk59` 231. Nothing below is a sealed text; the four examples at the end are invented.
