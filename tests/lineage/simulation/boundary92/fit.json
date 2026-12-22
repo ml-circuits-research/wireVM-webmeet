@@ -1,0 +1,387 @@
+{
+  "method": "41f25b61aed369de87dbb6a2646f96c0c32d2c91daa0134024f1f3ce49a84e8a",
+  "registration": "c2b16a5203b028dd84d3ef7e3d827c855b3b9e219b0e9311eb30441009173b5a",
+  "inputs": "a78ada291ea89591693049d09127bb4a4b4eed39f077cd69588891eb8a9b55ca",
+  "training": 59120,
+  "internal": 13547,
+  "seed": 731,
+  "passes": 16,
+  "batch": 1024,
+  "alwaysSplit": {
+    "n": 13547,
+    "exactMessages": 6492,
+    "messages": 7705,
+    "correct": 12184,
+    "missed": 0,
+    "extra": 1363,
+    "correctSplit": 12184,
+    "correctKeep": 0
+  },
+  "reports": {
+    "linear": {
+      "hidden": 0,
+      "curve": [
+        {
+          "n": 13547,
+          "exactMessages": 6628,
+          "messages": 7705,
+          "familyLoss": 0.3983039855957031,
+          "correct": 11933,
+          "missed": 1526,
+          "extra": 88,
+          "correctSplit": 10658,
+          "correctKeep": 1275
+        },
+        {
+          "n": 13547,
+          "exactMessages": 6648,
+          "messages": 7705,
+          "familyLoss": 0.3455830514431,
+          "correct": 12081,
+          "missed": 1379,
+          "extra": 87,
+          "correctSplit": 10805,
+          "correctKeep": 1276
+        },
+        {
+          "n": 13547,
+          "exactMessages": 6649,
+          "messages": 7705,
+          "familyLoss": 0.31767767667770386,
+          "correct": 12176,
+          "missed": 1282,
+          "extra": 89,
+          "correctSplit": 10902,
+          "correctKeep": 1274
+        },
+        {
+          "n": 13547,
+          "exactMessages": 6635,
+          "messages": 7705,
+          "familyLoss": 0.30128371715545654,
+          "correct": 12227,
+          "missed": 1235,
+          "extra": 85,
+          "correctSplit": 10949,
+          "correctKeep": 1278
+        },
+        {
+          "n": 13547,
+          "exactMessages": 6740,
+          "messages": 7705,
+          "familyLoss": 0.2933710217475891,
+          "correct": 12430,
+          "missed": 1002,
+          "extra": 115,
+          "correctSplit": 11182,
+          "correctKeep": 1248
+        },
+        {
+          "n": 13547,
+          "exactMessages": 6713,
+          "messages": 7705,
+          "familyLoss": 0.2837028205394745,
+          "correct": 12392,
+          "missed": 1053,
+          "extra": 102,
+          "correctSplit": 11131,
+          "correctKeep": 1261
+        },
+        {
+          "n": 13547,
+          "exactMessages": 6704,
+          "messages": 7705,
+          "familyLoss": 0.27744096517562866,
+          "correct": 12392,
+          "missed": 1052,
+          "extra": 103,
+          "correctSplit": 11132,
+          "correctKeep": 1260
+        },
+        {
+          "n": 13547,
+          "exactMessages": 6717,
+          "messages": 7705,
+          "familyLoss": 0.2736290693283081,
+          "correct": 12427,
+          "missed": 1009,
+          "extra": 111,
+          "correctSplit": 11175,
+          "correctKeep": 1252
+        },
+        {
+          "n": 13547,
+          "exactMessages": 6717,
+          "messages": 7705,
+          "familyLoss": 0.2702869176864624,
+          "correct": 12419,
+          "missed": 1024,
+          "extra": 104,
+          "correctSplit": 11160,
+          "correctKeep": 1259
+        },
+        {
+          "n": 13547,
+          "exactMessages": 6744,
+          "messages": 7705,
+          "familyLoss": 0.267480731010437,
+          "correct": 12465,
+          "missed": 969,
+          "extra": 113,
+          "correctSplit": 11215,
+          "correctKeep": 1250
+        },
+        {
+          "n": 13547,
+          "exactMessages": 6711,
+          "messages": 7705,
+          "familyLoss": 0.2650205194950104,
+          "correct": 12417,
+          "missed": 1027,
+          "extra": 103,
+          "correctSplit": 11157,
+          "correctKeep": 1260
+        },
+        {
+          "n": 13547,
+          "exactMessages": 6720,
+          "messages": 7705,
+          "familyLoss": 0.26324981451034546,
+          "correct": 12442,
+          "missed": 998,
+          "extra": 107,
+          "correctSplit": 11186,
+          "correctKeep": 1256
+        },
+        {
+          "n": 13547,
+          "exactMessages": 6726,
+          "messages": 7705,
+          "familyLoss": 0.2610689103603363,
+          "correct": 12453,
+          "missed": 984,
+          "extra": 110,
+          "correctSplit": 11200,
+          "correctKeep": 1253
+        },
+        {
+          "n": 13547,
+          "exactMessages": 6790,
+          "messages": 7705,
+          "familyLoss": 0.2616986632347107,
+          "correct": 12530,
+          "missed": 901,
+          "extra": 116,
+          "correctSplit": 11283,
+          "correctKeep": 1247
+        },
+        {
+          "n": 13547,
+          "exactMessages": 6747,
+          "messages": 7705,
+          "familyLoss": 0.25915974378585815,
+          "correct": 12475,
+          "missed": 965,
+          "extra": 107,
+          "correctSplit": 11219,
+          "correctKeep": 1256
+        },
+        {
+          "n": 13547,
+          "exactMessages": 6824,
+          "messages": 7705,
+          "familyLoss": 0.2621380388736725,
+          "correct": 12579,
+          "missed": 835,
+          "extra": 133,
+          "correctSplit": 11349,
+          "correctKeep": 1230
+        }
+      ]
+    },
+    "tanh": {
+      "hidden": 24,
+      "curve": [
+        {
+          "n": 13547,
+          "exactMessages": 6757,
+          "messages": 7705,
+          "familyLoss": 0.304772287607193,
+          "correct": 12470,
+          "missed": 935,
+          "extra": 142,
+          "correctSplit": 11249,
+          "correctKeep": 1221
+        },
+        {
+          "n": 13547,
+          "exactMessages": 6691,
+          "messages": 7705,
+          "familyLoss": 0.26732879877090454,
+          "correct": 12397,
+          "missed": 1054,
+          "extra": 96,
+          "correctSplit": 11130,
+          "correctKeep": 1267
+        },
+        {
+          "n": 13547,
+          "exactMessages": 6682,
+          "messages": 7705,
+          "familyLoss": 0.25714111328125,
+          "correct": 12408,
+          "missed": 1039,
+          "extra": 100,
+          "correctSplit": 11145,
+          "correctKeep": 1263
+        },
+        {
+          "n": 13547,
+          "exactMessages": 6521,
+          "messages": 7705,
+          "familyLoss": 0.2717996835708618,
+          "correct": 12191,
+          "missed": 1291,
+          "extra": 65,
+          "correctSplit": 10893,
+          "correctKeep": 1298
+        },
+        {
+          "n": 13547,
+          "exactMessages": 6785,
+          "messages": 7705,
+          "familyLoss": 0.245975062251091,
+          "correct": 12536,
+          "missed": 905,
+          "extra": 106,
+          "correctSplit": 11279,
+          "correctKeep": 1257
+        },
+        {
+          "n": 13547,
+          "exactMessages": 6772,
+          "messages": 7705,
+          "familyLoss": 0.23650240898132324,
+          "correct": 12521,
+          "missed": 925,
+          "extra": 101,
+          "correctSplit": 11259,
+          "correctKeep": 1262
+        },
+        {
+          "n": 13547,
+          "exactMessages": 6837,
+          "messages": 7705,
+          "familyLoss": 0.22789408266544342,
+          "correct": 12598,
+          "missed": 844,
+          "extra": 105,
+          "correctSplit": 11340,
+          "correctKeep": 1258
+        },
+        {
+          "n": 13547,
+          "exactMessages": 6971,
+          "messages": 7705,
+          "familyLoss": 0.24926696717739105,
+          "correct": 12765,
+          "missed": 612,
+          "extra": 170,
+          "correctSplit": 11572,
+          "correctKeep": 1193
+        },
+        {
+          "n": 13547,
+          "exactMessages": 6796,
+          "messages": 7705,
+          "familyLoss": 0.2155890166759491,
+          "correct": 12550,
+          "missed": 907,
+          "extra": 90,
+          "correctSplit": 11277,
+          "correctKeep": 1273
+        },
+        {
+          "n": 13547,
+          "exactMessages": 6810,
+          "messages": 7705,
+          "familyLoss": 0.20748619735240936,
+          "correct": 12578,
+          "missed": 877,
+          "extra": 92,
+          "correctSplit": 11307,
+          "correctKeep": 1271
+        },
+        {
+          "n": 13547,
+          "exactMessages": 6782,
+          "messages": 7705,
+          "familyLoss": 0.20603635907173157,
+          "correct": 12507,
+          "missed": 965,
+          "extra": 75,
+          "correctSplit": 11219,
+          "correctKeep": 1288
+        },
+        {
+          "n": 13547,
+          "exactMessages": 6692,
+          "messages": 7705,
+          "familyLoss": 0.21496812999248505,
+          "correct": 12376,
+          "missed": 1124,
+          "extra": 47,
+          "correctSplit": 11060,
+          "correctKeep": 1316
+        },
+        {
+          "n": 13547,
+          "exactMessages": 6988,
+          "messages": 7705,
+          "familyLoss": 0.19820474088191986,
+          "correct": 12775,
+          "missed": 663,
+          "extra": 109,
+          "correctSplit": 11521,
+          "correctKeep": 1254
+        },
+        {
+          "n": 13547,
+          "exactMessages": 6862,
+          "messages": 7705,
+          "familyLoss": 0.1928418129682541,
+          "correct": 12621,
+          "missed": 845,
+          "extra": 81,
+          "correctSplit": 11339,
+          "correctKeep": 1282
+        },
+        {
+          "n": 13547,
+          "exactMessages": 6916,
+          "messages": 7705,
+          "familyLoss": 0.1886870265007019,
+          "correct": 12696,
+          "missed": 772,
+          "extra": 79,
+          "correctSplit": 11412,
+          "correctKeep": 1284
+        },
+        {
+          "n": 13547,
+          "exactMessages": 7069,
+          "messages": 7705,
+          "familyLoss": 0.2006605863571167,
+          "correct": 12864,
+          "missed": 540,
+          "extra": 143,
+          "correctSplit": 11644,
+          "correctKeep": 1220
+        }
+      ]
+    }
+  },
+  "choice": "tanh",
+  "scores": "6e7faba76d341dfe113e43051337bacb66a33fc84e5a696f55a002c2e8e9ab5c",
+  "weights": "d16d359fa8569e2b86201633a0e8dcba3a66e1eb3d1d42e3d782c33843ee5dde"
+}

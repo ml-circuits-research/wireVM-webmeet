@@ -1,0 +1,513 @@
+{
+  "date": "2026-12-22",
+  "scope": "Visible development. Structural boundaries only. No new model outcomes.",
+  "sources": {
+    "schema": "85994c0dbe9b57d8d4b3da096c080dcd8e13cdabb51694201a9984f55205f71d",
+    "cases": {
+      "controls": {
+        "cases": "3714be080332a739b653b17823539f03568a69f93d1b9336278632a134531921",
+        "reader": {
+          "model": "23342f01014c631b3e9fc6275711ea44344f70e47f6b5e6bf7aa76facdc66f1c",
+          "bundle": "0ebcc5f74057f06b59b13b179a419dd2e52aab478b070652a4f1ce0e428cd93e"
+        },
+        "readings": "b44daf0da67cf4b335e1e5ae383a8a8d116d0c3d01ba3e9d585a009843b27073",
+        "weights": "8220e1b6ab3a43d53ee602a001b4609b36d30a99a1806f6cdaef1dc7b6671048",
+        "runner": "5b614477660445164a94b4aabfbf9cbe0250760972cafcf96883ce3f760c6dfb",
+        "grader": "a16ba44043a8a5b91d20756290090746ccd83d7127efbc6d1c5c23e96b3728b5",
+        "rules": [
+          "arrow",
+          "name",
+          "property",
+          "size"
+        ],
+        "raw": {
+          "whole": "27b48e58feee9b23f11d17b116391155db454e73073a679806bfc186c3a3f86f",
+          "circuits": "e8c518b96cd1f4d5e6fcadaac6d216c986c8aa1a1b86a2d04c36b123041a8a0f",
+          "oracle": "5092f95ee3cbc4e2ccd58af2ad47dc2c23e6c163a8577fd4c5d444b4424688eb"
+        }
+      },
+      "independent": {
+        "cases": "90e51e95f730c98a01740dc5de6f724fc1e048c6fb05db4f436dac3b373eadf5",
+        "reader": {
+          "model": "23342f01014c631b3e9fc6275711ea44344f70e47f6b5e6bf7aa76facdc66f1c",
+          "bundle": "0ebcc5f74057f06b59b13b179a419dd2e52aab478b070652a4f1ce0e428cd93e"
+        },
+        "readings": "6cee1650f96de98b85a580c5be3efbcc37c143b9d40f3d9047793ad627f5da01",
+        "weights": "8220e1b6ab3a43d53ee602a001b4609b36d30a99a1806f6cdaef1dc7b6671048",
+        "runner": "5b614477660445164a94b4aabfbf9cbe0250760972cafcf96883ce3f760c6dfb",
+        "grader": "a16ba44043a8a5b91d20756290090746ccd83d7127efbc6d1c5c23e96b3728b5",
+        "rules": [
+          "arrow",
+          "name",
+          "property",
+          "size"
+        ],
+        "raw": {
+          "whole": "eb9e975660a7d99e846f5db6122d74e7e671e620c5c45d7c6cef9f4524604882",
+          "circuits": "7f7ba7727d466d09e6ead6eb8c0812cf135bf52337dfe6cfa4baef9626a64dd8",
+          "oracle": "55d3222f24564103a2fe8f409d765d105c973a1b8a6a2d9485d2211c6e8d3af1"
+        }
+      },
+      "dependent": {
+        "cases": "9990d828ac1e85f98533756362053b0687292fdf582637b91cf805abd2105f5d",
+        "reader": {
+          "model": "23342f01014c631b3e9fc6275711ea44344f70e47f6b5e6bf7aa76facdc66f1c",
+          "bundle": "0ebcc5f74057f06b59b13b179a419dd2e52aab478b070652a4f1ce0e428cd93e"
+        },
+        "readings": "4f8d3002adc509d5e8736a8dff5167a736e266f86c03690bc1e4caf98030c5e0",
+        "weights": "8220e1b6ab3a43d53ee602a001b4609b36d30a99a1806f6cdaef1dc7b6671048",
+        "runner": "5b614477660445164a94b4aabfbf9cbe0250760972cafcf96883ce3f760c6dfb",
+        "grader": "a16ba44043a8a5b91d20756290090746ccd83d7127efbc6d1c5c23e96b3728b5",
+        "rules": [
+          "arrow",
+          "name",
+          "property",
+          "size"
+        ],
+        "raw": {
+          "whole": "f19592741fef5740b2323d699c60cabcd40e118ecd4c6ca4ae36eb21dff05d18",
+          "circuits": "95d0c2e5e8009bc81c896e99e0943fc8ad546c17971008a45dd8c93c5a9588da",
+          "oracle": "132aaab45e224fe2983000462286ef1427e889647694d069cc2602d19b772895"
+        }
+      }
+    },
+    "records": "701174e357ad9420c5c09e4db985c53894c768aa5bf43169319e4f5c4ab05320",
+    "baseline": "ec6155cf801cf923dc20c3e8032320eed6c515e318d3283f01cf6c727f9f3700",
+    "decoder": "c88d308ac56b110fcb08ac8983b3586184097eedc55e18f3004ab3a7b87c37d9",
+    "experiment": "12905b047f94281dcb4846de9bfd985aadfeb8eedde231996da4748b7ab55325",
+    "audit": "9a4e89ddddb93f3a1d42beacf1c8c72d60a2d83afb5e60e8564c328f34d66bb4"
+  },
+  "raw": "b7b8aeb900a1cdd673a4758dc6cbce646777f07dd37c74ee3bda370810f3c21f",
+  "suites": {
+    "independent": {
+      "messages": 100,
+      "requested": 192,
+      "prior": {
+        "cuts": 175,
+        "missed": 31,
+        "extra": 14,
+        "aligned": 69,
+        "missedReasons": {
+          "fewerThanTwoFinite": 18,
+          "joinedWires": 10,
+          "straddlingWire": 3
+        },
+        "crossingWires": {
+          "syntax.clause": 2,
+          "syntax.nominal": 2
+        },
+        "repeatedModifiersAndDiscourse": 0,
+        "wholeToCircuitsGains": 26,
+        "wholeToCircuitsLosses": 10
+      },
+      "remainingBoundaryFlags": {
+        "requested": 13,
+        "other": 12
+      },
+      "nominal92": {
+        "units": 285,
+        "changed": 8,
+        "recovered": 10,
+        "falseNew": 0,
+        "recoveredByFamily": {
+          "nominalComplement": 10
+        },
+        "falseByFamily": {},
+        "recoveredByReason": {
+          "fewerThanTwoFinite": 6,
+          "joinedWires": 4
+        },
+        "missed": 21,
+        "extra": 14,
+        "aligned": 75,
+        "alignmentGained": 6,
+        "alignmentLost": 0,
+        "lostIds": [],
+        "affected": [
+          "independent-057",
+          "independent-069",
+          "independent-079",
+          "independent-080",
+          "independent-087",
+          "independent-089",
+          "independent-096",
+          "independent-100"
+        ],
+        "falseCutIds": [],
+        "formerlySuccessfulAtRisk": [
+          "independent-089"
+        ]
+      },
+      "parallel92": {
+        "units": 293,
+        "changed": 15,
+        "recovered": 15,
+        "falseNew": 3,
+        "recoveredByFamily": {
+          "clauseRelation": 2,
+          "nominalComplement": 10,
+          "nominalRelation": 3
+        },
+        "falseByFamily": {
+          "clauseRelation": 2,
+          "nominalRelation": 1
+        },
+        "recoveredByReason": {
+          "fewerThanTwoFinite": 11,
+          "joinedWires": 4
+        },
+        "missed": 16,
+        "extra": 17,
+        "aligned": 74,
+        "alignmentGained": 7,
+        "alignmentLost": 2,
+        "lostIds": [
+          "independent-042",
+          "independent-046"
+        ],
+        "affected": [
+          "independent-020",
+          "independent-042",
+          "independent-046",
+          "independent-057",
+          "independent-062",
+          "independent-063",
+          "independent-064",
+          "independent-069",
+          "independent-079",
+          "independent-080",
+          "independent-081",
+          "independent-087",
+          "independent-089",
+          "independent-096",
+          "independent-100"
+        ],
+        "falseCutIds": [
+          "independent-020",
+          "independent-042",
+          "independent-046"
+        ],
+        "formerlySuccessfulAtRisk": [
+          "independent-020",
+          "independent-063",
+          "independent-064",
+          "independent-089"
+        ]
+      },
+      "lists": {
+        "units": 293,
+        "changed": 15,
+        "recovered": 15,
+        "falseNew": 3,
+        "recoveredByFamily": {
+          "clauseRelation": 2,
+          "nominalComplement": 10,
+          "nominalRelation": 3
+        },
+        "falseByFamily": {
+          "clauseRelation": 2,
+          "nominalRelation": 1
+        },
+        "recoveredByReason": {
+          "fewerThanTwoFinite": 11,
+          "joinedWires": 4
+        },
+        "missed": 16,
+        "extra": 17,
+        "aligned": 74,
+        "alignmentGained": 7,
+        "alignmentLost": 2,
+        "lostIds": [
+          "independent-042",
+          "independent-046"
+        ],
+        "affected": [
+          "independent-020",
+          "independent-042",
+          "independent-046",
+          "independent-057",
+          "independent-062",
+          "independent-063",
+          "independent-064",
+          "independent-069",
+          "independent-079",
+          "independent-080",
+          "independent-081",
+          "independent-087",
+          "independent-089",
+          "independent-096",
+          "independent-100"
+        ],
+        "falseCutIds": [
+          "independent-020",
+          "independent-042",
+          "independent-046"
+        ],
+        "formerlySuccessfulAtRisk": [
+          "independent-020",
+          "independent-063",
+          "independent-064",
+          "independent-089"
+        ]
+      }
+    },
+    "dependent": {
+      "messages": 100,
+      "requested": 182,
+      "prior": {
+        "cuts": 170,
+        "missed": 36,
+        "extra": 24,
+        "aligned": 56,
+        "missedReasons": {
+          "fewerThanTwoFinite": 32,
+          "joinedWires": 2,
+          "straddlingWire": 2
+        },
+        "crossingWires": {
+          "syntax.clause": 10,
+          "syntax.nominal": 1
+        },
+        "repeatedModifiersAndDiscourse": 7,
+        "wholeToCircuitsGains": 12,
+        "wholeToCircuitsLosses": 4
+      },
+      "remainingBoundaryFlags": {
+        "requested": 12,
+        "other": 25
+      },
+      "nominal92": {
+        "units": 273,
+        "changed": 2,
+        "recovered": 3,
+        "falseNew": 0,
+        "recoveredByFamily": {
+          "nominalComplement": 3
+        },
+        "falseByFamily": {},
+        "recoveredByReason": {
+          "fewerThanTwoFinite": 2,
+          "joinedWires": 1
+        },
+        "missed": 33,
+        "extra": 24,
+        "aligned": 58,
+        "alignmentGained": 2,
+        "alignmentLost": 0,
+        "lostIds": [],
+        "affected": [
+          "dependent-054",
+          "dependent-055"
+        ],
+        "falseCutIds": [],
+        "formerlySuccessfulAtRisk": []
+      },
+      "parallel92": {
+        "units": 283,
+        "changed": 11,
+        "recovered": 13,
+        "falseNew": 0,
+        "recoveredByFamily": {
+          "clauseRelation": 2,
+          "nominalComplement": 3,
+          "nominalRelation": 7,
+          "sharedRelation": 1
+        },
+        "falseByFamily": {},
+        "recoveredByReason": {
+          "fewerThanTwoFinite": 12,
+          "joinedWires": 1
+        },
+        "missed": 23,
+        "extra": 24,
+        "aligned": 61,
+        "alignmentGained": 5,
+        "alignmentLost": 0,
+        "lostIds": [],
+        "affected": [
+          "dependent-054",
+          "dependent-055",
+          "dependent-056",
+          "dependent-059",
+          "dependent-062",
+          "dependent-070",
+          "dependent-079",
+          "dependent-086",
+          "dependent-088",
+          "dependent-095",
+          "dependent-100"
+        ],
+        "falseCutIds": [],
+        "formerlySuccessfulAtRisk": [
+          "dependent-062",
+          "dependent-086"
+        ]
+      },
+      "lists": {
+        "units": 283,
+        "changed": 11,
+        "recovered": 13,
+        "falseNew": 0,
+        "recoveredByFamily": {
+          "clauseRelation": 2,
+          "nominalComplement": 3,
+          "nominalRelation": 7,
+          "sharedRelation": 1
+        },
+        "falseByFamily": {},
+        "recoveredByReason": {
+          "fewerThanTwoFinite": 12,
+          "joinedWires": 1
+        },
+        "missed": 23,
+        "extra": 24,
+        "aligned": 61,
+        "alignmentGained": 5,
+        "alignmentLost": 0,
+        "lostIds": [],
+        "affected": [
+          "dependent-054",
+          "dependent-055",
+          "dependent-056",
+          "dependent-059",
+          "dependent-062",
+          "dependent-070",
+          "dependent-079",
+          "dependent-086",
+          "dependent-088",
+          "dependent-095",
+          "dependent-100"
+        ],
+        "falseCutIds": [],
+        "formerlySuccessfulAtRisk": [
+          "dependent-062",
+          "dependent-086"
+        ]
+      }
+    },
+    "controls": {
+      "messages": 100,
+      "requested": 0,
+      "prior": {
+        "cuts": 90,
+        "missed": 0,
+        "extra": 90,
+        "aligned": 24,
+        "missedReasons": {},
+        "crossingWires": {},
+        "repeatedModifiersAndDiscourse": 0,
+        "wholeToCircuitsGains": 5,
+        "wholeToCircuitsLosses": 22
+      },
+      "remainingBoundaryFlags": {
+        "requested": 0,
+        "other": 41
+      },
+      "nominal92": {
+        "units": 190,
+        "changed": 0,
+        "recovered": 0,
+        "falseNew": 0,
+        "recoveredByFamily": {},
+        "falseByFamily": {},
+        "recoveredByReason": {},
+        "missed": 0,
+        "extra": 90,
+        "aligned": 24,
+        "alignmentGained": 0,
+        "alignmentLost": 0,
+        "lostIds": [],
+        "affected": [],
+        "falseCutIds": [],
+        "formerlySuccessfulAtRisk": []
+      },
+      "parallel92": {
+        "units": 193,
+        "changed": 3,
+        "recovered": 0,
+        "falseNew": 3,
+        "recoveredByFamily": {},
+        "falseByFamily": {
+          "clauseRelation": 1,
+          "nominalRelation": 2
+        },
+        "recoveredByReason": {},
+        "missed": 0,
+        "extra": 93,
+        "aligned": 23,
+        "alignmentGained": 0,
+        "alignmentLost": 1,
+        "lostIds": [
+          "controls-006"
+        ],
+        "affected": [
+          "controls-006",
+          "controls-053",
+          "controls-099"
+        ],
+        "falseCutIds": [
+          "controls-006",
+          "controls-053",
+          "controls-099"
+        ],
+        "formerlySuccessfulAtRisk": [
+          "controls-053"
+        ]
+      },
+      "lists": {
+        "units": 201,
+        "changed": 10,
+        "recovered": 0,
+        "falseNew": 11,
+        "recoveredByFamily": {},
+        "falseByFamily": {
+          "clauseRelation": 1,
+          "nominalComplement": 4,
+          "nominalRelation": 6
+        },
+        "recoveredByReason": {},
+        "missed": 0,
+        "extra": 101,
+        "aligned": 22,
+        "alignmentGained": 0,
+        "alignmentLost": 2,
+        "lostIds": [
+          "controls-006",
+          "controls-030"
+        ],
+        "affected": [
+          "controls-001",
+          "controls-006",
+          "controls-010",
+          "controls-030",
+          "controls-045",
+          "controls-053",
+          "controls-065",
+          "controls-073",
+          "controls-084",
+          "controls-099"
+        ],
+        "falseCutIds": [
+          "controls-001",
+          "controls-006",
+          "controls-010",
+          "controls-030",
+          "controls-045",
+          "controls-053",
+          "controls-065",
+          "controls-073",
+          "controls-084",
+          "controls-099"
+        ],
+        "formerlySuccessfulAtRisk": [
+          "controls-030",
+          "controls-045",
+          "controls-053",
+          "controls-065",
+          "controls-073",
+          "controls-084"
+        ]
+      }
+    }
+  }
+}
