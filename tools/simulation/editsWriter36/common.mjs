@@ -7,7 +7,7 @@ export const folder=(stage,round)=>'subscription/edits'+stage+round+'/'
 export const first=folder('writer',36)
 export const planFile=new URL('../../../runs/editPairs36/plans.jsonl',import.meta.url)
 export const planHash='e5f6d337a3e2ef66934cfc5ffcc510737a669f5ec6c88025540a1b0761c55c37'
-const source=readFileSync(planFile,'utf8')
+const source=readFileSync(existsSync(planFile)?planFile:file(first+'plans.jsonl'),'utf8')
 assert.equal(digest(source),planHash)
 export const plans=source.trimEnd().split('\n').map(JSON.parse)
 assert.equal(plans.length,165)
