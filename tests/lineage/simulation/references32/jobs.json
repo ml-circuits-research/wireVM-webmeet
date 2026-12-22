@@ -1,0 +1,73 @@
+{
+  "system": "pworker",
+  "predictions": {
+    "toolVSS-input4-references32-follow-731": "gpu-da176a573602",
+    "toolVSS-input4-references32-full-731": "gpu-da176a573602",
+    "toolVSS-input4-references32-follow-732": "gpu-c68c82bb78e3",
+    "toolVSS-input4-references32-full-732": "gpu-c68c82bb78e3",
+    "toolVSS-input4-references32-follow-733": "gpu-d19bbe828069",
+    "toolVSS-input4-references32-full-733": "gpu-d19bbe828069",
+    "wireVSS-input4-references32-follow-731": "gpu-e044854d0e61",
+    "wireVSS-input4-references32-full-731": "gpu-e044854d0e61",
+    "wireVSS-input4-references32-follow-732": "gpu-d4048efeac99",
+    "wireVSS-input4-references32-full-732": "gpu-d4048efeac99",
+    "wireVSS-input4-references32-follow-733": "gpu-7f167d1061bb",
+    "wireVSS-input4-references32-full-733": "gpu-7f167d1061bb"
+  },
+  "jobs": {
+    "smoke1": {
+      "id": "gpu-1ff604e80f7c",
+      "exit": 0,
+      "purpose": "Replay 8 branches with both labels and stop. Original before/after hashes preserve scene key order.",
+      "logSha256": "0eb422f890fe5d0aab744e86ce4bdb882703e95239c113a9489fc62eaba41007"
+    },
+    "smoke2": {
+      "id": "gpu-cc4fbd9b16c1",
+      "exit": 0,
+      "purpose": "Replay with stable scene hashes. Both architectures, dry forward and reconstruction only, no updates.",
+      "logSha256": "e002e1086ca5e2fd0f1fc1d27bab7f51da21d987dbc30b3e72f09f5c81faed31"
+    },
+    "prepare": {
+      "id": "gpu-2520d84b34f1",
+      "exit": 0,
+      "purpose": "Verify 454 branches through both calls, re-read requests and replies, pack input4 training rows.",
+      "logSha256": "f7be3fd36a233b77fd1dd118ae1da10b070f132b900a2e67e43db5c6487f4c01"
+    },
+    "toolVSS-731": {
+      "id": "gpu-da176a573602",
+      "exit": 0,
+      "purpose": "Fit both supervision allocations and run unchanged reference pairs, input4",
+      "logSha256": "994cc5aa9845394243583471b03c21743054396660807609ef8756cd1db2150a"
+    },
+    "toolVSS-732": {
+      "id": "gpu-c68c82bb78e3",
+      "exit": 0,
+      "purpose": "Fit both supervision allocations and run unchanged reference pairs, input4",
+      "logSha256": "56c77dfa8c6b2990b812f533365c3422db69ed7e340687454271aa86d3113954"
+    },
+    "toolVSS-733": {
+      "id": "gpu-d19bbe828069",
+      "exit": 0,
+      "purpose": "Fit both supervision allocations and run unchanged reference pairs, input4",
+      "logSha256": "f3164efc7b0e0f9091836a706b29422b99573600d25d41421904dee79a4984ce"
+    },
+    "wireVSS-731": {
+      "id": "gpu-e044854d0e61",
+      "exit": 0,
+      "purpose": "Fit both supervision allocations and run unchanged reference pairs, input4",
+      "logSha256": "e17c7d67f3ad6551d5ecd0a2dadce54b0bb937284f66e76cde4c5f0954b6ffc9"
+    },
+    "wireVSS-732": {
+      "id": "gpu-d4048efeac99",
+      "exit": 0,
+      "purpose": "Fit both supervision allocations and run unchanged reference pairs, input4",
+      "logSha256": "032d1a5d728a1e6e0f175ca5662888f71c5e7bcda3b1d66c9597602096d9f8b8"
+    },
+    "wireVSS-733": {
+      "id": "gpu-7f167d1061bb",
+      "exit": 0,
+      "purpose": "Fit both supervision allocations and run unchanged reference pairs, input4",
+      "logSha256": "51a445e0b6ceb167e577db7fd52e4ad1ef12f55ab02dba6688a431bf65edba1d"
+    }
+  }
+}
