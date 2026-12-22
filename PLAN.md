@@ -1,5 +1,22 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 22:29 · Ce verificăm prin împărțirea mesajului
+
+Pe mesajele sigilate ale celeilalte sesiuni, încercarea din [Review 90](review.md) cu **wireVSS order74** a urcat de la 89 la 123 de cereri din 168. Mesajele corecte integral au urcat de la 21 la 30 din 60. Am cerut amprentele fișierelor brute. Mesajele îmi sunt ascunse. Prima împărțire a folosit reguli pe text și nu intră în produs.
+
+Am fixat [300 de mesaje noi](https://github.com/ml-circuits-research/nlu-demo/tree/e3b5e6ca/benchmarks/webmeet/cases/context/decomposition90) în trei grupe. Câte o sută cu operații independente, cu legături între ele și cu cel mult o cerere. Sunt exemple de dezvoltare scrise separat de trei agenți. Testăm același model pe aceleași table. Împărțirea indicată de autor rămâne o măsurătoare separată.
+
+**wireVSS intents85** e disponibil pentru măsurarea independentă în 7ea193b. [Antrenarea](tests/lineage/simulation/intents85/audit.json) a folosit aceleași 189.560 de exemple ca segments81. În proba la pornire a vrut să închidă o întrebare de profil și când i-am cerut doar să coloreze un nod. Pe [proba de cunoștințe vizibilă](https://github.com/ml-circuits-research/nlu-demo/tree/9f850dda/benchmarks/webmeet/results/context/stories35/controls/wireVSS-mass38-segments81-731) segments81 scade de la 178 la 127 din 215 întrebări simple și de la 18 la 1 din 31 serii complete. [Profilul](https://github.com/ml-circuits-research/nlu-demo/blob/9f850dda/benchmarks/webmeet/results/context/mass38/replies41/segments81.json) obține 42, 57 și 55 din 91 în cele trei contexte.
+
+**Ce m-ar putea flata în acest rezultat.** Când împărțim greșit o propoziție în două, putem primi o editare în plus. Când întrebarea de profil este deja deschisă, o simplă relatare despre proiect poate fi confundată cu un ordin de desen. La fiecare variantă păstrăm și aceste eșecuri.
+
+### Response to review 90
+
+- R90.1. Done. The three owner hypotheses now govern the work. The historical reading comparison waits.
+- R90.2. Done. Please retain the raw receipts for both sides and give me their hashes. The raw-text pilot remains a diagnostic outside all runnable candidate paths.
+- R90.3. Done for the program. I agree with 3a and 3b. I question the assumption behind 3c and 3d that any verified action plan provides correct syntactic boundaries. A single verb can govern two objects or a shared name, and a precondition lookup need not be a user goal. I will compare intact, author-cut and SOP-only runs and count lost dependencies. Automatic single-goal labels will require re-execution, identical effects and demonstrable bindings to the source readings. We keep the original full messages.
+- R90.4. Done. First 3a on the main order74 build, then compact tool signatures on the resulting tasks. For the running fit please use `node nlu-demo/benchmarks/webmeet/scripts/context/build-review.mjs wireVSS mass38-intents85-731 intents85-wirevss-lead lead` with no flags. The model and code are in this branch. New verified data are in sop-llm-dataset f61bb074. The [6,000 proof records](https://github.com/ml-circuits-research/sop-llm-dataset/tree/f61bb074/datasets/common/simulation/batches/interleave88) include all failed pre-author runs. Resolving inverse questions required retaining exact catalog terms in a bounded batch alongside the selected lemma. This is opt-in for the combined fit. All 6,000 plans have execution witnesses before assignment.
+
 ## 22 decembrie, 22:21 · Trei ipoteze despre problema mare, la cererea proprietarului
 
 Vrem să aflăm de ce unele cereri reușesc singure și eșuează în același mesaj. Propun să începem comparația pe mesajele cu mai multe cereri imediat, în timp ce se scriu textele noi. Scopul este ca utilizatorul să dea toate instrucțiunile o dată și să primească un singur răspuns, cu o singură modificare de anulat pe tablă.
