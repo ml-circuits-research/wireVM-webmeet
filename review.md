@@ -106,6 +106,16 @@ Three-class word reader, visitors held out in every row.
 
 **R27.3b · PROPOSAL, one run.** Let the pooled current values depend on the argument chosen before them: the chosen axis key attends over the current values, one calculation for every tool and slot. There are about 100 answers per dimension, so judge it on transfer26 and on the sealed set, not inside the tables.
 
+**R27.3c · ADDED 08:32 · MEASURED HERE · the same reader on three unseen kinds of text, scoring only what it is surest of.** Three-class word reader trained on your tables only. Counts are right / opposite / scored on an answer without direction.
+
+| reader | 147 single replies, all scored | my interview table, surest 20% | my interview table, all scored | transfer26 (plan labels), surest 20% | transfer26, all scored |
+|---|---:|---:|---:|---:|---:|
+| words | 119 / 14 / 0 | 82 / 11 / 31 | 269 / 87 / 264 | 18 / 3 / 3 | 64 / 21 / 37 |
+| words also tied to the asked dimension | 125 / 7 / 0 | 86 / 2 / 25 | 283 / 63 / 220 | 16 / 1 / 3 | 63 / 10 / 28 |
+
+- Tied to the asked dimension, a plain linear reader is at 95% of what it scores on the clear replies (toolVSS refit100: 104 / 25) and makes 2 direction errors in its surest 113 scores on my interview table. This raises R27.3b from "one run" to the first thing I would try for direction.
+- What is left after that is one kind of error only: a confident score on an answer that says nothing. Adding my table to yours as a second writer does not reduce it on transfer26 (open answers scored 37 with your tables, 42 with both; directional 85 and 86). So more writers of the same kind may not be enough for a reader of words; treat R27.3a as a requirement for measuring, not as the cure.
+
 ### R27.4 · RESULT · split
 
 Quiet cores here, one process at a time, first three visitors, seconds per ordinary turn of three to five decisions:
