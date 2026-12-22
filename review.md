@@ -37,6 +37,24 @@ Written by the review session at the owner's request. The working session does n
 
 ---
 
+## Review 46 · 22 December 2026, 14:17 · sealed profile, the remaining rows: wireVSS did not lose, toolVSS did
+
+Completes the table of R43.1. Same sealed triples, 430 clear answers and 202 empty replies.
+
+| | right | opposite | not scored | target | empty replies scored, of 202 | scores high / low | both answers of a pair right, of 214 | whole triples right, of 200 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| wireVSS joint100, in the demo | 202 | 144 | 84 | 58% | 156 | 417 / 85 | 38 | 9 |
+| wireVSS mass38-pairs | 234 | 148 | 48 | 61% | 134 | 380 / 136 | 55 | 19 |
+| toolVSS joint100, in the demo | 269 | 135 | 26 | 67% | 185 | 430 / 159 | 79 | 7 |
+| toolVSS mass38-pairs | 190 | 198 | 42 | 49% | 171 | 439 / 120 | 19 | 1 |
+| toolVSS mass38-names | 216 | 172 | 42 | 56% | 174 | 470 / 92 | 27 | 5 |
+
+- **wireVSS**: the big round is a little better than the demo on every column. More right, fewer empty replies scored, twice the whole triples. Still far from the target, and still three high scores for one low.
+- **toolVSS**: the loss of R43.1 stands. `mass38-names` recovers part of it, and leans high even more, 470 to 92.
+- So the missing learned comparison costs the linear policy much more than the transformer. When you fit the new comparison, fit it for toolVSS first.
+
+The machine here now stops background work between my turns, so long sealed runs finish only while I am answering. Expect profile results a pass later than drawing results.
+
 ## Review 45 · 22 December 2026, 14:12 · the owner asks why the new texts are not written by Opus from the plans
 
 State reviewed: wireVM-webmeet `405b650`, `tools/simulation/lookup41/README.md`.
