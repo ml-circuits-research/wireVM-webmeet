@@ -1,0 +1,154 @@
+{
+  "seed": 731,
+  "passes": 16,
+  "batch": 1024,
+  "training": 59120,
+  "internal": 13547,
+  "source": "43e53f56d0ed59f8bfece992006d384b0a4c5f2116b8ecfa51af49fef7bb16bb",
+  "registration": "2e13e8e25e1b2bf3085d3c8c52baeaea50f722bd43574ff1b6f46420b0d78916",
+  "method": "8958f78ff9fbca6ce09457422207975738fbe62fb701eb87171fe5ed7f7f3af8",
+  "prior": "6a131ff8157e1066ca85edf592b90b7d6abafbc8820aae7693d7bb8ff562077a",
+  "features": 162,
+  "trainedBuckets": 8178,
+  "weights": "e1bbe0a70f271276d61e9208b5f4513fd229de4d0f77982ac5626582cbae175c",
+  "scores": "41fe67936026ac5897b4b172cca20bca6e6fbc60104233b6f8a62cf9d796515c",
+  "control": {
+    "messages": 7705,
+    "exactMessages": 7069,
+    "correct": 12864,
+    "missed": 540,
+    "extra": 143,
+    "familyLoss": 0.2006605863571167
+  },
+  "curve": [
+    {
+      "messages": 7705,
+      "exactMessages": 7618,
+      "correct": 13454,
+      "missed": 86,
+      "extra": 7,
+      "familyLoss": 0.037915367633104324
+    },
+    {
+      "messages": 7705,
+      "exactMessages": 7655,
+      "correct": 13497,
+      "missed": 27,
+      "extra": 23,
+      "familyLoss": 0.03865779936313629
+    },
+    {
+      "messages": 7705,
+      "exactMessages": 7658,
+      "correct": 13500,
+      "missed": 31,
+      "extra": 16,
+      "familyLoss": 0.0338909775018692
+    },
+    {
+      "messages": 7705,
+      "exactMessages": 7658,
+      "correct": 13500,
+      "missed": 30,
+      "extra": 17,
+      "familyLoss": 0.03470214456319809
+    },
+    {
+      "messages": 7705,
+      "exactMessages": 7658,
+      "correct": 13500,
+      "missed": 28,
+      "extra": 19,
+      "familyLoss": 0.036090899258852005
+    },
+    {
+      "messages": 7705,
+      "exactMessages": 7659,
+      "correct": 13501,
+      "missed": 27,
+      "extra": 19,
+      "familyLoss": 0.03772874176502228
+    },
+    {
+      "messages": 7705,
+      "exactMessages": 7659,
+      "correct": 13501,
+      "missed": 26,
+      "extra": 20,
+      "familyLoss": 0.038492340594530106
+    },
+    {
+      "messages": 7705,
+      "exactMessages": 7658,
+      "correct": 13500,
+      "missed": 28,
+      "extra": 19,
+      "familyLoss": 0.03833574429154396
+    },
+    {
+      "messages": 7705,
+      "exactMessages": 7660,
+      "correct": 13502,
+      "missed": 25,
+      "extra": 20,
+      "familyLoss": 0.039809368550777435
+    },
+    {
+      "messages": 7705,
+      "exactMessages": 7659,
+      "correct": 13501,
+      "missed": 26,
+      "extra": 20,
+      "familyLoss": 0.03998595476150513
+    },
+    {
+      "messages": 7705,
+      "exactMessages": 7658,
+      "correct": 13500,
+      "missed": 26,
+      "extra": 21,
+      "familyLoss": 0.04054254665970802
+    },
+    {
+      "messages": 7705,
+      "exactMessages": 7658,
+      "correct": 13500,
+      "missed": 26,
+      "extra": 21,
+      "familyLoss": 0.04095178842544556
+    },
+    {
+      "messages": 7705,
+      "exactMessages": 7659,
+      "correct": 13501,
+      "missed": 25,
+      "extra": 21,
+      "familyLoss": 0.042051609605550766
+    },
+    {
+      "messages": 7705,
+      "exactMessages": 7658,
+      "correct": 13500,
+      "missed": 26,
+      "extra": 21,
+      "familyLoss": 0.04210788756608963
+    },
+    {
+      "messages": 7705,
+      "exactMessages": 7660,
+      "correct": 13502,
+      "missed": 24,
+      "extra": 21,
+      "familyLoss": 0.04326421767473221
+    },
+    {
+      "messages": 7705,
+      "exactMessages": 7659,
+      "correct": 13501,
+      "missed": 26,
+      "extra": 20,
+      "familyLoss": 0.04257333278656006
+    }
+  ],
+  "choice": "goals95"
+}
