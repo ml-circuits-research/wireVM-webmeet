@@ -1,0 +1,189 @@
+{"code":"1/","nodes":1,"arrows":0,"connected":true,"kind":"single","valid":1,"rejected":0,"replay":0,"backward":0}
+{"code":"2/","nodes":2,"arrows":0,"connected":false,"kind":"disconnected","valid":1,"rejected":0,"replay":0,"backward":0}
+{"code":"2/0>1","nodes":2,"arrows":1,"connected":true,"kind":"chain","valid":2,"rejected":0,"replay":0,"backward":0}
+{"code":"2/0>1 1>0","nodes":2,"arrows":2,"connected":true,"kind":"cycle","valid":1,"rejected":0,"replay":0,"backward":0}
+{"code":"3/","nodes":3,"arrows":0,"connected":false,"kind":"disconnected","valid":1,"rejected":0,"replay":0,"backward":0}
+{"code":"3/0>1","nodes":3,"arrows":1,"connected":false,"kind":"disconnected","valid":6,"rejected":0,"replay":0,"backward":0}
+{"code":"3/0>1 0>2","nodes":3,"arrows":2,"connected":true,"kind":"branch","valid":3,"rejected":0,"replay":0,"backward":0}
+{"code":"3/0>1 0>2 1>0","nodes":3,"arrows":3,"connected":true,"kind":"cycle+branch","valid":6,"rejected":0,"replay":0,"backward":0}
+{"code":"3/0>1 0>2 1>0 1>2","nodes":3,"arrows":4,"connected":true,"kind":"cycle+branch+merge","valid":3,"rejected":0,"replay":0,"backward":0}
+{"code":"3/0>1 0>2 1>0 1>2 2>0","nodes":3,"arrows":5,"connected":true,"kind":"cycle+branch+merge","valid":6,"rejected":0,"replay":0,"backward":0}
+{"code":"3/0>1 0>2 1>0 1>2 2>0 2>1","nodes":3,"arrows":6,"connected":true,"kind":"cycle+branch+merge","valid":1,"rejected":0,"replay":0,"backward":0}
+{"code":"3/0>1 0>2 1>0 2>0","nodes":3,"arrows":4,"connected":true,"kind":"cycle+branch+merge","valid":3,"rejected":0,"replay":0,"backward":0}
+{"code":"3/0>1 0>2 1>0 2>1","nodes":3,"arrows":4,"connected":true,"kind":"cycle+branch+merge","valid":6,"rejected":0,"replay":0,"backward":0}
+{"code":"3/0>1 0>2 1>2","nodes":3,"arrows":3,"connected":true,"kind":"branch+merge","valid":6,"rejected":0,"replay":0,"backward":0}
+{"code":"3/0>1 0>2 1>2 2>1","nodes":3,"arrows":4,"connected":true,"kind":"cycle+branch+merge","valid":3,"rejected":0,"replay":0,"backward":0}
+{"code":"3/0>1 1>0","nodes":3,"arrows":2,"connected":false,"kind":"disconnected+cycle","valid":3,"rejected":0,"replay":0,"backward":57}
+{"code":"3/0>1 1>0 2>0","nodes":3,"arrows":3,"connected":true,"kind":"cycle+merge","valid":6,"rejected":0,"replay":0,"backward":0}
+{"code":"3/0>1 1>2","nodes":3,"arrows":2,"connected":true,"kind":"chain","valid":6,"rejected":0,"replay":173,"backward":88}
+{"code":"3/0>1 1>2 2>0","nodes":3,"arrows":3,"connected":true,"kind":"cycle","valid":2,"rejected":0,"replay":0,"backward":0}
+{"code":"3/0>1 2>1","nodes":3,"arrows":2,"connected":true,"kind":"merge","valid":3,"rejected":0,"replay":0,"backward":28}
+{"code":"4/","nodes":4,"arrows":0,"connected":false,"kind":"disconnected","valid":1,"rejected":0,"replay":0,"backward":0}
+{"code":"4/0>1","nodes":4,"arrows":1,"connected":false,"kind":"disconnected","valid":12,"rejected":0,"replay":0,"backward":0}
+{"code":"4/0>1 0>2","nodes":4,"arrows":2,"connected":false,"kind":"disconnected+branch","valid":12,"rejected":0,"replay":0,"backward":0}
+{"code":"4/0>1 0>2 0>3","nodes":4,"arrows":3,"connected":true,"kind":"branch","valid":4,"rejected":0,"replay":0,"backward":0}
+{"code":"4/0>1 0>2 0>3 1>0","nodes":4,"arrows":4,"connected":true,"kind":"cycle+branch","valid":12,"rejected":0,"replay":0,"backward":0}
+{"code":"4/0>1 0>2 0>3 1>0 1>2","nodes":4,"arrows":5,"connected":true,"kind":"cycle+branch+merge","valid":24,"rejected":0,"replay":0,"backward":0}
+{"code":"4/0>1 0>2 0>3 1>0 2>0","nodes":4,"arrows":5,"connected":true,"kind":"cycle+branch+merge","valid":12,"rejected":0,"replay":0,"backward":0}
+{"code":"4/0>1 0>2 0>3 1>0 2>1","nodes":4,"arrows":5,"connected":true,"kind":"cycle+branch+merge","valid":24,"rejected":0,"replay":0,"backward":0}
+{"code":"4/0>1 0>2 0>3 1>0 2>3","nodes":4,"arrows":5,"connected":true,"kind":"cycle+branch+merge","valid":24,"rejected":0,"replay":0,"backward":0}
+{"code":"4/0>1 0>2 0>3 1>2","nodes":4,"arrows":4,"connected":true,"kind":"branch+merge","valid":24,"rejected":0,"replay":0,"backward":0}
+{"code":"4/0>1 0>2 0>3 1>2 1>3","nodes":4,"arrows":5,"connected":true,"kind":"branch+merge","valid":12,"rejected":0,"replay":0,"backward":0}
+{"code":"4/0>1 0>2 0>3 1>2 2>1","nodes":4,"arrows":5,"connected":true,"kind":"cycle+branch+merge","valid":12,"rejected":0,"replay":0,"backward":0}
+{"code":"4/0>1 0>2 0>3 1>2 2>3","nodes":4,"arrows":5,"connected":true,"kind":"branch+merge","valid":24,"rejected":0,"replay":0,"backward":0}
+{"code":"4/0>1 0>2 0>3 1>2 3>2","nodes":4,"arrows":5,"connected":true,"kind":"branch+merge","valid":12,"rejected":0,"replay":0,"backward":0}
+{"code":"4/0>1 0>2 1>0","nodes":4,"arrows":3,"connected":false,"kind":"disconnected+cycle+branch","valid":24,"rejected":0,"replay":0,"backward":0}
+{"code":"4/0>1 0>2 1>0 1>2","nodes":4,"arrows":4,"connected":false,"kind":"disconnected+cycle+branch+merge","valid":12,"rejected":0,"replay":0,"backward":0}
+{"code":"4/0>1 0>2 1>0 1>2 2>0","nodes":4,"arrows":5,"connected":false,"kind":"disconnected+cycle+branch+merge","valid":24,"rejected":0,"replay":0,"backward":0}
+{"code":"4/0>1 0>2 1>0 1>2 2>3","nodes":4,"arrows":5,"connected":true,"kind":"cycle+branch+merge","valid":12,"rejected":0,"replay":0,"backward":0}
+{"code":"4/0>1 0>2 1>0 1>2 3>0","nodes":4,"arrows":5,"connected":true,"kind":"cycle+branch+merge","valid":24,"rejected":0,"replay":0,"backward":0}
+{"code":"4/0>1 0>2 1>0 1>2 3>2","nodes":4,"arrows":5,"connected":true,"kind":"cycle+branch+merge","valid":12,"rejected":0,"replay":0,"backward":0}
+{"code":"4/0>1 0>2 1>0 1>3","nodes":4,"arrows":4,"connected":true,"kind":"cycle+branch","valid":12,"rejected":0,"replay":0,"backward":0}
+{"code":"4/0>1 0>2 1>0 1>3 2>0","nodes":4,"arrows":5,"connected":true,"kind":"cycle+branch+merge","valid":24,"rejected":0,"replay":0,"backward":0}
+{"code":"4/0>1 0>2 1>0 1>3 2>1","nodes":4,"arrows":5,"connected":true,"kind":"cycle+branch+merge","valid":24,"rejected":0,"replay":0,"backward":0}
+{"code":"4/0>1 0>2 1>0 1>3 2>3","nodes":4,"arrows":5,"connected":true,"kind":"cycle+branch+merge","valid":24,"rejected":0,"replay":0,"backward":0}
+{"code":"4/0>1 0>2 1>0 2>0","nodes":4,"arrows":4,"connected":false,"kind":"disconnected+cycle+branch+merge","valid":12,"rejected":0,"replay":0,"backward":0}
+{"code":"4/0>1 0>2 1>0 2>0 3>0","nodes":4,"arrows":5,"connected":true,"kind":"cycle+branch+merge","valid":12,"rejected":0,"replay":0,"backward":0}
+{"code":"4/0>1 0>2 1>0 2>0 3>1","nodes":4,"arrows":5,"connected":true,"kind":"cycle+branch+merge","valid":24,"rejected":0,"replay":0,"backward":0}
+{"code":"4/0>1 0>2 1>0 2>1","nodes":4,"arrows":4,"connected":false,"kind":"disconnected+cycle+branch+merge","valid":24,"rejected":0,"replay":0,"backward":0}
+{"code":"4/0>1 0>2 1>0 2>1 2>3","nodes":4,"arrows":5,"connected":true,"kind":"cycle+branch+merge","valid":24,"rejected":0,"replay":0,"backward":0}
+{"code":"4/0>1 0>2 1>0 2>1 3>0","nodes":4,"arrows":5,"connected":true,"kind":"cycle+branch+merge","valid":24,"rejected":0,"replay":0,"backward":0}
+{"code":"4/0>1 0>2 1>0 2>1 3>1","nodes":4,"arrows":5,"connected":true,"kind":"cycle+branch+merge","valid":24,"rejected":0,"replay":0,"backward":0}
+{"code":"4/0>1 0>2 1>0 2>1 3>2","nodes":4,"arrows":5,"connected":true,"kind":"cycle+branch+merge","valid":24,"rejected":0,"replay":0,"backward":0}
+{"code":"4/0>1 0>2 1>0 2>3","nodes":4,"arrows":4,"connected":true,"kind":"cycle+branch","valid":24,"rejected":0,"replay":0,"backward":0}
+{"code":"4/0>1 0>2 1>0 2>3 3>0","nodes":4,"arrows":5,"connected":true,"kind":"cycle+branch+merge","valid":24,"rejected":0,"replay":0,"backward":0}
+{"code":"4/0>1 0>2 1>0 2>3 3>1","nodes":4,"arrows":5,"connected":true,"kind":"cycle+branch+merge","valid":24,"rejected":0,"replay":0,"backward":0}
+{"code":"4/0>1 0>2 1>0 2>3 3>2","nodes":4,"arrows":5,"connected":true,"kind":"cycle+branch+merge","valid":24,"rejected":0,"replay":0,"backward":0}
+{"code":"4/0>1 0>2 1>0 3>0","nodes":4,"arrows":4,"connected":true,"kind":"cycle+branch+merge","valid":24,"rejected":0,"replay":0,"backward":0}
+{"code":"4/0>1 0>2 1>0 3>0 3>1","nodes":4,"arrows":5,"connected":true,"kind":"cycle+branch+merge","valid":24,"rejected":0,"replay":0,"backward":0}
+{"code":"4/0>1 0>2 1>0 3>0 3>2","nodes":4,"arrows":5,"connected":true,"kind":"cycle+branch+merge","valid":24,"rejected":0,"replay":0,"backward":0}
+{"code":"4/0>1 0>2 1>0 3>1","nodes":4,"arrows":4,"connected":true,"kind":"cycle+branch+merge","valid":24,"rejected":0,"replay":0,"backward":0}
+{"code":"4/0>1 0>2 1>0 3>1 3>2","nodes":4,"arrows":5,"connected":true,"kind":"cycle+branch+merge","valid":24,"rejected":0,"replay":0,"backward":0}
+{"code":"4/0>1 0>2 1>0 3>2","nodes":4,"arrows":4,"connected":true,"kind":"cycle+branch+merge","valid":24,"rejected":0,"replay":0,"backward":0}
+{"code":"4/0>1 0>2 1>2","nodes":4,"arrows":3,"connected":false,"kind":"disconnected+branch+merge","valid":24,"rejected":0,"replay":0,"backward":0}
+{"code":"4/0>1 0>2 1>2 1>3","nodes":4,"arrows":4,"connected":true,"kind":"branch+merge","valid":24,"rejected":0,"replay":0,"backward":0}
+{"code":"4/0>1 0>2 1>2 1>3 2>3","nodes":4,"arrows":5,"connected":true,"kind":"branch+merge","valid":24,"rejected":0,"replay":0,"backward":0}
+{"code":"4/0>1 0>2 1>2 1>3 3>0","nodes":4,"arrows":5,"connected":true,"kind":"cycle+branch+merge","valid":24,"rejected":0,"replay":0,"backward":0}
+{"code":"4/0>1 0>2 1>2 1>3 3>2","nodes":4,"arrows":5,"connected":true,"kind":"branch+merge","valid":24,"rejected":0,"replay":0,"backward":0}
+{"code":"4/0>1 0>2 1>2 2>1","nodes":4,"arrows":4,"connected":false,"kind":"disconnected+cycle+branch+merge","valid":12,"rejected":0,"replay":0,"backward":0}
+{"code":"4/0>1 0>2 1>2 2>1 3>0","nodes":4,"arrows":5,"connected":true,"kind":"cycle+branch+merge","valid":12,"rejected":0,"replay":0,"backward":0}
+{"code":"4/0>1 0>2 1>2 2>1 3>1","nodes":4,"arrows":5,"connected":true,"kind":"cycle+branch+merge","valid":24,"rejected":0,"replay":0,"backward":0}
+{"code":"4/0>1 0>2 1>2 2>3","nodes":4,"arrows":4,"connected":true,"kind":"branch+merge","valid":24,"rejected":0,"replay":0,"backward":0}
+{"code":"4/0>1 0>2 1>2 2>3 3>0","nodes":4,"arrows":5,"connected":true,"kind":"cycle+branch+merge","valid":24,"rejected":0,"replay":0,"backward":0}
+{"code":"4/0>1 0>2 1>2 2>3 3>1","nodes":4,"arrows":5,"connected":true,"kind":"cycle+branch+merge","valid":24,"rejected":0,"replay":0,"backward":0}
+{"code":"4/0>1 0>2 1>2 2>3 3>2","nodes":4,"arrows":5,"connected":true,"kind":"cycle+branch+merge","valid":24,"rejected":0,"replay":0,"backward":0}
+{"code":"4/0>1 0>2 1>2 3>0","nodes":4,"arrows":4,"connected":true,"kind":"branch+merge","valid":24,"rejected":0,"replay":0,"backward":0}
+{"code":"4/0>1 0>2 1>2 3>1","nodes":4,"arrows":4,"connected":true,"kind":"branch+merge","valid":24,"rejected":0,"replay":0,"backward":0}
+{"code":"4/0>1 0>2 1>2 3>1 3>2","nodes":4,"arrows":5,"connected":true,"kind":"branch+merge","valid":12,"rejected":0,"replay":0,"backward":0}
+{"code":"4/0>1 0>2 1>2 3>2","nodes":4,"arrows":4,"connected":true,"kind":"branch+merge","valid":24,"rejected":0,"replay":0,"backward":0}
+{"code":"4/0>1 0>2 1>3","nodes":4,"arrows":3,"connected":true,"kind":"branch","valid":24,"rejected":0,"replay":0,"backward":52}
+{"code":"4/0>1 0>2 1>3 2>3","nodes":4,"arrows":4,"connected":true,"kind":"branch+merge","valid":12,"rejected":0,"replay":0,"backward":0}
+{"code":"4/0>1 0>2 1>3 2>3 3>0","nodes":4,"arrows":5,"connected":true,"kind":"cycle+branch+merge","valid":12,"rejected":0,"replay":0,"backward":0}
+{"code":"4/0>1 0>2 1>3 2>3 3>1","nodes":4,"arrows":5,"connected":true,"kind":"cycle+branch+merge","valid":24,"rejected":0,"replay":0,"backward":0}
+{"code":"4/0>1 0>2 1>3 3>0","nodes":4,"arrows":4,"connected":true,"kind":"cycle+branch","valid":24,"rejected":0,"replay":0,"backward":0}
+{"code":"4/0>1 0>2 1>3 3>1","nodes":4,"arrows":4,"connected":true,"kind":"cycle+branch+merge","valid":24,"rejected":0,"replay":0,"backward":0}
+{"code":"4/0>1 0>2 1>3 3>2","nodes":4,"arrows":4,"connected":true,"kind":"branch+merge","valid":24,"rejected":0,"replay":0,"backward":0}
+{"code":"4/0>1 0>2 3>0","nodes":4,"arrows":3,"connected":true,"kind":"branch","valid":12,"rejected":0,"replay":0,"backward":0}
+{"code":"4/0>1 0>2 3>1","nodes":4,"arrows":3,"connected":true,"kind":"branch+merge","valid":24,"rejected":0,"replay":0,"backward":0}
+{"code":"4/0>1 0>2 3>1 3>2","nodes":4,"arrows":4,"connected":true,"kind":"branch+merge","valid":6,"rejected":0,"replay":0,"backward":0}
+{"code":"4/0>1 1>0","nodes":4,"arrows":2,"connected":false,"kind":"disconnected+cycle","valid":6,"rejected":0,"replay":0,"backward":52}
+{"code":"4/0>1 1>0 2>0","nodes":4,"arrows":3,"connected":false,"kind":"disconnected+cycle+merge","valid":24,"rejected":0,"replay":0,"backward":52}
+{"code":"4/0>1 1>0 2>0 3>0","nodes":4,"arrows":4,"connected":true,"kind":"cycle+merge","valid":12,"rejected":0,"replay":0,"backward":0}
+{"code":"4/0>1 1>0 2>0 3>1","nodes":4,"arrows":4,"connected":true,"kind":"cycle+merge","valid":12,"rejected":0,"replay":0,"backward":0}
+{"code":"4/0>1 1>0 2>0 3>2","nodes":4,"arrows":4,"connected":true,"kind":"cycle+merge","valid":24,"rejected":0,"replay":0,"backward":0}
+{"code":"4/0>1 1>0 2>3","nodes":4,"arrows":3,"connected":false,"kind":"disconnected+cycle","valid":12,"rejected":0,"replay":0,"backward":0}
+{"code":"4/0>1 1>0 2>3 3>2","nodes":4,"arrows":4,"connected":false,"kind":"disconnected+cycle","valid":3,"rejected":0,"replay":0,"backward":0}
+{"code":"4/0>1 1>2","nodes":4,"arrows":2,"connected":false,"kind":"disconnected","valid":24,"rejected":0,"replay":0,"backward":0}
+{"code":"4/0>1 1>2 2>0","nodes":4,"arrows":3,"connected":false,"kind":"disconnected+cycle","valid":8,"rejected":0,"replay":0,"backward":0}
+{"code":"4/0>1 1>2 2>0 3>0","nodes":4,"arrows":4,"connected":true,"kind":"cycle+merge","valid":24,"rejected":0,"replay":0,"backward":0}
+{"code":"4/0>1 1>2 2>3","nodes":4,"arrows":3,"connected":true,"kind":"chain","valid":24,"rejected":0,"replay":261,"backward":53}
+{"code":"4/0>1 1>2 2>3 3>0","nodes":4,"arrows":4,"connected":true,"kind":"cycle","valid":6,"rejected":0,"replay":0,"backward":0}
+{"code":"4/0>1 1>2 3>1","nodes":4,"arrows":3,"connected":true,"kind":"merge","valid":12,"rejected":0,"replay":0,"backward":0}
+{"code":"4/0>1 1>2 3>2","nodes":4,"arrows":3,"connected":true,"kind":"merge","valid":24,"rejected":0,"replay":0,"backward":0}
+{"code":"4/0>1 2>1","nodes":4,"arrows":2,"connected":false,"kind":"disconnected+merge","valid":12,"rejected":0,"replay":0,"backward":0}
+{"code":"4/0>1 2>1 3>1","nodes":4,"arrows":3,"connected":true,"kind":"merge","valid":4,"rejected":0,"replay":0,"backward":0}
+{"code":"4/0>1 2>3","nodes":4,"arrows":2,"connected":false,"kind":"disconnected","valid":12,"rejected":0,"replay":0,"backward":52}
+{"code":"5/","nodes":5,"arrows":0,"connected":false,"kind":"disconnected","valid":1,"rejected":0,"replay":0,"backward":0}
+{"code":"5/0>1","nodes":5,"arrows":1,"connected":false,"kind":"disconnected","valid":20,"rejected":0,"replay":0,"backward":0}
+{"code":"5/0>1 0>2","nodes":5,"arrows":2,"connected":false,"kind":"disconnected+branch","valid":30,"rejected":0,"replay":0,"backward":0}
+{"code":"5/0>1 0>2 0>3","nodes":5,"arrows":3,"connected":false,"kind":"disconnected+branch","valid":20,"rejected":0,"replay":0,"backward":0}
+{"code":"5/0>1 0>2 0>3 0>4","nodes":5,"arrows":4,"connected":true,"kind":"branch","valid":5,"rejected":0,"replay":0,"backward":0}
+{"code":"5/0>1 0>2 0>3 1>0","nodes":5,"arrows":4,"connected":false,"kind":"disconnected+cycle+branch","valid":60,"rejected":0,"replay":0,"backward":0}
+{"code":"5/0>1 0>2 0>3 1>2","nodes":5,"arrows":4,"connected":false,"kind":"disconnected+branch+merge","valid":120,"rejected":0,"replay":0,"backward":0}
+{"code":"5/0>1 0>2 0>3 1>4","nodes":5,"arrows":4,"connected":true,"kind":"branch","valid":60,"rejected":0,"replay":0,"backward":0}
+{"code":"5/0>1 0>2 0>3 4>0","nodes":5,"arrows":4,"connected":true,"kind":"branch","valid":20,"rejected":0,"replay":0,"backward":0}
+{"code":"5/0>1 0>2 0>3 4>1","nodes":5,"arrows":4,"connected":true,"kind":"branch+merge","valid":60,"rejected":0,"replay":0,"backward":0}
+{"code":"5/0>1 0>2 1>0","nodes":5,"arrows":3,"connected":false,"kind":"disconnected+cycle+branch","valid":60,"rejected":0,"replay":0,"backward":0}
+{"code":"5/0>1 0>2 1>0 1>2","nodes":5,"arrows":4,"connected":false,"kind":"disconnected+cycle+branch+merge","valid":30,"rejected":0,"replay":0,"backward":0}
+{"code":"5/0>1 0>2 1>0 1>3","nodes":5,"arrows":4,"connected":false,"kind":"disconnected+cycle+branch","valid":60,"rejected":0,"replay":0,"backward":0}
+{"code":"5/0>1 0>2 1>0 2>0","nodes":5,"arrows":4,"connected":false,"kind":"disconnected+cycle+branch+merge","valid":30,"rejected":0,"replay":0,"backward":0}
+{"code":"5/0>1 0>2 1>0 2>1","nodes":5,"arrows":4,"connected":false,"kind":"disconnected+cycle+branch+merge","valid":60,"rejected":0,"replay":0,"backward":0}
+{"code":"5/0>1 0>2 1>0 2>3","nodes":5,"arrows":4,"connected":false,"kind":"disconnected+cycle+branch","valid":120,"rejected":0,"replay":0,"backward":0}
+{"code":"5/0>1 0>2 1>0 3>0","nodes":5,"arrows":4,"connected":false,"kind":"disconnected+cycle+branch+merge","valid":120,"rejected":0,"replay":0,"backward":0}
+{"code":"5/0>1 0>2 1>0 3>1","nodes":5,"arrows":4,"connected":false,"kind":"disconnected+cycle+branch+merge","valid":120,"rejected":0,"replay":0,"backward":0}
+{"code":"5/0>1 0>2 1>0 3>2","nodes":5,"arrows":4,"connected":false,"kind":"disconnected+cycle+branch+merge","valid":120,"rejected":0,"replay":0,"backward":0}
+{"code":"5/0>1 0>2 1>0 3>4","nodes":5,"arrows":4,"connected":false,"kind":"disconnected+cycle+branch","valid":120,"rejected":0,"replay":0,"backward":0}
+{"code":"5/0>1 0>2 1>2","nodes":5,"arrows":3,"connected":false,"kind":"disconnected+branch+merge","valid":60,"rejected":0,"replay":0,"backward":0}
+{"code":"5/0>1 0>2 1>2 1>3","nodes":5,"arrows":4,"connected":false,"kind":"disconnected+branch+merge","valid":120,"rejected":0,"replay":0,"backward":0}
+{"code":"5/0>1 0>2 1>2 2>1","nodes":5,"arrows":4,"connected":false,"kind":"disconnected+cycle+branch+merge","valid":30,"rejected":0,"replay":0,"backward":0}
+{"code":"5/0>1 0>2 1>2 2>3","nodes":5,"arrows":4,"connected":false,"kind":"disconnected+branch+merge","valid":120,"rejected":0,"replay":0,"backward":0}
+{"code":"5/0>1 0>2 1>2 3>0","nodes":5,"arrows":4,"connected":false,"kind":"disconnected+branch+merge","valid":120,"rejected":0,"replay":0,"backward":0}
+{"code":"5/0>1 0>2 1>2 3>1","nodes":5,"arrows":4,"connected":false,"kind":"disconnected+branch+merge","valid":120,"rejected":0,"replay":0,"backward":0}
+{"code":"5/0>1 0>2 1>2 3>2","nodes":5,"arrows":4,"connected":false,"kind":"disconnected+branch+merge","valid":120,"rejected":0,"replay":0,"backward":0}
+{"code":"5/0>1 0>2 1>2 3>4","nodes":5,"arrows":4,"connected":false,"kind":"disconnected+branch+merge","valid":120,"rejected":0,"replay":0,"backward":0}
+{"code":"5/0>1 0>2 1>3","nodes":5,"arrows":3,"connected":false,"kind":"disconnected+branch","valid":120,"rejected":0,"replay":0,"backward":30}
+{"code":"5/0>1 0>2 1>3 1>4","nodes":5,"arrows":4,"connected":true,"kind":"branch","valid":60,"rejected":0,"replay":0,"backward":0}
+{"code":"5/0>1 0>2 1>3 2>3","nodes":5,"arrows":4,"connected":false,"kind":"disconnected+branch+merge","valid":60,"rejected":0,"replay":0,"backward":0}
+{"code":"5/0>1 0>2 1>3 2>4","nodes":5,"arrows":4,"connected":true,"kind":"branch","valid":60,"rejected":0,"replay":0,"backward":0}
+{"code":"5/0>1 0>2 1>3 3>0","nodes":5,"arrows":4,"connected":false,"kind":"disconnected+cycle+branch","valid":120,"rejected":0,"replay":0,"backward":0}
+{"code":"5/0>1 0>2 1>3 3>1","nodes":5,"arrows":4,"connected":false,"kind":"disconnected+cycle+branch+merge","valid":120,"rejected":0,"replay":0,"backward":0}
+{"code":"5/0>1 0>2 1>3 3>2","nodes":5,"arrows":4,"connected":false,"kind":"disconnected+branch+merge","valid":120,"rejected":0,"replay":0,"backward":0}
+{"code":"5/0>1 0>2 1>3 3>4","nodes":5,"arrows":4,"connected":true,"kind":"branch","valid":120,"rejected":0,"replay":0,"backward":24}
+{"code":"5/0>1 0>2 1>3 4>0","nodes":5,"arrows":4,"connected":true,"kind":"branch","valid":120,"rejected":0,"replay":0,"backward":26}
+{"code":"5/0>1 0>2 1>3 4>1","nodes":5,"arrows":4,"connected":true,"kind":"branch+merge","valid":120,"rejected":0,"replay":0,"backward":0}
+{"code":"5/0>1 0>2 1>3 4>2","nodes":5,"arrows":4,"connected":true,"kind":"branch+merge","valid":120,"rejected":0,"replay":0,"backward":0}
+{"code":"5/0>1 0>2 1>3 4>3","nodes":5,"arrows":4,"connected":true,"kind":"branch+merge","valid":120,"rejected":0,"replay":0,"backward":0}
+{"code":"5/0>1 0>2 3>0","nodes":5,"arrows":3,"connected":false,"kind":"disconnected+branch","valid":60,"rejected":0,"replay":0,"backward":0}
+{"code":"5/0>1 0>2 3>0 4>0","nodes":5,"arrows":4,"connected":true,"kind":"branch+merge","valid":30,"rejected":0,"replay":0,"backward":0}
+{"code":"5/0>1 0>2 3>0 4>1","nodes":5,"arrows":4,"connected":true,"kind":"branch+merge","valid":120,"rejected":0,"replay":0,"backward":0}
+{"code":"5/0>1 0>2 3>0 4>3","nodes":5,"arrows":4,"connected":true,"kind":"branch","valid":60,"rejected":0,"replay":0,"backward":0}
+{"code":"5/0>1 0>2 3>1","nodes":5,"arrows":3,"connected":false,"kind":"disconnected+branch+merge","valid":120,"rejected":0,"replay":0,"backward":0}
+{"code":"5/0>1 0>2 3>1 3>2","nodes":5,"arrows":4,"connected":false,"kind":"disconnected+branch+merge","valid":30,"rejected":0,"replay":0,"backward":0}
+{"code":"5/0>1 0>2 3>1 3>4","nodes":5,"arrows":4,"connected":true,"kind":"branch+merge","valid":60,"rejected":0,"replay":0,"backward":0}
+{"code":"5/0>1 0>2 3>1 4>1","nodes":5,"arrows":4,"connected":true,"kind":"branch+merge","valid":60,"rejected":0,"replay":0,"backward":0}
+{"code":"5/0>1 0>2 3>1 4>2","nodes":5,"arrows":4,"connected":true,"kind":"branch+merge","valid":60,"rejected":0,"replay":0,"backward":0}
+{"code":"5/0>1 0>2 3>1 4>3","nodes":5,"arrows":4,"connected":true,"kind":"branch+merge","valid":120,"rejected":0,"replay":0,"backward":0}
+{"code":"5/0>1 0>2 3>4","nodes":5,"arrows":3,"connected":false,"kind":"disconnected+branch","valid":60,"rejected":0,"replay":0,"backward":0}
+{"code":"5/0>1 0>2 3>4 4>3","nodes":5,"arrows":4,"connected":false,"kind":"disconnected+cycle+branch","valid":30,"rejected":0,"replay":0,"backward":0}
+{"code":"5/0>1 1>0","nodes":5,"arrows":2,"connected":false,"kind":"disconnected+cycle","valid":10,"rejected":0,"replay":0,"backward":44}
+{"code":"5/0>1 1>0 2>0","nodes":5,"arrows":3,"connected":false,"kind":"disconnected+cycle+merge","valid":60,"rejected":0,"replay":0,"backward":49}
+{"code":"5/0>1 1>0 2>0 3>0","nodes":5,"arrows":4,"connected":false,"kind":"disconnected+cycle+merge","valid":60,"rejected":0,"replay":0,"backward":0}
+{"code":"5/0>1 1>0 2>0 3>1","nodes":5,"arrows":4,"connected":false,"kind":"disconnected+cycle+merge","valid":60,"rejected":0,"replay":0,"backward":0}
+{"code":"5/0>1 1>0 2>0 3>2","nodes":5,"arrows":4,"connected":false,"kind":"disconnected+cycle+merge","valid":120,"rejected":0,"replay":0,"backward":48}
+{"code":"5/0>1 1>0 2>0 3>4","nodes":5,"arrows":4,"connected":false,"kind":"disconnected+cycle+merge","valid":120,"rejected":0,"replay":0,"backward":0}
+{"code":"5/0>1 1>0 2>3","nodes":5,"arrows":3,"connected":false,"kind":"disconnected+cycle","valid":60,"rejected":0,"replay":0,"backward":0}
+{"code":"5/0>1 1>0 2>3 3>2","nodes":5,"arrows":4,"connected":false,"kind":"disconnected+cycle","valid":15,"rejected":0,"replay":0,"backward":0}
+{"code":"5/0>1 1>0 2>3 3>4","nodes":5,"arrows":4,"connected":false,"kind":"disconnected+cycle","valid":60,"rejected":0,"replay":0,"backward":0}
+{"code":"5/0>1 1>0 2>3 4>3","nodes":5,"arrows":4,"connected":false,"kind":"disconnected+cycle+merge","valid":30,"rejected":0,"replay":0,"backward":0}
+{"code":"5/0>1 1>2","nodes":5,"arrows":2,"connected":false,"kind":"disconnected","valid":60,"rejected":0,"replay":0,"backward":0}
+{"code":"5/0>1 1>2 2>0","nodes":5,"arrows":3,"connected":false,"kind":"disconnected+cycle","valid":20,"rejected":0,"replay":0,"backward":0}
+{"code":"5/0>1 1>2 2>0 3>0","nodes":5,"arrows":4,"connected":false,"kind":"disconnected+cycle+merge","valid":120,"rejected":0,"replay":0,"backward":0}
+{"code":"5/0>1 1>2 2>0 3>4","nodes":5,"arrows":4,"connected":false,"kind":"disconnected+cycle","valid":40,"rejected":0,"replay":0,"backward":0}
+{"code":"5/0>1 1>2 2>3","nodes":5,"arrows":3,"connected":false,"kind":"disconnected","valid":120,"rejected":0,"replay":0,"backward":0}
+{"code":"5/0>1 1>2 2>3 3>0","nodes":5,"arrows":4,"connected":false,"kind":"disconnected+cycle","valid":30,"rejected":0,"replay":0,"backward":0}
+{"code":"5/0>1 1>2 2>3 3>4","nodes":5,"arrows":4,"connected":true,"kind":"chain","valid":120,"rejected":0,"replay":337,"backward":50}
+{"code":"5/0>1 1>2 2>3 4>1","nodes":5,"arrows":4,"connected":true,"kind":"merge","valid":60,"rejected":0,"replay":0,"backward":0}
+{"code":"5/0>1 1>2 2>3 4>2","nodes":5,"arrows":4,"connected":true,"kind":"merge","valid":120,"rejected":0,"replay":0,"backward":0}
+{"code":"5/0>1 1>2 2>3 4>3","nodes":5,"arrows":4,"connected":true,"kind":"merge","valid":120,"rejected":0,"replay":0,"backward":0}
+{"code":"5/0>1 1>2 3>1","nodes":5,"arrows":3,"connected":false,"kind":"disconnected+merge","valid":60,"rejected":0,"replay":0,"backward":0}
+{"code":"5/0>1 1>2 3>1 4>1","nodes":5,"arrows":4,"connected":true,"kind":"merge","valid":20,"rejected":0,"replay":0,"backward":0}
+{"code":"5/0>1 1>2 3>1 4>2","nodes":5,"arrows":4,"connected":true,"kind":"merge","valid":60,"rejected":0,"replay":0,"backward":0}
+{"code":"5/0>1 1>2 3>2","nodes":5,"arrows":3,"connected":false,"kind":"disconnected+merge","valid":120,"rejected":0,"replay":0,"backward":0}
+{"code":"5/0>1 1>2 3>2 4>2","nodes":5,"arrows":4,"connected":true,"kind":"merge","valid":60,"rejected":0,"replay":0,"backward":0}
+{"code":"5/0>1 1>2 3>2 4>3","nodes":5,"arrows":4,"connected":true,"kind":"merge","valid":60,"rejected":0,"replay":0,"backward":0}
+{"code":"5/0>1 1>2 3>4","nodes":5,"arrows":3,"connected":false,"kind":"disconnected","valid":120,"rejected":0,"replay":0,"backward":20}
+{"code":"5/0>1 2>1","nodes":5,"arrows":2,"connected":false,"kind":"disconnected+merge","valid":30,"rejected":0,"replay":0,"backward":0}
+{"code":"5/0>1 2>1 3>1","nodes":5,"arrows":3,"connected":false,"kind":"disconnected+merge","valid":20,"rejected":0,"replay":0,"backward":0}
+{"code":"5/0>1 2>1 3>1 4>1","nodes":5,"arrows":4,"connected":true,"kind":"merge","valid":5,"rejected":0,"replay":0,"backward":0}
+{"code":"5/0>1 2>1 3>4","nodes":5,"arrows":3,"connected":false,"kind":"disconnected+merge","valid":60,"rejected":0,"replay":0,"backward":0}
+{"code":"5/0>1 2>3","nodes":5,"arrows":2,"connected":false,"kind":"disconnected","valid":60,"rejected":0,"replay":0,"backward":46}
