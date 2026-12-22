@@ -1,0 +1,163 @@
+{
+  "menu": "3d28ebd6e653fa402a98ebd0df70f3391049d240884c293cdcb724beb066e043",
+  "sources": {
+    "balanced": {
+      "file": "scene.jsonl",
+      "sha": "693e1ef4229b3626619cb3488117db730284426bfaa1e5001e3770856ea0d339",
+      "total": 3309,
+      "path": "arrow-balanced.jsonl",
+      "output": "5bc0f6fece77252f9a0a50614ddc2426e1a44b46fcb42e24694fb8a363980071"
+    },
+    "fresh": {
+      "file": "fresh-colour.jsonl",
+      "sha": "3222ed3c3b5276c322dfe8608357b66529ae06f9912daadb3780435dd78b6397",
+      "total": 2195,
+      "path": "arrow-fresh.jsonl",
+      "output": "e3175b6285298cfa0a3c8750ea9ee5d1f96b24598df22c516f53e6ba66942a29"
+    }
+  },
+  "groups": {
+    "all": {
+      "arrows": 944,
+      "source": 792,
+      "destination": 863,
+      "both": 712,
+      "executed": 712,
+      "issues": {
+        "from/no rank argument": 152,
+        "to/no rank argument": 80,
+        "to/no exact current literal": 1
+      }
+    },
+    "balanced": {
+      "arrows": 504,
+      "source": 432,
+      "destination": 504,
+      "both": 432,
+      "executed": 432,
+      "issues": {
+        "from/no rank argument": 72
+      }
+    },
+    "balanced/name/from": {
+      "arrows": 360,
+      "source": 360,
+      "destination": 360,
+      "both": 360,
+      "executed": 360,
+      "issues": {}
+    },
+    "all/name": {
+      "arrows": 520,
+      "source": 520,
+      "destination": 520,
+      "both": 520,
+      "executed": 520,
+      "issues": {}
+    },
+    "balanced/position/from": {
+      "arrows": 72,
+      "source": 0,
+      "destination": 72,
+      "both": 0,
+      "executed": 0,
+      "issues": {
+        "from/no rank argument": 72
+      }
+    },
+    "all/position": {
+      "arrows": 232,
+      "source": 80,
+      "destination": 151,
+      "both": 0,
+      "executed": 0,
+      "issues": {
+        "from/no rank argument": 152,
+        "to/no rank argument": 80,
+        "to/no exact current literal": 1
+      }
+    },
+    "balanced/property/from": {
+      "arrows": 72,
+      "source": 72,
+      "destination": 72,
+      "both": 72,
+      "executed": 72,
+      "issues": {}
+    },
+    "all/property": {
+      "arrows": 192,
+      "source": 192,
+      "destination": 192,
+      "both": 192,
+      "executed": 192,
+      "issues": {}
+    },
+    "fresh": {
+      "arrows": 440,
+      "source": 360,
+      "destination": 359,
+      "both": 280,
+      "executed": 280,
+      "issues": {
+        "from/no rank argument": 80,
+        "to/no rank argument": 80,
+        "to/no exact current literal": 1
+      }
+    },
+    "fresh/name/from": {
+      "arrows": 80,
+      "source": 80,
+      "destination": 80,
+      "both": 80,
+      "executed": 80,
+      "issues": {}
+    },
+    "fresh/name/to": {
+      "arrows": 80,
+      "source": 80,
+      "destination": 80,
+      "both": 80,
+      "executed": 80,
+      "issues": {}
+    },
+    "fresh/position/from": {
+      "arrows": 80,
+      "source": 0,
+      "destination": 79,
+      "both": 0,
+      "executed": 0,
+      "issues": {
+        "from/no rank argument": 80,
+        "to/no exact current literal": 1
+      }
+    },
+    "fresh/position/to": {
+      "arrows": 80,
+      "source": 80,
+      "destination": 0,
+      "both": 0,
+      "executed": 0,
+      "issues": {
+        "to/no rank argument": 80
+      }
+    },
+    "fresh/property/from": {
+      "arrows": 60,
+      "source": 60,
+      "destination": 60,
+      "both": 60,
+      "executed": 60,
+      "issues": {}
+    },
+    "fresh/property/to": {
+      "arrows": 60,
+      "source": 60,
+      "destination": 60,
+      "both": 60,
+      "executed": 60,
+      "issues": {}
+    }
+  },
+  "raw": "2d418d7916f0b022da961c88401ff72fb7b232c4aad625f2a34743bc19b284df"
+}
