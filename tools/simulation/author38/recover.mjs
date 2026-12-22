@@ -8,6 +8,21 @@ export function recoverAnswer(receipt,ids){
   // Repair a JSON delimiter only when the parser identifies this exact
   // location outside the quoted value. Keep the original receipt immutable.
   let draft=receipt.raw
+  // A single pair of escaped opening and closing JSON delimiters can
+  // appear outside a string. Remove just the two outside backslashes.
+  // Every byte inside the quoted value must remain identical.
+  const opening='"say":\\"',closing='\\"}'
+  const at=draft.indexOf(opening),end=draft.indexOf(closing)
+  if(at>=0&&at===draft.lastIndexOf(opening)&&end>at+opening.length&&end===draft.lastIndexOf(closing)){
+    const start=at+opening.length-2
+    const clean=draft.slice(0,start)+draft.slice(start+1,end)+draft.slice(end+1)
+    const parsed=answer({...receipt,raw:clean},ids)
+    if(parsed.items.length===ids.length){
+      const saved=JSON.parse(draft.slice(start+1,end)+'"')
+      assert(parsed.items.some(v=>v.say===saved))
+      return {...parsed,edits:[start,end].map(offset=>({offset,from:'\\',to:''}))}
+    }
+  }
   const delimiters=[]
   if(draft.startsWith('{"messages":[')&&draft.trimEnd().endsWith(']')){
     // The outer object sometimes ends one delimiter short. Require every
