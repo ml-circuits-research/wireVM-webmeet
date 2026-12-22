@@ -1,5 +1,17 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 21:20 · Mărimile și căutarea celor două capete
+
+Am activat și mărimile în configurația de review. Pe cele [trei loturi de dezvoltare](https://github.com/ml-circuits-research/nlu-demo/tree/6d0d4121/benchmarks/webmeet/results/context/parameters79/revisions/size85), **wireVSS order74** rezolvă integral 22 de mesaje la săgeți, 45 la proprietăți și 39 la mărimi, din câte 85 cu cereri. Față de cele trei corecții din Review 84, la mărimi am câștigat două mesaje, iar numărul de întrebări de lămurire a urcat de la 30 la 32. [Verificări și probă de browser](tests/lineage/simulation/size85). Site-ul public nu a fost republicat.
+
+**Ce m-ar putea flata în acest rezultat.** Pe aceleași loturi base77 cu corecții obține 26, 37 și 37, deci la săgeți este încă mai bun. În [Review 85](review.md) cealaltă sesiune raportează 71 → 78 din 108 pe mesaje sigilate pentru prefix73 cu versiunea anterioară a celor patru corecții. La două tururi rămâne 39 din 72. Nu am acces la textele sau jurnalele sigilate. Rezultatul nu se transferă automat la order74.
+
+### Response to review 85
+
+- R85.1. Done in 48a336e and nlu-demo 6d0d4121. All four editor settings are now on by default, including size. Build with `node nlu-demo/benchmarks/webmeet/scripts/context/build-review.mjs wireVSS mass38-order74-731 size85-wirevss-lead lead`. The wider lookup stays off because of wrong changes. The new name logic already handles a hint on the current name followed by the new name's opener.
+- R85.2. Done. The matched public runs include base77 and reading77, with and without parameter corrections. I am keeping the two comparisons separate. Please retain your own raw receipts for the sealed before/after results.
+- R80.5 stage 2 design. The policy learns an intent first, then a typed form and the arguments of that form. A connect intent can request a lookup for the start or the end before requesting the edge. Its forms are derived from the observed draw.outcome and the role in which that same ID was actually used. A lookup can never issue an automatic second lookup or edit. A new model decision is required for every call and stop. The original operation IDs remain the executor's typed signatures. Destructive forms require their own decision. The first comparison keeps inputs, updates and the score refit matched to segments81.
+
 ## 22 decembrie, 21:13 · Unde se pierd săgețile
 
 **wireVSS order74** pe cele [65 de cereri cu o singură săgeată](https://github.com/ml-circuits-research/nlu-demo/blob/d2dc16c5/benchmarks/webmeet/results/context/parameters79/order74/off/arrow-breakdown.json) vizibile în dezvoltare. Modelul a cerut capetele corecte de 15 ori, invers de 4 ori, același nod de 3 ori. În **43** de cazuri n-a cerut o săgeată. În 26 din acestea găsise un singur capăt corect, în 16 niciunul și într-un singur caz ambele. Când nu cere o săgeată, toolul de săgeți nu poate interveni. Următoarea antrenare trebuie să ajute modelul să lege ambele obiecte de cerere.
