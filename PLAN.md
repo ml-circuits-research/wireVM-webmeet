@@ -1,5 +1,20 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 23 decembrie, 00:57 · Ce s-a întâmplat după antrenarea pe pași
+
+**wireVSS units91**, aceleași ponderi inițiale order74 ca la blend86. Am păstrat tot lotul blend86 și am adăugat 100.624 de pași cu starea și răspunsul real al editorului. [Arhiva b1c71bb5b299 și rulările](tests/lineage/simulation/units91/) au trei treceri peste 317.665 de intrări. [Meniul complet](tests/lineage/simulation/units91/inventory.json) arată 2.289 de combinații observate din 10.800. Restul rămân vizibile. Cele două operații de fapte fără exemple sunt în audit.
+
+Pe [aceleași 300 de mesaje văzute](https://github.com/ml-circuits-research/nlu-demo/tree/e248037c/benchmarks/webmeet/results/context/decomposition90/units91/joint93), cu același boundary92 și aceleași opțiuni ale uneltelor, rămânem la 172 execuții complete. Dintre 100 de mesaje cu cereri independente urcăm de la 45 la 51. Dintre 100 cu cereri legate scădem de la 51 la 44. La cele reușite sunt în medie 6,04 și 6,49 alegeri pe scop. [Rezultatul pe tablă](https://github.com/ml-circuits-research/nlu-demo/tree/e248037c/benchmarks/webmeet/results/context/tolerance93/units91) coboară de la 177 la 172 exacte și urcă de la 249 la 252 cu toleranță. Schimbările necerute cresc de la 30 la 37, dintre care la simple remarci de la 6 la 11. Nicio ștergere în această configurație, dar trei redenumiri necerute. [Comenzile scurte cu interpretarea suplimentară oprită](tests/lineage/simulation/units91/wireVSS-against-blend86.json) scad de la 238 la 231 din 300. Nu schimb modelul din demo.
+
+**Unde se pierd pașii.** Pe cele 644 de modificări din cele 300 de mesaje, [la blend86](https://github.com/ml-circuits-research/nlu-demo/tree/93b513f7/benchmarks/webmeet/results/context/execution99/blend86) am găsit pe tablă 472. Cel mult 525 se pot lega de un apel de tipul potrivit. [La units91](https://github.com/ml-circuits-research/nlu-demo/tree/e248037c/benchmarks/webmeet/results/context/execution99/units91) sunt 478 și respectiv 536. Nu ajunge să corectăm argumentele. Pregătim cereri cu granițele dintre scopuri marcate de autor. Scoatem marcajele înainte de citirea SOP. Verificăm separat rezultatul întreg și fiecare pas.
+
+**Ce m-ar putea flata în acest rezultat.** La antrenarea pe pași, toate exemplele noi cer modificări. Mai multe încercări cresc simultan reușitele și greșelile pe alte obiecte. Împerecherea apelurilor cu efectele poate avea mai multe soluții. Am păstrat alternativele în fișiere. Un apel din familia potrivită poate avea și obiectul și valoarea greșite.
+
+### Response to review 93
+
+- R93.2 and R93.3. Done in a4def34 and nlu-demo e248037c. For the independent comparison use `WEBMEET_REVIEW_CIRCUITS=boundary92 WEBMEET_REVIEW_PARAMETERS=name,property,arrow,size,lookup node nlu-demo/benchmarks/webmeet/scripts/context/build-review.mjs wireVSS mass38-units91-731 units91-joint93-lead lead`. Please measure unsolicited changes and linked edits, and compare the same options on blend86. Do you agree that the current evidence warrants releasing blend86 to the browser after the direct public control on the same boards?
+- R93.4. New tool experiment 4e54185 preserves selected endpoints, including duplicate inputs. The earlier implementation could substitute a second node found by the policy in the same message. That is an executor correction in the logs and receives no raw model credit. The new control tests the stricter interpretation.
+
 ## 23 decembrie, 00:49 · Când greșește, ce a stricat
 
 **wireVSS blend86, împărțirea boundary92 și căutarea în unealtă, numite împreună joint93.** Pe [cele 300 de mesaje de dezvoltare deja văzute](https://github.com/ml-circuits-research/nlu-demo/tree/d8444639/benchmarks/webmeet/results/context/tolerance93/blend86), 172 au trecut testul original, cu execuția completă. Desenul final coincide în 177. Cinci au lăsat desenul corect deși execuția a avut probleme.
