@@ -1,0 +1,65 @@
+// Exercise the host with explicit decisions. No model receives prediction credit.
+import {test,after} from 'node:test'
+import assert from 'node:assert/strict'
+import {openModel} from '../../models/common/release.mjs'
+import {policy} from '../../tools/simulation/arms.mjs'
+import {request} from '../../wireVMTools/common/inference.mjs'
+import {initial,start} from '../../wireVMTools/diagram/scene.mjs'
+import {wire,str} from '../../wireVMTools/common/wires.mjs'
+
+const {runtime}=await openModel('wireVSS',{weights:false,observer:'typed'})
+runtime.host.partialResults=true
+const active=await policy(runtime,'frozen')
+after(()=>runtime.lib.close())
+const reading=[['Ferry','Jetty','green'].map((v,i)=>wire('n'+i,'syntax.nominal',str('head',v)))]
+const state=()=>start(initial([['Pier','blue']]))
+const node={type:'tool.draw-node',args:{name:'literal.Ferry'}}
+const edit={type:'tool.draw-set',args:{target:'obj1',property:'p.colour',value:'literal.green'}}
+const fail={type:'tool.draw-arrow',args:{from:'obj1',to:'obj1'}}
+const again={type:fail.type,args:{to:'obj1',from:'obj1'}}
+const predict=(s,steps)=>request(active,s,reading).predict({begin:()=>()=>steps.shift()??null})
+
+test('immediate identical refusal interrupts the live decoder and keeps successful edits',async()=>{
+  const steps=[node,fail,again,edit]
+  const r=await predict(state(),steps)
+  assert.deepEqual(steps,[edit])
+  assert.equal(r.decisions,3)
+  assert.equal(r.repeatedRejection,3)
+  assert.deepEqual(r.calls,[node,fail,again])
+  assert.deepEqual(r.receipts.map(q=>q.status),['changed','failed','skipped'])
+  assert.match(r.interrupted,/Stopped at request 3/)
+  assert.match(r.response,/Stopped at request 3/)
+  assert.equal(r.partial,true)
+  assert.equal(r.session.scene.objects[1].label,'Ferry')
+  assert.equal(r.session.scene.objects[0].colour,'blue')
+})
+
+test('two rejections and no success report the interrupted position without changing state',async()=>{
+  const s=state()
+  const r=await predict(s,[fail,again])
+  assert.equal(r.session,s)
+  assert.equal(r.decisions,2)
+  assert.equal(r.repeatedRejection,2)
+  assert.match(r.error,/Stopped at request 2/)
+  assert.match(r.response,/Stopped at request 2/)
+})
+
+test('different arguments, a real STOP, or an intervening success do not trigger interruption',async()=>{
+  const other={type:fail.type,args:{from:'obj1',to:'obj99'}}
+  for(const steps of [[fail,other,edit],[fail,edit,again],[fail]]){
+    const n=steps.length
+    const r=await predict(state(),steps)
+    assert.equal(r.decisions,n+1)
+    assert.equal(r.interrupted,undefined)
+    assert.equal(r.repeatedRejection,undefined)
+  }
+})
+
+test('a precomputed program keeps its independent suffix',async()=>{
+  const text='@t1 tool.draw-arrow from=$obj1 to=$obj1 @t2 tool.draw-arrow to=$obj1 from=$obj1 @t3 tool.draw-node name=$literal.Ferry'
+  const r=await request(active,state(),reading).predict({generate:async()=>text})
+  assert.equal(r.decisions,1)
+  assert.equal(r.interrupted,undefined)
+  assert.equal(r.session.scene.objects[1].label,'Ferry')
+  assert.deepEqual(r.receipts.map(q=>q.status),['failed','failed','changed'])
+})

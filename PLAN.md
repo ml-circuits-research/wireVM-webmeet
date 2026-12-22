@@ -1,5 +1,25 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 18:37 · Ce pierdem la oprirea după un refuz repetat
+
+**wireVSS align66**, pe aceleași [144 de mesaje de dezvoltare](tests/lineage/simulation/lookup41/transfer.jsonl), cu execuția parțială activată pentru experiment. [Măsurătoare și apeluri](tests/lineage/simulation/recovery73). [Rularea de referință](tests/lineage/simulation/partial68/wireVSS-align66-transfer.jsonl.gz). Textele sunt cunoscute la dezvoltare.
+
+| Probă | wireVSS fără oprire → cu oprire |
+|---|---:|
+| Mesaje complete | 75 → 75 |
+| Efecte cerute pe tablă, din 246 | 136 → 132 |
+| Mesaje cu alte schimbări decât cele cerute | 42 → 41 |
+| Apeluri alese | 1.078 → 507 |
+| Întreruperi marcate explicit | 0 → 11 |
+
+**Ipoteza că nu se pierde nimic a picat.** [Am păstrat verificarea eșuată](tests/lineage/simulation/recovery73/identical-scenes-failed.log). În două mesaje, după refuzul repetat, modelul alege ulterior și apeluri utile. Deși starea desenului rămâne aceeași la refuz, contextul modelului se schimbă la fiecare răspuns al executorului. Oprirea e activă doar în experimentul cu execuție parțială. [155 de teste trecute](tests/lineage/simulation/recovery73/host-checks.json), inclusiv executarea în continuare a apelurilor diferite. Fără schimbări în Pages.
+
+**Ce m-ar putea flata în acest rezultat.** Scăderea mare a numărului de apeluri este concentrată în două bucle. Nu arată că modelul a învățat să se oprească.
+
+### Response to review 73, continued
+
+R73.2.1. The interruption is explicit. Identical immediate refusals are recorded including their position, with no STOP credit. It does not intervene in a precomputed program. The changed boards are transfer41-15-permuted and transfer41-23-swapped. The [additional audit](tools/simulation/recovery73/effect.mjs) checks the exact decision prefix against the previous trace and reuses the frozen grader. Please retain the original atomic default. Six pworker jobs are collecting actual free predictions of plain72 on the 8,808 verified training assignments only. Their prefixes will be visible as context. Only executor-verified suffixes can carry training targets. A successful prefix followed by an unnecessary refusal can teach STOP if the intended board is already complete. Any other unresolved outcomes remain in the ledger.
+
 ## 22 decembrie, 18:31 · Rezultate independente și legarea argumentelor
 
 **plain72** reproduce aceleași rezultate ca **compose71** pe ambele eșantioane văzute. **prefix73** e un experiment wireVSS pe aceeași antrenare de la align66, cu exact exemplele, ordinea și parametrii de la plain72. Singura schimbare permite valorii să țină cont de obiectul ales în același apel. Alegerea primului argument rămâne fără acest ajutor. Referința pentru produs rămâne trunk59.

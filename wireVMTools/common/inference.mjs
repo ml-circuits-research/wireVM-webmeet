@@ -30,10 +30,12 @@ export function request(runtime,state,reading,text){
     let raw='',decisions=0
     const independent=host.partialResults===true
     const receipts=[],unavailable=new Set()
+    let refusedCall
     const result=()=>({decisions,calls,observations,raw})
     // A failed decision occupies its own position. It grants no handle. Never
     // infer which other call depended on it from order or from the input.
     function reject(item,issue,status,missing){
+      refusedCall={type:item.type,args:{...item.args}}
       const row=rejection(calls.length,item,issue,status,missing)
       unavailable.add(row.id)
       receipts.push(record(calls.length,item.type,[row]))
@@ -65,6 +67,7 @@ export function request(runtime,state,reading,text){
       for(const w of rows)if(w.type==='draw.outcome'&&['missing','ambiguous','conflict'].includes(get(w,'status')))
         unavailable.add(w.id)
       receipts.push(record(calls.length,item.type,rows))
+      refusedCall=undefined
       observations.push(...rows)
       enc.add(rows)
     }
@@ -86,6 +89,23 @@ export function request(runtime,state,reading,text){
           decisions++
           const next=choose(enc)
           if(!next)break
+          // A refusal rolled the call back. Only an immediately repeated
+          // selection by the live decoder is deterministic on that world.
+          // A precomputed program may still have independent calls to run.
+          if(independent&&calls.length<menu.limit&&refusedCall&&next.type===refusedCall.type&&
+            Object.keys(next.args).length===Object.keys(refusedCall.args).length&&
+            Object.entries(refusedCall.args).every(([k,v])=>Object.hasOwn(next.args,k)&&next.args[k]===v)){
+            const position=calls.length+1
+            const reason='Stopped at request '+position+'. It repeats the rejected request '+(position-1)+'.'
+            calls.push(next)
+            reject(next,reason,'skipped',[])
+            const stopped={partial:true,interrupted:reason,repeatedRejection:position}
+            if(receipts.every(r=>r.issue)){
+              const response=receipts.map(describeReceipt).join('\n')
+              return {session:state,...result(),receipts,response,error:response,...stopped}
+            }
+            return {...commit(),...stopped}
+          }
           await attempt(next)
         }
       }
