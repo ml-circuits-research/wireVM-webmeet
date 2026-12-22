@@ -1,3 +1,4 @@
+import {editorExecution} from '../../models/common/editor-execution.mjs'
 import {withAcknowledgement} from '../../wireVMTools/misc/acknowledgement.mjs'
 // Experimental weights only, deliberately separate from the public 66-operation release.
 import {readFile} from 'node:fs/promises'
@@ -20,6 +21,11 @@ export async function loadCandidate(mode,path,available,trace,{reusePrefix,profi
       throw Error('Wrong source order reader')
     runtime.readReply=reader.readReply
     runtime.host.sourceOrder=true
+  }
+  // Reproduction scripts pin their original host options. A new ordered
+  // candidate uses the same editor setup as its browser build by default.
+  if(info.simulation.sourceOrder&&process.env.WEBMEET_ARCHIVE_CONTROL!=='1'){
+    Object.assign(runtime.host,editorExecution())
   }
   if(info.simulation.segmentValues){
     if(!runtime.host.sourceOrder)throw Error('Missing ordered segments')

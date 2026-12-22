@@ -1,6 +1,7 @@
 // The same typed input and question order as the frozen simulation arm.
 // Keep the training contract independent of lower, per-chat resource limits.
 import {interviewPolicy} from '../../wireVMTools/profiling/sequence.mjs'
+import {editorExecution} from './editor-execution.mjs'
 import {adjacent} from '../profiling/interview/adjacent.mjs'
 
 export async function jointRuntime(base,item,settings,limits={}){
@@ -11,6 +12,10 @@ export async function jointRuntime(base,item,settings,limits={}){
   }
   if(arm!=='frozen'||base.lib.config.dataset!==item.joint.sourceMenu)
     throw Error('Unsupported joint model contract')
+  if(item.joint.sourceOrder){
+    Object.assign(base.host,editorExecution(),{sourceOrder:true,nominalSpans:true})
+    if(item.joint.segmentValues)base.host.segmentValues=true
+  }
   const runtime=await interviewPolicy(base,settings,{positions,windowSize:contextSize})
   adjacent(runtime)
   const config=runtime.lib.config

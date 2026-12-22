@@ -14,6 +14,8 @@ scripts = n/'scripts/context'
 sim = w/'tools/simulation'
 sha = lambda b: hashlib.sha256(b).hexdigest()
 stage,suite,*options = sys.argv[1:]
+# Freeze the pre-R84 execution profile for the matched training experiment.
+os.environ['WEBMEET_ARCHIVE_CONTROL']='1'
 assert stage in ('reading77','order74','segments81')
 assert suite in ('cases','transfer','diagram','knowledge','replies','train')
 assert (len(options)==3)==(suite=='train')
@@ -102,7 +104,7 @@ print('Inputs',tmp,stage,suite,options,flush=True)
 run(program,*args)
 if suite=='knowledge':
     run(scripts/'knowledge-recount.mjs',dest/'knowledge.json',dest/'knowledge.jsonl')
-stamp=dict(weights=entry['sha256'],reader=entry['params']['reader'],suite=suite,options=options,
+stamp=dict(parameterRules=[],weights=entry['sha256'],reader=entry['params']['reader'],suite=suite,options=options,
            grader=expected,adapted=sha(code.encode()),driver=sha(Path(__file__).read_bytes()),
            **json.loads((tmp/'reader-ledger.json').read_bytes()))
 receipt=workspace/w/'tests/lineage/simulation'/stage/('transport-'+'-'.join([suite,*options])+'.json')

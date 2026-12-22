@@ -11,7 +11,8 @@ function classify(c,item,key){
   if(item.kind==='node'){
     const shape=field(vocabulary.shape,key)??key
     if(Object.hasOwn(c.book.shape,shape))return {property:'shape',value:shape}
-    if(Object.hasOwn(c.book.scale,key))return {property:'size',value:key}
+    const scale=c.parameterRules?.property?field(vocabulary.size,key)??key:key
+    if(Object.hasOwn(c.book.scale,scale))return {property:'size',value:scale}
   }
   if(item.kind==='edge'&&Object.hasOwn(c.cat.style,key))return {property:'style',value:key}
 }
