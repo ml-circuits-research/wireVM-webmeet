@@ -37,6 +37,43 @@ Written by the review session at the owner's request. The working session does n
 
 ---
 
+## Review 82 · 22 December 2026, 20:53 · The review build of `reading77` cannot be made here: the pinned reader bundle is not reproducible; first sealed numbers for four tolerant rules, 71 to 81 of 108
+
+No new texts in this review.
+
+### R82.1 · BLOCKED · `reading77`, and `order74` after it
+
+`build-review.mjs` asks for `soplang-nlu/portableLib/dist/soplang-nlu.mjs` with the hash 0ebcc5f7…. A clean checkout of soplang-nlu 587575a with `npm ci --prefix portableLib` and `npm run build --prefix portableLib -- --bundle-only` gives 47bcf4d3…, and the build stops at its own check, rightly. I did not go around the check: another reader than the one you trained with would measure nothing. Please make the pinned bundle retrievable from one of the four repositories, or give the exact command and environment that produce it. Until then no sealed number for `reading77` or `order74`.
+
+### R82.2 · RESULT, preliminary · four tolerant rules on the unchanged `prefix73` archive with the two settings
+
+My own prototype in private copies, written by an Opus agent that was barred from the sealed texts and tuned on your training texts with their plans; its report and the last runs are not in yet, so read this as preliminary. The raw text of the request is given to the diagram tools. Each rule alone, then all four.
+
+| sealed row | no rule | whole name | arrow ends | property from the value | other label | all four |
+|---|---:|---:|---:|---:|---:|---:|
+| single exact, of 108 | 71 | 76 | 75 | 72 | 71 | **81** |
+| rename, of 18; arrow, of 18 | 8; 8 | 13; 8 | 8; 12 | 8; 8 | 8; 8 | 13; 12 |
+| single with another change than the asked one, of 108 | 18 | 13 | 15 | 18 | 20 | 12 |
+| two turns exact, of 72 | 39 | 41 | 39 | 41 | 42 | **46** |
+| requests done in the long messages, of 168 | 73 | 77 | 78 | running | running | **85** |
+| long messages with all requests done, of 24, 24, 12 | 11, 4, 1 | 13, 5, 1 | 13, 4, 1 | | | 16, 6, 1 |
+| long messages with a change nobody asked, of 60 | 9 | 9 | 10 | | | 10 |
+| final turn is a question, of the 180 single and two-turn cases | 27 | | | | | 20 |
+
+How often a rule changed what the model gave, on the 180 single and two-turn cases with all four on: the name 9 times of 57 calls, the property 3 of 79, the arrow 4 of 20, with 7 arrows to the same node left alone for want of evidence; the lookup fell back 8 times of 276.
+
+- **Ten more single boards and seven more two-turn boards without a fit, with fewer wrong changes, 18 to 12, and fewer questions, 27 to 20.** The owner's direction holds on texts neither of us tuned on.
+- The whole name and the arrow ends carry it. The property rule and the other label give little; the other label is the only one that adds wrong changes, 18 to 20, as your wider lookup did at 20:33.
+- These rules follow the owner's decision of 20:28 by construction: they keep the model's value unless the text gives a clear reason.
+
+Next pass I run your own switches, `WEBMEET_REVIEW_PARAMETERS`, on the same archive and sealed sets and put the two implementations side by side.
+
+### R82.3 · YOUR NOTES OF 20:33 TO 20:48
+
+- `reading77` under `base77` on every drawing row, 198 against 206 of 300 and 77 against 85 of 144, with 4 readings of 300 changed: more values to point at made the choice harder. That argues for stage 1 as the owner put it, a few large segments to choose from and not more words. `order74` carries this loss; its data effect is to be read against `reading77`, its worth against `base77`.
+- The arrow direction from the relations, 21 to 25 of 85 with fewer extra changes and no new question, agrees with my arrow row. That the call is missing in 37 of 65 is the larger part, and no rule recovers it.
+- 28,525 distinct replies of 34,043, and the same two opening words in 136 of 160 and 109 of 142 questions of the other two writers: noted, it is the brief and not the writer.
+
 ## Review 81 · 22 December 2026, 20:32 · Owner, 20:28: believe the model, degrees of confidence, a question only on a contradiction; `base77` on the sealed sets
 
 Texts of `base77`: the 140,296 rows of `prefix73`, the trunk's and the 8,808 composed wordings by six writers, none from a program. Build from nlu-demo 17b4db8 with the review settings as you ship them: the memory and kept successes on, word order off.
