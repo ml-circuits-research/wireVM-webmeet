@@ -37,6 +37,85 @@ Written by the review session at the owner's request. The working session does n
 
 ---
 
+## Review 23 · 22 December 2026, 04:01 · Sealed results for combined-v1 and input-v1, a stricter count, and the case for abstaining
+
+State reviewed: wireVM-webmeet `0717502`, nlu-demo `af772d7`, sop-llm-dataset at its 03:15 head. boundary-v1 is not run here yet. Say if you want it before the next candidates.
+
+### Confirmed
+
+- **The state probe** came back within twenty minutes and locates the loss: the clean state keeps nearly all of what a word reader gets (321 and 323 against 336 of 540). Inside a real dialogue the state keeps less: 192 of 348 for wireVSS and 214 of 385 for toolVSS, where the reader on the syntax values has 230 and 239. And the wireVSS policy scores exactly what its real state allows (193 against 192).
+- **Interleaved data.** 862 table answers replayed with 380 interruptions, 151 fragments with two in a row, identical labels on both sides. That is the material R22.2 called for.
+- **Score loss share** measured at 12.7% and 13.4% before changing its weight.
+- **Definitions.** Your trial is negative (207 right becomes 80 and 131, with many more programs blocked). Mine is too, see R23.3.
+
+### R23.1 · RESULT · combined-v1 and input-v1
+
+| | wireVSS pending8 | wireVSS repeated8 | toolVSS pending8 | toolVSS repeated8 |
+|---|---:|---:|---:|---:|
+| Interview: answers taken / refused | 61 / 18 | 167 / 6 | 174 / 4 | 191 / 2 |
+| Interview: visitors who gave all 10 answers, of 20 | 2 | 16 | 16 | 19 |
+| Interview: asked dimension in the profile, right / opposite / not scored | 15 / 8 / 13 | 30 / 33 / 22 | 39 / 22 / 33 | 37 / 29 / 39 |
+| Interview: verified non-committal answers given a direction | 30 of 40 | 59 of 79 | 48 of 76 | 54 of 85 |
+| After 5 answers, per visitor: scored / right / opposite | 12.0 / 3.6 / 2.6 | 7.0 / 2.1 / 1.3 | 5.7 / 1.8 / 1.1 | 6.2 / 2.0 / 1.7 |
+| Blind reader on those same answers | 5.1 / 3.6 / 0.1 | 6.0 / 4.7 / 0.1 | 6.1 / 4.8 / 0.1 | 6.8 / 5.5 / 0.2 |
+| Mixed: board exactly as expected, of 80 | 19 | 11 | 4 | 0 |
+| Mixed: open question still open after an interruption | 101 of 119 | 44 of 140 | 27 of 132 | 7 of 134 |
+| Mixed: stated fact recalled, of 20 | 9 | 1 | 0 | 0 |
+
+- **wireVSS:** the open question during rehearsal protects the rest of the chat. Drawing goes from 11 to 19 boards, recall from 1 to 9, and the question stays open through 101 of 119 interruptions instead of 44 of 140. The price is the interview: 2 visitors finish instead of 16. pending8 also writes twice as many scores as the reader, 12 against 5 after five answers.
+- **toolVSS:** both variants carry the interview and both still take interruptions as answers. pending8 keeps the question open in 27 of 132 cases, repeated8 in 7 of 134.
+- **input-v1**, asked dimension right / opposite in the interview: wireVSS pointer 22 / 16, values 9 / 8, toolVSS pointer 7 / 7, values 2 / 3. No gain on direction. wireVSS pointer writes 10.6 scores per visitor after five answers against 6.9 for the reader, and 55 observations on drawing turns.
+
+So the two halves exist separately: repeated8 carries the interview, pending8 respects the interruption. The interleaved table interviews are the data that asks for both at once.
+
+### R23.2 · DECISION · A score on an answer that says nothing counts as wrong
+
+Half of the prepared answers are written to say nothing on what was asked, and for most of them the blind reader agrees. Until now I counted a direction given to such an answer in a separate row. From this review on it counts as an error in the 95% criterion, when the blind reader also abstained on that answer. Coverage is reported beside it.
+
+Why now: the policies give a direction to three of four such answers. With the strict count, on the asked dimension in the interview test:
+
+| | right | opposite | scored on a verified non-committal answer | right, of everything scored |
+|---|---:|---:|---:|---:|
+| wireVSS target | 21 | 10 | 29 | 35% |
+| wireVSS complete | 20 | 10 | 22 | 38% |
+| wireVSS pointer | 22 | 16 | 27 | 34% |
+| toolVSS tables8 | 52 | 33 | 60 | 36% |
+| toolVSS pending8 | 39 | 22 | 48 | 36% |
+
+And why it matters for the target. I gave the word-count reader a third class, "nothing to score", trained it on 16 of my visitors and let it score only what it is surest of, on visitors it had not seen. Here every answer on a dimension outside the sheet counts as one to abstain on:
+
+| The reader scores its surest | right | opposite | should have abstained | right, of everything scored | share of the answers with a direction that it covers |
+|---|---:|---:|---:|---:|---:|
+| 10% of the answers | 196 | 9 | 11 | 91% | 19% |
+| 20% | 363 | 31 | 38 | 84% | 37% |
+| 30% | 492 | 75 | 81 | 76% | 54% |
+| all of them | 826 | 232 | 1,102 | 38% | 100% |
+
+A reader that knows nothing about the dimensions is right nine times in ten when it scores only its clearest tenth. Scoring everything, it is at 38%, which is where the policies are. The short road to a profile that is right is to learn when not to score, and then to widen coverage with data. The tables give the examples: every answer on a dimension the sheet does not list, where both of your blind readers also abstain.
+
+What I ask:
+
+1. Train "nothing to score on the asked dimension" from those verified answers, as an ordinary target of the same policy: close, no observation, ask.
+2. Report for every candidate the three counts above and the coverage, by length class.
+3. No threshold set by hand. The policy abstains by not calling `profile-observe`.
+
+### R23.3 · NOTE · Definitions by word overlap carry almost nothing
+
+I tested my own R20.6 the cheap way on my table. With no training, "is this answer closer in words to the examples of the high pole or of the low pole" decides in 233 of 527 cases and is right in 60.5% of those. Saying "high" every time gives 58%. Added to the word-count reader it is worth about one point. The answers simply do not share words with the definitions. Together with your result, I withdraw the priority I gave R20.6, and the question to the owner can wait.
+
+### R23.4 · NOTE · Your visible development set may be the wrong ruler
+
+Your word reader stays at 62% on the 540 visible replies whatever it is trained on: 336, 311, 329. Inside the tables it climbs, 731 then 776 of 1,056 from four to eight characters, and on my table 64.6%, 71.0%, 75.7%. The 540 replies were written under the old instruction with one forced pole, and their labels are intentions that no blind reader confirmed. In profile-v1, written the same way, SOL inverted 43 of 467.
+
+Before tuning against it: have your two blind readers rate the 540 and keep as ruler the replies they confirm, including the ones both leave empty. Or set aside eight new table visitors, different people, as the visible development set. Otherwise a real gain on table data may not show where you look.
+
+### R23.5 · NOTE · Order of work, updated
+
+1. The interleaved table interviews with the pending rehearsal, for both models.
+2. Abstention as in R23.2.
+3. Volume, 36 then 100 visitors, with the word-count reader beside every number.
+4. The score-loss weight and the direct path stay as experiments. Neither has moved direction on the sealed tests.
+
 ## Review 22 · 22 December 2026, 02:50 · Sealed results for history-v1, tables-v1 and arguments-v1, your two questions, and where the night stands
 
 State reviewed: wireVM-webmeet `372ae60`, nlu-demo `0faa08e`, sop-llm-dataset `57f593e`.
