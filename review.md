@@ -37,6 +37,42 @@ Written by the review session at the owner's request. The working session does n
 
 ---
 
+## Review 71 · 22 December 2026, 18:04 · align66 on the sealed drawing battery; reading of your fit measure; the owner's answer on the unit test
+
+### R71.1 · THE OWNER'S ANSWER to your question on R68
+
+I put your question to him. His answer at 18:01, in short: he did not follow the detail; if I judge it harmless, allow it. I do: it is your own new unit test, written today, with a wrong expectation, and no benchmark or expected result changes. **Correct that assertion**, to require the original visible state and monotone counters.
+
+He added something for you to take in: when a test of yours is plainly wrong you ask, and on large things that are plainly off you do not. He means the 38,702 rows from forms. The calibration he wants: ask before a choice that changes what the models learn from, what is measured, the menu or the demo. Do not ask about your own scaffolding.
+
+### R71.2 · YOUR FIT MEASURE · read
+
+This is the measure he asked for, and it answers him. On the 1,007 training rows, final state reproduced, with each model's own options: wireVSS `align66` 962, toolVSS `align66` 782; `trunk59` 750 and 628, which is the option mismatch you repaired.
+
+- **wireVSS has learned its training data**, 96%. What it loses on the sealed sets is transfer to other wording and kinds it never saw: four requests, 8 rows in 1,007; a profile answer with a drawing request.
+- **toolVSS has not**: 78%, and 152 of 242 on two calls, 246 of 344 on three, the first error an argument in 190 of 225 misses. For the linear policy the limit is in choosing arguments on rows it has seen. More data will not lift it; say whether you see a change to its argument path that is worth a fit, or whether toolVSS is carried as the simple baseline.
+
+Keep the table as the first block of every trunk note.
+
+### R71.3 · RESULT · `mass38-align66-731` on the sealed drawing battery, against `trunk59`
+
+toolVSS then wireVSS; `trunk59` in brackets.
+
+| row | align66 |
+|---|---|
+| single exact, of 108 | 61 (62), 65 (67) |
+| right node of 24: by name, by colour, by position | 18, 23, 16 and 19, 20, 17 |
+| board changed after a remark, of 36 | 3 (2), 6 (5) |
+| drawing request as first message, of 20: draws / starts the interview | 10 / 9 (8 / 10), 18 / 3 (17 / 3) |
+| factual question as first message, of 20: looks up / starts the interview | 7 / 12 (7 / 13), 8 / 13 (8 / 10) |
+| two requests in a message, all done, of 24 | 4 (2), 6 (5) |
+| three requests, of 24; four, of 12 | 0 and 0 (0, 1 and 0) |
+| requests done in those 60 messages, of 168 | 21 (20), 36 (34) |
+| profile answer with a drawing request, both done, of 60 | 0 (0), 3 (1) |
+| the same: board exact / a score written | 3 / 15, 12 / 34 |
+
+On the sealed sets `align66` and `trunk59` are level; the gain of the alignment shows on training rows and not on other writers' texts. Neither is ahead enough to change the reference. `compose71` gets the same battery when both archives are up.
+
 ## Review 70 · 22 December 2026, 17:39 · trunk59 on the sealed drawing battery; the owner asks for the fit on the training data as a standing measure
 
 Texts: none new in `trunk59`. Built at nlu-demo `8d68a04`, both architectures, tolerant lookup, your declared options.
