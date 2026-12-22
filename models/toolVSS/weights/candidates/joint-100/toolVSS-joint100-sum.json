@@ -1,0 +1,65 @@
+{
+  "mode": "toolVSS",
+  "params": {
+    "corpus": "joint100",
+    "context": "sum",
+    "arm": "frozen",
+    "source": "ff5991d05a5ec7d55d953ec6a1e7fd3375e4cfaab3e9642bfc3888efade064c3",
+    "seed": 731,
+    "menu": "6912ad40e3f93afe7bb16096ef3cff8db8a466b679246fe54b762229ad44b390",
+    "tableShas": {
+      "008": "ddb8d142fc190b8397e61981e94c8fe184d49f73b819ac5e05196ad8d118e905",
+      "016": "d5b1d30978d2be36c0e3f0d861d16da4b4a5c5777ab93824b0c90716f34624bf",
+      "036": "b2a1410004152d1fc9bf135f4e5027518ed4f7682abce707cef8133fa631faff",
+      "056": "e97e4658c3ce05d070c0aa2423aef88909c7e49cab357488a7dce0917ebe48e1",
+      "076": "ede62231a8852265146c2cb4a0efaa18e045ee9e4016c68338289a6c236f1a2d",
+      "100": "ccd2fbb4b59a4a09c55d7cb0e07510cec18ceb0b98bff0858ed67a66bf2413c6"
+    },
+    "trainingRecords": "06ef273a8358e399c22de058d1f95c5d7b02920155be69971bb9bda2d97cbfa4",
+    "interruptDigest": "5bab16c1350c20a4bb1c8430b4d74f0f877832fa069882d24fc5bff80b42adaf",
+    "inputProjection": "pointer",
+    "frozen": true,
+    "approved": 3029,
+    "totalTurns": 9822,
+    "decisions": 29871,
+    "additionalTables": {
+      "008": "ddb8d142fc190b8397e61981e94c8fe184d49f73b819ac5e05196ad8d118e905",
+      "016": "d5b1d30978d2be36c0e3f0d861d16da4b4a5c5777ab93824b0c90716f34624bf"
+    },
+    "torch": "2.14.0+cu130",
+    "targetsSHA": "6a2de19cdecf62f1284024c56b5bdb0ab86134f40c0aaf4eee73cd15178c0484",
+    "sources": {
+      "interleaved": "9ae9ef0c95cffd0564fdc0ace23036f3c3c20f66587e2209d5c854a8581830e9",
+      "gain100": "ff5991d05a5ec7d55d953ec6a1e7fd3375e4cfaab3e9642bfc3888efade064c3",
+      "wide16": "6e409ece085a02191ed6d203583cdbcdd6121745862f493afd6e3fd84932f261"
+    },
+    "extraBoard": {
+      "split": "train",
+      "source": "6f2dc6b8d3e022ea9c805c740bbc82bd495d7b92b365d52380c6893ad9fcf6dc",
+      "shard": "part-00",
+      "events": "7d062d7345ade1c01be41a618ae05d43d81341adc719ad6287ed24bf8349420c",
+      "menu": "8509a81c63f4b605e23d8a2363a2cac209eaad1afccab03095086059aedb6de2",
+      "dataset": "27c25146270d86f22a2ce1cbd847dc49761b1e277edfd6a4e2f98a85d8292ca5",
+      "seed": 731,
+      "dim": 1024,
+      "counts": {
+        "turns": 15539,
+        "additional": 9750,
+        "pairs": 65578,
+        "noDifference": 96,
+        "singleton": 9562
+      },
+      "pairDigest": "07688c2994330207dbb2fed1b9e061be78f9ff89cc03f211febc1a1567d5e23f",
+      "torch": "2.14.0+cu130",
+      "extendedDigest": "d8fea1aa9cbe5844ff411ff4ef6976049b07c688b09278a33dd9dd410614673b",
+      "original": "af2c6655e8c588acfa7c4910597e98e18ccbd17c68ef2d1a86c357bf430c9b0c"
+    }
+  },
+  "sha256": "60b32da11e7cbb616bee0dc7c2d5133bcf1d92673663892a40dbb615b0676189",
+  "log": {
+    "baseBytes": 2462056,
+    "gainBytes": 3212416,
+    "bindingBytes": 57596,
+    "checks": "310e6e52154259d441e5a2c4c9e979615e615de20336342c13c6a7a2f972d420"
+  }
+}
