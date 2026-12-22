@@ -10,27 +10,32 @@ import {policy} from '../arms.mjs'
 import {replay} from '../lookup41/replay-plan.mjs'
 import {load,digest,file} from '../backward31/core.mjs'
 
-const [writer,out]=process.argv.slice(2)
-assert(['opus','sol'].includes(writer))
-const folder='subscription/composeauthor60/'
+import {answer} from '../author38/result.mjs'
+const [writer,out,split='train']=process.argv.slice(2)
+const claude=['opus','sonnet','haiku'].includes(writer)
+assert((claude||['sol','terra','luna'].includes(writer))&&['train','dev'].includes(split))
+const campaign=split==='dev'?writer+'dev60':['opus','sol'].includes(writer)?'composeauthor60':writer+'compose60'
+const folder='subscription/'+campaign+'/'
 const packets=load(folder+'inputs.jsonl')
 const allocation=load(folder+'allocation.json')[0]
 assert.equal(digest(packets),allocation.inputs)
 const raw=gunzipSync(readFileSync(file('../composition60/plans.jsonl.gz'))).toString()
 assert.equal(digest(raw),allocation.source)
-const plans=new Map(raw.trimEnd().split('\n').map(JSON.parse).filter(x=>x.split==='train').map(x=>[x.id,x]))
+const plans=new Map(raw.trimEnd().split('\n').map(JSON.parse).filter(x=>x.split===(split==='train'?'train':'writer-transfer')).map(x=>[x.id,x]))
 assert.equal(plans.size,allocation.n)
 const inputs=[]
 for(const packet of packets){
-  const name=writer==='opus'?(packet.i===1?'subscription/composeretry60/part-0':folder+'part-'+packet.i):folder+'sol-'+packet.i
+  const name=writer==='opus'&&split==='train'&&packet.i===1?'subscription/composeretry60/part-0':
+    folder+(claude?'part':writer)+'-'+packet.i
   const result=load(name+'.jsonl')[0]
   assert.equal(result.request,digest(packet.body))
   assert.deepEqual(result.ids,packet.ids)
-  if(writer==='opus')assert.equal(result.num_turns,1)
-  assert.equal(result.output.length,result.ids.length)
+  const valid=!claude||result.num_turns===1&&result.code===0&&result.model?.includes(writer)
+  const {items}=valid?answer(result,result.ids):{items:[]}
   for(const [i,parent] of result.ids.entries()){
-    const response=result.output[i]
-    inputs.push({id:parent+'-'+writer,origin:parent,parent,writer:result.model,say:response.say,packet:packet.i,index:i})
+    const response=items[i]
+    inputs.push({id:parent+'-'+writer,origin:parent,parent,writer:result.model,say:response?.say,packet:packet.i,index:i,
+      ...!response?.say?{authorError:result.error??'Incomplete author receipt'}:{}})
   }
 }
 assert.equal(new Set(inputs.map(r=>r.parent)).size,plans.size)
@@ -85,7 +90,7 @@ try{
   }
 }finally{await reader.close();await runtime.lib.close()}
 const body=inputs.map(r=>JSON.stringify(r)+'\n').join('')
-const info={writer,plans:allocation.source,packets:allocation.inputs,reader:readerInfo.model,bundle:readerInfo.bundle,
+const info={writer,...split==='dev'?{split:'writer-transfer'}:{},plans:allocation.source,packets:allocation.inputs,reader:readerInfo.model,bundle:readerInfo.bundle,
   raw:digest(body),counts,failures}
 writeFileSync(join(out,writer+'.jsonl.gz'),gzipSync(body),{flag:'wx'})
 writeFileSync(join(out,writer+'.json'),JSON.stringify(info,null,2)+'\n',{flag:'wx'})
