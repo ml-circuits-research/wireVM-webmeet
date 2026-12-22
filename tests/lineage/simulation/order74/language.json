@@ -1,0 +1,193 @@
+{
+  "plans": "cc22bdaa7b4efac861ac65026d63b80dcabdcfc7de1883235bb000c633e0c1d5",
+  "replay": "2fcd8bda22b6b8dbd98af34d32768afe374dcc0b63b50da551672f4f4f703575",
+  "authorLedgers": {
+    "opuscontrast74": {
+      "situations": 10900,
+      "messages": 16801,
+      "wrongTurnCount": 2,
+      "words": 133355
+    },
+    "sonnetcontrast77": {
+      "situations": 3792,
+      "messages": 5852,
+      "wrongTurnCount": 2,
+      "words": 47816
+    },
+    "haikucontrast77": {
+      "situations": 3700,
+      "messages": 5700,
+      "wrongTurnCount": 18,
+      "words": 49290
+    },
+    "opuscontrast77": {
+      "situations": 3700,
+      "messages": 5690,
+      "wrongTurnCount": 0,
+      "words": 47511
+    }
+  },
+  "openings": {
+    "haikucontrast77": {
+      "inspect colour": {
+        "n": 142,
+        "distinct": 16,
+        "mostCommon": "what colour",
+        "count": 109
+      },
+      "inspect connections": {
+        "n": 137,
+        "distinct": 76,
+        "mostCommon": "what is",
+        "count": 16
+      },
+      "inspect position": {
+        "n": 130,
+        "distinct": 54,
+        "mostCommon": "where is",
+        "count": 67
+      },
+      "inspect shape": {
+        "n": 137,
+        "distinct": 33,
+        "mostCommon": "what shape",
+        "count": 103
+      },
+      "inspect size": {
+        "n": 127,
+        "distinct": 21,
+        "mostCommon": "how big",
+        "count": 95
+      },
+      "remark": {
+        "n": 311,
+        "distinct": 290,
+        "mostCommon": "studio is",
+        "count": 3
+      }
+    },
+    "opuscontrast74": {
+      "inspect colour": {
+        "n": 493,
+        "distinct": 51,
+        "mostCommon": "what colour",
+        "count": 377
+      },
+      "inspect connections": {
+        "n": 429,
+        "distinct": 145,
+        "mostCommon": "what is",
+        "count": 66
+      },
+      "inspect position": {
+        "n": 439,
+        "distinct": 148,
+        "mostCommon": "where is",
+        "count": 163
+      },
+      "inspect shape": {
+        "n": 408,
+        "distinct": 32,
+        "mostCommon": "what shape",
+        "count": 347
+      },
+      "inspect size": {
+        "n": 429,
+        "distinct": 18,
+        "mostCommon": "how big",
+        "count": 231
+      },
+      "remark": {
+        "n": 784,
+        "distinct": 659,
+        "mostCommon": "beach is",
+        "count": 5
+      }
+    },
+    "opuscontrast77": {
+      "inspect colour": {
+        "n": 165,
+        "distinct": 9,
+        "mostCommon": "what colour",
+        "count": 139
+      },
+      "inspect connections": {
+        "n": 133,
+        "distinct": 62,
+        "mostCommon": "what is",
+        "count": 21
+      },
+      "inspect position": {
+        "n": 129,
+        "distinct": 56,
+        "mostCommon": "where is",
+        "count": 48
+      },
+      "inspect shape": {
+        "n": 152,
+        "distinct": 8,
+        "mostCommon": "what shape",
+        "count": 132
+      },
+      "inspect size": {
+        "n": 127,
+        "distinct": 5,
+        "mostCommon": "how big",
+        "count": 75
+      },
+      "remark": {
+        "n": 288,
+        "distinct": 277,
+        "mostCommon": "old station",
+        "count": 2
+      }
+    },
+    "sonnetcontrast77": {
+      "inspect colour": {
+        "n": 160,
+        "distinct": 15,
+        "mostCommon": "what colour",
+        "count": 136
+      },
+      "inspect connections": {
+        "n": 141,
+        "distinct": 38,
+        "mostCommon": "what is",
+        "count": 53
+      },
+      "inspect position": {
+        "n": 142,
+        "distinct": 30,
+        "mostCommon": "where is",
+        "count": 88
+      },
+      "inspect shape": {
+        "n": 143,
+        "distinct": 9,
+        "mostCommon": "what shape",
+        "count": 130
+      },
+      "inspect size": {
+        "n": 157,
+        "distinct": 13,
+        "mostCommon": "how big",
+        "count": 96
+      },
+      "remark": {
+        "n": 297,
+        "distinct": 278,
+        "mostCommon": "orchard looks",
+        "count": 3
+      }
+    }
+  },
+  "openingRecords": "41ca6ab8132eb774f0d26aab8b5b2f37ec374a63d09eb95c1ec3b8048a6a313d",
+  "exactSituationText": {
+    "occurrences": 22092,
+    "distinct": 22007
+  },
+  "caseInsensitiveMessage": {
+    "occurrences": 34043,
+    "distinct": 28525
+  }
+}
