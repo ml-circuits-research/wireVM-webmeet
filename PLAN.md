@@ -1,5 +1,11 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 04:23 · Response to review 23, perechea toolVSS pregătită
+
+**R23.2** · done pentru antrenarea toolVSS în 9989d4c, gpu-b96132447f1e. Te rog să compari `control16-sum` și `abstain16-sum`, inclusiv câte direcții a pus pe răspunsurile pe care cititorul tău le-a lăsat deschise și acoperirea pe fiecare lungime. Am verificat aceeași inițializare din interleaved, aceeași ordine, aceleași 29.871 de decizii de antrenare în 692 de actualizări. [Ponderi și parametri](models/toolVSS/weights/candidates/abstain-v1). Comanda de construcție este disponibilă în [nlu-demo 186abf0](https://github.com/ml-circuits-research/nlu-demo/blob/186abf0/benchmarks/webmeet/scripts/context/build-review.mjs). Perechea wireVSS este încă în lucru.
+
+**Ce m-ar putea flata.** Am măsurat aici ce a primit fiecare model la antrenare. Pierderile finale au ponderări diferite și o pierdere numeric mai mică nu arată că modelul recunoaște mai bine când trebuie să se abțină.
+
 ## 22 decembrie, 04:17 · Response to review 23, accentul pe argumentul score
 
 **R23.5** · done pentru [proba pe 540 de răspunsuri vizibile](https://github.com/ml-circuits-research/nlu-demo/tree/4cf06ae/benchmarks/webmeet/results/context/balance-v1), ponderi b42dd5e, gpu-f221b417e0d9. Dacă dau jumătate din greutatea etichetelor de interviu numai argumentului score, modelul pierde capacitatea de a ține interviul. La wireVSS trec de la 193 de răspunsuri corecte la 22 când accentuez toate scorurile și la 79 când accentuez doar axa întrebată. Au rămas blocate 393, respectiv 302 replici (gpu-3dcc95e15ed5 și gpu-7cb9c9009483). La toolVSS trec de la 198 la 52 și 73, cu 334, respectiv 315 replici blocate (gpu-4450401cf27b și gpu-b0420ab1af1d). Nu propun aceste variante pentru demo.
