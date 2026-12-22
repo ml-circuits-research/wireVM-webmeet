@@ -1,0 +1,48 @@
+{
+  "scope": "All lookup41 schedule rows with at least two non-find operations. Disjoint means every operation refers to existing objects and no object is shared. Every query must match the full resolved label for the name condition.",
+  "counts": {
+    "3": {
+      "rows": 30798,
+      "disjointTargets": 29154,
+      "fullNameEveryLookup": 265,
+      "both": 265,
+      "noHistory": 30798,
+      "parents": 1715,
+      "bothParents": 12
+    },
+    "2": {
+      "rows": 9040,
+      "disjointTargets": 7267,
+      "fullNameEveryLookup": 207,
+      "both": 207,
+      "noHistory": 9040,
+      "parents": 830,
+      "bothParents": 8
+    }
+  },
+  "writers": {
+    "3/codex-grammar": {
+      "rows": 14938,
+      "both": 130
+    },
+    "3/claude-code-opus": {
+      "rows": 15806,
+      "both": 135
+    },
+    "2/codex-grammar": {
+      "rows": 4544,
+      "both": 104
+    },
+    "2/claude-code-opus": {
+      "rows": 4480,
+      "both": 100
+    },
+    "3/codex-agent": {
+      "rows": 54
+    },
+    "2/codex-agent": {
+      "rows": 16,
+      "both": 3
+    }
+  }
+}

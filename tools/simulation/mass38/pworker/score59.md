@@ -13,7 +13,7 @@ cd wireVM-webmeet
 ```
 ## resources
 ```json
-{"mode":"shared","memGiB":21,"stallTimeoutMs":1800000,"priority":"normal","cwd":"${project}","launcher":false}
+{"mode":"shared","memGiB":8,"stallTimeoutMs":1800000,"priority":"normal","cwd":"${project}","launcher":false}
 ```
 ## inputs
 ```json
