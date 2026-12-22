@@ -1,0 +1,16 @@
+{
+  "stage": "reading77",
+  "cohort": "compose71",
+  "source": {
+    "wireVSS-reading77-compose71-partial-0-2": {
+      "raw": "f562eac2f2bbd50b732556a9214646d41ab8f1c00661a5df268bb80c4fc1da55",
+      "script": "79e107dec03f8fa8c8a20ed2bbf632038fb4fadd5bbf60d5781b1edf40f9274f"
+    },
+    "wireVSS-reading77-compose71-partial-1-2": {
+      "raw": "6cc9125cf85b353b2c47152e00199079157fcbf0046293202ee6f4438f689421",
+      "script": "79e107dec03f8fa8c8a20ed2bbf632038fb4fadd5bbf60d5781b1edf40f9274f"
+    }
+  },
+  "difference": [],
+  "changes": {}
+}

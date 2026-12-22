@@ -1,0 +1,14 @@
+{
+  "weights": "cf7f2934133d4f9d4e63af6d9e9ad7423f0a24d86a0d4f1b134968140ad3a403",
+  "reader": {
+    "model": "23342f01014c631b3e9fc6275711ea44344f70e47f6b5e6bf7aa76facdc66f1c",
+    "bundle": "0ebcc5f74057f06b59b13b179a419dd2e52aab478b070652a4f1ce0e428cd93e"
+  },
+  "suite": "cases",
+  "options": [],
+  "grader": "5481fd4c73adfdc4a3875f558c42e820b6bc77c6f8e0dfb9592632fb8c1784e5",
+  "adapted": "a3412a503d18effdc00c6c1824d5e7da7b5a98b0a7ceaf5edf48ebf2313c6265",
+  "driver": "f397a670bf5a890b1cd9aab084f6b7ce111ef3b6c931bd92b80fead3a725a016",
+  "handed": 56,
+  "differences": []
+}

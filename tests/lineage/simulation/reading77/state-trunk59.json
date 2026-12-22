@@ -1,0 +1,591 @@
+{
+  "stage": "reading77",
+  "cohort": "trunk59",
+  "source": {
+    "wireVSS-reading77-trunk59-partial-0-3": {
+      "raw": "a2effbe479ecd8d5455b37da5b82d15f12ea735ed4e009e4fbc5989498b24bf5",
+      "script": "79e107dec03f8fa8c8a20ed2bbf632038fb4fadd5bbf60d5781b1edf40f9274f"
+    },
+    "wireVSS-reading77-trunk59-partial-1-3": {
+      "raw": "fa7a4a66699be5ca03d05948ae0ddbc44a7de7b1046785b37ef542b7f20134d3",
+      "script": "79e107dec03f8fa8c8a20ed2bbf632038fb4fadd5bbf60d5781b1edf40f9274f"
+    },
+    "wireVSS-reading77-trunk59-partial-2-3": {
+      "raw": "9fa06d21866e3a7f898337f6b6710e09c418938863c989f59cc820de36a69387",
+      "script": "79e107dec03f8fa8c8a20ed2bbf632038fb4fadd5bbf60d5781b1edf40f9274f"
+    }
+  },
+  "difference": [
+    {
+      "uid": "mass38/lookup41-relative-0-1-opus-2#1195/relative41-554dc0e21cad9f48-9-vopus",
+      "keys": [
+        "focus"
+      ],
+      "prior": "obj4",
+      "current": "obj1"
+    },
+    {
+      "uid": "mass38/lookup41-controls-0-0#741/lookup41-names-625d6136914db5b4-0-inspect-v0",
+      "keys": [
+        "focus"
+      ],
+      "prior": "",
+      "current": "obj5"
+    },
+    {
+      "uid": "mass38/lookup41-controls-0-0#1601/lookup41-names-ceae03e52d14737e-3-inspect-v0",
+      "keys": [
+        "focus"
+      ],
+      "prior": "",
+      "current": "obj11"
+    },
+    {
+      "uid": "mass38/lookup41-controls-0-0#1483/lookup41-names-c0590d373c258838-0-inspect-v0",
+      "keys": [
+        "focus"
+      ],
+      "prior": "",
+      "current": "obj10"
+    },
+    {
+      "uid": "mass38/lookup41-controls-0-1#927/lookup41-names-76309c9ab3c3cc88-2-inspect-v0",
+      "keys": [
+        "focus"
+      ],
+      "prior": "",
+      "current": "obj9"
+    },
+    {
+      "uid": "mass38/lookup41-controls-0-1#1194/lookup41-names-99282ab90fc2bf8e-0-inspect-v0",
+      "keys": [
+        "focus"
+      ],
+      "prior": "",
+      "current": "obj20"
+    },
+    {
+      "uid": "mass38/lookup41-controls-0-1#695/lookup41-names-5d6d9613a3297887-1-inspect-v0",
+      "keys": [
+        "focus"
+      ],
+      "prior": "",
+      "current": "obj5"
+    },
+    {
+      "uid": "mass38/lookup41-controls-0-2#1877/lookup41-names-f664ec0551fc6e4a-2-inspect-v0",
+      "keys": [
+        "focus"
+      ],
+      "prior": "",
+      "current": "obj5"
+    },
+    {
+      "uid": "mass38/lookup41-controls-0-2#1269/lookup41-names-a57cd0f98fa8da9e-2-inspect-v0",
+      "keys": [
+        "focus"
+      ],
+      "prior": "",
+      "current": "obj9"
+    },
+    {
+      "uid": "mass38/lookup41-controls-0-2#1128/lookup41-names-8f1d2ee6c56de25a-3-inspect-v0",
+      "keys": [
+        "focus"
+      ],
+      "prior": "",
+      "current": "obj8"
+    },
+    {
+      "uid": "mass38/lookup41-controls-0-2#1416/lookup41-names-bc158cf2072faa85-0-inspect-v0",
+      "keys": [
+        "focus"
+      ],
+      "prior": "",
+      "current": "obj2"
+    },
+    {
+      "uid": "trunk59/s1/mass38-lookup41-controls45-opus-0#432/lookup41-names-2dd64ed5a08c1214-1-inspect-vopus",
+      "keys": [
+        "focus"
+      ],
+      "prior": "",
+      "current": "obj1"
+    },
+    {
+      "uid": "trunk59/s1/mass38-lookup41-controls45-opus-0#1559/lookup41-names-a635c55f834a9757-2-inspect-vopus",
+      "keys": [
+        "focus"
+      ],
+      "prior": "",
+      "current": "obj2"
+    },
+    {
+      "uid": "trunk59/s1/mass38-lookup41-controls45-opus-0#2304/lookup41-names-f64c75f06b32410a-added-inspect-vopus",
+      "keys": [
+        "focus"
+      ],
+      "prior": "",
+      "current": "obj5"
+    },
+    {
+      "uid": "trunk59/s1/mass38-lookup41-controls45-opus-0#424/lookup41-names-2d5810e7293716d8-2-inspect-vopus",
+      "keys": [
+        "focus"
+      ],
+      "prior": "",
+      "current": "obj10"
+    },
+    {
+      "uid": "mass38/lookup41-controls45-opus-1#1564/lookup41-names-a66821cdbf184983-0-inspect-vopus",
+      "keys": [
+        "focus"
+      ],
+      "prior": "",
+      "current": "obj4"
+    },
+    {
+      "uid": "mass38/lookup41-controls45-opus-1#841/lookup41-names-5c76e361b6e27ce7-2-inspect-vopus",
+      "keys": [
+        "focus"
+      ],
+      "prior": "",
+      "current": "obj6"
+    },
+    {
+      "uid": "mass38/lookup41-controls45-opus-1#507/lookup41-names-3691845a1eeae70a-0-inspect-vopus",
+      "keys": [
+        "focus"
+      ],
+      "prior": "",
+      "current": "obj6"
+    },
+    {
+      "uid": "mass38/lookup41-controls45-opus-1#2281/lookup41-names-f3b99966db68b4c9-2-inspect-vopus",
+      "keys": [
+        "focus"
+      ],
+      "prior": "",
+      "current": "obj12"
+    },
+    {
+      "uid": "trunk59/s1/mass38-lookup41-controls45-opus-2#1075/lookup41-names-71ad9898214a0aee-0-inspect-vopus",
+      "keys": [
+        "focus"
+      ],
+      "prior": "",
+      "current": "obj2"
+    },
+    {
+      "uid": "trunk59/s1/mass38-lookup41-controls45-opus-2#1085/lookup41-names-729daa1698dea377-0-inspect-vopus",
+      "keys": [
+        "focus"
+      ],
+      "prior": "",
+      "current": "obj3"
+    },
+    {
+      "uid": "trunk59/s1/mass38-lookup41-controls45-opus-2#80/lookup41-names-05aca3db1f40af1d-2-inspect-vopus",
+      "keys": [
+        "focus"
+      ],
+      "prior": "",
+      "current": "obj2"
+    },
+    {
+      "uid": "trunk59/s1/mass38-lookup41-controls45-opus-2#1359/lookup41-names-8e1ecdca7cf5d469-added-inspect-vopus",
+      "keys": [
+        "focus"
+      ],
+      "prior": "",
+      "current": "obj5"
+    },
+    {
+      "uid": "mass38/lookup41-controls-0-0#883/lookup41-names-71608e9840210fb9-3-inspect-v0",
+      "keys": [
+        "focus"
+      ],
+      "prior": "",
+      "current": "obj4"
+    },
+    {
+      "uid": "mass38/lookup41-controls-0-0#1794/lookup41-names-ea0441087644b057-0-inspect-v0",
+      "keys": [
+        "focus"
+      ],
+      "prior": "",
+      "current": "obj4"
+    },
+    {
+      "uid": "mass38/lookup41-controls-0-0#409/lookup41-names-34b2599258c94159-1-inspect-v0",
+      "keys": [
+        "focus"
+      ],
+      "prior": "",
+      "current": "obj7"
+    },
+    {
+      "uid": "mass38/lookup41-controls-0-0#1027/lookup41-names-83b5fa9095f19f91-3-inspect-v0",
+      "keys": [
+        "focus"
+      ],
+      "prior": "",
+      "current": "obj2"
+    },
+    {
+      "uid": "mass38/lookup41-controls-0-1#1636/lookup41-names-d1ed4db04a6f582c-2-inspect-v0",
+      "keys": [
+        "focus"
+      ],
+      "prior": "",
+      "current": "obj5"
+    },
+    {
+      "uid": "mass38/lookup41-controls-0-1#1941/lookup41-names-fde40b17ee8f86d1-3-inspect-v0",
+      "keys": [
+        "focus"
+      ],
+      "prior": "",
+      "current": "obj1"
+    },
+    {
+      "uid": "mass38/lookup41-controls-0-1#1190/lookup41-names-988471878832433e-2-inspect-v0",
+      "keys": [
+        "focus"
+      ],
+      "prior": "",
+      "current": "obj10"
+    },
+    {
+      "uid": "mass38/lookup41-controls-0-2#1183/lookup41-names-9784b7a558fc52ac-3-inspect-v0",
+      "keys": [
+        "focus"
+      ],
+      "prior": "",
+      "current": "obj5"
+    },
+    {
+      "uid": "mass38/lookup41-controls-0-2#1098/lookup41-names-8c7a994f39cc50fc-0-inspect-v0",
+      "keys": [
+        "focus"
+      ],
+      "prior": "",
+      "current": "obj3"
+    },
+    {
+      "uid": "mass38/lookup41-controls-0-2#1836/lookup41-names-f1cba09878525c4b-0-inspect-v0",
+      "keys": [
+        "focus"
+      ],
+      "prior": "",
+      "current": "obj1"
+    },
+    {
+      "uid": "trunk59/s1/mass38-lookup41-controls45-opus-0#2164/lookup41-names-e422eb9b048e3d48-3-inspect-vopus",
+      "keys": [
+        "focus"
+      ],
+      "prior": "",
+      "current": "obj8"
+    },
+    {
+      "uid": "trunk59/s1/mass38-lookup41-controls45-opus-0#764/lookup41-names-535c1ad7e31858a9-2-inspect-vopus",
+      "keys": [
+        "focus"
+      ],
+      "prior": "",
+      "current": "obj2"
+    },
+    {
+      "uid": "trunk59/s1/mass38-lookup41-controls45-opus-0#2253/lookup41-names-f1353ecfb1f70027-3-inspect-vopus",
+      "keys": [
+        "focus"
+      ],
+      "prior": "",
+      "current": "obj8"
+    },
+    {
+      "uid": "trunk59/s1/mass38-lookup41-controls45-opus-0#1517/lookup41-names-a17e3665a4814879-1-inspect-vopus",
+      "keys": [
+        "focus"
+      ],
+      "prior": "",
+      "current": "obj8"
+    },
+    {
+      "uid": "mass38/lookup41-controls45-opus-1#1730/lookup41-names-bb0b0e5b09657b79-2-inspect-vopus",
+      "keys": [
+        "focus"
+      ],
+      "prior": "",
+      "current": "obj17"
+    },
+    {
+      "uid": "mass38/lookup41-controls45-opus-1#2285/lookup41-names-f3b99966db68b4c9-added-inspect-vopus",
+      "keys": [
+        "focus"
+      ],
+      "prior": "",
+      "current": "obj1"
+    },
+    {
+      "uid": "mass38/lookup41-controls45-opus-1#1280/lookup41-names-85c935742ec538c3-0-inspect-vopus",
+      "keys": [
+        "focus"
+      ],
+      "prior": "",
+      "current": "obj5"
+    },
+    {
+      "uid": "mass38/lookup41-controls45-opus-1#1844/lookup41-names-c10ed574c4733eff-added-inspect-vopus",
+      "keys": [
+        "focus"
+      ],
+      "prior": "",
+      "current": "obj6"
+    },
+    {
+      "uid": "trunk59/s1/mass38-lookup41-controls45-opus-2#304/lookup41-names-21ee979f989894d2-2-inspect-vopus",
+      "keys": [
+        "focus"
+      ],
+      "prior": "",
+      "current": "obj4"
+    },
+    {
+      "uid": "trunk59/s1/mass38-lookup41-controls45-opus-2#369/lookup41-names-27228849bceb210b-1-inspect-vopus",
+      "keys": [
+        "focus"
+      ],
+      "prior": "",
+      "current": "obj8"
+    },
+    {
+      "uid": "trunk59/s1/mass38-lookup41-controls45-opus-2#1867/lookup41-names-c3a8469eda762620-1-inspect-vopus",
+      "keys": [
+        "focus"
+      ],
+      "prior": "",
+      "current": "obj2"
+    },
+    {
+      "uid": "trunk59/s1/mass38-lookup41-controls45-opus-2#284/lookup41-names-20e5167844a60891-2-inspect-vopus",
+      "keys": [
+        "focus"
+      ],
+      "prior": "",
+      "current": "obj5"
+    },
+    {
+      "uid": "trunk59/s1/bound54-exchanges-v1#8502/exchange-8502",
+      "keys": [
+        "focus"
+      ],
+      "prior": "",
+      "current": "obj4"
+    },
+    {
+      "uid": "mass38/lookup41-plans-0-1-opus-0#2835/lookup41-names-b11bd77d6f029d86-1-v1",
+      "keys": [
+        "focus"
+      ],
+      "prior": "",
+      "current": "obj7"
+    },
+    {
+      "uid": "mass38/lookup41-plans-0-1-opus-1#1035/lookup41-names-3f0ac8baee615f8d-1-v1",
+      "keys": [
+        "focus"
+      ],
+      "prior": "",
+      "current": "obj14"
+    },
+    {
+      "uid": "mass38/lookup41-relative-0-1-opus-1#739/relative41-3678610fba094358-9-v0",
+      "keys": [
+        "focus"
+      ],
+      "prior": "",
+      "current": "obj3"
+    },
+    {
+      "uid": "mass38/lookup41-controls-0-0#113/lookup41-names-0f4191d5bebb7b06-1-inspect-v0",
+      "keys": [
+        "focus"
+      ],
+      "prior": "",
+      "current": "obj15"
+    },
+    {
+      "uid": "mass38/lookup41-controls-0-0#1607/lookup41-names-cf56cc46d8dbfd04-2-inspect-v0",
+      "keys": [
+        "focus"
+      ],
+      "prior": "",
+      "current": "obj4"
+    },
+    {
+      "uid": "mass38/lookup41-controls-0-0#1348/lookup41-names-b39f3a91801022ed-0-inspect-v0",
+      "keys": [
+        "focus"
+      ],
+      "prior": "",
+      "current": "obj3"
+    },
+    {
+      "uid": "mass38/lookup41-controls-0-1#375/lookup41-names-30c8c37813649959-0-inspect-v0",
+      "keys": [
+        "focus"
+      ],
+      "prior": "",
+      "current": "obj15"
+    },
+    {
+      "uid": "mass38/lookup41-controls-0-1#280/lookup41-names-253b89a185cc5a9b-0-inspect-v0",
+      "keys": [
+        "focus"
+      ],
+      "prior": "",
+      "current": "obj11"
+    },
+    {
+      "uid": "mass38/lookup41-controls-0-1#1266/lookup41-names-a5496d305ff2d2d5-1-inspect-v0",
+      "keys": [
+        "focus"
+      ],
+      "prior": "",
+      "current": "obj9"
+    },
+    {
+      "uid": "mass38/lookup41-controls-0-1#508/lookup41-names-44e7a09d18996e8f-3-inspect-v0",
+      "keys": [
+        "focus"
+      ],
+      "prior": "",
+      "current": "obj5"
+    },
+    {
+      "uid": "mass38/lookup41-controls-0-2#1428/lookup41-names-bcc1d35415b23ed4-2-inspect-v0",
+      "keys": [
+        "focus"
+      ],
+      "prior": "",
+      "current": "obj8"
+    },
+    {
+      "uid": "mass38/lookup41-controls-0-2#635/lookup41-names-5549c3d57440a0a3-0-inspect-v0",
+      "keys": [
+        "focus"
+      ],
+      "prior": "",
+      "current": "obj1"
+    },
+    {
+      "uid": "mass38/lookup41-controls-0-2#1070/lookup41-names-88f030c85de3be21-2-inspect-v0",
+      "keys": [
+        "focus"
+      ],
+      "prior": "",
+      "current": "obj5"
+    },
+    {
+      "uid": "trunk59/s1/mass38-lookup41-controls45-opus-0#2353/lookup41-names-fb529b02d856a48a-added-inspect-vopus",
+      "keys": [
+        "focus"
+      ],
+      "prior": "",
+      "current": "obj1"
+    },
+    {
+      "uid": "trunk59/s1/mass38-lookup41-controls45-opus-0#1792/lookup41-names-bf3b55a6877fcc00-1-inspect-vopus",
+      "keys": [
+        "focus"
+      ],
+      "prior": "",
+      "current": "obj15"
+    },
+    {
+      "uid": "trunk59/s1/mass38-lookup41-controls45-opus-0#1228/lookup41-names-8096fa315d61dd19-3-inspect-vopus",
+      "keys": [
+        "focus"
+      ],
+      "prior": "",
+      "current": "obj11"
+    },
+    {
+      "uid": "trunk59/s1/mass38-lookup41-controls45-opus-0#1164/lookup41-names-7ade605314c644eb-0-inspect-vopus",
+      "keys": [
+        "focus"
+      ],
+      "prior": "",
+      "current": "obj3"
+    },
+    {
+      "uid": "mass38/lookup41-controls45-opus-1#2365/lookup41-names-fd65248db2dfd18e-0-inspect-vopus",
+      "keys": [
+        "focus"
+      ],
+      "prior": "",
+      "current": "obj6"
+    },
+    {
+      "uid": "mass38/lookup41-controls45-opus-1#738/lookup41-names-4fc46b1659be2f2b-3-inspect-vopus",
+      "keys": [
+        "focus"
+      ],
+      "prior": "",
+      "current": "obj2"
+    },
+    {
+      "uid": "mass38/lookup41-controls45-opus-1#165/lookup41-names-116472fb1cc334f1-3-inspect-vopus",
+      "keys": [
+        "focus"
+      ],
+      "prior": "",
+      "current": "obj3"
+    },
+    {
+      "uid": "mass38/lookup41-controls45-opus-1#1104/lookup41-names-731c267d4e3caaae-1-inspect-vopus",
+      "keys": [
+        "focus"
+      ],
+      "prior": "",
+      "current": "obj3"
+    },
+    {
+      "uid": "trunk59/s1/mass38-lookup41-controls45-opus-2#1897/lookup41-names-c5d085d2f3992fc9-1-inspect-vopus",
+      "keys": [
+        "focus"
+      ],
+      "prior": "",
+      "current": "obj11"
+    },
+    {
+      "uid": "trunk59/s1/mass38-lookup41-controls45-opus-2#433/lookup41-names-2d884228ce0a3f6b-added-inspect-vopus",
+      "keys": [
+        "focus"
+      ],
+      "prior": "",
+      "current": "obj2"
+    },
+    {
+      "uid": "trunk59/s1/mass38-lookup41-controls45-opus-2#1917/lookup41-names-c9713e55f2f2b0a8-1-inspect-vopus",
+      "keys": [
+        "focus"
+      ],
+      "prior": "",
+      "current": "obj8"
+    },
+    {
+      "uid": "trunk59/s1/mass38-lookup41-controls45-opus-2#798/lookup41-names-56d2706c195ed816-3-inspect-vopus",
+      "keys": [
+        "focus"
+      ],
+      "prior": "",
+      "current": "obj6"
+    }
+  ],
+  "changes": {
+    "focus": 71
+  }
+}

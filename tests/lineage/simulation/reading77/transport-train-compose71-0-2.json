@@ -1,0 +1,18 @@
+{
+  "weights": "cf7f2934133d4f9d4e63af6d9e9ad7423f0a24d86a0d4f1b134968140ad3a403",
+  "reader": {
+    "model": "23342f01014c631b3e9fc6275711ea44344f70e47f6b5e6bf7aa76facdc66f1c",
+    "bundle": "0ebcc5f74057f06b59b13b179a419dd2e52aab478b070652a4f1ce0e428cd93e"
+  },
+  "suite": "train",
+  "options": [
+    "compose71",
+    "0",
+    "2"
+  ],
+  "grader": "9889b64a10b5f4f3b6a236af394a5f9f7f587c4db35a465801d38988a1936e28",
+  "adapted": "79e107dec03f8fa8c8a20ed2bbf632038fb4fadd5bbf60d5781b1edf40f9274f",
+  "driver": "f397a670bf5a890b1cd9aab084f6b7ce111ef3b6c931bd92b80fead3a725a016",
+  "handed": 44,
+  "differences": []
+}
