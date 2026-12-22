@@ -1,7 +1,7 @@
 import {wire,str,atom,ref} from '../common/wires.mjs'
 import {handle,view,bar,question} from '../common/state.mjs'
 import {edit,lookup,requireThat as check} from './scene.mjs'
-import {findObjects} from './lookup.mjs'
+import {lookupObjects} from './lookup.mjs'
 import {render} from './svg.mjs'
 import {sha256} from './drawing-hashes.mjs'
 const encoder=new TextEncoder()
@@ -53,11 +53,13 @@ export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same},draft){
     check(new Set(list).size===list.length,'Select distinct nodes.')
     add('selection',ref('source',by),...list.map(k=>ref('member',k)))
   }else if(op==='find'){
-    const result=findObjects(c,scene,a.query,focus)
+    const result=lookupObjects(c,scene,a.query,focus)
     matches=result.objects
     response=matches.map(k=>item(k).label||item(k).kind+' '+k).join(', ')||'No match.'
     add('outcome',ref('by',by),ref('revision',revision),atom('status',result.status),
-        ...matches.map(k=>ref('object',k)),...result.basis.map(reason=>str('basis',reason)))
+        ...matches.map(k=>ref('object',k)),...result.basis.map(reason=>str('basis',reason)),
+        ...result.guessed?[atom('guessed',result.guessed)]:[],
+        ...(result.skipped??[]).map(token=>str('skipped',token)))
   }else if(op==='ask'||op==='ask-link'){
     pending=[a.problem,a.anchor||'',matches]
     put(question(id(),pending))

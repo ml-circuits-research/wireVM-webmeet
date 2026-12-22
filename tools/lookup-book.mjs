@@ -19,6 +19,8 @@ async function drawingContracts(write){
   const compiled=compileState([schema],{execution:types})
   assert.deepEqual(compiled.fields['draw.outcome']?.basis,{kind:['string'],many:['true']},
     'Archived lookups require an optional repeated string basis')
+  assert.deepEqual(compiled.fields['draw.outcome'].guessed,{enum:['attributes','overlap']})
+  assert.deepEqual(compiled.fields['draw.outcome'].skipped,{kind:['string'],many:['true']})
   const active=structuredClone((await import(effectPath)).default)
   if(write)active.profile.fields['draw.outcome']=compiled.fields['draw.outcome']
   for(const type of types){

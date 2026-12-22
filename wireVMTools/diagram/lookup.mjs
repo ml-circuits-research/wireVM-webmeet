@@ -21,9 +21,9 @@ function vocabulary(c,book){
   return {terms,width}
 }
 
-// A longest vocabulary entry can be a multi-word property. Unrecognized
-// pieces must be accounted for by a complete board label, never discarded.
-function attributes(words,{terms,width}){
+// A multi-word property takes priority. A strict pass rejects unknown words.
+// A second pass may skip them, with a receipt for every dropped token.
+function attributes(words,{terms,width},skipped){
   const fields=Object.create(null)
   for(let i=0;i<words.length;){
     let pair,stop=Math.min(i+width,words.length)
@@ -36,9 +36,19 @@ function attributes(words,{terms,width}){
       pair=['ordinal',Number(words[i])]
       stop=i+1
     }
-    if(!pair)return
+    if(!pair){
+      if(!skipped)return
+      skipped.push(words[i++])
+      continue
+    }
     const [key,value]=pair
-    if(key&&key in fields&&fields[key]!==value)return
+    if((key&&key in fields&&fields[key]!==value)||
+       (key==='ordinal'&&fields.rank)||(key==='rank'&&fields.ordinal!==undefined)){
+      if(!skipped)return
+      skipped.push(...words.slice(i,stop))
+      i=stop
+      continue
+    }
     if(key)fields[key]=value
     i=stop
   }
@@ -76,6 +86,7 @@ function filter(c,objects,fields){
   return byPosition(rows,fields)
 }
 
+// Retain the strict primitive for historical audits and the first lookup pass.
 export function findObjects(c,scene,query,focus=''){
   const book=c.lookupBook??defaults
   const vocab=vocabulary(c,book)
@@ -142,4 +153,48 @@ export function findObjects(c,scene,query,focus=''){
   const rows=all.filter(o=>hits.has(o))
   const status=!rows.length?'missing':conflict||rows.length>1?'ambiguous':'found'
   return {status,objects:rows.map(o=>o.id),basis:rows.map(o=>[...hits.get(o)].sort().join(' '))}
+}
+
+// Default draw-find. Only the model-selected argument is available here.
+export function lookupObjects(c,scene,query,focus=''){
+  const strict=findObjects(c,scene,query,focus)
+  if(strict.status!=='missing')return strict
+  const words=unquote(normalize(query)).split(' ').filter(Boolean)
+  if(!words.length)return strict
+  const ignored=[]
+  const attrs=attributes(words,vocabulary(c,c.lookupBook??defaults),ignored)
+  const keys=Object.keys(attrs)
+  const guessed=(rows,method,basis,skipped)=>({
+    status:rows.length===1?'found':'ambiguous',
+    objects:rows.map(o=>o.id),basis,guessed:method,skipped
+  })
+  let unconstrained
+  if(ignored.length&&keys.length){
+    const rows=filter(c,scene.objects,attrs)
+    if(rows.length){
+      const result=guessed(rows,'attributes',rows.map(()=>keys.slice().sort().join(' ')),ignored)
+      // A side shared by every node on a flat axis supplies no positional
+      // information. Preserve the tied set unless a label gives evidence.
+      if(rows.length===1||!keys.includes('side')||rows.length!==scene.objects.filter(o=>o.kind==='node').length)return result
+      unconstrained=result
+    }
+  }
+  const tokens=s=>new Set(normalize(s).match(/[\p{L}\p{N}\p{M}]+/gu)??[])
+  const queryTokens=tokens(query)
+  let best=0
+  const matches=[]
+  for(const node of scene.objects){
+    if(node.kind!=='node'||!node.label)continue
+    const shared=[...tokens(node.label)].filter(w=>queryTokens.has(w))
+    if(!shared.length||shared.length<best)continue
+    if(shared.length>best){
+      best=shared.length
+      matches.length=0
+    }
+    matches.push({node,shared})
+  }
+  if(!matches.length)return unconstrained??{...strict,skipped:ignored}
+  const used=new Set(matches.flatMap(m=>m.shared))
+  return guessed(matches.map(m=>m.node),'overlap',matches.map(()=> 'label'),
+    [...queryTokens].filter(w=>!used.has(w)))
 }
