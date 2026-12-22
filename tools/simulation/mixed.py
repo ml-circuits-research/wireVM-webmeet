@@ -86,13 +86,13 @@ def order(epoch,n,turns):
     rng.shuffle(groups)
     return groups
 
-def fit(mode,corpus,context,folder,prepared):
+def fit(mode,corpus,context,folder,prepared,*,initialization=731):
     menu,arrays,memory,weights,mask,turns,table_shas=prepared
     t0=time.monotonic()
     name=mode+'-'+corpus+'-'+context
     out=folder/(name+'.zip')
     assert not out.exists()
-    torch.manual_seed(731)
+    torch.manual_seed(initialization)
     source=ROOT/'models/wireVSS/weights/candidates/context-v1/wire-4096-init.zip'
     if mode=='toolVSS':
         assert context=='sum'
@@ -130,6 +130,7 @@ def fit(mode,corpus,context,folder,prepared):
             h.update(k.encode())
             h.update(v.cpu().numpy().tobytes())
         params.update(arm=corpus,init=h.hexdigest(),roles=batches.roles)
+        if initialization!=731:params['initialization']=initialization
     if corpus in DEFINITIONS:
         params.update(positions=positions,microbatch=4,maxWorkspace=int(max(batches.lens-memory)))
     if corpus=='previous':
