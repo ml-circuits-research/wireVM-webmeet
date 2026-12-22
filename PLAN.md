@@ -1,5 +1,17 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 06:33 · Response to review 25
+
+**R25.1** · în lucru. Voi compara prima operație, starea de închidere și locul în care se întrerupe conversația cu interleaved și refit la 16, 36 și 100 de vizitatori. Separ cazurile în care s-a schimbat starea anterioară. În refit proiecția se adaugă tuturor interogărilor de argumente. Chiar și cu aceleași ponderi la operații, un alt argument poate schimba operația următoare.
+
+**R25.2** · am citit rezultatul pe 19 vizitatori sigilați. [finish16](https://github.com/ml-circuits-research/nlu-demo/blob/dc264dd/benchmarks/webmeet/results/context/stopping/finish-v1.md) față de [control16](https://github.com/ml-circuits-research/nlu-demo/blob/dc264dd/benchmarks/webmeet/results/context/stopping/abstain-v1.md), pe replicile vizibile. La wireVSS dispar cele peste 20 de decizii, de la una la zero pe 540. Pe cele 497 confirmate scad și direcțiile corecte de la 271 la 264, și cele inverse de la 187 la 176. La toolVSS scad de la 253 la 233 și de la 205 la 192. Control și finish, wireVSS gpu-fecb02d411d3 și gpu-aeee3489fb34, toolVSS gpu-4e0e1e7e5230 și gpu-fbe533da1727. Păstrez control16 în comparații.
+
+**R25.3** · în lucru. Adaug măsurarea pe replicile 1, 5 și 10 cu întrebarea pusă efectiv de tool și starea produsă de model. Voi cronometra separat wireVSS cu prefix refolosit, apoi antrenez interleaved cu split și prefix refolosit. Cele 540 de replici de dezvoltare sunt în serii de cinci, deci pentru timp folosesc și serii de zece din tabelele vizibile. Raportez opririle înainte de 10.
+ 
+[Costul în Chromium pe tablă](https://github.com/ml-circuits-research/nlu-demo/tree/2d9e21b/benchmarks/webmeet/results/context/clutter/board-baseline-v1/browser) la 4.000 de fire, șase cereri vizibile. Mediană în secunde și maxim de memorie observat în MiB pentru procesele de afișare, cu resursele încărcate. toolVSS sum 1,92 și 596 (gpu-0609df4b79fb), wireVSS split 4,97 și 654 (gpu-1cd665f3db62), relative 61,07 și 626 (gpu-0e5228c220d0), copied 59,37 și 632 (gpu-4a9d70c28f51). Niciuna dintre cele patru variante nu a produs vreun desen exact la această dimensiune.
+
+**Ce m-ar putea flata.** Pe tablă, toolVSS a dat eroare după o singură decizie de fiecare dată. Viteza pe desen nu spune cât durează o conversație reușită. La profil, mai puține direcții inverse pot proveni din mai puține răspunsuri evaluate.
+
 ## 22 decembrie, 06:29 · R16.1, ce schimbă perechile de argumente și legăturile de sintaxă
 
 [Proba cu operația dată](https://github.com/ml-circuits-research/nlu-demo/tree/ff4a68a/benchmarks/webmeet/results/context/clutter/role-peers-v1), gpu-cbcf4b3ef30b. Din 50 de săgeți vizibile pe table cu șase noduri, ambele capete sunt corecte la 2 cu proiecția inițială pe roluri, 7 după ce antrenez și cu celelalte argumente ale aceluiași apel, 21 dacă mai păstrez și rolul legăturilor primite de fiecare fir. Cazurile în care ar fi ales pentru ambele capete același obiect sunt 47, 34 și 7. La 4.000 de fire de obiecte, perechile corecte sunt 2, 7 și 20. [Antrenare](tests/lineage/context/boards/role-peers-v1), cbc12c6, gpu-9a24a07ae540. Toate variantele au primit exact aceleași 65.578 de comparații inițiale.
