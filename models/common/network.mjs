@@ -55,6 +55,10 @@ async function network(files,wasm,config,architecture,{trace,alpha,reusePrefix,p
   if(dataset!==config.dataset)throw Error('Incompatible editor catalog')
   const math=await tensorsFor(wasm,tensors,body)
   const {width,wordWidth,mat,row,norm,ff}=math
+  const metadata=files.get('manifest.json')
+  const worldInput=metadata.worldOperationInput!==undefined||tensors['worldOps.weight']!==undefined
+    ?(await import('./world-operations.mjs')).worldOperations(
+      metadata,config.public.length,config.classes.length,config.ops.length,row):null
   const {context,argumentContext,inputProjection}=files.get('manifest.json')
   if(argumentContext!==undefined&&argumentContext!=='previous'&&argumentContext!=='constant')throw Error('Unknown argument context')
   if(!!argumentContext!==!!tensors['previous.weight'])throw Error('Missing argument context contract')
@@ -125,7 +129,7 @@ async function network(files,wasm,config,architecture,{trace,alpha,reusePrefix,p
     return result
   }
   return {mode,interviewFeatures,mat,begin(){
-    let keys,input,prefix,fixed,pooled,projection
+    let keys,input,prefix,fixed,pooled,projection,worldLogits
     const values=publicRoles?.slice()
     let prior=project?.ordered?[]:null
     let advance=beginSequence()
@@ -133,6 +137,7 @@ async function network(files,wasm,config,architecture,{trace,alpha,reusePrefix,p
     return rep=>{
       const times=profileCost?{started:performance.now()}:null
       if(!input){
+        if(worldInput)worldLogits=worldInput(rep.types,rep.worldCount)
         // A public pending question changes only the lexical embedding
         // table. Every operation, including editing, stays available.
         const active=alternate&&rep.types.includes(questionClass)
@@ -190,6 +195,7 @@ async function network(files,wasm,config,architecture,{trace,alpha,reusePrefix,p
       const decision=inputProjection==='values'?add(state.slice(),pooled):state
       trace?.snapshot?.(decision.slice())
       const logits=mat('op',decision)
+      if(worldLogits)add(logits,worldLogits)
       const op=peak(logits)
       // Read-only diagnostic on a frozen state. Expose numbers, never internal arrays.
       // A probe cannot submit a call or change the pointers used below.
