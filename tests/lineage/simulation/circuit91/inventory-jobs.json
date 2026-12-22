@@ -1,0 +1,29 @@
+[
+  {
+    "task": "b31-cohorts91",
+    "id": "gpu-a3f94dbc199c",
+    "state": "failed",
+    "queued": "2026-12-22T21:53:57.252Z",
+    "start": "2026-12-22T21:54:07.308Z",
+    "end": "2026-12-22T21:54:07.506Z",
+    "exit": 1
+  },
+  {
+    "task": "b31-cohorts91full",
+    "id": "gpu-de3c278fe5fb",
+    "state": "done",
+    "queued": "2026-12-22T21:54:32.394Z",
+    "start": "2026-12-22T21:54:37.311Z",
+    "end": "2026-12-22T21:54:54.037Z",
+    "exit": 0
+  },
+  {
+    "task": "b31-cohorts91programs",
+    "id": "gpu-ba2c1cc00194",
+    "state": "done",
+    "queued": "2026-12-22T21:54:32.481Z",
+    "start": "2026-12-22T21:54:37.329Z",
+    "end": "2026-12-22T21:54:54.900Z",
+    "exit": 0
+  }
+]

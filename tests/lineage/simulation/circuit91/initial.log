@@ -1,0 +1,26 @@
+file://wireVM-webmeet/tools/simulation/circuit91/inspect.mjs:216
+    if(moves.length>1&&units.length===moves.length){
+                       ^
+
+ReferenceError: units is not defined
+    at program (file://wireVM-webmeet/tools/simulation/circuit91/inspect.mjs:216:24)
+    at inspect (file://wireVM-webmeet/tools/simulation/circuit91/inspect.mjs:406:22)
+    at file://wireVM-webmeet/tools/simulation/circuit91/inspect.mjs:422:3
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.23.2
+file://wireVM-webmeet/tools/simulation/circuit91/inspect.mjs:216
+    if(moves.length>1&&units.length===moves.length){
+                       ^
+
+ReferenceError: units is not defined
+    at program (file://wireVM-webmeet/tools/simulation/circuit91/inspect.mjs:216:24)
+    at inspect (file://wireVM-webmeet/tools/simulation/circuit91/inspect.mjs:406:22)
+    at file://wireVM-webmeet/tools/simulation/circuit91/inspect.mjs:422:3
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.23.2
