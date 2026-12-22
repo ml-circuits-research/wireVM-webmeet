@@ -164,6 +164,13 @@ async function one(active,state,syntax,calls,stored){
     const {relabel}=await import('./relabel54/plan.mjs')
     result=await relabel(active,state,sentences(syntax),calls,result)
     result.enc.audit={...tx.enc.audit,labels:result.audit.labels??tx.enc.audit.labels,relabel:result.audit}
+    if(process.env.TRAIN58){
+      const {exchange}=await import('./relabel57/exchange.mjs')
+      result=await exchange(active,state,syntax,calls,result)
+    }
+    // Offline trace for the independent training audit. Never passed to the encoder.
+    if(process.env.AUDIT57)result.enc.audit.source57={scene:state.scene,focus:state.focus,syntax,calls,
+      values:tx.inputWires.filter(w=>w.type==='vm.value').map(w=>[w.id,w.slots.find(s=>s[0]==='text')[2]])}
   }
   return result
 }

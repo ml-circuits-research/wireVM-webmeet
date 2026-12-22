@@ -1,0 +1,55 @@
+{
+  "attempts": {
+    "first": {
+      "accepted": 197,
+      "rows": 210,
+      "raw": "bc5a5e648eedd76598c7a89c6db83c139b44219a65d3bd7466b74ec8e55d7ff9"
+    },
+    "correct0": {
+      "accepted": 201,
+      "rows": 210,
+      "raw": "d3fa130de3738bab5cbbe681f2c6db1ab037d8952f14123fb1c9db68d433ddb4"
+    },
+    "latest/quoted": {
+      "accepted": 203,
+      "rows": 210
+    }
+  },
+  "split": "train",
+  "key": [
+    "key",
+    "i"
+  ],
+  "review": "a47fe8e83049a3d670e95f9794d75d64c8bbe3f804893eb329886a703efdc70c",
+  "rows": 6772,
+  "counts": {
+    "unrelated": {
+      "verified": 178,
+      "no unique offered description": 5
+    },
+    "attribute": {
+      "verified": 23,
+      "no unique offered description": 2
+    },
+    "exchanges": {
+      "verified": 2
+    },
+    "omitted": {
+      "no unique offered description": 2148,
+      "verified": 4060,
+      "No open link": 19,
+      "different state or reply": 209,
+      "lookup did not confirm the annotated object": 110,
+      "replay tool.draw-ask @t3 \u2014 @d4 draw.pending Bad reference candidate=$obj8 (draw.edge)": 2,
+      "replay tool.draw-ask @t3 \u2014 @d4 draw.pending Bad reference candidate=$obj11 (draw.group)": 4,
+      "replay tool.draw-ask @t3 \u2014 @d4 draw.pending Bad reference candidate=$obj12 (draw.group)": 2,
+      "replay tool.draw-ask @t3 \u2014 @d4 draw.pending Bad reference candidate=$obj9 (draw.edge)": 2,
+      "otherArgument": 1,
+      "replay tool.draw-ask @t3 \u2014 @d4 draw.pending Bad reference candidate=$obj11 (draw.edge)": 1,
+      "replay tool.draw-ask @t3 \u2014 @d4 draw.pending Bad reference candidate=$obj10 (draw.edge)": 2,
+      "replay tool.draw-ask @t3 \u2014 @d4 draw.pending Bad reference candidate=$obj10 (draw.group)": 1,
+      "replay tool.draw-ask @t3 \u2014 @d4 draw.pending Bad reference candidate=$obj13 (draw.group)": 1
+    }
+  },
+  "sha256": "cc5a2705bbf5531a7331f67f4bcc344172befbcdff7931e14c177c9bc4c5d8ff"
+}

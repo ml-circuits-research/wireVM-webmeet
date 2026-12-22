@@ -6,11 +6,12 @@ import {request} from '../../../wireVMTools/common/inference.mjs'
 import {wireTarget} from '../../../wireVMTools/common/policy-contract.mjs'
 import {all,get} from '../../../wireVMTools/common/wires.mjs'
 import {dump} from '../../../wireVMTools/common/state.mjs'
+import {guard} from '../relabel57/guard.mjs'
 import {findObjects} from '../../../wireVMTools/diagram/lookup.mjs'
 const digest=calls=>createHash('sha256').update(JSON.stringify(calls)).digest('hex')
 const find='tool.draw-find'
 const unique=(hit,id)=>hit.status==='found'&&equal(hit.objects,[id])
-export async function relabel(active,state,syntax,calls,original){
+export async function relabel(active,state,syntax,calls,original,utterance){
   const objects=new Map(state.scene.objects.map(o=>[o.id,o]))
   const refs=calls.flatMap(({args},i)=>Object.entries(args).filter(([,v])=>objects.has(v)).map(([role,id])=>({i,role,id})))
   const originalLabels=digest(calls)
@@ -20,10 +21,16 @@ export async function relabel(active,state,syntax,calls,original){
   const queries=tx.inputWires.filter(w=>w.type==='vm.value').map(w=>({query:w.id,text:get(w,'text')}))
   // A value already assigned to a different role (e.g. destination colour)
   // is not evidence for selecting the subject of an edit.
+  // An earlier fit is reproducible through the explicitly named archive option.
+  // All new training labels require the original utterance for the offline checks.
+  const historical=utterance===undefined&&process.env.RELABEL54
+  if(!historical&&!utterance)return reject('missing training evidence')
+  const checks=historical?null:guard(active.host,state.scene,state.focus,calls,queries,utterance)
   const used=new Set(calls.filter(c=>c.type!==find).flatMap(c=>Object.values(c.args)))
   const choices=new Map(),bindings=[],targets=[],plan=[],hits=new Map()
   const select=id=>{
     if(choices.has(id))return choices.get(id)
+    if(checks)return checks.select(id)
     const object=objects.get(id)
     const options=queries.filter(q=>!used.has(q.query)).map(q=>({...q,exact:object.label&&q.text.toLowerCase()===object.label.toLowerCase()}))
     options.sort((a,b)=>Number(!!b.exact)-Number(!!a.exact)||b.text.length-a.text.length)
@@ -47,7 +54,7 @@ export async function relabel(active,state,syntax,calls,original){
       }
     }
   }
-  const rebind=process.env.RELABEL54==='bind'
+  const rebind=!!checks||process.env.RELABEL54==='bind'
   const mapped=new Map(),prepared=new Map()
   try{
     // Resolve the original subjects before an earlier edit can move or rename them.
@@ -73,6 +80,10 @@ export async function relabel(active,state,syntax,calls,original){
         }
         const match=hits.get(id)
         if(!match)return reject('lookup did not confirm the annotated object')
+        if(checks){
+          const errors=checks.reasons(id,match.query)
+          if(errors.length)return reject(errors.join(', '))
+        }
         args[role]=match.object
         bindings.push({...ref,lookup:match.at,query:match.query})
         hits.delete(id)

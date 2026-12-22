@@ -1,0 +1,13 @@
+{
+  "referenceFile": "c7d3623ca8d88cec9c178961d630e079ee3f25654a47aabad5cbff9a744ceaf6",
+  "rows": 3088,
+  "bindings": 4740,
+  "strictConfirmed": 4740,
+  "flaggedRows": 2,
+  "flaggedBindings": 2,
+  "reasons": {
+    "ignoredLabel": 2,
+    "unanchored": 2
+  },
+  "raw": "ea069bdb98a020a062e286ac64ceacc54c82d9f986e066882b571ea5b97f2e1c"
+}

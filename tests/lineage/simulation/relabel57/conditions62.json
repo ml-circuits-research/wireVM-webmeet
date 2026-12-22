@@ -1,0 +1,17 @@
+{
+  "rows": 5554,
+  "groups": {
+    "other": {
+      "rows": 1759,
+      "recovered": 224
+    },
+    "label": {
+      "rows": 2858,
+      "recovered": 2816
+    },
+    "selection": {
+      "rows": 937,
+      "recovered": 856
+    }
+  }
+}

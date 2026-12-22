@@ -155,9 +155,21 @@ export function findObjects(c,scene,query,focus=''){
   return {status,objects:rows.map(o=>o.id),basis:rows.map(o=>[...hits.get(o)].sort().join(' '))}
 }
 
+// Resolve a complete label before treating a colour or shape as a property.
+// Keep findObjects unchanged for reproducing the old strict experiments.
+export function findTarget(c,scene,query,focus=''){
+  const text=unquote(normalize(query))
+  const names=scene.objects.filter(o=>text&&o.label&&normalize(o.label)===text)
+  if(names.length){
+    return {status:names.length===1?'found':'ambiguous',
+      objects:names.map(o=>o.id),basis:names.map(()=>'label')}
+  }
+  return findObjects(c,scene,query,focus)
+}
+
 // Default draw-find. Only the model-selected argument is available here.
 export function lookupObjects(c,scene,query,focus=''){
-  const strict=findObjects(c,scene,query,focus)
+  const strict=findTarget(c,scene,query,focus)
   if(strict.status!=='missing')return strict
   const words=unquote(normalize(query)).split(' ').filter(Boolean)
   if(!words.length)return strict

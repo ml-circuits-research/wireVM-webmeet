@@ -125,7 +125,19 @@ export function perception(config,sentences,index){
     }
     const nominal=config.copyGroup
     const deps=all(w,nominal.parts)
-    if(w.type===nominal.type&&deps.length)values.push([...deps,get(w,nominal.head)].join(' '))
+    if(w.type===nominal.type&&deps.length){
+      const parts=[...deps,get(w,nominal.head)]
+      values.push(parts.join(' '))
+      // V1 is opt-in for paired comparisons. All contiguous subgroups are
+      // independent options. The projection never checks a label or a goal.
+      if(config.nominalSpans){
+        for(let first=0;first<parts.length;first++){
+          for(let end=first+2;end<=parts.length;end++){
+            if(end-first<parts.length)values.push(parts.slice(first,end).join(' '))
+          }
+        }
+      }
+    }
     for(const value of values){
       if(!sources.has(value))sources.set(value,new Set())
       sources.get(value).add(w.id)

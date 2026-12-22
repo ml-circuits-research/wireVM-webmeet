@@ -167,7 +167,10 @@ export default {
     "that",
     "this",
     "the selection",
-    "the selected node"
+    "the selected node",
+    "selected",
+    "selection",
+    "its"
   ],
   "ordinal": {
     "1st": 1,

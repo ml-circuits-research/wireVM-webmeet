@@ -1,0 +1,722 @@
+[
+  {
+    "source": "mass38/factsPlans38",
+    "keep": "correction-2.1",
+    "omit": "correction-3.1",
+    "first": 50,
+    "second": 55,
+    "identity": "fec81adfda11a960acda37eeafaab0eaa7947acaa153d1cca69390b74c392f16"
+  },
+  {
+    "source": "mass38/lookup41-controls45-opus-0",
+    "keep": "lookup41-names-324baa1b7cec0d92-0-inspect-v0",
+    "omit": "lookup41-names-324baa1b7cec0d92-0-inspect-vopus",
+    "first": 383,
+    "second": 469,
+    "identity": "b69417d836f13cd2e1ce85668c0abf6fdb8d83684f2fdee546847fb02e4cc378"
+  },
+  {
+    "source": "mass38/lookup41-controls45-opus-2",
+    "keep": "lookup41-names-5549c3d57440a0a3-3-inspect-v0",
+    "omit": "lookup41-names-5549c3d57440a0a3-3-inspect-vopus",
+    "first": 641,
+    "second": 780,
+    "identity": "27313fd765a98ffecf625cbd095e4daa4e4f1f8762db7e19e337e4e098a0a156"
+  },
+  {
+    "source": "live50/entry",
+    "keep": "entry49.travel.greet.7#0",
+    "omit": "entry49.security.greet.7#0",
+    "first": 47,
+    "second": 100,
+    "identity": "9ca31494208fbcd32f919b29efff06b9b893f80b9b129b1a64703e7d15311638"
+  },
+  {
+    "source": "live50/entry",
+    "keep": "entry49.science.greet.7#0",
+    "omit": "entry49.inquiry.greet.7#0",
+    "first": 84,
+    "second": 116,
+    "identity": "701354cdb0fb9ac2ac207965ccbcbbef3270359af88a112bd202d6433839a932"
+  },
+  {
+    "source": "live50/entry",
+    "keep": "entry49.systems.greet.4#0",
+    "omit": "entry49.product.greet.4#0",
+    "first": 94,
+    "second": 129,
+    "identity": "229c4c64a6d5e63f091b09d5f571e6ebb9baad6a85d55155317d66b8761c0b80"
+  },
+  {
+    "source": "live50/entry",
+    "keep": "entry49.media.interview.4#0",
+    "omit": "entry49.marketing.interview.4#0",
+    "first": 5,
+    "second": 176,
+    "identity": "cd652b9bdf93ed62d43fc56432b0dee09ec64182415f341202a6e8f1c52f4332"
+  },
+  {
+    "source": "live50/entry",
+    "keep": "entry49.persist.greet.3#0",
+    "omit": "entry49.care.greet.3#0",
+    "first": 29,
+    "second": 201,
+    "identity": "86331192f4388ec13282e71981664154abad72cd846532e12a9a4c038a284dc5"
+  },
+  {
+    "source": "live50/entry",
+    "keep": "entry49.money.greet.4#0",
+    "omit": "entry49.practical.greet.4#0",
+    "first": 17,
+    "second": 204,
+    "identity": "88691219d6e2d40a9cc46f9c0fb870210f582b9fc1e007a6ce9ee058a70252ab"
+  },
+  {
+    "source": "live50/entry",
+    "keep": "entry49.resource.greet.5#0",
+    "omit": "entry49.perspective.greet.5#0",
+    "first": 41,
+    "second": 241,
+    "identity": "c49add826d6e46bf275904ca4da3525bcca809381a499bea312cdb6d142c9355"
+  },
+  {
+    "source": "live50/entry",
+    "keep": "entry49.product.greet.0#0",
+    "omit": "entry49.perspective.greet.0#0",
+    "first": 92,
+    "second": 261,
+    "identity": "eb9a16c5e38c10fae8b828ea0a99dc2d950e6b7e59d703f5001a7773b585f187"
+  },
+  {
+    "source": "live50/entry",
+    "keep": "entry49.media.interview.4#0",
+    "omit": "entry49.achievement.interview.4#0",
+    "first": 5,
+    "second": 262,
+    "identity": "cd652b9bdf93ed62d43fc56432b0dee09ec64182415f341202a6e8f1c52f4332"
+  },
+  {
+    "source": "live50/entry",
+    "keep": "entry49.achievement.greet.7#0",
+    "omit": "entry49.social.greet.7#0",
+    "first": 139,
+    "second": 267,
+    "identity": "265ac7a226fc29f94a14909dd393afa687b72e963dd6ec59307dd126564a157c"
+  },
+  {
+    "source": "live50/entry",
+    "keep": "entry49.optimism.interview.4#0",
+    "omit": "entry49.movement.interview.4#0",
+    "first": 6,
+    "second": 280,
+    "identity": "adcf648c2a37247390f48f0d7ae546ac4dcbedf588a66c8342c3b196ce5025c5"
+  },
+  {
+    "source": "live50/entry",
+    "keep": "entry49.movement.greet.7#0",
+    "omit": "entry49.execute.greet.7#0",
+    "first": 248,
+    "second": 302,
+    "identity": "2cb2dcfcce51bdb7acbebd6531c34393b306b66c920d8e240a6c89a44be6fc68"
+  },
+  {
+    "source": "live50/entry",
+    "keep": "entry49.money.greet.4#0",
+    "omit": "entry49.mediate.greet.4#0",
+    "first": 17,
+    "second": 307,
+    "identity": "88691219d6e2d40a9cc46f9c0fb870210f582b9fc1e007a6ce9ee058a70252ab"
+  },
+  {
+    "source": "live50/entry",
+    "keep": "entry49.optimism.interview.4#0",
+    "omit": "entry49.humanities.interview.4#0",
+    "first": 6,
+    "second": 317,
+    "identity": "adcf648c2a37247390f48f0d7ae546ac4dcbedf588a66c8342c3b196ce5025c5"
+  },
+  {
+    "source": "live50/entry",
+    "keep": "entry49.reading.interview.4#0",
+    "omit": "entry49.agency.interview.4#0",
+    "first": 39,
+    "second": 323,
+    "identity": "48c752ce70e74ab89022ecc617f65ab866840c822dc63cf962561df8c797a01b"
+  },
+  {
+    "source": "live50/entry",
+    "keep": "entry49.creative.greet.4#0",
+    "omit": "entry49.travel.greet.4#0",
+    "first": 40,
+    "second": 326,
+    "identity": "806d6234fc244b5876939e441b1e1d5b9c914c7b665f291edff9d5df6a65c410"
+  },
+  {
+    "source": "live50/entry",
+    "keep": "entry49.lead.greet.4#0",
+    "omit": "entry49.perspective.greet.4#0",
+    "first": 185,
+    "second": 380,
+    "identity": "7d9447328693941b5c62205cd7b88d0c7d080eea7eb8fa229a3bd5d34b7adbbc"
+  },
+  {
+    "source": "live50/entry",
+    "keep": "entry49.money.greet.4#0",
+    "omit": "entry49.fairness.greet.4#0",
+    "first": 17,
+    "second": 392,
+    "identity": "88691219d6e2d40a9cc46f9c0fb870210f582b9fc1e007a6ce9ee058a70252ab"
+  },
+  {
+    "source": "live50/entry",
+    "keep": "entry49.persist.greet.4#0",
+    "omit": "entry49.achievement.greet.4#0",
+    "first": 252,
+    "second": 393,
+    "identity": "028e89d8636959c3c6e9f94590bc68201f30add0c753342d3bd3cae3cb75e5ad"
+  },
+  {
+    "source": "live50/entry",
+    "keep": "entry49.humanities.interview.7#0",
+    "omit": "entry49.people.interview.7#0",
+    "first": 202,
+    "second": 394,
+    "identity": "6e50013ff8c828f317101fd8d03a14858aa8d33586c3d10031a46186977f5224"
+  },
+  {
+    "source": "live50/entry",
+    "keep": "entry49.risk.greet.6#0",
+    "omit": "entry49.marketing.greet.6#0",
+    "first": 206,
+    "second": 395,
+    "identity": "385476458f308636d5c810cc3a77f6f50172c7db1f9fcad42afa28e1f2d2604e"
+  },
+  {
+    "source": "live50/entry",
+    "keep": "entry49.movement.greet.7#0",
+    "omit": "entry49.enterprise.greet.7#0",
+    "first": 248,
+    "second": 409,
+    "identity": "2cb2dcfcce51bdb7acbebd6531c34393b306b66c920d8e240a6c89a44be6fc68"
+  },
+  {
+    "source": "live50/entry",
+    "keep": "entry49.trust.greet.3#0",
+    "omit": "entry49.adaptive.greet.3#0",
+    "first": 208,
+    "second": 418,
+    "identity": "52c274def28e22de521d23c0eedc9593226ab5e09f1c3a9949c8d748c7d81e81"
+  },
+  {
+    "source": "live50/entry",
+    "keep": "entry49.perspective.greet.7#0",
+    "omit": "entry49.risk.greet.7#0",
+    "first": 385,
+    "second": 428,
+    "identity": "a266fc599d1616a0dc21d1c5dd34be14d7f05198f560f118c0624fd875ed12b8"
+  },
+  {
+    "source": "live50/entry",
+    "keep": "entry49.optimism.interview.4#0",
+    "omit": "entry49.travel.interview.4#0",
+    "first": 6,
+    "second": 448,
+    "identity": "adcf648c2a37247390f48f0d7ae546ac4dcbedf588a66c8342c3b196ce5025c5"
+  },
+  {
+    "source": "live50/entry",
+    "keep": "entry49.systems.greet.4#0",
+    "omit": "entry49.inquiry.greet.4#0",
+    "first": 94,
+    "second": 450,
+    "identity": "229c4c64a6d5e63f091b09d5f571e6ebb9baad6a85d55155317d66b8761c0b80"
+  },
+  {
+    "source": "live50/entry",
+    "keep": "entry49.open.greet.7#0",
+    "omit": "entry49.sales.greet.7#0",
+    "first": 96,
+    "second": 456,
+    "identity": "df3278e8bbdd177d035e367a79f1661c35ec3aabc1cfce4a6fc0c4ec0897d2ce"
+  },
+  {
+    "source": "live50/entry",
+    "keep": "entry49.order.greet.7#0",
+    "omit": "entry49.retention.greet.7#0",
+    "first": 56,
+    "second": 473,
+    "identity": "4a7122c868a532b2f0ce7862d10d8b53f960fdcf856b66e2aec2acfe078569df"
+  },
+  {
+    "source": "live50/entry",
+    "keep": "entry49.creative.greet.4#0",
+    "omit": "entry49.media.greet.4#0",
+    "first": 40,
+    "second": 483,
+    "identity": "806d6234fc244b5876939e441b1e1d5b9c914c7b665f291edff9d5df6a65c410"
+  },
+  {
+    "source": "live50/entry",
+    "keep": "entry49.resource.greet.5#0",
+    "omit": "entry49.persist.greet.5#0",
+    "first": 41,
+    "second": 503,
+    "identity": "c49add826d6e46bf275904ca4da3525bcca809381a499bea312cdb6d142c9355"
+  },
+  {
+    "source": "live50/entry",
+    "keep": "entry49.reasoning.greet.4#0",
+    "omit": "entry49.adaptive.greet.4#0",
+    "first": 160,
+    "second": 510,
+    "identity": "baffcac9129afed9df1ff4e4b5946a937756d2414a451258c3c305e6224568be"
+  },
+  {
+    "source": "live50/entry",
+    "keep": "entry49.travel.greet.7#0",
+    "omit": "entry49.optimism.greet.7#0",
+    "first": 47,
+    "second": 517,
+    "identity": "9ca31494208fbcd32f919b29efff06b9b893f80b9b129b1a64703e7d15311638"
+  },
+  {
+    "source": "live50/entry",
+    "keep": "entry49.systems.greet.4#0",
+    "omit": "entry49.enterprise.greet.4#0",
+    "first": 94,
+    "second": 527,
+    "identity": "229c4c64a6d5e63f091b09d5f571e6ebb9baad6a85d55155317d66b8761c0b80"
+  },
+  {
+    "source": "live50/entry",
+    "keep": "entry49.science.greet.7#0",
+    "omit": "entry49.initiative.greet.7#0",
+    "first": 84,
+    "second": 534,
+    "identity": "701354cdb0fb9ac2ac207965ccbcbbef3270359af88a112bd202d6433839a932"
+  },
+  {
+    "source": "live50/entry",
+    "keep": "entry49.money.greet.4#0",
+    "omit": "entry49.craft.greet.4#0",
+    "first": 17,
+    "second": 543,
+    "identity": "88691219d6e2d40a9cc46f9c0fb870210f582b9fc1e007a6ce9ee058a70252ab"
+  },
+  {
+    "source": "live50/entry",
+    "keep": "entry49.adaptive.greet.7#0",
+    "omit": "entry49.agency.greet.7#0",
+    "first": 71,
+    "second": 549,
+    "identity": "766093630ac2a1b1798344491a88ddd2b2ddd3742a1bf544057ee368f86689a6"
+  },
+  {
+    "source": "live50/entry",
+    "keep": "entry49.mediate.greet.8#0",
+    "omit": "entry49.people.greet.8#0",
+    "first": 86,
+    "second": 563,
+    "identity": "ea3cec7c1d51a8868e946a6c73d0e9d2dc929404c6d1413a9d38bc3b55b93018"
+  },
+  {
+    "source": "live50/entry",
+    "keep": "entry49.travel.greet.7#0",
+    "omit": "entry49.warmth.greet.7#0",
+    "first": 47,
+    "second": 600,
+    "identity": "9ca31494208fbcd32f919b29efff06b9b893f80b9b129b1a64703e7d15311638"
+  },
+  {
+    "source": "live50/entry",
+    "keep": "entry49.money.greet.4#0",
+    "omit": "entry49.retention.greet.4#0",
+    "first": 17,
+    "second": 611,
+    "identity": "88691219d6e2d40a9cc46f9c0fb870210f582b9fc1e007a6ce9ee058a70252ab"
+  },
+  {
+    "source": "live50/entry",
+    "keep": "entry49.media.interview.4#0",
+    "omit": "entry49.systems.interview.4#0",
+    "first": 5,
+    "second": 633,
+    "identity": "cd652b9bdf93ed62d43fc56432b0dee09ec64182415f341202a6e8f1c52f4332"
+  },
+  {
+    "source": "live50/entry",
+    "keep": "entry49.creative.greet.4#0",
+    "omit": "entry49.experiment.greet.4#0",
+    "first": 40,
+    "second": 638,
+    "identity": "806d6234fc244b5876939e441b1e1d5b9c914c7b665f291edff9d5df6a65c410"
+  },
+  {
+    "source": "live50/entry",
+    "keep": "entry49.autonomy.greet.4#0",
+    "omit": "entry49.trust.greet.4#0",
+    "first": 547,
+    "second": 648,
+    "identity": "3b975f7ea6b819bed183f027e150948fba65d27d00082500f4f3711920d63412"
+  },
+  {
+    "source": "live50/entry",
+    "keep": "entry49.perspective.greet.7#0",
+    "omit": "entry49.reasoning.greet.7#0",
+    "first": 385,
+    "second": 665,
+    "identity": "a266fc599d1616a0dc21d1c5dd34be14d7f05198f560f118c0624fd875ed12b8"
+  },
+  {
+    "source": "live50/entry",
+    "keep": "entry49.risk.greet.4#0",
+    "omit": "entry49.execute.greet.4#0",
+    "first": 85,
+    "second": 669,
+    "identity": "fb1258cb4e40cb3b489991bbb0ce2e76bcae3201ad5d416d6ea5fcd8302408ce"
+  },
+  {
+    "source": "live50/entry",
+    "keep": "entry49.order.greet.7#0",
+    "omit": "entry49.experiment.greet.7#0",
+    "first": 56,
+    "second": 681,
+    "identity": "4a7122c868a532b2f0ce7862d10d8b53f960fdcf856b66e2aec2acfe078569df"
+  },
+  {
+    "source": "live50/entry",
+    "keep": "entry49.sales.greet.4#0",
+    "omit": "entry49.social.greet.4#0",
+    "first": 102,
+    "second": 688,
+    "identity": "6057e56402307ca8bcf81c684dc3a950b922554f96ae5ee644e17ecf8911003b"
+  },
+  {
+    "source": "live50/entry",
+    "keep": "entry49.movement.greet.7#0",
+    "omit": "entry49.money.greet.7#0",
+    "first": 248,
+    "second": 694,
+    "identity": "2cb2dcfcce51bdb7acbebd6531c34393b306b66c920d8e240a6c89a44be6fc68"
+  },
+  {
+    "source": "live50/entry",
+    "keep": "entry49.persist.greet.3#0",
+    "omit": "entry49.resource.greet.3#0",
+    "first": 29,
+    "second": 700,
+    "identity": "86331192f4388ec13282e71981664154abad72cd846532e12a9a4c038a284dc5"
+  },
+  {
+    "source": "live50/entry",
+    "keep": "entry49.creative.greet.5#0",
+    "omit": "entry49.media.greet.5#0",
+    "first": 44,
+    "second": 702,
+    "identity": "cec8933518b2b99366793a5c92528c593240112b6cc0eb05cc76a48e11d92504"
+  },
+  {
+    "source": "live50/entry",
+    "keep": "entry49.risk.interview.4#0",
+    "omit": "entry49.enterprise.interview.4#0",
+    "first": 490,
+    "second": 728,
+    "identity": "11314851ad3266729f871bdd78e0017a1e8d16307fba2e10a184771e7ee85ee0"
+  },
+  {
+    "source": "live50/entry",
+    "keep": "entry49.resource.greet.5#0",
+    "omit": "entry49.travel.greet.5#0",
+    "first": 41,
+    "second": 730,
+    "identity": "c49add826d6e46bf275904ca4da3525bcca809381a499bea312cdb6d142c9355"
+  },
+  {
+    "source": "live50/entry",
+    "keep": "entry49.open.greet.7#0",
+    "omit": "entry49.creative.greet.7#0",
+    "first": 96,
+    "second": 746,
+    "identity": "df3278e8bbdd177d035e367a79f1661c35ec3aabc1cfce4a6fc0c4ec0897d2ce"
+  },
+  {
+    "source": "live50/entry",
+    "keep": "entry49.money.greet.4#0",
+    "omit": "entry49.humanities.greet.4#0",
+    "first": 17,
+    "second": 767,
+    "identity": "88691219d6e2d40a9cc46f9c0fb870210f582b9fc1e007a6ce9ee058a70252ab"
+  },
+  {
+    "source": "live50/entry",
+    "keep": "entry49.nature.interview.7#0",
+    "omit": "entry49.initiative.interview.7#0",
+    "first": 61,
+    "second": 768,
+    "identity": "38d2e975ce80ed7102a36d37b91722b8fc19f7d603192fab725d29015ff7f657"
+  },
+  {
+    "source": "live50/entry",
+    "keep": "entry49.steady.greet.7#0",
+    "omit": "entry49.arts.greet.7#0",
+    "first": 196,
+    "second": 774,
+    "identity": "b0a1f9f487d2804552a8a7fb6f7d0879290fc84c70744e732d8b2fefd74bdf99"
+  },
+  {
+    "source": "live50/entry",
+    "keep": "entry49.humanities.interview.7#0",
+    "omit": "entry49.mediate.interview.7#0",
+    "first": 202,
+    "second": 782,
+    "identity": "6e50013ff8c828f317101fd8d03a14858aa8d33586c3d10031a46186977f5224"
+  },
+  {
+    "source": "live50/entry",
+    "keep": "entry49.sales.greet.4#0",
+    "omit": "entry49.security.greet.4#0",
+    "first": 102,
+    "second": 783,
+    "identity": "6057e56402307ca8bcf81c684dc3a950b922554f96ae5ee644e17ecf8911003b"
+  },
+  {
+    "source": "live50/entry",
+    "keep": "entry49.retention.greet.5#0",
+    "omit": "entry49.warmth.greet.5#0",
+    "first": 685,
+    "second": 788,
+    "identity": "47622b17bc1b1ab3512f19126f831b640d61c956496fb49140fab4d11b6800ea"
+  },
+  {
+    "source": "live50/entry",
+    "keep": "entry49.science.greet.0#0",
+    "omit": "entry49.travel.greet.0#0",
+    "first": 592,
+    "second": 789,
+    "identity": "bcad8ba8a28028a0f373064298cd732c5ec0d4982b81b645ffd14422ebe590af"
+  },
+  {
+    "source": "live50/entry",
+    "keep": "entry49.risk.interview.4#0",
+    "omit": "entry49.order.interview.4#0",
+    "first": 490,
+    "second": 790,
+    "identity": "11314851ad3266729f871bdd78e0017a1e8d16307fba2e10a184771e7ee85ee0"
+  },
+  {
+    "source": "live50/entry",
+    "keep": "entry49.resource.greet.5#0",
+    "omit": "entry49.security.greet.5#0",
+    "first": 41,
+    "second": 793,
+    "identity": "c49add826d6e46bf275904ca4da3525bcca809381a499bea312cdb6d142c9355"
+  },
+  {
+    "source": "live50/entry",
+    "keep": "entry49.open.greet.7#0",
+    "omit": "entry49.systems.greet.5#0",
+    "first": 96,
+    "second": 799,
+    "identity": "df3278e8bbdd177d035e367a79f1661c35ec3aabc1cfce4a6fc0c4ec0897d2ce"
+  },
+  {
+    "source": "live50/entry",
+    "keep": "entry49.reasoning.greet.4#0",
+    "omit": "entry49.arts.greet.4#0",
+    "first": 160,
+    "second": 803,
+    "identity": "baffcac9129afed9df1ff4e4b5946a937756d2414a451258c3c305e6224568be"
+  },
+  {
+    "source": "live50/entry",
+    "keep": "entry49.travel.greet.7#0",
+    "omit": "entry49.product.greet.7#0",
+    "first": 47,
+    "second": 811,
+    "identity": "9ca31494208fbcd32f919b29efff06b9b893f80b9b129b1a64703e7d15311638"
+  },
+  {
+    "source": "live50/entry",
+    "keep": "entry49.enterprise.greet.5#0",
+    "omit": "entry49.execute.greet.5#0",
+    "first": 474,
+    "second": 816,
+    "identity": "b49ad3beb0efed6e382265a52e8eced7d52b42cfda35eeb09b23a378a5505641"
+  },
+  {
+    "source": "live50/entry",
+    "keep": "entry49.persist.greet.3#0",
+    "omit": "entry49.practical.greet.3#0",
+    "first": 29,
+    "second": 821,
+    "identity": "86331192f4388ec13282e71981664154abad72cd846532e12a9a4c038a284dc5"
+  },
+  {
+    "source": "live50/entry",
+    "keep": "entry49.mentor.interview.4#0",
+    "omit": "entry49.practical.interview.4#0",
+    "first": 778,
+    "second": 823,
+    "identity": "26709c43b14d8726fa4ce10e5be004a9ff85c0093b3d7ca5f99df1ede4b0720f"
+  },
+  {
+    "source": "live50/entry",
+    "keep": "entry49.learning.greet.7#0",
+    "omit": "entry49.lead.greet.5#0",
+    "first": 168,
+    "second": 853,
+    "identity": "d5b6d1b3038e86cd0ee4de1cc35f1708a47502c77c13c51ba27e7009405dd1e6"
+  },
+  {
+    "source": "live50/entry",
+    "keep": "entry49.order.greet.7#0",
+    "omit": "entry49.horizon.greet.7#0",
+    "first": 56,
+    "second": 859,
+    "identity": "4a7122c868a532b2f0ce7862d10d8b53f960fdcf856b66e2aec2acfe078569df"
+  },
+  {
+    "source": "live50/entry",
+    "keep": "entry49.travel.greet.7#0",
+    "omit": "entry49.systems.greet.7#0",
+    "first": 47,
+    "second": 889,
+    "identity": "9ca31494208fbcd32f919b29efff06b9b893f80b9b129b1a64703e7d15311638"
+  },
+  {
+    "source": "live50/entry",
+    "keep": "entry49.perspective.greet.7#0",
+    "omit": "entry49.purpose.greet.5#0",
+    "first": 385,
+    "second": 901,
+    "identity": "a266fc599d1616a0dc21d1c5dd34be14d7f05198f560f118c0624fd875ed12b8"
+  },
+  {
+    "source": "live50/entry",
+    "keep": "entry49.money.greet.4#0",
+    "omit": "entry49.movement.greet.4#0",
+    "first": 17,
+    "second": 913,
+    "identity": "88691219d6e2d40a9cc46f9c0fb870210f582b9fc1e007a6ce9ee058a70252ab"
+  },
+  {
+    "source": "live50/entry",
+    "keep": "entry49.humanities.greet.0#0",
+    "omit": "entry49.creative.greet.0#0",
+    "first": 682,
+    "second": 924,
+    "identity": "a5123f0cf98bab4ce549fd4316a5b118725b6bbbfe86689b95739d623144946c"
+  },
+  {
+    "source": "live50/entry",
+    "keep": "entry49.creative.greet.4#0",
+    "omit": "entry49.resource.greet.4#0",
+    "first": 40,
+    "second": 926,
+    "identity": "806d6234fc244b5876939e441b1e1d5b9c914c7b665f291edff9d5df6a65c410"
+  },
+  {
+    "source": "live50/entry",
+    "keep": "entry49.persist.greet.7#0",
+    "omit": "entry49.practical.greet.7#0",
+    "first": 53,
+    "second": 936,
+    "identity": "0dfb518e540060e4032f794d910eb3877bae1a552ddf06450b1558e5dc12ea75"
+  },
+  {
+    "source": "live50/entry",
+    "keep": "entry49.systems.greet.4#0",
+    "omit": "entry49.operations.greet.4#0",
+    "first": 94,
+    "second": 939,
+    "identity": "229c4c64a6d5e63f091b09d5f571e6ebb9baad6a85d55155317d66b8761c0b80"
+  },
+  {
+    "source": "live50/entry",
+    "keep": "entry49.order.greet.7#0",
+    "omit": "entry49.trust.greet.7#0",
+    "first": 56,
+    "second": 946,
+    "identity": "4a7122c868a532b2f0ce7862d10d8b53f960fdcf856b66e2aec2acfe078569df"
+  },
+  {
+    "source": "live50/entry",
+    "keep": "entry49.practical.interview.5#0",
+    "omit": "entry49.optimism.interview.5#0",
+    "first": 191,
+    "second": 949,
+    "identity": "647356e56453ed6bf94dbeb9df50de474b6511ca990a740e3443f45d9e12927e"
+  },
+  {
+    "source": "live50/entry",
+    "keep": "entry49.languages.greet.4#0",
+    "omit": "entry49.horizon.greet.4#0",
+    "first": 566,
+    "second": 969,
+    "identity": "86dd37b16fc91b7812cef74ef3f285930305ef1e690c9f7da542d5063fa585d8"
+  },
+  {
+    "source": "live50/entry",
+    "keep": "entry49.money.greet.4#0",
+    "omit": "entry49.helping.greet.4#0",
+    "first": 17,
+    "second": 977,
+    "identity": "88691219d6e2d40a9cc46f9c0fb870210f582b9fc1e007a6ce9ee058a70252ab"
+  },
+  {
+    "source": "live50/entry",
+    "keep": "entry49.humanities.interview.7#0",
+    "omit": "entry49.steady.interview.7#0",
+    "first": 202,
+    "second": 984,
+    "identity": "6e50013ff8c828f317101fd8d03a14858aa8d33586c3d10031a46186977f5224"
+  },
+  {
+    "source": "live50/entry",
+    "keep": "entry49.systems.greet.4#0",
+    "omit": "entry49.team.greet.4#0",
+    "first": 94,
+    "second": 998,
+    "identity": "229c4c64a6d5e63f091b09d5f571e6ebb9baad6a85d55155317d66b8761c0b80"
+  },
+  {
+    "source": "live50/entry",
+    "keep": "entry49.open.greet.7#0",
+    "omit": "entry49.purpose.greet.7#0",
+    "first": 96,
+    "second": 1007,
+    "identity": "df3278e8bbdd177d035e367a79f1661c35ec3aabc1cfce4a6fc0c4ec0897d2ce"
+  },
+  {
+    "source": "live50/entry",
+    "keep": "entry49.trust.interview.4#0",
+    "omit": "entry49.fairness.interview.4#0",
+    "first": 733,
+    "second": 1016,
+    "identity": "73275da94f862925d0af3bd26013a6c9a29e3e17f8496644df8adc9ef7cce6a4"
+  },
+  {
+    "source": "live50/entry",
+    "keep": "entry49.autonomy.greet.7#0",
+    "omit": "entry49.mentor.greet.7#0",
+    "first": 467,
+    "second": 1020,
+    "identity": "dd3d1bf398acea7b5de38d342838565c6354b996f827bb8c0aa9149f0e6b0831"
+  },
+  {
+    "source": "live50/entry",
+    "keep": "entry49.risk.greet.4#0",
+    "omit": "entry49.agency.greet.4#0",
+    "first": 85,
+    "second": 1021,
+    "identity": "fb1258cb4e40cb3b489991bbb0ce2e76bcae3201ad5d416d6ea5fcd8302408ce"
+  },
+  {
+    "source": "live50/entry",
+    "keep": "entry49.reading.interview.4#0",
+    "omit": "entry49.adaptive.interview.4#0",
+    "first": 39,
+    "second": 1031,
+    "identity": "48c752ce70e74ab89022ecc617f65ab866840c822dc63cf962561df8c797a01b"
+  }
+]
