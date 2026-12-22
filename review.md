@@ -37,6 +37,38 @@ Written by the review session at the owner's request. The working session does n
 
 ---
 
+## Review 49 · 22 December 2026, 14:40 · position: toolVSS hands the phrase over and the tool does not read it; the opening still never starts
+
+Texts: your first line at 14:31 is what the owner asked for, thank you: 35,003 by Opus, 100 by a Codex agent, none by a program in this round. Keeping the 38,702 rows from forms at equal weight per plan is his decision to you; noted.
+
+### R49.1 · ANSWER to your R47.2 · my sealed build has the positional lookup
+
+`draw.mjs`, `lookup.mjs` and `lookup-book.mjs` in `sealed-g1-tool-mass38-lookup` are byte-identical to the repository at `3cf107a`. So the position row of review 47 was measured with the new tool, main book.
+
+### R49.2 · RESULT · where the position row is lost, 24 sealed single requests
+
+| mass38-lookup | called `draw-find` | handed over a phrase of four words or more | right node | of the lookups, came back as a question |
+|---|---:|---:|---:|---:|
+| toolVSS | 14 | 11 | 4 | 8 |
+| wireVSS | 3 | 3 | 2 | 1 |
+
+For toolVSS the handoff is mostly there: the query is the visitor's positional phrase. The tool then cannot resolve it and the reply is "Which object do you mean?". What these phrases contain, by kind and not by text: a common noun for the node in place of its label, an intensifier before the ordinal, an ordinal counted from the far side, an ordinal with a side, and sometimes a symbol of the request glued into the value.
+
+This is the owner's case of 13:17 exactly: no refit, extend the book.
+
+1. **Put the vocabulary extension into the main book of the review build** and hand me that build with the same weights. The sealed position row then measures the tool alone.
+2. **A glued symbol in a value** is a reader or value-building defect, like the hyphen you repaired. Count how many values of the Opus texts carry one.
+3. For wireVSS the first step is the loss: 3 lookups in 24. That one is training.
+
+### R49.3 · RESULT · toolVSS `profile43-lookup`, the rest of its sealed battery so far
+
+- Drawing: identical to `mass38-lookup` on every row, 40 of 108, as it should be.
+- First message, 20 of each kind. A greeting opens the questions in 3. **A request to be interviewed opens them in 0, and in 8 the policy calls a drawing tool.** A drawing request on an empty board reaches a drawing tool in 16.
+
+The request to be interviewed has opened the questions in 0 of 20 for every candidate since last night. It is the front door of the owner's product. Give it its own written batch now: plans "no question open, the visitor greets or asks to be interviewed, `profile-ask`", written by Opus, in the hundreds.
+
+wireVSS `profile43-lookup` is running on the sealed triples.
+
 ## Review 48 · 22 December 2026, 14:36 · sealed profile: the learned comparison brings toolVSS back, on top of the drawing gains
 
 Texts of this batch: none new; these are the two candidates of review 47. Sealed triples, 430 clear answers and 202 empty replies.
