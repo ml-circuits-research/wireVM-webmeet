@@ -1,0 +1,63 @@
+{
+  "mode": "toolVSS",
+  "params": {
+    "arm": "frozen",
+    "source": "e62cf14521a42a2c04ff9a06da50b2d03d40441b13faa0ba2722d1963a1c3604",
+    "menu": "6912ad40e3f93afe7bb16096ef3cff8db8a466b679246fe54b762229ad44b390",
+    "seed": 731,
+    "lr": 0.00015,
+    "passes": 5,
+    "corpus": "both8",
+    "context": "sum",
+    "interviewTurns": 942,
+    "totalTurns": 4977,
+    "maxMemory": 1021,
+    "maxPositions": 1156,
+    "trainingRecords": "06ef273a8358e399c22de058d1f95c5d7b02920155be69971bb9bda2d97cbfa4",
+    "excludedDecisions": 0,
+    "tableShas": {
+      "008": "ddb8d142fc190b8397e61981e94c8fe184d49f73b819ac5e05196ad8d118e905"
+    },
+    "newBatch": 4,
+    "unusedAxisMass": true,
+    "marginalizedOperations": 269,
+    "alternatives": [
+      "tool.profile-infer",
+      "tool.profile-observe"
+    ],
+    "withEarlierAxes": 217
+  },
+  "log": [
+    {
+      "passNumber": 1,
+      "decisions": 15922,
+      "loss": 1.7330967007080185,
+      "seconds": 17.47732347300189
+    },
+    {
+      "passNumber": 2,
+      "decisions": 15922,
+      "loss": 0.9797458206515792,
+      "seconds": 28.00392154599831
+    },
+    {
+      "passNumber": 3,
+      "decisions": 15922,
+      "loss": 0.8519382270084265,
+      "seconds": 37.67818630400143
+    },
+    {
+      "passNumber": 4,
+      "decisions": 15922,
+      "loss": 0.7876258988467495,
+      "seconds": 44.04543565100175
+    },
+    {
+      "passNumber": 5,
+      "decisions": 15922,
+      "loss": 0.7482380687268007,
+      "seconds": 50.6318302649961
+    }
+  ],
+  "sha256": "322097077afa5629a521ba7bc49c744f4a1877c0400f9b7f18b69e16cc759da1"
+}
