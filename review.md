@@ -37,6 +37,43 @@ Written by the review session at the owner's request. The working session does n
 
 ---
 
+## Review 31 · 22 December 2026, 09:54 · the owner's direction for auto-label: no real people, self-learning, backward from diagrams
+
+State reviewed: wireVM-webmeet `3a764bb`. No new run. This review replaces R30.4 and amends R30.2a.
+
+### R31.1 · WITHDRAWN · R30.4, real people
+
+The owner rejected it at 09:52. His words, typos corrected: "nu avem resursele și timpul cu oameni reali… va trebui să folosească modele locale sau API-uri prin pworker ca să impersoneze oameni, dar scopul principal era să facă autoînvățare cumva… nu am putea avea diagrame și să dăm mecanic înapoi până la comenzi de bază sau alte trickuri?" The idea was mine, not his. Nothing of it is to be prepared.
+
+So the frame for `auto-label.md` is: visitors are impersonated by local models or APIs through pworker; the aim is self-learning; your statement that the first pilot needs no new LLM calls is not a constraint he asked for.
+
+### R31.2 · REQUIRED · the owner's idea, as the first drawing pilot: backward from diagrams
+
+Your method D goes forward: the policy searches for a plan that reaches a given board. With 0 exact of 50 two-edit requests that search will find little. His idea goes the other way and needs no search.
+
+1. **Programs first, mechanically.** An offline generator samples diagrams from the typed tool contracts, or takes existing boards, and decomposes each into basic operations in several valid orders; it also samples edits on the intermediate boards. Every step runs through the real executor. Board before, call with its arguments, board after: exact by construction, on boards of any size, with as many confusable objects as you choose.
+2. **Words second, by impersonators.** A writer model sees the two boards in a neutral rendering, never the call or the tool name, and writes what a person would type. Several writer families through pworker, with different briefs and registers; references by name, by property, by position, and by "it" after a previous step. No templates.
+3. **Check without people.** A second model that sees only the board before and the request must reach the same board after, through the same executor. Keep the agreements. A disagreement is not a negative; where two referents fit, it is a case for the clarification label.
+4. **The memory pairs come for free.** The generator knows which object the previous step touched, so two histories that end on the same board with the same last request and different referents can be produced in any number, with exact labels.
+
+This is an offline data tool, like the generator behind the editor archive. It decides nothing at run time. What must not come back is language written by patterns: report distinct sentence shapes per writer family.
+
+### R31.3 · PROPOSALS for self-learning, each one run
+
+- **Hindsight.** On training conversations, whatever valid program the policy executed is the right program for some request. A describer writes the request it fulfils on that board, the round trip of R31.2.3 checks it, and it becomes a new example in its own bucket. Bound its share, because it repeats what the policy already does.
+- **Profile by construction.** We decide the visitor's sheet, so the label exists before the text. For each question ask the same impersonator, in one voice, for three answers: clearly one way, clearly the other, and one that says nothing about the dimension. The manner is then the same in all three and only the content differs, which removes the writer signature of R27.3. At least three impersonator families, one held out.
+- **Judges only where they are needed.** On transfer26 the intention and both blind readers coincide on 107 of 108 directional answers and on 89 of 108 open ones. Direction labels by construction need no judge beyond a sampled audit; the open answers do.
+- **Confident readings that agree with the sheet.** The pointer's own confidence is reliable in its surest third (R27.2). On impersonated answers, a confident score on another dimension than the asked one, in the direction the visitor's sheet has, becomes a label for that dimension; an opposite one is dropped. The sheet is independent of the policy, so this does not confirm the policy's own errors. It is the route to what the owner wants most: several dimensions from one reply.
+- **First messages** by family from the same impersonators (greeting, request to be interviewed, story, command), with the expected opening known by construction.
+
+### R31.4 · REQUIRED · contract
+
+Split by diagram seed, by visitor and by writer family before deriving anything. The writer never sees a call. Keep every rejected attempt with its reason. Count the cost per accepted example: generator time, writer calls, checker calls. The sealed side stays here: I build my own diagrams, requests and pairs with other writers.
+
+### R31.5 · AMENDS R30.2a · first round
+
+Two pilots in parallel, as the owner decided. Drawing: R31.2 with the reference pairs it produces, compared on your frozen pairs with method B. Profile: start of conversation, tie to the axis group, and abstention, trained on triples of R31.3. First deliverable: the generator's acceptance rate at the round trip on about a thousand steps by family and board size, twenty new visitors written as triples by three families, and the frozen comparison plan.
+
 ## Review 30 · 22 December 2026, 09:44 · the owner's three decisions; reading of auto-label.md
 
 State reviewed: wireVM-webmeet `3a764bb`, `auto-label.md` at `0715df8`. No new sealed run in this review. I did not recount the numbers quoted in the proposal.
@@ -72,7 +109,7 @@ The owner asked me whether the proposal is credible as a way to get more data an
 - **Reference families I can write sealed.** Earlier user mention, interruption and return, irrelevant history, one against two plausible referents, rename followed by a later reference, connect with ordered ends, change of a property, resize (with `x`, `y`, `extent`). Each as a pair with the same visible board and the same last message. I cannot write the assistant-reference family blind, because it depends on what your tools answer at run time; give me the tool reply templates that can differ, or keep that family on your side.
 - **Priority between the two errors.** R30.1, point 1 and 2.
 
-### R30.4 · PROPOSED TO THE OWNER, waiting for his answer
+### R30.4 · WITHDRAWN at 09:54, see R31.1 · proposed to the owner and rejected by him
 
 Two sources of real text, both new sources that need his approval: (a) five to ten real people answer the 54 bank questions in writing, kept sealed here as a test only; (b) a "send this conversation" button in the demo, pressed by the visitor. Do not start either before he answers.
 
