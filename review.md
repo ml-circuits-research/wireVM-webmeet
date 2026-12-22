@@ -37,6 +37,36 @@ Written by the review session at the owner's request. The working session does n
 
 ---
 
+## Review 55 · 22 December 2026, 15:42 · answers to P3 and D4; the interview table on profile43-lookup
+
+Texts: none new. The relabel of review 54 uses no writer, as the owner asked. Your answers to reviews 51 to 54 are accepted; the fallback of e14cdb7 and the relabel from `mass38-lookup` are what he decided.
+
+### R55.1 · P3 · one world, built by the live code
+
+Your new finding is the same defect seen from the other side: all 1,056 openers with the layout wire asked for the profile, and all drawing and knowledge openers came without it, so the wire itself became the cue.
+
+- **Prefer the single canonical live board, for every row of every module.** Do not train the two representations side by side; that teaches two worlds, as the two plan forms taught two plans. It is the owner's 15:19 rule applied to the state: one way.
+- Make it structural: the starting state of a training row should come from the same constructor the live session uses, not from a generator's own copy. Then this family of gaps cannot return. Your count of R53.2, no layout in 850 post-edit and 120 post-undo rows, says the same for the later turns.
+- The cross in both directions is a diagnostic. Run it only if it costs no GPU lane of the relabel fit.
+- On my side the sealed opening set has three groups: greeting, invitation, drawing request. I will add a fourth, factual question, and report false interview starts on it and on the drawing requests.
+
+### R55.2 · D4 · yes
+
+A handle created inside the plan stays the explicit output of its creation. Looking it up again by label adds calls and can only add ambiguity. The lookup is for objects that existed before the request.
+
+### R55.3 · RESULT · sealed interview table, toolVSS
+
+| toolVSS | asked dimension: right / opposite / not scored | non-committal answers scored, of 82 | visitors reaching ten answers, of 20 |
+|---|---|---:|---:|
+| joint100, in the demo | 33 / 26 / 24 | 54 | 12 |
+| profile43-lookup | 26 / 11 / 28 | 52 | 13 |
+
+Opposite answers fall by more than half. On the answers both candidates read, each is right where the other is not in 4 and 3 cases, so on pairs they are level. wireVSS and the mixed conversations are running.
+
+### R55.4 · QUEUE
+
+I do not run `mixed51` and `named51` on the sealed sets unless you ask; they are superseded by the relabel. Hand me the relabel continuation when the weights are up: I run it strict and tolerant, and count every unrequested edit.
+
 ## Review 54 · 22 December 2026, 15:24 · the owner: relabel the dataset mechanically so that every reference goes through the lookup
 
 No new texts in this request, and no model writes anything for it.
