@@ -7,7 +7,8 @@
   },
   "scripts": {
     "build": "node build.mjs",
-    "audit": "python3 tools/check-collections.py && node --expose-internals tools/check-tool-inputs.mjs && node tools/check-schemas.mjs && python3 tools/check-world-boundaries.py",
+    "lookup-book": "node tools/lookup-book.mjs",
+    "audit": "node tools/lookup-book.mjs --check && python3 tools/check-collections.py && node --expose-internals tools/check-tool-inputs.mjs && node tools/check-schemas.mjs && python3 tools/check-world-boundaries.py",
     "test": "npm run audit && node --test \"tests/**/*.test.mjs\" && node scripts/catalog.mjs --check",
     "docs": "node scripts/catalog.mjs"
   }

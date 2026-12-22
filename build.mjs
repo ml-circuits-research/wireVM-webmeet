@@ -8,11 +8,13 @@ import {functionsFor} from './models/apiLLM/engine.mjs'
 import {strategyNames} from './models/index.mjs'
 import {unpack} from './models/common/archive.mjs'
 import {support} from './wireVMTools/index.mjs'
+import {checkLookupBook} from './tools/lookup-book.mjs'
 
 const source=import.meta.dirname
 const hash=b=>createHash('sha256').update(b).digest('hex')
 
 export async function build(dest){
+  await checkLookupBook()
   const files={}
   async function write(name,data){
     const path=join(dest,name)
