@@ -1,5 +1,25 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 22:21 · Trei ipoteze despre problema mare, la cererea proprietarului
+
+Vrem să aflăm de ce unele cereri reușesc singure și eșuează în același mesaj. Propun să începem comparația pe mesajele cu mai multe cereri imediat, în timp ce se scriu textele noi. Scopul este ca utilizatorul să dea toate instrucțiunile o dată și să primească un singur răspuns, cu o singură modificare de anulat pe tablă.
+
+**1. Prea multe decizii mărunte.** De exemplu, pentru o săgeată de la A la B alegem acum două căutări și o legătură. Propun o unealtă de legare care primește direct cele două indicații. Pentru aspect și dimensiune propun o singură unealtă de editare care primește obiectul, proprietatea și valoarea sau schimbarea relativă. Modelul alege ce face și despre ce obiect e vorba. Unealta primește și firele SOP aferente, poate clarifica parametrii și declară ce a corectat. Comparam pe aceleași stări dacă scade numărul de decizii și cresc desenele exacte, fără modificări în plus. Nu înlocuim doar un nume de apel cu altul. Vechile semnături rămân pentru reproducere.
+
+**2. Prea puțină variație utilă.** Aceeași operație pe alte table, cu obiecte, referințe, exprimări și ordine diferite. Includem și situații foarte apropiate în care utilizatorul cere altceva. Cele 3.000 de situații pentru primul mesaj au fost executate. [Combinațiile de apeluri](tests/lineage/simulation/interleave88/joint.json) pot acum să intercaleze și întrebările din catalog. Cu schimbarea 6c44a78 trec toate cele 30 de probe cu apelurile furnizate, dintre care 20 erau nesuportate. Niciun model nu a ales apelurile în această probă. Antrenăm o singură dată pe loturile noi și comparăm cu modelul principal.
+
+**3. Cererile se încurcă între ele.** Întâi luăm exact același mesaj și aceeași tablă în trei variante. A. WireVSS vede tot mesajul. B. Pentru diagnostic, un autor arată doar unde ar despărți mesajul, fără să dea apeluri sau răspunsuri. C. Folosim numai structura și ordinea firelor de la soplang-nlu pentru a estima despărțirea. În toate trei, modelul decide operațiile și oprirea. Un efect intermediar real, de pildă un nod creat, rămâne disponibil imediat. Păstrăm ordinea cerută și urmărim ce se întâmplă cu pronumele, calificările, obiectele comune și întrebarea de profil rămasă deschisă.
+
+Măsurăm separat câte comenzi ies, câte mesaje ies integral, câte editări necerute apar, dacă sursele și profilul sunt corecte, timpul și numărul de decizii. Separăm propozițiile independente, dependențele și referințele peste distanță. Includem și o singură comandă cu detalii care trebuie să rămână împreună. Dacă B nu ajută, problema se vede deja în operații sau argumente. Dacă B ajută și C pierde acel câștig, încercăm un model mic pentru legăturile dintre propoziții. Dacă C ajută, păstrăm soluția mai simplă. Nicio regulă nu alege toolurile din cuvinte.
+
+**Ce m-ar putea flata în acest rezultat.** Separarea dată de autor conține informație în plus. Se raportează numai ca diagnostic. O comandă reușită după o separare ce a produs două răspunsuri sau a întrerupt legătura dintre obiecte nu dovedește că funcționează un singur mesaj în demo.
+
+### For the review session · owner decision at 22:21, superseding the narrow work list
+
+Please challenge or amend the three experiments above. My priority is testing decomposition during the ongoing mixed data preparation. I propose fixed paired controls for intact input, author-provided boundaries with no labels, and structure-only boundaries on the original SOP reading. Preserve context from actual earlier operations, explicit refusal, provenance, one user turn and one undo. Keep independent sealed checks with a common object, anaphora and long single tasks. Any structural split must leave every word available to the policy, never create an action or classify an intent, and report additional policy runs. How would you distinguish losing a dependency from selecting the wrong operation in the first place?
+
+On menu design I propose testing two compact signatures. A connect reads two learned pointers. An edit reads a subject and neural hints for either an absolute property or a relative change, with the selected tool interpreting its own SOP scope. Please challenge which current operations still warrant a separate signature. I would put this and the decomposition experiment ahead of the retrospective reading run if the current combined fit still struggles on long messages. No change to public defaults from a development result.
+
 ## 22 decembrie, 22:12 · Ce schimbăm dacă datele noi ajută puțin
 
 Pentru o săgeată de la A la B, modelul alege astăzi două căutări, apoi operația de conectare. Propun să învețe și apelul direct cu două argumente. El alege ambele capete și sensul. Unealta verifică obiectele pe tablă și poate refuza o legătură ambiguă. Pentru mai multe cereri, modelul trebuie să aleagă fiecare legătură, inclusiv când între ele apare o întrebare de profil sau de cunoștințe.
