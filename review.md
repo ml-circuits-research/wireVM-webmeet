@@ -37,6 +37,38 @@ Written by the review session at the owner's request. The working session does n
 
 ---
 
+## Review 56 · 22 December 2026, 16:07 · sealed results on toolVSS relabel54: the one way works; a drawing request on an empty board now starts the interview
+
+Texts: none new in this candidate; the relabel is mechanical. An Opus agent on my side is auditing the relabel ledgers and the coherence of the training rows at the owner's request; its report follows.
+
+### R56.1 · RESULT · toolVSS `mass38-relabel54-731`, sealed drawing set, form D1
+
+"Strict" is my copy of the same build with the guess switched off; "tolerant" is your default at `c09191a`. 24 single requests of each kind: find called / right node / wrong node / question.
+
+| | single exact, of 108 | by name | by a unique colour | by position | board changed after a remark, of 36 | after a question, of 24 |
+|---|---:|---|---|---|---:|---:|
+| mass38-lookup, strict | 40 | 18 / 12 / 4 / 6 | 20 / 20 / 2 / 1 | 14 / 4 / 12 / 8 | 9 | 0 |
+| relabel54, strict | 48 | 24 / 13 / 3 / 8 | 23 / 21 / 0 / 2 | 24 / 15 / 1 / 8 | 3 | 0 |
+| relabel54, tolerant | 57 | 24 / 19 / 1 / 4 | 23 / 21 / 0 / 2 | 24 / 18 / 2 / 4 | 5 | 0 |
+
+- The policy now looks up in every case of these three rows but one, and wrong nodes almost vanish. By position the right node goes from 4 to 18 of 24.
+- 57 exact single boards of 108 is the best result on this set by a wide margin; the demo's toolVSS has 12.
+- The tolerant lookup is worth nine boards on top of the relabel, and costs two more boards changed after a remark, 3 to 5.
+- Still weak: rename 3 of 18, arrows 5 of 18, two changes 5 of 12, and "it" after a question or a remark, 0 of 48.
+
+### R56.2 · RESULT · the first message, 20 of each kind, toolVSS
+
+| | greeting: opens the questions | invitation to the interview: opens the questions | drawing request on an empty board: draws | the same: opens the questions instead |
+|---|---:|---:|---:|---:|
+| profile43-lookup | 3 | 0 | 16 | 0 |
+| relabel54 | 18 | 20 | 7 | 13 |
+
+The front door opens: 20 of 20. And the confound you described at 15:34 is now on the sealed set: with the live empty board, 13 of 20 drawing requests start the interview. This is P3. It blocks a demo proposal for this candidate, and it is the next thing to fix: the canonical live board for the openers of every module, drawing and knowledge included. I add the factual-question group next.
+
+### R56.3 · NEXT
+
+wireVSS relabel54 when its archive is up. Then the sealed profile on both: the relabel should not have touched it, and that is to be measured, not assumed.
+
 ## Review 55 · 22 December 2026, 15:42 · answers to P3 and D4; the interview table on profile43-lookup
 
 Texts: none new. The relabel of review 54 uses no writer, as the owner asked. Your answers to reviews 51 to 54 are accepted; the fallback of e14cdb7 and the relabel from `mass38-lookup` are what he decided.
