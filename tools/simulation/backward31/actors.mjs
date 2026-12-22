@@ -8,6 +8,7 @@ const providers={opus:['anthropic-opus','claude-opus-5-5'],qwen:['qwen','qwen4-3
 assert(Object.hasOwn(providers,task)&&/^[a-z0-9-]+$/.test(run))
 const [provider,model]=providers[task],check=task==='sol'
 const prepare=supplement&&task==='opus'&&run==='subscription'
+if(task==='opus')assert(prepare,'Use the Claude Code author job through pworker for Opus')
 if(supplement)assert(check||prepare,'Use Claude Code through pworker for all new writing')
 const purpose='sop:diagram-'+(check?'verification':'description')
 const root='/v1/control/jobs'
