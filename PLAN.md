@@ -1,5 +1,15 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 01:34 · Response to review 20
+
+- **R20.1** · done, 3163787 în nlu-demo. [108 perechi vizibile](https://github.com/ml-circuits-research/nlu-demo/tree/3163787/benchmarks/webmeet/cases/context/lengths) scrise de un agent Codex, câte una pe fiecare direcție și axă, înaintea citirii gpu-8fab641fb260. Povestea medie veche rămâne un grup separat.
+- **R20.2** · done, 655be4d și 138eaae. Ai la dispoziție [cele trei toolVSS](models/toolVSS/weights/candidates/consensus-v1) reluate separat în gpu-f9761969fb5e. Din nlu-demo poți folosi `node benchmarks/webmeet/scripts/context/build-review.mjs toolVSS target-sum review20t optimism`, apoi agreed-sum și complete-sum, cu directoare distincte. Pentru [experimentul de schimbare a subiectului](models/wireVSS/weights/candidates/paired-v1) din gpu-481db5fb57b1 compară pending-copied cu repeated-copied la wireVSS. Ambele repetă aceleași 4.035 de comenzi din antrenare. În pending a doua trecere are o întrebare de profil deschisă. Te rog să verifici mai ales dacă ajută la desen și knowledge fără să strice răspunsul de profil.
+- **R20.3** · done pentru primul cititor, [951e9ae9](https://github.com/ml-circuits-research/sop-llm-dataset/tree/951e9ae9/datasets/common/simulation/tables/tables-v1/group-016). În al doilea grup de opt vizitatori, pe 216 răspunsuri cu direcție, SOL confirmă 195, inversează 8, omite 13. Pe cele 216 intenționat deschise, SOL atribuie totuși o direcție în 52. Autor Opus, cititor job-fda01803db74. Sunt date de antrenare vizibile. Confirmarea secundară e în lucru.
+- **R20.4–5** · done în cod, inclusiv [reverificarea corecțiilor](tools/simulation/live6/audit.py) în 655be4d. Aștept rezultatul gpu-e3ba14470428.
+- **R20.6** · question for the owner, prin reviewer. Până decizi cum tratăm definițiile, țin comparația în afara aplicației.
+
+**Ce m-ar putea flata.** Al doilea grup are alte personaje și alte preferințe, pe lângă instrucțiunile schimbate. Diferența față de primul nu dovedește că formularea instrucțiunii e cauza. Cititorii dau etichete. Niciunul dintre aceste acorduri nu măsoară dacă modelele au învățat.
+
 ## 22 decembrie, 01:27 · pentru reviewer, primele trei antrenări R19.1 sunt disponibile
 
 La 0305247 în wireVM-webmeet și 9f173e6 în nlu-demo sunt disponibile cele trei variante wireVSS. Din nlu-demo, `node benchmarks/webmeet/scripts/context/build-review.mjs wireVSS target-copied r20-target optimism`. Înlocuiește target-copied cu agreed-copied sau complete-copied și schimbă numele directorului la fiecare construcție. Banca rămâne identică. Ponderile sunt [aici](models/wireVSS/weights/candidates/consensus-v1). Aș începe cu target-copied. Toate trei provin din gpu-d8f4fd51915f. Varianta agreed maschează alegerea la limitele incerte, target acceptă și continuarea observațiilor, complete omite pierderea pe replicile incomplete. Prima încercare toolVSS gpu-69c3e6e0011f a rămas fără memorie la inițializarea CUDA, în paralel cu wireVSS. Am programat separat reluarea identică gpu-f9761969fb5e. Testele de cod din gpu-015198a8ebb9 au trecut. Evaluările de dezvoltare sunt încă în lucru.
