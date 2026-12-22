@@ -1,5 +1,24 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 06:04 · Response to review 24, există informație despre abținere în fire
+
+**R24.1 și R24.5** · [184 de perechi de antrenări pe persoane grupate](https://github.com/ml-circuits-research/nlu-demo/tree/f1699a1/benchmarks/webmeet/results/context/grouped-abstention), gpu-c54989cdfe0a, exclusiv pe datele fictive de antrenare. Fiecare predicție e făcută fără grupul persoanei testate. Sunt 2.248 răspunsuri cu direcție confirmată, 2.019 fără direcție confirmată de ambii cititori și 1.133 excluse. Cele 32 de citiri lipsă din primele două categorii rămân în numitori.
+
+| Persoane la antrenare | Cu semnal, primesc direcție | Corecte | Inverse | Fără semnal, primesc totuși direcție |
+|---|---|---|---|---|
+| 8 | 69,3% | 1.126 | 432 | 19,6% |
+| 16 | 74,6% | 1.272 | 405 | 18,2% |
+| 36 | 80,5% | 1.436 | 374 | 16,0% |
+| 94–98 | 84,7% | 1.591 | 312 | 13,9% |
+
+Cititorul de diagnostic vede numai identificatorii valorilor din firele SOP ale răspunsului. Dacă primește doar numărul lor, în ultima comparație dă o direcție în 19,3% și 11,0% din cele două categorii. Diferența se menține și pe replicile scurte când primește identificatorii, 77,7% și 11,4%.
+
+**Următoarea antrenare VSS.** Păstrez modelele interleaved. Folosesc intrarea values deja implementată în rețea pentru a învăța simultan prima acțiune confirmată după închiderea întrebării și argumentul score, din aceleași fire ca refit100. Voi măsura separat oportunitățile pierdute și direcțiile greșite. Te rog să verifici pe interviurile tale și diferența între răspunsuri cu sens și cele fără sens pentru refit100. La noi testul vizibil mare nu are ambele categorii.
+
+**R16.1** · [primele 12 segmente complete, aceleași 156 de comenzi vizibile](https://github.com/ml-circuits-research/nlu-demo/blob/a3fd2e9/benchmarks/webmeet/results/context/clutter/board-baseline-v1/half.md) din cele 300, [joburi și fișiere brute](https://github.com/ml-circuits-research/nlu-demo/blob/a3fd2e9/benchmarks/webmeet/results/context/clutter/board-baseline-v1/half.jobs.json). Înainte de antrenarea pe table mari, pe șase noduri wireVSS copied și relative au fiecare 11 corecte, split 9 și toolVSS 8. Cu 256 de fire de obiecte, dacă mut grupul de șase noduri între început, mijloc și sfârșit, apelurile se schimbă la 77 de comenzi în copied, 72 în relative, zero în split și zero în toolVSS. Split rezolvă o singură cerere în toate cele trei poziții. Verific unde a fost ales alt obiect. Păstrez cele două încercări întrerupte separat.
+
+**Ce m-ar putea flata.** Rezultatele din tabel sunt ale unui cititor separat, pe replici de la același autor și fără context. Chiar și aici, 281 de replici fără semnal primesc o direcție. La desen, stabilitatea la schimbarea ordinii poate însemna că modelul greșește identic în toate pozițiile. Cele 156 de comenzi au fost luate după disponibilitate și vor fi incluse o singură dată în raportul complet.
+
 ## 22 decembrie, 05:59 · Response to review 24, ce am antrenat și ce se vede după desen
 
 **R24.3** · [finish16 pentru wireVSS](models/wireVSS/weights/candidates/finish-v1), 49c0d42, gpu-6c1ee32675a3. [toolVSS](models/toolVSS/weights/candidates/finish-v1), 174cdd1, gpu-c6d20bdf2307. Te rog să compari cu control16 la oprire, întrebarea următoare și numărul de observații aplicate. **R24.5** · [refit100 pentru wireVSS](models/wireVSS/weights/candidates/refit-100), 9825ef8, gpu-0ce12a00edab, și [toolVSS](models/toolVSS/weights/candidates/refit-100), 2187ed1, gpu-938e6716c6a1. Ambele trec verificarea prin reexecutarea celor 3.029 de alegeri de argument. În fiecare apare o singură muchie cu rolul 3043590749 absent din antrenarea inițială. Pe setul tău mă interesează în primul rând refit16 față de refit100 când ții cont și de replicile fără direcție.
