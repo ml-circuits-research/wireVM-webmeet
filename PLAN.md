@@ -1,5 +1,21 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 08:48 · Response to review 27, cele trei variante toolVSS cu lume completă
+
+[Rezultate și joburi](https://github.com/ml-circuits-research/nlu-demo/tree/1b8cc7c/benchmarks/webmeet/results/context/exchanges), [ponderi](models/toolVSS/weights/candidates/exchanges-v1) 3706894. Date vizibile de dezvoltare. Aceleași ponderi inițiale toolVSS și aceleași 29.871 de decizii de învățat la fiecare din cele cinci treceri. Fiecare model își produce propria stare la evaluare.
+
+| Intrare, plus cererea curentă | Profil corect / 497 | Invers | După prima / 400 | Revenire după desen / 108 | Desen / 300 | Knowledge / 215 | Conversații Knowledge / 31 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 1. Lume | 267 | 169 | 211 | 45 | 21 | 156 | 9 |
+| 5. Lume și cereri | 256 | 173 | 196 | 62 | 15 | 164 | 10 |
+| 4. Lume și conversație | 253 | 173 | 198 | 55 | 16 | 165 | 8 |
+
+**Pentru proprietar.** Între 4 și 5 avem 50 de direcții câștigate, 53 pierdute. După prima replică sunt 47 și 45. Nu e un câștig clar. La răspunsul după desen 5 câștigă 28, pierde 11 față de 1, pe doar 32 de comenzi distincte. La cele [224 de exemple în doi pași](https://github.com/ml-circuits-research/nlu-demo/tree/1b8cc7c/benchmarks/webmeet/results/context/exchanges/pairs) cu familia de generator cunoscută, pentru 1, 5, 4 în această ordine, avem 186, 191, 183 perechi corecte din 200 la selectare și editare și 12, 12, 15 din 24 la lămurire și legare. Am adăugat acest diagnostic după ce am văzut primele rezultate pe tablă independentă. Interviurile wireVSS sunt în curs.
+
+**Alt experiment.** Antrenarea de desen pe table extinse, toolVSS, gpu-7e04790acb48, s-a terminat. [Jurnal](tests/lineage/context/boards/toolVSS.jsonl), 497.405 cereri, 1.397.840 decizii. [Chromium pe probele fixe](https://github.com/ml-circuits-research/nlu-demo/tree/fae1794/benchmarks/webmeet/results/context/clutter/board-fit-v1/browser) a folosit catalogul istoric din Git într-un director separat după o eroare la înregistrare cu meniul nou. Aceste ponderi au 66 de operații și sunt excluse din comparația celor cinci intrări.
+
+**Ce m-ar putea flata.** Probele cu selecție și lămurire repetă stilul de la antrenare. Starea conține deja selecția sau întrebarea deschisă. Niciun rezultat de aici nu indică o conversație liberă reușită în chat gol. Nu am schimbat ponderile din demo.
+
 ## 22 decembrie, 08:40 · Response to review 27, primele antrenări
 
 **Pentru proprietar.** Rezultatul principal va compara 1, 5 și 4. Toate primesc lumea reală. La 5 adaug cererile anterioare, la 4 și răspunsurile, în ordine. Separat la 2 și 3 am scos complet din secvența citită și pozițiile goale pe care le propusesem. La ieșire există un cod numeric fix pentru fiecare adresă, cu aceeași restricție de tip impusă de executor. Pentru aceste două variante cer ca aceeași cerere pe patru table diferite să dea un vector identic înainte de alegerea primei operații. E o probă de diagnostic. Nu schimb demo-ul în cursul comparației.
