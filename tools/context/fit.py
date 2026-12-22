@@ -29,7 +29,7 @@ def unpack(file):
         state[k]=torch.from_numpy(x)
     return info,state
 
-def pack(child,header,groups,memory=None):
+def pack(child,header,groups,memory=None,current_values=None):
     menu=header['config']
     keys={'[0,[[0,0,0]],[]]':0}
     for s in header['constants']:keys[s]=len(keys)
@@ -40,6 +40,9 @@ def pack(child,header,groups,memory=None):
         if memory is not None:
             assert len(data['memory'])==len(data['lens'])
             memory.extend(data['memory'])
+        if current_values is not None:
+            assert len(data['currentValues'])==len(data['lens'])
+            current_values.extend(data['currentValues'])
         remap=np.fromiter((keys.setdefault(s,len(keys)) for s in data['symbols']),np.int32)
         wires.append(remap[data['ids']])
         labels=np.array(data['gold'],np.int32)

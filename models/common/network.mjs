@@ -54,11 +54,16 @@ async function network(files,wasm,config,architecture,{trace,alpha,reusePrefix,p
   if(dataset!==config.dataset)throw Error('Incompatible editor catalog')
   const math=await tensorsFor(wasm,tensors,body)
   const {width,wordWidth,mat,row,norm,ff}=math
-  const {context,argumentContext}=files.get('manifest.json')
+  const {context,argumentContext,inputProjection}=files.get('manifest.json')
   if(argumentContext!==undefined&&argumentContext!=='previous'&&argumentContext!=='constant')throw Error('Unknown argument context')
   if(!!argumentContext!==!!tensors['previous.weight'])throw Error('Missing argument context contract')
   if(argumentContext&&tensors['previous.weight'].shape.join(',')!==[width,width].join(','))
     throw Error('Wrong argument context dimensions')
+  if(inputProjection!==undefined&&inputProjection!=='values'&&inputProjection!=='pointer')
+    throw Error('Unknown input projection')
+  if(!!inputProjection!==!!tensors['current.weight']||
+     inputProjection&&tensors['current.weight'].shape.join(',')!==[config.bins,width].join(','))
+    throw Error('Inconsistent input projection')
   const beginSequence=architecture(math,{alpha,context,reusePrefix})
   const cache=new Map()
   const alternate=!!tensors['profile_words.weight']
@@ -101,7 +106,7 @@ async function network(files,wasm,config,architecture,{trace,alpha,reusePrefix,p
     return result
   }
   return {mode,interviewFeatures,mat,begin(){
-    let keys,input,prefix,fixed
+    let keys,input,prefix,fixed,pooled
     let advance=beginSequence()
     let step=0,state,lastDelta,previousCount
     return rep=>{
@@ -111,6 +116,10 @@ async function network(files,wasm,config,architecture,{trace,alpha,reusePrefix,p
         // table. Every operation, including editing, stays available.
         const active=alternate&&rep.types.includes(questionClass)
         prefix=active?'profile_':''
+        if(inputProjection){
+          pooled=vector(width)
+          for(const i of rep.currentValues)add(pooled,row('current',i))
+        }
         fixed=active?questionKeys:constants
         keys=fixed.slice()
         input=(active?questionItems:items).slice()
@@ -145,7 +154,8 @@ async function network(files,wasm,config,architecture,{trace,alpha,reusePrefix,p
         keys.push(mat('keys',x))
       }
       if(times)times.layers=performance.now()
-      const logits=mat('op',state)
+      const decision=inputProjection==='values'?add(state.slice(),pooled):state
+      const logits=mat('op',decision)
       const op=peak(logits)
       // Read-only diagnostic on a frozen state. Expose numbers, never internal arrays.
       // A probe cannot submit a call or change the pointers used below.
@@ -156,7 +166,8 @@ async function network(files,wasm,config,architecture,{trace,alpha,reusePrefix,p
         if(!(i>0)||j<0||!config.domain[k][i-1][rep.types[j]])throw Error('Invalid pointer probe')
         const role=row('role',stride*k+i)
         const source=argumentContext==='constant'?vector(width).fill(1):keys[j]
-        const query=ff('query',join(state,argumentContext?add(role.slice(),mat('previous',source)):role))
+        const query=ff('query',join(decision,argumentContext?add(role.slice(),mat('previous',source)):role))
+        if(inputProjection==='pointer')add(query,pooled)
         const scores={}
         for(let p=0;p<keys.length-1;p++)if(config.domain[k][i][rep.types[p]])
           scores[rep.handles[p]]=dot(query,keys[p])/Math.sqrt(width)
@@ -169,7 +180,8 @@ async function network(files,wasm,config,architecture,{trace,alpha,reusePrefix,p
         // The control ignores the previous selection and feeds the same projection ones.
         // Preserve the immutable role table across actions and sessions.
         const conditioned=previous?add(role.slice(),mat('previous',previous)):role
-        const q=ff('query',join(state,conditioned))
+        const q=ff('query',join(decision,conditioned))
+        if(inputProjection==='pointer')add(q,pooled)
         let at=-1,score=-Infinity
         const allowed={}
         for(let j=0;j<keys.length-1;j++){

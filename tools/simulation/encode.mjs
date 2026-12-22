@@ -21,7 +21,7 @@ import {home} from './record.mjs'
 import {groups as tableGroups} from './tables/groups.mjs'
 import {policy,observer,definitions,histories} from './arms.mjs'
 import {detour} from './detour.mjs'
-const [mode,arm,corpus='original']=process.argv.slice(2)
+const [mode,arm,corpus='original',features]=process.argv.slice(2)
 const {runtime}=await openModel(mode,{weights:false,observer:observer(arm)})
 const base=await policy(runtime,arm)
 const codec=encoder(base)
@@ -182,6 +182,7 @@ try{
         state=r.session
       }
     }
-    console.log(JSON.stringify({...codec.encode(rows),memory:rows.map(r=>r.enc.worldCount)}))
+    const values=features==='values'?{currentValues:rows.map(r=>r.enc.currentValues)}:{}
+    console.log(JSON.stringify({...codec.encode(rows),memory:rows.map(r=>r.enc.worldCount),...values}))
   }
 }finally{await runtime.lib.close()}

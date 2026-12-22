@@ -79,7 +79,7 @@ def operation_loss(ops,target,operation_mask=None,alternatives=None,remainder=No
     marginal=values.logsumexp(dim=-1)-permitted.logsumexp(dim=-1)
     return torch.where(operation_mask.bool(),exact,marginal)
 
-def loss(model,b,weights,copy=False,operation_mask=None,alternatives=None,prior_axes=None):
+def loss(model,b,weights,copy=False,operation_mask=None,alternatives=None,prior_axes=None,current_values=None):
     encoding,ids,types,rows,labels=b
     if copy:
         vectors,terms,count=encoding
@@ -89,6 +89,7 @@ def loss(model,b,weights,copy=False,operation_mask=None,alternatives=None,prior_
     else:
         table=model.embed(*encoding)
     ctx={'previous':labels[:,3:-1]} if hasattr(model,'previous') else {}
+    if current_values is not None:ctx['current_values']=current_values
     remainder=None
     if prior_axes is None:
         ops,slots=model(table,ids,types,rows,labels[:,1],labels[:,2],**ctx)

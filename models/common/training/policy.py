@@ -32,6 +32,13 @@ class EditorPolicy(nn.Module):
         words=self.words(terms).sum(-2)*n
         return self.start(self.lexical(words)+self.bundle(vectors.float()*n))
 
+    def enable_input_projection(self,bins,path):
+        if path!='values' and path!='pointer':
+            raise ValueError('Unknown input projection')
+        self.input_projection=path
+        self.current=nn.Embedding(bins,WIDTH,padding_idx=0,device=self.keys.weight.device)
+        nn.init.zeros_(self.current.weight)
+
     def enable_argument_context(self):
         # Optional joint policy. Every operation uses the same projection.
         # A zero start reproduces the independent pointer decoder exactly.
@@ -50,7 +57,7 @@ class EditorPolicy(nn.Module):
         updates=self.previous(values)*(previous>=0).unsqueeze(-1)
         return torch.cat([roles[:,:1],roles[:,1:]+updates],dim=1)
 
-    def forward(self,table,inputs,types,batch,steps,actions=None,previous=None,training_features=False):
+    def forward(self,table,inputs,types,batch,steps,actions=None,previous=None,training_features=False,current_values=None):
         ids,graph=inputs
         constants=table[1:self.constants+1].expand(len(batch),-1,-1)
         x=propagate(torch.cat((constants,table[ids[batch]]),dim=1),graph,self.messages,self.passes)
@@ -58,6 +65,10 @@ class EditorPolicy(nn.Module):
         features,wires=self.represent(rep)
         rows=torch.arange(len(steps),device=rep.device)
         state=features[rows,steps]
+        if hasattr(self,'current'):
+            pooled=self.current(current_values).sum(1)[batch]
+            if self.input_projection=='values':
+                state=state+pooled
         ops=self.op(state)
         chosen=ops.argmax(-1) if actions is None else actions
         roles=self.role(self.arity*chosen[:,None]+torch.arange(self.arity,device=rep.device))
@@ -65,6 +76,8 @@ class EditorPolicy(nn.Module):
         if hasattr(self,'previous'):
             roles=self.conditioned_roles(roles,keys,previous)
         q=self.query(torch.cat([state[:,None,:].expand_as(roles),roles],dim=-1))
+        if getattr(self,'input_projection',None)=='pointer':
+            q=q+pooled[:,None]
         scores=torch.bmm(q,keys.transpose(1,2))/WIDTH**.5
         available=torch.arange(scores.shape[2],device=rep.device)[None,:]<(self.constants+steps[:,None])
         allowed=self.domain[chosen].gather(2,types[batch,None,:].expand(-1,self.arity,-1).long())

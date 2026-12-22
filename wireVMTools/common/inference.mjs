@@ -1,4 +1,5 @@
 // Same transaction boundaries and tool calls for the browser and the test panels.
+import {inputValues} from '../../models/common/encoder.mjs'
 import {begin,parseProgram} from './vm.mjs'
 import {represent,serialize,get,all} from './wires.mjs'
 import {checkAction} from './policy-contract.mjs'
@@ -10,6 +11,8 @@ export function request(runtime,state,reading,text){
   const tx=runtime.decorate?runtime.decorate(base,state):base
   const menu=lib?.config??host
   const {enc,board}=runtime.projection?{enc:runtime.projection.encode(tx)}:lib?modelInputs(lib,state,text,tx):{enc:represent(host,tx.state,tx.inputs)}
+  // Lazily encode the current typed reading only for archives requesting this layer.
+  Object.defineProperty(enc,'currentValues',{get:()=>inputValues(reading,menu.bins)})
   const calls=[],observations=[]
   async function step(item){
     calls.push(item)

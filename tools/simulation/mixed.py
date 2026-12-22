@@ -13,10 +13,11 @@ BOUNDARY={'unused8','batch8','both8'}
 TABLE_SIZES.update(dict.fromkeys(BOUNDARY,8))
 TABLES=set(TABLE_SIZES)
 ARGUMENTS={'previous','constant'}
+INPUTS={'values','pointer'}
 PAIRED={'repeated','pending','repeated8','pending8'}
 DEFINITIONS={'defnone','defasked','defall'}
 HISTORIES={'uniform','distinct'}
-MARGINAL=TABLES|PAIRED|DEFINITIONS|HISTORIES|ARGUMENTS|{'target'}
+MARGINAL=TABLES|PAIRED|DEFINITIONS|HISTORIES|INPUTS|ARGUMENTS|{'target'}
 def supervision(calls,complete=False):
     # The call that follows the last supported observation is an unknown
     # boundary. No silence label is inferred from a missing annotation.
@@ -41,14 +42,18 @@ def load(mode,corpus):
                      for row,k in zip(controls,ids)]
     memory=[]
     arm=corpus if corpus in DEFINITIONS|HISTORIES else 'frozen'
-    replay='target' if corpus in ARGUMENTS else 'tables8' if corpus in BOUNDARY else corpus
-    with subprocess.Popen(['node',Path(__file__).with_name('encode.mjs'),mode,arm,replay],
+    current=[] if corpus in INPUTS else None
+    replay='target' if corpus in ARGUMENTS|INPUTS else 'tables8' if corpus in BOUNDARY else corpus
+    with subprocess.Popen(['node',Path(__file__).with_name('encode.mjs'),mode,arm,replay,'values' if current is not None else ''],
                          stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True) as child:
         header=read(child)
         groups=header['index']
-        arrays=pack(child,header,[{'visitor':i} for i in range(len(groups))]+controls,memory)
+        arrays=pack(child,header,[{'visitor':i} for i in range(len(groups))]+controls,memory,current)
         child.stdin.close()
         if child.wait():raise RuntimeError('Failed to reproduce training calls')
+    if current is not None:
+        assert len(current)==len(memory)
+        arrays['current']=current
     menu=header['config']
     if arm in DEFINITIONS:
         menu['definitionRoles']=header['definitionRoles']
@@ -162,7 +167,17 @@ def fit(mode,corpus,context,folder,prepared,*,initialization=731):
             assert 0<len(prior)<=params['marginalizedOperations']
             params['withEarlierAxes']=len(prior)
     print(name,params,flush=True)
-    opt=torch.optim.AdamW([p for p in model.parameters() if p.requires_grad],lr=params['lr'])
+    trainable=[p for p in model.parameters() if p.requires_grad]
+    current=None
+    if corpus in INPUTS:
+        values=arrays['current']
+        assert all(0<v<menu['bins'] for row in values for v in row)
+        current=torch.nn.utils.rnn.pad_sequence([torch.tensor(r,dtype=torch.long) for r in values],batch_first=True).cuda()
+        model.enable_input_projection(menu['bins'],corpus)
+        params.update(inputProjection=corpus,replay='target',inputRate=.0016,
+                      currentDigest=hashlib.sha256(json.dumps(values).encode()).hexdigest())
+        trainable=[dict(params=trainable),dict(params=model.current.parameters(),lr=params['inputRate'])]
+    opt=torch.optim.AdamW(trainable,lr=params['lr'])
     log=[]
     for epoch in range(params['passes']):
         total=0.
@@ -189,6 +204,7 @@ def fit(mode,corpus,context,folder,prepared,*,initialization=731):
                 with torch.autocast('cuda',dtype=torch.bfloat16):
                     value=loss(model,batch,torch.as_tensor(weights[off],device='cuda'),
                                operation_mask=torch.as_tensor(mask[off],device='cuda'),alternatives=alternatives,
+                               current_values=current[sub] if current is not None else None,
                                prior_axes=unused_axes.select(prior,off) if prior is not None else None)
                 if not torch.isfinite(value):raise RuntimeError('Nonfinite training loss')
                 (value if len(off)==mass else value*(len(off)/mass)).backward()
@@ -201,8 +217,12 @@ def fit(mode,corpus,context,folder,prepared,*,initialization=731):
         print(name,log[-1],flush=True)
     if corpus in ARGUMENTS:
         assert torch.count_nonzero(model.previous.weight)>0
+    if corpus in INPUTS:
+        assert torch.count_nonzero(model.current.weight)>0
+        assert torch.count_nonzero(model.current.weight[0])==0
     pack_weights(out,{k:v.cpu() for k,v in model.state_dict().items()},
                  dict(mode=mode,variant='twice',roles=batches.roles,dataset=menu['dataset'],context=context,simulation=params,
+                 **({'inputProjection':corpus} if corpus in INPUTS else {}),
                  **({'argumentContext':corpus} if corpus in ARGUMENTS else {}),
                  **({'keyCache':'exact-prefix','positions':positions} if corpus in DEFINITIONS else {})))
     out.with_suffix('.json').write_text(json.dumps(dict(mode=mode,params=params,log=log,sha256=digest(out)),indent=2)+'\n')
