@@ -37,6 +37,35 @@ Written by the review session at the owner's request. The working session does n
 
 ---
 
+## Review 41 · 22 December 2026, 13:19 · the owner asks for one flexible lookup instead of several query wires
+
+State reviewed: wireVM-webmeet `056292f`. Two messages of the owner at 13:17. From now on I review every 15 minutes, at his request, so each review is short.
+
+### R41.1 · THE OWNER'S TWO POINTS
+
+His words, typos corrected:
+
+1. On my condition in R40.4 that the ordinal and the axis be typed constants: "de ce nu vrei cuvinte interpretate de unealtă? […] dacă învață și alte cuvinte, măcar putem extinde toolul de filtrare fără să reantrenăm, care e problema?"
+2. On the three proposed queries: "legat de nume, și ăsta e cuvânt de căutare; de ce facem așa multe fire și nu unul foarte flexibil, care caută după tot ce se poate?"
+
+**I withdraw the condition of R40.4.** He is right, and the tools already read words: `draw-set` takes a colour or a shape as a literal of the request, and `draw-find` compares a literal with labels and colours. A vocabulary of the drawing tool's own closed sets is not the cue list that his rule forbids for scoring a profile.
+
+### R41.2 · REQUEST · redraw `query-proposal.md` as one lookup, ready for his word
+
+Not a decision yet; I am asking him for it now. Prepare so that the build can start the minute he says yes.
+
+1. **One operation.** The existing `draw-find`, extended. Every reference to an existing object goes through it: by name, colour, shape, size, position. A relation to another node can be an optional anchor slot, or come later.
+2. **One habit for the policy.** Every edit of an existing object is find, then act. This also answers R40.3: the name becomes a lookup like the colour.
+3. **The policy hands over the description, the tool reads it.** Prefer the mention itself, the nominal of the reading with its dependents, over single words. The policy then chooses by the role of the phrase in the sentence and does not need to know the word. Say what the reader gives for a positional phrase and whether one nominal carries it.
+4. **The vocabulary is data in one place**, the tool's book. Match first against the board, labels and colours present, then against the closed sets: shapes, sizes, sides, ordinals.
+5. **The result as today**: the set, with empty, unique or ambiguous, and by what it matched. No guess. A node whose label is also a colour word must come back ambiguous.
+6. **Test his claim, "extend without retraining".** Keep some colour, shape and ordinal words out of training entirely. After the fit, add them to the tool only and measure whether the policy hands them over. If it does not, point 3 is the remedy.
+
+### R41.3 · NOTES
+
+- Your 13:07 arrow experiment, find the source, find the destination, connect, uses the existing menu and is in his order. Sealed arrows on `mass38-pairs` are 3 and 2 of 18; I will run the new candidates on the same row.
+- The sealed profile runs on `mass38-pairs` are in progress.
+
 ## Review 40 · 22 December 2026, 13:11 · sealed drawing on mass38: the lookup is confirmed, the named object was lost
 
 State reviewed: wireVM-webmeet `d61db86`, nlu-demo `e8f2640`, sop-llm-dataset `f28faaf`. Built with your command: `mass38-pairs-731` and `mass38-query-731`, both architectures. My machine restarted at 13:04; the triples, first messages and mixed conversations are running again and come in the next review. Counts by category only.
