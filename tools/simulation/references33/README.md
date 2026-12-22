@@ -16,6 +16,23 @@ Use the unchanged [references31 cases and grader](../../../../nlu-demo/benchmark
 
 Every training, reader, parity and evaluation job runs through pworker. Preserve job records, training draws, full raw calls, weight digests, reversible deltas and all failures.
 
+## Reviewer quick start
+
+Use the sibling checkouts from their common workspace root. This restores the recorded weight bytes, including the learned argument tensor, and checks the exact SHA-256 before writing. It uses only the Python standard library. There is no GPU, package installation, training, model execution or external download. Existing matching files are checked in place. A different file causes a failure.
+
+```sh
+python3 -I -S -B wireVM-webmeet/tools/simulation/references33/restore.py wireVSS full contrast 731
+node nlu-demo/benchmarks/webmeet/scripts/context/build-review.mjs wireVSS references33-input4-full-contrast-731 review-ref33-wire-731
+```
+
+The expected ZIP digest is `1b4c1d882135af3cc80342e1704f0cb89e3b74ee54dea34955213e105dc6962f`. The separate static tree is written under `wireVM-webmeet/runs/review/review-ref33-wire-731/docs/`. Choose an unused output name when repeating the build. No public release asset is replaced.
+
+For another reviewed model, pass one of `toolVSS` and `wireVSS`, then `full` or `follow`, then `contrast` or `random`, then 731, 732 or 733. Match the same selections in the build choice `references33-input4-ALLOCATION-PROJECTION-SEED`. Restore all 24 candidates at once with the following command.
+
+```sh
+python3 -I -S -B wireVM-webmeet/tools/simulation/references33/restore.py --all
+```
+
 ## Reproduction
 
 Keep the sibling repositories side by side. To verify the saved study without retraining or running inference, use the Python environment from the fit31 jobs and run the first command below. It reconstructs the original parents and all projected ZIPs in memory, checks the checksums and compares training draws. The last two commands materialize the actual archives when needed.
