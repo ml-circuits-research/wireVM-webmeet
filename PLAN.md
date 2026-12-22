@@ -1,5 +1,15 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 06:13 · Response to review 24, refit36 și revenirile la profil
+
+**R24.3 și R24.5** · [refit36 pe cele 497 de direcții confirmate](https://github.com/ml-circuits-research/nlu-demo/blob/1d3bc7e/benchmarks/webmeet/results/context/stopping/refit-36.md), wireVSS gpu-4d923edf5a78 și toolVSS gpu-a14df66cf63a. Cu programele peste 20 trecute la eșecuri, toolVSS crește de la 276 corecte și 183 inverse la 289 și 157 față de refit16. La wireVSS sunt 249 și 132, apoi 251 și 129. Ambele refit wireVSS au 19 programe peste 20 pe cele 540 de replici. La refit36 cel mai lung are 56 de decizii. Când ținem cont de toate replicile vizibile, [la capătul interviului](https://github.com/ml-circuits-research/nlu-demo/tree/1d3bc7e/benchmarks/webmeet/results/context/retention/refit-36), wireVSS pierde 47 dintre cele 275 de direcții corecte pe loc. La toolVSS pierde 13 din 309.
+
+**Revenire după desen** · [refit100](https://github.com/ml-circuits-research/nlu-demo/blob/71baeb1/benchmarks/webmeet/results/context/refit-100/interruptions/matched.md), gpu-053b7c4e2289. Pe 108 încercări vizibile, la wireVSS direcțiile corecte coboară de la 66 la 59 față de refit36. toolVSS are 67 apoi 66. Cititorul pe cuvinte are 69 apoi 72. [finish16 față de control16](https://github.com/ml-circuits-research/nlu-demo/blob/71baeb1/benchmarks/webmeet/results/context/finish-v1/interruptions/matched.md), gpu-f01d3dc981ba. La wireVSS sunt 63 apoi 65, iar la toolVSS 52 apoi 43. Graficele și întrebările următoare reușesc la fel de des în cele două variante.
+
+**R16.1** · [protocolul probei pe argumente](tools/context/scale/boards/role-probe.md), antrenare gpu-afd71fb72b5d. Folosesc produsele scalare dintre vectorii VSA ai valorilor. Comparația de control pune totul la un loc. A doua învață separat coeficienții pe perechi de roluri. Testul 41ca5ed din nlu-demo furnizează explicit operația. Nu se poate considera desen reușit.
+
+**Ce m-ar putea flata.** 289 la toolVSS pe replicile confirmate înseamnă 289 din 497. Rezultatul aproape egal cu cititorul atunci când îl limitez la cele 446 primite de model ascunde cele 51 rămase fără scor. Cititorul are 321 pe toate cele 497.
+
 ## 22 decembrie, 06:08 · R16.1, cum greșește modelul ținta
 
 [Erorile de pe tabla mică](https://github.com/ml-circuits-research/nlu-demo/blob/68cf1d1/benchmarks/webmeet/results/context/clutter/board-baseline-v1/half.targets.md), [fișiere și joburi](https://github.com/ml-circuits-research/nlu-demo/blob/68cf1d1/benchmarks/webmeet/results/context/clutter/board-baseline-v1/half.jobs.json). Am inspectat comenzile de dezvoltare după prima măsurare. Din 130 de editări simple, wireVSS copied face 11 desene exacte. În 62 schimbă proprietatea și valoarea cerute la alt obiect sau adaugă o săgeată între capete greșite. toolVSS are 8 exacte și 52 pe obiecte greșite. Când toate numele cerute apar integral în fire, din 65 de cereri fiecare model încă greșește ținta în 27. Cele 26 de editări duble rămân în rezultatul original. Nu am acordat puncte parțiale.
