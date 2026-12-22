@@ -5,6 +5,30 @@
   "pins": "common/training/sources.json",
   "base": "sop-llm-dataset/datasets/common/assistant/editor-circuits-v1",
   "simulation": {
+    "goal98": {
+      "unit": "Same original families as circuit91 and pairs96. The internal development fold is selected by the first 32 bits of SHA-256 of the family modulo five.",
+      "train": "Only trusted boundaries between neighbouring SOP structures on the training side. Keep unknown gaps visible with zero loss. Fold zero stays out of the gradient.",
+      "development": "Fold zero is internal model selection. Five syntax hashes occur across folds in distinct families. All decomposition90 and visitor97 results are seen external development diagnostics.",
+      "sealed": "Independent reviewer only. No text, forced placement or goal label enters training."
+    },
+    "position98": {
+      "unit": "A rekeyed board and every dependent subsequent turn remain in the family of the original training board.",
+      "train": "Inherit pairs96. Alternate creation order only on training boards that replay to structurally equivalent original and transformed results. Share the previous mass between identical requests with two verified boards.",
+      "development": "No public prompts, stability97 perturbations, visitor97 annotations or changed boards from tests enter the training packs.",
+      "sealed": "The reviewer retains all original and perturbed cases."
+    },
+    "pairs96": {
+      "unit": "Whole training board family including every paired edit and remark. The control is blend86 from the order74 parent.",
+      "train": "Keep every blend86 row. Add 6,943 real-executor turns from datasets/common/simulation/batches/contrasts96/replay. Each verified alternative is included exactly once. The original rejected attempts are evidence only.",
+      "development": "Preserve the original holdout and family exclusions, including connections86-places-167. Neither the superseded packet allocation nor any example in public tests is an additional source.",
+      "sealed": "Only the independent reviewer has the unseen drawing requests and expected changes."
+    },
+    "targets94": {
+      "unit": "The same board, full conversation and split as blend86, including every existing plan variant.",
+      "train": "Keep the same row order and original weights. Replace a lookup followed by a set, rename or scale only after proving that the new typed subject preserves the outcome and later consumers. Otherwise keep the old calls.",
+      "development": "Reuse the visible blend86 controls. No target binding from those scenes or from visitor97 enters training.",
+      "sealed": "Independent reviewer only."
+    },
     "circuit91": {
       "unit": "Original parent across ordered packs, every wording and every derived exchange. The complete original training input stays in its source.",
       "train": "Only successful split replays in datasets/common/simulation/batches/circuit91 create additional policy inputs. Verified keep decisions can supervise the boundary experiment. Rejected attempts, including superseded digests, remain as evidence.",

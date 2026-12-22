@@ -2,7 +2,7 @@
 The schedule pins the approved predecessor, full menu and training rows. The cumulative runs inherit the learned argument prefix and refit the score slots on the joint weights.
 ## parameters
 ```json
-{"profile":{"type":"path"},"project":{"type":"path"},"stage":{"type":"enum:base77|reading77|order74|segments81|intents85|opening86|blend86|endpoints91|units91"}}
+{"profile":{"type":"path"},"project":{"type":"path"},"stage":{"type":"enum:base77|reading77|order74|segments81|intents85|opening86|blend86|endpoints91|units91|targets94|pairs96|position98"}}
 ```
 ## command
 ```bash
@@ -18,5 +18,5 @@ cd wireVM-webmeet
 ```
 ## inputs
 ```json
-{"refit":"wireVM-webmeet/tools/simulation/lookup41/profile_refit.py","fit":"wireVM-webmeet/tools/simulation/mass38/train.py","encoder":"wireVM-webmeet/tools/simulation/fit31/encode.mjs","menu":"wireVM-webmeet/wireVMTools/profiling/sequence.mjs","corpus":"wireVM-webmeet/tests/lineage/simulation/${stage}/schedule.json","inventory":"wireVM-webmeet/tests/lineage/simulation/${stage}/inventory.json","allocation":"wireVM-webmeet/models/splits.json"}
+{"refit":"wireVM-webmeet/tools/simulation/lookup41/profile_refit.py","fit":"wireVM-webmeet/tools/simulation/mass38/train.py","encoder":"wireVM-webmeet/tools/simulation/fit31/encode.mjs","menu":"wireVM-webmeet/wireVMTools/profiling/sequence.mjs","corpus":"wireVM-webmeet/tests/lineage/simulation/${stage}/schedule.json","inventory":"wireVM-webmeet/tests/lineage/simulation/${stage}/inventory.json","allocation":"wireVM-webmeet/models/splits.json","studies":"wireVM-webmeet/tools/simulation/mass38/drawing-studies.json"}
 ```

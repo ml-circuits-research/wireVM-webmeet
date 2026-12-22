@@ -5,6 +5,7 @@ from pathlib import Path
 from zipfile import ZipFile
 import sys
 
+drawing_studies=json.loads((Path(__file__).resolve().parents[1]/"mass38/drawing-studies.json").read_bytes())
 root = Path(__file__).resolve().parents[3]
 base = root/'tests/lineage/simulation'
 stage = sys.argv[1] if len(sys.argv)>1 else 'trunk59'
@@ -21,7 +22,7 @@ if stage=='trunk59':
     assert parent['rows'] + spec['recovered'] - spec['unconfirmed'] - spec['duplicates'] == spec['rows']
 elif stage=='align66':
     assert parent['rows']==spec['rows'] and parent['operations']==spec['operations']
-elif stage in ('base77','reading77','order74','segments81','intents85','opening86','blend86','endpoints91','units91'):
+elif stage in ('base77','reading77','order74','segments81','intents85','opening86','blend86',*drawing_studies):
     selection = base/'compose71/schedule.json'
     assert digest(selection)==spec['previousSelection']
     assert read(selection)['rows']+spec.get('added',0)==spec['rows']
@@ -44,7 +45,7 @@ for mode in modes:
         manifest = json.loads(z.read('manifest.json'))
         assert manifest['mode'] == mode and manifest['simulation'] == params
         assert {'current.weight', 'gain.weight'} <= manifest['tensors'].keys()
-        if stage in ('base77','reading77','order74','segments81','intents85','opening86','blend86','endpoints91','units91'):
+        if stage in ('base77','reading77','order74','segments81','intents85','opening86','blend86',*drawing_studies):
             assert manifest['argumentContext']==params['argumentContext']=='prefix'
             assert params['discussionFocus'] and params['partialResults']
             assert params['sourceOrder']==(stage!='base77') and params['reader']==spec['reader']
@@ -78,19 +79,28 @@ for mode in modes:
         assert spec['parent']=='order74' and spec['blend']['baseRows']==parent['rows']
         assert params['inheritedPrefix'] and joint['inheritedPrefix']
         assert params['composeKnowledge'] and joint['composeKnowledge']
-    if stage in ('endpoints91','units91'):
+    if stage in drawing_studies:
         assert params['inheritedPrefix'] and joint['inheritedPrefix']
         assert params['composeKnowledge'] and joint['composeKnowledge']
-        assert spec['control']==digest(base/'blend86/schedule.json')
+        setup=drawing_studies[stage]
+        assert spec['control']==digest(base/setup['control']/'schedule.json')
         assert manifest['dataset']==params['menu']==joint['menu']
-        if stage=='endpoints91':
-            assert params['endpointHints'] and joint['endpointHints']
-            assert params['endpointMenu']==joint['endpointMenu']==spec['endpointMenu']==digest(here/'menu.json')
+        if stage in ('endpoints91','targets94'):
+            role='endpoint' if stage=='endpoints91' else 'target'
+            flag=role+'Hints'
+            key=role+'Menu'
+            assert params[flag] and joint[flag]
+            assert params[key]==joint[key]==spec[key]==digest(here/'menu.json')
             assert manifest['dataset']==read(here/'menu.json')['menu']['dataset']
             assert joint['schedule']==read(directory/(prefix+'blend86-731.json'))['params']['joint']['schedule']
-        else:
+        elif stage=='units91':
             assert digest(here/'components.json')==spec['units']['record']
             assert params['unitCases']==joint['unitCases']==spec['units']['manifest']
+        else:
+            kind=setup['kind']
+            assert kind in ('contrast','position')
+            assert spec[kind]['selection']==digest(here/'packs.json')
+            assert not params.get('endpointHints') and not params.get('targetHints')
     assert digest(old) == spec['parents'][mode] == params['parent'] == joint['source']
     assert params['relabel'] == joint['relabel'] == digest(here/'schedule.json')
     assert params['inputCondition'] == joint['inputCondition'] == 'input4'

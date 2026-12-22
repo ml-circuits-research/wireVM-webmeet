@@ -27,6 +27,10 @@ export async function loadCandidate(mode,path,available,trace,{reusePrefix,profi
   if(info.simulation.sourceOrder&&process.env.WEBMEET_ARCHIVE_CONTROL!=='1'){
     Object.assign(runtime.host,editorExecution())
   }
+  if(info.simulation.targetHints){
+    if(info.simulation.endpointHints||!info.simulation.sourceOrder||!info.simulation.targetMenu)throw Error('Wrong edit target contract')
+    runtime.host.targetHints=true
+  }
   if(info.simulation.endpointHints){
     if(!info.simulation.sourceOrder||!info.simulation.endpointMenu)throw Error('Missing endpoint contract')
     runtime.host.endpointHints=true

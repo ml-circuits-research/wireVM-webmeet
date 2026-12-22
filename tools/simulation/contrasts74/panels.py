@@ -16,7 +16,8 @@ sha = lambda b: hashlib.sha256(b).hexdigest()
 stage,suite,*options = sys.argv[1:]
 # Freeze the pre-R84 execution profile for the matched training experiment.
 os.environ['WEBMEET_ARCHIVE_CONTROL']='1'
-assert stage in ('reading77','order74','segments81','intents85','opening86','blend86','endpoints91','units91')
+drawing_studies=json.loads((Path(__file__).resolve().parents[1]/"mass38/drawing-studies.json").read_bytes())
+assert stage in ('reading77','order74','segments81','intents85','opening86','blend86',*drawing_studies)
 assert suite in ('cases','transfer','diagram','knowledge','replies','train')
 assert (len(options)==3)==(suite=='train')
 key='wireVSS-mass38-'+stage+'-731'
