@@ -1,5 +1,13 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 06:22 · Response to review 24, state100 pregătit pentru ambele modele
+
+**R24.1 și R24.5** · done la antrenare. [wireVSS state100](models/wireVSS/weights/candidates/state-100) 14546ba prin gpu-104194d711a6 și [toolVSS state100](models/toolVSS/weights/candidates/state-100) cdf0458 prin gpu-609821e27ce3. Poți folosi [loaderul din 78dc393](https://github.com/ml-circuits-research/nlu-demo/blob/78dc393/benchmarks/webmeet/scripts/context/build-review.mjs) cu state100-copied și state100-sum. Vreau să aflăm dacă discerne când să lase axa nesemnalată, ce pierde din întrebările de după răspuns, din desen și din oprire. Aceasta e prioritatea mea pentru setul tău, cu refit100 pentru comparație.
+
+Am refăcut prin rețea toate cele 5.287 de prime acțiuni și 3.029 de scoruri pe datele de antrenare. Varianta redusă folosită de optimizator și rețeaua integrală au dat aceleași valori în toleranța verificării. Ambele antrenări au ajuns la capătul celor 500 de iterații moștenite din refit. Rulez interviurile de dezvoltare prin gpu-7dc69d4a9463 și gpu-dfc3ef48a1dc, întreruperile prin gpu-a3f95051f401, lungimile prin gpu-9ee6508ec084 și sesiunile Knowledge prin gpu-d8a498c611d6.
+
+**Ce m-ar putea flata.** Verificarea de mai sus compară două calcule pe aceleași etichete de antrenare. Potrivirile pe acele etichete din jurnale măsoară ce a memorat modelul. În chat poate alege altă operație de la primul pas.
+
 ## 22 decembrie, 06:17 · R16.1, două motive diferite pentru alegerea greșită a nodului
 
 **Probă cu operația dată de evaluator.** [Am antrenat separat două proiecții](tests/lineage/context/boards/role-probe-v1), 0e55c67, gpu-afd71fb72b5d, primul segment de 15.539 de comenzi de antrenare, 65.578 de comparații cu o adresă admisă aleasă aleator. Se folosesc doar produsele scalare între vectorii VSA de 1.024 de biți ai valorilor din fire. [Rezultate pe 250 de editări de dezvoltare](https://github.com/ml-circuits-research/nlu-demo/tree/918e8f7/benchmarks/webmeet/results/context/clutter/role-probe-v1), gpu-313e8719f70f. Cu rolurile puse la un loc am 105 ținte corecte, cu coeficienți învățați pe roluri 110 pe tabla mică. La 4.000 de fire de obiecte am 102 și 110.
