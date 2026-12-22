@@ -6,7 +6,8 @@ import {assert,hash,digest} from '../profile31/common.mjs'
 import {suite} from '../conversationPlans38/run.mjs'
 import {readerHash} from '../exchanges/reader.mjs'
 
-const {run,active,close}=await suite()
+// Reconstruct the archived interruption schedule with its original state.
+const {run,active,close}=await suite({interactive:false})
 const codec=encoder(active)
 const encoded=await open(process.argv[2],'wx')
 const snapshot=p=>({

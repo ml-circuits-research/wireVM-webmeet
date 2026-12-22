@@ -12,7 +12,7 @@ const {run,active,close}=await suite(),codec=encoder(active)
 async function encode({trainTurns,...doc}){
   assert(doc.accepted&&doc.split==='train'&&doc.kind==='returns'&&doc.bankOrder.length===54)
   const rows=[],memory=[],trace=[]
-  const result=await run(plans.get(doc.id),{turns:doc.turns,capture(enc,t){
+  const result=await run(plans.get(doc.id),{restoreInitial:doc.initial,turns:doc.turns,capture(enc,t){
     if(!trainTurns.includes(t.turn))return
     const last=t.targets.at(-2)
     rows.push({enc,targets:t.targets})

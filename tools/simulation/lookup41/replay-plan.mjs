@@ -1,7 +1,7 @@
 // Training labels only. Execute one typed goal on the supplied reader output.
 import assert from 'node:assert/strict'
 import {sentences} from '../../../models/common/training/translate.mjs'
-import {start} from '../../../wireVMTools/diagram/scene.mjs'
+import {trainingSession,verifyWorld} from '../live55/world.mjs'
 import {all,get} from '../../../wireVMTools/common/wires.mjs'
 import {request} from '../../../wireVMTools/common/inference.mjs'
 import {wireTarget} from '../../../wireVMTools/common/policy-contract.mjs'
@@ -10,8 +10,10 @@ const clean=s=>s.toLowerCase().replace(/\s+/gu,' ').trim()
 export async function replay(active,row,record,syntax){
   const cfg=active.lib.config
   record.syntax=syntax
-  const state={...start(row.scene),focus:row.focus??''}
+  const state=trainingSession(row.scene,row.focus)
+  assert.deepEqual(state.scene,row.scene,'Rebuild a non-interactive seed before storing its training plan')
   const tx=request(active,state,sentences(syntax))
+  verifyWorld(state,tx)
   const values=tx.inputWires.filter(w=>w.type==='vm.value')
   const calls=[],hits=[]
   record.calls=calls

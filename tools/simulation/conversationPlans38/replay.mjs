@@ -10,7 +10,8 @@ const [kind,source,out,flag]=process.argv.slice(2)
 const check=flag==='--check'
 assert(['observe','infer','knowledge','plans','multi','neutral','refusal','entry'].includes(kind)&&source&&out)
 const inputs=await lines(source)
-const {run,close:end}=await suite()
+const interactive=!check||(await read(join(out,'summary.json'))).initial==='initial([])'
+const {run,close:end}=await suite({interactive})
 const path=join(out,'records.jsonl.gz')
 await mkdir(out,{recursive:true})
 async function output(){
@@ -101,6 +102,7 @@ try{
   const rows=[...groups.values()].map(finish)
   const summary={kind,contract:hash(contract),inputs:digest(await readFile(source)),archive:digest(await readFile(path)),
     total:finish(total),empty:rows.filter(r=>!r.admitted).map(r=>r.id),rows}
+  if(interactive)summary.initial='initial([])'
   const file=join(out,'summary.json')
   if(check)assert.deepEqual(summary,await read(file))
   else await put(file,summary)

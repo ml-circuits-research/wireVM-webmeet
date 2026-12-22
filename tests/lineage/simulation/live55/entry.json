@@ -1,0 +1,12 @@
+{
+  "source": "../sop-llm-dataset/datasets/common/simulation/batches/response48/entry/records.jsonl.gz",
+  "srcHash": "52c63a601bedf9abf854cc5df86ecabebbbba94a44f8a1b718cada7280b1fcb8",
+  "training": "live50/entry",
+  "trace": "50d094b160c9b18ea464bc89c684ded3263c2cd9eaab9eea1079d87960e1952a",
+  "raw": "2b74779c2d308c072e732ab2e529de0fa3a7e28683414e32c18cbf7c9333307a",
+  "n": 1056,
+  "counts": {
+    "matched": 1056,
+    "opening": 1056
+  }
+}

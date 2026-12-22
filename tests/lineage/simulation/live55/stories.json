@@ -1,0 +1,14 @@
+{
+  "source": "runs/stories35/scene.jsonl",
+  "srcHash": "442e67d15805a21e03a6479907bfc8fcda075fe56a29e32cf739af2c82437d1f",
+  "training": "bound54/stories35-scene",
+  "trace": "63b4cb969758978307568184aa8fc792c76da75052db72d56d161711afb949cd",
+  "raw": "5e2467ae85b77bb7face83d88df9f20a4cc416ba5ef1581e2b3b21b5143906c5",
+  "n": 2437,
+  "counts": {
+    "matched": 2437,
+    "opening": 771,
+    "later": 1666,
+    "changedObjects": 485
+  }
+}

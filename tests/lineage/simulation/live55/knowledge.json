@@ -1,0 +1,12 @@
+{
+  "source": "../sop-llm-dataset/datasets/common/simulation/batches/conversationPlans38/knowledge/records.jsonl.gz",
+  "srcHash": "bdefc28fcb80d0e1e5916ecf631da67f8dd9b883782303a9921a85c73b9d689a",
+  "training": "conversationPlans38/knowledge",
+  "trace": "5f9656f1bcd67eca720e22400ecbd5c8293c36a4cd79deac8a49941f4ff35ebb",
+  "raw": "7c818219927b977701be3ddd1f6833ec936e44296489a7c92586fb5ddfe7c9a8",
+  "n": 118,
+  "counts": {
+    "matched": 118,
+    "opening": 118
+  }
+}

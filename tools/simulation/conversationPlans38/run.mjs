@@ -6,7 +6,8 @@ import {request} from '../../../wireVMTools/common/inference.mjs'
 import {wireTarget} from '../../../wireVMTools/common/policy-contract.mjs'
 import {get} from '../../../wireVMTools/common/wires.mjs'
 import {dump} from '../../../wireVMTools/common/state.mjs'
-import {start,initial} from '../../../wireVMTools/diagram/scene.mjs'
+import {start} from '../../../wireVMTools/diagram/scene.mjs'
+import {trainingSession,verifyWorld} from '../live55/world.mjs'
 import {policy} from '../arms.mjs'
 import {readReply,readerHash,closeReader} from '../exchanges/reader.mjs'
 import {literal,empty} from '../backward31/core.mjs'
@@ -53,7 +54,7 @@ export function shape(syntax){
     [key,kind,kind==='str'?null:value])])))
 }
 
-export async function suite({interactive=false}={}){
+export async function suite({interactive=true}={}){
   assert.equal(policyConfig.questions.reader,readerHash)
   const bank=[...policyConfig.bank]
   const questions=new Map(policyConfig.questions.readings.map(q=>[q.id,q]))
@@ -77,7 +78,8 @@ export async function suite({interactive=false}={}){
       assert.deepEqual([...bankOrder].sort(),policyConfig.bank.map(b=>b.id).sort())
       bank.splice(0,bank.length,...bankOrder.map(id=>policyConfig.bank.find(b=>b.id===id)))
     }
-    let state=start(interactive?initial([]):empty()),before=entry(state),record,stage='spec'
+    const live=archive?.restoreInitial?Boolean(archive.restoreInitial.scene.layout):interactive
+    let state=live?trainingSession():start(empty()),before=entry(state),record,stage='spec'
     const doc={id,parent,kind,split:'train',origin,policyUsed:false,axisFirst:axis,reader:readerHash,
       contract:cfg.dataset,initial:before,turns:[],committed:false,reachable:true,spoken:true}
     if(bankOrder)doc.bankOrder=bank.map(b=>b.id)
@@ -101,6 +103,7 @@ export async function suite({interactive=false}={}){
         record.shape=shape(record.syntax)
         stage='request'
         const tx=request(active,state,sentences(record.syntax)),enc=tx.enc
+        if(live)verifyWorld(state,tx)
         record.context={...enc.context,positionsBefore:enc.features.length}
         assert.equal(enc.context.condition,'input4')
         assert.equal(enc.context.history,historyLength)
