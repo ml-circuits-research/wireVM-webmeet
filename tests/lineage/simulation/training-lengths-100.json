@@ -1,0 +1,308 @@
+{
+  "split": "train",
+  "measure": "accepted answer turns at each cumulative endpoint",
+  "hashes": {
+    "consensus-v1": "32b11c60ec80efeb5cacdecbdc9034b7d0671883167b94cac1a0a44bf657fbfd",
+    "tables-v1-008": "46e94f98d04a275c8855c7aa313f581ff3958372d2f07e8f3c81c77dc0c2766d",
+    "tables-v1-016": "94c39e9a2a00fee6fd5ac5bc2ea92763d60e99e6944b443799926b32756b78bb",
+    "tables-v1-036": "403fd58e4c834116677e247c7de5dc10813f8a6d76bf862e54df3d033394237a",
+    "tables-v1-056": "2b80047050eb4ff2c3a3f8bce1b76c4191c8070029da588e4d9a11aa20b9cf1c",
+    "tables-v1-076": "c856b659e63e8d67385a7674028152bc0af39ce0603339a15691bc31a20ec692",
+    "tables-v1-100": "f863390a52177259c2d6ddefbedafc3f93878dd8d45188a0c1ffb5b5be98e915"
+  },
+  "counts": {
+    "0": {
+      "short": {},
+      "medium": {
+        "turns": 505,
+        "complete": 477,
+        "noObservation": 34,
+        "directAskSupervised": 32,
+        "requested": 401,
+        "requestedLow": 201,
+        "requestedInferred": 81,
+        "extra": 903,
+        "extraHigh": 796,
+        "extraInferred": 656,
+        "requestedHigh": 200,
+        "extraLow": 107
+      },
+      "long": {
+        "turns": 5,
+        "complete": 2,
+        "noObservation": 0,
+        "directAskSupervised": 0,
+        "extra": 20,
+        "extraHigh": 20,
+        "extraInferred": 14,
+        "requested": 1,
+        "requestedHigh": 1,
+        "requestedInferred": 1
+      }
+    },
+    "8": {
+      "short": {
+        "turns": 105,
+        "complete": 65,
+        "noObservation": 43,
+        "directAskSupervised": 19,
+        "extra": 29,
+        "extraHigh": 27,
+        "extraInferred": 21,
+        "requested": 54,
+        "requestedLow": 21,
+        "requestedInferred": 29,
+        "requestedHigh": 33,
+        "extraLow": 2
+      },
+      "medium": {
+        "turns": 722,
+        "complete": 576,
+        "noObservation": 81,
+        "directAskSupervised": 57,
+        "requested": 534,
+        "requestedLow": 244,
+        "requestedInferred": 132,
+        "extra": 1083,
+        "extraHigh": 959,
+        "extraInferred": 772,
+        "requestedHigh": 290,
+        "extraLow": 124
+      },
+      "long": {
+        "turns": 115,
+        "complete": 32,
+        "noObservation": 7,
+        "directAskSupervised": 3,
+        "extra": 193,
+        "extraHigh": 174,
+        "extraInferred": 140,
+        "requested": 86,
+        "requestedHigh": 64,
+        "requestedInferred": 41,
+        "requestedLow": 22,
+        "extraLow": 19
+      }
+    },
+    "16": {
+      "short": {
+        "turns": 205,
+        "complete": 129,
+        "noObservation": 86,
+        "directAskSupervised": 48,
+        "extra": 53,
+        "extraHigh": 51,
+        "extraInferred": 37,
+        "requested": 100,
+        "requestedLow": 40,
+        "requestedInferred": 56,
+        "requestedHigh": 60,
+        "extraLow": 2
+      },
+      "medium": {
+        "turns": 944,
+        "complete": 696,
+        "noObservation": 168,
+        "directAskSupervised": 120,
+        "requested": 644,
+        "requestedLow": 290,
+        "requestedInferred": 180,
+        "extra": 1223,
+        "extraHigh": 1079,
+        "extraInferred": 865,
+        "requestedHigh": 354,
+        "extraLow": 144
+      },
+      "long": {
+        "turns": 223,
+        "complete": 70,
+        "noObservation": 35,
+        "directAskSupervised": 22,
+        "extra": 340,
+        "extraHigh": 306,
+        "extraInferred": 241,
+        "requested": 148,
+        "requestedHigh": 101,
+        "requestedInferred": 56,
+        "requestedLow": 47,
+        "extraLow": 34
+      }
+    },
+    "36": {
+      "short": {
+        "turns": 464,
+        "complete": 309,
+        "noObservation": 214,
+        "directAskSupervised": 136,
+        "extra": 130,
+        "extraHigh": 123,
+        "extraInferred": 84,
+        "requested": 202,
+        "requestedLow": 85,
+        "requestedInferred": 106,
+        "requestedHigh": 117,
+        "extraLow": 7
+      },
+      "medium": {
+        "turns": 1492,
+        "complete": 993,
+        "noObservation": 377,
+        "directAskSupervised": 275,
+        "requested": 911,
+        "requestedLow": 398,
+        "requestedInferred": 303,
+        "extra": 1576,
+        "extraHigh": 1409,
+        "extraInferred": 1121,
+        "requestedHigh": 513,
+        "extraLow": 167
+      },
+      "long": {
+        "turns": 492,
+        "complete": 168,
+        "noObservation": 99,
+        "directAskSupervised": 64,
+        "extra": 710,
+        "extraHigh": 645,
+        "extraInferred": 494,
+        "requested": 277,
+        "requestedHigh": 175,
+        "requestedInferred": 108,
+        "requestedLow": 102,
+        "extraLow": 65
+      }
+    },
+    "56": {
+      "short": {
+        "turns": 722,
+        "complete": 490,
+        "noObservation": 341,
+        "directAskSupervised": 233,
+        "extra": 189,
+        "extraHigh": 172,
+        "extraInferred": 123,
+        "requested": 311,
+        "requestedLow": 130,
+        "requestedInferred": 168,
+        "requestedHigh": 181,
+        "extraLow": 17
+      },
+      "medium": {
+        "turns": 2043,
+        "complete": 1291,
+        "noObservation": 588,
+        "directAskSupervised": 429,
+        "requested": 1174,
+        "requestedLow": 519,
+        "requestedInferred": 427,
+        "extra": 2000,
+        "extraHigh": 1777,
+        "extraInferred": 1415,
+        "requestedHigh": 655,
+        "extraLow": 223
+      },
+      "long": {
+        "turns": 752,
+        "complete": 264,
+        "noObservation": 169,
+        "directAskSupervised": 111,
+        "extra": 1068,
+        "extraHigh": 952,
+        "extraInferred": 736,
+        "requested": 404,
+        "requestedHigh": 248,
+        "requestedInferred": 157,
+        "requestedLow": 156,
+        "extraLow": 116
+      }
+    },
+    "76": {
+      "short": {
+        "turns": 982,
+        "complete": 670,
+        "noObservation": 473,
+        "directAskSupervised": 328,
+        "extra": 248,
+        "extraHigh": 219,
+        "extraInferred": 161,
+        "requested": 421,
+        "requestedLow": 178,
+        "requestedInferred": 223,
+        "requestedHigh": 243,
+        "extraLow": 29
+      },
+      "medium": {
+        "turns": 2593,
+        "complete": 1605,
+        "noObservation": 776,
+        "directAskSupervised": 575,
+        "requested": 1459,
+        "requestedLow": 644,
+        "requestedInferred": 539,
+        "extra": 2380,
+        "extraHigh": 2103,
+        "extraInferred": 1696,
+        "requestedHigh": 815,
+        "extraLow": 277
+      },
+      "long": {
+        "turns": 1012,
+        "complete": 348,
+        "noObservation": 249,
+        "directAskSupervised": 159,
+        "extra": 1425,
+        "extraHigh": 1267,
+        "extraInferred": 985,
+        "requested": 533,
+        "requestedHigh": 321,
+        "requestedInferred": 208,
+        "requestedLow": 212,
+        "extraLow": 158
+      }
+    },
+    "100": {
+      "short": {
+        "turns": 1284,
+        "complete": 872,
+        "noObservation": 638,
+        "directAskSupervised": 438,
+        "extra": 313,
+        "extraHigh": 275,
+        "extraInferred": 201,
+        "requested": 541,
+        "requestedLow": 228,
+        "requestedInferred": 276,
+        "requestedHigh": 313,
+        "extraLow": 38
+      },
+      "medium": {
+        "turns": 3256,
+        "complete": 1990,
+        "noObservation": 1030,
+        "directAskSupervised": 766,
+        "requested": 1793,
+        "requestedLow": 782,
+        "requestedInferred": 692,
+        "extra": 2838,
+        "extraHigh": 2504,
+        "extraInferred": 2010,
+        "requestedHigh": 1011,
+        "extraLow": 334
+      },
+      "long": {
+        "turns": 1331,
+        "complete": 477,
+        "noObservation": 337,
+        "directAskSupervised": 217,
+        "extra": 1827,
+        "extraHigh": 1615,
+        "extraInferred": 1250,
+        "requested": 695,
+        "requestedHigh": 416,
+        "requestedInferred": 266,
+        "requestedLow": 279,
+        "extraLow": 212
+      }
+    }
+  }
+}

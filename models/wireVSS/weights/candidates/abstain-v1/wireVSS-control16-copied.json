@@ -1,0 +1,36 @@
+{
+  "mode": "wireVSS",
+  "params": {
+    "corpus": "control16",
+    "arm": "frozen",
+    "source": "75a19e927f92252d6966fff543ed2327153123ab5211d32a7e66052814c32626",
+    "context": "copied",
+    "seed": 731,
+    "passes": 1,
+    "menu": "6912ad40e3f93afe7bb16096ef3cff8db8a466b679246fe54b762229ad44b390",
+    "interviewTurns": 1372,
+    "totalTurns": 9822,
+    "lr": 0.00015,
+    "tableShas": {
+      "008": "ddb8d142fc190b8397e61981e94c8fe184d49f73b819ac5e05196ad8d118e905",
+      "016": "d5b1d30978d2be36c0e3f0d861d16da4b4a5c5777ab93824b0c90716f34624bf"
+    },
+    "interruptDigest": "5bab16c1350c20a4bb1c8430b4d74f0f877832fa069882d24fc5bff80b42adaf",
+    "supervision": null,
+    "device": "cpu",
+    "torch": "2.14.0+cu130",
+    "order": "052f23d45064536f4507c21fc1b6282b240368d909125d03277a3b54d5ebe267",
+    "ledger": "1e8791194039e9d0a8549fda533113f0216960c8cd46e1614cef65ba11dcc657",
+    "lossWeights": "e441f3a9659ff7769e936e39a2b6b03f51eb2fd820bd0f69e451d96ac5e209ca"
+  },
+  "log": [
+    {
+      "passNumber": 1,
+      "decisions": 29871,
+      "updates": 692,
+      "loss": 0.3137526299512239,
+      "seconds": 1457.0132138390036
+    }
+  ],
+  "sha256": "a9613483cc918d23594e084ba1ff264634e47b99f92e077ab15b49327adfdffa"
+}
