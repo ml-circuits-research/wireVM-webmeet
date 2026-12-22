@@ -17,6 +17,7 @@ Run each payload from wireVM-webmeet through pworker in a fresh checkout. The sh
 ```bash
 bash tools/simulation/storyPointer35/run.sh prepare original
 bash tools/simulation/storyPointer35/run.sh coverage original
+node tools/simulation/storyPointer35/verify.mjs wireVSS original
 POINTER35_PHASE=original python3 -B tools/simulation/storyPointer35/store.py --check
 bash tools/simulation/storyPointer35/run.sh prepare scene
 bash tools/simulation/storyPointer35/run.sh coverage scene

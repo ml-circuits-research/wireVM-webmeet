@@ -16,8 +16,11 @@ import {start} from '../../../wireVMTools/diagram/scene.mjs'
 import {policy} from '../arms.mjs'
 import {closeReader} from '../exchanges/reader.mjs'
 
-const [mode]=process.argv.slice(2)
-const base=new URL('../../../runs/storyPointer35/',import.meta.url)
+const [mode,phase='scene']=process.argv.slice(2)
+const trace=phase==='original'
+assert(['original','scene'].includes(phase))
+const root=new URL('../../../runs/storyPointer35/',import.meta.url)
+const base=trace?new URL('original/',root):root
 const get=path=>readFile(new URL(path,base))
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex')
 const lines=async path=>(await get(path)).toString('utf8').trimEnd().split('\n').map(JSON.parse)
@@ -25,14 +28,16 @@ const pool=JSON.parse(await get('pool.json'))
 const table=JSON.parse(await get('classes.json'))
 const slots=await lines('slots.jsonl')
 const schedules=JSON.parse(await get('schedules.json'))
-const excluded=new Set(JSON.parse(await get('../stories35/scene/overlap.json')).excludeParents)
-const source='../../../'+pool.source
+const pack=new URL('../stories35/'+phase+'/',root)
+const excluded=new Set(JSON.parse(await get(new URL('overlap.json',pack))).excludeParents)
+const audit=await lines(new URL('input4.jsonl',pack))
+const source=new URL('../../../'+pool.source,root)
 assert.equal(sha(await get(source)),pool.roleData)
 const requests=(await lines(source)).filter(q=>!excluded.has(q.parent))
 assert.equal(requests.length,pool.roleRows)
-const parent=await get('../../models/'+mode+'/weights/candidates/exchanges-v1/'+mode+'-input4-'+
+const parent=trace?null:await get('../../models/'+mode+'/weights/candidates/exchanges-v1/'+mode+'-input4-'+
   (mode==='wireVSS'?'copied':'sum')+'.zip')
-const original=(await unpack(Uint8Array.from(parent).buffer)).get('weights')
+const original=trace?null:(await unpack(Uint8Array.from(parent).buffer)).get('weights')
 const {runtime}=await openModel(mode,{weights:false,observer:'typed'})
 runtime.inputCondition='input4'
 const results=[]
@@ -75,7 +80,7 @@ try{
   const cfg=active.lib.config
   assert.equal(cfg.dataset,table.dataset)
   assert.deepEqual(cfg.classes,table.classes)
-  for(const arm of ['full','repeat'])await open(arm,cfg)
+  if(!trace)for(const arm of ['full','repeat'])await open(arm,cfg)
   const constants=constantFeatures(cfg)
   const convert=space(cfg)
   let index=0
@@ -97,6 +102,8 @@ try{
     const input=constants.concat(enc.features).map(convert)
     const values=constants.concat(enc.features).map(valueRoles)
     const query=inputRoles(values,input,first,end)
+    assert.equal(audit[t].id,q.id)
+    assert.equal(sha(JSON.stringify(query)),audit[t].query)
     const order=orderedPositions(values,input,constants.length,first,end)
     const isObject=j=>object({type:cfg.classes[enc.types[j]]})
     let prior=[],previous=null
@@ -141,6 +148,11 @@ try{
   }
   assert.equal(index,slots.length)
   assert.equal(parents.size,pool.parents)
+  if(trace){
+    const record={mode,phase,pack:pool.roleTrace,slots:pool.slots,turns:requests.length,checked:index}
+    await writeFile(new URL('address-check.json',base),JSON.stringify(record,null,2)+'\n',{flag:'wx'})
+    console.log(record)
+  }
 }finally{
   await closeReader()
   await runtime.lib.close()

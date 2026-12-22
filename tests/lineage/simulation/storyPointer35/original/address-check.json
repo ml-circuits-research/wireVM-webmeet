@@ -1,0 +1,11 @@
+{
+  "mode": "wireVSS",
+  "phase": "original",
+  "pack": "5de84f43c1606f02dbd87b42c4b273b0826a647e7f2bef858228a93b3fe577be",
+  "slots": "a10e95075abccb502bb67bc620f03ebdf2ec6ec43c38d11046123cbb36b86f43",
+  "turns": 1161,
+  "checked": 3403,
+  "job": "gpu-ec9e5fee7127",
+  "exit": 0,
+  "logSha256": "146b1b7d9345717e71bd17f20b34fe0da1c821528883b3921b27a38529765a7e"
+}
