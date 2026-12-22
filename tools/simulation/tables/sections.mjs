@@ -7,14 +7,23 @@ import {openWriter} from './author-client.mjs'
 import {base,prompt,roster} from './write.mjs'
 import {digest} from '../../interview/sol.mjs'
 import {decode} from '../writer-json.mjs'
+import {describe} from '../character.mjs'
 export const cap=12000
 export const options={output_config:{effort:'low'}}
-export function prompts(v){
+export function prompts(v,design='original'){
+  assert(['original','contrasts'].includes(design))
   const {system,text}=prompt(v)
   const {setting,questions}=JSON.parse(text)
   const preferences=Object.fromEntries(questions.filter(q=>q.preference).map(q=>[q.id,q.preference]))
   return Array.from({length:3},(_,i)=>{
     const subset=questions.filter((_,n)=>n%3===i)
+    if(design==='contrasts'){
+      const instruction=`The unassigned questions include two possible readings to keep open. Make both readings genuinely possible. A reader will use implicit evidence from actions. Telling a vivid story about doing one of the two is already taking a side. Instead tell what happened around the event and leave out which way you acted, describe someone else's reaction, ask back about the situation, or talk about a part unrelated to that choice. For past experience give no evidence of either experience or lack of it. Vary these choices. Avoid repetitive disclaimers. Make your voice and level of detail as personal as in the other answers. Avoid a stock phrase for any category. In assigned questions give clear first-person evidence for the preference. Keep all other supplied preferences consistent. If listing an extra, only name ids in preferences and support that preference with a specific detail from the same reply.`
+      const items=subset.map(({id,question,length,preference})=>preference?
+        {id,question,length,show:preference}:{id,question,length,leaveBothOpen:[describe(id,2),describe(id,4)]})
+      return {visitor:v.id+'-'+i,system:system.replaceAll('54','18')+' Only answer the 18 supplied questions. '+instruction,
+        text:JSON.stringify({setting,preferences,questions:items})}
+    }
     return {visitor:v.id+'-'+i,system:system.replaceAll('54','18')+' Only answer the 18 supplied questions. The wider preference list gives background for consistency and any secondary evidence.',
       text:JSON.stringify({setting,preferences,questions:subset})}
   })
@@ -36,7 +45,7 @@ export async function verifySection(folder){
   const successful=new Map(),failed=[]
   for(const p of meta.prompts){
     const v=roster.find(v=>p.visitor.startsWith(v.id+'-'))
-    assert.deepEqual(p,prompts(v).find(q=>q.visitor===p.visitor))
+    assert.deepEqual(p,prompts(v,meta.design).find(q=>q.visitor===p.visitor))
     const log=logs.find(r=>r.visitor===p.visitor)
     const body={model:writer.model,system:p.system,messages:[{role:'user',content:p.text}],max_tokens:meta.maxTokens,stream:false,...meta.options}
     assert.equal(log.request,digest(JSON.stringify(body)))
@@ -55,12 +64,12 @@ export async function verifySection(folder){
   }
   return {successful,failed}
 }
-async function generate(folder,requests){
+async function generate(folder,requests,design){
   await mkdir(folder,{recursive:true})
   const save=(name,o)=>writeFile(join(folder,name+'.json'),JSON.stringify(o)+'\n',{flag:'wx'})
   const concurrency=Number(process.env.TABLE_WRITERS??3)
   assert([1,2,3].includes(concurrency))
-  const meta={prompts:requests,maxTokens:cap,options,concurrency,sha256:digest(await readFile(import.meta.filename))}
+  const meta={design,prompts:requests,maxTokens:cap,options,concurrency,sha256:digest(await readFile(import.meta.filename))}
   await save('parts',meta)
   const api=await openWriter(folder,requests.length,cap,options)
   await save('writer',{id:api.id,model:api.model,upstream:api.upstream,total:requests.length})
@@ -94,9 +103,10 @@ if(import.meta.main){
   const [batch,...ids]=process.argv.slice(2)
   assert(/^[a-z0-9-]+$/.test(batch))
   if(ids.length){
-    const requests=roster.flatMap(v=>prompts(v).filter(p=>ids.includes(v.id)||ids.includes(p.visitor)))
+    const design=process.env.TABLE_DESIGN??'original'
+    const requests=roster.flatMap(v=>prompts(v,design).filter(p=>ids.includes(v.id)||ids.includes(p.visitor)))
     assert(requests.length&&ids.every(id=>requests.some(p=>p.visitor===id||p.visitor.startsWith(id+'-'))))
-    await generate(join(base,batch),requests)
+    await generate(join(base,batch),requests,design)
   }
   const {successful,failed}=await verifySection(join(base,batch))
   console.log('Usable sections',successful.size,'Missing sections',failed)

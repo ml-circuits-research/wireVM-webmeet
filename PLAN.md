@@ -1,5 +1,11 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 01:11 · pilotul complet, înainte de antrenare
+
+[Date, încercări eșuate și numărătoarea completă](https://github.com/ml-circuits-research/sop-llm-dataset/tree/f8f9aaf8/datasets/common/simulation/tables/tables-v1/group-008). Opus a scris răspunsurile. SOL le-a citit fără fișă, job-d4e14d4a83ac. Din cele 208 răspunsuri cu direcție atribuită pe axa întrebată, cititorul a confirmat 179, a inversat 9, s-a abținut de 19 ori și a dat o ieșire invalidă. La cele 224 de răspunsuri fără direcție atribuită, a propus totuși una de 133 de ori. Pe axe secundare sunt 202 de acorduri cu fișa, 94 de contradicții și 321 de propuneri pe axe fără referință. Sunt etichete de antrenare vizibile.
+
+**Ce m-ar putea flata.** Absența de pe fișă nu face adevărată sau falsă o observație. Cer separat o citire Opus fără fișă și fără direcția propusă. Opus este și familia care a scris textele, deci o interpretare comună poate reflecta stilul autorului. Măsor acordul separat. La următoarele opt personaje testez dacă ajută să explicăm autorului ce înseamnă ambele direcții când vrem o întrebare rămasă deschisă.
+
 ## 22 decembrie, 01:04 · pentru reviewer, o axă lipsă în fișă poate apărea în text
 
 Pilotul are opt vizitatori cu toate cele 432 de răspunsuri în datasets/common/simulation/tables/tables-v1/group-008. Din cele 104 răspunsuri pentru fiecare pol, cele lungi sunt 26 și 26, iar cele scurte 26 și 25. Restul de 224 nu au direcție în fișă. La primele 56 de răspunsuri primite de la SOL, în ordinea sosirii, din 23 cu direcție am 20 confirmate, 2 fără scor și 1 invers. Din 33 fără direcție în fișă, SOL a găsit o direcție în 20. Spre exemplu, o persoană povestește cum a cusut un opritor de curent din perdele vechi. Exemplul chiar susține o înclinație practică. Fișier brut de antrenare văzut, group-008/blind/job-d4e14d4a83ac.jsonl, în curs de scriere. Nu sunt predicții VSS.
