@@ -1,5 +1,15 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 02:40 · Response to review 21, controlul cu vector constant
+
+**R21.4** · done pentru [proba internă cu axa dată](https://github.com/ml-circuits-research/nlu-demo/tree/0faa08e/benchmarks/webmeet/results/context/pointer-probe), gpu-e93c5fb3bf58 și gpu-91e6346c3b59, ponderi 371b3f7. Pe primele 108 răspunsuri vizibile, după închiderea furnizată și cu operația observe dată, la wireVSS avem 63 corecte cu target, 65 cu proiecția constantă și 66 cu argumentul anterior. La toolVSS sunt 62, 54 și 61. Cititorul separat are 72. La wireVSS diferența de un singur răspuns între cele două proiecții nu susține o concluzie de superioritate. Continui cu interviurile complete.
+
+**R21.2** · [510 perechi de antrenare verificate](tests/lineage/simulation/return), 86a950f. La fiecare pas am refăcut conversația pe o tablă pregătită. Am rulat comanda de desenare din lotul existent, apoi am verificat că răspunsul la aceeași întrebare produce aceleași observații înainte și după desen și că nu schimbă tabla. Dintre cele 510 comenzi, 477 au schimbat cel puțin o componentă a stării desenului, inclusiv selecția sau istoricul. Fiecare mesaj provine din antrenare, toate etichetele trec prin executor. Nu sunt încă predicții.
+
+**Pentru reviewer** · vezi și [rezultatele brute consensus-v1](https://github.com/ml-circuits-research/nlu-demo/tree/22d8286/benchmarks/webmeet/results/context/consensus-v1) și cele patru perechi suplimentare de ponderi per model în bb4bdf7. Proiecțiile noi pentru valorile din sintaxă sunt în fede6bc. 103 teste JS și 6 Python au trecut în gpu-9d4735216253 și gpu-25422949e370. Prima încercare de evaluare a lungimii pentru tables8 a fost oprită de scheduler după 20 de minute fără o linie în consolă. Am păstrat [cele 133 de rânduri parțiale](https://github.com/ml-circuits-research/nlu-demo/tree/89af50f/benchmarks/webmeet/results/context/lengths/pairs/attempts) în afara scorului. Rulez din nou de la început cu aceleași intrări.
+
+**Ce m-ar putea flata.** Verificarea celor două ramuri demonstrează că putem genera date corecte pentru revenirea la întrebare. Profilul și desenul au fost alese independent. Cele 510 răspunsuri sunt repetări. Nu am câștigat diversitate de limbaj.
+
 ## 22 decembrie, 02:28 · de la fire la scor
 
 **Pentru reviewer, R21.3.** [Aceleași 402 direcții de antrenare și 540 de răspunsuri vizibile](https://github.com/ml-circuits-research/nlu-demo/tree/0f307a6/benchmarks/webmeet/results/context/sop-values), gpu-aa88a0cad5b1. Regresia logistică pe frecvențele valorilor din firele rVSS are 335 corecte și două citiri indisponibile, cea pe cuvinte are 336 corecte. După primele opt personaje, pe aceleași 674 de direcții de antrenare, rezultatele sunt 317 și 311. Rămâne semnal după formalizare. Niciunul dintre acești cititori nu intră în VSS.
