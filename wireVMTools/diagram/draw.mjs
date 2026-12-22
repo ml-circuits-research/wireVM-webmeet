@@ -5,6 +5,7 @@ import {lookupObjects} from './lookup.mjs'
 import {selectedScope} from './parameters/scope.mjs'
 import {parameters} from './parameters/index.mjs'
 import {findParameters} from './parameters/references.mjs'
+import {connectParameters} from './parameters/connect.mjs'
 import {render} from './svg.mjs'
 import {sha256} from './drawing-hashes.mjs'
 const encoder=new TextEncoder()
@@ -123,7 +124,11 @@ export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same,scope},draft
       ;[scene,focus]=direction(s,op)
     }else{
       if(op==='bar')check(Object.values(args).every(k=>evidence.has(k)),'Bar chart needs explicit values.')
-      a=parameters(c,scene,op,a,scope)
+      if(op==='connect'){
+        check(c.connectHints,'Connection signature unavailable')
+        a=connectParameters(c,scene,focus,a,args,scope,evidence)
+        op='arrow'
+      }else a=parameters(c,scene,op,a,scope)
       const newInTurn=op==='set'&&a.property==='shape'&&!s.scene.objects.some(o=>o.id===a.target)
       ;[scene,focus]=edit(c,scene,op,a,newInTurn)
     }

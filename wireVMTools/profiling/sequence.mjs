@@ -1,5 +1,6 @@
 // The public menu grows at its tail. Previous operation indices remain stable.
 // Only the selected VSS policy chooses an operation, pointer or STOP.
+import {connect,connectionProfile,connectionHost} from '../diagram/connection-menu.mjs'
 import {interviewTools} from './interview.mjs'
 import {compileMenu,argumentWidth} from '../common/policy-contract.mjs'
 import {compileState,validateWire} from '../common/sop-world-instance.mjs'
@@ -28,6 +29,7 @@ function publicMenu(lib,tools,settings){
   require(new Set(constants.map(w=>w.id)).size===constants.length,'Conflicting public constants')
   const classes=[...new Set([...prior.classes,...tools.schema.scopes.state,...extra])]
   const ops=[...prior.ops.slice(1),...tools.operations]
+  if(lib.profile.fields[connect])ops.push(connect)
   const config=compileMenu({...prior,classes,public:constants},ops,profile)
   require(argumentWidth(prior)===argumentWidth(config),'Incompatible argument table')
   return {config,profile}
@@ -63,7 +65,9 @@ function previousReply(inputs,index){
 }
 
 export async function interviewPolicy(runtime,settings,{available=settings.bank,conversation=true,positions=runtime.lib.config.positions,windowSize=positions}={}){
-  const {lib,host,tools:registry}=runtime
+  const {tools:registry}=runtime
+  const host=runtime.host.connectHints?connectionHost(runtime.host):runtime.host
+  const lib=host.connectHints?{...runtime.lib,profile:connectionProfile(runtime.lib.profile)}:runtime.lib
   require(!runtime.decorate&&lib.config.ops.length===67,'Expected original typed editor')
   const tools=interviewTools(settings,available)
   const {config,profile}=publicMenu(lib,tools,settings)

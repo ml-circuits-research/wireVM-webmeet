@@ -1,9 +1,12 @@
 // Shared by browser and simulator. Only the current step and its causal prefix are visible.
 import declarations from './effect-profile.mjs'
 import {validateWire} from './sop-world-instance.mjs'
+import connection from '../diagram/connection-contract.mjs'
+import {connect,connectionProfile} from '../diagram/connection-menu.mjs'
 
 const {profile,effects,host}=declarations
 const expected=Object.keys(effects).filter(t=>!host.includes(t)).sort()
+const extended={profile:connectionProfile(profile),effects:{...effects,[connect]:connection.effect}}
 
 function need(ok,why){if(!ok)throw Error(why)}
 // A reader-specific way to copy multi-part text, exclusively for vm.value
@@ -16,7 +19,9 @@ export function checkCopyGroup(group){
 }
 export function checkMenu(c){
   checkCopyGroup(c.copyGroup)
-  need(c.ops[0]===null&&c.ops.length===expected.length+1&&expected.every((k,i)=>k===c.ops[i+1]),
+  const {profile,effects}=c.connectHints?extended:declarations
+  need(c.ops[0]===null&&c.ops.length===expected.length+(c.connectHints?2:1)&&
+    expected.every((k,i)=>k===c.ops[i+1])&&(!c.connectHints||c.ops.at(-1)===connect),
     'Incomplete or unexpected tool catalog')
   need(c.dialogue.length===expected.filter(k=>k.startsWith('tool.dialog-')&&k!=='tool.dialog-reply').length&&
     expected.every(k=>c.dialogue.includes(k)===(k.startsWith('tool.dialog-')&&k!=='tool.dialog-reply')),
@@ -43,7 +48,7 @@ export function checkLinks(wires,mem){
 }
 
 export function checkEffect(wires,mem,writes=[]){
-  return checkDeclaredEffect(declarations,wires,mem,writes)
+  return checkDeclaredEffect(wires[0]?.type===connect?extended:declarations,wires,mem,writes)
 }
 
 export function checkDeclaredEffect({profile,effects},wires,mem,writes=[]){

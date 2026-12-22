@@ -1,0 +1,97 @@
+// Typed tool and transaction checks only. The actions are supplied in the test.
+import {test,after} from 'node:test'
+import assert from 'node:assert/strict'
+import {openModel} from '../../models/common/release.mjs'
+import {policy} from '../../tools/simulation/arms.mjs'
+import {request} from '../../wireVMTools/common/inference.mjs'
+import {wire,atom,str,ref,handle} from '../../wireVMTools/common/wires.mjs'
+import {wireTarget} from '../../wireVMTools/common/policy-contract.mjs'
+import {initial,start} from '../../wireVMTools/diagram/scene.mjs'
+import {sourceSegments} from '../../wireVMTools/common/source-segments.mjs'
+
+const {runtime}=await openModel('wireVSS',{weights:false,observer:'typed'})
+const prior=await policy(runtime,'frozen')
+const host={...runtime.host,sourceOrder:true,segmentValues:true,partialResults:true,nominalSpans:true,
+  discussionFocus:true,connectHints:true,parameterRules:{arrow:true}}
+const active=await policy({...runtime,host},'frozen')
+after(()=>runtime.lib.close())
+const fresh=()=>start(initial([['Ship Yard','blue'],['Depot','orange'],['Station','blue']]))
+const endpoints=s=>s.scene.objects.filter(o=>o.kind==='edge').map(o=>[o.start,o.end])
+function reading(...names){
+  const rows=[wire('c','syntax.clause',atom('form','imperative'),str('verb','link'),
+    ...names.map((_,i)=>ref('complement','n'+i)))]
+  for(const [i,name] of names.entries()){
+    const parts=name.split(' ')
+    rows.push(wire('n'+i,'syntax.nominal',...parts.map((p,k)=>str(k===parts.length-1?'head':'dependent',p))))
+  }
+  rows.sourceOrder=rows.flatMap(w=>w.slots.filter(([,t])=>t==='str').map(([,,value])=>({value,wires:[w.id]})))
+  return [rows]
+}
+const value=s=>'literal.'+handle(s)
+const action=(from,to)=>({type:'tool.draw-connect',args:{from,to}})
+const play=(s,input,plan)=>{
+  let index=0
+  return request(active,s,input).predict({begin:()=>()=>plan[index++]??null})
+}
+
+test('a connection appends a native signature without altering any old target',()=>{
+  const a=prior.lib.config,b=active.lib.config
+  assert.deepEqual(b.ops.slice(0,-1),a.ops)
+  assert.deepEqual(b.slots.slice(0,-1),a.slots)
+  assert.deepEqual(b.domain.slice(0,-1),a.domain)
+  assert.deepEqual(b.classes,a.classes)
+  assert.deepEqual(b.public,a.public)
+  assert.equal(b.ops.at(-1),'tool.draw-connect')
+  assert.deepEqual(b.types.at(-1),{from:'vm.value',to:'vm.value'})
+  assert.notEqual(a.dataset,b.dataset)
+  const input=reading('Depot','Station')
+  const tx=request(active,fresh(),input)
+  const c=action(value('Station'),value('Depot'))
+  const target=wireTarget(b,tx.enc,c)
+  assert.equal(target[1],b.ops.length-1)
+  assert.notEqual(target[2],target[3])
+  assert.throws(()=>wireTarget(a,request(prior,fresh(),input).enc,c))
+})
+test('the two selected hints produce one arrow and one transaction, including a multiword segment',async()=>{
+  const input=reading('Ship Yard','Depot')
+  const span=[...sourceSegments(input).values()].find(t=>t.surface==='Ship Yard')
+  assert(span)
+  const c=action(value('Depot'),span.id)
+  const s=fresh()
+  const out=await play(s,input,[c])
+  assert.equal(out.error,undefined)
+  assert.deepEqual(out.calls,[c])
+  assert.deepEqual(endpoints(out.session),[['obj2','obj1']])
+  assert.equal(out.session.scene.revision,s.scene.revision+1)
+  assert.equal(out.decisions,2)
+  assert.equal(out.receipts[0].resolution.endpoints.to.selected.id,span.id)
+  assert.deepEqual(endpoints(s),[])
+})
+test('one connection per learned decision, and the selected endpoint uses the current focus',async()=>{
+  const s={...fresh(),focus:'obj1'}
+  const input=reading('it','Depot','Station')
+  const plan=[action(value('it'),value('Depot')),action(value('Depot'),value('Station'))]
+  const out=await play(s,input,plan)
+  assert.equal(out.error,undefined)
+  assert.deepEqual(endpoints(out.session),[['obj1','obj2'],['obj2','obj3']])
+  assert.equal(out.decisions,3)
+  assert.deepEqual(out.calls,plan)
+  assert.deepEqual(out.receipts.map(r=>r.resolution.rule),['connect','connect'])
+})
+test('duplicate, unresolved and non-current endpoints cannot create an arrow',async()=>{
+  for(const from of [value('blue'),value('Missing'),value('Depot'),'p.colour']){
+    const s=fresh()
+    const out=await play(s,reading('blue','Missing','Depot'),[action(from,value('Depot'))])
+    assert.deepEqual(endpoints(out.session??s),[])
+    assert.deepEqual(endpoints(s),[])
+    assert(out.error||out.receipts.some(r=>r.issue))
+  }
+})
+test('an ambiguous follow-up cannot undo the valid arrow before it or fabricate a second pair',async()=>{
+  const s=fresh(),input=reading('Depot','Station','blue')
+  const out=await play(s,input,[action(value('Station'),value('Depot')),action(value('blue'),value('Station'))])
+  assert.equal(out.partial,true)
+  assert.deepEqual(endpoints(out.session),[['obj3','obj2']])
+  assert.equal(out.receipts[1].resolution.decision,'ask')
+  assert.equal(out.receipts[1].resolution.endpoints.from.result.status,'ambiguous')
+})

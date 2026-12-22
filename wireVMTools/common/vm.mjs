@@ -83,7 +83,7 @@ export function begin(c,parse,s,sentences,provided=[]){
   checkLinks(state,mem)
   checkLinks(inputs,mem)
   const evidence=new Set(inputs.map(w=>w.id))
-  const scope=c.segmentValues||c.parameterRules&&Object.values(c.parameterRules).some(Boolean)?
+  const scope=c.connectHints||c.segmentValues||c.parameterRules&&Object.values(c.parameterRules).some(Boolean)?
     requestScope(sentences,c.segmentValues):undefined
   let {scene,focus,pending,names}=s
   let world=s.world??emptyWorld()
