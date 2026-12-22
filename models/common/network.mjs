@@ -61,10 +61,25 @@ async function network(files,wasm,config,architecture,{trace,alpha,reusePrefix,p
     ?(await import('./world-operations.mjs')).worldOperations(
       metadata,config.public.length,config.classes.length,config.ops.length,row):null
   const {context,argumentContext,inputProjection}=files.get('manifest.json')
-  if(argumentContext!==undefined&&argumentContext!=='previous'&&argumentContext!=='constant')throw Error('Unknown argument context')
+  if(argumentContext!==undefined&&argumentContext!=='previous'&&argumentContext!=='constant'&&argumentContext!=='prefix')throw Error('Unknown argument context')
   if(!!argumentContext!==!!tensors['previous.weight'])throw Error('Missing argument context contract')
   if(argumentContext&&tensors['previous.weight'].shape.join(',')!==[width,width].join(','))
     throw Error('Wrong argument context dimensions')
+  const prefixContext=argumentContext==='prefix'
+  const earlier=Object.keys(tensors).filter(k=>k.startsWith('earlier.'))
+  if(earlier.length!==(prefixContext?stride-2:0)||earlier.some((_,i)=>
+    tensors['earlier.'+i+'.weight']?.shape.join(',')!==[width,width].join(',')))
+    throw Error('Inconsistent argument prefix')
+  // A role only sees keys from this decision that have already been selected.
+  function argumentRole(role,selected,keys){
+    if(!argumentContext||!selected.length)return role
+    const last=selected.length-1
+    const source=argumentContext==='constant'?vector(width).fill(1):keys[selected[last]]
+    const conditioned=add(role.slice(),mat('previous',source))
+    if(prefixContext)for(let offset=1;offset<=last;offset++)
+      add(conditioned,mat('earlier.'+(offset-1),keys[selected[last-offset]]))
+    return conditioned
+  }
   if(inputProjection!==undefined&&inputProjection!=='values'&&inputProjection!=='pointer')
     throw Error('Unknown input projection')
   if(!!inputProjection!==!!tensors['current.weight']||
@@ -205,27 +220,27 @@ async function network(files,wasm,config,architecture,{trace,alpha,reusePrefix,p
       if(trace?.inspect)trace.inspect((operation,slot,preceding)=>{
         const k=config.ops.indexOf(operation)
         const i=config.slots[k]?.indexOf(slot)
-        const j=rep.handles.indexOf(preceding)
-        if(!(i>0)||j<0||!config.domain[k][i-1][rep.types[j]])throw Error('Invalid pointer probe')
+        const picked=(Array.isArray(preceding)?preceding:[preceding]).map(h=>rep.handles.indexOf(h))
+        if(!(i>0)||picked.length!==(prefixContext?i:1)||picked.some((j,t)=>
+          j<0||!config.domain[k][i-picked.length+t][rep.types[j]]))throw Error('Invalid pointer probe')
         const role=row('role',stride*k+i)
-        const source=argumentContext==='constant'?vector(width).fill(1):keys[j]
-        const query=ff('query',join(decision,argumentContext?add(role.slice(),mat('previous',source)):role))
+        const query=ff('query',join(decision,argumentRole(role,picked,keys)))
         if(inputProjection==='pointer')addScaled(query,pooled,gains?.[stride*k+i])
         const scores={}
         for(let p=0;p<keys.length-1;p++)if(config.domain[k][i][rep.types[p]]){
           const initial=dot(query,keys[p])/Math.sqrt(width)
-          scores[rep.handles[p]]=initial+(sourceScores?.score(k,i,p,initial)??0)+(projection?.(k,i,values[p],p,[j],prior)??0)
+          scores[rep.handles[p]]=initial+(sourceScores?.score(k,i,p,initial)??0)+(projection?.(k,i,values[p],p,picked,prior)??0)
         }
         return scores
       })
       const args={},scores=[]
       const chosen=project?.ordered||sourceScores?[]:null
-      let previous
+      const selected=argumentContext?[]:null
       config.slots[op].forEach((slot,i)=>{
         const role=row('role',stride*op+i)
         // The control ignores the previous selection and feeds the same projection ones.
         // Preserve the immutable role table across actions and sessions.
-        const conditioned=previous?add(role.slice(),mat('previous',previous)):role
+        const conditioned=argumentRole(role,selected,keys)
         const q=ff('query',join(decision,conditioned))
         if(inputProjection==='pointer')addScaled(q,pooled,gains?.[stride*op+i])
         let at=-1,score=-Infinity
@@ -246,7 +261,7 @@ async function network(files,wasm,config,architecture,{trace,alpha,reusePrefix,p
         }
         args[slot]=rep.handles[at]
         chosen?.push(at)
-        if(argumentContext)previous=argumentContext==='constant'?vector(width).fill(1):keys[at]
+        selected?.push(at)
       })
       if(times)profileCost({...times,end:performance.now(),positions:step})
       trace?.({logits:[...logits],scores})

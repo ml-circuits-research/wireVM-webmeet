@@ -69,6 +69,15 @@ def directional_bonus(sets,menu):
     return bonuses,report
 
 def main(mode,stage,extra):
+    # Use exactly the archived joint schedule, RNG and parent in the paired fit.
+    run=stage
+    prefix=run=='prefix73'
+    if prefix:
+        assert mode=='wireVSS' and not extra
+        stage='compose71'
+        control=f.ROOT/'models/wireVSS/weights/candidates/mass38/wireVSS-mass38-plain72-731.zip'
+        paired_meta=f.read(control.with_suffix('.json'))
+        assert f.digest(control)==paired_meta['sha256']
     assert mode in ('toolVSS','wireVSS') and stage in ('initial','joint','find','querybase','query','pilot','pairs','lookup','authored','balanced45','mixed51','named51','relabel54',*cumulative,*control_stage)
     torch.set_num_threads(2)
     torch.manual_seed(seed)
@@ -88,8 +97,8 @@ def main(mode,stage,extra):
         assert info['inputProjection']=='pointer' and info['simulation']['nominalSpans']
         assert all(k in state for k in ('gain.weight','current.weight'))
         state={k:v for k,v in state.items() if k not in ('gain.weight','current.weight')}
-    dest=output/f'{mode}-mass38-{stage}-{seed}.zip'
-    if stage in cumulative:
+    dest=output/f'{mode}-mass38-{run}-{seed}.zip'
+    if stage in cumulative and not prefix:
         dest=base/stage/(dest.stem+'-joint.zip')
     assert not dest.exists()
     sources=common+([] if first else more)+extra
@@ -217,6 +226,15 @@ def main(mode,stage,extra):
                     grouping[key]=old['lens']
     model=f.MODELS[mode]({**menu,'context':info['context']},info['roles'])
     model.load_state_dict(state,strict=True)
+    if prefix:
+        assert coverage==paired_meta['coverage']
+        assert f.digest(parent)==paired_meta['params']['source']
+        with torch.random.fork_rng(devices=[]):
+            model.enable_argument_context(prefix=True)
+        extra_keys=set(model.state_dict())-state.keys()
+        assert extra_keys=={'previous.weight','earlier.0.weight','earlier.1.weight'}
+        assert all(not torch.count_nonzero(model.state_dict()[k]) for k in extra_keys)
+        print('Paired prefix control',paired_meta['sha256'],flush=True)
     model=model.cuda()
     for part in (model.words,model.lexical):part.requires_grad_(False)
     opt=torch.optim.AdamW([p for p in model.parameters() if p.requires_grad],lr=.00015)
@@ -236,6 +254,7 @@ def main(mode,stage,extra):
                 plan.append((k,ids[j:j+24]))
         rng.shuffle(plan)
         schedule.append(f.sha([(k,ids.tolist()) for k,ids in plan]))
+        if prefix:assert schedule[-1]==paired_meta['params']['schedule'][epoch]
         if stage=='align66':
             assert schedule[-1]==specs['batches'][epoch]
         n=0;total=0.
@@ -283,10 +302,18 @@ def main(mode,stage,extra):
         for k in ('seed','passes','lr','steps','context','inputCondition'):
             assert params[k]==control['params'][k]
         params['matchedControl']=control['sha256']
+    extension={}
+    if prefix:
+        assert params==paired_meta['params']
+        extension['argumentContext']='prefix'
+        params.update(matchedControl=paired_meta['sha256'],argumentContext='prefix',corpus='mass38-'+run)
     f.pack_weights(dest,{k:v.cpu() for k,v in model.state_dict().items()},
-        dict(mode=mode,dataset=info['dataset'],variant='twice',roles=info['roles'],context=info['context'],simulation=params))
+        dict(mode=mode,dataset=info['dataset'],variant='twice',roles=info['roles'],context=info['context'],simulation=params,**extension))
     check,after=f.unpack(dest)
-    assert check['simulation']==params and set(state)==set(after)
+    assert check['simulation']==params and set(model.state_dict())==set(after)
+    if prefix:
+        assert check['argumentContext']=='prefix' and all(torch.count_nonzero(after[k]) for k in extra_keys)
+    else:assert set(state)==set(after)
     assert all(torch.isfinite(x).all() for x in after.values())
     report=dict(name=dest.stem,mode=mode,params=params,coverage=coverage,ops=counts,
                 missing=[op for op in menu['ops'][1:] if not counts[op]],log=log,sha256=f.digest(dest))

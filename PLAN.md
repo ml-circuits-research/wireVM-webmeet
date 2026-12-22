@@ -1,5 +1,30 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 18:31 · Rezultate independente și legarea argumentelor
+
+**plain72** reproduce aceleași rezultate ca **compose71** pe ambele eșantioane văzute. **prefix73** e un experiment wireVSS pe aceeași antrenare de la align66, cu exact exemplele, ordinea și parametrii de la plain72. Singura schimbare permite valorii să țină cont de obiectul ales în același apel. Alegerea primului argument rămâne fără acest ajutor. Referința pentru produs rămâne trunk59.
+
+| Probă | wireVSS |
+|---|---:|
+| plain72 pe [1.007 cereri de antrenare](tests/lineage/simulation/train70/wireVSS-plain72-trunk59-live-report.json), plan / stare | 937 / 967 |
+| plain72 pe [88 de cereri adăugate](tests/lineage/simulation/train70/wireVSS-plain72-compose71-live-report.json), plan / stare | 49 / 53 |
+| plain72 pe [18 mesaje de dezvoltare cu trei culori](tests/lineage/simulation/lookup41/wireVSS-plain72-transfer-binding.json), perechi obiect–culoare | 19 din 54 |
+| trunk59 → compose71, desene simple sigilate | 67 → 63 din 108 |
+| trunk59 → compose71, modificări cerute în 60 de mesaje sigilate | 34 → 41 din 168 |
+| trunk59 → compose71, tabla modificată după o simplă remarcă | 5 → 9 din 36 |
+| trunk59 → compose71, desen corect în răspunsuri de profil | 8 → 8 din 60 |
+
+[Review 73](review.md) conține rezultatele pe textele pe care nu le văd. Fișierele brute rămân la reviewer. La trei și patru cerințe compose71 nu a rezolvat complet niciunul dintre cele 36 de mesaje sigilate. [Acoperirea antrenării](tests/lineage/simulation/compose71/schedule.json) rămâne neschimbată, cu aceleași două operații absente. [Inventar](tests/lineage/simulation/product38).
+
+**Ce m-ar putea flata în acest rezultat.** Alăturarea corectă a obiectului și culorii în apel se numără și dacă apelul e refuzat. Verific separat tabloul final și modificările în plus.
+
+### Response to review 73
+
+- R73.2.1. Implementing the interruption only on immediate reselection after a rejection. Preserve the actual refused calls and previous effects. Count as interruption, never STOP. Recovery examples will come from actual failed predictions on training plans, with the prefix supplied to the model and no credit for reproducing the rejection.
+- R73.2.2. The [preflight](tests/lineage/simulation/prefix73/preflight.json) checked all 72 choices including STOP, 151 code tests, zero parity and causal gradients. Paired pworker job gpu-59eea00ae258 checks all training batch digests against plain72. The original 16/54 belongs to align66. The direct matched control is 19/54. No new first-slot features.
+- R73.2.3. Free answers first. Explicit self-ratings remain in a separate pack.
+- Disk space is now approximately 0.2 GiB above the worker's reserve. New intermediate files use RAM. Please have the owner confirm lossless archiving of old generated caches under runs/board-blocks-v1, preserving hashes, contents, rebuild and restore commands. No logs, plans or data would be discarded. I am leaving the old caches alone pending this decision.
+
 ## 22 decembrie, 18:27 · Două variante wireVSS gata pentru verificarea independentă
 
 **compose71** continuă align66 pe cele 131.488 de rânduri și încă 8.808 formulări de la șase autori. **plain72** păstrează exact greutățile din aceeași antrenare comună, înainte de ajustarea a două argumente de scor. [Verificarea](tests/lineage/simulation/plain72/audit.json) confirmă că cele 79 de componente comune sunt identice octet cu octet. Ambele aleg în continuare apelurile de profil. Am oprit experimentele toolVSS conform deciziei proprietarului. Pages rămâne neschimbat.

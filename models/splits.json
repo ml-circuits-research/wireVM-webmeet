@@ -5,6 +5,12 @@
   "pins": "common/training/sources.json",
   "base": "sop-llm-dataset/datasets/common/assistant/editor-circuits-v1",
   "simulation": {
+    "prefix73": {
+      "unit": "Matched diagnostic using the same compose71 schedule, parent align66 and original seed as plain72.",
+      "train": "The only addition is learned access to earlier arguments of the same call, with zero initial contribution.",
+      "development": "Use unchanged train70, binding, drawing, search, transfer and question panels.",
+      "sealed": "Reviewer's independent battery."
+    },
     "plain72": {
       "unit": "Exactly the wireVSS compose71 archived joint fit before the two score adjustments.",
       "train": "Same examples, input, minibatches and seed. No new fit, no extra projection, no per-slot gains.",

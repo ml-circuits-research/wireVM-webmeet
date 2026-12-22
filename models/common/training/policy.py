@@ -39,23 +39,33 @@ class EditorPolicy(nn.Module):
         self.current=nn.Embedding(bins,WIDTH,padding_idx=0,device=self.keys.weight.device)
         nn.init.zeros_(self.current.weight)
 
-    def enable_argument_context(self):
+    def enable_argument_context(self, *, prefix=False):
         # Optional joint policy. Every operation uses the same projection.
         # A zero start reproduces the independent pointer decoder exactly.
         self.previous=nn.Linear(WIDTH,WIDTH,bias=False,device=self.keys.weight.device)
         nn.init.zeros_(self.previous.weight)
+        if prefix:
+            # One shared matrix per distance. No operation-specific rules.
+            self.earlier=nn.ModuleList(nn.Linear(WIDTH,WIDTH,bias=False,device=self.keys.weight.device)
+                                       for _ in range(self.arity-2))
+            for layer in self.earlier:
+                nn.init.zeros_(layer.weight)
 
     def conditioned_roles(self,roles,keys,previous):
-        # Input i can access only the pointer selected at i-1. During training
-        # use the preceding validated label. Missing arguments have no key.
+        # Earlier validated arguments supply keys at training time. Neither
+        # the current argument nor a later argument can affect its own score.
         if previous is None or previous.shape!=(len(roles),self.arity-1):
             raise ValueError('Expected shifted argument pointers')
         rows=torch.arange(len(roles),device=keys.device)
         values=keys[rows[:,None],previous.clamp_min(0)]
         if getattr(self,'constant_argument',False):
             values=torch.ones_like(values)
-        updates=self.previous(values)*(previous>=0).unsqueeze(-1)
-        return torch.cat([roles[:,:1],roles[:,1:]+updates],dim=1)
+        values=values*(previous>=0).unsqueeze(-1)
+        conditioned=roles[:,1:]+self.previous(values)
+        for offset,layer in enumerate(getattr(self,'earlier',()),1):
+            prefix=layer(values[:,:-offset])
+            conditioned=torch.cat((conditioned[:,:offset],conditioned[:,offset:]+prefix),dim=1)
+        return torch.cat((roles[:,:1],conditioned),dim=1)
 
     def forward(self,table,inputs,types,batch,steps,actions=None,previous=None,training_features=False,current_values=None):
         ids,graph=inputs
