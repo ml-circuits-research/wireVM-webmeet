@@ -155,6 +155,7 @@ async function network(files,wasm,config,architecture,{trace,alpha,reusePrefix,p
       }
       if(times)times.layers=performance.now()
       const decision=inputProjection==='values'?add(state.slice(),pooled):state
+      trace?.snapshot?.(decision.slice())
       const logits=mat('op',decision)
       const op=peak(logits)
       // Read-only diagnostic on a frozen state. Expose numbers, never internal arrays.
