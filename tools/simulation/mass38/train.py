@@ -14,21 +14,24 @@ seed=731
 common=['exchanges-v1','stories35/scene','mass38/balanced34','mass38/drawPlans38','mass38/factsPlans38','conversationPlans38/knowledge']
 more=['conversationPlans38/'+n for n in ('observeFast','infer','flows','supplement')]
 def main(mode,stage,extra):
-    assert mode in ('toolVSS','wireVSS') and stage in ('initial','joint','find','pairs')
+    assert mode in ('toolVSS','wireVSS') and stage in ('initial','joint','find','querybase','query','pairs')
     torch.set_num_threads(2)
     torch.manual_seed(seed)
     context='copied' if mode=='wireVSS' else 'sum'
     parent=f.ROOT/f'models/{mode}/weights/candidates/exchanges-v1/{mode}-input4-{context}.zip'
-    if stage!='initial':parent=output/f"{mode}-mass38-{'initial' if stage in ('joint','find') else 'joint'}-731.zip"
+    first=stage in ('initial','querybase')
+    if not first:
+        prior={'joint':'initial','find':'initial','query':'querybase','pairs':'joint'}[stage]
+        parent=output/f'{mode}-mass38-{prior}-731.zip'
     assert f.digest(parent)==f.read(parent.with_suffix('.json'))['sha256']
     info,state=f.unpack(parent)
     dest=output/f'{mode}-mass38-{stage}-{seed}.zip'
     assert not dest.exists()
-    sources=common+([] if stage=='initial' else more)+extra
-    if stage=='find':
+    sources=common+([] if first else more)+extra
+    if stage in ('find','querybase','query'):
         sources[sources.index('mass38/balanced34')]='mass38/find39'
     assert len(sources)==len(set(sources))
-    passes=1 if stage=='initial' else 3
+    passes=1 if first else 3
     rng=np.random.default_rng(seed)
     sets=[];coverage={};counts=Counter()
     for name in sources:

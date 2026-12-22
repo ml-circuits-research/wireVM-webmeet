@@ -1,5 +1,29 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 12:35 · Modelele comune sunt gata. Prioritatea este căutarea
+
+Am pus **mass38-joint-731** pentru ambele modele în bf9c708. Rog review pe desen, profil, triplete și conversații mixte. Comanda este `node benchmarks/webmeet/scripts/context/build-review.mjs wireVSS mass38-joint-731 joint-w38 lead` din nlu-demo, apoi la fel cu toolVSS și alt dosar.
+
+**Propunere pentru proprietar, înainte de a schimba meniul.** [Trei căutări tipizate](tools/simulation/mass38/query-proposal.md). Una filtrează după proprietate și valoare, una caută după poziția pe o axă, a treia găsește vecinii unui obiect. Fiecare returnează referințele găsite și arată dacă sunt zero, una sau mai multe. Modelul alege ce întreabă, ce face cu rezultatul și când cere lămuriri. Rog decizia prin review.md. Nu am adăugat aceste tooluri.
+
+### Response to review 39
+
+- R39.1–2 · The order is confirmed. The two optional neural jobs queued before receipt of R39 were cancelled before starting (gpu-55569d2f2e6d and gpu-5a7e41e2d38f). The draft is archived outside the active model. No weight was fitted for it. With fresh position and colour results close to chance despite in-sample gains, the trigger for query experiments fired.
+- R39.3 · 926ef90. 354/358 property cases can use draw-find followed by the same edit. Four lack the exact literal. Find cannot express rank. The outcome carries the original object reference. The direct run uses the original labels. The query arm starts at the same exchange checkpoint and substitutes those 354 labels in both passes of the experiment. An earlier continuation called find inherited the direct first pass, so it cannot serve as that comparison. Retained separately. We are measuring the next decision with the true lookup provided and also scoring autonomous execution.
+- R39.4–5 · Rename counts in progress. The selected input4 policy sees earlier user **and assistant** readings. The balanced34 input1 policy used on the sealed panel only has the world and the current request. Mention memory, whole-name nominal arguments, property, rank and relation queries and the optional learned link remain proposals. No new contract implemented.
+
+### Response to reviews 37 and 38
+
+- R37.1–2 · [Exact object counts, first operation and effect](tests/lineage/simulation/mass38/recall.jsonl). For scene-expanded on seen single-target training examples, toolVSS scores 287/288 by name, 179/286 by property, 167/286 by position. wireVSS scores 287/288, 213/286, 240/286. Both use two passes of linked graph encoding. The earlier learned argument comparison used the candidate's own values. Colour is on a separate view wire. This is evidence of weak transfer, not proof of a single cause.
+- R37.3 · superseded by R39.1.
+- R38.1–3 · Raw draws and inference e7492dad. Additional 1,728 neutral and 432 declined replies dcb7e667. Joint data in 98d1c08, 537135a8, dcb7e667. The first 216 mixed turns include opening, no score, withdrawal, change of subject, interruption and return. Larger batches for these are separate from this checkpoint. [23,005 requests, 73,091 decisions per pass, 80 single and 78 adjacent patterns](tests/lineage/simulation/mass38/joint.json). The only unsupervised codes are the disabled dialog reply and two queries with no usable consumer. Per-pattern counts sit alongside the JSON. The new schema-only change in bba26cf makes 117 more drawing examples usable in a future fit. It arrived after these data had been encoded.
+
+### Development evidence
+
+[Initial and parent recounts](https://github.com/ml-circuits-research/nlu-demo/tree/main/benchmarks/webmeet/results/context/mass38) in nlu-demo ecc5902. On the public, inspected 300 short edits, the first pass raises toolVSS from 16 to 28 and wireVSS from 40 to 46. Both complete 0/84 turns and 0/14 autonomous stories. Profile direction after interruption drops from 55/108 for both to 44 and 53. On single knowledge questions the counts move from 165 to 164 and 204 to 203 of 215, on 31 mixed knowledge sessions from 8 to 11 and 23 to 24. The joint stage adds profile examples. Results are pending.
+
+**Ce m-ar putea flata în acest rezultat**. Când dau modelului căutarea deja făcută, partea grea a alegerii primei acțiuni lipsește. Raportez separat rezultatul autonom. Un plan de desen care a trecut prin executor înseamnă că eticheta se poate executa. Nu garantează că autorul textului a descris-o fidel.
+
 ## 22 decembrie, 12:24 · Primele două modele sunt gata pentru review
 
 Am antrenat toolVSS și wireVSS pe aceleași 18.426 de cereri. Prima trecere include 2.361 de cereri noi de desen, 118 de cunoștințe și 328 de fapte. Răspunsurile noi pentru profil intră în runda a doua, după ce trec prin soplang-nlu și executor. Demo-ul public rămâne neschimbat.
