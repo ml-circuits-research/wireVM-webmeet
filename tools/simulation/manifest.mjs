@@ -4,6 +4,7 @@ import {readFile,writeFile,readdir} from 'node:fs/promises'
 import {join} from 'node:path'
 import {home as data,digest} from '../interview/sol.mjs'
 import {home} from './record.mjs'
+import {groups as tableGroups} from './tables/groups.mjs'
 const source=join(data,'adaptive')
 const json=async p=>JSON.parse(await readFile(p))
 const jobs={}
@@ -31,8 +32,12 @@ for(const key of (await readdir(join(home,'batches'))).sort()){
   const entry=batches[key]={purpose:m.source==='tables-v1'?'verified independent visitor branches':m.source==='live'?'joint visitor pilot':m.kind==='mixed'?'assembled replay only':'profile training',
     split:m.split,modelDecisions:m.policyDecisions,sessions:report.length,accepted:report.filter(r=>r.completed??r.accepted).length,files}
   if(names.includes('jobs.json')){
-    const {author,model,rater}=await json(join(dir,'jobs.json'))
+    const {author,model,rater,corrections}=await json(join(dir,'jobs.json'))
     entry.jobs={author,rater}
+    if(corrections){
+      entry.jobs.corrections=corrections
+      for(const [action,id] of Object.entries(corrections))await account(id,'gpt-6.2-sol','training correction '+action)
+    }
     await account(author,model,'visitor and drawing intent')
     await account(rater,'gpt-6.2-sol','training rater')
   }
@@ -66,7 +71,7 @@ for(const key of (await readdir(annotationRoot)).sort()){
 // Register each collection only once its verified evidence and writer selection
 // are immutable. An in-flight writer must not change a published manifest.
 const tables={}
-for(const suffix of ['008','092']){
+for(const {suffix} of tableGroups){
   const label='group-'+suffix
   if(!batches['tables-v1-'+suffix])continue
   const path=join(home,'tables/tables-v1')
@@ -84,7 +89,9 @@ for(const suffix of ['008','092']){
   }
   const reader=await json(join(path,label,'blind/rate.job.json'))
   await account(reader.id,reader.model,'anonymous visitor branch annotation')
-  tables[label]={files,selection,reader:reader.id}
+  const confirmation=await json(join(path,label,'confirmation/registration.json'))
+  await account(confirmation.id,confirmation.model,'secondary training annotation without reference or first vote')
+  tables[label]={files,selection,reader:reader.id,confirmation:confirmation.id}
 }
 const authors={}
 for(const f of (await readdir(join(home,'authors'),{recursive:true,withFileTypes:true})).filter(f=>f.isFile()).map(f=>join(f.parentPath,f.name).slice(join(home,'authors').length+1)).sort()){

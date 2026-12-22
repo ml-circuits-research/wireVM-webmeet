@@ -18,6 +18,7 @@ import {ask} from '../interview/observations.mjs'
 import {digest} from '../interview/sol.mjs'
 import {encoder} from '../context/encode.mjs'
 import {home} from './record.mjs'
+import {groups as tableGroups} from './tables/groups.mjs'
 import {policy,observer} from './arms.mjs'
 import {detour} from './detour.mjs'
 const [mode,arm,corpus='original']=process.argv.slice(2)
@@ -63,7 +64,7 @@ const scheduledCount=sessions.length
 const tableShas={}
 if(tableSize){
   const known=new Set()
-  for(const suffix of tableSize===8?['008']:['008','092']){
+  for(const {suffix,count} of tableGroups.filter(g=>g.end<=tableSize)){
     const dir=join(home,'batches','tables-v1-'+suffix)
     const m=JSON.parse(await readFile(join(dir,'manifest.json')))
     assert(m.source==='tables-v1'&&m.split==='train'&&m.policyDecisions===false&&m.arm==='frozen')
@@ -88,7 +89,7 @@ if(tableSize){
       sessions.push(s)
       index.push(s.turns.map(t=>t.steps.map(x=>x.call)))
     }
-    assert.equal(m.summary.turns+m.summary.failed,Number(suffix)*54)
+    assert.equal(m.summary.turns+m.summary.failed,count*54)
   }
   const ids=new Set(sessions.slice(scheduledCount).map(s=>s.visitor))
   assert.deepEqual(Array.from(ids).sort(),Array.from({length:tableSize},(_,i)=>'table-'+String(i+1).padStart(3,'0')))
