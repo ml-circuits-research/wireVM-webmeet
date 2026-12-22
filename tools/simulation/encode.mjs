@@ -19,7 +19,7 @@ import {digest} from '../interview/sol.mjs'
 import {encoder} from '../context/encode.mjs'
 import {home} from './record.mjs'
 import {groups as tableGroups} from './tables/groups.mjs'
-import {policy,observer} from './arms.mjs'
+import {policy,observer,definitions,histories} from './arms.mjs'
 import {detour} from './detour.mjs'
 const [mode,arm,corpus='original']=process.argv.slice(2)
 const {runtime}=await openModel(mode,{weights:false,observer:observer(arm)})
@@ -27,13 +27,17 @@ const base=await policy(runtime,arm)
 const codec=encoder(base)
 const convert=translator(runtime.lib)
 const tableSize=({tables8:8,tables100:100})[corpus]
-const agreed=!!tableSize||['repeated','pending','agreed','target','complete'].includes(corpus)
+const definition=definitions.includes(arm)
+if(definition)assert(mode==='wireVSS'&&corpus===arm)
+const history=histories.includes(arm)
+if(history)assert(corpus===arm)
+const agreed=history||definition||!!tableSize||['repeated','pending','agreed','target','complete'].includes(corpus)
 const dir=join(home,agreed?'batches/consensus-v1':'batches/profile-v1')
 const raw=gunzipSync(await readFile(join(dir,'records.jsonl.gz')))
 const manifest=JSON.parse(await readFile(join(dir,'manifest.json')))
 assert.equal(agreed?manifest.sha256:manifest.digest,digest(raw))
 if(agreed){
-  assert(arm==='frozen'&&manifest.source==='consensus')
+  assert((history||definition||arm==='frozen')&&manifest.source==='consensus')
   assert.equal(manifest.labels,digest(await readFile(join(home,'annotations/profile-v1/consensus.jsonl'))))
 }
 const sessions=raw.toString().trim().split('\n').map(JSON.parse)
@@ -95,11 +99,18 @@ if(tableSize){
   assert.deepEqual(Array.from(ids).sort(),Array.from({length:tableSize},(_,i)=>'table-'+String(i+1).padStart(3,'0')))
 }
 const complete=sessions.flatMap(s=>s.turns.map(t=>agreed&&t.complete===true))
-console.log(JSON.stringify({...codec.header,index,complete,tableShas,openType:base.lib.config.classes.indexOf('profile.open-reading')}))
+console.log(JSON.stringify({...codec.header,index,complete,tableShas,definitionRoles:base.definitionRoles?.(),historyRoles:base.historyRoles,openType:base.lib.config.classes.indexOf('profile.open-reading')}))
 async function one(active,state,syntax,calls,stored){
   const tx=request(active,state,sentences(syntax)),targets=[]
   const config=active.lib.config
   const exact=stored&&mode==='wireVSS'&&(['full','lexical'].includes(arm)||agreed)
+  // Definitions occupy a read-only prefix before every dynamic wire.
+  // Only the step number and non-catalog references can move by its length.
+  function expected(label){
+    const n=tx.enc.definitionCount
+    if(!n)return label
+    return label.map((x,i)=>(i===0||(i>=2&&x>=config.public.length))?x+n:x)
+  }
   if(exact){
     assert.deepEqual(tx.stateWires.map(serialize),stored.visible.state)
     assert.deepEqual(tx.inputWires.map(serialize),stored.visible.input)
@@ -107,14 +118,14 @@ async function one(active,state,syntax,calls,stored){
   }
   for(const [i,call] of calls.entries()){
     const target=wireTarget(config,tx.enc,call)
-    if(exact)assert.deepEqual(target,stored.steps[i].target)
+    if(exact)assert.deepEqual(target,expected(stored.steps[i].target))
     targets.push(target)
     const at=tx.observations.length
     await tx.step(call)
     if(exact)assert.deepEqual(tx.observations.slice(at).map(serialize),stored.steps[i].outputs)
   }
   targets.push(wireTarget(config,tx.enc,null))
-  if(exact)assert.deepEqual(targets.at(-1),stored.stop)
+  if(exact)assert.deepEqual(targets.at(-1),expected(stored.stop))
   return {enc:tx.enc,targets,...tx.finish()}
 }
 try{

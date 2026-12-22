@@ -1,6 +1,6 @@
 """Mixed pilot. Mask only unconfirmed operation choices, leaving all pointers supervised."""
 from pathlib import Path
-import json,sys,time,subprocess
+import json,sys,time,subprocess,hashlib
 import numpy as np
 import torch
 from fit import (ROOT,pack,load_policy,unpack,read,digest,rehearsal_data,schedule,loss,
@@ -10,7 +10,9 @@ from wireVSS.training.memory import MemoryWireVSS
 OBSERVE={'tool.profile-infer','tool.profile-observe'}
 TABLES={'tables8','tables100'}
 PAIRED={'repeated','pending'}
-MARGINAL=TABLES|PAIRED|{'target'}
+DEFINITIONS={'defnone','defasked','defall'}
+HISTORIES={'uniform','distinct'}
+MARGINAL=TABLES|PAIRED|DEFINITIONS|HISTORIES|{'target'}
 def supervision(calls,complete=False):
     # The call that follows the last supported observation is an unknown
     # boundary. No silence label is inferred from a missing annotation.
@@ -34,7 +36,8 @@ def load(mode,corpus):
         controls += [dict(row,question=int(k),withQuestion=corpus=='pending')
                      for row,k in zip(controls,ids)]
     memory=[]
-    with subprocess.Popen(['node',Path(__file__).with_name('encode.mjs'),mode,'frozen',corpus],
+    arm=corpus if corpus in DEFINITIONS|HISTORIES else 'frozen'
+    with subprocess.Popen(['node',Path(__file__).with_name('encode.mjs'),mode,arm,corpus],
                          stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True) as child:
         header=read(child)
         groups=header['index']
@@ -42,6 +45,12 @@ def load(mode,corpus):
         child.stdin.close()
         if child.wait():raise RuntimeError('Failed to reproduce training calls')
     menu=header['config']
+    if arm in DEFINITIONS:
+        menu['definitionRoles']=header['definitionRoles']
+        assert mode=='wireVSS' and menu['definitionRoles']
+    if arm in HISTORIES:
+        menu['historyRoles']=header['historyRoles']
+        assert len(menu['historyRoles'])==2
     calls=[row for g in groups for row in g]
     if corpus in TABLES:
         assert 510<len(calls)<=510+int(corpus[6:])*54
@@ -90,6 +99,20 @@ def fit(mode,corpus,context,folder,prepared):
     info,state=unpack(source)
     menu={**menu,'context':context}
     batches=Batches(menu,arrays,'cuda',4)
+    if corpus in DEFINITIONS:
+        assert context=='split'
+        positions=menu['positions']
+        pos=state['pos.weight']
+        assert pos.shape[0]==4096 and positions>len(pos)
+        # In split only the workspace receives position vectors. The ordinary
+        # 4096-position budget is unchanged. Reserve the same extra rows in A/B/C.
+        assert max(batches.lens-memory)<=4096
+        state['pos.weight']=pos[torch.arange(positions)%len(pos)]
+        roles=sorted(set(batches.roles+menu['definitionRoles']).difference(info['roles']))
+        info['roles']=info['roles']+roles
+    if corpus in HISTORIES:
+        roles=sorted(set(batches.roles+menu['historyRoles']).difference(info['roles']))
+        info['roles']=info['roles']+roles
     factory=MemoryWireVSS if context in ('split','relative') else None
     model=load_policy(menu,batches,info,state,factory).cuda()
     for part in [model.words,model.lexical]:part.requires_grad_(False)
@@ -100,6 +123,14 @@ def fit(mode,corpus,context,folder,prepared):
         source_dir=ROOT.parent/'sop-llm-dataset/datasets/common/simulation/batches/consensus-v1'
         params['trainingRecords']=digest(source_dir/'records.jsonl.gz')
         params['excludedDecisions']=int((weights==0).sum())
+    if corpus in DEFINITIONS|HISTORIES:
+        h=hashlib.sha256()
+        for k,v in sorted(model.state_dict().items()):
+            h.update(k.encode())
+            h.update(v.cpu().numpy().tobytes())
+        params.update(arm=corpus,init=h.hexdigest(),roles=batches.roles)
+    if corpus in DEFINITIONS:
+        params.update(positions=positions,microbatch=4,maxWorkspace=int(max(batches.lens-memory)))
     if corpus in TABLES:params['tableShas']=table_shas
     if corpus in PAIRED:
         params['detourControls']=4035
@@ -122,27 +153,34 @@ def fit(mode,corpus,context,folder,prepared):
             if corpus=='complete':
                 idx=idx[weights[batches.before[idx]]>0]
                 if not len(idx):continue
-            off=np.concatenate([np.arange(batches.before[j],batches.before[j]+batches.actions[j]) for j in idx])
-            batch=batches.batch(idx)
-            if factory:
-                model.world_lengths=torch.as_tensor(memory[idx],device='cuda')[batch[3]]
-                model.shared_prefix=int(memory[idx].min())
-                assert (model.world_lengths<batch[4][:,1]).all()
             opt.zero_grad(set_to_none=True)
-            with torch.autocast('cuda',dtype=torch.bfloat16):
-                value=loss(model,batch,torch.as_tensor(weights[off],device='cuda'),
-                           operation_mask=torch.as_tensor(mask[off],device='cuda'),alternatives=alternatives)
-            if not torch.isfinite(value):raise RuntimeError('Nonfinite training loss')
-            value.backward()
+            # A single update per original batch, including in the small
+            # definition arms. Scale by decisions rather than utterances.
+            width=params.get('microbatch',len(idx))
+            mass=int(batches.actions[idx].sum())
+            for begin in range(0,len(idx),width):
+                sub=idx[begin:begin+width]
+                off=np.concatenate([np.arange(batches.before[j],batches.before[j]+batches.actions[j]) for j in sub])
+                batch=batches.batch(sub)
+                if factory:
+                    model.world_lengths=torch.as_tensor(memory[sub],device='cuda')[batch[3]]
+                    model.shared_prefix=int(memory[sub].min())
+                    assert (model.world_lengths<batch[4][:,1]).all()
+                with torch.autocast('cuda',dtype=torch.bfloat16):
+                    value=loss(model,batch,torch.as_tensor(weights[off],device='cuda'),
+                               operation_mask=torch.as_tensor(mask[off],device='cuda'),alternatives=alternatives)
+                if not torch.isfinite(value):raise RuntimeError('Nonfinite training loss')
+                (value if len(off)==mass else value*(len(off)/mass)).backward()
+                total+=float(value.detach())*len(off)
+                num+=len(off)
             torch.nn.utils.clip_grad_norm_(model.parameters(),1.,error_if_nonfinite=True)
             opt.step()
-            total+=float(value.detach())*len(off)
-            num+=len(off)
         assert num==np.count_nonzero(weights)
         log.append(dict(passNumber=epoch+1,decisions=num,loss=total/num,seconds=time.monotonic()-t0))
         print(name,log[-1],flush=True)
     pack_weights(out,{k:v.cpu() for k,v in model.state_dict().items()},
-                 dict(mode=mode,variant='twice',roles=batches.roles,dataset=menu['dataset'],context=context,simulation=params))
+                 dict(mode=mode,variant='twice',roles=batches.roles,dataset=menu['dataset'],context=context,simulation=params,
+                 **({'keyCache':'exact-prefix','positions':positions} if corpus in DEFINITIONS else {})))
     out.with_suffix('.json').write_text(json.dumps(dict(mode=mode,params=params,log=log,sha256=digest(out)),indent=2)+'\n')
 
 if __name__=='__main__':

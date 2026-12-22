@@ -4,11 +4,22 @@ import {policyConfig} from '../../models/profiling/interview/policy-config.mjs'
 import {adjacent} from '../../models/profiling/interview/adjacent.mjs'
 import {digest} from '../interview/sol.mjs'
 export const arms=['full','state','adjacent','lexical','withoutKinds']
+export const histories=['uniform','distinct']
+export const definitions=['defnone','defasked','defall']
 export function observer(arm){
+  if(definitions.includes(arm)||histories.includes(arm))return 'typed'
   if(arm==='categories')return 'roles'
   if(arm==='frozen'||arm==='copy')return 'typed'
 }
 export async function policy(runtime,arm,available=policyConfig.bank){
+  if(histories.includes(arm)){
+    const {historyPolicy}=await import('./history.mjs')
+    return historyPolicy(runtime,arm,available)
+  }
+  if(definitions.includes(arm)){
+    const {withDefinitions}=await import('./definitions/policy.mjs')
+    return withDefinitions(runtime,arm.slice(3),available)
+  }
   if(!arms.includes(arm)&&!observer(arm))throw Error('Unregistered experiment')
   const base=arm==='withoutKinds'?{...runtime,lib:{...runtime.lib,observeTypes:null}}:runtime
   const active=await interviewPolicy(base,policyConfig,{available,positions:4096,conversation:arm!=='state'})

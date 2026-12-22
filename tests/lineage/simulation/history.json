@@ -1,0 +1,46 @@
+{
+  "corpus": "32b11c60ec80efeb5cacdecbdc9034b7d0671883167b94cac1a0a44bf657fbfd",
+  "turns": 510,
+  "targets": 2855,
+  "roles": [
+    100922072,
+    2695410315
+  ],
+  "byAnswer": [
+    {
+      "answer": 1,
+      "current": 102,
+      "previous": 0,
+      "turns": 102,
+      "withoutVisibleHistory": 102
+    },
+    {
+      "answer": 2,
+      "current": 102,
+      "previous": 102,
+      "turns": 102,
+      "withoutVisibleHistory": 0
+    },
+    {
+      "answer": 3,
+      "current": 102,
+      "previous": 204,
+      "turns": 102,
+      "withoutVisibleHistory": 0
+    },
+    {
+      "answer": 4,
+      "current": 102,
+      "previous": 306,
+      "turns": 102,
+      "withoutVisibleHistory": 0
+    },
+    {
+      "answer": 5,
+      "current": 102,
+      "previous": 408,
+      "turns": 102,
+      "withoutVisibleHistory": 0
+    }
+  ]
+}
