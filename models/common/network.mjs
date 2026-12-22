@@ -7,7 +7,7 @@ import {unpack} from './archive.mjs'
 import {messages} from './propagation.mjs'
 import {space} from './space.mjs'
 import {argumentProjection,inputRoles,valueRoles} from './binding.mjs'
-import {vector,add,join,dot,tensorsFor} from './tensors.mjs'
+import {vector,add,addScaled,join,dot,tensorsFor} from './tensors.mjs'
 
 // An appended call can affect earlier wires through inverse edges. The
 // original embeddings are immutable for this transaction. Reuse only the
@@ -65,6 +65,11 @@ async function network(files,wasm,config,architecture,{trace,alpha,reusePrefix,p
   if(!!inputProjection!==!!tensors['current.weight']||
      inputProjection&&tensors['current.weight'].shape.join(',')!==[config.bins,width].join(','))
     throw Error('Inconsistent input projection')
+  const gain=tensors['gain.weight']
+  if(gain&&(inputProjection!=='pointer'||gain.shape.length!==1||gain.shape[0]!==stride*config.ops.length))
+    throw Error('Incorrect current input gain shape')
+  const gains=gain&&new Float32Array(body,gain.offset,gain.shape[0])
+  if(gains&&!gains.every(Number.isFinite))throw Error('Invalid current input gain')
   const beginSequence=architecture(math,{alpha,context,reusePrefix})
   const cache=new Map()
   const alternate=!!tensors['profile_words.weight']
@@ -177,7 +182,7 @@ async function network(files,wasm,config,architecture,{trace,alpha,reusePrefix,p
         const role=row('role',stride*k+i)
         const source=argumentContext==='constant'?vector(width).fill(1):keys[j]
         const query=ff('query',join(decision,argumentContext?add(role.slice(),mat('previous',source)):role))
-        if(inputProjection==='pointer')add(query,pooled)
+        if(inputProjection==='pointer')addScaled(query,pooled,gains?.[stride*k+i])
         const scores={}
         for(let p=0;p<keys.length-1;p++)if(config.domain[k][i][rep.types[p]])
           scores[rep.handles[p]]=dot(query,keys[p])/Math.sqrt(width)+(projection?.(k,i,values[p])??0)
@@ -191,7 +196,7 @@ async function network(files,wasm,config,architecture,{trace,alpha,reusePrefix,p
         // Preserve the immutable role table across actions and sessions.
         const conditioned=previous?add(role.slice(),mat('previous',previous)):role
         const q=ff('query',join(decision,conditioned))
-        if(inputProjection==='pointer')add(q,pooled)
+        if(inputProjection==='pointer')addScaled(q,pooled,gains?.[stride*op+i])
         let at=-1,score=-Infinity
         const allowed={}
         for(let j=0;j<keys.length-1;j++){

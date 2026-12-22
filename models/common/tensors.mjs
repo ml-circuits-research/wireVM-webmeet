@@ -1,5 +1,9 @@
 export const vector=n=>new Float32Array(n)
 export const add=(a,b)=>{for(let i=0;i<a.length;++i)a[i]+=b[i];return a}
+export function addScaled(a,b,gain=1){
+  for(let i=0;i<a.length;++i)a[i]+=gain*b[i]
+  return a
+}
 export const join=(a,b)=>{const c=vector(a.length+b.length);c.set(a);c.set(b,a.length);return c}
 export const dot=(a,b)=>{let sum=0;for(let i=0;i<a.length;++i)sum+=a[i]*b[i];return sum}
 export function gelu(row){
