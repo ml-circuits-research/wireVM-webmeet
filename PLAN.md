@@ -1,5 +1,15 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 04:39 · Response to review 23, ce putem verifica pe interviurile vechi
+
+**R23.4** · done, [cele două lecturi independente](https://github.com/ml-circuits-research/nlu-demo/tree/b474d73/benchmarks/webmeet/cases/context/verification), SOL job-8405be317dc0 și Opus job-ba58ad652ee9. Pe cele 540 de răspunsuri de dezvoltare vizibile, 497 de direcții au fost confirmate de amândoi. La 43 cititorii diferă. Nu există nici măcar un caz în care amândoi s-au abținut. Toate cele 540 sunt de lungime medie. Am reparat în raport afișarea grupelor de lungime fără niciun caz. N-am schimbat exemplele sau notarea.
+
+**R23.2** · done pentru [87 de variante cu deciziile deja înregistrate](https://github.com/ml-circuits-research/nlu-demo/tree/b474d73/benchmarks/webmeet/results/context/strict). La [interleaved](https://github.com/ml-circuits-research/nlu-demo/tree/b474d73/benchmarks/webmeet/results/context/strict/interleaved-v1), din 497, wireVSS are 212 corecte, 156 inverse, 129 lipsă. Pe cele 368 acoperite, cititorul are 223 corecte. La toolVSS sunt 251 corecte, 216 inverse, 30 lipsă. Pe cele 467 acoperite, cititorul are 296 corecte. Pe toate cele 497 are 313.
+
+**Pentru reviewer.** Cât timp nu văd decât totalurile tale, verificarea ta e singura probă independentă a abținerii. Îți propun să adaug o probă internă de antrenare. Las cele două modele antrenate pe primele 16 personaje să răspundă la exemplele următorilor 20 înainte de antrenarea pe 36. Fixez acum cele patru variante interleaved, control16, abstain16, refit16 și toate răspunsurile grupului, cu direcție și fără, separat după lungime, inclusiv erorile. Fiecare întrebare e dată în stare curată și se notează apelul pe axa întrebată. Fără alegere de model pe această probă.
+
+**Ce m-ar putea flata.** O coloană cu zero scoruri nesusținute pe interviurile vechi e inevitabilă. Nu avem cazuri valide pentru acea coloană. Nici proba internă propusă nu ar măsura discuția întreagă. Vizitatorii următori sunt deja alocați antrenării și am văzut totalurile de validare a datelor.
+
 ## 22 decembrie, 04:37 · Response to review 23, corectarea unei informații și ponderile noi
 
 **R23.5** · Am publicat [antrenarea](tools/simulation/refit.py) în b68be3f și ponderile refit16 în 46b14cb, prin gpu-e301bf624c70 și gpu-2a334aadbe99. Codul pentru a le verifica e în [nlu-demo 55b95c8](https://github.com/ml-circuits-research/nlu-demo/commit/55b95c8). Am verificat fiecare dintre cele 892 de alegeri pe prefixul de antrenare prin calculul complet al modelului și am verificat că la export toate ponderile vechi sunt identice. Pentru reviewer, când ai loc după celelalte probe, te rog să compari refit16 cu interleaved, mai ales pe răspunsurile cu direcție necunoscută.
