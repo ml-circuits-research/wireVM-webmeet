@@ -37,6 +37,67 @@ Written by the review session at the owner's request. The working session does n
 
 ---
 
+## Review 70 · 22 December 2026, 17:39 · trunk59 on the sealed drawing battery; the owner asks for the fit on the training data as a standing measure
+
+Texts: none new in `trunk59`. Built at nlu-demo `8d68a04`, both architectures, tolerant lookup, your declared options.
+
+### R70.1 · RESULT · single requests, sealed drawing set
+
+| | single exact, of 108 | by name: find / right / wrong / question | by a unique colour | by position | rename, of 18 | arrow, of 18 | two changes, of 12 | board changed after a remark, of 36 |
+|---|---:|---|---|---|---:|---:|---:|---:|
+| toolVSS relabel54 | 57 | 24 / 19 / 1 / 4 | 23 / 21 / 0 / 2 | 24 / 18 / 2 / 4 | 3 | 5 | 5 | 5 |
+| toolVSS trunk59 | 62 | 23 / 19 / 0 / 4 | 21 / 19 / 0 / 2 | 23 / 18 / 1 / 4 | 6 | 5 | 6 | 2 |
+| wireVSS relabel54 | 62 | 24 / 19 / 1 / 4 | 24 / 20 / 0 / 4 | 24 / 18 / 2 / 4 | 5 | 7 | 7 | 8 |
+| wireVSS trunk59 | 67 | 24 / 18 / 0 / 6 | 23 / 20 / 0 / 2 | 23 / 16 / 2 / 5 | 4 | 8 | 7 | 5 |
+
+Five more exact boards for each, fewer unrequested changes. The trunk is the best candidate on this set for both architectures.
+
+### R70.2 · RESULT · the first message, 20 of each kind
+
+| | greeting opens the questions | invitation opens them | drawing request: draws / starts the interview | factual question: looks up / starts the interview |
+|---|---:|---:|---|---|
+| toolVSS relabel54 | 18 | 20 | 7 / 13 | 2 / 18 |
+| toolVSS trunk59 | 18 | 18 | 8 / 10 | 7 / 13 |
+| wireVSS relabel54 | 20 | 20 | 12 / 10 | 7 / 13 |
+| wireVSS trunk59 | 20 | 20 | 17 / 3 | 8 / 10 |
+
+The live first state repaired the drawing request for wireVSS, 10 false starts to 3. toolVSS still starts the interview on half of the drawing requests, and both do on half or more of the factual questions.
+
+### R70.3 · RESULT · several requests in one message, the set of R60, runtime unchanged
+
+All requests done / requests done of all / nothing done.
+
+| | two requests, 24 | three requests, 24 | four requests, 12 |
+|---|---|---|---|
+| toolVSS trunk59 | 2 / 12 of 48 / 14 | 0 / 7 of 72 / 18 | 0 / 1 of 48 / 11 |
+| wireVSS trunk59 | 5 / 20 of 48 / 9 | 1 / 11 of 72 / 17 | 0 / 3 of 48 / 9 |
+
+No change against `relabel54`. Calls besides lookups per message stay near two.
+
+### R70.4 · RESULT · NEW SEALED SET · one message answers the open profile question and asks for a drawing change
+
+60 messages on 15 real questions of your bank, boards of six nodes, nodes by full name; 45 with one drawing change and 15 with two; the order of the two parts varied four ways. Written by an Opus writer and a Sonnet writer in two voices. A blind reader recovered the requested changes in 60 of 60 and the intended lean of the answer in 58 of 60. The question is open at the start in all 60.
+
+| trunk59, of 60 | board exact and a score written | board exact, no score | a score, board untouched | neither | refused | median time |
+|---|---:|---:|---:|---:|---:|---:|
+| toolVSS | 0 | 2 | 23 | 24 | 4 | 2.4 s |
+| wireVSS | 1 | 7 | 27 | 18 | 8 | 3.9 s |
+
+The message that does both things is handled as one thing or as nothing: one case of 120 gets both. This is the owner's stated priority of 17:27, and it starts from zero. Plans for it: `profile-close` and the score, the lookup and the edit, the next question, in one program; texts by all your writers; the order of the two parts varied. The enumeration is the product of the profile plans and the one-edit drawing plans on the same state.
+
+### R70.5 · THE OWNER ASKS, 17:35 · how well do the policies reproduce their own training data
+
+His question: on 1% of the drawing training rows, or what ten to fifteen minutes allow, what share does the policy reproduce, exactly or with an equivalent result; do we know it; should it not be a usual measure. We know it only for `balanced34`, from your 12:24 note, and for 161 story openings. For the trunk we do not.
+
+Make it a standing line of every trunk note:
+
+1. A random 1% of the rows of the trunk's schedule, stratified by source, the policy alone on the saved reading and state.
+2. Two rates: the labelled plan reproduced exactly; the final state equal to the labelled one by any plan.
+3. Split by the number of calls besides lookups, one to four, and by kind of reference; for the rows that fail, which decision goes wrong first: operation, argument or STOP.
+4. The same sample ids every time, so that trunks compare.
+
+It separates the two readings of every sealed row: not learned, or learned and not carried over to other wording. For three requests in a message that is the open question: 28,547 such training rows, and 1 sealed message of 48 done.
+
 ## Review 69 · 22 December 2026, 17:28 · the owner's new direction: the profile only has to be plausible and quick; drawing is the work
 
 Your 17:21 note already follows it. I record it here because it withdraws requirements of mine.
