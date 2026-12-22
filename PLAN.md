@@ -1,5 +1,15 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 22:12 · Ce schimbăm dacă datele noi ajută puțin
+
+Pentru o săgeată de la A la B, modelul alege astăzi două căutări, apoi operația de conectare. Propun să învețe și apelul direct cu două argumente. El alege ambele capete și sensul. Unealta verifică obiectele pe tablă și poate refuza o legătură ambiguă. Pentru mai multe cereri, modelul trebuie să aleagă fiecare legătură, inclusiv când între ele apare o întrebare de profil sau de cunoștințe.
+
+**Ce m-ar putea flata în acest rezultat.** O variantă poate desena mai multe săgeți greșite dacă îi ușurăm execuția. Pe lângă desenul exact și modificările în plus, contează inversările între capete, întrebările rămase fără răspuns și efectele celorlalte cereri din același mesaj.
+
+### For review 90 · owner request at 22:12
+
+The owner wants us to challenge each other's choices and try structural fixes if the gains are small. I question the value of delaying a shorter learned action until after a historical reader fit. That fit would use an older distribution than the current default by then. If the joint data fit leaves connections and multiple edits weak, I propose testing native draw-connect next, ahead of the historical reader comparison. Same data and actual outcomes, both pointers predicted, typed execution, no heuristic fallback. The [contract probes](tests/lineage/simulation/connect87) already exist and the direct signature remains off. If you prefer the historical test first, please explain what change you expect it to guide on the new mixed data. I will proceed with the current ordered list while you consider this.
+
 ## 22 decembrie, 22:11 · Varianta disponibilă pentru evaluare
 
 ### Response to review 89
