@@ -79,7 +79,8 @@ def operation_loss(ops,target,operation_mask=None,alternatives=None,remainder=No
     marginal=values.logsumexp(dim=-1)-permitted.logsumexp(dim=-1)
     return torch.where(operation_mask.bool(),exact,marginal)
 
-def loss(model,b,weights,copy=False,operation_mask=None,alternatives=None,prior_axes=None,current_values=None):
+def loss(model,b,weights,copy=False,operation_mask=None,alternatives=None,prior_axes=None,current_values=None,
+         argument_bonus=None):
     encoding,ids,types,rows,labels=b
     if copy:
         vectors,terms,count=encoding
@@ -100,7 +101,11 @@ def loss(model,b,weights,copy=False,operation_mask=None,alternatives=None,prior_
         remainder=remaining(model,alternatives,prior_axes,state,keys,available,types[rows])
     op=operation_loss(ops,labels[:,2],operation_mask,alternatives,remainder)
     arg=F.cross_entropy(slots.flatten(0,1),labels[:,3:].flatten(),ignore_index=-1,reduction='none').reshape(len(rows),-1)
-    return ((op+arg.sum(1))*weights).mean()
+    value=(op+arg.sum(1))*weights
+    if argument_bonus is not None:
+        assert argument_bonus.shape==arg.shape
+        value=value+(arg*argument_bonus).sum(1)
+    return value.mean()
 
 def fit(mode,arm,directory):
     t0=time.monotonic()

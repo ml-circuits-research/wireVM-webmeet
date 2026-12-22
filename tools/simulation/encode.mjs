@@ -101,10 +101,11 @@ if(tableSize){
   assert.deepEqual(Array.from(ids).sort(),Array.from({length:tableSize},(_,i)=>'table-'+String(i+1).padStart(3,'0')))
 }
 const complete=sessions.flatMap(s=>s.turns.map(t=>agreed&&t.complete===true))
+const askedAxes=corpus==='target'?sessions.flatMap(s=>s.turns.map(t=>'axis.'+t.open.axis)):undefined
 const pairedReturn=returning?await (await import('./return.mjs')).returnTraining(runtime,sessions,index,complete,corpus):null
 const interrupted=interleaved?await (await import('./interleaved/replay.mjs'))
   .prepare(runtime,sessions.slice(scheduledCount),corpus):null
-console.log(JSON.stringify({...codec.header,index,complete,tableShas,
+console.log(JSON.stringify({...codec.header,index,complete,tableShas,askedAxes,
   interruptDigest:interrupted?.digest,interruptionCount:interrupted?.count,returnDigest:pairedReturn?.checksum,definitionRoles:base.definitionRoles?.(),historyRoles:base.historyRoles,openType:base.lib.config.classes.indexOf('profile.open-reading')}))
 async function one(active,state,syntax,calls,stored){
   const tx=request(active,state,sentences(syntax)),targets=[]

@@ -16,11 +16,12 @@ TABLE_SIZES.update(dict.fromkeys(INTERLEAVED,16))
 TABLES=set(TABLE_SIZES)
 ARGUMENTS={'previous','constant'}
 INPUTS={'values','pointer'}
+BALANCE={'allscore','askedscore'}
 RETURNS={'before','after'}
 PAIRED=INTERLEAVED|{'repeated','pending','repeated8','pending8'}
 DEFINITIONS={'defnone','defasked','defall'}
 HISTORIES={'uniform','distinct'}
-MARGINAL=TABLES|PAIRED|DEFINITIONS|HISTORIES|RETURNS|INPUTS|ARGUMENTS|{'target'}
+MARGINAL=TABLES|PAIRED|DEFINITIONS|HISTORIES|RETURNS|INPUTS|ARGUMENTS|BALANCE|{'target'}
 def supervision(calls,complete=False):
     # The call that follows the last supported observation is an unknown
     # boundary. No silence label is inferred from a missing annotation.
@@ -50,7 +51,7 @@ def load(mode,corpus):
     memory=[]
     arm=corpus if corpus in DEFINITIONS|HISTORIES else 'frozen'
     current=[] if corpus in INPUTS else None
-    replay='target' if corpus in ARGUMENTS|INPUTS else 'tables8' if corpus in BOUNDARY else corpus
+    replay='target' if corpus in ARGUMENTS|INPUTS|BALANCE else 'tables8' if corpus in BOUNDARY else corpus
     with subprocess.Popen(['node',Path(__file__).with_name('encode.mjs'),mode,arm,replay,'values' if current is not None else ''],
                          stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True) as child:
         header=read(child)
@@ -69,6 +70,9 @@ def load(mode,corpus):
         menu['historyRoles']=header['historyRoles']
         assert len(menu['historyRoles'])==2
     calls=[row for g in groups for row in g]
+    if corpus in BALANCE:
+        from score_balance import score_masks
+        arrays['scoreMasks']=score_masks(calls,header['askedAxes'],menu,arrays['gold'])
     if corpus in RETURNS:
         assert len(calls)==1020 and len(groups)==204
         arrays['returnDigest']=header['returnDigest']
@@ -188,6 +192,11 @@ def fit(mode,corpus,context,folder,prepared,*,initialization=731):
             prior=unused_axes.prefixes(menu,arrays['gold'],ids,mask)
             assert 0<len(prior)<=params['marginalizedOperations']
             params['withEarlierAxes']=len(prior)
+    bonus=None
+    if corpus in BALANCE:
+        from score_balance import coefficients
+        weights,bonus,details=coefficients(corpus,arrays['gold'],weights,arrays['scoreMasks'],turns)
+        params.update(details)
     print(name,params,flush=True)
     trainable=[p for p in model.parameters() if p.requires_grad]
     current=None
@@ -227,6 +236,7 @@ def fit(mode,corpus,context,folder,prepared,*,initialization=731):
                     value=loss(model,batch,torch.as_tensor(weights[off],device='cuda'),
                                operation_mask=torch.as_tensor(mask[off],device='cuda'),alternatives=alternatives,
                                current_values=current[sub] if current is not None else None,
+                               argument_bonus=torch.as_tensor(bonus[off],device='cuda') if bonus is not None else None,
                                prior_axes=unused_axes.select(prior,off) if prior is not None else None)
                 if not torch.isfinite(value):raise RuntimeError('Nonfinite training loss')
                 (value if len(off)==mass else value*(len(off)/mass)).backward()
