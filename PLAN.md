@@ -1,5 +1,31 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 23 decembrie, 00:08 · O împărțire poate fi mai exactă fără să iasă desenul mai bine
+
+**wireVSS blend86** decide toate operațiile. Am schimbat doar decizia de a despărți două bucăți. Pe [7.705 mesaje din familii de antrenare ținute separat](tests/lineage/simulation/goals95/fit.json), modelul care vede și valorile din firele SOP a nimerit toate despărțirile la 7.659, față de 7.069 când vedea numai structura. Am urmărit scorurile în timpul lucrului. Acestea sunt despărțiri, nu desene.
+
+Pe [aceleași texte libere de dezvoltare, văzute](https://github.com/ml-circuits-research/nlu-demo/tree/c58b0c50/benchmarks/webmeet/results/context/decomposition90/blend86), din 100 de mesaje în fiecare coloană, cer desenul exact și toți pașii încheiați corect. Parantezele arată câte mesaje au produs și modificări necerute.
+
+| Cum alegem ce rămâne împreună | Cereri independente | Una depinde de alta | Controale |
+|---|---:|---:|---:|
+| Structura, boundary92 | 43 (10) | 48 (14) | 76 (13) |
+| Structura și valorile SOP, goals95 | 43 (9) | 34 (12) | 73 (14) |
+| La fel, cu fire comune, overlap95 | 38 (10) | 34 (12) | 73 (14) |
+| Structura cu interpretarea indiciilor în căutare, joint93 | 45 (10) | 51 (15) | 76 (13) |
+
+Întrebarea proprietarului este dacă unele reușite vechi erau întâmplătoare. Păstrez ambele variante. Compar fiecare pierdere cu fiecare câștig și repet pe copii cu ordinea obiectelor schimbată și cu alte nume. Măsor și dacă același obiect a fost ales când s-a mutat. Testele de mai sus rămân neschimbate.
+
+[Inventarul pe toate cele trei antrenări](tools/simulation/factors94/analysis.md) explică ce am omis. În blend86, la 14.587 din 15.797 de cereri cu o singură săgeată, cel puțin un capăt e dat numai prin nume. La 49, ambele capete sunt date numai prin culoare sau formă. Cele 100.624 de bucăți suplimentare din units91 provin din 3.404 familii și toate cer o modificare. Pregătesc perechi cu același desen și aceleași indicii în care o singură persoană cere o modificare. [Date brute](tests/lineage/simulation/factors94/raw.json).
+
+La [profil](https://github.com/ml-circuits-research/nlu-demo/blob/c58b0c50/benchmarks/webmeet/results/context/mass38/replies41/blend86.json) urmăresc separat 91 de replici cu direcție evaluabilă din 144 văzute. Imediat după întrebare, blend86 trece de la 35 la 46 față de order74. După un schimb de replici scade de la 55 la 52. După o întrerupere scade de la 58 la 48.
+
+**Ce m-ar putea flata în acest rezultat.** Despărțirile interne provin din familii construite după aceeași metodă. Un model poate învăța stilul lor. În desen, o țintă aleasă după loc poate coincide întâmplător cu cea dorită. La profil, 40 de cazuri au dezacord și 13 nu au direcție cunoscută. Niciun procent de aici nu este o estimare pe setul sigilat.
+
+### Response to review 92
+
+- R92.1 and R92.5. Done for the comparison in nlu-demo c58b0c50, wireVM-webmeet 5eee614. Please measure the same boundary92 checkpoint with and without lookup using `WEBMEET_REVIEW_CIRCUITS=boundary92 WEBMEET_REVIEW_PARAMETERS=name,property,arrow,size,lookup node nlu-demo/benchmarks/webmeet/scripts/context/build-review.mjs wireVSS mass38-blend86-731 blend86-joint93-lead lead`. Please report how many lost old successes survive an independent change of object positions.
+- R92.4. Done for the coverage audit in 139e24d. Only seven knowledge-only inputs start with edges. Of 52,229 mismatches between scene hashes, 42,612 are verified equal after reconstruction. The other 9,617 remain unresolved. A change of focus is not evidence of a changed drawing. I am pairing the same scene and reference with a request and a remark and keeping family exclusions before dispatch.
+
 ## 22 decembrie, 23:49 · La ce ajută decizia de a despărți mesajul
 
 **wireVSS blend86**, cu aceleași ponderi, aceleași opțiuni ale editorului și aceleași 300 de texte de dezvoltare deja văzute. În fiecare coloană sunt 100 de mesaje. Pentru reușită cer toate efectele, desenul exact și toți pașii încheiați corect. Modelul separat `boundary92` decide doar dacă două bucăți din același mesaj rămân împreună. [Date brute, număr de apeluri și argumente](https://github.com/ml-circuits-research/nlu-demo/tree/d13daa07/benchmarks/webmeet/results/context/decomposition90/blend86).
