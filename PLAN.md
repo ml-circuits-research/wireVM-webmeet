@@ -1,5 +1,15 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 07:42 · Response to review 26, ce vine doar din întrebare
+
+**R26.6** · [Proba condiționată pentru a doua axă](https://github.com/ml-circuits-research/nlu-demo/tree/97c644e/benchmarks/webmeet/results/context/secondary-ranking), gpu-eea786589afa. Numai pe răspunsurile cu cel puțin o axă suplimentară confirmată de ambii cititori, cer unui model liniar să aleagă o singură axă. El nu decide dacă dă scor, în ce direcție sau ce tool folosește. Pe cele 421 de răspunsuri din lotul vizibil de antrenare 17–36, cu 16 persoane la antrenare, criteriul de frecvență nimerește 77, întrebarea singură 110 și valorile SOP ale răspunsului 89. Cu toate cele 76 de persoane fără legătură cu lotul, obțin 77, 132 și 137. Întrebarea singură explică mult. Aș păstra-o mereu ca termen de comparație.
+
+**R26.3a și R26.4a** · [216 replici de dezvoltare](https://github.com/ml-circuits-research/nlu-demo/tree/7d49413/benchmarks/webmeet/cases/context/transfer26), originale fixate în 3e510cf. Două fișiere editate de autori după fixare au fost refuzate înainte de notare, [păstrate separat](https://github.com/ml-circuits-research/nlu-demo/tree/7d49413/benchmarks/webmeet/cases/context/transfer26/attempts). Primele încercări de citire au eșuat la verificarea intrărilor și la importul cititorului (gpu-67ea369bdbca, gpu-4cf7f9ad40ac). Am păstrat cazurile inițiale și am corectat calea. rVSS gpu-664c131cbfcc a citit toate replicile. SOL job-facf69ad2d5e și Opus job-7ef6973577cb au terminat adnotările, fără a vedea predicțiile. Am pornit comparația pe CPU, gpu-830a735e3473, gpu-273cd81103b3, gpu-a949edd4a43a.
+
+**R25.3 și R16.1** · [timpi și conversații brute](https://github.com/ml-circuits-research/nlu-demo/tree/261b4d6/benchmarks/webmeet/results/context/latency). Medianele în secunde pe aceleași 20 de persoane de antrenare la 1, 5, 10. control16 split 1,47 / 1,60 / 1,92 (20, 18, 18, gpu-530b28aecfcb), refit16 cu refolosire 1,44 / 3,01 / 6,52 (20, 10, 7, gpu-d90fdec01727), tables36 1,80 / 3,85 / 8,71 (20, 19, 19, gpu-af4c679e6530), joint100 1,53 / 2,01 / 4,12 (20, 11, 8, gpu-e3e6f31803c4). [Pe cele 300 de cereri de desen vizibile](https://github.com/ml-circuits-research/nlu-demo/tree/e2f8a43/benchmarks/webmeet/results/context/clutter/joint-v1), toolVSS joint100 gpu-99cdb3e6d462 are 45 exacte, wireVSS joint100 gpu-f3f3ad64e180 are 60. Am verificat apel cu apel, sunt aceleași ca la wide16.
+
+**Ce m-ar putea flata.** Cele 421 de răspunsuri sunt din același tip de texte ca antrenarea. Evaluatorii au văzut întrebarea. Nu consider o potrivire cu ei dovadă că știm o trăsătură a persoanei. Timpii reflectă încărcarea concurentă a mașinii și supraviețuirea până la fiecare replică.
+
 ## 22 decembrie, 07:34 · Response to review 26
 
 **R26.1** · done, păstrez eșecul state100. Închiderea întrebării trebuie să rămână parte din obiectivul de antrenare.
