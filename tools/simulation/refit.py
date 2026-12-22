@@ -141,6 +141,22 @@ def optimize(values, scores, keys, labels):
     return vocab, weights.detach().float(), fitted, stats
 
 
+def frozen_roles(batches, roles):
+    """Match models/common/propagation.mjs when a later reading has a new edge role."""
+    lookup = {r:i+1 for i,r in enumerate(roles)}
+    assert len(lookup)==len(roles)
+    old = batches.roles
+    mapping = np.array([0]+[lookup.get(r,0) for r in old],dtype=np.int32)
+    unknown = [r for r in old if r not in lookup]
+    for i,r in enumerate(old,1):
+        assert (int(mapping[i])==0) if r in unknown else (roles[mapping[i]-1]==r)
+    source = batches.edges[:,1]
+    assert np.all((source>0)&(source<=len(old)))
+    batches.edges[:,1] = mapping[source]
+    batches.roles = list(roles)
+    return dict(codes=unknown,edges=int(np.count_nonzero(batches.edges[:,1]==0)))
+
+
 def fit(mode, endpoint=16):
     torch.set_num_threads(1)
     torch.set_num_interop_threads(1)
@@ -157,7 +173,11 @@ def fit(mode, endpoint=16):
     assert digest(source) == json.loads(source.with_suffix(".json").read_bytes())["sha256"]
     menu, arrays, turns, values, positions, hashes = training(mode,params,endpoint)
     batches = Batches(menu,arrays,"cpu",1)
+    missing = frozen_roles(batches,info["roles"])
+    assert endpoint==100 or not missing["codes"]
+    print("Unknown edge roles mapped to the archived fallback",missing,flush=True)
     model = load_policy(dict(menu,context=suffix),batches,info,state).eval()
+    assert all(torch.equal(model.state_dict()[k],v) for k,v in state.items())
     assert batches.roles == info["roles"]
     model.requires_grad_(False)
     model.enable_input_projection(menu["bins"],"pointer")
@@ -184,6 +204,8 @@ def fit(mode, endpoint=16):
                 interruptDigest=params["interruptDigest"],inputProjection="pointer",frozen=True,
                 approved=len(turns),inputSHA=sha256(json.dumps(values).encode()).hexdigest(),
                 targetsSHA=sha256(arrays["gold"].tobytes()).hexdigest(),torch=torch.__version__)
+    if missing["codes"]:
+        meta["unseenTrainingRoles"] = missing
     pack_weights(out,model.state_dict(),dict(mode=mode,variant="twice",roles=batches.roles,context=suffix,
                  dataset=menu["dataset"],simulation=meta,inputProjection="pointer"))
     _, restored = unpack(out)
