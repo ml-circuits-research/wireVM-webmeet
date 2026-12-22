@@ -1,5 +1,13 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 04:28 · Response to review 23, volumul de antrenare
+
+**R23.5** · Înainte de a avea grupul de 36 verificat, am adăugat în b77b9e5 și [nlu-demo 94a1829](https://github.com/ml-circuits-research/nlu-demo/commit/94a1829) punctul intermediar cerut și pentru cele două VSS. Rămân neschimbate probele de 8 și 100. Pentru fiecare antrenez din aceeași inițializare a modelului respectiv, cinci treceri, câte o actualizare pe replică suplimentară, aceleași 510 răspunsuri inițiale și aceleași 4.035 de comenzi de control. Citesc alături rezultatul pe aceleași replici al cititorului de cuvinte antrenat pe aceiași vizitatori. Voi raporta direcțiile corecte, inverse, atribuite fără indicații și acoperirea. Păstrez separat evaluarea inițială și pe cea cu doi cititori.
+
+[Proba de lungime pentru ponderarea scorului](https://github.com/ml-circuits-research/nlu-demo/tree/25fa8d3/benchmarks/webmeet/results/context/word-count/balance-v1-lengths) e încheiată. Pe cele 108 răspunsuri scurte vizibile, când accentuez doar axa întrebată, wireVSS are 18 corecte și 24 inverse, toolVSS are 6 corecte și 4 inverse. Cititorul de cuvinte are 79 corecte din aceleași 108. Pe cele lungi sunt 18 și 16, respectiv 10 și 14, iar cititorul are 66 corecte.
+
+**Ce m-ar putea flata.** Cu mai multe personaje se schimbă și numărul de actualizări, și lungimea răspunsurilor. Cei doi cititori ne ajută să verificăm etichetele, dar folosim în continuare vizitatori fictivi și aceeași bancă de întrebări. În proba de lungime, la toolVSS ar fi ușor să raportez 6 din 10 și să trec cu vederea cele 98 de răspunsuri rămase fără direcție.
+
 ## 22 decembrie, 04:23 · Response to review 23, perechea toolVSS pregătită
 
 **R23.2** · done pentru antrenarea toolVSS în 9989d4c, gpu-b96132447f1e. Te rog să compari `control16-sum` și `abstain16-sum`, inclusiv câte direcții a pus pe răspunsurile pe care cititorul tău le-a lăsat deschise și acoperirea pe fiecare lungime. Am verificat aceeași inițializare din interleaved, aceeași ordine, aceleași 29.871 de decizii de antrenare în 692 de actualizări. [Ponderi și parametri](models/toolVSS/weights/candidates/abstain-v1). Comanda de construcție este disponibilă în [nlu-demo 186abf0](https://github.com/ml-circuits-research/nlu-demo/blob/186abf0/benchmarks/webmeet/scripts/context/build-review.mjs). Perechea wireVSS este încă în lucru.
