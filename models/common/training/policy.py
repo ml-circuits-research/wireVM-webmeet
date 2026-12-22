@@ -62,9 +62,21 @@ class EditorPolicy(nn.Module):
         constants=table[1:self.constants+1].expand(len(batch),-1,-1)
         x=propagate(torch.cat((constants,table[ids[batch]]),dim=1),graph,self.messages,self.passes)
         rep=x[:,self.constants:]
-        features,wires=self.represent(rep)
+        if hasattr(self,'address_codes'):
+            # Only the arguments can address the world. Causal reads start at
+            # the first input, irrespective of the size of the output table.
+            skip=self.address_counts[:,None]
+            col=torch.arange(rep.shape[1],device=rep.device)
+            row=torch.arange(len(rep),device=rep.device)[:,None]
+            content=rep[row,(col+skip).clamp_max(rep.shape[1]-1)]
+            features,states=self.represent(content)
+            wires=torch.where((col<skip)[:,:,None],self.address_codes[col],states[row,(col-skip).clamp_min(0)])
+            steps_in_sequence=steps-skip[:,0]
+        else:
+            features,wires=self.represent(rep)
+            steps_in_sequence=steps
         rows=torch.arange(len(steps),device=rep.device)
-        state=features[rows,steps]
+        state=features[rows,steps_in_sequence]
         if hasattr(self,'current'):
             pooled=self.current(current_values).sum(1)[batch]
             if self.input_projection=='values':

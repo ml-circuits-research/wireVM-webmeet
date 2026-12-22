@@ -2,7 +2,7 @@
 // Each architecture supplies its own state update for a sequence of wires.
 import {argumentWidth} from '../../wireVMTools/common/policy-contract.mjs'
 import {request} from '../../wireVMTools/common/inference.mjs'
-import {encodeCircuit,constantFeatures,bundle} from './encoder.mjs'
+import {encodeCircuit,constantFeatures,bundle,atomBytes} from './encoder.mjs'
 import {unpack} from './archive.mjs'
 import {messages} from './propagation.mjs'
 import {space} from './space.mjs'
@@ -70,6 +70,17 @@ async function network(files,wasm,config,architecture,{trace,alpha,reusePrefix,p
     throw Error('Incorrect current input gain shape')
   const gains=gain&&new Float32Array(body,gain.offset,gain.shape[0])
   if(gains&&!gains.every(Number.isFinite))throw Error('Invalid current input gain')
+  const outputAddresses=files.get('manifest.json').simulation?.outputAddresses
+  if(outputAddresses&&outputAddresses!=='ordinal-v1')throw Error('Unknown address contract')
+  const addressKeys=[]
+  function ordinalKey(i){
+    if(!addressKeys[i]){
+      const code=atomBytes(i+1,width)
+      const values=Float32Array.from({length:width},(_,j)=>((code[j>>3]>>>(j&7))&1)*2-1)
+      addressKeys[i]=mat('keys',values)
+    }
+    return addressKeys[i]
+  }
   const beginSequence=architecture(math,{alpha,context,reusePrefix})
   const cache=new Map()
   const alternate=!!tensors['profile_words.weight']
@@ -149,7 +160,7 @@ async function network(files,wasm,config,architecture,{trace,alpha,reusePrefix,p
         if(advance.truncate){
           step=previousCount===rep.worldCount?unchangedPrefix(lastDelta,delta,items.length,
             Math.min(step,rep.features.length-1)):0
-          advance.truncate(step)
+          advance.truncate(outputAddresses?Math.max(0,step-rep.worldCount):step)
           lastDelta=delta
           previousCount=rep.worldCount
         }else{
@@ -160,11 +171,14 @@ async function network(files,wasm,config,architecture,{trace,alpha,reusePrefix,p
         for(let i=0;i<items.length;i++)keys[i]=delta.has(i)?mat('keys',add(input[i].x.slice(),delta.get(i))):fixed[i]
       }
       if(times){times.propagated=performance.now();times.reused=step}
+      // Anonymous argument keys never enter the policy sequence or its position count.
+      const skip=outputAddresses?rep.worldCount:0
+      for(;step<skip;step++)keys.push(ordinalKey(step))
       for(;step<rep.features.length;step++){
         const at=items.length+step
         let x=input[at].x.slice()
         if(delta?.has(at))add(x,delta.get(at))
-        state=advance(x,step,rep.worldCount)
+        state=advance(x,step-skip,rep.worldCount-skip)
         keys.push(mat('keys',x))
       }
       if(times)times.layers=performance.now()

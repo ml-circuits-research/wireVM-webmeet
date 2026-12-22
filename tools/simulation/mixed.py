@@ -149,6 +149,12 @@ def fit(mode,corpus,context,folder,prepared,*,initialization=731,experiment=None
         info['roles']=info['roles']+sorted(set(experiment['roles']).difference(info['roles']))
     factory=MemoryWireVSS if context in ('split','relative') else None
     model=load_policy(menu,batches,info,state,factory).cuda()
+    if experiment and experiment['condition'] in ('input2','input3'):
+        # The JS encoder already supplies stable bipolar vectors for ordinals.
+        program="import {atomBytes} from './models/common/encoder.mjs';for(let i=1;i<="+str(menu['positions'])+";i++)process.stdout.write(atomBytes(i,192))"
+        buf=subprocess.check_output(['node','--input-type=module','-e',program],cwd=ROOT)
+        bits=np.unpackbits(np.frombuffer(buf,dtype=np.uint8),bitorder='little').reshape(menu['positions'],192)
+        model.address_codes=torch.tensor(2.*bits-1.,dtype=torch.float32,device='cuda')
     for part in [model.words,model.lexical]:part.requires_grad_(False)
     params=dict(arm='frozen',source=digest(source),menu=menu['dataset'],seed=731,lr=.00015,passes=5,
                 corpus=corpus,context=context,interviewTurns=turns,totalTurns=len(batches.lens),
@@ -158,6 +164,7 @@ def fit(mode,corpus,context,folder,prepared,*,initialization=731,experiment=None
         for key,v in sorted(model.state_dict().items()):
             h.update(key.encode())
             h.update(v.cpu().numpy().tobytes())
+        if hasattr(model,'address_codes'):params.update(outputAddresses='ordinal-v1')
         params.update(inputCondition=experiment['condition'],init=h.hexdigest(),trace=experiment['trace'])
     if corpus in MARGINAL or corpus in ('agreed','complete'):
         source_dir=ROOT.parent/'sop-llm-dataset/datasets/common/simulation/batches/consensus-v1'
@@ -237,6 +244,8 @@ def fit(mode,corpus,context,folder,prepared,*,initialization=731,experiment=None
                 sub=idx[begin:begin+width]
                 off=np.concatenate([np.arange(batches.before[j],batches.before[j]+batches.actions[j]) for j in sub])
                 batch=batches.batch(sub)
+                if hasattr(model,'address_codes'):
+                    model.address_counts=torch.as_tensor(memory[sub],device='cuda')[batch[3]]
                 if factory:
                     model.world_lengths=torch.as_tensor(memory[sub],device='cuda')[batch[3]]
                     model.shared_prefix=int(memory[sub].min())

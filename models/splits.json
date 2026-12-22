@@ -8,6 +8,7 @@
     "manifest": "sop-llm-dataset/datasets/common/simulation/manifest.json",
     "assignment": "Inherit the training visitor before any derivation. Disjoint development authors and visitors. No sealed data.",
     "simulation-v1": ["profile-v1"],
+    "exchanges-v1": {"split":"train","inherits":["consensus-v1","tables-v1-008","tables-v1-016"],"controls":"tests/lineage/simulation/exposure22.json","interruptions":"tests/lineage/simulation/interleaved/interleaved.jsonl","ledger":"sop-llm-dataset/datasets/common/simulation/batches/exchanges-v1/turns.jsonl.gz","rawSha256":"a00caed6645efc229b9c2a85816781cbd273c312f8253416113ec374ed5aba33"},
     "excluded": {"mixed-v1": "assembled", "mixed-v2": "assembled", "live-v1": "incomplete pole references", "live-v3": "no completed interviews"},
     "mixedTraining": {"include": ["profile-v1", "live-v2"], "requireCompleted": true, "excludeRejectedPrefixes": true},
     "consensus": {"include": ["consensus-v1"], "inherits": "profile-v1", "originalsAdded": false, "labelSource": "annotations/profile-v1", "split": "train"},
