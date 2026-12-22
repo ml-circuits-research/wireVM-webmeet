@@ -2,6 +2,7 @@
 // Only the selected VSS policy chooses an operation, pointer or STOP.
 import {connect,connectionProfile,connectionHost} from '../diagram/connection-menu.mjs'
 import {endpointProfile,endpointMenu,endpointDigest} from '../diagram/endpoint-menu.mjs'
+import {targetProfile,targetMenu,targetDigest} from '../diagram/target-menu.mjs'
 import {interviewTools} from './interview.mjs'
 import {compileMenu,argumentWidth} from '../common/policy-contract.mjs'
 import {compileState,validateWire} from '../common/sop-world-instance.mjs'
@@ -78,6 +79,12 @@ export async function interviewPolicy(runtime,settings,{available=settings.bank,
     profile=endpointProfile(profile)
     lib={...lib,profile:endpointProfile(lib.profile)}
   }
+  if(host.targetHints){
+    require(!host.connectHints&&!host.endpointHints,'Select one reference contract')
+    config=targetMenu(config)
+    profile=targetProfile(profile)
+    lib={...lib,profile:targetProfile(lib.profile)}
+  }
   const questions=questionReadings(runtime,settings)
   const catalog=new Set(config.public.map(w=>w.id))
   // At least a call wire and a decision are added per step. The visible window
@@ -91,6 +98,7 @@ export async function interviewPolicy(runtime,settings,{available=settings.bank,
     public:config.public,classes:config.classes,domain:config.domain,positions,workingWires:config.workingWires,
     limit:config.limit,state:settings.state,context:settings.context,questions:settings.questions}
   if(host.endpointHints)Object.assign(contract,{endpointDigest,currentSlots:config.currentSlots})
+  if(host.targetHints)Object.assign(contract,{targetDigest,currentSlots:config.currentSlots})
   config.dataset=await digest(contract)
   const active={...host,limit:config.limit,workingWires:config.workingWires,positions}
   const owner=t=>tools.operations.includes(t)?'profiling':registry.owner(t)

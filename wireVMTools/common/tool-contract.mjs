@@ -5,9 +5,10 @@ import connection from '../diagram/connection-contract.mjs'
 import {connect,connectionProfile} from '../diagram/connection-menu.mjs'
 
 import {endpointProfile} from '../diagram/endpoint-menu.mjs'
+import {targetProfile,targetOperations} from '../diagram/target-menu.mjs'
 
 const {profile,effects,host}=declarations
-let endpoints
+let endpoints,targets
 const expected=Object.keys(effects).filter(t=>!host.includes(t)).sort()
 const extended={profile:connectionProfile(profile),effects:{...effects,[connect]:connection.effect}}
 
@@ -50,11 +51,15 @@ export function checkLinks(wires,mem){
   }
 }
 
-export function checkEffect(wires,mem,writes=[],endpointHints=false){
+export function checkEffect(wires,mem,writes=[],endpointHints=false,targetHints=false){
   let table=wires[0]?.type===connect?extended:declarations
   if(endpointHints&&wires[0]?.type==='tool.draw-arrow'){
     endpoints??={profile:endpointProfile(profile),effects}
     table=endpoints
+  }
+  if(targetHints&&targetOperations.includes(wires[0]?.type)){
+    targets??={profile:targetProfile(profile),effects}
+    table=targets
   }
   return checkDeclaredEffect(table,wires,mem,writes)
 }

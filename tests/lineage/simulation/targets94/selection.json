@@ -1,0 +1,2354 @@
+{
+  "source": "919eae928db8458a9fb69a3babed7e6396d143c3b5c7f9bc1136b65fa2b05a46",
+  "inventory": "268d60f1b00da6e40e13bcf48bfc731ba9ce5f77afd271ced92159cdbb5f24ab",
+  "menu": "dcf9aa0f163d46946437f9138a52f52a9597503284c7c88c41b9e48401b79ec6",
+  "targetMenu": "fa2d2e4cd6d28e5b1bceb7b2d584f57adffe64fb4ad1694d8661f7ac5cd68952",
+  "targetDigest": "38d00bbe61060b6131e8babce7b33df6a77e941143b39443aa5c4c3125e81bbd",
+  "reader": {
+    "model": "23342f01014c631b3e9fc6275711ea44344f70e47f6b5e6bf7aa76facdc66f1c",
+    "bundle": "0ebcc5f74057f06b59b13b179a419dd2e52aab478b070652a4f1ce0e428cd93e"
+  },
+  "implementation": {
+    "tools/simulation/targets94/declarations.mjs": "67a862904aaa50ea038324c44d7e61081f37f0d79b7e5ee9f2d614f4d7756bd2",
+    "tools/simulation/targets94/menu.mjs": "b0075d47e9e9acb4045aead4c30ab29f4657b034243c2495a6263ece75c1c047",
+    "tools/simulation/targets94/relabel.mjs": "d76fe208f4e3fc2465dbadbabf25c102ff204a8888acda272d1d2b15ca367a94",
+    "tools/simulation/targets94/contract.py": "4b6eb814e42290b4a25b535f4fce9b10a9681fd5e13da6c080184fd7490503fb",
+    "tools/simulation/targets94/product.py": "27d14ae2ff2f60c5d5ed4f79c284c7968432da6bd568bbea60799e330f709096",
+    "tools/simulation/targets94/repack.py": "e53b85e5eb95a3643f90b3c6e9cfff17aa7f4ebcb8c69bac76ee0f94e6a94586",
+    "tools/simulation/fit31/prepare.py": "e710d34f91116ccf943c013895287ebd5085744d0a66126b114c8770ea6b0cf0",
+    "tools/simulation/fit31/encode.mjs": "c69a3b727855bdb5ff291d0ba7f43c2e0e4ec4ad9cd2e233b172045811c095bb",
+    "tools/simulation/endpoints91/repack.py": "72533a086e9ae0f11ca057835c99fd4e6f43d6b1c0b655320127630cf11279d0",
+    "tools/simulation/endpoints91/endpoint_product.py": "d5c193a5c71f78a5a4b3f266ea844bab20dfb83a73c2ae958f071401d9833de1",
+    "tools/simulation/endpoints91/contract.py": "53ad79c00cdc36bdf68d34a9886482cb0636fc4c5f9d41dba972468f5cbaf0c3",
+    "tools/simulation/contrasts74/reader.mjs": "2b14f35bd1b44efe6c10a843446bf2d1015da9678c77681829d1c8306ff549a9",
+    "tools/context/encode.mjs": "cfcd5bfa0856507aa6545795034fff3ddc08e2a50b81c9cec4265493ce5e4216",
+    "tools/context/fit.py": "81de8de78ff107afdb53045c7567c79103f0c5f8f3a23b2c6be148668a7c517e",
+    "models/common/encoder.mjs": "c5df834b165f8c8b4458354b643bcc1e71028bd52b6e29e0c6b23466d1b94351",
+    "wireVMTools/common/policy-contract.mjs": "bf9a8afbe9c7d39daadc76c5e57f4d6fe6ce0dd7534d26e61c632c0b154950c9",
+    "wireVMTools/diagram/target-menu.mjs": "2fbefc1672aa359b7fe45e6d5bc078417d045385ebc3a06957d35216aace4d7c",
+    "wireVMTools/diagram/draw.mjs": "8044166901777f58a0d32766b011686187247ac4f6ca234233eaea91699fd5ae",
+    "wireVMTools/profiling/sequence.mjs": "5fba901b8c11845d738f1cf1433b6a702622743c9522bdd46b5c7d146e7c21fd",
+    "wireVMTools/diagram/parameters/anaphora.mjs": "577522b0f10d4eec4243f582063bd57e98f9cd0ce55aa69ff4a2a9f273dc7e90",
+    "wireVMTools/diagram/parameters/arrow.mjs": "7d382eca4fd6c94a6951a3d835f88cf574ff98be2bce90aecd3a812fec8a1985",
+    "wireVMTools/diagram/parameters/book.mjs": "02d461cbd096569f884a544590c4521c989e0cb06d75a1346a2de0269bc0824c",
+    "wireVMTools/diagram/parameters/connect.mjs": "3848023a8c7bdd366d4b998103ac1425fa3c515ef9298a6068855f4eccb6c374",
+    "wireVMTools/diagram/parameters/index.mjs": "b113e6b72576f15d699b49c1faa2bb477eda35e60f010fb0055db03d1ce05df6",
+    "wireVMTools/diagram/parameters/label.mjs": "6b41842c862fa7f9cbed59604383dc2d6f146a84ab27d25ad1eaa2c990d38e4f",
+    "wireVMTools/diagram/parameters/name.mjs": "2b6c6d4e1cfaace415015457661cce3b644fe3ec4e02301d8b3b58d99a83c64e",
+    "wireVMTools/diagram/parameters/property.mjs": "bc715e026a0e37c2421f744caf3eec7b3e70972a734fb47683430f6ca604ec7d",
+    "wireVMTools/diagram/parameters/references.mjs": "3f4b73ad95d70a9964ed41070d502b8f9008f7eb92ee6d64ec6d5a876e3f907f",
+    "wireVMTools/diagram/parameters/scope.mjs": "33ccb379ebe70def12d63e53cdcdbc1872886f09dbd5b980c5c23e205b0c345d",
+    "wireVMTools/diagram/parameters/size.mjs": "48f2cd938aa337621e79255fc6b275e99515b9b5f8f64f330613ce5ff58e81ad",
+    "wireVMTools/diagram/parameters/target.mjs": "6311ab5c779f0f21f588a0a8c9b2040c37806b499197427c80a479fb20de3c54"
+  },
+  "packs": {
+    "trunk59/s1/bound54-exchanges-v1": {
+      "rows": 9150,
+      "header": "7f5dad8efac9012bb5965edc04b3744ae7e893489eedca8f74d22cb670022f33",
+      "selected": false,
+      "gold": "50725ff02203e7ba2715894bb3be156abbd8034131dfa543535c0c5b83dc7e50",
+      "allEdits": {
+        "tool.draw-set": 864,
+        "tool.draw-scale": 177,
+        "tool.draw-rename": 56
+      },
+      "adjacent": {
+        "tool.draw-set": 412,
+        "tool.draw-scale": 162,
+        "tool.draw-rename": 56
+      },
+      "candidateRows": 630,
+      "reason": "Source schedule has no pinned ordered scene"
+    },
+    "trunk59/s1/bound54-stories35-scene": {
+      "rows": 1654,
+      "header": "7ff6daf903dd8ddbb2a757238b697daf8ec7b41260c063574ef43e1e457cc674",
+      "selected": false,
+      "gold": "a846a99d12a604bd2da4b2477ee08bf3010e3e0421d32647f726e8b6ff6ee317",
+      "allEdits": {
+        "tool.draw-set": 1988,
+        "tool.draw-scale": 432,
+        "tool.draw-rename": 288
+      },
+      "adjacent": {
+        "tool.draw-set": 883,
+        "tool.draw-scale": 108,
+        "tool.draw-rename": 288
+      },
+      "candidateRows": 1279,
+      "reason": "Source schedule has no pinned ordered scene"
+    },
+    "trunk59/s1/relabel54-mass38-name39-balanced": {
+      "rows": 3201,
+      "header": "fa1cbbe6705f301f104a1b55237c8c8ee416982981cdc36d95a4c85df6871d16",
+      "selected": false,
+      "gold": "cf18d959eb570b685686608efebbace61dc892cf4b4074930e7bfba70285a75a",
+      "allEdits": {
+        "tool.draw-set": 1556,
+        "tool.draw-scale": 768,
+        "tool.draw-rename": 667
+      },
+      "adjacent": {
+        "tool.draw-set": 1556,
+        "tool.draw-scale": 768,
+        "tool.draw-rename": 667
+      },
+      "candidateRows": 2310,
+      "reason": "Source schedule has no pinned ordered scene"
+    },
+    "trunk59/s1/bound54-mass38-drawPlans38": {
+      "rows": 1630,
+      "header": "301141e1288ba80223291cdd63b4dee76144a26d59fc4626c221741b1cf8eefe",
+      "selected": false,
+      "gold": "a4d94c2a55f4f49554176aaa2d9d6a969b0a8853b04fdba7c29606b47ddcdd49",
+      "allEdits": {
+        "tool.draw-set": 723,
+        "tool.draw-scale": 10,
+        "tool.draw-rename": 14
+      },
+      "adjacent": {
+        "tool.draw-set": 723,
+        "tool.draw-scale": 10,
+        "tool.draw-rename": 14
+      },
+      "candidateRows": 747,
+      "reason": "Source schedule has no pinned ordered scene"
+    },
+    "trunk59/s1/mass38-factsPlans38": {
+      "rows": 327,
+      "header": "f9bf81ca3c7a52d0a98064449588b78ba11f5c5a79c27d5aa45bac669aae65d4",
+      "selected": false,
+      "gold": "e21b47eef6498fafafbcdae91b7fbb20639ef93439bd85067e78d1d1f4272f18",
+      "allEdits": {
+        "tool.draw-set": 0,
+        "tool.draw-scale": 0,
+        "tool.draw-rename": 0
+      },
+      "adjacent": {
+        "tool.draw-set": 0,
+        "tool.draw-scale": 0,
+        "tool.draw-rename": 0
+      },
+      "candidateRows": 0
+    },
+    "trunk59/s1/conversationPlans38-knowledge": {
+      "rows": 0,
+      "header": "0b51310b51596847188d0dafa3da34685eba067d8f6bb512bdc47a747de0fdcd",
+      "selected": false,
+      "gold": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "allEdits": {
+        "tool.draw-set": 0,
+        "tool.draw-scale": 0,
+        "tool.draw-rename": 0
+      },
+      "adjacent": {
+        "tool.draw-set": 0,
+        "tool.draw-scale": 0,
+        "tool.draw-rename": 0
+      },
+      "candidateRows": 0
+    },
+    "conversationPlans38/observeFast": {
+      "rows": 1989,
+      "header": "173fb370e13f4898a06865990910b63b7f4348fec122788e6aa9ad13e4dd4b10",
+      "selected": false,
+      "gold": "e8197e01a2a6fff1a509eb4efd10b4d20fe574a6f28a64aa09195ae2944706eb",
+      "allEdits": {
+        "tool.draw-set": 0,
+        "tool.draw-scale": 0,
+        "tool.draw-rename": 0
+      },
+      "adjacent": {
+        "tool.draw-set": 0,
+        "tool.draw-scale": 0,
+        "tool.draw-rename": 0
+      },
+      "candidateRows": 0
+    },
+    "conversationPlans38/infer": {
+      "rows": 2118,
+      "header": "954263e86b6ab97325b9a2e4ee1b35be8c9ddc1163e0a42fd2adf41d31b12858",
+      "selected": false,
+      "gold": "8c39a698104f38bcde0c6102e8ab5a215f303629b9fc36a4bb4b164b382df6f3",
+      "allEdits": {
+        "tool.draw-set": 0,
+        "tool.draw-scale": 0,
+        "tool.draw-rename": 0
+      },
+      "adjacent": {
+        "tool.draw-set": 0,
+        "tool.draw-scale": 0,
+        "tool.draw-rename": 0
+      },
+      "candidateRows": 0
+    },
+    "trunk59/s1/relabel54-conversationPlans38-flows": {
+      "rows": 111,
+      "header": "93318e695912d684a4e40c2cb9da2bc735cf0fd19dfdaa9fbc4d4beff0e5c0fc",
+      "selected": false,
+      "gold": "50b2a1c32d2eb35ed82acd89112f6e091a43d08b8706925d7c3c59d553e2229a",
+      "allEdits": {
+        "tool.draw-set": 7,
+        "tool.draw-scale": 0,
+        "tool.draw-rename": 0
+      },
+      "adjacent": {
+        "tool.draw-set": 7,
+        "tool.draw-scale": 0,
+        "tool.draw-rename": 0
+      },
+      "candidateRows": 7,
+      "reason": "Source schedule has no pinned ordered scene"
+    },
+    "conversationPlans38/supplement": {
+      "rows": 140,
+      "header": "8fabc829b52dd26c2014a78380044e0366b84b9ef0f3c6cd318fa2c385fcb605",
+      "selected": false,
+      "gold": "dcfede97f9d2b7a7f910c3b2d6c004971b86f5dfecaaa4fa6c1a12021da85575",
+      "allEdits": {
+        "tool.draw-set": 0,
+        "tool.draw-scale": 0,
+        "tool.draw-rename": 0
+      },
+      "adjacent": {
+        "tool.draw-set": 0,
+        "tool.draw-scale": 0,
+        "tool.draw-rename": 0
+      },
+      "candidateRows": 0
+    },
+    "trunk59/s1/bound54-mass38-drawFill39": {
+      "rows": 74,
+      "header": "1ba65ad6c87b3fb56cf3a3591a98aa008a98acd25f7d33e379d2db06812b7436",
+      "selected": false,
+      "gold": "805a3753241b132143411c7c5304cac6fd931e02ef9faf8af6280ae0b4d0811d",
+      "allEdits": {
+        "tool.draw-set": 33,
+        "tool.draw-scale": 0,
+        "tool.draw-rename": 1
+      },
+      "adjacent": {
+        "tool.draw-set": 33,
+        "tool.draw-scale": 0,
+        "tool.draw-rename": 1
+      },
+      "candidateRows": 34,
+      "reason": "Source schedule has no pinned ordered scene"
+    },
+    "relabel54/mass38-drawSchema39": {
+      "rows": 58,
+      "header": "32df1a8a57f0dcb53444bc71a25d7fb452feb297c0a367ca92a3c015528e9f21",
+      "selected": false,
+      "gold": "7918ff15e0d406abf71b5640a911997a95cf35db445b97ca8e1f1bfcc076fe4c",
+      "allEdits": {
+        "tool.draw-set": 58,
+        "tool.draw-scale": 0,
+        "tool.draw-rename": 0
+      },
+      "adjacent": {
+        "tool.draw-set": 58,
+        "tool.draw-scale": 0,
+        "tool.draw-rename": 0
+      },
+      "candidateRows": 58,
+      "reason": "Source schedule has no pinned ordered scene"
+    },
+    "trunk59/s1/relabel54-mass38-name39-fresh": {
+      "rows": 1997,
+      "header": "28992e42cb2b1c8f1589a27913e58ad061871401c20fe83e65d16e408ce2c76e",
+      "selected": false,
+      "gold": "8696174df07f134c85b5dc75dd9f62f86e6fdec48a0342c95e26480ccb364733",
+      "allEdits": {
+        "tool.draw-set": 811,
+        "tool.draw-scale": 402,
+        "tool.draw-rename": 403
+      },
+      "adjacent": {
+        "tool.draw-set": 811,
+        "tool.draw-scale": 402,
+        "tool.draw-rename": 403
+      },
+      "candidateRows": 1616,
+      "reason": "Source schedule has no pinned ordered scene"
+    },
+    "mass38/pairs39-revision": {
+      "rows": 40,
+      "header": "559f4a8dd77eb040c1928fabba22d9d6260964c55203793be2818b6f1d80a9a2",
+      "selected": false,
+      "gold": "cd87e76a920a739da0355a7f26b8d9ba0fbffb463fb176b9952a3c66830d29cb",
+      "allEdits": {
+        "tool.draw-set": 0,
+        "tool.draw-scale": 0,
+        "tool.draw-rename": 0
+      },
+      "adjacent": {
+        "tool.draw-set": 0,
+        "tool.draw-scale": 0,
+        "tool.draw-rename": 0
+      },
+      "candidateRows": 0
+    },
+    "trunk59/s1/bound54-mass38-pairs39-00": {
+      "rows": 1467,
+      "header": "6d1d20599eba3bdfd6efd1b7e303648c210bcd58a38c59ca96140fd61fa73d4a",
+      "selected": false,
+      "gold": "dc90cc20505d22dbd39bffb38ed497d2a33dadef904c46874ff602aefeaf6189",
+      "allEdits": {
+        "tool.draw-set": 135,
+        "tool.draw-scale": 47,
+        "tool.draw-rename": 186
+      },
+      "adjacent": {
+        "tool.draw-set": 98,
+        "tool.draw-scale": 13,
+        "tool.draw-rename": 86
+      },
+      "candidateRows": 197,
+      "reason": "Source schedule has no pinned ordered scene"
+    },
+    "trunk59/s1/bound54-mass38-pairs39-01": {
+      "rows": 1403,
+      "header": "8b452e1f43edd1d00b4cee85213f12a2f731f83cef7ead0dd3c82ac34aded1cc",
+      "selected": false,
+      "gold": "0baf59524770242a3f1c0771bd25ae12f316b59008c0696a7047abace827f3c5",
+      "allEdits": {
+        "tool.draw-set": 191,
+        "tool.draw-scale": 82,
+        "tool.draw-rename": 188
+      },
+      "adjacent": {
+        "tool.draw-set": 120,
+        "tool.draw-scale": 51,
+        "tool.draw-rename": 112
+      },
+      "candidateRows": 283,
+      "reason": "Source schedule has no pinned ordered scene"
+    },
+    "trunk59/s1/bound54-mass38-pairs39-02": {
+      "rows": 1437,
+      "header": "894a59ad7aec0e3a0c5e843bedc96ee7863e5c8462d933a9d8891ee9206ceb54",
+      "selected": false,
+      "gold": "e853478ffae52e4746e66b554b928cd08ec6cfb0c96e87e3a7df842d813f6067",
+      "allEdits": {
+        "tool.draw-set": 202,
+        "tool.draw-scale": 87,
+        "tool.draw-rename": 187
+      },
+      "adjacent": {
+        "tool.draw-set": 115,
+        "tool.draw-scale": 54,
+        "tool.draw-rename": 107
+      },
+      "candidateRows": 276,
+      "reason": "Source schedule has no pinned ordered scene"
+    },
+    "trunk59/s1/bound54-mass38-pairs39-03": {
+      "rows": 1434,
+      "header": "ca8843bc4c288f46f50d0238fcf8ab2dbd620d5256ef056a91b27376dfdf17a6",
+      "selected": false,
+      "gold": "062e53af10ec1629c4dd25f7ff32b045153b6e224ed8c71e905c14f7b44a3fe9",
+      "allEdits": {
+        "tool.draw-set": 204,
+        "tool.draw-scale": 126,
+        "tool.draw-rename": 199
+      },
+      "adjacent": {
+        "tool.draw-set": 142,
+        "tool.draw-scale": 62,
+        "tool.draw-rename": 128
+      },
+      "candidateRows": 332,
+      "reason": "Source schedule has no pinned ordered scene"
+    },
+    "trunk59/s1/bound54-mass38-pairs39-04": {
+      "rows": 1433,
+      "header": "7c6cd7493e8a41223918c28058a840fcd8896204c33860a6bd5eb35f8394300b",
+      "selected": false,
+      "gold": "738f60ea6c714416c176df3eaa7ccf4b6fa273f8d668e5d62a53b5ab31a3a07d",
+      "allEdits": {
+        "tool.draw-set": 181,
+        "tool.draw-scale": 95,
+        "tool.draw-rename": 203
+      },
+      "adjacent": {
+        "tool.draw-set": 132,
+        "tool.draw-scale": 66,
+        "tool.draw-rename": 143
+      },
+      "candidateRows": 341,
+      "reason": "Source schedule has no pinned ordered scene"
+    },
+    "trunk59/s1/bound54-mass38-pairs39-05": {
+      "rows": 1426,
+      "header": "8a29c18d7a401d23e48989f5d49aaf6796479a9c412acfb6340c641242dc4b32",
+      "selected": false,
+      "gold": "501aa31323f45de86e443a72440691a560c541b0fd28fbed225427d5309fca46",
+      "allEdits": {
+        "tool.draw-set": 236,
+        "tool.draw-scale": 82,
+        "tool.draw-rename": 204
+      },
+      "adjacent": {
+        "tool.draw-set": 136,
+        "tool.draw-scale": 41,
+        "tool.draw-rename": 137
+      },
+      "candidateRows": 314,
+      "reason": "Source schedule has no pinned ordered scene"
+    },
+    "trunk59/s1/bound54-mass38-pairs39-06": {
+      "rows": 1433,
+      "header": "2398a3bb44efbd35b3a7b69c2a0c04304edf1527d983ef539100166c3bd8bab0",
+      "selected": false,
+      "gold": "f398368991f3d50a26873ba361ea6fd4fb119d629359f63aac2b777104a8c064",
+      "allEdits": {
+        "tool.draw-set": 273,
+        "tool.draw-scale": 93,
+        "tool.draw-rename": 249
+      },
+      "adjacent": {
+        "tool.draw-set": 142,
+        "tool.draw-scale": 67,
+        "tool.draw-rename": 162
+      },
+      "candidateRows": 371,
+      "reason": "Source schedule has no pinned ordered scene"
+    },
+    "trunk59/s1/bound54-mass38-pairs39-07": {
+      "rows": 1413,
+      "header": "1c170caea09133ad6b35b45e34806a44a35ba40293eaa3efaeb8d372d954a301",
+      "selected": false,
+      "gold": "1d5022fc5d36af37e6b80620abe55ce25c58d392ae797d5a56d5f1437f771361",
+      "allEdits": {
+        "tool.draw-set": 153,
+        "tool.draw-scale": 83,
+        "tool.draw-rename": 159
+      },
+      "adjacent": {
+        "tool.draw-set": 73,
+        "tool.draw-scale": 53,
+        "tool.draw-rename": 83
+      },
+      "candidateRows": 209,
+      "reason": "Source schedule has no pinned ordered scene"
+    },
+    "conversationPlans38/multi": {
+      "rows": 1826,
+      "header": "157a3b7951c79d2a4fb2892ba0c374a48c97575ac2f650120860c85e43cd5830",
+      "selected": false,
+      "gold": "6f46eee64002b01b665267c0c0e4dccbde54afb02926ba3c80034ddb1fe3a94c",
+      "allEdits": {
+        "tool.draw-set": 0,
+        "tool.draw-scale": 0,
+        "tool.draw-rename": 0
+      },
+      "adjacent": {
+        "tool.draw-set": 0,
+        "tool.draw-scale": 0,
+        "tool.draw-rename": 0
+      },
+      "candidateRows": 0
+    },
+    "conversationPlans38/multiFill": {
+      "rows": 125,
+      "header": "bdd9c310c2364d0b118867e5387bf5285679a76f814b72a5dfbd99f963e9c9ef",
+      "selected": false,
+      "gold": "1546470bb5b63621257be7ec1015bfff865b35b7f78a81a5b908d4bf91102d3b",
+      "allEdits": {
+        "tool.draw-set": 0,
+        "tool.draw-scale": 0,
+        "tool.draw-rename": 0
+      },
+      "adjacent": {
+        "tool.draw-set": 0,
+        "tool.draw-scale": 0,
+        "tool.draw-rename": 0
+      },
+      "candidateRows": 0
+    },
+    "conversationPlans38/multiShort": {
+      "rows": 20,
+      "header": "cc22d806212b3bfe2b52f1a6467710376dfeca3a403c18f3b1db9f197a9322d0",
+      "selected": false,
+      "gold": "eba30087fd099303eab2f5f55f063f8efc85548071ad241a6feffdec3926e641",
+      "allEdits": {
+        "tool.draw-set": 0,
+        "tool.draw-scale": 0,
+        "tool.draw-rename": 0
+      },
+      "adjacent": {
+        "tool.draw-set": 0,
+        "tool.draw-scale": 0,
+        "tool.draw-rename": 0
+      },
+      "candidateRows": 0
+    },
+    "trunk59/s1/conversationPlans38-returns": {
+      "rows": 1287,
+      "header": "d22ef99d5a466dcb169a4d65ff43d6c3b14fd5df8ba0d9976b83e04a0eaca009",
+      "selected": false,
+      "gold": "33860fea46921a9dc2096e02d96b2d56cbaa3464675c431076b6311996f25c42",
+      "allEdits": {
+        "tool.draw-set": 0,
+        "tool.draw-scale": 0,
+        "tool.draw-rename": 0
+      },
+      "adjacent": {
+        "tool.draw-set": 0,
+        "tool.draw-scale": 0,
+        "tool.draw-rename": 0
+      },
+      "candidateRows": 0
+    },
+    "conversationPlans38/neutral": {
+      "rows": 1720,
+      "header": "bb624de36d6058a5f5df1b1e086160d78b8f82fdb49da56e1ffb1d4e07172e3f",
+      "selected": false,
+      "gold": "1ff1df931630f016ebd016ff2e4cba297f104f36ec0be745ca5609443d22eb8a",
+      "allEdits": {
+        "tool.draw-set": 0,
+        "tool.draw-scale": 0,
+        "tool.draw-rename": 0
+      },
+      "adjacent": {
+        "tool.draw-set": 0,
+        "tool.draw-scale": 0,
+        "tool.draw-rename": 0
+      },
+      "candidateRows": 0
+    },
+    "conversationPlans38/refusal": {
+      "rows": 432,
+      "header": "f923db7b9e81c000c8dd1aa6933e75990f842b99de7f21c35388c9ce20f8e275",
+      "selected": false,
+      "gold": "0e0afaa4d1531239997459940d49717ea36c08035a17821ea2b99d9107bf9548",
+      "allEdits": {
+        "tool.draw-set": 0,
+        "tool.draw-scale": 0,
+        "tool.draw-rename": 0
+      },
+      "adjacent": {
+        "tool.draw-set": 0,
+        "tool.draw-scale": 0,
+        "tool.draw-rename": 0
+      },
+      "candidateRows": 0
+    },
+    "relabel54/mass38-rename39": {
+      "rows": 658,
+      "header": "3427d1f44c65bf10171de58b65deafdb1e0e2e0708fc05c8e4c590b2045cfe97",
+      "selected": false,
+      "gold": "6e12744a0c6bf23f5931ee2af841216b775341e913f15c57a504cc3d290d13e1",
+      "allEdits": {
+        "tool.draw-set": 0,
+        "tool.draw-scale": 0,
+        "tool.draw-rename": 658
+      },
+      "adjacent": {
+        "tool.draw-set": 0,
+        "tool.draw-scale": 0,
+        "tool.draw-rename": 658
+      },
+      "candidateRows": 658,
+      "reason": "Source schedule has no pinned ordered scene"
+    },
+    "interrupted39": {
+      "rows": 4270,
+      "header": "feeb6c216dd53ac6bf9c24fa9486cb6df231597a6baa7f73d901021efbb48793",
+      "selected": false,
+      "gold": "bd10a51908c8d3806423361df378a9dc2ad90b0be968248a07e5a4baada8b926",
+      "allEdits": {
+        "tool.draw-set": 0,
+        "tool.draw-scale": 0,
+        "tool.draw-rename": 0
+      },
+      "adjacent": {
+        "tool.draw-set": 0,
+        "tool.draw-scale": 0,
+        "tool.draw-rename": 0
+      },
+      "candidateRows": 0
+    },
+    "mass38/order74-refresh-lookup41-plans-0-1-opus-0": {
+      "rows": 4121,
+      "header": "68ecd9102d0d35a16ca561d178d0ac1dc96fb5f2d9beb54576d8ab5b8f7b7235",
+      "selected": true,
+      "gold": "b03ca364f85dc17e7c74c27edbb1a6d26bd6122ff270e13ae8632a796384434a",
+      "allEdits": {
+        "tool.draw-set": 928,
+        "tool.draw-scale": 434,
+        "tool.draw-rename": 123
+      },
+      "adjacent": {
+        "tool.draw-set": 928,
+        "tool.draw-scale": 434,
+        "tool.draw-rename": 123
+      },
+      "candidateRows": 1485,
+      "scene": "order74-refresh-lookup41-plans-0-1-opus-0/scene.jsonl",
+      "sceneHash": "05e71f5264bf8d6fe440d2a73fd5d46fad105ba4014cc8800bd685bbaa2dd3ce",
+      "dest": "mass38/targets94-order74-refresh-lookup41-plans-0-1-opus-0",
+      "indices": "ee5aaa6fd22223cfd4ca6ca91a1f324d3cdb4dfe11f1d2cf005b589b38958d4e"
+    },
+    "mass38/order74-refresh-lookup41-plans-0-1-opus-1": {
+      "rows": 4129,
+      "header": "adc63324a8694d2ccfd34f9da8c25edf9d6a1c43597b871a0320d7d613755830",
+      "selected": true,
+      "gold": "174db18d24d9730ba0c6e49f58c647920120aedaab2321b0078a14f6bc7b3c8b",
+      "allEdits": {
+        "tool.draw-set": 778,
+        "tool.draw-scale": 399,
+        "tool.draw-rename": 191
+      },
+      "adjacent": {
+        "tool.draw-set": 778,
+        "tool.draw-scale": 399,
+        "tool.draw-rename": 191
+      },
+      "candidateRows": 1368,
+      "scene": "order74-refresh-lookup41-plans-0-1-opus-1/scene.jsonl",
+      "sceneHash": "ac2881821ed56359738b0f1b984681a04f5b3e52bdc1b4e663e9c877607eff00",
+      "dest": "mass38/targets94-order74-refresh-lookup41-plans-0-1-opus-1",
+      "indices": "f17103a73db6a74dbc573a89ba24b76a9188138044146fc37ae5e55dc95d14d5"
+    },
+    "mass38/order74-refresh-lookup41-plans-0-1-opus-2": {
+      "rows": 4121,
+      "header": "ac1d297f1304eacd80e1d5be68e67001f8d43d975cb1a9a82691934b448d436a",
+      "selected": true,
+      "gold": "70a0e45e28dd91e42703cec0d4fd519b0bca22ed8946978aa98eaad22f476202",
+      "allEdits": {
+        "tool.draw-set": 849,
+        "tool.draw-scale": 518,
+        "tool.draw-rename": 237
+      },
+      "adjacent": {
+        "tool.draw-set": 849,
+        "tool.draw-scale": 518,
+        "tool.draw-rename": 237
+      },
+      "candidateRows": 1604,
+      "scene": "order74-refresh-lookup41-plans-0-1-opus-2/scene.jsonl",
+      "sceneHash": "2c878a849bfc941967d864198d58e80e918a885b97db6ffa8fe8bf0dc7daad37",
+      "dest": "mass38/targets94-order74-refresh-lookup41-plans-0-1-opus-2",
+      "indices": "e4ab3f1a01b1df4c1e0b59e32148436209744154dc0dc85a484f83721f380913"
+    },
+    "mass38/order74-refresh-lookup41-compound-0-1-opus-0": {
+      "rows": 2009,
+      "header": "5ae00279116030c882d87c0057e6889c5d65c6a7ecde288e31156511667611f5",
+      "selected": true,
+      "gold": "a7c8b81688ac814d9c14d0fb682796b8f2248c1ae5f90474dc593e5fc270f1f7",
+      "allEdits": {
+        "tool.draw-set": 2140,
+        "tool.draw-scale": 1093,
+        "tool.draw-rename": 593
+      },
+      "adjacent": {
+        "tool.draw-set": 2140,
+        "tool.draw-scale": 1093,
+        "tool.draw-rename": 593
+      },
+      "candidateRows": 1935,
+      "scene": "order74-refresh-lookup41-compound-0-1-opus-0/scene.jsonl",
+      "sceneHash": "5036ca7e073787f61ebdcc61b9439a11d0874dc7d578263efb64c349ecaf878c",
+      "dest": "mass38/targets94-order74-refresh-lookup41-compound-0-1-opus-0",
+      "indices": "437767b16a0efd3943325c34828b0b23bcdc1fc19601f9756fb2e7baf09506e9"
+    },
+    "mass38/order74-refresh-lookup41-compound-0-1-opus-1": {
+      "rows": 2008,
+      "header": "1265813af1618f5588e6f0769d9f53af262eb54fe6dffb34ae8fbd20392f0ce4",
+      "selected": true,
+      "gold": "a34de13a870967179a37ad8421b2d718a234a3b64b1af239bda01c5655e1a46f",
+      "allEdits": {
+        "tool.draw-set": 2174,
+        "tool.draw-scale": 1195,
+        "tool.draw-rename": 531
+      },
+      "adjacent": {
+        "tool.draw-set": 2174,
+        "tool.draw-scale": 1195,
+        "tool.draw-rename": 531
+      },
+      "candidateRows": 1921,
+      "scene": "order74-refresh-lookup41-compound-0-1-opus-1/scene.jsonl",
+      "sceneHash": "0b77773916ce67848d80a8b71e23cdced69835472defaa4475d110c61aa05591",
+      "dest": "mass38/targets94-order74-refresh-lookup41-compound-0-1-opus-1",
+      "indices": "4b9673e679db758eb773aa5cb16b2334322de6348ae0b810b54c4c76a58b31bf"
+    },
+    "mass38/order74-refresh-lookup41-compound-0-1-opus-2": {
+      "rows": 2009,
+      "header": "1c9442688d7ec987a0b42036fc11b3600003c28bc80e0cbde8cb8b1bd25fd1d7",
+      "selected": true,
+      "gold": "4a737f3560bd81360db6142826fe56a119385504297e8314e2b765d3d1760e6e",
+      "allEdits": {
+        "tool.draw-set": 2317,
+        "tool.draw-scale": 1183,
+        "tool.draw-rename": 575
+      },
+      "adjacent": {
+        "tool.draw-set": 2317,
+        "tool.draw-scale": 1183,
+        "tool.draw-rename": 575
+      },
+      "candidateRows": 1938,
+      "scene": "order74-refresh-lookup41-compound-0-1-opus-2/scene.jsonl",
+      "sceneHash": "4a0f276be54d413a8e723978552e85e8b85439b087c90d83cf3434fc26bd1e5d",
+      "dest": "mass38/targets94-order74-refresh-lookup41-compound-0-1-opus-2",
+      "indices": "c7c1ee37a84d6489559b410399f2d98722e8ded9ffc2147aebaa6a631c030077"
+    },
+    "mass38/order74-refresh-lookup41-relative-0-1-opus-0": {
+      "rows": 3726,
+      "header": "fb904859baf90465f52a65b5b88f8bf16cb4ba77cb76c23c3437beaa1470734a",
+      "selected": true,
+      "gold": "cd9df92a037fa0b9cc0e5c721c9611505cfd219350c2c4274b34dc6bdf6dc343",
+      "allEdits": {
+        "tool.draw-set": 2690,
+        "tool.draw-scale": 1466,
+        "tool.draw-rename": 812
+      },
+      "adjacent": {
+        "tool.draw-set": 2690,
+        "tool.draw-scale": 1466,
+        "tool.draw-rename": 812
+      },
+      "candidateRows": 2878,
+      "scene": "order74-refresh-lookup41-relative-0-1-opus-0/scene.jsonl",
+      "sceneHash": "5e1e079798482873d9f893831829b45bbaf5d5ee9a8bb771c3d726f5be38f704",
+      "dest": "mass38/targets94-order74-refresh-lookup41-relative-0-1-opus-0",
+      "indices": "dd6c105fc2a60ca6e805692cbad15280b9069617f3ccef37ae2317ad4717e504"
+    },
+    "mass38/order74-refresh-lookup41-relative-0-1-opus-1": {
+      "rows": 3725,
+      "header": "373d07281270496c3d73c6e324d200bf4598144ebb302c71f07ff54d51814b60",
+      "selected": true,
+      "gold": "9e79e163800d8bd5a6bcaa172528f9b7dfa7ba00b20f5703752a658424ba454c",
+      "allEdits": {
+        "tool.draw-set": 2593,
+        "tool.draw-scale": 1503,
+        "tool.draw-rename": 805
+      },
+      "adjacent": {
+        "tool.draw-set": 2593,
+        "tool.draw-scale": 1503,
+        "tool.draw-rename": 805
+      },
+      "candidateRows": 2820,
+      "scene": "order74-refresh-lookup41-relative-0-1-opus-1/scene.jsonl",
+      "sceneHash": "e34355476ceaa4e164b3be5e5e896cd4e60eb6acf0f66f18c8ed9773ffbe90e0",
+      "dest": "mass38/targets94-order74-refresh-lookup41-relative-0-1-opus-1",
+      "indices": "e98849a25e33c8467a20fb1cb4fd0c1577d115ee911c5f75877ddedaa65c9342"
+    },
+    "mass38/order74-refresh-lookup41-relative-0-1-opus-2": {
+      "rows": 3725,
+      "header": "d169b1f98d054d41e1ea2f0732ee2f203cde6afabd6b531d1a9687c8e9cee541",
+      "selected": true,
+      "gold": "fa3b68e544178d7e2403675f4403292c1fd848960e1530a48a70853e89d096c4",
+      "allEdits": {
+        "tool.draw-set": 2566,
+        "tool.draw-scale": 1454,
+        "tool.draw-rename": 762
+      },
+      "adjacent": {
+        "tool.draw-set": 2566,
+        "tool.draw-scale": 1454,
+        "tool.draw-rename": 762
+      },
+      "candidateRows": 2768,
+      "scene": "order74-refresh-lookup41-relative-0-1-opus-2/scene.jsonl",
+      "sceneHash": "4261da1b7943054ea305c1888c75d2a7933163939a5d4625ad788391f03c9e5a",
+      "dest": "mass38/targets94-order74-refresh-lookup41-relative-0-1-opus-2",
+      "indices": "6ec3ea910d457ec7ba550724f68834d026f1f17048d2b4947abc31f24fa02266"
+    },
+    "mass38/order74-refresh-lookup41-controls-0-0": {
+      "rows": 1953,
+      "header": "5c8d89dd20a155a3382cea712ebe188f248ff843162614ac1070aeff8d7faaeb",
+      "selected": false,
+      "gold": "40474173924b48808072aa20bc81740ef87e79970d59a1c35019cf272ca62228",
+      "allEdits": {
+        "tool.draw-set": 0,
+        "tool.draw-scale": 0,
+        "tool.draw-rename": 0
+      },
+      "adjacent": {
+        "tool.draw-set": 0,
+        "tool.draw-scale": 0,
+        "tool.draw-rename": 0
+      },
+      "candidateRows": 0
+    },
+    "mass38/order74-refresh-lookup41-controls-0-1": {
+      "rows": 1959,
+      "header": "fdd938af2343c6e38ef5f5da39ce06c7c852721441eb10426cbaf4d6e45b8c87",
+      "selected": false,
+      "gold": "c8c02a9916b3f228c53bccb8c436603fc60fd4b8315613406764d35773b10781",
+      "allEdits": {
+        "tool.draw-set": 0,
+        "tool.draw-scale": 0,
+        "tool.draw-rename": 0
+      },
+      "adjacent": {
+        "tool.draw-set": 0,
+        "tool.draw-scale": 0,
+        "tool.draw-rename": 0
+      },
+      "candidateRows": 0
+    },
+    "mass38/order74-refresh-lookup41-controls-0-2": {
+      "rows": 1951,
+      "header": "13e68e247dedddd8639851195b8e24a353cf8f0b49bce59819cc26c123336325",
+      "selected": false,
+      "gold": "cd9b54d38995799153ea6a33ca66b46ca6e8f884320386da45ba0f3b9581ff50",
+      "allEdits": {
+        "tool.draw-set": 0,
+        "tool.draw-scale": 0,
+        "tool.draw-rename": 0
+      },
+      "adjacent": {
+        "tool.draw-set": 0,
+        "tool.draw-scale": 0,
+        "tool.draw-rename": 0
+      },
+      "candidateRows": 0
+    },
+    "mass38/order74-refresh-lookup41-neighbours-0-1-2-3-4-0": {
+      "rows": 4209,
+      "header": "d7501d1475de62201944d66dd88a3684cf2ef347aed9f0d7cf97b8f99d3b3ba6",
+      "selected": true,
+      "gold": "2db5a95784a8bbc88ff4d5154722ff37de3fe259c6e388d225da19410858b485",
+      "allEdits": {
+        "tool.draw-set": 3932,
+        "tool.draw-scale": 2333,
+        "tool.draw-rename": 1019
+      },
+      "adjacent": {
+        "tool.draw-set": 3932,
+        "tool.draw-scale": 2333,
+        "tool.draw-rename": 1019
+      },
+      "candidateRows": 3565,
+      "scene": "order74-refresh-lookup41-neighbours-0-1-2-3-4-0/scene.jsonl",
+      "sceneHash": "7ea8c2e2b9240b428dd25cd915ae723c239e4dc194feb75d25f9e61bbf6ffca4",
+      "dest": "mass38/targets94-order74-refresh-lookup41-neighbours-0-1-2-3-4-0",
+      "indices": "acb7ca085ffe3d4f4bef8c300a34615d85d935e1bedadb8a4185e01e3816b2a5"
+    },
+    "mass38/order74-refresh-lookup41-neighbours-0-1-2-3-4-1": {
+      "rows": 4209,
+      "header": "f6d051e0be60e30bdc71052d7f974641eb36f7f5ce7f71c7923020f03755b7d8",
+      "selected": true,
+      "gold": "d03277704d19a0e4f7b7b00d28ee3013783080bba6dc2836f310cf47c2df961b",
+      "allEdits": {
+        "tool.draw-set": 4124,
+        "tool.draw-scale": 2246,
+        "tool.draw-rename": 979
+      },
+      "adjacent": {
+        "tool.draw-set": 4124,
+        "tool.draw-scale": 2246,
+        "tool.draw-rename": 979
+      },
+      "candidateRows": 3580,
+      "scene": "order74-refresh-lookup41-neighbours-0-1-2-3-4-1/scene.jsonl",
+      "sceneHash": "300ee905bb8ea8f7c3570a097755e97d6c8b84e0cfc18b7239654c53c5a0b9c8",
+      "dest": "mass38/targets94-order74-refresh-lookup41-neighbours-0-1-2-3-4-1",
+      "indices": "0969beaf62e3c6a84330cca50dcb2730f45da5c56ebcad0a802f1b2225cb0b76"
+    },
+    "mass38/order74-refresh-lookup41-neighbours-0-1-2-3-4-2": {
+      "rows": 4208,
+      "header": "9c0d317fd8cfd419099ddad27a78e33a10f5713d5499462c79b660866f88ce01",
+      "selected": true,
+      "gold": "45212a2f827fa62779609b1a88235414587946c2f9cb0c9e80691500765b2aee",
+      "allEdits": {
+        "tool.draw-set": 3666,
+        "tool.draw-scale": 2032,
+        "tool.draw-rename": 861
+      },
+      "adjacent": {
+        "tool.draw-set": 3666,
+        "tool.draw-scale": 2032,
+        "tool.draw-rename": 861
+      },
+      "candidateRows": 3440,
+      "scene": "order74-refresh-lookup41-neighbours-0-1-2-3-4-2/scene.jsonl",
+      "sceneHash": "e36e5045321fbe49d558c4a3f48f280cd15aa8c993cfff7269e1d915bdd904a1",
+      "dest": "mass38/targets94-order74-refresh-lookup41-neighbours-0-1-2-3-4-2",
+      "indices": "7314e84775c6e6fed5efe861d3017ff65c1b8e640020ab45b75611b1187b6052"
+    },
+    "mass38/order74-refresh-lookup41-plans45-opus-0": {
+      "rows": 541,
+      "header": "08a0339d7491fa81d965bcd07dae02c6e040089ce24bbbb20912b1c70071dddf",
+      "selected": true,
+      "gold": "2276b1496e8326309bba27746bab612559ad6d19fab00bd3f6d26a4407a7cede",
+      "allEdits": {
+        "tool.draw-set": 122,
+        "tool.draw-scale": 66,
+        "tool.draw-rename": 40
+      },
+      "adjacent": {
+        "tool.draw-set": 122,
+        "tool.draw-scale": 66,
+        "tool.draw-rename": 40
+      },
+      "candidateRows": 228,
+      "scene": "order74-refresh-lookup41-plans45-opus-0/scene.jsonl",
+      "sceneHash": "f26d93cc7ae9b7f449be62e192db10c793d456d56d5e7fd199c3e6c622dce396",
+      "dest": "mass38/targets94-order74-refresh-lookup41-plans45-opus-0",
+      "indices": "74abff42371bbe24ce87940895d20a3ea5b46355acb8429630d62055759327eb"
+    },
+    "mass38/order74-refresh-lookup41-plans45-opus-1": {
+      "rows": 541,
+      "header": "e87e4b3eb5d7b5a80de48164f5cb1e8b2fc99f6403e78282ae66d09db0e73974",
+      "selected": true,
+      "gold": "75145ee5b9ac6fef09f5ced23bb550c9af6eefed394e0a41fa1252742b5151bc",
+      "allEdits": {
+        "tool.draw-set": 136,
+        "tool.draw-scale": 64,
+        "tool.draw-rename": 25
+      },
+      "adjacent": {
+        "tool.draw-set": 136,
+        "tool.draw-scale": 64,
+        "tool.draw-rename": 25
+      },
+      "candidateRows": 225,
+      "scene": "order74-refresh-lookup41-plans45-opus-1/scene.jsonl",
+      "sceneHash": "ff8b030b2bb737967e9b056f5129832747fb6221a80c6f6b2ebb885c8f09025a",
+      "dest": "mass38/targets94-order74-refresh-lookup41-plans45-opus-1",
+      "indices": "5f91730cba7c53031c1b5541412948546f369960d29a189f59ac9cd58147f567"
+    },
+    "mass38/order74-refresh-lookup41-plans45-opus-2": {
+      "rows": 542,
+      "header": "8a382cb69d779656418b71dcacb1dc814e0179a33fca12aff1e8e20f90d32e0a",
+      "selected": true,
+      "gold": "640b2dd613243e49347ee77d48631f17ddc4cf0068239f3d8ebaf2bb0e08ab60",
+      "allEdits": {
+        "tool.draw-set": 129,
+        "tool.draw-scale": 64,
+        "tool.draw-rename": 36
+      },
+      "adjacent": {
+        "tool.draw-set": 129,
+        "tool.draw-scale": 64,
+        "tool.draw-rename": 36
+      },
+      "candidateRows": 229,
+      "scene": "order74-refresh-lookup41-plans45-opus-2/scene.jsonl",
+      "sceneHash": "49b541e659d23ade3f81f7173b006f5e9264ba7ebed2acc44bc6c1b4edc0b103",
+      "dest": "mass38/targets94-order74-refresh-lookup41-plans45-opus-2",
+      "indices": "93593226f26fc8c78e639d7578564a97f7f018492795704415c4de7f7852d773"
+    },
+    "mass38/order74-refresh-lookup41-compound45-opus-0": {
+      "rows": 1015,
+      "header": "c8d1765ec43a20582e324a8224f67f9ff952815092cf3ac5d088fc8184b481b6",
+      "selected": true,
+      "gold": "382d8dd484c0e822f1158641a71f30192c45f3129de9ddf8b9c8cec0fdc14ce4",
+      "allEdits": {
+        "tool.draw-set": 1155,
+        "tool.draw-scale": 596,
+        "tool.draw-rename": 345
+      },
+      "adjacent": {
+        "tool.draw-set": 1155,
+        "tool.draw-scale": 596,
+        "tool.draw-rename": 345
+      },
+      "candidateRows": 974,
+      "scene": "order74-refresh-lookup41-compound45-opus-0/scene.jsonl",
+      "sceneHash": "f8979a8c95157476d947df0ea22b894e216965726b22778c1ba494afcf7c1dca",
+      "dest": "mass38/targets94-order74-refresh-lookup41-compound45-opus-0",
+      "indices": "52fd3cd3688caf6f0a8460e861e97d321b1f8db4f768948d825641910de3b24c"
+    },
+    "mass38/order74-refresh-lookup41-compound45-opus-1": {
+      "rows": 1013,
+      "header": "27c726c8f02434572f94a460e63901d17a33233e991d56f80034f0e905e28c6e",
+      "selected": true,
+      "gold": "a8b87e4db82bfe846de8cc94edac2f3357566ab66e7db78c4b97651cc2e213f9",
+      "allEdits": {
+        "tool.draw-set": 1163,
+        "tool.draw-scale": 658,
+        "tool.draw-rename": 319
+      },
+      "adjacent": {
+        "tool.draw-set": 1163,
+        "tool.draw-scale": 658,
+        "tool.draw-rename": 319
+      },
+      "candidateRows": 990,
+      "scene": "order74-refresh-lookup41-compound45-opus-1/scene.jsonl",
+      "sceneHash": "88cd612874ca43008f53146c81577c2e8bb049f682848c5e6ae868e080e63523",
+      "dest": "mass38/targets94-order74-refresh-lookup41-compound45-opus-1",
+      "indices": "3592b12bb1c0793f9e491ae5c7aa5d534ac2a2fa7ece1a907e77c4260c260832"
+    },
+    "mass38/order74-refresh-lookup41-compound45-opus-2": {
+      "rows": 1013,
+      "header": "c65cffbd6cdad99e6b75c22b5104425929dff2e1618a0a2d595a84cad98442e9",
+      "selected": true,
+      "gold": "af0ea7b19b26529b1fa9a98e1039fcfbc28c67bd993a284b0f653adc328f3cc4",
+      "allEdits": {
+        "tool.draw-set": 1234,
+        "tool.draw-scale": 591,
+        "tool.draw-rename": 256
+      },
+      "adjacent": {
+        "tool.draw-set": 1234,
+        "tool.draw-scale": 591,
+        "tool.draw-rename": 256
+      },
+      "candidateRows": 994,
+      "scene": "order74-refresh-lookup41-compound45-opus-2/scene.jsonl",
+      "sceneHash": "00cf5ec74bb0de68f0e763473cd3a239f3bea7491632c5a81d1afda80c911819",
+      "dest": "mass38/targets94-order74-refresh-lookup41-compound45-opus-2",
+      "indices": "24e4b22d9a537062b6644450cea2e35b5ca2900cd4586d9446dc4691124d4174"
+    },
+    "mass38/order74-refresh-lookup41-relative45-opus-0": {
+      "rows": 1603,
+      "header": "a92a55b68ed6b0cf5fddc2ad1963054f05b92fe1f1cf58cd5b638bb3091264dc",
+      "selected": true,
+      "gold": "87e0f53ab0d5454763bf04d7d267b347e1a834d941d38ba82995f941f459f23c",
+      "allEdits": {
+        "tool.draw-set": 199,
+        "tool.draw-scale": 0,
+        "tool.draw-rename": 274
+      },
+      "adjacent": {
+        "tool.draw-set": 199,
+        "tool.draw-scale": 0,
+        "tool.draw-rename": 274
+      },
+      "candidateRows": 416,
+      "scene": "order74-refresh-lookup41-relative45-opus-0/scene.jsonl",
+      "sceneHash": "1c3377204cfbd08835157ef6dcdf0fa8f228a1516fbde03dffd926abc9e1b2c2",
+      "dest": "mass38/targets94-order74-refresh-lookup41-relative45-opus-0",
+      "indices": "ecc191d00984caea02b7aa68b2ca0149d61373acfbe2cbfb8a0e26e0f1026f77"
+    },
+    "mass38/order74-refresh-lookup41-relative45-opus-1": {
+      "rows": 1602,
+      "header": "14d95c089046e44f196801c213f53531493e30dc69a6fc36f75d57df893541c7",
+      "selected": true,
+      "gold": "3e9dbe51af353a9302f2d03c96676f39fde293193246e496d23fa5adab31f386",
+      "allEdits": {
+        "tool.draw-set": 277,
+        "tool.draw-scale": 0,
+        "tool.draw-rename": 289
+      },
+      "adjacent": {
+        "tool.draw-set": 277,
+        "tool.draw-scale": 0,
+        "tool.draw-rename": 289
+      },
+      "candidateRows": 496,
+      "scene": "order74-refresh-lookup41-relative45-opus-1/scene.jsonl",
+      "sceneHash": "72bd9eacde1e4da8242333d1703c5d36d4a468c50b31f1ceb65f060f35a2a62e",
+      "dest": "mass38/targets94-order74-refresh-lookup41-relative45-opus-1",
+      "indices": "51755634b959e61dc93fe69222c2492f015bb06de576cd8bcfe756c85c136ba1"
+    },
+    "mass38/order74-refresh-lookup41-relative45-opus-2": {
+      "rows": 1599,
+      "header": "ae0bb639738daaabc51bb0f25b847a5cc905734eb5aec3daf3e6b9e9e4039529",
+      "selected": true,
+      "gold": "06558d04d2ba001340ca87b20f89461a4a42a9761445155e715a6315a1eb6bac",
+      "allEdits": {
+        "tool.draw-set": 235,
+        "tool.draw-scale": 0,
+        "tool.draw-rename": 308
+      },
+      "adjacent": {
+        "tool.draw-set": 235,
+        "tool.draw-scale": 0,
+        "tool.draw-rename": 308
+      },
+      "candidateRows": 486,
+      "scene": "order74-refresh-lookup41-relative45-opus-2/scene.jsonl",
+      "sceneHash": "71e47a77e53fc5729ffd4b95eccba4bc59e91b164ff51964ee5fc76155800a2a",
+      "dest": "mass38/targets94-order74-refresh-lookup41-relative45-opus-2",
+      "indices": "ce7d0a934a76a4b55514b47f8b59cbe8cbcecf6a3dea0a638b8db80d4d0182c8"
+    },
+    "mass38/order74-refresh-lookup41-controls45-opus-0": {
+      "rows": 2395,
+      "header": "d9c33aa69c56bcd234e2ca6d66b9fa6316e220fa291fe55d187b50455c369b73",
+      "selected": false,
+      "gold": "ddebec05538e7522e517c3afd43c91006fab411fb08661a2dbae6e5d00dbf478",
+      "allEdits": {
+        "tool.draw-set": 0,
+        "tool.draw-scale": 0,
+        "tool.draw-rename": 0
+      },
+      "adjacent": {
+        "tool.draw-set": 0,
+        "tool.draw-scale": 0,
+        "tool.draw-rename": 0
+      },
+      "candidateRows": 0
+    },
+    "mass38/order74-refresh-lookup41-controls45-opus-1": {
+      "rows": 2403,
+      "header": "184f84ea40a3693ade38f46fbe97f72d4b760e978790c667cafdd875ba2339e3",
+      "selected": false,
+      "gold": "c4b8dc3c7d2b70a43c7168600190ba99df4dee22bdc97730b10b65702ec375e4",
+      "allEdits": {
+        "tool.draw-set": 0,
+        "tool.draw-scale": 0,
+        "tool.draw-rename": 0
+      },
+      "adjacent": {
+        "tool.draw-set": 0,
+        "tool.draw-scale": 0,
+        "tool.draw-rename": 0
+      },
+      "candidateRows": 0
+    },
+    "mass38/order74-refresh-lookup41-controls45-opus-2": {
+      "rows": 2401,
+      "header": "38a91d8584227d85e984a5e2212a63f0768414996c85f5f12f88e178bd7643b1",
+      "selected": false,
+      "gold": "cba4dc1ccdcfc7855bee41d019db33ce86a7afc40f882d67347dcb60b8d5138e",
+      "allEdits": {
+        "tool.draw-set": 0,
+        "tool.draw-scale": 0,
+        "tool.draw-rename": 0
+      },
+      "adjacent": {
+        "tool.draw-set": 0,
+        "tool.draw-scale": 0,
+        "tool.draw-rename": 0
+      },
+      "candidateRows": 0
+    },
+    "mass38/order74-refresh-lookup41-neighbours45-opus-0": {
+      "rows": 4106,
+      "header": "c4546bddfbea3c32768eb62d185ca2f6fb0a1d621d9a0f2148de3c72da1bf73f",
+      "selected": true,
+      "gold": "b91dcce7a6644ff01aef0bbc2ed38bce9faa27478ccf6c3601b4511318ad185e",
+      "allEdits": {
+        "tool.draw-set": 3641,
+        "tool.draw-scale": 2179,
+        "tool.draw-rename": 1009
+      },
+      "adjacent": {
+        "tool.draw-set": 3641,
+        "tool.draw-scale": 2179,
+        "tool.draw-rename": 1009
+      },
+      "candidateRows": 3496,
+      "scene": "order74-refresh-lookup41-neighbours45-opus-0/scene.jsonl",
+      "sceneHash": "cbabcdaf682aefca187bb4ff9681d88e868be45952cd69f3428bcfa8c4df8620",
+      "dest": "mass38/targets94-order74-refresh-lookup41-neighbours45-opus-0",
+      "indices": "f993c5a64518b484839ee9547ac91f333b641185b40d230788a3b2d0975e40a2"
+    },
+    "mass38/order74-refresh-lookup41-neighbours45-opus-1": {
+      "rows": 4109,
+      "header": "3eaa5fcfe0ebff1b99e3302ca71c66a88e3cee1a2ee2fb6f6f9e097ed41ab558",
+      "selected": true,
+      "gold": "42afa3d7e9e03bdc336493f7cb384af4e39a27f458af99fcf0f3ce68c7fab421",
+      "allEdits": {
+        "tool.draw-set": 3822,
+        "tool.draw-scale": 2336,
+        "tool.draw-rename": 977
+      },
+      "adjacent": {
+        "tool.draw-set": 3822,
+        "tool.draw-scale": 2336,
+        "tool.draw-rename": 977
+      },
+      "candidateRows": 3472,
+      "scene": "order74-refresh-lookup41-neighbours45-opus-1/scene.jsonl",
+      "sceneHash": "d1967c593010a527a27041e4bd62210e210230c789669f1a58abbd2450aa520d",
+      "dest": "mass38/targets94-order74-refresh-lookup41-neighbours45-opus-1",
+      "indices": "ae644debf8d952daad1446837981d607154ccfc75d81f9fd7701814123ea4998"
+    },
+    "mass38/order74-refresh-lookup41-neighbours45-opus-2": {
+      "rows": 4104,
+      "header": "cc5f78628f00ebc509f7bf20d9c0ed070dc3497bafa7326f06a530a84f7a8289",
+      "selected": true,
+      "gold": "3d0899ba748ef992166438ae8c1f328dd53724cb7433e46eab6018bb6feb359a",
+      "allEdits": {
+        "tool.draw-set": 3490,
+        "tool.draw-scale": 2126,
+        "tool.draw-rename": 910
+      },
+      "adjacent": {
+        "tool.draw-set": 3490,
+        "tool.draw-scale": 2126,
+        "tool.draw-rename": 910
+      },
+      "candidateRows": 3268,
+      "scene": "order74-refresh-lookup41-neighbours45-opus-2/scene.jsonl",
+      "sceneHash": "be578813713bfe91ff56df19d25f1abf7e7d0083d2d7691349bfcf6791c44b50",
+      "dest": "mass38/targets94-order74-refresh-lookup41-neighbours45-opus-2",
+      "indices": "85da1a1a3f1224856063d2ddae19758452447ce1feb295d8206af601dbda502f"
+    },
+    "mass38/order74-refresh-lookup41-neighbours45-agent45-0": {
+      "rows": 84,
+      "header": "b84fa81e05cdc01f9d96273482838446e1601f53aa986654d890d2b03e72fc0b",
+      "selected": true,
+      "gold": "16c9487f13eff6e6a2de633f549fefa77daa0bed826782f4a411ea915d51e66f",
+      "allEdits": {
+        "tool.draw-set": 66,
+        "tool.draw-scale": 47,
+        "tool.draw-rename": 21
+      },
+      "adjacent": {
+        "tool.draw-set": 66,
+        "tool.draw-scale": 47,
+        "tool.draw-rename": 21
+      },
+      "candidateRows": 70,
+      "scene": "order74-refresh-lookup41-neighbours45-agent45-0/scene.jsonl",
+      "sceneHash": "88c64c6e417e945902930cdb289af93f53f2c32ffbc67101c95f23a9c6d6b78d",
+      "dest": "mass38/targets94-order74-refresh-lookup41-neighbours45-agent45-0",
+      "indices": "39580ba415bdbf5df4dc6e056db5d9149c556c042c65527a10bc68fa0a78a5f1"
+    },
+    "openings86/paired/trunk59-s1-live50-entry": {
+      "rows": 969,
+      "header": "a55fc6602f428934d0640d38620737d1df6a78c3ef597d86361d7d7303667003",
+      "selected": false,
+      "gold": "d62a00f7fe72f932503a3ce867337a6002c465e9cb62fa201635d391a9c5ebec",
+      "allEdits": {
+        "tool.draw-set": 0,
+        "tool.draw-scale": 0,
+        "tool.draw-rename": 0
+      },
+      "adjacent": {
+        "tool.draw-set": 0,
+        "tool.draw-scale": 0,
+        "tool.draw-rename": 0
+      },
+      "candidateRows": 0
+    },
+    "live50/neutral": {
+      "rows": 534,
+      "header": "0ae6ce7b20c916ec1b752e4fca7e5d52715d978e8844301d886847e7f0285314",
+      "selected": false,
+      "gold": "d0b8802a1b2b1665b3a6669490af5d586c853013951064ed475290525a3269e0",
+      "allEdits": {
+        "tool.draw-set": 0,
+        "tool.draw-scale": 0,
+        "tool.draw-rename": 0
+      },
+      "adjacent": {
+        "tool.draw-set": 0,
+        "tool.draw-scale": 0,
+        "tool.draw-rename": 0
+      },
+      "candidateRows": 0
+    },
+    "live50/refusal": {
+      "rows": 539,
+      "header": "8609ca8cb845a06dffd2efd10f6af5a3ab4c134c503729372b666ae7528520a4",
+      "selected": false,
+      "gold": "d3baab902d015b72e5fbd5720ba32f916b82b26ab75c6dc4658b6870fd9418f4",
+      "allEdits": {
+        "tool.draw-set": 0,
+        "tool.draw-scale": 0,
+        "tool.draw-rename": 0
+      },
+      "adjacent": {
+        "tool.draw-set": 0,
+        "tool.draw-scale": 0,
+        "tool.draw-rename": 0
+      },
+      "candidateRows": 0
+    },
+    "live50/infer": {
+      "rows": 2672,
+      "header": "b7ceeb53dbe53118a03a0844124c35145531655790bc616fcdc638501ad87b96",
+      "selected": false,
+      "gold": "d6491c035229bbda7d9da284f6b14659640e2c5cfe4746d3660242b1049dc87b",
+      "allEdits": {
+        "tool.draw-set": 0,
+        "tool.draw-scale": 0,
+        "tool.draw-rename": 0
+      },
+      "adjacent": {
+        "tool.draw-set": 0,
+        "tool.draw-scale": 0,
+        "tool.draw-rename": 0
+      },
+      "candidateRows": 0
+    },
+    "openings86/paired/trunk59-a-changed-0": {
+      "rows": 1342,
+      "header": "9357cd3089255d052656abe700dec19190cc41a497d52e90868a87e84bcba1b7",
+      "selected": false,
+      "gold": "dc48cd7ee5382be2031b3d7df54f014669f6e93369028a273707f6d8623cc868",
+      "allEdits": {
+        "tool.draw-set": 236,
+        "tool.draw-scale": 64,
+        "tool.draw-rename": 160
+      },
+      "adjacent": {
+        "tool.draw-set": 173,
+        "tool.draw-scale": 42,
+        "tool.draw-rename": 107
+      },
+      "candidateRows": 322,
+      "reason": "Source schedule has no pinned ordered scene"
+    },
+    "openings86/paired/trunk59-a-changed-1": {
+      "rows": 1342,
+      "header": "72359fb9b5fcd88b4a5b66296c4242d6bffe48fd0dfa0085d55c21e33d6c0ed7",
+      "selected": false,
+      "gold": "5f94b4308ab3b14897b6346cf58d0b230f51940e256ede7e8db090bad7622065",
+      "allEdits": {
+        "tool.draw-set": 203,
+        "tool.draw-scale": 74,
+        "tool.draw-rename": 143
+      },
+      "adjacent": {
+        "tool.draw-set": 146,
+        "tool.draw-scale": 48,
+        "tool.draw-rename": 90
+      },
+      "candidateRows": 283,
+      "reason": "Source schedule has no pinned ordered scene"
+    },
+    "openings86/paired/trunk59-a-changed-2": {
+      "rows": 1341,
+      "header": "8bee9cde6ef00534d116e7816ac4fa3de4aba2d62357e34c209e79a0d774df00",
+      "selected": false,
+      "gold": "13fa685c600ea22d2677e2eb4bde1efbb6e8832303ec19796a73ebe3494b1d8d",
+      "allEdits": {
+        "tool.draw-set": 209,
+        "tool.draw-scale": 74,
+        "tool.draw-rename": 131
+      },
+      "adjacent": {
+        "tool.draw-set": 155,
+        "tool.draw-scale": 49,
+        "tool.draw-rename": 77
+      },
+      "candidateRows": 279,
+      "reason": "Source schedule has no pinned ordered scene"
+    },
+    "openings86/paired/trunk59-a-changed-3": {
+      "rows": 1341,
+      "header": "127910f4bb380af78869a9d66fa61ae268fda193166430dc5a9014d3f4a6c26a",
+      "selected": false,
+      "gold": "a7a111eb769339b1ef1ed126c238183f3c4df8960ba525ceaa780a5c297e155d",
+      "allEdits": {
+        "tool.draw-set": 240,
+        "tool.draw-scale": 65,
+        "tool.draw-rename": 151
+      },
+      "adjacent": {
+        "tool.draw-set": 181,
+        "tool.draw-scale": 41,
+        "tool.draw-rename": 98
+      },
+      "candidateRows": 319,
+      "reason": "Source schedule has no pinned ordered scene"
+    },
+    "trunk59/b/changed-0": {
+      "rows": 2,
+      "header": "cfa367656fccf22c70725dc16d64ba144a417543eaf31dbca0801ece84bbd250",
+      "selected": false,
+      "gold": "4cc1b7a5c4ba68651f4d01676585eae19c96465d134b3777cb0c00bee4a0e1bc",
+      "allEdits": {
+        "tool.draw-set": 2,
+        "tool.draw-scale": 0,
+        "tool.draw-rename": 0
+      },
+      "adjacent": {
+        "tool.draw-set": 2,
+        "tool.draw-scale": 0,
+        "tool.draw-rename": 0
+      },
+      "candidateRows": 2,
+      "reason": "Source schedule has no pinned ordered scene"
+    },
+    "mass38/order74-refresh-composition60-opus": {
+      "rows": 1461,
+      "header": "a9cdcbf7962c339a2208b503513cbbd905413cd7ab871f05292003b32c347522",
+      "selected": true,
+      "gold": "56eba967ac596357a565f93c9bbee36356963625aa3bde09024e075faf785ccb",
+      "allEdits": {
+        "tool.draw-set": 2774,
+        "tool.draw-scale": 0,
+        "tool.draw-rename": 931
+      },
+      "adjacent": {
+        "tool.draw-set": 2774,
+        "tool.draw-scale": 0,
+        "tool.draw-rename": 931
+      },
+      "candidateRows": 1435,
+      "scene": "order74-refresh-composition60-opus/scene.jsonl",
+      "sceneHash": "1dde05e16819c01c06fe961c2f6fa37e76d88118eac40399ac67c8201a828195",
+      "dest": "mass38/targets94-order74-refresh-composition60-opus",
+      "indices": "7039d0350ad934843f83c4656103b02f24eadabab6d84b91a7698dc0d4a405dd"
+    },
+    "mass38/order74-refresh-composition60-sol": {
+      "rows": 1504,
+      "header": "e0d55f63b2679ad938149fb20ead96b35e97ebfc4667c781405423387868df3f",
+      "selected": true,
+      "gold": "a855b2da96331c2416a7bd24bd8f042dbcf315dcfb33cfaae60f105a7dcaf0b0",
+      "allEdits": {
+        "tool.draw-set": 2852,
+        "tool.draw-scale": 0,
+        "tool.draw-rename": 953
+      },
+      "adjacent": {
+        "tool.draw-set": 2852,
+        "tool.draw-scale": 0,
+        "tool.draw-rename": 953
+      },
+      "candidateRows": 1476,
+      "scene": "order74-refresh-composition60-sol/scene.jsonl",
+      "sceneHash": "6f59ac27b63e2d2783d6969a44230fcb6ecab6bbc6731aac7057faf74cd84eb4",
+      "dest": "mass38/targets94-order74-refresh-composition60-sol",
+      "indices": "53e61af6295388ad329e17b91f88a16e8bdb839ae9a7c1669a53e61dbdf56885"
+    },
+    "mass38/order74-refresh-composition60-sonnet": {
+      "rows": 1495,
+      "header": "214dacb3a66c1e20185820bfab9273f8622ea30749893fb2bcd5b1916f9a9916",
+      "selected": true,
+      "gold": "ffddcad097b807b81f01e2f813273fe33d099ae1a3eeb4951e9fe4117191c4ec",
+      "allEdits": {
+        "tool.draw-set": 2823,
+        "tool.draw-scale": 0,
+        "tool.draw-rename": 965
+      },
+      "adjacent": {
+        "tool.draw-set": 2823,
+        "tool.draw-scale": 0,
+        "tool.draw-rename": 965
+      },
+      "candidateRows": 1470,
+      "scene": "order74-refresh-composition60-sonnet/scene.jsonl",
+      "sceneHash": "3977069564281a20dd6e21c7a77f5f0ace27439aa6d9d90b41b7703e93258b0c",
+      "dest": "mass38/targets94-order74-refresh-composition60-sonnet",
+      "indices": "ecfb37812faefae9c3cb2acb5a7e8112348c7c92bb064e9c6e274796af7bfc1d"
+    },
+    "mass38/order74-refresh-composition60-haiku": {
+      "rows": 1522,
+      "header": "25b14e8d8ca8f1e999376dbca50b325890fe323dbb6432d765a22a518ec9a4ff",
+      "selected": true,
+      "gold": "1643cb423de78f95483cb6392c07ad1bfe13882772f666382c92cc808453fa53",
+      "allEdits": {
+        "tool.draw-set": 2887,
+        "tool.draw-scale": 0,
+        "tool.draw-rename": 970
+      },
+      "adjacent": {
+        "tool.draw-set": 2887,
+        "tool.draw-scale": 0,
+        "tool.draw-rename": 970
+      },
+      "candidateRows": 1494,
+      "scene": "order74-refresh-composition60-haiku/scene.jsonl",
+      "sceneHash": "a08e5d37e2a6749d14e4d2e9e0fc91ff7a223f2067a65ecfc4f51a393742f5fa",
+      "dest": "mass38/targets94-order74-refresh-composition60-haiku",
+      "indices": "24e0127b5f10917a912331cf0b94aff2309c46b141f1b05ffc2aacdc34aa12ec"
+    },
+    "mass38/order74-refresh-composition60-terra": {
+      "rows": 1467,
+      "header": "b93f3777708bd00134369488ef5dccbd7dac7b8f9a8bbedd194ea80d184ec28b",
+      "selected": true,
+      "gold": "bebd3bc2add834d9fbaa190737a3fc6c38ea130baf36f79c863d1c0059958aa0",
+      "allEdits": {
+        "tool.draw-set": 2790,
+        "tool.draw-scale": 0,
+        "tool.draw-rename": 933
+      },
+      "adjacent": {
+        "tool.draw-set": 2790,
+        "tool.draw-scale": 0,
+        "tool.draw-rename": 933
+      },
+      "candidateRows": 1437,
+      "scene": "order74-refresh-composition60-terra/scene.jsonl",
+      "sceneHash": "0ce322fbf59a159dba3695c6ee3b84326061a8e87fe25a4796968f338bcb070f",
+      "dest": "mass38/targets94-order74-refresh-composition60-terra",
+      "indices": "f44c60025a42c2abb76cfba948684989826c254ea416193a1e9ba7580eb45c4d"
+    },
+    "mass38/order74-refresh-composition60-luna": {
+      "rows": 1359,
+      "header": "3b4ecfdf9f87df6e6182e9c974d8622e45cff7dea7a2176d140f6b8624525f11",
+      "selected": true,
+      "gold": "9633eaa554cfd5045003ef5f2ff4a471d72a7780e29b88a5dd2eb905b9948f38",
+      "allEdits": {
+        "tool.draw-set": 2509,
+        "tool.draw-scale": 0,
+        "tool.draw-rename": 901
+      },
+      "adjacent": {
+        "tool.draw-set": 2509,
+        "tool.draw-scale": 0,
+        "tool.draw-rename": 901
+      },
+      "candidateRows": 1332,
+      "scene": "order74-refresh-composition60-luna/scene.jsonl",
+      "sceneHash": "6a7a97c56117eebc70424ac6ccc1eed20bf058acc58a55e8047efeecaa9b310f",
+      "dest": "mass38/targets94-order74-refresh-composition60-luna",
+      "indices": "ed68cf208dfcb75393411f65036ba9888fc6b215fc2b7176440de164fb87fa3e"
+    },
+    "mass38/order74-A-opus": {
+      "rows": 3226,
+      "header": "373a0a4f7da54ddad076186904b47f0a89d93f90ab1e2d6feb36cbb513dd4526",
+      "selected": true,
+      "gold": "7ff5f1b2e0293f09d4f891bb9151660a6a2f04299cba299bacdef166189f71c2",
+      "allEdits": {
+        "tool.draw-set": 2410,
+        "tool.draw-scale": 0,
+        "tool.draw-rename": 808
+      },
+      "adjacent": {
+        "tool.draw-set": 2410,
+        "tool.draw-scale": 0,
+        "tool.draw-rename": 808
+      },
+      "candidateRows": 2507,
+      "scene": "order74-A-opus/scene.jsonl",
+      "sceneHash": "9d8c0ce480c8e5d5b10ed31241853b676f1dd324728a50f2af67dc4090f4f426",
+      "dest": "mass38/targets94-order74-A-opus",
+      "indices": "c2b43de2b75ccc7da0edd8f86eda8c301314a69cf214bd382185ba151bda3ed2"
+    },
+    "mass38/order74-A-sol": {
+      "rows": 1048,
+      "header": "dcffd38e58c2970e1314334d5f04b32d97a560fbdbbca3577194d725b57eabb1",
+      "selected": true,
+      "gold": "731f8fdb62a696264f000318980b2f8f300fac2fd210f753bbca30ceed406660",
+      "allEdits": {
+        "tool.draw-set": 782,
+        "tool.draw-scale": 0,
+        "tool.draw-rename": 268
+      },
+      "adjacent": {
+        "tool.draw-set": 782,
+        "tool.draw-scale": 0,
+        "tool.draw-rename": 268
+      },
+      "candidateRows": 806,
+      "scene": "order74-A-sol/scene.jsonl",
+      "sceneHash": "3dcfe38fceca3d4fb0b4ef9a1522d183caeed4275e3b3b8b29f90bb9e5612b9d",
+      "dest": "mass38/targets94-order74-A-sol",
+      "indices": "fa1f143a907a4e74ba834557f51ee74c52cf3dbcf23ba8998a24a5a92b36bac8"
+    },
+    "mass38/order74-A-sonnet": {
+      "rows": 3229,
+      "header": "0018672e9b3fa804816a274a51bbb63e4ad2a29be0f41a59e960be733bd3644c",
+      "selected": true,
+      "gold": "f40bdd322d89fafb1d2d9c07a00ceffc2069acf8a9f306d5f71ff5e62c28ecd0",
+      "allEdits": {
+        "tool.draw-set": 2417,
+        "tool.draw-scale": 0,
+        "tool.draw-rename": 808
+      },
+      "adjacent": {
+        "tool.draw-set": 2417,
+        "tool.draw-scale": 0,
+        "tool.draw-rename": 808
+      },
+      "candidateRows": 2509,
+      "scene": "order74-A-sonnet/scene.jsonl",
+      "sceneHash": "b472c1f5d86b2472fb2c03f09771ee5c3ef2ba426f3efb3f30b26a015fb2d4d4",
+      "dest": "mass38/targets94-order74-A-sonnet",
+      "indices": "5ad73a049e7614e6881605255059a9c3ab6b1593c1229d8a04034d0a8c2f8ac7"
+    },
+    "mass38/order74-A-haiku": {
+      "rows": 3234,
+      "header": "f4c0b1a181fb34d7f16e1a7957ca1e8cf0cba2bc50a32515a56e696127b03db2",
+      "selected": true,
+      "gold": "0f2c0975dbd213ec775d189499baebebba702e326183d59b2b5afae490842e67",
+      "allEdits": {
+        "tool.draw-set": 2422,
+        "tool.draw-scale": 0,
+        "tool.draw-rename": 810
+      },
+      "adjacent": {
+        "tool.draw-set": 2422,
+        "tool.draw-scale": 0,
+        "tool.draw-rename": 810
+      },
+      "candidateRows": 2515,
+      "scene": "order74-A-haiku/scene.jsonl",
+      "sceneHash": "53a73add577c60416a2c2fc19d51b0dc2beaaa5b75b03cf2d3c4bc2c4a562bfe",
+      "dest": "mass38/targets94-order74-A-haiku",
+      "indices": "41b09980102266988c4064b49492901c638da4745c51d1b11cddfb82599673b9"
+    },
+    "mass38/order74-A-terra": {
+      "rows": 1858,
+      "header": "091390bd7c593e5ad65a13bbf2ede33da6271a92a2907573e41875ce862163fe",
+      "selected": true,
+      "gold": "edc0953759d8dbec3257b9f5d7f4cfb451f1433d0914735350654df5b2bafb01",
+      "allEdits": {
+        "tool.draw-set": 1397,
+        "tool.draw-scale": 0,
+        "tool.draw-rename": 472
+      },
+      "adjacent": {
+        "tool.draw-set": 1397,
+        "tool.draw-scale": 0,
+        "tool.draw-rename": 472
+      },
+      "candidateRows": 1437,
+      "scene": "order74-A-terra/scene.jsonl",
+      "sceneHash": "217f0c04bb5aa107ea732883010dce90d2cc51efb829440ce98d0cc56e8013c6",
+      "dest": "mass38/targets94-order74-A-terra",
+      "indices": "658ad408a173a74905118f7a97295d75eba3f6e91611a9d27ebea5ebe9a56c41"
+    },
+    "mass38/order74-A-luna": {
+      "rows": 3214,
+      "header": "362b1af131023ebc4efc502e7b06c19535c66e3e3e06f8ea6a96eeadcc2847b7",
+      "selected": true,
+      "gold": "e45979ea45ea9632d6bc3c83f40fa648aa926fb8a0375f3486cb55274ef02f57",
+      "allEdits": {
+        "tool.draw-set": 2402,
+        "tool.draw-scale": 0,
+        "tool.draw-rename": 804
+      },
+      "adjacent": {
+        "tool.draw-set": 2402,
+        "tool.draw-scale": 0,
+        "tool.draw-rename": 804
+      },
+      "candidateRows": 2496,
+      "scene": "order74-A-luna/scene.jsonl",
+      "sceneHash": "3ec61d15fb412ea09c8864b51fe1c7a227460a80dba92e98eac90c2f7afa395b",
+      "dest": "mass38/targets94-order74-A-luna",
+      "indices": "d8375d43681b994b145e9975d6e330cf7acca5a0ceefec94744c4793e03c4f41"
+    },
+    "mass38/order74-B-contrast-0": {
+      "rows": 2978,
+      "header": "634db6f0cc7fe0304c644f63578a88a2629856cc8a3822ed1f95407665ff4c4f",
+      "selected": true,
+      "gold": "7521bcce6a34c47f7d752468402d6c4cba8f6d44edf6009c7404047285a7ff72",
+      "allEdits": {
+        "tool.draw-set": 772,
+        "tool.draw-scale": 83,
+        "tool.draw-rename": 140
+      },
+      "adjacent": {
+        "tool.draw-set": 772,
+        "tool.draw-scale": 83,
+        "tool.draw-rename": 140
+      },
+      "candidateRows": 995,
+      "scene": "order74-B-contrast-0/scene.jsonl",
+      "sceneHash": "775761be193ddca803554e63da11f8027e426d9f0308714b8ee9071290a30188",
+      "dest": "mass38/targets94-order74-B-contrast-0",
+      "indices": "c622852e0516868fb7ec702fb03fbc6f4b2d246e69b3db903da76be8fbdfe8eb"
+    },
+    "mass38/order74-B-contrast-1": {
+      "rows": 2960,
+      "header": "4d574ef67958255d4b2eb4c16fae329edb3907775af34a94a44372a0e139a56e",
+      "selected": true,
+      "gold": "ff2f3edab11351113a3ef92a87686b7fbe264a33d3710ba7e9c73eaeb3a46fa1",
+      "allEdits": {
+        "tool.draw-set": 778,
+        "tool.draw-scale": 72,
+        "tool.draw-rename": 140
+      },
+      "adjacent": {
+        "tool.draw-set": 778,
+        "tool.draw-scale": 72,
+        "tool.draw-rename": 140
+      },
+      "candidateRows": 990,
+      "scene": "order74-B-contrast-1/scene.jsonl",
+      "sceneHash": "80df6f0f068be507bffcf68b6be99f03441d55dd74181e5ddd3fd3141d789fae",
+      "dest": "mass38/targets94-order74-B-contrast-1",
+      "indices": "433950fc2ef43d3e0c9eb2484f39b7c57fc2da1890316acb07707d8c216390a1"
+    },
+    "mass38/order74-B-contrast-2": {
+      "rows": 2950,
+      "header": "7b20d02569cc89a97a7438a4520c30b4d93cf63154141e89f876685ff87fc70e",
+      "selected": true,
+      "gold": "475dd55f19c77939ba6c9c9a1692703a705f2ef3a1408e14ba8b9535da61154d",
+      "allEdits": {
+        "tool.draw-set": 746,
+        "tool.draw-scale": 99,
+        "tool.draw-rename": 140
+      },
+      "adjacent": {
+        "tool.draw-set": 746,
+        "tool.draw-scale": 99,
+        "tool.draw-rename": 140
+      },
+      "candidateRows": 985,
+      "scene": "order74-B-contrast-2/scene.jsonl",
+      "sceneHash": "23f51865272fb0fec6fb045516ce2c49a7ff7d9134625e08a4c45fd488a358a4",
+      "dest": "mass38/targets94-order74-B-contrast-2",
+      "indices": "4880f102a9db3e8f75124b5ac360941279da131b6b1d9fe41b3f54fca3e8e68e"
+    },
+    "mass38/order74-B-contrast-3": {
+      "rows": 2979,
+      "header": "d0517a242a1ed9d886d1e8bfee8e020c0ba81a907c7ada66180001bfcf4de3c5",
+      "selected": true,
+      "gold": "e201ba5168996f2e779f28e4d18e2d7636079115ca0bec67537cd3c7d484ecb7",
+      "allEdits": {
+        "tool.draw-set": 758,
+        "tool.draw-scale": 93,
+        "tool.draw-rename": 144
+      },
+      "adjacent": {
+        "tool.draw-set": 758,
+        "tool.draw-scale": 93,
+        "tool.draw-rename": 144
+      },
+      "candidateRows": 995,
+      "scene": "order74-B-contrast-3/scene.jsonl",
+      "sceneHash": "7752c8adf12acb2f8c044399bd6258e1a8cf31d4263efec4cab7f7eaa1e5538d",
+      "dest": "mass38/targets94-order74-B-contrast-3",
+      "indices": "309d37c011faab33b2a958e7b2842a8ecff37df5091a2a3a0ef069f445301c33"
+    },
+    "mass38/order74-B-contrast-4": {
+      "rows": 2950,
+      "header": "865d04a8d66a4c8c44ea8b960a3d9df0efdf0e298299354f89985c7d92984222",
+      "selected": true,
+      "gold": "9d7c38c90a441f16b8573f6e083b4d813a5ff77022c3b667d8ba5b2f54e7a164",
+      "allEdits": {
+        "tool.draw-set": 771,
+        "tool.draw-scale": 73,
+        "tool.draw-rename": 142
+      },
+      "adjacent": {
+        "tool.draw-set": 771,
+        "tool.draw-scale": 73,
+        "tool.draw-rename": 142
+      },
+      "candidateRows": 986,
+      "scene": "order74-B-contrast-4/scene.jsonl",
+      "sceneHash": "e5c6dc0c830150f817084cc8378b7ac9cbf9c949614c6fea087e6fe4da1fa60d",
+      "dest": "mass38/targets94-order74-B-contrast-4",
+      "indices": "13650927fcbcec3275e3903d6e93d1444369b1e1ec5bd1b79e18cbf96582f88f"
+    },
+    "mass38/order74-B-contrast-5": {
+      "rows": 2969,
+      "header": "ecb7595dbeb7d0757cb0d8dda9003201f03e2edbe8119334b736d83d67fa1c23",
+      "selected": true,
+      "gold": "63f895ab9c4c7122a213098768c68d057dde2a10bd6a344f553bd5f65323229e",
+      "allEdits": {
+        "tool.draw-set": 754,
+        "tool.draw-scale": 94,
+        "tool.draw-rename": 143
+      },
+      "adjacent": {
+        "tool.draw-set": 754,
+        "tool.draw-scale": 94,
+        "tool.draw-rename": 143
+      },
+      "candidateRows": 991,
+      "scene": "order74-B-contrast-5/scene.jsonl",
+      "sceneHash": "28d7f547421a8fa056255715f3fda192ac276cbde7127be896f22683d5818a4b",
+      "dest": "mass38/targets94-order74-B-contrast-5",
+      "indices": "2f4ddfdaf1a1c10eb8b5c3c874f30575c279a14292b385e5e062c6b763beeb50"
+    },
+    "mass38/order74-C-contrast": {
+      "rows": 2383,
+      "header": "7f332764a6fbdbecc7839804570d3b200cdaebe5a9257bfef5095e456a060ddf",
+      "selected": true,
+      "gold": "3f18c6edd1bef701e7d847a6a1d560efc1c2810b94a0a50df7886a2d5d65e66f",
+      "allEdits": {
+        "tool.draw-set": 1597,
+        "tool.draw-scale": 190,
+        "tool.draw-rename": 596
+      },
+      "adjacent": {
+        "tool.draw-set": 1597,
+        "tool.draw-scale": 190,
+        "tool.draw-rename": 596
+      },
+      "candidateRows": 2383,
+      "scene": "order74-C-contrast/scene.jsonl",
+      "sceneHash": "a0a1c8387e96c2074d604195d9a194515e9a344e113684bc57d07e1c1aeee7c4",
+      "dest": "mass38/targets94-order74-C-contrast",
+      "indices": "930c01c0dcaef03e6218eeee3f266bfa4c263c03f8c073251ff04e9121ecf93d"
+    },
+    "mass38/order74-D-contrast": {
+      "rows": 2368,
+      "header": "e713ffd7efd91635873267808021046db42d87ea6d5af105558ba00da81709e2",
+      "selected": true,
+      "gold": "257040dc88f7aef9230a7dbe350ca09e05aa3ae9ab4551453f500ea7e5c15e48",
+      "allEdits": {
+        "tool.draw-set": 3125,
+        "tool.draw-scale": 328,
+        "tool.draw-rename": 1156
+      },
+      "adjacent": {
+        "tool.draw-set": 3125,
+        "tool.draw-scale": 328,
+        "tool.draw-rename": 1156
+      },
+      "candidateRows": 2163,
+      "scene": "order74-D-contrast/scene.jsonl",
+      "sceneHash": "69f47b225637e3180b23f1b827b9d1e58aa73d3758cb0a17a7bf3eb9e9f69985",
+      "dest": "mass38/targets94-order74-D-contrast",
+      "indices": "d6790c669e671446da865530db3ed22ed4d8761b045fdc2f915724f69a123d06"
+    },
+    "mass38/order74-E-contrast": {
+      "rows": 2959,
+      "header": "8f533022a562ab0161ffbae10cff7b0f2605ba4bdc4f2f602247d5d1be7e762f",
+      "selected": true,
+      "gold": "6efac0f9ffea7856b7f40dc04df5f33600cff9a19cb01de6534c35b2867b683b",
+      "allEdits": {
+        "tool.draw-set": 0,
+        "tool.draw-scale": 0,
+        "tool.draw-rename": 1465
+      },
+      "adjacent": {
+        "tool.draw-set": 0,
+        "tool.draw-scale": 0,
+        "tool.draw-rename": 1465
+      },
+      "candidateRows": 1465,
+      "scene": "order74-E-contrast/scene.jsonl",
+      "sceneHash": "318de328696b483cc25c8cb3505e65dc55d578afa7d0efcc1525645d6d0f9d0d",
+      "dest": "mass38/targets94-order74-E-contrast",
+      "indices": "a635ee921128bb57ccd52d7ac6c52e00cb430d2b5169b0925dff16416969d5d4"
+    },
+    "mass38/order74-F-contrast": {
+      "rows": 2439,
+      "header": "4b1989db475f036185961d1165a2707c7dce2947b4b4bd79e4033d217bc60682",
+      "selected": true,
+      "gold": "dad3bfe11842bf20f9c415a652f67bb5a4056c67416f8a3d9a5ef83bc64c1c11",
+      "allEdits": {
+        "tool.draw-set": 991,
+        "tool.draw-scale": 0,
+        "tool.draw-rename": 0
+      },
+      "adjacent": {
+        "tool.draw-set": 991,
+        "tool.draw-scale": 0,
+        "tool.draw-rename": 0
+      },
+      "candidateRows": 991,
+      "scene": "order74-F-contrast/scene.jsonl",
+      "sceneHash": "31b1d03a32c749e65db9e23b6f1c4ea92b193eac0eb06debf658da32d002d75d",
+      "dest": "mass38/targets94-order74-F-contrast",
+      "indices": "b2830b6f95870f5f26012a2b603dcd4abd539b1d1669393baa314f84b056663f"
+    },
+    "mass38/order74-G-contrast": {
+      "rows": 2357,
+      "header": "0f3cd2e41a63f1e1711dc5087f008abc52407370190a64bfef2a922d9800a508",
+      "selected": false,
+      "gold": "264045b40e7f14d97bd094157c816ee26641de823826fd5263ef9f2a0b79d188",
+      "allEdits": {
+        "tool.draw-set": 0,
+        "tool.draw-scale": 0,
+        "tool.draw-rename": 0
+      },
+      "adjacent": {
+        "tool.draw-set": 0,
+        "tool.draw-scale": 0,
+        "tool.draw-rename": 0
+      },
+      "candidateRows": 0
+    },
+    "mass38/order74-H-contrast": {
+      "rows": 1191,
+      "header": "b8d3845b40b19c40c4615ad5ce8c45560be64e24af3fdfb382f6d82a7ed34bfb",
+      "selected": true,
+      "gold": "a316048289990c37ecfeecbbf184d4ce4c9f437a52f0bd072f55c3b9c04eb078",
+      "allEdits": {
+        "tool.draw-set": 861,
+        "tool.draw-scale": 77,
+        "tool.draw-rename": 253
+      },
+      "adjacent": {
+        "tool.draw-set": 861,
+        "tool.draw-scale": 77,
+        "tool.draw-rename": 253
+      },
+      "candidateRows": 1191,
+      "scene": "order74-H-contrast/scene.jsonl",
+      "sceneHash": "713fa14ade98d1d6fe2584eefc1aaef757a0a140f4db61762a0ea1f93a7b1365",
+      "dest": "mass38/targets94-order74-H-contrast",
+      "indices": "99367cbec6b55aef5f518c8bfa6d731d2035768162bcc0db62b7a3435fe2eaf0"
+    },
+    "mass38/order74-I-contrast": {
+      "rows": 1176,
+      "header": "53e12bc7438b43c374214dde4e3f6a8ea44fe71ce35910a32d49d85dc96dc1e2",
+      "selected": true,
+      "gold": "10c5fde3350bfd84f53c264dc32985e68b1669cbbed6da2c46366b8579e5f1b6",
+      "allEdits": {
+        "tool.draw-set": 398,
+        "tool.draw-scale": 48,
+        "tool.draw-rename": 150
+      },
+      "adjacent": {
+        "tool.draw-set": 398,
+        "tool.draw-scale": 48,
+        "tool.draw-rename": 150
+      },
+      "candidateRows": 596,
+      "scene": "order74-I-contrast/scene.jsonl",
+      "sceneHash": "0cd811fab8d26abe6aee15cd1ce4501c457cf06bb55f1d703fd61b8343ea827e",
+      "dest": "mass38/targets94-order74-I-contrast",
+      "indices": "05d3fb37af64000198306feab4ac0a5bc50a93ec869c8f8c6a29c6d553bd32fd"
+    },
+    "mass38/order74-J-contrast": {
+      "rows": 796,
+      "header": "606cd6e635f7458c659bae18af9d5410b0d0b92b32a83c12d2040e2d7a9df24a",
+      "selected": true,
+      "gold": "1c523ec0084e37bc3340d9112d5cf8a221d517b27e482ef0491825ea67e7eaae",
+      "allEdits": {
+        "tool.draw-set": 280,
+        "tool.draw-scale": 19,
+        "tool.draw-rename": 100
+      },
+      "adjacent": {
+        "tool.draw-set": 280,
+        "tool.draw-scale": 19,
+        "tool.draw-rename": 100
+      },
+      "candidateRows": 399,
+      "scene": "order74-J-contrast/scene.jsonl",
+      "sceneHash": "bcb12c000f2b9bf14ae0660a37a0b5ec9d841ee0194c3e85d7187b942bd67f34",
+      "dest": "mass38/targets94-order74-J-contrast",
+      "indices": "191dc0ee3b40ea1402c606bcfd5a018c1e953f9f8a833303a4429f558a1442d5"
+    },
+    "mass38/connections86-0": {
+      "rows": 2095,
+      "header": "68454a66672b41eed53af1637009c9e56e410a92ab2d5f19cefedc7f05cae548",
+      "selected": true,
+      "gold": "f4f9e98b7c9c1e5ef4494ee43842dfa1c84c2891ca402d97696320be2d0f85d2",
+      "allEdits": {
+        "tool.draw-set": 145,
+        "tool.draw-scale": 65,
+        "tool.draw-rename": 0
+      },
+      "adjacent": {
+        "tool.draw-set": 145,
+        "tool.draw-scale": 65,
+        "tool.draw-rename": 0
+      },
+      "candidateRows": 129,
+      "scene": "connections86-0/scene.jsonl",
+      "sceneHash": "7c0e7246d9c110db7524a62718bd26d352c06877ecf05fedbb1deddaf32436c0",
+      "dest": "mass38/targets94-connections86-0",
+      "indices": "f6d9649efcbac34bec8ebde2010c13e7a172cbcc48aa56c20d114c8141447a44"
+    },
+    "mass38/connections86-1": {
+      "rows": 2100,
+      "header": "3589b17c313dc69bbbdeb0197848f06fb535c31607547ef4e425de7053e65a50",
+      "selected": true,
+      "gold": "8e431e08c46d13b58da2126634c2b3bb868098b4071474355a963422bd5182bc",
+      "allEdits": {
+        "tool.draw-set": 134,
+        "tool.draw-scale": 80,
+        "tool.draw-rename": 0
+      },
+      "adjacent": {
+        "tool.draw-set": 134,
+        "tool.draw-scale": 80,
+        "tool.draw-rename": 0
+      },
+      "candidateRows": 131,
+      "scene": "connections86-1/scene.jsonl",
+      "sceneHash": "29cacf65369f48c0709f84be5c4c91070975452b45b25aa94e7dd81408f38983",
+      "dest": "mass38/targets94-connections86-1",
+      "indices": "422b026de93ee8ebe80f74697bac86ae2648860532372ce57ed868008d0ce195"
+    },
+    "mass38/connections86-2": {
+      "rows": 2140,
+      "header": "08b66b8a70ec8522006555802fc02c95ce9b87dfe9ae80f99b8cf950811b8675",
+      "selected": true,
+      "gold": "7c9be17e1e70af682865a447287a6466f7f99523569df178ccf64f817430d5b3",
+      "allEdits": {
+        "tool.draw-set": 164,
+        "tool.draw-scale": 75,
+        "tool.draw-rename": 0
+      },
+      "adjacent": {
+        "tool.draw-set": 164,
+        "tool.draw-scale": 75,
+        "tool.draw-rename": 0
+      },
+      "candidateRows": 144,
+      "scene": "connections86-2/scene.jsonl",
+      "sceneHash": "ba07a48d559f7ecde08cffc1921b49b159dc9a270dc214adea9bcad9e663460d",
+      "dest": "mass38/targets94-connections86-2",
+      "indices": "b687497f85e58a8c62291c38e8a266ce3d30861792c8ed5033caa7036a8b4c88"
+    },
+    "mass38/blend86-connections86-3": {
+      "rows": 2066,
+      "header": "1b68d4ab33ee416d30c91a37fbdfe52e13c6d140cdd2fdd860679ee9ff53a0c9",
+      "selected": true,
+      "gold": "3ff90f538ad41c21f0eaa39eeb7d9a162fd8db5a985c55ed7223fa048afd6599",
+      "allEdits": {
+        "tool.draw-set": 154,
+        "tool.draw-scale": 73,
+        "tool.draw-rename": 0
+      },
+      "adjacent": {
+        "tool.draw-set": 154,
+        "tool.draw-scale": 73,
+        "tool.draw-rename": 0
+      },
+      "candidateRows": 138,
+      "scene": "connections86-3/scene.jsonl",
+      "sceneHash": "91dc8bb35dde06c132561e9168898ad15e90906b1b0ab1b686f11c5ec4c12720",
+      "dest": "mass38/targets94-blend86-connections86-3",
+      "indices": "5ec518747f9f799ce03cf410cbed6d857f0725796cd9cb398e871a9bba70f73d"
+    },
+    "mass38/connections86-4": {
+      "rows": 2164,
+      "header": "e0da88331add38c224cb9dfded19bff03ddd7b48e1867973bde9c5a82ea76d95",
+      "selected": true,
+      "gold": "6026da69134a0cc7e1b7a769459a171610882ab6384b826bd17eb81402c0e405",
+      "allEdits": {
+        "tool.draw-set": 161,
+        "tool.draw-scale": 84,
+        "tool.draw-rename": 0
+      },
+      "adjacent": {
+        "tool.draw-set": 161,
+        "tool.draw-scale": 84,
+        "tool.draw-rename": 0
+      },
+      "candidateRows": 147,
+      "scene": "connections86-4/scene.jsonl",
+      "sceneHash": "1635c6166986653bf5fe4cc041d592adacb823499aadf164489015f60e0b55df",
+      "dest": "mass38/targets94-connections86-4",
+      "indices": "81c635c4b285ce2c01109a246fa4f77783c5c554431fce6c8613dc6bec5c88fb"
+    },
+    "mass38/connections86-5": {
+      "rows": 2171,
+      "header": "c32e32bbd7611d727d6fb2d0bcd385243728eacd27dd09aa70a279dd69489b28",
+      "selected": true,
+      "gold": "7a32d73c2ab7d8aea60e27fd7e6313d9d05343c599b4bc4ed8cc25c5efe30442",
+      "allEdits": {
+        "tool.draw-set": 160,
+        "tool.draw-scale": 88,
+        "tool.draw-rename": 0
+      },
+      "adjacent": {
+        "tool.draw-set": 160,
+        "tool.draw-scale": 88,
+        "tool.draw-rename": 0
+      },
+      "candidateRows": 149,
+      "scene": "connections86-5/scene.jsonl",
+      "sceneHash": "abf2145b11e83b90b02db211837cdad2e5f10b3678345bae9e3b8149766da07f",
+      "dest": "mass38/targets94-connections86-5",
+      "indices": "a4b6b0134e1fa54deec1c9001a5e7faabe6f2b4643f39cb3405449e2251c63dd"
+    },
+    "mass38/renames86-0": {
+      "rows": 1011,
+      "header": "5393a50f9f03a8f79bc2b68752f18a035cc80d3ba35da1815e9230406ad64a29",
+      "selected": true,
+      "gold": "0bed4b359c6288d626fb60172caf0af62b8f51fd3f8ab87b1e5861d579c8e7c8",
+      "allEdits": {
+        "tool.draw-set": 164,
+        "tool.draw-scale": 96,
+        "tool.draw-rename": 887
+      },
+      "adjacent": {
+        "tool.draw-set": 164,
+        "tool.draw-scale": 96,
+        "tool.draw-rename": 887
+      },
+      "candidateRows": 887,
+      "scene": "renames86-0/scene.jsonl",
+      "sceneHash": "622fae31fad15437359b92a76715b4a189e76ff4c22d0dafa10097dbf8714108",
+      "dest": "mass38/targets94-renames86-0",
+      "indices": "1afd9efb5b15b33275aac2bbed569831ddb0d9ccbbb085ed5ec1114e73f30e44"
+    },
+    "mass38/renames86-1": {
+      "rows": 1002,
+      "header": "9fdd517c769dbed42842d2557c66bbfaa6b48e6df464d52f2faf634e384b50e3",
+      "selected": true,
+      "gold": "ac728ad89b9b38ee070792bc1932538d5e5e7746c7af13dba68bec526afaa6c6",
+      "allEdits": {
+        "tool.draw-set": 159,
+        "tool.draw-scale": 85,
+        "tool.draw-rename": 876
+      },
+      "adjacent": {
+        "tool.draw-set": 159,
+        "tool.draw-scale": 85,
+        "tool.draw-rename": 876
+      },
+      "candidateRows": 876,
+      "scene": "renames86-1/scene.jsonl",
+      "sceneHash": "6b7bb660968aab6375a3c616f5a1db9f21f6d86bcc119bec6c30dd4aaa01b8a8",
+      "dest": "mass38/targets94-renames86-1",
+      "indices": "4fce5b4d3aec257c28e17eea7831c43a06587ef41d92d70c73e4fa0ed8d48a9f"
+    },
+    "mass38/renames86-2": {
+      "rows": 1024,
+      "header": "155b4222277f1914d14362b0b1e733b144641651c1d4d3143a7e78a54fda929f",
+      "selected": true,
+      "gold": "0c8d23c1e0668145beae0e3b94aee713f3e8545093a76524d326fc42457b2467",
+      "allEdits": {
+        "tool.draw-set": 178,
+        "tool.draw-scale": 89,
+        "tool.draw-rename": 893
+      },
+      "adjacent": {
+        "tool.draw-set": 178,
+        "tool.draw-scale": 89,
+        "tool.draw-rename": 893
+      },
+      "candidateRows": 893,
+      "scene": "renames86-2/scene.jsonl",
+      "sceneHash": "ff7d2de49b14f06688cbf047015f3f2006ec98f60de38c780444c38f512fa081",
+      "dest": "mass38/targets94-renames86-2",
+      "indices": "c7cf634b3086bcc59984204e29baf430b0461c58315a70a75a4e5933cd0d7446"
+    },
+    "mass38/blend86-renames86-3": {
+      "rows": 978,
+      "header": "15fd3d7bad946a420fc0c4a22b210e3770e73a6dce0cb6b1c294de788bfe6ff7",
+      "selected": true,
+      "gold": "b2432283247133cd77630fc4e4d286d80a324a9c68fad3fbfa6ac9906d36fd92",
+      "allEdits": {
+        "tool.draw-set": 171,
+        "tool.draw-scale": 84,
+        "tool.draw-rename": 856
+      },
+      "adjacent": {
+        "tool.draw-set": 171,
+        "tool.draw-scale": 84,
+        "tool.draw-rename": 856
+      },
+      "candidateRows": 856,
+      "scene": "renames86-3/scene.jsonl",
+      "sceneHash": "094b2e00414de834bdd1697a6c86eaa9d320a5efd72baf83a143d99a26aa5d1d",
+      "dest": "mass38/targets94-blend86-renames86-3",
+      "indices": "a23daddf582325e7dd313420bb9ead594080aaf62e3630d867716ef740e3cbc4"
+    },
+    "mass38/renames86-4": {
+      "rows": 1023,
+      "header": "6d6aedd5f7cbc99cb0f0e9bd5cebb917248778615d372b680c4a7a78f28ac05d",
+      "selected": true,
+      "gold": "a28dc98addff4ae6cc9dcf09ce6358ea3206a11dd3c1c7bfc37d60bdd6d96bfa",
+      "allEdits": {
+        "tool.draw-set": 177,
+        "tool.draw-scale": 94,
+        "tool.draw-rename": 893
+      },
+      "adjacent": {
+        "tool.draw-set": 177,
+        "tool.draw-scale": 94,
+        "tool.draw-rename": 893
+      },
+      "candidateRows": 893,
+      "scene": "renames86-4/scene.jsonl",
+      "sceneHash": "989d4699391755959d89fde4f4535cde38cb04e14e3e96376b5d109fcb86431b",
+      "dest": "mass38/targets94-renames86-4",
+      "indices": "139fdd91ee0359b2ce00e770bd8b0f01dfdbae5c59c1d5187ebfb171850908c1"
+    },
+    "mass38/renames86-5": {
+      "rows": 1022,
+      "header": "84fb084e0f021554f24a46bf192383acc521047231b351bebfc941b541dae1ec",
+      "selected": true,
+      "gold": "f32f909e40d3d2d9b82bd69b8492241e0a365415e22d40fb37ae162d0c4b613c",
+      "allEdits": {
+        "tool.draw-set": 175,
+        "tool.draw-scale": 97,
+        "tool.draw-rename": 900
+      },
+      "adjacent": {
+        "tool.draw-set": 175,
+        "tool.draw-scale": 97,
+        "tool.draw-rename": 900
+      },
+      "candidateRows": 900,
+      "scene": "renames86-5/scene.jsonl",
+      "sceneHash": "bc50dd7b5bfcbdd6d032c532fa99a539a5f0014c150985d1d56a6c7f2845228e",
+      "dest": "mass38/targets94-renames86-5",
+      "indices": "aa61544b6b86dec5b8382ec0c77bb2c1a63a7ba45061c19cffa2d223171abb22"
+    },
+    "mass38/twins88-0": {
+      "rows": 996,
+      "header": "4fbb97ff1455c0c11ec6966178ad3939103a44d403b75fb02ebc4819893fc30d",
+      "selected": false,
+      "gold": "efb98b6e7777a7ca4201dac802ca1b8a1f622d9f43ecfc96f8a05ba9dbf14c19",
+      "allEdits": {
+        "tool.draw-set": 0,
+        "tool.draw-scale": 0,
+        "tool.draw-rename": 0
+      },
+      "adjacent": {
+        "tool.draw-set": 0,
+        "tool.draw-scale": 0,
+        "tool.draw-rename": 0
+      },
+      "candidateRows": 0
+    },
+    "mass38/blend86-twins88-1": {
+      "rows": 991,
+      "header": "a8d90bfbac34cbaba975984674a18ed2f0700cb493576880c22fba3f253b2c96",
+      "selected": false,
+      "gold": "af5099d6c566182011644ecbd1b04dadd789417fc542249c76559dbd08335a25",
+      "allEdits": {
+        "tool.draw-set": 0,
+        "tool.draw-scale": 0,
+        "tool.draw-rename": 0
+      },
+      "adjacent": {
+        "tool.draw-set": 0,
+        "tool.draw-scale": 0,
+        "tool.draw-rename": 0
+      },
+      "candidateRows": 0
+    },
+    "mass38/twins88-2": {
+      "rows": 1005,
+      "header": "09ab1a0b4d0f27d241063ef96529edf16734b28997e1a5f33385dc078a9fde91",
+      "selected": false,
+      "gold": "7e59689780f6db43d22bc23a705fd47fc41e213aff1518aa48e5e2e9f78347ba",
+      "allEdits": {
+        "tool.draw-set": 0,
+        "tool.draw-scale": 0,
+        "tool.draw-rename": 0
+      },
+      "adjacent": {
+        "tool.draw-set": 0,
+        "tool.draw-scale": 0,
+        "tool.draw-rename": 0
+      },
+      "candidateRows": 0
+    },
+    "mass38/interleave88-0": {
+      "rows": 886,
+      "header": "29253764edb734e36a642bb73b53fc86a549a9d90159d30387e4f940dc6a5309",
+      "selected": true,
+      "gold": "86b4ffa82e947bc3938d17178b6f379e94d789c63a4a99cb09b1ccfb0d37f28b",
+      "allEdits": {
+        "tool.draw-set": 369,
+        "tool.draw-scale": 77,
+        "tool.draw-rename": 178
+      },
+      "adjacent": {
+        "tool.draw-set": 369,
+        "tool.draw-scale": 77,
+        "tool.draw-rename": 178
+      },
+      "candidateRows": 429,
+      "scene": "interleave88-0/scene.jsonl",
+      "sceneHash": "ed43af72e59c3e14882784f566f392b8e912cb096ffa09cb66923f115c0312ca",
+      "dest": "mass38/targets94-interleave88-0",
+      "indices": "5d52fae88428d1cfa5a09410dd4afbbb2a62045f722e9afb7dc8485d1f732819"
+    },
+    "mass38/blend86-interleave88-1": {
+      "rows": 951,
+      "header": "4a45352f0ce6a0be1fdbe1afca129d957a069425f7660424a450c20a5b0b9fa7",
+      "selected": true,
+      "gold": "ff12c11fc946296d741c94b16eb285af5e920a3bbf38570adcf65eaf995a5b17",
+      "allEdits": {
+        "tool.draw-set": 434,
+        "tool.draw-scale": 72,
+        "tool.draw-rename": 188
+      },
+      "adjacent": {
+        "tool.draw-set": 434,
+        "tool.draw-scale": 72,
+        "tool.draw-rename": 188
+      },
+      "candidateRows": 475,
+      "scene": "interleave88-1/scene.jsonl",
+      "sceneHash": "c59ce99c69e4817bed5c3f90d7428c9162a7d7ebbd08204929122c9ee09b97fc",
+      "dest": "mass38/targets94-blend86-interleave88-1",
+      "indices": "c0aaaa4cda126de89291dba26a99cb4276c4003cce9890d3d8bcaf0746899bf1"
+    },
+    "mass38/interleave88-2": {
+      "rows": 996,
+      "header": "cac93827be8b6ad4b17848d299828e43c0e14ad04c7275db126b9b0075b222fa",
+      "selected": true,
+      "gold": "7c935ff4e367e66e30adafbac0e9342175f5d0e41748682d358ed1a9b1e22231",
+      "allEdits": {
+        "tool.draw-set": 428,
+        "tool.draw-scale": 90,
+        "tool.draw-rename": 199
+      },
+      "adjacent": {
+        "tool.draw-set": 428,
+        "tool.draw-scale": 90,
+        "tool.draw-rename": 199
+      },
+      "candidateRows": 484,
+      "scene": "interleave88-2/scene.jsonl",
+      "sceneHash": "1e5ffa0c65ce53206826fc124551040fa12c52121f4ea4ae9a1909e7a3f95af7",
+      "dest": "mass38/targets94-interleave88-2",
+      "indices": "2750749ef7cee348734e2a821e50909c4b9fbb9342595ed98d78504f56bb9336"
+    },
+    "mass38/interleave88-3": {
+      "rows": 907,
+      "header": "a1a111c336f81097d8c337dd3ea1025d90c7fc9c4ee65a4c63150001ff154d7c",
+      "selected": true,
+      "gold": "5511f70d97097e777246cc8470163f42154b6602306fcaf12a45631f9fb2573b",
+      "allEdits": {
+        "tool.draw-set": 373,
+        "tool.draw-scale": 74,
+        "tool.draw-rename": 205
+      },
+      "adjacent": {
+        "tool.draw-set": 373,
+        "tool.draw-scale": 74,
+        "tool.draw-rename": 205
+      },
+      "candidateRows": 447,
+      "scene": "interleave88-3/scene.jsonl",
+      "sceneHash": "8ea694e519bee463bd937657d93219c2f9a20aa4858871ac62d140c4593a6058",
+      "dest": "mass38/targets94-interleave88-3",
+      "indices": "7009ab5c5d84b8bac52a07dbd7533bf8b9d416900db7dd6a485ab44a35f7a852"
+    },
+    "mass38/interleave88-4": {
+      "rows": 941,
+      "header": "c1825cc6654a015a100ab0da8ba0eb007e286a40c95f0343d46d6f370ead3d9c",
+      "selected": true,
+      "gold": "a48ac1e48854214c1959ea1fcccb730869b8d46723661b10a0ced9a413673df9",
+      "allEdits": {
+        "tool.draw-set": 390,
+        "tool.draw-scale": 84,
+        "tool.draw-rename": 207
+      },
+      "adjacent": {
+        "tool.draw-set": 390,
+        "tool.draw-scale": 84,
+        "tool.draw-rename": 207
+      },
+      "candidateRows": 455,
+      "scene": "interleave88-4/scene.jsonl",
+      "sceneHash": "0a8501ce458bb17652f8d7a4639c42e2b6088fec57eb1d5150d1a5b7a0a1d9ed",
+      "dest": "mass38/targets94-interleave88-4",
+      "indices": "dca93d3add735e7e86e6daee87fc9bb1f290c489fc6831c0f80c042e84563246"
+    },
+    "mass38/interleave88-5": {
+      "rows": 1012,
+      "header": "a8c9b3bbd03e21729dab4d2063282a0760151c29112946160f6d1f587eeb7261",
+      "selected": true,
+      "gold": "bc827664e7bfbaf5564690cd653fb11a8054210fb3fa04caca81e9449609c270",
+      "allEdits": {
+        "tool.draw-set": 392,
+        "tool.draw-scale": 90,
+        "tool.draw-rename": 211
+      },
+      "adjacent": {
+        "tool.draw-set": 392,
+        "tool.draw-scale": 90,
+        "tool.draw-rename": 211
+      },
+      "candidateRows": 448,
+      "scene": "interleave88-5/scene.jsonl",
+      "sceneHash": "5ced85ccf3a1a6655c1fd7d5cee73a926470682c2f9ac768a09b779cbf56d8a7",
+      "dest": "mass38/targets94-interleave88-5",
+      "indices": "7e6ffdbf36b6b4c7b0e1d6d30a188d32704b5c605729af571ab6da4c7d1c3ae8"
+    }
+  },
+  "selected": 68,
+  "totals": {
+    "rows": 217041,
+    "edits": {
+      "tool.draw-set": 97555,
+      "tool.draw-scale": 30017,
+      "tool.draw-rename": 37229
+    },
+    "adjacent": {
+      "tool.draw-set": 95148,
+      "tool.draw-scale": 29293,
+      "tool.draw-rename": 36399
+    },
+    "withScene": {
+      "tool.draw-set": 89050,
+      "tool.draw-scale": 27256,
+      "tool.draw-rename": 32982
+    },
+    "withoutScene": {
+      "tool.draw-set": 6098,
+      "tool.draw-scale": 2037,
+      "tool.draw-rename": 3417
+    },
+    "candidateRows": 89571
+  }
+}

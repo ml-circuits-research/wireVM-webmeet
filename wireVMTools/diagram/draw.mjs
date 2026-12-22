@@ -1,11 +1,9 @@
 import {wire,str,atom,ref,get,all} from '../common/wires.mjs'
 import {handle,view,bar,question} from '../common/state.mjs'
 import {edit,lookup,requireThat as check} from './scene.mjs'
-import {lookupObjects} from './lookup.mjs'
 import {selectedScope} from './parameters/scope.mjs'
 import {parameters} from './parameters/index.mjs'
-import {findParameters} from './parameters/references.mjs'
-import {linkedLookup} from './parameters/anaphora.mjs'
+import {resolveReference,targetParameters} from './parameters/target.mjs'
 import {connectParameters} from './parameters/connect.mjs'
 import {render} from './svg.mjs'
 import {sha256} from './drawing-hashes.mjs'
@@ -78,12 +76,8 @@ export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same,scope},draft
     check(new Set(list).size===list.length,'Select distinct nodes.')
     add('selection',ref('source',by),...list.map(k=>ref('member',k)))
   }else if(op==='find'){
-    const enhanced=scope&&(scope.selected||c.parameterRules?.lookup)
-    const direct=enhanced?findParameters(c,scene,a.query,focus,scope):lookupObjects(c,scene,a.query,focus)
-    const linked=scope?.preceding&&!enhanced?linkedLookup(c,scene,a.query,focus,scope,direct):undefined
-    const result=linked??direct
+    const result=resolveReference(c,scene,a.query,focus,scope)
     matches=result.objects
-    if(scope&&!enhanced&&result.status==='found'&&matches.length===1)scope.references.push({id:matches[0],query:linked?scope.notes.at(-1).resolved.query:a.query})
     response=matches.map(k=>item(k).label||item(k).kind+' '+k).join(', ')||'No match.'
     add('outcome',ref('by',by),ref('revision',revision),atom('status',result.status),
         ...matches.map(k=>ref('object',k)),...result.basis.map(reason=>str('basis',reason)),
@@ -134,6 +128,8 @@ export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same,scope},draft
       }else if(op==='arrow'&&c.endpointHints&&
         (mem.get(args.from)?.type==='vm.value'||mem.get(args.to)?.type==='vm.value')){
         a=connectParameters(c,scene,focus,a,args,scope,evidence,mem)
+      }else if(c.targetHints&&mem.get(args.target)?.type==='vm.value'){
+        a=targetParameters(c,scene,focus,op,a,args,scope,evidence,mem)
       }else a=parameters(c,scene,op,a,scope)
       const newInTurn=op==='set'&&a.property==='shape'&&!s.scene.objects.some(o=>o.id===a.target)
       ;[scene,focus]=edit(c,scene,op,a,newInTurn)

@@ -31,6 +31,12 @@ if(endpoints){
   assert(ordered&&process.argv[4]==='joint'&&!process.env.RELABEL54)
   runtime.host.endpointHints=true
 }
+const targetsEnabled=process.env.WEBMEET_TARGETS==='1'
+if(targetsEnabled){
+  assert(ordered&&condition==='input4'&&process.argv[4]==='joint'&&process.env.WEBMEET_ACK==='1')
+  assert(!endpoints&&!process.env.RELABEL54&&process.env.WEBMEET_SEGMENTS!=='1'&&process.env.WEBMEET_CIRCUIT_REPLAY!=='1')
+  runtime.host.targetHints=true
+}
 const units=process.env.WEBMEET_CIRCUIT_REPLAY==='1'
 if(units){
   assert(ordered&&condition==='input4'&&process.argv[4]==='joint'&&process.env.WEBMEET_ACK==='1')
@@ -130,6 +136,10 @@ async function prepare(row) {
     const {connected}=await import('../connect87/relabel.mjs')
     r=await connected(active,state,syntax,r.calls,r,execute)
   }
+  if(targetsEnabled&&row.sourceOrder){
+    const {targeted}=await import('../targets94/relabel.mjs')
+    r=await targeted(active,state,syntax,r.calls,r,execute)
+  }
   if(process.env.RELABEL54){
     const {relabel}=await import('../relabel54/plan.mjs')
     r=await relabel(active,state,syntax,row.calls,r)
@@ -138,13 +148,13 @@ async function prepare(row) {
   else assert.deepEqual(r.session.scene,row.after)
   const {enc, targets} = r
   const action = targets.at(-2)
-  const last = endpoints?r.calls.at(-1):row.calls.at(-1)
+  const last = endpoints||targetsEnabled?r.calls.at(-1):row.calls.at(-1)
   assert.equal(cfg.ops[action[1]],last.type)
   const audit = {
     id:row.id, parent:row.parent, writer:row.writer, turns:row.history.length,
     input:sha(row.syntax), before:snapshot, after:sha(r.session.scene),
     labels:r.audit?.labels??sha(row.calls), relabel:r.audit, query:queryDigest(enc,targets[0][0]), context:enc.context,
-    step:action[0], operation:action[1], prefix:(endpoints?r.calls:row.calls).length-1,
+    step:action[0], operation:action[1], prefix:(endpoints||targetsEnabled?r.calls:row.calls).length-1,
     candidates:[], excluded:[]
   }
   // Joint supervision needs only the actual complete transaction. A prefix

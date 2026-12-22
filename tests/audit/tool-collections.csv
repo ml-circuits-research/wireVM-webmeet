@@ -709,3 +709,12 @@ wireVMTools/diagram/parameters/anaphora.mjs,protocol,"[""status=missing"",""obje
 wireVMTools/diagram/endpoint-menu.mjs,protocol,"[""from"",""to""]",Current input types and endpoint roles declared by the typed arrow extension.
 wireVMTools/diagram/endpoint-menu.mjs,protocol,"[""syntax.clause"",""syntax.nominal"",""syntax.coordination"",""syntax.relation"",""vm.evidence"",""channel.turn""]",Current input types and endpoint roles declared by the typed arrow extension.
 wireVMTools/diagram/parameters/connect.mjs,protocol,"[""status=found"",""objects""]",A board node selected directly by the policy retains its typed identity.
+wireVMTools/diagram/parameters/target.mjs,protocol,"[""rule=target"",""hint"",""target"",""resolved"",""consumed"",""used"",""skipped"",""overrode"",""confidence"",""decision=hint"",""guessed"",""reason""]",Reference evidence and parameter decisions for a model-selected edit.
+wireVMTools/diagram/parameters/target.mjs,protocol,"[""decision=rule"",""overrode"",""confidence"",""reason""]",Reference evidence and parameter decisions for a model-selected edit.
+wireVMTools/diagram/target-menu.mjs,protocol,"[""tool.draw-set"",""tool.draw-rename"",""tool.draw-scale""]","Existing edit signatures, inherited object types and allowed current source classes."
+wireVMTools/diagram/target-menu.mjs,protocol,"[""target=draw.object"",""property=vm.value"",""value=vm.value""]","Existing edit signatures, inherited object types and allowed current source classes."
+wireVMTools/diagram/target-menu.mjs,protocol,"[""target=draw.object"",""name=vm.value""]","Existing edit signatures, inherited object types and allowed current source classes."
+wireVMTools/diagram/target-menu.mjs,protocol,"[""target=draw.node"",""direction=vm.value""]","Existing edit signatures, inherited object types and allowed current source classes."
+wireVMTools/diagram/target-menu.mjs,protocol,"[""draw.object"",""draw.node""]","Existing edit signatures, inherited object types and allowed current source classes."
+wireVMTools/diagram/target-menu.mjs,protocol,"[""draw.object"",""draw.node"",""draw.edge"",""draw.group""]","Existing edit signatures, inherited object types and allowed current source classes."
+wireVMTools/diagram/target-menu.mjs,protocol,"[""syntax.clause"",""syntax.nominal"",""syntax.coordination"",""syntax.relation"",""vm.evidence"",""channel.turn""]","Existing edit signatures, inherited object types and allowed current source classes."
