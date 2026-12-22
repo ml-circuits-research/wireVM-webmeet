@@ -1,0 +1,27 @@
+{
+  "round": "a",
+  "readerHash": "23342f01014c631b3e9fc6275711ea44344f70e47f6b5e6bf7aa76facdc66f1c",
+  "menu": "dcf9aa0f163d46946437f9138a52f52a9597503284c7c88c41b9e48401b79ec6",
+  "plans": "ed8f5d0fc6e25c03445bbaff364c2fc39d5d4f073ad0372177126573bc098062",
+  "records": "1d2a644b7fa4f63d56953c5dc970710f1efa59c80752a8bb08d2e25a3a8839de",
+  "successful": 72,
+  "failed": [
+    {
+      "id": "inverse",
+      "error": "Use the query result before committing"
+    },
+    {
+      "id": "related-out",
+      "error": "Missing or ambiguous starting entity"
+    },
+    {
+      "id": "related-in",
+      "error": "Missing or ambiguous starting entity"
+    },
+    {
+      "id": "reply",
+      "error": "This action is outside the enabled modules (diagram, profiling, knowledge)."
+    }
+  ],
+  "setConsumers": []
+}
