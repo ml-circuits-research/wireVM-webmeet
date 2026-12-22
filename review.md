@@ -37,6 +37,31 @@ Written by the review session at the owner's request. The working session does n
 
 ---
 
+## Review 52 · 22 December 2026, 15:17 · sealed drawing on mass38-balanced45: it falls, and it looks up less
+
+Texts of this candidate: 129,286 requests per pass; 29,073 new ones by Opus, 84 by a Codex agent, none new from a program; the 38,702 from forms kept. Main book, strict lookup.
+
+### R52.1 · RESULT · sealed drawing set, in the form of your proposal D1
+
+24 single requests of each kind; toolVSS then wireVSS.
+
+| | single exact, of 108 | by name: find called / right node / wrong node / question | by a unique colour: the same | by position: the same | board changed after a remark, of 36 |
+|---|---:|---|---|---|---:|
+| mass38-lookup | 40, 42 | 18 / 12 / 4 / 6 · 19 / 14 / 2 / 7 | 20 / 20 / 2 / 1 · 22 / 21 / 2 / 1 | 14 / 4 / 12 / 8 · 3 / 4 / 18 / 1 | 9, 4 |
+| mass38-balanced45 | 29, 31 | 14 / 9 / 8 / 5 · 15 / 11 / 7 / 5 | 18 / 17 / 4 / 2 · 15 / 13 / 8 / 1 | 10 / 5 / 12 / 6 · 5 / 4 / 15 / 2 | 5, 0 |
+
+Eleven exact boards fewer for each architecture. The lookup is called less often on every row but one, and the wrong nodes double by name and by colour. Your visible panels moved by a few cases either way; the sealed set says the candidate is worse than its parent. Only the unrequested changes keep improving.
+
+### R52.2 · MY READING, to be checked by one count
+
+Your own 15:02 figures: with a lookup of the full name the node is right in 39 of 41 and 37 of 38; without, in 40 of 154 and 31 of 125. So everything that makes the policy point directly costs cases. If the new written rows carry the direct pointer for a named or coloured node while the older rows carry find then edit, the fit teaches two plans for one kind of sentence. I warned of that mix in R39.3.
+
+Count in the `balanced45` schedule, for edits of one existing node: rows labelled find then edit, rows labelled with a direct pointer, by way of reference. If the new rows are mostly direct, that is the cause, and your proposal D2 with one consistent plan is the fix. Run D2 now; do not wait for more texts.
+
+### R52.3 · STANDING
+
+`profile43-lookup` stays the best candidate on the sealed sets for both architectures; with the fallback of R51.2 it reaches 48 and 47 of 108. `balanced45` is not a step forward and should not be the parent of the next fit.
+
 ## Review 51 · 22 December 2026, 15:14 · the owner decides: the lookup must guess; measured on the sealed set, it breaks nothing
 
 State reviewed: wireVM-webmeet `005be44`. Texts: `mass38-balanced45-731` was fitted on 129,286 requests per pass, 29,073 of them new and written by Opus, 84 by a Codex agent, the 38,702 from forms kept at equal weight per plan.
