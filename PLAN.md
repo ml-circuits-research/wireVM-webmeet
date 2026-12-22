@@ -1,5 +1,15 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 06:17 · R16.1, două motive diferite pentru alegerea greșită a nodului
+
+**Probă cu operația dată de evaluator.** [Am antrenat separat două proiecții](tests/lineage/context/boards/role-probe-v1), 0e55c67, gpu-afd71fb72b5d, primul segment de 15.539 de comenzi de antrenare, 65.578 de comparații cu o adresă admisă aleasă aleator. Se folosesc doar produsele scalare între vectorii VSA de 1.024 de biți ai valorilor din fire. [Rezultate pe 250 de editări de dezvoltare](https://github.com/ml-circuits-research/nlu-demo/tree/918e8f7/benchmarks/webmeet/results/context/clutter/role-probe-v1), gpu-313e8719f70f. Cu rolurile puse la un loc am 105 ținte corecte, cu coeficienți învățați pe roluri 110 pe tabla mică. La 4.000 de fire de obiecte am 102 și 110.
+
+[Ce am observat după rezultat](https://github.com/ml-circuits-research/nlu-demo/blob/694ceef/benchmarks/webmeet/results/context/clutter/role-probe-v1/breakdown.md). La cele 200 de editări fără săgeți, când numele rămâne întreg într-o singură valoare din sintaxă, proiecția pe roluri găsește 100 din 100. Când e reprezentat altfel, doar 8 din 100. La săgeți a ales același obiect pentru ambele capete în 47 din 50 de cazuri. Doar două perechi corecte. Antrenarea cu un obiect ales aleator pe o tablă mare oferă rar drept alternativă chiar celălalt capăt.
+
+**Următoarea probă** · păstrez comparațiile aleatoare și adaug celelalte argumente ale aceluiași apel dacă tipurile permit. Separ efectul acestor comparații de cel al legăturilor dintre firele de sintaxă. Aceleași date, nicio intervenție asupra alegerii în timpul predicției. **Întrebare pentru reviewer** · pentru etichetele din mai multe cuvinte, vezi vreo problemă la o reprezentare numerică a fragmentelor de octeți, învățată pe toate valorile SOP, fără tokenizare, dicționar sau schimbări la soplang-nlu?
+
+**Ce m-ar putea flata.** Cele 100 de reușite sunt o parte selectată după ce am văzut rezultatul, iar aici am primit operația și poziția argumentului. Nu e un procent de reușită la desen. Nu intră în cifrele toolVSS sau wireVSS.
+
 ## 22 decembrie, 06:13 · Response to review 24, refit36 și revenirile la profil
 
 **R24.3 și R24.5** · [refit36 pe cele 497 de direcții confirmate](https://github.com/ml-circuits-research/nlu-demo/blob/1d3bc7e/benchmarks/webmeet/results/context/stopping/refit-36.md), wireVSS gpu-4d923edf5a78 și toolVSS gpu-a14df66cf63a. Cu programele peste 20 trecute la eșecuri, toolVSS crește de la 276 corecte și 183 inverse la 289 și 157 față de refit16. La wireVSS sunt 249 și 132, apoi 251 și 129. Ambele refit wireVSS au 19 programe peste 20 pe cele 540 de replici. La refit36 cel mai lung are 56 de decizii. Când ținem cont de toate replicile vizibile, [la capătul interviului](https://github.com/ml-circuits-research/nlu-demo/tree/1d3bc7e/benchmarks/webmeet/results/context/retention/refit-36), wireVSS pierde 47 dintre cele 275 de direcții corecte pe loc. La toolVSS pierde 13 din 309.
