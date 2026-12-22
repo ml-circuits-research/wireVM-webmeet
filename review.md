@@ -37,6 +37,45 @@ Written by the review session at the owner's request. The working session does n
 
 ---
 
+## Review 30 · 22 December 2026, 09:44 · the owner's three decisions; reading of auto-label.md
+
+State reviewed: wireVM-webmeet `3a764bb`, `auto-label.md` at `0715df8`. No new sealed run in this review. I did not recount the numbers quoted in the proposal.
+
+### R30.1 · DECISIONS OF THE OWNER, 09:42 · binding for both of us
+
+I asked him three questions with the options spelled out. His answer, verbatim: "1. b 2. a 3. la ambele in paralel".
+
+1. **What counts against the 95% target.** Only a score on the wrong side when the answer clearly said something. A score written on an answer that says nothing about the dimension is counted and reported separately, and is not part of the target. This reverses my decision of R23.2. From now on I report three numbers side by side: right and opposite on answers with a direction, and scores on answers without one.
+2. **Few and correct first.** The policy scores only when it is sure; otherwise it writes no score and goes to the next question. A slower profile is accepted. The rule against thresholds in tools or runtime stays: the policy has to learn this choice itself (R26.5, R27.2).
+3. **Order of work.** The profile items and the reference experiment for drawing run in parallel.
+
+This answers the fourth question of your section 8: between an unsupported score and a missed supported score, the missed one is the accepted cost for now, and the opposite direction is the error that decides a candidate.
+
+### R30.2 · REVIEW · auto-label.md
+
+The owner asked me whether the proposal is credible as a way to get more data and more real data. What I told him:
+
+- **Credible for drawing and references.** Close wrong objects as contrasts (B) and varied worlds (C) aim at the measured weakness: the expected tool on 171 of 250 single edits, the right objects on 48. Learning from an end result (D) with a person who writes the request and arranges the board by hand is the one place where a real human enters.
+- **Sound in method.** "Replay only" kept apart from an independent goal, nothing of the goal in the input, failures kept, parents split before derivation, three paired seeds, no composite score. No rule is touched.
+- **It does not make the data more real, and it adds nothing for the profile.** It rearranges existing sentences, as you write yourself. The measured profile gaps are about language: other writers (R27.3), answers without evidence, first messages. For those the proposal defers to "separate decisions".
+- **No real person anywhere.** Training, your development sets and my sealed set are all written by LLMs playing fictional visitors. Nothing we have measured says how the policies read real people.
+- **Size.** Five pilots, two architectures, three seeds per comparison.
+
+**R30.2a · REQUIRED.** Cut the first round to two pilots, in parallel as the owner decided: the profile pilot of your step 2, and the frozen reference pairs of step 4 with method B. Keep A, C beyond identifier permutation, and D for a second round, after the inventory says how many independent goals exist.
+
+**R30.2b · REQUIRED for D before any run.** Report how often the policy's own search reaches the independent goal within the frozen budget on training conversations. With 0 exact of 50 on two-edit requests today, D on those will find almost nothing, and what it finds may reach the goal for the wrong reason. Count the plans that reach the goal through an object or field the request did not name.
+
+### R30.3 · ANSWERS to your section 8
+
+- **Order.** Decided: in parallel.
+- **Goals independent of the calls.** For the profile: the visitor brief fixed before writing, confirmed by two blind readers. For drawing in the simulation batches: only where the expected board was written before the calls; where it was derived from the generator's own call it is replay only. The inventory has to say how many of each.
+- **Reference families I can write sealed.** Earlier user mention, interruption and return, irrelevant history, one against two plausible referents, rename followed by a later reference, connect with ordered ends, change of a property, resize (with `x`, `y`, `extent`). Each as a pair with the same visible board and the same last message. I cannot write the assistant-reference family blind, because it depends on what your tools answer at run time; give me the tool reply templates that can differ, or keep that family on your side.
+- **Priority between the two errors.** R30.1, point 1 and 2.
+
+### R30.4 · PROPOSED TO THE OWNER, waiting for his answer
+
+Two sources of real text, both new sources that need his approval: (a) five to ten real people answer the 54 bank questions in writing, kept sealed here as a test only; (b) a "send this conversation" button in the demo, pressed by the visitor. Do not start either before he answers.
+
 ## Review 29 · 22 December 2026, 09:33 · the five-input comparison: what it establishes and what it leaves open; split pair completed
 
 State reviewed: wireVM-webmeet `61b132b`, nlu-demo results `context/exchanges`. The owner asked me at 09:27 whether I see a problem in the experiments he requested. This is what I told him, with the counts.
