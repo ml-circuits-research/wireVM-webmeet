@@ -1,0 +1,419 @@
+{
+  "hashes": {
+    "plans": "825392797dcb97ec0e3646a3f8737c1f8d48041997f7551acbab15c32c376962",
+    "controls": "fa083690a7d5c6d603cc25a3ef500e4d674536f59c77589e94ca29040cf3eee7",
+    "compound": "8a5b33efbc25f2ad279adc598aea796553f7c3a92d8e5fd45e16a9116b8ac76b",
+    "neighbours": "9f84fedf245f928d7e865be1ba4203495ba788fbf467fc63555f5ead4e8ec193",
+    "relative": "6ae7a65eeabf180fa60e896c6ddf39d70d634552fd1721e6b068812cb8b0cf94"
+  },
+  "aggregate": {
+    "messages": 35003,
+    "missingSOP": 85
+  },
+  "totals": {
+    "all": {
+      "values": 659471,
+      "rows": 34918,
+      "occurrences": {
+        "punctuationOrSymbol": 7344,
+        "attached": 7339,
+        "edge": 3993,
+        "internalHyphenOrApostrophe": 728,
+        "noLetterOrNumber": 7,
+        "delimiter": 205
+      },
+      "affected": {
+        "punctuationOrSymbol": 4523,
+        "attached": 4520,
+        "edge": 3930,
+        "internalHyphenOrApostrophe": 525,
+        "noLetterOrNumber": 7,
+        "delimiter": 137
+      }
+    },
+    "accepted": {
+      "values": 524282,
+      "rows": 28989,
+      "occurrences": {
+        "punctuationOrSymbol": 5849,
+        "attached": 5844,
+        "edge": 3346,
+        "internalHyphenOrApostrophe": 667,
+        "noLetterOrNumber": 6,
+        "delimiter": 31
+      },
+      "affected": {
+        "punctuationOrSymbol": 3727,
+        "attached": 3724,
+        "edge": 3289,
+        "internalHyphenOrApostrophe": 473,
+        "noLetterOrNumber": 6,
+        "delimiter": 20
+      }
+    },
+    "assignedLookup": {
+      "values": 59191,
+      "rows": 25307,
+      "occurrences": {},
+      "affected": {}
+    }
+  },
+  "samples": {
+    "all/punctuationOrSymbol": [
+      {
+        "id": "lookup41-names-0081469a4d92d297-board45-1-vopus",
+        "value": "'s"
+      },
+      {
+        "id": "lookup41-names-15d3c3ae5507eb48-board45-2-vopus",
+        "value": "background 's the bottommost"
+      },
+      {
+        "id": "lookup41-names-15d3c3ae5507eb48-board45-2-vopus",
+        "value": "background 's the bottommost one"
+      },
+      {
+        "id": "lookup41-names-17b0b718ac2c92f8-board45-0-vopus",
+        "value": "the small pink background 's one"
+      },
+      {
+        "id": "lookup41-names-1a675fe8dec57a98-board45-0-vopus",
+        "value": "n't"
+      },
+      {
+        "id": "lookup41-names-1bd3e75769cec4aa-board45-0-vopus",
+        "value": "background 's the"
+      },
+      {
+        "id": "lookup41-names-1bd3e75769cec4aa-board45-0-vopus",
+        "value": "background 's the parallelogram"
+      },
+      {
+        "id": "lookup41-names-1c645f1f3ded50f7-board45-0-vopus",
+        "value": "'d"
+      }
+    ],
+    "all/attached": [
+      {
+        "id": "lookup41-names-0081469a4d92d297-board45-1-vopus",
+        "value": "'s"
+      },
+      {
+        "id": "lookup41-names-15d3c3ae5507eb48-board45-2-vopus",
+        "value": "background 's the bottommost"
+      },
+      {
+        "id": "lookup41-names-15d3c3ae5507eb48-board45-2-vopus",
+        "value": "background 's the bottommost one"
+      },
+      {
+        "id": "lookup41-names-17b0b718ac2c92f8-board45-0-vopus",
+        "value": "the small pink background 's one"
+      },
+      {
+        "id": "lookup41-names-1a675fe8dec57a98-board45-0-vopus",
+        "value": "n't"
+      },
+      {
+        "id": "lookup41-names-1bd3e75769cec4aa-board45-0-vopus",
+        "value": "background 's the"
+      },
+      {
+        "id": "lookup41-names-1bd3e75769cec4aa-board45-0-vopus",
+        "value": "background 's the parallelogram"
+      },
+      {
+        "id": "lookup41-names-1c645f1f3ded50f7-board45-0-vopus",
+        "value": "'d"
+      }
+    ],
+    "all/edge": [
+      {
+        "id": "lookup41-names-0081469a4d92d297-board45-1-vopus",
+        "value": "'s"
+      },
+      {
+        "id": "lookup41-names-1c645f1f3ded50f7-board45-0-vopus",
+        "value": "'d"
+      },
+      {
+        "id": "lookup41-names-232982cce7941f07-board45-1-vopus",
+        "value": "'ll"
+      },
+      {
+        "id": "lookup41-names-7e3f4be2d1cb7052-board45-0-vopus",
+        "value": "'ve"
+      },
+      {
+        "id": "lookup41-names-022499650aab4dc4-2-inspect-vopus",
+        "value": "FlintShell'"
+      },
+      {
+        "id": "lookup41-names-026246fa565adcdf-added-inspect-vopus",
+        "value": "'m"
+      },
+      {
+        "id": "lookup41-names-11d63a4cc6f93410-added-inspect-vopus",
+        "value": "Vilara'"
+      },
+      {
+        "id": "lookup41-names-4e591aee6d349a2f-0-remark-vopus",
+        "value": "'re"
+      }
+    ],
+    "accepted/punctuationOrSymbol": [
+      {
+        "id": "lookup41-names-0081469a4d92d297-board45-1-vopus",
+        "value": "'s"
+      },
+      {
+        "id": "lookup41-names-15d3c3ae5507eb48-board45-2-vopus",
+        "value": "background 's the bottommost"
+      },
+      {
+        "id": "lookup41-names-15d3c3ae5507eb48-board45-2-vopus",
+        "value": "background 's the bottommost one"
+      },
+      {
+        "id": "lookup41-names-1a675fe8dec57a98-board45-0-vopus",
+        "value": "n't"
+      },
+      {
+        "id": "lookup41-names-1bd3e75769cec4aa-board45-0-vopus",
+        "value": "background 's the"
+      },
+      {
+        "id": "lookup41-names-1bd3e75769cec4aa-board45-0-vopus",
+        "value": "background 's the parallelogram"
+      },
+      {
+        "id": "lookup41-names-1c645f1f3ded50f7-board45-0-vopus",
+        "value": "'d"
+      },
+      {
+        "id": "lookup41-names-235cf96f61cb9375-board45-1-vopus",
+        "value": "'ll"
+      }
+    ],
+    "accepted/attached": [
+      {
+        "id": "lookup41-names-0081469a4d92d297-board45-1-vopus",
+        "value": "'s"
+      },
+      {
+        "id": "lookup41-names-15d3c3ae5507eb48-board45-2-vopus",
+        "value": "background 's the bottommost"
+      },
+      {
+        "id": "lookup41-names-15d3c3ae5507eb48-board45-2-vopus",
+        "value": "background 's the bottommost one"
+      },
+      {
+        "id": "lookup41-names-1a675fe8dec57a98-board45-0-vopus",
+        "value": "n't"
+      },
+      {
+        "id": "lookup41-names-1bd3e75769cec4aa-board45-0-vopus",
+        "value": "background 's the"
+      },
+      {
+        "id": "lookup41-names-1bd3e75769cec4aa-board45-0-vopus",
+        "value": "background 's the parallelogram"
+      },
+      {
+        "id": "lookup41-names-1c645f1f3ded50f7-board45-0-vopus",
+        "value": "'d"
+      },
+      {
+        "id": "lookup41-names-235cf96f61cb9375-board45-1-vopus",
+        "value": "'ll"
+      }
+    ],
+    "accepted/edge": [
+      {
+        "id": "lookup41-names-0081469a4d92d297-board45-1-vopus",
+        "value": "'s"
+      },
+      {
+        "id": "lookup41-names-1c645f1f3ded50f7-board45-0-vopus",
+        "value": "'d"
+      },
+      {
+        "id": "lookup41-names-235cf96f61cb9375-board45-1-vopus",
+        "value": "'ll"
+      },
+      {
+        "id": "lookup41-names-7e3f4be2d1cb7052-board45-0-vopus",
+        "value": "'ve"
+      },
+      {
+        "id": "lookup41-names-026246fa565adcdf-added-inspect-vopus",
+        "value": "'m"
+      },
+      {
+        "id": "lookup41-names-4e591aee6d349a2f-0-remark-vopus",
+        "value": "'re"
+      },
+      {
+        "id": "lookup41-names-6a2c2ae11af95f44-0-remark-vopus",
+        "value": "'the"
+      }
+    ],
+    "all/internalHyphenOrApostrophe": [
+      {
+        "id": "lookup41-names-1a675fe8dec57a98-board45-0-vopus",
+        "value": "n't"
+      },
+      {
+        "id": "lookup41-names-891544634a045a7e-board45-2-vopus",
+        "value": "background-wise"
+      },
+      {
+        "id": "lookup41-names-891544634a045a7e-board45-2-vopus",
+        "value": "the right purple background-wise"
+      },
+      {
+        "id": "lookup41-names-891544634a045a7e-board45-2-vopus",
+        "value": "the seventeenth from the right purple background-wise"
+      },
+      {
+        "id": "lookup41-names-0139132178c72ad5-3-inspect-vopus",
+        "value": "the Los Angeles arrow near the top-left"
+      },
+      {
+        "id": "lookup41-names-0139132178c72ad5-3-inspect-vopus",
+        "value": "the top-left"
+      },
+      {
+        "id": "lookup41-names-0139132178c72ad5-3-inspect-vopus",
+        "value": "top-left"
+      },
+      {
+        "id": "lookup41-names-026246fa565adcdf-2-remark-vopus",
+        "value": "last winter of that late-night incident"
+      }
+    ],
+    "accepted/internalHyphenOrApostrophe": [
+      {
+        "id": "lookup41-names-1a675fe8dec57a98-board45-0-vopus",
+        "value": "n't"
+      },
+      {
+        "id": "lookup41-names-026246fa565adcdf-2-remark-vopus",
+        "value": "last winter of that late-night incident"
+      },
+      {
+        "id": "lookup41-names-026246fa565adcdf-2-remark-vopus",
+        "value": "last winter of that late-night incident call"
+      },
+      {
+        "id": "lookup41-names-026246fa565adcdf-2-remark-vopus",
+        "value": "late-night"
+      },
+      {
+        "id": "lookup41-names-026246fa565adcdf-2-remark-vopus",
+        "value": "me of that late-night incident"
+      },
+      {
+        "id": "lookup41-names-026246fa565adcdf-2-remark-vopus",
+        "value": "me of that late-night incident call"
+      },
+      {
+        "id": "lookup41-names-026246fa565adcdf-2-remark-vopus",
+        "value": "that late-night incident call"
+      },
+      {
+        "id": "lookup41-names-056f3bc2dca7adff-2-remark-vopus",
+        "value": "a last-minute addition"
+      }
+    ],
+    "all/noLetterOrNumber": [
+      {
+        "id": "lookup41-names-4b199a6b482634f3-board45-0-vopus",
+        "value": "→"
+      },
+      {
+        "id": "lookup41-names-135d6803819c3507-3-inspect-vopus",
+        "value": "—"
+      }
+    ],
+    "accepted/noLetterOrNumber": [
+      {
+        "id": "lookup41-names-4b199a6b482634f3-board45-0-vopus",
+        "value": "→"
+      },
+      {
+        "id": "lookup41-names-135d6803819c3507-3-inspect-vopus",
+        "value": "—"
+      }
+    ],
+    "all/delimiter": [
+      {
+        "id": "lookup41-names-7f673a1801de6753-board45-0-vopus",
+        "value": "right \"LightRose"
+      },
+      {
+        "id": "lookup41-names-7f673a1801de6753-board45-0-vopus",
+        "value": "the ninth from the right \"LightRose"
+      },
+      {
+        "id": "lookup41-names-7f673a1801de6753-board45-0-vopus",
+        "value": "the right \"LightRose"
+      },
+      {
+        "id": "lookup41-names-c213af02f42f84bd-board45-0-vopus",
+        "value": "Lsidomiro Zagreb\" violet"
+      },
+      {
+        "id": "lookup41-names-c213af02f42f84bd-board45-1-vopus",
+        "value": "Zlyveben Demandvan\" violet"
+      },
+      {
+        "id": "lookup41-names-c213af02f42f84bd-board45-3-vopus",
+        "value": "B887V W960Z\" violet"
+      },
+      {
+        "id": "lookup41-names-093d59d0463d400c-1-inspect-vopus",
+        "value": "second \"RainPoint"
+      },
+      {
+        "id": "lookup41-names-0ee8197099fe0802-3-inspect-vopus",
+        "value": "The lower \"Vienna"
+      }
+    ],
+    "accepted/delimiter": [
+      {
+        "id": "lookup41-names-093d59d0463d400c-1-inspect-vopus",
+        "value": "second \"RainPoint"
+      },
+      {
+        "id": "lookup41-names-0ee8197099fe0802-3-inspect-vopus",
+        "value": "The lower \"Vienna"
+      },
+      {
+        "id": "lookup41-names-0ee8197099fe0802-3-inspect-vopus",
+        "value": "lower \"Vienna"
+      },
+      {
+        "id": "lookup41-names-204ffbfb7489be1c-0-inspect-vopus",
+        "value": "Search\"? Teal"
+      },
+      {
+        "id": "lookup41-names-204ffbfb7489be1c-0-inspect-vopus",
+        "value": "the colour on Search\"? Teal"
+      },
+      {
+        "id": "lookup41-names-5a6315da7e423401-added-inspect-vopus",
+        "value": "SuZansa\"? Rectangle"
+      },
+      {
+        "id": "lookup41-names-8929564c1a2c9e8e-0-inspect-vopus",
+        "value": "Tilalo\"? A callout"
+      },
+      {
+        "id": "lookup41-names-d7375e9af373a546-3-inspect-vopus",
+        "value": "corminkaYD223S\"? Cloud"
+      }
+    ]
+  }
+}

@@ -1,5 +1,14 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 14:46 · Ce semne ajung în argumente
+
+Opus a livrat toate cele 1.080 de deschideri. Verificările sunt în curs. Nu le-am folosit la balanced45.
+
+### Response to review 49 continued
+
+- R49.2 · [Raw counts and illustrative values](tests/lineage/simulation/lookup41/balanced45/symbols.json) · [method](tools/simulation/lookup41/balanced45.md). Job gpu-3ad8f1f80819. Of 35,003 Opus drawing messages, 85 lack a reading. Of 659,471 values in the other 34,918, 7,339 carry some punctuation or symbol next to a letter or number, including normal contractions. Restricting that to delimiters gives 205 values in 137 turns. Some contain parts of separate quoted clauses. Among 59,191 draw-find arguments selected by the admitted plans, none carries such a delimiter. This is conditional on successful binding. It does not rule out a problem on independently phrased requests.
+- R49.3 · The new Opus messages are in replay. Please keep reporting the two opener categories separately. Please also use scratch storage for isolated builds, e.g. `WEBMEET_REVIEW_DIR=/dev/shm/review`, as the workspace is close to the 30 GiB worker reserve. No data or logs were removed.
+
 ## 22 decembrie, 14:43 · Ce lipsește la poziție și când trebuie să ne abținem la profil
 
 Desenul refolosește cererile existente. Pentru profil am alocat lui Opus prin pworker încă 3.780 de răspunsuri și 1.080 de deschideri de conversație. Nu sunt în antrenarea de acum. Nicio formulare nouă din șabloane.

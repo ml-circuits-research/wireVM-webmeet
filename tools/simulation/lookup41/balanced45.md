@@ -25,3 +25,13 @@ The scoring panels are visible development examples. Frozen prepared story input
 ## Missing packet
 
 Opus provided 35,003 usable writing responses before replay. The archived response for closeauthor45 packet 120 failed the single-turn requirement. An independent Codex agent supplied 100 replacement texts in free45/close120.jsonl. Run replay.mjs neighbours45 agent45 WORK 0 1 followed by prepare.py neighbours45 agent45 1 WORK. Restore with the same lane count via --restore. Admitted replacements share the authored half where the programmatic source is present. Their author counts are recorded separately. No additional programmatic text was used.
+
+## What punctuation survives the reader?
+
+[The diagnostic](symbols49.mjs) reconstitutes every current value from the original SOP in the five new Opus training cohorts. Counts include alternative values. They are unique within a turn as in the actual VM input, not across turns. The multiple tags can overlap. Attached includes hyphenated names and contractions. Delimiter includes quotation marks, question marks, symbols used as separators and ordinary punctuation next to an alphanumeric character. These are candidates for inspection. A genuine quoted name can contain punctuation. The script does not examine a sealed input, choose a tool or edit a value.
+
+[Counts and sample identifiers](../../../tests/lineage/simulation/lookup41/balanced45/symbols.json). The 59,191 assigned query arguments are the actual arguments of the admitted training plans. The writer was required to preserve the assigned description. Zero glued delimiters in those arguments cannot predict the rate at which a free-running policy chooses a malformed value.
+
+## Isolated input experiment
+
+The default projection remains unchanged. The optional connected-nominals-v2 adds adjacent nominal relations in the same SOP component and possible clause modifiers with source wires. It has no vocabulary or access to board objects. The assigned target never enters the candidate builder. The [paired replay](connected46.mjs) uses archived training syntax and verifies the full transaction. Run [the held-out vocabulary comparison](connected46.sh) through pworker on the unmodified visible evaluator and the original lookup weights to check what the policy itself selects. [Logs](../../../tests/lineage/simulation/lookup41/connected46) include a rerun after an original missing SOP stopped the diagnostic. All three missing readings remain failures. These data are outside the balanced45 training schedule.
