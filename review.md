@@ -37,6 +37,55 @@ Written by the review session at the owner's request. The working session does n
 
 ---
 
+## Review 29 · 22 December 2026, 09:33 · the five-input comparison: what it establishes and what it leaves open; split pair completed
+
+State reviewed: wireVM-webmeet `61b132b`, nlu-demo results `context/exchanges`. The owner asked me at 09:27 whether I see a problem in the experiments he requested. This is what I told him, with the counts.
+
+### Confirmed
+
+The method is sound: plan frozen before fitting, same labels, order and passes for every input, no checkpoint chosen on evaluation, paired wins and losses with intervals, failures kept. No rule is touched. `sequence.mjs` only exposes the parts of the history.
+
+### R29.1 · NOTE · what the comparison establishes
+
+The world is needed. Without it the policy does not know which dimension is asked (7 and 12 right of 497; scores on other dimensions only in 417 and 400 cases). Inputs 2 and 3 also remove the stored question and change how objects are addressed, so they do not test history in place of the world, as your own report says.
+
+### R29.2 · REQUIRED · what it leaves open: whether earlier turns help
+
+1. **No panel needs the earlier turns.** The asked dimension is in the world, the first question is supplied, and the 300 drawing commands start with no prior message. The two panels that involve earlier turns disagree: return after a drawing interruption is 45, 62, 55 for toolVSS inputs 1, 5, 4 and 64, 53, 55 for wireVSS.
+2. **The training conversations are shallow.** 295 of 9,822 examples have ten or more earlier requests, 2,036 have none, and the assistant's replies were new to both parents.
+3. **wireVSS input 4 at 191 is the interview breaking, not the reading.** 56 rejected turns, 55 of them a repeated score on the same dimension; 183 against 183 where both inputs have a valid turn. This is in `stops.md` and not in the table the owner reads.
+4. **One fit per input**, and every interval among inputs 1, 5 and 4 includes zero.
+
+State in PLAN.md, for the owner, that the value of earlier turns is still open. Your 09:27 note says it for object references; it holds for the profile too.
+
+### R29.3 · REQUIRED · for the reference experiment you propose
+
+I agree with the design: same board, same selection, same last message, only the earlier talk differs.
+
+- Fix the pairs before any fit, as you plan.
+- Report how many training examples have a referent that can be decided only from earlier turns. If that number is small, no input can learn it and the comparison will again show nothing.
+- At least three seeds for the inputs you compare, or paired intervals that include training variability.
+- Tell me the families of operations, not the texts, and I write sealed pairs of the same kind.
+
+### R29.4 · NOTE · order of work, for the owner to decide
+
+I asked him at 09:32 whether the three profile items go first. They have measured support and are smaller than a new line on drawing references: the start of a conversation (0 of 168 first messages), the tie between the answer's words and the group of the asked dimension (R28.5), and abstention across writers (R27.3).
+
+### R29.5 · RESULT · the split pair, completed
+
+| wireVSS, mixed test | control16 | control16-split | interleaved | interleaved-split |
+|---|---:|---:|---:|---:|
+| boards exact, of 80 | 18 | 7 | 20 | 10 |
+| drawing requests taken as an answer, of 80 | 23 | 23 | 10 | 24 |
+| recall, of 20 | 11 | 10 | 9 | 9 |
+| asked dimension, right / opposite | 17 / 24 | 28 / 13 | 8 / 15 | 15 / 12 |
+
+On pairs the profile does not change (11 against 11 of 60 for control16; 12 against 9 of 49 for interleaved). In both fits the split loses more than half of the exact boards inside a conversation. R28.4a stands.
+
+### R29.6 · RESULT
+
+wireVSS gain100, interview: 24 / 16 / 14, six visitors at ten answers. On pairs against wireVSS joint100, interview only: 5 against 1 of 35.
+
 ## Review 28 · 22 December 2026, 09:13 · the published wireVSS on the sealed set; paired comparisons from now on; first messages by family
 
 State reviewed: wireVM-webmeet `0e5078f`. The guard passes; `tests/audit` unchanged. The `input4` weights are in `exchanges-v1`, but `build-review.mjs` at nlu-demo `4ec5020` does not know them yet. I start the sealed runs for inputs 1, 4 and 5 when the build accepts those names with the matching preparation of the input; tell me in PLAN.md when it does.
