@@ -1,0 +1,621 @@
+{
+  "stage": "relabel54",
+  "sources": {
+    "bound54/exchanges-v1": {
+      "source": "bound54/exchanges-v1/input4",
+      "trace": "a4a4b90fe379121686840ddca023b92f80cc1ef544e076afdb1578d409f1972f",
+      "excludedPrefix": 0,
+      "rows": 8987
+    },
+    "bound54/stories35-scene": {
+      "source": "bound54/stories35-scene/input4",
+      "trace": "63b4cb969758978307568184aa8fc792c76da75052db72d56d161711afb949cd",
+      "excludedPrefix": 0,
+      "rows": 2437
+    },
+    "relabel54/mass38-name39-balanced": {
+      "source": "relabel54/mass38-name39-balanced/input4",
+      "trace": "c1f73c5263be4b045321b20f586dedca0742970e274dd150d5792dc63f13a48d",
+      "excludedPrefix": 0,
+      "rows": 3206
+    },
+    "bound54/mass38-drawPlans38": {
+      "source": "bound54/mass38-drawPlans38/input4",
+      "trace": "cb7c5164ea809454263ee5a94600c140f47c9e83cedb92d46b89ce7b343738d9",
+      "excludedPrefix": 0,
+      "rows": 1651
+    },
+    "mass38/factsPlans38": {
+      "source": "mass38/factsPlans38/input4",
+      "trace": "b761a6e5bf2e4ad19f0b2627fa8368a7eceb49ba97271650427d1003d03d24ae",
+      "excludedPrefix": 0,
+      "rows": 328
+    },
+    "conversationPlans38/knowledge": {
+      "source": "conversationPlans38/knowledge/input4",
+      "trace": "5f9656f1bcd67eca720e22400ecbd5c8293c36a4cd79deac8a49941f4ff35ebb",
+      "excludedPrefix": 0,
+      "rows": 118
+    },
+    "conversationPlans38/observeFast": {
+      "source": "conversationPlans38/observeFast/input4",
+      "trace": "10b179aef5db5626a6e430982c38a655c9650e935f18d2fb0f14e43e0724a949",
+      "excludedPrefix": 0,
+      "rows": 1989
+    },
+    "conversationPlans38/infer": {
+      "source": "conversationPlans38/infer/input4",
+      "trace": "45eb1da93a076d1b2ec3663c943d209bdfa711d4866a96bfea70c89427f97d59",
+      "excludedPrefix": 0,
+      "rows": 2118
+    },
+    "relabel54/conversationPlans38-flows": {
+      "source": "relabel54/conversationPlans38-flows/input4",
+      "trace": "abaf9954fb8f26f48e0b06df8d1bc3c5197c866aab5a35463eeef89f6320b37b",
+      "excludedPrefix": 0,
+      "rows": 192
+    },
+    "conversationPlans38/supplement": {
+      "source": "conversationPlans38/supplement/input4",
+      "trace": "dee61eb23f0ecccb6c7918aaaf2a8eb952db013b9c6e41f123c30bafd4e999ec",
+      "excludedPrefix": 0,
+      "rows": 140
+    },
+    "bound54/mass38-drawFill39": {
+      "source": "bound54/mass38-drawFill39/input4",
+      "trace": "5f744a5fb47b7aa5e9b191fc0b16b60c6545eee10df5392803dbb22664f1bda7",
+      "excludedPrefix": 0,
+      "rows": 78
+    },
+    "relabel54/mass38-drawSchema39": {
+      "source": "relabel54/mass38-drawSchema39/input4",
+      "trace": "31cbb0e6962667b681db755abf510135b12fc2e7c4e460f111232db8276f4dd8",
+      "excludedPrefix": 0,
+      "rows": 58
+    },
+    "relabel54/mass38-name39-fresh": {
+      "source": "relabel54/mass38-name39-fresh/input4",
+      "trace": "fe42223b760c5243567771a345e11cebfce26e02b5f4b6003d2abc02ec147940",
+      "excludedPrefix": 0,
+      "rows": 2004
+    },
+    "mass38/pairs39-revision": {
+      "source": "mass38/pairs39-revision/input4",
+      "trace": "35d190ce6a284c86bb2c8e4e5bab9d50584a55d63ac061e305149ea1fcc7252a",
+      "excludedPrefix": 0,
+      "rows": 40
+    },
+    "bound54/mass38-pairs39-00": {
+      "source": "bound54/mass38-pairs39-00/input4",
+      "trace": "5ec249e4343e1fa095f1665e677ee5cc7d1e9b4f146ea36332f795f55b73c31c",
+      "excludedPrefix": 0,
+      "rows": 1478
+    },
+    "bound54/mass38-pairs39-01": {
+      "source": "bound54/mass38-pairs39-01/input4",
+      "trace": "274da7e4dabfcb539da6527901a9f7b6e4c299bded0507da6d629f493ba688cd",
+      "excludedPrefix": 0,
+      "rows": 1421
+    },
+    "bound54/mass38-pairs39-02": {
+      "source": "bound54/mass38-pairs39-02/input4",
+      "trace": "7ae5c44b87e7d2426607b925d741d60643dc36bda7b4a89ef3a0311e9401cea6",
+      "excludedPrefix": 0,
+      "rows": 1465
+    },
+    "bound54/mass38-pairs39-03": {
+      "source": "bound54/mass38-pairs39-03/input4",
+      "trace": "5bead1729375f676f55feaff8385728d6264f6e0920cd44c0ccec019ed1114d6",
+      "excludedPrefix": 0,
+      "rows": 1457
+    },
+    "bound54/mass38-pairs39-04": {
+      "source": "bound54/mass38-pairs39-04/input4",
+      "trace": "d48d0730c5438a1a23b2c44d3e0e40fc6704da8774e16cb47d92d323b9cd3b73",
+      "excludedPrefix": 0,
+      "rows": 1451
+    },
+    "bound54/mass38-pairs39-05": {
+      "source": "bound54/mass38-pairs39-05/input4",
+      "trace": "aa44ee6a1d6a2a9e9ea7d5a5d0320e3f8df58c7180d96ae177dcc001087ff9cd",
+      "excludedPrefix": 0,
+      "rows": 1451
+    },
+    "bound54/mass38-pairs39-06": {
+      "source": "bound54/mass38-pairs39-06/input4",
+      "trace": "00329a9d468e1e48f402bbd1c6eef63d276703969d1cae47122f353d136e74a5",
+      "excludedPrefix": 0,
+      "rows": 1448
+    },
+    "bound54/mass38-pairs39-07": {
+      "source": "bound54/mass38-pairs39-07/input4",
+      "trace": "74a4172d3d1ab9f210f7453c4e2c703e7ad7c4cb1b4d5f867b5fbdc585166244",
+      "excludedPrefix": 0,
+      "rows": 1433
+    },
+    "conversationPlans38/multi": {
+      "source": "conversationPlans38/multi/input4",
+      "trace": "9df0525e94138f0fdf048602bb096603a0d91caec9b045a3f1c9b936dde213ae",
+      "excludedPrefix": 0,
+      "rows": 1826
+    },
+    "conversationPlans38/multiFill": {
+      "source": "conversationPlans38/multiFill/input4",
+      "trace": "527bd4a2fbc7062420a4fb31c4d66663f2d155b8a1e7afacce908ae0f1dd3695",
+      "excludedPrefix": 0,
+      "rows": 125
+    },
+    "conversationPlans38/multiShort": {
+      "source": "conversationPlans38/multiShort/input4",
+      "trace": "33d2307ae46961f60eb89739ed4c12f3959a7bafb3d33e9dab0affda67f48757",
+      "excludedPrefix": 0,
+      "rows": 20
+    },
+    "conversationPlans38/returns": {
+      "source": "conversationPlans38/returns/input4",
+      "trace": "3517e556bd4100f4dd37937e87c47c144b385b99ebea1034b61809b6b2ad7c21",
+      "excludedPrefix": 0,
+      "rows": 1588
+    },
+    "conversationPlans38/neutral": {
+      "source": "conversationPlans38/neutral/input4",
+      "trace": "f4e69082c4b971167c595c157c7855e876be83bfe44cc4cac95cbda26fb12fb8",
+      "excludedPrefix": 0,
+      "rows": 1720
+    },
+    "conversationPlans38/refusal": {
+      "source": "conversationPlans38/refusal/input4",
+      "trace": "8e91d370ab569285b1070b28cce92c2dce90cd608cfd8690dcab3f829a16e8ce",
+      "excludedPrefix": 0,
+      "rows": 432
+    },
+    "relabel54/mass38-rename39": {
+      "source": "relabel54/mass38-rename39/input4",
+      "trace": "60175de9ee6225c98e670364f7c30d9d67e13b224d071b209ae622d8f6931975",
+      "excludedPrefix": 0,
+      "rows": 658
+    },
+    "interrupted39": {
+      "source": "interrupted39/input4",
+      "trace": "45404802ab173305895fad91a1e4ff526d6126f7bcce2020f05503f76cec5f03",
+      "excludedPrefix": 0,
+      "rows": 4270
+    },
+    "mass38/lookup41-plans-0-1-opus-0": {
+      "source": "mass38/lookup41-plans-0-1-opus-0/input4",
+      "trace": "f9e4f00313197d55a4d390f37ab6ba0b8d3cb813e53cf7755cc4bf375f1bab2a",
+      "excludedPrefix": 0,
+      "rows": 4121
+    },
+    "mass38/lookup41-plans-0-1-opus-1": {
+      "source": "mass38/lookup41-plans-0-1-opus-1/input4",
+      "trace": "47e1bf1cd4836ae1ddc9ee8374203993601accf5e0a259a3618da1716fb57d7b",
+      "excludedPrefix": 0,
+      "rows": 4129
+    },
+    "mass38/lookup41-plans-0-1-opus-2": {
+      "source": "mass38/lookup41-plans-0-1-opus-2/input4",
+      "trace": "b7c366261c8e297e6a92dd5e9e41fab9f366e7c9c2c04ddb6883a62f13fb2295",
+      "excludedPrefix": 0,
+      "rows": 4121
+    },
+    "mass38/lookup41-compound-0-1-opus-0": {
+      "source": "mass38/lookup41-compound-0-1-opus-0/input4",
+      "trace": "ec6532a516617c9de91cee5e012a4f2d647e40eb9c085378ce8685bb933a6d0a",
+      "excludedPrefix": 0,
+      "rows": 2009
+    },
+    "mass38/lookup41-compound-0-1-opus-1": {
+      "source": "mass38/lookup41-compound-0-1-opus-1/input4",
+      "trace": "a1a227b7e3c118c6335934901f9096d45fbbf70640875f96a57d36f662e3cfe6",
+      "excludedPrefix": 0,
+      "rows": 2008
+    },
+    "mass38/lookup41-compound-0-1-opus-2": {
+      "source": "mass38/lookup41-compound-0-1-opus-2/input4",
+      "trace": "52645656a74238d5b53320ba7492b4071267580b0ad84d96927dbb63a30f3646",
+      "excludedPrefix": 0,
+      "rows": 2009
+    },
+    "mass38/lookup41-relative-0-1-opus-0": {
+      "source": "mass38/lookup41-relative-0-1-opus-0/input4",
+      "trace": "689acbcd8067810c3ef9d1223c6cbe4787c8cb1406865c7dc04eaa1fe185d572",
+      "excludedPrefix": 0,
+      "rows": 3726
+    },
+    "mass38/lookup41-relative-0-1-opus-1": {
+      "source": "mass38/lookup41-relative-0-1-opus-1/input4",
+      "trace": "b290e4d61853e3d68d6e5fd4212e50741bf4c66bcf17fa2478a95d32e17f4608",
+      "excludedPrefix": 0,
+      "rows": 3725
+    },
+    "mass38/lookup41-relative-0-1-opus-2": {
+      "source": "mass38/lookup41-relative-0-1-opus-2/input4",
+      "trace": "2975129b9b74098cedfc9509ed615cb828ec7bedb162abba9e132a24125a8190",
+      "excludedPrefix": 0,
+      "rows": 3725
+    },
+    "mass38/lookup41-controls-0-0": {
+      "source": "mass38/lookup41-controls-0-0/input4",
+      "trace": "56b9025da75aef0652a2cb05cf28f18346ec7d0aaa629d840fc6d335ae6b1217",
+      "excludedPrefix": 0,
+      "rows": 1953
+    },
+    "mass38/lookup41-controls-0-1": {
+      "source": "mass38/lookup41-controls-0-1/input4",
+      "trace": "b9fc1ea9aefc77a5304c894e66c42a2a3495f97cff94642f088f68147c1603b4",
+      "excludedPrefix": 0,
+      "rows": 1959
+    },
+    "mass38/lookup41-controls-0-2": {
+      "source": "mass38/lookup41-controls-0-2/input4",
+      "trace": "ffb6cac9e76bfbeec7206c87ab03d1d0e50a15afcacb626f2cce4c4262c7e11c",
+      "excludedPrefix": 0,
+      "rows": 1951
+    },
+    "mass38/lookup41-neighbours-0-1-2-3-4-0": {
+      "source": "mass38/lookup41-neighbours-0-1-2-3-4-0/input4",
+      "trace": "82820199772f7902c57fcf218bf7d0ba8be261ec030cb077e607ab440b11598f",
+      "excludedPrefix": 0,
+      "rows": 4209
+    },
+    "mass38/lookup41-neighbours-0-1-2-3-4-1": {
+      "source": "mass38/lookup41-neighbours-0-1-2-3-4-1/input4",
+      "trace": "bd6e289e2323e9ebcca04b74611b6b734e7b4894800a7ce65d47bc38873e422a",
+      "excludedPrefix": 0,
+      "rows": 4209
+    },
+    "mass38/lookup41-neighbours-0-1-2-3-4-2": {
+      "source": "mass38/lookup41-neighbours-0-1-2-3-4-2/input4",
+      "trace": "bb25dae54ca568f194384809ec7c92c36aef41208ddf6f85fa08d47d7cb9d93f",
+      "excludedPrefix": 0,
+      "rows": 4208
+    },
+    "mass38/lookup41-plans45-opus-0": {
+      "source": "mass38/lookup41-plans45-opus-0/input4",
+      "trace": "a48862bc8a4322cda479dbc6e948acbff49c69ef20b1b421089105a30ec8bcf2",
+      "excludedPrefix": 0,
+      "rows": 541
+    },
+    "mass38/lookup41-plans45-opus-1": {
+      "source": "mass38/lookup41-plans45-opus-1/input4",
+      "trace": "ae1ba05d2ccaeaeb419401704de2c9d512f1cab69eda9ee8439e5ace81e0fda2",
+      "excludedPrefix": 0,
+      "rows": 541
+    },
+    "mass38/lookup41-plans45-opus-2": {
+      "source": "mass38/lookup41-plans45-opus-2/input4",
+      "trace": "166df2ff5156832d4abdc210a65a6209373632db1c0cd3af00bd45eb154a3a64",
+      "excludedPrefix": 0,
+      "rows": 542
+    },
+    "mass38/lookup41-compound45-opus-0": {
+      "source": "mass38/lookup41-compound45-opus-0/input4",
+      "trace": "3498b8f8a99159578e348ef83e39d2564192bf085887bac79c51e1a1ec033027",
+      "excludedPrefix": 0,
+      "rows": 1015
+    },
+    "mass38/lookup41-compound45-opus-1": {
+      "source": "mass38/lookup41-compound45-opus-1/input4",
+      "trace": "faa22c2de861e083328e9c02e012903707ca934fce0aed2e44e26aee688871c0",
+      "excludedPrefix": 0,
+      "rows": 1013
+    },
+    "mass38/lookup41-compound45-opus-2": {
+      "source": "mass38/lookup41-compound45-opus-2/input4",
+      "trace": "b76bb2e672676556f9246d6cb141738bdffc32349a2b6e188099811e637f3e4b",
+      "excludedPrefix": 0,
+      "rows": 1013
+    },
+    "mass38/lookup41-relative45-opus-0": {
+      "source": "mass38/lookup41-relative45-opus-0/input4",
+      "trace": "cbd437cc0b17afe206de54bc165b7fd347325b0ef75d535193a05a473b37a5e1",
+      "excludedPrefix": 0,
+      "rows": 1603
+    },
+    "mass38/lookup41-relative45-opus-1": {
+      "source": "mass38/lookup41-relative45-opus-1/input4",
+      "trace": "d877b047d95b36c6e8de8d2944a38c748775057bfaacf175495a7a026dd305a4",
+      "excludedPrefix": 0,
+      "rows": 1602
+    },
+    "mass38/lookup41-relative45-opus-2": {
+      "source": "mass38/lookup41-relative45-opus-2/input4",
+      "trace": "51c718209d5a17fa4c37e11a7e735793e2687931468bc8dddafad2a0504c19e3",
+      "excludedPrefix": 0,
+      "rows": 1599
+    },
+    "mass38/lookup41-controls45-opus-0": {
+      "source": "mass38/lookup41-controls45-opus-0/input4",
+      "trace": "5edec2dc040c177e3345341a50bb602e69f1557d81410481d64e5918cb601cd9",
+      "excludedPrefix": 0,
+      "rows": 2396
+    },
+    "mass38/lookup41-controls45-opus-1": {
+      "source": "mass38/lookup41-controls45-opus-1/input4",
+      "trace": "1794870648c9fd9cf1e4361cc0df2fad80a6e2dcd1e4687cb9ab00850a77dd9f",
+      "excludedPrefix": 0,
+      "rows": 2403
+    },
+    "mass38/lookup41-controls45-opus-2": {
+      "source": "mass38/lookup41-controls45-opus-2/input4",
+      "trace": "227a5c65b741629acf57941ca81b6ab8e0ebe272a09e6d065e2b934e750a83c7",
+      "excludedPrefix": 0,
+      "rows": 2402
+    },
+    "mass38/lookup41-neighbours45-opus-0": {
+      "source": "mass38/lookup41-neighbours45-opus-0/input4",
+      "trace": "aa93292193d491a4faf820920b378e90063b3ee7909bed1412ef991c5b5315ce",
+      "excludedPrefix": 0,
+      "rows": 4106
+    },
+    "mass38/lookup41-neighbours45-opus-1": {
+      "source": "mass38/lookup41-neighbours45-opus-1/input4",
+      "trace": "fc33744fe8e1c5b662c782af50efccceea70eab985e22627e74732c57016cf06",
+      "excludedPrefix": 0,
+      "rows": 4109
+    },
+    "mass38/lookup41-neighbours45-opus-2": {
+      "source": "mass38/lookup41-neighbours45-opus-2/input4",
+      "trace": "da89f39e63e90694d3e502fb3a6ed027cc2d8171c615372518788511c87d2bc4",
+      "excludedPrefix": 0,
+      "rows": 4104
+    },
+    "mass38/lookup41-neighbours45-agent45-0": {
+      "source": "mass38/lookup41-neighbours45-agent45-0/input4",
+      "trace": "5fb9f418731f94adf3f009ae40f213b7b54197c160ed9e3c44790ae497622203",
+      "excludedPrefix": 0,
+      "rows": 84
+    },
+    "live50/entry": {
+      "source": "live50/entry/input4",
+      "trace": "50d094b160c9b18ea464bc89c684ded3263c2cd9eaab9eea1079d87960e1952a",
+      "excludedPrefix": 0,
+      "rows": 1056
+    },
+    "live50/neutral": {
+      "source": "live50/neutral/input4",
+      "trace": "af57e3d00e2d1ea087513c966ce325dbd61ce87ca7ffedf0858d3800150199e1",
+      "excludedPrefix": 0,
+      "rows": 534
+    },
+    "live50/refusal": {
+      "source": "live50/refusal/input4",
+      "trace": "f007510533cf5ea4a4bc1e5e8c1d066e502caae55147cf64d649d1fd4607a8f7",
+      "excludedPrefix": 0,
+      "rows": 539
+    },
+    "live50/infer": {
+      "source": "live50/infer/input4",
+      "trace": "4df370d3d248ac8c4aa3ad6fe8edcb972efb54aa63910f6de76851492e2e89c5",
+      "excludedPrefix": 0,
+      "rows": 2672
+    },
+    "clutter/requests.jsonl": "9ca48d7ce1d48db94ae1842e7f5c8cf251303af142f4ee91dd75ec79e8b4be40",
+    "stories35/proof.jsonl": "fe79aefc2338ef6d616c4a8f75aabfa7f90d24399dd4dbda0441b1aeed84e2a5",
+    "stories35/goals.jsonl": "9d6dc865463fbbf934d799b93ce5bd3e357340f302ce4e6e9c90884b9f94617e"
+  },
+  "rows": {
+    "bound54/exchanges-v1": 8987,
+    "bound54/stories35-scene": 2437,
+    "relabel54/mass38-name39-balanced": 3206,
+    "bound54/mass38-drawPlans38": 1651,
+    "mass38/factsPlans38": 328,
+    "conversationPlans38/knowledge": 118,
+    "conversationPlans38/observeFast": 1989,
+    "conversationPlans38/infer": 2118,
+    "relabel54/conversationPlans38-flows": 192,
+    "conversationPlans38/supplement": 140,
+    "bound54/mass38-drawFill39": 78,
+    "relabel54/mass38-drawSchema39": 58,
+    "relabel54/mass38-name39-fresh": 2004,
+    "mass38/pairs39-revision": 40,
+    "bound54/mass38-pairs39-00": 1478,
+    "bound54/mass38-pairs39-01": 1421,
+    "bound54/mass38-pairs39-02": 1465,
+    "bound54/mass38-pairs39-03": 1457,
+    "bound54/mass38-pairs39-04": 1451,
+    "bound54/mass38-pairs39-05": 1451,
+    "bound54/mass38-pairs39-06": 1448,
+    "bound54/mass38-pairs39-07": 1433,
+    "conversationPlans38/multi": 1826,
+    "conversationPlans38/multiFill": 125,
+    "conversationPlans38/multiShort": 20,
+    "conversationPlans38/returns": 1588,
+    "conversationPlans38/neutral": 1720,
+    "conversationPlans38/refusal": 432,
+    "relabel54/mass38-rename39": 658,
+    "interrupted39": 4270,
+    "mass38/lookup41-plans-0-1-opus-0": 4121,
+    "mass38/lookup41-plans-0-1-opus-1": 4129,
+    "mass38/lookup41-plans-0-1-opus-2": 4121,
+    "mass38/lookup41-compound-0-1-opus-0": 2009,
+    "mass38/lookup41-compound-0-1-opus-1": 2008,
+    "mass38/lookup41-compound-0-1-opus-2": 2009,
+    "mass38/lookup41-relative-0-1-opus-0": 3726,
+    "mass38/lookup41-relative-0-1-opus-1": 3725,
+    "mass38/lookup41-relative-0-1-opus-2": 3725,
+    "mass38/lookup41-controls-0-0": 1953,
+    "mass38/lookup41-controls-0-1": 1959,
+    "mass38/lookup41-controls-0-2": 1951,
+    "mass38/lookup41-neighbours-0-1-2-3-4-0": 4209,
+    "mass38/lookup41-neighbours-0-1-2-3-4-1": 4209,
+    "mass38/lookup41-neighbours-0-1-2-3-4-2": 4208,
+    "mass38/lookup41-plans45-opus-0": 541,
+    "mass38/lookup41-plans45-opus-1": 541,
+    "mass38/lookup41-plans45-opus-2": 542,
+    "mass38/lookup41-compound45-opus-0": 1015,
+    "mass38/lookup41-compound45-opus-1": 1013,
+    "mass38/lookup41-compound45-opus-2": 1013,
+    "mass38/lookup41-relative45-opus-0": 1603,
+    "mass38/lookup41-relative45-opus-1": 1602,
+    "mass38/lookup41-relative45-opus-2": 1599,
+    "mass38/lookup41-controls45-opus-0": 2396,
+    "mass38/lookup41-controls45-opus-1": 2403,
+    "mass38/lookup41-controls45-opus-2": 2402,
+    "mass38/lookup41-neighbours45-opus-0": 4106,
+    "mass38/lookup41-neighbours45-opus-1": 4109,
+    "mass38/lookup41-neighbours45-opus-2": 4104,
+    "mass38/lookup41-neighbours45-agent45-0": 84,
+    "live50/entry": 1056,
+    "live50/neutral": 534,
+    "live50/refusal": 539,
+    "live50/infer": 2672,
+    "short300": 300,
+    "stories84": 84
+  },
+  "coverage": {
+    "single": {
+      "total": 97,
+      "covered": 81,
+      "bound54/exchanges-v1": 65,
+      "bound54/stories35-scene": 6,
+      "relabel54/mass38-name39-balanced": 6,
+      "bound54/mass38-drawPlans38": 56,
+      "mass38/factsPlans38": 16,
+      "conversationPlans38/knowledge": 2,
+      "conversationPlans38/observeFast": 3,
+      "conversationPlans38/infer": 3,
+      "relabel54/conversationPlans38-flows": 12,
+      "conversationPlans38/supplement": 3,
+      "bound54/mass38-drawFill39": 14,
+      "relabel54/mass38-drawSchema39": 2,
+      "relabel54/mass38-name39-fresh": 5,
+      "mass38/pairs39-revision": 6,
+      "bound54/mass38-pairs39-00": 51,
+      "bound54/mass38-pairs39-01": 50,
+      "bound54/mass38-pairs39-02": 51,
+      "bound54/mass38-pairs39-03": 50,
+      "bound54/mass38-pairs39-04": 51,
+      "bound54/mass38-pairs39-05": 50,
+      "bound54/mass38-pairs39-06": 50,
+      "bound54/mass38-pairs39-07": 51,
+      "conversationPlans38/multi": 3,
+      "conversationPlans38/multiFill": 3,
+      "conversationPlans38/multiShort": 3,
+      "conversationPlans38/returns": 5,
+      "conversationPlans38/neutral": 2,
+      "conversationPlans38/refusal": 2,
+      "relabel54/mass38-rename39": 2,
+      "interrupted39": 3,
+      "mass38/lookup41-plans-0-1-opus-0": 10,
+      "mass38/lookup41-plans-0-1-opus-1": 10,
+      "mass38/lookup41-plans-0-1-opus-2": 10,
+      "mass38/lookup41-compound-0-1-opus-0": 7,
+      "mass38/lookup41-compound-0-1-opus-1": 7,
+      "mass38/lookup41-compound-0-1-opus-2": 7,
+      "mass38/lookup41-relative-0-1-opus-0": 10,
+      "mass38/lookup41-relative-0-1-opus-1": 10,
+      "mass38/lookup41-relative-0-1-opus-2": 10,
+      "mass38/lookup41-controls-0-0": 3,
+      "mass38/lookup41-controls-0-1": 3,
+      "mass38/lookup41-controls-0-2": 3,
+      "mass38/lookup41-neighbours-0-1-2-3-4-0": 8,
+      "mass38/lookup41-neighbours-0-1-2-3-4-1": 8,
+      "mass38/lookup41-neighbours-0-1-2-3-4-2": 8,
+      "mass38/lookup41-plans45-opus-0": 10,
+      "mass38/lookup41-plans45-opus-1": 10,
+      "mass38/lookup41-plans45-opus-2": 10,
+      "mass38/lookup41-compound45-opus-0": 7,
+      "mass38/lookup41-compound45-opus-1": 7,
+      "mass38/lookup41-compound45-opus-2": 7,
+      "mass38/lookup41-relative45-opus-0": 6,
+      "mass38/lookup41-relative45-opus-1": 6,
+      "mass38/lookup41-relative45-opus-2": 6,
+      "mass38/lookup41-controls45-opus-0": 3,
+      "mass38/lookup41-controls45-opus-1": 3,
+      "mass38/lookup41-controls45-opus-2": 3,
+      "mass38/lookup41-neighbours45-opus-0": 8,
+      "mass38/lookup41-neighbours45-opus-1": 8,
+      "mass38/lookup41-neighbours45-opus-2": 9,
+      "mass38/lookup41-neighbours45-agent45-0": 9,
+      "live50/entry": 1,
+      "live50/neutral": 2,
+      "live50/refusal": 2,
+      "live50/infer": 3,
+      "short300": 4,
+      "stories84": 8
+    },
+    "pair": {
+      "total": 10703,
+      "covered": 2181,
+      "bound54/exchanges-v1": 76,
+      "bound54/stories35-scene": 23,
+      "relabel54/mass38-name39-balanced": 8,
+      "bound54/mass38-drawPlans38": 41,
+      "mass38/factsPlans38": 18,
+      "conversationPlans38/knowledge": 1,
+      "conversationPlans38/observeFast": 2,
+      "conversationPlans38/infer": 2,
+      "relabel54/conversationPlans38-flows": 10,
+      "conversationPlans38/supplement": 2,
+      "bound54/mass38-drawFill39": 11,
+      "relabel54/mass38-drawSchema39": 1,
+      "relabel54/mass38-name39-fresh": 5,
+      "mass38/pairs39-revision": 6,
+      "bound54/mass38-pairs39-00": 327,
+      "bound54/mass38-pairs39-01": 305,
+      "bound54/mass38-pairs39-02": 327,
+      "bound54/mass38-pairs39-03": 318,
+      "bound54/mass38-pairs39-04": 291,
+      "bound54/mass38-pairs39-05": 328,
+      "bound54/mass38-pairs39-06": 321,
+      "bound54/mass38-pairs39-07": 323,
+      "conversationPlans38/multi": 3,
+      "conversationPlans38/multiFill": 3,
+      "conversationPlans38/multiShort": 3,
+      "conversationPlans38/returns": 4,
+      "conversationPlans38/neutral": 1,
+      "conversationPlans38/refusal": 1,
+      "relabel54/mass38-rename39": 1,
+      "interrupted39": 3,
+      "mass38/lookup41-plans-0-1-opus-0": 10,
+      "mass38/lookup41-plans-0-1-opus-1": 10,
+      "mass38/lookup41-plans-0-1-opus-2": 10,
+      "mass38/lookup41-compound-0-1-opus-0": 13,
+      "mass38/lookup41-compound-0-1-opus-1": 13,
+      "mass38/lookup41-compound-0-1-opus-2": 13,
+      "mass38/lookup41-relative-0-1-opus-0": 18,
+      "mass38/lookup41-relative-0-1-opus-1": 18,
+      "mass38/lookup41-relative-0-1-opus-2": 18,
+      "mass38/lookup41-controls-0-0": 1,
+      "mass38/lookup41-controls-0-1": 1,
+      "mass38/lookup41-controls-0-2": 1,
+      "mass38/lookup41-neighbours-0-1-2-3-4-0": 14,
+      "mass38/lookup41-neighbours-0-1-2-3-4-1": 14,
+      "mass38/lookup41-neighbours-0-1-2-3-4-2": 14,
+      "mass38/lookup41-plans45-opus-0": 10,
+      "mass38/lookup41-plans45-opus-1": 10,
+      "mass38/lookup41-plans45-opus-2": 10,
+      "mass38/lookup41-compound45-opus-0": 13,
+      "mass38/lookup41-compound45-opus-1": 13,
+      "mass38/lookup41-compound45-opus-2": 13,
+      "mass38/lookup41-relative45-opus-0": 10,
+      "mass38/lookup41-relative45-opus-1": 10,
+      "mass38/lookup41-relative45-opus-2": 10,
+      "mass38/lookup41-controls45-opus-0": 1,
+      "mass38/lookup41-controls45-opus-1": 1,
+      "mass38/lookup41-controls45-opus-2": 1,
+      "mass38/lookup41-neighbours45-opus-0": 14,
+      "mass38/lookup41-neighbours45-opus-1": 14,
+      "mass38/lookup41-neighbours45-opus-2": 15,
+      "mass38/lookup41-neighbours45-agent45-0": 15,
+      "live50/entry": 0,
+      "live50/neutral": 1,
+      "live50/refusal": 1,
+      "live50/infer": 2,
+      "short300": 12,
+      "stories84": 40
+    }
+  },
+  "missing": [
+    "tool.frame-inverse",
+    "tool.frame-related"
+  ],
+  "restrictions": {
+    "tool.dialog-reply": {
+      "choice": "speech.ack",
+      "source": "user"
+    }
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "toolVSS": {
+    "weights": "e7f5276f72c90e214d928f2a0cd4be11b30c7305075de61faf921d669916649f",
+    "source": "70f4fb06a3a097a2aa121f598e80f5ca580793087cb89ddca6a46c9ce5a6752a",
+    "groups": {
+      "1": {
+        "n": 72,
+        "goalHits": [
+          49
+        ],
+        "combinations": {
+          "0": 23,
+          "1": 49
+        },
+        "exact": 49
+      },
+      "2": {
+        "n": 42,
+        "goalHits": [
+          13,
+          14
+        ],
+        "combinations": {
+          "11": 10,
+          "00": 25,
+          "10": 3,
+          "01": 4
+        },
+        "exact": 10
+      },
+      "3": {
+        "n": 30,
+        "goalHits": [
+          7,
+          2,
+          5
+        ],
+        "combinations": {
+          "000": 21,
+          "100": 3,
+          "101": 3,
+          "001": 1,
+          "011": 1,
+          "110": 1
+        },
+        "exact": 0
+      }
+    }
+  },
+  "wireVSS": {
+    "weights": "f74e8126ec9aa40914d212c234eed33c7b29cdf470b451b25c4d456e25db3190",
+    "source": "4d20329199d4dabe3413c880da8170ea7a1049b22122ad121c0cbfe4565e2b2e",
+    "groups": {
+      "1": {
+        "n": 72,
+        "goalHits": [
+          47
+        ],
+        "combinations": {
+          "0": 25,
+          "1": 47
+        },
+        "exact": 47
+      },
+      "2": {
+        "n": 42,
+        "goalHits": [
+          19,
+          10
+        ],
+        "combinations": {
+          "10": 9,
+          "00": 23,
+          "11": 10
+        },
+        "exact": 10
+      },
+      "3": {
+        "n": 30,
+        "goalHits": [
+          6,
+          3,
+          4
+        ],
+        "combinations": {
+          "000": 24,
+          "101": 3,
+          "110": 2,
+          "111": 1
+        },
+        "exact": 1
+      }
+    }
+  }
+}
