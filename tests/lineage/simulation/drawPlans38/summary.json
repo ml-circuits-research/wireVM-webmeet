@@ -1,0 +1,792 @@
+{
+  "contract": "5de9ad497c3b0f66a062a6cc4cfd36338cb276d2618b89fd36dfa3cc2be4a4f4",
+  "frozen": "ecdb8f81faa344ffac95003d7336b0974c8bb23772af3c0da1fc648d3ca613e4",
+  "width": 8,
+  "rows": "cbe0efa71da4b5202718df0673c12b92fd09e8ba924f52e5d7279f10795614fc",
+  "witnesses": "1b9e51ffec71c5144bf38fe31fece79606caa487d0cf3e07b5afdf7224c96b68",
+  "operations": {
+    "tool.draw-all": {
+      "composition": 8
+    },
+    "tool.draw-arrow": {
+      "single": 6,
+      "prior-turn": 2,
+      "rejected": 8
+    },
+    "tool.draw-ask": {
+      "single": 48
+    },
+    "tool.draw-ask-link": {
+      "single": 36,
+      "prior-turn": 12
+    },
+    "tool.draw-at": {
+      "single": 12,
+      "prior-turn": 4
+    },
+    "tool.draw-bar": {
+      "single": 16
+    },
+    "tool.draw-bend": {
+      "single": 36,
+      "prior-turn": 12,
+      "rejected": 24
+    },
+    "tool.draw-cancel": {
+      "prior-turn": 8
+    },
+    "tool.draw-clear": {
+      "single": 8
+    },
+    "tool.draw-clear-chart": {
+      "single": 8
+    },
+    "tool.draw-complete-link": {
+      "prior-turn": 16,
+      "rejected": 88
+    },
+    "tool.draw-copy": {
+      "single": 6,
+      "prior-turn": 2
+    },
+    "tool.draw-count": {
+      "single": 40
+    },
+    "tool.draw-delete": {
+      "single": 30,
+      "prior-turn": 10
+    },
+    "tool.draw-dimensions": {
+      "single": 12,
+      "prior-turn": 4
+    },
+    "tool.draw-examples": {
+      "single": 8
+    },
+    "tool.draw-explain": {
+      "prior-turn": 8
+    },
+    "tool.draw-export": {
+      "single": 8
+    },
+    "tool.draw-find": {
+      "single": 32
+    },
+    "tool.draw-group": {
+      "composition": 8,
+      "rejected": 8
+    },
+    "tool.draw-help": {
+      "single": 8
+    },
+    "tool.draw-include": {
+      "composition": 8,
+      "rejected": 16
+    },
+    "tool.draw-inspect": {
+      "single": 18,
+      "prior-turn": 6
+    },
+    "tool.draw-inventory": {
+      "single": 8
+    },
+    "tool.draw-layout": {
+      "composition": 112
+    },
+    "tool.draw-move": {
+      "rejected": 208,
+      "single": 60,
+      "prior-turn": 20
+    },
+    "tool.draw-node": {
+      "single": 8
+    },
+    "tool.draw-pair": {
+      "composition": 8,
+      "rejected": 8
+    },
+    "tool.draw-place": {
+      "single": 48,
+      "rejected": 66,
+      "prior-turn": 16
+    },
+    "tool.draw-reconnect": {
+      "single": 6,
+      "prior-turn": 2,
+      "rejected": 16
+    },
+    "tool.draw-redirect": {
+      "single": 6,
+      "prior-turn": 2,
+      "rejected": 16
+    },
+    "tool.draw-redo": {
+      "prior-turn": 8
+    },
+    "tool.draw-remove": {
+      "single": 18,
+      "prior-turn": 6,
+      "rejected": 16
+    },
+    "tool.draw-rename": {
+      "single": 18,
+      "prior-turn": 6
+    },
+    "tool.draw-reset": {
+      "prior-turn": 8
+    },
+    "tool.draw-reverse": {
+      "single": 6,
+      "prior-turn": 2
+    },
+    "tool.draw-scale": {
+      "single": 12,
+      "prior-turn": 4
+    },
+    "tool.draw-select": {
+      "single": 21,
+      "prior-turn": 3
+    },
+    "tool.draw-set": {
+      "single": 1020,
+      "prior-turn": 340,
+      "rejected": 456
+    },
+    "tool.draw-shape": {
+      "single": 224
+    },
+    "tool.draw-shift": {
+      "single": 36,
+      "prior-turn": 12,
+      "rejected": 24
+    },
+    "tool.draw-stretch": {
+      "single": 72,
+      "prior-turn": 24,
+      "rejected": 8
+    },
+    "tool.draw-swap": {
+      "single": 6,
+      "prior-turn": 2,
+      "rejected": 8
+    },
+    "tool.draw-undo": {
+      "prior-turn": 8
+    },
+    "tool.draw-ungroup": {
+      "single": 6,
+      "prior-turn": 2
+    }
+  },
+  "signatures": 66,
+  "supported": 57,
+  "facets": 453,
+  "aggregate": {
+    "complete": 325,
+    "rejected": 121,
+    "abstract": 7
+  },
+  "worlds": 3570,
+  "outcomes": {
+    "composition": 144,
+    "single": 1907,
+    "prior-turn": 549,
+    "rejected": 970
+  },
+  "typed": [
+    {
+      "key": "tool.draw-all(revision=draw.revision)",
+      "op": "tool.draw-all",
+      "rows": 1,
+      "worlds": 8,
+      "valid": 8,
+      "solo": 0,
+      "constraint": ""
+    },
+    {
+      "key": "tool.draw-arrow(from=draw.node,to=draw.node)",
+      "op": "tool.draw-arrow",
+      "rows": 2,
+      "worlds": 16,
+      "valid": 8,
+      "solo": 6,
+      "constraint": ""
+    },
+    {
+      "key": "tool.draw-ask(problem=draw.issue)",
+      "op": "tool.draw-ask",
+      "rows": 6,
+      "worlds": 48,
+      "valid": 48,
+      "solo": 48,
+      "constraint": ""
+    },
+    {
+      "key": "tool.draw-ask-link(problem=draw.issue,anchor=draw.node)",
+      "op": "tool.draw-ask-link",
+      "rows": 6,
+      "worlds": 48,
+      "valid": 48,
+      "solo": 36,
+      "constraint": ""
+    },
+    {
+      "key": "tool.draw-at(target=draw.node,x=vm.value,y=vm.value)",
+      "op": "tool.draw-at",
+      "rows": 2,
+      "worlds": 16,
+      "valid": 16,
+      "solo": 12,
+      "constraint": ""
+    },
+    {
+      "key": "tool.draw-bar(label=vm.value,amount=vm.value)",
+      "op": "tool.draw-bar",
+      "rows": 2,
+      "worlds": 16,
+      "valid": 16,
+      "solo": 16,
+      "constraint": ""
+    },
+    {
+      "key": "tool.draw-bend(edge=draw.edge,direction=vm.value,distance=vm.value)",
+      "op": "tool.draw-bend",
+      "rows": 9,
+      "worlds": 72,
+      "valid": 48,
+      "solo": 36,
+      "constraint": ""
+    },
+    {
+      "key": "tool.draw-cancel(source=channel.turn)",
+      "op": "tool.draw-cancel",
+      "rows": 1,
+      "worlds": 8,
+      "valid": 8,
+      "solo": 0,
+      "constraint": ""
+    },
+    {
+      "key": "tool.draw-clear(revision=draw.revision)",
+      "op": "tool.draw-clear",
+      "rows": 1,
+      "worlds": 8,
+      "valid": 8,
+      "solo": 8,
+      "constraint": ""
+    },
+    {
+      "key": "tool.draw-clear-chart(revision=draw.revision)",
+      "op": "tool.draw-clear-chart",
+      "rows": 1,
+      "worlds": 8,
+      "valid": 8,
+      "solo": 8,
+      "constraint": ""
+    },
+    {
+      "key": "tool.draw-complete-link(choice=draw.node)",
+      "op": "tool.draw-complete-link",
+      "rows": 13,
+      "worlds": 104,
+      "valid": 16,
+      "solo": 0,
+      "constraint": ""
+    },
+    {
+      "key": "tool.draw-copy(target=draw.node)",
+      "op": "tool.draw-copy",
+      "rows": 1,
+      "worlds": 8,
+      "valid": 8,
+      "solo": 6,
+      "constraint": ""
+    },
+    {
+      "key": "tool.draw-count(kind=vm.value)",
+      "op": "tool.draw-count",
+      "rows": 5,
+      "worlds": 40,
+      "valid": 40,
+      "solo": 40,
+      "constraint": ""
+    },
+    {
+      "key": "tool.draw-delete(target=draw.edge)",
+      "op": "tool.draw-delete",
+      "rows": 1,
+      "worlds": 8,
+      "valid": 8,
+      "solo": 6,
+      "constraint": ""
+    },
+    {
+      "key": "tool.draw-delete(target=draw.group)",
+      "op": "tool.draw-delete",
+      "rows": 1,
+      "worlds": 8,
+      "valid": 8,
+      "solo": 6,
+      "constraint": ""
+    },
+    {
+      "key": "tool.draw-delete(target=draw.node)",
+      "op": "tool.draw-delete",
+      "rows": 3,
+      "worlds": 24,
+      "valid": 24,
+      "solo": 18,
+      "constraint": ""
+    },
+    {
+      "key": "tool.draw-delete(target=draw.object)",
+      "op": "tool.draw-delete",
+      "rows": 1,
+      "worlds": 0,
+      "valid": 0,
+      "solo": 0,
+      "constraint": "draw.object is a supertype. Board handles only identify draw.node, draw.edge and draw.group."
+    },
+    {
+      "key": "tool.draw-dimensions(target=draw.node,width=vm.value,height=vm.value)",
+      "op": "tool.draw-dimensions",
+      "rows": 2,
+      "worlds": 16,
+      "valid": 16,
+      "solo": 12,
+      "constraint": ""
+    },
+    {
+      "key": "tool.draw-examples(source=channel.turn)",
+      "op": "tool.draw-examples",
+      "rows": 1,
+      "worlds": 8,
+      "valid": 8,
+      "solo": 8,
+      "constraint": ""
+    },
+    {
+      "key": "tool.draw-explain(revision=draw.revision)",
+      "op": "tool.draw-explain",
+      "rows": 1,
+      "worlds": 8,
+      "valid": 8,
+      "solo": 0,
+      "constraint": ""
+    },
+    {
+      "key": "tool.draw-export(revision=draw.revision)",
+      "op": "tool.draw-export",
+      "rows": 1,
+      "worlds": 8,
+      "valid": 8,
+      "solo": 8,
+      "constraint": ""
+    },
+    {
+      "key": "tool.draw-find(query=vm.value)",
+      "op": "tool.draw-find",
+      "rows": 4,
+      "worlds": 32,
+      "valid": 32,
+      "solo": 32,
+      "constraint": ""
+    },
+    {
+      "key": "tool.draw-group(members=draw.selection,name=vm.value)",
+      "op": "tool.draw-group",
+      "rows": 2,
+      "worlds": 16,
+      "valid": 8,
+      "solo": 0,
+      "constraint": ""
+    },
+    {
+      "key": "tool.draw-help(source=channel.turn)",
+      "op": "tool.draw-help",
+      "rows": 1,
+      "worlds": 8,
+      "valid": 8,
+      "solo": 8,
+      "constraint": ""
+    },
+    {
+      "key": "tool.draw-include(selection=draw.selection,member=draw.node)",
+      "op": "tool.draw-include",
+      "rows": 3,
+      "worlds": 24,
+      "valid": 8,
+      "solo": 0,
+      "constraint": ""
+    },
+    {
+      "key": "tool.draw-inspect(target=draw.edge)",
+      "op": "tool.draw-inspect",
+      "rows": 1,
+      "worlds": 8,
+      "valid": 8,
+      "solo": 6,
+      "constraint": ""
+    },
+    {
+      "key": "tool.draw-inspect(target=draw.group)",
+      "op": "tool.draw-inspect",
+      "rows": 1,
+      "worlds": 8,
+      "valid": 8,
+      "solo": 6,
+      "constraint": ""
+    },
+    {
+      "key": "tool.draw-inspect(target=draw.node)",
+      "op": "tool.draw-inspect",
+      "rows": 1,
+      "worlds": 8,
+      "valid": 8,
+      "solo": 6,
+      "constraint": ""
+    },
+    {
+      "key": "tool.draw-inspect(target=draw.object)",
+      "op": "tool.draw-inspect",
+      "rows": 1,
+      "worlds": 0,
+      "valid": 0,
+      "solo": 0,
+      "constraint": "draw.object is a supertype. Board handles only identify draw.node, draw.edge and draw.group."
+    },
+    {
+      "key": "tool.draw-inventory(revision=draw.revision)",
+      "op": "tool.draw-inventory",
+      "rows": 1,
+      "worlds": 8,
+      "valid": 8,
+      "solo": 8,
+      "constraint": ""
+    },
+    {
+      "key": "tool.draw-layout(members=draw.selection,axis=vm.value)",
+      "op": "tool.draw-layout",
+      "rows": 14,
+      "worlds": 112,
+      "valid": 112,
+      "solo": 0,
+      "constraint": ""
+    },
+    {
+      "key": "tool.draw-move(target=draw.edge,position=vm.value)",
+      "op": "tool.draw-move",
+      "rows": 12,
+      "worlds": 96,
+      "valid": 0,
+      "solo": 0,
+      "constraint": ""
+    },
+    {
+      "key": "tool.draw-move(target=draw.group,position=vm.value)",
+      "op": "tool.draw-move",
+      "rows": 12,
+      "worlds": 96,
+      "valid": 0,
+      "solo": 0,
+      "constraint": ""
+    },
+    {
+      "key": "tool.draw-move(target=draw.node,position=vm.value)",
+      "op": "tool.draw-move",
+      "rows": 12,
+      "worlds": 96,
+      "valid": 80,
+      "solo": 60,
+      "constraint": ""
+    },
+    {
+      "key": "tool.draw-move(target=draw.object,position=vm.value)",
+      "op": "tool.draw-move",
+      "rows": 1,
+      "worlds": 0,
+      "valid": 0,
+      "solo": 0,
+      "constraint": "draw.object is a supertype. Board handles only identify draw.node, draw.edge and draw.group."
+    },
+    {
+      "key": "tool.draw-node(name=vm.value)",
+      "op": "tool.draw-node",
+      "rows": 1,
+      "worlds": 8,
+      "valid": 8,
+      "solo": 8,
+      "constraint": ""
+    },
+    {
+      "key": "tool.draw-pair(first=draw.node,second=draw.node)",
+      "op": "tool.draw-pair",
+      "rows": 2,
+      "worlds": 16,
+      "valid": 8,
+      "solo": 0,
+      "constraint": ""
+    },
+    {
+      "key": "tool.draw-place(target=draw.node,relation=vm.value,anchor=draw.node)",
+      "op": "tool.draw-place",
+      "rows": 16,
+      "worlds": 130,
+      "valid": 64,
+      "solo": 48,
+      "constraint": ""
+    },
+    {
+      "key": "tool.draw-reconnect(edge=draw.edge,start=draw.node)",
+      "op": "tool.draw-reconnect",
+      "rows": 3,
+      "worlds": 24,
+      "valid": 8,
+      "solo": 6,
+      "constraint": ""
+    },
+    {
+      "key": "tool.draw-redirect(edge=draw.edge,to=draw.node)",
+      "op": "tool.draw-redirect",
+      "rows": 3,
+      "worlds": 24,
+      "valid": 8,
+      "solo": 6,
+      "constraint": ""
+    },
+    {
+      "key": "tool.draw-redo(revision=draw.revision)",
+      "op": "tool.draw-redo",
+      "rows": 1,
+      "worlds": 8,
+      "valid": 8,
+      "solo": 0,
+      "constraint": ""
+    },
+    {
+      "key": "tool.draw-remove(target=draw.edge)",
+      "op": "tool.draw-remove",
+      "rows": 1,
+      "worlds": 8,
+      "valid": 8,
+      "solo": 6,
+      "constraint": ""
+    },
+    {
+      "key": "tool.draw-remove(target=draw.group)",
+      "op": "tool.draw-remove",
+      "rows": 1,
+      "worlds": 8,
+      "valid": 8,
+      "solo": 6,
+      "constraint": ""
+    },
+    {
+      "key": "tool.draw-remove(target=draw.node)",
+      "op": "tool.draw-remove",
+      "rows": 3,
+      "worlds": 24,
+      "valid": 8,
+      "solo": 6,
+      "constraint": ""
+    },
+    {
+      "key": "tool.draw-remove(target=draw.object)",
+      "op": "tool.draw-remove",
+      "rows": 1,
+      "worlds": 0,
+      "valid": 0,
+      "solo": 0,
+      "constraint": "draw.object is a supertype. Board handles only identify draw.node, draw.edge and draw.group."
+    },
+    {
+      "key": "tool.draw-rename(target=draw.edge,name=vm.value)",
+      "op": "tool.draw-rename",
+      "rows": 1,
+      "worlds": 8,
+      "valid": 8,
+      "solo": 6,
+      "constraint": ""
+    },
+    {
+      "key": "tool.draw-rename(target=draw.group,name=vm.value)",
+      "op": "tool.draw-rename",
+      "rows": 1,
+      "worlds": 8,
+      "valid": 8,
+      "solo": 6,
+      "constraint": ""
+    },
+    {
+      "key": "tool.draw-rename(target=draw.node,name=vm.value)",
+      "op": "tool.draw-rename",
+      "rows": 1,
+      "worlds": 8,
+      "valid": 8,
+      "solo": 6,
+      "constraint": ""
+    },
+    {
+      "key": "tool.draw-rename(target=draw.object,name=vm.value)",
+      "op": "tool.draw-rename",
+      "rows": 1,
+      "worlds": 0,
+      "valid": 0,
+      "solo": 0,
+      "constraint": "draw.object is a supertype. Board handles only identify draw.node, draw.edge and draw.group."
+    },
+    {
+      "key": "tool.draw-reset(revision=draw.revision)",
+      "op": "tool.draw-reset",
+      "rows": 1,
+      "worlds": 8,
+      "valid": 8,
+      "solo": 0,
+      "constraint": ""
+    },
+    {
+      "key": "tool.draw-reverse(edge=draw.edge)",
+      "op": "tool.draw-reverse",
+      "rows": 1,
+      "worlds": 8,
+      "valid": 8,
+      "solo": 6,
+      "constraint": ""
+    },
+    {
+      "key": "tool.draw-scale(target=draw.node,direction=vm.value)",
+      "op": "tool.draw-scale",
+      "rows": 2,
+      "worlds": 16,
+      "valid": 16,
+      "solo": 12,
+      "constraint": ""
+    },
+    {
+      "key": "tool.draw-select(target=draw.edge)",
+      "op": "tool.draw-select",
+      "rows": 1,
+      "worlds": 8,
+      "valid": 8,
+      "solo": 7,
+      "constraint": ""
+    },
+    {
+      "key": "tool.draw-select(target=draw.group)",
+      "op": "tool.draw-select",
+      "rows": 1,
+      "worlds": 8,
+      "valid": 8,
+      "solo": 7,
+      "constraint": ""
+    },
+    {
+      "key": "tool.draw-select(target=draw.node)",
+      "op": "tool.draw-select",
+      "rows": 1,
+      "worlds": 8,
+      "valid": 8,
+      "solo": 7,
+      "constraint": ""
+    },
+    {
+      "key": "tool.draw-select(target=draw.object)",
+      "op": "tool.draw-select",
+      "rows": 1,
+      "worlds": 0,
+      "valid": 0,
+      "solo": 0,
+      "constraint": "draw.object is a supertype. Board handles only identify draw.node, draw.edge and draw.group."
+    },
+    {
+      "key": "tool.draw-set(target=draw.edge,property=vm.value,value=vm.value)",
+      "op": "tool.draw-set",
+      "rows": 72,
+      "worlds": 576,
+      "valid": 448,
+      "solo": 336,
+      "constraint": ""
+    },
+    {
+      "key": "tool.draw-set(target=draw.group,property=vm.value,value=vm.value)",
+      "op": "tool.draw-set",
+      "rows": 61,
+      "worlds": 488,
+      "valid": 312,
+      "solo": 234,
+      "constraint": ""
+    },
+    {
+      "key": "tool.draw-set(target=draw.node,property=vm.value,value=vm.value)",
+      "op": "tool.draw-set",
+      "rows": 94,
+      "worlds": 752,
+      "valid": 600,
+      "solo": 450,
+      "constraint": ""
+    },
+    {
+      "key": "tool.draw-set(target=draw.object,property=vm.value,value=vm.value)",
+      "op": "tool.draw-set",
+      "rows": 1,
+      "worlds": 0,
+      "valid": 0,
+      "solo": 0,
+      "constraint": "draw.object is a supertype. Board handles only identify draw.node, draw.edge and draw.group."
+    },
+    {
+      "key": "tool.draw-shape(shape=vm.value)",
+      "op": "tool.draw-shape",
+      "rows": 28,
+      "worlds": 224,
+      "valid": 224,
+      "solo": 224,
+      "constraint": ""
+    },
+    {
+      "key": "tool.draw-shift(target=draw.node,direction=vm.value,distance=vm.value)",
+      "op": "tool.draw-shift",
+      "rows": 9,
+      "worlds": 72,
+      "valid": 48,
+      "solo": 36,
+      "constraint": ""
+    },
+    {
+      "key": "tool.draw-stretch(target=draw.node,change=vm.value,distance=vm.value)",
+      "op": "tool.draw-stretch",
+      "rows": 13,
+      "worlds": 104,
+      "valid": 96,
+      "solo": 72,
+      "constraint": ""
+    },
+    {
+      "key": "tool.draw-swap(target=draw.node,other=draw.node)",
+      "op": "tool.draw-swap",
+      "rows": 2,
+      "worlds": 16,
+      "valid": 8,
+      "solo": 6,
+      "constraint": ""
+    },
+    {
+      "key": "tool.draw-undo(revision=draw.revision)",
+      "op": "tool.draw-undo",
+      "rows": 1,
+      "worlds": 8,
+      "valid": 8,
+      "solo": 0,
+      "constraint": ""
+    },
+    {
+      "key": "tool.draw-ungroup(target=draw.group)",
+      "op": "tool.draw-ungroup",
+      "rows": 1,
+      "worlds": 8,
+      "valid": 8,
+      "solo": 6,
+      "constraint": ""
+    }
+  ]
+}
