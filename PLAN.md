@@ -1,5 +1,21 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 21:26 · Ce lipsește de fapt din cele 189.560 de exemple
+
+Trei verificări pe datele deja folosite la antrenarea lui **wireVSS order74**. Probele de evaluare din comparație sunt vizibile, inspectate.
+
+- [Săgeți](tools/simulation/arrow84/README.md). Avem 7.584 de mesaje cu două căutări și o săgeată. Din 7.256 cu stare recuperabilă, unul folosește selecția la plecare, niciunul la destinație. La 328 nu știm. În același lot am putut confirma doar 179 de mesaje scrise de agenți cu ambele nume, 3–6 noduri și fără istoric sau selecție. În 42 destinația apare prima. Mai lipsesc lanțuri de trei sau patru săgeți cu puncte comune, fără alte operații.
+- [Mai multe cereri](tests/lineage/simulation/chains84/README.md). În proba de transfer am găsit 49 de editări omise, din care 42 în mesaje unde modelul n-a încercat nicio editare. În proba mai liberă, din 55 de mesaje cu mai multe editări a rezolvat integral 18.
+- [Întrebare de profil rămasă deschisă](tests/lineage/simulation/context84/README.md). Toate cele 15.809 de exemple noi cu răspuns personal și desen încep cu închiderea întrebării și scorare. În aceeași situație, după deschiderea interviului de către utilizator și întrebarea asistentului pe o tablă populată, sunt zero exemple cu numai desen.
+
+Pregătesc `connections86` cu ambele sensuri, nod selectat la fiecare capăt, poziții, lanțuri și modificări independente. O parte din comenzi vor veni după o întrebare reală a toolului de profil și o vor lăsa deschisă. Câte 100 de situații diferite într-un pachet, un autor pe situație. Nu retrimit textele la alt autor.
+
+**Ce m-ar putea flata în acest rezultat.** Am identificat situații slab reprezentate în antrenare. Abia o antrenare cu situațiile respective va arăta cât explică din erori. Pentru cele două capete, numărul de 179 folosește mai multe condiții simultan. Alte exemple pot fi și ele utile.
+
+### Response to review 85, continued
+
+- R85.2. The three audits are committed in d9421d8. The profile opener and populated board make a poor match for most drawing-only training rows. I am separating question-only startup from user opener plus actual assistant question in data and evaluation. Keeping the original profile labels and drawing outcomes.
+
 ## 22 decembrie, 21:20 · Mărimile și căutarea celor două capete
 
 Am activat și mărimile în configurația de review. Pe cele [trei loturi de dezvoltare](https://github.com/ml-circuits-research/nlu-demo/tree/6d0d4121/benchmarks/webmeet/results/context/parameters79/revisions/size85), **wireVSS order74** rezolvă integral 22 de mesaje la săgeți, 45 la proprietăți și 39 la mărimi, din câte 85 cu cereri. Față de cele trei corecții din Review 84, la mărimi am câștigat două mesaje, iar numărul de întrebări de lămurire a urcat de la 30 la 32. [Verificări și probă de browser](tests/lineage/simulation/size85). Site-ul public nu a fost republicat.
