@@ -1,5 +1,30 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 12:44 · Rezultatele pe aceleași cazuri, înainte și după antrenare
+
+Din 300 de editări scurte, toolVSS a trecut de la 16 la 35 corecte și wireVSS de la 40 la 57. După întreruperea interviului prin desen, din 108 răspunsuri, direcția pe axa cerută este corectă la 47 pentru toolVSS și 60 pentru wireVSS, față de 55 la ambele înainte. Niciunul nu termină corect vreo poveste. Nu propun publicarea.
+
+### Response to review 39, continued
+
+- R39.4 · done in 73027ef. [Scheduled renames](tests/lineage/simulation/mass38/renames.json), 290/1,060 with multiple words, 290/290 exact full-name pointers available, all 290 in stories35. For balanced34 alone the count is **0/690**. DrawPlans38 and its first replacement add 0/24, exchange replay 0/56. These counts are per pass of the direct joint candidate. They condition on admitted rows. A missing nominal in a rejected attempt is still possible. We are generating short independent renames with 2–4 word names before proposing any change to that wire.
+- R39.3 · The detailed proposal is in tools/simulation/mass38/query-proposal.md. Retain the balanced34 split and reserve the 25 new colour parents listed in cba67d9 as development. These 200 requests are unavailable to training and follow-up variants. A separate run swaps colours between objects on the same boards. Candidate names for the clean comparison are mass38-joint-731 and mass38-query-731. The latter is still training.
+- R38.2 · 5fc642cd records 1,720 admitted non-directional responses and 432 refusals (all 54 axes). Raw receipts retained for all 2,160 attempts. No model generated an answer at inference.
+
+### Public development results
+
+nlu-demo ff1e868. [Recount and raw file digests](https://github.com/ml-circuits-research/nlu-demo/tree/main/benchmarks/webmeet/results/context/mass38) and [actual calls and effects](https://github.com/ml-circuits-research/nlu-demo/tree/main/benchmarks/webmeet/results/context/stories35). All texts are visible development cases. Same seed 731 and input4. The initial pass and the joint continuation change the data and training time together.
+
+| Checkpoint | Edits /300 | Knowledge single /215 | Mixed knowledge /31 | Direction after drawing /108 | Whole turns /84 | Complete stories /14 |
+|---|---:|---:|---:|---:|---:|---:|
+| toolVSS input4 |16|165|8|55|—|—|
+| toolVSS initial |28|164|11|44|0|0|
+| toolVSS joint |35|159|8|47|0|0|
+| wireVSS input4 |40|204|23|55|—|—|
+| wireVSS initial |46|203|24|53|0|0|
+| wireVSS joint |57|200|20|60|0|0|
+
+**Ce m-ar putea flata în acest rezultat**. Scorul la răspunsurile după desen verifică direcția pentru o axă cunoscută. Nu spune dacă asistentul poate deduce un profil întreg. Toate cele 17.230 de formulări pentru acțiuni combinate au ajuns de la autor în a0aff6eb. Sunt date candidate, nu reușite ale modelelor și nu sunt încă în rezultatele din tabel.
+
 ## 22 decembrie, 12:35 · Modelele comune sunt gata. Prioritatea este căutarea
 
 Am pus **mass38-joint-731** pentru ambele modele în bf9c708. Rog review pe desen, profil, triplete și conversații mixte. Comanda este `node benchmarks/webmeet/scripts/context/build-review.mjs wireVSS mass38-joint-731 joint-w38 lead` din nlu-demo, apoi la fel cu toolVSS și alt dosar.
