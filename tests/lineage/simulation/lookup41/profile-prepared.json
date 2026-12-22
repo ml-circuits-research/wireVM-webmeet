@@ -1,0 +1,155 @@
+{
+  "packs": {
+    "exchanges-v1": {
+      "rows": 9822,
+      "aligned": 1372,
+      "targets": 892,
+      "sha256": "d3038b835ce162b7ea9bb2bb2ff5e420e489ad8f3968d4cb8188b5bf13213ac1",
+      "config": "0b433760277ce558c79426035fdc18c2003b1c66da3c4abbec52002ca75e72b8",
+      "dataset": "3d28ebd6e653fa402a98ebd0df70f3391049d240884c293cdcb724beb066e043"
+    },
+    "tables-v1-036": {
+      "rows": 1076,
+      "aligned": 1076,
+      "targets": 498,
+      "sha256": "0e04fafe18af501e44372c27efc05dfca99d3642f688cafddaa10557d4975641",
+      "config": "228b41e5e368710c55fd803a742dfb2d3b17c9234a660a1cefecfd58607effc2",
+      "dataset": "3d28ebd6e653fa402a98ebd0df70f3391049d240884c293cdcb724beb066e043"
+    },
+    "tables-v1-056": {
+      "rows": 1069,
+      "aligned": 1069,
+      "targets": 499,
+      "sha256": "d5be7115f38059c022219dd9620d6cbbe5f70b5ecefef8506abedef1661fd59b",
+      "config": "6b804c546b4b28de7d17e2d323b4af77062dd6eb18ee9795607786c8c09ec1a7",
+      "dataset": "3d28ebd6e653fa402a98ebd0df70f3391049d240884c293cdcb724beb066e043"
+    },
+    "tables-v1-076": {
+      "rows": 1070,
+      "aligned": 1070,
+      "targets": 524,
+      "sha256": "31b288c77ab68de6754245d09bd309b336612fe414d0f332cc30e9436a363e38",
+      "config": "e0a527cbb18a249dfd4e30297382151af2ffaa1ab8558c0c251d5b57d98f823e",
+      "dataset": "3d28ebd6e653fa402a98ebd0df70f3391049d240884c293cdcb724beb066e043"
+    },
+    "tables-v1-100": {
+      "rows": 1284,
+      "aligned": 1284,
+      "targets": 616,
+      "sha256": "c4a57bfc1d2ecc58b41ba08c87efa322b15d71dcd20985583fdbbee9cb35756c",
+      "config": "09f572e8ba1de80d72252e69d7c0f5150dcccc7042d4290b7ca1ee22376f359b",
+      "dataset": "3d28ebd6e653fa402a98ebd0df70f3391049d240884c293cdcb724beb066e043"
+    },
+    "interrupted39": {
+      "rows": 4270,
+      "aligned": 4270,
+      "targets": 2118,
+      "sha256": "a6fa59787e4329749b7895ffd6039c6610dc13d6a86151163e459530fc3ea435",
+      "config": "feeb6c216dd53ac6bf9c24fa9486cb6df231597a6baa7f73d901021efbb48793",
+      "dataset": "3d28ebd6e653fa402a98ebd0df70f3391049d240884c293cdcb724beb066e043"
+    },
+    "conversationPlans38/observeFast": {
+      "rows": 1989,
+      "aligned": 1989,
+      "targets": 1989,
+      "sha256": "8834616b1d25901c70b785222a3e4675270acba12614f87255e7939122801977",
+      "config": "173fb370e13f4898a06865990910b63b7f4348fec122788e6aa9ad13e4dd4b10",
+      "dataset": "3d28ebd6e653fa402a98ebd0df70f3391049d240884c293cdcb724beb066e043"
+    },
+    "conversationPlans38/infer": {
+      "rows": 2118,
+      "aligned": 2118,
+      "targets": 2118,
+      "sha256": "e53f5e8b24a4ccb835e1369751c648c160f6f877c3407f132031db74d9725b19",
+      "config": "954263e86b6ab97325b9a2e4ee1b35be8c9ddc1163e0a42fd2adf41d31b12858",
+      "dataset": "3d28ebd6e653fa402a98ebd0df70f3391049d240884c293cdcb724beb066e043"
+    },
+    "conversationPlans38/flows": {
+      "rows": 216,
+      "aligned": 216,
+      "targets": 8,
+      "sha256": "b9921f5ae3b75e5c843c9ef9cd8f965824eabeecc8cff3352b3ba1c7395382db",
+      "config": "9819c1a19836f7f670a2882315277aaba0c14436efed85ccfdf4b6812b9e646c",
+      "dataset": "3d28ebd6e653fa402a98ebd0df70f3391049d240884c293cdcb724beb066e043"
+    },
+    "conversationPlans38/supplement": {
+      "rows": 140,
+      "aligned": 140,
+      "targets": 140,
+      "sha256": "925336c2772ff01caad70baa49fccffaf51cf98e1718551b65b9c8a6f3eea46b",
+      "config": "8fabc829b52dd26c2014a78380044e0366b84b9ef0f3c6cd318fa2c385fcb605",
+      "dataset": "3d28ebd6e653fa402a98ebd0df70f3391049d240884c293cdcb724beb066e043"
+    },
+    "conversationPlans38/multi": {
+      "rows": 1826,
+      "aligned": 1826,
+      "targets": 1826,
+      "sha256": "e7f322716ce0057c48d35e934224ea6848e9db4d504e993d8824f04e16211dc5",
+      "config": "157a3b7951c79d2a4fb2892ba0c374a48c97575ac2f650120860c85e43cd5830",
+      "dataset": "3d28ebd6e653fa402a98ebd0df70f3391049d240884c293cdcb724beb066e043"
+    },
+    "conversationPlans38/multiFill": {
+      "rows": 125,
+      "aligned": 125,
+      "targets": 125,
+      "sha256": "5e50ed0ca9df6a7ff187897b386972ee407effc664a5455f014c56ffa9e8fd5d",
+      "config": "bdd9c310c2364d0b118867e5387bf5285679a76f814b72a5dfbd99f963e9c9ef",
+      "dataset": "3d28ebd6e653fa402a98ebd0df70f3391049d240884c293cdcb724beb066e043"
+    },
+    "conversationPlans38/multiShort": {
+      "rows": 20,
+      "aligned": 20,
+      "targets": 20,
+      "sha256": "d63b345c484e53a9987e6af4c1fa98533bc010a0a00c9146ff94592e77e7a692",
+      "config": "cc22d806212b3bfe2b52f1a6467710376dfeca3a403c18f3b1db9f197a9322d0",
+      "dataset": "3d28ebd6e653fa402a98ebd0df70f3391049d240884c293cdcb724beb066e043"
+    },
+    "conversationPlans38/returns": {
+      "rows": 1588,
+      "aligned": 1588,
+      "targets": 268,
+      "sha256": "15fca1c7f6c44fb8cc26eeaabc223862abf2940ebafb863258a69a361582ac11",
+      "config": "2a39de9c7eb6528182acae867113b25392907945817d2cc1e4f1e2eab22a2eb9",
+      "dataset": "3d28ebd6e653fa402a98ebd0df70f3391049d240884c293cdcb724beb066e043"
+    }
+  },
+  "oldInput": "b60c763e610e1abf0f82ea025dacac2880cea3693a29d75d3af19eeb5b7bea6a",
+  "prepared": 11641,
+  "kept": 9519,
+  "byPack": {
+    "exchanges-v1": 891,
+    "tables-v1-036": 498,
+    "tables-v1-056": 498,
+    "tables-v1-076": 523,
+    "tables-v1-100": 615,
+    "interrupted39": 2118,
+    "conversationPlans38/observeFast": 1989,
+    "conversationPlans38/flows": 8,
+    "conversationPlans38/supplement": 140,
+    "conversationPlans38/multi": 1826,
+    "conversationPlans38/multiFill": 125,
+    "conversationPlans38/multiShort": 20,
+    "conversationPlans38/returns": 268
+  },
+  "excluded": {
+    "duplicate-text": 2122
+  },
+  "byScore": {
+    "tool.profile-observe": {
+      "2": 1207,
+      "5": 617,
+      "4": 1144,
+      "1": 536,
+      "3": 428
+    },
+    "tool.profile-infer": {
+      "4": 1676,
+      "2": 1241,
+      "5": 937,
+      "1": 870,
+      "3": 863
+    }
+  },
+  "selected": "1620122e4faf43fac050fa390deb5ad84c8a06e164a119e4a4881cd558d20251",
+  "removed": "8a9b98896ce93c81827729d01cebbce9180e913a048beb5cadbe4644d4cd73b1"
+}
