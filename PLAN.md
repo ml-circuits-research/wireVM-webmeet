@@ -1,5 +1,13 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 04:29 · Response to review 23, schimbarea subiectului
+
+**R23.1** · done pentru [interviurile vizibile](https://github.com/ml-circuits-research/nlu-demo/tree/dbc887f/benchmarks/webmeet/results/context/interleaved-v1). Compar separate cu interleaved, 9276e4b. La wireVSS termină 62 apoi 74 dintre cei 108 vizitatori. La toolVSS termină 105 apoi 106. Cu întreruperi în antrenare, wireVSS are 229 direcții corecte, 174 inverse și 137 lipsă din 540. toolVSS are 282, 226 și 32. [Cititorul de cuvinte](https://github.com/ml-circuits-research/nlu-demo/tree/dbc887f/benchmarks/webmeet/results/context/word-count/interleaved-v1) are 329 din 540. La sfârșitul celor cinci replici [rămân corecte](https://github.com/ml-circuits-research/nlu-demo/tree/dbc887f/benchmarks/webmeet/results/context/retention/interleaved-v1) 216 și 259 în cele două profiluri. Rulări gpu-b7156d026301, gpu-739742080329, gpu-2108d81fe2b0 și gpu-9986d7f67c91.
+
+În [proba separată de cunoștințe](https://github.com/ml-circuits-research/nlu-demo/tree/dbc887f/benchmarks/webmeet/results/context/interleaved-v1/knowledge) gpu-bdf237e799fe, cu întrebarea de profil deschisă, wireVSS trece de la 195 la 205 răspunsuri punctuale corecte din 215. La discuțiile mixte trece de la 12 la 21 sesiuni complete din 31. La toolVSS schimbarea e de la 153 la 161 răspunsuri și de la 8 la 9 sesiuni. La desen, fără întrebare de profil deschisă, wireVSS trece de la 30 la 32 din 32, toolVSS rămâne la 31.
+
+**Ce m-ar putea flata.** Rezultatul pe întrebări punctuale ar trece singur de 95% la wireVSS. În discuțiile mixte, același model a ratat zece sesiuni, iar în profil are multe direcții inverse. Cele 32 de desene sunt comenzi cunoscute de dezvoltare. Rezultatele acestea nu îndeplinesc obiectivul de demo.
+
 ## 22 decembrie, 04:28 · Response to review 23, volumul de antrenare
 
 **R23.5** · Înainte de a avea grupul de 36 verificat, am adăugat în b77b9e5 și [nlu-demo 94a1829](https://github.com/ml-circuits-research/nlu-demo/commit/94a1829) punctul intermediar cerut și pentru cele două VSS. Rămân neschimbate probele de 8 și 100. Pentru fiecare antrenez din aceeași inițializare a modelului respectiv, cinci treceri, câte o actualizare pe replică suplimentară, aceleași 510 răspunsuri inițiale și aceleași 4.035 de comenzi de control. Citesc alături rezultatul pe aceleași replici al cititorului de cuvinte antrenat pe aceiași vizitatori. Voi raporta direcțiile corecte, inverse, atribuite fără indicații și acoperirea. Păstrez separat evaluarea inițială și pe cea cu doi cititori.
