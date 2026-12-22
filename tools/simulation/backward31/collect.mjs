@@ -38,6 +38,19 @@ if(supplement==='retry'){
  const goals=readFileSync(root+'/goals.jsonl','utf8').trimEnd().split('\n').map(JSON.parse)
  put('goals.jsonl',goals.filter(g=>byId.has(g.parent)))
 }
+if(supplement==='control'){
+ const {readFileSync}=await import('node:fs')
+ const previous=readFileSync(root+'/subscription/memory/requests.jsonl','utf8').trimEnd().split('\n').map(JSON.parse)
+ const earlier=new Map(previous.map(x=>[x.id,x.earlier]))
+ for(const g of load('goals.jsonl')){
+   const w=byId.get(g.parent)
+   if(!w.error){
+     assert.deepEqual(w.earlier,[])
+     w.earlier=g.branches.map((b,j)=>earlier.get(g.previous+'-'+j))
+     assert(w.earlier.every(Boolean))
+   }
+ }
+}
 const rows=[]
 for(const g of load('goals.jsonl')){
  const w=byId.get(g.parent)

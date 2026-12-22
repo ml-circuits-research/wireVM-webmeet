@@ -5,7 +5,7 @@ import assert from 'node:assert/strict'
 import {load,file} from './core.mjs'
 const [batch,a,b]=process.argv.slice(2)
 const lane=Number(a),lanes=Number(b)
-assert(['memory','multiple','timeline'].includes(batch))
+assert(['memory','multiple','timeline','control','balanced'].includes(batch))
 assert(Number.isInteger(lane)&&Number.isInteger(lanes)&&lane>=0&&lane<lanes)
 const dir='subscription/'+batch
 const runner=fileURLToPath(new URL('./claude.mjs',import.meta.url))

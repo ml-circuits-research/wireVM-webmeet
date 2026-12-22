@@ -23,11 +23,11 @@ const shades=['blue','teal','orange','green','red','purple','yellow','pink','gol
 const forms=['circle','diamond','triangle','square','star','cloud','hexagon','document','ellipse']
 const sizes=[4,6,10],writers=supplement?['opus']:['opus','qwen']
 if(supplement){
-  assert(['memory','multiple'].includes(supplement))
+  assert(['memory','multiple','balanced'].includes(supplement))
   mkdir('.')
 }
-const count=supplement==='memory'?64:supplement==='multiple'?320:156
-const steps=supplement==='memory'?384:supplement==='multiple'?960:1008
+const count=supplement==='balanced'?360:supplement==='memory'?64:supplement==='multiple'?320:156
+const steps=supplement==='balanced'?1512:supplement==='memory'?384:supplement==='multiple'?960:1008
 const {runtime}=await openModel('wireVSS',{weights:false})
 const all=[],started=performance.now()
 try{
@@ -58,10 +58,13 @@ for(const writer of writers)for(const size of sizes)for(let k=0;k<count;k++){
   for(const order of [rest,props.slice(placement.length).reverse().concat(links)]){
     assert.deepEqual(replay(runtime,placed,order).session.scene,base)
   }
-  const how=pair?'pronoun':supplement==='multiple'?'name':k%9===1?'position':k%9===4?'property':'name'
+  const how=supplement==='balanced'?['name','position','property'][k%3]:pair?'pronoun':supplement==='multiple'?'name':k%9===1?'position':k%9===4?'property':'name'
   const mk=n=>{
     const q=other[random(other.length)],colour=colours[3]
     if(pair)return [ [n,['colour','shape','size'][k%3],[colour,shapes[2],k%2?'large':'small'][k%3]] ]
+    if(supplement==='balanced'){
+      return [[[n,'colour',colour]],[[n,'shape',shapes[2]]],[[n,'arrow',q]],[[n,'size',k%2?'small':'large']],[[n,'rename',words[size]]]][Math.floor(k/3)%5]
+    }
     if(supplement==='multiple'){
       const changes=[
        [n,'colour',colour],[n,'size',k%2?'large':'small'],[n,'shape',shapes[1]],[n,'rename',words[size]],[n,'arrow',q]
@@ -100,7 +103,17 @@ for(const writer of writers)for(const size of sizes)for(let k=0;k<count;k++){
     const reply=pair?execute(runtime,base,prior,[]).response:null
     branches.push({goal,calls,prior,reply,referent:pair?labels[n]:null})
   }
-  all.push({parent,writer,split:'train',size,how,scene:base,construction,branches})
+  const row={parent,writer,split:'train',size,how,scene:base,construction,branches}
+  all.push(row)
+  if(supplement==='balanced'&&Math.floor(k/3)%5<2){
+    const label=decompose(base,branches[0].goal)[0][2]
+    const choice=[[-1,'add',label]]
+    const goal=target(base,choice)
+    const {calls}=program(base,choice)
+    assert.deepEqual(replay(runtime,base,choice).session.scene,goal)
+    row.sibling='create-'+parent
+    all.push({...row,parent:row.sibling,sibling:parent,create:true,how:'creation',branches:[{goal,calls,prior:[],reply:null,referent:null}]})
+  }
 }
 assert.equal(all.reduce((n,r)=>n+r.branches.length,0),steps)
 if(process.argv.includes('--check'))assert.deepEqual(all,load('goals.jsonl'))

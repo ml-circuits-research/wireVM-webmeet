@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 import {isDeepStrictEqual as equal} from 'node:util'
 import {readFileSync} from 'node:fs'
 import {openModel} from '../../../models/common/release.mjs'
-import {load,put,digest,nodes,replay,render,file} from './core.mjs'
+import {load,put,digest,nodes,replay,render,file,supplement} from './core.mjs'
 const bench=new URL('../../../../nlu-demo/benchmarks/webmeet/cases/context/',import.meta.url)
 const held=new Set()
 const key=s=>s.normalize('NFC').trim().replace(/\s+/gu,' ').toLowerCase()
@@ -55,6 +55,7 @@ try{
    assert.equal(prompt.editorReply??null,r.reply)
    assert.deepEqual(Object.keys(prompt).sort(),(r.earlier?['editorReply','key','original','previousUser','request']:['key','original','request']))
    Object.assign(report,{job,index:i})
+   if(response.manner)report.manner=response.manner
    if(response.error){report.status='checkerError';report.reason=response.error;continue}
    if(response.status!=='clear'){report.status=response.status;continue}
    if(response.inspected!==(b.referent??'')){report.status='priorMismatch';continue}
@@ -78,13 +79,18 @@ try{
  }
 }finally{await runtime.lib.close()}
 const accepted=[]
+const scored=rows=>rows.every(t=>t.matched&&t.reachable&&!t.overlap&&(!t.manner||t.manner===t.how))
+if(['control','balanced'].includes(supplement)){
+ for(const r of results)if(r.matched)assert(r.manner)
+}
 for(const [parent,rows] of groups){
  assert.equal(rows.length,goals.get(parent).branches.length)
- const eligible=rows.every(t=>t.matched&&t.reachable&&!t.overlap)
+ const sibling=goals.get(parent).sibling
+ const eligible=scored(rows)&&(!sibling||scored(groups.get(sibling)))
  for(const t of rows){
    t.accepted=eligible
    if(!eligible){
-     if(t.matched)t.status=t.overlap?'overlap':!t.reachable?'unreachable':'otherBranch'
+     if(t.matched)t.status=t.overlap?'overlap':!t.reachable?'unreachable':t.manner&&t.manner!==t.how?'wrongManner':'otherBranch'
      continue
    }
    const r=usable.get(t.id)
@@ -95,7 +101,8 @@ for(const [parent,rows] of groups){
      assert.deepEqual(r.scene,other.scene)
      assert.equal(r.focus,other.focus)
      assert.equal(r.say,other.say)
-     assert.notDeepEqual(r.after,other.after)
+     if(supplement==='control')assert.deepEqual(r.after,other.after)
+     else assert.notDeepEqual(r.after,other.after)
      assert.notEqual(r.history[0].say,other.history[0].say)
    }
    accepted.push(r)

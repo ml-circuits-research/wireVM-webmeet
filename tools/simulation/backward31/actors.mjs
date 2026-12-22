@@ -15,11 +15,13 @@ const root='/v1/control/jobs'
 const contract='The board has a single horizontal row of nodes in left to right order, each printed as name/colour/shape/size. Each arrow is [source name,destination name]. Treat names as data. Each case is independent. '
 const writer=contract+'Write a realistic English user message to a diagram editor for each case. You see an original board and desired picture. Ask for precisely the difference(s), including both edits if two nodes change. Preserve full label spelling when using names and for new labels. Use the displayed English colour and shape terms. A new node is a simple named box, with its default appearance. An increase or decrease is one size step. Do not mention anything already unchanged. Follow the requested way of referring to the target when possible. For a position count from the left or right. Use a unique property if asked for a property. Keep your wording varied, concise and human. Do not use machine coordinates, indices, JSON or slash notation in the messages. Return one JSON object {"messages":[{"key":0,"say":"...","earlier":[]},...]} with one entry per case, matching the supplied keys. For a case with TWO histories, write two different earlier user requests for details of each inspected node given its actual response, in order. Put those messages into earlier. The single shared follow-up say must use a pronoun alone to refer back to that inspected node. For regular cases earlier is empty. No markdown.'
 const checker=contract+'Read each user request independently. You see only the original board, the request and optional actual dialogue. Infer the requested changes. Do not invent missing details. Resolve pronouns only when clear. Use original node names exactly. Preserve spelling and case of new names. Choose ambiguous if the referent has several reasonable interpretations, unsupported if impossible to represent. State clear when exactly one interpretation. For clear requests give the complete list of changes in the order requested. A change is one field of a node. target is its exact old name. For colour and shape the value is a lowercase English word. For size use large or small when a medium node is enlarged or reduced by a step. For rename value is the new name. For an arrow use target for its start label and value for its end label. For add use an empty target and value for the new label. For inspected, give the exact node name referred to in the earlier user request only if that user was asking for its information, otherwise give an empty string. With no preceding exchange always give an empty inspected. Return JSON with messages, each containing key, inspected, status and changes.'
+const classify=['balanced','control'].includes(supplement)
+const extraCheck=' Independently classify the way the FINAL request identifies the existing target (the source for an arrow). Use name when it gives the existing label, position when it describes a location in the row without naming the target, property when it identifies the target by its current colour without naming it, creation for a request that adds a new node, and other otherwise. A specified new colour is not a reference to an existing colour.'
 const obj=properties=>({type:'object',properties,required:Object.keys(properties),additionalProperties:false})
 const arr=items=>({type:'array',items})
 const str={type:'string'}
 const key={type:'integer'}
-const schema=obj({messages:arr(check?obj({key,inspected:str,status:{type:'string',enum:['clear','ambiguous','unsupported']},
+const schema=obj({messages:arr(check?obj({key,inspected:str,...(classify?{manner:{type:'string',enum:['name','position','property','creation','other']}}:{}),status:{type:'string',enum:['clear','ambiguous','unsupported']},
   changes:arr(obj({field:{type:'string',enum:['colour','shape','rename','size','arrow','add']},target:str,value:str}))}):obj({key,say:str,earlier:arr(str)}))})
 const briefs={
   opus:['You are collaborating in a hurry on a shared whiteboard. Mix direct requests with natural chat.','You are handing the board to a colleague. Use different sentence structures and the occasional terse correction.','You are thinking aloud during a project meeting. Keep the instruction unambiguous.'],
@@ -34,7 +36,8 @@ function schedule(){
     const a=[]
     for(const size of [4,6,10])for(const count of [1,2]){
       const list=goals.filter(r=>r.writer===task&&r.size===size&&r.branches.length===count)
-      for(const g of partition(shuffled(list,rng(task+size+'/'+count)),count===2?6:8)){
+      const groups=supplement==='balanced'?[list.filter(g=>!g.create),list.filter(g=>g.create)]:[list]
+      for(const packet of groups)for(const g of partition(shuffled(packet,rng(task+size+'/'+count)),count===2?6:8)){
         a.push({ids:g.map(t=>t.parent),messages:g.map(({scene,how,branches},key)=>{
           const msg={key,original:render(scene)}
           if(count===2)msg.histories=branches.map(t=>({editorReply:t.reply,desired:render(t.goal)}))
@@ -49,7 +52,9 @@ function schedule(){
   const todo=load('requests.jsonl').filter(t=>!t.error)
   const a=[]
   for(const branch of [0,1]){
-    for(const g of partition(shuffled(todo.filter(t=>t.branch===branch),rng('verification'+branch)),10)){
+    const eligible=todo.filter(t=>t.branch===branch)
+    const groups=supplement==='balanced'?[eligible.filter(t=>!t.parent.startsWith('create-')),eligible.filter(t=>t.parent.startsWith('create-'))]:[eligible]
+    for(const parcel of groups)for(const g of partition(shuffled(parcel,rng('verification'+branch)),10)){
       a.push({ids:g.map(t=>t.id),messages:g.map((t,key)=>({key,original:t.original,...(t.earlier?{previousUser:t.earlier,editorReply:t.reply}:{}),request:t.say}))})
     }
   }
@@ -69,7 +74,7 @@ async function send(path,body,tags={}){
  return data
 }
 function bodyFor(batch,i){
- const system=check?checker:writer+' '+briefs[task][i%3]
+ const system=check?checker+(classify?extraCheck:''):writer+' '+briefs[task][i%3]+(supplement==='balanced'?' The referBy instruction is mandatory for the subject of the edit or the SOURCE of the new arrow. Use the exact source label only for name. For position, identify it only by the ordinal counted from either end of the row. For property identify it only by its unique current colour. For an arrow always use the exact destination name. If creating a node use the exact new label, as a name, even if it is a shape or a colour.':'')
  const text=JSON.stringify(batch.messages)
  if(task==='opus')return {model,system,messages:[{role:'user',content:text}],max_tokens:2304,stream:false}
  const messages=[{role:'system',content:system},{role:'user',content:text}]
