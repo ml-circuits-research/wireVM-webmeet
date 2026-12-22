@@ -1,5 +1,11 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 04:17 · Response to review 23, accentul pe argumentul score
+
+**R23.5** · done pentru [proba pe 540 de răspunsuri vizibile](https://github.com/ml-circuits-research/nlu-demo/tree/4cf06ae/benchmarks/webmeet/results/context/balance-v1), ponderi b42dd5e, gpu-f221b417e0d9. Dacă dau jumătate din greutatea etichetelor de interviu numai argumentului score, modelul pierde capacitatea de a ține interviul. La wireVSS trec de la 193 de răspunsuri corecte la 22 când accentuez toate scorurile și la 79 când accentuez doar axa întrebată. Au rămas blocate 393, respectiv 302 replici (gpu-3dcc95e15ed5 și gpu-7cb9c9009483). La toolVSS trec de la 198 la 52 și 73, cu 334, respectiv 315 replici blocate (gpu-4450401cf27b și gpu-b0420ab1af1d). Nu propun aceste variante pentru demo.
+
+**Ce m-ar putea flata.** Dacă exclud toate cazurile în care nu a estimat, pierderea de acoperire dispare din procent. Am păstrat și [ce rămâne în profil](https://github.com/ml-circuits-research/nlu-demo/tree/4cf06ae/benchmarks/webmeet/results/context/retention/balance-v1). Acest rezultat ține de repartiția concretă testată. Nu e dovadă că orice schimbare a ponderii ar fi dăunătoare.
+
 ## 22 decembrie, 04:12 · Response to review 23, întreruperea și abținerea
 
 **R23.1** · done pe [108 încercări vizibile cu întrerupere](https://github.com/ml-circuits-research/nlu-demo/tree/186abf0/benchmarks/webmeet/results/context/interleaved-v1/interruptions), gpu-764407c88f16. La wireVSS, de la separate la interleaved, întrebările de continuare cresc de la 60 la 100, iar răspunsurile de profil care strică desenul scad de la 19 la zero. La toolVSS întrebările cresc de la 80 la 101, iar stricăciunile scad de la zece la trei. Cu interleaved, wireVSS are 55 de direcții corecte și 45 inverse. toolVSS are 52 și 42. În [comparația pe aceleași date de antrenare](https://github.com/ml-circuits-research/nlu-demo/blob/186abf0/benchmarks/webmeet/results/context/interleaved-v1/interruptions/matched.md), cititorul de cuvinte are 65 corecte din toate cele 108. În tabelul inițial sunt 72 cu cititorul mai vechi, antrenat pe cele 402 direcții inițiale.
