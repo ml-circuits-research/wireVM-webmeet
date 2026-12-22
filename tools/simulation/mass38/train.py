@@ -11,7 +11,7 @@ spec.loader.exec_module(f)
 base=f.ROOT/'runs'
 output=base/'mass38'
 seed=731
-comparisons=('base77','reading77','order74','segments81','intents85','opening86','blend86')
+comparisons=('base77','reading77','order74','segments81','intents85','opening86','blend86','endpoints91','units91')
 cumulative=('trunk59','align66','compose71',*comparisons)
 common=['exchanges-v1','stories35/scene','mass38/balanced34','mass38/drawPlans38','mass38/factsPlans38','conversationPlans38/knowledge']
 more=['conversationPlans38/'+n for n in ('observeFast','infer','flows','supplement')]
@@ -90,6 +90,9 @@ def main(mode,stage,extra):
     if not first:
         prior={'joint':'initial','find':'initial','query':'querybase','pilot':'joint','pairs':'query',
                'arrowquery':'arrowbase','arrows':'arrowquery','namequery':'namebase','names':'namequery','lookup':'names','authored':'names','balanced45':'names','mixed51':'lookup','named51':'lookup','relabel54':'lookup','trunk59':'relabel54','align66':'trunk59','compose71':'align66',**dict.fromkeys(comparisons,'trunk59'),'blend86':'order74'}[stage]
+        if stage in ('endpoints91','units91'):
+            prior=f.read(f.ROOT/'tests/lineage/simulation'/stage/'schedule.json')['parent']
+            assert prior in ('order74','blend86')
         parent=output/f'{mode}-mass38-{prior}-731.zip'
     assert f.digest(parent)==f.read(parent.with_suffix('.json'))['sha256']
     info,state=f.unpack(parent)
@@ -194,14 +197,26 @@ def main(mode,stage,extra):
     passes=1 if first or stage=='pilot' else 3
     rng=np.random.default_rng(seed)
     sets=[];coverage={};counts=Counter()
+    extended=None
+    if stage=='endpoints91':
+        from endpoints91.contract import scheduled
+        base_menu,extended=scheduled(stage,info,specs,inventory)
+        assert info['dataset']==base_menu['dataset']
     for name in sources:
         pack_path=base/name/'input4'
-        b,m,mask=f.data(pack_path,info)
+        origin=info
+        if extended is not None:
+            # Only the two endpoint domains and current-source mask differ.
+            # Each physical pack keeps its own exact manifest and vocabulary.
+            expected=extended if 'endpointSource' in specs['sources'][name] else base_menu
+            origin={**info,'dataset':expected['dataset']}
+        b,m,mask=f.data(pack_path,origin)
+        if extended is not None:assert m['menu']==expected
         if stage in control_stage:
             original=next((k for k,v in replacements(stage).items() if v==name),name)
             assert len(b.actions)==control['coverage'][original]['rows']
-        menu=m['menu']
-        assert menu['dataset']==info['dataset']
+        menu=extended if extended is not None else m['menu']
+        assert m['menu']['dataset']==origin['dataset']
         if name=='exchanges-v1':assert len(b.actions)==9822
         if mask is None:mask=np.ones(len(b.gold),np.float32)
         assert len(mask)==len(b.gold)
@@ -223,15 +238,16 @@ def main(mode,stage,extra):
                 enumerate(zip(sources,sets,strict=True)) if key in scale_by_source}
         for i in scales:
             if np.any(bonuses[i]):
-                assert stage in ('order74','segments81','intents85','opening86','blend86')
+                assert stage in ('order74','segments81','intents85','opening86','blend86','endpoints91','units91')
                 family='segments81' if stage in ('segments81','intents85') else 'order74'
-                assert sources[i].startswith('mass38/'+family+'-A-')
+                original=specs['sources'][sources[i]].get('endpointSource',sources[i])
+                assert original.startswith('mass38/'+family+'-A-')
                 bonuses[i]*=scales[i]
         expected=specs if stage=='balanced45' else f.read(audit.parent/'lookup41/balanced45/schedule.json')
         assert abs(sum(float(x.sum(dtype=np.float64)) for x in scales.values())-specs.get('weightedDecisions',expected['decisions']))<1
     else:scales={}
     grouping={}
-    if stage in ('reading77','segments81','intents85','opening86'):
+    if stage in ('reading77','segments81','intents85','opening86','endpoints91'):
         for key,r in specs['refreshed'].items():
             with np.load(base/r['original']/'input4.npz') as old:
                 grouping[key]=old['lens']
@@ -243,7 +259,7 @@ def main(mode,stage,extra):
                     grouping[key]=old['lens']
     model=f.MODELS[mode]({**menu,'context':info['context']},info['roles'])
     inherited_prefix=info.get('argumentContext')=='prefix'
-    assert inherited_prefix==(stage=='blend86')
+    assert inherited_prefix==(stage in ('blend86','endpoints91','units91'))
     if inherited_prefix:
         with torch.random.fork_rng(devices=[]):
             model.enable_argument_context(prefix=True)
@@ -296,6 +312,9 @@ def main(mode,stage,extra):
         if stage in ('segments81','intents85','opening86'):
             control=f.read(output/'wireVSS-mass38-order74-731.json')
             assert schedule[-1]==control['params']['joint']['schedule'][epoch]
+        if stage=='endpoints91':
+            control=f.read(output/'wireVSS-mass38-blend86-731.json')
+            assert schedule[-1]==control['params']['joint']['schedule'][epoch]
         if stage=='align66':
             assert schedule[-1]==specs['batches'][epoch]
         n=0;total=0.
@@ -330,7 +349,7 @@ def main(mode,stage,extra):
         assert n==sum(t['decisions'] for t in coverage.values())
         log.append(dict(epoch=epoch+1,decisions=n,loss=total/n,seconds=time.monotonic()-start))
         print(log[-1],flush=True)
-    params=dict(source=f.digest(parent),menu=info['dataset'],arm='frozen',context=info['context'],corpus='mass38-'+stage,
+    params=dict(source=f.digest(parent),menu=menu['dataset'],arm='frozen',context=info['context'],corpus='mass38-'+stage,
                 seed=seed,schedule=schedule,inputCondition='input4',passes=passes,lr=.00015,steps=len(plan))
     if stage in ('lookup','authored','balanced45','mixed51','named51','relabel54',*cumulative):
         params.update(acknowledgement=True,profileBalance=balance,projection='linked-nominals-v1')
@@ -352,7 +371,9 @@ def main(mode,stage,extra):
         params.update(argumentContext='prefix',partialResults=True,discussionFocus=True,
                       sourceOrder=stage!='base77',reader=specs['reader'])
     if stage in ('segments81','intents85'):params.update(segmentValues=True)
-    if stage=='blend86':params.update(composeKnowledge=True,inheritedPrefix=True)
+    if stage in ('blend86','endpoints91','units91'):params.update(composeKnowledge=True,inheritedPrefix=True)
+    if stage=='endpoints91':params.update(endpointHints=True,endpointMenu=specs['endpointMenu'])
+    if stage=='units91':params.update(unitCases=specs['units']['manifest'])
     if stage=='intents85':
         extension['intentTable']=intent_table
         params.update(intentTable=specs['intentLabels']['menu'],intentLabels=specs['intentLabels']['labels'])
@@ -361,7 +382,7 @@ def main(mode,stage,extra):
         extension['argumentContext']='prefix'
         params.update(matchedControl=paired_meta['sha256'],argumentContext='prefix',corpus='mass38-'+run)
     f.pack_weights(dest,{k:v.cpu() for k,v in model.state_dict().items()},
-        dict(mode=mode,dataset=info['dataset'],variant='twice',roles=info['roles'],context=info['context'],simulation=params,**extension))
+        dict(mode=mode,dataset=menu['dataset'],variant='twice',roles=info['roles'],context=info['context'],simulation=params,**extension))
     check,after=f.unpack(dest)
     assert check['simulation']==params and set(model.state_dict())==set(after)
     if use_prefix:

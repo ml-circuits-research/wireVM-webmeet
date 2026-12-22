@@ -1,0 +1,15 @@
+slot	class	source	train	masked
+from	draw.node	draw.node	5595	0
+from	vm.value	syntax.clause	190	0
+from	vm.value	syntax.nominal	40195	0
+from	vm.value	syntax.coordination	0	0
+from	vm.value	syntax.relation	0	0
+from	vm.value	vm.evidence	7462	0
+from	vm.value	channel.turn	0	0
+to	draw.node	draw.node	5595	0
+to	vm.value	syntax.clause	129	0
+to	vm.value	syntax.nominal	40896	0
+to	vm.value	syntax.coordination	0	0
+to	vm.value	syntax.relation	0	0
+to	vm.value	vm.evidence	6822	0
+to	vm.value	channel.turn	0	0

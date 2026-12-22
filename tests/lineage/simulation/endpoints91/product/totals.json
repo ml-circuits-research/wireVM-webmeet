@@ -1,0 +1,32 @@
+{
+  "menu": "3bb60c2ec5785de0251cfa8b33b111ea2142a5c50043b9a8a1e2fcf4000e24c7",
+  "operations": {
+    "profiling": 23,
+    "disabled": 1,
+    "diagram": 45,
+    "knowledge": 2
+  },
+  "stop": "STOP",
+  "typed": {
+    "profiling": 23,
+    "disabled": 1,
+    "diagram": 69,
+    "knowledge": 2
+  },
+  "typedSingle": 95,
+  "typedPairs": 9025,
+  "referenceRows": 1140,
+  "identityPatterns": {
+    "single": 101,
+    "shared": 1449,
+    "disjoint": 5041,
+    "n/a": 5160
+  },
+  "byStatus": {
+    "wanted": 11549,
+    "registry-disabled": 202
+  },
+  "ownerExclusions": [],
+  "verifiedTrainingQuota": null,
+  "meaning": "Identity compares typed pointers. A value and node may resolve to the same object. Structural rows do not establish reachability or successful execution."
+}

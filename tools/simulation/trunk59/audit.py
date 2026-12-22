@@ -21,7 +21,7 @@ if stage=='trunk59':
     assert parent['rows'] + spec['recovered'] - spec['unconfirmed'] - spec['duplicates'] == spec['rows']
 elif stage=='align66':
     assert parent['rows']==spec['rows'] and parent['operations']==spec['operations']
-elif stage in ('base77','reading77','order74','segments81','intents85','opening86','blend86'):
+elif stage in ('base77','reading77','order74','segments81','intents85','opening86','blend86','endpoints91','units91'):
     selection = base/'compose71/schedule.json'
     assert digest(selection)==spec['previousSelection']
     assert read(selection)['rows']+spec.get('added',0)==spec['rows']
@@ -44,7 +44,7 @@ for mode in modes:
         manifest = json.loads(z.read('manifest.json'))
         assert manifest['mode'] == mode and manifest['simulation'] == params
         assert {'current.weight', 'gain.weight'} <= manifest['tensors'].keys()
-        if stage in ('base77','reading77','order74','segments81','intents85','opening86','blend86'):
+        if stage in ('base77','reading77','order74','segments81','intents85','opening86','blend86','endpoints91','units91'):
             assert manifest['argumentContext']==params['argumentContext']=='prefix'
             assert params['discussionFocus'] and params['partialResults']
             assert params['sourceOrder']==(stage!='base77') and params['reader']==spec['reader']
@@ -78,6 +78,19 @@ for mode in modes:
         assert spec['parent']=='order74' and spec['blend']['baseRows']==parent['rows']
         assert params['inheritedPrefix'] and joint['inheritedPrefix']
         assert params['composeKnowledge'] and joint['composeKnowledge']
+    if stage in ('endpoints91','units91'):
+        assert params['inheritedPrefix'] and joint['inheritedPrefix']
+        assert params['composeKnowledge'] and joint['composeKnowledge']
+        assert spec['control']==digest(base/'blend86/schedule.json')
+        assert manifest['dataset']==params['menu']==joint['menu']
+        if stage=='endpoints91':
+            assert params['endpointHints'] and joint['endpointHints']
+            assert params['endpointMenu']==joint['endpointMenu']==spec['endpointMenu']==digest(here/'menu.json')
+            assert manifest['dataset']==read(here/'menu.json')['menu']['dataset']
+            assert joint['schedule']==read(directory/(prefix+'blend86-731.json'))['params']['joint']['schedule']
+        else:
+            assert digest(here/'components.json')==spec['units']['record']
+            assert params['unitCases']==joint['unitCases']==spec['units']['manifest']
     assert digest(old) == spec['parents'][mode] == params['parent'] == joint['source']
     assert params['relabel'] == joint['relabel'] == digest(here/'schedule.json')
     assert params['inputCondition'] == joint['inputCondition'] == 'input4'

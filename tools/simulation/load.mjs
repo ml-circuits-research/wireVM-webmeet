@@ -27,6 +27,10 @@ export async function loadCandidate(mode,path,available,trace,{reusePrefix,profi
   if(info.simulation.sourceOrder&&process.env.WEBMEET_ARCHIVE_CONTROL!=='1'){
     Object.assign(runtime.host,editorExecution())
   }
+  if(info.simulation.endpointHints){
+    if(!info.simulation.sourceOrder||!info.simulation.endpointMenu)throw Error('Missing endpoint contract')
+    runtime.host.endpointHints=true
+  }
   if(info.simulation.composeKnowledge)runtime.host.composeKnowledge=true
   if(info.simulation.segmentValues){
     if(!runtime.host.sourceOrder)throw Error('Missing ordered segments')
