@@ -16,3 +16,33 @@ Retain the original training budget per row. For each architecture and seed 731,
 ## Measures
 
 Use the unchanged 48 visible reference pairs. The main control measure is both branches correct in the eight prepared invariant pairs. Also show the eight own-history invariant pairs, the original 32 prepared and 24 own-history pairs that require changing targets, and the selection controls. Show the separate 300 fresh-board panel including rename and two edits, plus the post-hoc diagnostic of the first legitimate inspection. Compare explicit minus repeat on the same cases and seeds, reporting paired wins, losses and ties. The 95% paired resampling intervals repeat the references31 protocol. Do not combine the outcomes. The small visible controls can sustain only a diagnostic conclusion.
+
+## Review without training
+
+Run from the workspace root. The verifier checks all recorded input hashes, rehearsal order, rival draws, and each published weight digest. The restore command writes the checked ZIP and its metadata to the local runs folder without overwriting another file. Neither command invokes an inference engine. Both require only the Python standard library.
+
+```sh
+python3 -B wireVM-webmeet/tools/simulation/references34/verify.py
+python3 -I -S -B wireVM-webmeet/tools/simulation/references34/restore.py wireVSS explicit 731
+```
+
+Pass `toolVSS` or `wireVSS`, `repeat` or `explicit`, then seed 731, 732 or 733. Use `--all` in place of those three arguments to reconstruct all twelve registered combinations. For example the wireVSS explicit 731 archive is `runs/references34/explicit/wireVSS-input4-contrast-731.zip`. The same basename identifies the training summary under `tests/lineage/simulation/references34/explicit/`. Its parent is stored under that allocation's `parents/` as the full references32 stage with `study=references34` and the actual allocation in its metadata.
+
+## New training
+
+Keep the frozen outputs in their own checkout. A fresh workspace needs the same exchange rehearsal pack and the unchanged references32 and fit31 input4 packs. Prepare them with the original scripts first. The additional pack verifies that every original training row still has the same numeric prefix. The additional explicit inspection must exactly match its original inspection. The two matched curricula differ only at their additional edit slots. The repeated rows refer to the original memory prefix. No training job opens the benchmark goals.
+
+Submit preparation and then each assignment below as pworker jobs with the training environment configured. Each assignment trains one complete parent policy, runs the fit31 training and parity probes, and evaluates only its designated contrast candidate.
+
+```sh
+s=wireVM-webmeet/tools/simulation/references34
+bash "$s/run.sh" prepare
+for mode in toolVSS wireVSS; do
+  for arm in repeat explicit; do
+    for seed in 731 732 733; do
+      bash "$s/run.sh" "$mode" "$arm" "$seed"
+    done
+  done
+done
+python3 -B "$s/verify.py" --archive
+```
