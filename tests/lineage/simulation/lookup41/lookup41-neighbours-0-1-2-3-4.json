@@ -1,0 +1,25 @@
+{
+  "name": "lookup41-neighbours-0-1-2-3-4",
+  "input": "43ff5660d577c02ee577e225ce2794357bea5944cfc21764530397bd8ff3f57a",
+  "attempts": 14290,
+  "rejected": {
+    "unavailable description": 1607,
+    "Unreachable pointer tool.draw-rename.name": 39,
+    "Cannot read committed reply ": 5,
+    "incorrect lookup": 8,
+    "overlap": 5
+  },
+  "excludedParents": [],
+  "rows": 12626,
+  "origins": 2801,
+  "uniqueText": 11292,
+  "parents": 914,
+  "writer": {
+    "codex-grammar": 12626
+  },
+  "shards": {
+    "lookup41-neighbours-0-1-2-3-4-0": 4209,
+    "lookup41-neighbours-0-1-2-3-4-1": 4209,
+    "lookup41-neighbours-0-1-2-3-4-2": 4208
+  }
+}

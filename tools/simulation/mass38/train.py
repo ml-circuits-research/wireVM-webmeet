@@ -42,8 +42,33 @@ def matched_sources(mode,stage):
         sources.append(target)
     return sources,meta
 
+def directional_bonus(sets,menu):
+    # Equal mass for the two poles of each profile score slot, leaving
+    # neutral, operation, axis, source, and every non-profile label unchanged.
+    catalog=f.read(f.ROOT/'tests/lineage/simulation/product38/menu.json')
+    constants={q['id']:i for i,q in enumerate(catalog['constants'])}
+    bonuses=[np.zeros(len(b.gold),dtype=np.float32) for b,_ in sets]
+    report={}
+    for op in ['tool.profile-infer','tool.profile-observe']:
+        code=menu['ops'].index(op)
+        assert menu['slots'][code][1]=='score'
+        counts=Counter()
+        offset=[constants['score.'+str(k)] for k in range(1,6)]
+        for batch,_ in sets:
+            scores=batch.gold[batch.gold[:,2]==code,4]
+            assert set(scores)<=set(offset)
+            counts.update(map(int,scores))
+        labels=[counts[v] for v in offset]
+        low,high=sum(labels[:2]),sum(labels[3:])
+        weights=[(low+high)/(2*low)]*2+[1.]+[(low+high)/(2*high)]*2
+        report[op]=dict(labels=labels,scoreWeights=weights)
+        for idx,(batch,_) in enumerate(sets):
+            for v,weight in zip(offset,weights):
+                bonuses[idx][(batch.gold[:,2]==code)&(batch.gold[:,4]==v)]=weight-1.
+    return bonuses,report
+
 def main(mode,stage,extra):
-    assert mode in ('toolVSS','wireVSS') and stage in ('initial','joint','find','querybase','query','pilot','pairs',*control_stage)
+    assert mode in ('toolVSS','wireVSS') and stage in ('initial','joint','find','querybase','query','pilot','pairs','lookup',*control_stage)
     torch.set_num_threads(2)
     torch.manual_seed(seed)
     context='copied' if mode=='wireVSS' else 'sum'
@@ -51,13 +76,25 @@ def main(mode,stage,extra):
     first=stage in ('initial','querybase','arrowbase','namebase')
     if not first:
         prior={'joint':'initial','find':'initial','query':'querybase','pilot':'joint','pairs':'query',
-               'arrowquery':'arrowbase','arrows':'arrowquery','namequery':'namebase','names':'namequery'}[stage]
+               'arrowquery':'arrowbase','arrows':'arrowquery','namequery':'namebase','names':'namequery','lookup':'names'}[stage]
         parent=output/f'{mode}-mass38-{prior}-731.zip'
     assert f.digest(parent)==f.read(parent.with_suffix('.json'))['sha256']
     info,state=f.unpack(parent)
     dest=output/f'{mode}-mass38-{stage}-{seed}.zip'
     assert not dest.exists()
     sources=common+([] if first else more)+extra
+    if stage=='lookup':
+        assert not extra
+        prior=f.read(parent.with_suffix('.json'))
+        sources=list(prior['coverage'])+['interrupted39']
+        for part in ['plans-0-1-opus','compound-0-1-opus','relative-0-1-opus','controls-0','neighbours-0-1-2-3-4']:
+            report=f.read(f.ROOT/'tests/lineage/simulation/lookup41'/('lookup41-'+part+'.json'))
+            assert not report['excludedParents'] and report['rows']==sum(report['shards'].values())
+            for key,rows in report['shards'].items():
+                assert f.read(output/key/'input4.json')['rows']==rows
+                sources.append('mass38/'+key)
+        for key,entry in prior['coverage'].items():
+            assert f.read(base/key/'input4.json')['trace']==entry['trace']
     if stage in control_stage:
         assert not extra
         sources,control=matched_sources(mode,stage)
@@ -89,6 +126,9 @@ def main(mode,stage,extra):
         coverage[name]=dict(rows=len(b.actions),decisions=len(mask),masked=int((mask==0).sum()),trace=m['trace'],data=m.get('accepted'),operations=ops)
         sets.append((b,mask))
         print(name,len(b.actions),len(mask),int((mask==0).sum()),flush=True)
+    if stage=='lookup':
+        bonuses,balance=directional_bonus(sets,menu)
+        print('Profile score balance',balance,flush=True)
     model=f.MODELS[mode]({**menu,'context':info['context']},info['roles'])
     model.load_state_dict(state,strict=True)
     model=model.cuda()
@@ -116,7 +156,11 @@ def main(mode,stage,extra):
             opmask=torch.as_tensor(mask[which],device='cuda',dtype=torch.float32)
             opt.zero_grad(set_to_none=True)
             with torch.autocast('cuda',dtype=torch.bfloat16):
-                value=f.loss(model,batch,torch.ones(count,device='cuda'),operation_mask=opmask)
+                bonus=None
+                if stage=='lookup':
+                    bonus=torch.zeros((count,batch[-1].shape[1]-3),device='cuda')
+                    bonus[:,1]=torch.as_tensor(bonuses[k][which],device='cuda')
+                value=f.loss(model,batch,torch.ones(count,device='cuda'),operation_mask=opmask,argument_bonus=bonus)
             assert torch.isfinite(value)
             value.backward()
             torch.nn.utils.clip_grad_norm_(model.parameters(),1.,error_if_nonfinite=True)
@@ -129,6 +173,8 @@ def main(mode,stage,extra):
         print(log[-1],flush=True)
     params=dict(source=f.digest(parent),menu=info['dataset'],arm='frozen',context=info['context'],corpus='mass38-'+stage,
                 seed=seed,schedule=schedule,inputCondition='input4',passes=passes,lr=.00015,steps=len(plan))
+    if stage=='lookup':
+        params.update(acknowledgement=True,profileBalance=balance,projection='linked-nominals-v1')
     if stage in control_stage:
         for k in ('seed','passes','lr','steps','context','inputCondition'):
             assert params[k]==control['params'][k]

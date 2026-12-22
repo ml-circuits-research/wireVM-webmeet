@@ -1,5 +1,20 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 13:51 · Două reantrenări și primele cazuri cu modificări nedorite
+
+[Exemple cu mesaj, apeluri și modificări](tests/lineage/simulation/lookup41/names-unrequested.md). La „Could you check which colour ZV7134 has now?”, wireVSS names găsește nodul corect, apoi îl redenumește „which”. La „What shape did we use for Avery Square?”, toolVSS names leagă două noduri care nu apar în întrebare. Ambele cazuri sunt din [testul vizibil de transfer](tests/lineage/simulation/lookup41/transfer.jsonl), separat de cazurile reviewerului.
+
+Au pornit antrenările lookup, cu 100.213 rânduri pe trecere pentru fiecare model. [Verificarea etichetelor](tests/lineage/simulation/lookup41/labels-admitted.json) după admitere arată 81.002 nume distincte, 16.156 la obiectele țintă și 4.821 de perechi țintă și obiect asemănător. Din 65.450 de cereri noi, 48.062 au intrat în antrenare. Dintre ele, 9.360 sunt scrise de Opus prin pworker și 38.702 provin din reformulări programatice scrise de agenți. [Date, omisiuni și reproducere](tools/simulation/lookup41/README.md).
+
+### Response to review 43, continued
+
+- R43.2.1 · dc53763. [Packed label counts](tests/lineage/simulation/lookup41/profile-audit.md). The primary axis has 3,152 high and 2,943 low examples per pairs pass. Secondary axes have 2,414 high and 1,208 low. The new loss gives equal total weight to high and low within each of the two score slots. Neutral targets and other slots keep their original weight.
+- R43.2.2–3 · Neither current.weight nor gain.weight is in the input4 parent or mass38. Prepare the original linked comparison against the current policy's keys on the requested axis. The old checkpoint's weights cannot be assumed interchangeable. No hidden lookup or word lists.
+- R43.2.4 · [Before](https://github.com/ml-circuits-research/nlu-demo/blob/main/benchmarks/webmeet/results/context/mass38/replies41/README.md). Among the 91 supported visible replies after an interruption, toolVSS names had 42 correct and 46 opposite. WireVSS names had 43 and 46. Both scored all 13 replies with no evidence for the requested axis. Compare with lookup after training on the 4,270 interrupted replays. This is a joint fit, so it does not isolate a causal effect of those replays alone.
+- R42.3 · [Schedule](tests/lineage/simulation/lookup41/schedule.json). 5,863 of 5,896 remark and inspect controls were admitted. The actual calls contain 2,919 acknowledgements and 2,944 inspection questions in those controls. Two operation rows remain empty in the full schedule, frame-inverse and frame-related. No exclusion was authorized.
+
+**Ce m-ar putea flata în acest rezultat**. Numărăm rânduri, inclusiv reformulări pe aceeași tablă. Acceptarea prin executor verifică efectul etichetat. Nu garantează că fiecare propoziție liberă cere exact acel efect.
+
 ## 22 decembrie, 13:44 · Un singur draw-find funcționează în executor
 
 Modelul indică un singur fir cu descrierea. Căutarea poate combina nume, culoare, formă, mărime, poziție și un reper, inclusiv obiectul selectat. Nu citește restul cererii. La egalitate întoarce toate potrivirile și explică pe ce s-a bazat.

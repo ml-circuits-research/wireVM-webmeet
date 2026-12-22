@@ -1,0 +1,26 @@
+{
+  "name": "lookup41-relative-0-1-opus",
+  "input": "441faf2790f573a1e1c9d63586d40273da83a0182837daade23db30f6aeeda59",
+  "attempts": 22752,
+  "rejected": {
+    "unavailable description": 10662,
+    "Unreachable pointer tool.draw-rename.name": 268,
+    "Cannot read committed reply ": 5,
+    "duplicate on same board": 482,
+    "Unreachable pointer tool.draw-set.value": 159
+  },
+  "excludedParents": [],
+  "rows": 11176,
+  "origins": 4952,
+  "uniqueText": 11173,
+  "parents": 1640,
+  "writer": {
+    "codex-grammar": 7194,
+    "claude-code-opus": 3982
+  },
+  "shards": {
+    "lookup41-relative-0-1-opus-0": 3726,
+    "lookup41-relative-0-1-opus-1": 3725,
+    "lookup41-relative-0-1-opus-2": 3725
+  }
+}
