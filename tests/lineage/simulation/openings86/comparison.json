@@ -1,0 +1,40 @@
+{
+  "replayed": "7619ca6d82ac6ae3817cda4d8dc9f789f771ae78698c67c07660436662eac885",
+  "original": "deb26762fbb8d66c347a1ee55dce38dfef3a7fc18e1e5579d3ced4a9cedba302",
+  "pairs": "e8c7d002010a637a32aae0e7bc4e3a7be5d13eb42aa9748abae8b888b7fd277f",
+  "differences": {
+    "knowledge": {
+      "total": 118,
+      "syntax": 0,
+      "world": 0,
+      "prefix": 110,
+      "positionsAndTargets": 109,
+      "fullTrace": 110,
+      "lengths": 107,
+      "vectors": 110,
+      "links": 110
+    },
+    "interview": {
+      "total": 521,
+      "syntax": 0,
+      "world": 0,
+      "prefix": 501,
+      "positionsAndTargets": 495,
+      "fullTrace": 501,
+      "lengths": 495,
+      "vectors": 501,
+      "links": 501
+    },
+    "greet": {
+      "total": 448,
+      "syntax": 0,
+      "world": 0,
+      "prefix": 308,
+      "positionsAndTargets": 307,
+      "fullTrace": 308,
+      "lengths": 307,
+      "vectors": 308,
+      "links": 308
+    }
+  }
+}
