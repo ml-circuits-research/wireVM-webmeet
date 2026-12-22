@@ -56,6 +56,9 @@ function candidates(c,scope){
       const direction=field(book.steps,key)
       const axis=inc??dec??(axes.length===1?book.axes[axes[0].key]:undefined)
       if(factor){
+        // A fraction in an unrelated nominal is descriptive. Require a
+        // measurement unit, axis or a verbal/modifier reading of the factor.
+        if(!axis&&!marked(book.measure)&&!p.roles.some(r=>r==='verb'||r==='modifier'))continue
         insert({factor,...axis?{axis}:{}},[p,...axes])
       }else if((direction||inc||dec)&&!(key==='larger'&&marked(book.named))){
         if((key==='up'||key==='down')&&!marked(book.measure))continue
@@ -70,7 +73,7 @@ function candidates(c,scope){
         }else insert({unclear:true},[p,...numbers])
       }else{
         const size=sizes(c,key)
-        if(size)insert({size},[p])
+        if(size&&(Object.hasOwn(c.book.scale,key)||scope.markers.includes(p)))insert({size},[p])
       }
     }
   }
@@ -85,7 +88,8 @@ export function sizeParameters(c,scene,op,a,context){
   const options=candidates(c,scope)
   const prompt='What size would you like for '+subject.label+'?'
   const refuse=reason=>question(note('size',a,scope,'ask',undefined,options.flatMap(x=>x.parts),reason),prompt)
-  if(scope.negative&&options.length)refuse('negated measure')
+  if(scope.negative&&options.some(o=>o.parts.some(p=>scope.available.some(v=>
+    v.segment===p.segment&&v.index<p.index&&book.negative.includes(v.key)))))refuse('negated measure')
   const chosen=options[0]
   if(options.some(x=>x.value.unclear||!equal(chosen.value,x.value)))refuse('several possible measurements')
   if(!chosen){

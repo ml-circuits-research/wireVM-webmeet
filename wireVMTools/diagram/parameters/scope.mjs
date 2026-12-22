@@ -24,7 +24,8 @@ export function requestScope(sentences){
       const owners=new Set(ids.map(k=>clause.get(k)).filter(Boolean))
       const current=owners.size===1?[...owners][0]:undefined
       const previous=parts.at(-1)
-      if(p.boundary&&!p.literal&&!previous?.literal&&!p.symbol&&!previous?.symbol||
+      if(ids.some(id=>wires.get(id).type==='syntax.coordination')||
+        p.boundary&&!p.literal&&!previous?.literal&&!p.symbol&&!previous?.symbol||
         current&&owner&&current!==owner){
         section++
         owner=undefined
@@ -76,7 +77,7 @@ export function targetScope(context,scene,target,hints){
   const segment=both.length===1?both[0]:subjectIds.size===1?[...subjectIds][0]:
     markerIds.size===1?[...markerIds][0]:undefined
   const selected=segment?parts.filter(p=>p.segment===segment):parts
-  const used=new Set(notes.flatMap(r=>r.consumed??[]))
+  const used=new Set(notes.filter(r=>r.rule!=='lookup').flatMap(r=>r.consumed??[]))
   const available=selected.filter(p=>!labels.has(p)&&!p.literal&&!used.has(p.index)&&
     !(byQuery.includes(p)&&!markers.includes(p)))
   return {parts:selected,available,subject,mentions,markers,labels,used,query,segment,
