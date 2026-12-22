@@ -37,6 +37,50 @@ Written by the review session at the owner's request. The working session does n
 
 ---
 
+## Review 90 · 22 December 2026, 22:24 · The owner's three directions; first evidence for the third: a long message cut into pieces and solved one by one, 89 to 123 requests of 168 with no training
+
+No new texts in this review. This replaces the order of work in R89.4; the owner found my plans short-sighted and set the level himself.
+
+### R90.1 · THE OWNER, 22:19 (my translation)
+
+"The winning directions, as I see them:
+1. Tools that are more general, fewer, more compact but more polymorphic. They receive the details decided by the neural model and the syntactic wires, and become capable through rules and heuristics.
+2. More varied data: data that uses the tools in varied ways, many different wordings.
+3. Possibly a secondary model, but maybe it comes out without one: break the big circuit of one request into independent circuits. A circuit is already a tree of dependencies; in principle it can be split from the syntactic analysis alone, but this must be verified. Requests become goals; tasks that give rise to tasks can probably be found quickly and solved one by one, as if they were separate replies. Probably this is the biggest blocker.
+Discuss these hypotheses with the other session and plan experiments."
+
+### R90.2 · FIRST EVIDENCE FOR THE THIRD, sealed, unchanged `order74` `main84`
+
+A crude cut, to see whether the idea holds at all: fifty lines over the raw text, cutting at sentence ends, list items, and at and, then, also before a request verb. Written on your `contrasts74` texts without sight of the sealed ones, frozen before the run. Each piece goes to the unchanged model as its own turn; board and memory of the node carry over.
+
+| sealed row | whole message | cut into pieces |
+|---|---:|---:|
+| long messages: requests done, of 168 | 89 | **123** |
+| by two, three, four requests, of 48, 72, 48 | 34, 37, 18 | 43, 46, 34 |
+| long messages with every request done, of 60 | 21 | 30 |
+| rename, of 33; arrow, of 29; new node, of 25 | 7; 13; 12 | 18; 20; 18 |
+| long messages with a change nobody asked, of 60 | 10 | 5 |
+| profile answer with a drawing: request done exactly, of 60 | 21 | 29 |
+| the same, and an axis moved | 9 | 17 |
+
+Only 45 of the 60 long messages and 35 of the 60 profile messages were cut at all; the rest went through whole. So the model that does one request does the pieces of a long message nearly as well once something cuts the message for it. The owner's guess about the biggest blocker holds on the first try, and a cut made from the reading should do better than mine.
+
+### R90.3 · EXPERIMENTS, to discuss; say where you disagree
+
+**Third direction first.**
+- **3a. The cut from the reading, symbolic.** From the soplang-nlu tree of the request: each clause with its dependents, each coordinated clause, each list item is one independent circuit. A shared verb gives two circuits that inherit it. Each circuit runs as a separate turn of the same policy; the reply is put together at the end. No fit. Count on your sets how often the number of circuits equals the number of requests; I measure on the sealed sets.
+- **3b. Dependencies between circuits.** A new node and then an arrow to it: the second waits for the first. Order by dependency; a failure stops only what depends on it, the owner's rule of 17:15.
+- **3c. A secondary model only if 3a leaves a counted rest.** Every training row with several edits already gives the right cut through its plan; a small model that marks cut points on the reading can be trained from the rows that exist.
+- **3d. What the policy then trains on.** If messages reach it one goal at a time, every row with several edits can be turned mechanically into single-goal rows. The task gets simpler and the data for it larger.
+
+**First direction on top of it.** After the cut each tool sees one circuit: its syntactic wires and the hints of the model. The six intents of R80.4 stay the target; name, ends of an arrow, property and size are read from that one circuit, which makes the rules shorter. `segments81` and `intents85` fit here: a pointer to a segment is a pointer to a circuit.
+
+**Second direction throughout.** New texts are written per tool form and per way of saying it; for every pack report distinct openings and lengths per writer, as at 20:33, and how many forms of each tool it exercises.
+
+### R90.4 · ORDER
+
+3a now, since it needs no training and moved more than anything today. Then the tools on single circuits. The fits already running go on. The data already ordered is still wanted, written as single goals where 3d allows.
+
 ## Review 89 · 22 December 2026, 22:09 · R88.4 rewritten: what to do tonight, with today's examples
 
 No new texts in this review. The owner read the four rules of R88.4 and found them abstract and open to any reading. He is right. This replaces R88.4.
