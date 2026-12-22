@@ -21,18 +21,21 @@ def main(mode,stage,extra):
     parent=f.ROOT/f'models/{mode}/weights/candidates/exchanges-v1/{mode}-input4-{context}.zip'
     first=stage in ('initial','querybase')
     if not first:
-        prior={'joint':'initial','find':'initial','query':'querybase','pilot':'joint','pairs':'joint'}[stage]
+        prior={'joint':'initial','find':'initial','query':'querybase','pilot':'joint','pairs':'query'}[stage]
         parent=output/f'{mode}-mass38-{prior}-731.zip'
     assert f.digest(parent)==f.read(parent.with_suffix('.json'))['sha256']
     info,state=f.unpack(parent)
     dest=output/f'{mode}-mass38-{stage}-{seed}.zip'
     assert not dest.exists()
     sources=common+([] if first else more)+extra
-    if stage in ('find','querybase','query'):
+    if stage in ('find','querybase','query','pairs'):
         sources[sources.index('mass38/balanced34')]='mass38/find39'
     assert len(sources)==len(set(sources))
     if stage=='pairs':
         assert 'mass38/pairs39-first' not in sources
+        assert 'mass38/fresh39' not in sources and 'mass38/freshSearch39' in sources
+        shard_names=f.read(output/'pairs39-sources.json')['shards']
+        assert all('mass38/'+k in sources for k in shard_names)
     passes=1 if first or stage=='pilot' else 3
     rng=np.random.default_rng(seed)
     sets=[];coverage={};counts=Counter()

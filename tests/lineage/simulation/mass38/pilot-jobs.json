@@ -1,0 +1,20 @@
+[
+  {
+    "task": "b31-masspilottoolVSS",
+    "id": "gpu-6d8bab4c56b5",
+    "state": "done",
+    "queued": "2026-12-22T11:43:13.263Z",
+    "start": "2026-12-22T11:46:11.657Z",
+    "end": "2026-12-22T11:47:11.747Z",
+    "exit": 0
+  },
+  {
+    "task": "b31-masspilotwireVSS",
+    "id": "gpu-9657ad711e84",
+    "state": "done",
+    "queued": "2026-12-22T11:43:13.212Z",
+    "start": "2026-12-22T11:46:11.649Z",
+    "end": "2026-12-22T11:47:29.244Z",
+    "exit": 0
+  }
+]

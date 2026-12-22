@@ -1,0 +1,130 @@
+{
+  "stage": "query",
+  "sources": {
+    "exchanges-v1": {
+      "source": "exchanges-v1/input4",
+      "trace": "a00caed6645efc229b9c2a85816781cbd273c312f8253416113ec374ed5aba33",
+      "excludedPrefix": 0,
+      "rows": 9822
+    },
+    "stories35/scene": {
+      "source": "stories35/scene/input4",
+      "trace": "b4c09749ab2228e79f360df3794c7e46305981f37aa1f974d985ce7f25ad88bf",
+      "excludedPrefix": 0,
+      "rows": 2488
+    },
+    "mass38/find39": {
+      "source": "mass38/find39/input4",
+      "trace": "ef3d5a6e3a018d91cfa7b9ae3f9a91da25b985c9690771c593c9573946a4e17a",
+      "excludedPrefix": 0,
+      "rows": 3309
+    },
+    "mass38/drawPlans38": {
+      "source": "mass38/drawPlans38/input4",
+      "trace": "3e46b51d2c7b65aa7b0fe5b98ae59a6af60e06409b00e09afa0bf9f35f00c0bf",
+      "excludedPrefix": 0,
+      "rows": 2361
+    },
+    "mass38/factsPlans38": {
+      "source": "mass38/factsPlans38/input4",
+      "trace": "b761a6e5bf2e4ad19f0b2627fa8368a7eceb49ba97271650427d1003d03d24ae",
+      "excludedPrefix": 0,
+      "rows": 328
+    },
+    "conversationPlans38/knowledge": {
+      "source": "conversationPlans38/knowledge/input4",
+      "trace": "5f9656f1bcd67eca720e22400ecbd5c8293c36a4cd79deac8a49941f4ff35ebb",
+      "excludedPrefix": 0,
+      "rows": 118
+    },
+    "conversationPlans38/observeFast": {
+      "source": "conversationPlans38/observeFast/input4",
+      "trace": "10b179aef5db5626a6e430982c38a655c9650e935f18d2fb0f14e43e0724a949",
+      "excludedPrefix": 0,
+      "rows": 1989
+    },
+    "conversationPlans38/infer": {
+      "source": "conversationPlans38/infer/input4",
+      "trace": "45eb1da93a076d1b2ec3663c943d209bdfa711d4866a96bfea70c89427f97d59",
+      "excludedPrefix": 0,
+      "rows": 2118
+    },
+    "conversationPlans38/flows": {
+      "source": "conversationPlans38/flows/input4",
+      "trace": "d36d2a148c38630e4c2d7d13227a7e1c65fc91c3a3b1e199eee979d71357ee8a",
+      "excludedPrefix": 0,
+      "rows": 216
+    },
+    "conversationPlans38/supplement": {
+      "source": "conversationPlans38/supplement/input4",
+      "trace": "dee61eb23f0ecccb6c7918aaaf2a8eb952db013b9c6e41f123c30bafd4e999ec",
+      "excludedPrefix": 0,
+      "rows": 140
+    },
+    "mass38/drawFill39": {
+      "source": "mass38/drawFill39/input4",
+      "trace": "1f3ea33cd15f97f1edc672cf3000cbc15aa3d4fca1941b7a5c34e727e3668e7a",
+      "excludedPrefix": 0,
+      "rows": 116
+    },
+    "clutter/requests.jsonl": "9ca48d7ce1d48db94ae1842e7f5c8cf251303af142f4ee91dd75ec79e8b4be40",
+    "stories35/proof.jsonl": "fe79aefc2338ef6d616c4a8f75aabfa7f90d24399dd4dbda0441b1aeed84e2a5",
+    "stories35/goals.jsonl": "9d6dc865463fbbf934d799b93ce5bd3e357340f302ce4e6e9c90884b9f94617e"
+  },
+  "rows": {
+    "exchanges-v1": 9822,
+    "stories35/scene": 2488,
+    "mass38/find39": 3309,
+    "mass38/drawPlans38": 2361,
+    "mass38/factsPlans38": 328,
+    "conversationPlans38/knowledge": 118,
+    "conversationPlans38/observeFast": 1989,
+    "conversationPlans38/infer": 2118,
+    "conversationPlans38/flows": 216,
+    "conversationPlans38/supplement": 140,
+    "mass38/drawFill39": 116,
+    "short300": 300,
+    "stories84": 84
+  },
+  "coverage": {
+    "single": {
+      "total": 97,
+      "covered": 80,
+      "exchanges-v1": 69,
+      "stories35/scene": 5,
+      "mass38/find39": 6,
+      "mass38/drawPlans38": 57,
+      "mass38/factsPlans38": 16,
+      "conversationPlans38/knowledge": 2,
+      "conversationPlans38/observeFast": 3,
+      "conversationPlans38/infer": 3,
+      "conversationPlans38/flows": 12,
+      "conversationPlans38/supplement": 3,
+      "mass38/drawFill39": 15,
+      "short300": 4,
+      "stories84": 8
+    },
+    "pair": {
+      "total": 10703,
+      "covered": 81,
+      "exchanges-v1": 56,
+      "stories35/scene": 16,
+      "mass38/find39": 13,
+      "mass38/drawPlans38": 5,
+      "mass38/factsPlans38": 18,
+      "conversationPlans38/knowledge": 1,
+      "conversationPlans38/observeFast": 2,
+      "conversationPlans38/infer": 2,
+      "conversationPlans38/flows": 8,
+      "conversationPlans38/supplement": 2,
+      "mass38/drawFill39": 0,
+      "short300": 12,
+      "stories84": 40
+    }
+  },
+  "missing": [
+    "tool.dialog-reply",
+    "tool.frame-inverse",
+    "tool.frame-related"
+  ]
+}
