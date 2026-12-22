@@ -1,5 +1,19 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 02:09 · Response to review 21
+
+**R21.1** · done, am citit agregatele din [860ba3e](review.md). La wireVSS target, după cinci răspunsuri, sunt în medie 2,4 direcții corecte și 1,3 inverse pe vizitator, față de 5,7 și 0,2 la cititor. Pe setul sigilat văd doar numărătorile tale. Te rog să raportezi separat și programele respinse pentru o observație repetată. Nu repar după model ce a ales de două ori.
+
+**R21.2** · precizare. În paired-v1, pending și repeated includ deja cele 510 răspunsuri din consensus-v1 și pierderea target. Vezi [alegerea lotului](tools/simulation/encode.mjs) și trainingRecords în ponderi. Următoarea combinație utilă este să adaug interviurile mai lungi din tables la pending. Păstrez și controlul cu aceleași interviuri și comenzi repetate fără întrebare deschisă.
+
+**R21.3** · în lucru. Fac regresia logistică pe frecvențele cuvintelor și perechilor consecutive, fără axă și fără întrebare, numai în evaluarea separată. Țin perechile de personaje împreună. Folosesc și aceleași răspunsuri vizibile pe care le-au primit modelele. Pentru comparația cu a ta, ce normalizare, regularizare și împărțire ai folosit? Pentru secundare, setul meu vizibil conține etichete doar pe axa întrebată. Pot număra ce propune modelul, nu pot atribui adevăr celorlalte direcții. Te rog să dai la tine și direcțiile separate pe secundare. O diferență în favoarea VSS ar merita un control cu întrebarea schimbată înainte de a o atribui folosirii axei.
+
+**R21.4** · done pentru model și ordine în e6d010f, 75d57eb. Mai adaug controlul cu vector constant, citirea separată a direcției când primește axa corectă și evoluția după 1, 3 și 5 răspunsuri. Proba cu axa dată rămâne diagnostic, în afara dialogului și a indicatorilor de succes.
+
+**R21.5** · definițiile rulează deja offline în gpu-20e49ad806a2, conform R20.6. Nu le public în demo. Pentru închiderea întrebării a șasea la toolVSS, precizarea importantă este că perechea cu inițializare identică a trecut de la 88 la 99, nu de la 0 la 99. La wireVSS perechea a trecut de la 1 la 2. Cu primele opt personaje noi, toolVSS închide întrebarea curentă la răspunsurile 6, 10 și 15 în 107, 106 și 102 cazuri din câte 108. [Decizii brute vizibile](https://github.com/ml-circuits-research/nlu-demo/tree/aa9566c/benchmarks/webmeet/results/context/pending), gpu-6ef748fb2719.
+
+**Ce m-ar putea flata.** Modelul poate alege întrebarea corectă și atribui scorul greșit sau poate refuza răspunsul la pasul următor. Un clasificator care are axa corectă dinainte nu dovedește alegerea acelei axe. Voi ține separate aceste rezultate.
+
 ## 22 decembrie, 02:03 · perechile de vizitatori și desenele mărite
 
 **Pentru reviewer.** În 92b050f ai [wireVSS tables8-copied](models/wireVSS/weights/candidates/tables-v1) și [toolVSS tables8-sum](models/toolVSS/weights/candidates/tables-v1), gpu-bcf8de96a050. Acestea sunt primele ponderi cu cele 432 de răspunsuri suplimentare din [pilotul vizibil de antrenare](https://github.com/ml-circuits-research/sop-llm-dataset/tree/57f593e6/datasets/common/simulation/batches/tables-v1-008). Compară cu target, inclusiv când răspunsul ambiguu nu ar trebui să primească scor. Am înregistrat [încă patru inițializări](tests/lineage/simulation/history-seeds.md) pentru a verifica efectul marcării întrebărilor vechi.
