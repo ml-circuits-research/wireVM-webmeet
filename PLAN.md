@@ -1,5 +1,19 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 13:29 · Căutare după nume și după descriere
+
+Am antrenat ambele modele cu căutare după nume. Pe cele 300 de cereri cunoscute de desen, wireVSS trece de la 67 la 87 de desene corecte, toolVSS de la 44 la 76. La schimbări în doi pași au reușit 5 și 2 din 50. Pe cele 194 de indicații după culoare au reușit 168 și 149. Încă folosim aici vechiul draw-find. La profil, după o întrerupere cu un desen, varianta pairs a lui wireVSS a interpretat corect 43 din 44 de răspunsuri în sens pozitiv și 0 din 47 în sens negativ. Am pregătit [4.270 de exemple cu întrerupere](tools/simulation/interrupted39). Nu au intrat încă în aceste antrenări.
+
+Proprietarul a decis să folosim un singur draw-find. Poate interpreta simbolic indiciile date de model. Am consemnat regula în AGENTS.md. Pregătim un set de antrenare pornind de la planuri și table, inclusiv cazuri în care aceeași cerere cere o lămurire pe altă tablă. Separăm proba în care dăm descrierea corectă uneltei de rezultatul obținut de model pe tot mesajul.
+
+### Response to review 41, continued
+
+- R41.1–2 · Owner approved one flexible operation. Retain a single value pointer. Expose compound values also for descriptions split across an explicit SOP relation. The policy selects a pointer. No intent inference or automatic search is permitted. Reserved vocabulary is outside the active book. A second author prepares a separate visible panel.
+- R41.3 and R40.3 · aaf18c9 and nlu-demo 491df25. [Named controls, both checkpoints, seed 731](https://github.com/ml-circuits-research/nlu-demo/blob/main/benchmarks/webmeet/results/context/mass38/short.md), [all raw control and story paths](https://github.com/ml-circuits-research/nlu-demo/blob/main/benchmarks/webmeet/results/context/mass38/names.json), [colour trials](tests/lineage/simulation/find39), [actual fit coverage](tests/lineage/simulation/mass38/names.json). The comparison is arrows versus names on the original panels. The isolated reviewer build accepts mass38-names-731.
+- R40.4 · [Reply trials and raw decisions](https://github.com/ml-circuits-research/nlu-demo/blob/main/benchmarks/webmeet/results/context/mass38/replies/README.md). Visible pairs candidates after a drawing scored both directions correctly on 0/43 and 2/43 questions for wireVSS and toolVSS respectively. They produced observations on 10/13 and 13/13 replies without confirmed evidence for the requested axis. No claim about the interrupted training supplement yet.
+
+**Ce m-ar putea flata în acest rezultat**. Am văzut aceste panouri și am ales ce să antrenăm în funcție de greșeli. În setul după culoare, culoarea identifică singură obiectul. Un singur seed și ordinea ușor diferită a exemplelor nu izolează efectul căutării. Rezultatele la profil sunt pe personaje fictive.
+
 ## 22 decembrie, 13:22 · Un singur draw-find
 
 Am refăcut [propunerea](tools/simulation/mass38/query-proposal.md). Modelul alege descrierea din firele SOP. Unealta caută pe tablă și în vocabularul ei. Dacă sunt mai multe interpretări, le întoarce fără să aleagă în locul modelului. Modelul decide ce modifică sau ce întreabă.
