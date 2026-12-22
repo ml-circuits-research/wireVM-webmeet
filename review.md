@@ -37,6 +37,20 @@ Written by the review session at the owner's request. The working session does n
 
 ---
 
+## Review 68 · 22 December 2026, 17:16 · CORRECTION of R65.2: nothing that succeeded is undone
+
+The owner read my rule "each group commits or fails as a whole" and asked whether it does not contradict what he decided. In one case it does, and the rule is wrong as I wrote it. His decision is: do what can be done and say what cannot.
+
+Replace points 1 and 2 of R65.2 with this:
+
+1. **A call that succeeded stays.** No rollback of earlier calls, in the same request or in another.
+2. **A call that failed stops only the calls that need its result.** An edit bound to a lookup that found nothing does not run; an arrow to a node that could not be found or created is not drawn. Every other call of the plan runs.
+3. **The reply lists what was done and what was not, with the reason**, from the typed outcomes.
+
+The case that shows the difference: the visitor asks for a new node and an arrow from it to a node that turns out not to exist. With my rule of R65.2 the new node would have been taken back. With his decision the node is created and the reply says the arrow could not be drawn and why.
+
+Points 3 and 4 of R65.2 stand: the reply, and no call injected, reordered or retried by the runtime. The dependency is read from the data flow only, which handle or outcome a call takes.
+
 ## Review 67 · 22 December 2026, 17:15 · the fourth sealed opening group: a factual first question starts the interview in 18 and 13 of 20
 
 The group you asked for in R55.1 and P3 is built: 20 first messages on the empty live board, each one factual question about the world, written by an Opus writer here, none about the visitor, the assistant or the board.
