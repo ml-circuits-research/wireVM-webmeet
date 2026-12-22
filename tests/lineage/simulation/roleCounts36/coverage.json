@@ -1,0 +1,535 @@
+{
+  "coverage": "1cd084d48c0af1eb49f88b450351547f40d9a7aecaccfbc84ca8c2d8f35905d1",
+  "policyCoverage": "1fdf87e3cb6a9c13f7464dc8f30124a1ca5617c25c2b01ab07525e944c87d98c",
+  "pool": "7d671a346560048e2cd0dc190b6a993a21ebfae50e2165aa659e480ae339eb08",
+  "slots": "9353792aaf4900d53860cdf136126568da31662e5c34f2c3200f4c71549d4fe0",
+  "schedules": "56b5aec7d4d400f61275a542f27c8d42ee8db21fa629c85bf4f53cafcb7d70f2",
+  "treatment": "full",
+  "roleSlots": 8433,
+  "comparisons": 45610,
+  "pairsSHA": "d8487b25ad44216054452c910b90faaf4d74e0b55efa1f7996bc23e2facd4178",
+  "counts": "41ee2ab2ed6566dd1f3b1e3ffe0e14216cb2acd03f2faa038508c46e266aa0f5",
+  "width": 4,
+  "records": [
+    {
+      "target": "all",
+      "earlierSlot": 0,
+      "pairs": 45610,
+      "counts": {
+        "higher": 7707,
+        "lower": 4610,
+        "same": 33293,
+        "chosenPresent": 8234,
+        "rivalPresent": 5137,
+        "chosenMultiple": 0,
+        "rivalMultiple": 0
+      },
+      "verdicts": {
+        "chosenMultiple": "frequency",
+        "rivalMultiple": "frequency"
+      }
+    },
+    {
+      "target": "all",
+      "earlierSlot": 1,
+      "pairs": 45610,
+      "counts": {
+        "higher": 4455,
+        "lower": 2529,
+        "same": 38626,
+        "chosenPresent": 5202,
+        "rivalPresent": 3276,
+        "chosenMultiple": 0,
+        "rivalMultiple": 0
+      },
+      "verdicts": {
+        "chosenMultiple": "frequency",
+        "rivalMultiple": "frequency"
+      }
+    },
+    {
+      "target": "all",
+      "earlierSlot": 2,
+      "pairs": 45610,
+      "counts": {
+        "higher": 0,
+        "lower": 0,
+        "same": 45610,
+        "chosenPresent": 0,
+        "rivalPresent": 0,
+        "chosenMultiple": 0,
+        "rivalMultiple": 0
+      },
+      "verdicts": {
+        "higher": "unused",
+        "lower": "unused",
+        "same": "frequency",
+        "chosenPresent": "frequency",
+        "rivalPresent": "frequency",
+        "chosenMultiple": "frequency",
+        "rivalMultiple": "frequency"
+      }
+    },
+    {
+      "target": "all",
+      "earlierSlot": 3,
+      "pairs": 45610,
+      "counts": {
+        "higher": 0,
+        "lower": 0,
+        "same": 45610,
+        "chosenPresent": 0,
+        "rivalPresent": 0,
+        "chosenMultiple": 0,
+        "rivalMultiple": 0
+      },
+      "verdicts": {
+        "higher": "unused",
+        "lower": "unused",
+        "same": "frequency",
+        "chosenPresent": "frequency",
+        "rivalPresent": "frequency",
+        "chosenMultiple": "frequency",
+        "rivalMultiple": "frequency"
+      }
+    },
+    {
+      "target": "tool.draw-arrow.from",
+      "earlierSlot": 0,
+      "pairs": 10303,
+      "counts": {
+        "higher": 294,
+        "lower": 2037,
+        "same": 7972,
+        "chosenPresent": 476,
+        "rivalPresent": 2219,
+        "chosenMultiple": 0,
+        "rivalMultiple": 0
+      },
+      "verdicts": {
+        "chosenMultiple": "frequency",
+        "rivalMultiple": "frequency"
+      }
+    },
+    {
+      "target": "tool.draw-arrow.from",
+      "earlierSlot": 1,
+      "pairs": 10303,
+      "counts": {
+        "higher": 4052,
+        "lower": 552,
+        "same": 5699,
+        "chosenPresent": 4602,
+        "rivalPresent": 1102,
+        "chosenMultiple": 0,
+        "rivalMultiple": 0
+      },
+      "verdicts": {
+        "chosenMultiple": "frequency",
+        "rivalMultiple": "frequency"
+      }
+    },
+    {
+      "target": "tool.draw-arrow.from",
+      "earlierSlot": 2,
+      "pairs": 10303,
+      "counts": {
+        "higher": 0,
+        "lower": 0,
+        "same": 10303,
+        "chosenPresent": 0,
+        "rivalPresent": 0,
+        "chosenMultiple": 0,
+        "rivalMultiple": 0
+      },
+      "verdicts": {
+        "higher": "unused",
+        "lower": "unused",
+        "same": "frequency",
+        "chosenPresent": "frequency",
+        "rivalPresent": "frequency",
+        "chosenMultiple": "frequency",
+        "rivalMultiple": "frequency"
+      }
+    },
+    {
+      "target": "tool.draw-arrow.from",
+      "earlierSlot": 3,
+      "pairs": 10303,
+      "counts": {
+        "higher": 0,
+        "lower": 0,
+        "same": 10303,
+        "chosenPresent": 0,
+        "rivalPresent": 0,
+        "chosenMultiple": 0,
+        "rivalMultiple": 0
+      },
+      "verdicts": {
+        "higher": "unused",
+        "lower": "unused",
+        "same": "frequency",
+        "chosenPresent": "frequency",
+        "rivalPresent": "frequency",
+        "chosenMultiple": "frequency",
+        "rivalMultiple": "frequency"
+      }
+    },
+    {
+      "target": "tool.draw-arrow.to",
+      "earlierSlot": 0,
+      "pairs": 10303,
+      "counts": {
+        "higher": 1513,
+        "lower": 1690,
+        "same": 7100,
+        "chosenPresent": 1710,
+        "rivalPresent": 1887,
+        "chosenMultiple": 0,
+        "rivalMultiple": 0
+      },
+      "verdicts": {
+        "chosenMultiple": "frequency",
+        "rivalMultiple": "frequency"
+      }
+    },
+    {
+      "target": "tool.draw-arrow.to",
+      "earlierSlot": 1,
+      "pairs": 10303,
+      "counts": {
+        "higher": 403,
+        "lower": 1977,
+        "same": 7923,
+        "chosenPresent": 600,
+        "rivalPresent": 2174,
+        "chosenMultiple": 0,
+        "rivalMultiple": 0
+      },
+      "verdicts": {
+        "chosenMultiple": "frequency",
+        "rivalMultiple": "frequency"
+      }
+    },
+    {
+      "target": "tool.draw-arrow.to",
+      "earlierSlot": 2,
+      "pairs": 10303,
+      "counts": {
+        "higher": 0,
+        "lower": 0,
+        "same": 10303,
+        "chosenPresent": 0,
+        "rivalPresent": 0,
+        "chosenMultiple": 0,
+        "rivalMultiple": 0
+      },
+      "verdicts": {
+        "higher": "unused",
+        "lower": "unused",
+        "same": "frequency",
+        "chosenPresent": "frequency",
+        "rivalPresent": "frequency",
+        "chosenMultiple": "frequency",
+        "rivalMultiple": "frequency"
+      }
+    },
+    {
+      "target": "tool.draw-arrow.to",
+      "earlierSlot": 3,
+      "pairs": 10303,
+      "counts": {
+        "higher": 0,
+        "lower": 0,
+        "same": 10303,
+        "chosenPresent": 0,
+        "rivalPresent": 0,
+        "chosenMultiple": 0,
+        "rivalMultiple": 0
+      },
+      "verdicts": {
+        "higher": "unused",
+        "lower": "unused",
+        "same": "frequency",
+        "chosenPresent": "frequency",
+        "rivalPresent": "frequency",
+        "chosenMultiple": "frequency",
+        "rivalMultiple": "frequency"
+      }
+    },
+    {
+      "target": "tool.draw-rename.target",
+      "earlierSlot": 0,
+      "pairs": 2755,
+      "counts": {
+        "higher": 0,
+        "lower": 0,
+        "same": 2755,
+        "chosenPresent": 0,
+        "rivalPresent": 0,
+        "chosenMultiple": 0,
+        "rivalMultiple": 0
+      },
+      "verdicts": {
+        "higher": "conditional",
+        "lower": "conditional",
+        "same": "frequency",
+        "chosenPresent": "frequency",
+        "rivalPresent": "frequency",
+        "chosenMultiple": "frequency",
+        "rivalMultiple": "frequency"
+      }
+    },
+    {
+      "target": "tool.draw-rename.target",
+      "earlierSlot": 1,
+      "pairs": 2755,
+      "counts": {
+        "higher": 0,
+        "lower": 0,
+        "same": 2755,
+        "chosenPresent": 0,
+        "rivalPresent": 0,
+        "chosenMultiple": 0,
+        "rivalMultiple": 0
+      },
+      "verdicts": {
+        "higher": "conditional",
+        "lower": "conditional",
+        "same": "frequency",
+        "chosenPresent": "frequency",
+        "rivalPresent": "frequency",
+        "chosenMultiple": "frequency",
+        "rivalMultiple": "frequency"
+      }
+    },
+    {
+      "target": "tool.draw-rename.target",
+      "earlierSlot": 2,
+      "pairs": 2755,
+      "counts": {
+        "higher": 0,
+        "lower": 0,
+        "same": 2755,
+        "chosenPresent": 0,
+        "rivalPresent": 0,
+        "chosenMultiple": 0,
+        "rivalMultiple": 0
+      },
+      "verdicts": {
+        "higher": "unused",
+        "lower": "unused",
+        "same": "frequency",
+        "chosenPresent": "frequency",
+        "rivalPresent": "frequency",
+        "chosenMultiple": "frequency",
+        "rivalMultiple": "frequency"
+      }
+    },
+    {
+      "target": "tool.draw-rename.target",
+      "earlierSlot": 3,
+      "pairs": 2755,
+      "counts": {
+        "higher": 0,
+        "lower": 0,
+        "same": 2755,
+        "chosenPresent": 0,
+        "rivalPresent": 0,
+        "chosenMultiple": 0,
+        "rivalMultiple": 0
+      },
+      "verdicts": {
+        "higher": "unused",
+        "lower": "unused",
+        "same": "frequency",
+        "chosenPresent": "frequency",
+        "rivalPresent": "frequency",
+        "chosenMultiple": "frequency",
+        "rivalMultiple": "frequency"
+      }
+    },
+    {
+      "target": "tool.draw-scale.target",
+      "earlierSlot": 0,
+      "pairs": 2257,
+      "counts": {
+        "higher": 865,
+        "lower": 178,
+        "same": 1214,
+        "chosenPresent": 865,
+        "rivalPresent": 178,
+        "chosenMultiple": 0,
+        "rivalMultiple": 0
+      },
+      "verdicts": {
+        "chosenMultiple": "frequency",
+        "rivalMultiple": "frequency"
+      }
+    },
+    {
+      "target": "tool.draw-scale.target",
+      "earlierSlot": 1,
+      "pairs": 2257,
+      "counts": {
+        "higher": 0,
+        "lower": 0,
+        "same": 2257,
+        "chosenPresent": 0,
+        "rivalPresent": 0,
+        "chosenMultiple": 0,
+        "rivalMultiple": 0
+      },
+      "verdicts": {
+        "higher": "conditional",
+        "lower": "conditional",
+        "same": "frequency",
+        "chosenPresent": "frequency",
+        "rivalPresent": "frequency",
+        "chosenMultiple": "frequency",
+        "rivalMultiple": "frequency"
+      }
+    },
+    {
+      "target": "tool.draw-scale.target",
+      "earlierSlot": 2,
+      "pairs": 2257,
+      "counts": {
+        "higher": 0,
+        "lower": 0,
+        "same": 2257,
+        "chosenPresent": 0,
+        "rivalPresent": 0,
+        "chosenMultiple": 0,
+        "rivalMultiple": 0
+      },
+      "verdicts": {
+        "higher": "unused",
+        "lower": "unused",
+        "same": "frequency",
+        "chosenPresent": "frequency",
+        "rivalPresent": "frequency",
+        "chosenMultiple": "frequency",
+        "rivalMultiple": "frequency"
+      }
+    },
+    {
+      "target": "tool.draw-scale.target",
+      "earlierSlot": 3,
+      "pairs": 2257,
+      "counts": {
+        "higher": 0,
+        "lower": 0,
+        "same": 2257,
+        "chosenPresent": 0,
+        "rivalPresent": 0,
+        "chosenMultiple": 0,
+        "rivalMultiple": 0
+      },
+      "verdicts": {
+        "higher": "unused",
+        "lower": "unused",
+        "same": "frequency",
+        "chosenPresent": "frequency",
+        "rivalPresent": "frequency",
+        "chosenMultiple": "frequency",
+        "rivalMultiple": "frequency"
+      }
+    },
+    {
+      "target": "tool.draw-set.target",
+      "earlierSlot": 0,
+      "pairs": 19992,
+      "counts": {
+        "higher": 5035,
+        "lower": 705,
+        "same": 14252,
+        "chosenPresent": 5183,
+        "rivalPresent": 853,
+        "chosenMultiple": 0,
+        "rivalMultiple": 0
+      },
+      "verdicts": {
+        "chosenMultiple": "frequency",
+        "rivalMultiple": "frequency"
+      }
+    },
+    {
+      "target": "tool.draw-set.target",
+      "earlierSlot": 1,
+      "pairs": 19992,
+      "counts": {
+        "higher": 0,
+        "lower": 0,
+        "same": 19992,
+        "chosenPresent": 0,
+        "rivalPresent": 0,
+        "chosenMultiple": 0,
+        "rivalMultiple": 0
+      },
+      "verdicts": {
+        "higher": "conditional",
+        "lower": "conditional",
+        "same": "frequency",
+        "chosenPresent": "frequency",
+        "rivalPresent": "frequency",
+        "chosenMultiple": "frequency",
+        "rivalMultiple": "frequency"
+      }
+    },
+    {
+      "target": "tool.draw-set.target",
+      "earlierSlot": 2,
+      "pairs": 19992,
+      "counts": {
+        "higher": 0,
+        "lower": 0,
+        "same": 19992,
+        "chosenPresent": 0,
+        "rivalPresent": 0,
+        "chosenMultiple": 0,
+        "rivalMultiple": 0
+      },
+      "verdicts": {
+        "higher": "unused",
+        "lower": "unused",
+        "same": "frequency",
+        "chosenPresent": "frequency",
+        "rivalPresent": "frequency",
+        "chosenMultiple": "frequency",
+        "rivalMultiple": "frequency"
+      }
+    },
+    {
+      "target": "tool.draw-set.target",
+      "earlierSlot": 3,
+      "pairs": 19992,
+      "counts": {
+        "higher": 0,
+        "lower": 0,
+        "same": 19992,
+        "chosenPresent": 0,
+        "rivalPresent": 0,
+        "chosenMultiple": 0,
+        "rivalMultiple": 0
+      },
+      "verdicts": {
+        "higher": "unused",
+        "lower": "unused",
+        "same": "frequency",
+        "chosenPresent": "frequency",
+        "rivalPresent": "frequency",
+        "chosenMultiple": "frequency",
+        "rivalMultiple": "frequency"
+      }
+    }
+  ],
+  "missing": [],
+  "reasons": {
+    "unused": "Possible and not wanted in this study. No admitted operation used an object in that earlier slot.",
+    "active": "Possible and wanted. Each used earlier slot must contribute differences of both signs.",
+    "conditional": "Possible and not required in every operation. The registered schedule fixes the per-operation distribution.",
+    "frequency": "Possible and not required here. A repeated address can be absent or common for structural reasons. Keep its actual count."
+  },
+  "pass": true
+}
