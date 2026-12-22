@@ -21,11 +21,15 @@ export function trainingSession(seed,focus=''){
   return {...start(scene),focus}
 }
 
-export function verifyWorld(state,tx){
+export function verifyWorld(state,tx,openingLength=0){
   assert(state.scene.layout,'A live session always carries layout')
   assert.equal(tx.stateWires.filter(w=>w.type==='draw.layout').length,1)
   assert.equal(tx.stateWires.filter(w=>w.type==='draw.view').length,state.scene.objects.length)
   assert.equal(tx.stateWires.filter(w=>w.type==='draw.focus').length,Number(!!state.focus))
   assert.equal(tx.enc.context.condition,'input4')
-  assert.equal(tx.enc.context.history,(state.transcript??[]).reduce((n,t)=>n+t.request.length+t.reply.length,0))
+  if(openingLength){
+    assert(!state.transcript&&state.interview)
+    assert(tx.enc.context.turns.length&&tx.enc.context.turns.every(role=>role==='assistant'))
+  }
+  assert.equal(tx.enc.context.history,(state.transcript??[]).reduce((n,t)=>n+t.request.length+t.reply.length,openingLength))
 }

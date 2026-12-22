@@ -31,11 +31,25 @@ def collect(p,writer,board,mixed):
         assert board['zone']==p['zone']
     scene=board['scene']
     past=[]
+    if 'openingTurn' in p:
+        t=p['openingTurn']
+        assert p['opening']=='visitor' and t['verified'] and t['sourceOrder']
+        assert t['focus']==t['nextFocus']==board['focus']
+        assert [c['type'] for c in t['calls']]==['tool.profile-ask']
+        assert t['reply'] and t['replySyntax']
+        past.append(dict({k:t[k] for k in ('focus','say','syntax','sourceOrder','calls','reply','replySyntax')},
+                         scene=scene,expectedStart=t['start'],after=scene,afterDigest=t['after']))
+    extra={}
+    if 'opening' in p:
+        extra['opening']=p['opening']
+        assert ('openingTurn' in p)==(p['opening']=='visitor')
+        assert ('initialQuestion' in p)==(p['opening']=='assistant')
+        if p['opening']=='assistant':extra['initialQuestion']=p['initialQuestion']
     for i,t in enumerate(p['turns']):
         first=i==0
         last=i==len(p['turns'])-1
         assert t['verified'] and t['sourceOrder'] and t['replySyntax']
-        assert t['focus']==('' if first else p['turns'][i-1]['nextFocus'])
+        assert t['focus']==(board.get('focus','') if first else p['turns'][i-1]['nextFocus'])
         if not mixed:assert t['after']==board['trail'][i]['effect']
         if mixed and last:
             assert t['after']==board['effect']
@@ -48,7 +62,7 @@ def collect(p,writer,board,mixed):
         # The repeated initial bank question is context only. Every new visitor turn
         # in B contributes its own targets, including a non-editing introduction.
         if not mixed or last:
-            yield {**note,'afterDigest':t['after'],'history':past.copy(),'id':p['id']+'-'+writer+'-'+str(i),
+            yield {**note,**extra,'afterDigest':t['after'],'history':past.copy(),'id':p['id']+'-'+writer+'-'+str(i),
                    'parent':p['parent'],'split':'train','openingAxis':p.get('openingAxis'),'writer':p['writer'],
                    'situation':p['id'],'zone':p['zone'],'isFinal':last,'exchange':t['exchange']}
         if not last:

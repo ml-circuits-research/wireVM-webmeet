@@ -20,10 +20,12 @@ def encoded(record):
     return (json.dumps(record,ensure_ascii=False,separators=(',',':'))+'\n').encode()
 
 
-def assemble(work, lane):
+def assemble(work, lane, *, campaign=None):
     """Pin both the exact receipt and the raw replay. Never omit a refused example."""
     joint = lane != 'contrast'
-    src = mixed if joint else top
+    connections=campaign is not None
+    if connections:assert not joint and campaign in ('connections86','renames86')
+    src = data/campaign if connections else mixed if joint else top
     proof = read(src/'allocation.json')
     plans = {r['id']:r for r in lines(src/'plans.jsonl.gz',proof['sha256']) if r['split']=='train'}
     if joint:
@@ -32,19 +34,32 @@ def assemble(work, lane):
                     if plans[p['parent']]['profile']['method']=='infer']
         directory = work/'repaired'
     else:
-        order = list(map(json.loads,(top/'order.jsonl').open()))
-        assigned = list(map(json.loads,(top/'assignments.jsonl').open()))
+        order = list(map(json.loads,(src/'order.jsonl').open()))
+        assigned = list(map(json.loads,(src/'assignments.jsonl').open()))
         expected = [q['id'] for q in assigned]
         assert len(expected)==len(plans)==proof['count'] and set(plans)==set(expected)
         assert all(q['key']==plans[q['id']]['key'] for q in assigned)
-        directory = work/'revision77'
+        directory = work/'probe' if connections else work/'revision77'
     assert len(set(expected))==len(expected)
     sources, sizes, errors = [], Counter(), Counter()
     scenes, replay = defaultdict(bytearray), bytearray()
     passed = 0
+    contexts = Counter()
     for i in range((len(expected)+99)//100):
         path = directory/(lane+'-'+str(i))
         header = read(path.with_suffix('.json'))
+        archive=None
+        if connections and (work/'corrections'/(path.name+'.json')).is_file():
+            archive=header
+            assert header['errors']=={'Missing author wording':100}
+            assert sha256(gzip.decompress(path.with_suffix('.jsonl.gz').read_bytes())).hexdigest()==archive['raw']
+            for ext in ('.json','.jsonl.gz'):
+                save(src/'replayed/original'/(path.name+ext),path.with_suffix(ext).read_bytes())
+            path=work/'corrections'/path.name
+            header=read(path.with_suffix('.json'))
+            assert header['sourceHash']==archive['sourceHash'] and header['receiptCorrections']
+            assert header['reader']==archive['reader']
+            header['firstAttempt']=archive['raw']
         assert header['plans']==proof['sha256'] and header['slug']==path.name
         if joint:
             assert header['sourceHash']==train['raw']
@@ -68,6 +83,11 @@ def assemble(work, lane):
             passed+=1
             zone = p['zone']
             slug = 'order74-'+zone+'-'+lane
+            if connections:
+                assert zone==('K' if campaign=='connections86' else 'R')
+                assert p['opening'] in ('board','visitor','assistant')
+                contexts[p['opening']]+=1
+                slug = campaign+'-'+str(int(p['parent'].rsplit('-',1)[1])//50)
             if zone=='B':
                 # Keep both variants and every preceding turn in the same shard.
                 slug += '-'+str(int(p['parent'].rsplit('-',1)[1])//500)
@@ -77,20 +97,31 @@ def assemble(work, lane):
     assert len(expected)==passed+sum(errors.values()) and sizes
     info = dict(lane=lane,attempts=len(expected),verified=passed,errors=errors,turns=sizes,
                 plans=proof['sha256'],raw=sha256(replay).hexdigest(),packets=sources,scenes={})
+    if connections:info['openings']=contexts
     for slug,body in sorted(scenes.items()):
         path = runs/slug/'scene.jsonl'
         save(path,body)
         info['scenes'][slug]=digest(path)
-    save(destination/(lane+'.jsonl.gz'),gzip.compress(bytes(replay),compresslevel=5,mtime=0))
-    dump(destination/(lane+'.json'),info)
+    dest=src/'replayed' if connections else destination
+    save(dest/(lane+'.jsonl.gz'),gzip.compress(bytes(replay),compresslevel=5,mtime=0))
+    dump(dest/(lane+'.json'),info)
     print(lane,len(expected),passed,dict(sizes),dict(errors),flush=True)
 
 
-def encode(suffix):
-    slug = 'order74-'+suffix
-    proof = read(destination/('contrast.json' if not suffix.startswith('A-') else suffix[2:]+'.json'))
+def encode(suffix, *, campaign=None):
+    connections=campaign is not None
+    if connections:assert campaign in ('connections86','renames86')
+    name = campaign+'-' if connections else 'order74-'
+    dest = data/campaign/'replayed' if connections else destination
+    proof = read(dest/('contrast.json' if not suffix.startswith('A-') else suffix[2:]+'.json'))
+    slug = name+suffix
     src = runs/slug/'scene.jsonl'
     assert proof['scenes'][slug]==digest(src)
+    if connections and os.environ.get('WEBMEET_SEGMENTS')=='1':
+        segmented='segments81-'+slug
+        save(runs/segmented/'scene.jsonl',src.read_bytes())
+        proof['turns'][segmented]=proof['turns'][slug]
+        slug=segmented
     packed = runs/'mass38'/slug
     if not (packed/'input4.json').exists():
         base.run(slug)
@@ -106,6 +137,11 @@ if __name__=='__main__':
     if sys.argv[1]=='encode':
         for suffix in sys.argv[2:]:
             encode(suffix)
+    elif sys.argv[1] in ('connections86','renames86'):
+        assemble(runs/sys.argv[1],'contrast',campaign=sys.argv[1])
+    elif sys.argv[1]=='encode86':
+        for suffix in sys.argv[3:]:
+            encode(suffix,campaign=sys.argv[2])
     else:
         for lane in sys.argv[2:]:
             assert lane in (*writers,'contrast')

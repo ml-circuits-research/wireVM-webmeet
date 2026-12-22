@@ -17,13 +17,14 @@ import {answer} from '../author38/result.mjs'
 import {policy} from '../arms.mjs'
 import {aligned,readReply,readerId,close} from './reader.mjs'
 const [source,out,first='0',stride='1',end='Infinity']=process.argv.slice(2)
-const updated=source==='revision77'
+const connections=['connections86','renames86'].includes(source)
+const updated=source==='revision77'||connections
 const mixed=!updated&&source!=='contrasts'
 const prior=process.env.WEBMEET_ANNOTATIONS
 const fix=(prior||updated)?await import('./equivalent.mjs'):null
 import {repair} from './repair.mjs'
 assert(mixed?['opus','sonnet','haiku','luna','terra','sol'].includes(source):true)
-const top=mixed?'../mixed72/':updated?'../contrasts74/revision77/':'../contrasts74/'
+const top=connections?'../'+source+'/':mixed?'../mixed72/':updated?'../contrasts74/revision77/':'../contrasts74/'
 const json=name=>JSON.parse(readFileSync(file(top+name+'.json')))
 const readRows=(name,key)=>{
   const body=gunzipSync(readFileSync(file(top+name+'.jsonl.gz'))).toString()
@@ -32,8 +33,13 @@ const readRows=(name,key)=>{
 }
 const lock=json('allocation')
 const plans=new Map(readRows('plans',lock.sha256).filter(p=>p.split==='train').map(p=>[p.id,p]))
-const changes=updated?load(top+'revisions.jsonl'):[]
-if(updated)assert.equal(digest(changes),lock.changes)
+const contexts=connections?await import('../connections86/context.mjs'):null
+const starts=connections?contexts.allocate(plans,loadQuestions()):null
+function loadQuestions(){
+  return JSON.parse(readFileSync(file('../mixed72/allocation.json'))).questions
+}
+const changes=updated&&!connections?load(top+'revisions.jsonl'):[]
+if(updated&&!connections)assert.equal(digest(changes),lock.changes)
 const changed=new Set(changes.map(r=>r.id))
 const bank=[...policyConfig.bank]
 const {runtime}=await openModel('wireVSS',{weights:false,tools:withAcknowledgement,observer:'typed'})
@@ -57,7 +63,7 @@ async function execute(state,definition,say,record){
   const {syntax,sourceOrder}=await aligned(say)
   Object.assign(record,{say,syntax,sourceOrder,focus:state.focus})
   const tx=request(active,state,sentences(syntax,sourceOrder))
-  verifyWorld(state,tx)
+  verifyWorld(state,tx,contexts?.initialLength(active,state))
   record.start=digest([tx.enc.features,tx.enc.handles])
   record.context=tx.enc.context
   const hints=definition.intents.flatMap(t=>t.hints)
@@ -122,7 +128,7 @@ async function replay(row,say){
   row.turns=[]
   row.zone=mixed?'A':p.zone
   row.parent=mixed?p.id:p.family
-  let s=trainingSession(p.scene)
+  let s=trainingSession(p.scene,connections?p.focus:'')
   if(!say?.trim())throw Error('Missing author wording')
   if(mixed){
     const {axis,method,score}=p.profile
@@ -159,10 +165,16 @@ async function replay(row,say){
   }else{
     const lines=say.split('|||').map(line=>line.trim())
     if(lines.length!==p.trail.length||lines.some(t=>!t))throw Error('Conversation length mismatch')
+    if(connections)s=await contexts.prime(active,bank,row,s,starts.get(p.id),execute)
+    const pending=connections?active.interview.snapshot(s.interview):null
     for(const [i,def] of p.trail.entries()){
       const t={}
       row.turns.push(t)
       s=(await execute(s,def,lines[i],t)).session
+      if(connections){
+        assert.deepEqual(active.interview.snapshot(s.interview),pending)
+        if(pending.questions.length)assert(t.context.turns.includes('assistant'))
+      }
     }
   }
   row.accepted=true
@@ -172,6 +184,23 @@ async function replay(row,say){
 export function recoverAnswer(receipt,ids){
   const direct=answer(receipt,ids)
   if(direct.items.length||!receipt.raw||receipt.subtype!=='success')return direct
+  // Repair a JSON delimiter only when the parser identifies this exact
+  // location outside the quoted value. Keep the original receipt immutable.
+  let draft=receipt.raw
+  const delimiters=[]
+  while(delimiters.length<ids.length){
+    try{JSON.parse(draft);break}catch(e){
+      const offset=Number(e.message.match(/position (\d+)/)?.[1])
+      if(draft.slice(offset-5,offset+1)!=='"say">')break
+      const to=draft[offset+1]==='"'?':':':"'
+      draft=draft.slice(0,offset)+to+draft.slice(offset+1)
+      delimiters.push({offset,from:'>',to})
+    }
+  }
+  if(delimiters.length){
+    const fixed=answer({...receipt,raw:draft},ids)
+    if(fixed.items.length)return {...fixed,edits:delimiters}
+  }
   const edits=[]
   const raw=receipt.raw.replace(/"say":("(?:[^"\\]|\\.)*")\.replace\("(\d+)","(\d+)"\)/g,
     (source,quoted,from,to)=>{
