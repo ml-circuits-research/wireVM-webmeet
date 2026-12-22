@@ -1,0 +1,1026 @@
+{
+  "cases": "97e437be93602c2ca12989399b0665bf3b354c3b5e515161fccd81c4784071ce",
+  "syntaxSource": "515a5b66ae3e3f9deecad44c90d472e94f9d0439112a218e001a4a5341464bed",
+  "counts": {
+    "strict": 34,
+    "disconnected": 8,
+    "connected": 4,
+    "punctuation": 10
+  },
+  "details": [
+    {
+      "id": "c06",
+      "required": [
+        "chestnut",
+        "square"
+      ],
+      "kind": "disconnected",
+      "approximate": [],
+      "values": [
+        "See",
+        "The",
+        "The square",
+        "be",
+        "chestnut",
+        "ones",
+        "should",
+        "square",
+        "the",
+        "the two chestnut ones",
+        "two",
+        "yellow"
+      ],
+      "components": [
+        [
+          "see",
+          "the",
+          "two",
+          "chestnut",
+          "ones"
+        ],
+        [
+          "the",
+          "square",
+          "should",
+          "be",
+          "yellow"
+        ]
+      ],
+      "syntax": "@w1 syntax.clause form=imperative verb=\"See\" complement=$w2\n@w2 syntax.nominal dependent=\"the\" dependent=\"two\" dependent=\"chestnut\" head=\"ones\"\n@w3 syntax.nominal dependent=\"The\" head=\"square\"\n@w4 syntax.clause form=declarative auxiliary=\"should\" verb=\"be\" modifier=\"yellow\" subject=$w3"
+    },
+    {
+      "id": "c07",
+      "required": [
+        "vermilion",
+        "right"
+      ],
+      "kind": "connected",
+      "approximate": [],
+      "values": [
+        "'d",
+        "'s",
+        "For",
+        "I",
+        "in",
+        "it",
+        "like",
+        "on",
+        "one",
+        "ones",
+        "purple",
+        "right",
+        "see",
+        "the",
+        "the one",
+        "the one For the vermilion",
+        "the one For the vermilion ones",
+        "the one on the",
+        "the one on the right",
+        "the right",
+        "the vermilion ones",
+        "to",
+        "vermilion"
+      ],
+      "components": [
+        [
+          "for",
+          "the",
+          "vermilion",
+          "ones",
+          "it",
+          "s",
+          "the",
+          "one",
+          "on",
+          "the",
+          "right",
+          "i",
+          "d",
+          "like",
+          "to",
+          "see",
+          "in",
+          "purple"
+        ]
+      ],
+      "syntax": "@x0 syntax.relation marker=\"For\" from=$x3 to=$x1\n@x1 syntax.nominal dependent=\"the\" dependent=\"vermilion\" head=\"ones\"\n@x2 syntax.nominal head=\"it\"\n@x3 syntax.clause form=declarative verb=\"'s\" subject=$x2 complement=$x4\n@x4 syntax.nominal dependent=\"the\" head=\"one\"\n@x5 syntax.relation marker=\"on\" from=$x4 to=$x6\n@x6 syntax.nominal dependent=\"the\" head=\"right\"\n@x7 syntax.nominal head=\"I\"\n@x9 syntax.clause form=declarative auxiliary=\"'d\" verb=\"like\" subject=$x7\n@x10 syntax.relation marker=\"to\" from=$x9 to=$x11\n@x11 syntax.clause form=nonfinite verb=\"see\"\n@x12 syntax.relation marker=\"in\" from=$x11 to=$x13\n@x13 syntax.nominal head=\"purple\"\n@x8 syntax.relation from=$x4 to=$x9"
+    },
+    {
+      "id": "c08",
+      "required": [
+        "cerulean",
+        "triangle"
+      ],
+      "kind": "disconnected",
+      "approximate": [],
+      "values": [
+        "'re",
+        "'s",
+        "Can",
+        "It",
+        "a",
+        "a triangle",
+        "cerulean",
+        "changing",
+        "make",
+        "one",
+        "orange",
+        "the",
+        "the cerulean one",
+        "triangle",
+        "we",
+        "you"
+      ],
+      "components": [
+        [
+          "it",
+          "s",
+          "a",
+          "triangle",
+          "we",
+          "re",
+          "changing"
+        ],
+        [
+          "can",
+          "make",
+          "orange",
+          "you",
+          "the",
+          "cerulean",
+          "one"
+        ]
+      ],
+      "syntax": "@w1 syntax.nominal head=\"It\"\n@w2 syntax.clause form=declarative verb=\"'s\" subject=$w1 complement=$w3\n@w3 syntax.nominal dependent=\"a\" head=\"triangle\"\n@w4 syntax.nominal head=\"we\"\n@w5 syntax.clause form=declarative auxiliary=\"'re\" verb=\"changing\" subject=$w4\n@w6 syntax.relation from=$w3 to=$w5\n@w7 syntax.clause form=interrogative auxiliary=\"Can\" verb=\"make\" modifier=\"orange\" subject=$w8 complement=$w9\n@w8 syntax.nominal head=\"you\"\n@w9 syntax.nominal dependent=\"the\" dependent=\"cerulean\" head=\"one\""
+    },
+    {
+      "id": "s07",
+      "required": [
+        "blue",
+        "lozenge"
+      ],
+      "kind": "disconnected",
+      "approximate": [],
+      "values": [
+        "I",
+        "Make",
+        "a",
+        "a lozenge",
+        "blue",
+        "changed",
+        "lozenge",
+        "need",
+        "one",
+        "please",
+        "red",
+        "the",
+        "the blue one"
+      ],
+      "components": [
+        [
+          "i",
+          "need",
+          "a",
+          "lozenge",
+          "changed"
+        ],
+        [
+          "make",
+          "red",
+          "please",
+          "the",
+          "blue",
+          "one"
+        ]
+      ],
+      "syntax": "@w1 syntax.nominal head=\"I\"\n@w2 syntax.clause form=declarative verb=\"need\" subject=$w1\n@w3 syntax.nominal dependent=\"a\" head=\"lozenge\"\n@w4 syntax.clause form=nonfinite verb=\"changed\" subject=$w3\n@w5 syntax.relation from=$w2 to=$w4\n@w6 syntax.clause form=imperative verb=\"Make\" modifier=\"red\" discourse=\"please\" complement=$w7\n@w7 syntax.nominal dependent=\"the\" dependent=\"blue\" head=\"one\""
+    },
+    {
+      "id": "s08",
+      "required": [
+        "trigon",
+        "left"
+      ],
+      "kind": "disconnected",
+      "approximate": [],
+      "values": [
+        "On",
+        "There",
+        "a",
+        "a trigon",
+        "a trigon at either",
+        "a trigon at either end",
+        "at",
+        "either",
+        "either end",
+        "end",
+        "is",
+        "left",
+        "make",
+        "one",
+        "purple",
+        "that",
+        "that one",
+        "that one On the",
+        "that one On the left",
+        "the",
+        "the left",
+        "trigon"
+      ],
+      "components": [
+        [
+          "there",
+          "is",
+          "a",
+          "trigon",
+          "at",
+          "either",
+          "end"
+        ],
+        [
+          "on",
+          "the",
+          "left",
+          "make",
+          "purple",
+          "that",
+          "one"
+        ]
+      ],
+      "syntax": "@w1 syntax.nominal head=\"There\"\n@w2 syntax.clause form=declarative verb=\"is\" subject=$w1 complement=$w3\n@w3 syntax.nominal dependent=\"a\" head=\"trigon\"\n@w4 syntax.relation marker=\"at\" from=$w3 to=$w5\n@w5 syntax.nominal dependent=\"either\" head=\"end\"\n@w6 syntax.relation marker=\"On\" from=$w8 to=$w7\n@w7 syntax.nominal dependent=\"the\" head=\"left\"\n@w8 syntax.clause form=imperative verb=\"make\" modifier=\"purple\" complement=$w9\n@w9 syntax.nominal dependent=\"that\" head=\"one\""
+    },
+    {
+      "id": "s09",
+      "required": [
+        "grey",
+        "octangle"
+      ],
+      "kind": "connected",
+      "approximate": [],
+      "values": [
+        "Of",
+        "go",
+        "grey",
+        "needs",
+        "octangle",
+        "only",
+        "only the octangle",
+        "pink",
+        "symbols",
+        "the",
+        "the grey symbols",
+        "to"
+      ],
+      "components": [
+        [
+          "of",
+          "the",
+          "grey",
+          "symbols",
+          "only",
+          "the",
+          "octangle",
+          "needs",
+          "to",
+          "go",
+          "pink"
+        ]
+      ],
+      "syntax": "@x0 syntax.relation marker=\"Of\" from=$x3 to=$x1\n@x1 syntax.nominal dependent=\"the\" dependent=\"grey\" head=\"symbols\"\n@x2 syntax.nominal dependent=\"only\" dependent=\"the\" head=\"octangle\"\n@x3 syntax.clause form=declarative verb=\"needs\" subject=$x2\n@x4 syntax.relation marker=\"to\" from=$x3 to=$x5\n@x5 syntax.clause form=nonfinite verb=\"go\" modifier=\"pink\""
+    },
+    {
+      "id": "o01",
+      "required": [
+        "first-place",
+        "left"
+      ],
+      "kind": "punctuation",
+      "approximate": [
+        "the first place node from the left",
+        "the first place node from the left gold"
+      ],
+      "values": [
+        "For",
+        "first",
+        "from",
+        "gold",
+        "left",
+        "make",
+        "node",
+        "place",
+        "results",
+        "strip",
+        "the",
+        "the first place node",
+        "the first place node For the results",
+        "the first place node For the results strip",
+        "the first place node from the left",
+        "the first place node from the left gold",
+        "the left gold",
+        "the results strip"
+      ],
+      "components": [
+        [
+          "for",
+          "the",
+          "results",
+          "strip",
+          "make",
+          "the",
+          "first",
+          "place",
+          "node",
+          "from",
+          "the",
+          "left",
+          "gold"
+        ]
+      ],
+      "syntax": "@x0 syntax.relation marker=\"For\" from=$x2 to=$x1\n@x1 syntax.nominal dependent=\"the\" dependent=\"results\" head=\"strip\"\n@x2 syntax.clause form=imperative verb=\"make\" complement=$x3\n@x3 syntax.nominal dependent=\"the\" dependent=\"first\" dependent=\"place\" head=\"node\"\n@x4 syntax.relation marker=\"from\" from=$x3 to=$x5\n@x5 syntax.nominal dependent=\"the\" dependent=\"left\" head=\"gold\""
+    },
+    {
+      "id": "o02",
+      "required": [
+        "second-place",
+        "right"
+      ],
+      "kind": "punctuation",
+      "approximate": [
+        "the second place node from the right"
+      ],
+      "values": [
+        "Can",
+        "be",
+        "blue",
+        "from",
+        "node",
+        "place",
+        "right",
+        "second",
+        "the",
+        "the right",
+        "the second place node",
+        "the second place node from the",
+        "the second place node from the right"
+      ],
+      "components": [
+        [
+          "can",
+          "be",
+          "blue",
+          "the",
+          "second",
+          "place",
+          "node",
+          "from",
+          "the",
+          "right"
+        ]
+      ],
+      "syntax": "@x0 syntax.clause form=interrogative auxiliary=\"Can\" verb=\"be\" modifier=\"blue\" subject=$x1\n@x1 syntax.nominal dependent=\"the\" dependent=\"second\" dependent=\"place\" head=\"node\"\n@x2 syntax.relation marker=\"from\" from=$x1 to=$x3\n@x3 syntax.nominal dependent=\"the\" head=\"right\""
+    },
+    {
+      "id": "o03",
+      "required": [
+        "third-place",
+        "left"
+      ],
+      "kind": "connected",
+      "approximate": [],
+      "values": [
+        "Please",
+        "from",
+        "green",
+        "left",
+        "one",
+        "one from the left",
+        "one from the left green",
+        "place",
+        "the",
+        "the left green",
+        "the third place",
+        "third",
+        "turn"
+      ],
+      "components": [
+        [
+          "please",
+          "turn",
+          "the",
+          "third",
+          "place",
+          "one",
+          "from",
+          "the",
+          "left",
+          "green"
+        ]
+      ],
+      "syntax": "@x0 syntax.clause form=imperative discourse=\"Please\" verb=\"turn\" complement=$x1\n@x1 syntax.nominal dependent=\"the\" dependent=\"third\" head=\"place\"\n@x3 syntax.nominal head=\"one\"\n@x4 syntax.relation marker=\"from\" from=$x3 to=$x5\n@x5 syntax.nominal dependent=\"the\" dependent=\"left\" head=\"green\"\n@x2 syntax.relation from=$x1 to=$x3"
+    },
+    {
+      "id": "o05",
+      "required": [
+        "rearmost",
+        "left"
+      ],
+      "kind": "connected",
+      "approximate": [],
+      "values": [
+        "Counting",
+        "could",
+        "from",
+        "left",
+        "make",
+        "one",
+        "rearmost",
+        "red",
+        "the",
+        "the left",
+        "the rearmost one",
+        "you"
+      ],
+      "components": [
+        [
+          "counting",
+          "from",
+          "the",
+          "left",
+          "could",
+          "make",
+          "red",
+          "you",
+          "the",
+          "rearmost",
+          "one"
+        ]
+      ],
+      "syntax": "@x1 syntax.clause form=nonfinite verb=\"Counting\"\n@x2 syntax.relation marker=\"from\" from=$x1 to=$x3\n@x3 syntax.nominal dependent=\"the\" head=\"left\"\n@x4 syntax.clause form=interrogative auxiliary=\"could\" verb=\"make\" modifier=\"red\" subject=$x5 complement=$x6\n@x5 syntax.nominal head=\"you\"\n@x6 syntax.nominal dependent=\"the\" dependent=\"rearmost\" head=\"one\"\n@x0 syntax.relation from=$x4 to=$x1"
+    },
+    {
+      "id": "o06",
+      "required": [
+        "first-place",
+        "star",
+        "right"
+      ],
+      "kind": "punctuation",
+      "approximate": [
+        "the first place star from the right"
+      ],
+      "values": [
+        "Can",
+        "a",
+        "a blue outline",
+        "a blue outline from the",
+        "a blue outline from the right",
+        "blue",
+        "first",
+        "from",
+        "give",
+        "outline",
+        "place",
+        "right",
+        "star",
+        "the",
+        "the first place star",
+        "the first place star from the",
+        "the first place star from the right",
+        "the right",
+        "you"
+      ],
+      "components": [
+        [
+          "can",
+          "give",
+          "you",
+          "the",
+          "first",
+          "place",
+          "star",
+          "from",
+          "the",
+          "right",
+          "a",
+          "blue",
+          "outline"
+        ]
+      ],
+      "syntax": "@x0 syntax.clause form=interrogative auxiliary=\"Can\" verb=\"give\" subject=$x1 complement=$x2 complement=$x5\n@x1 syntax.nominal head=\"you\"\n@x2 syntax.nominal dependent=\"the\" dependent=\"first\" dependent=\"place\" head=\"star\"\n@x3 syntax.relation marker=\"from\" from=$x0 to=$x4\n@x4 syntax.nominal dependent=\"the\" head=\"right\"\n@x5 syntax.nominal dependent=\"a\" dependent=\"blue\" head=\"outline\""
+    },
+    {
+      "id": "o07",
+      "required": [
+        "second-place",
+        "blue",
+        "left"
+      ],
+      "kind": "punctuation",
+      "approximate": [
+        "the second place blue node from the left"
+      ],
+      "values": [
+        "Put",
+        "blue",
+        "from",
+        "in",
+        "left",
+        "node",
+        "place",
+        "purple",
+        "second",
+        "the",
+        "the left",
+        "the second place blue node",
+        "the second place blue node from the",
+        "the second place blue node from the left",
+        "the second place blue node in purple"
+      ],
+      "components": [
+        [
+          "put",
+          "the",
+          "second",
+          "place",
+          "blue",
+          "node",
+          "from",
+          "the",
+          "left",
+          "in",
+          "purple"
+        ]
+      ],
+      "syntax": "@x0 syntax.clause form=imperative verb=\"Put\" complement=$x1\n@x1 syntax.nominal dependent=\"the\" dependent=\"second\" dependent=\"place\" dependent=\"blue\" head=\"node\"\n@x2 syntax.relation marker=\"from\" from=$x0 to=$x3\n@x3 syntax.nominal dependent=\"the\" head=\"left\"\n@x4 syntax.relation marker=\"in\" from=$x0 to=$x5\n@x5 syntax.nominal head=\"purple\""
+    },
+    {
+      "id": "o08",
+      "required": [
+        "third-place",
+        "circle",
+        "right"
+      ],
+      "kind": "punctuation",
+      "approximate": [
+        "the third place circle from the right"
+      ],
+      "values": [
+        "Give",
+        "a",
+        "a yellow outline",
+        "a yellow outline from the",
+        "a yellow outline from the right",
+        "circle",
+        "from",
+        "outline",
+        "place",
+        "right",
+        "the",
+        "the right",
+        "the third place circle",
+        "the third place circle from the",
+        "the third place circle from the right",
+        "third",
+        "this",
+        "this time",
+        "this time from the",
+        "this time from the right",
+        "time",
+        "yellow"
+      ],
+      "components": [
+        [
+          "give",
+          "the",
+          "third",
+          "place",
+          "circle",
+          "from",
+          "the",
+          "right",
+          "a",
+          "yellow",
+          "outline",
+          "this",
+          "time"
+        ]
+      ],
+      "syntax": "@x0 syntax.clause form=imperative verb=\"Give\" complement=$x1 complement=$x4 complement=$x5\n@x1 syntax.nominal dependent=\"the\" dependent=\"third\" dependent=\"place\" head=\"circle\"\n@x2 syntax.relation marker=\"from\" from=$x0 to=$x3\n@x3 syntax.nominal dependent=\"the\" head=\"right\"\n@x4 syntax.nominal dependent=\"a\" dependent=\"yellow\" head=\"outline\"\n@x5 syntax.nominal dependent=\"this\" head=\"time\""
+    },
+    {
+      "id": "o09",
+      "required": [
+        "second-place",
+        "right"
+      ],
+      "kind": "disconnected",
+      "approximate": [],
+      "values": [
+        "Could",
+        "Read",
+        "finishers",
+        "from",
+        "gold",
+        "have",
+        "in",
+        "one",
+        "one in gold",
+        "place",
+        "right",
+        "second",
+        "the",
+        "the finishers",
+        "the finishers from the",
+        "the finishers from the right",
+        "the right",
+        "the second place",
+        "we"
+      ],
+      "components": [
+        [
+          "read",
+          "the",
+          "finishers",
+          "from",
+          "the",
+          "right"
+        ],
+        [
+          "could",
+          "have",
+          "we",
+          "the",
+          "second",
+          "place",
+          "one",
+          "in",
+          "gold"
+        ]
+      ],
+      "syntax": "@w1 syntax.clause form=imperative verb=\"Read\" complement=$w2\n@w2 syntax.nominal dependent=\"the\" head=\"finishers\"\n@w3 syntax.relation marker=\"from\" from=$w2 to=$w4\n@w4 syntax.nominal dependent=\"the\" head=\"right\"\n@w5 syntax.clause form=interrogative auxiliary=\"Could\" verb=\"have\" subject=$w6 complement=$w7 complement=$w8\n@w6 syntax.nominal head=\"we\"\n@w7 syntax.nominal dependent=\"the\" dependent=\"second\" head=\"place\"\n@w8 syntax.nominal head=\"one\"\n@w9 syntax.relation marker=\"in\" from=$w8 to=$w10\n@w10 syntax.nominal head=\"gold\""
+    },
+    {
+      "id": "o10",
+      "required": [
+        "foremost",
+        "left"
+      ],
+      "kind": "disconnected",
+      "approximate": [],
+      "values": [
+        "'d",
+        "I",
+        "The",
+        "The queue",
+        "be",
+        "foremost",
+        "left",
+        "like",
+        "on",
+        "one",
+        "pink",
+        "queue",
+        "starts",
+        "the",
+        "the foremost one",
+        "the left",
+        "to"
+      ],
+      "components": [
+        [
+          "the",
+          "queue",
+          "starts",
+          "on",
+          "the",
+          "left"
+        ],
+        [
+          "i",
+          "d",
+          "like",
+          "the",
+          "foremost",
+          "one",
+          "to",
+          "be",
+          "pink"
+        ]
+      ],
+      "syntax": "@w1 syntax.nominal dependent=\"The\" head=\"queue\"\n@w2 syntax.clause form=declarative verb=\"starts\" subject=$w1\n@w3 syntax.relation marker=\"on\" from=$w2 to=$w4\n@w4 syntax.nominal dependent=\"the\" head=\"left\"\n@w5 syntax.nominal head=\"I\"\n@w6 syntax.clause form=declarative auxiliary=\"'d\" verb=\"like\" subject=$w5\n@w7 syntax.nominal dependent=\"the\" dependent=\"foremost\" head=\"one\"\n@w8 syntax.relation marker=\"to\" from=$w6 to=$w9\n@w9 syntax.clause form=nonfinite verb=\"be\" modifier=\"pink\" subject=$w7"
+    },
+    {
+      "id": "o11",
+      "required": [
+        "rearmost",
+        "right"
+      ],
+      "kind": "disconnected",
+      "approximate": [],
+      "values": [
+        "Can",
+        "The",
+        "The convoy heads",
+        "The convoy heads to the",
+        "The convoy heads to the right",
+        "convoy",
+        "heads",
+        "make",
+        "one",
+        "orange",
+        "rearmost",
+        "right",
+        "the",
+        "the rearmost one",
+        "the right",
+        "to",
+        "you"
+      ],
+      "components": [
+        [
+          "the",
+          "convoy",
+          "heads",
+          "to",
+          "the",
+          "right"
+        ],
+        [
+          "can",
+          "make",
+          "orange",
+          "you",
+          "the",
+          "rearmost",
+          "one"
+        ]
+      ],
+      "syntax": "@w1 syntax.nominal dependent=\"The\" dependent=\"convoy\" head=\"heads\"\n@w2 syntax.relation marker=\"to\" from=$w1 to=$w3\n@w3 syntax.nominal dependent=\"the\" head=\"right\"\n@w4 syntax.clause form=fragment complement=$w1\n@w5 syntax.clause form=interrogative auxiliary=\"Can\" verb=\"make\" modifier=\"orange\" subject=$w6 complement=$w7\n@w6 syntax.nominal head=\"you\"\n@w7 syntax.nominal dependent=\"the\" dependent=\"rearmost\" head=\"one\""
+    },
+    {
+      "id": "o12",
+      "required": [
+        "second-place",
+        "left"
+      ],
+      "kind": "punctuation",
+      "approximate": [
+        "the second place node from the left",
+        "the second place node from the left blue"
+      ],
+      "values": [
+        "Could",
+        "blue",
+        "from",
+        "left",
+        "node",
+        "place",
+        "second",
+        "the",
+        "the left blue",
+        "the second place node",
+        "the second place node from the left",
+        "the second place node from the left blue",
+        "turn",
+        "you"
+      ],
+      "components": [
+        [
+          "could",
+          "turn",
+          "you",
+          "the",
+          "second",
+          "place",
+          "node",
+          "from",
+          "the",
+          "left",
+          "blue"
+        ]
+      ],
+      "syntax": "@x0 syntax.clause form=interrogative auxiliary=\"Could\" verb=\"turn\" subject=$x1 complement=$x2\n@x1 syntax.nominal head=\"you\"\n@x2 syntax.nominal dependent=\"the\" dependent=\"second\" dependent=\"place\" head=\"node\"\n@x3 syntax.relation marker=\"from\" from=$x0 to=$x4\n@x4 syntax.nominal dependent=\"the\" dependent=\"left\" head=\"blue\""
+    },
+    {
+      "id": "o13",
+      "required": [
+        "first-place",
+        "right"
+      ],
+      "kind": "punctuation",
+      "approximate": [
+        "the first place node from the right"
+      ],
+      "values": [
+        "Mark",
+        "first",
+        "from",
+        "in",
+        "node",
+        "pink",
+        "place",
+        "please",
+        "right",
+        "the",
+        "the first place node",
+        "the first place node from the",
+        "the first place node from the right",
+        "the first place node in pink",
+        "the right"
+      ],
+      "components": [
+        [
+          "mark",
+          "please",
+          "the",
+          "first",
+          "place",
+          "node",
+          "from",
+          "the",
+          "right",
+          "in",
+          "pink"
+        ]
+      ],
+      "syntax": "@x0 syntax.clause form=imperative verb=\"Mark\" discourse=\"please\" complement=$x1\n@x1 syntax.nominal dependent=\"the\" dependent=\"first\" dependent=\"place\" head=\"node\"\n@x2 syntax.relation marker=\"from\" from=$x1 to=$x3\n@x3 syntax.nominal dependent=\"the\" head=\"right\"\n@x4 syntax.relation marker=\"in\" from=$x0 to=$x5\n@x5 syntax.nominal head=\"pink\""
+    },
+    {
+      "id": "o14",
+      "required": [
+        "third-place",
+        "star",
+        "left"
+      ],
+      "kind": "punctuation",
+      "approximate": [
+        "The third place star from the left"
+      ],
+      "values": [
+        "The",
+        "The third place star",
+        "The third place star from the",
+        "The third place star from the left",
+        "be",
+        "from",
+        "left",
+        "place",
+        "should",
+        "star",
+        "teal",
+        "the",
+        "the left",
+        "third"
+      ],
+      "components": [
+        [
+          "the",
+          "third",
+          "place",
+          "star",
+          "from",
+          "the",
+          "left",
+          "should",
+          "be",
+          "teal"
+        ]
+      ],
+      "syntax": "@x0 syntax.nominal dependent=\"The\" dependent=\"third\" dependent=\"place\" head=\"star\"\n@x1 syntax.relation marker=\"from\" from=$x0 to=$x2\n@x2 syntax.nominal dependent=\"the\" head=\"left\"\n@x3 syntax.clause form=declarative auxiliary=\"should\" verb=\"be\" modifier=\"teal\" subject=$x0"
+    },
+    {
+      "id": "o15",
+      "required": [
+        "second-place",
+        "red",
+        "right"
+      ],
+      "kind": "punctuation",
+      "approximate": [
+        "the second place red node from the right"
+      ],
+      "values": [
+        "Could",
+        "change",
+        "from",
+        "node",
+        "place",
+        "purple",
+        "red",
+        "right",
+        "second",
+        "the",
+        "the right",
+        "the second place red node",
+        "the second place red node from the",
+        "the second place red node from the right",
+        "the second place red node to purple",
+        "to",
+        "we"
+      ],
+      "components": [
+        [
+          "could",
+          "change",
+          "we",
+          "the",
+          "second",
+          "place",
+          "red",
+          "node",
+          "from",
+          "the",
+          "right",
+          "to",
+          "purple"
+        ]
+      ],
+      "syntax": "@x0 syntax.clause form=interrogative auxiliary=\"Could\" verb=\"change\" subject=$x1 complement=$x2\n@x1 syntax.nominal head=\"we\"\n@x2 syntax.nominal dependent=\"the\" dependent=\"second\" dependent=\"place\" dependent=\"red\" head=\"node\"\n@x3 syntax.relation marker=\"from\" from=$x0 to=$x4\n@x4 syntax.nominal dependent=\"the\" head=\"right\"\n@x5 syntax.relation marker=\"to\" from=$x0 to=$x6\n@x6 syntax.nominal head=\"purple\""
+    },
+    {
+      "id": "o16",
+      "required": [
+        "third-place",
+        "square",
+        "left"
+      ],
+      "kind": "disconnected",
+      "approximate": [],
+      "values": [
+        "From",
+        "Please",
+        "brown",
+        "count",
+        "left",
+        "make",
+        "only",
+        "only the squares",
+        "only the squares From the",
+        "only the squares From the left",
+        "place",
+        "square",
+        "squares",
+        "the",
+        "the left",
+        "the third place square",
+        "third"
+      ],
+      "components": [
+        [
+          "from",
+          "the",
+          "left",
+          "count",
+          "only",
+          "the",
+          "squares"
+        ],
+        [
+          "please",
+          "make",
+          "brown",
+          "the",
+          "third",
+          "place",
+          "square"
+        ]
+      ],
+      "syntax": "@w1 syntax.relation marker=\"From\" from=$w3 to=$w2\n@w2 syntax.nominal dependent=\"the\" head=\"left\"\n@w3 syntax.clause form=imperative verb=\"count\" complement=$w4\n@w4 syntax.nominal dependent=\"only\" dependent=\"the\" head=\"squares\"\n@w5 syntax.clause form=imperative discourse=\"Please\" verb=\"make\" modifier=\"brown\" complement=$w6\n@w6 syntax.nominal dependent=\"the\" dependent=\"third\" dependent=\"place\" head=\"square\""
+    },
+    {
+      "id": "k04",
+      "required": [
+        "navy-blue",
+        "circle"
+      ],
+      "kind": "punctuation",
+      "approximate": [
+        "the navy blue circle"
+      ],
+      "values": [
+        "Could",
+        "be",
+        "blue",
+        "circle",
+        "instead",
+        "navy",
+        "purple",
+        "the",
+        "the navy blue circle"
+      ],
+      "components": [
+        [
+          "could",
+          "be",
+          "purple",
+          "instead",
+          "the",
+          "navy",
+          "blue",
+          "circle"
+        ]
+      ],
+      "syntax": "@x0 syntax.clause form=interrogative auxiliary=\"Could\" verb=\"be\" modifier=\"purple\" modifier=\"instead\" subject=$x1\n@x1 syntax.nominal dependent=\"the\" dependent=\"navy\" dependent=\"blue\" head=\"circle\""
+    }
+  ]
+}

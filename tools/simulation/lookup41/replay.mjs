@@ -26,7 +26,19 @@ const root=join(dataset,'datasets/common/simulation/batches/lookup41')
 const data=gunzipSync(readFileSync(join(root,source+'.jsonl.gz'))).toString()
 const rows=data.trimEnd().split('\n').map(JSON.parse)
 const prompts=new Map()
-if(variation==='opus'){
+if(variation==='free45'){
+  const body=readFileSync(join(root,'free45/training.jsonl'),'utf8')
+  assert.equal(digest(body),'f2bde5e847a0bf5a495c778808393e99c513b3527cfb99b9b5e35071f52f9bb9')
+  const origins=new Map(rows.map(row=>[row.id,row]))
+  for(const item of body.trimEnd().split('\n').map(JSON.parse)){
+    if(item.source!==source)continue
+    const row=origins.get(item.origin)
+    assert.equal(row.parent,item.parent)
+    assert.equal(item.writer,'codex-agent')
+    assert(!prompts.has(item.origin))
+    prompts.set(item.origin,item.say)
+  }
+}else if(variation==='opus'){
   const campaign=(source==='plans'?'lookup':source)+'author41'
   const folder='subscription/'+campaign+'/'
   const inputs=load(folder+'inputs.jsonl')
@@ -105,15 +117,16 @@ async function replay(row,record){
 }
 let count=0,ok=0
 const writer=variation==='opus'?'claude-code-opus':'codex-grammar'
-const variants=variation==='opus'?['opus']:variation.split('-').map(Number)
+const variants=prompts.size?[variation]:variation==='opus'?['opus']:variation.split('-').map(Number)
 try{
   for(let i=lane;i<rows.length;i+=lanes){
     const row=rows[i]
     assert.equal(row.split,'train')
-    const phrases=source==='controls'?[row.say]:variation==='opus'?null:utterances(row)
+    if(variation==='free45'&&!prompts.has(row.id))continue
+    const phrases=variation==='free45'?null:source==='controls'?[row.say]:variation==='opus'?null:utterances(row)
     for(const v of variants){
       const say=phrases?phrases[v]:prompts.get(row.id)
-      const rec={id:row.id+'-v'+v,origin:row.id,parent:row.parent,writer:row.writer??writer,say,readerHash,accepted:false}
+      const rec={id:row.id+'-v'+v,origin:row.id,parent:row.parent,writer:variation==='free45'?'codex-agent':row.writer??writer,say,readerHash,accepted:false}
       try{
         if(!say)throw Error('no utterance')
         await replay(row,rec)

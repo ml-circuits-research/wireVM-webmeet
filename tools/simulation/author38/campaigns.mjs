@@ -1,4 +1,7 @@
 export const jobs={
+  control45:['controlauthor45','lookup41'],
+  variation45:['variationauthor45','lookup41'],
+  close45:['closeauthor45','lookup41'],
   lookup:['lookupauthor41','lookup41'],
   compound:['compoundauthor41','lookup41'],
   relative:['relativeauthor41','lookup41'],

@@ -1,0 +1,316 @@
+{
+  "stage": "authored",
+  "sources": {
+    "exchanges-v1": {
+      "source": "exchanges-v1/input4",
+      "trace": "a00caed6645efc229b9c2a85816781cbd273c312f8253416113ec374ed5aba33",
+      "excludedPrefix": 0,
+      "rows": 9822
+    },
+    "stories35/scene": {
+      "source": "stories35/scene/input4",
+      "trace": "b4c09749ab2228e79f360df3794c7e46305981f37aa1f974d985ce7f25ad88bf",
+      "excludedPrefix": 0,
+      "rows": 2488
+    },
+    "mass38/name39-balanced": {
+      "source": "mass38/name39-balanced/input4",
+      "trace": "b01d8893ae083ba74486f5580803e01ccbcc9fdc246e8698c2e9af318527445e",
+      "excludedPrefix": 0,
+      "rows": 3309
+    },
+    "mass38/drawPlans38": {
+      "source": "mass38/drawPlans38/input4",
+      "trace": "3e46b51d2c7b65aa7b0fe5b98ae59a6af60e06409b00e09afa0bf9f35f00c0bf",
+      "excludedPrefix": 0,
+      "rows": 2361
+    },
+    "mass38/factsPlans38": {
+      "source": "mass38/factsPlans38/input4",
+      "trace": "b761a6e5bf2e4ad19f0b2627fa8368a7eceb49ba97271650427d1003d03d24ae",
+      "excludedPrefix": 0,
+      "rows": 328
+    },
+    "conversationPlans38/knowledge": {
+      "source": "conversationPlans38/knowledge/input4",
+      "trace": "5f9656f1bcd67eca720e22400ecbd5c8293c36a4cd79deac8a49941f4ff35ebb",
+      "excludedPrefix": 0,
+      "rows": 118
+    },
+    "conversationPlans38/observeFast": {
+      "source": "conversationPlans38/observeFast/input4",
+      "trace": "10b179aef5db5626a6e430982c38a655c9650e935f18d2fb0f14e43e0724a949",
+      "excludedPrefix": 0,
+      "rows": 1989
+    },
+    "conversationPlans38/infer": {
+      "source": "conversationPlans38/infer/input4",
+      "trace": "45eb1da93a076d1b2ec3663c943d209bdfa711d4866a96bfea70c89427f97d59",
+      "excludedPrefix": 0,
+      "rows": 2118
+    },
+    "conversationPlans38/flows": {
+      "source": "conversationPlans38/flows/input4",
+      "trace": "d36d2a148c38630e4c2d7d13227a7e1c65fc91c3a3b1e199eee979d71357ee8a",
+      "excludedPrefix": 0,
+      "rows": 216
+    },
+    "conversationPlans38/supplement": {
+      "source": "conversationPlans38/supplement/input4",
+      "trace": "dee61eb23f0ecccb6c7918aaaf2a8eb952db013b9c6e41f123c30bafd4e999ec",
+      "excludedPrefix": 0,
+      "rows": 140
+    },
+    "mass38/drawFill39": {
+      "source": "mass38/drawFill39/input4",
+      "trace": "1f3ea33cd15f97f1edc672cf3000cbc15aa3d4fca1941b7a5c34e727e3668e7a",
+      "excludedPrefix": 0,
+      "rows": 116
+    },
+    "mass38/drawSchema39": {
+      "source": "mass38/drawSchema39/input4",
+      "trace": "94333bd7077a8f933f0630fa7f1b68063638edeb342ef589344f9de117356ca6",
+      "excludedPrefix": 0,
+      "rows": 117
+    },
+    "mass38/name39-fresh": {
+      "source": "mass38/name39-fresh/input4",
+      "trace": "5189ff554c2b27ab94750cd3aef758ff93098c01441df4a9a86baf8c718fd449",
+      "excludedPrefix": 0,
+      "rows": 2195
+    },
+    "mass38/pairs39-revision": {
+      "source": "mass38/pairs39-revision/input4",
+      "trace": "35d190ce6a284c86bb2c8e4e5bab9d50584a55d63ac061e305149ea1fcc7252a",
+      "excludedPrefix": 0,
+      "rows": 40
+    },
+    "mass38/pairs39-00": {
+      "source": "mass38/pairs39-00/input4",
+      "trace": "65a20a1311e53afd025b9e444a3229fad4257d98ddb7f69d19de58d7fe3d931d",
+      "excludedPrefix": 0,
+      "rows": 2018
+    },
+    "mass38/pairs39-01": {
+      "source": "mass38/pairs39-01/input4",
+      "trace": "474acf0abf0520ed93ff6f50fc805cd6248fe7995421c80e985fb3380a497061",
+      "excludedPrefix": 0,
+      "rows": 2017
+    },
+    "mass38/pairs39-02": {
+      "source": "mass38/pairs39-02/input4",
+      "trace": "a721e4276dec09ce87c1dd65298b7f602040b39a24028c5b2bd3a7ce5f108348",
+      "excludedPrefix": 0,
+      "rows": 2019
+    },
+    "mass38/pairs39-03": {
+      "source": "mass38/pairs39-03/input4",
+      "trace": "b4d16dd455f3827b2ae47372f1ae786d53836d1f18409f8834a869c0036571c5",
+      "excludedPrefix": 0,
+      "rows": 2019
+    },
+    "mass38/pairs39-04": {
+      "source": "mass38/pairs39-04/input4",
+      "trace": "6fa713e36f1be42a5425d4cbfa6fad3dc3735869eb2d41eab95c4453ec48eeb4",
+      "excludedPrefix": 0,
+      "rows": 2021
+    },
+    "mass38/pairs39-05": {
+      "source": "mass38/pairs39-05/input4",
+      "trace": "de56047a47ab96d4a62db7eb6af021811c6561f101fd2ea060f82b7ad3c25645",
+      "excludedPrefix": 0,
+      "rows": 2021
+    },
+    "mass38/pairs39-06": {
+      "source": "mass38/pairs39-06/input4",
+      "trace": "41ab86d25603e43adb7721a73e13988b723deae30479e549389d4ccadabe7c18",
+      "excludedPrefix": 0,
+      "rows": 2021
+    },
+    "mass38/pairs39-07": {
+      "source": "mass38/pairs39-07/input4",
+      "trace": "e1d43bcd7f19fd95e0d20e099b9539c945cc9a24d5c78a1e578743af0cf767fe",
+      "excludedPrefix": 0,
+      "rows": 2018
+    },
+    "conversationPlans38/multi": {
+      "source": "conversationPlans38/multi/input4",
+      "trace": "9df0525e94138f0fdf048602bb096603a0d91caec9b045a3f1c9b936dde213ae",
+      "excludedPrefix": 0,
+      "rows": 1826
+    },
+    "conversationPlans38/multiFill": {
+      "source": "conversationPlans38/multiFill/input4",
+      "trace": "527bd4a2fbc7062420a4fb31c4d66663f2d155b8a1e7afacce908ae0f1dd3695",
+      "excludedPrefix": 0,
+      "rows": 125
+    },
+    "conversationPlans38/multiShort": {
+      "source": "conversationPlans38/multiShort/input4",
+      "trace": "33d2307ae46961f60eb89739ed4c12f3959a7bafb3d33e9dab0affda67f48757",
+      "excludedPrefix": 0,
+      "rows": 20
+    },
+    "conversationPlans38/returns": {
+      "source": "conversationPlans38/returns/input4",
+      "trace": "3517e556bd4100f4dd37937e87c47c144b385b99ebea1034b61809b6b2ad7c21",
+      "excludedPrefix": 0,
+      "rows": 1588
+    },
+    "conversationPlans38/neutral": {
+      "source": "conversationPlans38/neutral/input4",
+      "trace": "f4e69082c4b971167c595c157c7855e876be83bfe44cc4cac95cbda26fb12fb8",
+      "excludedPrefix": 0,
+      "rows": 1720
+    },
+    "conversationPlans38/refusal": {
+      "source": "conversationPlans38/refusal/input4",
+      "trace": "8e91d370ab569285b1070b28cce92c2dce90cd608cfd8690dcab3f829a16e8ce",
+      "excludedPrefix": 0,
+      "rows": 432
+    },
+    "mass38/rename39": {
+      "source": "mass38/rename39/input4",
+      "trace": "5aeb0bd45d7f1aed911bea3d8c30e223856e61ee7ff7e713ce5baa545fcfb3d1",
+      "excludedPrefix": 0,
+      "rows": 659
+    },
+    "interrupted39": {
+      "source": "interrupted39/input4",
+      "trace": "45404802ab173305895fad91a1e4ff526d6126f7bcce2020f05503f76cec5f03",
+      "excludedPrefix": 0,
+      "rows": 4270
+    },
+    "mass38/lookup41-authored": {
+      "source": "mass38/lookup41-authored/input4",
+      "trace": "48c1306945bc1ae88cd02a03d769aa30c3efbc9aa681e35e10c59c1651a51b64",
+      "excludedPrefix": 0,
+      "rows": 9360
+    },
+    "clutter/requests.jsonl": "9ca48d7ce1d48db94ae1842e7f5c8cf251303af142f4ee91dd75ec79e8b4be40",
+    "stories35/proof.jsonl": "fe79aefc2338ef6d616c4a8f75aabfa7f90d24399dd4dbda0441b1aeed84e2a5",
+    "stories35/goals.jsonl": "9d6dc865463fbbf934d799b93ce5bd3e357340f302ce4e6e9c90884b9f94617e"
+  },
+  "rows": {
+    "exchanges-v1": 9822,
+    "stories35/scene": 2488,
+    "mass38/name39-balanced": 3309,
+    "mass38/drawPlans38": 2361,
+    "mass38/factsPlans38": 328,
+    "conversationPlans38/knowledge": 118,
+    "conversationPlans38/observeFast": 1989,
+    "conversationPlans38/infer": 2118,
+    "conversationPlans38/flows": 216,
+    "conversationPlans38/supplement": 140,
+    "mass38/drawFill39": 116,
+    "mass38/drawSchema39": 117,
+    "mass38/name39-fresh": 2195,
+    "mass38/pairs39-revision": 40,
+    "mass38/pairs39-00": 2018,
+    "mass38/pairs39-01": 2017,
+    "mass38/pairs39-02": 2019,
+    "mass38/pairs39-03": 2019,
+    "mass38/pairs39-04": 2021,
+    "mass38/pairs39-05": 2021,
+    "mass38/pairs39-06": 2021,
+    "mass38/pairs39-07": 2018,
+    "conversationPlans38/multi": 1826,
+    "conversationPlans38/multiFill": 125,
+    "conversationPlans38/multiShort": 20,
+    "conversationPlans38/returns": 1588,
+    "conversationPlans38/neutral": 1720,
+    "conversationPlans38/refusal": 432,
+    "mass38/rename39": 659,
+    "interrupted39": 4270,
+    "mass38/lookup41-authored": 9360,
+    "short300": 300,
+    "stories84": 84
+  },
+  "coverage": {
+    "single": {
+      "total": 97,
+      "covered": 80,
+      "exchanges-v1": 69,
+      "stories35/scene": 5,
+      "mass38/name39-balanced": 6,
+      "mass38/drawPlans38": 57,
+      "mass38/factsPlans38": 16,
+      "conversationPlans38/knowledge": 2,
+      "conversationPlans38/observeFast": 3,
+      "conversationPlans38/infer": 3,
+      "conversationPlans38/flows": 12,
+      "conversationPlans38/supplement": 3,
+      "mass38/drawFill39": 15,
+      "mass38/drawSchema39": 1,
+      "mass38/name39-fresh": 5,
+      "mass38/pairs39-revision": 6,
+      "mass38/pairs39-00": 51,
+      "mass38/pairs39-01": 50,
+      "mass38/pairs39-02": 51,
+      "mass38/pairs39-03": 50,
+      "mass38/pairs39-04": 51,
+      "mass38/pairs39-05": 50,
+      "mass38/pairs39-06": 50,
+      "mass38/pairs39-07": 51,
+      "conversationPlans38/multi": 3,
+      "conversationPlans38/multiFill": 3,
+      "conversationPlans38/multiShort": 3,
+      "conversationPlans38/returns": 5,
+      "conversationPlans38/neutral": 2,
+      "conversationPlans38/refusal": 2,
+      "mass38/rename39": 1,
+      "interrupted39": 3,
+      "mass38/lookup41-authored": 10,
+      "short300": 4,
+      "stories84": 8
+    },
+    "pair": {
+      "total": 10703,
+      "covered": 2276,
+      "exchanges-v1": 56,
+      "stories35/scene": 16,
+      "mass38/name39-balanced": 14,
+      "mass38/drawPlans38": 5,
+      "mass38/factsPlans38": 18,
+      "conversationPlans38/knowledge": 1,
+      "conversationPlans38/observeFast": 2,
+      "conversationPlans38/infer": 2,
+      "conversationPlans38/flows": 8,
+      "conversationPlans38/supplement": 2,
+      "mass38/drawFill39": 0,
+      "mass38/drawSchema39": 0,
+      "mass38/name39-fresh": 5,
+      "mass38/pairs39-revision": 6,
+      "mass38/pairs39-00": 303,
+      "mass38/pairs39-01": 288,
+      "mass38/pairs39-02": 305,
+      "mass38/pairs39-03": 299,
+      "mass38/pairs39-04": 279,
+      "mass38/pairs39-05": 310,
+      "mass38/pairs39-06": 300,
+      "mass38/pairs39-07": 303,
+      "conversationPlans38/multi": 3,
+      "conversationPlans38/multiFill": 3,
+      "conversationPlans38/multiShort": 3,
+      "conversationPlans38/returns": 4,
+      "conversationPlans38/neutral": 1,
+      "conversationPlans38/refusal": 1,
+      "mass38/rename39": 0,
+      "interrupted39": 3,
+      "mass38/lookup41-authored": 18,
+      "short300": 12,
+      "stories84": 40
+    }
+  },
+  "missing": [
+    "tool.dialog-reply",
+    "tool.frame-inverse",
+    "tool.frame-related"
+  ],
+  "restrictions": {
+    "tool.dialog-reply": {
+      "choice": "speech.ack",
+      "source": "user"
+    }
+  }
+}

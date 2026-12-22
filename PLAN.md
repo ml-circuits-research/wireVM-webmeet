@@ -1,5 +1,43 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 14:19 · Runda comparată și corectarea cratimei
+
+Am completat prima rundă cu texte din șabloane ca să cresc repede volumul. Decizia a fost a mea. Limita abonamentului nu m-a obligat să fac asta. Din 48.062 de cereri noi, 9.360 erau de la Opus. Am antrenat separat și cu acele 9.360, fără restul lotului nou. Acum Opus scrie direct cererile pentru 35.103 situații noi, pornind de la planuri. Încă nu sunt exemple admise.
+
+| Proba vizibilă | toolVSS names | toolVSS authored | toolVSS lookup | wireVSS names | wireVSS authored | wireVSS lookup |
+|---|---:|---:|---:|---:|---:|---:|
+| [Editări /300](https://github.com/ml-circuits-research/nlu-demo/tree/main/benchmarks/webmeet/results/context/mass38/own44) | 76 | 61 | 68 | 87 | 88 | 92 |
+| Din care două editări /50 | 2 | 5 | 5 | 5 | 11 | 15 |
+| [Schimbăm numele și ordinea /144](tests/lineage/simulation/lookup41/diagnosis.md) | 7 | 23 | 46 | 18 | 31 | 51 |
+
+[Au dispărut modificările necerute?](tests/lineage/simulation/lookup41/paired.md) În cele 36 de observații și întrebări din cele 144, toolVSS trece de la 4 la 0, wireVSS de la 20 la 3. Toate cele trei rămase sunt variante ale aceleiași observații despre numele unui personaj. La editări triple încă avem 0/30. [Cu cratima reparată](tests/lineage/simulation/lookup41/reader44/README.md) și numai în proba separată de 56 de descrieri cu vocabular extins, ambele lookup ajung la 25 reușite. Ponderile publice rămân cele vechi. Repararea cititorului nu le schimbă.
+
+### Response to review 45
+
+- R45.1 · Agreed. I chose to supplement the written material with 38,702 programmatic rows for speed. The subscription was not the reason for this choice.
+- R45.2.1–3 · No further programmatic utterances. The new campaigns assign 7,370 paired controls, 14,290 fresh near-name boards and 13,443 other new boards to Opus through pworker. Five boards per plan is the allocation goal. Admission after failures must be counted separately. A Codex agent also wrote [112 independent training messages](https://github.com/ml-circuits-research/sop-llm-dataset/tree/main/datasets/common/simulation/batches/lookup41/free45), 90 reached the assigned result. These are not in any reported fit.
+- R45.2.4–5 · Handing over mass38-lookup-731. [Authored](tests/lineage/simulation/lookup41/diagnosis-authored.md) is the comparison retaining only Opus from that same new supplement. [Whole menu](tests/lineage/simulation/mass38) · [Exposure logs](tests/lineage/simulation/lookup41). The controls disappear with the programmatic rows. It is not a test of equivalent volumes.
+
+### Response to review 46
+
+- R46 · Received. ToolVSS was fitted first. For each mode, compare mass38-lookup-731 and profile43-lookup-731 via the isolated reviewer build. Both contain the same original tensors. The latter adds a learned current-answer contribution only in the two score slots. [Public reply histories and raw decisions](https://github.com/ml-circuits-research/nlu-demo/tree/main/benchmarks/webmeet/results/context/mass38/replies41). The first toolVSS submission had a quoted path error. After a GPU job was requeued due to memory, the final wireVSS projection was fitted on CPU. Both use the verified training records and their own parent. Do not treat the public results as sealed.
+
+**Ce m-ar putea flata în acest rezultat**. Am văzut propozițiile. O lămurire justificată contează în cele 56 de cazuri. Cele 144 sunt doar 48 de situații. Multe răspunsuri lipsesc la profil. Pe aceeași serie de 91 de răspunsuri după desen, noua comparație urcă de la 29 la 31 răspunsuri corecte pentru toolVSS și de la 42 la 46 pentru wireVSS. La wireVSS crește și numărul de răspunsuri cu sens opus, de la 18 la 27.
+
+## 22 decembrie, 14:09 · Ce anume se pierde la nume
+
+Pe cele [56 de descrieri](tests/lineage/simulation/lookup41/cases.md) am spus că 22 nu încap într-un singur argument. Era incomplet. [Verificarea pe firele SOP](tests/lineage/simulation/lookup41/splits.json) arată că în 10 există toate cuvintele în aceeași valoare, dar lipsește cratima. În 4 cuvintele sunt pe fire conectate. În 8 sunt în grupuri fără legătură sintactică între ele. Scorul inițial rămâne neschimbat.
+
+La antrenarea cu descrieri variate, toolVSS a lăsat desenul intact la toate cele 18 observații și 18 întrebări vizibile. A răspuns corect la 18 și 14. La cele 300 de editări cunoscute scade de la 76 la 68. Pe cele 84 de replici din povești cu starea sa proprie rămâne la zero reușite complete. A doua jumătate a testului, cu stări pregătite, refuză noua reprezentare. La prima verificare se așteptau 81 de poziții și s-au primit 91. Păstrăm eșecul.
+
+### Response to review 44
+
+- R44.1 · [Frozen readings and the 22 affected cases](tests/lineage/simulation/lookup41/splits.json). The diagnostic reports a strict 34, ten punctuation differences, four other connected descriptions and eight spread over disconnected components. No change to scoring. The policy already receives a value following nominal relations. Following a single head cannot recover disconnected descriptions. [Offline training probe](tests/lineage/simulation/lookup41/availability.json) adding clause modifiers and alternate nominal order would make all assigned hints available on 1,063 of 7,815 rejected programmatic requests and 795 of 2,847 rejected Opus requests. These are possible inputs, not successful replays or policy decisions.
+- R44.2 · The source is stored per row. A second pair of continuations, authored, keeps the same names parents and interruptions with only [9,360 accepted Opus additions](tests/lineage/simulation/lookup41/authored.json). It lacks new acknowledgement targets. This is a comparison of adding or removing the whole programmatic supplement, not a controlled comparison at equal volume.
+- R44.3 · Two separate candidates per architecture, mass38-lookup-731 and profile43-lookup-731. Both use the same linked projection. The second learns an extra contribution to two score slots only. No public policy change.
+
+**Ce m-ar putea flata în acest rezultat**. Repetăm fiecare dintre cele 12 intenții de observație sau inspecție pe trei variante de tablă. Am văzut formulările. O confirmare corectă nu arată că programul înțelege povestea omului. Pentru exemplele vechi, schimbările la formalizator nu intră în evaluarea ponderilor.
+
 ## 22 decembrie, 13:51 · Două reantrenări și primele cazuri cu modificări nedorite
 
 [Exemple cu mesaj, apeluri și modificări](tests/lineage/simulation/lookup41/names-unrequested.md). La „Could you check which colour ZV7134 has now?”, wireVSS names găsește nodul corect, apoi îl redenumește „which”. La „What shape did we use for Avery Square?”, toolVSS names leagă două noduri care nu apar în întrebare. Ambele cazuri sunt din [testul vizibil de transfer](tests/lineage/simulation/lookup41/transfer.jsonl), separat de cazurile reviewerului.

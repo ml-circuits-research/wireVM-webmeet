@@ -1,0 +1,965 @@
+{
+  "reader": "rvss",
+  "version": "vsa2k2hmm-d22seg-e1",
+  "source": "47f557979d1b54e18dfc18b36be87f621957a7ba58efcad45f7bc230b5c6c7ac",
+  "files": {
+    "soplang-nlu.mjs": "ddde3b428b091194184831e08c8bc114fccc3c7b48f0b3c2f07bbb3812999b77",
+    "soplang-nlu-assets.zip": "b6a18e9725970ffa486ee6e0ad4d134ecef7cb278151b287a2fd7181092029a3",
+    "rvss.zip": "23342f01014c631b3e9fc6275711ea44344f70e47f6b5e6bf7aa76facdc66f1c"
+  },
+  "records": [
+    {
+      "context": "ordinal",
+      "form": "second-place",
+      "spelling": "second-place",
+      "text": "Can the second-place node from the right be blue?",
+      "sop": "@x0 syntax.clause form=interrogative auxiliary=\"Can\" verb=\"be\" modifier=\"blue\" subject=$x1\n@x1 syntax.nominal dependent=\"the\" dependent=\"second-place\" head=\"node\"\n@x2 syntax.relation marker=\"from\" from=$x1 to=$x3\n@x3 syntax.nominal dependent=\"the\" head=\"right\"",
+      "literals": [
+        {
+          "kind": "compound",
+          "start": 8,
+          "end": 20,
+          "first": 2,
+          "last": 3,
+          "text": "second-place",
+          "wires": [
+            "x1"
+          ]
+        }
+      ],
+      "values": [
+        "Can",
+        "be",
+        "blue",
+        "from",
+        "node",
+        "right",
+        "second-place",
+        "the",
+        "the right",
+        "the second-place node",
+        "the second-place node from the",
+        "the second-place node from the right"
+      ],
+      "exact": true,
+      "exactWithDelimiters": true
+    },
+    {
+      "context": "ordinal",
+      "form": "second place",
+      "spelling": "second place",
+      "text": "Can the second place node from the right be blue?",
+      "sop": "@x0 syntax.clause form=interrogative auxiliary=\"Can\" verb=\"be\" modifier=\"blue\" subject=$x1\n@x1 syntax.nominal dependent=\"the\" dependent=\"second\" dependent=\"place\" head=\"node\"\n@x2 syntax.relation marker=\"from\" from=$x1 to=$x3\n@x3 syntax.nominal dependent=\"the\" head=\"right\"",
+      "literals": [],
+      "values": [
+        "Can",
+        "be",
+        "blue",
+        "from",
+        "node",
+        "place",
+        "right",
+        "second",
+        "the",
+        "the right",
+        "the second place node",
+        "the second place node from the",
+        "the second place node from the right"
+      ],
+      "exact": false,
+      "exactWithDelimiters": false
+    },
+    {
+      "context": "ordinal",
+      "form": "\"second place\"",
+      "spelling": "second place",
+      "text": "Can the \"second place\" node from the right be blue?",
+      "sop": "@x0 syntax.clause form=interrogative auxiliary=\"Can\" verb=\"node\" subject=$x1\n@x1 syntax.nominal dependent=\"the\" head=\"second place\"\n@x2 syntax.relation marker=\"from\" from=$x0 to=$x3\n@x3 syntax.nominal dependent=\"the\" head=\"right\"\n@x5 syntax.clause form=nonfinite verb=\"be\" modifier=\"blue\"\n@x4 syntax.relation from=$x0 to=$x5",
+      "literals": [
+        {
+          "kind": "quote",
+          "start": 9,
+          "end": 21,
+          "first": 2,
+          "last": 3,
+          "text": "second place",
+          "wires": [
+            "x1"
+          ]
+        }
+      ],
+      "values": [
+        "Can",
+        "be",
+        "blue",
+        "from",
+        "node",
+        "place",
+        "right",
+        "second",
+        "second place",
+        "the",
+        "the right",
+        "the second place"
+      ],
+      "exact": true,
+      "exactWithDelimiters": false
+    },
+    {
+      "context": "ordinal",
+      "form": "\"second-place\"",
+      "spelling": "second-place",
+      "text": "Can the \"second-place\" node from the right be blue?",
+      "sop": "@x0 syntax.clause form=interrogative auxiliary=\"Can\" verb=\"be\" modifier=\"blue\" subject=$x1\n@x1 syntax.nominal dependent=\"the\" dependent=\"second-place\" head=\"node\"\n@x2 syntax.relation marker=\"from\" from=$x1 to=$x3\n@x3 syntax.nominal dependent=\"the\" head=\"right\"",
+      "literals": [
+        {
+          "kind": "quote",
+          "start": 9,
+          "end": 21,
+          "first": 2,
+          "last": 3,
+          "text": "second-place",
+          "wires": [
+            "x1"
+          ]
+        }
+      ],
+      "values": [
+        "Can",
+        "be",
+        "blue",
+        "from",
+        "node",
+        "right",
+        "second-place",
+        "the",
+        "the right",
+        "the second-place node",
+        "the second-place node from the",
+        "the second-place node from the right"
+      ],
+      "exact": true,
+      "exactWithDelimiters": false
+    },
+    {
+      "context": "ordinal",
+      "form": "“second place”",
+      "spelling": "second place",
+      "text": "Can the “second place” node from the right be blue?",
+      "sop": "@x0 syntax.clause form=interrogative auxiliary=\"Can\" verb=\"node\" subject=$x1\n@x1 syntax.nominal dependent=\"the\" head=\"second place\"\n@x2 syntax.relation marker=\"from\" from=$x0 to=$x3\n@x3 syntax.nominal dependent=\"the\" head=\"right\"\n@x5 syntax.clause form=nonfinite verb=\"be\" modifier=\"blue\"\n@x4 syntax.relation from=$x0 to=$x5",
+      "literals": [
+        {
+          "kind": "quote",
+          "start": 9,
+          "end": 21,
+          "first": 2,
+          "last": 3,
+          "text": "second place",
+          "wires": [
+            "x1"
+          ]
+        }
+      ],
+      "values": [
+        "Can",
+        "be",
+        "blue",
+        "from",
+        "node",
+        "place",
+        "right",
+        "second",
+        "second place",
+        "the",
+        "the right",
+        "the second place"
+      ],
+      "exact": true,
+      "exactWithDelimiters": false
+    },
+    {
+      "context": "ordinal",
+      "form": "'second place'",
+      "spelling": "second place",
+      "text": "Can the 'second place' node from the right be blue?",
+      "sop": "@x0 syntax.clause form=interrogative auxiliary=\"Can\" verb=\"node\" subject=$x1\n@x1 syntax.nominal dependent=\"the\" head=\"second place\"\n@x2 syntax.relation marker=\"from\" from=$x0 to=$x3\n@x3 syntax.nominal dependent=\"the\" head=\"right\"\n@x5 syntax.clause form=nonfinite verb=\"be\" modifier=\"blue\"\n@x4 syntax.relation from=$x0 to=$x5",
+      "literals": [
+        {
+          "kind": "quote",
+          "start": 9,
+          "end": 21,
+          "first": 2,
+          "last": 3,
+          "text": "second place",
+          "wires": [
+            "x1"
+          ]
+        }
+      ],
+      "values": [
+        "Can",
+        "be",
+        "blue",
+        "from",
+        "node",
+        "place",
+        "right",
+        "second",
+        "second place",
+        "the",
+        "the right",
+        "the second place"
+      ],
+      "exact": true,
+      "exactWithDelimiters": false
+    },
+    {
+      "context": "ordinal",
+      "form": "second‑place",
+      "spelling": "second‑place",
+      "text": "Can the second‑place node from the right be blue?",
+      "sop": "@x0 syntax.clause form=interrogative auxiliary=\"Can\" verb=\"be\" modifier=\"blue\" subject=$x1\n@x1 syntax.nominal dependent=\"the\" dependent=\"second‑place\" head=\"node\"\n@x2 syntax.relation marker=\"from\" from=$x1 to=$x3\n@x3 syntax.nominal dependent=\"the\" head=\"right\"",
+      "literals": [
+        {
+          "kind": "compound",
+          "start": 8,
+          "end": 20,
+          "first": 2,
+          "last": 4,
+          "text": "second‑place",
+          "wires": [
+            "x1"
+          ]
+        }
+      ],
+      "values": [
+        "Can",
+        "be",
+        "blue",
+        "from",
+        "node",
+        "right",
+        "second‑place",
+        "the",
+        "the right",
+        "the second‑place node",
+        "the second‑place node from the",
+        "the second‑place node from the right"
+      ],
+      "exact": true,
+      "exactWithDelimiters": true
+    },
+    {
+      "context": "ordinal",
+      "form": "sexond-place",
+      "spelling": "sexond-place",
+      "text": "Can the sexond-place node from the right be blue?",
+      "sop": "@x0 syntax.clause form=interrogative auxiliary=\"Can\" verb=\"be\" modifier=\"blue\" subject=$x1\n@x1 syntax.nominal dependent=\"the\" dependent=\"sexond-place\" head=\"node\"\n@x2 syntax.relation marker=\"from\" from=$x1 to=$x3\n@x3 syntax.nominal dependent=\"the\" head=\"right\"",
+      "literals": [
+        {
+          "kind": "compound",
+          "start": 8,
+          "end": 20,
+          "first": 2,
+          "last": 3,
+          "text": "sexond-place",
+          "wires": [
+            "x1"
+          ]
+        }
+      ],
+      "values": [
+        "Can",
+        "be",
+        "blue",
+        "from",
+        "node",
+        "right",
+        "sexond-place",
+        "the",
+        "the right",
+        "the sexond-place node",
+        "the sexond-place node from the",
+        "the sexond-place node from the right"
+      ],
+      "exact": true,
+      "exactWithDelimiters": true
+    },
+    {
+      "context": "name",
+      "form": "second-place",
+      "spelling": "second-place",
+      "text": "Make second-place blue.",
+      "sop": "@x0 syntax.clause form=imperative verb=\"Make\" modifier=\"blue\" complement=$x1\n@x1 syntax.nominal head=\"second-place\"",
+      "literals": [
+        {
+          "kind": "compound",
+          "start": 5,
+          "end": 17,
+          "first": 1,
+          "last": 2,
+          "text": "second-place",
+          "wires": [
+            "x1"
+          ]
+        }
+      ],
+      "values": [
+        "Make",
+        "blue",
+        "second-place"
+      ],
+      "exact": true,
+      "exactWithDelimiters": true
+    },
+    {
+      "context": "name",
+      "form": "second place",
+      "spelling": "second place",
+      "text": "Make second place blue.",
+      "sop": "@x0 syntax.clause form=imperative verb=\"Make\" modifier=\"blue\" complement=$x1\n@x1 syntax.nominal dependent=\"second\" head=\"place\"",
+      "literals": [],
+      "values": [
+        "Make",
+        "blue",
+        "place",
+        "second",
+        "second place"
+      ],
+      "exact": true,
+      "exactWithDelimiters": true
+    },
+    {
+      "context": "name",
+      "form": "\"second place\"",
+      "spelling": "second place",
+      "text": "Make \"second place\" blue.",
+      "sop": "@x0 syntax.clause form=imperative verb=\"Make\" modifier=\"blue\" complement=$x1\n@x1 syntax.nominal head=\"second place\"",
+      "literals": [
+        {
+          "kind": "quote",
+          "start": 6,
+          "end": 18,
+          "first": 1,
+          "last": 2,
+          "text": "second place",
+          "wires": [
+            "x1"
+          ]
+        }
+      ],
+      "values": [
+        "Make",
+        "blue",
+        "place",
+        "second",
+        "second place"
+      ],
+      "exact": true,
+      "exactWithDelimiters": false
+    },
+    {
+      "context": "name",
+      "form": "\"second-place\"",
+      "spelling": "second-place",
+      "text": "Make \"second-place\" blue.",
+      "sop": "@x0 syntax.clause form=imperative verb=\"Make\" modifier=\"blue\" complement=$x1\n@x1 syntax.nominal head=\"second-place\"",
+      "literals": [
+        {
+          "kind": "quote",
+          "start": 6,
+          "end": 18,
+          "first": 1,
+          "last": 2,
+          "text": "second-place",
+          "wires": [
+            "x1"
+          ]
+        }
+      ],
+      "values": [
+        "Make",
+        "blue",
+        "second-place"
+      ],
+      "exact": true,
+      "exactWithDelimiters": false
+    },
+    {
+      "context": "name",
+      "form": "“second place”",
+      "spelling": "second place",
+      "text": "Make “second place” blue.",
+      "sop": "@x0 syntax.clause form=imperative verb=\"Make\" modifier=\"blue\" complement=$x1\n@x1 syntax.nominal head=\"second place\"",
+      "literals": [
+        {
+          "kind": "quote",
+          "start": 6,
+          "end": 18,
+          "first": 1,
+          "last": 2,
+          "text": "second place",
+          "wires": [
+            "x1"
+          ]
+        }
+      ],
+      "values": [
+        "Make",
+        "blue",
+        "place",
+        "second",
+        "second place"
+      ],
+      "exact": true,
+      "exactWithDelimiters": false
+    },
+    {
+      "context": "name",
+      "form": "'second place'",
+      "spelling": "second place",
+      "text": "Make 'second place' blue.",
+      "sop": "@x0 syntax.clause form=imperative verb=\"Make\" modifier=\"blue\" complement=$x1\n@x1 syntax.nominal head=\"second place\"",
+      "literals": [
+        {
+          "kind": "quote",
+          "start": 6,
+          "end": 18,
+          "first": 1,
+          "last": 2,
+          "text": "second place",
+          "wires": [
+            "x1"
+          ]
+        }
+      ],
+      "values": [
+        "Make",
+        "blue",
+        "place",
+        "second",
+        "second place"
+      ],
+      "exact": true,
+      "exactWithDelimiters": false
+    },
+    {
+      "context": "name",
+      "form": "second‑place",
+      "spelling": "second‑place",
+      "text": "Make second‑place blue.",
+      "sop": "@x0 syntax.clause form=imperative verb=\"Make\" modifier=\"blue\" complement=$x1\n@x1 syntax.nominal head=\"second‑place\"",
+      "literals": [
+        {
+          "kind": "compound",
+          "start": 5,
+          "end": 17,
+          "first": 1,
+          "last": 3,
+          "text": "second‑place",
+          "wires": [
+            "x1"
+          ]
+        }
+      ],
+      "values": [
+        "Make",
+        "blue",
+        "second‑place"
+      ],
+      "exact": true,
+      "exactWithDelimiters": true
+    },
+    {
+      "context": "name",
+      "form": "sexond-place",
+      "spelling": "sexond-place",
+      "text": "Make sexond-place blue.",
+      "sop": "@x0 syntax.clause form=imperative verb=\"Make\" modifier=\"blue\" complement=$x1\n@x1 syntax.nominal head=\"sexond-place\"",
+      "literals": [
+        {
+          "kind": "compound",
+          "start": 5,
+          "end": 17,
+          "first": 1,
+          "last": 2,
+          "text": "sexond-place",
+          "wires": [
+            "x1"
+          ]
+        }
+      ],
+      "values": [
+        "Make",
+        "blue",
+        "sexond-place"
+      ],
+      "exact": true,
+      "exactWithDelimiters": true
+    },
+    {
+      "context": "new",
+      "form": "second-place",
+      "spelling": "second-place",
+      "text": "Add a node named second-place.",
+      "sop": "@x0 syntax.clause form=imperative verb=\"Add\" complement=$x1\n@x1 syntax.nominal dependent=\"a\" head=\"node\"\n@x3 syntax.clause form=nonfinite verb=\"named\" complement=$x4\n@x4 syntax.nominal head=\"second-place\"\n@x2 syntax.relation from=$x1 to=$x3",
+      "literals": [
+        {
+          "kind": "compound",
+          "start": 17,
+          "end": 29,
+          "first": 4,
+          "last": 5,
+          "text": "second-place",
+          "wires": [
+            "x4"
+          ]
+        }
+      ],
+      "values": [
+        "Add",
+        "a",
+        "a node",
+        "named",
+        "node",
+        "second-place"
+      ],
+      "exact": true,
+      "exactWithDelimiters": true
+    },
+    {
+      "context": "new",
+      "form": "second place",
+      "spelling": "second place",
+      "text": "Add a node named second place.",
+      "sop": "@x0 syntax.clause form=imperative verb=\"Add\" complement=$x1\n@x1 syntax.nominal dependent=\"a\" head=\"node\"\n@x3 syntax.clause form=nonfinite verb=\"named\" complement=$x4\n@x4 syntax.nominal dependent=\"second\" head=\"place\"\n@x2 syntax.relation from=$x1 to=$x3",
+      "literals": [],
+      "values": [
+        "Add",
+        "a",
+        "a node",
+        "named",
+        "node",
+        "place",
+        "second",
+        "second place"
+      ],
+      "exact": true,
+      "exactWithDelimiters": true
+    },
+    {
+      "context": "new",
+      "form": "\"second place\"",
+      "spelling": "second place",
+      "text": "Add a node named \"second place\".",
+      "sop": "@x0 syntax.clause form=imperative verb=\"Add\" complement=$x1\n@x1 syntax.nominal dependent=\"a\" head=\"node\"\n@x3 syntax.clause form=nonfinite verb=\"named\" complement=$x4\n@x4 syntax.nominal head=\"second place\"\n@x2 syntax.relation from=$x1 to=$x3",
+      "literals": [
+        {
+          "kind": "quote",
+          "start": 18,
+          "end": 30,
+          "first": 4,
+          "last": 5,
+          "text": "second place",
+          "wires": [
+            "x4"
+          ]
+        }
+      ],
+      "values": [
+        "Add",
+        "a",
+        "a node",
+        "named",
+        "node",
+        "place",
+        "second",
+        "second place"
+      ],
+      "exact": true,
+      "exactWithDelimiters": false
+    },
+    {
+      "context": "new",
+      "form": "\"second-place\"",
+      "spelling": "second-place",
+      "text": "Add a node named \"second-place\".",
+      "sop": "@x0 syntax.clause form=imperative verb=\"Add\" complement=$x1\n@x1 syntax.nominal dependent=\"a\" head=\"node\"\n@x3 syntax.clause form=nonfinite verb=\"named\" complement=$x4\n@x4 syntax.nominal head=\"second-place\"\n@x2 syntax.relation from=$x1 to=$x3",
+      "literals": [
+        {
+          "kind": "quote",
+          "start": 18,
+          "end": 30,
+          "first": 4,
+          "last": 5,
+          "text": "second-place",
+          "wires": [
+            "x4"
+          ]
+        }
+      ],
+      "values": [
+        "Add",
+        "a",
+        "a node",
+        "named",
+        "node",
+        "second-place"
+      ],
+      "exact": true,
+      "exactWithDelimiters": false
+    },
+    {
+      "context": "new",
+      "form": "“second place”",
+      "spelling": "second place",
+      "text": "Add a node named “second place”.",
+      "sop": "@x0 syntax.clause form=imperative verb=\"Add\" complement=$x1\n@x1 syntax.nominal dependent=\"a\" head=\"node\"\n@x3 syntax.clause form=nonfinite verb=\"named\" complement=$x4\n@x4 syntax.nominal head=\"second place\"\n@x2 syntax.relation from=$x1 to=$x3",
+      "literals": [
+        {
+          "kind": "quote",
+          "start": 18,
+          "end": 30,
+          "first": 4,
+          "last": 5,
+          "text": "second place",
+          "wires": [
+            "x4"
+          ]
+        }
+      ],
+      "values": [
+        "Add",
+        "a",
+        "a node",
+        "named",
+        "node",
+        "place",
+        "second",
+        "second place"
+      ],
+      "exact": true,
+      "exactWithDelimiters": false
+    },
+    {
+      "context": "new",
+      "form": "'second place'",
+      "spelling": "second place",
+      "text": "Add a node named 'second place'.",
+      "sop": "@x0 syntax.clause form=imperative verb=\"Add\" complement=$x1\n@x1 syntax.nominal dependent=\"a\" head=\"node\"\n@x3 syntax.clause form=nonfinite verb=\"named\" complement=$x4\n@x4 syntax.nominal head=\"second place\"\n@x2 syntax.relation from=$x1 to=$x3",
+      "literals": [
+        {
+          "kind": "quote",
+          "start": 18,
+          "end": 30,
+          "first": 4,
+          "last": 5,
+          "text": "second place",
+          "wires": [
+            "x4"
+          ]
+        }
+      ],
+      "values": [
+        "Add",
+        "a",
+        "a node",
+        "named",
+        "node",
+        "place",
+        "second",
+        "second place"
+      ],
+      "exact": true,
+      "exactWithDelimiters": false
+    },
+    {
+      "context": "new",
+      "form": "second‑place",
+      "spelling": "second‑place",
+      "text": "Add a node named second‑place.",
+      "sop": "@x0 syntax.clause form=imperative verb=\"Add\" complement=$x1\n@x1 syntax.nominal dependent=\"a\" head=\"node\"\n@x3 syntax.clause form=nonfinite verb=\"named\" complement=$x4\n@x4 syntax.nominal head=\"second‑place\"\n@x2 syntax.relation from=$x1 to=$x3",
+      "literals": [
+        {
+          "kind": "compound",
+          "start": 17,
+          "end": 29,
+          "first": 4,
+          "last": 6,
+          "text": "second‑place",
+          "wires": [
+            "x4"
+          ]
+        }
+      ],
+      "values": [
+        "Add",
+        "a",
+        "a node",
+        "named",
+        "node",
+        "second‑place"
+      ],
+      "exact": true,
+      "exactWithDelimiters": true
+    },
+    {
+      "context": "new",
+      "form": "sexond-place",
+      "spelling": "sexond-place",
+      "text": "Add a node named sexond-place.",
+      "sop": "@x0 syntax.clause form=imperative verb=\"Add\" complement=$x1\n@x1 syntax.nominal dependent=\"a\" head=\"node\"\n@x3 syntax.clause form=nonfinite verb=\"named\" complement=$x4\n@x4 syntax.nominal head=\"sexond-place\"\n@x2 syntax.relation from=$x1 to=$x3",
+      "literals": [
+        {
+          "kind": "compound",
+          "start": 17,
+          "end": 29,
+          "first": 4,
+          "last": 5,
+          "text": "sexond-place",
+          "wires": [
+            "x4"
+          ]
+        }
+      ],
+      "values": [
+        "Add",
+        "a",
+        "a node",
+        "named",
+        "node",
+        "sexond-place"
+      ],
+      "exact": true,
+      "exactWithDelimiters": true
+    },
+    {
+      "context": "edge",
+      "form": "second-place",
+      "spelling": "second-place",
+      "text": "Connect second-place to API.",
+      "sop": "@x0 syntax.clause form=imperative verb=\"Connect\" complement=$x1\n@x1 syntax.nominal head=\"second-place\"\n@x2 syntax.relation marker=\"to\" from=$x1 to=$x3\n@x3 syntax.nominal head=\"API\"",
+      "literals": [
+        {
+          "kind": "compound",
+          "start": 8,
+          "end": 20,
+          "first": 1,
+          "last": 2,
+          "text": "second-place",
+          "wires": [
+            "x1"
+          ]
+        }
+      ],
+      "values": [
+        "API",
+        "Connect",
+        "second-place",
+        "second-place to API",
+        "to"
+      ],
+      "exact": true,
+      "exactWithDelimiters": true
+    },
+    {
+      "context": "edge",
+      "form": "second place",
+      "spelling": "second place",
+      "text": "Connect second place to API.",
+      "sop": "@x0 syntax.clause form=imperative verb=\"Connect\" complement=$x1\n@x1 syntax.nominal dependent=\"second\" head=\"place\"\n@x2 syntax.relation marker=\"to\" from=$x1 to=$x3\n@x3 syntax.nominal head=\"API\"",
+      "literals": [],
+      "values": [
+        "API",
+        "Connect",
+        "place",
+        "second",
+        "second place",
+        "second place to API",
+        "to"
+      ],
+      "exact": true,
+      "exactWithDelimiters": true
+    },
+    {
+      "context": "edge",
+      "form": "\"second place\"",
+      "spelling": "second place",
+      "text": "Connect \"second place\" to API.",
+      "sop": "@x0 syntax.clause form=imperative verb=\"Connect\" complement=$x1\n@x1 syntax.nominal head=\"second place\"\n@x2 syntax.relation marker=\"to\" from=$x0 to=$x3\n@x3 syntax.nominal head=\"API\"",
+      "literals": [
+        {
+          "kind": "quote",
+          "start": 9,
+          "end": 21,
+          "first": 1,
+          "last": 2,
+          "text": "second place",
+          "wires": [
+            "x1"
+          ]
+        }
+      ],
+      "values": [
+        "API",
+        "Connect",
+        "place",
+        "second",
+        "second place",
+        "second place to API",
+        "to"
+      ],
+      "exact": true,
+      "exactWithDelimiters": false
+    },
+    {
+      "context": "edge",
+      "form": "\"second-place\"",
+      "spelling": "second-place",
+      "text": "Connect \"second-place\" to API.",
+      "sop": "@x0 syntax.clause form=imperative verb=\"Connect\" complement=$x1\n@x1 syntax.nominal head=\"second-place\"\n@x2 syntax.relation marker=\"to\" from=$x0 to=$x3\n@x3 syntax.nominal head=\"API\"",
+      "literals": [
+        {
+          "kind": "quote",
+          "start": 9,
+          "end": 21,
+          "first": 1,
+          "last": 2,
+          "text": "second-place",
+          "wires": [
+            "x1"
+          ]
+        }
+      ],
+      "values": [
+        "API",
+        "Connect",
+        "second-place",
+        "second-place to API",
+        "to"
+      ],
+      "exact": true,
+      "exactWithDelimiters": false
+    },
+    {
+      "context": "edge",
+      "form": "“second place”",
+      "spelling": "second place",
+      "text": "Connect “second place” to API.",
+      "sop": "@x0 syntax.clause form=imperative verb=\"Connect\" complement=$x1\n@x1 syntax.nominal head=\"second place\"\n@x2 syntax.relation marker=\"to\" from=$x0 to=$x3\n@x3 syntax.nominal head=\"API\"",
+      "literals": [
+        {
+          "kind": "quote",
+          "start": 9,
+          "end": 21,
+          "first": 1,
+          "last": 2,
+          "text": "second place",
+          "wires": [
+            "x1"
+          ]
+        }
+      ],
+      "values": [
+        "API",
+        "Connect",
+        "place",
+        "second",
+        "second place",
+        "second place to API",
+        "to"
+      ],
+      "exact": true,
+      "exactWithDelimiters": false
+    },
+    {
+      "context": "edge",
+      "form": "'second place'",
+      "spelling": "second place",
+      "text": "Connect 'second place' to API.",
+      "sop": "@x0 syntax.clause form=imperative verb=\"Connect\" complement=$x1\n@x1 syntax.nominal head=\"second place\"\n@x2 syntax.relation marker=\"to\" from=$x0 to=$x3\n@x3 syntax.nominal head=\"API\"",
+      "literals": [
+        {
+          "kind": "quote",
+          "start": 9,
+          "end": 21,
+          "first": 1,
+          "last": 2,
+          "text": "second place",
+          "wires": [
+            "x1"
+          ]
+        }
+      ],
+      "values": [
+        "API",
+        "Connect",
+        "place",
+        "second",
+        "second place",
+        "second place to API",
+        "to"
+      ],
+      "exact": true,
+      "exactWithDelimiters": false
+    },
+    {
+      "context": "edge",
+      "form": "second‑place",
+      "spelling": "second‑place",
+      "text": "Connect second‑place to API.",
+      "sop": "@x0 syntax.clause form=imperative verb=\"Connect\" complement=$x1\n@x1 syntax.nominal head=\"second‑place\"\n@x2 syntax.relation marker=\"to\" from=$x1 to=$x3\n@x3 syntax.nominal head=\"API\"",
+      "literals": [
+        {
+          "kind": "compound",
+          "start": 8,
+          "end": 20,
+          "first": 1,
+          "last": 3,
+          "text": "second‑place",
+          "wires": [
+            "x1"
+          ]
+        }
+      ],
+      "values": [
+        "API",
+        "Connect",
+        "second‑place",
+        "second‑place to API",
+        "to"
+      ],
+      "exact": true,
+      "exactWithDelimiters": true
+    },
+    {
+      "context": "edge",
+      "form": "sexond-place",
+      "spelling": "sexond-place",
+      "text": "Connect sexond-place to API.",
+      "sop": "@x0 syntax.clause form=imperative verb=\"Connect\" complement=$x1\n@x1 syntax.nominal head=\"sexond-place\"\n@x2 syntax.relation marker=\"to\" from=$x0 to=$x3\n@x3 syntax.nominal head=\"API\"",
+      "literals": [
+        {
+          "kind": "compound",
+          "start": 8,
+          "end": 20,
+          "first": 1,
+          "last": 2,
+          "text": "sexond-place",
+          "wires": [
+            "x1"
+          ]
+        }
+      ],
+      "values": [
+        "API",
+        "Connect",
+        "sexond-place",
+        "sexond-place to API",
+        "to"
+      ],
+      "exact": true,
+      "exactWithDelimiters": true
+    }
+  ]
+}
