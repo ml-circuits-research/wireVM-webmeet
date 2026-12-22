@@ -21,7 +21,7 @@ if stage=='trunk59':
     assert parent['rows'] + spec['recovered'] - spec['unconfirmed'] - spec['duplicates'] == spec['rows']
 elif stage=='align66':
     assert parent['rows']==spec['rows'] and parent['operations']==spec['operations']
-elif stage in ('base77','reading77','order74','segments81','intents85'):
+elif stage in ('base77','reading77','order74','segments81','intents85','opening86','blend86'):
     selection = base/'compose71/schedule.json'
     assert digest(selection)==spec['previousSelection']
     assert read(selection)['rows']+spec.get('added',0)==spec['rows']
@@ -44,7 +44,7 @@ for mode in modes:
         manifest = json.loads(z.read('manifest.json'))
         assert manifest['mode'] == mode and manifest['simulation'] == params
         assert {'current.weight', 'gain.weight'} <= manifest['tensors'].keys()
-        if stage in ('base77','reading77','order74','segments81','intents85'):
+        if stage in ('base77','reading77','order74','segments81','intents85','opening86','blend86'):
             assert manifest['argumentContext']==params['argumentContext']=='prefix'
             assert params['discussionFocus'] and params['partialResults']
             assert params['sourceOrder']==(stage!='base77') and params['reader']==spec['reader']
@@ -62,6 +62,11 @@ for mode in modes:
         assert joint['schedule']==matched['params']['joint']['schedule']
         assert params['segmentValues'] and joint['segmentValues']
         assert manifest['tensors']['intent.goal.weight']['shape'][0]==len(manifest['intentTable']['intents'])
+    if stage=='opening86':
+        assert digest(base/'order74/schedule.json')==spec['control']
+        assert joint['schedule']==read(directory/(prefix+'order74-731.json'))['params']['joint']['schedule']
+        assert spec['orderedOpening']==digest(base/'openings86/comparison.json')
+        assert sum(r['replacements'] for r in spec['refreshed'].values())==1087
     if stage=='segments81':
         matched=read(directory/(prefix+'order74-731.json'))
         assert joint['schedule']==matched['params']['joint']['schedule']

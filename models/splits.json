@@ -5,6 +5,24 @@
   "pins": "common/training/sources.json",
   "base": "sop-llm-dataset/datasets/common/assistant/editor-circuits-v1",
   "simulation": {
+    "openings86": {
+      "unit": "Keep earlier first messages by their original training family. A catalog question has one session. Match only on the prior train split.",
+      "train": "Compare the same exact order74 rows replacing 969 approved greetings and invitations and 118 factual starts by ordered replay, preserving weights, supervision and the original index of every example. A separate supplement uses verified one-turn training questions from knowledge/assistant/editor-capabilities-v1/knowledge.",
+      "development": "Compare normalized hashes to public case files. No public grades enter the selection. Visible evaluation material stays in development.",
+      "sealed": "Held by the independent reviewer."
+    },
+    "renames86": {
+      "unit": "Use the same theme family as connections86 including all roles, label styles and turns.",
+      "train": "Only pre-executed plans. Preserve the original writer wording, one writer per new plan. Save rejected records alongside verified rows.",
+      "development": "Reuse the original public labels and cases only for evaluation.",
+      "sealed": "Held by the independent reviewer."
+    },
+    "connect87": {
+      "unit": "Existing training families.",
+      "train": "Re-encode existing labels only when two successful endpoint lookups and the edge from their actual results are equivalent to the selected pair of current value references on the same scene. Original calls stay available.",
+      "development": "Unchanged public controls and new, identified tool contract checks only.",
+      "sealed": "Held by the independent reviewer."
+    },
     "connections86": {
       "unit": "All variants of a board theme, all turns and all context variants of each verified plan form one training family.",
       "train": "Three independent original label collections, typed plans verified by the editor, one subscription writer per plan. Preserve original writer receipts including failures. A question from the real profile tool may remain open during a drawing-only turn.",

@@ -81,6 +81,11 @@ async function prepare(row) {
     ...policyConfig.bank.filter(b=>b.id!==first))
   const initial = row.history[0] ?? row
   let state = {...start(initial.scene), focus:initial.focus ?? ''}
+  if(row.initialQuestion){
+    assert(ordered&&row.opening==='assistant'&&row.initialQuestion.axis===first)
+    const {withInitialQuestion}=await import('../connections86/context.mjs')
+    state=withInitialQuestion(active,state,row.initialQuestion)
+  }
   for (const past of row.history) {
     assert.deepEqual(past.scene,state.scene)
     assert.equal(past.focus ?? '',state.focus)

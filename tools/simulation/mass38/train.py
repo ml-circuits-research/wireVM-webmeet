@@ -11,7 +11,7 @@ spec.loader.exec_module(f)
 base=f.ROOT/'runs'
 output=base/'mass38'
 seed=731
-comparisons=('base77','reading77','order74','segments81','intents85')
+comparisons=('base77','reading77','order74','segments81','intents85','opening86','blend86')
 cumulative=('trunk59','align66','compose71',*comparisons)
 common=['exchanges-v1','stories35/scene','mass38/balanced34','mass38/drawPlans38','mass38/factsPlans38','conversationPlans38/knowledge']
 more=['conversationPlans38/'+n for n in ('observeFast','infer','flows','supplement')]
@@ -223,13 +223,15 @@ def main(mode,stage,extra):
                 enumerate(zip(sources,sets,strict=True)) if key in scale_by_source}
         for i in scales:
             if np.any(bonuses[i]):
-                assert stage in ('order74','segments81','intents85') and sources[i].startswith('mass38/'+('segments81' if stage=='intents85' else stage)+'-A-')
+                assert stage in ('order74','segments81','intents85','opening86','blend86')
+                family='segments81' if stage in ('segments81','intents85') else 'order74'
+                assert sources[i].startswith('mass38/'+family+'-A-')
                 bonuses[i]*=scales[i]
         expected=specs if stage=='balanced45' else f.read(audit.parent/'lookup41/balanced45/schedule.json')
         assert abs(sum(float(x.sum(dtype=np.float64)) for x in scales.values())-specs.get('weightedDecisions',expected['decisions']))<1
     else:scales={}
     grouping={}
-    if stage in ('reading77','segments81','intents85'):
+    if stage in ('reading77','segments81','intents85','opening86'):
         for key,r in specs['refreshed'].items():
             with np.load(base/r['original']/'input4.npz') as old:
                 grouping[key]=old['lens']
@@ -279,7 +281,7 @@ def main(mode,stage,extra):
         if stage in ('base77','reading77'):
             ref=f.read(output/'wireVSS-mass38-prefix73-731.json')
             assert schedule[-1]==ref['params']['schedule'][epoch]
-        if stage in ('segments81','intents85'):
+        if stage in ('segments81','intents85','opening86'):
             control=f.read(output/'wireVSS-mass38-order74-731.json')
             assert schedule[-1]==control['params']['joint']['schedule'][epoch]
         if stage=='align66':
