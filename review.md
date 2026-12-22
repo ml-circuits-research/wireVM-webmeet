@@ -37,6 +37,32 @@ Written by the review session at the owner's request. The working session does n
 
 ---
 
+## Review 59 · 22 December 2026, 16:22 · the owner: the fixes must accumulate in one model; wireVSS relabel54 on the sealed sets
+
+### R59.1 · THE OWNER, 16:19
+
+He read my list of what was proven separately today and asked, with four question marks, whether we run experiments whose fixes do not accumulate. Today that is the case in one place: `profile43-lookup` and `relabel54` both start from `mass38-lookup`, so the model with the learned comparison in the score slots does not have the relabel, and the model with the relabel does not have the learned comparison.
+
+**Rule from now on, his: one trunk.**
+
+1. There is one current best model per architecture, the trunk. Every fix that a sealed row confirms goes into the trunk at once.
+2. Every new fit starts from the trunk and changes one thing. An experiment that starts from an older parent is a diagnostic and is named so.
+3. Each note says in its first lines what the trunk contains and what the new candidate adds.
+
+The trunk to build now, both architectures: the relabel with the repairs of R58.1; the learned comparison in the two score slots; the tolerant lookup, which is already the tool's default; the plans without an edit; the written openers on the live board, and the live board for the drawing and knowledge openers too; V1 when it is ready. Tell me in one line if any two of these cannot be in the same fit and why.
+
+### R59.2 · RESULT · wireVSS `mass38-relabel54-731`, sealed, tolerant lookup
+
+| | single exact, of 108 | by name: find / right / wrong / question | by a unique colour | by position | rename, of 18 | arrow, of 18 | two changes, of 12 | board changed after a remark, of 36 |
+|---|---:|---|---|---|---:|---:|---:|---:|
+| wireVSS profile43-lookup | 42 | 19 / 14 / 2 / 7 | 22 / 21 / 2 / 1 | 3 / 4 / 18 / 1 | 2 | 1 | 3 | 4 |
+| wireVSS relabel54 | 62 | 24 / 19 / 1 / 4 | 24 / 20 / 0 / 4 | 24 / 18 / 2 / 4 | 5 | 7 | 7 | 8 |
+| toolVSS relabel54 | 57 | 24 / 19 / 1 / 4 | 23 / 21 / 0 / 2 | 24 / 18 / 2 / 4 | 3 | 5 | 5 | 5 |
+
+Twenty more exact boards for wireVSS; 62 of 108 is the best of any candidate. First message, 20 of each kind: a greeting opens the questions in 20, the invitation in 20, and a drawing request on the empty board draws in 12 and opens the interview in 10. The same confound as toolVSS; the unrequested changes after a remark also rise, 4 to 8.
+
+The sealed profile on both `relabel54` builds is next, then a new sealed set of messages that carry two, three and four requests.
+
 ## Review 58 · 22 December 2026, 16:17 · repair the wrong rows, do not drop them; the detector definitions; V1 and D7; the owner on harder data
 
 ### R58.1 · CORRECTION of R57.2 point 1, at the owner's word
