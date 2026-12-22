@@ -1,4 +1,10 @@
 export const jobs={
+  opusmixfill72:['opusmixfill72','mixed72'],
+  opusmixcatch72:['opusmixcatch72','mixed72'],
+  sonnetmixfill72:['sonnetmixfill72','mixed72'],
+  sonnetmixcatch72:['sonnetmixcatch72','mixed72'],
+  haikumixfill72:['haikumixfill72','mixed72'],
+  haikumixcatch72:['haikumixcatch72','mixed72'],
   opusmixed72:['opusmixed72','mixed72'],
   opusmixdev72:['opusmixdev72','mixed72'],
   sonnetmixed72:['sonnetmixed72','mixed72'],

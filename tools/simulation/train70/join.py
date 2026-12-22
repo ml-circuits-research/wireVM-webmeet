@@ -48,7 +48,7 @@ for key,selection in by.items():
         for r in map(json.loads,(root/'runs'/name/'scene.jsonl').open()):
             if r['id'] in target:
                 assert r['split']=='train'
-                samples[r['id']]=dict(kind='scene',**{k:r[k] for k in ('id','syntax','calls','history','scene','say')},focus=r.get('focus',''))
+                samples[r['id']]=dict(kind='scene',axis=r.get('openingAxis'),**{k:r[k] for k in ('id','syntax','calls','history','scene','say')},focus=r.get('focus',''))
     assert target==set(samples),(key,target-set(samples))
     for row in selection:
         t=traces[row['row']]

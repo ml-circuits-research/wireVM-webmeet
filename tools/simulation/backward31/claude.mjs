@@ -1,3 +1,4 @@
+import {beforeWriting} from '../contrasts74/dispatch.mjs'
 // Run only as a pworker command job. One independent author session per batch.
 import {spawn} from 'node:child_process'
 import {mkdtempSync,existsSync} from 'node:fs'
@@ -26,6 +27,7 @@ const args=['--print','--safe-mode','--model',writer,'--no-session-persistence',
 const env={HOME:process.env.HOME,LANG:'C.UTF-8',PATH:process.env.HOME+'/.local/bin:'+process.env.PATH}
 const cwd=mkdtempSync(join(tmpdir(),'board-writer-'))
 const result={i,ids,provider:'claude-code',args,request:digest(body),prompt:digest(prompt)}
+beforeWriting(campaign,items[Number(part)])
 const start=performance.now()
 try{
  const child=spawn('claude',args,{cwd,env,stdio:['pipe','pipe','pipe']})

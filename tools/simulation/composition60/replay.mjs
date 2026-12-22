@@ -2,7 +2,7 @@
 import {readFileSync,writeFileSync} from 'node:fs'
 import {gunzipSync,gzipSync} from 'node:zlib'
 import assert from 'node:assert/strict'
-import {createHash} from 'node:crypto'
+import {read,reader,readerInfo} from '../sopreader.mjs'
 import {join} from 'node:path'
 import {openModel} from '../../../models/common/release.mjs'
 import {exchangeProjection} from '../../../models/common/exchanges.mjs'
@@ -70,31 +70,6 @@ if(firstPass){
     }
   }
   completion={packets:spec.inputs,priorReplay:spec.priorReplay,assigned:spec.n}
-}
-const web=new URL('../../../../nlu-demo/docs/build/nlu/',import.meta.url)
-const bundle=new URL('../../../../soplang-nlu/portableLib/dist/soplang-nlu.mjs',import.meta.url)
-const sha=b=>createHash('sha256').update(b).digest('hex')
-const readerInfo=JSON.parse(readFileSync(new URL('../../../../soplang-nlu/tests/fixtures/webmeet/after.json',import.meta.url)))
-const model=readFileSync(new URL('rvss.zip',web))
-assert.equal(sha(model),readerInfo.model)
-assert.equal(sha(readFileSync(bundle)),readerInfo.bundle)
-const old=globalThis.fetch
-globalThis.fetch=async loc=>{
-  const u=new URL(loc)
-  assert.equal(u.protocol,'file:')
-  return new Response(readFileSync(new URL(u.pathname.split('/').at(-1),web)))
-}
-const lib=await import(bundle)
-const reader=await lib.createReader({strategy:lib.rvss,readings:1,modelUrl:Uint8Array.from(model).buffer})
-globalThis.fetch=old
-const cache=new Map()
-async function read(text){
-  if(!cache.has(text)){
-    const r=await reader.propose(text)
-    if(!r.candidates.length)throw Error('Rejected reading')
-    cache.set(text,r.candidates[0].sop)
-  }
-  return cache.get(text)
 }
 const {runtime}=await openModel('wireVSS',{weights:false,observer:'typed'})
 runtime.host.nominalSpans=true

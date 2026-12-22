@@ -16,6 +16,7 @@ import {request} from '../../../wireVMTools/common/inference.mjs'
 import {wireTarget} from '../../../wireVMTools/common/policy-contract.mjs'
 import {encoder} from '../../context/encode.mjs'
 import {policy} from '../arms.mjs'
+import {policyConfig} from '../../../models/profiling/interview/policy-config.mjs'
 import {closeReader} from '../exchanges/reader.mjs'
 
 const [condition, path] = process.argv.slice(2)
@@ -25,7 +26,8 @@ const {runtime} = await openModel('wireVSS',{weights:false,tools:process.env.WEB
 if(process.env.RELABEL54)runtime.host.valueProjection='nominal-v1'
 if(process.env.WEBMEET_NOMINAL_SPANS==='1')runtime.host.nominalSpans=true
 runtime.inputCondition = condition
-const active = await policy(runtime, 'frozen')
+const questionOrder = [...policyConfig.bank]
+const active = await policy(runtime, 'frozen', questionOrder)
 const cfg = active.lib.config
 const codec = encoder(active)
 const log = await open(path, 'wx')
@@ -43,8 +45,9 @@ function queryDigest(enc, end) {
   return sha(inputRoles(values,input,base.length + enc.worldCount,base.length + end))
 }
 
-async function execute(state, reading, calls) {
+async function execute(state, reading, calls, expectedStart) {
   const tx = request(active,state,reading)
+  if(expectedStart)assert.equal(sha([tx.enc.features,tx.enc.handles]),expectedStart)
   const targets = []
   for (const call of calls) {
     targets.push(wireTarget(cfg,tx.enc,call))
@@ -57,12 +60,17 @@ async function execute(state, reading, calls) {
 async function prepare(row) {
   assert.equal(row.split, 'train')
   assert(Array.isArray(row.history) && row.id && row.calls.length)
+  // Only the previous turn selects the question order. All questions stay available.
+  const first=row.openingAxis
+  if(first)assert(policyConfig.bank.some(b=>b.id===first))
+  questionOrder.splice(0,questionOrder.length,...policyConfig.bank.filter(b=>b.id===first),
+    ...policyConfig.bank.filter(b=>b.id!==first))
   const initial = row.history[0] ?? row
   let state = {...start(initial.scene), focus:initial.focus ?? ''}
   for (const past of row.history) {
     assert.deepEqual(past.scene,state.scene)
     assert.equal(past.focus ?? '',state.focus)
-    const result = await active.remember(await execute(state,sentences(past.syntax),past.calls))
+    const result = await active.remember(await execute(state,sentences(past.syntax),past.calls,past.expectedStart))
     assert.deepEqual(past.after,result.session.scene)
     assert(past.reply === result.presentation.text || past.reply === result.response)
     state = result.session
@@ -71,7 +79,7 @@ async function prepare(row) {
   assert.equal(state.focus,row.focus ?? '')
   const snapshot = sha(state.scene)
   const syntax = sentences(row.syntax)
-  let r = await execute(state,syntax,row.calls)
+  let r = await execute(state,syntax,row.calls,row.expectedStart)
   if(process.env.RELABEL54){
     const {relabel}=await import('../relabel54/plan.mjs')
     r=await relabel(active,state,syntax,row.calls,r)

@@ -31,3 +31,8 @@ Before any new toolVSS or wireVSS fit, including a continuation or a learned arg
 - Continue from the current confirmed toolVSS or wireVSS archive. Record and verify the parent hash before fitting. Each new candidate accumulates the confirmed fixes. A run started from an older checkpoint must be labelled as a diagnostic.
 - A staged fit has a single deliverable. For the joint policy and the learned profile scores, fit the two score slots on the resulting joint weights. Verify the exported tensors, manifest, and visible panels before offering that archive for review.
 - Compare one change at a time after the cumulative baseline. Document what each candidate contains in the opening lines of PLAN.md. Preserve prior experiment records, failed runs, raw results and the separation between developer-visible and sealed prompts.
+
+## Generating training requests
+
+- Assign each verified plan to a single writer, including subscription writers. Dispatch 100 distinct plans in a batch. Only the last batch may be smaller. Check uniqueness before sending, preserve successful work and prevent resubmission after an interrupted run.
+- Count plans, authored messages, accepted replays and generated decisions separately. Do not multiply one assignment by the number of authors. The old composition60 and mixed72 campaigns are archived for evaluation and reuse.

@@ -68,7 +68,7 @@ try{
       }else bank.splice(0,bank.length,...policyConfig.bank.filter(b=>b.id===r.axis),...policyConfig.bank.filter(b=>b.id!==r.axis))
       const old=sample.source.includes('bound54-')||sample.source.includes('relabel54')
       active.host.valueProjection=old?'nominal-v1':undefined
-      active.host.nominalSpans=r.kind==='live'||r.liveOpening||r.corrected||sample.source.includes('composition60-')
+      active.host.nominalSpans=r.kind==='live'||r.liveOpening||r.corrected||sample.source.includes('composition60-')||sample.source.includes('mixed72-')
       const init=r.history?.[0]??r
       let session
       if(r.kind==='exchange'){

@@ -1,10 +1,11 @@
+import {beforeWriting} from '../contrasts74/dispatch.mjs'
 // Registered training writer. Send only fictional names and action descriptions.
 import assert from 'node:assert/strict'
 import {load,put,digest,file} from '../backward31/core.mjs'
 import {existsSync} from 'node:fs'
 const [writer='sol',split='train']=process.argv.slice(2)
 const models={sol:'gpt-6.2-sol',terra:'gpt-6.1-terra',luna:'gpt-6-luna'}
-assert(Object.hasOwn(models,writer)&&['train','dev','fill','mixed72','mixdev72'].includes(split))
+assert(Object.hasOwn(models,writer)&&['train','dev','fill','mixed72','mixdev72','mixfill72','mixcatch72'].includes(split))
 const mixed=split.endsWith('72')
 const name=mixed?writer+split:split==='fill'?writer+'fill60':split==='dev'?writer+'dev60':writer==='sol'?'composeauthor60':writer+'compose60'
 const dir='subscription/'+name+'/'
@@ -29,11 +30,13 @@ const object=properties=>({type:'object',properties,required:Object.keys(propert
 const schema=object({messages:{type:'array',items:object({key:{type:'integer'},say:{type:'string'}})}})
 const pending=packets.filter(p=>!existsSync(file(dir+writer+'-'+p.i+'.jsonl')))
 assert(pending.length)
+assert(!mixed&& !name.endsWith('60'),'Shared writer assignments are closed')
 const {id}=await send(root,{kind:'external',name:mixed?name:'composition60-'+split+'-'+writer,purpose,total:pending.length,priority:'normal',upstreams:[upstream]})
 const tags={'x-pworker-job':id,'x-pworker-purpose':purpose,'x-pworker-cache':'off','x-pworker-priority':'normal','x-pworker-no-fallback':'1'}
 console.log(id,pending.length)
 let done=0,failed=0
 async function write(packet){
+  beforeWriting(name,packet)
   const {i,ids,body}=packet
   const request={model,reasoning_effort:'low',max_completion_tokens:16000,stream:false,
     messages:[{role:'system',content:body.system},...body.messages],
