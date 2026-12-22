@@ -15,14 +15,15 @@ def count(rows):
             continue
         (a,first,created1),(b,second,created2)=trace
         assert not created1
+        left,right=first.keys(),second.keys()
         group=('oneOrBothEmpty' if not first or not second else
-               'identical' if first==second else 'overlap' if first&second else 'disjoint')
+               'identical' if left==right else 'overlap' if left&right else 'disjoint')
         stats[group]+=1
         stats['total']+=1
         stats['referencesNewObject']+=bool(created2)
-        stats['multipleExisting']+=len(first|second)>1
-        stats['oneDifferentObjectEach']+=len(first)==len(second)==1 and first!=second
-        stats['bothTargetDifferent']+=('target' in first.values() and 'target' in second.values() and not first&second)
+        stats['multipleExisting']+=len(left|right)>1
+        stats['oneDifferentObjectEach']+=len(first)==len(second)==1 and left!=right
+        stats['bothTargetDifferent']+=('target' in first.values() and 'target' in second.values() and not left&right)
         identifiers.update(first.values())
         identifiers.update(second.values())
         programs[a+' '+b+' '+group]+=1
