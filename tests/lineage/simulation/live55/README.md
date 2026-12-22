@@ -19,3 +19,16 @@ node tools/simulation/live55/replay.mjs stories
 | [Drawing stories](stories.json) | 771 | 1,666 | 2,437 | 485 |
 
 This is a training-side diagnostic. The executor receives the archived target calls and reading. It uses the actual preceding turns. Same goal checks object attributes other than x and y, connections, bars, and either identical spoken text or identical reply syntax. The automatic layout moves objects in 485 drawing turns. This check does not establish identical boards or model accuracy. None of these reconstructed traces replaced a row in the running relabel54 comparison. The remaining archives still need a live rebuild with a separate check for geometry-dependent goals.
+
+## Paired control on the fitted relabel54 candidates
+
+Use tools/simulation/reference51/entry.mjs with relabel54 and the policy name to recover the live arm. Then run tools/simulation/live55/cross.mjs with the same name through pworker. The [toolVSS](toolVSS-cross.json) and [wireVSS](wireVSS-cross.json) receipts refer to compressed paired decisions by training-side ID. The word readings, weights and other world facts are fixed. Only the diagnostic control removes the live layout record.
+
+| Interview starts | toolVSS earlier / live | wireVSS earlier / live |
+| --- | ---: | ---: |
+| Greeting, 54 | 36 / 54 | 49 / 54 |
+| Invitation, 54 | 41 / 54 | 51 / 54 |
+| Factual question, 12 | 1 / 5 | 0 / 2 |
+| Drawing opener, 161 | 0 / 1 | 0 / 8 |
+
+These are training-side probes. The separate sealed toolVSS panel in review 56 shows 13 false starts in 20 drawing requests. The different populations make the training counts unsuitable as estimates of demo performance.

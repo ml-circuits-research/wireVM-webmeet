@@ -1,0 +1,32 @@
+{
+  "source": "tests/lineage/simulation/reference51/wireVSS-relabel54-entry",
+  "live": "259a42a6848871f3a0015d964a77370ce928ee1e5372f60f47df8d6ce591a813",
+  "weights": "f74e8126ec9aa40914d212c234eed33c7b29cdf470b451b25c4d456e25db3190",
+  "raw": "8a98579e69d83805fa2196e958b97418c75212ac6192755fda4c645229c58e25",
+  "panel": {
+    "greet": {
+      "neither": 0,
+      "both": 49,
+      "liveOnly": 5,
+      "earlierOnly": 0
+    },
+    "interview": {
+      "neither": 0,
+      "both": 51,
+      "liveOnly": 3,
+      "earlierOnly": 0
+    },
+    "knowledge": {
+      "neither": 10,
+      "both": 0,
+      "liveOnly": 2,
+      "earlierOnly": 0
+    },
+    "story": {
+      "neither": 153,
+      "both": 0,
+      "liveOnly": 8,
+      "earlierOnly": 0
+    }
+  }
+}
