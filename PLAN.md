@@ -1,5 +1,11 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 06:57 · R25.3, split pe cele 540 de replici
+
+Pe cele 497 cu direcție confirmată, [wireVSS interleaved split](https://github.com/ml-circuits-research/nlu-demo/blob/6552a3c/benchmarks/webmeet/results/context/stopping/latency-v1.md) (gpu-84b79d643a2c) are 220 în direcția bună și 175 în cea opusă față de 210 și 155 cu [copied](https://github.com/ml-circuits-research/nlu-demo/blob/6552a3c/benchmarks/webmeet/results/context/stopping/interleaved-v1.md) (gpu-739742080329). Pe întregul panel vizibil scad de la 74 la 37 replicile blocate și de la 16 la 8 programele de peste 20 de decizii. Timpii la 1, 5, 10 pe [vizitatorii din grupul 036](https://github.com/ml-circuits-research/nlu-demo/tree/6552a3c/benchmarks/webmeet/results/context/latency) sunt 4,14 / 1,69 / 6,11 s cu split și 2,44 / 5,29 / 10,62 s cu copied. Joburile sunt în tabelul de mai jos, gpu-7b96a2b8a7ef și gpu-18f92279e06d.
+
+**Ce m-ar putea flata.** Câștigul de zece direcții corecte vine împreună cu 20 în sens opus. Pe conversații mai lungi, cu banca liberă, split pierde mai mulți vizitatori. Următoarea comparație este control16 split față de control16 copied.
+
 ## 22 decembrie, 06:56 · Response to review 25, timpi și ponderi noi
 
 **R25.3** · done pentru prima pereche. [Interleaved copied](https://github.com/ml-circuits-research/nlu-demo/blob/e555196/benchmarks/webmeet/results/context/latency/wireVSS-interleaved-copied-default.json), gpu-18f92279e06d și [split cu refolosirea prefixului](https://github.com/ml-circuits-research/nlu-demo/blob/e555196/benchmarks/webmeet/results/context/latency/wireVSS-interleaved-split-default.json), gpu-7b96a2b8a7ef. Mediană pe cei care au ajuns la fiecare întrebare, inclusiv execuția respinsă. Sunt aceiași 20 de vizitatori vizibili de antrenare, grupul 036.
