@@ -60,7 +60,9 @@ def archive(parent,stem):
     assert json.loads(m)['simulation']==p
     blob=pack(m,xor(before,data[pos:]))
     assert hashbytes(blob)==info['sha256']
-    if '--rebuild' in sys.argv:save(run.with_suffix('.zip'),blob)
+    if '--rebuild' in sys.argv:
+        save(run.with_suffix('.zip'),blob)
+        save(run.with_suffix('.json'),path.read_bytes())
     return p
 
 def main():

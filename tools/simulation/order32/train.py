@@ -9,7 +9,6 @@ spec=importlib.util.spec_from_file_location('continuation',here.parent/'web31/co
 fit=importlib.util.module_from_spec(spec)
 spec.loader.exec_module(fit)
 from common.training.export import archive, packed
-from io import BytesIO
 from common.training.export import pack_weights
 root=fit.ROOT
 read=fit.read
