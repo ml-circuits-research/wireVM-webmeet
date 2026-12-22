@@ -1,0 +1,11 @@
+# Balanced references for the clean Linked projection
+
+Registered before receiving the accepted supplement. See [the four-cell backbone comparison](../balanced34/) and [transfer32](../transfer32/). The development results motivated this follow-up. This folder records training only.
+
+For each of toolVSS and wireVSS estimate one deterministic Linked projection on the original input 1 exchange policy, before any backward31 continuation. Reuse the exact expanded role32 training prefix from transfer32, including 1,874 admitted requests, 2,896 supervised object slots and 19,260 typed alternatives. Append every accepted balanced request from the registered supplement. Use the earlier fit's numeric features, every existing object slot, all competing typed addresses at the supervised prefix, and the same pairwise logistic objective with its unit squared-norm penalty. The original policy provides each logit margin. No model trained on the new examples supplies these logits.
+
+Preserve each sibling group across admission, normalized exact overlap screening, replay, training and accounting. A single eligible add/edit sibling without the matching request is a preparation error. Check sibling reciprocity, common board, common training assignment and agreement with the independent reader. Keep the original trace order within the 1,874 requests and preserve admitted supplement order. Check the original prefix schedule hash before extending the loss. No split, subsampling or selection by evaluation score.
+
+Add examples are part of replay and the labelled group ledger. A create action has no argument pointing to an existing object and therefore contributes no object comparison. The matched whole-policy study supervises the decision to create or edit. Keep each contribution count visible by requested reference manner and acceptance outcome. No vertical references are covered.
+
+Store the compact learned tensor and metadata in each architecture's balancedPointer34 candidates folder. Verify the frozen parent parameter bytes, training prefix and tensor digests, the reconstructed archive, and JavaScript vs Python score differences. The matched deployment to continued policies and all development panels are handled in balanced34. Do not infer downstream success from training pairs.
