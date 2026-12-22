@@ -1,4 +1,6 @@
 export const jobs={
+  entry49:['entryauthor49','entry49'],
+  response48:['responseauthor48','response48'],
   control45:['controlauthor45','lookup41'],
   variation45:['variationauthor45','lookup41'],
   close45:['closeauthor45','lookup41'],

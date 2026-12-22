@@ -16,7 +16,7 @@ for f in models wireVMTools runs tools/interview "$t/arms.mjs" "$t/backward31" "
   ln -s "$root/$w/$f" "$run/$w/$f"
 done
 cp "$w/$t/exchanges/reader.mjs" "$run/$w/$t/exchanges/"
-cp "$w/$t/lookup41/"{evaluate,replay}.mjs "$run/$w/$t/lookup41/"
+cp "$w/$t/lookup41/"{evaluate,replay,replay-plan}.mjs "$run/$w/$t/lookup41/"
 cp "$w/$q/cases.jsonl" "$run/$w/$q/"
 sha256sum "$run/nlu-demo/docs/build/nlu/soplang-nlu.mjs" "$run/$w/$t/lookup41/evaluate.mjs"
 if [ "$stage" = free45 ]; then

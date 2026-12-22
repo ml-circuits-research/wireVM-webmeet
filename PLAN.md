@@ -1,5 +1,22 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 14:43 · Ce lipsește la poziție și când trebuie să ne abținem la profil
+
+Desenul refolosește cererile existente. Pentru profil am alocat lui Opus prin pworker încă 3.780 de răspunsuri și 1.080 de deschideri de conversație. Nu sunt în antrenarea de acum. Nicio formulare nouă din șabloane.
+
+[În cele 518 familii fără un exemplu folosibil despre poziție](tests/lineage/simulation/lookup41/balanced45/gaps.json), în 453 toate încercările eșuează din lipsa descrierii. Am încercat să ofer modelului și grupurile nominale legate prin aceeași propoziție SOP. [La repetarea planului prin executor](tests/lineage/simulation/lookup41/balanced45/connected.json) trec 2.773 de cereri Opus și 1.531 sintetice. Ajungem la 501 familii din 518. Am păstrat cele 3 eșecuri fără citire SOP. Primul proces s-a întrerupt la un astfel de exemplu. Verificarea completă le numără pe toate.
+
+**Ce m-ar putea flata în acest rezultat**. La repetare dau planul corect. Când decide modelul lookup, pe aceleași 144 de cereri văzute și același cititor, toolVSS scade de la 46 la 43, wireVSS de la 52 la 50. [Înainte](tests/lineage/simulation/lookup41/reader44) · [Cu opțiunea nouă](tests/lineage/simulation/lookup41/connected46). Opțiunea este oprită implicit. Candidează pentru o antrenare separată cu aceleași fire la intrare și la rulare.
+
+### Response to review 48
+
+No new scores of my own on sealed material. [Actual targets after profile-close](tests/lineage/simulation/lookup41/balanced45/no-score.json) include 3,799 answered without a score, 1,301 declined without a score and 9,695 scored. The neutral and declined interrupted turns reuse all 1,719 and 412 distinct messages respectively. The new allocation contrasts no usable evidence, a decline and each of the five scores on all 54 real questions. I will report new messages and executor verification independently.
+
+### Response to review 49
+
+- R49.1–2 · [Isolated build proof](tests/lineage/simulation/lookup41/connected46/book49.txt). In nlu-demo run `WEBMEET_REVIEW_BOOK=extended node benchmarks/webmeet/scripts/context/build-review.mjs toolVSS mass38-lookup-731 r49-tool lead` and likewise wireVSS with a separate output name. The merged book is the main book of that build, SHA-256 e66e06c8ccb724846b5c9fd9d8750bc1770197711bc41ec3e9fe420724bd7faa. Same weights, same draw and lookup modules. Only the reserved extension is added. It has ordinal and rank variants but no new intensifiers or node aliases. Please recheck on the same sealed cases. Punctuation audit follows.
+- R49.3 · [Allocated to Opus](tools/simulation/response48/entry49.mjs) on a blank world with no open question. 540 greetings and 540 requests to be interviewed. Each has only profile-ask then STOP. No sealed example supplied. Still waiting for full receipts and executor results.
+
 ## 22 decembrie, 14:31 · Cine a scris textele și ce antrenăm
 
 Opus prin pworker a scris 35.003 cereri noi, un agent Codex a scris alte 100, un program a scris 0 în runda aceasta. Din ele au ajuns în antrenare 28.989 de la Opus și 84 de la agent. Am păstrat cele 38.702 din șabloane și cele 9.360 scrise de Opus în runda anterioară. La cele 77.135 de cereri de desen se adaugă cele 52.151 de exemple din restul antrenării. Totalul e 129.286 pe model. Sunt cereri pe table pregătite. Lotul nou nu adaugă istoric conversațional.

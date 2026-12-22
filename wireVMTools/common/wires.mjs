@@ -69,6 +69,45 @@ function linkedValues(syntax,nominal,sources){
   }
   for(const id of links.keys())extend(id,phrase(wires.get(id)),[id])
 }
+// Experimental value projection. Include adjacent nominal relations sharing a
+// syntactic component, even when several attach to the clause. The policy
+// sees all alternatives. No word, label, world or target is consulted.
+function connectedValues(syntax,nominal,sources){
+  const parents=new Map(syntax.map(w=>[w.id,w.id]))
+  const modifiers=new Map()
+  function root(id){
+    while(parents.get(id)!==id)id=parents.get(id)
+    return id
+  }
+  for(const w of syntax){
+    for(const [,kind,id] of w.slots){
+      if(kind==='ref'&&parents.has(id))parents.set(root(w.id),root(id))
+    }
+    if(w.type==='syntax.clause'&&!all(w,'negation').length){
+      for(const id of all(w,'complement'))modifiers.set(id,w)
+    }
+  }
+  const words=w=>[...all(w,nominal.parts),get(w,nominal.head)]
+  for(const [i,start] of syntax.entries()){
+    if(start.type!==nominal.type)continue
+    const clause=modifiers.get(start.id)
+    const candidates=[{tokens:words(start),ids:[start.id]}]
+    if(clause)for(const m of all(clause,'modifier')){
+      candidates.push({tokens:[...words(start),m],ids:[start.id,clause.id]})
+    }
+    for(let j=i+1;j+1<syntax.length;j+=2){
+      const link=syntax[j],end=syntax[j+1],marker=all(link,'marker')
+      if(link.type!=='syntax.relation'||all(link,'negation').length||end.type!==nominal.type||
+          get(link,'to')!==end.id||!marker.length||root(link.id)!==root(start.id))break
+      for(const {tokens,ids} of candidates){
+        tokens.push(...marker,...words(end))
+        ids.push(link.id,end.id)
+        const value=tokens.join(' ')
+        if(!sources.has(value))sources.set(value,new Set(ids))
+      }
+    }
+  }
+}
 export function perception(config,sentences,index){
   const syntax=sentences.flatMap((a,i)=>turn(a,i,'user').slice(1))
   const user=wire('user','channel.turn',atom('speaker','user'),atom('listener','assistant'),atom('index',index),
@@ -93,6 +132,7 @@ export function perception(config,sentences,index){
     }
   }
   if(config.valueProjection!=='nominal-v1')linkedValues(syntax,config.copyGroup,sources)
+  if(config.valueProjection==='connected-nominals-v2')connectedValues(syntax,config.copyGroup,sources)
   for(const value of [...sources.keys()].sort(sort)){
     const ids=[...sources.get(value)],key=handle(value)
     let source=ids[0]

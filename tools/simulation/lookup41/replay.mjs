@@ -8,13 +8,9 @@ import assert from 'node:assert/strict'
 import {once} from 'node:events'
 import {join} from 'node:path'
 import {openModel,dataset} from '../../../models/common/release.mjs'
-import {sentences} from '../../../models/common/training/translate.mjs'
-import {start} from '../../../wireVMTools/diagram/scene.mjs'
-import {all,get} from '../../../wireVMTools/common/wires.mjs'
-import {request} from '../../../wireVMTools/common/inference.mjs'
-import {wireTarget} from '../../../wireVMTools/common/policy-contract.mjs'
 import {policy} from '../arms.mjs'
-import {digest,file,load,literal} from '../backward31/core.mjs'
+import {replay} from './replay-plan.mjs'
+import {digest,file,load} from '../backward31/core.mjs'
 import {readReply,readerHash,closeReader} from '../exchanges/reader.mjs'
 import {answer} from '../author38/result.mjs'
 import {utterances} from './utterances.mjs'
@@ -76,66 +72,9 @@ if(variation==='free45'){
 const {runtime}=await openModel('wireVSS',{weights:false,tools:['controls','controls45'].includes(source)?withAcknowledgement:undefined,observer:'typed'})
 runtime.inputCondition='input4'
 const active=await policy(runtime,'frozen')
-const cfg=active.lib.config
 const run=join(output,source+'-'+variation)
 mkdirSync(run,{recursive:true})
 const stream=createWriteStream(join(run,lane+'.jsonl'),{flags:'wx'})
-const clean=s=>s.toLowerCase().replace(/\s+/gu,' ').trim()
-async function replay(row,record){
-  const syntax=await readReply(record.say)
-  record.syntax=syntax
-  const state={...start(row.scene),focus:row.focus??''}
-  const tx=request(active,state,sentences(syntax))
-  const values=tx.inputWires.filter(w=>w.type==='vm.value')
-  const calls=[],hits=[]
-  record.calls=calls
-  record.hits=hits
-  for(const goal of row.intents??[row]){
-    let index=0
-    for(const step of goal.calls){
-      const item=structuredClone(step)
-      let hint
-      if(item.type==='tool.draw-find'){
-        hint=goal.hints[index++]
-        assert.equal(step.args.query,literal(hint.phrase))
-        const phrase=clean(hint.phrase)
-        const options=[phrase,'the '+phrase,phrase+' one','the '+phrase+' one']
-        const candidates=values.filter(w=>options.includes(clean(get(w,'text'))))
-        if(!candidates.length)throw Error('unavailable description')
-        item.args.query=candidates.sort((a,b)=>get(b,'text').length-get(a,'text').length)[0].id
-      }
-      calls.push(item)
-      wireTarget(cfg,tx.enc,item)
-      await tx.step(item)
-      if(hint){
-        const w=tx.observations.at(-1)
-        assert.equal(w.type,'draw.outcome')
-        const o={objects:all(w,'object'),status:get(w,'status'),basis:all(w,'basis')}
-        hits.push(o)
-        if(o.status!==hint.status||digest([...o.objects].sort())!==digest([...hint.objects].sort()))throw Error('incorrect lookup')
-      }
-    }
-    assert.equal(index,goal.hints.length)
-  }
-  assert.equal(calls.length,row.calls.length)
-  wireTarget(cfg,tx.enc,null)
-  const result=await active.remember({...tx.finish(),observations:tx.observations,calls})
-  const after=result.session.scene
-  const expected=(row.intents??[row]).flatMap(goal=>goal.calls).filter(t=>t.type!=='tool.draw-find')
-  // Replay the assigned effects without lookup using the original handles.
-  // A wrong result cannot be admitted just because a search succeeded.
-  const control=request(active,state,sentences(syntax))
-  for(const t of expected)await control.step(t)
-  const oracle=control.finish().session
-  assert.deepEqual(after,oracle.scene)
-  assert.equal(oracle.focus,result.session.focus)
-  if(expected.at(-1).type==='tool.draw-ask'){
-    assert(result.session.pending)
-    assert.deepEqual(result.session.pending[2],hits.at(-1).objects)
-  }else assert(!result.session.pending)
-  assert(result.replySyntax&&result.presentation.text)
-  Object.assign(record,{after,reply:result.presentation.text,replySyntax:result.replySyntax,accepted:true})
-}
 let count=0,ok=0
 const writer=variation==='opus'?'claude-code-opus':'codex-grammar'
 const variants=['free45','agent45','opus'].includes(variation)?[variation]:variation.split('-').map(Number)
@@ -150,7 +89,7 @@ try{
       const rec={id:row.id+'-v'+v,origin:row.id,parent:row.parent,writer:['free45','agent45'].includes(variation)?'codex-agent':variation==='opus'?writer:row.writer??writer,say,readerHash,accepted:false}
       try{
         if(!say)throw Error('no utterance')
-        await replay(row,rec)
+        await replay(active,row,rec,await readReply(rec.say))
         ok++
       }catch(e){rec.error=e.message.slice(0,160)}
       if(!stream.write(JSON.stringify(rec)+'\n'))await once(stream,'drain')

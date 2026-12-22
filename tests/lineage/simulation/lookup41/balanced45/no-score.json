@@ -1,0 +1,150 @@
+{
+  "sources": {
+    "exchanges-v1": {
+      "trace": "a00caed6645efc229b9c2a85816781cbd273c312f8253416113ec374ed5aba33",
+      "closures": 1372,
+      "counts": {
+        "status.answered.then.tool.profile-observe": 531,
+        "status.answered.score": 1083,
+        "without-message-hash": 1273,
+        "status.answered.then.tool.profile-infer": 552,
+        "status.answered.then.tool.profile-ask": 190,
+        "status.answered.no-score": 190,
+        "masked": 99
+      }
+    },
+    "conversationPlans38/observeFast": {
+      "trace": "10b179aef5db5626a6e430982c38a655c9650e935f18d2fb0f14e43e0724a949",
+      "closures": 1989,
+      "counts": {
+        "status.answered.then.tool.profile-observe": 1989,
+        "status.answered.score": 1989
+      }
+    },
+    "conversationPlans38/infer": {
+      "trace": "45eb1da93a076d1b2ec3663c943d209bdfa711d4866a96bfea70c89427f97d59",
+      "closures": 2118,
+      "counts": {
+        "status.answered.then.tool.profile-infer": 2118,
+        "status.answered.score": 2118
+      }
+    },
+    "conversationPlans38/flows": {
+      "trace": "d36d2a148c38630e4c2d7d13227a7e1c65fc91c3a3b1e199eee979d71357ee8a",
+      "closures": 24,
+      "counts": {
+        "status.answered.then.tool.profile-observe": 8,
+        "status.answered.score": 8,
+        "status.declined.then.tool.profile-ask": 8,
+        "status.declined.no-score": 8,
+        "status.answered.then.tool.profile-ask": 8,
+        "status.answered.no-score": 8
+      }
+    },
+    "conversationPlans38/supplement": {
+      "trace": "dee61eb23f0ecccb6c7918aaaf2a8eb952db013b9c6e41f123c30bafd4e999ec",
+      "closures": 140,
+      "counts": {
+        "status.answered.then.tool.profile-observe": 140,
+        "status.answered.score": 140
+      }
+    },
+    "conversationPlans38/multi": {
+      "trace": "9df0525e94138f0fdf048602bb096603a0d91caec9b045a3f1c9b936dde213ae",
+      "closures": 1826,
+      "counts": {
+        "status.answered.then.tool.profile-infer": 1826,
+        "status.answered.score": 1826
+      }
+    },
+    "conversationPlans38/multiFill": {
+      "trace": "527bd4a2fbc7062420a4fb31c4d66663f2d155b8a1e7afacce908ae0f1dd3695",
+      "closures": 125,
+      "counts": {
+        "status.answered.then.tool.profile-infer": 125,
+        "status.answered.score": 125
+      }
+    },
+    "conversationPlans38/multiShort": {
+      "trace": "33d2307ae46961f60eb89739ed4c12f3959a7bafb3d33e9dab0affda67f48757",
+      "closures": 20,
+      "counts": {
+        "status.answered.then.tool.profile-infer": 20,
+        "status.answered.score": 20
+      }
+    },
+    "conversationPlans38/returns": {
+      "trace": "3517e556bd4100f4dd37937e87c47c144b385b99ebea1034b61809b6b2ad7c21",
+      "closures": 858,
+      "counts": {
+        "status.declined.then.tool.profile-ask": 429,
+        "status.declined.no-score": 429,
+        "status.answered.then.tool.profile-infer": 268,
+        "status.answered.score": 268,
+        "status.answered.then.tool.profile-ask": 161,
+        "status.answered.no-score": 161
+      }
+    },
+    "conversationPlans38/neutral": {
+      "trace": "f4e69082c4b971167c595c157c7855e876be83bfe44cc4cac95cbda26fb12fb8",
+      "closures": 1720,
+      "counts": {
+        "status.answered.then.tool.profile-ask": 1720,
+        "status.answered.no-score": 1720
+      }
+    },
+    "conversationPlans38/refusal": {
+      "trace": "8e91d370ab569285b1070b28cce92c2dce90cd608cfd8690dcab3f829a16e8ce",
+      "closures": 432,
+      "counts": {
+        "status.declined.then.tool.profile-ask": 432,
+        "status.declined.no-score": 432
+      }
+    },
+    "interrupted39": {
+      "trace": "45404802ab173305895fad91a1e4ff526d6126f7bcce2020f05503f76cec5f03",
+      "closures": 4270,
+      "counts": {
+        "status.answered.then.tool.profile-infer": 2118,
+        "status.answered.score": 2118,
+        "status.answered.then.tool.profile-ask": 1720,
+        "status.answered.no-score": 1720,
+        "status.declined.then.tool.profile-ask": 432,
+        "status.declined.no-score": 432
+      }
+    }
+  },
+  "counts": {
+    "status.answered.then.tool.profile-observe": 2668,
+    "status.answered.score": 9695,
+    "without-message-hash": 1273,
+    "status.answered.then.tool.profile-infer": 7027,
+    "status.answered.then.tool.profile-ask": 3799,
+    "status.answered.no-score": 3799,
+    "masked": 99,
+    "status.declined.then.tool.profile-ask": 1301,
+    "status.declined.no-score": 1301
+  },
+  "uniqueWithMessageHash": {
+    "status.answered.score": 6494,
+    "status.declined.no-score": 849,
+    "status.answered.no-score": 1888
+  },
+  "overlapOfDirectAndInterrupted": {
+    "status.answered.no-score": {
+      "direct": 1888,
+      "interrupted": 1719,
+      "shared": 1719
+    },
+    "status.answered.score": {
+      "direct": 6494,
+      "interrupted": 2118,
+      "shared": 2118
+    },
+    "status.declined.no-score": {
+      "direct": 849,
+      "interrupted": 412,
+      "shared": 412
+    }
+  }
+}

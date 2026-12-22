@@ -1,0 +1,157 @@
+{
+  "mode": "wireVSS",
+  "stage": "lookup",
+  "suite": "transfer",
+  "acknowledgement": true,
+  "weights": "89d59d02d3cba3cd7022f3a68f0083cf4a930d41cb99e0a451445d1e5e1a68a4",
+  "readerHash": "23342f01014c631b3e9fc6275711ea44344f70e47f6b5e6bf7aa76facdc66f1c",
+  "fixtures": "e4f28023454bf5f6435527a10807325562549fa71e97ec7e54d66d4026b5c170",
+  "script": "5481fd4c73adfdc4a3875f558c42e820b6bc77c6f8e0dfb9592632fb8c1784e5",
+  "raw": "3bc08416e1da52048d23d64535e5e9e5a47f3fc7a5b5638bd7bc16675ac85fef",
+  "books": {
+    "base": "cbfb67552cb6c6f031859f9b2a908af4880b76810d3192d8f1eef0e955021188"
+  },
+  "totals": {
+    "base": {
+      "n": 144,
+      "pass": 50,
+      "changed": 45,
+      "failed": 17,
+      "succeeded": 63,
+      "goals": 246
+    },
+    "base/exact": {
+      "n": 24,
+      "pass": 11,
+      "changed": 6,
+      "failed": 4,
+      "succeeded": 14,
+      "goals": 39
+    },
+    "base/original": {
+      "n": 48,
+      "pass": 16,
+      "changed": 15,
+      "failed": 7,
+      "succeeded": 20,
+      "goals": 82
+    },
+    "base/goals-1": {
+      "n": 72,
+      "pass": 42,
+      "changed": 21,
+      "failed": 6,
+      "succeeded": 42,
+      "goals": 72
+    },
+    "base/single-colour": {
+      "n": 18,
+      "pass": 6,
+      "changed": 9,
+      "failed": 0,
+      "succeeded": 6,
+      "goals": 18
+    },
+    "base/swapped": {
+      "n": 48,
+      "pass": 18,
+      "changed": 14,
+      "failed": 4,
+      "succeeded": 23,
+      "goals": 82
+    },
+    "base/permuted": {
+      "n": 48,
+      "pass": 16,
+      "changed": 16,
+      "failed": 6,
+      "succeeded": 20,
+      "goals": 82
+    },
+    "base/single-arrow": {
+      "n": 18,
+      "pass": 9,
+      "changed": 9,
+      "failed": 6,
+      "succeeded": 9,
+      "goals": 18
+    },
+    "base/single-inspect": {
+      "n": 18,
+      "pass": 12,
+      "changed": 0,
+      "failed": 0,
+      "succeeded": 12,
+      "goals": 18
+    },
+    "base/single-remark": {
+      "n": 18,
+      "pass": 15,
+      "changed": 3,
+      "failed": 0,
+      "succeeded": 15,
+      "goals": 18
+    },
+    "base/goals-2": {
+      "n": 42,
+      "pass": 8,
+      "changed": 20,
+      "failed": 7,
+      "succeeded": 21,
+      "goals": 84
+    },
+    "base/goals-3": {
+      "n": 30,
+      "pass": 0,
+      "changed": 4,
+      "failed": 4,
+      "succeeded": 0,
+      "goals": 90
+    },
+    "base/two-word": {
+      "n": 24,
+      "pass": 3,
+      "changed": 3,
+      "failed": 3,
+      "succeeded": 3,
+      "goals": 42
+    },
+    "base/shared-stem": {
+      "n": 24,
+      "pass": 3,
+      "changed": 5,
+      "failed": 2,
+      "succeeded": 3,
+      "goals": 42
+    },
+    "base/code": {
+      "n": 24,
+      "pass": 10,
+      "changed": 6,
+      "failed": 3,
+      "succeeded": 13,
+      "goals": 42
+    },
+    "base/invented": {
+      "n": 24,
+      "pass": 13,
+      "changed": 9,
+      "failed": 5,
+      "succeeded": 14,
+      "goals": 39
+    },
+    "base/near-spelling": {
+      "n": 24,
+      "pass": 10,
+      "changed": 16,
+      "failed": 0,
+      "succeeded": 16,
+      "goals": 42
+    },
+    "parents": {
+      "n": 48,
+      "all": 15,
+      "some": 19
+    }
+  }
+}

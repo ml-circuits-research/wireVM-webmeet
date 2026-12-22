@@ -1,0 +1,285 @@
+{
+  "hashes": {
+    "coverage.jsonl.gz": "ceaf3a47f7f59ec365af11b181ac656ce051cd101e9d4546de7ebfb4a54d4077",
+    "relative.jsonl.gz": "918f3f254b64dab33d743daa56055897cd20aec9df10b68df2247b6744f94485",
+    "receipts/relative-opus.jsonl.gz": "b4e3f66b9a3a087432e6c953218ced436ae7e27bda33110511b8f62211c12d58",
+    "receipts/relative-0-1.jsonl.gz": "928b789483f8ec5db954ac6435860bb39a2c3b18d39f1e0fb2f5a01007d7d46f",
+    "relative45.jsonl.gz": "73fba2ffde7b36d0f2916583d964a31524ec9e9b41f678fde68a833bdd147cc1",
+    "receipts/relative45-opus.jsonl.gz": "6ae7a65eeabf180fa60e896c6ddf39d70d634552fd1721e6b068812cb8b0cf94"
+  },
+  "totals": {
+    "relative-opus": {
+      "rows": 7584,
+      "accepted": 4464,
+      "baseValues": 172568,
+      "baseCovers": 4684,
+      "siblingsValues": 183504,
+      "siblingsCovers": 5901,
+      "modifiersValues": 187009,
+      "modifiersCovers": 6760,
+      "unavailable description": 2847,
+      "modifiersPotential": 2041,
+      "siblingsPotential": 1193,
+      "Unreachable pointer tool.draw-set.value": 159,
+      "Unreachable pointer tool.draw-rename.name": 110,
+      "Cannot read committed reply ": 4
+    },
+    "all": {
+      "rows": 30792,
+      "accepted": 16462,
+      "baseValues": 750451,
+      "baseCovers": 16951,
+      "siblingsValues": 822892,
+      "siblingsCovers": 24310,
+      "modifiersValues": 841037,
+      "modifiersCovers": 27368,
+      "unavailable description": 13665,
+      "modifiersPotential": 10279,
+      "siblingsPotential": 7274,
+      "Unreachable pointer tool.draw-set.value": 380,
+      "Unreachable pointer tool.draw-rename.name": 271,
+      "Cannot read committed reply ": 12,
+      "incorrect lookup": 2
+    },
+    "empty": {
+      "rows": 5292,
+      "unavailable description": 5152,
+      "baseValues": 132258,
+      "siblingsValues": 151721,
+      "siblingsCovers": 3231,
+      "siblingsPotential": 3156,
+      "modifiersValues": 156418,
+      "modifiersCovers": 4477,
+      "modifiersPotential": 4351,
+      "Unreachable pointer tool.draw-set.value": 103,
+      "Unreachable pointer tool.draw-rename.name": 34,
+      "Cannot read committed reply ": 3
+    },
+    "relative-0-1": {
+      "rows": 15168,
+      "accepted": 7194,
+      "baseValues": 401085,
+      "baseCovers": 7321,
+      "siblingsValues": 450608,
+      "siblingsCovers": 11909,
+      "modifiersValues": 460170,
+      "modifiersCovers": 13072,
+      "unavailable description": 7815,
+      "siblingsPotential": 4568,
+      "modifiersPotential": 5729,
+      "Unreachable pointer tool.draw-rename.name": 158,
+      "Cannot read committed reply ": 1
+    },
+    "relative45-opus": {
+      "rows": 8040,
+      "accepted": 4804,
+      "baseValues": 176798,
+      "baseCovers": 4946,
+      "siblingsValues": 188780,
+      "siblingsCovers": 6500,
+      "modifiersValues": 193858,
+      "modifiersCovers": 7536,
+      "unavailable description": 3003,
+      "siblingsPotential": 1513,
+      "modifiersPotential": 2509,
+      "Unreachable pointer tool.draw-set.value": 221,
+      "Unreachable pointer tool.draw-rename.name": 3,
+      "Cannot read committed reply ": 7,
+      "incorrect lookup": 2
+    }
+  },
+  "scenarios": {
+    "all": {
+      "plans": 518,
+      "siblingsPotential": 309,
+      "modifiersPotential": 501,
+      "allMissingDescription": 453
+    },
+    "status/missingAnchor": {
+      "plans": 125,
+      "siblingsPotential": 71,
+      "modifiersPotential": 121,
+      "allMissingDescription": 110
+    },
+    "direction/left": {
+      "plans": 137,
+      "siblingsPotential": 41,
+      "modifiersPotential": 132,
+      "allMissingDescription": 119
+    },
+    "anchor/triple": {
+      "plans": 51,
+      "siblingsPotential": 25,
+      "modifiersPotential": 48,
+      "allMissingDescription": 45
+    },
+    "filter/ordinal": {
+      "plans": 150,
+      "siblingsPotential": 150,
+      "modifiersPotential": 150,
+      "allMissingDescription": 131
+    },
+    "status/ambiguousAnchor": {
+      "plans": 105,
+      "modifiersPotential": 103,
+      "allMissingDescription": 90,
+      "siblingsPotential": 65
+    },
+    "anchor/sizeShape": {
+      "plans": 41,
+      "modifiersPotential": 39,
+      "allMissingDescription": 37,
+      "siblingsPotential": 22
+    },
+    "filter/plain": {
+      "plans": 36,
+      "modifiersPotential": 35,
+      "allMissingDescription": 28,
+      "siblingsPotential": 18
+    },
+    "direction/right": {
+      "plans": 157,
+      "modifiersPotential": 146,
+      "allMissingDescription": 137,
+      "siblingsPotential": 45
+    },
+    "anchor/size": {
+      "plans": 50,
+      "modifiersPotential": 49,
+      "allMissingDescription": 44,
+      "siblingsPotential": 23
+    },
+    "filter/colourShape": {
+      "plans": 32,
+      "modifiersPotential": 32,
+      "allMissingDescription": 29,
+      "siblingsPotential": 12
+    },
+    "status/missingTarget": {
+      "plans": 124,
+      "modifiersPotential": 116,
+      "allMissingDescription": 104,
+      "siblingsPotential": 66
+    },
+    "anchor/sideShape": {
+      "plans": 39,
+      "modifiersPotential": 38,
+      "allMissingDescription": 34,
+      "siblingsPotential": 18
+    },
+    "filter/extremum": {
+      "plans": 29,
+      "modifiersPotential": 29,
+      "allMissingDescription": 27,
+      "siblingsPotential": 12
+    },
+    "status/ambiguousTarget": {
+      "plans": 123,
+      "modifiersPotential": 120,
+      "allMissingDescription": 108,
+      "siblingsPotential": 66
+    },
+    "anchor/colour": {
+      "plans": 40,
+      "modifiersPotential": 39,
+      "allMissingDescription": 37,
+      "siblingsPotential": 18
+    },
+    "filter/colour": {
+      "plans": 37,
+      "modifiersPotential": 36,
+      "allMissingDescription": 33,
+      "siblingsPotential": 18
+    },
+    "filter/sideShape": {
+      "plans": 32,
+      "modifiersPotential": 30,
+      "allMissingDescription": 28,
+      "siblingsPotential": 15
+    },
+    "direction/bottom": {
+      "plans": 111,
+      "siblingsPotential": 110,
+      "modifiersPotential": 110,
+      "allMissingDescription": 99
+    },
+    "anchor/ordinalColour": {
+      "plans": 157,
+      "siblingsPotential": 136,
+      "modifiersPotential": 155,
+      "allMissingDescription": 133
+    },
+    "direction/top": {
+      "plans": 113,
+      "siblingsPotential": 113,
+      "modifiersPotential": 113,
+      "allMissingDescription": 98
+    },
+    "anchor/colourShape": {
+      "plans": 40,
+      "siblingsPotential": 20,
+      "modifiersPotential": 38,
+      "allMissingDescription": 37
+    },
+    "filter/sizeShape": {
+      "plans": 24,
+      "siblingsPotential": 13,
+      "modifiersPotential": 23,
+      "allMissingDescription": 21
+    },
+    "filter/size": {
+      "plans": 39,
+      "allMissingDescription": 35,
+      "siblingsPotential": 15,
+      "modifiersPotential": 37
+    },
+    "filter/side": {
+      "plans": 47,
+      "siblingsPotential": 19,
+      "modifiersPotential": 45,
+      "allMissingDescription": 43
+    },
+    "anchor/label": {
+      "plans": 29,
+      "modifiersPotential": 29,
+      "allMissingDescription": 23,
+      "siblingsPotential": 11
+    },
+    "filter/shape": {
+      "plans": 34,
+      "modifiersPotential": 31,
+      "allMissingDescription": 32,
+      "siblingsPotential": 12
+    },
+    "filter/triple": {
+      "plans": 30,
+      "siblingsPotential": 13,
+      "modifiersPotential": 27,
+      "allMissingDescription": 25
+    },
+    "filter/sizeColour": {
+      "plans": 28,
+      "allMissingDescription": 21,
+      "siblingsPotential": 12,
+      "modifiersPotential": 26
+    },
+    "anchor/shape": {
+      "plans": 44,
+      "siblingsPotential": 23,
+      "modifiersPotential": 41,
+      "allMissingDescription": 36
+    },
+    "status/unique": {
+      "plans": 41,
+      "siblingsPotential": 41,
+      "modifiersPotential": 41,
+      "allMissingDescription": 41
+    },
+    "anchor/focus": {
+      "plans": 27,
+      "modifiersPotential": 25,
+      "allMissingDescription": 27,
+      "siblingsPotential": 13
+    }
+  }
+}

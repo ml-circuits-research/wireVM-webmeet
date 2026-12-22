@@ -1,0 +1,23 @@
+{
+  "original": 518,
+  "represented": 501,
+  "rows": 5292,
+  "authors": {
+    "claude-code-opus": {
+      "attempts": 3354,
+      "passed": 2773
+    },
+    "codex-grammar": {
+      "attempts": 1938,
+      "passed": 1531
+    }
+  },
+  "reasons": {
+    "replayed": 4304,
+    "unavailable description": 800,
+    "Unreachable pointer tool.draw-set.value": 131,
+    "Unreachable pointer tool.draw-rename.name": 54,
+    "No archived reading": 3
+  },
+  "sha256": "ae9c9f6377305a5adf502030e50082c732ca5bf0c17d6120608e92e0eb11fb26"
+}
