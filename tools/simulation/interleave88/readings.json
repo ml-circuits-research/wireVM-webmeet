@@ -1,0 +1,51 @@
+{
+  "sources": {
+    "mixed72/train/opus.jsonl.gz": "a7671fb587520cbf59463b5e7fba9e0b3031f82e59b85a5873af92c6ad5c4110",
+    "openings86/replay.jsonl.gz": "c96b421227d07cb22ccb88ea2540f4ce37ed0ea64116fdbe834b2e2df06a7fe6",
+    "mixed72/allocation.json": "a344411688c103a26cf8dfe7a36d87f54725d2a6bedb8ac4bcc450c1440154d2"
+  },
+  "prompt": "When a group is stuck and nobody is in charge, what do you usually find yourself doing?",
+  "readings": {
+    "invite": {
+      "say": "Pick a subject and ask me about it. Anything that helps build my profile is fine.",
+      "syntax": "@w1 syntax.clause form=imperative verb=\"Pick\" complement=$w2\n@w2 syntax.nominal dependent=\"a\" head=\"subject\"\n@w3 syntax.coordination conjunction=\"and\" conjunct=$w1 conjunct=$w4\n@w4 syntax.clause form=imperative verb=\"ask\" complement=$w5\n@w5 syntax.nominal head=\"me\"\n@w6 syntax.relation marker=\"about\" from=$w4 to=$w7\n@w7 syntax.nominal head=\"it\"\n@w8 syntax.nominal head=\"Anything\"\n@w9 syntax.relation marker=\"that\" from=$w8 to=$w10\n@w10 syntax.clause form=declarative verb=\"helps\"\n@w11 syntax.clause form=nonfinite verb=\"build\"\n@w12 syntax.nominal dependent=\"my\" head=\"profile\"\n@w13 syntax.clause form=declarative verb=\"is\" modifier=\"fine\" subject=$w12\n@w14 syntax.relation from=$w10 to=$w11\n@w15 syntax.relation from=$w11 to=$w13\n@w16 syntax.clause form=fragment complement=$w8"
+    },
+    "cats": {
+      "say": "How many legs do cats have?",
+      "syntax": "@x0 syntax.nominal dependent=\"How\" dependent=\"many\" head=\"legs\"\n@x1 syntax.clause form=interrogative auxiliary=\"do\" verb=\"have\" complement=$x0 subject=$x2\n@x2 syntax.nominal head=\"cats\"",
+      "source": "knowledge86-841#0"
+    },
+    "hen": {
+      "say": "What is a baby hen called?",
+      "syntax": "@x0 syntax.nominal head=\"What\"\n@x1 syntax.clause form=interrogative auxiliary=\"is\" verb=\"called\" complement=$x0 subject=$x2\n@x2 syntax.nominal dependent=\"a\" dependent=\"baby\" head=\"hen\"",
+      "source": "knowledge86-6#0"
+    },
+    "lead": {
+      "say": "I step up and organise.",
+      "syntax": "@w1 syntax.nominal head=\"I\"\n@w2 syntax.clause form=declarative verb=\"step\" modifier=\"up\" subject=$w1\n@w3 syntax.coordination conjunction=\"and\" conjunct=$w2 conjunct=$w4\n@w4 syntax.clause form=declarative verb=\"organise\"",
+      "source": "mixed72-72fa1383b429e907f5-opus",
+      "lines": [
+        1,
+        4
+      ]
+    },
+    "paint": {
+      "say": "Colour Athens green",
+      "syntax": "@w5 syntax.clause form=imperative verb=\"Colour\" modifier=\"green\" complement=$w6\n@w6 syntax.nominal head=\"Athens\"",
+      "source": "mixed72-72fa1383b429e907f5-opus",
+      "lines": [
+        5,
+        6
+      ]
+    },
+    "size": {
+      "say": "make GreenPass small.",
+      "syntax": "@w8 syntax.clause form=imperative verb=\"make\" modifier=\"small\" complement=$w9\n@w9 syntax.nominal head=\"GreenPass\"",
+      "source": "mixed72-72fa1383b429e907f5-opus",
+      "lines": [
+        8,
+        9
+      ]
+    }
+  }
+}

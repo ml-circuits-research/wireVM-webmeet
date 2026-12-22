@@ -1,0 +1,56 @@
+{
+  "board": [["Athens","blue"],["GreenPass","orange"]],
+  "facts": {
+    "cats":{"question":"cats","find":"findCats","answer":"getLegs","value":"4","record":"k.animals.animal.cat","source":"hand-core 1"},
+    "hen":{"question":"hen","find":"findHen","answer":"getBaby","value":"chick","record":"k.animals.animal.hen","source":"hand-core 1"}
+  },
+  "calls": {
+    "ask":{"type":"tool.profile-ask","args":{"action":"action.continue"}},
+    "close":{"type":"tool.profile-close","args":{"question":"@question","status":"status.answered"}},
+    "infer":{"type":"tool.profile-infer","args":{"axis":"axis.lead","score":"score.5"}},
+    "paint":{"type":"tool.draw-set","args":{"target":"obj1","property":"p.colour","value":"literal.green"}},
+    "size":{"type":"tool.draw-set","args":{"target":"obj2","property":"p.size","value":"literal.small"}},
+    "findCats":{"type":"tool.knowledge-find","args":{"query":"literal.cats","source":"knowledge.general"}},
+    "getLegs":{"type":"tool.knowledge-get","args":{"batch":"@findCats","field":"kb.legs","direction":"direction.value"}},
+    "findHen":{"type":"tool.knowledge-find","args":{"query":"literal.hen","source":"knowledge.general"}},
+    "getBaby":{"type":"tool.knowledge-get","args":{"batch":"@findHen","field":"kb.baby","direction":"direction.value"}},
+    "fakeBatch":{"type":"tool.knowledge-get","args":{"batch":"batch.t777","field":"kb.baby","direction":"direction.value"}},
+    "staleBatch":{"type":"tool.knowledge-get","args":{"batch":"@pastBatch","field":"kb.legs","direction":"direction.value"}},
+    "badQuery":{"type":"tool.knowledge-find","args":{"query":"literal.notSupplied","source":"knowledge.general"}},
+    "badArrow":{"type":"tool.draw-arrow","args":{"from":"obj1","to":"obj77"}}
+  },
+  "cases":[
+    {"id":"drawing","legacy":"supported","input":["paint","size"],"plan":["paint","size"]},
+    {"id":"cats","legacy":"supported","input":["cats"],"plan":["findCats","getLegs"]},
+    {"id":"hen","legacy":"supported","input":["hen"],"plan":["findHen","getBaby"]},
+    {"id":"profile","legacy":"supported","prior":"question","input":["lead"],"plan":["close","infer"]},
+    {"id":"leave-open","legacy":"supported","prior":"question","input":["hen"],"plan":["findHen","getBaby"]},
+    {"id":"profile-and-fact","legacy":"supported","prior":"question","input":["lead","cats"],"plan":["close","infer","findCats","getLegs"]},
+
+    {"id":"edit-then-fact","legacy":"unsupported","input":["paint","cats"],"plan":["paint","findCats","getLegs"]},
+    {"id":"fact-then-edit","legacy":"unsupported","input":["hen","size"],"plan":["findHen","getBaby","size"]},
+    {"id":"lookup-edit-answer","legacy":"unsupported","input":["cats","paint"],"plan":["findCats","paint","getLegs"]},
+    {"id":"edits-around-fact","legacy":"unsupported","input":["paint","hen","size"],"plan":["paint","findHen","getBaby","size"]},
+    {"id":"atomic-mix","legacy":"unsupported","atomic":true,"input":["paint","cats","size"],"plan":["paint","findCats","getLegs","size"]},
+    {"id":"two-facts","legacy":"unsupported","input":["cats","hen"],"plan":["findCats","getLegs","findHen","getBaby"]},
+    {"id":"two-batches-reversed","legacy":"unsupported","input":["cats","hen"],"plan":["findCats","findHen","getBaby","getLegs"]},
+    {"id":"two-facts-and-two-edits","legacy":"unsupported","input":["paint","cats","size","hen"],"plan":["paint","findCats","findHen","size","getBaby","getLegs"]},
+    {"id":"profile-first","legacy":"unsupported","prior":"question","input":["lead","paint","hen"],"plan":["close","infer","paint","findHen","getBaby"]},
+    {"id":"profile-between","legacy":"unsupported","prior":"question","input":["cats","lead","size"],"plan":["findCats","close","infer","getLegs","size"]},
+    {"id":"profile-last","legacy":"unsupported","prior":"question","input":["paint","hen","lead"],"plan":["paint","findHen","getBaby","close","infer"]},
+    {"id":"everything","legacy":"unsupported","prior":"question","input":["lead","cats","paint","hen","size"],"plan":["close","findCats","paint","infer","findHen","getLegs","size","getBaby","ask"]},
+    {"id":"unanswered-profile","legacy":"unsupported","prior":"question","input":["cats","size"],"plan":["findCats","size","getLegs"]},
+
+    {"id":"unknown-batch","legacy":"supported","reject":true,"input":["hen"],"plan":["fakeBatch"]},
+    {"id":"previous-turn-batch","legacy":"supported","prior":"pastBatch","input":["cats"],"plan":["staleBatch"],"reject":true},
+    {"id":"wrong-batch-recovery","legacy":"unsupported","input":["cats","paint","hen"],"plan":["findCats","fakeBatch","paint","getLegs","findHen","getBaby"],"issues":["fakeBatch"]},
+    {"id":"invalid-second-query","legacy":"unsupported","input":["hen","size","cats"],"plan":["findHen","getBaby","size","badQuery"],"issues":["badQuery"]},
+    {"id":"bad-edit-at-end","legacy":"unsupported","input":["paint","cats"],"plan":["paint","findCats","getLegs","badArrow"],"issues":["badArrow"]},
+    {"id":"bad-edit-recovery","legacy":"unsupported","input":["cats","paint","size"],"plan":["findCats","paint","badArrow","getLegs","size"],"issues":["badArrow"]},
+    {"id":"profile-recovery","legacy":"unsupported","prior":"question","input":["lead","paint","hen","size"],"plan":["close","findHen","badArrow","infer","paint","getBaby","size"],"issues":["badArrow"]},
+    {"id":"unfinished","legacy":"unsupported","input":["paint","cats"],"plan":["paint","findCats"],"issues":["findCats"]},
+    {"id":"unfinished-preserves-fact","legacy":"unsupported","input":["cats","hen","size"],"plan":["findCats","findHen","getLegs","size"],"issues":["findHen"]},
+    {"id":"atomic-unfinished","legacy":"supported","atomic":true,"reject":true,"input":["hen","paint"],"plan":["findHen","paint"]},
+    {"id":"atomic-failed-edit","legacy":"supported","atomic":true,"reject":true,"input":["paint","cats"],"plan":["paint","findCats","getLegs","badArrow"]}
+  ]
+}
