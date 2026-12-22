@@ -1,0 +1,547 @@
+{
+  "date": "2026-12-22",
+  "scope": "Visible structural diagnosis only. Synthetic fixtures are excluded from suite counts.",
+  "sources": {
+    "schema": "85994c0dbe9b57d8d4b3da096c080dcd8e13cdabb51694201a9984f55205f71d",
+    "author": {
+      "controls": {
+        "cases": "3714be080332a739b653b17823539f03568a69f93d1b9336278632a134531921",
+        "reader": {
+          "model": "23342f01014c631b3e9fc6275711ea44344f70e47f6b5e6bf7aa76facdc66f1c",
+          "bundle": "0ebcc5f74057f06b59b13b179a419dd2e52aab478b070652a4f1ce0e428cd93e"
+        },
+        "readings": "b44daf0da67cf4b335e1e5ae383a8a8d116d0c3d01ba3e9d585a009843b27073",
+        "weights": "8220e1b6ab3a43d53ee602a001b4609b36d30a99a1806f6cdaef1dc7b6671048",
+        "runner": "5b614477660445164a94b4aabfbf9cbe0250760972cafcf96883ce3f760c6dfb",
+        "grader": "a16ba44043a8a5b91d20756290090746ccd83d7127efbc6d1c5c23e96b3728b5",
+        "rules": [
+          "arrow",
+          "name",
+          "property",
+          "size"
+        ],
+        "raw": {
+          "whole": "27b48e58feee9b23f11d17b116391155db454e73073a679806bfc186c3a3f86f",
+          "circuits": "e8c518b96cd1f4d5e6fcadaac6d216c986c8aa1a1b86a2d04c36b123041a8a0f",
+          "oracle": "5092f95ee3cbc4e2ccd58af2ad47dc2c23e6c163a8577fd4c5d444b4424688eb"
+        }
+      },
+      "independent": {
+        "cases": "90e51e95f730c98a01740dc5de6f724fc1e048c6fb05db4f436dac3b373eadf5",
+        "reader": {
+          "model": "23342f01014c631b3e9fc6275711ea44344f70e47f6b5e6bf7aa76facdc66f1c",
+          "bundle": "0ebcc5f74057f06b59b13b179a419dd2e52aab478b070652a4f1ce0e428cd93e"
+        },
+        "readings": "6cee1650f96de98b85a580c5be3efbcc37c143b9d40f3d9047793ad627f5da01",
+        "weights": "8220e1b6ab3a43d53ee602a001b4609b36d30a99a1806f6cdaef1dc7b6671048",
+        "runner": "5b614477660445164a94b4aabfbf9cbe0250760972cafcf96883ce3f760c6dfb",
+        "grader": "a16ba44043a8a5b91d20756290090746ccd83d7127efbc6d1c5c23e96b3728b5",
+        "rules": [
+          "arrow",
+          "name",
+          "property",
+          "size"
+        ],
+        "raw": {
+          "whole": "eb9e975660a7d99e846f5db6122d74e7e671e620c5c45d7c6cef9f4524604882",
+          "circuits": "7f7ba7727d466d09e6ead6eb8c0812cf135bf52337dfe6cfa4baef9626a64dd8",
+          "oracle": "55d3222f24564103a2fe8f409d765d105c973a1b8a6a2d9485d2211c6e8d3af1"
+        }
+      },
+      "dependent": {
+        "cases": "9990d828ac1e85f98533756362053b0687292fdf582637b91cf805abd2105f5d",
+        "reader": {
+          "model": "23342f01014c631b3e9fc6275711ea44344f70e47f6b5e6bf7aa76facdc66f1c",
+          "bundle": "0ebcc5f74057f06b59b13b179a419dd2e52aab478b070652a4f1ce0e428cd93e"
+        },
+        "readings": "4f8d3002adc509d5e8736a8dff5167a736e266f86c03690bc1e4caf98030c5e0",
+        "weights": "8220e1b6ab3a43d53ee602a001b4609b36d30a99a1806f6cdaef1dc7b6671048",
+        "runner": "5b614477660445164a94b4aabfbf9cbe0250760972cafcf96883ce3f760c6dfb",
+        "grader": "a16ba44043a8a5b91d20756290090746ccd83d7127efbc6d1c5c23e96b3728b5",
+        "rules": [
+          "arrow",
+          "name",
+          "property",
+          "size"
+        ],
+        "raw": {
+          "whole": "f19592741fef5740b2323d699c60cabcd40e118ecd4c6ca4ae36eb21dff05d18",
+          "circuits": "95d0c2e5e8009bc81c896e99e0943fc8ad546c17971008a45dd8c93c5a9588da",
+          "oracle": "132aaab45e224fe2983000462286ef1427e889647694d069cc2602d19b772895"
+        }
+      }
+    },
+    "structure": "701174e357ad9420c5c09e4db985c53894c768aa5bf43169319e4f5c4ab05320",
+    "base": "ec6155cf801cf923dc20c3e8032320eed6c515e318d3283f01cf6c727f9f3700",
+    "decode": "c88d308ac56b110fcb08ac8983b3586184097eedc55e18f3004ab3a7b87c37d9",
+    "projection": "d80a811d26159253f93de7fdaf010ab90401bbaa5bbb8ae96a08065a57443bd3",
+    "audit": "e0a98c723dc3c14e39be9a7d442fccdbb03e943686a2d5be5902966914574257"
+  },
+  "raw": "95f5a8f90865fb4d6297195db33f719221390fe70766685d2c88c02b1041f9b6",
+  "suites": {
+    "independent": {
+      "messages": 100,
+      "priorUnits": 275,
+      "units": 300,
+      "required": 192,
+      "priorMisses": 31,
+      "priorExtra": 14,
+      "added": 25,
+      "recovered": 18,
+      "falseNew": 7,
+      "remaining": 13,
+      "extra": 21,
+      "byFamily": {
+        "recovered": {
+          "clauseChildren": 2,
+          "complements": 2,
+          "nominalChildren": 13,
+          "relationSiblings": 1
+        },
+        "falseNew": {
+          "clauseChildren": 2,
+          "nominalChildren": 4,
+          "relationSiblings": 1
+        }
+      },
+      "byReason": {
+        "fewerThanTwoFinite": 13,
+        "joinedWires": 5
+      },
+      "priorAligned": 69,
+      "aligned": 76,
+      "gains": [
+        "independent-053",
+        "independent-057",
+        "independent-063",
+        "independent-064",
+        "independent-069",
+        "independent-079",
+        "independent-080",
+        "independent-087",
+        "independent-089",
+        "independent-096"
+      ],
+      "losses": [
+        "independent-038",
+        "independent-042",
+        "independent-046"
+      ],
+      "extraCutIds": [
+        "independent-020",
+        "independent-038",
+        "independent-042",
+        "independent-046",
+        "independent-071",
+        "independent-073"
+      ],
+      "priorSuccessAtRisk": [
+        "independent-020",
+        "independent-063",
+        "independent-064",
+        "independent-071",
+        "independent-089"
+      ],
+      "wires": 1526,
+      "distinctShared": 67,
+      "copies": 85,
+      "sharingMessages": 19,
+      "ambiguous": 0,
+      "unbound": 0,
+      "missing": 0,
+      "ellipsis": 2,
+      "reachedFromSeveralRoots": 0,
+      "crossingDependents": 0,
+      "crossingCuts": 0,
+      "sharedInsideGap": 2
+    },
+    "dependent": {
+      "messages": 100,
+      "priorUnits": 270,
+      "units": 290,
+      "required": 182,
+      "priorMisses": 36,
+      "priorExtra": 24,
+      "added": 20,
+      "recovered": 18,
+      "falseNew": 2,
+      "remaining": 18,
+      "extra": 26,
+      "byFamily": {
+        "recovered": {
+          "clauseChildren": 2,
+          "clauseRoots": 1,
+          "nominalChildren": 10,
+          "relationChildren": 2,
+          "relationSiblings": 3
+        },
+        "falseNew": {
+          "relationSiblings": 2
+        }
+      },
+      "byReason": {
+        "fewerThanTwoFinite": 17,
+        "joinedWires": 1
+      },
+      "priorAligned": 56,
+      "aligned": 63,
+      "gains": [
+        "dependent-054",
+        "dependent-055",
+        "dependent-056",
+        "dependent-062",
+        "dependent-079",
+        "dependent-086",
+        "dependent-088",
+        "dependent-098",
+        "dependent-100"
+      ],
+      "losses": [
+        "dependent-049",
+        "dependent-071"
+      ],
+      "extraCutIds": [
+        "dependent-049",
+        "dependent-071"
+      ],
+      "priorSuccessAtRisk": [
+        "dependent-062",
+        "dependent-086"
+      ],
+      "wires": 1525,
+      "distinctShared": 50,
+      "copies": 66,
+      "sharingMessages": 14,
+      "ambiguous": 0,
+      "unbound": 0,
+      "missing": 0,
+      "ellipsis": 0,
+      "reachedFromSeveralRoots": 0,
+      "crossingDependents": 0,
+      "crossingCuts": 0,
+      "sharedInsideGap": 1
+    },
+    "controls": {
+      "messages": 100,
+      "priorUnits": 190,
+      "units": 199,
+      "required": 0,
+      "priorMisses": 0,
+      "priorExtra": 90,
+      "added": 9,
+      "recovered": 0,
+      "falseNew": 9,
+      "remaining": 0,
+      "extra": 99,
+      "byFamily": {
+        "recovered": {},
+        "falseNew": {
+          "clauseChildren": 1,
+          "nominalChildren": 4,
+          "relationSiblings": 4
+        }
+      },
+      "byReason": {},
+      "priorAligned": 24,
+      "aligned": 20,
+      "gains": [],
+      "losses": [
+        "controls-006",
+        "controls-015",
+        "controls-017",
+        "controls-055"
+      ],
+      "extraCutIds": [
+        "controls-006",
+        "controls-015",
+        "controls-017",
+        "controls-018",
+        "controls-031",
+        "controls-053",
+        "controls-055",
+        "controls-099"
+      ],
+      "priorSuccessAtRisk": [
+        "controls-017",
+        "controls-031",
+        "controls-053",
+        "controls-055",
+        "controls-087"
+      ],
+      "wires": 1161,
+      "distinctShared": 29,
+      "copies": 31,
+      "sharingMessages": 10,
+      "ambiguous": 0,
+      "unbound": 7,
+      "missing": 0,
+      "ellipsis": 0,
+      "reachedFromSeveralRoots": 0,
+      "crossingDependents": 0,
+      "crossingCuts": 0,
+      "sharedInsideGap": 3
+    }
+  },
+  "fixtures": {
+    "sharedSubgraph": {
+      "shared": {
+        "n": [
+          0,
+          1
+        ],
+        "r": [
+          0,
+          1
+        ],
+        "m": [
+          0,
+          1
+        ]
+      },
+      "missing": [],
+      "ellipses": 0,
+      "copies": 3,
+      "wires": 5,
+      "joins": [],
+      "units": [
+        [
+          "a",
+          "n",
+          "r",
+          "m"
+        ],
+        [
+          "n",
+          "r",
+          "m",
+          "b"
+        ]
+      ],
+      "originalCount": 1,
+      "details": [
+        {
+          "base": 0,
+          "family": "roots",
+          "heads": [
+            "a",
+            "b"
+          ],
+          "gaps": [
+            {
+              "lo": 4,
+              "hi": 4,
+              "crossing": false,
+              "context": true
+            }
+          ],
+          "copied": [
+            "n",
+            "r",
+            "m"
+          ],
+          "joint": [
+            "n",
+            "r",
+            "m"
+          ],
+          "ambiguous": [],
+          "unbound": [],
+          "crossed": []
+        }
+      ],
+      "retired": [],
+      "unbound": [],
+      "ambiguous": []
+    },
+    "crossedRoots": {
+      "shared": {
+        "n": [
+          0,
+          1
+        ]
+      },
+      "missing": [],
+      "ellipses": 0,
+      "copies": 1,
+      "wires": 4,
+      "joins": [],
+      "units": [
+        [
+          "a",
+          "n"
+        ],
+        [
+          "b",
+          "n",
+          "m"
+        ]
+      ],
+      "originalCount": 1,
+      "details": [
+        {
+          "base": 0,
+          "family": "roots",
+          "heads": [
+            "a",
+            "b"
+          ],
+          "gaps": [
+            {
+              "lo": 1,
+              "hi": 1,
+              "crossing": false,
+              "context": false
+            }
+          ],
+          "copied": [
+            "n"
+          ],
+          "joint": [],
+          "ambiguous": [],
+          "unbound": [],
+          "crossed": [
+            "n"
+          ]
+        }
+      ],
+      "retired": [],
+      "unbound": [],
+      "ambiguous": []
+    },
+    "unboundModifier": {
+      "shared": {
+        "f": [
+          0,
+          1
+        ]
+      },
+      "missing": [],
+      "ellipses": 0,
+      "copies": 1,
+      "wires": 5,
+      "joins": [],
+      "units": [
+        [
+          "a",
+          "n",
+          "f"
+        ],
+        [
+          "f",
+          "b",
+          "m"
+        ]
+      ],
+      "originalCount": 3,
+      "details": [],
+      "retired": [
+        1
+      ],
+      "unbound": [
+        "f"
+      ],
+      "ambiguous": []
+    },
+    "ambiguousRelation": {
+      "shared": {
+        "n": [
+          0,
+          1
+        ],
+        "r": [
+          0,
+          1
+        ],
+        "m": [
+          0,
+          1
+        ]
+      },
+      "missing": [],
+      "ellipses": 0,
+      "copies": 3,
+      "wires": 6,
+      "joins": [],
+      "units": [
+        [
+          "a",
+          "n",
+          "r",
+          "m"
+        ],
+        [
+          "n",
+          "r",
+          "m",
+          "b",
+          "p"
+        ]
+      ],
+      "originalCount": 2,
+      "details": [],
+      "retired": [],
+      "unbound": [],
+      "ambiguous": [
+        "r"
+      ]
+    },
+    "trailingGovernor": {
+      "shared": {
+        "a": [
+          0,
+          1
+        ]
+      },
+      "missing": [],
+      "ellipses": 0,
+      "copies": 1,
+      "wires": 6,
+      "joins": [
+        "c"
+      ],
+      "units": [
+        [
+          "a",
+          "b",
+          "r",
+          "m"
+        ],
+        [
+          "a",
+          "d"
+        ]
+      ],
+      "originalCount": 1,
+      "details": [
+        {
+          "base": 0,
+          "family": "nominalChildren",
+          "heads": [
+            "b",
+            "d"
+          ],
+          "owner": null,
+          "connector": "c",
+          "gaps": [
+            {
+              "lo": 4,
+              "hi": 5,
+              "crossing": false,
+              "context": false
+            }
+          ],
+          "copied": [
+            "a"
+          ],
+          "joint": [],
+          "ambiguous": [],
+          "unbound": [],
+          "crossed": []
+        }
+      ],
+      "retired": [],
+      "unbound": [],
+      "ambiguous": []
+    }
+  }
+}

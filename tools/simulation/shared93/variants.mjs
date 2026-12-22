@@ -1,0 +1,35 @@
+// Only explicit development experiments. None of these options is implicit in
+// a wireVSS build. All continue to call the same policy for every action.
+import {syntaxCircuits} from '../../../models/common/circuits.mjs'
+import {withSharedSyntax} from '../../../models/common/shared-syntax.mjs'
+
+export async function configure(name,model,runtime){
+  const variants={
+    support93:{base:'components',support:true},
+    shared93:{base:'shared'},
+    joint93:{base:'boundary',lookup:true},
+    supported93:{base:'shared',support:true},
+    sharedlookup93:{base:'shared',lookup:true},
+    supportlookup93:{base:'components',support:true,lookup:true},
+    common93:{base:'components'},
+    intact93:{base:'intact'}
+  }
+  if(!Object.hasOwn(variants,name))throw Error('Unknown comparison')
+  const description=variants[name]
+  const files=['models/common/shared-syntax.mjs']
+  let project=syntaxCircuits
+  if(description.base==='intact')project=null
+  if(description.base==='shared'){
+    files.push('tools/simulation/shared93/project.mjs')
+    project=(await import('./project.mjs')).shared93
+  }
+  if(description.base==='boundary'){
+    files.push('tools/simulation/boundary92/project.mjs')
+    const b=await import('../boundary92/project.mjs')
+    files.push(...Object.keys(b.sources))
+    project=b.default
+  }
+  if(description.lookup)runtime.host.parameterRules.lookup=true
+  if(description.support)project=withSharedSyntax(model,project)
+  return {project,description,files,lookup:!!description.lookup}
+}

@@ -33,15 +33,24 @@ export function exchangeProjection(active,condition,readReply){
     const prior=state.transcript??(opening.length?[{request:[],reply:opening}]:[])
     const before=prior.flatMap(t=>[...view.requests?t.request:[],...view.replies?t.reply:[]])
     const world=[...tx.state,...current]
-    const input=[...base.markers,...before,...tx.inputs,...live]
     const blank=world.map(w=>wire(w.id,'opaque'))
-    const encode=()=>{
+    const encode=(support=[])=>{
+      // Other parts of this same message may contribute a read-only SOP graph.
+      // They do not become past exchanges or additional value candidates.
+      const extra=support.flatMap((rows,i)=>{
+        const ids=new Set(rows.map(w=>w.id))
+        if(ids.size!==rows.length||rows.some(w=>!w.type.startsWith('syntax.')||
+          w.slots.some(([,kind,id])=>kind==='ref'&&!ids.has(id))))throw Error('Open shared syntax graph')
+        return scoped(rows,'shared.'+i)
+      })
+      const input=[...base.markers,...before,...extra,...tx.inputs,...live]
       // Keep address positions to make every supervised pointer reachable.
       // Domain types are available only to the legal argument mask.
       const enc=encodeCircuit(config,view.world?world:blank,input)
       if(!view.world)world.forEach((w,i)=>{enc.types[config.public.length+i]=Math.max(0,config.classes.indexOf(w.type))})
       enc.context={condition,world:world.length,history:before.length,
         turns:before.filter(w=>w.type==='channel.turn').map(w=>get(w,'speaker'))}
+      if(extra.length)enc.context.shared=extra.length
       if(enc.features.length>config.positions)throw Error('Transcript exceeds position budget')
       const add=enc.add
       enc.add=rows=>{
