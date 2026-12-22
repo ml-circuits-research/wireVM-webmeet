@@ -1,0 +1,63 @@
+{
+  "stage": "intents85",
+  "cohort": "trunk59",
+  "source": {
+    "wireVSS-intents85-trunk59-partial-0-3": {
+      "raw": "9a503bdf7b291ab416a0330784358cc889b1c37d84786bb057d2a5d4d3b82a3a",
+      "script": "79e107dec03f8fa8c8a20ed2bbf632038fb4fadd5bbf60d5781b1edf40f9274f"
+    },
+    "wireVSS-intents85-trunk59-partial-1-3": {
+      "raw": "bb350eef799cced762c3d57fe2af5a7ffcbb6d99cc6f200c74c23694931490a5",
+      "script": "79e107dec03f8fa8c8a20ed2bbf632038fb4fadd5bbf60d5781b1edf40f9274f"
+    },
+    "wireVSS-intents85-trunk59-partial-2-3": {
+      "raw": "343da7bb4ce5c49c6cdbd7e14078e944645ac12089dd62a64b6af930231613a9",
+      "script": "79e107dec03f8fa8c8a20ed2bbf632038fb4fadd5bbf60d5781b1edf40f9274f"
+    }
+  },
+  "difference": [
+    {
+      "uid": "mass38/lookup41-controls-0-0#1483/lookup41-names-c0590d373c258838-0-inspect-v0",
+      "keys": [
+        "focus"
+      ],
+      "prior": "",
+      "current": "obj10"
+    },
+    {
+      "uid": "mass38/lookup41-controls-0-1#1194/lookup41-names-99282ab90fc2bf8e-0-inspect-v0",
+      "keys": [
+        "focus"
+      ],
+      "prior": "",
+      "current": "obj20"
+    },
+    {
+      "uid": "trunk59/s1/mass38-lookup41-controls45-opus-0#432/lookup41-names-2dd64ed5a08c1214-1-inspect-vopus",
+      "keys": [
+        "focus"
+      ],
+      "prior": "",
+      "current": "obj1"
+    },
+    {
+      "uid": "trunk59/s1/mass38-lookup41-controls45-opus-2#1085/lookup41-names-729daa1698dea377-0-inspect-vopus",
+      "keys": [
+        "focus"
+      ],
+      "prior": "",
+      "current": "obj3"
+    },
+    {
+      "uid": "mass38/lookup41-controls45-opus-1#1104/lookup41-names-731c267d4e3caaae-1-inspect-vopus",
+      "keys": [
+        "focus"
+      ],
+      "prior": "",
+      "current": "obj3"
+    }
+  ],
+  "changes": {
+    "focus": 5
+  }
+}

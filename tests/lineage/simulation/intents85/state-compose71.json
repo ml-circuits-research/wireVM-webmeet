@@ -1,0 +1,16 @@
+{
+  "stage": "intents85",
+  "cohort": "compose71",
+  "source": {
+    "wireVSS-intents85-compose71-partial-0-2": {
+      "raw": "55981a32c7bc67b817028020c0c1f7b7c9fcd5049a4f9e09fc4080a0acce6f86",
+      "script": "79e107dec03f8fa8c8a20ed2bbf632038fb4fadd5bbf60d5781b1edf40f9274f"
+    },
+    "wireVSS-intents85-compose71-partial-1-2": {
+      "raw": "12b44ec2fe4169b88778377c748b89ac062ed445542f29edcdf822c6b474143d",
+      "script": "79e107dec03f8fa8c8a20ed2bbf632038fb4fadd5bbf60d5781b1edf40f9274f"
+    }
+  },
+  "difference": [],
+  "changes": {}
+}

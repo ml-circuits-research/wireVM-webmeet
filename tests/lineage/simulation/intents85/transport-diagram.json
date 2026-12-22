@@ -1,0 +1,36 @@
+{
+  "parameterRules": [],
+  "weights": "c6544869d24cb0dc4e022a429c9cd6e5760cf1edf5a1f19278adc9b502f34976",
+  "reader": {
+    "model": "23342f01014c631b3e9fc6275711ea44344f70e47f6b5e6bf7aa76facdc66f1c",
+    "bundle": "0ebcc5f74057f06b59b13b179a419dd2e52aab478b070652a4f1ce0e428cd93e"
+  },
+  "suite": "diagram",
+  "options": [],
+  "grader": "150a70e45a55e65540164fefa693653b0f8d21d7758bcfc3d2a22490e52b3e6e",
+  "adapted": "37d18812b24a62c3b0000e534b41093bf45776783837e1ffbbefbd660af88802",
+  "driver": "2cef59cc5439db2bd953d73e085aa5962aa7a9de14120455d6d5a2a4b0bbe08c",
+  "handed": 300,
+  "differences": [
+    {
+      "id": "clutter-103",
+      "prior": "@x0 syntax.clause form=imperative verb=\"Draw\" complement=$x1\n@x1 syntax.nominal dependent=\"a\" dependent=\"one\" dependent=\"way\" head=\"link\"\n@x2 syntax.relation marker=\"to\" from=$x1 to=$x3\n@x3 syntax.nominal dependent=\"Coat\" head=\"Check\"\n@x4 syntax.relation marker=\"from\" from=$x1 to=$x5\n@x5 syntax.nominal head=\"Arrival\"",
+      "syntax": "@x0 syntax.clause form=imperative verb=\"Draw\" complement=$x1\n@x1 syntax.nominal dependent=\"a\" dependent=\"one-way\" head=\"link\"\n@x2 syntax.relation marker=\"to\" from=$x1 to=$x3\n@x3 syntax.nominal dependent=\"Coat\" head=\"Check\"\n@x4 syntax.relation marker=\"from\" from=$x1 to=$x5\n@x5 syntax.nominal head=\"Arrival\""
+    },
+    {
+      "id": "clutter-118",
+      "prior": "@x0 syntax.clause form=imperative verb=\"Set\" modifier=\"up\" complement=$x1\n@x1 syntax.nominal dependent=\"a\" dependent=\"one\" dependent=\"way\" head=\"arrow\"\n@x2 syntax.relation marker=\"from\" from=$x1 to=$x3\n@x3 syntax.nominal dependent=\"Drain\" head=\"Valve\"\n@x4 syntax.relation marker=\"into\" from=$x0 to=$x5\n@x5 syntax.nominal head=\"Drain\"",
+      "syntax": "@x0 syntax.clause form=imperative verb=\"Set\" modifier=\"up\" complement=$x1\n@x1 syntax.nominal dependent=\"a\" dependent=\"one-way\" head=\"arrow\"\n@x2 syntax.relation marker=\"from\" from=$x1 to=$x3\n@x3 syntax.nominal dependent=\"Drain\" head=\"Valve\"\n@x4 syntax.relation marker=\"into\" from=$x0 to=$x5\n@x5 syntax.nominal head=\"Drain\""
+    },
+    {
+      "id": "clutter-135",
+      "prior": "@x0 syntax.clause form=interrogative auxiliary=\"Can\" verb=\"add\" subject=$x1 complement=$x2\n@x1 syntax.nominal head=\"you\"\n@x2 syntax.nominal dependent=\"a\" dependent=\"one\" dependent=\"way\" head=\"arrow\"\n@x4 syntax.clause form=nonfinite verb=\"linking\" complement=$x5\n@x5 syntax.nominal head=\"Tray\"\n@x6 syntax.relation marker=\"to\" from=$x4 to=$x7\n@x7 syntax.nominal dependent=\"Tray\" head=\"Rack\"\n@x3 syntax.relation from=$x2 to=$x4",
+      "syntax": "@x0 syntax.clause form=interrogative auxiliary=\"Can\" verb=\"add\" subject=$x1 complement=$x2\n@x1 syntax.nominal head=\"you\"\n@x2 syntax.nominal dependent=\"a\" dependent=\"one-way\" head=\"arrow\"\n@x4 syntax.clause form=nonfinite verb=\"linking\" complement=$x5\n@x5 syntax.nominal head=\"Tray\"\n@x6 syntax.relation marker=\"to\" from=$x4 to=$x7\n@x7 syntax.nominal dependent=\"Tray\" head=\"Rack\"\n@x3 syntax.relation from=$x2 to=$x4"
+    },
+    {
+      "id": "clutter-175",
+      "prior": "@x0 syntax.clause form=imperative verb=\"Give\" complement=$x1 complement=$x2\n@x1 syntax.nominal head=\"Sound\"\n@x2 syntax.nominal dependent=\"a\" dependent=\"one\" dependent=\"step\" head=\"increase\"\n@x3 syntax.relation marker=\"in\" from=$x2 to=$x4\n@x4 syntax.nominal head=\"size\"",
+      "syntax": "@x0 syntax.clause form=imperative verb=\"Give\" complement=$x1 complement=$x2\n@x1 syntax.nominal head=\"Sound\"\n@x2 syntax.nominal dependent=\"a\" dependent=\"one-step\" head=\"increase\"\n@x3 syntax.relation marker=\"in\" from=$x2 to=$x4\n@x4 syntax.nominal head=\"size\""
+    }
+  ]
+}

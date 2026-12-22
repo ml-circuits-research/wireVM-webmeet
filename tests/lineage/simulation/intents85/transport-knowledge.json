@@ -1,0 +1,15 @@
+{
+  "parameterRules": [],
+  "weights": "c6544869d24cb0dc4e022a429c9cd6e5760cf1edf5a1f19278adc9b502f34976",
+  "reader": {
+    "model": "23342f01014c631b3e9fc6275711ea44344f70e47f6b5e6bf7aa76facdc66f1c",
+    "bundle": "0ebcc5f74057f06b59b13b179a419dd2e52aab478b070652a4f1ce0e428cd93e"
+  },
+  "suite": "knowledge",
+  "options": [],
+  "grader": "150a70e45a55e65540164fefa693653b0f8d21d7758bcfc3d2a22490e52b3e6e",
+  "adapted": "37d18812b24a62c3b0000e534b41093bf45776783837e1ffbbefbd660af88802",
+  "driver": "2cef59cc5439db2bd953d73e085aa5962aa7a9de14120455d6d5a2a4b0bbe08c",
+  "handed": 339,
+  "differences": []
+}
