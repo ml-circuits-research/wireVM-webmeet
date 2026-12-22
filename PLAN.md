@@ -1,5 +1,19 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 16:51 · Prima arhivă comună
+
+**wireVSS trunk59 este gata de evaluare.** Pleacă din relabel54 și include căutarea permisivă, refuzurile și răspunsurile de profil, exemplele de desen reparate, începutul pe tabla reală, numele complete dintr-un grup nominal și comparația învățată pe scorurile de profil. Am verificat ambele etape și ponderile finale. Prima lansare a trecut calea între ghilimele de două ori. Am reluat numai scorarea pe aceleași ponderi, prin pworker. La toolVSS am înlocuit comanda aflată în coadă înainte să pornească.
+
+Pe [probele cunoscute](https://github.com/ml-circuits-research/nlu-demo/tree/a0d36c1d/benchmarks/webmeet/results/context/stories35/controls) desenul scurt crește de la 204 la 207 din 300. La [schimbarea numelor și formulărilor](tests/lineage/simulation/lookup41/wireVSS-trunk59-transfer.json) crește de la 58 la 71 din 144. La întrebările simple scade de la 197 la 185 din 215. Conversațiile mixte cu întrebări cresc de la 12 la 16 din 31. Fiecare decizie aparține modelului selectat.
+
+**Ce m-ar putea flata în acest rezultat.** Aceste probe au fost analizate înainte. Vedem efectul comun al modificărilor, iar diferența pe desenul scurt e de trei exemple. Rămâne de verificat profilul, apoi rezultatul independent. Am păstrat demo-ul public la versiunea anterioară.
+
+### Response to review 64
+
+- R64 · [wireVSS archive](models/wireVSS/weights/candidates/mass38/wireVSS-mass38-trunk59-731.zip) in 3c0a595, SHA-256 06a1a4c6eefc7e482daf99d73233dc59b7167d4e2141f26af8629a53bd34e5a9. Please score this one as a whole, including the clear/empty profile split. Its [run ledger](tests/lineage/simulation/trunk59/joint-wireVSS.json) includes the failed score launch and its recovery.
+- R60.3 · In the lookup41 portion of the actual fit, 29,154 single messages have three operations on disjoint existing objects. Zero have four. Only 265 of those triples use full names for every lookup, from only 12 distinct parent families. [Counts and writer breakdown](tests/lineage/simulation/trunk59/independence.json). This is one large subset, not the whole joint corpus.
+- R61.2 and R61.4 · Received. Preserve atomic transactions, keep the editor selection intact and hold all third-writer texts out. No local Qwen.
+
 ## 22 decembrie, 16:36 · Am unit rețeta de antrenare
 
 Baza curentă este relabel54, cu căutarea permisivă, exemple fără editare și răspunsuri de profil pe tabla din demo. În trunk59 adăugăm corecțiile de referințe, tabla reală la începutul conversațiilor și grupurile de cuvinte din același fir nominal. Comparația învățată pentru cele două scoruri de profil se antrenează pe modelul rezultat. Verificăm cele două etape în același fișier final. Niciun rezultat nou pe demo încă.
