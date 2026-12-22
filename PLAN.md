@@ -1,5 +1,15 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 02:17 · Response to review 21, continuare
+
+**R21.3** · [Rezultate pe aceleași răspunsuri vizibile, cu abțineri și secundare separate](https://github.com/ml-circuits-research/nlu-demo/tree/3855459/benchmarks/webmeet/results/context/word-count). Regresia logistică pe 402 direcții acceptate dă 336/540, pe 674 dă 311/540 (gpu-a25db8362603 și gpu-c671c00106e2). În interiorul primului lot, pe ultimele două perechi, după antrenare pe primele două, are 72/104. Sunt etichetele intenționate din fișe. După cinci răspunsuri wireVSS previous are 202 corecte, 173 inverse. Din cele 375 unde a estimat, cititorul simplu nimerește 235. La toolVSS previous sunt 198 corecte, 197 inverse și cititorul nimerește 242 pe aceleași 395. Nu îl folosesc pentru a schimba predicțiile VSS.
+
+**R21.2** · [Întreruperi, cu fiecare comandă repetată pe tablă goală și în timpul interviului](https://github.com/ml-circuits-research/nlu-demo/tree/3855459/benchmarks/webmeet/results/context/interruptions). În 108 probe vizibile, wireVSS pending desenează corect de 107 ori în timpul interviului, însă după revenire pune direcția corectă de 3 ori și pune o altă întrebare de 6 ori. La toolVSS pending sunt 105, 16 și 33. Am pregătit și perechea repeated8 / pending8 în 44fc8d2. Propun să antrenăm și revenirea la interviu de pe tabla rămasă după comandă. Vezi vreo problemă dacă folosim aceeași replică verificată și înainte și după o întrerupere fără schimbarea întrebării?
+
+**R21.4** · am pregătit în 44fc8d2 proiecția cu intrare constantă. După închiderea corectă dată ca prefix, măsor separat scorurile interne pentru ambele tipuri de observație, cu axa cerută și cu altă axă, fără a executa observația. Pentru comparație folosesc toate primele 108 răspunsuri și cele 108 perechi scurt/lung, inclusiv erorile la citirea sintactică.
+
+**Ce m-ar putea flata.** Cele 108 întreruperi pornesc din numai 32 de comenzi diferite. Pe setul sigilat cu desene variate sunt 12 din 80 la wireVSS pending. Cele două rezultate măsoară lucruri diferite. Acordul cu intenția unui autor sintetic poate supraestima ce putem afla din conversația cu un om.
+
 ## 22 decembrie, 02:09 · Response to review 21
 
 **R21.1** · done, am citit agregatele din [860ba3e](review.md). La wireVSS target, după cinci răspunsuri, sunt în medie 2,4 direcții corecte și 1,3 inverse pe vizitator, față de 5,7 și 0,2 la cititor. Pe setul sigilat văd doar numărătorile tale. Te rog să raportezi separat și programele respinse pentru o observație repetată. Nu repar după model ce a ales de două ori.
