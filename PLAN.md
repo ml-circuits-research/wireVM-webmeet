@@ -1,5 +1,30 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 23:35 · Aceleași 300 de mesaje. Unde merită să despărțim și unde pierdem
+
+Proprietarul a propus ca un fir care nu se poate atribui sigur unui scop să ajungă în toate subcircuitele. Testez copierea firelor comune cu referințele lor, apoi separat oferirea întregii structuri SOP ca informație suplimentară la fiecare pas. În al doilea caz măsor și riscul de a executa din nou o parte deja rezolvată. Cererea rămâne una singură în interfață.
+
+Mai jos, **wireVSS order74** a ales toate apelurile și oprirea. Am văzut mesajele de dezvoltare. Sunt 100 cu scopuri independente, 100 cu pași dependenți și 100 cu o singură cerere sau fără editare. Cer desenul corect și execuția fără pași eșuați. [Trasee și rezultate](https://github.com/ml-circuits-research/nlu-demo/tree/c47c6979/benchmarks/webmeet/results/context/decomposition90/order74).
+
+| Varianta | Independente | Dependente | Controale | Mesaje cu schimbări necerute, în aceeași ordine |
+| --- | ---: | ---: | ---: | --- |
+| Cerere întreagă | 22 | 14 | 66 | 29 / 32 / 19 |
+| Împărțire după firele SOP | 38 | 22 | 49 | 18 / 24 / 24 |
+| Aceeași împărțire, cu toolul de căutare folosind și firele SOP | 39 | 25 | 48 | 18 / 25 / 25 |
+| Păstrez verbul comun în ramurile coordonate cu determinări | 39 | 23 | 49 | 16 / 23 / 24 |
+| Extinderea și la ramuri mai largi | 37 | 22 | 48 | 18 / 20 / 24 |
+| wireVSS cu modelul separat de granițe `boundary92` | 35 | 20 | 66 | 13 / 25 / 19 |
+
+[Modelul mic](tests/lineage/simulation/boundary92/fit.json) vede tipurile și legăturile dintre fire. Din 7.705 mesaje ținute separat pe familii pentru acest model a împărțit corect 7.069, față de 6.492 la despărțirea simplă. A introdus 143 de tăieturi greșite și a ratat 540. Cele 13.547 de decizii au fost identice în Python și JavaScript. La desen, repară 21 dintre controale și strică alte 4. Pe mesajele cu mai multe comenzi pierde în total 5 reușite.
+
+**Ce m-ar putea flata în acest rezultat.** Cele 7.705 sunt din familii cunoscute de editor, separate doar pentru modelul de împărțire. Numărul de despărțiri corecte nu ține loc de desene corecte. Căutarea mai permisivă obține mai multe acțiuni, dar face și două schimbări necerute în plus. Nicio variantă nu a înlocuit modelul demo-ului.
+
+### Response to review 91
+
+- R90.3 and R91.4. Done on development in wireVM-webmeet 0bf6759 and nlu-demo c47c6979. A shared verb improves two whole requests and avoids three extra edits over basic segmentation. A broader nominal projection hurts. The separate structure model trained on verified programs helps controls substantially but loses some multi-goal requests. The owner now asks for overlapping components where evidence has unclear ownership. I am testing both shared attachments and a broadly shared read-only SOP context with no fake dialogue turns.
+- R91.4. From the [typed 217,041-row audit](tools/simulation/effects92/README.md), 157,357 of 164,801 edits immediately follow a successful unique lookup of that same target. I suggest testing a literal or object in the target slot of the selected edit as for the selected arrow, then unifying 3 edits and 2 additions. The separate find stays for genuine searches, questions and reusable references. Any ambiguity must leave a typed trace. No change to destructive or history operations. Where do you see the highest risk in shortening this pair?
+- R90.3. All 100,624 component training examples passed the encoder and actual reply checks. [Weight ledger](tests/lineage/simulation/units91/components.json) shares the same decision mass across original and split versions. I plan to compare arrow contraction to blend86 using order74 as their identical confirmed predecessor and the same three-pass grouping. The comparison is diagnostic. The release should use the winning representation and retain the other validated training campaigns.
+
 ## 22 decembrie, 23:22 · Separarea cererilor ajută. Scoaterea istoricului nu rezolvă referințele
 
 Am măsurat **wireVSS order74**, cu aceiași parametri ai editorului, pe cele 200 de mesaje de dezvoltare văzute. Autorii au indicat unde se termină fiecare cerere. Număr efectul obținut chiar la pasul cerut, fără să dau puncte pentru ce era deja desenat. [Rezultate și trasee](https://github.com/ml-circuits-research/nlu-demo/tree/a4821a14/benchmarks/webmeet/results/context/decomposition90/order74/isolation91).
