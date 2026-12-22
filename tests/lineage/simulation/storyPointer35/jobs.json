@@ -1,0 +1,41 @@
+{
+  "system": "pworker",
+  "jobs": {
+    "coverage-scene": {
+      "id": "gpu-b3a356998add",
+      "exit": 0,
+      "logSha256": "5c9c6be84e16f637923d4ac2014f44b7f3358ff7e77c976118f96076297fc7c5",
+      "payload": [
+        "cd wireVM-webmeet",
+        "bash tools/simulation/storyPointer35/run.sh coverage scene"
+      ]
+    },
+    "prepare-scene": {
+      "id": "gpu-82df765c153f",
+      "exit": 0,
+      "logSha256": "ffe7d269e9ed3fb8591cc724cfe7a69aa1093d454a8e08d987d568a0085c98d5",
+      "payload": [
+        "cd wireVM-webmeet",
+        "bash tools/simulation/storyPointer35/run.sh prepare scene"
+      ]
+    },
+    "toolVSS": {
+      "id": "gpu-bd58cd1bcbc6",
+      "exit": 0,
+      "logSha256": "21f44009d0cf4845cf60cca2bcf763a637086cf6d776f9d72cb2462554b0a37f",
+      "payload": [
+        "cd wireVM-webmeet",
+        "bash tools/simulation/storyPointer35/run.sh toolVSS"
+      ]
+    },
+    "wireVSS": {
+      "id": "gpu-7069b9280d20",
+      "exit": 0,
+      "logSha256": "4a048786cc20bb050021796467784e526f8a560ac037542e11a95eb108d59882",
+      "payload": [
+        "cd wireVM-webmeet",
+        "bash tools/simulation/storyPointer35/run.sh wireVSS"
+      ]
+    }
+  }
+}
