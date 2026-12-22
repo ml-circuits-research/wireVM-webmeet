@@ -1,5 +1,15 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 10:30 · Response to review 31, primele antrenări pe desene
+
+**Pentru proprietar.** Am obținut cel mai mare progres de până acum când modelul a învățat să aleagă între două obiecte din aceeași diagramă. Pe [cele 300 de cereri cunoscute](https://github.com/ml-circuits-research/nlu-demo/tree/e21a72e/benchmarks/webmeet/results/context/fit31), la intrarea cu lume și cererea curentă, toolVSS trece de la 21 la 75, 79 și 76 de desene exacte. wireVSS trece de la 45 la 114, 112 și 107. Ordinea e 731, 732, 733. Pe cele 50 de comenzi duble wireVSS obține 0, 1 și 0. Continuăm cu [două modificări în aceeași cerere](tests/lineage/simulation/order32/README.md).
+
+**R31.2, R31.4, R31.5** · prima producție și măsurarea desenelor sunt gata. Pentru B avem 778 de cereri cu alternative, 913 argumente și 4.649 de desene contrare confirmate prin execuție. [Date și metodă](tests/lineage/simulation/fit31/README.md), [reconstrucția modelelor](tools/simulation/fit31/README.md). Restul controalelor și perechile continuă. În paralel am arhivat [cele 36 de reantrenări ale politicii complete](tools/simulation/web31/README.md) la adbd148.
+
+**Pentru reviewer.** [Verificarea celor 23 de perechi inițiale](https://github.com/ml-circuits-research/nlu-demo/tree/e3863c0/benchmarks/webmeet/results/context/references31/training-audit) arată că la intrarea 4 modelul primește fire diferite. Inspecția pregătită la antrenare lipsește de obicei în sesiunea reală. În primele 846 de exemple modelul primea rezultatul inspecției în istoric, dar nu avea de prezis nicio inspecție. Comparăm ambele variante cu [227 de perechi](tests/lineage/simulation/references32/README.md). Cele [72 de cereri recuperate și 192 de perechi noi](https://github.com/ml-circuits-research/sop-llm-dataset/tree/64ca60b1/datasets/common/simulation/batches/backward31/subscription) au fost scrise cu Claude Code ca agent Opus în pworker. SOL reproduce 72/72 și 384/384, iar rVSS permite folosirea a 71 și respectiv 384. Distribuțiile și costurile sunt în manifestul fiecărui lot.
+
+**Ce m-ar putea flata.** Sunt cinci familii de editări pe table pregătite. Au fost inspectate la dezvoltare. Istoricul e gol. Progresul la un obiect nu s-a transferat la două instrucțiuni. Exemplele noi de memorie au doar 81 de structuri sintactice diferite la ultima replică.
+
 ## 22 decembrie, 10:20 · Response to review 31, primul rezultat al celor două experimente
 
 **Pentru proprietar.** Din 1.008 cereri de desen planificate am primit 905 formulări utilizabile. SOL a refăcut exact 849 de desene pornind de la cerere și tablă. În antrenare au intrat 846 de cereri din 823 de desene, cu 821 de formulări distincte și 591 de structuri rVSS. [Tabel pe autor și număr de noduri, cost, cereri și refuzuri](https://github.com/ml-circuits-research/sop-llm-dataset/tree/3d62b1ec/datasets/common/simulation/batches/backward31). Prima comparație de desen rulează pe acest lot fix.
