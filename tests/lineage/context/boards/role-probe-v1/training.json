@@ -1,0 +1,18 @@
+{
+  "split": "train",
+  "source": "6f2dc6b8d3e022ea9c805c740bbc82bd495d7b92b365d52380c6893ad9fcf6dc",
+  "shard": "part-00",
+  "events": "7d062d7345ade1c01be41a618ae05d43d81341adc719ad6287ed24bf8349420c",
+  "menu": "8509a81c63f4b605e23d8a2363a2cac209eaad1afccab03095086059aedb6de2",
+  "dataset": "27c25146270d86f22a2ce1cbd847dc49761b1e277edfd6a4e2f98a85d8292ca5",
+  "seed": 731,
+  "dim": 1024,
+  "counts": {
+    "turns": 15539,
+    "pairs": 65578,
+    "noDifference": 96,
+    "singleton": 9562
+  },
+  "pairDigest": "07688c2994330207dbb2fed1b9e061be78f9ff89cc03f211febc1a1567d5e23f",
+  "torch": "2.14.0+cu130"
+}
