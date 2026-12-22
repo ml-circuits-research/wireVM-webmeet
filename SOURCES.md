@@ -44,3 +44,7 @@ The training roster pairs 50 manually written settings with opposite private pre
 ### Diagram training through Claude Code
 
 The owner authorized the installed Claude Code agent under the Claude subscription on 22 December. Run the `claude` command with Opus as an explicit pworker job for offline synthetic diagram training only. The agent gets fictional boards, the writer brief and the required output format. It cannot use project tools, read evaluation cases, grade VSS predictions or run in the demo. Keep the job, returned model, failed attempts, request, response and token record alongside the data. Preserve the original Opus API pilot separately. Do not fall back to a paid provider.
+
+### Conversation continuations and verification
+
+The same owner-approved Claude Code subscription via pworker supplies fictional workflows, English messages and a separate blind reconstruction from a previous conversation and a proposed next message. The mixed profiling pilot also uses the independent subscription reader for the question-bank inquiry. Store the original prompts, receipts, incomplete attempts and interpreter verdicts in sop-llm-dataset. The interrupted local Qwen reading is retained for audit and excluded from admission. The owner-approved Codex agents contribute synthetic mixed training examples and, in a separate role, independent development stories and perturbations. Their outputs are identified in the respective manifests. No external agent makes a tool choice during VSS inference.

@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 import {isDeepStrictEqual as equal} from 'node:util'
 import {existsSync,readFileSync} from 'node:fs'
 import {openModel} from '../../../models/common/release.mjs'
-import {load,file,put,render,digest,execute,call,nodes,edges,name,target} from '../backward31/core.mjs'
+import {load,file,put,render,digest,execute,nodes} from '../backward31/core.mjs'
 const root='subscription/stories/',partial=process.argv.includes('--partial')
 const review=JSON.parse(readFileSync(new URL('../../../../nlu-demo/benchmarks/webmeet/cases/context/stories35/exclude.json',import.meta.url)))
 const hidden=new Set(review)
@@ -14,34 +14,7 @@ for(const p of ['clutter/requests','references31/pairs']){
  for(const r of rows)for(const s of [r.say,r.last,r.detour,...(r.branches??[]).map(b=>b.request)])if(s)known.add(hashText(s))
 }
 function hashText(s){return digest(s.trim().replace(/\s+/gu,' ').toLowerCase())}
-function visible(s){
- const attrs=({id,start,end,...o})=>o
- const row=nodes(s).map(attrs)
- const links=edges(s).map(e=>[name(s,e.start),name(s,e.end),attrs(e)]).sort((a,b)=>JSON.stringify(a).localeCompare(JSON.stringify(b),'en'))
- return {row,links,bars:s.bars}
-}
-function interpret(runtime,scene,changes){
- assert(Array.isArray(changes)&&changes.length)
- const calls=[],values=[]
- let state=scene
- for(const triple of changes){
-   assert(Array.isArray(triple)&&triple.length===3&&triple.every(t=>typeof t==='string'))
-   const [field,label,value]=triple
-   assert(['add','arrow','rename','colour','shape','size'].includes(field))
-   const find=l=>nodes(state).find(o=>o.label===l)
-   const object=find(label)
-   if(field==='add')assert.equal(label,'')
-   else assert(object)
-   const argument=field==='arrow'?find(value):value
-   calls.push(call(object,field,argument))
-   if(!['size','arrow'].includes(field))values.push(value)
-   if(field==='add')state=target(state,[[-1,'add',value]])
-   if(field==='rename')state=target(state,[[nodes(state).indexOf(object),'rename',value]])
- }
- const result=execute(runtime,scene,calls,values)
- assert(!result.session.pending)
- return result.session.scene
-}
+import {visible,interpret} from './check.mjs'
 const batches=new Map()
 for(const lane of [1,2,3]){
  const folder='subscription/audit'+lane+'/'

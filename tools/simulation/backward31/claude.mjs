@@ -7,7 +7,7 @@ import assert from 'node:assert/strict'
 import {mk,load,log,put,file,digest} from './core.mjs'
 const [campaign,part]=process.argv.slice(2)
 assert(/^[a-z]+[0-9]*$/.test(campaign)&&/^\d+$/.test(part))
-const base='subscription/'+campaign
+const base=campaign==='inquiry'?'../mixed35/annotation/subscription':'subscription/'+campaign
 mk(base)
 if(campaign==='retry'&&!existsSync(file(base+'/inputs.jsonl'))){
  const failed=new Set(load('jobs/opus-a.outputs.jsonl').filter(q=>q.error).map(q=>q.i))

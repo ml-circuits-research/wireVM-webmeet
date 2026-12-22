@@ -58,7 +58,7 @@ def schedule(seed,new,original,pools,confirmed):
         epochs.append(batches)
     return epochs
 
-def train(info,state,mode,menu,seed,condition,arm,plan,old,new,common,smoke):
+def train(info,state,mode,menu,seed,condition,arm,plan,old,new,common,smoke,study="web31"):
     torch.manual_seed(seed)
     model=MODELS[mode]({**menu,'context':info['context']},info['roles'])
     model.load_state_dict(state,strict=True)
@@ -91,7 +91,7 @@ def train(info,state,mode,menu,seed,condition,arm,plan,old,new,common,smoke):
         log.append(dict(epoch=epoch+1,decisions=n,loss=total/n,seconds=time.monotonic()-start))
         print(mode,condition,arm,seed,log[-1],flush=True)
         if smoke:return
-    name=f'{mode}-web31-{condition}-{arm}-{seed}'
+    name=f'{mode}-{study}-{condition}-{arm}-{seed}'
     dest=out/(name+'.zip')
     assert not dest.exists()
     metadata=dict(**common,seed=seed,corpus=arm,arm='frozen',context=info['context'],

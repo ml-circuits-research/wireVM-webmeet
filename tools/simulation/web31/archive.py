@@ -27,16 +27,16 @@ def pack(manifest,weights):
             z.writestr(ZipInfo(key),value,compress_type=ZIP_DEFLATED,compresslevel=9)
     return state.getvalue()
 
-def archive(parent,stem):
-    out=parent.parent.parent/'web31'
-    run=root/'runs/web31'/stem
+def archive(parent,stem,study='web31'):
+    out=parent.parent.parent/study
+    run=root/'runs'/study/stem
     path=out/(stem+'.json')
     delta=path.with_suffix('.diff')
     fresh='--save' in sys.argv
     if fresh:
         meta=run.with_suffix('.json')
         info=read(meta)
-        assert read(run.with_suffix('.ready.json'))['sha256']==info['sha256']
+        if study=='web31':assert read(run.with_suffix('.ready.json'))['sha256']==info['sha256']
     else:
         info=read(path)
     assert info['name']==stem

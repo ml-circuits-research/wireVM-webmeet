@@ -1,0 +1,559 @@
+{
+  "phase": "rehearsal",
+  "accepted": "442e67d15805a21e03a6479907bfc8fcda075fe56a29e32cf739af2c82437d1f",
+  "trace": "b4c09749ab2228e79f360df3794c7e46305981f37aa1f974d985ce7f25ad88bf",
+  "menu": "3d28ebd6e653fa402a98ebd0df70f3391049d240884c293cdcb724beb066e043",
+  "turns": 1,
+  "decisions": 12300,
+  "operations": {
+    "STOP": {
+      "available": 12300,
+      "chosen": 2488
+    },
+    "tool.dialog-ask": {
+      "available": 0,
+      "chosen": 0
+    },
+    "tool.dialog-owner": {
+      "available": 12300,
+      "chosen": 0
+    },
+    "tool.dialog-pending": {
+      "available": 12300,
+      "chosen": 0
+    },
+    "tool.dialog-pick": {
+      "available": 12300,
+      "chosen": 0
+    },
+    "tool.dialog-reply": {
+      "available": 12300,
+      "chosen": 0
+    },
+    "tool.dialog-report": {
+      "available": 0,
+      "chosen": 0
+    },
+    "tool.dialog-resolve": {
+      "available": 12300,
+      "chosen": 0
+    },
+    "tool.draw-all": {
+      "available": 12300,
+      "chosen": 0
+    },
+    "tool.draw-arrow": {
+      "available": 11529,
+      "chosen": 3181
+    },
+    "tool.draw-ask": {
+      "available": 12300,
+      "chosen": 0
+    },
+    "tool.draw-ask-link": {
+      "available": 11529,
+      "chosen": 0
+    },
+    "tool.draw-at": {
+      "available": 11529,
+      "chosen": 0
+    },
+    "tool.draw-bar": {
+      "available": 12300,
+      "chosen": 0
+    },
+    "tool.draw-bend": {
+      "available": 8281,
+      "chosen": 0
+    },
+    "tool.draw-cancel": {
+      "available": 12300,
+      "chosen": 0
+    },
+    "tool.draw-clear": {
+      "available": 12300,
+      "chosen": 0
+    },
+    "tool.draw-clear-chart": {
+      "available": 12300,
+      "chosen": 0
+    },
+    "tool.draw-complete-link": {
+      "available": 11529,
+      "chosen": 0
+    },
+    "tool.draw-copy": {
+      "available": 11529,
+      "chosen": 0
+    },
+    "tool.draw-count": {
+      "available": 12300,
+      "chosen": 0
+    },
+    "tool.draw-delete": {
+      "available": 11529,
+      "chosen": 0
+    },
+    "tool.draw-dimensions": {
+      "available": 11529,
+      "chosen": 0
+    },
+    "tool.draw-examples": {
+      "available": 12300,
+      "chosen": 0
+    },
+    "tool.draw-explain": {
+      "available": 12300,
+      "chosen": 0
+    },
+    "tool.draw-export": {
+      "available": 12300,
+      "chosen": 0
+    },
+    "tool.draw-find": {
+      "available": 12300,
+      "chosen": 0
+    },
+    "tool.draw-group": {
+      "available": 0,
+      "chosen": 0
+    },
+    "tool.draw-help": {
+      "available": 12300,
+      "chosen": 0
+    },
+    "tool.draw-include": {
+      "available": 0,
+      "chosen": 0
+    },
+    "tool.draw-inspect": {
+      "available": 11529,
+      "chosen": 0
+    },
+    "tool.draw-inventory": {
+      "available": 12300,
+      "chosen": 0
+    },
+    "tool.draw-layout": {
+      "available": 0,
+      "chosen": 0
+    },
+    "tool.draw-move": {
+      "available": 11529,
+      "chosen": 0
+    },
+    "tool.draw-node": {
+      "available": 12300,
+      "chosen": 3682
+    },
+    "tool.draw-pair": {
+      "available": 11529,
+      "chosen": 0
+    },
+    "tool.draw-place": {
+      "available": 11529,
+      "chosen": 0
+    },
+    "tool.draw-reconnect": {
+      "available": 8281,
+      "chosen": 0
+    },
+    "tool.draw-redirect": {
+      "available": 8281,
+      "chosen": 0
+    },
+    "tool.draw-redo": {
+      "available": 12300,
+      "chosen": 0
+    },
+    "tool.draw-remove": {
+      "available": 11529,
+      "chosen": 0
+    },
+    "tool.draw-rename": {
+      "available": 11529,
+      "chosen": 290
+    },
+    "tool.draw-reset": {
+      "available": 12300,
+      "chosen": 0
+    },
+    "tool.draw-reverse": {
+      "available": 8281,
+      "chosen": 0
+    },
+    "tool.draw-scale": {
+      "available": 11529,
+      "chosen": 463
+    },
+    "tool.draw-select": {
+      "available": 11529,
+      "chosen": 0
+    },
+    "tool.draw-set": {
+      "available": 11529,
+      "chosen": 2196
+    },
+    "tool.draw-shape": {
+      "available": 12300,
+      "chosen": 0
+    },
+    "tool.draw-shift": {
+      "available": 11529,
+      "chosen": 0
+    },
+    "tool.draw-stretch": {
+      "available": 11529,
+      "chosen": 0
+    },
+    "tool.draw-swap": {
+      "available": 11529,
+      "chosen": 0
+    },
+    "tool.draw-undo": {
+      "available": 12300,
+      "chosen": 0
+    },
+    "tool.draw-ungroup": {
+      "available": 0,
+      "chosen": 0
+    },
+    "tool.frame-link": {
+      "available": 12300,
+      "chosen": 0
+    },
+    "tool.frame-find": {
+      "available": 12300,
+      "chosen": 0
+    },
+    "tool.frame-set": {
+      "available": 12300,
+      "chosen": 0
+    },
+    "tool.frame-lookup": {
+      "available": 12300,
+      "chosen": 0
+    },
+    "tool.frame-confirm": {
+      "available": 12300,
+      "chosen": 0
+    },
+    "tool.frame-address": {
+      "available": 12300,
+      "chosen": 0
+    },
+    "tool.frame-update": {
+      "available": 0,
+      "chosen": 0
+    },
+    "tool.frame-get": {
+      "available": 0,
+      "chosen": 0
+    },
+    "tool.frame-inverse": {
+      "available": 12300,
+      "chosen": 0
+    },
+    "tool.frame-related": {
+      "available": 12300,
+      "chosen": 0
+    },
+    "tool.identity-also": {
+      "available": 12300,
+      "chosen": 0
+    },
+    "tool.identity-except": {
+      "available": 12300,
+      "chosen": 0
+    },
+    "tool.knowledge-find": {
+      "available": 12300,
+      "chosen": 0
+    },
+    "tool.knowledge-get": {
+      "available": 0,
+      "chosen": 0
+    },
+    "tool.profile-observe": {
+      "available": 12300,
+      "chosen": 0
+    },
+    "tool.profile-infer": {
+      "available": 12300,
+      "chosen": 0
+    },
+    "tool.profile-retract": {
+      "available": 0,
+      "chosen": 0
+    },
+    "tool.profile-ask": {
+      "available": 12300,
+      "chosen": 0
+    },
+    "tool.profile-close": {
+      "available": 0,
+      "chosen": 0
+    }
+  },
+  "required": {
+    "createFromBlank": 3248,
+    "linkNew": 5716,
+    "existingObject": 3595,
+    "tool.draw-rename": 290,
+    "tool.draw-set": 2196,
+    "tool.draw-scale": 463,
+    "p.shape": 932,
+    "p.colour": 1264,
+    "p.grow": 230,
+    "p.shrink": 233
+  },
+  "reuse": [
+    {
+      "stratum": "tool.draw-arrow/tool.draw-arrow.from/3/6/2",
+      "same": 270,
+      "different": 0,
+      "verdict": "wanted",
+      "missing": [
+        "different"
+      ]
+    },
+    {
+      "stratum": "tool.draw-arrow/tool.draw-arrow.from/5/3/2",
+      "same": 173,
+      "different": 0,
+      "verdict": "wanted",
+      "missing": [
+        "different"
+      ]
+    },
+    {
+      "stratum": "tool.draw-arrow/tool.draw-arrow.from/6/4/2",
+      "same": 261,
+      "different": 0,
+      "verdict": "wanted",
+      "missing": [
+        "different"
+      ]
+    },
+    {
+      "stratum": "tool.draw-arrow/tool.draw-arrow.from/7/4/2",
+      "same": 261,
+      "different": 0,
+      "verdict": "wanted",
+      "missing": [
+        "different"
+      ]
+    },
+    {
+      "stratum": "tool.draw-arrow/tool.draw-arrow.from/7/5/2",
+      "same": 337,
+      "different": 0,
+      "verdict": "wanted",
+      "missing": [
+        "different"
+      ]
+    },
+    {
+      "stratum": "tool.draw-arrow/tool.draw-arrow.from/8/5/2",
+      "same": 337,
+      "different": 0,
+      "verdict": "wanted",
+      "missing": [
+        "different"
+      ]
+    },
+    {
+      "stratum": "tool.draw-arrow/tool.draw-arrow.from/9/5/2",
+      "same": 337,
+      "different": 0,
+      "verdict": "wanted",
+      "missing": [
+        "different"
+      ]
+    },
+    {
+      "stratum": "tool.draw-arrow/tool.draw-arrow.to/3/6/2",
+      "same": 132,
+      "different": 138,
+      "verdict": "wanted",
+      "missing": []
+    },
+    {
+      "stratum": "tool.draw-arrow/tool.draw-arrow.to/5/3/2",
+      "same": 0,
+      "different": 173,
+      "verdict": "wanted",
+      "missing": [
+        "same"
+      ]
+    },
+    {
+      "stratum": "tool.draw-arrow/tool.draw-arrow.to/6/4/2",
+      "same": 0,
+      "different": 261,
+      "verdict": "wanted",
+      "missing": [
+        "same"
+      ]
+    },
+    {
+      "stratum": "tool.draw-arrow/tool.draw-arrow.to/7/4/2",
+      "same": 0,
+      "different": 261,
+      "verdict": "wanted",
+      "missing": [
+        "same"
+      ]
+    },
+    {
+      "stratum": "tool.draw-arrow/tool.draw-arrow.to/7/5/2",
+      "same": 0,
+      "different": 337,
+      "verdict": "wanted",
+      "missing": [
+        "same"
+      ]
+    },
+    {
+      "stratum": "tool.draw-arrow/tool.draw-arrow.to/8/5/2",
+      "same": 0,
+      "different": 337,
+      "verdict": "wanted",
+      "missing": [
+        "same"
+      ]
+    },
+    {
+      "stratum": "tool.draw-arrow/tool.draw-arrow.to/9/5/2",
+      "same": 0,
+      "different": 337,
+      "verdict": "wanted",
+      "missing": [
+        "same"
+      ]
+    },
+    {
+      "stratum": "tool.draw-rename/tool.draw-set.target/2/12/1",
+      "same": 0,
+      "different": 145,
+      "verdict": "wanted",
+      "missing": [
+        "same"
+      ]
+    },
+    {
+      "stratum": "tool.draw-rename/tool.draw-set.target/2/9/1",
+      "same": 0,
+      "different": 145,
+      "verdict": "wanted",
+      "missing": [
+        "same"
+      ]
+    },
+    {
+      "stratum": "tool.draw-scale/tool.draw-scale.target/2/6/1",
+      "same": 0,
+      "different": 54,
+      "verdict": "wanted",
+      "missing": [
+        "same"
+      ]
+    },
+    {
+      "stratum": "tool.draw-set/tool.draw-scale.target/2/6/1",
+      "same": 297,
+      "different": 0,
+      "verdict": "wanted",
+      "missing": [
+        "different"
+      ]
+    },
+    {
+      "stratum": "tool.draw-set/tool.draw-set.target/2/12/1",
+      "same": 0,
+      "different": 315,
+      "verdict": "wanted",
+      "missing": [
+        "same"
+      ]
+    },
+    {
+      "stratum": "tool.draw-set/tool.draw-set.target/2/5/1",
+      "same": 58,
+      "different": 0,
+      "verdict": "wanted",
+      "missing": [
+        "different"
+      ]
+    },
+    {
+      "stratum": "tool.draw-set/tool.draw-set.target/2/7/1",
+      "same": 50,
+      "different": 0,
+      "verdict": "wanted",
+      "missing": [
+        "different"
+      ]
+    },
+    {
+      "stratum": "tool.draw-set/tool.draw-set.target/2/9/1",
+      "same": 103,
+      "different": 63,
+      "verdict": "wanted",
+      "missing": []
+    },
+    {
+      "stratum": "tool.draw-set/tool.draw-set.target/3/12/1",
+      "same": 315,
+      "different": 0,
+      "verdict": "wanted",
+      "missing": [
+        "different"
+      ]
+    },
+    {
+      "stratum": "tool.draw-set/tool.draw-set.target/3/9/1",
+      "same": 63,
+      "different": 0,
+      "verdict": "wanted",
+      "missing": [
+        "different"
+      ]
+    }
+  ],
+  "missing": [
+    "tool.draw-arrow/tool.draw-arrow.from/3/6/2/different",
+    "tool.draw-arrow/tool.draw-arrow.from/5/3/2/different",
+    "tool.draw-arrow/tool.draw-arrow.from/6/4/2/different",
+    "tool.draw-arrow/tool.draw-arrow.from/7/4/2/different",
+    "tool.draw-arrow/tool.draw-arrow.from/7/5/2/different",
+    "tool.draw-arrow/tool.draw-arrow.from/8/5/2/different",
+    "tool.draw-arrow/tool.draw-arrow.from/9/5/2/different",
+    "tool.draw-arrow/tool.draw-arrow.to/5/3/2/same",
+    "tool.draw-arrow/tool.draw-arrow.to/6/4/2/same",
+    "tool.draw-arrow/tool.draw-arrow.to/7/4/2/same",
+    "tool.draw-arrow/tool.draw-arrow.to/7/5/2/same",
+    "tool.draw-arrow/tool.draw-arrow.to/8/5/2/same",
+    "tool.draw-arrow/tool.draw-arrow.to/9/5/2/same",
+    "tool.draw-rename/tool.draw-set.target/2/12/1/same",
+    "tool.draw-rename/tool.draw-set.target/2/9/1/same",
+    "tool.draw-scale/tool.draw-scale.target/2/6/1/same",
+    "tool.draw-set/tool.draw-scale.target/2/6/1/different",
+    "tool.draw-set/tool.draw-set.target/2/12/1/same",
+    "tool.draw-set/tool.draw-set.target/2/5/1/different",
+    "tool.draw-set/tool.draw-set.target/2/7/1/different",
+    "tool.draw-set/tool.draw-set.target/3/12/1/different",
+    "tool.draw-set/tool.draw-set.target/3/9/1/different"
+  ],
+  "warnings": {
+    "unavailable": 266750,
+    "zero": 381671,
+    "low": 83,
+    "high": 5
+  },
+  "maximumObservedPosition": 10,
+  "positionBudget": 4096,
+  "pass": false,
+  "allocation": "81fcacc022da123a1ce34f26415cf41e4aec50800313ef4de08fccaafb15a0a9",
+  "controlOnly": true
+}
