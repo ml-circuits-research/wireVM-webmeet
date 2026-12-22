@@ -1,0 +1,139 @@
+{
+  "system": "pworker",
+  "predictions": {
+    "toolVSS-input4-references33-follow-random-731": "gpu-565628c5dc18",
+    "toolVSS-input4-references33-follow-contrast-731": "gpu-565628c5dc18",
+    "toolVSS-input4-references33-follow-random-732": "gpu-7eea64c0244e",
+    "toolVSS-input4-references33-follow-contrast-732": "gpu-7eea64c0244e",
+    "toolVSS-input4-references33-follow-random-733": "gpu-26d86e695afb",
+    "toolVSS-input4-references33-follow-contrast-733": "gpu-26d86e695afb",
+    "toolVSS-input4-references33-full-random-731": "gpu-1dd127b1ffb3",
+    "toolVSS-input4-references33-full-contrast-731": "gpu-1dd127b1ffb3",
+    "toolVSS-input4-references33-full-random-732": "gpu-268bf5a5be73",
+    "toolVSS-input4-references33-full-contrast-732": "gpu-268bf5a5be73",
+    "toolVSS-input4-references33-full-random-733": "gpu-cd7e4a441d6a",
+    "toolVSS-input4-references33-full-contrast-733": "gpu-cd7e4a441d6a",
+    "wireVSS-input4-references33-follow-random-731": "gpu-a39f8766ce7a",
+    "wireVSS-input4-references33-follow-contrast-731": "gpu-a39f8766ce7a",
+    "wireVSS-input4-references33-follow-random-732": "gpu-b0e612017f57",
+    "wireVSS-input4-references33-follow-contrast-732": "gpu-b0e612017f57",
+    "wireVSS-input4-references33-follow-random-733": "gpu-f18d122d3673",
+    "wireVSS-input4-references33-follow-contrast-733": "gpu-f18d122d3673",
+    "wireVSS-input4-references33-full-random-731": "gpu-460f89d96ee7",
+    "wireVSS-input4-references33-full-contrast-731": "gpu-460f89d96ee7",
+    "wireVSS-input4-references33-full-random-732": "gpu-c56a78bb5915",
+    "wireVSS-input4-references33-full-contrast-732": "gpu-c56a78bb5915",
+    "wireVSS-input4-references33-full-random-733": "gpu-afe6ffabfc84",
+    "wireVSS-input4-references33-full-contrast-733": "gpu-afe6ffabfc84"
+  },
+  "jobs": {
+    "toolVSS-follow-731": {
+      "id": "gpu-565628c5dc18",
+      "purpose": "Refit both projections, JS parity then grade both on frozen reference pairs",
+      "exit": 0,
+      "elapsedSeconds": 79.228,
+      "startedAt": "2026-12-22T09:36:55.722Z",
+      "endedAt": "2026-12-22T09:38:14.950Z",
+      "logSha256": "bd5bf86bc889667702fb7f514f4a4201991b4c39f7ddfd6d931cd19c845dd013"
+    },
+    "toolVSS-follow-732": {
+      "id": "gpu-7eea64c0244e",
+      "purpose": "Refit both projections, JS parity then grade both on frozen reference pairs",
+      "exit": 0,
+      "elapsedSeconds": 62.52,
+      "startedAt": "2026-12-22T09:39:25.679Z",
+      "endedAt": "2026-12-22T09:40:28.199Z",
+      "logSha256": "bc15a7557840b76d6685ac3471cc7ac8cd4288093548676df809f6e98da26052"
+    },
+    "toolVSS-follow-733": {
+      "id": "gpu-26d86e695afb",
+      "purpose": "Refit both projections, JS parity then grade both on frozen reference pairs",
+      "exit": 0,
+      "elapsedSeconds": 45.692,
+      "startedAt": "2026-12-22T09:41:40.710Z",
+      "endedAt": "2026-12-22T09:42:26.402Z",
+      "logSha256": "486e56d58374e2e788de702024e98b297aa986083319def71d32eee5a2f5dd91"
+    },
+    "toolVSS-full-731": {
+      "id": "gpu-1dd127b1ffb3",
+      "purpose": "Refit both projections, JS parity then grade both on frozen reference pairs",
+      "exit": 0,
+      "elapsedSeconds": 81.558,
+      "startedAt": "2026-12-22T09:37:10.687Z",
+      "endedAt": "2026-12-22T09:38:32.245Z",
+      "logSha256": "36c2b57f716a4ef3d0bd2db484283615704ce54ee7318ced038a9f9970f98c54"
+    },
+    "toolVSS-full-732": {
+      "id": "gpu-268bf5a5be73",
+      "purpose": "Refit both projections, JS parity then grade both on frozen reference pairs",
+      "exit": 0,
+      "elapsedSeconds": 62.012,
+      "startedAt": "2026-12-22T09:39:25.696Z",
+      "endedAt": "2026-12-22T09:40:27.708Z",
+      "logSha256": "bbad7f22d274b98b5e23834a75b387db3c1a2d4825df51b1abfa54265fe43aea"
+    },
+    "toolVSS-full-733": {
+      "id": "gpu-cd7e4a441d6a",
+      "purpose": "Refit both projections, JS parity then grade both on frozen reference pairs",
+      "exit": 0,
+      "elapsedSeconds": 43.728,
+      "startedAt": "2026-12-22T09:41:55.682Z",
+      "endedAt": "2026-12-22T09:42:39.410Z",
+      "logSha256": "c2d4d221276de312827b4c6a7bf82373c3c00eed14111e26e08b1a71219b4240"
+    },
+    "wireVSS-follow-731": {
+      "id": "gpu-a39f8766ce7a",
+      "purpose": "Refit both projections, JS parity then grade both on frozen reference pairs",
+      "exit": 0,
+      "elapsedSeconds": 133.508,
+      "startedAt": "2026-12-22T09:38:25.693Z",
+      "endedAt": "2026-12-22T09:40:39.201Z",
+      "logSha256": "13436243f39d2f94e3159d1ed86474818b323d5e3a28d5f9a28915b5ff69db72"
+    },
+    "wireVSS-follow-732": {
+      "id": "gpu-b0e612017f57",
+      "purpose": "Refit both projections, JS parity then grade both on frozen reference pairs",
+      "exit": 0,
+      "elapsedSeconds": 109.238,
+      "startedAt": "2026-12-22T09:40:55.671Z",
+      "endedAt": "2026-12-22T09:42:44.909Z",
+      "logSha256": "63a9ac9518d0b33d39d79a16b929cfa78fa2a65f6790943f507f2da47a6ddcf5"
+    },
+    "wireVSS-follow-733": {
+      "id": "gpu-f18d122d3673",
+      "purpose": "Refit both projections, JS parity then grade both on frozen reference pairs",
+      "exit": 0,
+      "elapsedSeconds": 103.487,
+      "startedAt": "2026-12-22T09:43:55.687Z",
+      "endedAt": "2026-12-22T09:45:39.174Z",
+      "logSha256": "55a3f6015869937908e34ee0f30d3f28e3ff6dd5e532a813414ca882fa3b3efd"
+    },
+    "wireVSS-full-731": {
+      "id": "gpu-460f89d96ee7",
+      "purpose": "Refit both projections, JS parity then grade both on frozen reference pairs",
+      "exit": 0,
+      "elapsedSeconds": 116.491,
+      "startedAt": "2026-12-22T09:38:40.672Z",
+      "endedAt": "2026-12-22T09:40:37.163Z",
+      "logSha256": "4da3d1784d9ec767bb2ab9de910ea1994546a0b77a1ffe8e40a4eaf9f886c65a"
+    },
+    "wireVSS-full-732": {
+      "id": "gpu-c56a78bb5915",
+      "purpose": "Refit both projections, JS parity then grade both on frozen reference pairs",
+      "exit": 0,
+      "elapsedSeconds": 103.798,
+      "startedAt": "2026-12-22T09:40:55.685Z",
+      "endedAt": "2026-12-22T09:42:39.483Z",
+      "logSha256": "2615f173e3d4e27c7dc0f087cc495e425176079db20f1b70ecca3a4ec50eb571"
+    },
+    "wireVSS-full-733": {
+      "id": "gpu-afe6ffabfc84",
+      "purpose": "Refit both projections, JS parity then grade both on frozen reference pairs",
+      "exit": 0,
+      "elapsedSeconds": 96.536,
+      "startedAt": "2026-12-22T09:44:10.681Z",
+      "endedAt": "2026-12-22T09:45:47.217Z",
+      "logSha256": "6aa3ba6588d7aa8f99b1551a1857d4254afbde9ecab32b29e76684bc2f18a6f0"
+    }
+  }
+}

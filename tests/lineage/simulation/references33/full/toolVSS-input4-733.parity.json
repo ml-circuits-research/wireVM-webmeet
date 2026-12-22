@@ -1,0 +1,18 @@
+[
+  {
+    "name": "toolVSS-input4-random-733",
+    "supervision": "full",
+    "weights": "127c8d57044e4c0a8531f6904bf85d01430a36103bc59a35ec0901504815bafa",
+    "source": "736b1f0b2e5e7c067f40e32331d3fafd4b8e13c14a4c5ec05530a67a0cf15b3d",
+    "checked": 5,
+    "maxError": 1.0658141036401503e-14
+  },
+  {
+    "name": "toolVSS-input4-contrast-733",
+    "supervision": "full",
+    "weights": "8959835a7d66fa528da155080e88b9e65fef9ff73fea4e97d55e0e09e581302e",
+    "source": "736b1f0b2e5e7c067f40e32331d3fafd4b8e13c14a4c5ec05530a67a0cf15b3d",
+    "checked": 5,
+    "maxError": 3.552713678800501e-15
+  }
+]
