@@ -37,6 +37,330 @@ Written by the review session at the owner's request. The working session does n
 
 ---
 
+## Review 84 · 22 December 2026, 21:01 · Integrate the tolerant rules into the main line; one executor rule everywhere; the bundle builds
+
+No new texts in this review. The owner asked three things at 20:59: why I gave you a separate default for the public demo, what the blockage with the reader was, and whether I had told you to integrate the prototype. I had not. This review does.
+
+### R84.1 · WITHDRAWN · R83.1.2
+
+There is one executor rule, the owner's: what succeeded stays. It holds for everything built from now on, the public demo included when it is next built with the current models. No separate default for the demo. Old archives are history and are only ever measured as they were.
+
+### R84.2 · RESOLVED · the reader bundle
+
+Your fix 0db871e of 20:55 gives the pinned hash 0ebcc5f7… here from a clean checkout. The cause was that the bundle differed by the directory the build was started from. `reading77`, your five switches and `order74` are no longer blocked; I am running the first two now.
+
+### R84.3 · TO DO · bring the tolerant rules into the main line
+
+The prototype numbers of R82.2 and R83.2 are of no use while they sit in my private copies. On the unchanged `prefix73` archive with the two settings they are: single 71 to 81 of 108, two turns 39 to 46 of 72, requests in the long messages 73 to 85 of 168, wrong changes on single requests 18 to 12, final questions 27 to 20 of 180.
+
+1. **The whole name** carries most of it: renames 8 to 13 of 18, new nodes inside long messages 10 to 13 of 25. Your own name switch gave 36 to 37 of 85 on your set, so the two differ. Take `chooseName` from the appendix, or bring yours to the same behaviour: a quoted span that holds the hint is the label; otherwise grow the hinted word over adjacent capitalised words and small joining words; a label without capitals only after an opener such as to, as, called, a colon or an equals sign; never the present name of the target or another label of the board; when nothing grows, keep the hint.
+2. **The arrow ends**: single arrows 8 to 12 of 18, arrows inside long messages 8 to 12 of 29. `chooseArrow`: when both ends are the same node and two different nodes were found in the turn, use those two; turn the direction only when the wording supports one order more than the other; never a node to itself. Yours reads the relations from soplang-nlu, which is the better base; compare the two on your 65 arrows and keep what wins.
+3. **The property from the value word**, `chooseProperty`: little gain, 71 to 72, no harm. On.
+4. **Another label of the message when the lookup finds nothing**, `labelInText`: no gain on single requests and wrong changes 18 to 20. Off, as you decided for your wider lookup.
+5. **Defaults for every candidate and every review build from now on**: the memory of the node, successes stay, the name rule, the arrow rule, the property rule. When the demo is next built it takes the main line as it stands.
+
+Honest note on my own line of R80.3: the two rules that pay are the two that look at wording and not only at lists and the board. In the appendix they are patterns over the raw text. In the main line they should stand on the soplang-nlu reading, as your arrow rule already does, so that the patterns stay few.
+
+The rule code was last changed at 20:23 and the first sealed run started after that; nothing was tuned on the sealed sets. It was tuned on your training texts of `contrasts74` with their plans. The agent's own report with those development numbers is not in yet.
+
+I measure your switches on the sealed sets in the next minutes and put the two implementations side by side.
+
+### R84.A · APPENDIX · the prototype rules as measured (`rules.mjs`, private scaffolding included: the counters block and the turn text set by my worker are not for the main line)
+
+```js
+// Private review prototype. The arguments of the policy are hints: a rule may
+// read the text of the current turn and correct one parameter. Four rules,
+// each behind its own host flag: ruleName, ruleArrow, ruleProp, ruleFallback.
+import lookupBook from './lookup-book.mjs'
+import references from './reference-book.mjs'
+
+// ---------------------------------------------------------------- turn state
+let turn={text:'',finds:[]}
+export function setTurn(text){turn={text:String(text??'').normalize('NFC'),finds:[]}}
+export function noteFind(query,objects){turn.finds.push({query,objects:[...objects]})}
+export const currentTurn=()=>turn
+
+// ------------------------------------------------- counters (numbers only)
+const counts={}
+export function count(rule,...events){
+  const row=counts[rule]??={}
+  for(const e of events)row[e]=(row[e]??0)+1
+}
+const proc=globalThis.process
+if(proc?.getBuiltinModule&&!proc.env.RULES_NO_COUNT)proc.on('exit',()=>{
+  if(!Object.keys(counts).length)return
+  try{
+    const fs=proc.getBuiltinModule('node:fs')
+    const build=/\/review\/([^/]+)\//.exec(import.meta.url)?.[1]
+    if(!build)return
+    const file='/home/claude/sealed/rules80/counters/'+build+'.json'
+    let old={}
+    try{old=JSON.parse(fs.readFileSync(file,'utf8'))}catch{}
+    for(const [rule,row] of Object.entries(counts))for(const [k,n] of Object.entries(row))
+      (old[rule]??={})[k]=(old[rule][k]??0)+n
+    fs.writeFileSync(file,JSON.stringify(old)+'\n')
+  }catch{}
+})
+
+// ------------------------------------------------------------------ mentions
+const escape=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')
+const norm=s=>s.normalize('NFKC').toLowerCase().trim().replace(/\s+/gu,' ')
+// The syntax reader can separate punctuation from words. Accept both spellings.
+const loose=s=>(s.trim().match(/[\p{L}\p{N}\p{M}]+|[^\s\p{L}\p{N}\p{M}]/gu)??[]).map(escape).join('\\s*')
+function spans(text,phrase){
+  const body=loose(phrase)
+  if(!body)return []
+  return [...text.matchAll(new RegExp('(?<![\\p{L}\\p{N}])'+body+'(?![\\p{L}\\p{N}])','giu'))].map(m=>[m.index,m.index+m[0].length])
+}
+const inside=(a,b)=>a[0]>=b[0]&&a[1]<=b[1]
+const overlap=(a,b)=>a[0]<b[1]&&b[0]<a[1]
+// Whole-label mentions, longest first, never one inside another.
+function labelMentions(text,objects,extra=[]){
+  const found=[]
+  const items=[...objects.filter(o=>o.kind==='node'&&o.label).map(o=>[o.label,o.id]),...extra]
+  for(const [phrase,id] of items.sort((a,b)=>b[0].length-a[0].length))
+    for(const s of spans(text,phrase))if(!found.some(f=>overlap(f.span,s)))found.push({id,span:s})
+  return found.sort((a,b)=>a.span[0]-b.span[0])
+}
+
+// ------------------------------------------------------------------ 1. name
+const words=s=>new Set(s.split(' '))
+const connector=words('of for in at on near from by before after with the')
+// Words that end a label written without capitals.
+const stop=words('a an the and or but so as is are be was it its this that these those which who because since when while if then also '+
+  'please thanks thank cheers instead now today to into onto with without next between above below under over beside behind near '+
+  'left right in on at for from of by before after not no we i you they he she my our your their there here '+
+  'node nodes box label name called named titled one ones will would should can could need needs want wants add rename make draw put '+
+  'going goes just too again asap ok okay thx pls actually anyway down up comes leads feeds connects points flows runs links sends goes')
+const opener=words('to as called named titled labelled labeled say says read reads reading be become becomes into name label node box rename renamed add create insert put new')
+const command=words('add rename create make draw put insert include call name label new node box please now then also and the a an relabel need we i set '+
+  'could can would turn give place connect link let hi hello hey start want wants looking seems maybe perhaps just planning ideally show')
+const isCap=t=>/^[\p{Lu}\p{N}]/u.test(t)
+function tokens(text){
+  return [...text.matchAll(/[\p{L}\p{N}\p{M}]+(?:[-_'’./&][\p{L}\p{N}\p{M}]+)*|[^\s]/gu)]
+    .map(m=>({t:m[0],l:m[0].toLowerCase(),span:[m.index,m.index+m[0].length],word:/[\p{L}\p{N}]/u.test(m[0])}))
+}
+const separator=/^["”']?,?\s*(?:[-–—]\s+)?(?:=|:|→|-+>|[-–—]|(?:(?:rename|renamed|change|changed)\s+)?(?:it\s+)?(?:to|as|into)\b|(?:should|must|will)\s+(?:now\s+)?(?:be|read|say)(?:\s+(?:called|named|renamed))?(?:\s+to)?\b)\s*["“']?([\p{L}\p{N}\p{M}]+(?:[-_][\p{L}\p{N}\p{M}]+)*)/iu
+export function chooseName(text,hint,{targetLabel='',labels=[],vocabulary=new Set(),retry=true}={}){
+  const present=targetLabel?spans(text,targetLabel):[]
+  const spots=spans(text,hint).filter(s=>!present.some(p=>overlap(p,s)))
+  if(!spots.length){
+    // The hint is the present name. Look at what directly follows that name.
+    if(retry&&present.some(p=>spans(text,hint).some(s=>inside(s,p))))for(const p of present){
+      const m=separator.exec(text.slice(p[1]))
+      if(!m||!isCap(m[1])||vocabulary.has(m[1].toLowerCase()))continue
+      const next=chooseName(text,m[1],{targetLabel,labels,vocabulary,retry:false})
+      if(norm(next)!==norm(targetLabel)&&!labels.some(l=>norm(l)===norm(next)))return next
+    }
+    return hint
+  }
+  const taken=new Set(labels.map(norm))
+  const valid=s=>s&&s.length<=80&&norm(s)!==norm(targetLabel)&&!taken.has(norm(s))
+  // A quoted span holding the hint is the label.
+  for(const m of text.matchAll(/"([^"]+)"|“([^”]+)”|«([^»]+)»|(?<![\p{L}\p{N}])['‘]([^'’]+(?:['’]\p{L}[^'’]*)*)['’](?![\p{L}\p{N}])/gu)){
+    const body=m[1]??m[2]??m[3]??m[4],from=m.index+1,span=[from,from+body.length]
+    const value=body.trim().replace(/[.,;]$/,'')
+    if(spots.some(s=>inside(s,span))&&valid(value))return value
+  }
+  const toks=tokens(text)
+  const results=[]
+  for(const spot of spots){
+    let lo=toks.findIndex(t=>t.span[1]>spot[0]),hi=toks.findLastIndex(t=>t.span[0]<spot[1])
+    if(lo<0||hi<lo)continue
+    const free=i=>toks[i]&&toks[i].word&&!present.some(p=>overlap(p,toks[i].span))
+    const begins=i=>i===0||/^[.!?:;=→>—–\n]$/u.test(toks[i-1].t)||toks[i-1].t==='-'||/\n/.test(text.slice(toks[i-1].span[1],toks[i].span[0]))
+    const sentence=i=>i===0||/^[.!?]$/.test(toks[i-1].t)||/\n/.test(text.slice(toks[i-1].span[1],toks[i].span[0]))
+    const gap=(i,j)=>/^[ \t]*$/.test(text.slice(toks[i].span[1],toks[j].span[0]))
+    // A request word that opens a sentence is not a part of the label.
+    const lead=i=>command.has(toks[i].l)||vocabulary.has(toks[i].l)||connector.has(toks[i].l)
+    // '2.' at the start of the next line of a list is not a part of the label.
+    const bullet=i=>/^\d{1,2}$/.test(toks[i].t)&&/^[.)]\s/.test(text.slice(toks[i].span[1]))
+    const capital=i=>free(i)&&isCap(toks[i].t)&&!bullet(i)&&!/['’]/.test(toks[i].t)&&!(lead(i)&&(sentence(i)||i>0&&sentence(i-1)&&command.has(toks[i-1].l)))
+    const names=i=>labels.some(l=>spans(text,l).some(s=>s[0]===toks[i].span[0]))
+    const joins=i=>free(i)&&connector.has(toks[i].l)&&!isCap(toks[i].t)
+    const lone=[lo,hi]
+    // The hint can be the small word inside a label ('Photo of Station').
+    if(lo===hi&&joins(lo)&&lo>0&&hi+1<toks.length&&capital(lo-1)&&capital(hi+1)&&gap(lo-1,lo)&&gap(hi,hi+1)){lo--;hi++}
+    if(toks.slice(lo,hi+1).some(t=>isCap(t.t))){
+      for(;;){
+        if(hi+1<toks.length&&capital(hi+1)&&gap(hi,hi+1))hi++
+        else if(hi+2<toks.length&&joins(hi+1)&&capital(hi+2)&&gap(hi,hi+1)&&gap(hi+1,hi+2)&&!names(hi+2))hi+=2
+        else break
+      }
+      for(;;){
+        if(lo>0&&capital(lo-1)&&gap(lo-1,lo))lo--
+        else if(lo>1&&joins(lo-1)&&capital(lo-2)&&gap(lo-1,lo)&&gap(lo-2,lo-1)&&!names(lo))lo-=2
+        else break
+      }
+    }
+    const plain=i=>free(i)&&!/['’]/.test(toks[i].l)&&!stop.has(toks[i].l)&&!vocabulary.has(toks[i].l)&&!command.has(toks[i].l)
+    // Labels in sentence case or without capitals need an explicit opener.
+    const at=lo
+    let first=lo
+    for(let n=0;n<4&&first>0&&plain(first-1)&&gap(first-1,first)&&!opener.has(toks[first-1].l)&&!begins(first);n++)first--
+    const opened=first===0?false:begins(first)||opener.has(toks[first-1].l)
+    if(opened&&!vocabulary.has(norm(hint))){
+      let last=hi
+      for(let n=0;n<4&&last+1<toks.length&&plain(last+1)&&gap(last,last+1)&&!isCap(toks[last+1].t)&&
+        !/(ed|ing)$/.test(toks[last+1].l);n++)last++
+      // Only accept the longer reading when it ends at a boundary.
+      const next=toks[last+1]
+      if(!next||!next.word||stop.has(next.l)||!gap(last,last+1)){lo=first;hi=last}
+      else if(first<at)lo=first
+    }
+    const value=text.slice(toks[lo].span[0],toks[hi].span[1])
+    const anchored=lo>0&&(begins(lo)||opener.has(toks[lo-1].l))
+    results.push({value,anchored,grown:hi-lo-(lone[1]-lone[0])})
+  }
+  const good=results.filter(r=>r.grown>0&&valid(r.value))
+  if(results.some(r=>r.grown===0&&r.anchored)&&!good.some(r=>r.anchored))return hint
+  good.sort((a,b)=>b.anchored-a.anchored||b.grown-a.grown)
+  return good[0]?.value??hint
+}
+
+// ----------------------------------------------------------------- 2. arrow
+const tail='(?: (?:node|one|box|step))?'
+const verbs='(?:leads|leading|goes|going|points|pointing|feeds|feeding|flows|flowing|runs|running|connects|connecting|links|linking|sends|passes|hands|precedes|triggers|continues|'+
+  '(?:should|will|must|can|could|to|let) (?:then |also )?(?:lead|go|point|feed|flow|run|connect|link|send|precede|continue))'
+const near='[^⟦⟧.;\\n]{0,45}?'
+// X is the start, Y the end. ⟦X⟧ and ⟦Y⟧ replace the two mentions.
+const link='(?:arrow|line|link|connection|connector)'
+const forward=[
+  '\\bfrom (?:(?:the|an?) (?:\\w+ )?)?X'+tail+'[^⟦⟧.;\\n]{0,25}?\\b(?:to|into|towards?) (?:it|that|this)\\b',
+  '\\bfrom (?:(?:the|an?) (?:\\w+ )?)?X'+tail+'[^⟦⟧.;\\n]{0,25}?\\b(?:to|into|towards?) (?:(?:the|an?) (?:\\w+ )?)?Y',
+  'X'+tail+'[^⟦⟧.;\\n]{0,40}?\\b'+link+'\\b[^⟦⟧.;\\n]{0,30}?\\b(?:to|into|towards?) (?:(?:the|an?) (?:\\w+ )?)?Y',
+  '(?:from|out of|leaving|(?:start|starts|starting|begin|begins|beginning|originating)(?: it)?(?: at| from| with| in)?) (?:(?:the|an?) (?:\\w+ )?)?X'+tail+'[^⟦⟧\\n]{0,60}?\\b(?:to|into|onto|toward|towards|at|on|reach|reaches|reaching) (?:(?:the|an?) (?:\\w+ )?)?Y',
+  '\\b(?:to|into|onto|toward|towards) (?:(?:the|an?) (?:\\w+ )?)?Y'+tail+'[^⟦⟧;\\n]{0,40}?\\b(?:from|out of) (?:(?:the|an?) (?:\\w+ )?)?X',
+  'X'+tail+'\\s*(?:-+>|=+>|→|⟶|➜|➔|>+)\\s*(?:(?:the|an?) (?:\\w+ )?)?Y',
+  'Y'+tail+'\\s*(?:<-+|<=+|←)\\s*(?:(?:the|an?) (?:\\w+ )?)?X',
+  'X'+tail+',?[^⟦⟧.;\\n]{0,15}?\\b'+verbs+'\\b(?! from)'+near+'(?:(?:the|an?) (?:\\w+ )?)?Y',
+  'X'+tail+',? (?:is |comes |goes |happens |runs )?(?:right |just |directly )?(?:before|ahead of|followed by) (?:(?:the|an?) (?:\\w+ )?)?Y',
+  'Y'+tail+',? (?:is |comes |goes |happens |runs |should come )?(?:right |just |directly )?(?:after|preceded by) (?:(?:the|an?) (?:\\w+ )?)?X',
+  "Y"+tail+",? (?:also )?(?:follows|depends on|relies on|requires|needs|waits for|waits on|is waiting on|is fed by|can(?:'|’)?t (?:start|begin|happen|go) (?:until|before|without)) (?:(?:the|an?) (?:\\w+ )?)?X",
+  '(?:after|once) (?:(?:the|an?) (?:\\w+ )?)?X'+tail+'(?: is done| finishes| is finished)?,?[^⟦⟧.;\\n]{0,25}?(?:(?:the|an?) (?:\\w+ )?)?Y',
+  'before (?:(?:the|an?) (?:\\w+ )?)?Y'+tail+',? (?:comes |goes )?(?:(?:the|an?) (?:\\w+ )?)?X',
+  'X'+tail+' (?:in)?to (?:(?:the|an?) (?:\\w+ )?)?Y',
+  'X'+tail+',?(?: and)? then (?:to )?(?:(?:the|an?) (?:\\w+ )?)?Y',
+  'X'+tail+'[^⟦⟧.;\\n]{0,25}?\\bfirst\\b'+near+'(?:(?:the|an?) (?:\\w+ )?)?Y',
+  'Y'+tail+'[^⟦⟧.;\\n]{0,45}?\\b(?:from|coming from|out of) (?:(?:the|an?) (?:\\w+ )?)?X(?!'+tail+' (?:in)?to ⟦)',
+]
+function supports(masked,x,y){
+  let n=0
+  for(const f of forward){
+    const re=new RegExp(f.replace(/\bX(?![a-z])/g,'⟦'+x+'⟧').replace(/\bY(?![a-z])/g,'⟦'+y+'⟧'),'giu')
+    for(const m of masked.matchAll(re)){
+      if(/(?:\bnot|n['’]t|instead of|rather than|never)\s+(?:\w+\s+)?$/i.test(masked.slice(0,m.index)))continue
+      n++
+      break
+    }
+  }
+  return n
+}
+const ordinals=new Map(Object.entries(lookupBook.ordinal).filter(([k])=>!/\d/.test(k)).map(([k,n])=>[n,k]))
+const canon=s=>s.replace(/\b(\d+)(?:st|nd|rd|th)\b/giu,(m,n)=>ordinals.get(Number(n))??m).replace(/\bthe\s+/giu,'')
+function mask(text,objects,finds){
+  const focus=new Set([...lookupBook.focus,...references.focus])
+  const extra=finds.filter(f=>f.objects.length===1&&norm(f.query)&&!focus.has(norm(f.query))).map(f=>[f.query,f.objects[0]])
+  // One spelling for positions: '2nd from right' = 'second from the right'.
+  text=canon(text)
+  const list=labelMentions(text,objects.map(o=>o.label?{...o,label:canon(o.label)}:o),extra.map(([q,id])=>[canon(q),id]))
+  let out='',at=0
+  for(const {id,span} of list){
+    out+=text.slice(at,span[0])+'⟦'+id+'⟧'
+    at=span[1]
+    // A positional phrase copied in part keeps its reference frame.
+    const rest=/^\s+(?:from|on|at) (?:the )?(?:left|right|top|bottom|end)\b/i.exec(text.slice(at))
+    if(rest)at+=rest[0].length
+  }
+  return (out+text.slice(at)).replace(/[ \t]+/g,' ')
+}
+export function chooseArrow(text,from,to,objects,finds){
+  let a=from,b=to,repaired=false
+  const node=id=>objects.some(o=>o.id===id&&o.kind==='node')
+  if(a===b){
+    const seen=[]
+    for(const f of finds)if(f.objects.length===1&&node(f.objects[0])){
+      const i=seen.indexOf(f.objects[0])
+      if(i>=0)seen.splice(i,1)
+      seen.push(f.objects[0])
+    }
+    if(seen.length<2)return {from,to,repaired,directed:false}
+    if(seen.length===2)[a,b]=seen
+    else{
+      // Several requests in one message: only a pair related by the text.
+      const masked=mask(text,objects,finds)
+      const other=(seen.includes(a)?[a]:seen).flatMap(x=>seen.map(y=>[x,y])).reverse()
+        .find(([x,y])=>x!==y&&supports(masked,x,y)!==supports(masked,y,x))
+      if(!other)return {from,to,repaired,directed:false}
+      ;[a,b]=other
+    }
+    repaired=true
+  }
+  const masked=mask(text,objects,finds)
+  const yes=supports(masked,a,b),no=supports(masked,b,a)
+  if(no>yes)[a,b]=[b,a]
+  return {from:a,to:b,repaired,directed:yes!==no}
+}
+
+// ------------------------------------------------------------------ 3. prop
+const grow=words('bigger larger greater up grow enlarge enlarged upsize')
+const shrink=words('smaller littler tinier down shrink shrunk reduce reduced downsize')
+const neutral=words('notch step size bit tad little touch scale level')
+export function vocabularies(c){
+  const colour=new Map(Object.keys(c.ink).map(k=>[k,k]))
+  for(const [k,v] of Object.entries(lookupBook.colour))if(Object.hasOwn(c.ink,v))colour.set(k,v)
+  const shape=new Map(Object.keys(c.book.shape).map(k=>[k,k]))
+  for(const [k,v] of Object.entries(lookupBook.shape))if(Object.hasOwn(c.book.shape,v))shape.set(k,v)
+  shape.delete('node')
+  const size=new Map(Object.keys(c.book.scale).map(k=>[k,k]))
+  for(const [k,v] of [...Object.entries(lookupBook.size),...Object.entries(references.size)])if(Object.hasOwn(c.book.scale,v))size.set(k,v)
+  return {colour,shape,size}
+}
+export function stepDirection(text,value){
+  const list=norm(value).split(/[^\p{L}]+/u).filter(Boolean)
+  const up=list.some(w=>grow.has(w)),down=list.some(w=>shrink.has(w))
+  if(up!==down)return up?'grow':'shrink'
+  if(up||!list.length||!list.every(w=>neutral.has(w)||w==='a'))return
+  // 'a notch up' can reach the tool as 'notch'.
+  const m=/\b(?:a |one )?(?:notch|step|size|bit|tad|touch|level)s? (up|down|bigger|larger|smaller)\b|\b(up|down|bigger|larger|smaller) (?:by )?(?:a|one) (?:notch|step|size|bit|tad|touch|level)\b/iu.exec(text)
+  if(m)return grow.has((m[1]??m[2]).toLowerCase())?'grow':'shrink'
+}
+export function chooseProperty(c,text,property,value,kind='node'){
+  const v=norm(value).replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu,'')
+  const named=vocabularies(c)
+  const direct=/^(?:up|down|notch|step|size|bit|tad|little|touch|scale|level)$/.test(v)
+  const step=kind==='node'&&property!=='label'&&(!direct||property==='size')?stepDirection(text,v):undefined
+  if(step)return {property:'size',value,step,named:named.size.has(v)}
+  // A new label may be any word, also a colour or a shape.
+  if(property==='label')return {property,value}
+  const hits=Object.keys(named).filter(k=>named[k].has(v))
+  if(hits.length!==1)return {property,value}
+  const key=hits[0],canonical=named[key].get(v)
+  if(kind!=='node'&&key!=='colour')return {property,value}
+  if(key==='colour'&&property==='background'&&/(?<!\b(?:into|against|in|on|behind|from)\s+(?:\w+\s+){0,2})\b(?:background|fill|filled|filling)\b/iu.test(text))return {property,value:canonical}
+  return {property:key,value:canonical}
+}
+
+// -------------------------------------------------------------- 4. fallback
+// A failed description ('the navy node', 'third from the left') means some other
+// node than the one named in the text. A failed bare word can be the new value.
+const position=new Set([...Object.keys(lookupBook.side),...Object.keys(lookupBook.ordinal),...Object.keys(lookupBook.rank),
+  ...Object.keys(lookupBook.extremum),...Object.keys(references.distanceFromEnd)])
+function describes(text,query){
+  const q=canon(norm(query)),list=q.split(' ')
+  if(list.some(w=>position.has(w)||/^(?:node|one|box|block|shape)$/.test(w)))return true
+  return new RegExp('\\bthe '+loose(q)+'\\b(?! (?:to|for|on|in)\\b)|\\b'+loose(q)+' (?:node|one|box|block|shape|thing)\\b','iu').test(text)
+}
+export function labelInText(text,objects,finds,query=''){
+  if(query&&describes(text,query))return
+  const seen=new Set(finds.flatMap(f=>f.objects))
+  // 'Cache Two' is not a mention of 'Cache'.
+  const whole=m=>!/^[ \t]+[\p{Lu}\p{N}]/u.test(text.slice(m.span[1]))
+  const ids=new Set(labelMentions(text,objects).filter(whole).map(m=>m.id).filter(id=>!seen.has(id)))
+  return ids.size===1?[...ids][0]:undefined
+}
+```
+
 ## Review 83 · 22 December 2026, 20:54 · Three things you asked and I had left open; your rule switches need the same bundle
 
 No new texts in this review. The owner asked whether I had answered everything in PLAN.md. I had not, in three places.
