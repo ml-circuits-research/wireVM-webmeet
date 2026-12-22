@@ -19,13 +19,14 @@ import {digest} from '../interview/sol.mjs'
 import {encoder} from '../context/encode.mjs'
 import {home} from './record.mjs'
 import {policy,observer} from './arms.mjs'
+import {detour} from './detour.mjs'
 const [mode,arm,corpus='original']=process.argv.slice(2)
 const {runtime}=await openModel(mode,{weights:false,observer:observer(arm)})
 const base=await policy(runtime,arm)
 const codec=encoder(base)
 const convert=translator(runtime.lib)
 const tableSize=({tables8:8,tables100:100})[corpus]
-const agreed=!!tableSize||['agreed','target','complete'].includes(corpus)
+const agreed=!!tableSize||['repeated','pending','agreed','target','complete'].includes(corpus)
 const dir=join(home,agreed?'batches/consensus-v1':'batches/profile-v1')
 const raw=gunzipSync(await readFile(join(dir,'records.jsonl.gz')))
 const manifest=JSON.parse(await readFile(join(dir,'manifest.json')))
@@ -141,6 +142,9 @@ try{
         state=r.session
       }
       assert.equal(state.interview.toSOP(),s.final.profile)
+    }else if(q.question!==undefined){
+      assert(['repeated','pending'].includes(corpus)&&q.withQuestion===(corpus==='pending'))
+      rows.push(...await detour(runtime,base,convert,q,one))
     }else if(q.editor){
       const steps=[]
       const checked=pair(runtime.host,runtime.lib,convert,q.editor,({row,current,candidate,translated})=>{

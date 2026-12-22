@@ -28,7 +28,7 @@ for(const key of (await readdir(join(home,'batches'))).sort()){
   const report=m.reports
   const files={}
   for(const name of names.sort())files[name]=digest(await readFile(join(dir,name)))
-  const entry=batches[key]={purpose:m.source==='live'?'joint visitor pilot':m.kind==='mixed'?'assembled replay only':'profile training',
+  const entry=batches[key]={purpose:m.source==='tables-v1'?'verified independent visitor branches':m.source==='live'?'joint visitor pilot':m.kind==='mixed'?'assembled replay only':'profile training',
     split:m.split,modelDecisions:m.policyDecisions,sessions:report.length,accepted:report.filter(r=>r.completed??r.accepted).length,files}
   if(names.includes('jobs.json')){
     const {author,model,rater}=await json(join(dir,'jobs.json'))
@@ -63,6 +63,29 @@ for(const key of (await readdir(annotationRoot)).sort()){
   await account(reciprocal,'claude-opus-5-5','reciprocal forced choice training annotation')
   annotations[key]={blind,forced,reciprocal,files}
 }
+// Register each collection only once its verified evidence and writer selection
+// are immutable. An in-flight writer must not change a published manifest.
+const tables={}
+for(const suffix of ['008','092']){
+  const label='group-'+suffix
+  if(!batches['tables-v1-'+suffix])continue
+  const path=join(home,'tables/tables-v1')
+  const selection=await json(join(path,label,'selection.json'))
+  const files={}
+  for(const group of [...selection.writers,...(selection.sections??[]),label]){
+    const dir=join(path,group)
+    const paths=await readdir(dir,{recursive:true,withFileTypes:true})
+    for(const name of paths.filter(x=>x.isFile()).map(x=>join(x.parentPath,x.name).slice(path.length+1)).sort())
+      files[name]=digest(await readFile(join(path,name)))
+    if(group!==label){
+      const writer=await json(join(dir,'writer.json'))
+      await account(writer.id,writer.model,'fictional visitor branches')
+    }
+  }
+  const reader=await json(join(path,label,'blind/rate.job.json'))
+  await account(reader.id,reader.model,'anonymous visitor branch annotation')
+  tables[label]={files,selection,reader:reader.id}
+}
 const authors={}
 for(const f of (await readdir(join(home,'authors'),{recursive:true,withFileTypes:true})).filter(f=>f.isFile()).map(f=>join(f.parentPath,f.name).slice(join(home,'authors').length+1)).sort()){
   authors[f]=digest(await readFile(join(home,'authors',f)))
@@ -74,7 +97,7 @@ const stats={version:1,split:'train',trainingSplit:'wireVM-webmeet/models/splits
   authoring:'Opus and Qwen are the recorded interview authors. Codex wrote the offline sketch checks, scenarios and training fact selections. Opus writes each fresh live message and specifies its intended drawing effects.',
   labels:'SOL sees the current reply without the private brief. The question calibration adds the actual preceding prompt. Retain agreement on an intended direction. Direct labels require a matching source wire. Knowledge effects use the pinned training program. Every retained trajectory executes in the VM.',
   costNote:'USD is the pworker meter. A zero for Opus does not establish that the provider charged nothing. Not a billing statement.',
-  meterUSD:Object.values(jobs).reduce((s,j)=>s+j.usd,0),jobs,authors,batches,calibration,...(Object.keys(annotations).length?{annotations,consensus:'Independent direction agreement, with disagreement and missing claims logged. A reference contradiction vetoes the label. Rebuild all worlds with the original question schedule.'}:{})}
+  ...(Object.keys(tables).length?{tables}:{}),meterUSD:Object.values(jobs).reduce((s,j)=>s+j.usd,0),jobs,authors,batches,calibration,...(Object.keys(annotations).length?{annotations,consensus:'Independent direction agreement, with disagreement and missing claims logged. A reference contradiction vetoes the label. Rebuild all worlds with the original question schedule.'}:{})}
 const report=JSON.stringify(stats,null,2)+'\n'
 if(process.argv.includes('--write'))await writeFile(join(home,'manifest.json'),report)
 else if(await readFile(join(home,'manifest.json'),'utf8')!==report)throw Error('Provenance differs')

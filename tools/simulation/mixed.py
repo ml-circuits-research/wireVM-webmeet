@@ -9,6 +9,8 @@ from wireVSS.training.memory import MemoryWireVSS
 
 OBSERVE={'tool.profile-infer','tool.profile-observe'}
 TABLES={'tables8','tables100'}
+PAIRED={'repeated','pending'}
+MARGINAL=TABLES|PAIRED|{'target'}
 def supervision(calls,complete=False):
     # The call that follows the last supported observation is an unknown
     # boundary. No silence label is inferred from a missing annotation.
@@ -22,6 +24,15 @@ def supervision(calls,complete=False):
 
 def load(mode,corpus):
     controls=list(rehearsal_data())
+    if corpus in PAIRED:
+        # Identical first-pass controls. One question per entire repeated
+        # session, chosen without seeing an operation, text or state.
+        rng=np.random.default_rng(731)
+        ids=np.arange(len(controls))%54
+        rng.shuffle(ids)
+        assert ids.tolist()==json.loads((ROOT/'tests/lineage/simulation/detour/question-order.json').read_text())
+        controls += [dict(row,question=int(k),withQuestion=corpus=='pending')
+                     for row,k in zip(controls,ids)]
     memory=[]
     with subprocess.Popen(['node',Path(__file__).with_name('encode.mjs'),mode,'frozen',corpus],
                          stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True) as child:
@@ -35,7 +46,7 @@ def load(mode,corpus):
     if corpus in TABLES:
         assert 510<len(calls)<=510+int(corpus[6:])*54
     else:assert len(calls)==(598 if corpus=='mixed' else 510)
-    assert len(memory)==len(calls)+4035
+    assert len(memory)==len(calls)+4035*(2 if corpus in PAIRED else 1)
     complete=header['complete']
     assert len(complete)==len(calls)
     mask=[flag for row,known in zip(calls,complete) for flag in supervision(row,known)]
@@ -85,13 +96,16 @@ def fit(mode,corpus,context,folder,prepared):
     params=dict(arm='frozen',source=digest(source),menu=menu['dataset'],seed=731,lr=.00015,passes=5,
                 corpus=corpus,context=context,interviewTurns=turns,totalTurns=len(batches.lens),
                 maskedOperations=int((mask==0).sum()),maxMemory=int(memory.max()),maxPositions=int(batches.lens.max()))
-    if corpus in TABLES or corpus in ('agreed','target','complete'):
+    if corpus in MARGINAL or corpus in ('agreed','complete'):
         source_dir=ROOT.parent/'sop-llm-dataset/datasets/common/simulation/batches/consensus-v1'
         params['trainingRecords']=digest(source_dir/'records.jsonl.gz')
         params['excludedDecisions']=int((weights==0).sum())
     if corpus in TABLES:params['tableShas']=table_shas
+    if corpus in PAIRED:
+        params['detourControls']=4035
+        params['detourPending']=corpus=='pending'
     alternatives=None
-    if corpus=='target' or corpus in TABLES:
+    if corpus in MARGINAL:
         ids=[menu['ops'].index(op) for op in sorted(OBSERVE)]
         assert not np.isin(arrays['gold'][mask==0,2],ids).any()
         alternatives=torch.tensor(ids,dtype=torch.long,device='cuda')
@@ -135,7 +149,7 @@ if __name__=='__main__':
     folder=Path(sys.argv[1])
     folder.mkdir(exist_ok=True,parents=True)
     mode,corpus=sys.argv[2:4]
-    assert (corpus in TABLES or corpus in ('masked','mixed','agreed','target','complete')) and mode in ('wireVSS','toolVSS')
+    assert (corpus in MARGINAL or corpus in ('masked','mixed','agreed','target','complete')) and mode in ('wireVSS','toolVSS')
     torch.set_num_threads(2)
     data=load(mode,corpus)
     for context in sys.argv[4:]:fit(mode,corpus,context,folder,data)

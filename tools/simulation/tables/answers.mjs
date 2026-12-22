@@ -7,6 +7,7 @@ import {digest} from '../../interview/sol.mjs'
 import {roster,base,prompt,validate} from './write.mjs'
 import {rate} from './rate.mjs'
 import {decode} from '../writer-json.mjs'
+import {verifySection} from './sections.mjs'
 
 // Keep original failures intact. The second extraction accepts missing
 // author hints while retaining every byte of the actual visitor response.
@@ -76,6 +77,27 @@ export async function order(folder){
       stacks.push(stack)
     }
     recovered.push(...data.recovered)
+  }
+  if(sources?.sections){
+    const parts=new Map()
+    for(const name of sources.sections){
+      assert(/^[a-z0-9-]+$/.test(name))
+      const section=await verifySection(join(base,name))
+      for(const [key,answers] of section.successful){
+        assert(!parts.has(key),'Duplicate valid section')
+        parts.set(key,answers)
+      }
+    }
+    for(const v of roster.filter(v=>sources.ids.includes(v.id))){
+      const id=v.id
+      tried.add(id)
+      const chunks=[0,1,2].map(i=>parts.get(id+'-'+i))
+      if(chunks.some(r=>!r))continue
+      assert(!stacks.some(s=>s[0].visitor===id),'Duplicate valid visitor')
+      const {restored,missing}=recover(JSON.stringify({answers:chunks.flat()}),v)
+      if(missing.length)recovered.push({visitor:id,missingHints:missing})
+      stacks.push(restored.map(a=>({...a,visitor:id})).sort((a,b)=>hash([731,id,a.id]).localeCompare(hash([731,id,b.id]))))
+    }
   }
   if(collection)assert.deepEqual([...tried].sort(),sources.ids)
   const failed=[...tried].filter(id=>!stacks.some(s=>s[0].visitor===id))
