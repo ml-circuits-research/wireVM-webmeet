@@ -57,6 +57,13 @@ class Objective:
         for sign,item in ((1,positive),(-1,negative)):
             for r,s,value in similarities(query,item):
                 x[r,s]+=sign*value
+        self.add_terms(index,op,slot,x)
+        # Store only numeric training features for reproducible cross-language checks.
+        if (op,slot) not in self.counts and any(x.values()):
+            self.examples.append(dict(index=index,op=op,slot=slot,query=query,a=positive,b=negative))
+            self.counts[op,slot]=1
+
+    def add_terms(self,index,op,slot,x):
         self.counts["sameFeatures"]+=not any(x.values())
         for (r,s),value in x.items():
             if value:
@@ -64,10 +71,6 @@ class Objective:
                     self.rows.append(index)
                     self.cols.append(self.keys.setdefault(key,len(self.keys)))
                     self.feature.append(value)
-        # Store only numeric training features for reproducible cross-language checks.
-        if (op,slot) not in self.counts and any(x.values()):
-            self.examples.append(dict(index=index,op=op,slot=slot,query=query,a=positive,b=negative))
-            self.counts[op,slot]=1
 
     def fit(self):
         columns = len(self.keys)
@@ -113,11 +116,15 @@ def collect(model, menu, batches, memory, channels):
     objective = Objective()
     rng = random.Random(731)
     constants = menu["constants"]
+    domain = model.domain if model is not None else torch.tensor(menu['domain'],dtype=torch.bool)
     for turn,world in enumerate(memory):
         encoding, inp, types, rows, labels = batches.batch(np.array([turn]))
         assert len(labels) and torch.all(labels[:,0]==turn)
-        _,scores,_,_,available = model(model.embed(*encoding),inp,types,rows,labels[:,1],labels[:,2],
-                                       training_features=True)
+        if model is None:
+            available = torch.arange(types.shape[1])[None,:]<(constants+labels[:,1,None])
+        else:
+            _,scores,_,_,available = model(model.embed(*encoding),inp,types,rows,labels[:,1],labels[:,2],
+                                           training_features=True)
         begin = batches.starts[turn]
         ids = [*range(1,constants+1),*batches.wire[begin:begin+batches.lens[turn]].tolist()]
         query = channels.query(ids,constants+int(world),constants+int(labels[0,1]))
@@ -125,7 +132,7 @@ def collect(model, menu, batches, memory, channels):
             for slot,good in enumerate(args):
                 if good<0:
                     continue
-                mask = model.domain[op,slot][types[0]] & available[i]
+                mask = domain[op,slot][types[0]] & available[i]
                 assert mask[good] and good<constants+step
                 mask[good]=False
                 allowed, = torch.where(mask)
@@ -137,7 +144,7 @@ def collect(model, menu, batches, memory, channels):
                 objective.counts["random"]+=1
                 objective.counts["peers"]+=len(peers)
                 for bad in [sample,*peers]:
-                    gap = float(scores[i,slot,good])-float(scores[i,slot,bad])
+                    gap = 0. if model is None else float(scores[i,slot,good])-float(scores[i,slot,bad])
                     objective.add(query,channels.values(ids[good]),channels.values(ids[bad]),
                                   gap,turn,step,op,slot,good,bad)
         if turn%100==0:
