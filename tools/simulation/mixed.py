@@ -11,11 +11,13 @@ OBSERVE={'tool.profile-infer','tool.profile-observe'}
 TABLE_SIZES={'tables8':8,'tables100':100,'repeated8':8,'pending8':8}
 BOUNDARY={'unused8','batch8','both8'}
 TABLE_SIZES.update(dict.fromkeys(BOUNDARY,8))
+INTERLEAVED={'separate','interleaved'}
+TABLE_SIZES.update(dict.fromkeys(INTERLEAVED,16))
 TABLES=set(TABLE_SIZES)
 ARGUMENTS={'previous','constant'}
 INPUTS={'values','pointer'}
 RETURNS={'before','after'}
-PAIRED={'repeated','pending','repeated8','pending8'}
+PAIRED=INTERLEAVED|{'repeated','pending','repeated8','pending8'}
 DEFINITIONS={'defnone','defasked','defall'}
 HISTORIES={'uniform','distinct'}
 MARGINAL=TABLES|PAIRED|DEFINITIONS|HISTORIES|RETURNS|INPUTS|ARGUMENTS|{'target'}
@@ -39,10 +41,12 @@ def load(mode,corpus):
         ids=np.arange(len(controls))%54
         rng.shuffle(ids)
         assert ids.tolist()==json.loads((ROOT/'tests/lineage/simulation/detour/question-order.json').read_text())
-        controls += [dict(row,question=int(k),withQuestion=corpus.startswith('pending'))
+        controls += [dict(row,question=int(k),withQuestion=corpus.startswith('pending') or corpus in INTERLEAVED)
                      for row,k in zip(controls,ids)]
     if corpus in RETURNS:
         controls=[dict(drawingGroup=i) for i in range(102)]+controls
+    if corpus in INTERLEAVED:
+        controls=[dict(interruptionGroup=i) for i in range(229)]+controls
     memory=[]
     arm=corpus if corpus in DEFINITIONS|HISTORIES else 'frozen'
     current=[] if corpus in INPUTS else None
@@ -71,7 +75,11 @@ def load(mode,corpus):
     elif corpus in TABLES:
         assert 510<len(calls)<=510+TABLE_SIZES[corpus]*54
     else:assert len(calls)==(598 if corpus=='mixed' else 510)
-    assert len(memory)==len(calls)+4035*(2 if corpus in PAIRED else 1)+(510 if corpus in RETURNS else 0)
+    if corpus in INTERLEAVED:
+        assert len(calls)==1372 and len(groups)==331 and header['interruptionCount']==380
+        arrays['interruptDigest']=header['interruptDigest']
+    added=510 if corpus in RETURNS else 380 if corpus in INTERLEAVED else 0
+    assert len(memory)==len(calls)+4035*(2 if corpus in PAIRED else 1)+added
     complete=header['complete']
     assert len(complete)==len(calls)
     mask=[flag for row,known in zip(calls,complete) for flag in supervision(row,known)]
@@ -90,12 +98,15 @@ def load(mode,corpus):
     assert np.all((memory>0)&(memory<arrays['lens']))
     return menu,arrays,memory,np.array(weights,np.float32),np.array(mask,np.float32),len(calls),header.get("tableShas",{})
 
-def order(epoch,n,turns,width_new=1):
+def order(epoch,n,turns,width_new=1,interruptions=0):
     if turns==510:return lexical_batches(n,epoch)
     # The same batch schedule is used for all three world representations.
     rng=np.random.default_rng(731+epoch)
     groups=[]
-    for segment,width in [(np.arange(510),4),(np.arange(510,turns),width_new),(np.arange(turns,n),32)]:
+    batches=[(np.arange(510),4),(np.arange(510,turns),width_new)]
+    if interruptions:batches.append((np.arange(turns,turns+interruptions),width_new))
+    batches.append((np.arange(turns+interruptions,n),32))
+    for segment,width in batches:
         rng.shuffle(segment)
         groups.extend(segment[i:i+width] for i in range(0,len(segment),width))
     rng.shuffle(groups)
@@ -155,10 +166,13 @@ def fit(mode,corpus,context,folder,prepared,*,initialization=731):
     if corpus in TABLES:params['tableShas']=table_shas
     if corpus in PAIRED:
         params['detourControls']=4035
-        params['detourPending']=corpus.startswith('pending')
+        params['detourPending']=corpus.startswith('pending') or corpus in INTERLEAVED
     if corpus in RETURNS:
         params.update(interruptionPairs=510,returnDigest=arrays['returnDigest'],newBatch=4)
-    width_new=4 if corpus in ('batch8','both8') or corpus in RETURNS else 1
+    interruptions=380 if corpus in INTERLEAVED else 0
+    if interruptions:
+        params.update(interruptions=interruptions,interruptDigest=arrays['interruptDigest'],newBatch=4,unusedAxisMass=True)
+    width_new=4 if corpus in ('batch8','both8') or corpus in RETURNS|INTERLEAVED else 1
     if corpus in BOUNDARY:
         params.update(newBatch=width_new,unusedAxisMass=corpus in ('unused8','both8'))
     prior=None
@@ -191,7 +205,7 @@ def fit(mode,corpus,context,folder,prepared,*,initialization=731):
         total=0.
         num=0
         model.train()
-        for idx in order(epoch,len(batches.lens),turns,width_new):
+        for idx in order(epoch,len(batches.lens),turns,width_new,interruptions):
             if corpus=='complete':
                 idx=idx[weights[batches.before[idx]]>0]
                 if not len(idx):continue
@@ -199,7 +213,7 @@ def fit(mode,corpus,context,folder,prepared,*,initialization=731):
             # A single update per original batch, including in the small
             # definition arms. Scale by decisions rather than utterances.
             width=params.get('microbatch',len(idx))
-            if width_new>1 and 510<=idx[0]<turns:width=1
+            if width_new>1 and 510<=idx[0]<turns+interruptions:width=1
             mass=int(batches.actions[idx].sum())
             for begin in range(0,len(idx),width):
                 sub=idx[begin:begin+width]

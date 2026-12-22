@@ -26,7 +26,8 @@ const {runtime}=await openModel(mode,{weights:false,observer:observer(arm)})
 const base=await policy(runtime,arm)
 const codec=encoder(base)
 const convert=translator(runtime.lib)
-const tableSize=({tables8:8,tables100:100,pending8:8,repeated8:8})[corpus]
+const interleaved=['separate','interleaved'].includes(corpus)
+const tableSize=({separate:16,interleaved:16,tables8:8,tables100:100,pending8:8,repeated8:8})[corpus]
 const definition=definitions.includes(arm)
 if(definition)assert(mode==='wireVSS'&&corpus===arm)
 const history=histories.includes(arm)
@@ -101,7 +102,10 @@ if(tableSize){
 }
 const complete=sessions.flatMap(s=>s.turns.map(t=>agreed&&t.complete===true))
 const pairedReturn=returning?await (await import('./return.mjs')).returnTraining(runtime,sessions,index,complete,corpus):null
-console.log(JSON.stringify({...codec.header,index,complete,tableShas,returnDigest:pairedReturn?.checksum,definitionRoles:base.definitionRoles?.(),historyRoles:base.historyRoles,openType:base.lib.config.classes.indexOf('profile.open-reading')}))
+const interrupted=interleaved?await (await import('./interleaved/replay.mjs'))
+  .prepare(runtime,sessions.slice(scheduledCount),corpus):null
+console.log(JSON.stringify({...codec.header,index,complete,tableShas,
+  interruptDigest:interrupted?.digest,interruptionCount:interrupted?.count,returnDigest:pairedReturn?.checksum,definitionRoles:base.definitionRoles?.(),historyRoles:base.historyRoles,openType:base.lib.config.classes.indexOf('profile.open-reading')}))
 async function one(active,state,syntax,calls,stored){
   const tx=request(active,state,sentences(syntax)),targets=[]
   const config=active.lib.config
@@ -139,6 +143,10 @@ try{
       rows.push(...await pairedReturn.answers(q.visitor-sessions.length,one))
     }else if(pairedReturn&&q.drawingGroup!==undefined){
       rows.push(...pairedReturn.controls(q.drawingGroup))
+    }else if(interrupted&&q.visitor>=scheduledCount){
+      rows.push(...(await interrupted.episode(q.visitor-scheduledCount,one)).rows)
+    }else if(interrupted&&q.interruptionGroup!==undefined){
+      rows.push(...interrupted.extra[q.interruptionGroup])
     }else if(q.visitor!==undefined){
       const s=sessions[q.visitor]
       const scheduled=agreed&&q.visitor<scheduledCount
@@ -161,7 +169,8 @@ try{
       }
       assert.equal(state.interview.toSOP(),s.final.profile)
     }else if(q.question!==undefined){
-      assert(['repeated','pending','repeated8','pending8'].includes(corpus)&&q.withQuestion===corpus.startsWith('pending'))
+      assert((interleaved||['repeated','pending','repeated8','pending8'].includes(corpus))&&
+        q.withQuestion===(interleaved||corpus.startsWith('pending')))
       rows.push(...await detour(runtime,base,convert,q,one))
     }else if(q.editor){
       const steps=[]

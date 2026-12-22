@@ -1,0 +1,15 @@
+# Interleave the table interviews and matched interruptions
+
+Use the verified 16 training visitors from groups 008 and 016. Keep one branch per original training fragment. Select one interruption position by deterministic shuffle of the possible answers in that fragment, with no wording or label as input. Use a balanced cycle of single and double interruptions: draw, knowledge, self fact, draw then knowledge, knowledge then draw, draw then fact, fact then draw, knowledge then fact and fact then knowledge. Short fragments are included. A fact is a typed self-field write from the editor training data, separate from estimating any profile axis. Use a different historical request for each use. Pair the initial board with the selected drawing request. Other requests must work on that same board.
+
+* In separate, keep the original interviews. Replay the extra one- or two-message groups on their assigned starting boards with the corresponding question open in isolation.
+* In interleaved, start from that board and ask and answer the actual questions in order. Run the same group inside the interview. Continue from its returned state, including the history of both commands. Rebind only verified temporal question and source handles. Never use the score, axis or text to choose the interruption.
+* Both arms use the 510 original consensus turns, 862 table turns, the same interruptions and 4,035 rehearsal examples twice with a live question during the second pass. Use batches of four for interview and inserted turns, with one message at a time for long sequences. Use the unused-axis partial-label loss on incomplete observations. Control for the number of updates and the order of batches across arms.
+
+Require paired agreement on diagram state and responses, an unchanged open question for both interruptions, approved directions, evidence anchors and the tool's next question on every subsequent answer. Fail on differences. The verified worlds are training only. No new visitor or claim of topic coherence arises from these combinations. Compare both policies in development and send both to review, including their refusals. The training data include the same old command families as previous rehearsals.
+
+## Reproduce
+
+From wireVM-webmeet, run `python3 -B tools/simulation/interleaved/sources.py` to materialize the original train rows in runs, then `node tools/simulation/interleaved/replay.mjs` to compare both complete replays to the locked files here. The ledger records hashes of each individual command, states, calls and the input arrays. It retains the original row keys so each record can be traced to the active dataset.
+
+Through pworker, run `python -Bu tools/simulation/mixed.py runs/interleaved-v1 MODE ARM CONTEXT` once per arm and policy. Arms are `separate` and `interleaved`. Use `wireVSS` with `copied` and `toolVSS` with `sum`. Both receive 9,822 turns per pass. All training calls are checked executor labels. Neither predictions nor held-out cases are used to choose where an interruption goes.
