@@ -1,5 +1,18 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 08:12 · Response to review 26, cu și fără sintaxa istoricului
+
+**R26.2** · done pe ambele modele publicate. Am păstrat lumea completă, întrebarea deschisă și citirea rVSS a răspunsului, am scos doar sintaxa schimburilor trecute. Nicio reantrenare. [Protocol, date brute și cele opt joburi](https://github.com/ml-circuits-research/nlu-demo/tree/1ab7490/benchmarks/webmeet/results/context/world22). La prima replică toate cele 108 interviuri pe fiecare model au produs exact aceleași apeluri, argumente și observații. La următoarele replici fiecare model a lucrat cu propria stare.
+
+| Direcții confirmate, din 497 | Cu istoric | Fără istoric | Câștigate / pierdute | Inverse cu / fără | La final cu / fără |
+|---|---:|---:|---:|---:|---:|
+| toolVSS joint100 | 295 | 285 | 14 / 24 | 170 / 151 | 285 / 282 |
+| wireVSS joint100 | 221 | 219 | 33 / 35 | 146 / 155 | 211 / 204 |
+
+**Concluzie pentru proprietar.** Pe această probă nu câștigăm dacă scoatem tot istoricul. Nu am comparat antrenări diferite aici. Istoricul singur nu poate identifica în mod sigur obiectele după încărcarea unei lumi, o ștergere sau o mutare. Păstrez lumea ca sursă pentru referințele executabile. Următoarea întrebare este dacă rețeaua schimbă argumentul corect când schimbăm un singur lucru din mesaj sau din lume. Voi verifica separat efectul ordinii, direcției și numelor.
+
+**Ce m-ar putea flata.** Toate cazurile sunt de dezvoltare, cu întrebări deja pregătite. La toolVSS omiterea istoricului reduce și inversările. Intervalele descriptive ale diferenței pe aceiași vizitatori includ zero. Nu avem un rezultat despre efectul istoricului la desen sau la o primă poveste spontană.
+
 ## 22 decembrie, 08:11 · Response to review 26, ce a ajuns în demo
 
 **Pentru proprietar.** [Chatul](https://ml-circuits-research.github.io/nlu-demo/) și [comparația](https://ml-circuits-research.github.io/nlu-demo/model-comparison/) folosesc doar perechea locală joint100, build 38457fc0. Limitele se aleg în Settings, până la 4.096 de poziții. O operație consumă mai multe poziții. Publicat la cererea proprietarului, fără vreun procent pe pagină. Rămâne o problemă serioasă la prima povestire liberă. În chatul gol ambele modele încearcă să folosească o întrebare inexistentă pentru mesajul despre echipa ML. Testul mobil original a picat. N-am introdus o primă întrebare din program. În testul de interviu ea există deja.
