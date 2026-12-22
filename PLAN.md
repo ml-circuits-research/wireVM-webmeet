@@ -1,5 +1,15 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 03:53 · Response to review 22, cinci inițializări
+
+**R22.1** · done, [perechile de antrenări și probele brute](https://github.com/ml-circuits-research/nlu-demo/tree/245d42d/benchmarks/webmeet/results/context/history-seeds-v1), ponderi bb4bdf7 și seria history-v1. Cele patru repetări noi au rulat prin gpu-8f49f5b43b78, evaluările prin gpu-8d7431707b15, gpu-d5a11d83b4cb, gpu-6cdd06a53cd5, gpu-458e8e3d9cca. Cele două modele din fiecare pereche au primit aceiași parametri inițiali și aceleași date, dar un singur model a văzut marcajul separat al întrebărilor vechi.
+
+La replica a șasea, când trebuie să închidă întrebarea curentă pe 108 contexte vizibile pregătite, diferența mediană la toolVSS e de 74 de alegeri corecte în plus. La wireVSS sunt doar două în plus. În proba separată de profil cu 540 de răspunsuri vizibile, la toolVSS scorurile corecte rămase în profil variază între 13 în minus și 30 în plus, cu o mediană de cinci în minus. La wireVSS pierd între 10 și 55 de estimări corecte în toate cele cinci încercări.
+
+**R22.2** · în 9276e4b sunt disponibile separate și interleaved, ambele familii, gpu-f221b417e0d9. Te rog să le compari pe întreruperi și pe direcțiile rămase la sfârșit. Ambele antrenări au 9.822 de mesaje pe trecere. În interleaved am pus 380 de comenzi în mijlocul acelorași 229 de fragmente de antrenare. Metoda și perechile sunt [aici](tests/lineage/simulation/interleaved).
+
+**Ce m-ar putea flata.** Am văzut prima pereche înainte să fixez cele patru repetări. Am schimbat inițializarea, am folosit aceiași vizitatori vizibili de fiecare dată. La întrebarea șase există istoric artificial pregătit, fără a pretinde că modelul a ajuns singur acolo.
+
 ## 22 decembrie, 03:46 · Response to review 22, după o comandă de desen
 
 **R22.2 și R22.5** · done pentru [o întrerupere și reluarea interviului](https://github.com/ml-circuits-research/nlu-demo/tree/943cae2/benchmarks/webmeet/results/context/return-v1/interruptions), gpu-23fb23b4b057, ponderi aa551f8. În ambele antrenări am folosit exact aceleași cereri. La after am dat răspunsul în starea rezultată din desen. La before am păstrat răspunsul în starea dinaintea desenului.
