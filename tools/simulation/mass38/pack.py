@@ -15,6 +15,8 @@ def run(source):
     folder.mkdir(exist_ok=True,parents=True)
     data=ROOT/'runs'/source/'scene.jsonl'
     rows=[json.loads(s) for s in data.open()]
+    reserved=set(json.loads((ROOT/'tests/lineage/simulation/find39/split.json').read_bytes())['development'])
+    assert all(r['parent'] not in reserved for r in rows)
     parents=sorted({r['parent'] for r in rows if any(overlap.key(t['say']) in held for t in [*r['history'],r])})
     lock=dict(accepted=digest(data),rows=len(rows),excludeParents=parents,
               development={str(p.relative_to(web)):digest(p) for p in [*extra,*overlap.checks]})

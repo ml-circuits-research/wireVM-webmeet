@@ -5,6 +5,24 @@
   "pins": "common/training/sources.json",
   "base": "sop-llm-dataset/datasets/common/assistant/editor-circuits-v1",
   "simulation": {
+    "mass38-39": {
+      "root": "sop-llm-dataset/datasets/common/simulation/batches",
+      "unit": "Whole typed parent before paraphrase, replacement or alternate query program. This assignment takes precedence over the historical backward31 default.",
+      "train": [
+        "conversationPlans38 confirmed spoken train turns only",
+        "factsPlans38/accepted.jsonl.gz",
+        "backward31/subscription/drawsingles38, drawfill39 and drawschema39 accepted turns",
+        "pairs39 accepted turns and separately recovered revision turns. Pilot parents are a subset of the main pack.",
+        "backward31/subscription/find39 training streams only. Never concatenate alternative programs for one parent."
+      ],
+      "development": [
+        "tests/lineage/simulation/find39/split.json development parent IDs and all their variants in findauthor39 and find39",
+        "factsPlans38/development.jsonl.gz",
+        "nlu-demo/benchmarks/webmeet/cases/context"
+      ],
+      "audit": "Raw assignments and receipts are provenance. Rejections, probes, silent commits and mechanical witnesses stay outside fitting. The assigned split follows the parent even when the source packet contains both partitions.",
+      "actualUse": "Per-stage sources in tests/lineage/simulation/mass38/*.json with row counts and trace digests. Sealed sets remain outside the four repositories."
+    },
     "backward31-supplements": {
       "split":"train",
       "root":"sop-llm-dataset/datasets/common/simulation/batches/backward31/subscription",

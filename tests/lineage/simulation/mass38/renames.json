@@ -1,0 +1,50 @@
+{
+  "total": 1060,
+  "stats": {
+    "exchanges-v1": {
+      "source": "lexical-v1/rehearsal.jsonl",
+      "digest": "2339e97dde233c939fd4a6eb26d8881c28fa0267d28864cbd9a1f3f427d0ec97",
+      "scheduled": 56,
+      "observed": 56,
+      "multiple": 0,
+      "offered": 56,
+      "offeredMultiple": 0
+    },
+    "stories35/scene": {
+      "source": "stories35/scene.jsonl",
+      "digest": "442e67d15805a21e03a6479907bfc8fcda075fe56a29e32cf739af2c82437d1f",
+      "scheduled": 290,
+      "observed": 290,
+      "multiple": 290,
+      "offered": 290,
+      "offeredMultiple": 290
+    },
+    "mass38/balanced34": {
+      "source": "balanced34/scene.jsonl",
+      "digest": "6b2ec0b952fcd40224226ccbfc375eb9feb27a3c613594563a84cd2494e1a8fe",
+      "scheduled": 690,
+      "observed": 690,
+      "multiple": 0,
+      "offered": 690,
+      "offeredMultiple": 0
+    },
+    "mass38/drawPlans38": {
+      "source": "drawPlans38/scene.jsonl",
+      "digest": "f4a0cbd2d809ce36d583c1b21a84513627b246c4ff35b5c8a603eb484f7d39b9",
+      "scheduled": 23,
+      "observed": 23,
+      "multiple": 0,
+      "offered": 23,
+      "offeredMultiple": 0
+    },
+    "mass38/drawFill39": {
+      "source": "drawFill39/scene.jsonl",
+      "digest": "9fa1f3900ee80dd6161a9609dd67c5477e62b561de0a4344f5f0afd422a56625",
+      "scheduled": 1,
+      "observed": 1,
+      "multiple": 0,
+      "offered": 1,
+      "offeredMultiple": 0
+    }
+  }
+}
