@@ -1,0 +1,20 @@
+{
+  "mode": "wireVSS",
+  "stage": "compose71",
+  "writer": "sonnet",
+  "execution": "atomic",
+  "model": "6a1aea020c6d1a4c3c6e662be127973e5136436a03d90e347da93c99e2559736",
+  "plans": "eb23a8f5b9c3b07735ed5ac9c3361b05af15cd5a330d4895b5462a6deef3cb45",
+  "inputs": "c116bc4de16213edcd7b03ce57dbc4e00d5fbf79bf62bd8368fed7eb3a2a0edb",
+  "raw": "e66e2157c45c65859e141f33713b82c8859b392b01433d91ddc76530455c4452",
+  "evaluator": "473a8483eae95baa41ba065f178e585e9b4611723d46d9b9a2fc020de4852723",
+  "n": 1554,
+  "available": 1554,
+  "read": 1553,
+  "pass": 682,
+  "exact": 682,
+  "effects": 3490,
+  "goals": 5910,
+  "failed": 333,
+  "partial": 0
+}

@@ -1,0 +1,93 @@
+{
+  "sources": {
+    "opus": {
+      "raw": "dbfb68493249d49d56cf186d3f016bcba70f76eb9b1658a630c4721723f63ed7",
+      "model": "6a1aea020c6d1a4c3c6e662be127973e5136436a03d90e347da93c99e2559736",
+      "pass": 466,
+      "effects": 2744,
+      "goals": 5910,
+      "n": 1554
+    },
+    "sonnet": {
+      "raw": "e66e2157c45c65859e141f33713b82c8859b392b01433d91ddc76530455c4452",
+      "model": "6a1aea020c6d1a4c3c6e662be127973e5136436a03d90e347da93c99e2559736",
+      "pass": 682,
+      "effects": 3490,
+      "goals": 5910,
+      "n": 1554
+    },
+    "haiku": {
+      "raw": "baf997592b92fc41d709deb122fa3b293a7b6d29148d0959e36456e93c5eea61",
+      "model": "6a1aea020c6d1a4c3c6e662be127973e5136436a03d90e347da93c99e2559736",
+      "pass": 383,
+      "effects": 2619,
+      "goals": 5910,
+      "n": 1554
+    },
+    "sol": {
+      "raw": "9a103284f8d674af47d95ccd084aa70f622f9a38361b87fa2cfff29464597f97",
+      "model": "6a1aea020c6d1a4c3c6e662be127973e5136436a03d90e347da93c99e2559736",
+      "pass": 676,
+      "effects": 3795,
+      "goals": 5910,
+      "n": 1554
+    },
+    "terra": {
+      "raw": "917eff019ff57f9a6cb5f4993bbdab076a88bfcf2a1f006fb8049345a6c43f70",
+      "model": "6a1aea020c6d1a4c3c6e662be127973e5136436a03d90e347da93c99e2559736",
+      "pass": 796,
+      "effects": 3945,
+      "goals": 5910,
+      "n": 1554
+    },
+    "luna": {
+      "raw": "5e046ae1dd2c46c7b4fda66594a44bb8096ea00cbaba08f159a376760edfc7c9",
+      "model": "6a1aea020c6d1a4c3c6e662be127973e5136436a03d90e347da93c99e2559736",
+      "pass": 639,
+      "effects": 3440,
+      "goals": 5910,
+      "n": 1554
+    }
+  },
+  "rows": 9324,
+  "boards": 1554,
+  "comparison": {
+    "passBoard": {
+      "distinct": 2823,
+      "perBoard": {
+        "1": 285,
+        "2": 1269
+      }
+    },
+    "effects": {
+      "distinct": 4487,
+      "perBoard": {
+        "1": 59,
+        "2": 428,
+        "3": 723,
+        "4": 317,
+        "5": 27
+      }
+    },
+    "final": {
+      "distinct": 5427,
+      "perBoard": {
+        "1": 44,
+        "2": 266,
+        "3": 500,
+        "4": 436,
+        "5": 241,
+        "6": 67
+      }
+    }
+  },
+  "byPassCount": {
+    "0": 252,
+    "1": 254,
+    "2": 327,
+    "3": 339,
+    "4": 226,
+    "5": 123,
+    "6": 33
+  }
+}

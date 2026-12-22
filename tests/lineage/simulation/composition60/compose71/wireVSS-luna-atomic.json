@@ -1,0 +1,20 @@
+{
+  "mode": "wireVSS",
+  "stage": "compose71",
+  "writer": "luna",
+  "execution": "atomic",
+  "model": "6a1aea020c6d1a4c3c6e662be127973e5136436a03d90e347da93c99e2559736",
+  "plans": "eb23a8f5b9c3b07735ed5ac9c3361b05af15cd5a330d4895b5462a6deef3cb45",
+  "inputs": "a97b5768de1f955fdb550918ca0148267463d958e1d43eb3547885016776b78f",
+  "raw": "5e046ae1dd2c46c7b4fda66594a44bb8096ea00cbaba08f159a376760edfc7c9",
+  "evaluator": "473a8483eae95baa41ba065f178e585e9b4611723d46d9b9a2fc020de4852723",
+  "n": 1554,
+  "available": 1554,
+  "read": 1553,
+  "pass": 639,
+  "exact": 642,
+  "effects": 3440,
+  "goals": 5910,
+  "failed": 280,
+  "partial": 0
+}

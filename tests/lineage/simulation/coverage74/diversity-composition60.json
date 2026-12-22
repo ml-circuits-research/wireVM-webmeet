@@ -1,0 +1,80 @@
+{
+  "sources": {
+    "opus": {
+      "raw": "6cb3713331530bd8ea2058e2ee1ee1d4622e6f1bf3cb372f2d37d666a5381680",
+      "accepted": 1461
+    },
+    "sonnet": {
+      "raw": "46f2fa5c0f67aa16fc930b146676a1e0b8b3396d02da50d89da17b761580c82d",
+      "accepted": 1495
+    },
+    "haiku": {
+      "raw": "e986919445c90dcf5ca0501fb556931b09ef69d91285d430dfabf8405acf049a",
+      "accepted": 1522
+    },
+    "sol": {
+      "raw": "7b73ff42f4f0ac848573abbe284fafaa51256d8e7490c98d4094583c67ef4a49",
+      "accepted": 1504
+    },
+    "terra": {
+      "raw": "ff8f8c799aaabb6bb8f78ba09a58bce94f28e89844f8540c5ca35feede19e16b",
+      "accepted": 1467
+    },
+    "luna": {
+      "raw": "4b9dbde3f8863e7ae142076d52d159aaa77d38bcabc3f946875254b13304ee6c",
+      "accepted": 1359
+    }
+  },
+  "rows": 8808,
+  "boards": 1554,
+  "writersPerBoard": {
+    "1": 2,
+    "2": 8,
+    "3": 17,
+    "4": 63,
+    "5": 297,
+    "6": 1167
+  },
+  "comparison": {
+    "text": {
+      "distinct": 8770,
+      "perBoard": {
+        "1": 2,
+        "2": 8,
+        "3": 18,
+        "4": 69,
+        "5": 320,
+        "6": 1137
+      }
+    },
+    "syntax": {
+      "distinct": 8769,
+      "perBoard": {
+        "1": 2,
+        "2": 8,
+        "3": 18,
+        "4": 69,
+        "5": 321,
+        "6": 1136
+      }
+    },
+    "structure": {
+      "distinct": 8753,
+      "perBoard": {
+        "1": 2,
+        "2": 8,
+        "3": 18,
+        "4": 74,
+        "5": 327,
+        "6": 1125
+      }
+    },
+    "calls": {
+      "distinct": 1567,
+      "perBoard": {
+        "1": 1541,
+        "2": 13
+      }
+    }
+  }
+}

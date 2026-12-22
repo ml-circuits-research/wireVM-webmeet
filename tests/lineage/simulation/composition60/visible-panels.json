@@ -1,0 +1,110 @@
+[
+  {
+    "task": "b31-transfer60-wireVSS-align66-haiku-atomic",
+    "id": "gpu-ac70cdbcf70b",
+    "state": "done",
+    "queued": "2026-12-22T17:01:38.518Z",
+    "start": "2026-12-22T17:01:47.688Z",
+    "end": "2026-12-22T17:21:39.560Z",
+    "exit": 0
+  },
+  {
+    "task": "b31-transfer60-wireVSS-align66-luna-atomic",
+    "id": "gpu-115f020d30b6",
+    "state": "done",
+    "queued": "2026-12-22T17:07:21.535Z",
+    "start": "2026-12-22T17:07:32.780Z",
+    "end": "2026-12-22T17:30:41.802Z",
+    "exit": 0
+  },
+  {
+    "task": "b31-transfer60-wireVSS-align66-opus-atomic",
+    "id": "gpu-f1714e7175d9",
+    "state": "done",
+    "queued": "2026-12-22T17:07:21.675Z",
+    "start": "2026-12-22T17:07:32.789Z",
+    "end": "2026-12-22T17:29:32.120Z",
+    "exit": 0
+  },
+  {
+    "task": "b31-transfer60-wireVSS-align66-sol-atomic",
+    "id": "gpu-8444d746e0d6",
+    "state": "done",
+    "queued": "2026-12-22T17:01:38.678Z",
+    "start": "2026-12-22T17:01:47.707Z",
+    "end": "2026-12-22T17:38:11.566Z",
+    "exit": 0
+  },
+  {
+    "task": "b31-transfer60-wireVSS-align66-sonnet-atomic",
+    "id": "gpu-fbcf9abfbe02",
+    "state": "done",
+    "queued": "2026-12-22T17:07:21.793Z",
+    "start": "2026-12-22T17:07:32.801Z",
+    "end": "2026-12-22T17:30:51.060Z",
+    "exit": 0
+  },
+  {
+    "task": "b31-transfer60-wireVSS-align66-terra-atomic",
+    "id": "gpu-f423e2ae5d68",
+    "state": "done",
+    "queued": "2026-12-22T17:07:21.944Z",
+    "start": "2026-12-22T17:07:32.810Z",
+    "end": "2026-12-22T17:40:19.011Z",
+    "exit": 0
+  },
+  {
+    "task": "b31-transfer60-wireVSS-compose71-haiku-atomic",
+    "id": "gpu-91526d897873",
+    "state": "done",
+    "queued": "2026-12-22T17:13:52.251Z",
+    "start": "2026-12-22T17:14:02.874Z",
+    "end": "2026-12-22T17:44:56.694Z",
+    "exit": 0
+  },
+  {
+    "task": "b31-transfer60-wireVSS-compose71-luna-atomic",
+    "id": "gpu-4a5f63ef6add",
+    "state": "done",
+    "queued": "2026-12-22T17:13:52.491Z",
+    "start": "2026-12-22T17:14:02.892Z",
+    "end": "2026-12-22T17:51:52.197Z",
+    "exit": 0
+  },
+  {
+    "task": "b31-transfer60-wireVSS-compose71-opus-atomic",
+    "id": "gpu-c30a8699d391",
+    "state": "done",
+    "queued": "2026-12-22T17:13:53.322Z",
+    "start": "2026-12-22T17:14:03.060Z",
+    "end": "2026-12-22T17:49:06.616Z",
+    "exit": 0
+  },
+  {
+    "task": "b31-transfer60-wireVSS-compose71-sol-atomic",
+    "id": "gpu-97e2f05d76ab",
+    "state": "done",
+    "queued": "2026-12-22T17:13:53.171Z",
+    "start": "2026-12-22T17:14:03.032Z",
+    "end": "2026-12-22T18:00:51.547Z",
+    "exit": 0
+  },
+  {
+    "task": "b31-transfer60-wireVSS-compose71-sonnet-atomic",
+    "id": "gpu-f4ac8481fd71",
+    "state": "done",
+    "queued": "2026-12-22T17:13:52.702Z",
+    "start": "2026-12-22T17:14:02.963Z",
+    "end": "2026-12-22T17:51:46.442Z",
+    "exit": 0
+  },
+  {
+    "task": "b31-transfer60-wireVSS-compose71-terra-atomic",
+    "id": "gpu-8c374e6019a9",
+    "state": "done",
+    "queued": "2026-12-22T17:13:52.962Z",
+    "start": "2026-12-22T17:14:02.983Z",
+    "end": "2026-12-22T17:57:57.305Z",
+    "exit": 0
+  }
+]

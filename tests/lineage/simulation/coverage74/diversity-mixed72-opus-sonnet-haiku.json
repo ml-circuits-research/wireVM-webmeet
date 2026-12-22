@@ -1,0 +1,56 @@
+{
+  "sources": {
+    "opus": {
+      "raw": "648217197a183392b91a1b6ad56a1a7a87afe0707e10fa35f878f981479f07d3",
+      "accepted": 3204
+    },
+    "sonnet": {
+      "raw": "b99c2a7318de737ad3f260a2783ad02b92af2940707ec772142e380e0042a1f9",
+      "accepted": 3203
+    },
+    "haiku": {
+      "raw": "ec44a478df40fab442f6cf71f25c34f6ad0016ddaacf96d6daedc5983ad2d9a5",
+      "accepted": 3215
+    }
+  },
+  "rows": 9622,
+  "boards": 3228,
+  "writersPerBoard": {
+    "1": 14,
+    "2": 34,
+    "3": 3180
+  },
+  "comparison": {
+    "text": {
+      "distinct": 9622,
+      "perBoard": {
+        "1": 14,
+        "2": 34,
+        "3": 3180
+      }
+    },
+    "syntax": {
+      "distinct": 9622,
+      "perBoard": {
+        "1": 14,
+        "2": 34,
+        "3": 3180
+      }
+    },
+    "structure": {
+      "distinct": 9621,
+      "perBoard": {
+        "1": 14,
+        "2": 35,
+        "3": 3179
+      }
+    },
+    "calls": {
+      "distinct": 3229,
+      "perBoard": {
+        "1": 3227,
+        "2": 1
+      }
+    }
+  }
+}

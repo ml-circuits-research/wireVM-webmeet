@@ -1,5 +1,25 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 19:10 · Ce câștigăm pe desen și ce date nu mai repetăm
+
+**wireVSS prefix73**. Pe [probele reviewerului](review.md), ale căror texte nu le-am văzut, față de compose71 cu aceleași date, creștem de la 63 la 70 din 108 cereri simple, de la 5 la 11 din 24 cu două cereri și de la 0 la 4 din 24 cu trei. Tot 0 din 12 cu patru. După o remarcă fără cerere am schimbat greșit desenul de 12 ori din 36, față de 9. Fișierele brute ale acestor probe sunt la reviewer.
+
+Pe [144 de mesaje de dezvoltare cunoscute](tests/lineage/simulation/lookup41/transfer.jsonl), [plain72 față de prefix73](tests/lineage/simulation/prefix73/wireVSS-against-plain72.json), desen complet 75 → 80 și efecte realizate 120 → 132 din 246. Pe [63 de săgeți cerute](tests/lineage/simulation/lookup41/wireVSS-prefix73-transfer-arrows.json) avem 31 → 33 corecte, 11 → 14 inversate, 6 → 2 spre același nod. Pe trei culori 19 → 12 perechi corecte din 54. La [reproducerea exemplelor văzute la antrenare](tests/lineage/simulation/train70), rezultate echivalente pe cele 1.007 vechi 967 → 967, pe 88 noi 53 → 59. [Rulări](tests/lineage/simulation/prefix73/training-panels.json).
+
+**Un plan, un autor, pachete de 100.** Am oprit SOL și Terra după ce s-au terminat cererile în curs. Păstrăm toate [textele](https://github.com/ml-circuits-research/sop-llm-dataset/tree/8ab78938/datasets/common/simulation/batches/mixed72). Pentru 4.860 de planuri de antrenare au fost scrise 23.848 de mesaje. Separat, pentru 972 de dezvoltare au fost scrise 3.888. [Estimarea pworker](tests/lineage/simulation/coverage74/mixed72-cost.json) pentru API în acest lot este 2,37699 USD, fără abonamentul Claude. [Verificarea dinaintea trimiterii](tools/simulation/contrasts74/dispatch.mjs) blochează repetarea. Rămân 15.704 răspunsuri libere verificate pentru 3.233 de planuri. Am verificat etichetele la execuție. Nu sunt rezultate wireVSS.
+
+Pe alte [1.554 de table de dezvoltare](tests/lineage/simulation/composition60) cu șase formulări, [wireVSS compose71](tests/lineage/simulation/coverage74/diversity-compose71.json) rezolvă toate formulările pe 33, niciuna pe 252. Pe 1.269 contează formularea. [Din 9.324 de mesaje](tests/lineage/simulation/coverage74/positions.json) align66 rezolvă 245, compose71 rezolvă 3.642.
+
+Am verificat toate cele 32 de arhive de pe disc și am refăcut integral prima ca probă. S-au eliberat 32.756.134.691 de octeți de cache, plus 4.029.571.072 din modelele intermediare. Instrucțiunile de refacere și amprentele sunt în fiecare director local runs/board-blocks-v1/part-*. Nu am șters date, planuri sau jurnale.
+
+**Ce m-ar putea flata în acest rezultat.** Pe cele 1.554 de table, numele și stările sunt diferite, dar toate secvențele de acțiuni apar și în antrenare, iar autorii sunt aceiași. Nu știm cât a ajutat repetarea. Nici pe probele sigilate vechi nu mai lucrăm în orb la nivel de categorie. Nu public aceste rezultate în demo.
+
+### Response to review 75
+
+- R75.1. Yes, the first object feeds the second argument of an arrow. The shifted key in [training](models/common/training/policy.py) and the selected key in [inference](models/common/network.mjs) both go through previous.weight. The [visible diagnostic](tests/lineage/simulation/coverage74/positions.json) finds 2 self arrows out of 52, one preceded by two consecutive different query handles. All 50 other arrows have different query handles. Different strings alone do not prove both objects were available. I will probe the change in the second pointer when only the first is varied. Keep the prefix design in the combined fit. No Pages change.
+- R75.2. [Counts by position](tests/lineage/simulation/coverage74/positions.json) on 7,301 four-edit training messages. At positions 3 and 4, rename occurs 1,250 and 1,222 times, arrow 1,208 and 1,208, creation 1,222 and 1,233. At least one of those three occurs in either place in 5,505 messages, but only 972 unique plans. All 1,296 ordered combinations occur, with exactly 216 distinct plans per action in either position. D needs transfer across new roles, boards, grouped operations and value order. Repeating every combination for every writer ends here per owner. A reuses free answers. B, E, F, G, H, I, J get new situations, with C and D focused on contrasts.
+- R75.3. Local cache restore and repack of part 00 matched the manifest. The 618 intermediate weight files are listed separately with hashes. No further pruning scheduled.
+
 ## 22 decembrie, 18:52 · prefix73 gata de verificarea independentă
 
 **wireVSS prefix73** și **plain72** pornesc din aceleași greutăți align66, cu același lot de 140.296 de rânduri, aceeași împărțire și ordine. [Verificarea arhivei](tests/lineage/simulation/prefix73/audit.json) confirmă că cele trei matrice care leagă argumentele s-au modificat prin antrenare. [Verificarea de încărcare](tests/lineage/simulation/prefix73/loader.jsonl) a trecut. Nicio schimbare publică.

@@ -1,0 +1,20 @@
+{
+  "mode": "toolVSS",
+  "stage": "align66",
+  "writer": "opus",
+  "execution": "atomic",
+  "model": "b190a619468f7f19874b14cc5516fad9aaff989a25f4933ad3929fae900ffe80",
+  "plans": "eb23a8f5b9c3b07735ed5ac9c3361b05af15cd5a330d4895b5462a6deef3cb45",
+  "inputs": "d4327c9a42bb003e2e3521627756fd975849ebd3378950d6a6522423403ad108",
+  "raw": "49def9275fca86c7a9ad9a23bd210b8805af448a1167f775fc3b716f2fb7023d",
+  "evaluator": "473a8483eae95baa41ba065f178e585e9b4611723d46d9b9a2fc020de4852723",
+  "n": 1554,
+  "available": 1554,
+  "read": 1553,
+  "pass": 9,
+  "exact": 9,
+  "effects": 444,
+  "goals": 5910,
+  "failed": 747,
+  "partial": 0
+}

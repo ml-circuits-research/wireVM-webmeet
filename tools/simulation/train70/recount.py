@@ -28,7 +28,12 @@ def recount(mode,stage,cohort,option,parts):
     key = '-'.join((mode,stage,cohort,option))
     expected = [r['uid'] for r in read(base/f'sample-{cohort}.json')['rows']]
     inputs = digest(gzip.decompress((base/f'inputs-{cohort}.jsonl.gz').read_bytes()))
-    archive = read(base.parent/stage/'audit.json')['archives'][mode]['archive']
+    audit = read(base.parent/stage/'audit.json')
+    if 'archives' in audit:
+        archive = audit['archives'][mode]['archive']
+    else:
+        assert mode=='wireVSS'
+        archive = audit['archive']
     data, receipts = {}, {}
     for i in range(parts):
         name = key+'-'+str(i)+'-'+str(parts)

@@ -1,0 +1,152 @@
+{
+  "wordings": {
+    "count": 7301,
+    "3": {
+      "arrow": 1208,
+      "colour": 1218,
+      "node": 1222,
+      "rename": 1250,
+      "shape": 1213,
+      "size": 1190
+    },
+    "4": {
+      "arrow": 1208,
+      "colour": 1219,
+      "node": 1233,
+      "rename": 1222,
+      "shape": 1208,
+      "size": 1211
+    },
+    "either": {
+      "arrow": 2216,
+      "rename": 2265,
+      "node": 2249
+    },
+    "any": 5505
+  },
+  "distinctPlans": {
+    "count": 1296,
+    "3": {
+      "arrow": 216,
+      "colour": 216,
+      "node": 216,
+      "rename": 216,
+      "shape": 216,
+      "size": 216
+    },
+    "4": {
+      "arrow": 216,
+      "colour": 216,
+      "node": 216,
+      "rename": 216,
+      "shape": 216,
+      "size": 216
+    },
+    "either": {
+      "arrow": 396,
+      "rename": 396,
+      "node": 396
+    },
+    "any": 972
+  },
+  "align66": {
+    "totals": {
+      "messages": 9324,
+      "passed": 245,
+      "effects": 7471,
+      "requested": 35460,
+      "extra": 89,
+      "read": 9318
+    },
+    "lengths": {
+      "1": {
+        "messages": 36,
+        "passed": 23,
+        "effects": 23,
+        "requested": 36,
+        "extra": 0,
+        "read": 36
+      },
+      "2": {
+        "messages": 216,
+        "passed": 66,
+        "effects": 193,
+        "requested": 432,
+        "extra": 1,
+        "read": 216
+      },
+      "3": {
+        "messages": 1296,
+        "passed": 156,
+        "effects": 1173,
+        "requested": 3888,
+        "extra": 7,
+        "read": 1296
+      },
+      "4": {
+        "messages": 7776,
+        "passed": 0,
+        "effects": 6082,
+        "requested": 31104,
+        "extra": 81,
+        "read": 7770
+      }
+    }
+  },
+  "compose71": {
+    "totals": {
+      "messages": 9324,
+      "passed": 3642,
+      "effects": 20033,
+      "requested": 35460,
+      "extra": 5,
+      "read": 9318
+    },
+    "lengths": {
+      "1": {
+        "messages": 36,
+        "passed": 31,
+        "effects": 31,
+        "requested": 36,
+        "extra": 0,
+        "read": 36
+      },
+      "2": {
+        "messages": 216,
+        "passed": 106,
+        "effects": 286,
+        "requested": 432,
+        "extra": 0,
+        "read": 216
+      },
+      "3": {
+        "messages": 1296,
+        "passed": 552,
+        "effects": 2356,
+        "requested": 3888,
+        "extra": 0,
+        "read": 1296
+      },
+      "4": {
+        "messages": 7776,
+        "passed": 2953,
+        "effects": 17360,
+        "requested": 31104,
+        "extra": 5,
+        "read": 7770
+      }
+    }
+  },
+  "plain72": {
+    "other": 52,
+    "otherDifferentWords": 52,
+    "self": 6,
+    "selfDifferentWords": 3
+  },
+  "prefix73": {
+    "other": 50,
+    "otherDifferentWords": 50,
+    "self": 2,
+    "selfDifferentWords": 1
+  }
+}

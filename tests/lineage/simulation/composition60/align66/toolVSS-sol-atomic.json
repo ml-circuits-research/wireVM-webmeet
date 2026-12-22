@@ -1,0 +1,20 @@
+{
+  "mode": "toolVSS",
+  "stage": "align66",
+  "writer": "sol",
+  "execution": "atomic",
+  "model": "b190a619468f7f19874b14cc5516fad9aaff989a25f4933ad3929fae900ffe80",
+  "plans": "eb23a8f5b9c3b07735ed5ac9c3361b05af15cd5a330d4895b5462a6deef3cb45",
+  "inputs": "08f5e612cee8a9a7ea01e5790af78e3282d70c672ae7d7dfdf85d27be5fa3d6c",
+  "raw": "b4e1488b4d9c5c663082d030069eb037908bec16e4ea72506befa0dd3c031496",
+  "evaluator": "473a8483eae95baa41ba065f178e585e9b4611723d46d9b9a2fc020de4852723",
+  "n": 1554,
+  "available": 1554,
+  "read": 1552,
+  "pass": 30,
+  "exact": 30,
+  "effects": 875,
+  "goals": 5910,
+  "failed": 755,
+  "partial": 0
+}

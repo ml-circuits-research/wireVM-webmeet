@@ -1,0 +1,20 @@
+{
+  "mode": "toolVSS",
+  "stage": "align66",
+  "writer": "sonnet",
+  "execution": "atomic",
+  "model": "b190a619468f7f19874b14cc5516fad9aaff989a25f4933ad3929fae900ffe80",
+  "plans": "eb23a8f5b9c3b07735ed5ac9c3361b05af15cd5a330d4895b5462a6deef3cb45",
+  "inputs": "c116bc4de16213edcd7b03ce57dbc4e00d5fbf79bf62bd8368fed7eb3a2a0edb",
+  "raw": "97f7634d11af36b480c0c6bb24e4d84f859014b76e523cfad362f075181535e9",
+  "evaluator": "473a8483eae95baa41ba065f178e585e9b4611723d46d9b9a2fc020de4852723",
+  "n": 1554,
+  "available": 1554,
+  "read": 1553,
+  "pass": 22,
+  "exact": 22,
+  "effects": 640,
+  "goals": 5910,
+  "failed": 741,
+  "partial": 0
+}

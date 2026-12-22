@@ -1,0 +1,20 @@
+{
+  "mode": "wireVSS",
+  "stage": "compose71",
+  "writer": "terra",
+  "execution": "atomic",
+  "model": "6a1aea020c6d1a4c3c6e662be127973e5136436a03d90e347da93c99e2559736",
+  "plans": "eb23a8f5b9c3b07735ed5ac9c3361b05af15cd5a330d4895b5462a6deef3cb45",
+  "inputs": "6a81099c219dc072d4242515a3cd573df5ff106a25bd3ae136e20acbd3c2bb0e",
+  "raw": "917eff019ff57f9a6cb5f4993bbdab076a88bfcf2a1f006fb8049345a6c43f70",
+  "evaluator": "473a8483eae95baa41ba065f178e585e9b4611723d46d9b9a2fc020de4852723",
+  "n": 1554,
+  "available": 1554,
+  "read": 1553,
+  "pass": 796,
+  "exact": 799,
+  "effects": 3945,
+  "goals": 5910,
+  "failed": 263,
+  "partial": 0
+}

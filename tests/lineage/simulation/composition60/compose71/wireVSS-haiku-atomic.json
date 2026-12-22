@@ -1,0 +1,20 @@
+{
+  "mode": "wireVSS",
+  "stage": "compose71",
+  "writer": "haiku",
+  "execution": "atomic",
+  "model": "6a1aea020c6d1a4c3c6e662be127973e5136436a03d90e347da93c99e2559736",
+  "plans": "eb23a8f5b9c3b07735ed5ac9c3361b05af15cd5a330d4895b5462a6deef3cb45",
+  "inputs": "c595e787c25501160f57e25b67c5de4ae02ba60008391d95b1d95db7f70e2172",
+  "raw": "baf997592b92fc41d709deb122fa3b293a7b6d29148d0959e36456e93c5eea61",
+  "evaluator": "473a8483eae95baa41ba065f178e585e9b4611723d46d9b9a2fc020de4852723",
+  "n": 1554,
+  "available": 1554,
+  "read": 1554,
+  "pass": 383,
+  "exact": 384,
+  "effects": 2619,
+  "goals": 5910,
+  "failed": 406,
+  "partial": 0
+}

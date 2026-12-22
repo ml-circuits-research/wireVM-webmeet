@@ -1,0 +1,20 @@
+{
+  "mode": "toolVSS",
+  "stage": "align66",
+  "writer": "terra",
+  "execution": "atomic",
+  "model": "b190a619468f7f19874b14cc5516fad9aaff989a25f4933ad3929fae900ffe80",
+  "plans": "eb23a8f5b9c3b07735ed5ac9c3361b05af15cd5a330d4895b5462a6deef3cb45",
+  "inputs": "6a81099c219dc072d4242515a3cd573df5ff106a25bd3ae136e20acbd3c2bb0e",
+  "raw": "b8136b98289c0021a33292c33a4b72e22ebf7d09cfca8e2e68fb06119837cafd",
+  "evaluator": "473a8483eae95baa41ba065f178e585e9b4611723d46d9b9a2fc020de4852723",
+  "n": 1554,
+  "available": 1554,
+  "read": 1553,
+  "pass": 25,
+  "exact": 26,
+  "effects": 897,
+  "goals": 5910,
+  "failed": 682,
+  "partial": 0
+}

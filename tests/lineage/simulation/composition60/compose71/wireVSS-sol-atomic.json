@@ -1,0 +1,20 @@
+{
+  "mode": "wireVSS",
+  "stage": "compose71",
+  "writer": "sol",
+  "execution": "atomic",
+  "model": "6a1aea020c6d1a4c3c6e662be127973e5136436a03d90e347da93c99e2559736",
+  "plans": "eb23a8f5b9c3b07735ed5ac9c3361b05af15cd5a330d4895b5462a6deef3cb45",
+  "inputs": "08f5e612cee8a9a7ea01e5790af78e3282d70c672ae7d7dfdf85d27be5fa3d6c",
+  "raw": "9a103284f8d674af47d95ccd084aa70f622f9a38361b87fa2cfff29464597f97",
+  "evaluator": "473a8483eae95baa41ba065f178e585e9b4611723d46d9b9a2fc020de4852723",
+  "n": 1554,
+  "available": 1554,
+  "read": 1552,
+  "pass": 676,
+  "exact": 678,
+  "effects": 3795,
+  "goals": 5910,
+  "failed": 278,
+  "partial": 0
+}
