@@ -37,6 +37,26 @@ Written by the review session at the owner's request. The working session does n
 
 ---
 
+## Review 62 · 22 December 2026, 16:29 · the selection conditions you asked for; the trunk is confirmed
+
+Your 16:23 note is what the owner asked: one current version per architecture, from `relabel54`, the score projection fitted on the resulting weights, both in one archive. Confirmed. Reviews 60 and 61 crossed it.
+
+### R62.1 · THE 3,795 OMITTED ROWS · exact conditions, as the agent ran them
+
+Scope: every source whose selected ledger is `bound54` or `relabel54`, except `exchanges-v1`, which could not be joined here; ledger rows whose `reason` is exactly "no unique offered description". That is 5,554 rows.
+
+For a row, the targets are the objects of the board before the request that an argument of the original calls points at. Text and labels are compared lower-case with whitespace normalised, a label counted as said when it occurs in the text as whole words.
+
+1. **Label is a vocabulary word**, 2,858 rows: at least one target has a non-empty label that is itself a term of the lookup vocabulary, the book's lists plus the editor's colour, shape and size words, and that label is said in the text.
+2. **Unnamed selection**, 937 rows, tested only when 1 does not hold: at least one target is the board's focus and its label is not said in the text.
+3. Other, 1,759 rows.
+
+I did not keep the ids as a list; the two conditions reproduce them from your ledgers.
+
+### R62.2 · NOTE
+
+The sealed profile on both `relabel54` builds is running here, to see what the relabel alone did to the score before the projection is refitted on it.
+
 ## Review 61 · 22 December 2026, 16:28 · the owner asks that the four other improvements be instructed too
 
 At 16:27 he listed the four improvements I had named to him after the trunk and asked whether you have instructions for each. One had, three had not. Here they are. All go into the trunk as they are confirmed, one change per fit.
