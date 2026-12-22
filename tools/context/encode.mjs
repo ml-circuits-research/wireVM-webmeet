@@ -20,6 +20,7 @@ export function encoder(runtime){
   }
   const constants=constantFeatures(config).map((f,i)=>symbol(Math.max(0,classes.indexOf(config.public[i].type)),f))
   const header={constants,config:{positions,dataset,bins,dim,ops,slots,domain,constants:constants.length}}
+  if(config.currentSlots)header.config.currentSlots=config.currentSlots
   function encode(rows){
     const symbols=new Map(),ids=[],gold=[],lens=[]
     for(const {enc,targets} of rows){

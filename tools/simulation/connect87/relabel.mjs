@@ -33,18 +33,29 @@ function endpoint(group){
   requireThat(!get(outcome,'guessed'),'guessed lookup')
   return get(outcome,'object')
 }
-function candidate(step,calls,trace){
+function candidate(step,calls,trace,allowSingle){
+  if(allowSingle&&calls[step-1]?.type===find&&calls[step-2]?.type!==find){
+    const id=endpoint(trace[step-1])
+    const {from,to}=calls[step].args,query=calls[step-1].args.query
+    requireThat(query&&from!==to&&(from===id||to===id),'unrelated lookup')
+    executed(step,trace,from,to)
+    const args=from===id?{from:query,to}:{from,to:query}
+    return {step,from,to,args,removed:1}
+  }
   requireThat(calls[step-2]?.type===find&&calls[step-1]?.type===find,'no adjacent pair')
   const a=endpoint(trace[step-2]),b=endpoint(trace[step-1])
   requireThat(a!==b,'same lookup object')
   const {from,to}=calls[step].args
   requireThat(a===from&&b===to||a===to&&b===from,'unrelated lookup pair')
+  executed(step,trace,from,to)
+  const first=calls[step-2].args.query,second=calls[step-1].args.query
+  requireThat(first&&second&&first!==second,'same reference')
+  return {step,from,to,args:a===from?{from:first,to:second}:{from:second,to:first},...allowSingle&&{removed:2}}
+}
+function executed(step,trace,from,to){
   const edge=trace[step].find(w=>w.type==='draw.edge')
   const view=edge&&trace[step].find(w=>w.type==='draw.view'&&get(w,'object')===edge.id)
   requireThat(view&&get(view,'from')===from&&get(view,'to')===to,'different executed endpoints')
-  const first=calls[step-2].args.query,second=calls[step-1].args.query
-  requireThat(first&&second&&first!==second,'same reference')
-  return {step,from,to,args:a===from?{from:first,to:second}:{from:second,to:first}}
 }
 
 // Align outputs by producer and typed position. IDs in the editor, the
@@ -60,7 +71,7 @@ function align(before,after,links,collapsed){
   requireThat(before.length===after.length,'output count')
   for(let i=0;i<before.length;i++){
     const a=before[i],b=after[i]
-    requireThat(b.type===(i===0&&collapsed?connect:a.type),'output kind')
+    requireThat(b.type===(i===0&&collapsed?collapsed:a.type),'output kind')
     requireThat(!links.has(a.id),'duplicate producer')
     links.set(a.id,b.id)
   }
@@ -82,7 +93,7 @@ function checkPair(change,receipt){
 
 async function replay(active,state,syntax,original,trace,changes,execute){
   const selected=new Map(changes.map(c=>[c.step,c]))
-  const removed=new Set(changes.flatMap(c=>[c.step-2,c.step-1]))
+  const removed=new Set(changes.flatMap(c=>c.removed===1?[c.step-1]:[c.step-2,c.step-1]))
   const tx=request(active,state,syntax),links=new Map(),trial=[],patched=[]
   const offered=new Set(tx.inputWires.filter(w=>w.type==='vm.value').map(w=>w.id))
   const positions=[],targets=[]
@@ -91,7 +102,7 @@ async function replay(active,state,syntax,original,trace,changes,execute){
   // the actual outputs before binding any consumer, including knowledge-get.
   const checked=await tx.predict({begin:()=>enc=>{
     if(previous!==undefined){
-      align(trace[previous],tx.observations.slice(offset),links,selected.has(previous))
+      align(trace[previous],tx.observations.slice(offset),links,selected.has(previous)?trial.at(-1).type:null)
       offset=tx.observations.length
     }
     while(removed.has(i)){
@@ -105,8 +116,8 @@ async function replay(active,state,syntax,original,trace,changes,execute){
     const edit=selected.get(i)
     let call
     if(edit){
-      requireThat(Object.values(edit.args).every(id=>offered.has(id)),'endpoint outside current reading')
-      call={type:connect,args:{...edit.args}}
+      requireThat(Object.entries(edit.args).every(([k,id])=>offered.has(id)||edit.removed===1&&id===edit[k]),'endpoint outside current reading')
+      call={type:active.host.endpointHints?arrow:connect,args:{...edit.args}}
       positions.push({edit,position:trial.length})
     }else{
       const old=original.calls[i],args={}
@@ -123,7 +134,7 @@ async function replay(active,state,syntax,original,trace,changes,execute){
   }})
   if(checked.error||checked.partial||checked.interrupted||checked.cancelled)
     throw Error(checked.interrupted||checked.error||'partial replay')
-  requireThat(checked.decisions===trial.length+1&&trial.length===original.calls.length-2*changes.length,'missing stop')
+  requireThat(checked.decisions===trial.length+1&&trial.length===original.calls.length-removed.size,'missing stop')
   for(const {edit,position} of positions)checkPair(edit,checked.receipts?.[position])
 
   // Use the caller's unmodified encoder to obtain the final targets. Its
@@ -167,11 +178,12 @@ export async function connected(active,state,syntax,calls,original,execute){
   try{trace=groups(calls,original.observations)}
   catch(error){reject(arrows,reason(error));return finish(original)}
   for(const step of arrows){
-    try{proposals.push(candidate(step,calls,trace))}
+    try{proposals.push(candidate(step,calls,trace,active.host.endpointHints))}
     catch(error){reject([step],reason(error))}
   }
   if(!proposals.length)return finish(original)
-  requireThat(active.host.connectHints&&active.lib.config.ops.includes(connect),'missing connect contract')
+  requireThat(active.host.connectHints&&active.lib.config.ops.includes(connect)||
+    active.host.endpointHints&&active.lib.config.currentSlots,'missing connect contract')
   requireThat(active.host.partialResults,'connection receipts required')
   const previous=active.host.segmentValues
   try{

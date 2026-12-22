@@ -5,7 +5,14 @@ import {selectedScope,question} from './scope.mjs'
 import {findParameters} from './references.mjs'
 import {arrowParameters} from './arrow.mjs'
 
-function resolve(c,scene,focus,scope,query,id){
+function resolve(c,scene,focus,scope,query,id,evidence,mem){
+  if(c.endpointHints&&mem?.get(id)?.type==='draw.node'){
+    const node=scene.objects.find(o=>o.id===id&&o.kind==='node')
+    if(!node)throw Error('Missing referenced node')
+    const result={status:'found',objects:[id]}
+    return {node:id,proof:{id,query,result},query:node.label}
+  }
+  if(!evidence.has(id))throw Error('Connection endpoints require two current references')
   const local=selectedScope({...scope,notes:[],references:[]},{query:id})
   const result=local.selected?findParameters(c,scene,query,focus,local):lookupObjects(c,scene,query,focus)
   const node=result.status==='found'&&result.objects.length===1&&
@@ -14,11 +21,11 @@ function resolve(c,scene,focus,scope,query,id){
   return {node:node?.id,proof,query:local.references[0]?.query??query}
 }
 
-export function connectParameters(c,scene,focus,hint,args,scope,evidence){
-  if(!scope||!evidence.has(args.from)||!evidence.has(args.to))
+export function connectParameters(c,scene,focus,hint,args,scope,evidence,mem){
+  if(!scope)
     throw Error('Connection endpoints require two current references')
-  const from=resolve(c,scene,focus,scope,hint.from,args.from)
-  const to=resolve(c,scene,focus,scope,hint.to,args.to)
+  const from=resolve(c,scene,focus,scope,hint.from,args.from,evidence,mem)
+  const to=resolve(c,scene,focus,scope,hint.to,args.to,evidence,mem)
   const pair={from:from.node,to:to.node}
   const record={rule:'connect',hint:{...hint},endpoints:{from:from.proof,to:to.proof},
     resolved:pair,consumed:[],used:[],skipped:[],overrode:false,confidence:'none',decision:'hint'}

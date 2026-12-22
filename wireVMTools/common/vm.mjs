@@ -5,6 +5,7 @@ import {render,verifyImage} from '../diagram/svg.mjs'
 import {emptyWorld,perform} from '../profiling/facts.mjs'
 import {checkEffect,checkMenu,checkLinks} from './tool-contract.mjs'
 import {direction,draw,digest,discussedNode} from '../diagram/draw.mjs'
+import {endpointValue} from '../diagram/endpoint-menu.mjs'
 import {requestScope} from '../diagram/parameters/index.mjs'
 // Records can come back from a snapshot with another field order. Arrays stay ordered.
 const same=(a,b)=>a===b||Boolean(a&&b&&typeof a==='object'&&typeof b==='object'&&
@@ -83,7 +84,7 @@ export function begin(c,parse,s,sentences,provided=[]){
   checkLinks(state,mem)
   checkLinks(inputs,mem)
   const evidence=new Set(inputs.map(w=>w.id))
-  const scope=c.connectHints||c.segmentValues||c.parameterRules&&Object.values(c.parameterRules).some(Boolean)?
+  const scope=c.connectHints||c.endpointHints||c.segmentValues||c.parameterRules&&Object.values(c.parameterRules).some(Boolean)?
     requestScope(sentences,c.segmentValues):undefined
   if(scope&&sentences.preceding)scope.preceding=sentences.preceding
   let {scene,focus,pending,names}=s
@@ -120,7 +121,8 @@ export function begin(c,parse,s,sentences,provided=[]){
     const a=Object.create(null)
     for(const [k,v] of Object.entries(args)){
       const w=mem.get(v),target=c.types[i][k]
-      check(w&&(w.type===target||target==='draw.object'&&object(w)),'Missing or incompatible reference '+v)
+      check(w&&(w.type===target||target==='draw.object'&&object(w)||
+        c.endpointHints&&endpointValue(type,k,w,evidence,mem)),'Missing or incompatible reference '+v)
       if(k==='distance')check(evidence.has(v),'Distance needs explicit evidence')
       if(object(w))item(v)
       if(w.type==='draw.revision')check(v===revision,'Stale revision')
@@ -150,7 +152,7 @@ export function begin(c,parse,s,sentences,provided=[]){
     const changedDocument=scene!==previous.scene||focus!==previous.focus||pending!==previous.pending
     const changedMemory=world!==previous.world||names!==previous.names
     const results=events.slice(from)
-    checkEffect(results,mem,[...(changedDocument?['document']:[]),...(changedMemory?['memory']:[])])
+    checkEffect(results,mem,[...(changedDocument?['document']:[]),...(changedMemory?['memory']:[])],c.endpointHints)
     if(changedDocument){
       if(previous.scene!==scene)verifyEdits(c,previous.scene,scene,results,revision)
       graph=changeState(c,graph,'document',{scene,focus,pending})

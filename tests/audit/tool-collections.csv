@@ -706,3 +706,6 @@ models/common/circuits.mjs,protocol,"[""form"",""atom""]",Copy only a typed pred
 models/common/circuit-link.mjs,protocol,"[""part"",""status=unresolved""]","Record the preceding editor outcome, its producer and its actual object for a dependent lookup."
 models/common/circuit-link.mjs,protocol,"[""part"",""status=bound"",""object"",""by""]","Record the preceding editor outcome, its producer and its actual object for a dependent lookup."
 wireVMTools/diagram/parameters/anaphora.mjs,protocol,"[""status=missing"",""objects"",""basis""]",Typed missing draw-find outcome when no preceding object was obtained.
+wireVMTools/diagram/endpoint-menu.mjs,protocol,"[""from"",""to""]",Current input types and endpoint roles declared by the typed arrow extension.
+wireVMTools/diagram/endpoint-menu.mjs,protocol,"[""syntax.clause"",""syntax.nominal"",""syntax.coordination"",""syntax.relation"",""vm.evidence"",""channel.turn""]",Current input types and endpoint roles declared by the typed arrow extension.
+wireVMTools/diagram/parameters/connect.mjs,protocol,"[""status=found"",""objects""]",A board node selected directly by the policy retains its typed identity.

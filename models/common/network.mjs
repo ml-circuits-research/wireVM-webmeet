@@ -1,6 +1,6 @@
 // Shared local model lifecycle, SOP encoding, graph propagation and argument scoring.
 // Each architecture supplies its own state update for a sequence of wires.
-import {argumentWidth} from '../../wireVMTools/common/policy-contract.mjs'
+import {allowedPointer,argumentWidth} from '../../wireVMTools/common/policy-contract.mjs'
 import {request} from '../../wireVMTools/common/inference.mjs'
 import {encodeCircuit,constantFeatures,bundle,atomBytes} from './encoder.mjs'
 import {unpack} from './archive.mjs'
@@ -225,12 +225,12 @@ async function network(files,wasm,config,architecture,{trace,alpha,reusePrefix,p
         const i=config.slots[k]?.indexOf(slot)
         const picked=(Array.isArray(preceding)?preceding:[preceding]).map(h=>rep.handles.indexOf(h))
         if(!(i>0)||picked.length!==(prefixContext?i:1)||picked.some((j,t)=>
-          j<0||!config.domain[k][i-picked.length+t][rep.types[j]]))throw Error('Invalid pointer probe')
+          j<0||!allowedPointer(config,k,i-picked.length+t,rep.types,j)))throw Error('Invalid pointer probe')
         const role=row('role',stride*k+i)
         const query=ff('query',join(decision,argumentRole(role,picked,keys)))
         if(inputProjection==='pointer')addScaled(query,pooled,gains?.[stride*k+i])
         const scores={}
-        for(let p=0;p<keys.length-1;p++)if(config.domain[k][i][rep.types[p]]){
+        for(let p=0;p<keys.length-1;p++)if(allowedPointer(config,k,i,rep.types,p)){
           const initial=dot(query,keys[p])/Math.sqrt(width)
           scores[rep.handles[p]]=initial+(sourceScores?.score(k,i,p,initial)??0)+(projection?.(k,i,values[p],p,picked,prior)??0)
         }
@@ -249,7 +249,7 @@ async function network(files,wasm,config,architecture,{trace,alpha,reusePrefix,p
         let at=-1,score=-Infinity
         const allowed={}
         for(let j=0;j<keys.length-1;j++){
-          if(!config.domain[op][i][rep.types[j]]||intent&&i===0&&!intent.permitted(rep.types[j]))continue
+          if(!allowedPointer(config,op,i,rep.types,j)||intent&&i===0&&!intent.permitted(rep.types[j]))continue
           let z=dot(q,keys[j])
           if(sourceScores)z+=Math.sqrt(width)*sourceScores.score(op,i,j,z/Math.sqrt(width))
           if(projection)z+=Math.sqrt(width)*projection(op,i,values[j],j,chosen,prior)

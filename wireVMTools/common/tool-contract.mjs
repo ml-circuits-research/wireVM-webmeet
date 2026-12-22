@@ -4,7 +4,10 @@ import {validateWire} from './sop-world-instance.mjs'
 import connection from '../diagram/connection-contract.mjs'
 import {connect,connectionProfile} from '../diagram/connection-menu.mjs'
 
+import {endpointProfile} from '../diagram/endpoint-menu.mjs'
+
 const {profile,effects,host}=declarations
+let endpoints
 const expected=Object.keys(effects).filter(t=>!host.includes(t)).sort()
 const extended={profile:connectionProfile(profile),effects:{...effects,[connect]:connection.effect}}
 
@@ -47,8 +50,13 @@ export function checkLinks(wires,mem){
   }
 }
 
-export function checkEffect(wires,mem,writes=[]){
-  return checkDeclaredEffect(wires[0]?.type===connect?extended:declarations,wires,mem,writes)
+export function checkEffect(wires,mem,writes=[],endpointHints=false){
+  let table=wires[0]?.type===connect?extended:declarations
+  if(endpointHints&&wires[0]?.type==='tool.draw-arrow'){
+    endpoints??={profile:endpointProfile(profile),effects}
+    table=endpoints
+  }
+  return checkDeclaredEffect(table,wires,mem,writes)
 }
 
 export function checkDeclaredEffect({profile,effects},wires,mem,writes=[]){

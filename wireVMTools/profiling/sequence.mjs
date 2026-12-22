@@ -1,6 +1,7 @@
 // The public menu grows at its tail. Previous operation indices remain stable.
 // Only the selected VSS policy chooses an operation, pointer or STOP.
 import {connect,connectionProfile,connectionHost} from '../diagram/connection-menu.mjs'
+import {endpointProfile,endpointMenu,endpointDigest} from '../diagram/endpoint-menu.mjs'
 import {interviewTools} from './interview.mjs'
 import {compileMenu,argumentWidth} from '../common/policy-contract.mjs'
 import {compileState,validateWire} from '../common/sop-world-instance.mjs'
@@ -67,10 +68,16 @@ function previousReply(inputs,index){
 export async function interviewPolicy(runtime,settings,{available=settings.bank,conversation=true,positions=runtime.lib.config.positions,windowSize=positions}={}){
   const {tools:registry}=runtime
   const host=runtime.host.connectHints?connectionHost(runtime.host):runtime.host
-  const lib=host.connectHints?{...runtime.lib,profile:connectionProfile(runtime.lib.profile)}:runtime.lib
+  let lib=host.connectHints?{...runtime.lib,profile:connectionProfile(runtime.lib.profile)}:runtime.lib
   require(!runtime.decorate&&lib.config.ops.length===67,'Expected original typed editor')
   const tools=interviewTools(settings,available)
-  const {config,profile}=publicMenu(lib,tools,settings)
+  let {config,profile}=publicMenu(lib,tools,settings)
+  if(host.endpointHints){
+    require(!host.connectHints,'Select only one endpoint contract')
+    config=endpointMenu(config)
+    profile=endpointProfile(profile)
+    lib={...lib,profile:endpointProfile(lib.profile)}
+  }
   const questions=questionReadings(runtime,settings)
   const catalog=new Set(config.public.map(w=>w.id))
   // At least a call wire and a decision are added per step. The visible window
@@ -83,6 +90,7 @@ export async function interviewPolicy(runtime,settings,{available=settings.bank,
   const contract={version,conversation,base:lib.config.dataset,ops:config.ops,slots:config.slots,
     public:config.public,classes:config.classes,domain:config.domain,positions,workingWires:config.workingWires,
     limit:config.limit,state:settings.state,context:settings.context,questions:settings.questions}
+  if(host.endpointHints)Object.assign(contract,{endpointDigest,currentSlots:config.currentSlots})
   config.dataset=await digest(contract)
   const active={...host,limit:config.limit,workingWires:config.workingWires,positions}
   const owner=t=>tools.operations.includes(t)?'profiling':registry.owner(t)

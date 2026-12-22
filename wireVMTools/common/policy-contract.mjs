@@ -30,6 +30,12 @@ export function checkAction(config,{type,args}){
     throw Error('Action outside the selected contract '+type)
   return op
 }
+// A current argument can still refer to the board or an earlier executed
+// result. Constant dictionary entries are never a reference to this request.
+export function allowedPointer(config,op,slot,types,index){
+  return config.domain[op][slot][types[index]]&&
+    (!config.currentSlots?.[op][slot]||index>=(config.public?.length??config.constants??0))
+}
 // Public constants and executed prefix only. Both wire encoders use the same target.
 export function wireTarget(config,enc,call){
   const width=argumentWidth(config),step=enc.features.length-1
@@ -39,7 +45,7 @@ export function wireTarget(config,enc,call){
   result[1]=op
   for(const [i,key] of config.slots[op].entries()){
     const at=enc.handles.indexOf(call.args[key])
-    if(at<0||at>=enc.handles.length-1||!config.domain[op][i][enc.types[at]])
+    if(at<0||at>=enc.handles.length-1||!allowedPointer(config,op,i,enc.types,at))
       throw Error('Unreachable pointer '+call.type+'.'+key)
     result[2+i]=at
   }

@@ -26,6 +26,18 @@ const {runtime} = await openModel('wireVSS',{weights:false,tools:process.env.WEB
 if(process.env.RELABEL54)runtime.host.valueProjection='nominal-v1'
 if(process.env.WEBMEET_NOMINAL_SPANS==='1')runtime.host.nominalSpans=true
 const ordered=process.env.WEBMEET_ORDERED==='1'
+const endpoints=process.env.WEBMEET_ENDPOINTS==='1'
+if(endpoints){
+  assert(ordered&&process.argv[4]==='joint'&&!process.env.RELABEL54)
+  runtime.host.endpointHints=true
+}
+const units=process.env.WEBMEET_CIRCUIT_REPLAY==='1'
+if(units){
+  assert(ordered&&condition==='input4'&&process.argv[4]==='joint'&&process.env.WEBMEET_ACK==='1')
+  assert(!endpoints&&!process.env.RELABEL54&&process.env.WEBMEET_SEGMENTS!=='1')
+  const {editorExecution}=await import('../../../models/common/editor-execution.mjs')
+  Object.assign(runtime.host,editorExecution())
+}
 const currentReader=ordered?await import('../contrasts74/reader.mjs'):null
 if(ordered){
   runtime.readReply=currentReader.readReply
@@ -81,6 +93,13 @@ async function prepare(row) {
   if(first)assert(policyConfig.bank.some(b=>b.id===first))
   questionOrder.splice(0,questionOrder.length,...policyConfig.bank.filter(b=>b.id===first),
     ...policyConfig.bank.filter(b=>b.id!==first))
+  if(units){
+    const {encodeUnit}=await import('../circuit91/encode.mjs')
+    const result=await encodeUnit(active,row)
+    result.audit.query=queryDigest(result.enc,result.targets[0][0])
+    await log.writeFile(JSON.stringify(result.audit)+'\n')
+    return result
+  }
   const initial = row.history[0] ?? row
   let state = {...start(initial.scene), focus:initial.focus ?? ''}
   if(row.initialQuestion){
@@ -107,6 +126,10 @@ async function prepare(row) {
     const {segmented}=await import('../segments81/relabel.mjs')
     r=await segmented(active,state,syntax,row.calls,r,execute)
   }
+  if(endpoints&&row.sourceOrder){
+    const {connected}=await import('../connect87/relabel.mjs')
+    r=await connected(active,state,syntax,r.calls,r,execute)
+  }
   if(process.env.RELABEL54){
     const {relabel}=await import('../relabel54/plan.mjs')
     r=await relabel(active,state,syntax,row.calls,r)
@@ -115,13 +138,13 @@ async function prepare(row) {
   else assert.deepEqual(r.session.scene,row.after)
   const {enc, targets} = r
   const action = targets.at(-2)
-  const last = row.calls.at(-1)
+  const last = endpoints?r.calls.at(-1):row.calls.at(-1)
   assert.equal(cfg.ops[action[1]],last.type)
   const audit = {
     id:row.id, parent:row.parent, writer:row.writer, turns:row.history.length,
     input:sha(row.syntax), before:snapshot, after:sha(r.session.scene),
     labels:r.audit?.labels??sha(row.calls), relabel:r.audit, query:queryDigest(enc,targets[0][0]), context:enc.context,
-    step:action[0], operation:action[1], prefix:row.calls.length-1,
+    step:action[0], operation:action[1], prefix:(endpoints?r.calls:row.calls).length-1,
     candidates:[], excluded:[]
   }
   // Joint supervision needs only the actual complete transaction. A prefix

@@ -131,6 +131,9 @@ export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same,scope},draft
         check(c.connectHints,'Connection signature unavailable')
         a=connectParameters(c,scene,focus,a,args,scope,evidence)
         op='arrow'
+      }else if(op==='arrow'&&c.endpointHints&&
+        (mem.get(args.from)?.type==='vm.value'||mem.get(args.to)?.type==='vm.value')){
+        a=connectParameters(c,scene,focus,a,args,scope,evidence,mem)
       }else a=parameters(c,scene,op,a,scope)
       const newInTurn=op==='set'&&a.property==='shape'&&!s.scene.objects.some(o=>o.id===a.target)
       ;[scene,focus]=edit(c,scene,op,a,newInTurn)

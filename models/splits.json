@@ -5,6 +5,18 @@
   "pins": "common/training/sources.json",
   "base": "sop-llm-dataset/datasets/common/assistant/editor-circuits-v1",
   "simulation": {
+    "circuit91": {
+      "unit": "Original parent across ordered packs, every wording and every derived exchange. The complete original training input stays in its source.",
+      "train": "Only successful split replays in datasets/common/simulation/batches/circuit91 create additional policy inputs. Verified keep decisions can supervise the boundary experiment. Rejected attempts, including superseded digests, remain as evidence.",
+      "development": "Follow original allocations and withhold new views of every family with a matching complete public message or visible decomposition90 diagnostic piece. See tests/lineage/simulation/circuit91/screen.json.",
+      "sealed": "Held by the reviewer. No training access to utterances or boundary labels."
+    },
+    "endpoints91": {
+      "unit": "Same complete training families and exact row order as blend86.",
+      "train": "Replace a contiguous verified lookup and arrow sequence only if both endpoints, orientation, results, state and subsequent consumers agree. All other examples retain their original labels.",
+      "development": "The same family exclusions, fixed controls and diagnostic suite as blend86.",
+      "sealed": "The independent reviewer evaluates on the same unseen requests."
+    },
     "blend86": {
       "unit": "An entire board family across connections86, renames86, twins88 and interleave88, including all writer variants and prior turns.",
       "train": "Inherit order74 with all verified opening86 replacements at their original indices. Add all four authored packs after real execution and whole-family overlap separation. No catalog-only question supplement.",

@@ -24,6 +24,11 @@ class EditorPolicy(nn.Module):
         self.role=nn.Embedding(len(slots)*self.arity,WIDTH)
         self.query=nn.Sequential(nn.Linear(WIDTH*2,WIDTH*2),nn.GELU(),nn.Linear(WIDTH*2,WIDTH))
         self.register_buffer('domain',torch.tensor(catalog['domain'],dtype=torch.bool),persistent=False)
+        current=catalog.get('currentSlots')
+        mask=torch.tensor(current,dtype=torch.bool) if current is not None else None
+        if mask is not None and mask.shape!=self.domain.shape[:2]:
+            raise ValueError('Inconsistent current argument mask')
+        self.register_buffer('current_slots',mask,persistent=False)
 
     def embed(self,vectors,terms,count):
         # Each learned component is a hashed role-value feature. The fixed contribution
@@ -112,6 +117,8 @@ class EditorPolicy(nn.Module):
         scores=torch.bmm(q,keys.transpose(1,2))/WIDTH**.5
         available=torch.arange(scores.shape[2],device=rep.device)[None,:]<(self.constants+steps[:,None])
         allowed=self.domain[chosen].gather(2,types[batch,None,:].expand(-1,self.arity,-1).long())
+        if self.current_slots is not None:
+            allowed[:,:,:self.constants]&=~self.current_slots[chosen,:,None]
         if forms is not None:
             allowed[:,0]&=self.intent.allowed[forms].gather(1,types[batch].long())
         output=ops,scores.masked_fill(~(allowed&available[:,None,:]),-1e4)
