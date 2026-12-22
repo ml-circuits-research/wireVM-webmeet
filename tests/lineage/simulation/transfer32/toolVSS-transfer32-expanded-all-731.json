@@ -1,0 +1,26 @@
+{
+  "mode": "toolVSS",
+  "name": "toolVSS-transfer32-expanded-all-731",
+  "params": {
+    "arm": "frozen",
+    "inputCondition": "input1",
+    "menu": "5918b9133db8b286962ed6fdee5557ee3858254fc746c74ecd124906d144f6a4",
+    "source": "9dc32102c1003278735c417d709c2157e4b605a6dead59039c870b6071edcc94",
+    "backbone": "4f008081bd15811da1c308a3421c586c1db65e792d3b357b06c9b70d5daf1af0",
+    "projection": "all",
+    "seed": 731,
+    "context": "sum",
+    "tranche": "expanded",
+    "corpus": "transfer32",
+    "coefficients": "dbb0f24315ada33c8fdb32b25eb5264c909cf5e3431f2c3485df2a92ef0a2e63",
+    "trainer": "dd6ad3c8417f517b6f8e6839209445ff0d2656fcfd30eefff399bd7f6be16d6d",
+    "torch": "2.14.0+cu130",
+    "slots": "29d21bdf446dfdbc4d52beeb28a8d6dc411dd1417506e75dcdbb309f97d49ab7",
+    "roleData": "d01da6b2b9ff50956cce41836d2058f2f40f29d09e24342cde7a1b845f2ccf4c",
+    "roleTrace": "a15e5994186bc4babde3093cec4063675b99bcfefdd7d9a96c1ca958d85ec12a",
+    "roleRows": 1874,
+    "roleSlots": 2896,
+    "recipe": "4996feed4bc3b2ebf6bc9b74f448a9387e9241b330aa50866fae6ae90e508d3d"
+  },
+  "sha256": "e0ff1886e373a63311299ffdbe9bcc6dfda25ecfe4dfaaebb0e8e44336001b40"
+}

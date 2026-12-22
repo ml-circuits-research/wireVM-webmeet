@@ -1,0 +1,50 @@
+[
+  {
+    "name": "toolVSS-transfer32-base-all",
+    "sha256": "34488beb5501fc81729113df4afa9806abb0544bd262dda024b9a6a4844f5bc4",
+    "probes": 10,
+    "maxError": 0
+  },
+  {
+    "name": "toolVSS-transfer32-base-all-731",
+    "sha256": "3a1570614e904f27c8e0002afe83e26bc48f1eee26d27f09aa178d14b9418448",
+    "probes": 10,
+    "maxError": 0
+  },
+  {
+    "name": "toolVSS-transfer32-base-all-732",
+    "sha256": "3d532278ae9754d8a686c97aa69370274067fd46b2088541076e6b717b886ad3",
+    "probes": 10,
+    "maxError": 0
+  },
+  {
+    "name": "toolVSS-transfer32-base-all-733",
+    "sha256": "c80047ad49e9cbd2c0f73cf01211902a27d52524340d041753953b1890edc9b6",
+    "probes": 10,
+    "maxError": 0
+  },
+  {
+    "name": "toolVSS-transfer32-base-linked",
+    "sha256": "226aa0433e8c049cdff20693bd0bbb431121632457c6402856bc0d2ca3ee9ae8",
+    "probes": 10,
+    "maxError": 1.0658141036401503e-14
+  },
+  {
+    "name": "toolVSS-transfer32-base-linked-731",
+    "sha256": "7932236a61262c5aefd44dd7e07d04d4e10ce330fe9afe91e8a9d056bf0f9f48",
+    "probes": 10,
+    "maxError": 1.0658141036401503e-14
+  },
+  {
+    "name": "toolVSS-transfer32-base-linked-732",
+    "sha256": "3e4a814d93250f4f0add8d29c42a4d41881c1c58627c5c79175bd091a738813b",
+    "probes": 10,
+    "maxError": 1.0658141036401503e-14
+  },
+  {
+    "name": "toolVSS-transfer32-base-linked-733",
+    "sha256": "93e764065ce2374c7c7f549c5c5adf5841bcffdf8179184db3dc0b56aae620c0",
+    "probes": 10,
+    "maxError": 1.0658141036401503e-14
+  }
+]

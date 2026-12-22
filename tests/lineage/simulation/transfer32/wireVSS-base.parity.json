@@ -1,0 +1,50 @@
+[
+  {
+    "name": "wireVSS-transfer32-base-all",
+    "sha256": "10fb3dfc3988796956565478284f64b86a97108414311f97bac5937233a8b61b",
+    "probes": 10,
+    "maxError": 0
+  },
+  {
+    "name": "wireVSS-transfer32-base-all-731",
+    "sha256": "67ec162a8f12b8e6fb43e3d3c863976c6b6b923daf58c5de07c77daa91b02186",
+    "probes": 10,
+    "maxError": 0
+  },
+  {
+    "name": "wireVSS-transfer32-base-all-732",
+    "sha256": "7a7015163e75472a26efca5baeaadc41e176e9ed6389f9d403a56dfe9fc00752",
+    "probes": 10,
+    "maxError": 0
+  },
+  {
+    "name": "wireVSS-transfer32-base-all-733",
+    "sha256": "ab3db702471b6ee8077ce41ec1a17daac433d8b352788da0a35a61e89159659d",
+    "probes": 10,
+    "maxError": 0
+  },
+  {
+    "name": "wireVSS-transfer32-base-linked",
+    "sha256": "3a3665050a202b1edca09e6d29b1ef330e6764fd35f326fd44fc5c3d424896a3",
+    "probes": 10,
+    "maxError": 7.105427357601002e-15
+  },
+  {
+    "name": "wireVSS-transfer32-base-linked-731",
+    "sha256": "d74d818b6fbf002c66b95088d6a277690d8c33e5d8ce06a5537f6f191e4898d8",
+    "probes": 10,
+    "maxError": 7.105427357601002e-15
+  },
+  {
+    "name": "wireVSS-transfer32-base-linked-732",
+    "sha256": "667b9f403f5e0498e9224761d5bec9c98d919a0a6dbf5b50a780438977e52b3a",
+    "probes": 10,
+    "maxError": 7.105427357601002e-15
+  },
+  {
+    "name": "wireVSS-transfer32-base-linked-733",
+    "sha256": "2af51ffa124e77e7983027d5bbf1ac1783b19aefdaeca3addcb528b835045d54",
+    "probes": 10,
+    "maxError": 7.105427357601002e-15
+  }
+]

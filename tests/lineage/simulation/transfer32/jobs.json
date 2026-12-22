@@ -1,0 +1,41 @@
+{
+  "system": "pworker",
+  "jobs": {
+    "fit-toolVSS-base": {
+      "id": "gpu-05f11ce5597d",
+      "exit": 0,
+      "logSha256": "c67c901b9f2757df3839b30a1afde589ee9f023fe3e41fcb91c26fa8bc5b1e74",
+      "payload": [
+        "cd wireVM-webmeet",
+        "bash tools/simulation/transfer32/run.sh toolVSS base"
+      ]
+    },
+    "fit-toolVSS-expanded": {
+      "id": "gpu-d7398c1f7acf",
+      "exit": 0,
+      "logSha256": "03404b7cee10b3b3a753685a2fec6ca2cc38d047d9e91f57c41c41b6b4c07203",
+      "payload": [
+        "cd wireVM-webmeet",
+        "bash tools/simulation/transfer32/run.sh toolVSS expanded"
+      ]
+    },
+    "fit-wireVSS-base": {
+      "id": "gpu-c7930d22ecb2",
+      "exit": 0,
+      "logSha256": "b263cd6f62e6d7b941f1ae89d2e8472cda4e81e7fdf6a1eabe75f029f1a9d085",
+      "payload": [
+        "cd wireVM-webmeet",
+        "bash tools/simulation/transfer32/run.sh wireVSS base"
+      ]
+    },
+    "fit-wireVSS-expanded": {
+      "id": "gpu-06de4a54aa39",
+      "exit": 0,
+      "logSha256": "07ff520e529219a814fceb9885c9dd6636ce147fb43ebae9bf6e6d0ebcd2a39d",
+      "payload": [
+        "cd wireVM-webmeet",
+        "bash tools/simulation/transfer32/run.sh wireVSS expanded"
+      ]
+    }
+  }
+}
