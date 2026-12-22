@@ -49,7 +49,7 @@ Scale: 2,600 and 2,160 are a first allocation against 10,606 rows. Keep the lane
 
 ### R38.2 · REMARK, not a gate · the profile deck holds one plan shape
 
-`inferauthor38` is 54 questions × 5 degrees × 8 voices. Every one of the 2,160 replies carries a degree, so every plan is "the answer shows the tendency, score it". It adds the balanced middle, which the earlier conversations never had. It does not add the plans that my count of 07:30 found at zero and that the sealed triples punish:
+`inferauthor38` is 54 questions × 5 degrees × 8 voices. Every one of the 2,160 replies carries a degree, so every plan is "the answer shows the tendency, score it". It adds the balanced middle, which the earlier conversations never had. It does not add the plans that my count in review 33 found at zero and that the sealed triples punish:
 
 1. **A reply that answers the question and shows nothing about the axis.** Plan: no `profile-observe`, next question. The owner decided at 09:42 that the model scores only when sure. On the sealed triples the candidates score 180 to 186 of 202 such replies. A deck in which every reply is scored teaches that again.
 2. **A refusal to answer**, `$status.declined`.
