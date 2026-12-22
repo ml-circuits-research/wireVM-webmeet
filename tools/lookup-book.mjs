@@ -2,13 +2,48 @@
 import assert from 'node:assert/strict'
 import {readFile,writeFile} from 'node:fs/promises'
 import {resolve} from 'node:path'
+import {compileState,SOPWorldInstance} from '../wireVMTools/common/sop-world-instance.mjs'
+import {parse} from '../wireVMTools/common/parser.mjs'
 
 const dataset=resolve(process.env.SOP_LLM_DATASET??resolve(import.meta.dirname,'../../sop-llm-dataset'))
 const source=resolve(dataset,'worlds/diagram/editor/lookup.json')
 const modulePath=new URL('../wireVMTools/diagram/lookup-book.mjs',import.meta.url)
+const effectPath=new URL('../wireVMTools/common/effect-profile.mjs',import.meta.url)
+const read=path=>readFile(resolve(dataset,path),'utf8')
+
+// Refresh only the lookup result type in the shared, precompiled execution profile.
+// Check every drawing observation and result contract against its source declarations.
+async function drawingContracts(write){
+  const schema=await read('schemas/diagram/worlds/editor/drawing.sop')
+  const types=parse(schema).filter(w=>w.type==='core.type').map(w=>w.attrs.of[0])
+  const compiled=compileState([schema],{execution:types})
+  assert.deepEqual(compiled.fields['draw.outcome']?.basis,{kind:['string'],many:['true']},
+    'Archived lookups require an optional repeated string basis')
+  const active=structuredClone((await import(effectPath)).default)
+  if(write)active.profile.fields['draw.outcome']=compiled.fields['draw.outcome']
+  for(const type of types){
+    assert.deepEqual(active.profile.fields[type],compiled.fields[type],'Stale drawing fields for '+type)
+    assert.deepEqual(active.profile.bases[type],compiled.bases[type],'Stale drawing bases for '+type)
+  }
+  const effectSchema=await read('schemas/common/worlds/editor/effects.sop')
+  const profile=compileState([effectSchema],{effects:['state.effect']})
+  const rules=SOPWorldInstance.fromSOP(profile,await read('worlds/diagram/editor/effects.sop'))
+  const expected={}
+  for(const w of rules){
+    const all=key=>w.slots.filter(([name])=>name===key).map(([, ,value])=>value)
+    for(const call of all('call')){
+      assert(!Object.hasOwn(expected,call),'Duplicate effect for '+call)
+      expected[call]=Object.fromEntries(['must','may','many','writes'].map(key=>[key,all(key)]))
+    }
+  }
+  const drawing=Object.fromEntries(Object.entries(active.effects).filter(([call])=>call.startsWith('tool.draw-')))
+  assert.deepEqual(drawing,expected,'Drawing effect declarations differ from SOP')
+  if(write)await writeFile(effectPath,'// Drawing outcomes regenerated from SOP by npm run lookup-book.\nexport default '+JSON.stringify(active)+'\n')
+}
 
 async function lookupBook(write=false){
   const book=JSON.parse(await readFile(source,'utf8'))
+  await drawingContracts(write)
   const expected='// Generated from worlds/diagram/editor/lookup.json by npm run lookup-book.\n'+
     'export default '+JSON.stringify(book,null,2)+'\n'
   if(write)await writeFile(modulePath,expected)
@@ -25,5 +60,5 @@ if(process.argv[1]===import.meta.filename){
   if(flags.length&&!(flags.length===1&&flags[0]==='--check'))
     throw Error('Run node tools/lookup-book.mjs with no options or --check.')
   await lookupBook(!flags.length)
-  console.log('Verified the portable diagram lookup vocabulary.')
+  console.log('Verified the diagram vocabulary, observation fields and drawing effects.')
 }

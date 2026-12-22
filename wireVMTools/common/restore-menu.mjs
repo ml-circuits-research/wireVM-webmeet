@@ -5,19 +5,25 @@ import {attachLibrary} from './library-acts.mjs'
 import {compileMenu} from './policy-contract.mjs'
 import {menu} from '../profiling/frames.mjs'
 import state from './state-profile.mjs'
+import declarations from './effect-profile.mjs'
 
-// These optional document fields have no effect on the action vocabulary.
-export function extendViewSchema(profile){
-  const view=profile?.fields?.['draw.view']
-  if(view)for(const [key,slot] of Object.entries(state.fields['draw.view'])){
-    if(!slot.required&&!Object.hasOwn(view,key))view[key]=structuredClone(slot)
+function addOptionalFields(target,source){
+  if(target)for(const [key,slot] of Object.entries(source)){
+    if(!slot.required&&!slot.present&&!Object.hasOwn(target,key))target[key]=structuredClone(slot)
   }
+}
+
+// Add optional outputs only to profiles that already declare their type.
+// The role loader calls this same function after checking its archived profile digest.
+export function extendViewSchema(profile){
+  addOptionalFields(profile?.fields?.['draw.view'],state.fields['draw.view'])
+  addOptionalFields(profile?.fields?.['draw.outcome'],declarations.profile.fields['draw.outcome'])
 }
 
 export async function restoreMenu(text,arm,parse,lemmatiseWord,SQL,read,tools=support,{deferFrameSchema=false}={}){
   const data=JSON.parse(text,(_,v)=>v?.__map?new Map(v.__map):v?.__set?new Set(v.__set):v)
   // A released policy can have an older copy of the document schema.
-  // Merge optional view fields without changing its learned call menu.
+  // Merge optional drawing fields without changing the learned call menu.
   extendViewSchema(data.catalog?.sessionProfile)
   extendViewSchema(data.host?.sessionProfile)
   if(!deferFrameSchema)extendViewSchema(data.initial?.profile)
