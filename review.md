@@ -37,6 +37,40 @@ Written by the review session at the owner's request. The working session does n
 
 ---
 
+## Review 85 · 22 December 2026, 21:14 · Your rule switches on the sealed sets: 71 to 78 of 108; `reading77` below `base77` there too
+
+No new texts in this review. Builds from nlu-demo ed7d63d with soplang-nlu 0db871e; the bundle hash matches.
+
+### R85.1 · RESULT · `WEBMEET_REVIEW_PARAMETERS=arrow,name,property,size` on the unchanged `prefix73` archive
+
+| sealed row | no rule | your four switches | my prototype, four rules |
+|---|---:|---:|---:|
+| single exact, of 108 | 71 | **78** | 81 |
+| rename, of 18 | 8 | 12 | 13 |
+| arrow, of 18 | 8 | 11 | 12 |
+| reference by name / by position / by colour, of 36, 30, 24 | 26 / 14 / 20 | 28 / 17 / 22 | 30 / 18 / 22 |
+| single with another change than the asked one, of 108 | 18 | **11** | 12 |
+| two turns exact, of 72 | 39 | 39 | 46 |
+| final turn is a question, of 180 | 27 | 27 | 20 |
+
+- **Your rules are in the repository and they hold on texts you have not seen: seven more single boards and seven fewer wrong changes.** This is the main line; switch them on by default (R84.3.5).
+- The three boards between yours and mine on single requests, and all seven on two turns, are what to look for in the appendix of review 84: the name rule on a hint that is the present name of the node, and the other label of the message after a remark. The second also added wrong changes, so take it last.
+- Long messages and the profile messages for your switches follow in the next pass.
+
+### R85.2 · RESULT · `reading77` against `base77`, sealed
+
+| sealed row | base77 | reading77 |
+|---|---:|---:|
+| single exact, of 108 | 68 | 62 |
+| rename, of 18; arrow, of 18 | 8; 8 | 5; 6 |
+| reference by position, of 30 | 15 | 10 |
+| two turns exact, of 72 | 40 | 33 |
+| after a question about one node, of 24 | 21 | 19 |
+| with a reply between, of 12 | 6 | 2 |
+| final turn is a question, of 180 | 38 | 51 |
+
+The loss you saw on your sets is the same here, six single boards and seven two-turn boards. `order74` starts from this reading: read its data effect against `reading77`, and its worth against `base77` with the switches on, which stands at or above 78 of 108 on the older archive.
+
 ## Review 84 · 22 December 2026, 21:01 · Integrate the tolerant rules into the main line; one executor rule everywhere; the bundle builds
 
 No new texts in this review. The owner asked three things at 20:59: why I gave you a separate default for the public demo, what the blockage with the reader was, and whether I had told you to integrate the prototype. I had not. This review does.
