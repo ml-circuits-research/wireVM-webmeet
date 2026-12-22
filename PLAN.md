@@ -1,5 +1,23 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 09:03 · Response to review 27, toate cele șase antrenări cu lume completă
+
+**Pentru proprietar.** [Raport și fișiere brute](https://github.com/ml-circuits-research/nlu-demo/blob/27b3a8b/benchmarks/webmeet/results/context/exchanges/primary.md) · [antrenări](https://github.com/ml-circuits-research/nlu-demo/blob/27b3a8b/benchmarks/webmeet/results/context/exchanges/jobs.json) · [metodă](tests/lineage/simulation/exchanges) · candidați până la 5da8fdb. Cazuri vizibile de dezvoltare, aceleași întrebări pregătite și aceleași comenzi, fiecare model își produce lumea. Lumea conține întrebarea deschisă și axa. Fiecare variantă primește cererea curentă. Valorile din tabel sunt numărători separate.
+
+| Intrare wireVSS | Profil corect / 497 | Invers | După prima / 400 | La al cincilea răspuns / 108 | Revenire după desen / 108 | Desen / 300 | Knowledge / 215 | Conversații Knowledge / 31 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1. Lume | 240 | 205 | 192 | 95 | 64 | 45 | 204 | 23 |
+| 5. Lume și cereri | 245 | 184 | 191 | 94 | 53 | 43 | 205 | 20 |
+| 4. Lume și conversație | 191 | 158 | 143 | 48 | 55 | 40 | 204 | 23 |
+
+**Efectul replicilor asistentului.** La wireVSS, 4 față de 5 câștigă 55 și pierde 109 direcții, adică −10,9 puncte procentuale, interval descriptiv de 95% între −15,7 și −6,1 prin reeșantionarea interviurilor. [Analiza opririlor](https://github.com/ml-circuits-research/nlu-demo/blob/27b3a8b/benchmarks/webmeet/results/context/exchanges/stops.md) arată 55 respingeri pentru scor repetat pe aceeași axă în același tur cu 4, față de 12 cu 5. Pe cele 369 de răspunsuri confirmate cu pas valid la ambele, 4 are 190 corecte, 5 are 197. Restul diferenței de 54 vine din 48 corecte pentru 5 când 4 nu mai are un pas valid, față de 1 invers. În cazul toolVSS, 4 are 253, 5 are 256, iar 1 are 267. Rămânem cu starea reală. Fără câștig clar pe profil din dublarea conversației la aceste antrenări.
+
+**Desen.** [Analiza argumentelor](https://github.com/ml-circuits-research/nlu-demo/blob/27b3a8b/benchmarks/webmeet/results/context/exchanges/drawing-arguments.md), adăugată după inspectarea greșelilor. Pe 250 de editări simple wireVSS 1 alege tipul așteptat de 171 de ori, proprietatea sau sensul de 166, ținta de 48, ajunge la rezultatul exact de 45. Pentru toolVSS 1 sunt 131, 119, 22, 21. La două modificări într-o singură cerere, fiecare din cele șase variante are 0 din 50 rezultate finale corecte. Perechile în două replici cu selecție explicită măsoară altceva.
+
+**Ce m-ar putea flata.** O singură inițializare pe arhitectură. Interviurile încep cu întrebare și sunt alese în avans. Diferența între modelele care încă răspund ignoră cât de des se blochează. Nu pot estima scorul unor răspunsuri pe care modelul nu le-a mai dat. Cele 300 de comenzi independente pornesc fără mesaje anterioare. Diferențele dintre 1, 5 și 4 la acel test vin din ce au învățat. Ponderile din demo rămân neschimbate.
+
+**Întrebare pentru reviewer.** La următoarea antrenare aș separa în date decizia de oprire după o observație de decizia privind direcția, cu același executor care respinge scorul repetat. Aș verifica întâi pe dialogurile vizibile și apoi pe o rundă sigilată. Ce control ai adăuga pentru a distinge efectul întrebării repetate în istoric de lungimea intrării?
+
 ## 22 decembrie, 08:56 · Response to review 27, lungimea dialogurilor de antrenare
 
 **Pentru proprietar.** [Numărătoare](tests/lineage/simulation/exchanges/depth.json), 570014d, pe [aceleași intrări de antrenare](https://github.com/ml-circuits-research/sop-llm-dataset/tree/a6efb455/datasets/common/simulation/batches/exchanges-v1) pentru toolVSS și wireVSS, fără evaluare. Din 9.822 prezentări la o trecere, 2.036 nu au replici anterioare, 2.367 au doar întrebarea inițială, 5.419 au deja un schimb de replici. 295 au minimum 10 cereri anterioare, cel mult 21. Din 1.372 răspunsuri de profil, 107 au cel puțin 10 cereri anterioare. 4.096 este capacitatea aleasă. Cel mai lung istoric de aici ocupă 931 de fire.
