@@ -1,0 +1,142 @@
+// Offline replay. Each substituted object is tested on a fresh transaction.
+// A legal pointer is a negative only if the executor commits a conflicting board.
+import assert from 'node:assert/strict'
+import {createInterface} from 'node:readline'
+import {open} from 'node:fs/promises'
+import {isDeepStrictEqual} from 'node:util'
+import {createHash} from 'node:crypto'
+import {openModel} from '../../../models/common/release.mjs'
+import {sentences} from '../../../models/common/training/translate.mjs'
+import {inputRoles, valueRoles} from '../../../models/common/binding.mjs'
+import {constantFeatures} from '../../../models/common/encoder.mjs'
+import {space} from '../../../models/common/space.mjs'
+import {start} from '../../../wireVMTools/diagram/scene.mjs'
+import {request} from '../../../wireVMTools/common/inference.mjs'
+import {wireTarget} from '../../../wireVMTools/common/policy-contract.mjs'
+import {encoder} from '../../context/encode.mjs'
+import {policy} from '../arms.mjs'
+import {closeReader} from '../exchanges/reader.mjs'
+
+const [condition, path] = process.argv.slice(2)
+assert(['input1','input4','input5'].includes(condition))
+const {runtime} = await openModel('wireVSS',{weights:false,observer:'typed'})
+runtime.inputCondition = condition
+const active = await policy(runtime, 'frozen')
+const cfg = active.lib.config
+const codec = encoder(active)
+const log = await open(path, 'wx')
+const sha = x => createHash('sha256').update(JSON.stringify(x)).digest('hex')
+const board = scene => [scene.objects, scene.bars]
+const base = constantFeatures(cfg)
+const convert = space(cfg)
+const baseline = base.map(convert)
+const publicRoles = base.map(valueRoles)
+const output = x => console.log(JSON.stringify(x))
+
+function queryDigest(enc, end) {
+  const input = baseline.concat(enc.features.slice(0,end).map(convert))
+  const values = publicRoles.concat(enc.features.slice(0,end).map(valueRoles))
+  return sha(inputRoles(values,input,base.length + enc.worldCount,base.length + end))
+}
+
+async function execute(state, reading, calls) {
+  const tx = request(active,state,reading)
+  const targets = []
+  for (const call of calls) {
+    targets.push(wireTarget(cfg,tx.enc,call))
+    await tx.step(call)
+  }
+  targets.push(wireTarget(cfg,tx.enc,null))
+  return {enc:tx.enc, targets, ...tx.finish(), observations:tx.observations, calls}
+}
+
+async function prepare(row) {
+  assert.equal(row.split, 'train')
+  assert(Array.isArray(row.history) && row.id && row.calls.length)
+  const initial = row.history[0] ?? row
+  let state = {...start(initial.scene), focus:initial.focus ?? ''}
+  for (const past of row.history) {
+    assert.deepEqual(past.scene,state.scene)
+    assert.equal(past.focus ?? '',state.focus)
+    const result = await active.remember(await execute(state,sentences(past.syntax),past.calls))
+    assert.deepEqual(past.after,result.session.scene)
+    assert(past.reply === result.presentation.text || past.reply === result.response)
+    state = result.session
+  }
+  assert.deepEqual(state.scene,row.scene)
+  assert.equal(state.focus,row.focus ?? '')
+  const snapshot = sha(state.scene)
+  const syntax = sentences(row.syntax)
+  const r = await execute(state,syntax,row.calls)
+  assert.deepEqual(r.session.scene,row.after)
+  const {enc, targets} = r
+  const action = targets.at(-2)
+  const last = row.calls.at(-1)
+  assert.equal(cfg.ops[action[1]],last.type)
+  const audit = {
+    id:row.id, parent:row.parent, writer:row.writer, turns:row.history.length,
+    input:sha(row.syntax), before:snapshot, after:sha(r.session.scene),
+    labels:sha(row.calls), query:queryDigest(enc,targets[0][0]), context:enc.context,
+    step:action[0], operation:action[1], prefix:row.calls.length-1,
+    candidates:[], excluded:[]
+  }
+  const prefix = row.calls.slice(0,-1)
+  const before = prefix.length ? (await execute(state,syntax,prefix)).session.scene : state.scene
+  if (isDeepStrictEqual(board(before),board(row.after))) {
+    audit.excluded.push({reason:'no changed board in last step'})
+  } else {
+    for (const [slot,key] of cfg.slots[action[1]].entries()) {
+      const good = action[2+slot]
+      const id = enc.handles[good]
+      assert.equal(last.args[key],id)
+      const target = state.scene.objects.find(o => o.id === id)
+      if (!target) {
+        audit.excluded.push({slot,reason:'not a pre-existing object'})
+        continue
+      }
+      const others = []
+      for (const obj of state.scene.objects) {
+        if (obj.id === id || obj.kind !== target.kind) continue
+        const bad = enc.handles.indexOf(obj.id)
+        if (bad < 0 || bad >= base.length + action[0] || !cfg.domain[action[1]][slot][enc.types[bad]]) {
+          audit.excluded.push({slot,id:obj.id,reason:'outside argument domain'})
+          continue
+        }
+        const call = {type:last.type,args:{...last.args,[key]:obj.id}}
+        let alt
+        try {
+          alt = (await execute(state,syntax,[...prefix,call])).session
+        } catch(err) {
+          audit.excluded.push({slot,id:obj.id,reason:'rejected',detail:err.message})
+          continue
+        }
+        const reason = alt.pending ? 'pending question' :
+          isDeepStrictEqual(board(alt.scene),board(row.after)) ? 'equivalent board' :
+          isDeepStrictEqual(board(alt.scene),board(before)) ? 'no change' : null
+        if (reason) audit.excluded.push({slot,id:obj.id,reason})
+        else others.push({bad,id:obj.id,after:sha(alt.scene)})
+      }
+      if (others.length) audit.candidates.push({slot,good,id,others})
+      else audit.excluded.push({slot,reason:'no valid alternative'})
+    }
+  }
+  assert.equal(sha(state.scene),audit.before)
+  await log.writeFile(JSON.stringify(audit)+'\n')
+  return r
+}
+
+try {
+  output(codec.header)
+  for await (const line of createInterface({input:process.stdin})) {
+    const q = JSON.parse(line)
+    if (q.seeds) output(codec.atoms(q.seeds))
+    else {
+      const result = await prepare(q)
+      output({...codec.encode([result]),memory:[result.enc.worldCount]})
+    }
+  }
+} finally {
+  await log.close()
+  await closeReader()
+  await runtime.lib.close()
+}
