@@ -1,0 +1,19 @@
+{
+  "mode": "toolVSS",
+  "stage": "align66",
+  "cohort": "compose71",
+  "option": "live",
+  "part": "0",
+  "parts": "2",
+  "archiveId": "b190a619468f7f19874b14cc5516fad9aaff989a25f4933ad3929fae900ffe80",
+  "inputs": "64e839afc924e5e3176a9343b81e23ee4deb6e0b91adcc454f668858a7b32da2",
+  "script": "9889b64a10b5f4f3b6a236af394a5f9f7f587c4db35a465801d38988a1936e28",
+  "raw": "a4358250847d2f220b23b4f37e5cdbc85db1573136d93498cbaf593b3f204663",
+  "rows": 44,
+  "exact": 2,
+  "sameScene": 2,
+  "sameState": 2,
+  "equivalent": 2,
+  "unchangedInput": 44,
+  "failed": 18
+}

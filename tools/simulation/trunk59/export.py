@@ -3,7 +3,7 @@ from pathlib import Path
 import json,hashlib,sys,zipfile,os
 root=Path(__file__).resolve().parents[3]
 stage=sys.argv[2] if len(sys.argv)>2 else 'trunk59'
-assert stage in ('trunk59','align66')
+assert stage in ('trunk59','align66','compose71')
 audit=root/'tests/lineage/simulation'/stage
 read=lambda p:json.loads(p.read_bytes())
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()

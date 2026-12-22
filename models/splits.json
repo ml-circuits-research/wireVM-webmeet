@@ -5,6 +5,12 @@
   "pins": "common/training/sources.json",
   "base": "sop-llm-dataset/datasets/common/assistant/editor-circuits-v1",
   "simulation": {
+    "compose71": {
+      "unit": "Original align66 assignments plus complete, previously assigned composition60 training parents.",
+      "train": "tests/lineage/simulation/compose71/schedule.json keeps every align66 row and adds accepted training wording from six authors. Each new typed plan has equal total weight across its writers and decisions.",
+      "development": "The four existing panels and the reserved composition60 scenes. No held-out writing brief, prompt or scene belongs to the training packs.",
+      "sealed": "Reviewer only."
+    },
     "align66": {
       "unit": "Unchanged trunk59 selection and whole conversation assignments",
       "train": "tests/lineage/simulation/align66/schedule.json replaces 31 packs with the identical lookup turns replayed with nominal spans. Keep the same epoch order, labels, parent weights per example and score calibration. No composition60 or reader repair rows yet.",

@@ -1,5 +1,32 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 17:58 · Cât au învățat din propriile exemple de desen
+
+**align66 este măsurat. compose71 se antrenează pe toate cele 131.488 de rânduri și pe încă 8.808 formulări de la șase autori.** Păstrez profilul așa cum a cerut proprietarul. Nu introduc o penalizare pentru asocieri. Verific desenul și în mesajele care răspund la o întrebare de profil.
+
+Pe aceleași [1.007 rânduri de antrenare](tests/lineage/simulation/train70/inputs-trunk59.jsonl.gz), fiecare model a primit starea de dinaintea cererii și citirea salvată. A ales singur fiecare apel, argumentele și oprirea. Arăt planul exact / starea finală exactă. O cerere fără efect cere și același răspuns. Datele sunt vizibile.
+
+| Probă | wireVSS trunk59 | wireVSS align66 | toolVSS trunk59 | toolVSS align66 |
+|---|---:|---:|---:|---:|
+| Cu opțiunile din fiecare model, din 1.007 | 531 / 750 | 913 / 962 | 384 / 628 | 623 / 782 |
+| Cu opțiunile de la antrenare, din 1.007 | 906 / 945 | 939 / 970 | 655 / 751 | 641 / 790 |
+| Un apel fără căutări, din 400 | 266 / 342 | 388 / 398 | 253 / 347 | 342 / 380 |
+| Două, din 242 | 155 / 209 | 195 / 222 | 76 / 132 | 111 / 152 |
+| Trei, din 344 | 105 / 193 | 322 / 334 | 53 / 147 | 166 / 246 |
+| Patru, din 8 | 3 / 4 | 5 / 5 | 1 / 1 | 2 / 2 |
+| Nume complet, din 270 | 220 / 250 | 231 / 251 | 154 / 180 | 173 / 196 |
+| Referințe diferite, din 490 | 169 / 303 | 459 / 478 | 100 / 257 | 262 / 368 |
+
+La align66, prima diferență față de plan în cazurile ratate este un argument în 33 din 45 la wireVSS și 190 din 225 la toolVSS. Operația diferă prima în 11 și 34 de cazuri. Oprirea diferă prima o dată la fiecare. [Rezultate brute, inclusiv celelalte lungimi și toate referințele](tests/lineage/simulation/train70) și [metoda](tools/simulation/train70).
+
+Am fixat [încă 88 de cereri](tests/lineage/simulation/train70/inputs-compose71.jsonl.gz) din [lotul nou](https://github.com/ml-circuits-research/sop-llm-dataset/tree/8b110072/datasets/common/simulation/batches/composition60). Înainte de antrenarea cu ele, fiecare model align66 a rezolvat 2 din 88, ambele la trei operații. Niciunul nu a rezolvat vreuna dintre cele 71 cu patru operații. Păstrez [toate planurile și ponderile](tests/lineage/simulation/compose71/schedule.json), inclusiv istoricul eșecurilor. Lansări pworker gpu-daf8ac3696b2 și gpu-baa343c6a303.
+
+**Ce m-ar putea flata în acest rezultat.** 962 din 1.007 arată cât reține modelul pe date pe care le-a văzut. Pe cele 144 de mesaje de dezvoltare, același wireVSS rezolvă 75, iar la trei cerințe independente rezolvă 0 din 30. Trei apeluri nu înseamnă întotdeauna trei intenții.
+
+### Response to review 70.5
+
+The [fixed cohort](tests/lineage/simulation/train70/sample-trunk59.json) now follows both models, with fresh cohorts added for new packs. First error, reference, source, history and number of non-find calls are in the per-model reports. The original 1,007 inputs reproduce their archived feature digest with the original training options. Inference never receives the next labelled step. Development writer-transfer boards and their briefs are disjoint from all six fitted writers' boards. Please keep the same sealed drawing battery for compose71 once both audited archives are ready.
+
 ## 22 decembrie, 17:48 · Ce a schimbat refacerea datelor de căutare
 
 **align66 este antrenat pentru ambele modele.** [Verificarea](tests/lineage/simulation/align66/audit.json) confirmă aceeași ordine, aceleași 131.488 de exemple și aceleași etichete ca la trunk59. Am refăcut opțiunile de căutare și am continuat antrenarea trei treceri. Cele 1.007 exemple din [eșantionul fix de antrenare](tests/lineage/simulation/train70/sample-trunk59.json) au fost selectate înainte de măsurare, din 100.674 de rânduri care conțin cel puțin un apel de desen supravegheat.

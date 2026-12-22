@@ -11,7 +11,7 @@ spec.loader.exec_module(f)
 base=f.ROOT/'runs'
 output=base/'mass38'
 seed=731
-cumulative=('trunk59','align66')
+cumulative=('trunk59','align66','compose71')
 common=['exchanges-v1','stories35/scene','mass38/balanced34','mass38/drawPlans38','mass38/factsPlans38','conversationPlans38/knowledge']
 more=['conversationPlans38/'+n for n in ('observeFast','infer','flows','supplement')]
 control_stage={prefix+suffix:baseline for prefix in ('arrow','name') for suffix,baseline in
@@ -77,11 +77,11 @@ def main(mode,stage,extra):
     first=stage in ('initial','querybase','arrowbase','namebase')
     if not first:
         prior={'joint':'initial','find':'initial','query':'querybase','pilot':'joint','pairs':'query',
-               'arrowquery':'arrowbase','arrows':'arrowquery','namequery':'namebase','names':'namequery','lookup':'names','authored':'names','balanced45':'names','mixed51':'lookup','named51':'lookup','relabel54':'lookup','trunk59':'relabel54','align66':'trunk59'}[stage]
+               'arrowquery':'arrowbase','arrows':'arrowquery','namequery':'namebase','names':'namequery','lookup':'names','authored':'names','balanced45':'names','mixed51':'lookup','named51':'lookup','relabel54':'lookup','trunk59':'relabel54','align66':'trunk59','compose71':'align66'}[stage]
         parent=output/f'{mode}-mass38-{prior}-731.zip'
     assert f.digest(parent)==f.read(parent.with_suffix('.json'))['sha256']
     info,state=f.unpack(parent)
-    if stage=='align66':
+    if stage in ('align66','compose71'):
         # The score parameters are calibrated after the joint fit. Reuse
         # every other tensor directly from the verified combined parent.
         assert info['simulation']['profileTraining']=='profile43'
@@ -117,7 +117,7 @@ def main(mode,stage,extra):
             if 'weights' in entry:
                 path=audit.parent/'lookup41/balanced45'/(Path(key).name+'.f32')
                 if 'weightFile' in entry:
-                    path=(audit.parent if stage=='align66' else audit)/entry['weightFile']
+                    path=(audit.parent if stage in ('align66','compose71') else audit)/entry['weightFile']
                 assert f.digest(path)==entry['weights']
                 scale_by_source[key]=np.fromfile(path,dtype='<f4')
                 assert len(scale_by_source[key])==entry['rows']
@@ -206,7 +206,7 @@ def main(mode,stage,extra):
                 enumerate(zip(sources,sets,strict=True)) if key in scale_by_source}
         assert all(not np.any(bonuses[i]) for i in scales)
         expected=specs if stage=='balanced45' else f.read(audit.parent/'lookup41/balanced45/schedule.json')
-        assert abs(sum(float(x.sum(dtype=np.float64)) for x in scales.values())-expected['decisions'])<1
+        assert abs(sum(float(x.sum(dtype=np.float64)) for x in scales.values())-specs.get('weightedDecisions',expected['decisions']))<1
     else:scales={}
     grouping={}
     if stage=='align66':

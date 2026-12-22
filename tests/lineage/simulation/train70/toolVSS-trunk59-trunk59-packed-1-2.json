@@ -1,0 +1,19 @@
+{
+  "mode": "toolVSS",
+  "stage": "trunk59",
+  "cohort": "trunk59",
+  "option": "packed",
+  "part": "1",
+  "parts": "2",
+  "archiveId": "d78269447645c2388e5d1ed324320af55ebdbe5da5d27473f6cf6fb148b1ae90",
+  "inputs": "eb29d477ed67fe68e5b2d6a8f340ba4c760917068f80b9aceab07b9924ff01b1",
+  "script": "9889b64a10b5f4f3b6a236af394a5f9f7f587c4db35a465801d38988a1936e28",
+  "raw": "f29729fe13191d6ee03a5b66103f263e28679148da6addc2ee21f2310a301b0e",
+  "rows": 503,
+  "exact": 326,
+  "sameScene": 387,
+  "sameState": 376,
+  "equivalent": 376,
+  "unchangedInput": 503,
+  "failed": 33
+}
