@@ -1,0 +1,868 @@
+{
+  "panel": "properties",
+  "shortPanel": "clutter",
+  "visibility": "inspected development",
+  "common": {
+    "grader": "b7fc764a59fc4994571acc1c6ab1abc31ced991e3026fbeedf62c84678b3a174",
+    "script": "114f40131ff48f0d9bea8953268032061d6b0aa31908ffe9761ce14777e06837",
+    "reader": {
+      "model": "23342f01014c631b3e9fc6275711ea44344f70e47f6b5e6bf7aa76facdc66f1c",
+      "bundle": "0ebcc5f74057f06b59b13b179a419dd2e52aab478b070652a4f1ce0e428cd93e"
+    }
+  },
+  "reports": {
+    "prefix73": {
+      "weights": "fd6336d54afaa90d07da500284fa70ad9db3d534e1bb2a5229d34924634036c1",
+      "sourceOrder": false,
+      "off": {
+        "all": {
+          "goals": 34,
+          "outcomes": {
+            "hit": 15,
+            "no rename": 14,
+            "old name": 1,
+            "other name": 4
+          },
+          "messages": 33,
+          "exactBoards": 10,
+          "selectedTarget": 6,
+          "selectedHits": 1,
+          "offered": 30,
+          "bothNames": 23,
+          "correctHint": 15,
+          "hintFixed": 0,
+          "hintDamaged": 0,
+          "absent": {
+            "count": 14,
+            "asked": 11,
+            "searchedNew": 3,
+            "foundTarget": 5
+          }
+        },
+        "isolated": {
+          "goals": 20,
+          "outcomes": {
+            "hit": 9,
+            "no rename": 8,
+            "old name": 1,
+            "other name": 2
+          },
+          "messages": 20,
+          "exactBoards": 9,
+          "selectedTarget": 4,
+          "selectedHits": 1,
+          "offered": 16,
+          "bothNames": 10,
+          "correctHint": 9,
+          "hintFixed": 0,
+          "hintDamaged": 0,
+          "absent": {
+            "count": 8,
+            "asked": 8,
+            "searchedNew": 2,
+            "foundTarget": 1
+          }
+        },
+        "multiple": {
+          "goals": 14,
+          "outcomes": {
+            "hit": 6,
+            "no rename": 6,
+            "other name": 2
+          },
+          "messages": 13,
+          "exactBoards": 1,
+          "selectedTarget": 2,
+          "selectedHits": 0,
+          "offered": 14,
+          "bothNames": 13,
+          "correctHint": 6,
+          "hintFixed": 0,
+          "hintDamaged": 0,
+          "absent": {
+            "count": 6,
+            "asked": 3,
+            "searchedNew": 1,
+            "foundTarget": 4
+          }
+        }
+      },
+      "size85": {
+        "all": {
+          "goals": 34,
+          "outcomes": {
+            "hit": 16,
+            "no rename": 14,
+            "old name": 1,
+            "other name": 3
+          },
+          "messages": 33,
+          "exactBoards": 11,
+          "selectedTarget": 6,
+          "selectedHits": 1,
+          "offered": 30,
+          "bothNames": 23,
+          "correctHint": 15,
+          "hintFixed": 1,
+          "hintDamaged": 0,
+          "absent": {
+            "count": 14,
+            "asked": 11,
+            "searchedNew": 3,
+            "foundTarget": 5
+          }
+        },
+        "isolated": {
+          "goals": 20,
+          "outcomes": {
+            "hit": 10,
+            "no rename": 8,
+            "old name": 1,
+            "other name": 1
+          },
+          "messages": 20,
+          "exactBoards": 10,
+          "selectedTarget": 4,
+          "selectedHits": 1,
+          "offered": 16,
+          "bothNames": 10,
+          "correctHint": 9,
+          "hintFixed": 1,
+          "hintDamaged": 0,
+          "absent": {
+            "count": 8,
+            "asked": 8,
+            "searchedNew": 2,
+            "foundTarget": 1
+          }
+        },
+        "multiple": {
+          "goals": 14,
+          "outcomes": {
+            "hit": 6,
+            "no rename": 6,
+            "other name": 2
+          },
+          "messages": 13,
+          "exactBoards": 1,
+          "selectedTarget": 2,
+          "selectedHits": 0,
+          "offered": 14,
+          "bothNames": 13,
+          "correctHint": 6,
+          "hintFixed": 0,
+          "hintDamaged": 0,
+          "absent": {
+            "count": 6,
+            "asked": 3,
+            "searchedNew": 1,
+            "foundTarget": 4
+          }
+        }
+      },
+      "changes": {
+        "gained": [
+          "properties-056/1"
+        ],
+        "lost": [],
+        "reasons": {}
+      },
+      "short": {
+        "hit": 34,
+        "no rename": 11,
+        "no rename on target": 3,
+        "old name": 1,
+        "other name": 1
+      },
+      "main84ToSize85": {
+        "gained": [],
+        "lost": [],
+        "reasons": {}
+      },
+      "toOrder74": {
+        "size85": {
+          "gained": [
+            "properties-048/1",
+            "properties-063/1",
+            "properties-068/1",
+            "properties-079/2"
+          ],
+          "lost": [
+            "properties-046/1",
+            "properties-053/1",
+            "properties-062/1",
+            "properties-081/3",
+            "properties-085/1"
+          ],
+          "reasons": {
+            "no rename": 4,
+            "old name": 1
+          }
+        },
+        "short": {
+          "gained": [
+            "clutter-072",
+            "clutter-075",
+            "clutter-077",
+            "clutter-090",
+            "clutter-095"
+          ],
+          "lost": [
+            "clutter-063",
+            "clutter-065",
+            "clutter-068",
+            "clutter-069",
+            "clutter-081",
+            "clutter-086",
+            "clutter-087",
+            "clutter-092",
+            "clutter-096"
+          ],
+          "reasons": {
+            "no rename": 7,
+            "no rename on target": 2
+          }
+        }
+      }
+    },
+    "base77": {
+      "weights": "10cd7d0a07d752dde63abe18b0d0955411e6a68c545ea3df532046465fab8868",
+      "sourceOrder": false,
+      "off": {
+        "all": {
+          "goals": 34,
+          "outcomes": {
+            "hit": 15,
+            "no rename": 13,
+            "no rename on target": 1,
+            "old name": 2,
+            "other name": 3
+          },
+          "messages": 33,
+          "exactBoards": 12,
+          "selectedTarget": 6,
+          "selectedHits": 2,
+          "offered": 30,
+          "bothNames": 23,
+          "correctHint": 15,
+          "hintFixed": 0,
+          "hintDamaged": 0,
+          "absent": {
+            "count": 13,
+            "asked": 10,
+            "searchedNew": 3,
+            "foundTarget": 4
+          }
+        },
+        "isolated": {
+          "goals": 20,
+          "outcomes": {
+            "hit": 9,
+            "no rename": 7,
+            "old name": 1,
+            "other name": 3
+          },
+          "messages": 20,
+          "exactBoards": 9,
+          "selectedTarget": 4,
+          "selectedHits": 2,
+          "offered": 16,
+          "bothNames": 10,
+          "correctHint": 9,
+          "hintFixed": 0,
+          "hintDamaged": 0,
+          "absent": {
+            "count": 7,
+            "asked": 6,
+            "searchedNew": 1,
+            "foundTarget": 1
+          }
+        },
+        "multiple": {
+          "goals": 14,
+          "outcomes": {
+            "hit": 6,
+            "no rename": 6,
+            "no rename on target": 1,
+            "old name": 1
+          },
+          "messages": 13,
+          "exactBoards": 3,
+          "selectedTarget": 2,
+          "selectedHits": 0,
+          "offered": 14,
+          "bothNames": 13,
+          "correctHint": 6,
+          "hintFixed": 0,
+          "hintDamaged": 0,
+          "absent": {
+            "count": 6,
+            "asked": 4,
+            "searchedNew": 2,
+            "foundTarget": 3
+          }
+        }
+      },
+      "size85": {
+        "all": {
+          "goals": 34,
+          "outcomes": {
+            "hit": 17,
+            "no rename": 13,
+            "no rename on target": 1,
+            "old name": 2,
+            "other name": 1
+          },
+          "messages": 33,
+          "exactBoards": 14,
+          "selectedTarget": 6,
+          "selectedHits": 2,
+          "offered": 30,
+          "bothNames": 23,
+          "correctHint": 15,
+          "hintFixed": 2,
+          "hintDamaged": 0,
+          "absent": {
+            "count": 13,
+            "asked": 10,
+            "searchedNew": 3,
+            "foundTarget": 4
+          }
+        },
+        "isolated": {
+          "goals": 20,
+          "outcomes": {
+            "hit": 11,
+            "no rename": 7,
+            "old name": 1,
+            "other name": 1
+          },
+          "messages": 20,
+          "exactBoards": 11,
+          "selectedTarget": 4,
+          "selectedHits": 2,
+          "offered": 16,
+          "bothNames": 10,
+          "correctHint": 9,
+          "hintFixed": 2,
+          "hintDamaged": 0,
+          "absent": {
+            "count": 7,
+            "asked": 6,
+            "searchedNew": 1,
+            "foundTarget": 1
+          }
+        },
+        "multiple": {
+          "goals": 14,
+          "outcomes": {
+            "hit": 6,
+            "no rename": 6,
+            "no rename on target": 1,
+            "old name": 1
+          },
+          "messages": 13,
+          "exactBoards": 3,
+          "selectedTarget": 2,
+          "selectedHits": 0,
+          "offered": 14,
+          "bothNames": 13,
+          "correctHint": 6,
+          "hintFixed": 0,
+          "hintDamaged": 0,
+          "absent": {
+            "count": 6,
+            "asked": 4,
+            "searchedNew": 2,
+            "foundTarget": 3
+          }
+        }
+      },
+      "changes": {
+        "gained": [
+          "properties-056/1",
+          "properties-058/1"
+        ],
+        "lost": [],
+        "reasons": {}
+      },
+      "short": {
+        "hit": 26,
+        "no rename": 20,
+        "no rename on target": 2,
+        "other name": 2
+      },
+      "toOrder74": {
+        "size85": {
+          "gained": [
+            "properties-048/1",
+            "properties-063/1",
+            "properties-068/1",
+            "properties-068/2"
+          ],
+          "lost": [
+            "properties-046/1",
+            "properties-047/1",
+            "properties-053/1",
+            "properties-062/1",
+            "properties-081/3",
+            "properties-085/1"
+          ],
+          "reasons": {
+            "no rename": 5,
+            "old name": 1
+          }
+        },
+        "short": {
+          "gained": [
+            "clutter-051",
+            "clutter-055",
+            "clutter-059",
+            "clutter-067",
+            "clutter-072",
+            "clutter-075",
+            "clutter-077",
+            "clutter-079",
+            "clutter-084",
+            "clutter-090"
+          ],
+          "lost": [
+            "clutter-065",
+            "clutter-068",
+            "clutter-069",
+            "clutter-081",
+            "clutter-087",
+            "clutter-092"
+          ],
+          "reasons": {
+            "no rename": 5,
+            "no rename on target": 1
+          }
+        }
+      }
+    },
+    "reading77": {
+      "weights": "cf7f2934133d4f9d4e63af6d9e9ad7423f0a24d86a0d4f1b134968140ad3a403",
+      "sourceOrder": true,
+      "off": {
+        "all": {
+          "goals": 34,
+          "outcomes": {
+            "hit": 10,
+            "no rename": 17,
+            "old name": 2,
+            "other name": 5
+          },
+          "messages": 33,
+          "exactBoards": 8,
+          "selectedTarget": 6,
+          "selectedHits": 0,
+          "offered": 32,
+          "bothNames": 25,
+          "correctHint": 10,
+          "hintFixed": 0,
+          "hintDamaged": 0,
+          "absent": {
+            "count": 17,
+            "asked": 12,
+            "searchedNew": 4,
+            "foundTarget": 6
+          }
+        },
+        "isolated": {
+          "goals": 20,
+          "outcomes": {
+            "hit": 7,
+            "no rename": 10,
+            "other name": 3
+          },
+          "messages": 20,
+          "exactBoards": 7,
+          "selectedTarget": 4,
+          "selectedHits": 0,
+          "offered": 18,
+          "bothNames": 12,
+          "correctHint": 7,
+          "hintFixed": 0,
+          "hintDamaged": 0,
+          "absent": {
+            "count": 10,
+            "asked": 7,
+            "searchedNew": 3,
+            "foundTarget": 3
+          }
+        },
+        "multiple": {
+          "goals": 14,
+          "outcomes": {
+            "hit": 3,
+            "no rename": 7,
+            "old name": 2,
+            "other name": 2
+          },
+          "messages": 13,
+          "exactBoards": 1,
+          "selectedTarget": 2,
+          "selectedHits": 0,
+          "offered": 14,
+          "bothNames": 13,
+          "correctHint": 3,
+          "hintFixed": 0,
+          "hintDamaged": 0,
+          "absent": {
+            "count": 7,
+            "asked": 5,
+            "searchedNew": 1,
+            "foundTarget": 3
+          }
+        }
+      },
+      "size85": {
+        "all": {
+          "goals": 34,
+          "outcomes": {
+            "hit": 11,
+            "no rename": 17,
+            "old name": 2,
+            "other name": 4
+          },
+          "messages": 33,
+          "exactBoards": 10,
+          "selectedTarget": 6,
+          "selectedHits": 0,
+          "offered": 32,
+          "bothNames": 25,
+          "correctHint": 10,
+          "hintFixed": 1,
+          "hintDamaged": 0,
+          "absent": {
+            "count": 17,
+            "asked": 12,
+            "searchedNew": 4,
+            "foundTarget": 6
+          }
+        },
+        "isolated": {
+          "goals": 20,
+          "outcomes": {
+            "hit": 8,
+            "no rename": 10,
+            "other name": 2
+          },
+          "messages": 20,
+          "exactBoards": 8,
+          "selectedTarget": 4,
+          "selectedHits": 0,
+          "offered": 18,
+          "bothNames": 12,
+          "correctHint": 7,
+          "hintFixed": 1,
+          "hintDamaged": 0,
+          "absent": {
+            "count": 10,
+            "asked": 7,
+            "searchedNew": 3,
+            "foundTarget": 3
+          }
+        },
+        "multiple": {
+          "goals": 14,
+          "outcomes": {
+            "hit": 3,
+            "no rename": 7,
+            "old name": 2,
+            "other name": 2
+          },
+          "messages": 13,
+          "exactBoards": 2,
+          "selectedTarget": 2,
+          "selectedHits": 0,
+          "offered": 14,
+          "bothNames": 13,
+          "correctHint": 3,
+          "hintFixed": 0,
+          "hintDamaged": 0,
+          "absent": {
+            "count": 7,
+            "asked": 5,
+            "searchedNew": 1,
+            "foundTarget": 3
+          }
+        }
+      },
+      "changes": {
+        "gained": [
+          "properties-056/1"
+        ],
+        "lost": [],
+        "reasons": {}
+      },
+      "short": {
+        "hit": 23,
+        "no rename": 23,
+        "no rename on target": 2,
+        "old name": 1,
+        "other name": 1
+      },
+      "toOrder74": {
+        "size85": {
+          "gained": [
+            "properties-048/1",
+            "properties-059/1",
+            "properties-063/1",
+            "properties-068/1",
+            "properties-068/2",
+            "properties-076/2"
+          ],
+          "lost": [
+            "properties-046/1",
+            "properties-053/1"
+          ],
+          "reasons": {
+            "no rename": 1,
+            "old name": 1
+          }
+        },
+        "short": {
+          "gained": [
+            "clutter-051",
+            "clutter-055",
+            "clutter-059",
+            "clutter-067",
+            "clutter-075",
+            "clutter-077",
+            "clutter-082",
+            "clutter-084",
+            "clutter-090"
+          ],
+          "lost": [
+            "clutter-069",
+            "clutter-092"
+          ],
+          "reasons": {
+            "no rename": 2
+          }
+        }
+      }
+    },
+    "order74": {
+      "weights": "8220e1b6ab3a43d53ee602a001b4609b36d30a99a1806f6cdaef1dc7b6671048",
+      "sourceOrder": true,
+      "off": {
+        "all": {
+          "goals": 34,
+          "outcomes": {
+            "hit": 14,
+            "no rename": 14,
+            "no rename on target": 1,
+            "old name": 2,
+            "other name": 3
+          },
+          "messages": 33,
+          "exactBoards": 13,
+          "selectedTarget": 6,
+          "selectedHits": 0,
+          "offered": 32,
+          "bothNames": 25,
+          "correctHint": 14,
+          "hintFixed": 0,
+          "hintDamaged": 0,
+          "absent": {
+            "count": 14,
+            "asked": 7,
+            "searchedNew": 4,
+            "foundTarget": 4
+          }
+        },
+        "isolated": {
+          "goals": 20,
+          "outcomes": {
+            "hit": 8,
+            "no rename": 8,
+            "old name": 1,
+            "other name": 3
+          },
+          "messages": 20,
+          "exactBoards": 8,
+          "selectedTarget": 4,
+          "selectedHits": 0,
+          "offered": 18,
+          "bothNames": 12,
+          "correctHint": 8,
+          "hintFixed": 0,
+          "hintDamaged": 0,
+          "absent": {
+            "count": 8,
+            "asked": 5,
+            "searchedNew": 3,
+            "foundTarget": 1
+          }
+        },
+        "multiple": {
+          "goals": 14,
+          "outcomes": {
+            "hit": 6,
+            "no rename": 6,
+            "no rename on target": 1,
+            "old name": 1
+          },
+          "messages": 13,
+          "exactBoards": 5,
+          "selectedTarget": 2,
+          "selectedHits": 0,
+          "offered": 14,
+          "bothNames": 13,
+          "correctHint": 6,
+          "hintFixed": 0,
+          "hintDamaged": 0,
+          "absent": {
+            "count": 6,
+            "asked": 2,
+            "searchedNew": 1,
+            "foundTarget": 3
+          }
+        }
+      },
+      "size85": {
+        "all": {
+          "goals": 34,
+          "outcomes": {
+            "hit": 15,
+            "no rename": 14,
+            "no rename on target": 1,
+            "old name": 2,
+            "other name": 2
+          },
+          "messages": 33,
+          "exactBoards": 14,
+          "selectedTarget": 6,
+          "selectedHits": 0,
+          "offered": 32,
+          "bothNames": 25,
+          "correctHint": 14,
+          "hintFixed": 1,
+          "hintDamaged": 0,
+          "absent": {
+            "count": 14,
+            "asked": 7,
+            "searchedNew": 4,
+            "foundTarget": 4
+          }
+        },
+        "isolated": {
+          "goals": 20,
+          "outcomes": {
+            "hit": 9,
+            "no rename": 8,
+            "old name": 1,
+            "other name": 2
+          },
+          "messages": 20,
+          "exactBoards": 9,
+          "selectedTarget": 4,
+          "selectedHits": 0,
+          "offered": 18,
+          "bothNames": 12,
+          "correctHint": 8,
+          "hintFixed": 1,
+          "hintDamaged": 0,
+          "absent": {
+            "count": 8,
+            "asked": 5,
+            "searchedNew": 3,
+            "foundTarget": 1
+          }
+        },
+        "multiple": {
+          "goals": 14,
+          "outcomes": {
+            "hit": 6,
+            "no rename": 6,
+            "no rename on target": 1,
+            "old name": 1
+          },
+          "messages": 13,
+          "exactBoards": 5,
+          "selectedTarget": 2,
+          "selectedHits": 0,
+          "offered": 14,
+          "bothNames": 13,
+          "correctHint": 6,
+          "hintFixed": 0,
+          "hintDamaged": 0,
+          "absent": {
+            "count": 6,
+            "asked": 2,
+            "searchedNew": 1,
+            "foundTarget": 3
+          }
+        }
+      },
+      "changes": {
+        "gained": [
+          "properties-048/1"
+        ],
+        "lost": [],
+        "reasons": {}
+      },
+      "short": {
+        "hit": 30,
+        "no rename": 13,
+        "no rename on target": 4,
+        "other name": 3
+      },
+      "main84ToSize85": {
+        "gained": [],
+        "lost": [],
+        "reasons": {}
+      }
+    }
+  },
+  "ledger": {
+    "count": 540,
+    "raw": "cff2510ba993d70366c6da7e08a988507da298c86b14bdd87a949e3e46887331"
+  },
+  "sources": {
+    "wireVM-webmeet/models/common/assets/runtime.zip": "073c67869678346144c9e1ffd9c20e2dd921b75c5f49db03ff95c4bf6a8d3f90",
+    "wireVM-webmeet/models/common/training/translate.mjs": "c88d308ac56b110fcb08ac8983b3586184097eedc55e18f3004ab3a7b87c37d9",
+    "wireVM-webmeet/wireVMTools/common/parser.mjs": "de672c4b40ba342dc5d7bce90dc75334ee3528b3a59804f791a5ecf74c50a648",
+    "nlu-demo/benchmarks/webmeet/cases/context/parameters79/properties.jsonl": "f0da15baab05f51f201e9cae94fd929baec3c75328dc2fc2f44303f45b8c859f",
+    "nlu-demo/benchmarks/webmeet/cases/context/clutter/requests.jsonl": "9ca48d7ce1d48db94ae1842e7f5c8cf251303af142f4ee91dd75ec79e8b4be40",
+    "nlu-demo/benchmarks/webmeet/results/context/parameters79/prefix73/off/properties.json": "b8de837a541df262bacc9562dec70d5504191062ed00f11a5e8e62f8fb6477ad",
+    "nlu-demo/benchmarks/webmeet/results/context/parameters79/prefix73/off/properties.jsonl.gz": "47e4f00a8d3b3ecbbf2c6dd2c3bf613ba02d7f7162517d6edff4afcdf0e7c878",
+    "wireVM-webmeet/models/wireVSS/weights/candidates/mass38/wireVSS-mass38-prefix73-731.json": "2f950c7e6d8da6bff5a4f146880dbbd201ea6cdab7372f7c691b003897b396b5",
+    "nlu-demo/benchmarks/webmeet/results/context/parameters79/revisions/size85/prefix73/arrow-name-property-size/properties.json": "f29b240a04b3e733a5c089aa83ada25c586bc10500c60751fd5f4705cdb31338",
+    "nlu-demo/benchmarks/webmeet/results/context/parameters79/revisions/size85/prefix73/arrow-name-property-size/properties.jsonl.gz": "2f411616a263e28019b69aaca4d996c283c8fe72ad71b1416b0cb6ea8b29b7ac",
+    "nlu-demo/benchmarks/webmeet/results/context/parameters79/revisions/size85/prefix73/arrow-name-property-size/properties-implementation.json": "2d1b6cab8ffa4724ebba2a109f496470bbfdfc9b6275b0e9198e14a5cf032ea2",
+    "wireVM-webmeet/wireVMTools/common/wires.mjs": "4f36b8fcf5adab58333347e9ec5e88c50cb831bbd86663e805eab7cb16f32016",
+    "wireVM-webmeet/wireVMTools/common/source-order.mjs": "54e76e9942f48fd0f0ee3e01b267fafd25e84c5c45b791f965b6307a7052ee70",
+    "nlu-demo/benchmarks/webmeet/results/context/stories35/controls/wireVSS-mass38-prefix73-731/diagram.jsonl": "16ae74c79e4f6cf0a46ed81672374d42f433de23d281f00651e2fd04b19274bc",
+    "nlu-demo/benchmarks/webmeet/results/context/parameters79/revisions/main84/prefix73/name-arrow-property/properties.json": "afbc272b68c3a4f4b882ac03e6f057a5f21e712379140f82927c09de6347b1e5",
+    "nlu-demo/benchmarks/webmeet/results/context/parameters79/revisions/main84/prefix73/name-arrow-property/properties.jsonl.gz": "b6d2793111012a47015cb547348fd3d955ec4dda6bb2ccaead9b81bb74390b1c",
+    "nlu-demo/benchmarks/webmeet/results/context/parameters79/revisions/main84/prefix73/name-arrow-property/properties-implementation.json": "4c7b7c12389cb997274f424f47c5f9a028a814155a45c6b52635a187e38f2a7a",
+    "nlu-demo/benchmarks/webmeet/results/context/parameters79/base77/off/properties.json": "7e6dd81c0136d9debbe4c717e60b9a6e55bdf4d575293d13fa88cf82073f6e72",
+    "nlu-demo/benchmarks/webmeet/results/context/parameters79/base77/off/properties.jsonl.gz": "a0024dcaa5e61ec549d3746d0991280932e1b18a805193b01f2a1c4322028a9b",
+    "wireVM-webmeet/models/wireVSS/weights/candidates/mass38/wireVSS-mass38-base77-731.json": "9b83e2581731b1e32b2f9c6022e5f37d3754e644bdc44ef85cfa1b7e3f3fc587",
+    "nlu-demo/benchmarks/webmeet/results/context/parameters79/revisions/size85/base77/arrow-name-property-size/properties.json": "f776ba0f0d5d87724dfcbcd6f0cb0fd3674794bfb074669f554c0100c1ac6231",
+    "nlu-demo/benchmarks/webmeet/results/context/parameters79/revisions/size85/base77/arrow-name-property-size/properties.jsonl.gz": "8f409fce7e1ac051c3c690e8aef2c26c22f6fc18a5f3186efbe1b8048f708f7d",
+    "nlu-demo/benchmarks/webmeet/results/context/parameters79/revisions/size85/base77/arrow-name-property-size/properties-implementation.json": "6f313eb2738c1d5e4cb59c4e8693df79bbb5d43c2ca3c726c3f309112779a58f",
+    "nlu-demo/benchmarks/webmeet/results/context/stories35/controls/wireVSS-mass38-base77-731/diagram.jsonl": "50f77b7408571435fc38bfc7a24e16c8782de548ccca3443a3be9e0a4c1f8d41",
+    "nlu-demo/benchmarks/webmeet/results/context/parameters79/reading77/off/properties.json": "ae60281d22bf0b63b3c41074875e702ab3db6f517a2601ba0622f95031cddb4a",
+    "nlu-demo/benchmarks/webmeet/results/context/parameters79/reading77/off/properties.jsonl.gz": "53954d83acfb2bd577135e48514799223df1f41aa5a9dc33cf0561a05d903a18",
+    "wireVM-webmeet/models/wireVSS/weights/candidates/mass38/wireVSS-mass38-reading77-731.json": "5a85cc55d9839d6900e8c496fe655c361210d93d5c9700d72c3a6b976f711731",
+    "nlu-demo/benchmarks/webmeet/results/context/parameters79/revisions/size85/reading77/arrow-name-property-size/properties.json": "414e3230136f95483ae9e1f90b37f0b07c289160f2a16225eed9254192b20e46",
+    "nlu-demo/benchmarks/webmeet/results/context/parameters79/revisions/size85/reading77/arrow-name-property-size/properties.jsonl.gz": "fa1190219b80110f1b189f8799210e10134b348ff4a527634090939372ff539f",
+    "nlu-demo/benchmarks/webmeet/results/context/parameters79/revisions/size85/reading77/arrow-name-property-size/properties-implementation.json": "721cb60752d38299fe2e042d87bc7e380c59390425e8656a11e7c0d9db4256cc",
+    "nlu-demo/benchmarks/webmeet/results/context/stories35/controls/wireVSS-mass38-reading77-731/diagram.jsonl": "d3a477288cbe671de1ed3707bdde809655f7d43d2ff355b6fbb7232c63cd0ad1",
+    "nlu-demo/benchmarks/webmeet/results/context/parameters79/order74/off/properties.json": "13bf9acab397232ea8eee97cc5067fb79a9627bbb35516b4cc172c0a6976c298",
+    "nlu-demo/benchmarks/webmeet/results/context/parameters79/order74/off/properties.jsonl.gz": "30de093a2971700aea000e1f80c8ae3d00e39b5c1b34d641f83baf427b7b955b",
+    "wireVM-webmeet/models/wireVSS/weights/candidates/mass38/wireVSS-mass38-order74-731.json": "074d582d89057fbfe9e409d251e5f11c20bd68e148c7022ecb4d861868c9eaa7",
+    "nlu-demo/benchmarks/webmeet/results/context/parameters79/revisions/size85/order74/arrow-name-property-size/properties.json": "8d4300cb47f3b51594027066e1a5e0dce50fd8ac4ac9e1f521c24e828a015101",
+    "nlu-demo/benchmarks/webmeet/results/context/parameters79/revisions/size85/order74/arrow-name-property-size/properties.jsonl.gz": "4a356933f1875b8053c4c98b645cc7d48225cdf3f1a37091a03be7eb279eab05",
+    "nlu-demo/benchmarks/webmeet/results/context/parameters79/revisions/size85/order74/arrow-name-property-size/properties-implementation.json": "c92590601cb931278e5047285230ffdef74edb41969ef0042f5f2bd77d2debb0",
+    "nlu-demo/benchmarks/webmeet/results/context/stories35/controls/wireVSS-mass38-order74-731/diagram.jsonl": "db55659189400293ecfec4febf405e4d76abc61264e49fdd1ad353550ba4cdda",
+    "nlu-demo/benchmarks/webmeet/results/context/parameters79/revisions/main84/order74/name-arrow-property/properties.json": "78bfc99b17b8067724bb7eb31b7a0eb800fe98c1296be0dd03f7be9a2bc7509a",
+    "nlu-demo/benchmarks/webmeet/results/context/parameters79/revisions/main84/order74/name-arrow-property/properties.jsonl.gz": "adb9b106f2a64f378be8f4e5fe8ce2f07e7227f8a1aada033158010ecc79951a",
+    "nlu-demo/benchmarks/webmeet/results/context/parameters79/revisions/main84/order74/name-arrow-property/properties-implementation.json": "b05735c36f0fea68adc7ff17e00ce6e5e33df5b94ae111fc57df8cb3a7dba5d8"
+  }
+}
