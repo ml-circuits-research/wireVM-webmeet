@@ -1,0 +1,29 @@
+{
+  "name": "wireVSS-transfer33-order32-733",
+  "mode": "wireVSS",
+  "params": {
+    "source": "03ec8f5edce60bf532eed57ac2836910bb2928a2bb4e2366414463ed2a404760",
+    "menu": "5918b9133db8b286962ed6fdee5557ee3858254fc746c74ecd124906d144f6a4",
+    "schedule": "1f668af5e6823dc74c7cdf3e50b9ba78c34c70e4305108dff3ddb450b05799db",
+    "inputCondition": "input1",
+    "arm": "frozen",
+    "context": "copied",
+    "corpus": "scene",
+    "seed": 733,
+    "steps": 302,
+    "lr": 0.00015,
+    "passes": 3,
+    "parentTrace": "c2bcab5941ebb45316d578276f93f1f016656f5a0dd3522215fb3dca070bab20",
+    "training": "feb3eb79d203af3c105d9ee7ce0df0c06b6a8c21fad0e7775414b201a25e569f",
+    "projectionFile": "7491fce0786db7d43f7c4d6fb09002240e7d4df8f8ce11d452aa3421883b6ee0",
+    "projectionArchive": "84fbcd339ffdf1b1b4d2441189b668bc7298287de7af9a0157dceb820955cd90",
+    "projection": "linked",
+    "contrastArchive": "23120eab5fc0d8fd2b7aac1d7b4afe5da0db7f04e37207a2f21e6224b1c430b7",
+    "continued": "1245bcd949720a545e537addd114862b3d0db64a87dfc580ad4ccb6a0ac8f1c8"
+  },
+  "source": "wireVSS-order32-scene-733",
+  "clean": "wireVSS-transfer32-expanded-linked.json",
+  "unchanged": "fde9e15a7685874b3eb3faf23456260fc488e0bdcb19dc50a19aefa5ebe196f9",
+  "argument": "a7c67188b413ea622a822a2351e83c4f6d9501eb642459512e7516de9f554277",
+  "sha256": "cecb8b02acabfade82612eaf000e1d01045f4fe94f009b4db39af9f22b92850b"
+}
