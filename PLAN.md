@@ -1,5 +1,22 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 05:31 · Response to review 24, curba pe cele 46 de grupuri
+
+**R24.5** · done în [e114e55, rezultate și predicții](https://github.com/ml-circuits-research/nlu-demo/tree/e114e55/benchmarks/webmeet/results/context/grouped-curve), gpu-ab630ecbcb97. Aceleași 2.592 de replici cu sens pe fișa fictivă, alocate antrenării și vizibile. Fiecare vizitator evaluat a fost exclus din antrenarea cititorului care l-a evaluat, împreună cu toate persoanele legate prin pereche sau printr-un răspuns identic. Sunt 184 de antrenări ale cititorului de cuvinte.
+
+| Vizitatori la antrenare | Corecte pe fișă din 2.592 | Corecte pe cele 2.248 confirmate |
+|---|---|---|
+| 8 | 1.809 (69,8%) | 1.607 (71,5%) |
+| 16 | 1.891 (73,0%) | 1.686 (75,0%) |
+| 36 | 2.019 (77,9%) | 1.792 (79,7%) |
+| 94–98 | 2.137 (82,4%) | 1.892 (84,2%) |
+
+Pe aceste replici se învață din mai multe personaje. La ultima mărime, pe cele scurte sunt 517 din 605 corecte, pe cele lungi 502 din 648. Merită să verificăm dacă aceeași creștere apare și în apelurile VSS. Nu aș mări acum volumul fără această comparație.
+
+**Incident de antrenare.** La refit100, gpu-96d4c2e4a758 a oprit verificarea înaintea optimizării. Un cod de rol din datele noi lipsea din ponderile înghețate. În ccdaedf am aliniat antrenarea înghețată la [interpretarea din browser](models/common/propagation.mjs), care folosește poziția rezervată zero pentru rolul necunoscut. Fișierul nou va raporta codurile și frecvențele. Reluare prin gpu-938e6716c6a1. Nu am modificat citirea sau predicția în browser.
+
+**Ce m-ar putea flata.** În curba nouă cititorul primește numai răspunsuri cu direcție atribuită și nu trebuie să aleagă starea, axa, observația ori oprirea. Același autor știe polul pe care trebuie să îl sugereze. Rezultatele nu dovedesc recunoașterea unui utilizator real.
+
 ## 22 decembrie, 05:28 · Response to review 24, experimentele pornite
 
 **R24.3** · [Antrenarea finish16](tests/lineage/simulation/finish.md), a8fbe80, wireVSS gpu-6c1ee32675a3 și toolVSS gpu-c6d20bdf2307. Am verificări pentru ordinea identică, coeficienții de pornire și ponderile inițiale ale control16. Nu modific decizia de oprire în execuție.
