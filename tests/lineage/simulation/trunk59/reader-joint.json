@@ -1,0 +1,1265 @@
+{
+  "counts": {
+    "profile": {
+      "rows": 35,
+      "readable": 13,
+      "confirmed": 13
+    },
+    "diagram": {
+      "rows": 131,
+      "readable": 100,
+      "confirmed": 74
+    }
+  },
+  "hash": "9ac3b9bb2773cc1dd5047cc9a327e8661b3480455fac4f201ff647cead277a50",
+  "audit": [
+    {
+      "source": "neutral",
+      "group": "profile",
+      "id": "answer48-neutral.risk-3",
+      "reading": true,
+      "input": "d5f98328bc245536814235d3823fa2ea21c4ca2c56a84bfda4180adaf7995d4e",
+      "accepted": true
+    },
+    {
+      "source": "neutral",
+      "group": "profile",
+      "id": "answer48-neutral.order-8",
+      "reading": true,
+      "input": "33045aaaccc576998bc5821bc1b7b18a23c0abb4c04a15ec84166ddf1326900a",
+      "accepted": true
+    },
+    {
+      "source": "neutral",
+      "group": "profile",
+      "id": "answer48-neutral.creative-5",
+      "reading": false
+    },
+    {
+      "source": "neutral",
+      "group": "profile",
+      "id": "answer48-neutral.money-3",
+      "reading": false
+    },
+    {
+      "source": "neutral",
+      "group": "profile",
+      "id": "answer48-neutral.sales-8",
+      "reading": true,
+      "input": "9d68d0a17182a349acdd3674919693ee7b7838b29f07821f8644954411cc4ac0",
+      "accepted": true
+    },
+    {
+      "source": "neutral",
+      "group": "profile",
+      "id": "answer48-neutral.experiment-3",
+      "reading": true,
+      "input": "69d05b9ac3e7b54a02c6ec27340916e001fa89af43358d1416c60bdbd5463fc8",
+      "accepted": true
+    },
+    {
+      "source": "refusal",
+      "group": "profile",
+      "id": "answer48-refusal.execute-2",
+      "reading": false
+    },
+    {
+      "source": "infer",
+      "group": "profile",
+      "id": "answer48-infer.helping.3-6",
+      "reading": false
+    },
+    {
+      "source": "infer",
+      "group": "profile",
+      "id": "answer48-infer.reasoning.1-6",
+      "reading": false
+    },
+    {
+      "source": "infer",
+      "group": "profile",
+      "id": "answer48-infer.mediate.2-5",
+      "reading": false
+    },
+    {
+      "source": "infer",
+      "group": "profile",
+      "id": "answer48-infer.operations.2-9",
+      "reading": false
+    },
+    {
+      "source": "infer",
+      "group": "profile",
+      "id": "answer48-infer.marketing.2-9",
+      "reading": false
+    },
+    {
+      "source": "infer",
+      "group": "profile",
+      "id": "answer48-infer.security.5-2",
+      "reading": false
+    },
+    {
+      "source": "infer",
+      "group": "profile",
+      "id": "answer48-infer.nature.3-4",
+      "reading": true,
+      "input": "e9ee01f85e128a0ed226450653ea812b801cd1621fbc279272e984ec443d5a4d",
+      "accepted": true
+    },
+    {
+      "source": "infer",
+      "group": "profile",
+      "id": "answer48-infer.media.4-5",
+      "reading": false
+    },
+    {
+      "source": "infer",
+      "group": "profile",
+      "id": "answer48-infer.practical.1-5",
+      "reading": false
+    },
+    {
+      "source": "infer",
+      "group": "profile",
+      "id": "answer48-infer.inquiry.1-1",
+      "reading": true,
+      "input": "39421e86a2c7129d3db7584ec425d126b152cdd3f581f84e932359b94e84a52b",
+      "accepted": true
+    },
+    {
+      "source": "infer",
+      "group": "profile",
+      "id": "answer48-infer.resource.3-2",
+      "reading": false
+    },
+    {
+      "source": "infer",
+      "group": "profile",
+      "id": "answer48-infer.money.2-2",
+      "reading": false
+    },
+    {
+      "source": "infer",
+      "group": "profile",
+      "id": "answer48-infer.nature.2-3",
+      "reading": true,
+      "input": "d544387fb91c2699a9c1732ff342238b02c7b204b7622f0a327a1f4450e974db",
+      "accepted": true
+    },
+    {
+      "source": "infer",
+      "group": "profile",
+      "id": "answer48-infer.reading.4-4",
+      "reading": true,
+      "input": "6c7ab7f163eda3feaa7699661ffa57a1a5531272b868724c9d9cb6b6b7ed4988",
+      "accepted": true
+    },
+    {
+      "source": "infer",
+      "group": "profile",
+      "id": "answer48-infer.achievement.4-2",
+      "reading": true,
+      "input": "3788638deb938eb53f981621ab3babe730c58baf6cdc3113bfaa4605f89b4c81",
+      "accepted": true
+    },
+    {
+      "source": "infer",
+      "group": "profile",
+      "id": "answer48-infer.social.1-5",
+      "reading": false
+    },
+    {
+      "source": "infer",
+      "group": "profile",
+      "id": "answer48-infer.arts.2-2",
+      "reading": true,
+      "input": "2a95e5b606c0c9e5bbec7e081acdfca1526d48ae4a4508b3efc1f7fe34381110",
+      "accepted": true
+    },
+    {
+      "source": "infer",
+      "group": "profile",
+      "id": "answer48-infer.travel.2-5",
+      "reading": false
+    },
+    {
+      "source": "infer",
+      "group": "profile",
+      "id": "answer48-infer.languages.3-8",
+      "reading": false
+    },
+    {
+      "source": "infer",
+      "group": "profile",
+      "id": "answer48-infer.care.5-1",
+      "reading": false
+    },
+    {
+      "source": "infer",
+      "group": "profile",
+      "id": "answer48-infer.product.4-2",
+      "reading": false
+    },
+    {
+      "source": "infer",
+      "group": "profile",
+      "id": "answer48-infer.media.4-1",
+      "reading": false
+    },
+    {
+      "source": "infer",
+      "group": "profile",
+      "id": "answer48-infer.craft.2-4",
+      "reading": false
+    },
+    {
+      "source": "infer",
+      "group": "profile",
+      "id": "answer48-infer.media.1-3",
+      "reading": false
+    },
+    {
+      "source": "infer",
+      "group": "profile",
+      "id": "answer48-infer.lead.3-9",
+      "reading": true,
+      "input": "33ba5735d456c82b96db5e6a33daa7c67fd3ed6f34719a0fb3959ca88b3257b6",
+      "accepted": true
+    },
+    {
+      "source": "infer",
+      "group": "profile",
+      "id": "answer48-infer.sales.2-5",
+      "reading": true,
+      "input": "010ac043975c6d2a5a2f04564083af486807918e652b51a1f1f01517ce93e9b2",
+      "accepted": true
+    },
+    {
+      "source": "infer",
+      "group": "profile",
+      "id": "answer48-infer.social.3-0",
+      "reading": true,
+      "input": "4c0e4fa54fc7f6a6cf3e9a12db4e4ab642c4560beb287af475b607cbf3813623",
+      "accepted": true
+    },
+    {
+      "source": "infer",
+      "group": "profile",
+      "id": "answer48-infer.reasoning.3-9",
+      "reading": false
+    },
+    {
+      "source": "compound-opus.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-names-454d5cb24024b23f-1-vopus",
+      "reading": true,
+      "input": "e2846341cd6a1be114059ced045248db1a5a39d0350844b4f5742e5045c88822",
+      "accepted": true
+    },
+    {
+      "source": "compound-opus.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-names-607519c6ec167aac-1-vopus",
+      "reading": false
+    },
+    {
+      "source": "compound-opus.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-names-66ec2de320277ab3-0-vopus",
+      "reading": true,
+      "input": "6d91e03f42f2e8ddc0a729c145ba895dce64b6963acaaa71fd8ddaed67da2ea3",
+      "accepted": true
+    },
+    {
+      "source": "compound-opus.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-names-71b89480ead8dfea-0-vopus",
+      "reading": true,
+      "input": "52d1daf85931cece14c6308ce998063f7fa615df3c3cb42f65a58ce961e6f90b",
+      "accepted": false,
+      "reason": "unavailable description"
+    },
+    {
+      "source": "compound-opus.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-names-81357a1bb517b3d2-1-vopus",
+      "reading": true,
+      "input": "794bb3174068c8fdb70a1108d1c46808b90e5a6d81961cd5d56fab13c1f24558",
+      "accepted": true
+    },
+    {
+      "source": "compound-opus.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-names-f30151ebd601b69d-0-vopus",
+      "reading": true,
+      "input": "e82eaa35db24a8a358dc530f7a7f0f7efefc852b45b6f50a0d6df8b83d627b77",
+      "accepted": false,
+      "reason": "unavailable description"
+    },
+    {
+      "source": "compound45-opus.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-names-1d2f0a00a94e1680-board45-1-vopus",
+      "reading": true,
+      "input": "f2548a3c22a70185deeb73bc7e037f4d71df3662a86d614200a0b3b160be5c7c",
+      "accepted": false,
+      "reason": "unavailable description"
+    },
+    {
+      "source": "compound45-opus.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-names-3e7517429df318f2-board45-1-vopus",
+      "reading": false
+    },
+    {
+      "source": "compound45-opus.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-names-49cde371aea339d1-board45-4-vopus",
+      "reading": true,
+      "input": "f6f30cc6351650334036931ffe180909a54652363bb64729abfe6ce80fd50822",
+      "accepted": false,
+      "reason": "incorrect lookup"
+    },
+    {
+      "source": "compound45-opus.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-names-631ee62a5305b9bd-board45-0-vopus",
+      "reading": true,
+      "input": "e516b363e6a887923fa86f831880720e8db585a40ac1a02296729845278723f3",
+      "accepted": false,
+      "reason": "unavailable description"
+    },
+    {
+      "source": "compound45-opus.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-names-76fab1b762b72930-board45-3-vopus",
+      "reading": true,
+      "input": "1bb16026a771cfb38f39456306fd89ebaf06b61e6dfd7fc3f6397da8dcdfa85b",
+      "accepted": true
+    },
+    {
+      "source": "compound45-opus.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-names-7d4c212bcc76931f-board45-2-vopus",
+      "reading": true,
+      "input": "b69953a1cbd411f18ad1acb443451ab4ad8eddeb008a2ae166622bf0aa24ada5",
+      "accepted": true
+    },
+    {
+      "source": "compound45-opus.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-names-801c5bc374e4c1c2-board45-4-vopus",
+      "reading": true,
+      "input": "a4ea0ba900868adfc48799dc15263868441e5b74dd459d041a38ec07d5669a67",
+      "accepted": false,
+      "reason": "Unreachable pointer tool.draw-set.value"
+    },
+    {
+      "source": "compound45-opus.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-names-8060a627b048162f-board45-1-vopus",
+      "reading": true,
+      "input": "dd76588a4473be1601513ed51561ed1f1de8e3cfb048e61ec15a68d84a920fca",
+      "accepted": true
+    },
+    {
+      "source": "compound45-opus.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-names-b54880a4b667c75a-board45-0-vopus",
+      "reading": true,
+      "input": "b3533ebec5c9b8148a20507f842648ac2dacdd051ae490c02c3a0ef444e3647b",
+      "accepted": true
+    },
+    {
+      "source": "compound45-opus.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-names-bbfbcf81d57f69f5-board45-2-vopus",
+      "reading": true,
+      "input": "0ce7ba59883398128d043b958c2bba37e2c7218b6abfa35243ed106f5b3e4706",
+      "accepted": false,
+      "reason": "unavailable description"
+    },
+    {
+      "source": "compound45-opus.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-names-cf03a2ce0eeb460a-board45-2-vopus",
+      "reading": true,
+      "input": "2197d9c2efc94ad759dfacabd729fe39362dc7599fc384522ad8960debe98b0f",
+      "accepted": false,
+      "reason": "Unreachable pointer tool.draw-set.value"
+    },
+    {
+      "source": "compound45-opus.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-names-e2b32c1acb793be7-board45-1-vopus",
+      "reading": true,
+      "input": "a3b78db9812d6327969e669f9f5ada8468ea1c50847cc5f9169e331349537675",
+      "accepted": false,
+      "reason": "Unreachable pointer tool.draw-set.value"
+    },
+    {
+      "source": "compound45-opus.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-names-e36f30d161586687-board45-2-vopus",
+      "reading": true,
+      "input": "473233f0762636078a611af7eda4a64f9e89f4d4c3de9cac828b63eb5a6d895b",
+      "accepted": true
+    },
+    {
+      "source": "compound45-opus.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-names-f30151ebd601b69d-board45-3-vopus",
+      "reading": true,
+      "input": "d16d3a082e477f18ac595ddd86c3fbb59a349b1ccd898a6a74f82fa06c3903e3",
+      "accepted": true
+    },
+    {
+      "source": "controls-0.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-names-0354afb49fb7ec1a-3-remark-v0",
+      "reading": true,
+      "input": "7c644f0ad9d59b6ecd96afc8374438322c01c92dd1db0076923d0fceb9655c7a",
+      "accepted": true
+    },
+    {
+      "source": "controls-0.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-names-10f0982de95efd8c-0-remark-v0",
+      "reading": true,
+      "input": "02c509bfcb0fa89d6c8e9109b447fe7c7b8fb6eef28bef8f6efda0e450ed12f5",
+      "accepted": true
+    },
+    {
+      "source": "controls-0.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-names-1635645b93d16f07-0-remark-v0",
+      "reading": true,
+      "input": "0988023037f11cf92327137fdb37e314832e03682115770d1450f78d4904cd8f",
+      "accepted": true
+    },
+    {
+      "source": "controls-0.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-names-2d0cc05afcc4a1a7-3-remark-v0",
+      "reading": true,
+      "input": "1ac257f252b6aef3685babe1b30672610e24fc009921eb4792ad2459419a86e4",
+      "accepted": true
+    },
+    {
+      "source": "controls-0.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-names-2dd64ed5a08c1214-1-remark-v0",
+      "reading": true,
+      "input": "d58a379658fc80792d4b010e0b4524df531b704e76a91595c33582c158614762",
+      "accepted": true
+    },
+    {
+      "source": "controls-0.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-names-4054dfa2730df496-1-remark-v0",
+      "reading": true,
+      "input": "740e1b3f6304453d2cb9d01b2872f5c18a4743d8027b5aef92a26918c2f7f234",
+      "accepted": true
+    },
+    {
+      "source": "controls-0.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-names-4a18b7ed67420306-2-remark-v0",
+      "reading": true,
+      "input": "4bf0b79eb9054f9210a658a2ebcefe53faa9f0be5a5222aab98dfa852c17505b",
+      "accepted": true
+    },
+    {
+      "source": "controls-0.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-names-57e33647a0527449-3-remark-v0",
+      "reading": true,
+      "input": "846fa009b7dbdbe8bf52ab709a31b818e5bd76580294b7431f875058549c181a",
+      "accepted": true
+    },
+    {
+      "source": "controls-0.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-names-5ed277e1a7529287-0-remark-v0",
+      "reading": true,
+      "input": "ad5661100ae39d56b3b4fa82b193cdb19f388aa088132ab581dc0cf938921ad3",
+      "accepted": true
+    },
+    {
+      "source": "controls-0.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-names-617ca33c73e88df6-1-remark-v0",
+      "reading": true,
+      "input": "521c0f4dd92e8a96eee850428aa9d86af2767bfac885c82d1beeaf827f39f894",
+      "accepted": true
+    },
+    {
+      "source": "controls-0.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-names-848f30dd2cd607f0-2-remark-v0",
+      "reading": true,
+      "input": "684da19152eb09119dc399f4c0d3dbb92365b64d386614f937f9419daf9d6c50",
+      "accepted": true
+    },
+    {
+      "source": "controls-0.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-names-95abd083f0aa8179-0-remark-v0",
+      "reading": true,
+      "input": "ac697218bcdc3418b8dd9ccb2e693df9995f609f0962a29ad7275c4a224c1467",
+      "accepted": true
+    },
+    {
+      "source": "controls-0.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-names-96412ae8c64bb1f6-3-remark-v0",
+      "reading": true,
+      "input": "e0bb64165f4160e3d8277a1e13c7dfb3f5d04527d19675e2434ce22a56e936f1",
+      "accepted": true
+    },
+    {
+      "source": "controls-0.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-names-9d543d3123f5b68c-2-remark-v0",
+      "reading": true,
+      "input": "88f84585b1cc50084f5844b677cd2540e4cf412f726cf52f2d9e698d00a2eb18",
+      "accepted": true
+    },
+    {
+      "source": "controls-0.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-names-a0cb3d909850278c-0-remark-v0",
+      "reading": true,
+      "input": "cd9f54799c3be2d2ab3203520b18d73d76bc530a55d9036dd5bf55667c1dd39f",
+      "accepted": true
+    },
+    {
+      "source": "controls-0.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-names-a9cf4a2cbc501fb2-2-remark-v0",
+      "reading": true,
+      "input": "8915999e12ae5a2d264a468434b79cdcca2c5ec9db5a0fd3d8ac6e9c6423a6d8",
+      "accepted": true
+    },
+    {
+      "source": "controls-0.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-names-ad96b2b98628f808-1-remark-v0",
+      "reading": true,
+      "input": "de2f3f9b0d448820a037fe4cbe360c1b66c07569ca84482c6eae5841473122a7",
+      "accepted": true
+    },
+    {
+      "source": "controls-0.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-names-bea65eb3ff72f15d-2-remark-v0",
+      "reading": true,
+      "input": "aa915a6bfa6d253bd537ff91c792c0225b1582808cc36bfbeab34d5e50605c53",
+      "accepted": true
+    },
+    {
+      "source": "controls-0.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-names-c9713e55f2f2b0a8-0-remark-v0",
+      "reading": true,
+      "input": "42088df8698a51b8619e201d808715b7706438388cb4455ab23ec041b755308c",
+      "accepted": true
+    },
+    {
+      "source": "controls-0.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-names-d1f5843887f66e93-1-remark-v0",
+      "reading": true,
+      "input": "ecfac99d4bd8667f055941f47ea51234a3e328ed55848c54b73cf2d5fd757edb",
+      "accepted": true
+    },
+    {
+      "source": "controls-0.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-names-d1f7fb4ff7733bd2-2-remark-v0",
+      "reading": true,
+      "input": "74adc66fa95a5ab85be1b173e551b7c2022892f752750660ad1086d3277d9e31",
+      "accepted": true
+    },
+    {
+      "source": "controls-0.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-names-d1f7fb4ff7733bd2-3-remark-v0",
+      "reading": true,
+      "input": "2850b3d2d17d3ebb3ce99a3bec8920c035f2d98ddd7dff9de151b1744343c6e6",
+      "accepted": true
+    },
+    {
+      "source": "controls-0.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-names-e0995deaa12a95ac-3-remark-v0",
+      "reading": true,
+      "input": "85bebebdddf1ba90cb7edc65a8e26d014658c505b7042da270717b134de0ac7d",
+      "accepted": true
+    },
+    {
+      "source": "controls-0.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-names-f1cba09878525c4b-0-remark-v0",
+      "reading": true,
+      "input": "b35aeb35e29c7f6f71a21952e92f225fe49b3d20a39e4869dadf45778c91040e",
+      "accepted": true
+    },
+    {
+      "source": "controls-0.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-names-f29e2eeb6247b393-3-remark-v0",
+      "reading": true,
+      "input": "6b6f7acdfd67262a936993da7648e5540805ab96af1165fd3ae90cf585d132b0",
+      "accepted": true
+    },
+    {
+      "source": "controls-0.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-names-f64c75f06b32410a-0-remark-v0",
+      "reading": true,
+      "input": "58116ef1a2f63d4276d1dabcf0683ff4c36d7ea0cb64fd891fb303a238083b10",
+      "accepted": true
+    },
+    {
+      "source": "controls-0.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-names-f79d751e0f9df019-0-remark-v0",
+      "reading": true,
+      "input": "1333d7379fcc8ecd1b4086fc12d42a7074243ef6c5fb3c15e5927d3bc5234b19",
+      "accepted": true
+    },
+    {
+      "source": "controls-0.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-names-fb788be435200b78-1-remark-v0",
+      "reading": true,
+      "input": "9a6540f2d47e28452dda03492850c611f6ced969ba57686fc1c366187ee0eb93",
+      "accepted": true
+    },
+    {
+      "source": "controls-0.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-names-fd73065e3d831228-2-remark-v0",
+      "reading": true,
+      "input": "ae7a8d288497db879673ce463aacb419e011a03dfb21833b30d4f12c8234d14f",
+      "accepted": true
+    },
+    {
+      "source": "controls45-opus.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-names-20e5167844a60891-0-inspect-vopus",
+      "reading": false
+    },
+    {
+      "source": "controls45-opus.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-names-2a37b9c075bd854c-1-remark-vopus",
+      "reading": true,
+      "input": "152c27c4e345df4ecd4c0751cf68abb2b9fcaca1a2f5d5e9caa8c11ca189d853",
+      "accepted": true
+    },
+    {
+      "source": "controls45-opus.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-names-3bd38d2f360e56f0-3-remark-vopus",
+      "reading": false
+    },
+    {
+      "source": "controls45-opus.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-names-5b5994e8bac7c82a-2-remark-vopus",
+      "reading": true,
+      "input": "0aaa0d457f378d55b20f4fd4e494b45a34a243e29228fec371bef5760d21d82c",
+      "accepted": true
+    },
+    {
+      "source": "controls45-opus.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-names-b2b91e5cedf2a13e-0-inspect-vopus",
+      "reading": false
+    },
+    {
+      "source": "controls45-opus.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-names-e3a9e05c5d1cd522-3-inspect-vopus",
+      "reading": false
+    },
+    {
+      "source": "neighbours-0-1-2-3-4.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-neighbour-2064116bbe0c96c0-0-v4",
+      "reading": false
+    },
+    {
+      "source": "neighbours-0-1-2-3-4.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-neighbour-6b9bbb92ccf63f54-0-v4",
+      "reading": false
+    },
+    {
+      "source": "neighbours-0-1-2-3-4.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-neighbour-70ffe89b07fa419e-0-v3",
+      "reading": false
+    },
+    {
+      "source": "neighbours-0-1-2-3-4.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-neighbour-c1e94477d256ae49-0-v2",
+      "reading": false
+    },
+    {
+      "source": "neighbours-0-1-2-3-4.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-neighbour-e3a85b00202aa86d-1-v2",
+      "reading": false
+    },
+    {
+      "source": "neighbours45-agent45.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-neighbour-00d2846905f2586a-0-w4-vagent45",
+      "reading": true,
+      "input": "4a667ad00e3a28fd7c5696a7a1b55659ce0b20297724a3e77287500b2ce51ec4",
+      "accepted": true
+    },
+    {
+      "source": "neighbours45-opus.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-neighbour-0101d46e8af9648c-0-w1-vopus",
+      "reading": true,
+      "input": "216c93fb04370b382ae3ba6c1361b74c93d26ae450d896722dd50350cd40543d",
+      "accepted": true
+    },
+    {
+      "source": "neighbours45-opus.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-neighbour-0a2fa75d23891256-0-w3-vopus",
+      "reading": true,
+      "input": "ddca5d166ad48578b5c50a2cf4b9c969a951a1a74bdf4fe9dca4f6c8e833df55",
+      "accepted": true
+    },
+    {
+      "source": "neighbours45-opus.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-neighbour-0c489682496071a1-1-w0-vopus",
+      "reading": true,
+      "input": "1ce1f565d2671b588321cb551b095128da68909dc518d1d068d18dae8da52da9",
+      "accepted": true
+    },
+    {
+      "source": "neighbours45-opus.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-neighbour-1732c0b141d42814-1-w4-vopus",
+      "reading": true,
+      "input": "5badbaf0ab51d8ae95b4758efa5ae742484a111eaff423c254c63485b8c5d486",
+      "accepted": true
+    },
+    {
+      "source": "neighbours45-opus.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-neighbour-20796e8bcdcc1571-0-w0-vopus",
+      "reading": true,
+      "input": "3b09d9a945345a00655bbcde3b6aefd18f2d0daa13b87210f367724fb612c7a9",
+      "accepted": true
+    },
+    {
+      "source": "neighbours45-opus.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-neighbour-20796e8bcdcc1571-0-w3-vopus",
+      "reading": true,
+      "input": "f29afca75df20d3e34c3ff4c0125a9a92995d9141ce25057048a525c080a9a13",
+      "accepted": true
+    },
+    {
+      "source": "neighbours45-opus.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-neighbour-20796e8bcdcc1571-1-w1-vopus",
+      "reading": false
+    },
+    {
+      "source": "neighbours45-opus.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-neighbour-236b9941732309b1-0-w3-vopus",
+      "reading": true,
+      "input": "525a57ad51d08e814bdf8b95d06fe1b59d8ed149915c8d2a608db43fed30b97a",
+      "accepted": true
+    },
+    {
+      "source": "neighbours45-opus.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-neighbour-24d41d718c76bc19-1-w2-vopus",
+      "reading": true,
+      "input": "d2e01ec106b3f75906004e48955af68eb10b8b60d5bafc6124018c84476412d1",
+      "accepted": true
+    },
+    {
+      "source": "neighbours45-opus.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-neighbour-27dd98e2a72646ee-0-w1-vopus",
+      "reading": false
+    },
+    {
+      "source": "neighbours45-opus.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-neighbour-27dd98e2a72646ee-1-w2-vopus",
+      "reading": true,
+      "input": "4b8634981f9a4f77a889186810cde98e8814f5ff5b253000a4acfa46a8511cf7",
+      "accepted": true
+    },
+    {
+      "source": "neighbours45-opus.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-neighbour-2872121338151b52-0-w4-vopus",
+      "reading": true,
+      "input": "4fa07736d354cf8a9f7e794cabf73f8a114b89cd1484b7d055e76e81a54c1b05",
+      "accepted": true
+    },
+    {
+      "source": "neighbours45-opus.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-neighbour-29a900376e619cb7-0-w0-vopus",
+      "reading": true,
+      "input": "63677b8e01f7045f009a54b22935e12a00c1a2acdd7303c062f043e55a501c30",
+      "accepted": false,
+      "reason": "Unreachable pointer tool.draw-set.value"
+    },
+    {
+      "source": "neighbours45-opus.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-neighbour-2b42cd3af8bc77fa-0-w1-vopus",
+      "reading": true,
+      "input": "a851e0675830f45db83e48230445f9697995c171a15e8b755212dfa92fe05cd1",
+      "accepted": true
+    },
+    {
+      "source": "neighbours45-opus.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-neighbour-2b42cd3af8bc77fa-1-w1-vopus",
+      "reading": true,
+      "input": "77f0350dc7bf51b3bdf14f43f352720a586b1cc2a6ccd78da6467e19e944fb1f",
+      "accepted": false,
+      "reason": "Unreachable pointer tool.draw-set.value"
+    },
+    {
+      "source": "neighbours45-opus.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-neighbour-358c1ee18723cf22-0-w1-vopus",
+      "reading": true,
+      "input": "be1579c34102499860d94f391ae2007ba225ebdaa8d3b8e682dade37aca6961d",
+      "accepted": false,
+      "reason": "unavailable description"
+    },
+    {
+      "source": "neighbours45-opus.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-neighbour-358c1ee18723cf22-0-w4-vopus",
+      "reading": true,
+      "input": "d1f0dfee1ab0ce296d77659b1e404b271a624c5c978dcd973153e4773d499b03",
+      "accepted": false,
+      "reason": "unavailable description"
+    },
+    {
+      "source": "neighbours45-opus.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-neighbour-35cbc791533b61f1-0-w3-vopus",
+      "reading": false
+    },
+    {
+      "source": "neighbours45-opus.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-neighbour-35cbc791533b61f1-1-w1-vopus",
+      "reading": false
+    },
+    {
+      "source": "neighbours45-opus.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-neighbour-3c9f0f75287a22c4-1-w4-vopus",
+      "reading": true,
+      "input": "f0c7315c461176ff03f2b6f2351b372ee12d69b2f3d1cee73e949620e1163f3a",
+      "accepted": true
+    },
+    {
+      "source": "neighbours45-opus.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-neighbour-48c0f263d5c90be6-1-w0-vopus",
+      "reading": true,
+      "input": "b6f8ff1d66511bf4a924927d40775d3499df2779ced07a54df9943d4d3479006",
+      "accepted": true
+    },
+    {
+      "source": "neighbours45-opus.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-neighbour-4e314e988089fdc4-0-w4-vopus",
+      "reading": false
+    },
+    {
+      "source": "neighbours45-opus.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-neighbour-506bea86212a659a-1-w0-vopus",
+      "reading": true,
+      "input": "16c07b903cc84aa46659b897020195f02e1b83d03db931af5f7d0bbd373ddd8e",
+      "accepted": true
+    },
+    {
+      "source": "neighbours45-opus.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-neighbour-5d38b9d970e2f5e7-0-w2-vopus",
+      "reading": true,
+      "input": "904f0a19c942966c16427f82e33b39477732aeeab79b37f33fdbec97b9ca5ba7",
+      "accepted": true
+    },
+    {
+      "source": "neighbours45-opus.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-neighbour-5f5553e6e070f257-1-w4-vopus",
+      "reading": false
+    },
+    {
+      "source": "neighbours45-opus.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-neighbour-6fee36be326114b1-0-w0-vopus",
+      "reading": true,
+      "input": "2d65c5bf0e4edc986c07afec04a7ac910b6430f322d2edb95d6ba65b97dda666",
+      "accepted": true
+    },
+    {
+      "source": "neighbours45-opus.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-neighbour-6fee36be326114b1-0-w3-vopus",
+      "reading": true,
+      "input": "f7dfb7181a955a96933843c274feecbc1908e858e781a8e161e1b22ff7454cd9",
+      "accepted": true
+    },
+    {
+      "source": "neighbours45-opus.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-neighbour-706d4854a0c7a3fd-1-w4-vopus",
+      "reading": false
+    },
+    {
+      "source": "neighbours45-opus.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-neighbour-71680ef8a355875d-1-w3-vopus",
+      "reading": true,
+      "input": "f2167688373aaa7b7086ece66f55e72ead2b6031cb6ada58e3c0be655edc51d2",
+      "accepted": false,
+      "reason": "unavailable description"
+    },
+    {
+      "source": "neighbours45-opus.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-neighbour-71b474c2d8f9dc0e-0-w0-vopus",
+      "reading": true,
+      "input": "dfa904de30c30aa2a59e591bb31f0d2b2cac2879599f5d94342c574273bd658a",
+      "accepted": false,
+      "reason": "Unreachable pointer tool.draw-set.value"
+    },
+    {
+      "source": "neighbours45-opus.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-neighbour-76a7fe057e4e63ce-0-w1-vopus",
+      "reading": true,
+      "input": "71de7bb2855acc9ba4f505a9963642b972b366f43b188f93741438bcabff9b95",
+      "accepted": true
+    },
+    {
+      "source": "neighbours45-opus.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-neighbour-7863a196a9fb2b9e-0-w4-vopus",
+      "reading": true,
+      "input": "985b3dfd79da10058bc03d2b2a99b925e44e51b684167289edc45b62f121689d",
+      "accepted": false,
+      "reason": "unavailable description"
+    },
+    {
+      "source": "neighbours45-opus.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-neighbour-7f31212589c90c47-1-w4-vopus",
+      "reading": true,
+      "input": "7f31cbe9c8d0d9aa7a3afc65ae6db60860e9306617e5c958b60319a0e6725601",
+      "accepted": true
+    },
+    {
+      "source": "neighbours45-opus.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-neighbour-818a4778dbad5bb0-1-w3-vopus",
+      "reading": true,
+      "input": "c73f2e4febf41e5482fba594dc41e532b1c94113ed7973217e01ec9d082d7f08",
+      "accepted": true
+    },
+    {
+      "source": "neighbours45-opus.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-neighbour-85ec32aa9e1bf85f-0-w3-vopus",
+      "reading": true,
+      "input": "9913f43d14af3b762ebdadae865d920b5f551ae7b0cea585258dc97dc68b6483",
+      "accepted": false,
+      "reason": "Unreachable pointer tool.draw-set.value"
+    },
+    {
+      "source": "neighbours45-opus.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-neighbour-89fb8f6f7714abe5-0-w2-vopus",
+      "reading": true,
+      "input": "cbfd5daa7e03effc9071c92c55775b5972d110e8019262d6e608c2d09ed73b6e",
+      "accepted": true
+    },
+    {
+      "source": "neighbours45-opus.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-neighbour-a06706c29659fb90-0-w1-vopus",
+      "reading": true,
+      "input": "a2e692eff288e40b79fbe5b8b728d9d4e68a56806f967ab34158ee9ee210d0bf",
+      "accepted": true
+    },
+    {
+      "source": "neighbours45-opus.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-neighbour-a06706c29659fb90-1-w2-vopus",
+      "reading": true,
+      "input": "1a94b676432ba8307d649aad8b21b882e752d026d400ec46abdd4a5126cc4385",
+      "accepted": true
+    },
+    {
+      "source": "neighbours45-opus.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-neighbour-a897c85631233713-0-w3-vopus",
+      "reading": true,
+      "input": "2c91d546af0e2dfe677924f6fc4005df9d59ec51a20d2389ea6298502511bc32",
+      "accepted": true
+    },
+    {
+      "source": "neighbours45-opus.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-neighbour-ab2b2064f842846b-0-w2-vopus",
+      "reading": false
+    },
+    {
+      "source": "neighbours45-opus.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-neighbour-ab2b2064f842846b-1-w0-vopus",
+      "reading": false
+    },
+    {
+      "source": "neighbours45-opus.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-neighbour-ab2b2064f842846b-1-w1-vopus",
+      "reading": false
+    },
+    {
+      "source": "neighbours45-opus.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-neighbour-ab2b2064f842846b-1-w3-vopus",
+      "reading": false
+    },
+    {
+      "source": "neighbours45-opus.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-neighbour-ab2b2064f842846b-1-w4-vopus",
+      "reading": false
+    },
+    {
+      "source": "neighbours45-opus.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-neighbour-b645eca85fd89c1b-1-w4-vopus",
+      "reading": true,
+      "input": "f9e6bc0b946429e4d4e24177493fd8d649abc14747210b65d07ce7f38149f3c3",
+      "accepted": true
+    },
+    {
+      "source": "neighbours45-opus.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-neighbour-b6a0f310163cc4cb-0-w1-vopus",
+      "reading": true,
+      "input": "4e1928463c3cc6954a44da633d48c29c009df8f5da347fb7a174f9e75333483b",
+      "accepted": false,
+      "reason": "unavailable description"
+    },
+    {
+      "source": "neighbours45-opus.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-neighbour-b6a0f310163cc4cb-0-w4-vopus",
+      "reading": true,
+      "input": "2fad4d08d9ffe6dc28d826149c0070e6331fe24ad8eda8bcd9b48834fd96563d",
+      "accepted": false,
+      "reason": "unavailable description"
+    },
+    {
+      "source": "neighbours45-opus.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-neighbour-b86d024c53e8e229-0-w3-vopus",
+      "reading": true,
+      "input": "ec91d6fb7ea210ac8c9c4558fb5deebb5d28e5602e7f38a76e207e4570c914a6",
+      "accepted": true
+    },
+    {
+      "source": "neighbours45-opus.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-neighbour-c0d097e3560dc01b-1-w4-vopus",
+      "reading": false
+    },
+    {
+      "source": "neighbours45-opus.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-neighbour-c9803d417b017b65-0-w0-vopus",
+      "reading": true,
+      "input": "4348027f16367f6a2ee2570a5ad0fd84e4cae34738381686692025c9ae299cd3",
+      "accepted": true
+    },
+    {
+      "source": "neighbours45-opus.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-neighbour-cb3b5f7234d38eb9-0-w3-vopus",
+      "reading": true,
+      "input": "9b92dc47972b24d9ef45eff5ad8c01935760211c542f6ca40fb0d8e0de1d2b3d",
+      "accepted": true
+    },
+    {
+      "source": "neighbours45-opus.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-neighbour-cf05865c857e84b2-1-w1-vopus",
+      "reading": true,
+      "input": "79ac0b9818f185d15822b9ce1884d7dd1c00da548f4a015ec1140a47e262f10d",
+      "accepted": true
+    },
+    {
+      "source": "neighbours45-opus.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-neighbour-cf05865c857e84b2-1-w3-vopus",
+      "reading": true,
+      "input": "6eb02e8479639659c53add3c094719271dcf3f58d6164ed72c6213ccdddf9a1a",
+      "accepted": true
+    },
+    {
+      "source": "neighbours45-opus.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-neighbour-dcd82c91f780add6-0-w2-vopus",
+      "reading": true,
+      "input": "783a2744e894d5b5162251966c38f64c137644ce251eb34d66c27a37a5ac8cc3",
+      "accepted": false,
+      "reason": "unavailable description"
+    },
+    {
+      "source": "neighbours45-opus.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-neighbour-e7889b4ba5a3991b-0-w4-vopus",
+      "reading": true,
+      "input": "52c45d71aeb919aab8aa69402240f05f3363f258e4605c4308e08e7b7ba60198",
+      "accepted": false,
+      "reason": "Unreachable pointer tool.draw-set.value"
+    },
+    {
+      "source": "neighbours45-opus.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-neighbour-e843f586372d919e-0-w1-vopus",
+      "reading": true,
+      "input": "06f17a2f48ba05add77ea9b6b24de0b21bb7691793265056936a5dec12233de4",
+      "accepted": false,
+      "reason": "Unreachable pointer tool.draw-set.value"
+    },
+    {
+      "source": "neighbours45-opus.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-neighbour-eb03cd1eac37e50c-0-w1-vopus",
+      "reading": false
+    },
+    {
+      "source": "neighbours45-opus.jsonl.gz",
+      "group": "diagram",
+      "id": "lookup41-neighbour-f66dc3e104f0882a-1-w0-vopus",
+      "reading": true,
+      "input": "02ccbf32a7f641c2e1382d87a14ab2796f581a760d707ecb5b4f91c72945dbd5",
+      "accepted": true
+    },
+    {
+      "source": "relative-0-1.jsonl.gz",
+      "group": "diagram",
+      "id": "relative41-cfaa412b5115107c-7-v1",
+      "reading": false
+    },
+    {
+      "source": "relative-opus.jsonl.gz",
+      "group": "diagram",
+      "id": "relative41-048eb4f22d94511d-11-vopus",
+      "reading": true,
+      "input": "3891240fe5df58249f4f317695e312b78c6f5447b212a69e6a9943a840238632",
+      "accepted": true
+    },
+    {
+      "source": "relative-opus.jsonl.gz",
+      "group": "diagram",
+      "id": "relative41-3624d1e241824d5b-8-vopus",
+      "reading": false
+    },
+    {
+      "source": "relative-opus.jsonl.gz",
+      "group": "diagram",
+      "id": "relative41-63f2e7019c348369-3-vopus",
+      "reading": false
+    },
+    {
+      "source": "relative-opus.jsonl.gz",
+      "group": "diagram",
+      "id": "relative41-c06950c86f71b87e-3-vopus",
+      "reading": true,
+      "input": "390b36ecfc2791a038cf91e8cd36d48b59c5c17f3fd8e3e10dda9215c63c4ec0",
+      "accepted": false,
+      "reason": "unavailable description"
+    },
+    {
+      "source": "relative45-opus.jsonl.gz",
+      "group": "diagram",
+      "id": "relative41-257f5771b5872e1b-board45-4-vopus",
+      "reading": true,
+      "input": "a1444a0d848b5b8b6ccc8d1ef458e3cfdfa96117d10d461979f98c6c9b7a6120",
+      "accepted": false,
+      "reason": "unavailable description"
+    },
+    {
+      "source": "relative45-opus.jsonl.gz",
+      "group": "diagram",
+      "id": "relative41-283945d91adc03af-board45-0-vopus",
+      "reading": false
+    },
+    {
+      "source": "relative45-opus.jsonl.gz",
+      "group": "diagram",
+      "id": "relative41-3b752b6833b2e042-board45-1-vopus",
+      "reading": true,
+      "input": "0f064c1e4dde240ebc40264a0b8f4713bcf9ffbd49d1aed70a94026ef37a87a2",
+      "accepted": false,
+      "reason": "incorrect lookup"
+    },
+    {
+      "source": "relative45-opus.jsonl.gz",
+      "group": "diagram",
+      "id": "relative41-5e5a1bbd870a50fa-board45-0-vopus",
+      "reading": false
+    },
+    {
+      "source": "relative45-opus.jsonl.gz",
+      "group": "diagram",
+      "id": "relative41-a1d679d921fec488-board45-0-vopus",
+      "reading": false
+    },
+    {
+      "source": "relative45-opus.jsonl.gz",
+      "group": "diagram",
+      "id": "relative41-e47cd469b141e45f-board45-2-vopus",
+      "reading": true,
+      "input": "94b14bbdc3f86c6ce71ee1bf950f5b19cec4400c79e134338f772d688852284b",
+      "accepted": true
+    },
+    {
+      "source": "relative45-opus.jsonl.gz",
+      "group": "diagram",
+      "id": "relative41-efe5c5c372a550aa-board45-2-vopus",
+      "reading": true,
+      "input": "0dd185519871763822ab33c40693e22ea3d91ca97e0b09b0eb3b25a7b6387ce9",
+      "accepted": false,
+      "reason": "Unreachable pointer tool.draw-set.value"
+    }
+  ]
+}
