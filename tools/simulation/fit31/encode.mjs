@@ -23,6 +23,7 @@ assert(['input1','input4','input5'].includes(condition))
 const {runtime} = await openModel('wireVSS',{weights:false,tools:process.env.WEBMEET_ACK==='1'?withAcknowledgement:undefined,observer:'typed'})
 // These older training packs predate linked nominal values. Reproduce their exact inputs.
 if(process.env.RELABEL54)runtime.host.valueProjection='nominal-v1'
+if(process.env.WEBMEET_NOMINAL_SPANS==='1')runtime.host.nominalSpans=true
 runtime.inputCondition = condition
 const active = await policy(runtime, 'frozen')
 const cfg = active.lib.config
