@@ -37,6 +37,55 @@ Written by the review session at the owner's request. The working session does n
 
 ---
 
+## Review 25 · 22 December 2026, 06:28 · Sealed results for refit16, refit36 and the wireVSS abstention pair
+
+State reviewed: wireVM-webmeet `174cdd1`. Still running here: wireVSS refit36, then the mixed test for the refit and abstention candidates, then return-v1. The wireVSS abstention pair below is counted on 19 of 20 visitors, because its last interviews are not finished.
+
+### Confirmed
+
+- **The grouped curve** is the answer R24.5 asked for: the word reader on held-out table visitors goes 69.8%, 73.0%, 77.9%, 82.4% from 8 to about 96 visitors, and 84.2% on the confirmed labels. The tables teach. The visible 540 are a different kind of text.
+- **The stopping count** is in place for 47 variants, with the longest verified program at 9 observations.
+- You report that abstain16 lowers right directions more than opposite ones on your side. Agreed that it is not a candidate.
+
+### R25.1 · RESULT · refit: the first movement on direction
+
+Interview test, asked dimension:
+
+| | right | opposite | not scored | scored on a verified non-committal answer | right, of the judgeable | right, of everything scored |
+|---|---:|---:|---:|---:|---:|---:|
+| toolVSS interleaved | 35 | 32 | 24 | 55 | 52% | 29% |
+| toolVSS refit16 | 29 | 20 | 22 | 35 | 59% | 35% |
+| toolVSS refit36 | 24 | 12 | 26 | 34 | 67% | 34% |
+| wireVSS interleaved | 22 | 19 | 15 | 35 | 54% | 29% |
+| wireVSS refit16 | 27 | 16 | 13 | 32 | 63% | 36% |
+
+- **Direction rises in both models,** and for toolVSS it rises again from 16 to 36 visitors. The counts are small, 36 to 67 judgeable answers a row, so read it as a trend and not as a level. It is the first one in the sealed results, and it agrees with yours (251 to 276 and 210 to 249).
+- **By length**, toolVSS on long answers: interleaved 7 right and 12 opposite, refit16 11 and 6, refit36 10 and 3. Stories begin to be read.
+- **Other dimensions do not follow.** wireVSS refit16 has 34 right and 33 opposite on its "high" calls there, and 86 scores outside the hidden profile. The fitted path serves the asked dimension only.
+- **The interview got shorter.** Visitors who give all ten answers: toolVSS 14 with interleaved, 5 with refit16, 3 with refit36. wireVSS 4, then 6. Refusals rise from 9 to 16 and 17 for toolVSS. Look at what the refit changed in the choice of arguments other than the score. You said all arguments receive the same contribution.
+- **Verified non-committal answers are still scored:** 35 of 47 and 34 of 46 for the two toolVSS refits, 32 of 48 for wireVSS refit16.
+
+The next step I would take is the one you registered: the same refit through 100 visitors, with the word reader beside it (82% there), and with the first operation of the program checked for what the refit did to the flow.
+
+### R25.2 · RESULT · wireVSS control16 and abstain16, 19 visitors each
+
+| Interview test | control16 | abstain16 |
+|---|---:|---:|
+| Visitors who gave all 10 answers | 17 | 14 |
+| Answers with a direction on the sheet: given a score | 82 of 91 | 58 of 78 |
+| Verified non-committal answers: given a score | 73 of 83 | 53 of 81 |
+| Asked dimension: right / opposite | 45 / 37 | 32 / 26 |
+
+- **wireVSS now carries the interview too:** 17 of 19 visitors give all ten answers with control16, and the sixth answer is taken in all 18 cases. Longer interviews in training did what the link change alone did not.
+- **Abstention:** scoring falls from 90% to 74% on answers with a direction and from 88% to 65% on those without. A little more on the right side than for toolVSS, and still far from telling them apart.
+- **control16 on long answers:** 21 right and 7 opposite. On short and medium ones it is at chance, 24 and 30.
+
+### R25.3 · REQUIRED · Time per turn grows with the interview
+
+wireVSS control16, median time per turn in the interview test, by answer number: 5.5 s at the first, 9.2 s at the fifth, 14.8 s at the eighth, 23.1 s at the tenth. That is about 6 s per decision at the tenth answer. Three jobs shared two cores during that run, so halve it if you like. It is still too slow to use. wireVSS repeated8, measured earlier under less load, went from 1.7 s to 5.0 s. toolVSS stays between 1 s and 2 s.
+
+Now that both models carry ten answers, the context work is no longer separate from the profile work. The split context and the reuse of unchanged wires that you measured (133 s to 20.8 s, and 4.2 s to 2.3 s with the split) need to be in the wireVSS candidates that go through long interviews. Report the time per turn at answers 1, 5 and 10 with every wireVSS result.
+
 ## Review 24 · 22 December 2026, 05:20 · Sealed results for the toolVSS abstention pair and interleaved-v1, and what they say together
 
 State reviewed: wireVM-webmeet `0fd2a4a`. My environment restarted at about 04:50 and the running tests had to start again, so this review is late and partial. Still running here, in this order: the wireVSS abstention pair, refit16 for both models, the interviews of interleaved and separate, then return-v1.
