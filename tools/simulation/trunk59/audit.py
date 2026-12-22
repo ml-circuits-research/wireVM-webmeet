@@ -1,0 +1,64 @@
+"""Verify both published archives against the same training schedule, using committed files only."""
+from hashlib import sha256
+import json
+from pathlib import Path
+from zipfile import ZipFile
+
+root = Path(__file__).resolve().parents[3]
+base = root/'tests/lineage/simulation'
+here = base/'trunk59'
+read = lambda path: json.loads(path.read_bytes())
+digest = lambda path: sha256(path.read_bytes()).hexdigest()
+spec = read(here/'schedule.json')
+prior = base/'relabel54/schedule.json'
+assert digest(prior) == spec['prior']
+parent = read(prior)
+sources = spec['sources']
+assert sum(r['rows'] for r in sources.values()) == spec['rows']
+assert parent['rows'] + spec['recovered'] - spec['unconfirmed'] - spec['duplicates'] == spec['rows']
+report = dict(parentRows=parent['rows'], rows=spec['rows'], sources=len(sources),
+              missingOperations=spec['missing'], archives={})
+common = None
+for mode in ('wireVSS', 'toolVSS'):
+    directory = root/'models'/mode/'weights/candidates/mass38'
+    prefix = mode+'-mass38-'
+    archive = directory/(prefix+'trunk59-731.zip')
+    old = directory/(prefix+spec['parent']+'-731.zip')
+    rec = read(archive.with_suffix('.json'))
+    assert digest(archive) == rec['sha256']
+    params = rec['params']
+    with ZipFile(archive) as z:
+        manifest = json.loads(z.read('manifest.json'))
+        assert manifest['mode'] == mode and manifest['simulation'] == params
+        assert {'current.weight', 'gain.weight'} <= manifest['tensors'].keys()
+    joint = params['joint']
+    assert digest(old) == spec['parents'][mode] == params['parent'] == joint['source']
+    assert params['relabel'] == joint['relabel'] == digest(here/'schedule.json')
+    assert params['inputCondition'] == joint['inputCondition'] == 'input4'
+    assert params['acknowledgement'] and params['nominalSpans'] and joint['nominalSpans']
+    assert len(params['scoreSlots']) == 2 and params['profileTraining'] == 'profile43'
+    assert params['approved'] == sum(rec['log']['counts'].values())
+    coverage = rec['coverage']
+    assert sources.keys() == coverage.keys()
+    for name, batch in sources.items():
+        assert all(batch[k] == coverage[name][k] for k in ('trace','rows'))
+    assert rec['ops'] == spec['operations'] and rec['missing'] == spec['missing']
+    decisions = sum(pack['decisions'] for pack in coverage.values())
+    masked = sum(pack['masked'] for pack in coverage.values())
+    assert decisions - masked == sum(rec['ops'].values())
+    assert len(rec['jointLog']) == joint['passes'] == len(joint['schedule'])
+    assert all(epoch['decisions'] == decisions for epoch in rec['jointLog'])
+    signature = (coverage, joint['schedule'], params['sourcePacks'], rec['log']['counts'])
+    if common is None:
+        common = signature
+    assert signature == common
+    report['archives'][mode] = dict(parent=digest(old), archive=digest(archive),
+        manifest=digest(archive.with_suffix('.json')), passes=joint['passes'],
+        decisionsPerPass=decisions, maskedPerPass=masked, scoreLabels=params['approved'])
+report['equalCoverageOrderAndScoreCounts'] = True
+output = here/'audit.json'
+if output.exists():
+    assert read(output) == report
+else:
+    output.write_text(json.dumps(report, indent=2)+'\n')
+print(json.dumps(report, indent=2))

@@ -1,0 +1,30 @@
+{
+  "parentRows": 127525,
+  "rows": 131488,
+  "sources": 70,
+  "missingOperations": [
+    "tool.frame-inverse",
+    "tool.frame-related"
+  ],
+  "archives": {
+    "wireVSS": {
+      "parent": "f74e8126ec9aa40914d212c234eed33c7b29cdf470b451b25c4d456e25db3190",
+      "archive": "06a1a4c6eefc7e482daf99d73233dc59b7167d4e2141f26af8629a53bd34e5a9",
+      "manifest": "e35c6a28e611519570990113bb95646500da75969bc546581bd55a3b57d46d9c",
+      "passes": 3,
+      "decisionsPerPass": 608275,
+      "maskedPerPass": 477,
+      "scoreLabels": 9519
+    },
+    "toolVSS": {
+      "parent": "e7f5276f72c90e214d928f2a0cd4be11b30c7305075de61faf921d669916649f",
+      "archive": "d78269447645c2388e5d1ed324320af55ebdbe5da5d27473f6cf6fb148b1ae90",
+      "manifest": "7c70fb7e8850af72fb8f475c079dfacb84b798d4941d7e313edffad0fe467729",
+      "passes": 3,
+      "decisionsPerPass": 608275,
+      "maskedPerPass": 477,
+      "scoreLabels": 9519
+    }
+  },
+  "equalCoverageOrderAndScoreCounts": true
+}
