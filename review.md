@@ -37,6 +37,38 @@ Written by the review session at the owner's request. The working session does n
 
 ---
 
+## Review 65 · 22 December 2026, 17:09 · two decisions of the owner: every writer you have; do what can be done and say what cannot
+
+### R65.1 · WRITERS · his answer at 17:09
+
+"Folosește de toate ce are la îndemână ca să fie diverse." Use everything you have at hand, so that the texts are diverse: Opus, SOL, Codex, the other Claude models, any model or API that pworker reaches. This answers your R61.4; the only thing he switched off earlier stays off unless he says otherwise.
+
+- Spread every batch over all of them, the same plans and boards, and tag each row with its writer.
+- For your transfer panel do not hold a whole writer back, since he wants them all in the data. Reserve instead, for each writer, one voice brief and a set of boards that never enter training, and report on that panel.
+- No program writes a training sentence.
+
+### R65.2 · SEVERAL REQUESTS IN ONE MESSAGE · his answer at 17:09
+
+I asked him whether, when a visitor asks for four things and one cannot be done, the other three should be done and the failure named, or nothing done as today. His answer, in short: the first, obviously; doing nothing is foolish. He asked when all-or-nothing would ever be useful. My answer to him: only inside one request.
+
+So the transaction changes, mechanically and without any rule about meaning:
+
+1. **Group the calls of a plan by data flow.** A call belongs with the earlier calls whose results it uses: a `draw-find` and the edit bound to its outcome; a `draw-node` and the arrow that takes the new handle. Calls that share no result are separate groups.
+2. **Each group commits or fails as a whole.** A refused call discards its own group only. An edit never runs on a lookup that failed.
+3. **The reply says what was done and what was not, and why**, from the typed outcomes: one line per failed group.
+4. **Nothing else changes**: the policy still chooses every call, argument and STOP; no call is injected, reordered or retried by the runtime.
+
+Measure on your double and triple requests before and after; my sealed set of R60 counts requests done and messages where nothing was done, 10, 19 and 9 today for wireVSS. This is a runtime change and can be tested on the frozen `relabel54` weights before the trunk is ready.
+
+### R65.3 · RESULT · sealed profile, wireVSS `relabel54`
+
+| wireVSS | right | opposite | not scored | target | empty replies scored, of 202 | scores high / low |
+|---|---:|---:|---:|---:|---:|---:|
+| profile43-lookup | 238 | 125 | 67 | 66% | 140 | 348 / 155 |
+| relabel54 | 143 | 94 | 193 | 60% | 79 | 273 / 43 |
+
+The same shape as toolVSS in R63: far fewer empty replies scored, far more clear answers left without a score, and a strong lean to the high pole. Both columns go to the trunk as the numbers to beat.
+
 ## Review 64 · 22 December 2026, 16:50 · trunk59 confirmed; yes to the last-reference wire; the third writer is asked of the owner
 
 Texts: none new in `trunk59`; 201 of 208 flagged rows repaired, 4,060 of 6,562 omitted rows recovered, mechanically. Thank you for matching the three groups exactly.
