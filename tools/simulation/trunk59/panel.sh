@@ -3,9 +3,11 @@
 set -eu
 mode=$1
 suite=$2
+stage=${3:-trunk59}
+[[ "$stage" =~ ^[a-z]+[0-9]+$ ]] || exit 2
 web=nlu-demo/benchmarks/webmeet
 scripts=$web/scripts/context
-id=$mode-mass38-trunk59-731
+id=$mode-mass38-$stage-731
 archive=wireVM-webmeet/runs/mass38/$id.zip
 out=$web/results/context/stories35/controls/$id
 test -s "$archive"
@@ -13,7 +15,7 @@ test -s "$archive"
 # Keep that release in a distinct tree as in frozen45.sh. Do not edit the fixtures.
 if [ "$suite" = diagram ] || [ "$suite" = knowledge ]; then
   root=$PWD
-  work=$(mktemp -d /dev/shm/trunk59-XXXXXXXX)
+  work=$(mktemp -d /dev/shm/$stage-XXXXXXXX)
   mkdir -p "$work/$web"
   for link in wireVM-webmeet sop-llm-dataset "$web/cases" "$web/results"; do
     ln -s "$root/$link" "$work/$link"
@@ -25,7 +27,7 @@ if [ "$suite" = diagram ] || [ "$suite" = knowledge ]; then
   export NODE_OPTIONS=--preserve-symlinks
 fi
 case "$suite" in
-  transfer|cases) node wireVM-webmeet/tools/simulation/lookup41/evaluate.mjs "$mode" trunk59 "$suite" ;;
+  transfer|cases) node wireVM-webmeet/tools/simulation/lookup41/evaluate.mjs "$mode" "$stage" "$suite" ;;
   replies) node "$scripts/mass38/replies41/run.mjs" "$archive" ;;
   diagram) node "$scripts/exchanges/panel.mjs" "$mode" "$archive" diagram "$out/diagram.jsonl" ;;
   knowledge)
