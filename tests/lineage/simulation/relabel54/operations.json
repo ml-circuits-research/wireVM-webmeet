@@ -1,0 +1,328 @@
+{
+  "toolVSS": {
+    "weights": "e7f5276f72c90e214d928f2a0cd4be11b30c7305075de61faf921d669916649f",
+    "fixtures": "e4f28023454bf5f6435527a10807325562549fa71e97ec7e54d66d4026b5c170",
+    "log": "70f4fb06a3a097a2aa121f598e80f5ca580793087cb89ddca6a46c9ce5a6752a",
+    "totals": {
+      "1": {
+        "n": 72,
+        "goals": 72,
+        "matchingOperationInstances": 54,
+        "allOperationsPresent": 54,
+        "lessThanRequested": 18,
+        "clarificationCall": 8,
+        "executorError": 4,
+        "exact": 49,
+        "allPresentWithoutPass": 5
+      },
+      "2": {
+        "n": 42,
+        "goals": 84,
+        "matchingOperationInstances": 47,
+        "allOperationsPresent": 19,
+        "lessThanRequested": 23,
+        "clarificationCall": 14,
+        "executorError": 5,
+        "exact": 10,
+        "allPresentWithoutPass": 9
+      },
+      "3": {
+        "n": 30,
+        "goals": 90,
+        "matchingOperationInstances": 56,
+        "allOperationsPresent": 10,
+        "lessThanRequested": 20,
+        "clarificationCall": 9,
+        "executorError": 7,
+        "exact": 0,
+        "allPresentWithoutPass": 10
+      }
+    },
+    "kinds": {
+      "arrow": {
+        "n": 18,
+        "goals": 18,
+        "matchingOperationInstances": 14,
+        "allOperationsPresent": 14,
+        "lessThanRequested": 4,
+        "clarificationCall": 4,
+        "executorError": 4,
+        "exact": 9,
+        "allPresentWithoutPass": 5
+      },
+      "arrow arrow": {
+        "n": 9,
+        "goals": 18,
+        "matchingOperationInstances": 5,
+        "allOperationsPresent": 1,
+        "lessThanRequested": 8,
+        "clarificationCall": 5,
+        "executorError": 4,
+        "exact": 0,
+        "allPresentWithoutPass": 1
+      },
+      "arrow colour": {
+        "n": 9,
+        "goals": 18,
+        "matchingOperationInstances": 12,
+        "allOperationsPresent": 6,
+        "lessThanRequested": 3,
+        "clarificationCall": 3,
+        "executorError": 0,
+        "exact": 5,
+        "allPresentWithoutPass": 1
+      },
+      "arrow colour colour": {
+        "n": 6,
+        "goals": 18,
+        "matchingOperationInstances": 15,
+        "allOperationsPresent": 4,
+        "lessThanRequested": 2,
+        "clarificationCall": 0,
+        "executorError": 3,
+        "exact": 0,
+        "allPresentWithoutPass": 4
+      },
+      "colour": {
+        "n": 18,
+        "goals": 18,
+        "matchingOperationInstances": 4,
+        "allOperationsPresent": 4,
+        "lessThanRequested": 14,
+        "clarificationCall": 4,
+        "executorError": 0,
+        "exact": 4,
+        "allPresentWithoutPass": 0
+      },
+      "colour arrow": {
+        "n": 6,
+        "goals": 12,
+        "matchingOperationInstances": 9,
+        "allOperationsPresent": 3,
+        "lessThanRequested": 3,
+        "clarificationCall": 0,
+        "executorError": 1,
+        "exact": 0,
+        "allPresentWithoutPass": 3
+      },
+      "colour arrow colour": {
+        "n": 6,
+        "goals": 18,
+        "matchingOperationInstances": 11,
+        "allOperationsPresent": 2,
+        "lessThanRequested": 4,
+        "clarificationCall": 2,
+        "executorError": 0,
+        "exact": 0,
+        "allPresentWithoutPass": 2
+      },
+      "colour colour": {
+        "n": 18,
+        "goals": 36,
+        "matchingOperationInstances": 21,
+        "allOperationsPresent": 9,
+        "lessThanRequested": 9,
+        "clarificationCall": 6,
+        "executorError": 0,
+        "exact": 5,
+        "allPresentWithoutPass": 4
+      },
+      "colour colour colour": {
+        "n": 18,
+        "goals": 54,
+        "matchingOperationInstances": 30,
+        "allOperationsPresent": 4,
+        "lessThanRequested": 14,
+        "clarificationCall": 7,
+        "executorError": 4,
+        "exact": 0,
+        "allPresentWithoutPass": 4
+      },
+      "inspect": {
+        "n": 18,
+        "goals": 18,
+        "matchingOperationInstances": 18,
+        "allOperationsPresent": 18,
+        "lessThanRequested": 0,
+        "clarificationCall": 0,
+        "executorError": 0,
+        "exact": 18,
+        "allPresentWithoutPass": 0
+      },
+      "remark": {
+        "n": 18,
+        "goals": 18,
+        "matchingOperationInstances": 18,
+        "allOperationsPresent": 18,
+        "lessThanRequested": 0,
+        "clarificationCall": 0,
+        "executorError": 0,
+        "exact": 18,
+        "allPresentWithoutPass": 0
+      }
+    }
+  },
+  "wireVSS": {
+    "weights": "f74e8126ec9aa40914d212c234eed33c7b29cdf470b451b25c4d456e25db3190",
+    "fixtures": "e4f28023454bf5f6435527a10807325562549fa71e97ec7e54d66d4026b5c170",
+    "log": "4d20329199d4dabe3413c880da8170ea7a1049b22122ad121c0cbfe4565e2b2e",
+    "totals": {
+      "1": {
+        "n": 72,
+        "goals": 72,
+        "matchingOperationInstances": 51,
+        "allOperationsPresent": 51,
+        "lessThanRequested": 21,
+        "clarificationCall": 15,
+        "executorError": 2,
+        "exact": 47,
+        "allPresentWithoutPass": 4
+      },
+      "2": {
+        "n": 42,
+        "goals": 84,
+        "matchingOperationInstances": 36,
+        "allOperationsPresent": 12,
+        "lessThanRequested": 30,
+        "clarificationCall": 16,
+        "executorError": 1,
+        "exact": 10,
+        "allPresentWithoutPass": 2
+      },
+      "3": {
+        "n": 30,
+        "goals": 90,
+        "matchingOperationInstances": 44,
+        "allOperationsPresent": 10,
+        "lessThanRequested": 20,
+        "clarificationCall": 9,
+        "executorError": 7,
+        "exact": 1,
+        "allPresentWithoutPass": 9
+      }
+    },
+    "kinds": {
+      "arrow": {
+        "n": 18,
+        "goals": 18,
+        "matchingOperationInstances": 12,
+        "allOperationsPresent": 12,
+        "lessThanRequested": 6,
+        "clarificationCall": 3,
+        "executorError": 2,
+        "exact": 10,
+        "allPresentWithoutPass": 2
+      },
+      "arrow arrow": {
+        "n": 9,
+        "goals": 18,
+        "matchingOperationInstances": 3,
+        "allOperationsPresent": 0,
+        "lessThanRequested": 9,
+        "clarificationCall": 6,
+        "executorError": 0,
+        "exact": 0,
+        "allPresentWithoutPass": 0
+      },
+      "arrow colour": {
+        "n": 9,
+        "goals": 18,
+        "matchingOperationInstances": 9,
+        "allOperationsPresent": 3,
+        "lessThanRequested": 6,
+        "clarificationCall": 3,
+        "executorError": 0,
+        "exact": 3,
+        "allPresentWithoutPass": 0
+      },
+      "arrow colour colour": {
+        "n": 6,
+        "goals": 18,
+        "matchingOperationInstances": 13,
+        "allOperationsPresent": 2,
+        "lessThanRequested": 4,
+        "clarificationCall": 0,
+        "executorError": 1,
+        "exact": 0,
+        "allPresentWithoutPass": 2
+      },
+      "colour": {
+        "n": 18,
+        "goals": 18,
+        "matchingOperationInstances": 9,
+        "allOperationsPresent": 9,
+        "lessThanRequested": 9,
+        "clarificationCall": 6,
+        "executorError": 0,
+        "exact": 7,
+        "allPresentWithoutPass": 2
+      },
+      "colour arrow": {
+        "n": 6,
+        "goals": 12,
+        "matchingOperationInstances": 9,
+        "allOperationsPresent": 3,
+        "lessThanRequested": 3,
+        "clarificationCall": 0,
+        "executorError": 1,
+        "exact": 1,
+        "allPresentWithoutPass": 2
+      },
+      "colour arrow colour": {
+        "n": 6,
+        "goals": 18,
+        "matchingOperationInstances": 11,
+        "allOperationsPresent": 3,
+        "lessThanRequested": 3,
+        "clarificationCall": 2,
+        "executorError": 1,
+        "exact": 0,
+        "allPresentWithoutPass": 3
+      },
+      "colour colour": {
+        "n": 18,
+        "goals": 36,
+        "matchingOperationInstances": 15,
+        "allOperationsPresent": 6,
+        "lessThanRequested": 12,
+        "clarificationCall": 7,
+        "executorError": 0,
+        "exact": 6,
+        "allPresentWithoutPass": 0
+      },
+      "colour colour colour": {
+        "n": 18,
+        "goals": 54,
+        "matchingOperationInstances": 20,
+        "allOperationsPresent": 5,
+        "lessThanRequested": 13,
+        "clarificationCall": 7,
+        "executorError": 5,
+        "exact": 1,
+        "allPresentWithoutPass": 4
+      },
+      "inspect": {
+        "n": 18,
+        "goals": 18,
+        "matchingOperationInstances": 15,
+        "allOperationsPresent": 15,
+        "lessThanRequested": 3,
+        "clarificationCall": 3,
+        "executorError": 0,
+        "exact": 15,
+        "allPresentWithoutPass": 0
+      },
+      "remark": {
+        "n": 18,
+        "goals": 18,
+        "matchingOperationInstances": 15,
+        "allOperationsPresent": 15,
+        "lessThanRequested": 3,
+        "clarificationCall": 3,
+        "executorError": 0,
+        "exact": 15,
+        "allPresentWithoutPass": 0
+      }
+    }
+  }
+}
