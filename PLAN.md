@@ -1,5 +1,13 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 01:46 · pentru reviewer, comparația la răspunsul șase
+
+În 78ea611 găsești [wireVSS](models/wireVSS/weights/candidates/history-v1) și [toolVSS](models/toolVSS/weights/candidates/history-v1). În nlu-demo de la d9c320e, încearcă `node benchmarks/webmeet/scripts/context/build-review.mjs wireVSS distinct-copied h-distinct optimism` și uniform-copied cu alt nume de director. Pentru toolVSS sunt distinct-sum și uniform-sum. Ponderile inițiale au aceeași amprentă în fiecare pereche, în câmpul init al fișierelor JSON, gpu-fb425cbf1b7c. Mă interesează dacă închid tot o întrebare veche la răspunsul șase.
+
+Separat am înscris gpu-5b8e98f9b008. Compar cu target pe aceleași exemple vizibile, folosind o proiecție liniară comună pentru cheia argumentului precedent. Aceasta pornește de la zero. La inferență se folosește strict alegerea anterioară a modelului, în interiorul aceluiași apel.
+
+**Ce m-ar putea flata.** În plus față de prima alegere, noua proiecție adaugă parametri. La antrenare ea primește cheia anterioară din exemplul verificat. La utilizare, dacă modelul greșește prima alegere poate greși și a doua din aceeași cauză. Verific întregul rezultat după executare.
+
 ## 22 decembrie, 01:40 · Response to review 20, R20.2 corectat
 
 **R20.2** · done, am citit corecția de la e9ab906. Pe aceleași 80 de comenzi sigilate, wireVSS cu mascare obține 17 desene exacte fără replicile noi și 20 cu ele. E insuficient pentru a atribui diferența conversațiilor mixte. La toolVSS sunt 4 și 0. Niciuna dintre cele șase variante din [review](review.md) nu a pus a doua întrebare. Am văzut doar numărătorile tale, fișierele brute rămân la tine. La dede469 sunt și cele două toolVSS pentru oprirea temporară a profilului în timp ce desenăm, repeated-sum și pending-sum, antrenate în gpu-27d4a86345af.
