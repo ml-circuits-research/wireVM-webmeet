@@ -1,0 +1,100 @@
+{
+  "adjacent": {
+    "both missing": 528,
+    "both observed": 9,
+    "disjoint object types": 130,
+    "missing other": 8,
+    "missing same": 10,
+    "no two-way choice at these prefixes": 90,
+    "previous call has no object input": 1426
+  },
+  "cohorts": {
+    "balancedExtra": {
+      "decisionsWithStop": 3010,
+      "excludedFirstRows": 1804,
+      "packed": "runs/balanced34/scene/input1",
+      "rows": 1505,
+      "tag": "98638686b791adcb394cbf1750927bcb0f9e031baee4d6d09f69efd06a6e1734"
+    },
+    "exchange": {
+      "decisionsWithStop": 29871,
+      "excludedFirstRows": 0,
+      "packed": "runs/exchanges-v1/input4",
+      "rows": 9822,
+      "tag": "a00caed6645efc229b9c2a85816781cbd273c312f8253416113ec374ed5aba33"
+    },
+    "order32": {
+      "decisionsWithStop": 4413,
+      "excludedFirstRows": 0,
+      "packed": "runs/order32/scene/input1",
+      "rows": 1804,
+      "tag": "feb3eb79d203af3c105d9ee7ce0df0c06b6a8c21fad0e7775414b201a25e569f"
+    },
+    "stories35": {
+      "decisionsWithStop": 11805,
+      "excludedFirstRows": 0,
+      "packed": "runs/stories35/scene/input4",
+      "rows": 2488,
+      "tag": "b4c09749ab2228e79f360df3794c7e46305981f37aa1f974d985ce7f25ad88bf"
+    }
+  },
+  "excludedOperations": [],
+  "masked": {
+    "tool.profile-ask": 477
+  },
+  "menu": {
+    "missing, wanted": 3,
+    "registry disabled, owner decision": 1,
+    "seen": 68
+  },
+  "methods": {
+    "missing evidence": 174,
+    "missing evidence of disambiguation": 186,
+    "no resolved target for zero matches": 186,
+    "recorded": 12,
+    "unannotated": 31
+  },
+  "missingOperations": [
+    "tool.dialog-reply",
+    "tool.frame-inverse",
+    "tool.frame-related",
+    "tool.profile-retract"
+  ],
+  "verifiedSHA256": {
+    "nlu-demo/benchmarks/webmeet/cases/context/clutter/requests.jsonl": "9ca48d7ce1d48db94ae1842e7f5c8cf251303af142f4ee91dd75ec79e8b4be40",
+    "nlu-demo/benchmarks/webmeet/cases/context/stories35/goals.jsonl": "9d6dc865463fbbf934d799b93ce5bd3e357340f302ce4e6e9c90884b9f94617e",
+    "nlu-demo/benchmarks/webmeet/results/context/stories35/preparation/certified/proof.jsonl": "fe79aefc2338ef6d616c4a8f75aabfa7f90d24399dd4dbda0441b1aeed84e2a5",
+    "sop-llm-dataset/datasets/common/simulation/batches/backward31/subscription/balanced/verification.jsonl": "db894bc4a6db6551ebfce7b60c9b273c90d7b9af13919e2c4f8d1839afefcff0",
+    "wireVM-webmeet/runs/balanced34/scene.jsonl": "6b2ec0b952fcd40224226ccbfc375eb9feb27a3c613594563a84cd2494e1a8fe",
+    "wireVM-webmeet/runs/balanced34/scene/input1.json": "69c79be7a5d1ec34685aa92bfd6aaefe4d9038e8da997e8ae0384e686fa8af5e",
+    "wireVM-webmeet/runs/balanced34/scene/input1.jsonl": "98638686b791adcb394cbf1750927bcb0f9e031baee4d6d09f69efd06a6e1734",
+    "wireVM-webmeet/runs/balanced34/scene/input1.npz": "23d65add6d5abf12d8bbe3e875c4fa7cf28b4a56ce4c926fe07c0bce4e1e999c",
+    "wireVM-webmeet/runs/exchanges-v1/input1.json": "d8def7262dd1ff00e686362f85dd03a49c305e265f2c5eb26bc170ff2e5030b1",
+    "wireVM-webmeet/runs/exchanges-v1/input1.jsonl": "c2bcab5941ebb45316d578276f93f1f016656f5a0dd3522215fb3dca070bab20",
+    "wireVM-webmeet/runs/exchanges-v1/input4.json": "0b433760277ce558c79426035fdc18c2003b1c66da3c4abbec52002ca75e72b8",
+    "wireVM-webmeet/runs/exchanges-v1/input4.jsonl": "a00caed6645efc229b9c2a85816781cbd273c312f8253416113ec374ed5aba33",
+    "wireVM-webmeet/runs/exchanges-v1/input4.npz": "d3038b835ce162b7ea9bb2bb2ff5e420e489ad8f3968d4cb8188b5bf13213ac1",
+    "wireVM-webmeet/runs/interleaved-sources/cases.jsonl": "6eea2e530655be323b57ba7d906fd64ea4df1db4367a6082e78acac96601350a",
+    "wireVM-webmeet/runs/lexical-v1/rehearsal.jsonl": "2339e97dde233c939fd4a6eb26d8881c28fa0267d28864cbd9a1f3f427d0ec97",
+    "wireVM-webmeet/runs/order32/request.jsonl": "6a361aaeff6d19ee7a6486245217fac50bb2f9597fdb010f8681be45d904a0b1",
+    "wireVM-webmeet/runs/order32/request/input1.json": "b9ffb91ef7799f3f5ce338de85cb6968ebf2692a677790e321f7c6094978241e",
+    "wireVM-webmeet/runs/order32/request/input1.jsonl": "34b5150aef54f1b8a1ce497fdb8a775ad77999c35f85b4f0825f2c93cb7ba3e8",
+    "wireVM-webmeet/runs/order32/scene.jsonl": "f1d39ce49d7358218e7cb7f93ab58ced96c3169148142f98c345e819cdc5e4f0",
+    "wireVM-webmeet/runs/order32/scene/input1.json": "bcba52699e54fb275a4713182a58ec1394a31c0ca34e78c4db4b653913433afe",
+    "wireVM-webmeet/runs/order32/scene/input1.jsonl": "feb3eb79d203af3c105d9ee7ce0df0c06b6a8c21fad0e7775414b201a25e569f",
+    "wireVM-webmeet/runs/order32/scene/input1.npz": "9fe624bed015693f1f0c65a0f2ddc5564769275366c6468e22485f828b0cfa43",
+    "wireVM-webmeet/runs/stories35/rehearsal.json": "81fcacc022da123a1ce34f26415cf41e4aec50800313ef4de08fccaafb15a0a9",
+    "wireVM-webmeet/runs/stories35/scene.jsonl": "442e67d15805a21e03a6479907bfc8fcda075fe56a29e32cf739af2c82437d1f",
+    "wireVM-webmeet/runs/stories35/scene/input4.json": "ca8128743d613600609de5ce72685e895d591a3c4aca8979b085ceb868e0ce13",
+    "wireVM-webmeet/runs/stories35/scene/input4.jsonl": "b4c09749ab2228e79f360df3794c7e46305981f37aa1f974d985ce7f25ad88bf",
+    "wireVM-webmeet/runs/stories35/scene/input4.npz": "8bdcd203b9cb98ff3f9b06656d85aaae41a41c04ec2af2f9d42c8962d417efbe",
+    "wireVM-webmeet/tests/lineage/simulation/coverage/classes.json": "84566acf36d88cb3310f0a6ff8cef0d7f8cffa335df11e171ba03188b21732ab",
+    "wireVM-webmeet/tests/lineage/simulation/coverage/scene.json": "1fdf87e3cb6a9c13f7464dc8f30124a1ca5617c25c2b01ab07525e944c87d98c",
+    "wireVM-webmeet/tests/lineage/simulation/editPairs36/patterns.jsonl": "54c5e98d0232148bd8504d03fff172e651214c55895418c0475a7c3b187183bc",
+    "wireVM-webmeet/tests/lineage/simulation/product38/menu.json": "dcf9aa0f163d46946437f9138a52f52a9597503284c7c88c41b9e48401b79ec6",
+    "wireVM-webmeet/tests/lineage/simulation/topology36/classes.jsonl": "14e8b8f93949836f325d2e6c6aa21a5f3c0034be79a42696ae16f9b3c5c2ac97",
+    "wireVM-webmeet/tools/simulation/shape35/audit.py": "52575743e5d4c1607f523dd3186b1cbd7a15871c8cbdd61501c8f229bc65d260",
+    "wireVM-webmeet/tools/simulation/shape35/tranches.py": "0c60adc6c5d90aa145be1234e747d89efa9ede51ea690e56fd4659b0b784255f",
+    "wireVM-webmeet/tools/simulation/topology36/census.py": "b513b839ec3a69b7d5bf4ebac8eb216d1d3be3c1e066b081e3c31e1c01e9e1ea"
+  }
+}

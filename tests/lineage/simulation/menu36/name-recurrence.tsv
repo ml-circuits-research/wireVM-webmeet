@@ -1,0 +1,16 @@
+source	operation	calls	anyEarlier	allEarlier	distinctLabels
+order32	tool.draw-arrow	288	183	53	340
+order32	tool.draw-rename	475	116	116	359
+order32	tool.draw-scale	592	162	162	430
+order32	tool.draw-set	1183	514	514	669
+balancedExtra	tool.draw-arrow	216	142	38	252
+balancedExtra	tool.draw-rename	215	34	34	181
+balancedExtra	tool.draw-scale	216	38	38	178
+balancedExtra	tool.draw-set	429	99	99	330
+stories35	tool.draw-arrow	120	45	5	190
+stories35	tool.draw-rename	290	186	186	104
+stories35	tool.draw-scale	463	130	130	333
+stories35	tool.draw-set	2084	1211	1211	609
+rehearsal35	tool.draw-rename	290	186	186	104
+rehearsal35	tool.draw-scale	463	225	225	238
+rehearsal35	tool.draw-set	2196	1442	1442	490

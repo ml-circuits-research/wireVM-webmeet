@@ -1,0 +1,590 @@
+operation	slot	method	matches	exchange	order32	balancedExtra	stories35	short300	stories84	total	verdict
+tool.draw-arrow	from	name	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-arrow	from	name	1	0	192	72	0	0	0	264	recorded
+tool.draw-arrow	from	name	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-arrow	from	position	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-arrow	from	position	1	0	0	72	0	0	0	72	recorded
+tool.draw-arrow	from	position	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-arrow	from	property	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-arrow	from	property	1	0	0	72	0	0	0	72	recorded
+tool.draw-arrow	from	property	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-arrow	from	history	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-arrow	from	history	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-arrow	from	history	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-arrow	from	selection	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-arrow	from	selection	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-arrow	from	selection	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-arrow	from	other	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-arrow	from	other	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-arrow	from	other	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-arrow	from	unknown	unknown	470	96	0	2798	61	86	3364	unannotated
+tool.draw-arrow	to	name	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-arrow	to	name	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-arrow	to	name	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-arrow	to	position	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-arrow	to	position	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-arrow	to	position	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-arrow	to	property	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-arrow	to	property	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-arrow	to	property	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-arrow	to	history	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-arrow	to	history	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-arrow	to	history	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-arrow	to	selection	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-arrow	to	selection	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-arrow	to	selection	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-arrow	to	other	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-arrow	to	other	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-arrow	to	other	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-arrow	to	unknown	unknown	470	288	216	2798	61	86	3772	unannotated
+tool.draw-ask-link	anchor	name	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-ask-link	anchor	name	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-ask-link	anchor	name	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-ask-link	anchor	position	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-ask-link	anchor	position	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-ask-link	anchor	position	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-ask-link	anchor	property	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-ask-link	anchor	property	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-ask-link	anchor	property	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-ask-link	anchor	history	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-ask-link	anchor	history	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-ask-link	anchor	history	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-ask-link	anchor	selection	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-ask-link	anchor	selection	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-ask-link	anchor	selection	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-ask-link	anchor	other	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-ask-link	anchor	other	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-ask-link	anchor	other	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-ask-link	anchor	unknown	unknown	119	0	0	0	0	0	119	unannotated
+tool.draw-at	target	name	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-at	target	name	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-at	target	name	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-at	target	position	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-at	target	position	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-at	target	position	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-at	target	property	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-at	target	property	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-at	target	property	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-at	target	history	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-at	target	history	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-at	target	history	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-at	target	selection	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-at	target	selection	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-at	target	selection	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-at	target	other	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-at	target	other	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-at	target	other	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-at	target	unknown	unknown	98	0	0	0	0	0	98	unannotated
+tool.draw-bend	edge	name	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-bend	edge	name	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-bend	edge	name	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-bend	edge	position	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-bend	edge	position	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-bend	edge	position	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-bend	edge	property	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-bend	edge	property	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-bend	edge	property	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-bend	edge	history	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-bend	edge	history	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-bend	edge	history	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-bend	edge	selection	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-bend	edge	selection	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-bend	edge	selection	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-bend	edge	other	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-bend	edge	other	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-bend	edge	other	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-bend	edge	unknown	unknown	33	0	0	0	0	0	33	unannotated
+tool.draw-complete-link	choice	name	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-complete-link	choice	name	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-complete-link	choice	name	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-complete-link	choice	position	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-complete-link	choice	position	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-complete-link	choice	position	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-complete-link	choice	property	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-complete-link	choice	property	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-complete-link	choice	property	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-complete-link	choice	history	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-complete-link	choice	history	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-complete-link	choice	history	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-complete-link	choice	selection	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-complete-link	choice	selection	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-complete-link	choice	selection	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-complete-link	choice	other	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-complete-link	choice	other	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-complete-link	choice	other	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-complete-link	choice	unknown	unknown	74	0	0	0	0	0	74	unannotated
+tool.draw-copy	target	name	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-copy	target	name	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-copy	target	name	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-copy	target	position	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-copy	target	position	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-copy	target	position	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-copy	target	property	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-copy	target	property	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-copy	target	property	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-copy	target	history	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-copy	target	history	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-copy	target	history	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-copy	target	selection	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-copy	target	selection	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-copy	target	selection	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-copy	target	other	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-copy	target	other	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-copy	target	other	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-copy	target	unknown	unknown	53	0	0	0	0	0	53	unannotated
+tool.draw-delete	target	name	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-delete	target	name	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-delete	target	name	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-delete	target	position	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-delete	target	position	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-delete	target	position	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-delete	target	property	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-delete	target	property	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-delete	target	property	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-delete	target	history	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-delete	target	history	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-delete	target	history	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-delete	target	selection	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-delete	target	selection	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-delete	target	selection	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-delete	target	other	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-delete	target	other	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-delete	target	other	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-delete	target	unknown	unknown	246	0	0	0	0	2	246	unannotated
+tool.draw-dimensions	target	name	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-dimensions	target	name	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-dimensions	target	name	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-dimensions	target	position	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-dimensions	target	position	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-dimensions	target	position	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-dimensions	target	property	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-dimensions	target	property	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-dimensions	target	property	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-dimensions	target	history	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-dimensions	target	history	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-dimensions	target	history	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-dimensions	target	selection	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-dimensions	target	selection	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-dimensions	target	selection	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-dimensions	target	other	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-dimensions	target	other	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-dimensions	target	other	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-dimensions	target	unknown	unknown	33	0	0	0	0	0	33	unannotated
+tool.draw-include	member	name	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-include	member	name	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-include	member	name	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-include	member	position	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-include	member	position	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-include	member	position	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-include	member	property	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-include	member	property	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-include	member	property	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-include	member	history	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-include	member	history	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-include	member	history	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-include	member	selection	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-include	member	selection	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-include	member	selection	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-include	member	other	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-include	member	other	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-include	member	other	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-include	member	unknown	unknown	193	0	0	0	0	0	193	unannotated
+tool.draw-inspect	target	name	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-inspect	target	name	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-inspect	target	name	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-inspect	target	position	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-inspect	target	position	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-inspect	target	position	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-inspect	target	property	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-inspect	target	property	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-inspect	target	property	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-inspect	target	history	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-inspect	target	history	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-inspect	target	history	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-inspect	target	selection	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-inspect	target	selection	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-inspect	target	selection	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-inspect	target	other	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-inspect	target	other	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-inspect	target	other	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-inspect	target	unknown	unknown	40	0	0	0	0	0	40	unannotated
+tool.draw-move	target	name	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-move	target	name	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-move	target	name	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-move	target	position	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-move	target	position	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-move	target	position	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-move	target	property	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-move	target	property	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-move	target	property	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-move	target	history	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-move	target	history	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-move	target	history	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-move	target	selection	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-move	target	selection	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-move	target	selection	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-move	target	other	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-move	target	other	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-move	target	other	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-move	target	unknown	unknown	205	0	0	0	0	0	205	unannotated
+tool.draw-pair	first	name	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-pair	first	name	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-pair	first	name	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-pair	first	position	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-pair	first	position	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-pair	first	position	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-pair	first	property	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-pair	first	property	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-pair	first	property	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-pair	first	history	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-pair	first	history	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-pair	first	history	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-pair	first	selection	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-pair	first	selection	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-pair	first	selection	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-pair	first	other	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-pair	first	other	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-pair	first	other	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-pair	first	unknown	unknown	271	0	0	0	0	0	271	unannotated
+tool.draw-pair	second	name	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-pair	second	name	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-pair	second	name	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-pair	second	position	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-pair	second	position	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-pair	second	position	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-pair	second	property	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-pair	second	property	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-pair	second	property	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-pair	second	history	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-pair	second	history	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-pair	second	history	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-pair	second	selection	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-pair	second	selection	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-pair	second	selection	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-pair	second	other	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-pair	second	other	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-pair	second	other	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-pair	second	unknown	unknown	271	0	0	0	0	0	271	unannotated
+tool.draw-place	target	name	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-place	target	name	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-place	target	name	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-place	target	position	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-place	target	position	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-place	target	position	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-place	target	property	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-place	target	property	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-place	target	property	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-place	target	history	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-place	target	history	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-place	target	history	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-place	target	selection	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-place	target	selection	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-place	target	selection	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-place	target	other	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-place	target	other	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-place	target	other	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-place	target	unknown	unknown	611	0	0	0	0	13	611	unannotated
+tool.draw-place	anchor	name	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-place	anchor	name	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-place	anchor	name	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-place	anchor	position	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-place	anchor	position	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-place	anchor	position	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-place	anchor	property	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-place	anchor	property	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-place	anchor	property	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-place	anchor	history	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-place	anchor	history	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-place	anchor	history	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-place	anchor	selection	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-place	anchor	selection	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-place	anchor	selection	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-place	anchor	other	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-place	anchor	other	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-place	anchor	other	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-place	anchor	unknown	unknown	611	0	0	0	0	13	611	unannotated
+tool.draw-reconnect	edge	name	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-reconnect	edge	name	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-reconnect	edge	name	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-reconnect	edge	position	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-reconnect	edge	position	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-reconnect	edge	position	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-reconnect	edge	property	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-reconnect	edge	property	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-reconnect	edge	property	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-reconnect	edge	history	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-reconnect	edge	history	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-reconnect	edge	history	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-reconnect	edge	selection	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-reconnect	edge	selection	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-reconnect	edge	selection	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-reconnect	edge	other	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-reconnect	edge	other	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-reconnect	edge	other	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-reconnect	edge	unknown	unknown	47	0	0	0	0	0	47	unannotated
+tool.draw-reconnect	start	name	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-reconnect	start	name	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-reconnect	start	name	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-reconnect	start	position	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-reconnect	start	position	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-reconnect	start	position	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-reconnect	start	property	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-reconnect	start	property	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-reconnect	start	property	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-reconnect	start	history	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-reconnect	start	history	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-reconnect	start	history	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-reconnect	start	selection	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-reconnect	start	selection	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-reconnect	start	selection	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-reconnect	start	other	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-reconnect	start	other	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-reconnect	start	other	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-reconnect	start	unknown	unknown	47	0	0	0	0	0	47	unannotated
+tool.draw-redirect	edge	name	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-redirect	edge	name	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-redirect	edge	name	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-redirect	edge	position	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-redirect	edge	position	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-redirect	edge	position	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-redirect	edge	property	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-redirect	edge	property	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-redirect	edge	property	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-redirect	edge	history	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-redirect	edge	history	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-redirect	edge	history	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-redirect	edge	selection	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-redirect	edge	selection	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-redirect	edge	selection	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-redirect	edge	other	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-redirect	edge	other	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-redirect	edge	other	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-redirect	edge	unknown	unknown	119	0	0	0	0	0	119	unannotated
+tool.draw-redirect	to	name	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-redirect	to	name	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-redirect	to	name	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-redirect	to	position	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-redirect	to	position	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-redirect	to	position	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-redirect	to	property	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-redirect	to	property	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-redirect	to	property	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-redirect	to	history	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-redirect	to	history	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-redirect	to	history	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-redirect	to	selection	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-redirect	to	selection	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-redirect	to	selection	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-redirect	to	other	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-redirect	to	other	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-redirect	to	other	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-redirect	to	unknown	unknown	119	0	0	0	0	0	119	unannotated
+tool.draw-remove	target	name	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-remove	target	name	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-remove	target	name	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-remove	target	position	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-remove	target	position	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-remove	target	position	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-remove	target	property	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-remove	target	property	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-remove	target	property	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-remove	target	history	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-remove	target	history	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-remove	target	history	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-remove	target	selection	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-remove	target	selection	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-remove	target	selection	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-remove	target	other	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-remove	target	other	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-remove	target	other	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-remove	target	unknown	unknown	33	0	0	0	0	0	33	unannotated
+tool.draw-rename	target	name	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-rename	target	name	1	0	191	72	0	0	0	263	recorded
+tool.draw-rename	target	name	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-rename	target	position	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-rename	target	position	1	0	23	72	0	0	0	95	recorded
+tool.draw-rename	target	position	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-rename	target	property	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-rename	target	property	1	0	23	71	0	0	0	94	recorded
+tool.draw-rename	target	property	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-rename	target	history	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-rename	target	history	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-rename	target	history	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-rename	target	selection	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-rename	target	selection	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-rename	target	selection	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-rename	target	other	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-rename	target	other	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-rename	target	other	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-rename	target	unknown	unknown	56	238	0	290	63	19	584	unannotated
+tool.draw-reverse	edge	name	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-reverse	edge	name	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-reverse	edge	name	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-reverse	edge	position	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-reverse	edge	position	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-reverse	edge	position	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-reverse	edge	property	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-reverse	edge	property	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-reverse	edge	property	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-reverse	edge	history	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-reverse	edge	history	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-reverse	edge	history	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-reverse	edge	selection	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-reverse	edge	selection	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-reverse	edge	selection	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-reverse	edge	other	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-reverse	edge	other	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-reverse	edge	other	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-reverse	edge	unknown	unknown	71	0	0	0	0	0	71	unannotated
+tool.draw-scale	target	name	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-scale	target	name	1	0	144	72	0	0	0	216	recorded
+tool.draw-scale	target	name	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-scale	target	position	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-scale	target	position	1	0	22	72	0	0	0	94	recorded
+tool.draw-scale	target	position	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-scale	target	property	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-scale	target	property	1	0	22	72	0	0	0	94	recorded
+tool.draw-scale	target	property	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-scale	target	history	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-scale	target	history	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-scale	target	history	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-scale	target	selection	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-scale	target	selection	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-scale	target	selection	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-scale	target	other	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-scale	target	other	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-scale	target	other	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-scale	target	unknown	unknown	179	404	0	463	72	13	1046	unannotated
+tool.draw-select	target	name	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-select	target	name	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-select	target	name	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-select	target	position	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-select	target	position	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-select	target	position	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-select	target	property	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-select	target	property	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-select	target	property	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-select	target	history	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-select	target	history	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-select	target	history	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-select	target	selection	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-select	target	selection	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-select	target	selection	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-select	target	other	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-select	target	other	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-select	target	other	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-select	target	unknown	unknown	222	0	0	0	0	0	222	unannotated
+tool.draw-set	target	name	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-set	target	name	1	0	311	144	0	0	0	455	recorded
+tool.draw-set	target	name	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-set	target	position	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-set	target	position	1	0	0	142	0	0	0	142	recorded
+tool.draw-set	target	position	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-set	target	property	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-set	target	property	1	0	0	143	0	0	0	143	recorded
+tool.draw-set	target	property	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-set	target	history	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-set	target	history	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-set	target	history	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-set	target	selection	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-set	target	selection	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-set	target	selection	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-set	target	other	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-set	target	other	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-set	target	other	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-set	target	unknown	unknown	1105	872	0	2084	154	86	4061	unannotated
+tool.draw-shift	target	name	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-shift	target	name	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-shift	target	name	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-shift	target	position	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-shift	target	position	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-shift	target	position	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-shift	target	property	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-shift	target	property	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-shift	target	property	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-shift	target	history	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-shift	target	history	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-shift	target	history	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-shift	target	selection	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-shift	target	selection	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-shift	target	selection	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-shift	target	other	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-shift	target	other	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-shift	target	other	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-shift	target	unknown	unknown	394	0	0	0	0	0	394	unannotated
+tool.draw-stretch	target	name	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-stretch	target	name	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-stretch	target	name	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-stretch	target	position	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-stretch	target	position	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-stretch	target	position	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-stretch	target	property	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-stretch	target	property	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-stretch	target	property	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-stretch	target	history	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-stretch	target	history	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-stretch	target	history	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-stretch	target	selection	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-stretch	target	selection	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-stretch	target	selection	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-stretch	target	other	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-stretch	target	other	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-stretch	target	other	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-stretch	target	unknown	unknown	181	0	0	0	0	0	181	unannotated
+tool.draw-swap	target	name	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-swap	target	name	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-swap	target	name	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-swap	target	position	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-swap	target	position	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-swap	target	position	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-swap	target	property	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-swap	target	property	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-swap	target	property	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-swap	target	history	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-swap	target	history	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-swap	target	history	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-swap	target	selection	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-swap	target	selection	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-swap	target	selection	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-swap	target	other	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-swap	target	other	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-swap	target	other	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-swap	target	unknown	unknown	31	0	0	0	0	0	31	unannotated
+tool.draw-swap	other	name	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-swap	other	name	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-swap	other	name	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-swap	other	position	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-swap	other	position	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-swap	other	position	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-swap	other	property	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-swap	other	property	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-swap	other	property	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-swap	other	history	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-swap	other	history	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-swap	other	history	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-swap	other	selection	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-swap	other	selection	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-swap	other	selection	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-swap	other	other	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-swap	other	other	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-swap	other	other	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-swap	other	unknown	unknown	31	0	0	0	0	0	31	unannotated
+tool.draw-ungroup	target	name	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-ungroup	target	name	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-ungroup	target	name	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-ungroup	target	position	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-ungroup	target	position	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-ungroup	target	position	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-ungroup	target	property	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-ungroup	target	property	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-ungroup	target	property	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-ungroup	target	history	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-ungroup	target	history	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-ungroup	target	history	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-ungroup	target	selection	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-ungroup	target	selection	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-ungroup	target	selection	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-ungroup	target	other	0	0	0	0	0	0	0	0	no resolved target for zero matches
+tool.draw-ungroup	target	other	1	0	0	0	0	0	0	0	missing evidence
+tool.draw-ungroup	target	other	2+	0	0	0	0	0	0	0	missing evidence of disambiguation
+tool.draw-ungroup	target	unknown	unknown	46	0	0	0	0	0	46	unannotated

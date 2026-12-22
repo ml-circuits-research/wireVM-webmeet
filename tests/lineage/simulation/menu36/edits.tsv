@@ -1,0 +1,73 @@
+pattern	relation	exchange	backward	replay	short300	stories84	verdict
+p.colour(0)	colour	183	0	0	50	0	seen
+p.shape(0)	shape	87	53	53	50	0	seen
+rename(0)	rename	56	0	0	50	0	seen
+p.grow(0)	grow	53	29	29	25	0	seen
+p.shrink(0)	shrink	39	29	29	25	0	seen
+arrow(0,1)	connect	302	0	0	50	0	seen
+p.colour(0) p.shape(0)	sameNode	0	112	0	0	0	seen
+p.colour(0) rename(0)	sameNode	0	0	0	0	0	missing, wanted
+p.colour(0) p.grow(0)	sameNode	15	74	147	0	0	seen
+p.colour(0) p.shrink(0)	sameNode	0	75	150	0	0	seen
+p.colour(0) arrow(0,1)	editAtSource	0	0	0	0	0	missing, wanted
+p.colour(0) p.colour(1)	differentNodes	28	0	0	3	1	seen
+p.colour(0) p.shape(1)	differentNodes	0	0	0	4	0	missing, wanted
+p.colour(0) rename(1)	differentNodes	0	0	0	2	0	missing, wanted
+p.colour(0) p.grow(1)	differentNodes	0	73	0	2	0	seen
+p.colour(0) p.shrink(1)	differentNodes	0	75	0	2	0	seen
+p.colour(0) arrow(1,0)	editAtDestination	0	0	0	0	0	missing, wanted
+p.shape(0) p.colour(0)	sameNode	0	157	211	0	0	seen
+p.shape(0) rename(0)	sameNode	0	0	0	0	1	missing, wanted
+p.shape(0) p.grow(0)	sameNode	0	0	0	0	0	missing, wanted
+p.shape(0) p.shrink(0)	sameNode	0	0	0	0	0	missing, wanted
+p.shape(0) arrow(0,1)	editAtSource	0	0	0	0	0	missing, wanted
+p.shape(0) p.colour(1)	differentNodes	0	54	0	4	0	seen
+p.shape(0) p.shape(1)	differentNodes	0	0	0	1	1	missing, wanted
+p.shape(0) rename(1)	differentNodes	0	0	0	1	0	missing, wanted
+p.shape(0) p.grow(1)	differentNodes	0	0	0	2	0	missing, wanted
+p.shape(0) p.shrink(1)	differentNodes	0	0	0	1	0	missing, wanted
+p.shape(0) arrow(1,0)	editAtDestination	0	0	0	0	0	missing, wanted
+rename(0) p.colour(0)	sameNode	0	0	0	0	2	missing, wanted
+rename(0) p.shape(0)	sameNode	0	141	0	0	1	seen
+rename(0) p.grow(0)	sameNode	0	0	0	0	2	missing, wanted
+rename(0) p.shrink(0)	sameNode	0	0	0	0	1	missing, wanted
+rename(0) arrow(0,1)	editAtSource	0	0	0	0	0	missing, wanted
+rename(0) p.colour(1)	differentNodes	0	0	0	3	0	missing, wanted
+rename(0) p.shape(1)	differentNodes	0	149	290	2	0	seen
+rename(0) rename(1)	differentNodes	0	0	0	0	0	missing, wanted
+rename(0) p.grow(1)	differentNodes	0	0	0	1	0	missing, wanted
+rename(0) p.shrink(1)	differentNodes	0	0	0	1	0	missing, wanted
+rename(0) arrow(1,0)	editAtDestination	0	0	0	0	1	missing, wanted
+p.grow(0) p.colour(0)	sameNode	35	0	0	0	0	seen
+p.grow(0) p.shape(0)	sameNode	0	0	0	0	0	missing, wanted
+p.grow(0) rename(0)	sameNode	0	0	0	0	0	missing, wanted
+p.grow(0) p.grow(0)	sameNode	0	10	0	0	0	seen
+p.grow(0) arrow(0,1)	editAtSource	0	0	0	0	0	missing, wanted
+p.grow(0) p.colour(1)	differentNodes	0	0	0	3	0	missing, wanted
+p.grow(0) p.shape(1)	differentNodes	0	0	0	0	0	missing, wanted
+p.grow(0) rename(1)	differentNodes	0	0	0	1	0	missing, wanted
+p.grow(0) p.grow(1)	differentNodes	0	0	0	0	0	missing, wanted
+p.grow(0) p.shrink(1)	differentNodes	0	30	54	0	1	seen
+p.grow(0) arrow(1,0)	editAtDestination	0	0	0	0	0	missing, wanted
+p.shrink(0) p.colour(0)	sameNode	37	0	0	0	0	seen
+p.shrink(0) p.shape(0)	sameNode	0	0	0	0	0	missing, wanted
+p.shrink(0) rename(0)	sameNode	0	0	0	0	0	missing, wanted
+p.shrink(0) p.shrink(0)	sameNode	0	14	0	0	0	seen
+p.shrink(0) arrow(0,1)	editAtSource	0	0	0	0	0	missing, wanted
+p.shrink(0) p.colour(1)	differentNodes	0	0	0	2	0	missing, wanted
+p.shrink(0) p.shape(1)	differentNodes	0	0	0	2	0	missing, wanted
+p.shrink(0) rename(1)	differentNodes	0	0	0	0	0	missing, wanted
+p.shrink(0) p.grow(1)	differentNodes	0	0	0	2	0	missing, wanted
+p.shrink(0) p.shrink(1)	differentNodes	0	0	0	0	0	missing, wanted
+p.shrink(0) arrow(1,0)	editAtDestination	0	0	0	0	0	missing, wanted
+arrow(0,1) p.colour(0)	editAtSource	0	0	0	0	0	missing, wanted
+arrow(0,1) p.shape(0)	editAtSource	0	0	0	0	0	missing, wanted
+arrow(0,1) rename(0)	editAtSource	0	0	0	0	0	missing, wanted
+arrow(0,1) p.grow(0)	editAtSource	0	0	0	0	1	missing, wanted
+arrow(0,1) p.shrink(0)	editAtSource	0	0	0	0	0	missing, wanted
+arrow(0,1) p.colour(1)	editAtDestination	0	0	0	0	0	missing, wanted
+arrow(0,1) p.shape(1)	editAtDestination	0	0	0	0	0	missing, wanted
+arrow(0,1) rename(1)	editAtDestination	0	0	0	0	0	missing, wanted
+arrow(0,1) p.grow(1)	editAtDestination	0	0	0	0	0	missing, wanted
+arrow(0,1) p.shrink(1)	editAtDestination	0	0	0	0	0	missing, wanted
+arrow(0,1) arrow(1,0)	oppositeArrows	0	0	0	0	0	missing, wanted

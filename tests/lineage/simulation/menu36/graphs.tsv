@@ -1,0 +1,190 @@
+code	nodes	arrows	connected	kind	valid	rejected	replay	backward	short300	stories84	verdict
+1/	1	0	True	single	1	0	0	0	0	0	missing, wanted
+2/	2	0	False	disconnected	1	0	0	0	0	0	missing, wanted
+2/0>1	2	1	True	chain	2	0	0	0	0	0	missing, wanted
+2/0>1 1>0	2	2	True	cycle	1	0	0	0	0	0	missing, wanted
+3/	3	0	False	disconnected	1	0	0	0	0	0	missing, wanted
+3/0>1	3	1	False	disconnected	6	0	0	0	0	0	missing, wanted
+3/0>1 0>2	3	2	True	branch	3	0	0	0	0	0	missing, wanted
+3/0>1 0>2 1>0	3	3	True	cycle+branch	6	0	0	0	0	0	missing, wanted
+3/0>1 0>2 1>0 1>2	3	4	True	cycle+branch+merge	3	0	0	0	0	0	missing, wanted
+3/0>1 0>2 1>0 1>2 2>0	3	5	True	cycle+branch+merge	6	0	0	0	0	0	missing, wanted
+3/0>1 0>2 1>0 1>2 2>0 2>1	3	6	True	cycle+branch+merge	1	0	0	0	0	0	missing, wanted
+3/0>1 0>2 1>0 2>0	3	4	True	cycle+branch+merge	3	0	0	0	0	0	missing, wanted
+3/0>1 0>2 1>0 2>1	3	4	True	cycle+branch+merge	6	0	0	0	0	0	missing, wanted
+3/0>1 0>2 1>2	3	3	True	branch+merge	6	0	0	0	0	0	missing, wanted
+3/0>1 0>2 1>2 2>1	3	4	True	cycle+branch+merge	3	0	0	0	0	0	missing, wanted
+3/0>1 1>0	3	2	False	disconnected+cycle	3	0	0	57	0	0	seen
+3/0>1 1>0 2>0	3	3	True	cycle+merge	6	0	0	0	0	0	missing, wanted
+3/0>1 1>2	3	2	True	chain	6	0	173	88	0	3	seen
+3/0>1 1>2 2>0	3	3	True	cycle	2	0	0	0	0	1	missing, wanted
+3/0>1 2>1	3	2	True	merge	3	0	0	28	0	0	seen
+4/	4	0	False	disconnected	1	0	0	0	0	0	missing, wanted
+4/0>1	4	1	False	disconnected	12	0	0	0	0	0	missing, wanted
+4/0>1 0>2	4	2	False	disconnected+branch	12	0	0	0	0	0	missing, wanted
+4/0>1 0>2 0>3	4	3	True	branch	4	0	0	0	0	0	missing, wanted
+4/0>1 0>2 0>3 1>0	4	4	True	cycle+branch	12	0	0	0	0	0	missing, wanted
+4/0>1 0>2 0>3 1>0 1>2	4	5	True	cycle+branch+merge	24	0	0	0	0	0	missing, wanted
+4/0>1 0>2 0>3 1>0 2>0	4	5	True	cycle+branch+merge	12	0	0	0	0	0	missing, wanted
+4/0>1 0>2 0>3 1>0 2>1	4	5	True	cycle+branch+merge	24	0	0	0	0	0	missing, wanted
+4/0>1 0>2 0>3 1>0 2>3	4	5	True	cycle+branch+merge	24	0	0	0	0	0	missing, wanted
+4/0>1 0>2 0>3 1>2	4	4	True	branch+merge	24	0	0	0	0	0	missing, wanted
+4/0>1 0>2 0>3 1>2 1>3	4	5	True	branch+merge	12	0	0	0	0	0	missing, wanted
+4/0>1 0>2 0>3 1>2 2>1	4	5	True	cycle+branch+merge	12	0	0	0	0	0	missing, wanted
+4/0>1 0>2 0>3 1>2 2>3	4	5	True	branch+merge	24	0	0	0	0	0	missing, wanted
+4/0>1 0>2 0>3 1>2 3>2	4	5	True	branch+merge	12	0	0	0	0	0	missing, wanted
+4/0>1 0>2 1>0	4	3	False	disconnected+cycle+branch	24	0	0	0	0	0	missing, wanted
+4/0>1 0>2 1>0 1>2	4	4	False	disconnected+cycle+branch+merge	12	0	0	0	0	0	missing, wanted
+4/0>1 0>2 1>0 1>2 2>0	4	5	False	disconnected+cycle+branch+merge	24	0	0	0	0	0	missing, wanted
+4/0>1 0>2 1>0 1>2 2>3	4	5	True	cycle+branch+merge	12	0	0	0	0	0	missing, wanted
+4/0>1 0>2 1>0 1>2 3>0	4	5	True	cycle+branch+merge	24	0	0	0	0	0	missing, wanted
+4/0>1 0>2 1>0 1>2 3>2	4	5	True	cycle+branch+merge	12	0	0	0	0	0	missing, wanted
+4/0>1 0>2 1>0 1>3	4	4	True	cycle+branch	12	0	0	0	0	0	missing, wanted
+4/0>1 0>2 1>0 1>3 2>0	4	5	True	cycle+branch+merge	24	0	0	0	0	0	missing, wanted
+4/0>1 0>2 1>0 1>3 2>1	4	5	True	cycle+branch+merge	24	0	0	0	0	0	missing, wanted
+4/0>1 0>2 1>0 1>3 2>3	4	5	True	cycle+branch+merge	24	0	0	0	0	0	missing, wanted
+4/0>1 0>2 1>0 2>0	4	4	False	disconnected+cycle+branch+merge	12	0	0	0	0	0	missing, wanted
+4/0>1 0>2 1>0 2>0 3>0	4	5	True	cycle+branch+merge	12	0	0	0	0	0	missing, wanted
+4/0>1 0>2 1>0 2>0 3>1	4	5	True	cycle+branch+merge	24	0	0	0	0	0	missing, wanted
+4/0>1 0>2 1>0 2>1	4	4	False	disconnected+cycle+branch+merge	24	0	0	0	0	0	missing, wanted
+4/0>1 0>2 1>0 2>1 2>3	4	5	True	cycle+branch+merge	24	0	0	0	0	0	missing, wanted
+4/0>1 0>2 1>0 2>1 3>0	4	5	True	cycle+branch+merge	24	0	0	0	0	0	missing, wanted
+4/0>1 0>2 1>0 2>1 3>1	4	5	True	cycle+branch+merge	24	0	0	0	0	0	missing, wanted
+4/0>1 0>2 1>0 2>1 3>2	4	5	True	cycle+branch+merge	24	0	0	0	0	0	missing, wanted
+4/0>1 0>2 1>0 2>3	4	4	True	cycle+branch	24	0	0	0	0	0	missing, wanted
+4/0>1 0>2 1>0 2>3 3>0	4	5	True	cycle+branch+merge	24	0	0	0	0	0	missing, wanted
+4/0>1 0>2 1>0 2>3 3>1	4	5	True	cycle+branch+merge	24	0	0	0	0	0	missing, wanted
+4/0>1 0>2 1>0 2>3 3>2	4	5	True	cycle+branch+merge	24	0	0	0	0	0	missing, wanted
+4/0>1 0>2 1>0 3>0	4	4	True	cycle+branch+merge	24	0	0	0	0	0	missing, wanted
+4/0>1 0>2 1>0 3>0 3>1	4	5	True	cycle+branch+merge	24	0	0	0	0	0	missing, wanted
+4/0>1 0>2 1>0 3>0 3>2	4	5	True	cycle+branch+merge	24	0	0	0	0	0	missing, wanted
+4/0>1 0>2 1>0 3>1	4	4	True	cycle+branch+merge	24	0	0	0	0	0	missing, wanted
+4/0>1 0>2 1>0 3>1 3>2	4	5	True	cycle+branch+merge	24	0	0	0	0	0	missing, wanted
+4/0>1 0>2 1>0 3>2	4	4	True	cycle+branch+merge	24	0	0	0	0	0	missing, wanted
+4/0>1 0>2 1>2	4	3	False	disconnected+branch+merge	24	0	0	0	0	0	missing, wanted
+4/0>1 0>2 1>2 1>3	4	4	True	branch+merge	24	0	0	0	0	0	missing, wanted
+4/0>1 0>2 1>2 1>3 2>3	4	5	True	branch+merge	24	0	0	0	0	0	missing, wanted
+4/0>1 0>2 1>2 1>3 3>0	4	5	True	cycle+branch+merge	24	0	0	0	0	0	missing, wanted
+4/0>1 0>2 1>2 1>3 3>2	4	5	True	branch+merge	24	0	0	0	0	0	missing, wanted
+4/0>1 0>2 1>2 2>1	4	4	False	disconnected+cycle+branch+merge	12	0	0	0	0	0	missing, wanted
+4/0>1 0>2 1>2 2>1 3>0	4	5	True	cycle+branch+merge	12	0	0	0	0	0	missing, wanted
+4/0>1 0>2 1>2 2>1 3>1	4	5	True	cycle+branch+merge	24	0	0	0	0	0	missing, wanted
+4/0>1 0>2 1>2 2>3	4	4	True	branch+merge	24	0	0	0	0	0	missing, wanted
+4/0>1 0>2 1>2 2>3 3>0	4	5	True	cycle+branch+merge	24	0	0	0	0	0	missing, wanted
+4/0>1 0>2 1>2 2>3 3>1	4	5	True	cycle+branch+merge	24	0	0	0	0	0	missing, wanted
+4/0>1 0>2 1>2 2>3 3>2	4	5	True	cycle+branch+merge	24	0	0	0	0	0	missing, wanted
+4/0>1 0>2 1>2 3>0	4	4	True	branch+merge	24	0	0	0	0	0	missing, wanted
+4/0>1 0>2 1>2 3>1	4	4	True	branch+merge	24	0	0	0	0	0	missing, wanted
+4/0>1 0>2 1>2 3>1 3>2	4	5	True	branch+merge	12	0	0	0	0	0	missing, wanted
+4/0>1 0>2 1>2 3>2	4	4	True	branch+merge	24	0	0	0	0	0	missing, wanted
+4/0>1 0>2 1>3	4	3	True	branch	24	0	0	52	0	1	seen
+4/0>1 0>2 1>3 2>3	4	4	True	branch+merge	12	0	0	0	0	1	missing, wanted
+4/0>1 0>2 1>3 2>3 3>0	4	5	True	cycle+branch+merge	12	0	0	0	0	0	missing, wanted
+4/0>1 0>2 1>3 2>3 3>1	4	5	True	cycle+branch+merge	24	0	0	0	0	0	missing, wanted
+4/0>1 0>2 1>3 3>0	4	4	True	cycle+branch	24	0	0	0	0	0	missing, wanted
+4/0>1 0>2 1>3 3>1	4	4	True	cycle+branch+merge	24	0	0	0	0	0	missing, wanted
+4/0>1 0>2 1>3 3>2	4	4	True	branch+merge	24	0	0	0	0	0	missing, wanted
+4/0>1 0>2 3>0	4	3	True	branch	12	0	0	0	0	1	missing, wanted
+4/0>1 0>2 3>1	4	3	True	branch+merge	24	0	0	0	0	0	missing, wanted
+4/0>1 0>2 3>1 3>2	4	4	True	branch+merge	6	0	0	0	0	0	missing, wanted
+4/0>1 1>0	4	2	False	disconnected+cycle	6	0	0	52	0	0	seen
+4/0>1 1>0 2>0	4	3	False	disconnected+cycle+merge	24	0	0	52	0	0	seen
+4/0>1 1>0 2>0 3>0	4	4	True	cycle+merge	12	0	0	0	0	0	missing, wanted
+4/0>1 1>0 2>0 3>1	4	4	True	cycle+merge	12	0	0	0	0	0	missing, wanted
+4/0>1 1>0 2>0 3>2	4	4	True	cycle+merge	24	0	0	0	0	0	missing, wanted
+4/0>1 1>0 2>3	4	3	False	disconnected+cycle	12	0	0	0	0	0	missing, wanted
+4/0>1 1>0 2>3 3>2	4	4	False	disconnected+cycle	3	0	0	0	0	0	missing, wanted
+4/0>1 1>2	4	2	False	disconnected	24	0	0	0	0	0	missing, wanted
+4/0>1 1>2 2>0	4	3	False	disconnected+cycle	8	0	0	0	0	0	missing, wanted
+4/0>1 1>2 2>0 3>0	4	4	True	cycle+merge	24	0	0	0	0	0	missing, wanted
+4/0>1 1>2 2>3	4	3	True	chain	24	0	261	53	0	1	seen
+4/0>1 1>2 2>3 3>0	4	4	True	cycle	6	0	0	0	0	1	missing, wanted
+4/0>1 1>2 3>1	4	3	True	merge	12	0	0	0	0	1	missing, wanted
+4/0>1 1>2 3>2	4	3	True	merge	24	0	0	0	0	0	missing, wanted
+4/0>1 2>1	4	2	False	disconnected+merge	12	0	0	0	0	0	missing, wanted
+4/0>1 2>1 3>1	4	3	True	merge	4	0	0	0	0	1	missing, wanted
+4/0>1 2>3	4	2	False	disconnected	12	0	0	52	0	0	seen
+5/	5	0	False	disconnected	1	0	0	0	0	0	missing, wanted
+5/0>1	5	1	False	disconnected	20	0	0	0	0	0	missing, wanted
+5/0>1 0>2	5	2	False	disconnected+branch	30	0	0	0	0	0	missing, wanted
+5/0>1 0>2 0>3	5	3	False	disconnected+branch	20	0	0	0	0	0	missing, wanted
+5/0>1 0>2 0>3 0>4	5	4	True	branch	5	0	0	0	0	0	missing, wanted
+5/0>1 0>2 0>3 1>0	5	4	False	disconnected+cycle+branch	60	0	0	0	0	0	missing, wanted
+5/0>1 0>2 0>3 1>2	5	4	False	disconnected+branch+merge	120	0	0	0	0	0	missing, wanted
+5/0>1 0>2 0>3 1>4	5	4	True	branch	60	0	0	0	0	0	missing, wanted
+5/0>1 0>2 0>3 4>0	5	4	True	branch	20	0	0	0	0	0	missing, wanted
+5/0>1 0>2 0>3 4>1	5	4	True	branch+merge	60	0	0	0	0	0	missing, wanted
+5/0>1 0>2 1>0	5	3	False	disconnected+cycle+branch	60	0	0	0	0	0	missing, wanted
+5/0>1 0>2 1>0 1>2	5	4	False	disconnected+cycle+branch+merge	30	0	0	0	0	0	missing, wanted
+5/0>1 0>2 1>0 1>3	5	4	False	disconnected+cycle+branch	60	0	0	0	0	0	missing, wanted
+5/0>1 0>2 1>0 2>0	5	4	False	disconnected+cycle+branch+merge	30	0	0	0	0	0	missing, wanted
+5/0>1 0>2 1>0 2>1	5	4	False	disconnected+cycle+branch+merge	60	0	0	0	0	0	missing, wanted
+5/0>1 0>2 1>0 2>3	5	4	False	disconnected+cycle+branch	120	0	0	0	0	0	missing, wanted
+5/0>1 0>2 1>0 3>0	5	4	False	disconnected+cycle+branch+merge	120	0	0	0	0	0	missing, wanted
+5/0>1 0>2 1>0 3>1	5	4	False	disconnected+cycle+branch+merge	120	0	0	0	0	0	missing, wanted
+5/0>1 0>2 1>0 3>2	5	4	False	disconnected+cycle+branch+merge	120	0	0	0	0	0	missing, wanted
+5/0>1 0>2 1>0 3>4	5	4	False	disconnected+cycle+branch	120	0	0	0	0	0	missing, wanted
+5/0>1 0>2 1>2	5	3	False	disconnected+branch+merge	60	0	0	0	0	0	missing, wanted
+5/0>1 0>2 1>2 1>3	5	4	False	disconnected+branch+merge	120	0	0	0	0	0	missing, wanted
+5/0>1 0>2 1>2 2>1	5	4	False	disconnected+cycle+branch+merge	30	0	0	0	0	0	missing, wanted
+5/0>1 0>2 1>2 2>3	5	4	False	disconnected+branch+merge	120	0	0	0	0	0	missing, wanted
+5/0>1 0>2 1>2 3>0	5	4	False	disconnected+branch+merge	120	0	0	0	0	0	missing, wanted
+5/0>1 0>2 1>2 3>1	5	4	False	disconnected+branch+merge	120	0	0	0	0	0	missing, wanted
+5/0>1 0>2 1>2 3>2	5	4	False	disconnected+branch+merge	120	0	0	0	0	0	missing, wanted
+5/0>1 0>2 1>2 3>4	5	4	False	disconnected+branch+merge	120	0	0	0	0	0	missing, wanted
+5/0>1 0>2 1>3	5	3	False	disconnected+branch	120	0	0	30	0	0	seen
+5/0>1 0>2 1>3 1>4	5	4	True	branch	60	0	0	0	0	0	missing, wanted
+5/0>1 0>2 1>3 2>3	5	4	False	disconnected+branch+merge	60	0	0	0	0	0	missing, wanted
+5/0>1 0>2 1>3 2>4	5	4	True	branch	60	0	0	0	0	0	missing, wanted
+5/0>1 0>2 1>3 3>0	5	4	False	disconnected+cycle+branch	120	0	0	0	0	0	missing, wanted
+5/0>1 0>2 1>3 3>1	5	4	False	disconnected+cycle+branch+merge	120	0	0	0	0	0	missing, wanted
+5/0>1 0>2 1>3 3>2	5	4	False	disconnected+branch+merge	120	0	0	0	0	0	missing, wanted
+5/0>1 0>2 1>3 3>4	5	4	True	branch	120	0	0	24	0	0	seen
+5/0>1 0>2 1>3 4>0	5	4	True	branch	120	0	0	26	0	0	seen
+5/0>1 0>2 1>3 4>1	5	4	True	branch+merge	120	0	0	0	0	0	missing, wanted
+5/0>1 0>2 1>3 4>2	5	4	True	branch+merge	120	0	0	0	0	0	missing, wanted
+5/0>1 0>2 1>3 4>3	5	4	True	branch+merge	120	0	0	0	0	0	missing, wanted
+5/0>1 0>2 3>0	5	3	False	disconnected+branch	60	0	0	0	0	0	missing, wanted
+5/0>1 0>2 3>0 4>0	5	4	True	branch+merge	30	0	0	0	0	0	missing, wanted
+5/0>1 0>2 3>0 4>1	5	4	True	branch+merge	120	0	0	0	0	0	missing, wanted
+5/0>1 0>2 3>0 4>3	5	4	True	branch	60	0	0	0	0	2	missing, wanted
+5/0>1 0>2 3>1	5	3	False	disconnected+branch+merge	120	0	0	0	0	0	missing, wanted
+5/0>1 0>2 3>1 3>2	5	4	False	disconnected+branch+merge	30	0	0	0	0	0	missing, wanted
+5/0>1 0>2 3>1 3>4	5	4	True	branch+merge	60	0	0	0	0	0	missing, wanted
+5/0>1 0>2 3>1 4>1	5	4	True	branch+merge	60	0	0	0	0	0	missing, wanted
+5/0>1 0>2 3>1 4>2	5	4	True	branch+merge	60	0	0	0	0	0	missing, wanted
+5/0>1 0>2 3>1 4>3	5	4	True	branch+merge	120	0	0	0	0	0	missing, wanted
+5/0>1 0>2 3>4	5	3	False	disconnected+branch	60	0	0	0	0	0	missing, wanted
+5/0>1 0>2 3>4 4>3	5	4	False	disconnected+cycle+branch	30	0	0	0	0	0	missing, wanted
+5/0>1 1>0	5	2	False	disconnected+cycle	10	0	0	44	0	0	seen
+5/0>1 1>0 2>0	5	3	False	disconnected+cycle+merge	60	0	0	49	0	0	seen
+5/0>1 1>0 2>0 3>0	5	4	False	disconnected+cycle+merge	60	0	0	0	0	0	missing, wanted
+5/0>1 1>0 2>0 3>1	5	4	False	disconnected+cycle+merge	60	0	0	0	0	0	missing, wanted
+5/0>1 1>0 2>0 3>2	5	4	False	disconnected+cycle+merge	120	0	0	48	0	0	seen
+5/0>1 1>0 2>0 3>4	5	4	False	disconnected+cycle+merge	120	0	0	0	0	0	missing, wanted
+5/0>1 1>0 2>3	5	3	False	disconnected+cycle	60	0	0	0	0	0	missing, wanted
+5/0>1 1>0 2>3 3>2	5	4	False	disconnected+cycle	15	0	0	0	0	0	missing, wanted
+5/0>1 1>0 2>3 3>4	5	4	False	disconnected+cycle	60	0	0	0	0	0	missing, wanted
+5/0>1 1>0 2>3 4>3	5	4	False	disconnected+cycle+merge	30	0	0	0	0	0	missing, wanted
+5/0>1 1>2	5	2	False	disconnected	60	0	0	0	0	0	missing, wanted
+5/0>1 1>2 2>0	5	3	False	disconnected+cycle	20	0	0	0	0	0	missing, wanted
+5/0>1 1>2 2>0 3>0	5	4	False	disconnected+cycle+merge	120	0	0	0	0	0	missing, wanted
+5/0>1 1>2 2>0 3>4	5	4	False	disconnected+cycle	40	0	0	0	0	0	missing, wanted
+5/0>1 1>2 2>3	5	3	False	disconnected	120	0	0	0	0	0	missing, wanted
+5/0>1 1>2 2>3 3>0	5	4	False	disconnected+cycle	30	0	0	0	0	0	missing, wanted
+5/0>1 1>2 2>3 3>4	5	4	True	chain	120	0	337	50	0	1	seen
+5/0>1 1>2 2>3 4>1	5	4	True	merge	60	0	0	0	0	0	missing, wanted
+5/0>1 1>2 2>3 4>2	5	4	True	merge	120	0	0	0	0	0	missing, wanted
+5/0>1 1>2 2>3 4>3	5	4	True	merge	120	0	0	0	0	0	missing, wanted
+5/0>1 1>2 3>1	5	3	False	disconnected+merge	60	0	0	0	0	0	missing, wanted
+5/0>1 1>2 3>1 4>1	5	4	True	merge	20	0	0	0	0	0	missing, wanted
+5/0>1 1>2 3>1 4>2	5	4	True	merge	60	0	0	0	0	0	missing, wanted
+5/0>1 1>2 3>2	5	3	False	disconnected+merge	120	0	0	0	0	0	missing, wanted
+5/0>1 1>2 3>2 4>2	5	4	True	merge	60	0	0	0	0	0	missing, wanted
+5/0>1 1>2 3>2 4>3	5	4	True	merge	60	0	0	0	0	0	missing, wanted
+5/0>1 1>2 3>4	5	3	False	disconnected	120	0	0	20	0	0	seen
+5/0>1 2>1	5	2	False	disconnected+merge	30	0	0	0	0	0	missing, wanted
+5/0>1 2>1 3>1	5	3	False	disconnected+merge	20	0	0	0	0	0	missing, wanted
+5/0>1 2>1 3>1 4>1	5	4	True	merge	5	0	0	0	0	0	missing, wanted
+5/0>1 2>1 3>4	5	3	False	disconnected+merge	60	0	0	0	0	0	missing, wanted
+5/0>1 2>3	5	2	False	disconnected	60	0	0	46	0	0	seen
