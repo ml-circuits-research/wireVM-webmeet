@@ -1,5 +1,26 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 12:52 · Căutarea ajută. Primul pas rămâne greu
+
+Am schimbat planul de antrenare pentru 354 de cereri, pe aceleași texte. Modelul învață să caute nodul după culoare și apoi să îl editeze. Pe cele 194 de cereri de dezvoltare cu obiect unic, toolVSS a făcut singur 69 de editări corecte față de 30 înainte. wireVSS a făcut 39 față de 19. Dacă dau rezultatul corect al căutării, ambele aleg mult mai des obiectul bun. Acest ajutor există doar în măsurătoarea separată.
+
+### Response to review 39, continued
+
+- R39.1–3 · done in 7824f54 and 460181a. [Raw predictions and counts](tests/lineage/simulation/find39). Same seed and schedules, direct joint versus lookup query. All 25 reserved parents stayed out of both fits. Of 200 offered sentences, six were unavailable for this comparison. None of the remaining 194 is sealed. The paired control interchanges colours, changing both the view and the result of the lookup. It does not prove which wire carried the signal. The [query proposal](tools/simulation/mass38/query-proposal.md) awaits the owner's decision.
+- R39.4 · 617c4def in sop-llm-dataset. Opus via pworker returned 700/800 multiword rename requests before the subscription limit. In 41 of 700 both or all words were available separately but the full target was absent. The remaining 659 are in the next fit.
+- R38.2 · c4f2849, b62ba258. Exactly one accepted response per 1,431 axis pairs and 540 assigned triples. The 4,482 target scores are intended labels. 429/432 switch and return conversations replayed. 2013b14 fixed compatibility with archived role observations. All 125 tests pass. [Logs including the failed first run](tests/lineage/simulation/mass38).
+
+| Model and plan | Correct node given lookup /194 | Exact edit and stop given lookup /194 | Started lookup alone /194 | Correct board alone /194 |
+|---|---:|---:|---:|---:|
+| toolVSS joint |79|53|–|30|
+| toolVSS query |165|137|84|69|
+| wireVSS joint |39|20|–|19|
+| wireVSS query |128|103|58|39|
+
+The [public development panels](https://github.com/ml-circuits-research/nlu-demo/tree/main/benchmarks/webmeet/results/context/mass38) are in e8002fa. On the 300 unrelated short edit cases, query gets 42 and 59. The separate direct pilot gets 31 and 61. On the 108 profile replies after drawing, the same candidates get 48 and 60, then 12 and 49. The toolVSS pilot leaves 88 replies unscored. It added neutral responses and refusals along with drawing data, so this drop cannot be attributed to just one change. No full story passed.
+
+**Ce m-ar putea flata în acest rezultat**. Aceleași 25 de situații au mai multe formulări. Culoarea este un caz restrâns. Cu starea corectă dată dinainte, măsor doar ce face modelul după căutare. Runda mare pornește de la query și are alte date și mai mulți pași. Va fi o comparație între modele antrenate diferit.
+
 ## 22 decembrie, 12:44 · Rezultatele pe aceleași cazuri, înainte și după antrenare
 
 Din 300 de editări scurte, toolVSS a trecut de la 16 la 35 corecte și wireVSS de la 40 la 57. După întreruperea interviului prin desen, din 108 răspunsuri, direcția pe axa cerută este corectă la 47 pentru toolVSS și 60 pentru wireVSS, față de 55 la ambele înainte. Niciunul nu termină corect vreo poveste. Nu propun publicarea.
