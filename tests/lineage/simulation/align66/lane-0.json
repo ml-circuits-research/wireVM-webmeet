@@ -1,0 +1,79 @@
+{
+  "mass38/lookup41-neighbours-0-1-2-3-4-0": {
+    "parent": "82820199772f7902c57fcf218bf7d0ba8be261ec030cb077e607ab440b11598f",
+    "trace": "7be816efe5d981369f6ce163f9ef6228c3c1cc7ed8242a831b3ab1a4a3fbd2a8",
+    "rows": 4209,
+    "changedQueries": 3808,
+    "packed": "9f4c66197f10124d820e5db4908c144f73a2c38b94753495db6c784f2921345b"
+  },
+  "mass38/lookup41-plans-0-1-opus-1": {
+    "parent": "47e1bf1cd4836ae1ddc9ee8374203993601accf5e0a259a3618da1716fb57d7b",
+    "trace": "4561abbd3b3ef07b99fe6d82413acad83f9f1296ee9eef40fe590109f51185c4",
+    "rows": 4129,
+    "changedQueries": 3387,
+    "packed": "91b291d4c7fdf8304f0ed272fcef62dca521bf79e9004a90883ba49f4e58990d"
+  },
+  "mass38/lookup41-neighbours45-opus-1": {
+    "parent": "fc33744fe8e1c5b662c782af50efccceea70eab985e22627e74732c57016cf06",
+    "trace": "40ff64c8c1ef3ff9e89b6b2ab30fb52525aeabedde9abdd8150c9b5d26796ab6",
+    "rows": 4109,
+    "changedQueries": 3298,
+    "packed": "b80475321f5c825ee6db863198b85e2a650c68df9c578deee78cbbcbd2b3f0d0"
+  },
+  "mass38/lookup41-relative-0-1-opus-0": {
+    "parent": "689acbcd8067810c3ef9d1223c6cbe4787c8cb1406865c7dc04eaa1fe185d572",
+    "trace": "e019ce4232425b0dd8959968d505fb41a1a9d29a2711411759ff47e06a3a9b18",
+    "rows": 3726,
+    "changedQueries": 3627,
+    "packed": "5fe2c0eb56390ae0e9615d0e8949993256820179c5ca28ff01ee07827754f7c3"
+  },
+  "mass38/lookup41-controls45-opus-1": {
+    "parent": "1794870648c9fd9cf1e4361cc0df2fad80a6e2dcd1e4687cb9ab00850a77dd9f",
+    "trace": "beb8bc3bc1f773a12883ea9f51b3ec99bd687e6bb7318288cbff4ee59da8b1f7",
+    "rows": 2403,
+    "changedQueries": 1102,
+    "packed": "7db7ac0a4404d022fc978beb86ddd5688ccb77bb9e4089fbc817a3093e9387d4"
+  },
+  "mass38/lookup41-compound-0-1-opus-0": {
+    "parent": "ec6532a516617c9de91cee5e012a4f2d647e40eb9c085378ce8685bb933a6d0a",
+    "trace": "6bfbececf9e382960487b23cffbf32a477d63b1dbd17b01327c26b4c4c440238",
+    "rows": 2009,
+    "changedQueries": 1870,
+    "packed": "1d2aaa15d1f914ff68a0e68b657e422f9241471a38be08b84737433ae0af0ab7"
+  },
+  "mass38/lookup41-controls-0-1": {
+    "parent": "b9fc1ea9aefc77a5304c894e66c42a2a3495f97cff94642f088f68147c1603b4",
+    "trace": "b2973515ee03247bdb61cab82e2e8c2654931d3bb592f1506a017e4cd07c266a",
+    "rows": 1959,
+    "changedQueries": 415,
+    "packed": "7ce34c73caf1d1d119242cb62033b410d96228603aca622169a684b66ec60ce4"
+  },
+  "mass38/lookup41-relative45-opus-0": {
+    "parent": "cbd437cc0b17afe206de54bc165b7fd347325b0ef75d535193a05a473b37a5e1",
+    "trace": "c9a045214ff34af0f899432bfdd24dc78cb1d0f7b6619f805e3b33955c4dc226",
+    "rows": 1603,
+    "changedQueries": 1540,
+    "packed": "0101cd35f1dca312b361a471ecd666784bb6c21f1036f83ea110c2349cab7298"
+  },
+  "mass38/lookup41-compound45-opus-0": {
+    "parent": "3498b8f8a99159578e348ef83e39d2564192bf085887bac79c51e1a1ec033027",
+    "trace": "782606925ad8fdc791f9a73cb9954468a68d46a740702f25b037357103e95d5c",
+    "rows": 1015,
+    "changedQueries": 875,
+    "packed": "77d104cfe52993c2ec548daa00e1f942128947d1530d19b6171083b105c8913a"
+  },
+  "mass38/lookup41-plans45-opus-2": {
+    "parent": "166df2ff5156832d4abdc210a65a6209373632db1c0cd3af00bd45eb154a3a64",
+    "trace": "2fdbcab54ea8e7c1488edf507cda59a7d1adcc3e938b48f810d9606d505aad97",
+    "rows": 542,
+    "changedQueries": 370,
+    "packed": "38d7a49fed86ad2e02ec279555a63435d8d965b08e91f26cfd3aca4473e400fa"
+  },
+  "mass38/lookup41-neighbours45-agent45-0": {
+    "parent": "5fb9f418731f94adf3f009ae40f213b7b54197c160ed9e3c44790ae497622203",
+    "trace": "4ca0118e0971b5fe56a3a8177a84781c597e26207e9c3f9c02a17dcd3ebf182a",
+    "rows": 84,
+    "changedQueries": 76,
+    "packed": "94359395027d1c25d0e64fd3d95c50a72949d0ffc6fb7f4fbc77cb0f1c891d53"
+  }
+}
