@@ -690,4 +690,4 @@ wireVMTools/diagram/parameters/property.mjs,protocol,"[""property=colour"",""val
 wireVMTools/diagram/parameters/property.mjs,protocol,"[""property=shape"",""value""]","Closed diagram parameter vocabulary and field names, scoped to a selected operation. See review 80."
 wireVMTools/diagram/parameters/property.mjs,protocol,"[""property=size"",""value""]","Closed diagram parameter vocabulary and field names, scoped to a selected operation. See review 80."
 wireVMTools/diagram/parameters/property.mjs,protocol,"[""property=style"",""value""]","Closed diagram parameter vocabulary and field names, scoped to a selected operation. See review 80."
-models/common/editor-execution.mjs,protocol,"[""name"",""arrow"",""property""]","Shared editor parameter rule identifiers, review 84."
+models/common/editor-execution.mjs,protocol,"[""name"",""arrow"",""property"",""size""]","Shared editor parameter rule identifiers, review 84."
