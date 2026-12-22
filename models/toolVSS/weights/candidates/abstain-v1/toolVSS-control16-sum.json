@@ -1,0 +1,36 @@
+{
+  "mode": "toolVSS",
+  "params": {
+    "corpus": "control16",
+    "arm": "frozen",
+    "source": "9ae9ef0c95cffd0564fdc0ace23036f3c3c20f66587e2209d5c854a8581830e9",
+    "context": "sum",
+    "seed": 731,
+    "passes": 1,
+    "menu": "6912ad40e3f93afe7bb16096ef3cff8db8a466b679246fe54b762229ad44b390",
+    "interviewTurns": 1372,
+    "totalTurns": 9822,
+    "lr": 0.00015,
+    "tableShas": {
+      "008": "ddb8d142fc190b8397e61981e94c8fe184d49f73b819ac5e05196ad8d118e905",
+      "016": "d5b1d30978d2be36c0e3f0d861d16da4b4a5c5777ab93824b0c90716f34624bf"
+    },
+    "interruptDigest": "5bab16c1350c20a4bb1c8430b4d74f0f877832fa069882d24fc5bff80b42adaf",
+    "supervision": null,
+    "device": "cpu",
+    "torch": "2.14.0+cu130",
+    "order": "052f23d45064536f4507c21fc1b6282b240368d909125d03277a3b54d5ebe267",
+    "ledger": "1e8791194039e9d0a8549fda533113f0216960c8cd46e1614cef65ba11dcc657",
+    "lossWeights": "e441f3a9659ff7769e936e39a2b6b03f51eb2fd820bd0f69e451d96ac5e209ca"
+  },
+  "log": [
+    {
+      "passNumber": 1,
+      "decisions": 29871,
+      "updates": 692,
+      "loss": 0.47107053166807017,
+      "seconds": 367.03970491299697
+    }
+  ],
+  "sha256": "226b45aaa6422ecf92088b6be20d7f123594e31a342dbc59c9bed95afe35fbc0"
+}
