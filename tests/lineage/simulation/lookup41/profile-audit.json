@@ -1,0 +1,8009 @@
+{
+  "lineage": {
+    "toolVSS": {
+      "refit100": {
+        "archive": "models/toolVSS/weights/candidates/refit-100/toolVSS-refit100-sum.zip",
+        "sha256": "0c8a4bfc2385198e96f4efe1b64703cc8e22b897d52fc62ec8ea39aa2205dc85",
+        "source": "9ae9ef0c95cffd0564fdc0ace23036f3c3c20f66587e2209d5c854a8581830e9",
+        "inputProjection": "pointer",
+        "tables": [
+          "008",
+          "016",
+          "036",
+          "056",
+          "076",
+          "100"
+        ],
+        "passes": null,
+        "tensors": {
+          "words.weight": [
+            16384,
+            80
+          ],
+          "lexical.weight": [
+            192,
+            80
+          ],
+          "current.weight": [
+            16384,
+            192
+          ]
+        }
+      },
+      "gain100": {
+        "archive": "models/toolVSS/weights/candidates/gain-100/toolVSS-gain100-sum.zip",
+        "sha256": "ff5991d05a5ec7d55d953ec6a1e7fd3375e4cfaab3e9642bfc3888efade064c3",
+        "source": "0c8a4bfc2385198e96f4efe1b64703cc8e22b897d52fc62ec8ea39aa2205dc85",
+        "inputProjection": "pointer",
+        "tables": [
+          "008",
+          "016",
+          "036",
+          "056",
+          "076",
+          "100"
+        ],
+        "passes": null,
+        "tensors": {
+          "words.weight": [
+            16384,
+            80
+          ],
+          "lexical.weight": [
+            192,
+            80
+          ],
+          "current.weight": [
+            16384,
+            192
+          ],
+          "gain.weight": [
+            288
+          ]
+        },
+        "gains": {
+          "tool.profile-observe": 0.45141178369522095,
+          "tool.profile-infer": 0.10568056255578995
+        }
+      },
+      "input4": {
+        "archive": "models/toolVSS/weights/candidates/exchanges-v1/toolVSS-input4-sum.zip",
+        "sha256": "81cce79038f492ecfc9b1fdc217cfc24d1af2fd01559d29a7bf3382782fa6074",
+        "source": "e62cf14521a42a2c04ff9a06da50b2d03d40441b13faa0ba2722d1963a1c3604",
+        "inputProjection": null,
+        "tables": [
+          "008",
+          "016"
+        ],
+        "passes": 5,
+        "tensors": {
+          "words.weight": [
+            16384,
+            80
+          ],
+          "lexical.weight": [
+            192,
+            80
+          ]
+        }
+      },
+      "querybase": {
+        "archive": "models/toolVSS/weights/candidates/mass38/toolVSS-mass38-querybase-731.zip",
+        "sha256": "7a9bcbcf63ae153372369c0c501ae6f1e3dcbbf06bbbb2b8d58a26f4fe32c0f1",
+        "source": "81cce79038f492ecfc9b1fdc217cfc24d1af2fd01559d29a7bf3382782fa6074",
+        "inputProjection": null,
+        "tables": [],
+        "passes": 1,
+        "tensors": {
+          "words.weight": [
+            16384,
+            80
+          ],
+          "lexical.weight": [
+            192,
+            80
+          ]
+        }
+      },
+      "query": {
+        "archive": "models/toolVSS/weights/candidates/mass38/toolVSS-mass38-query-731.zip",
+        "sha256": "c887db932bf4defca4c3f59a233cf275bd166605f9b207c1d2d3b086530d6e1d",
+        "source": "7a9bcbcf63ae153372369c0c501ae6f1e3dcbbf06bbbb2b8d58a26f4fe32c0f1",
+        "inputProjection": null,
+        "tables": [],
+        "passes": 3,
+        "tensors": {
+          "words.weight": [
+            16384,
+            80
+          ],
+          "lexical.weight": [
+            192,
+            80
+          ]
+        }
+      },
+      "pairs": {
+        "archive": "models/toolVSS/weights/candidates/mass38/toolVSS-mass38-pairs-731.zip",
+        "sha256": "fe39a96fca5ab5936cbf5c2d9b6d7171614511f689001ba8e352984b470251e3",
+        "source": "c887db932bf4defca4c3f59a233cf275bd166605f9b207c1d2d3b086530d6e1d",
+        "inputProjection": null,
+        "tables": [],
+        "passes": 3,
+        "tensors": {
+          "words.weight": [
+            16384,
+            80
+          ],
+          "lexical.weight": [
+            192,
+            80
+          ]
+        }
+      }
+    },
+    "wireVSS": {
+      "refit100": {
+        "archive": "models/wireVSS/weights/candidates/refit-100/wireVSS-refit100-copied.zip",
+        "sha256": "215d9ffc0b2d4fde436f96ec4ea82a82c1188393d8f2b1383020adf98fe809bd",
+        "source": "75a19e927f92252d6966fff543ed2327153123ab5211d32a7e66052814c32626",
+        "inputProjection": "pointer",
+        "tables": [
+          "008",
+          "016",
+          "036",
+          "056",
+          "076",
+          "100"
+        ],
+        "passes": null,
+        "tensors": {
+          "words.weight": [
+            16384,
+            80
+          ],
+          "lexical.weight": [
+            192,
+            80
+          ],
+          "current.weight": [
+            16384,
+            192
+          ]
+        }
+      },
+      "gain100": {
+        "archive": "models/wireVSS/weights/candidates/gain-100/wireVSS-gain100-copied.zip",
+        "sha256": "d644ae14d8fd972347bc68e542fa1e373eaca03dbd0eb3e55891f98f13a27d1c",
+        "source": "215d9ffc0b2d4fde436f96ec4ea82a82c1188393d8f2b1383020adf98fe809bd",
+        "inputProjection": "pointer",
+        "tables": [
+          "008",
+          "016",
+          "036",
+          "056",
+          "076",
+          "100"
+        ],
+        "passes": null,
+        "tensors": {
+          "words.weight": [
+            16384,
+            80
+          ],
+          "lexical.weight": [
+            192,
+            80
+          ],
+          "current.weight": [
+            16384,
+            192
+          ],
+          "gain.weight": [
+            288
+          ]
+        },
+        "gains": {
+          "tool.profile-observe": 0.4257297217845917,
+          "tool.profile-infer": 0.11869096010923386
+        }
+      },
+      "input4": {
+        "archive": "models/wireVSS/weights/candidates/exchanges-v1/wireVSS-input4-copied.zip",
+        "sha256": "0d77f3dd50699cca1ba1503818eb1571927fe646416dc3bc2c4be156b5fbc4f8",
+        "source": "a1fe65968253c1482b673fd6d7dd79594d1131515f25265b4454f229381895a3",
+        "inputProjection": null,
+        "tables": [
+          "008",
+          "016"
+        ],
+        "passes": 5,
+        "tensors": {
+          "words.weight": [
+            16384,
+            80
+          ],
+          "lexical.weight": [
+            192,
+            80
+          ]
+        }
+      },
+      "querybase": {
+        "archive": "models/wireVSS/weights/candidates/mass38/wireVSS-mass38-querybase-731.zip",
+        "sha256": "5a5678209432e5b099de7a3ea367c72aa9d4c0d00100994404b4c31fa82af2ff",
+        "source": "0d77f3dd50699cca1ba1503818eb1571927fe646416dc3bc2c4be156b5fbc4f8",
+        "inputProjection": null,
+        "tables": [],
+        "passes": 1,
+        "tensors": {
+          "words.weight": [
+            16384,
+            80
+          ],
+          "lexical.weight": [
+            192,
+            80
+          ]
+        }
+      },
+      "query": {
+        "archive": "models/wireVSS/weights/candidates/mass38/wireVSS-mass38-query-731.zip",
+        "sha256": "68b6ed0526eea94b84489a965ec68cf7c992e1f4a46a7b4d00f25fcd3f26f27c",
+        "source": "5a5678209432e5b099de7a3ea367c72aa9d4c0d00100994404b4c31fa82af2ff",
+        "inputProjection": null,
+        "tables": [],
+        "passes": 3,
+        "tensors": {
+          "words.weight": [
+            16384,
+            80
+          ],
+          "lexical.weight": [
+            192,
+            80
+          ]
+        }
+      },
+      "pairs": {
+        "archive": "models/wireVSS/weights/candidates/mass38/wireVSS-mass38-pairs-731.zip",
+        "sha256": "ab77798fd25e1716898157dc05439435a2f89899216ea5883a98d153afcc9a8b",
+        "source": "68b6ed0526eea94b84489a965ec68cf7c992e1f4a46a7b4d00f25fcd3f26f27c",
+        "inputProjection": null,
+        "tables": [],
+        "passes": 3,
+        "tensors": {
+          "words.weight": [
+            16384,
+            80
+          ],
+          "lexical.weight": [
+            192,
+            80
+          ]
+        }
+      }
+    }
+  },
+  "packed": {
+    "exchanges-v1": {
+      "trace": "a00caed6645efc229b9c2a85816781cbd273c312f8253416113ec374ed5aba33",
+      "rows": 9822,
+      "decisions": 29871,
+      "masked": 477,
+      "gold": "09723c4da20dfe3b9347a6f804138fd718f362a41cc9f12e5ffa6055836afa0e",
+      "active": "ebd2d64c55e2ce8e064dde468108ae44a5f216f109c2f6d77523316a85ae3fb4",
+      "all": {
+        "tool.profile-observe": {
+          "scores": [
+            34,
+            320,
+            0,
+            635,
+            84
+          ],
+          "low": 354,
+          "middle": 0,
+          "high": 719
+        },
+        "tool.profile-infer": {
+          "scores": [
+            0,
+            203,
+            0,
+            1228,
+            4
+          ],
+          "low": 203,
+          "middle": 0,
+          "high": 1232
+        }
+      },
+      "relation": {
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              33,
+              253,
+              0,
+              254,
+              60
+            ],
+            "low": 286,
+            "middle": 0,
+            "high": 314
+          },
+          "tool.profile-infer": {
+            "scores": [
+              0,
+              91,
+              0,
+              198,
+              3
+            ],
+            "low": 91,
+            "middle": 0,
+            "high": 201
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              1,
+              67,
+              0,
+              381,
+              24
+            ],
+            "low": 68,
+            "middle": 0,
+            "high": 405
+          },
+          "tool.profile-infer": {
+            "scores": [
+              0,
+              112,
+              0,
+              1030,
+              1
+            ],
+            "low": 112,
+            "middle": 0,
+            "high": 1031
+          }
+        },
+        "noOpenQuestion": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          }
+        }
+      }
+    },
+    "stories35/scene": {
+      "trace": "b4c09749ab2228e79f360df3794c7e46305981f37aa1f974d985ce7f25ad88bf",
+      "rows": 2488,
+      "decisions": 11805,
+      "masked": 0,
+      "gold": "fa7d4b5b83778cb3a5407e24b3fe2ceb809c24c3cea92c63429ffd8258642b83",
+      "active": "87f3ad2941192884abb0f2daf3dcf7cc4e0c984521ece0c90b3d351a7a2329ad"
+    },
+    "mass38/find39": {
+      "trace": "ef3d5a6e3a018d91cfa7b9ae3f9a91da25b985c9690771c593c9573946a4e17a",
+      "rows": 3309,
+      "decisions": 7777,
+      "masked": 0,
+      "gold": "edb6b9df8661b2a827ada28b9d69ec3f53172790c9470cd093dfef1978cc9d2e",
+      "active": "9135b5ff44b00225894bb08f094141ffbde2b42a98876d6de6566acc8b1c2cb6"
+    },
+    "mass38/drawPlans38": {
+      "trace": "3e46b51d2c7b65aa7b0fe5b98ae59a6af60e06409b00e09afa0bf9f35f00c0bf",
+      "rows": 2361,
+      "decisions": 4874,
+      "masked": 0,
+      "gold": "7ce8efc815b0e92c3b7e83eef12f79b79aa8e4ceac14c384ba4a85d709b44534",
+      "active": "17ffb71ee139867a9d352941654a524b8b04096c546c91aeef3f3bf6abe637f8"
+    },
+    "mass38/factsPlans38": {
+      "trace": "b761a6e5bf2e4ad19f0b2627fa8368a7eceb49ba97271650427d1003d03d24ae",
+      "rows": 328,
+      "decisions": 1040,
+      "masked": 0,
+      "gold": "c9bb521e13d1430f4496b3d42072518d5c46cd113ba10b892a69ade5f52e0165",
+      "active": "c5eae18b3100d7046af46c5bc44d38efe04de62ac3b64c3510e586282e76e20a"
+    },
+    "conversationPlans38/knowledge": {
+      "trace": "5f9656f1bcd67eca720e22400ecbd5c8293c36a4cd79deac8a49941f4ff35ebb",
+      "rows": 118,
+      "decisions": 354,
+      "masked": 0,
+      "gold": "a71b23320515488fd7510dbf3c9109ff1bbf7f83661fda36564dee9ecfb969f9",
+      "active": "3140fbee7f1d98ffd20efb2c3e133505336a4bd2e619d20078386d16b1f8da62"
+    },
+    "conversationPlans38/observeFast": {
+      "trace": "10b179aef5db5626a6e430982c38a655c9650e935f18d2fb0f14e43e0724a949",
+      "rows": 1989,
+      "decisions": 7956,
+      "masked": 0,
+      "gold": "e8197e01a2a6fff1a509eb4efd10b4d20fe574a6f28a64aa09195ae2944706eb",
+      "active": "876b95336507785d8f4838cf5e4b852f11326be9e8da950a9f0004e9cea6d909",
+      "all": {
+        "tool.profile-observe": {
+          "scores": [
+            394,
+            395,
+            401,
+            396,
+            403
+          ],
+          "low": 789,
+          "middle": 401,
+          "high": 799
+        },
+        "tool.profile-infer": {
+          "scores": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "low": 0,
+          "middle": 0,
+          "high": 0
+        }
+      },
+      "relation": {
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              394,
+              395,
+              401,
+              396,
+              403
+            ],
+            "low": 789,
+            "middle": 401,
+            "high": 799
+          },
+          "tool.profile-infer": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          }
+        },
+        "noOpenQuestion": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          }
+        }
+      }
+    },
+    "conversationPlans38/infer": {
+      "trace": "45eb1da93a076d1b2ec3663c943d209bdfa711d4866a96bfea70c89427f97d59",
+      "rows": 2118,
+      "decisions": 8472,
+      "masked": 0,
+      "gold": "8c39a698104f38bcde0c6102e8ab5a215f303629b9fc36a4bb4b164b382df6f3",
+      "active": "c1dbcbb2737ba7f27841625de1b9f45b691ae68bccf8b3ef66a90dfc74a9db87",
+      "all": {
+        "tool.profile-observe": {
+          "scores": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "low": 0,
+          "middle": 0,
+          "high": 0
+        },
+        "tool.profile-infer": {
+          "scores": [
+            422,
+            425,
+            424,
+            421,
+            426
+          ],
+          "low": 847,
+          "middle": 424,
+          "high": 847
+        }
+      },
+      "relation": {
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              422,
+              425,
+              424,
+              421,
+              426
+            ],
+            "low": 847,
+            "middle": 424,
+            "high": 847
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          }
+        },
+        "noOpenQuestion": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          }
+        }
+      }
+    },
+    "conversationPlans38/flows": {
+      "trace": "d36d2a148c38630e4c2d7d13227a7e1c65fc91c3a3b1e199eee979d71357ee8a",
+      "rows": 216,
+      "decisions": 504,
+      "masked": 0,
+      "gold": "aa2cfd7ec84e542b83e90a4c6950e2ce1589dffacbd112195cd266c1c38f1255",
+      "active": "4b7cc3caa281c26b69408200dd7b612c6167ee3fbc6e09a8d284ad1a00e6713d",
+      "all": {
+        "tool.profile-observe": {
+          "scores": [
+            2,
+            3,
+            4,
+            4,
+            3
+          ],
+          "low": 5,
+          "middle": 4,
+          "high": 7
+        },
+        "tool.profile-infer": {
+          "scores": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "low": 0,
+          "middle": 0,
+          "high": 0
+        }
+      },
+      "relation": {
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              1,
+              2,
+              1,
+              2,
+              2
+            ],
+            "low": 3,
+            "middle": 1,
+            "high": 4
+          },
+          "tool.profile-infer": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              1,
+              1,
+              3,
+              2,
+              1
+            ],
+            "low": 2,
+            "middle": 3,
+            "high": 3
+          },
+          "tool.profile-infer": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          }
+        },
+        "noOpenQuestion": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          }
+        }
+      }
+    },
+    "conversationPlans38/supplement": {
+      "trace": "dee61eb23f0ecccb6c7918aaaf2a8eb952db013b9c6e41f123c30bafd4e999ec",
+      "rows": 140,
+      "decisions": 560,
+      "masked": 0,
+      "gold": "dcfede97f9d2b7a7f910c3b2d6c004971b86f5dfecaaa4fa6c1a12021da85575",
+      "active": "6e2b5fb4266ed3ea38e0c58cc67df391e8f5000b4c82f44648d38553ec028d3c",
+      "all": {
+        "tool.profile-observe": {
+          "scores": [
+            31,
+            31,
+            26,
+            28,
+            24
+          ],
+          "low": 62,
+          "middle": 26,
+          "high": 52
+        },
+        "tool.profile-infer": {
+          "scores": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "low": 0,
+          "middle": 0,
+          "high": 0
+        }
+      },
+      "relation": {
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              31,
+              31,
+              26,
+              28,
+              24
+            ],
+            "low": 62,
+            "middle": 26,
+            "high": 52
+          },
+          "tool.profile-infer": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          }
+        },
+        "noOpenQuestion": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          }
+        }
+      }
+    },
+    "mass38/drawFill39": {
+      "trace": "1f3ea33cd15f97f1edc672cf3000cbc15aa3d4fca1941b7a5c34e727e3668e7a",
+      "rows": 116,
+      "decisions": 232,
+      "masked": 0,
+      "gold": "6308080248187a4fc4aae60eabdb5c8639b4d2396b99c396d9f06426d54cf283",
+      "active": "1f2ba4f086acbc88b261644a031391c2103c0806aea4be71b33e6279a51c01b0"
+    },
+    "mass38/drawSchema39": {
+      "trace": "94333bd7077a8f933f0630fa7f1b68063638edeb342ef589344f9de117356ca6",
+      "rows": 117,
+      "decisions": 234,
+      "masked": 0,
+      "gold": "ea54968fdf09a285048cbd2ad5e26626faba9a9818ab5b3806cb9ab48d233df1",
+      "active": "5997d5878a7af1ff0f173af05932490dfedc58dd717c8d90577a88423b88aedf"
+    },
+    "mass38/freshSearch39": {
+      "trace": "20492bbca883d08381facca0c94e047e25f8556b8364fd23f11b9715fa354e02",
+      "rows": 2195,
+      "decisions": 4977,
+      "masked": 0,
+      "gold": "b70ebbb4886ef9a69ee34dc1917a7726649a5a65c5dbc86b3cd0e33fd1d15ccb",
+      "active": "46bcad5afbcc3b885b7641317854ff7c5bc0f4305891daf399d8ffb6d5aef5c1"
+    },
+    "mass38/pairs39-revision": {
+      "trace": "35d190ce6a284c86bb2c8e4e5bab9d50584a55d63ac061e305149ea1fcc7252a",
+      "rows": 40,
+      "decisions": 128,
+      "masked": 0,
+      "gold": "cd87e76a920a739da0355a7f26b8d9ba0fbffb463fb176b9952a3c66830d29cb",
+      "active": "7eb24a18990ee4c958c89773da6cc9fbc5c278357762d02ec6ab947eb28726ff"
+    },
+    "mass38/pairs39-00": {
+      "trace": "65a20a1311e53afd025b9e444a3229fad4257d98ddb7f69d19de58d7fe3d931d",
+      "rows": 2018,
+      "decisions": 6478,
+      "masked": 0,
+      "gold": "256e940d34a5c7e7b4692cec0f3818df453aaaf1041502021f1b37e6df83a01b",
+      "active": "86d0bf5d1c29855f01326b1faae114f1e74f10f7be5bef85fe4fc97207f7b467"
+    },
+    "mass38/pairs39-01": {
+      "trace": "474acf0abf0520ed93ff6f50fc805cd6248fe7995421c80e985fb3380a497061",
+      "rows": 2017,
+      "decisions": 6373,
+      "masked": 0,
+      "gold": "e49b0037d00dd7341378ea53195990ab2194fe3a18d8d7d6a771f8bde26b98a2",
+      "active": "9d7509fcf3d05d499e7d710b69c1211fe839d43f12138c286432515cc5570648"
+    },
+    "mass38/pairs39-02": {
+      "trace": "a721e4276dec09ce87c1dd65298b7f602040b39a24028c5b2bd3a7ce5f108348",
+      "rows": 2019,
+      "decisions": 6403,
+      "masked": 0,
+      "gold": "f10efe03dd2d7afe64268895c4e0c0db263f66eae1929bad46653b86bac4270f",
+      "active": "4f88006e214172be3ae63556314a74a222cc29dfe53f4cd59bbebb6f0e105fda"
+    },
+    "mass38/pairs39-03": {
+      "trace": "b4d16dd455f3827b2ae47372f1ae786d53836d1f18409f8834a869c0036571c5",
+      "rows": 2019,
+      "decisions": 6462,
+      "masked": 0,
+      "gold": "8f7406de80f5867e6a3499ffdf8b9d60ddcd3fd7d91aa9da14d16a8e753a7e5a",
+      "active": "0c8181f0e874b66b6527fb9ac6b3a86879afa20f61a651b93f93e5538518a1f6"
+    },
+    "mass38/pairs39-04": {
+      "trace": "6fa713e36f1be42a5425d4cbfa6fad3dc3735869eb2d41eab95c4453ec48eeb4",
+      "rows": 2021,
+      "decisions": 6427,
+      "masked": 0,
+      "gold": "34c44a6b8b493480045038b0109e2cc2a6682604abd85917d558ed96fc9cb9db",
+      "active": "9b929e129fd3b360ef5ec83a351e0f0b59eedf9d39399eb44247cbda108964c1"
+    },
+    "mass38/pairs39-05": {
+      "trace": "de56047a47ab96d4a62db7eb6af021811c6561f101fd2ea060f82b7ad3c25645",
+      "rows": 2021,
+      "decisions": 6299,
+      "masked": 0,
+      "gold": "4a0d5b8d19cbf2e1f11dd946840b451c23bccab1dbe10725182b51b4095737d4",
+      "active": "1bae7384251b667099c1984f87765cac2470cae47d3798d0ee1ebde90f72bca8"
+    },
+    "mass38/pairs39-06": {
+      "trace": "41ab86d25603e43adb7721a73e13988b723deae30479e549389d4ccadabe7c18",
+      "rows": 2021,
+      "decisions": 6461,
+      "masked": 0,
+      "gold": "5909df46ee14c1882f763093e513a4292e5473a2c314bd467ee0617fcf2a3235",
+      "active": "1706df7c370b7db093bb8c6d5fc36bb78742dc4a820bb3304753d3d449a35eae"
+    },
+    "mass38/pairs39-07": {
+      "trace": "e1d43bcd7f19fd95e0d20e099b9539c945cc9a24d5c78a1e578743af0cf767fe",
+      "rows": 2018,
+      "decisions": 6450,
+      "masked": 0,
+      "gold": "2b89e9957ef163aaacbd4c3ab741aa9a1d0d8e4c84c2f6c1bcfce0d502f7a80d",
+      "active": "0207c48c86c6da958c76eafc2266c217ecea3403c5a3195c1e7db571abb49881"
+    },
+    "conversationPlans38/multi": {
+      "trace": "9df0525e94138f0fdf048602bb096603a0d91caec9b045a3f1c9b936dde213ae",
+      "rows": 1826,
+      "decisions": 9631,
+      "masked": 0,
+      "gold": "6f46eee64002b01b665267c0c0e4dccbde54afb02926ba3c80034ddb1fe3a94c",
+      "active": "976af804ebbbe289b0d70035fa879b12e819a7a29fd3380cadf1722fd0a614fb",
+      "all": {
+        "tool.profile-observe": {
+          "scores": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "low": 0,
+          "middle": 0,
+          "high": 0
+        },
+        "tool.profile-infer": {
+          "scores": [
+            826,
+            816,
+            840,
+            832,
+            839
+          ],
+          "low": 1642,
+          "middle": 840,
+          "high": 1671
+        }
+      },
+      "relation": {
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              355,
+              339,
+              356,
+              385,
+              391
+            ],
+            "low": 694,
+            "middle": 356,
+            "high": 776
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              471,
+              477,
+              484,
+              447,
+              448
+            ],
+            "low": 948,
+            "middle": 484,
+            "high": 895
+          }
+        },
+        "noOpenQuestion": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          }
+        }
+      }
+    },
+    "conversationPlans38/multiFill": {
+      "trace": "527bd4a2fbc7062420a4fb31c4d66663f2d155b8a1e7afacce908ae0f1dd3695",
+      "rows": 125,
+      "decisions": 659,
+      "masked": 0,
+      "gold": "1546470bb5b63621257be7ec1015bfff865b35b7f78a81a5b908d4bf91102d3b",
+      "active": "1e06136cb94b8e15f1f5e899035a356e1ee5bfe16a8db44f116506b3494eed0a",
+      "all": {
+        "tool.profile-observe": {
+          "scores": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "low": 0,
+          "middle": 0,
+          "high": 0
+        },
+        "tool.profile-infer": {
+          "scores": [
+            61,
+            63,
+            48,
+            58,
+            54
+          ],
+          "low": 124,
+          "middle": 48,
+          "high": 112
+        }
+      },
+      "relation": {
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              26,
+              29,
+              26,
+              23,
+              21
+            ],
+            "low": 55,
+            "middle": 26,
+            "high": 44
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              35,
+              34,
+              22,
+              35,
+              33
+            ],
+            "low": 69,
+            "middle": 22,
+            "high": 68
+          }
+        },
+        "noOpenQuestion": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          }
+        }
+      }
+    },
+    "conversationPlans38/multiShort": {
+      "trace": "33d2307ae46961f60eb89739ed4c12f3959a7bafb3d33e9dab0affda67f48757",
+      "rows": 20,
+      "decisions": 105,
+      "masked": 0,
+      "gold": "eba30087fd099303eab2f5f55f063f8efc85548071ad241a6feffdec3926e641",
+      "active": "eae9b275768e0ca89b8c112ef68713117dea38774d2087b8ee1ce58fc3f882cc",
+      "all": {
+        "tool.profile-observe": {
+          "scores": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "low": 0,
+          "middle": 0,
+          "high": 0
+        },
+        "tool.profile-infer": {
+          "scores": [
+            9,
+            9,
+            7,
+            8,
+            12
+          ],
+          "low": 18,
+          "middle": 7,
+          "high": 20
+        }
+      },
+      "relation": {
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              4,
+              5,
+              3,
+              5,
+              3
+            ],
+            "low": 9,
+            "middle": 3,
+            "high": 8
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              5,
+              4,
+              4,
+              3,
+              9
+            ],
+            "low": 9,
+            "middle": 4,
+            "high": 12
+          }
+        },
+        "noOpenQuestion": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          }
+        }
+      }
+    },
+    "conversationPlans38/returns": {
+      "trace": "3517e556bd4100f4dd37937e87c47c144b385b99ebea1034b61809b6b2ad7c21",
+      "rows": 1588,
+      "decisions": 4731,
+      "masked": 0,
+      "gold": "b33915957772e918790926249640544b8dfb3f791740ba0dd98f4a31a4211022",
+      "active": "39dc972fa00d89b6e5f3caeeafed745d07380dac86afd116999451c8d513b24b",
+      "all": {
+        "tool.profile-observe": {
+          "scores": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "low": 0,
+          "middle": 0,
+          "high": 0
+        },
+        "tool.profile-infer": {
+          "scores": [
+            53,
+            54,
+            54,
+            54,
+            53
+          ],
+          "low": 107,
+          "middle": 54,
+          "high": 107
+        }
+      },
+      "relation": {
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              53,
+              54,
+              54,
+              54,
+              53
+            ],
+            "low": 107,
+            "middle": 54,
+            "high": 107
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          }
+        },
+        "noOpenQuestion": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          }
+        }
+      }
+    },
+    "conversationPlans38/neutral": {
+      "trace": "f4e69082c4b971167c595c157c7855e876be83bfe44cc4cac95cbda26fb12fb8",
+      "rows": 1720,
+      "decisions": 5160,
+      "masked": 0,
+      "gold": "1ff1df931630f016ebd016ff2e4cba297f104f36ec0be745ca5609443d22eb8a",
+      "active": "1da616fa0150f74f6651e33df86cfbcbb4885d998d250bd9a0f84b76c4b0d54a"
+    },
+    "conversationPlans38/refusal": {
+      "trace": "8e91d370ab569285b1070b28cce92c2dce90cd608cfd8690dcab3f829a16e8ce",
+      "rows": 432,
+      "decisions": 1296,
+      "masked": 0,
+      "gold": "0e0afaa4d1531239997459940d49717ea36c08035a17821ea2b99d9107bf9548",
+      "active": "aee1bd67571aeda3707deb180ddbf0ee595cf611f60d4b8e675fa07feaf674f6"
+    },
+    "mass38/rename39": {
+      "trace": "5aeb0bd45d7f1aed911bea3d8c30e223856e61ee7ff7e713ce5baa545fcfb3d1",
+      "rows": 659,
+      "decisions": 1318,
+      "masked": 0,
+      "gold": "03b38c51cd0b07a4b6a2ffbb48c5a824b8cf1e31f07cc234f580397a90ef9d2f",
+      "active": "970fc66f436018d086305219eccd90e1ee905a40187fca51ac9704facba5256b"
+    },
+    "interrupted39": {
+      "trace": "45404802ab173305895fad91a1e4ff526d6126f7bcce2020f05503f76cec5f03",
+      "rows": 4270,
+      "decisions": 14928,
+      "masked": 0,
+      "gold": "bd10a51908c8d3806423361df378a9dc2ad90b0be968248a07e5a4baada8b926",
+      "active": "6092fab86a4ef034ad9785efe85ce06c1a7042fcf12fec5200b317771d574443",
+      "all": {
+        "tool.profile-observe": {
+          "scores": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "low": 0,
+          "middle": 0,
+          "high": 0
+        },
+        "tool.profile-infer": {
+          "scores": [
+            422,
+            425,
+            424,
+            421,
+            426
+          ],
+          "low": 847,
+          "middle": 424,
+          "high": 847
+        }
+      },
+      "relation": {
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              422,
+              425,
+              424,
+              421,
+              426
+            ],
+            "low": 847,
+            "middle": 424,
+            "high": 847
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          }
+        },
+        "noOpenQuestion": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          }
+        }
+      }
+    }
+  },
+  "stages": {
+    "querybase": {
+      "schedules": [
+        "fa6aba44863895d10812b81767bab17599181fccde1a150c977d1e002288de3f"
+      ],
+      "perPass": {
+        "tool.profile-observe": {
+          "scores": [
+            34,
+            320,
+            0,
+            635,
+            84
+          ],
+          "low": 354,
+          "middle": 0,
+          "high": 719
+        },
+        "tool.profile-infer": {
+          "scores": [
+            0,
+            203,
+            0,
+            1228,
+            4
+          ],
+          "low": 203,
+          "middle": 0,
+          "high": 1232
+        }
+      },
+      "complete": {
+        "tool.profile-observe": {
+          "scores": [
+            34,
+            320,
+            0,
+            635,
+            84
+          ],
+          "low": 354,
+          "middle": 0,
+          "high": 719
+        },
+        "tool.profile-infer": {
+          "scores": [
+            0,
+            203,
+            0,
+            1228,
+            4
+          ],
+          "low": 203,
+          "middle": 0,
+          "high": 1232
+        }
+      }
+    },
+    "query": {
+      "schedules": [
+        "9673f4e5ea230dcc9a7017dfaecb05a6259a3c0868bdc317b891da2bf264976f",
+        "e4ff0eaa836b778618ca69e4ee7395f4c088785941929b769ce932b061798fc7",
+        "3a81a041459c9bbf1157ba1f4b38b9a3b3766249b424d69384b700006e182ee0"
+      ],
+      "perPass": {
+        "tool.profile-observe": {
+          "scores": [
+            461,
+            749,
+            431,
+            1063,
+            514
+          ],
+          "low": 1210,
+          "middle": 431,
+          "high": 1577
+        },
+        "tool.profile-infer": {
+          "scores": [
+            422,
+            628,
+            424,
+            1649,
+            430
+          ],
+          "low": 1050,
+          "middle": 424,
+          "high": 2079
+        }
+      },
+      "complete": {
+        "tool.profile-observe": {
+          "scores": [
+            1383,
+            2247,
+            1293,
+            3189,
+            1542
+          ],
+          "low": 3630,
+          "middle": 1293,
+          "high": 4731
+        },
+        "tool.profile-infer": {
+          "scores": [
+            1266,
+            1884,
+            1272,
+            4947,
+            1290
+          ],
+          "low": 3150,
+          "middle": 1272,
+          "high": 6237
+        }
+      }
+    },
+    "pairs": {
+      "schedules": [
+        "21046207fb5d9236b381db10593e0af6f4b0e47b128ca8e4c2dc50b090539464",
+        "6be1af616d21d9bcbd0e421e10c8d7bc257fc732105884d5e7c0e9f6f228a9a8",
+        "6314898d47900fab7b43213b84dc2b726d07d2cce87ec1c25d0ad53874fb82c7"
+      ],
+      "perPass": {
+        "tool.profile-observe": {
+          "scores": [
+            461,
+            749,
+            431,
+            1063,
+            514
+          ],
+          "low": 1210,
+          "middle": 431,
+          "high": 1577
+        },
+        "tool.profile-infer": {
+          "scores": [
+            1371,
+            1570,
+            1373,
+            2601,
+            1388
+          ],
+          "low": 2941,
+          "middle": 1373,
+          "high": 3989
+        }
+      },
+      "complete": {
+        "tool.profile-observe": {
+          "scores": [
+            1383,
+            2247,
+            1293,
+            3189,
+            1542
+          ],
+          "low": 3630,
+          "middle": 1293,
+          "high": 4731
+        },
+        "tool.profile-infer": {
+          "scores": [
+            4113,
+            4710,
+            4119,
+            7803,
+            4164
+          ],
+          "low": 8823,
+          "middle": 4119,
+          "high": 11967
+        }
+      }
+    }
+  },
+  "cumulativeMass38": {
+    "tool.profile-observe": {
+      "scores": [
+        2800,
+        4814,
+        2586,
+        7013,
+        3168
+      ],
+      "low": 7614,
+      "middle": 2586,
+      "high": 10181
+    },
+    "tool.profile-infer": {
+      "scores": [
+        5379,
+        6797,
+        5391,
+        13978,
+        5458
+      ],
+      "low": 12176,
+      "middle": 5391,
+      "high": 19436
+    }
+  },
+  "relation": {
+    "pairs": {
+      "asked": {
+        "tool.profile-observe": {
+          "scores": [
+            459,
+            681,
+            428,
+            680,
+            489
+          ],
+          "low": 1140,
+          "middle": 428,
+          "high": 1169
+        },
+        "tool.profile-infer": {
+          "scores": [
+            860,
+            943,
+            863,
+            1086,
+            897
+          ],
+          "low": 1803,
+          "middle": 863,
+          "high": 1983
+        }
+      },
+      "other": {
+        "tool.profile-observe": {
+          "scores": [
+            2,
+            68,
+            3,
+            383,
+            25
+          ],
+          "low": 70,
+          "middle": 3,
+          "high": 408
+        },
+        "tool.profile-infer": {
+          "scores": [
+            511,
+            627,
+            510,
+            1515,
+            491
+          ],
+          "low": 1138,
+          "middle": 510,
+          "high": 2006
+        }
+      },
+      "noOpenQuestion": {
+        "tool.profile-observe": {
+          "scores": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "low": 0,
+          "middle": 0,
+          "high": 0
+        },
+        "tool.profile-infer": {
+          "scores": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "low": 0,
+          "middle": 0,
+          "high": 0
+        }
+      }
+    },
+    "interrupted39": {
+      "asked": {
+        "tool.profile-observe": {
+          "scores": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "low": 0,
+          "middle": 0,
+          "high": 0
+        },
+        "tool.profile-infer": {
+          "scores": [
+            422,
+            425,
+            424,
+            421,
+            426
+          ],
+          "low": 847,
+          "middle": 424,
+          "high": 847
+        }
+      },
+      "other": {
+        "tool.profile-observe": {
+          "scores": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "low": 0,
+          "middle": 0,
+          "high": 0
+        },
+        "tool.profile-infer": {
+          "scores": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "low": 0,
+          "middle": 0,
+          "high": 0
+        }
+      },
+      "noOpenQuestion": {
+        "tool.profile-observe": {
+          "scores": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "low": 0,
+          "middle": 0,
+          "high": 0
+        },
+        "tool.profile-infer": {
+          "scores": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "low": 0,
+          "middle": 0,
+          "high": 0
+        }
+      }
+    }
+  },
+  "byAxis": {
+    "pairs": {
+      "lead": {
+        "low": "Individual craft",
+        "high": "Leadership",
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              9,
+              13,
+              8,
+              11,
+              8
+            ],
+            "low": 22,
+            "middle": 8,
+            "high": 19
+          },
+          "tool.profile-infer": {
+            "scores": [
+              17,
+              20,
+              14,
+              18,
+              15
+            ],
+            "low": 37,
+            "middle": 14,
+            "high": 33
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              1,
+              1,
+              3,
+              0
+            ],
+            "low": 1,
+            "middle": 1,
+            "high": 3
+          },
+          "tool.profile-infer": {
+            "scores": [
+              9,
+              8,
+              11,
+              23,
+              11
+            ],
+            "low": 17,
+            "middle": 11,
+            "high": 34
+          }
+        }
+      },
+      "team": {
+        "low": "Solo work",
+        "high": "Teamwork",
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              8,
+              14,
+              7,
+              16,
+              9
+            ],
+            "low": 22,
+            "middle": 7,
+            "high": 25
+          },
+          "tool.profile-infer": {
+            "scores": [
+              15,
+              19,
+              19,
+              17,
+              15
+            ],
+            "low": 34,
+            "middle": 19,
+            "high": 32
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              7,
+              0,
+              6,
+              1
+            ],
+            "low": 7,
+            "middle": 0,
+            "high": 7
+          },
+          "tool.profile-infer": {
+            "scores": [
+              11,
+              14,
+              6,
+              28,
+              12
+            ],
+            "low": 25,
+            "middle": 6,
+            "high": 40
+          }
+        }
+      },
+      "craft": {
+        "low": "Breadth",
+        "high": "Depth",
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              8,
+              17,
+              8,
+              9,
+              13
+            ],
+            "low": 25,
+            "middle": 8,
+            "high": 22
+          },
+          "tool.profile-infer": {
+            "scores": [
+              17,
+              14,
+              15,
+              28,
+              18
+            ],
+            "low": 31,
+            "middle": 15,
+            "high": 46
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              2,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 2
+          },
+          "tool.profile-infer": {
+            "scores": [
+              8,
+              13,
+              10,
+              17,
+              9
+            ],
+            "low": 21,
+            "middle": 10,
+            "high": 26
+          }
+        }
+      },
+      "execute": {
+        "low": "Exploration",
+        "high": "Delivery",
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              15,
+              12,
+              7,
+              9,
+              15
+            ],
+            "low": 27,
+            "middle": 7,
+            "high": 24
+          },
+          "tool.profile-infer": {
+            "scores": [
+              20,
+              15,
+              17,
+              15,
+              15
+            ],
+            "low": 35,
+            "middle": 17,
+            "high": 30
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              16,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 16
+          },
+          "tool.profile-infer": {
+            "scores": [
+              6,
+              16,
+              8,
+              59,
+              11
+            ],
+            "low": 22,
+            "middle": 8,
+            "high": 70
+          }
+        }
+      },
+      "mentor": {
+        "low": "Own practice",
+        "high": "Mentoring",
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              8,
+              11,
+              7,
+              16,
+              8
+            ],
+            "low": 19,
+            "middle": 7,
+            "high": 24
+          },
+          "tool.profile-infer": {
+            "scores": [
+              15,
+              17,
+              16,
+              17,
+              17
+            ],
+            "low": 32,
+            "middle": 16,
+            "high": 34
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              2,
+              0,
+              10,
+              0
+            ],
+            "low": 2,
+            "middle": 0,
+            "high": 10
+          },
+          "tool.profile-infer": {
+            "scores": [
+              10,
+              11,
+              10,
+              18,
+              9
+            ],
+            "low": 21,
+            "middle": 10,
+            "high": 27
+          }
+        }
+      },
+      "adaptive": {
+        "low": "Continuity",
+        "high": "Adaptability",
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              9,
+              11,
+              8,
+              11,
+              8
+            ],
+            "low": 20,
+            "middle": 8,
+            "high": 19
+          },
+          "tool.profile-infer": {
+            "scores": [
+              16,
+              20,
+              13,
+              28,
+              16
+            ],
+            "low": 36,
+            "middle": 13,
+            "high": 44
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              3,
+              0,
+              8,
+              1
+            ],
+            "low": 3,
+            "middle": 0,
+            "high": 9
+          },
+          "tool.profile-infer": {
+            "scores": [
+              10,
+              15,
+              12,
+              45,
+              10
+            ],
+            "low": 25,
+            "middle": 12,
+            "high": 55
+          }
+        }
+      },
+      "mediate": {
+        "low": "Direct debate",
+        "high": "Mediation",
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              8,
+              7,
+              8,
+              12,
+              8
+            ],
+            "low": 15,
+            "middle": 8,
+            "high": 20
+          },
+          "tool.profile-infer": {
+            "scores": [
+              17,
+              21,
+              17,
+              19,
+              14
+            ],
+            "low": 38,
+            "middle": 17,
+            "high": 33
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              4,
+              0,
+              1,
+              0
+            ],
+            "low": 4,
+            "middle": 0,
+            "high": 1
+          },
+          "tool.profile-infer": {
+            "scores": [
+              9,
+              11,
+              9,
+              13,
+              11
+            ],
+            "low": 20,
+            "middle": 9,
+            "high": 24
+          }
+        }
+      },
+      "social": {
+        "low": "Solitude",
+        "high": "Social energy",
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              11,
+              13,
+              8,
+              10,
+              18
+            ],
+            "low": 24,
+            "middle": 8,
+            "high": 28
+          },
+          "tool.profile-infer": {
+            "scores": [
+              17,
+              14,
+              15,
+              18,
+              18
+            ],
+            "low": 31,
+            "middle": 15,
+            "high": 36
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              1,
+              10,
+              0,
+              2,
+              0
+            ],
+            "low": 11,
+            "middle": 0,
+            "high": 2
+          },
+          "tool.profile-infer": {
+            "scores": [
+              8,
+              20,
+              10,
+              12,
+              8
+            ],
+            "low": 28,
+            "middle": 10,
+            "high": 20
+          }
+        }
+      },
+      "warmth": {
+        "low": "Directness",
+        "high": "Cooperation",
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              8,
+              19,
+              8,
+              13,
+              8
+            ],
+            "low": 27,
+            "middle": 8,
+            "high": 21
+          },
+          "tool.profile-infer": {
+            "scores": [
+              13,
+              14,
+              17,
+              27,
+              18
+            ],
+            "low": 27,
+            "middle": 17,
+            "high": 45
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              4,
+              0,
+              3,
+              0
+            ],
+            "low": 4,
+            "middle": 0,
+            "high": 3
+          },
+          "tool.profile-infer": {
+            "scores": [
+              11,
+              20,
+              9,
+              29,
+              7
+            ],
+            "low": 31,
+            "middle": 9,
+            "high": 36
+          }
+        }
+      },
+      "order": {
+        "low": "Spontaneity",
+        "high": "Structure",
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              11,
+              19,
+              7,
+              13,
+              10
+            ],
+            "low": 30,
+            "middle": 7,
+            "high": 23
+          },
+          "tool.profile-infer": {
+            "scores": [
+              16,
+              20,
+              17,
+              17,
+              12
+            ],
+            "low": 36,
+            "middle": 17,
+            "high": 29
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              4,
+              0,
+              15,
+              4
+            ],
+            "low": 4,
+            "middle": 0,
+            "high": 19
+          },
+          "tool.profile-infer": {
+            "scores": [
+              10,
+              10,
+              8,
+              50,
+              12
+            ],
+            "low": 20,
+            "middle": 8,
+            "high": 62
+          }
+        }
+      },
+      "steady": {
+        "low": "Sensitivity",
+        "high": "Composure",
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              9,
+              19,
+              8,
+              8,
+              8
+            ],
+            "low": 28,
+            "middle": 8,
+            "high": 16
+          },
+          "tool.profile-infer": {
+            "scores": [
+              15,
+              14,
+              17,
+              26,
+              21
+            ],
+            "low": 29,
+            "middle": 17,
+            "high": 47
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              4,
+              0,
+              3,
+              0
+            ],
+            "low": 4,
+            "middle": 0,
+            "high": 3
+          },
+          "tool.profile-infer": {
+            "scores": [
+              10,
+              14,
+              9,
+              22,
+              5
+            ],
+            "low": 24,
+            "middle": 9,
+            "high": 27
+          }
+        }
+      },
+      "open": {
+        "low": "Familiarity",
+        "high": "Openness",
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              8,
+              15,
+              8,
+              11,
+              9
+            ],
+            "low": 23,
+            "middle": 8,
+            "high": 20
+          },
+          "tool.profile-infer": {
+            "scores": [
+              16,
+              26,
+              16,
+              24,
+              16
+            ],
+            "low": 42,
+            "middle": 16,
+            "high": 40
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              4,
+              0,
+              4,
+              1
+            ],
+            "low": 4,
+            "middle": 0,
+            "high": 5
+          },
+          "tool.profile-infer": {
+            "scores": [
+              9,
+              26,
+              9,
+              27,
+              10
+            ],
+            "low": 35,
+            "middle": 9,
+            "high": 37
+          }
+        }
+      },
+      "practical": {
+        "low": "Conceptual",
+        "high": "Hands-on",
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              8,
+              10,
+              8,
+              18,
+              9
+            ],
+            "low": 18,
+            "middle": 8,
+            "high": 27
+          },
+          "tool.profile-infer": {
+            "scores": [
+              17,
+              20,
+              20,
+              20,
+              13
+            ],
+            "low": 37,
+            "middle": 20,
+            "high": 33
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              35,
+              4
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 39
+          },
+          "tool.profile-infer": {
+            "scores": [
+              9,
+              11,
+              5,
+              124,
+              13
+            ],
+            "low": 20,
+            "middle": 5,
+            "high": 137
+          }
+        }
+      },
+      "inquiry": {
+        "low": "Application",
+        "high": "Research",
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              8,
+              10,
+              8,
+              11,
+              8
+            ],
+            "low": 18,
+            "middle": 8,
+            "high": 19
+          },
+          "tool.profile-infer": {
+            "scores": [
+              14,
+              21,
+              15,
+              23,
+              17
+            ],
+            "low": 35,
+            "middle": 15,
+            "high": 40
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              2,
+              0,
+              13,
+              0
+            ],
+            "low": 2,
+            "middle": 0,
+            "high": 13
+          },
+          "tool.profile-infer": {
+            "scores": [
+              11,
+              8,
+              11,
+              35,
+              9
+            ],
+            "low": 19,
+            "middle": 11,
+            "high": 44
+          }
+        }
+      },
+      "creative": {
+        "low": "Established forms",
+        "high": "Creative work",
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              8,
+              11,
+              9,
+              18,
+              8
+            ],
+            "low": 19,
+            "middle": 9,
+            "high": 26
+          },
+          "tool.profile-infer": {
+            "scores": [
+              15,
+              20,
+              19,
+              19,
+              16
+            ],
+            "low": 35,
+            "middle": 19,
+            "high": 35
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              31,
+              2
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 33
+          },
+          "tool.profile-infer": {
+            "scores": [
+              10,
+              10,
+              7,
+              47,
+              9
+            ],
+            "low": 20,
+            "middle": 7,
+            "high": 56
+          }
+        }
+      },
+      "helping": {
+        "low": "Independent tasks",
+        "high": "Helping",
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              8,
+              10,
+              8,
+              12,
+              8
+            ],
+            "low": 18,
+            "middle": 8,
+            "high": 20
+          },
+          "tool.profile-infer": {
+            "scores": [
+              16,
+              18,
+              16,
+              19,
+              16
+            ],
+            "low": 34,
+            "middle": 16,
+            "high": 35
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              9,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 9
+          },
+          "tool.profile-infer": {
+            "scores": [
+              9,
+              8,
+              9,
+              41,
+              11
+            ],
+            "low": 17,
+            "middle": 9,
+            "high": 52
+          }
+        }
+      },
+      "enterprise": {
+        "low": "Behind the scenes",
+        "high": "Persuasion",
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              8,
+              15,
+              8,
+              11,
+              9
+            ],
+            "low": 23,
+            "middle": 8,
+            "high": 20
+          },
+          "tool.profile-infer": {
+            "scores": [
+              14,
+              22,
+              13,
+              17,
+              18
+            ],
+            "low": 36,
+            "middle": 13,
+            "high": 35
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              3,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 3
+          },
+          "tool.profile-infer": {
+            "scores": [
+              12,
+              6,
+              12,
+              19,
+              8
+            ],
+            "low": 18,
+            "middle": 12,
+            "high": 27
+          }
+        }
+      },
+      "systems": {
+        "low": "Flexibility",
+        "high": "Organization",
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              8,
+              8,
+              8,
+              17,
+              8
+            ],
+            "low": 16,
+            "middle": 8,
+            "high": 25
+          },
+          "tool.profile-infer": {
+            "scores": [
+              16,
+              17,
+              16,
+              21,
+              15
+            ],
+            "low": 33,
+            "middle": 16,
+            "high": 36
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              1,
+              2,
+              0,
+              25,
+              0
+            ],
+            "low": 3,
+            "middle": 0,
+            "high": 25
+          },
+          "tool.profile-infer": {
+            "scores": [
+              9,
+              12,
+              10,
+              48,
+              10
+            ],
+            "low": 21,
+            "middle": 10,
+            "high": 58
+          }
+        }
+      },
+      "movement": {
+        "low": "Rest",
+        "high": "Sport & movement",
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              8,
+              14,
+              8,
+              16,
+              10
+            ],
+            "low": 22,
+            "middle": 8,
+            "high": 26
+          },
+          "tool.profile-infer": {
+            "scores": [
+              16,
+              15,
+              14,
+              22,
+              17
+            ],
+            "low": 31,
+            "middle": 14,
+            "high": 39
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              6,
+              2
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 8
+          },
+          "tool.profile-infer": {
+            "scores": [
+              10,
+              12,
+              11,
+              19,
+              9
+            ],
+            "low": 22,
+            "middle": 11,
+            "high": 28
+          }
+        }
+      },
+      "nature": {
+        "low": "Indoor pursuits",
+        "high": "Outdoors",
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              10,
+              11,
+              8,
+              16,
+              8
+            ],
+            "low": 21,
+            "middle": 8,
+            "high": 24
+          },
+          "tool.profile-infer": {
+            "scores": [
+              15,
+              20,
+              15,
+              26,
+              17
+            ],
+            "low": 35,
+            "middle": 15,
+            "high": 43
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              1,
+              0,
+              4,
+              1
+            ],
+            "low": 1,
+            "middle": 0,
+            "high": 5
+          },
+          "tool.profile-infer": {
+            "scores": [
+              10,
+              8,
+              11,
+              28,
+              9
+            ],
+            "low": 18,
+            "middle": 11,
+            "high": 37
+          }
+        }
+      },
+      "travel": {
+        "low": "Local life",
+        "high": "Travel",
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              8,
+              11,
+              8,
+              10,
+              8
+            ],
+            "low": 19,
+            "middle": 8,
+            "high": 18
+          },
+          "tool.profile-infer": {
+            "scores": [
+              14,
+              17,
+              16,
+              22,
+              18
+            ],
+            "low": 31,
+            "middle": 16,
+            "high": 40
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              1,
+              1,
+              2,
+              0
+            ],
+            "low": 1,
+            "middle": 1,
+            "high": 2
+          },
+          "tool.profile-infer": {
+            "scores": [
+              11,
+              12,
+              10,
+              20,
+              8
+            ],
+            "low": 23,
+            "middle": 10,
+            "high": 28
+          }
+        }
+      },
+      "initiative": {
+        "low": "Taking a brief",
+        "high": "Initiative",
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              7,
+              14,
+              8,
+              18,
+              7
+            ],
+            "low": 21,
+            "middle": 8,
+            "high": 25
+          },
+          "tool.profile-infer": {
+            "scores": [
+              16,
+              15,
+              18,
+              22,
+              14
+            ],
+            "low": 31,
+            "middle": 18,
+            "high": 36
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              14,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 14
+          },
+          "tool.profile-infer": {
+            "scores": [
+              9,
+              12,
+              8,
+              72,
+              11
+            ],
+            "low": 21,
+            "middle": 8,
+            "high": 83
+          }
+        }
+      },
+      "risk": {
+        "low": "Security",
+        "high": "Risk appetite",
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              9,
+              11,
+              8,
+              8,
+              8
+            ],
+            "low": 20,
+            "middle": 8,
+            "high": 16
+          },
+          "tool.profile-infer": {
+            "scores": [
+              18,
+              17,
+              17,
+              17,
+              16
+            ],
+            "low": 35,
+            "middle": 17,
+            "high": 33
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              2,
+              0,
+              0,
+              0
+            ],
+            "low": 2,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              7,
+              14,
+              9,
+              12,
+              9
+            ],
+            "low": 21,
+            "middle": 9,
+            "high": 21
+          }
+        }
+      },
+      "experiment": {
+        "low": "Planning first",
+        "high": "Testing ideas",
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              9,
+              11,
+              8,
+              12,
+              8
+            ],
+            "low": 20,
+            "middle": 8,
+            "high": 20
+          },
+          "tool.profile-infer": {
+            "scores": [
+              15,
+              19,
+              15,
+              22,
+              21
+            ],
+            "low": 34,
+            "middle": 15,
+            "high": 43
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              17,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 17
+          },
+          "tool.profile-infer": {
+            "scores": [
+              11,
+              10,
+              10,
+              17,
+              5
+            ],
+            "low": 21,
+            "middle": 10,
+            "high": 22
+          }
+        }
+      },
+      "opportunity": {
+        "low": "Personal vision",
+        "high": "Customer focus",
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              8,
+              10,
+              8,
+              11,
+              8
+            ],
+            "low": 18,
+            "middle": 8,
+            "high": 19
+          },
+          "tool.profile-infer": {
+            "scores": [
+              15,
+              18,
+              19,
+              20,
+              14
+            ],
+            "low": 33,
+            "middle": 19,
+            "high": 34
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              1,
+              0,
+              2,
+              0
+            ],
+            "low": 1,
+            "middle": 0,
+            "high": 2
+          },
+          "tool.profile-infer": {
+            "scores": [
+              10,
+              9,
+              7,
+              20,
+              11
+            ],
+            "low": 19,
+            "middle": 7,
+            "high": 31
+          }
+        }
+      },
+      "persist": {
+        "low": "Changing course",
+        "high": "Persistence",
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              8,
+              16,
+              8,
+              16,
+              9
+            ],
+            "low": 24,
+            "middle": 8,
+            "high": 25
+          },
+          "tool.profile-infer": {
+            "scores": [
+              16,
+              14,
+              15,
+              21,
+              16
+            ],
+            "low": 30,
+            "middle": 15,
+            "high": 37
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              3,
+              0,
+              12,
+              0
+            ],
+            "low": 3,
+            "middle": 0,
+            "high": 12
+          },
+          "tool.profile-infer": {
+            "scores": [
+              10,
+              14,
+              10,
+              26,
+              9
+            ],
+            "low": 24,
+            "middle": 10,
+            "high": 35
+          }
+        }
+      },
+      "resource": {
+        "low": "Securing resources",
+        "high": "Resourcefulness",
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              9,
+              14,
+              8,
+              16,
+              8
+            ],
+            "low": 23,
+            "middle": 8,
+            "high": 24
+          },
+          "tool.profile-infer": {
+            "scores": [
+              19,
+              15,
+              14,
+              15,
+              20
+            ],
+            "low": 34,
+            "middle": 14,
+            "high": 35
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              13,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 13
+          },
+          "tool.profile-infer": {
+            "scores": [
+              7,
+              12,
+              11,
+              47,
+              5
+            ],
+            "low": 19,
+            "middle": 11,
+            "high": 52
+          }
+        }
+      },
+      "sales": {
+        "low": "New to sales",
+        "high": "Sales",
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              8,
+              13,
+              8,
+              15,
+              9
+            ],
+            "low": 21,
+            "middle": 8,
+            "high": 24
+          },
+          "tool.profile-infer": {
+            "scores": [
+              18,
+              16,
+              14,
+              13,
+              17
+            ],
+            "low": 34,
+            "middle": 14,
+            "high": 30
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              12,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 12
+          },
+          "tool.profile-infer": {
+            "scores": [
+              8,
+              9,
+              11,
+              32,
+              9
+            ],
+            "low": 17,
+            "middle": 11,
+            "high": 41
+          }
+        }
+      },
+      "money": {
+        "low": "New to finance",
+        "high": "Finance",
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              8,
+              13,
+              8,
+              15,
+              10
+            ],
+            "low": 21,
+            "middle": 8,
+            "high": 25
+          },
+          "tool.profile-infer": {
+            "scores": [
+              15,
+              17,
+              17,
+              18,
+              14
+            ],
+            "low": 32,
+            "middle": 17,
+            "high": 32
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              2,
+              0,
+              6,
+              1
+            ],
+            "low": 2,
+            "middle": 0,
+            "high": 7
+          },
+          "tool.profile-infer": {
+            "scores": [
+              10,
+              12,
+              9,
+              18,
+              11
+            ],
+            "low": 22,
+            "middle": 9,
+            "high": 29
+          }
+        }
+      },
+      "people": {
+        "low": "New to hiring",
+        "high": "People",
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              8,
+              14,
+              8,
+              10,
+              10
+            ],
+            "low": 22,
+            "middle": 8,
+            "high": 20
+          },
+          "tool.profile-infer": {
+            "scores": [
+              13,
+              14,
+              20,
+              17,
+              16
+            ],
+            "low": 27,
+            "middle": 20,
+            "high": 33
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              3,
+              0,
+              4,
+              3
+            ],
+            "low": 3,
+            "middle": 0,
+            "high": 7
+          },
+          "tool.profile-infer": {
+            "scores": [
+              12,
+              10,
+              6,
+              16,
+              10
+            ],
+            "low": 22,
+            "middle": 6,
+            "high": 26
+          }
+        }
+      },
+      "product": {
+        "low": "New to product",
+        "high": "Product",
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              8,
+              14,
+              8,
+              9,
+              9
+            ],
+            "low": 22,
+            "middle": 8,
+            "high": 18
+          },
+          "tool.profile-infer": {
+            "scores": [
+              16,
+              20,
+              15,
+              18,
+              18
+            ],
+            "low": 36,
+            "middle": 15,
+            "high": 36
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              10,
+              6,
+              10,
+              19,
+              8
+            ],
+            "low": 16,
+            "middle": 10,
+            "high": 27
+          }
+        }
+      },
+      "operations": {
+        "low": "New to operations",
+        "high": "Operations",
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              8,
+              10,
+              8,
+              13,
+              8
+            ],
+            "low": 18,
+            "middle": 8,
+            "high": 21
+          },
+          "tool.profile-infer": {
+            "scores": [
+              19,
+              19,
+              16,
+              12,
+              16
+            ],
+            "low": 38,
+            "middle": 16,
+            "high": 28
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              1,
+              0,
+              6,
+              0
+            ],
+            "low": 1,
+            "middle": 0,
+            "high": 6
+          },
+          "tool.profile-infer": {
+            "scores": [
+              6,
+              10,
+              10,
+              49,
+              9
+            ],
+            "low": 16,
+            "middle": 10,
+            "high": 58
+          }
+        }
+      },
+      "marketing": {
+        "low": "New to marketing",
+        "high": "Marketing",
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              9,
+              13,
+              8,
+              12,
+              11
+            ],
+            "low": 22,
+            "middle": 8,
+            "high": 23
+          },
+          "tool.profile-infer": {
+            "scores": [
+              16,
+              18,
+              14,
+              18,
+              16
+            ],
+            "low": 34,
+            "middle": 14,
+            "high": 34
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              7,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 7
+          },
+          "tool.profile-infer": {
+            "scores": [
+              10,
+              9,
+              10,
+              11,
+              10
+            ],
+            "low": 19,
+            "middle": 10,
+            "high": 21
+          }
+        }
+      },
+      "retention": {
+        "low": "New to support",
+        "high": "Customer support",
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              8,
+              12,
+              7,
+              16,
+              9
+            ],
+            "low": 20,
+            "middle": 7,
+            "high": 25
+          },
+          "tool.profile-infer": {
+            "scores": [
+              15,
+              17,
+              17,
+              16,
+              19
+            ],
+            "low": 32,
+            "middle": 17,
+            "high": 35
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              2,
+              3
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 5
+          },
+          "tool.profile-infer": {
+            "scores": [
+              11,
+              9,
+              8,
+              15,
+              7
+            ],
+            "low": 20,
+            "middle": 8,
+            "high": 22
+          }
+        }
+      },
+      "autonomy": {
+        "low": "Belonging",
+        "high": "Autonomy",
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              10,
+              9,
+              8,
+              12,
+              14
+            ],
+            "low": 19,
+            "middle": 8,
+            "high": 26
+          },
+          "tool.profile-infer": {
+            "scores": [
+              19,
+              19,
+              20,
+              17,
+              15
+            ],
+            "low": 38,
+            "middle": 20,
+            "high": 32
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              6,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 6
+          },
+          "tool.profile-infer": {
+            "scores": [
+              6,
+              13,
+              6,
+              21,
+              11
+            ],
+            "low": 19,
+            "middle": 6,
+            "high": 32
+          }
+        }
+      },
+      "care": {
+        "low": "Self-reliance",
+        "high": "Care",
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              8,
+              13,
+              8,
+              12,
+              8
+            ],
+            "low": 21,
+            "middle": 8,
+            "high": 20
+          },
+          "tool.profile-infer": {
+            "scores": [
+              18,
+              16,
+              14,
+              20,
+              18
+            ],
+            "low": 34,
+            "middle": 14,
+            "high": 38
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              4,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 4
+          },
+          "tool.profile-infer": {
+            "scores": [
+              8,
+              12,
+              10,
+              61,
+              8
+            ],
+            "low": 20,
+            "middle": 10,
+            "high": 69
+          }
+        }
+      },
+      "fairness": {
+        "low": "Merit",
+        "high": "Fairness",
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              7,
+              11,
+              8,
+              12,
+              8
+            ],
+            "low": 18,
+            "middle": 8,
+            "high": 20
+          },
+          "tool.profile-infer": {
+            "scores": [
+              15,
+              16,
+              14,
+              26,
+              18
+            ],
+            "low": 31,
+            "middle": 14,
+            "high": 44
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              10,
+              9,
+              11,
+              15,
+              8
+            ],
+            "low": 19,
+            "middle": 11,
+            "high": 23
+          }
+        }
+      },
+      "security": {
+        "low": "Change",
+        "high": "Stability",
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              9,
+              12,
+              8,
+              11,
+              10
+            ],
+            "low": 21,
+            "middle": 8,
+            "high": 21
+          },
+          "tool.profile-infer": {
+            "scores": [
+              19,
+              16,
+              15,
+              19,
+              16
+            ],
+            "low": 35,
+            "middle": 15,
+            "high": 35
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              2,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 2
+          },
+          "tool.profile-infer": {
+            "scores": [
+              7,
+              12,
+              11,
+              12,
+              9
+            ],
+            "low": 19,
+            "middle": 11,
+            "high": 21
+          }
+        }
+      },
+      "achievement": {
+        "low": "Contentment",
+        "high": "Achievement",
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              8,
+              12,
+              8,
+              10,
+              9
+            ],
+            "low": 20,
+            "middle": 8,
+            "high": 19
+          },
+          "tool.profile-infer": {
+            "scores": [
+              16,
+              18,
+              13,
+              23,
+              15
+            ],
+            "low": 34,
+            "middle": 13,
+            "high": 38
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            "low": 1,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              8,
+              10,
+              12,
+              6,
+              11
+            ],
+            "low": 18,
+            "middle": 12,
+            "high": 17
+          }
+        }
+      },
+      "purpose": {
+        "low": "Personal goals",
+        "high": "Contribution",
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              8,
+              11,
+              8,
+              11,
+              8
+            ],
+            "low": 19,
+            "middle": 8,
+            "high": 19
+          },
+          "tool.profile-infer": {
+            "scores": [
+              13,
+              18,
+              14,
+              25,
+              19
+            ],
+            "low": 31,
+            "middle": 14,
+            "high": 44
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 1
+          },
+          "tool.profile-infer": {
+            "scores": [
+              12,
+              8,
+              12,
+              15,
+              7
+            ],
+            "low": 20,
+            "middle": 12,
+            "high": 22
+          }
+        }
+      },
+      "agency": {
+        "low": "Circumstance",
+        "high": "Agency",
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              8,
+              13,
+              8,
+              16,
+              8
+            ],
+            "low": 21,
+            "middle": 8,
+            "high": 24
+          },
+          "tool.profile-infer": {
+            "scores": [
+              15,
+              17,
+              18,
+              19,
+              17
+            ],
+            "low": 32,
+            "middle": 18,
+            "high": 36
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              1,
+              0,
+              16,
+              0
+            ],
+            "low": 1,
+            "middle": 0,
+            "high": 16
+          },
+          "tool.profile-infer": {
+            "scores": [
+              11,
+              12,
+              8,
+              64,
+              8
+            ],
+            "low": 23,
+            "middle": 8,
+            "high": 72
+          }
+        }
+      },
+      "trust": {
+        "low": "Caution",
+        "high": "Trust",
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              8,
+              14,
+              8,
+              15,
+              9
+            ],
+            "low": 22,
+            "middle": 8,
+            "high": 24
+          },
+          "tool.profile-infer": {
+            "scores": [
+              14,
+              19,
+              17,
+              20,
+              16
+            ],
+            "low": 33,
+            "middle": 17,
+            "high": 36
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              3,
+              0,
+              1,
+              0
+            ],
+            "low": 3,
+            "middle": 0,
+            "high": 1
+          },
+          "tool.profile-infer": {
+            "scores": [
+              12,
+              21,
+              8,
+              8,
+              10
+            ],
+            "low": 33,
+            "middle": 8,
+            "high": 18
+          }
+        }
+      },
+      "optimism": {
+        "low": "Caution",
+        "high": "Optimism",
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              8,
+              11,
+              8,
+              11,
+              9
+            ],
+            "low": 19,
+            "middle": 8,
+            "high": 20
+          },
+          "tool.profile-infer": {
+            "scores": [
+              17,
+              17,
+              17,
+              19,
+              19
+            ],
+            "low": 34,
+            "middle": 17,
+            "high": 38
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              2,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 2
+          },
+          "tool.profile-infer": {
+            "scores": [
+              9,
+              15,
+              8,
+              10,
+              7
+            ],
+            "low": 24,
+            "middle": 8,
+            "high": 17
+          }
+        }
+      },
+      "perspective": {
+        "low": "Conviction",
+        "high": "Perspectives",
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              8,
+              10,
+              8,
+              11,
+              8
+            ],
+            "low": 18,
+            "middle": 8,
+            "high": 19
+          },
+          "tool.profile-infer": {
+            "scores": [
+              16,
+              17,
+              16,
+              23,
+              15
+            ],
+            "low": 33,
+            "middle": 16,
+            "high": 38
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              9,
+              16,
+              9,
+              16,
+              11
+            ],
+            "low": 25,
+            "middle": 9,
+            "high": 27
+          }
+        }
+      },
+      "community": {
+        "low": "Individual effort",
+        "high": "Community",
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              8,
+              8,
+              8,
+              11,
+              8
+            ],
+            "low": 16,
+            "middle": 8,
+            "high": 19
+          },
+          "tool.profile-infer": {
+            "scores": [
+              14,
+              16,
+              18,
+              19,
+              17
+            ],
+            "low": 30,
+            "middle": 18,
+            "high": 36
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              4,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 4
+          },
+          "tool.profile-infer": {
+            "scores": [
+              11,
+              10,
+              8,
+              29,
+              9
+            ],
+            "low": 21,
+            "middle": 8,
+            "high": 38
+          }
+        }
+      },
+      "horizon": {
+        "low": "Near term",
+        "high": "Long view",
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              9,
+              11,
+              8,
+              11,
+              10
+            ],
+            "low": 20,
+            "middle": 8,
+            "high": 21
+          },
+          "tool.profile-infer": {
+            "scores": [
+              15,
+              13,
+              16,
+              15,
+              19
+            ],
+            "low": 28,
+            "middle": 16,
+            "high": 34
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              10,
+              12,
+              9,
+              14,
+              6
+            ],
+            "low": 22,
+            "middle": 9,
+            "high": 20
+          }
+        }
+      },
+      "reading": {
+        "low": "Other media",
+        "high": "Reading",
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              8,
+              15,
+              8,
+              16,
+              10
+            ],
+            "low": 23,
+            "middle": 8,
+            "high": 26
+          },
+          "tool.profile-infer": {
+            "scores": [
+              18,
+              16,
+              13,
+              21,
+              14
+            ],
+            "low": 34,
+            "middle": 13,
+            "high": 35
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              1,
+              1,
+              7,
+              0
+            ],
+            "low": 1,
+            "middle": 1,
+            "high": 7
+          },
+          "tool.profile-infer": {
+            "scores": [
+              8,
+              10,
+              12,
+              10,
+              11
+            ],
+            "low": 18,
+            "middle": 12,
+            "high": 21
+          }
+        }
+      },
+      "arts": {
+        "low": "Other pursuits",
+        "high": "The arts",
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              9,
+              16,
+              8,
+              11,
+              9
+            ],
+            "low": 25,
+            "middle": 8,
+            "high": 20
+          },
+          "tool.profile-infer": {
+            "scores": [
+              17,
+              16,
+              17,
+              22,
+              16
+            ],
+            "low": 33,
+            "middle": 17,
+            "high": 38
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 1
+          },
+          "tool.profile-infer": {
+            "scores": [
+              9,
+              11,
+              8,
+              30,
+              10
+            ],
+            "low": 20,
+            "middle": 8,
+            "high": 40
+          }
+        }
+      },
+      "science": {
+        "low": "Everyday practice",
+        "high": "Science",
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              8,
+              9,
+              8,
+              11,
+              9
+            ],
+            "low": 17,
+            "middle": 8,
+            "high": 20
+          },
+          "tool.profile-infer": {
+            "scores": [
+              17,
+              18,
+              16,
+              25,
+              15
+            ],
+            "low": 35,
+            "middle": 16,
+            "high": 40
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              8,
+              10,
+              10,
+              16,
+              11
+            ],
+            "low": 18,
+            "middle": 10,
+            "high": 27
+          }
+        }
+      },
+      "humanities": {
+        "low": "The present",
+        "high": "History & ideas",
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              8,
+              13,
+              8,
+              11,
+              7
+            ],
+            "low": 21,
+            "middle": 8,
+            "high": 18
+          },
+          "tool.profile-infer": {
+            "scores": [
+              15,
+              14,
+              17,
+              23,
+              16
+            ],
+            "low": 29,
+            "middle": 17,
+            "high": 39
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              9,
+              10,
+              9,
+              14,
+              10
+            ],
+            "low": 19,
+            "middle": 9,
+            "high": 24
+          }
+        }
+      },
+      "learning": {
+        "low": "Existing skills",
+        "high": "Learning",
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              8,
+              15,
+              8,
+              12,
+              8
+            ],
+            "low": 23,
+            "middle": 8,
+            "high": 20
+          },
+          "tool.profile-infer": {
+            "scores": [
+              15,
+              21,
+              15,
+              21,
+              19
+            ],
+            "low": 36,
+            "middle": 15,
+            "high": 40
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              19,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 19
+          },
+          "tool.profile-infer": {
+            "scores": [
+              11,
+              11,
+              11,
+              41,
+              6
+            ],
+            "low": 22,
+            "middle": 11,
+            "high": 47
+          }
+        }
+      },
+      "languages": {
+        "low": "One language",
+        "high": "Languages",
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              7,
+              9,
+              8,
+              11,
+              7
+            ],
+            "low": 16,
+            "middle": 8,
+            "high": 18
+          },
+          "tool.profile-infer": {
+            "scores": [
+              15,
+              17,
+              13,
+              21,
+              22
+            ],
+            "low": 32,
+            "middle": 13,
+            "high": 43
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              7,
+              1
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 8
+          },
+          "tool.profile-infer": {
+            "scores": [
+              10,
+              8,
+              13,
+              14,
+              4
+            ],
+            "low": 18,
+            "middle": 13,
+            "high": 18
+          }
+        }
+      },
+      "media": {
+        "low": "Other formats",
+        "high": "Documentaries",
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              10,
+              18,
+              8,
+              11,
+              10
+            ],
+            "low": 28,
+            "middle": 8,
+            "high": 21
+          },
+          "tool.profile-infer": {
+            "scores": [
+              12,
+              20,
+              17,
+              19,
+              16
+            ],
+            "low": 32,
+            "middle": 17,
+            "high": 35
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              4,
+              1
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 5
+          },
+          "tool.profile-infer": {
+            "scores": [
+              13,
+              6,
+              9,
+              10,
+              10
+            ],
+            "low": 19,
+            "middle": 9,
+            "high": 20
+          }
+        }
+      },
+      "reasoning": {
+        "low": "Intuition",
+        "high": "Comparing evidence",
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              9,
+              16,
+              8,
+              15,
+              8
+            ],
+            "low": 25,
+            "middle": 8,
+            "high": 23
+          },
+          "tool.profile-infer": {
+            "scores": [
+              18,
+              16,
+              15,
+              17,
+              16
+            ],
+            "low": 34,
+            "middle": 15,
+            "high": 33
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              1,
+              0,
+              13,
+              0
+            ],
+            "low": 1,
+            "middle": 0,
+            "high": 13
+          },
+          "tool.profile-infer": {
+            "scores": [
+              7,
+              10,
+              10,
+              31,
+              9
+            ],
+            "low": 17,
+            "middle": 10,
+            "high": 40
+          }
+        }
+      }
+    },
+    "interrupted39": {
+      "lead": {
+        "low": "Individual craft",
+        "high": "Leadership",
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              8,
+              8,
+              8,
+              8,
+              8
+            ],
+            "low": 16,
+            "middle": 8,
+            "high": 16
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          }
+        }
+      },
+      "team": {
+        "low": "Solo work",
+        "high": "Teamwork",
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              8,
+              7,
+              8,
+              8,
+              8
+            ],
+            "low": 15,
+            "middle": 8,
+            "high": 16
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          }
+        }
+      },
+      "craft": {
+        "low": "Breadth",
+        "high": "Depth",
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              7,
+              8,
+              8,
+              8,
+              8
+            ],
+            "low": 15,
+            "middle": 8,
+            "high": 16
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          }
+        }
+      },
+      "execute": {
+        "low": "Exploration",
+        "high": "Delivery",
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              8,
+              8,
+              8,
+              8,
+              8
+            ],
+            "low": 16,
+            "middle": 8,
+            "high": 16
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          }
+        }
+      },
+      "mentor": {
+        "low": "Own practice",
+        "high": "Mentoring",
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              8,
+              8,
+              8,
+              7,
+              8
+            ],
+            "low": 16,
+            "middle": 8,
+            "high": 15
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          }
+        }
+      },
+      "adaptive": {
+        "low": "Continuity",
+        "high": "Adaptability",
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              8,
+              8,
+              8,
+              8,
+              8
+            ],
+            "low": 16,
+            "middle": 8,
+            "high": 16
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          }
+        }
+      },
+      "mediate": {
+        "low": "Direct debate",
+        "high": "Mediation",
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              8,
+              8,
+              8,
+              7,
+              8
+            ],
+            "low": 16,
+            "middle": 8,
+            "high": 15
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          }
+        }
+      },
+      "social": {
+        "low": "Solitude",
+        "high": "Social energy",
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              7,
+              8,
+              8,
+              8,
+              8
+            ],
+            "low": 15,
+            "middle": 8,
+            "high": 16
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          }
+        }
+      },
+      "warmth": {
+        "low": "Directness",
+        "high": "Cooperation",
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              8,
+              8,
+              8,
+              8,
+              7
+            ],
+            "low": 16,
+            "middle": 8,
+            "high": 15
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          }
+        }
+      },
+      "order": {
+        "low": "Spontaneity",
+        "high": "Structure",
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              8,
+              8,
+              8,
+              8,
+              6
+            ],
+            "low": 16,
+            "middle": 8,
+            "high": 14
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          }
+        }
+      },
+      "steady": {
+        "low": "Sensitivity",
+        "high": "Composure",
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              8,
+              8,
+              8,
+              8,
+              8
+            ],
+            "low": 16,
+            "middle": 8,
+            "high": 16
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          }
+        }
+      },
+      "open": {
+        "low": "Familiarity",
+        "high": "Openness",
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              8,
+              8,
+              7,
+              8,
+              8
+            ],
+            "low": 16,
+            "middle": 7,
+            "high": 16
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          }
+        }
+      },
+      "practical": {
+        "low": "Conceptual",
+        "high": "Hands-on",
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              8,
+              8,
+              8,
+              8,
+              8
+            ],
+            "low": 16,
+            "middle": 8,
+            "high": 16
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          }
+        }
+      },
+      "inquiry": {
+        "low": "Application",
+        "high": "Research",
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              8,
+              8,
+              8,
+              8,
+              8
+            ],
+            "low": 16,
+            "middle": 8,
+            "high": 16
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          }
+        }
+      },
+      "creative": {
+        "low": "Established forms",
+        "high": "Creative work",
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              7,
+              8,
+              8,
+              8,
+              8
+            ],
+            "low": 15,
+            "middle": 8,
+            "high": 16
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          }
+        }
+      },
+      "helping": {
+        "low": "Independent tasks",
+        "high": "Helping",
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              8,
+              8,
+              7,
+              7,
+              8
+            ],
+            "low": 16,
+            "middle": 7,
+            "high": 15
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          }
+        }
+      },
+      "enterprise": {
+        "low": "Behind the scenes",
+        "high": "Persuasion",
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              8,
+              8,
+              8,
+              8,
+              8
+            ],
+            "low": 16,
+            "middle": 8,
+            "high": 16
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          }
+        }
+      },
+      "systems": {
+        "low": "Flexibility",
+        "high": "Organization",
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              8,
+              8,
+              8,
+              8,
+              8
+            ],
+            "low": 16,
+            "middle": 8,
+            "high": 16
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          }
+        }
+      },
+      "movement": {
+        "low": "Rest",
+        "high": "Sport & movement",
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              8,
+              8,
+              8,
+              8,
+              8
+            ],
+            "low": 16,
+            "middle": 8,
+            "high": 16
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          }
+        }
+      },
+      "nature": {
+        "low": "Indoor pursuits",
+        "high": "Outdoors",
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              8,
+              8,
+              8,
+              7,
+              8
+            ],
+            "low": 16,
+            "middle": 8,
+            "high": 15
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          }
+        }
+      },
+      "travel": {
+        "low": "Local life",
+        "high": "Travel",
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              8,
+              8,
+              8,
+              8,
+              8
+            ],
+            "low": 16,
+            "middle": 8,
+            "high": 16
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          }
+        }
+      },
+      "initiative": {
+        "low": "Taking a brief",
+        "high": "Initiative",
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              8,
+              7,
+              8,
+              8,
+              8
+            ],
+            "low": 15,
+            "middle": 8,
+            "high": 16
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          }
+        }
+      },
+      "risk": {
+        "low": "Security",
+        "high": "Risk appetite",
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              7,
+              8,
+              8,
+              8,
+              8
+            ],
+            "low": 15,
+            "middle": 8,
+            "high": 16
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          }
+        }
+      },
+      "experiment": {
+        "low": "Planning first",
+        "high": "Testing ideas",
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              8,
+              8,
+              8,
+              8,
+              8
+            ],
+            "low": 16,
+            "middle": 8,
+            "high": 16
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          }
+        }
+      },
+      "opportunity": {
+        "low": "Personal vision",
+        "high": "Customer focus",
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              8,
+              8,
+              8,
+              8,
+              7
+            ],
+            "low": 16,
+            "middle": 8,
+            "high": 15
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          }
+        }
+      },
+      "persist": {
+        "low": "Changing course",
+        "high": "Persistence",
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              8,
+              8,
+              8,
+              7,
+              7
+            ],
+            "low": 16,
+            "middle": 8,
+            "high": 14
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          }
+        }
+      },
+      "resource": {
+        "low": "Securing resources",
+        "high": "Resourcefulness",
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              8,
+              8,
+              7,
+              8,
+              8
+            ],
+            "low": 16,
+            "middle": 7,
+            "high": 16
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          }
+        }
+      },
+      "sales": {
+        "low": "New to sales",
+        "high": "Sales",
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              8,
+              7,
+              8,
+              6,
+              8
+            ],
+            "low": 15,
+            "middle": 8,
+            "high": 14
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          }
+        }
+      },
+      "money": {
+        "low": "New to finance",
+        "high": "Finance",
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              7,
+              7,
+              8,
+              8,
+              8
+            ],
+            "low": 14,
+            "middle": 8,
+            "high": 16
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          }
+        }
+      },
+      "people": {
+        "low": "New to hiring",
+        "high": "People",
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              8,
+              7,
+              8,
+              8,
+              8
+            ],
+            "low": 15,
+            "middle": 8,
+            "high": 16
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          }
+        }
+      },
+      "product": {
+        "low": "New to product",
+        "high": "Product",
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              8,
+              8,
+              8,
+              8,
+              8
+            ],
+            "low": 16,
+            "middle": 8,
+            "high": 16
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          }
+        }
+      },
+      "operations": {
+        "low": "New to operations",
+        "high": "Operations",
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              7,
+              8,
+              8,
+              6,
+              8
+            ],
+            "low": 15,
+            "middle": 8,
+            "high": 14
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          }
+        }
+      },
+      "marketing": {
+        "low": "New to marketing",
+        "high": "Marketing",
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              8,
+              8,
+              7,
+              8,
+              8
+            ],
+            "low": 16,
+            "middle": 7,
+            "high": 16
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          }
+        }
+      },
+      "retention": {
+        "low": "New to support",
+        "high": "Customer support",
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              8,
+              8,
+              8,
+              8,
+              8
+            ],
+            "low": 16,
+            "middle": 8,
+            "high": 16
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          }
+        }
+      },
+      "autonomy": {
+        "low": "Belonging",
+        "high": "Autonomy",
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              8,
+              8,
+              8,
+              8,
+              8
+            ],
+            "low": 16,
+            "middle": 8,
+            "high": 16
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          }
+        }
+      },
+      "care": {
+        "low": "Self-reliance",
+        "high": "Care",
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              8,
+              8,
+              7,
+              8,
+              8
+            ],
+            "low": 16,
+            "middle": 7,
+            "high": 16
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          }
+        }
+      },
+      "fairness": {
+        "low": "Merit",
+        "high": "Fairness",
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              8,
+              7,
+              7,
+              7,
+              8
+            ],
+            "low": 15,
+            "middle": 7,
+            "high": 15
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          }
+        }
+      },
+      "security": {
+        "low": "Change",
+        "high": "Stability",
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              8,
+              8,
+              8,
+              8,
+              8
+            ],
+            "low": 16,
+            "middle": 8,
+            "high": 16
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          }
+        }
+      },
+      "achievement": {
+        "low": "Contentment",
+        "high": "Achievement",
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              7,
+              8,
+              7,
+              8,
+              8
+            ],
+            "low": 15,
+            "middle": 7,
+            "high": 16
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          }
+        }
+      },
+      "purpose": {
+        "low": "Personal goals",
+        "high": "Contribution",
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              8,
+              8,
+              8,
+              8,
+              8
+            ],
+            "low": 16,
+            "middle": 8,
+            "high": 16
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          }
+        }
+      },
+      "agency": {
+        "low": "Circumstance",
+        "high": "Agency",
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              8,
+              8,
+              8,
+              8,
+              8
+            ],
+            "low": 16,
+            "middle": 8,
+            "high": 16
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          }
+        }
+      },
+      "trust": {
+        "low": "Caution",
+        "high": "Trust",
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              8,
+              8,
+              8,
+              8,
+              8
+            ],
+            "low": 16,
+            "middle": 8,
+            "high": 16
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          }
+        }
+      },
+      "optimism": {
+        "low": "Caution",
+        "high": "Optimism",
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              8,
+              8,
+              8,
+              8,
+              8
+            ],
+            "low": 16,
+            "middle": 8,
+            "high": 16
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          }
+        }
+      },
+      "perspective": {
+        "low": "Conviction",
+        "high": "Perspectives",
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              7,
+              8,
+              8,
+              8,
+              8
+            ],
+            "low": 15,
+            "middle": 8,
+            "high": 16
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          }
+        }
+      },
+      "community": {
+        "low": "Individual effort",
+        "high": "Community",
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              8,
+              8,
+              8,
+              8,
+              8
+            ],
+            "low": 16,
+            "middle": 8,
+            "high": 16
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          }
+        }
+      },
+      "horizon": {
+        "low": "Near term",
+        "high": "Long view",
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              7,
+              8,
+              8,
+              7,
+              8
+            ],
+            "low": 15,
+            "middle": 8,
+            "high": 15
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          }
+        }
+      },
+      "reading": {
+        "low": "Other media",
+        "high": "Reading",
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              8,
+              8,
+              8,
+              8,
+              7
+            ],
+            "low": 16,
+            "middle": 8,
+            "high": 15
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          }
+        }
+      },
+      "arts": {
+        "low": "Other pursuits",
+        "high": "The arts",
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              8,
+              8,
+              8,
+              8,
+              8
+            ],
+            "low": 16,
+            "middle": 8,
+            "high": 16
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          }
+        }
+      },
+      "science": {
+        "low": "Everyday practice",
+        "high": "Science",
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              8,
+              8,
+              8,
+              8,
+              8
+            ],
+            "low": 16,
+            "middle": 8,
+            "high": 16
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          }
+        }
+      },
+      "humanities": {
+        "low": "The present",
+        "high": "History & ideas",
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              7,
+              7,
+              8,
+              8,
+              8
+            ],
+            "low": 14,
+            "middle": 8,
+            "high": 16
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          }
+        }
+      },
+      "learning": {
+        "low": "Existing skills",
+        "high": "Learning",
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              8,
+              8,
+              8,
+              8,
+              8
+            ],
+            "low": 16,
+            "middle": 8,
+            "high": 16
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          }
+        }
+      },
+      "languages": {
+        "low": "One language",
+        "high": "Languages",
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              8,
+              8,
+              8,
+              8,
+              8
+            ],
+            "low": 16,
+            "middle": 8,
+            "high": 16
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          }
+        }
+      },
+      "media": {
+        "low": "Other formats",
+        "high": "Documentaries",
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              8,
+              8,
+              8,
+              8,
+              8
+            ],
+            "low": 16,
+            "middle": 8,
+            "high": 16
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          }
+        }
+      },
+      "reasoning": {
+        "low": "Intuition",
+        "high": "Comparing evidence",
+        "asked": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              8,
+              8,
+              7,
+              8,
+              8
+            ],
+            "low": 16,
+            "middle": 7,
+            "high": 16
+          }
+        },
+        "other": {
+          "tool.profile-observe": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          },
+          "tool.profile-infer": {
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "low": 0,
+            "middle": 0,
+            "high": 0
+          }
+        }
+      }
+    }
+  }
+}
