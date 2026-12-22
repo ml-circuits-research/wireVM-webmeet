@@ -1,5 +1,13 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 07:03 · R16.1, prima modificare și oprirea
+
+[Pe cele 300 de comenzi vizibile](https://github.com/ml-circuits-research/nlu-demo/tree/ff323d1/benchmarks/webmeet/results/context/clutter/joint-v1), cu antrenarea proiecției solo16, toolVSS urcă de la 17 la 41 de desene exacte, wireVSS de la 39 la 61. Cele două joburi sunt gpu-a51726e0fbff și gpu-7feb694472f9. [Ponderi și paritate](tests/lineage/simulation/role-fit-v1), 4315470, gpu-7f45c8c2bad1 și gpu-465991c47b99. La ambele, tipul primei operații rămâne identic cu cel al controlului în toate cazurile.
+
+[Verificarea celor 50 de cereri duble](https://github.com/ml-circuits-research/nlu-demo/tree/03b79ec/benchmarks/webmeet/results/context/clutter/pairs) folosește doar apelurile efectiv produse. La toolVSS solo16, primul apel rezolvă exact una dintre modificări în opt cazuri. În patru se oprește, în patru continuă și greșește. La wireVSS solo16 sunt șapte cazuri, patru opriri și trei continuări eșuate. Nicio cerere dublă rezolvată integral. Înainte de a schimba oprirea, verific în câte cereri de antrenare trebuie să acționeze asupra a două obiecte distincte. Job gpu-c90da2b67e01.
+
+**Ce m-ar putea flata.** Ambele variante au beneficiat de analiza greșelilor făcute pe același set. În analiza primei operații nu am numărat drept succes nicio rezolvare parțială. Un program bun poate avea nevoie de mai multe apeluri ca să termine prima modificare.
+
 ## 22 decembrie, 06:57 · R25.3, split pe cele 540 de replici
 
 Pe cele 497 cu direcție confirmată, [wireVSS interleaved split](https://github.com/ml-circuits-research/nlu-demo/blob/6552a3c/benchmarks/webmeet/results/context/stopping/latency-v1.md) (gpu-84b79d643a2c) are 220 în direcția bună și 175 în cea opusă față de 210 și 155 cu [copied](https://github.com/ml-circuits-research/nlu-demo/blob/6552a3c/benchmarks/webmeet/results/context/stopping/interleaved-v1.md) (gpu-739742080329). Pe întregul panel vizibil scad de la 74 la 37 replicile blocate și de la 16 la 8 programele de peste 20 de decizii. Timpii la 1, 5, 10 pe [vizitatorii din grupul 036](https://github.com/ml-circuits-research/nlu-demo/tree/6552a3c/benchmarks/webmeet/results/context/latency) sunt 4,14 / 1,69 / 6,11 s cu split și 2,44 / 5,29 / 10,62 s cu copied. Joburile sunt în tabelul de mai jos, gpu-7b96a2b8a7ef și gpu-18f92279e06d.
