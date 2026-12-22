@@ -1,0 +1,7 @@
+# Original admissions do not pass the reuse gate
+
+The [accepted source](https://github.com/ml-circuits-research/sop-llm-dataset/tree/main/datasets/common/simulation/batches/backward31/subscription/stories) contains 1,161 requests in 161 retained story prefixes. The [schedule](schedules.json) would supervise 3,403 object slots against 20,281 typed alternatives, including 1,472 endpoints pointing to objects created during the same turn. These counts describe training data only. No fit ran on this pack.
+
+The [direction table](coverage.json) for the full schedule has 24 observed combinations of prior action, next slot, typed menu size, available prior targets and action position. Of these, 22 lack one direction. That includes 13 of 14 arrow endpoint combinations and 9 of 10 edit combinations. The matching rule would replace 251 repeated edit targets and leave 203 unmatched in both schedules. The control intentionally drops matched repeats. Its empty cells are listed separately.
+
+The first [preparation attempt](jobs.json) stopped before the first row when the unnamed type at index zero was sorted with strings. The fresh run preserves this type as `untyped` for reporting. [Counts](pool.json), [full slot addresses](slots.jsonl), [typed situations](situations.jsonl), [class table](classes.json) and [conditional counts](coverage-tables.json.gz) record the unchanged original pack. See the [audit code](../../../../../tools/simulation/storyPointer35/) for the units and scope.

@@ -1,0 +1,32 @@
+{
+  "system": "pworker",
+  "jobs": {
+    "coverage-original": {
+      "id": "gpu-d075b115d1c7",
+      "exit": 0,
+      "logSha256": "922009486c54a42fbe84ae8a367261f7c0dd35734f7b68a0535cbc302655b34b",
+      "payload": [
+        "cd wireVM-webmeet",
+        "bash tools/simulation/storyPointer35/run.sh coverage original"
+      ]
+    },
+    "prepare-original-rerun": {
+      "id": "gpu-dc32341d0090",
+      "exit": 0,
+      "logSha256": "8c53263a22081cc4c61d0bb3c342ea0a6a7d3187133fa237b6afc4e89f7a6ed5",
+      "payload": [
+        "cd wireVM-webmeet",
+        "bash tools/simulation/storyPointer35/run.sh prepare original"
+      ]
+    },
+    "prepare-original": {
+      "id": "gpu-e0a2f1332803",
+      "exit": 1,
+      "logSha256": "aa9271926a777260f725aef309787a87503f669c62303382e80855fe9e46e9d1",
+      "payload": [
+        "cd wireVM-webmeet",
+        "bash tools/simulation/storyPointer35/run.sh prepare original"
+      ]
+    }
+  }
+}
