@@ -1,0 +1,1673 @@
+{
+  "phase": "scene",
+  "accepted": "442e67d15805a21e03a6479907bfc8fcda075fe56a29e32cf739af2c82437d1f",
+  "pool": "7d671a346560048e2cd0dc190b6a993a21ebfae50e2165aa659e480ae339eb08",
+  "code": "a1404c283e4149b57f6c1621b2c8fa373e7cde77683704aeddd560e1571abec8",
+  "verdicts": {
+    "typed": "Impossible by contract. At this prefix the typed domain or the distinct-endpoints requirement disallows the alternative.",
+    "constant": "Impossible by contract. A node, edge or group address cannot be a public catalog constant.",
+    "other": "Possible and not wanted here. This experiment fits argument addresses in the admitted construction stories. Other program decisions are audited in the whole-policy study.",
+    "cross": "Possible and not required for this comparison. A full crossing of turn number, world contents and program facts is outside the matched reuse question. Treat the imbalance as a risk.",
+    "wanted": "Possible and wanted. Supply both reuse and switch labels for the same operation pair, slot and menu whenever both targets exist.",
+    "control": "Possible and intentionally absent. This counterfactual control replaces the reusable-object examples with real different-target examples.",
+    "arrow": "Possible and wanted. Arrow examples are identical across arms. Source and destination each need reuse and switch labels after an arrow, including each position in the program.",
+    "sample": "Possible and not required in each position here. Object supervision applies at the positions represented in these stories. Position-specific gaps remain visible."
+  },
+  "arms": {
+    "full": {
+      "slots": 8433,
+      "distinct": 8433,
+      "omitted": 0,
+      "alternatives": 45610,
+      "repeatedGroups": 0,
+      "strata": [
+        {
+          "previous": "tool.draw-arrow",
+          "operation": "tool.draw-arrow",
+          "slot": "from",
+          "menu": 3,
+          "eligible": 2,
+          "same": 115,
+          "different": 58
+        },
+        {
+          "previous": "tool.draw-arrow",
+          "operation": "tool.draw-arrow",
+          "slot": "from",
+          "menu": 4,
+          "eligible": 2,
+          "same": 314,
+          "different": 104
+        },
+        {
+          "previous": "tool.draw-arrow",
+          "operation": "tool.draw-arrow",
+          "slot": "from",
+          "menu": 5,
+          "eligible": 2,
+          "same": 586,
+          "different": 146
+        },
+        {
+          "previous": "tool.draw-arrow",
+          "operation": "tool.draw-arrow",
+          "slot": "from",
+          "menu": 6,
+          "eligible": 2,
+          "same": 150,
+          "different": 120
+        },
+        {
+          "previous": "tool.draw-arrow",
+          "operation": "tool.draw-arrow",
+          "slot": "to",
+          "menu": 3,
+          "eligible": 2,
+          "same": 115,
+          "different": 58
+        },
+        {
+          "previous": "tool.draw-arrow",
+          "operation": "tool.draw-arrow",
+          "slot": "to",
+          "menu": 4,
+          "eligible": 2,
+          "same": 104,
+          "different": 314
+        },
+        {
+          "previous": "tool.draw-arrow",
+          "operation": "tool.draw-arrow",
+          "slot": "to",
+          "menu": 5,
+          "eligible": 2,
+          "same": 141,
+          "different": 591
+        },
+        {
+          "previous": "tool.draw-arrow",
+          "operation": "tool.draw-arrow",
+          "slot": "to",
+          "menu": 6,
+          "eligible": 2,
+          "same": 132,
+          "different": 138
+        },
+        {
+          "previous": "tool.draw-rename",
+          "operation": "tool.draw-set",
+          "slot": "target",
+          "menu": 9,
+          "eligible": 1,
+          "same": 70,
+          "different": 75
+        },
+        {
+          "previous": "tool.draw-rename",
+          "operation": "tool.draw-set",
+          "slot": "target",
+          "menu": 12,
+          "eligible": 1,
+          "same": 71,
+          "different": 74
+        },
+        {
+          "previous": "tool.draw-scale",
+          "operation": "tool.draw-scale",
+          "slot": "target",
+          "menu": 6,
+          "eligible": 1,
+          "same": 24,
+          "different": 30
+        },
+        {
+          "previous": "tool.draw-set",
+          "operation": "tool.draw-scale",
+          "slot": "target",
+          "menu": 6,
+          "eligible": 1,
+          "same": 149,
+          "different": 148
+        },
+        {
+          "previous": "tool.draw-set",
+          "operation": "tool.draw-set",
+          "slot": "target",
+          "menu": 5,
+          "eligible": 1,
+          "same": 29,
+          "different": 29
+        },
+        {
+          "previous": "tool.draw-set",
+          "operation": "tool.draw-set",
+          "slot": "target",
+          "menu": 7,
+          "eligible": 1,
+          "same": 25,
+          "different": 25
+        },
+        {
+          "previous": "tool.draw-set",
+          "operation": "tool.draw-set",
+          "slot": "target",
+          "menu": 9,
+          "eligible": 1,
+          "same": 139,
+          "different": 90
+        },
+        {
+          "previous": "tool.draw-set",
+          "operation": "tool.draw-set",
+          "slot": "target",
+          "menu": 12,
+          "eligible": 1,
+          "same": 224,
+          "different": 294
+        }
+      ],
+      "byPosition": [
+        {
+          "previous": "tool.draw-arrow",
+          "operation": "tool.draw-arrow",
+          "slot": "from",
+          "menu": 3,
+          "eligible": 2,
+          "same": 115,
+          "different": 58,
+          "position": 5
+        },
+        {
+          "previous": "tool.draw-arrow",
+          "operation": "tool.draw-arrow",
+          "slot": "from",
+          "menu": 4,
+          "eligible": 2,
+          "same": 209,
+          "different": 52,
+          "position": 6
+        },
+        {
+          "previous": "tool.draw-arrow",
+          "operation": "tool.draw-arrow",
+          "slot": "from",
+          "menu": 4,
+          "eligible": 2,
+          "same": 105,
+          "different": 52,
+          "position": 7
+        },
+        {
+          "previous": "tool.draw-arrow",
+          "operation": "tool.draw-arrow",
+          "slot": "from",
+          "menu": 5,
+          "eligible": 2,
+          "same": 291,
+          "different": 46,
+          "position": 7
+        },
+        {
+          "previous": "tool.draw-arrow",
+          "operation": "tool.draw-arrow",
+          "slot": "from",
+          "menu": 5,
+          "eligible": 2,
+          "same": 197,
+          "different": 50,
+          "position": 8
+        },
+        {
+          "previous": "tool.draw-arrow",
+          "operation": "tool.draw-arrow",
+          "slot": "from",
+          "menu": 5,
+          "eligible": 2,
+          "same": 98,
+          "different": 50,
+          "position": 9
+        },
+        {
+          "previous": "tool.draw-arrow",
+          "operation": "tool.draw-arrow",
+          "slot": "from",
+          "menu": 6,
+          "eligible": 2,
+          "same": 150,
+          "different": 120,
+          "position": 3
+        },
+        {
+          "previous": "tool.draw-arrow",
+          "operation": "tool.draw-arrow",
+          "slot": "to",
+          "menu": 3,
+          "eligible": 2,
+          "same": 115,
+          "different": 58,
+          "position": 5
+        },
+        {
+          "previous": "tool.draw-arrow",
+          "operation": "tool.draw-arrow",
+          "slot": "to",
+          "menu": 4,
+          "eligible": 2,
+          "same": 52,
+          "different": 209,
+          "position": 6
+        },
+        {
+          "previous": "tool.draw-arrow",
+          "operation": "tool.draw-arrow",
+          "slot": "to",
+          "menu": 4,
+          "eligible": 2,
+          "same": 52,
+          "different": 105,
+          "position": 7
+        },
+        {
+          "previous": "tool.draw-arrow",
+          "operation": "tool.draw-arrow",
+          "slot": "to",
+          "menu": 5,
+          "eligible": 2,
+          "same": 44,
+          "different": 293,
+          "position": 7
+        },
+        {
+          "previous": "tool.draw-arrow",
+          "operation": "tool.draw-arrow",
+          "slot": "to",
+          "menu": 5,
+          "eligible": 2,
+          "same": 49,
+          "different": 198,
+          "position": 8
+        },
+        {
+          "previous": "tool.draw-arrow",
+          "operation": "tool.draw-arrow",
+          "slot": "to",
+          "menu": 5,
+          "eligible": 2,
+          "same": 48,
+          "different": 100,
+          "position": 9
+        },
+        {
+          "previous": "tool.draw-arrow",
+          "operation": "tool.draw-arrow",
+          "slot": "to",
+          "menu": 6,
+          "eligible": 2,
+          "same": 132,
+          "different": 138,
+          "position": 3
+        },
+        {
+          "previous": "tool.draw-rename",
+          "operation": "tool.draw-set",
+          "slot": "target",
+          "menu": 9,
+          "eligible": 1,
+          "same": 70,
+          "different": 75,
+          "position": 2
+        },
+        {
+          "previous": "tool.draw-rename",
+          "operation": "tool.draw-set",
+          "slot": "target",
+          "menu": 12,
+          "eligible": 1,
+          "same": 71,
+          "different": 74,
+          "position": 2
+        },
+        {
+          "previous": "tool.draw-scale",
+          "operation": "tool.draw-scale",
+          "slot": "target",
+          "menu": 6,
+          "eligible": 1,
+          "same": 24,
+          "different": 30,
+          "position": 2
+        },
+        {
+          "previous": "tool.draw-set",
+          "operation": "tool.draw-scale",
+          "slot": "target",
+          "menu": 6,
+          "eligible": 1,
+          "same": 149,
+          "different": 148,
+          "position": 2
+        },
+        {
+          "previous": "tool.draw-set",
+          "operation": "tool.draw-set",
+          "slot": "target",
+          "menu": 5,
+          "eligible": 1,
+          "same": 29,
+          "different": 29,
+          "position": 2
+        },
+        {
+          "previous": "tool.draw-set",
+          "operation": "tool.draw-set",
+          "slot": "target",
+          "menu": 7,
+          "eligible": 1,
+          "same": 25,
+          "different": 25,
+          "position": 2
+        },
+        {
+          "previous": "tool.draw-set",
+          "operation": "tool.draw-set",
+          "slot": "target",
+          "menu": 9,
+          "eligible": 1,
+          "same": 103,
+          "different": 63,
+          "position": 2
+        },
+        {
+          "previous": "tool.draw-set",
+          "operation": "tool.draw-set",
+          "slot": "target",
+          "menu": 9,
+          "eligible": 1,
+          "same": 36,
+          "different": 27,
+          "position": 3
+        },
+        {
+          "previous": "tool.draw-set",
+          "operation": "tool.draw-set",
+          "slot": "target",
+          "menu": 12,
+          "eligible": 1,
+          "same": 112,
+          "different": 203,
+          "position": 2
+        },
+        {
+          "previous": "tool.draw-set",
+          "operation": "tool.draw-set",
+          "slot": "target",
+          "menu": 12,
+          "eligible": 1,
+          "same": 112,
+          "different": 91,
+          "position": 3
+        }
+      ],
+      "pairedArrows": [
+        {
+          "position": 3,
+          "menu": 6,
+          "choices": [
+            {
+              "source": "priorFrom",
+              "destination": "priorFrom",
+              "count": 0,
+              "verdict": "typed"
+            },
+            {
+              "source": "priorFrom",
+              "destination": "priorTo",
+              "count": 0,
+              "verdict": "cross"
+            },
+            {
+              "source": "priorFrom",
+              "destination": "other",
+              "count": 0,
+              "verdict": "cross"
+            },
+            {
+              "source": "priorTo",
+              "destination": "priorFrom",
+              "count": 75,
+              "verdict": "cross"
+            },
+            {
+              "source": "priorTo",
+              "destination": "priorTo",
+              "count": 0,
+              "verdict": "typed"
+            },
+            {
+              "source": "priorTo",
+              "destination": "other",
+              "count": 75,
+              "verdict": "cross"
+            },
+            {
+              "source": "other",
+              "destination": "priorFrom",
+              "count": 57,
+              "verdict": "cross"
+            },
+            {
+              "source": "other",
+              "destination": "priorTo",
+              "count": 0,
+              "verdict": "cross"
+            },
+            {
+              "source": "other",
+              "destination": "other",
+              "count": 63,
+              "verdict": "cross"
+            }
+          ]
+        },
+        {
+          "position": 5,
+          "menu": 3,
+          "choices": [
+            {
+              "source": "priorFrom",
+              "destination": "priorFrom",
+              "count": 0,
+              "verdict": "typed"
+            },
+            {
+              "source": "priorFrom",
+              "destination": "priorTo",
+              "count": 0,
+              "verdict": "cross"
+            },
+            {
+              "source": "priorFrom",
+              "destination": "other",
+              "count": 0,
+              "verdict": "cross"
+            },
+            {
+              "source": "priorTo",
+              "destination": "priorFrom",
+              "count": 57,
+              "verdict": "cross"
+            },
+            {
+              "source": "priorTo",
+              "destination": "priorTo",
+              "count": 0,
+              "verdict": "typed"
+            },
+            {
+              "source": "priorTo",
+              "destination": "other",
+              "count": 58,
+              "verdict": "cross"
+            },
+            {
+              "source": "other",
+              "destination": "priorFrom",
+              "count": 30,
+              "verdict": "cross"
+            },
+            {
+              "source": "other",
+              "destination": "priorTo",
+              "count": 28,
+              "verdict": "cross"
+            },
+            {
+              "source": "other",
+              "destination": "other",
+              "count": 0,
+              "verdict": "typed"
+            }
+          ]
+        },
+        {
+          "position": 6,
+          "menu": 4,
+          "choices": [
+            {
+              "source": "priorFrom",
+              "destination": "priorFrom",
+              "count": 0,
+              "verdict": "typed"
+            },
+            {
+              "source": "priorFrom",
+              "destination": "priorTo",
+              "count": 0,
+              "verdict": "cross"
+            },
+            {
+              "source": "priorFrom",
+              "destination": "other",
+              "count": 0,
+              "verdict": "cross"
+            },
+            {
+              "source": "priorTo",
+              "destination": "priorFrom",
+              "count": 52,
+              "verdict": "cross"
+            },
+            {
+              "source": "priorTo",
+              "destination": "priorTo",
+              "count": 0,
+              "verdict": "typed"
+            },
+            {
+              "source": "priorTo",
+              "destination": "other",
+              "count": 157,
+              "verdict": "cross"
+            },
+            {
+              "source": "other",
+              "destination": "priorFrom",
+              "count": 0,
+              "verdict": "cross"
+            },
+            {
+              "source": "other",
+              "destination": "priorTo",
+              "count": 0,
+              "verdict": "cross"
+            },
+            {
+              "source": "other",
+              "destination": "other",
+              "count": 52,
+              "verdict": "cross"
+            }
+          ]
+        },
+        {
+          "position": 7,
+          "menu": 4,
+          "choices": [
+            {
+              "source": "priorFrom",
+              "destination": "priorFrom",
+              "count": 0,
+              "verdict": "typed"
+            },
+            {
+              "source": "priorFrom",
+              "destination": "priorTo",
+              "count": 0,
+              "verdict": "cross"
+            },
+            {
+              "source": "priorFrom",
+              "destination": "other",
+              "count": 0,
+              "verdict": "cross"
+            },
+            {
+              "source": "priorTo",
+              "destination": "priorFrom",
+              "count": 52,
+              "verdict": "cross"
+            },
+            {
+              "source": "priorTo",
+              "destination": "priorTo",
+              "count": 0,
+              "verdict": "typed"
+            },
+            {
+              "source": "priorTo",
+              "destination": "other",
+              "count": 53,
+              "verdict": "cross"
+            },
+            {
+              "source": "other",
+              "destination": "priorFrom",
+              "count": 0,
+              "verdict": "cross"
+            },
+            {
+              "source": "other",
+              "destination": "priorTo",
+              "count": 0,
+              "verdict": "cross"
+            },
+            {
+              "source": "other",
+              "destination": "other",
+              "count": 52,
+              "verdict": "cross"
+            }
+          ]
+        },
+        {
+          "position": 7,
+          "menu": 5,
+          "choices": [
+            {
+              "source": "priorFrom",
+              "destination": "priorFrom",
+              "count": 0,
+              "verdict": "typed"
+            },
+            {
+              "source": "priorFrom",
+              "destination": "priorTo",
+              "count": 0,
+              "verdict": "cross"
+            },
+            {
+              "source": "priorFrom",
+              "destination": "other",
+              "count": 0,
+              "verdict": "cross"
+            },
+            {
+              "source": "priorTo",
+              "destination": "priorFrom",
+              "count": 44,
+              "verdict": "cross"
+            },
+            {
+              "source": "priorTo",
+              "destination": "priorTo",
+              "count": 0,
+              "verdict": "typed"
+            },
+            {
+              "source": "priorTo",
+              "destination": "other",
+              "count": 247,
+              "verdict": "cross"
+            },
+            {
+              "source": "other",
+              "destination": "priorFrom",
+              "count": 0,
+              "verdict": "cross"
+            },
+            {
+              "source": "other",
+              "destination": "priorTo",
+              "count": 0,
+              "verdict": "cross"
+            },
+            {
+              "source": "other",
+              "destination": "other",
+              "count": 46,
+              "verdict": "cross"
+            }
+          ]
+        },
+        {
+          "position": 8,
+          "menu": 5,
+          "choices": [
+            {
+              "source": "priorFrom",
+              "destination": "priorFrom",
+              "count": 0,
+              "verdict": "typed"
+            },
+            {
+              "source": "priorFrom",
+              "destination": "priorTo",
+              "count": 0,
+              "verdict": "cross"
+            },
+            {
+              "source": "priorFrom",
+              "destination": "other",
+              "count": 0,
+              "verdict": "cross"
+            },
+            {
+              "source": "priorTo",
+              "destination": "priorFrom",
+              "count": 49,
+              "verdict": "cross"
+            },
+            {
+              "source": "priorTo",
+              "destination": "priorTo",
+              "count": 0,
+              "verdict": "typed"
+            },
+            {
+              "source": "priorTo",
+              "destination": "other",
+              "count": 148,
+              "verdict": "cross"
+            },
+            {
+              "source": "other",
+              "destination": "priorFrom",
+              "count": 0,
+              "verdict": "cross"
+            },
+            {
+              "source": "other",
+              "destination": "priorTo",
+              "count": 0,
+              "verdict": "cross"
+            },
+            {
+              "source": "other",
+              "destination": "other",
+              "count": 50,
+              "verdict": "cross"
+            }
+          ]
+        },
+        {
+          "position": 9,
+          "menu": 5,
+          "choices": [
+            {
+              "source": "priorFrom",
+              "destination": "priorFrom",
+              "count": 0,
+              "verdict": "typed"
+            },
+            {
+              "source": "priorFrom",
+              "destination": "priorTo",
+              "count": 0,
+              "verdict": "cross"
+            },
+            {
+              "source": "priorFrom",
+              "destination": "other",
+              "count": 0,
+              "verdict": "cross"
+            },
+            {
+              "source": "priorTo",
+              "destination": "priorFrom",
+              "count": 48,
+              "verdict": "cross"
+            },
+            {
+              "source": "priorTo",
+              "destination": "priorTo",
+              "count": 0,
+              "verdict": "typed"
+            },
+            {
+              "source": "priorTo",
+              "destination": "other",
+              "count": 50,
+              "verdict": "cross"
+            },
+            {
+              "source": "other",
+              "destination": "priorFrom",
+              "count": 0,
+              "verdict": "cross"
+            },
+            {
+              "source": "other",
+              "destination": "priorTo",
+              "count": 0,
+              "verdict": "cross"
+            },
+            {
+              "source": "other",
+              "destination": "other",
+              "count": 50,
+              "verdict": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    "repeat": {
+      "slots": 8433,
+      "distinct": 7702,
+      "omitted": 731,
+      "alternatives": 45610,
+      "repeatedGroups": 681,
+      "strata": [
+        {
+          "previous": "tool.draw-arrow",
+          "operation": "tool.draw-arrow",
+          "slot": "from",
+          "menu": 3,
+          "eligible": 2,
+          "same": 115,
+          "different": 58
+        },
+        {
+          "previous": "tool.draw-arrow",
+          "operation": "tool.draw-arrow",
+          "slot": "from",
+          "menu": 4,
+          "eligible": 2,
+          "same": 314,
+          "different": 104
+        },
+        {
+          "previous": "tool.draw-arrow",
+          "operation": "tool.draw-arrow",
+          "slot": "from",
+          "menu": 5,
+          "eligible": 2,
+          "same": 586,
+          "different": 146
+        },
+        {
+          "previous": "tool.draw-arrow",
+          "operation": "tool.draw-arrow",
+          "slot": "from",
+          "menu": 6,
+          "eligible": 2,
+          "same": 150,
+          "different": 120
+        },
+        {
+          "previous": "tool.draw-arrow",
+          "operation": "tool.draw-arrow",
+          "slot": "to",
+          "menu": 3,
+          "eligible": 2,
+          "same": 115,
+          "different": 58
+        },
+        {
+          "previous": "tool.draw-arrow",
+          "operation": "tool.draw-arrow",
+          "slot": "to",
+          "menu": 4,
+          "eligible": 2,
+          "same": 104,
+          "different": 314
+        },
+        {
+          "previous": "tool.draw-arrow",
+          "operation": "tool.draw-arrow",
+          "slot": "to",
+          "menu": 5,
+          "eligible": 2,
+          "same": 141,
+          "different": 591
+        },
+        {
+          "previous": "tool.draw-arrow",
+          "operation": "tool.draw-arrow",
+          "slot": "to",
+          "menu": 6,
+          "eligible": 2,
+          "same": 132,
+          "different": 138
+        },
+        {
+          "previous": "tool.draw-rename",
+          "operation": "tool.draw-set",
+          "slot": "target",
+          "menu": 9,
+          "eligible": 1,
+          "same": 0,
+          "different": 145,
+          "verdict": "control"
+        },
+        {
+          "previous": "tool.draw-rename",
+          "operation": "tool.draw-set",
+          "slot": "target",
+          "menu": 12,
+          "eligible": 1,
+          "same": 0,
+          "different": 145,
+          "verdict": "control"
+        },
+        {
+          "previous": "tool.draw-scale",
+          "operation": "tool.draw-scale",
+          "slot": "target",
+          "menu": 6,
+          "eligible": 1,
+          "same": 0,
+          "different": 54,
+          "verdict": "control"
+        },
+        {
+          "previous": "tool.draw-set",
+          "operation": "tool.draw-scale",
+          "slot": "target",
+          "menu": 6,
+          "eligible": 1,
+          "same": 0,
+          "different": 297,
+          "verdict": "control"
+        },
+        {
+          "previous": "tool.draw-set",
+          "operation": "tool.draw-set",
+          "slot": "target",
+          "menu": 5,
+          "eligible": 1,
+          "same": 0,
+          "different": 58,
+          "verdict": "control"
+        },
+        {
+          "previous": "tool.draw-set",
+          "operation": "tool.draw-set",
+          "slot": "target",
+          "menu": 7,
+          "eligible": 1,
+          "same": 0,
+          "different": 50,
+          "verdict": "control"
+        },
+        {
+          "previous": "tool.draw-set",
+          "operation": "tool.draw-set",
+          "slot": "target",
+          "menu": 9,
+          "eligible": 1,
+          "same": 0,
+          "different": 229,
+          "verdict": "control"
+        },
+        {
+          "previous": "tool.draw-set",
+          "operation": "tool.draw-set",
+          "slot": "target",
+          "menu": 12,
+          "eligible": 1,
+          "same": 0,
+          "different": 518,
+          "verdict": "control"
+        }
+      ],
+      "byPosition": [
+        {
+          "previous": "tool.draw-arrow",
+          "operation": "tool.draw-arrow",
+          "slot": "from",
+          "menu": 3,
+          "eligible": 2,
+          "same": 115,
+          "different": 58,
+          "position": 5
+        },
+        {
+          "previous": "tool.draw-arrow",
+          "operation": "tool.draw-arrow",
+          "slot": "from",
+          "menu": 4,
+          "eligible": 2,
+          "same": 209,
+          "different": 52,
+          "position": 6
+        },
+        {
+          "previous": "tool.draw-arrow",
+          "operation": "tool.draw-arrow",
+          "slot": "from",
+          "menu": 4,
+          "eligible": 2,
+          "same": 105,
+          "different": 52,
+          "position": 7
+        },
+        {
+          "previous": "tool.draw-arrow",
+          "operation": "tool.draw-arrow",
+          "slot": "from",
+          "menu": 5,
+          "eligible": 2,
+          "same": 291,
+          "different": 46,
+          "position": 7
+        },
+        {
+          "previous": "tool.draw-arrow",
+          "operation": "tool.draw-arrow",
+          "slot": "from",
+          "menu": 5,
+          "eligible": 2,
+          "same": 197,
+          "different": 50,
+          "position": 8
+        },
+        {
+          "previous": "tool.draw-arrow",
+          "operation": "tool.draw-arrow",
+          "slot": "from",
+          "menu": 5,
+          "eligible": 2,
+          "same": 98,
+          "different": 50,
+          "position": 9
+        },
+        {
+          "previous": "tool.draw-arrow",
+          "operation": "tool.draw-arrow",
+          "slot": "from",
+          "menu": 6,
+          "eligible": 2,
+          "same": 150,
+          "different": 120,
+          "position": 3
+        },
+        {
+          "previous": "tool.draw-arrow",
+          "operation": "tool.draw-arrow",
+          "slot": "to",
+          "menu": 3,
+          "eligible": 2,
+          "same": 115,
+          "different": 58,
+          "position": 5
+        },
+        {
+          "previous": "tool.draw-arrow",
+          "operation": "tool.draw-arrow",
+          "slot": "to",
+          "menu": 4,
+          "eligible": 2,
+          "same": 52,
+          "different": 209,
+          "position": 6
+        },
+        {
+          "previous": "tool.draw-arrow",
+          "operation": "tool.draw-arrow",
+          "slot": "to",
+          "menu": 4,
+          "eligible": 2,
+          "same": 52,
+          "different": 105,
+          "position": 7
+        },
+        {
+          "previous": "tool.draw-arrow",
+          "operation": "tool.draw-arrow",
+          "slot": "to",
+          "menu": 5,
+          "eligible": 2,
+          "same": 44,
+          "different": 293,
+          "position": 7
+        },
+        {
+          "previous": "tool.draw-arrow",
+          "operation": "tool.draw-arrow",
+          "slot": "to",
+          "menu": 5,
+          "eligible": 2,
+          "same": 49,
+          "different": 198,
+          "position": 8
+        },
+        {
+          "previous": "tool.draw-arrow",
+          "operation": "tool.draw-arrow",
+          "slot": "to",
+          "menu": 5,
+          "eligible": 2,
+          "same": 48,
+          "different": 100,
+          "position": 9
+        },
+        {
+          "previous": "tool.draw-arrow",
+          "operation": "tool.draw-arrow",
+          "slot": "to",
+          "menu": 6,
+          "eligible": 2,
+          "same": 132,
+          "different": 138,
+          "position": 3
+        },
+        {
+          "previous": "tool.draw-rename",
+          "operation": "tool.draw-set",
+          "slot": "target",
+          "menu": 9,
+          "eligible": 1,
+          "same": 0,
+          "different": 145,
+          "position": 2,
+          "verdict": "control"
+        },
+        {
+          "previous": "tool.draw-rename",
+          "operation": "tool.draw-set",
+          "slot": "target",
+          "menu": 12,
+          "eligible": 1,
+          "same": 0,
+          "different": 145,
+          "position": 2,
+          "verdict": "control"
+        },
+        {
+          "previous": "tool.draw-scale",
+          "operation": "tool.draw-scale",
+          "slot": "target",
+          "menu": 6,
+          "eligible": 1,
+          "same": 0,
+          "different": 54,
+          "position": 2,
+          "verdict": "control"
+        },
+        {
+          "previous": "tool.draw-set",
+          "operation": "tool.draw-scale",
+          "slot": "target",
+          "menu": 6,
+          "eligible": 1,
+          "same": 0,
+          "different": 297,
+          "position": 2,
+          "verdict": "control"
+        },
+        {
+          "previous": "tool.draw-set",
+          "operation": "tool.draw-set",
+          "slot": "target",
+          "menu": 5,
+          "eligible": 1,
+          "same": 0,
+          "different": 58,
+          "position": 2,
+          "verdict": "control"
+        },
+        {
+          "previous": "tool.draw-set",
+          "operation": "tool.draw-set",
+          "slot": "target",
+          "menu": 7,
+          "eligible": 1,
+          "same": 0,
+          "different": 50,
+          "position": 2,
+          "verdict": "control"
+        },
+        {
+          "previous": "tool.draw-set",
+          "operation": "tool.draw-set",
+          "slot": "target",
+          "menu": 9,
+          "eligible": 1,
+          "same": 0,
+          "different": 169,
+          "position": 2,
+          "verdict": "control"
+        },
+        {
+          "previous": "tool.draw-set",
+          "operation": "tool.draw-set",
+          "slot": "target",
+          "menu": 9,
+          "eligible": 1,
+          "same": 0,
+          "different": 60,
+          "position": 3,
+          "verdict": "control"
+        },
+        {
+          "previous": "tool.draw-set",
+          "operation": "tool.draw-set",
+          "slot": "target",
+          "menu": 12,
+          "eligible": 1,
+          "same": 0,
+          "different": 371,
+          "position": 2,
+          "verdict": "control"
+        },
+        {
+          "previous": "tool.draw-set",
+          "operation": "tool.draw-set",
+          "slot": "target",
+          "menu": 12,
+          "eligible": 1,
+          "same": 0,
+          "different": 147,
+          "position": 3,
+          "verdict": "control"
+        }
+      ],
+      "pairedArrows": [
+        {
+          "position": 3,
+          "menu": 6,
+          "choices": [
+            {
+              "source": "priorFrom",
+              "destination": "priorFrom",
+              "count": 0,
+              "verdict": "typed"
+            },
+            {
+              "source": "priorFrom",
+              "destination": "priorTo",
+              "count": 0,
+              "verdict": "cross"
+            },
+            {
+              "source": "priorFrom",
+              "destination": "other",
+              "count": 0,
+              "verdict": "cross"
+            },
+            {
+              "source": "priorTo",
+              "destination": "priorFrom",
+              "count": 75,
+              "verdict": "cross"
+            },
+            {
+              "source": "priorTo",
+              "destination": "priorTo",
+              "count": 0,
+              "verdict": "typed"
+            },
+            {
+              "source": "priorTo",
+              "destination": "other",
+              "count": 75,
+              "verdict": "cross"
+            },
+            {
+              "source": "other",
+              "destination": "priorFrom",
+              "count": 57,
+              "verdict": "cross"
+            },
+            {
+              "source": "other",
+              "destination": "priorTo",
+              "count": 0,
+              "verdict": "cross"
+            },
+            {
+              "source": "other",
+              "destination": "other",
+              "count": 63,
+              "verdict": "cross"
+            }
+          ]
+        },
+        {
+          "position": 5,
+          "menu": 3,
+          "choices": [
+            {
+              "source": "priorFrom",
+              "destination": "priorFrom",
+              "count": 0,
+              "verdict": "typed"
+            },
+            {
+              "source": "priorFrom",
+              "destination": "priorTo",
+              "count": 0,
+              "verdict": "cross"
+            },
+            {
+              "source": "priorFrom",
+              "destination": "other",
+              "count": 0,
+              "verdict": "cross"
+            },
+            {
+              "source": "priorTo",
+              "destination": "priorFrom",
+              "count": 57,
+              "verdict": "cross"
+            },
+            {
+              "source": "priorTo",
+              "destination": "priorTo",
+              "count": 0,
+              "verdict": "typed"
+            },
+            {
+              "source": "priorTo",
+              "destination": "other",
+              "count": 58,
+              "verdict": "cross"
+            },
+            {
+              "source": "other",
+              "destination": "priorFrom",
+              "count": 30,
+              "verdict": "cross"
+            },
+            {
+              "source": "other",
+              "destination": "priorTo",
+              "count": 28,
+              "verdict": "cross"
+            },
+            {
+              "source": "other",
+              "destination": "other",
+              "count": 0,
+              "verdict": "typed"
+            }
+          ]
+        },
+        {
+          "position": 6,
+          "menu": 4,
+          "choices": [
+            {
+              "source": "priorFrom",
+              "destination": "priorFrom",
+              "count": 0,
+              "verdict": "typed"
+            },
+            {
+              "source": "priorFrom",
+              "destination": "priorTo",
+              "count": 0,
+              "verdict": "cross"
+            },
+            {
+              "source": "priorFrom",
+              "destination": "other",
+              "count": 0,
+              "verdict": "cross"
+            },
+            {
+              "source": "priorTo",
+              "destination": "priorFrom",
+              "count": 52,
+              "verdict": "cross"
+            },
+            {
+              "source": "priorTo",
+              "destination": "priorTo",
+              "count": 0,
+              "verdict": "typed"
+            },
+            {
+              "source": "priorTo",
+              "destination": "other",
+              "count": 157,
+              "verdict": "cross"
+            },
+            {
+              "source": "other",
+              "destination": "priorFrom",
+              "count": 0,
+              "verdict": "cross"
+            },
+            {
+              "source": "other",
+              "destination": "priorTo",
+              "count": 0,
+              "verdict": "cross"
+            },
+            {
+              "source": "other",
+              "destination": "other",
+              "count": 52,
+              "verdict": "cross"
+            }
+          ]
+        },
+        {
+          "position": 7,
+          "menu": 4,
+          "choices": [
+            {
+              "source": "priorFrom",
+              "destination": "priorFrom",
+              "count": 0,
+              "verdict": "typed"
+            },
+            {
+              "source": "priorFrom",
+              "destination": "priorTo",
+              "count": 0,
+              "verdict": "cross"
+            },
+            {
+              "source": "priorFrom",
+              "destination": "other",
+              "count": 0,
+              "verdict": "cross"
+            },
+            {
+              "source": "priorTo",
+              "destination": "priorFrom",
+              "count": 52,
+              "verdict": "cross"
+            },
+            {
+              "source": "priorTo",
+              "destination": "priorTo",
+              "count": 0,
+              "verdict": "typed"
+            },
+            {
+              "source": "priorTo",
+              "destination": "other",
+              "count": 53,
+              "verdict": "cross"
+            },
+            {
+              "source": "other",
+              "destination": "priorFrom",
+              "count": 0,
+              "verdict": "cross"
+            },
+            {
+              "source": "other",
+              "destination": "priorTo",
+              "count": 0,
+              "verdict": "cross"
+            },
+            {
+              "source": "other",
+              "destination": "other",
+              "count": 52,
+              "verdict": "cross"
+            }
+          ]
+        },
+        {
+          "position": 7,
+          "menu": 5,
+          "choices": [
+            {
+              "source": "priorFrom",
+              "destination": "priorFrom",
+              "count": 0,
+              "verdict": "typed"
+            },
+            {
+              "source": "priorFrom",
+              "destination": "priorTo",
+              "count": 0,
+              "verdict": "cross"
+            },
+            {
+              "source": "priorFrom",
+              "destination": "other",
+              "count": 0,
+              "verdict": "cross"
+            },
+            {
+              "source": "priorTo",
+              "destination": "priorFrom",
+              "count": 44,
+              "verdict": "cross"
+            },
+            {
+              "source": "priorTo",
+              "destination": "priorTo",
+              "count": 0,
+              "verdict": "typed"
+            },
+            {
+              "source": "priorTo",
+              "destination": "other",
+              "count": 247,
+              "verdict": "cross"
+            },
+            {
+              "source": "other",
+              "destination": "priorFrom",
+              "count": 0,
+              "verdict": "cross"
+            },
+            {
+              "source": "other",
+              "destination": "priorTo",
+              "count": 0,
+              "verdict": "cross"
+            },
+            {
+              "source": "other",
+              "destination": "other",
+              "count": 46,
+              "verdict": "cross"
+            }
+          ]
+        },
+        {
+          "position": 8,
+          "menu": 5,
+          "choices": [
+            {
+              "source": "priorFrom",
+              "destination": "priorFrom",
+              "count": 0,
+              "verdict": "typed"
+            },
+            {
+              "source": "priorFrom",
+              "destination": "priorTo",
+              "count": 0,
+              "verdict": "cross"
+            },
+            {
+              "source": "priorFrom",
+              "destination": "other",
+              "count": 0,
+              "verdict": "cross"
+            },
+            {
+              "source": "priorTo",
+              "destination": "priorFrom",
+              "count": 49,
+              "verdict": "cross"
+            },
+            {
+              "source": "priorTo",
+              "destination": "priorTo",
+              "count": 0,
+              "verdict": "typed"
+            },
+            {
+              "source": "priorTo",
+              "destination": "other",
+              "count": 148,
+              "verdict": "cross"
+            },
+            {
+              "source": "other",
+              "destination": "priorFrom",
+              "count": 0,
+              "verdict": "cross"
+            },
+            {
+              "source": "other",
+              "destination": "priorTo",
+              "count": 0,
+              "verdict": "cross"
+            },
+            {
+              "source": "other",
+              "destination": "other",
+              "count": 50,
+              "verdict": "cross"
+            }
+          ]
+        },
+        {
+          "position": 9,
+          "menu": 5,
+          "choices": [
+            {
+              "source": "priorFrom",
+              "destination": "priorFrom",
+              "count": 0,
+              "verdict": "typed"
+            },
+            {
+              "source": "priorFrom",
+              "destination": "priorTo",
+              "count": 0,
+              "verdict": "cross"
+            },
+            {
+              "source": "priorFrom",
+              "destination": "other",
+              "count": 0,
+              "verdict": "cross"
+            },
+            {
+              "source": "priorTo",
+              "destination": "priorFrom",
+              "count": 48,
+              "verdict": "cross"
+            },
+            {
+              "source": "priorTo",
+              "destination": "priorTo",
+              "count": 0,
+              "verdict": "typed"
+            },
+            {
+              "source": "priorTo",
+              "destination": "other",
+              "count": 50,
+              "verdict": "cross"
+            },
+            {
+              "source": "other",
+              "destination": "priorFrom",
+              "count": 0,
+              "verdict": "cross"
+            },
+            {
+              "source": "other",
+              "destination": "priorTo",
+              "count": 0,
+              "verdict": "cross"
+            },
+            {
+              "source": "other",
+              "destination": "other",
+              "count": 50,
+              "verdict": "cross"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "missing": [],
+  "tablesSHA256": "53c9861709ba7a0cc2d54425c2e7da55099c380ed6bbc8570696a17d217f30fb",
+  "pass": true
+}

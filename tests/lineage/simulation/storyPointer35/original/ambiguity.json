@@ -1,0 +1,10931 @@
+{
+  "slots": "a10e95075abccb502bb67bc620f03ebdf2ec6ec43c38d11046123cbb36b86f43",
+  "summary": {
+    "linked": {
+      "groups": 5856,
+      "comparisons": 6275,
+      "requests": 417,
+      "conflicts": 419,
+      "requestsWithConflict": 369,
+      "bySlot": {
+        "from": 369,
+        "to": 50
+      }
+    },
+    "orderedPrevious": {
+      "groups": 6167,
+      "comparisons": 6275,
+      "requests": 417,
+      "conflicts": 108,
+      "requestsWithConflict": 108,
+      "bySlot": {
+        "from": 58,
+        "to": 50
+      }
+    },
+    "cumulative": {
+      "groups": 6275,
+      "comparisons": 6275,
+      "requests": 417,
+      "conflicts": 0,
+      "requestsWithConflict": 0,
+      "bySlot": {}
+    }
+  },
+  "examples": [
+    {
+      "signature": [
+        0,
+        9,
+        0,
+        536,
+        543,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 0,
+          "action": 3,
+          "good": 536,
+          "bad": 543
+        },
+        {
+          "slotIndex": 2,
+          "action": 4,
+          "good": 543,
+          "bad": 536
+        }
+      ]
+    },
+    {
+      "signature": [
+        2,
+        9,
+        0,
+        244,
+        505,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 6,
+          "action": 1,
+          "good": 244,
+          "bad": 505
+        },
+        {
+          "slotIndex": 8,
+          "action": 3,
+          "good": 505,
+          "bad": 244
+        }
+      ]
+    },
+    {
+      "signature": [
+        5,
+        9,
+        0,
+        242,
+        655,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 13,
+          "action": 1,
+          "good": 242,
+          "bad": 655
+        },
+        {
+          "slotIndex": 15,
+          "action": 2,
+          "good": 655,
+          "bad": 242
+        }
+      ]
+    },
+    {
+      "signature": [
+        8,
+        9,
+        0,
+        566,
+        573,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 22,
+          "action": 5,
+          "good": 566,
+          "bad": 573
+        },
+        {
+          "slotIndex": 24,
+          "action": 6,
+          "good": 573,
+          "bad": 566
+        }
+      ]
+    },
+    {
+      "signature": [
+        8,
+        9,
+        1,
+        573,
+        594,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 23,
+          "action": 5,
+          "good": 573,
+          "bad": 594
+        },
+        {
+          "slotIndex": 29,
+          "action": 8,
+          "good": 594,
+          "bad": 573
+        }
+      ]
+    },
+    {
+      "signature": [
+        10,
+        9,
+        0,
+        242,
+        576,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 32,
+          "action": 1,
+          "good": 242,
+          "bad": 576
+        },
+        {
+          "slotIndex": 34,
+          "action": 2,
+          "good": 576,
+          "bad": 242
+        }
+      ]
+    },
+    {
+      "signature": [
+        15,
+        9,
+        0,
+        512,
+        519,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 44,
+          "action": 3,
+          "good": 512,
+          "bad": 519
+        },
+        {
+          "slotIndex": 46,
+          "action": 4,
+          "good": 519,
+          "bad": 512
+        }
+      ]
+    },
+    {
+      "signature": [
+        16,
+        9,
+        0,
+        244,
+        464,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 48,
+          "action": 1,
+          "good": 244,
+          "bad": 464
+        },
+        {
+          "slotIndex": 50,
+          "action": 3,
+          "good": 464,
+          "bad": 244
+        }
+      ]
+    },
+    {
+      "signature": [
+        21,
+        9,
+        0,
+        242,
+        567,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 60,
+          "action": 1,
+          "good": 242,
+          "bad": 567
+        },
+        {
+          "slotIndex": 62,
+          "action": 2,
+          "good": 567,
+          "bad": 242
+        }
+      ]
+    },
+    {
+      "signature": [
+        24,
+        9,
+        0,
+        483,
+        490,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 67,
+          "action": 4,
+          "good": 483,
+          "bad": 490
+        },
+        {
+          "slotIndex": 69,
+          "action": 5,
+          "good": 490,
+          "bad": 483
+        }
+      ]
+    },
+    {
+      "signature": [
+        28,
+        9,
+        0,
+        244,
+        573,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 79,
+          "action": 1,
+          "good": 244,
+          "bad": 573
+        },
+        {
+          "slotIndex": 81,
+          "action": 2,
+          "good": 573,
+          "bad": 244
+        }
+      ]
+    },
+    {
+      "signature": [
+        31,
+        9,
+        0,
+        554,
+        561,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 88,
+          "action": 5,
+          "good": 554,
+          "bad": 561
+        },
+        {
+          "slotIndex": 90,
+          "action": 6,
+          "good": 561,
+          "bad": 554
+        }
+      ]
+    },
+    {
+      "signature": [
+        31,
+        9,
+        1,
+        561,
+        582,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 89,
+          "action": 5,
+          "good": 561,
+          "bad": 582
+        },
+        {
+          "slotIndex": 95,
+          "action": 8,
+          "good": 582,
+          "bad": 561
+        }
+      ]
+    },
+    {
+      "signature": [
+        33,
+        9,
+        0,
+        244,
+        528,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 98,
+          "action": 1,
+          "good": 244,
+          "bad": 528
+        },
+        {
+          "slotIndex": 100,
+          "action": 2,
+          "good": 528,
+          "bad": 244
+        }
+      ]
+    },
+    {
+      "signature": [
+        37,
+        9,
+        0,
+        537,
+        544,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 109,
+          "action": 3,
+          "good": 537,
+          "bad": 544
+        },
+        {
+          "slotIndex": 111,
+          "action": 4,
+          "good": 544,
+          "bad": 537
+        }
+      ]
+    },
+    {
+      "signature": [
+        39,
+        9,
+        0,
+        244,
+        569,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 115,
+          "action": 1,
+          "good": 244,
+          "bad": 569
+        },
+        {
+          "slotIndex": 117,
+          "action": 3,
+          "good": 569,
+          "bad": 244
+        }
+      ]
+    },
+    {
+      "signature": [
+        41,
+        9,
+        0,
+        242,
+        653,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 120,
+          "action": 1,
+          "good": 242,
+          "bad": 653
+        },
+        {
+          "slotIndex": 122,
+          "action": 2,
+          "good": 653,
+          "bad": 242
+        }
+      ]
+    },
+    {
+      "signature": [
+        46,
+        9,
+        0,
+        511,
+        518,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 133,
+          "action": 4,
+          "good": 511,
+          "bad": 518
+        },
+        {
+          "slotIndex": 135,
+          "action": 5,
+          "good": 518,
+          "bad": 511
+        }
+      ]
+    },
+    {
+      "signature": [
+        51,
+        9,
+        0,
+        242,
+        556,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 148,
+          "action": 1,
+          "good": 242,
+          "bad": 556
+        },
+        {
+          "slotIndex": 150,
+          "action": 2,
+          "good": 556,
+          "bad": 242
+        }
+      ]
+    },
+    {
+      "signature": [
+        54,
+        9,
+        0,
+        504,
+        511,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 155,
+          "action": 3,
+          "good": 504,
+          "bad": 511
+        },
+        {
+          "slotIndex": 157,
+          "action": 4,
+          "good": 511,
+          "bad": 504
+        }
+      ]
+    },
+    {
+      "signature": [
+        55,
+        9,
+        0,
+        244,
+        488,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 159,
+          "action": 1,
+          "good": 244,
+          "bad": 488
+        },
+        {
+          "slotIndex": 161,
+          "action": 3,
+          "good": 488,
+          "bad": 244
+        }
+      ]
+    },
+    {
+      "signature": [
+        58,
+        9,
+        0,
+        242,
+        600,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 166,
+          "action": 1,
+          "good": 242,
+          "bad": 600
+        },
+        {
+          "slotIndex": 168,
+          "action": 2,
+          "good": 600,
+          "bad": 242
+        }
+      ]
+    },
+    {
+      "signature": [
+        62,
+        9,
+        0,
+        518,
+        525,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 177,
+          "action": 4,
+          "good": 518,
+          "bad": 525
+        },
+        {
+          "slotIndex": 179,
+          "action": 5,
+          "good": 525,
+          "bad": 518
+        }
+      ]
+    },
+    {
+      "signature": [
+        65,
+        9,
+        0,
+        242,
+        569,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 187,
+          "action": 1,
+          "good": 242,
+          "bad": 569
+        },
+        {
+          "slotIndex": 189,
+          "action": 2,
+          "good": 569,
+          "bad": 242
+        }
+      ]
+    },
+    {
+      "signature": [
+        69,
+        9,
+        0,
+        551,
+        558,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 198,
+          "action": 5,
+          "good": 551,
+          "bad": 558
+        },
+        {
+          "slotIndex": 200,
+          "action": 6,
+          "good": 558,
+          "bad": 551
+        }
+      ]
+    },
+    {
+      "signature": [
+        69,
+        9,
+        1,
+        558,
+        579,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 199,
+          "action": 5,
+          "good": 558,
+          "bad": 579
+        },
+        {
+          "slotIndex": 205,
+          "action": 8,
+          "good": 579,
+          "bad": 558
+        }
+      ]
+    },
+    {
+      "signature": [
+        73,
+        9,
+        0,
+        246,
+        562,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 213,
+          "action": 1,
+          "good": 246,
+          "bad": 562
+        },
+        {
+          "slotIndex": 215,
+          "action": 2,
+          "good": 562,
+          "bad": 246
+        }
+      ]
+    },
+    {
+      "signature": [
+        76,
+        9,
+        0,
+        515,
+        522,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 221,
+          "action": 4,
+          "good": 515,
+          "bad": 522
+        },
+        {
+          "slotIndex": 223,
+          "action": 5,
+          "good": 522,
+          "bad": 515
+        }
+      ]
+    },
+    {
+      "signature": [
+        79,
+        9,
+        0,
+        244,
+        509,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 231,
+          "action": 1,
+          "good": 244,
+          "bad": 509
+        },
+        {
+          "slotIndex": 233,
+          "action": 2,
+          "good": 509,
+          "bad": 244
+        }
+      ]
+    },
+    {
+      "signature": [
+        84,
+        9,
+        0,
+        539,
+        546,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 243,
+          "action": 3,
+          "good": 539,
+          "bad": 546
+        },
+        {
+          "slotIndex": 245,
+          "action": 4,
+          "good": 546,
+          "bad": 539
+        }
+      ]
+    },
+    {
+      "signature": [
+        85,
+        9,
+        0,
+        244,
+        481,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 247,
+          "action": 1,
+          "good": 244,
+          "bad": 481
+        },
+        {
+          "slotIndex": 249,
+          "action": 3,
+          "good": 481,
+          "bad": 244
+        }
+      ]
+    },
+    {
+      "signature": [
+        90,
+        9,
+        0,
+        242,
+        623,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 259,
+          "action": 1,
+          "good": 242,
+          "bad": 623
+        },
+        {
+          "slotIndex": 261,
+          "action": 2,
+          "good": 623,
+          "bad": 242
+        }
+      ]
+    },
+    {
+      "signature": [
+        92,
+        9,
+        0,
+        449,
+        456,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 265,
+          "action": 5,
+          "good": 449,
+          "bad": 456
+        },
+        {
+          "slotIndex": 267,
+          "action": 6,
+          "good": 456,
+          "bad": 449
+        }
+      ]
+    },
+    {
+      "signature": [
+        92,
+        9,
+        1,
+        456,
+        477,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 266,
+          "action": 5,
+          "good": 456,
+          "bad": 477
+        },
+        {
+          "slotIndex": 272,
+          "action": 8,
+          "good": 477,
+          "bad": 456
+        }
+      ]
+    },
+    {
+      "signature": [
+        94,
+        9,
+        0,
+        244,
+        506,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 275,
+          "action": 1,
+          "good": 244,
+          "bad": 506
+        },
+        {
+          "slotIndex": 277,
+          "action": 2,
+          "good": 506,
+          "bad": 244
+        }
+      ]
+    },
+    {
+      "signature": [
+        99,
+        9,
+        0,
+        495,
+        502,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 287,
+          "action": 3,
+          "good": 495,
+          "bad": 502
+        },
+        {
+          "slotIndex": 289,
+          "action": 4,
+          "good": 502,
+          "bad": 495
+        }
+      ]
+    },
+    {
+      "signature": [
+        101,
+        9,
+        0,
+        244,
+        518,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 293,
+          "action": 1,
+          "good": 244,
+          "bad": 518
+        },
+        {
+          "slotIndex": 295,
+          "action": 3,
+          "good": 518,
+          "bad": 244
+        }
+      ]
+    },
+    {
+      "signature": [
+        103,
+        9,
+        0,
+        509,
+        516,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 298,
+          "action": 4,
+          "good": 509,
+          "bad": 516
+        },
+        {
+          "slotIndex": 300,
+          "action": 5,
+          "good": 516,
+          "bad": 509
+        }
+      ]
+    },
+    {
+      "signature": [
+        108,
+        9,
+        0,
+        244,
+        607,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 313,
+          "action": 1,
+          "good": 244,
+          "bad": 607
+        },
+        {
+          "slotIndex": 315,
+          "action": 2,
+          "good": 607,
+          "bad": 244
+        }
+      ]
+    },
+    {
+      "signature": [
+        110,
+        9,
+        0,
+        560,
+        567,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 319,
+          "action": 5,
+          "good": 560,
+          "bad": 567
+        },
+        {
+          "slotIndex": 321,
+          "action": 6,
+          "good": 567,
+          "bad": 560
+        }
+      ]
+    },
+    {
+      "signature": [
+        110,
+        9,
+        1,
+        567,
+        588,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 320,
+          "action": 5,
+          "good": 567,
+          "bad": 588
+        },
+        {
+          "slotIndex": 326,
+          "action": 8,
+          "good": 588,
+          "bad": 567
+        }
+      ]
+    },
+    {
+      "signature": [
+        113,
+        9,
+        0,
+        244,
+        588,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 331,
+          "action": 1,
+          "good": 244,
+          "bad": 588
+        },
+        {
+          "slotIndex": 333,
+          "action": 2,
+          "good": 588,
+          "bad": 244
+        }
+      ]
+    },
+    {
+      "signature": [
+        116,
+        9,
+        0,
+        533,
+        540,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 340,
+          "action": 3,
+          "good": 533,
+          "bad": 540
+        },
+        {
+          "slotIndex": 342,
+          "action": 4,
+          "good": 540,
+          "bad": 533
+        }
+      ]
+    },
+    {
+      "signature": [
+        117,
+        9,
+        0,
+        244,
+        497,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 344,
+          "action": 1,
+          "good": 244,
+          "bad": 497
+        },
+        {
+          "slotIndex": 346,
+          "action": 3,
+          "good": 497,
+          "bad": 244
+        }
+      ]
+    },
+    {
+      "signature": [
+        120,
+        9,
+        0,
+        242,
+        609,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 351,
+          "action": 1,
+          "good": 242,
+          "bad": 609
+        },
+        {
+          "slotIndex": 353,
+          "action": 2,
+          "good": 609,
+          "bad": 242
+        }
+      ]
+    },
+    {
+      "signature": [
+        125,
+        9,
+        0,
+        520,
+        527,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 364,
+          "action": 4,
+          "good": 520,
+          "bad": 527
+        },
+        {
+          "slotIndex": 366,
+          "action": 5,
+          "good": 527,
+          "bad": 520
+        }
+      ]
+    },
+    {
+      "signature": [
+        128,
+        9,
+        0,
+        244,
+        534,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 374,
+          "action": 1,
+          "good": 244,
+          "bad": 534
+        },
+        {
+          "slotIndex": 376,
+          "action": 2,
+          "good": 534,
+          "bad": 244
+        }
+      ]
+    },
+    {
+      "signature": [
+        133,
+        9,
+        0,
+        508,
+        515,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 386,
+          "action": 3,
+          "good": 508,
+          "bad": 515
+        },
+        {
+          "slotIndex": 388,
+          "action": 4,
+          "good": 515,
+          "bad": 508
+        }
+      ]
+    },
+    {
+      "signature": [
+        135,
+        9,
+        0,
+        244,
+        506,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 392,
+          "action": 1,
+          "good": 244,
+          "bad": 506
+        },
+        {
+          "slotIndex": 394,
+          "action": 3,
+          "good": 506,
+          "bad": 244
+        }
+      ]
+    },
+    {
+      "signature": [
+        138,
+        9,
+        0,
+        242,
+        610,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 399,
+          "action": 1,
+          "good": 242,
+          "bad": 610
+        },
+        {
+          "slotIndex": 401,
+          "action": 2,
+          "good": 610,
+          "bad": 242
+        }
+      ]
+    },
+    {
+      "signature": [
+        141,
+        9,
+        0,
+        491,
+        498,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 408,
+          "action": 4,
+          "good": 491,
+          "bad": 498
+        },
+        {
+          "slotIndex": 410,
+          "action": 5,
+          "good": 498,
+          "bad": 491
+        }
+      ]
+    },
+    {
+      "signature": [
+        144,
+        9,
+        0,
+        244,
+        486,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 418,
+          "action": 1,
+          "good": 244,
+          "bad": 486
+        },
+        {
+          "slotIndex": 420,
+          "action": 2,
+          "good": 486,
+          "bad": 244
+        }
+      ]
+    },
+    {
+      "signature": [
+        148,
+        9,
+        0,
+        509,
+        516,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 429,
+          "action": 5,
+          "good": 509,
+          "bad": 516
+        },
+        {
+          "slotIndex": 431,
+          "action": 6,
+          "good": 516,
+          "bad": 509
+        }
+      ]
+    },
+    {
+      "signature": [
+        148,
+        9,
+        1,
+        516,
+        537,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 430,
+          "action": 5,
+          "good": 516,
+          "bad": 537
+        },
+        {
+          "slotIndex": 436,
+          "action": 8,
+          "good": 537,
+          "bad": 516
+        }
+      ]
+    },
+    {
+      "signature": [
+        150,
+        9,
+        0,
+        242,
+        524,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 439,
+          "action": 1,
+          "good": 242,
+          "bad": 524
+        },
+        {
+          "slotIndex": 441,
+          "action": 2,
+          "good": 524,
+          "bad": 242
+        }
+      ]
+    },
+    {
+      "signature": [
+        155,
+        9,
+        0,
+        554,
+        561,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 452,
+          "action": 3,
+          "good": 554,
+          "bad": 561
+        },
+        {
+          "slotIndex": 454,
+          "action": 4,
+          "good": 561,
+          "bad": 554
+        }
+      ]
+    },
+    {
+      "signature": [
+        156,
+        9,
+        0,
+        244,
+        527,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 456,
+          "action": 1,
+          "good": 244,
+          "bad": 527
+        },
+        {
+          "slotIndex": 458,
+          "action": 3,
+          "good": 527,
+          "bad": 244
+        }
+      ]
+    },
+    {
+      "signature": [
+        161,
+        9,
+        0,
+        242,
+        659,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 468,
+          "action": 1,
+          "good": 242,
+          "bad": 659
+        },
+        {
+          "slotIndex": 470,
+          "action": 2,
+          "good": 659,
+          "bad": 242
+        }
+      ]
+    },
+    {
+      "signature": [
+        164,
+        9,
+        0,
+        557,
+        564,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 475,
+          "action": 4,
+          "good": 557,
+          "bad": 564
+        },
+        {
+          "slotIndex": 477,
+          "action": 5,
+          "good": 564,
+          "bad": 557
+        }
+      ]
+    },
+    {
+      "signature": [
+        168,
+        9,
+        0,
+        242,
+        546,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 487,
+          "action": 1,
+          "good": 242,
+          "bad": 546
+        },
+        {
+          "slotIndex": 489,
+          "action": 2,
+          "good": 546,
+          "bad": 242
+        }
+      ]
+    },
+    {
+      "signature": [
+        172,
+        9,
+        0,
+        546,
+        553,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 497,
+          "action": 5,
+          "good": 546,
+          "bad": 553
+        },
+        {
+          "slotIndex": 499,
+          "action": 6,
+          "good": 553,
+          "bad": 546
+        }
+      ]
+    },
+    {
+      "signature": [
+        172,
+        9,
+        1,
+        553,
+        574,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 498,
+          "action": 5,
+          "good": 553,
+          "bad": 574
+        },
+        {
+          "slotIndex": 504,
+          "action": 8,
+          "good": 574,
+          "bad": 553
+        }
+      ]
+    },
+    {
+      "signature": [
+        174,
+        9,
+        0,
+        242,
+        533,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 507,
+          "action": 1,
+          "good": 242,
+          "bad": 533
+        },
+        {
+          "slotIndex": 509,
+          "action": 2,
+          "good": 533,
+          "bad": 242
+        }
+      ]
+    },
+    {
+      "signature": [
+        178,
+        9,
+        0,
+        451,
+        458,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 518,
+          "action": 3,
+          "good": 451,
+          "bad": 458
+        },
+        {
+          "slotIndex": 520,
+          "action": 4,
+          "good": 458,
+          "bad": 451
+        }
+      ]
+    },
+    {
+      "signature": [
+        180,
+        9,
+        0,
+        244,
+        458,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 524,
+          "action": 1,
+          "good": 244,
+          "bad": 458
+        },
+        {
+          "slotIndex": 526,
+          "action": 3,
+          "good": 458,
+          "bad": 244
+        }
+      ]
+    },
+    {
+      "signature": [
+        182,
+        9,
+        0,
+        242,
+        543,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 529,
+          "action": 1,
+          "good": 242,
+          "bad": 543
+        },
+        {
+          "slotIndex": 531,
+          "action": 2,
+          "good": 543,
+          "bad": 242
+        }
+      ]
+    },
+    {
+      "signature": [
+        186,
+        9,
+        0,
+        540,
+        547,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 540,
+          "action": 4,
+          "good": 540,
+          "bad": 547
+        },
+        {
+          "slotIndex": 542,
+          "action": 5,
+          "good": 547,
+          "bad": 540
+        }
+      ]
+    },
+    {
+      "signature": [
+        187,
+        9,
+        0,
+        435,
+        442,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 546,
+          "action": 5,
+          "good": 435,
+          "bad": 442
+        },
+        {
+          "slotIndex": 548,
+          "action": 6,
+          "good": 442,
+          "bad": 435
+        }
+      ]
+    },
+    {
+      "signature": [
+        187,
+        9,
+        1,
+        442,
+        463,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 547,
+          "action": 5,
+          "good": 442,
+          "bad": 463
+        },
+        {
+          "slotIndex": 553,
+          "action": 8,
+          "good": 463,
+          "bad": 442
+        }
+      ]
+    },
+    {
+      "signature": [
+        190,
+        9,
+        0,
+        244,
+        495,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 558,
+          "action": 1,
+          "good": 244,
+          "bad": 495
+        },
+        {
+          "slotIndex": 560,
+          "action": 2,
+          "good": 495,
+          "bad": 244
+        }
+      ]
+    },
+    {
+      "signature": [
+        194,
+        9,
+        0,
+        503,
+        510,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 568,
+          "action": 3,
+          "good": 503,
+          "bad": 510
+        },
+        {
+          "slotIndex": 570,
+          "action": 4,
+          "good": 510,
+          "bad": 503
+        }
+      ]
+    },
+    {
+      "signature": [
+        195,
+        9,
+        0,
+        244,
+        475,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 572,
+          "action": 1,
+          "good": 244,
+          "bad": 475
+        },
+        {
+          "slotIndex": 574,
+          "action": 3,
+          "good": 475,
+          "bad": 244
+        }
+      ]
+    },
+    {
+      "signature": [
+        198,
+        9,
+        0,
+        242,
+        576,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 579,
+          "action": 1,
+          "good": 242,
+          "bad": 576
+        },
+        {
+          "slotIndex": 581,
+          "action": 2,
+          "good": 576,
+          "bad": 242
+        }
+      ]
+    },
+    {
+      "signature": [
+        203,
+        9,
+        0,
+        502,
+        509,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 591,
+          "action": 4,
+          "good": 502,
+          "bad": 509
+        },
+        {
+          "slotIndex": 593,
+          "action": 5,
+          "good": 509,
+          "bad": 502
+        }
+      ]
+    },
+    {
+      "signature": [
+        206,
+        9,
+        0,
+        244,
+        520,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 601,
+          "action": 1,
+          "good": 244,
+          "bad": 520
+        },
+        {
+          "slotIndex": 603,
+          "action": 2,
+          "good": 520,
+          "bad": 244
+        }
+      ]
+    },
+    {
+      "signature": [
+        210,
+        9,
+        0,
+        565,
+        572,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 612,
+          "action": 5,
+          "good": 565,
+          "bad": 572
+        },
+        {
+          "slotIndex": 614,
+          "action": 6,
+          "good": 572,
+          "bad": 565
+        }
+      ]
+    },
+    {
+      "signature": [
+        210,
+        9,
+        1,
+        572,
+        593,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 613,
+          "action": 5,
+          "good": 572,
+          "bad": 593
+        },
+        {
+          "slotIndex": 619,
+          "action": 8,
+          "good": 593,
+          "bad": 572
+        }
+      ]
+    },
+    {
+      "signature": [
+        214,
+        9,
+        0,
+        242,
+        550,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 627,
+          "action": 1,
+          "good": 242,
+          "bad": 550
+        },
+        {
+          "slotIndex": 629,
+          "action": 2,
+          "good": 550,
+          "bad": 242
+        }
+      ]
+    },
+    {
+      "signature": [
+        216,
+        9,
+        0,
+        502,
+        509,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 633,
+          "action": 3,
+          "good": 502,
+          "bad": 509
+        },
+        {
+          "slotIndex": 635,
+          "action": 4,
+          "good": 509,
+          "bad": 502
+        }
+      ]
+    },
+    {
+      "signature": [
+        218,
+        9,
+        0,
+        244,
+        490,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 639,
+          "action": 1,
+          "good": 244,
+          "bad": 490
+        },
+        {
+          "slotIndex": 641,
+          "action": 3,
+          "good": 490,
+          "bad": 244
+        }
+      ]
+    },
+    {
+      "signature": [
+        221,
+        9,
+        0,
+        242,
+        574,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 646,
+          "action": 1,
+          "good": 242,
+          "bad": 574
+        },
+        {
+          "slotIndex": 648,
+          "action": 2,
+          "good": 574,
+          "bad": 242
+        }
+      ]
+    },
+    {
+      "signature": [
+        225,
+        9,
+        0,
+        507,
+        514,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 657,
+          "action": 4,
+          "good": 507,
+          "bad": 514
+        },
+        {
+          "slotIndex": 659,
+          "action": 5,
+          "good": 514,
+          "bad": 507
+        }
+      ]
+    },
+    {
+      "signature": [
+        228,
+        9,
+        0,
+        244,
+        500,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 667,
+          "action": 1,
+          "good": 244,
+          "bad": 500
+        },
+        {
+          "slotIndex": 669,
+          "action": 2,
+          "good": 500,
+          "bad": 244
+        }
+      ]
+    },
+    {
+      "signature": [
+        233,
+        9,
+        0,
+        516,
+        523,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 679,
+          "action": 5,
+          "good": 516,
+          "bad": 523
+        },
+        {
+          "slotIndex": 681,
+          "action": 6,
+          "good": 523,
+          "bad": 516
+        }
+      ]
+    },
+    {
+      "signature": [
+        233,
+        9,
+        1,
+        523,
+        544,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 680,
+          "action": 5,
+          "good": 523,
+          "bad": 544
+        },
+        {
+          "slotIndex": 686,
+          "action": 8,
+          "good": 544,
+          "bad": 523
+        }
+      ]
+    },
+    {
+      "signature": [
+        235,
+        9,
+        0,
+        246,
+        532,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 689,
+          "action": 1,
+          "good": 246,
+          "bad": 532
+        },
+        {
+          "slotIndex": 691,
+          "action": 2,
+          "good": 532,
+          "bad": 246
+        }
+      ]
+    },
+    {
+      "signature": [
+        240,
+        9,
+        0,
+        428,
+        435,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 701,
+          "action": 3,
+          "good": 428,
+          "bad": 435
+        },
+        {
+          "slotIndex": 703,
+          "action": 4,
+          "good": 435,
+          "bad": 428
+        }
+      ]
+    },
+    {
+      "signature": [
+        241,
+        9,
+        0,
+        244,
+        417,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 705,
+          "action": 1,
+          "good": 244,
+          "bad": 417
+        },
+        {
+          "slotIndex": 707,
+          "action": 3,
+          "good": 417,
+          "bad": 244
+        }
+      ]
+    },
+    {
+      "signature": [
+        246,
+        9,
+        0,
+        242,
+        568,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 717,
+          "action": 1,
+          "good": 242,
+          "bad": 568
+        },
+        {
+          "slotIndex": 719,
+          "action": 2,
+          "good": 568,
+          "bad": 242
+        }
+      ]
+    },
+    {
+      "signature": [
+        248,
+        9,
+        0,
+        506,
+        513,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 723,
+          "action": 3,
+          "good": 506,
+          "bad": 513
+        },
+        {
+          "slotIndex": 725,
+          "action": 4,
+          "good": 513,
+          "bad": 506
+        }
+      ]
+    },
+    {
+      "signature": [
+        250,
+        9,
+        0,
+        244,
+        490,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 729,
+          "action": 1,
+          "good": 244,
+          "bad": 490
+        },
+        {
+          "slotIndex": 731,
+          "action": 3,
+          "good": 490,
+          "bad": 244
+        }
+      ]
+    },
+    {
+      "signature": [
+        252,
+        9,
+        0,
+        242,
+        542,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 734,
+          "action": 1,
+          "good": 242,
+          "bad": 542
+        },
+        {
+          "slotIndex": 736,
+          "action": 2,
+          "good": 542,
+          "bad": 242
+        }
+      ]
+    },
+    {
+      "signature": [
+        257,
+        9,
+        0,
+        527,
+        534,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 746,
+          "action": 3,
+          "good": 527,
+          "bad": 534
+        },
+        {
+          "slotIndex": 748,
+          "action": 4,
+          "good": 534,
+          "bad": 527
+        }
+      ]
+    },
+    {
+      "signature": [
+        258,
+        9,
+        0,
+        244,
+        449,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 750,
+          "action": 1,
+          "good": 244,
+          "bad": 449
+        },
+        {
+          "slotIndex": 752,
+          "action": 3,
+          "good": 449,
+          "bad": 244
+        }
+      ]
+    },
+    {
+      "signature": [
+        261,
+        9,
+        0,
+        242,
+        553,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 757,
+          "action": 1,
+          "good": 242,
+          "bad": 553
+        },
+        {
+          "slotIndex": 759,
+          "action": 2,
+          "good": 553,
+          "bad": 242
+        }
+      ]
+    },
+    {
+      "signature": [
+        265,
+        9,
+        0,
+        524,
+        531,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 768,
+          "action": 3,
+          "good": 524,
+          "bad": 531
+        },
+        {
+          "slotIndex": 770,
+          "action": 4,
+          "good": 531,
+          "bad": 524
+        }
+      ]
+    },
+    {
+      "signature": [
+        267,
+        9,
+        0,
+        244,
+        499,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 774,
+          "action": 1,
+          "good": 244,
+          "bad": 499
+        },
+        {
+          "slotIndex": 776,
+          "action": 3,
+          "good": 499,
+          "bad": 244
+        }
+      ]
+    },
+    {
+      "signature": [
+        270,
+        9,
+        0,
+        242,
+        597,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 781,
+          "action": 1,
+          "good": 242,
+          "bad": 597
+        },
+        {
+          "slotIndex": 783,
+          "action": 2,
+          "good": 597,
+          "bad": 242
+        }
+      ]
+    },
+    {
+      "signature": [
+        274,
+        9,
+        0,
+        537,
+        544,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 791,
+          "action": 4,
+          "good": 537,
+          "bad": 544
+        },
+        {
+          "slotIndex": 793,
+          "action": 5,
+          "good": 544,
+          "bad": 537
+        }
+      ]
+    },
+    {
+      "signature": [
+        277,
+        9,
+        0,
+        244,
+        551,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 801,
+          "action": 1,
+          "good": 244,
+          "bad": 551
+        },
+        {
+          "slotIndex": 803,
+          "action": 2,
+          "good": 551,
+          "bad": 244
+        }
+      ]
+    },
+    {
+      "signature": [
+        281,
+        9,
+        0,
+        550,
+        557,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 812,
+          "action": 5,
+          "good": 550,
+          "bad": 557
+        },
+        {
+          "slotIndex": 814,
+          "action": 6,
+          "good": 557,
+          "bad": 550
+        }
+      ]
+    },
+    {
+      "signature": [
+        281,
+        9,
+        1,
+        557,
+        578,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 813,
+          "action": 5,
+          "good": 557,
+          "bad": 578
+        },
+        {
+          "slotIndex": 819,
+          "action": 8,
+          "good": 578,
+          "bad": 557
+        }
+      ]
+    },
+    {
+      "signature": [
+        283,
+        9,
+        0,
+        242,
+        548,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 822,
+          "action": 1,
+          "good": 242,
+          "bad": 548
+        },
+        {
+          "slotIndex": 824,
+          "action": 2,
+          "good": 548,
+          "bad": 242
+        }
+      ]
+    },
+    {
+      "signature": [
+        287,
+        9,
+        0,
+        508,
+        515,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 833,
+          "action": 3,
+          "good": 508,
+          "bad": 515
+        },
+        {
+          "slotIndex": 835,
+          "action": 4,
+          "good": 515,
+          "bad": 508
+        }
+      ]
+    },
+    {
+      "signature": [
+        288,
+        9,
+        0,
+        244,
+        445,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 837,
+          "action": 1,
+          "good": 244,
+          "bad": 445
+        },
+        {
+          "slotIndex": 839,
+          "action": 3,
+          "good": 445,
+          "bad": 244
+        }
+      ]
+    },
+    {
+      "signature": [
+        293,
+        9,
+        0,
+        242,
+        597,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 849,
+          "action": 1,
+          "good": 242,
+          "bad": 597
+        },
+        {
+          "slotIndex": 851,
+          "action": 2,
+          "good": 597,
+          "bad": 242
+        }
+      ]
+    },
+    {
+      "signature": [
+        296,
+        9,
+        0,
+        536,
+        543,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 857,
+          "action": 4,
+          "good": 536,
+          "bad": 543
+        },
+        {
+          "slotIndex": 859,
+          "action": 5,
+          "good": 543,
+          "bad": 536
+        }
+      ]
+    },
+    {
+      "signature": [
+        297,
+        9,
+        0,
+        505,
+        512,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 863,
+          "action": 3,
+          "good": 505,
+          "bad": 512
+        },
+        {
+          "slotIndex": 865,
+          "action": 4,
+          "good": 512,
+          "bad": 505
+        }
+      ]
+    },
+    {
+      "signature": [
+        299,
+        9,
+        0,
+        244,
+        515,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 869,
+          "action": 1,
+          "good": 244,
+          "bad": 515
+        },
+        {
+          "slotIndex": 871,
+          "action": 3,
+          "good": 515,
+          "bad": 244
+        }
+      ]
+    },
+    {
+      "signature": [
+        301,
+        9,
+        0,
+        242,
+        590,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 874,
+          "action": 1,
+          "good": 242,
+          "bad": 590
+        },
+        {
+          "slotIndex": 876,
+          "action": 2,
+          "good": 590,
+          "bad": 242
+        }
+      ]
+    },
+    {
+      "signature": [
+        305,
+        9,
+        0,
+        470,
+        477,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 885,
+          "action": 5,
+          "good": 470,
+          "bad": 477
+        },
+        {
+          "slotIndex": 887,
+          "action": 6,
+          "good": 477,
+          "bad": 470
+        }
+      ]
+    },
+    {
+      "signature": [
+        305,
+        9,
+        1,
+        477,
+        498,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 886,
+          "action": 5,
+          "good": 477,
+          "bad": 498
+        },
+        {
+          "slotIndex": 892,
+          "action": 8,
+          "good": 498,
+          "bad": 477
+        }
+      ]
+    },
+    {
+      "signature": [
+        308,
+        9,
+        0,
+        244,
+        514,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 897,
+          "action": 1,
+          "good": 244,
+          "bad": 514
+        },
+        {
+          "slotIndex": 899,
+          "action": 2,
+          "good": 514,
+          "bad": 244
+        }
+      ]
+    },
+    {
+      "signature": [
+        312,
+        9,
+        0,
+        511,
+        518,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 908,
+          "action": 3,
+          "good": 511,
+          "bad": 518
+        },
+        {
+          "slotIndex": 910,
+          "action": 4,
+          "good": 518,
+          "bad": 511
+        }
+      ]
+    },
+    {
+      "signature": [
+        313,
+        9,
+        0,
+        244,
+        514,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 912,
+          "action": 1,
+          "good": 244,
+          "bad": 514
+        },
+        {
+          "slotIndex": 914,
+          "action": 3,
+          "good": 514,
+          "bad": 244
+        }
+      ]
+    },
+    {
+      "signature": [
+        316,
+        9,
+        0,
+        242,
+        620,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 919,
+          "action": 1,
+          "good": 242,
+          "bad": 620
+        },
+        {
+          "slotIndex": 921,
+          "action": 2,
+          "good": 620,
+          "bad": 242
+        }
+      ]
+    },
+    {
+      "signature": [
+        321,
+        9,
+        0,
+        490,
+        497,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 931,
+          "action": 4,
+          "good": 490,
+          "bad": 497
+        },
+        {
+          "slotIndex": 933,
+          "action": 5,
+          "good": 497,
+          "bad": 490
+        }
+      ]
+    },
+    {
+      "signature": [
+        324,
+        9,
+        0,
+        242,
+        473,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 941,
+          "action": 1,
+          "good": 242,
+          "bad": 473
+        },
+        {
+          "slotIndex": 943,
+          "action": 2,
+          "good": 473,
+          "bad": 242
+        }
+      ]
+    },
+    {
+      "signature": [
+        329,
+        9,
+        0,
+        497,
+        504,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 953,
+          "action": 5,
+          "good": 497,
+          "bad": 504
+        },
+        {
+          "slotIndex": 955,
+          "action": 6,
+          "good": 504,
+          "bad": 497
+        }
+      ]
+    },
+    {
+      "signature": [
+        329,
+        9,
+        1,
+        504,
+        525,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 954,
+          "action": 5,
+          "good": 504,
+          "bad": 525
+        },
+        {
+          "slotIndex": 960,
+          "action": 8,
+          "good": 525,
+          "bad": 504
+        }
+      ]
+    },
+    {
+      "signature": [
+        333,
+        9,
+        0,
+        246,
+        586,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 968,
+          "action": 1,
+          "good": 246,
+          "bad": 586
+        },
+        {
+          "slotIndex": 970,
+          "action": 2,
+          "good": 586,
+          "bad": 246
+        }
+      ]
+    },
+    {
+      "signature": [
+        335,
+        9,
+        0,
+        473,
+        480,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 974,
+          "action": 3,
+          "good": 473,
+          "bad": 480
+        },
+        {
+          "slotIndex": 976,
+          "action": 4,
+          "good": 480,
+          "bad": 473
+        }
+      ]
+    },
+    {
+      "signature": [
+        337,
+        9,
+        0,
+        244,
+        419,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 980,
+          "action": 1,
+          "good": 244,
+          "bad": 419
+        },
+        {
+          "slotIndex": 982,
+          "action": 3,
+          "good": 419,
+          "bad": 244
+        }
+      ]
+    },
+    {
+      "signature": [
+        340,
+        9,
+        0,
+        242,
+        569,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 987,
+          "action": 1,
+          "good": 242,
+          "bad": 569
+        },
+        {
+          "slotIndex": 989,
+          "action": 2,
+          "good": 569,
+          "bad": 242
+        }
+      ]
+    },
+    {
+      "signature": [
+        343,
+        9,
+        0,
+        495,
+        502,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 996,
+          "action": 4,
+          "good": 495,
+          "bad": 502
+        },
+        {
+          "slotIndex": 998,
+          "action": 5,
+          "good": 502,
+          "bad": 495
+        }
+      ]
+    },
+    {
+      "signature": [
+        346,
+        9,
+        0,
+        244,
+        463,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1006,
+          "action": 1,
+          "good": 244,
+          "bad": 463
+        },
+        {
+          "slotIndex": 1008,
+          "action": 2,
+          "good": 463,
+          "bad": 244
+        }
+      ]
+    },
+    {
+      "signature": [
+        351,
+        9,
+        0,
+        532,
+        539,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1019,
+          "action": 5,
+          "good": 532,
+          "bad": 539
+        },
+        {
+          "slotIndex": 1021,
+          "action": 6,
+          "good": 539,
+          "bad": 532
+        }
+      ]
+    },
+    {
+      "signature": [
+        351,
+        9,
+        1,
+        539,
+        560,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1020,
+          "action": 5,
+          "good": 539,
+          "bad": 560
+        },
+        {
+          "slotIndex": 1026,
+          "action": 8,
+          "good": 560,
+          "bad": 539
+        }
+      ]
+    },
+    {
+      "signature": [
+        353,
+        9,
+        0,
+        246,
+        501,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1029,
+          "action": 1,
+          "good": 246,
+          "bad": 501
+        },
+        {
+          "slotIndex": 1031,
+          "action": 2,
+          "good": 501,
+          "bad": 246
+        }
+      ]
+    },
+    {
+      "signature": [
+        358,
+        9,
+        0,
+        544,
+        551,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1041,
+          "action": 4,
+          "good": 544,
+          "bad": 551
+        },
+        {
+          "slotIndex": 1043,
+          "action": 5,
+          "good": 551,
+          "bad": 544
+        }
+      ]
+    },
+    {
+      "signature": [
+        362,
+        9,
+        0,
+        244,
+        622,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1053,
+          "action": 1,
+          "good": 244,
+          "bad": 622
+        },
+        {
+          "slotIndex": 1055,
+          "action": 2,
+          "good": 622,
+          "bad": 244
+        }
+      ]
+    },
+    {
+      "signature": [
+        365,
+        9,
+        0,
+        503,
+        510,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1062,
+          "action": 3,
+          "good": 503,
+          "bad": 510
+        },
+        {
+          "slotIndex": 1064,
+          "action": 4,
+          "good": 510,
+          "bad": 503
+        }
+      ]
+    },
+    {
+      "signature": [
+        367,
+        9,
+        0,
+        244,
+        452,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1068,
+          "action": 1,
+          "good": 244,
+          "bad": 452
+        },
+        {
+          "slotIndex": 1070,
+          "action": 3,
+          "good": 452,
+          "bad": 244
+        }
+      ]
+    },
+    {
+      "signature": [
+        369,
+        9,
+        0,
+        242,
+        531,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1073,
+          "action": 1,
+          "good": 242,
+          "bad": 531
+        },
+        {
+          "slotIndex": 1075,
+          "action": 2,
+          "good": 531,
+          "bad": 242
+        }
+      ]
+    },
+    {
+      "signature": [
+        374,
+        9,
+        0,
+        494,
+        501,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1086,
+          "action": 5,
+          "good": 494,
+          "bad": 501
+        },
+        {
+          "slotIndex": 1088,
+          "action": 6,
+          "good": 501,
+          "bad": 494
+        }
+      ]
+    },
+    {
+      "signature": [
+        374,
+        9,
+        1,
+        501,
+        522,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1087,
+          "action": 5,
+          "good": 501,
+          "bad": 522
+        },
+        {
+          "slotIndex": 1093,
+          "action": 8,
+          "good": 522,
+          "bad": 501
+        }
+      ]
+    },
+    {
+      "signature": [
+        377,
+        9,
+        0,
+        246,
+        549,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1098,
+          "action": 1,
+          "good": 246,
+          "bad": 549
+        },
+        {
+          "slotIndex": 1100,
+          "action": 2,
+          "good": 549,
+          "bad": 246
+        }
+      ]
+    },
+    {
+      "signature": [
+        381,
+        9,
+        0,
+        544,
+        551,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1108,
+          "action": 3,
+          "good": 544,
+          "bad": 551
+        },
+        {
+          "slotIndex": 1110,
+          "action": 4,
+          "good": 551,
+          "bad": 544
+        }
+      ]
+    },
+    {
+      "signature": [
+        382,
+        9,
+        0,
+        244,
+        486,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1112,
+          "action": 1,
+          "good": 244,
+          "bad": 486
+        },
+        {
+          "slotIndex": 1114,
+          "action": 3,
+          "good": 486,
+          "bad": 244
+        }
+      ]
+    },
+    {
+      "signature": [
+        385,
+        9,
+        0,
+        242,
+        616,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1119,
+          "action": 1,
+          "good": 242,
+          "bad": 616
+        },
+        {
+          "slotIndex": 1121,
+          "action": 2,
+          "good": 616,
+          "bad": 242
+        }
+      ]
+    },
+    {
+      "signature": [
+        389,
+        9,
+        0,
+        531,
+        538,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1130,
+          "action": 4,
+          "good": 531,
+          "bad": 538
+        },
+        {
+          "slotIndex": 1132,
+          "action": 5,
+          "good": 538,
+          "bad": 531
+        }
+      ]
+    },
+    {
+      "signature": [
+        392,
+        9,
+        0,
+        242,
+        556,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1140,
+          "action": 1,
+          "good": 242,
+          "bad": 556
+        },
+        {
+          "slotIndex": 1142,
+          "action": 2,
+          "good": 556,
+          "bad": 242
+        }
+      ]
+    },
+    {
+      "signature": [
+        396,
+        9,
+        0,
+        495,
+        502,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1151,
+          "action": 5,
+          "good": 495,
+          "bad": 502
+        },
+        {
+          "slotIndex": 1153,
+          "action": 6,
+          "good": 502,
+          "bad": 495
+        }
+      ]
+    },
+    {
+      "signature": [
+        396,
+        9,
+        1,
+        502,
+        523,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1152,
+          "action": 5,
+          "good": 502,
+          "bad": 523
+        },
+        {
+          "slotIndex": 1158,
+          "action": 8,
+          "good": 523,
+          "bad": 502
+        }
+      ]
+    },
+    {
+      "signature": [
+        400,
+        9,
+        0,
+        242,
+        533,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1166,
+          "action": 1,
+          "good": 242,
+          "bad": 533
+        },
+        {
+          "slotIndex": 1168,
+          "action": 2,
+          "good": 533,
+          "bad": 242
+        }
+      ]
+    },
+    {
+      "signature": [
+        403,
+        9,
+        0,
+        498,
+        505,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1174,
+          "action": 3,
+          "good": 498,
+          "bad": 505
+        },
+        {
+          "slotIndex": 1176,
+          "action": 4,
+          "good": 505,
+          "bad": 498
+        }
+      ]
+    },
+    {
+      "signature": [
+        405,
+        9,
+        0,
+        244,
+        512,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1180,
+          "action": 1,
+          "good": 244,
+          "bad": 512
+        },
+        {
+          "slotIndex": 1182,
+          "action": 3,
+          "good": 512,
+          "bad": 244
+        }
+      ]
+    },
+    {
+      "signature": [
+        408,
+        9,
+        0,
+        242,
+        590,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1187,
+          "action": 1,
+          "good": 242,
+          "bad": 590
+        },
+        {
+          "slotIndex": 1189,
+          "action": 2,
+          "good": 590,
+          "bad": 242
+        }
+      ]
+    },
+    {
+      "signature": [
+        412,
+        9,
+        0,
+        536,
+        543,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1197,
+          "action": 4,
+          "good": 536,
+          "bad": 543
+        },
+        {
+          "slotIndex": 1199,
+          "action": 5,
+          "good": 543,
+          "bad": 536
+        }
+      ]
+    },
+    {
+      "signature": [
+        415,
+        9,
+        0,
+        244,
+        523,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1207,
+          "action": 1,
+          "good": 244,
+          "bad": 523
+        },
+        {
+          "slotIndex": 1209,
+          "action": 2,
+          "good": 523,
+          "bad": 244
+        }
+      ]
+    },
+    {
+      "signature": [
+        420,
+        9,
+        0,
+        522,
+        529,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1219,
+          "action": 5,
+          "good": 522,
+          "bad": 529
+        },
+        {
+          "slotIndex": 1221,
+          "action": 6,
+          "good": 529,
+          "bad": 522
+        }
+      ]
+    },
+    {
+      "signature": [
+        420,
+        9,
+        1,
+        529,
+        550,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1220,
+          "action": 5,
+          "good": 529,
+          "bad": 550
+        },
+        {
+          "slotIndex": 1226,
+          "action": 8,
+          "good": 550,
+          "bad": 529
+        }
+      ]
+    },
+    {
+      "signature": [
+        422,
+        9,
+        0,
+        242,
+        555,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1229,
+          "action": 1,
+          "good": 242,
+          "bad": 555
+        },
+        {
+          "slotIndex": 1231,
+          "action": 2,
+          "good": 555,
+          "bad": 242
+        }
+      ]
+    },
+    {
+      "signature": [
+        426,
+        9,
+        0,
+        524,
+        531,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1240,
+          "action": 3,
+          "good": 524,
+          "bad": 531
+        },
+        {
+          "slotIndex": 1242,
+          "action": 4,
+          "good": 531,
+          "bad": 524
+        }
+      ]
+    },
+    {
+      "signature": [
+        427,
+        9,
+        0,
+        244,
+        445,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1244,
+          "action": 1,
+          "good": 244,
+          "bad": 445
+        },
+        {
+          "slotIndex": 1246,
+          "action": 3,
+          "good": 445,
+          "bad": 244
+        }
+      ]
+    },
+    {
+      "signature": [
+        432,
+        9,
+        0,
+        242,
+        586,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1256,
+          "action": 1,
+          "good": 242,
+          "bad": 586
+        },
+        {
+          "slotIndex": 1258,
+          "action": 2,
+          "good": 586,
+          "bad": 242
+        }
+      ]
+    },
+    {
+      "signature": [
+        434,
+        9,
+        0,
+        548,
+        555,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1262,
+          "action": 4,
+          "good": 548,
+          "bad": 555
+        },
+        {
+          "slotIndex": 1264,
+          "action": 5,
+          "good": 555,
+          "bad": 548
+        }
+      ]
+    },
+    {
+      "signature": [
+        438,
+        9,
+        0,
+        242,
+        553,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1274,
+          "action": 1,
+          "good": 242,
+          "bad": 553
+        },
+        {
+          "slotIndex": 1276,
+          "action": 2,
+          "good": 553,
+          "bad": 242
+        }
+      ]
+    },
+    {
+      "signature": [
+        442,
+        9,
+        0,
+        502,
+        509,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1285,
+          "action": 5,
+          "good": 502,
+          "bad": 509
+        },
+        {
+          "slotIndex": 1287,
+          "action": 6,
+          "good": 509,
+          "bad": 502
+        }
+      ]
+    },
+    {
+      "signature": [
+        442,
+        9,
+        1,
+        509,
+        530,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1286,
+          "action": 5,
+          "good": 509,
+          "bad": 530
+        },
+        {
+          "slotIndex": 1292,
+          "action": 8,
+          "good": 530,
+          "bad": 509
+        }
+      ]
+    },
+    {
+      "signature": [
+        444,
+        9,
+        0,
+        246,
+        461,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1295,
+          "action": 1,
+          "good": 246,
+          "bad": 461
+        },
+        {
+          "slotIndex": 1297,
+          "action": 2,
+          "good": 461,
+          "bad": 246
+        }
+      ]
+    },
+    {
+      "signature": [
+        449,
+        9,
+        0,
+        510,
+        517,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1307,
+          "action": 3,
+          "good": 510,
+          "bad": 517
+        },
+        {
+          "slotIndex": 1309,
+          "action": 4,
+          "good": 517,
+          "bad": 510
+        }
+      ]
+    },
+    {
+      "signature": [
+        451,
+        9,
+        0,
+        244,
+        498,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1313,
+          "action": 1,
+          "good": 244,
+          "bad": 498
+        },
+        {
+          "slotIndex": 1315,
+          "action": 3,
+          "good": 498,
+          "bad": 244
+        }
+      ]
+    },
+    {
+      "signature": [
+        453,
+        9,
+        0,
+        242,
+        609,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1318,
+          "action": 1,
+          "good": 242,
+          "bad": 609
+        },
+        {
+          "slotIndex": 1320,
+          "action": 2,
+          "good": 609,
+          "bad": 242
+        }
+      ]
+    },
+    {
+      "signature": [
+        458,
+        9,
+        0,
+        447,
+        454,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1330,
+          "action": 4,
+          "good": 447,
+          "bad": 454
+        },
+        {
+          "slotIndex": 1332,
+          "action": 5,
+          "good": 454,
+          "bad": 447
+        }
+      ]
+    },
+    {
+      "signature": [
+        463,
+        9,
+        0,
+        244,
+        562,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1345,
+          "action": 1,
+          "good": 244,
+          "bad": 562
+        },
+        {
+          "slotIndex": 1347,
+          "action": 2,
+          "good": 562,
+          "bad": 244
+        }
+      ]
+    },
+    {
+      "signature": [
+        465,
+        9,
+        0,
+        498,
+        505,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1351,
+          "action": 5,
+          "good": 498,
+          "bad": 505
+        },
+        {
+          "slotIndex": 1353,
+          "action": 6,
+          "good": 505,
+          "bad": 498
+        }
+      ]
+    },
+    {
+      "signature": [
+        465,
+        9,
+        1,
+        505,
+        526,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1352,
+          "action": 5,
+          "good": 505,
+          "bad": 526
+        },
+        {
+          "slotIndex": 1358,
+          "action": 8,
+          "good": 526,
+          "bad": 505
+        }
+      ]
+    },
+    {
+      "signature": [
+        468,
+        9,
+        0,
+        521,
+        528,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1363,
+          "action": 3,
+          "good": 521,
+          "bad": 528
+        },
+        {
+          "slotIndex": 1365,
+          "action": 4,
+          "good": 528,
+          "bad": 521
+        }
+      ]
+    },
+    {
+      "signature": [
+        469,
+        9,
+        0,
+        244,
+        484,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1367,
+          "action": 1,
+          "good": 244,
+          "bad": 484
+        },
+        {
+          "slotIndex": 1369,
+          "action": 3,
+          "good": 484,
+          "bad": 244
+        }
+      ]
+    },
+    {
+      "signature": [
+        472,
+        9,
+        0,
+        242,
+        568,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1374,
+          "action": 1,
+          "good": 242,
+          "bad": 568
+        },
+        {
+          "slotIndex": 1376,
+          "action": 2,
+          "good": 568,
+          "bad": 242
+        }
+      ]
+    },
+    {
+      "signature": [
+        477,
+        9,
+        0,
+        521,
+        528,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1387,
+          "action": 4,
+          "good": 521,
+          "bad": 528
+        },
+        {
+          "slotIndex": 1389,
+          "action": 5,
+          "good": 528,
+          "bad": 521
+        }
+      ]
+    },
+    {
+      "signature": [
+        478,
+        9,
+        0,
+        516,
+        523,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1393,
+          "action": 3,
+          "good": 516,
+          "bad": 523
+        },
+        {
+          "slotIndex": 1395,
+          "action": 4,
+          "good": 523,
+          "bad": 516
+        }
+      ]
+    },
+    {
+      "signature": [
+        480,
+        9,
+        0,
+        244,
+        505,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1399,
+          "action": 1,
+          "good": 244,
+          "bad": 505
+        },
+        {
+          "slotIndex": 1401,
+          "action": 3,
+          "good": 505,
+          "bad": 244
+        }
+      ]
+    },
+    {
+      "signature": [
+        483,
+        9,
+        0,
+        242,
+        568,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1406,
+          "action": 1,
+          "good": 242,
+          "bad": 568
+        },
+        {
+          "slotIndex": 1408,
+          "action": 2,
+          "good": 568,
+          "bad": 242
+        }
+      ]
+    },
+    {
+      "signature": [
+        486,
+        9,
+        0,
+        543,
+        550,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1415,
+          "action": 3,
+          "good": 543,
+          "bad": 550
+        },
+        {
+          "slotIndex": 1417,
+          "action": 4,
+          "good": 550,
+          "bad": 543
+        }
+      ]
+    },
+    {
+      "signature": [
+        487,
+        9,
+        0,
+        244,
+        498,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1419,
+          "action": 1,
+          "good": 244,
+          "bad": 498
+        },
+        {
+          "slotIndex": 1421,
+          "action": 3,
+          "good": 498,
+          "bad": 244
+        }
+      ]
+    },
+    {
+      "signature": [
+        492,
+        9,
+        0,
+        242,
+        656,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1431,
+          "action": 1,
+          "good": 242,
+          "bad": 656
+        },
+        {
+          "slotIndex": 1433,
+          "action": 2,
+          "good": 656,
+          "bad": 242
+        }
+      ]
+    },
+    {
+      "signature": [
+        495,
+        9,
+        0,
+        456,
+        463,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1438,
+          "action": 5,
+          "good": 456,
+          "bad": 463
+        },
+        {
+          "slotIndex": 1440,
+          "action": 6,
+          "good": 463,
+          "bad": 456
+        }
+      ]
+    },
+    {
+      "signature": [
+        495,
+        9,
+        1,
+        463,
+        484,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1439,
+          "action": 5,
+          "good": 463,
+          "bad": 484
+        },
+        {
+          "slotIndex": 1445,
+          "action": 8,
+          "good": 484,
+          "bad": 463
+        }
+      ]
+    },
+    {
+      "signature": [
+        497,
+        9,
+        0,
+        246,
+        491,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1448,
+          "action": 1,
+          "good": 246,
+          "bad": 491
+        },
+        {
+          "slotIndex": 1450,
+          "action": 2,
+          "good": 491,
+          "bad": 246
+        }
+      ]
+    },
+    {
+      "signature": [
+        501,
+        9,
+        0,
+        479,
+        486,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1459,
+          "action": 3,
+          "good": 479,
+          "bad": 486
+        },
+        {
+          "slotIndex": 1461,
+          "action": 4,
+          "good": 486,
+          "bad": 479
+        }
+      ]
+    },
+    {
+      "signature": [
+        503,
+        9,
+        0,
+        244,
+        488,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1465,
+          "action": 1,
+          "good": 244,
+          "bad": 488
+        },
+        {
+          "slotIndex": 1467,
+          "action": 3,
+          "good": 488,
+          "bad": 244
+        }
+      ]
+    },
+    {
+      "signature": [
+        505,
+        9,
+        0,
+        242,
+        576,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1470,
+          "action": 1,
+          "good": 242,
+          "bad": 576
+        },
+        {
+          "slotIndex": 1472,
+          "action": 2,
+          "good": 576,
+          "bad": 242
+        }
+      ]
+    },
+    {
+      "signature": [
+        509,
+        9,
+        0,
+        550,
+        557,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1481,
+          "action": 4,
+          "good": 550,
+          "bad": 557
+        },
+        {
+          "slotIndex": 1483,
+          "action": 5,
+          "good": 557,
+          "bad": 550
+        }
+      ]
+    },
+    {
+      "signature": [
+        514,
+        9,
+        0,
+        244,
+        641,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1496,
+          "action": 1,
+          "good": 244,
+          "bad": 641
+        },
+        {
+          "slotIndex": 1498,
+          "action": 2,
+          "good": 641,
+          "bad": 244
+        }
+      ]
+    },
+    {
+      "signature": [
+        517,
+        9,
+        0,
+        519,
+        526,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1504,
+          "action": 5,
+          "good": 519,
+          "bad": 526
+        },
+        {
+          "slotIndex": 1506,
+          "action": 6,
+          "good": 526,
+          "bad": 519
+        }
+      ]
+    },
+    {
+      "signature": [
+        517,
+        9,
+        1,
+        526,
+        547,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1505,
+          "action": 5,
+          "good": 526,
+          "bad": 547
+        },
+        {
+          "slotIndex": 1511,
+          "action": 8,
+          "good": 547,
+          "bad": 526
+        }
+      ]
+    },
+    {
+      "signature": [
+        520,
+        9,
+        0,
+        242,
+        532,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1516,
+          "action": 1,
+          "good": 242,
+          "bad": 532
+        },
+        {
+          "slotIndex": 1518,
+          "action": 2,
+          "good": 532,
+          "bad": 242
+        }
+      ]
+    },
+    {
+      "signature": [
+        524,
+        9,
+        0,
+        519,
+        526,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1526,
+          "action": 3,
+          "good": 519,
+          "bad": 526
+        },
+        {
+          "slotIndex": 1528,
+          "action": 4,
+          "good": 526,
+          "bad": 519
+        }
+      ]
+    },
+    {
+      "signature": [
+        525,
+        9,
+        0,
+        244,
+        427,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1530,
+          "action": 1,
+          "good": 244,
+          "bad": 427
+        },
+        {
+          "slotIndex": 1532,
+          "action": 3,
+          "good": 427,
+          "bad": 244
+        }
+      ]
+    },
+    {
+      "signature": [
+        528,
+        9,
+        0,
+        242,
+        544,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1537,
+          "action": 1,
+          "good": 242,
+          "bad": 544
+        },
+        {
+          "slotIndex": 1539,
+          "action": 2,
+          "good": 544,
+          "bad": 242
+        }
+      ]
+    },
+    {
+      "signature": [
+        533,
+        9,
+        0,
+        529,
+        536,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1549,
+          "action": 4,
+          "good": 529,
+          "bad": 536
+        },
+        {
+          "slotIndex": 1551,
+          "action": 5,
+          "good": 536,
+          "bad": 529
+        }
+      ]
+    },
+    {
+      "signature": [
+        535,
+        9,
+        0,
+        509,
+        516,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1557,
+          "action": 3,
+          "good": 509,
+          "bad": 516
+        },
+        {
+          "slotIndex": 1559,
+          "action": 4,
+          "good": 516,
+          "bad": 509
+        }
+      ]
+    },
+    {
+      "signature": [
+        537,
+        9,
+        0,
+        244,
+        490,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1563,
+          "action": 1,
+          "good": 244,
+          "bad": 490
+        },
+        {
+          "slotIndex": 1565,
+          "action": 3,
+          "good": 490,
+          "bad": 244
+        }
+      ]
+    },
+    {
+      "signature": [
+        540,
+        9,
+        0,
+        242,
+        592,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1570,
+          "action": 1,
+          "good": 242,
+          "bad": 592
+        },
+        {
+          "slotIndex": 1572,
+          "action": 2,
+          "good": 592,
+          "bad": 242
+        }
+      ]
+    },
+    {
+      "signature": [
+        544,
+        9,
+        0,
+        488,
+        495,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1581,
+          "action": 4,
+          "good": 488,
+          "bad": 495
+        },
+        {
+          "slotIndex": 1583,
+          "action": 5,
+          "good": 495,
+          "bad": 488
+        }
+      ]
+    },
+    {
+      "signature": [
+        547,
+        9,
+        0,
+        242,
+        512,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1591,
+          "action": 1,
+          "good": 242,
+          "bad": 512
+        },
+        {
+          "slotIndex": 1593,
+          "action": 2,
+          "good": 512,
+          "bad": 242
+        }
+      ]
+    },
+    {
+      "signature": [
+        552,
+        9,
+        0,
+        488,
+        495,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1603,
+          "action": 5,
+          "good": 488,
+          "bad": 495
+        },
+        {
+          "slotIndex": 1605,
+          "action": 6,
+          "good": 495,
+          "bad": 488
+        }
+      ]
+    },
+    {
+      "signature": [
+        552,
+        9,
+        1,
+        495,
+        516,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1604,
+          "action": 5,
+          "good": 495,
+          "bad": 516
+        },
+        {
+          "slotIndex": 1610,
+          "action": 8,
+          "good": 516,
+          "bad": 495
+        }
+      ]
+    },
+    {
+      "signature": [
+        554,
+        9,
+        0,
+        244,
+        544,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1613,
+          "action": 1,
+          "good": 244,
+          "bad": 544
+        },
+        {
+          "slotIndex": 1615,
+          "action": 2,
+          "good": 544,
+          "bad": 244
+        }
+      ]
+    },
+    {
+      "signature": [
+        559,
+        9,
+        0,
+        518,
+        525,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1625,
+          "action": 3,
+          "good": 518,
+          "bad": 525
+        },
+        {
+          "slotIndex": 1627,
+          "action": 4,
+          "good": 525,
+          "bad": 518
+        }
+      ]
+    },
+    {
+      "signature": [
+        560,
+        9,
+        0,
+        244,
+        444,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1629,
+          "action": 1,
+          "good": 244,
+          "bad": 444
+        },
+        {
+          "slotIndex": 1631,
+          "action": 3,
+          "good": 444,
+          "bad": 244
+        }
+      ]
+    },
+    {
+      "signature": [
+        565,
+        9,
+        0,
+        242,
+        622,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1641,
+          "action": 1,
+          "good": 242,
+          "bad": 622
+        },
+        {
+          "slotIndex": 1643,
+          "action": 2,
+          "good": 622,
+          "bad": 242
+        }
+      ]
+    },
+    {
+      "signature": [
+        567,
+        9,
+        0,
+        452,
+        459,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1647,
+          "action": 4,
+          "good": 452,
+          "bad": 459
+        },
+        {
+          "slotIndex": 1649,
+          "action": 5,
+          "good": 459,
+          "bad": 452
+        }
+      ]
+    },
+    {
+      "signature": [
+        571,
+        9,
+        0,
+        242,
+        566,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1659,
+          "action": 1,
+          "good": 242,
+          "bad": 566
+        },
+        {
+          "slotIndex": 1661,
+          "action": 2,
+          "good": 566,
+          "bad": 242
+        }
+      ]
+    },
+    {
+      "signature": [
+        574,
+        9,
+        0,
+        525,
+        532,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1668,
+          "action": 5,
+          "good": 525,
+          "bad": 532
+        },
+        {
+          "slotIndex": 1670,
+          "action": 6,
+          "good": 532,
+          "bad": 525
+        }
+      ]
+    },
+    {
+      "signature": [
+        574,
+        9,
+        1,
+        532,
+        553,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1669,
+          "action": 5,
+          "good": 532,
+          "bad": 553
+        },
+        {
+          "slotIndex": 1675,
+          "action": 8,
+          "good": 553,
+          "bad": 532
+        }
+      ]
+    },
+    {
+      "signature": [
+        576,
+        9,
+        0,
+        246,
+        510,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1678,
+          "action": 1,
+          "good": 246,
+          "bad": 510
+        },
+        {
+          "slotIndex": 1680,
+          "action": 2,
+          "good": 510,
+          "bad": 246
+        }
+      ]
+    },
+    {
+      "signature": [
+        581,
+        9,
+        0,
+        477,
+        484,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1691,
+          "action": 3,
+          "good": 477,
+          "bad": 484
+        },
+        {
+          "slotIndex": 1693,
+          "action": 4,
+          "good": 484,
+          "bad": 477
+        }
+      ]
+    },
+    {
+      "signature": [
+        583,
+        9,
+        0,
+        244,
+        493,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1697,
+          "action": 1,
+          "good": 244,
+          "bad": 493
+        },
+        {
+          "slotIndex": 1699,
+          "action": 3,
+          "good": 493,
+          "bad": 244
+        }
+      ]
+    },
+    {
+      "signature": [
+        585,
+        9,
+        0,
+        493,
+        500,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1702,
+          "action": 4,
+          "good": 493,
+          "bad": 500
+        },
+        {
+          "slotIndex": 1704,
+          "action": 5,
+          "good": 500,
+          "bad": 493
+        }
+      ]
+    },
+    {
+      "signature": [
+        590,
+        9,
+        0,
+        244,
+        566,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1717,
+          "action": 1,
+          "good": 244,
+          "bad": 566
+        },
+        {
+          "slotIndex": 1719,
+          "action": 2,
+          "good": 566,
+          "bad": 244
+        }
+      ]
+    },
+    {
+      "signature": [
+        593,
+        9,
+        0,
+        571,
+        578,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1724,
+          "action": 5,
+          "good": 571,
+          "bad": 578
+        },
+        {
+          "slotIndex": 1726,
+          "action": 6,
+          "good": 578,
+          "bad": 571
+        }
+      ]
+    },
+    {
+      "signature": [
+        593,
+        9,
+        1,
+        578,
+        599,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1725,
+          "action": 5,
+          "good": 578,
+          "bad": 599
+        },
+        {
+          "slotIndex": 1731,
+          "action": 8,
+          "good": 599,
+          "bad": 578
+        }
+      ]
+    },
+    {
+      "signature": [
+        596,
+        9,
+        0,
+        242,
+        602,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1736,
+          "action": 1,
+          "good": 242,
+          "bad": 602
+        },
+        {
+          "slotIndex": 1738,
+          "action": 2,
+          "good": 602,
+          "bad": 242
+        }
+      ]
+    },
+    {
+      "signature": [
+        599,
+        9,
+        0,
+        483,
+        490,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1745,
+          "action": 3,
+          "good": 483,
+          "bad": 490
+        },
+        {
+          "slotIndex": 1747,
+          "action": 4,
+          "good": 490,
+          "bad": 483
+        }
+      ]
+    },
+    {
+      "signature": [
+        600,
+        9,
+        0,
+        244,
+        452,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1749,
+          "action": 1,
+          "good": 244,
+          "bad": 452
+        },
+        {
+          "slotIndex": 1751,
+          "action": 3,
+          "good": 452,
+          "bad": 244
+        }
+      ]
+    },
+    {
+      "signature": [
+        603,
+        9,
+        0,
+        242,
+        570,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1756,
+          "action": 1,
+          "good": 242,
+          "bad": 570
+        },
+        {
+          "slotIndex": 1758,
+          "action": 2,
+          "good": 570,
+          "bad": 242
+        }
+      ]
+    },
+    {
+      "signature": [
+        607,
+        9,
+        0,
+        552,
+        559,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1767,
+          "action": 4,
+          "good": 552,
+          "bad": 559
+        },
+        {
+          "slotIndex": 1769,
+          "action": 5,
+          "good": 559,
+          "bad": 552
+        }
+      ]
+    },
+    {
+      "signature": [
+        610,
+        9,
+        0,
+        244,
+        570,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1777,
+          "action": 1,
+          "good": 244,
+          "bad": 570
+        },
+        {
+          "slotIndex": 1779,
+          "action": 2,
+          "good": 570,
+          "bad": 244
+        }
+      ]
+    },
+    {
+      "signature": [
+        615,
+        9,
+        0,
+        567,
+        574,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1790,
+          "action": 5,
+          "good": 567,
+          "bad": 574
+        },
+        {
+          "slotIndex": 1792,
+          "action": 6,
+          "good": 574,
+          "bad": 567
+        }
+      ]
+    },
+    {
+      "signature": [
+        615,
+        9,
+        1,
+        574,
+        595,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1791,
+          "action": 5,
+          "good": 574,
+          "bad": 595
+        },
+        {
+          "slotIndex": 1797,
+          "action": 8,
+          "good": 595,
+          "bad": 574
+        }
+      ]
+    },
+    {
+      "signature": [
+        619,
+        9,
+        0,
+        242,
+        610,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1805,
+          "action": 1,
+          "good": 242,
+          "bad": 610
+        },
+        {
+          "slotIndex": 1807,
+          "action": 2,
+          "good": 610,
+          "bad": 242
+        }
+      ]
+    },
+    {
+      "signature": [
+        622,
+        9,
+        0,
+        488,
+        495,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1812,
+          "action": 3,
+          "good": 488,
+          "bad": 495
+        },
+        {
+          "slotIndex": 1814,
+          "action": 4,
+          "good": 495,
+          "bad": 488
+        }
+      ]
+    },
+    {
+      "signature": [
+        624,
+        9,
+        0,
+        244,
+        479,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1818,
+          "action": 1,
+          "good": 244,
+          "bad": 479
+        },
+        {
+          "slotIndex": 1820,
+          "action": 3,
+          "good": 479,
+          "bad": 244
+        }
+      ]
+    },
+    {
+      "signature": [
+        627,
+        9,
+        0,
+        242,
+        573,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1825,
+          "action": 1,
+          "good": 242,
+          "bad": 573
+        },
+        {
+          "slotIndex": 1827,
+          "action": 2,
+          "good": 573,
+          "bad": 242
+        }
+      ]
+    },
+    {
+      "signature": [
+        631,
+        9,
+        0,
+        535,
+        542,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1835,
+          "action": 4,
+          "good": 535,
+          "bad": 542
+        },
+        {
+          "slotIndex": 1837,
+          "action": 5,
+          "good": 542,
+          "bad": 535
+        }
+      ]
+    },
+    {
+      "signature": [
+        634,
+        9,
+        0,
+        242,
+        537,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1845,
+          "action": 1,
+          "good": 242,
+          "bad": 537
+        },
+        {
+          "slotIndex": 1847,
+          "action": 2,
+          "good": 537,
+          "bad": 242
+        }
+      ]
+    },
+    {
+      "signature": [
+        638,
+        9,
+        0,
+        523,
+        530,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1856,
+          "action": 5,
+          "good": 523,
+          "bad": 530
+        },
+        {
+          "slotIndex": 1858,
+          "action": 6,
+          "good": 530,
+          "bad": 523
+        }
+      ]
+    },
+    {
+      "signature": [
+        638,
+        9,
+        1,
+        530,
+        551,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1857,
+          "action": 5,
+          "good": 530,
+          "bad": 551
+        },
+        {
+          "slotIndex": 1863,
+          "action": 8,
+          "good": 551,
+          "bad": 530
+        }
+      ]
+    },
+    {
+      "signature": [
+        640,
+        9,
+        0,
+        246,
+        546,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1866,
+          "action": 1,
+          "good": 246,
+          "bad": 546
+        },
+        {
+          "slotIndex": 1868,
+          "action": 2,
+          "good": 546,
+          "bad": 246
+        }
+      ]
+    },
+    {
+      "signature": [
+        644,
+        9,
+        0,
+        483,
+        490,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1877,
+          "action": 3,
+          "good": 483,
+          "bad": 490
+        },
+        {
+          "slotIndex": 1879,
+          "action": 4,
+          "good": 490,
+          "bad": 483
+        }
+      ]
+    },
+    {
+      "signature": [
+        645,
+        9,
+        0,
+        244,
+        437,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1881,
+          "action": 1,
+          "good": 244,
+          "bad": 437
+        },
+        {
+          "slotIndex": 1883,
+          "action": 3,
+          "good": 437,
+          "bad": 244
+        }
+      ]
+    },
+    {
+      "signature": [
+        650,
+        9,
+        0,
+        242,
+        570,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1893,
+          "action": 1,
+          "good": 242,
+          "bad": 570
+        },
+        {
+          "slotIndex": 1895,
+          "action": 2,
+          "good": 570,
+          "bad": 242
+        }
+      ]
+    },
+    {
+      "signature": [
+        653,
+        9,
+        0,
+        506,
+        513,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1901,
+          "action": 4,
+          "good": 506,
+          "bad": 513
+        },
+        {
+          "slotIndex": 1903,
+          "action": 5,
+          "good": 513,
+          "bad": 506
+        }
+      ]
+    },
+    {
+      "signature": [
+        657,
+        9,
+        0,
+        244,
+        527,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1913,
+          "action": 1,
+          "good": 244,
+          "bad": 527
+        },
+        {
+          "slotIndex": 1915,
+          "action": 2,
+          "good": 527,
+          "bad": 244
+        }
+      ]
+    },
+    {
+      "signature": [
+        661,
+        9,
+        0,
+        507,
+        514,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1923,
+          "action": 5,
+          "good": 507,
+          "bad": 514
+        },
+        {
+          "slotIndex": 1925,
+          "action": 6,
+          "good": 514,
+          "bad": 507
+        }
+      ]
+    },
+    {
+      "signature": [
+        661,
+        9,
+        1,
+        514,
+        535,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1924,
+          "action": 5,
+          "good": 514,
+          "bad": 535
+        },
+        {
+          "slotIndex": 1930,
+          "action": 8,
+          "good": 535,
+          "bad": 514
+        }
+      ]
+    },
+    {
+      "signature": [
+        663,
+        9,
+        0,
+        246,
+        493,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1933,
+          "action": 1,
+          "good": 246,
+          "bad": 493
+        },
+        {
+          "slotIndex": 1935,
+          "action": 2,
+          "good": 493,
+          "bad": 246
+        }
+      ]
+    },
+    {
+      "signature": [
+        668,
+        9,
+        0,
+        494,
+        501,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1945,
+          "action": 3,
+          "good": 494,
+          "bad": 501
+        },
+        {
+          "slotIndex": 1947,
+          "action": 4,
+          "good": 501,
+          "bad": 494
+        }
+      ]
+    },
+    {
+      "signature": [
+        670,
+        9,
+        0,
+        244,
+        460,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1951,
+          "action": 1,
+          "good": 244,
+          "bad": 460
+        },
+        {
+          "slotIndex": 1953,
+          "action": 3,
+          "good": 460,
+          "bad": 244
+        }
+      ]
+    },
+    {
+      "signature": [
+        672,
+        9,
+        0,
+        242,
+        543,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1956,
+          "action": 1,
+          "good": 242,
+          "bad": 543
+        },
+        {
+          "slotIndex": 1958,
+          "action": 2,
+          "good": 543,
+          "bad": 242
+        }
+      ]
+    },
+    {
+      "signature": [
+        676,
+        9,
+        0,
+        544,
+        551,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1967,
+          "action": 4,
+          "good": 544,
+          "bad": 551
+        },
+        {
+          "slotIndex": 1969,
+          "action": 5,
+          "good": 551,
+          "bad": 544
+        }
+      ]
+    },
+    {
+      "signature": [
+        681,
+        9,
+        0,
+        244,
+        612,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1982,
+          "action": 1,
+          "good": 244,
+          "bad": 612
+        },
+        {
+          "slotIndex": 1984,
+          "action": 2,
+          "good": 612,
+          "bad": 244
+        }
+      ]
+    },
+    {
+      "signature": [
+        683,
+        9,
+        0,
+        561,
+        568,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1988,
+          "action": 5,
+          "good": 561,
+          "bad": 568
+        },
+        {
+          "slotIndex": 1990,
+          "action": 6,
+          "good": 568,
+          "bad": 561
+        }
+      ]
+    },
+    {
+      "signature": [
+        683,
+        9,
+        1,
+        568,
+        589,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 1989,
+          "action": 5,
+          "good": 568,
+          "bad": 589
+        },
+        {
+          "slotIndex": 1995,
+          "action": 8,
+          "good": 589,
+          "bad": 568
+        }
+      ]
+    },
+    {
+      "signature": [
+        686,
+        9,
+        0,
+        244,
+        527,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2000,
+          "action": 1,
+          "good": 244,
+          "bad": 527
+        },
+        {
+          "slotIndex": 2002,
+          "action": 2,
+          "good": 527,
+          "bad": 244
+        }
+      ]
+    },
+    {
+      "signature": [
+        690,
+        9,
+        0,
+        498,
+        505,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2011,
+          "action": 4,
+          "good": 498,
+          "bad": 505
+        },
+        {
+          "slotIndex": 2013,
+          "action": 5,
+          "good": 505,
+          "bad": 498
+        }
+      ]
+    },
+    {
+      "signature": [
+        693,
+        9,
+        0,
+        244,
+        510,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2021,
+          "action": 1,
+          "good": 244,
+          "bad": 510
+        },
+        {
+          "slotIndex": 2023,
+          "action": 2,
+          "good": 510,
+          "bad": 244
+        }
+      ]
+    },
+    {
+      "signature": [
+        698,
+        9,
+        0,
+        561,
+        568,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2033,
+          "action": 5,
+          "good": 561,
+          "bad": 568
+        },
+        {
+          "slotIndex": 2035,
+          "action": 6,
+          "good": 568,
+          "bad": 561
+        }
+      ]
+    },
+    {
+      "signature": [
+        698,
+        9,
+        1,
+        568,
+        589,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2034,
+          "action": 5,
+          "good": 568,
+          "bad": 589
+        },
+        {
+          "slotIndex": 2040,
+          "action": 8,
+          "good": 589,
+          "bad": 568
+        }
+      ]
+    },
+    {
+      "signature": [
+        702,
+        9,
+        0,
+        242,
+        601,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2048,
+          "action": 1,
+          "good": 242,
+          "bad": 601
+        },
+        {
+          "slotIndex": 2050,
+          "action": 2,
+          "good": 601,
+          "bad": 242
+        }
+      ]
+    },
+    {
+      "signature": [
+        704,
+        9,
+        0,
+        441,
+        448,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2054,
+          "action": 3,
+          "good": 441,
+          "bad": 448
+        },
+        {
+          "slotIndex": 2056,
+          "action": 4,
+          "good": 448,
+          "bad": 441
+        }
+      ]
+    },
+    {
+      "signature": [
+        706,
+        9,
+        0,
+        244,
+        493,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2060,
+          "action": 1,
+          "good": 244,
+          "bad": 493
+        },
+        {
+          "slotIndex": 2062,
+          "action": 3,
+          "good": 493,
+          "bad": 244
+        }
+      ]
+    },
+    {
+      "signature": [
+        709,
+        9,
+        0,
+        242,
+        595,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2067,
+          "action": 1,
+          "good": 242,
+          "bad": 595
+        },
+        {
+          "slotIndex": 2069,
+          "action": 2,
+          "good": 595,
+          "bad": 242
+        }
+      ]
+    },
+    {
+      "signature": [
+        712,
+        9,
+        0,
+        543,
+        550,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2076,
+          "action": 4,
+          "good": 543,
+          "bad": 550
+        },
+        {
+          "slotIndex": 2078,
+          "action": 5,
+          "good": 550,
+          "bad": 543
+        }
+      ]
+    },
+    {
+      "signature": [
+        715,
+        9,
+        0,
+        242,
+        504,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2086,
+          "action": 1,
+          "good": 242,
+          "bad": 504
+        },
+        {
+          "slotIndex": 2088,
+          "action": 2,
+          "good": 504,
+          "bad": 242
+        }
+      ]
+    },
+    {
+      "signature": [
+        716,
+        9,
+        0,
+        513,
+        520,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2090,
+          "action": 5,
+          "good": 513,
+          "bad": 520
+        },
+        {
+          "slotIndex": 2092,
+          "action": 6,
+          "good": 520,
+          "bad": 513
+        }
+      ]
+    },
+    {
+      "signature": [
+        716,
+        9,
+        1,
+        520,
+        541,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2091,
+          "action": 5,
+          "good": 520,
+          "bad": 541
+        },
+        {
+          "slotIndex": 2097,
+          "action": 8,
+          "good": 541,
+          "bad": 520
+        }
+      ]
+    },
+    {
+      "signature": [
+        718,
+        9,
+        0,
+        246,
+        530,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2100,
+          "action": 1,
+          "good": 246,
+          "bad": 530
+        },
+        {
+          "slotIndex": 2102,
+          "action": 2,
+          "good": 530,
+          "bad": 246
+        }
+      ]
+    },
+    {
+      "signature": [
+        723,
+        9,
+        0,
+        506,
+        513,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2112,
+          "action": 3,
+          "good": 506,
+          "bad": 513
+        },
+        {
+          "slotIndex": 2114,
+          "action": 4,
+          "good": 513,
+          "bad": 506
+        }
+      ]
+    },
+    {
+      "signature": [
+        724,
+        9,
+        0,
+        244,
+        493,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2116,
+          "action": 1,
+          "good": 244,
+          "bad": 493
+        },
+        {
+          "slotIndex": 2118,
+          "action": 3,
+          "good": 493,
+          "bad": 244
+        }
+      ]
+    },
+    {
+      "signature": [
+        729,
+        9,
+        0,
+        242,
+        642,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2128,
+          "action": 1,
+          "good": 242,
+          "bad": 642
+        },
+        {
+          "slotIndex": 2130,
+          "action": 2,
+          "good": 642,
+          "bad": 242
+        }
+      ]
+    },
+    {
+      "signature": [
+        732,
+        9,
+        0,
+        488,
+        495,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2135,
+          "action": 4,
+          "good": 488,
+          "bad": 495
+        },
+        {
+          "slotIndex": 2137,
+          "action": 5,
+          "good": 495,
+          "bad": 488
+        }
+      ]
+    },
+    {
+      "signature": [
+        736,
+        9,
+        0,
+        244,
+        563,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2147,
+          "action": 1,
+          "good": 244,
+          "bad": 563
+        },
+        {
+          "slotIndex": 2149,
+          "action": 2,
+          "good": 563,
+          "bad": 244
+        }
+      ]
+    },
+    {
+      "signature": [
+        739,
+        9,
+        0,
+        564,
+        571,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2156,
+          "action": 5,
+          "good": 564,
+          "bad": 571
+        },
+        {
+          "slotIndex": 2158,
+          "action": 6,
+          "good": 571,
+          "bad": 564
+        }
+      ]
+    },
+    {
+      "signature": [
+        739,
+        9,
+        1,
+        571,
+        592,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2157,
+          "action": 5,
+          "good": 571,
+          "bad": 592
+        },
+        {
+          "slotIndex": 2163,
+          "action": 8,
+          "good": 592,
+          "bad": 571
+        }
+      ]
+    },
+    {
+      "signature": [
+        741,
+        9,
+        0,
+        448,
+        455,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2166,
+          "action": 3,
+          "good": 448,
+          "bad": 455
+        },
+        {
+          "slotIndex": 2168,
+          "action": 4,
+          "good": 455,
+          "bad": 448
+        }
+      ]
+    },
+    {
+      "signature": [
+        743,
+        9,
+        0,
+        244,
+        463,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2172,
+          "action": 1,
+          "good": 244,
+          "bad": 463
+        },
+        {
+          "slotIndex": 2174,
+          "action": 3,
+          "good": 463,
+          "bad": 244
+        }
+      ]
+    },
+    {
+      "signature": [
+        745,
+        9,
+        0,
+        242,
+        500,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2177,
+          "action": 1,
+          "good": 242,
+          "bad": 500
+        },
+        {
+          "slotIndex": 2179,
+          "action": 2,
+          "good": 500,
+          "bad": 242
+        }
+      ]
+    },
+    {
+      "signature": [
+        750,
+        9,
+        0,
+        478,
+        485,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2190,
+          "action": 5,
+          "good": 478,
+          "bad": 485
+        },
+        {
+          "slotIndex": 2192,
+          "action": 6,
+          "good": 485,
+          "bad": 478
+        }
+      ]
+    },
+    {
+      "signature": [
+        750,
+        9,
+        1,
+        485,
+        506,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2191,
+          "action": 5,
+          "good": 485,
+          "bad": 506
+        },
+        {
+          "slotIndex": 2197,
+          "action": 8,
+          "good": 506,
+          "bad": 485
+        }
+      ]
+    },
+    {
+      "signature": [
+        753,
+        9,
+        0,
+        242,
+        551,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2202,
+          "action": 1,
+          "good": 242,
+          "bad": 551
+        },
+        {
+          "slotIndex": 2204,
+          "action": 2,
+          "good": 551,
+          "bad": 242
+        }
+      ]
+    },
+    {
+      "signature": [
+        757,
+        9,
+        0,
+        479,
+        486,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2212,
+          "action": 3,
+          "good": 479,
+          "bad": 486
+        },
+        {
+          "slotIndex": 2214,
+          "action": 4,
+          "good": 486,
+          "bad": 479
+        }
+      ]
+    },
+    {
+      "signature": [
+        758,
+        9,
+        0,
+        244,
+        434,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2216,
+          "action": 1,
+          "good": 244,
+          "bad": 434
+        },
+        {
+          "slotIndex": 2218,
+          "action": 3,
+          "good": 434,
+          "bad": 244
+        }
+      ]
+    },
+    {
+      "signature": [
+        761,
+        9,
+        0,
+        242,
+        561,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2223,
+          "action": 1,
+          "good": 242,
+          "bad": 561
+        },
+        {
+          "slotIndex": 2225,
+          "action": 2,
+          "good": 561,
+          "bad": 242
+        }
+      ]
+    },
+    {
+      "signature": [
+        765,
+        9,
+        0,
+        500,
+        507,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2234,
+          "action": 4,
+          "good": 500,
+          "bad": 507
+        },
+        {
+          "slotIndex": 2236,
+          "action": 5,
+          "good": 507,
+          "bad": 500
+        }
+      ]
+    },
+    {
+      "signature": [
+        768,
+        9,
+        0,
+        521,
+        528,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2244,
+          "action": 5,
+          "good": 521,
+          "bad": 528
+        },
+        {
+          "slotIndex": 2246,
+          "action": 6,
+          "good": 528,
+          "bad": 521
+        }
+      ]
+    },
+    {
+      "signature": [
+        768,
+        9,
+        1,
+        528,
+        549,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2245,
+          "action": 5,
+          "good": 528,
+          "bad": 549
+        },
+        {
+          "slotIndex": 2251,
+          "action": 8,
+          "good": 549,
+          "bad": 528
+        }
+      ]
+    },
+    {
+      "signature": [
+        772,
+        9,
+        0,
+        246,
+        603,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2259,
+          "action": 1,
+          "good": 246,
+          "bad": 603
+        },
+        {
+          "slotIndex": 2261,
+          "action": 2,
+          "good": 603,
+          "bad": 246
+        }
+      ]
+    },
+    {
+      "signature": [
+        775,
+        9,
+        0,
+        521,
+        528,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2267,
+          "action": 3,
+          "good": 521,
+          "bad": 528
+        },
+        {
+          "slotIndex": 2269,
+          "action": 4,
+          "good": 528,
+          "bad": 521
+        }
+      ]
+    },
+    {
+      "signature": [
+        777,
+        9,
+        0,
+        244,
+        495,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2273,
+          "action": 1,
+          "good": 244,
+          "bad": 495
+        },
+        {
+          "slotIndex": 2275,
+          "action": 3,
+          "good": 495,
+          "bad": 244
+        }
+      ]
+    },
+    {
+      "signature": [
+        780,
+        9,
+        0,
+        242,
+        626,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2280,
+          "action": 1,
+          "good": 242,
+          "bad": 626
+        },
+        {
+          "slotIndex": 2282,
+          "action": 2,
+          "good": 626,
+          "bad": 242
+        }
+      ]
+    },
+    {
+      "signature": [
+        784,
+        9,
+        0,
+        463,
+        470,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2290,
+          "action": 4,
+          "good": 463,
+          "bad": 470
+        },
+        {
+          "slotIndex": 2292,
+          "action": 5,
+          "good": 470,
+          "bad": 463
+        }
+      ]
+    },
+    {
+      "signature": [
+        787,
+        9,
+        0,
+        244,
+        485,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2300,
+          "action": 1,
+          "good": 244,
+          "bad": 485
+        },
+        {
+          "slotIndex": 2302,
+          "action": 2,
+          "good": 485,
+          "bad": 244
+        }
+      ]
+    },
+    {
+      "signature": [
+        792,
+        9,
+        0,
+        482,
+        489,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2312,
+          "action": 5,
+          "good": 482,
+          "bad": 489
+        },
+        {
+          "slotIndex": 2314,
+          "action": 6,
+          "good": 489,
+          "bad": 482
+        }
+      ]
+    },
+    {
+      "signature": [
+        792,
+        9,
+        1,
+        489,
+        510,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2313,
+          "action": 5,
+          "good": 489,
+          "bad": 510
+        },
+        {
+          "slotIndex": 2319,
+          "action": 8,
+          "good": 510,
+          "bad": 489
+        }
+      ]
+    },
+    {
+      "signature": [
+        794,
+        9,
+        0,
+        246,
+        530,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2322,
+          "action": 1,
+          "good": 246,
+          "bad": 530
+        },
+        {
+          "slotIndex": 2324,
+          "action": 2,
+          "good": 530,
+          "bad": 246
+        }
+      ]
+    },
+    {
+      "signature": [
+        798,
+        9,
+        0,
+        454,
+        461,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2333,
+          "action": 3,
+          "good": 454,
+          "bad": 461
+        },
+        {
+          "slotIndex": 2335,
+          "action": 4,
+          "good": 461,
+          "bad": 454
+        }
+      ]
+    },
+    {
+      "signature": [
+        799,
+        9,
+        0,
+        244,
+        439,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2337,
+          "action": 1,
+          "good": 244,
+          "bad": 439
+        },
+        {
+          "slotIndex": 2339,
+          "action": 3,
+          "good": 439,
+          "bad": 244
+        }
+      ]
+    },
+    {
+      "signature": [
+        804,
+        9,
+        0,
+        242,
+        607,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2349,
+          "action": 1,
+          "good": 242,
+          "bad": 607
+        },
+        {
+          "slotIndex": 2351,
+          "action": 2,
+          "good": 607,
+          "bad": 242
+        }
+      ]
+    },
+    {
+      "signature": [
+        806,
+        9,
+        0,
+        548,
+        555,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2355,
+          "action": 4,
+          "good": 548,
+          "bad": 555
+        },
+        {
+          "slotIndex": 2357,
+          "action": 5,
+          "good": 555,
+          "bad": 548
+        }
+      ]
+    },
+    {
+      "signature": [
+        810,
+        9,
+        0,
+        242,
+        611,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2367,
+          "action": 1,
+          "good": 242,
+          "bad": 611
+        },
+        {
+          "slotIndex": 2369,
+          "action": 2,
+          "good": 611,
+          "bad": 242
+        }
+      ]
+    },
+    {
+      "signature": [
+        814,
+        9,
+        0,
+        516,
+        523,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2378,
+          "action": 5,
+          "good": 516,
+          "bad": 523
+        },
+        {
+          "slotIndex": 2380,
+          "action": 6,
+          "good": 523,
+          "bad": 516
+        }
+      ]
+    },
+    {
+      "signature": [
+        814,
+        9,
+        1,
+        523,
+        544,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2379,
+          "action": 5,
+          "good": 523,
+          "bad": 544
+        },
+        {
+          "slotIndex": 2385,
+          "action": 8,
+          "good": 544,
+          "bad": 523
+        }
+      ]
+    },
+    {
+      "signature": [
+        816,
+        9,
+        0,
+        246,
+        485,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2388,
+          "action": 1,
+          "good": 246,
+          "bad": 485
+        },
+        {
+          "slotIndex": 2390,
+          "action": 2,
+          "good": 485,
+          "bad": 246
+        }
+      ]
+    },
+    {
+      "signature": [
+        821,
+        9,
+        0,
+        507,
+        514,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2400,
+          "action": 3,
+          "good": 507,
+          "bad": 514
+        },
+        {
+          "slotIndex": 2402,
+          "action": 4,
+          "good": 514,
+          "bad": 507
+        }
+      ]
+    },
+    {
+      "signature": [
+        823,
+        9,
+        0,
+        244,
+        482,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2406,
+          "action": 1,
+          "good": 244,
+          "bad": 482
+        },
+        {
+          "slotIndex": 2408,
+          "action": 3,
+          "good": 482,
+          "bad": 244
+        }
+      ]
+    },
+    {
+      "signature": [
+        825,
+        9,
+        0,
+        242,
+        561,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2411,
+          "action": 1,
+          "good": 242,
+          "bad": 561
+        },
+        {
+          "slotIndex": 2413,
+          "action": 2,
+          "good": 561,
+          "bad": 242
+        }
+      ]
+    },
+    {
+      "signature": [
+        830,
+        9,
+        0,
+        531,
+        538,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2423,
+          "action": 4,
+          "good": 531,
+          "bad": 538
+        },
+        {
+          "slotIndex": 2425,
+          "action": 5,
+          "good": 538,
+          "bad": 531
+        }
+      ]
+    },
+    {
+      "signature": [
+        835,
+        9,
+        0,
+        244,
+        591,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2438,
+          "action": 1,
+          "good": 244,
+          "bad": 591
+        },
+        {
+          "slotIndex": 2440,
+          "action": 2,
+          "good": 591,
+          "bad": 244
+        }
+      ]
+    },
+    {
+      "signature": [
+        837,
+        9,
+        0,
+        527,
+        534,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2444,
+          "action": 5,
+          "good": 527,
+          "bad": 534
+        },
+        {
+          "slotIndex": 2446,
+          "action": 6,
+          "good": 534,
+          "bad": 527
+        }
+      ]
+    },
+    {
+      "signature": [
+        837,
+        9,
+        1,
+        534,
+        555,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2445,
+          "action": 5,
+          "good": 534,
+          "bad": 555
+        },
+        {
+          "slotIndex": 2451,
+          "action": 8,
+          "good": 555,
+          "bad": 534
+        }
+      ]
+    },
+    {
+      "signature": [
+        840,
+        9,
+        0,
+        244,
+        528,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2456,
+          "action": 1,
+          "good": 244,
+          "bad": 528
+        },
+        {
+          "slotIndex": 2458,
+          "action": 2,
+          "good": 528,
+          "bad": 244
+        }
+      ]
+    },
+    {
+      "signature": [
+        843,
+        9,
+        0,
+        537,
+        544,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2465,
+          "action": 3,
+          "good": 537,
+          "bad": 544
+        },
+        {
+          "slotIndex": 2467,
+          "action": 4,
+          "good": 544,
+          "bad": 537
+        }
+      ]
+    },
+    {
+      "signature": [
+        844,
+        9,
+        0,
+        244,
+        460,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2469,
+          "action": 1,
+          "good": 244,
+          "bad": 460
+        },
+        {
+          "slotIndex": 2471,
+          "action": 3,
+          "good": 460,
+          "bad": 244
+        }
+      ]
+    },
+    {
+      "signature": [
+        847,
+        9,
+        0,
+        242,
+        561,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2476,
+          "action": 1,
+          "good": 242,
+          "bad": 561
+        },
+        {
+          "slotIndex": 2478,
+          "action": 2,
+          "good": 561,
+          "bad": 242
+        }
+      ]
+    },
+    {
+      "signature": [
+        852,
+        9,
+        0,
+        511,
+        518,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2489,
+          "action": 4,
+          "good": 511,
+          "bad": 518
+        },
+        {
+          "slotIndex": 2491,
+          "action": 5,
+          "good": 518,
+          "bad": 511
+        }
+      ]
+    },
+    {
+      "signature": [
+        855,
+        9,
+        0,
+        242,
+        542,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2499,
+          "action": 1,
+          "good": 242,
+          "bad": 542
+        },
+        {
+          "slotIndex": 2501,
+          "action": 2,
+          "good": 542,
+          "bad": 242
+        }
+      ]
+    },
+    {
+      "signature": [
+        860,
+        9,
+        0,
+        550,
+        557,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2511,
+          "action": 5,
+          "good": 550,
+          "bad": 557
+        },
+        {
+          "slotIndex": 2513,
+          "action": 6,
+          "good": 557,
+          "bad": 550
+        }
+      ]
+    },
+    {
+      "signature": [
+        860,
+        9,
+        1,
+        557,
+        578,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2512,
+          "action": 5,
+          "good": 557,
+          "bad": 578
+        },
+        {
+          "slotIndex": 2518,
+          "action": 8,
+          "good": 578,
+          "bad": 557
+        }
+      ]
+    },
+    {
+      "signature": [
+        864,
+        9,
+        0,
+        242,
+        552,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2526,
+          "action": 1,
+          "good": 242,
+          "bad": 552
+        },
+        {
+          "slotIndex": 2528,
+          "action": 2,
+          "good": 552,
+          "bad": 242
+        }
+      ]
+    },
+    {
+      "signature": [
+        867,
+        9,
+        0,
+        516,
+        523,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2533,
+          "action": 3,
+          "good": 516,
+          "bad": 523
+        },
+        {
+          "slotIndex": 2535,
+          "action": 4,
+          "good": 523,
+          "bad": 516
+        }
+      ]
+    },
+    {
+      "signature": [
+        869,
+        9,
+        0,
+        244,
+        525,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2539,
+          "action": 1,
+          "good": 244,
+          "bad": 525
+        },
+        {
+          "slotIndex": 2541,
+          "action": 3,
+          "good": 525,
+          "bad": 244
+        }
+      ]
+    },
+    {
+      "signature": [
+        872,
+        9,
+        0,
+        242,
+        610,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2546,
+          "action": 1,
+          "good": 242,
+          "bad": 610
+        },
+        {
+          "slotIndex": 2548,
+          "action": 2,
+          "good": 610,
+          "bad": 242
+        }
+      ]
+    },
+    {
+      "signature": [
+        875,
+        9,
+        0,
+        512,
+        519,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2555,
+          "action": 4,
+          "good": 512,
+          "bad": 519
+        },
+        {
+          "slotIndex": 2557,
+          "action": 5,
+          "good": 519,
+          "bad": 512
+        }
+      ]
+    },
+    {
+      "signature": [
+        876,
+        9,
+        0,
+        535,
+        542,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2561,
+          "action": 3,
+          "good": 535,
+          "bad": 542
+        },
+        {
+          "slotIndex": 2563,
+          "action": 4,
+          "good": 542,
+          "bad": 535
+        }
+      ]
+    },
+    {
+      "signature": [
+        877,
+        9,
+        0,
+        244,
+        421,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2565,
+          "action": 1,
+          "good": 244,
+          "bad": 421
+        },
+        {
+          "slotIndex": 2567,
+          "action": 3,
+          "good": 421,
+          "bad": 244
+        }
+      ]
+    },
+    {
+      "signature": [
+        882,
+        9,
+        0,
+        242,
+        591,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2577,
+          "action": 1,
+          "good": 242,
+          "bad": 591
+        },
+        {
+          "slotIndex": 2579,
+          "action": 2,
+          "good": 591,
+          "bad": 242
+        }
+      ]
+    },
+    {
+      "signature": [
+        885,
+        9,
+        0,
+        519,
+        526,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2584,
+          "action": 3,
+          "good": 519,
+          "bad": 526
+        },
+        {
+          "slotIndex": 2586,
+          "action": 4,
+          "good": 526,
+          "bad": 519
+        }
+      ]
+    },
+    {
+      "signature": [
+        887,
+        9,
+        0,
+        244,
+        512,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2590,
+          "action": 1,
+          "good": 244,
+          "bad": 512
+        },
+        {
+          "slotIndex": 2592,
+          "action": 3,
+          "good": 512,
+          "bad": 244
+        }
+      ]
+    },
+    {
+      "signature": [
+        889,
+        9,
+        0,
+        242,
+        527,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2595,
+          "action": 1,
+          "good": 242,
+          "bad": 527
+        },
+        {
+          "slotIndex": 2597,
+          "action": 2,
+          "good": 527,
+          "bad": 242
+        }
+      ]
+    },
+    {
+      "signature": [
+        893,
+        9,
+        0,
+        520,
+        527,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2606,
+          "action": 4,
+          "good": 520,
+          "bad": 527
+        },
+        {
+          "slotIndex": 2608,
+          "action": 5,
+          "good": 527,
+          "bad": 520
+        }
+      ]
+    },
+    {
+      "signature": [
+        898,
+        9,
+        0,
+        244,
+        606,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2621,
+          "action": 1,
+          "good": 244,
+          "bad": 606
+        },
+        {
+          "slotIndex": 2623,
+          "action": 2,
+          "good": 606,
+          "bad": 244
+        }
+      ]
+    },
+    {
+      "signature": [
+        901,
+        9,
+        0,
+        487,
+        494,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2629,
+          "action": 5,
+          "good": 487,
+          "bad": 494
+        },
+        {
+          "slotIndex": 2631,
+          "action": 6,
+          "good": 494,
+          "bad": 487
+        }
+      ]
+    },
+    {
+      "signature": [
+        901,
+        9,
+        1,
+        494,
+        515,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2630,
+          "action": 5,
+          "good": 494,
+          "bad": 515
+        },
+        {
+          "slotIndex": 2636,
+          "action": 8,
+          "good": 515,
+          "bad": 494
+        }
+      ]
+    },
+    {
+      "signature": [
+        903,
+        9,
+        0,
+        505,
+        512,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2639,
+          "action": 3,
+          "good": 505,
+          "bad": 512
+        },
+        {
+          "slotIndex": 2641,
+          "action": 4,
+          "good": 512,
+          "bad": 505
+        }
+      ]
+    },
+    {
+      "signature": [
+        904,
+        9,
+        0,
+        244,
+        392,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2643,
+          "action": 1,
+          "good": 244,
+          "bad": 392
+        },
+        {
+          "slotIndex": 2645,
+          "action": 3,
+          "good": 392,
+          "bad": 244
+        }
+      ]
+    },
+    {
+      "signature": [
+        907,
+        9,
+        0,
+        242,
+        555,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2650,
+          "action": 1,
+          "good": 242,
+          "bad": 555
+        },
+        {
+          "slotIndex": 2652,
+          "action": 2,
+          "good": 555,
+          "bad": 242
+        }
+      ]
+    },
+    {
+      "signature": [
+        911,
+        9,
+        0,
+        571,
+        578,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2661,
+          "action": 4,
+          "good": 571,
+          "bad": 578
+        },
+        {
+          "slotIndex": 2663,
+          "action": 5,
+          "good": 578,
+          "bad": 571
+        }
+      ]
+    },
+    {
+      "signature": [
+        914,
+        9,
+        0,
+        244,
+        506,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2671,
+          "action": 1,
+          "good": 244,
+          "bad": 506
+        },
+        {
+          "slotIndex": 2673,
+          "action": 2,
+          "good": 506,
+          "bad": 244
+        }
+      ]
+    },
+    {
+      "signature": [
+        918,
+        9,
+        0,
+        537,
+        544,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2682,
+          "action": 5,
+          "good": 537,
+          "bad": 544
+        },
+        {
+          "slotIndex": 2684,
+          "action": 6,
+          "good": 544,
+          "bad": 537
+        }
+      ]
+    },
+    {
+      "signature": [
+        918,
+        9,
+        1,
+        544,
+        565,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2683,
+          "action": 5,
+          "good": 544,
+          "bad": 565
+        },
+        {
+          "slotIndex": 2689,
+          "action": 8,
+          "good": 565,
+          "bad": 544
+        }
+      ]
+    },
+    {
+      "signature": [
+        922,
+        9,
+        0,
+        244,
+        563,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2697,
+          "action": 1,
+          "good": 244,
+          "bad": 563
+        },
+        {
+          "slotIndex": 2699,
+          "action": 2,
+          "good": 563,
+          "bad": 244
+        }
+      ]
+    },
+    {
+      "signature": [
+        924,
+        9,
+        0,
+        466,
+        473,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2703,
+          "action": 3,
+          "good": 466,
+          "bad": 473
+        },
+        {
+          "slotIndex": 2705,
+          "action": 4,
+          "good": 473,
+          "bad": 466
+        }
+      ]
+    },
+    {
+      "signature": [
+        926,
+        9,
+        0,
+        244,
+        445,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2709,
+          "action": 1,
+          "good": 244,
+          "bad": 445
+        },
+        {
+          "slotIndex": 2711,
+          "action": 3,
+          "good": 445,
+          "bad": 244
+        }
+      ]
+    },
+    {
+      "signature": [
+        929,
+        9,
+        0,
+        242,
+        536,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2716,
+          "action": 1,
+          "good": 242,
+          "bad": 536
+        },
+        {
+          "slotIndex": 2718,
+          "action": 2,
+          "good": 536,
+          "bad": 242
+        }
+      ]
+    },
+    {
+      "signature": [
+        933,
+        9,
+        0,
+        520,
+        527,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2727,
+          "action": 4,
+          "good": 520,
+          "bad": 527
+        },
+        {
+          "slotIndex": 2729,
+          "action": 5,
+          "good": 527,
+          "bad": 520
+        }
+      ]
+    },
+    {
+      "signature": [
+        936,
+        9,
+        0,
+        242,
+        518,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2737,
+          "action": 1,
+          "good": 242,
+          "bad": 518
+        },
+        {
+          "slotIndex": 2739,
+          "action": 2,
+          "good": 518,
+          "bad": 242
+        }
+      ]
+    },
+    {
+      "signature": [
+        941,
+        9,
+        0,
+        542,
+        549,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2749,
+          "action": 5,
+          "good": 542,
+          "bad": 549
+        },
+        {
+          "slotIndex": 2751,
+          "action": 6,
+          "good": 549,
+          "bad": 542
+        }
+      ]
+    },
+    {
+      "signature": [
+        941,
+        9,
+        1,
+        549,
+        570,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2750,
+          "action": 5,
+          "good": 549,
+          "bad": 570
+        },
+        {
+          "slotIndex": 2756,
+          "action": 8,
+          "good": 570,
+          "bad": 549
+        }
+      ]
+    },
+    {
+      "signature": [
+        943,
+        9,
+        0,
+        244,
+        514,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2759,
+          "action": 1,
+          "good": 244,
+          "bad": 514
+        },
+        {
+          "slotIndex": 2761,
+          "action": 2,
+          "good": 514,
+          "bad": 244
+        }
+      ]
+    },
+    {
+      "signature": [
+        948,
+        9,
+        0,
+        528,
+        535,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2771,
+          "action": 3,
+          "good": 528,
+          "bad": 535
+        },
+        {
+          "slotIndex": 2773,
+          "action": 4,
+          "good": 535,
+          "bad": 528
+        }
+      ]
+    },
+    {
+      "signature": [
+        949,
+        9,
+        0,
+        244,
+        445,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2775,
+          "action": 1,
+          "good": 244,
+          "bad": 445
+        },
+        {
+          "slotIndex": 2777,
+          "action": 3,
+          "good": 445,
+          "bad": 244
+        }
+      ]
+    },
+    {
+      "signature": [
+        954,
+        9,
+        0,
+        242,
+        621,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2787,
+          "action": 1,
+          "good": 242,
+          "bad": 621
+        },
+        {
+          "slotIndex": 2789,
+          "action": 2,
+          "good": 621,
+          "bad": 242
+        }
+      ]
+    },
+    {
+      "signature": [
+        956,
+        9,
+        0,
+        532,
+        539,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2793,
+          "action": 4,
+          "good": 532,
+          "bad": 539
+        },
+        {
+          "slotIndex": 2795,
+          "action": 5,
+          "good": 539,
+          "bad": 532
+        }
+      ]
+    },
+    {
+      "signature": [
+        960,
+        9,
+        0,
+        244,
+        615,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2805,
+          "action": 1,
+          "good": 244,
+          "bad": 615
+        },
+        {
+          "slotIndex": 2807,
+          "action": 2,
+          "good": 615,
+          "bad": 244
+        }
+      ]
+    },
+    {
+      "signature": [
+        963,
+        9,
+        0,
+        532,
+        539,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2814,
+          "action": 5,
+          "good": 532,
+          "bad": 539
+        },
+        {
+          "slotIndex": 2816,
+          "action": 6,
+          "good": 539,
+          "bad": 532
+        }
+      ]
+    },
+    {
+      "signature": [
+        963,
+        9,
+        1,
+        539,
+        560,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2815,
+          "action": 5,
+          "good": 539,
+          "bad": 560
+        },
+        {
+          "slotIndex": 2821,
+          "action": 8,
+          "good": 560,
+          "bad": 539
+        }
+      ]
+    },
+    {
+      "signature": [
+        965,
+        9,
+        0,
+        244,
+        532,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2824,
+          "action": 1,
+          "good": 244,
+          "bad": 532
+        },
+        {
+          "slotIndex": 2826,
+          "action": 2,
+          "good": 532,
+          "bad": 244
+        }
+      ]
+    },
+    {
+      "signature": [
+        970,
+        9,
+        0,
+        484,
+        491,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2837,
+          "action": 4,
+          "good": 484,
+          "bad": 491
+        },
+        {
+          "slotIndex": 2839,
+          "action": 5,
+          "good": 491,
+          "bad": 484
+        }
+      ]
+    },
+    {
+      "signature": [
+        975,
+        9,
+        0,
+        242,
+        581,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2852,
+          "action": 1,
+          "good": 242,
+          "bad": 581
+        },
+        {
+          "slotIndex": 2854,
+          "action": 2,
+          "good": 581,
+          "bad": 242
+        }
+      ]
+    },
+    {
+      "signature": [
+        978,
+        9,
+        0,
+        535,
+        542,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2859,
+          "action": 5,
+          "good": 535,
+          "bad": 542
+        },
+        {
+          "slotIndex": 2861,
+          "action": 6,
+          "good": 542,
+          "bad": 535
+        }
+      ]
+    },
+    {
+      "signature": [
+        978,
+        9,
+        1,
+        542,
+        563,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2860,
+          "action": 5,
+          "good": 542,
+          "bad": 563
+        },
+        {
+          "slotIndex": 2866,
+          "action": 8,
+          "good": 563,
+          "bad": 542
+        }
+      ]
+    },
+    {
+      "signature": [
+        981,
+        9,
+        0,
+        242,
+        606,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2871,
+          "action": 1,
+          "good": 242,
+          "bad": 606
+        },
+        {
+          "slotIndex": 2873,
+          "action": 2,
+          "good": 606,
+          "bad": 242
+        }
+      ]
+    },
+    {
+      "signature": [
+        984,
+        9,
+        0,
+        505,
+        512,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2880,
+          "action": 3,
+          "good": 505,
+          "bad": 512
+        },
+        {
+          "slotIndex": 2882,
+          "action": 4,
+          "good": 512,
+          "bad": 505
+        }
+      ]
+    },
+    {
+      "signature": [
+        985,
+        9,
+        0,
+        244,
+        418,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2884,
+          "action": 1,
+          "good": 244,
+          "bad": 418
+        },
+        {
+          "slotIndex": 2886,
+          "action": 3,
+          "good": 418,
+          "bad": 244
+        }
+      ]
+    },
+    {
+      "signature": [
+        988,
+        9,
+        0,
+        242,
+        549,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2891,
+          "action": 1,
+          "good": 242,
+          "bad": 549
+        },
+        {
+          "slotIndex": 2893,
+          "action": 2,
+          "good": 549,
+          "bad": 242
+        }
+      ]
+    },
+    {
+      "signature": [
+        992,
+        9,
+        0,
+        544,
+        551,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2902,
+          "action": 4,
+          "good": 544,
+          "bad": 551
+        },
+        {
+          "slotIndex": 2904,
+          "action": 5,
+          "good": 551,
+          "bad": 544
+        }
+      ]
+    },
+    {
+      "signature": [
+        995,
+        9,
+        0,
+        242,
+        554,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2912,
+          "action": 1,
+          "good": 242,
+          "bad": 554
+        },
+        {
+          "slotIndex": 2914,
+          "action": 2,
+          "good": 554,
+          "bad": 242
+        }
+      ]
+    },
+    {
+      "signature": [
+        1000,
+        9,
+        0,
+        559,
+        566,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2925,
+          "action": 3,
+          "good": 559,
+          "bad": 566
+        },
+        {
+          "slotIndex": 2927,
+          "action": 4,
+          "good": 566,
+          "bad": 559
+        }
+      ]
+    },
+    {
+      "signature": [
+        1002,
+        9,
+        0,
+        244,
+        557,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2931,
+          "action": 1,
+          "good": 244,
+          "bad": 557
+        },
+        {
+          "slotIndex": 2933,
+          "action": 3,
+          "good": 557,
+          "bad": 244
+        }
+      ]
+    },
+    {
+      "signature": [
+        1005,
+        9,
+        0,
+        242,
+        679,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2938,
+          "action": 1,
+          "good": 242,
+          "bad": 679
+        },
+        {
+          "slotIndex": 2940,
+          "action": 2,
+          "good": 679,
+          "bad": 242
+        }
+      ]
+    },
+    {
+      "signature": [
+        1009,
+        9,
+        0,
+        517,
+        524,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2948,
+          "action": 4,
+          "good": 517,
+          "bad": 524
+        },
+        {
+          "slotIndex": 2950,
+          "action": 5,
+          "good": 524,
+          "bad": 517
+        }
+      ]
+    },
+    {
+      "signature": [
+        1012,
+        9,
+        0,
+        244,
+        551,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2958,
+          "action": 1,
+          "good": 244,
+          "bad": 551
+        },
+        {
+          "slotIndex": 2960,
+          "action": 2,
+          "good": 551,
+          "bad": 244
+        }
+      ]
+    },
+    {
+      "signature": [
+        1016,
+        9,
+        0,
+        484,
+        491,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2969,
+          "action": 5,
+          "good": 484,
+          "bad": 491
+        },
+        {
+          "slotIndex": 2971,
+          "action": 6,
+          "good": 491,
+          "bad": 484
+        }
+      ]
+    },
+    {
+      "signature": [
+        1016,
+        9,
+        1,
+        491,
+        512,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2970,
+          "action": 5,
+          "good": 491,
+          "bad": 512
+        },
+        {
+          "slotIndex": 2976,
+          "action": 8,
+          "good": 512,
+          "bad": 491
+        }
+      ]
+    },
+    {
+      "signature": [
+        1018,
+        9,
+        0,
+        246,
+        500,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2979,
+          "action": 1,
+          "good": 246,
+          "bad": 500
+        },
+        {
+          "slotIndex": 2981,
+          "action": 2,
+          "good": 500,
+          "bad": 246
+        }
+      ]
+    },
+    {
+      "signature": [
+        1022,
+        9,
+        0,
+        532,
+        539,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2990,
+          "action": 3,
+          "good": 532,
+          "bad": 539
+        },
+        {
+          "slotIndex": 2992,
+          "action": 4,
+          "good": 539,
+          "bad": 532
+        }
+      ]
+    },
+    {
+      "signature": [
+        1023,
+        9,
+        0,
+        244,
+        449,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 2994,
+          "action": 1,
+          "good": 244,
+          "bad": 449
+        },
+        {
+          "slotIndex": 2996,
+          "action": 3,
+          "good": 449,
+          "bad": 244
+        }
+      ]
+    },
+    {
+      "signature": [
+        1028,
+        9,
+        0,
+        242,
+        640,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 3006,
+          "action": 1,
+          "good": 242,
+          "bad": 640
+        },
+        {
+          "slotIndex": 3008,
+          "action": 2,
+          "good": 640,
+          "bad": 242
+        }
+      ]
+    },
+    {
+      "signature": [
+        1031,
+        9,
+        0,
+        494,
+        501,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 3014,
+          "action": 4,
+          "good": 494,
+          "bad": 501
+        },
+        {
+          "slotIndex": 3016,
+          "action": 5,
+          "good": 501,
+          "bad": 494
+        }
+      ]
+    },
+    {
+      "signature": [
+        1035,
+        9,
+        0,
+        244,
+        536,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 3026,
+          "action": 1,
+          "good": 244,
+          "bad": 536
+        },
+        {
+          "slotIndex": 3028,
+          "action": 2,
+          "good": 536,
+          "bad": 244
+        }
+      ]
+    },
+    {
+      "signature": [
+        1039,
+        9,
+        0,
+        515,
+        522,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 3036,
+          "action": 5,
+          "good": 515,
+          "bad": 522
+        },
+        {
+          "slotIndex": 3038,
+          "action": 6,
+          "good": 522,
+          "bad": 515
+        }
+      ]
+    },
+    {
+      "signature": [
+        1039,
+        9,
+        1,
+        522,
+        543,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 3037,
+          "action": 5,
+          "good": 522,
+          "bad": 543
+        },
+        {
+          "slotIndex": 3043,
+          "action": 8,
+          "good": 543,
+          "bad": 522
+        }
+      ]
+    },
+    {
+      "signature": [
+        1041,
+        9,
+        0,
+        246,
+        545,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 3046,
+          "action": 1,
+          "good": 246,
+          "bad": 545
+        },
+        {
+          "slotIndex": 3048,
+          "action": 2,
+          "good": 545,
+          "bad": 246
+        }
+      ]
+    },
+    {
+      "signature": [
+        1046,
+        9,
+        0,
+        471,
+        478,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 3058,
+          "action": 3,
+          "good": 471,
+          "bad": 478
+        },
+        {
+          "slotIndex": 3060,
+          "action": 4,
+          "good": 478,
+          "bad": 471
+        }
+      ]
+    },
+    {
+      "signature": [
+        1048,
+        9,
+        0,
+        244,
+        465,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 3064,
+          "action": 1,
+          "good": 244,
+          "bad": 465
+        },
+        {
+          "slotIndex": 3066,
+          "action": 3,
+          "good": 465,
+          "bad": 244
+        }
+      ]
+    },
+    {
+      "signature": [
+        1050,
+        9,
+        0,
+        242,
+        558,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 3069,
+          "action": 1,
+          "good": 242,
+          "bad": 558
+        },
+        {
+          "slotIndex": 3071,
+          "action": 2,
+          "good": 558,
+          "bad": 242
+        }
+      ]
+    },
+    {
+      "signature": [
+        1054,
+        9,
+        0,
+        544,
+        551,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 3080,
+          "action": 4,
+          "good": 544,
+          "bad": 551
+        },
+        {
+          "slotIndex": 3082,
+          "action": 5,
+          "good": 551,
+          "bad": 544
+        }
+      ]
+    },
+    {
+      "signature": [
+        1059,
+        9,
+        0,
+        244,
+        576,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 3095,
+          "action": 1,
+          "good": 244,
+          "bad": 576
+        },
+        {
+          "slotIndex": 3097,
+          "action": 2,
+          "good": 576,
+          "bad": 244
+        }
+      ]
+    },
+    {
+      "signature": [
+        1061,
+        9,
+        0,
+        503,
+        510,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 3101,
+          "action": 5,
+          "good": 503,
+          "bad": 510
+        },
+        {
+          "slotIndex": 3103,
+          "action": 6,
+          "good": 510,
+          "bad": 503
+        }
+      ]
+    },
+    {
+      "signature": [
+        1061,
+        9,
+        1,
+        510,
+        531,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 3102,
+          "action": 5,
+          "good": 510,
+          "bad": 531
+        },
+        {
+          "slotIndex": 3108,
+          "action": 8,
+          "good": 531,
+          "bad": 510
+        }
+      ]
+    },
+    {
+      "signature": [
+        1064,
+        9,
+        0,
+        246,
+        604,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 3113,
+          "action": 1,
+          "good": 246,
+          "bad": 604
+        },
+        {
+          "slotIndex": 3115,
+          "action": 2,
+          "good": 604,
+          "bad": 246
+        }
+      ]
+    },
+    {
+      "signature": [
+        1068,
+        9,
+        0,
+        508,
+        515,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 3124,
+          "action": 3,
+          "good": 508,
+          "bad": 515
+        },
+        {
+          "slotIndex": 3126,
+          "action": 4,
+          "good": 515,
+          "bad": 508
+        }
+      ]
+    },
+    {
+      "signature": [
+        1069,
+        9,
+        0,
+        244,
+        395,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 3128,
+          "action": 1,
+          "good": 244,
+          "bad": 395
+        },
+        {
+          "slotIndex": 3130,
+          "action": 3,
+          "good": 395,
+          "bad": 244
+        }
+      ]
+    },
+    {
+      "signature": [
+        1072,
+        9,
+        0,
+        242,
+        570,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 3135,
+          "action": 1,
+          "good": 242,
+          "bad": 570
+        },
+        {
+          "slotIndex": 3137,
+          "action": 2,
+          "good": 570,
+          "bad": 242
+        }
+      ]
+    },
+    {
+      "signature": [
+        1077,
+        9,
+        0,
+        497,
+        504,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 3147,
+          "action": 4,
+          "good": 497,
+          "bad": 504
+        },
+        {
+          "slotIndex": 3149,
+          "action": 5,
+          "good": 504,
+          "bad": 497
+        }
+      ]
+    },
+    {
+      "signature": [
+        1080,
+        9,
+        0,
+        242,
+        537,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 3157,
+          "action": 1,
+          "good": 242,
+          "bad": 537
+        },
+        {
+          "slotIndex": 3159,
+          "action": 2,
+          "good": 537,
+          "bad": 242
+        }
+      ]
+    },
+    {
+      "signature": [
+        1085,
+        9,
+        0,
+        543,
+        550,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 3169,
+          "action": 5,
+          "good": 543,
+          "bad": 550
+        },
+        {
+          "slotIndex": 3171,
+          "action": 6,
+          "good": 550,
+          "bad": 543
+        }
+      ]
+    },
+    {
+      "signature": [
+        1085,
+        9,
+        1,
+        550,
+        571,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 3170,
+          "action": 5,
+          "good": 550,
+          "bad": 571
+        },
+        {
+          "slotIndex": 3176,
+          "action": 8,
+          "good": 571,
+          "bad": 550
+        }
+      ]
+    },
+    {
+      "signature": [
+        1089,
+        9,
+        0,
+        242,
+        554,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 3184,
+          "action": 1,
+          "good": 242,
+          "bad": 554
+        },
+        {
+          "slotIndex": 3186,
+          "action": 2,
+          "good": 554,
+          "bad": 242
+        }
+      ]
+    },
+    {
+      "signature": [
+        1091,
+        9,
+        0,
+        487,
+        494,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 3190,
+          "action": 3,
+          "good": 487,
+          "bad": 494
+        },
+        {
+          "slotIndex": 3192,
+          "action": 4,
+          "good": 494,
+          "bad": 487
+        }
+      ]
+    },
+    {
+      "signature": [
+        1093,
+        9,
+        0,
+        244,
+        506,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 3196,
+          "action": 1,
+          "good": 244,
+          "bad": 506
+        },
+        {
+          "slotIndex": 3198,
+          "action": 3,
+          "good": 506,
+          "bad": 244
+        }
+      ]
+    },
+    {
+      "signature": [
+        1096,
+        9,
+        0,
+        242,
+        594,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 3203,
+          "action": 1,
+          "good": 242,
+          "bad": 594
+        },
+        {
+          "slotIndex": 3205,
+          "action": 2,
+          "good": 594,
+          "bad": 242
+        }
+      ]
+    },
+    {
+      "signature": [
+        1099,
+        9,
+        0,
+        535,
+        542,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 3212,
+          "action": 4,
+          "good": 535,
+          "bad": 542
+        },
+        {
+          "slotIndex": 3214,
+          "action": 5,
+          "good": 542,
+          "bad": 535
+        }
+      ]
+    },
+    {
+      "signature": [
+        1102,
+        9,
+        0,
+        244,
+        531,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 3222,
+          "action": 1,
+          "good": 244,
+          "bad": 531
+        },
+        {
+          "slotIndex": 3224,
+          "action": 2,
+          "good": 531,
+          "bad": 244
+        }
+      ]
+    },
+    {
+      "signature": [
+        1107,
+        9,
+        0,
+        578,
+        585,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 3235,
+          "action": 5,
+          "good": 578,
+          "bad": 585
+        },
+        {
+          "slotIndex": 3237,
+          "action": 6,
+          "good": 585,
+          "bad": 578
+        }
+      ]
+    },
+    {
+      "signature": [
+        1107,
+        9,
+        1,
+        585,
+        606,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 3236,
+          "action": 5,
+          "good": 585,
+          "bad": 606
+        },
+        {
+          "slotIndex": 3242,
+          "action": 8,
+          "good": 606,
+          "bad": 585
+        }
+      ]
+    },
+    {
+      "signature": [
+        1109,
+        9,
+        0,
+        246,
+        585,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 3245,
+          "action": 1,
+          "good": 246,
+          "bad": 585
+        },
+        {
+          "slotIndex": 3247,
+          "action": 2,
+          "good": 585,
+          "bad": 246
+        }
+      ]
+    },
+    {
+      "signature": [
+        1111,
+        9,
+        0,
+        503,
+        510,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 3251,
+          "action": 4,
+          "good": 503,
+          "bad": 510
+        },
+        {
+          "slotIndex": 3253,
+          "action": 5,
+          "good": 510,
+          "bad": 503
+        }
+      ]
+    },
+    {
+      "signature": [
+        1115,
+        9,
+        0,
+        244,
+        568,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 3263,
+          "action": 1,
+          "good": 244,
+          "bad": 568
+        },
+        {
+          "slotIndex": 3265,
+          "action": 2,
+          "good": 568,
+          "bad": 244
+        }
+      ]
+    },
+    {
+      "signature": [
+        1118,
+        9,
+        0,
+        547,
+        554,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 3272,
+          "action": 5,
+          "good": 547,
+          "bad": 554
+        },
+        {
+          "slotIndex": 3274,
+          "action": 6,
+          "good": 554,
+          "bad": 547
+        }
+      ]
+    },
+    {
+      "signature": [
+        1118,
+        9,
+        1,
+        554,
+        575,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 3273,
+          "action": 5,
+          "good": 554,
+          "bad": 575
+        },
+        {
+          "slotIndex": 3279,
+          "action": 8,
+          "good": 575,
+          "bad": 554
+        }
+      ]
+    },
+    {
+      "signature": [
+        1120,
+        9,
+        0,
+        244,
+        481,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 3282,
+          "action": 1,
+          "good": 244,
+          "bad": 481
+        },
+        {
+          "slotIndex": 3284,
+          "action": 2,
+          "good": 481,
+          "bad": 244
+        }
+      ]
+    },
+    {
+      "signature": [
+        1124,
+        9,
+        0,
+        523,
+        530,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 3293,
+          "action": 4,
+          "good": 523,
+          "bad": 530
+        },
+        {
+          "slotIndex": 3295,
+          "action": 5,
+          "good": 530,
+          "bad": 523
+        }
+      ]
+    },
+    {
+      "signature": [
+        1129,
+        9,
+        0,
+        242,
+        602,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 3308,
+          "action": 1,
+          "good": 242,
+          "bad": 602
+        },
+        {
+          "slotIndex": 3310,
+          "action": 2,
+          "good": 602,
+          "bad": 242
+        }
+      ]
+    },
+    {
+      "signature": [
+        1132,
+        9,
+        0,
+        549,
+        556,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 3315,
+          "action": 5,
+          "good": 549,
+          "bad": 556
+        },
+        {
+          "slotIndex": 3317,
+          "action": 6,
+          "good": 556,
+          "bad": 549
+        }
+      ]
+    },
+    {
+      "signature": [
+        1132,
+        9,
+        1,
+        556,
+        577,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 3316,
+          "action": 5,
+          "good": 556,
+          "bad": 577
+        },
+        {
+          "slotIndex": 3322,
+          "action": 8,
+          "good": 577,
+          "bad": 556
+        }
+      ]
+    },
+    {
+      "signature": [
+        1135,
+        9,
+        0,
+        244,
+        561,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 3327,
+          "action": 1,
+          "good": 244,
+          "bad": 561
+        },
+        {
+          "slotIndex": 3329,
+          "action": 2,
+          "good": 561,
+          "bad": 244
+        }
+      ]
+    },
+    {
+      "signature": [
+        1139,
+        9,
+        0,
+        475,
+        482,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 3337,
+          "action": 3,
+          "good": 475,
+          "bad": 482
+        },
+        {
+          "slotIndex": 3339,
+          "action": 4,
+          "good": 482,
+          "bad": 475
+        }
+      ]
+    },
+    {
+      "signature": [
+        1140,
+        9,
+        0,
+        244,
+        471,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 3341,
+          "action": 1,
+          "good": 244,
+          "bad": 471
+        },
+        {
+          "slotIndex": 3343,
+          "action": 3,
+          "good": 471,
+          "bad": 244
+        }
+      ]
+    },
+    {
+      "signature": [
+        1143,
+        9,
+        0,
+        242,
+        594,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 3348,
+          "action": 1,
+          "good": 242,
+          "bad": 594
+        },
+        {
+          "slotIndex": 3350,
+          "action": 2,
+          "good": 594,
+          "bad": 242
+        }
+      ]
+    },
+    {
+      "signature": [
+        1147,
+        9,
+        0,
+        509,
+        516,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 3359,
+          "action": 4,
+          "good": 509,
+          "bad": 516
+        },
+        {
+          "slotIndex": 3361,
+          "action": 5,
+          "good": 516,
+          "bad": 509
+        }
+      ]
+    },
+    {
+      "signature": [
+        1150,
+        9,
+        0,
+        244,
+        520,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 3369,
+          "action": 1,
+          "good": 244,
+          "bad": 520
+        },
+        {
+          "slotIndex": 3371,
+          "action": 2,
+          "good": 520,
+          "bad": 244
+        }
+      ]
+    },
+    {
+      "signature": [
+        1154,
+        9,
+        0,
+        515,
+        522,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 3380,
+          "action": 5,
+          "good": 515,
+          "bad": 522
+        },
+        {
+          "slotIndex": 3382,
+          "action": 6,
+          "good": 522,
+          "bad": 515
+        }
+      ]
+    },
+    {
+      "signature": [
+        1154,
+        9,
+        1,
+        522,
+        543,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 3381,
+          "action": 5,
+          "good": 522,
+          "bad": 543
+        },
+        {
+          "slotIndex": 3387,
+          "action": 8,
+          "good": 543,
+          "bad": 522
+        }
+      ]
+    },
+    {
+      "signature": [
+        1158,
+        9,
+        0,
+        244,
+        566,
+        true,
+        0,
+        0
+      ],
+      "records": [
+        {
+          "slotIndex": 3395,
+          "action": 1,
+          "good": 244,
+          "bad": 566
+        },
+        {
+          "slotIndex": 3397,
+          "action": 2,
+          "good": 566,
+          "bad": 244
+        }
+      ]
+    }
+  ]
+}

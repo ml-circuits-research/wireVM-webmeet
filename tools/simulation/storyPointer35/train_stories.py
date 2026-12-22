@@ -9,6 +9,7 @@ import numpy as np
 import torch
 
 from exposure import check
+from ambiguity import bounds
 from pool import here,work,scene,read,rows,digest,original,schedules
 sys.path.insert(0,str(here.parent/'transfer32'))
 from attach import attach,packed
@@ -121,6 +122,7 @@ def run(mode):
     arms=schedules(slots)
     assert arms==read(work/'schedules.json')
     margins,info=collect(mode,data,slots)
+    bounds(mode,margins)
     for arm,order in arms.items():
         fit(mode,arm,data,order,margins,info)
 

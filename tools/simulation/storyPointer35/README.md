@@ -32,3 +32,9 @@ python3 -B tools/simulation/storyPointer35/store.py --check
 ```
 
 Given archived model recipes, run `restore.py toolVSS` or `restore.py wireVSS` in the recorded training environment to recreate both matching archives. It checks the original weight digest, learned tensor and reconstructed archive checksum.
+
+## Projection ambiguity
+
+After preparing each admission, run `POINTER35_PHASE=original python3 -B tools/simulation/storyPointer35/ambiguity.py` or its `scene` counterpart before storing the records. This is a post-hoc diagnosis on training labels only. The program compares legal endpoint pairs within one request, leaving out a destination equal to its already selected source. It groups the ascending address pair by request, operation, slot, prior-call presence and the differences of current and previous argument membership. All remaining features of the additive score are fixed for this comparison. Both preferences inside one group cannot be satisfied by that term alone. The two potential extensions retain the grouped key and append either fixed-width prior argument membership differences or cumulative per-slot count differences. A separated key gives no guarantee that the shared coefficients can learn it.
+
+For the unaltered input 4 parents, the training script also records the permitted interval for each additive correction. With pair a,b the original neural scores give the threshold score(b) minus score(a). Favoring a needs a correction greater than that threshold. Favoring b needs a smaller correction. The maximum lower threshold and minimum upper threshold are the interval endpoints in the same group order as the ambiguity file. A lower threshold above the upper excludes simultaneous satisfaction under these numerical training scores. Treat equal thresholds separately. This argument does not constrain continued backbones or different projections.

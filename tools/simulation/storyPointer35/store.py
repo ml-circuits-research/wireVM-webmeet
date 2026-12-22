@@ -53,6 +53,9 @@ def archive_pool():
     assert coverage['pass']==(not missing and counts['matched']>0)
     for name in ['classes.json','slots.jsonl','schedules.json','situations.jsonl','pool.json','coverage.json','coverage-tables.json.gz']:
         save(work/name,folder)
+    diagnostic=work/'ambiguity.json'
+    assert read(diagnostic)['slots']==pool['slots']
+    save(diagnostic,folder)
     print(phase,pool['roleRows'],pool['roleSlots'],pool['comparisons'],coverage['pass'])
     return pool,slots,arms
 
@@ -86,6 +89,9 @@ def archive_models(pool,slots,arms):
             [p]=read(status)
             assert 0<=p['maxError']<1e-8 and p['probes']==len(data['parity'])==len(read(checks))
             assert p['name']==data['name']==name and p['sha256']==data['sha256']==digest(path.with_suffix('.zip'))
+            bounds=work/(mode+'.bounds.json')
+            assert read(bounds)['ambiguity']==digest(work/'ambiguity.json')
+            save(bounds,ledger)
             save(path,root/'models'/mode/'weights/candidates/storyPointer35')
             save(checks,ledger)
             save(status,ledger)
