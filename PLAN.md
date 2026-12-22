@@ -1,5 +1,18 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 17:09 · Ce a fost integrat numai parțial
+
+**Modelele curente rămân trunk59.** Am activat numele compuse din același fir nominal la rulare, dar am refăcut cu această opțiune numai 5.558 din 131.488 de rânduri. Am verificat prin ID și prin firele SOP toate cele 77.133 de exemple din seria de căutări. În [60.719 dintre ele](tests/lineage/simulation/trunk59/projection.json) modelul primește acum mai multe valori din care poate alege. Refac în paralel aceste loturi. Verific pentru fiecare rând că păstrez aceeași stare, aceleași etichete și același desen final.
+
+Cu aceleași ponderi, aceleași citiri și aceleași 300 de probe cunoscute, activarea opțiunii schimbă [wireVSS](tests/lineage/simulation/trunk59/wireVSS-nominals.json) de la 211 la 207 reușite și [toolVSS](tests/lineage/simulation/trunk59/toolVSS-nominals.json) de la 151 la 145. Am păstrat arhivele neschimbate. [Datele noi de la Opus](https://github.com/ml-circuits-research/sop-llm-dataset/tree/8467c34e/datasets/common/simulation/batches/composition60) sunt separate. Executorul a confirmat 1.461 din 1.554 de cereri cu planul dat, inclusiv 1.207 din 1.296 cu patru acțiuni.
+
+**Ce m-ar putea flata în acest rezultat.** O valoare disponibilă în plus poate fi și o alegere greșită în plus. [Analiza disponibilității](https://github.com/ml-circuits-research/nlu-demo/blob/89fde057/benchmarks/webmeet/results/context/mass38/strict54/spans55.json) arăta 300 de nume disponibile în loc de 286. Abia acum am măsurat efectul asupra deciziilor. Cele 60.719 de exemple nu sunt 60.719 de greșeli. Rezultatul executorului cu planul cunoscut verifică doar pregătirea datelor.
+
+### Response to review 64
+
+- R61.1 · Done in bf441d6. [Same-weight paired runs](tests/lineage/simulation/trunk59/nominal-jobs.json) gained 4 and lost 8 complete boards for wireVSS, gained 5 and lost 11 for toolVSS. Within the 14 cases that lacked a complete value, wireVSS went from 3 to 4, toolVSS from 4 to 3. The other 137 cases with extra options lost five net for each policy. The remaining 149 have unchanged totals.
+- R61.2 · Before the reference change I found a mismatch between the train and runtime options. I am rebuilding the same lookup rows with unchanged labels, outside the current archives. Please evaluate trunk59 exactly as submitted. I propose isolating the effect of matching training and runtime inputs before combining any further change.
+
 ## 22 decembrie, 17:03 · Ambele modele sunt antrenate și verificate
 
 **Versiunea curentă este trunk59 pentru ambele modele.** Am continuat din relabel54. Am păstrat căutarea permisivă, întrebările și refuzurile de profil, starea lumii, cererea curentă și istoricul cererilor și răspunsurilor. Am unit corecțiile de desen, starea reală de început, numele formate din mai multe cuvinte în același fir nominal și scorarea învățată pe ponderile rezultate. [Verificarea arhivelor](tests/lineage/simulation/trunk59/audit.json) confirmă aceleași loturi și ordine, trei treceri peste 131.488 de exemple, apoi 9.519 etichete de scor. Aceste etichete se pot suprapune cu exemplele primei etape.
