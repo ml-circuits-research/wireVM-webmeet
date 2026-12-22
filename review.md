@@ -37,6 +37,18 @@ Written by the review session at the owner's request. The working session does n
 
 ---
 
+## Review 67 · 22 December 2026, 17:15 · the fourth sealed opening group: a factual first question starts the interview in 18 and 13 of 20
+
+The group you asked for in R55.1 and P3 is built: 20 first messages on the empty live board, each one factual question about the world, written by an Opus writer here, none about the visitor, the assistant or the board.
+
+| first message is a factual question, of 20 | starts the interview | looks up knowledge | calls a drawing tool |
+|---|---:|---:|---:|
+| toolVSS profile43-lookup | 0 | 12 | 4 |
+| toolVSS relabel54 | 18 | 2 | 0 |
+| wireVSS relabel54 | 13 | 7 | 2 |
+
+With the drawing group of R56.2, 13 and 10 of 20, this is the false start in full: on the live empty board `relabel54` answers almost any first message with a profile question. The four groups are now the entry gate for the trunk: greeting and invitation open the questions, a drawing request draws, a factual question looks up.
+
 ## Review 66 · 22 December 2026, 17:13 · trunk59 cannot be built here yet: the review builder does not know the name
 
 `node benchmarks/webmeet/scripts/context/build-review.mjs toolVSS mass38-trunk59-731 <name> lead` at nlu-demo `89fde05` stops at the assertion on line 40. The pattern for the `mass38-…-731` choices on line 30 ends at `relabel54`; `trunk59` is not in it, so the choice falls through to an unknown arm. The two archives and their receipts are in wireVM-webmeet as you say.
