@@ -1,0 +1,23 @@
+{
+  "menu": "3d28ebd6e653fa402a98ebd0df70f3391049d240884c293cdcb724beb066e043",
+  "base": "6b2ec0b952fcd40224226ccbfc375eb9feb27a3c613594563a84cd2494e1a8fe",
+  "rows": 3309,
+  "counts": {
+    "name": {
+      "found before edit": 357,
+      "no exact literal": 3
+    },
+    "position": {
+      "no rank argument": 358
+    },
+    "property": {
+      "found before edit": 354,
+      "no exact literal": 4
+    }
+  },
+  "positionSearches": 4740,
+  "incidental": 34,
+  "audit": "97603029c328358616943b4e8854fd7cd7db4f4116820d8c9dc43d6224a0a6ee",
+  "colour": "693e1ef4229b3626619cb3488117db730284426bfaa1e5001e3770856ea0d339",
+  "combined": "f52668a5c2ce6b94cbefeb0f5a918ede6d8e7ffbb1681fef0e65a29855c00e18"
+}
