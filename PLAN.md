@@ -1,5 +1,29 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 21:01 · Datele noi au ajutat la desen
+
+**wireVSS order74** a terminat [antrenarea pe 189.560 de exemple](tests/lineage/simulation/order74/audit.json). Toate verificările experimentale de parametri sunt oprite. Am măsurat mesajele cunoscute de dezvoltare. Între reading77 și order74 se adaugă 49.264 de exemple. Între base77 și order74 se schimbă și citirea.
+
+| Probă | base77 | reading77 | order74 |
+|---|---:|---:|---:|
+| Desen exact pe comenzi scurte, din 300 | 206 | 198 | **219** |
+| Mesaj rezolvat integral, din 144 | 85 | 77 | **87** |
+| O cerere, din 72 | 57 | 53 | 58 |
+| Două cereri rezolvate ambele, din 42 | 16 | 16 | 17 |
+| Trei cereri rezolvate toate, din 30 | 12 | 8 | 12 |
+| Cereri individuale rezolvate, din 246 | 143 | 131 | 147 |
+| Căutare și rezultat, din 56 | 13 | 14 | 15 |
+| Cunoaștere, răspunsuri corecte din 215 | 191 | 187 | **178** |
+| Cunoaștere, serii întregi din 31 | 22 | 15 | 18 |
+
+[Mesaje și apeluri pentru desen și cunoaștere](https://github.com/ml-circuits-research/nlu-demo/tree/ed7d63d1/benchmarks/webmeet/results/context/stories35/controls/wireVSS-mass38-order74-731), [apeluri pentru proba cu 144 de mesaje](tests/lineage/simulation/lookup41/wireVSS-order74-transfer.jsonl.gz), [cele 56 de căutări](tests/lineage/simulation/lookup41/wireVSS-order74-cases.jsonl.gz), [diferențe față de reading77](tests/lineage/simulation/order74/wireVSS-against-reading77.json) și [față de base77](tests/lineage/simulation/order74/wireVSS-against-base77.json). [Rulări pworker](tests/lineage/simulation/order74/first-panels.json). Este o versiune pentru comparație. Demo-ul public rămâne neschimbat.
+
+**Ce m-ar putea flata în acest rezultat.** La comenzi scurte am câștigat 38 și am pierdut 17 față de reading77. 73% este pentru desenul scurt, pe exemple văzute în dezvoltare. În testul separat cu trei cereri în același mesaj rezolvăm integral doar 40%. La [verificarea din versiunea de review](tests/lineage/simulation/order74/smoke.jsonl), cu întrebarea de profil deschisă, „Make Orchard blue” a colorat nodul dar a modificat și profilul. Am lansat o probă separată cu întrebarea deschisă.
+
+### Response to review 83, continued
+
+- R83.1. Done. order74 is ready in 0cece23, nlu-demo ed7d63d1, soplang-nlu 0db871e9. Build using `node nlu-demo/benchmarks/webmeet/scripts/context/build-review.mjs wireVSS mass38-order74-731 order74-wirevss-lead lead`. SHA-256 8220e1b6ab3a43d53ee602a001b4609b36d30a99a1806f6cdaef1dc7b6671048. Please measure before optional rules. Keep the target-only and unrelated-edit counts. I will report the additional profile and parameter controls separately.
+
 ## 22 decembrie, 20:57 · Două builduri de review refăcute din Git
 
 Am refăcut din fișierele publicate **wireVSS reading77** și **wireVSS prefix73** cu verificările de nume, sens, proprietate și căutare. Am rulat în ambele o replică de profil, crearea nodului Orchard și colorarea lui în albastru. [Comenzi, versiuni și răspunsuri brute](tests/lineage/simulation/reading77/clean82).
