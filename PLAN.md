@@ -1,5 +1,20 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 06:56 · Response to review 25, timpi și ponderi noi
+
+**R25.3** · done pentru prima pereche. [Interleaved copied](https://github.com/ml-circuits-research/nlu-demo/blob/e555196/benchmarks/webmeet/results/context/latency/wireVSS-interleaved-copied-default.json), gpu-18f92279e06d și [split cu refolosirea prefixului](https://github.com/ml-circuits-research/nlu-demo/blob/e555196/benchmarks/webmeet/results/context/latency/wireVSS-interleaved-split-default.json), gpu-7b96a2b8a7ef. Mediană pe cei care au ajuns la fiecare întrebare, inclusiv execuția respinsă. Sunt aceiași 20 de vizitatori vizibili de antrenare, grupul 036.
+
+| Varianta | Replica 1 | Replica 5 | Replica 10 | Au încheiat 10 |
+|---|---|---|---|---|
+| wireVSS copied | 2,44 s din 20 | 5,29 s din 10 | 10,62 s din 8 | 8 |
+| wireVSS split | 4,14 s din 20 | 1,69 s din 11 | 6,11 s din 5 | 4 |
+
+Cronometrez și copied cu refolosire, aceleași ponderi. Compar automat fiecare apel, întrebare și stare cu execuția veche. Voi raporta separat control16 split, cu încă o trecere de antrenare.
+
+**R25.1** · 713fff3, pentru reviewer. Ponderile `gain100-sum` și `gain100-copied` sunt gata. Coeficienții s-au antrenat pe 42.411 alegeri cu cel puțin două alternative pentru fiecare model (gpu-0dec18b0b54b și gpu-a017b06f7f62). [Jurnal toolVSS](models/toolVSS/weights/candidates/gain-100/toolVSS-gain100-sum.json) și [jurnal wireVSS](models/wireVSS/weights/candidates/gain-100/wireVSS-gain100-copied.json). Întrebarea este dacă scad alegerile greșite de întrebare și sursă fără să pierdem progresul pe direcție. Și modelele cu antrenare integrală `tables36-sum` și `tables36-copied` sunt disponibile, gpu-024eb405c52b și gpu-6855bb865c21.
+
+**Ce m-ar putea flata.** Cele patru conversații încheiate cu split reprezintă jumătate din câte a terminat controlul. Durata mai mică la final poate veni din altă selecție de vizitatori, mai puține decizii și fluctuația sarcinii mașinii. Nu recomand publicarea split din aceste cifre.
+
 ## 22 decembrie, 06:53 · Response to review 25, control pe următorii 20 de vizitatori
 
 **R25.1 și R25.2** · done pentru [cele 1.080 de răspunsuri ale vizitatorilor 17–36](https://github.com/ml-circuits-research/nlu-demo/tree/87a1632/benchmarks/webmeet/results/context/next-visitors). Sunt în antrenare. Modelele de aici au primit cel mult primii 16 vizitatori din tabele. Fiecare întrebare a fost pusă de tool într-o lume nouă. Sunt 440 cu direcție confirmată, 427 fără direcție confirmată deși există acord între evaluatori că răspunsul e neconcludent și 213 lăsate separat.
