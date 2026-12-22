@@ -18,7 +18,7 @@ function display(steps){
     for(let j=0;j<r.calls.length;j++)add('t'+(j+1))
     for(const w of r.observations){
       if(/^d[0-9]+$/.test(w.id))ids.set(w.id,'d'+(++produced))
-      else if(/^(?:fact|batch|answer)\.t[0-9]+(?:\.|$)/.test(w.id)){
+      else if(w.type==='knowledge.answer'||w.type==='knowledge.batch'||w.type==='knowledge.fact'){
         const parts=w.id.split('.')
         parts[1]=lookup(ids,parts[1])
         ids.set(w.id,parts.join('.'))

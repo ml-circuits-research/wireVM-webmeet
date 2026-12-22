@@ -701,3 +701,5 @@ wireVMTools/diagram/connection-contract.mjs,protocol,"[""kind"",""to"",""require
 wireVMTools/diagram/connection-contract.mjs,protocol,"[""tool.draw-connect"",""tool.call""]",Compiled SOP signature and edge effect from diagram/tools/extensions/connect.
 wireVMTools/diagram/connection-contract.mjs,protocol,"[""must"",""may"",""many"",""writes""]",Compiled SOP signature and edge effect from diagram/tools/extensions/connect.
 wireVMTools/diagram/connection-contract.mjs,protocol,"[""draw.revision"",""draw.edge"",""draw.result""]",Compiled SOP signature and edge effect from diagram/tools/extensions/connect.
+models/common/circuits.mjs,protocol,"[""verb"",""auxiliary"",""negation""]",Copy only a typed predicate and its grammatical polarity across an explicit ellipsis edge.
+models/common/circuits.mjs,protocol,"[""form"",""atom""]",Copy only a typed predicate and its grammatical polarity across an explicit ellipsis edge.
