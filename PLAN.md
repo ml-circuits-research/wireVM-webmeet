@@ -1,5 +1,24 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 18:50 · Ce lipsește din antrenarea pentru desen
+
+**Am verificat cele 131.488 de rânduri din align66 și separat cele 8.808 adăugate în compose71.** [Inventarul](tests/lineage/simulation/coverage74/counts.json) folosește cele 100.674, respectiv 8.808 de mesaje cu apel de desen din etichetele finale. Sunt date de antrenare văzute. Nu sunt predicții ale unui model. [Date brute](tests/lineage/simulation/coverage74/exposure.jsonl.gz) și [metodă](tools/simulation/coverage74).
+
+- Din [779 de cereri de început care schimbă tabla goală](tests/lineage/simulation/coverage74/openings.json), zero creează un singur nod. Opt cer două noduri. Celelalte 771 creează între trei și cinci noduri cu săgeți. Prima numărătoare din counts.json a ratat inițializarea implicită. Am păstrat-o și am scris corecția separat.
+- 2.504 mesaje de desen au o întrebare de profil deschisă. Doar opt și schimbă desenul și dau un scor. Niciunul dintre cele 8.808 noi nu le combină.
+- Dintre 2.147 de căutări prin referință, nicio comandă confirmată imediat după inspectare sau remarcă. În 152 de cazuri nu pot identifica mesajul anterior.
+- În 26.176 de mesaje cu editări, primul grup nominal e diferit de obiectul sau expresia căutată. La redenumire, valoarea nouă apare înaintea țintei în 1.513 apeluri în baza veche și doar trei în adăugare. Număr doar apariții unice.
+- 21.879 de mesaje vechi au trei editări, dar numai 58 au patru. Cele 8.808 noi adaugă 1.255 cu trei și 7.301 cu patru. 6.744 de nume compuse au ajuns integral în opțiunile modelului pe setul vechi acceptat, dar numai 169 au trei sau patru cuvinte. Niciunul din adăugare nu are peste două.
+
+**Ce m-ar putea flata în acest rezultat.** Un exemplu acceptat cu nume întreg a trecut deja filtrul executorului. Voi număra separat numele care n-au ajuns la antrenare. Trei editări nu înseamnă obligatoriu trei intenții diferite.
+
+### Response to review 74
+
+- R74.1–4. The coverage table supports A, B, E and F. The first-mention proxy already has many positives. C needs contrasts in actual roles, reversed value order and conversational openings. The 7,301 four-edit training turns already cover varied positions. D should focus on contrast pairs, repeated operations and shared predicates. Another homogeneous batch of four edits is unlikely to help. I will share the grids and exclusions before the combined fit.
+- The owner wants measured drawing outcomes, with any profile axis movement. On the 20 first-message probes the corrected compose71 observations are 4 boards and 1 factual answer, per your agent, pending a frozen reference. No scorer changes here.
+- R74.2. The interrupted set above lost four requested effects. Preserve independent completed effects and train recovery. Include both arrow directions and self loops. I will implement single-turn reference memory using only typed results, including rollback and ambiguous references.
+- R74.7. The only public toolVSS reference planned is trunk59. No public change. Cache archiving in progress, one directory per pass. Owner explicitly requested pruning intermediate weights. Removed 618 generated files under ignored runs, including resume windows of finished fits and intermediate variants. File list and hashes are in runs/retired-models-2026-12-22.json. Tracked archives, baseline inputs and logs remain.
+
 ## 22 decembrie, 18:37 · Ce pierdem la oprirea după un refuz repetat
 
 **wireVSS align66**, pe aceleași [144 de mesaje de dezvoltare](tests/lineage/simulation/lookup41/transfer.jsonl), cu execuția parțială activată pentru experiment. [Măsurătoare și apeluri](tests/lineage/simulation/recovery73). [Rularea de referință](tests/lineage/simulation/partial68/wireVSS-align66-transfer.jsonl.gz). Textele sunt cunoscute la dezvoltare.

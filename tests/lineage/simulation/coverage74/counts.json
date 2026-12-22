@@ -1,0 +1,507 @@
+{
+  "source": "22827665d0d8c22864f5bb06768f6e6d05b6277b9ea1cc904ff06a958fb03b87",
+  "base": {
+    "drawRows": 100674,
+    "editRows": 75282,
+    "questionOpen": 2504,
+    "openWithEdit": 1693,
+    "scoreWithDraw": 8,
+    "openWithScoreAndDrawing": 8,
+    "openWithScoreAndEdit": 8,
+    "closingAnswer": 0,
+    "reference": 2147,
+    "referenceAfter": {
+      "edit": 58,
+      "none": 1757,
+      "other": 180,
+      "unknown": 152
+    },
+    "editWithReferenceAfter": {
+      "edit": 58,
+      "none": 1388,
+      "other": 155,
+      "unknown": 146
+    },
+    "firstNominalAll": {
+      "different": 35476,
+      "noNominal": 59,
+      "noTarget": 3511,
+      "same": 61628
+    },
+    "firstNominal": {
+      "different": 26176,
+      "noNominal": 19,
+      "noTarget": 2342,
+      "same": 46745
+    },
+    "firstChangeOrder": {
+      "overlapOrRepeated": 2178,
+      "targetFirst": 29921,
+      "unavailable": 39786,
+      "valueFirst": 3397
+    },
+    "anyValueFirst": 5397,
+    "orderByOperation": {
+      "arrow": {
+        "unavailable": 20018
+      },
+      "at": {
+        "unavailable": 955
+      },
+      "background": {
+        "overlapOrRepeated": 1075,
+        "targetFirst": 9068,
+        "unavailable": 85,
+        "valueFirst": 1243
+      },
+      "clear": {
+        "unavailable": 96
+      },
+      "colour": {
+        "overlapOrRepeated": 734,
+        "targetFirst": 12755,
+        "unavailable": 418,
+        "valueFirst": 793
+      },
+      "delete": {
+        "unavailable": 12784
+      },
+      "font": {
+        "overlapOrRepeated": 9,
+        "targetFirst": 46,
+        "unavailable": 36,
+        "valueFirst": 26
+      },
+      "group": {
+        "overlapOrRepeated": 82,
+        "targetFirst": 207,
+        "unavailable": 235,
+        "valueFirst": 200
+      },
+      "label": {
+        "overlapOrRepeated": 30,
+        "targetFirst": 129,
+        "unavailable": 325,
+        "valueFirst": 90
+      },
+      "layout": {
+        "unavailable": 2154
+      },
+      "literal.endcap": {
+        "overlapOrRepeated": 4,
+        "targetFirst": 41,
+        "valueFirst": 3
+      },
+      "literal.routing": {
+        "targetFirst": 6,
+        "unavailable": 6
+      },
+      "literal.startcap": {
+        "overlapOrRepeated": 4,
+        "targetFirst": 40,
+        "valueFirst": 1
+      },
+      "move": {
+        "unavailable": 1158
+      },
+      "node": {
+        "overlapOrRepeated": 258,
+        "targetFirst": 72,
+        "unavailable": 5368,
+        "valueFirst": 35
+      },
+      "remove": {
+        "unavailable": 1776
+      },
+      "rename": {
+        "overlapOrRepeated": 440,
+        "targetFirst": 14429,
+        "unavailable": 162,
+        "valueFirst": 1513
+      },
+      "route": {
+        "targetFirst": 25,
+        "unavailable": 20,
+        "valueFirst": 16
+      },
+      "scale": {
+        "unavailable": 27344
+      },
+      "shape": {
+        "overlapOrRepeated": 441,
+        "targetFirst": 12564,
+        "unavailable": 419,
+        "valueFirst": 610
+      },
+      "size": {
+        "overlapOrRepeated": 920,
+        "targetFirst": 9489,
+        "unavailable": 12,
+        "valueFirst": 1034
+      },
+      "stretch": {
+        "unavailable": 840
+      },
+      "style": {
+        "overlapOrRepeated": 7,
+        "targetFirst": 79,
+        "unavailable": 11,
+        "valueFirst": 35
+      },
+      "tail": {
+        "overlapOrRepeated": 1,
+        "targetFirst": 16,
+        "unavailable": 110,
+        "valueFirst": 8
+      },
+      "tip": {
+        "targetFirst": 20,
+        "unavailable": 116,
+        "valueFirst": 11
+      }
+    },
+    "lengths": {
+      "0": 25392,
+      "1": 33302,
+      "2": 19272,
+      "3": 21879,
+      "4": 58,
+      "5": 173,
+      "6": 104,
+      "7": 247,
+      "8": 99,
+      "9": 148
+    },
+    "operations": {
+      "1": {
+        "rows": 33302,
+        "byPlace": [
+          {
+            "arrow": 6163,
+            "at": 521,
+            "background": 2422,
+            "clear": 88,
+            "colour": 2898,
+            "delete": 2362,
+            "font": 78,
+            "group": 400,
+            "label": 324,
+            "layout": 1173,
+            "literal.endcap": 48,
+            "literal.routing": 12,
+            "literal.startcap": 45,
+            "move": 705,
+            "node": 1400,
+            "remove": 888,
+            "rename": 4909,
+            "route": 37,
+            "scale": 4205,
+            "shape": 2487,
+            "size": 1431,
+            "stretch": 447,
+            "style": 83,
+            "tail": 89,
+            "tip": 87
+          }
+        ]
+      },
+      "2": {
+        "rows": 19272,
+        "byPlace": [
+          {
+            "arrow": 1817,
+            "at": 244,
+            "background": 1368,
+            "clear": 8,
+            "colour": 2113,
+            "delete": 1965,
+            "font": 25,
+            "group": 179,
+            "label": 132,
+            "layout": 180,
+            "move": 245,
+            "node": 443,
+            "remove": 473,
+            "rename": 2536,
+            "route": 18,
+            "scale": 4042,
+            "shape": 1854,
+            "size": 1348,
+            "stretch": 197,
+            "style": 26,
+            "tail": 26,
+            "tip": 33
+          },
+          {
+            "arrow": 2057,
+            "at": 190,
+            "background": 1506,
+            "colour": 2175,
+            "delete": 1411,
+            "font": 14,
+            "group": 145,
+            "label": 118,
+            "layout": 801,
+            "move": 208,
+            "node": 163,
+            "remove": 415,
+            "rename": 2205,
+            "route": 6,
+            "scale": 3828,
+            "shape": 2229,
+            "size": 1535,
+            "stretch": 196,
+            "style": 23,
+            "tail": 20,
+            "tip": 27
+          }
+        ]
+      },
+      "3": {
+        "rows": 21879,
+        "byPlace": [
+          {
+            "arrow": 2211,
+            "background": 1720,
+            "colour": 2522,
+            "delete": 2747,
+            "node": 363,
+            "rename": 2328,
+            "scale": 5327,
+            "shape": 2314,
+            "size": 2347
+          },
+          {
+            "arrow": 2694,
+            "background": 2125,
+            "colour": 2266,
+            "delete": 2134,
+            "rename": 2300,
+            "scale": 5100,
+            "shape": 2741,
+            "size": 2519
+          },
+          {
+            "arrow": 2866,
+            "background": 2330,
+            "colour": 2726,
+            "delete": 2165,
+            "rename": 2266,
+            "scale": 4842,
+            "shape": 2409,
+            "size": 2275
+          }
+        ]
+      },
+      "4": {
+        "rows": 58,
+        "byPlace": [
+          {
+            "node": 58
+          },
+          {
+            "arrow": 58
+          },
+          {
+            "node": 58
+          },
+          {
+            "arrow": 58
+          }
+        ]
+      }
+    },
+    "incompleteQueries": 0,
+    "named": 23001,
+    "nameLengths": {
+      "1": 16257,
+      "2": 6575,
+      "3": 85,
+      "4": 84
+    },
+    "multiwordNames": 6744,
+    "offeredMultiwordNames": 6744,
+    "multiwordRows": 6393,
+    "emptyFirst": 0,
+    "emptyFirstWithEdit": 0,
+    "emptyFirstOps": {}
+  },
+  "added": {
+    "drawRows": 8808,
+    "editRows": 8808,
+    "questionOpen": 0,
+    "openWithEdit": 0,
+    "scoreWithDraw": 0,
+    "openWithScoreAndDrawing": 0,
+    "openWithScoreAndEdit": 0,
+    "closingAnswer": 0,
+    "reference": 0,
+    "referenceAfter": {},
+    "editWithReferenceAfter": {},
+    "firstNominalAll": {
+      "different": 2510,
+      "noTarget": 22,
+      "same": 6276
+    },
+    "firstNominal": {
+      "different": 2510,
+      "noTarget": 22,
+      "same": 6276
+    },
+    "firstChangeOrder": {
+      "overlapOrRepeated": 157,
+      "targetFirst": 5635,
+      "unavailable": 2952,
+      "valueFirst": 64
+    },
+    "anyValueFirst": 151,
+    "orderByOperation": {
+      "arrow": {
+        "unavailable": 5543
+      },
+      "colour": {
+        "overlapOrRepeated": 182,
+        "targetFirst": 5310,
+        "valueFirst": 93
+      },
+      "node": {
+        "unavailable": 5606
+      },
+      "rename": {
+        "overlapOrRepeated": 1,
+        "targetFirst": 5649,
+        "valueFirst": 3
+      },
+      "shape": {
+        "overlapOrRepeated": 144,
+        "targetFirst": 5313,
+        "valueFirst": 96
+      },
+      "size": {
+        "overlapOrRepeated": 295,
+        "targetFirst": 5194,
+        "valueFirst": 8
+      }
+    },
+    "lengths": {
+      "1": 36,
+      "2": 216,
+      "3": 1255,
+      "4": 7301
+    },
+    "operations": {
+      "1": {
+        "rows": 36,
+        "byPlace": [
+          {
+            "arrow": 6,
+            "colour": 6,
+            "node": 6,
+            "rename": 6,
+            "shape": 6,
+            "size": 6
+          }
+        ]
+      },
+      "2": {
+        "rows": 216,
+        "byPlace": [
+          {
+            "arrow": 36,
+            "colour": 36,
+            "node": 36,
+            "rename": 36,
+            "shape": 36,
+            "size": 36
+          },
+          {
+            "arrow": 36,
+            "colour": 36,
+            "node": 36,
+            "rename": 36,
+            "shape": 36,
+            "size": 36
+          }
+        ]
+      },
+      "3": {
+        "rows": 1255,
+        "byPlace": [
+          {
+            "arrow": 215,
+            "colour": 208,
+            "node": 209,
+            "rename": 212,
+            "shape": 203,
+            "size": 208
+          },
+          {
+            "arrow": 209,
+            "colour": 210,
+            "node": 211,
+            "rename": 209,
+            "shape": 205,
+            "size": 211
+          },
+          {
+            "arrow": 202,
+            "colour": 216,
+            "node": 212,
+            "rename": 212,
+            "shape": 207,
+            "size": 206
+          }
+        ]
+      },
+      "4": {
+        "rows": 7301,
+        "byPlace": [
+          {
+            "arrow": 1217,
+            "colour": 1201,
+            "node": 1227,
+            "rename": 1238,
+            "shape": 1217,
+            "size": 1201
+          },
+          {
+            "arrow": 1206,
+            "colour": 1235,
+            "node": 1214,
+            "rename": 1232,
+            "shape": 1222,
+            "size": 1192
+          },
+          {
+            "arrow": 1208,
+            "colour": 1218,
+            "node": 1222,
+            "rename": 1250,
+            "shape": 1213,
+            "size": 1190
+          },
+          {
+            "arrow": 1208,
+            "colour": 1219,
+            "node": 1233,
+            "rename": 1222,
+            "shape": 1208,
+            "size": 1211
+          }
+        ]
+      }
+    },
+    "incompleteQueries": 0,
+    "named": 11259,
+    "nameLengths": {
+      "1": 7535,
+      "2": 3724
+    },
+    "multiwordNames": 3724,
+    "offeredMultiwordNames": 3724,
+    "multiwordRows": 3080,
+    "emptyFirst": 0,
+    "emptyFirstWithEdit": 0,
+    "emptyFirstOps": {}
+  }
+}
