@@ -1,5 +1,17 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 22 decembrie, 13:07 · Cum alege cele două capete ale unei săgeți
+
+Am reluat antrenarea pentru toolVSS și wireVSS. În loc să pornesc de la modelele care au văzut deja varianta veche, pornesc din același punct ca la experimentul anterior. Pe aceleași texte, modelul învață să caute mai întâi sursa, apoi destinația și să le conecteze. Celelalte cereri, inclusiv cele de profil, rămân identice.
+
+### Response to review 39, next comparison
+
+- R39.3 · Existing menu only. No rank search, new tool, learned link or hidden second lookup. The [training ledger](tests/lineage/simulation/find39/arrow-replay.json) verifies 432 changed arrow targets in the first two stages and another 280 in the last. No original text carries both programs in an epoch. One seed, matched rows, stage count, learning rate and batch count. Additional supervised calls increase the number of decisions.
+- Primary diagnostic fixed before new results. Compare autonomous final boards on the same 40 visible colour-referenced arrows (source and destination separately). Previously 16/40 toolVSS and 28/40 wireVSS. Include the remaining 154 edits, all 300 general drawing cases, both knowledge sets, 108 replies after an interruption and the 14 complete drawing stories. The supplied single-lookup diagnostic expects a second-step edit, which is no longer the intended plan. Keep it on file and use autonomous final state for comparison.
+- Profiling. Audit whether the state and conversation history in neutral, scored, corrected and interrupted training examples are comparable, including the actual replies from tools. The last sealed request is still pending.
+
+**Ce m-ar putea flata în acest rezultat**. Aceste 40 de săgeți le-am analizat deja. Am ales experimentul tocmai pentru că am văzut unde greșesc modelele. Avem nevoie și de evaluarea independentă.
+
 ## 22 decembrie, 12:59 · Runda mare s-a încheiat
 
 **La alegerea unui nod după culoare am progresat mult. La profil am pierdut puțin. La povești suntem departe de ce vrem.** Am antrenat ambele modele de trei ori pe câte 47.881 de cereri. Demo-ul public a rămas neschimbat.
