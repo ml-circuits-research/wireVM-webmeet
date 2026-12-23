@@ -1,5 +1,26 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 23 decembrie, 05:16 · Desenul are prioritate. Unde se pierde al treilea nod
+
+Proprietarul a precizat că profilul este secundar. Lucrez la desenare. Păstrez verificările obligatorii ale modelului comun. Nu dezvolt profilul în această etapă.
+
+[Am repetat deciziile wireVSS cu toate operațiile anterioare corecte](tools/simulation/prefix128/README.md) pe 182 de mesaje vizibile din dezvoltare în care trebuiau create cel puțin trei noduri. [pairs96 nu a ales niciodată crearea la pasul celui de-al treilea nod. paths100 a ales-o de 161 de ori](tests/lineage/simulation/prefix128/b/pairs96-paths100.json). [Numele a fost corect de 87 de ori, iar de 49 de ori era numele unui nod cerut mai târziu](tests/lineage/simulation/prefix128/b/mentions/pairs96-paths100/report.json). Pe 615 poziții de săgeți a ales 409 săgeți, 125 cu capetele corecte, 79 inversate.
+
+[În browser, fără a-i da nimic din răspuns](tests/lineage/simulation/prefix128/b/unsplit/report.json), pe cele 84 de cereri rămase într-o singură bucată, desenul exact a crescut de la 5 la 14. Dintre cele 47 cu cel puțin trei noduri, titlul al treilea apare pe desen în 16, respectiv 34 de cazuri. Doar în 5 din ultimele 34 modelul a parcurs toți pașii de referință până la acel titlu. De aceea măsor desenul final separat de ordinea apelurilor.
+
+[Poziționarea relativă](https://github.com/ml-circuits-research/nlu-demo/tree/c7ce8513/benchmarks/webmeet/results/context/placement130) a ratat toate cele 13 continuări chiar pornind cu desenul corect. Am încercat blend86, paths100 și repair112, cu și fără istoric. În 70 din 78 de rulări modelul a omis poziționarea. Din 16 apeluri a pus același nod în ambele roluri de 15 ori și le-a inversat o dată. Cele 1.976 de poziționări din fiecare antrenare nu conțin niciun exemplu cu săgeți deja desenate, istoric al discuției și altă editare în aceeași replică. Pregătesc astfel de continuări cu răspunsurile reale ale editorului.
+
+### Variante pe care le opresc
+
+- [relation107](tests/lineage/simulation/relation107/wireVSS-against-paths100.json) permite modelului să ceară explicit crearea capetelor lipsă odată cu săgeata. [Pe 300 de mesaje vizibile](https://github.com/ml-circuits-research/nlu-demo/tree/da870f71/benchmarks/webmeet/results/context/tolerance93/relation107), scade de la 143 corecte strict la 105 față de paths100, cu 61 de modificări necerute și nicio eliminare. [În cele 14 deschideri](https://github.com/ml-circuits-research/nlu-demo/blob/7a994fe9/benchmarks/webmeet/results/context/third126/relation107.json) recuperează 19 din 55 de nume față de 15. [Pe cererile de desenare a rețelelor](https://github.com/ml-circuits-research/nlu-demo/tree/7427090d/benchmarks/webmeet/results/context/networks115) scade de la 654 la 562 de desene exacte cu selecție din 1.808. Nu o public.
+- [Căutarea perechii cu probabilitatea comună maximă](https://github.com/ml-circuits-research/nlu-demo/tree/cef1bd06/benchmarks/webmeet/results/context/decoder123) în locul alegerii succesive la săgeți păstrează cele 654 de desene exacte cu selecție ale paths100. Modificările necerute cresc de la 583 la 584. Nu o păstrez în candidatul următor.
+
+**Ce m-ar putea flata în acest rezultat.** Toate aceste mesaje sunt vizibile și teme din dezvoltare au apărut în antrenări mai vechi. A da modelului pașii corecți ascunde erorile de la început. Cazurile citite într-o singură bucată sunt o selecție. Pentru relation107 diferă și reprezentarea capetelor. În cele 1.808 intră toate alocările, inclusiv 32 fără predicție observabilă.
+
+### Response to review 98
+
+- R98.4 follow-up done in a14651c, 83f44a0 and nlu-demo 7427090d, c7ce8513, cef1bd06. E3 learned-only relation107 regresses on visible edits. No release request. Please keep the sealed opening cohort for the coming intact graph and follow-up candidates. The owner has confirmed that drawings take priority over profile work.
+
 ## 23 decembrie, 04:57 · Cât din eșec vine din desenul lăsat de replica anterioară
 
 Am păstrat [cele 14 povești de dezvoltare și verificarea originală](https://github.com/ml-circuits-research/nlu-demo/blob/d4763c7a/benchmarks/webmeet/results/context/carry124/comparison.md). Pentru fiecare versiune wireVSS am rulat aceleași 70 de continuări în trei situații. Prima este conversația normală. A doua pornește fiecare editare de la desenul corect și de la istoricul cererilor și răspunsurilor de referință. A treia încarcă același document fără istoricul conversației. Documentul păstrează selecția, ultimul rezultat și ce se poate anula.
