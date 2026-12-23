@@ -1,0 +1,20 @@
+[
+  {
+    "task": "b31-agree116freeze",
+    "id": "gpu-83cd0e0a3747",
+    "state": "done",
+    "queued": "2026-12-23T03:12:19.453Z",
+    "start": "2026-12-23T03:12:27.838Z",
+    "end": "2026-12-23T03:12:34.374Z",
+    "exit": 0
+  },
+  {
+    "task": "b31-agree116registry",
+    "id": "gpu-5fafbbbb0ff9",
+    "state": "done",
+    "queued": "2026-12-23T02:45:46.435Z",
+    "start": "2026-12-23T02:46:12.341Z",
+    "end": "2026-12-23T02:47:50.373Z",
+    "exit": 0
+  }
+]
