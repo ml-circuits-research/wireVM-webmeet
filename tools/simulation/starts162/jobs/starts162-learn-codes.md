@@ -1,6 +1,6 @@
 # starts162-learn-codes
 
-One measurement of what the policy learns from drawing rows, with word codes discovered from use. See memorise.py. Keeps no weights.
+One measurement of what the policy learns from drawing rows, with word codes discovered from use. See memorise.py.
 
 ## parameters
 ```json

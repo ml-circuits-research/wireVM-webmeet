@@ -107,7 +107,8 @@ async function example(frame,labels,key,others=[]){
   const base={say,parent:'starts162-'+frame.id,writer:'opus',split:'train',kind:frame.kind}
   const before=start(initial([...frame.board.map(k=>labels[k]),...others].map(x=>[x,'grey'])))
   const id='starts162-'+frame.id+'-'+key,rows=[]
-  try{rows.push((await lesson(before,read,goal,{...base,id:id+'-w',history:[]})).row);tally('whole')}
+  const idle=g=>!g.nodes.length&&!g.edges.length
+  try{rows.push((await (idle(goal)?perform(before,read,[],{...base,id:id+'-w',history:[]}):lesson(before,read,goal,{...base,id:id+'-w',history:[]}))).row);tally('whole')}
   catch(e){if(!(e instanceof Skip))throw e;tally('whole: '+e.message);return rows}
   const parts=project([sentences(read.syntax,read.sourceOrder)[0]]).parts
   if(parts.length<2)return rows
@@ -133,7 +134,8 @@ async function example(frame,labels,key,others=[]){
     let state=before
     const history=[],made=[]
     for(const [i,p] of parts.entries()){
-      if(!goals[i].nodes.length&&!goals[i].edges.length){need(i,'opening part without a task');tally('part without a task');break}
+      // A part left without a task by the cut is not a remark: "Make me a box" before "and label it Foundry".
+      if(idle(goals[i])){need(i,'opening part without a task');tally('part without a task');break}
       const input={syntax:p.map(u=>u.map(serialize).join('\n')).join(' || '),sourceOrder:p.length>1?p.map(u=>u.sourceOrder):p[0].sourceOrder}
       const same=x=>digest([request(active,state,x).enc.features])
       assert.equal(same(sentences(input.syntax,input.sourceOrder)),same(p),'part encoding differs from the chat')
@@ -150,6 +152,7 @@ async function example(frame,labels,key,others=[]){
 }
 
 // Conversations: several messages, drawing and editing together.
+const remark={type:'tool.dialog-reply',args:{choice:'speech.ack',source:'user'}}
 const pointing=['it','that','that one','this','this one','both','them','that box','the last one']
 async function act(state,input,ops,row,mode){
   const {syntax,sourceOrder}=input
@@ -200,6 +203,8 @@ async function act(state,input,ops,row,mode){
       }
     }
   }
+  // Nothing is asked: the answer of the earlier batches to a remark, and the drawing stays as it is.
+  if(!ops.length)calls.push(remark)
   const expectedStart=digest([tx.enc.features,tx.enc.handles]),targets=[]
   let i=0
   const r=await tx.predict({begin:()=>enc=>{const call=calls[i++]??null;targets.push(wireTarget(active.lib.config,enc,call));return call}})
@@ -241,7 +246,7 @@ async function conversation(frame,labels,key,others){
     const raw=turn.map(s=>fill(s.text)).join(''),say=raw[0].toUpperCase()===raw[0]||key%4===0?raw:raw[0].toUpperCase()+raw.slice(1)
     const op=o=>o.map((x,i)=>i&&/^[A-H]$/.test(x)?labels[x]:x)
     const ops=turn.flatMap(s=>s.do.map(op))
-    if(!ops.length){tally('message without a task');return rows}
+    if(!ops.length)tally('message without a task')
     let read
     try{read=await aligned(say)}catch{tally('unread');return rows}
     const own={...base,say,kind:'talk-'+frame.kind}
@@ -258,12 +263,13 @@ async function conversation(frame,labels,key,others){
     try{
       const placed=positions(say,parts.map(p=>p.flatMap(u=>u.sourceOrder))),where=placed.flat()
       const part=i=>{let u=0;while(u+1<placed.length&&i>=placed[u+1][0])u++;return u}
-      const goals=parts.map(()=>[])
+      const goals=parts.map(()=>[]),asked=new Set()
       let from=0
       for(const s of turn){
         const a=from,b=a+fill(s.text).length
         from=b
         const touched=[...new Set(where.filter(i=>i>=a&&i<b).map(part))]
+        if(s.do.length)for(const u of touched)asked.add(u)
         for(const o of s.do.map(op)){
           const i=o[0]==='node'?low(say.slice(a,b)).indexOf(low(o[1])):-1
           if(i<0)need(touched.length===1,'a clause is cut')
@@ -273,7 +279,9 @@ async function conversation(frame,labels,key,others){
       let now=state
       const past=structuredClone(history),made=[]
       for(const [i,p] of parts.entries()){
-        need(goals[i].length,'part without a task')
+        // Taught as a remark only where the writer marked the text as asking for nothing.
+        need(goals[i].length||!asked.has(i),'part without a task')
+        if(!goals[i].length)tally('remark part')
         const input={syntax:p.map(u=>u.map(serialize).join('\n')).join(' || '),sourceOrder:p.length>1?p.map(u=>u.sourceOrder):p[0].sourceOrder}
         const same=x=>digest([request(active,now,x).enc.features])
         assert.equal(same(sentences(input.syntax,input.sourceOrder)),same(p),'part encoding differs from the chat')
@@ -297,7 +305,7 @@ async function conversation(frame,labels,key,others){
 if(existsSync(out))throw Error('Output exists')
 let n=0
 for(const [f,frame] of frames.entries()){
-  if(f%+lanes!==+lane||frame.kind==='none')continue
+  if(f%+lanes!==+lane)continue
   for(let k=0;k<+copies;k++){
     const r=rng('starts162/'+frame.id+'/'+k)
     const talk=!!frame.turns,shown=talk?frame:onBoard(frame,k,r),pool=[]

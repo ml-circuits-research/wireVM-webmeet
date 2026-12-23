@@ -1,6 +1,6 @@
 # starts162-learn
 
-One measurement of what the policy learns from drawing rows. See memorise.py. Keeps no weights.
+One measurement of what the policy learns from drawing rows. See memorise.py.
 
 ## parameters
 ```json
