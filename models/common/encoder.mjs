@@ -54,48 +54,10 @@ export function bundle(pairs,dim,cache=new Map()){
   return vector
 }
 
-// Optional. config.words is the set of structure words that belongs to the model: words that come back in many
-// training requests. Any other word is an accident of one sentence, usually a name, and its code would add
-// noise to the fixed vector of the wire. Such a word is encoded as a numbered placeholder: the first one met is
-// 1, words that follow each other in one wire are one name and share a number, and a word keeps its number
-// wherever it comes back, in the request, on the board and in later results. Only the code changes. The wire
-// keeps its text, so a tool reads the real name from the wire the policy points at.
-const word=/[A-Za-z0-9]+(?:[-'’][A-Za-z0-9]+)*/g
-const most=32
-const worded=(type,key,kind)=>kind==='str'&&(type.startsWith('syntax.')||type==='vm.value'&&key==='text'||
-  (type==='draw.node'||type==='draw.view')&&key==='label')
-export function placeholders(words){
-  const number=new Map()
-  let last=0
-  function scan(rows){
-    for(const {type,slots} of rows){
-      let run=null
-      for(const [key,kind,value] of slots){
-        if(!worded(type,key,kind)){run=null;continue}
-        const text=String(value)
-        let end=0
-        for(const m of text.matchAll(word)){
-          const k=m[0].toLowerCase()
-          if(text.slice(end,m.index).trim()||words.has(k))run=null
-          end=m.index+m[0].length
-          if(words.has(k))continue
-          if(number.has(k))run=number.get(k)
-          else{
-            if(run===null)run=Math.min(++last,most)
-            number.set(k,run)
-          }
-        }
-      }
-    }
-  }
-  const write=text=>text.replace(word,w=>words.has(w.toLowerCase())?w:'P'+(number.get(w.toLowerCase())??most))
-  return {scan,write,worded}
-}
-
 // Addresses are local indices, never the spelling of an ID. Reserve the current
 // group first so that references can point forwards inside a circuit. Later
 // calls can only append features, never revise an earlier decision.
-function memory({bins,classes},names){
+function memory({bins,classes}){
   const pair=hasher(bins)
   const handles=[],types=[],features=[],address=new Map()
   function reserve(rows){
@@ -111,7 +73,7 @@ function memory({bins,classes},names){
       types.push(Math.max(0,classes.indexOf(type)))
       const f=[pair('type',type),pair('source',origin),pair('address',String(address.get(id)))]
       const seen=new Map()
-      for(const [key,kind,value] of slots){
+      for(const [key,kind,value,code] of slots){
         const ordinal=seen.get(key)??0
         seen.set(key,ordinal+1)
         const role=JSON.stringify([type,key,kind,ordinal])
@@ -122,7 +84,8 @@ function memory({bins,classes},names){
         }else{
           // Literal identity is shared across all keys, types and origins.
           // The bound contribution retains type, slot, kind and occurrence.
-          const text=names?.worded(type,key,kind)?names.write(String(value)):String(value)
+          // A caller may supply the text to encode in place of a literal. The wire keeps its own value.
+          const text=String(code??value)
           f.push(pair(role,text),pair('value',text))
         }
       }
@@ -143,14 +106,8 @@ export function constantFeatures(config){
   return m.features
 }
 
-export function encodeCircuit(config,state,inputs,current=inputs){
-  // The current request is numbered first, so a taught wording has the same numbers whatever the history
-  // and the board hold.
-  const names=config.words?placeholders(config.words):null
-  names?.scan(current)
-  names?.scan(inputs)
-  names?.scan(state)
-  const m=memory(config,names)
+export function encodeCircuit(config,state,inputs){
+  const m=memory(config)
   // Public wires are encoded once by constantFeatures. Reserve their addresses
   // for references without copying the full catalog into every request.
   m.reserve(config.public)
@@ -160,7 +117,6 @@ export function encodeCircuit(config,state,inputs,current=inputs){
   m.append(inputs,'input')
   m.decision()
   return {worldCount,handles:m.handles,types:m.types,features:m.features,add(events){
-    names?.scan(events)
     m.append(events,'execution')
     m.decision()
   }}

@@ -3,6 +3,7 @@ import {sourceValues} from './source-order.mjs'
 import stateSchema from './state-profile.mjs'
 // A wire has an id, a type, and ordered slots of the form [key, str|atom|ref, value].
 import {encodeCircuit} from '../../models/common/encoder.mjs'
+import {numbered} from '../../models/common/placeholders.mjs'
 export const str=(k,v)=>[k,'str',v],ref=(k,v)=>[k,'ref',v],atom=(k,v)=>[k,'atom',String(v)]
 export const wire=(id,type,...slots)=>({id,type,slots})
 export const get=(w,k,d='')=>w.slots.find(s=>s[0]===k)?.[2]??d
@@ -172,11 +173,11 @@ export function perception(config,sentences,index){
 }
 
 // The application boundary constrains the origin of inputs. The encoder itself
-// receives no type-specific rules, raw question or answer. Its only word list is the
-// optional set of structure words that is part of a model: see placeholders in encoder.mjs.
+// receives no dictionary, type-specific rules, raw question or answer. A model may come
+// with a set of structure words: then the other words are numbered here, before the encoder.
 export function represent(config,state,inputs){
   if(state.some(w=>!stateSchema.scopes.document.includes(w.type)&&w.type!=='draw.history'&&!stateSchema.scopes.memory.includes(w.type)))
     throw Error('Expected only board and world observations')
-  const {bins,classes,public:catalog,words}=config
-  return encodeCircuit({bins,classes,public:catalog,words},state,inputs)
+  const {bins,classes,public:catalog,words}=config,base={bins,classes,public:catalog}
+  return words?numbered(words,(s,i)=>encodeCircuit(base,s,i),state,inputs):encodeCircuit(base,state,inputs)
 }

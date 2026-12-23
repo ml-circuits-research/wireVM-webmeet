@@ -4,6 +4,7 @@ import {wire,turn,reading,ref,get} from '../../wireVMTools/common/wires.mjs'
 import {activeMemory} from '../../wireVMTools/common/state.mjs'
 import {evidence} from '../../wireVMTools/common/inference.mjs'
 import {encodeCircuit} from './encoder.mjs'
+import {numbered} from './placeholders.mjs'
 import {presentedReply} from './committed-replies.mjs'
 
 export const conditions={
@@ -48,7 +49,8 @@ export function exchangeProjection(active,condition,readReply){
       const input=[...base.markers,...before,...extra,...now]
       // Keep address positions to make every supervised pointer reachable.
       // Domain types are available only to the legal argument mask.
-      const enc=encodeCircuit(config,view.world?world:blank,input,now)
+      const enc=config.words?numbered(config.words,(s,i)=>encodeCircuit(config,s,i),view.world?world:blank,input,now)
+        :encodeCircuit(config,view.world?world:blank,input)
       if(!view.world)world.forEach((w,i)=>{enc.types[config.public.length+i]=Math.max(0,config.classes.indexOf(w.type))})
       enc.context={condition,world:world.length,history:before.length,
         turns:before.filter(w=>w.type==='channel.turn').map(w=>get(w,'speaker'))}
