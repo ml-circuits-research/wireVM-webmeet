@@ -25,7 +25,24 @@ export function envelope(raw){
     if(key)token(',')
     token('{');token('"key"');token(':');token(String(key));token(',');token('"say"');skip()
     // Only at the verified separator immediately after a complete "say" key.
-    if(raw.startsWith('>":',i)){
+    if(raw.startsWith('>',i)&&!raw.startsWith('>"',i)){
+      // One opening delimiter and an inert, literal trailing annotation.
+      // Reject any payload to which that annotation could apply. Never
+      // evaluate a writer expression or include it in a training message.
+      const start=i+1,suffix='".replace(">","")'
+      const end=raw.indexOf(suffix,start)
+      assert(end>start&&raw[end+suffix.length]==='}')
+      const body=raw.slice(start,end)
+      assert(!body.includes('>')&&!body.includes('"')&&!body.includes('\\')&&body.trim())
+      assert.equal(JSON.parse('"'+body+'"'),body)
+      patches.push({index:i,offset:offset(i),from:'>',to:':"'})
+      patches.push({index:end+1,offset:offset(end+1),from:suffix.slice(1),to:''})
+      items.push({key,say:body})
+      literals.push({key,offset:offset(start),bytes:Buffer.byteLength(body),sha256:checksum(body),bare:true})
+      i=end+suffix.length
+      token('}')
+      continue
+    }else if(raw.startsWith('>":',i)){
       patches.push({index:i,offset:offset(i),from:'>"',to:''})
       i+=2
       token(':')
@@ -57,10 +74,10 @@ export function envelope(raw){
   }
   assert.deepEqual(JSON.parse(fixed),{messages:items})
   const source=Buffer.from(raw)
-  for(const {key,offset:start,bytes,sha256} of literals){
+  for(const {key,offset:start,bytes,sha256,bare} of literals){
     const literal=source.subarray(start,start+bytes)
     assert.equal(checksum(literal),sha256)
-    assert.equal(JSON.parse(literal),items[key].say)
+    assert.equal(bare?literal.toString():JSON.parse(literal),items[key].say)
     assert(patches.every(p=>p.offset+p.from.length<=start||p.offset>=start+bytes))
   }
   let restored=fixed
