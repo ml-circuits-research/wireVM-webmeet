@@ -7,4 +7,5 @@ bash $D/evaluate.sh $1 $CASES/taught-phrasings.jsonl $2-taught > $2-taught.txt 2
 bash $D/evaluate.sh $1 edits $2-modifying > $2-modifying.txt 2>&1 &
 wait
 bash $D/evaluate.sh $1 $CASES/graph-requests.jsonl $2-drawing > $2-drawing.txt 2>&1
-for x in taught modifying drawing; do echo "$x: $(grep -h "^ALL\|failed" $2-$x.txt | tr -s ' ' | cut -d' ' -f1-3)"; done; grep "blank-graph" $2-drawing.txt | tr -s ' ' | cut -d' ' -f1-3
+[ ! -e $CASES/references.jsonl ] || bash $D/evaluate.sh $1 $CASES/references.jsonl $2-references > $2-references.txt 2>&1
+for x in taught modifying drawing references; do [ -e $2-$x.txt ] || continue; echo "$x: $(grep -h "^ALL\|failed" $2-$x.txt | tr -s ' ' | cut -d' ' -f1-3)"; done; grep "blank-graph" $2-drawing.txt | tr -s ' ' | cut -d' ' -f1-3
