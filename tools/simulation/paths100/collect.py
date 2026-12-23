@@ -144,7 +144,7 @@ def submissions(parts):
     # an otherwise empty packet. Keep raw packet identity and counts intact.
     recoveries = {r['part']: r for r in restored if (derived / f"part-{r['part']}.json").exists()}
     if recoveries:
-        raw = subprocess.check_output(['node', here / 'repair.mjs', *map(str, recoveries)], cwd=root,
+        raw = subprocess.check_output(['node', here / 'repair2.mjs', *map(str, recoveries)], cwd=root,
                                       env={**os.environ, 'SOP_LLM_DATASET': str(root.parent / 'sop-llm-dataset')})
         for i, proof in zip(recoveries, map(json.loads, raw.splitlines()), strict=True):
             author = recoveries[i]
@@ -192,7 +192,10 @@ def records(stream, restored, headers, reader):
         assert all(header[k] == v for k, v in author.items() if k != 'items')
         if path_root == derived:
             assert len(header['recovery']['literals']) == 100
-            assert set(header['extraTools']) == {'tools/simulation/paths100/' + k for k in ('repair.mjs', 'recover.mjs')}
+            version = header['recovery']['method']
+            names = {'paths100-json-envelope-v1': ('repair', 'recover'),
+                     'paths100-json-envelope-v2': ('repair', 'repair2', 'recover2')}[version]
+            assert set(header['extraTools']) == {'tools/simulation/paths100/' + k + '.mjs' for k in names}
             verify_files(root, header['extraTools'])
         if tools is None:
             tools = header['tools']
@@ -245,7 +248,7 @@ def install(staging, relative, check):
     return tokens
 
 
-def collect(check=False, probe=None):
+def collect(check=False, probe=None, probe_tag='verified'):
     pins = implementation()
     base = read(control)
     eligible, prior, assigned, registry = metadata()
@@ -255,7 +258,8 @@ def collect(check=False, probe=None):
         restored = submissions(range(100))
     else:
         assert 0 <= probe < 100
-        tag = f'{stage}/probe-{probe}'
+        assert probe_tag.isalnum()
+        tag = f'{stage}/probe-{probe}-{probe_tag}-sources'
         groups, destination = lanes, runs / tag / 'probe.json'
         stream = iter([p for i, p in enumerate(stream) if i//100 == probe])
         assigned = assigned[probe*100:(probe+1)*100]

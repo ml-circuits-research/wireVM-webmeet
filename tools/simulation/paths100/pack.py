@@ -125,9 +125,9 @@ def inspect(scene, path, menu, lock, spec, slug=None):
 
 
 def probe(part, menu, tag):
-    record, lock = collect(probe=part)
-    location = work / f'probe-{part}'
     assert tag.isalnum()
+    record, lock = collect(probe=part, probe_tag=tag)
+    location = work / f'probe-{part}-{tag}-sources'
     output = work / f'probe-{part}-{tag}'
     output.mkdir()
     proof = dict(source=digest(location / 'probe.json'), implementation=pins(), lanes={})

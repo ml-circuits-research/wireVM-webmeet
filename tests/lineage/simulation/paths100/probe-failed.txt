@@ -1,0 +1,51 @@
+paths100/probe-0 {'development': Counter({'gaps': 279, 'pieceRows': 33, 'withHistory': 25, 'requests': 19, 'whole': 19, 'cuts': 19, 'pieces': 18, 'boundaries': 16}), 'train': Counter({'gaps': 1146, 'pieceRows': 118, 'requests': 81, 'withHistory': 80, 'whole': 79, 'pieces': 78, 'boundaries': 74, 'cuts': 69})} public hits 0 quarantined families 0 34ace2ca5b76197e3098da9cb94cad976fd907fca90f269e531c4465dc9a0cc2
+Replayed 1 1 362
+Replayed 17 17 2504
+Replayed 33 33 3786
+Replayed 49 49 4724
+Replayed 65 65 5734
+{'input': 'input4', 'accepted': 'e105a1f5ed012dbba94637ff09299fd3f6a805d2b383cf742e6b14123f9d3b5a', 'overlap': 'bd69f526eb59fd8f8a64a903c58c19300ed236b3cd7bdfb6b0cf6f48ececdbe8', 'trace': 'a00b9e0b272fac5fce700eb095916b5521668128455768c3dbeb8791312a8028', 'encoder': 'c69a3b727855bdb5ff291d0ba7f43c2e0e4ec4ad9cd2e233b172045811c095bb', 'rows': 79, 'parents': 79, 'withHistory': 0, 'writer': {'claude-opus-5-5': 79}, 'excluded': Counter(), 'rowsWithContrasts': 0, 'arguments': 0, 'fixedCompetitor': 0, 'competitors': 0, 'decisions': 475}
+Probe verified 0 whole Counter({'tool.draw-find': 154, 'tool.draw-arrow': 132, 'STOP': 79, 'tool.draw-node': 79, 'tool.dialog-reply': 17, 'tool.draw-set': 14}) history 0
+Replayed 1 1 337
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert(past.reply === result.presentation.text || past.reply === result.response)
+
+    at prepare (file://wireVM-webmeet/tools/simulation/fit31/encode.mjs:122:5)
+    at async file://wireVM-webmeet/tools/simulation/fit31/encode.mjs:218:22 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.23.2
+Traceback (most recent call last):
+  File "wireVM-webmeet/tools/simulation/paths100/pack.py", line 248, in <module>
+    main()
+  File "wireVM-webmeet/tools/simulation/paths100/pack.py", line 237, in main
+    return probe(args.part, menu)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "wireVM-webmeet/tools/simulation/paths100/pack.py", line 127, in probe
+    encode(scene, path, local)
+  File "wireVM-webmeet/tools/simulation/clauses99/pack.py", line 160, in encode
+    prepare('input4', scene, path, joint=True)
+  File "wireVM-webmeet/tools/simulation/fit31/prepare.py", line 39, in prepare
+    arrays = pack(child, header, rows, memory=memory, retain_atoms=True)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "wireVM-webmeet/tools/context/fit.py", line 39, in pack
+    data=request(child,group)
+         ^^^^^^^^^^^^^^^^^^^^
+  File "wireVM-webmeet/models/common/training/batches.py", line 24, in request
+    return read(child)
+           ^^^^^^^^^^^
+  File "wireVM-webmeet/models/common/training/batches.py", line 17, in read
+    if not line:raise RuntimeError('The JS replay worker failed')
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: The JS replay worker failed
