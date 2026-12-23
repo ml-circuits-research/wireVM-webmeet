@@ -57,13 +57,10 @@ test('a model is run by its version of execution and by nothing else',()=>{
   assert.notEqual(one.project,two.project)
   assert.throws(()=>execution(9),/Unknown execution version/)
 })
-test('a word of a label that is on the drawing is a name whatever the list says',()=>{
-  const list=new Set(['connect','to','box','office','mill'])
-  const drawing=[{id:'obj1',type:'draw.node',slots:[['label','str','Box Office']]}]
-  const free=placeholders(list),bound=placeholders(list,drawing)
-  assert.equal(free.write('Connect Mill to Box Office'),'Connect Mill to Box Office')
-  bound.scan([{type:'syntax.nominal',slots:[['head','str','Mill']]},{type:'syntax.nominal',slots:[['dependent','str','Box'],['head','str','Office']]}])
-  assert.equal(bound.write('Connect Mill to Box Office'),'Connect Mill to P1 P1')
-  const three=execution(3)
-  assert(three.labelWords&&three.words.size>execution(2).words.size&&three.host.reuseNodes)
+test('version 4 hides the content of the drawing and keeps the register of the conversation',()=>{
+  const two=execution(2),four=execution(4)
+  assert.equal(two.host.inputView.world,'rest')
+  assert.equal(four.host.inputView.world,'register')
+  assert.equal(four.words.size,two.words.size)
+  assert.deepEqual({...four.host,inputView:null},{...two.host,inputView:null})
 })

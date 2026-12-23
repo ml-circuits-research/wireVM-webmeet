@@ -24,7 +24,7 @@ passes = max(passes, 1)
 packs = sorted(str(p.relative_to(runs)) for folder in folders for p in folder.glob('pack-*') if p.is_dir())
 versions = {(folder/'execution.txt').read_text().strip() for folder in folders}
 assert packs and len(versions) == 1 and not list(out.parent.glob(out.name+'-pass*'))
-version = int(versions.pop())
+execution = int(versions.pop())
 torch.set_num_threads(2)
 parent = runs/'repair112/wireVSS-mass38-repair112-731-joint.zip'
 info, state = f.unpack(parent)
@@ -41,9 +41,9 @@ for i, name in enumerate(packs):
     for j, r in enumerate(rows):
         p = r['parent'] or r['id']
         if not p.startswith('starts162-'): train.append((i, j)); continue
-        version = int(r['id'][len(p)+1:].split('-')[0])
+        names = int(r['id'][len(p)+1:].split('-')[0])        # which name version of its written request
         if part(p) % 12 == 0: unseen.append((i, j))
-        elif version >= 10: renamed.append((i, j))
+        elif names >= 10: renamed.append((i, j))
         else: train.append((i, j))
 menu = meta['menu']
 pick = lambda p, n, s: [p[k] for k in np.random.default_rng(s).permutation(len(p))[:n]]
@@ -110,7 +110,7 @@ for k in range(1, passes+1):
     if smoke:
         found = []; print('trained rows still wrong, of 200:', 200-right(model, pick(train, 200, 165), found)[0], found[:1], flush=True); break
     dest = out.with_name(f'{out.name}-pass{k}.zip')
-    params = {**info['simulation'], 'execution': version, 'source': f.digest(parent), 'corpus': 'mass38-repair112', 'seed': seed, 'lr': rate,
+    params = {**info['simulation'], 'execution': execution, 'source': f.digest(parent), 'corpus': 'mass38-repair112', 'seed': seed, 'lr': rate,
               'steps': n, 'continues': Path(os.environ['START']).name if os.environ.get('START') else None, 'agreement': agreement, 'starts162': dict(trial=dest.stem, folders=[str(p.relative_to(runs)) for p in folders], passes=k)}
     f.pack_weights(dest, {key: v.cpu() for key, v in model.state_dict().items()},
         dict(mode='wireVSS', dataset=menu['dataset'], variant='twice', roles=info['roles'], context=info['context'], simulation=params, argumentContext='prefix'))

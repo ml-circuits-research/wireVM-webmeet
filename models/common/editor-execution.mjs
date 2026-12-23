@@ -30,14 +30,17 @@ export const executions=Object.freeze({
     wordsSha256:'6c7a79597545a25c076cab8faa6ca8610091332f8631331da97d1fc2e83644af',
     splitter:'cutter-r3.json'
   }),
-  // 3, a trial against 2 that changes one thing: which words are names. The list comes from all the training text
-  // and is twelve times longer, so an ordinary word is rarely taken for a name; and every word of a label that is
-  // on the drawing is a name whatever the list says. After the comparison one of 2 and 3 is deleted.
-  3:Object.freeze({
-    host:null,
-    words:'structure-words-wide.json',
-    wordsSha256:'dcaf789b81ca3cf88a473475841eb67512238dbad01c0ec176516d8aa2e76d87',
-    labelWords:true,
+  // 4, a trial against 2 that changes one thing: what of the drawing the policy is shown. Version 2 hides every
+  // wire of the drawing. Version 4 hides its content and keeps the register of the conversation: the node last
+  // talked about, a question that is open, a selection. (3 was a trial of a longer list of words; it did not
+  // lower the unasked changes and is deleted.) After the comparison one of 2 and 4 is deleted.
+  4:Object.freeze({
+    host:{...editorExecution(),statesMisses:true,reuseNodes:true,
+      parameterRules:{name:'whole',arrow:true,pairs:true,property:true,size:true,lookup:true},
+      inputView:{world:'register',requests:false,replies:false},
+      valueOrder:'text'},
+    words:'structure-words.json',
+    wordsSha256:'6c7a79597545a25c076cab8faa6ca8610091332f8631331da97d1fc2e83644af',
     splitter:'cutter-r3.json'
   })
 })

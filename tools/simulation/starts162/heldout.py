@@ -42,7 +42,6 @@ for f in sorted((batch/'authored').glob('*.jsonl')):
                         old, new = name[a], name[b]; nodes[nodes.index(old)] = new; edges = [[new if x == old else x for x in e] for e in edges]
                         for d in (colours, shapes):
                             if old in d: d[new] = d.pop(old)
-                        name[a] = new
                     elif op == 'delete':
                         gone = name[a]; nodes.remove(gone); edges = [e for e in edges if gone not in e]; colours.pop(gone, None); shapes.pop(gone, None)
                     else: ok = False        # a size, or a question back to the person

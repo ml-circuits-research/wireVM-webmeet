@@ -16,14 +16,7 @@ const worded=(type,key,kind)=>kind==='str'&&(type.startsWith('syntax.')||type===
 const counter=(type,key,kind)=>kind==='atom'&&(type==='channel.turn'&&key==='index'||
   (type==='profile.source'||type==='profile.live-source')&&key==='turn')
 
-// labels: wires of the drawing as it is. A word of a label that is on the drawing is a name wherever it stands,
-// whatever the list says; the list alone would leave a name made of common words unmasked.
-export function placeholders(words,labels=[]){
-  const named=new Set()
-  for(const {type,slots} of labels)for(const [key,kind,value] of slots)
-    if(type==='draw.node'&&key==='label'&&kind==='str')for(const m of String(value).matchAll(word))named.add(m[0].toLowerCase())
-  const known=words
-  words={has:k=>known.has(k)&&!named.has(k)}
+export function placeholders(words){
   const number=new Map()
   let last=0
   function scan(rows){
@@ -61,8 +54,8 @@ export function placeholders(words,labels=[]){
 
 // encode(state,inputs) is the structural encoder. The current request is numbered first, so a taught wording
 // has the same numbers whatever the history and the board hold.
-export function numbered(words,encode,state,inputs,current=inputs,labels=[]){
-  const names=placeholders(words,labels)
+export function numbered(words,encode,state,inputs,current=inputs){
+  const names=placeholders(words)
   names.scan(current)
   names.scan(inputs)
   names.scan(state)
