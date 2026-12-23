@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "wireVM-webmeet/tools/simulation/denotation117/probe.py", line 207, in <module>
+    collect(args.tag,args.stage)
+  File "wireVM-webmeet/tools/simulation/denotation117/probe.py", line 191, in collect
+    result = dict(stage=stage,tag=tag,archive=archive,control=TOKEN,paired=PAIRS,parts=packets,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: dict() got multiple values for keyword argument 'paired'
