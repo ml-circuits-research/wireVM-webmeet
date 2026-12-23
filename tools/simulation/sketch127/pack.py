@@ -46,7 +46,7 @@ def shard(parent):
 
 def receipts(parts):
     script = """
-import {registry} from './tools/simulation/sketch127/submitted.mjs'
+import {registry} from './tools/simulation/sketch127/intake.mjs'
 const {receipt}=registry()
 for(const id of process.argv.slice(1))console.log(JSON.stringify(receipt(Number(id))))
 """
@@ -149,6 +149,14 @@ def rows(plans,restored,archive,reader,headers,tools):
             tools.update(h['tools'])
             verify_files(root,tools)
         assert h['tools']==tools
+        if packet.get('partial'):
+            assert set(h['supplement'])=={'tools/simulation/'+k+'.mjs' for k in
+                                         ['sketch127/intake','sketch127/incomplete','author38/partial']}
+            verify_files(root,h['supplement'])
+            assert h['supplement']['tools/simulation/author38/partial.mjs']==packet['decoder']
+            assert h['counts']['read']<=packet['partial']['complete']
+        else:
+            assert 'supplement' not in h
         data = archive/f'part-{i}.jsonl.gz'
         assert digest(data)==h['compressed']
         raw = gzip.decompress(data.read_bytes())

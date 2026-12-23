@@ -5,7 +5,7 @@ import {readFileSync,existsSync} from 'node:fs'
 import {join,resolve} from 'node:path'
 import {gunzipSync} from 'node:zlib'
 import {file} from '../backward31/core.mjs'
-import {registry} from '../sketch127/submitted.mjs'
+import {registry} from '../sketch127/intake.mjs'
 import {top,packets,campaigns,fold} from '../sketch127/design.mjs'
 import {measures} from '../sketch127/transaction.mjs'
 
@@ -13,7 +13,7 @@ export const root=resolve(import.meta.dirname,'../../..')
 export const bytes=path=>readFileSync(join(root,path))
 export const sha=b=>createHash('sha256').update(b).digest('hex')
 export const jsonHash=obj=>sha(JSON.stringify(obj))
-export const version='sketch129.v1'
+export const version='sketch129.v2'
 export const count=packets
 export const controls={
   manifest:'b0d7e61bcd4ecf5885b53eeb606c91c3c05861771f5620a604896b7553359809',
@@ -24,7 +24,7 @@ export const production='replay'
 export const batch=(i)=>'part-'+i
 
 export function code(){
-  const paths=['tools/simulation/sketch129/receipts.mjs','tools/simulation/sketch129/evidence.mjs',
+  const paths=['tools/simulation/sketch127/intake.mjs','tools/simulation/author38/partial.mjs','tools/simulation/sketch129/receipts.mjs','tools/simulation/sketch129/evidence.mjs',
     'tools/simulation/sketch129/inspect.mjs','tools/simulation/sketch129/witness.mjs',
     'tools/simulation/remaining120/features.mjs','tools/simulation/boundary92/project.mjs',
     'tools/simulation/boundary92/features.mjs','tools/simulation/boundary92/scorer.mjs',
