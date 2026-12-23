@@ -1,4 +1,4 @@
-# Status · 23 December 2026, 17:10
+# Status · 23 December 2026, 17:50
 
 Rewritten each time. Next steps and the questions for review are in [PLAN.md](PLAN.md).
 
@@ -15,7 +15,9 @@ wireVSS `repair112`, unchanged since the morning release. Splitter `boundary92`,
 - Moved training data, cases and results to their homes and wrote the rule in `AGENTS.md`.
 - Restored the earlier suites for any archive; `repair112` reproduces its recorded numbers.
 - Replaced rounds of data and fits by single tests of one idea each, all from `repair112`, on drawing rows of `starts162`. [Code](tools/simulation/starts162/memorise.py), [kinds of mistakes](tools/simulation/starts162/errors.py).
-- Put numbered placeholders in the encoder ([code](models/common/encoder.mjs), [test](tests/common/placeholders.test.mjs)). Tests: common 31, diagram 78, simulation 2, all pass.
+- Numbered placeholders before the encoder ([code](models/common/placeholders.mjs), [test](tests/common/placeholders.test.mjs)), off by default. The structural encoder only accepts a text to encode beside a literal.
+- Housekeeping asked in the review: 247 weight files (834 MiB) and 17 raw result archives (153 MiB) moved out of git and listed in `models/archived-weights.jsonl` and `tests/lineage/archived-results.jsonl`. Five candidate models stay. Tracked size is 520 MiB. Tests 214 of 214, audit, catalog and page build pass. The review build of `repair112` stops at the pinned reader bundle, which was already newer on this machine.
+- The word lists added to the tools this morning are now in their source in sop-llm-dataset and in the audit ledgers; the audit had been failing since then.
 - The builder now teaches texts that ask for nothing as a plain acknowledgement.
 
 ## Does a taught wording work with other names?
@@ -26,12 +28,17 @@ Not a page measurement. Train on some name versions of each of about 2,450 writt
 | --- | ---: |
 | nothing: names of the batch, 3 name versions | **55** |
 | 1 name version · 6 name versions | 34 · 65 |
-| **numbered placeholders**, 3 · 6 · 12 versions | **66 · 76 · 80** |
+| **numbered placeholders**, 3 · 6 · 12 versions | **66 · 76 · 84** |
 | three more layers | 57 |
 | no history, the board and the request only | 55 |
 | best case, names known in advance: one capitalised word · the same 16 names | 80 · 86 |
 
 With placeholders and 6 versions, by the names in the request: one capitalised word 92, capitalised with several words 89, no capital 81, with a number 67.
+
+## A node referred to without its name
+
+- New test, [160 cases](https://github.com/ml-circuits-research/nlu-demo/tree/main/benchmarks/webmeet/cases/context/starts162) of one to three messages on the path of the page, 20 a group, written without sight of training data. `repair112`: 6 of 160; it 2, controls with every node named 4 of 20, the other six groups 0. A node is missing in 119 cases. Today the test shows that the page cannot build these drawings; it cannot yet separate the reference from the building.
+- New training material, 300 written conversations (`conv-g` in the batch). Built with today's tools, 92 messages reach the node through a pointing word and the lookup tool (only it, that, the last one) and 485 point at the object directly, so the policy would have to resolve "both", "the other one", "there" or "the one that feeds X" by itself. That is the gap a register of candidates in the world state has to close.
 
 ## Observed
 
