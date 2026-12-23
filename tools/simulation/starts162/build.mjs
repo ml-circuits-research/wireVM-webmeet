@@ -36,8 +36,6 @@ Object.assign(runtime.host,{sourceOrder:true,nominalSpans:true},run.host)
 Object.assign(runtime,{inputCondition:'input4',readReply})
 const active=await policy(runtime,'frozen')
 if(run.words)active.lib.config.words=run.words
-// A test without a verdict yet.
-if(process.env.WEBMEET_VALUE_ORDER)for(const host of [runtime.host,active.host])host.valueOrder=process.env.WEBMEET_VALUE_ORDER
 const counts={}
 const tally=k=>{counts[k]=(counts[k]??0)+1}
 const low=s=>s.toLowerCase()
@@ -76,7 +74,7 @@ async function teach(state,input,goal,row,itFirst){
     serial++
   }
   need(calls.length,'nothing to teach')
-  const expectedStart=digest([tx.enc.features,tx.enc.handles]),targets=[]
+  const expectedStart=digest([tx.enc.features,tx.enc.handles]),expectedInput=digest([tx.enc.features]),targets=[]
   let i=0
   const r=await tx.predict({begin:()=>enc=>{
     const call=calls[i++]??null
@@ -93,7 +91,7 @@ async function teach(state,input,goal,row,itFirst){
   if(JSON.stringify(drawn)!==JSON.stringify(goal.edges.map(e=>e.map(low)))||goal.nodes.some(n=>!labels.includes(low(n))))
     harm(row.say,calls,r,'tool changed a right call')
   const done=await active.remember(r),after=done.session
-  return {state:after,row:{...row,syntax,sourceOrder,scene:state.scene,focus:state.focus,expectedStart,calls,
+  return {state:after,row:{...row,syntax,sourceOrder,scene:state.scene,focus:state.focus,expectedStart,expectedInput,calls,
     reply:done.presentation.text,replySyntax:done.replySyntax,after:after.scene,afterDigest:digest(after.scene),
     afterFocus:after.focus,targets}}
 }
@@ -208,7 +206,7 @@ async function act(state,input,ops,row,mode){
   }
   // Nothing is asked: the answer of the earlier batches to a remark, and the drawing stays as it is.
   if(!ops.length)calls.push(remark)
-  const expectedStart=digest([tx.enc.features,tx.enc.handles]),targets=[]
+  const expectedStart=digest([tx.enc.features,tx.enc.handles]),expectedInput=digest([tx.enc.features]),targets=[]
   let i=0
   const r=await tx.predict({begin:()=>enc=>{const call=calls[i++]??null;targets.push(wireTarget(active.lib.config,enc,call));return call}})
   need(!r.error&&!r.partial&&!r.interrupted&&!r.consent,'editor: '+(r.error||r.interrupted||(r.consent?'consent':'partial')).split('\n')[0].slice(0,60))
@@ -229,7 +227,7 @@ async function act(state,input,ops,row,mode){
     else sure(o.size===w.size,'editor: other size')
   }
   const done=await active.remember(r),after=done.session
-  return {state:after,row:{...row,syntax,sourceOrder,scene:state.scene,focus:state.focus,expectedStart,calls,
+  return {state:after,row:{...row,syntax,sourceOrder,scene:state.scene,focus:state.focus,expectedStart,expectedInput,calls,
     reply:done.presentation.text,replySyntax:done.replySyntax,after:after.scene,afterDigest:digest(after.scene),
     afterFocus:after.focus,targets}}
 }
@@ -326,6 +324,9 @@ for(const [f,frame] of frames.entries()){
     let rows
     try{rows=await (talk?conversation:example)(shown,labels,k,others)}
     catch(e){if(/Rejected reading/.test(e.message)){tally('unread');continue}throw Error(frame.id+': '+e.stack)}
+    // A version that shows the policy no earlier message needs none in the row: the drawing before the request is there.
+    // The check at packing is then on what the policy is shown, not on the names of the wires of a turn.
+    if(run.host.inputView?.requests===false)rows=rows.map(({expectedStart,...x})=>({...x,history:[]}))
     if(rows.length)appendFileSync(out,rows.map(x=>JSON.stringify(x)).join('\n')+'\n')
     n+=rows.length
   }

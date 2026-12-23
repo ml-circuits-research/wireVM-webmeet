@@ -1,0 +1,105 @@
+"""Fit one policy on every drawing row packed for version 2 of execution: the earlier rows and the new ones.
+usage: whole.py OUT_PREFIX PASSES FOLDER...          through pworker, one job at a time
+
+Each FOLDER holds pack-*. The fit starts from the public weights. Of the rows of starts162, one written request in
+twelve is never trained on, and the last two name versions of every other request are kept as the test with other
+names. After each pass the weights are written to OUT_PREFIX-passN.zip, trial weights that stay in runs/, and three
+counts are printed: rows right among trained ones, with other names, and with wordings never trained. A row is right
+when every step is right given the correct steps before it."""
+from collections import defaultdict
+from pathlib import Path
+import hashlib, importlib.util, json, os, sys, time
+import numpy as np, torch
+here = Path(__file__).resolve().parent
+sys.path.insert(0, str(here.parent))
+def module(name, path):
+    spec = importlib.util.spec_from_file_location(name, path); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m); return m
+base = module('starts', here/'fit.py'); f = module('mass', here.parent/'mass38/train.py').f
+runs = base.runs
+out, passes = Path(sys.argv[1]), int(sys.argv[2]); folders = [Path(p).resolve() for p in sys.argv[3:]]
+# PASSES 0 is a trial: thirty steps, the three counts, nothing written.
+rate, seed, smoke = .00015, 731, passes == 0
+passes = max(passes, 1)
+packs = sorted(str(p.relative_to(runs)) for folder in folders for p in folder.glob('pack-*') if p.is_dir())
+versions = {(folder/'execution.txt').read_text().strip() if (folder/'execution.txt').exists() else '2' for folder in folders}
+assert packs and versions == {'2'} and not list(out.parent.glob(out.name+'-pass*'))
+torch.set_num_threads(2)
+parent = runs/'repair112/wireVSS-mass38-repair112-731-joint.zip'
+info, state = f.unpack(parent)
+relation, agreement = base.relations(info, state, packs, packs)
+info, state = relation.info, relation.state
+
+part = lambda p: int(hashlib.sha256(p.encode()).hexdigest()[:8], 16)
+sets, train, renamed, unseen = [], [], [], []
+for i, name in enumerate(packs):
+    b, meta, _ = f.data(runs/name/'input4', info)
+    rows = [json.loads(l) for l in (runs/name/'input4.jsonl').open()]
+    assert len(rows) == len(b.actions)
+    sets.append(b)
+    for j, r in enumerate(rows):
+        p = r['parent'] or r['id']
+        if not p.startswith('starts162-'): train.append((i, j)); continue
+        version = int(r['id'][len(p)+1:].split('-')[0])
+        if part(p) % 12 == 0: unseen.append((i, j))
+        elif version >= 10: renamed.append((i, j))
+        else: train.append((i, j))
+menu = meta['menu']
+pick = lambda p, n, s: [p[k] for k in np.random.default_rng(s).permutation(len(p))[:n]]
+check, renamed, unseen = pick(train, 1500, 162), pick(renamed, 3000, 163), pick(unseen, 3000, 164)
+
+def batch(i, js):
+    b = sets[i]; a, _ = np.where(np.arange(max(b.actions[js])) < b.actions[js, None])
+    return a, relation.attach(packs[i], js, a, b.batch(js))
+
+def right(model, chosen):
+    model.eval(); good = 0; by = defaultdict(list)
+    for i, j in chosen: by[i].append(j)
+    for i, js in sorted(by.items()):
+        js = np.sort(np.array(js))
+        for n in range(0, len(js), 24):
+            some = js[n:n+24]; a, (enc, inp, types, pos, y) = batch(i, some)
+            with torch.no_grad(), torch.autocast('cuda', dtype=torch.bfloat16):
+                o, v = model(model.embed(*enc), inp, types, pos, y[:, 1], y[:, 2], previous=y[:, 3:-1])
+            bad = (o.argmax(-1) != y[:, 2]) | ((y[:, 3:] >= 0) & (v.argmax(-1) != y[:, 3:])).any(1)
+            wrong = np.zeros(len(some), bool); np.logical_or.at(wrong, a, bad.cpu().numpy()); good += int((~wrong).sum())
+    model.train()
+    return [good, len(chosen)]
+
+torch.manual_seed(seed); rng = np.random.default_rng(seed)
+model = f.MODELS['wireVSS']({**menu, 'context': info['context']}, info['roles'])
+model.enable_argument_context(prefix=True); model.load_state_dict(state, strict=True); model = model.cuda()
+for p in (model.words, model.lexical): p.requires_grad_(False)
+opt = torch.optim.AdamW([p for p in model.parameters() if p.requires_grad], lr=rate)
+by = defaultdict(list)
+for i, j in train: by[i].append(j)
+print(dict(packs=len(packs), trained=len(train), otherNames=len(renamed), unseen=len(unseen), passes=passes, rate=rate, parent=f.digest(parent)), flush=True)
+start, n = time.monotonic(), 0
+report = lambda k: print(dict(passes=k, step=n, seconds=round(time.monotonic()-start), trained=right(model, check),
+                              otherNames=right(model, renamed), unseen=right(model, unseen)), flush=True)
+report(0)
+for k in range(1, passes+1):
+    plan = []
+    for i, js in by.items():
+        js = rng.permutation(np.array(js)); js = js[np.argsort(sets[i].lens[js]//48, kind='stable')]
+        plan += [(i, js[m:m+24]) for m in range(0, len(js), 24)]
+    rng.shuffle(plan)
+    if smoke: plan = plan[:30]
+    total = passes*len(plan)
+    for i, js in plan:
+        a, b = batch(i, js)
+        # A short rise, then a slow fall to a tenth over the whole fit.
+        for g in opt.param_groups: g['lr'] = rate*min(1, (n+1)/200)*(1-.9*n/total)
+        opt.zero_grad(set_to_none=True)
+        with torch.autocast('cuda', dtype=torch.bfloat16): value = f.loss(model, b, torch.ones(len(a), device='cuda'))
+        assert torch.isfinite(value)
+        value.backward(); torch.nn.utils.clip_grad_norm_(model.parameters(), 1., error_if_nonfinite=True); opt.step(); n += 1
+        if n % 2000 == 0: print(dict(step=n, of=total, seconds=round(time.monotonic()-start)), flush=True)
+    report(k)
+    if smoke: break
+    dest = out.with_name(f'{out.name}-pass{k}.zip')
+    params = {**info['simulation'], 'execution': 2, 'source': f.digest(parent), 'corpus': 'mass38-repair112', 'seed': seed, 'lr': rate,
+              'steps': n, 'agreement': agreement, 'starts162': dict(trial=dest.stem, folders=[str(p.relative_to(runs)) for p in folders], passes=k)}
+    f.pack_weights(dest, {key: v.cpu() for key, v in model.state_dict().items()},
+        dict(mode='wireVSS', dataset=menu['dataset'], variant='twice', roles=info['roles'], context=info['context'], simulation=params, argumentContext='prefix'))
+    dest.with_suffix('.json').write_text(json.dumps(dict(name=dest.stem, mode='wireVSS', params=params, sha256=f.digest(dest)))+'\n')
+    print('written', dest.name, flush=True)

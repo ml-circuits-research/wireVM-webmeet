@@ -24,17 +24,21 @@ function question(rows){
   return rows.filter(w=>ids.has(w.id))
 }
 export function exchangeProjection(active,condition,readReply){
-  const config=active.lib.config,view=conditions[condition]
-  if(!view)throw Error('Unknown conversation input')
+  const config=active.lib.config,named=conditions[condition]
+  if(!named)throw Error('Unknown conversation input')
   const decorate=active.decorate
   active.decorate=(base,state)=>{
     const tx=decorate(base,state)
+    // A version of execution may say what the policy is shown: world 'rest' hides the drawing and keeps the rest.
+    const view=active.host.inputView??named
     const {current,now,live}=tx.historyParts
     const opening=state.transcript?[]:question(now)
     const prior=state.transcript??(opening.length?[{request:[],reply:opening}]:[])
     const before=prior.flatMap(t=>[...view.requests?t.request:[],...view.replies?t.reply:[]])
     const world=[...tx.state,...current]
-    const blank=world.map(w=>wire(w.id,'opaque'))
+    // A hidden wire keeps its place, so a tool result can still point at it, and loses its content.
+    const hidden=w=>view.world===false||view.world==='rest'&&w.type.startsWith('draw.')
+    const shown=world.map(w=>hidden(w)?wire(w.id,'opaque'):w),some=world.some(hidden)
     const encode=(support=[])=>{
       // Other parts of this same message may contribute a read-only SOP graph.
       // They do not become past exchanges or additional value candidates.
@@ -49,9 +53,14 @@ export function exchangeProjection(active,condition,readReply){
       const input=[...base.markers,...before,...extra,...now]
       // Keep address positions to make every supervised pointer reachable.
       // Domain types are available only to the legal argument mask.
-      const enc=config.words?numbered(config.words,(s,i)=>encodeCircuit(config,s,i),view.world?world:blank,input,now)
-        :encodeCircuit(config,view.world?world:blank,input)
-      if(!view.world)world.forEach((w,i)=>{enc.types[config.public.length+i]=Math.max(0,config.classes.indexOf(w.type))})
+      const code=state=>config.words?numbered(config.words,(s,i)=>encodeCircuit(config,s,i),state,input,now)
+        :encodeCircuit(config,state,input)
+      const enc=code(shown)
+      if(some){
+        world.forEach((w,i)=>{enc.types[config.public.length+i]=Math.max(0,config.classes.indexOf(w.type))})
+        // Which name of the request is which node is read from the drawing as it is, by code, never by the policy.
+        enc.linkFeatures=code(world).features
+      }
       enc.context={condition,world:world.length,history:before.length,
         turns:before.filter(w=>w.type==='channel.turn').map(w=>get(w,'speaker'))}
       if(extra.length)enc.context.shared=extra.length
@@ -81,7 +90,7 @@ export function exchangeProjection(active,condition,readReply){
     const presentation=presentedReply(result,{activeMemory,get,evidence,catalog:active.host.public})
     const {session}=result,group=session.transcript.at(-1)
     let syntax=null
-    if(view.replies&&presentation.body){
+    if((active.host.inputView??named).replies&&presentation.body){
       syntax=await readReply(presentation.body)
       const words=reading(active.parse,syntax)
       if(!words.length)throw Error('Empty assistant reading')

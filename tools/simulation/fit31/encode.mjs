@@ -10,7 +10,7 @@ import {openModel} from '../../../models/common/release.mjs'
 import {sentences} from '../../../models/common/training/translate.mjs'
 import {inputRoles, valueRoles} from '../../../models/common/binding.mjs'
 import {constantFeatures} from '../../../models/common/encoder.mjs'
-import {conditions} from '../../../models/common/exchanges.mjs'
+import {agreement} from '../match110/runtime.mjs'
 import {execution} from '../execution.mjs'
 import {space} from '../../../models/common/space.mjs'
 import {start} from '../../../wireVMTools/diagram/scene.mjs'
@@ -57,9 +57,6 @@ if(ordered){
   runtime.readReply=currentReader.readReply
   Object.assign(runtime.host,{nominalSpans:true,sourceOrder:true,discussionFocus:true,partialResults:true})
 }
-// WEBMEET_HIDE_WORLD=1, a test: the policy gets the wires of the drawing without their content. They keep their
-// places, so a tool result can still point at a node.
-if(process.env.WEBMEET_HIDE_WORLD==='1')conditions.input4={...conditions.input4,world:false}
 runtime.inputCondition = condition
 const questionOrder = [...policyConfig.bank]
 const active = await policy(runtime, 'frozen', questionOrder)
@@ -80,8 +77,6 @@ if(process.env.WEBMEET_RELATION_INPUT==='1'){
 }
 const cfg = active.lib.config
 if(run?.words)cfg.words=run.words
-// A test without a verdict yet. WEBMEET_VALUE_ORDER=text: the values a tool can be pointed at keep the order of the text.
-if(process.env.WEBMEET_VALUE_ORDER)for(const host of [runtime.host,active.host])host.valueOrder=process.env.WEBMEET_VALUE_ORDER
 const codec = encoder(active)
 const log = await open(path, 'wx')
 const sha = x => createHash('sha256').update(JSON.stringify(x)).digest('hex')
@@ -98,9 +93,11 @@ function queryDigest(enc, end) {
   return sha(inputRoles(values,input,base.length + enc.worldCount,base.length + end))
 }
 
-async function execute(state, reading, calls, expectedStart) {
+async function execute(state, reading, calls, expectedStart, expectedInput) {
   const tx = request(active,state,reading)
   if(expectedStart)assert.equal(sha([tx.enc.features,tx.enc.handles]),expectedStart)
+  // What the policy was shown when the row was built, in its conversation, is what it is shown here.
+  if(expectedInput)assert.equal(sha([tx.enc.features]),expectedInput)
   const targets = []
   for (const call of calls) {
     targets.push(wireTarget(cfg,tx.enc,call))
@@ -159,7 +156,7 @@ async function prepare(row) {
   assert.equal(state.focus,row.focus ?? '')
   const snapshot = sha(state.scene)
   const syntax = sentences(row.syntax,row.sourceOrder)
-  let r = await execute(state,syntax,row.calls,row.expectedStart)
+  let r = await execute(state,syntax,row.calls,row.expectedStart,row.expectedInput)
   if(process.env.WEBMEET_SEGMENTS==='1'&&row.sourceOrder){
     assert(ordered&&process.argv[4]==='joint'&&!process.env.RELABEL54)
     const {segmented}=await import('../segments81/relabel.mjs')
@@ -194,6 +191,11 @@ async function prepare(row) {
   // such as a frame lookup cannot validly commit without its following report.
   if (process.argv[4]==='joint') {
     assert.equal(sha(state.scene),audit.before)
+    if(run){
+      // The links between a name of the request and a node of the drawing, from the same code as the page.
+      const first=(enc.linkFeatures??enc.features).slice(0,targets[0][0]),items=first.map(convert)
+      audit.links=agreement(first,enc.worldCount,i=>items[i].edges,base.length)
+    }
     await log.writeFile(JSON.stringify(audit)+'\n')
     return r
   }

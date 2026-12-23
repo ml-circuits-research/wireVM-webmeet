@@ -1,5 +1,5 @@
 #!/bin/bash
-# evaluate.sh WEIGHTS.zip REQUESTS.jsonl OUT_PREFIX [split|whole]: 8 processes, one merged table
+# evaluate.sh WEIGHTS.zip REQUESTS.jsonl OUT_PREFIX [split|released|components|linked|whole]: 8 processes, one merged table
 cd "$(dirname "$0")/../../.."
 D=tools/simulation/starts162; n=8; mode=${4:-split}; script=evaluate; [ "$2" = edits ] && script=regress
 for i in $(seq 0 $((n-1))); do node --import ./$D/hooks.mjs $D/$script.mjs "$1" "$2" "$3.$i.json" $mode $i $n || echo "lane $i failed" & done; wait

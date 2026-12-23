@@ -13,14 +13,21 @@ export function editorExecution(parameters=editorParameters){
 //   1  the page of 23 December 2026, wireVSS repair112.
 //   2  under test, and fixed when a model is released with it: the node tool completes a name and reuses a node
 //      that is already there, the arrow tool corrects a pair the text states, a name that is not on the drawing is
-//      answered with a statement, words outside the structure words are numbered placeholders, and the splitter is
-//      the retrained one. The two files are in tests/lineage/simulation/starts162.
+//      answered with a statement, words outside the structure words are numbered placeholders, the policy is shown
+//      the request without the drawing and without earlier messages, and the splitter is the retrained one. The two files are in tests/lineage/simulation/starts162.
 export const executions=Object.freeze({
   1:Object.freeze({host:editorExecution()}),
   2:Object.freeze({
     host:{...editorExecution(),statesMisses:true,reuseNodes:true,
-      parameterRules:{name:'whole',arrow:true,pairs:true,property:true,size:true,lookup:true}},
+      parameterRules:{name:'whole',arrow:true,pairs:true,property:true,size:true,lookup:true},
+      // The policy is shown the current request and the results of its own calls. The drawing is hidden and no
+      // earlier message is shown: the tools read the drawing.
+      inputView:{world:'rest',requests:false,replies:false},
+      // The values a tool can be pointed at are laid out in the order of the text, not by their spelling.
+      valueOrder:'text'},
     words:'structure-words.json',
+    // The list is fixed with the version: a model run with other words would be shown another input.
+    wordsSha256:'6c7a79597545a25c076cab8faa6ca8610091332f8631331da97d1fc2e83644af',
     splitter:'cutter-r3.json'
   })
 })

@@ -11,6 +11,11 @@ const most=32
 const worded=(type,key,kind)=>kind==='str'&&(type.startsWith('syntax.')||type==='vm.value'&&key==='text'||
   (type==='draw.node'||type==='draw.view')&&key==='label')
 
+// The number of a turn in its conversation is another accident: the policy is shown every turn as the first one.
+// The wire keeps the real number for the tools.
+const counter=(type,key,kind)=>kind==='atom'&&(type==='channel.turn'&&key==='index'||
+  (type==='profile.source'||type==='profile.live-source')&&key==='turn')
+
 export function placeholders(words){
   const number=new Map()
   let last=0
@@ -39,6 +44,7 @@ export function placeholders(words){
   // The same wires with the text to encode beside each literal that holds an unknown word.
   const coded=rows=>rows.map(row=>({...row,slots:row.slots.map(slot=>{
     const [key,kind,value]=slot
+    if(counter(row.type,key,kind))return [key,kind,value,'0']
     if(!worded(row.type,key,kind))return slot
     const text=write(String(value))
     return text===String(value)?slot:[key,kind,value,text]

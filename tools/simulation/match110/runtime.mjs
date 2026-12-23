@@ -51,7 +51,8 @@ export function agreement(features,world,edges,constants){
 export function attachAgreement(metadata,roles,input,rep,constants){
   if(metadata.version!==version||!Array.isArray(metadata.roles)||
     metadata.roles.some(r=>!roles.has(r)||r<2**32))throw Error('Unknown learned equality relation')
-  const links=agreement(rep.features,rep.worldCount,i=>input[i+constants].edges,constants)
+  // With a hidden drawing the links come from the drawing as it is. The first decision sees only the initial wires.
+  const links=agreement(rep.linkFeatures??rep.features,rep.worldCount,i=>input[i+constants].edges,constants)
   for(const [src,dst,role] of links){
     if(roles.has(role))input[constants+src].edges.push([constants+dst,role])
   }

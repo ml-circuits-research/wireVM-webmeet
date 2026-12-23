@@ -12,7 +12,14 @@ const [stem,file,out,mode='split',lane='0',lanes='1']=process.argv.slice(2)
 const {model,runtime}=await loadCandidate('wireVSS',stem,undefined,undefined,{reusePrefix:false,circuits:false})
 await configure('place111',model,runtime)
 // The archive names its version of execution; the loader has set the tools, the encoder and nothing is set here.
+// How a message is divided before the policy sees it. split: the learned splitter of the version of execution.
+// released: the learned splitter of the page of 23 December. components and linked: the two symbolic divisions of
+// the syntax graph. whole: no division, the policy gets the message at once.
 if(mode==='split')installCircuits(model,projector(runtime.execution))
+else if(mode==='released')installCircuits(model,projector(1))
+else if(mode==='components')installCircuits(model)
+else if(mode==='linked')installCircuits(model,undefined,{link:true})
+else if(mode!=='whole')throw Error('Unknown division '+mode)
 const norm=s=>(s??'?').toLowerCase().trim().replace(/^(the|a|an) /,'')
 const totals={},rows=[]
 for(const [i,q] of readFileSync(file,'utf8').trim().split('\n').map(JSON.parse).entries()){

@@ -26,6 +26,13 @@ def link(folder):
     # Where a name in the request equals a name on the drawing. The learned
     # relation of match110: it starts at zero and gives no answer by itself.
     from match110.links import arrays
+    rows = [json.loads(l) for l in (folder/'input4.jsonl').open()]
+    if rows and 'links' in rows[0]:
+        # Written by the encoder with the code of the page: one list of (wire, node, relation) per row.
+        sizes = np.array([len(r['links']) for r in rows], np.int32)
+        edges = np.array([t for r in rows for t in r['links']], np.int64).reshape(-1, 3)
+        np.savez_compressed(folder/'links.npz', sizes=sizes, edges=edges)
+        return
     menu = json.loads((folder/'input4.json').read_bytes())['menu']
     with np.load(folder/'input4.npz', allow_pickle=False) as z:
         a = {k: z[k] for k in ('wire', 'gold', 'lens', 'types', 'sizes', 'offset', 'atoms', 'edges', 'memory')}

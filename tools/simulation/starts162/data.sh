@@ -6,7 +6,6 @@ cd "$(dirname "$0")/../../.."; D=tools/simulation/starts162; W=$1; n=16
 mkdir $W; export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
 # Rows are built and packed for version 2 of execution; the trial weights made from them say so.
 echo 2 > $W/execution.txt
-[ -z "$WEBMEET_VALUE_ORDER" ] || echo "$WEBMEET_VALUE_ORDER" > $W/value-order.txt
 for i in $(seq 0 $((n-1))); do (
  nice node --import ./$D/hooks.mjs $D/build.mjs ${FRAMES:-$(ls $BATCH/authored/*.jsonl | paste -sd,)} ${LABELS:-$BATCH/names.jsonl} $W/rows-$i.jsonl $2 $i $n > $W/build-$i.log 2>&1 &&
  nice ~/nlp-venv/bin/python -B $D/fit.py pack $W/rows-$i.jsonl $W/pack-$i > $W/pack-$i.log 2>&1 || echo "lane $i failed") & done; wait

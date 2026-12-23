@@ -11,6 +11,7 @@ export function execution(version){
   const entry=executions[version]
   if(!entry)throw Error('Unknown execution version '+version)
   const list=entry.words?readFileSync(lineage(entry.words)):null
+  if(list&&createHash('sha256').update(list).digest('hex')!==entry.wordsSha256)throw Error('The structure words are not those of version '+version)
   return {
     version,
     host:structuredClone(entry.host),

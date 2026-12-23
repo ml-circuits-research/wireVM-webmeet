@@ -50,8 +50,6 @@ export async function loadCandidate(mode,path,available,trace,{reusePrefix,profi
     if(info.simulation.placeholders&&info.simulation.placeholders!==run.wordsHash)throw Error('Wrong structure words')
   }
   active.execution=version
-  // A test without a verdict yet. It goes into a version or is deleted with its code.
-  if(info.simulation.valueOrder)active.host.valueOrder=info.simulation.valueOrder
   if(info.simulation.quantityMenu){
     if(mode!=='wireVSS'||!info.simulation.sourceOrder||!info.simulation.quantityOverlay)
       throw Error('Wrong count contract')
