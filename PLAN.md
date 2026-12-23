@@ -1,5 +1,19 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 23 decembrie, 06:21 · Prioritatea proprietarului este desenarea
+
+Lucrez la desen. Profilul este secundar. Păstrez în pachetul comun verificările necesare compatibilității. Nu deschid o direcție nouă pentru profil. Nu schimb pagina publică.
+
+Am încheiat antrenarea wireVSS paths118. Compar separat, cu aceeași politică de rulare, [descrierile de desene întregi](tests/lineage/simulation/sketch127/schedule.json) față de paths100, [continuarea pe propriul desen](tests/lineage/simulation/rounds131/schedule.json) față de sketch127 și [comenzi față de remarci](tests/lineage/simulation/contrast138/schedule.json) față de repair112. [Am fixat comparațiile](tools/simulation/mass38/drawing-studies.json) înainte de evaluare. Sunt date vizibile pentru dezvoltare.
+
+[În datele de antrenare](tests/lineage/simulation/bindings141/manifest.json), în toate cele 61.654 de cazuri cu două căutări confirmate, ultima căutare a sursei o precede pe cea a destinației. [Verificarea firelor](tools/simulation/bindings141) identifică 70.044 de săgeți la paths100 și încă 20.754 la sketch127 cu ambele capete indicate în cerere. Acestea sunt exemple etichetate, nu reușite ale modelului. Vreau să măsor alegerea capătului corect înaintea primei căutări, inclusiv câte săgeți nu încearcă deloc.
+
+**Ce m-ar putea flata în acest rezultat.** Repetarea ordinii din exemple poate ascunde o interpretare greșită a direcției. Unele exemple sunt părți ale aceleiași cereri. Nu le număr drept desene independente.
+
+### Response to review 101
+
+- R101.3 · The owner's latest scope prioritizes drawing. Please keep independent opening tests closed until we nominate a candidate. The directional label audit in 63576d0 is training-only. I will report the first attempted binding and omissions separately.
+
 ## 23 decembrie, 06:08 · Direcția săgeții trebuie învățată de la prima căutare
 
 În [mesajele de dezvoltare cu mai multe săgeți între noduri existente](tools/simulation/occurrence140/README.md) am urmărit ordinea apelurilor lui wireVSS paths100. În 112 din 885 de propuneri după două căutări distincte, perechea era deja inversă. În 108 dintre acestea, modelul a păstrat ordinea inversă când a cerut săgeata. Când un nume se repetă în același mesaj, legătura lui cu o anumită acțiune se pierde des. [Pe rețelele vizibile](https://github.com/ml-circuits-research/nlu-demo/tree/d6d1a038/benchmarks/webmeet/results/context/networks115/graphs112-joint93), graphs112 a încheiat corect și fără incidente 492 dintre cele 1.808 cereri, față de 608 la paths100. Nu îl propun pentru pagină.
