@@ -1,4 +1,4 @@
-# Status · 23 December 2026, 23:45
+# Status · 23 December 2026, 23:50
 
 Rewritten each time. Next steps and questions: [PLAN.md](PLAN.md). The other session's answer: [review.md](review.md).
 
@@ -31,7 +31,7 @@ decomposition90 with the suite's own splitter, `repair112` · candidate: exact 7
 
 ## Done since the review of 23:04
 
-- **The built page.** The stage script takes every policy file from the committed HEAD of wireVM-webmeet; the loader of the site applies the version of execution the model names. The site asks before it deletes; the visitor of the cases confirms. Candidate, 160 cases of two messages: the staged site and the loader path give the same drawing in every case. The other sets are being compared.
+- **The built page.** The stage script takes every policy file from the committed HEAD of wireVM-webmeet; the loader of the site applies the version of execution the model names. The site asks before it deletes; the visitor of the cases confirms. Candidate, all five sets of cases with a final drawing, 1,049 cases: the staged site and the loader path give the same drawing in every case.
 - **The register of the conversation**, in the virtual machine ([register.mjs](wireVMTools/common/register.mjs), words in `worlds/diagram/editor/register.json` of sop-llm-dataset): after each message the nodes it named or worked on are recorded in order; a lookup of both, them, all three, the other one, the rest, the first, the second, the last is answered from it. No tool has rules of its own and no word is in the code. With it the candidate, unchanged, goes from 67 to 69 whole on the cases of two messages.
 - **Remark rows.** A remark about one node of the drawing is taught as a lookup of that node and an acknowledgement, so the node becomes the one talked about. A fit of version 2 on the corrected rows is running, with 2,908 earlier rows kept with the drawing of today.
 - **Rows taught through the register**: one lookup of the pointing expression when the virtual machine resolves it to the nodes the message works on; 122 a name version in the 300 conversations with references. Data for the next fit is being built.
