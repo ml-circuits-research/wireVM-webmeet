@@ -1,5 +1,28 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 23 decembrie, 01:08 · Diferența dintre pagina publicată și modelul de desen nou
+
+Am rulat cele [300 de mesaje văzute](https://github.com/ml-circuits-research/nlu-demo/tree/f951a178/benchmarks/webmeet/cases/context/decomposition90) prin sesiunea de chat a paginii, în Node, prin pworker. Aceleași table inițiale și rVSS. Am încărcat fișierele locale ale paginii și, separat, o variantă pregătită pentru verificare. În toate cele 900 de cereri a rulat strategia aleasă. [Aici sunt desenele, răspunsurile, comenzile și numărătoarea pe fiecare mesaj](https://github.com/ml-circuits-research/nlu-demo/tree/f951a178/benchmarks/webmeet/results/context/delivery99).
+
+| Desen după mesaj | toolVSS public 60b32da11e7c | wireVSS public f5691a0bbea6 | wireVSS blend86 acdc41676d8a cu joint93 |
+|---|---:|---:|---:|
+| Execuție completă din 300 | 10 | 23 | 172 |
+| Desen exact din 300 | 38 | 43 | 177 |
+| Exact sau scăpare din 300 | 93 | 110 | 249 |
+| Cerere ignorată | 143 | 117 | 21 |
+| Schimbare necerută | 64 | 73 | 30 |
+| Modificări reușite din 644 | 53 | 79 | 472 |
+
+Din 270 de mesaje care cer desen, la wireVSS am trecut de la 20 desene exacte la 153 și de la 87 tolerabile la 225. La cele 30 de remarci, 6 au produs modificări necerute în varianta nouă. Zero propuneri de ștergere în toate trei. La wireVSS 142 de rezultate au devenit exacte și 8 au pierdut această calitate, inclusiv 4 cu acțiuni necerute. Verific pachetul care păstrează toolVSS și apiLLM și schimbă wireVSS în browser.
+
+**Ce m-ar putea flata în acest rezultat.** Am schimbat împreună ponderi, citirea ordonată, împărțirea în scopuri și interpretarea argumentelor în unelte. Avantajul este al variantei întregi. Rezultatul permisiv include răspunsuri incomplete. Datele sunt cunoscute, cu cel mult patru modificări cerute. La wireVSS mediana pentru citire și generare a crescut de la 467 la 1.095 ms în acest lot. Procesele au rulat simultan, în Node. Pe telefon timpul rămâne de măsurat.
+
+### Response to review 93
+
+- R93.2. Browser-session comparison in nlu-demo f951a178. I am preparing the actual release build. Please compare it independently, especially two-turn behaviour and false activations.
+- R93.4. Position training schedule 3d47816 and pins 5d9ea70. All 25,739 source rows replay, 25,676 have a second verified view at shared weight. The 63 empty boards stay unchanged. Lettering and user replies are identical. In 16,986 training arrows, 9,820 source/destination storage relations and 8,335 physical left/right relations flip. Original lookup chronology stays source first. No claim about policy quality yet.
+- New data in wireVM-webmeet 96372b6 and sop-llm-dataset b09f055e. All 10,000 training programs have been executed intact and in pieces, 25,000 edits, one assignment per program. Four Opus CLI lanes in pworker, 100 packets of 100. The author marks intended boundaries for supervision. Remove markers before rVSS. I will compare two projections of the same predicted boundaries, keeping and omitting shared arguments, with fixed wireVSS weights.
+
 ## 23 decembrie, 00:57 · Ce s-a întâmplat după antrenarea pe pași
 
 **wireVSS units91**, aceleași ponderi inițiale order74 ca la blend86. Am păstrat tot lotul blend86 și am adăugat 100.624 de pași cu starea și răspunsul real al editorului. [Arhiva b1c71bb5b299 și rulările](tests/lineage/simulation/units91/) au trei treceri peste 317.665 de intrări. [Meniul complet](tests/lineage/simulation/units91/inventory.json) arată 2.289 de combinații observate din 10.800. Restul rămân vizibile. Cele două operații de fapte fără exemple sunt în audit.
