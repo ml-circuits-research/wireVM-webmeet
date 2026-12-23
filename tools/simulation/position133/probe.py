@@ -1,0 +1,192 @@
+"""Run in a pworker CPU job against the activated overlay. No weight files."""
+from argparse import ArgumentParser
+from base64 import b64encode
+from copy import deepcopy
+from io import BytesIO
+import json
+from pathlib import Path
+import subprocess
+import sys
+from types import SimpleNamespace
+from zipfile import ZipFile
+
+import numpy as np
+import torch
+
+here = Path(__file__).resolve().parent
+sys.path.insert(0,str(here.parent))
+from position133.adapter import Training, frozen_arguments, install
+from position133.contract import base, stage
+from position133.prepare import sources, receipt
+import gzip
+from roles103.probe import load_fit, policy, scores
+from roles103.registry import digest, dump, lineage, parent_path, read, root, runs, token, weights
+from roles103.selection import first_epoch
+
+
+class MemoryArchive(BytesIO):
+    """Use the ordinary model exporter without saving a synthetic checkpoint."""
+    def stat(self):
+        return SimpleNamespace(st_size=len(self.getbuffer()))
+
+    def read_bytes(self):
+        return self.getvalue()
+
+
+def portable(fit,projection):
+    buf = MemoryArchive()
+    ws = {'position.'+k:v for k,v in projection.state_dict().items()}
+    fit.pack_weights(buf,ws,dict(mode='wireVSS',dataset='position133-probe'))
+    with ZipFile(buf) as archive:
+        tensors = json.loads(archive.read('manifest.json'))['tensors']
+        body = archive.read('weights')
+    # Feed the identical row-wise int8 tensors to PyTorch and portable WASM.
+    restored = {}
+    for key,spec in tensors.items():
+        n,*tail = spec['shape']
+        start = spec['offset']
+        x = np.frombuffer(body,dtype='<f4',count=n,offset=start)
+        if tail:
+            q = np.frombuffer(body,dtype='i1',count=n*tail[0],offset=start+4*n)
+            x = x[:,None]*q.reshape(n,-1)
+        restored[key.removeprefix('position.')] = torch.tensor(x)
+    reference = deepcopy(projection)
+    reference.load_state_dict(restored,strict=True)
+    return reference,tensors,b64encode(body).decode('ascii')
+
+
+def prefixes(a,batch,raw,extended,key):
+    sizes,edges,offset,atoms = (a[k] for k in ('sizes','edges','offset','atoms'))
+    starts = np.cumsum(sizes)-sizes
+    assert digest(sources/(base+'.json'))==receipt
+    src=read(sources/(base+'.json'))['packs'][key]
+    file=sources/src['file']
+    assert digest(file)==src['coordinates']
+    with gzip.open(file) as fp:
+        order=list(map(json.loads,fp))
+    size,owner,addr,tokens,x=extended[1][2]
+    assert np.array_equal(extended[-1].numpy(),batch[-1].numpy())
+    for i,(row,step,*_) in enumerate(batch[-1].tolist()):
+        start = int(raw.starts[row])
+        syms = a['wire'][start:start+step+1].tolist()
+        assert sizes[syms[-1]]==1
+        use=owner==i
+        expected=list(zip(addr[use].tolist(),tokens[use].tolist(),x[use].tolist(),strict=True))
+        yield dict(features=[atoms[starts[s]:starts[s]+sizes[s]].tolist() for s in syms],
+                   edges=[edges[offset[s]:offset[s+1]].tolist() for s in syms],
+                   order133=order[row],expected=expected)
+
+
+def parity(fit,model,description,raw,examples,x):
+    reference,tensors,weights64 = portable(fit,model.position)
+    width=reference.query.in_features
+    q=((torch.arange(width)%37)-18).float()/32
+    request=dict(description=description,constants=raw.constants,width=width,query=q.tolist(),
+                 tensors=tensors,weights=weights64,prefixes=examples)
+    expected=reference(q.view(1,1,-1).expand(len(examples),1,-1),x)[:,0]
+    result=json.loads(subprocess.check_output(['node',str(here/'parity.mjs')],
+                        input=json.dumps(request,separators=(',',':')).encode()))
+    actual=torch.zeros_like(expected)
+    assert len(result)==len(examples)
+    for i,values in enumerate(result):
+        assert len(values)==raw.constants+len(examples[i]['features'])
+        actual[i,:len(values)]=torch.tensor(values,dtype=expected.dtype)
+    torch.testing.assert_close(actual,expected,rtol=2e-5,atol=1e-5)
+    assert torch.count_nonzero(expected)
+    return dict(prefixes=len(examples),addresses=len(x[1]),exactCoordinates=True,
+                independentTruncation=True,portableInt8=True,
+                maxAbs=float((actual-expected).abs().max()))
+
+
+def check_batch(fit,factory,spec,info,state,index,key,ids):
+    folder = runs/key
+    menu = read(folder/'input4.json')['menu']
+    with np.load(folder/'input4.npz',allow_pickle=False) as z:
+        a = {k:z[k] for k in z.files if k!='memory'}
+    assert not a['dev'].any()
+    raw = fit.Batches(menu,a,'cpu',12)
+    roles = {k:i+1 for i,k in enumerate(info['roles'])}
+    raw.edges[:,1] = np.asarray([0]+[roles.get(k,0) for k in raw.roles])[raw.edges[:,1]]
+    raw.roles = info['roles']
+    factory.add(key,raw)
+    batch = raw.batch(ids)
+    samples,j = np.where(np.arange(max(raw.actions[ids]))<raw.actions[ids,None])
+    indices = raw.before[ids[samples]]+j
+    extended = factory.attach(key,indices,batch)
+    assert np.array_equal(extended[-1].numpy(),raw.gold[indices])
+    assert all(left is right for left,right in zip(extended[1][:2],batch[1],strict=True))
+    assert all(extended[i] is batch[i] for i in (0,2,3,4))
+    mask = torch.tensor(a.get('mask',np.ones(len(raw.gold),np.float32))[indices]).float()
+    mass = torch.tensor(weights(key,spec['sources'][key])[ids[samples]]).float()
+    model = policy(fit,info,state,menu)
+    old = scores(model,batch,mask)
+    calibration = deepcopy(model)
+    rng = torch.random.get_rng_state()
+    install(model,factory.description)
+    assert torch.equal(rng,torch.random.get_rng_state())
+    zero = scores(model,extended,mask)
+    assert torch.equal(old[0],zero[0]) and torch.equal(old[1],zero[1])
+    loss = fit.loss(model,extended,mass,operation_mask=mask)
+    loss.backward()
+    grad=model.position.query.weight.grad
+    assert torch.isfinite(grad).all() and torch.count_nonzero(grad)
+    assert not torch.count_nonzero(model.position.input.weight.grad)
+    gradients=dict(query=int(torch.count_nonzero(grad)))
+    # A fixed, nonzero test tensor is independent of text and labels.
+    with torch.no_grad():
+        w = model.position.query.weight
+        w.copy_(((torch.arange(w.numel()).view_as(w)%19)-9)/256)
+        changed = scores(model,extended,mask)
+        assert torch.equal(old[0],changed[0]) and not torch.equal(old[1],changed[1])
+        frozen_arguments(calibration,factory.description,model.state_dict())
+        assert torch.equal(scores(calibration,batch,mask)[1][:,:,:raw.constants],changed[1][:,:,:raw.constants])
+        examples = list(prefixes(a,batch,raw,extended,key))
+        js = parity(fit,model,factory.description,raw,examples,extended[1][2])
+    model.zero_grad(set_to_none=True)
+    fit.loss(model,extended,mass,operation_mask=mask).backward()
+    hidden = model.position.input.weight.grad
+    assert torch.isfinite(hidden).all() and torch.count_nonzero(hidden)
+    gradients['hiddenAfterNonzero'] = int(torch.count_nonzero(hidden))
+    return dict(order=index,pack=key,physical=factory.doc['packs'][key]['packed'],
+                rows=ids.tolist(),choices=len(indices),labels=token(extended[-1].tolist()),
+                zeroLogitsEqual=True,sameOperations=True,frozenConstantPointersEqual=True,
+                rngPreserved=True,gradients=gradients,parity=js,loss=float(loss.detach()))
+
+
+def check():
+    torch.set_num_threads(1)
+    torch.manual_seed(731)
+    audit = lineage/stage
+    spec = read(audit/'schedule.json')
+    path = parent_path(spec,'wireVSS')
+    fit = load_fit()
+    info,state = fit.unpack(path)
+    factory = Training(audit,spec,info,digest(path))
+    params,report,plan = first_epoch(dict(factory.doc,stage=base,mode='wireVSS'))
+    assert params['schedule']==factory.doc['epochs']
+    keys = list(factory.doc['packs'])
+    positions = set()
+    for lane in ('whole','pieces'):
+        positions.add(next(i for i,(k,_) in enumerate(plan)
+                           if keys[k].startswith('mass38/paths100-'+lane+'-')))
+    reports = []
+    for i in sorted(positions):
+        k,ids = plan[i]
+        result = check_batch(fit,factory,spec,info,state,i,keys[k],ids)
+        reports.append(result)
+        print(result,flush=True)
+    return dict(stage=stage,parent=digest(path),schedule=digest(audit/'schedule.json'),
+                registry=digest(audit/'packs.json'),controlJoint=report,
+                firstEpoch=params['schedule'][0],batches=reports,
+                purpose='CPU structural and gradient parity on registered training prefixes',
+                wasm=digest(root/'models/common/assets/kernels.wasm'),
+                code={name:digest(here/name) for name in ('probe.py','parity.mjs')})
+
+
+if __name__=='__main__':
+    cli = ArgumentParser()
+    cli.add_argument('result',type=Path)
+    dest = cli.parse_args().result
+    if dest.exists():
+        raise FileExistsError(dest)
+    print(dump(dest,check()))
