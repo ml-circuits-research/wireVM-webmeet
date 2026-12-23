@@ -42,6 +42,13 @@ export async function loadCandidate(mode,path,available,trace,{reusePrefix,profi
   }
   if(info.simulation.nominalSpans)runtime.host.nominalSpans=true
   const active=await policy(runtime,info.simulation.arm,available)
+  if(info.simulation.placeholders){
+    // The structure words the archive was trained with. Any other word is encoded as a numbered placeholder.
+    const {createHash}=await import('node:crypto')
+    const list=await readFile(new URL('../../tests/lineage/simulation/starts162/structure-words.json',import.meta.url))
+    if(createHash('sha256').update(list).digest('hex')!==info.simulation.placeholders)throw Error('Wrong structure words')
+    active.lib.config.words=new Set(JSON.parse(list).words)
+  }
   if(info.simulation.quantityMenu){
     if(mode!=='wireVSS'||!info.simulation.sourceOrder||!info.simulation.quantityOverlay)
       throw Error('Wrong count contract')

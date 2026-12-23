@@ -3,7 +3,8 @@ other unknown word stands: the first name of the message is 1, the next 2, and t
 number wherever it comes back, in the message, on the drawing and in the history. The structure words are
 found in the data: every word of the written requests outside their name slots. The reading and the text
 stay as they are, so a tool still reads the real name from the wire the policy points at.
-usage: placeholder.py FOLDER     checks the arithmetic against one pack and prints examples"""
+usage: placeholder.py FOLDER     checks the arithmetic against one pack and prints examples
+       placeholder.py --write    writes the structure words to tests/lineage/simulation/starts162/structure-words.json"""
 from collections import Counter
 from pathlib import Path
 import hashlib, json, re, sys
@@ -136,6 +137,13 @@ def number(z, b, rows, order, words, named, bins):
                 offset=np.concatenate((b['offset'], b['offset'][-1]+np.cumsum(counts))), edges=np.concatenate((b['edges'], b['edges'][pick])),
                 rewritten=int((wire != b['wire']).sum()), entries=len(source))
 
+words_file = Path(__file__).resolve().parents[3]/'tests/lineage/simulation/starts162/structure-words.json'
+if __name__ == '__main__' and sys.argv[1] == '--write':
+    # The list a model is trained and run with. models/common/encoder.mjs reads it through config.words.
+    found = sorted(structure())
+    words_file.write_text(json.dumps(dict(rule='lower-case words met in at least three written requests of starts162, outside the name slots; '
+        'requests kept apart for testing are left out', least=3, words=found), indent=0)+'\n')
+    print(len(found), 'words', hashlib.sha256(words_file.read_bytes()).hexdigest()); sys.exit()
 if __name__ == '__main__':
     folder = Path(sys.argv[1]); p = folder/'pack-0'
     z = dict(np.load(p/'input4.npz')); menu = json.loads((p/'input4.json').read_bytes())['menu']

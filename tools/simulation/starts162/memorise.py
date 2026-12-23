@@ -205,7 +205,8 @@ print('done', n, m['exact'], m['requests'], flush=True)
 if not codes and not letters and not placeholder and not deeper and not limit and not os.environ.get('SMOKE'):
     # Trial weights for a look at the same requests on the path of the page. They stay in runs/ and are never a candidate.
     dest = out.with_name(out.stem+'-weights.zip')
-    params = {**info['simulation'], 'source': f.digest(parent), 'corpus': 'mass38-repair112', 'seed': seed, 'lr': rate, 'steps': n,
+    encoded = {'placeholders': f.digest(folder/'placeholders.json')} if (folder/'placeholders.json').exists() else {}
+    params = {**info['simulation'], **encoded, 'source': f.digest(parent), 'corpus': 'mass38-repair112', 'seed': seed, 'lr': rate, 'steps': n,
               'agreement': agreement, 'starts162': dict(trial=out.stem, copies=copies, share=share)}
     f.pack_weights(dest, {k: v.cpu() for k, v in model.state_dict().items()},
         dict(mode='wireVSS', dataset=menu['dataset'], variant='twice', roles=info['roles'], context=info['context'], simulation=params, argumentContext='prefix'))

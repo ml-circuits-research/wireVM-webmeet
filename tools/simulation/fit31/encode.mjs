@@ -4,6 +4,7 @@ import {withAcknowledgement} from '../../../wireVMTools/misc/acknowledgement.mjs
 import assert from 'node:assert/strict'
 import {createInterface} from 'node:readline'
 import {open} from 'node:fs/promises'
+import {readFileSync} from 'node:fs'
 import {isDeepStrictEqual} from 'node:util'
 import {createHash} from 'node:crypto'
 import {openModel} from '../../../models/common/release.mjs'
@@ -71,6 +72,8 @@ if(process.env.WEBMEET_RELATION_INPUT==='1'){
   await install(active,await fixtures())
 }
 const cfg = active.lib.config
+// WEBMEET_PLACEHOLDERS=structure-words.json: words outside the list are encoded as numbered placeholders.
+if(process.env.WEBMEET_PLACEHOLDERS)cfg.words=new Set(JSON.parse(readFileSync(process.env.WEBMEET_PLACEHOLDERS)).words)
 const codec = encoder(active)
 const log = await open(path, 'wx')
 const sha = x => createHash('sha256').update(JSON.stringify(x)).digest('hex')

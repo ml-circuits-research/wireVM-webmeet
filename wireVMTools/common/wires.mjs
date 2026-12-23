@@ -172,10 +172,11 @@ export function perception(config,sentences,index){
 }
 
 // The application boundary constrains the origin of inputs. The encoder itself
-// receives no dictionary, type-specific rules, raw question or answer.
+// receives no type-specific rules, raw question or answer. Its only word list is the
+// optional set of structure words that is part of a model: see placeholders in encoder.mjs.
 export function represent(config,state,inputs){
   if(state.some(w=>!stateSchema.scopes.document.includes(w.type)&&w.type!=='draw.history'&&!stateSchema.scopes.memory.includes(w.type)))
     throw Error('Expected only board and world observations')
-  const {bins,classes,public:catalog}=config
-  return encodeCircuit({bins,classes,public:catalog},state,inputs)
+  const {bins,classes,public:catalog,words}=config
+  return encodeCircuit({bins,classes,public:catalog,words},state,inputs)
 }
