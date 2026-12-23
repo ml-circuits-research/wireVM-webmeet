@@ -1,0 +1,143 @@
+{
+  "panel": "paths100-joint105/wireVSS",
+  "weights": "32f9f36eaaa8ffaf6dcc1888560261f54a22dced18552aa6a6ed3c1babdfd7c7",
+  "trace": "f6750af021c7a75a908da9d12e11dec7596efb27fab6ff8748aef8de57ddccc6",
+  "graph113": "9a107bb6f83b52865b0d741f8be593acf14f4f0998640508f87edd571ca0f1a7",
+  "method": "3a27b3fccfba374845a7e053d6beeeb442fd0227935867e33927c083875da53a",
+  "scope": "Open drawing development. Never used as a training source.",
+  "counts": {
+    "proposed": 57,
+    "same": 30,
+    "failed": 15,
+    "noLinkGoal": 6,
+    "oneAvailable": 1,
+    "skipped": 15,
+    "namesMissing": 5,
+    "allHitByEndOfTurn": 3,
+    "namesAvailable": 1
+  },
+  "first": [
+    {
+      "id": "painting.2",
+      "call": 6,
+      "node": "obj7",
+      "nodes": 4,
+      "cause": "noLinkGoal",
+      "possible": []
+    },
+    {
+      "id": "compost.3",
+      "call": 3,
+      "node": "obj5",
+      "nodes": 4,
+      "cause": "noLinkGoal",
+      "possible": []
+    },
+    {
+      "id": "cave.1",
+      "call": 6,
+      "node": "obj1",
+      "nodes": 1,
+      "cause": "namesMissing",
+      "possible": []
+    },
+    {
+      "id": "toys.1",
+      "call": 8,
+      "node": "obj2",
+      "nodes": 2,
+      "cause": "namesMissing",
+      "possible": []
+    },
+    {
+      "id": "gazette.3",
+      "call": 5,
+      "node": "obj7",
+      "nodes": 4,
+      "cause": "noLinkGoal",
+      "possible": []
+    },
+    {
+      "id": "gazette.6",
+      "call": 9,
+      "node": "obj2",
+      "nodes": 5,
+      "cause": "noLinkGoal",
+      "possible": []
+    },
+    {
+      "id": "river.2",
+      "call": 3,
+      "node": "obj1",
+      "nodes": 3,
+      "cause": "namesMissing",
+      "possible": []
+    },
+    {
+      "id": "bakery.2",
+      "call": 4,
+      "node": "obj5",
+      "nodes": 3,
+      "cause": "noLinkGoal",
+      "possible": []
+    },
+    {
+      "id": "bakery.5",
+      "call": 6,
+      "node": "obj7",
+      "nodes": 4,
+      "cause": "allHitByEndOfTurn",
+      "possible": []
+    },
+    {
+      "id": "bakery.5",
+      "call": 10,
+      "node": "obj7",
+      "nodes": 4,
+      "cause": "allHitByEndOfTurn",
+      "possible": []
+    },
+    {
+      "id": "nightbus.1",
+      "call": 5,
+      "node": "obj2",
+      "nodes": 2,
+      "cause": "namesMissing",
+      "possible": []
+    },
+    {
+      "id": "solar.4",
+      "call": 3,
+      "node": "obj9",
+      "nodes": 5,
+      "cause": "allHitByEndOfTurn",
+      "possible": []
+    },
+    {
+      "id": "books.1",
+      "call": 11,
+      "node": "obj5",
+      "nodes": 3,
+      "cause": "namesMissing",
+      "possible": []
+    },
+    {
+      "id": "books.4",
+      "call": 3,
+      "node": "obj5",
+      "nodes": 3,
+      "cause": "noLinkGoal",
+      "possible": []
+    },
+    {
+      "id": "cloth.1",
+      "call": 6,
+      "node": "obj4",
+      "nodes": 3,
+      "cause": "namesAvailable",
+      "possible": [
+        6
+      ]
+    }
+  ]
+}
