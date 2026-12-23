@@ -164,8 +164,10 @@ also in its read-only probe. When active the trace includes
 same already selected prefix. A different earlier pointer can change
 later scores. Only direct paired runs establish the full counterfactual.
 
-The primitive is optional. Check it without altering shared sources
-with `git apply --check tools/simulation/isolate107/network.patch`.
+The optional primitive is present from 52fc4b0. Its effect is disabled by default.
+To check that the patch matches the current implementation without changing any
+files, use `git apply --reverse --check tools/simulation/isolate107/network.patch`.
+Use the proof in `tests/lineage/simulation/isolate107/b` for both hard masks on this version.
 The separate [prior installer](prior.mjs) requires version 1 of that
 primitive and the exact source transition from
 `ea31413a5d1f6ee1a08bffdaf73deb9ab534bb77618fdc449e0699c1e626690d`
