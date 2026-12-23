@@ -8,7 +8,7 @@ Runda a treia desenează mai mult, dar face și ce nu i se cere: 35–40 din 100
 
 ## Pași
 
-1. **Modele la vedere.** Înregistrez runda a treia ca studiu, îi urc ponderile și o fac construibilă cu `build-review`, cu tăietorul și regulile noi ca opțiuni. La fel pentru orice rundă următoare pe care o raportez.
+1. **Un singur loc pentru modelul de verificat**, `models/wireVSS/weights/review/`, suprascris de fiecare dată. `build-review` îl construiește cu tăietorul și regulile noi ca opțiuni. Rundele respinse nu intră în git.
 2. **Runda a patra** se termină oricum. O folosesc ca să aflu dacă patru treceri învață mai bine datele. Nu o propun.
 3. **Date pentru runda a cincea**, în lotul `starts162`:
    - mesaje cu o cerere și text obișnuit în jur: motive, amintiri, păreri. Bucățile fără cerere nu fac nimic;

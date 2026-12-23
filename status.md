@@ -11,8 +11,8 @@ wireVSS `repair112`, unchanged since the morning release. Splitter `boundary92`,
 | Model | Weights | Settings measured | State |
 | --- | --- | --- | --- |
 | `repair112` | [candidates/mass38](models/wireVSS/weights/candidates/mass38) | as on the page | public |
-| round 3 of starts162 | not in git yet, registration is the first step of the plan | splitter retrained ([cutter-r3](tests/lineage/simulation/starts162/cutter-r3.json)), `place111`, page rules plus whole names, arrow pairs, reuse of an existing node, a plain statement instead of a question for a missing name | **rejected**, see below |
-| round 4 of starts162 | training, ends around 14:00 | same as round 3 | expected to fail for the same reason |
+| round 3 of starts162 (`starts162r3`) | not in git, rejected | splitter retrained ([cutter-r3](tests/lineage/simulation/starts162/cutter-r3.json)), `place111`, page rules plus whole names, arrow pairs, reuse of an existing node, a plain statement instead of a question for a missing name | **rejected**, see below |
+| round 4 of starts162 | not in git, training until about 14:00 | same as round 3 | expected to fail for the same reason |
 
 ## Measured on the path of the page
 

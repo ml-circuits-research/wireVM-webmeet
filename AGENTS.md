@@ -28,7 +28,7 @@ One home for each kind of data. The layout already exists: use it, do not invent
 - Every batch and every case set has a `README.md` (what it is, who wrote it, row counts, status) and a `manifest.json` (hash and rows of each file).
 - Training and evaluation stay in their two repositories. Never copy a case into a batch. Run `python3 wireVM-webmeet/tools/check-batch.py BATCH CASES` before a fit. A fit does not start when it fails.
 - State in the case README whether a set is independent, used for choosing candidates, or development material whose failures were read.
-- Every model reported in `status.md` has its weights in `wireVM-webmeet/models/<mode>/weights/candidates/`, registered as a study and buildable with `build-review.mjs`. Measure on the path of the page: same splitter, tools and settings. State them. Publish only after the sealed table in `review.md` and the owner's agreement.
+- A model worth checking goes in one slot, `wireVM-webmeet/models/<mode>/weights/review/`, overwritten each time, buildable with `build-review.mjs`, with its exact tool settings in `status.md`. Rejected and intermediate rounds stay out of git. Measure on the path of the page: same splitter, tools and settings. State them. Publish only after the sealed table in `review.md` and the owner's agreement.
 - Record which batches a model was trained on. If a source cannot be traced to a home, list it as missing. Do not call the run reproducible.
 
 ## Language
