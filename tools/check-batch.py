@@ -23,11 +23,15 @@ for p in (batch/'authored').glob('*.jsonl'):
         turns = [''.join(s['text'] for s in t) for t in r['turns']] if 'turns' in r else [r['text']]
         wording |= {clean(re.sub(r'\{[A-H]\}', '_', t)) for t in turns}
 for p in sorted(cases.glob('*.jsonl')):
-    rows = lines(p); same = [r['id'] for r in rows if clean(r['text']) in taught]; near = 0
+    # A case is one message, or several in order.
+    said = lambda r: r['turns'] if 'turns' in r else [r['text']]
+    rows = lines(p); same = [r['id'] for r in rows if any(clean(t) in taught for t in said(r))]; near = 0
     for r in rows:
-        t = r['text']
-        for n in sorted({*r['nodes'], *r['board']['nodes']}, key=len, reverse=True): t = re.sub(re.escape(n), '_', t, flags=re.I)
-        near += clean(t) in wording
+        blank = []
+        for t in said(r):
+            for n in sorted({*r['nodes'], *r['board']['nodes']}, key=len, reverse=True): t = re.sub(re.escape(n), '_', t, flags=re.I)
+            blank.append(clean(t))
+        near += any(t in wording for t in blank)
     print(f'{p.name}: {len(rows)} requests, {len(same)} executed in training word for word, {near} with a taught wording')
     if same: bad.append(f'{p.name}: {len(same)} requests are training requests')
 print('\n'.join(bad) or 'ok'); sys.exit(bool(bad))
