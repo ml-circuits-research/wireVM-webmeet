@@ -151,7 +151,9 @@ export function perception(config,sentences,index){
   if(config.valueProjection!=='nominal-v1')linkedValues(syntax,config.copyGroup,sources)
   if(config.valueProjection==='connected-nominals-v2')connectedValues(syntax,config.copyGroup,sources)
   const offered=config.sourceOrder&&sentences.length?sourceValues(sentences,sources):sources
-  for(const value of [...offered.keys()].sort(sort)){
+  // By default the values are laid out in alphabetical order, so the place of a name among them changes with its
+  // spelling. valueOrder 'text' keeps the order in which the reading meets them.
+  for(const value of config.valueOrder==='text'?[...offered.keys()]:[...offered.keys()].sort(sort)){
     const ids=[...offered.get(value)],key=handle(value)
     let source=ids[0]
     if(ids.length>1){

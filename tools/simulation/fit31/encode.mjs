@@ -73,6 +73,8 @@ if(process.env.WEBMEET_RELATION_INPUT==='1'){
 }
 const cfg = active.lib.config
 // WEBMEET_PLACEHOLDERS=structure-words.json: words outside the list are encoded as numbered placeholders.
+// WEBMEET_VALUE_ORDER=text: the values a tool can be pointed at keep the order of the text.
+if(process.env.WEBMEET_VALUE_ORDER)active.host.valueOrder=process.env.WEBMEET_VALUE_ORDER
 if(process.env.WEBMEET_PLACEHOLDERS)cfg.words=new Set(JSON.parse(readFileSync(process.env.WEBMEET_PLACEHOLDERS)).words)
 const codec = encoder(active)
 const log = await open(path, 'wx')

@@ -35,6 +35,7 @@ Object.assign(runtime.host,{sourceOrder:true,nominalSpans:true,discussionFocus:t
   parameterRules:{name:'whole',arrow:true,pairs:true,property:true,size:true,lookup:true}})
 Object.assign(runtime,{inputCondition:'input4',readReply})
 const active=await policy(runtime,'frozen')
+if(process.env.WEBMEET_VALUE_ORDER)runtime.host.valueOrder=process.env.WEBMEET_VALUE_ORDER
 if(process.env.WEBMEET_PLACEHOLDERS)active.lib.config.words=new Set(JSON.parse(readFileSync(process.env.WEBMEET_PLACEHOLDERS,'utf8')).words)
 const counts={}
 const tally=k=>{counts[k]=(counts[k]??0)+1}

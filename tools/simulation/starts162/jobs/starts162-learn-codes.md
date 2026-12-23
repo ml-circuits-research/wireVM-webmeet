@@ -9,7 +9,7 @@ One measurement of what the policy learns from drawing rows, with word codes dis
 
 ## command
 ```
-bash -c 'SOP_GPU_LOCK=/home/salboaie/work/sopworlds/.pworker-home/control/gpu-shared.lock SOP_GPU_MEM_FRACTION=0.25 OMP_NUM_THREADS=2 ../soplang-nlu/tools/gpu-run.sh ~/nlp-venv/bin/python -Bu tools/simulation/starts162/memorise.py ${out} ${folder} ${copies} ${share} ${seed} ${rows} ${test} ${codes}'
+~/nlp-venv/bin/python -Bu tools/simulation/starts162/memorise.py ${out} ${folder} ${copies} ${share} ${seed} ${rows} ${test} ${codes}
 ```
 
 ## inputs
@@ -19,5 +19,5 @@ bash -c 'SOP_GPU_LOCK=/home/salboaie/work/sopworlds/.pworker-home/control/gpu-sh
 
 ## resources
 ```json
-{"mode":"shared","memGiB":24,"cwd":"/home/salboaie/work/sopworlds/wireVM-webmeet","launcher":false,"stallTimeoutMs":3600000}
+{"mode":"shared","memGiB":28,"cwd":"/home/salboaie/work/sopworlds/wireVM-webmeet","env":{"SOP_GPU_MEM_FRACTION":"0.25","OMP_NUM_THREADS":"2"},"stallTimeoutMs":3600000,"progress":"'step': (\\d+)"}
 ```

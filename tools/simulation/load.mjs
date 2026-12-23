@@ -42,6 +42,7 @@ export async function loadCandidate(mode,path,available,trace,{reusePrefix,profi
   }
   if(info.simulation.nominalSpans)runtime.host.nominalSpans=true
   const active=await policy(runtime,info.simulation.arm,available)
+  if(info.simulation.valueOrder)active.host.valueOrder=info.simulation.valueOrder
   if(info.simulation.placeholders){
     // The structure words the archive was trained with. Any other word is encoded as a numbered placeholder.
     const {createHash}=await import('node:crypto')

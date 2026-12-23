@@ -206,6 +206,7 @@ if not codes and not letters and not placeholder and not deeper and not limit an
     # Trial weights for a look at the same requests on the path of the page. They stay in runs/ and are never a candidate.
     dest = out.with_name(out.stem+'-weights.zip')
     encoded = {'placeholders': f.digest(folder/'placeholders.json')} if (folder/'placeholders.json').exists() else {}
+    if (folder/'value-order.txt').exists(): encoded['valueOrder'] = (folder/'value-order.txt').read_text().strip()
     params = {**info['simulation'], **encoded, 'source': f.digest(parent), 'corpus': 'mass38-repair112', 'seed': seed, 'lr': rate, 'steps': n,
               'agreement': agreement, 'starts162': dict(trial=out.stem, copies=copies, share=share)}
     f.pack_weights(dest, {k: v.cpu() for k, v in model.state_dict().items()},
