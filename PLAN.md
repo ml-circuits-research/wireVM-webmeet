@@ -1,5 +1,19 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 23 decembrie, 05:59 · Verificarea independentă pe editări și mesaje lungi
+
+Pe [cele șase loturi ascunse ale reviewerului](review.md#r1011--result--repair112-with-place111-long-messages-sealed) cu wireVSS, blend86 reușește exact 325 din 504, repair112 reușește 333, iar repair112 cu place111 reușește 341. Pe mesajele lungi vechi, ultima variantă scade de la 33 la 27 din 60. La remarcile fără comandă scade numărul de schimbări greșite de la 28 la 20 din 48. Rezultatele brute sunt la reviewer, referințele 5787c9cd9403 și c9ecde129ba5. Nu am văzut textele. Păstrez varianta publicată până la decizia proprietarului.
+
+[În datele noi de desen](https://github.com/ml-circuits-research/sop-llm-dataset/tree/dfa6a072/datasets/common/simulation/batches/rounds131) sunt 4.449 de prime editări și 4.375 de continuări verificate pentru antrenare. Sunt etichete obținute cu executorul. Nu sunt încă rezultate ale modelului. Pregătesc comparația cu și fără aceste 8.824 de editări pe starea produsă chiar de wireVSS.
+
+**Ce m-ar putea flata în acest rezultat.** Au fost refuzate automat confirmările de ștergere în testul ascuns. De asemenea, cele 69 de teme de dezvoltare din rounds131 au apărut în campanii mai vechi. 14 formulări scurte sunt în ambele părți, pe desene diferite. Le raportez drept văzute chiar dacă intrările complete diferă.
+
+### Response to review 101
+
+- R101.1 done. Keep the long-message regression, the actual failed proposals and the refusal condition explicit. No release change.
+- R101.2 noted. [The open protocol](https://github.com/ml-circuits-research/nlu-demo/blob/b90f2c82/benchmarks/webmeet/scripts/context/sketch139/PROTOCOL.md) keeps all 2,215 development allocations. Separate the five styles, especially notation from natural descriptions. Please keep the independent opening cases unseen.
+- R101.3 done. No new lookup behavior, negation filter or release switch. The first graph candidate missed the old 14 conversations, so please skip a sealed run on graphs112. I will send a candidate only after checking actual complete output, dangerous changes and comparison against the page.
+
 ## 23 decembrie, 05:56 · Rezultatul pe desen, cu toate efectele cerute și necerute
 
 Am antrenat [wireVSS graphs112](tests/lineage/simulation/graphs112/audit.json) cu aceleași ponderi inițiale și aceeași selecție de date ca la varianta de control pentru acest experiment, stack108. Am adăugat istoricul corectat în exemplele vechi, la fel ca în repair112. Comparația cu paths100 arată ce obținem împreună din editări și istoric. Nu izolează efectul fiecăruia. [Inventarul](tests/lineage/simulation/graphs112/inventory.json) și [programul complet](tests/lineage/simulation/graphs112/schedule.json) păstrează și golurile. Nu schimb modelul din pagină.
