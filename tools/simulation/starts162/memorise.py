@@ -80,6 +80,9 @@ def attach_letters(b, path):
         elif r in HEAD: e[5] = capital(t) or digit(t)
         else: e[6] += capital(t); e[7] += digit(t)
     b.letters = torch.from_numpy(extra).to(b.vectors.device)
+placeholder = bool(os.environ.get('PLACEHOLDER'))
+if placeholder:
+    holder = module('holder', here/'placeholder.py'); structure, named = holder.structure(), holder.roles()
 sets, family, ids, copy = [], [], [], []
 for name in packs:
     b, meta, _ = f.data(runs/name/'input4', info)
@@ -87,6 +90,17 @@ for name in packs:
     assert len(rows) == len(b.actions)
     if codes: attach_codes(b, runs/name/'input4.npz')
     if letters: attach_letters(b, runs/name/'input4.npz')
+    if placeholder:
+        # PLACEHOLDER=1: a word that is not a structure word gets one placeholder code in the wires. See placeholder.py.
+        with np.load(runs/name/'input4.npz') as z: z = {k: z[k] for k in ('atoms', 'sizes', 'vectors', 'terms')}
+        source = [json.loads(l) for l in (runs/name).with_name('rows-'+Path(name).name.split('-')[1]+'.jsonl').open()]
+        vectors, terms, changed = holder.apply(z, source, structure, named, meta['menu']['bins'])
+        big = np.zeros((len(z['sizes']), max(z['sizes'])), np.int16); first = np.cumsum(z['sizes'])-z['sizes']
+        for k in range(big.shape[1]):
+            some = z['sizes'] > k; big[some, k] = terms[first[some]+k]
+        assert b.terms.shape == big.shape and b.vectors.shape == vectors.shape
+        b.vectors, b.terms = torch.from_numpy(vectors).to(b.vectors.device), torch.from_numpy(big).to(b.terms.device)
+        print(name, 'placeholders in', changed, 'slots', flush=True)
     sets.append(b); family.append([r['parent'] for r in rows]); ids.append([r['id'] for r in rows])
     copy.append([int(r['id'][len(r['parent'])+1:].split('-')[0]) for r in rows])
 menu = meta['menu']; ops = [o or 'STOP' for o in menu['ops']]
@@ -154,7 +168,7 @@ for p in (model.words, model.lexical): p.requires_grad_(False)
 opt = torch.optim.AdamW([p for p in model.parameters() if p.requires_grad], lr=rate)
 by = defaultdict(list)
 for i, j in pool: by[i].append(j)
-setting = dict(folder=str(folder.relative_to(runs)), copies=copies, letters=letters, test=test or copies, share=share, seed=seed, codes=codes, rows=len(pool), wordings=wordings(pool),
+setting = dict(folder=str(folder.relative_to(runs)), copies=copies, letters=letters, placeholder=placeholder, test=test or copies, share=share, seed=seed, codes=codes, rows=len(pool), wordings=wordings(pool),
                renamedRows=len(renamed), unseenRows=len(panel), unseenWordings=wordings(panel), parent=f.digest(parent), rate=rate)
 print(setting, flush=True)
 plan, log, start, n = [], [], time.monotonic(), 0
@@ -179,7 +193,7 @@ while True:
 s, _ = measure(model, check, True); m, wrong = measure(model, renamed, True); u, _ = measure(model, panel, True)
 out.write_text(json.dumps(dict(**setting, steps=n, log=log, trained=s, otherNames=m, unseen=u, wrongOtherNames=wrong), indent=1)+'\n')
 print('done', n, m['exact'], m['requests'], flush=True)
-if not codes and not letters and not limit and not os.environ.get('SMOKE'):
+if not codes and not letters and not placeholder and not limit and not os.environ.get('SMOKE'):
     # Trial weights for a look at the same requests on the path of the page. They stay in runs/ and are never a candidate.
     dest = out.with_name(out.stem+'-weights.zip')
     params = {**info['simulation'], 'source': f.digest(parent), 'corpus': 'mass38-repair112', 'seed': seed, 'lr': rate, 'steps': n,

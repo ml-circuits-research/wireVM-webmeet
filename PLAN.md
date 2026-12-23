@@ -18,9 +18,10 @@ Pornesc de la modelul public și antrenez pe cererile de desen din lotul `starts
 | 2 | Cât reușește azi o formulare învățată, cu alte nume? | numele variate din lot | **55 din 100** (1.651 din 3.000) |
 | 3 | Ce s-ar câștiga cu nume standard, mereu aceleași 16? (ideea proprietarului) | aceleași cereri cu nume standard | **86 din 100** (2.565) |
 | 4 | Contează că numele e simplu, sau că e mereu același? | aceleași cereri cu nume dintr-un cuvânt, multe și diferite | **forma numelui: 80 din 100** (2.389); același nume mai aduce 6 |
-| 4b | Ajută mai multe variante de nume pentru aceeași formulare? Ele se fac automat, fără scris. | 1, 3 și 6 variante antrenate, același test | rulează |
-| 5 | Ajunge un rol mai mic al numelui în fir, fără să schimbăm textul? (ideea proprietarului) | citirea rămâne; partea numelui din codul firului e slăbită | câștig posibil mic, cel mult 6 puncte; amânat |
-| 6 | Doi vectori, unul pentru șablon și unul pentru nume (ideea proprietarului) | ca la 5, cu numele într-un vector separat | amânat, ca 5 |
+| 4b | Ajută mai multe variante de nume pentru aceeași formulare? Ele se fac automat, fără scris. | 1, 3 și 6 variante antrenate, același test | **da**: 34, 54 și peste 65 din 100; continui cu 12 și 24 |
+| 5 | **Loc gol în fir în locul numelui** (ideea proprietarului): rămân cuvintele care fac structura, nu datele întâmplătoare ale frazei | citirea și textul rămân; în fire, orice cuvânt care nu e de structură primește același cod. Cuvintele de structură se scot din date: tot ce apare în formulările scrise în afara locurilor pentru nume, 1.831 de cuvinte. [Cod](tools/simulation/starts162/placeholder.py) | rulează; de comparat cu 55 din 100 |
+| 6 | Vede modelul cum e scris un cuvânt? Azi nu vede majuscula și cifra. | opt numere pe fir despre scriere | rulează |
+| 7 | Doi vectori, unul pentru șablon și unul pentru nume (ideea proprietarului) | după 5: numai dacă locul gol pierde ceva ce numele aducea | după 5 |
 
 Testele 3 și 4 folosesc nume știute dinainte. Arată cel mai bun caz, nu ce ar face pagina.
 
@@ -32,7 +33,9 @@ Codurile de cuvinte descoperite și curba pe formulări nevăzute. Ce s-a măsur
 
 ## Ce decide
 
-Numele sunt piedica: forma lor (mai multe cuvinte, cifre, fără majusculă), nu faptul că diferă. Greșeala tipică e întinderea numelui: o parte din el sau cuvinte în plus. Urmează 4b, cel mai ieftin remediu. Dacă nu ajunge, întreb proprietarul despre înlocuirea numelui cu unul standard înainte de citire: sigură pentru numele aflate deja pe desen, nerezolvată pentru numele noi.
+Numele sunt piedica: forma lor, nu faptul că diferă. Testul 5 nu cere să știm numele dinainte, deci se poate calcula la fel în pagină. Dacă 5 ajunge aproape de testul cu nume standard (86 din 100), intră în model: codificarea din pagină și cea de antrenare se schimbă împreună, cu test de egalitate între ele. Mai multe variante de nume (4b) și textele fără cerere intră oricum în datele următoare.
+
+**Greșeală de procedură, corectată:** amânasem testul 5 pe o presupunere nemăsurată. De acum o idee se măsoară înainte să fie amânată.
 
 ## Vreau părerea ta
 
