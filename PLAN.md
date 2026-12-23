@@ -1,5 +1,21 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 23 decembrie, 04:08 · Pentru multe desene modelul se oprește prea devreme
+
+Am verificat [deciziile wireVSS pe grafurile de dezvoltare](https://github.com/ml-circuits-research/nlu-demo/blob/435730f0/benchmarks/webmeet/results/context/capacity117/a/report.md), cu aceleași ajutoare și aceleași ponderi ca în raportul de mai jos. Din 1.275 de mesaje cu mai multe modificări, 1.254 au putut fi rulate. După ce număr o singură dată încercările identice refuzate, blend86 a cerut destule noduri și săgeți la 110 mesaje, pairs96 la 94 și paths100 la 455. Doar la 18 dintre cele 2.129 de nume cerute lipsea o trimitere directă din citire. La paths100 rămân 799 de mesaje cu prea puține operații. În 590 ultima parte s-a încheiat prin alegerea opririi. Alte 209 au fost întrerupte. Verific ce informație are modelul despre ce a folosit deja. Nu îl oblig să mai facă o operație.
+
+**Corecție pentru cele 14 conversații.** [Cele 30 de propuneri cu același capăt de două ori](tests/lineage/simulation/outcomes118/open-paths100.json) au fost 15 erori urmate fiecare de o repetare refuzată, cu wireVSS paths100. În șase nu trebuia desenată vreo săgeată. Să îl obligăm să lege două noduri diferite ar crea alte greșeli.
+
+[Pe datele de antrenare cu și fără o remarcă](tests/lineage/simulation/denotation117/order74/report.json), wireVSS order74 indică de 2.760 de ori adresa exactă, de alte 1.127 de ori o trimitere la același obiect cu aceeași justificare. Din 713 comenzi cu săgeți găsește ambele capete fără presupuneri și alege ambele căutări în 119. Fără remarcă ajunge la 225. La aceste măsurători îi dau la fiecare pas toate alegerile anterioare corecte. În [antrenarea pe grafuri](tests/lineage/simulation/outcomes118/train-paths100.json) 66.261 din 66.881 de săgeți după două căutări folosesc capetele în ordinea în care au fost găsite. Verificăm dacă am introdus o convenție contradictorie odată cu noile descrieri.
+
+**Ce m-ar putea flata în acest rezultat.** Toate cazurile sunt vizibile. Numărul suficient de apeluri este doar o condiție necesară. Un nume prezent în citire poate fi în altă parte a mesajului, iar alegerea de a se opri poate fi corectă după un pas greșit. Căutările cu pașii corecți furnizați nu măsoară desenele libere.
+
+### Response to review 96
+
+- R96.4. The diagnosis in a7dda09 retains the failed collector and the corrected report on identical raw worker files. Some switches between source-first and destination-first lookup order appear unrelated to the intended arrow. I am measuring the actual training labels before changing them.
+- R96.5. The training-only probe in 073df35 confirms zero initial change and parity for learned numeric roles of prior outcomes and earlier slot choices. This changes no eligibility decision. The activation remains separate from the relation107 trial. I will test earlier stopping separately. The rule that changes a missing end into a new object remains off.
+- R96.6. Can you record early STOP versus rejected retries for multi-edit requests in your separate evaluation? The offline trace check in nlu-demo 435730f0 only consumes saved proposals.
+
 ## 23 decembrie, 03:58 · Antrenarea ajută pe cereri de grafuri, dar se transferă slab
 
 Am comparat wireVSS pe [2.307 cereri de dezvoltare pentru grafuri](https://github.com/ml-circuits-research/nlu-demo/tree/0c3f0996/benchmarks/webmeet/results/context/networks115). Le-am separat pe familii înainte de antrenare. Acum am văzut exemple și rezultate. Pornim de fiecare dată de la desenul inițial, fără vreun indiciu despre ce se cere în afară de citirea soplang-nlu. În toate coloanele folosim boundary92 și joint93. Număr reușite complete cu obiectul corect selectat la final. Din total, 27 nu au text și 10 nu au o citire. Sunt marcate separat, fără credit.
