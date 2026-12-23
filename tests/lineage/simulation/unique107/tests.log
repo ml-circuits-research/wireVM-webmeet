@@ -1,0 +1,268 @@
+TAP version 13
+# Subtest: only an external role can reverse the same pair, without mutating the request
+ok 1 - only an external role can reverse the same pair, without mutating the request
+  ---
+  duration_ms: 9.32321
+  type: 'test'
+  ...
+# Subtest: a duplicate has no second selected endpoint even after two successful lookups
+ok 2 - a duplicate has no second selected endpoint even after two successful lookups
+  ---
+  duration_ms: 2.460931
+  type: 'test'
+  ...
+# Subtest: a nonselected third object or an unbound endpoint cannot repair a call
+ok 3 - a nonselected third object or an unbound endpoint cannot repair a call
+  ---
+  duration_ms: 0.66552
+  type: 'test'
+  ...
+# Subtest: negation on an explicit local direction keeps the editor contradiction
+ok 4 - negation on an explicit local direction keeps the editor contradiction
+  ---
+  duration_ms: 0.580769
+  type: 'test'
+  ...
+# Subtest: two different commands cannot lend each other an endpoint
+ok 5 - two different commands cannot lend each other an endpoint
+  ---
+  duration_ms: 0.747329
+  type: 'test'
+  ...
+# Subtest: rename and set-label keep the subject and bind the exact offered nominal
+ok 6 - rename and set-label keep the subject and bind the exact offered nominal
+  ---
+  duration_ms: 1.594081
+  type: 'test'
+  ...
+# Subtest: a public value, an unrelated subject, or missing evidence cannot extend a name
+ok 7 - a public value, an unrelated subject, or missing evidence cannot extend a name
+  ---
+  duration_ms: 0.297392
+  type: 'test'
+  ...
+# Subtest: a complete offered name stays separate from a following attachment
+ok 8 - a complete offered name stays separate from a following attachment
+  ---
+  duration_ms: 0.339296
+  type: 'test'
+  ...
+# Subtest: an occurrence merged from two current nominals has no unique attachment
+ok 9 - an occurrence merged from two current nominals has no unique attachment
+  ---
+  duration_ms: 0.404145
+  type: 'test'
+  ...
+# Subtest: the flag and operation filter are explicit and existing edge edits are untouched
+ok 10 - the flag and operation filter are explicit and existing edge edits are untouched
+  ---
+  duration_ms: 0.943953
+  type: 'test'
+  ...
+# Subtest: the added class keeps the complete old domain, width, constants and all literal addresses
+ok 11 - the added class keeps the complete old domain, width, constants and all literal addresses
+  ---
+  duration_ms: 2.841411
+  type: 'test'
+  ...
+# Subtest: the very same source can name a node 5, add five nodes, or remain untouched
+ok 12 - the very same source can name a node 5, add five nodes, or remain untouched
+  ---
+  duration_ms: 2.476195
+  type: 'test'
+  ...
+# Subtest: all matching cardinals stay selectable and labels containing numbers stay literal
+ok 13 - all matching cardinals stay selectable and labels containing numbers stay literal
+  ---
+  duration_ms: 1.723522
+  type: 'test'
+  ...
+# Subtest: typed current vm.num is used directly, fractions, ordinals and stale pointers are rejected
+ok 14 - typed current vm.num is used directly, fractions, ordinals and stale pointers are rejected
+  ---
+  duration_ms: 0.644384
+  type: 'test'
+  ...
+# Subtest: unsupported cardinal interpretations never select a default quantity
+ok 15 - unsupported cardinal interpretations never select a default quantity
+  ---
+  duration_ms: 0.334129
+  type: 'test'
+  ...
+# Subtest: the effect matches repeated shape primitives on a nonempty board, including current layout and collisions
+ok 16 - the effect matches repeated shape primitives on a nonempty board, including current layout and collisions
+  ---
+  duration_ms: 0.961697
+  type: 'test'
+  ...
+# Subtest: a capacity failure cannot truncate the number or leave partial results
+ok 17 - a capacity failure cannot truncate the number or leave partial results
+  ---
+  duration_ms: 1.020721
+  type: 'test'
+  ...
+# Subtest: the same current numeral can be a literal name or a counted creation
+ok 18 - the same current numeral can be a literal name or a counted creation
+  ---
+  duration_ms: 478.647027
+  type: 'test'
+  ...
+# Subtest: a word cardinal publishes handles which the same program can then use
+ok 19 - a word cardinal publishes handles which the same program can then use
+  ---
+  duration_ms: 266.87431
+  type: 'test'
+  ...
+# Subtest: a rejected count publishes no partial objects before a valid independent call
+ok 20 - a rejected count publishes no partial objects before a valid independent call
+  ---
+  duration_ms: 159.13287
+  type: 'test'
+  ...
+# Subtest: the authorized contract is opt-in and class IDs agree with the training codec
+ok 21 - the authorized contract is opt-in and class IDs agree with the training codec
+  ---
+  duration_ms: 4.927349
+  type: 'test'
+  ...
+# Subtest: every option, role, feature, vector and address agrees with linked JS batch encoding
+ok 22 - every option, role, feature, vector and address agrees with linked JS batch encoding
+  ---
+  duration_ms: 59.996479
+  type: 'test'
+  ...
+# Subtest: a counted call publishes exactly once and the same literal remains a name
+ok 23 - a counted call publishes exactly once and the same literal remains a name
+  ---
+  duration_ms: 4.816645
+  type: 'test'
+  ...
+# Subtest: an explicitly selected direction can confirm a modifier and cannot be inverted
+ok 24 - an explicitly selected direction can confirm a modifier and cannot be inverted
+  ---
+  duration_ms: 9.166041
+  type: 'test'
+  ...
+# Subtest: an incidental clause pointer cannot supply a second nominal
+ok 25 - an incidental clause pointer cannot supply a second nominal
+  ---
+  duration_ms: 2.362418
+  type: 'test'
+  ...
+# Subtest: independent coordinated clauses keep their own references
+ok 26 - independent coordinated clauses keep their own references
+  ---
+  duration_ms: 1.164818
+  type: 'test'
+  ...
+# Subtest: an unknown extension stays unresolved even with a better overlap than its rival
+ok 27 - an unknown extension stays unresolved even with a better overlap than its rival
+  ---
+  duration_ms: 1.372081
+  type: 'test'
+  ...
+# Subtest: strict control resolves the whole exact first complement and records its coordinates
+ok 28 - strict control resolves the whole exact first complement and records its coordinates
+  ---
+  duration_ms: 6.944695
+  type: 'test'
+  ...
+# Subtest: the second typed slot can locate the clause without becoming the subject
+ok 29 - the second typed slot can locate the clause without becoming the subject
+  ---
+  duration_ms: 6.021766
+  type: 'test'
+  ...
+# Subtest: strict alone refuses focus, position, property and relative anchors
+ok 30 - strict alone refuses focus, position, property and relative anchors
+  ---
+  duration_ms: 4.519941
+  type: 'test'
+  ...
+# Subtest: valid, guessed, and ambiguous policy pointers retain their exact original result
+ok 31 - valid, guessed, and ambiguous policy pointers retain their exact original result
+  ---
+  duration_ms: 1.581826
+  type: 'test'
+  ...
+# Subtest: a used reference or stale focus cannot turn into a fresh subject
+ok 32 - a used reference or stale focus cannot turn into a fresh subject
+  ---
+  duration_ms: 0.957441
+  type: 'test'
+  ...
+# Subtest: a unique guessed overlap or a tie never becomes a new exact match
+ok 33 - a unique guessed overlap or a tie never becomes a new exact match
+  ---
+  duration_ms: 2.577443
+  type: 'test'
+  ...
+# Subtest: no edits of absent or unrelated objects, reversed names or competing labels
+ok 34 - no edits of absent or unrelated objects, reversed names or competing labels
+  ---
+  duration_ms: 10.795067
+  type: 'test'
+  ...
+# Subtest: a repeated, external, or incomplete source is ineligible
+ok 35 - a repeated, external, or incomplete source is ineligible
+  ---
+  duration_ms: 1.210113
+  type: 'test'
+  ...
+# Subtest: a lookup discloses weak evidence even when there is no later edit
+ok 36 - a lookup discloses weak evidence even when there is no later edit
+  ---
+  duration_ms: 1.23933
+  type: 'test'
+  ...
+# Subtest: history and presentation retain one notice and the successful change
+ok 37 - history and presentation retain one notice and the successful change
+  ---
+  duration_ms: 0.114624
+  type: 'test'
+  ...
+# Subtest: a rejected call cannot masquerade as a completed choice
+ok 38 - a rejected call cannot masquerade as a completed choice
+  ---
+  duration_ms: 0.173248
+  type: 'test'
+  ...
+# Subtest: a unique object in a separate group is a visible weak inference
+ok 39 - a unique object in a separate group is a visible weak inference
+  ---
+  duration_ms: 9.927163
+  type: 'test'
+  ...
+# Subtest: a unique named attribute group is distinct from a bare replacement colour
+ok 40 - a unique named attribute group is distinct from a bare replacement colour
+  ---
+  duration_ms: 6.503207
+  type: 'test'
+  ...
+# Subtest: an earlier failed hint can refer to a separate sentence only in the goal arm
+ok 41 - an earlier failed hint can refer to a separate sentence only in the goal arm
+  ---
+  duration_ms: 3.065475
+  type: 'test'
+  ...
+# Subtest: no promotion on competing, already consumed, negative or unavailable evidence
+ok 42 - no promotion on competing, already consumed, negative or unavailable evidence
+  ---
+  duration_ms: 2.300114
+  type: 'test'
+  ...
+# Subtest: the policy keeps ambiguous, successful and explicitly restricted readings
+ok 43 - the policy keeps ambiguous, successful and explicitly restricted readings
+  ---
+  duration_ms: 1.010433
+  type: 'test'
+  ...
+1..43
+# tests 43
+# suites 0
+# pass 43
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3694.077195
