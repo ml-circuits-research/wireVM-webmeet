@@ -718,3 +718,9 @@ wireVMTools/diagram/target-menu.mjs,protocol,"[""target=draw.node"",""direction=
 wireVMTools/diagram/target-menu.mjs,protocol,"[""draw.object"",""draw.node""]","Existing edit signatures, inherited object types and allowed current source classes."
 wireVMTools/diagram/target-menu.mjs,protocol,"[""draw.object"",""draw.node"",""draw.edge"",""draw.group""]","Existing edit signatures, inherited object types and allowed current source classes."
 wireVMTools/diagram/target-menu.mjs,protocol,"[""syntax.clause"",""syntax.nominal"",""syntax.coordination"",""syntax.relation"",""vm.evidence"",""channel.turn""]","Existing edit signatures, inherited object types and allowed current source classes."
+wireVMTools/common/vm.mjs,protocol,"[""rule=quantity"",""decision=hint"",""overrode"",""confidence=none"",""hint"",""resolved"",""reason=typed current cardinal selected by policy"",""used"",""consumed"",""skipped""]",Receipt for a count explicitly selected by the policy as a typed node argument.
+wireVMTools/diagram/draw.mjs,protocol,"[""type=tool.draw-find"",""args"",""mem"",""evidence""]",Typed lookup arguments and evidence handles for the selected branch.
+wireVMTools/diagram/parameters/reference-groups.mjs,protocol,"[""colour"",""shape"",""size"",""extremum""]",Attribute keys attached to the original editor lookup result.
+wireVMTools/diagram/parameters/reference-groups.mjs,protocol,"[""ordinal"",""rank"",""relative"",""side"",""distanceFromEnd"",""reverse""]",Spatial basis fields returned by the lookup provider.
+wireVMTools/diagram/parameters/reference-groups.mjs,protocol,"[""definite111"",""place111"",""near111""]",Named experimental lookup scope variants.
+wireVMTools/diagram/parameters/reference-groups.mjs,protocol,"[""rule=lookup"",""arm"",""reason"",""overrode"",""confidence"",""decision"",""hint"",""raw"",""report"",""consumed"",""used"",""skipped"",""guessed"",""segment"",""resolved""]",Trace fields for a failed lookup and its candidate references.

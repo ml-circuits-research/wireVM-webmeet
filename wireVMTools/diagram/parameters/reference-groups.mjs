@@ -65,14 +65,16 @@ export function referenceGroups(c,scene,query,focus,scope,call,raw){
   function finish(reason,winner){
     const result=winner?.result??raw
     const consumed=winner?.indices??[]
+    const selected=parts.filter(p=>consumed.includes(p.index))
+    const resolvedQuery=winner?words(selected):query
     const target=winner&&scene.objects.find(o=>o.id===result.objects[0])
     const resolution={rule:'lookup',arm,reason,overrode:!!winner,confidence:winner?'weak':'none',
       decision:winner?'rule':'hint',hint:{query,status:raw.status,objects:raw.objects},raw,report,consumed,
-      used:parts.filter(p=>consumed.includes(p.index)).map(p=>p.value),
+      used:selected.map(p=>p.value),
       skipped:parts.filter(p=>!consumed.includes(p.index)).map(p=>p.value),
       guessed:!!winner,segment:winner?.segments.length===1?winner.segments[0]:null,
-      resolved:{query:winner?.text??query,status:result.status,objects:result.objects}}
-    if(target)resolution.disclosure={source:winner.text,label:target.label||target.id,id:target.id}
+      resolved:{query:resolvedQuery,status:result.status,objects:result.objects}}
+    if(target)resolution.disclosure={source:resolvedQuery,label:target.label||target.id,id:target.id}
     return {result,resolution}
   }
   if(raw.status!=='missing')return finish('retain '+raw.status)
