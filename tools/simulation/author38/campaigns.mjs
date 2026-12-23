@@ -1,4 +1,7 @@
 export const jobs={
+  opuscount104:['opuscount104','count104'],
+  sonnetcount104:['sonnetcount104','count104'],
+  haikucount104:['haikucount104','count104'],
   opuspaths100:['opuspaths100','paths100'],
   sonnetpaths100:['sonnetpaths100','paths100'],
   haikupaths100:['haikupaths100','paths100'],
