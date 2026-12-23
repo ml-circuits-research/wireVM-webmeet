@@ -21,11 +21,33 @@ parent = runs/'repair112/wireVSS-mass38-repair112-731-joint.zip'
 info, state = f.unpack(parent)
 relation, _ = base.relations(info, state, packs, packs)
 info, state = relation.info, relation.state
+# CODES=codes.npz adds the discovered code of each word in a syntax wire, kept apart by the slot it fills.
+# The new layer starts at zero, so the first answer is that of the public model.
+codes = os.environ.get('CODES'); groups = dict(verb=0, head=1, dependent=2, marker=3, conjunction=3, modifier=4, discourse=4, auxiliary=4, negation=4)
+def attach_codes(b, path):
+    def seed(t):
+        h = 2166136261
+        for c in t.encode(): h = ((h ^ c)*16777619) & 0xffffffff
+        return h or 1
+    global table, known
+    if 'table' not in globals():
+        z = np.load(codes); table, known = z['codes'].astype(np.int16), {}
+        for i, w in enumerate(z['words'].tolist()):
+            for x in (w, w.capitalize(), w.upper()): known.setdefault(seed('v'+x), i)
+    slot = {seed('r'+json.dumps(['syntax.'+t, k, 'str', n], separators=(',', ':'))): g
+            for t in ('clause', 'nominal', 'relation', 'coordination') for k, g in groups.items() for n in range(12)}
+    with np.load(path) as z: atoms, sizes = z['atoms'], z['sizes']
+    owner = np.repeat(np.arange(len(sizes)), sizes); extra = np.zeros((len(sizes), 5, table.shape[1]), np.int16)
+    for n in np.flatnonzero(np.isin(atoms[:, 0], np.array(list(slot), np.uint32))):
+        w = known.get(int(atoms[n, 1]))
+        if w is not None: extra[owner[n], slot[int(atoms[n, 0])]] += table[w]
+    b.vectors = torch.cat((b.vectors, torch.from_numpy(extra.reshape(len(sizes), -1)).to(b.vectors.device)), 1)
 sets, family, ids = [], [], []
 for name in packs:
     b, meta, _ = f.data(runs/name/'input4', info)
     rows = [json.loads(l) for l in (runs/name/'input4.jsonl').open()]
     assert len(rows) == len(b.actions)
+    if codes: attach_codes(b, runs/name/'input4.npz')
     sets.append(b); family.append([r['parent'] for r in rows]); ids.append([r['id'] for r in rows])
 menu = meta['menu']; ops = [o or 'STOP' for o in menu['ops']]
 part = lambda p: int(hashlib.sha256(p.encode()).hexdigest()[:8], 16)
@@ -70,6 +92,10 @@ def train(name, pool, steps, rate=.00015, thaw=False, every=None):
     torch.manual_seed(731); rng = np.random.default_rng(731)
     model = f.MODELS['wireVSS']({**menu, 'context': info['context']}, info['roles'])
     model.enable_argument_context(prefix=True); model.load_state_dict(state, strict=True); model = model.cuda()
+    if codes:
+        width = 5*table.shape[1]; layer = model.codes = torch.nn.Linear(width, 192, bias=False).cuda(); torch.nn.init.zeros_(layer.weight)
+        plain = model.embed
+        model.embed = lambda v, t, c: plain(v[:, :-width], t, c)+layer(v[:, -width:].float()/127)
     if not thaw:
         for p in (model.words, model.lexical): p.requires_grad_(False)
     opt = torch.optim.AdamW([p for p in model.parameters() if p.requires_grad], lr=rate)
@@ -104,7 +130,8 @@ plan = [('500 rows, as in training', few, 2500, .00015, False, 500), ('500 rows,
         ('500 rows, word vectors trained, faster', few, 2500, .0006, True, 500)]
 plan += [(f'{k}/8 of the wordings', share(k), 3000, .00015, False, 3000) for k in (1, 2, 4, 8)]
 plan += [('8/8 of the wordings, word vectors trained, faster', share(8), 3000, .0006, True, 3000)]
-report = dict(parent=f.digest(parent), packs=packs, rows=len(rows), families=len({x for s in family for x in s}), unseenFamilies=len({family[i][j] for i, j in unseen}), runs=[])
+if codes: plan = [('8/8 of the wordings, discovered codes', share(8), 3000, .00015, False, 1000), ('1/8 of the wordings, discovered codes', share(1), 3000, .00015, False, 3000)]
+report = dict(parent=f.digest(parent), codes=codes, packs=packs, rows=len(rows), families=len({x for s in family for x in s}), unseenFamilies=len({family[i][j] for i, j in unseen}), runs=[])
 print({k: v for k, v in report.items() if k != 'runs'}, flush=True)
 for p in plan:
     report['runs'].append(train(*p)); out.with_suffix('.part').write_text(json.dumps(report, indent=1))
