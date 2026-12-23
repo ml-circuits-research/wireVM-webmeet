@@ -1,0 +1,1395 @@
+{
+  "version": "isolate107.v1",
+  "split": "train",
+  "stage": "blend86",
+  "schedule": "919eae928db8458a9fb69a3babed7e6396d143c3b5c7f9bc1136b65fa2b05a46",
+  "registry": "1893e34046912f112625ec0e8d69185daefd1b94b09135e24aae035623a17988",
+  "menu": "073c67869678346144c9e1ffd9c20e2dd921b75c5f49db03ff95c4bf6a8d3f90",
+  "files": {
+    "tools/simulation/isolate107/collect.mjs": "268a99260a6c6f82fd5a5a9b2154e1ab958bd239f52433b395eaea7f88d9ba67",
+    "tools/simulation/isolate107/islands.mjs": "2aa6f1ecc8985c2540895cfa395092c39a88f5bee6e51b61dd27b5d1246674fc",
+    "models/common/training/translate.mjs": "c88d308ac56b110fcb08ac8983b3586184097eedc55e18f3004ab3a7b87c37d9",
+    "models/common/archive.mjs": "de272f042879a649bd90637f02c6dd020f92cc402f7d05cea1e918d9ebdc18d1",
+    "wireVMTools/common/wires.mjs": "4f36b8fcf5adab58333347e9ec5e88c50cb831bbd86663e805eab7cb16f32016",
+    "wireVMTools/common/source-order.mjs": "54e76e9942f48fd0f0ee3e01b267fafd25e84c5c45b791f965b6307a7052ee70",
+    "wireVMTools/common/parser.mjs": "de672c4b40ba342dc5d7bce90dc75334ee3528b3a59804f791a5ecf74c50a648"
+  },
+  "rows": 217041,
+  "families": 10390,
+  "counts": {
+    "noAdmittedScene": 54355,
+    "fewDetached": 130256,
+    "oneOwner": 12206,
+    "severalOwners": 13245,
+    "uncertainPointer": 5334,
+    "noCoordinates": 346,
+    "noOwner": 1098,
+    "crossing": 171,
+    "sharedCoordinate": 18,
+    "emptyGroup": 12
+  },
+  "pooled": {
+    "drawing/oneOwner": 6986,
+    "drawing/severalOwners": 10419,
+    "noDrawing/noOwner": 1088,
+    "mixed/oneOwner": 4598,
+    "mixed/severalOwners": 2680,
+    "drawing/noOwner": 10,
+    "noDrawing/oneOwner": 622,
+    "noDrawing/severalOwners": 146
+  },
+  "writers": {
+    "claude-code-opus": {
+      "oneOwner": 2041,
+      "severalOwners": 1381,
+      "noOwner": 614
+    },
+    "codex-grammar": {
+      "severalOwners": 6409,
+      "noOwner": 230,
+      "oneOwner": 618
+    },
+    "codex-agent": {
+      "oneOwner": 6,
+      "severalOwners": 5
+    },
+    "claude-opus-5-5": {
+      "severalOwners": 1856,
+      "oneOwner": 3236,
+      "noOwner": 64
+    },
+    "gpt-6.2-sol": {
+      "oneOwner": 301,
+      "severalOwners": 72
+    },
+    "claude-sonnet-5-5": {
+      "severalOwners": 1295,
+      "oneOwner": 2143,
+      "noOwner": 68
+    },
+    "claude-haiku-5-5": {
+      "severalOwners": 2052,
+      "oneOwner": 2254,
+      "noOwner": 122
+    },
+    "gpt-6.1-terra": {
+      "severalOwners": 95,
+      "oneOwner": 489
+    },
+    "gpt-6-luna": {
+      "severalOwners": 80,
+      "oneOwner": 1118
+    }
+  },
+  "sources": {
+    "trunk59/s1/bound54-exchanges-v1": {
+      "file": "000.jsonl.gz",
+      "hash": "d5dd5288654c74ff7ba3316d00123bb505c28eb785e51a18d4d4f4b6f9e54be8",
+      "rows": 9150,
+      "outcomes": {
+        "noAdmittedScene": 9150
+      }
+    },
+    "trunk59/s1/bound54-stories35-scene": {
+      "file": "001.jsonl.gz",
+      "hash": "af3576c6dd55085e283b49ec353f2a3a24d8ec2f9d8740024d257162e533728d",
+      "rows": 1654,
+      "outcomes": {
+        "noAdmittedScene": 1654
+      }
+    },
+    "trunk59/s1/relabel54-mass38-name39-balanced": {
+      "file": "002.jsonl.gz",
+      "hash": "aee7fc374435e85a71c9d57041bf52da8dc8105ef63ad8416990e61a03bcca9b",
+      "rows": 3201,
+      "outcomes": {
+        "noAdmittedScene": 3201
+      }
+    },
+    "trunk59/s1/bound54-mass38-drawPlans38": {
+      "file": "003.jsonl.gz",
+      "hash": "dc0a6910e3e6123b3f6e69dfa597f780c02bc9999e58b0a308b73a94dcca484c",
+      "rows": 1630,
+      "outcomes": {
+        "noAdmittedScene": 1630
+      }
+    },
+    "trunk59/s1/mass38-factsPlans38": {
+      "file": "004.jsonl.gz",
+      "hash": "71be96fb0982dd01dee81d70bdf3ad0a37f5abac8d59672782d658ccda5e06c5",
+      "rows": 327,
+      "outcomes": {
+        "noAdmittedScene": 327
+      }
+    },
+    "trunk59/s1/conversationPlans38-knowledge": {
+      "file": "005.jsonl.gz",
+      "hash": "02f979ff086a4a8948cc7185a1b1b85dd42284f1d3ab930da34520bc2322b11c",
+      "rows": 0,
+      "outcomes": {
+        "noAdmittedScene": 0
+      }
+    },
+    "conversationPlans38/observeFast": {
+      "file": "006.jsonl.gz",
+      "hash": "c2555ba87d4f2c9d8fbca06637dba18e7ddfa1e44b5b4c74f3345caf526d9676",
+      "rows": 1989,
+      "outcomes": {
+        "noAdmittedScene": 1989
+      }
+    },
+    "conversationPlans38/infer": {
+      "file": "007.jsonl.gz",
+      "hash": "8e68f2fcafd9f57e02d5f8cdce2f8aa112809b42cf7ae1a11f920ce7afcaa60e",
+      "rows": 2118,
+      "outcomes": {
+        "noAdmittedScene": 2118
+      }
+    },
+    "trunk59/s1/relabel54-conversationPlans38-flows": {
+      "file": "008.jsonl.gz",
+      "hash": "5ca509dc906b33b65db38adb536b8417f46d72ef8a40bad9f3bc14997f7ad6e9",
+      "rows": 111,
+      "outcomes": {
+        "noAdmittedScene": 111
+      }
+    },
+    "conversationPlans38/supplement": {
+      "file": "009.jsonl.gz",
+      "hash": "525c2094125138c3188bd72fc62feb21da31245178e6978ad2de40f46fdc3418",
+      "rows": 140,
+      "outcomes": {
+        "noAdmittedScene": 140
+      }
+    },
+    "trunk59/s1/bound54-mass38-drawFill39": {
+      "file": "010.jsonl.gz",
+      "hash": "a65f9284e3435931f1ff9740dbd4c898017e2f76ddd9840580da581299275986",
+      "rows": 74,
+      "outcomes": {
+        "noAdmittedScene": 74
+      }
+    },
+    "relabel54/mass38-drawSchema39": {
+      "file": "011.jsonl.gz",
+      "hash": "e2c91a5c4876eae2a018c0553a151d15df35c3973b03d5f1bcb1c5a6db5de92e",
+      "rows": 58,
+      "outcomes": {
+        "noAdmittedScene": 58
+      }
+    },
+    "trunk59/s1/relabel54-mass38-name39-fresh": {
+      "file": "012.jsonl.gz",
+      "hash": "bc97b1cefcfddfabe7a05b38be32c5dd5b2a921bf1203e96845da49263b7e2e1",
+      "rows": 1997,
+      "outcomes": {
+        "noAdmittedScene": 1997
+      }
+    },
+    "mass38/pairs39-revision": {
+      "file": "013.jsonl.gz",
+      "hash": "92906877b0088b01c48f14955a0e373ae4160b2a3d6eb0e6c505869ccf3580c6",
+      "rows": 40,
+      "outcomes": {
+        "noAdmittedScene": 40
+      }
+    },
+    "trunk59/s1/bound54-mass38-pairs39-00": {
+      "file": "014.jsonl.gz",
+      "hash": "d033587e91dbe063c307775dc8bdbd75168716b4361c393de49eb7b5f0e656ca",
+      "rows": 1467,
+      "outcomes": {
+        "noAdmittedScene": 1467
+      }
+    },
+    "trunk59/s1/bound54-mass38-pairs39-01": {
+      "file": "015.jsonl.gz",
+      "hash": "4d0f1bb1618c488818409e5e8859af095d9ca14a10e668c137ded5ce4fb2cdc7",
+      "rows": 1403,
+      "outcomes": {
+        "noAdmittedScene": 1403
+      }
+    },
+    "trunk59/s1/bound54-mass38-pairs39-02": {
+      "file": "016.jsonl.gz",
+      "hash": "8953d5eef590bcbcf9d5ad767d9c1690c0ff69948a4b5574d07f5ca9c77f099d",
+      "rows": 1437,
+      "outcomes": {
+        "noAdmittedScene": 1437
+      }
+    },
+    "trunk59/s1/bound54-mass38-pairs39-03": {
+      "file": "017.jsonl.gz",
+      "hash": "d7cfd9a21908810634f88204e619290397ac9e6478479489d880ae1d05846752",
+      "rows": 1434,
+      "outcomes": {
+        "noAdmittedScene": 1434
+      }
+    },
+    "trunk59/s1/bound54-mass38-pairs39-04": {
+      "file": "018.jsonl.gz",
+      "hash": "774913cace8c6f156f4bf6f1cd416279f8c0911fa2c94cdf38c791170dafcd1d",
+      "rows": 1433,
+      "outcomes": {
+        "noAdmittedScene": 1433
+      }
+    },
+    "trunk59/s1/bound54-mass38-pairs39-05": {
+      "file": "019.jsonl.gz",
+      "hash": "69174586de2501b3d866f2e5bc94a7a6f354ff70f18634b82bdcecb23d02645a",
+      "rows": 1426,
+      "outcomes": {
+        "noAdmittedScene": 1426
+      }
+    },
+    "trunk59/s1/bound54-mass38-pairs39-06": {
+      "file": "020.jsonl.gz",
+      "hash": "49873a6d39ca21d28a3870a3f5bf73ae820ec4d5d2292cc6d22ebf6f8a582852",
+      "rows": 1433,
+      "outcomes": {
+        "noAdmittedScene": 1433
+      }
+    },
+    "trunk59/s1/bound54-mass38-pairs39-07": {
+      "file": "021.jsonl.gz",
+      "hash": "650f4ac5b4411e94d7ffdf77d6ced9a925bb415d6358b3a1cc61eefbef49021e",
+      "rows": 1413,
+      "outcomes": {
+        "noAdmittedScene": 1413
+      }
+    },
+    "conversationPlans38/multi": {
+      "file": "022.jsonl.gz",
+      "hash": "cbbc57207ad5b948f017605dd7233ebea2836d6def1f04dc50442942f20b5b28",
+      "rows": 1826,
+      "outcomes": {
+        "noAdmittedScene": 1826
+      }
+    },
+    "conversationPlans38/multiFill": {
+      "file": "023.jsonl.gz",
+      "hash": "6848eaa92ff0ac89eb9a3b50b3d034c0e1326d952a24e126210421aec3e43bb4",
+      "rows": 125,
+      "outcomes": {
+        "noAdmittedScene": 125
+      }
+    },
+    "conversationPlans38/multiShort": {
+      "file": "024.jsonl.gz",
+      "hash": "fafb76b074d44ec7da7914dde483f123a9fcd17f616dd1e63501da675aaeedd5",
+      "rows": 20,
+      "outcomes": {
+        "noAdmittedScene": 20
+      }
+    },
+    "trunk59/s1/conversationPlans38-returns": {
+      "file": "025.jsonl.gz",
+      "hash": "95798a207cf9c3f63317fc5e93fb7c3034abef77b40e89889951b317fda85b41",
+      "rows": 1287,
+      "outcomes": {
+        "noAdmittedScene": 1287
+      }
+    },
+    "conversationPlans38/neutral": {
+      "file": "026.jsonl.gz",
+      "hash": "8874e548f71beae3b9a17c8431a92324c1bc0483b6253251a1a07ce334853ec8",
+      "rows": 1720,
+      "outcomes": {
+        "noAdmittedScene": 1720
+      }
+    },
+    "conversationPlans38/refusal": {
+      "file": "027.jsonl.gz",
+      "hash": "1303f5c9f3f36d7a19408507d7244df2164b2015b0b09de6e69a9e0b33f4b714",
+      "rows": 432,
+      "outcomes": {
+        "noAdmittedScene": 432
+      }
+    },
+    "relabel54/mass38-rename39": {
+      "file": "028.jsonl.gz",
+      "hash": "a0cd21e4518fa94600eea5bc09289152d489a12489362c4df375d9d5e4b4033b",
+      "rows": 658,
+      "outcomes": {
+        "noAdmittedScene": 658
+      }
+    },
+    "interrupted39": {
+      "file": "029.jsonl.gz",
+      "hash": "d96d4959b91e56685999d138f270f30513abf8f41a3be69a489208e898a3cb5b",
+      "rows": 4270,
+      "outcomes": {
+        "noAdmittedScene": 4270
+      }
+    },
+    "mass38/order74-refresh-lookup41-plans-0-1-opus-0": {
+      "file": "030.jsonl.gz",
+      "hash": "bedaaaf256132a914274fb9c69004f370a308b302311aec7b9f9817bc1c1016d",
+      "source": "05e71f5264bf8d6fe440d2a73fd5d46fad105ba4014cc8800bd685bbaa2dd3ce",
+      "rows": 4121,
+      "outcomes": {
+        "fewDetached": 4050,
+        "oneOwner": 70,
+        "severalOwners": 1
+      }
+    },
+    "mass38/order74-refresh-lookup41-plans-0-1-opus-1": {
+      "file": "031.jsonl.gz",
+      "hash": "2a3df21862eaa197bf8ae3ba53cf09190535e3295726e671c4cbf44b5a477ea0",
+      "source": "ac2881821ed56359738b0f1b984681a04f5b3e52bdc1b4e663e9c877607eff00",
+      "rows": 4129,
+      "outcomes": {
+        "fewDetached": 4026,
+        "oneOwner": 102,
+        "severalOwners": 1
+      }
+    },
+    "mass38/order74-refresh-lookup41-plans-0-1-opus-2": {
+      "file": "032.jsonl.gz",
+      "hash": "e1488224bea6f8ac0ad2a7dd7c415a80d9073a7febd95036aef270191bed416f",
+      "source": "2c878a849bfc941967d864198d58e80e918a885b97db6ffa8fe8bf0dc7daad37",
+      "rows": 4121,
+      "outcomes": {
+        "fewDetached": 4062,
+        "oneOwner": 59
+      }
+    },
+    "mass38/order74-refresh-lookup41-compound-0-1-opus-0": {
+      "file": "033.jsonl.gz",
+      "hash": "c3ab1543947cc532a67c90ca9f56419b4cd39c1c5c4328285edab5192ec2dda8",
+      "source": "5036ca7e073787f61ebdcc61b9439a11d0874dc7d578263efb64c349ecaf878c",
+      "rows": 2009,
+      "outcomes": {
+        "severalOwners": 739,
+        "fewDetached": 1228,
+        "uncertainPointer": 41,
+        "noCoordinates": 1
+      }
+    },
+    "mass38/order74-refresh-lookup41-compound-0-1-opus-1": {
+      "file": "034.jsonl.gz",
+      "hash": "a9619235b6e742c7c3466c5659ae104a537af3de912dbcfd8f690a3bbbfad583",
+      "source": "0b77773916ce67848d80a8b71e23cdced69835472defaa4475d110c61aa05591",
+      "rows": 2008,
+      "outcomes": {
+        "uncertainPointer": 40,
+        "fewDetached": 1237,
+        "severalOwners": 730,
+        "noCoordinates": 1
+      }
+    },
+    "mass38/order74-refresh-lookup41-compound-0-1-opus-2": {
+      "file": "035.jsonl.gz",
+      "hash": "72774ae946f95d7624f09c7144efd2bc05420859c432ae4280f599719c2fd2b2",
+      "source": "4a0f276be54d413a8e723978552e85e8b85439b087c90d83cf3434fc26bd1e5d",
+      "rows": 2009,
+      "outcomes": {
+        "severalOwners": 731,
+        "fewDetached": 1243,
+        "uncertainPointer": 33,
+        "noCoordinates": 1,
+        "oneOwner": 1
+      }
+    },
+    "mass38/order74-refresh-lookup41-relative-0-1-opus-0": {
+      "file": "036.jsonl.gz",
+      "hash": "9ee69707690d9efc58df7531e4f9ef0592a8ee1466bfb499ca32bc9d708601f8",
+      "source": "5e1e079798482873d9f893831829b45bbaf5d5ee9a8bb771c3d726f5be38f704",
+      "rows": 3726,
+      "outcomes": {
+        "fewDetached": 2745,
+        "severalOwners": 860,
+        "uncertainPointer": 88,
+        "noCoordinates": 3,
+        "oneOwner": 30
+      }
+    },
+    "mass38/order74-refresh-lookup41-relative-0-1-opus-1": {
+      "file": "037.jsonl.gz",
+      "hash": "558ef7faf23bc101945a4246cd0a90a6e79038de114b37ba5a0ec642c3bc615f",
+      "source": "e34355476ceaa4e164b3be5e5e896cd4e60eb6acf0f66f18c8ed9773ffbe90e0",
+      "rows": 3725,
+      "outcomes": {
+        "fewDetached": 2691,
+        "severalOwners": 896,
+        "uncertainPointer": 100,
+        "oneOwner": 34,
+        "noCoordinates": 4
+      }
+    },
+    "mass38/order74-refresh-lookup41-relative-0-1-opus-2": {
+      "file": "038.jsonl.gz",
+      "hash": "959df47df6f719915533f2b71e5c98fe3ea5dd5b91f22ff1d8fffecdd496e549",
+      "source": "4261da1b7943054ea305c1888c75d2a7933163939a5d4625ad788391f03c9e5a",
+      "rows": 3725,
+      "outcomes": {
+        "severalOwners": 892,
+        "fewDetached": 2722,
+        "oneOwner": 31,
+        "uncertainPointer": 77,
+        "noCoordinates": 3
+      }
+    },
+    "mass38/order74-refresh-lookup41-controls-0-0": {
+      "file": "039.jsonl.gz",
+      "hash": "3f27280e467f6dd90c73fb2530d7dc1fe32d2fdea349ed15cee79143d2b3263d",
+      "source": "8eb021452f154490e9e2df49de3ac2b3024ae2288e78b49d401043aec8a1f979",
+      "rows": 1953,
+      "outcomes": {
+        "fewDetached": 1693,
+        "noOwner": 69,
+        "oneOwner": 190,
+        "noCoordinates": 1
+      }
+    },
+    "mass38/order74-refresh-lookup41-controls-0-1": {
+      "file": "040.jsonl.gz",
+      "hash": "283cefd7b6f5e31b21130a16c7ed2921e56d713273942eeab778bc737e5bf99b",
+      "source": "ef4f47d1bc7ed2bee6819a96a5b2e42dec22e0b290af7baa5867f3d60cbc36ad",
+      "rows": 1959,
+      "outcomes": {
+        "fewDetached": 1668,
+        "noOwner": 82,
+        "oneOwner": 204,
+        "noCoordinates": 5
+      }
+    },
+    "mass38/order74-refresh-lookup41-controls-0-2": {
+      "file": "041.jsonl.gz",
+      "hash": "08ddb5c86950f83e30617e763083355dcddb680c32894a9c8805fe50d46c205d",
+      "source": "e6d38a447213f0874411b1a766974d1e66d75249915b6f51f53fe35591f3b54f",
+      "rows": 1951,
+      "outcomes": {
+        "oneOwner": 224,
+        "fewDetached": 1645,
+        "noOwner": 79,
+        "noCoordinates": 3
+      }
+    },
+    "mass38/order74-refresh-lookup41-neighbours-0-1-2-3-4-0": {
+      "file": "042.jsonl.gz",
+      "hash": "c2008051ecf4fdfcd9f541cd84401ba2c647513e0437832009826ed3a5575eba",
+      "source": "7ea8c2e2b9240b428dd25cd915ae723c239e4dc194feb75d25f9e61bbf6ffca4",
+      "rows": 4209,
+      "outcomes": {
+        "severalOwners": 698,
+        "fewDetached": 3474,
+        "noCoordinates": 1,
+        "uncertainPointer": 36
+      }
+    },
+    "mass38/order74-refresh-lookup41-neighbours-0-1-2-3-4-1": {
+      "file": "043.jsonl.gz",
+      "hash": "b561ae74fb6a20db260e99cd5eebc510cf088b28b28ce9b22d79fd3c31cebc99",
+      "source": "300ee905bb8ea8f7c3570a097755e97d6c8b84e0cfc18b7239654c53c5a0b9c8",
+      "rows": 4209,
+      "outcomes": {
+        "severalOwners": 711,
+        "fewDetached": 3476,
+        "uncertainPointer": 20,
+        "noCoordinates": 2
+      }
+    },
+    "mass38/order74-refresh-lookup41-neighbours-0-1-2-3-4-2": {
+      "file": "044.jsonl.gz",
+      "hash": "1af6dedd4c3c94cbcfeb3540d3f87de4d2a30e201cb46b9bbd9cc1c41516bbed",
+      "source": "e36e5045321fbe49d558c4a3f48f280cd15aa8c993cfff7269e1d915bdd904a1",
+      "rows": 4208,
+      "outcomes": {
+        "fewDetached": 3507,
+        "severalOwners": 680,
+        "noCoordinates": 3,
+        "uncertainPointer": 18
+      }
+    },
+    "mass38/order74-refresh-lookup41-plans45-opus-0": {
+      "file": "045.jsonl.gz",
+      "hash": "922ebbfcc444c86c2a0398aad22a832dff2a09159a0fa1671991f54ee31d2c98",
+      "source": "f26d93cc7ae9b7f449be62e192db10c793d456d56d5e7fd199c3e6c622dce396",
+      "rows": 541,
+      "outcomes": {
+        "fewDetached": 467,
+        "oneOwner": 71,
+        "severalOwners": 3
+      }
+    },
+    "mass38/order74-refresh-lookup41-plans45-opus-1": {
+      "file": "046.jsonl.gz",
+      "hash": "70deb507a963df60a41ad8f94fa5219a6747d4abe5572463043c76315ed65bd6",
+      "source": "ff8b030b2bb737967e9b056f5129832747fb6221a80c6f6b2ebb885c8f09025a",
+      "rows": 541,
+      "outcomes": {
+        "fewDetached": 460,
+        "oneOwner": 78,
+        "severalOwners": 3
+      }
+    },
+    "mass38/order74-refresh-lookup41-plans45-opus-2": {
+      "file": "047.jsonl.gz",
+      "hash": "55d5995ea7c1fecc5fbf8b8c2c51512844fd9a9235b16954295a9c0ae977e7c4",
+      "source": "49b541e659d23ade3f81f7173b006f5e9264ba7ebed2acc44bc6c1b4edc0b103",
+      "rows": 542,
+      "outcomes": {
+        "oneOwner": 81,
+        "fewDetached": 460,
+        "uncertainPointer": 1
+      }
+    },
+    "mass38/order74-refresh-lookup41-compound45-opus-0": {
+      "file": "048.jsonl.gz",
+      "hash": "5aa95aba85a10fa9cd4a2dfe36e219f7b489d5a9cf68fa860bae8127959fa3e2",
+      "source": "f8979a8c95157476d947df0ea22b894e216965726b22778c1ba494afcf7c1dca",
+      "rows": 1015,
+      "outcomes": {
+        "fewDetached": 966,
+        "uncertainPointer": 18,
+        "severalOwners": 28,
+        "oneOwner": 1,
+        "noCoordinates": 1,
+        "crossing": 1
+      }
+    },
+    "mass38/order74-refresh-lookup41-compound45-opus-1": {
+      "file": "049.jsonl.gz",
+      "hash": "16de15d09341a25231b79773370cd5c95f0c662e7b6f2508b1b84aace3f21d9a",
+      "source": "88cd612874ca43008f53146c81577c2e8bb049f682848c5e6ae868e080e63523",
+      "rows": 1013,
+      "outcomes": {
+        "fewDetached": 960,
+        "uncertainPointer": 17,
+        "severalOwners": 33,
+        "noCoordinates": 2,
+        "crossing": 1
+      }
+    },
+    "mass38/order74-refresh-lookup41-compound45-opus-2": {
+      "file": "050.jsonl.gz",
+      "hash": "a34f35e7d3cdbd28be2ee1223f143eed362dae347fa7844460678383ec1a21ef",
+      "source": "00cf5ec74bb0de68f0e763473cd3a239f3bea7491632c5a81d1afda80c911819",
+      "rows": 1013,
+      "outcomes": {
+        "fewDetached": 944,
+        "severalOwners": 48,
+        "oneOwner": 1,
+        "uncertainPointer": 19,
+        "noCoordinates": 1
+      }
+    },
+    "mass38/order74-refresh-lookup41-relative45-opus-0": {
+      "file": "051.jsonl.gz",
+      "hash": "48359b00742946014b566e2c2d668d83ab03e8cbd553442c45eddde3cfd8c8f1",
+      "source": "1c3377204cfbd08835157ef6dcdf0fa8f228a1516fbde03dffd926abc9e1b2c2",
+      "rows": 1603,
+      "outcomes": {
+        "fewDetached": 1327,
+        "oneOwner": 173,
+        "severalOwners": 62,
+        "noCoordinates": 21,
+        "uncertainPointer": 20
+      }
+    },
+    "mass38/order74-refresh-lookup41-relative45-opus-1": {
+      "file": "052.jsonl.gz",
+      "hash": "c9b0f95d72ba4e3e2589ad2c8ca8f505366c048e7ac443c755b99ec9cbb63dd7",
+      "source": "72bd9eacde1e4da8242333d1703c5d36d4a468c50b31f1ceb65f060f35a2a62e",
+      "rows": 1602,
+      "outcomes": {
+        "severalOwners": 56,
+        "fewDetached": 1359,
+        "noCoordinates": 22,
+        "oneOwner": 149,
+        "uncertainPointer": 16
+      }
+    },
+    "mass38/order74-refresh-lookup41-relative45-opus-2": {
+      "file": "053.jsonl.gz",
+      "hash": "5b934ffbd8d8a0aa106669f57311c4bf0571f3e472b58066bdf35dab2cf03c54",
+      "source": "71e47a77e53fc5729ffd4b95eccba4bc59e91b164ff51964ee5fc76155800a2a",
+      "rows": 1599,
+      "outcomes": {
+        "fewDetached": 1312,
+        "oneOwner": 171,
+        "severalOwners": 83,
+        "noCoordinates": 20,
+        "uncertainPointer": 13
+      }
+    },
+    "mass38/order74-refresh-lookup41-controls45-opus-0": {
+      "file": "054.jsonl.gz",
+      "hash": "f1d3a1408b3161389a93531818b245e0b71f851aaa5581cce169f6c5a35669fb",
+      "source": "655141a283b574af10bfebe562dcb0b06c327e8061003671946192ef80d36e36",
+      "rows": 2395,
+      "outcomes": {
+        "fewDetached": 1987,
+        "noCoordinates": 5,
+        "noOwner": 188,
+        "oneOwner": 209,
+        "uncertainPointer": 5,
+        "sharedCoordinate": 1
+      }
+    },
+    "mass38/order74-refresh-lookup41-controls45-opus-1": {
+      "file": "055.jsonl.gz",
+      "hash": "0176de219751a63b4244b961808296c384efdc3640172ef408ae9d5b135756f7",
+      "source": "db830928721b79c8227a5374aa81ecbeb5a66e43b9a15aff8152225b7d13ae39",
+      "rows": 2403,
+      "outcomes": {
+        "oneOwner": 220,
+        "noOwner": 227,
+        "fewDetached": 1952,
+        "uncertainPointer": 3,
+        "crossing": 1
+      }
+    },
+    "mass38/order74-refresh-lookup41-controls45-opus-2": {
+      "file": "056.jsonl.gz",
+      "hash": "1bcb46277ccf5994f34f745de8300418b1a90bdfa827729d61fa0fea9eef8591",
+      "source": "5f4854548a269aa0e4653c48031d255eb514a6c349bbe31998b9a23c9df63d90",
+      "rows": 2401,
+      "outcomes": {
+        "fewDetached": 1981,
+        "oneOwner": 213,
+        "noOwner": 199,
+        "noCoordinates": 4,
+        "uncertainPointer": 3,
+        "sharedCoordinate": 1
+      }
+    },
+    "mass38/order74-refresh-lookup41-neighbours45-opus-0": {
+      "file": "057.jsonl.gz",
+      "hash": "b391c03f8aeb49f8782bfa9b7060a7e050f14cc05f223f6b658caf36059fad7d",
+      "source": "cbabcdaf682aefca187bb4ff9681d88e868be45952cd69f3428bcfa8c4df8620",
+      "rows": 4106,
+      "outcomes": {
+        "fewDetached": 3705,
+        "severalOwners": 201,
+        "oneOwner": 113,
+        "uncertainPointer": 84,
+        "noCoordinates": 3
+      }
+    },
+    "mass38/order74-refresh-lookup41-neighbours45-opus-1": {
+      "file": "058.jsonl.gz",
+      "hash": "58a014a2a86ed90a57880ed148d71b38820815dc61d838e1af836ca076e75fde",
+      "source": "d1967c593010a527a27041e4bd62210e210230c789669f1a58abbd2450aa520d",
+      "rows": 4109,
+      "outcomes": {
+        "fewDetached": 3774,
+        "severalOwners": 184,
+        "uncertainPointer": 72,
+        "noCoordinates": 5,
+        "oneOwner": 74
+      }
+    },
+    "mass38/order74-refresh-lookup41-neighbours45-opus-2": {
+      "file": "059.jsonl.gz",
+      "hash": "bbbb16675cb632473c4babc05cb40d9ec1c390dd01395a35c89ae9fa7fc4205c",
+      "source": "be578813713bfe91ff56df19d25f1abf7e7d0083d2d7691349bfcf6791c44b50",
+      "rows": 4104,
+      "outcomes": {
+        "fewDetached": 3718,
+        "oneOwner": 160,
+        "uncertainPointer": 70,
+        "severalOwners": 150,
+        "crossing": 1,
+        "noCoordinates": 5
+      }
+    },
+    "mass38/order74-refresh-lookup41-neighbours45-agent45-0": {
+      "file": "060.jsonl.gz",
+      "hash": "8038de076a316da4823893eb8d18f61e1d6c2ace6002d8041c1ad0e9914b0ac5",
+      "source": "88c64c6e417e945902930cdb289af93f53f2c32ffbc67101c95f23a9c6d6b78d",
+      "rows": 84,
+      "outcomes": {
+        "fewDetached": 71,
+        "oneOwner": 6,
+        "uncertainPointer": 2,
+        "severalOwners": 5
+      }
+    },
+    "openings86/paired/trunk59-s1-live50-entry": {
+      "file": "061.jsonl.gz",
+      "hash": "d85db3f4fa776d1fcea86007360534c85a8ea770e60a6d84b21e41b554154cd3",
+      "rows": 969,
+      "outcomes": {
+        "noAdmittedScene": 969
+      }
+    },
+    "live50/neutral": {
+      "file": "062.jsonl.gz",
+      "hash": "d3916a715b8341e48bd7e94fa6a843d8305861427161a9588f6da36849e9af09",
+      "rows": 534,
+      "outcomes": {
+        "noAdmittedScene": 534
+      }
+    },
+    "live50/refusal": {
+      "file": "063.jsonl.gz",
+      "hash": "c19610ab199a970d4ca9ac3508fa26d55a1a4578feba51920635798795c6844b",
+      "rows": 539,
+      "outcomes": {
+        "noAdmittedScene": 539
+      }
+    },
+    "live50/infer": {
+      "file": "064.jsonl.gz",
+      "hash": "573836ba34614f0b28f3f49af9931cdd9fb935db0d80e05d1f3916e5978fd62e",
+      "rows": 2672,
+      "outcomes": {
+        "noAdmittedScene": 2672
+      }
+    },
+    "openings86/paired/trunk59-a-changed-0": {
+      "file": "065.jsonl.gz",
+      "hash": "1759c78b8129a7a9a9c504441b7a3acef7bb1f9dd866bd4e7e06409e9189fb4d",
+      "rows": 1342,
+      "outcomes": {
+        "noAdmittedScene": 1342
+      }
+    },
+    "openings86/paired/trunk59-a-changed-1": {
+      "file": "066.jsonl.gz",
+      "hash": "fd2b7af70f6c15d861f65e9d96a4382041c11c27ed9bb8b4447e450b281634c7",
+      "rows": 1342,
+      "outcomes": {
+        "noAdmittedScene": 1342
+      }
+    },
+    "openings86/paired/trunk59-a-changed-2": {
+      "file": "067.jsonl.gz",
+      "hash": "8ccb0384579edfe9ff7a93299f258ca457eba1aced2f00a5ab0bcaa8cbdaff94",
+      "rows": 1341,
+      "outcomes": {
+        "noAdmittedScene": 1341
+      }
+    },
+    "openings86/paired/trunk59-a-changed-3": {
+      "file": "068.jsonl.gz",
+      "hash": "27a12bcdf25c108923ed30a805f7d4b7ed3794d0ceef5150b61dc46c06fb2fdc",
+      "rows": 1341,
+      "outcomes": {
+        "noAdmittedScene": 1341
+      }
+    },
+    "trunk59/b/changed-0": {
+      "file": "069.jsonl.gz",
+      "hash": "7822ed8421b6516e173f3045e5c6ceffd2604cba3111f8daade65650e1ec0651",
+      "rows": 2,
+      "outcomes": {
+        "noAdmittedScene": 2
+      }
+    },
+    "mass38/order74-refresh-composition60-opus": {
+      "file": "070.jsonl.gz",
+      "hash": "f61b3dadec4eb18c79dc597ae510b15bbd5da18e808dcd2a3eb69b2ae9600311",
+      "source": "1dde05e16819c01c06fe961c2f6fa37e76d88118eac40399ac67c8201a828195",
+      "rows": 1461,
+      "outcomes": {
+        "fewDetached": 1027,
+        "uncertainPointer": 223,
+        "noCoordinates": 57,
+        "severalOwners": 147,
+        "oneOwner": 4,
+        "crossing": 3
+      }
+    },
+    "mass38/order74-refresh-composition60-sol": {
+      "file": "071.jsonl.gz",
+      "hash": "de4525b66492099c980349ca42eb2f0b38cf1226390f767d94c97e2a27a67a5e",
+      "source": "6f59ac27b63e2d2783d6969a44230fcb6ecab6bbc6731aac7057faf74cd84eb4",
+      "rows": 1504,
+      "outcomes": {
+        "fewDetached": 1425,
+        "oneOwner": 4,
+        "noCoordinates": 33,
+        "severalOwners": 27,
+        "uncertainPointer": 15
+      }
+    },
+    "mass38/order74-refresh-composition60-sonnet": {
+      "file": "072.jsonl.gz",
+      "hash": "18a13bffcad380908b46c7f351e21112dbe9c9f4c7965033a4faa23441be2140",
+      "source": "3977069564281a20dd6e21c7a77f5f0ace27439aa6d9d90b41b7703e93258b0c",
+      "rows": 1495,
+      "outcomes": {
+        "fewDetached": 1221,
+        "severalOwners": 110,
+        "crossing": 9,
+        "noCoordinates": 53,
+        "oneOwner": 4,
+        "uncertainPointer": 98
+      }
+    },
+    "mass38/order74-refresh-composition60-haiku": {
+      "file": "073.jsonl.gz",
+      "hash": "e478fee4a60ca3cf7e37db118b30e8f4befd2928ff7dc5f0f403d4a732dfb8c8",
+      "source": "a08e5d37e2a6749d14e4d2e9e0fc91ff7a223f2067a65ecfc4f51a393742f5fa",
+      "rows": 1522,
+      "outcomes": {
+        "noCoordinates": 9,
+        "uncertainPointer": 580,
+        "fewDetached": 366,
+        "severalOwners": 566,
+        "emptyGroup": 1
+      }
+    },
+    "mass38/order74-refresh-composition60-terra": {
+      "file": "074.jsonl.gz",
+      "hash": "907d31e4a60b4baaf0f8cc298de737657391b2d7ca29153d04217356edb2fd18",
+      "source": "0ce322fbf59a159dba3695c6ee3b84326061a8e87fe25a4796968f338bcb070f",
+      "rows": 1467,
+      "outcomes": {
+        "fewDetached": 1356,
+        "uncertainPointer": 12,
+        "noCoordinates": 34,
+        "severalOwners": 30,
+        "crossing": 35
+      }
+    },
+    "mass38/order74-refresh-composition60-luna": {
+      "file": "075.jsonl.gz",
+      "hash": "c06a7b697e6183e9f5748b18608af90cb3da4682ef6c87bc28568b38577442dc",
+      "source": "6a7a97c56117eebc70424ac6ccc1eed20bf058acc58a55e8047efeecaa9b310f",
+      "rows": 1359,
+      "outcomes": {
+        "fewDetached": 1227,
+        "noCoordinates": 43,
+        "severalOwners": 50,
+        "crossing": 17,
+        "uncertainPointer": 22
+      }
+    },
+    "mass38/order74-A-opus": {
+      "file": "076.jsonl.gz",
+      "hash": "abe603c682512366e96fc881062e65d6b42fd52346a54a57520f518a42eaed88",
+      "source": "9d8c0ce480c8e5d5b10ed31241853b676f1dd324728a50f2af67dc4090f4f426",
+      "rows": 3226,
+      "outcomes": {
+        "oneOwner": 916,
+        "uncertainPointer": 345,
+        "fewDetached": 1895,
+        "crossing": 9,
+        "severalOwners": 58,
+        "emptyGroup": 2,
+        "sharedCoordinate": 1
+      }
+    },
+    "mass38/order74-A-sol": {
+      "file": "077.jsonl.gz",
+      "hash": "56d30b0d3060fef39e351e2e6b0cddec01ca41471cc0f3944cd0c9a0e33f3010",
+      "source": "3dcfe38fceca3d4fb0b4ef9a1522d183caeed4275e3b3b8b29f90bb9e5612b9d",
+      "rows": 1048,
+      "outcomes": {
+        "fewDetached": 599,
+        "uncertainPointer": 100,
+        "oneOwner": 297,
+        "severalOwners": 45,
+        "crossing": 5,
+        "sharedCoordinate": 2
+      }
+    },
+    "mass38/order74-A-sonnet": {
+      "file": "078.jsonl.gz",
+      "hash": "16862f2646b9cc26ba25a4175a1c58bdbaf2697afbf6545634d910a9931e7697",
+      "source": "b472c1f5d86b2472fb2c03f09771ee5c3ef2ba426f3efb3f30b26a015fb2d4d4",
+      "rows": 3229,
+      "outcomes": {
+        "fewDetached": 2023,
+        "severalOwners": 85,
+        "uncertainPointer": 224,
+        "oneOwner": 885,
+        "sharedCoordinate": 5,
+        "emptyGroup": 2,
+        "crossing": 5
+      }
+    },
+    "mass38/order74-A-haiku": {
+      "file": "079.jsonl.gz",
+      "hash": "b9c67fc561a2329fd3623cffd2c78b18f6c0b941fc9f2349795cb59f974e58e3",
+      "source": "53a73add577c60416a2c2fc19d51b0dc2beaaa5b75b03cf2d3c4bc2c4a562bfe",
+      "rows": 3234,
+      "outcomes": {
+        "fewDetached": 2119,
+        "severalOwners": 216,
+        "oneOwner": 735,
+        "uncertainPointer": 163,
+        "crossing": 1
+      }
+    },
+    "mass38/order74-A-terra": {
+      "file": "080.jsonl.gz",
+      "hash": "42da9a13bd0104a91215dbd76ad27a4f32fe1470f44dbeed8788c171cacaccfc",
+      "source": "217f0c04bb5aa107ea732883010dce90d2cc51efb829440ce98d0cc56e8013c6",
+      "rows": 1858,
+      "outcomes": {
+        "fewDetached": 1174,
+        "oneOwner": 489,
+        "uncertainPointer": 125,
+        "severalOwners": 65,
+        "crossing": 4,
+        "sharedCoordinate": 1
+      }
+    },
+    "mass38/order74-A-luna": {
+      "file": "081.jsonl.gz",
+      "hash": "09c0082964689dd4b2d9773c68be3c8db09307fefcb3aeb61be6c3d2e3f9e787",
+      "source": "3ec61d15fb412ea09c8864b51fe1c7a227460a80dba92e98eac90c2f7afa395b",
+      "rows": 3214,
+      "outcomes": {
+        "oneOwner": 1118,
+        "uncertainPointer": 433,
+        "fewDetached": 1625,
+        "severalOwners": 30,
+        "crossing": 7,
+        "emptyGroup": 1
+      }
+    },
+    "mass38/order74-B-contrast-0": {
+      "file": "082.jsonl.gz",
+      "hash": "3a0eeed39153496bd4d8fce4e78ffc37444d3b732ca1e6d58643f705bca47226",
+      "source": "775761be193ddca803554e63da11f8027e426d9f0308714b8ee9071290a30188",
+      "rows": 2978,
+      "outcomes": {
+        "fewDetached": 2751,
+        "oneOwner": 210,
+        "uncertainPointer": 10,
+        "noOwner": 7
+      }
+    },
+    "mass38/order74-B-contrast-1": {
+      "file": "083.jsonl.gz",
+      "hash": "e688a35711f9e9380a89b67c42f92442708d0f788fa7f5bc786b5918a714864f",
+      "source": "80df6f0f068be507bffcf68b6be99f03441d55dd74181e5ddd3fd3141d789fae",
+      "rows": 2960,
+      "outcomes": {
+        "fewDetached": 2708,
+        "oneOwner": 241,
+        "uncertainPointer": 7,
+        "noOwner": 4
+      }
+    },
+    "mass38/order74-B-contrast-2": {
+      "file": "084.jsonl.gz",
+      "hash": "bb4f35184c6f28916dc214a84e894e7751f79f0c1609339b0cc16313f05556d6",
+      "source": "23f51865272fb0fec6fb045516ce2c49a7ff7d9134625e08a4c45fd488a358a4",
+      "rows": 2950,
+      "outcomes": {
+        "fewDetached": 2744,
+        "oneOwner": 192,
+        "noOwner": 8,
+        "uncertainPointer": 6
+      }
+    },
+    "mass38/order74-B-contrast-3": {
+      "file": "085.jsonl.gz",
+      "hash": "45438ba9f2ade3e709506c7ee19d0a01b4f206bf6ecaed7515aa0bbfa856f73d",
+      "source": "7752c8adf12acb2f8c044399bd6258e1a8cf31d4263efec4cab7f7eaa1e5538d",
+      "rows": 2979,
+      "outcomes": {
+        "fewDetached": 2746,
+        "oneOwner": 221,
+        "uncertainPointer": 8,
+        "severalOwners": 1,
+        "noOwner": 3
+      }
+    },
+    "mass38/order74-B-contrast-4": {
+      "file": "086.jsonl.gz",
+      "hash": "135dad1e69e1dec0876310289d76d733969b50f39811f0b3dac96ceb3da74490",
+      "source": "e5c6dc0c830150f817084cc8378b7ac9cbf9c949614c6fea087e6fe4da1fa60d",
+      "rows": 2950,
+      "outcomes": {
+        "fewDetached": 2737,
+        "oneOwner": 202,
+        "uncertainPointer": 4,
+        "noOwner": 7
+      }
+    },
+    "mass38/order74-B-contrast-5": {
+      "file": "087.jsonl.gz",
+      "hash": "24f91aa8643c3132ced1776dc897d3fac8593b38299a0ee48716e6a7891ad26b",
+      "source": "28d7f547421a8fa056255715f3fda192ac276cbde7127be896f22683d5818a4b",
+      "rows": 2969,
+      "outcomes": {
+        "fewDetached": 2716,
+        "oneOwner": 232,
+        "uncertainPointer": 10,
+        "noOwner": 11
+      }
+    },
+    "mass38/order74-C-contrast": {
+      "file": "088.jsonl.gz",
+      "hash": "2009db849eb018c0c306bd2c677d460eacfa0b615a2251f3aa6ceb7d1c695f62",
+      "source": "a0a1c8387e96c2074d604195d9a194515e9a344e113684bc57d07e1c1aeee7c4",
+      "rows": 2383,
+      "outcomes": {
+        "fewDetached": 1973,
+        "severalOwners": 252,
+        "oneOwner": 149,
+        "uncertainPointer": 9
+      }
+    },
+    "mass38/order74-D-contrast": {
+      "file": "089.jsonl.gz",
+      "hash": "a1f07d86e7336edd3e782de8299e1ec0e0eb858310dd0d3a726781cdff52b0ab",
+      "source": "69f47b225637e3180b23f1b827b9d1e58aa73d3758cb0a17a7bf3eb9e9f69985",
+      "rows": 2368,
+      "outcomes": {
+        "fewDetached": 1535,
+        "severalOwners": 570,
+        "uncertainPointer": 228,
+        "oneOwner": 23,
+        "crossing": 8,
+        "sharedCoordinate": 4
+      }
+    },
+    "mass38/order74-E-contrast": {
+      "file": "090.jsonl.gz",
+      "hash": "96955099008482b28ba6c6682bed7ac9dab54b2f8a90c5a8780e5e31ecbf1570",
+      "source": "318de328696b483cc25c8cb3505e65dc55d578afa7d0efcc1525645d6d0f9d0d",
+      "rows": 2959,
+      "outcomes": {
+        "fewDetached": 2529,
+        "oneOwner": 287,
+        "severalOwners": 129,
+        "uncertainPointer": 12,
+        "emptyGroup": 2
+      }
+    },
+    "mass38/order74-F-contrast": {
+      "file": "091.jsonl.gz",
+      "hash": "d5a07ddd37cb11a9b9c59cc66a9733e4819785d9e278bdaa9059d39e397410e3",
+      "source": "31b1d03a32c749e65db9e23b6f1c4ea92b193eac0eb06debf658da32d002d75d",
+      "rows": 2439,
+      "outcomes": {
+        "fewDetached": 2210,
+        "oneOwner": 209,
+        "severalOwners": 10,
+        "uncertainPointer": 10
+      }
+    },
+    "mass38/order74-G-contrast": {
+      "file": "092.jsonl.gz",
+      "hash": "8ee71e8c02fea685d874868c6d5b88f0a38183f42fe4fce335d4e8d4b57df377",
+      "source": "5ea0d9c6b11327cbbe0e91ae3cdeeeab192584d9a64ad8890607762f4a51b7ec",
+      "rows": 2357,
+      "outcomes": {
+        "fewDetached": 2118,
+        "oneOwner": 211,
+        "uncertainPointer": 26,
+        "emptyGroup": 1,
+        "severalOwners": 1
+      }
+    },
+    "mass38/order74-H-contrast": {
+      "file": "093.jsonl.gz",
+      "hash": "b2b7b0fc03bcb90c9fb2ff3fa1c97c24f55b6b029e61acbc67699aed307335c9",
+      "source": "713fa14ade98d1d6fe2584eefc1aaef757a0a140f4db61762a0ea1f93a7b1365",
+      "rows": 1191,
+      "outcomes": {
+        "fewDetached": 1103,
+        "oneOwner": 67,
+        "severalOwners": 19,
+        "uncertainPointer": 2
+      }
+    },
+    "mass38/order74-I-contrast": {
+      "file": "094.jsonl.gz",
+      "hash": "81e8033cfc05997cd1f2b365f8e90e3dce97da7024d7aed3ede7f5a40af9f989",
+      "source": "0cd811fab8d26abe6aee15cd1ce4501c457cf06bb55f1d703fd61b8343ea827e",
+      "rows": 1176,
+      "outcomes": {
+        "fewDetached": 763,
+        "oneOwner": 260,
+        "severalOwners": 129,
+        "uncertainPointer": 24
+      }
+    },
+    "mass38/order74-J-contrast": {
+      "file": "095.jsonl.gz",
+      "hash": "a0bd5ec0b73247f155149925bad40ab739b66dee3c36c22b2214823fbe434e0f",
+      "source": "bcb12c000f2b9bf14ae0660a37a0b5ec9d841ee0194c3e85d7187b942bd67f34",
+      "rows": 796,
+      "outcomes": {
+        "fewDetached": 725,
+        "oneOwner": 70,
+        "emptyGroup": 1
+      }
+    },
+    "mass38/connections86-0": {
+      "file": "096.jsonl.gz",
+      "hash": "f3a16cd30b84dc1c7c6969c3ec7758a03069f79862974f955e250a0c99d50d89",
+      "source": "7c0e7246d9c110db7524a62718bd26d352c06877ecf05fedbb1deddaf32436c0",
+      "rows": 2095,
+      "outcomes": {
+        "fewDetached": 1759,
+        "oneOwner": 207,
+        "severalOwners": 48,
+        "uncertainPointer": 76,
+        "crossing": 4,
+        "emptyGroup": 1
+      }
+    },
+    "mass38/connections86-1": {
+      "file": "097.jsonl.gz",
+      "hash": "561a2f717dff74e96dc89e8093a2aa3eac14b064e13ab9dd84e794926678b5dc",
+      "source": "29cacf65369f48c0709f84be5c4c91070975452b45b25aa94e7dd81408f38983",
+      "rows": 2100,
+      "outcomes": {
+        "severalOwners": 38,
+        "fewDetached": 1801,
+        "oneOwner": 178,
+        "uncertainPointer": 77,
+        "crossing": 5,
+        "sharedCoordinate": 1
+      }
+    },
+    "mass38/connections86-2": {
+      "file": "098.jsonl.gz",
+      "hash": "99093421fca89baf62b6f71a5c1b18c53bb61d3704d16e3bde489b94e9add89e",
+      "source": "ba07a48d559f7ecde08cffc1921b49b159dc9a270dc214adea9bcad9e663460d",
+      "rows": 2140,
+      "outcomes": {
+        "fewDetached": 1781,
+        "uncertainPointer": 84,
+        "oneOwner": 223,
+        "severalOwners": 49,
+        "crossing": 3
+      }
+    },
+    "mass38/blend86-connections86-3": {
+      "file": "099.jsonl.gz",
+      "hash": "da1ff7fbf2179ccdc69849577c7817d3b6ae027f3e137feacbad178c576326ac",
+      "source": "91dc8bb35dde06c132561e9168898ad15e90906b1b0ab1b686f11c5ec4c12720",
+      "rows": 2066,
+      "outcomes": {
+        "fewDetached": 1756,
+        "oneOwner": 205,
+        "uncertainPointer": 57,
+        "severalOwners": 37,
+        "crossing": 11
+      }
+    },
+    "mass38/connections86-4": {
+      "file": "100.jsonl.gz",
+      "hash": "6b027acc5e3a03b99a2485c4b28f6a18d150526c1ffc314d63f60032e1c325c1",
+      "source": "1635c6166986653bf5fe4cc041d592adacb823499aadf164489015f60e0b55df",
+      "rows": 2164,
+      "outcomes": {
+        "fewDetached": 1840,
+        "uncertainPointer": 76,
+        "severalOwners": 49,
+        "oneOwner": 189,
+        "crossing": 10
+      }
+    },
+    "mass38/connections86-5": {
+      "file": "101.jsonl.gz",
+      "hash": "4503ff0a6c1b3534083e623a49caac0337d29726cd866493b2422039eacfd212",
+      "source": "abf2145b11e83b90b02db211837cdad2e5f10b3678345bae9e3b8149766da07f",
+      "rows": 2171,
+      "outcomes": {
+        "oneOwner": 191,
+        "fewDetached": 1839,
+        "severalOwners": 54,
+        "uncertainPointer": 83,
+        "crossing": 3,
+        "sharedCoordinate": 1
+      }
+    },
+    "mass38/renames86-0": {
+      "file": "102.jsonl.gz",
+      "hash": "995a98fd38d9a311a72baed410e437d336c7c3a747722fdbc73361b31b3fec69",
+      "source": "622fae31fad15437359b92a76715b4a189e76ff4c22d0dafa10097dbf8714108",
+      "rows": 1011,
+      "outcomes": {
+        "severalOwners": 58,
+        "fewDetached": 805,
+        "oneOwner": 124,
+        "uncertainPointer": 21,
+        "crossing": 3
+      }
+    },
+    "mass38/renames86-1": {
+      "file": "103.jsonl.gz",
+      "hash": "c2e9c0a0d2d1e920d9f1aacd4b713cc40eaddc1f0c3c9fdfa20624bacc365c32",
+      "source": "6b7bb660968aab6375a3c616f5a1db9f21f6d86bcc119bec6c30dd4aaa01b8a8",
+      "rows": 1002,
+      "outcomes": {
+        "fewDetached": 797,
+        "oneOwner": 132,
+        "severalOwners": 50,
+        "uncertainPointer": 23
+      }
+    },
+    "mass38/renames86-2": {
+      "file": "104.jsonl.gz",
+      "hash": "4c4eb18b7bae36d2ccc6d855cd46928078e5a735315dc158cade6a2ea550f6fd",
+      "source": "ff7d2de49b14f06688cbf047015f3f2006ec98f60de38c780444c38f512fa081",
+      "rows": 1024,
+      "outcomes": {
+        "fewDetached": 847,
+        "severalOwners": 50,
+        "oneOwner": 100,
+        "uncertainPointer": 24,
+        "crossing": 3
+      }
+    },
+    "mass38/blend86-renames86-3": {
+      "file": "105.jsonl.gz",
+      "hash": "f54acff0de6fb7e254ef3138af71487d47ac4885ea4fffadb49309d0efb2e90b",
+      "source": "094b2e00414de834bdd1697a6c86eaa9d320a5efd72baf83a143d99a26aa5d1d",
+      "rows": 978,
+      "outcomes": {
+        "fewDetached": 813,
+        "severalOwners": 50,
+        "oneOwner": 96,
+        "uncertainPointer": 17,
+        "sharedCoordinate": 1,
+        "crossing": 1
+      }
+    },
+    "mass38/renames86-4": {
+      "file": "106.jsonl.gz",
+      "hash": "d02b5fc467742187c3ecf162e12e53124130672f5c023b48b623609f0e0e90a4",
+      "source": "989d4699391755959d89fde4f4535cde38cb04e14e3e96376b5d109fcb86431b",
+      "rows": 1023,
+      "outcomes": {
+        "fewDetached": 833,
+        "severalOwners": 53,
+        "oneOwner": 117,
+        "uncertainPointer": 19,
+        "crossing": 1
+      }
+    },
+    "mass38/renames86-5": {
+      "file": "107.jsonl.gz",
+      "hash": "598e8675ee6d56bb0d4607298bb3addd088efce7a186aa706f7ba5cd1e1d08a8",
+      "source": "bc50dd7b5bfcbdd6d032c532fa99a539a5f0014c150985d1d56a6c7f2845228e",
+      "rows": 1022,
+      "outcomes": {
+        "fewDetached": 859,
+        "oneOwner": 94,
+        "severalOwners": 47,
+        "uncertainPointer": 22
+      }
+    },
+    "mass38/twins88-0": {
+      "file": "108.jsonl.gz",
+      "hash": "a8f7ac3d51391e401870ad9d4dab29249845acd9dec328908e3113f8b686c24a",
+      "source": "82a8702fc76b0ac5bb401305b0faaa957ee9692d0344dde176aad3654997f112",
+      "rows": 996,
+      "outcomes": {
+        "fewDetached": 841,
+        "noOwner": 72,
+        "oneOwner": 76,
+        "emptyGroup": 1,
+        "uncertainPointer": 6
+      }
+    },
+    "mass38/blend86-twins88-1": {
+      "file": "109.jsonl.gz",
+      "hash": "c14e9664c742b325902cd46ad238c7a0e409569a10b64ce58f5d0ebfd62f79ae",
+      "source": "f4447f22342d374b35eb5589f16aa474f58dfc61c0f5cb44f582ec566e6f8ab7",
+      "rows": 991,
+      "outcomes": {
+        "fewDetached": 836,
+        "oneOwner": 70,
+        "noOwner": 76,
+        "uncertainPointer": 9
+      }
+    },
+    "mass38/twins88-2": {
+      "file": "110.jsonl.gz",
+      "hash": "439c4cd95f6ade6d45a088031eef0d45028374b32a2753dfae53d0fad6aeab5f",
+      "source": "21be595b7b6962ee9f9d8860b3840e2ee41138728b4187e385daf9de04ead04f",
+      "rows": 1005,
+      "outcomes": {
+        "noOwner": 66,
+        "fewDetached": 871,
+        "oneOwner": 65,
+        "crossing": 1,
+        "uncertainPointer": 2
+      }
+    },
+    "mass38/interleave88-0": {
+      "file": "111.jsonl.gz",
+      "hash": "1821cef60a4960c65ce92243640b27136efbedff0b2d5a0b60d76317bf162c08",
+      "source": "ed43af72e59c3e14882784f566f392b8e912cb096ffa09cb66923f115c0312ca",
+      "rows": 886,
+      "outcomes": {
+        "uncertainPointer": 176,
+        "severalOwners": 376,
+        "fewDetached": 260,
+        "oneOwner": 72,
+        "crossing": 2
+      }
+    },
+    "mass38/blend86-interleave88-1": {
+      "file": "112.jsonl.gz",
+      "hash": "6e198661b43ca9a853274f6e767bd5171b119b6ee674df5b6431354d3f1c61ac",
+      "source": "c59ce99c69e4817bed5c3f90d7428c9162a7d7ebbd08204929122c9ee09b97fc",
+      "rows": 951,
+      "outcomes": {
+        "oneOwner": 74,
+        "fewDetached": 276,
+        "severalOwners": 395,
+        "uncertainPointer": 204,
+        "crossing": 2
+      }
+    },
+    "mass38/interleave88-2": {
+      "file": "113.jsonl.gz",
+      "hash": "29777c10cb7219936956997ad19b016f5c77031b24f16261746e68a0fe5e0b3d",
+      "source": "1e5ffa0c65ce53206826fc124551040fa12c52121f4ea4ae9a1909e7a3f95af7",
+      "rows": 996,
+      "outcomes": {
+        "uncertainPointer": 207,
+        "severalOwners": 420,
+        "oneOwner": 73,
+        "fewDetached": 294,
+        "crossing": 2
+      }
+    },
+    "mass38/interleave88-3": {
+      "file": "114.jsonl.gz",
+      "hash": "9ec4095feddc52f878d8f5ac2c8770df2d7886bc76ceddafe33b6f12ea43ea9a",
+      "source": "8ea694e519bee463bd937657d93219c2f9a20aa4858871ac62d140c4593a6058",
+      "rows": 907,
+      "outcomes": {
+        "fewDetached": 247,
+        "crossing": 4,
+        "severalOwners": 373,
+        "uncertainPointer": 220,
+        "oneOwner": 63
+      }
+    },
+    "mass38/interleave88-4": {
+      "file": "115.jsonl.gz",
+      "hash": "f050b40ae507d9902a6e3621a540a4f019fd4773bf00eef4bd4d2223f2747b6f",
+      "source": "0a8501ce458bb17652f8d7a4639c42e2b6088fec57eb1d5150d1a5b7a0a1d9ed",
+      "rows": 941,
+      "outcomes": {
+        "severalOwners": 380,
+        "uncertainPointer": 197,
+        "fewDetached": 272,
+        "oneOwner": 87,
+        "crossing": 5
+      }
+    },
+    "mass38/interleave88-5": {
+      "file": "116.jsonl.gz",
+      "hash": "a1dbd4bf2da1dd593b3db445332ca63e74e44ac90fb3768d259dc9e251a0e8b0",
+      "source": "5ced85ccf3a1a6655c1fd7d5cee73a926470682c2f9ac768a09b779cbf56d8a7",
+      "rows": 1012,
+      "outcomes": {
+        "uncertainPointer": 242,
+        "severalOwners": 383,
+        "fewDetached": 304,
+        "oneOwner": 79,
+        "crossing": 4
+      }
+    }
+  },
+  "records": "b966a42818b4e8b7472d39d110f32a8f195d17d53051b73f03514bafe12d888d"
+}

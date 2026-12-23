@@ -22,6 +22,8 @@ export async function configure(name,model,runtime){
     support93:{base:'components',support:true},
     shared93:{base:'shared'},
     joint93:{base:'boundary',lookup:true},
+    prior107:{base:'boundary',lookup:true,prior:'prior'},
+    zero107:{base:'boundary',lookup:true,prior:'zero'},
     scope107:{base:'boundary',lookup:true,scope:'all'},
     marked107:{base:'boundary',lookup:true,scope:'marked'},
     scopeunique107:{base:'boundary',lookup:true,scope:'all',unique:'goal'},
@@ -85,8 +87,15 @@ export async function configure(name,model,runtime){
     project=b.default
   }
   if(description.lookup)runtime.host.parameterRules.lookup=true
+  if(description.prior){
+    const gate=(await import('../isolate107/prior.mjs')).installPrior(model,{mode:description.prior})
+    files.push(...Object.keys(gate.sources))
+    project=gate.projector
+  }
   if(description.scope){
-    const gate=(await import('../isolate107/project.mjs')).installScope(model,{mode:description.scope})
+    const {fileURLToPath}=await import('node:url')
+    const folder=fileURLToPath(new URL('../../../tests/lineage/simulation/isolate107/b/',import.meta.url))
+    const gate=(await import('../isolate107/project.mjs')).installScope(model,{mode:description.scope,folder})
     files.push(...Object.keys(gate.sources))
     project=gate.projector
   }

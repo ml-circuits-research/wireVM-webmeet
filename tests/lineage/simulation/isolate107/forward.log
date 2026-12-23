@@ -1,0 +1,77 @@
+TAP version 13
+# Subtest: unshared local values can be excluded, shared and unattached values cannot
+ok 1 - unshared local values can be excluded, shared and unattached values cannot
+  ---
+  duration_ms: 1.70512
+  type: 'test'
+  ...
+# Subtest: two positive scores, no positive or tied scores retain every candidate
+ok 2 - two positive scores, no positive or tied scores retain every candidate
+  ---
+  duration_ms: 0.670449
+  type: 'test'
+  ...
+# Subtest: scope variants differ only on the structural boundary constraint
+ok 3 - scope variants differ only on the structural boundary constraint
+  ---
+  duration_ms: 0.362096
+  type: 'test'
+  ...
+# Subtest: slot string contents and order do not identify the goal
+ok 4 - slot string contents and order do not identify the goal
+  ---
+  duration_ms: 0.367376
+  type: 'test'
+  ...
+# Subtest: crossing, open, elliptical, contracted and shared structures cannot be cut
+ok 5 - crossing, open, elliptical, contracted and shared structures cannot be cut
+  ---
+  duration_ms: 1.4552
+  type: 'test'
+  ...
+# Subtest: current literal argument mask leaves the model graph and subsequent results intact
+ok 6 - current literal argument mask leaves the model graph and subsequent results intact
+  ---
+  duration_ms: 0.190528
+  type: 'test'
+  ...
+# Subtest: world addresses, graph wires, unavailable values and active mask sentinels fail closed
+ok 7 - world addresses, graph wires, unavailable values and active mask sentinels fail closed
+  ---
+  duration_ms: 0.217424
+  type: 'test'
+  ...
+# Subtest: log owner probability is finite on strongly unequal and tied logits
+ok 8 - log owner probability is finite on strongly unequal and tied logits
+  ---
+  duration_ms: 1.316257
+  type: 'test'
+  ...
+# Subtest: the prior uses every eligible clause without a classification threshold
+ok 9 - the prior uses every eligible clause without a classification threshold
+  ---
+  duration_ms: 1.617104
+  type: 'test'
+  ...
+# Subtest: history, values, domains and later result types remain identical
+ok 10 - history, values, domains and later result types remain identical
+  ---
+  duration_ms: 0.276352
+  type: 'test'
+  ...
+# Subtest: all-zero placebo and invalid locations
+ok 11 - all-zero placebo and invalid locations
+  ---
+  duration_ms: 2.408528
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 74.754839
+{"archive":"acdc41676d8abe9d8d7cc6b1192d003e8c325727df5829ad7e1ca92201ab16a9","gate":"4d05cc5cb46bf3f66a8326fc892d912e2b85f3907fd4e254dc11340bd0573a54","version":"isolate107.v1","split":"train","steps":23,"values":1085,"negative":313,"equalZero":6,"maxLogitError":3.552713678800501e-15,"checks":[{"serial":30,"row":823,"category":"drawing/oneOwner","firstOperationUnchanged":true,"sameCalls":true},{"serial":33,"row":390,"category":"drawing/severalOwners","firstOperationUnchanged":true,"sameCalls":true},{"serial":39,"row":19,"category":"noDrawing/noOwner","firstOperationUnchanged":true,"sameCalls":true},{"serial":82,"row":2246,"category":"mixed/oneOwner","firstOperationUnchanged":true,"sameCalls":true},{"serial":108,"row":4,"category":"noDrawing/oneOwner","firstOperationUnchanged":true,"sameCalls":true},{"serial":111,"row":766,"category":"mixed/severalOwners","firstOperationUnchanged":true,"sameCalls":true}],"script":"6204e321bc1f871e6de70019a7010a1da9ba1718014ac5a1426f6da546999ef2"}

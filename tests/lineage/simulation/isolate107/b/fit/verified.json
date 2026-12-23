@@ -1,0 +1,469 @@
+{
+  "version": "isolate107.v1",
+  "weights": "4d05cc5cb46bf3f66a8326fc892d912e2b85f3907fd4e254dc11340bd0573a54",
+  "held": "4645b75255d6e854b97bd5712595a62511a1590e163c36783052b4c33f555d99",
+  "components": 12632,
+  "messages": 5267,
+  "correct": 11396,
+  "split": 2793,
+  "repeated": 1473,
+  "maxLogitError": 0.0000013561952396656807,
+  "differentDecisions": 0,
+  "summary": {
+    "marked/beforeBoundary": {
+      "messages": 5267,
+      "oneOwner": 2437,
+      "correctSingle": 1899,
+      "candidates": 276805,
+      "blocked": 37372,
+      "masked": 2338,
+      "hiddenBindings": 739,
+      "turnsLosingBinding": 391,
+      "unnecessaryMasks": 48,
+      "multipleMasked": 286,
+      "bindings": 15194,
+      "reason": {
+        "unique": 2338,
+        "noOwner": 430,
+        "multipleOwners": 2492,
+        "unmarked": 7
+      }
+    },
+    "marked/all": {
+      "messages": 5267,
+      "oneOwner": 2437,
+      "correctSingle": 1380,
+      "candidates": 276805,
+      "blocked": 24628,
+      "masked": 1723,
+      "hiddenBindings": 546,
+      "turnsLosingBinding": 307,
+      "unnecessaryMasks": 36,
+      "multipleMasked": 213,
+      "bindings": 15194,
+      "reason": {
+        "unique": 1723,
+        "noOwner": 349,
+        "projectedSupport": 2793,
+        "multipleOwners": 395,
+        "unmarked": 7
+      }
+    },
+    "marked/drawing": {
+      "messages": 3451,
+      "oneOwner": 1466,
+      "correctSingle": 947,
+      "candidates": 171533,
+      "blocked": 13557,
+      "masked": 1212,
+      "hiddenBindings": 474,
+      "turnsLosingBinding": 263,
+      "unnecessaryMasks": 2,
+      "multipleMasked": 179,
+      "bindings": 11115,
+      "reason": {
+        "unique": 1212,
+        "noOwner": 195,
+        "projectedSupport": 1850,
+        "multipleOwners": 190,
+        "unmarked": 4
+      }
+    },
+    "marked/oneOwner": {
+      "messages": 2437,
+      "oneOwner": 2437,
+      "correctSingle": 1380,
+      "candidates": 103524,
+      "blocked": 20725,
+      "masked": 1474,
+      "hiddenBindings": 203,
+      "turnsLosingBinding": 94,
+      "unnecessaryMasks": 0,
+      "multipleMasked": 0,
+      "bindings": 4333,
+      "reason": {
+        "unique": 1474,
+        "noOwner": 188,
+        "projectedSupport": 666,
+        "multipleOwners": 107,
+        "unmarked": 2
+      }
+    },
+    "marked/repeatedStructure": {
+      "messages": 1473,
+      "oneOwner": 589,
+      "correctSingle": 439,
+      "candidates": 69140,
+      "blocked": 4085,
+      "masked": 508,
+      "hiddenBindings": 73,
+      "turnsLosingBinding": 57,
+      "unnecessaryMasks": 12,
+      "multipleMasked": 40,
+      "bindings": 3915,
+      "reason": {
+        "unique": 508,
+        "projectedSupport": 829,
+        "multipleOwners": 64,
+        "noOwner": 71,
+        "unmarked": 1
+      }
+    },
+    "marked/intact": {
+      "messages": 2474,
+      "oneOwner": 1771,
+      "correctSingle": 1380,
+      "candidates": 93350,
+      "blocked": 24628,
+      "masked": 1723,
+      "hiddenBindings": 546,
+      "turnsLosingBinding": 307,
+      "unnecessaryMasks": 36,
+      "multipleMasked": 213,
+      "bindings": 4778,
+      "reason": {
+        "unique": 1723,
+        "noOwner": 349,
+        "multipleOwners": 395,
+        "unmarked": 7
+      }
+    },
+    "all/beforeBoundary": {
+      "messages": 5267,
+      "oneOwner": 2437,
+      "correctSingle": 1901,
+      "candidates": 276805,
+      "blocked": 37447,
+      "masked": 2345,
+      "hiddenBindings": 743,
+      "turnsLosingBinding": 394,
+      "unnecessaryMasks": 50,
+      "multipleMasked": 289,
+      "bindings": 15194,
+      "reason": {
+        "unique": 2345,
+        "noOwner": 430,
+        "multipleOwners": 2492
+      }
+    },
+    "all/all": {
+      "messages": 5267,
+      "oneOwner": 2437,
+      "correctSingle": 1382,
+      "candidates": 276805,
+      "blocked": 24699,
+      "masked": 1730,
+      "hiddenBindings": 550,
+      "turnsLosingBinding": 310,
+      "unnecessaryMasks": 38,
+      "multipleMasked": 216,
+      "bindings": 15194,
+      "reason": {
+        "unique": 1730,
+        "noOwner": 349,
+        "projectedSupport": 2793,
+        "multipleOwners": 395
+      }
+    },
+    "all/drawing": {
+      "messages": 3451,
+      "oneOwner": 1466,
+      "correctSingle": 948,
+      "candidates": 171533,
+      "blocked": 13606,
+      "masked": 1216,
+      "hiddenBindings": 478,
+      "turnsLosingBinding": 266,
+      "unnecessaryMasks": 2,
+      "multipleMasked": 182,
+      "bindings": 11115,
+      "reason": {
+        "unique": 1216,
+        "noOwner": 195,
+        "projectedSupport": 1850,
+        "multipleOwners": 190
+      }
+    },
+    "all/oneOwner": {
+      "messages": 2437,
+      "oneOwner": 2437,
+      "correctSingle": 1382,
+      "candidates": 103524,
+      "blocked": 20743,
+      "masked": 1476,
+      "hiddenBindings": 203,
+      "turnsLosingBinding": 94,
+      "unnecessaryMasks": 0,
+      "multipleMasked": 0,
+      "bindings": 4333,
+      "reason": {
+        "unique": 1476,
+        "noOwner": 188,
+        "projectedSupport": 666,
+        "multipleOwners": 107
+      }
+    },
+    "all/repeatedStructure": {
+      "messages": 1473,
+      "oneOwner": 589,
+      "correctSingle": 440,
+      "candidates": 69140,
+      "blocked": 4087,
+      "masked": 509,
+      "hiddenBindings": 73,
+      "turnsLosingBinding": 57,
+      "unnecessaryMasks": 12,
+      "multipleMasked": 40,
+      "bindings": 3915,
+      "reason": {
+        "unique": 509,
+        "projectedSupport": 829,
+        "multipleOwners": 64,
+        "noOwner": 71
+      }
+    },
+    "all/intact": {
+      "messages": 2474,
+      "oneOwner": 1771,
+      "correctSingle": 1382,
+      "candidates": 93350,
+      "blocked": 24699,
+      "masked": 1730,
+      "hiddenBindings": 550,
+      "turnsLosingBinding": 310,
+      "unnecessaryMasks": 38,
+      "multipleMasked": 216,
+      "bindings": 4778,
+      "reason": {
+        "unique": 1730,
+        "noOwner": 349,
+        "multipleOwners": 395
+      }
+    },
+    "marked/newStructure": {
+      "messages": 3794,
+      "oneOwner": 1848,
+      "correctSingle": 941,
+      "candidates": 207665,
+      "blocked": 20543,
+      "masked": 1215,
+      "hiddenBindings": 473,
+      "turnsLosingBinding": 250,
+      "unnecessaryMasks": 24,
+      "multipleMasked": 173,
+      "bindings": 11279,
+      "reason": {
+        "unique": 1215,
+        "noOwner": 278,
+        "projectedSupport": 1964,
+        "multipleOwners": 331,
+        "unmarked": 6
+      }
+    },
+    "all/newStructure": {
+      "messages": 3794,
+      "oneOwner": 1848,
+      "correctSingle": 942,
+      "candidates": 207665,
+      "blocked": 20612,
+      "masked": 1221,
+      "hiddenBindings": 477,
+      "turnsLosingBinding": 253,
+      "unnecessaryMasks": 26,
+      "multipleMasked": 176,
+      "bindings": 11279,
+      "reason": {
+        "unique": 1221,
+        "noOwner": 278,
+        "projectedSupport": 1964,
+        "multipleOwners": 331
+      }
+    },
+    "marked/severalOwners": {
+      "messages": 2598,
+      "oneOwner": 0,
+      "correctSingle": 0,
+      "candidates": 166959,
+      "blocked": 3543,
+      "masked": 213,
+      "hiddenBindings": 343,
+      "turnsLosingBinding": 213,
+      "unnecessaryMasks": 0,
+      "multipleMasked": 213,
+      "bindings": 10861,
+      "reason": {
+        "projectedSupport": 2070,
+        "unique": 213,
+        "multipleOwners": 285,
+        "noOwner": 27,
+        "unmarked": 3
+      }
+    },
+    "all/severalOwners": {
+      "messages": 2598,
+      "oneOwner": 0,
+      "correctSingle": 0,
+      "candidates": 166959,
+      "blocked": 3576,
+      "masked": 216,
+      "hiddenBindings": 347,
+      "turnsLosingBinding": 216,
+      "unnecessaryMasks": 0,
+      "multipleMasked": 216,
+      "bindings": 10861,
+      "reason": {
+        "projectedSupport": 2070,
+        "unique": 216,
+        "multipleOwners": 285,
+        "noOwner": 27
+      }
+    },
+    "marked/noDrawing": {
+      "messages": 408,
+      "oneOwner": 140,
+      "correctSingle": 83,
+      "candidates": 16232,
+      "blocked": 2129,
+      "masked": 126,
+      "hiddenBindings": 9,
+      "turnsLosingBinding": 9,
+      "unnecessaryMasks": 34,
+      "multipleMasked": 3,
+      "bindings": 216,
+      "reason": {
+        "projectedSupport": 115,
+        "noOwner": 138,
+        "unique": 126,
+        "unmarked": 2,
+        "multipleOwners": 27
+      }
+    },
+    "marked/noOwner": {
+      "messages": 232,
+      "oneOwner": 0,
+      "correctSingle": 0,
+      "candidates": 6322,
+      "blocked": 360,
+      "masked": 36,
+      "hiddenBindings": 0,
+      "turnsLosingBinding": 0,
+      "unnecessaryMasks": 36,
+      "multipleMasked": 0,
+      "bindings": 0,
+      "reason": {
+        "projectedSupport": 57,
+        "noOwner": 134,
+        "unique": 36,
+        "unmarked": 2,
+        "multipleOwners": 3
+      }
+    },
+    "all/noDrawing": {
+      "messages": 408,
+      "oneOwner": 140,
+      "correctSingle": 83,
+      "candidates": 16232,
+      "blocked": 2149,
+      "masked": 128,
+      "hiddenBindings": 9,
+      "turnsLosingBinding": 9,
+      "unnecessaryMasks": 36,
+      "multipleMasked": 3,
+      "bindings": 216,
+      "reason": {
+        "projectedSupport": 115,
+        "noOwner": 138,
+        "unique": 128,
+        "multipleOwners": 27
+      }
+    },
+    "all/noOwner": {
+      "messages": 232,
+      "oneOwner": 0,
+      "correctSingle": 0,
+      "candidates": 6322,
+      "blocked": 380,
+      "masked": 38,
+      "hiddenBindings": 0,
+      "turnsLosingBinding": 0,
+      "unnecessaryMasks": 38,
+      "multipleMasked": 0,
+      "bindings": 0,
+      "reason": {
+        "projectedSupport": 57,
+        "noOwner": 134,
+        "unique": 38,
+        "multipleOwners": 3
+      }
+    },
+    "marked/mixed": {
+      "messages": 1408,
+      "oneOwner": 831,
+      "correctSingle": 350,
+      "candidates": 89040,
+      "blocked": 8942,
+      "masked": 385,
+      "hiddenBindings": 63,
+      "turnsLosingBinding": 35,
+      "unnecessaryMasks": 0,
+      "multipleMasked": 31,
+      "bindings": 3863,
+      "reason": {
+        "unique": 385,
+        "projectedSupport": 828,
+        "multipleOwners": 178,
+        "noOwner": 16,
+        "unmarked": 1
+      }
+    },
+    "all/mixed": {
+      "messages": 1408,
+      "oneOwner": 831,
+      "correctSingle": 351,
+      "candidates": 89040,
+      "blocked": 8944,
+      "masked": 386,
+      "hiddenBindings": 63,
+      "turnsLosingBinding": 35,
+      "unnecessaryMasks": 0,
+      "multipleMasked": 31,
+      "bindings": 3863,
+      "reason": {
+        "unique": 386,
+        "projectedSupport": 828,
+        "multipleOwners": 178,
+        "noOwner": 16
+      }
+    }
+  },
+  "sources": {
+    "tools/simulation/boundary92/features.mjs": "9d126bcd4408e2c4fda64f8424f7fe0fbba029fd78c29c9235dbc4a5cd195b1a",
+    "tools/simulation/boundary92/scorer.mjs": "4cf167a5a1fb03df394cd154ba94c49c299c673b84273a1d87f34a6d30c5e98e",
+    "tests/lineage/simulation/boundary92/inputs.json": "a78ada291ea89591693049d09127bb4a4b4eed39f077cd69588891eb8a9b55ca",
+    "tests/lineage/simulation/boundary92/fit.json": "6a131ff8157e1066ca85edf592b90b7d6abafbc8820aae7693d7bb8ff562077a",
+    "tests/lineage/simulation/boundary92/weights.json": "d16d359fa8569e2b86201633a0e8dcba3a66e1eb3d1d42e3d782c33843ee5dde",
+    "runs/isolate107/b/fit/fit.json": "9b633bf41ef44b2840145509e38d756aae9fa2b771f32316db109b93342d871c",
+    "runs/isolate107/b/inputs.json": "42a5a17173ba1a44c75303c4b9d102dabdeba47d0877d51db12177c53cf2708e",
+    "runs/isolate107/b/fit/weights.json": "4d05cc5cb46bf3f66a8326fc892d912e2b85f3907fd4e254dc11340bd0573a54",
+    "tools/simulation/isolate107/collect.mjs": "268a99260a6c6f82fd5a5a9b2154e1ab958bd239f52433b395eaea7f88d9ba67",
+    "tools/simulation/isolate107/islands.mjs": "2aa6f1ecc8985c2540895cfa395092c39a88f5bee6e51b61dd27b5d1246674fc",
+    "models/common/training/translate.mjs": "c88d308ac56b110fcb08ac8983b3586184097eedc55e18f3004ab3a7b87c37d9",
+    "models/common/archive.mjs": "de272f042879a649bd90637f02c6dd020f92cc402f7d05cea1e918d9ebdc18d1",
+    "wireVMTools/common/wires.mjs": "4f36b8fcf5adab58333347e9ec5e88c50cb831bbd86663e805eab7cb16f32016",
+    "wireVMTools/common/source-order.mjs": "54e76e9942f48fd0f0ee3e01b267fafd25e84c5c45b791f965b6307a7052ee70",
+    "wireVMTools/common/parser.mjs": "de672c4b40ba342dc5d7bce90dc75334ee3528b3a59804f791a5ecf74c50a648",
+    "tools/simulation/isolate107/train.py": "5729b6d537ebf873e7aaa504171813b16cef002cf4018faf1d1bb55692ac61d7",
+    "tools/simulation/isolate107/load.mjs": "d7e4b72d51e46780fa0decfc824fa13888b4bde90366b3783d53e49f477d7b28",
+    "tools/simulation/boundary92/project.mjs": "067952d9d4601c8bcaa3d17ffb006055ce854ba8d570e53e62934e93efeb4f22",
+    "models/common/network.mjs": "5089e94f989bdd8000084df9b98aff0ae2a68d05185d9e17f9b3da1aabe714e2",
+    "models/common/circuit-policy.mjs": "cf551369bca38eef5b6a6e8e394e1a0117f2d8e8850f98f1fe9a753e8cd64a4a",
+    "models/common/circuits.mjs": "ec6155cf801cf923dc20c3e8032320eed6c515e318d3283f01cf6c727f9f3700",
+    "models/common/exchanges.mjs": "6e8d871ce20bb2571e96a8c9b06e0b226ff462b5ad75c6d8e926adbf1800dbb4",
+    "wireVMTools/common/policy-contract.mjs": "bf9a8afbe9c7d39daadc76c5e57f4d6fe6ce0dd7534d26e61c632c0b154950c9",
+    "wireVMTools/common/inference.mjs": "b34685fb5a3c094cb53b3e20d810990bfdf39159e3ba1cac81f5032ff05610f2",
+    "tools/simulation/isolate107/verify.mjs": "068e8c5727dd964ac8a7cd0d5519a6841a9fce1b79245d16b4b6da9cbfe505db",
+    "tools/simulation/isolate107/project.mjs": "37f3ce55a85dfd4f76cec2f9dcc58cebe37face3d632e6d02a9a4e27916afb77",
+    "tools/simulation/isolate107/mask.mjs": "88043de264977e659ee1d70e311fb3d88e4f9738add65f824a93d579e418e0c1"
+  },
+  "raw": "b694bd2695d566cb2eb2259322a5785a4841097a42172af44ac3ca093a54338d"
+}

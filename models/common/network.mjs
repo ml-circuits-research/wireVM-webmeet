@@ -147,8 +147,8 @@ async function network(files,wasm,config,architecture,{trace,alpha,reusePrefix,p
     }
     return result
   }
-  return {mode,interviewFeatures,mat,begin(){
-    let keys,input,prefix,fixed,pooled,projection,sourceScores,worldLogits
+  return {mode,interviewFeatures,mat,literalPriorVersion:1,begin(){
+    let keys,input,prefix,fixed,pooled,projection,sourceScores,worldLogits,literalPrior
     const values=publicRoles?.slice()
     let prior=project?.ordered?[]:null
     let advance=beginSequence()
@@ -156,6 +156,17 @@ async function network(files,wasm,config,architecture,{trace,alpha,reusePrefix,p
     return rep=>{
       const times=profileCost?{started:performance.now()}:null
       if(!input){
+        if(rep.literalLogPrior!==undefined){
+          const scores=rep.literalLogPrior
+          const kind=config.classes.indexOf('vm.value'),start=items.length+rep.worldCount
+          if(kind<=0||!(scores instanceof Float64Array)||scores.length!==rep.types.length||
+            scores.some((x,j)=>x!==0&&(!Number.isFinite(x)||x>0||j<start||
+              j>=scores.length-1||rep.types[j]!==kind)))
+            throw Error('Invalid current literal log prior')
+          // Bind once to the initial candidates. A new event cannot attach
+          // a prior to the world, a previous result or a newly returned value.
+          literalPrior=scores.slice()
+        }
         if(worldInput)worldLogits=worldInput(rep.types,rep.worldCount)
         // A public pending question changes only the lexical embedding
         // table. Every operation, including editing, stays available.
@@ -233,10 +244,12 @@ async function network(files,wasm,config,architecture,{trace,alpha,reusePrefix,p
         for(let p=0;p<keys.length-1;p++)if(allowedPointer(config,k,i,rep.types,p)){
           const initial=dot(query,keys[p])/Math.sqrt(width)
           scores[rep.handles[p]]=initial+(sourceScores?.score(k,i,p,initial)??0)+(projection?.(k,i,values[p],p,picked,prior)??0)
+          if(literalPrior?.[p])scores[rep.handles[p]]+=literalPrior[p]
         }
         return scores
       })
       const args={},scores=[]
+      const beforePrior=literalPrior&&trace?[]:null
       const chosen=project?.ordered||sourceScores?[]:null
       const selected=argumentContext?[]:null
       config.slots[op].forEach((slot,i)=>{
@@ -248,18 +261,22 @@ async function network(files,wasm,config,architecture,{trace,alpha,reusePrefix,p
         if(inputProjection==='pointer')addScaled(q,pooled,gains?.[stride*op+i])
         let at=-1,score=-Infinity
         const allowed={}
+        if(beforePrior)beforePrior.push({})
         for(let j=0;j<keys.length-1;j++){
           if(!allowedPointer(config,op,i,rep.types,j)||intent&&i===0&&!intent.permitted(rep.types[j]))continue
           let z=dot(q,keys[j])
           if(sourceScores)z+=Math.sqrt(width)*sourceScores.score(op,i,j,z/Math.sqrt(width))
           if(projection)z+=Math.sqrt(width)*projection(op,i,values[j],j,chosen,prior)
+          if(beforePrior)beforePrior[i][rep.handles[j]]=z/Math.sqrt(width)
+          // Selection compares raw dots. Probe and trace scores use normalized logits.
+          if(literalPrior?.[j])z+=Math.sqrt(width)*literalPrior[j]
           if(trace)allowed[rep.handles[j]]=z/Math.sqrt(width)
           if(z>score){score=z;at=j}
         }
         scores.push(allowed)
         if(at===-1){
           if(times)profileCost({...times,end:performance.now(),positions:step})
-          trace?.({logits:[...logits],scores,...intent?{intent:intent.diagnostics()}: {}})
+          trace?.({logits:[...logits],scores,...beforePrior?{beforePrior}:{},...intent?{intent:intent.diagnostics()}: {}})
           throw Object.assign(Error('Missing argument for '+slot),{attempt:{type:config.ops[op],args,slot,...intent?{intent:intent.record}:{}}})
         }
         args[slot]=rep.handles[at]
@@ -267,7 +284,7 @@ async function network(files,wasm,config,architecture,{trace,alpha,reusePrefix,p
         selected?.push(at)
       })
       if(times)profileCost({...times,end:performance.now(),positions:step})
-      trace?.({logits:[...logits],scores,...intent?{intent:intent.diagnostics()}: {}})
+      trace?.({logits:[...logits],scores,...beforePrior?{beforePrior}:{},...intent?{intent:intent.diagnostics()}: {}})
       projection?.record?.(chosen)
       sourceScores?.record(chosen)
       prior=chosen
