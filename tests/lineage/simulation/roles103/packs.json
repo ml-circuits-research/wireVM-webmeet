@@ -1,0 +1,14 @@
+{
+  "kind": "roles103",
+  "detail": "Learn a distinct pair of edge vectors for each training role missing in order74.",
+  "base": "pairs96",
+  "reference": "debc8ec233996e9bf281fabec1898ee6e1a35b2aa449d187ceaa617f1d07c124",
+  "epochs": [
+    "f1f133096796b1c3b0795acbac65c31504cdb03a79da45bb2e3cdb60d36331db",
+    "816d6652af5e57d1eeab04c6bd16dddd0abf5d894a50a849b50392f4e55aca10",
+    "8dca163c601c58363fe3f6b91637bf4d72df6ca13ef4d8abf3c76b63dd6b213a"
+  ],
+  "seed": 731,
+  "script": "3a4edcb7b5ca872319ec3b7013359fd9771dfb693a933aab9c4a9f533545ad40",
+  "registry": "9e29566b8705cd2afbe1b78eea651a69aaa826dda8bde57f8a7d116d54e1dd69"
+}
