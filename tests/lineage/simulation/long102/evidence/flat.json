@@ -1,0 +1,52 @@
+{
+  "archive": "451a5d3118f29b13c942e6e66cb1708ab6568ffe972abc68bb90c2740e14a15b",
+  "policyInference": false,
+  "sources": {
+    "wireVM-webmeet/models/common/training/translate.mjs": "c88d308ac56b110fcb08ac8983b3586184097eedc55e18f3004ab3a7b87c37d9",
+    "wireVM-webmeet/runs/interleaved-sources/cases.jsonl": "6eea2e530655be323b57ba7d906fd64ea4df1db4367a6082e78acac96601350a",
+    "wireVM-webmeet/runs/lexical-v1/rehearsal.jsonl": "2339e97dde233c939fd4a6eb26d8881c28fa0267d28864cbd9a1f3f427d0ec97",
+    "wireVM-webmeet/runs/long102/a/distribution.json": "4ad06b68d362431d1317c69a5458d4073241afc4ad3a8c0cd50a0a69a7071d1c",
+    "wireVM-webmeet/runs/long102/a/inventory.jsonl.gz": "735343331ff0d8723c7ffdcb577548ae2989300fb700c6254faa154a6cc5a476",
+    "wireVM-webmeet/runs/long102/a/sources.json": "4e004ef29d831f9cbbdbdbed2ba47f4ac4da76a0be0821b099ec5b82784a59a7",
+    "wireVM-webmeet/tools/simulation/long102/flat.mjs": "eedb1a0dad817942ae24bdae15317dcec1e7a927d0baa64cde4b92b7a8a69e61",
+    "wireVM-webmeet/tools/simulation/long102/flat.py": "7693b232f1eec0c49b3dcad0745043a5304c1d90f5c087a6433c13e930ec83a8",
+    "wireVM-webmeet/tools/simulation/long102/prepare.py": "c1298bf597786b43c87d6dd70b0010c848a8acf9326fd8961aeb3caf123e14f6",
+    "wireVM-webmeet/tools/simulation/long102/project.mjs": "95a048213f037ceeed6773b5df8ec0a83d55e9e0ebf19af3c6c35753e974a32b",
+    "wireVM-webmeet/wireVMTools/common/parser.mjs": "de672c4b40ba342dc5d7bce90dc75334ee3528b3a59804f791a5ecf74c50a648",
+    "wireVM-webmeet/wireVMTools/common/wires.mjs": "4f36b8fcf5adab58333347e9ec5e88c50cb831bbd86663e805eab7cb16f32016"
+  },
+  "summary": {
+    "all": {
+      "current": {
+        "changed": 575
+      },
+      "nameLoss": 0,
+      "remaining": {},
+      "rows": 575
+    },
+    "copy": {
+      "current": {
+        "changed": 53
+      },
+      "nameLoss": 0,
+      "remaining": {},
+      "rows": 53
+    },
+    "node": {
+      "current": {
+        "changed": 485
+      },
+      "nameLoss": 0,
+      "remaining": {},
+      "rows": 485
+    },
+    "shape": {
+      "current": {
+        "changed": 37
+      },
+      "nameLoss": 0,
+      "remaining": {},
+      "rows": 37
+    }
+  }
+}

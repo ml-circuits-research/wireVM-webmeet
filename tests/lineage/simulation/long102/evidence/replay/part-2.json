@@ -1,0 +1,57 @@
+{
+  "lane": 2,
+  "reader": {
+    "model": "23342f01014c631b3e9fc6275711ea44344f70e47f6b5e6bf7aa76facdc66f1c",
+    "bundle": "0ebcc5f74057f06b59b13b179a419dd2e52aab478b070652a4f1ce0e428cd93e"
+  },
+  "policyInference": false,
+  "forced": true,
+  "flags": {
+    "sourceOrder": true,
+    "nominalSpans": true,
+    "discussionFocus": true,
+    "partialResults": true
+  },
+  "input": "e77819b4fb993edccf54748a1f4bc030ae11c42b2782c0e98b5e158cc5435a6c",
+  "tools": {
+    "tools/simulation/long102/replay.mjs": "1d38c35e13e497197a2080fb6f53c6f5b075042975542a5f2b1d9773ac5cf244",
+    "tools/simulation/paths100/recorded.mjs": "26cbddfb5d8a77b98b36ea794c49bfda9d22a49b3ab48090b22a56d453b06a5d",
+    "tools/simulation/arms.mjs": "516b63915fbbc8162aa92b2c78c8ea6b117cef51312ef3ae1bbfd6010f78f949",
+    "tools/simulation/live55/world.mjs": "f164b86fd595b7fca70622b6bd8a95a5db7e9cca87deb444115f3a6cbd2f89dc",
+    "tools/simulation/connections86/context.mjs": "058ac9519ad3c17090aff52955166990b44ac5fea92b47e8826655b18084c819",
+    "tools/simulation/contrasts74/reader.mjs": "2b14f35bd1b44efe6c10a843446bf2d1015da9678c77681829d1c8306ff549a9",
+    "models/common/exchanges.mjs": "856fc11bbfa19a466b8773f024e70a2ef6805601e5b0b170db575e2d026c5435",
+    "models/common/committed-replies.mjs": "70ad340977531363c3def3080f26ee8defc31107e97dc054f67335146102d6f6",
+    "models/common/training/translate.mjs": "c88d308ac56b110fcb08ac8983b3586184097eedc55e18f3004ab3a7b87c37d9",
+    "models/common/encoder.mjs": "c5df834b165f8c8b4458354b643bcc1e71028bd52b6e29e0c6b23466d1b94351",
+    "models/common/release.mjs": "54b2eb0a17ce603e40c075bf95c4383f34e78b4eb6c5e3ea5ac3f8b671a2d29c",
+    "models/profiling/interview/policy-config.mjs": "f8af7e7de2f3301737873f5e7a579e87012a08be2f0ce44bd05b8205de272f79",
+    "wireVMTools/misc/acknowledgement.mjs": "cdfe8c1e8d78cbed8bc2c5d0542fce44ced5c623a2b9615188905b51248b3664",
+    "wireVMTools/common/inference.mjs": "b34685fb5a3c094cb53b3e20d810990bfdf39159e3ba1cac81f5032ff05610f2",
+    "wireVMTools/common/policy-contract.mjs": "bf9a8afbe9c7d39daadc76c5e57f4d6fe6ce0dd7534d26e61c632c0b154950c9",
+    "wireVMTools/common/state.mjs": "c1297af441dd6f81772ba2fbfd277b920a842f7cc9d2fed28c0545459ea2df1b",
+    "wireVMTools/common/vm.mjs": "ec3a754a9099842b1c963882f13c1a3f579a1f4d6cf3f0268304dee03e2a73dd",
+    "wireVMTools/common/wires.mjs": "4f36b8fcf5adab58333347e9ec5e88c50cb831bbd86663e805eab7cb16f32016",
+    "wireVMTools/common/source-order.mjs": "54e76e9942f48fd0f0ee3e01b267fafd25e84c5c45b791f965b6307a7052ee70",
+    "wireVMTools/diagram/scene.mjs": "11b503d96c38c47a381ba08fa3ea8ff16c4a5ff530166f6514859a29116b9500",
+    "wireVMTools/diagram/draw.mjs": "8044166901777f58a0d32766b011686187247ac4f6ca234233eaea91699fd5ae",
+    "wireVMTools/diagram/lookup.mjs": "69a8f10b652e46c04ab80b1844eed000e4bfc1abd31929221db13d8fdaf47518"
+  },
+  "index": "4ad06b68d362431d1317c69a5458d4073241afc4ad3a8c0cd50a0a69a7071d1c",
+  "rows": 817,
+  "raw": "b980a2c642940763e00d27f47defa8230eca7649a45ef313cdbe7bdb723760d7",
+  "compressed": "b81067725054bda644a4c924e9e2970eecc00937727ccab6ff6098c3ea0c7d55",
+  "counts": {
+    "accepted": 768,
+    "diagram.accepted": 394,
+    "preserved": 49,
+    "diagram.preserved": 49,
+    "error.effect.Changed non-automatic board in after": 31,
+    "error.pointer.Unreachable pointer tool.draw-node.name": 1,
+    "error.pointer.Unreachable pointer tool.draw-set.value": 7,
+    "error.pointer.Unreachable pointer tool.draw-find.query": 10,
+    "changedReply": 666,
+    "changedSyntax": 16,
+    "stories.accepted": 374
+  }
+}

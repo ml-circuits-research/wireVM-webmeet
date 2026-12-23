@@ -1,0 +1,46 @@
+{
+  "archive": "4756d1ef481c31075c1572d5fef0e739450b4dd440323b1abf15ecb655f5b236",
+  "counts": {
+    "effect": 292,
+    "verified": 266
+  },
+  "eligible": 558,
+  "policyInference": false,
+  "reader": {
+    "bundle": "0ebcc5f74057f06b59b13b179a419dd2e52aab478b070652a4f1ce0e428cd93e",
+    "model": "23342f01014c631b3e9fc6275711ea44344f70e47f6b5e6bf7aa76facdc66f1c"
+  },
+  "request": "6a57ba91eb929f228410b90be299a0b3c2bd316c7ea6f22a3ec8bb278790000a",
+  "schedule": "919eae928db8458a9fb69a3babed7e6396d143c3b5c7f9bc1136b65fa2b05a46",
+  "separateNested": 17,
+  "source": "trunk59/s1/bound54-exchanges-v1",
+  "sources": {
+    "wireVM-webmeet/models/common/exchanges.mjs": "856fc11bbfa19a466b8773f024e70a2ef6805601e5b0b170db575e2d026c5435",
+    "wireVM-webmeet/models/common/training/translate.mjs": "c88d308ac56b110fcb08ac8983b3586184097eedc55e18f3004ab3a7b87c37d9",
+    "wireVM-webmeet/runs/exchanges-v1/input4.json": "0b433760277ce558c79426035fdc18c2003b1c66da3c4abbec52002ca75e72b8",
+    "wireVM-webmeet/runs/exchanges-v1/input4.jsonl": "a00caed6645efc229b9c2a85816781cbd273c312f8253416113ec374ed5aba33",
+    "wireVM-webmeet/runs/lexical-v1/rehearsal.jsonl": "2339e97dde233c939fd4a6eb26d8881c28fa0267d28864cbd9a1f3f427d0ec97",
+    "wireVM-webmeet/runs/long102/a/flat.json": "e98747605dfbdd8fd48cac114b4351aca436707b3d707bd80e8b21ecb8cf6c82",
+    "wireVM-webmeet/runs/long102/a/flat.jsonl.gz": "451a5d3118f29b13c942e6e66cb1708ab6568ffe972abc68bb90c2740e14a15b",
+    "wireVM-webmeet/runs/trunk59/s1/bound54-exchanges-v1/input4.jsonl": "1fbfffb06f67d02537e8a9fb404c19351825a2adf49ed1bb2212e90de4414592",
+    "wireVM-webmeet/tests/lineage/lexical-v1/rehearsal.json": "f45c1604f8f49b0b58f80f8c80a89330fde6a595fbcca8b6c00e2464579fd045",
+    "wireVM-webmeet/tests/lineage/simulation/blend86/schedule.json": "919eae928db8458a9fb69a3babed7e6396d143c3b5c7f9bc1136b65fa2b05a46",
+    "wireVM-webmeet/tests/lineage/simulation/detour/question-order.json": "82706c59ca07197c3e2f296f3daad88e4d24123fad9d8eabc83419bc40388edd",
+    "wireVM-webmeet/tools/simulation/connections86/context.mjs": "058ac9519ad3c17090aff52955166990b44ac5fea92b47e8826655b18084c819",
+    "wireVM-webmeet/tools/simulation/contrasts74/reader.mjs": "2b14f35bd1b44efe6c10a843446bf2d1015da9678c77681829d1c8306ff549a9",
+    "wireVM-webmeet/tools/simulation/live55/world.mjs": "f164b86fd595b7fca70622b6bd8a95a5db7e9cca87deb444115f3a6cbd2f89dc",
+    "wireVM-webmeet/tools/simulation/long102/common.py": "28b71cd74eeb1951c65f0342b06af64cf56822fea6b4962d1697d6136a10a53e",
+    "wireVM-webmeet/tools/simulation/long102/detour.mjs": "2909a4c67fcfd9f858a133dc0693d49f4364924565fb3d002c21621e4e575e90",
+    "wireVM-webmeet/tools/simulation/long102/detour.py": "e57ada4aa96fc7bea768b7f69c785acf8ac2204fe22a50438cd36417adc7ff36",
+    "wireVM-webmeet/wireVMTools/common/inference.mjs": "b34685fb5a3c094cb53b3e20d810990bfdf39159e3ba1cac81f5032ff05610f2",
+    "wireVM-webmeet/wireVMTools/common/state.mjs": "c1297af441dd6f81772ba2fbfd277b920a842f7cc9d2fed28c0545459ea2df1b"
+  },
+  "stats": {
+    "changedReply": 238,
+    "noPrompt.effect": 146,
+    "noPrompt.verified": 133,
+    "pending.effect": 146,
+    "pending.verified": 133
+  },
+  "trainingRows": 0
+}

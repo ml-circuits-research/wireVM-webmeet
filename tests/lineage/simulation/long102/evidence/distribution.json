@@ -1,0 +1,485 @@
+{
+  "groups": {
+    "all": {
+      "blank": 3655,
+      "current": {
+        "changed": 5694,
+        "equal": 23087,
+        "unknown": 575
+      },
+      "deferred": {
+        "historicalExchangeContext": 575
+      },
+      "distribution": {
+        "conversation": 453,
+        "diagram": 25883,
+        "exchanges": 575,
+        "stories": 2445
+      },
+      "families": 8100,
+      "history": {
+        "0": 22755,
+        "1": 335,
+        "2": 4335,
+        "3": 7,
+        "4": 201,
+        "5": 9,
+        "6": 661,
+        "7": 3,
+        "8": 292,
+        "9": 1,
+        "10": 304,
+        "12": 255,
+        "13": 1,
+        "14": 160,
+        "16": 37
+      },
+      "lanes": {
+        "0": 692,
+        "1": 926,
+        "2": 817,
+        "3": 1329,
+        "4": 973,
+        "5": 958
+      },
+      "moved": 4356,
+      "nameLoss": 11,
+      "operations": {
+        "copy": 10236,
+        "node": 17026,
+        "shape": 843
+      },
+      "rows": 29356,
+      "sources": {
+        "mass38/blend86-interleave88-1": 66,
+        "mass38/interleave88-0": 73,
+        "mass38/interleave88-2": 98,
+        "mass38/interleave88-3": 81,
+        "mass38/interleave88-4": 89,
+        "mass38/interleave88-5": 70,
+        "mass38/order74-A-haiku": 764,
+        "mass38/order74-A-luna": 762,
+        "mass38/order74-A-opus": 762,
+        "mass38/order74-A-sol": 259,
+        "mass38/order74-A-sonnet": 762,
+        "mass38/order74-A-terra": 454,
+        "mass38/order74-D-contrast": 866,
+        "mass38/order74-E-contrast": 1494,
+        "mass38/order74-F-contrast": 2439,
+        "mass38/order74-J-contrast": 397,
+        "mass38/order74-refresh-composition60-haiku": 758,
+        "mass38/order74-refresh-composition60-luna": 682,
+        "mass38/order74-refresh-composition60-opus": 733,
+        "mass38/order74-refresh-composition60-sol": 752,
+        "mass38/order74-refresh-composition60-sonnet": 750,
+        "mass38/order74-refresh-composition60-terra": 733,
+        "mass38/order74-refresh-lookup41-compound-0-1-opus-0": 577,
+        "mass38/order74-refresh-lookup41-compound-0-1-opus-1": 565,
+        "mass38/order74-refresh-lookup41-compound-0-1-opus-2": 471,
+        "mass38/order74-refresh-lookup41-compound45-opus-0": 273,
+        "mass38/order74-refresh-lookup41-compound45-opus-1": 227,
+        "mass38/order74-refresh-lookup41-compound45-opus-2": 309,
+        "mass38/order74-refresh-lookup41-neighbours-0-1-2-3-4-0": 828,
+        "mass38/order74-refresh-lookup41-neighbours-0-1-2-3-4-1": 841,
+        "mass38/order74-refresh-lookup41-neighbours-0-1-2-3-4-2": 1021,
+        "mass38/order74-refresh-lookup41-neighbours45-agent45-0": 16,
+        "mass38/order74-refresh-lookup41-neighbours45-opus-0": 927,
+        "mass38/order74-refresh-lookup41-neighbours45-opus-1": 943,
+        "mass38/order74-refresh-lookup41-neighbours45-opus-2": 788,
+        "mass38/order74-refresh-lookup41-plans-0-1-opus-0": 214,
+        "mass38/order74-refresh-lookup41-plans-0-1-opus-1": 242,
+        "mass38/order74-refresh-lookup41-plans-0-1-opus-2": 141,
+        "mass38/order74-refresh-lookup41-plans45-opus-0": 34,
+        "mass38/order74-refresh-lookup41-plans45-opus-1": 31,
+        "mass38/order74-refresh-lookup41-plans45-opus-2": 31,
+        "mass38/order74-refresh-lookup41-relative-0-1-opus-0": 269,
+        "mass38/order74-refresh-lookup41-relative-0-1-opus-1": 255,
+        "mass38/order74-refresh-lookup41-relative-0-1-opus-2": 263,
+        "openings86/paired/trunk59-a-changed-0": 281,
+        "openings86/paired/trunk59-a-changed-1": 299,
+        "openings86/paired/trunk59-a-changed-2": 297,
+        "openings86/paired/trunk59-a-changed-3": 282,
+        "trunk59/s1/bound54-exchanges-v1": 575,
+        "trunk59/s1/bound54-mass38-drawFill39": 5,
+        "trunk59/s1/bound54-mass38-drawPlans38": 231,
+        "trunk59/s1/bound54-mass38-pairs39-00": 259,
+        "trunk59/s1/bound54-mass38-pairs39-01": 181,
+        "trunk59/s1/bound54-mass38-pairs39-02": 167,
+        "trunk59/s1/bound54-mass38-pairs39-03": 158,
+        "trunk59/s1/bound54-mass38-pairs39-04": 238,
+        "trunk59/s1/bound54-mass38-pairs39-05": 229,
+        "trunk59/s1/bound54-mass38-pairs39-06": 235,
+        "trunk59/s1/bound54-mass38-pairs39-07": 210,
+        "trunk59/s1/bound54-stories35-scene": 1654,
+        "trunk59/s1/conversationPlans38-returns": 429,
+        "trunk59/s1/relabel54-conversationPlans38-flows": 16,
+        "trunk59/s1/relabel54-mass38-name39-balanced": 500
+      },
+      "weight": 29582.617807596922
+    },
+    "blank": {
+      "blank": 3655,
+      "current": {
+        "changed": 1216,
+        "equal": 2439
+      },
+      "deferred": {},
+      "distribution": {
+        "conversation": 445,
+        "diagram": 2439,
+        "stories": 771
+      },
+      "families": 2604,
+      "history": {
+        "0": 3218,
+        "2": 8,
+        "6": 429
+      },
+      "lanes": {
+        "0": 75,
+        "1": 153,
+        "2": 128,
+        "3": 542,
+        "4": 140,
+        "5": 178
+      },
+      "moved": 3102,
+      "nameLoss": 1,
+      "operations": {
+        "node": 3655
+      },
+      "rows": 3655,
+      "sources": {
+        "mass38/order74-F-contrast": 2439,
+        "openings86/paired/trunk59-a-changed-0": 195,
+        "openings86/paired/trunk59-a-changed-1": 195,
+        "openings86/paired/trunk59-a-changed-2": 195,
+        "openings86/paired/trunk59-a-changed-3": 194,
+        "trunk59/s1/conversationPlans38-returns": 429,
+        "trunk59/s1/relabel54-conversationPlans38-flows": 8
+      },
+      "weight": 4307.19733530283
+    },
+    "copy": {
+      "blank": 0,
+      "current": {
+        "changed": 884,
+        "equal": 9299,
+        "unknown": 53
+      },
+      "deferred": {
+        "historicalExchangeContext": 53
+      },
+      "distribution": {
+        "diagram": 10183,
+        "exchanges": 53
+      },
+      "families": 810,
+      "history": {
+        "0": 10208,
+        "1": 27,
+        "2": 1
+      },
+      "lanes": {
+        "0": 128,
+        "1": 122,
+        "2": 148,
+        "3": 207,
+        "4": 105,
+        "5": 174
+      },
+      "moved": 8,
+      "nameLoss": 0,
+      "operations": {
+        "copy": 10236,
+        "node": 16,
+        "shape": 16
+      },
+      "rows": 10236,
+      "sources": {
+        "mass38/order74-refresh-lookup41-compound-0-1-opus-0": 577,
+        "mass38/order74-refresh-lookup41-compound-0-1-opus-1": 565,
+        "mass38/order74-refresh-lookup41-compound-0-1-opus-2": 471,
+        "mass38/order74-refresh-lookup41-compound45-opus-0": 273,
+        "mass38/order74-refresh-lookup41-compound45-opus-1": 227,
+        "mass38/order74-refresh-lookup41-compound45-opus-2": 309,
+        "mass38/order74-refresh-lookup41-neighbours-0-1-2-3-4-0": 828,
+        "mass38/order74-refresh-lookup41-neighbours-0-1-2-3-4-1": 841,
+        "mass38/order74-refresh-lookup41-neighbours-0-1-2-3-4-2": 1021,
+        "mass38/order74-refresh-lookup41-neighbours45-agent45-0": 16,
+        "mass38/order74-refresh-lookup41-neighbours45-opus-0": 927,
+        "mass38/order74-refresh-lookup41-neighbours45-opus-1": 943,
+        "mass38/order74-refresh-lookup41-neighbours45-opus-2": 788,
+        "mass38/order74-refresh-lookup41-plans-0-1-opus-0": 214,
+        "mass38/order74-refresh-lookup41-plans-0-1-opus-1": 242,
+        "mass38/order74-refresh-lookup41-plans-0-1-opus-2": 141,
+        "mass38/order74-refresh-lookup41-plans45-opus-0": 34,
+        "mass38/order74-refresh-lookup41-plans45-opus-1": 31,
+        "mass38/order74-refresh-lookup41-plans45-opus-2": 31,
+        "mass38/order74-refresh-lookup41-relative-0-1-opus-0": 269,
+        "mass38/order74-refresh-lookup41-relative-0-1-opus-1": 255,
+        "mass38/order74-refresh-lookup41-relative-0-1-opus-2": 263,
+        "openings86/paired/trunk59-a-changed-0": 45,
+        "openings86/paired/trunk59-a-changed-1": 49,
+        "openings86/paired/trunk59-a-changed-2": 57,
+        "openings86/paired/trunk59-a-changed-3": 46,
+        "trunk59/s1/bound54-exchanges-v1": 53,
+        "trunk59/s1/bound54-mass38-drawPlans38": 4,
+        "trunk59/s1/bound54-mass38-pairs39-00": 121,
+        "trunk59/s1/bound54-mass38-pairs39-01": 67,
+        "trunk59/s1/bound54-mass38-pairs39-02": 92,
+        "trunk59/s1/bound54-mass38-pairs39-03": 72,
+        "trunk59/s1/bound54-mass38-pairs39-04": 89,
+        "trunk59/s1/bound54-mass38-pairs39-05": 121,
+        "trunk59/s1/bound54-mass38-pairs39-06": 54,
+        "trunk59/s1/bound54-mass38-pairs39-07": 100
+      },
+      "weight": 8203.885543137789
+    },
+    "node": {
+      "blank": 3655,
+      "current": {
+        "changed": 2773,
+        "equal": 13768,
+        "unknown": 485
+      },
+      "deferred": {
+        "historicalExchangeContext": 485
+      },
+      "distribution": {
+        "conversation": 453,
+        "diagram": 14942,
+        "exchanges": 485,
+        "stories": 1146
+      },
+      "families": 7185,
+      "history": {
+        "0": 11771,
+        "1": 290,
+        "2": 4178,
+        "3": 7,
+        "4": 102,
+        "5": 9,
+        "6": 497,
+        "7": 3,
+        "8": 97,
+        "10": 45,
+        "12": 26,
+        "13": 1
+      },
+      "lanes": {
+        "0": 294,
+        "1": 407,
+        "2": 351,
+        "3": 797,
+        "4": 480,
+        "5": 444
+      },
+      "moved": 4356,
+      "nameLoss": 11,
+      "operations": {
+        "copy": 16,
+        "node": 17026,
+        "shape": 16
+      },
+      "rows": 17026,
+      "sources": {
+        "mass38/blend86-interleave88-1": 66,
+        "mass38/interleave88-0": 73,
+        "mass38/interleave88-2": 98,
+        "mass38/interleave88-3": 81,
+        "mass38/interleave88-4": 89,
+        "mass38/interleave88-5": 70,
+        "mass38/order74-A-haiku": 764,
+        "mass38/order74-A-luna": 762,
+        "mass38/order74-A-opus": 762,
+        "mass38/order74-A-sol": 259,
+        "mass38/order74-A-sonnet": 762,
+        "mass38/order74-A-terra": 454,
+        "mass38/order74-D-contrast": 866,
+        "mass38/order74-E-contrast": 1494,
+        "mass38/order74-F-contrast": 2439,
+        "mass38/order74-J-contrast": 397,
+        "mass38/order74-refresh-composition60-haiku": 758,
+        "mass38/order74-refresh-composition60-luna": 682,
+        "mass38/order74-refresh-composition60-opus": 733,
+        "mass38/order74-refresh-composition60-sol": 752,
+        "mass38/order74-refresh-composition60-sonnet": 750,
+        "mass38/order74-refresh-composition60-terra": 733,
+        "openings86/paired/trunk59-a-changed-0": 212,
+        "openings86/paired/trunk59-a-changed-1": 223,
+        "openings86/paired/trunk59-a-changed-2": 218,
+        "openings86/paired/trunk59-a-changed-3": 212,
+        "trunk59/s1/bound54-exchanges-v1": 485,
+        "trunk59/s1/bound54-mass38-drawPlans38": 8,
+        "trunk59/s1/bound54-mass38-pairs39-00": 54,
+        "trunk59/s1/bound54-mass38-pairs39-01": 71,
+        "trunk59/s1/bound54-mass38-pairs39-02": 25,
+        "trunk59/s1/bound54-mass38-pairs39-03": 37,
+        "trunk59/s1/bound54-mass38-pairs39-04": 92,
+        "trunk59/s1/bound54-mass38-pairs39-05": 62,
+        "trunk59/s1/bound54-mass38-pairs39-06": 91,
+        "trunk59/s1/bound54-mass38-pairs39-07": 72,
+        "trunk59/s1/bound54-stories35-scene": 375,
+        "trunk59/s1/conversationPlans38-returns": 429,
+        "trunk59/s1/relabel54-conversationPlans38-flows": 16,
+        "trunk59/s1/relabel54-mass38-name39-balanced": 500
+      },
+      "weight": 19284.732264459133
+    },
+    "openings": {
+      "blank": 771,
+      "current": {
+        "changed": 771
+      },
+      "deferred": {},
+      "distribution": {
+        "stories": 771
+      },
+      "families": 161,
+      "history": {
+        "0": 771
+      },
+      "lanes": {
+        "0": 71,
+        "1": 145,
+        "2": 128,
+        "3": 113,
+        "4": 140,
+        "5": 174
+      },
+      "moved": 2952,
+      "nameLoss": 1,
+      "operations": {
+        "node": 771
+      },
+      "rows": 771,
+      "sources": {
+        "openings86/paired/trunk59-a-changed-0": 193,
+        "openings86/paired/trunk59-a-changed-1": 193,
+        "openings86/paired/trunk59-a-changed-2": 193,
+        "openings86/paired/trunk59-a-changed-3": 192
+      },
+      "weight": 771.0
+    },
+    "shape": {
+      "blank": 0,
+      "current": {
+        "changed": 787,
+        "equal": 19,
+        "unknown": 37
+      },
+      "deferred": {
+        "historicalExchangeContext": 37
+      },
+      "distribution": {
+        "diagram": 806,
+        "exchanges": 37
+      },
+      "families": 111,
+      "history": {
+        "0": 824,
+        "1": 18,
+        "9": 1
+      },
+      "lanes": {
+        "0": 121,
+        "1": 149,
+        "2": 128,
+        "3": 134,
+        "4": 159,
+        "5": 96
+      },
+      "moved": 7,
+      "nameLoss": 0,
+      "operations": {
+        "copy": 16,
+        "node": 16,
+        "shape": 843
+      },
+      "rows": 843,
+      "sources": {
+        "openings86/paired/trunk59-a-changed-0": 23,
+        "openings86/paired/trunk59-a-changed-1": 23,
+        "openings86/paired/trunk59-a-changed-2": 18,
+        "openings86/paired/trunk59-a-changed-3": 19,
+        "trunk59/s1/bound54-exchanges-v1": 37,
+        "trunk59/s1/bound54-mass38-drawFill39": 5,
+        "trunk59/s1/bound54-mass38-drawPlans38": 219,
+        "trunk59/s1/bound54-mass38-pairs39-00": 91,
+        "trunk59/s1/bound54-mass38-pairs39-01": 57,
+        "trunk59/s1/bound54-mass38-pairs39-02": 50,
+        "trunk59/s1/bound54-mass38-pairs39-03": 63,
+        "trunk59/s1/bound54-mass38-pairs39-04": 57,
+        "trunk59/s1/bound54-mass38-pairs39-05": 46,
+        "trunk59/s1/bound54-mass38-pairs39-06": 90,
+        "trunk59/s1/bound54-mass38-pairs39-07": 45
+      },
+      "weight": 843.0
+    },
+    "stories": {
+      "blank": 771,
+      "current": {
+        "changed": 2444,
+        "equal": 1
+      },
+      "deferred": {},
+      "distribution": {
+        "stories": 2445
+      },
+      "families": 161,
+      "history": {
+        "0": 771,
+        "2": 209,
+        "4": 196,
+        "6": 229,
+        "8": 284,
+        "10": 304,
+        "12": 255,
+        "14": 160,
+        "16": 37
+      },
+      "lanes": {
+        "0": 266,
+        "1": 474,
+        "2": 374,
+        "3": 382,
+        "4": 450,
+        "5": 499
+      },
+      "moved": 3332,
+      "nameLoss": 1,
+      "operations": {
+        "node": 1146
+      },
+      "rows": 2445,
+      "sources": {
+        "openings86/paired/trunk59-a-changed-0": 197,
+        "openings86/paired/trunk59-a-changed-1": 198,
+        "openings86/paired/trunk59-a-changed-2": 198,
+        "openings86/paired/trunk59-a-changed-3": 198,
+        "trunk59/s1/bound54-stories35-scene": 1654
+      },
+      "weight": 2445.0
+    }
+  },
+  "lanes": 6,
+  "packs": 117,
+  "policyInference": false,
+  "raw": {
+    "input-0.jsonl.gz": "0b2de95b50b884705abfa90022ed4bad2e5cad15d6d1d54ec2ab7b17def6bc41",
+    "input-1.jsonl.gz": "3cd1f3b21287db961f21551336f0663578395152741e701aa30a8555639b7782",
+    "input-2.jsonl.gz": "e77819b4fb993edccf54748a1f4bc030ae11c42b2782c0e98b5e158cc5435a6c",
+    "input-3.jsonl.gz": "07d4f543a7214be16de58f366f4c3fdcb460787edfabd3ae0ce85b2812a089c5",
+    "input-4.jsonl.gz": "68401348ea5f156c365021ae14ceef860e8ba4d518cf92fd25973f4d97a6fadb",
+    "input-5.jsonl.gz": "7a62381afa8dd11071c38d314fb00267c512bd1651649146500c768544325af6",
+    "inventory.jsonl.gz": "735343331ff0d8723c7ffdcb577548ae2989300fb700c6254faa154a6cc5a476",
+    "sources.json": "4e004ef29d831f9cbbdbdbed2ba47f4ac4da76a0be0821b099ec5b82784a59a7"
+  },
+  "reader": {
+    "bundle": "0ebcc5f74057f06b59b13b179a419dd2e52aab478b070652a4f1ce0e428cd93e",
+    "model": "23342f01014c631b3e9fc6275711ea44344f70e47f6b5e6bf7aa76facdc66f1c"
+  },
+  "rows": 217041,
+  "schedule": "919eae928db8458a9fb69a3babed7e6396d143c3b5c7f9bc1136b65fa2b05a46"
+}
