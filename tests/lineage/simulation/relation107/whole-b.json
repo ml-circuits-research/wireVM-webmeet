@@ -1,0 +1,603 @@
+{
+  "study": "relation107",
+  "lane": "whole",
+  "limit": null,
+  "policyRun": false,
+  "readerRun": false,
+  "scope": "Conditional scene and focus check on archived input4 training projections. No policy score or replay admission.",
+  "provenance": {
+    "manifest": "1bf243c37e496de2c66fd6e0359cbaaa36bae9e026974ffda427a1add70a8a31",
+    "plans": "212b88d1012509f3e8352ce867e77c696e9e28dfa823d36b5b9454222d8501da",
+    "ledger": "d288e2f9ccdcf3445e2c1f45324e8674bd436530f5b44961e0c8e63ec0e862f7",
+    "collection": "49a6181ec13b5826d9e36f255c6908ece01d63accff39a4ac0cb06da1495dd6d",
+    "parser": "0da34990b159f12347e8e76ad849bdb06524eaf790e6230c0088a6dc04bcbbec"
+  },
+  "checks": {
+    "version": "relation107.typed-ends.v1",
+    "runtime": "073c67869678346144c9e1ffd9c20e2dd921b75c5f49db03ff95c4bf6a8d3f90",
+    "limits": {
+      "original": 12,
+      "limit": 4096,
+      "positions": 4096,
+      "dataset": "6912ad40e3f93afe7bb16096ef3cff8db8a466b679246fe54b762229ad44b390"
+    },
+    "core": "a0b8cc00de8d548fbf4a0f10040688c4eea9eaa1bf28cf063318c852753e8402"
+  },
+  "shards": {
+    "paths100-whole-0": "99876b81931a9d3c69abfa95e271586495fec707f546f903e0b808d44b1d33b1",
+    "paths100-whole-1": "cc4458bd9633c34d8e1dab2de5c3fa5ea5c641ec0ba4297085de9fd1c0414f90",
+    "paths100-whole-2": "aeb0e728c300f05631f95ac1c9a99d5eeab481a9069d6e547b9b4375c47b681b",
+    "paths100-whole-3": "ba5bfd7da4146be6bf8f4d8e839e6d88925d3b6d32f76f1c358fb05e076b0365",
+    "paths100-whole-4": "9dd983e49c2dfaa85941cb496005ba04a7733d0b51abf1a510391142ec89a827"
+  },
+  "script": "4c543e38dd960bb2625080963b8682d76ae67e74e393c70636caaf6976385ea6",
+  "summaries": {
+    "all": {
+      "rows": 7412,
+      "controls": 1481,
+      "relations": 13146,
+      "compactable": 5156,
+      "withNew": 1081,
+      "withHistory": 0,
+      "plannedSavings": 18603,
+      "plannedNodes": 2583,
+      "plannedFinds": 16020,
+      "checkedRelations": 13139,
+      "checkedNew": 2575,
+      "passed": 7409,
+      "passedWithNew": 1078,
+      "passedCompact": 5153,
+      "savedCalls": 18595,
+      "savedNodes": 2575,
+      "savedFinds": 16020,
+      "aliases": 286796,
+      "originalPositions": 1040718,
+      "projectedUpper": 1327514,
+      "overflow": 0
+    },
+    "missingStart": {
+      "rows": 732,
+      "controls": 0,
+      "relations": 1702,
+      "compactable": 732,
+      "withNew": 192,
+      "withHistory": 0,
+      "plannedSavings": 2562,
+      "plannedNodes": 192,
+      "plannedFinds": 2370,
+      "checkedRelations": 1702,
+      "checkedNew": 192,
+      "passed": 732,
+      "passedWithNew": 192,
+      "passedCompact": 732,
+      "savedCalls": 2562,
+      "savedNodes": 192,
+      "savedFinds": 2370,
+      "aliases": 34019,
+      "originalPositions": 122622,
+      "projectedUpper": 156641,
+      "overflow": 0
+    },
+    "interleaved": {
+      "rows": 1499,
+      "controls": 0,
+      "relations": 3826,
+      "compactable": 1454,
+      "withNew": 1081,
+      "withHistory": 0,
+      "plannedSavings": 5081,
+      "plannedNodes": 2583,
+      "plannedFinds": 2498,
+      "checkedRelations": 3819,
+      "checkedNew": 2575,
+      "passed": 1496,
+      "passedWithNew": 1078,
+      "passedCompact": 1451,
+      "savedCalls": 5073,
+      "savedNodes": 2575,
+      "savedFinds": 2498,
+      "aliases": 62407,
+      "originalPositions": 240854,
+      "projectedUpper": 303261,
+      "overflow": 0
+    },
+    "claude-opus-5-5": {
+      "rows": 2521,
+      "controls": 513,
+      "relations": 4443,
+      "compactable": 1753,
+      "withNew": 381,
+      "withHistory": 0,
+      "plannedSavings": 6332,
+      "plannedNodes": 908,
+      "plannedFinds": 5424,
+      "checkedRelations": 4440,
+      "checkedNew": 905,
+      "passed": 2520,
+      "passedWithNew": 380,
+      "passedCompact": 1752,
+      "savedCalls": 6329,
+      "savedNodes": 905,
+      "savedFinds": 5424,
+      "aliases": 100004,
+      "originalPositions": 357427,
+      "projectedUpper": 457431,
+      "overflow": 0
+    },
+    "existing": {
+      "rows": 2975,
+      "controls": 0,
+      "relations": 5604,
+      "compactable": 2975,
+      "withNew": 0,
+      "withHistory": 0,
+      "plannedSavings": 11208,
+      "plannedNodes": 0,
+      "plannedFinds": 11208,
+      "checkedRelations": 5604,
+      "checkedNew": 0,
+      "passed": 2975,
+      "passedWithNew": 0,
+      "passedCompact": 2975,
+      "savedCalls": 11208,
+      "savedNodes": 0,
+      "savedFinds": 11208,
+      "aliases": 97445,
+      "originalPositions": 370321,
+      "projectedUpper": 467766,
+      "overflow": 0
+    },
+    "newNetwork": {
+      "rows": 736,
+      "controls": 0,
+      "relations": 2011,
+      "compactable": 347,
+      "withNew": 347,
+      "withHistory": 0,
+      "plannedSavings": 1091,
+      "plannedNodes": 1091,
+      "plannedFinds": 0,
+      "checkedRelations": 2011,
+      "checkedNew": 1091,
+      "passed": 736,
+      "passedWithNew": 347,
+      "passedCompact": 347,
+      "savedCalls": 1091,
+      "savedNodes": 1091,
+      "savedFinds": 0,
+      "aliases": 35374,
+      "originalPositions": 137045,
+      "projectedUpper": 172419,
+      "overflow": 0
+    },
+    "grouped": {
+      "rows": 1457,
+      "controls": 0,
+      "relations": 3716,
+      "compactable": 727,
+      "withNew": 0,
+      "withHistory": 0,
+      "plannedSavings": 2314,
+      "plannedNodes": 0,
+      "plannedFinds": 2314,
+      "checkedRelations": 3716,
+      "checkedNew": 0,
+      "passed": 1457,
+      "passedWithNew": 0,
+      "passedCompact": 727,
+      "savedCalls": 2314,
+      "savedNodes": 0,
+      "savedFinds": 2314,
+      "aliases": 75437,
+      "originalPositions": 274739,
+      "projectedUpper": 350176,
+      "overflow": 0
+    },
+    "remark": {
+      "rows": 1481,
+      "controls": 1481,
+      "relations": 0,
+      "compactable": 0,
+      "withNew": 0,
+      "withHistory": 0,
+      "plannedSavings": 0,
+      "plannedNodes": 0,
+      "plannedFinds": 0,
+      "checkedRelations": 0,
+      "checkedNew": 0,
+      "passed": 1481,
+      "passedWithNew": 0,
+      "passedCompact": 0,
+      "savedCalls": 0,
+      "savedNodes": 0,
+      "savedFinds": 0,
+      "aliases": 51507,
+      "originalPositions": 154804,
+      "projectedUpper": 206311,
+      "overflow": 0
+    },
+    "claude-sonnet-5-5": {
+      "rows": 2414,
+      "controls": 484,
+      "relations": 4277,
+      "compactable": 1668,
+      "withNew": 342,
+      "withHistory": 0,
+      "plannedSavings": 6036,
+      "plannedNodes": 817,
+      "plannedFinds": 5219,
+      "checkedRelations": 4273,
+      "checkedNew": 812,
+      "passed": 2412,
+      "passedWithNew": 340,
+      "passedCompact": 1666,
+      "savedCalls": 6031,
+      "savedNodes": 812,
+      "savedFinds": 5219,
+      "aliases": 85403,
+      "originalPositions": 324297,
+      "projectedUpper": 409700,
+      "overflow": 0
+    },
+    "blank": {
+      "rows": 732,
+      "controls": 0,
+      "relations": 2068,
+      "compactable": 346,
+      "withNew": 346,
+      "withHistory": 0,
+      "plannedSavings": 1104,
+      "plannedNodes": 1104,
+      "plannedFinds": 0,
+      "checkedRelations": 2061,
+      "checkedNew": 1096,
+      "passed": 729,
+      "passedWithNew": 343,
+      "passedCompact": 343,
+      "savedCalls": 1096,
+      "savedNodes": 1096,
+      "savedFinds": 0,
+      "aliases": 34150,
+      "originalPositions": 130425,
+      "projectedUpper": 164575,
+      "overflow": 0
+    },
+    "missingEnd": {
+      "rows": 756,
+      "controls": 0,
+      "relations": 1761,
+      "compactable": 756,
+      "withNew": 196,
+      "withHistory": 0,
+      "plannedSavings": 2638,
+      "plannedNodes": 196,
+      "plannedFinds": 2442,
+      "checkedRelations": 1761,
+      "checkedNew": 196,
+      "passed": 756,
+      "passedWithNew": 196,
+      "passedCompact": 756,
+      "savedCalls": 2638,
+      "savedNodes": 196,
+      "savedFinds": 2442,
+      "aliases": 34301,
+      "originalPositions": 125501,
+      "projectedUpper": 159802,
+      "overflow": 0
+    },
+    "claude-haiku-5-5": {
+      "rows": 2477,
+      "controls": 484,
+      "relations": 4426,
+      "compactable": 1735,
+      "withNew": 358,
+      "withHistory": 0,
+      "plannedSavings": 6235,
+      "plannedNodes": 858,
+      "plannedFinds": 5377,
+      "checkedRelations": 4426,
+      "checkedNew": 858,
+      "passed": 2477,
+      "passedWithNew": 358,
+      "passedCompact": 1735,
+      "savedCalls": 6235,
+      "savedNodes": 858,
+      "savedFinds": 5377,
+      "aliases": 101389,
+      "originalPositions": 358994,
+      "projectedUpper": 460383,
+      "overflow": 0
+    }
+  },
+  "reasons": {
+    "different committed scene or endpoint": 3
+  },
+  "bindings": [
+    {
+      "id": "paths100-06236-whole-0",
+      "receipt": "6c72416daf05cfa1b0c29eee74f9e14b0785e5aca474e9a6333ddaee17136bd5",
+      "step": 10,
+      "slot": "query",
+      "expected": "literal.Road_20to_20Pelan",
+      "chosen": "literal.road_20to_20Pelan",
+      "role": "to",
+      "via": "phrase",
+      "matched": [
+        "obj3"
+      ]
+    },
+    {
+      "id": "paths100-07712-whole-0",
+      "receipt": "508f63adb4dc03204f0d3967442fda9689d0d46f01d63df03144b112a34cf9be",
+      "step": 1,
+      "slot": "query",
+      "expected": "literal.Leave_20Requests",
+      "chosen": "literal.leave_20requests",
+      "role": "from",
+      "via": "phrase",
+      "matched": [
+        "obj3"
+      ]
+    }
+  ],
+  "proofDigest": "318171e6de2ff8349fc39e6a163a988e0947aa600f0ad607747085614470226b",
+  "rejected": [
+    {
+      "id": "paths100-07356-whole-0",
+      "j": 0,
+      "index": 0,
+      "reason": "different committed scene or endpoint",
+      "expected": {
+        "from": "obj1",
+        "to": "obj2"
+      },
+      "actual": "d7416040a29ebbcece8eae756935806bf7c32bd4081912401536df9549abe8e1",
+      "wanted": "cb21a97372b06abd2ceacddb82661f6fa92304a41c7b0f66e25df549d44aaca2",
+      "resolution": {
+        "version": "relation107.typed-ends.v1",
+        "rule": "relation",
+        "by": "t1",
+        "decision": "hint",
+        "overrode": false,
+        "confidence": "none",
+        "endpoints": {
+          "from": {
+            "role": "from",
+            "pointer": "new.literal.Covered_20stop",
+            "type": "vm.new-end",
+            "form": "new",
+            "label": "Covered stop",
+            "proof": {
+              "literal": "literal.Covered_20stop",
+              "label": "Covered stop",
+              "source": "u0.w7",
+              "origins": [
+                "u0.w7"
+              ],
+              "spans": [
+                [
+                  6,
+                  7
+                ]
+              ]
+            },
+            "id": "obj2"
+          },
+          "to": {
+            "role": "to",
+            "pointer": "new.literal.Tram_207",
+            "type": "vm.new-end",
+            "form": "new",
+            "label": "Tram 7",
+            "proof": {
+              "literal": "literal.Tram_207",
+              "label": "Tram 7",
+              "source": "evidence.Tram_207",
+              "origins": [
+                "u0.w4",
+                "u0.w5"
+              ],
+              "spans": [
+                [
+                  4,
+                  5
+                ]
+              ]
+            },
+            "id": "obj1"
+          }
+        },
+        "hint": {
+          "from": "new.literal.Covered_20stop",
+          "to": "new.literal.Tram_207"
+        },
+        "created": [
+          "obj1",
+          "obj2"
+        ],
+        "consumed": [],
+        "used": [],
+        "skipped": [],
+        "resolved": {
+          "from": "obj2",
+          "to": "obj1"
+        },
+        "edge": "obj3",
+        "revision": "t1.out.1"
+      }
+    },
+    {
+      "id": "paths100-04263-whole-0",
+      "j": 0,
+      "index": 0,
+      "reason": "different committed scene or endpoint",
+      "expected": {
+        "from": "obj2",
+        "to": "obj1"
+      },
+      "actual": "4bc35064ca7f535f393a06289e456670e2eec874f22589492a83e302edc84630",
+      "wanted": "5553ee0816690251a2754c3ac76669882885196c8993afa8fa703c8386916183",
+      "resolution": {
+        "version": "relation107.typed-ends.v1",
+        "rule": "relation",
+        "by": "t1",
+        "decision": "hint",
+        "overrode": false,
+        "confidence": "none",
+        "endpoints": {
+          "from": {
+            "role": "from",
+            "pointer": "new.literal.Findings",
+            "type": "vm.new-end",
+            "form": "new",
+            "label": "Findings",
+            "proof": {
+              "literal": "literal.Findings",
+              "label": "Findings",
+              "source": "u0.x5",
+              "origins": [
+                "u0.x5"
+              ],
+              "spans": [
+                [
+                  4,
+                  4
+                ]
+              ]
+            },
+            "id": "obj1"
+          },
+          "to": {
+            "role": "to",
+            "pointer": "new.literal.Stop_20Survey",
+            "type": "vm.new-end",
+            "form": "new",
+            "label": "Stop Survey",
+            "proof": {
+              "literal": "literal.Stop_20Survey",
+              "label": "Stop Survey",
+              "source": "evidence.Stop_20Survey",
+              "origins": [
+                "u0.x0",
+                "u0.x1",
+                "u0.x6",
+                "u0.x16"
+              ],
+              "spans": [
+                [
+                  5,
+                  6
+                ],
+                [
+                  19,
+                  20
+                ]
+              ]
+            },
+            "id": "obj2"
+          }
+        },
+        "hint": {
+          "from": "new.literal.Findings",
+          "to": "new.literal.Stop_20Survey"
+        },
+        "created": [
+          "obj1",
+          "obj2"
+        ],
+        "consumed": [],
+        "used": [],
+        "skipped": [],
+        "resolved": {
+          "from": "obj1",
+          "to": "obj2"
+        },
+        "edge": "obj3",
+        "revision": "t1.out.1"
+      }
+    },
+    {
+      "id": "paths100-05267-whole-0",
+      "j": 0,
+      "index": 0,
+      "reason": "different committed scene or endpoint",
+      "expected": {
+        "from": "obj2",
+        "to": "obj1"
+      },
+      "actual": "4192a31960f39d75b76ee35083152bcd5c7213dc82aff323b2e87a8391aa8d0f",
+      "wanted": "d6885ed1615dcc0bf9db8b5c6256fc9a1bbbf53f2dbbc18a348d7767080471df",
+      "resolution": {
+        "version": "relation107.typed-ends.v1",
+        "rule": "relation",
+        "by": "t1",
+        "decision": "hint",
+        "overrode": false,
+        "confidence": "none",
+        "endpoints": {
+          "from": {
+            "role": "from",
+            "pointer": "new.literal.Zone_20Editor",
+            "type": "vm.new-end",
+            "form": "new",
+            "label": "Zone Editor",
+            "proof": {
+              "literal": "literal.Zone_20Editor",
+              "label": "Zone Editor",
+              "source": "u0.x0",
+              "origins": [
+                "u0.x0"
+              ],
+              "spans": [
+                [
+                  0,
+                  1
+                ]
+              ]
+            },
+            "id": "obj1"
+          },
+          "to": {
+            "role": "to",
+            "pointer": "new.literal.Browser",
+            "type": "vm.new-end",
+            "form": "new",
+            "label": "Browser",
+            "proof": {
+              "literal": "literal.Browser",
+              "label": "Browser",
+              "source": "u0.x4",
+              "origins": [
+                "u0.x4"
+              ],
+              "spans": [
+                [
+                  6,
+                  6
+                ]
+              ]
+            },
+            "id": "obj2"
+          }
+        },
+        "hint": {
+          "from": "new.literal.Zone_20Editor",
+          "to": "new.literal.Browser"
+        },
+        "created": [
+          "obj1",
+          "obj2"
+        ],
+        "consumed": [],
+        "used": [],
+        "skipped": [],
+        "resolved": {
+          "from": "obj1",
+          "to": "obj2"
+        },
+        "edge": "obj3",
+        "revision": "t1.out.1"
+      }
+    }
+  ]
+}

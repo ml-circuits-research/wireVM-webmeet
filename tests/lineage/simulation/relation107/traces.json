@@ -1,0 +1,2404 @@
+{
+  "study": "relation107",
+  "developmentOnly": true,
+  "policyRun": false,
+  "script": "fcb3d1c5544cb51f9a267504c9ed5e97f9fda268fd630607bf515a937141afa6",
+  "inputs": {
+    "creation101/receipt.json": "94c9e53dbc9e86d3161789d5db119979d3a96b1ca3ebefca4ecadca0c0c2cf24",
+    "creation101/sources.json": "b0a26535d3584e440ff1c213a672e816c139934003b33bb6ea6b32d5f4b1fe03",
+    "creation101/turns.jsonl.gz": "767bd0ff49aa1e0dd502c74328c5c8aa9e621956154c2f965929b8e00fdf70ff",
+    "delivery99/blend86-pages99/wireVSS/stories.json": "56b02120f5bb5fc0ba1b3d49e453c48b368568ccea4372b57778263ab7d8e85a",
+    "delivery99/blend86-pages99/wireVSS/stories.jsonl.gz": "d4d85eae8ca32221998c21b0326ef2c1812bcbb72683951c6273064ecf753b6f",
+    "delivery99/staged99-default/toolVSS/stories.json": "18c0d56007483fcdd0874b394110f054dcffe886dd92fed0a9779ca3766965ea",
+    "delivery99/staged99-default/toolVSS/stories.jsonl.gz": "282dfbb4af5c97b27e2daf398557bceb81c0ac83476a6973a08fe151af98e7ad",
+    "delivery99/pairs96-joint105/wireVSS/stories.json": "b5729b41d2925831c557f3b0b7a314f669f6ef7b07cb3bfc6f7453aca8139c46",
+    "delivery99/pairs96-joint105/wireVSS/stories.jsonl.gz": "a69f93194e1dcf3899b58931d06f7a59017ac0df7c467881ba8330919af5482d",
+    "delivery99/targets94-joint105/wireVSS/stories.json": "d2523d2509158df6ec7e64810dea608357e8673619cd8b7cf84221beb433d429",
+    "delivery99/targets94-joint105/wireVSS/stories.jsonl.gz": "3d1e7d18d34e4b5e590f62383ab8357ddc8cfdb52a9629c51e21aac8aec9b97d"
+  },
+  "partition": "boundary92",
+  "scope": "First turns only. Recorded decisions, physical effects and oracle counts are separate.",
+  "panels": {
+    "blend86-pages99/wireVSS": {
+      "model": "wireVSS",
+      "weights": "acdc41676d8abe9d8d7cc6b1192d003e8c325727df5829ad7e1ca92201ab16a9",
+      "cases": "c4d62ee7fb017213d8d045f14d6ea3efe2280b2e7fdfd4b1d97051e1af87f4d9",
+      "raw": "d814b081e7840c602fc71dc469d213a889b9d4cf47f6896ea227f6a4fa659799",
+      "counts": {
+        "turns": 14,
+        "nonDrawingReceiptGap": 0,
+        "fullNodeCalls": 22,
+        "wantedNodes": 55,
+        "realNodes": 22,
+        "named": 16,
+        "extraNodes": 6,
+        "wantedArrows": 44,
+        "complete": 13,
+        "skipped": 2,
+        "incomplete": 1,
+        "unrecordedStatus": 0,
+        "confirmed": 9,
+        "realArrows": 9,
+        "correct": 4,
+        "extraArrows": 5,
+        "newPointers": 0,
+        "noCompleteArrow": 4,
+        "enoughSlots": 0,
+        "maxWithCompleteSlots": 13,
+        "questions": 7,
+        "unresolvedLookups": 13,
+        "availableNames": 55,
+        "localCertain": 11,
+        "localPossible": 12,
+        "committedLocal": 9,
+        "compactShape": 9,
+        "compactShapeCorrect": 4
+      },
+      "rows": [
+        {
+          "id": "painting.1",
+          "counts": {
+            "turns": 1,
+            "nonDrawingReceiptGap": 0,
+            "fullNodeCalls": 2,
+            "wantedNodes": 3,
+            "realNodes": 2,
+            "named": 1,
+            "extraNodes": 1,
+            "wantedArrows": 2,
+            "complete": 1,
+            "skipped": 0,
+            "incomplete": 0,
+            "unrecordedStatus": 0,
+            "confirmed": 1,
+            "realArrows": 1,
+            "correct": 0,
+            "extraArrows": 1,
+            "newPointers": 0,
+            "noCompleteArrow": 0,
+            "enoughSlots": 0,
+            "maxWithCompleteSlots": 1,
+            "questions": 0,
+            "unresolvedLookups": 0,
+            "availableNames": 3,
+            "localCertain": 1,
+            "localPossible": 1,
+            "committedLocal": 1,
+            "compactShape": 1,
+            "compactShapeCorrect": 0
+          },
+          "arrows": [
+            {
+              "call": 5,
+              "from": "obj1",
+              "to": "obj2",
+              "status": "changed",
+              "part": 1
+            }
+          ],
+          "extraNodes": [
+            "Survey to Gallery"
+          ],
+          "pairs": [
+            [
+              "Survey to Gallery",
+              "Survey"
+            ]
+          ]
+        },
+        {
+          "id": "compost.1",
+          "counts": {
+            "turns": 1,
+            "nonDrawingReceiptGap": 0,
+            "fullNodeCalls": 2,
+            "wantedNodes": 4,
+            "realNodes": 2,
+            "named": 2,
+            "extraNodes": 0,
+            "wantedArrows": 3,
+            "complete": 1,
+            "skipped": 0,
+            "incomplete": 0,
+            "unrecordedStatus": 0,
+            "confirmed": 1,
+            "realArrows": 1,
+            "correct": 0,
+            "extraArrows": 1,
+            "newPointers": 0,
+            "noCompleteArrow": 0,
+            "enoughSlots": 0,
+            "maxWithCompleteSlots": 1,
+            "questions": 0,
+            "unresolvedLookups": 0,
+            "availableNames": 4,
+            "localCertain": 1,
+            "localPossible": 1,
+            "committedLocal": 1,
+            "compactShape": 1,
+            "compactShapeCorrect": 0
+          },
+          "arrows": [
+            {
+              "call": 5,
+              "from": "obj1",
+              "to": "obj2",
+              "status": "changed",
+              "part": 1
+            }
+          ],
+          "extraNodes": [],
+          "pairs": [
+            [
+              "Scraps",
+              "Beds"
+            ]
+          ]
+        },
+        {
+          "id": "stage.1",
+          "counts": {
+            "turns": 1,
+            "nonDrawingReceiptGap": 0,
+            "fullNodeCalls": 2,
+            "wantedNodes": 4,
+            "realNodes": 2,
+            "named": 2,
+            "extraNodes": 0,
+            "wantedArrows": 4,
+            "complete": 1,
+            "skipped": 0,
+            "incomplete": 0,
+            "unrecordedStatus": 0,
+            "confirmed": 1,
+            "realArrows": 1,
+            "correct": 0,
+            "extraArrows": 1,
+            "newPointers": 0,
+            "noCompleteArrow": 0,
+            "enoughSlots": 0,
+            "maxWithCompleteSlots": 1,
+            "questions": 0,
+            "unresolvedLookups": 0,
+            "availableNames": 4,
+            "localCertain": 1,
+            "localPossible": 1,
+            "committedLocal": 1,
+            "compactShape": 1,
+            "compactShapeCorrect": 0
+          },
+          "arrows": [
+            {
+              "call": 5,
+              "from": "obj1",
+              "to": "obj2",
+              "status": "changed",
+              "part": 1
+            }
+          ],
+          "extraNodes": [],
+          "pairs": [
+            [
+              "Bell",
+              "Curtain"
+            ]
+          ]
+        },
+        {
+          "id": "cave.1",
+          "counts": {
+            "turns": 1,
+            "nonDrawingReceiptGap": 0,
+            "fullNodeCalls": 1,
+            "wantedNodes": 4,
+            "realNodes": 1,
+            "named": 0,
+            "extraNodes": 1,
+            "wantedArrows": 3,
+            "complete": 2,
+            "skipped": 1,
+            "incomplete": 0,
+            "unrecordedStatus": 0,
+            "confirmed": 0,
+            "realArrows": 0,
+            "correct": 0,
+            "extraArrows": 0,
+            "newPointers": 0,
+            "noCompleteArrow": 0,
+            "enoughSlots": 0,
+            "maxWithCompleteSlots": 2,
+            "questions": 0,
+            "unresolvedLookups": 2,
+            "availableNames": 4,
+            "localCertain": 1,
+            "localPossible": 1,
+            "committedLocal": 0,
+            "compactShape": 0,
+            "compactShapeCorrect": 0
+          },
+          "arrows": [
+            {
+              "call": 4,
+              "from": "obj1",
+              "to": "obj1",
+              "status": "failed",
+              "part": 3
+            },
+            {
+              "call": 5,
+              "from": "obj1",
+              "to": "obj1",
+              "status": "skipped",
+              "part": 3
+            }
+          ],
+          "extraNodes": [
+            "The team at Basin"
+          ],
+          "pairs": []
+        },
+        {
+          "id": "toys.1",
+          "counts": {
+            "turns": 1,
+            "nonDrawingReceiptGap": 0,
+            "fullNodeCalls": 2,
+            "wantedNodes": 3,
+            "realNodes": 2,
+            "named": 2,
+            "extraNodes": 0,
+            "wantedArrows": 3,
+            "complete": 1,
+            "skipped": 0,
+            "incomplete": 0,
+            "unrecordedStatus": 0,
+            "confirmed": 1,
+            "realArrows": 1,
+            "correct": 1,
+            "extraArrows": 0,
+            "newPointers": 0,
+            "noCompleteArrow": 0,
+            "enoughSlots": 0,
+            "maxWithCompleteSlots": 1,
+            "questions": 0,
+            "unresolvedLookups": 0,
+            "availableNames": 3,
+            "localCertain": 1,
+            "localPossible": 1,
+            "committedLocal": 1,
+            "compactShape": 1,
+            "compactShapeCorrect": 1
+          },
+          "arrows": [
+            {
+              "call": 5,
+              "from": "obj1",
+              "to": "obj2",
+              "status": "changed",
+              "part": 1
+            }
+          ],
+          "extraNodes": [],
+          "pairs": [
+            [
+              "Shelf",
+              "Loan"
+            ]
+          ]
+        },
+        {
+          "id": "gazette.1",
+          "counts": {
+            "turns": 1,
+            "nonDrawingReceiptGap": 0,
+            "fullNodeCalls": 0,
+            "wantedNodes": 5,
+            "realNodes": 0,
+            "named": 0,
+            "extraNodes": 0,
+            "wantedArrows": 4,
+            "complete": 0,
+            "skipped": 0,
+            "incomplete": 0,
+            "unrecordedStatus": 0,
+            "confirmed": 0,
+            "realArrows": 0,
+            "correct": 0,
+            "extraArrows": 0,
+            "newPointers": 0,
+            "noCompleteArrow": 1,
+            "enoughSlots": 0,
+            "maxWithCompleteSlots": 0,
+            "questions": 1,
+            "unresolvedLookups": 1,
+            "availableNames": 5,
+            "localCertain": 0,
+            "localPossible": 0,
+            "committedLocal": 0,
+            "compactShape": 0,
+            "compactShapeCorrect": 0
+          },
+          "arrows": [],
+          "extraNodes": [],
+          "pairs": []
+        },
+        {
+          "id": "river.1",
+          "counts": {
+            "turns": 1,
+            "nonDrawingReceiptGap": 0,
+            "fullNodeCalls": 2,
+            "wantedNodes": 3,
+            "realNodes": 2,
+            "named": 1,
+            "extraNodes": 1,
+            "wantedArrows": 2,
+            "complete": 1,
+            "skipped": 0,
+            "incomplete": 0,
+            "unrecordedStatus": 0,
+            "confirmed": 1,
+            "realArrows": 1,
+            "correct": 0,
+            "extraArrows": 1,
+            "newPointers": 0,
+            "noCompleteArrow": 0,
+            "enoughSlots": 0,
+            "maxWithCompleteSlots": 1,
+            "questions": 1,
+            "unresolvedLookups": 1,
+            "availableNames": 3,
+            "localCertain": 1,
+            "localPossible": 1,
+            "committedLocal": 1,
+            "compactShape": 1,
+            "compactShapeCorrect": 0
+          },
+          "arrows": [
+            {
+              "call": 5,
+              "from": "obj1",
+              "to": "obj2",
+              "status": "changed",
+              "part": 1
+            }
+          ],
+          "extraNodes": [
+            "Pool and Pool empties"
+          ],
+          "pairs": [
+            [
+              "Brook",
+              "Pool and Pool empties"
+            ]
+          ]
+        },
+        {
+          "id": "bakery.1",
+          "counts": {
+            "turns": 1,
+            "nonDrawingReceiptGap": 0,
+            "fullNodeCalls": 2,
+            "wantedNodes": 4,
+            "realNodes": 2,
+            "named": 2,
+            "extraNodes": 0,
+            "wantedArrows": 3,
+            "complete": 1,
+            "skipped": 0,
+            "incomplete": 0,
+            "unrecordedStatus": 0,
+            "confirmed": 1,
+            "realArrows": 1,
+            "correct": 1,
+            "extraArrows": 0,
+            "newPointers": 0,
+            "noCompleteArrow": 0,
+            "enoughSlots": 0,
+            "maxWithCompleteSlots": 1,
+            "questions": 0,
+            "unresolvedLookups": 0,
+            "availableNames": 4,
+            "localCertain": 1,
+            "localPossible": 1,
+            "committedLocal": 1,
+            "compactShape": 1,
+            "compactShapeCorrect": 1
+          },
+          "arrows": [
+            {
+              "call": 5,
+              "from": "obj1",
+              "to": "obj2",
+              "status": "changed",
+              "part": 1
+            }
+          ],
+          "extraNodes": [],
+          "pairs": [
+            [
+              "Starter",
+              "Mix"
+            ]
+          ]
+        },
+        {
+          "id": "kiln.1",
+          "counts": {
+            "turns": 1,
+            "nonDrawingReceiptGap": 0,
+            "fullNodeCalls": 1,
+            "wantedNodes": 5,
+            "realNodes": 1,
+            "named": 0,
+            "extraNodes": 1,
+            "wantedArrows": 4,
+            "complete": 0,
+            "skipped": 0,
+            "incomplete": 0,
+            "unrecordedStatus": 0,
+            "confirmed": 0,
+            "realArrows": 0,
+            "correct": 0,
+            "extraArrows": 0,
+            "newPointers": 0,
+            "noCompleteArrow": 1,
+            "enoughSlots": 0,
+            "maxWithCompleteSlots": 0,
+            "questions": 3,
+            "unresolvedLookups": 3,
+            "availableNames": 5,
+            "localCertain": 0,
+            "localPossible": 0,
+            "committedLocal": 0,
+            "compactShape": 0,
+            "compactShapeCorrect": 0
+          },
+          "arrows": [],
+          "extraNodes": [
+            "Clay at the"
+          ],
+          "pairs": []
+        },
+        {
+          "id": "nightbus.1",
+          "counts": {
+            "turns": 1,
+            "nonDrawingReceiptGap": 0,
+            "fullNodeCalls": 2,
+            "wantedNodes": 4,
+            "realNodes": 2,
+            "named": 1,
+            "extraNodes": 1,
+            "wantedArrows": 4,
+            "complete": 0,
+            "skipped": 0,
+            "incomplete": 0,
+            "unrecordedStatus": 0,
+            "confirmed": 0,
+            "realArrows": 0,
+            "correct": 0,
+            "extraArrows": 0,
+            "newPointers": 0,
+            "noCompleteArrow": 1,
+            "enoughSlots": 0,
+            "maxWithCompleteSlots": 0,
+            "questions": 1,
+            "unresolvedLookups": 1,
+            "availableNames": 4,
+            "localCertain": 0,
+            "localPossible": 0,
+            "committedLocal": 0,
+            "compactShape": 0,
+            "compactShapeCorrect": 0
+          },
+          "arrows": [],
+          "extraNodes": [
+            "Pier from Hill"
+          ],
+          "pairs": []
+        },
+        {
+          "id": "rescue.1",
+          "counts": {
+            "turns": 1,
+            "nonDrawingReceiptGap": 0,
+            "fullNodeCalls": 0,
+            "wantedNodes": 3,
+            "realNodes": 0,
+            "named": 0,
+            "extraNodes": 0,
+            "wantedArrows": 2,
+            "complete": 0,
+            "skipped": 0,
+            "incomplete": 1,
+            "unrecordedStatus": 0,
+            "confirmed": 0,
+            "realArrows": 0,
+            "correct": 0,
+            "extraArrows": 0,
+            "newPointers": 0,
+            "noCompleteArrow": 1,
+            "enoughSlots": 0,
+            "maxWithCompleteSlots": 0,
+            "questions": 0,
+            "unresolvedLookups": 3,
+            "availableNames": 3,
+            "localCertain": 0,
+            "localPossible": 0,
+            "committedLocal": 0,
+            "compactShape": 0,
+            "compactShapeCorrect": 0
+          },
+          "arrows": [],
+          "extraNodes": [],
+          "pairs": []
+        },
+        {
+          "id": "solar.1",
+          "counts": {
+            "turns": 1,
+            "nonDrawingReceiptGap": 0,
+            "fullNodeCalls": 2,
+            "wantedNodes": 4,
+            "realNodes": 2,
+            "named": 2,
+            "extraNodes": 0,
+            "wantedArrows": 3,
+            "complete": 1,
+            "skipped": 0,
+            "incomplete": 0,
+            "unrecordedStatus": 0,
+            "confirmed": 1,
+            "realArrows": 1,
+            "correct": 1,
+            "extraArrows": 0,
+            "newPointers": 0,
+            "noCompleteArrow": 0,
+            "enoughSlots": 0,
+            "maxWithCompleteSlots": 1,
+            "questions": 0,
+            "unresolvedLookups": 0,
+            "availableNames": 4,
+            "localCertain": 1,
+            "localPossible": 1,
+            "committedLocal": 1,
+            "compactShape": 1,
+            "compactShapeCorrect": 1
+          },
+          "arrows": [
+            {
+              "call": 5,
+              "from": "obj1",
+              "to": "obj2",
+              "status": "changed",
+              "part": 1
+            }
+          ],
+          "extraNodes": [],
+          "pairs": [
+            [
+              "Panel",
+              "Battery"
+            ]
+          ]
+        },
+        {
+          "id": "books.1",
+          "counts": {
+            "turns": 1,
+            "nonDrawingReceiptGap": 0,
+            "fullNodeCalls": 2,
+            "wantedNodes": 4,
+            "realNodes": 2,
+            "named": 1,
+            "extraNodes": 1,
+            "wantedArrows": 3,
+            "complete": 1,
+            "skipped": 0,
+            "incomplete": 0,
+            "unrecordedStatus": 0,
+            "confirmed": 1,
+            "realArrows": 1,
+            "correct": 0,
+            "extraArrows": 1,
+            "newPointers": 0,
+            "noCompleteArrow": 0,
+            "enoughSlots": 0,
+            "maxWithCompleteSlots": 1,
+            "questions": 1,
+            "unresolvedLookups": 1,
+            "availableNames": 4,
+            "localCertain": 1,
+            "localPossible": 1,
+            "committedLocal": 1,
+            "compactShape": 1,
+            "compactShapeCorrect": 0
+          },
+          "arrows": [
+            {
+              "call": 5,
+              "from": "obj1",
+              "to": "obj2",
+              "status": "changed",
+              "part": 1
+            }
+          ],
+          "extraNodes": [
+            "Vote branches"
+          ],
+          "pairs": [
+            [
+              "Vote branches",
+              "Vote"
+            ]
+          ]
+        },
+        {
+          "id": "cloth.1",
+          "counts": {
+            "turns": 1,
+            "nonDrawingReceiptGap": 0,
+            "fullNodeCalls": 2,
+            "wantedNodes": 5,
+            "realNodes": 2,
+            "named": 2,
+            "extraNodes": 0,
+            "wantedArrows": 4,
+            "complete": 3,
+            "skipped": 1,
+            "incomplete": 0,
+            "unrecordedStatus": 0,
+            "confirmed": 1,
+            "realArrows": 1,
+            "correct": 1,
+            "extraArrows": 0,
+            "newPointers": 0,
+            "noCompleteArrow": 0,
+            "enoughSlots": 0,
+            "maxWithCompleteSlots": 3,
+            "questions": 0,
+            "unresolvedLookups": 1,
+            "availableNames": 5,
+            "localCertain": 2,
+            "localPossible": 3,
+            "committedLocal": 1,
+            "compactShape": 1,
+            "compactShapeCorrect": 1
+          },
+          "arrows": [
+            {
+              "call": 5,
+              "from": "obj1",
+              "to": "obj2",
+              "status": "changed",
+              "part": 1
+            },
+            {
+              "call": 8,
+              "from": "obj2",
+              "to": "obj2",
+              "status": "failed",
+              "part": 2
+            },
+            {
+              "call": 9,
+              "from": "obj2",
+              "to": "obj2",
+              "status": "skipped",
+              "part": 2
+            }
+          ],
+          "extraNodes": [],
+          "pairs": [
+            [
+              "Loom",
+              "Wash"
+            ]
+          ]
+        }
+      ]
+    },
+    "staged99-default/toolVSS": {
+      "model": "toolVSS",
+      "weights": "60b32da11e7cbb616bee0dc7c2d5133bcf1d92673663892a40dbb615b0676189",
+      "cases": "c4d62ee7fb017213d8d045f14d6ea3efe2280b2e7fdfd4b1d97051e1af87f4d9",
+      "raw": "4c5ab9f80a491a3eb6e5d778ba34b3896d43ec9305ab4680d6fa0b558739d56f",
+      "counts": {
+        "turns": 14,
+        "nonDrawingReceiptGap": 0,
+        "fullNodeCalls": 0,
+        "wantedNodes": 55,
+        "realNodes": 0,
+        "named": 0,
+        "extraNodes": 0,
+        "wantedArrows": 44,
+        "complete": 0,
+        "skipped": 0,
+        "incomplete": 0,
+        "unrecordedStatus": 0,
+        "confirmed": 0,
+        "realArrows": 0,
+        "correct": 0,
+        "extraArrows": 0,
+        "newPointers": 0,
+        "noCompleteArrow": 14,
+        "enoughSlots": 0,
+        "maxWithCompleteSlots": 0,
+        "questions": 0,
+        "unresolvedLookups": 0
+      },
+      "rows": [
+        {
+          "id": "painting.1",
+          "counts": {
+            "turns": 1,
+            "nonDrawingReceiptGap": 0,
+            "fullNodeCalls": 0,
+            "wantedNodes": 3,
+            "realNodes": 0,
+            "named": 0,
+            "extraNodes": 0,
+            "wantedArrows": 2,
+            "complete": 0,
+            "skipped": 0,
+            "incomplete": 0,
+            "unrecordedStatus": 0,
+            "confirmed": 0,
+            "realArrows": 0,
+            "correct": 0,
+            "extraArrows": 0,
+            "newPointers": 0,
+            "noCompleteArrow": 1,
+            "enoughSlots": 0,
+            "maxWithCompleteSlots": 0,
+            "questions": 0,
+            "unresolvedLookups": 0
+          },
+          "arrows": [],
+          "extraNodes": [],
+          "pairs": []
+        },
+        {
+          "id": "compost.1",
+          "counts": {
+            "turns": 1,
+            "nonDrawingReceiptGap": 0,
+            "fullNodeCalls": 0,
+            "wantedNodes": 4,
+            "realNodes": 0,
+            "named": 0,
+            "extraNodes": 0,
+            "wantedArrows": 3,
+            "complete": 0,
+            "skipped": 0,
+            "incomplete": 0,
+            "unrecordedStatus": 0,
+            "confirmed": 0,
+            "realArrows": 0,
+            "correct": 0,
+            "extraArrows": 0,
+            "newPointers": 0,
+            "noCompleteArrow": 1,
+            "enoughSlots": 0,
+            "maxWithCompleteSlots": 0,
+            "questions": 0,
+            "unresolvedLookups": 0
+          },
+          "arrows": [],
+          "extraNodes": [],
+          "pairs": []
+        },
+        {
+          "id": "stage.1",
+          "counts": {
+            "turns": 1,
+            "nonDrawingReceiptGap": 0,
+            "fullNodeCalls": 0,
+            "wantedNodes": 4,
+            "realNodes": 0,
+            "named": 0,
+            "extraNodes": 0,
+            "wantedArrows": 4,
+            "complete": 0,
+            "skipped": 0,
+            "incomplete": 0,
+            "unrecordedStatus": 0,
+            "confirmed": 0,
+            "realArrows": 0,
+            "correct": 0,
+            "extraArrows": 0,
+            "newPointers": 0,
+            "noCompleteArrow": 1,
+            "enoughSlots": 0,
+            "maxWithCompleteSlots": 0,
+            "questions": 0,
+            "unresolvedLookups": 0
+          },
+          "arrows": [],
+          "extraNodes": [],
+          "pairs": []
+        },
+        {
+          "id": "cave.1",
+          "counts": {
+            "turns": 1,
+            "nonDrawingReceiptGap": 0,
+            "fullNodeCalls": 0,
+            "wantedNodes": 4,
+            "realNodes": 0,
+            "named": 0,
+            "extraNodes": 0,
+            "wantedArrows": 3,
+            "complete": 0,
+            "skipped": 0,
+            "incomplete": 0,
+            "unrecordedStatus": 0,
+            "confirmed": 0,
+            "realArrows": 0,
+            "correct": 0,
+            "extraArrows": 0,
+            "newPointers": 0,
+            "noCompleteArrow": 1,
+            "enoughSlots": 0,
+            "maxWithCompleteSlots": 0,
+            "questions": 0,
+            "unresolvedLookups": 0
+          },
+          "arrows": [],
+          "extraNodes": [],
+          "pairs": []
+        },
+        {
+          "id": "toys.1",
+          "counts": {
+            "turns": 1,
+            "nonDrawingReceiptGap": 0,
+            "fullNodeCalls": 0,
+            "wantedNodes": 3,
+            "realNodes": 0,
+            "named": 0,
+            "extraNodes": 0,
+            "wantedArrows": 3,
+            "complete": 0,
+            "skipped": 0,
+            "incomplete": 0,
+            "unrecordedStatus": 0,
+            "confirmed": 0,
+            "realArrows": 0,
+            "correct": 0,
+            "extraArrows": 0,
+            "newPointers": 0,
+            "noCompleteArrow": 1,
+            "enoughSlots": 0,
+            "maxWithCompleteSlots": 0,
+            "questions": 0,
+            "unresolvedLookups": 0
+          },
+          "arrows": [],
+          "extraNodes": [],
+          "pairs": []
+        },
+        {
+          "id": "gazette.1",
+          "counts": {
+            "turns": 1,
+            "nonDrawingReceiptGap": 0,
+            "fullNodeCalls": 0,
+            "wantedNodes": 5,
+            "realNodes": 0,
+            "named": 0,
+            "extraNodes": 0,
+            "wantedArrows": 4,
+            "complete": 0,
+            "skipped": 0,
+            "incomplete": 0,
+            "unrecordedStatus": 0,
+            "confirmed": 0,
+            "realArrows": 0,
+            "correct": 0,
+            "extraArrows": 0,
+            "newPointers": 0,
+            "noCompleteArrow": 1,
+            "enoughSlots": 0,
+            "maxWithCompleteSlots": 0,
+            "questions": 0,
+            "unresolvedLookups": 0
+          },
+          "arrows": [],
+          "extraNodes": [],
+          "pairs": []
+        },
+        {
+          "id": "river.1",
+          "counts": {
+            "turns": 1,
+            "nonDrawingReceiptGap": 0,
+            "fullNodeCalls": 0,
+            "wantedNodes": 3,
+            "realNodes": 0,
+            "named": 0,
+            "extraNodes": 0,
+            "wantedArrows": 2,
+            "complete": 0,
+            "skipped": 0,
+            "incomplete": 0,
+            "unrecordedStatus": 0,
+            "confirmed": 0,
+            "realArrows": 0,
+            "correct": 0,
+            "extraArrows": 0,
+            "newPointers": 0,
+            "noCompleteArrow": 1,
+            "enoughSlots": 0,
+            "maxWithCompleteSlots": 0,
+            "questions": 0,
+            "unresolvedLookups": 0
+          },
+          "arrows": [],
+          "extraNodes": [],
+          "pairs": []
+        },
+        {
+          "id": "bakery.1",
+          "counts": {
+            "turns": 1,
+            "nonDrawingReceiptGap": 0,
+            "fullNodeCalls": 0,
+            "wantedNodes": 4,
+            "realNodes": 0,
+            "named": 0,
+            "extraNodes": 0,
+            "wantedArrows": 3,
+            "complete": 0,
+            "skipped": 0,
+            "incomplete": 0,
+            "unrecordedStatus": 0,
+            "confirmed": 0,
+            "realArrows": 0,
+            "correct": 0,
+            "extraArrows": 0,
+            "newPointers": 0,
+            "noCompleteArrow": 1,
+            "enoughSlots": 0,
+            "maxWithCompleteSlots": 0,
+            "questions": 0,
+            "unresolvedLookups": 0
+          },
+          "arrows": [],
+          "extraNodes": [],
+          "pairs": []
+        },
+        {
+          "id": "kiln.1",
+          "counts": {
+            "turns": 1,
+            "nonDrawingReceiptGap": 0,
+            "fullNodeCalls": 0,
+            "wantedNodes": 5,
+            "realNodes": 0,
+            "named": 0,
+            "extraNodes": 0,
+            "wantedArrows": 4,
+            "complete": 0,
+            "skipped": 0,
+            "incomplete": 0,
+            "unrecordedStatus": 0,
+            "confirmed": 0,
+            "realArrows": 0,
+            "correct": 0,
+            "extraArrows": 0,
+            "newPointers": 0,
+            "noCompleteArrow": 1,
+            "enoughSlots": 0,
+            "maxWithCompleteSlots": 0,
+            "questions": 0,
+            "unresolvedLookups": 0
+          },
+          "arrows": [],
+          "extraNodes": [],
+          "pairs": []
+        },
+        {
+          "id": "nightbus.1",
+          "counts": {
+            "turns": 1,
+            "nonDrawingReceiptGap": 0,
+            "fullNodeCalls": 0,
+            "wantedNodes": 4,
+            "realNodes": 0,
+            "named": 0,
+            "extraNodes": 0,
+            "wantedArrows": 4,
+            "complete": 0,
+            "skipped": 0,
+            "incomplete": 0,
+            "unrecordedStatus": 0,
+            "confirmed": 0,
+            "realArrows": 0,
+            "correct": 0,
+            "extraArrows": 0,
+            "newPointers": 0,
+            "noCompleteArrow": 1,
+            "enoughSlots": 0,
+            "maxWithCompleteSlots": 0,
+            "questions": 0,
+            "unresolvedLookups": 0
+          },
+          "arrows": [],
+          "extraNodes": [],
+          "pairs": []
+        },
+        {
+          "id": "rescue.1",
+          "counts": {
+            "turns": 1,
+            "nonDrawingReceiptGap": 0,
+            "fullNodeCalls": 0,
+            "wantedNodes": 3,
+            "realNodes": 0,
+            "named": 0,
+            "extraNodes": 0,
+            "wantedArrows": 2,
+            "complete": 0,
+            "skipped": 0,
+            "incomplete": 0,
+            "unrecordedStatus": 0,
+            "confirmed": 0,
+            "realArrows": 0,
+            "correct": 0,
+            "extraArrows": 0,
+            "newPointers": 0,
+            "noCompleteArrow": 1,
+            "enoughSlots": 0,
+            "maxWithCompleteSlots": 0,
+            "questions": 0,
+            "unresolvedLookups": 0
+          },
+          "arrows": [],
+          "extraNodes": [],
+          "pairs": []
+        },
+        {
+          "id": "solar.1",
+          "counts": {
+            "turns": 1,
+            "nonDrawingReceiptGap": 0,
+            "fullNodeCalls": 0,
+            "wantedNodes": 4,
+            "realNodes": 0,
+            "named": 0,
+            "extraNodes": 0,
+            "wantedArrows": 3,
+            "complete": 0,
+            "skipped": 0,
+            "incomplete": 0,
+            "unrecordedStatus": 0,
+            "confirmed": 0,
+            "realArrows": 0,
+            "correct": 0,
+            "extraArrows": 0,
+            "newPointers": 0,
+            "noCompleteArrow": 1,
+            "enoughSlots": 0,
+            "maxWithCompleteSlots": 0,
+            "questions": 0,
+            "unresolvedLookups": 0
+          },
+          "arrows": [],
+          "extraNodes": [],
+          "pairs": []
+        },
+        {
+          "id": "books.1",
+          "counts": {
+            "turns": 1,
+            "nonDrawingReceiptGap": 0,
+            "fullNodeCalls": 0,
+            "wantedNodes": 4,
+            "realNodes": 0,
+            "named": 0,
+            "extraNodes": 0,
+            "wantedArrows": 3,
+            "complete": 0,
+            "skipped": 0,
+            "incomplete": 0,
+            "unrecordedStatus": 0,
+            "confirmed": 0,
+            "realArrows": 0,
+            "correct": 0,
+            "extraArrows": 0,
+            "newPointers": 0,
+            "noCompleteArrow": 1,
+            "enoughSlots": 0,
+            "maxWithCompleteSlots": 0,
+            "questions": 0,
+            "unresolvedLookups": 0
+          },
+          "arrows": [],
+          "extraNodes": [],
+          "pairs": []
+        },
+        {
+          "id": "cloth.1",
+          "counts": {
+            "turns": 1,
+            "nonDrawingReceiptGap": 0,
+            "fullNodeCalls": 0,
+            "wantedNodes": 5,
+            "realNodes": 0,
+            "named": 0,
+            "extraNodes": 0,
+            "wantedArrows": 4,
+            "complete": 0,
+            "skipped": 0,
+            "incomplete": 0,
+            "unrecordedStatus": 0,
+            "confirmed": 0,
+            "realArrows": 0,
+            "correct": 0,
+            "extraArrows": 0,
+            "newPointers": 0,
+            "noCompleteArrow": 1,
+            "enoughSlots": 0,
+            "maxWithCompleteSlots": 0,
+            "questions": 0,
+            "unresolvedLookups": 0
+          },
+          "arrows": [],
+          "extraNodes": [],
+          "pairs": []
+        }
+      ]
+    },
+    "pairs96-joint105/wireVSS": {
+      "model": "wireVSS",
+      "weights": "debc8ec233996e9bf281fabec1898ee6e1a35b2aa449d187ceaa617f1d07c124",
+      "cases": "c4d62ee7fb017213d8d045f14d6ea3efe2280b2e7fdfd4b1d97051e1af87f4d9",
+      "raw": "a3b2035eddd6f936eb3d4a9d1c24337bd129d02f20866c12678e330ac1bc7b08",
+      "counts": {
+        "turns": 14,
+        "nonDrawingReceiptGap": 1,
+        "fullNodeCalls": 21,
+        "wantedNodes": 55,
+        "realNodes": 21,
+        "named": 14,
+        "extraNodes": 7,
+        "wantedArrows": 44,
+        "complete": 11,
+        "skipped": 1,
+        "incomplete": 0,
+        "unrecordedStatus": 0,
+        "confirmed": 9,
+        "realArrows": 9,
+        "correct": 2,
+        "extraArrows": 7,
+        "newPointers": 0,
+        "noCompleteArrow": 4,
+        "enoughSlots": 0,
+        "maxWithCompleteSlots": 11,
+        "questions": 3,
+        "unresolvedLookups": 7
+      },
+      "rows": [
+        {
+          "id": "painting.1",
+          "counts": {
+            "turns": 1,
+            "nonDrawingReceiptGap": 0,
+            "fullNodeCalls": 2,
+            "wantedNodes": 3,
+            "realNodes": 2,
+            "named": 1,
+            "extraNodes": 1,
+            "wantedArrows": 2,
+            "complete": 1,
+            "skipped": 0,
+            "incomplete": 0,
+            "unrecordedStatus": 0,
+            "confirmed": 1,
+            "realArrows": 1,
+            "correct": 0,
+            "extraArrows": 1,
+            "newPointers": 0,
+            "noCompleteArrow": 0,
+            "enoughSlots": 0,
+            "maxWithCompleteSlots": 1,
+            "questions": 0,
+            "unresolvedLookups": 0
+          },
+          "arrows": [
+            {
+              "call": 5,
+              "from": "obj1",
+              "to": "obj2",
+              "status": "changed",
+              "part": 1
+            }
+          ],
+          "extraNodes": [
+            "Survey to Gallery"
+          ],
+          "pairs": [
+            [
+              "Survey to Gallery",
+              "Survey"
+            ]
+          ]
+        },
+        {
+          "id": "compost.1",
+          "counts": {
+            "turns": 1,
+            "nonDrawingReceiptGap": 0,
+            "fullNodeCalls": 2,
+            "wantedNodes": 4,
+            "realNodes": 2,
+            "named": 2,
+            "extraNodes": 0,
+            "wantedArrows": 3,
+            "complete": 1,
+            "skipped": 0,
+            "incomplete": 0,
+            "unrecordedStatus": 0,
+            "confirmed": 1,
+            "realArrows": 1,
+            "correct": 0,
+            "extraArrows": 1,
+            "newPointers": 0,
+            "noCompleteArrow": 0,
+            "enoughSlots": 0,
+            "maxWithCompleteSlots": 1,
+            "questions": 0,
+            "unresolvedLookups": 0
+          },
+          "arrows": [
+            {
+              "call": 5,
+              "from": "obj1",
+              "to": "obj2",
+              "status": "changed",
+              "part": 1
+            }
+          ],
+          "extraNodes": [],
+          "pairs": [
+            [
+              "Scraps",
+              "Beds"
+            ]
+          ]
+        },
+        {
+          "id": "stage.1",
+          "counts": {
+            "turns": 1,
+            "nonDrawingReceiptGap": 0,
+            "fullNodeCalls": 2,
+            "wantedNodes": 4,
+            "realNodes": 2,
+            "named": 2,
+            "extraNodes": 0,
+            "wantedArrows": 4,
+            "complete": 2,
+            "skipped": 1,
+            "incomplete": 0,
+            "unrecordedStatus": 0,
+            "confirmed": 0,
+            "realArrows": 0,
+            "correct": 0,
+            "extraArrows": 0,
+            "newPointers": 0,
+            "noCompleteArrow": 0,
+            "enoughSlots": 0,
+            "maxWithCompleteSlots": 2,
+            "questions": 0,
+            "unresolvedLookups": 0
+          },
+          "arrows": [
+            {
+              "call": 5,
+              "from": "obj2",
+              "to": "obj2",
+              "status": "failed",
+              "part": 1
+            },
+            {
+              "call": 6,
+              "from": "obj2",
+              "to": "obj2",
+              "status": "skipped",
+              "part": 1
+            }
+          ],
+          "extraNodes": [],
+          "pairs": []
+        },
+        {
+          "id": "cave.1",
+          "counts": {
+            "turns": 1,
+            "nonDrawingReceiptGap": 0,
+            "fullNodeCalls": 0,
+            "wantedNodes": 4,
+            "realNodes": 0,
+            "named": 0,
+            "extraNodes": 0,
+            "wantedArrows": 3,
+            "complete": 0,
+            "skipped": 0,
+            "incomplete": 0,
+            "unrecordedStatus": 0,
+            "confirmed": 0,
+            "realArrows": 0,
+            "correct": 0,
+            "extraArrows": 0,
+            "newPointers": 0,
+            "noCompleteArrow": 1,
+            "enoughSlots": 0,
+            "maxWithCompleteSlots": 0,
+            "questions": 0,
+            "unresolvedLookups": 0
+          },
+          "arrows": [],
+          "extraNodes": [],
+          "pairs": []
+        },
+        {
+          "id": "toys.1",
+          "counts": {
+            "turns": 1,
+            "nonDrawingReceiptGap": 0,
+            "fullNodeCalls": 2,
+            "wantedNodes": 3,
+            "realNodes": 2,
+            "named": 2,
+            "extraNodes": 0,
+            "wantedArrows": 3,
+            "complete": 1,
+            "skipped": 0,
+            "incomplete": 0,
+            "unrecordedStatus": 0,
+            "confirmed": 1,
+            "realArrows": 1,
+            "correct": 1,
+            "extraArrows": 0,
+            "newPointers": 0,
+            "noCompleteArrow": 0,
+            "enoughSlots": 0,
+            "maxWithCompleteSlots": 1,
+            "questions": 0,
+            "unresolvedLookups": 0
+          },
+          "arrows": [
+            {
+              "call": 5,
+              "from": "obj1",
+              "to": "obj2",
+              "status": "changed",
+              "part": 1
+            }
+          ],
+          "extraNodes": [],
+          "pairs": [
+            [
+              "Shelf",
+              "Loan"
+            ]
+          ]
+        },
+        {
+          "id": "gazette.1",
+          "counts": {
+            "turns": 1,
+            "nonDrawingReceiptGap": 0,
+            "fullNodeCalls": 2,
+            "wantedNodes": 5,
+            "realNodes": 2,
+            "named": 2,
+            "extraNodes": 0,
+            "wantedArrows": 4,
+            "complete": 1,
+            "skipped": 0,
+            "incomplete": 0,
+            "unrecordedStatus": 0,
+            "confirmed": 1,
+            "realArrows": 1,
+            "correct": 1,
+            "extraArrows": 0,
+            "newPointers": 0,
+            "noCompleteArrow": 0,
+            "enoughSlots": 0,
+            "maxWithCompleteSlots": 1,
+            "questions": 0,
+            "unresolvedLookups": 2
+          },
+          "arrows": [
+            {
+              "call": 6,
+              "from": "obj1",
+              "to": "obj2",
+              "status": "changed",
+              "part": 1
+            }
+          ],
+          "extraNodes": [],
+          "pairs": [
+            [
+              "Tip",
+              "Draft"
+            ]
+          ]
+        },
+        {
+          "id": "river.1",
+          "counts": {
+            "turns": 1,
+            "nonDrawingReceiptGap": 0,
+            "fullNodeCalls": 2,
+            "wantedNodes": 3,
+            "realNodes": 2,
+            "named": 1,
+            "extraNodes": 1,
+            "wantedArrows": 2,
+            "complete": 1,
+            "skipped": 0,
+            "incomplete": 0,
+            "unrecordedStatus": 0,
+            "confirmed": 1,
+            "realArrows": 1,
+            "correct": 0,
+            "extraArrows": 1,
+            "newPointers": 0,
+            "noCompleteArrow": 0,
+            "enoughSlots": 0,
+            "maxWithCompleteSlots": 1,
+            "questions": 1,
+            "unresolvedLookups": 2
+          },
+          "arrows": [
+            {
+              "call": 5,
+              "from": "obj1",
+              "to": "obj2",
+              "status": "changed",
+              "part": 1
+            }
+          ],
+          "extraNodes": [
+            "Pool and Pool empties"
+          ],
+          "pairs": [
+            [
+              "Brook",
+              "Pool and Pool empties"
+            ]
+          ]
+        },
+        {
+          "id": "bakery.1",
+          "counts": {
+            "turns": 1,
+            "nonDrawingReceiptGap": 0,
+            "fullNodeCalls": 2,
+            "wantedNodes": 4,
+            "realNodes": 2,
+            "named": 1,
+            "extraNodes": 1,
+            "wantedArrows": 3,
+            "complete": 1,
+            "skipped": 0,
+            "incomplete": 0,
+            "unrecordedStatus": 0,
+            "confirmed": 1,
+            "realArrows": 1,
+            "correct": 0,
+            "extraArrows": 1,
+            "newPointers": 0,
+            "noCompleteArrow": 0,
+            "enoughSlots": 0,
+            "maxWithCompleteSlots": 1,
+            "questions": 0,
+            "unresolvedLookups": 0
+          },
+          "arrows": [
+            {
+              "call": 5,
+              "from": "obj1",
+              "to": "obj2",
+              "status": "changed",
+              "part": 1
+            }
+          ],
+          "extraNodes": [
+            "Water each"
+          ],
+          "pairs": [
+            [
+              "Water each",
+              "Mix"
+            ]
+          ]
+        },
+        {
+          "id": "kiln.1",
+          "counts": {
+            "turns": 1,
+            "nonDrawingReceiptGap": 0,
+            "fullNodeCalls": 1,
+            "wantedNodes": 5,
+            "realNodes": 1,
+            "named": 0,
+            "extraNodes": 1,
+            "wantedArrows": 4,
+            "complete": 0,
+            "skipped": 0,
+            "incomplete": 0,
+            "unrecordedStatus": 0,
+            "confirmed": 0,
+            "realArrows": 0,
+            "correct": 0,
+            "extraArrows": 0,
+            "newPointers": 0,
+            "noCompleteArrow": 1,
+            "enoughSlots": 0,
+            "maxWithCompleteSlots": 0,
+            "questions": 1,
+            "unresolvedLookups": 1
+          },
+          "arrows": [],
+          "extraNodes": [
+            "Clay at the"
+          ],
+          "pairs": []
+        },
+        {
+          "id": "nightbus.1",
+          "counts": {
+            "turns": 1,
+            "nonDrawingReceiptGap": 0,
+            "fullNodeCalls": 2,
+            "wantedNodes": 4,
+            "realNodes": 2,
+            "named": 1,
+            "extraNodes": 1,
+            "wantedArrows": 4,
+            "complete": 1,
+            "skipped": 0,
+            "incomplete": 0,
+            "unrecordedStatus": 0,
+            "confirmed": 1,
+            "realArrows": 1,
+            "correct": 0,
+            "extraArrows": 1,
+            "newPointers": 0,
+            "noCompleteArrow": 0,
+            "enoughSlots": 0,
+            "maxWithCompleteSlots": 1,
+            "questions": 0,
+            "unresolvedLookups": 0
+          },
+          "arrows": [
+            {
+              "call": 5,
+              "from": "obj1",
+              "to": "obj2",
+              "status": "changed",
+              "part": 1
+            }
+          ],
+          "extraNodes": [
+            "Pier from Hill"
+          ],
+          "pairs": [
+            [
+              "Pier from Hill",
+              "Market"
+            ]
+          ]
+        },
+        {
+          "id": "rescue.1",
+          "counts": {
+            "turns": 1,
+            "nonDrawingReceiptGap": 1,
+            "fullNodeCalls": 0,
+            "wantedNodes": 3,
+            "realNodes": 0,
+            "named": 0,
+            "extraNodes": 0,
+            "wantedArrows": 2,
+            "complete": 0,
+            "skipped": 0,
+            "incomplete": 0,
+            "unrecordedStatus": 0,
+            "confirmed": 0,
+            "realArrows": 0,
+            "correct": 0,
+            "extraArrows": 0,
+            "newPointers": 0,
+            "noCompleteArrow": 1,
+            "enoughSlots": 0,
+            "maxWithCompleteSlots": 0,
+            "questions": 0,
+            "unresolvedLookups": 1
+          },
+          "arrows": [],
+          "extraNodes": [],
+          "pairs": []
+        },
+        {
+          "id": "solar.1",
+          "counts": {
+            "turns": 1,
+            "nonDrawingReceiptGap": 0,
+            "fullNodeCalls": 2,
+            "wantedNodes": 4,
+            "realNodes": 2,
+            "named": 1,
+            "extraNodes": 1,
+            "wantedArrows": 3,
+            "complete": 1,
+            "skipped": 0,
+            "incomplete": 0,
+            "unrecordedStatus": 0,
+            "confirmed": 1,
+            "realArrows": 1,
+            "correct": 0,
+            "extraArrows": 1,
+            "newPointers": 0,
+            "noCompleteArrow": 0,
+            "enoughSlots": 0,
+            "maxWithCompleteSlots": 1,
+            "questions": 0,
+            "unresolvedLookups": 0
+          },
+          "arrows": [
+            {
+              "call": 5,
+              "from": "obj1",
+              "to": "obj2",
+              "status": "changed",
+              "part": 1
+            }
+          ],
+          "extraNodes": [
+            "Battery powers Lamp"
+          ],
+          "pairs": [
+            [
+              "Panel",
+              "Battery powers Lamp"
+            ]
+          ]
+        },
+        {
+          "id": "books.1",
+          "counts": {
+            "turns": 1,
+            "nonDrawingReceiptGap": 0,
+            "fullNodeCalls": 2,
+            "wantedNodes": 4,
+            "realNodes": 2,
+            "named": 1,
+            "extraNodes": 1,
+            "wantedArrows": 3,
+            "complete": 1,
+            "skipped": 0,
+            "incomplete": 0,
+            "unrecordedStatus": 0,
+            "confirmed": 1,
+            "realArrows": 1,
+            "correct": 0,
+            "extraArrows": 1,
+            "newPointers": 0,
+            "noCompleteArrow": 0,
+            "enoughSlots": 0,
+            "maxWithCompleteSlots": 1,
+            "questions": 1,
+            "unresolvedLookups": 1
+          },
+          "arrows": [
+            {
+              "call": 5,
+              "from": "obj1",
+              "to": "obj2",
+              "status": "changed",
+              "part": 1
+            }
+          ],
+          "extraNodes": [
+            "Vote branches"
+          ],
+          "pairs": [
+            [
+              "Vote branches",
+              "Vote"
+            ]
+          ]
+        },
+        {
+          "id": "cloth.1",
+          "counts": {
+            "turns": 1,
+            "nonDrawingReceiptGap": 0,
+            "fullNodeCalls": 0,
+            "wantedNodes": 5,
+            "realNodes": 0,
+            "named": 0,
+            "extraNodes": 0,
+            "wantedArrows": 4,
+            "complete": 0,
+            "skipped": 0,
+            "incomplete": 0,
+            "unrecordedStatus": 0,
+            "confirmed": 0,
+            "realArrows": 0,
+            "correct": 0,
+            "extraArrows": 0,
+            "newPointers": 0,
+            "noCompleteArrow": 1,
+            "enoughSlots": 0,
+            "maxWithCompleteSlots": 0,
+            "questions": 0,
+            "unresolvedLookups": 0
+          },
+          "arrows": [],
+          "extraNodes": [],
+          "pairs": []
+        }
+      ]
+    },
+    "targets94-joint105/wireVSS": {
+      "model": "wireVSS",
+      "weights": "819e72cda1ea87ccbc2b24a70ab184a242b12583b113ce33933d9217464900a1",
+      "cases": "c4d62ee7fb017213d8d045f14d6ea3efe2280b2e7fdfd4b1d97051e1af87f4d9",
+      "raw": "d45d6a9d59a0a9e7f990f359a837fde6ff614ba1d22b06d8ed6f2ad973eedc62",
+      "counts": {
+        "turns": 14,
+        "nonDrawingReceiptGap": 0,
+        "fullNodeCalls": 24,
+        "wantedNodes": 55,
+        "realNodes": 24,
+        "named": 18,
+        "extraNodes": 6,
+        "wantedArrows": 44,
+        "complete": 14,
+        "skipped": 1,
+        "incomplete": 0,
+        "unrecordedStatus": 0,
+        "confirmed": 12,
+        "realArrows": 12,
+        "correct": 6,
+        "extraArrows": 6,
+        "newPointers": 0,
+        "noCompleteArrow": 3,
+        "enoughSlots": 0,
+        "maxWithCompleteSlots": 14,
+        "questions": 3,
+        "unresolvedLookups": 5
+      },
+      "rows": [
+        {
+          "id": "painting.1",
+          "counts": {
+            "turns": 1,
+            "nonDrawingReceiptGap": 0,
+            "fullNodeCalls": 2,
+            "wantedNodes": 3,
+            "realNodes": 2,
+            "named": 2,
+            "extraNodes": 0,
+            "wantedArrows": 2,
+            "complete": 1,
+            "skipped": 0,
+            "incomplete": 0,
+            "unrecordedStatus": 0,
+            "confirmed": 1,
+            "realArrows": 1,
+            "correct": 1,
+            "extraArrows": 0,
+            "newPointers": 0,
+            "noCompleteArrow": 0,
+            "enoughSlots": 0,
+            "maxWithCompleteSlots": 1,
+            "questions": 0,
+            "unresolvedLookups": 0
+          },
+          "arrows": [
+            {
+              "call": 5,
+              "from": "obj1",
+              "to": "obj2",
+              "status": "changed",
+              "part": 1
+            }
+          ],
+          "extraNodes": [],
+          "pairs": [
+            [
+              "Survey",
+              "Gallery"
+            ]
+          ]
+        },
+        {
+          "id": "compost.1",
+          "counts": {
+            "turns": 1,
+            "nonDrawingReceiptGap": 0,
+            "fullNodeCalls": 2,
+            "wantedNodes": 4,
+            "realNodes": 2,
+            "named": 2,
+            "extraNodes": 0,
+            "wantedArrows": 3,
+            "complete": 1,
+            "skipped": 0,
+            "incomplete": 0,
+            "unrecordedStatus": 0,
+            "confirmed": 1,
+            "realArrows": 1,
+            "correct": 0,
+            "extraArrows": 1,
+            "newPointers": 0,
+            "noCompleteArrow": 0,
+            "enoughSlots": 0,
+            "maxWithCompleteSlots": 1,
+            "questions": 0,
+            "unresolvedLookups": 0
+          },
+          "arrows": [
+            {
+              "call": 5,
+              "from": "obj1",
+              "to": "obj2",
+              "status": "changed",
+              "part": 1
+            }
+          ],
+          "extraNodes": [],
+          "pairs": [
+            [
+              "Scraps",
+              "Beds"
+            ]
+          ]
+        },
+        {
+          "id": "stage.1",
+          "counts": {
+            "turns": 1,
+            "nonDrawingReceiptGap": 0,
+            "fullNodeCalls": 2,
+            "wantedNodes": 4,
+            "realNodes": 2,
+            "named": 2,
+            "extraNodes": 0,
+            "wantedArrows": 4,
+            "complete": 1,
+            "skipped": 0,
+            "incomplete": 0,
+            "unrecordedStatus": 0,
+            "confirmed": 1,
+            "realArrows": 1,
+            "correct": 1,
+            "extraArrows": 0,
+            "newPointers": 0,
+            "noCompleteArrow": 0,
+            "enoughSlots": 0,
+            "maxWithCompleteSlots": 1,
+            "questions": 0,
+            "unresolvedLookups": 0
+          },
+          "arrows": [
+            {
+              "call": 5,
+              "from": "obj1",
+              "to": "obj2",
+              "status": "changed",
+              "part": 1
+            }
+          ],
+          "extraNodes": [],
+          "pairs": [
+            [
+              "Lights",
+              "Curtain"
+            ]
+          ]
+        },
+        {
+          "id": "cave.1",
+          "counts": {
+            "turns": 1,
+            "nonDrawingReceiptGap": 0,
+            "fullNodeCalls": 1,
+            "wantedNodes": 4,
+            "realNodes": 1,
+            "named": 0,
+            "extraNodes": 1,
+            "wantedArrows": 3,
+            "complete": 0,
+            "skipped": 0,
+            "incomplete": 0,
+            "unrecordedStatus": 0,
+            "confirmed": 0,
+            "realArrows": 0,
+            "correct": 0,
+            "extraArrows": 0,
+            "newPointers": 0,
+            "noCompleteArrow": 1,
+            "enoughSlots": 0,
+            "maxWithCompleteSlots": 0,
+            "questions": 0,
+            "unresolvedLookups": 0
+          },
+          "arrows": [],
+          "extraNodes": [
+            "The team at Basin"
+          ],
+          "pairs": []
+        },
+        {
+          "id": "toys.1",
+          "counts": {
+            "turns": 1,
+            "nonDrawingReceiptGap": 0,
+            "fullNodeCalls": 2,
+            "wantedNodes": 3,
+            "realNodes": 2,
+            "named": 2,
+            "extraNodes": 0,
+            "wantedArrows": 3,
+            "complete": 1,
+            "skipped": 0,
+            "incomplete": 0,
+            "unrecordedStatus": 0,
+            "confirmed": 1,
+            "realArrows": 1,
+            "correct": 1,
+            "extraArrows": 0,
+            "newPointers": 0,
+            "noCompleteArrow": 0,
+            "enoughSlots": 0,
+            "maxWithCompleteSlots": 1,
+            "questions": 0,
+            "unresolvedLookups": 0
+          },
+          "arrows": [
+            {
+              "call": 5,
+              "from": "obj1",
+              "to": "obj2",
+              "status": "changed",
+              "part": 1
+            }
+          ],
+          "extraNodes": [],
+          "pairs": [
+            [
+              "Shelf",
+              "Loan"
+            ]
+          ]
+        },
+        {
+          "id": "gazette.1",
+          "counts": {
+            "turns": 1,
+            "nonDrawingReceiptGap": 0,
+            "fullNodeCalls": 2,
+            "wantedNodes": 5,
+            "realNodes": 2,
+            "named": 2,
+            "extraNodes": 0,
+            "wantedArrows": 4,
+            "complete": 1,
+            "skipped": 0,
+            "incomplete": 0,
+            "unrecordedStatus": 0,
+            "confirmed": 1,
+            "realArrows": 1,
+            "correct": 1,
+            "extraArrows": 0,
+            "newPointers": 0,
+            "noCompleteArrow": 0,
+            "enoughSlots": 0,
+            "maxWithCompleteSlots": 1,
+            "questions": 0,
+            "unresolvedLookups": 0
+          },
+          "arrows": [
+            {
+              "call": 5,
+              "from": "obj1",
+              "to": "obj2",
+              "status": "changed",
+              "part": 1
+            }
+          ],
+          "extraNodes": [],
+          "pairs": [
+            [
+              "Tip",
+              "Draft"
+            ]
+          ]
+        },
+        {
+          "id": "river.1",
+          "counts": {
+            "turns": 1,
+            "nonDrawingReceiptGap": 0,
+            "fullNodeCalls": 2,
+            "wantedNodes": 3,
+            "realNodes": 2,
+            "named": 0,
+            "extraNodes": 2,
+            "wantedArrows": 2,
+            "complete": 1,
+            "skipped": 0,
+            "incomplete": 0,
+            "unrecordedStatus": 0,
+            "confirmed": 1,
+            "realArrows": 1,
+            "correct": 0,
+            "extraArrows": 1,
+            "newPointers": 0,
+            "noCompleteArrow": 0,
+            "enoughSlots": 0,
+            "maxWithCompleteSlots": 1,
+            "questions": 1,
+            "unresolvedLookups": 1
+          },
+          "arrows": [
+            {
+              "call": 5,
+              "from": "obj1",
+              "to": "obj2",
+              "status": "changed",
+              "part": 1
+            }
+          ],
+          "extraNodes": [
+            "Pool and Pool empties",
+            "Pool and Pool"
+          ],
+          "pairs": [
+            [
+              "Pool and Pool",
+              "Pool and Pool empties"
+            ]
+          ]
+        },
+        {
+          "id": "bakery.1",
+          "counts": {
+            "turns": 1,
+            "nonDrawingReceiptGap": 0,
+            "fullNodeCalls": 2,
+            "wantedNodes": 4,
+            "realNodes": 2,
+            "named": 1,
+            "extraNodes": 1,
+            "wantedArrows": 3,
+            "complete": 1,
+            "skipped": 0,
+            "incomplete": 0,
+            "unrecordedStatus": 0,
+            "confirmed": 1,
+            "realArrows": 1,
+            "correct": 0,
+            "extraArrows": 1,
+            "newPointers": 0,
+            "noCompleteArrow": 0,
+            "enoughSlots": 0,
+            "maxWithCompleteSlots": 1,
+            "questions": 0,
+            "unresolvedLookups": 0
+          },
+          "arrows": [
+            {
+              "call": 5,
+              "from": "obj1",
+              "to": "obj2",
+              "status": "changed",
+              "part": 1
+            }
+          ],
+          "extraNodes": [
+            "Water each"
+          ],
+          "pairs": [
+            [
+              "Water each",
+              "Mix"
+            ]
+          ]
+        },
+        {
+          "id": "kiln.1",
+          "counts": {
+            "turns": 1,
+            "nonDrawingReceiptGap": 0,
+            "fullNodeCalls": 1,
+            "wantedNodes": 5,
+            "realNodes": 1,
+            "named": 1,
+            "extraNodes": 0,
+            "wantedArrows": 4,
+            "complete": 0,
+            "skipped": 0,
+            "incomplete": 0,
+            "unrecordedStatus": 0,
+            "confirmed": 0,
+            "realArrows": 0,
+            "correct": 0,
+            "extraArrows": 0,
+            "newPointers": 0,
+            "noCompleteArrow": 1,
+            "enoughSlots": 0,
+            "maxWithCompleteSlots": 0,
+            "questions": 0,
+            "unresolvedLookups": 0
+          },
+          "arrows": [],
+          "extraNodes": [],
+          "pairs": []
+        },
+        {
+          "id": "nightbus.1",
+          "counts": {
+            "turns": 1,
+            "nonDrawingReceiptGap": 0,
+            "fullNodeCalls": 2,
+            "wantedNodes": 4,
+            "realNodes": 2,
+            "named": 1,
+            "extraNodes": 1,
+            "wantedArrows": 4,
+            "complete": 1,
+            "skipped": 0,
+            "incomplete": 0,
+            "unrecordedStatus": 0,
+            "confirmed": 1,
+            "realArrows": 1,
+            "correct": 0,
+            "extraArrows": 1,
+            "newPointers": 0,
+            "noCompleteArrow": 0,
+            "enoughSlots": 0,
+            "maxWithCompleteSlots": 1,
+            "questions": 0,
+            "unresolvedLookups": 0
+          },
+          "arrows": [
+            {
+              "call": 5,
+              "from": "obj1",
+              "to": "obj2",
+              "status": "changed",
+              "part": 1
+            }
+          ],
+          "extraNodes": [
+            "Pier from Hill"
+          ],
+          "pairs": [
+            [
+              "Pier from Hill",
+              "Market"
+            ]
+          ]
+        },
+        {
+          "id": "rescue.1",
+          "counts": {
+            "turns": 1,
+            "nonDrawingReceiptGap": 0,
+            "fullNodeCalls": 0,
+            "wantedNodes": 3,
+            "realNodes": 0,
+            "named": 0,
+            "extraNodes": 0,
+            "wantedArrows": 2,
+            "complete": 0,
+            "skipped": 0,
+            "incomplete": 0,
+            "unrecordedStatus": 0,
+            "confirmed": 0,
+            "realArrows": 0,
+            "correct": 0,
+            "extraArrows": 0,
+            "newPointers": 0,
+            "noCompleteArrow": 1,
+            "enoughSlots": 0,
+            "maxWithCompleteSlots": 0,
+            "questions": 1,
+            "unresolvedLookups": 2
+          },
+          "arrows": [],
+          "extraNodes": [],
+          "pairs": []
+        },
+        {
+          "id": "solar.1",
+          "counts": {
+            "turns": 1,
+            "nonDrawingReceiptGap": 0,
+            "fullNodeCalls": 2,
+            "wantedNodes": 4,
+            "realNodes": 2,
+            "named": 2,
+            "extraNodes": 0,
+            "wantedArrows": 3,
+            "complete": 1,
+            "skipped": 0,
+            "incomplete": 0,
+            "unrecordedStatus": 0,
+            "confirmed": 1,
+            "realArrows": 1,
+            "correct": 1,
+            "extraArrows": 0,
+            "newPointers": 0,
+            "noCompleteArrow": 0,
+            "enoughSlots": 0,
+            "maxWithCompleteSlots": 1,
+            "questions": 0,
+            "unresolvedLookups": 0
+          },
+          "arrows": [
+            {
+              "call": 5,
+              "from": "obj1",
+              "to": "obj2",
+              "status": "changed",
+              "part": 1
+            }
+          ],
+          "extraNodes": [],
+          "pairs": [
+            [
+              "Panel",
+              "Battery"
+            ]
+          ]
+        },
+        {
+          "id": "books.1",
+          "counts": {
+            "turns": 1,
+            "nonDrawingReceiptGap": 0,
+            "fullNodeCalls": 2,
+            "wantedNodes": 4,
+            "realNodes": 2,
+            "named": 1,
+            "extraNodes": 1,
+            "wantedArrows": 3,
+            "complete": 2,
+            "skipped": 0,
+            "incomplete": 0,
+            "unrecordedStatus": 0,
+            "confirmed": 2,
+            "realArrows": 2,
+            "correct": 0,
+            "extraArrows": 2,
+            "newPointers": 0,
+            "noCompleteArrow": 0,
+            "enoughSlots": 0,
+            "maxWithCompleteSlots": 2,
+            "questions": 1,
+            "unresolvedLookups": 1
+          },
+          "arrows": [
+            {
+              "call": 5,
+              "from": "obj1",
+              "to": "obj2",
+              "status": "changed",
+              "part": 1
+            },
+            {
+              "call": 8,
+              "from": "obj1",
+              "to": "obj2",
+              "status": "changed",
+              "part": 1
+            }
+          ],
+          "extraNodes": [
+            "Vote branches"
+          ],
+          "pairs": [
+            [
+              "Nominate",
+              "Vote branches"
+            ],
+            [
+              "Nominate",
+              "Vote branches"
+            ]
+          ]
+        },
+        {
+          "id": "cloth.1",
+          "counts": {
+            "turns": 1,
+            "nonDrawingReceiptGap": 0,
+            "fullNodeCalls": 2,
+            "wantedNodes": 5,
+            "realNodes": 2,
+            "named": 2,
+            "extraNodes": 0,
+            "wantedArrows": 4,
+            "complete": 3,
+            "skipped": 1,
+            "incomplete": 0,
+            "unrecordedStatus": 0,
+            "confirmed": 1,
+            "realArrows": 1,
+            "correct": 1,
+            "extraArrows": 0,
+            "newPointers": 0,
+            "noCompleteArrow": 0,
+            "enoughSlots": 0,
+            "maxWithCompleteSlots": 3,
+            "questions": 0,
+            "unresolvedLookups": 1
+          },
+          "arrows": [
+            {
+              "call": 5,
+              "from": "obj1",
+              "to": "obj2",
+              "status": "changed",
+              "part": 1
+            },
+            {
+              "call": 8,
+              "from": "obj2",
+              "to": "obj2",
+              "status": "failed",
+              "part": 2
+            },
+            {
+              "call": 9,
+              "from": "obj2",
+              "to": "obj2",
+              "status": "skipped",
+              "part": 2
+            }
+          ],
+          "extraNodes": [],
+          "pairs": [
+            [
+              "Loom",
+              "Wash"
+            ]
+          ]
+        }
+      ]
+    }
+  }
+}

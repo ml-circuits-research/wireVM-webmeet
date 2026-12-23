@@ -1,0 +1,169 @@
+# Can one arrow introduce its endpoints?
+
+Review 95.5 E3 raises two different problems. The model can omit a
+relationship entirely, or select a relationship whose ends cannot be
+resolved. A different argument contract can directly address the second.
+The first still depends on the model learning which relations to emit and
+when to stop.
+
+This directory is an isolated experiment. The production menu, training
+labels, benchmark cases and grader are unchanged. No writer, reader or
+policy runs in these scripts. The prototype accepts only typed calls.
+
+## The decision belongs to the model
+
+Keep the single existing `tool.draw-arrow` with the same two arguments.
+For each of `from` and `to`, the selected pointer carries the decision.
+
+| Pointer type | Meaning | If it fails |
+| --- | --- | --- |
+| `draw.node` | Use this exact current handle, including an earlier result. | Reject a stale or missing ID. |
+| `vm.value` | Look up an existing node using this current, syntax-backed hint. | Ask on no match, a tie or a non-node. |
+| `vm.new-end` | Create a node bearing the exact selected current title. | Reject a stale, forged, missing or duplicate title. |
+
+The last option is a new typed input carrying one `name` reference to its
+original `vm.value`. The policy sees the same option for each eligible
+literal before any decision. A selected existing reference can never turn
+into a creation. The tool receives no transcript, training metadata or
+planned labels. It reads the selected handles, the actual board and the
+current reader's coordinates. A pronoun or a description can still be a
+bad **explicit** choice by the model. Do not hide that failure with a list
+of words or infer consent from the absence of a match.
+
+Both existing ends resolve on the unmodified board. An unresolved lookup,
+pending question or rejected step in the current transaction blocks
+creation. The conservative guard may lose an unrelated valid creation.
+Measure that loss. Two new ends are allocated in their first exact mention
+order. The model's `from` and `to` still determine direction. Overlapping
+first spans are refused. Existing handles retain identity across the call.
+
+The prototype uses immutable scene transitions, publishes one result and
+one final revision wire, and checks changed views and the declared effect.
+The revision number advances once per created object, as in the old
+program. A failed relation returns no draft, new handles or partial link.
+The receipt records both original pointers, source spans, lookup evidence,
+resolved IDs, created IDs, direction, edge and revision. A failure exposes
+its reason and preserves any unresolved lookup. This is the typed editor
+core. The enclosing VM still owns permission, preview, SVG validation,
+commit, presentation and undo. No existing API invokes this prototype.
+
+## What the current calls actually allow
+
+The [raw opening census](../../../tests/lineage/simulation/relation107/traces.json)
+is a read-only comparison on the 14 previously seen first messages of
+`stories35`. All start blank and need 55 nodes and 44 arrows. The four
+panels share the same case digest. The report pins weights and raw call
+archives separately. It counts exact directed pairs in the resulting
+scenes. It never infers an arrow from a lookup.
+
+| Recorded policy | Complete arrow proposals | Correct arrows | Extra arrows | Correct node titles | Extra nodes |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| wireVSS blend86, published settings | 13 | 4 | 5 | 16 | 6 |
+| toolVSS, staged99-default | 0 | 0 | 0 | 0 | 0 |
+| wireVSS pairs96, joint105 | 11 | 2 | 7 | 14 | 7 |
+| wireVSS targets94, joint105 | 14 | 6 | 6 | 18 | 6 |
+
+For blend86, two complete calls were skipped and one additional attempt
+was missing an argument. Nine committed. Each of those nine follows two
+explicit node creations and their successful lookups. Combining the calls
+without changing their stated intent would preserve the five wrong arrows
+along with the four correct ones. The old mask admits no `vm.new-end`.
+
+Even an oracle assigning the best two ends to each existing complete
+proposal could cover at most 13 of the 44 relations. Four openings had no
+complete arrow proposal. All 55 labels were reachable somewhere as name
+arguments. The split offered both labels together for 11 to 12 possible
+pairings with the proposed slots. These bounds use maximum matching over
+the archived candidate parts in `creation101`. The upper bound ignores
+correlations between uncertain splits. It is an availability check only.
+No prior unanswered lookup authorizes any additional node.
+
+## Training coverage
+
+[Plan census](../../../tests/lineage/simulation/relation107/plans.json)
+counts structure before new execution. A relation may absorb its own
+consecutive unstyled creations and the unique lookup dependencies of that
+same arrow. A grouped introduction stays separate. A property assignment
+prevents moving the node it edits. All other operations keep their order.
+
+| Source | Rows | Relations | Rows with a new end | Foldable nodes | Foldable lookups | Steps before → proposed |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Original plans | 10,000 | 17,996 | 1,446 | 3,532 | 21,850 | 63,192 → 37,810 |
+| Admitted whole training rows | 7,412 | 13,146 | 1,081 | 2,583 | 16,020 | 46,360 → 27,757 |
+| Admitted whole, blank | 732 | 2,068 | 346 | 1,104 | 0 | 5,861 → 4,757 |
+| Admitted separate steps | 12,119 | 10,698 | 1,775 | 2,202 | 18,633 | 48,703 → 27,868 |
+
+Steps include STOP. The last row reuses messages from the whole campaign.
+Do not add these populations together as independent authorships. There
+are 515 proposed new/new pairs among whole training rows. Of the 6,827
+node calls, 3,397 precede the relationships in their own introduction
+and 847 must precede a style change. The largest apparent saving is
+removing existing lookups. Blank starts have no such lookups, and only
+183 of the 732 blank rows reduce to relations alone.
+
+## How to train and compare
+
+1. Recompile the shared SOP type and effect profile before integration.
+   Widen only the two existing endpoint domains, retain their current-only
+   mask and the previous action indices. Add the new `name` edge role to
+   both policy encoders and the exported weights. Verify the contract and
+   input parity in the actual browser build. The local fixture uses the
+   isolated editor contract, not a joint release.
+2. Project alternatives for every current ordered input, including negative
+   controls, before seeing labels. Preserve old program addresses by
+   remapping shifted references and targets. Count missing ordered inputs,
+   overflows and all unrepresented classes on the full active schedule.
+   Retain older rows and weights with any legacy input difference explicit.
+3. Keep the original family split and public exclusions. Start with intact
+   messages. For each candidate, run the real full transaction, compare
+   original ordered object IDs, views, properties, revision, focus, layout,
+   anchors and final scene. Require correct undo and redo. Save the actual
+   new receipt and response, then read that response through soplang-nlu.
+   A changed earlier reply invalidates reuse of the old history. Rebuild
+   later prefixes and verify them before admitting separate steps.
+   Keep failures with the original supervised program and its provenance.
+4. Use the same cumulative parent, rows, weights, seed and held controls
+   for each comparison. Measure the old contract first. Then enable the
+   expanded menu with unchanged labels. Next fold only existing lookups.
+   Finally fold explicitly marked new ends too. This separates additional
+   candidates, shorter lookup chains and actual joint creation. Keep
+   splitting and the five existing parameter rules fixed in evaluation.
+5. Report per-message exact drawings, requested and missing directed pairs,
+   wrong ends, reversals, false creations, unsolicited arrows, incorrect
+   merges, unresolved references, questions, and no-edit controls separately.
+   Count proposed, rejected, skipped and committed actions. Record the
+   chosen endpoint type and ID before corrections and the resulting state.
+   Compare blank starts, partially populated boards, all-existing links and
+   remarks. Continue each story from that policy's own committed scene.
+   Report time and input size. Reserve independent scoring for the reviewer.
+
+**What could flatter this result.** The typed plans contain explicit names,
+successful old lookups and known directions. The model has yet to choose
+the new form. Fewer actions may mean more competing input pointers. The
+seen openings use familiar drawing patterns, and an exact final pair can
+hide a wrong intermediate choice. A policy score must come from fresh
+inference and its own resulting scenes.
+
+## Reproduce
+
+Run from the wireVM-webmeet root through the worker. The census commands
+write JSON to stdout. Use a fresh destination for each retained report.
+
+```sh
+D=tools/simulation/relation107
+node --test "$D/relation.test.mjs"
+node "$D/traces.mjs"
+node "$D/plans.mjs"
+node "$D/audit.mjs" whole
+node "$D/audit.mjs" pieces
+```
+
+An optional positive row limit after `whole` or `pieces` selects a pilot.
+The audit consumes only archived train-family syntax, independent of the
+visible cases used in `traces.mjs`. It verifies the original plan digest,
+training ledger and admitted source files, then reconstructs every
+intermediate target scene by typed editor operations. It stops an input
+at the first failed relation. The reader and prior history are held fixed.
+The budget uses the original unshortened prefixes plus all alias wires,
+reserving finalization. Conditional scene equality does not certify the
+new reply, the history it would produce, or a training-ready transaction.

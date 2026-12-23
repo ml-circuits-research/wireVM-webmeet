@@ -1,0 +1,83 @@
+[
+  {
+    "task": "b31-relation107counts",
+    "id": "gpu-2cd0c89e10c6",
+    "state": "done",
+    "queued": "2026-12-23T01:39:26.905Z",
+    "start": "2026-12-23T01:39:41.168Z",
+    "end": "2026-12-23T01:39:45.218Z",
+    "exit": 0
+  },
+  {
+    "task": "b31-relation107pieces",
+    "id": "gpu-33766bd75fdc",
+    "state": "failed",
+    "queued": "2026-12-23T01:43:06.957Z",
+    "start": "2026-12-23T01:43:11.109Z",
+    "end": "2026-12-23T01:43:17.880Z",
+    "exit": 1
+  },
+  {
+    "task": "b31-relation107piecesB",
+    "id": "gpu-93f6b02be5eb",
+    "state": "done",
+    "queued": "2026-12-23T01:45:40.025Z",
+    "start": "2026-12-23T01:45:41.187Z",
+    "end": "2026-12-23T01:45:58.029Z",
+    "exit": 0
+  },
+  {
+    "task": "b31-relation107piecespilot",
+    "id": "gpu-ae13dcee807b",
+    "state": "done",
+    "queued": "2026-12-23T01:41:17.196Z",
+    "start": "2026-12-23T01:41:26.100Z",
+    "end": "2026-12-23T01:41:28.263Z",
+    "exit": 0
+  },
+  {
+    "task": "b31-relation107unit",
+    "id": "gpu-0aefdfa4f031",
+    "state": "done",
+    "queued": "2026-12-23T01:38:05.722Z",
+    "start": "2026-12-23T01:38:11.159Z",
+    "end": "2026-12-23T01:38:12.687Z",
+    "exit": 0
+  },
+  {
+    "task": "b31-relation107whole",
+    "id": "gpu-1b79f22478b2",
+    "state": "failed",
+    "queued": "2026-12-23T01:43:06.818Z",
+    "start": "2026-12-23T01:43:11.092Z",
+    "end": "2026-12-23T01:43:18.104Z",
+    "exit": 1
+  },
+  {
+    "task": "b31-relation107wholeB",
+    "id": "gpu-d23bf410d05f",
+    "state": "done",
+    "queued": "2026-12-23T01:45:39.871Z",
+    "start": "2026-12-23T01:45:41.169Z",
+    "end": "2026-12-23T01:45:58.690Z",
+    "exit": 0
+  },
+  {
+    "task": "b31-relation107wholepilot",
+    "id": "gpu-85646fa4c0bf",
+    "state": "failed",
+    "queued": "2026-12-23T01:41:17.028Z",
+    "start": "2026-12-23T01:41:26.088Z",
+    "end": "2026-12-23T01:41:27.992Z",
+    "exit": 1
+  },
+  {
+    "task": "b31-relation107wholepilotB",
+    "id": "gpu-f1888e6f192b",
+    "state": "done",
+    "queued": "2026-12-23T01:42:31.827Z",
+    "start": "2026-12-23T01:42:41.255Z",
+    "end": "2026-12-23T01:42:43.316Z",
+    "exit": 0
+  }
+]

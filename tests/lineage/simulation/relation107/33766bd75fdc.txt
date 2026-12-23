@@ -1,0 +1,49 @@
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+... Skipped lines
+
+  [
+    {
+      args: {
+        query: 'literal.Date_20grove'
+      },
+...
+      args: {
++       query: 'literal.Road_20to_20Pelan'
+-       query: 'literal.road_20to_20Pelan'
+      },
+      type: 'tool.draw-find'
+    },
+    {
+      args: {
+
+    at inspect (file://./wireVM-webmeet/tools/simulation/relation107/audit.mjs:59:10)
+    at file://./wireVM-webmeet/tools/simulation/relation107/audit.mjs:162:5
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [
+    { type: 'tool.draw-find', args: { query: 'literal.Date_20grove' } },
+    {
+      type: 'tool.draw-find',
+      args: { query: 'literal.Road_20to_20Pelan' }
+    },
+    { type: 'tool.draw-arrow', args: { from: 'obj5', to: 'obj3' } }
+  ],
+  expected: [
+    { type: 'tool.draw-find', args: { query: 'literal.Date_20grove' } },
+    {
+      type: 'tool.draw-find',
+      args: { query: 'literal.road_20to_20Pelan' }
+    },
+    { type: 'tool.draw-arrow', args: { from: 'obj5', to: 'obj3' } }
+  ],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.2

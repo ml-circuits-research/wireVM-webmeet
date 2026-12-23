@@ -1,0 +1,22 @@
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ '9c74a70d7456618b715158c91b6fd2a676bb0e7b4d6efa66971cf539fd990081'
+- '7a334f92777e3f2db6c29d256d2ffbdc77c7e6777564154e62dccf02524ab1fc'
+
+    at inspect (file://./wireVM-webmeet/tools/simulation/relation107/audit.mjs:132:12)
+    at file://./wireVM-webmeet/tools/simulation/relation107/audit.mjs:159:5
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: '9c74a70d7456618b715158c91b6fd2a676bb0e7b4d6efa66971cf539fd990081',
+  expected: '7a334f92777e3f2db6c29d256d2ffbdc77c7e6777564154e62dccf02524ab1fc',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.2
