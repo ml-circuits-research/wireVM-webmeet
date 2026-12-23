@@ -28,6 +28,22 @@ The worker recomputes source coordinates, nominal spans and the live board. It v
 
 Each successful exchange records the assistant text produced by the committed transaction, its SOP reading, the actual next scene and the exchange digest. For example, the old response for `story35-8-5-0` was just “arrow.” The current response lists the creation of Research, Drafting and Review and the two arrows. Subsequent requests receive the actual full prior exchange. The joint encoder uses `WEBMEET_COMMITTED_HISTORY=1` to verify these receipts and archived target vectors again. No replay or source label is accessible to a prediction.
 
+### Verified replay on the original distribution
+
+| Group | Submitted | Verified | Original retained on error | Verified with changed prior replies |
+| --- | ---: | ---: | ---: | ---: |
+| Story openings | 771 | 770 | 1 | 0 |
+| Story continuations | 1,674 | 1,660 | 14 | 1,660 |
+| Other drawing rows | 2,797 | 2,444 | 353 | 0 |
+| Mixed conversation rows | 453 | 32 | 421 | 0 |
+| Total | 5,695 | 4,906 | 789 | 1,660 |
+
+All 770 verified opening replies changed. The name “Launch” in `story35-21-5-0` ceased to be an available pointer and blocked that opening plus ten later rows. The three unavailable lookup pointers in `story35-8-4-5`, `story35-8-4-5-alt-2-target` and `story35-7-5-7` blocked those rows and one continuation. Of all verified story rows, 134 have changed request SOP, 2,323 changed assistant text and 488 a different automatic horizontal placement.
+
+Among other drawing rows there were 167 board mismatches, 115 unreachable arguments and 71 failed transaction or lookup checks. Of the 429 mixed return rows, 421 failed after the third context step. The archive's `conversationPlans38/balanced.mjs` placed a second axis ahead of the default bank. Every failure has a different bank ordering from the encoder, which can prioritize only the first axis. All eight return rows with the same ordering passed. No question was substituted. The 421 original examples stay unchanged.
+
+The ledger SHA-256 is `5e56aa911bd7255be73d4692726a7b16c4e8c45d4e171c33a7c6197203630e78`. It includes 4,905 changed inventories with a verified replacement and one equal inventory with refreshed history. Of the 6,269 changed inventories, 789 failed replay and 575 were deferred, leaving 1,364 earlier inputs in place.
+
 ## Read-only historical control
 
 `detour.py` joins the 9,150 retained exchange records to their original 9,822 records by requiring identical forward and backward matches of syntax digest, old program digest and speaker order. It checks 279 self-contained requests both with and without the original pending bank question, including any prior drawing commands. The question is selected by the archived assignment. It requires the profile and pending question to remain unchanged. Seventeen nested visitor interruptions are listed separately because the drawing alone cannot establish their prior conversation. This follow-up creates no training examples, and the matched arm does not import its results.
