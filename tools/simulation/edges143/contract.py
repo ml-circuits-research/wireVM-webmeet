@@ -6,13 +6,15 @@ from roles103.registry import digest, read, root, token
 
 here=Path(__file__).resolve().parent
 stage='edges143'
-objectives={'mentions151':'original','edges143':'pairs'}
+objectives={'mentions151':'original','edges143':'pairs','names152':'titles'}
+proofs={'original':None,'pairs':PROOF,'titles':'328824e83ae3b1d7bcd53f14a0b3a8479f899f4d1fcefc4682c936976e4ac5a4'}
 dims=dict(features=40,neighbors=8,history=16,bins=8192,embedding=12,mention=48,link=24,hidden=64)
 
 
 def methods():
     files=[here/name for name in ('adapter.py','contract.py','inputs.py','labels.py','check.py',
-                                  'layers.py','loss.py','schedule.py','runtime.mjs')]
+                                  'layers.py','loss.py','schedule.py','runtime.mjs','titles.py')]
+    files.extend([here.parent/'nodes146'/k for k in ('targets.py','labels.py','audit.py','index.py')])
     files.extend([here.parent/k for k in ('spans132/literals.mjs','position133/runtime.mjs','position133/geometry.mjs')])
     return {**extractors(),**{str(p.relative_to(root)):digest(p) for p in files}}
 
@@ -29,7 +31,7 @@ def validate(audit,spec):
     assert {k:v for k,v in spec.items() if k not in ('stage','control','directions')}=={
         k:v for k,v in read(control).items() if k not in ('stage','control')}
     assert doc['version']==VERSION and doc['methods']==methods()
-    assert doc['coordinates']==pins and doc['labels']==(PROOF if doc['objective']=='pairs' else None)
+    assert doc['coordinates']==pins and doc['labels']==proofs[doc['objective']]
     assert doc['schedule']==spec['control']==digest(control)
     assert doc['parent']==spec['parents']['wireVSS'] and doc['tag'].isalnum()
     assert doc['sources']==token(spec['sources']) and list(doc['packs'])==list(spec['sources'])

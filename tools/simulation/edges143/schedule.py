@@ -6,7 +6,7 @@ import numpy as np
 
 here=Path(__file__).resolve().parent
 sys.path.insert(0,str(here.parent))
-from edges143.contract import base, objectives, methods, validate
+from edges143.contract import base, objectives, proofs, methods, validate
 from edges143.prepare import methods as extractors, dest, sources, index, pins, VERSION
 from edges143.labels import index as targets, PROOF
 from roles103.registry import parent_info, token
@@ -31,6 +31,11 @@ def prepare(stage,tag):
     assert all(digest(here/p)==h for p,h in coverage['code'].items())
     roster=index()
     labels=targets()
+    titles=None
+    if objectives[stage]=='titles':
+        from nodes146 import targets as nodes
+        titles=nodes.index(proofs['titles'])
+        assert list(titles)==list(roster)
     assert list(report['coverage'])==list(spec['sources'])==list(roster)
     packs={}
     for key,src in roster.items():
@@ -48,12 +53,17 @@ def prepare(stage,tag):
         markers=np.flatnonzero(sizes[wire]==1)
         assert np.array_equal(markers,(np.cumsum(lens)-lens)[y[:,0]]+y[:,1])
         assert len(markers)==p['choices']
+        if titles is not None:
+            assert titles[key]['packed']==p['packed'] and titles[key]['decisions']==p['choices']
+            with np.load(folder/'arrays.npz',allow_pickle=False) as z:
+                arrays={k:z[k] for k in ('step_ptr','addr','addr_ptr','dynamic_ptr')}
+            nodes.load(key,titles[key],arrays,y,p['cache'])
         packs[key]=p
     doc=dict(version=VERSION,stage=stage,objective=objectives[stage],tag=tag,control=base,schedule=digest(path),parent=joint['source'],
              reference=report['sha256'],epochs=joint['schedule'],roles=inherited['roles'],
              sources=token(spec['sources']),rows=spec['rows'],methods=methods(),packs=packs,
              choices=sum(p['choices'] for p in packs.values()),coordinates=pins,
-             labels=PROOF if objectives[stage]=='pairs' else None,audit=digest(logs/'edges143/coverage.json'))
+             labels=proofs[objectives[stage]],audit=digest(logs/'edges143/coverage.json'))
     control.dump(audit/'packs.json',doc)
     binding=dict(selection=digest(audit/'packs.json'),runtime=digest(here/'runtime.mjs'),
                  reference=doc['reference'],epochs=doc['epochs'])

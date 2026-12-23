@@ -2,7 +2,7 @@
 import numpy as np
 import torch
 
-from edges143 import inputs,labels,loss
+from edges143 import inputs,labels,loss,titles
 from edges143.prepare import dest,VERSION
 from edges143.contract import validate,metadata,dims
 from edges143.layers import Directions
@@ -36,7 +36,7 @@ class Training:
         self.description=metadata(self.doc)
         self.packs={}
         self.targets={}
-        self.source=labels.index() if self.doc['objective']=='pairs' else None
+        self.source={'original':lambda:None,'pairs':labels.index,'titles':titles.registry}[self.doc['objective']]()
 
     def add(self,name,batch):
         proof=self.doc['packs'][name]
@@ -48,22 +48,33 @@ class Training:
         self.packs[name]=x
         if self.source is not None:
             assert self.source[name]['packed']==proof['packed']
-            self.targets[name]=labels.load(name,self.source[name],x,batch.gold)
+            if self.doc['objective']=='titles':
+                self.targets[name]=titles.targets.load(name,self.source[name],x,batch.gold,proof['cache'])
+            else:
+                self.targets[name]=labels.load(name,self.source[name],x,batch.gold)
 
     def attach(self,name,ids,within,which,batch):
-        return attach(self.packs[name],self.targets.get(name),ids,within,which,batch)
+        return attach(self.packs[name],self.targets.get(name),ids,within,which,batch,self.doc['objective'])
 
 
-def attach(features,targets,ids,within,which,batch):
+def attach(features,targets,ids,within,which,batch,objective='pairs'):
     encoding,observed,types,rows,gold=batch
     assert len(observed)==2 and len(which)==len(rows)
     x=inputs.feed(features,ids,within,which,types.shape[1],types.device)
-    y=None if targets is None else loss.targets(targets,which,ids,within,features,types.device)
+    if targets is None:
+        y=None
+    elif objective=='titles':
+        y=titles.select(targets,which,ids,within,types.device)
+    else:
+        assert objective=='pairs'
+        y=loss.targets(targets,which,ids,within,features,types.device)
     return (encoding,(*observed,x),types,rows,gold),y
 
 
-def additional(model,targets,mass):
+def additional(model,targets,mass,teaching=None):
     # Never persist a computation graph in a saved model or in another step.
     memory=model.directions.observed
     del model.directions.observed
-    return 0 if targets is None else loss.objective(memory,targets,mass)
+    if teaching is not None:
+        return teaching(memory[2],memory[3],targets,mass)
+    return 0 if targets is None else loss.objective(memory[:2],targets,mass)
