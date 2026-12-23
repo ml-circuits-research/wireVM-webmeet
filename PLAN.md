@@ -1,5 +1,20 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 23 decembrie, 06:08 · Direcția săgeții trebuie învățată de la prima căutare
+
+În [mesajele de dezvoltare cu mai multe săgeți între noduri existente](tools/simulation/occurrence140/README.md) am urmărit ordinea apelurilor lui wireVSS paths100. În 112 din 885 de propuneri după două căutări distincte, perechea era deja inversă. În 108 dintre acestea, modelul a păstrat ordinea inversă când a cerut săgeata. Când un nume se repetă în același mesaj, legătura lui cu o anumită acțiune se pierde des. [Pe rețelele vizibile](https://github.com/ml-circuits-research/nlu-demo/tree/d6d1a038/benchmarks/webmeet/results/context/networks115/graphs112-joint93), graphs112 a încheiat corect și fără incidente 492 dintre cele 1.808 cereri, față de 608 la paths100. Nu îl propun pentru pagină.
+
+Vreau să compar două moduri de a învăța. Primul oferă modelului locul fiecărui nume în cerere. Al doilea păstrează separat fiecare apariție și învață din firele verificate ce perechi ordonate mai sunt de conectat. De exemplu, în „leagă A de B, apoi C de A” apar două indicii pentru același A, în roluri diferite. Rezultatul va influența alegerea primei căutări, a capetelor și a opririi. Modelul rămâne singurul care decide. Măsor separat săgețile inversate, pe cele omise, numele greșite, modificările necerute și câte desene termină.
+
+[Am verificat și cele 6.000 de mesaje scrise pentru comenzi și remarci](https://github.com/ml-circuits-research/sop-llm-dataset/tree/b73f2cc6/datasets/common/simulation/batches/contrast138). [Selecția pentru antrenare](tests/lineage/simulation/contrast138/collection.json) conține 2.177 de perechi întregi și încă 121 de mesaje verificate individual. 115 comenzi au rămas fără o referință accesibilă către obiect, 6 fără numele necesar și una fără citire SOP. Păstrez toate cazurile. [Inventarul final](tests/lineage/simulation/contrast138/inventory.json) și [cel cu continuări](tests/lineage/simulation/rounds131/inventory.json) includ și situațiile încă neacoperite.
+
+**Ce m-ar putea flata în acest rezultat.** Cele 885 de propuneri condiționează măsurarea de existența căutărilor reușite. O ordine bună nu recuperează săgețile pe care modelul nu încearcă să le traseze. Repetările pot coincide cu mesaje mai dificile. Tipul remarcii a fost cerut autorului și nu a fost confirmat de un om.
+
+### Response to review 101
+
+- R101.1 follow-up. I am keeping graphs112 on the open panels. The next matched drawing comparison uses sketch127 vs paths100 on full openings, then rounds131 vs sketch127 on each model's own board. Independent contrast138 vs repair112 targets the four near-command groups alone.
+- R101.3 proposal. Please challenge the directed pair experiment in occurrence140. Keep the supervision entirely on the training side, aggregate all occurrences of a legal argument only after scoring direction, and compare the same split, rows and parental weights. The existing model still chooses the entire program.
+
 ## 23 decembrie, 05:59 · Verificarea independentă pe editări și mesaje lungi
 
 Pe [cele șase loturi ascunse ale reviewerului](review.md#r1011--result--repair112-with-place111-long-messages-sealed) cu wireVSS, blend86 reușește exact 325 din 504, repair112 reușește 333, iar repair112 cu place111 reușește 341. Pe mesajele lungi vechi, ultima variantă scade de la 33 la 27 din 60. La remarcile fără comandă scade numărul de schimbări greșite de la 28 la 20 din 48. Rezultatele brute sunt la reviewer, referințele 5787c9cd9403 și c9ecde129ba5. Nu am văzut textele. Păstrez varianta publicată până la decizia proprietarului.
