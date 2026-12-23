@@ -91,16 +91,15 @@ for name in packs:
     if codes: attach_codes(b, runs/name/'input4.npz')
     if letters: attach_letters(b, runs/name/'input4.npz')
     if placeholder:
-        # PLACEHOLDER=1: a word that is not a structure word gets one placeholder code in the wires. See placeholder.py.
+        # PLACEHOLDER=1: a word that is not a structure word gets a numbered placeholder in the wires. See placeholder.py.
         with np.load(runs/name/'input4.npz') as z: z = {k: z[k] for k in ('atoms', 'sizes', 'vectors', 'terms')}
-        source = [json.loads(l) for l in (runs/name).with_name('rows-'+Path(name).name.split('-')[1]+'.jsonl').open()]
-        vectors, terms, changed = holder.apply(z, source, structure, named, meta['menu']['bins'])
-        big = np.zeros((len(z['sizes']), max(z['sizes'])), np.int16); first = np.cumsum(z['sizes'])-z['sizes']
-        for k in range(big.shape[1]):
-            some = z['sizes'] > k; big[some, k] = terms[first[some]+k]
-        assert b.terms.shape == big.shape and b.vectors.shape == vectors.shape
-        b.vectors, b.terms = torch.from_numpy(vectors).to(b.vectors.device), torch.from_numpy(big).to(b.terms.device)
-        print(name, 'placeholders in', changed, 'slots', flush=True)
+        source = {r['id']: r for r in map(json.loads, (runs/name).with_name('rows-'+Path(name).name.split('-')[1]+'.jsonl').open())}
+        new = holder.number(z, dict(wire=b.wire, starts=b.starts, lens=b.lens, sizes=b.sizes, types=b.types, offset=b.offset, edges=b.edges),
+                            source, [r['id'] for r in rows], structure, named, meta['menu']['bins'])
+        assert new['terms'].shape[1] == b.terms.shape[1] and new['wire'].dtype == b.wire.dtype
+        b.wire, b.sizes, b.types, b.offset, b.edges = (new[k] for k in ('wire', 'sizes', 'types', 'offset', 'edges'))
+        b.vectors, b.terms = torch.from_numpy(new['vectors']).to(b.vectors.device), torch.from_numpy(new['terms']).to(b.terms.device)
+        print(name, 'wires rewritten', new['rewritten'], flush=True)
     sets.append(b); family.append([r['parent'] for r in rows]); ids.append([r['id'] for r in rows])
     copy.append([int(r['id'][len(r['parent'])+1:].split('-')[0]) for r in rows])
 menu = meta['menu']; ops = [o or 'STOP' for o in menu['ops']]
