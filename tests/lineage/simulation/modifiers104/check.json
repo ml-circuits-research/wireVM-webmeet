@@ -1,0 +1,152 @@
+{
+  "kind": "training loss and tensor checks only",
+  "parent": "8220e1b6ab3a43d53ee602a001b4609b36d30a99a1806f6cdaef1dc7b6671048",
+  "selection": {
+    "control": "c80fabd5a8ec3b01c9d14f84d26fed907aaf9e720a526c4ecb3a0f21ae93c4a6",
+    "epoch": 0,
+    "tracedSchedule": "f1f133096796b1c3b0795acbac65c31504cdb03a79da45bb2e3cdb60d36331db",
+    "seed": 731,
+    "lr": 0.00015,
+    "pack": "mass38/contrasts96-4",
+    "index": 4,
+    "rows": [
+      733,
+      524,
+      984,
+      233,
+      596,
+      514,
+      375,
+      2,
+      974,
+      808,
+      1326,
+      998,
+      526,
+      54,
+      818,
+      100,
+      1344,
+      972,
+      812,
+      466,
+      1027,
+      139,
+      1107,
+      4
+    ],
+    "source": {
+      "rows": 1392,
+      "trace": "0e631360f990e41fd8383a4f7687dc3e32df35535e9a3ac4b263a42283d5b899",
+      "packed": "1045fbc878c4e2155c75603dd2df64fb3697bf55a28a8cfc400a9445172a0d37",
+      "header": "bfcc0e43ee02f4d487205427d6b42448a3d1448ea3affde5df712c6b39d19b9e",
+      "weights": null
+    },
+    "operations": {
+      "tool.draw-find": 22,
+      "tool.draw-rename": 8,
+      "STOP": 24,
+      "tool.draw-scale": 3,
+      "tool.draw-set": 11,
+      "tool.draw-node": 2
+    },
+    "first": {
+      "batchIndex": 0,
+      "row": 733,
+      "step": 30,
+      "roles": [
+        3000323243,
+        3000867696,
+        4141348430
+      ],
+      "prefix": "87113d24855733da90b4d8157737d3c31fd9bcc17446b750b788a69593d40136"
+    }
+  },
+  "addresses": {
+    "edges": 8369,
+    "changedRoleEdges": 290,
+    "addresses": "1d35ef968f2a7cfd558cc3fd49b20ffbf1df58f395ba37d87649497d0a1544de",
+    "labels": "234c0125a168f8333193f8eb3edf0fd337421cc3db928db2bf10c69e3ad0ec83",
+    "symbols": "49e7f7b8884c2e96eab7046723a840ee34859703511945214d5f3245a238353b",
+    "classes": "edb1e78271a5becd6c166c87d0196f4f46abc36e19a70e5451ef7d02813fbb71",
+    "maskedOperations": 0,
+    "batchWidth": 286
+  },
+  "variants": {
+    "pairs96": {
+      "initial": {
+        "operations": 70,
+        "operationCorrect": 63,
+        "arguments": 79,
+        "argumentCorrect": 68,
+        "exactSteps": 55,
+        "steps": 70,
+        "operationChoices": "7d8a438735f4068f03db584b979d27ed18796446acb56dbed6eba03f02f1605e",
+        "pointerChoices": "b023e76fe66d554f394516b4e998ca624a21e1ee4a6be83d161b9a4c691ced63"
+      },
+      "main": 1.0185962915420532,
+      "objective": 1.0185962915420532,
+      "lexicalChanged": [],
+      "trainingOnly": 0
+    },
+    "roles103": {
+      "initial": {
+        "operations": 70,
+        "operationCorrect": 63,
+        "arguments": 79,
+        "argumentCorrect": 68,
+        "exactSteps": 55,
+        "steps": 70,
+        "operationChoices": "7d8a438735f4068f03db584b979d27ed18796446acb56dbed6eba03f02f1605e",
+        "pointerChoices": "b023e76fe66d554f394516b4e998ca624a21e1ee4a6be83d161b9a4c691ced63"
+      },
+      "main": 1.0185962915420532,
+      "objective": 1.0185962915420532,
+      "lexicalChanged": [],
+      "trainingOnly": 0
+    },
+    "lexical104": {
+      "initial": {
+        "operations": 70,
+        "operationCorrect": 63,
+        "arguments": 79,
+        "argumentCorrect": 68,
+        "exactSteps": 55,
+        "steps": 70,
+        "operationChoices": "7d8a438735f4068f03db584b979d27ed18796446acb56dbed6eba03f02f1605e",
+        "pointerChoices": "b023e76fe66d554f394516b4e998ca624a21e1ee4a6be83d161b9a4c691ced63"
+      },
+      "main": 1.0185962915420532,
+      "objective": 1.0185962915420532,
+      "lexicalChanged": [
+        "lexical.bias",
+        "lexical.weight",
+        "words.weight"
+      ],
+      "trainingOnly": 0
+    },
+    "suffix105": {
+      "initial": {
+        "operations": 70,
+        "operationCorrect": 63,
+        "arguments": 79,
+        "argumentCorrect": 68,
+        "exactSteps": 55,
+        "steps": 70,
+        "operationChoices": "7d8a438735f4068f03db584b979d27ed18796446acb56dbed6eba03f02f1605e",
+        "pointerChoices": "b023e76fe66d554f394516b4e998ca624a21e1ee4a6be83d161b9a4c691ced63"
+      },
+      "main": 1.0185962915420532,
+      "objective": 5.295262813568115,
+      "lexicalChanged": [],
+      "trainingOnly": 1
+    }
+  },
+  "code": {
+    "modifiers104/check.py": "af99ea7d8c65f135412a20ac589ec8c4bfee9f0a809972ebd0855dd05801b56b",
+    "modifiers104/binding.py": "f896de12ab9ab8b48b14ec4e2c6b8d5099d352579b137bf5ec21a607d8d15b46",
+    "modifiers104/suffix.py": "21b769c3fe9b4369fa606c0a87f9efea0d1c2c57738fb30b08ed45ee1df5b968",
+    "fit.py": "88d3eea80fddfc131fc0f50618991002b9c34f6ddef2d806750babb75dbec80f",
+    "mass38/train.py": "761761022ee3c7d0dd311e5cccaa9b2dfc0ec1aad4b8cec89df00a4791f412c7"
+  }
+}
