@@ -1,0 +1,1348 @@
+{
+  "source": "rounds131",
+  "stage": "rounds131",
+  "zone": "rounds131",
+  "control": "c851906817202c3164a23b1f92e63ffc95b5c4407b1707ee84d62dcd2b815c57",
+  "menu": "dcf9aa0f163d46946437f9138a52f52a9597503284c7c88c41b9e48401b79ec6",
+  "reader": {
+    "model": "23342f01014c631b3e9fc6275711ea44344f70e47f6b5e6bf7aa76facdc66f1c",
+    "bundle": "0ebcc5f74057f06b59b13b179a419dd2e52aab478b070652a4f1ce0e428cd93e"
+  },
+  "header": "c36d09b037ccdbd3e6c77fad5629ed92257db5710fc0574da32284dc017c4376",
+  "collection": "3cfa8007af93f4d180dca0d6772f493e0c29083772171a0ba133490171b5b8d1",
+  "counts": {
+    "train": {
+      "attempts": 4616,
+      "openings": 4616,
+      "requested": 9232,
+      "readFirst": 4527,
+      "readSecond": 4445,
+      "first": 4449,
+      "second": 4375,
+      "followups": 8824,
+      "firstOnly": 74,
+      "secondBlocked": 167
+    },
+    "all": {
+      "attempts": 6000,
+      "openings": 6000,
+      "requested": 12000,
+      "readFirst": 5897,
+      "readSecond": 5778,
+      "first": 5783,
+      "second": 5694,
+      "followups": 11477,
+      "firstOnly": 89,
+      "secondBlocked": 217
+    },
+    "development": {
+      "attempts": 1384,
+      "openings": 1384,
+      "requested": 2768,
+      "readFirst": 1370,
+      "readSecond": 1333,
+      "first": 1334,
+      "second": 1319,
+      "followups": 2653,
+      "firstOnly": 15,
+      "secondBlocked": 50
+    }
+  },
+  "packing": {
+    "tools/simulation/clauses99/pack.py": "f952252c16090be9b0f2da1fb274d8c5bfc0fbce108be5b7a4094e2b87e60874",
+    "tools/simulation/fit.py": "88d3eea80fddfc131fc0f50618991002b9c34f6ddef2d806750babb75dbec80f",
+    "tools/simulation/fit31/prepare.py": "e710d34f91116ccf943c013895287ebd5085744d0a66126b114c8770ea6b0cf0",
+    "tools/simulation/fit31/encode.mjs": "46059f34b17ce04587072adb5782ca1b193671ed09981a05b7075e5920fb2a47",
+    "tools/context/encode.mjs": "cfcd5bfa0856507aa6545795034fff3ddc08e2a50b81c9cec4265493ce5e4216",
+    "tools/context/fit.py": "81de8de78ff107afdb53045c7567c79103f0c5f8f3a23b2c6be148668a7c517e",
+    "models/common/encoder.mjs": "c5df834b165f8c8b4458354b643bcc1e71028bd52b6e29e0c6b23466d1b94351",
+    "wireVMTools/common/policy-contract.mjs": "bf9a8afbe9c7d39daadc76c5e57f4d6fe6ce0dd7534d26e61c632c0b154950c9",
+    "tests/lineage/simulation/coverage/classes.json": "84566acf36d88cb3310f0a6ff8cef0d7f8cffa335df11e171ba03188b21732ab",
+    "tools/simulation/paths100/pack.py": "661062822706010d0ed280c7fcdd85867f4041abd1db8f4f4c7892e307a54c40",
+    "tools/simulation/paths100/recorded.mjs": "26cbddfb5d8a77b98b36ea794c49bfda9d22a49b3ab48090b22a56d453b06a5d",
+    "tools/simulation/clauses99/collect.py": "1a5cc72bcc7a1fb294125080d8bfd11d386a17afb7a7953c297ade89d5a2d084",
+    "tools/simulation/pairs96/collect.py": "814aacf17f07252a0331c62e19292b25388b4f28218b58aa6eb8453d8b879a16",
+    "tools/simulation/openings86/blend.py": "cd64be5717b5fba1841c5fc18241543c90d2dbbfa377852973f1b95d194fc72a",
+    "tools/simulation/author38/result.mjs": "6cd718f90c772de9c216093c7b80d92540a2c72710eeeccc06dcfc5e6a907abf",
+    "tools/simulation/author38/recover.mjs": "473fdb2ce6bd784f22667e1c3a31b474ff8b070df8de890175ad33295c4e6436",
+    "tools/simulation/rounds131/pack.py": "02590cb31d324a196328ead2225fcda637c58a02fcddebba7c7d3dd4486047cf",
+    "tools/simulation/rounds131/replay_exposure.py": "892779236f31e5a244a40ec4a0c99a610a336baee7859fe50b79370583911a5b",
+    "tools/simulation/paths100/collect.py": "4a2ec1200de2e6a390ea7ef8190cf8362be5c3de292eca83fb02e766954998f1",
+    "models/common/space.mjs": "2e32141fd543ef0b5ec99e1935b51e4b9ee6f0249b7db0dc3262ded7bdad7c02"
+  },
+  "shards": {
+    "rounds131-0": {
+      "accepted": "a8824bfb506e0d4114ed953a143f6ff9f15a7889abf5128e6c2a568309afac8e",
+      "rows": 1751,
+      "families": 45,
+      "lane": "followup",
+      "operations": {
+        "tool.draw-find": 2868,
+        "tool.draw-place": 874,
+        "tool.draw-arrow": 793,
+        "tool.draw-set": 724,
+        "tool.draw-rename": 254,
+        "tool.draw-move": 273,
+        "tool.draw-node": 630,
+        "tool.draw-scale": 165,
+        "STOP": 1751
+      },
+      "decisions": 8332,
+      "situations": 880
+    },
+    "rounds131-1": {
+      "accepted": "c44e1839ddaaf0e259d93a3659dd29d2579826bc8aaf4eff8b02c849ae59ede2",
+      "rows": 1891,
+      "families": 50,
+      "lane": "followup",
+      "operations": {
+        "tool.draw-node": 642,
+        "tool.draw-find": 3090,
+        "tool.draw-place": 944,
+        "tool.draw-arrow": 816,
+        "tool.draw-set": 760,
+        "tool.draw-scale": 181,
+        "tool.draw-rename": 304,
+        "tool.draw-move": 304,
+        "STOP": 1891
+      },
+      "decisions": 8932,
+      "situations": 959
+    },
+    "rounds131-2": {
+      "accepted": "201a1396cbf06110e25d36be61dfbe956912a615b0c042ce03ab85591ef07a98",
+      "rows": 1614,
+      "families": 42,
+      "lane": "followup",
+      "operations": {
+        "tool.draw-node": 571,
+        "tool.draw-find": 2654,
+        "tool.draw-arrow": 734,
+        "tool.draw-place": 808,
+        "tool.draw-set": 671,
+        "tool.draw-move": 248,
+        "tool.draw-scale": 172,
+        "tool.draw-rename": 219,
+        "STOP": 1614
+      },
+      "decisions": 7691,
+      "situations": 813
+    },
+    "rounds131-3": {
+      "accepted": "0efc1fe337cd7b975b52870c0e4146ad69b85074422efabbee574b75c002fd68",
+      "rows": 1877,
+      "families": 49,
+      "lane": "followup",
+      "operations": {
+        "tool.draw-find": 3089,
+        "tool.draw-place": 938,
+        "tool.draw-node": 672,
+        "tool.draw-arrow": 858,
+        "tool.draw-set": 754,
+        "tool.draw-rename": 277,
+        "tool.draw-scale": 167,
+        "tool.draw-move": 288,
+        "STOP": 1877
+      },
+      "decisions": 8920,
+      "situations": 945
+    },
+    "rounds131-4": {
+      "accepted": "2f1158418b51dd71ca8d96270aa5e02e90fbc10c310da675317092802359d257",
+      "rows": 1691,
+      "families": 44,
+      "lane": "followup",
+      "operations": {
+        "tool.draw-find": 2831,
+        "tool.draw-move": 293,
+        "tool.draw-set": 652,
+        "tool.draw-node": 567,
+        "tool.draw-place": 845,
+        "tool.draw-arrow": 737,
+        "tool.draw-rename": 267,
+        "tool.draw-scale": 169,
+        "STOP": 1691
+      },
+      "decisions": 8052,
+      "situations": 852
+    }
+  },
+  "overlap": "5e02365f19555a8d78f154f27a7f7a03afab19e25017df6bf11254525ddb40c2",
+  "coverage": "a90d350249a59b4f9b1264bc15f69f4c414d73302d93899c6c133ef3be38b747",
+  "excludedParents": [
+    "connections86-places-167",
+    "find39-147828a284449f8e",
+    "find39-2b73e3e9a0043b79",
+    "find39-2d2e54cdc1c67d2c",
+    "find39-30d2b4cef33878b6",
+    "find39-3b6b358f1280a249",
+    "find39-3f456a4d90af5c0c",
+    "find39-426508b20f5301c2",
+    "find39-4a8bf1f6f2b60b56",
+    "find39-52b18064a84d9f12",
+    "find39-664101096652344c",
+    "find39-6a489735fb450708",
+    "find39-6a7c1419bf004472",
+    "find39-8f3299882d3aaad1",
+    "find39-9299991f0b3b0210",
+    "find39-977d2e09cd168185",
+    "find39-a3d210d81efe069d",
+    "find39-a45ea1ac4479065e",
+    "find39-be59ff4ebbe72d40",
+    "find39-c25e6500a02466ba",
+    "find39-c3698af750ce4970",
+    "find39-cea466ecf626ffa5",
+    "find39-dfb35ca676fc6128",
+    "find39-ef782a5dabde0bb6",
+    "find39-f4de9ac77ec80197",
+    "find39-f919edb3617c095c"
+  ],
+  "developmentParents": [
+    "connections86-creative-18",
+    "connections86-creative-19",
+    "connections86-creative-24",
+    "connections86-creative-27",
+    "connections86-creative-33",
+    "connections86-creative-35",
+    "connections86-creative-4",
+    "connections86-creative-41",
+    "connections86-creative-43",
+    "connections86-creative-48",
+    "connections86-creative-52",
+    "connections86-creative-54",
+    "connections86-creative-57",
+    "connections86-creative-58",
+    "connections86-creative-59",
+    "connections86-creative-64",
+    "connections86-creative-67",
+    "connections86-creative-70",
+    "connections86-creative-71",
+    "connections86-creative-73",
+    "connections86-creative-76",
+    "connections86-creative-79",
+    "connections86-creative-8",
+    "connections86-creative-88",
+    "connections86-creative-94",
+    "connections86-creative-99",
+    "connections86-places-100",
+    "connections86-places-112",
+    "connections86-places-114",
+    "connections86-places-120",
+    "connections86-places-121",
+    "connections86-places-122",
+    "connections86-places-133",
+    "connections86-places-136",
+    "connections86-places-140",
+    "connections86-places-142",
+    "connections86-places-146",
+    "connections86-places-151",
+    "connections86-places-161",
+    "connections86-places-168",
+    "connections86-places-173",
+    "connections86-places-175",
+    "connections86-places-179",
+    "connections86-places-180",
+    "connections86-places-183",
+    "connections86-places-196",
+    "connections86-work-205",
+    "connections86-work-207",
+    "connections86-work-209",
+    "connections86-work-212",
+    "connections86-work-213",
+    "connections86-work-222",
+    "connections86-work-225",
+    "connections86-work-236",
+    "connections86-work-240",
+    "connections86-work-242",
+    "connections86-work-244",
+    "connections86-work-251",
+    "connections86-work-253",
+    "connections86-work-256",
+    "connections86-work-257",
+    "connections86-work-258",
+    "connections86-work-260",
+    "connections86-work-265",
+    "connections86-work-272",
+    "connections86-work-289",
+    "connections86-work-292",
+    "connections86-work-295",
+    "connections86-work-297"
+  ],
+  "inheritedTrainingRows": 56848,
+  "priorThemeExposure": {
+    "rows": 7030,
+    "families": 69,
+    "bySource": {
+      "mass38/connections86-0": 451,
+      "mass38/connections86-1": 618,
+      "mass38/connections86-2": 475,
+      "mass38/blend86-connections86-3": 383,
+      "mass38/connections86-4": 478,
+      "mass38/connections86-5": 518,
+      "mass38/renames86-0": 221,
+      "mass38/renames86-1": 301,
+      "mass38/renames86-2": 225,
+      "mass38/blend86-renames86-3": 184,
+      "mass38/renames86-4": 227,
+      "mass38/renames86-5": 245,
+      "mass38/twins88-0": 115,
+      "mass38/blend86-twins88-1": 130,
+      "mass38/twins88-2": 100,
+      "mass38/interleave88-0": 121,
+      "mass38/blend86-interleave88-1": 190,
+      "mass38/interleave88-2": 118,
+      "mass38/interleave88-3": 126,
+      "mass38/interleave88-4": 107,
+      "mass38/interleave88-5": 101,
+      "mass38/contrasts96-0": 303,
+      "mass38/contrasts96-1": 302,
+      "mass38/contrasts96-2": 346,
+      "mass38/contrasts96-3": 276,
+      "mass38/contrasts96-4": 369
+    },
+    "byFamily": {
+      "connections86-creative-19": 92,
+      "connections86-creative-8": 96,
+      "connections86-creative-48": 101,
+      "connections86-creative-43": 98,
+      "connections86-creative-41": 99,
+      "connections86-creative-24": 86,
+      "connections86-creative-35": 105,
+      "connections86-creative-27": 95,
+      "connections86-creative-4": 104,
+      "connections86-creative-18": 107,
+      "connections86-creative-33": 104,
+      "connections86-creative-73": 100,
+      "connections86-creative-99": 94,
+      "connections86-creative-79": 101,
+      "connections86-creative-59": 108,
+      "connections86-creative-57": 101,
+      "connections86-creative-88": 103,
+      "connections86-creative-70": 108,
+      "connections86-creative-67": 105,
+      "connections86-creative-58": 109,
+      "connections86-creative-71": 104,
+      "connections86-creative-64": 93,
+      "connections86-creative-52": 84,
+      "connections86-creative-76": 106,
+      "connections86-creative-54": 100,
+      "connections86-creative-94": 96,
+      "connections86-places-133": 100,
+      "connections86-places-121": 101,
+      "connections86-places-140": 101,
+      "connections86-places-114": 105,
+      "connections86-places-136": 109,
+      "connections86-places-100": 101,
+      "connections86-places-112": 101,
+      "connections86-places-122": 104,
+      "connections86-places-146": 102,
+      "connections86-places-142": 97,
+      "connections86-places-120": 103,
+      "connections86-places-161": 102,
+      "connections86-places-173": 101,
+      "connections86-places-196": 98,
+      "connections86-places-179": 105,
+      "connections86-places-180": 100,
+      "connections86-places-183": 108,
+      "connections86-places-151": 105,
+      "connections86-places-168": 107,
+      "connections86-places-175": 106,
+      "connections86-work-236": 108,
+      "connections86-work-212": 97,
+      "connections86-work-242": 101,
+      "connections86-work-213": 99,
+      "connections86-work-222": 107,
+      "connections86-work-209": 106,
+      "connections86-work-207": 102,
+      "connections86-work-240": 105,
+      "connections86-work-225": 105,
+      "connections86-work-244": 107,
+      "connections86-work-205": 104,
+      "connections86-work-258": 108,
+      "connections86-work-265": 100,
+      "connections86-work-256": 105,
+      "connections86-work-260": 104,
+      "connections86-work-272": 103,
+      "connections86-work-251": 102,
+      "connections86-work-289": 101,
+      "connections86-work-253": 101,
+      "connections86-work-292": 99,
+      "connections86-work-295": 109,
+      "connections86-work-257": 105,
+      "connections86-work-297": 97
+    }
+  },
+  "priorInputs": {
+    "scanned": 250246,
+    "shards": {
+      "trunk59/s1/bound54-exchanges-v1": "c20043ee0629a8ace2021699275a17f2f5d821d0b7083c5264471c085a50f210",
+      "trunk59/s1/bound54-stories35-scene": "093199c0a7a6a1a87a2bb1a25f2c40e6621b9c24b86c9aa3e8b78db43cc03d6c",
+      "trunk59/s1/relabel54-mass38-name39-balanced": "e923cca2b92307806897ce8dabefbbab2362f2188066f6dd907b1248c95fe0bb",
+      "trunk59/s1/bound54-mass38-drawPlans38": "da4c13f38e3f2f2e4f82f10a8dc866fe95e4247ef444a7e299abae39b60cbf8b",
+      "trunk59/s1/mass38-factsPlans38": "bce8ab0dfa6d3d1ba5a24bda35f0e79d5ec46b2979b004165a0be8e22185513f",
+      "conversationPlans38/observeFast": "fe8526552f5901c4eb079f28ef8a8ed9ffb616b9e6cf840b2c1b2f9f5293e97a",
+      "conversationPlans38/infer": "66ab9eeca31034ee4185d4d9a69b1473383f9f30701ede6615ccca2c36dfb04d",
+      "trunk59/s1/relabel54-conversationPlans38-flows": "5fd8b86dfc2f7eb85f8dcf95d04e352132a214c833ee0845c129ee91b8d6f9ae",
+      "conversationPlans38/supplement": "b8714c72ccc8fe882af677a1bcd6ad47cf14a22e0bd2116fd22e3ccb7c1e5c86",
+      "trunk59/s1/bound54-mass38-drawFill39": "a4d3536054b585b7612dc3baa308f0715381f67dfb813cf494c40134f317b486",
+      "relabel54/mass38-drawSchema39": "5a668f6a938ef020dd3e57fd157d5c782387d76d3da2243075ed8f082994d88d",
+      "trunk59/s1/relabel54-mass38-name39-fresh": "716690cec5811dddca321d84c0209db2685e5002e4270a08565f2e6a2208d739",
+      "mass38/pairs39-revision": "9c0173486d1ddb9afa06c6aad51918fe4f542cd3a6a6b9dca5d6061fcbf0bb1a",
+      "trunk59/s1/bound54-mass38-pairs39-00": "0d86071c1cfa21baa0b1a8361f792bb4a560fb2889248192c6a79736b93eb8e2",
+      "trunk59/s1/bound54-mass38-pairs39-01": "e733c9fd9eb5d508758d7d11edb49b38bcc9328b02aef99c391e9971cf3eeb10",
+      "trunk59/s1/bound54-mass38-pairs39-02": "ce2c0e498d6734794b135bcb5c59632aad94e0971d742cd56920fcd9635b6e7b",
+      "trunk59/s1/bound54-mass38-pairs39-03": "31cf87200b41c005533b324b72105d5136914ee32b9adb9cdb4e76df25124b11",
+      "trunk59/s1/bound54-mass38-pairs39-04": "8ab288239a55742208705344b13ec7831b8971b31ef1a78c2c91f10af1844f25",
+      "trunk59/s1/bound54-mass38-pairs39-05": "624c8569320581da3f0cd9f2c9b203233116a448115fed85ce55553733229520",
+      "trunk59/s1/bound54-mass38-pairs39-06": "343cb33eabe597e089cdebc0971f2846be0567943086ddd44787353505df4a3a",
+      "trunk59/s1/bound54-mass38-pairs39-07": "6d58bcc2fef888b43f3b2ded5059d66c55b2d2b402b89a7c8d01727ca4ffbb78",
+      "conversationPlans38/multi": "9343d247753a9050dc2f5ce9c89fe67bad04120a460c9a462b5b7f71db91f030",
+      "conversationPlans38/multiFill": "140d2387f6bc2fa84441c2acf18815cd2bf825ebe23984c110a1e793529ae51a",
+      "conversationPlans38/multiShort": "81f98f45a6d5c1553c396764d1f10ea609e536993f3b7fb47714294dd6f8c53f",
+      "trunk59/s1/conversationPlans38-returns": "fba0d2cd31e7192867efd37ab868ddc8d423c49b8dab6078d989079fbf4c5023",
+      "conversationPlans38/neutral": "c813ec91d8237fcba61fa6b9bcb2c2b1fbf0bc156cc940c55b7d6f08e6eb8703",
+      "conversationPlans38/refusal": "47cba790a7efe28313048de48f7b9c73f0af04c23edc9eff6beeff8263c560c3",
+      "relabel54/mass38-rename39": "e7f56c482e5f2e637fb9a5ecb24adebdc1dc6c959b148557ab9ca4c8406c6736",
+      "interrupted39": "a0a0c9fbd16b733c71944a2b4bf9f90958ff89933f70b77e45ca249dc9ff8f5f",
+      "mass38/order74-refresh-lookup41-plans-0-1-opus-0": "592c1b4a3d4db53e1515e53b4dda1a30646ba537ceddfa830210cf42990ee302",
+      "mass38/order74-refresh-lookup41-plans-0-1-opus-1": "af40bc40bf87dfbc70ef515853e30ac011eec50bbdc99c8601ec29152d6215ed",
+      "mass38/order74-refresh-lookup41-plans-0-1-opus-2": "f7b77c9c71db3998523cd8368c67629a7981dc1bb025d84b27f9f9ef4cba937b",
+      "mass38/order74-refresh-lookup41-compound-0-1-opus-0": "bdcb022f8a14c1688d951ea010ddf29636dbda5ce4157611686c0219a299288d",
+      "mass38/order74-refresh-lookup41-compound-0-1-opus-1": "dac6acef4456478d648be1f10ab70d362168e5573e6ba25d90e6496cc2f7cb06",
+      "mass38/order74-refresh-lookup41-compound-0-1-opus-2": "1436d666f87ffd38abb0f6c2bace6d7bd8b37f662d404de900066912c761ae05",
+      "mass38/order74-refresh-lookup41-relative-0-1-opus-0": "23fc7d0f86833982d2b6357b9b873039a72f35eb6edae3ef344e6c29635f202a",
+      "mass38/order74-refresh-lookup41-relative-0-1-opus-1": "0c3d91b9c6567eb7d55476c4c0cb4fda2ee46e8eb381ec4f10a607a5a3382f77",
+      "mass38/order74-refresh-lookup41-relative-0-1-opus-2": "4fec988c89f9b6bde727c47713535e6715603e815c4f6139f209b93225f0da04",
+      "mass38/order74-refresh-lookup41-controls-0-0": "37aeec1a39ab027fd6abb6aa0776c7870576c225c96704e65cbc23c45f7a4908",
+      "mass38/order74-refresh-lookup41-controls-0-1": "8e5b1aba9ea7acd50db74e18ae22d1d8697daac076a885f89eae5d3929088cec",
+      "mass38/order74-refresh-lookup41-controls-0-2": "dbbd7b99d4d39e96b333733c4d1464aa9ab753bda0c9bfe386c3ff0245b14db7",
+      "mass38/order74-refresh-lookup41-neighbours-0-1-2-3-4-0": "b06a32394280d360be2d2655014e22c04e0e587a8c65ab37289a5ef482e81a1c",
+      "mass38/order74-refresh-lookup41-neighbours-0-1-2-3-4-1": "4269a994f3080177864cdf7afd8b5ac7f5fdfab0341f557ace9a8a1e54ddc969",
+      "mass38/order74-refresh-lookup41-neighbours-0-1-2-3-4-2": "b6fe616eb6a9a4daa3b4b28d0c727a7ca1fb82e40b75fac36a1faa39f08b2b09",
+      "mass38/order74-refresh-lookup41-plans45-opus-0": "a713f7b901049ecc33c582f8f6b26dca1135a96822ea694ec7f94f89b15106f2",
+      "mass38/order74-refresh-lookup41-plans45-opus-1": "94d59fed9bfdc87795e9296a066b358f34baec446bf4cea165eb41c9dd86bb62",
+      "mass38/order74-refresh-lookup41-plans45-opus-2": "dfbbffb410336a0e7b7438fdddb27d068ab1aea158f2c42675af89a4748fcf64",
+      "mass38/order74-refresh-lookup41-compound45-opus-0": "b9da687e00075b06dc34ac6a3c6e13d91ef8175751ea785996e150018bb90ba7",
+      "mass38/order74-refresh-lookup41-compound45-opus-1": "0be18cd7683813b46a59331f951e16c126639ddb42319bf0ec8d129f3b058f54",
+      "mass38/order74-refresh-lookup41-compound45-opus-2": "acc1cb954ec7795f04a103b4914c9a270cbe74edabd931ba6352ac9177053b53",
+      "mass38/order74-refresh-lookup41-relative45-opus-0": "dd91a4760b3cd3bc25354fa0317eff37c7a4c2cb67341e337ef2f2497ad9f903",
+      "mass38/order74-refresh-lookup41-relative45-opus-1": "c64080ef4a45449d6769897d343e8334b77a2e0c0cb5959cd52124ee183a8ab8",
+      "mass38/order74-refresh-lookup41-relative45-opus-2": "363acff74703e60f47709eb980d64f87963c7196f545a70a49d3a135e5636437",
+      "mass38/order74-refresh-lookup41-controls45-opus-0": "b450d6d53cf3d1a54dcc81ab8f6f34853fc379d6584af30b3d13cec85918b052",
+      "mass38/order74-refresh-lookup41-controls45-opus-1": "eae8830b655a407c4e8bfa5fb190945d1713b263d0b20fb5c08ff930d76b3ab3",
+      "mass38/order74-refresh-lookup41-controls45-opus-2": "2516c51371ffb35f556569665fd1389e79a6f5d809f503b0099dc68e809600e7",
+      "mass38/order74-refresh-lookup41-neighbours45-opus-0": "9100aa464689bdf9fea81597d9fce12012f9826d13fc7ac00d3cb4eb18979be9",
+      "mass38/order74-refresh-lookup41-neighbours45-opus-1": "711529a2c129b9981e7c5fe3e183d4d5d606987c413d942da61666f474b97b5b",
+      "mass38/order74-refresh-lookup41-neighbours45-opus-2": "d30d0d2b98ca9b4d31ef0b9716753cba5428fe803be4b1f494388f382e7f7088",
+      "mass38/order74-refresh-lookup41-neighbours45-agent45-0": "6cba0e4ba3ceb028b66905bde605b9259f928c0a153ba048bf7d7ee552b73bf9",
+      "openings86/paired/trunk59-s1-live50-entry": "572bc5d384f9dc1159d941f4b0ea83f7e3d0fbf97f1fe34db517d31e92db01f5",
+      "live50/neutral": "3f97906a55522ddc1aa0949c2a19dae65a7cdbc733c7b24a4a84ebbbcf9c2c5b",
+      "live50/refusal": "89fd2d84fb9fdd791fa4549123e73fdf2d806111c0380c751c932ee7c7f9e5ad",
+      "live50/infer": "eadeca4461ccd1eedef061ea53e051f3483e227d0b058695e30b8dda068b73ce",
+      "openings86/paired/trunk59-a-changed-0": "b6f5f28a58f4b97054a5d8269888b8cbef79686620ede44eca186b3b7f9305df",
+      "openings86/paired/trunk59-a-changed-1": "ebd4ee67711abbd0e70b78ae1b22d074f0aef3f3e590da77324436349c0fc267",
+      "openings86/paired/trunk59-a-changed-2": "b7037de0758a0f66616c1e6095302c4c33c96d5766a1a9d24f4c0bb28bf4ef49",
+      "openings86/paired/trunk59-a-changed-3": "e5dcc44d113d72c329fcf7abb4d5012766f9936be1531ba04453500b2fac63e0",
+      "trunk59/b/changed-0": "710a7072c3988ac395ecd7d848182b975150d6d47b43e9788beb15f12b586277",
+      "mass38/order74-refresh-composition60-opus": "eba78f36fd23317b9db69a35ae9fa41495a72c98c6ceb08364b30199db3216c0",
+      "mass38/order74-refresh-composition60-sol": "e5f56b9393bc714b789b558cdddb1aa548a4816db29bcde67546a10d1de086c8",
+      "mass38/order74-refresh-composition60-sonnet": "868fa7fe04bc476187d60b4008b3d00f92dcde60c1f96e45e041b4ed86931898",
+      "mass38/order74-refresh-composition60-haiku": "5430865b441312291835fa39f211454bd3a0bf49c91f93e50d38ed963b1d6de5",
+      "mass38/order74-refresh-composition60-terra": "404f860e73da5ab6811249316ba80256e9690405fd0c9fc67a8eafb5db6531ee",
+      "mass38/order74-refresh-composition60-luna": "ec8c4ec72636ba701358345009264d02a72167a3a3522833b26e76fb54a424cd",
+      "mass38/order74-A-opus": "e42bdfb398deabb993ff7be1982dd94244b097b333d54ca664086071ea122a57",
+      "mass38/order74-A-sol": "2d11f44fde1766a5df0de4097db4f54a4be5ad741acfc1194e0359e12c458bd1",
+      "mass38/order74-A-sonnet": "cf4f26a01e93450896fdd0796e4b5209d76c1402d3a74621a51637be2527f740",
+      "mass38/order74-A-haiku": "5c86cf0a16139c6fe3cd1b1f181d084a78dc91f7d6b09c302f52480fd761669c",
+      "mass38/order74-A-terra": "470c9fe6976cef791ec2c386d21c7de9c46de673dd91c661a50aa3a2d0a0670a",
+      "mass38/order74-A-luna": "1c8d2731a980945170fb1f4c038c24c897a7f20964fc7347656c829d877a4fa9",
+      "mass38/order74-B-contrast-0": "48a9806dbcd17f5f1520539cd4c268b9f38307d6c95bf44427783f925b08e42d",
+      "mass38/order74-B-contrast-1": "78842144e1b9d620fda0e334ed49f2fb8cfe29d9a6bb29d1f4183e345153d383",
+      "mass38/order74-B-contrast-2": "ce3627172ba7fb4536709e75b4f53af1d5092b36406e32028da0530eb8c2a21c",
+      "mass38/order74-B-contrast-3": "9a5b1e0a82b297e077700ecd0262ccb7399aa9cf9f56625cadf08cc3b6fa9451",
+      "mass38/order74-B-contrast-4": "3727aca15365ae79f569a1c442e3128348e23847ba66b397ac1d7b2ded5c06c9",
+      "mass38/order74-B-contrast-5": "2c360305532db4ec126046452841d3a29a0c7d1cb18234a9bc00d6992c8eac07",
+      "mass38/order74-C-contrast": "d421e55c96d8dd2058d62e8b847343240c725b1934efc989f5c2f216274e0d95",
+      "mass38/order74-D-contrast": "446f42a343eb3d84eb91a17d78f42cb19965112dc932a2051ca3c645db72e791",
+      "mass38/order74-E-contrast": "1d652a8cf23f330ffb8b331cca4ed1580c26865a7c4c453df367daaa67efa051",
+      "mass38/order74-F-contrast": "9186449cc7031b0cf0b3e75cdf154e8b774ab6a31c78354620bbd596efd1d67a",
+      "mass38/order74-G-contrast": "62a31cb730e649e1fdc28024e00b55c2483a83c62639a23cc257cd9d1346d98f",
+      "mass38/order74-H-contrast": "4d13c43752823ecf40928c91e7ab3b2712f6ad33b4b44ac5ee551cf66944cf1e",
+      "mass38/order74-I-contrast": "a27fb20e7b08554b64a3b4b4544cf980b017c661ff72e817d4fd58ee41efb892",
+      "mass38/order74-J-contrast": "89b007c0d6eefb582cbf50ca7a0fb4a7607ca82f9061ea3265356a9d1b920a1e",
+      "mass38/connections86-0": "907e264b42c3151512b4c1a261f15b4fd436f853ac8d5ffd6fd0ce36492886b8",
+      "mass38/connections86-1": "696b26cf4132495d0873c35137495f7c24a2e661972a9b3e5cd1c4a6757fde33",
+      "mass38/connections86-2": "b35f930a3601a747742720b523a9db39c5a47f3ae19c35820135a67a0a7070eb",
+      "mass38/blend86-connections86-3": "54fc33ad63aeca7391d1529b1b74fd8dade3db8bc63da07a77f7a47855bfd7f8",
+      "mass38/connections86-4": "9bd1aa8bee6b115e309354cbfba0742bd7645d82904183fb14df1812fa4b7256",
+      "mass38/connections86-5": "fc7f776e19e313dd5cdb95631ec2e41cc02d38831e5ad95cbed23d016e314aea",
+      "mass38/renames86-0": "7e3a95813642d1ee71965ed7efb002c1770f4a84f0f7a0442d7c631e7922dc7e",
+      "mass38/renames86-1": "c8feecee121b91bd77c2ca102877aebcf13361214044b767a9800c290952646d",
+      "mass38/renames86-2": "c11cdbc599f495897374880b39d35a5ba2bdd38a534d017a2a8f2b841597557b",
+      "mass38/blend86-renames86-3": "d18ee82fb9ed5e1fafd27a9cf93122d98b1398f6399b6a7daf1e1bd901c1a202",
+      "mass38/renames86-4": "a0a1eb194a5fe98c108ca2030da4a1d022b39dc382a931f943fb426f6fca0720",
+      "mass38/renames86-5": "de358852b786ddb70596c49e1ab5b2740ce0650daf2119b9a47cf74d4ebaa066",
+      "mass38/twins88-0": "750cd92b787bcf081cf0adad6d002211ebd032d508be13db0113b665e023f431",
+      "mass38/blend86-twins88-1": "68b3433a2cf40a522c2002a3e349938b35c5f7ec7a7fd5afed38dd9cd545c23b",
+      "mass38/twins88-2": "88a2cbbe86cb5f3ae3264d7deb79a3e3238eb95d724eaf40fe8e6e0a41c84998",
+      "mass38/interleave88-0": "d0a95ecf69aaa10da6065b764c928b028bd45ef77c2c00af6ef0729b879a173d",
+      "mass38/blend86-interleave88-1": "a693720403af3843ac34a25f9a90af3aabce8b79226953a3db75b2d319f89d5e",
+      "mass38/interleave88-2": "6b250001184a6208185e29010f0dc8d7d0e32ea6f572a5ef98f27c80822165db",
+      "mass38/interleave88-3": "84ede6234eab4318247836b8b0c51302628273498c1e648cbb5d12f42d6710b9",
+      "mass38/interleave88-4": "7e1de50a0b73decfd5758cc663d508cd681fea52e9647a86f1208fe889b7aed5",
+      "mass38/interleave88-5": "b2429f35f482bd5949bc8c177928a05ade4539136794acf7d982bc49bf57a12f",
+      "mass38/contrasts96-0": "4f4a6fef4303afc734608610d43e020a587e9e6c80a26d6d20f44ac3ae46efd6",
+      "mass38/contrasts96-1": "741a36bde9312b64b064f66b60292ae53b57c837a920cf61f4b7d1cd1d923408",
+      "mass38/contrasts96-2": "16b994bcf10ba80d8a2254122ceb087e394eacd4adc49d93bd758c48012d6241",
+      "mass38/contrasts96-3": "22d2b4988224b4246496a3e49f1d8b790794d5899f28c433de27344fcc219420",
+      "mass38/contrasts96-4": "3c306bb56c906b47e9b91b0fae7b45491884f07ce3c3f3df1c07592a5204b577",
+      "mass38/paths100-whole-0": "035985988e4dac8af5bd157e2828ea2e3ca3963355e1ebb0b303f6837e8f0f79",
+      "mass38/paths100-whole-1": "7ac73400830062d7b99296615db4661ebf2ca6363a3869b6e05d53404d06a64f",
+      "mass38/paths100-whole-2": "64353903d8d3bc4757630ef4401cfc3c4f56ca6aa6b03a9b244df997b0c78afe",
+      "mass38/paths100-whole-3": "dc8c9b4df4225f03440a2f7fde1f80e7f73ae4955815f6da869ce2e972e70e29",
+      "mass38/paths100-whole-4": "d255934755666a98fdc4d4d786165de4da5dfee84e36e0b962d4de099aac87e8",
+      "mass38/paths100-pieces-0": "58f697eeb8eacf049fb584102fbf515104d688c3c991ce84a12d542ac75faf0d",
+      "mass38/paths100-pieces-1": "531ee7e29974394c2a89fb1849d24f19f5b636b2c3af0fa52a0f30767dd26b8f",
+      "mass38/paths100-pieces-2": "4729860735ee48035fda8d3afa8a533d63dc08edfec812661314671a085f71e7",
+      "mass38/paths100-pieces-3": "8eb94c8f90bb46016fe7efc374614a43da52bf1331e198b2fdb35a1aa878f4bc",
+      "mass38/paths100-pieces-4": "6aa6d8a9ab4c5fdfadc6f79bcb34027ac94908c2928de219b3bd5d8d5381b69c",
+      "mass38/sketch127-0": "570cfcbc47d0f25371f55fe987d55c5ea4d5a60842128bdc53e6db92a6adfc9b",
+      "mass38/sketch127-1": "1681b3612f0cc7ab54d4c9cc08439e8a1fceec6a8e29fb8c9a67e560bccce8e2",
+      "mass38/sketch127-2": "d5041029059071084bd6612bb913a64dd2ec841fcb3e18053d1852a255786bfc",
+      "mass38/sketch127-3": "beeb74819df5753e3bdfcc8227fb0cba8872885dc587dab95db593f10499a76e",
+      "mass38/sketch127-4": "a6d46e2513cb32563c96c11a17a02f623a8db96ac1a4a38946c306dfa54a535c",
+      "trunk59/s1/conversationPlans38-knowledge": "12745621cb2a0fb1bd1c98280beff2feb2976e110ac9b9248fce12fab90dda5e"
+    },
+    "expectedOpenings": 4616,
+    "matchedOpenings": 4616,
+    "heldInputs": []
+  },
+  "lexicalOverlap": {
+    "distinct": 14,
+    "train": 32,
+    "development": 23,
+    "trainToDevelopment": {
+      "followup-followup": 14
+    }
+  },
+  "sources": {
+    "mass38/rounds131-0": {
+      "rows": 1751,
+      "trace": "b5802db14ca1ac2dc4a5c836afcbe469159f73b4d2dfa03984ad8b5de5104fae",
+      "accepted": "a8824bfb506e0d4114ed953a143f6ff9f15a7889abf5128e6c2a568309afac8e",
+      "packed": "ddcfcdede97fbb70b92932a8e9762eb0983e69b2b6d8055d54600c6036ce0b72",
+      "overlap": "a9b02cf9e8e9249d9f3890deeaf3e45f87a2d253ed14aad8723ae1fee899fc32",
+      "metadata": "fccda9a05384b7bc13618365bc7c261ad773eeebde5fdff61b3b60d1ace140c8",
+      "encoder": "46059f34b17ce04587072adb5782ca1b193671ed09981a05b7075e5920fb2a47",
+      "writer": "rounds131",
+      "zone": "rounds131"
+    },
+    "mass38/rounds131-1": {
+      "rows": 1891,
+      "trace": "67c41d50ad6f963a932a87441f9d4d2e25dac4aa32108ddf5d55a2f09c5ec199",
+      "accepted": "c44e1839ddaaf0e259d93a3659dd29d2579826bc8aaf4eff8b02c849ae59ede2",
+      "packed": "80bcdb5c034c3c6b7aa383b09e30ba895e72120b444978f6ed5ce03872676fec",
+      "overlap": "adcda98b2a71541bd1e86715fb9d94ac5d7e5036ad581c1afd9d75e1b16bf049",
+      "metadata": "22ed997530dc746ffeab841a400223f25eaff97d6beff834a7c0f6eac240faf3",
+      "encoder": "46059f34b17ce04587072adb5782ca1b193671ed09981a05b7075e5920fb2a47",
+      "writer": "rounds131",
+      "zone": "rounds131"
+    },
+    "mass38/rounds131-2": {
+      "rows": 1614,
+      "trace": "c8da8498400583346a8aa7dc51b0e2c305bf9736bf67a8dfa93249e048e8857c",
+      "accepted": "201a1396cbf06110e25d36be61dfbe956912a615b0c042ce03ab85591ef07a98",
+      "packed": "61b0ff766bec296257c25061e4789579b94d732b21188fd941224cd0e9e71d33",
+      "overlap": "42ab63c0e5d832ef0c8faf2b027b3af3525fa2dbdda9b698be92f0b7d6a30df0",
+      "metadata": "e3faecb4a88648d281196d694139a2c52dd804f6c5a11271a915cfc7ad88ee06",
+      "encoder": "46059f34b17ce04587072adb5782ca1b193671ed09981a05b7075e5920fb2a47",
+      "writer": "rounds131",
+      "zone": "rounds131"
+    },
+    "mass38/rounds131-3": {
+      "rows": 1877,
+      "trace": "9a34bf5c8604e2315e5aaafe1d54d59764b687db21265c16111230acb94c9b1a",
+      "accepted": "0efc1fe337cd7b975b52870c0e4146ad69b85074422efabbee574b75c002fd68",
+      "packed": "62798b2d673cb0f7c526566927567d8f2b7e7f66b29d9e50148b5c9c92b30f0d",
+      "overlap": "f5ff9d09c06b92c19fda8a6e0136ecf8bb60046c06d4767edad1927407396da8",
+      "metadata": "bf17aff02bbdb7aedb52fea646b0baf936c546191c54426d24ace88bfeacb596",
+      "encoder": "46059f34b17ce04587072adb5782ca1b193671ed09981a05b7075e5920fb2a47",
+      "writer": "rounds131",
+      "zone": "rounds131"
+    },
+    "mass38/rounds131-4": {
+      "rows": 1691,
+      "trace": "4a5213f6343a26fc342d5a151d9e75a8bea007f4080909a4e119f5b1e59bdcce",
+      "accepted": "2f1158418b51dd71ca8d96270aa5e02e90fbc10c310da675317092802359d257",
+      "packed": "d424425a8f52cf913d0ca16236bbb802eff3e9ab5f77353c1e1a8464da2a53f9",
+      "overlap": "0199caf751df9ea87ade8ea2befef2c1064a21eda9ef9fdd18d35152d74a4433",
+      "metadata": "4d58cc248ff96513420fce9761e456dca236423560c373a501b287bb4e29c20a",
+      "encoder": "46059f34b17ce04587072adb5782ca1b193671ed09981a05b7075e5920fb2a47",
+      "writer": "rounds131",
+      "zone": "rounds131"
+    }
+  },
+  "proofs": {
+    "mass38/rounds131-0": "cd4821a630b6f8c52b3f54a9450f57dc74781503cfa4b88ac5ac905e1f5b6835",
+    "mass38/rounds131-1": "5b5994d90f240f2736ee88f9449b998c365334a4f6cce25b282e84ab2475fe1f",
+    "mass38/rounds131-2": "cbd62de868ac17f7ca82dbf7dfa5529d8791d54f9ece7d514340271bb9f6430f",
+    "mass38/rounds131-3": "1d87a922e2db061eb4e4bcd9d260576b7f82e66bdb9d45a0adf6dbc7d6b219bd",
+    "mass38/rounds131-4": "903543f312e18a6da543da3963fc91c3fc490a43a7ad0a48395d5fc9f0693f48"
+  },
+  "operations": {
+    "STOP": 8824,
+    "tool.draw-arrow": 3938,
+    "tool.draw-find": 14532,
+    "tool.draw-move": 1406,
+    "tool.draw-node": 3082,
+    "tool.draw-place": 4409,
+    "tool.draw-rename": 1321,
+    "tool.draw-scale": 854,
+    "tool.draw-set": 3561
+  },
+  "families": {
+    "connections86-creative-0": {
+      "followup": 33
+    },
+    "connections86-creative-1": {
+      "followup": 40
+    },
+    "connections86-creative-10": {
+      "followup": 32
+    },
+    "connections86-creative-11": {
+      "followup": 39
+    },
+    "connections86-creative-12": {
+      "followup": 39
+    },
+    "connections86-creative-13": {
+      "followup": 38
+    },
+    "connections86-creative-14": {
+      "followup": 38
+    },
+    "connections86-creative-15": {
+      "followup": 40
+    },
+    "connections86-creative-16": {
+      "followup": 36
+    },
+    "connections86-creative-17": {
+      "followup": 34
+    },
+    "connections86-creative-2": {
+      "followup": 40
+    },
+    "connections86-creative-20": {
+      "followup": 40
+    },
+    "connections86-creative-21": {
+      "followup": 38
+    },
+    "connections86-creative-22": {
+      "followup": 38
+    },
+    "connections86-creative-23": {
+      "followup": 31
+    },
+    "connections86-creative-25": {
+      "followup": 38
+    },
+    "connections86-creative-26": {
+      "followup": 36
+    },
+    "connections86-creative-28": {
+      "followup": 36
+    },
+    "connections86-creative-29": {
+      "followup": 38
+    },
+    "connections86-creative-3": {
+      "followup": 38
+    },
+    "connections86-creative-30": {
+      "followup": 38
+    },
+    "connections86-creative-31": {
+      "followup": 40
+    },
+    "connections86-creative-32": {
+      "followup": 31
+    },
+    "connections86-creative-34": {
+      "followup": 40
+    },
+    "connections86-creative-36": {
+      "followup": 30
+    },
+    "connections86-creative-37": {
+      "followup": 38
+    },
+    "connections86-creative-38": {
+      "followup": 37
+    },
+    "connections86-creative-39": {
+      "followup": 40
+    },
+    "connections86-creative-40": {
+      "followup": 38
+    },
+    "connections86-creative-42": {
+      "followup": 38
+    },
+    "connections86-creative-44": {
+      "followup": 40
+    },
+    "connections86-creative-45": {
+      "followup": 34
+    },
+    "connections86-creative-46": {
+      "followup": 38
+    },
+    "connections86-creative-47": {
+      "followup": 42
+    },
+    "connections86-creative-49": {
+      "followup": 38
+    },
+    "connections86-creative-5": {
+      "followup": 38
+    },
+    "connections86-creative-50": {
+      "followup": 39
+    },
+    "connections86-creative-51": {
+      "followup": 24
+    },
+    "connections86-creative-53": {
+      "followup": 40
+    },
+    "connections86-creative-55": {
+      "followup": 39
+    },
+    "connections86-creative-56": {
+      "followup": 40
+    },
+    "connections86-creative-6": {
+      "followup": 40
+    },
+    "connections86-creative-60": {
+      "followup": 38
+    },
+    "connections86-creative-61": {
+      "followup": 38
+    },
+    "connections86-creative-62": {
+      "followup": 36
+    },
+    "connections86-creative-63": {
+      "followup": 35
+    },
+    "connections86-creative-65": {
+      "followup": 42
+    },
+    "connections86-creative-66": {
+      "followup": 38
+    },
+    "connections86-creative-68": {
+      "followup": 40
+    },
+    "connections86-creative-69": {
+      "followup": 40
+    },
+    "connections86-creative-7": {
+      "followup": 37
+    },
+    "connections86-creative-72": {
+      "followup": 40
+    },
+    "connections86-creative-74": {
+      "followup": 40
+    },
+    "connections86-creative-75": {
+      "followup": 40
+    },
+    "connections86-creative-77": {
+      "followup": 41
+    },
+    "connections86-creative-78": {
+      "followup": 38
+    },
+    "connections86-creative-80": {
+      "followup": 38
+    },
+    "connections86-creative-81": {
+      "followup": 40
+    },
+    "connections86-creative-82": {
+      "followup": 38
+    },
+    "connections86-creative-83": {
+      "followup": 40
+    },
+    "connections86-creative-84": {
+      "followup": 38
+    },
+    "connections86-creative-85": {
+      "followup": 38
+    },
+    "connections86-creative-86": {
+      "followup": 40
+    },
+    "connections86-creative-87": {
+      "followup": 38
+    },
+    "connections86-creative-89": {
+      "followup": 38
+    },
+    "connections86-creative-9": {
+      "followup": 38
+    },
+    "connections86-creative-90": {
+      "followup": 38
+    },
+    "connections86-creative-91": {
+      "followup": 38
+    },
+    "connections86-creative-92": {
+      "followup": 42
+    },
+    "connections86-creative-93": {
+      "followup": 36
+    },
+    "connections86-creative-95": {
+      "followup": 42
+    },
+    "connections86-creative-96": {
+      "followup": 38
+    },
+    "connections86-creative-97": {
+      "followup": 38
+    },
+    "connections86-creative-98": {
+      "followup": 37
+    },
+    "connections86-places-101": {
+      "followup": 40
+    },
+    "connections86-places-102": {
+      "followup": 40
+    },
+    "connections86-places-103": {
+      "followup": 40
+    },
+    "connections86-places-104": {
+      "followup": 38
+    },
+    "connections86-places-105": {
+      "followup": 40
+    },
+    "connections86-places-106": {
+      "followup": 38
+    },
+    "connections86-places-107": {
+      "followup": 38
+    },
+    "connections86-places-108": {
+      "followup": 40
+    },
+    "connections86-places-109": {
+      "followup": 35
+    },
+    "connections86-places-110": {
+      "followup": 42
+    },
+    "connections86-places-111": {
+      "followup": 40
+    },
+    "connections86-places-113": {
+      "followup": 38
+    },
+    "connections86-places-115": {
+      "followup": 39
+    },
+    "connections86-places-116": {
+      "followup": 42
+    },
+    "connections86-places-117": {
+      "followup": 36
+    },
+    "connections86-places-118": {
+      "followup": 42
+    },
+    "connections86-places-119": {
+      "followup": 37
+    },
+    "connections86-places-123": {
+      "followup": 40
+    },
+    "connections86-places-124": {
+      "followup": 40
+    },
+    "connections86-places-125": {
+      "followup": 40
+    },
+    "connections86-places-126": {
+      "followup": 36
+    },
+    "connections86-places-127": {
+      "followup": 40
+    },
+    "connections86-places-128": {
+      "followup": 40
+    },
+    "connections86-places-129": {
+      "followup": 38
+    },
+    "connections86-places-130": {
+      "followup": 38
+    },
+    "connections86-places-131": {
+      "followup": 37
+    },
+    "connections86-places-132": {
+      "followup": 40
+    },
+    "connections86-places-134": {
+      "followup": 38
+    },
+    "connections86-places-135": {
+      "followup": 39
+    },
+    "connections86-places-137": {
+      "followup": 40
+    },
+    "connections86-places-138": {
+      "followup": 42
+    },
+    "connections86-places-139": {
+      "followup": 32
+    },
+    "connections86-places-141": {
+      "followup": 36
+    },
+    "connections86-places-143": {
+      "followup": 38
+    },
+    "connections86-places-144": {
+      "followup": 36
+    },
+    "connections86-places-145": {
+      "followup": 35
+    },
+    "connections86-places-147": {
+      "followup": 40
+    },
+    "connections86-places-148": {
+      "followup": 34
+    },
+    "connections86-places-149": {
+      "followup": 40
+    },
+    "connections86-places-150": {
+      "followup": 38
+    },
+    "connections86-places-152": {
+      "followup": 39
+    },
+    "connections86-places-153": {
+      "followup": 40
+    },
+    "connections86-places-154": {
+      "followup": 38
+    },
+    "connections86-places-155": {
+      "followup": 40
+    },
+    "connections86-places-156": {
+      "followup": 40
+    },
+    "connections86-places-157": {
+      "followup": 35
+    },
+    "connections86-places-158": {
+      "followup": 38
+    },
+    "connections86-places-159": {
+      "followup": 36
+    },
+    "connections86-places-160": {
+      "followup": 35
+    },
+    "connections86-places-162": {
+      "followup": 40
+    },
+    "connections86-places-163": {
+      "followup": 36
+    },
+    "connections86-places-164": {
+      "followup": 38
+    },
+    "connections86-places-165": {
+      "followup": 38
+    },
+    "connections86-places-166": {
+      "followup": 39
+    },
+    "connections86-places-169": {
+      "followup": 38
+    },
+    "connections86-places-170": {
+      "followup": 38
+    },
+    "connections86-places-171": {
+      "followup": 35
+    },
+    "connections86-places-172": {
+      "followup": 34
+    },
+    "connections86-places-174": {
+      "followup": 39
+    },
+    "connections86-places-176": {
+      "followup": 31
+    },
+    "connections86-places-177": {
+      "followup": 35
+    },
+    "connections86-places-178": {
+      "followup": 37
+    },
+    "connections86-places-181": {
+      "followup": 42
+    },
+    "connections86-places-182": {
+      "followup": 39
+    },
+    "connections86-places-184": {
+      "followup": 25
+    },
+    "connections86-places-185": {
+      "followup": 40
+    },
+    "connections86-places-186": {
+      "followup": 40
+    },
+    "connections86-places-187": {
+      "followup": 39
+    },
+    "connections86-places-188": {
+      "followup": 40
+    },
+    "connections86-places-189": {
+      "followup": 38
+    },
+    "connections86-places-190": {
+      "followup": 40
+    },
+    "connections86-places-191": {
+      "followup": 34
+    },
+    "connections86-places-192": {
+      "followup": 38
+    },
+    "connections86-places-193": {
+      "followup": 38
+    },
+    "connections86-places-194": {
+      "followup": 39
+    },
+    "connections86-places-195": {
+      "followup": 38
+    },
+    "connections86-places-197": {
+      "followup": 39
+    },
+    "connections86-places-198": {
+      "followup": 40
+    },
+    "connections86-places-199": {
+      "followup": 40
+    },
+    "connections86-work-200": {
+      "followup": 38
+    },
+    "connections86-work-201": {
+      "followup": 38
+    },
+    "connections86-work-202": {
+      "followup": 42
+    },
+    "connections86-work-203": {
+      "followup": 38
+    },
+    "connections86-work-204": {
+      "followup": 38
+    },
+    "connections86-work-206": {
+      "followup": 40
+    },
+    "connections86-work-208": {
+      "followup": 40
+    },
+    "connections86-work-210": {
+      "followup": 39
+    },
+    "connections86-work-211": {
+      "followup": 40
+    },
+    "connections86-work-214": {
+      "followup": 38
+    },
+    "connections86-work-215": {
+      "followup": 36
+    },
+    "connections86-work-216": {
+      "followup": 40
+    },
+    "connections86-work-217": {
+      "followup": 38
+    },
+    "connections86-work-218": {
+      "followup": 40
+    },
+    "connections86-work-219": {
+      "followup": 40
+    },
+    "connections86-work-220": {
+      "followup": 38
+    },
+    "connections86-work-221": {
+      "followup": 38
+    },
+    "connections86-work-223": {
+      "followup": 38
+    },
+    "connections86-work-224": {
+      "followup": 38
+    },
+    "connections86-work-226": {
+      "followup": 38
+    },
+    "connections86-work-227": {
+      "followup": 42
+    },
+    "connections86-work-228": {
+      "followup": 40
+    },
+    "connections86-work-229": {
+      "followup": 38
+    },
+    "connections86-work-230": {
+      "followup": 41
+    },
+    "connections86-work-231": {
+      "followup": 38
+    },
+    "connections86-work-232": {
+      "followup": 42
+    },
+    "connections86-work-233": {
+      "followup": 42
+    },
+    "connections86-work-234": {
+      "followup": 40
+    },
+    "connections86-work-235": {
+      "followup": 40
+    },
+    "connections86-work-237": {
+      "followup": 39
+    },
+    "connections86-work-238": {
+      "followup": 39
+    },
+    "connections86-work-239": {
+      "followup": 40
+    },
+    "connections86-work-241": {
+      "followup": 40
+    },
+    "connections86-work-243": {
+      "followup": 40
+    },
+    "connections86-work-245": {
+      "followup": 40
+    },
+    "connections86-work-246": {
+      "followup": 39
+    },
+    "connections86-work-247": {
+      "followup": 36
+    },
+    "connections86-work-248": {
+      "followup": 35
+    },
+    "connections86-work-249": {
+      "followup": 38
+    },
+    "connections86-work-250": {
+      "followup": 38
+    },
+    "connections86-work-252": {
+      "followup": 35
+    },
+    "connections86-work-254": {
+      "followup": 38
+    },
+    "connections86-work-255": {
+      "followup": 38
+    },
+    "connections86-work-259": {
+      "followup": 38
+    },
+    "connections86-work-261": {
+      "followup": 36
+    },
+    "connections86-work-262": {
+      "followup": 38
+    },
+    "connections86-work-263": {
+      "followup": 42
+    },
+    "connections86-work-264": {
+      "followup": 40
+    },
+    "connections86-work-266": {
+      "followup": 42
+    },
+    "connections86-work-267": {
+      "followup": 38
+    },
+    "connections86-work-268": {
+      "followup": 42
+    },
+    "connections86-work-269": {
+      "followup": 40
+    },
+    "connections86-work-270": {
+      "followup": 39
+    },
+    "connections86-work-271": {
+      "followup": 40
+    },
+    "connections86-work-273": {
+      "followup": 42
+    },
+    "connections86-work-274": {
+      "followup": 39
+    },
+    "connections86-work-275": {
+      "followup": 38
+    },
+    "connections86-work-276": {
+      "followup": 38
+    },
+    "connections86-work-277": {
+      "followup": 40
+    },
+    "connections86-work-278": {
+      "followup": 38
+    },
+    "connections86-work-279": {
+      "followup": 40
+    },
+    "connections86-work-280": {
+      "followup": 42
+    },
+    "connections86-work-281": {
+      "followup": 40
+    },
+    "connections86-work-282": {
+      "followup": 38
+    },
+    "connections86-work-283": {
+      "followup": 36
+    },
+    "connections86-work-284": {
+      "followup": 40
+    },
+    "connections86-work-285": {
+      "followup": 37
+    },
+    "connections86-work-286": {
+      "followup": 42
+    },
+    "connections86-work-287": {
+      "followup": 38
+    },
+    "connections86-work-288": {
+      "followup": 40
+    },
+    "connections86-work-290": {
+      "followup": 42
+    },
+    "connections86-work-291": {
+      "followup": 38
+    },
+    "connections86-work-293": {
+      "followup": 37
+    },
+    "connections86-work-294": {
+      "followup": 40
+    },
+    "connections86-work-296": {
+      "followup": 40
+    },
+    "connections86-work-298": {
+      "followup": 39
+    },
+    "connections86-work-299": {
+      "followup": 40
+    }
+  },
+  "summary": {
+    "attempts": 6000,
+    "verified": 5783,
+    "verifiedBoth": 5694,
+    "retained": 4449,
+    "retainedBoth": 4375,
+    "situations": 4449,
+    "families": 230,
+    "turns": 8824,
+    "decisions": 41927,
+    "withHistory": 8824,
+    "operations": {
+      "STOP": 8824,
+      "tool.draw-arrow": 3938,
+      "tool.draw-find": 14532,
+      "tool.draw-move": 1406,
+      "tool.draw-node": 3082,
+      "tool.draw-place": 4409,
+      "tool.draw-rename": 1321,
+      "tool.draw-scale": 854,
+      "tool.draw-set": 3561
+    },
+    "writers": {
+      "claude-haiku-5-5": 2816,
+      "claude-opus-5-5": 2894,
+      "claude-sonnet-5-5": 3114
+    }
+  },
+  "rows": 8824,
+  "decisions": 41927,
+  "references": {
+    "tool.draw-find.query/request": 14532,
+    "tool.draw-place.target/world": 2242,
+    "tool.draw-place.relation/public": 4409,
+    "tool.draw-place.anchor/world": 4409,
+    "tool.draw-arrow.from/world": 2632,
+    "tool.draw-arrow.to/world": 2604,
+    "tool.draw-set.target/world": 2841,
+    "tool.draw-set.property/public": 3561,
+    "tool.draw-set.value/request": 3561,
+    "tool.draw-rename.target/world": 1321,
+    "tool.draw-rename.name/request": 1321,
+    "tool.draw-move.target/world": 1406,
+    "tool.draw-move.position/public": 1406,
+    "tool.draw-node.name/request": 3082,
+    "tool.draw-place.target/execution": 2167,
+    "tool.draw-arrow.to/execution": 1334,
+    "tool.draw-arrow.from/execution": 1306,
+    "tool.draw-scale.target/world": 699,
+    "tool.draw-scale.direction/public": 854,
+    "tool.draw-set.target/execution": 720,
+    "tool.draw-scale.target/execution": 155
+  }
+}
