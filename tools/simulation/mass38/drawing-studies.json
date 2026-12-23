@@ -98,5 +98,21 @@
   "orientation119": {
     "control": "repair112",
     "kind": "history"
+  },
+  "refragment121": {
+    "control": "paths100",
+    "kind": "contrast"
+  },
+  "sketch127": {
+    "control": "paths100",
+    "kind": "contrast"
+  },
+  "rounds131": {
+    "control": "sketch127",
+    "kind": "contrast"
+  },
+  "contrast138": {
+    "control": "repair112",
+    "kind": "contrast"
   }
 }

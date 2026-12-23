@@ -5,6 +5,30 @@
   "pins": "common/training/sources.json",
   "base": "sop-llm-dataset/datasets/common/assistant/editor-circuits-v1",
   "simulation": {
+    "refragment121": {
+      "unit": "Keep whole conversations in their paths100 training folds.",
+      "train": "Replay projected connected fragments from the frozen drawing schedule on the state committed by the real editor. Retain only verified next effects.",
+      "development": "Open drawing checks only. Keep original family exclusions, lexical conflicts and prior exposure reports.",
+      "sealed": "Independent reviewer only."
+    },
+    "sketch127": {
+      "unit": "Assign verified empty-board graphs by the existing theme fold before writing. Keep all prior exposures visible.",
+      "train": "Add complete graph openings from the training fold, each written once and executed against the original scene. Preserve the paths100 schedule.",
+      "development": "Open drawing checks only. Keep original family exclusions, lexical conflicts and prior exposure reports.",
+      "sealed": "Independent reviewer only."
+    },
+    "rounds131": {
+      "unit": "Keep the opening and both follow-ups under their original theme, including the earlier exposures.",
+      "train": "Add committed replies and their follow-up actions on the real drawing, with full conversation context. A failed second action does not invalidate a verified first action.",
+      "development": "Open drawing checks only. Keep original family exclusions, lexical conflicts and prior exposure reports.",
+      "sealed": "Independent reviewer only."
+    },
+    "contrast138": {
+      "unit": "Before authoring, keep each command and its corresponding remark on separate drawings in the same original theme fold.",
+      "train": "Train on verified command and remark effects from training families. Preserve partial or failed author receipts and report pair survival independently.",
+      "development": "Open drawing checks only. Keep original family exclusions, lexical conflicts and prior exposure reports.",
+      "sealed": "Independent reviewer only."
+    },
     "orientation119": {
       "unit": "Use the complete repair112 schedule and family allocations. Do not add any examples.",
       "train": "In rectangle108 arrows only, normalize the two adjacent lookups to source then destination. Preserve IDs, direction, effects, response, focus, history, original minibatches and their weights. Keep every other trigger and role unchanged.",

@@ -2,7 +2,7 @@
 The schedule pins the approved predecessor, full menu and training rows. The cumulative runs inherit the learned argument prefix and refit the score slots on the joint weights.
 ## parameters
 ```json
-{"profile":{"type":"path"},"project":{"type":"path"},"stage":{"type":"enum:base77|reading77|order74|segments81|intents85|opening86|blend86|endpoints91|units91|targets94|pairs96|position98|whole99|clauses99|paths100|combined100|long102|roles103|lexical104|suffix105|count104|rectangle108|stack108|repair112|graphs112|relation107|match110|refer116|agree116|outcomes118|paths118|orientation119"}}
+{"profile":{"type":"path"},"project":{"type":"path"},"stage":{"type":"enum:base77|reading77|order74|segments81|intents85|opening86|blend86|endpoints91|units91|targets94|pairs96|position98|whole99|clauses99|paths100|combined100|long102|roles103|lexical104|suffix105|count104|rectangle108|stack108|repair112|graphs112|relation107|match110|refer116|agree116|outcomes118|paths118|orientation119|refragment121|sketch127|rounds131|contrast138"}}
 ```
 ## command
 ```bash
