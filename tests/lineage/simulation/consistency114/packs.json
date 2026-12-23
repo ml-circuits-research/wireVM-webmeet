@@ -1,0 +1,144 @@
+{
+  "stage": "consistency114",
+  "control": "217927c4f22ba67781259da372d7c3aa8d3da9a558811240bd052d5d6e1afc08",
+  "input": "3d1a65e6c53ae2f62d1961d1aee292a8284a85f7e67cb57279c875a0246d5d14",
+  "exclusions": "765084c70ef0c084e18559aae89dc6d657cebcb76ac580774f8447af039b71b1",
+  "reader": {
+    "model": "23342f01014c631b3e9fc6275711ea44344f70e47f6b5e6bf7aa76facdc66f1c",
+    "bundle": "0ebcc5f74057f06b59b13b179a419dd2e52aab478b070652a4f1ce0e428cd93e"
+  },
+  "menu": "dcf9aa0f163d46946437f9138a52f52a9597503284c7c88c41b9e48401b79ec6",
+  "trainingOnly": true,
+  "policyInference": false,
+  "originalRows": 233128,
+  "counts": {
+    "slots": 20768,
+    "complete": 20768,
+    "shared": 3395,
+    "bareOnly": 0,
+    "fullOnly": 197030,
+    "pairs": 1014412,
+    "paired": 5811,
+    "decisions": 17958,
+    "negative": 188,
+    "original": 9144,
+    "unpaired": 3333,
+    "negativeOriginal": 368,
+    "positive": 5623
+  },
+  "cells": {
+    "edit/V0/control-no-assigned-aside": 2235,
+    "remark/O1/paired": 92,
+    "edit/V1/paired": 3485,
+    "edit/O1/paired": 2138,
+    "edit/O0/control-no-assigned-aside": 740,
+    "remark/V0/control-no-assigned-aside": 87,
+    "remark/V1/paired": 96,
+    "edit/V1/control-anchors": 42,
+    "remark/O0/control-no-assigned-aside": 89,
+    "edit/O1/control-anchors": 8,
+    "edit/V1/control-repeated-body": 37,
+    "edit/O1/control-missing-delimiter": 22,
+    "edit/V1/control-missing-delimiter": 35,
+    "edit/O1/control-overlap": 4,
+    "edit/V1/control-overlap": 17,
+    "remark/V1/control-anchors": 2,
+    "edit/O1/control-repeated-body": 13,
+    "remark/O1/control-missing-delimiter": 2
+  },
+  "sources": {
+    "mass38/rectangle108-0": {
+      "proof": "df71aa5fec2deec50e7379d7c3206df6041dfc22f7f50000a13e3f5a33c09919",
+      "counts": {
+        "slots": 4033,
+        "complete": 4033,
+        "shared": 663,
+        "bareOnly": 0,
+        "fullOnly": 38870,
+        "pairs": 197271,
+        "paired": 1128,
+        "decisions": 3480,
+        "negative": 36,
+        "original": 1794,
+        "unpaired": 666,
+        "negativeOriginal": 68,
+        "positive": 1092
+      }
+    },
+    "mass38/rectangle108-1": {
+      "proof": "31686f635d494b6f00829eea601e27dcc69d049469ae010c67bfb773b55e2815",
+      "counts": {
+        "slots": 4403,
+        "complete": 4403,
+        "shared": 715,
+        "bareOnly": 0,
+        "fullOnly": 42297,
+        "pairs": 214922,
+        "paired": 1232,
+        "decisions": 3822,
+        "negative": 36,
+        "original": 1978,
+        "unpaired": 746,
+        "negativeOriginal": 75,
+        "positive": 1196
+      }
+    },
+    "mass38/rectangle108-2": {
+      "proof": "71ea6f5bc23294c474ff8fc0d5912a2814e193c5918ccc5487bf9a0da634eba2",
+      "counts": {
+        "slots": 3823,
+        "complete": 3823,
+        "shared": 605,
+        "bareOnly": 0,
+        "fullOnly": 34626,
+        "pairs": 187272,
+        "paired": 1070,
+        "decisions": 3303,
+        "negative": 37,
+        "original": 1672,
+        "unpaired": 602,
+        "negativeOriginal": 69,
+        "positive": 1033
+      }
+    },
+    "mass38/rectangle108-3": {
+      "proof": "d2ee097b9861b9a55eeec2c3645d166a4895b7039ce58efe2d7b8848ef091151",
+      "counts": {
+        "slots": 4451,
+        "complete": 4451,
+        "shared": 731,
+        "bareOnly": 0,
+        "fullOnly": 42115,
+        "pairs": 216801,
+        "paired": 1248,
+        "decisions": 3848,
+        "negative": 48,
+        "original": 1945,
+        "unpaired": 697,
+        "negativeOriginal": 87,
+        "positive": 1200
+      }
+    },
+    "mass38/rectangle108-4": {
+      "proof": "e330b9793254a5946b48d8e2735a2ec72bc13a1a5f8678e1640d82dafbc2d748",
+      "counts": {
+        "slots": 4058,
+        "complete": 4058,
+        "shared": 681,
+        "bareOnly": 0,
+        "fullOnly": 39122,
+        "pairs": 198146,
+        "paired": 1133,
+        "decisions": 3505,
+        "negative": 31,
+        "original": 1755,
+        "unpaired": 622,
+        "negativeOriginal": 69,
+        "positive": 1102
+      }
+    }
+  },
+  "files": {
+    "index-output.jsonl.gz": "d0258a8b961564d058cbca8252078c3925d4b661303423b0b8afc0745ca9ed23"
+  }
+}

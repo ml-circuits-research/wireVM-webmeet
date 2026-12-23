@@ -1,0 +1,58 @@
+./runs/consistency114/a 13cf53927dd26145662fdac4bd39f8f815fa82b11afc5ecacab56561e5e45cc4 {'slots': 20768, 'complete': 20768, 'shared': 3395, 'bareOnly': 0, 'fullOnly': 197030, 'pairs': 1014412, 'paired': 5811, 'decisions': 17958, 'negative': 188, 'original': 9144, 'unpaired': 3333, 'negativeOriginal': 368, 'positive': 5623} Counter({'edit/V1/paired': 3485, 'edit/V0/control-no-assigned-aside': 2235, 'edit/O1/paired': 2138, 'edit/O0/control-no-assigned-aside': 740, 'remark/V1/paired': 96, 'remark/O1/paired': 92, 'remark/O0/control-no-assigned-aside': 89, 'remark/V0/control-no-assigned-aside': 87, 'edit/V1/control-anchors': 42, 'edit/V1/control-repeated-body': 37, 'edit/V1/control-missing-delimiter': 35, 'edit/O1/control-missing-delimiter': 22, 'edit/V1/control-overlap': 17, 'edit/O1/control-repeated-body': 13, 'edit/O1/control-anchors': 8, 'edit/O1/control-overlap': 4, 'remark/V1/control-anchors': 2, 'remark/O1/control-missing-delimiter': 2})
+TAP version 13
+# Subtest: coordinates require an exact independent suffix and immutable literals
+ok 1 - coordinates require an exact independent suffix and immutable literals
+  ---
+  duration_ms: 0.886945
+  type: 'test'
+  ...
+# Subtest: ambiguous surfaces keep the shared span evidence without using shared gold
+ok 2 - ambiguous surfaces keep the shared span evidence without using shared gold
+  ---
+  duration_ms: 0.469889
+  type: 'test'
+  ...
+# Subtest: an unmatched distractor remains in its true local domain
+ok 3 - an unmatched distractor remains in its true local domain
+  ---
+  duration_ms: 3.787013
+  type: 'test'
+  ...
+# Subtest: a result cannot shift outside its corresponding execution prefix
+ok 4 - a result cannot shift outside its corresponding execution prefix
+  ---
+  duration_ms: 0.1944
+  type: 'test'
+  ...
+# Subtest: capture validates typed choices including the actual STOP
+ok 5 - capture validates typed choices including the actual STOP
+  ---
+  duration_ms: 0.536417
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 195.093921
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.028s
+
+OK
+Traceback (most recent call last):
+  File "./tools/simulation/consistency114/check.py", line 100, in <module>
+    verify(parser.parse_args().tag)
+  File "./tools/simulation/consistency114/check.py", line 76, in verify
+    probe = reader.select(ids, labels)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./tools/simulation/consistency114/adapter.py", line 76, in select
+    check_labels(selection, labels, tensor(np.repeat(in_batch, lengths)))
+  File "./tools/simulation/consistency114/adapter.py", line 86, in check_labels
+    assert torch.equal(student[:,0], positions)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
