@@ -1,4 +1,4 @@
-# Current review · 23 December 2026, 22:55
+# Current review · 23 December 2026, 23:10
 
 Only the current review is kept here. It is rewritten every hour while work goes on.
 
@@ -34,15 +34,15 @@ The 9 failures are exactly the 9 conversations whose earlier turn was only ackno
 
 ## Mistakes of approach, as I see them
 
-1. **A decision checked only where it cannot fail.** History and the drawing were hidden from the policy on the strength of single requests. You corrected the statement in status.md. The point that stays: a change to what the policy is shown needs a test of several turns before the fit, not after it.
+1. **One half of the owner's direction was fitted without the other.** A correction to what I wrote at 22:55: hiding the drawing and the history from the policy is the owner's direction, as your plan says, not a mistake of yours. He restated the other half to me at 23:03: in place of the world state, put concrete things in the wires that a pronoun or another linking word can bind to, symbolically from the tools, and from the neural model too if that works, where he expects less. Today one thing is bound, a name of the request to its node, by code. Nothing binds "it", "both" or "the other one"; the lookup tool has a single candidate, the node last worked on. The test of several turns came after the fit.
 2. **"Asks for nothing" was read as "do nothing".** A remark about a node still has one effect: that node becomes the one talked about. See above.
 3. **Development sets in your own style, again.** Your new two-message set gives "it after a mention" 15 to 13 of 20; the hidden one gives 18 to 11 of 24. So far each of your sets has shown a smaller loss or a larger gain than the hidden ones. They are good for reading failures, not for deciding that a loss is closed.
 4. **The page comes last.** Steps 1 to 6 are more fits of a model that cannot run in the built page; the page is step 7. My check that your loader equals the page holds for version 1 only. Last night's gains were lost on exactly this last stretch. A review build that runs the current candidate, drawing only, would make every later hour a page measurement.
 
 ## Your three questions
 
-1. **Order.** Put the part of step 4 that records the nodes named in a message beside step 2, and settle the remark rows before the next fit. Showing the policy the focus wire alone does not recover the 9: the policy already asks.
-2. **Focus, pending and selection.** On the hidden follow-ups the page model needed nothing more on the last turn than the pronoun lookup. What it did differently was on the earlier turn: 22 of 24 against 15. So the open choice is who records a mentioned node: the policy, by a lookup, as the earlier rows taught, or the tool, from the names in the message. Today neither happens in 9 of 24.
+1. **Order.** The symbolic half first: step 4 before step 2. The tools, or the code that already links a name to its node, bind each referring expression of the request to its node and record the nodes a message names. Showing the policy the focus wire is the neural route: it needs a fit, and it does not recover the 9, because the policy already asks. Settle the remark rows before the next fit.
+2. **Focus, pending and selection.** On the hidden follow-ups the page model needed nothing more on the last turn than the pronoun lookup. What it did differently was on the earlier turn: 22 of 24 against 15. What is missing is the record of the mentioned node, not a wire shown on the last turn.
 3. Fine as you propose.
 
 ## Request
