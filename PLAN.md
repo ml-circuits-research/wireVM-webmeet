@@ -18,6 +18,9 @@ Pe măsura de laborator din status.md, o formulare învățată, cu alte nume: 5
 
 ## Ce urmează, în ordine
 
+0. **Întrebarea proprietarului: are modelul nevoie de conținutul desenului?** Rulează acum, pe aceleași cereri, fără istoric: desenul arătat, desenul ascuns (nodurile rămân accesibile pentru rezultatele toolurilor, cu semnul „numele există”), și candidații în ordinea din text. Dacă desenul ascuns nu pierde, mecanismul devine: modelul vede cererea cu goluri și rezultatele toolurilor; toolurile fac tot ce ține de desen. Atunci dispare și limita de 32 de goluri, care azi vine din numele de pe desen. Dacă pierde, numele nemenționate în cerere primesc un singur cod comun.
+0b. **Un singur mod de rulare pe model** în `editor-execution.mjs`, în locul comutatoarelor: versiunea 1 e pagina de azi, versiunea 2 adună ce s-a dovedit. Un comutator de probă trăiește până la verdict, apoi intră în versiune sau se șterge.
+
 1. **Drumul paginii.** Două modele de probă, cu și fără goluri, pe aceleași date împachetate cu codificatorul real, măsurate cu tăietorul și toolurile pe cele 268 de formulări învățate cu nume noi, 200 de cereri de desen și 300 de modificări. Rulează.
 2. **Pronume și cuvinte de legătură** (cerința proprietarului). Măsurat azi: pe testul nou de 160 de cazuri pagina reușește 6, iar cazurile de control, cu toate numele spuse, 4 din 20; deci întâi trebuie să poată construi desenul. În cele 300 de conversații noi de antrenare, toolul de căutare rezolvă numai „it”, „that” și „the last one” (92 de mesaje); în 485 modelul ar trebui să ghicească singur obiectul. Plan:
    - un registru de candidați în starea lumii, în locul istoricului: ultimul nod creat, ultimul modificat, nodurile mesajului precedent în ordinea numirii, focusul anterior;

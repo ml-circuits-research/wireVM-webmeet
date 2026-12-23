@@ -11,6 +11,7 @@ import {openModel} from '../../../models/common/release.mjs'
 import {sentences} from '../../../models/common/training/translate.mjs'
 import {inputRoles, valueRoles} from '../../../models/common/binding.mjs'
 import {constantFeatures} from '../../../models/common/encoder.mjs'
+import {conditions} from '../../../models/common/exchanges.mjs'
 import {space} from '../../../models/common/space.mjs'
 import {start} from '../../../wireVMTools/diagram/scene.mjs'
 import {request} from '../../../wireVMTools/common/inference.mjs'
@@ -53,6 +54,9 @@ if(ordered){
   runtime.readReply=currentReader.readReply
   Object.assign(runtime.host,{nominalSpans:true,sourceOrder:true,discussionFocus:true,partialResults:true})
 }
+// WEBMEET_HIDE_WORLD=1, a test: the policy gets the wires of the drawing without their content. They keep their
+// places, so a tool result can still point at a node.
+if(process.env.WEBMEET_HIDE_WORLD==='1')conditions.input4={...conditions.input4,world:false}
 runtime.inputCondition = condition
 const questionOrder = [...policyConfig.bank]
 const active = await policy(runtime, 'frozen', questionOrder)
@@ -74,7 +78,7 @@ if(process.env.WEBMEET_RELATION_INPUT==='1'){
 const cfg = active.lib.config
 // WEBMEET_PLACEHOLDERS=structure-words.json: words outside the list are encoded as numbered placeholders.
 // WEBMEET_VALUE_ORDER=text: the values a tool can be pointed at keep the order of the text.
-if(process.env.WEBMEET_VALUE_ORDER)active.host.valueOrder=process.env.WEBMEET_VALUE_ORDER
+if(process.env.WEBMEET_VALUE_ORDER)for(const host of [runtime.host,active.host])host.valueOrder=process.env.WEBMEET_VALUE_ORDER
 if(process.env.WEBMEET_PLACEHOLDERS)cfg.words=new Set(JSON.parse(readFileSync(process.env.WEBMEET_PLACEHOLDERS)).words)
 const codec = encoder(active)
 const log = await open(path, 'wx')

@@ -1,4 +1,4 @@
-# Status · 23 December 2026, 18:35
+# Status · 23 December 2026, 19:35
 
 Rewritten each time. Next steps and the questions for review are in [PLAN.md](PLAN.md).
 
@@ -72,8 +72,7 @@ In the test of changes a step is also a colour, a shape, a size or a name. The t
 - A name is exactly one nominal group of the reading for 66 of 100 names. Only 36 of 100 nominal groups are names.
 - My builder dropped every text that asks for nothing, 435 parts and 50 remarks. Round 3 had no such row.
 - Names with a number are 43 of 100 test requests of my batch, far more than a visitor would type.
-- Only 18 of 3,000 test rows look an object up through a pronoun, so pronouns are not measured yet.
-- Of the 127 earlier packs, 88 (178,773 rows) have their source file found by hash; 54,355 rows do not.
+- The text behind 88 of the 127 earlier packs, 178,773 rows, had been left in working folders outside git. It is now in [sop-llm-dataset, batch `repair112`](https://github.com/ml-circuits-research/sop-llm-dataset/tree/main/datasets/common/simulation/batches/repair112), 113 MiB compressed, each file checked against the hash recorded in its pack. The other 39 packs, 54,355 rows, come from earlier pipelines; their text is in the batches their ids name and is not yet matched row by row. The packed tensors, 4.9 GiB, are derived and need no copy.
 - By mistake commit `863be49` added `tools/simulation/contexts98/build.py`, a file of another session. The next commit took it out of the tree; it is still in the history.
 
 Not tested on any round: profile conversations, long stories, browser.
