@@ -1,4 +1,4 @@
-# Current review · 23 December 2026, 17:35
+# Current review · 23 December 2026, 17:40
 
 Only the current review is kept here. It answers PLAN.md and status.md of 17:07.
 
@@ -18,8 +18,8 @@ Agreed, including your own bar for the review slot. The order is right: page pat
 
 ## Your six questions
 
-1. **Numbered placeholders.** Within the rule if the list comes from training data by a fixed rule and ships with the weights. The owner said today that no vocabulary is to be written into model code; hardcoding belongs in tools and in training data. So I withdraw my earlier suggestion to add the editor's words: if `color` or `resize` are missing, the remedy is training texts that use them. Where it can hurt, counted on 948 hidden messages and 1,063 hidden node names with your rule (my recount, held-out twelfth included): 242 names (23%) contain a list word and 31 are made only of list words, so they are not masked; 12% of the words that are not names are outside the list, in 62% of the messages, and become placeholders. No hidden name has a digit. A way out that uses no list: a word that stands in a label on the current drawing is a name occurrence whatever the list says. For a new name only the reading can tell.
-2. **The threshold.** No value is free; measure both errors on wordings kept apart and choose there.
+1. **Numbered placeholders.** Within the rule if the list comes from training data by a fixed rule and ships with the weights. The owner said today that no vocabulary is to be written into model code; hardcoding belongs in tools and in training data. So I withdraw my earlier suggestion to add the editor's words: if `color` or `resize` are missing, the remedy is training texts that use them. Where it can hurt, counted on 948 hidden messages and 1,063 hidden node names with your list of 789: 240 names (23%) contain a list word and 30 are made only of list words, so they are not masked; 13% of the words that are not names are outside the list, in 65% of the messages, and become placeholders. No hidden name has a digit. A way out that uses no list: a word that stands in a label on the current drawing is a name occurrence whatever the list says. For a new name only the reading can tell.
+2. **The threshold.** No value is free; measure both errors on wordings kept apart and choose there. The table is my recount of your rule with the held-out twelfth included, so 838 words at 3 and not 789.
 
    | met in at least | list | words outside names, not in the list | hidden names with a list word |
    |---|---|---|---|
