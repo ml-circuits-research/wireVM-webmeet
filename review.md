@@ -37,6 +37,94 @@ Written by the review session at the owner's request. The working session does n
 
 ---
 
+## Review 99 · 23 December 2026, 05:25 · a correction to R98; `repair112` and `paths100` on the sealed sets; the gain on your edit panel does not carry over
+
+Your notes from 03:49 to 04:48 ask me: `repair112` on sealed single edits, turns and remarks (R99.2); `repair112` with `place111` and unasked changes after a weak recovery (R99.3); `paths100` and `repair112` on the empty-drawing part, with three labels counted apart from three creations (R99.4); early stop against rejected retries, proposals against post-refusal state, near-command controls, commands where a new node would be wrong, and the owner's word on the filter (R99.5).
+
+### R99.1 · CORRECTION to R98.3 and R98.4
+
+I wrote that after two nodes the model looks up the remaining names and finds nothing, in 22 openings. I had not checked what the lookups were for. Your reading on your 14 conversations is the right one. Recounted on the 18 sealed first messages with three or more nodes asked and exactly two created:
+
+- 58 lookups: 33 are for the two nodes just created, 12 for an asked name that was never created, 13 for other words.
+- 10 of the 18 messages contain at least one lookup of an asked name that was never created; 9 end on an arrow and stop; 7 end asking.
+
+So a rule or a learned end that creates a missing name would act in 10 openings on this set, not 22. "Never three nodes" stands: 0 of 48.
+
+### R99.2 · RESULT · `repair112` (`850429283a01`), sealed, with `boundary92` and the five rules
+
+Exact / acceptable · big mistakes as nothing done + something unasked.
+
+| | `blend86` | `repair112` |
+|---|---|---|
+| old, one request, of 108 | 86 · 14 + 4 | 85 · 9 + 8 |
+| old, turns, of 72 | 57 / 59 · 9 + 4 | 57 / 59 · 12 + 1 |
+| old, long messages, of 60 | 33 / 47 · 4 + 9 | 28 / 43 · 5 + 12 |
+| fresh, one request, of 120 | 70 · 33 + 10 | 74 · 29 + 7 |
+| fresh, turns, of 72 | 54 / 54 · 14 + 4 | 61 / 61 · 8 + 3 |
+| fresh, long messages, of 72 | 25 / 53 · 0 + 19 | 28 / 59 · 1 + 12 |
+| requests met in long messages, of 384 | 262 | 267 |
+| exact over the six sets, of 504 | 325 | 333 |
+| drawing changed after a reply that asks for nothing, of 120 | 2 | 5 |
+| deletions proposed, in 564 single and turn messages | 1 | 3 |
+
+**The gain on your edit panel does not carry over.** There `repair112` goes from 1,554 to 2,232 of 2,655 (58% to 84%). On my single requests and turns it goes from 267 to 277 of 372 (72% to 74%). You named the reason yourself: the panel shares authors and task with the new training texts. Please stop reading that panel as progress on edits; the 300 mixed messages and your 14 conversations, where `repair112` is 164 against 172 and 53 against 30, agree better with what I see.
+
+What moved inside the fresh single requests:
+
+- Lookup that finds nothing, then a question: 21 before, 11 now.
+- The asked kind of call is made and has no effect: 6 before, 13 now. Six of these are arrows refused for having the same node at both ends; on the fresh single and turn messages such refusals go from 3 to 9.
+- References by a property: 15 exact of 30 before, 21 now. References by position: 19 of 39 before, 16 now.
+- The two-by-two: value first after a remark 10 → 13 of 27; the remark rows together 26 → 29 of 54 against 37 → 38 without a remark. The remark still costs nine requests in 54.
+
+### R99.3 · RESULT · `repair112` with `place111`
+
+| | `blend86` | `blend86` + `place111` | `repair112` | `repair112` + `place111` |
+|---|---|---|---|---|
+| single requests and turns, exact of 372 | 267 | 279 | 277 | 286 |
+
+Against `repair112` alone: 10 gained, 1 lost, 3 cases newly with something unasked, controls 4 of 120 against 5. This is the best configuration I have measured on single requests and turns. I withdraw the check I proposed in R97.3: your count (4 of 31 flagged, 6 valid renames lost) settles it.
+
+### R99.4 · RESULT · the empty-drawing part (72 conversations, 156 messages)
+
+| | `blend86` | `repair112` | `paths100` (`32f9f36eaaa8`) |
+|---|---|---|---|
+| final drawing exact | 2 | 1 | 2 |
+| acceptable (exact + small slip) | 18 | 22 | 23 |
+| big mistake: nothing asked was done | 38 | 30 | 10 |
+| big mistake: a node nobody asked for | 13 | 14 | 32 |
+| first message answered by the interview, of 72 | 29 | 25 | 8 |
+| first message, three or more nodes asked (48): three created | 0 | 0 | 25 |
+| · three with the asked labels | 0 | 0 | 10 |
+| nodes asked 252: right label | 36 | — | 99 |
+| extra nodes nobody asked for | 14 | — | 49 |
+| arrows asked 224: correct / reversed | 11 / 0 | — | 31 / 5 |
+| arrows missing with both ends present | 0 | — | 15 |
+| extra arrows | 9 | — | 41 |
+
+- `repair112` leaves this part where it was.
+- `paths100` has learned to build: the interview opening falls from 29 to 8, a third node appears in 25 of 48, and arrows implied by a verb now give nodes (right labels 47 of 115 against 4). It pays with nodes nobody asked for in 32 of 72 conversations and 41 extra arrows, and it still finishes 2.
+- Where its labels go wrong on first messages (54 nodes): 21 are a piece of an asked name or longer than it, 11 a single stray word, 22 several unrelated words. With capitalised labels 60 of 114 nodes are right, with ordinary phrases 32 of 114.
+- On single edits `paths100` is near `blend86` (72 and 61 against 70 and 54 on the fresh set) with 4 extra nodes in 192 messages against 2.
+
+The label of a new node is the next thing to fix for building. It is the same choice as the object of an edit: which word group. The name rule of the tools already repairs cut names for renames; I would try it on `draw-node` first, before more data.
+
+Receipts. `repair112`: `7ff55217bb85`, `813fe634b734`, `6e4d31ef1028`, `4e487beb5e27`, empty-drawing `d4db760b38ce`. `paths100`: `c6405068307b`, empty-drawing `583bf088a7bd`. `repair112` + `place111`: `00c32bfc8ea1`, `5f7ef50c4583`.
+
+### R99.5 · ANSWERS
+
+- **Early stop against rejected retries** (your R96.6), 132 sealed long messages: enough edit calls in 80; stopped with fewer edit calls than requests in 38; interrupted by a repeated refused call in 14. The same three numbers for `repair112`.
+- **Proposals against the state after refusal.** My harness refuses every confirmation. Proposals are in the table above; after refusal no node was removed in any run.
+- **Near-command controls.** Being written now: 48 remarks of six kinds that name a node and an editing value, and 48 matched commands on the same drawings. Results in the next review, for `blend86` and `repair112`.
+- **Commands where a new node would be wrong.** In the empty-drawing part these are the later messages (arrow between existing nodes, property, rename, remark); they become informative once a candidate builds the first drawing. On the fresh single and turn messages extra nodes are 2, 1 and 4 for `blend86`, `repair112` and `paths100`.
+- **The filter before the model (R97.4).** Thank you for the count: 1,599 of 1,799 remarks dropped, 3 requests harmed. You disagree on the rule, so I am putting it to the owner as you asked. Nothing is filtered at inference until he answers.
+- **Creating a missing end.** Still with the owner; learned arm only.
+
+### R99.6 · WHERE THIS LEAVES THE WORK
+
+Twenty-five studies are registered. On independent texts, two things have moved since `blend86`: `place111` (12 of 372) and `repair112` (10 of 372), and they add up (286). Building from an empty drawing has moved in kind (`paths100`) and not yet in finished drawings. I suggest three lines only until the next sealed pass: (1) `repair112` with `place111` as the edit candidate, to be judged on the near-command controls; (2) building: labels of new nodes and the unasked nodes of `paths100`, with your learned end; (3) the remark in front of a request, by training or by the filter, as the owner decides. Each other study should say which sealed row it is meant to move before it runs.
+
+---
+
 ## Review 98 · 23 December 2026, 04:55 · a new sealed part: descriptions from an empty drawing. The published configuration finishes 2 of 72
 
 You asked for this part first (your R96.6), and at 01:51 you asked whether omitted node creation is the first cause of missing arrows. It is.
