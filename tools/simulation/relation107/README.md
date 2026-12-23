@@ -6,9 +6,11 @@ resolved. A different argument contract can directly address the second.
 The first still depends on the model learning which relations to emit and
 when to stop.
 
-This directory is an isolated experiment. The production menu, training
-labels, benchmark cases and grader are unchanged. No writer, reader or
-policy runs in these scripts. The prototype accepts only typed calls.
+This is an opt-in experiment. The old programs, packs, cases and grader
+remain intact. The census imports no reader or weights. The supervised
+replay uses the real editor and the pinned SOP reader for newly committed
+replies. The typed teacher exists only in the training harness. No result
+below measures a policy choosing the new endpoint type.
 
 ## The decision belongs to the model
 
@@ -45,7 +47,8 @@ The receipt records both original pointers, source spans, lookup evidence,
 resolved IDs, created IDs, direction, edge and revision. A failure exposes
 its reason and preserves any unresolved lookup. This is the typed editor
 core. The enclosing VM still owns permission, preview, SVG validation,
-commit, presentation and undo. No existing API invokes this prototype.
+commit, presentation and undo. The host enables the experiment only via
+the explicit `runtime.mjs` installation and the corresponding menu.
 
 ## What the current calls actually allow
 
@@ -101,7 +104,105 @@ and 847 must precede a style change. The largest apparent saving is
 removing existing lookups. Blank starts have no such lookups, and only
 183 of the 732 blank rows reduce to relations alone.
 
-## How to train and compare
+## What the native audit established
+
+The [whole-message audit](../../../tests/lineage/simulation/relation107/whole-b.json)
+compared every intermediate effect with the original teacher's scene and
+focus. It admitted 7,409 of 7,412 whole rows for the proposed treatment.
+In three cases the first source mention of two new ends reversed their
+creation order relative to the original calls. This would change object
+IDs and placement. The training harness retains the **complete original
+program** in these three rows. It uses the audit receipt, never a
+runtime exception. The [separate-step audit](../../../tests/lineage/simulation/relation107/pieces-b.json)
+matched all 12,119 turns. Each of those turns still needs the committed
+reply history rebuilt before training.
+
+The first whole pilot compared unsorted scene serialization with the
+editor's persisted field order. After using the editor's own state round
+trip, both full audits stopped on different literal addresses in the
+accepted source and the pre-author plans. The original teacher had used
+equivalent live spellings for two whole rows and three steps. The rerun
+checks those exact recorded pointers, original receipts and unique
+objects. The [jobs and retained failure logs](../../../tests/lineage/simulation/relation107/audit-jobs.json)
+remain part of the evidence.
+
+| Admitted labels | Original decisions | New decisions | New-end choices | Existing-name choices |
+| --- | ---: | ---: | ---: | ---: |
+| Whole | 46,360 | 27,765 | 2,575 | 16,020 |
+| Separate steps | 48,703 | 27,868 | 2,202 | 18,633 |
+
+These are supervised target counts including STOP. Their sum is 55,633
+decisions over the original 19,531 rows, including the 1,481 no-edit
+controls. The most frequent shortening remains a pair of existing-name
+lookups. A reduction in teacher calls gives no estimate of model quality.
+
+The full teacher subsequently committed all 19,531 turns. Its reply changed
+in 5,153 whole rows and 10,637 individual steps. There were 8,532 later
+steps carrying the preceding exchanges. The original three whole programs
+retained by the census were preserved. These counts come from the ten
+per-shard `proof.json` files listed below.
+
+## Training contract
+
+The direct comparison is `paths100` against `relation107`. Both use the
+same order74 parent and the 122 pairs96 sources plus the same ten graph
+shards. Source order, episodes, original family folds, exclusions, masks
+and previous per-row weighting are held fixed. Length buckets use the
+original physical lengths, including for the ten replacement packs.
+The experiment changes both input alternatives and the target programs.
+Additional ablations below describe ways to separate those effects.
+
+- `menu.mjs` reconstructs the prior catalog, verifies the base domain
+  and appends only the new class and the two current-reference slots.
+  The portable loader needs `runtime.mjs`, `relation.mjs` and the
+  authenticated [menu](../../../tests/lineage/simulation/relation107/menu.json).
+  It receives no plans, archived labels or filesystem imports.
+- `replay.mjs` uses the preserved visitor syntax and original typed calls.
+  It passes the shortened labels through the full unweighted editor,
+  checking every target address, physical source, STOP, committed result,
+  scene digest, focus and transaction count. For each subsequent turn it
+  carries the actual earlier scene, reply and reply syntax. A new mismatch
+  aborts the run. Automatic fallback is forbidden.
+- `pack.py` verifies the new ledger against the old file line by line.
+  It encodes the real prior commitments again through `fit31` and checks
+  the packed vocabulary, source spans, linked roles, standalone literals,
+  output references, full target matrices and histories.
+- `symbols.mjs` sees only stored SOP readings and their source order.
+  `overlay.py` authenticates each old source, projects all eligible options
+  and binds them to the old physical value and source link. `patch.py`
+  inserts the aliases immediately before the first decision. Every
+  later reference shifts with its producer. The reverse check restores
+  every prefix, graph edge, mask, STOP, original vector and gold pointer.
+- `adapter.py` carries the old embedding and heads forward and adds a
+  zero-initialized direction pair for the new `vm.new-end.name` role.
+  The old calibration archive lacks fresh alternatives. Report that
+  limitation separately from end-to-end visitor results.
+
+The [pairs96 overlay](../../../tests/lineage/simulation/relation107/overlay.json)
+includes all 223,984 original rows. The 169,283 ordered rows have
+7,305,732 current values and 7,225,779 eligible aliases. The other
+54,701 rows have no authenticated ordered projection and keep their
+old physical inputs. They still train with their original labels.
+
+The [native parity check](../../../tests/lineage/simulation/relation107/parity.json)
+covers all 1,375 rows in the train-only source `contrasts96-0`. It
+recreates each original input hash and compares the original and extended
+editors' observations, final scenes, focus and responses. It also compares
+the new native training codec to the projected archive, including public
+symbols, every feature, vector, link, type, world length and decision.
+This source covers 53,913 aliases, 208,728 positions and 3,687 decisions.
+The rest of the inherited packs have reversible array checks only.
+
+The [parent batch census](../../../tests/lineage/simulation/relation107/memory-base.json)
+reproduced all three original epoch hashes. Before adding the ten graph
+packs, maximum sequence length rose from 1,147 to 1,571 under the 4,096
+position ceiling. The p99 rose from 372 to 485. Resident vector and
+padded term tables grow from 15.445 to 16.944 GiB. Peak padded positions
+per batch grow from 183,774 to 252,900. Counting attention cells describes
+the work implied by these shapes. The calculation cannot predict CUDA
+peak allocation or wall time.
+
+## How to compare
 
 1. Recompile the shared SOP type and effect profile before integration.
    Widen only the two existing endpoint domains, retain their current-only
@@ -167,3 +268,47 @@ at the first failed relation. The reader and prior history are held fixed.
 The budget uses the original unshortened prefixes plus all alias wires,
 reserving finalization. Conditional scene equality does not certify the
 new reply, the history it would produce, or a training-ready transaction.
+
+## Reproduce the supervised arm
+
+Use the worker for every command. Run the native replay and packing in a
+checkout with the explicit VM, exchange and encoder hooks installed.
+The overlay and schedule require access to the original frozen runs.
+The historical census and its two `-b.json` outputs are required inputs.
+
+```sh
+D=tools/simulation/relation107
+P=~/nlp-venv/bin/python
+R=runs/relation107
+export OPENBLAS_NUM_THREADS=1
+node "$D/menu.mjs" --check
+node --test "$D/runtime.test.mjs"
+"$P" -B "$D/overlay.py" smoke "$R/smoke-a"
+"$P" -B "$D/overlay.py" build "$R/pairs96"
+"$P" -B "$D/overlay.py" check "$R/pairs96" --vectors
+"$P" -B "$D/test_adapter.py"
+"$P" -B "$D/parity.py" contrasts96-0
+"$P" -B "$D/memory.py" --base
+node "$D/replay.mjs" whole 0 probe-a 30
+node "$D/replay.mjs" pieces 0 probe-a 30
+"$P" -B "$D/pack.py" probe probe-a --tag a
+node "$D/replay.mjs" whole all
+node "$D/replay.mjs" pieces all
+"$P" -B "$D/pack.py" groups
+"$P" -B "$D/pack.py" check
+"$P" -B "$D/schedule.py"
+"$P" -B "$D/memory.py"
+"$P" -B tools/simulation/coverage110/typed.py relation107
+```
+
+For a fresh smoke trial, choose a fresh directory and probe tag. A probe
+limit counts complete situations. Full replay also accepts a shard index
+from 0 to 4 in place of `all`. Packing accepts an optional first index and
+stride over whole-0, pieces-0, whole-1, pieces-1 and so on. The final
+schedule restores the original order of source packs.
+
+Outputs remain under `runs/relation107/replay/<lane>-<index>/` with the
+actual `scene.jsonl`, original and new evidence in `ledger.jsonl.gz` and
+hashed `proof.json`. The ten physical packs use separate directories
+`runs/mass38/relation107-<lane>-<index>/`. The published lineage files
+identify the raw results. None of these files is an inference source.

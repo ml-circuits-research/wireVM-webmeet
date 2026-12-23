@@ -1,0 +1,20 @@
+[
+  {
+    "task": "b31-relation107inventory",
+    "id": "gpu-772a8315bde3",
+    "state": "done",
+    "queued": "2026-12-23T02:23:31.481Z",
+    "start": "2026-12-23T02:23:41.801Z",
+    "end": "2026-12-23T02:23:45.837Z",
+    "exit": 0
+  },
+  {
+    "task": "b31-relation107schedule",
+    "id": "gpu-0fbef14aa93e",
+    "state": "done",
+    "queued": "2026-12-23T02:23:03.040Z",
+    "start": "2026-12-23T02:23:11.848Z",
+    "end": "2026-12-23T02:23:18.396Z",
+    "exit": 0
+  }
+]

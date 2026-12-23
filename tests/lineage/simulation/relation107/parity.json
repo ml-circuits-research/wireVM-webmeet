@@ -1,0 +1,31 @@
+{
+  "policyRun": false,
+  "readerRun": false,
+  "forced": true,
+  "menu": "c74f2ba783eda4123c279f1a2c19b0cbbf54afd8cb36dc4ad060b56d17d1e167",
+  "overlay": "9689e142f58500d4c967a71bc18f0b0858a9afb46eb5f56584c4ae5e0c070d36",
+  "implementation": {
+    "tools/simulation/relation107/parity.py": "c444263eb6f2008f47348920b1d2ffeba9a13ec0cd2879fca63b4ea1e0cf750b",
+    "tools/simulation/relation107/parity.mjs": "cca42e269e2e365ed83a8bcf00a8de29cdc4e5204d34adb4e1c9741246d61205",
+    "tools/simulation/relation107/adapter.py": "33eb27bbe5c8823c1769696622ea356d8b05968dd9be63deca18e1d75ff1e1d3",
+    "tools/simulation/relation107/runtime.mjs": "a6d8d030a0c6003181b100517511e9f310373c70e979f7ae1562a8b72ca4db68",
+    "tools/simulation/relation107/relation.mjs": "a0b8cc00de8d548fbf4a0f10040688c4eea9eaa1bf28cf063318c852753e8402",
+    "tools/simulation/relation107/patch.py": "14756196ccf282e4d252a4ff33473390638849d653ea2b0bbe93e2e6cb33bda5",
+    "tools/context/encode.mjs": "cfcd5bfa0856507aa6545795034fff3ddc08e2a50b81c9cec4265493ce5e4216",
+    "tools/context/fit.py": "81de8de78ff107afdb53045c7567c79103f0c5f8f3a23b2c6be148668a7c517e",
+    "wireVMTools/common/vm.mjs": "6b03947b9e67922073fdc5b00e8e7924ceccbafd1c1fc97454d67c32b556eba9",
+    "models/common/exchanges.mjs": "ddaa3e6d79fd1f5c76100a4aba03425c37dd123c0dd3bbe2b3524020973a0bb2"
+  },
+  "packs": [
+    {
+      "positions": 208728,
+      "symbols": 64497,
+      "decisions": 3687,
+      "key": "mass38/contrasts96-0",
+      "scene": "f7deadbac0c9a840c4b129516d5aeec6809cf39debf3e904f47ac16010746013",
+      "trace": "da062b10f26baee7b6400df736a58f846814c2f0c3a4bf030cff29cf8a016e31",
+      "rows": 1375,
+      "aliases": 53913
+    }
+  ]
+}
