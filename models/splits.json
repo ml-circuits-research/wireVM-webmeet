@@ -5,6 +5,24 @@
   "pins": "common/training/sources.json",
   "base": "sop-llm-dataset/datasets/common/assistant/editor-circuits-v1",
   "simulation": {
+    "rectangle108": {
+      "unit": "A complete original drawing family, folded before writing. Share the same fold as paths100 and clauses99.",
+      "train": "Rectangle108 adds intact verified edits and non-edit observations to pairs96. Stack108 adds the same messages to combined100. Each assignment has one author and one training row at most.",
+      "development": "Use the development-family messages without lookup into their assigned plans at inference. Measure both the full original prompt and an independently read edit when a separate preceding comment is available. Earlier training may share subject matter.",
+      "sealed": "Independent reviewer only. Keep all failure receipts and report unavailable readings."
+    },
+    "count104": {
+      "unit": "The whole initial drawing family, assigned once before authoring using the same prefix hash as paths100.",
+      "train": "Use only executor-verified full requests on the training side. Inherit all pairs96 rows and their exact grading masks. Expose typed current cardinals and the same literals as in the browser.",
+      "development": "The held family fold is internal. Existing parent boards can be related. Report missing mentions and failed replays, and test arbitrary new titles, counts and irrelevant numbers independently.",
+      "sealed": "Reviewer holds the independent prompts. No inference-time fixture access."
+    },
+    "matched104": {
+      "unit": "Keep the complete pairs96 schedule and its conversation-level splits.",
+      "train": "roles103, lexical104 and suffix105 use precisely the original ordered batches and parent. long102 replaces only verified training projections using the original action labels and actual replies, preserving row order, weights and masks.",
+      "development": "Only unchanged public and internal evaluation panels. All inspected messages are development examples.",
+      "sealed": "Independent reviewer only. No coverage count is a decision rule."
+    },
     "paths100": {
       "unit": "The entire initial board family. Preserve the clauses99 hash assignment across all graphs, styles, names, independent and dependent steps and writer identities.",
       "train": "Original assigned plans in datasets/common/simulation/batches/paths100. One writer per plan, frozen before sampling. Use only verified completions of intact or stepwise goals and keep the previous committed replies from the executor.",

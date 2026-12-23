@@ -73,6 +73,7 @@ def directional_bonus(sets,menu):
 def main(mode,stage,extra):
     # Use exactly the archived joint schedule, RNG and parent in the paired fit.
     run=stage
+    modifier=quantity=None
     paired_prefix=run=='prefix73'
     use_prefix=paired_prefix or run in comparisons
     if run in comparisons:assert mode=='wireVSS' and not extra
@@ -132,7 +133,15 @@ def main(mode,stage,extra):
         if stage in drawing_studies:
             setup=drawing_studies[stage]
             assert specs['control']==f.digest(audit.parent/setup['control']/'schedule.json')
-            if setup['kind'] in ('contrast','position'):
+            if setup['kind']=='modifier':
+                from modifiers104.binding import prepare
+                modifier,changes,info,state=prepare(audit,specs,info,state,f.digest(parent))
+            if setup['kind']=='quantity':
+                from quantity100.adapter import Training,menu_digest,overlay_digest
+                quantity=Training()
+                assert specs['quantity']['menu']==menu_digest and specs['quantity']['overlay']==overlay_digest
+                info,state=quantity.parent(info,state,f.digest(parent))
+            if setup['kind'] in ('contrast','position','history','quantity'):
                 assert specs[setup['kind']]['selection']==f.digest(audit/'packs.json')
         if stage in cumulative:
             assert f.digest(parent)==specs['parents'][mode]
@@ -220,7 +229,11 @@ def main(mode,stage,extra):
             # Each physical pack keeps its own exact manifest and vocabulary.
             expected=extended if source_field in specs['sources'][name] else base_menu
             origin={**info,'dataset':expected['dataset']}
-        b,m,mask=f.data(pack_path,origin)
+        if quantity and name in quantity.original:
+            b,m,mask=quantity.data(name,origin,f.Batches)
+        else:
+            b,m,mask=f.data(pack_path,origin)
+            if quantity:quantity.check_new(m)
         if extended is not None:assert m['menu']==expected
         if stage in control_stage:
             original=next((k for k,v in replacements(stage).items() if v==name),name)
@@ -257,7 +270,9 @@ def main(mode,stage,extra):
         assert abs(sum(float(x.sum(dtype=np.float64)) for x in scales.values())-specs.get('weightedDecisions',expected['decisions']))<1
     else:scales={}
     grouping={}
-    if stage in ('reading77','segments81','intents85','opening86','endpoints91','targets94'):
+    if quantity:
+        grouping={key:quantity.lengths(key) for key in quantity.original}
+    if stage in ('reading77','segments81','intents85','opening86','endpoints91','targets94','long102'):
         for key,r in specs['refreshed'].items():
             with np.load(base/r['original']/'input4.npz') as old:
                 grouping[key]=old['lens']
@@ -297,8 +312,15 @@ def main(mode,stage,extra):
         model.enable_intents(intent_table)
         print('Intent labels',specs['intentLabels']['labels'],len(intent_table['forms']),flush=True)
     model=model.cuda()
-    for part in (model.words,model.lexical):part.requires_grad_(False)
-    opt=torch.optim.AdamW([p for p in model.parameters() if p.requires_grad],lr=.00015)
+    if stage!='lexical104':
+        for part in (model.words,model.lexical):part.requires_grad_(False)
+    trainable=[p for p in model.parameters() if p.requires_grad]
+    suffix=None
+    if stage=='suffix105':
+        from modifiers104.suffix import Suffix
+        suffix=Suffix(model.op)
+        trainable.extend(suffix.parameters())
+    opt=torch.optim.AdamW(trainable,lr=.00015)
     log=[];start=time.monotonic();schedule=[]
     for epoch in range(passes):
         plan=[]
@@ -315,6 +337,11 @@ def main(mode,stage,extra):
                 plan.append((k,ids[j:j+24]))
         rng.shuffle(plan)
         schedule.append(f.sha([(k,ids.tolist()) for k,ids in plan]))
+        if modifier:
+            assert schedule[-1]==modifier['epochs'][epoch]
+        if stage=='long102':
+            matched=f.read(output/'wireVSS-mass38-pairs96-731.json')
+            assert schedule[-1]==matched['params']['joint']['schedule'][epoch]
         if paired_prefix:assert schedule[-1]==paired_meta['params']['schedule'][epoch]
         if stage in ('base77','reading77'):
             ref=f.read(output/'wireVSS-mass38-prefix73-731.json')
@@ -348,10 +375,12 @@ def main(mode,stage,extra):
                 forms=None
                 if stage=='intents85':
                     forms=torch.as_tensor(intent_targets[k][which],device='cuda',dtype=torch.long)
-                value=f.loss(model,batch,mass,operation_mask=opmask,argument_bonus=bonus,forms=forms)
+                value=f.loss(model,batch,mass,operation_mask=opmask,argument_bonus=bonus,forms=forms,suffix=suffix)
             assert torch.isfinite(value)
             value.backward()
             torch.nn.utils.clip_grad_norm_(model.parameters(),1.,error_if_nonfinite=True)
+            if suffix is not None:
+                torch.nn.utils.clip_grad_norm_(suffix.parameters(),1.,error_if_nonfinite=True)
             opt.step()
             total+=float(value.detach())*count
             n+=count
@@ -384,6 +413,13 @@ def main(mode,stage,extra):
     if stage in ('blend86',*drawing_studies):params.update(composeKnowledge=True,inheritedPrefix=True)
     if stage=='endpoints91':params.update(endpointHints=True,endpointMenu=specs['endpointMenu'])
     if stage=='targets94':params.update(targetHints=True,targetMenu=specs['targetMenu'])
+    if modifier:
+        params.update(changes)
+        if stage=='lexical104':
+            for k in changes['lexicalUpdates']:
+                assert not torch.equal(state[k].cpu(),model.state_dict()[k].cpu()),k
+    if quantity:
+        params.update(quantityMenu=menu_digest,quantityOverlay=overlay_digest)
     if stage=='units91':params.update(unitCases=specs['units']['manifest'])
     if stage=='intents85':
         extension['intentTable']=intent_table

@@ -98,8 +98,21 @@ for mode in modes:
             assert params['unitCases']==joint['unitCases']==spec['units']['manifest']
         else:
             kind=setup['kind']
-            assert kind in ('contrast','position')
+            assert kind in ('contrast','position','history','modifier','quantity')
             assert spec[kind]['selection']==digest(here/'packs.json')
+            if kind=='modifier':
+                sys.path.insert(0,str(root/'tools/simulation'))
+                from modifiers104.binding import exported
+                exported(here,spec,manifest)
+            if kind in ('modifier','history'):
+                original=read(directory/(prefix+setup['control']+'-731.json'))
+                assert joint['schedule']==original['params']['joint']['schedule']
+                assert rec['ops']==original['ops']
+            if kind=='quantity':
+                assert params['quantityMenu']==joint['quantityMenu']==digest(base/'quantity100/menu.json')
+                assert params['quantityOverlay']==joint['quantityOverlay']==digest(base/'quantity100/overlay.json')
+                assert manifest['dataset']==read(base/'quantity100/menu.json')['menu']['dataset']
+                assert manifest['roles'][-1]==2768582060
             assert not params.get('endpointHints') and not params.get('targetHints')
     assert digest(old) == spec['parents'][mode] == params['parent'] == joint['source']
     assert params['relabel'] == joint['relabel'] == digest(here/'schedule.json')

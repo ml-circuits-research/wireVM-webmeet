@@ -52,6 +52,13 @@ if(ordered){
 runtime.inputCondition = condition
 const questionOrder = [...policyConfig.bank]
 const active = await policy(runtime, 'frozen', questionOrder)
+if(process.env.WEBMEET_QUANTITY_INPUT==='1'){
+  assert(ordered&&condition==='input4'&&process.argv[4]==='joint'&&process.env.WEBMEET_ACK==='1')
+  assert(!endpoints&&!targetsEnabled&&!units&&!process.env.RELABEL54&&process.env.WEBMEET_SEGMENTS!=='1')
+  const {install}=await import('../quantity100/runtime.mjs')
+  const {fixtures}=await import('../quantity100/sources.mjs')
+  await install(active,await fixtures())
+}
 const cfg = active.lib.config
 const codec = encoder(active)
 const log = await open(path, 'wx')

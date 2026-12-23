@@ -80,7 +80,7 @@ def operation_loss(ops,target,operation_mask=None,alternatives=None,remainder=No
     return torch.where(operation_mask.bool(),exact,marginal)
 
 def loss(model,b,weights,copy=False,operation_mask=None,alternatives=None,prior_axes=None,current_values=None,
-         argument_bonus=None,forms=None):
+         argument_bonus=None,forms=None,suffix=None):
     encoding,ids,types,rows,labels=b
     if copy:
         vectors,terms,count=encoding
@@ -96,6 +96,10 @@ def loss(model,b,weights,copy=False,operation_mask=None,alternatives=None,prior_
         assert prior_axes is None and alternatives is None and operation_mask is not None
         ops,slots,state,_,_=model(table,ids,types,rows,labels[:,1],labels[:,2],
                                     training_features=True,forms=forms,**ctx)
+    elif suffix is not None:
+        assert prior_axes is None and alternatives is None and operation_mask is not None
+        ops,slots,state,_,_=model(table,ids,types,rows,labels[:,1],labels[:,2],
+                                  training_features=True,**ctx)
     elif prior_axes is None:
         ops,slots=model(table,ids,types,rows,labels[:,1],labels[:,2],**ctx)
     else:
@@ -108,6 +112,9 @@ def loss(model,b,weights,copy=False,operation_mask=None,alternatives=None,prior_
     else:
         op=operation_loss(ops,labels[:,2],operation_mask,alternatives,remainder)
     arg=F.cross_entropy(slots.flatten(0,1),labels[:,3:].flatten(),ignore_index=-1,reduction='none').reshape(len(rows),-1)
+    if suffix is not None:
+        assert forms is None
+        op=op+suffix(state,rows,labels[:,2],operation_mask)
     value=(op+arg.sum(1))*weights
     if argument_bonus is not None:
         assert argument_bonus.shape==arg.shape

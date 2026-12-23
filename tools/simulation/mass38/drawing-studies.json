@@ -26,5 +26,41 @@
   "clauses99": {
     "control": "pairs96",
     "kind": "contrast"
+  },
+  "paths100": {
+    "control": "pairs96",
+    "kind": "contrast"
+  },
+  "combined100": {
+    "control": "clauses99",
+    "kind": "contrast"
+  },
+  "long102": {
+    "control": "pairs96",
+    "kind": "history"
+  },
+  "roles103": {
+    "control": "pairs96",
+    "kind": "modifier"
+  },
+  "lexical104": {
+    "control": "pairs96",
+    "kind": "modifier"
+  },
+  "suffix105": {
+    "control": "pairs96",
+    "kind": "modifier"
+  },
+  "count104": {
+    "control": "pairs96",
+    "kind": "quantity"
+  },
+  "rectangle108": {
+    "control": "pairs96",
+    "kind": "contrast"
+  },
+  "stack108": {
+    "control": "combined100",
+    "kind": "contrast"
   }
 }

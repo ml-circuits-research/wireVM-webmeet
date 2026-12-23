@@ -48,8 +48,17 @@ with zipfile.ZipFile(src) as z:
                 assert params['unitCases']==selection['units']['manifest']
             else:
                 kind=drawing_studies[stage]['kind']
-                assert kind in ('contrast','position')
+                assert kind in ('contrast','position','history','modifier','quantity')
                 assert selection[kind]['selection']==sha(audit/'packs.json')
+                if kind=='modifier':
+                    sys.path.insert(0,str(root/'tools/simulation'))
+                    from modifiers104.binding import exported
+                    exported(audit,selection,info)
+                if kind=='quantity':
+                    assert params['quantityMenu']==selection[kind]['menu']==sha(audit.parent/'quantity100/menu.json')
+                    assert params['quantityOverlay']==selection[kind]['overlay']==sha(audit.parent/'quantity100/overlay.json')
+                    assert info['dataset']==read(audit.parent/'quantity100/menu.json')['menu']['dataset']
+                    assert info['roles'][-1]==2768582060
         if stage=='intents85':
             assert info['intentTable']==read(audit/'menu.json')
             assert params['intentTable']==sha(audit/'menu.json')
