@@ -1,31 +1,41 @@
-"""How much of what was asked is on the drawing, and how much is there that nobody asked for.
+"""A drawing judged by its steps, not as all or nothing.
 usage: parts.py CASES.jsonl NAME=RESULT.json [NAME=RESULT.json ...]
-RESULT.json is the table written by evaluate.sh. A part is one node or one arrow that the expected drawing adds to the starting one or takes away from it.
-Counted over all requests:  done: requested parts that are on the drawing;  unasked: nodes and arrows that were
-added without being asked, a reversed arrow included;  lost: nodes and arrows of the starting drawing that are gone.
-Per request:  whole: the drawing is exactly the expected one;  most: at least 4 of 5 requested parts and nothing
-unasked or lost;  nothing: no requested part at all."""
+RESULT.json is the table written by evaluate.sh. A step is one node or one arrow that the expected drawing adds to
+the starting one or takes away from it.
+  succeeded  the requested step is on the drawing
+  ignored    the requested step is missing and nothing stands in its place
+  wrong      something else was done: a node or an arrow that was not asked for (a wrong name and a reversed
+             arrow are of this kind), or a part of the starting drawing that is gone
+The three shares add up to 100. Score = succeeded - wrong: 0 for doing nothing, 100 for a perfect drawing, below 0
+when more is spoilt than done. An ignored step costs nothing more than the missing point."""
 import json, re, sys
 norm = lambda s: re.sub(r'^(the|a|an) ', '', (s or '?').lower().strip())
-cases = {}
-for l in open(sys.argv[1]):
-    q = json.loads(l); old = {norm(n) for n in q['board']['nodes']}; was = {'>'.join(map(norm, e)) for e in q['board']['edges']}
-    cases[q['id']] = (old, was, {norm(n) for n in q['nodes']}, {'>'.join(map(norm, e)) for e in q['edges']})
-print('| Model | requested parts done | unasked parts | lost parts | drawing whole | at least 4 of 5 parts, nothing unasked | no part at all |')
-print('| --- | ---: | ---: | ---: | ---: | ---: | ---: |')
-for item in sys.argv[2:]:
-    name, path = item.split('=', 1); rows = json.load(open(path))['rows']; t = dict(asked=0, done=0, unasked=0, lost=0, whole=0, most=0, nothing=0)
-    assert {r['id'] for r in rows} == set(cases), path
-    for r in rows:
-        old, was, nodes, arrows = cases[r['id']]; got, links = set(r['got']), set(r['links'])
-        # Asked: what the expected drawing adds to the starting one, and what it takes away from it.
-        add = (nodes-old, arrows-was); drop = (old-nodes, was-arrows); now = (got, links); start = (old, was)
-        asked = sum(map(len, add))+sum(map(len, drop))
-        done = sum(len(a & n) for a, n in zip(add, now))+sum(len(d-n) for d, n in zip(drop, now))
-        unasked = len(got-old-nodes)+len(links-was-arrows); lost = len((old & nodes)-got)+len((was & arrows)-links)
-        t['asked'] += asked; t['done'] += done; t['unasked'] += unasked; t['lost'] += lost
-        t['whole'] += asked == done and not unasked and not lost
-        t['most'] += done >= .8*asked and not unasked and not lost
-        t['nothing'] += done == 0 and asked > 0
-    n = len(rows); pct = lambda a, b: f'{a} of {b} ({round(100*a/max(1, b))}%)'
-    print(f"| {name} | {pct(t['done'], t['asked'])} | {t['unasked']} | {t['lost']} | {pct(t['whole'], n)} | {pct(t['most'], n)} | {pct(t['nothing'], n)} |")
+def steps(case, row):
+    old, was, nodes, arrows = case; got, links = set(row['got']), set(row['links'])
+    done = ignored = wrong = 0
+    for start, want, now in ((old, nodes, got), (was, arrows, links)):
+        add, drop = want-start, start-want
+        made = len(add & now)+len(drop-now); missing = len(add-now)+len(drop & now)
+        unasked = len(now-start-want); lost = len((start & want)-now)
+        done += made; wrong += unasked+lost
+        # A wrong name or a reversed arrow stands in the place of a requested step: that step is wrong, not ignored.
+        ignored += missing-min(len(add-now), unasked)
+    return done, ignored, wrong
+def table(cases, results):
+    yield '| Model | steps | succeeded | ignored | wrong | score | whole drawings |'
+    yield '| --- | ---: | ---: | ---: | ---: | ---: | ---: |'
+    for name, rows in results:
+        assert {r['id'] for r in rows} == set(cases), name
+        d = i = w = whole = 0
+        for r in rows:
+            a, b, c = steps(cases[r['id']], r); d += a; i += b; w += c; whole += not b and not c
+        t = d+i+w; pct = lambda x: round(100*x/t)
+        yield f'| {name} | {t} | {pct(d)}% | {pct(i)}% | {pct(w)}% | {pct(d)-pct(w)} | {whole} of {len(rows)} |'
+def read(path):
+    cases = {}
+    for l in open(path):
+        q = json.loads(l); edge = lambda e: '>'.join(map(norm, e))
+        cases[q['id']] = ({norm(n) for n in q['board']['nodes']}, {edge(e) for e in q['board']['edges']}, {norm(n) for n in q['nodes']}, {edge(e) for e in q['edges']})
+    return cases
+if __name__ == '__main__':
+    print('\n'.join(table(read(sys.argv[1]), [(x.split('=', 1)[0], json.load(open(x.split('=', 1)[1]))['rows']) for x in sys.argv[2:]])))

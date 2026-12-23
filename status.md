@@ -1,4 +1,4 @@
-# Status · 23 December 2026, 17:50
+# Status · 23 December 2026, 18:35
 
 Rewritten each time. Next steps and the questions for review are in [PLAN.md](PLAN.md).
 
@@ -34,6 +34,26 @@ Not a page measurement. Train on some name versions of each of about 2,450 writt
 | best case, names known in advance: one capitalised word · the same 16 names | 80 · 86 |
 
 With placeholders and 6 versions, by the names in the request: one capitalised word 92, capitalised with several words 89, no capital 81, with a number 67.
+
+## On the path of the page, by steps
+
+The owner asked for a measure that does not hide progress. A step is one node or one arrow the request adds or removes. Succeeded: it is on the drawing. Ignored: it is missing and nothing stands in its place. Wrong: something else was done, a wrong name, a reversed arrow, an unasked node or arrow, or a lost part. Score = succeeded − wrong: 0 for doing nothing, 100 for perfect. [Code](tools/simulation/starts162/parts.py). The two trials start from `repair112`, see six name versions of each written request, drawing rows only, and are not candidates; they differ only in the placeholders.
+
+| Test | Model | succeeded | ignored | wrong | score | whole drawings |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| taught wordings, new names, 268 | `repair112` | 24% | 62% | 14% | 10 | 23 |
+| | round 3 | 75% | 14% | 11% | 64 | 155 |
+| | trial without placeholders | 82% | 8% | 10% | 72 | 182 |
+| | trial with placeholders | 90% | 4% | 6% | **84** | 216 |
+| new drawing requests, 200 | `repair112` | 33% | 53% | 14% | 19 | 62 |
+| | round 3 | 68% | 15% | 18% | 50 | 108 |
+| | trial without placeholders | 70% | 15% | 15% | 55 | 109 |
+| | trial with placeholders | 76% | 12% | 13% | **63** | 123 |
+| a node referred to without its name, 160 | `repair112` | 22% | 66% | 11% | 11 | 6 |
+| | trial without placeholders | 64% | 11% | 25% | 39 | 54 |
+| | trial with placeholders | 68% | 7% | 25% | **43** | 55 |
+
+Changes to a prepared drawing, 300, whole results only so far: `repair112` 266, trial without placeholders 147, with 179. The trials never saw the earlier data in the new encoding.
 
 ## A node referred to without its name
 
