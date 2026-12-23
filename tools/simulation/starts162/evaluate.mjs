@@ -49,9 +49,16 @@ for(const [i,q] of readFileSync(file,'utf8').trim().split('\n').map(JSON.parse).
   m.right=[...E].filter(e=>links.has(e)).length
   m.reversed=[...E].filter(e=>!links.has(e)&&links.has(e.split('>').reverse().join('>'))).length
   m.extraEdge=+[...links].some(e=>!E.has(e))
-  m.exact=+(N.size===got.size&&!m.missingNode&&links.size===E.size&&m.right===E.size)
+  // A case may also state the colour and the shape that some nodes must end with; every other node keeps its own.
+  const look=Object.fromEntries(nodes(state.scene).map(o=>[norm(o.label),[o.colour,o.shape]]))
+  const shape=v=>runtime.host.book.shape[v]??v
+  const wanted=new Map([...N].map(n=>[n,['grey','rounded']]))
+  for(const [n,v] of Object.entries(q.colours??{}))wanted.get(norm(n))[0]=v
+  for(const [n,v] of Object.entries(q.shapes??{}))wanted.get(norm(n))[1]=shape(v)
+  const looks=!q.colours&&!q.shapes||[...wanted].every(([n,w])=>!look[n]||look[n][0]===w[0]&&look[n][1]===w[1])
+  m.exact=+(N.size===got.size&&!m.missingNode&&links.size===E.size&&m.right===E.size&&looks)
   for(const g of [q.group,'ALL'])for(const k in m)(totals[g]??={})[k]=(totals[g][k]??0)+m[k]
-  rows.push({id:q.id,...m,error:error??r?.error,got:[...got],links:[...links],calls})
+  rows.push({id:q.id,...m,error:error??r?.error,got:[...got],links:[...links],...q.colours||q.shapes?{look,wanted:Object.fromEntries(wanted)}:{},calls})
 }
 writeFileSync(out,JSON.stringify({stem,mode,totals,rows}),{flag:'wx'})
 await model.close?.();await runtime.lib.close();await close()
