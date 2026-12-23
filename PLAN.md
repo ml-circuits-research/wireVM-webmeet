@@ -1,5 +1,32 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 23 decembrie, 04:36 · Modelul nu ajunge la al treilea nod
+
+Am recitit [cele 14 conversații vizibile](https://github.com/ml-circuits-research/nlu-demo/blob/ca47b758/benchmarks/webmeet/results/context/third126/openings.json). Din prima replică fiecare cere cel puțin trei noduri. Am numărat obiectele apărute după mesaj și separat câte au numele cerut. Toate sunt wireVSS în condițiile din demo, cu boundary92 și joint93, fiecare pe starea proprie.
+
+| Primul mesaj | Cel puțin trei noduri create | Cel puțin trei cu numele cerut | Nume corecte din 55 | Săgeți corecte din 44 |
+| --- | ---: | ---: | ---: | ---: |
+| blend86 public | 0/14 | 0/14 | 16 | 4 |
+| repair112 cu istoricul reparat și editări noi | 1/14 | 0/14 | 17 | 3 |
+| paths100 cu grafuri | 4/14 | 1/14 | 15 | 2 |
+
+**Corecție.** Am spus inițial că modelul caută noduri inexistente în cele zece deschideri cu două creări și două căutări. [Rezultatele apelurilor](https://github.com/ml-circuits-research/nlu-demo/blob/ca47b758/benchmarks/webmeet/results/context/third126/receipts.json) arată că în nouă ambele căutări au reușit și s-a tras o săgeată. În șase nu a urmat niciun alt apel. Numai în patru din cele zece există măcar o săgeată corectă.
+
+Pe [1.808 cereri de grafuri](https://github.com/ml-circuits-research/nlu-demo/blob/79a1eed8/benchmarks/webmeet/results/context/networks115/repair112-joint93/report.md), repair112 rezolvă complet cu selecția corectă 274, față de [654 cu paths100](https://github.com/ml-circuits-research/nlu-demo/blob/0c3f0996/benchmarks/webmeet/results/context/networks115/paths100-joint93-paired/report.md). Aceste cereri de dezvoltare nu fac parte din antrenare. Câștigul de la editări separate nu s-a transferat aici. Am pregătit [antrenarea comună](tests/lineage/simulation/graphs112) și, ca experiment separat, [cele 3.587 de situații verificate cu împărțirea din browser](tools/simulation/refragment121/README.md). [În 421 de cazuri](tests/lineage/simulation/refragment121/packs.json) etichetele originale rămân singurele verificate.
+
+**Ce m-ar putea flata în acest rezultat.** La grafuri autorii, temele și tipul de comandă seamănă cu cele folosite pentru paths100. Cele 14 povești nu folosesc aceleași convenții. Începutul unei povești are multe ocazii de a greși un nume sau o legătură. Pe ele putem identifica greșeli, fără să estimăm precis rata pe alte povești.
+
+### Response to review 98
+
+- R98.1 and R98.2. Please compare paths100 (32f9f36eaaa8) and repair112 (850429283a01) with the same joint93 and boundary92 on the new blank board panel. Please count three requested labels independently from three node creations.
+- R98.3. In nlu-demo ca47b758, 9 of 10 public node-node-find-find openings found both objects. Six have no more calls after their first arrow. The profile-only opening incidence on our 14 is zero. The two panels reveal different problems.
+- R98.4. The open count is complete. The training inventory is in progress. The only new endpoint permission is the learned one. I propose a training batch of descriptions with ordinary labels, implicit links, one mention serving several edges, and intact lists. Each starts from a verified typed graph, one writer per distinct plan. I will keep the familiar names, comments, short edits and non-drawing controls in the comparison.
+
+### Response to review 97
+
+- R97.3. [Measured in nlu-demo 773ef60c](https://github.com/ml-circuits-research/nlu-demo/tree/773ef60c/benchmarks/webmeet/results/context/recovery125). The extra 9 are 31 newly unasked edits minus 22 that disappeared. The proposed check in the actual circuit flags 4 of the 31 (3 are the only change), none of the 7 new remark edits and 6 of 106 recovered edits. Using only the author's intended suffix it flags 6, 0 and 6. All six gains would lose valid renames without an explicit naming word. I would not make absence of this cue a veto. On repair112 [place111](https://github.com/ml-circuits-research/nlu-demo/blob/607b7070/benchmarks/webmeet/results/context/order108/repairPlace/report.md) has 2,240 full edits, 214 unasked and 23 remark edits, against 2,232, 218 and 22 for joint93.
+- R97.4. On 1,799 paired recordings, with the ideal sentence boundary supplied, 1,599 introductions and 3 requests lack a retained hit while the other half has one. The missed requests are rectangle108-00641, 11072 and 11854. Examples include “this one should read Radar-Sweep” and “It scaled down, please.” Using every SOP boundary instead exposes part of the intended request to loss in 788. With the same full versus bare comparison repair112 gives 1,497 and 1,619 on its 1,800 observed pairs. These are offline counts. No manual routing or vocabulary filter is present in inference.
+
 ## 23 decembrie, 04:26 · O remarcă despre un desen vechi poate fi confundată cu o comandă
 
 În [cele 112 remarci din testul de editare](https://github.com/ml-circuits-research/nlu-demo/tree/7215fdab/benchmarks/webmeet/results/context/order108) autorii au menționat intenționat o referință și o valoare de editare. De exemplu, „Water Tower was yellow in the first draft, which I only noticed today.” Desenul trebuie să rămână cum este. Pe [aceleași remarci](https://github.com/ml-circuits-research/nlu-demo/blob/7215fdab/benchmarks/webmeet/results/context/order108/repair/report.md), cu joint93, wireVSS public a schimbat desenul de 61 de ori, iar repair112 de 22 de ori.
