@@ -1,4 +1,4 @@
-# Status · 23 December 2026, 23:50
+# Status · 24 December 2026, 00:10
 
 Rewritten each time. Next steps and questions: [PLAN.md](PLAN.md). The other session's answer: [review.md](review.md).
 
@@ -34,7 +34,9 @@ decomposition90 with the suite's own splitter, `repair112` · candidate: exact 7
 - **The built page.** The stage script takes every policy file from the committed HEAD of wireVM-webmeet; the loader of the site applies the version of execution the model names. The site asks before it deletes; the visitor of the cases confirms. Candidate, all five sets of cases with a final drawing, 1,049 cases: the staged site and the loader path give the same drawing in every case.
 - **The register of the conversation**, in the virtual machine ([register.mjs](wireVMTools/common/register.mjs), words in `worlds/diagram/editor/register.json` of sop-llm-dataset): after each message the nodes it named or worked on are recorded in order; a lookup of both, them, all three, the other one, the rest, the first, the second, the last is answered from it. No tool has rules of its own and no word is in the code. With it the candidate, unchanged, goes from 67 to 69 whole on the cases of two messages.
 - **Remark rows.** A remark about one node of the drawing is taught as a lookup of that node and an acknowledgement, so the node becomes the one talked about. A fit of version 2 on the corrected rows is running, with 2,908 earlier rows kept with the drawing of today.
-- **Rows taught through the register**: one lookup of the pointing expression when the virtual machine resolves it to the nodes the message works on; 122 a name version in the 300 conversations with references. Data for the next fit is being built.
+- **Rows taught through the register**: one lookup of the pointing expression when the virtual machine resolves it to the nodes the message works on; 122 a name version in the 300 conversations with references. Packed, 16 of 16, for the fit after this one.
+- **Name rule repaired** ([whole-name.mjs](wireVMTools/diagram/parameters/whole-name.mjs)): a nominal that runs into the label of another node says nothing about the name on that side, and a word the drawing uses for a node ends a name. Candidate, unchanged: changes to a prepared drawing 262 → 264 whole of 300, score 79 → 80; the five sets of cases and decomposition90 unchanged. In one file of earlier rows all 105 rows the rule had changed are right again; the count over all files is running.
+- **Where unasked nodes and arrows come from**, candidate, held-out wordings and new drawing requests: of 100 unasked nodes, 82 are the hint of the policy itself (40 ordinary words, 23 a name with extra words, 19 a piece of a name), 18 a change by a tool. Unasked arrows: 100 between asked nodes, 87 with an unasked node, 36 reversed; the policy chains a list after a verb it does not know. Whole drawings by number of nodes asked: 2 nodes 43 of 64, 3 nodes 87 of 154, 4 nodes 59 of 146, 5 nodes 20 of 54, 6 nodes 7 of 24, 7 or more 4 of 10.
 
 ## Tested and dropped
 
