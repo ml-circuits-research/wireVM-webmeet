@@ -1,0 +1,216 @@
+{
+  "version": "span99.bigru.v1",
+  "inputs": "1275f9d2d22392641100e39fdfc84971a5e60cae2f2c766ec6e924fdfdcde285",
+  "source": "f4e0c82607d4ea26ce69abc08588831246417dc7a226445211860b40e8116c84",
+  "featureFiles": {
+    "tools/simulation/span99/prepare.mjs": "818e8fde1ba339602c2aedfc9fdc97b85ff760a7240677f4fda02074a71ca4e7",
+    "tools/simulation/span99/features.mjs": "648429c353fb4a5d05dfcbba3b6a589aea3b847c7f0db065b7c13333410466e0",
+    "tools/simulation/span99/project.mjs": "01cfbf7432ce3d02c1d25f6d89ffd810fa067983b00df1c28c8250d37d9184e7",
+    "models/common/training/translate.mjs": "c88d308ac56b110fcb08ac8983b3586184097eedc55e18f3004ab3a7b87c37d9",
+    "wireVMTools/common/parser.mjs": "de672c4b40ba342dc5d7bce90dc75334ee3528b3a59804f791a5ecf74c50a648",
+    "wireVMTools/common/wires.mjs": "4f36b8fcf5adab58333347e9ec5e88c50cb831bbd86663e805eab7cb16f32016"
+  },
+  "inputsMeta": {
+    "train": {
+      "messages": 7201,
+      "parents": 230,
+      "entries": 166131,
+      "gaps": 158930,
+      "cuts": 10619,
+      "byGoals": {
+        "1": 1842,
+        "2": 1831,
+        "3": 1796,
+        "4": 1732
+      },
+      "tight": {
+        "represented": 5838,
+        "other finite predicate required": 119,
+        "indivisible source range": 475,
+        "no closed clause": 293,
+        "nonlocal support": 387,
+        "unrepresentable connector reference": 74,
+        "indivisible connector": 15
+      },
+      "shared": {
+        "represented": 6292,
+        "other finite predicate required": 320,
+        "indivisible source range": 58,
+        "nonlocal support": 226,
+        "no exclusive lexical anchor": 65,
+        "no closed clause": 94,
+        "unrepresentable connector reference": 127,
+        "indivisible connector": 19
+      }
+    },
+    "development": {
+      "messages": 2162,
+      "parents": 69,
+      "entries": 49488,
+      "gaps": 47326,
+      "cuts": 3113,
+      "byGoals": {
+        "1": 590,
+        "2": 540,
+        "3": 523,
+        "4": 509
+      },
+      "tight": {
+        "represented": 1745,
+        "indivisible source range": 119,
+        "unrepresentable connector reference": 25,
+        "no closed clause": 104,
+        "nonlocal support": 116,
+        "other finite predicate required": 47,
+        "indivisible connector": 6
+      },
+      "shared": {
+        "represented": 1882,
+        "nonlocal support": 71,
+        "other finite predicate required": 90,
+        "unrepresentable connector reference": 40,
+        "no closed clause": 39,
+        "no exclusive lexical anchor": 22,
+        "indivisible source range": 11,
+        "indivisible connector": 7
+      }
+    }
+  },
+  "crossFoldOccurrences": [],
+  "method": "b25a412e32b18af233ffff7fa3ba1048fb6a19a0b1ddcf10b2a6a4e5b0cd058d",
+  "weights": "2ad16e0b1a7d481758d37a07c8ab4a64b6580806daad1bc4efd1bf945728df1f",
+  "scores": "6dbc258593526dba7a38c2918262b247adfcb9e371e1e1e99371a0a14efdd21f",
+  "config": {
+    "lexical": false,
+    "numeric": 100,
+    "word": 0,
+    "gram": 0,
+    "projection": 48,
+    "state": 32,
+    "gap": 32,
+    "dropout": 0.1
+  },
+  "parameters": 25810,
+  "bytes": 140166,
+  "compressedBytes": 104457,
+  "tensorBytes": 103240,
+  "device": "cpu",
+  "torch": "2.14.0+cu130",
+  "seed": 731,
+  "epochs": 16,
+  "batch": 64,
+  "threads": 4,
+  "learningRate": 0.003,
+  "optimizer": "AdamW",
+  "trainingMessages": 7201,
+  "noGapTraining": 0,
+  "curve": [
+    {
+      "epoch": 1,
+      "trainGapNLL": 0.1300879605466995
+    },
+    {
+      "epoch": 2,
+      "trainGapNLL": 0.04544197637322916
+    },
+    {
+      "epoch": 3,
+      "trainGapNLL": 0.036548906944918094
+    },
+    {
+      "epoch": 4,
+      "trainGapNLL": 0.031786035119942005
+    },
+    {
+      "epoch": 5,
+      "trainGapNLL": 0.028399887320086924
+    },
+    {
+      "epoch": 6,
+      "trainGapNLL": 0.02583601598088222
+    },
+    {
+      "epoch": 7,
+      "trainGapNLL": 0.02391241629093647
+    },
+    {
+      "epoch": 8,
+      "trainGapNLL": 0.02247562627649999
+    },
+    {
+      "epoch": 9,
+      "trainGapNLL": 0.021040006844560196
+    },
+    {
+      "epoch": 10,
+      "trainGapNLL": 0.020410499229675836
+    },
+    {
+      "epoch": 11,
+      "trainGapNLL": 0.019296377385225605
+    },
+    {
+      "epoch": 12,
+      "trainGapNLL": 0.01841589596755906
+    },
+    {
+      "epoch": 13,
+      "trainGapNLL": 0.01729316564255367
+    },
+    {
+      "epoch": 14,
+      "trainGapNLL": 0.016843700496858304
+    },
+    {
+      "epoch": 15,
+      "trainGapNLL": 0.016469765815120087
+    },
+    {
+      "epoch": 16,
+      "trainGapNLL": 0.015736860863335034
+    }
+  ],
+  "development": {
+    "1": {
+      "messages": 590,
+      "gaps": 8950,
+      "assigned": 0,
+      "selected": 89,
+      "exact": 515,
+      "extra": 89,
+      "missed": 0,
+      "matched": 0
+    },
+    "3": {
+      "messages": 523,
+      "gaps": 12844,
+      "assigned": 1046,
+      "selected": 1039,
+      "exact": 442,
+      "extra": 46,
+      "missed": 53,
+      "matched": 993
+    },
+    "2": {
+      "messages": 540,
+      "gaps": 10015,
+      "assigned": 540,
+      "selected": 542,
+      "exact": 471,
+      "extra": 38,
+      "missed": 36,
+      "matched": 504
+    },
+    "4": {
+      "messages": 509,
+      "gaps": 15517,
+      "assigned": 1527,
+      "selected": 1524,
+      "exact": 425,
+      "extra": 48,
+      "missed": 51,
+      "matched": 1476
+    }
+  },
+  "seconds": 82.07216118200449
+}

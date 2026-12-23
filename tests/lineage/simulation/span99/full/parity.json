@@ -1,0 +1,461 @@
+{
+  "implementation": {
+    "tools/simulation/span99/scorer.mjs": "ab800230f1e294916ea3c8cef166c661089368a972805b88d91c313a2a1f6dc0",
+    "tools/simulation/span99/verify.mjs": "47db55d0269e385c9bc99a4201246ede8589bf42b3fe2136c87e03616288d85e",
+    "tools/simulation/span99/project.mjs": "01cfbf7432ce3d02c1d25f6d89ffd810fa067983b00df1c28c8250d37d9184e7",
+    "tools/simulation/span99/features.mjs": "648429c353fb4a5d05dfcbba3b6a589aea3b847c7f0db065b7c13333410466e0"
+  },
+  "source": "f4e0c82607d4ea26ce69abc08588831246417dc7a226445211860b40e8116c84",
+  "inputs": "1275f9d2d22392641100e39fdfc84971a5e60cae2f2c766ec6e924fdfdcde285",
+  "weights": "c56590cc84991169c853a63554986bc9cce767192217972bcd1ad626599f13bf",
+  "version": "span99.bigru.v1",
+  "lexical": true,
+  "bytes": 708471,
+  "compressedBytes": 498254,
+  "tensorBytes": 459752,
+  "parameters": 114938,
+  "receipts": "e9bc1c9bec0c0a322ff0c60d8a2ce46a89df461a426b487d0cd3dc5ffefc1f3f",
+  "parity": {
+    "messages": 2162,
+    "gaps": 47326,
+    "maxAbs": 0.0000026226043701171875,
+    "mismatches": [],
+    "peak": {
+      "id": "clauses99-09814",
+      "offset": 9
+    }
+  },
+  "latencyMs": {
+    "parse": 1.1210899999999953,
+    "decode": {
+      "tight": 10.848355000000005,
+      "shared": 4.309943000000004
+    },
+    "node": "v22.23.2",
+    "cpu": "unknown",
+    "description": "One process. Alternating mode order, SOP features through projection. Reader, file IO and drawing excluded.",
+    "tight": {
+      "n": 2162,
+      "median": 1.1236019999996643,
+      "p95": 2.4974600000000464,
+      "max": 9.675040999999993,
+      "mean": 1.2672022571692938
+    },
+    "shared": {
+      "n": 2162,
+      "median": 1.12739399999964,
+      "p95": 2.5128199999999197,
+      "max": 5.322489000000019,
+      "mean": 1.2631304708603173
+    }
+  },
+  "baselineNoCuts": {
+    "1": {
+      "messages": 590,
+      "exact": 590,
+      "gaps": 8950,
+      "assigned": 0,
+      "selected": 0,
+      "matched": 0,
+      "extra": 0,
+      "missed": 0,
+      "messagesWithExtra": 0,
+      "messagesWithMiss": 0,
+      "wrongCount": 0,
+      "allMissed": 0
+    },
+    "2": {
+      "messages": 540,
+      "exact": 0,
+      "gaps": 10015,
+      "assigned": 540,
+      "selected": 0,
+      "matched": 0,
+      "extra": 0,
+      "missed": 540,
+      "messagesWithExtra": 0,
+      "messagesWithMiss": 540,
+      "wrongCount": 540,
+      "allMissed": 540
+    },
+    "3": {
+      "messages": 523,
+      "exact": 0,
+      "gaps": 12844,
+      "assigned": 1046,
+      "selected": 0,
+      "matched": 0,
+      "extra": 0,
+      "missed": 1046,
+      "messagesWithExtra": 0,
+      "messagesWithMiss": 523,
+      "wrongCount": 523,
+      "allMissed": 523
+    },
+    "4": {
+      "messages": 509,
+      "exact": 0,
+      "gaps": 15517,
+      "assigned": 1527,
+      "selected": 0,
+      "matched": 0,
+      "extra": 0,
+      "missed": 1527,
+      "messagesWithExtra": 0,
+      "messagesWithMiss": 509,
+      "wrongCount": 509,
+      "allMissed": 509
+    },
+    "all": {
+      "messages": 2162,
+      "exact": 590,
+      "gaps": 47326,
+      "assigned": 3113,
+      "selected": 0,
+      "matched": 0,
+      "extra": 0,
+      "missed": 3113,
+      "messagesWithExtra": 0,
+      "messagesWithMiss": 1572,
+      "wrongCount": 1572,
+      "allMissed": 1572
+    }
+  },
+  "rawPredictions": {
+    "1": {
+      "messages": 590,
+      "exact": 589,
+      "gaps": 8950,
+      "assigned": 0,
+      "selected": 1,
+      "matched": 0,
+      "extra": 1,
+      "missed": 0,
+      "messagesWithExtra": 1,
+      "messagesWithMiss": 0,
+      "wrongCount": 1,
+      "allMissed": 0
+    },
+    "2": {
+      "messages": 540,
+      "exact": 518,
+      "gaps": 10015,
+      "assigned": 540,
+      "selected": 526,
+      "matched": 520,
+      "extra": 6,
+      "missed": 20,
+      "messagesWithExtra": 6,
+      "messagesWithMiss": 20,
+      "wrongCount": 18,
+      "allMissed": 20
+    },
+    "3": {
+      "messages": 523,
+      "exact": 501,
+      "gaps": 12844,
+      "assigned": 1046,
+      "selected": 1034,
+      "matched": 1028,
+      "extra": 6,
+      "missed": 18,
+      "messagesWithExtra": 6,
+      "messagesWithMiss": 17,
+      "wrongCount": 21,
+      "allMissed": 1
+    },
+    "4": {
+      "messages": 509,
+      "exact": 457,
+      "gaps": 15517,
+      "assigned": 1527,
+      "selected": 1484,
+      "matched": 1476,
+      "extra": 8,
+      "missed": 51,
+      "messagesWithExtra": 8,
+      "messagesWithMiss": 45,
+      "wrongCount": 51,
+      "allMissed": 1
+    },
+    "all": {
+      "messages": 2162,
+      "exact": 2065,
+      "gaps": 47326,
+      "assigned": 3113,
+      "selected": 3045,
+      "matched": 3024,
+      "extra": 21,
+      "missed": 89,
+      "messagesWithExtra": 21,
+      "messagesWithMiss": 82,
+      "wrongCount": 91,
+      "allMissed": 22
+    }
+  },
+  "crossFold": {
+    "groups": [],
+    "trainingRows": 0,
+    "developmentRows": 0
+  },
+  "withoutRepeatedInputs": {
+    "1": {
+      "messages": 590,
+      "exact": 589,
+      "gaps": 8950,
+      "assigned": 0,
+      "selected": 1,
+      "matched": 0,
+      "extra": 1,
+      "missed": 0,
+      "messagesWithExtra": 1,
+      "messagesWithMiss": 0,
+      "wrongCount": 1,
+      "allMissed": 0
+    },
+    "2": {
+      "messages": 540,
+      "exact": 518,
+      "gaps": 10015,
+      "assigned": 540,
+      "selected": 526,
+      "matched": 520,
+      "extra": 6,
+      "missed": 20,
+      "messagesWithExtra": 6,
+      "messagesWithMiss": 20,
+      "wrongCount": 18,
+      "allMissed": 20
+    },
+    "3": {
+      "messages": 523,
+      "exact": 501,
+      "gaps": 12844,
+      "assigned": 1046,
+      "selected": 1034,
+      "matched": 1028,
+      "extra": 6,
+      "missed": 18,
+      "messagesWithExtra": 6,
+      "messagesWithMiss": 17,
+      "wrongCount": 21,
+      "allMissed": 1
+    },
+    "4": {
+      "messages": 509,
+      "exact": 457,
+      "gaps": 15517,
+      "assigned": 1527,
+      "selected": 1484,
+      "matched": 1476,
+      "extra": 8,
+      "missed": 51,
+      "messagesWithExtra": 8,
+      "messagesWithMiss": 45,
+      "wrongCount": 51,
+      "allMissed": 1
+    },
+    "all": {
+      "messages": 2162,
+      "exact": 2065,
+      "gaps": 47326,
+      "assigned": 3113,
+      "selected": 3045,
+      "matched": 3024,
+      "extra": 21,
+      "missed": 89,
+      "messagesWithExtra": 21,
+      "messagesWithMiss": 82,
+      "wrongCount": 91,
+      "allMissed": 22
+    }
+  },
+  "summary": {
+    "tight": {
+      "effective": {
+        "1": {
+          "messages": 590,
+          "exact": 589,
+          "gaps": 8950,
+          "assigned": 0,
+          "selected": 1,
+          "matched": 0,
+          "extra": 1,
+          "missed": 0,
+          "messagesWithExtra": 1,
+          "messagesWithMiss": 0,
+          "wrongCount": 1,
+          "allMissed": 0
+        },
+        "2": {
+          "messages": 540,
+          "exact": 428,
+          "gaps": 10015,
+          "assigned": 540,
+          "selected": 431,
+          "matched": 428,
+          "extra": 3,
+          "missed": 112,
+          "messagesWithExtra": 3,
+          "messagesWithMiss": 112,
+          "wrongCount": 109,
+          "allMissed": 112
+        },
+        "3": {
+          "messages": 523,
+          "exact": 365,
+          "gaps": 12844,
+          "assigned": 1046,
+          "selected": 750,
+          "matched": 748,
+          "extra": 2,
+          "missed": 298,
+          "messagesWithExtra": 2,
+          "messagesWithMiss": 156,
+          "wrongCount": 158,
+          "allMissed": 142
+        },
+        "4": {
+          "messages": 509,
+          "exact": 305,
+          "gaps": 15517,
+          "assigned": 1527,
+          "selected": 963,
+          "matched": 963,
+          "extra": 0,
+          "missed": 564,
+          "messagesWithExtra": 0,
+          "messagesWithMiss": 204,
+          "wrongCount": 204,
+          "allMissed": 178
+        },
+        "all": {
+          "messages": 2162,
+          "exact": 1687,
+          "gaps": 47326,
+          "assigned": 3113,
+          "selected": 2145,
+          "matched": 2139,
+          "extra": 6,
+          "missed": 974,
+          "messagesWithExtra": 6,
+          "messagesWithMiss": 472,
+          "wrongCount": 472,
+          "allMissed": 432
+        }
+      },
+      "projected": {
+        "represented": 1751,
+        "indivisible source range": 118,
+        "unrepresentable connector reference": 24,
+        "no closed clause": 106,
+        "nonlocal support": 114,
+        "other finite predicate required": 44,
+        "indivisible connector": 5
+      },
+      "assignedRepresentability": {
+        "represented": 1745,
+        "indivisible source range": 119,
+        "unrepresentable connector reference": 25,
+        "no closed clause": 104,
+        "nonlocal support": 116,
+        "other finite predicate required": 47,
+        "indivisible connector": 6
+      }
+    },
+    "shared": {
+      "effective": {
+        "1": {
+          "messages": 590,
+          "exact": 589,
+          "gaps": 8950,
+          "assigned": 0,
+          "selected": 1,
+          "matched": 0,
+          "extra": 1,
+          "missed": 0,
+          "messagesWithExtra": 1,
+          "messagesWithMiss": 0,
+          "wrongCount": 1,
+          "allMissed": 0
+        },
+        "2": {
+          "messages": 540,
+          "exact": 472,
+          "gaps": 10015,
+          "assigned": 540,
+          "selected": 476,
+          "matched": 472,
+          "extra": 4,
+          "missed": 68,
+          "messagesWithExtra": 4,
+          "messagesWithMiss": 68,
+          "wrongCount": 64,
+          "allMissed": 68
+        },
+        "3": {
+          "messages": 523,
+          "exact": 406,
+          "gaps": 12844,
+          "assigned": 1046,
+          "selected": 833,
+          "matched": 831,
+          "extra": 2,
+          "missed": 215,
+          "messagesWithExtra": 2,
+          "messagesWithMiss": 115,
+          "wrongCount": 117,
+          "allMissed": 100
+        },
+        "4": {
+          "messages": 509,
+          "exact": 347,
+          "gaps": 15517,
+          "assigned": 1527,
+          "selected": 1097,
+          "matched": 1096,
+          "extra": 1,
+          "missed": 431,
+          "messagesWithExtra": 1,
+          "messagesWithMiss": 161,
+          "wrongCount": 162,
+          "allMissed": 133
+        },
+        "all": {
+          "messages": 2162,
+          "exact": 1814,
+          "gaps": 47326,
+          "assigned": 3113,
+          "selected": 2407,
+          "matched": 2399,
+          "extra": 8,
+          "missed": 714,
+          "messagesWithExtra": 8,
+          "messagesWithMiss": 344,
+          "wrongCount": 344,
+          "allMissed": 301
+        }
+      },
+      "projected": {
+        "represented": 1883,
+        "nonlocal support": 71,
+        "other finite predicate required": 88,
+        "unrepresentable connector reference": 38,
+        "no closed clause": 41,
+        "no exclusive lexical anchor": 22,
+        "indivisible source range": 14,
+        "indivisible connector": 5
+      },
+      "assignedRepresentability": {
+        "represented": 1882,
+        "nonlocal support": 71,
+        "other finite predicate required": 90,
+        "unrepresentable connector reference": 40,
+        "no closed clause": 39,
+        "no exclusive lexical anchor": 22,
+        "indivisible source range": 11,
+        "indivisible connector": 7
+      }
+    }
+  }
+}
