@@ -1,4 +1,7 @@
 export const jobs={
+  opusrectangle108:['opusrectangle108','rectangle108'],
+  sonnetrectangle108:['sonnetrectangle108','rectangle108'],
+  haikurectangle108:['haikurectangle108','rectangle108'],
   opuscount104:['opuscount104','count104'],
   sonnetcount104:['sonnetcount104','count104'],
   haikucount104:['haikucount104','count104'],
