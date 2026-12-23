@@ -1,0 +1,279 @@
+{
+  "sources": {
+    "independent": {
+      "reader": {
+        "model": "23342f01014c631b3e9fc6275711ea44344f70e47f6b5e6bf7aa76facdc66f1c",
+        "bundle": "0ebcc5f74057f06b59b13b179a419dd2e52aab478b070652a4f1ce0e428cd93e"
+      },
+      "source": "6cee1650f96de98b85a580c5be3efbcc37c143b9d40f3d9047793ad627f5da01"
+    },
+    "dependent": {
+      "reader": {
+        "model": "23342f01014c631b3e9fc6275711ea44344f70e47f6b5e6bf7aa76facdc66f1c",
+        "bundle": "0ebcc5f74057f06b59b13b179a419dd2e52aab478b070652a4f1ce0e428cd93e"
+      },
+      "source": "4f8d3002adc509d5e8736a8dff5167a736e266f86c03690bc1e4caf98030c5e0"
+    },
+    "controls": {
+      "reader": {
+        "model": "23342f01014c631b3e9fc6275711ea44344f70e47f6b5e6bf7aa76facdc66f1c",
+        "bundle": "0ebcc5f74057f06b59b13b179a419dd2e52aab478b070652a4f1ce0e428cd93e"
+      },
+      "source": "b44daf0da67cf4b335e1e5ae383a8a8d116d0c3d01ba3e9d585a009843b27073"
+    }
+  },
+  "method": "5bb7160812ce36fabae489773b33fbe4036d51a65f0c083adab97fe57576a791",
+  "pins": {
+    "full-tight": {
+      "tests/lineage/simulation/span99/inputs.json": "1275f9d2d22392641100e39fdfc84971a5e60cae2f2c766ec6e924fdfdcde285",
+      "tests/lineage/simulation/span99/full/fit.json": "e57c60c7d904dc9b9cc051f2804e4d6afc27032559aedb39c765aed21ba8ca65",
+      "tests/lineage/simulation/span99/full/weights.json": "c56590cc84991169c853a63554986bc9cce767192217972bcd1ad626599f13bf",
+      "tests/lineage/simulation/span99/full/parity.json": "5a34a2f68d06b9ef3651d0f409aad6d4f0f9baef939b236c72b6f961c2fea019",
+      "tools/simulation/span99/prepare.mjs": "818e8fde1ba339602c2aedfc9fdc97b85ff760a7240677f4fda02074a71ca4e7",
+      "tools/simulation/span99/features.mjs": "648429c353fb4a5d05dfcbba3b6a589aea3b847c7f0db065b7c13333410466e0",
+      "tools/simulation/span99/project.mjs": "01cfbf7432ce3d02c1d25f6d89ffd810fa067983b00df1c28c8250d37d9184e7",
+      "models/common/training/translate.mjs": "c88d308ac56b110fcb08ac8983b3586184097eedc55e18f3004ab3a7b87c37d9",
+      "wireVMTools/common/parser.mjs": "de672c4b40ba342dc5d7bce90dc75334ee3528b3a59804f791a5ecf74c50a648",
+      "wireVMTools/common/wires.mjs": "4f36b8fcf5adab58333347e9ec5e88c50cb831bbd86663e805eab7cb16f32016",
+      "tools/simulation/span99/scorer.mjs": "ab800230f1e294916ea3c8cef166c661089368a972805b88d91c313a2a1f6dc0",
+      "tools/simulation/span99/verify.mjs": "47db55d0269e385c9bc99a4201246ede8589bf42b3fe2136c87e03616288d85e",
+      "tools/simulation/span99/train.py": "b25a412e32b18af233ffff7fa3ba1048fb6a19a0b1ddcf10b2a6a4e5b0cd058d"
+    },
+    "full-shared": {
+      "tests/lineage/simulation/span99/inputs.json": "1275f9d2d22392641100e39fdfc84971a5e60cae2f2c766ec6e924fdfdcde285",
+      "tests/lineage/simulation/span99/full/fit.json": "e57c60c7d904dc9b9cc051f2804e4d6afc27032559aedb39c765aed21ba8ca65",
+      "tests/lineage/simulation/span99/full/weights.json": "c56590cc84991169c853a63554986bc9cce767192217972bcd1ad626599f13bf",
+      "tests/lineage/simulation/span99/full/parity.json": "5a34a2f68d06b9ef3651d0f409aad6d4f0f9baef939b236c72b6f961c2fea019",
+      "tools/simulation/span99/prepare.mjs": "818e8fde1ba339602c2aedfc9fdc97b85ff760a7240677f4fda02074a71ca4e7",
+      "tools/simulation/span99/features.mjs": "648429c353fb4a5d05dfcbba3b6a589aea3b847c7f0db065b7c13333410466e0",
+      "tools/simulation/span99/project.mjs": "01cfbf7432ce3d02c1d25f6d89ffd810fa067983b00df1c28c8250d37d9184e7",
+      "models/common/training/translate.mjs": "c88d308ac56b110fcb08ac8983b3586184097eedc55e18f3004ab3a7b87c37d9",
+      "wireVMTools/common/parser.mjs": "de672c4b40ba342dc5d7bce90dc75334ee3528b3a59804f791a5ecf74c50a648",
+      "wireVMTools/common/wires.mjs": "4f36b8fcf5adab58333347e9ec5e88c50cb831bbd86663e805eab7cb16f32016",
+      "tools/simulation/span99/scorer.mjs": "ab800230f1e294916ea3c8cef166c661089368a972805b88d91c313a2a1f6dc0",
+      "tools/simulation/span99/verify.mjs": "47db55d0269e385c9bc99a4201246ede8589bf42b3fe2136c87e03616288d85e",
+      "tools/simulation/span99/train.py": "b25a412e32b18af233ffff7fa3ba1048fb6a19a0b1ddcf10b2a6a4e5b0cd058d"
+    },
+    "structural-tight": {
+      "tests/lineage/simulation/span99/inputs.json": "1275f9d2d22392641100e39fdfc84971a5e60cae2f2c766ec6e924fdfdcde285",
+      "tests/lineage/simulation/span99/structural/fit.json": "76fa72f937679aa55eacd653fa13f3a4548c0cf9de2b68d49c8d7d770b6aa366",
+      "tests/lineage/simulation/span99/structural/weights.json": "2ad16e0b1a7d481758d37a07c8ab4a64b6580806daad1bc4efd1bf945728df1f",
+      "tests/lineage/simulation/span99/structural/parity.json": "1d614564e9a3b18b9403da5d9b3798167e196d08bf0197f1d3a2e19d48a718dc",
+      "tools/simulation/span99/prepare.mjs": "818e8fde1ba339602c2aedfc9fdc97b85ff760a7240677f4fda02074a71ca4e7",
+      "tools/simulation/span99/features.mjs": "648429c353fb4a5d05dfcbba3b6a589aea3b847c7f0db065b7c13333410466e0",
+      "tools/simulation/span99/project.mjs": "01cfbf7432ce3d02c1d25f6d89ffd810fa067983b00df1c28c8250d37d9184e7",
+      "models/common/training/translate.mjs": "c88d308ac56b110fcb08ac8983b3586184097eedc55e18f3004ab3a7b87c37d9",
+      "wireVMTools/common/parser.mjs": "de672c4b40ba342dc5d7bce90dc75334ee3528b3a59804f791a5ecf74c50a648",
+      "wireVMTools/common/wires.mjs": "4f36b8fcf5adab58333347e9ec5e88c50cb831bbd86663e805eab7cb16f32016",
+      "tools/simulation/span99/scorer.mjs": "ab800230f1e294916ea3c8cef166c661089368a972805b88d91c313a2a1f6dc0",
+      "tools/simulation/span99/verify.mjs": "47db55d0269e385c9bc99a4201246ede8589bf42b3fe2136c87e03616288d85e",
+      "tools/simulation/span99/train.py": "b25a412e32b18af233ffff7fa3ba1048fb6a19a0b1ddcf10b2a6a4e5b0cd058d"
+    },
+    "structural-shared": {
+      "tests/lineage/simulation/span99/inputs.json": "1275f9d2d22392641100e39fdfc84971a5e60cae2f2c766ec6e924fdfdcde285",
+      "tests/lineage/simulation/span99/structural/fit.json": "76fa72f937679aa55eacd653fa13f3a4548c0cf9de2b68d49c8d7d770b6aa366",
+      "tests/lineage/simulation/span99/structural/weights.json": "2ad16e0b1a7d481758d37a07c8ab4a64b6580806daad1bc4efd1bf945728df1f",
+      "tests/lineage/simulation/span99/structural/parity.json": "1d614564e9a3b18b9403da5d9b3798167e196d08bf0197f1d3a2e19d48a718dc",
+      "tools/simulation/span99/prepare.mjs": "818e8fde1ba339602c2aedfc9fdc97b85ff760a7240677f4fda02074a71ca4e7",
+      "tools/simulation/span99/features.mjs": "648429c353fb4a5d05dfcbba3b6a589aea3b847c7f0db065b7c13333410466e0",
+      "tools/simulation/span99/project.mjs": "01cfbf7432ce3d02c1d25f6d89ffd810fa067983b00df1c28c8250d37d9184e7",
+      "models/common/training/translate.mjs": "c88d308ac56b110fcb08ac8983b3586184097eedc55e18f3004ab3a7b87c37d9",
+      "wireVMTools/common/parser.mjs": "de672c4b40ba342dc5d7bce90dc75334ee3528b3a59804f791a5ecf74c50a648",
+      "wireVMTools/common/wires.mjs": "4f36b8fcf5adab58333347e9ec5e88c50cb831bbd86663e805eab7cb16f32016",
+      "tools/simulation/span99/scorer.mjs": "ab800230f1e294916ea3c8cef166c661089368a972805b88d91c313a2a1f6dc0",
+      "tools/simulation/span99/verify.mjs": "47db55d0269e385c9bc99a4201246ede8589bf42b3fe2136c87e03616288d85e",
+      "tools/simulation/span99/train.py": "b25a412e32b18af233ffff7fa3ba1048fb6a19a0b1ddcf10b2a6a4e5b0cd058d"
+    }
+  },
+  "messages": 300,
+  "stats": {
+    "full-tight": {
+      "independent": {
+        "n": 100,
+        "ran": 100,
+        "proposed": 81,
+        "blocked": 15,
+        "split": 66,
+        "parts": 221,
+        "copied": 0,
+        "reasons": {
+          "nonlocal support": 4,
+          "no closed clause": 9,
+          "indivisible source range": 1,
+          "unrepresentable connector reference": 1
+        }
+      },
+      "dependent": {
+        "n": 100,
+        "ran": 100,
+        "proposed": 77,
+        "blocked": 18,
+        "split": 59,
+        "parts": 200,
+        "copied": 0,
+        "reasons": {
+          "nonlocal support": 6,
+          "no closed clause": 3,
+          "indivisible source range": 7,
+          "unrepresentable connector reference": 1,
+          "other finite predicate required": 1
+        }
+      },
+      "controls": {
+        "n": 100,
+        "ran": 100,
+        "proposed": 2,
+        "blocked": 1,
+        "split": 1,
+        "parts": 101,
+        "copied": 0,
+        "reasons": {
+          "other finite predicate required": 1
+        }
+      }
+    },
+    "full-shared": {
+      "independent": {
+        "n": 100,
+        "ran": 100,
+        "proposed": 81,
+        "blocked": 6,
+        "split": 75,
+        "parts": 240,
+        "copied": 17,
+        "reasons": {
+          "nonlocal support": 3,
+          "no closed clause": 2,
+          "unrepresentable connector reference": 1
+        }
+      },
+      "dependent": {
+        "n": 100,
+        "ran": 100,
+        "proposed": 77,
+        "blocked": 15,
+        "split": 62,
+        "parts": 206,
+        "copied": 6,
+        "reasons": {
+          "nonlocal support": 2,
+          "no closed clause": 5,
+          "no exclusive lexical anchor": 5,
+          "other finite predicate required": 2,
+          "unrepresentable connector reference": 1
+        }
+      },
+      "controls": {
+        "n": 100,
+        "ran": 100,
+        "proposed": 2,
+        "blocked": 1,
+        "split": 1,
+        "parts": 101,
+        "copied": 0,
+        "reasons": {
+          "other finite predicate required": 1
+        }
+      }
+    },
+    "structural-tight": {
+      "independent": {
+        "n": 100,
+        "ran": 100,
+        "proposed": 83,
+        "blocked": 15,
+        "split": 68,
+        "parts": 219,
+        "copied": 0,
+        "reasons": {
+          "nonlocal support": 3,
+          "no closed clause": 8,
+          "indivisible source range": 3,
+          "unrepresentable connector reference": 1
+        }
+      },
+      "dependent": {
+        "n": 100,
+        "ran": 100,
+        "proposed": 86,
+        "blocked": 13,
+        "split": 73,
+        "parts": 234,
+        "copied": 0,
+        "reasons": {
+          "indivisible source range": 5,
+          "no closed clause": 2,
+          "nonlocal support": 3,
+          "unrepresentable connector reference": 2,
+          "other finite predicate required": 1
+        }
+      },
+      "controls": {
+        "n": 100,
+        "ran": 100,
+        "proposed": 23,
+        "blocked": 9,
+        "split": 14,
+        "parts": 116,
+        "copied": 0,
+        "reasons": {
+          "no closed clause": 4,
+          "other finite predicate required": 2,
+          "unrepresentable connector reference": 2,
+          "indivisible source range": 1
+        }
+      }
+    },
+    "structural-shared": {
+      "independent": {
+        "n": 100,
+        "ran": 100,
+        "proposed": 83,
+        "blocked": 8,
+        "split": 75,
+        "parts": 236,
+        "copied": 12,
+        "reasons": {
+          "nonlocal support": 3,
+          "no closed clause": 2,
+          "unrepresentable connector reference": 2,
+          "indivisible source range": 1
+        }
+      },
+      "dependent": {
+        "n": 100,
+        "ran": 100,
+        "proposed": 86,
+        "blocked": 10,
+        "split": 76,
+        "parts": 239,
+        "copied": 13,
+        "reasons": {
+          "indivisible source range": 1,
+          "nonlocal support": 2,
+          "no closed clause": 2,
+          "no exclusive lexical anchor": 2,
+          "unrepresentable connector reference": 2,
+          "other finite predicate required": 1
+        }
+      },
+      "controls": {
+        "n": 100,
+        "ran": 100,
+        "proposed": 23,
+        "blocked": 7,
+        "split": 16,
+        "parts": 119,
+        "copied": 6,
+        "reasons": {
+          "no closed clause": 2,
+          "other finite predicate required": 2,
+          "nonlocal support": 1,
+          "unrepresentable connector reference": 2
+        }
+      }
+    }
+  },
+  "raw": "970332fb087a7e8d90a59aba7e7682e10e87690587620ec2324059c27b29e9e1",
+  "compressed": "8ae690e0ff537ab9ce637973031188c8ad8e8903463f3bf7e820c66a0f7d0a35"
+}
