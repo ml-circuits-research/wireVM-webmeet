@@ -1,0 +1,1382 @@
+{
+  "script": "0c5c8328fcf4935ca5ce6f4384437c1639e9fb833c41a7e0aa76115a6373f68c",
+  "queryInput": "137c25ffeca3ae15d8a15dc344d16d590f67523fde5c021232be3e03a7b9d7ba",
+  "graded": "19ae069e6c24785f6efa129ebf397654821836d60c0dc035891726f6272b5c7c",
+  "eventsRaw": "e4b83ece4d66c43a77e413bac3e2688a0b501660d2daa0c2a0c3fbd51ea6b7d7",
+  "population": "859a83a6f7c47ac2ff3c88b021e0585b0189fb3303daa8b7e8b20d2b540c5906",
+  "receipts": [
+    {
+      "input": "381b92b02cb827d9c272076fcfce72716977282dfeeb081195ee8f1f15336e51",
+      "prior": "7710ff0b3968c7f930cd0d47cea137cc9e1403b7bb9c0f02056f23cd4d871271",
+      "whole": "d44c5427622068b38f5d848f45a2c04ea34447ba1552faf3e668eb6c296553b6"
+    },
+    {
+      "input": "39a1436a4fa1411839752d2edd66e03265c5b7e90442ae3af1b3f3a6efc51c3f",
+      "prior": "1a614437e22dd807f2da373182759a58ffdbbf030422ba35122ed285ebce3750",
+      "whole": "85c84238b585aaebd93d6c80c5f79f5818ead6f07de45a70c2056ca334ad8508"
+    },
+    {
+      "input": "df35583e85474b227b0e37e63997f1457fc6c73184b1509c137ca5a7ec0ac48a",
+      "prior": "bdcd11821f1b919f88a1c11553f5c6c1801a72a4bad8172bad1baced14ab9c21",
+      "whole": "9fbde0e05c17e3b4f4f95c6bb31d2760a237cbc1cda03a18fbfb2edf59bc788a"
+    },
+    {
+      "input": "a266e35328035ce34fcd57f558deaa4033af9f1e0a6e55cefa0a089b74819686",
+      "prior": "4673e50dec7a2f74015b850ac9e2355bd71d49efa4f30bf7f2a832f6c2204fd9",
+      "whole": "185f8daed2d4ebc90a9bc8f1fd122368a228cc4beea6ae7ccb5e3e60e8e3d034"
+    },
+    {
+      "input": "fc4ad2fb9a251516087cc78f5270424e688bd65235952283eef7f259ce1054e1",
+      "prior": "9ff49ff023edb93527a451f911bc49cf03a12a05e09e2528835f6353fcd6b45e",
+      "whole": "2520dac2c2278e6d11c1ef7ced135ec4a69bed58ba4886fa5dcfc7f906f57bcc"
+    },
+    {
+      "input": "bc59a1eb7fa32dcdaca5fbe58af5179ba3a248d0fccd025de5f6b13b8518af0b",
+      "prior": "ffd250d73b2ee49784ae3aff76d393bc88d5bca47a261e259729b862b7db609f",
+      "whole": "8cac053e4326db065426479319d8e5cf5a970aa35cc54004b8f30a56d76c6d80"
+    },
+    {
+      "input": "9744882f0360bc96885cd1713bf65100abb744066cf93ee9d45b7502899dd4eb",
+      "prior": "ce2889b6e28f0b5faf7a5a070812e5ff36e5843793b93f08bf378b36a7f3b0f1",
+      "whole": "83e4d47f5d94abca2c113e006a96f48093c58d79ea22a4216534def3e3ecb12b"
+    },
+    {
+      "input": "cd8b19a069f47f4f0539f713cbaec889301c52279588ed6c1734942820739fa9",
+      "prior": "9af99d45995c5a4c29757f1b9364ad299ae57d2b802e5fcd0833cd9a993ce7eb",
+      "whole": "18279c09b7c1bbf915e17492f785b7d95d8d1177b33b334d60007bf1acba8467"
+    },
+    {
+      "input": "04151e476c9a9a265452acb85654b07da5bcb9347409116c02e20cb225956c62",
+      "prior": "6356fb088567ba082e19e7a9b679542308fa824219f20d405018bd799d5059d6",
+      "whole": "853edec7e25cea57c49806b13d3b4bc8c6dfc220df8fd5b73b6221901071fd28"
+    },
+    {
+      "input": "d5819cc79ad595cc818fe829491215e2ca48fc7a3e60624c9a79bcd33b5a5471",
+      "prior": "8d4b77e88cc6e9a356bbda47ecbcea8595964192c52c66cce1012507c14544ce",
+      "whole": "3339ab22236e303b4f7de4d247f57827d0893d3a5a16c6d0cec9c26895b723b4"
+    },
+    {
+      "input": "c23ef2e0b4ace34c40e0e528fa6d2881e9c9bea0e39290b6ffba75727a53a28f",
+      "prior": "e2be21b11a132bca008663d67e578da6d9cd56022e6f73b4625d5907bea55b17",
+      "whole": "0c33ac003cadf8ff28acce91a496cb36954ef76e41878d9adba66d5191fd9d6e"
+    },
+    {
+      "input": "71e5f8f82a9c4fb78fc9e8bcfdce62d711359e6e03e263e32008c06c2138b5ef",
+      "prior": "53089ade924586ef0f87425d1aa9fb99ff5de922add1711d0d9819c4a348998f",
+      "whole": "0cea54524d5e120ffe8c0e33e76ef790cebe1dc317c0c379378673b93c0381f8"
+    },
+    {
+      "input": "b867fdd05cbb5b3ecb9e282707d090464cab4fa5ce16c0eed57e3dd627d24994",
+      "prior": "3496b9a79d2fac9d3013c9dc5ac7334b9b279c287f2295c54ee1bd2ddb7687db",
+      "whole": "d061c7f26515be1b0c661dc6e97406515fd373e61845502c452a9e5e54bd2f74"
+    },
+    {
+      "input": "b95428c6b79b20962aef4d5dc44f1b36726ddc039e3377cbc7ab1dbc7bca18a0",
+      "prior": "23f65809eeb8951d0a3a7ac05d74ceb8e69ce1acafd204dd8b62060cfcd78f84",
+      "whole": "4b6f41de60da099c333f60ce5a22408e748d616dcb8f30d469375afedd48f646"
+    },
+    {
+      "input": "7869fa59aa30e0b3c2beef3552175681aec2003539f02be2fb5c63862955ae20",
+      "prior": "df4ae7be5abf53b13034be5626f2c060f3a34c38380f6865b4648521eadeacaa",
+      "whole": "cefc839f6d020d171a3fb35785df16df2e34506654c7aff978f8a35ecac4f839"
+    },
+    {
+      "input": "d4c443b76e18d8514013e3eeaa5eba67c83f7a8ce7b425d1d0ac0550c933145a",
+      "prior": "02e12a412fd5e4a766b97dccdfb6d25c455714a098b81de75f1d79205f5810d0",
+      "whole": "18e181ccf97f8553cc940434607f7c5c9b5e3c8ad1d2779a6312fa4e6889e3bc"
+    },
+    {
+      "input": "7aaa07bcd5ae2ca97cb9728a8db1277c897a56c3253e68003cff44fda9aa73b1",
+      "prior": "1890f1301221ff3058d3dd8a5797f0f7f0366b6dd35b241ed265614768777780",
+      "whole": "ae0ea6f4dbdf4eb021dfa7aa86ae41ce195c3510d06ee186cd17f3b8b0220f75"
+    },
+    {
+      "input": "5f2dc6a33116063a7899c17ab3111de3084d9e9723b27a044480dae28de65a5a",
+      "prior": "d5e34e3fdb18f0f19ecf24f7edb27f2996a455433ea270b209f4f60d234597cd",
+      "whole": "3ff8cb20fef36b4b8eee62ea6b54fde90e16482ccc65bc1f32c73332555d0351"
+    },
+    {
+      "input": "0cc488f0fda2d50f2f2b227a09236e710476a758cf613687cabe27aaf0163479",
+      "prior": "7ec10062455dc64777de6fa434fcb67f78e70fc26840a12b3306aebef616c024",
+      "whole": "bdab90d427cf5bf61e26fe45bea8e1e084d9d98fadd4ee9b439a390184e0f351"
+    },
+    {
+      "input": "38c3974c221e800508b5929c2e80d975f84198049f4374dc5259b2be2e8f0438",
+      "prior": "9b80d2a50d7d489763cdc762f59f3e33ba33e4d541863365c66b6f2d2f1e63c3",
+      "whole": "013c674faf97d555b505478a8d5d66e0517f56a29d40a0c306242083f6165f5c"
+    },
+    {
+      "input": "098cd9e3ac6fbcae3fec1ce45b2ad77031cbd5f7d6e05c602ba7e36d7ca9b95b",
+      "prior": "20a4aa43c2ec488ce9320ba2fb01caabf02d87589e21525d8b1fc4c094f5e9bd",
+      "whole": "aecd382269cc7dde3508d715c7b88782e34de2d47c884713e749ed18fac96abb"
+    },
+    {
+      "input": "ffcbd46669d324be3afb02dcccd338bd96ec12868bbb0bc9559fe8e488d22831",
+      "prior": "b073bf83ae0a7b483ecb9269b39a4298727ca34502b6c57bdeb568491509bf82",
+      "whole": "3a8e1dd513eb1fa193471fdb07f95c66428922357aca3fef62893bf2d6af3b4e"
+    },
+    {
+      "input": "ea4e01cacbbb62491ff53abcc9b8d0f37648f8a203495d55b3a8dc5fda5c7615",
+      "prior": "004cbac302f6a677b3cb124096dc3719534883fe8f8d8933381778a7f6d93032",
+      "whole": "9d6c448cf5999b3829004a97ce6af88c21aaa0bdf69a9d8eede5fcaa1ae8801b"
+    },
+    {
+      "input": "483d54409fc2d74b76ebc1da05327f51555ebda81075acd2894c9dc911886d97",
+      "prior": "573e296e3ecd4d5fbc23651f4e75aaa71dc9dbf1dd5d8eb88153713f69a0adda",
+      "whole": "269783dda728ac7c40d8b5888f4c7bd3afbe0673c294ccbf0b4d28eb9fe7a40b"
+    },
+    {
+      "input": "c6a6fbf0c81076cbfad97127483ee657c7da50586671e06f0a43f5808c738f70",
+      "prior": "4b6e33b15defe6df06a4810a4cded557139f5b01149d805bd7cc3895c8bb6557",
+      "whole": "7ed3ab9faa5a4cc92f1d1755f51203de7d43d42fc08347546ccd86afb6692f9c"
+    },
+    {
+      "input": "35cd288e8df213a1698968023b82bebeb61b672ca292ad911ccde63a755535d7",
+      "prior": "affa3f3ab4ec263f75669e2c06bf4f7ac17e9f4f87fd8ea03c74a4428a88331c",
+      "whole": "438785f5f6a5c272c30e7cf6f4838b33591dd51fadcb46f2f1fe4b1b25e52980"
+    },
+    {
+      "input": "bd079f7d9a8f555f72b4fafc01fa8a9c4cc14aa9299d2c721143fc8355a3731f",
+      "prior": "e3607d91316f7dde79e3ea3026a04be18d2a02a3f6d5ebe737624e39e305d17d",
+      "whole": "900ed257889cad3dad9e0110da98129a3f0b0ffd35bc3101f1e074e7d11753cf"
+    },
+    {
+      "input": "06a4879eb322ed6c29e0b71b66f27bfa28889d29ac06dfa4804c9661eebdf9a8",
+      "prior": "21de90edc70ff728e1b3713289921d828cb7fa6c6c6944d29fdcb8320873db02",
+      "whole": "a39accfbdb74afee6c74d578fdbf7fad3e05b51ca48e0d32a6cf202c98c89ee7"
+    },
+    {
+      "input": "b990724d76a8ff36e35442900c1430a270b0937140a222b487501a70e5182583",
+      "prior": "892444c804a1bb7949781bf85019aac72f08acada9278e1c108a43653a8dc2b7",
+      "whole": "0accd7d025b4a9ff01ff6ef3ab202bd54b665716a3ef4f72a9bce49e207b5721"
+    },
+    {
+      "input": "243b128096a2c013a48eaebf267ff5bbf503b82182b50a3a3be97515b99fe76e",
+      "prior": "17524712fd07c464dc7bd3ce131ef20e4fedb55ecfced10fe6ed77680de8a7fc",
+      "whole": "86c1d9b1ea23c13242f5c45b867222c5774ed23ac0f4c76e4aa81e283426e3ae"
+    },
+    {
+      "input": "2602b48c605a2fb4b52f70a954f2f3fc55df49a45546cf764ee8155a5e6a0ad4",
+      "prior": "340806c22ed3c31b6694783b6ccb59d902a73e16120e3edb4bcdc7d490e8d10b",
+      "whole": "1f92d3d60eb8651d767eda5d4062f55c2f77d2efced192e704a17708c5e2ea21"
+    },
+    {
+      "input": "567f1ce450d868a71edd008775d4d6203d8a5f5a6d0f6f8ed1efbdb14587cd8d",
+      "prior": "5e6f86a96d099ca2b095bd9309548d30586654e78bdfdece22386657e06c753a",
+      "whole": "39e9e930d4d8fc3f1d9efb34ad8f61118d6fad1642247285c917c7e6978f6e5b"
+    },
+    {
+      "input": "ef53d7025dd1adbfcf4bb1ed34cebe8bd14f133d402aaef1ead060994ea728d4",
+      "prior": "48f7ea04e8e8fe8a88e1e5fddb765dbc17736f45f790806086c78110be909797",
+      "whole": "9c35d2b73e7abe9e06fc272cde693b1554edd5aa891ab6d692dcdd19d3e04165"
+    },
+    {
+      "input": "0c09b7f24977cb3ec4b4168943de69f97f8f22143a80f39963d7d4a3aa60601c",
+      "prior": "e15e3fb726bfb42b1b5459dc6ec80b097e874cf9297c6eab78fae937df1f2d23",
+      "whole": "76bfec628a111486c8b3ad428b086042dd47796723d3f81ed4d0070403574d63"
+    },
+    {
+      "input": "393af09c5e0bacc37c19a081c8ca1884c5c7f1d22d57a4a18f6e4a085f06778f",
+      "prior": "4be0b9bd7e09384237ef089da01bd943e62c647ec6a29f5fd8e225aed82b7c8e",
+      "whole": "718de18fda1abf103b5285c64f9d438ca7cfb346bd7d5dda023b4531dbd52f3d"
+    },
+    {
+      "input": "92c631a9abade6f947696a8e7606b69941931a11a64869c60cc36eccf796c7a4",
+      "prior": "d28979269fd36b36d538e842d576b7cf56d69e1ec5dd8c5ea4bbf2582c380065",
+      "whole": "1d716a0f92383507d4fe652427915bc392c6f06137e872bc167219106e2ab43b"
+    },
+    {
+      "input": "0ef955bf3f1c35f7dc6c5b601219758bbb054007fa4e74fb86fe832d31e53a39",
+      "prior": "831585b23c42fca2d2059d0ccd59b747bea1e882b1df62098d6486ffbd52e1b8",
+      "whole": "2c13dbcd956d56f78535208ad6ab62a43c18645766abe420102cff72976cae2a"
+    },
+    {
+      "input": "ab8c7786162e67856a0da204dd9db00bed04bf1bfc1f3ba38967347787f3d998",
+      "prior": "ae8157f1109a1bcd28726d8b9e144e2732f9afc6f06193c6a408cf2457323af7",
+      "whole": "e28f1edc62ea646109098093e6e7c572cc3742dc34b74753152ff5a581b1c7b0"
+    },
+    {
+      "input": "8b9b92de90f575bc04f8c41f7f7a86676ca5b678929c053030121a512d98a895",
+      "prior": "d24b62fc50c7c8acb5bbc58ce497cf59246764671bc176928a63da1ca3c4281b",
+      "whole": "5a0e3cd69dc73f47539c2e201fb6527f7d788d73c45baf7adbdb00e3461ae359"
+    },
+    {
+      "input": "77299c934fa63de4ff3b6e346ca1f8553f0d2004c29c353dc04b2a9912c2e1cc",
+      "prior": "74caf179fefa616e58203d6ea0e713809b625d4922745b4f9ba90275e67eae1a",
+      "whole": "064f214acde1ac0c716c6bd95280f8103f1b71d8fcb86fdf56f9184961eaeed6"
+    },
+    {
+      "input": "497e4119d696f4a8f8dba3a05368cc9c6aa60037585cac4530501332037c754d",
+      "prior": "41374132fcaaecb4676dfc2d8b2212b7e6b0469cf2c11d47124baac0a7c21847",
+      "whole": "5117c362c467e638ca64a71726f54ba16f2e2acf0ffe9114a5ee8060c962645d"
+    },
+    {
+      "input": "194d1f5b49e58871b74e8817b256907d9f8172a2d314002ab2a5d7410bcd15a0",
+      "prior": "2c2648330fdb4358e012793104d5538589f0c0df39ff9f8ebdb7a5cb27d86eab",
+      "whole": "6f55e65d42952fd92f3c7f98166757fd97e09072cc09e8b6f5df1dfdcd9af5f5"
+    },
+    {
+      "input": "7e07e76df019f2b7c5a6629365f873041ac58cae985ff9e9c4b759acc9d73d87",
+      "prior": "780389a2945020ddc4aed1b5bbfb60ab45f4bd153fc693aeb7d6fd485a29c418",
+      "whole": "0dde9f7cadd2832f0285e05b3db0f584bdc998b491d787ce0146226473ab7751"
+    },
+    {
+      "input": "a607260ab6931ac9a46bcb6719635a0339bf2a23a617b7bf772f4a3b602f82bb",
+      "prior": "7ba239e288ae3b9c670fb9261d7d509397db2d2431ca70f453194ba08503bfc2",
+      "whole": "5b8e6fcc3da5d36f949c473131ea25c63ad749f5add348ecb989d934e835da72"
+    },
+    {
+      "input": "b39dda236aba8bcb75f8357b426af40dc0e9dd2c31f319c09646a49c3eaf14f2",
+      "prior": "f6e5c0eb19a2d25fa5ad5c208525b1524b5e7efced375b3437e53bcf60ade450",
+      "whole": "06e156b0b0c5458ed1717cad5a74a9bd55c7c8c1bead7e87e9df0587c5b3c176"
+    },
+    {
+      "input": "dbd38904aa7ad03dc94762ac3c40880c8d8f13e8d7c624b6b5fa5a113908b907",
+      "prior": "0f5fb48fd62170f23208de74aaaaedd964b7bc2780a42b8cade5aed87a2ff8da",
+      "whole": "cdc7fbf6c797b94bcb603658411c3c5a75151314a0a67953427075ad1ad9a889"
+    },
+    {
+      "input": "44b118fbed4b6744ddf2d698f8dc2f48efa815b1f4092d62d4d08e647ef69c1c",
+      "prior": "054b413612e423a2bb500ae74fd69e74ee8d6c58013bb092bec6542d3587a361",
+      "whole": "544176cab5570916418c163664b9162a045015d001d6920236728a0474df733e"
+    },
+    {
+      "input": "d76fc4ad07adfcef0c94194e50e25ed82e8e64f4c0a67dd06ae676d5ae2c55a1",
+      "prior": "d22dc602903457231118f28ed3370be29d7aabed074068b965a2b18e2ec42931",
+      "whole": "552a6ca18558158cfc37f5995a4257506bdf84205a3505b3cc7c6bbae4ddca9e"
+    },
+    {
+      "input": "edd4fb68ea98c4eb960656c475b48ff2950f968959776f280ca99d27019327f3",
+      "prior": "e7d8af025622c4c423a7e63129315571cc60f8bfdfd2b7374b46114232db3eda",
+      "whole": "cef5928ca37a690a6cf2c2339ce00d58085b2bf0215d2c670d0b014d6c2af69a"
+    },
+    {
+      "input": "953ffe78ecee03320546a01bceac8b4a4502256351c0cee4c4096e853a080c65",
+      "prior": "063cfab585900d920598a39302ed0b5db97e8fd1192e1bed0fe3c4c4df0e2e37",
+      "whole": "b42dcf9e907754a9d9dba593d4ee67d0d189806ee4e8ee59ff56dc3ab7734ff4"
+    },
+    {
+      "input": "74a246d3cd2d186cb91cec22175c72ccc9c56625e7c26492e0b6d3f595fd739d",
+      "prior": "10e0d5fdecc08cde027355945bcb7d543b9129f1fa72f1cd46d46d6f7db1a158",
+      "whole": "40b2bbca5c03bec294d26cd171b267d795ceb7daa245c14d7e5986a861ad0a85"
+    },
+    {
+      "input": "688c05820de991bf2ed459adc528e8feb8c55af2e2f86ea344f1c30ecc0a2add",
+      "prior": "796d37f75fa51781c215ccbf4967ebbdf372ecc32c5d5efe27ec46e3ed06efff",
+      "whole": "4dc34505b4129592d943130201d50f12671eb748f8d2f9f7d938d3d1babe9109"
+    },
+    {
+      "input": "592b0befb9593dfd1d0a5da1b7c56a86a1e1579ffec1a35e12daaae567b2541e",
+      "prior": "c11446850619785d7e93b9178eef1e3b06c8a79f5998f1577a9d197731413f57",
+      "whole": "79cd9ef5c6b34e7f352c3f83f45743e9da60ab1bcb72595ba37fcce938b4e81b"
+    },
+    {
+      "input": "e0b73f7e07391e1d255d800f4ba6d0da1484196e664b93a7222589a7fdfef61f",
+      "prior": "58f7cd1bee2a94971d1a4222decd8c0fae4e0c31ef40bfee5d63ddf6782f1f7a",
+      "whole": "84ab0e8dedb599bc89d73e15f8623bc8ab952ae1c7722dc1ad4ab97ec65d58f0"
+    },
+    {
+      "input": "28fc028e397b7baaa5992e3a4523f8ff4a2440b9bad34b2233dec3af22ed710b",
+      "prior": "2149e818509fe4306d8b90708759a01e51f98f82aa42399776de911d038708d2",
+      "whole": "168151cc04d319575ef7247c6c09a3e39282a77ec6b8cf62f31c3f8bc3ab2cf9"
+    },
+    {
+      "input": "4a5e5efd57ccbcbc1784e993ff181b0994fe719b6defe037d7507fe386013d29",
+      "prior": "b597e4c162015bd6ad007af191d35c72ac75a7fe0f370ab655a23a3a80413d42",
+      "whole": "3ef89643bc5dfcae0aeb95d24ef11a554b0f3a9d3d6f9c543a33eed8d8150c63"
+    },
+    {
+      "input": "6a292129c25eddb1736294e290d52076300943a4a1fa14a86c149f88fd0ccefa",
+      "prior": "1cb6abd8112ff215d95ae5713431a229359447539deb45fd8ec819d20b445097",
+      "whole": "9b157e8abb615e2a87c7702b512226d2866dc72d9b574fb9b2f11740775e3f51"
+    },
+    {
+      "input": "5bf3bdd9d0549ab0c9b26dd237a32b959c293d88c2d1d8a6889d10ce4b0f9069",
+      "prior": "1c0e2919964f6fe007c2f5acc471ed8c5eef5ad4535199e29686c1c4ec94bed2",
+      "whole": "7df09b3c062e36a39e0a095f8f940f09901e0460596af524fcbbafc8e2b89b11"
+    },
+    {
+      "input": "8c657e4c943baa9a89c90e67aa16683a198c7b2f0f36f35ab0dbdf7a7a61731b",
+      "prior": "7e6d7bb6069769c65a70c3716639d015381e7ef3260c97b1ab3fe61861592e7e",
+      "whole": "ce87d2de3cc918f59c7b52ca14c17c728d2ed7fd7850c58aa1690127c5df2289"
+    },
+    {
+      "input": "ccfc7e12c4b7c127ceda7ee977d0f75595bf6642347331d177ef9efae375bbc4",
+      "prior": "e0fb7733210997059b808c87861825db10e43ae8ab72d1fe39c06d33ab3bb6c0",
+      "whole": "78e6a4f7e862d468d9ec8d6ad8ab2a05d98967963871fb82bfb53ee28e2f4acc"
+    },
+    {
+      "input": "b3d10370b58aa46d8d99f47d4c906b1a178d5d243567b6da3f2787f96ac2773d",
+      "prior": "8cebb709bda975283e79e04d306c84edb4084df7149b7c625e87ebd507fa8e51",
+      "whole": "9d0775b3457fdbbfa09690d211c5e00894bf79a525972a7cd7b862ffba303315"
+    },
+    {
+      "input": "42e8163ffe9ae4a09e962e438c9b024de307e9b616b7eeafb66017f3c168efbb",
+      "prior": "c10b73dfba2777fe773aed2ef38d89088d5e4259ca3c1d6333325f9e629ce959",
+      "whole": "b00f86157509eabb18b81294ae01d0d38ba2d6decf7c3a348a724786ca30dca8"
+    },
+    {
+      "input": "c5d818c1c033468a1c24ec4042f4b3a812f9c935cb26b0b376a4874c7cef2c98",
+      "prior": "745c6a8bb36a95c1ed0da4cc0eb7437952a67ebfd6cf54392573bf690f7c3387",
+      "whole": "c24802e29c8f646f20ffa1d80a57d38e5f41acde7cd398e98ce45001219307b2"
+    },
+    {
+      "input": "748cfbe2cc173a5e409fb78dd8dc8902d1dfa207fae59081f0c7edbc3ee13584",
+      "prior": "4b1522e4ac4aaaff933ba88dd1e4f165cd0737e7543722d33f845138311c8938",
+      "whole": "ffdce0946dd4136756c7f6f5e71252339112f971b36ee20195ff79d8186c77ab"
+    },
+    {
+      "input": "bd18a60a10b850a118e7f09ab16e9503225bd1a2cad96a76182e501a1ceea204",
+      "prior": "215b63e91bb20ff19269555841f583a1887a7f594bbd6f737942a9714427a281",
+      "whole": "fad769c4d53b8ff4e90de3e6f5784d0e1a5c46198d610f44e7b7620344f052d3"
+    },
+    {
+      "input": "36d97ae156c5dd74ed593267da4c2c9256ed34e3a07e8f25783d9ae76c1637f9",
+      "prior": "522532fcc9f281328b73460646e169945f8be3377699ddaf4d03d7d0b757f114",
+      "whole": "4375edef7f4d6d383456fa58eca0b1f7b64c29e125620a452ded8414c1211fcc"
+    },
+    {
+      "input": "dbc25042bac8e1713eddb6dc63605642caf22913b0468055420f9c08c6d6572e",
+      "prior": "6c486a23df989ba1e8c10083f8c19af5b53061ce62bc47b99ab76fad0bae26e9",
+      "whole": "8ba7a51e9b53b92b13bb3ce4ea88a13e9e1ee05c1a94a079fc6ed5e43b24fad1"
+    },
+    {
+      "input": "bc152bc4752fd4b5ab21d43a038387e9f91577aea8dc3c9b9a97ab9db24fdbe4",
+      "prior": "824d76059dc6a68aa9dd3f5ace28663789646313ab8265fa0da7fc2f97971321",
+      "whole": "f9f720d12475f97fe12a0a760eaf70dff55e2b1e82a7fd2bb4927b6bcd52f744"
+    },
+    {
+      "input": "df10e3ec974e7e8b82b99c2b5ff13ca5d72e481037b7976b7c245c92619d0650",
+      "prior": "2913ef372f298acfed73e1b5428a37f825bc54230cad5ab3d62d581866bd8a33",
+      "whole": "a91270aa040c0984e85ce2d28511d19e78e53394afdf26644b8bc9497e066dcb"
+    },
+    {
+      "input": "9a1cca169c4a8531cd4eb6658d13a79a131be57491ed2b5232f8f8dc015faad4",
+      "prior": "819208678605fa52cc2e7efc58fcea819ef805c933ba617c44d24403f0a9b366",
+      "whole": "b59b34a906a34596c09e695a4b4279e65a9ff9c96eb31e2cd86e76a6712c945a"
+    },
+    {
+      "input": "7b928d629f44f91bf779695d92176ef2c426fbd9b7e0359fb8000115e6e40d2d",
+      "prior": "88958e85534ad96e29dada9351174d3e1b3c04b24955d25b5c2eb72751d22357",
+      "whole": "de9b97661d6f7a493d872883ec24c48b2946339a8345f59f63c7e5d288268d9c"
+    },
+    {
+      "input": "a1ea897ac483c0953d0b703dc41c85170e98194383c37562a0c6fb31923f1069",
+      "prior": "f7ddc9ceb6d42e078d53f5ca8d8d22f09a6e16f7f53f9617bcc1a38f8905fecd",
+      "whole": "6ba7e4dc42867b15d5f363c60570bf49cc538e16504676a9aadeb19ef37bc4b0"
+    },
+    {
+      "input": "efcdd2f0ebd1007e1474794b0403fb742ef0f8a9d01fd32f76a91f32dea75ee1",
+      "prior": "c2a439870f6dd61da4f2733c6135f14ba48e5551563dc64e0cef8fc9e86f21c8",
+      "whole": "0ebe340864bf2be8cc8a3b780fb806e0c5f5722145e9582085139e5a4fa91236"
+    },
+    {
+      "input": "3adab38b886676cea8aae93f0e8f17834d4dc1d49dd0d9a470dbbe26bba7420a",
+      "prior": "2303603a9f95cfe387308b372a2edd62da0027cdf5ac233d0d8abe62e72d70fc",
+      "whole": "c176f236a6c727337e4cc0f5fd6b3ce7559539d384b803b5e4f4cc0cd2779654"
+    },
+    {
+      "input": "0f8491960d8318535c5d85566dd02c835a9aa7c77e2d5ea6cebd665e61e648b0",
+      "prior": "1b8743f4eff0ce3a1d8bc93a58a732c9a57baa6c5be60ed01be23a60b3cb84e6",
+      "whole": "0aecb98c4b66b9ffe2ee2738451603c04cf1e9c515d616d7981388b9658140ac"
+    },
+    {
+      "input": "4f3afa4a2d6c508dc41001afec94bcc86158492c0a20c3558517122f74ab2640",
+      "prior": "2ad778ae789cd4e362b582da2cb4fa47326fc54669a350c5abb61dd59aa4a80b",
+      "whole": "6cfb15036416aa53d4c33073eac5ac3b44d5b4672808aac19cc2fb29f41079c1"
+    },
+    {
+      "input": "e955b03da81f7824b91b548a184ac90cdc196e09337865c0e5ae0bcdac898132",
+      "prior": "a6d7216727f1f9a28a7bbcec9f4321de52c860a5a7d3dd96acc9cb06f3c04018",
+      "whole": "4c352e3dd3dc79935549731793d284da4489ed248536c99630607b37e4ce6e61"
+    },
+    {
+      "input": "516dd8ea1144ab28ff6240d1b5a02b24aebdd56af8d1150959ac29b59a6ba9f8",
+      "prior": "4143b0a3e7c4ad921e622925faac58661175162642a9996464dfd5910e129abd",
+      "whole": "a2b0a4155a4e4dbf5f0d76642d23d6e6b25601e63ee1b06ff8e9f7d3d2218d06"
+    },
+    {
+      "input": "8891012fc5cd0ab9305ca35eed1a79466239d5a42d4308340be9558ec37ecdd5",
+      "prior": "175c2ce39f5d9ac3219c7dd968896268f5a12c82b33a7bb7aaed8882ee509676",
+      "whole": "1dc71b63da6a5d671e9466f79705b81236c606f135ae832dbdc2542b16091b0c"
+    },
+    {
+      "input": "d21f41b99a4811a13b9b8036fa27cb6563ef9cc89aa615af9f7617f0d4f1816c",
+      "prior": "57f8b134730c16b34a9db2b47ae5366118f2c1ee8bf96976cdaa3f1bda5773cd",
+      "whole": "e69306f81e37bd564a27e0e4de4f1dc5f0ed2f11d2a526741b8c1e0cfd2c80a7"
+    },
+    {
+      "input": "e3a1c26aab85aeebae5c0abd712f81b36a61b5625655a9b72af6e8362677f18a",
+      "prior": "e8ab93c80dc023aa0abdb28f8c24d0bcb233ab9b77209292061018cfda520042",
+      "whole": "f4042021b393939fe377bae9ce7d433d36b8cb66599ad0b700d841cca9f7f636"
+    },
+    {
+      "input": "fe95fc6b104d966e64db23a8a1f43e45faee4ba5a352a81c44bfa164207e1ba2",
+      "prior": "b250a8a4ad79c3f8998784b3d0a3cd72e19920d1c7ea10396e8013a54280577b",
+      "whole": "dc10d24b97203095fd3d862697a2d0b292f678eb0cc5db70a77880b9c21f9006"
+    },
+    {
+      "input": "7a94890974a91be8ee15870cf61570ad93d772e11bdd4b48f347a736c16d5161",
+      "prior": "1f5ea6bf0daacccb681dc3b5c0a9e6b46be3efe0715ec226aa5904cfb3b679e1",
+      "whole": "8c8c496d460eed6a5c54ffc0c8052d45a7fc6011b6d193d3f64220b5428239df"
+    },
+    {
+      "input": "c161499350dfe7c3b18f58ce7eb09b4ca195e88e2afb26d16710255ea2c4488e",
+      "prior": "4192b9a819cfb391275f7f599f738284cf6807857899e15d86e1477c52e2bc1a",
+      "whole": "afc7acdf49fe2b0b352b0bb04ba43e474e82eba54689c8428e4ec55c3ce0f516"
+    },
+    {
+      "input": "b85b29f6eed81f5f2bdca15804167480b46eb6c75a5603a8c6002c3b3c03657a",
+      "prior": "c014093c585355ecb75ed7852e2d05940a10e7fb7c60cd7e6fd3533b1f52dd45",
+      "whole": "65db000b089d2f6cea1a51d4b0a1ca23dc6378096b5d49d44c00bdf3ef28a8a1"
+    },
+    {
+      "input": "c25549281560d16f92350f0e495dddce79f6fdf38b0578684188430786c17b54",
+      "prior": "78f669e4a51eba186c545f6341d40b37373c738ce6cdfe25d12c0ef6fe0a2cce",
+      "whole": "6d316561044b44884b5d4bea26e58c4a7aba9a39d6567a77cbd55127e38bd110"
+    },
+    {
+      "input": "c1b36a5694c0bab8fbb3fba62acf5feda9e68c0e8b60032bde2e4335a02ff75b",
+      "prior": "1b44d703c2baffc20282cce2c98723db66d67e72cbfe016cfd7a85035b223b8f",
+      "whole": "19ddffbec979d620392a85bfba94e857c46ac6c6139cd4c30c997664baf0189c"
+    },
+    {
+      "input": "30a38ec79b7c6dc2f2d79970c15bb148d64e251b47a2a20edac5f8d7af0a69c7",
+      "prior": "ae9d1d49d87b6e7ea067316965084dd9694e733d56abffe2029af72b5da99f61",
+      "whole": "c7c454a1b46a56461648738ae01c17bdb1c9c9d9675c10b56b449bab92be8467"
+    },
+    {
+      "input": "60465a048ff02ef7b4bafc89468afbdd555b5ef2c93e1088e5ecbcfa97f1082c",
+      "prior": "15a5d19762faa77a2f9c85af545cd3cf85d38b858e120cf7641d55347fa55ca4",
+      "whole": "2c0b5b265692a343f4b67a4785882cc66dffb287a35d6ef757e9c770d8da45e3"
+    },
+    {
+      "input": "4bcd4cf08bc8af0ebdfdf9a5528ffe346552abd2b6b0684d8d393fc730e8d886",
+      "prior": "44ca450f9b24475b75bac59d8fe6b84d99e5cbea9179b02d3df3404a16505b38",
+      "whole": "b00e9ba4e67fd92c5623eed330c37707801b1513b41cb848f7c1b735483814ac"
+    },
+    {
+      "input": "7345da7857c725644688d28a25c6b8c63d6023b385e0145b6cdeedf17dbc6a0f",
+      "prior": "78d5c8ac77fb5e13f0b70d47081bc6aa60f362e52385eb7745a5f1c0592d47b5",
+      "whole": "d37c35b492abba03ec2edaf6f448484119a2fc8165c7c64627fddddbb3867b21"
+    },
+    {
+      "input": "345da9b3dc0cef80a0b9883a583b7a042176acf9d9875dde7dea181a8342f13a",
+      "prior": "8e9888c15b67cc0b3400a29c628622889b9e44f43894ed43710e8d3632083ab7",
+      "whole": "9570ca389b842ef3a5c817a995791762b5a795ec5ff47392a5c011c24031e2c6"
+    },
+    {
+      "input": "d0a8f5ac8651a9237ee508495029e15eb7867cb99b32f9d688fb62c829a74979",
+      "prior": "9e8e162c2a99f9922427096be0ba10656eb67a101d99dac9a46fdf39597aca9b",
+      "whole": "554b96a436a64cfade36d1fc912e9577bd540c05036c28470a92fbcad3a279ae"
+    },
+    {
+      "input": "05c277e3c11f13ef186fcaad97676d093e629390eef2595c3f7d98cfcc52d9a2",
+      "prior": "3a7a8d33c8275aefbf2b007413908252bb27e4d799c0b1c074f6ed93b8e63068",
+      "whole": "1fedf857442d0721848871c3e581b5fa7541e76d08f588f76961d3cca7e13351"
+    },
+    {
+      "input": "1893ba25f86058f73d8d74b2aedb3bb3865fc8283a29c46355c5b941d2dca790",
+      "prior": "09d76ff52cdcd51eebd319ed67dd9baeee75c256b9d79b4dd6c58a804bddda5e",
+      "whole": "b54fdada51fb9ec399117cbbb50745f1b245dd02d6d6740344bc7888ec3254ae"
+    },
+    {
+      "input": "a72d0052281edd43360aac8dc75de0dc0517306cbf645f0bbdeae01fe85c2f9c",
+      "prior": "26b62ce0d611c2480bbed3f1cd20f03c47626d9e6e675b4b98fe70548239bfda",
+      "whole": "c572eb3f3dfb89a4efb11132ace826dfccf6cec3c5cd8fe0c0aca3c1f65ad55f"
+    }
+  ],
+  "summary": {
+    "all": {
+      "assigned": 2215,
+      "paths100": {
+        "observed": 2155,
+        "unobserved": 60,
+        "strict": 35,
+        "semantic": 48,
+        "allNames": 96,
+        "structure": 59,
+        "usable": 48,
+        "styleOnly": 0,
+        "onlyMissingStructure": 256,
+        "nodes": 2842,
+        "arrows": 389,
+        "styles": 79,
+        "noHit": 735,
+        "unasked": 1629,
+        "reverse": 47,
+        "reversedEdges": 49,
+        "wrongNonDefault": 3,
+        "extraNode": 1512,
+        "extraArrow": 938,
+        "deleted": 0,
+        "proposedDelete": 5,
+        "noNode": 735,
+        "tooFew": 1482,
+        "tooMany": 180,
+        "rightCountWrongNames": 397,
+        "question": 647,
+        "interrupted": 648,
+        "profileChanged": 150
+      },
+      "sketch127": {
+        "observed": 2156,
+        "unobserved": 59,
+        "strict": 112,
+        "semantic": 130,
+        "allNames": 280,
+        "structure": 151,
+        "usable": 130,
+        "styleOnly": 0,
+        "onlyMissingStructure": 279,
+        "nodes": 4925,
+        "arrows": 1222,
+        "styles": 121,
+        "noHit": 319,
+        "unasked": 1566,
+        "reverse": 145,
+        "reversedEdges": 170,
+        "wrongNonDefault": 2,
+        "extraNode": 1399,
+        "extraArrow": 1223,
+        "deleted": 0,
+        "proposedDelete": 2,
+        "noNode": 319,
+        "tooFew": 913,
+        "tooMany": 483,
+        "rightCountWrongNames": 480,
+        "question": 573,
+        "interrupted": 665,
+        "profileChanged": 144
+      },
+      "whole": {
+        "observed": 2156,
+        "unobserved": 59,
+        "strict": 155,
+        "semantic": 172,
+        "allNames": 348,
+        "structure": 188,
+        "usable": 174,
+        "styleOnly": 2,
+        "onlyMissingStructure": 152,
+        "nodes": 6244,
+        "arrows": 1586,
+        "styles": 171,
+        "noHit": 56,
+        "unasked": 1813,
+        "reverse": 215,
+        "reversedEdges": 256,
+        "wrongNonDefault": 3,
+        "extraNode": 1605,
+        "extraArrow": 1629,
+        "deleted": 0,
+        "proposedDelete": 0,
+        "noNode": 56,
+        "tooFew": 405,
+        "tooMany": 736,
+        "rightCountWrongNames": 667,
+        "question": 12,
+        "interrupted": 159,
+        "profileChanged": 0
+      },
+      "paired": {
+        "strictNeither": 2056,
+        "semanticNeither": 2034,
+        "allNamesAfterOnly": 107,
+        "structureNeither": 2013,
+        "usableNeither": 2032,
+        "unaskedBoth": 1499,
+        "reverseNeither": 1968,
+        "unobservedNeither": 2156,
+        "noHitNeither": 1894,
+        "allNamesNeither": 1828,
+        "noHitBeforeOnly": 265,
+        "unaskedAfterOnly": 314,
+        "noHitBoth": 54,
+        "allNamesBoth": 241,
+        "unaskedNeither": 335,
+        "strictAfterOnly": 47,
+        "semanticAfterOnly": 51,
+        "structureAfterOnly": 51,
+        "usableAfterOnly": 53,
+        "unaskedBeforeOnly": 67,
+        "allNamesBeforeOnly": 39,
+        "reverseBeforeOnly": 32,
+        "reverseAfterOnly": 102,
+        "strictBoth": 108,
+        "semanticBoth": 121,
+        "structureBoth": 137,
+        "usableBoth": 121,
+        "reverseBoth": 113,
+        "unobservedBoth": 59,
+        "structureBeforeOnly": 14,
+        "semanticBeforeOnly": 9,
+        "usableBeforeOnly": 9,
+        "noHitAfterOnly": 2,
+        "strictBeforeOnly": 4
+      }
+    },
+    "teacherPassed": {
+      "assigned": 1996,
+      "paths100": {
+        "observed": 1995,
+        "unobserved": 1,
+        "strict": 35,
+        "semantic": 48,
+        "allNames": 96,
+        "structure": 59,
+        "usable": 48,
+        "styleOnly": 0,
+        "onlyMissingStructure": 251,
+        "nodes": 2677,
+        "arrows": 370,
+        "styles": 76,
+        "noHit": 669,
+        "unasked": 1489,
+        "reverse": 45,
+        "reversedEdges": 47,
+        "wrongNonDefault": 3,
+        "extraNode": 1377,
+        "extraArrow": 865,
+        "deleted": 0,
+        "proposedDelete": 4,
+        "noNode": 669,
+        "tooFew": 1349,
+        "tooMany": 174,
+        "rightCountWrongNames": 376,
+        "question": 601,
+        "interrupted": 611,
+        "profileChanged": 141
+      },
+      "sketch127": {
+        "observed": 1996,
+        "unobserved": 0,
+        "strict": 112,
+        "semantic": 130,
+        "allNames": 280,
+        "structure": 151,
+        "usable": 130,
+        "styleOnly": 0,
+        "onlyMissingStructure": 271,
+        "nodes": 4603,
+        "arrows": 1145,
+        "styles": 112,
+        "noHit": 284,
+        "unasked": 1427,
+        "reverse": 136,
+        "reversedEdges": 160,
+        "wrongNonDefault": 2,
+        "extraNode": 1265,
+        "extraArrow": 1122,
+        "deleted": 0,
+        "proposedDelete": 2,
+        "noNode": 284,
+        "tooFew": 826,
+        "tooMany": 450,
+        "rightCountWrongNames": 440,
+        "question": 523,
+        "interrupted": 632,
+        "profileChanged": 132
+      },
+      "whole": {
+        "observed": 1996,
+        "unobserved": 0,
+        "strict": 155,
+        "semantic": 172,
+        "allNames": 348,
+        "structure": 188,
+        "usable": 174,
+        "styleOnly": 2,
+        "onlyMissingStructure": 145,
+        "nodes": 5842,
+        "arrows": 1495,
+        "styles": 162,
+        "noHit": 43,
+        "unasked": 1661,
+        "reverse": 204,
+        "reversedEdges": 243,
+        "wrongNonDefault": 3,
+        "extraNode": 1456,
+        "extraArrow": 1499,
+        "deleted": 0,
+        "proposedDelete": 0,
+        "noNode": 43,
+        "tooFew": 352,
+        "tooMany": 694,
+        "rightCountWrongNames": 602,
+        "question": 11,
+        "interrupted": 149,
+        "profileChanged": 0
+      },
+      "paired": {
+        "strictNeither": 1837,
+        "semanticNeither": 1815,
+        "allNamesAfterOnly": 107,
+        "structureNeither": 1794,
+        "usableNeither": 1813,
+        "unaskedBoth": 1363,
+        "reverseNeither": 1761,
+        "unobservedNeither": 1996,
+        "noHitNeither": 1710,
+        "allNamesNeither": 1609,
+        "noHitBeforeOnly": 243,
+        "unaskedAfterOnly": 298,
+        "allNamesBoth": 241,
+        "unaskedNeither": 271,
+        "noHitBoth": 41,
+        "strictAfterOnly": 47,
+        "semanticAfterOnly": 51,
+        "structureAfterOnly": 51,
+        "usableAfterOnly": 53,
+        "unaskedBeforeOnly": 64,
+        "allNamesBeforeOnly": 39,
+        "reverseBeforeOnly": 31,
+        "reverseAfterOnly": 99,
+        "strictBoth": 108,
+        "semanticBoth": 121,
+        "structureBoth": 137,
+        "usableBoth": 121,
+        "reverseBoth": 105,
+        "structureBeforeOnly": 14,
+        "semanticBeforeOnly": 9,
+        "usableBeforeOnly": 9,
+        "noHitAfterOnly": 2,
+        "strictBeforeOnly": 4
+      }
+    },
+    "split": {
+      "assigned": 1094,
+      "paths100": {
+        "observed": 1094,
+        "unobserved": 0,
+        "strict": 8,
+        "semantic": 17,
+        "allNames": 29,
+        "structure": 22,
+        "usable": 17,
+        "styleOnly": 0,
+        "onlyMissingStructure": 141,
+        "nodes": 1285,
+        "arrows": 253,
+        "styles": 47,
+        "noHit": 435,
+        "unasked": 759,
+        "reverse": 20,
+        "reversedEdges": 20,
+        "wrongNonDefault": 3,
+        "extraNode": 718,
+        "extraArrow": 442,
+        "deleted": 0,
+        "proposedDelete": 5,
+        "noNode": 435,
+        "tooFew": 877,
+        "tooMany": 56,
+        "rightCountWrongNames": 132,
+        "question": 619,
+        "interrupted": 565,
+        "profileChanged": 150
+      },
+      "sketch127": {
+        "observed": 1094,
+        "unobserved": 0,
+        "strict": 12,
+        "semantic": 17,
+        "allNames": 69,
+        "structure": 33,
+        "usable": 17,
+        "styleOnly": 0,
+        "onlyMissingStructure": 200,
+        "nodes": 2003,
+        "arrows": 514,
+        "styles": 54,
+        "noHit": 275,
+        "unasked": 712,
+        "reverse": 49,
+        "reversedEdges": 54,
+        "wrongNonDefault": 0,
+        "extraNode": 649,
+        "extraArrow": 483,
+        "deleted": 0,
+        "proposedDelete": 2,
+        "noNode": 275,
+        "tooFew": 720,
+        "tooMany": 145,
+        "rightCountWrongNames": 160,
+        "question": 562,
+        "interrupted": 601,
+        "profileChanged": 144
+      },
+      "whole": {
+        "observed": 1094,
+        "unobserved": 0,
+        "strict": 55,
+        "semantic": 59,
+        "allNames": 137,
+        "structure": 70,
+        "usable": 61,
+        "styleOnly": 2,
+        "onlyMissingStructure": 73,
+        "nodes": 3322,
+        "arrows": 878,
+        "styles": 104,
+        "noHit": 12,
+        "unasked": 959,
+        "reverse": 119,
+        "reversedEdges": 140,
+        "wrongNonDefault": 1,
+        "extraNode": 855,
+        "extraArrow": 889,
+        "deleted": 0,
+        "proposedDelete": 0,
+        "noNode": 12,
+        "tooFew": 212,
+        "tooMany": 398,
+        "rightCountWrongNames": 347,
+        "question": 1,
+        "interrupted": 95,
+        "profileChanged": 0
+      },
+      "paired": {
+        "strictNeither": 1035,
+        "semanticNeither": 1026,
+        "allNamesAfterOnly": 107,
+        "structureNeither": 1010,
+        "usableNeither": 1024,
+        "unaskedBoth": 645,
+        "reverseNeither": 943,
+        "unobservedNeither": 1094,
+        "noHitNeither": 817,
+        "allNamesNeither": 918,
+        "noHitBeforeOnly": 265,
+        "unaskedAfterOnly": 314,
+        "unaskedNeither": 68,
+        "noHitBoth": 10,
+        "strictAfterOnly": 47,
+        "semanticAfterOnly": 51,
+        "structureAfterOnly": 51,
+        "usableAfterOnly": 53,
+        "unaskedBeforeOnly": 67,
+        "allNamesBeforeOnly": 39,
+        "reverseBeforeOnly": 32,
+        "allNamesBoth": 30,
+        "reverseAfterOnly": 102,
+        "structureBoth": 19,
+        "structureBeforeOnly": 14,
+        "strictBoth": 8,
+        "semanticBoth": 8,
+        "usableBoth": 8,
+        "reverseBoth": 17,
+        "semanticBeforeOnly": 9,
+        "usableBeforeOnly": 9,
+        "noHitAfterOnly": 2,
+        "strictBeforeOnly": 4
+      }
+    },
+    "bothOriginalObserved": {
+      "assigned": 2155,
+      "paths100": {
+        "observed": 2155,
+        "unobserved": 0,
+        "strict": 35,
+        "semantic": 48,
+        "allNames": 96,
+        "structure": 59,
+        "usable": 48,
+        "styleOnly": 0,
+        "onlyMissingStructure": 256,
+        "nodes": 2842,
+        "arrows": 389,
+        "styles": 79,
+        "noHit": 735,
+        "unasked": 1629,
+        "reverse": 47,
+        "reversedEdges": 49,
+        "wrongNonDefault": 3,
+        "extraNode": 1512,
+        "extraArrow": 938,
+        "deleted": 0,
+        "proposedDelete": 5,
+        "noNode": 735,
+        "tooFew": 1482,
+        "tooMany": 180,
+        "rightCountWrongNames": 397,
+        "question": 647,
+        "interrupted": 648,
+        "profileChanged": 150
+      },
+      "sketch127": {
+        "observed": 2155,
+        "unobserved": 0,
+        "strict": 111,
+        "semantic": 129,
+        "allNames": 279,
+        "structure": 150,
+        "usable": 129,
+        "styleOnly": 0,
+        "onlyMissingStructure": 279,
+        "nodes": 4923,
+        "arrows": 1221,
+        "styles": 120,
+        "noHit": 319,
+        "unasked": 1566,
+        "reverse": 145,
+        "reversedEdges": 170,
+        "wrongNonDefault": 2,
+        "extraNode": 1399,
+        "extraArrow": 1223,
+        "deleted": 0,
+        "proposedDelete": 2,
+        "noNode": 319,
+        "tooFew": 913,
+        "tooMany": 483,
+        "rightCountWrongNames": 480,
+        "question": 573,
+        "interrupted": 665,
+        "profileChanged": 144
+      },
+      "whole": {
+        "observed": 2155,
+        "unobserved": 0,
+        "strict": 154,
+        "semantic": 171,
+        "allNames": 347,
+        "structure": 187,
+        "usable": 173,
+        "styleOnly": 2,
+        "onlyMissingStructure": 152,
+        "nodes": 6242,
+        "arrows": 1585,
+        "styles": 170,
+        "noHit": 56,
+        "unasked": 1813,
+        "reverse": 215,
+        "reversedEdges": 256,
+        "wrongNonDefault": 3,
+        "extraNode": 1605,
+        "extraArrow": 1629,
+        "deleted": 0,
+        "proposedDelete": 0,
+        "noNode": 56,
+        "tooFew": 405,
+        "tooMany": 736,
+        "rightCountWrongNames": 667,
+        "question": 12,
+        "interrupted": 159,
+        "profileChanged": 0
+      },
+      "paired": {
+        "strictNeither": 1997,
+        "semanticNeither": 1975,
+        "allNamesAfterOnly": 107,
+        "structureNeither": 1954,
+        "usableNeither": 1973,
+        "unaskedBoth": 1499,
+        "reverseNeither": 1908,
+        "unobservedNeither": 2155,
+        "noHitNeither": 1834,
+        "allNamesNeither": 1769,
+        "noHitBeforeOnly": 265,
+        "unaskedAfterOnly": 314,
+        "noHitBoth": 54,
+        "allNamesBoth": 240,
+        "unaskedNeither": 275,
+        "strictAfterOnly": 47,
+        "semanticAfterOnly": 51,
+        "structureAfterOnly": 51,
+        "usableAfterOnly": 53,
+        "unaskedBeforeOnly": 67,
+        "allNamesBeforeOnly": 39,
+        "reverseBeforeOnly": 32,
+        "reverseAfterOnly": 102,
+        "strictBoth": 107,
+        "semanticBoth": 120,
+        "structureBoth": 136,
+        "usableBoth": 120,
+        "reverseBoth": 113,
+        "structureBeforeOnly": 14,
+        "semanticBeforeOnly": 9,
+        "usableBeforeOnly": 9,
+        "noHitAfterOnly": 2,
+        "strictBeforeOnly": 4
+      }
+    },
+    "hasPriorMiss": {
+      "assigned": 364,
+      "paths100": {
+        "observed": 364,
+        "unobserved": 0,
+        "strict": 0,
+        "semantic": 0,
+        "allNames": 0,
+        "structure": 0,
+        "usable": 0,
+        "styleOnly": 0,
+        "onlyMissingStructure": 63,
+        "nodes": 438,
+        "arrows": 75,
+        "styles": 10,
+        "noHit": 135,
+        "unasked": 265,
+        "reverse": 6,
+        "reversedEdges": 6,
+        "wrongNonDefault": 2,
+        "extraNode": 251,
+        "extraArrow": 148,
+        "deleted": 0,
+        "proposedDelete": 3,
+        "noNode": 135,
+        "tooFew": 330,
+        "tooMany": 8,
+        "rightCountWrongNames": 26,
+        "question": 255,
+        "interrupted": 222,
+        "profileChanged": 26
+      },
+      "sketch127": {
+        "observed": 364,
+        "unobserved": 0,
+        "strict": 0,
+        "semantic": 0,
+        "allNames": 0,
+        "structure": 0,
+        "usable": 0,
+        "styleOnly": 0,
+        "onlyMissingStructure": 99,
+        "nodes": 609,
+        "arrows": 118,
+        "styles": 13,
+        "noHit": 79,
+        "unasked": 260,
+        "reverse": 10,
+        "reversedEdges": 11,
+        "wrongNonDefault": 0,
+        "extraNode": 243,
+        "extraArrow": 132,
+        "deleted": 0,
+        "proposedDelete": 1,
+        "noNode": 79,
+        "tooFew": 300,
+        "tooMany": 16,
+        "rightCountWrongNames": 48,
+        "question": 290,
+        "interrupted": 241,
+        "profileChanged": 3
+      },
+      "whole": {
+        "observed": 364,
+        "unobserved": 0,
+        "strict": 14,
+        "semantic": 16,
+        "allNames": 50,
+        "structure": 17,
+        "usable": 17,
+        "styleOnly": 1,
+        "onlyMissingStructure": 30,
+        "nodes": 1263,
+        "arrows": 328,
+        "styles": 24,
+        "noHit": 1,
+        "unasked": 317,
+        "reverse": 42,
+        "reversedEdges": 47,
+        "wrongNonDefault": 0,
+        "extraNode": 269,
+        "extraArrow": 291,
+        "deleted": 0,
+        "proposedDelete": 0,
+        "noNode": 1,
+        "tooFew": 78,
+        "tooMany": 118,
+        "rightCountWrongNames": 118,
+        "question": 0,
+        "interrupted": 43,
+        "profileChanged": 0
+      },
+      "paired": {
+        "strictNeither": 350,
+        "semanticNeither": 348,
+        "allNamesAfterOnly": 50,
+        "structureNeither": 347,
+        "usableNeither": 347,
+        "unaskedBoth": 234,
+        "reverseNeither": 314,
+        "unobservedNeither": 364,
+        "noHitNeither": 285,
+        "allNamesNeither": 314,
+        "noHitBeforeOnly": 78,
+        "strictAfterOnly": 14,
+        "semanticAfterOnly": 16,
+        "structureAfterOnly": 17,
+        "usableAfterOnly": 17,
+        "unaskedBeforeOnly": 26,
+        "reverseAfterOnly": 40,
+        "unaskedAfterOnly": 83,
+        "unaskedNeither": 21,
+        "reverseBeforeOnly": 8,
+        "reverseBoth": 2,
+        "noHitBoth": 1
+      }
+    },
+    "intact": {
+      "assigned": 1062,
+      "paths100": {
+        "observed": 1061,
+        "unobserved": 1,
+        "strict": 27,
+        "semantic": 31,
+        "allNames": 67,
+        "structure": 37,
+        "usable": 31,
+        "styleOnly": 0,
+        "onlyMissingStructure": 115,
+        "nodes": 1557,
+        "arrows": 136,
+        "styles": 32,
+        "noHit": 300,
+        "unasked": 870,
+        "reverse": 27,
+        "reversedEdges": 29,
+        "wrongNonDefault": 0,
+        "extraNode": 794,
+        "extraArrow": 496,
+        "deleted": 0,
+        "proposedDelete": 0,
+        "noNode": 300,
+        "tooFew": 605,
+        "tooMany": 124,
+        "rightCountWrongNames": 265,
+        "question": 28,
+        "interrupted": 83,
+        "profileChanged": 0
+      },
+      "sketch127": {
+        "observed": 1062,
+        "unobserved": 0,
+        "strict": 100,
+        "semantic": 113,
+        "allNames": 211,
+        "structure": 118,
+        "usable": 113,
+        "styleOnly": 0,
+        "onlyMissingStructure": 79,
+        "nodes": 2922,
+        "arrows": 708,
+        "styles": 67,
+        "noHit": 44,
+        "unasked": 854,
+        "reverse": 96,
+        "reversedEdges": 116,
+        "wrongNonDefault": 2,
+        "extraNode": 750,
+        "extraArrow": 740,
+        "deleted": 0,
+        "proposedDelete": 0,
+        "noNode": 44,
+        "tooFew": 193,
+        "tooMany": 338,
+        "rightCountWrongNames": 320,
+        "question": 11,
+        "interrupted": 64,
+        "profileChanged": 0
+      },
+      "whole": {
+        "observed": 1062,
+        "unobserved": 0,
+        "strict": 100,
+        "semantic": 113,
+        "allNames": 211,
+        "structure": 118,
+        "usable": 113,
+        "styleOnly": 0,
+        "onlyMissingStructure": 79,
+        "nodes": 2922,
+        "arrows": 708,
+        "styles": 67,
+        "noHit": 44,
+        "unasked": 854,
+        "reverse": 96,
+        "reversedEdges": 116,
+        "wrongNonDefault": 2,
+        "extraNode": 750,
+        "extraArrow": 740,
+        "deleted": 0,
+        "proposedDelete": 0,
+        "noNode": 44,
+        "tooFew": 193,
+        "tooMany": 338,
+        "rightCountWrongNames": 320,
+        "question": 11,
+        "interrupted": 64,
+        "profileChanged": 0
+      },
+      "paired": {
+        "strictNeither": 962,
+        "semanticNeither": 949,
+        "allNamesNeither": 851,
+        "structureNeither": 944,
+        "usableNeither": 949,
+        "unaskedBoth": 854,
+        "reverseNeither": 966,
+        "unobservedNeither": 1062,
+        "noHitNeither": 1018,
+        "noHitBoth": 44,
+        "allNamesBoth": 211,
+        "unaskedNeither": 208,
+        "strictBoth": 100,
+        "semanticBoth": 113,
+        "structureBoth": 118,
+        "usableBoth": 113,
+        "reverseBoth": 96
+      }
+    },
+    "teacherFailed": {
+      "assigned": 219,
+      "paths100": {
+        "observed": 160,
+        "unobserved": 59,
+        "strict": 0,
+        "semantic": 0,
+        "allNames": 0,
+        "structure": 0,
+        "usable": 0,
+        "styleOnly": 0,
+        "onlyMissingStructure": 5,
+        "nodes": 165,
+        "arrows": 19,
+        "styles": 3,
+        "noHit": 66,
+        "unasked": 140,
+        "reverse": 2,
+        "reversedEdges": 2,
+        "wrongNonDefault": 0,
+        "extraNode": 135,
+        "extraArrow": 73,
+        "deleted": 0,
+        "proposedDelete": 1,
+        "noNode": 66,
+        "tooFew": 133,
+        "tooMany": 6,
+        "rightCountWrongNames": 21,
+        "question": 46,
+        "interrupted": 37,
+        "profileChanged": 9
+      },
+      "sketch127": {
+        "observed": 160,
+        "unobserved": 59,
+        "strict": 0,
+        "semantic": 0,
+        "allNames": 0,
+        "structure": 0,
+        "usable": 0,
+        "styleOnly": 0,
+        "onlyMissingStructure": 8,
+        "nodes": 322,
+        "arrows": 77,
+        "styles": 9,
+        "noHit": 35,
+        "unasked": 139,
+        "reverse": 9,
+        "reversedEdges": 10,
+        "wrongNonDefault": 0,
+        "extraNode": 134,
+        "extraArrow": 101,
+        "deleted": 0,
+        "proposedDelete": 0,
+        "noNode": 35,
+        "tooFew": 87,
+        "tooMany": 33,
+        "rightCountWrongNames": 40,
+        "question": 50,
+        "interrupted": 33,
+        "profileChanged": 12
+      },
+      "whole": {
+        "observed": 160,
+        "unobserved": 59,
+        "strict": 0,
+        "semantic": 0,
+        "allNames": 0,
+        "structure": 0,
+        "usable": 0,
+        "styleOnly": 0,
+        "onlyMissingStructure": 7,
+        "nodes": 402,
+        "arrows": 91,
+        "styles": 9,
+        "noHit": 13,
+        "unasked": 152,
+        "reverse": 11,
+        "reversedEdges": 13,
+        "wrongNonDefault": 0,
+        "extraNode": 149,
+        "extraArrow": 130,
+        "deleted": 0,
+        "proposedDelete": 0,
+        "noNode": 13,
+        "tooFew": 53,
+        "tooMany": 42,
+        "rightCountWrongNames": 65,
+        "question": 1,
+        "interrupted": 10,
+        "profileChanged": 0
+      },
+      "paired": {
+        "strictNeither": 219,
+        "semanticNeither": 219,
+        "allNamesNeither": 219,
+        "structureNeither": 219,
+        "usableNeither": 219,
+        "unaskedBoth": 136,
+        "reverseNeither": 207,
+        "unobservedNeither": 160,
+        "noHitNeither": 184,
+        "noHitBoth": 13,
+        "unaskedNeither": 64,
+        "unobservedBoth": 59,
+        "reverseBoth": 8,
+        "reverseAfterOnly": 3,
+        "noHitBeforeOnly": 22,
+        "unaskedAfterOnly": 16,
+        "unaskedBeforeOnly": 3,
+        "reverseBeforeOnly": 1
+      }
+    },
+    "unavailable": {
+      "assigned": 59,
+      "paths100": {
+        "observed": 0,
+        "unobserved": 59
+      },
+      "sketch127": {
+        "observed": 0,
+        "unobserved": 59
+      },
+      "whole": {
+        "observed": 0,
+        "unobserved": 59
+      },
+      "paired": {
+        "strictNeither": 59,
+        "semanticNeither": 59,
+        "allNamesNeither": 59,
+        "structureNeither": 59,
+        "usableNeither": 59,
+        "unaskedNeither": 59,
+        "reverseNeither": 59,
+        "unobservedBoth": 59,
+        "noHitNeither": 59
+      }
+    }
+  },
+  "misses": {
+    "events": 513,
+    "firstPart": 0,
+    "messages": 364,
+    "referencePassed": 486,
+    "laterPublication": 1,
+    "restored": 389,
+    "lost": 0,
+    "observed": 513
+  }
+}

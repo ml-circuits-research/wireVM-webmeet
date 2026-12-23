@@ -1,0 +1,5614 @@
+{
+  "request": true,
+  "syntax": "@x0 syntax.clause form=interrogative auxiliary=\"Can\" verb=\"make\" subject=$x1 complement=$x2\n@x1 syntax.nominal head=\"you\"\n@x2 syntax.nominal dependent=\"a\" dependent=\"huge\" head=\"box\"\n@x3 syntax.relation marker=\"for\" from=$x2 to=$x4\n@x4 syntax.nominal dependent=\"Mirrored\" head=\"steps\"\n@x5 syntax.coordination conjunction=\"and\" conjunct=$x0 conjunct=$x6\n@x6 syntax.clause form=interrogative verb=\"point\" complement=$x7\n@x7 syntax.nominal dependent=\"an\" head=\"arrow\"\n@x8 syntax.relation marker=\"from\" from=$x6 to=$x9\n@x9 syntax.nominal head=\"it\"\n@x10 syntax.relation marker=\"to\" from=$x6 to=$x11\n@x11 syntax.nominal dependent=\"a\" head=\"box\"\n@x13 syntax.clause form=nonfinite verb=\"called\" complement=$x14\n@x14 syntax.nominal dependent=\"Weight\" head=\"transfer\"\n@x12 syntax.relation from=$x11 to=$x13",
+  "goals": [
+    {
+      "type": "tool.draw-node",
+      "args": {
+        "name": "literal.Mirrored_20steps"
+      }
+    },
+    {
+      "type": "tool.draw-set",
+      "args": {
+        "target": "obj1",
+        "property": "p.size",
+        "value": "literal.huge"
+      }
+    },
+    {
+      "type": "tool.draw-node",
+      "args": {
+        "name": "literal.Weight_20transfer"
+      }
+    },
+    {
+      "type": "tool.draw-arrow",
+      "args": {
+        "from": "obj1",
+        "to": "obj2"
+      }
+    }
+  ],
+  "split": {
+    "id": "sketch127-00335",
+    "whole": {
+      "entered": true,
+      "invoked": true,
+      "observed": 7,
+      "complete": true,
+      "clean": true,
+      "steps": [
+        {
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Mirrored_20steps"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.size",
+                "value": "literal.huge"
+              }
+            }
+          ],
+          "receipts": [
+            {
+              "position": 1,
+              "type": "tool.draw-node",
+              "status": "changed",
+              "rows": [
+                "t1",
+                "d1",
+                "obj1",
+                "d2",
+                "d3",
+                "d4"
+              ],
+              "description": "node Mirrored steps.",
+              "resolution": {
+                "rule": "name",
+                "decision": "both",
+                "confidence": "strong",
+                "overrode": false,
+                "hint": {
+                  "name": "Mirrored steps"
+                },
+                "resolved": {
+                  "name": "Mirrored steps"
+                },
+                "reason": "adjacent name atoms",
+                "segment": "0.0",
+                "guessed": false,
+                "consumed": [
+                  7,
+                  8
+                ],
+                "used": [
+                  "Mirrored",
+                  "steps"
+                ],
+                "skipped": [
+                  "Can",
+                  "you",
+                  "make",
+                  "a",
+                  "huge",
+                  "box",
+                  "for"
+                ]
+              }
+            },
+            {
+              "position": 2,
+              "type": "tool.draw-set",
+              "status": "changed",
+              "rows": [
+                "t2",
+                "d5",
+                "d6",
+                "d7",
+                "d8"
+              ],
+              "description": "set Mirrored steps.",
+              "resolution": {
+                "rule": "size",
+                "decision": "both",
+                "confidence": "strong",
+                "overrode": false,
+                "hint": {
+                  "target": "obj1",
+                  "property": "size",
+                  "value": "huge"
+                },
+                "resolved": {
+                  "size": "huge"
+                },
+                "reason": "confirmed measurement",
+                "segment": "0.0",
+                "guessed": false,
+                "consumed": [
+                  4
+                ],
+                "used": [
+                  "huge"
+                ],
+                "skipped": [
+                  "Can",
+                  "you",
+                  "make",
+                  "a",
+                  "box",
+                  "for"
+                ]
+              }
+            }
+          ],
+          "decisions": 3,
+          "observations": [
+            {
+              "id": "t1",
+              "type": "tool.draw-node",
+              "slots": [
+                [
+                  "name",
+                  "ref",
+                  "literal.Mirrored_20steps"
+                ]
+              ]
+            },
+            {
+              "id": "d1",
+              "type": "draw.revision",
+              "slots": [
+                [
+                  "number",
+                  "atom",
+                  "1"
+                ],
+                [
+                  "by",
+                  "ref",
+                  "t1"
+                ]
+              ]
+            },
+            {
+              "id": "obj1",
+              "type": "draw.node",
+              "slots": [
+                [
+                  "id",
+                  "str",
+                  "obj1"
+                ],
+                [
+                  "label",
+                  "str",
+                  "Mirrored steps"
+                ]
+              ]
+            },
+            {
+              "id": "d2",
+              "type": "draw.view",
+              "slots": [
+                [
+                  "object",
+                  "ref",
+                  "obj1"
+                ],
+                [
+                  "revision",
+                  "ref",
+                  "d1"
+                ],
+                [
+                  "label",
+                  "str",
+                  "Mirrored steps"
+                ],
+                [
+                  "colour",
+                  "str",
+                  "grey"
+                ],
+                [
+                  "size",
+                  "str",
+                  "medium"
+                ],
+                [
+                  "fill",
+                  "str",
+                  ""
+                ],
+                [
+                  "shape",
+                  "str",
+                  "rounded"
+                ],
+                [
+                  "style",
+                  "str",
+                  "solid"
+                ],
+                [
+                  "x",
+                  "atom",
+                  "0"
+                ],
+                [
+                  "y",
+                  "atom",
+                  "0"
+                ],
+                [
+                  "width",
+                  "atom",
+                  "164"
+                ],
+                [
+                  "height",
+                  "atom",
+                  "86"
+                ]
+              ]
+            },
+            {
+              "id": "d3",
+              "type": "draw.focus",
+              "slots": [
+                [
+                  "object",
+                  "ref",
+                  "obj1"
+                ]
+              ]
+            },
+            {
+              "id": "d4",
+              "type": "draw.result",
+              "slots": [
+                [
+                  "by",
+                  "ref",
+                  "t1"
+                ],
+                [
+                  "revision",
+                  "ref",
+                  "d1"
+                ],
+                [
+                  "status",
+                  "atom",
+                  "changed"
+                ],
+                [
+                  "text",
+                  "str",
+                  "node Mirrored steps."
+                ],
+                [
+                  "object",
+                  "ref",
+                  "obj1"
+                ]
+              ]
+            },
+            {
+              "id": "t2",
+              "type": "tool.draw-set",
+              "slots": [
+                [
+                  "target",
+                  "ref",
+                  "obj1"
+                ],
+                [
+                  "property",
+                  "ref",
+                  "p.size"
+                ],
+                [
+                  "value",
+                  "ref",
+                  "literal.huge"
+                ]
+              ]
+            },
+            {
+              "id": "d5",
+              "type": "draw.revision",
+              "slots": [
+                [
+                  "number",
+                  "atom",
+                  "2"
+                ],
+                [
+                  "by",
+                  "ref",
+                  "t2"
+                ]
+              ]
+            },
+            {
+              "id": "d6",
+              "type": "draw.view",
+              "slots": [
+                [
+                  "object",
+                  "ref",
+                  "obj1"
+                ],
+                [
+                  "revision",
+                  "ref",
+                  "d5"
+                ],
+                [
+                  "label",
+                  "str",
+                  "Mirrored steps"
+                ],
+                [
+                  "colour",
+                  "str",
+                  "grey"
+                ],
+                [
+                  "size",
+                  "str",
+                  "huge"
+                ],
+                [
+                  "fill",
+                  "str",
+                  ""
+                ],
+                [
+                  "shape",
+                  "str",
+                  "rounded"
+                ],
+                [
+                  "style",
+                  "str",
+                  "solid"
+                ],
+                [
+                  "x",
+                  "atom",
+                  "0"
+                ],
+                [
+                  "y",
+                  "atom",
+                  "0"
+                ],
+                [
+                  "width",
+                  "atom",
+                  "273"
+                ],
+                [
+                  "height",
+                  "atom",
+                  "150"
+                ]
+              ]
+            },
+            {
+              "id": "d7",
+              "type": "draw.focus",
+              "slots": [
+                [
+                  "object",
+                  "ref",
+                  "obj1"
+                ]
+              ]
+            },
+            {
+              "id": "d8",
+              "type": "draw.result",
+              "slots": [
+                [
+                  "by",
+                  "ref",
+                  "t2"
+                ],
+                [
+                  "revision",
+                  "ref",
+                  "d5"
+                ],
+                [
+                  "status",
+                  "atom",
+                  "changed"
+                ],
+                [
+                  "text",
+                  "str",
+                  "set Mirrored steps."
+                ],
+                [
+                  "object",
+                  "ref",
+                  "obj1"
+                ]
+              ]
+            }
+          ],
+          "partial": false,
+          "response": "node Mirrored steps.\nset Mirrored steps.",
+          "turn": 1
+        },
+        {
+          "calls": [
+            {
+              "type": "tool.draw-find",
+              "args": {
+                "query": "literal.it"
+              }
+            },
+            {
+              "type": "tool.draw-find",
+              "args": {
+                "query": "literal.Weight_20transfer"
+              }
+            },
+            {
+              "type": "tool.draw-ask",
+              "args": {
+                "problem": "issue.target"
+              }
+            }
+          ],
+          "receipts": [
+            {
+              "position": 1,
+              "type": "tool.draw-find",
+              "status": "found",
+              "rows": [
+                "t1",
+                "d1"
+              ],
+              "matches": [
+                "obj1"
+              ],
+              "basis": [
+                "focus"
+              ],
+              "resolution": {
+                "rule": "lookup",
+                "decision": "both",
+                "confidence": "strong",
+                "overrode": false,
+                "hint": {
+                  "query": "it",
+                  "status": "found",
+                  "objects": [
+                    "obj1"
+                  ]
+                },
+                "resolved": {
+                  "query": "it",
+                  "status": "found",
+                  "objects": [
+                    "obj1"
+                  ]
+                },
+                "reason": "existing lookup",
+                "segment": "0.0",
+                "guessed": false,
+                "consumed": [
+                  4
+                ],
+                "used": [
+                  "it"
+                ],
+                "skipped": [
+                  "point",
+                  "an",
+                  "arrow",
+                  "from",
+                  "to",
+                  "a",
+                  "box"
+                ]
+              }
+            },
+            {
+              "position": 2,
+              "type": "tool.draw-find",
+              "status": "missing",
+              "rows": [
+                "t2",
+                "d2"
+              ],
+              "matches": [],
+              "basis": [],
+              "resolution": {
+                "rule": "lookup",
+                "decision": "hint",
+                "confidence": "none",
+                "overrode": false,
+                "hint": {
+                  "query": "Weight transfer",
+                  "status": "missing",
+                  "objects": []
+                },
+                "resolved": {
+                  "query": "Weight transfer",
+                  "status": "missing",
+                  "objects": []
+                },
+                "reason": "no unique reference",
+                "segment": "0.1",
+                "guessed": false,
+                "consumed": [
+                  9,
+                  10
+                ],
+                "used": [
+                  "Weight",
+                  "transfer"
+                ],
+                "skipped": [
+                  "called"
+                ]
+              }
+            },
+            {
+              "position": 3,
+              "type": "tool.draw-ask",
+              "status": "question",
+              "rows": [
+                "t3",
+                "d3",
+                "d4"
+              ],
+              "description": "Which object do you mean?"
+            }
+          ],
+          "decisions": 4,
+          "observations": [
+            {
+              "id": "t1",
+              "type": "tool.draw-find",
+              "slots": [
+                [
+                  "query",
+                  "ref",
+                  "literal.it"
+                ]
+              ]
+            },
+            {
+              "id": "d1",
+              "type": "draw.outcome",
+              "slots": [
+                [
+                  "by",
+                  "ref",
+                  "t1"
+                ],
+                [
+                  "revision",
+                  "ref",
+                  "rev"
+                ],
+                [
+                  "status",
+                  "atom",
+                  "found"
+                ],
+                [
+                  "object",
+                  "ref",
+                  "obj1"
+                ],
+                [
+                  "basis",
+                  "str",
+                  "focus"
+                ]
+              ]
+            },
+            {
+              "id": "t2",
+              "type": "tool.draw-find",
+              "slots": [
+                [
+                  "query",
+                  "ref",
+                  "literal.Weight_20transfer"
+                ]
+              ]
+            },
+            {
+              "id": "d2",
+              "type": "draw.outcome",
+              "slots": [
+                [
+                  "by",
+                  "ref",
+                  "t2"
+                ],
+                [
+                  "revision",
+                  "ref",
+                  "rev"
+                ],
+                [
+                  "status",
+                  "atom",
+                  "missing"
+                ],
+                [
+                  "skipped",
+                  "str",
+                  "weight"
+                ],
+                [
+                  "skipped",
+                  "str",
+                  "transfer"
+                ]
+              ]
+            },
+            {
+              "id": "t3",
+              "type": "tool.draw-ask",
+              "slots": [
+                [
+                  "problem",
+                  "ref",
+                  "issue.target"
+                ]
+              ]
+            },
+            {
+              "id": "d3",
+              "type": "draw.pending",
+              "slots": [
+                [
+                  "field",
+                  "str",
+                  "target"
+                ]
+              ]
+            },
+            {
+              "id": "d4",
+              "type": "draw.result",
+              "slots": [
+                [
+                  "by",
+                  "ref",
+                  "t3"
+                ],
+                [
+                  "revision",
+                  "ref",
+                  "rev"
+                ],
+                [
+                  "status",
+                  "atom",
+                  "question"
+                ],
+                [
+                  "text",
+                  "str",
+                  "Which object do you mean?"
+                ]
+              ]
+            }
+          ],
+          "partial": false,
+          "response": "No matching object for lookup 2.\nWhich object do you mean?",
+          "turn": 2
+        }
+      ],
+      "scene": {
+        "objects": [
+          {
+            "id": "obj1",
+            "kind": "node",
+            "label": "Mirrored steps",
+            "colour": "grey",
+            "background": "",
+            "size": "huge",
+            "shape": "rounded",
+            "style": "solid",
+            "members": [],
+            "start": "",
+            "end": "",
+            "route": "",
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "font": 0,
+            "tail": null,
+            "tip": null
+          }
+        ],
+        "serial": 1,
+        "revision": 2,
+        "bars": [],
+        "layout": {
+          "axis": "row",
+          "order": [
+            "obj1"
+          ],
+          "manual": false
+        }
+      },
+      "focus": "obj1",
+      "profile": 0,
+      "undo": 1,
+      "turns": 2,
+      "pending": true,
+      "clarification": false,
+      "answer": "node Mirrored steps.\nset Mirrored steps.\nNo matching object for lookup 2.\nWhich object do you mean?",
+      "links": [
+        [
+          {
+            "wire": {
+              "id": "x5",
+              "type": "syntax.coordination",
+              "slots": [
+                [
+                  "conjunction",
+                  "str",
+                  "and"
+                ],
+                [
+                  "conjunct",
+                  "ref",
+                  "x0"
+                ],
+                [
+                  "conjunct",
+                  "ref",
+                  "x6"
+                ]
+              ]
+            },
+            "parts": [
+              {
+                "value": "and",
+                "first": 9,
+                "last": 9,
+                "wires": [
+                  "x5"
+                ]
+              }
+            ],
+            "units": [
+              0,
+              1
+            ]
+          }
+        ]
+      ],
+      "partial": false
+    },
+    "trace": [
+      [
+        [
+          "tool.draw-node",
+          12.0272798538208
+        ],
+        [
+          "tool.draw-set",
+          3.3733694553375244
+        ],
+        [
+          "tool.draw-shape",
+          1.513504147529602
+        ],
+        [
+          "tool.draw-arrow",
+          0.913907527923584
+        ],
+        [
+          "tool.frame-link",
+          0.2997627258300781
+        ],
+        [
+          "tool.profile-close",
+          -0.46290040016174316
+        ],
+        [
+          "tool.profile-ask",
+          -0.9381812810897827
+        ],
+        [
+          "tool.knowledge-find",
+          -2.1198556423187256
+        ],
+        [
+          "tool.profile-retract",
+          -2.409209728240967
+        ],
+        [
+          "tool.draw-reconnect",
+          -3.023824453353882
+        ],
+        [
+          "tool.profile-infer",
+          -3.0892369747161865
+        ],
+        [
+          "tool.draw-find",
+          -4.042679786682129
+        ],
+        [
+          "tool.draw-select",
+          -4.146127700805664
+        ],
+        [
+          "tool.draw-copy",
+          -4.295392990112305
+        ],
+        [
+          "tool.dialog-reply",
+          -4.353310585021973
+        ],
+        [
+          "tool.draw-move",
+          -4.453577041625977
+        ],
+        [
+          "tool.draw-delete",
+          -4.527717590332031
+        ],
+        [
+          "tool.draw-stretch",
+          -4.530142307281494
+        ],
+        [
+          "tool.frame-lookup",
+          -4.5311126708984375
+        ],
+        [
+          "tool.draw-ask",
+          -4.600266456604004
+        ],
+        [
+          "tool.draw-scale",
+          -4.935043811798096
+        ],
+        [
+          "tool.frame-address",
+          -4.981543064117432
+        ],
+        [
+          "tool.draw-pair",
+          -5.114509582519531
+        ],
+        [
+          "tool.draw-export",
+          -5.137552738189697
+        ],
+        [
+          "tool.profile-observe",
+          -5.174813270568848
+        ],
+        [
+          "tool.frame-set",
+          -5.32088565826416
+        ],
+        [
+          "tool.draw-examples",
+          -5.327266693115234
+        ],
+        [
+          "tool.draw-rename",
+          -5.675734519958496
+        ],
+        [
+          "tool.draw-layout",
+          -5.771069526672363
+        ],
+        [
+          "tool.draw-redirect",
+          -5.7953925132751465
+        ],
+        [
+          "tool.draw-dimensions",
+          -5.862904071807861
+        ],
+        [
+          "tool.frame-find",
+          -5.881735801696777
+        ],
+        [
+          "tool.draw-include",
+          -5.982217311859131
+        ],
+        [
+          "tool.knowledge-get",
+          -6.197264194488525
+        ],
+        [
+          "STOP",
+          -6.23032283782959
+        ],
+        [
+          "tool.draw-remove",
+          -6.288462162017822
+        ],
+        [
+          "tool.draw-place",
+          -6.425699234008789
+        ],
+        [
+          "tool.dialog-resolve",
+          -6.456960678100586
+        ],
+        [
+          "tool.draw-bar",
+          -6.82176399230957
+        ],
+        [
+          "tool.draw-swap",
+          -6.853553771972656
+        ],
+        [
+          "tool.draw-clear",
+          -6.98292350769043
+        ],
+        [
+          "tool.draw-ask-link",
+          -7.040287971496582
+        ],
+        [
+          "tool.draw-redo",
+          -7.108430862426758
+        ],
+        [
+          "tool.draw-all",
+          -7.118746757507324
+        ],
+        [
+          "tool.draw-shift",
+          -7.143560886383057
+        ],
+        [
+          "tool.draw-inspect",
+          -7.391907691955566
+        ],
+        [
+          "tool.draw-cancel",
+          -7.550802707672119
+        ],
+        [
+          "tool.draw-bend",
+          -7.621236324310303
+        ],
+        [
+          "tool.identity-except",
+          -8.074092864990234
+        ],
+        [
+          "tool.draw-help",
+          -8.117773056030273
+        ],
+        [
+          "tool.draw-group",
+          -8.307236671447754
+        ],
+        [
+          "tool.draw-complete-link",
+          -8.76192569732666
+        ],
+        [
+          "tool.draw-reverse",
+          -8.950248718261719
+        ],
+        [
+          "tool.draw-inventory",
+          -9.093774795532227
+        ],
+        [
+          "tool.draw-at",
+          -9.25590705871582
+        ],
+        [
+          "tool.dialog-owner",
+          -9.880266189575195
+        ],
+        [
+          "tool.identity-also",
+          -9.894521713256836
+        ],
+        [
+          "tool.draw-count",
+          -9.983745574951172
+        ],
+        [
+          "tool.frame-confirm",
+          -10.261634826660156
+        ],
+        [
+          "tool.frame-get",
+          -10.742486953735352
+        ],
+        [
+          "tool.draw-reset",
+          -11.523202896118164
+        ],
+        [
+          "tool.draw-undo",
+          -11.98619270324707
+        ],
+        [
+          "tool.dialog-pending",
+          -12.011873245239258
+        ],
+        [
+          "tool.dialog-ask",
+          -12.491540908813477
+        ],
+        [
+          "tool.frame-update",
+          -12.810314178466797
+        ],
+        [
+          "tool.dialog-pick",
+          -13.239001274108887
+        ],
+        [
+          "tool.frame-related",
+          -13.300545692443848
+        ],
+        [
+          "tool.draw-ungroup",
+          -13.393123626708984
+        ],
+        [
+          "tool.frame-inverse",
+          -13.571233749389648
+        ],
+        [
+          "tool.dialog-report",
+          -13.753405570983887
+        ],
+        [
+          "tool.draw-explain",
+          -14.200586318969727
+        ],
+        [
+          "tool.draw-clear-chart",
+          -15.154691696166992
+        ]
+      ],
+      [
+        [
+          "tool.draw-set",
+          6.168275833129883
+        ],
+        [
+          "STOP",
+          4.47987699508667
+        ],
+        [
+          "tool.draw-node",
+          2.279784917831421
+        ],
+        [
+          "tool.draw-find",
+          0.9221344590187073
+        ],
+        [
+          "tool.draw-layout",
+          -0.5405367612838745
+        ],
+        [
+          "tool.draw-arrow",
+          -0.7849997878074646
+        ],
+        [
+          "tool.draw-move",
+          -2.1682820320129395
+        ],
+        [
+          "tool.draw-place",
+          -2.585848331451416
+        ],
+        [
+          "tool.profile-ask",
+          -2.709824800491333
+        ],
+        [
+          "tool.dialog-reply",
+          -3.2266581058502197
+        ],
+        [
+          "tool.draw-delete",
+          -3.6291048526763916
+        ],
+        [
+          "tool.draw-stretch",
+          -4.218465328216553
+        ],
+        [
+          "tool.profile-observe",
+          -4.376131534576416
+        ],
+        [
+          "tool.frame-link",
+          -4.416607856750488
+        ],
+        [
+          "tool.draw-ask",
+          -4.53270149230957
+        ],
+        [
+          "tool.knowledge-find",
+          -4.664566993713379
+        ],
+        [
+          "tool.profile-infer",
+          -4.683063507080078
+        ],
+        [
+          "tool.draw-shape",
+          -4.774384498596191
+        ],
+        [
+          "tool.draw-inspect",
+          -4.7816267013549805
+        ],
+        [
+          "tool.draw-remove",
+          -4.866069793701172
+        ],
+        [
+          "tool.draw-cancel",
+          -4.9565253257751465
+        ],
+        [
+          "tool.draw-shift",
+          -5.019141674041748
+        ],
+        [
+          "tool.draw-scale",
+          -5.257458209991455
+        ],
+        [
+          "tool.draw-export",
+          -5.361230373382568
+        ],
+        [
+          "tool.draw-include",
+          -5.535290241241455
+        ],
+        [
+          "tool.draw-reconnect",
+          -6.1315693855285645
+        ],
+        [
+          "tool.draw-copy",
+          -6.254328727722168
+        ],
+        [
+          "tool.draw-swap",
+          -6.356396675109863
+        ],
+        [
+          "tool.frame-set",
+          -6.387229919433594
+        ],
+        [
+          "tool.dialog-resolve",
+          -6.683559417724609
+        ],
+        [
+          "tool.profile-retract",
+          -6.799893856048584
+        ],
+        [
+          "tool.draw-reverse",
+          -6.984426498413086
+        ],
+        [
+          "tool.draw-select",
+          -7.279999732971191
+        ],
+        [
+          "tool.draw-group",
+          -7.323868751525879
+        ],
+        [
+          "tool.draw-pair",
+          -7.377882480621338
+        ],
+        [
+          "tool.draw-redirect",
+          -7.492584228515625
+        ],
+        [
+          "tool.draw-rename",
+          -7.590605735778809
+        ],
+        [
+          "tool.frame-lookup",
+          -7.6285786628723145
+        ],
+        [
+          "tool.frame-find",
+          -7.8506317138671875
+        ],
+        [
+          "tool.draw-ask-link",
+          -7.862869739532471
+        ],
+        [
+          "tool.frame-address",
+          -8.160765647888184
+        ],
+        [
+          "tool.profile-close",
+          -8.251455307006836
+        ],
+        [
+          "tool.draw-at",
+          -8.294668197631836
+        ],
+        [
+          "tool.frame-update",
+          -8.342644691467285
+        ],
+        [
+          "tool.draw-dimensions",
+          -8.43906307220459
+        ],
+        [
+          "tool.draw-examples",
+          -8.692476272583008
+        ],
+        [
+          "tool.draw-ungroup",
+          -8.902861595153809
+        ],
+        [
+          "tool.draw-all",
+          -9.48586654663086
+        ],
+        [
+          "tool.draw-bend",
+          -9.810195922851562
+        ],
+        [
+          "tool.draw-count",
+          -9.886661529541016
+        ],
+        [
+          "tool.draw-bar",
+          -10.099740982055664
+        ],
+        [
+          "tool.dialog-ask",
+          -10.188461303710938
+        ],
+        [
+          "tool.dialog-owner",
+          -10.192956924438477
+        ],
+        [
+          "tool.draw-reset",
+          -10.209166526794434
+        ],
+        [
+          "tool.draw-complete-link",
+          -10.365632057189941
+        ],
+        [
+          "tool.draw-clear",
+          -10.431854248046875
+        ],
+        [
+          "tool.draw-inventory",
+          -10.448930740356445
+        ],
+        [
+          "tool.knowledge-get",
+          -10.908358573913574
+        ],
+        [
+          "tool.draw-explain",
+          -11.337162017822266
+        ],
+        [
+          "tool.draw-undo",
+          -11.372613906860352
+        ],
+        [
+          "tool.draw-help",
+          -11.979119300842285
+        ],
+        [
+          "tool.identity-also",
+          -12.05379581451416
+        ],
+        [
+          "tool.draw-clear-chart",
+          -12.256780624389648
+        ],
+        [
+          "tool.dialog-pick",
+          -12.491813659667969
+        ],
+        [
+          "tool.identity-except",
+          -12.50749397277832
+        ],
+        [
+          "tool.frame-confirm",
+          -12.633708953857422
+        ],
+        [
+          "tool.dialog-pending",
+          -12.824735641479492
+        ],
+        [
+          "tool.dialog-report",
+          -12.89619255065918
+        ],
+        [
+          "tool.draw-redo",
+          -13.233657836914062
+        ],
+        [
+          "tool.frame-inverse",
+          -14.422794342041016
+        ],
+        [
+          "tool.frame-related",
+          -14.451234817504883
+        ],
+        [
+          "tool.frame-get",
+          -14.48306941986084
+        ]
+      ],
+      [
+        [
+          "STOP",
+          9.98574161529541
+        ],
+        [
+          "tool.draw-arrow",
+          0.983182966709137
+        ],
+        [
+          "tool.draw-node",
+          0.9342598915100098
+        ],
+        [
+          "tool.draw-find",
+          -0.7460824847221375
+        ],
+        [
+          "tool.profile-ask",
+          -1.8027325868606567
+        ],
+        [
+          "tool.knowledge-find",
+          -3.120474338531494
+        ],
+        [
+          "tool.draw-layout",
+          -3.295596122741699
+        ],
+        [
+          "tool.draw-move",
+          -3.401554584503174
+        ],
+        [
+          "tool.profile-infer",
+          -3.4211010932922363
+        ],
+        [
+          "tool.draw-place",
+          -3.85040545463562
+        ],
+        [
+          "tool.knowledge-get",
+          -4.125861167907715
+        ],
+        [
+          "tool.draw-remove",
+          -4.300971031188965
+        ],
+        [
+          "tool.profile-close",
+          -5.006241798400879
+        ],
+        [
+          "tool.draw-set",
+          -5.10930871963501
+        ],
+        [
+          "tool.draw-inspect",
+          -5.2169623374938965
+        ],
+        [
+          "tool.draw-reverse",
+          -5.302420139312744
+        ],
+        [
+          "tool.draw-delete",
+          -5.383260726928711
+        ],
+        [
+          "tool.draw-scale",
+          -5.704625129699707
+        ],
+        [
+          "tool.draw-swap",
+          -5.811969757080078
+        ],
+        [
+          "tool.draw-pair",
+          -5.874976634979248
+        ],
+        [
+          "tool.draw-ask",
+          -5.9375200271606445
+        ],
+        [
+          "tool.draw-shape",
+          -6.008349418640137
+        ],
+        [
+          "tool.dialog-reply",
+          -6.146790981292725
+        ],
+        [
+          "tool.draw-include",
+          -6.6658244132995605
+        ],
+        [
+          "tool.draw-redirect",
+          -7.079517364501953
+        ],
+        [
+          "tool.draw-reconnect",
+          -7.266876220703125
+        ],
+        [
+          "tool.draw-rename",
+          -7.576531887054443
+        ],
+        [
+          "tool.draw-copy",
+          -7.734095573425293
+        ],
+        [
+          "tool.profile-observe",
+          -7.784023284912109
+        ],
+        [
+          "tool.frame-set",
+          -7.872971057891846
+        ],
+        [
+          "tool.draw-group",
+          -7.9550018310546875
+        ],
+        [
+          "tool.draw-shift",
+          -8.111953735351562
+        ],
+        [
+          "tool.frame-lookup",
+          -8.4298677444458
+        ],
+        [
+          "tool.draw-count",
+          -8.537738800048828
+        ],
+        [
+          "tool.draw-examples",
+          -8.974674224853516
+        ],
+        [
+          "tool.frame-find",
+          -9.291861534118652
+        ],
+        [
+          "tool.draw-ask-link",
+          -9.294133186340332
+        ],
+        [
+          "tool.draw-at",
+          -9.331438064575195
+        ],
+        [
+          "tool.draw-stretch",
+          -9.374612808227539
+        ],
+        [
+          "tool.draw-all",
+          -9.392627716064453
+        ],
+        [
+          "tool.frame-link",
+          -9.394763946533203
+        ],
+        [
+          "tool.draw-undo",
+          -9.414922714233398
+        ],
+        [
+          "tool.draw-help",
+          -9.809464454650879
+        ],
+        [
+          "tool.profile-retract",
+          -9.87929916381836
+        ],
+        [
+          "tool.dialog-resolve",
+          -9.923135757446289
+        ],
+        [
+          "tool.draw-complete-link",
+          -10.069948196411133
+        ],
+        [
+          "tool.draw-select",
+          -10.257588386535645
+        ],
+        [
+          "tool.draw-bar",
+          -10.353713989257812
+        ],
+        [
+          "tool.draw-bend",
+          -10.672136306762695
+        ],
+        [
+          "tool.frame-confirm",
+          -10.684483528137207
+        ],
+        [
+          "tool.draw-clear-chart",
+          -10.870087623596191
+        ],
+        [
+          "tool.dialog-ask",
+          -11.024731636047363
+        ],
+        [
+          "tool.draw-export",
+          -11.599766731262207
+        ],
+        [
+          "tool.draw-cancel",
+          -11.894582748413086
+        ],
+        [
+          "tool.dialog-pending",
+          -12.000752449035645
+        ],
+        [
+          "tool.frame-address",
+          -12.00242805480957
+        ],
+        [
+          "tool.draw-clear",
+          -12.305328369140625
+        ],
+        [
+          "tool.draw-inventory",
+          -12.432861328125
+        ],
+        [
+          "tool.draw-redo",
+          -12.889052391052246
+        ],
+        [
+          "tool.dialog-owner",
+          -12.898120880126953
+        ],
+        [
+          "tool.identity-also",
+          -13.172070503234863
+        ],
+        [
+          "tool.draw-explain",
+          -13.253707885742188
+        ],
+        [
+          "tool.identity-except",
+          -13.38489818572998
+        ],
+        [
+          "tool.draw-ungroup",
+          -14.095804214477539
+        ],
+        [
+          "tool.frame-get",
+          -14.41124153137207
+        ],
+        [
+          "tool.draw-reset",
+          -14.471416473388672
+        ],
+        [
+          "tool.draw-dimensions",
+          -14.79768180847168
+        ],
+        [
+          "tool.frame-update",
+          -15.379154205322266
+        ],
+        [
+          "tool.dialog-pick",
+          -15.432622909545898
+        ],
+        [
+          "tool.dialog-report",
+          -15.592241287231445
+        ],
+        [
+          "tool.frame-related",
+          -17.0426082611084
+        ],
+        [
+          "tool.frame-inverse",
+          -17.312400817871094
+        ]
+      ],
+      [
+        [
+          "tool.draw-find",
+          9.29660701751709
+        ],
+        [
+          "tool.draw-node",
+          5.687363624572754
+        ],
+        [
+          "tool.draw-arrow",
+          4.117142677307129
+        ],
+        [
+          "tool.profile-close",
+          3.1385297775268555
+        ],
+        [
+          "tool.profile-ask",
+          -0.5636259317398071
+        ],
+        [
+          "tool.draw-ask",
+          -1.0175373554229736
+        ],
+        [
+          "STOP",
+          -1.4178845882415771
+        ],
+        [
+          "tool.profile-infer",
+          -2.61232590675354
+        ],
+        [
+          "tool.draw-shape",
+          -2.639085531234741
+        ],
+        [
+          "tool.draw-ask-link",
+          -2.768632411956787
+        ],
+        [
+          "tool.knowledge-find",
+          -3.6226067543029785
+        ],
+        [
+          "tool.frame-link",
+          -3.8099710941314697
+        ],
+        [
+          "tool.draw-redirect",
+          -4.418200969696045
+        ],
+        [
+          "tool.draw-pair",
+          -4.663933753967285
+        ],
+        [
+          "tool.draw-set",
+          -4.835015296936035
+        ],
+        [
+          "tool.draw-all",
+          -4.907242774963379
+        ],
+        [
+          "tool.draw-shift",
+          -5.997363567352295
+        ],
+        [
+          "tool.draw-stretch",
+          -6.185704231262207
+        ],
+        [
+          "tool.profile-observe",
+          -6.243000030517578
+        ],
+        [
+          "tool.frame-set",
+          -6.41982889175415
+        ],
+        [
+          "tool.draw-swap",
+          -6.584189414978027
+        ],
+        [
+          "tool.knowledge-get",
+          -6.899154186248779
+        ],
+        [
+          "tool.draw-examples",
+          -7.183065414428711
+        ],
+        [
+          "tool.draw-inspect",
+          -7.199085235595703
+        ],
+        [
+          "tool.draw-reconnect",
+          -7.221458435058594
+        ],
+        [
+          "tool.profile-retract",
+          -7.354382038116455
+        ],
+        [
+          "tool.draw-scale",
+          -7.417877674102783
+        ],
+        [
+          "tool.draw-clear-chart",
+          -7.497195243835449
+        ],
+        [
+          "tool.draw-place",
+          -7.548259735107422
+        ],
+        [
+          "tool.draw-delete",
+          -7.626648902893066
+        ],
+        [
+          "tool.draw-group",
+          -7.964347839355469
+        ],
+        [
+          "tool.draw-export",
+          -8.154504776000977
+        ],
+        [
+          "tool.dialog-reply",
+          -8.213096618652344
+        ],
+        [
+          "tool.draw-bend",
+          -8.269672393798828
+        ],
+        [
+          "tool.draw-include",
+          -8.42177963256836
+        ],
+        [
+          "tool.draw-move",
+          -8.524231910705566
+        ],
+        [
+          "tool.draw-remove",
+          -8.7365140914917
+        ],
+        [
+          "tool.draw-rename",
+          -8.749141693115234
+        ],
+        [
+          "tool.draw-redo",
+          -8.922857284545898
+        ],
+        [
+          "tool.draw-bar",
+          -9.02583122253418
+        ],
+        [
+          "tool.draw-dimensions",
+          -9.134439468383789
+        ],
+        [
+          "tool.draw-inventory",
+          -9.179559707641602
+        ],
+        [
+          "tool.draw-layout",
+          -9.325044631958008
+        ],
+        [
+          "tool.draw-at",
+          -9.445062637329102
+        ],
+        [
+          "tool.dialog-resolve",
+          -9.547173500061035
+        ],
+        [
+          "tool.frame-find",
+          -9.590744972229004
+        ],
+        [
+          "tool.draw-count",
+          -9.626924514770508
+        ],
+        [
+          "tool.draw-cancel",
+          -9.850428581237793
+        ],
+        [
+          "tool.draw-undo",
+          -10.538663864135742
+        ],
+        [
+          "tool.draw-explain",
+          -10.747058868408203
+        ],
+        [
+          "tool.dialog-pending",
+          -10.832944869995117
+        ],
+        [
+          "tool.dialog-owner",
+          -10.91473388671875
+        ],
+        [
+          "tool.draw-help",
+          -10.964714050292969
+        ],
+        [
+          "tool.draw-complete-link",
+          -10.983512878417969
+        ],
+        [
+          "tool.draw-reset",
+          -11.394816398620605
+        ],
+        [
+          "tool.draw-clear",
+          -11.430169105529785
+        ],
+        [
+          "tool.identity-also",
+          -11.769037246704102
+        ],
+        [
+          "tool.draw-copy",
+          -11.772314071655273
+        ],
+        [
+          "tool.frame-address",
+          -11.815389633178711
+        ],
+        [
+          "tool.frame-lookup",
+          -11.830280303955078
+        ],
+        [
+          "tool.draw-select",
+          -12.312591552734375
+        ],
+        [
+          "tool.draw-reverse",
+          -12.522598266601562
+        ],
+        [
+          "tool.dialog-ask",
+          -12.83857536315918
+        ],
+        [
+          "tool.frame-confirm",
+          -13.071623802185059
+        ],
+        [
+          "tool.draw-ungroup",
+          -13.707199096679688
+        ],
+        [
+          "tool.frame-get",
+          -14.12531852722168
+        ],
+        [
+          "tool.identity-except",
+          -14.137548446655273
+        ],
+        [
+          "tool.dialog-pick",
+          -14.625080108642578
+        ],
+        [
+          "tool.frame-update",
+          -16.47154998779297
+        ],
+        [
+          "tool.frame-inverse",
+          -17.754045486450195
+        ],
+        [
+          "tool.frame-related",
+          -17.86081314086914
+        ],
+        [
+          "tool.dialog-report",
+          -21.434879302978516
+        ]
+      ],
+      [
+        [
+          "tool.draw-find",
+          14.265848159790039
+        ],
+        [
+          "tool.draw-arrow",
+          3.383434295654297
+        ],
+        [
+          "tool.profile-close",
+          2.309074878692627
+        ],
+        [
+          "tool.draw-node",
+          1.2029359340667725
+        ],
+        [
+          "tool.draw-set",
+          0.9388507008552551
+        ],
+        [
+          "tool.draw-rename",
+          -0.4713415503501892
+        ],
+        [
+          "tool.draw-redirect",
+          -0.7230004668235779
+        ],
+        [
+          "tool.draw-shift",
+          -1.110807180404663
+        ],
+        [
+          "tool.frame-link",
+          -1.5676047801971436
+        ],
+        [
+          "tool.draw-inspect",
+          -1.6876124143600464
+        ],
+        [
+          "tool.profile-ask",
+          -2.00284743309021
+        ],
+        [
+          "tool.knowledge-find",
+          -2.176995277404785
+        ],
+        [
+          "tool.draw-scale",
+          -2.8132481575012207
+        ],
+        [
+          "tool.profile-infer",
+          -3.3467421531677246
+        ],
+        [
+          "tool.draw-include",
+          -4.003844738006592
+        ],
+        [
+          "tool.draw-reconnect",
+          -4.347282409667969
+        ],
+        [
+          "tool.draw-delete",
+          -4.416281700134277
+        ],
+        [
+          "STOP",
+          -4.55007791519165
+        ],
+        [
+          "tool.dialog-owner",
+          -4.583401679992676
+        ],
+        [
+          "tool.draw-shape",
+          -4.621496677398682
+        ],
+        [
+          "tool.draw-stretch",
+          -4.758086204528809
+        ],
+        [
+          "tool.draw-dimensions",
+          -4.998307704925537
+        ],
+        [
+          "tool.draw-at",
+          -5.028319358825684
+        ],
+        [
+          "tool.profile-observe",
+          -5.046974182128906
+        ],
+        [
+          "tool.frame-set",
+          -5.250095367431641
+        ],
+        [
+          "tool.dialog-reply",
+          -5.484257698059082
+        ],
+        [
+          "tool.draw-pair",
+          -6.12648344039917
+        ],
+        [
+          "tool.draw-ask-link",
+          -6.286442279815674
+        ],
+        [
+          "tool.draw-all",
+          -6.297367095947266
+        ],
+        [
+          "tool.draw-select",
+          -6.307464122772217
+        ],
+        [
+          "tool.frame-find",
+          -6.419901371002197
+        ],
+        [
+          "tool.draw-inventory",
+          -6.927342891693115
+        ],
+        [
+          "tool.draw-bend",
+          -6.958913803100586
+        ],
+        [
+          "tool.draw-explain",
+          -7.109246253967285
+        ],
+        [
+          "tool.knowledge-get",
+          -7.118934631347656
+        ],
+        [
+          "tool.identity-also",
+          -7.122788429260254
+        ],
+        [
+          "tool.draw-complete-link",
+          -7.1598381996154785
+        ],
+        [
+          "tool.draw-export",
+          -7.574075698852539
+        ],
+        [
+          "tool.draw-remove",
+          -7.730405807495117
+        ],
+        [
+          "tool.draw-group",
+          -7.733179092407227
+        ],
+        [
+          "tool.draw-reverse",
+          -7.840407371520996
+        ],
+        [
+          "tool.draw-examples",
+          -7.948860168457031
+        ],
+        [
+          "tool.draw-swap",
+          -7.986058712005615
+        ],
+        [
+          "tool.draw-copy",
+          -8.067628860473633
+        ],
+        [
+          "tool.profile-retract",
+          -8.075419425964355
+        ],
+        [
+          "tool.draw-move",
+          -8.156976699829102
+        ],
+        [
+          "tool.draw-ask",
+          -8.319450378417969
+        ],
+        [
+          "tool.dialog-pending",
+          -8.684905052185059
+        ],
+        [
+          "tool.draw-layout",
+          -8.861334800720215
+        ],
+        [
+          "tool.draw-undo",
+          -9.700602531433105
+        ],
+        [
+          "tool.draw-clear-chart",
+          -9.735891342163086
+        ],
+        [
+          "tool.dialog-resolve",
+          -9.73663330078125
+        ],
+        [
+          "tool.frame-address",
+          -9.848143577575684
+        ],
+        [
+          "tool.dialog-ask",
+          -9.900284767150879
+        ],
+        [
+          "tool.draw-count",
+          -9.988226890563965
+        ],
+        [
+          "tool.draw-bar",
+          -10.047348976135254
+        ],
+        [
+          "tool.draw-reset",
+          -10.088536262512207
+        ],
+        [
+          "tool.draw-cancel",
+          -10.31352424621582
+        ],
+        [
+          "tool.draw-place",
+          -10.371758460998535
+        ],
+        [
+          "tool.frame-get",
+          -10.555994987487793
+        ],
+        [
+          "tool.frame-confirm",
+          -11.460408210754395
+        ],
+        [
+          "tool.draw-clear",
+          -11.537064552307129
+        ],
+        [
+          "tool.frame-lookup",
+          -11.79166316986084
+        ],
+        [
+          "tool.draw-help",
+          -12.136674880981445
+        ],
+        [
+          "tool.draw-redo",
+          -12.316054344177246
+        ],
+        [
+          "tool.frame-update",
+          -12.534673690795898
+        ],
+        [
+          "tool.draw-ungroup",
+          -12.553838729858398
+        ],
+        [
+          "tool.dialog-pick",
+          -12.58434772491455
+        ],
+        [
+          "tool.frame-inverse",
+          -14.329310417175293
+        ],
+        [
+          "tool.identity-except",
+          -14.455894470214844
+        ],
+        [
+          "tool.frame-related",
+          -14.562475204467773
+        ],
+        [
+          "tool.dialog-report",
+          -18.997943878173828
+        ]
+      ],
+      [
+        [
+          "tool.draw-ask",
+          8.141777992248535
+        ],
+        [
+          "tool.draw-arrow",
+          4.944409370422363
+        ],
+        [
+          "tool.draw-ask-link",
+          2.429300546646118
+        ],
+        [
+          "tool.draw-delete",
+          1.9151802062988281
+        ],
+        [
+          "tool.draw-node",
+          1.8639291524887085
+        ],
+        [
+          "tool.draw-reconnect",
+          1.811230182647705
+        ],
+        [
+          "tool.draw-layout",
+          1.6447135210037231
+        ],
+        [
+          "tool.profile-infer",
+          1.369821310043335
+        ],
+        [
+          "tool.draw-scale",
+          1.3377302885055542
+        ],
+        [
+          "tool.profile-ask",
+          0.6971473693847656
+        ],
+        [
+          "tool.draw-clear",
+          0.5179921388626099
+        ],
+        [
+          "tool.draw-move",
+          0.5083735585212708
+        ],
+        [
+          "tool.draw-stretch",
+          -0.03555697202682495
+        ],
+        [
+          "tool.draw-remove",
+          -0.25582075119018555
+        ],
+        [
+          "tool.draw-group",
+          -1.0298705101013184
+        ],
+        [
+          "tool.frame-find",
+          -1.1678177118301392
+        ],
+        [
+          "tool.frame-address",
+          -1.5059385299682617
+        ],
+        [
+          "tool.draw-find",
+          -1.515229344367981
+        ],
+        [
+          "tool.draw-clear-chart",
+          -1.5505505800247192
+        ],
+        [
+          "tool.draw-set",
+          -1.6676632165908813
+        ],
+        [
+          "tool.dialog-ask",
+          -2.1421749591827393
+        ],
+        [
+          "tool.draw-bar",
+          -2.3179855346679688
+        ],
+        [
+          "tool.draw-redirect",
+          -2.450918197631836
+        ],
+        [
+          "tool.dialog-resolve",
+          -2.675929069519043
+        ],
+        [
+          "tool.draw-pair",
+          -2.729807138442993
+        ],
+        [
+          "tool.frame-link",
+          -2.8059773445129395
+        ],
+        [
+          "tool.identity-except",
+          -2.815211534500122
+        ],
+        [
+          "tool.frame-get",
+          -2.92010760307312
+        ],
+        [
+          "tool.frame-confirm",
+          -3.1144092082977295
+        ],
+        [
+          "tool.draw-reset",
+          -3.195009708404541
+        ],
+        [
+          "tool.draw-include",
+          -3.209660291671753
+        ],
+        [
+          "tool.profile-retract",
+          -3.2651634216308594
+        ],
+        [
+          "tool.knowledge-find",
+          -3.336151123046875
+        ],
+        [
+          "tool.draw-examples",
+          -3.618542194366455
+        ],
+        [
+          "tool.draw-copy",
+          -3.9466869831085205
+        ],
+        [
+          "tool.draw-dimensions",
+          -3.9608259201049805
+        ],
+        [
+          "tool.draw-rename",
+          -4.040103912353516
+        ],
+        [
+          "tool.frame-update",
+          -4.132864475250244
+        ],
+        [
+          "STOP",
+          -4.215438365936279
+        ],
+        [
+          "tool.profile-observe",
+          -4.248713493347168
+        ],
+        [
+          "tool.draw-bend",
+          -4.274121284484863
+        ],
+        [
+          "tool.draw-shape",
+          -4.353930950164795
+        ],
+        [
+          "tool.draw-complete-link",
+          -4.552562713623047
+        ],
+        [
+          "tool.frame-lookup",
+          -4.577786445617676
+        ],
+        [
+          "tool.draw-inspect",
+          -4.726898193359375
+        ],
+        [
+          "tool.draw-swap",
+          -5.294480323791504
+        ],
+        [
+          "tool.identity-also",
+          -5.4983134269714355
+        ],
+        [
+          "tool.draw-place",
+          -5.518523216247559
+        ],
+        [
+          "tool.draw-undo",
+          -5.6215105056762695
+        ],
+        [
+          "tool.draw-at",
+          -5.657714366912842
+        ],
+        [
+          "tool.draw-select",
+          -5.796847343444824
+        ],
+        [
+          "tool.dialog-owner",
+          -5.858827114105225
+        ],
+        [
+          "tool.draw-redo",
+          -5.962606906890869
+        ],
+        [
+          "tool.dialog-pick",
+          -6.09588623046875
+        ],
+        [
+          "tool.draw-cancel",
+          -6.2019782066345215
+        ],
+        [
+          "tool.draw-shift",
+          -6.40901517868042
+        ],
+        [
+          "tool.knowledge-get",
+          -6.529764175415039
+        ],
+        [
+          "tool.draw-reverse",
+          -6.628889083862305
+        ],
+        [
+          "tool.draw-ungroup",
+          -7.121219635009766
+        ],
+        [
+          "tool.draw-export",
+          -7.142989635467529
+        ],
+        [
+          "tool.dialog-pending",
+          -7.228177547454834
+        ],
+        [
+          "tool.draw-all",
+          -7.7520318031311035
+        ],
+        [
+          "tool.frame-set",
+          -7.753848552703857
+        ],
+        [
+          "tool.draw-inventory",
+          -8.083855628967285
+        ],
+        [
+          "tool.frame-inverse",
+          -8.896086692810059
+        ],
+        [
+          "tool.draw-count",
+          -8.929256439208984
+        ],
+        [
+          "tool.profile-close",
+          -9.097770690917969
+        ],
+        [
+          "tool.frame-related",
+          -9.155681610107422
+        ],
+        [
+          "tool.draw-explain",
+          -9.597959518432617
+        ],
+        [
+          "tool.draw-help",
+          -9.875279426574707
+        ],
+        [
+          "tool.dialog-report",
+          -10.093342781066895
+        ],
+        [
+          "tool.dialog-reply",
+          -10.690439224243164
+        ]
+      ],
+      [
+        [
+          "STOP",
+          12.714455604553223
+        ],
+        [
+          "tool.draw-arrow",
+          0.9450822472572327
+        ],
+        [
+          "tool.profile-infer",
+          -1.1849671602249146
+        ],
+        [
+          "tool.draw-shift",
+          -1.8542516231536865
+        ],
+        [
+          "tool.draw-layout",
+          -2.2758283615112305
+        ],
+        [
+          "tool.draw-move",
+          -2.925323009490967
+        ],
+        [
+          "tool.draw-find",
+          -3.0050621032714844
+        ],
+        [
+          "tool.profile-ask",
+          -3.2191529273986816
+        ],
+        [
+          "tool.draw-at",
+          -3.3312015533447266
+        ],
+        [
+          "tool.draw-set",
+          -3.9199204444885254
+        ],
+        [
+          "tool.draw-scale",
+          -4.0073137283325195
+        ],
+        [
+          "tool.draw-ask",
+          -4.1707563400268555
+        ],
+        [
+          "tool.dialog-resolve",
+          -4.247829914093018
+        ],
+        [
+          "tool.draw-swap",
+          -4.26861572265625
+        ],
+        [
+          "tool.profile-observe",
+          -4.390770435333252
+        ],
+        [
+          "tool.draw-rename",
+          -4.507719993591309
+        ],
+        [
+          "tool.draw-select",
+          -4.754218101501465
+        ],
+        [
+          "tool.draw-reverse",
+          -4.773543357849121
+        ],
+        [
+          "tool.draw-place",
+          -4.895754337310791
+        ],
+        [
+          "tool.draw-node",
+          -5.0434441566467285
+        ],
+        [
+          "tool.draw-delete",
+          -5.1952433586120605
+        ],
+        [
+          "tool.draw-group",
+          -5.470313549041748
+        ],
+        [
+          "tool.draw-redirect",
+          -5.585154056549072
+        ],
+        [
+          "tool.frame-lookup",
+          -5.638032913208008
+        ],
+        [
+          "tool.draw-pair",
+          -5.934981346130371
+        ],
+        [
+          "tool.draw-include",
+          -6.231624603271484
+        ],
+        [
+          "tool.draw-inspect",
+          -6.257380485534668
+        ],
+        [
+          "tool.draw-bar",
+          -6.280869007110596
+        ],
+        [
+          "tool.knowledge-find",
+          -6.324845314025879
+        ],
+        [
+          "tool.dialog-reply",
+          -6.50331974029541
+        ],
+        [
+          "tool.draw-bend",
+          -6.561100959777832
+        ],
+        [
+          "tool.draw-clear-chart",
+          -6.630969047546387
+        ],
+        [
+          "tool.draw-stretch",
+          -6.633703231811523
+        ],
+        [
+          "tool.draw-remove",
+          -6.6742472648620605
+        ],
+        [
+          "tool.draw-shape",
+          -6.682506561279297
+        ],
+        [
+          "tool.frame-set",
+          -6.8690080642700195
+        ],
+        [
+          "tool.profile-close",
+          -7.018243789672852
+        ],
+        [
+          "tool.draw-dimensions",
+          -7.315372467041016
+        ],
+        [
+          "tool.draw-complete-link",
+          -7.47157096862793
+        ],
+        [
+          "tool.draw-ask-link",
+          -7.474493980407715
+        ],
+        [
+          "tool.dialog-pick",
+          -7.555054664611816
+        ],
+        [
+          "tool.frame-find",
+          -7.784886837005615
+        ],
+        [
+          "tool.identity-also",
+          -7.847639560699463
+        ],
+        [
+          "tool.draw-reconnect",
+          -8.059303283691406
+        ],
+        [
+          "tool.draw-copy",
+          -8.364445686340332
+        ],
+        [
+          "tool.draw-examples",
+          -8.566460609436035
+        ],
+        [
+          "tool.dialog-ask",
+          -8.784903526306152
+        ],
+        [
+          "tool.frame-link",
+          -8.844926834106445
+        ],
+        [
+          "tool.draw-all",
+          -8.94672966003418
+        ],
+        [
+          "tool.draw-help",
+          -8.96036148071289
+        ],
+        [
+          "tool.dialog-pending",
+          -8.973153114318848
+        ],
+        [
+          "tool.knowledge-get",
+          -9.123235702514648
+        ],
+        [
+          "tool.draw-undo",
+          -9.151742935180664
+        ],
+        [
+          "tool.draw-export",
+          -9.24041748046875
+        ],
+        [
+          "tool.profile-retract",
+          -9.310495376586914
+        ],
+        [
+          "tool.draw-explain",
+          -9.935487747192383
+        ],
+        [
+          "tool.draw-count",
+          -9.983903884887695
+        ],
+        [
+          "tool.draw-inventory",
+          -10.192815780639648
+        ],
+        [
+          "tool.frame-confirm",
+          -10.69489860534668
+        ],
+        [
+          "tool.draw-reset",
+          -10.870542526245117
+        ],
+        [
+          "tool.dialog-owner",
+          -11.082193374633789
+        ],
+        [
+          "tool.frame-update",
+          -11.088330268859863
+        ],
+        [
+          "tool.draw-cancel",
+          -11.312225341796875
+        ],
+        [
+          "tool.draw-ungroup",
+          -11.396270751953125
+        ],
+        [
+          "tool.frame-get",
+          -11.422539710998535
+        ],
+        [
+          "tool.identity-except",
+          -11.481133460998535
+        ],
+        [
+          "tool.draw-clear",
+          -11.537951469421387
+        ],
+        [
+          "tool.frame-address",
+          -11.790822982788086
+        ],
+        [
+          "tool.frame-related",
+          -13.150103569030762
+        ],
+        [
+          "tool.frame-inverse",
+          -13.23039436340332
+        ],
+        [
+          "tool.dialog-report",
+          -13.41204833984375
+        ],
+        [
+          "tool.draw-redo",
+          -14.312509536743164
+        ]
+      ]
+    ]
+  },
+  "whole": {
+    "id": "sketch127-00335",
+    "whole": {
+      "entered": true,
+      "invoked": true,
+      "observed": 6,
+      "complete": true,
+      "clean": true,
+      "steps": [
+        {
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Mirrored_20steps"
+              }
+            },
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Weight_20transfer"
+              }
+            },
+            {
+              "type": "tool.draw-find",
+              "args": {
+                "query": "literal.Mirrored_20steps"
+              }
+            },
+            {
+              "type": "tool.draw-find",
+              "args": {
+                "query": "literal.Weight_20transfer"
+              }
+            },
+            {
+              "type": "tool.draw-arrow",
+              "args": {
+                "from": "obj1",
+                "to": "obj2"
+              }
+            }
+          ],
+          "receipts": [
+            {
+              "position": 1,
+              "type": "tool.draw-node",
+              "status": "changed",
+              "rows": [
+                "t1",
+                "d1",
+                "obj1",
+                "d2",
+                "d3",
+                "d4"
+              ],
+              "description": "node Mirrored steps.",
+              "resolution": {
+                "rule": "name",
+                "decision": "both",
+                "confidence": "strong",
+                "overrode": false,
+                "hint": {
+                  "name": "Mirrored steps"
+                },
+                "resolved": {
+                  "name": "Mirrored steps"
+                },
+                "reason": "adjacent name atoms",
+                "segment": "0.0",
+                "guessed": false,
+                "consumed": [
+                  7,
+                  8
+                ],
+                "used": [
+                  "Mirrored",
+                  "steps"
+                ],
+                "skipped": [
+                  "Can",
+                  "you",
+                  "make",
+                  "a",
+                  "huge",
+                  "box",
+                  "for"
+                ]
+              }
+            },
+            {
+              "position": 2,
+              "type": "tool.draw-node",
+              "status": "changed",
+              "rows": [
+                "t2",
+                "d5",
+                "obj2",
+                "d6",
+                "d7",
+                "d8"
+              ],
+              "description": "node Weight transfer.",
+              "resolution": {
+                "rule": "name",
+                "decision": "both",
+                "confidence": "strong",
+                "overrode": false,
+                "hint": {
+                  "name": "Weight transfer"
+                },
+                "resolved": {
+                  "name": "Weight transfer"
+                },
+                "reason": "label after its opener",
+                "segment": "0.2",
+                "guessed": false,
+                "consumed": [
+                  19,
+                  20
+                ],
+                "used": [
+                  "Weight",
+                  "transfer"
+                ],
+                "skipped": [
+                  "called"
+                ]
+              }
+            },
+            {
+              "position": 3,
+              "type": "tool.draw-find",
+              "status": "found",
+              "rows": [
+                "t3",
+                "d9"
+              ],
+              "matches": [
+                "obj1"
+              ],
+              "basis": [
+                "label"
+              ],
+              "resolution": {
+                "rule": "lookup",
+                "decision": "both",
+                "confidence": "strong",
+                "overrode": false,
+                "hint": {
+                  "query": "Mirrored steps",
+                  "status": "found",
+                  "objects": [
+                    "obj1"
+                  ]
+                },
+                "resolved": {
+                  "query": "Mirrored steps",
+                  "status": "found",
+                  "objects": [
+                    "obj1"
+                  ]
+                },
+                "reason": "existing lookup",
+                "segment": "0.0",
+                "guessed": false,
+                "consumed": [
+                  7,
+                  8
+                ],
+                "used": [
+                  "Mirrored",
+                  "steps"
+                ],
+                "skipped": [
+                  "Can",
+                  "you",
+                  "make",
+                  "a",
+                  "huge",
+                  "box",
+                  "for"
+                ]
+              }
+            },
+            {
+              "position": 4,
+              "type": "tool.draw-find",
+              "status": "found",
+              "rows": [
+                "t4",
+                "d10"
+              ],
+              "matches": [
+                "obj2"
+              ],
+              "basis": [
+                "label"
+              ],
+              "resolution": {
+                "rule": "lookup",
+                "decision": "both",
+                "confidence": "strong",
+                "overrode": false,
+                "hint": {
+                  "query": "Weight transfer",
+                  "status": "found",
+                  "objects": [
+                    "obj2"
+                  ]
+                },
+                "resolved": {
+                  "query": "Weight transfer",
+                  "status": "found",
+                  "objects": [
+                    "obj2"
+                  ]
+                },
+                "reason": "existing lookup",
+                "segment": "0.2",
+                "guessed": false,
+                "consumed": [
+                  19,
+                  20
+                ],
+                "used": [
+                  "Weight",
+                  "transfer"
+                ],
+                "skipped": [
+                  "called"
+                ]
+              }
+            },
+            {
+              "position": 5,
+              "type": "tool.draw-arrow",
+              "status": "changed",
+              "rows": [
+                "t5",
+                "d11",
+                "obj3",
+                "d12",
+                "d13",
+                "d14"
+              ],
+              "description": "arrow.",
+              "resolution": {
+                "rule": "arrow",
+                "decision": "hint",
+                "confidence": "none",
+                "overrode": false,
+                "hint": {
+                  "from": "obj1",
+                  "to": "obj2"
+                },
+                "resolved": {
+                  "from": "obj1",
+                  "to": "obj2"
+                },
+                "reason": "typed endpoints",
+                "segment": null,
+                "guessed": true,
+                "consumed": [],
+                "used": [],
+                "skipped": [
+                  "Can",
+                  "you",
+                  "make",
+                  "a",
+                  "huge",
+                  "box",
+                  "for",
+                  "and",
+                  "point",
+                  "an",
+                  "arrow",
+                  "from",
+                  "it",
+                  "to",
+                  "a",
+                  "box",
+                  "called"
+                ]
+              }
+            }
+          ],
+          "decisions": 6,
+          "observations": [
+            {
+              "id": "t1",
+              "type": "tool.draw-node",
+              "slots": [
+                [
+                  "name",
+                  "ref",
+                  "literal.Mirrored_20steps"
+                ]
+              ]
+            },
+            {
+              "id": "d1",
+              "type": "draw.revision",
+              "slots": [
+                [
+                  "number",
+                  "atom",
+                  "1"
+                ],
+                [
+                  "by",
+                  "ref",
+                  "t1"
+                ]
+              ]
+            },
+            {
+              "id": "obj1",
+              "type": "draw.node",
+              "slots": [
+                [
+                  "id",
+                  "str",
+                  "obj1"
+                ],
+                [
+                  "label",
+                  "str",
+                  "Mirrored steps"
+                ]
+              ]
+            },
+            {
+              "id": "d2",
+              "type": "draw.view",
+              "slots": [
+                [
+                  "object",
+                  "ref",
+                  "obj1"
+                ],
+                [
+                  "revision",
+                  "ref",
+                  "d1"
+                ],
+                [
+                  "label",
+                  "str",
+                  "Mirrored steps"
+                ],
+                [
+                  "colour",
+                  "str",
+                  "grey"
+                ],
+                [
+                  "size",
+                  "str",
+                  "medium"
+                ],
+                [
+                  "fill",
+                  "str",
+                  ""
+                ],
+                [
+                  "shape",
+                  "str",
+                  "rounded"
+                ],
+                [
+                  "style",
+                  "str",
+                  "solid"
+                ],
+                [
+                  "x",
+                  "atom",
+                  "0"
+                ],
+                [
+                  "y",
+                  "atom",
+                  "0"
+                ],
+                [
+                  "width",
+                  "atom",
+                  "164"
+                ],
+                [
+                  "height",
+                  "atom",
+                  "86"
+                ]
+              ]
+            },
+            {
+              "id": "d3",
+              "type": "draw.focus",
+              "slots": [
+                [
+                  "object",
+                  "ref",
+                  "obj1"
+                ]
+              ]
+            },
+            {
+              "id": "d4",
+              "type": "draw.result",
+              "slots": [
+                [
+                  "by",
+                  "ref",
+                  "t1"
+                ],
+                [
+                  "revision",
+                  "ref",
+                  "d1"
+                ],
+                [
+                  "status",
+                  "atom",
+                  "changed"
+                ],
+                [
+                  "text",
+                  "str",
+                  "node Mirrored steps."
+                ],
+                [
+                  "object",
+                  "ref",
+                  "obj1"
+                ]
+              ]
+            },
+            {
+              "id": "t2",
+              "type": "tool.draw-node",
+              "slots": [
+                [
+                  "name",
+                  "ref",
+                  "literal.Weight_20transfer"
+                ]
+              ]
+            },
+            {
+              "id": "d5",
+              "type": "draw.revision",
+              "slots": [
+                [
+                  "number",
+                  "atom",
+                  "2"
+                ],
+                [
+                  "by",
+                  "ref",
+                  "t2"
+                ]
+              ]
+            },
+            {
+              "id": "obj2",
+              "type": "draw.node",
+              "slots": [
+                [
+                  "id",
+                  "str",
+                  "obj2"
+                ],
+                [
+                  "label",
+                  "str",
+                  "Weight transfer"
+                ]
+              ]
+            },
+            {
+              "id": "d6",
+              "type": "draw.view",
+              "slots": [
+                [
+                  "object",
+                  "ref",
+                  "obj2"
+                ],
+                [
+                  "revision",
+                  "ref",
+                  "d5"
+                ],
+                [
+                  "label",
+                  "str",
+                  "Weight transfer"
+                ],
+                [
+                  "colour",
+                  "str",
+                  "grey"
+                ],
+                [
+                  "size",
+                  "str",
+                  "medium"
+                ],
+                [
+                  "fill",
+                  "str",
+                  ""
+                ],
+                [
+                  "shape",
+                  "str",
+                  "rounded"
+                ],
+                [
+                  "style",
+                  "str",
+                  "solid"
+                ],
+                [
+                  "x",
+                  "atom",
+                  "320"
+                ],
+                [
+                  "y",
+                  "atom",
+                  "0"
+                ],
+                [
+                  "width",
+                  "atom",
+                  "174"
+                ],
+                [
+                  "height",
+                  "atom",
+                  "86"
+                ]
+              ]
+            },
+            {
+              "id": "d7",
+              "type": "draw.focus",
+              "slots": [
+                [
+                  "object",
+                  "ref",
+                  "obj2"
+                ]
+              ]
+            },
+            {
+              "id": "d8",
+              "type": "draw.result",
+              "slots": [
+                [
+                  "by",
+                  "ref",
+                  "t2"
+                ],
+                [
+                  "revision",
+                  "ref",
+                  "d5"
+                ],
+                [
+                  "status",
+                  "atom",
+                  "changed"
+                ],
+                [
+                  "text",
+                  "str",
+                  "node Weight transfer."
+                ],
+                [
+                  "object",
+                  "ref",
+                  "obj2"
+                ]
+              ]
+            },
+            {
+              "id": "t3",
+              "type": "tool.draw-find",
+              "slots": [
+                [
+                  "query",
+                  "ref",
+                  "literal.Mirrored_20steps"
+                ]
+              ]
+            },
+            {
+              "id": "d9",
+              "type": "draw.outcome",
+              "slots": [
+                [
+                  "by",
+                  "ref",
+                  "t3"
+                ],
+                [
+                  "revision",
+                  "ref",
+                  "d5"
+                ],
+                [
+                  "status",
+                  "atom",
+                  "found"
+                ],
+                [
+                  "object",
+                  "ref",
+                  "obj1"
+                ],
+                [
+                  "basis",
+                  "str",
+                  "label"
+                ]
+              ]
+            },
+            {
+              "id": "t4",
+              "type": "tool.draw-find",
+              "slots": [
+                [
+                  "query",
+                  "ref",
+                  "literal.Weight_20transfer"
+                ]
+              ]
+            },
+            {
+              "id": "d10",
+              "type": "draw.outcome",
+              "slots": [
+                [
+                  "by",
+                  "ref",
+                  "t4"
+                ],
+                [
+                  "revision",
+                  "ref",
+                  "d5"
+                ],
+                [
+                  "status",
+                  "atom",
+                  "found"
+                ],
+                [
+                  "object",
+                  "ref",
+                  "obj2"
+                ],
+                [
+                  "basis",
+                  "str",
+                  "label"
+                ]
+              ]
+            },
+            {
+              "id": "t5",
+              "type": "tool.draw-arrow",
+              "slots": [
+                [
+                  "from",
+                  "ref",
+                  "obj1"
+                ],
+                [
+                  "to",
+                  "ref",
+                  "obj2"
+                ]
+              ]
+            },
+            {
+              "id": "d11",
+              "type": "draw.revision",
+              "slots": [
+                [
+                  "number",
+                  "atom",
+                  "3"
+                ],
+                [
+                  "by",
+                  "ref",
+                  "t5"
+                ]
+              ]
+            },
+            {
+              "id": "obj3",
+              "type": "draw.edge",
+              "slots": [
+                [
+                  "id",
+                  "str",
+                  "obj3"
+                ],
+                [
+                  "label",
+                  "str",
+                  ""
+                ]
+              ]
+            },
+            {
+              "id": "d12",
+              "type": "draw.view",
+              "slots": [
+                [
+                  "object",
+                  "ref",
+                  "obj3"
+                ],
+                [
+                  "revision",
+                  "ref",
+                  "d11"
+                ],
+                [
+                  "label",
+                  "str",
+                  ""
+                ],
+                [
+                  "colour",
+                  "str",
+                  "grey"
+                ],
+                [
+                  "size",
+                  "str",
+                  "medium"
+                ],
+                [
+                  "fill",
+                  "str",
+                  ""
+                ],
+                [
+                  "shape",
+                  "str",
+                  "rounded"
+                ],
+                [
+                  "style",
+                  "str",
+                  "solid"
+                ],
+                [
+                  "x",
+                  "atom",
+                  "0"
+                ],
+                [
+                  "y",
+                  "atom",
+                  "0"
+                ],
+                [
+                  "width",
+                  "atom",
+                  "0"
+                ],
+                [
+                  "height",
+                  "atom",
+                  "0"
+                ],
+                [
+                  "from",
+                  "ref",
+                  "obj1"
+                ],
+                [
+                  "to",
+                  "ref",
+                  "obj2"
+                ]
+              ]
+            },
+            {
+              "id": "d13",
+              "type": "draw.focus",
+              "slots": [
+                [
+                  "object",
+                  "ref",
+                  "obj3"
+                ]
+              ]
+            },
+            {
+              "id": "d14",
+              "type": "draw.result",
+              "slots": [
+                [
+                  "by",
+                  "ref",
+                  "t5"
+                ],
+                [
+                  "revision",
+                  "ref",
+                  "d11"
+                ],
+                [
+                  "status",
+                  "atom",
+                  "changed"
+                ],
+                [
+                  "text",
+                  "str",
+                  "arrow."
+                ],
+                [
+                  "object",
+                  "ref",
+                  "obj3"
+                ]
+              ]
+            }
+          ],
+          "partial": false,
+          "response": "node Mirrored steps.\nnode Weight transfer.\narrow."
+        }
+      ],
+      "scene": {
+        "objects": [
+          {
+            "id": "obj1",
+            "kind": "node",
+            "label": "Mirrored steps",
+            "colour": "grey",
+            "background": "",
+            "size": "medium",
+            "shape": "rounded",
+            "style": "solid",
+            "members": [],
+            "start": "",
+            "end": "",
+            "route": "",
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "font": 0,
+            "tail": null,
+            "tip": null
+          },
+          {
+            "id": "obj2",
+            "kind": "node",
+            "label": "Weight transfer",
+            "colour": "grey",
+            "background": "",
+            "size": "medium",
+            "shape": "rounded",
+            "style": "solid",
+            "members": [],
+            "start": "",
+            "end": "",
+            "route": "",
+            "x": 320,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "font": 0,
+            "tail": null,
+            "tip": null
+          },
+          {
+            "id": "obj3",
+            "kind": "edge",
+            "label": "",
+            "colour": "grey",
+            "background": "",
+            "size": "medium",
+            "shape": "rounded",
+            "style": "solid",
+            "members": [],
+            "start": "obj1",
+            "end": "obj2",
+            "route": "",
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "font": 0,
+            "tail": null,
+            "tip": null,
+            "startcap": "none",
+            "endcap": "arrow",
+            "routing": "auto"
+          }
+        ],
+        "serial": 3,
+        "revision": 3,
+        "bars": [],
+        "layout": {
+          "axis": "row",
+          "order": [
+            "obj1",
+            "obj2"
+          ],
+          "manual": false
+        }
+      },
+      "focus": "obj3",
+      "profile": 0,
+      "undo": 1,
+      "turns": 1,
+      "pending": false,
+      "clarification": false,
+      "answer": "node Mirrored steps.\nnode Weight transfer.\narrow.",
+      "partial": false
+    },
+    "trace": [
+      [
+        [
+          "tool.draw-node",
+          9.487984657287598
+        ],
+        [
+          "tool.draw-set",
+          3.7183780670166016
+        ],
+        [
+          "tool.frame-link",
+          2.721526861190796
+        ],
+        [
+          "tool.draw-arrow",
+          1.019553303718567
+        ],
+        [
+          "tool.profile-close",
+          -0.019674301147460938
+        ],
+        [
+          "tool.knowledge-find",
+          -1.3027546405792236
+        ],
+        [
+          "tool.draw-find",
+          -1.625262975692749
+        ],
+        [
+          "tool.draw-shape",
+          -1.7911232709884644
+        ],
+        [
+          "tool.profile-ask",
+          -2.30417537689209
+        ],
+        [
+          "tool.profile-infer",
+          -2.4683961868286133
+        ],
+        [
+          "tool.draw-ask",
+          -3.0823545455932617
+        ],
+        [
+          "tool.draw-rename",
+          -4.315814971923828
+        ],
+        [
+          "tool.draw-copy",
+          -4.377277374267578
+        ],
+        [
+          "tool.draw-scale",
+          -4.5309672355651855
+        ],
+        [
+          "tool.draw-reconnect",
+          -4.595219135284424
+        ],
+        [
+          "tool.draw-move",
+          -4.676577568054199
+        ],
+        [
+          "tool.frame-set",
+          -4.741588592529297
+        ],
+        [
+          "tool.dialog-reply",
+          -5.282732009887695
+        ],
+        [
+          "tool.draw-delete",
+          -5.520133018493652
+        ],
+        [
+          "tool.draw-all",
+          -5.524982452392578
+        ],
+        [
+          "tool.profile-retract",
+          -5.556633472442627
+        ],
+        [
+          "tool.knowledge-get",
+          -5.659756660461426
+        ],
+        [
+          "tool.draw-pair",
+          -6.013347148895264
+        ],
+        [
+          "STOP",
+          -6.261910438537598
+        ],
+        [
+          "tool.draw-select",
+          -6.619815826416016
+        ],
+        [
+          "tool.draw-redirect",
+          -6.639793872833252
+        ],
+        [
+          "tool.draw-layout",
+          -6.665829658508301
+        ],
+        [
+          "tool.draw-export",
+          -6.761519908905029
+        ],
+        [
+          "tool.profile-observe",
+          -6.861168384552002
+        ],
+        [
+          "tool.dialog-resolve",
+          -6.864075183868408
+        ],
+        [
+          "tool.frame-lookup",
+          -7.128674507141113
+        ],
+        [
+          "tool.draw-dimensions",
+          -7.13109827041626
+        ],
+        [
+          "tool.draw-stretch",
+          -7.322287559509277
+        ],
+        [
+          "tool.draw-remove",
+          -7.407827377319336
+        ],
+        [
+          "tool.draw-place",
+          -7.436394691467285
+        ],
+        [
+          "tool.draw-bar",
+          -7.437620162963867
+        ],
+        [
+          "tool.draw-inspect",
+          -7.670498847961426
+        ],
+        [
+          "tool.draw-include",
+          -7.699055194854736
+        ],
+        [
+          "tool.draw-ask-link",
+          -7.701120376586914
+        ],
+        [
+          "tool.frame-address",
+          -8.357331275939941
+        ],
+        [
+          "tool.frame-find",
+          -8.556897163391113
+        ],
+        [
+          "tool.draw-examples",
+          -8.55850601196289
+        ],
+        [
+          "tool.draw-group",
+          -8.607362747192383
+        ],
+        [
+          "tool.draw-swap",
+          -8.8595609664917
+        ],
+        [
+          "tool.draw-at",
+          -9.042713165283203
+        ],
+        [
+          "tool.draw-complete-link",
+          -9.12725830078125
+        ],
+        [
+          "tool.draw-clear",
+          -9.233236312866211
+        ],
+        [
+          "tool.draw-shift",
+          -9.344252586364746
+        ],
+        [
+          "tool.draw-inventory",
+          -9.741462707519531
+        ],
+        [
+          "tool.draw-redo",
+          -10.09823989868164
+        ],
+        [
+          "tool.draw-reverse",
+          -10.11516284942627
+        ],
+        [
+          "tool.draw-bend",
+          -10.277507781982422
+        ],
+        [
+          "tool.draw-cancel",
+          -10.351780891418457
+        ],
+        [
+          "tool.draw-help",
+          -10.662446022033691
+        ],
+        [
+          "tool.identity-except",
+          -10.991011619567871
+        ],
+        [
+          "tool.frame-confirm",
+          -11.351158142089844
+        ],
+        [
+          "tool.draw-reset",
+          -11.48069953918457
+        ],
+        [
+          "tool.identity-also",
+          -11.512035369873047
+        ],
+        [
+          "tool.dialog-pending",
+          -11.809033393859863
+        ],
+        [
+          "tool.draw-count",
+          -12.320199966430664
+        ],
+        [
+          "tool.dialog-owner",
+          -12.940828323364258
+        ],
+        [
+          "tool.frame-get",
+          -13.455589294433594
+        ],
+        [
+          "tool.dialog-ask",
+          -13.590255737304688
+        ],
+        [
+          "tool.draw-clear-chart",
+          -13.835676193237305
+        ],
+        [
+          "tool.dialog-pick",
+          -14.082209587097168
+        ],
+        [
+          "tool.draw-undo",
+          -14.270097732543945
+        ],
+        [
+          "tool.draw-ungroup",
+          -14.41823959350586
+        ],
+        [
+          "tool.frame-update",
+          -14.875685691833496
+        ],
+        [
+          "tool.draw-explain",
+          -14.943658828735352
+        ],
+        [
+          "tool.frame-related",
+          -15.141912460327148
+        ],
+        [
+          "tool.frame-inverse",
+          -15.345573425292969
+        ],
+        [
+          "tool.dialog-report",
+          -17.271041870117188
+        ]
+      ],
+      [
+        [
+          "tool.draw-node",
+          8.711833953857422
+        ],
+        [
+          "tool.draw-set",
+          6.339137077331543
+        ],
+        [
+          "tool.draw-find",
+          -0.12095606327056885
+        ],
+        [
+          "tool.draw-ask",
+          -0.8292108178138733
+        ],
+        [
+          "tool.frame-link",
+          -0.8754594922065735
+        ],
+        [
+          "tool.profile-ask",
+          -1.9465019702911377
+        ],
+        [
+          "tool.draw-delete",
+          -2.1634621620178223
+        ],
+        [
+          "tool.draw-arrow",
+          -2.202589988708496
+        ],
+        [
+          "tool.draw-export",
+          -2.4923064708709717
+        ],
+        [
+          "tool.draw-inspect",
+          -2.5299930572509766
+        ],
+        [
+          "tool.knowledge-find",
+          -2.6621603965759277
+        ],
+        [
+          "tool.draw-shape",
+          -2.909968614578247
+        ],
+        [
+          "tool.draw-rename",
+          -2.9634900093078613
+        ],
+        [
+          "STOP",
+          -3.580810785293579
+        ],
+        [
+          "tool.draw-scale",
+          -3.61594295501709
+        ],
+        [
+          "tool.profile-infer",
+          -3.8659558296203613
+        ],
+        [
+          "tool.draw-move",
+          -3.985222816467285
+        ],
+        [
+          "tool.draw-remove",
+          -4.257467269897461
+        ],
+        [
+          "tool.draw-copy",
+          -4.6247429847717285
+        ],
+        [
+          "tool.dialog-reply",
+          -4.770509719848633
+        ],
+        [
+          "tool.draw-include",
+          -4.951549053192139
+        ],
+        [
+          "tool.draw-layout",
+          -4.995041370391846
+        ],
+        [
+          "tool.dialog-resolve",
+          -5.674735069274902
+        ],
+        [
+          "tool.draw-reconnect",
+          -5.760665416717529
+        ],
+        [
+          "tool.profile-close",
+          -5.818173885345459
+        ],
+        [
+          "tool.draw-stretch",
+          -5.8645830154418945
+        ],
+        [
+          "tool.draw-ask-link",
+          -6.076572418212891
+        ],
+        [
+          "tool.draw-bar",
+          -6.443584442138672
+        ],
+        [
+          "tool.draw-dimensions",
+          -6.500000476837158
+        ],
+        [
+          "tool.draw-all",
+          -6.602609634399414
+        ],
+        [
+          "tool.profile-observe",
+          -6.676080226898193
+        ],
+        [
+          "tool.draw-at",
+          -6.820932388305664
+        ],
+        [
+          "tool.draw-group",
+          -6.837996006011963
+        ],
+        [
+          "tool.draw-place",
+          -7.095966339111328
+        ],
+        [
+          "tool.draw-complete-link",
+          -7.248319625854492
+        ],
+        [
+          "tool.frame-set",
+          -7.330649375915527
+        ],
+        [
+          "tool.draw-pair",
+          -7.49127197265625
+        ],
+        [
+          "tool.draw-shift",
+          -7.533763408660889
+        ],
+        [
+          "tool.draw-ungroup",
+          -7.753078460693359
+        ],
+        [
+          "tool.draw-redirect",
+          -8.584366798400879
+        ],
+        [
+          "tool.draw-swap",
+          -8.59216594696045
+        ],
+        [
+          "tool.draw-cancel",
+          -8.635269165039062
+        ],
+        [
+          "tool.profile-retract",
+          -9.155802726745605
+        ],
+        [
+          "tool.draw-select",
+          -9.18822956085205
+        ],
+        [
+          "tool.draw-examples",
+          -9.260720252990723
+        ],
+        [
+          "tool.draw-inventory",
+          -9.475374221801758
+        ],
+        [
+          "tool.knowledge-get",
+          -9.781474113464355
+        ],
+        [
+          "tool.dialog-ask",
+          -10.116230964660645
+        ],
+        [
+          "tool.frame-find",
+          -10.454299926757812
+        ],
+        [
+          "tool.draw-bend",
+          -10.549894332885742
+        ],
+        [
+          "tool.frame-update",
+          -10.70219898223877
+        ],
+        [
+          "tool.draw-clear-chart",
+          -10.818001747131348
+        ],
+        [
+          "tool.draw-reverse",
+          -10.955144882202148
+        ],
+        [
+          "tool.draw-count",
+          -11.307060241699219
+        ],
+        [
+          "tool.draw-clear",
+          -11.70112419128418
+        ],
+        [
+          "tool.draw-reset",
+          -11.797446250915527
+        ],
+        [
+          "tool.identity-also",
+          -11.874320983886719
+        ],
+        [
+          "tool.dialog-owner",
+          -11.947375297546387
+        ],
+        [
+          "tool.draw-help",
+          -11.986109733581543
+        ],
+        [
+          "tool.frame-confirm",
+          -12.01363468170166
+        ],
+        [
+          "tool.frame-lookup",
+          -12.506694793701172
+        ],
+        [
+          "tool.draw-explain",
+          -12.823583602905273
+        ],
+        [
+          "tool.dialog-pending",
+          -13.042194366455078
+        ],
+        [
+          "tool.frame-address",
+          -13.490655899047852
+        ],
+        [
+          "tool.frame-get",
+          -14.204206466674805
+        ],
+        [
+          "tool.identity-except",
+          -14.881669044494629
+        ],
+        [
+          "tool.frame-related",
+          -14.912193298339844
+        ],
+        [
+          "tool.frame-inverse",
+          -15.031652450561523
+        ],
+        [
+          "tool.draw-redo",
+          -15.510169982910156
+        ],
+        [
+          "tool.dialog-pick",
+          -15.5570068359375
+        ],
+        [
+          "tool.draw-undo",
+          -16.295316696166992
+        ],
+        [
+          "tool.dialog-report",
+          -18.12238883972168
+        ]
+      ],
+      [
+        [
+          "tool.draw-find",
+          6.067612648010254
+        ],
+        [
+          "tool.draw-arrow",
+          4.733308792114258
+        ],
+        [
+          "STOP",
+          3.295583724975586
+        ],
+        [
+          "tool.draw-node",
+          0.5960822105407715
+        ],
+        [
+          "tool.profile-ask",
+          0.26474231481552124
+        ],
+        [
+          "tool.draw-ask-link",
+          -0.7357953786849976
+        ],
+        [
+          "tool.knowledge-find",
+          -1.1502923965454102
+        ],
+        [
+          "tool.draw-set",
+          -2.249140739440918
+        ],
+        [
+          "tool.draw-place",
+          -2.3568027019500732
+        ],
+        [
+          "tool.draw-redirect",
+          -3.0130739212036133
+        ],
+        [
+          "tool.draw-swap",
+          -3.426074504852295
+        ],
+        [
+          "tool.profile-infer",
+          -3.502981185913086
+        ],
+        [
+          "tool.draw-inspect",
+          -3.693904399871826
+        ],
+        [
+          "tool.draw-pair",
+          -3.8561477661132812
+        ],
+        [
+          "tool.draw-move",
+          -4.295217037200928
+        ],
+        [
+          "tool.draw-ask",
+          -5.2214860916137695
+        ],
+        [
+          "tool.draw-include",
+          -5.481255054473877
+        ],
+        [
+          "tool.draw-reconnect",
+          -5.75347375869751
+        ],
+        [
+          "tool.draw-scale",
+          -6.166583061218262
+        ],
+        [
+          "tool.draw-shift",
+          -6.343013286590576
+        ],
+        [
+          "tool.draw-rename",
+          -6.3457865715026855
+        ],
+        [
+          "tool.draw-complete-link",
+          -6.376585483551025
+        ],
+        [
+          "tool.draw-reverse",
+          -6.487106800079346
+        ],
+        [
+          "tool.profile-observe",
+          -6.541953086853027
+        ],
+        [
+          "tool.draw-stretch",
+          -6.5994086265563965
+        ],
+        [
+          "tool.draw-shape",
+          -6.699904441833496
+        ],
+        [
+          "tool.draw-layout",
+          -6.732261657714844
+        ],
+        [
+          "tool.frame-set",
+          -6.927300930023193
+        ],
+        [
+          "tool.frame-link",
+          -7.080339431762695
+        ],
+        [
+          "tool.profile-close",
+          -7.110108375549316
+        ],
+        [
+          "tool.draw-at",
+          -7.158308506011963
+        ],
+        [
+          "tool.dialog-resolve",
+          -7.169666290283203
+        ],
+        [
+          "tool.draw-all",
+          -7.88261604309082
+        ],
+        [
+          "tool.draw-remove",
+          -7.99874210357666
+        ],
+        [
+          "tool.profile-retract",
+          -8.103683471679688
+        ],
+        [
+          "tool.draw-delete",
+          -8.166814804077148
+        ],
+        [
+          "tool.draw-count",
+          -8.245765686035156
+        ],
+        [
+          "tool.knowledge-get",
+          -8.285690307617188
+        ],
+        [
+          "tool.dialog-reply",
+          -8.296699523925781
+        ],
+        [
+          "tool.frame-find",
+          -8.305188179016113
+        ],
+        [
+          "tool.draw-cancel",
+          -8.372478485107422
+        ],
+        [
+          "tool.draw-copy",
+          -8.382631301879883
+        ],
+        [
+          "tool.dialog-ask",
+          -8.798090934753418
+        ],
+        [
+          "tool.draw-clear-chart",
+          -8.801229476928711
+        ],
+        [
+          "tool.draw-group",
+          -8.892777442932129
+        ],
+        [
+          "tool.draw-select",
+          -9.00019645690918
+        ],
+        [
+          "tool.draw-export",
+          -9.434821128845215
+        ],
+        [
+          "tool.draw-explain",
+          -9.802286148071289
+        ],
+        [
+          "tool.frame-address",
+          -10.088603973388672
+        ],
+        [
+          "tool.draw-bend",
+          -10.66350269317627
+        ],
+        [
+          "tool.draw-dimensions",
+          -10.671390533447266
+        ],
+        [
+          "tool.draw-clear",
+          -10.732572555541992
+        ],
+        [
+          "tool.draw-help",
+          -11.468999862670898
+        ],
+        [
+          "tool.draw-ungroup",
+          -11.57258415222168
+        ],
+        [
+          "tool.draw-inventory",
+          -11.577092170715332
+        ],
+        [
+          "tool.draw-reset",
+          -11.650413513183594
+        ],
+        [
+          "tool.identity-except",
+          -11.65542221069336
+        ],
+        [
+          "tool.frame-lookup",
+          -11.757548332214355
+        ],
+        [
+          "tool.dialog-owner",
+          -11.912281036376953
+        ],
+        [
+          "tool.draw-bar",
+          -12.038881301879883
+        ],
+        [
+          "tool.draw-examples",
+          -12.101530075073242
+        ],
+        [
+          "tool.draw-redo",
+          -12.321327209472656
+        ],
+        [
+          "tool.identity-also",
+          -12.875099182128906
+        ],
+        [
+          "tool.draw-undo",
+          -12.972981452941895
+        ],
+        [
+          "tool.dialog-pending",
+          -13.542228698730469
+        ],
+        [
+          "tool.dialog-pick",
+          -14.433443069458008
+        ],
+        [
+          "tool.frame-confirm",
+          -14.671764373779297
+        ],
+        [
+          "tool.frame-update",
+          -16.129528045654297
+        ],
+        [
+          "tool.frame-related",
+          -16.620759963989258
+        ],
+        [
+          "tool.frame-inverse",
+          -16.737743377685547
+        ],
+        [
+          "tool.frame-get",
+          -17.052715301513672
+        ],
+        [
+          "tool.dialog-report",
+          -18.99697494506836
+        ]
+      ],
+      [
+        [
+          "tool.draw-find",
+          7.003824234008789
+        ],
+        [
+          "tool.draw-set",
+          4.580143928527832
+        ],
+        [
+          "tool.draw-rename",
+          1.8961986303329468
+        ],
+        [
+          "tool.draw-scale",
+          0.8447151780128479
+        ],
+        [
+          "tool.draw-arrow",
+          0.7673057317733765
+        ],
+        [
+          "STOP",
+          -0.8690646290779114
+        ],
+        [
+          "tool.draw-shift",
+          -1.9191741943359375
+        ],
+        [
+          "tool.knowledge-find",
+          -2.2712552547454834
+        ],
+        [
+          "tool.draw-move",
+          -2.7245936393737793
+        ],
+        [
+          "tool.draw-node",
+          -2.765362501144409
+        ],
+        [
+          "tool.draw-inspect",
+          -3.3980350494384766
+        ],
+        [
+          "tool.profile-ask",
+          -3.4313669204711914
+        ],
+        [
+          "tool.draw-redirect",
+          -3.4388556480407715
+        ],
+        [
+          "tool.profile-observe",
+          -3.768622875213623
+        ],
+        [
+          "tool.frame-link",
+          -3.8726255893707275
+        ],
+        [
+          "tool.draw-at",
+          -3.9130771160125732
+        ],
+        [
+          "tool.draw-delete",
+          -3.975796699523926
+        ],
+        [
+          "tool.draw-stretch",
+          -4.628994941711426
+        ],
+        [
+          "tool.profile-infer",
+          -4.731900215148926
+        ],
+        [
+          "tool.draw-copy",
+          -4.931927680969238
+        ],
+        [
+          "tool.frame-find",
+          -5.294095993041992
+        ],
+        [
+          "tool.draw-pair",
+          -5.40926456451416
+        ],
+        [
+          "tool.dialog-reply",
+          -6.069564342498779
+        ],
+        [
+          "tool.profile-close",
+          -6.176079273223877
+        ],
+        [
+          "tool.draw-remove",
+          -6.327455520629883
+        ],
+        [
+          "tool.draw-reverse",
+          -6.822290420532227
+        ],
+        [
+          "tool.draw-place",
+          -6.855208873748779
+        ],
+        [
+          "tool.draw-reconnect",
+          -6.868869304656982
+        ],
+        [
+          "tool.draw-bend",
+          -6.8798041343688965
+        ],
+        [
+          "tool.draw-include",
+          -7.025347709655762
+        ],
+        [
+          "tool.draw-ask",
+          -7.05526065826416
+        ],
+        [
+          "tool.draw-dimensions",
+          -7.125598430633545
+        ],
+        [
+          "tool.draw-select",
+          -7.170433521270752
+        ],
+        [
+          "tool.draw-layout",
+          -7.298641204833984
+        ],
+        [
+          "tool.draw-ask-link",
+          -7.308122158050537
+        ],
+        [
+          "tool.draw-swap",
+          -7.411121368408203
+        ],
+        [
+          "tool.draw-all",
+          -7.657835006713867
+        ],
+        [
+          "tool.draw-shape",
+          -7.737561225891113
+        ],
+        [
+          "tool.dialog-resolve",
+          -7.797607421875
+        ],
+        [
+          "tool.draw-cancel",
+          -7.913033485412598
+        ],
+        [
+          "tool.draw-group",
+          -7.934896945953369
+        ],
+        [
+          "tool.draw-explain",
+          -8.284460067749023
+        ],
+        [
+          "tool.draw-complete-link",
+          -8.487388610839844
+        ],
+        [
+          "tool.frame-set",
+          -8.589361190795898
+        ],
+        [
+          "tool.draw-export",
+          -8.604962348937988
+        ],
+        [
+          "tool.dialog-ask",
+          -8.878338813781738
+        ],
+        [
+          "tool.frame-address",
+          -10.067931175231934
+        ],
+        [
+          "tool.profile-retract",
+          -10.13502311706543
+        ],
+        [
+          "tool.draw-clear-chart",
+          -10.13853645324707
+        ],
+        [
+          "tool.draw-ungroup",
+          -10.260079383850098
+        ],
+        [
+          "tool.draw-help",
+          -10.302044868469238
+        ],
+        [
+          "tool.draw-undo",
+          -10.42251968383789
+        ],
+        [
+          "tool.dialog-owner",
+          -10.78585433959961
+        ],
+        [
+          "tool.draw-bar",
+          -11.172901153564453
+        ],
+        [
+          "tool.frame-lookup",
+          -11.217989921569824
+        ],
+        [
+          "tool.draw-clear",
+          -11.248197555541992
+        ],
+        [
+          "tool.draw-examples",
+          -11.320846557617188
+        ],
+        [
+          "tool.draw-inventory",
+          -11.655569076538086
+        ],
+        [
+          "tool.draw-reset",
+          -11.675762176513672
+        ],
+        [
+          "tool.draw-count",
+          -11.822572708129883
+        ],
+        [
+          "tool.dialog-pending",
+          -12.32228946685791
+        ],
+        [
+          "tool.identity-except",
+          -12.43236255645752
+        ],
+        [
+          "tool.identity-also",
+          -13.104686737060547
+        ],
+        [
+          "tool.knowledge-get",
+          -13.245704650878906
+        ],
+        [
+          "tool.frame-confirm",
+          -13.404326438903809
+        ],
+        [
+          "tool.frame-get",
+          -14.033682823181152
+        ],
+        [
+          "tool.frame-update",
+          -14.726654052734375
+        ],
+        [
+          "tool.dialog-pick",
+          -14.967315673828125
+        ],
+        [
+          "tool.frame-related",
+          -15.211945533752441
+        ],
+        [
+          "tool.frame-inverse",
+          -15.331907272338867
+        ],
+        [
+          "tool.draw-redo",
+          -15.752680778503418
+        ],
+        [
+          "tool.dialog-report",
+          -17.220348358154297
+        ]
+      ],
+      [
+        [
+          "tool.draw-arrow",
+          11.579962730407715
+        ],
+        [
+          "tool.draw-scale",
+          2.436124563217163
+        ],
+        [
+          "tool.draw-set",
+          1.4540603160858154
+        ],
+        [
+          "tool.draw-place",
+          1.152928113937378
+        ],
+        [
+          "tool.draw-stretch",
+          0.6049965023994446
+        ],
+        [
+          "tool.draw-move",
+          0.41933417320251465
+        ],
+        [
+          "tool.draw-pair",
+          0.1636521816253662
+        ],
+        [
+          "tool.draw-swap",
+          -0.32986682653427124
+        ],
+        [
+          "tool.profile-ask",
+          -0.7630797624588013
+        ],
+        [
+          "tool.draw-redirect",
+          -0.8422020673751831
+        ],
+        [
+          "tool.draw-inspect",
+          -0.8922061920166016
+        ],
+        [
+          "tool.draw-node",
+          -1.2355873584747314
+        ],
+        [
+          "tool.frame-link",
+          -1.265305519104004
+        ],
+        [
+          "STOP",
+          -1.272436261177063
+        ],
+        [
+          "tool.draw-rename",
+          -1.8489474058151245
+        ],
+        [
+          "tool.draw-at",
+          -1.9361927509307861
+        ],
+        [
+          "tool.frame-find",
+          -1.9438869953155518
+        ],
+        [
+          "tool.draw-include",
+          -2.046330451965332
+        ],
+        [
+          "tool.draw-delete",
+          -2.2986035346984863
+        ],
+        [
+          "tool.frame-confirm",
+          -2.47698974609375
+        ],
+        [
+          "tool.profile-observe",
+          -2.6808462142944336
+        ],
+        [
+          "tool.dialog-resolve",
+          -3.0508084297180176
+        ],
+        [
+          "tool.draw-copy",
+          -3.1166646480560303
+        ],
+        [
+          "tool.draw-ask",
+          -3.1477274894714355
+        ],
+        [
+          "tool.draw-layout",
+          -3.3011271953582764
+        ],
+        [
+          "tool.draw-reconnect",
+          -3.4344351291656494
+        ],
+        [
+          "tool.dialog-reply",
+          -3.441425323486328
+        ],
+        [
+          "tool.profile-infer",
+          -3.5789742469787598
+        ],
+        [
+          "tool.draw-ask-link",
+          -3.7954862117767334
+        ],
+        [
+          "tool.draw-group",
+          -3.9623775482177734
+        ],
+        [
+          "tool.knowledge-find",
+          -3.9773311614990234
+        ],
+        [
+          "tool.identity-except",
+          -3.982332229614258
+        ],
+        [
+          "tool.draw-shift",
+          -4.015040874481201
+        ],
+        [
+          "tool.draw-undo",
+          -4.103872299194336
+        ],
+        [
+          "tool.draw-count",
+          -4.178440093994141
+        ],
+        [
+          "tool.dialog-pending",
+          -4.453582286834717
+        ],
+        [
+          "tool.frame-set",
+          -4.610945701599121
+        ],
+        [
+          "tool.draw-clear",
+          -5.024239540100098
+        ],
+        [
+          "tool.profile-retract",
+          -5.030244827270508
+        ],
+        [
+          "tool.frame-address",
+          -5.165719032287598
+        ],
+        [
+          "tool.draw-cancel",
+          -5.199997901916504
+        ],
+        [
+          "tool.draw-reset",
+          -5.202577590942383
+        ],
+        [
+          "tool.draw-reverse",
+          -5.292515754699707
+        ],
+        [
+          "tool.draw-shape",
+          -5.306915283203125
+        ],
+        [
+          "tool.draw-examples",
+          -5.3509135246276855
+        ],
+        [
+          "tool.draw-complete-link",
+          -5.3600616455078125
+        ],
+        [
+          "tool.draw-ungroup",
+          -5.419250011444092
+        ],
+        [
+          "tool.draw-clear-chart",
+          -5.427335739135742
+        ],
+        [
+          "tool.draw-remove",
+          -5.439167022705078
+        ],
+        [
+          "tool.draw-select",
+          -5.468486785888672
+        ],
+        [
+          "tool.draw-explain",
+          -5.482230186462402
+        ],
+        [
+          "tool.frame-lookup",
+          -5.63238525390625
+        ],
+        [
+          "tool.dialog-pick",
+          -5.996795177459717
+        ],
+        [
+          "tool.draw-help",
+          -6.264026641845703
+        ],
+        [
+          "tool.draw-find",
+          -6.270956993103027
+        ],
+        [
+          "tool.draw-all",
+          -6.675429821014404
+        ],
+        [
+          "tool.profile-close",
+          -6.749213218688965
+        ],
+        [
+          "tool.draw-export",
+          -6.774373531341553
+        ],
+        [
+          "tool.draw-bend",
+          -6.934676647186279
+        ],
+        [
+          "tool.draw-dimensions",
+          -7.1486663818359375
+        ],
+        [
+          "tool.identity-also",
+          -7.179224967956543
+        ],
+        [
+          "tool.draw-redo",
+          -7.595325946807861
+        ],
+        [
+          "tool.frame-update",
+          -7.622615337371826
+        ],
+        [
+          "tool.dialog-owner",
+          -7.736948490142822
+        ],
+        [
+          "tool.dialog-report",
+          -8.600605964660645
+        ],
+        [
+          "tool.draw-inventory",
+          -9.025827407836914
+        ],
+        [
+          "tool.draw-bar",
+          -9.098649024963379
+        ],
+        [
+          "tool.dialog-ask",
+          -9.619684219360352
+        ],
+        [
+          "tool.frame-inverse",
+          -9.775476455688477
+        ],
+        [
+          "tool.frame-related",
+          -10.114083290100098
+        ],
+        [
+          "tool.knowledge-get",
+          -10.247570037841797
+        ],
+        [
+          "tool.frame-get",
+          -10.884711265563965
+        ]
+      ],
+      [
+        [
+          "STOP",
+          11.121231079101562
+        ],
+        [
+          "tool.draw-node",
+          -0.3227333426475525
+        ],
+        [
+          "tool.draw-find",
+          -2.4129624366760254
+        ],
+        [
+          "tool.profile-infer",
+          -2.508549690246582
+        ],
+        [
+          "tool.draw-arrow",
+          -2.7870492935180664
+        ],
+        [
+          "tool.profile-ask",
+          -2.8807146549224854
+        ],
+        [
+          "tool.draw-scale",
+          -3.110607624053955
+        ],
+        [
+          "tool.draw-delete",
+          -3.179215908050537
+        ],
+        [
+          "tool.profile-close",
+          -3.201521873474121
+        ],
+        [
+          "tool.knowledge-find",
+          -3.3379087448120117
+        ],
+        [
+          "tool.knowledge-get",
+          -3.5042576789855957
+        ],
+        [
+          "tool.draw-move",
+          -3.9950056076049805
+        ],
+        [
+          "tool.draw-remove",
+          -4.796599388122559
+        ],
+        [
+          "tool.draw-layout",
+          -4.83046817779541
+        ],
+        [
+          "tool.draw-select",
+          -4.833768844604492
+        ],
+        [
+          "tool.draw-ask",
+          -4.902924537658691
+        ],
+        [
+          "tool.draw-rename",
+          -4.973181247711182
+        ],
+        [
+          "tool.draw-place",
+          -4.9732160568237305
+        ],
+        [
+          "tool.profile-observe",
+          -4.986051559448242
+        ],
+        [
+          "tool.draw-group",
+          -5.2955522537231445
+        ],
+        [
+          "tool.draw-shift",
+          -5.364911079406738
+        ],
+        [
+          "tool.draw-inspect",
+          -5.50467586517334
+        ],
+        [
+          "tool.draw-copy",
+          -5.5630011558532715
+        ],
+        [
+          "tool.dialog-reply",
+          -6.329326152801514
+        ],
+        [
+          "tool.draw-set",
+          -6.44267463684082
+        ],
+        [
+          "tool.draw-include",
+          -6.470552444458008
+        ],
+        [
+          "tool.draw-export",
+          -6.736387252807617
+        ],
+        [
+          "tool.draw-reverse",
+          -6.892098903656006
+        ],
+        [
+          "tool.draw-at",
+          -6.910278797149658
+        ],
+        [
+          "tool.draw-pair",
+          -6.9900641441345215
+        ],
+        [
+          "tool.draw-redirect",
+          -7.002604961395264
+        ],
+        [
+          "tool.draw-reconnect",
+          -7.446958065032959
+        ],
+        [
+          "tool.draw-ask-link",
+          -7.546162128448486
+        ],
+        [
+          "tool.draw-stretch",
+          -7.70725154876709
+        ],
+        [
+          "tool.draw-undo",
+          -7.7416229248046875
+        ],
+        [
+          "tool.frame-lookup",
+          -7.800477981567383
+        ],
+        [
+          "tool.dialog-resolve",
+          -7.95528507232666
+        ],
+        [
+          "tool.draw-shape",
+          -7.972879409790039
+        ],
+        [
+          "tool.draw-bend",
+          -8.29472541809082
+        ],
+        [
+          "tool.frame-set",
+          -8.339017868041992
+        ],
+        [
+          "tool.draw-all",
+          -8.357220649719238
+        ],
+        [
+          "tool.profile-retract",
+          -8.370567321777344
+        ],
+        [
+          "tool.frame-find",
+          -8.457077980041504
+        ],
+        [
+          "tool.draw-complete-link",
+          -8.626301765441895
+        ],
+        [
+          "tool.draw-count",
+          -8.645694732666016
+        ],
+        [
+          "tool.draw-swap",
+          -8.871788024902344
+        ],
+        [
+          "tool.draw-examples",
+          -8.871856689453125
+        ],
+        [
+          "tool.draw-clear-chart",
+          -9.476936340332031
+        ],
+        [
+          "tool.draw-bar",
+          -9.770426750183105
+        ],
+        [
+          "tool.frame-link",
+          -10.387308120727539
+        ],
+        [
+          "tool.draw-cancel",
+          -10.42912483215332
+        ],
+        [
+          "tool.frame-address",
+          -10.594751358032227
+        ],
+        [
+          "tool.draw-help",
+          -11.0908203125
+        ],
+        [
+          "tool.identity-except",
+          -11.339054107666016
+        ],
+        [
+          "tool.draw-clear",
+          -11.5264892578125
+        ],
+        [
+          "tool.dialog-pending",
+          -11.59921646118164
+        ],
+        [
+          "tool.frame-get",
+          -11.626068115234375
+        ],
+        [
+          "tool.draw-explain",
+          -11.718740463256836
+        ],
+        [
+          "tool.identity-also",
+          -11.864712715148926
+        ],
+        [
+          "tool.draw-inventory",
+          -11.950172424316406
+        ],
+        [
+          "tool.draw-ungroup",
+          -12.1043062210083
+        ],
+        [
+          "tool.dialog-ask",
+          -12.284975051879883
+        ],
+        [
+          "tool.draw-dimensions",
+          -12.344554901123047
+        ],
+        [
+          "tool.draw-reset",
+          -12.741710662841797
+        ],
+        [
+          "tool.dialog-pick",
+          -13.694644927978516
+        ],
+        [
+          "tool.dialog-owner",
+          -14.065351486206055
+        ],
+        [
+          "tool.draw-redo",
+          -14.247109413146973
+        ],
+        [
+          "tool.frame-confirm",
+          -14.456390380859375
+        ],
+        [
+          "tool.frame-update",
+          -14.557579040527344
+        ],
+        [
+          "tool.frame-related",
+          -15.646968841552734
+        ],
+        [
+          "tool.frame-inverse",
+          -15.844356536865234
+        ],
+        [
+          "tool.dialog-report",
+          -17.487560272216797
+        ]
+      ]
+    ]
+  },
+  "score": {
+    "id": "sketch127-00335",
+    "teacher": true,
+    "divided": true,
+    "paths100": {
+      "observed": true,
+      "unobserved": false,
+      "strict": false,
+      "semantic": false,
+      "allNames": false,
+      "structure": false,
+      "usable": false,
+      "styleOnly": false,
+      "onlyMissingStructure": true,
+      "nodes": 1,
+      "arrows": 0,
+      "styles": 1,
+      "noHit": false,
+      "unasked": false,
+      "reverse": false,
+      "reversedEdges": 0,
+      "wrongNonDefault": false,
+      "extraNode": false,
+      "extraArrow": false,
+      "deleted": false,
+      "proposedDelete": false,
+      "noNode": false,
+      "tooFew": true,
+      "tooMany": false,
+      "rightCountWrongNames": false,
+      "question": true,
+      "interrupted": false,
+      "profileChanged": false
+    },
+    "sketch127": {
+      "observed": true,
+      "unobserved": false,
+      "strict": false,
+      "semantic": false,
+      "allNames": false,
+      "structure": false,
+      "usable": false,
+      "styleOnly": false,
+      "onlyMissingStructure": true,
+      "nodes": 1,
+      "arrows": 0,
+      "styles": 1,
+      "noHit": false,
+      "unasked": false,
+      "reverse": false,
+      "reversedEdges": 0,
+      "wrongNonDefault": false,
+      "extraNode": false,
+      "extraArrow": false,
+      "deleted": false,
+      "proposedDelete": false,
+      "noNode": false,
+      "tooFew": true,
+      "tooMany": false,
+      "rightCountWrongNames": false,
+      "question": true,
+      "interrupted": false,
+      "profileChanged": false
+    },
+    "whole": {
+      "observed": true,
+      "unobserved": false,
+      "strict": false,
+      "semantic": false,
+      "allNames": true,
+      "structure": true,
+      "usable": true,
+      "styleOnly": true,
+      "onlyMissingStructure": false,
+      "nodes": 2,
+      "arrows": 1,
+      "styles": 0,
+      "noHit": false,
+      "unasked": false,
+      "reverse": false,
+      "reversedEdges": 0,
+      "wrongNonDefault": false,
+      "extraNode": false,
+      "extraArrow": false,
+      "deleted": false,
+      "proposedDelete": false,
+      "noNode": false,
+      "tooFew": false,
+      "tooMany": false,
+      "rightCountWrongNames": false,
+      "question": false,
+      "interrupted": false,
+      "profileChanged": false
+    }
+  }
+}

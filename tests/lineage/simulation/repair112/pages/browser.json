@@ -1,0 +1,228 @@
+{
+  "release": "d94b2b7307a67fc3",
+  "names": {
+    "wireVSS": "twice-wireVSS-850429283a01",
+    "toolVSS": "twice-toolVSS-60b32da11e7c"
+  },
+  "preview": false,
+  "receipts": [
+    {
+      "width": 390,
+      "errors": [],
+      "failures": [],
+      "fetches": [
+        [
+          "/nlu-demo/model-comparison/wire-9a341ada715113d7/build/nlu/soplang-nlu-assets.zip",
+          200
+        ],
+        [
+          "/nlu-demo/build/nlu/rvss.zip",
+          200
+        ],
+        [
+          "/nlu-demo/model-comparison/wire-9a341ada715113d7/model-comparison/tools/simulation/boundary92/scorer.mjs",
+          200
+        ],
+        [
+          "/nlu-demo/model-comparison/wire-9a341ada715113d7/model-comparison/tools/simulation/boundary92/features.mjs",
+          200
+        ],
+        [
+          "/nlu-demo/model-comparison/build/runtime.zip",
+          200
+        ],
+        [
+          "/nlu-demo/model-comparison/build/boundary92.json",
+          200
+        ],
+        [
+          "/nlu-demo/model-comparison/build/twice-wireVSS-850429283a01.zip",
+          200
+        ],
+        [
+          "/nlu-demo/model-comparison/wire-9a341ada715113d7/build/nlu/soplang-nlu-assets.zip",
+          200
+        ],
+        [
+          "/nlu-demo/model-comparison/build/nlu/rvss.zip",
+          200
+        ],
+        [
+          "/nlu-demo/build/nlu/rvss.zip",
+          200
+        ],
+        [
+          "/nlu-demo/model-comparison/wire-9a341ada715113d7/build/nlu/soplang-nlu-assets.zip",
+          200
+        ],
+        [
+          "/nlu-demo/model-comparison/wire-9a341ada715113d7/model-comparison/tools/simulation/boundary92/scorer.mjs",
+          200
+        ],
+        [
+          "/nlu-demo/model-comparison/wire-9a341ada715113d7/model-comparison/tools/simulation/boundary92/features.mjs",
+          200
+        ],
+        [
+          "/nlu-demo/model-comparison/build/runtime.zip",
+          200
+        ],
+        [
+          "/nlu-demo/model-comparison/build/boundary92.json",
+          200
+        ],
+        [
+          "/nlu-demo/model-comparison/build/twice-wireVSS-850429283a01.zip",
+          200
+        ]
+      ],
+      "messages": [
+        {
+          "mode": "wireVSS",
+          "text": "Connect Client to API.",
+          "ms": 3362,
+          "answer": "arrow.",
+          "changes": [
+            "Added arrow “Client” → “API”"
+          ],
+          "trace": [
+            "Inspect steps · changedDecision by wireVSS · rvss syntax · 4 stepsBrowser spelling · received the submitted text. Native edits are unavailable.Drawing · tool.draw-findDrawing · tool.draw-arrowInput · rVSS@x0 syntax.clause form=imperative verb=\"Connect\" complement=$x1\n@x1 syntax.nominal head=\"Client\"\n@x2 syntax.relation marker=\"to\" from=$x0 to=$x3\n@x3 syntax.nominal head=\"API\"Proposed calls@t1 tool.draw-find query=$literal.Client\n@t2 tool.draw-find query=$literal.API\n@t3 tool.draw-arrow from=$obj1 to=$obj2Execution@t1 tool.draw-find query=$literal.Client\n@d1 draw.outcome by=$t1 revision=$rev status=found object=$obj1 basis=\"label\"\n@t2 tool.draw-find query=$literal.API\n@d2 draw.outcome by=$t2 revision=$rev status=found object=$obj2 basis=\"label\"\n@t3 tool.draw-arrow from=$obj1 to=$obj2\n@d3 draw.revision number=1 by=$t3\n@obj4 draw.edge id=\"obj4\" label=\"\"\n@d4 draw.view object=$obj4 revision=$d3 label=\"\" colour=\"grey\" size=\"medium\" fill=\"\" shape=\"rounded\" style=\"solid\" x=0 y=0 width=0 height=0 from=$obj1 to=$obj2\n@d5 draw.focus object=$obj4\n@d6 draw.result by=$t3 revision=$d3 status=changed text=\"arrow.\" object=$obj4Tool hints and resolutions[\n  {\n    \"position\": 1,\n    \"type\": \"tool.draw-find\",\n    \"status\": \"found\",\n    \"rows\": [\n      \"t1\",\n      \"d1\"\n    ],\n    \"matches\": [\n      \"obj1\"\n    ],\n    \"basis\": [\n      \"label\"\n    ],\n    \"resolution\": {\n      \"rule\": \"lookup\",\n      \"decision\": \"both\",\n      \"confidence\": \"strong\",\n      \"overrode\": false,\n      \"hint\": {\n        \"query\": \"Client\",\n        \"status\": \"found\",\n        \"objects\": [\n          \"obj1\"\n        ]\n      },\n      \"resolved\": {\n        \"query\": \"Client\",\n        \"status\": \"found\",\n        \"objects\": [\n          \"obj1\"\n        ]\n      },\n      \"reason\": \"existing lookup\",\n      \"segment\": \"0.0\",\n      \"guessed\": false,\n      \"consumed\": [\n        1\n      ],\n      \"used\": [\n        \"Client\"\n      ],\n      \"skipped\": [\n        \"Connect\",\n        \"to\",\n        \"API\"\n      ]\n    }\n  },\n  {\n    \"position\": 2,\n    \"type\": \"tool.draw-find\",\n    \"status\": \"found\",\n    \"rows\": [\n      \"t2\",\n      \"d2\"\n    ],\n    \"matches\": [\n      \"obj2\"\n    ],\n    \"basis\": [\n      \"label\"\n    ],\n    \"resolution\": {\n      \"rule\": \"lookup\",\n      \"decision\": \"both\",\n      \"confidence\": \"strong\",\n      \"overrode\": false,\n      \"hint\": {\n        \"query\": \"API\",\n        \"status\": \"found\",\n        \"objects\": [\n          \"obj2\"\n        ]\n      },\n      \"resolved\": {\n        \"query\": \"API\",\n        \"status\": \"found\",\n        \"objects\": [\n          \"obj2\"\n        ]\n      },\n      \"reason\": \"existing lookup\",\n      \"segment\": \"0.0\",\n      \"guessed\": false,\n      \"consumed\": [\n        3\n      ],\n      \"used\": [\n        \"API\"\n      ],\n      \"skipped\": [\n        \"Connect\",\n        \"Client\",\n        \"to\"\n      ]\n    }\n  },\n  {\n    \"position\": 3,\n    \"type\": \"tool.draw-arrow\",\n    \"status\": \"changed\",\n    \"rows\": [\n      \"t3\",\n      \"d3\",\n      \"obj4\",\n      \"d4\",\n      \"d5\",\n      \"d6\"\n    ],\n    \"description\": \"arrow.\",\n    \"resolution\": {\n      \"rule\": \"arrow\",\n      \"decision\": \"both\",\n      \"confidence\": \"strong\",\n      \"overrode\": false,\n      \"hint\": {\n        \"from\": \"obj1\",\n        \"to\": \"obj2\"\n      },\n      \"resolved\": {\n        \"from\": \"obj1\",\n        \"to\": \"obj2\"\n      },\n      \"reason\": \"confirmed orientation\",\n      \"segment\": \"0.0\",\n      \"guessed\": false,\n      \"consumed\": [\n        2\n      ],\n      \"used\": [\n        \"to\"\n      ],\n      \"skipped\": [\n        \"Connect\"\n      ]\n    }\n  }\n]"
+          ]
+        },
+        {
+          "mode": "wireVSS",
+          "text": "Make Client red.",
+          "ms": 231,
+          "answer": "set Client.",
+          "changes": [
+            "“Client” · Colour blue → red"
+          ],
+          "trace": [
+            "Inspect steps · changedDecision by wireVSS · rvss syntax · 3 stepsBrowser spelling · received the submitted text. Native edits are unavailable.Drawing · tool.draw-findDrawing · tool.draw-setInput · rVSS@x0 syntax.clause form=imperative verb=\"Make\" modifier=\"red\" complement=$x1\n@x1 syntax.nominal head=\"Client\"Proposed calls@t1 tool.draw-find query=$literal.Client\n@t2 tool.draw-set target=$obj1 property=$p.colour value=$literal.redExecution@t1 tool.draw-find query=$literal.Client\n@d1 draw.outcome by=$t1 revision=$rev status=found object=$obj1 basis=\"label\"\n@t2 tool.draw-set target=$obj1 property=$p.colour value=$literal.red\n@d2 draw.revision number=2 by=$t2\n@d3 draw.view object=$obj1 revision=$d2 label=\"Client\" colour=\"red\" size=\"medium\" fill=\"\" shape=\"rounded\" style=\"solid\" x=0 y=0 width=156 height=86\n@d4 draw.focus object=$obj1\n@d5 draw.result by=$t2 revision=$d2 status=changed text=\"set Client.\" object=$obj1Tool hints and resolutions[\n  {\n    \"position\": 1,\n    \"type\": \"tool.draw-find\",\n    \"status\": \"found\",\n    \"rows\": [\n      \"t1\",\n      \"d1\"\n    ],\n    \"matches\": [\n      \"obj1\"\n    ],\n    \"basis\": [\n      \"label\"\n    ],\n    \"resolution\": {\n      \"rule\": \"lookup\",\n      \"decision\": \"both\",\n      \"confidence\": \"strong\",\n      \"overrode\": false,\n      \"hint\": {\n        \"query\": \"Client\",\n        \"status\": \"found\",\n        \"objects\": [\n          \"obj1\"\n        ]\n      },\n      \"resolved\": {\n        \"query\": \"Client\",\n        \"status\": \"found\",\n        \"objects\": [\n          \"obj1\"\n        ]\n      },\n      \"reason\": \"existing lookup\",\n      \"segment\": \"0.0\",\n      \"guessed\": false,\n      \"consumed\": [\n        1\n      ],\n      \"used\": [\n        \"Client\"\n      ],\n      \"skipped\": [\n        \"Make\",\n        \"red\"\n      ]\n    }\n  },\n  {\n    \"position\": 2,\n    \"type\": \"tool.draw-set\",\n    \"status\": \"changed\",\n    \"rows\": [\n      \"t2\",\n      \"d2\",\n      \"d3\",\n      \"d4\",\n      \"d5\"\n    ],\n    \"description\": \"set Client.\",\n    \"resolution\": {\n      \"rule\": \"property\",\n      \"decision\": \"both\",\n      \"confidence\": \"strong\",\n      \"overrode\": false,\n      \"hint\": {\n        \"target\": \"obj1\",\n        \"property\": \"colour\",\n        \"value\": \"red\"\n      },\n      \"resolved\": {\n        \"property\": \"colour\",\n        \"value\": \"red\"\n      },\n      \"reason\": \"typed property and value\",\n      \"segment\": \"0.0\",\n      \"guessed\": false,\n      \"consumed\": [\n        2\n      ],\n      \"used\": [\n        \"red\"\n      ],\n      \"skipped\": [\n        \"Make\"\n      ]\n    }\n  }\n]"
+          ]
+        }
+      ]
+    },
+    {
+      "width": 1366,
+      "errors": [],
+      "failures": [],
+      "fetches": [
+        [
+          "/nlu-demo/build/nlu/rvss.zip",
+          200
+        ],
+        [
+          "/nlu-demo/build/nlu/soplang-nlu-assets.zip",
+          200
+        ],
+        [
+          "/nlu-demo/model-comparison/build/runtime.zip",
+          200
+        ],
+        [
+          "/nlu-demo/model-comparison/build/twice-toolVSS-60b32da11e7c.zip",
+          200
+        ],
+        [
+          "/nlu-demo/build/nlu/rvss.zip",
+          200
+        ],
+        [
+          "/nlu-demo/build/nlu/soplang-nlu-assets.zip",
+          200
+        ],
+        [
+          "/nlu-demo/model-comparison/build/runtime.zip",
+          200
+        ],
+        [
+          "/nlu-demo/model-comparison/build/twice-toolVSS-60b32da11e7c.zip",
+          200
+        ],
+        [
+          "/nlu-demo/model-comparison/wire-9a341ada715113d7/model-comparison/tools/simulation/boundary92/scorer.mjs",
+          200
+        ],
+        [
+          "/nlu-demo/model-comparison/wire-9a341ada715113d7/model-comparison/tools/simulation/boundary92/features.mjs",
+          200
+        ],
+        [
+          "/nlu-demo/model-comparison/wire-9a341ada715113d7/build/nlu/soplang-nlu-assets.zip",
+          200
+        ],
+        [
+          "/nlu-demo/model-comparison/build/nlu/rvss.zip",
+          200
+        ],
+        [
+          "/nlu-demo/model-comparison/build/nlu/soplang-nlu-assets.zip",
+          200
+        ],
+        [
+          "/nlu-demo/model-comparison/build/nlu/rvss.zip",
+          200
+        ],
+        [
+          "/nlu-demo/model-comparison/build/runtime.zip",
+          200
+        ],
+        [
+          "/nlu-demo/model-comparison/build/boundary92.json",
+          200
+        ],
+        [
+          "/nlu-demo/model-comparison/build/twice-wireVSS-850429283a01.zip",
+          200
+        ],
+        [
+          "/nlu-demo/model-comparison/build/runtime.zip",
+          200
+        ],
+        [
+          "/nlu-demo/model-comparison/build/twice-toolVSS-60b32da11e7c.zip",
+          200
+        ],
+        [
+          "/nlu-demo/model-comparison/wire-9a341ada715113d7/build/nlu/soplang-nlu-assets.zip",
+          200
+        ],
+        [
+          "/nlu-demo/model-comparison/build/nlu/rvss.zip",
+          200
+        ]
+      ],
+      "messages": [
+        {
+          "mode": "toolVSS",
+          "text": "Connect Client to API.",
+          "ms": 242,
+          "answer": "arrow.",
+          "changes": [
+            "Added arrow “Client” → “API”"
+          ],
+          "trace": [
+            "Inspect steps · changedDecision by toolVSS · rvss syntax · 2 stepsBrowser spelling · received the submitted text. Native edits are unavailable.Drawing · tool.draw-arrowInput · rVSS@x0 syntax.clause form=imperative verb=\"Connect\" complement=$x1\n@x1 syntax.nominal head=\"Client\"\n@x2 syntax.relation marker=\"to\" from=$x0 to=$x3\n@x3 syntax.nominal head=\"API\"Proposed calls@t1 tool.draw-arrow from=$obj1 to=$obj2Execution@t1 tool.draw-arrow from=$obj1 to=$obj2\n@d1 draw.revision number=1 by=$t1\n@obj4 draw.edge id=\"obj4\" label=\"\"\n@d2 draw.view object=$obj4 revision=$d1 label=\"\" colour=\"grey\" size=\"medium\" fill=\"\" shape=\"rounded\" style=\"solid\" x=0 y=0 width=0 height=0 from=$obj1 to=$obj2\n@d3 draw.focus object=$obj4\n@d4 draw.result by=$t1 revision=$d1 status=changed text=\"arrow.\" object=$obj4"
+          ]
+        },
+        {
+          "mode": "toolVSS",
+          "text": "Make Client red.",
+          "ms": 127,
+          "answer": "set.",
+          "changes": [
+            "Arrow “Client” → “API” · Colour grey → red"
+          ],
+          "trace": [
+            "Inspect steps · changedDecision by toolVSS · rvss syntax · 2 stepsBrowser spelling · received the submitted text. Native edits are unavailable.Drawing · tool.draw-setInput · rVSS@x0 syntax.clause form=imperative verb=\"Make\" modifier=\"red\" complement=$x1\n@x1 syntax.nominal head=\"Client\"Proposed calls@t1 tool.draw-set target=$obj4 property=$p.colour value=$literal.redExecution@t1 tool.draw-set target=$obj4 property=$p.colour value=$literal.red\n@d1 draw.revision number=2 by=$t1\n@d2 draw.view object=$obj4 revision=$d1 label=\"\" colour=\"red\" size=\"medium\" fill=\"\" shape=\"rounded\" style=\"solid\" x=0 y=0 width=0 height=0 from=$obj1 to=$obj2\n@d3 draw.focus object=$obj4\n@d4 draw.result by=$t1 revision=$d1 status=changed text=\"set.\" object=$obj4"
+          ]
+        }
+      ],
+      "comparison": [
+        "twice-toolVSS-60b32da11e7c",
+        "twice-wireVSS-850429283a01"
+      ]
+    }
+  ]
+}

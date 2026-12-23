@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "wireVM-webmeet/tools/simulation/continuation160/training.py", line 124, in <module>
+    main()
+  File "wireVM-webmeet/tools/simulation/continuation160/training.py", line 100, in main
+    runs[key] = study(key,data,signed[data[0]])
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "wireVM-webmeet/tools/simulation/continuation160/training.py", line 57, in study
+    if ops.index(ADD)<ops.index(ARROW) and ops.count(ADD,0,ops.index(ARROW))==names:
+                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: list.count() takes exactly one argument (3 given)

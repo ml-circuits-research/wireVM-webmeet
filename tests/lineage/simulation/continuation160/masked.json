@@ -1,0 +1,16 @@
+{
+  "census": "2456837c96b337a8beceb53cb49f7098918a711193e47237a9460a9bf216a4fd",
+  "sources": {
+    "trunk59/s1/bound54-exchanges-v1": 477
+  },
+  "counts": {
+    "all.rows": 477,
+    "all.anyCreation": 0,
+    "all.anyArrow": 0,
+    "all.supervisedArrow": 0,
+    "oneNodeHistory.rows": 2,
+    "oneNodeHistory.anyCreation": 0,
+    "oneNodeHistory.anyArrow": 0,
+    "oneNodeHistory.supervisedArrow": 0
+  }
+}
