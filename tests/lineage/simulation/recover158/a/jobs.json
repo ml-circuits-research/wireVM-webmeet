@@ -1,0 +1,25 @@
+[
+  {
+    "task": "recover158replaya",
+    "id": "gpu-3d819504ac71",
+    "state": "done",
+    "command": "node tools/simulation/recover158/replay.mjs a",
+    "receipt": "summary.json",
+    "sha256": "37e8091d5554f63c49100ae2a74208c46538de7a1f2f2a2137ac93b579d19caa"
+  },
+  {
+    "task": "recover158packs1reservation",
+    "id": "gpu-e5f231db91de",
+    "state": "cancelled",
+    "started": false,
+    "reason": "Cancelled while queued to replace the resource reservation with a CPU input verification job."
+  },
+  {
+    "task": "recover158packs1",
+    "id": "gpu-1f25520f2931",
+    "state": "done",
+    "command": "$HOME/nlp-venv/bin/python -B tools/simulation/recover158/pack.py a packs1",
+    "receipt": "packs1.json",
+    "sha256": "f88a6f7aceb7a8fbb4494f1049f32dccae188d29a9175e60dd004a7c6120167a"
+  }
+]

@@ -1,0 +1,222 @@
+{
+  "version": "recover158.assigned.v1",
+  "tag": "a",
+  "code": {
+    "tools/simulation/recover158/selection.mjs": "ce86b969e4d533f7f0de37545cf4d1353edf04c24f46d7f1f271f9550dee47e4",
+    "tools/simulation/recover158/transaction.mjs": "eb261471f26559cc5749cda3e1d491e0c6bbed72c58dbffc41c55475db5de5c2",
+    "tools/simulation/recover158/replay.mjs": "06652468cd08bbdaa5bfe5c14a4d1a6ce92df7fa7f9ad9d1c035fbb03ff717f2",
+    "tools/simulation/load.mjs": "8c2b18ddad430fb3094805d5bf9fbdc27cb57f0541ee73de47610f558ce86913",
+    "tools/simulation/shared93/variants.mjs": "66de21fa8e4fe863ddaf1ef1edd474d0f33eb4c32d655bbf43048c2a58132c34",
+    "tools/simulation/spans132/literals.mjs": "191bdf290c512d284baad7734cf5f3cffdb34c90daadd47c7973856cd0937442",
+    "tools/simulation/live55/world.mjs": "f164b86fd595b7fca70622b6bd8a95a5db7e9cca87deb444115f3a6cbd2f89dc",
+    "tools/simulation/arms.mjs": "516b63915fbbc8162aa92b2c78c8ea6b117cef51312ef3ae1bbfd6010f78f949",
+    "tools/context/encode.mjs": "cfcd5bfa0856507aa6545795034fff3ddc08e2a50b81c9cec4265493ce5e4216",
+    "models/common/assets/manifest.json": "e7439753a0ab3585b46180021f7b8104c34f76516991c893db6896c198bf2800",
+    "models/common/encoder.mjs": "c5df834b165f8c8b4458354b643bcc1e71028bd52b6e29e0c6b23466d1b94351",
+    "models/common/exchanges.mjs": "ddaa3e6d79fd1f5c76100a4aba03425c37dd123c0dd3bbe2b3524020973a0bb2",
+    "models/common/space.mjs": "2e32141fd543ef0b5ec99e1935b51e4b9ee6f0249b7db0dc3262ded7bdad7c02",
+    "models/common/editor-execution.mjs": "773b580f2b02b3e54761a9107ce3ce4877ea37d1753c1217c63495b3a6cc8b38",
+    "models/common/release.mjs": "54b2eb0a17ce603e40c075bf95c4383f34e78b4eb6c5e3ea5ac3f8b671a2d29c",
+    "models/common/runtime.mjs": "f99709c1ab3da5a40fa5485b7ed666c2563040d68481724e519f060edf20c6a7",
+    "models/common/committed-replies.mjs": "354f810eefbcafb8b9522485e4425d9f7b418c10f5edc2756f12f7ad2b3713db",
+    "models/common/training/translate.mjs": "c88d308ac56b110fcb08ac8983b3586184097eedc55e18f3004ab3a7b87c37d9",
+    "wireVMTools/common/wires.mjs": "4f36b8fcf5adab58333347e9ec5e88c50cb831bbd86663e805eab7cb16f32016",
+    "wireVMTools/common/source-order.mjs": "54e76e9942f48fd0f0ee3e01b267fafd25e84c5c45b791f965b6307a7052ee70",
+    "wireVMTools/common/inference.mjs": "b34685fb5a3c094cb53b3e20d810990bfdf39159e3ba1cac81f5032ff05610f2",
+    "wireVMTools/common/vm.mjs": "6b03947b9e67922073fdc5b00e8e7924ceccbafd1c1fc97454d67c32b556eba9",
+    "wireVMTools/common/receipts.mjs": "fcaf6a1af5e3cd3507cf9a8db9f89bf4d4c3384bceb6ffdb21c0543b3f1d1480",
+    "wireVMTools/common/state.mjs": "c1297af441dd6f81772ba2fbfd277b920a842f7cc9d2fed28c0545459ea2df1b",
+    "wireVMTools/common/policy-contract.mjs": "bf9a8afbe9c7d39daadc76c5e57f4d6fe6ce0dd7534d26e61c632c0b154950c9",
+    "wireVMTools/profiling/sequence.mjs": "5fba901b8c11845d738f1cf1433b6a702622743c9522bdd46b5c7d146e7c21fd",
+    "wireVMTools/misc/acknowledgement.mjs": "cdfe8c1e8d78cbed8bc2c5d0542fce44ced5c623a2b9615188905b51248b3664",
+    "wireVMTools/diagram/draw.mjs": "da2905a726b1cdbeb3374c5cd7d983d467b849354268f0a22dd8331811e80bfb",
+    "wireVMTools/diagram/lookup.mjs": "e05cabed5f89275733fdc83e796586c359e47a5c22fe2cd09f679ee6b3224ed1",
+    "wireVMTools/diagram/lookup-book.mjs": "b9605030d5702964c5f6662732f860a98b97d7943cd5b8a6935235e007a37a10",
+    "wireVMTools/diagram/scene.mjs": "11b503d96c38c47a381ba08fa3ea8ff16c4a5ff530166f6514859a29116b9500",
+    "wireVMTools/diagram/parameters/index.mjs": "b113e6b72576f15d699b49c1faa2bb477eda35e60f010fb0055db03d1ce05df6",
+    "wireVMTools/diagram/parameters/name.mjs": "2b6c6d4e1cfaace415015457661cce3b644fe3ec4e02301d8b3b58d99a83c64e",
+    "wireVMTools/diagram/parameters/references.mjs": "3f4b73ad95d70a9964ed41070d502b8f9008f7eb92ee6d64ec6d5a876e3f907f",
+    "wireVMTools/diagram/parameters/target.mjs": "4db1eb452733e45695e7ece98581ddb174b241a2826b56cb5169107fe27a6379",
+    "wireVMTools/diagram/parameters/scope.mjs": "33ccb379ebe70def12d63e53cdcdbc1872886f09dbd5b980c5c23e205b0c345d"
+  },
+  "inputs": {
+    "tests/lineage/simulation/pairs96/packs.json": "7d76527d93cbf3a40f8074967609eeea6a4cc4d851e392068173010652aef6ea",
+    "tests/lineage/simulation/sketch127/packs.json": "d586ce490a5068bf77dce50fb659fec8860fef963e9c5b6e5020d0c8d0bce4c8",
+    "tests/lineage/simulation/sketch127/schedule.json": "c851906817202c3164a23b1f92e63ffc95b5c4407b1707ee84d62dcd2b815c57",
+    "runs/mass38/contrasts96-0/input4.json": "01079b7500e4523a27a7bc200960de1a4a228068ed82eed5cd29ef85623d90f3",
+    "runs/contrasts96-0/scene.jsonl": "f7deadbac0c9a840c4b129516d5aeec6809cf39debf3e904f47ac16010746013",
+    "runs/mass38/contrasts96-1/input4.json": "7682a1c61197efe47445069c1a58d3e598e52a789bc7319aea73b8086bceb9e0",
+    "runs/contrasts96-1/scene.jsonl": "caf8e8c2dbc32ad8693d25ea3200b889c007f94a84ab43e1164cfa4a4069d67a",
+    "runs/mass38/contrasts96-2/input4.json": "7c18ccd447c2cd9b54f980bfa52452018c59c64b65df08327f504b4c2cbe701d",
+    "runs/contrasts96-2/scene.jsonl": "60fef5982e99ceb7ef2a750f6eb3c6996831db152a0d4525a294eceb978200c0",
+    "runs/mass38/contrasts96-3/input4.json": "12f1c23cc4f4148dee8cff1c2da510d6dab6338eb531e2a113dae9edec842126",
+    "runs/contrasts96-3/scene.jsonl": "dacf69159bcfbd3553e8262ec308945e7f6dc79c4edff95927f7a3def915b822",
+    "runs/mass38/contrasts96-4/input4.json": "bfcc0e43ee02f4d487205427d6b42448a3d1448ea3affde5df712c6b39d19b9e",
+    "runs/contrasts96-4/scene.jsonl": "b0eff356105c92b6a8db190a9886ed8c7328090aca2a000634177219aeca54cf"
+  },
+  "reader": {
+    "model": "23342f01014c631b3e9fc6275711ea44344f70e47f6b5e6bf7aa76facdc66f1c",
+    "bundle": "0ebcc5f74057f06b59b13b179a419dd2e52aab478b070652a4f1ce0e428cd93e"
+  },
+  "weightLoad": false,
+  "neuralPredictions": false,
+  "split": "train",
+  "currentReading": "archived input4 whole",
+  "parameterRules": {
+    "name": true,
+    "arrow": true,
+    "property": true,
+    "size": true,
+    "lookup": true
+  },
+  "condition": "input4",
+  "boundaries": false,
+  "replyReread": false,
+  "report": {
+    "retained": 182,
+    "all": 255,
+    "excludedFamilies": 72,
+    "singleton": 1,
+    "blank": 24,
+    "nonempty": 67
+  },
+  "tables": {
+    "original.edit": {
+      "verified": 90,
+      "wrongEffect": 1
+    },
+    "originalReply.edit": {
+      "same": 90,
+      "different": 1
+    },
+    "original.remark": {
+      "verified": 91
+    },
+    "originalReply.remark": {
+      "same": 91
+    },
+    "status.exact.edit": {
+      "missing": 89,
+      "found": 1,
+      "ambiguous": 1
+    },
+    "resolution.exact": {
+      "missing->missing": 178,
+      "found->found": 2,
+      "ambiguous->ambiguous": 2
+    },
+    "intervention.exact": {
+      "verified": 180,
+      "wrongEffect": 2
+    },
+    "interventionReply.exact.edit": {
+      "different": 90,
+      "same": 1
+    },
+    "status.exact.remark": {
+      "missing": 89,
+      "found": 1,
+      "ambiguous": 1
+    },
+    "interventionReply.exact.remark": {
+      "same": 91
+    },
+    "joint.exact": {
+      "missing/missing": 89,
+      "found/found": 1,
+      "ambiguous/ambiguous": 1
+    },
+    "exact": {
+      "eligible": 88,
+      "unverified": 2,
+      "nonMissingOrCorrected": 1
+    },
+    "populated": {
+      "eligible": 64,
+      "unverified": 2,
+      "nonMissingOrCorrected": 1
+    },
+    "blank": {
+      "eligible": 24
+    },
+    "status.other.edit": {
+      "missing": 80,
+      "found": 11,
+      "ambiguous": 3
+    },
+    "resolution.other": {
+      "missing->missing": 158,
+      "missing->found": 8,
+      "found->found": 14,
+      "ambiguous->ambiguous": 7,
+      "ambiguous->found": 1
+    },
+    "intervention.other": {
+      "verified": 184,
+      "wrongEffect": 4
+    },
+    "interventionReply.other.edit": {
+      "different": 83,
+      "same": 11
+    },
+    "status.other.remark": {
+      "missing": 78,
+      "found": 12,
+      "ambiguous": 4
+    },
+    "interventionReply.other.remark": {
+      "same": 94
+    },
+    "joint.control": {
+      "missing/missing": 187,
+      "found/found": 10,
+      "missing/found": 3,
+      "ambiguous/ambiguous": 4,
+      "found/missing": 1,
+      "found/ambiguous": 1
+    },
+    "status.overlap.edit": {
+      "found": 1,
+      "missing": 110,
+      "ambiguous": 1
+    },
+    "resolution.overlap": {
+      "found->found": 2,
+      "missing->missing": 220,
+      "ambiguous->ambiguous": 2
+    },
+    "intervention.overlap": {
+      "verified": 223,
+      "wrongEffect": 1
+    },
+    "interventionReply.overlap.edit": {
+      "same": 1,
+      "different": 111
+    },
+    "status.overlap.remark": {
+      "found": 1,
+      "missing": 110,
+      "ambiguous": 1
+    },
+    "interventionReply.overlap.remark": {
+      "same": 112
+    }
+  },
+  "archive": "runs/recover158/a",
+  "header": "d6d19cea3bc047c4bad57873a882e0ae5f25945048522f74e7a6d2e8feb60a78",
+  "rows": {
+    "lines": 776,
+    "raw": "14e120158cda0d9ba29b592c597c55ec14a29ac4ce3ea2a51da56dd1a7df3539",
+    "compressed": "0e1010e2e116697a9f3316374a6fabccf23a1901bfd8642b817e64db4dae6514"
+  },
+  "physical": {
+    "lines": 176,
+    "raw": "6caebaffe81347d072b5591a155e097182e03d8fff9c994423c8075ce1008560",
+    "compressed": "2f849ce2e10417cce7415956a4cffd5455dac8214811050c335075be8b9aa01c"
+  },
+  "pairs": {
+    "lines": 91,
+    "raw": "ea2b2b8df5801fe143160188071f0e634570ebd327fecd7a265d65e7438a43ed",
+    "compressed": "3027d5ad81ef1c835fe5963ae99c2197d4726ede48ba5950860f4612991d7c32"
+  }
+}
