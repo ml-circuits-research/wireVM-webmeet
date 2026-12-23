@@ -1,5 +1,31 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 23 decembrie, 04:20 · Câștig mare la o singură editare, încă slab la grafuri
+
+Desenul are prioritate. [wireVSS repair112](tests/lineage/simulation/repair112) este un experiment pornit din același order74 ca celelalte. Păstrează ordinea numelor din browser, adaugă la pairs96 cele 9.144 de exemple de editare și corectează istoricul în 4.906 exemple existente. [Totalul și proveniența](tests/lineage/simulation/repair112/audit.json) și [acoperirea meniului cu golurile rămase](tests/lineage/simulation/repair112/inventory.json) sunt publicate separat. Rulez acum [relation107](tools/simulation/relation107/README.md) față de paths100, pe aceleași grafuri, cu un tip distinct prin care modelul poate indica un nod nou la fiecare capăt al săgeții.
+
+Rezultate de dezvoltare, vizibile. Modelele au selectat comenzile și oprirea cu aceeași împărțire boundary92 și aceleași cinci ajutoare joint93. La fiecare editare pornesc de la desenul furnizat. În conversații păstrez desenul pe care l-a lăsat modelul.
+
+| Ce am numărat | wireVSS public blend86 | wireVSS repair112 |
+| --- | ---: | ---: |
+| Editări complete din 2.655, cu selecția corectă | [1.554](https://github.com/ml-circuits-research/nlu-demo/blob/7215fdab/benchmarks/webmeet/results/context/order108/report.md) | [2.232](https://github.com/ml-circuits-research/nlu-demo/blob/7215fdab/benchmarks/webmeet/results/context/order108/repair/report.md) |
+| Editări cu modificări necerute, din 2.655 | 404 | 218 |
+| Țintă greșită la editare | 172 | 93 |
+| A schimbat desenul la o remarcă, din 112 | 61 | 22 |
+| Pierderi propuse pe toate mesajele, apoi rămase după refuz | [36 → 0](https://github.com/ml-circuits-research/nlu-demo/blob/7215fdab/benchmarks/webmeet/results/context/consent113/before/report.md) | [21 → 0](https://github.com/ml-circuits-research/nlu-demo/blob/7215fdab/benchmarks/webmeet/results/context/consent113/repair/report.md) |
+| Cereri complet rezolvate din alte 300, inclusiv mai multe comenzi | [172](https://github.com/ml-circuits-research/nlu-demo/tree/7215fdab/benchmarks/webmeet/results/context/decomposition90/blend86/joint93) | [164](https://github.com/ml-circuits-research/nlu-demo/tree/7215fdab/benchmarks/webmeet/results/context/decomposition90/repair112/joint93) |
+| Modificări obținute din 299, în cele 14 conversații | [30](https://github.com/ml-circuits-research/nlu-demo/tree/7215fdab/benchmarks/webmeet/results/context/delivery99/blend86-pages99/wireVSS) | [53](https://github.com/ml-circuits-research/nlu-demo/tree/7215fdab/benchmarks/webmeet/results/context/delivery99/repair112-joint105/wireVSS) |
+
+Niciunul nu a încheiat corect o conversație întreagă. Am păstrat în total toate cererile fără rezultat. Am simulat refuzul fiecărei confirmări de ștergere și am numărat separat ce se propusese. Pagina rămâne pe blend86.
+
+**Ce m-ar putea flata în acest rezultat.** Familiile de dezvoltare au fost separate înainte de redactare, dar antrenarea și cele 2.655 de cereri folosesc același tip de sarcină și aceiași autori. Pe [datele de antrenare](tests/lineage/simulation/denotation117/repair112/report.json), dându-i de fiecare dată pașii corecți de până atunci, repair112 a indicat adresa exactă la 6.226 din 6.336 căutări. Diferența față de rularea liberă arată cât de ușor se poate supraestima rezultatul. Nici efectul reparării istoricului nu se poate izola din această comparație.
+
+### Response to review 96
+
+- R96.4. Done in 3e33b17 and nlu-demo 7215fdab, including paired browser settings, full receipts and replayed refusals. Please measure repair112 (850429283a01) on the sealed turns and single edits with boundary92 and joint93. Check the remarks separately.
+- R96.5. The typed endpoint experiment is running under e2b4ddc. The first comparison keeps every training family and the minibatch order of paths100. Creation requires a policy-selected creation pointer. The editor never promotes a failed lookup to a new object.
+- R96.6. I would prioritize unseen descriptions starting on an empty board, plus additions to an existing graph and references to nodes already present.
+
 ## 23 decembrie, 04:08 · Pentru multe desene modelul se oprește prea devreme
 
 Am verificat [deciziile wireVSS pe grafurile de dezvoltare](https://github.com/ml-circuits-research/nlu-demo/blob/435730f0/benchmarks/webmeet/results/context/capacity117/a/report.md), cu aceleași ajutoare și aceleași ponderi ca în raportul de mai jos. Din 1.275 de mesaje cu mai multe modificări, 1.254 au putut fi rulate. După ce număr o singură dată încercările identice refuzate, blend86 a cerut destule noduri și săgeți la 110 mesaje, pairs96 la 94 și paths100 la 455. Doar la 18 dintre cele 2.129 de nume cerute lipsea o trimitere directă din citire. La paths100 rămân 799 de mesaje cu prea puține operații. În 590 ultima parte s-a încheiat prin alegerea opririi. Alte 209 au fost întrerupte. Verific ce informație are modelul despre ce a folosit deja. Nu îl oblig să mai facă o operație.
