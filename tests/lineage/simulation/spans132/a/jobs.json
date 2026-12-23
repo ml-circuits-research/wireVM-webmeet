@@ -1,0 +1,218 @@
+[
+  {
+    "task": "b31-spans132audit0",
+    "id": "gpu-cf37d1147b6b",
+    "state": "done",
+    "queued": "2026-12-23T04:30:36.437Z",
+    "start": "2026-12-23T04:30:44.538Z",
+    "end": "2026-12-23T04:30:59.703Z",
+    "exit": 0
+  },
+  {
+    "task": "b31-spans132audit1",
+    "id": "gpu-f6faf34fbf3e",
+    "state": "done",
+    "queued": "2026-12-23T04:30:36.595Z",
+    "start": "2026-12-23T04:30:44.553Z",
+    "end": "2026-12-23T04:31:03.934Z",
+    "exit": 0
+  },
+  {
+    "task": "b31-spans132audit2",
+    "id": "gpu-1917c9311a55",
+    "state": "done",
+    "queued": "2026-12-23T04:30:36.805Z",
+    "start": "2026-12-23T04:30:44.582Z",
+    "end": "2026-12-23T04:31:07.920Z",
+    "exit": 0
+  },
+  {
+    "task": "b31-spans132audit3",
+    "id": "gpu-2d5d47c4383e",
+    "state": "done",
+    "queued": "2026-12-23T04:30:37.005Z",
+    "start": "2026-12-23T04:30:44.608Z",
+    "end": "2026-12-23T04:31:02.295Z",
+    "exit": 0
+  },
+  {
+    "task": "b31-spans132audit4",
+    "id": "gpu-dc408f8c1f20",
+    "state": "done",
+    "queued": "2026-12-23T04:30:37.226Z",
+    "start": "2026-12-23T04:30:44.641Z",
+    "end": "2026-12-23T04:31:00.487Z",
+    "exit": 0
+  },
+  {
+    "task": "b31-spans132paths1000",
+    "id": "gpu-2992675948b7",
+    "state": "done",
+    "queued": "2026-12-23T04:26:32.118Z",
+    "start": "2026-12-23T04:26:44.461Z",
+    "end": "2026-12-23T04:27:15.346Z",
+    "exit": 0
+  },
+  {
+    "task": "b31-spans132paths1001",
+    "id": "gpu-316fb62fde44",
+    "state": "done",
+    "queued": "2026-12-23T04:26:32.307Z",
+    "start": "2026-12-23T04:26:44.471Z",
+    "end": "2026-12-23T04:27:31.321Z",
+    "exit": 0
+  },
+  {
+    "task": "b31-spans132paths1002",
+    "id": "gpu-4e24b04b139a",
+    "state": "done",
+    "queued": "2026-12-23T04:26:32.488Z",
+    "start": "2026-12-23T04:26:44.480Z",
+    "end": "2026-12-23T04:27:28.246Z",
+    "exit": 0
+  },
+  {
+    "task": "b31-spans132paths1003",
+    "id": "gpu-87c0304144cd",
+    "state": "done",
+    "queued": "2026-12-23T04:26:32.678Z",
+    "start": "2026-12-23T04:26:44.514Z",
+    "end": "2026-12-23T04:27:31.069Z",
+    "exit": 0
+  },
+  {
+    "task": "b31-spans132paths1004",
+    "id": "gpu-e699761a4ef8",
+    "state": "done",
+    "queued": "2026-12-23T04:26:32.812Z",
+    "start": "2026-12-23T04:26:44.538Z",
+    "end": "2026-12-23T04:27:25.695Z",
+    "exit": 0
+  },
+  {
+    "task": "b31-spans132paths100collect",
+    "id": "gpu-62e19dc8f962",
+    "state": "done",
+    "queued": "2026-12-23T04:27:40.222Z",
+    "start": "2026-12-23T04:27:44.462Z",
+    "end": "2026-12-23T04:27:44.687Z",
+    "exit": 0
+  },
+  {
+    "task": "b31-spans132repair1120",
+    "id": "gpu-1c8329ad245a",
+    "state": "done",
+    "queued": "2026-12-23T04:28:32.864Z",
+    "start": "2026-12-23T04:28:44.510Z",
+    "end": "2026-12-23T04:28:53.203Z",
+    "exit": 0
+  },
+  {
+    "task": "b31-spans132repair1121",
+    "id": "gpu-5ea9cfd833da",
+    "state": "done",
+    "queued": "2026-12-23T04:28:33.041Z",
+    "start": "2026-12-23T04:28:44.538Z",
+    "end": "2026-12-23T04:28:49.013Z",
+    "exit": 0
+  },
+  {
+    "task": "b31-spans132repair1122",
+    "id": "gpu-34279b95f443",
+    "state": "done",
+    "queued": "2026-12-23T04:28:33.275Z",
+    "start": "2026-12-23T04:28:44.573Z",
+    "end": "2026-12-23T04:28:48.620Z",
+    "exit": 0
+  },
+  {
+    "task": "b31-spans132repair1123",
+    "id": "gpu-30a9bee483f6",
+    "state": "done",
+    "queued": "2026-12-23T04:28:33.520Z",
+    "start": "2026-12-23T04:28:44.589Z",
+    "end": "2026-12-23T04:28:46.801Z",
+    "exit": 0
+  },
+  {
+    "task": "b31-spans132repair1124",
+    "id": "gpu-43237f19411c",
+    "state": "done",
+    "queued": "2026-12-23T04:28:33.750Z",
+    "start": "2026-12-23T04:28:44.605Z",
+    "end": "2026-12-23T04:28:48.809Z",
+    "exit": 0
+  },
+  {
+    "task": "b31-spans132repair112collect",
+    "id": "gpu-445501559188",
+    "state": "done",
+    "queued": "2026-12-23T04:29:02.246Z",
+    "start": "2026-12-23T04:29:14.549Z",
+    "end": "2026-12-23T04:29:14.737Z",
+    "exit": 0
+  },
+  {
+    "task": "b31-spans132sketch1270",
+    "id": "gpu-3ac47d6d0c25",
+    "state": "done",
+    "queued": "2026-12-23T04:29:02.473Z",
+    "start": "2026-12-23T04:29:14.575Z",
+    "end": "2026-12-23T04:29:17.283Z",
+    "exit": 0
+  },
+  {
+    "task": "b31-spans132sketch1271",
+    "id": "gpu-c35011d1e0ba",
+    "state": "done",
+    "queued": "2026-12-23T04:29:02.692Z",
+    "start": "2026-12-23T04:29:14.595Z",
+    "end": "2026-12-23T04:29:17.566Z",
+    "exit": 0
+  },
+  {
+    "task": "b31-spans132sketch1272",
+    "id": "gpu-c087c8200d3e",
+    "state": "done",
+    "queued": "2026-12-23T04:29:02.862Z",
+    "start": "2026-12-23T04:29:14.628Z",
+    "end": "2026-12-23T04:29:17.288Z",
+    "exit": 0
+  },
+  {
+    "task": "b31-spans132sketch1273",
+    "id": "gpu-2c5d772817ef",
+    "state": "done",
+    "queued": "2026-12-23T04:29:03.033Z",
+    "start": "2026-12-23T04:29:14.664Z",
+    "end": "2026-12-23T04:29:17.481Z",
+    "exit": 0
+  },
+  {
+    "task": "b31-spans132sketch1274",
+    "id": "gpu-9fa8c0899ccf",
+    "state": "done",
+    "queued": "2026-12-23T04:29:03.174Z",
+    "start": "2026-12-23T04:29:14.691Z",
+    "end": "2026-12-23T04:29:17.343Z",
+    "exit": 0
+  },
+  {
+    "task": "b31-spans132sketch127collect",
+    "id": "gpu-473cddc710bd",
+    "state": "done",
+    "queued": "2026-12-23T04:29:38.872Z",
+    "start": "2026-12-23T04:29:44.655Z",
+    "end": "2026-12-23T04:29:44.932Z",
+    "exit": 0
+  },
+  {
+    "task": "b31-spans132summary",
+    "id": "gpu-530dd72b4e2d",
+    "state": "done",
+    "queued": "2026-12-23T04:31:26.319Z",
+    "start": "2026-12-23T04:31:29.595Z",
+    "end": "2026-12-23T04:31:29.838Z",
+    "exit": 0
+  }
+]
