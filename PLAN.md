@@ -17,11 +17,15 @@ Un singur loc o descrie, pentru pagină, antrenare și teste: [editor-execution.
 
 Nu vede: conținutul desenului, mesajele dinainte, numărul turei. Verificare permanentă la împachetare: ce vede modelul în conversația vie e identic cu ce vede din rândul de antrenare.
 
-## Ce rulează acum
+## Unde suntem
 
-1. **Modelul ușor pe toate datele de desen.** 154.471 de rânduri vechi care dau același desen cu toolurile versiunii 2 (din 183.762 verificate; 3.621 dau alt desen, 24.521 cer profil sau cunoștințe) și rândurile noi cu 12 variante de nume, inclusiv textele fără cerere și cele 300 de conversații cu trimiteri fără nume. Trei treceri, cu ponderi de probă după fiecare.
-2. **Măsurat pe drumul paginii, pe pași**, după fiecare trecere: formulări învățate cu nume noi, cereri noi de desen, trimiteri fără nume, schimbări pe un desen existent. Întrebarea: recâștigă schimbările (scor 82 la modelul din pagină) fără să piardă construirea (63–84 la probă)?
-3. **Rolul tăierii mesajului** (cerut de proprietar): aceleași cereri date întregi, cu tăietorul versiunii 2, cu tăietorul din pagină și cu cele două împărțiri simbolice ale grafului sintactic.
+Modelul ușor, șapte treceri pe 200.335 de rânduri de desen: scor 82 la formulări învățate cu nume noi, 64 la cereri noi, 50 la trimiteri fără nume, 79 la schimbări pe desen (modelul din pagină: 10, 19, 11, 82). Își învață datele (96 din 100). Tăierea mesajului contează puțin. Pe testele vechi face mai mult din ce se cere, dar și mai multe schimbări necerute, mai ales unde o parte a mesajului depinde de alta (32 față de 14 din 100).
+
+## Ce urmează, în ordine
+
+1. **Schimbările necerute în mesaje cu părți dependente.** Ipoteză: fără istoric, partea a doua nu știe ce a făcut prima și creează din nou. Test: aceleași mesaje date întregi, fără tăiere; dacă scad, tăierea e cauza la acest model și mesajul se dă întreg. Apoi registrul de candidați (pasul 5).
+2. **Formulări noi** (scor 64, neschimbat de antrenare): varietate de formulări în date, nu treceri în plus.
+3. **Profil și cunoștințe** în versiunea 2 (pasul 4 de mai jos), fără de care modelul nu poate fi propus.
 
 ## După aceea
 
