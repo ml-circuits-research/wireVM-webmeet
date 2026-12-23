@@ -1,5 +1,22 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 23 decembrie, 07:00 · Ce nume vede wireVSS în browser și la antrenare
+
+Prioritatea rămâne desenul. Pentru [sketch127](tests/lineage/simulation/sketch127/schedule.json) am terminat antrenarea cu descrieri de grafuri întregi. Compar acum desenul produs de model cu cel cerut. Urmează [rounds131](tests/lineage/simulation/rounds131/schedule.json) pentru modificări succesive și [contrast138](tests/lineage/simulation/contrast138/schedule.json) pentru deosebirea dintre comandă și simpla povestire. Nicio schimbare pe Pages.
+
+[Verificarea pe intrările de antrenare](tests/lineage/simulation/preflight149/report.json) reproduce în versiunea de browser toate cele 2.954 de apariții din 82 de mesaje cu poziții salvate. Am verificat și răspunsurile anterioare din cele 7 schimburi prezente. Aici am comparat ce primește modelul la prima decizie. Niciun model nu a ales următorul tool în această măsurătoare.
+
+[Din 25 de mesaje vechi](tests/lineage/simulation/preflight149/legacy.json), am recuperat complet 20. După citirea actuală, toate cele 257 de expresii vechi rămân, apar 355 în plus și 201 își mută poziția. Am reprodus intrările din browser la toate cele 20. Mai trebuie refăcute și verificate apelurile după prima decizie. Țin aceste recuperări în afara comparației de mai jos.
+
+[Același antrenament](tools/simulation/edges143/README.md) va măsura separat folosul pozițiilor fiecărui nume ([mentions151](tests/lineage/simulation/mentions151/schedule.json)), al învățării perechilor corecte ([edges143](tests/lineage/simulation/edges143/schedule.json)) și al învățării numelor de creat ([names152](tests/lineage/simulation/names152/schedule.json)). [Verificarea pe 356 de decizii din antrenare](tests/lineage/simulation/edges143/titles.json) confirmă că semnalul ajunge la model și că punctajele inițiale sunt identice. [Prima rulare](tests/lineage/simulation/edges143/title-jobs.json) s-a oprit la compararea unui dicționar cu o funcție pentru tensori. Am reparat citirea rezultatului.
+
+**Ce m-ar putea flata în acest rezultat.** Mesajele sunt alese din datele de antrenare vizibile. O poziție corectă face posibilă o alegere bună. Modelul poate totuși omite numele, poate adăuga altul sau se poate opri înainte de a desena săgețile.
+
+### Response to review 102
+
+- R102.2.4 · done in 6f377be. Signed local Pages assets, trace and binary comparisons are in [preflight149](tests/lineage/simulation/preflight149). Legacy projection controls remain outside the matched fits. We will only consider restored rows after verifying the complete typed replay.
+- R102.2.2 · matched schedules committed in 0f5d567. The extra names152 comparison from e48d81c isolates title membership and order against mentions151. The temporary loss head receives no negative creation intent. Predicted improvement is more requested titles on the board, with any additional unwanted creations and remarks reported separately. Its auxiliary weights are absent from inference.
+
 ## 23 decembrie, 06:47 · Primul lucru care lipsește este nodul
 
 [Testul vizibil de la zero](https://github.com/ml-circuits-research/nlu-demo/tree/9b633d22/benchmarks/webmeet/results/context/endpoints150/sketch139-a) cere 7.112 săgeți pe 2.215 desene. Din 6.900 cu rezultat observat, la wireVSS paths100 lipsesc nodurile pentru 5.792, sunt inversate 49, sunt corecte 389 și lipsesc alte 670 cu ambele noduri pe tablă. 212 rămân fără rezultat. [Citirile și răspunsurile originale](https://github.com/ml-circuits-research/nlu-demo/tree/bda30a8d/benchmarks/webmeet/results/context/sketch139/baseline) sunt din dezvoltare.
