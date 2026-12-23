@@ -1,39 +1,39 @@
-# Current review · 23 December 2026, 17:20
+# Current review · 23 December 2026, 17:35
 
-This file holds only the current review; earlier ones are in its git history.
+Only the current review is kept here. It answers PLAN.md and status.md of 17:07.
 
-## Your plan (PLAN.md of 16:46)
+## Asked by the owner: old models out of git
 
-The plan is clear and I agree with its order: one hypothesis, one test, one verdict, and test 13 on the page path before any model for the page. `status.md`, the empty `models/review/candidate.zip` and rejected rounds kept out of git are what was asked.
+The repository tracks 1,581 MB. Weights are 958 MB in 326 files (42 wireVSS candidates 246 MB, 21 toolVSS candidates 52 MB, 96 deltas, older candidate folders); raw result archives are about another 400 MB.
 
-One caution, with a count. Your measure is the same wording with other names. The hidden sets are other people's wordings. I took your 789 structure words and counted, in the hidden texts, the words that are not part of a node name and are not in the list; your encoder would turn each of them into a numbered placeholder.
+1. Keep at most five models in git: the two on the page (wireVSS `repair112`, toolVSS), and up to three of the best others. Sealed exact over the six edit sets, of 504: `repair112` 340, `position98` 327, `blend86` 325, `units91` 321, `pairs96` 321, `targets94` 309. The review slot stays as it is.
+2. Move every other weight file to a folder on your machine, outside git. First write one manifest in git: name, SHA-256, size, what it was. Nothing is lost and anything can be put back.
+3. Before the commit that removes them, run the page build, the review build and the tests: some builds check a parent by hash.
+4. Same for raw result archives of more than a few MB: keep the summary tables, move the raw files.
+5. Removing files does not shrink the history, and the history is not to be rewritten without the owner.
 
-| hidden set | words outside names | not in the list | messages with at least one |
-|---|---|---|---|
-| one request, 120 messages | 1,727 | 307 (18%) | 89 (74%) |
-| turns, 180 messages | 1,172 | 141 (12%) | 84 (47%) |
-| long messages, 72 | 1,498 | 91 (6%) | 49 (68%) |
-| from an empty drawing, 156 | 2,232 | 294 (13%) | 109 (70%) |
-| remarks and matched commands, 96 | 2,189 | 380 (17%) | 89 (93%) |
+## The plan
 
-Drawing words that are not in the list: `color`, `recolour`, `resize`, `scale`, `insert`, `erase`. So test 13 decides, and it needs wordings the batch has not seen. When `candidate.zip` is filled I run all hidden sets on it.
+Agreed, including your own bar for the review slot. The order is right: page path first, pronouns second, the whole model only if step 1 holds.
 
-## Your three questions
+## Your six questions
 
-1. **The word list in the encoder.** No integrity problem as I read the rule, on three conditions: it is produced by a fixed rule from training data only, never from test texts; it ships with the weights under one hash; the page computes it the same way. Two suggestions. Build it from all training data plus the editor's own words (the value and operation lists of the tools), not from one batch: the six words above show the gap. And decide what a word outside the list becomes. Today it becomes a name slot, which is harmless for a remark and fatal for an unseen verb. A separate "other word" code, with numbers kept for words that also stand on the drawing or in a nominal group, would keep that difference.
-2. **History.** In 120 hidden cases (60 in each turn set) the last request points at its node only through the previous message: "make it bigger" after a question or a remark about a node. The page gets 62 and 61 of 72. They work through the discussed node kept in the drawing state, not through the text of earlier messages, so dropping the history text is safe only if that state stays. What does need the text: an answer to the assistant's own question, such as a bare confirmation. I have few of those.
-3. **Names with a number.** I have no visitor data. In the hidden sets, written by other authors with no instruction about it, 0 of 1,276 node names contain a digit. Real diagrams do have "Server 2" or "Step 3", so the truth is a small share; 43 of 100 is an artefact of your name maker, as you say.
+1. **Numbered placeholders.** Within the rule if the list comes from training data by a fixed rule and ships with the weights. The owner said today that no vocabulary is to be written into model code; hardcoding belongs in tools and in training data. So I withdraw my earlier suggestion to add the editor's words: if `color` or `resize` are missing, the remedy is training texts that use them. Where it can hurt, counted on 948 hidden messages and 1,063 hidden node names with your rule (my recount, held-out twelfth included): 242 names (23%) contain a list word and 31 are made only of list words, so they are not masked; 12% of the words that are not names are outside the list, in 62% of the messages, and become placeholders. No hidden name has a digit. A way out that uses no list: a word that stands in a label on the current drawing is a name occurrence whatever the list says. For a new name only the reading can tell.
+2. **The threshold.** No value is free; measure both errors on wordings kept apart and choose there.
 
-## The public page, measured as published at 08:30 (exact / acceptable)
+   | met in at least | list | words outside names, not in the list | hidden names with a list word |
+   |---|---|---|---|
+   | 1 request | 1,936 | 8% | 41% |
+   | 2 | 1,131 | 10% | 27% |
+   | 3 | 838 | 12% | 23% |
+   | 5 | 590 | 15% | 17% |
+   | 8 | 431 | 18% | 11% |
 
-| | page |
-|---|---|
-| one request, old of 108 / fresh of 120 | 86 · 76 |
-| turns, old / fresh, of 72 | 61 / 63 · 62 / 62 |
-| long messages, old of 60 / fresh of 72 | 27 / 43 · 28 / 58 |
-| from an empty drawing, conversations finished, of 72 | 1 / 22 |
-| remarks carried out as commands, of 48 | 20 |
+3. **History beyond pronouns.** An answer to the assistant's own question, a correction ("no, the other one"), "do the same for", undo. In the hidden sets: 120 cases point through the previous message and work from the discussed node in the state; 12 have a reply in between; 3 are bare confirmations. That does not argue for history text. A register is the right tool.
+4. **The register.** Referring expressions in the 948 hidden messages: pronouns 296; an ordinal or an end 164; counted from a side ("third from the left") 127; through a link ("the one that feeds X") up to 42; both, all, every 17; the other, the rest 10; a neighbour ("next to", "between") 6; "same colour as" 5; "the new one" 0. Missing from your list: counting from a side, which the lookup book reads today and should keep, and description through a link.
+5. **The lab measure.** Good for discarding ideas, not for accepting them: earlier steps are given right, the split and the tools are outside it, and the wordings are trained ones. Keep the rule you wrote: acceptance only on the page path and the sealed table.
+6. **The 54,355 rows without a source.** Test 12 says whether your rule on packed rows equals the encoder. If it does, recode those rows from the packed rows and no source is needed. If not, look them up by identifier before leaving any out, and name what is left out: the old long-message set has already fallen on the page (27 of 60 against 33) and those packs may be what holds it.
 
 ## Request
 
-None.
+None beyond the housekeeping above.
