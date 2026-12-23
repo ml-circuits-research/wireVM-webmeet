@@ -1,0 +1,256 @@
+{
+  "version": "isolate107.v1",
+  "source": "42a5a17173ba1a44c75303c4b9d102dabdeba47d0877d51db12177c53cf2708e",
+  "trainer": "5729b6d537ebf873e7aaa504171813b16cef002cf4018faf1d1bb55692ac61d7",
+  "train": 51569,
+  "held": 12632,
+  "trainFamilies": 8340,
+  "heldFamilies": 2050,
+  "messages": 26549,
+  "heldMessages": 5267,
+  "trainPositive": 37057,
+  "heldPositive": 9000,
+  "seed": 731,
+  "epochs": 16,
+  "batch": 1024,
+  "threads": 1,
+  "reports": {
+    "linear": {
+      "hidden": 0,
+      "curve": [
+        {
+          "familyLoss": 0.40757808089256287,
+          "correct": 10626,
+          "total": 12632,
+          "missed": 903,
+          "extra": 1103
+        },
+        {
+          "familyLoss": 0.3875778913497925,
+          "correct": 10776,
+          "total": 12632,
+          "missed": 886,
+          "extra": 970
+        },
+        {
+          "familyLoss": 0.376880407333374,
+          "correct": 10845,
+          "total": 12632,
+          "missed": 895,
+          "extra": 892
+        },
+        {
+          "familyLoss": 0.3705081641674042,
+          "correct": 10871,
+          "total": 12632,
+          "missed": 817,
+          "extra": 944
+        },
+        {
+          "familyLoss": 0.3665488362312317,
+          "correct": 10888,
+          "total": 12632,
+          "missed": 834,
+          "extra": 910
+        },
+        {
+          "familyLoss": 0.364139586687088,
+          "correct": 10904,
+          "total": 12632,
+          "missed": 755,
+          "extra": 973
+        },
+        {
+          "familyLoss": 0.3612403869628906,
+          "correct": 10929,
+          "total": 12632,
+          "missed": 784,
+          "extra": 919
+        },
+        {
+          "familyLoss": 0.36041224002838135,
+          "correct": 10937,
+          "total": 12632,
+          "missed": 716,
+          "extra": 979
+        },
+        {
+          "familyLoss": 0.35756614804267883,
+          "correct": 10965,
+          "total": 12632,
+          "missed": 753,
+          "extra": 914
+        },
+        {
+          "familyLoss": 0.3576044738292694,
+          "correct": 10950,
+          "total": 12632,
+          "missed": 865,
+          "extra": 817
+        },
+        {
+          "familyLoss": 0.3560260832309723,
+          "correct": 10959,
+          "total": 12632,
+          "missed": 712,
+          "extra": 961
+        },
+        {
+          "familyLoss": 0.3549172282218933,
+          "correct": 10970,
+          "total": 12632,
+          "missed": 834,
+          "extra": 828
+        },
+        {
+          "familyLoss": 0.35347655415534973,
+          "correct": 10984,
+          "total": 12632,
+          "missed": 766,
+          "extra": 882
+        },
+        {
+          "familyLoss": 0.35414913296699524,
+          "correct": 10979,
+          "total": 12632,
+          "missed": 790,
+          "extra": 863
+        },
+        {
+          "familyLoss": 0.3524322211742401,
+          "correct": 10994,
+          "total": 12632,
+          "missed": 753,
+          "extra": 885
+        },
+        {
+          "familyLoss": 0.3519364297389984,
+          "correct": 10992,
+          "total": 12632,
+          "missed": 773,
+          "extra": 867
+        }
+      ]
+    },
+    "tanh": {
+      "hidden": 24,
+      "curve": [
+        {
+          "familyLoss": 0.3741239607334137,
+          "correct": 10847,
+          "total": 12632,
+          "missed": 846,
+          "extra": 939
+        },
+        {
+          "familyLoss": 0.3587450683116913,
+          "correct": 10929,
+          "total": 12632,
+          "missed": 706,
+          "extra": 997
+        },
+        {
+          "familyLoss": 0.35052934288978577,
+          "correct": 10950,
+          "total": 12632,
+          "missed": 622,
+          "extra": 1060
+        },
+        {
+          "familyLoss": 0.3303462266921997,
+          "correct": 11009,
+          "total": 12632,
+          "missed": 669,
+          "extra": 954
+        },
+        {
+          "familyLoss": 0.31141313910484314,
+          "correct": 11143,
+          "total": 12632,
+          "missed": 720,
+          "extra": 769
+        },
+        {
+          "familyLoss": 0.2984296679496765,
+          "correct": 11199,
+          "total": 12632,
+          "missed": 689,
+          "extra": 744
+        },
+        {
+          "familyLoss": 0.28898388147354126,
+          "correct": 11278,
+          "total": 12632,
+          "missed": 805,
+          "extra": 549
+        },
+        {
+          "familyLoss": 0.2798345983028412,
+          "correct": 11353,
+          "total": 12632,
+          "missed": 720,
+          "extra": 559
+        },
+        {
+          "familyLoss": 0.2784724831581116,
+          "correct": 11293,
+          "total": 12632,
+          "missed": 621,
+          "extra": 718
+        },
+        {
+          "familyLoss": 0.27419188618659973,
+          "correct": 11373,
+          "total": 12632,
+          "missed": 571,
+          "extra": 688
+        },
+        {
+          "familyLoss": 0.26795434951782227,
+          "correct": 11390,
+          "total": 12632,
+          "missed": 671,
+          "extra": 571
+        },
+        {
+          "familyLoss": 0.27238741517066956,
+          "correct": 11336,
+          "total": 12632,
+          "missed": 876,
+          "extra": 420
+        },
+        {
+          "familyLoss": 0.2793289124965668,
+          "correct": 11332,
+          "total": 12632,
+          "missed": 455,
+          "extra": 845
+        },
+        {
+          "familyLoss": 0.26049378514289856,
+          "correct": 11430,
+          "total": 12632,
+          "missed": 677,
+          "extra": 525
+        },
+        {
+          "familyLoss": 0.26062288880348206,
+          "correct": 11395,
+          "total": 12632,
+          "missed": 767,
+          "extra": 470
+        },
+        {
+          "familyLoss": 0.26064392924308777,
+          "correct": 11396,
+          "total": 12632,
+          "missed": 781,
+          "extra": 455
+        }
+      ]
+    }
+  },
+  "choice": "tanh",
+  "scores": "4645b75255d6e854b97bd5712595a62511a1590e163c36783052b4c33f555d99",
+  "weights": "4d05cc5cb46bf3f66a8326fc892d912e2b85f3907fd4e254dc11340bd0573a54"
+}

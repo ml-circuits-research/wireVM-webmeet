@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: unshared local values can be excluded, shared and unattached values cannot
+ok 1 - unshared local values can be excluded, shared and unattached values cannot
+  ---
+  duration_ms: 4.417292
+  type: 'test'
+  ...
+# Subtest: two positive scores, no positive or tied scores retain every candidate
+ok 2 - two positive scores, no positive or tied scores retain every candidate
+  ---
+  duration_ms: 0.90976
+  type: 'test'
+  ...
+# Subtest: scope variants differ only on the structural boundary constraint
+ok 3 - scope variants differ only on the structural boundary constraint
+  ---
+  duration_ms: 0.562704
+  type: 'test'
+  ...
+# Subtest: slot string contents and order do not identify the goal
+ok 4 - slot string contents and order do not identify the goal
+  ---
+  duration_ms: 0.688159
+  type: 'test'
+  ...
+# Subtest: crossing, open, elliptical, contracted and shared structures cannot be cut
+ok 5 - crossing, open, elliptical, contracted and shared structures cannot be cut
+  ---
+  duration_ms: 1.834783
+  type: 'test'
+  ...
+# Subtest: current literal argument mask leaves the model graph and subsequent results intact
+ok 6 - current literal argument mask leaves the model graph and subsequent results intact
+  ---
+  duration_ms: 0.517263
+  type: 'test'
+  ...
+# Subtest: world addresses, graph wires, unavailable values and active mask sentinels fail closed
+ok 7 - world addresses, graph wires, unavailable values and active mask sentinels fail closed
+  ---
+  duration_ms: 0.56528
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 119.755926

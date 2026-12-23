@@ -22,6 +22,9 @@ export async function configure(name,model,runtime){
     support93:{base:'components',support:true},
     shared93:{base:'shared'},
     joint93:{base:'boundary',lookup:true},
+    scope107:{base:'boundary',lookup:true,scope:'all'},
+    marked107:{base:'boundary',lookup:true,scope:'marked'},
+    scopeunique107:{base:'boundary',lookup:true,scope:'all',unique:'goal'},
     local107:{base:'boundary',lookup:true,unique:'local'},
     unique107:{base:'boundary',lookup:true,unique:'goal'},
     position107:{base:'boundary',lookup:true,unique:'position'},
@@ -79,6 +82,11 @@ export async function configure(name,model,runtime){
     project=b.default
   }
   if(description.lookup)runtime.host.parameterRules.lookup=true
+  if(description.scope){
+    const gate=(await import('../isolate107/project.mjs')).installScope(model,{mode:description.scope})
+    files.push(...Object.keys(gate.sources))
+    project=gate.projector
+  }
   if(description.unique){
     files.push('tools/simulation/unique107/resolve.mjs','wireVMTools/common/receipts.mjs',
       'models/common/committed-replies.mjs',
