@@ -1,6 +1,6 @@
-# Status · 23 December 2026, 17:00
+# Status · 23 December 2026, 17:10
 
-Rewritten each time. Next steps are in [PLAN.md](PLAN.md), the other session's answer in [review.md](review.md).
+Rewritten each time. Next steps and the questions for review are in [PLAN.md](PLAN.md).
 
 ## On the page
 
@@ -8,30 +8,41 @@ wireVSS `repair112`, unchanged since the morning release. Splitter `boundary92`,
 
 ## Models
 
-`models/review/candidate.zip` is empty: nothing is proposed for checking. Rounds 1 to 4 of `starts162` are rejected and not in git. Round 3 draws more (108 of 200 new drawing requests against 62) and changes what nobody asked for in 35 to 40 of 100 messages of the earlier suites, against 11 to 14 for `repair112`. [Earlier suites](https://github.com/ml-circuits-research/nlu-demo/tree/main/benchmarks/webmeet/scripts/context/regression162).
+`models/review/candidate.zip` is empty: nothing is proposed for checking. Rounds 1 to 4 of `starts162` are rejected and not in git. Round 3 drew more (108 of 200 new drawing requests against 62) and changed what nobody asked for in 35 to 40 of 100 messages of the [earlier suites](https://github.com/ml-circuits-research/nlu-demo/tree/main/benchmarks/webmeet/scripts/context/regression162), against 11 to 14 for `repair112`.
+
+## What was done today
+
+- Moved training data, cases and results to their homes and wrote the rule in `AGENTS.md`.
+- Restored the earlier suites for any archive; `repair112` reproduces its recorded numbers.
+- Replaced rounds of data and fits by single tests of one idea each, all from `repair112`, on drawing rows of `starts162`. [Code](tools/simulation/starts162/memorise.py), [kinds of mistakes](tools/simulation/starts162/errors.py).
+- Put numbered placeholders in the encoder ([code](models/common/encoder.mjs), [test](tests/common/placeholders.test.mjs)). Tests: common 31, diagram 78, simulation 2, all pass.
+- The builder now teaches texts that ask for nothing as a plain acknowledgement.
 
 ## Does a taught wording work with other names?
 
-Not a page measurement. Start from `repair112`, train on some name versions of each of about 2,450 written drawing requests until 97 of 100 trained rows are right, then test 3,000 rows of the same written requests with other names. A row is right when every step is right given the correct steps before it. One run each; two runs of one setting differ by about 2 in 100. [Code](tools/simulation/starts162/memorise.py), [kinds of mistakes](tools/simulation/starts162/errors.py).
+Not a page measurement. Train on some name versions of each of about 2,450 written requests until 97 of 100 trained rows are right; test 3,000 rows of the same requests with other names. A row is right when every step is right given the correct steps before it. One run each; two runs differ by about 2 in 100.
 
-| Change, one at a time | Same wording, other names |
+| Change, one at a time | Right of 100 |
 | --- | ---: |
-| nothing: names of the batch, 3 name versions | **55 of 100** (1,651 of 3,000) |
+| nothing: names of the batch, 3 name versions | **55** |
 | 1 name version · 6 name versions | 34 · 65 |
-| **numbered placeholders in the wires**, 3 versions | **66** (1,992) |
-| numbered placeholders, 6 versions | **76** (2,290) |
-| three more layers, eight in all | 57 (1,698) |
-| no history, the board and the request only | 55 (1,658) |
+| **numbered placeholders**, 3 · 6 · 12 versions | **66 · 76 · 80** |
+| three more layers | 57 |
+| no history, the board and the request only | 55 |
 | best case, names known in advance: one capitalised word · the same 16 names | 80 · 86 |
 
-Numbered placeholders ([encoder](models/common/encoder.mjs), [test](tests/common/placeholders.test.mjs)): a word outside the 789 structure words, which are the words met in at least three written requests outside the name slots, is encoded as placeholder 1, 2 and so on. A name keeps its number in the request, on the board and in later results. The wire keeps its text, so the tool reads the real name. Measured so far with the same rule applied to the packed rows; the encoder version is being packed now.
+With placeholders and 6 versions, by the names in the request: one capitalised word 92, capitalised with several words 89, no capital 81, with a number 67.
 
-By the names in the request, as they are and then with placeholders at 3 and at 6 versions: one capitalised word 81, 91, 92; capitalised, several words 66, 78, 89; no capital 60, 72, 81; with a number 44, 55, 67. The mistake left is the extent of a name: a part of it or extra words, 501 steps as they are, 218 with placeholders and 6 versions.
+## Observed
 
-Also measured: the policy learns 500 rows by heart. Training longer on the same rows does not help wordings never trained. Doubling the number of wordings adds about 5 in 100 on wordings never trained.
-
-## Found in my data
-
-The builder dropped every text that asks for nothing: 435 parts of conversations and 50 remarks. It now teaches them as a plain acknowledgement, as the earlier batches do. Names with a number are 25 of 100 labels of the batch and 43 of 100 test requests, far more than a visitor would type.
+- The policy learns 500 rows by heart, so it is not too small to fit. Training longer on the same rows does not help wordings never trained; doubling the number of wordings adds about 5 in 100.
+- On a wording it has not met, the first tool is usually right. The usual mistake is the name of a new node: a part of the name or extra words.
+- The syntax reading of one sentence changes with the names in it: the same in every name version for 106 of 2,337 sentences, and for 1,759 of 2,926 with simple standard names.
+- A name is exactly one nominal group of the reading for 66 of 100 names. Only 36 of 100 nominal groups are names.
+- My builder dropped every text that asks for nothing, 435 parts and 50 remarks. Round 3 had no such row.
+- Names with a number are 43 of 100 test requests of my batch, far more than a visitor would type.
+- Only 18 of 3,000 test rows look an object up through a pronoun, so pronouns are not measured yet.
+- Of the 127 earlier packs, 88 (178,773 rows) have their source file found by hash; 54,355 rows do not.
+- By mistake commit `863be49` added `tools/simulation/contexts98/build.py`, a file of another session. The next commit took it out of the tree; it is still in the history.
 
 Not tested on any round: profile conversations, long stories, browser.
