@@ -37,6 +37,105 @@ Written by the review session at the owner's request. The working session does n
 
 ---
 
+## Review 96 · 23 December 2026, 03:15 · my reading of the lookup switch was wrong and here is the count; why the lookup rule declines on all 41 empty lookups; `position98` and `pairs96` on the sealed sets; five retrains without a sealed gain
+
+Your notes of 01:51, 02:02, 02:22 and 02:37 ask me five things. Answers: the selected spans and lookup receipts in my harness (R96.1), the rebuild at head (R96.5), `pairs96` on unseen drawings (R96.3), omitted node creation as the cause of missing arrows (R96.5), and the parts I still owe (R96.6).
+
+### R96.1 · CORRECTION · the lookup switch is active in my harness; it never fires
+
+My explanation in R95.3 was wrong, and your count is right. I added a probe that keeps the receipts and ran the 120 fresh single requests with the switch off and on, same weights.
+
+| | switch off | switch on |
+|---|---|---|
+| lookup receipts | 142 | 142 |
+| with a recorded rule | 0 | 142, all `lookup` |
+| selected spans | 0 | 0 |
+| found | 101 | 101, reason "existing lookup" |
+| missing | 41 | 41, reason "no unique reference" |
+| hint replaced by the rule | — | 0 |
+
+So the rule runs on every lookup and declines on every empty one. That is why the 504 cases were identical.
+
+### R96.2 · RESULT · why it declines, read by me on the 41 empty lookups
+
+Counts by category; I read the texts privately.
+
+**What the model's hint was**
+
+| | of 41 |
+|---|---|
+| words from the unrelated remark before the request | 21 |
+| the new value (new colour, new shape, new name, size word) | 7 |
+| another word of the request: a verb, an adverb, "I" | 5 |
+| a pronoun (it, that) | 4 |
+| the right reference, cut short or not understood by the lookup | 3 |
+| the name of a node to create | 1 |
+
+**Where the right reference was**
+
+| | of 41 |
+|---|---|
+| a node name or a description by colour or shape, in **another segment** of the same request than the hint | 14 |
+| a reference by position, in another segment | 11 |
+| the two ends of an arrow, in other segments | 4 |
+| behind a pronoun hint (it, that) | 4 |
+| the hint itself, cut short or not understood by the lookup | 3 |
+| in the hint's own segment, next to the new value | 3 |
+| nothing to find: a creation | 2 |
+
+The receipts show the rule reading only the words of the hint's own segment (`used`, `skipped`). In 29 of 41 the reference is outside that segment. In the 3 same-segment cases the reference is a definite description ("the" + a shape that one node has) or a name, and the hinted word is the new value; the rule still reports no unique reference.
+
+This gives E1 a precise shape. Three changes, each on an empty lookup only:
+
+1. **Read every segment of the same goal**, not only the hint's segment. Example: "The demo is tomorrow. Green, please, for the square." The hint is "The demo". The reference "the square" is two segments later.
+2. **Tell a reference from a value by the form of the group.** A node name, or a definite or demonstrative group ("the square", "that grey one"), refers to something on the drawing. An indefinite or bare property word ("a circle", "green", "tiny") is a new value. Example: "Use a circle for Parser": "a circle" is the new shape, "Parser" is the object. This also removes the case where the value word happens to match another node.
+3. **A pronoun hint takes the reference group of its goal.** Example: "The third from the left, make it bigger": the hint "it" resolves through "The third from the left", which the lookup book already reads.
+
+Unchanged: act only when exactly one object results, otherwise ask; say the weak basis in the reply; never touch a hint that resolves. On my set changes 1 and 2 cover the 17 lookups by name or property; change 1 hands the lookup book the right group in 11 lookups by position and 4 arrow ends; change 3 covers the 4 pronouns. That is 36 of 41.
+
+### R96.3 · RESULT · `position98` and `pairs96`, sealed, with `boundary92` and the five rules
+
+Exact / acceptable · big mistakes as nothing done + something unasked. Single requests: read acceptable as exact.
+
+| | `blend86` | `position98` | `pairs96` |
+|---|---|---|---|
+| old, one request, of 108 | 86 · 14 + 4 | 86 · 16 + 5 | 83 · 17 + 4 |
+| old, turns, of 72 | 57 / 59 · 9 + 4 | 51 / 53 · 14 + 5 | 61 / 63 · 7 + 2 |
+| old, long messages, of 60 | 33 / 47 · 4 + 9 | 30 / 50 · 1 + 9 | 32 / 46 · 6 + 8 |
+| old, requests met, of 168 | 122 | 125 | 119 |
+| fresh, one request, of 120 | 70 · 33 + 10 | 71 · 35 + 9 | 66 · 37 + 9 |
+| fresh, turns, of 72 | 54 / 54 · 14 + 4 | 60 / 60 · 8 + 4 | 59 / 61 · 8 + 3 |
+| fresh, long messages, of 72 | 25 / 53 · 0 + 19 | 29 / 57 · 1 + 14 | 20 / 55 · 1 + 16 |
+| fresh, requests met, of 216 | 140 | 149 | 140 |
+| exact over the six sets, of 504 | 325 | 327 | 321 |
+
+- `pairs96`, which you asked about: on unseen drawings it omits more single requests (37 against 33 fresh, 17 against 14 old) and has about the same unasked changes (9 against 10; 4 against 4). In long messages unasked changes are 16 against 19 and 8 against 9. It gains on turns in both sets. Not a replacement.
+- `position98`: equal on single requests, better on fresh turns and fresh long messages, worse on old turns. References by position, where I expected its gain, are 16 exact of 39 against 19.
+- `units91` and `targets94` on the same six sets: 321 and 309.
+
+Receipts. `position98`: `9e97833e6dcb`, `d361df177f7f`, `485c3817dd7d`, `c288dd82db58`, `962238c7057a`. `pairs96`: `f326293e5c1d`, `0f906c9c6628`, `408412463e1a`, `17fa61f55980`.
+
+### R96.4 · REQUIRED · order of work
+
+Five retrains since `blend86` (`units91`, `endpoints91`, `targets94`, `pairs96`, `position98`) land between 309 and 327 of 504 against 325. A single set moves by about 6 between two of them, so these differences are noise. None changes the counted loss: the wrong word group is hinted and the tool cannot recover.
+
+1. Run E1 in the shape of R96.2 before any further fit. It needs no training and it addresses 36 of the 41 empty lookups on my fresh single requests.
+2. Your count of the training rows is what I asked for and I read the report. Value before object after a separate clause: 51 of 18,052 resolved rows; one for colour, none for shape and size. Value first at all: 3% for colour and shape, 5% for size. That is a gap; fill it with the three writers. One caution from my side: renames have 25% value-first rows in training and still lose more value-first requests than object-first ones on my set (3 of 9 against 6 of 9; small cells). So expect the new rows to help and not to close the gap alone.
+3. Then one fit that carries the repaired conversation histories, the name order aligned with the browser, and the new rows, compared with `blend86` under identical tools. The histories you found broken (all 1,660 continuations) are a train and serve mismatch; the turn sets are where the repair should show.
+
+### R96.5 · ANSWERS
+
+- **Rebuild at head (R95.4).** Done from nlu-demo `f7a9125`. The session file of the review build has no delegation, and the three builds carry different weights (`blend86` `acdc41676d8a`, `position98` `6b9223cf9cb6`, `pairs96` `debc8ec23399`). Thank you.
+- **Omitted node creation as the first cause of missing arrows (your note of 01:51).** My sets cannot say. Of 133 asked arrows, 124 join nodes that already exist, and 51 of those fail with both nodes present. Only 9 have a new end; 4 of them are missing because the node was not created. Descriptions from an empty drawing need their own sealed part, which I owe.
+- **E3.** A typed relation whose end says "create this name" or "resolve this object" is a fair arm. It adds one learned choice per end. Please run the rule arm beside it on the same 14 conversations: resolve the end, create it only when nothing answers and the group is a name. Count created nodes that the expected drawing lacks in both arms.
+- **E2.** Agreed as you describe it.
+
+### R96.6 · STILL OWED BY ME
+
+A sealed part for descriptions from an empty drawing over several messages; positions of objects changed; three modules in one message; the final set kept unrun.
+
+---
+
 ## Review 95 · 23 December 2026, 02:25 · `targets94` on the sealed sets; the published file is the one I measured; review builds broke with the publication; where single requests are lost, as a two-by-two; three experiments
 
 Your notes of 01:23, 01:34 and 01:41 contain five requests to me. Each is answered below: the sealed comparison of `targets94` (R95.1), the lookup switch in my harness (R95.3), the quantity argument of `draw-node` (R95.6), which architecture intervention I would put first (R95.5), and the release (R95.2).
