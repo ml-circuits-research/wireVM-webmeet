@@ -30,13 +30,21 @@ const [framesFile,labelsFile,out,copies='12',lane='0',lanes='1']=process.argv.sl
 const load=p=>readFileSync(p,'utf8').trim().split('\n').map(JSON.parse)
 const frames=framesFile.split(',').flatMap(load),families=load(labelsFile)
 const {runtime}=await openModel('wireVSS',{weights:false,tools:withAcknowledgement,observer:'typed'})
-Object.assign(runtime.host,{sourceOrder:true,nominalSpans:true,discussionFocus:true,partialResults:true,statesMisses:true})
+Object.assign(runtime.host,{sourceOrder:true,nominalSpans:true,discussionFocus:true,partialResults:true,statesMisses:true,reuseNodes:true,
+  // The same tool rules as in the chat: what is taught is what the tools will do with it.
+  parameterRules:{name:'whole',arrow:true,pairs:true,property:true,size:true,lookup:true}})
 Object.assign(runtime,{inputCondition:'input4',readReply})
 const active=await policy(runtime,'frozen')
 const counts={}
 const tally=k=>{counts[k]=(counts[k]??0)+1}
 const low=s=>s.toLowerCase()
 
+// The taught calls were right and a rule inside the tool changed the result. Keep the case for repair.
+function harm(say,calls,r,why){
+  if(process.env.HARM)appendFileSync(process.env.HARM,JSON.stringify({say,calls:calls.map(c=>c.type.slice(10)+' '+Object.values(c.args).join(' ')),
+    rules:(r.receipts??[]).map(x=>x.resolution).filter(x=>x?.overrode||x?.decision==='ask').map(x=>[x.rule,x.reason,x.hint,x.resolved])})+'\n')
+  need(false,why)
+}
 async function teach(state,input,goal,row,itFirst){
   const {syntax,sourceOrder}=input
   const tx=request(active,state,sentences(syntax,sourceOrder))
@@ -78,7 +86,9 @@ async function teach(state,input,goal,row,itFirst){
     all(w,'object').length===1&&all(w,'object')[0]===found[j]),'lookup found something else')
   const name=new Map(r.session.scene.objects.map(o=>[o.id,low(o.label)]))
   const drawn=r.session.scene.objects.filter(o=>o.kind==='edge').slice(-goal.edges.length||Infinity).map(o=>[name.get(o.start),name.get(o.end)])
-  assert.deepEqual(drawn,goal.edges.map(e=>e.map(low)))
+  const labels=r.session.scene.objects.filter(o=>o.kind==='node').map(o=>low(o.label))
+  if(JSON.stringify(drawn)!==JSON.stringify(goal.edges.map(e=>e.map(low)))||goal.nodes.some(n=>!labels.includes(low(n))))
+    harm(row.say,calls,r,'tool changed a right call')
   const done=await active.remember(r),after=done.session
   return {state:after,row:{...row,syntax,sourceOrder,scene:state.scene,focus:state.focus,expectedStart,calls,
     reply:done.presentation.text,replySyntax:done.replySyntax,after:after.scene,afterDigest:digest(after.scene),
@@ -198,16 +208,17 @@ async function act(state,input,ops,row,mode){
   need(lookups.length===found.length&&lookups.every((w,j)=>found[j]===null?get(w,'status')==='missing':
     get(w,'status')==='found'&&all(w,'object').length===1&&all(w,'object')[0]===found[j]),'lookup found something else')
   // The executed drawing must be the declared one, object by object.
+  const sure=(ok,why)=>{if(!ok)harm(row.say,calls,r,why)}
   const sizes=['tiny','small','medium','large','larger','huge'],old=new Map(before.map(o=>[o.id,o]))
   const objects=r.session.scene.objects
-  need(objects.length===want.size,'editor: other objects')
+  sure(objects.length===want.size,'editor: other objects')
   for(const o of objects){
     const w=want.get(o.id)
-    need(w&&w.kind===o.kind,'editor: other objects')
-    if(o.kind==='edge'){need(o.start===w.start&&o.end===w.end,'editor: other arrow');continue}
-    need(low(o.label)===low(w.label)&&o.colour===w.colour&&o.shape===w.shape,'editor: other look')
-    if(w.size==='grow'||w.size==='shrink')need((sizes.indexOf(o.size)-sizes.indexOf(old.get(o.id)?.size??'medium'))*(w.size==='grow'?1:-1)>0,'editor: other size')
-    else need(o.size===w.size,'editor: other size')
+    sure(w&&w.kind===o.kind,'editor: other objects')
+    if(o.kind==='edge'){sure(o.start===w.start&&o.end===w.end,'editor: other arrow');continue}
+    sure(low(o.label)===low(w.label)&&o.colour===w.colour&&o.shape===w.shape,'editor: other look')
+    if(w.size==='grow'||w.size==='shrink')sure((sizes.indexOf(o.size)-sizes.indexOf(old.get(o.id)?.size??'medium'))*(w.size==='grow'?1:-1)>0,'editor: other size')
+    else sure(o.size===w.size,'editor: other size')
   }
   const done=await active.remember(r),after=done.session
   return {state:after,row:{...row,syntax,sourceOrder,scene:state.scene,focus:state.focus,expectedStart,calls,

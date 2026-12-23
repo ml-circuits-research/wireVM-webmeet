@@ -8,12 +8,14 @@ here = Path(__file__).resolve().parent
 root = here.parents[2]
 runs, logs = root/'runs', root/'tests/lineage/simulation'
 sys.path.insert(0, str(here.parent))
-seed, passes, rate, repeat = 731, 3, .00015, 1
+# Earlier packs open with a lookup in 160,040 of 233,128 rows and with a new node in 9,133. The new rows are
+# seen three times a pass, so that drawing from nothing is not a rarity.
+seed, passes, rate, repeat = 731, 4, .00015, 3
 
 def pack(scene, folder):
     from fit31.prepare import prepare, digest
     os.environ.update(WEBMEET_ACK='1', WEBMEET_ORDERED='1', WEBMEET_NOMINAL_SPANS='1', WEBMEET_COMPOSE_KNOWLEDGE='1',
-                      WEBMEET_COMMITTED_HISTORY='1', WEBMEET_STATES_MISSES='1', NODE_OPTIONS='--import '+str(here/'hooks.mjs'))
+                      WEBMEET_COMMITTED_HISTORY='1', WEBMEET_STATES_MISSES='1', WEBMEET_CHAT_RULES='1', NODE_OPTIONS='--import '+str(here/'hooks.mjs'))
     folder.mkdir(parents=True)
     rows = sum(1 for _ in scene.open())
     (folder/'overlap.json').write_text(json.dumps(dict(accepted=digest(scene), rows=rows, excludeParents=[])))

@@ -9,6 +9,25 @@ Bypassing the selected model to solve a user request is strictly forbidden. Pres
 - A demo may script visitor messages only. Keep expected calls, state and labels outside inference. Evaluate the actual calls and resulting state. Record the selected model, whether it ran, the origin of each decision, rejections and failures. Never credit the model for work it did not select. A bypass invalidates a model evaluation and must be disclosed and removed.
 - Treat any example used for training or development as seen. Preserve historical scores with their original provenance. Keep independent evaluation data out of training and runtime.
 
+## Where data lives
+
+One home for each kind of data. The layout already exists: use it, do not invent another one. Before creating any data file, read the README of the target folder and an existing neighbour, and follow their format.
+
+| Kind | Home |
+| --- | --- |
+| Training data: authored requests, names, executed episodes, rejected rows | `sop-llm-dataset/datasets/common/simulation/batches/<batch>/` for simulated conversations, otherwise `sop-llm-dataset/datasets/<module>/` |
+| Evaluation cases and their expected results | `nlu-demo/benchmarks/webmeet/cases/`, for drawing `cases/context/<set>/` |
+| Recorded evaluation results | `nlu-demo/benchmarks/webmeet/results/`. Tables of a training run: `wireVM-webmeet/tests/lineage/simulation/<run>/` |
+| Tools, training code, released and candidate weights | `wireVM-webmeet` |
+| Syntax data and readers | `soplang-nlu` and its own dataset |
+
+- `runs/` and temporary folders hold only what can be rebuilt: packed tensors, logs, trial weights. No request, label, name list or test set may exist only there. Move it to its home and commit it before it is used for a fit or for a reported score.
+- Text goes in git as JSON Lines, compressed when large. Tensors stay outside git and are rebuilt from the text.
+- Every batch and every case set has a `README.md` (what it is, who wrote it, row counts, status) and a `manifest.json` (hash and rows of each file).
+- Training and evaluation stay in their two repositories. Never copy a case into a batch. Run `python3 wireVM-webmeet/tools/check-batch.py BATCH CASES` before a fit. A fit does not start when it fails.
+- State in the case README whether a set is independent, used for choosing candidates, or development material whose failures were read.
+- Record which batches a model was trained on. If a source cannot be traced to a home, list it as missing. Do not call the run reproducible.
+
 ## Language
 
 Write code, identifiers, comments and developer notes in English. Maintain the WebMeet documentation in English and Romanian, with English as the default. Preserve original source data, language fixtures, and dictionary entries.

@@ -19,7 +19,7 @@ Rezultat exact în desen, cu împărțirea reală din chat.
 | starts162, a treia | 102 | 18 | 253 |
 | a treia, cu regulile noi din tooluri | 108 | 23 | 253 |
 
-[Tabele și formulările de antrenare](tests/lineage/simulation/starts162). [Cod](tools/simulation/starts162).
+[Tabele](tests/lineage/simulation/starts162). [Datele de antrenare](https://github.com/ml-circuits-research/sop-llm-dataset/tree/main/datasets/common/simulation/batches/starts162). [Testele](https://github.com/ml-circuits-research/nlu-demo/tree/main/benchmarks/webmeet/cases/context/starts162). [Cod](tools/simulation/starts162).
 
 Prima rundă nu se publică. La editări pierde 23 de cereri și câștigă 10. În cel puțin 9 din cele pierdute creează un nod care există deja. Pe formulări din antrenare cu nume noi reușește 161 din 268, deci nici acestea nu sunt învățate bine.
 

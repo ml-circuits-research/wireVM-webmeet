@@ -146,6 +146,8 @@ export default {
     "four",
     "same",
     "suppose",
+    "afterwards",
+    "someone",
     "whatever",
     "mark"
   ],

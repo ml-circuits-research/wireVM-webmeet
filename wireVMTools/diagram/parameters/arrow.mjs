@@ -4,7 +4,7 @@ import book from './book.mjs'
 import {field,note,objectMentions,occurrences,question} from './scope.mjs'
 import {pairDirection} from './direction.mjs'
 
-export function arrowParameters(scene,a,context){
+export function arrowParameters(scene,a,context,foreign){
   const {parts,notes,references}=context
   const duplicate=a.from===a.to
   const found=[...new Set(references.map(x=>x.id).filter(id=>
@@ -72,7 +72,10 @@ export function arrowParameters(scene,a,context){
   const local=parts.filter(inScope)
   const relevant=evidence.filter(e=>inScope(e.marker))
   if(!relevant.length)relevant.push(...dependency.filter(e=>inScope(e.marker)))
-  const free=relevant.filter(e=>!taken.has(e.marker.index))
+  // A marker that already joins two other nodes says nothing about this pair.
+  const elsewhere=foreign?new Set(foreign.filter(p=>!pair.includes(p.from)||!pair.includes(p.to))
+    .flatMap(p=>p.markers.map(m=>m.index))):undefined
+  const free=relevant.filter(e=>!taken.has(e.marker.index)&&!elsewhere?.has(e.marker.index))
   const markers=[...new Set(free.map(e=>e.marker))]
   const scope={parts:local,segment,subject:anchors.flatMap(t=>t.span),guessed:!segment}
   const refuse=reason=>question(note('arrow',a,scope,'ask',undefined,markers,reason),

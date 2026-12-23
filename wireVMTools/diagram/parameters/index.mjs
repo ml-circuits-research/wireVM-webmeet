@@ -1,7 +1,7 @@
 // Tool-local parameter resolution. The operation and its typed subject have
 // already passed the current menu and object checks in the virtual machine.
 import {arrowParameters} from './arrow.mjs'
-import {statedArrow} from './pairs.mjs'
+import {statedArrow,statedPairs} from './pairs.mjs'
 import {completeLabel} from './label.mjs'
 import {wholeName} from './whole-name.mjs'
 import {nameParameters} from './name.mjs'
@@ -21,7 +21,7 @@ export function parameters(c,scene,op,a,context){
       context.notes.push({...stated,consumed:[]})
       a={...a,...stated.resolved}
     }
-    const result=arrowParameters(scene,a,context)
+    const result=arrowParameters(scene,a,context,rules.pairs&&statedPairs(context.parts,scene))
     context.notes.push(result)
     return {...a,...result.resolved}
   }

@@ -26,6 +26,8 @@ const {runtime} = await openModel('wireVSS',{weights:false,tools:process.env.WEB
 if(process.env.RELABEL54)runtime.host.valueProjection='nominal-v1'
 if(process.env.WEBMEET_NOMINAL_SPANS==='1')runtime.host.nominalSpans=true
 if(process.env.WEBMEET_STATES_MISSES==='1')runtime.host.statesMisses=true
+if(process.env.WEBMEET_CHAT_RULES==='1')Object.assign(runtime.host,{reuseNodes:true,
+  parameterRules:{name:'whole',arrow:true,pairs:true,property:true,size:true,lookup:true}})
 const ordered=process.env.WEBMEET_ORDERED==='1'
 const endpoints=process.env.WEBMEET_ENDPOINTS==='1'
 if(endpoints){

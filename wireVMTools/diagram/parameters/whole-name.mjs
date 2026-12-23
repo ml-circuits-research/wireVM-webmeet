@@ -8,7 +8,9 @@ import {completeLabel} from './label.mjs'
 const outer=new Set([...book.nameBoundary,...book.listJoin,...book.nameLead,...book.nameOrder])
 const title=p=>/^[\p{Lu}\p{N}]/u.test(p.value)
 const spoken=p=>p&&!p.symbol&&!p.roles.some(r=>['verb','auxiliary','marker','discourse','conjunction'].includes(r))
-const edge=p=>spoken(p)&&!outer.has(p.key)
+// Verbs of connection that the reader sometimes attaches to the name before them.
+const linking=new Set([book.endDependency,book.endSubject,book.directSubject].flatMap(t=>Object.keys(t??{})))
+const edge=p=>spoken(p)&&!outer.has(p.key)&&!(linking.has(p.key)&&p.value===p.key)
 
 export function wholeName(c,scene,a,context){
   const hint=a.name??a.value
@@ -62,17 +64,18 @@ export function wholeName(c,scene,a,context){
     if(r)return r
   }
   if(spans.length){
+    const first=p=>!all[p.index-1]||p.sentence!==all[p.index-1].sentence
     const starts=p=>!all[p.index-1]||p.sentence!==all[p.index-1].sentence||p.boundary
     // What the drawing itself can say about a node, such as its kind, colour or shape, is not its name.
     const generic=p=>(p.value===p.key||starts(p))&&(book.nodeWord.includes(p.key)||
       Object.hasOwn(c.ink,p.key)||Object.hasOwn(c.book.shape,p.key)||Object.hasOwn(c.book.scale,p.key))
     // Function words at either end are not part of a name, unless written as one inside the sentence.
     const stray=p=>!p.literal&&(p.value===p.key||starts(p))&&
-      (outer.has(p.key)||generic(p)&&!all[p.index-1]?.symbol||p.roles.some(r=>r==='marker'||r==='auxiliary'))
+      (outer.has(p.key)||book.nodeWord.includes(p.key)&&!all[p.index-1]?.symbol&&(p.value===p.key||first(p))||p.roles.some(r=>r==='marker'||r==='auxiliary'))
     let [i,j]=[spans[0][0].index,spans[0].at(-1).index]
     const [a0,b0]=[i,j]
     while(i<j&&stray(all[i]))i++
-    while(i<j&&stray(all[j]))j--
+    while(i<j&&stray(all[j])&&book.nameBoundary.includes(all[j].key))j--
     const cut=i!==a0||j!==b0
     // Then the rest of the one nominal that the syntax reader gave these words.
     const joined=(p,q)=>near(p,q)&&p.wires.some((w,k)=>p.types[k]==='syntax.nominal'&&q.wires.includes(w))
@@ -80,9 +83,10 @@ export function wholeName(c,scene,a,context){
     const follows=(p,q)=>!(title(p)&&!title(q))&&!/^\d+$/.test(p.value)
     if(edge(all[i])&&edge(all[j])){
       while(i&&joined(all[i-1],all[i])&&edge(all[i-1])&&!generic(all[i-1]))i--
-      while(all[j+1]&&joined(all[j],all[j+1])&&edge(all[j+1])&&follows(all[j],all[j+1]))j++
+      while(all[j+1]&&joined(all[j],all[j+1])&&edge(all[j+1])&&follows(all[j],all[j+1])&&
+        (spans[0].length===1||/^\d+$/.test(all[j+1].value)))j++
     }
-    if(cut||i!==a0||j!==b0){
+    if((cut||i!==a0||j!==b0)&&j-i<5){
       const r=accept(all.slice(i,j+1),cut?'without the function word at its end':'the whole nominal')
       if(r)return r
     }
