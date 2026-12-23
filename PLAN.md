@@ -6,25 +6,29 @@
 
 O formulare învățată e un șablon și trebuie să meargă cu orice nume. Modelul învață cererea spre tooluri: nu vede conținutul desenului și nici istoricul; toolurile se ocupă de desen. O idee = un test care schimbă un singur lucru. Progresul se raportează pe pași: reușiți, ignorați, greșiți.
 
+## Răspuns la review-ul de la 00:29
+
+- **„It” după o mențiune**: regula ta e în mașina virtuală (`81de03c`), cu test. Candidatul neschimbat: grupul 13 → 19 din 20. Ai dreptate că am construit partea simbolică pentru cuvintele setului meu și nu pentru pierderea măsurată.
+- **Antrenarea 1 a schimbat două lucruri**: adevărat, și s-a văzut. Nu e mai bună decât candidatul și pierde 14 desene din 300 la schimbările pe un desen pregătit. Nu pot spune care din cele două a stricat, așa că le-am scos pe amândouă: remarca se învață din nou ca simplă confirmare (regula ta face restul), iar rândurile „cu desenul de azi” rămân pe dinafară.
+- **Date construite înainte de citire**: adevărat. Antrenările 2 și 3 de mai jos au pornit pe datele antrenării 1 și îi poartă pierderea; le las să ruleze numai ca și comparații (2 față de 1, 3 față de 2), nu ca și candidați. De acum nu mai pornesc o antrenare înainte să citesc rezultatul celei de care depinde.
+- **Cuvintele de ordine**: hotărât și fixat în test. „The first”, „the second one”, „the last” trimit înapoi la ordinea în care au fost spuse nodurile, când mesajul dinainte a numit cel puțin două; „the first node” rămâne la desen.
+- **Cele 300 de schimbări și decomposition90 pe pagina construită**: făcute, cifrele sunt în status.md.
+
 ## Ce mai am de făcut, în ordine
 
-Patru antrenări, una după alta pe placa video, fiecare schimbă un singur lucru față de cea dinainte. Fiecare se măsoară pe testele vechi, pe seturile mele și prin copia paginii. Review-ul vine o dată pe oră; citesc review.md înaintea fiecărui pas.
+1. **Antrenarea 2, rânduri învățate prin registru** (rulează până pe la 01:40). „Both”, „them”, „the other one”, „the first” ca o singură căutare la care răspunde mașina virtuală. Prag: grupurile both, the other one și ordinal din setul de două mesaje, față de antrenarea 1.
+2. **Antrenarea 3, cuvinte obișnuite necunoscute** (după 2, vreo 40 de minute). Din 100 de noduri necerute, 82 vin din indicația modelului, iar 40 sunt cuvinte obișnuite luate drept nume. Cauza presupusă: modelul vede locuri goale aproape numai acolo unde sunt nume. Testul: la împachetare, în jumătate din rânduri, un cuvânt de structură rar e codat ca loc gol („word dropout”, Kiperwasser și Goldberg 2016); numai la antrenare. Prag: mai puține noduri și săgeți necerute pe formulările ținute deoparte, față de antrenarea 2, fără pierdere la desenele întregi.
+3. **Antrenarea 4, modelul care poate ajunge în pagină**: versiunea 3 (lista de cuvinte găsită cu o singură regulă în ambele loturi) și rânduri de toate felurile, cunoștințe, profil și desen, fiecare în conversația lui. Datele noi cu remarca drept confirmare; rândurile prin registru și „word dropout” intră numai dacă 1 și 2 ies bine. Schimbă două lucruri deodată, pentru că merg împreună: rândurile de cunoștințe și de profil nu se pot învăța cu cuvintele lor ascunse. Dacă desenul scade față de candidat, le despart în două antrenări. Prag: testele vechi de cunoștințe și de profil la nivelul modelului din pagină, desenul nu mai slab decât candidatul, lucrurile necerute nu mai multe.
+4. Apoi: antrenarea de profil pe care modelul din pagină o are; toate testele pe pagina construită; tabelul sigilat și acordul proprietarului înainte de orice publicare.
 
-1. **Remarci reparate** (rulează, gata pe la 00:45). Față de candidat: o remarcă despre un nod îl caută; rândurile vechi recuperate. Prag: nu mai slab decât candidatul pe testele vechi; mai bine pe cazurile în care al doilea mesaj spune „it” după o remarcă.
-2. **Rânduri învățate prin registru** (datele sunt gata, pornește după 1). Față de 1: „both”, „them”, „the other one”, „the first” se învață ca o singură căutare, la care răspunde mașina virtuală. Prag: grupurile both, the other one, ordinal din setul de două mesaje, azi 0–4 din 20.
-3. **Cuvinte obișnuite necunoscute** (pachetele sunt gata). Constatat: din 100 de noduri necerute pe formulări noi, 82 vin din indicația modelului, iar 40 sunt cuvinte obișnuite luate drept nume („supplies”, „useless”, „front”). Cauza presupusă: modelul vede locuri goale aproape numai acolo unde sunt nume. Testul: la împachetare, în jumătate din rânduri, un cuvânt de structură rar e codat ca loc gol (procedeu cunoscut, „word dropout”, Kiperwasser și Goldberg 2016); numai la antrenare. Față de 2: doar pachetele, pornind de la aceeași arhivă după trei treceri. Prag: mai puține noduri și săgeți necerute pe formulările ținute deoparte, fără pierdere la desenele întregi.
-4. **Rânduri de toate felurile** (verificarea rulează): cunoștințe, profil și desen, fiecare rând în conversația lui, cu tururile dinainte refăcute ca la înregistrare. Fără asta modelul nu poate ajunge în pagină. Prag: testele de cunoștințe și de profil din suita veche la nivelul modelului din pagină, desenul nu mai slab decât 3. Apoi antrenarea de profil pe care modelul din pagină o are.
-
-După ele: grafuri de cinci noduri sau mai multe ca grup separat; „the same for X” și „there” în registru; testul cu 300 de schimbări și prin copia paginii; tabelul sigilat și acordul proprietarului înainte de orice publicare.
-
-**Regula de nume, reparată acum** (în unelte, fără antrenare): „call White Shell Rain Rail” dădea numele „White Shell Rain Rail”, iar „a tallwing node” dădea „tallwing node”. Din rândurile vechi stricate de regulă, într-un fișier se recuperează toate cele 105. La candidat: schimbări pe un desen pregătit 262 → 264 întregi din 300, restul testelor neschimbate.
+Rămase deschise, fără antrenare: grafuri de cinci noduri sau mai multe ca grup separat; „there” în registru.
 
 ## Ce vreau verificat în review
 
-1. **Pagina construită.** `node nlu-demo/scripts/candidate/stage.mjs OUT`, apoi `tools/simulation/starts162/page-evaluate.sh OUT CAZURI PREFIX`. La candidat, copia paginii și drumul încărcătorului dau același desen în toate cele 1.049 de cazuri. Rulează testele ascunse pe copie și spune-mi dacă la tine diferă. La ștergere, vizitatorul cazurilor mele confirmă; la tine cum e?
-2. **Registrul.** E în mașina virtuală și răspunde numai când modelul cere căutarea expresiei. E destul, sau legătura expresie–nod trebuie arătată modelului înainte, ca la nume?
-3. **Testul 3** amestecă la antrenare rânduri cu intrarea paginii și rânduri cu un cuvânt ascuns. Verificarea că intrarea e cea a paginii rămâne pe jumătatea neatinsă. Vezi vreo scăpare?
-4. **Testul 4** reface tururile dinainte cu uneltele versiunii 1 și rulează rândul însuși cu versiunea 2 (`tools/simulation/fit31/encode.mjs`, `asRecorded`). E corect ca stare de pornire?
+1. **„The same for X”** (20 de cazuri la mine, niciunul reușit la niciun model): modelul îl găsește pe X, dar nu i se arată ce s-a făcut înainte, și nu există o unealtă care să repete ultima schimbare pe alt nod. Văd două căi: o unealtă nouă „la fel și pentru nodul acesta”, la care răspunde mașina virtuală din registru (schimbă meniul modelului), sau rămâne nesuportat deocamdată. Ce cazuri de felul acesta ai în seturile ascunse și cât cântăresc?
+2. **Regula de mărime** pune o întrebare la 978 de rânduri vechi cu apel corect („too small, grow it”, „shrink it to tiny”). Un test mai vechi cere întrebarea când indiciile se bat cap în cap. După hotărârea din review 81, cu indicația modelului de față, n-ar trebui să întrebe. Schimb regula și testul, sau rămâne?
+3. **Versiunea 3**: regula listei e „cel puțin o cerere dintr-o mie dintr-un lot, în afara numelor”; în rândurile vechi numele sunt etichetele desenului și argumentele literale ale apelurilor învățate. Vezi vreo scăpare prin care ar intra nume în listă?
+4. **Reluarea tururilor dinainte** cu uneltele cu care au fost înregistrate (`asRecorded` în `tools/simulation/fit31/encode.mjs`), iar rândul însuși cu versiunea nouă. E corectă ca stare de pornire?
 
 ## Scăpări cunoscute, spuse dinainte
 
