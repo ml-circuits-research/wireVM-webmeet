@@ -1,0 +1,70 @@
+TAP version 13
+# Subtest: the added class keeps the complete old domain, width, constants and all literal addresses
+ok 1 - the added class keeps the complete old domain, width, constants and all literal addresses
+  ---
+  duration_ms: 5.343752
+  type: 'test'
+  ...
+# Subtest: the very same source can name a node 5, add five nodes, or remain untouched
+ok 2 - the very same source can name a node 5, add five nodes, or remain untouched
+  ---
+  duration_ms: 2.58938
+  type: 'test'
+  ...
+# Subtest: all matching cardinals stay selectable and labels containing numbers stay literal
+ok 3 - all matching cardinals stay selectable and labels containing numbers stay literal
+  ---
+  duration_ms: 1.842931
+  type: 'test'
+  ...
+# Subtest: typed current vm.num is used directly, fractions, ordinals and stale pointers are rejected
+ok 4 - typed current vm.num is used directly, fractions, ordinals and stale pointers are rejected
+  ---
+  duration_ms: 1.059281
+  type: 'test'
+  ...
+# Subtest: unsupported cardinal interpretations never select a default quantity
+ok 5 - unsupported cardinal interpretations never select a default quantity
+  ---
+  duration_ms: 0.498464
+  type: 'test'
+  ...
+# Subtest: the effect matches repeated shape primitives on a nonempty board, including current layout and collisions
+ok 6 - the effect matches repeated shape primitives on a nonempty board, including current layout and collisions
+  ---
+  duration_ms: 1.340611
+  type: 'test'
+  ...
+# Subtest: a capacity failure cannot truncate the number or leave partial results
+ok 7 - a capacity failure cannot truncate the number or leave partial results
+  ---
+  duration_ms: 1.287666
+  type: 'test'
+  ...
+# Subtest: the authorized contract is opt-in and class IDs agree with the training codec
+ok 8 - the authorized contract is opt-in and class IDs agree with the training codec
+  ---
+  duration_ms: 4.484695
+  type: 'test'
+  ...
+# Subtest: every option, role, feature, vector and address agrees with linked JS batch encoding
+ok 9 - every option, role, feature, vector and address agrees with linked JS batch encoding
+  ---
+  duration_ms: 53.47567
+  type: 'test'
+  ...
+# Subtest: a counted call publishes exactly once and the same literal remains a name
+ok 10 - a counted call publishes exactly once and the same literal remains a name
+  ---
+  duration_ms: 22.401028
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 546.104799

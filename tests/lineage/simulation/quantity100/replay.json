@@ -1,0 +1,211 @@
+{
+  "checks": {
+    "runtime": "073c67869678346144c9e1ffd9c20e2dd921b75c5f49db03ff95c4bf6a8d3f90",
+    "grammar": "df4e1f2d50d18a39a002a50732c36d3e234e2ab7c876aad14344afb99b8bffdb",
+    "world": "ea678e164e4911f35f113565d57bc490a40848cd448767c8f2755f12d2c0805e",
+    "facts": "1226fa169f1f270e2ecd354ca1f897c39109a7c4fee6266d23233c409668615c",
+    "previous": "3d28ebd6e653fa402a98ebd0df70f3391049d240884c293cdcb724beb066e043",
+    "version": "quantity100.current-cardinal.v1",
+    "labels": "01b51e588c6ce265b6466938ddb8fceb4574f66280ee334418795cabc20d57b6",
+    "traces": "8b9c403046c3f9977b5b1cf9d43646271aae00655e87702533f02ec78488322c",
+    "reader": "23342f01014c631b3e9fc6275711ea44344f70e47f6b5e6bf7aa76facdc66f1c"
+  },
+  "sessions": 72,
+  "rows": 108,
+  "oldCalls": 545,
+  "cardinalFacts": 103,
+  "proofs": {
+    "word": 67,
+    "digit": 34
+  },
+  "assignments": {
+    "word": 49,
+    "absent": 12,
+    "digit": 27,
+    "multipleEqual": 3,
+    "onlyTotal": 17
+  },
+  "byTurn": [
+    {
+      "word": 38,
+      "absent": 8,
+      "digit": 23,
+      "multipleEqual": 3
+    },
+    {
+      "word": 11,
+      "onlyTotal": 17,
+      "digit": 4,
+      "absent": 4
+    }
+  ],
+  "replay": {
+    "rows": 76,
+    "oldSteps": 476,
+    "newSteps": 152,
+    "oldCalls": 400,
+    "views": 400
+  },
+  "controls": [
+    {
+      "id": "count-data-002",
+      "turn": 0,
+      "tag": "absent"
+    },
+    {
+      "id": "count-data-006",
+      "turn": 0,
+      "tag": "multipleEqual"
+    },
+    {
+      "id": "count-data-009",
+      "turn": 0,
+      "tag": "absent"
+    },
+    {
+      "id": "count-data-022",
+      "turn": 0,
+      "tag": "absent"
+    },
+    {
+      "id": "count-data-029",
+      "turn": 0,
+      "tag": "multipleEqual"
+    },
+    {
+      "id": "count-transfer-002",
+      "turn": 1,
+      "tag": "onlyTotal"
+    },
+    {
+      "id": "count-transfer-004",
+      "turn": 1,
+      "tag": "absent"
+    },
+    {
+      "id": "count-transfer-005",
+      "turn": 0,
+      "tag": "absent"
+    },
+    {
+      "id": "count-transfer-005",
+      "turn": 1,
+      "tag": "onlyTotal"
+    },
+    {
+      "id": "count-transfer-006",
+      "turn": 0,
+      "tag": "absent"
+    },
+    {
+      "id": "count-transfer-006",
+      "turn": 1,
+      "tag": "absent"
+    },
+    {
+      "id": "count-transfer-008",
+      "turn": 1,
+      "tag": "onlyTotal"
+    },
+    {
+      "id": "count-transfer-009",
+      "turn": 1,
+      "tag": "onlyTotal"
+    },
+    {
+      "id": "count-transfer-010",
+      "turn": 1,
+      "tag": "absent"
+    },
+    {
+      "id": "count-transfer-011",
+      "turn": 0,
+      "tag": "multipleEqual"
+    },
+    {
+      "id": "count-transfer-012",
+      "turn": 1,
+      "tag": "onlyTotal"
+    },
+    {
+      "id": "count-transfer-013",
+      "turn": 0,
+      "tag": "absent"
+    },
+    {
+      "id": "count-transfer-014",
+      "turn": 1,
+      "tag": "onlyTotal"
+    },
+    {
+      "id": "count-transfer-015",
+      "turn": 1,
+      "tag": "onlyTotal"
+    },
+    {
+      "id": "count-transfer-018",
+      "turn": 1,
+      "tag": "onlyTotal"
+    },
+    {
+      "id": "count-transfer-019",
+      "turn": 1,
+      "tag": "onlyTotal"
+    },
+    {
+      "id": "count-transfer-021",
+      "turn": 1,
+      "tag": "onlyTotal"
+    },
+    {
+      "id": "count-transfer-023",
+      "turn": 0,
+      "tag": "absent"
+    },
+    {
+      "id": "count-transfer-024",
+      "turn": 1,
+      "tag": "onlyTotal"
+    },
+    {
+      "id": "count-transfer-025",
+      "turn": 1,
+      "tag": "onlyTotal"
+    },
+    {
+      "id": "count-transfer-027",
+      "turn": 0,
+      "tag": "absent"
+    },
+    {
+      "id": "count-transfer-027",
+      "turn": 1,
+      "tag": "onlyTotal"
+    },
+    {
+      "id": "count-transfer-030",
+      "turn": 1,
+      "tag": "onlyTotal"
+    },
+    {
+      "id": "count-transfer-031",
+      "turn": 1,
+      "tag": "onlyTotal"
+    },
+    {
+      "id": "count-transfer-033",
+      "turn": 1,
+      "tag": "absent"
+    },
+    {
+      "id": "count-transfer-034",
+      "turn": 1,
+      "tag": "onlyTotal"
+    },
+    {
+      "id": "count-transfer-035",
+      "turn": 1,
+      "tag": "onlyTotal"
+    }
+  ]
+}

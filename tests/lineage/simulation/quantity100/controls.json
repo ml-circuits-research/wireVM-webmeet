@@ -1,0 +1,27 @@
+{
+  "overlay": "437532734682a0142cf107b2fb13f63e31cf3ed8391358424e640451c4da1256",
+  "role": 2768582060,
+  "inheritedRoles": 382,
+  "trainingRoles": 499,
+  "unknownRoleCodes": 117,
+  "unknownDictionaryEdges": 459215,
+  "addedRoleIndex": 383,
+  "totalRows": 223984,
+  "choiceRows": {
+    "offered": 42310,
+    "multi": 9825,
+    "digit": 9127,
+    "word": 34748
+  },
+  "names": {
+    "node/all": 22955,
+    "group/all": 724,
+    "rename/all": 37988,
+    "node/withNumber": 5324,
+    "node/otherLiteral": 5324,
+    "rename/withNumber": 5959,
+    "rename/otherLiteral": 5959,
+    "group/withNumber": 130,
+    "group/otherLiteral": 130
+  }
+}

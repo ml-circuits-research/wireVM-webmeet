@@ -1,0 +1,262 @@
+{
+  "overlay": "437532734682a0142cf107b2fb13f63e31cf3ed8391358424e640451c4da1256",
+  "parent": "8220e1b6ab3a43d53ee602a001b4609b36d30a99a1806f6cdaef1dc7b6671048",
+  "inheritedRoles": 382,
+  "defaults": 117,
+  "unresolved": 0,
+  "dictionaryEdges": 459215,
+  "catalogDictionaryEdges": 0,
+  "requests": 223984,
+  "affectedInputs": 186036,
+  "families": {
+    "draw.layout.order": {
+      "indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "dictionaryEdges": 448265,
+      "catalogDictionaryEdges": 0,
+      "wireLinks": 1630199,
+      "inputLinks": 1630199,
+      "inputRows": 185137,
+      "withDrawOperation": 172454,
+      "withDrawFind": 162993
+    },
+    "draw.result.object": {
+      "indices": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "dictionaryEdges": 6853,
+      "catalogDictionaryEdges": 0,
+      "wireLinks": 11441,
+      "inputLinks": 0,
+      "inputRows": 0,
+      "withDrawOperation": 0,
+      "withDrawFind": 0
+    },
+    "draw.outcome.object": {
+      "indices": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "dictionaryEdges": 1483,
+      "catalogDictionaryEdges": 0,
+      "wireLinks": 1650,
+      "inputLinks": 0,
+      "inputRows": 0,
+      "withDrawOperation": 0,
+      "withDrawFind": 0
+    },
+    "knowledge.answer.proof": {
+      "indices": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31
+      ],
+      "dictionaryEdges": 1016,
+      "catalogDictionaryEdges": 0,
+      "wireLinks": 254,
+      "inputLinks": 0,
+      "inputRows": 0,
+      "withDrawOperation": 0,
+      "withDrawFind": 0
+    },
+    "draw.selection.member": {
+      "indices": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "dictionaryEdges": 1014,
+      "catalogDictionaryEdges": 0,
+      "wireLinks": 968,
+      "inputLinks": 0,
+      "inputRows": 0,
+      "withDrawOperation": 0,
+      "withDrawFind": 0
+    },
+    "draw.pending.candidate": {
+      "indices": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "dictionaryEdges": 469,
+      "catalogDictionaryEdges": 0,
+      "wireLinks": 1650,
+      "inputLinks": 0,
+      "inputRows": 0,
+      "withDrawOperation": 0,
+      "withDrawFind": 0
+    },
+    "draw.view.member": {
+      "indices": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "dictionaryEdges": 59,
+      "catalogDictionaryEdges": 0,
+      "wireLinks": 55,
+      "inputLinks": 0,
+      "inputRows": 0,
+      "withDrawOperation": 0,
+      "withDrawFind": 0
+    },
+    "vm.evidence.source": {
+      "indices": [
+        13,
+        14,
+        15,
+        16
+      ],
+      "dictionaryEdges": 33,
+      "catalogDictionaryEdges": 0,
+      "wireLinks": 71,
+      "inputLinks": 71,
+      "inputRows": 10,
+      "withDrawOperation": 10,
+      "withDrawFind": 9
+    },
+    "profile.retraction.observation": {
+      "indices": [
+        0
+      ],
+      "dictionaryEdges": 13,
+      "catalogDictionaryEdges": 0,
+      "wireLinks": 1375,
+      "inputLinks": 930,
+      "inputRows": 898,
+      "withDrawOperation": 445,
+      "withDrawFind": 8
+    },
+    "tool.profile-retract.observation": {
+      "indices": [
+        0
+      ],
+      "dictionaryEdges": 4,
+      "catalogDictionaryEdges": 0,
+      "wireLinks": 445,
+      "inputLinks": 0,
+      "inputRows": 0,
+      "withDrawOperation": 0,
+      "withDrawFind": 0
+    },
+    "syntax.coordination.conjunct": {
+      "indices": [
+        7,
+        8
+      ],
+      "dictionaryEdges": 4,
+      "catalogDictionaryEdges": 0,
+      "wireLinks": 4,
+      "inputLinks": 4,
+      "inputRows": 3,
+      "withDrawOperation": 3,
+      "withDrawFind": 0
+    },
+    "syntax.clause.complement": {
+      "indices": [
+        5,
+        6
+      ],
+      "dictionaryEdges": 2,
+      "catalogDictionaryEdges": 0,
+      "wireLinks": 2,
+      "inputLinks": 2,
+      "inputRows": 1,
+      "withDrawOperation": 1,
+      "withDrawFind": 1
+    }
+  }
+}

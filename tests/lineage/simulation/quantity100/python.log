@@ -1,0 +1,8 @@
+test_actual_pack_reaches_the_new_role_only_through_current_options (__main__.Adapter.test_actual_pack_reaches_the_new_role_only_through_current_options) ... ok
+test_frozen_parent_and_shape (__main__.Adapter.test_frozen_parent_and_shape) ... ok
+test_frozen_score_compatibility_is_explicit (__main__.Adapter.test_frozen_score_compatibility_is_explicit) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.313s
+
+OK
