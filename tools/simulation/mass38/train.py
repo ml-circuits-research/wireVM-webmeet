@@ -272,7 +272,7 @@ def main(mode,stage,extra):
     grouping={}
     if quantity:
         grouping={key:quantity.lengths(key) for key in quantity.original}
-    if stage in ('reading77','segments81','intents85','opening86','endpoints91','targets94','long102'):
+    if stage in ('reading77','segments81','intents85','opening86','endpoints91','targets94','long102','repair112','graphs112'):
         for key,r in specs['refreshed'].items():
             with np.load(base/r['original']/'input4.npz') as old:
                 grouping[key]=old['lens']
@@ -339,6 +339,8 @@ def main(mode,stage,extra):
         schedule.append(f.sha([(k,ids.tolist()) for k,ids in plan]))
         if modifier:
             assert schedule[-1]==modifier['epochs'][epoch]
+        if stage in ('repair112','graphs112'):
+            assert schedule[-1]==specs['history']['epochs'][epoch]
         if stage=='long102':
             matched=f.read(output/'wireVSS-mass38-pairs96-731.json')
             assert schedule[-1]==matched['params']['joint']['schedule'][epoch]

@@ -5,6 +5,12 @@
   "pins": "common/training/sources.json",
   "base": "sop-llm-dataset/datasets/common/assistant/editor-circuits-v1",
   "simulation": {
+    "repair112": {
+      "unit": "Retain each original conversation family. Inherit the rectangle108 exclusions and long102 split without moving rows.",
+      "train": "Add the 9144 verified rectangle108 requests to the long102 input corrections. A graph study may include the disjoint paths100 training rows only after recording the graph results. No replay failures replace their parents.",
+      "development": "Keep every rectangle108 development assignment and the unchanged open drawings. The matched reference schedules do not represent fitted weights unless a second training run is recorded.",
+      "sealed": "Reviewer-held prompts and all their outputs stay outside training."
+    },
     "rectangle108": {
       "unit": "A complete original drawing family, folded before writing. Share the same fold as paths100 and clauses99.",
       "train": "Rectangle108 adds intact verified edits and non-edit observations to pairs96. Stack108 adds the same messages to combined100. Each assignment has one author and one training row at most.",

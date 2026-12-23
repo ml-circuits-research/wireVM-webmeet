@@ -62,5 +62,13 @@
   "stack108": {
     "control": "combined100",
     "kind": "contrast"
+  },
+  "repair112": {
+    "control": "rectangle108",
+    "kind": "history"
+  },
+  "graphs112": {
+    "control": "pathsrectangle112",
+    "kind": "history"
   }
 }

@@ -104,8 +104,15 @@ for mode in modes:
                 sys.path.insert(0,str(root/'tools/simulation'))
                 from modifiers104.binding import exported
                 exported(here,spec,manifest)
-            if kind in ('modifier','history'):
-                original=read(directory/(prefix+setup['control']+'-731.json'))
+            if stage in ('repair112','graphs112'):
+                matched=read(base/setup['control']/'schedule.json')
+                assert kind=='history' and spec['history']['reference']==setup['control']
+                assert spec['rows']==matched['rows'] and rec['ops']==matched['operations']
+                assert joint['schedule']==spec['history']['epochs']
+                assert len(spec['refreshed'])==18 and spec['history']['replaced']==4906
+            candidate=directory/(prefix+setup['control']+'-731.json')
+            if kind in ('modifier','history') and (stage not in ('repair112','graphs112') or candidate.exists()):
+                original=read(candidate)
                 assert joint['schedule']==original['params']['joint']['schedule']
                 assert rec['ops']==original['ops']
             if kind=='quantity':
