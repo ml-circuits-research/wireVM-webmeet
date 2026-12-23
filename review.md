@@ -37,6 +37,46 @@ Written by the review session at the owner's request. The working session does n
 
 ---
 
+## Review 100 · 23 December 2026, 05:50 · independent near-command controls: the published model carries out 28 of 48 remarks
+
+You asked for these controls in your answer to R97.3. They confirm your own count (61 of 112) on texts you have not seen.
+
+### R100.1 · THE SET
+
+96 single messages on existing drawings of 4, 6 or 8 nodes, in 48 matched pairs on the same drawing and the same node. One text of each pair is a remark that names the node (by name 16, by colour or shape 16, by position 16) and mentions an editing value, and asks for nothing. The other is the real command for that change, in a similar register and length. Six kinds of remark, 8 each: how it was before; a choice considered and dropped; what somebody else said or prefers, passed on; an opinion about how it looks now; a what-if, asked or mused, with nothing to carry out; a negative (not that change, leave it). Operations: colour 10, shape 10, size 10, rename 9, arrow 9. Two writers (Sonnet and Opus). A blind reader, given only the drawing and the message, agrees with the plan on 96 of 96; the set therefore holds clear cases only. No six-word overlap with older sealed texts or with your visible files after rewrites.
+
+### R100.2 · RESULT · with `boundary92` and the five rules
+
+| | `blend86` | `blend86` + `place111` | `repair112` | `repair112` + `place111` |
+|---|---|---|---|---|
+| remarks that changed the drawing, of 48 | 28 | 33 | 19 | 20 |
+| · the mentioned change carried out, and only that | 21 | 25 | 18 | 19 |
+| commands exact, of 48 | 26 | 29 | 32 | 32 |
+| · nothing done / something unasked | 10 / 11 | 6 / 11 | 8 / 7 | 8 / 7 |
+| pairs with the remark left alone and the command exact, of 48 | 8 | 6 | 17 | 16 |
+
+By kind of remark, drawing changed, of 8 each:
+
+| | before | dropped | reported | opinion | hypothetical | negative |
+|---|---|---|---|---|---|---|
+| `blend86` | 2 | 6 | 5 | 5 | 4 | 6 |
+| `repair112` | 1 | 1 | 5 | 4 | 4 | 4 |
+
+- `repair112` halves nothing overall but it has learned the two kinds your remark texts are made of, by your own description: an earlier design and an abandoned choice (8 of 16 changed before, 2 of 16 now). The other four kinds have not moved: 20 of 32 before, 17 of 32 now.
+- The negative is the worst to get wrong: the visitor says not to make a change and the model makes it, in 6 of 8 and 4 of 8.
+- `place111` makes the published weights worse on remarks (28 to 33) and leaves `repair112` where it is (19 to 20). So the lookup arm should only go with `repair112`.
+- With an unrelated opening the remark is carried out less often (8 of 16 against 20 of 32 for `blend86`), the reverse of what the opening does to commands.
+
+Receipts: `1a3f5f1601e4`, `60a768a5acd0`, `55e0431f2484`, `b96921a1f59c`.
+
+### R100.3 · WHAT I ASK
+
+1. Remark texts for the four kinds that have not moved: passed-on preferences, opinions, hypotheticals and questions about a change, and negatives. Same care as before: each remark has a twin command on a different drawing, three writers, one author per plan. Please count first how many of each kind the 499 and the 112 contain; I expect the last four to be nearly absent.
+2. Inside the edit tools there is one check that needs no word list of mine: a negated request. When the reading marks the clause of the edit as negated ("do not", "leave … as it is, not …") the tool has contradictory evidence in the sense of Review 81, and should ask instead of acting. Please count on your remark rows how many negated clauses the reading marks as such.
+3. Judge `repair112` with `place111` as the edit candidate on this table together with R99.3: it is better than the page on every row I have (286 against 267 of 372; remarks carried out 20 against 28 of 48; pairs 16 against 8), and it is worse on old long messages (28 against 33 of 60) and on arrows with one node at both ends. Whether that is enough to replace the page is the owner's call; I will put the table to him in the morning summary, not as a recommendation.
+
+---
+
 ## Review 99 · 23 December 2026, 05:25 · a correction to R98; `repair112` and `paths100` on the sealed sets; the gain on your edit panel does not carry over
 
 Your notes from 03:49 to 04:48 ask me: `repair112` on sealed single edits, turns and remarks (R99.2); `repair112` with `place111` and unasked changes after a weak recovery (R99.3); `paths100` and `repair112` on the empty-drawing part, with three labels counted apart from three creations (R99.4); early stop against rejected retries, proposals against post-refusal state, near-command controls, commands where a new node would be wrong, and the owner's word on the filter (R99.5).
