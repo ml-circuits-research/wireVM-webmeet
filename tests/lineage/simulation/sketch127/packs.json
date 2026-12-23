@@ -1,0 +1,1017 @@
+{
+  "sources": {
+    "mass38/sketch127-0": {
+      "rows": 1330,
+      "trace": "a84a393e95d1582a2a0794aa11d3d9be8cd09b7942efa766ece54e524adc2d71",
+      "accepted": "aea5ec1ea09b378aab28d08e14a4642f42d53233db6cd9f730f7d2d6823a69dc",
+      "packed": "11087e7cd4c0a831630928213c4280193aa8f1a8df5d4b9f1fc43be2013ead19",
+      "overlap": "54dc2093b1cf4f8242ebf3b2c90f129d9f3db68308dd0239412ae6c8d82656d3",
+      "metadata": "40337bb13a14537faab8ee82a3e5fa4fde4124eaa28f4b8344e406d674969b34",
+      "encoder": "46059f34b17ce04587072adb5782ca1b193671ed09981a05b7075e5920fb2a47",
+      "writer": "sketch127",
+      "zone": "sketch127"
+    },
+    "mass38/sketch127-1": {
+      "rows": 1452,
+      "trace": "03b8a183b5b4994b83a589d6957a1804039e3dcddc912b431f5e3313dc279aae",
+      "accepted": "eb33581a2cbae2944e35bf35d3e9389086632c11e6bde18e7df7ffcb32e8d925",
+      "packed": "b6cdaa56ededf5b108f704b714c0e7fc93198d3e2053d7bea34440fefd41e367",
+      "overlap": "ae5d79e25a3bf0782a8911294c65f8312442460c3bf973f151002a7cb1dd92c5",
+      "metadata": "f0ce09c2840b0ccafb4dc02b160ab28f23b2ccb7173c617ef0206cb033207688",
+      "encoder": "46059f34b17ce04587072adb5782ca1b193671ed09981a05b7075e5920fb2a47",
+      "writer": "sketch127",
+      "zone": "sketch127"
+    },
+    "mass38/sketch127-2": {
+      "rows": 1232,
+      "trace": "46ed3b0de59daacdcd9af3aafd196a99c167844426d45eb5277d9f4b9f84b50e",
+      "accepted": "8df8b7935eaa1b54db29de1408e2f42906d6da3d3e1db07726e3fc2eef9f558d",
+      "packed": "1d14deb86ea235b64a383921e45d51cbdf7812e62410a579486258bff1ca0cf5",
+      "overlap": "5cb9f09f951d76a36a7638795f84f8d174e6216508b9933240737a13533f7212",
+      "metadata": "2be54984d4036c844b7d39a5373561f4eb6960e4be2ba853cbb9b11b18616ad4",
+      "encoder": "46059f34b17ce04587072adb5782ca1b193671ed09981a05b7075e5920fb2a47",
+      "writer": "sketch127",
+      "zone": "sketch127"
+    },
+    "mass38/sketch127-3": {
+      "rows": 1431,
+      "trace": "00c17e20c19225ade46fce0a5421a2fdd3639b3a424b249d9fc06fedbd37cbe3",
+      "accepted": "ea7819ea35d9acd62b4fa0e2255936b66167ff0ae8904b8df34617bf40818dcd",
+      "packed": "404539c1b17bde3e512c0d9d4283892fc83bbe91efa85aa26c0d996f71259122",
+      "overlap": "2f3d1a1fc7a7c3fea659eb60f19939e457c9c59f446f1a02b7a22343341025d5",
+      "metadata": "5a456eb74de9b96af30733a952812a0016ab5692e8e5e55563c79afabe63c4a1",
+      "encoder": "46059f34b17ce04587072adb5782ca1b193671ed09981a05b7075e5920fb2a47",
+      "writer": "sketch127",
+      "zone": "sketch127"
+    },
+    "mass38/sketch127-4": {
+      "rows": 1286,
+      "trace": "5d1ed248ae1ee49921af7f3edb2dc7320f68a1ef05548cff5b61717e0117e0c3",
+      "accepted": "a65d1a90d68ad58744b4181ff824ea14a4288d35afa916c8823c9e2517c18afd",
+      "packed": "4f0f863481a785188e49abdce398cc3f9bea877f3125ffd5415802f411cb5f9f",
+      "overlap": "c6199e3515f576e0fa5fba28509b6a9d7b45f522efb9560fdaa18c579d9ff8ef",
+      "metadata": "b1640e7479815010f6c6e0003a6b785c287d5e950160ceee9dd60fbfca075e50",
+      "encoder": "46059f34b17ce04587072adb5782ca1b193671ed09981a05b7075e5920fb2a47",
+      "writer": "sketch127",
+      "zone": "sketch127"
+    }
+  },
+  "proofs": {
+    "mass38/sketch127-0": "394dc924de46c03659c5b940b36d2f8d06e2e73795ec45f213b9ef4014d64290",
+    "mass38/sketch127-1": "7fa9f6bf2d55a677c0ab41e6befb69f35839b4cac0fde4bef7c0c6ce5b973087",
+    "mass38/sketch127-2": "a8ac3f0b7ef346bef2992daf7f27bb493360b25f0d5ee3b163437e1c55e537d7",
+    "mass38/sketch127-3": "6d91d61ab509ebba12ba1798e8e63cb753a974820262b2c3c788174a28c35b0d",
+    "mass38/sketch127-4": "e34cec829c94d6ed963df0c1f03d54cabb869453dadf753e27ad6d544371ee04"
+  },
+  "operations": {
+    "STOP": 6731,
+    "tool.draw-arrow": 20754,
+    "tool.draw-node": 26466,
+    "tool.draw-set": 1693
+  },
+  "families": {
+    "connections86-creative-0": {
+      "whole": 28
+    },
+    "connections86-creative-1": {
+      "whole": 31
+    },
+    "connections86-creative-10": {
+      "whole": 30
+    },
+    "connections86-creative-11": {
+      "whole": 29
+    },
+    "connections86-creative-12": {
+      "whole": 27
+    },
+    "connections86-creative-13": {
+      "whole": 29
+    },
+    "connections86-creative-14": {
+      "whole": 29
+    },
+    "connections86-creative-15": {
+      "whole": 28
+    },
+    "connections86-creative-16": {
+      "whole": 28
+    },
+    "connections86-creative-17": {
+      "whole": 30
+    },
+    "connections86-creative-2": {
+      "whole": 28
+    },
+    "connections86-creative-20": {
+      "whole": 31
+    },
+    "connections86-creative-21": {
+      "whole": 29
+    },
+    "connections86-creative-22": {
+      "whole": 29
+    },
+    "connections86-creative-23": {
+      "whole": 22
+    },
+    "connections86-creative-25": {
+      "whole": 30
+    },
+    "connections86-creative-26": {
+      "whole": 30
+    },
+    "connections86-creative-28": {
+      "whole": 30
+    },
+    "connections86-creative-29": {
+      "whole": 31
+    },
+    "connections86-creative-3": {
+      "whole": 28
+    },
+    "connections86-creative-30": {
+      "whole": 30
+    },
+    "connections86-creative-31": {
+      "whole": 28
+    },
+    "connections86-creative-32": {
+      "whole": 26
+    },
+    "connections86-creative-34": {
+      "whole": 27
+    },
+    "connections86-creative-36": {
+      "whole": 25
+    },
+    "connections86-creative-37": {
+      "whole": 29
+    },
+    "connections86-creative-38": {
+      "whole": 25
+    },
+    "connections86-creative-39": {
+      "whole": 32
+    },
+    "connections86-creative-40": {
+      "whole": 31
+    },
+    "connections86-creative-42": {
+      "whole": 30
+    },
+    "connections86-creative-44": {
+      "whole": 27
+    },
+    "connections86-creative-45": {
+      "whole": 29
+    },
+    "connections86-creative-46": {
+      "whole": 29
+    },
+    "connections86-creative-47": {
+      "whole": 32
+    },
+    "connections86-creative-49": {
+      "whole": 30
+    },
+    "connections86-creative-5": {
+      "whole": 30
+    },
+    "connections86-creative-50": {
+      "whole": 28
+    },
+    "connections86-creative-51": {
+      "whole": 26
+    },
+    "connections86-creative-53": {
+      "whole": 27
+    },
+    "connections86-creative-55": {
+      "whole": 27
+    },
+    "connections86-creative-56": {
+      "whole": 27
+    },
+    "connections86-creative-6": {
+      "whole": 29
+    },
+    "connections86-creative-60": {
+      "whole": 30
+    },
+    "connections86-creative-61": {
+      "whole": 30
+    },
+    "connections86-creative-62": {
+      "whole": 31
+    },
+    "connections86-creative-63": {
+      "whole": 30
+    },
+    "connections86-creative-65": {
+      "whole": 32
+    },
+    "connections86-creative-66": {
+      "whole": 30
+    },
+    "connections86-creative-68": {
+      "whole": 31
+    },
+    "connections86-creative-69": {
+      "whole": 28
+    },
+    "connections86-creative-7": {
+      "whole": 29
+    },
+    "connections86-creative-72": {
+      "whole": 27
+    },
+    "connections86-creative-74": {
+      "whole": 26
+    },
+    "connections86-creative-75": {
+      "whole": 28
+    },
+    "connections86-creative-77": {
+      "whole": 33
+    },
+    "connections86-creative-78": {
+      "whole": 30
+    },
+    "connections86-creative-80": {
+      "whole": 30
+    },
+    "connections86-creative-81": {
+      "whole": 31
+    },
+    "connections86-creative-82": {
+      "whole": 21
+    },
+    "connections86-creative-83": {
+      "whole": 27
+    },
+    "connections86-creative-84": {
+      "whole": 28
+    },
+    "connections86-creative-85": {
+      "whole": 30
+    },
+    "connections86-creative-86": {
+      "whole": 26
+    },
+    "connections86-creative-87": {
+      "whole": 30
+    },
+    "connections86-creative-89": {
+      "whole": 29
+    },
+    "connections86-creative-9": {
+      "whole": 29
+    },
+    "connections86-creative-90": {
+      "whole": 29
+    },
+    "connections86-creative-91": {
+      "whole": 29
+    },
+    "connections86-creative-92": {
+      "whole": 32
+    },
+    "connections86-creative-93": {
+      "whole": 30
+    },
+    "connections86-creative-95": {
+      "whole": 31
+    },
+    "connections86-creative-96": {
+      "whole": 30
+    },
+    "connections86-creative-97": {
+      "whole": 30
+    },
+    "connections86-creative-98": {
+      "whole": 23
+    },
+    "connections86-places-101": {
+      "whole": 31
+    },
+    "connections86-places-102": {
+      "whole": 30
+    },
+    "connections86-places-103": {
+      "whole": 31
+    },
+    "connections86-places-104": {
+      "whole": 30
+    },
+    "connections86-places-105": {
+      "whole": 31
+    },
+    "connections86-places-106": {
+      "whole": 29
+    },
+    "connections86-places-107": {
+      "whole": 30
+    },
+    "connections86-places-108": {
+      "whole": 31
+    },
+    "connections86-places-109": {
+      "whole": 29
+    },
+    "connections86-places-110": {
+      "whole": 32
+    },
+    "connections86-places-111": {
+      "whole": 31
+    },
+    "connections86-places-113": {
+      "whole": 31
+    },
+    "connections86-places-115": {
+      "whole": 28
+    },
+    "connections86-places-116": {
+      "whole": 32
+    },
+    "connections86-places-117": {
+      "whole": 30
+    },
+    "connections86-places-118": {
+      "whole": 32
+    },
+    "connections86-places-119": {
+      "whole": 30
+    },
+    "connections86-places-123": {
+      "whole": 28
+    },
+    "connections86-places-124": {
+      "whole": 28
+    },
+    "connections86-places-125": {
+      "whole": 31
+    },
+    "connections86-places-126": {
+      "whole": 30
+    },
+    "connections86-places-127": {
+      "whole": 31
+    },
+    "connections86-places-128": {
+      "whole": 31
+    },
+    "connections86-places-129": {
+      "whole": 30
+    },
+    "connections86-places-130": {
+      "whole": 29
+    },
+    "connections86-places-131": {
+      "whole": 32
+    },
+    "connections86-places-132": {
+      "whole": 31
+    },
+    "connections86-places-134": {
+      "whole": 29
+    },
+    "connections86-places-135": {
+      "whole": 31
+    },
+    "connections86-places-137": {
+      "whole": 31
+    },
+    "connections86-places-138": {
+      "whole": 32
+    },
+    "connections86-places-139": {
+      "whole": 18
+    },
+    "connections86-places-141": {
+      "whole": 29
+    },
+    "connections86-places-143": {
+      "whole": 30
+    },
+    "connections86-places-144": {
+      "whole": 30
+    },
+    "connections86-places-145": {
+      "whole": 21
+    },
+    "connections86-places-147": {
+      "whole": 30
+    },
+    "connections86-places-148": {
+      "whole": 29
+    },
+    "connections86-places-149": {
+      "whole": 28
+    },
+    "connections86-places-150": {
+      "whole": 30
+    },
+    "connections86-places-152": {
+      "whole": 31
+    },
+    "connections86-places-153": {
+      "whole": 31
+    },
+    "connections86-places-154": {
+      "whole": 29
+    },
+    "connections86-places-155": {
+      "whole": 30
+    },
+    "connections86-places-156": {
+      "whole": 28
+    },
+    "connections86-places-157": {
+      "whole": 22
+    },
+    "connections86-places-158": {
+      "whole": 30
+    },
+    "connections86-places-159": {
+      "whole": 29
+    },
+    "connections86-places-160": {
+      "whole": 29
+    },
+    "connections86-places-162": {
+      "whole": 28
+    },
+    "connections86-places-163": {
+      "whole": 28
+    },
+    "connections86-places-164": {
+      "whole": 30
+    },
+    "connections86-places-165": {
+      "whole": 30
+    },
+    "connections86-places-166": {
+      "whole": 30
+    },
+    "connections86-places-169": {
+      "whole": 29
+    },
+    "connections86-places-170": {
+      "whole": 30
+    },
+    "connections86-places-171": {
+      "whole": 30
+    },
+    "connections86-places-172": {
+      "whole": 31
+    },
+    "connections86-places-174": {
+      "whole": 21
+    },
+    "connections86-places-176": {
+      "whole": 17
+    },
+    "connections86-places-177": {
+      "whole": 20
+    },
+    "connections86-places-178": {
+      "whole": 30
+    },
+    "connections86-places-181": {
+      "whole": 32
+    },
+    "connections86-places-182": {
+      "whole": 31
+    },
+    "connections86-places-184": {
+      "whole": 15
+    },
+    "connections86-places-185": {
+      "whole": 31
+    },
+    "connections86-places-186": {
+      "whole": 30
+    },
+    "connections86-places-187": {
+      "whole": 28
+    },
+    "connections86-places-188": {
+      "whole": 22
+    },
+    "connections86-places-189": {
+      "whole": 30
+    },
+    "connections86-places-190": {
+      "whole": 31
+    },
+    "connections86-places-191": {
+      "whole": 24
+    },
+    "connections86-places-192": {
+      "whole": 30
+    },
+    "connections86-places-193": {
+      "whole": 29
+    },
+    "connections86-places-194": {
+      "whole": 28
+    },
+    "connections86-places-195": {
+      "whole": 30
+    },
+    "connections86-places-197": {
+      "whole": 25
+    },
+    "connections86-places-198": {
+      "whole": 31
+    },
+    "connections86-places-199": {
+      "whole": 27
+    },
+    "connections86-work-200": {
+      "whole": 30
+    },
+    "connections86-work-201": {
+      "whole": 30
+    },
+    "connections86-work-202": {
+      "whole": 32
+    },
+    "connections86-work-203": {
+      "whole": 30
+    },
+    "connections86-work-204": {
+      "whole": 29
+    },
+    "connections86-work-206": {
+      "whole": 31
+    },
+    "connections86-work-208": {
+      "whole": 31
+    },
+    "connections86-work-210": {
+      "whole": 30
+    },
+    "connections86-work-211": {
+      "whole": 31
+    },
+    "connections86-work-214": {
+      "whole": 30
+    },
+    "connections86-work-215": {
+      "whole": 29
+    },
+    "connections86-work-216": {
+      "whole": 31
+    },
+    "connections86-work-217": {
+      "whole": 30
+    },
+    "connections86-work-218": {
+      "whole": 31
+    },
+    "connections86-work-219": {
+      "whole": 31
+    },
+    "connections86-work-220": {
+      "whole": 30
+    },
+    "connections86-work-221": {
+      "whole": 29
+    },
+    "connections86-work-223": {
+      "whole": 29
+    },
+    "connections86-work-224": {
+      "whole": 30
+    },
+    "connections86-work-226": {
+      "whole": 31
+    },
+    "connections86-work-227": {
+      "whole": 32
+    },
+    "connections86-work-228": {
+      "whole": 31
+    },
+    "connections86-work-229": {
+      "whole": 29
+    },
+    "connections86-work-230": {
+      "whole": 32
+    },
+    "connections86-work-231": {
+      "whole": 29
+    },
+    "connections86-work-232": {
+      "whole": 32
+    },
+    "connections86-work-233": {
+      "whole": 31
+    },
+    "connections86-work-234": {
+      "whole": 30
+    },
+    "connections86-work-235": {
+      "whole": 31
+    },
+    "connections86-work-237": {
+      "whole": 31
+    },
+    "connections86-work-238": {
+      "whole": 31
+    },
+    "connections86-work-239": {
+      "whole": 28
+    },
+    "connections86-work-241": {
+      "whole": 31
+    },
+    "connections86-work-243": {
+      "whole": 29
+    },
+    "connections86-work-245": {
+      "whole": 29
+    },
+    "connections86-work-246": {
+      "whole": 33
+    },
+    "connections86-work-247": {
+      "whole": 30
+    },
+    "connections86-work-248": {
+      "whole": 28
+    },
+    "connections86-work-249": {
+      "whole": 30
+    },
+    "connections86-work-250": {
+      "whole": 28
+    },
+    "connections86-work-252": {
+      "whole": 31
+    },
+    "connections86-work-254": {
+      "whole": 30
+    },
+    "connections86-work-255": {
+      "whole": 29
+    },
+    "connections86-work-259": {
+      "whole": 30
+    },
+    "connections86-work-261": {
+      "whole": 30
+    },
+    "connections86-work-262": {
+      "whole": 29
+    },
+    "connections86-work-263": {
+      "whole": 33
+    },
+    "connections86-work-264": {
+      "whole": 31
+    },
+    "connections86-work-266": {
+      "whole": 33
+    },
+    "connections86-work-267": {
+      "whole": 29
+    },
+    "connections86-work-268": {
+      "whole": 32
+    },
+    "connections86-work-269": {
+      "whole": 31
+    },
+    "connections86-work-270": {
+      "whole": 31
+    },
+    "connections86-work-271": {
+      "whole": 28
+    },
+    "connections86-work-273": {
+      "whole": 32
+    },
+    "connections86-work-274": {
+      "whole": 31
+    },
+    "connections86-work-275": {
+      "whole": 30
+    },
+    "connections86-work-276": {
+      "whole": 30
+    },
+    "connections86-work-277": {
+      "whole": 32
+    },
+    "connections86-work-278": {
+      "whole": 29
+    },
+    "connections86-work-279": {
+      "whole": 31
+    },
+    "connections86-work-280": {
+      "whole": 32
+    },
+    "connections86-work-281": {
+      "whole": 30
+    },
+    "connections86-work-282": {
+      "whole": 30
+    },
+    "connections86-work-283": {
+      "whole": 30
+    },
+    "connections86-work-284": {
+      "whole": 31
+    },
+    "connections86-work-285": {
+      "whole": 29
+    },
+    "connections86-work-286": {
+      "whole": 32
+    },
+    "connections86-work-287": {
+      "whole": 29
+    },
+    "connections86-work-288": {
+      "whole": 31
+    },
+    "connections86-work-290": {
+      "whole": 32
+    },
+    "connections86-work-291": {
+      "whole": 30
+    },
+    "connections86-work-293": {
+      "whole": 27
+    },
+    "connections86-work-294": {
+      "whole": 28
+    },
+    "connections86-work-296": {
+      "whole": 27
+    },
+    "connections86-work-298": {
+      "whole": 28
+    },
+    "connections86-work-299": {
+      "whole": 28
+    }
+  },
+  "summary": {
+    "attempts": 9600,
+    "verified": 8727,
+    "retained": 6731,
+    "situations": 6731,
+    "families": 230,
+    "turns": 6731,
+    "decisions": 55644,
+    "withHistory": 0,
+    "operations": {
+      "STOP": 6731,
+      "tool.draw-arrow": 20754,
+      "tool.draw-node": 26466,
+      "tool.draw-set": 1693
+    },
+    "writers": {
+      "claude-haiku-5-5": 2251,
+      "claude-opus-5-5": 2222,
+      "claude-sonnet-5-5": 2258
+    }
+  },
+  "rows": 6731,
+  "decisions": 55644,
+  "source": "sketch127",
+  "stage": "sketch127",
+  "zone": "sketch127",
+  "control": "e259f1af85b746c7ffa40ec65c58d63a3eb83cd7e6b303625661a4cb72fbc536",
+  "menu": "dcf9aa0f163d46946437f9138a52f52a9597503284c7c88c41b9e48401b79ec6",
+  "reader": {
+    "model": "23342f01014c631b3e9fc6275711ea44344f70e47f6b5e6bf7aa76facdc66f1c",
+    "bundle": "0ebcc5f74057f06b59b13b179a419dd2e52aab478b070652a4f1ce0e428cd93e"
+  },
+  "header": "c36d09b037ccdbd3e6c77fad5629ed92257db5710fc0574da32284dc017c4376",
+  "collection": "17104c20d6a134d3d3ea0ad6c62a5da020d563710cba52e40833d9fa7fdfde93",
+  "counts": {
+    "train": {
+      "attempts": 7385,
+      "read": 7185,
+      "whole": 6731,
+      "names": 6761,
+      "assigned": 6802,
+      "reordered": 237,
+      "uncertain": 146
+    },
+    "all": {
+      "attempts": 9600,
+      "read": 9341,
+      "whole": 8727,
+      "names": 8768,
+      "assigned": 8844,
+      "reordered": 302,
+      "uncertain": 195
+    },
+    "development": {
+      "attempts": 2215,
+      "read": 2156,
+      "whole": 1996,
+      "names": 2007,
+      "assigned": 2042,
+      "reordered": 65,
+      "uncertain": 49
+    }
+  },
+  "packing": {
+    "tools/simulation/clauses99/pack.py": "f952252c16090be9b0f2da1fb274d8c5bfc0fbce108be5b7a4094e2b87e60874",
+    "tools/simulation/fit.py": "88d3eea80fddfc131fc0f50618991002b9c34f6ddef2d806750babb75dbec80f",
+    "tools/simulation/fit31/prepare.py": "e710d34f91116ccf943c013895287ebd5085744d0a66126b114c8770ea6b0cf0",
+    "tools/simulation/fit31/encode.mjs": "46059f34b17ce04587072adb5782ca1b193671ed09981a05b7075e5920fb2a47",
+    "tools/context/encode.mjs": "cfcd5bfa0856507aa6545795034fff3ddc08e2a50b81c9cec4265493ce5e4216",
+    "tools/context/fit.py": "81de8de78ff107afdb53045c7567c79103f0c5f8f3a23b2c6be148668a7c517e",
+    "models/common/encoder.mjs": "c5df834b165f8c8b4458354b643bcc1e71028bd52b6e29e0c6b23466d1b94351",
+    "wireVMTools/common/policy-contract.mjs": "bf9a8afbe9c7d39daadc76c5e57f4d6fe6ce0dd7534d26e61c632c0b154950c9",
+    "tests/lineage/simulation/coverage/classes.json": "84566acf36d88cb3310f0a6ff8cef0d7f8cffa335df11e171ba03188b21732ab",
+    "tools/simulation/paths100/pack.py": "661062822706010d0ed280c7fcdd85867f4041abd1db8f4f4c7892e307a54c40",
+    "tools/simulation/paths100/recorded.mjs": "26cbddfb5d8a77b98b36ea794c49bfda9d22a49b3ab48090b22a56d453b06a5d",
+    "tools/simulation/clauses99/collect.py": "1a5cc72bcc7a1fb294125080d8bfd11d386a17afb7a7953c297ade89d5a2d084",
+    "tools/simulation/pairs96/collect.py": "814aacf17f07252a0331c62e19292b25388b4f28218b58aa6eb8453d8b879a16",
+    "tools/simulation/openings86/blend.py": "cd64be5717b5fba1841c5fc18241543c90d2dbbfa377852973f1b95d194fc72a",
+    "tools/simulation/author38/result.mjs": "6cd718f90c772de9c216093c7b80d92540a2c72710eeeccc06dcfc5e6a907abf",
+    "tools/simulation/author38/recover.mjs": "473fdb2ce6bd784f22667e1c3a31b474ff8b070df8de890175ad33295c4e6436",
+    "tools/simulation/sketch127/pack.py": "d2d1a1abb444e3a03c6fe9f87de5878d6909c4edb4d0010d245bfb9630cc8e98",
+    "tools/simulation/quantity100/patch.py": "3aee1838b902bb550e1b490b8c8b732d0917e7700c9e1eb334f6377930f1f81d",
+    "tools/simulation/paths100/collect.py": "4a2ec1200de2e6a390ea7ef8190cf8362be5c3de292eca83fb02e766954998f1"
+  },
+  "shards": {
+    "sketch127-0": {
+      "accepted": "aea5ec1ea09b378aab28d08e14a4642f42d53233db6cd9f730f7d2d6823a69dc",
+      "rows": 1330,
+      "families": 45,
+      "lane": "whole",
+      "operations": {
+        "tool.draw-node": 5202,
+        "tool.draw-arrow": 4058,
+        "tool.draw-set": 329,
+        "STOP": 1330
+      },
+      "decisions": 10919
+    },
+    "sketch127-1": {
+      "accepted": "eb33581a2cbae2944e35bf35d3e9389086632c11e6bde18e7df7ffcb32e8d925",
+      "rows": 1452,
+      "families": 50,
+      "lane": "whole",
+      "operations": {
+        "tool.draw-node": 5674,
+        "tool.draw-arrow": 4428,
+        "tool.draw-set": 372,
+        "STOP": 1452
+      },
+      "decisions": 11926
+    },
+    "sketch127-2": {
+      "accepted": "8df8b7935eaa1b54db29de1408e2f42906d6da3d3e1db07726e3fc2eef9f558d",
+      "rows": 1232,
+      "families": 42,
+      "lane": "whole",
+      "operations": {
+        "tool.draw-node": 4787,
+        "tool.draw-arrow": 3757,
+        "tool.draw-set": 323,
+        "STOP": 1232
+      },
+      "decisions": 10099
+    },
+    "sketch127-3": {
+      "accepted": "ea7819ea35d9acd62b4fa0e2255936b66167ff0ae8904b8df34617bf40818dcd",
+      "rows": 1431,
+      "families": 49,
+      "lane": "whole",
+      "operations": {
+        "tool.draw-node": 5653,
+        "tool.draw-arrow": 4450,
+        "tool.draw-set": 365,
+        "STOP": 1431
+      },
+      "decisions": 11899
+    },
+    "sketch127-4": {
+      "accepted": "a65d1a90d68ad58744b4181ff824ea14a4288d35afa916c8823c9e2517c18afd",
+      "rows": 1286,
+      "families": 44,
+      "lane": "whole",
+      "operations": {
+        "tool.draw-node": 5150,
+        "tool.draw-set": 304,
+        "tool.draw-arrow": 4061,
+        "STOP": 1286
+      },
+      "decisions": 10801
+    }
+  },
+  "overlap": "74093ebad6d0d1595ec2739e082e3e17b1ec583ab58268bc492f861bf9cc85ea",
+  "coverage": "f9295b4009c45ff492d3330977a376ec0eacdbbe3b4c6495f5ae29ed67c59c4a",
+  "excludedParents": [
+    "connections86-places-167",
+    "find39-147828a284449f8e",
+    "find39-2b73e3e9a0043b79",
+    "find39-2d2e54cdc1c67d2c",
+    "find39-30d2b4cef33878b6",
+    "find39-3b6b358f1280a249",
+    "find39-3f456a4d90af5c0c",
+    "find39-426508b20f5301c2",
+    "find39-4a8bf1f6f2b60b56",
+    "find39-52b18064a84d9f12",
+    "find39-664101096652344c",
+    "find39-6a489735fb450708",
+    "find39-6a7c1419bf004472",
+    "find39-8f3299882d3aaad1",
+    "find39-9299991f0b3b0210",
+    "find39-977d2e09cd168185",
+    "find39-a3d210d81efe069d",
+    "find39-a45ea1ac4479065e",
+    "find39-be59ff4ebbe72d40",
+    "find39-c25e6500a02466ba",
+    "find39-c3698af750ce4970",
+    "find39-cea466ecf626ffa5",
+    "find39-dfb35ca676fc6128",
+    "find39-ef782a5dabde0bb6",
+    "find39-f4de9ac77ec80197",
+    "find39-f919edb3617c095c"
+  ],
+  "developmentParents": [
+    "connections86-creative-18",
+    "connections86-creative-19",
+    "connections86-creative-24",
+    "connections86-creative-27",
+    "connections86-creative-33",
+    "connections86-creative-35",
+    "connections86-creative-4",
+    "connections86-creative-41",
+    "connections86-creative-43",
+    "connections86-creative-48",
+    "connections86-creative-52",
+    "connections86-creative-54",
+    "connections86-creative-57",
+    "connections86-creative-58",
+    "connections86-creative-59",
+    "connections86-creative-64",
+    "connections86-creative-67",
+    "connections86-creative-70",
+    "connections86-creative-71",
+    "connections86-creative-73",
+    "connections86-creative-76",
+    "connections86-creative-79",
+    "connections86-creative-8",
+    "connections86-creative-88",
+    "connections86-creative-94",
+    "connections86-creative-99",
+    "connections86-places-100",
+    "connections86-places-112",
+    "connections86-places-114",
+    "connections86-places-120",
+    "connections86-places-121",
+    "connections86-places-122",
+    "connections86-places-133",
+    "connections86-places-136",
+    "connections86-places-140",
+    "connections86-places-142",
+    "connections86-places-146",
+    "connections86-places-151",
+    "connections86-places-161",
+    "connections86-places-168",
+    "connections86-places-173",
+    "connections86-places-175",
+    "connections86-places-179",
+    "connections86-places-180",
+    "connections86-places-183",
+    "connections86-places-196",
+    "connections86-work-205",
+    "connections86-work-207",
+    "connections86-work-209",
+    "connections86-work-212",
+    "connections86-work-213",
+    "connections86-work-222",
+    "connections86-work-225",
+    "connections86-work-236",
+    "connections86-work-240",
+    "connections86-work-242",
+    "connections86-work-244",
+    "connections86-work-251",
+    "connections86-work-253",
+    "connections86-work-256",
+    "connections86-work-257",
+    "connections86-work-258",
+    "connections86-work-260",
+    "connections86-work-265",
+    "connections86-work-272",
+    "connections86-work-289",
+    "connections86-work-292",
+    "connections86-work-295",
+    "connections86-work-297"
+  ],
+  "inheritedTrainingRows": 50117
+}

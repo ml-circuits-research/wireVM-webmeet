@@ -1,0 +1,2980 @@
+{
+  "stage": "sketch127",
+  "probe": null,
+  "control": "e259f1af85b746c7ffa40ec65c58d63a3eb83cd7e6b303625661a4cb72fbc536",
+  "reader": {
+    "model": "23342f01014c631b3e9fc6275711ea44344f70e47f6b5e6bf7aa76facdc66f1c",
+    "bundle": "0ebcc5f74057f06b59b13b179a419dd2e52aab478b070652a4f1ce0e428cd93e"
+  },
+  "menu": "dcf9aa0f163d46946437f9138a52f52a9597503284c7c88c41b9e48401b79ec6",
+  "attempts": 9600,
+  "plans": "b0d7e61bcd4ecf5885b53eeb606c91c3c05861771f5620a604896b7553359809",
+  "writers": "b391f5daa84d70bf8a8b8822cd70d5b68ea0e3457e24965a3ff1c18d9b82a15b",
+  "tools": {
+    "tools/simulation/sketch127/replay.mjs": "efb61c8dc0423cac9ce1f12f8ab1355306337a3c914122a46c4819d9a17b7039",
+    "tools/simulation/sketch127/submitted.mjs": "ee99993756ffc688e6ee8c0bc95039b3df582206c973f00d5a5bfbb3501c1664",
+    "tools/simulation/sketch127/design.mjs": "a0680968d558ca4e18de17c90a00587e9d0d07339d3b7efca1dd6aa619c67609",
+    "tools/simulation/sketch127/transaction.mjs": "c19d5e5d54f2519a7f163c75e30957512e3950e70fb88a51bf7c235594dccbb9",
+    "tools/simulation/sketch127/assign.mjs": "6106db6874d75ec3a769a6c82ff8bb74946f8cf31282c3e0c11b80dd90a86614",
+    "tools/simulation/author38/verified-packets.mjs": "363f651fbbdd58928554443693d14ca3eabfe4024e95af463b01fae533d917a7",
+    "tools/simulation/clauses99/transaction.mjs": "098a9331d1321870c7a23e8fb1efc539389bcd1b025503fbdb85afa5ea669cf9",
+    "tools/simulation/clauses99/design.mjs": "cd218732b67a0c55dec1c8a1d2aec8674eabba2e88091f5f9034f38bec92c616",
+    "tools/simulation/pairs96/mentions.mjs": "0c125c1c098d38befe46fda518438a76e0666fc522a7fe99c9a3398601de9dd9",
+    "tools/simulation/contrasts74/equivalent.mjs": "b51d1e28333cf4003992f7b5977a23c48b0863d755598888148e4ce7b8195dfd",
+    "tools/simulation/contrasts74/dispatch.mjs": "c616ecd3e8daf0f5acf1834354d10276419b11629b6f048bd0b9704aa3c0c277",
+    "tools/simulation/contrasts74/world.mjs": "66545aa5a7498aefb0aad8338ac6646a88d0b67500b238dbb31850dcf0c00692",
+    "tools/simulation/pairs96/verify.mjs": "a8ce0c8cb60bfe5d0025dee06ac19344f75f7d87df643fc69f726d52c142e85e",
+    "tools/simulation/live55/world.mjs": "f164b86fd595b7fca70622b6bd8a95a5db7e9cca87deb444115f3a6cbd2f89dc",
+    "tools/simulation/contrasts74/reader.mjs": "2b14f35bd1b44efe6c10a843446bf2d1015da9678c77681829d1c8306ff549a9",
+    "tools/simulation/author38/recover.mjs": "473fdb2ce6bd784f22667e1c3a31b474ff8b070df8de890175ad33295c4e6436",
+    "tools/simulation/author38/result.mjs": "6cd718f90c772de9c216093c7b80d92540a2c72710eeeccc06dcfc5e6a907abf",
+    "tools/simulation/arms.mjs": "516b63915fbbc8162aa92b2c78c8ea6b117cef51312ef3ae1bbfd6010f78f949",
+    "tools/simulation/paths100/design.mjs": "5df7d8714b064a05bc42b4a4d9f185b2c83027e051ca0fc74fa9252414d08cdf",
+    "tools/simulation/paths100/verify.mjs": "98c43fd545d26f60542e5e5d34f77c666295db1272d2848eb0fe850dceed8da6",
+    "tools/simulation/paths100/repair.mjs": "e96dd8cee7acbdf8cc6aadf64f22ee4490f0bb3ce4136fb9731baab79d0b9780",
+    "tools/simulation/paths100/repair2.mjs": "74f5b02ece02e222c9545979354150972213585dc107c193ab6e9346c105f3fc",
+    "tools/simulation/backward31/core.mjs": "501c88b8c88f66aeae7276c0d27d7849a3402138074db01e7141cb908cf39d07",
+    "models/common/release.mjs": "54b2eb0a17ce603e40c075bf95c4383f34e78b4eb6c5e3ea5ac3f8b671a2d29c",
+    "models/common/exchanges.mjs": "ddaa3e6d79fd1f5c76100a4aba03425c37dd123c0dd3bbe2b3524020973a0bb2",
+    "models/common/encoder.mjs": "c5df834b165f8c8b4458354b643bcc1e71028bd52b6e29e0c6b23466d1b94351",
+    "models/common/training/translate.mjs": "c88d308ac56b110fcb08ac8983b3586184097eedc55e18f3004ab3a7b87c37d9",
+    "models/common/committed-replies.mjs": "354f810eefbcafb8b9522485e4425d9f7b418c10f5edc2756f12f7ad2b3713db",
+    "wireVMTools/common/inference.mjs": "b34685fb5a3c094cb53b3e20d810990bfdf39159e3ba1cac81f5032ff05610f2",
+    "wireVMTools/common/vm.mjs": "6b03947b9e67922073fdc5b00e8e7924ceccbafd1c1fc97454d67c32b556eba9",
+    "wireVMTools/common/state.mjs": "c1297af441dd6f81772ba2fbfd277b920a842f7cc9d2fed28c0545459ea2df1b",
+    "wireVMTools/common/wires.mjs": "4f36b8fcf5adab58333347e9ec5e88c50cb831bbd86663e805eab7cb16f32016",
+    "wireVMTools/common/policy-contract.mjs": "bf9a8afbe9c7d39daadc76c5e57f4d6fe6ce0dd7534d26e61c632c0b154950c9",
+    "wireVMTools/common/receipts.mjs": "fcaf6a1af5e3cd3507cf9a8db9f89bf4d4c3384bceb6ffdb21c0543b3f1d1480",
+    "wireVMTools/common/source-order.mjs": "54e76e9942f48fd0f0ee3e01b267fafd25e84c5c45b791f965b6307a7052ee70",
+    "wireVMTools/common/tool-contract.mjs": "84c097f1f0fb7a61298f7fb57c4da774fa0009788cebc97c4926a37224c30ac9",
+    "wireVMTools/common/sop-world-instance.mjs": "36e16f099d6e9fbce1f89f36a60dcb54beecd595f0a9857a6c124fdc205a93b9",
+    "wireVMTools/common/parser.mjs": "de672c4b40ba342dc5d7bce90dc75334ee3528b3a59804f791a5ecf74c50a648",
+    "wireVMTools/diagram/scene.mjs": "11b503d96c38c47a381ba08fa3ea8ff16c4a5ff530166f6514859a29116b9500",
+    "wireVMTools/diagram/draw.mjs": "da2905a726b1cdbeb3374c5cd7d983d467b849354268f0a22dd8331811e80bfb",
+    "wireVMTools/diagram/svg.mjs": "83a226b8ae61b9912acb1d961194c15247bfa937d26f54de2b432508214a6d29",
+    "wireVMTools/profiling/frames.mjs": "335129c651efbccd6fa51b7da1616958c1d620bbe4db11dd809e631c5a75340e",
+    "wireVMTools/profiling/sequence.mjs": "5fba901b8c11845d738f1cf1433b6a702622743c9522bdd46b5c7d146e7c21fd",
+    "wireVMTools/misc/acknowledgement.mjs": "cdfe8c1e8d78cbed8bc2c5d0542fce44ced5c623a2b9615188905b51248b3664",
+    "wireVMTools/misc/reply.mjs": "939012c097e848d918bba7fd7dddfc1e8e5aa74957d4540776038830023a286d",
+    "models/common/assets/runtime.zip": "073c67869678346144c9e1ffd9c20e2dd921b75c5f49db03ff95c4bf6a8d3f90",
+    "models/common/assets/manifest.json": "e7439753a0ab3585b46180021f7b8104c34f76516991c893db6896c198bf2800",
+    "tests/lineage/simulation/product38/menu.json": "dcf9aa0f163d46946437f9138a52f52a9597503284c7c88c41b9e48401b79ec6",
+    "tests/lineage/simulation/coverage/classes.json": "84566acf36d88cb3310f0a6ff8cef0d7f8cffa335df11e171ba03188b21732ab"
+  },
+  "packets": [
+    {
+      "part": 0,
+      "header": "5b4a82a60e4f5fafe44964615ede977cc01e9731b8cd017b4d788ecd6a05d41b",
+      "compressed": "a75e4fa445313a834e64459d079bd2f3d884f62c3581866da915898dc443028d",
+      "raw": "a844026c39677fbd5a5de787035ce0060e70f72c06d7dd1a66abac78bdb22075",
+      "file": "263100c21fa9115fc100b06fd939d9d9b6b6c47268d0c0d17f9fd07ca73b6274",
+      "claim": "26b158e99cb50ce215d45418f182625c49935a3b12ae34d7ba472b11987c94a8",
+      "writer": "claude-opus-5-5",
+      "request": "b6d062b51e2239df3be712efe21384fa062e8a571dad9283cc93075b3a10f82a",
+      "sourceHash": "4aec999bc93d2340ed713ed31c0a495fc2e05471e576c6a76cd47899eebe930e",
+      "counts": {
+        "attempts": 100,
+        "read": 100,
+        "names": 90,
+        "whole": 90,
+        "assigned": 94,
+        "reordered": 4,
+        "uncertain": 2
+      }
+    },
+    {
+      "part": 1,
+      "header": "8316ffae52e3d6271c0edad0e6e41b368c5f47fdd7d449537ee5a3787d3a518c",
+      "compressed": "865e3b39649bd98e7db813e4bc1647b26f83178feca3745c4cea6058955a2fc4",
+      "raw": "9d38aec8c69343fd0041e5f8e557cb7f7bd948017258ef5ad90ee32133f17078",
+      "file": "04d8fc58e832c1812055bab2c59e5d6dfaa5ea797fc859f31c14a858d6552736",
+      "claim": "0f8224573801f81a7c7ba1c7519b329f67bf4a5bcd8adc0948344c3d2ba38290",
+      "writer": "claude-sonnet-5-5",
+      "request": "a75f09663f62bf757eafe6136616ab6374139ba80cd81a2a7360c2bccd40127d",
+      "sourceHash": "d9526b56a710804072f7496a01e6475112e1f5893289c96ebe709eb2b3dc7dc3",
+      "counts": {
+        "attempts": 100,
+        "read": 99,
+        "names": 95,
+        "whole": 95,
+        "assigned": 94,
+        "reordered": 2,
+        "uncertain": 3
+      }
+    },
+    {
+      "part": 2,
+      "header": "8578fb643c112c00360d512e1c48ce7b1815406d21ac08ccb3b97cd6e2117667",
+      "compressed": "8b7677117d3ff0c5f32e134b06d36a4ebab94d1ee5f68656be8dc774308ee508",
+      "raw": "ba5b933b0e1aa2ccec69f1f1b04b8b5c6f07b5a8622ade99d2373f00969d1500",
+      "file": "a1f6b7ce78483ce394091b139599bb3f97ca1866445e802cc1397ae7a5aafd8d",
+      "claim": "5a9e09aa45c142a1f72f75c26bc995417300fedbab9f167b6b79840b0d47df0f",
+      "writer": "claude-haiku-5-5",
+      "request": "f77803ec39fbb637e60e18d276d548e0f8b68de6e8d29b0da2616223057050d7",
+      "sourceHash": "07397dff2f9a0ab7d74e57b53a5df2565410a18f86737a1fd38f50b3957dcbf4",
+      "counts": {
+        "attempts": 100,
+        "read": 99,
+        "names": 96,
+        "whole": 96,
+        "assigned": 92,
+        "reordered": 4,
+        "uncertain": 3
+      }
+    },
+    {
+      "part": 3,
+      "header": "e9761c7b88617686edc9508c3e2329697a7410dc7b20c61a9b7805e66979101d",
+      "compressed": "b968ee3fbe40fe639b82373f82a20f0c7991c2398180d571f4a1d6e875e3f9ed",
+      "raw": "370cd4639575aa3ea06c71db6a164cd84e373a19cecd0a7b414fa160be2bdf50",
+      "file": "81842f5320f78eeebc84a2bc04f07ed0e0e10b9b17f077bdeffc1e84e220cb39",
+      "claim": "63cc9a7ebccb1ee91ce299cdf307d1edc96053045f7785da84958fcd49ab803b",
+      "writer": "claude-opus-5-5",
+      "request": "ad56ee8875a1e54c5fc08fff3833ca20d6ee1f4c63e2983052ae20523fb413ee",
+      "sourceHash": "6fb478deb5dbb4c4a68f47725a5d73f94f88899617bb69ada96c016439a4f340",
+      "counts": {
+        "attempts": 100,
+        "read": 99,
+        "names": 95,
+        "whole": 95,
+        "assigned": 98,
+        "reordered": 1,
+        "uncertain": 0
+      }
+    },
+    {
+      "part": 4,
+      "header": "7417a737ba712322870f062a50bbc8fdee02245c5e8c361cea5d8aa9c2536c77",
+      "compressed": "3063d1cae92bf168d49acb8ce5cd21505cb45b4af9e742c3dbb5c1b858833f72",
+      "raw": "0b325dcbc474ca94ce11bcc05e171f2c9132d4a9b04ead9f099ba9918244a9c1",
+      "file": "18803ea20d2cf6da3a1e7fb14672c1316489d6bdfd03aa11228cc14816fa9f53",
+      "claim": "1ce3b96557f05995637b94cbe9df8aa3e85b7ac6629c747d3553b4750f32f272",
+      "writer": "claude-sonnet-5-5",
+      "request": "6476d5dd6e41dad82d1ff3b1a3cbf8b714811d915d51315b3fa228b54aa5c60e",
+      "sourceHash": "404669fcba199800d90e06f240ad078536cd55d3ae8fa7a10333689b9758b254",
+      "counts": {
+        "attempts": 100,
+        "read": 99,
+        "names": 91,
+        "whole": 91,
+        "assigned": 96,
+        "reordered": 2,
+        "uncertain": 1
+      }
+    },
+    {
+      "part": 5,
+      "header": "6b36049e7674c77d9bf386484f8f8d76680f9c11e8f6f642be75e67419afdb4c",
+      "compressed": "63075a11e0b564c5573a5cdda8088b2e34955f46db6cf8de375a30b6ed4c1635",
+      "raw": "1169c38d4ce51e612cb2cf3775cb531213fe4b1eb15172ecfef0008162bc9f5d",
+      "file": "56cbdc1e610c8594471ecfca0c806ac180058229076c43a56879e168426517b9",
+      "claim": "bf41f0f15269f8d3e374c00edccbd99cc669badb8afa8f3e095b5ef7bfa8c564",
+      "writer": "claude-haiku-5-5",
+      "request": "8c821d04e00ea2b20faf63033594714c57de1768ede13c484a0981aa3f0a65a0",
+      "sourceHash": "458b0db663358ccdd48ca5ccd3247a5884442703669d352c373eaa528e267997",
+      "counts": {
+        "attempts": 100,
+        "read": 100,
+        "names": 95,
+        "whole": 95,
+        "assigned": 94,
+        "reordered": 1,
+        "uncertain": 5
+      }
+    },
+    {
+      "part": 6,
+      "header": "3fecddc39fe9acc4e8af468cc14690e5d4156fac6a5bb6e87a5bae67169ca577",
+      "compressed": "c6708d3e4a03d5ee05f39c47504900e0cf5fb2acbb32009f1f09a8a1c949c220",
+      "raw": "1dcf8db124b3a2fd86683ce86b47814c415a8e8f527bb6547f4f8443373f74bb",
+      "file": "0e5fbe4b012dcdc3149552288305cdf56b8b66207e5913cd72a6e44615249f16",
+      "claim": "89708f90514dab3f375af37fc6c593e2e6769f548a5d8e6288dac6d9b894e206",
+      "writer": "claude-opus-5-5",
+      "request": "bbc562396940da8d37814b7321da8bccd1bd9655b246d4d4d422cd5432ce17da",
+      "sourceHash": "2e77eb68463ce1a27813d6be2b2b9b5efc7c7ea961d6ab17cf9bdff80ca92536",
+      "counts": {
+        "attempts": 100,
+        "read": 100,
+        "names": 95,
+        "whole": 92,
+        "assigned": 99,
+        "reordered": 0,
+        "uncertain": 1
+      }
+    },
+    {
+      "part": 7,
+      "header": "db347379a044dfc01de14a3352f4ce63daad0e1dd83bb0523aa923e16f9be463",
+      "compressed": "e2f4fffe1127757ac97e4a33e2faac9bf1031a4b91f9a008d6cdf0d8d5448484",
+      "raw": "ce027ba5c4a402b85d90792b84e3b87cd18589e6614d369a7a503aa25d104b69",
+      "file": "f8c5a28e10b69d4037b870e4548807b38def059598b4f21e1336de01a6c98487",
+      "claim": "87da298aa22e0ff805bb5aaf465d498e3c0cde88f344c106be671a22841d804d",
+      "writer": "claude-sonnet-5-5",
+      "request": "37918d7764550857df1624384cf5f6b2370d6d2051f6e708781592c76cfa3ada",
+      "sourceHash": "c6fdf9c1a0996a68a6a721c508e09693b51a540d23ea68649a48c1c848d8a5c3",
+      "counts": {
+        "attempts": 100,
+        "read": 99,
+        "names": 92,
+        "whole": 92,
+        "assigned": 97,
+        "reordered": 1,
+        "uncertain": 1
+      }
+    },
+    {
+      "part": 8,
+      "header": "60ab6542acb29f6e47e75eeb59ee808379fc7a6c0d9e6780f5691fa518275faf",
+      "compressed": "8ef9daa46585701ffe6dccb74498253bf22014327be849254a239d5ba3cf1c0e",
+      "raw": "c3a4785f6cfef438ff9e6e77f851ab738714414621f3adcfa70b519cc79a2fa4",
+      "file": "5411988d420747f728d716550e24c0fa301bae5ab825f292acabd3696d164840",
+      "claim": "962e7e9aa841f268a1bd6e745e603d26e04f4bf1da6fbac96bd08c838fa99428",
+      "writer": "claude-haiku-5-5",
+      "request": "57047415b1d5d1ba2564cdcf13ffb2d516019d87b14ab63fe568ea17a923fdbd",
+      "sourceHash": "f6ec38f1c7e456497065ce0900a7ac3e893fc737b8dfff31eec20f09c9050d47",
+      "counts": {
+        "attempts": 100,
+        "read": 99,
+        "names": 92,
+        "whole": 92,
+        "assigned": 89,
+        "reordered": 4,
+        "uncertain": 6
+      }
+    },
+    {
+      "part": 9,
+      "header": "cb1b0b067625d1496b3d9f93c79a7545a80360db0ba4ac757d5a5b344eba0628",
+      "compressed": "e55baac7efbf7d4a952800b63181c4e3219f9f4489370957ddc616c2f07c72f4",
+      "raw": "dd0674608ca1425266c39ef5ef251329e1b786575ad4cbe445692c1fe59728ce",
+      "file": "ebe01275b2460ae308a576eea092ed2031fc3083a323c1a7b016e81c10a94398",
+      "claim": "71e0cd8057d65341a71e3f7a213d0f05ca209d6441d1075e199a1a14a67d8a22",
+      "writer": "claude-opus-5-5",
+      "request": "43c5769b52645486ce21d78ead45de6fac6a0bb17c1d3651dd115780e33fbfd6",
+      "sourceHash": "9c7f365e46d3a74184f0d617311becd252cac1662c3c9d7f402fcc666e8de8d1",
+      "counts": {
+        "attempts": 100,
+        "read": 100,
+        "names": 95,
+        "whole": 94,
+        "assigned": 96,
+        "reordered": 3,
+        "uncertain": 1
+      }
+    },
+    {
+      "part": 10,
+      "header": "278c2cd1af7b2ac23ef4e46aff01a1449d4fb9756bd79445b9646fcd35881656",
+      "compressed": "ba3293eb79597a82351fc19593163b31b43519cb69cd5bdd1bdb520840f1e1b6",
+      "raw": "e8dbcd88b987e017ff44e62d6c86892933e3ec4a5dca49f85a74e4dfa80b7d6a",
+      "file": "a1bc499ef124dca5bd5da392b5e080b4255fefca3f29985fbcb8b145aa1c5d93",
+      "claim": "c48431596d5c52fec84b21945bf60e29c06722a3a58e41c344fc130df0f9844d",
+      "writer": "claude-sonnet-5-5",
+      "request": "b7c925d112e04cfab495b301f3945ca87cf7c95c9195564e48ba2586eb1af8b4",
+      "sourceHash": "15c8e25d14045f3faea3f116cf7de926f06f0b64b6e50031df89a49044b5cd9d",
+      "counts": {
+        "attempts": 100,
+        "read": 100,
+        "names": 96,
+        "whole": 95,
+        "assigned": 87,
+        "reordered": 12,
+        "uncertain": 1
+      }
+    },
+    {
+      "part": 11,
+      "header": "56c67609a25802c3f930225380b262c971548574629933657cb0d92ee0b236d5",
+      "compressed": "ae4f227a1e279d7465ac51fc6e5f9cca802df6746cffe3eee31cadb37d5ab714",
+      "raw": "fd27283681ce884385cc6d08d5b004d1a2949f002f9abc7f37461e48dc8d436c",
+      "file": "17881d438c71b88bbdbdaf65ef6ae34c879cd90eef8e33b959d65b97159c185b",
+      "claim": "a80c5f4775662482926640725bef5f259d60d15b62bb49dccf4deb2b54ad45cc",
+      "writer": "claude-haiku-5-5",
+      "request": "a2c10668b6870646c3589d3b2a220c92d84233adf3cccb3d0dcf6c4b189031bc",
+      "sourceHash": "253db60e859e140b22af343943a5051bcd688513ebfcf8f3e42f14df69a3f527",
+      "counts": {
+        "attempts": 100,
+        "read": 100,
+        "names": 99,
+        "whole": 99,
+        "assigned": 99,
+        "reordered": 1,
+        "uncertain": 0
+      }
+    },
+    {
+      "part": 12,
+      "header": "49024698f2aaa7689eafa58b7b8f90c7bbd630d95db139922897d5ebad8056d4",
+      "compressed": "79699391383acb166b400e3369141dfc65938a0355dfa8051f1311517fd2bd8a",
+      "raw": "36a677ea2e8dd177c4ee278184c5979c6bab4d098c1916bb6811159704b1080b",
+      "file": "aecd70bf706b7f74a1ab1e7acfae385db3d92c9889a4c306f9098463da6a9210",
+      "claim": "4ca08d06ee628b52a37d421382109b6d79b9bdc3652799e9c188b3e9b1c7777d",
+      "writer": "claude-opus-5-5",
+      "request": "f60bcc93046f90cd4d659465058bc4bf17e29a77dc3a76c5cdf53fa2fe15d2a0",
+      "sourceHash": "fef41327afe386adb8392da3a6fe83622dd05af54c1643c29c18e62cde8df980",
+      "counts": {
+        "attempts": 100,
+        "read": 99,
+        "names": 94,
+        "whole": 92,
+        "assigned": 95,
+        "reordered": 3,
+        "uncertain": 1
+      }
+    },
+    {
+      "part": 13,
+      "header": "1a4e3d631bc97d0e5fe7544d1768173c28813342f215d9f751e6f8509d7f776c",
+      "compressed": "720aa292827f4a0d20c9aefad3bdef2939483444c97186e5f318ccd0cecbcca2",
+      "raw": "c27c4fd19c1196775abfec5e525fac3abce2bf29a175dc65120408eb2f2f8b6a",
+      "file": "128bb1439f23c09092ef6ce45b913bd1276223e23bd90c1b7ef3dae00e1fab1b",
+      "claim": "6dc1ba7f07b376ec57aa9c548e98d40eba64bcf02894f7810c1c6f7f420a8344",
+      "writer": "claude-sonnet-5-5",
+      "request": "3cf1f90d446a7b034212cc8c61aaab6a5909c676d8c65cbce8d7b04b0b00008c",
+      "sourceHash": "c61f6309a21667d35cc6a2a4bc03b240d43c145e19682ceb8a3b5ebea7697e67",
+      "counts": {
+        "attempts": 100,
+        "read": 100,
+        "names": 93,
+        "whole": 93,
+        "assigned": 95,
+        "reordered": 3,
+        "uncertain": 2
+      }
+    },
+    {
+      "part": 14,
+      "header": "a4236b5c52d1a38c2bc14cd7b2be48a80558bf9155308588fb967113435fdc42",
+      "compressed": "3086a269f150ce05dff210ed7f68ebb328e141e3b96caf5d6b4900d6d63635df",
+      "raw": "40cf8b1404f697ec048b95e431c4130ea6718807a1482d9af17003cf12a288b2",
+      "file": "a4deb10eb0a1b9099aaa7a9ffb293d087ff2987bc1ee5d8f8134a76bc5a2210e",
+      "claim": "aeccc7aa2783afb5c9af4425d2b8b60d466747ee030e637f767679e2c501833b",
+      "writer": "claude-haiku-5-5",
+      "request": "80eee43c5518786c7e6a95904a5f10ec2bba22f02d76256333c6f4b4dd4f8b92",
+      "sourceHash": "41cb5384f53310f7ff01c4e76b4a42e4e50eb832799133ca679c3b55111ac44a",
+      "counts": {
+        "attempts": 100,
+        "read": 100,
+        "names": 96,
+        "whole": 96,
+        "assigned": 96,
+        "reordered": 3,
+        "uncertain": 1
+      }
+    },
+    {
+      "part": 15,
+      "header": "94c557b8a6364f06533b8a514a2c047d18021d4af7d9b3958ce95a106e5ce340",
+      "compressed": "73c87f7fae13ce70445f88937500b120c1ec07e241d78e6a38f3722e938b47c4",
+      "raw": "09e535a24d2055d9bc965875d8ad86bb2ead3aed7c4e90b40994933bf2c1b25e",
+      "file": "da064e5ca9f582fa782de21b816afdb0b33fc3ad5be4babfe574cdf037f400bf",
+      "claim": "5397bc8407a2b150b46f7b0dbe2d7d945011dcdb9dd75c24d501d97d63153007",
+      "writer": "claude-opus-5-5",
+      "request": "d4d66a206a20ecf15c74071171967bd9e058ce045257bb9fb39e05d96f9ecb45",
+      "sourceHash": "ee2b5789eeb6d9b8fb497d7fa7142398232ad144ee20252b7070b1fe7bcc3baf",
+      "counts": {
+        "attempts": 100,
+        "read": 100,
+        "names": 93,
+        "whole": 93,
+        "assigned": 99,
+        "reordered": 0,
+        "uncertain": 1
+      }
+    },
+    {
+      "part": 16,
+      "header": "af45f0b711d522c1c0c9e76e8cf58a59aae819990ff7fefa30501af16c9a06ab",
+      "compressed": "d907f16e51c52b5c8acb267139627567f94bf0ed2614f2f05f68ec37d662896a",
+      "raw": "7c900bdddaadaf5fa704480051fab45d5b45d60addd5dc4231d3e3cc8db207e8",
+      "file": "c5b4bdc655c3d178228dc21bbb217ecfa51e1c7d8ee4815d2224d1fa5beee29f",
+      "claim": "598f100931585d6f0b8c099dbeda9731266e65ee248ceaa9ff2a4f630ff5f878",
+      "writer": "claude-sonnet-5-5",
+      "request": "be25e259be1db14338983cf8559ef1a3506e33f1f3504534ca80a8d936dc3aef",
+      "sourceHash": "8bf0e094dec624ee7b630525023a1b8ba29d740140aeaeda7f656f04ec186fff",
+      "counts": {
+        "attempts": 100,
+        "read": 99,
+        "names": 93,
+        "whole": 93,
+        "assigned": 96,
+        "reordered": 2,
+        "uncertain": 1
+      }
+    },
+    {
+      "part": 17,
+      "header": "f073e3eb89f5e1b99a0b7e16849d62f5f54a1f18716d27c614443ce9cc6d38ba",
+      "compressed": "3d9f40500e7172050c7e91335a9492b0d90f8391b60cb109c1916d46db1f1e09",
+      "raw": "f3573f40d2cb704181992cbf4ce4bec6077f2be55c1d03fda9abf40ad8517507",
+      "file": "37b2f8049d3361ed6c7a8136414a7015da759202490c05483cbf2551a2c9bddb",
+      "claim": "c234113f53c6678b58d411052dcfd957e710060f41e626fb8113540f1f699692",
+      "writer": "claude-haiku-5-5",
+      "request": "0e4e76d22283360fce3108c35ce2879075a8b1339ebb40d67a003baae0006190",
+      "sourceHash": "868e183549a807bfaa7fc0e49c9fce5008f34665cc864ed3d259b162683e67f3",
+      "counts": {
+        "attempts": 100,
+        "read": 100,
+        "names": 94,
+        "whole": 94,
+        "assigned": 96,
+        "reordered": 3,
+        "uncertain": 1
+      }
+    },
+    {
+      "part": 18,
+      "header": "06ab96825a1199b4a2559b8af7edaf28e4483aa51587f9e65e00d4e526d8d391",
+      "compressed": "93e41cbaa5683fc8dfc0d300582386ca5bcd77c03303f41bd232974801d8562d",
+      "raw": "7f1911dda320b68c6d44c22b41c07eacf8996a5bac426937751b91e40ee4d79b",
+      "file": "e11ab7318f26e717495409cfde241a73af3c7529aabc8d8998f5397b5fe1edc8",
+      "claim": "88b82aa7e1668261a1fde0a289efac91e786012da3abdd6c07c753164dd8a9bc",
+      "writer": "claude-opus-5-5",
+      "request": "4378e9c9ca93b4055288e342f9c3eef2e4133d0d1096ab2650f19b6eab18ea5d",
+      "sourceHash": "18dc95e4f1ee42b5987a5e621e5ca0deb01923f2a65bba7612e317127ddfced6",
+      "counts": {
+        "attempts": 100,
+        "read": 99,
+        "names": 92,
+        "whole": 91,
+        "assigned": 96,
+        "reordered": 0,
+        "uncertain": 3
+      }
+    },
+    {
+      "part": 19,
+      "header": "f494f75f1ca61499a0f1604d0c1bc55879a214a1517a387508d4f1db18e3dd98",
+      "compressed": "a37f0cf2d39b70040742ae2f0b9505bd91176c58ce59960a079144bddecdf91d",
+      "raw": "e05602c96d4acfa3e1c8b6bc8bb0c4fe3f6a17799c1ae4d0304f3d52ad1ef5c7",
+      "file": "6ca1c72e10edb5bde21d1bfc1e185ff10e29407152e2f5f85c36be24e480e4fb",
+      "claim": "b5704bb5e548182170f34e2d712cf2d8618adbf5b019b69d1f6c4ac0595388db",
+      "writer": "claude-sonnet-5-5",
+      "request": "73712c6b2880618cdd794b14ec655a45bd5438c2375bffb94da3e21ef5eb9952",
+      "sourceHash": "1ba56a1e737214692226ba5ad2989b4fadb014e46b37c10be4f92044c35eb338",
+      "counts": {
+        "attempts": 100,
+        "read": 99,
+        "names": 92,
+        "whole": 91,
+        "assigned": 97,
+        "reordered": 1,
+        "uncertain": 1
+      }
+    },
+    {
+      "part": 20,
+      "header": "2ae83e53ff4e6a71c003a0bcc6f622b1debcfb087c87bf6e85814bba1c491862",
+      "compressed": "127807ad9c1655954fe9422ff99e4e2a6ec002a3fa0fc2dd03b9c7a3fc11a9b8",
+      "raw": "c4c21be94272353f75f73c97cfa1b3e4f727dbd5443139e2fa0a451a91ccdffd",
+      "file": "5bd60cfd5f944f39af570365d888d556395bcacbadb57b97bcca0a3f2ed688e0",
+      "claim": "dcaae951d89428b81f7dc010b4d3bbdcc1b370d33969db498cdb37430a45f60e",
+      "writer": "claude-haiku-5-5",
+      "request": "e1ce596aafecc242fc5edfd8acab2d64d1547630fa1637d9690dc3b928148862",
+      "sourceHash": "6d003815639662395add3af121485a1d3b240721cdf45dffd23ad1b697b13733",
+      "counts": {
+        "attempts": 100,
+        "read": 100,
+        "names": 91,
+        "whole": 88,
+        "assigned": 69,
+        "reordered": 23,
+        "uncertain": 8
+      }
+    },
+    {
+      "part": 21,
+      "header": "97ba702dba6007d62659e6394f63e4e5e11a010c700bd9df9a1c2caeb9bdcd14",
+      "compressed": "1cdd5919520194e79723db86e1d4aac70a30596837b3d17e03c89c1302b03956",
+      "raw": "3cc92bf74aa0b77f7c8ce6c457f543aeab10e44c5a5c8d3ebef7e86a6c174da0",
+      "file": "14ff6cddaf118cc0889f275226c691ed14a30a2efd4ad726f50a908b8278c7ac",
+      "claim": "3404b0f2379caef9c69eaa2104b806842b66e87b73553c68e91c3aedfd49a798",
+      "writer": "claude-opus-5-5",
+      "request": "da9a74b509c82f559415ee4e267be1228efb00688d2e1f974f215902c886537b",
+      "sourceHash": "2904bccf0be5a16989d60b3a51bb5a23505608a9943dba0cf5f6ddccd23162e8",
+      "counts": {
+        "attempts": 100,
+        "read": 100,
+        "names": 91,
+        "whole": 90,
+        "assigned": 97,
+        "reordered": 1,
+        "uncertain": 2
+      }
+    },
+    {
+      "part": 22,
+      "header": "db37ea942ccb438a88d829d71d2525a56ec99d346585118ac2cf3b2690846bc9",
+      "compressed": "15b10e83f316ad0861a217d681b2026a90e264080a688caea1dcf9da5667d4b4",
+      "raw": "5f2db021af0037d60d80c7f0858b4150ad729a50a4cf69ae83803b607075e666",
+      "file": "d9c666224db0b11825a199c156b85353c10145552ac455d3664a9c409c25bb72",
+      "claim": "924a24b2129af10d923716fb417dd17df5fd8816cc0470c27fe5dbffda79bc75",
+      "writer": "claude-sonnet-5-5",
+      "request": "a94df37f84819bf9a60839b9200606256edaf8e18dcf9f4e32e3bfa7644e3eef",
+      "sourceHash": "a577fe64fc629bfdff6c0e30e9b8cc1cd7b48676e59b6fb01e5fcbd828eb1d81",
+      "counts": {
+        "attempts": 100,
+        "read": 97,
+        "names": 89,
+        "whole": 89,
+        "assigned": 94,
+        "reordered": 2,
+        "uncertain": 1
+      }
+    },
+    {
+      "part": 23,
+      "header": "9e06896e3702fb1fa020b20c90bd84ec613a1c0b3fef4bfcfb7507f3ad40313e",
+      "compressed": "c82be5e5b7371869a1aa3dac318b91131e028bcdcca15af1a438ace1a1ecc82f",
+      "raw": "b49966ff416dd16dc69f1e60c202c0ccd4e359cce2ef7c9702131c21e42444cc",
+      "file": "9a8a74112a6dbf32f270a365133f44e45bdfc3a4fe16a2e95c3e0091b2f17613",
+      "claim": "24e5caeb7d5a5cda4a7b7311bb47b00bb9da16e8841027f6efd18b0643ede05c",
+      "writer": "claude-haiku-5-5",
+      "request": "e6a0b3d411505d5bab064be44385b0a4a597b40e0dd987086e9e6077424f5b05",
+      "sourceHash": "66c9ab13db07c5d45f653f528849750d5eb0ead6863968ffb20bf7ab614aa9d0",
+      "counts": {
+        "attempts": 100,
+        "read": 99,
+        "names": 94,
+        "whole": 94,
+        "assigned": 96,
+        "reordered": 2,
+        "uncertain": 1
+      }
+    },
+    {
+      "part": 24,
+      "header": "5abd91b73dcf33e8053f1889dda4680c1896a6d3748fe98a64c9719d30d030ec",
+      "compressed": "e9ba455cf8104697bf483f39ab95c67d74b114834b9cf650fcf2eb17d1cc5201",
+      "raw": "c3bcdf2ad102588f7f34d8018ec9f736225a233b7a8691a89e46c66fb44b9765",
+      "file": "ed2e6d3b939864f8f0139924ab0a00e229f9711cea6c7accffad72b5195f4cb5",
+      "claim": "97de1ad82dbe548e5a33ffae967723797a4dfda9388c31e6a220ae51c3fb5ccf",
+      "writer": "claude-opus-5-5",
+      "request": "ef13eda8471ff766b448d9e878117ff8741ecb3701026a0c017ba05a337a9925",
+      "sourceHash": "c50ab1fc1e39ea34ad4187c99e8a1a17d370711aab96aacdeba21f32d677e215",
+      "counts": {
+        "attempts": 100,
+        "read": 100,
+        "names": 88,
+        "whole": 88,
+        "assigned": 56,
+        "reordered": 38,
+        "uncertain": 6
+      }
+    },
+    {
+      "part": 25,
+      "header": "8c17e154e9992816b1b15ce8ae793191ffa0fab87a9985309e8be66270b2c5c3",
+      "compressed": "ecd0f60268653028cefb0f8fbf0b3124aac13a73e8cbd698d0fb716c7b480cd2",
+      "raw": "d9cdaeee95f60d959118f983f1d8e4b3ca29956236ad98bb7ecc0e70290aeda1",
+      "file": "b87508d1a3e1f26e73fac29702cd80371b19b10488ddb65ccd3274b9a41b2e54",
+      "claim": "cfad19f0b05759da4e9531549bc4f52e6c1acf941862a9be82bc632dd21fd4f3",
+      "writer": "claude-sonnet-5-5",
+      "request": "8b75f4b5ef58dbc9e14f7cdb9ad63c8c9f61b549cace503c5138ea5d4112c270",
+      "sourceHash": "3a365ca22ef1840e3fb1fa18cfaa81f0fd63c2fd59a949c177b0460ec7b1eef0",
+      "counts": {
+        "attempts": 100,
+        "read": 99,
+        "names": 89,
+        "whole": 89,
+        "assigned": 91,
+        "reordered": 3,
+        "uncertain": 5
+      }
+    },
+    {
+      "part": 26,
+      "header": "141531dfac8c8c1aabc5589e5c29934deba0e9e7416741a28ce3250daae91d20",
+      "compressed": "6874da241672aee0cdeb55a7a2adfd2ebf98178470ef29d3031e48e84623a7af",
+      "raw": "b96045df354dcd4fcc8a5a936aef4f6f24409565fe8ae63e5a9b4116c6dfd9fa",
+      "file": "c2229f96f347b572566e3fc1f232446231a53cb90569af47295127c17a2a6836",
+      "claim": "906128cf8dc06273acb07efa514e0eee3fcd3fc36fe8515dc98fa5c35631c63c",
+      "writer": "claude-haiku-5-5",
+      "request": "362618f30f6f03c3e474ef6801339e5592e07aa2f37c44091045f1e92c18f64c",
+      "sourceHash": "16b9a48a4c5f25e39e6806b2eceeb18a550224d3dcc86f07960ac640707bcb95",
+      "counts": {
+        "attempts": 100,
+        "read": 100,
+        "names": 93,
+        "whole": 93,
+        "assigned": 93,
+        "reordered": 3,
+        "uncertain": 4
+      }
+    },
+    {
+      "part": 27,
+      "header": "2cde0a82b2525ac6eadc34040171e89ed982a5cadb434fe3b1d18cb1e2afa184",
+      "compressed": "cc706934bd5bed76125fa8a15c4b2e443464359ff6942ab7c236c6f9a58a7d51",
+      "raw": "4c753df0de74921b9d26898dc52a7e85f33484943f3a74105e47449a2fbd7e28",
+      "file": "9b578c52013ff0b51d6cb6661d14a13678a2e9003026140d1874bd868da9f211",
+      "claim": "7e87a7990830533a7b72e3daa071545fb3e1cc85ea512cb3ddcec96907edb08e",
+      "writer": "claude-opus-5-5",
+      "request": "d7267e8d8ba270018285ddf1b6e98f8b52cae8e543bd260a19d4f7155705a6b6",
+      "sourceHash": "7d2c7a0651af1e828de90f6902b17fef9f52df2c60ec10bbfb8d1aa8449df932",
+      "counts": {
+        "attempts": 100,
+        "read": 98,
+        "names": 91,
+        "whole": 88,
+        "assigned": 94,
+        "reordered": 2,
+        "uncertain": 2
+      }
+    },
+    {
+      "part": 28,
+      "header": "84131491a4348986ef146a4a68e54bfd3c082a3afefc96bc8d965775f8bbb624",
+      "compressed": "412fe2439a22689f7faf72fbad775e0922b6627a963965a1877b9094414a3a27",
+      "raw": "1e4e1ebe3a9d6fbcca1b14e09dca26bf8ce6648710ad5f44f779196e302ec23c",
+      "file": "1d970a58f98d2574249234a8b4ff9ab3f5ff50c21525e8d2c19f0b6aed42f0a6",
+      "claim": "cd34edca3ab80adf9481f034a2df832355233bbb32d9d0f9f1272286e411e909",
+      "writer": "claude-sonnet-5-5",
+      "request": "1b0a6f61df12ca1c161ccbf508cd5a5282c6ab398fb32c627da7f32568e7a681",
+      "sourceHash": "5e9573eaa835400d81dc29d154890497bc85602ebc790bc2d3b587cabd75c1c1",
+      "counts": {
+        "attempts": 100,
+        "read": 100,
+        "names": 96,
+        "whole": 96,
+        "assigned": 88,
+        "reordered": 10,
+        "uncertain": 2
+      }
+    },
+    {
+      "part": 29,
+      "header": "19dfce18a872ae484783eae07883a436819c83fbef5eb3e43474da1e8a33c2f2",
+      "compressed": "d8b69b7a112ce16f0328862e9ac740ad677f0a1ce650eb3402204bf43eb62e3a",
+      "raw": "35df51da8b92cab5d5e48ddc783c763c475a1a39f646cbce8b71806b061e8136",
+      "file": "2d8e014e32fdffd41e7d970d5def0f5ca12b45e459a2355f23e0f8c7dd7945ad",
+      "claim": "6b99f8e2b19f570a237ab8477d8f50ce80b3ef66d7840e46d806bffd4469e625",
+      "writer": "claude-haiku-5-5",
+      "request": "b8465fe9e6e50fb2b681d7f562285b475e00d48cef4b1552978cbb2edbfc94a6",
+      "sourceHash": "fb827d2ed154d56b4393f709768fc0998896f38b66bf8a8a66b2aac0cc20b86f",
+      "counts": {
+        "attempts": 100,
+        "read": 100,
+        "names": 90,
+        "whole": 90,
+        "assigned": 91,
+        "reordered": 2,
+        "uncertain": 7
+      }
+    },
+    {
+      "part": 30,
+      "header": "9142d5c66918b577952cb7d288a4deddce12fcedb84da8ab42f3bb26cb60fa70",
+      "compressed": "3c49087f240516f4fa543595109aecb1ea3a44e7c73b45eefc889d81f237fcae",
+      "raw": "ba744b0ea91054c6d955f2d98bbea3884d86aec68769d97e9f71bb8b58c1650c",
+      "file": "02ba9f8e6df5751650dbeb82ef41a3040aa1b074a33e16e9f1994267236b8644",
+      "claim": "ee4d41fdec7deb4eee3ceb20dd1e65fc0482a53eeefcabee389380a49b12bea6",
+      "writer": "claude-opus-5-5",
+      "request": "1aa1a28b5cf5988a74a4af4a89f19f32a8a2fbb5a7992e09f8687872812316b2",
+      "sourceHash": "93c3101ab32397f3a077822b4f125941ddabcca1f0ac0b66d3f1a0c8ce09a4db",
+      "counts": {
+        "attempts": 100,
+        "read": 99,
+        "names": 90,
+        "whole": 90,
+        "assigned": 99,
+        "reordered": 0,
+        "uncertain": 0
+      }
+    },
+    {
+      "part": 31,
+      "header": "7109a02f0d04af91e273b4a55c334f67d3c0fccc6a91601402c0b45589c4d152",
+      "compressed": "ca2ca410713c22f125f9c1917bc7b83a4f50ed5ba538f1a215f40b83fc2ec8ec",
+      "raw": "c65634ea8a8dacc13bda79a0d819dad1eadcb099178c2f43ba1a17f1c94979a0",
+      "file": "8e7930558ea0f40b0ebd15f61d31692ab13d12a259db0e270461dedee89b5c5d",
+      "claim": "4017c34a4d972dda5d9b77e4538c69f1328516b2043ac58d3ff87c49132ffbae",
+      "writer": "claude-sonnet-5-5",
+      "request": "3717fe8087d546e931c0c49df270c84ce246af4bda3bc35407e64d0cd07b025b",
+      "sourceHash": "0c88863de3f1083a7838e33f4dde2e1c9f8ba065daaffbf58a0133d682e313ff",
+      "counts": {
+        "attempts": 100,
+        "read": 100,
+        "names": 95,
+        "whole": 95,
+        "assigned": 100,
+        "reordered": 0,
+        "uncertain": 0
+      }
+    },
+    {
+      "part": 32,
+      "header": "1320d39d0a23e769d73d66ceef0d2b8f941f3e38a7a00eb1592e1416a2510c36",
+      "compressed": "a437cddc197ef48a95bc52997f486bc5b561a8d286950b21595bdc247c8da062",
+      "raw": "e255ce8a135f51418515b847a32de1ad0c40c1c4386cce6f4225e7c7c62c74af",
+      "file": "396d30f691cfd8ccac014e4c42b9f4e469fac0c1877a13174d52f066c8002f39",
+      "claim": "2047ef55abcb87b6a1af64c89319bc75ee9a8e027c0337c11652e3ffd1087647",
+      "writer": "claude-haiku-5-5",
+      "request": "5fa688bd9d222fbc427a7ac0c3a3c441fb2e50bc471fa778fde63e464e117732",
+      "sourceHash": "c6edf150d64ee04950cf12af3e7d985fc412f11e4a1be4236c67a25881256eca",
+      "counts": {
+        "attempts": 100,
+        "read": 99,
+        "names": 95,
+        "whole": 95,
+        "assigned": 95,
+        "reordered": 2,
+        "uncertain": 2
+      }
+    },
+    {
+      "part": 33,
+      "header": "cc125bed43153ff7fa1ec0b67fdf46677ba84419201bc1226277e5d213fc5abe",
+      "compressed": "74a5970fac9f44d54c32334be43aab323e531e754ae33934039371566e7a8a58",
+      "raw": "fa0fdc287b71852466dc954a22904dc3378c55f45c804471d983db55b21c21d5",
+      "file": "c803b13a3a87b361a2cf7f8cea6a22b6835e0dd67b955c97fbf64b5a5f098c57",
+      "claim": "dc3102ed92d6683a74663142760aa4bd7a9db07ecdd5ab89f442b21509d0aa1e",
+      "writer": "claude-opus-5-5",
+      "request": "a58caa757f93b82a03c4b2853846fc2c1de09fa0801f1e6e1052f2e9ffe6d2ec",
+      "sourceHash": "5b9fd617ec57d5e21c378971589ab88fa78bae979052ddbd9a5ae5b3025082b3",
+      "counts": {
+        "attempts": 100,
+        "read": 99,
+        "names": 97,
+        "whole": 96,
+        "assigned": 97,
+        "reordered": 1,
+        "uncertain": 1
+      }
+    },
+    {
+      "part": 34,
+      "header": "a261b90c73420ff49fb82ed1793e40df4ce8cdaff549cbacb12dc701415fc083",
+      "compressed": "a958db624fee98252e80c14bdb42c60c363f17dcbccad24b22b5dffe2e46b59a",
+      "raw": "9442b6b2e9608a35bf8cb78c73de6096058f6e6539aaf0f057cb787edb60a336",
+      "file": "a6b2ded6c8570c8f8bcc76c8f0850a42cd408b0868f212646423b22e5c54df45",
+      "claim": "d3bdca00f07dad676a1adf1868a0b3d7b7ebb64611a579eb6dac6e358a95f5bf",
+      "writer": "claude-sonnet-5-5",
+      "request": "e8eb8dec730a608f487a8d88904359b9685ae3c30e0fc285dfcc4a0be723492a",
+      "sourceHash": "70f133fc6ce58737cb9e77b5c0869f5b0050146d6e3c259ace40adabd24705f9",
+      "counts": {
+        "attempts": 100,
+        "read": 100,
+        "names": 92,
+        "whole": 92,
+        "assigned": 94,
+        "reordered": 2,
+        "uncertain": 4
+      }
+    },
+    {
+      "part": 35,
+      "header": "223b844552e92a5dba11ef2f89b6e4bc6d5f2a5d94e5f58f56e511768366d5d5",
+      "compressed": "33016c3b3cafa9b95ac3a042d7073da733510d9af537c7a73e3139487b336264",
+      "raw": "4f9563218b18b17d4d7f120235fc7fb5b17c94f787deada4369c176aff9b7619",
+      "file": "a02d7033d3f440acf7de1c4109935fd5755c81a4241079d44e1e7272dd6b2f47",
+      "claim": "c4b66805c13309f9e966e7af9ee34c880eb1dbac23b58364b1ea73a465094f6f",
+      "writer": "claude-haiku-5-5",
+      "request": "354bb868a8b1b96f4b3c99c5617794727df89e37d7887d993f0593d3b8b80fa7",
+      "sourceHash": "66e08780e25be144ca2148e5560fcbd5fb1676edcb5248ab07ed68e8a9b460ce",
+      "counts": {
+        "attempts": 100,
+        "read": 99,
+        "names": 92,
+        "whole": 92,
+        "assigned": 78,
+        "reordered": 16,
+        "uncertain": 5
+      }
+    },
+    {
+      "part": 36,
+      "header": "288b9ef5568cdf7cb858803ac59c7c65552fd3725edc856130f9a8a9a7ae91ca",
+      "compressed": "fffaeca520f121ea00f2c1f8f5dbdb9a331d9421af3f56dfdde2b78996daabc9",
+      "raw": "02c1b89f260b99c4b6d72cc5343494ebe7299c3acb8f9c33cb3caee3c35be349",
+      "file": "4614b81f1184571dad16ae92b3a3a526c19fe258246533f0f5633227397ac5f0",
+      "claim": "5b4ea2a099279a461e9743c10c36a1f5bc912dc5d73d142e229b4d3d1da60586",
+      "writer": "claude-opus-5-5",
+      "request": "99cbad9a9b849c5fbf5222e7518a6d975851951d64776933e8350bddf3f94418",
+      "sourceHash": "46289ca1e5869a2c676addfdd56afb026e3214c65e0a38ba044015a41bb042fc",
+      "counts": {
+        "attempts": 100,
+        "read": 97,
+        "names": 91,
+        "whole": 91,
+        "assigned": 95,
+        "reordered": 1,
+        "uncertain": 1
+      }
+    },
+    {
+      "part": 37,
+      "header": "071b4ae2096f612b2866cd19c0ebf8474cad600e89f79084aa4229651db04168",
+      "compressed": "cae3a5b34f29eb317fcbfc3ad64381eb3a7a09812c678c10fc056b0ecf0be413",
+      "raw": "d486fc48ff67f3af21b7f0ca3dfdf1e2c57cf92cef6d102ba56291489e76567a",
+      "file": "521a3b1faed3f07b676384c87674ea812d2376aaef8cd7b0f5a68fd7c683a391",
+      "claim": "56040367b3ae67ab94f48467a4f5b14e86504c47c8a2f4e58d2389765816c98e",
+      "writer": "claude-sonnet-5-5",
+      "request": "92486592c42a5cd93e5e5982e93abee35fe465382f9f509fa12063a3adbd1c62",
+      "sourceHash": "227391b66a20b7f1b31df1188d7c88d97c228ea84e193c983acf9a4dcd925a70",
+      "counts": {
+        "attempts": 100,
+        "read": 100,
+        "names": 97,
+        "whole": 96,
+        "assigned": 96,
+        "reordered": 4,
+        "uncertain": 0
+      }
+    },
+    {
+      "part": 38,
+      "header": "f1999296433443e8e75af7fb3d54c893642a856b76bb441c4563f0a4a8653785",
+      "compressed": "a1dae14eef2c68fb8ae8212dbc81d3ced2b4cdb95caa64169d029feb8b3f3e90",
+      "raw": "740eb83568f0bb84d42b27df17cc31f4d6d556a4ae1343857e608aff1e209a40",
+      "file": "692310ac81580dfc5850e4cc6f52cb5599a25ba4a4fa2e761bc8c69f360b87ce",
+      "claim": "87215f114736e4515e3c0bfbfb6ece1226c8457fd372c6f9b10982063245a7ec",
+      "writer": "claude-haiku-5-5",
+      "request": "520b0c26304259a8e65a5feff8f63a500e28a1228468f8d2839e97f12210ba33",
+      "sourceHash": "fb6cfa33135ec8c8900fd6c6800e0e07f0106d8291200598f1b4c6494e49a97a",
+      "counts": {
+        "attempts": 100,
+        "read": 100,
+        "names": 96,
+        "whole": 96,
+        "assigned": 90,
+        "reordered": 7,
+        "uncertain": 3
+      }
+    },
+    {
+      "part": 39,
+      "header": "e2819bc5476c17c0858e8aefccf6c8b75ff8b99d923a0246f29b8fc3429cbe4a",
+      "compressed": "3444ca3564e7fa76c0c0c3970b0e68fcea6634f58c2ef8bfb505c8b8f6c99612",
+      "raw": "2969f07dbb88b40ba150576ab85e0be09a525710e110f42a304f84ca6e3424eb",
+      "file": "b6a44a59dca853a557c32a8b062d38d11bb5408dbfa90e051844679af7a515a5",
+      "claim": "dd12aa8e4b2be8b436475955ed96e295a2c4f72e5070562a371a938d1bc03a56",
+      "writer": "claude-opus-5-5",
+      "request": "1e5168f59feb5f7c3ec7256d3afd0f4050d27c53dea1a024471600cff3412134",
+      "sourceHash": "b7114fcb05cfe209490ce150db4489fd2a27148df7e59174b5083004a9c85778",
+      "counts": {
+        "attempts": 100,
+        "read": 99,
+        "names": 96,
+        "whole": 95,
+        "assigned": 98,
+        "reordered": 0,
+        "uncertain": 1
+      }
+    },
+    {
+      "part": 40,
+      "header": "b0994eac12299d94ff89cca41338e2c8c1374b98fcc6e5b96742e8bb993f6d44",
+      "compressed": "33896a4132c85748ffd9a3c5c4424c24f3b3146a7afb4dd5aadc3549f48188a2",
+      "raw": "560ca56364c6ce44c5382d7e0c943128929252bb3687a779eb98486ca477eab2",
+      "file": "4dc317c05d167efce9e4490ae83f38117dfa3cf4f0db4cad8b9d5d7f92c51172",
+      "claim": "4064d2db833e4315f2b5efbae1795c92f428a70d7f54054a9c192b32d7f4ade2",
+      "writer": "claude-sonnet-5-5",
+      "request": "d05bc86e4a475b5c3637a2ee99d03ab27cf6158764ecf6ebaa67cca14f37b706",
+      "sourceHash": "ff3889b7f78133d266e8950493073df7d761526da1c885f66d5858f4fcb471af",
+      "counts": {
+        "attempts": 100,
+        "read": 100,
+        "names": 90,
+        "whole": 90,
+        "assigned": 95,
+        "reordered": 3,
+        "uncertain": 2
+      }
+    },
+    {
+      "part": 41,
+      "header": "f8ac48e815e53e16fe939b5db9be7f0eb87f69f512b0e3a58e186f1b8a4c31b9",
+      "compressed": "4170cefed1b9308e2218e6bc5b69c6cff3359cd17ba708a9f6cf1337dfd2d3f4",
+      "raw": "7b85983f54e701755b0eb5468b67675383ca30aa961ba5497542249e500a644c",
+      "file": "3d795a514175088e694f5c1b7c91db0eaab988b0f46a62e2cdca363444fed436",
+      "claim": "fc9182bc8a2e300609484c990e411cc444fee997cec6be7f8fdcc99d0cf7329a",
+      "writer": "claude-haiku-5-5",
+      "request": "8e1a80b89f921129063e7f4f2a1b2a167b3ffb62d41a88e82943f86d57b1ef3a",
+      "sourceHash": "cd31816833b3047c4cd47f8c5e2548a798f457013533b3facfa1d18adb2d8466",
+      "counts": {
+        "attempts": 100,
+        "read": 99,
+        "names": 96,
+        "whole": 96,
+        "assigned": 99,
+        "reordered": 0,
+        "uncertain": 0
+      }
+    },
+    {
+      "part": 42,
+      "header": "4a22ecbfc1d6402cd3856d367b17c1e42901b4495c7e057c324ecba8b628ece2",
+      "compressed": "24e2c64ef181beea36f8c661a3b9f8357a28ea0df77494f4f5cfff6145bf1111",
+      "raw": "5f655103a9115ecefb563cda80bdc85e8ab6cd71e2c66136c0335ef58828d89e",
+      "file": "7778d4043ddeadcc7d8b2ab2834df357d968b95875f6a6577e4fd24b03a73d94",
+      "claim": "e93eec50c075922631d7087582ef4aab012a8bea1dafab7f83902ade5f15404d",
+      "writer": "claude-opus-5-5",
+      "request": "0981f977381f3cd226b545ce7bf0e2f4540cc3ae43162f0c7efc5aa42914cbd2",
+      "sourceHash": "1af6d5bb51912aa8db5b5e1062cc03bcc98d12e90f9ec88819553c5f0276c8d4",
+      "counts": {
+        "attempts": 100,
+        "read": 98,
+        "names": 91,
+        "whole": 90,
+        "assigned": 97,
+        "reordered": 0,
+        "uncertain": 1
+      }
+    },
+    {
+      "part": 43,
+      "header": "8b083fe582e5bdbfc9a15791fab7c83722468dcc1d139135b87caf85d508a7e0",
+      "compressed": "961225272d85e7c53fc947b26d2292ecd2f53ec0a36dd2b34e8b37670b89eaf4",
+      "raw": "950337aea3a681cd0766100ade89b17c0e387ca657de7da6c54982cc25854c8a",
+      "file": "f96e60822924ea878715f6591b26a87576ba05b8137beabda3a45e11172f37ec",
+      "claim": "1d2878fe20aa17ee51b481e3763bda8d944d557955ea88cd27b3f6621e4cbe85",
+      "writer": "claude-sonnet-5-5",
+      "request": "49bdfc69c3b3f3529031850f7877b52050a428688cb60e206719c89643563374",
+      "sourceHash": "419d3c3a89ade5334366618272edb537cd88ed66aaebca096a33018ecbc80cd2",
+      "counts": {
+        "attempts": 100,
+        "read": 100,
+        "names": 96,
+        "whole": 95,
+        "assigned": 98,
+        "reordered": 1,
+        "uncertain": 1
+      }
+    },
+    {
+      "part": 44,
+      "header": "47028ce240b566439f20a951c2693735af8c7cb7f7097a4a5f8b4543bd086a83",
+      "compressed": "ab9169302307e0583550c641523ba5fe8ff66b474ebfbc597aafcc9b4a6cfeb0",
+      "raw": "fe1865d00f233af51518c37bbe39f7ab9e14d3b6bb0b6d295fcc0a3bd2583ba2",
+      "file": "56b6206631f8a187dffea4501a577805e44a1c2dbf7f380a25f7f267392ae886",
+      "claim": "3834430e5e7880034abb628eaf3c411c944383bd760610186f3b8d085b5f1e17",
+      "writer": "claude-haiku-5-5",
+      "request": "8ee7e548c7decd3e24e3c660427270e819a0625db36edd6902ad2c4972680546",
+      "sourceHash": "af9d6805423d1274d5bd0fd747c8baac1664b732d283db837b29fb215aba3467",
+      "counts": {
+        "attempts": 100,
+        "read": 100,
+        "names": 98,
+        "whole": 98,
+        "assigned": 97,
+        "reordered": 2,
+        "uncertain": 1
+      }
+    },
+    {
+      "part": 45,
+      "header": "b328b4d20774b2151ebedfed544c06f1e73ce3a757c3f01ee76619bb854dfd7e",
+      "compressed": "65272030593410fb1d45bca3d72c02ebe2a85f34dcb66373cada812f015264bb",
+      "raw": "6dde528fff794762525ac79dcb824b1510ddbca6ba84fab3a5bfd90f6c41d331",
+      "file": "a6f3665b686a1e61376ff67d8086d853e7767b3d826d6418ee4222e1ac2715bc",
+      "claim": "981264c7527e9612d99e6db7cfa620ea9b72de1da9e9a394c7b19d01bb847174",
+      "writer": "claude-opus-5-5",
+      "request": "1056f967c7157107e331aa1f556c18526eb4e714944e22a55fb97d552c1374b8",
+      "sourceHash": "86b27772adf09b6531597897631a4d0daf092a423ccbd359b12944b474024ab6",
+      "counts": {
+        "attempts": 100,
+        "read": 99,
+        "names": 93,
+        "whole": 93,
+        "assigned": 98,
+        "reordered": 0,
+        "uncertain": 1
+      }
+    },
+    {
+      "part": 46,
+      "header": "b1480695ec8ac9d129204cad342827d84991d6219517b78aaba164327dc459a7",
+      "compressed": "86ebfb8ff2b6885ce75b1448dd8167ae1218782025611a09124b1c1c98c55f55",
+      "raw": "328614a880f0bbf1ab146ecf03847ef95ea2d12f79395d845001ac880ea5a067",
+      "file": "854d19ed1dfb9f226e349c4c257dff08afff973b6e0cdcfcd7a7f9d7b6845ad6",
+      "claim": "88feed3964d29bd4d1e6542cf3b89c4ad16682391e72ba12c9b22d7510cc69d9",
+      "writer": "claude-sonnet-5-5",
+      "request": "3ace30460b4593ff418a8f7b7fe891bce3d5c4ff20054065b05da32267ededa4",
+      "sourceHash": "42891c13ca030497c988265198aabe383ca4b882d482bb2a097b792a3146ae2a",
+      "counts": {
+        "attempts": 100,
+        "read": 99,
+        "names": 93,
+        "whole": 93,
+        "assigned": 80,
+        "reordered": 19,
+        "uncertain": 0
+      }
+    },
+    {
+      "part": 47,
+      "header": "621714a34f77af81a79a46845cb50fa0e69e7bc6afaa0d58331bf64879ce30ce",
+      "compressed": "ee7afaac7e5b8445431f51d1fd1e799d7f160dd6249809cf7e6141bb5cfe99bf",
+      "raw": "7dcd67c0141504944087e436a2f8fc3d36010b493f6d5ee1551786635926fc26",
+      "file": "12d090f5e11d6e5f3dc3cd60db6bc0fb754e8aefd7dfe0be1b5852e643afe80b",
+      "claim": "53b56d737bc7cc874c473491ad320c01da3403d9b47136fa168cc329a85af3da",
+      "writer": "claude-haiku-5-5",
+      "request": "dfbee7aec5f6a0283fcd56cf40392b377cdddb81c7c5971327814b87d286eb9e",
+      "sourceHash": "40204097297f5ff72829a5eada8a2ead4852c4e3f61a52b17c2d92c16607bc1e",
+      "counts": {
+        "attempts": 100,
+        "read": 100,
+        "names": 94,
+        "whole": 94,
+        "assigned": 95,
+        "reordered": 3,
+        "uncertain": 2
+      }
+    },
+    {
+      "part": 48,
+      "header": "b42308f85e2418fe46404de2a1d1bcd2ab99223bcf68c2eef9a2cc8d61dde377",
+      "compressed": "f34419a37fb7277935149d18e559a6a90f7ddb108f97e0d73cb722593f08ed9b",
+      "raw": "be7bc6cc55fd3ebdbc84f3b7aeda6382a89ed331ef19582e5d8a196bb095551d",
+      "file": "3a626d05eef01a2b2b2059221ab812d1d1c9683ffbc54bb717141a15932f4496",
+      "claim": "1d5c18e62278f0109417b579365afea6b26634c838061d77fd29362a0fd69e92",
+      "writer": "claude-opus-5-5",
+      "request": "0907a692462584a93022f43dc410294d54165f4ee52f0dc798a4a648f9ad215e",
+      "sourceHash": "2df840d48ac53a6b9736bdb6783e93aa930c0c44acbba6906ec75294ba70d2df",
+      "counts": {
+        "attempts": 100,
+        "read": 99,
+        "names": 96,
+        "whole": 96,
+        "assigned": 98,
+        "reordered": 0,
+        "uncertain": 1
+      }
+    },
+    {
+      "part": 49,
+      "header": "08dc86b7a7ecb8f93ff8145d097793e77eebd42b1de92492a177c2cda1e6aa9c",
+      "compressed": "6e1c8e8851407850418c9cd66ae42df96bf0aed6c252d75c6e60f4bbf6c8d8eb",
+      "raw": "3eaa7544f62aac562b7a2268c4b1407c41cf4163b10b85751f5098d5ca3ba3a2",
+      "file": "7d512e61e71a5df51ae0ff4dc5783300a5acabbbd8286581e0cc3f2e53a01a94",
+      "claim": "3aff2726387f32ef43ea1342a41a441ccbca0285848336a74bce2ef195b43159",
+      "writer": "claude-sonnet-5-5",
+      "request": "2abb39332bd23c51e3727fae99b45f96b170ef8d71b3d6aff71d9b7d156a4df6",
+      "sourceHash": "e493949653afa062283f4382e62115bf0f4509cd70e31b755f5ed2cf26b55607",
+      "counts": {
+        "attempts": 100,
+        "read": 98,
+        "names": 91,
+        "whole": 91,
+        "assigned": 87,
+        "reordered": 9,
+        "uncertain": 2
+      }
+    },
+    {
+      "part": 50,
+      "header": "38208089b479f179c7945abfe749c3659dae2964797a9d4fb159c167fb1a03b9",
+      "compressed": "51442462adf145baf70041f8e4df23a130678412559daead0f84ee49cb571355",
+      "raw": "79425f9a122231b773b8e50fff807a98fcfe83869393c4b2add8963c4218e0e1",
+      "file": "1625e26bd9bd52e7f0edd818f2a1d09dbb1bd3b5921122054a814ced82ad3e74",
+      "claim": "6dc334707be7bbb39283ad8f486a41aba1ff451e96b0bcc5bc74a444317cc24e",
+      "writer": "claude-haiku-5-5",
+      "request": "25ad150feee9bdaaa5d39c1cfc0b52626836b0fd4eba95c7ab537630c30bf2f5",
+      "sourceHash": "de99375c48771416dbc51519de091d3b363d571a3bf738af6f0d55eeb046eb3f",
+      "counts": {
+        "attempts": 100,
+        "read": 100,
+        "names": 96,
+        "whole": 94,
+        "assigned": 96,
+        "reordered": 3,
+        "uncertain": 1
+      }
+    },
+    {
+      "part": 51,
+      "header": "ea551afda12125f188d918d385c98225f99cea906046ddeac6338573047ba521",
+      "compressed": "f11e5120650365c04314d860998d47caba20b8c8b02539322aefbc681556db1f",
+      "raw": "750798c7351113f5d5c691d052e34fbc34d5f4cb64d7559ba49fa27949d4dfb8",
+      "file": "331ee52e6e706f4b18617ea77ddb7fc4e71fa2111e9c86b61855433d3f675b97",
+      "claim": "c33ef04b3bd2f72efbae015e116aa617c5f7efe393ec846229bf24a1d25229cf",
+      "writer": "claude-opus-5-5",
+      "request": "3a0fc76675d25325828bdff6c166a611a228f53bf6d9b67bde4038e4908d865b",
+      "sourceHash": "1a6d944b5a534fbef7685c567b5a577dc02947408d284e7f822dfa0111e7d919",
+      "counts": {
+        "attempts": 100,
+        "read": 1,
+        "names": 0,
+        "whole": 0,
+        "assigned": 0,
+        "reordered": 0,
+        "uncertain": 1
+      }
+    },
+    {
+      "part": 52,
+      "header": "6a6130b225ac3f3b13e5a213d46f67c3768402c019e8339b3ee49b4f71c26bb7",
+      "compressed": "30e6456631fade3f84d4c429ea670badeaf74f4b1600f646a7b185b3fcc455db",
+      "raw": "bcccfe1dbc5b5e1e5c18bc252ed011d575abdcae1e42ae4d1f9e996ace3e03f0",
+      "file": "ec6b3b3b6f83dbd45f8cf219a150e55f305f08f2de7999d7fcbb914b529c9742",
+      "claim": "3bccdc8d35fdcee7aff2f966cbf95b3e27bece56d6c9390364e2d1f4aa42ad70",
+      "writer": "claude-sonnet-5-5",
+      "request": "6c7b7e6c1b28e11cc90c46a8f819052fb0637aeb727891b6ee076c8133ac222e",
+      "sourceHash": "eb3e47ab02cbd9f1f55b53344c4fd81dbd6a83202961a39c3e8cc8cb7ec585b6",
+      "counts": {
+        "attempts": 100,
+        "read": 98,
+        "names": 91,
+        "whole": 91,
+        "assigned": 95,
+        "reordered": 2,
+        "uncertain": 1
+      }
+    },
+    {
+      "part": 53,
+      "header": "60a89b1dde11eb3afe8f9d1f14982920e33c605285859e68e226981ba0035db0",
+      "compressed": "132330c0ddfc80a9489dd42c6ef94de7e7dfa1154ec5b272b65f24686547d8b1",
+      "raw": "fb3d85bd22dac868fd6428db544e0b395e854fae380fedb29a391607bf9d1b86",
+      "file": "3902e950e155419ecbf0d58a50e1f27338fbb1a81b64f4bac5e29b9fa2099212",
+      "claim": "7c4bd105e27464d08761d26861ac767720402a549317bce3d1ad8c921dbb71e1",
+      "writer": "claude-haiku-5-5",
+      "request": "bcb9ac0c90efa94ec9dee3ba18f7aca6909c5f2bed7d88efb346525c831c702f",
+      "sourceHash": "903ffe82f1c1d2d02400a8a68ad555f84e3e872534c911d56cdd84ca0081df25",
+      "counts": {
+        "attempts": 100,
+        "read": 99,
+        "names": 92,
+        "whole": 92,
+        "assigned": 94,
+        "reordered": 2,
+        "uncertain": 3
+      }
+    },
+    {
+      "part": 54,
+      "header": "b232c068fc02de940eb8f3f81d374ca03620d6b62327c8c46642efd8c1bd650c",
+      "compressed": "c97e3f8321335899fb9760fc53cb966730a5e1d688db6bfcf5fcb61799dfda79",
+      "raw": "8ce031dd3db916f0230861af6ff932ade42b2826c6b6c941dc16b124401e2c44",
+      "file": "2b55ab73a66d27ff8ac2f2f56a6e19f2040ec2f62d06193377fe87a9ee9771eb",
+      "claim": "cfa06686cce87a3870477c54d29fc671b088327fea6c2e759c58bcd89de1b7bf",
+      "writer": "claude-opus-5-5",
+      "request": "3817d0604a92a578eb8a9428a1a1c5685d7deaa1fb6cfb279bfc2b212872ae2b",
+      "sourceHash": "cb0a29ccfdc1e74b57e50a780fbdcb9e4f78ffa74be625b91a85f76c6715170a",
+      "counts": {
+        "attempts": 100,
+        "read": 100,
+        "names": 96,
+        "whole": 94,
+        "assigned": 99,
+        "reordered": 1,
+        "uncertain": 0
+      }
+    },
+    {
+      "part": 55,
+      "header": "44edee1b32472e1f030463ec5fa0d6d623ac957db820cf9a36de754781d8c518",
+      "compressed": "afd1ef13cc738534afd3dceb77d3780dc7cfd9b0983c36656e303d596a0543d4",
+      "raw": "e2945fe0da205d43d98ae3896dbd3688c9b0ac7c80792e1b2d60809b82928da0",
+      "file": "641234a1491eb90e4e84dc5e0d67d85a5ba67ce84153935233b12c6ea448a71f",
+      "claim": "3037f72a6ab3a2b4037c42a1c52ab82f73bd99fe1d5644861b6c7c80f8c636c6",
+      "writer": "claude-sonnet-5-5",
+      "request": "f1db1834b322cea958398d76c147e8d7acdeafc415c78fed6eeee00e88499c86",
+      "sourceHash": "f0c0a94d7b72a49e053db1a9b18c7f73241c521e814a74a94242498dc1b60acd",
+      "counts": {
+        "attempts": 100,
+        "read": 99,
+        "names": 93,
+        "whole": 93,
+        "assigned": 95,
+        "reordered": 3,
+        "uncertain": 1
+      }
+    },
+    {
+      "part": 56,
+      "header": "902fbe14049b97b9236a4c452e12d18ac2f7c8a9b1fcc8695e786e4c4f8b9f0c",
+      "compressed": "8b86bc42d5aa0c88a2d9dc2c656c25ac5b32481094c411e5a17969e906243371",
+      "raw": "89579adb2bb46f9fb320535df973341cf57b03a2dfe9d3dfee5d7ed1c0a88ab3",
+      "file": "cc4c056ef28dbdb0f42e92ccc080b866c94e427f6708cce27c32d89001f63cb6",
+      "claim": "032ec8f4f9d6c6481e5f379ba0891ed18ac12e7f3d2c580bd8b5727189d266dc",
+      "writer": "claude-haiku-5-5",
+      "request": "cc1054f4a241917adf85c6aed552e713bb375a058eafcfa99d46436d32d9e00d",
+      "sourceHash": "cf359d1a406624a7120aab7f05430e024aabde193d8580ad72c87fb067cf02a2",
+      "counts": {
+        "attempts": 100,
+        "read": 100,
+        "names": 88,
+        "whole": 88,
+        "assigned": 82,
+        "reordered": 11,
+        "uncertain": 7
+      }
+    },
+    {
+      "part": 57,
+      "header": "9c42a5d43828efd51ca131979b9994f41d6c68c56d916d20378da07369ba6a1d",
+      "compressed": "4c02d5a9a52c17b0e5f1d81a9c6e32516d0264821a150ba97a9db52edbeb9232",
+      "raw": "716b6e1392e3d8ea54194f6a8ff54ec4997e7aa3ff6992c52d45dd42454e4cc4",
+      "file": "086bc70596bd13f13a454359b792469985a80929936dac3fe3b12cb9c9cd2ddc",
+      "claim": "d6db855ef3d5243bf216efd7929a1e5fb062213a852b6f231f6af1bcd8e1666f",
+      "writer": "claude-opus-5-5",
+      "request": "dfcb7dae13cce6008a368bf2cd366090475d934962021bc80ed59ae590f52f5c",
+      "sourceHash": "d0c0aaf8f06d9b5bb6873ca6980922e1a2104028ec3f6ca88b7a7a966b61c121",
+      "counts": {
+        "attempts": 100,
+        "read": 99,
+        "names": 92,
+        "whole": 91,
+        "assigned": 97,
+        "reordered": 0,
+        "uncertain": 2
+      }
+    },
+    {
+      "part": 58,
+      "header": "554e113a589df5efece7d49a955b562365f2be1df5454d2927bac498f0b0e1ff",
+      "compressed": "35defd67cfd29833b338a0bf2e98366ccc43cd1367ba60ba641a44ed2fa8210f",
+      "raw": "c9a7d1fe9ede219e4134672cdfbaf9fe59dbda96768de26bcb7d13dc739bcadc",
+      "file": "2ea47e601b92593742ad0dde91f43801cbf207bf39542e3d8a9409a1da3ad447",
+      "claim": "02c6ab93b3873f13e04deb22062e731c3abad09e56f0b0d4240b83bf632e4188",
+      "writer": "claude-sonnet-5-5",
+      "request": "97f9043a78043ae46a258d19f9370b43d457d9487301c158a1222e72518085f2",
+      "sourceHash": "14bc53528f59bef4b0043ecbbc9c7416fbba8c8e18457c916bff603374033e99",
+      "counts": {
+        "attempts": 100,
+        "read": 100,
+        "names": 96,
+        "whole": 96,
+        "assigned": 96,
+        "reordered": 1,
+        "uncertain": 3
+      }
+    },
+    {
+      "part": 59,
+      "header": "1f644d9697d875972d35830d8680b4dc068e08a4f5409d6e3d0c1790d649833c",
+      "compressed": "73aca1cc51beea0a033895b080ad2ee51797d474ea28deaed1bceadba074c78d",
+      "raw": "8e3b3897148f0c7c7bff453e81e5725f3a1a7b57af1acdf3af0e44fae5266902",
+      "file": "bce77335ffa4f0b70bba412589917933ce2ea99ed04a5d8f373ca05875e7d79f",
+      "claim": "ee514e1d9e244367cb1bb45ecd00193fc0fcce87f55b51b8bb1372b7d5f9a05f",
+      "writer": "claude-haiku-5-5",
+      "request": "ff81d9ce8a157287af0a8f337338d4a777ab7f0ecee806f4bfc74b5f7e7b869d",
+      "sourceHash": "9baabd3b2f42c248b8b09046b217ad9dbfadeff7a301a5b8d121087cb1d5fdb7",
+      "counts": {
+        "attempts": 100,
+        "read": 100,
+        "names": 91,
+        "whole": 91,
+        "assigned": 93,
+        "reordered": 2,
+        "uncertain": 5
+      }
+    },
+    {
+      "part": 60,
+      "header": "e80e2a42f5768c848f2ea3579a71780510f6d5c809567f8d3ad9a3ea3772d754",
+      "compressed": "8fb4424e368abdcffc07eba51838c76fee3038f96b7800dffb6667962d07ceca",
+      "raw": "d994d9ecc8b0d042cb3f9227246dc655b7ad230f2d7fc0c5081a09a95539345b",
+      "file": "a42e79bc631d297bddb027e4f1e1e73c3d2c267afcffd56694440c09d56e7c1d",
+      "claim": "1389198d20c251ccac94dfeae842238966c438a2b76894455d0decc953d72f1c",
+      "writer": "claude-opus-5-5",
+      "request": "237818eaae5d099f009dee00d4a6b986d3fb4001ab64c1c05f257cbc88e28893",
+      "sourceHash": "b60ff65333c5087a8a322f6180cb56eddef736a0c7b2541ab41cba5f4b85187f",
+      "counts": {
+        "attempts": 100,
+        "read": 100,
+        "names": 88,
+        "whole": 87,
+        "assigned": 95,
+        "reordered": 2,
+        "uncertain": 3
+      }
+    },
+    {
+      "part": 61,
+      "header": "8e70818b562be837b6896a92c2092442d8d8147adf88a4f794c9d93c7d6ec98a",
+      "compressed": "186abbf0a37eb6c03a58d63e01edadacf09e102bf100e8ed30b783d2eccc72a5",
+      "raw": "cff2df76c5cea6c12c81f937c55f6753ff9d970244ec783408540d2f32ffea23",
+      "file": "96609e1f775736330403739bb6ac4bea99f76af91b0d2e5776f36ccfce2607fb",
+      "claim": "f60fd6713481c23182c315c99e8f00049aad6b9f97ebfd2fe19d3aa5b400c0cb",
+      "writer": "claude-sonnet-5-5",
+      "request": "aea4eb4d8ebe4fb59f7f9d034e3c21e81b255674a6dc652fd35a9a378321367a",
+      "sourceHash": "e69fa72c4c75de11d2606a6c2bd8d41a8795df321d72e4963716f2e5d4d804f7",
+      "counts": {
+        "attempts": 100,
+        "read": 99,
+        "names": 95,
+        "whole": 95,
+        "assigned": 95,
+        "reordered": 1,
+        "uncertain": 3
+      }
+    },
+    {
+      "part": 62,
+      "header": "c452675b6e94dbe51f8da96e97a52221842def1a54f9179d07903d16e7c53fcf",
+      "compressed": "89247d2c783550af16e8cbd960a57d76f962c666448d93fb977d225f26453758",
+      "raw": "330284a35ddb2689b63001c0157b56cd64528ed2e6e119390e8da1efe33e2662",
+      "file": "1e185c650c0e714706e2d53a1021f1f9582c04e7e05ff4b93e38d0e0d5a1ab59",
+      "claim": "3b3fc19e35339c668f20ba1aff0b65c5eb5605bd0ce10520a1744d58de20bf68",
+      "writer": "claude-haiku-5-5",
+      "request": "82a74b9266ca9588ca1d2ebdeb1c61cfb6cde42331447adfa97798a610f39a56",
+      "sourceHash": "72abf6ae1e50388b5d05d5c4514ca5ed1d6765c8d61aa34e5c8c2db2c2969aa1",
+      "counts": {
+        "attempts": 100,
+        "read": 99,
+        "names": 95,
+        "whole": 95,
+        "assigned": 94,
+        "reordered": 2,
+        "uncertain": 3
+      }
+    },
+    {
+      "part": 63,
+      "header": "2f68d69fe618a8926acb49036e72ad795394642f5aa1a5a4a765bec19cefed98",
+      "compressed": "0bb451c0c57c80b6dff8a8474315ad4e8c360838d29d0bd1fecfc54afa9d2a47",
+      "raw": "9d91f334c9b9fd7e89edd9de2b2e4decf93e3eff2ebf0f8269d776a42145953f",
+      "file": "8b64f079188d94b66c4140801c8d751edc7696ddd3514b31e00ff33e437c5c6f",
+      "claim": "38d5ebce5ab830ffa075437ef16258342f5e563fb209655f855683e4cbe9a7a4",
+      "writer": "claude-opus-5-5",
+      "request": "fe18ae729ab2582af6ffeb33beea64c1c1d6f137e8fabe592739a3f5cd5bdb1d",
+      "sourceHash": "fe8f1520ebea238af78c8a06260f5baeaf9bbebc8ac31edb1d7ee9ad841bf1be",
+      "counts": {
+        "attempts": 100,
+        "read": 98,
+        "names": 93,
+        "whole": 92,
+        "assigned": 96,
+        "reordered": 2,
+        "uncertain": 0
+      }
+    },
+    {
+      "part": 64,
+      "header": "d0750d9dd3365628752252bdc09f6a42f16664d39e41d4ee5df585a31dc3621a",
+      "compressed": "4cd9916b43c5f540ec50c05800cbd49b3fcf846ab97cea6a3f486db13c03c3c6",
+      "raw": "cfde58b948498b4f1b95e8b3f3b1aa36bd085ec98a0ac5379fe07cc7210352ea",
+      "file": "2305fbca0fb0d639afbb50f515cf1eca1c28434b3cb8071aea8892231cfa7405",
+      "claim": "93b3fd7c224729ff4b7aed5fec3abc81c181227d8217bd08bfa46d642428077b",
+      "writer": "claude-sonnet-5-5",
+      "request": "ee8b05f7a1f8b971851ff282d29661be4c2d92b0c411e6deb670b55f3a24fc9b",
+      "sourceHash": "be42fad830d29f8e9004142e1510d5f6c16eca516d395754582cce8d58a63557",
+      "counts": {
+        "attempts": 100,
+        "read": 100,
+        "names": 96,
+        "whole": 96,
+        "assigned": 94,
+        "reordered": 5,
+        "uncertain": 1
+      }
+    },
+    {
+      "part": 65,
+      "header": "cb2cdb16c07da743b338a83da620edd9881804c16949d1de07990defc2df4bef",
+      "compressed": "aa5eb4c6dfce0b0106809994ef8c663f49bb5a5750dc9e8908f53e05b8077fb0",
+      "raw": "5544714321e5c4d539c784ad7e30acac5ff4568cc01bc33798be470e8ab7b627",
+      "file": "0135f18df2a6df9cfcf67c9918488bc9385b1c9cf51fcdb06e21ba6b0578f114",
+      "claim": "abff1b744a8dbacba3b200068bd806e71eac1802062826d87a085eab10e3882c",
+      "writer": "claude-haiku-5-5",
+      "request": "ede728e7ee8b82cab87e5e5410bb303319b19c98cefcabb614272bb1363d0a92",
+      "sourceHash": "a1aeac6910f89821d4039efd5d86cc9f7b32a953bdb6a1f8fe32e5a15c31e6d6",
+      "counts": {
+        "attempts": 100,
+        "read": 99,
+        "names": 93,
+        "whole": 93,
+        "assigned": 94,
+        "reordered": 2,
+        "uncertain": 3
+      }
+    },
+    {
+      "part": 66,
+      "header": "0ebc18b471e48a86fb91a40d24beca5ec6572404c66643057423ded15031fb4e",
+      "compressed": "0a28e88eb52397e0cbfbf113cdb63f52a0c0e818d10be295d5b2d4d662074fc5",
+      "raw": "197ba4f09fd90ed53b7ca4d244d21f0a77f8eb2c95ccaed3fc02031c9df0317c",
+      "file": "816da7eb05fb2d6c46e608e29fb87784ae087ec20b582ed32af65222f8955307",
+      "claim": "11696f7720d41226bb2e99a008a9ab2ea971d29aaab22a23caedf54a9fca9045",
+      "writer": "claude-opus-5-5",
+      "request": "c6a06d7d08c63c0c5360d3696bb4c2a95c606131f07e263f7d57884b798e634a",
+      "sourceHash": "8d0e772e2dd8d8d42717eee361d46b4b6ea7ebe3a69de0b7d8b40f5af749b9a7",
+      "counts": {
+        "attempts": 100,
+        "read": 100,
+        "names": 94,
+        "whole": 94,
+        "assigned": 99,
+        "reordered": 0,
+        "uncertain": 1
+      }
+    },
+    {
+      "part": 67,
+      "header": "7a8eba6d083792881085e31799190cec8e52e92ea817634479a4306b3f15299d",
+      "compressed": "76a69f1574aa83797e120af84c0ba000e6bf0599e68cc7e2b5a459d2176a5a0d",
+      "raw": "5aaea1de339c0f48ec17d01430d0faf914411b18219ac88641753524970f04b9",
+      "file": "a6a2b42861b0428e557a082f231e3f84382ae82f3d38c760a65c3736ad1e0e4b",
+      "claim": "0d8bc2451ea404656a0b61e1159c7b6c23064e6cefb5f7fc6c5b2c9c2e475812",
+      "writer": "claude-sonnet-5-5",
+      "request": "fcd629a49027ff78465952b3c81fdea8bf4bc0427ba12f529e2f707d08675586",
+      "sourceHash": "6613c0f7853e035e8724ca8fb4dc7068e2c33f57372b44ae39c844d27ea02410",
+      "counts": {
+        "attempts": 100,
+        "read": 100,
+        "names": 97,
+        "whole": 97,
+        "assigned": 83,
+        "reordered": 17,
+        "uncertain": 0
+      }
+    },
+    {
+      "part": 68,
+      "header": "42f06b741ef44942932c272862eaf267ac726476ceb65db46bd5167fcad11f1b",
+      "compressed": "4194548774c88a0efec86ae04d8aa9a9e929f5497ff8c69c3731dc8822cd6423",
+      "raw": "ab56342fb10388445dbd04dcd55b942d08f95b025df6cb05ecd7e6830d20cd47",
+      "file": "148863e5660b7042d7290c6caa2f63e3e3d1b9024afbdb441a1e0fd9ddf05de7",
+      "claim": "ed7d1caf3f28b89b9c6010621baad981fb7c936aead48704709c1229a22c9fda",
+      "writer": "claude-haiku-5-5",
+      "request": "d9ed0de559f7d6afb64466ad431e4d2badf62e6eee036c01e7f6259247be3efa",
+      "sourceHash": "6511481516e587f27c2d4ef6c97f5575e4b48832623834e776bd38a5317e731b",
+      "counts": {
+        "attempts": 100,
+        "read": 100,
+        "names": 92,
+        "whole": 92,
+        "assigned": 98,
+        "reordered": 0,
+        "uncertain": 2
+      }
+    },
+    {
+      "part": 69,
+      "header": "c1f6f731b979078a62ba50aa7bcf519930a765b20b05c9f010a02a9ebf4dc522",
+      "compressed": "6c0e8f0e5883093d562987e05332a47769d48312acc585a2f12a655ae1c37bae",
+      "raw": "ad00d1020011b3ab5861d9d028bdc4759759bcb85e6953396aaf8d07fc3185ff",
+      "file": "ae6953c7d7bba37ceb1b2713043604fd75ea850d0662f71c90052b9b3374725a",
+      "claim": "4be110eaf7df121bb0ba1b1312af1ff00294d82e7e8fe558fd9d1803a1d200a3",
+      "writer": "claude-opus-5-5",
+      "request": "6efbba39368a48e1b2da0ae0c12dd8b42b26331eb64acf6f3c94510a554d7106",
+      "sourceHash": "70023eb8b7c2dcdb9cd26c10ea628fe0ba0087f97d0184bf54ff23685cd665d6",
+      "counts": {
+        "attempts": 100,
+        "read": 99,
+        "names": 94,
+        "whole": 94,
+        "assigned": 94,
+        "reordered": 4,
+        "uncertain": 1
+      }
+    },
+    {
+      "part": 70,
+      "header": "ffd9bb89c15c9dbb84e8934f197ce485a26dc439ff154b994839a01d13cd8035",
+      "compressed": "57f9b18e141160706ea7413fe0a1de53b8b785da7a92fe6a3663c5eb85247a97",
+      "raw": "150c5fe5104298fbab0bfec5d1f728e0a2c2320dbe27256c1ffb4828d5b5f67e",
+      "file": "13aa915a6eb24704355ce8250f91263377a6d1219aa0f0f45bf6471d73748640",
+      "claim": "9376ae7b698c4d4ec373255e4a3029890adf05cbc37164c17ea4435f499d4ffd",
+      "writer": "claude-sonnet-5-5",
+      "request": "229a4e8aa8239abe5139d156d1fd63668e512fdb660cd5b280b3764be72f89b0",
+      "sourceHash": "015d37076f51f8db7b39429f9df0e9bed5bb5d6ecabead12b775a47d17a981c7",
+      "counts": {
+        "attempts": 100,
+        "read": 99,
+        "names": 93,
+        "whole": 93,
+        "assigned": 99,
+        "reordered": 0,
+        "uncertain": 0
+      }
+    },
+    {
+      "part": 71,
+      "header": "40b51cb73ed1903ab297bd48ca50f2b0c4f01561793bf67b8adb3401f8bbe934",
+      "compressed": "8b77d6ce3e8fdc164d9dfe947974351bb9ffa233e0894e271b1e6413b437c478",
+      "raw": "ba68503809ba330659753ed1e97d34c94565ddc21bd0bd123e062daa3e45ba74",
+      "file": "1033337d0cebbe2ff7e68831aefc225ac5c1903ad70cab4cf1819f3867bbeaf4",
+      "claim": "be65f0ef9fa1b1cf2b393ad330da78b74551b873258caee9ea46efaabae57b39",
+      "writer": "claude-haiku-5-5",
+      "request": "ef10a358e594361ad1e29c0e624b1f9562acb666d8a5a4b9041cf54d9e92385e",
+      "sourceHash": "27bde8d029202fbaa35fc6410754f53d16a04a0faa24453919d58232028d472a",
+      "counts": {
+        "attempts": 100,
+        "read": 100,
+        "names": 97,
+        "whole": 97,
+        "assigned": 98,
+        "reordered": 2,
+        "uncertain": 0
+      }
+    },
+    {
+      "part": 72,
+      "header": "402a17cce094aa37d21181e30858518faa0e0d3d8e90afe579af195c576e3eed",
+      "compressed": "cc24523ed187abdf069387af871819a9bb5bcba7197fd52959769b8ad5d29310",
+      "raw": "bf001fe62e8621c22948b43674956e12a78225edd00327c13d3358854b01607a",
+      "file": "7c0a487858692dcda926b0d8dbe1ed8ecca3e9deff6d2fc0fdb2a852af898014",
+      "claim": "d0021ed66795a2efaf0419cb6d9d44fe210bbb35392c4a1f01aa2d7f366b3414",
+      "writer": "claude-opus-5-5",
+      "request": "9cdf1a02964578263c7b63c95e128be204def16f1ddda61641f166e77836f9a0",
+      "sourceHash": "c0519451ead9fa16b75af8bbba0460bb1f0c9aeae97aa96a6d2199c57e16986c",
+      "counts": {
+        "attempts": 100,
+        "read": 99,
+        "names": 94,
+        "whole": 91,
+        "assigned": 96,
+        "reordered": 2,
+        "uncertain": 1
+      }
+    },
+    {
+      "part": 73,
+      "header": "ca9ef448f5e04d40842b73e9474754251700527cdd22a2d413122ab2e48cbab2",
+      "compressed": "d7460d912f65653edb1eb3084c53202be64c545281f63bc31b2a80e99020c2c3",
+      "raw": "e3e9f6d74b562975521d28bffe6b7ab2a43577771d9da77ecf73221dd2e84dfa",
+      "file": "1ec549a8921d1de5b819fa7243d7672ae385a97d36e61c8725ac7bfd9ace56a7",
+      "claim": "e70df08e350d584e239e1dc2a0e5f1e209d494c3bb4cb1a75f78469e37a61d5f",
+      "writer": "claude-sonnet-5-5",
+      "request": "3adfc8dd0bd14cb2aee0ab470e6567ff6bb7591bc693b9d3e9ada0578c204f67",
+      "sourceHash": "b503599070573ffb3b4db4c4abf6e2a174812ccbb8ccbd3b34d28b0bd6ba7458",
+      "counts": {
+        "attempts": 100,
+        "read": 100,
+        "names": 86,
+        "whole": 86,
+        "assigned": 97,
+        "reordered": 0,
+        "uncertain": 3
+      }
+    },
+    {
+      "part": 74,
+      "header": "9f258f1e97840ac2f847f213c3fbc70f0abb26154cb47e89189d8feaae1e2300",
+      "compressed": "c315c45fa7fe01e0b7f9a62acbca6a409cb0b659479ad03f2bfd476b02cb1b20",
+      "raw": "50c9aee894b374171d81975c216fb13d81cfd96c7a99b7e210b474b561dd9db8",
+      "file": "fd4629d71c3835de92fa6002d7dd52ea337f343514d4998657380ce55db3241f",
+      "claim": "99c2175ff15345a7cb0c1ce6accce8dce9f1178ee9c71e57af75e9ac96f4c2ba",
+      "writer": "claude-haiku-5-5",
+      "request": "1bf1016f1483ed4461c6fba780816b61fc07c5ac9574eff1ada7fda7b7bd2037",
+      "sourceHash": "9a8ac45c824b143a1bc04443e634cb362f865686bd53e00be449ce6ba4f0d771",
+      "counts": {
+        "attempts": 100,
+        "read": 98,
+        "names": 95,
+        "whole": 95,
+        "assigned": 97,
+        "reordered": 0,
+        "uncertain": 1
+      }
+    },
+    {
+      "part": 75,
+      "header": "dd08d6fd827632485254609d826456559559f3bd017b69f7509842953ed42f78",
+      "compressed": "bde28f1ca7bb02625e094d03dfcb7e3c892ef42f72e8d2092788562049142073",
+      "raw": "6be5c3c53907953bfb71c2aa4212669ff5ad140576c33a7f6adbaf0e9e748197",
+      "file": "a7abe63a307723b5ea70deec670542e0d05f61c3255043d8fad6e8a307ded3db",
+      "claim": "4ad3bb5461e2e6d6edd1994c561170ccc6c504bd4d28b3d1d1e6570f0d9a7251",
+      "writer": "claude-opus-5-5",
+      "request": "b5c43ef04f227346aed67c97044d190e1c68ecf6c22ae50133483c9eae62d4bb",
+      "sourceHash": "8c680f0ad313965ab112838fa6c5842e30550f84a42aee50ec2af5e26dc1d7a5",
+      "counts": {
+        "attempts": 100,
+        "read": 99,
+        "names": 96,
+        "whole": 96,
+        "assigned": 98,
+        "reordered": 1,
+        "uncertain": 0
+      }
+    },
+    {
+      "part": 76,
+      "header": "6e0c864c505341cdecd16f3343087b61c99dfafafcb7369491d192236b6a5b98",
+      "compressed": "8261d0b9e6a6e164b397f7452279ffcf6e9700183f94a4dbcdd90c364075df41",
+      "raw": "204489d6493e0f42c10972af8bb69ef4563a5878479322d5c94fbcc7070fa4ef",
+      "file": "cb22f355e0ab5d661dd0ce5eebc0cd2427faa74f2aa668376c6c6a84ea174064",
+      "claim": "10593171610f97dbedcc85c9e9ba5bd453d17120e38595a874884c9fde2ffc02",
+      "writer": "claude-sonnet-5-5",
+      "request": "9cd7478779454fe72510cbc3266501bcf06162e614ea2b019b53e9217793c694",
+      "sourceHash": "1597bb0fdc28095e33cbf0f59b70563857c665ed0a1e722a3908c8decc1eb3a1",
+      "counts": {
+        "attempts": 100,
+        "read": 100,
+        "names": 93,
+        "whole": 93,
+        "assigned": 94,
+        "reordered": 2,
+        "uncertain": 4
+      }
+    },
+    {
+      "part": 77,
+      "header": "dbb27cb3f3c2e1460a62e851d2886a5ca2c6b8a6f9d688472d6ab17a8dc6b541",
+      "compressed": "f4b2721b694484545b426915d3b89de72652653c98666bf510bbbcbacfb6dd60",
+      "raw": "d22b2bc5395b9ecc278cb7e8ef3f4cefd4f2adf4c4dd89586223bf160706581c",
+      "file": "475b7f95eb6f6c023c599a6becc7ce8b8585e9b423914d7395794828243bad1d",
+      "claim": "7557d7f58d52665606f63ede2b02f30414482814593a7770a391d8f395fcb711",
+      "writer": "claude-haiku-5-5",
+      "request": "df51f7b62838adc56dca1cadde1f088f327f8443a02a8674743d7f449dcee5da",
+      "sourceHash": "e2eec891c9e42bd93ea73d95991dfc08bf9052f112326db607570bf3752d24f6",
+      "counts": {
+        "attempts": 100,
+        "read": 100,
+        "names": 97,
+        "whole": 97,
+        "assigned": 100,
+        "reordered": 0,
+        "uncertain": 0
+      }
+    },
+    {
+      "part": 78,
+      "header": "98df764b83e9e34420a113500f1ab88b5b1dbe417036ce91144b392c8cb8cafd",
+      "compressed": "c87d7c2dcd50cccb548accd9b72e2ca442e78d4accb611ca237bba4df4b2cb7c",
+      "raw": "4a7b84b290684accad2c9f88f2a6c85caf11cdab3662951f0ddd85388f67dfed",
+      "file": "c5c0ef2f0f3c89208a3a9bf1dcac1fbc8f361a3e25e9a1be23686c63a1c56d9e",
+      "claim": "8bcf104ce20c33692283b3852a9b0e54040200117f5ea3a24fe99b884b413680",
+      "writer": "claude-opus-5-5",
+      "request": "2fcc9964a326debe4c61f674446b29b45be7735dfca170343db82d7d7efd2779",
+      "sourceHash": "2603a3f530e7d8751b8f473fa5ab66ae51bef6327d871cf5c6f6de56c85fe99d",
+      "counts": {
+        "attempts": 100,
+        "read": 99,
+        "names": 94,
+        "whole": 94,
+        "assigned": 98,
+        "reordered": 0,
+        "uncertain": 1
+      }
+    },
+    {
+      "part": 79,
+      "header": "f1b0063facb8995f4b5d6c0bc50fc07239ec5f30ba2dbb100fdcacc9e792448a",
+      "compressed": "baab72cf2b36489f6c243177ec056293eaff443277e45570e9a8d0b43817745b",
+      "raw": "32e517497109a547bef7425ac4d33390e9d99bc6ef577ad869f38c9602c0ad3e",
+      "file": "b7c2db19eefae529ba53590cecc91f20e80c63c617757cf0ed0fd0ebf722303c",
+      "claim": "ea5f21dbd986d5b884040541f9adea1b4584ce17eac1ee17f8f5b5895060ffeb",
+      "writer": "claude-sonnet-5-5",
+      "request": "0cf686b2ef7e62bf53e515a228d41b38d15c98a3f98bb1a7f397f361a09b5b9c",
+      "sourceHash": "7cff6e12b3fbee5c8c40beb0bf6bb4781d4301160a8bba6d1c2eaca35b818064",
+      "counts": {
+        "attempts": 100,
+        "read": 97,
+        "names": 87,
+        "whole": 84,
+        "assigned": 96,
+        "reordered": 0,
+        "uncertain": 1
+      }
+    },
+    {
+      "part": 80,
+      "header": "ceeb224c39a74f62fdf51653dde7eed29c3614169d877593c898b2339f6317a4",
+      "compressed": "23534d972aee9bccd6c8299f39abe5a5545269fc9f5296c1f867fc71b9fa2cb7",
+      "raw": "2c03e7a23bff203da082687cce30e8c414b2f5a9a6b5a41d4e9057384e858f8a",
+      "file": "4d6deffdce0773e37c9156cc6dc9ab5881fa0582c586bcc0720af72325676111",
+      "claim": "e9d57ee5c68941367bdb60cd91ae33eb03d27db5215f0ed3cbd2031202b872d9",
+      "writer": "claude-haiku-5-5",
+      "request": "9cfd5c2c3daf03d1ef734a0dcbc0c949855f486b136c75b51fc0974a42eb23cf",
+      "sourceHash": "ea5dde5fb69f5ae3dcc19d7b125f3e3a8bc98248dee5703c51b08207e5318d18",
+      "counts": {
+        "attempts": 100,
+        "read": 100,
+        "names": 91,
+        "whole": 91,
+        "assigned": 93,
+        "reordered": 0,
+        "uncertain": 7
+      }
+    },
+    {
+      "part": 81,
+      "header": "0ff26f57c5a592303a22e0674bdefd1140e8f21d8b9a914ff0a0d3080840cab3",
+      "compressed": "6b444a16c891feafc74b3066180a671a1a54c396e13162766c2c78c91c93c17e",
+      "raw": "c0a1e509c44915625914f9dc48a0c87a1861b690e16fa154269d13da1964cfb2",
+      "file": "cd41edd45050d1c5524cc50ebe80e0ea61cece83ff0fdff33449e4b2cd29e751",
+      "claim": "e6b4a26eb4c2b7bf56af45210606d6d3c7e4e1169ec0834e3184ba410b223ead",
+      "writer": "claude-opus-5-5",
+      "request": "9fcea86f8f085ca5f130f9d589cce86eacea1bd2a2c56b8551b85f6ad0da391c",
+      "sourceHash": "47e0f8d42149c6107f29169b257baae5c8b6f5b0034a428f3aadcabb92a963c7",
+      "counts": {
+        "attempts": 100,
+        "read": 100,
+        "names": 90,
+        "whole": 90,
+        "assigned": 96,
+        "reordered": 2,
+        "uncertain": 2
+      }
+    },
+    {
+      "part": 82,
+      "header": "610713b6078a1b0789ea5e783cf1b289bd735cf08a5020b8259098b60efae4cd",
+      "compressed": "9bc089723b248bd39b7c1d14446db7eff50bc9d6209c6a9712eb92ac036fa16b",
+      "raw": "5229bc995b45ff13e7282cae794ef4391ab5187c8e0a4d87e424feac7c189188",
+      "file": "489fd6e8223edd323565124b4281b3d4c66aaed0d8cb57a1e278b7bcfdb71ef2",
+      "claim": "d608d172aa920c074dec1d8ef2c2f356828d923cb0a48bcf912b1f81b49a42f2",
+      "writer": "claude-sonnet-5-5",
+      "request": "f2e1bf91b84b8a6d0fb543b9e202edb95215f247079643cae8fa581e1c1872c5",
+      "sourceHash": "92f080872a94132e854187d774125e1b1d4e02f12161834f28662ba98da20e12",
+      "counts": {
+        "attempts": 100,
+        "read": 99,
+        "names": 94,
+        "whole": 93,
+        "assigned": 88,
+        "reordered": 8,
+        "uncertain": 3
+      }
+    },
+    {
+      "part": 83,
+      "header": "819e2fdc654c10409e4cd3490467b2810493681256b09df04348114d03bd145b",
+      "compressed": "cbee310d2ad8328476ad1d66a4099b1a28c7222f2acad5f81c9b4b11a7e58e3c",
+      "raw": "2aa528ef9043aa5a01577bd99158b57623dc9858b23da5d7fd9a3974a185e4ef",
+      "file": "cc02c4beec287cb0ce5989166f92641e8d7e53d8c1d018480016c47309e4a067",
+      "claim": "1c48b9f6dff09a1da089b561cd33ede4d46a1072fc84f84078b5aa993ce3dc50",
+      "writer": "claude-haiku-5-5",
+      "request": "3a010162a140b7e181e1ec712981ee44e96e351bed1e06c742ae7c09706a056d",
+      "sourceHash": "79629dc55c29830dd1145e8d9b59306e2896f94f0a0b4282a65ceb4c43960d36",
+      "counts": {
+        "attempts": 100,
+        "read": 99,
+        "names": 88,
+        "whole": 88,
+        "assigned": 83,
+        "reordered": 6,
+        "uncertain": 10
+      }
+    },
+    {
+      "part": 84,
+      "header": "b28ce15a125183de2e57ae84c1a2f0483ea10889a6f91f1b4f600ddbe65010fa",
+      "compressed": "03fde3d0a69538209437399e402474304262a722f92cb7931d4c5f3bab26c060",
+      "raw": "27147ac1d67b11abe7ef7a4e22252eddaeff2c7badc178f9784d8710d79c8331",
+      "file": "f89f49dd920b081a44c7243ee70957c706866439abe0cb83f01b2644be087838",
+      "claim": "cc0556289aece65c398631f9226db3a13cd8fdc4c808f499f5d8a5642a0d2931",
+      "writer": "claude-opus-5-5",
+      "request": "be94e420424eec8002661f0bd459a3a050471ad60b1c2507f066da546fef4527",
+      "sourceHash": "17bcb71441c10ca052224615d33369e1442d7e09d81d3eede6d9968bc9cc2bd1",
+      "counts": {
+        "attempts": 100,
+        "read": 100,
+        "names": 95,
+        "whole": 94,
+        "assigned": 98,
+        "reordered": 0,
+        "uncertain": 2
+      }
+    },
+    {
+      "part": 85,
+      "header": "c0b290a2900933edf85732338371215ea1385ff0c68df8433ddd5fb4954b2da1",
+      "compressed": "d48f09491c21ebf07d3278d54e5d4d64a82c19d8cf618a870c24b0f6e4106d2a",
+      "raw": "a24211071ad80a71ae1774a3e3fe4aa0e707c27a728ed7facc2aa5576fc96d0e",
+      "file": "1f73762283fcb713afb18deb6d4de6441f5e73f4fa6c5e1c018e9fa2b1b009c2",
+      "claim": "94935fffcea86e2fbb1a4916cd76ff006e60814684efe94feea2530245c00e43",
+      "writer": "claude-sonnet-5-5",
+      "request": "14bca023e3101795a45c707f3ea754f374fcab5edee96b46fc4beac80259c153",
+      "sourceHash": "628884b076e55d00d990d199350dab873743547cabc777017ba70960763d6d64",
+      "counts": {
+        "attempts": 100,
+        "read": 99,
+        "names": 96,
+        "whole": 94,
+        "assigned": 99,
+        "reordered": 0,
+        "uncertain": 0
+      }
+    },
+    {
+      "part": 86,
+      "header": "fc49342f449d0048b50f5951270cd9668d73a165c5ba119717ca7e0b79f242e3",
+      "compressed": "21f10dd307e75c849df06763ce98f723c26b828da061ccf0e89bce3939c3c5e0",
+      "raw": "8348a649078612a0b86fdabb522a280fe7d881d18ed22ca2ae61d3c3f2237095",
+      "file": "cc4b5344a03339ad8ec8290a3cc107234f80a2fc94248e4d3484e128c244d58f",
+      "claim": "65d4c06a38eaf996477fa4d6a3da6dcf0a4c62282ec1ca0603db4370f7b0ca93",
+      "writer": "claude-haiku-5-5",
+      "request": "ac5300ce4acd8ad3575bd5970c45723aaf2ba00f8ba3905e7607b16537c5ff43",
+      "sourceHash": "a4c91e4560dc821ed651d8727ded5791b42a37428d970eaafa0e42670109c5e2",
+      "counts": {
+        "attempts": 100,
+        "read": 0,
+        "names": 0,
+        "whole": 0,
+        "assigned": 0,
+        "reordered": 0,
+        "uncertain": 0
+      }
+    },
+    {
+      "part": 87,
+      "header": "f0e1651b4268139317c3cbe88eee3d863a985090e895a52876358e579adc5470",
+      "compressed": "1aedfa68ed922a5a268a41bae7c4852befe30cb1894aa4604619574d593d5720",
+      "raw": "fdfd0441fddea40cce103ff11dc978a0b631fee96706e463a697957dfc5f40ac",
+      "file": "2d7b188a02c11598a0e428b38e4ee5cc226fbc04c37dc645e4c0ef31520f92cf",
+      "claim": "e3e280b48b1f5ddc96b6a179e41d2dc2538b87ef67edc11624afb7364713a715",
+      "writer": "claude-opus-5-5",
+      "request": "26b175ecf2fca6ad88059064bf0845ef53f688bffd6a78be1cb3c2ef8f1a7e74",
+      "sourceHash": "e49657693145821b46aa56f13ecefc13c9fe773e6f8b7a294bbbaffbb21c228b",
+      "counts": {
+        "attempts": 100,
+        "read": 100,
+        "names": 93,
+        "whole": 92,
+        "assigned": 98,
+        "reordered": 0,
+        "uncertain": 2
+      }
+    },
+    {
+      "part": 88,
+      "header": "07d1d05a3ca8197af9c2f4f2d551f9415d334775a85360d8669c18d94fa3aeb7",
+      "compressed": "61fd9206c6de7a40f3307b138fd6bb7128b3fd6a2f49978745e14fe0be6be37f",
+      "raw": "66b0dd4c36b157207780a363fe72bf6c3b015fe89a354a614bed54fce0b34681",
+      "file": "8a4417992b40d2c948f9ec4228f1687840c9e02782ff79884da383e83247ddcc",
+      "claim": "00c52127fb662c4a94ac616f0d7651fd4a214112437f39fc4054046cee4a5a71",
+      "writer": "claude-sonnet-5-5",
+      "request": "fda1a273cf0704bb1edc8795113847ba049f8ff35c900eeb14eaf491d98103d1",
+      "sourceHash": "020927f674370eef84cdc15c6a609e25790c83a60430c20dfa1ac037cb217fc0",
+      "counts": {
+        "attempts": 100,
+        "read": 98,
+        "names": 91,
+        "whole": 91,
+        "assigned": 94,
+        "reordered": 2,
+        "uncertain": 2
+      }
+    },
+    {
+      "part": 89,
+      "header": "57730dd0817945d8baa62f6d12f68b352d59fd34a3bfbd0d36a5976ebf2ab587",
+      "compressed": "7c820dfce8804207f8abacb772d2e2b8c27027cd9ab003246e6c062797ccb16d",
+      "raw": "f14ec593c3c9d86939a19aeaf611479d68c7625bf4fafe8b82b9f58b8b95f93d",
+      "file": "4fd75faadaa8c4497b8fd4e0ff21eb59bdc2cac83b977e0a8a011740462296b7",
+      "claim": "2819c77ad09b09259124f3ca0b248057306a934c9e215fb1e405b91757f526b8",
+      "writer": "claude-haiku-5-5",
+      "request": "5efac3927c8f4ce3a8c688a548c8911a97030cd98708e15459a37a3865f03841",
+      "sourceHash": "41681d5830d2151bbbbf1024c5d48ee912e59e229d978f324a55ff9bfdefe293",
+      "counts": {
+        "attempts": 100,
+        "read": 100,
+        "names": 93,
+        "whole": 93,
+        "assigned": 91,
+        "reordered": 5,
+        "uncertain": 4
+      }
+    },
+    {
+      "part": 90,
+      "header": "52d23110dbdf6677210f240ad8a81eb01a1303fef18482af9221084d98b6668a",
+      "compressed": "197f8a74708ea7b5d1f3359cb8f93ba824869ce6974f7e764587ba5cd0864d46",
+      "raw": "f8ef4f745e9414590992f189514615e87d7379bdae0df99b01196dadd6f524ec",
+      "file": "7225e97cdfae2f9e66515a21ef0db2fc5ed4ddf38b6462904edce5812a6ce839",
+      "claim": "bc0636e0d225864df85bc9d2145aeaeb3686d4e6de43bf4a168cd367c30faee4",
+      "writer": "claude-opus-5-5",
+      "request": "367f9b7eed88a77fc9a17bf416f6fa2a3cc0cb0e36ccd11d6d80d1c72382a5a6",
+      "sourceHash": "7a210935e9401fbcd589d7cbed7c280736a625c389dc05c909ff4187f7611587",
+      "counts": {
+        "attempts": 100,
+        "read": 99,
+        "names": 91,
+        "whole": 91,
+        "assigned": 98,
+        "reordered": 0,
+        "uncertain": 1
+      }
+    },
+    {
+      "part": 91,
+      "header": "c3299aa26700c48972be2dde2262c4e5dfeb2809f9307a8fe40c12e1abf9c4b0",
+      "compressed": "d066fe2b1238b1a1490d6d301577b299fcc956e083881d924fe2f33a2e3bc876",
+      "raw": "b93ebb98acbf1ca8f09970ea6f2b3cfbc356a80e550009a9f236ec6663c6f0c0",
+      "file": "f1b6fd7ef23605f63f78ea53a613b6e43958c959baf2935fb6043b9c7f1c0e63",
+      "claim": "084b3d4d9a2174700fef195455970c3ebe64dd1db6259263b0ec15c90b18e6a8",
+      "writer": "claude-sonnet-5-5",
+      "request": "3b6159889b07fdcae0dca9d5cc8eaac628afbaf84fb3ee1f52607b2f1d4758a8",
+      "sourceHash": "1b9d9a9482f9a77576a81881c66b91f9a0872939312d88791bc997953c302985",
+      "counts": {
+        "attempts": 100,
+        "read": 100,
+        "names": 93,
+        "whole": 93,
+        "assigned": 99,
+        "reordered": 0,
+        "uncertain": 1
+      }
+    },
+    {
+      "part": 92,
+      "header": "7675c6fc2d6a000028f9a4941299637075e456748a910db807944925bad12d47",
+      "compressed": "bf70ecf1b0553338196d0cf14a78052ac721af529fcef6e42f7b371dde04277a",
+      "raw": "baaf3b398a2c05ce14ca67357c97c3b957c479fc087f6a8ef62dd37d98bf43c5",
+      "file": "82fa2bedd4f5430780be19081f600784d0c057cbba1a0eaef351ef86af6f3793",
+      "claim": "3f100eb031228fc9acb390e2dec7fcd46a7f3dbc9e33212e161fff68d25f0766",
+      "writer": "claude-haiku-5-5",
+      "request": "9459dabefe00c9c5a0d990f862b58b2bb34d615589084d831f3d13fb5d1399f8",
+      "sourceHash": "66095b526cf15dde759b4ec54ed771e4de38d003fa74f215a1c794c8ff1710e8",
+      "counts": {
+        "attempts": 100,
+        "read": 100,
+        "names": 98,
+        "whole": 98,
+        "assigned": 96,
+        "reordered": 3,
+        "uncertain": 1
+      }
+    },
+    {
+      "part": 93,
+      "header": "c39105dfc9e14efb6bfd2d892931b56518c03d2e8871ccd02a9dfc1bb9c2669e",
+      "compressed": "70a08abd30a60e49a0cec286c717611e1abbc125ac02b46c260757d472653dde",
+      "raw": "b30d74d8c94557c7e084c0bb21df28100bb49a87b0a9941e16a5f39dd61e0990",
+      "file": "59155190a6b39e0d8a8e99e5a71df5924a55c4eed8983150bc08b120d03a9442",
+      "claim": "5ce3914fa04bce42c45eedf983bbad0157609b7c924db891a63589a9bd76d5ab",
+      "writer": "claude-opus-5-5",
+      "request": "3d17c6becd6ee423825474e03e2f6badc3de4c90e093a4b7051b7f8fb55c2c78",
+      "sourceHash": "b6a5eed8ad8eb6bdea6327012a0e2acf09532e7e9934f252ec162916990229fb",
+      "counts": {
+        "attempts": 100,
+        "read": 100,
+        "names": 98,
+        "whole": 96,
+        "assigned": 99,
+        "reordered": 0,
+        "uncertain": 1
+      }
+    },
+    {
+      "part": 94,
+      "header": "02fb1125133eeffa8b8b194f701dd4d2db6f9d7b97cbd6abd37aca9980d3a47f",
+      "compressed": "a9b4fcd6e68503f0db808b31b1407690a7057dc90435498e271529e6998be909",
+      "raw": "48a693a34b3820dfb890217822cba420fae1919f3e34712a5c35375a66724181",
+      "file": "e0e89a8aa35ddd99052553c489f0e83c511b96e27dfc15fcda7a7fe8e9cfc5ba",
+      "claim": "f2d98621be239ff42fa753acae3fdb45b02f2282ce93a6e08c5dae5084abc892",
+      "writer": "claude-sonnet-5-5",
+      "request": "b62303e57db02e3e7bc0b1f3d1f70624ad964ca73b7a1c70cb3c085a4163c605",
+      "sourceHash": "5301aa9b8127c4fdd0935790f65420b10fe70147feff3ce56848f23ce8c9d3ce",
+      "counts": {
+        "attempts": 100,
+        "read": 99,
+        "names": 93,
+        "whole": 93,
+        "assigned": 96,
+        "reordered": 1,
+        "uncertain": 2
+      }
+    },
+    {
+      "part": 95,
+      "header": "fd7190f1bbfe0cf9f51ba48664ac93a2db443c3d298513d92f7184eec6057dcf",
+      "compressed": "bc348cfc5e51d7a0c493689437a68bf08449aa85b263b6a0eaefed6eb2944f04",
+      "raw": "24ae788639c2a08f071571f1ddcd8b9e39ce350e734b93d48ad8a50e08992da9",
+      "file": "1212acef35016ca17c6d8b3d36cd486dd8822f332e8968887a780b932c188968",
+      "claim": "0a9748abb2aaf5a0d0e9244738a878532d329fae229e5c494acffef0f79bbc9a",
+      "writer": "claude-haiku-5-5",
+      "request": "e3a7dde47ce5bab5fa0bbdf1f63f50d58b1ac30e06ad6c686df0f93e8210549f",
+      "sourceHash": "b54ebd40a369099cfa116aa7cbfafd28d873fd253ca0929108946b4a1841a5d5",
+      "counts": {
+        "attempts": 100,
+        "read": 100,
+        "names": 91,
+        "whole": 91,
+        "assigned": 94,
+        "reordered": 2,
+        "uncertain": 4
+      }
+    }
+  ],
+  "shards": {
+    "sketch127-0": {
+      "accepted": "aea5ec1ea09b378aab28d08e14a4642f42d53233db6cd9f730f7d2d6823a69dc",
+      "rows": 1330,
+      "families": 45,
+      "lane": "whole",
+      "operations": {
+        "tool.draw-node": 5202,
+        "tool.draw-arrow": 4058,
+        "tool.draw-set": 329,
+        "STOP": 1330
+      },
+      "decisions": 10919
+    },
+    "sketch127-1": {
+      "accepted": "eb33581a2cbae2944e35bf35d3e9389086632c11e6bde18e7df7ffcb32e8d925",
+      "rows": 1452,
+      "families": 50,
+      "lane": "whole",
+      "operations": {
+        "tool.draw-node": 5674,
+        "tool.draw-arrow": 4428,
+        "tool.draw-set": 372,
+        "STOP": 1452
+      },
+      "decisions": 11926
+    },
+    "sketch127-2": {
+      "accepted": "8df8b7935eaa1b54db29de1408e2f42906d6da3d3e1db07726e3fc2eef9f558d",
+      "rows": 1232,
+      "families": 42,
+      "lane": "whole",
+      "operations": {
+        "tool.draw-node": 4787,
+        "tool.draw-arrow": 3757,
+        "tool.draw-set": 323,
+        "STOP": 1232
+      },
+      "decisions": 10099
+    },
+    "sketch127-3": {
+      "accepted": "ea7819ea35d9acd62b4fa0e2255936b66167ff0ae8904b8df34617bf40818dcd",
+      "rows": 1431,
+      "families": 49,
+      "lane": "whole",
+      "operations": {
+        "tool.draw-node": 5653,
+        "tool.draw-arrow": 4450,
+        "tool.draw-set": 365,
+        "STOP": 1431
+      },
+      "decisions": 11899
+    },
+    "sketch127-4": {
+      "accepted": "a65d1a90d68ad58744b4181ff824ea14a4288d35afa916c8823c9e2517c18afd",
+      "rows": 1286,
+      "families": 44,
+      "lane": "whole",
+      "operations": {
+        "tool.draw-node": 5150,
+        "tool.draw-set": 304,
+        "tool.draw-arrow": 4061,
+        "STOP": 1286
+      },
+      "decisions": 10801
+    }
+  },
+  "source": "d2d1a1abb444e3a03c6fe9f87de5878d6909c4edb4d0010d245bfb9630cc8e98",
+  "forced": true,
+  "policyInference": false,
+  "overlap": "74093ebad6d0d1595ec2739e082e3e17b1ec583ab58268bc492f861bf9cc85ea",
+  "ledger": "f9295b4009c45ff492d3330977a376ec0eacdbbe3b4c6495f5ae29ed67c59c4a",
+  "counts": {
+    "train": {
+      "attempts": 7385,
+      "read": 7185,
+      "whole": 6731,
+      "names": 6761,
+      "assigned": 6802,
+      "reordered": 237,
+      "uncertain": 146
+    },
+    "all": {
+      "attempts": 9600,
+      "read": 9341,
+      "whole": 8727,
+      "names": 8768,
+      "assigned": 8844,
+      "reordered": 302,
+      "uncertain": 195
+    },
+    "development": {
+      "attempts": 2215,
+      "read": 2156,
+      "whole": 1996,
+      "names": 2007,
+      "assigned": 2042,
+      "reordered": 65,
+      "uncertain": 49
+    }
+  },
+  "byType": {
+    "train/writer/claude-opus-5-5": {
+      "attempts": 2468,
+      "read": 2379,
+      "whole": 2222,
+      "names": 2241,
+      "assigned": 2292,
+      "reordered": 56,
+      "uncertain": 31
+    },
+    "train/n/5": {
+      "attempts": 1482,
+      "read": 1444,
+      "whole": 1336,
+      "names": 1341,
+      "assigned": 1338,
+      "reordered": 66,
+      "uncertain": 40
+    },
+    "train/voice/workflow": {
+      "attempts": 1454,
+      "read": 1418,
+      "whole": 1340,
+      "names": 1341,
+      "assigned": 1320,
+      "reordered": 73,
+      "uncertain": 25
+    },
+    "train/receiver/False": {
+      "attempts": 3656,
+      "read": 3560,
+      "whole": 3349,
+      "names": 3370,
+      "assigned": 3432,
+      "reordered": 61,
+      "uncertain": 67
+    },
+    "train/lower/True": {
+      "attempts": 3675,
+      "read": 3570,
+      "whole": 3278,
+      "names": 3292,
+      "assigned": 3340,
+      "reordered": 134,
+      "uncertain": 96
+    },
+    "train/topology/fork": {
+      "attempts": 819,
+      "read": 795,
+      "whole": 725,
+      "names": 728,
+      "assigned": 755,
+      "reordered": 17,
+      "uncertain": 23
+    },
+    "train/style/colour": {
+      "attempts": 468,
+      "read": 456,
+      "whole": 421,
+      "names": 431,
+      "assigned": 428,
+      "reordered": 21,
+      "uncertain": 7
+    },
+    "train/aside/False": {
+      "attempts": 4922,
+      "read": 4788,
+      "whole": 4483,
+      "names": 4502,
+      "assigned": 4532,
+      "reordered": 151,
+      "uncertain": 105
+    },
+    "train/suffix/False": {
+      "attempts": 6160,
+      "read": 5994,
+      "whole": 5618,
+      "names": 5642,
+      "assigned": 5663,
+      "reordered": 209,
+      "uncertain": 122
+    },
+    "train/first/assigned": {
+      "attempts": 6802,
+      "read": 6802,
+      "whole": 6506,
+      "names": 6536,
+      "assigned": 6802,
+      "reordered": 0,
+      "uncertain": 0
+    },
+    "train/sharedOnce/True": {
+      "attempts": 2311,
+      "read": 2311,
+      "whole": 2094,
+      "names": 2108,
+      "assigned": 2162,
+      "reordered": 79,
+      "uncertain": 70
+    },
+    "train/voice/notation": {
+      "attempts": 1476,
+      "read": 1425,
+      "whole": 1305,
+      "names": 1324,
+      "assigned": 1330,
+      "reordered": 42,
+      "uncertain": 53
+    },
+    "train/receiver/True": {
+      "attempts": 3729,
+      "read": 3625,
+      "whole": 3382,
+      "names": 3391,
+      "assigned": 3370,
+      "reordered": 176,
+      "uncertain": 79
+    },
+    "train/lower/False": {
+      "attempts": 3710,
+      "read": 3615,
+      "whole": 3453,
+      "names": 3469,
+      "assigned": 3462,
+      "reordered": 103,
+      "uncertain": 50
+    },
+    "train/topology/branch": {
+      "attempts": 263,
+      "read": 258,
+      "whole": 242,
+      "names": 242,
+      "assigned": 242,
+      "reordered": 12,
+      "uncertain": 4
+    },
+    "train/style/None": {
+      "attempts": 5517,
+      "read": 5363,
+      "whole": 5038,
+      "names": 5038,
+      "assigned": 5075,
+      "reordered": 170,
+      "uncertain": 118
+    },
+    "train/suffix/True": {
+      "attempts": 1225,
+      "read": 1191,
+      "whole": 1113,
+      "names": 1119,
+      "assigned": 1139,
+      "reordered": 28,
+      "uncertain": 24
+    },
+    "train/sharedOnce/False": {
+      "attempts": 5074,
+      "read": 4874,
+      "whole": 4637,
+      "names": 4653,
+      "assigned": 4640,
+      "reordered": 158,
+      "uncertain": 76
+    },
+    "train/n/4": {
+      "attempts": 1477,
+      "read": 1432,
+      "whole": 1331,
+      "names": 1340,
+      "assigned": 1359,
+      "reordered": 42,
+      "uncertain": 31
+    },
+    "train/voice/conversation": {
+      "attempts": 1488,
+      "read": 1447,
+      "whole": 1347,
+      "names": 1347,
+      "assigned": 1345,
+      "reordered": 68,
+      "uncertain": 34
+    },
+    "train/topology/split": {
+      "attempts": 444,
+      "read": 432,
+      "whole": 380,
+      "names": 382,
+      "assigned": 390,
+      "reordered": 9,
+      "uncertain": 33
+    },
+    "train/aside/True": {
+      "attempts": 2463,
+      "read": 2397,
+      "whole": 2248,
+      "names": 2259,
+      "assigned": 2270,
+      "reordered": 86,
+      "uncertain": 41
+    },
+    "development/writer/claude-opus-5-5": {
+      "attempts": 732,
+      "read": 699,
+      "whole": 638,
+      "names": 645,
+      "assigned": 675,
+      "reordered": 12,
+      "uncertain": 12
+    },
+    "development/n/6": {
+      "attempts": 491,
+      "read": 472,
+      "whole": 420,
+      "names": 422,
+      "assigned": 432,
+      "reordered": 21,
+      "uncertain": 19
+    },
+    "development/voice/list": {
+      "attempts": 421,
+      "read": 409,
+      "whole": 375,
+      "names": 378,
+      "assigned": 393,
+      "reordered": 10,
+      "uncertain": 6
+    },
+    "development/receiver/True": {
+      "attempts": 1071,
+      "read": 1042,
+      "whole": 970,
+      "names": 975,
+      "assigned": 971,
+      "reordered": 50,
+      "uncertain": 21
+    },
+    "development/lower/False": {
+      "attempts": 1090,
+      "read": 1057,
+      "whole": 1003,
+      "names": 1004,
+      "assigned": 1008,
+      "reordered": 29,
+      "uncertain": 20
+    },
+    "development/topology/chain": {
+      "attempts": 678,
+      "read": 664,
+      "whole": 636,
+      "names": 639,
+      "assigned": 644,
+      "reordered": 16,
+      "uncertain": 4
+    },
+    "development/style/None": {
+      "attempts": 1683,
+      "read": 1640,
+      "whole": 1527,
+      "names": 1527,
+      "assigned": 1560,
+      "reordered": 45,
+      "uncertain": 35
+    },
+    "development/aside/False": {
+      "attempts": 1478,
+      "read": 1434,
+      "whole": 1320,
+      "names": 1328,
+      "assigned": 1358,
+      "reordered": 42,
+      "uncertain": 34
+    },
+    "development/suffix/False": {
+      "attempts": 1840,
+      "read": 1791,
+      "whole": 1650,
+      "names": 1661,
+      "assigned": 1694,
+      "reordered": 52,
+      "uncertain": 45
+    },
+    "development/first/assigned": {
+      "attempts": 2042,
+      "read": 2042,
+      "whole": 1937,
+      "names": 1947,
+      "assigned": 2042,
+      "reordered": 0,
+      "uncertain": 0
+    },
+    "development/sharedOnce/False": {
+      "attempts": 1510,
+      "read": 1451,
+      "whole": 1357,
+      "names": 1363,
+      "assigned": 1378,
+      "reordered": 45,
+      "uncertain": 28
+    },
+    "development/n/3": {
+      "attempts": 413,
+      "read": 402,
+      "whole": 384,
+      "names": 385,
+      "assigned": 382,
+      "reordered": 11,
+      "uncertain": 9
+    },
+    "development/voice/workflow": {
+      "attempts": 466,
+      "read": 448,
+      "whole": 418,
+      "names": 418,
+      "assigned": 424,
+      "reordered": 16,
+      "uncertain": 8
+    },
+    "development/lower/True": {
+      "attempts": 1125,
+      "read": 1099,
+      "whole": 993,
+      "names": 1003,
+      "assigned": 1034,
+      "reordered": 36,
+      "uncertain": 29
+    },
+    "development/topology/cycle": {
+      "attempts": 221,
+      "read": 212,
+      "whole": 208,
+      "names": 208,
+      "assigned": 206,
+      "reordered": 6,
+      "uncertain": 0
+    },
+    "development/aside/True": {
+      "attempts": 737,
+      "read": 722,
+      "whole": 676,
+      "names": 679,
+      "assigned": 684,
+      "reordered": 23,
+      "uncertain": 15
+    },
+    "train/n/6": {
+      "attempts": 1429,
+      "read": 1387,
+      "whole": 1234,
+      "names": 1245,
+      "assigned": 1278,
+      "reordered": 57,
+      "uncertain": 52
+    },
+    "train/first/uncertain": {
+      "attempts": 146,
+      "read": 146,
+      "whole": 0,
+      "names": 0,
+      "assigned": 0,
+      "reordered": 0,
+      "uncertain": 146
+    },
+    "train/n/2": {
+      "attempts": 1490,
+      "read": 1455,
+      "whole": 1432,
+      "names": 1433,
+      "assigned": 1425,
+      "reordered": 28,
+      "uncertain": 2
+    },
+    "train/topology/chain": {
+      "attempts": 2316,
+      "read": 2258,
+      "whole": 2198,
+      "names": 2200,
+      "assigned": 2200,
+      "reordered": 48,
+      "uncertain": 10
+    },
+    "train/voice/explicit": {
+      "attempts": 1468,
+      "read": 1433,
+      "whole": 1379,
+      "names": 1382,
+      "assigned": 1418,
+      "reordered": 13,
+      "uncertain": 2
+    },
+    "train/n/3": {
+      "attempts": 1507,
+      "read": 1467,
+      "whole": 1398,
+      "names": 1402,
+      "assigned": 1402,
+      "reordered": 44,
+      "uncertain": 21
+    },
+    "train/topology/join": {
+      "attempts": 832,
+      "read": 808,
+      "whole": 742,
+      "names": 746,
+      "assigned": 784,
+      "reordered": 15,
+      "uncertain": 9
+    },
+    "train/style/shape": {
+      "attempts": 472,
+      "read": 462,
+      "whole": 428,
+      "names": 435,
+      "assigned": 442,
+      "reordered": 15,
+      "uncertain": 5
+    },
+    "train/topology/feedback": {
+      "attempts": 257,
+      "read": 249,
+      "whole": 238,
+      "names": 241,
+      "assigned": 238,
+      "reordered": 9,
+      "uncertain": 2
+    },
+    "train/topology/merge": {
+      "attempts": 445,
+      "read": 430,
+      "whole": 378,
+      "names": 381,
+      "assigned": 392,
+      "reordered": 13,
+      "uncertain": 25
+    },
+    "train/topology/independent": {
+      "attempts": 446,
+      "read": 439,
+      "whole": 407,
+      "names": 409,
+      "assigned": 404,
+      "reordered": 24,
+      "uncertain": 11
+    },
+    "train/voice/list": {
+      "attempts": 1499,
+      "read": 1462,
+      "whole": 1360,
+      "names": 1367,
+      "assigned": 1389,
+      "reordered": 41,
+      "uncertain": 32
+    },
+    "development/n/4": {
+      "attempts": 443,
+      "read": 432,
+      "whole": 400,
+      "names": 401,
+      "assigned": 412,
+      "reordered": 9,
+      "uncertain": 11
+    },
+    "development/topology/join": {
+      "attempts": 236,
+      "read": 231,
+      "whole": 213,
+      "names": 214,
+      "assigned": 218,
+      "reordered": 5,
+      "uncertain": 8
+    },
+    "development/sharedOnce/True": {
+      "attempts": 705,
+      "read": 705,
+      "whole": 639,
+      "names": 644,
+      "assigned": 664,
+      "reordered": 20,
+      "uncertain": 21
+    },
+    "development/n/2": {
+      "attempts": 430,
+      "read": 423,
+      "whole": 409,
+      "names": 411,
+      "assigned": 409,
+      "reordered": 12,
+      "uncertain": 2
+    },
+    "development/voice/notation": {
+      "attempts": 444,
+      "read": 436,
+      "whole": 385,
+      "names": 392,
+      "assigned": 393,
+      "reordered": 18,
+      "uncertain": 25
+    },
+    "development/receiver/False": {
+      "attempts": 1144,
+      "read": 1114,
+      "whole": 1026,
+      "names": 1032,
+      "assigned": 1071,
+      "reordered": 15,
+      "uncertain": 28
+    },
+    "development/style/background": {
+      "attempts": 134,
+      "read": 130,
+      "whole": 115,
+      "names": 119,
+      "assigned": 121,
+      "reordered": 3,
+      "uncertain": 6
+    },
+    "development/suffix/True": {
+      "attempts": 375,
+      "read": 365,
+      "whole": 346,
+      "names": 346,
+      "assigned": 348,
+      "reordered": 13,
+      "uncertain": 4
+    },
+    "train/topology/cycle": {
+      "attempts": 847,
+      "read": 822,
+      "whole": 794,
+      "names": 800,
+      "assigned": 783,
+      "reordered": 35,
+      "uncertain": 4
+    },
+    "train/style/size": {
+      "attempts": 462,
+      "read": 452,
+      "whole": 420,
+      "names": 424,
+      "assigned": 426,
+      "reordered": 16,
+      "uncertain": 10
+    },
+    "train/topology/diamond": {
+      "attempts": 438,
+      "read": 423,
+      "whole": 394,
+      "names": 396,
+      "assigned": 388,
+      "reordered": 28,
+      "uncertain": 7
+    },
+    "development/n/5": {
+      "attempts": 438,
+      "read": 427,
+      "whole": 383,
+      "names": 388,
+      "assigned": 407,
+      "reordered": 12,
+      "uncertain": 8
+    },
+    "development/topology/split": {
+      "attempts": 144,
+      "read": 138,
+      "whole": 121,
+      "names": 122,
+      "assigned": 125,
+      "reordered": 5,
+      "uncertain": 8
+    },
+    "train/style/background": {
+      "attempts": 466,
+      "read": 452,
+      "whole": 424,
+      "names": 433,
+      "assigned": 431,
+      "reordered": 15,
+      "uncertain": 6
+    },
+    "development/voice/explicit": {
+      "attempts": 452,
+      "read": 442,
+      "whole": 423,
+      "names": 424,
+      "assigned": 439,
+      "reordered": 2,
+      "uncertain": 1
+    },
+    "development/topology/diamond": {
+      "attempts": 150,
+      "read": 143,
+      "whole": 135,
+      "names": 135,
+      "assigned": 134,
+      "reordered": 8,
+      "uncertain": 1
+    },
+    "development/style/shape": {
+      "attempts": 128,
+      "read": 121,
+      "whole": 111,
+      "names": 113,
+      "assigned": 116,
+      "reordered": 3,
+      "uncertain": 2
+    },
+    "development/topology/branch": {
+      "attempts": 85,
+      "read": 83,
+      "whole": 74,
+      "names": 76,
+      "assigned": 74,
+      "reordered": 6,
+      "uncertain": 3
+    },
+    "development/first/uncertain": {
+      "attempts": 49,
+      "read": 49,
+      "whole": 0,
+      "names": 0,
+      "assigned": 0,
+      "reordered": 0,
+      "uncertain": 49
+    },
+    "development/style/size": {
+      "attempts": 138,
+      "read": 135,
+      "whole": 122,
+      "names": 125,
+      "assigned": 123,
+      "reordered": 6,
+      "uncertain": 6
+    },
+    "train/topology/twoSources": {
+      "attempts": 278,
+      "read": 271,
+      "whole": 233,
+      "names": 236,
+      "assigned": 226,
+      "reordered": 27,
+      "uncertain": 18
+    },
+    "train/first/reordered": {
+      "attempts": 237,
+      "read": 237,
+      "whole": 225,
+      "names": 225,
+      "assigned": 0,
+      "reordered": 237,
+      "uncertain": 0
+    },
+    "development/topology/twoSources": {
+      "attempts": 70,
+      "read": 70,
+      "whole": 59,
+      "names": 60,
+      "assigned": 57,
+      "reordered": 7,
+      "uncertain": 6
+    },
+    "development/first/reordered": {
+      "attempts": 65,
+      "read": 65,
+      "whole": 59,
+      "names": 60,
+      "assigned": 0,
+      "reordered": 65,
+      "uncertain": 0
+    },
+    "development/style/colour": {
+      "attempts": 132,
+      "read": 130,
+      "whole": 121,
+      "names": 123,
+      "assigned": 122,
+      "reordered": 8,
+      "uncertain": 0
+    },
+    "development/voice/conversation": {
+      "attempts": 432,
+      "read": 421,
+      "whole": 395,
+      "names": 395,
+      "assigned": 393,
+      "reordered": 19,
+      "uncertain": 9
+    },
+    "development/writer/claude-sonnet-5-5": {
+      "attempts": 765,
+      "read": 762,
+      "whole": 706,
+      "names": 708,
+      "assigned": 722,
+      "reordered": 24,
+      "uncertain": 16
+    },
+    "train/writer/claude-sonnet-5-5": {
+      "attempts": 2435,
+      "read": 2413,
+      "whole": 2258,
+      "names": 2266,
+      "assigned": 2283,
+      "reordered": 94,
+      "uncertain": 36
+    },
+    "development/topology/merge": {
+      "attempts": 143,
+      "read": 140,
+      "whole": 120,
+      "names": 121,
+      "assigned": 128,
+      "reordered": 2,
+      "uncertain": 10
+    },
+    "development/topology/feedback": {
+      "attempts": 91,
+      "read": 89,
+      "whole": 82,
+      "names": 82,
+      "assigned": 86,
+      "reordered": 2,
+      "uncertain": 1
+    },
+    "development/topology/fork": {
+      "attempts": 255,
+      "read": 252,
+      "whole": 229,
+      "names": 229,
+      "assigned": 243,
+      "reordered": 3,
+      "uncertain": 6
+    },
+    "development/topology/independent": {
+      "attempts": 142,
+      "read": 134,
+      "whole": 119,
+      "names": 121,
+      "assigned": 127,
+      "reordered": 5,
+      "uncertain": 2
+    },
+    "train/first/None": {
+      "attempts": 200,
+      "read": 0,
+      "whole": 0,
+      "names": 0,
+      "assigned": 0,
+      "reordered": 0,
+      "uncertain": 0
+    },
+    "train/writer/claude-haiku-5-5": {
+      "attempts": 2482,
+      "read": 2393,
+      "whole": 2251,
+      "names": 2254,
+      "assigned": 2227,
+      "reordered": 87,
+      "uncertain": 79
+    },
+    "development/writer/claude-haiku-5-5": {
+      "attempts": 718,
+      "read": 695,
+      "whole": 652,
+      "names": 654,
+      "assigned": 645,
+      "reordered": 29,
+      "uncertain": 21
+    },
+    "development/first/None": {
+      "attempts": 59,
+      "read": 0,
+      "whole": 0,
+      "names": 0,
+      "assigned": 0,
+      "reordered": 0,
+      "uncertain": 0
+    }
+  },
+  "errors": {
+    "names/Missing exact current SOP name": 573,
+    "reading/Rejected reading": 60,
+    "execution/Unreachable pointer tool.draw-set.value": 41,
+    "message/Missing writer message": 199
+  },
+  "publicHits": 0,
+  "internalOverlap": {
+    "distinct": 0,
+    "train": 0,
+    "development": 0
+  },
+  "earlier": {
+    "paths100": "66e2559c153f4f8e6f7ae322185e23856cc76e8ec2ede88074b776245f5e45cf",
+    "count104": "a62a0f2501b7844369c89bcb96fccd6aece541216c3a1876f3cf9a080778a2cc",
+    "rectangle108": "ccc62391fde5223277ec3db20f165a98b1a15c3708f2e12a5b778a7da8e33051"
+  },
+  "excludedParents": [
+    "connections86-places-167",
+    "find39-147828a284449f8e",
+    "find39-2b73e3e9a0043b79",
+    "find39-2d2e54cdc1c67d2c",
+    "find39-30d2b4cef33878b6",
+    "find39-3b6b358f1280a249",
+    "find39-3f456a4d90af5c0c",
+    "find39-426508b20f5301c2",
+    "find39-4a8bf1f6f2b60b56",
+    "find39-52b18064a84d9f12",
+    "find39-664101096652344c",
+    "find39-6a489735fb450708",
+    "find39-6a7c1419bf004472",
+    "find39-8f3299882d3aaad1",
+    "find39-9299991f0b3b0210",
+    "find39-977d2e09cd168185",
+    "find39-a3d210d81efe069d",
+    "find39-a45ea1ac4479065e",
+    "find39-be59ff4ebbe72d40",
+    "find39-c25e6500a02466ba",
+    "find39-c3698af750ce4970",
+    "find39-cea466ecf626ffa5",
+    "find39-dfb35ca676fc6128",
+    "find39-ef782a5dabde0bb6",
+    "find39-f4de9ac77ec80197",
+    "find39-f919edb3617c095c"
+  ],
+  "developmentParents": [
+    "connections86-creative-18",
+    "connections86-creative-19",
+    "connections86-creative-24",
+    "connections86-creative-27",
+    "connections86-creative-33",
+    "connections86-creative-35",
+    "connections86-creative-4",
+    "connections86-creative-41",
+    "connections86-creative-43",
+    "connections86-creative-48",
+    "connections86-creative-52",
+    "connections86-creative-54",
+    "connections86-creative-57",
+    "connections86-creative-58",
+    "connections86-creative-59",
+    "connections86-creative-64",
+    "connections86-creative-67",
+    "connections86-creative-70",
+    "connections86-creative-71",
+    "connections86-creative-73",
+    "connections86-creative-76",
+    "connections86-creative-79",
+    "connections86-creative-8",
+    "connections86-creative-88",
+    "connections86-creative-94",
+    "connections86-creative-99",
+    "connections86-places-100",
+    "connections86-places-112",
+    "connections86-places-114",
+    "connections86-places-120",
+    "connections86-places-121",
+    "connections86-places-122",
+    "connections86-places-133",
+    "connections86-places-136",
+    "connections86-places-140",
+    "connections86-places-142",
+    "connections86-places-146",
+    "connections86-places-151",
+    "connections86-places-161",
+    "connections86-places-168",
+    "connections86-places-173",
+    "connections86-places-175",
+    "connections86-places-179",
+    "connections86-places-180",
+    "connections86-places-183",
+    "connections86-places-196",
+    "connections86-work-205",
+    "connections86-work-207",
+    "connections86-work-209",
+    "connections86-work-212",
+    "connections86-work-213",
+    "connections86-work-222",
+    "connections86-work-225",
+    "connections86-work-236",
+    "connections86-work-240",
+    "connections86-work-242",
+    "connections86-work-244",
+    "connections86-work-251",
+    "connections86-work-253",
+    "connections86-work-256",
+    "connections86-work-257",
+    "connections86-work-258",
+    "connections86-work-260",
+    "connections86-work-265",
+    "connections86-work-272",
+    "connections86-work-289",
+    "connections86-work-292",
+    "connections86-work-295",
+    "connections86-work-297"
+  ],
+  "inheritedTrainingRows": 50117
+}
