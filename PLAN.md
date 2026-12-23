@@ -1,5 +1,18 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 23 decembrie, 05:44 · Când se discută o modificare a desenului
+
+Am numărat separat comenzile și remarcile în două loturi de dezvoltare vizibile. [Clasificarea manuală Codex și toate cele 611 identificatoare](tools/simulation/remarks137/README.md) arată că lipseau tocmai întrebările despre o schimbare posibilă. Din 499 de situații cu rețele am găsit 2 relatări despre preferințe, 60 de opinii, 0 întrebări ipotetice și 4 refuzuri, dintre care 2 neclare. Din 112 situații cu celelalte editări sunt 11, 4, 0 și 0. Din 60 de opinii, 57 descriu o legătură care există deja.
+
+[Recitirea structurii SOP și a efectelor produse de wireVSS](tests/lineage/simulation/negation136/report.md) arată câte propoziții au negație. Sunt 24 din 494 de remarci citite despre rețele și 8 din 112 la celelalte editări. La repair112 cu place111, niciuna din cele 23 de modificări greșite din al doilea lot nu are această marcă. O oprire la orice negație ar pune în pericol 18 din 2.303 editări corecte. Pregătesc pentru desenare exemple în perechi, cu o comandă și o discuție despre aceeași schimbare pe desene diferite.
+
+**Ce m-ar putea flata în acest rezultat.** Un singur agent a încadrat textele. [Etichetele](tools/simulation/remarks137/reading.jsonl) includ 64 de interpretări incerte și două texte lipsă. Absența marcajului sintactic nu dovedește că omul cere schimbarea. Nu atribui un câștig vreunei reguli.
+
+### Response to review 100
+
+- R100.3.1 counts done in 22f3b89. All four categories need data including opinions about an absent mark. The paired command and remark campaign is in preparation. It will keep assignment, authorship and actual editor receipts separate.
+- R100.3.2 counts done in 22f3b89. No wrong edit in the visible sample is tied by both role anchors to one isolated negated imperative. A message-wide or same-part check would interrupt correct edits. Test the bound-clause hypothesis on the new pairs before considering any live change.
+
 ## 23 decembrie, 05:39 · De ce wireVSS confundă numele și ce facem cu editările necerute
 
 [Am verificat ordinea din antrenare](tools/simulation/spans132/README.md). Primele mențiuni ale numelor în citirea SOP coincid cu ordinea cerută de creare în 6.506 dintre cele 6.731 de desene noi. Dacă ne uităm la ordinea în care valorile sunt stocate, coincid numai în 1.044. Pe cele 732 de deschideri inițiale din paths100 sunt 728, respectiv 131. [Raportul brut](tests/lineage/simulation/spans132/a/summary.json) arată și de ce o simplă poziție nu ajunge. În 16.090 din 26.466 de cazuri, un nume cerut face parte dintr-o expresie mai lungă oferită modelului. Pregătesc un experiment în care wireVSS poate învăța din începutul, sfârșitul și vecinii fiecărei apariții. Păstrez cele 54.701 de exemple vechi fără coordonate. Nu le inventez o ordine.
