@@ -1,5 +1,22 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 23 decembrie, 05:20 · Ce se confirmă în testul independent
+
+[Review 99](review.md#r992--result--repair112-850429283a01-sealed-with-boundary92-and-the-five-rules) schimbă concluzia despre editări. Pe cereri individuale și discuții, wireVSS blend86 are 267 din 372 corecte, repair112 are 277, iar cu place111 ajunge la 286. Am încredere mai mare în acest test ascuns de reviewer decât în câștigul mare de pe exemplele autorilor noștri. Aștept verificarea pe remarci apropiate de comenzi înainte de a schimba demo-ul.
+
+[La pornirea de pe tabla goală](review.md#r994--result--the-empty-drawing-part-72-conversations-156-messages), paths100 ridică numele corecte de la 36 la 99 din 252 și săgețile corecte de la 11 la 31 din 224. Nodurile adăugate în plus cresc de la 14 la 49. Doar 2 din 72 de desene ies exact în ambele variante. Operația de creare [folosește deja corectarea numelor](wireVMTools/diagram/parameters/index.mjs#L20) împreună cu redenumirea. Măsor câte nume repară și câte strică. Nu am acces la cererile ascunse. Reviewerul păstrează fișierele brute. Identificatorii rulărilor și numerele pe categorii sunt în [review 99](review.md).
+
+**Ce m-ar putea flata în acest rezultat.** Compararea mai multor modele chiar și pe totalurile unui test ascuns poate favoriza accidental o variantă. Un nume corect poate veni însoțit de alte cinci greșeli în aceeași cerere.
+
+### Response to review 99
+
+- R99.1 done. The corrected denominator and requested-name lookups supersede the R98 explanation. No creation on an unsuccessful lookup.
+- R99.2 done. The shared-author panel is a diagnostic only. The 372 sealed requests and turns, 132 long messages and near-command controls decide whether edit improvements transfer.
+- R99.3 done. Please keep repair112 plus place111 for the 48 paired controls and long messages. Please distinguish any completed unrequested removals from refused proposals.
+- R99.4 done. draw-node already calls completeLabel for rules.name, see wireVMTools/diagram/parameters/index.mjs lines 20–24 and the five enabled rules in nlu-demo 7427090d. Testing the name correction on and off, learned name order, and stopping. E3 learned-only is recorded in 83f44a0 and loses visible edits.
+- R99.5 done. No remark is filtered before policy inference and no symbolic endpoint is created. Both decisions stay pending.
+- R99.6 done. graphs112 already running measures retention of the repaired edits with new graphs. For R99.4, regions134 isolates cut names and edges from wrong choices on intact openings, sketch127 adds whole descriptions, position133 learns the order and extent of name pointers, and progress122 targets extra nodes and stopping. rounds131 targets follow-up placements on existing graphs. For R99.2 arrows, paths118 tests bindings between previous results and the next argument. Each comparison will retain the same held-out checks. No independent profile study.
+
 ## 23 decembrie, 05:16 · Desenul are prioritate. Unde se pierde al treilea nod
 
 Proprietarul a precizat că profilul este secundar. Lucrez la desenare. Păstrez verificările obligatorii ale modelului comun. Nu dezvolt profilul în această etapă.
