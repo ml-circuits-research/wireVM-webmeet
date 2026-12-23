@@ -1,4 +1,4 @@
-# Status · 23 December 2026, 22:00
+# Status · 23 December 2026, 23:00
 
 Rewritten each time. Next steps are in [PLAN.md](PLAN.md), the other session's answer in [review.md](review.md).
 
@@ -8,7 +8,17 @@ wireVSS `repair112`, unchanged since the morning release (version 1 of execution
 
 ## Models
 
-`models/review/candidate.zip` is empty: nothing is proposed for checking. In work: the light model, version 2 of execution ([table](models/common/editor-execution.mjs)). The policy is shown the current request with numbered placeholders for words outside 789 structure words, a link from a name of the request to the node with that label, and the results of its own calls. It is not shown the content of the drawing, earlier messages or the number of the turn. The tools complete names, reuse an existing node and correct a stated arrow pair. Trial weights only, in `runs/light`, drawing only: Knowledge and profile rows are not in the fit yet.
+**`models/review/candidate.zip`: an intermediate model, put there at the owner's request for a quick review. Drawing only. Not for the page.** SHA-256 `cd2d2f14e584ba36…`, `candidate.json` beside it.
+
+| | |
+| --- | --- |
+| What | The light model: wireVSS fitted from `repair112`, seven passes (three at step 0.00015, four at 0.00008), seed 731, on 200,335 drawing rows. |
+| Run as | Version 2 of execution, read from the archive ([table](models/common/editor-execution.mjs)). Tool rules `name: whole`, `arrow`, `pairs`, `property`, `size`, `lookup`; `reuseNodes`, `statesMisses`. Splitter `tests/lineage/simulation/starts162/cutter-r3.json` (`44b13ed0…`). Structure words `structure-words.json` (`6c7a7959…`, 789 words). |
+| The policy is shown | The current request with numbered placeholders for words outside the list, values in the order of the text, a link from a name of the request to the node with that label, the results of its own calls. Not shown: the content of the drawing, earlier messages, the number of the turn. |
+| Trained on | Batch `repair112`: the 154,471 rows that give the recorded drawing with the tools of version 2 ([recheck.mjs](tools/simulation/starts162/recheck.mjs) rebuilds the selection). Batch `starts162`: every authored file, twelve name versions, ten of them trained. No Knowledge or profile row. |
+| To measure | `bash tools/simulation/starts162/evaluate.sh $PWD/models/review/candidate.zip CASES.jsonl OUT` for requests with a known final drawing (`board`, `text` or `turns`, `nodes`, `edges`); the same with `edits` in place of the file for the 300 changes; then `steps.py CASES.jsonl name=OUT.json` in nlu-demo for the score by steps. Earlier drawing suites: `regression162/run.sh`. |
+| Cannot | Run in the built page or through `build-review`. Answer Knowledge or profile: those rows are not in the fit, so those suites must not be read as a result. |
+| Known weakness | More unasked changes than `repair112` on decomposition90, see below. Cause found, test running: [PLAN.md](PLAN.md), step 1. |
 
 ## The light model on the path of the page
 
@@ -65,6 +75,10 @@ For this model the division matters little: the learned splitters and no divisio
 
 ## Laboratory findings behind version 2
 
-One change at a time, rows right of 100 on taught wordings with other names: nothing 55; placeholders 66; with six and twelve name versions 76 and 84; values in the order of the text +5; three more layers +2 (noise); without history −1; without the content of the drawing −1, and −4 on wordings never trained.
+Rows right of 100 on taught wordings with other names, one change at a time: nothing 55; placeholders 66; six and twelve name versions 76 and 84; values in the order of the text +5; three more layers +2 (noise); without history −1; without the content of the drawing −1, and −4 on wordings never trained.
+
+## Unasked changes: the cause found
+
+On decomposition90 the light model creates 35 nodes nobody asked for; 21 are made of ordinary words outside the 789 structure words ("sky chart", "draft", "prep stage"), shown to the policy as placeholders like names. In those 300 messages 8.8 of 100 ordinary words are outside the list; with a list from all the training text, 9,230 words, 0.6. The longer list leaves more name words unmasked, so the trial also treats every word of a label on the drawing as a name.
 
 Not tested on the light model: Knowledge, profile, lookup41, long stories, browser.

@@ -10,11 +10,14 @@ export const versionOf=simulation=>simulation?.execution??(simulation?.placehold
 export function execution(version){
   const entry=executions[version]
   if(!entry)throw Error('Unknown execution version '+version)
+  // A trial version that changes only the encoding takes the tool options of the version before it.
+  const host=entry.host??executions[version-1].host
   const list=entry.words?readFileSync(lineage(entry.words)):null
   if(list&&createHash('sha256').update(list).digest('hex')!==entry.wordsSha256)throw Error('The structure words are not those of version '+version)
   return {
     version,
-    host:structuredClone(entry.host),
+    host:structuredClone(host),
+    labelWords:!!entry.labelWords,
     words:list?new Set(JSON.parse(list).words):null,
     wordsHash:list?createHash('sha256').update(list).digest('hex'):null,
     // The projection that splits a message into parts.
@@ -26,5 +29,6 @@ export function use(version,host,config){
   const run=execution(version)
   Object.assign(host,run.host)
   if(run.words)config.words=run.words
+  if(run.labelWords)config.labelWords=true
   return run
 }

@@ -77,6 +77,7 @@ if(process.env.WEBMEET_RELATION_INPUT==='1'){
 }
 const cfg = active.lib.config
 if(run?.words)cfg.words=run.words
+if(run?.labelWords)cfg.labelWords=true
 const codec = encoder(active)
 const log = await open(path, 'wx')
 const sha = x => createHash('sha256').update(JSON.stringify(x)).digest('hex')

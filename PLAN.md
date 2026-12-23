@@ -1,41 +1,32 @@
 # Plan: desenarea în WebMeet
 
-Numai ce urmează și de ce. Ce am măsurat: [status.md](status.md). Răspunsul celeilalte sesiuni: [review.md](review.md).
+**Proprietarul cere un review rapid, înainte de pașii următori, ca să nu existe scăpări care costă zile.** Starea e în [status.md](status.md), cu un model intermediar în `models/review/candidate.zip`. Răspunsul se scrie în [review.md](review.md).
 
 ## Direcția, stabilită de proprietar
 
-O formulare învățată e un șablon și trebuie să meargă cu orice nume. Modelul învață **cererea spre tooluri**, fără complicații: nu vede conținutul desenului și nici istoricul. Toolurile se ocupă de desen. Fiecare idee se măsoară cu un test care schimbă un singur lucru. Progresul se raportează pe pași: reușiți, ignorați, greșiți.
+O formulare învățată e un șablon și trebuie să meargă cu orice nume. Modelul învață cererea spre tooluri: nu vede conținutul desenului și nici istoricul; toolurile se ocupă de desen. O idee = un test care schimbă un singur lucru. Progresul se raportează pe pași: reușiți, ignorați, greșiți.
 
-## Versiunea 2 de rulare, „modelul ușor”
+## Ce mai am de făcut, în ordine
 
-Un singur loc o descrie, pentru pagină, antrenare și teste: [editor-execution.mjs](models/common/editor-execution.mjs). Modelul vede:
+1. **Care cuvinte sunt nume** (rulează acum, gata pe la miezul nopții). Cauză găsită pentru schimbările necerute: lista de 789 de cuvinte de structură vine doar din lotul meu; un cuvânt obișnuit din afara ei („draft”, „seating map”) ajunge la model ca gol și e luat drept nume: 21 din 35 de noduri necerute pe decomposition90. Versiunea 3, de probă: listă din tot textul de antrenare (9.230 de cuvinte), iar orice cuvânt dintr-o etichetă aflată pe desen e nume oricum. Aceleași date, aceleași două antrenări, aceleași măsurători ca la candidat. Rămâne una singură dintre versiunile 2 și 3.
+2. **Schimbările necerute** sub nivelul lui `repair112` pe decomposition90 (azi 17 · 15 · 32 față de 12 · 11 · 14). Dacă pasul 1 nu ajunge: registrul de candidați în starea lumii, citit de toolul de căutare, pentru părțile de mesaj care depind una de alta și pentru trimiterile fără nume.
+3. **Profil și cunoștințe** în noua codificare: 24.521 de rânduri din lotul `repair112` și 29.586 din loturile vechi, aduse la aceeași formă de rând. Starea conversației se reface cu vederea veche, iar cererea curentă se codifică cu cea nouă. La profil, întrebarea deschisă trebuie să rămână vizibilă. Apoi testele lor: Knowledge, lookup41, întreruperi.
+4. **Aceeași codificare în pagină**: lista de cuvinte și ponderile tăietorului ca fișiere ale paginii, versiunea citită din arhivă, test de egalitate între ce vede modelul în browser și la antrenare.
+5. **Date**: formulări mai variate (scorul la cereri noi nu crește cu antrenarea), rândurile vechi lăsate afară recitite, datele întâmplătoare din rezultatele toolurilor (poziție, lățime) scoase din ce vede modelul.
+6. **Modelul final**: toate testele vechi și noi, `build-review`, apoi locul de verificare, tabelul sigilat, acordul proprietarului.
 
-- cererea curentă, cu goluri numerotate în locul cuvintelor care nu sunt de structură (lista de 789 de cuvinte e fixată cu versiunea, prin amprentă);
-- o legătură „acest nume este acel nod”, calculată de cod prin potrivire exactă cu etichetele de pe desen;
-- rezultatele toolurilor pe care le-a chemat în mesajul curent;
-- candidații pentru nume în ordinea din text.
+## Ce vreau verificat în review
 
-Nu vede: conținutul desenului, mesajele dinainte, numărul turei. Verificare permanentă la împachetare: ce vede modelul în conversația vie e identic cu ce vede din rândul de antrenare.
+1. **Candidatul intermediar pe testele ascunse de desen**, pe pași dacă se poate. Se confirmă pe mesaje nescrise de mine că face mai mult din ce se cere? Unde strică?
+2. **Versiunea 2 de rulare** ([editor-execution.mjs](models/common/editor-execution.mjs), [placeholders.mjs](models/common/placeholders.mjs), [exchanges.mjs](models/common/exchanges.mjs)): vezi o cale prin care modelul primește în pagină altceva decât la antrenare? Verificarea mea: la împachetare, amprenta intrării din conversația vie trebuie să fie cea a rândului (`expectedInput`).
+3. **Regula de integritate**: goluri numerotate după o listă scoasă din date; legătura „acest nume e acel nod” calculată de cod; numărul turei ascuns. E ceva aici care decide în locul modelului?
+4. **Testele vechi pe o arhivă de versiune nouă**: `regression162/run.sh` scoate, în copia temporară, doar verificarea numelor regulilor de tool din două programe decomposition90. E acceptabil?
+5. **Selecția rândurilor vechi**: 3.621 de rânduri care dau alt desen cu toolurile noi sunt lăsate afară, nu reetichetate. Corect?
+6. **Ce lipsește din plan**, mai ales la profil și cunoștințe fără istoric.
 
-## Unde suntem
+## Scăpări cunoscute, spuse dinainte
 
-Modelul ușor, șapte treceri pe 200.335 de rânduri de desen: scor 82 la formulări învățate cu nume noi, 64 la cereri noi, 50 la trimiteri fără nume, 79 la schimbări pe desen (modelul din pagină: 10, 19, 11, 82). Își învață datele (96 din 100). Tăierea mesajului contează puțin. Pe testele vechi face mai mult din ce se cere, dar și mai multe schimbări necerute, mai ales unde o parte a mesajului depinde de alta (32 față de 14 din 100).
-
-## Ce urmează, în ordine
-
-1. **Schimbările necerute în mesaje cu părți dependente.** Ipoteză: fără istoric, partea a doua nu știe ce a făcut prima și creează din nou. Test: aceleași mesaje date întregi, fără tăiere; dacă scad, tăierea e cauza la acest model și mesajul se dă întreg. Apoi registrul de candidați (pasul 5).
-2. **Formulări noi** (scor 64, neschimbat de antrenare): varietate de formulări în date, nu treceri în plus.
-3. **Profil și cunoștințe** în versiunea 2 (pasul 4 de mai jos), fără de care modelul nu poate fi propus.
-
-## După aceea
-
-4. Conversațiile de profil și de cunoștințe, aduse la forma de rând a lotului `repair112` și adăugate; testele lor arată dacă varianta ușoară le ține. La profil, întrebarea deschisă trebuie să rămână vizibilă.
-5. Registrul de candidați în starea lumii pentru trimiterile fără nume („both”, „the other one”, „there”, prin săgeată); toolul de căutare îl citește.
-6. Datele întâmplătoare din rezultatele toolurilor (poziție, lățime, înălțime) scoase din ce vede modelul.
-7. Lista cuvintelor de structură refăcută din toate datele, ca versiune nouă.
-8. Un model ajunge în `models/review/candidate.zip` numai cu: schimbări necerute cel mult ca la `repair112`, scor la schimbări cel puțin 82, testele vechi, cunoștințele și profilul nu mai jos. Publicarea cere tabelul sigilat și acordul proprietarului.
-
-## Întrebări pentru review
-
-1. Versiunea 2 ascunde desenul și istoricul. Pe cereri de construire, în laborator, pierderea e de 1–2 puncte la formulări învățate și circa 4 la formulări noi. Vezi în testele ascunse cazuri care nu se pot rezolva fără ele, în afara pronumelor?
-2. Rândurile vechi care dau alt desen cu toolurile noi (3.621) sunt lăsate afară. E corect, sau trebuie reetichetate?
+- Candidatul nu rulează în pagina construită și nu trece prin `build-review`; se măsoară numai prin programele din status.md.
+- Testele mele noi sunt scrise de agenți în stilul datelor de antrenare; arată mai mult decât testele ascunse.
+- Commiturile `863be49` și `d8c15a8` au adăugat din greșeală `tools/simulation/contexts98/build.py`, fișierul altei sesiuni; e scos din arbore, rămâne în istoric.
+- Schimbarea din pworker (locuri pentru joburi mici pe placa video) e comisă doar local; depozitul e în altă organizație.

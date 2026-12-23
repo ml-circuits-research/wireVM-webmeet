@@ -29,5 +29,15 @@ export const executions=Object.freeze({
     // The list is fixed with the version: a model run with other words would be shown another input.
     wordsSha256:'6c7a79597545a25c076cab8faa6ca8610091332f8631331da97d1fc2e83644af',
     splitter:'cutter-r3.json'
+  }),
+  // 3, a trial against 2 that changes one thing: which words are names. The list comes from all the training text
+  // and is twelve times longer, so an ordinary word is rarely taken for a name; and every word of a label that is
+  // on the drawing is a name whatever the list says. After the comparison one of 2 and 3 is deleted.
+  3:Object.freeze({
+    host:null,
+    words:'structure-words-wide.json',
+    wordsSha256:'dcaf789b81ca3cf88a473475841eb67512238dbad01c0ec176516d8aa2e76d87',
+    labelWords:true,
+    splitter:'cutter-r3.json'
   })
 })

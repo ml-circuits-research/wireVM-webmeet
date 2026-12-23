@@ -1,4 +1,4 @@
-"""Fit one policy on every drawing row packed for version 2 of execution: the earlier rows and the new ones.
+"""Fit one policy on every drawing row packed for one version of execution: the earlier rows and the new ones.
 usage: whole.py OUT_PREFIX PASSES FOLDER...          through pworker, one job at a time
 
 Each FOLDER holds pack-*. The fit starts from the public weights. Of the rows of starts162, one written request in
@@ -22,8 +22,9 @@ out, passes = Path(sys.argv[1]), int(sys.argv[2]); folders = [Path(p).resolve() 
 rate, seed, smoke = float(os.environ.get('RATE', .00015)), 731, passes == 0
 passes = max(passes, 1)
 packs = sorted(str(p.relative_to(runs)) for folder in folders for p in folder.glob('pack-*') if p.is_dir())
-versions = {(folder/'execution.txt').read_text().strip() if (folder/'execution.txt').exists() else '2' for folder in folders}
-assert packs and versions == {'2'} and not list(out.parent.glob(out.name+'-pass*'))
+versions = {(folder/'execution.txt').read_text().strip() for folder in folders}
+assert packs and len(versions) == 1 and not list(out.parent.glob(out.name+'-pass*'))
+version = int(versions.pop())
 torch.set_num_threads(2)
 parent = runs/'repair112/wireVSS-mass38-repair112-731-joint.zip'
 info, state = f.unpack(parent)
@@ -109,7 +110,7 @@ for k in range(1, passes+1):
     if smoke:
         found = []; print('trained rows still wrong, of 200:', 200-right(model, pick(train, 200, 165), found)[0], found[:1], flush=True); break
     dest = out.with_name(f'{out.name}-pass{k}.zip')
-    params = {**info['simulation'], 'execution': 2, 'source': f.digest(parent), 'corpus': 'mass38-repair112', 'seed': seed, 'lr': rate,
+    params = {**info['simulation'], 'execution': version, 'source': f.digest(parent), 'corpus': 'mass38-repair112', 'seed': seed, 'lr': rate,
               'steps': n, 'continues': Path(os.environ['START']).name if os.environ.get('START') else None, 'agreement': agreement, 'starts162': dict(trial=dest.stem, folders=[str(p.relative_to(runs)) for p in folders], passes=k)}
     f.pack_weights(dest, {key: v.cpu() for key, v in model.state_dict().items()},
         dict(mode='wireVSS', dataset=menu['dataset'], variant='twice', roles=info['roles'], context=info['context'], simulation=params, argumentContext='prefix'))
