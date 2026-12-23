@@ -13,8 +13,9 @@ import {sentences} from '../../../models/common/training/translate.mjs'
 import {request} from '../../../wireVMTools/common/inference.mjs'
 import {get,all,serialize} from '../../../wireVMTools/common/wires.mjs'
 import {wireTarget} from '../../../wireVMTools/common/policy-contract.mjs'
-import {initial,start} from '../../../wireVMTools/diagram/scene.mjs'
-import {project} from '../boundary92/project.mjs'
+import {initial,start,add} from '../../../wireVMTools/diagram/scene.mjs'
+import {project} from './cutter.mjs'
+import {positions,need,Skip} from './place.mjs'
 import {digest,rng,shuffled} from '../backward31/core.mjs'
 
 // A request that names links can also be made on a board that already holds
@@ -27,39 +28,40 @@ const onBoard=(frame,k,r)=>{
 }
 const [framesFile,labelsFile,out,copies='12',lane='0',lanes='1']=process.argv.slice(2)
 const load=p=>readFileSync(p,'utf8').trim().split('\n').map(JSON.parse)
-const frames=load(framesFile),families=load(labelsFile)
+const frames=framesFile.split(',').flatMap(load),families=load(labelsFile)
 const {runtime}=await openModel('wireVSS',{weights:false,tools:withAcknowledgement,observer:'typed'})
 Object.assign(runtime.host,{sourceOrder:true,nominalSpans:true,discussionFocus:true,partialResults:true})
 Object.assign(runtime,{inputCondition:'input4',readReply})
 const active=await policy(runtime,'frozen')
 const counts={}
 const tally=k=>{counts[k]=(counts[k]??0)+1}
-class Skip extends Error{}
-const need=(ok,why)=>{if(!ok)throw new Skip(why)}
+const low=s=>s.toLowerCase()
 
 async function teach(state,input,goal,row,itFirst){
   const {syntax,sourceOrder}=input
   const tx=request(active,state,sentences(syntax,sourceOrder))
-  const value=label=>tx.inputWires.find(w=>w.type==='vm.value'&&get(w,'text')===label)?.id
-  const calls=[],found=[],ids=new Map(state.scene.objects.filter(o=>o.kind==='node').map(o=>[o.label,o.id]))
+  // The first word of a sentence is capitalised. The name is still the same.
+  const values=tx.inputWires.filter(w=>w.type==='vm.value')
+  const value=label=>(values.find(w=>get(w,'text')===label)??values.find(w=>low(get(w,'text')??'')===low(label)))?.id
+  const calls=[],found=[],ids=new Map(state.scene.objects.filter(o=>o.kind==='node').map(o=>[low(o.label),o.id]))
   const known=new Set()
   let serial=state.scene.serial
   for(const label of goal.nodes){
     const name=value(label)
     need(name,'name not reachable')
     calls.push({type:'tool.draw-node',args:{name}})
-    ids.set(label,'obj'+(++serial))
+    ids.set(low(label),'obj'+(++serial))
     known.add(label)
   }
   for(const [a,b] of goal.edges){
     for(const label of [a,b]){
       if(known.has(label))continue
-      need(ids.has(label),'link before its node')
+      need(ids.has(low(label)),'link before its node')
       const query=value(label)??(itFirst?value('it')??value('It'):undefined)
-      if(query){calls.push({type:'tool.draw-find',args:{query}});found.push(ids.get(label))}
+      if(query){calls.push({type:'tool.draw-find',args:{query}});found.push(ids.get(low(label)))}
       known.add(label)
     }
-    calls.push({type:'tool.draw-arrow',args:{from:ids.get(a),to:ids.get(b)}})
+    calls.push({type:'tool.draw-arrow',args:{from:ids.get(low(a)),to:ids.get(low(b))}})
     serial++
   }
   need(calls.length,'nothing to teach')
@@ -74,9 +76,9 @@ async function teach(state,input,goal,row,itFirst){
   const lookups=r.observations.filter(w=>w.type==='draw.outcome')
   need(lookups.length===found.length&&lookups.every((w,j)=>get(w,'status')==='found'&&
     all(w,'object').length===1&&all(w,'object')[0]===found[j]),'lookup found something else')
-  const name=new Map(r.session.scene.objects.map(o=>[o.id,o.label]))
+  const name=new Map(r.session.scene.objects.map(o=>[o.id,low(o.label)]))
   const drawn=r.session.scene.objects.filter(o=>o.kind==='edge').slice(-goal.edges.length||Infinity).map(o=>[name.get(o.start),name.get(o.end)])
-  assert.deepEqual(drawn,goal.edges)
+  assert.deepEqual(drawn,goal.edges.map(e=>e.map(low)))
   const done=await active.remember(r),after=done.session
   return {state:after,row:{...row,syntax,sourceOrder,scene:state.scene,focus:state.focus,expectedStart,calls,
     reply:done.presentation.text,replySyntax:done.replySyntax,after:after.scene,afterDigest:digest(after.scene),
@@ -86,16 +88,6 @@ async function lesson(...args){
   try{return await teach(...args,true)}
   catch(e){if(!(e instanceof Skip)||!e.message.startsWith('lookup'))throw e}
   return teach(...args,false)
-}
-// Character position of every token, following the reader's source order.
-function positions(text,tokens){
-  let at=0
-  return tokens.map(t=>{
-    const i=text.indexOf(t.value,at)
-    need(i>=0,'token not aligned')
-    at=i+t.value.length
-    return i
-  })
 }
 async function example(frame,labels,key,others=[]){
   const fill=s=>s.replace(/\{([A-F])\}/g,(_,k)=>labels[k])
@@ -110,9 +102,8 @@ async function example(frame,labels,key,others=[]){
   const parts=project([sentences(read.syntax,read.sourceOrder)[0]]).parts
   if(parts.length<2)return rows
   try{
-    const flat=parts.map(p=>p.flatMap(u=>u.sourceOrder))
-    const where=positions(say,flat.flat())
-    const ranges=flat.map((p,i)=>{const n=flat.slice(0,i).flat().length;return [where[n],n+p.length<where.length?where[n+p.length]:Infinity]})
+    const placed=positions(say,parts.map(p=>p.flatMap(u=>u.sourceOrder))),where=placed.flat()
+    const ranges=placed.map((p,i)=>[p[0],placed[i+1]?.[0]??Infinity])
     const part=i=>ranges.findIndex(([a,b])=>i>=a&&i<b)
     const goals=parts.map(()=>({nodes:[],edges:[]}))
     for(const label of goal.nodes){
@@ -147,13 +138,159 @@ async function example(frame,labels,key,others=[]){
   }catch(e){if(!(e instanceof Skip))throw e;tally('split: '+e.message)}
   return rows
 }
+
+// Conversations: several messages, drawing and editing together.
+const pointing=['it','that','that one','this','this one','both','them','that box','the last one']
+async function act(state,input,ops,row,mode){
+  const {syntax,sourceOrder}=input
+  const tx=request(active,state,sentences(syntax,sourceOrder))
+  const values=tx.inputWires.filter(w=>w.type==='vm.value'),said=w=>low(get(w,'text')??'')
+  const value=label=>(values.find(w=>get(w,'text')===label)??values.find(w=>said(w)===low(label)))?.id
+  const before=state.scene.objects,ids=new Map(before.filter(o=>o.kind==='node').map(o=>[low(o.label),o.id]))
+  const want=new Map(before.map(o=>[o.id,{...o}])),calls=[],found=[],known=new Set()
+  const later=new Set(ops.filter(o=>o[0]==='rename'||o[0]==='delete').flatMap(o=>o.slice(1)))
+  // New nodes come first, as in the rest of the training set, unless a name changes hands here.
+  if(!later.size)ops=[...ops.filter(o=>o[0]==='node'),...ops.filter(o=>o[0]!=='node')]
+  let serial=state.scene.serial
+  const point=label=>{
+    const id=ids.get(low(label))
+    need(id,'an object from another part')
+    if(known.has(id))return id
+    const query=value(label)??(mode?pointing.map(value).find(Boolean):undefined)
+    if(query){calls.push({type:'tool.draw-find',args:{query}});found.push(id)}
+    known.add(id)
+    return id
+  }
+  const word=x=>{const v=value(x);need(v,'word not reachable');return v}
+  for(const [op,a,b] of ops){
+    if(op==='node'){
+      const name=value(a),id='obj'+(++serial)
+      need(name,'name not reachable')
+      calls.push({type:'tool.draw-node',args:{name}})
+      ids.set(low(a),id);known.add(id);want.set(id,{kind:'node',label:a,colour:'grey',shape:'rounded',size:'medium'})
+    }else if(op==='arrow'){
+      const from=point(a),to=point(b)
+      calls.push({type:'tool.draw-arrow',args:{from,to}})
+      want.set('obj'+(++serial),{kind:'edge',start:from,end:to})
+    }else if(op==='missing'){
+      const query=value(a)
+      need(query,'name not reachable')
+      calls.push({type:'tool.draw-find',args:{query}},{type:'tool.draw-ask',args:{problem:'issue.target'}})
+      found.push(null)
+    }else{
+      const target=point(a),o=want.get(target)
+      if(op==='colour'||op==='shape'){calls.push({type:'tool.draw-set',args:{target,property:'p.'+op,value:word(b)}});o[op]=b}
+      else if(op==='grow'||op==='shrink'){calls.push({type:'tool.draw-scale',args:{target,direction:'p.'+op}});o.size=op}
+      else if(op==='rename'){
+        const name=value(b);need(name,'name not reachable')
+        calls.push({type:'tool.draw-rename',args:{target,name}});o.label=b;ids.delete(low(a));ids.set(low(b),target)
+      }else{
+        calls.push({type:'tool.draw-delete',args:{target}});want.delete(target);ids.delete(low(a))
+        for(const [k,e] of want)if(e.kind==='edge'&&(e.start===target||e.end===target))want.delete(k)
+      }
+    }
+  }
+  const expectedStart=digest([tx.enc.features,tx.enc.handles]),targets=[]
+  let i=0
+  const r=await tx.predict({begin:()=>enc=>{const call=calls[i++]??null;targets.push(wireTarget(active.lib.config,enc,call));return call}})
+  need(!r.error&&!r.partial&&!r.interrupted&&!r.consent,'editor: '+(r.error||r.interrupted||(r.consent?'consent':'partial')).split('\n')[0].slice(0,60))
+  const lookups=r.observations.filter(w=>w.type==='draw.outcome')
+  need(lookups.length===found.length&&lookups.every((w,j)=>found[j]===null?get(w,'status')==='missing':
+    get(w,'status')==='found'&&all(w,'object').length===1&&all(w,'object')[0]===found[j]),'lookup found something else')
+  // The executed drawing must be the declared one, object by object.
+  const sizes=['tiny','small','medium','large','larger','huge'],old=new Map(before.map(o=>[o.id,o]))
+  const objects=r.session.scene.objects
+  need(objects.length===want.size,'editor: other objects')
+  for(const o of objects){
+    const w=want.get(o.id)
+    need(w&&w.kind===o.kind,'editor: other objects')
+    if(o.kind==='edge'){need(o.start===w.start&&o.end===w.end,'editor: other arrow');continue}
+    need(low(o.label)===low(w.label)&&o.colour===w.colour&&o.shape===w.shape,'editor: other look')
+    if(w.size==='grow'||w.size==='shrink')need((sizes.indexOf(o.size)-sizes.indexOf(old.get(o.id)?.size??'medium'))*(w.size==='grow'?1:-1)>0,'editor: other size')
+    else need(o.size===w.size,'editor: other size')
+  }
+  const done=await active.remember(r),after=done.session
+  return {state:after,row:{...row,syntax,sourceOrder,scene:state.scene,focus:state.focus,expectedStart,calls,
+    reply:done.presentation.text,replySyntax:done.replySyntax,after:after.scene,afterDigest:digest(after.scene),
+    afterFocus:after.focus,targets}}
+}
+async function perform(...args){
+  try{return await act(...args,true)}
+  catch(e){if(!(e instanceof Skip)||!e.message.startsWith('lookup'))throw e}
+  return act(...args,false)
+}
+async function conversation(frame,labels,key,others){
+  const fill=s=>s.replace(/\{([A-H])\}/g,(_,k)=>labels[k])
+  let scene=initial([...frame.board.nodes.map(k=>labels[k]),...others].map(x=>[x,'grey']))
+  const node=k=>scene.objects.find(o=>o.label===labels[k]).id
+  for(const [a,b] of frame.board.edges)[scene]=add(scene,'edge','',{start:node(a),end:node(b)})
+  const rows=[],id='starts162-'+frame.id+'-'+key,base={parent:'starts162-'+frame.id,writer:'opus',split:'train'}
+  let state=start(scene),history=[]
+  for(const [t,turn] of frame.turns.entries()){
+    const raw=turn.map(s=>fill(s.text)).join(''),say=raw[0].toUpperCase()===raw[0]||key%4===0?raw:raw[0].toUpperCase()+raw.slice(1)
+    const op=o=>o.map((x,i)=>i&&/^[A-H]$/.test(x)?labels[x]:x)
+    const ops=turn.flatMap(s=>s.do.map(op))
+    if(!ops.length){tally('message without a task');return rows}
+    let read
+    try{read=await aligned(say)}catch{tally('unread');return rows}
+    const own={...base,say,kind:'talk-'+frame.kind}
+    let whole
+    try{whole=await perform(state,read,ops,{...own,id:id+'-t'+t+'-w',history:structuredClone(history)});rows.push(whole.row);tally('message whole')}
+    catch(e){if(!(e instanceof Skip))throw e;tally('message whole: '+e.message)}
+    const parts=project([sentences(read.syntax,read.sourceOrder)[0]]).parts
+    if(parts.length<2){
+      if(!whole)return rows
+      state=whole.state
+      const {history:_,targets:__,...past}=whole.row;history.push(past)
+      continue
+    }
+    try{
+      const placed=positions(say,parts.map(p=>p.flatMap(u=>u.sourceOrder))),where=placed.flat()
+      const part=i=>{let u=0;while(u+1<placed.length&&i>=placed[u+1][0])u++;return u}
+      const goals=parts.map(()=>[])
+      let from=0
+      for(const s of turn){
+        const a=from,b=a+fill(s.text).length
+        from=b
+        const touched=[...new Set(where.filter(i=>i>=a&&i<b).map(part))]
+        for(const o of s.do.map(op)){
+          const i=o[0]==='node'?low(say.slice(a,b)).indexOf(low(o[1])):-1
+          if(i<0)need(touched.length===1,'a clause is cut')
+          goals[i<0?touched[0]:part(a+i)].push(o)
+        }
+      }
+      let now=state
+      const past=structuredClone(history),made=[]
+      for(const [i,p] of parts.entries()){
+        need(goals[i].length,'part without a task')
+        const input={syntax:p.map(u=>u.map(serialize).join('\n')).join(' || '),sourceOrder:p.length>1?p.map(u=>u.sourceOrder):p[0].sourceOrder}
+        const same=x=>digest([request(active,now,x).enc.features])
+        assert.equal(same(sentences(input.syntax,input.sourceOrder)),same(p),'part encoding differs from the chat')
+        const r=await perform(now,input,goals[i],{...own,kind:own.kind+'-part',id:id+'-t'+t+'-p'+i,history:structuredClone(past)})
+        made.push(r.row)
+        const {history:_,targets:__,...one}=r.row
+        past.push(one);now=r.state
+      }
+      tally('message split');rows.push(...made)
+      state=now;history=past
+    }catch(e){
+      if(!(e instanceof Skip))throw e
+      tally('message split: '+e.message)
+      if(!whole)return rows
+      state=whole.state
+      const {history:_,targets:__,...past}=whole.row;history.push(past)
+    }
+  }
+  return rows
+}
 if(existsSync(out))throw Error('Output exists')
 let n=0
 for(const [f,frame] of frames.entries()){
   if(f%+lanes!==+lane||frame.kind==='none')continue
   for(let k=0;k<+copies;k++){
     const r=rng('starts162/'+frame.id+'/'+k)
-    const shown=onBoard(frame,k,r),slots=[...shown.board,...shown.nodes],pool=[]
+    const talk=!!frame.turns,shown=talk?frame:onBoard(frame,k,r),pool=[]
+    const slots=talk?[...new Set([...frame.board.nodes,...frame.turns.flat().flatMap(s=>[...s.text.matchAll(/\{([A-H])\}/g)].map(x=>x[1]))])]:[...shown.board,...shown.nodes]
     // One label inside another has two readings in the same message.
     for(const label of shuffled(families[r(families.length)].labels,r)){
       const low=label.toLowerCase()
@@ -163,9 +300,9 @@ for(const [f,frame] of frames.entries()){
     const lower=r(4)===0
     const labels=Object.fromEntries(slots.map((s,i)=>[s,lower?pool[i].toLowerCase():pool[i]]))
     // Unrelated neighbours, on every other board that is not blank.
-    const others=shown.board.length&&r(2)?pool.slice(slots.length,slots.length+1+r(4)):[]
+    const others=(talk?shown.board.nodes:shown.board).length&&r(2)?pool.slice(slots.length,slots.length+1+r(4)):[]
     let rows
-    try{rows=await example(shown,labels,k,others)}
+    try{rows=await (talk?conversation:example)(shown,labels,k,others)}
     catch(e){if(/Rejected reading/.test(e.message)){tally('unread');continue}throw Error(frame.id+': '+e.stack)}
     if(rows.length)appendFileSync(out,rows.map(x=>JSON.stringify(x)).join('\n')+'\n')
     n+=rows.length

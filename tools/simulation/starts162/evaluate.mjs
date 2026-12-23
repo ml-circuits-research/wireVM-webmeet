@@ -3,13 +3,14 @@
 import {readFileSync,writeFileSync} from 'node:fs'
 import {loadCandidate} from '../load.mjs'
 import {configure} from '../shared93/variants.mjs'
+import {project} from './cutter.mjs'
 import {installCircuits} from '../../../models/common/circuit-policy.mjs'
 import {sentences} from '../../../models/common/training/translate.mjs'
 import {aligned,close} from '../contrasts74/reader.mjs'
 import {initial,start,add,nodes} from '../../../wireVMTools/diagram/scene.mjs'
 const [stem,file,out,mode='split',lane='0',lanes='1']=process.argv.slice(2)
 const {model,runtime}=await loadCandidate('wireVSS',stem,undefined,undefined,{reusePrefix:false,circuits:false})
-const {project}=await configure('place111',model,runtime)
+await configure('place111',model,runtime)
 if(mode==='split')installCircuits(model,project)
 const norm=s=>(s??'?').toLowerCase().trim().replace(/^(the|a|an) /,'')
 const totals={},rows=[]

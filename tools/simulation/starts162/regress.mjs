@@ -2,6 +2,7 @@
 import {writeFileSync} from 'node:fs'
 import {loadCandidate} from '../load.mjs'
 import {configure} from '../shared93/variants.mjs'
+import {project} from './cutter.mjs'
 import {installCircuits} from '../../../models/common/circuit-policy.mjs'
 import {sentences} from '../../../models/common/training/translate.mjs'
 import {aligned,close} from '../contrasts74/reader.mjs'
@@ -10,7 +11,7 @@ import {board,grade} from '../../../../nlu-demo/benchmarks/webmeet/scripts/conte
 import {pickCases,pickConditions} from '../../../../nlu-demo/benchmarks/webmeet/scripts/context/clutter-meta.mjs'
 const [stem,,out,mode,lane,lanes]=process.argv.slice(2)
 const {model,runtime}=await loadCandidate('wireVSS',stem,undefined,undefined,{reusePrefix:false,circuits:false})
-const {project}=await configure('place111',model,runtime)
+await configure('place111',model,runtime)
 if(mode==='split')installCircuits(model,project)
 const [size]=pickConditions('short'),totals={},rows=[]
 for(const c of pickCases(lane+'/'+lanes)){
