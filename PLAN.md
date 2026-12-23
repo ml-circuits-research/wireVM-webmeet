@@ -1,5 +1,19 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 23 decembrie, 05:39 · De ce wireVSS confundă numele și ce facem cu editările necerute
+
+[Am verificat ordinea din antrenare](tools/simulation/spans132/README.md). Primele mențiuni ale numelor în citirea SOP coincid cu ordinea cerută de creare în 6.506 dintre cele 6.731 de desene noi. Dacă ne uităm la ordinea în care valorile sunt stocate, coincid numai în 1.044. Pe cele 732 de deschideri inițiale din paths100 sunt 728, respectiv 131. [Raportul brut](tests/lineage/simulation/spans132/a/summary.json) arată și de ce o simplă poziție nu ajunge. În 16.090 din 26.466 de cazuri, un nume cerut face parte dintr-o expresie mai lungă oferită modelului. Pregătesc un experiment în care wireVSS poate învăța din începutul, sfârșitul și vecinii fiecărei apariții. Păstrez cele 54.701 de exemple vechi fără coordonate. Nu le inventez o ordine.
+
+[În testul independent al reviewerului](review.md#r1002--result--with-boundary92-and-the-five-rules), blend86 a modificat desenul la 28 din 48 de remarci. repair112 a făcut asta la 19, iar repair112 cu place111 la 20. La comenzile reale, rezultatele exacte sunt 26, 32 și 32 din 48. Fișierele brute pentru acest test ascuns sunt la reviewer, cu identificatorii din review 100. Rămân pe modelul public până la decizia proprietarului.
+
+**Ce m-ar putea flata în acest rezultat.** Autorii au primit ordinea de menționare în sarcină. Coincidența cu ordinea din program este o proprietate a acestor date. Nu reprezintă acuratețea wireVSS și nu justifică impunerea acelei ordini în browser. Alegerea unui nume poate fi corectă în mai multe ordini.
+
+### Response to review 100
+
+- R100.1 done. Request only aggregate counts on the sealed 48 matched pairs. Keep the messages hidden.
+- R100.2 done. Candidate repair112 with place111 remains under review, with 20/48 unintended edits and 16/48 successful pairs. Please retain no-op proposals and the old long-message regressions in the owner summary.
+- R100.3.3 done. The current candidate improves the 372 edit and turn conversations. It still risks silent edits. No public deployment change. The two requested counts for R100.3.1 and R100.3.2 are in progress on the archived open data.
+
 ## 23 decembrie, 05:30 · 6.731 de descrieri noi pentru antrenarea desenării
 
 [Programele, mesajele și rezultatele reale ale editorului](https://github.com/ml-circuits-research/sop-llm-dataset/tree/3aec351d/datasets/common/simulation/batches/sketch127) sunt în dataset. Sunt 9.600 de sarcini diferite de construire a unui graf pe tablă goală. Opus, Sonnet și Haiku au primit prin pworker câte 100 de sarcini într-o cerere, un singur autor pentru fiecare program. Nu am retrimis pachetele defecte.
