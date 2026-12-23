@@ -1,0 +1,1623 @@
+{
+  "study": "occurrence140",
+  "visibility": "development",
+  "stage": "paths100",
+  "model": "wireVSS",
+  "weights": "32f9f36eaaa8ffaf6dcc1888560261f54a22dced18552aa6a6ed3c1babdfd7c7",
+  "source": "tests/lineage/simulation/regions134/full/summary.json",
+  "pin": "55043170420be43f02ebb9f210a2d8042c2ed665eb07706ebfb3bf3d4be8723c",
+  "inputProof": "30ac82a1ce75073e1d0e1c4dda314d180ca6da988289e268ccb85801700a4f7f",
+  "inputs": {
+    "B": {
+      "run": "paths100-joint93-control123",
+      "report": "fdca813ac4f0f1feec20fb3252f9e553f9d156a4872455e3d9c1d8d790a9f188",
+      "policy": "1cfd1c5d64da98b0f85ea3fa7811e9420d534becbc99876029f0f98ecba040df",
+      "rules": [
+        "arrow",
+        "lookup",
+        "name",
+        "property",
+        "size"
+      ],
+      "projection": {
+        "base": "boundary",
+        "lookup": true
+      },
+      "absentGateFiles": []
+    },
+    "I": {
+      "run": "paths100-regionwhole134",
+      "report": "4373017bc21ee024b3bf3a47696254889611fa6b588ae7a8ff0b90e205f5196f",
+      "policy": "db5df3733f35e66bff1e988632828934c4beacef6db0440902b36696b1ad2326",
+      "rules": [
+        "arrow",
+        "lookup",
+        "name",
+        "property",
+        "size"
+      ],
+      "projection": {
+        "base": "intact",
+        "lookup": true
+      },
+      "absentGateFiles": [
+        "tools/simulation/boundary92/project.mjs",
+        "tools/simulation/boundary92/features.mjs",
+        "tools/simulation/boundary92/scorer.mjs",
+        "tests/lineage/simulation/boundary92/inputs.json",
+        "tests/lineage/simulation/boundary92/fit.json",
+        "tests/lineage/simulation/boundary92/weights.json"
+      ]
+    },
+    "C": {
+      "run": "paths100-regionparts134",
+      "report": "875218b527206bd884a174930323fdcfdf784ebfb6d511790d919183ae6c3a18",
+      "policy": "0a257004129891a4f38507fd871dfc3600cb28f77e74e02de1b76c6ef1bf69b9",
+      "rules": [
+        "arrow",
+        "lookup",
+        "name",
+        "property",
+        "size"
+      ],
+      "projection": {
+        "base": "components",
+        "lookup": true
+      },
+      "absentGateFiles": [
+        "tools/simulation/boundary92/project.mjs",
+        "tools/simulation/boundary92/features.mjs",
+        "tools/simulation/boundary92/scorer.mjs",
+        "tests/lineage/simulation/boundary92/inputs.json",
+        "tests/lineage/simulation/boundary92/fit.json",
+        "tests/lineage/simulation/boundary92/weights.json"
+      ]
+    }
+  },
+  "code": {
+    "measure.mjs": "56cec40a6c2a9c54df9acd24680454510b184f07e8d249c6ff79b3ce260a4f28",
+    "tables.mjs": "5877e726f87f2bbc353325a12b2226a3d6582e7782ece19ee3e1e143bd347eac",
+    "audit.mjs": "9eef0e8d1905c5c8d4ca53531010d8e57f6e1c60eab41efba96d8304a43db9f5"
+  },
+  "helpers": {
+    "nlu-demo/benchmarks/webmeet/scripts/context/networks115/io.mjs": "71f604b6a3f0f9130939fb11cd26883116d412f9afe453753b28dee2f55351f9",
+    "nlu-demo/benchmarks/webmeet/scripts/context/order108/io.mjs": "f74c205c9eebad6795ffc392c2e24953b226f652b9bb9464f0c56c27fba9ff0f",
+    "nlu-demo/benchmarks/webmeet/scripts/context/capacity117/trace.mjs": "ffb14017a7c20a8c573fbe00e9cd1defa91a632bd6fed8757889003b209c97c7",
+    "wireVM-webmeet/tools/simulation/spans132/literals.mjs": "191bdf290c512d284baad7734cf5f3cffdb34c90daadd47c7973856cd0937442",
+    "wireVM-webmeet/wireVMTools/common/wires.mjs": "4f36b8fcf5adab58333347e9ec5e88c50cb831bbd86663e805eab7cb16f32016"
+  },
+  "records": {
+    "n": 2307,
+    "raw": "10d2ae0129269286cf72650dc1df673db1eb3a6460048b3679ec253d8c82061d"
+  },
+  "status": {
+    "observed": 2270,
+    "readingError": 10,
+    "missingMessage": 27
+  },
+  "groups": {
+    "partialMulti": {
+      "assigned": 272,
+      "observed": 270,
+      "B": {
+        "counts": {
+          "needed": 887,
+          "delivered": 532,
+          "correct": 433,
+          "flipGain": 42,
+          "repairPairGain": 4,
+          "replaceIdentityGain": 51,
+          "additionalEdges": 357,
+          "arrowCalls": 723,
+          "retries": 94,
+          "afterTwo": 298,
+          "orderKept": 296,
+          "lookupCorrect": 254,
+          "lookupReversed": 25,
+          "reverseKept": 25,
+          "lookupOther": 19,
+          "repeatedEnd": 29,
+          "newEnd": 95,
+          "blocked": 212,
+          "allArrows": 57,
+          "complete": 50,
+          "unasked": 89
+        },
+        "local": {
+          "repeat": {
+            "edges": 437,
+            "correct": 119,
+            "reversed": 16
+          },
+          "source": {
+            "edges": 218,
+            "correct": 155,
+            "reversed": 8
+          },
+          "separate": {
+            "edges": 9,
+            "correct": 0,
+            "reversed": 0
+          },
+          "destination": {
+            "edges": 212,
+            "correct": 156,
+            "reversed": 16
+          },
+          "multiple": {
+            "edges": 11,
+            "correct": 3,
+            "reversed": 2
+          }
+        }
+      },
+      "I": {
+        "counts": {
+          "needed": 887,
+          "delivered": 354,
+          "correct": 176,
+          "flipGain": 39,
+          "repairPairGain": 23,
+          "replaceIdentityGain": 110,
+          "additionalEdges": 539,
+          "arrowCalls": 552,
+          "retries": 98,
+          "afterTwo": 147,
+          "orderKept": 134,
+          "lookupCorrect": 46,
+          "lookupReversed": 45,
+          "reverseKept": 42,
+          "lookupOther": 56,
+          "repeatedEnd": 61,
+          "newEnd": 10,
+          "blocked": 227,
+          "allArrows": 16,
+          "complete": 10,
+          "unasked": 124
+        },
+        "local": {
+          "repeat": {
+            "edges": 882,
+            "correct": 176,
+            "reversed": 39
+          },
+          "source": {
+            "edges": 1,
+            "correct": 0,
+            "reversed": 0
+          },
+          "separate": {
+            "edges": 4,
+            "correct": 0,
+            "reversed": 0
+          }
+        }
+      },
+      "C": {
+        "counts": {
+          "needed": 887,
+          "delivered": 574,
+          "correct": 485,
+          "flipGain": 36,
+          "repairPairGain": 4,
+          "replaceIdentityGain": 47,
+          "additionalEdges": 315,
+          "arrowCalls": 889,
+          "retries": 156,
+          "afterTwo": 357,
+          "orderKept": 353,
+          "lookupCorrect": 317,
+          "lookupReversed": 27,
+          "reverseKept": 27,
+          "lookupOther": 13,
+          "repeatedEnd": 50,
+          "newEnd": 176,
+          "blocked": 245,
+          "allArrows": 69,
+          "complete": 51,
+          "unasked": 96
+        },
+        "local": {
+          "source": {
+            "edges": 373,
+            "correct": 234,
+            "reversed": 9
+          },
+          "repeat": {
+            "edges": 123,
+            "correct": 22,
+            "reversed": 5
+          },
+          "destination": {
+            "edges": 369,
+            "correct": 225,
+            "reversed": 21
+          },
+          "separate": {
+            "edges": 18,
+            "correct": 1,
+            "reversed": 0
+          },
+          "multiple": {
+            "edges": 4,
+            "correct": 3,
+            "reversed": 1
+          }
+        }
+      },
+      "whole": {
+        "repeat": 882,
+        "source": 1,
+        "absent": 4
+      }
+    },
+    "partialSingle": {
+      "assigned": 166,
+      "observed": 162,
+      "B": {
+        "counts": {
+          "needed": 162,
+          "delivered": 71,
+          "correct": 56,
+          "flipGain": 6,
+          "repairPairGain": 0,
+          "replaceIdentityGain": 8,
+          "additionalEdges": 92,
+          "arrowCalls": 139,
+          "retries": 34,
+          "afterTwo": 1,
+          "orderKept": 1,
+          "lookupCorrect": 0,
+          "lookupReversed": 0,
+          "reverseKept": 0,
+          "lookupOther": 1,
+          "repeatedEnd": 6,
+          "newEnd": 10,
+          "blocked": 81,
+          "allArrows": 56,
+          "complete": 50,
+          "unasked": 28
+        },
+        "local": {
+          "source": {
+            "edges": 34,
+            "correct": 7,
+            "reversed": 1
+          },
+          "repeat": {
+            "edges": 91,
+            "correct": 43,
+            "reversed": 5
+          },
+          "destination": {
+            "edges": 34,
+            "correct": 6,
+            "reversed": 0
+          },
+          "separate": {
+            "edges": 3,
+            "correct": 0,
+            "reversed": 0
+          }
+        }
+      },
+      "I": {
+        "counts": {
+          "needed": 162,
+          "delivered": 76,
+          "correct": 60,
+          "flipGain": 6,
+          "repairPairGain": 0,
+          "replaceIdentityGain": 9,
+          "additionalEdges": 87,
+          "arrowCalls": 140,
+          "retries": 32,
+          "afterTwo": 1,
+          "orderKept": 1,
+          "lookupCorrect": 0,
+          "lookupReversed": 0,
+          "reverseKept": 0,
+          "lookupOther": 1,
+          "repeatedEnd": 4,
+          "newEnd": 1,
+          "blocked": 79,
+          "allArrows": 60,
+          "complete": 54,
+          "unasked": 27
+        },
+        "local": {
+          "source": {
+            "edges": 24,
+            "correct": 2,
+            "reversed": 0
+          },
+          "repeat": {
+            "edges": 108,
+            "correct": 55,
+            "reversed": 6
+          },
+          "destination": {
+            "edges": 30,
+            "correct": 3,
+            "reversed": 0
+          }
+        }
+      },
+      "C": {
+        "counts": {
+          "needed": 162,
+          "delivered": 73,
+          "correct": 59,
+          "flipGain": 6,
+          "repairPairGain": 0,
+          "replaceIdentityGain": 6,
+          "additionalEdges": 91,
+          "arrowCalls": 159,
+          "retries": 43,
+          "afterTwo": 0,
+          "orderKept": 0,
+          "lookupCorrect": 0,
+          "lookupReversed": 0,
+          "reverseKept": 0,
+          "lookupOther": 0,
+          "repeatedEnd": 9,
+          "newEnd": 52,
+          "blocked": 82,
+          "allArrows": 59,
+          "complete": 46,
+          "unasked": 39
+        },
+        "local": {
+          "source": {
+            "edges": 64,
+            "correct": 23,
+            "reversed": 2
+          },
+          "destination": {
+            "edges": 68,
+            "correct": 26,
+            "reversed": 1
+          },
+          "repeat": {
+            "edges": 25,
+            "correct": 10,
+            "reversed": 3
+          },
+          "separate": {
+            "edges": 5,
+            "correct": 0,
+            "reversed": 0
+          }
+        }
+      },
+      "whole": {
+        "source": 24,
+        "repeat": 108,
+        "destination": 30
+      }
+    },
+    "existingSingle": {
+      "assigned": 533,
+      "observed": 522,
+      "B": {
+        "counts": {
+          "needed": 522,
+          "delivered": 434,
+          "correct": 404,
+          "flipGain": 27,
+          "repairPairGain": 0,
+          "replaceIdentityGain": 2,
+          "additionalEdges": 89,
+          "arrowCalls": 510,
+          "retries": 38,
+          "afterTwo": 433,
+          "orderKept": 431,
+          "lookupCorrect": 394,
+          "lookupReversed": 38,
+          "reverseKept": 38,
+          "lookupOther": 1,
+          "repeatedEnd": 21,
+          "newEnd": 2,
+          "blocked": 0,
+          "allArrows": 404,
+          "complete": 377,
+          "unasked": 34
+        },
+        "local": {
+          "destination": {
+            "edges": 263,
+            "correct": 201,
+            "reversed": 15
+          },
+          "source": {
+            "edges": 245,
+            "correct": 195,
+            "reversed": 12
+          },
+          "repeat": {
+            "edges": 11,
+            "correct": 7,
+            "reversed": 0
+          },
+          "separate": {
+            "edges": 2,
+            "correct": 0,
+            "reversed": 0
+          },
+          "multiple": {
+            "edges": 1,
+            "correct": 1,
+            "reversed": 0
+          }
+        }
+      },
+      "I": {
+        "counts": {
+          "needed": 522,
+          "delivered": 433,
+          "correct": 404,
+          "flipGain": 27,
+          "repairPairGain": 0,
+          "replaceIdentityGain": 2,
+          "additionalEdges": 89,
+          "arrowCalls": 497,
+          "retries": 32,
+          "afterTwo": 432,
+          "orderKept": 430,
+          "lookupCorrect": 391,
+          "lookupReversed": 40,
+          "reverseKept": 40,
+          "lookupOther": 1,
+          "repeatedEnd": 20,
+          "newEnd": 0,
+          "blocked": 0,
+          "allArrows": 404,
+          "complete": 399,
+          "unasked": 32
+        },
+        "local": {
+          "destination": {
+            "edges": 262,
+            "correct": 200,
+            "reversed": 15
+          },
+          "source": {
+            "edges": 246,
+            "correct": 196,
+            "reversed": 12
+          },
+          "repeat": {
+            "edges": 13,
+            "correct": 8,
+            "reversed": 0
+          },
+          "separate": {
+            "edges": 1,
+            "correct": 0,
+            "reversed": 0
+          }
+        }
+      },
+      "C": {
+        "counts": {
+          "needed": 522,
+          "delivered": 472,
+          "correct": 418,
+          "flipGain": 30,
+          "repairPairGain": 0,
+          "replaceIdentityGain": 5,
+          "additionalEdges": 69,
+          "arrowCalls": 597,
+          "retries": 60,
+          "afterTwo": 453,
+          "orderKept": 451,
+          "lookupCorrect": 410,
+          "lookupReversed": 42,
+          "reverseKept": 42,
+          "lookupOther": 1,
+          "repeatedEnd": 36,
+          "newEnd": 2,
+          "blocked": 1,
+          "allArrows": 418,
+          "complete": 253,
+          "unasked": 74
+        },
+        "local": {
+          "destination": {
+            "edges": 263,
+            "correct": 210,
+            "reversed": 18
+          },
+          "source": {
+            "edges": 243,
+            "correct": 202,
+            "reversed": 12
+          },
+          "multiple": {
+            "edges": 2,
+            "correct": 2,
+            "reversed": 0
+          },
+          "separate": {
+            "edges": 8,
+            "correct": 1,
+            "reversed": 0
+          },
+          "repeat": {
+            "edges": 6,
+            "correct": 3,
+            "reversed": 0
+          }
+        }
+      },
+      "whole": {
+        "destination": 262,
+        "source": 246,
+        "repeat": 13,
+        "absent": 1
+      }
+    },
+    "existingMulti": {
+      "assigned": 374,
+      "observed": 368,
+      "B": {
+        "counts": {
+          "needed": 1206,
+          "delivered": 887,
+          "correct": 728,
+          "flipGain": 71,
+          "repairPairGain": 6,
+          "replaceIdentityGain": 78,
+          "additionalEdges": 323,
+          "arrowCalls": 1009,
+          "retries": 61,
+          "afterTwo": 885,
+          "orderKept": 869,
+          "lookupCorrect": 697,
+          "lookupReversed": 112,
+          "reverseKept": 108,
+          "lookupOther": 76,
+          "repeatedEnd": 50,
+          "newEnd": 1,
+          "blocked": 2,
+          "allArrows": 122,
+          "complete": 105,
+          "unasked": 130
+        },
+        "local": {
+          "repeat": {
+            "edges": 698,
+            "correct": 290,
+            "reversed": 38
+          },
+          "destination": {
+            "edges": 247,
+            "correct": 207,
+            "reversed": 24
+          },
+          "source": {
+            "edges": 242,
+            "correct": 223,
+            "reversed": 8
+          },
+          "multiple": {
+            "edges": 8,
+            "correct": 7,
+            "reversed": 1
+          },
+          "separate": {
+            "edges": 11,
+            "correct": 1,
+            "reversed": 0
+          }
+        }
+      },
+      "I": {
+        "counts": {
+          "needed": 1206,
+          "delivered": 749,
+          "correct": 471,
+          "flipGain": 72,
+          "repairPairGain": 34,
+          "replaceIdentityGain": 171,
+          "additionalEdges": 458,
+          "arrowCalls": 901,
+          "retries": 76,
+          "afterTwo": 746,
+          "orderKept": 714,
+          "lookupCorrect": 414,
+          "lookupReversed": 150,
+          "reverseKept": 136,
+          "lookupOther": 182,
+          "repeatedEnd": 58,
+          "newEnd": 1,
+          "blocked": 1,
+          "allArrows": 72,
+          "complete": 69,
+          "unasked": 182
+        },
+        "local": {
+          "repeat": {
+            "edges": 1200,
+            "correct": 469,
+            "reversed": 72
+          },
+          "source": {
+            "edges": 2,
+            "correct": 2,
+            "reversed": 0
+          },
+          "separate": {
+            "edges": 3,
+            "correct": 0,
+            "reversed": 0
+          },
+          "destination": {
+            "edges": 1,
+            "correct": 0,
+            "reversed": 0
+          }
+        }
+      },
+      "C": {
+        "counts": {
+          "needed": 1206,
+          "delivered": 1068,
+          "correct": 949,
+          "flipGain": 89,
+          "repairPairGain": 7,
+          "replaceIdentityGain": 15,
+          "additionalEdges": 146,
+          "arrowCalls": 1239,
+          "retries": 85,
+          "afterTwo": 1062,
+          "orderKept": 1049,
+          "lookupCorrect": 931,
+          "lookupReversed": 116,
+          "reverseKept": 112,
+          "lookupOther": 15,
+          "repeatedEnd": 65,
+          "newEnd": 2,
+          "blocked": 3,
+          "allArrows": 208,
+          "complete": 128,
+          "unasked": 108
+        },
+        "local": {
+          "destination": {
+            "edges": 547,
+            "correct": 448,
+            "reversed": 62
+          },
+          "source": {
+            "edges": 501,
+            "correct": 451,
+            "reversed": 20
+          },
+          "repeat": {
+            "edges": 121,
+            "correct": 38,
+            "reversed": 5
+          },
+          "multiple": {
+            "edges": 12,
+            "correct": 11,
+            "reversed": 1
+          },
+          "separate": {
+            "edges": 25,
+            "correct": 1,
+            "reversed": 1
+          }
+        }
+      },
+      "whole": {
+        "repeat": 1200,
+        "source": 2,
+        "absent": 3,
+        "destination": 1
+      }
+    },
+    "newMulti": {
+      "assigned": 387,
+      "observed": 379,
+      "B": {
+        "counts": {
+          "needed": 1231,
+          "delivered": 595,
+          "correct": 355,
+          "flipGain": 17,
+          "repairPairGain": 24,
+          "replaceIdentityGain": 150,
+          "additionalEdges": 685,
+          "arrowCalls": 868,
+          "retries": 134,
+          "afterTwo": 0,
+          "orderKept": 0,
+          "lookupCorrect": 0,
+          "lookupReversed": 0,
+          "reverseKept": 0,
+          "lookupOther": 0,
+          "repeatedEnd": 16,
+          "newEnd": 272,
+          "blocked": 610,
+          "allArrows": 13,
+          "complete": 8,
+          "unasked": 266
+        },
+        "local": {
+          "repeat": {
+            "edges": 587,
+            "correct": 78,
+            "reversed": 2
+          },
+          "multiple": {
+            "edges": 384,
+            "correct": 235,
+            "reversed": 12
+          },
+          "source": {
+            "edges": 128,
+            "correct": 24,
+            "reversed": 0
+          },
+          "destination": {
+            "edges": 125,
+            "correct": 18,
+            "reversed": 3
+          },
+          "separate": {
+            "edges": 7,
+            "correct": 0,
+            "reversed": 0
+          }
+        }
+      },
+      "I": {
+        "counts": {
+          "needed": 1231,
+          "delivered": 775,
+          "correct": 181,
+          "flipGain": 35,
+          "repairPairGain": 113,
+          "replaceIdentityGain": 353,
+          "additionalEdges": 549,
+          "arrowCalls": 852,
+          "retries": 37,
+          "afterTwo": 0,
+          "orderKept": 0,
+          "lookupCorrect": 0,
+          "lookupReversed": 0,
+          "reverseKept": 0,
+          "lookupOther": 0,
+          "repeatedEnd": 2,
+          "newEnd": 8,
+          "blocked": 585,
+          "allArrows": 5,
+          "complete": 3,
+          "unasked": 297
+        },
+        "local": {
+          "repeat": {
+            "edges": 1225,
+            "correct": 181,
+            "reversed": 35
+          },
+          "destination": {
+            "edges": 1,
+            "correct": 0,
+            "reversed": 0
+          },
+          "separate": {
+            "edges": 3,
+            "correct": 0,
+            "reversed": 0
+          },
+          "source": {
+            "edges": 2,
+            "correct": 0,
+            "reversed": 0
+          }
+        }
+      },
+      "C": {
+        "counts": {
+          "needed": 1231,
+          "delivered": 524,
+          "correct": 397,
+          "flipGain": 16,
+          "repairPairGain": 4,
+          "replaceIdentityGain": 98,
+          "additionalEdges": 716,
+          "arrowCalls": 886,
+          "retries": 175,
+          "afterTwo": 0,
+          "orderKept": 0,
+          "lookupCorrect": 0,
+          "lookupReversed": 0,
+          "reverseKept": 0,
+          "lookupOther": 0,
+          "repeatedEnd": 29,
+          "newEnd": 331,
+          "blocked": 735,
+          "allArrows": 57,
+          "complete": 36,
+          "unasked": 209
+        },
+        "local": {
+          "multiple": {
+            "edges": 555,
+            "correct": 290,
+            "reversed": 10
+          },
+          "source": {
+            "edges": 266,
+            "correct": 48,
+            "reversed": 0
+          },
+          "destination": {
+            "edges": 261,
+            "correct": 44,
+            "reversed": 5
+          },
+          "separate": {
+            "edges": 22,
+            "correct": 0,
+            "reversed": 0
+          },
+          "repeat": {
+            "edges": 127,
+            "correct": 15,
+            "reversed": 1
+          }
+        }
+      },
+      "whole": {
+        "repeat": 1225,
+        "destination": 1,
+        "absent": 3,
+        "source": 2
+      }
+    },
+    "newSingle": {
+      "assigned": 76,
+      "observed": 75,
+      "B": {
+        "counts": {
+          "needed": 75,
+          "delivered": 41,
+          "correct": 27,
+          "flipGain": 2,
+          "repairPairGain": 0,
+          "replaceIdentityGain": 9,
+          "additionalEdges": 37,
+          "arrowCalls": 55,
+          "retries": 7,
+          "afterTwo": 0,
+          "orderKept": 0,
+          "lookupCorrect": 0,
+          "lookupReversed": 0,
+          "reverseKept": 0,
+          "lookupOther": 0,
+          "repeatedEnd": 1,
+          "newEnd": 10,
+          "blocked": 36,
+          "allArrows": 27,
+          "complete": 18,
+          "unasked": 36
+        },
+        "local": {
+          "repeat": {
+            "edges": 48,
+            "correct": 14,
+            "reversed": 2
+          },
+          "destination": {
+            "edges": 8,
+            "correct": 6,
+            "reversed": 0
+          },
+          "source": {
+            "edges": 13,
+            "correct": 3,
+            "reversed": 0
+          },
+          "multiple": {
+            "edges": 6,
+            "correct": 4,
+            "reversed": 0
+          }
+        }
+      },
+      "I": {
+        "counts": {
+          "needed": 75,
+          "delivered": 38,
+          "correct": 24,
+          "flipGain": 2,
+          "repairPairGain": 0,
+          "replaceIdentityGain": 9,
+          "additionalEdges": 40,
+          "arrowCalls": 46,
+          "retries": 4,
+          "afterTwo": 0,
+          "orderKept": 0,
+          "lookupCorrect": 0,
+          "lookupReversed": 0,
+          "reverseKept": 0,
+          "lookupOther": 0,
+          "repeatedEnd": 1,
+          "newEnd": 6,
+          "blocked": 35,
+          "allArrows": 24,
+          "complete": 19,
+          "unasked": 37
+        },
+        "local": {
+          "repeat": {
+            "edges": 55,
+            "correct": 15,
+            "reversed": 2
+          },
+          "destination": {
+            "edges": 7,
+            "correct": 6,
+            "reversed": 0
+          },
+          "source": {
+            "edges": 13,
+            "correct": 3,
+            "reversed": 0
+          }
+        }
+      },
+      "C": {
+        "counts": {
+          "needed": 75,
+          "delivered": 46,
+          "correct": 33,
+          "flipGain": 1,
+          "repairPairGain": 0,
+          "replaceIdentityGain": 11,
+          "additionalEdges": 30,
+          "arrowCalls": 68,
+          "retries": 11,
+          "afterTwo": 0,
+          "orderKept": 0,
+          "lookupCorrect": 0,
+          "lookupReversed": 0,
+          "reverseKept": 0,
+          "lookupOther": 0,
+          "repeatedEnd": 3,
+          "newEnd": 26,
+          "blocked": 39,
+          "allArrows": 33,
+          "complete": 22,
+          "unasked": 32
+        },
+        "local": {
+          "multiple": {
+            "edges": 37,
+            "correct": 21,
+            "reversed": 0
+          },
+          "destination": {
+            "edges": 13,
+            "correct": 8,
+            "reversed": 0
+          },
+          "repeat": {
+            "edges": 11,
+            "correct": 1,
+            "reversed": 1
+          },
+          "source": {
+            "edges": 13,
+            "correct": 3,
+            "reversed": 0
+          },
+          "separate": {
+            "edges": 1,
+            "correct": 0,
+            "reversed": 0
+          }
+        }
+      },
+      "whole": {
+        "repeat": 55,
+        "destination": 7,
+        "source": 13
+      }
+    }
+  },
+  "paired": {
+    "partialMulti": {
+      "strata": {
+        "nonunique->unique": {
+          "edges": 317,
+          "before": 104,
+          "after": 141,
+          "gained": 79,
+          "lost": 42,
+          "turns": 195,
+          "turnsUp": 66,
+          "turnsDown": 27
+        },
+        "unique->unique": {
+          "edges": 425,
+          "before": 310,
+          "after": 318,
+          "gained": 24,
+          "lost": 16,
+          "turns": 183,
+          "turnsUp": 20,
+          "turnsDown": 13
+        },
+        "nonunique->nonunique": {
+          "edges": 127,
+          "before": 18,
+          "after": 25,
+          "gained": 11,
+          "lost": 4,
+          "turns": 53,
+          "turnsUp": 10,
+          "turnsDown": 3
+        },
+        "separate->separate": {
+          "edges": 9,
+          "before": 0,
+          "after": 1,
+          "gained": 1,
+          "lost": 0,
+          "turns": 7,
+          "turnsUp": 1,
+          "turnsDown": 0
+        },
+        "unique->separate": {
+          "edges": 5,
+          "before": 1,
+          "after": 0,
+          "gained": 0,
+          "lost": 1,
+          "turns": 5,
+          "turnsUp": 0,
+          "turnsDown": 1
+        },
+        "nonunique->separate": {
+          "edges": 4,
+          "before": 0,
+          "after": 0,
+          "gained": 0,
+          "lost": 0,
+          "turns": 4,
+          "turnsUp": 0,
+          "turnsDown": 0
+        }
+      },
+      "controls": {
+        "moreDelivered": {
+          "edges": 132,
+          "before": 18,
+          "after": 78,
+          "gained": 65,
+          "lost": 5,
+          "turns": 71,
+          "turnsUp": 55,
+          "turnsDown": 3
+        },
+        "moreCalls": {
+          "edges": 174,
+          "before": 38,
+          "after": 70,
+          "gained": 50,
+          "lost": 18,
+          "turns": 93,
+          "turnsUp": 43,
+          "turnsDown": 12
+        },
+        "moreWithoutRetries": {
+          "edges": 159,
+          "before": 28,
+          "after": 69,
+          "gained": 52,
+          "lost": 11,
+          "turns": 84,
+          "turnsUp": 45,
+          "turnsDown": 7
+        },
+        "shortCalls": {
+          "edges": 203,
+          "before": 51,
+          "after": 74,
+          "gained": 56,
+          "lost": 33,
+          "turns": 109,
+          "turnsUp": 43,
+          "turnsDown": 21
+        },
+        "sourceFirst": {
+          "edges": 158,
+          "before": 53,
+          "after": 69,
+          "gained": 39,
+          "lost": 23,
+          "turns": 124,
+          "turnsUp": 36,
+          "turnsDown": 18
+        },
+        "destinationFirst": {
+          "edges": 159,
+          "before": 51,
+          "after": 72,
+          "gained": 40,
+          "lost": 19,
+          "turns": 126,
+          "turnsUp": 36,
+          "turnsDown": 16
+        },
+        "equalDelivered": {
+          "edges": 121,
+          "before": 46,
+          "after": 54,
+          "gained": 12,
+          "lost": 4,
+          "turns": 89,
+          "turnsUp": 11,
+          "turnsDown": 3
+        },
+        "equalCalls": {
+          "edges": 91,
+          "before": 49,
+          "after": 50,
+          "gained": 11,
+          "lost": 10,
+          "turns": 72,
+          "turnsUp": 11,
+          "turnsDown": 7
+        },
+        "equalWithoutRetries": {
+          "edges": 120,
+          "before": 53,
+          "after": 66,
+          "gained": 24,
+          "lost": 11,
+          "turns": 90,
+          "turnsUp": 21,
+          "turnsDown": 8
+        },
+        "fewerDelivered": {
+          "edges": 64,
+          "before": 40,
+          "after": 9,
+          "gained": 2,
+          "lost": 33,
+          "turns": 35,
+          "turnsUp": 0,
+          "turnsDown": 21
+        },
+        "enoughCalls": {
+          "edges": 114,
+          "before": 53,
+          "after": 67,
+          "gained": 23,
+          "lost": 9,
+          "turns": 86,
+          "turnsUp": 23,
+          "turnsDown": 6
+        },
+        "fewerCalls": {
+          "edges": 52,
+          "before": 17,
+          "after": 21,
+          "gained": 18,
+          "lost": 14,
+          "turns": 30,
+          "turnsUp": 12,
+          "turnsDown": 8
+        },
+        "fewerWithoutRetries": {
+          "edges": 38,
+          "before": 23,
+          "after": 6,
+          "gained": 3,
+          "lost": 20,
+          "turns": 21,
+          "turnsUp": 0,
+          "turnsDown": 12
+        }
+      }
+    },
+    "existingMulti": {
+      "strata": {
+        "nonunique->unique": {
+          "edges": 564,
+          "before": 267,
+          "after": 468,
+          "gained": 219,
+          "lost": 18,
+          "turns": 266,
+          "turnsUp": 154,
+          "turnsDown": 12
+        },
+        "unique->unique": {
+          "edges": 484,
+          "before": 427,
+          "after": 431,
+          "gained": 9,
+          "lost": 5,
+          "turns": 220,
+          "turnsUp": 9,
+          "turnsDown": 5
+        },
+        "nonunique->nonunique": {
+          "edges": 133,
+          "before": 28,
+          "after": 49,
+          "gained": 25,
+          "lost": 4,
+          "turns": 55,
+          "turnsUp": 18,
+          "turnsDown": 1
+        },
+        "separate->separate": {
+          "edges": 11,
+          "before": 1,
+          "after": 1,
+          "gained": 0,
+          "lost": 0,
+          "turns": 9,
+          "turnsUp": 0,
+          "turnsDown": 0
+        },
+        "nonunique->separate": {
+          "edges": 9,
+          "before": 2,
+          "after": 0,
+          "gained": 0,
+          "lost": 2,
+          "turns": 9,
+          "turnsUp": 0,
+          "turnsDown": 2
+        },
+        "unique->separate": {
+          "edges": 5,
+          "before": 3,
+          "after": 0,
+          "gained": 0,
+          "lost": 3,
+          "turns": 5,
+          "turnsUp": 0,
+          "turnsDown": 3
+        }
+      },
+      "controls": {
+        "equalDelivered": {
+          "edges": 203,
+          "before": 152,
+          "after": 177,
+          "gained": 29,
+          "lost": 4,
+          "turns": 103,
+          "turnsUp": 22,
+          "turnsDown": 2
+        },
+        "equalCalls": {
+          "edges": 197,
+          "before": 141,
+          "after": 173,
+          "gained": 36,
+          "lost": 4,
+          "turns": 98,
+          "turnsUp": 27,
+          "turnsDown": 2
+        },
+        "equalWithoutRetries": {
+          "edges": 200,
+          "before": 157,
+          "after": 171,
+          "gained": 25,
+          "lost": 11,
+          "turns": 99,
+          "turnsUp": 20,
+          "turnsDown": 7
+        },
+        "enoughCalls": {
+          "edges": 241,
+          "before": 176,
+          "after": 208,
+          "gained": 42,
+          "lost": 10,
+          "turns": 119,
+          "turnsUp": 34,
+          "turnsDown": 7
+        },
+        "destinationFirst": {
+          "edges": 302,
+          "before": 114,
+          "after": 241,
+          "gained": 135,
+          "lost": 8,
+          "turns": 202,
+          "turnsUp": 108,
+          "turnsDown": 6
+        },
+        "shortCalls": {
+          "edges": 323,
+          "before": 91,
+          "after": 260,
+          "gained": 177,
+          "lost": 8,
+          "turns": 147,
+          "turnsUp": 120,
+          "turnsDown": 5
+        },
+        "sourceFirst": {
+          "edges": 262,
+          "before": 153,
+          "after": 227,
+          "gained": 84,
+          "lost": 10,
+          "turns": 186,
+          "turnsUp": 73,
+          "turnsDown": 9
+        },
+        "fewerDelivered": {
+          "edges": 37,
+          "before": 31,
+          "after": 21,
+          "gained": 2,
+          "lost": 12,
+          "turns": 17,
+          "turnsUp": 1,
+          "turnsDown": 9
+        },
+        "fewerCalls": {
+          "edges": 35,
+          "before": 25,
+          "after": 25,
+          "gained": 6,
+          "lost": 6,
+          "turns": 18,
+          "turnsUp": 5,
+          "turnsDown": 5
+        },
+        "fewerWithoutRetries": {
+          "edges": 22,
+          "before": 18,
+          "after": 15,
+          "gained": 2,
+          "lost": 5,
+          "turns": 11,
+          "turnsUp": 1,
+          "turnsDown": 4
+        },
+        "moreDelivered": {
+          "edges": 324,
+          "before": 84,
+          "after": 270,
+          "gained": 188,
+          "lost": 2,
+          "turns": 146,
+          "turnsUp": 131,
+          "turnsDown": 1
+        },
+        "moreCalls": {
+          "edges": 332,
+          "before": 101,
+          "after": 270,
+          "gained": 177,
+          "lost": 8,
+          "turns": 150,
+          "turnsUp": 122,
+          "turnsDown": 5
+        },
+        "moreWithoutRetries": {
+          "edges": 342,
+          "before": 92,
+          "after": 282,
+          "gained": 192,
+          "lost": 2,
+          "turns": 156,
+          "turnsUp": 133,
+          "turnsDown": 1
+        }
+      }
+    },
+    "newMulti": {
+      "strata": {
+        "nonunique->nonunique": {
+          "edges": 682,
+          "before": 250,
+          "after": 305,
+          "gained": 135,
+          "lost": 80,
+          "turns": 231,
+          "turnsUp": 82,
+          "turnsDown": 47
+        },
+        "nonunique->unique": {
+          "edges": 279,
+          "before": 60,
+          "after": 62,
+          "gained": 38,
+          "lost": 36,
+          "turns": 147,
+          "turnsUp": 24,
+          "turnsDown": 29
+        },
+        "unique->unique": {
+          "edges": 248,
+          "before": 42,
+          "after": 30,
+          "gained": 9,
+          "lost": 21,
+          "turns": 119,
+          "turnsUp": 5,
+          "turnsDown": 15
+        },
+        "nonunique->separate": {
+          "edges": 10,
+          "before": 3,
+          "after": 0,
+          "gained": 0,
+          "lost": 3,
+          "turns": 10,
+          "turnsUp": 0,
+          "turnsDown": 3
+        },
+        "unique->separate": {
+          "edges": 5,
+          "before": 0,
+          "after": 0,
+          "gained": 0,
+          "lost": 0,
+          "turns": 5,
+          "turnsUp": 0,
+          "turnsDown": 0
+        },
+        "separate->separate": {
+          "edges": 7,
+          "before": 0,
+          "after": 0,
+          "gained": 0,
+          "lost": 0,
+          "turns": 6,
+          "turnsUp": 0,
+          "turnsDown": 0
+        }
+      },
+      "controls": {
+        "fewerDelivered": {
+          "edges": 88,
+          "before": 35,
+          "after": 15,
+          "gained": 8,
+          "lost": 28,
+          "turns": 46,
+          "turnsUp": 4,
+          "turnsDown": 23
+        },
+        "fewerCalls": {
+          "edges": 85,
+          "before": 19,
+          "after": 13,
+          "gained": 10,
+          "lost": 16,
+          "turns": 48,
+          "turnsUp": 6,
+          "turnsDown": 13
+        },
+        "fewerWithoutRetries": {
+          "edges": 92,
+          "before": 30,
+          "after": 13,
+          "gained": 7,
+          "lost": 24,
+          "turns": 52,
+          "turnsUp": 4,
+          "turnsDown": 20
+        },
+        "shortCalls": {
+          "edges": 225,
+          "before": 41,
+          "after": 40,
+          "gained": 27,
+          "lost": 28,
+          "turns": 118,
+          "turnsUp": 16,
+          "turnsDown": 22
+        },
+        "sourceFirst": {
+          "edges": 141,
+          "before": 37,
+          "after": 33,
+          "gained": 17,
+          "lost": 21,
+          "turns": 98,
+          "turnsUp": 14,
+          "turnsDown": 20
+        },
+        "equalDelivered": {
+          "edges": 121,
+          "before": 17,
+          "after": 17,
+          "gained": 6,
+          "lost": 6,
+          "turns": 65,
+          "turnsUp": 3,
+          "turnsDown": 4
+        },
+        "destinationFirst": {
+          "edges": 138,
+          "before": 23,
+          "after": 29,
+          "gained": 21,
+          "lost": 15,
+          "turns": 105,
+          "turnsUp": 17,
+          "turnsDown": 12
+        },
+        "equalCalls": {
+          "edges": 94,
+          "before": 22,
+          "after": 19,
+          "gained": 7,
+          "lost": 10,
+          "turns": 48,
+          "turnsUp": 4,
+          "turnsDown": 8
+        },
+        "equalWithoutRetries": {
+          "edges": 101,
+          "before": 17,
+          "after": 20,
+          "gained": 10,
+          "lost": 7,
+          "turns": 51,
+          "turnsUp": 6,
+          "turnsDown": 5
+        },
+        "enoughCalls": {
+          "edges": 54,
+          "before": 19,
+          "after": 22,
+          "gained": 11,
+          "lost": 8,
+          "turns": 29,
+          "turnsUp": 8,
+          "turnsDown": 7
+        },
+        "moreDelivered": {
+          "edges": 70,
+          "before": 8,
+          "after": 30,
+          "gained": 24,
+          "lost": 2,
+          "turns": 36,
+          "turnsUp": 17,
+          "turnsDown": 2
+        },
+        "moreCalls": {
+          "edges": 100,
+          "before": 19,
+          "after": 30,
+          "gained": 21,
+          "lost": 10,
+          "turns": 51,
+          "turnsUp": 14,
+          "turnsDown": 8
+        },
+        "moreWithoutRetries": {
+          "edges": 86,
+          "before": 13,
+          "after": 29,
+          "gained": 21,
+          "lost": 5,
+          "turns": 44,
+          "turnsUp": 14,
+          "turnsDown": 4
+        }
+      }
+    }
+  }
+}
