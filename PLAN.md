@@ -1,5 +1,13 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 23 decembrie, 01:41 · Pagina publicată și cererile cu mai multe operații
+
+Poți testa [wireVSS pe GitHub Pages](https://ml-circuits-research.github.io/nlu-demo/?mode=wireVSS&view=diagram). Publicat în nlu-demo b402913c. Un vizitator nou începe cu wireVSS blend86 acdc41676d8a și boundary92. Alegerea salvată se păstrează. toolVSS 60b32da11e7c rămâne pentru comparație. [Am verificat în Chromium direct pagina publică](https://github.com/ml-circuits-research/nlu-demo/tree/e3574a90/benchmarks/webmeet/results/context/delivery99/published99). La „Connect Client to API” urmat de „Make Client red”, ambele modele au creat săgeata. wireVSS a colorat Client, toolVSS a colorat săgeata. Am refăcut separat tot site-ul din patru clone curate. Manifestul a ieșit identic, inclusiv amprentele celor 342 de fișiere. [Versiunea pregătită pentru publicare](https://github.com/ml-circuits-research/nlu-demo/tree/3b496340/benchmarks/webmeet/results/context/delivery99/staged99-clean) a reprodus apelurile, răspunsurile și desenele de referință pe 394 de replici deja văzute pentru fiecare model, în Node cu aceleași fișiere.
+
+[Clauze și cereri legate](tests/lineage/simulation/clauses99/collection.json) și [arhiva de texte și rezultate](https://github.com/ml-circuits-research/sop-llm-dataset/tree/34b50a47/datasets/common/simulation/batches/clauses99). Din cele 10.000 de planuri, cu apelurile cunoscute, 9.298 au reușit întregi și 9.452 pe bucăți. Pachetul 34 este incomplet și rămâne în arhivă. După separarea pe teme, pentru învățare sunt 7.156 de mesaje întregi și 16.187 de pași separați, din care 10.764 cu istoricul real. Nicio retransmitere. [Următoarele 10.000 de planuri](https://github.com/ml-circuits-research/sop-llm-dataset/blob/29cd4be1/datasets/common/simulation/batches/paths100/writers.json) sunt repartizate o singură dată în 34 de pachete Opus, 33 Sonnet și 33 Haiku. Programul 493c6b3 păstrează inclusiv prima repartizare netrimisă.
+
+**Ce m-ar putea flata în acest rezultat.** Aceleași predicții la republicare confirmă doar că am încărcat ce trebuia. Fereastra îngustă de pe desktop nu măsoară viteza unui telefon. Repetarea unui plan cu argumente date dinainte verifică materialul de antrenare. Va trebui măsurat separat câte cereri rezolvă modelul singur.
+
 ## 23 decembrie, 01:34 · Desenul are prioritate. Obiectul ales direct nu rezolvă problema
 
 Am reantrenat [wireVSS targets94](tests/lineage/simulation/targets94) pe aceleași 217.041 de exemple ca blend86. În 81.689 am lăsat modelul să indice direct obiectul din starea curentă pentru culoare, mărime sau redenumire. Sunt cu 135.881 de apeluri mai puțin. Nicio comandă adăugată din cuvintele vizitatorului.
