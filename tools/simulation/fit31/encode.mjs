@@ -116,7 +116,11 @@ async function prepare(row) {
   for (const past of row.history) {
     assert.deepEqual(past.scene,state.scene)
     assert.equal(past.focus ?? '',state.focus)
-    const result = await active.remember(await execute(state,sentences(past.syntax,past.sourceOrder),past.calls,past.expectedStart))
+    // A recorded multi-edit reply includes the committed summaries of all
+    // operations. The legacy path kept only the last return from finish().
+    const result = process.env.WEBMEET_COMMITTED_HISTORY==='1'
+      ? await (await import('../paths100/recorded.mjs')).recorded(active,state,past)
+      : await active.remember(await execute(state,sentences(past.syntax,past.sourceOrder),past.calls,past.expectedStart))
     assert.deepEqual(past.after,result.session.scene)
     if(ordered&&past.afterDigest)assert.equal(sha(result.session.scene),past.afterDigest)
     assert(past.reply === result.presentation.text || past.reply === result.response)

@@ -5,6 +5,18 @@
   "pins": "common/training/sources.json",
   "base": "sop-llm-dataset/datasets/common/assistant/editor-circuits-v1",
   "simulation": {
+    "paths100": {
+      "unit": "The entire initial board family. Preserve the clauses99 hash assignment across all graphs, styles, names, independent and dependent steps and writer identities.",
+      "train": "Original assigned plans in datasets/common/simulation/batches/paths100. One writer per plan, frozen before sampling. Use only verified completions of intact or stepwise goals and keep the previous committed replies from the executor.",
+      "development": "Hold back the family hash remainder zero and all publicly overlapping families. Commit both raw receipts and any verified, literal-preserving delimiter repair. Prior family exposure remains visible.",
+      "sealed": "External reviewer only. No case, topic, result or prompt from the reviewer is available for fitting."
+    },
+    "clauses99": {
+      "unit": "Group by the full board family before any surface or piece variation. SHA-256 UTF-8 family prefix of eight hex digits modulo five. Family zero is development.",
+      "train": "Use the 7,156 verified intact messages on top of pairs96 for whole99. Add the 16,187 verified steps of multi-goal trajectories only for clauses99. Both start from order74 for a matched diagnostic, retaining all blend86 rows. span99 uses the 7,201 labelled whole inputs of the same training fold. Use no predicted or hand-repaired labels.",
+      "development": "2,162 aligned messages in the held family fold. Standalone fragments can coincide across folds. The earlier parent can have seen the family in other activities. Exclude all known public wordings by family. All decomposition90 and stories35 runs are visible.",
+      "sealed": "Only the independent reviewer sees unseen commands. Model decisions and raw tool traces are scored separately."
+    },
     "goal98": {
       "unit": "Same original families as circuit91 and pairs96. The internal development fold is selected by the first 32 bits of SHA-256 of the family modulo five.",
       "train": "Only trusted boundaries between neighbouring SOP structures on the training side. Keep unknown gaps visible with zero loss. Fold zero stays out of the gradient.",

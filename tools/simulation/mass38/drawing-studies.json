@@ -18,5 +18,13 @@
   "position98": {
     "control": "pairs96",
     "kind": "position"
+  },
+  "whole99": {
+    "control": "pairs96",
+    "kind": "contrast"
+  },
+  "clauses99": {
+    "control": "pairs96",
+    "kind": "contrast"
   }
 }
