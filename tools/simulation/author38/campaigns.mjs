@@ -1,4 +1,5 @@
 export const jobs={
+  opusclauses99:['opusclauses99','clauses99'],
   opuscontrasts96:['opuscontrasts96','contrasts96'],
   opustwins88:['opustwins88','twins88'],
   sonnettwins88:['sonnettwins88','twins88'],

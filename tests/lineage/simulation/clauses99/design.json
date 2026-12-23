@@ -1,0 +1,29 @@
+[
+  {
+    "task": "b31-clauses99plans",
+    "id": "gpu-361b8d986f5d",
+    "state": "failed",
+    "queued": "2026-12-22T23:59:21.881Z",
+    "start": "2026-12-22T23:59:24.430Z",
+    "end": "2026-12-22T23:59:34.296Z",
+    "exit": 1
+  },
+  {
+    "task": "b31-clauses99plansb",
+    "id": "gpu-b10d91eadbd0",
+    "state": "done",
+    "queued": "2026-12-23T00:03:05.989Z",
+    "start": "2026-12-23T00:03:09.513Z",
+    "end": "2026-12-23T00:05:48.504Z",
+    "exit": 0
+  },
+  {
+    "task": "b31-clauses99preview",
+    "id": "gpu-6e6a79dc07f1",
+    "state": "failed",
+    "queued": "2026-12-22T23:57:44.271Z",
+    "start": "2026-12-22T23:57:54.392Z",
+    "end": "2026-12-22T23:58:02.252Z",
+    "exit": 1
+  }
+]
