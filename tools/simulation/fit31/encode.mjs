@@ -107,6 +107,16 @@ async function execute(state, reading, calls, expectedStart, expectedInput) {
   return {enc:tx.enc, targets, ...tx.finish(), observations:tx.observations, calls}
 }
 
+const recorded1=run?execution(1).host:null
+function asRecorded(on){
+  for(const host of new Set([runtime.host,active.host])){
+    for(const key of Object.keys(run.host))delete host[key]
+    Object.assign(host,structuredClone(on?recorded1:run.host))
+    if(on&&process.env.WEBMEET_STATES_MISSES==='1')host.statesMisses=true
+  }
+  if(on)delete cfg.words
+  else if(run.words)cfg.words=run.words
+}
 async function prepare(row) {
   assert.equal(row.split, 'train')
   assert(Array.isArray(row.history) && row.id && row.calls.length)
@@ -140,12 +150,16 @@ async function prepare(row) {
     const {withInitialQuestion}=await import('../connections86/context.mjs')
     state=withInitialQuestion(active,state,row.initialQuestion)
   }
+  // The turns before a row are replayed as they were recorded: the view, the words and the tool options of version 1.
+  // The row itself is then run and encoded for its own version.
+  if(run&&row.history.length)asRecorded(true)
   for (const past of row.history) {
     assert.deepEqual(past.scene,state.scene)
     assert.equal(past.focus ?? '',state.focus)
     // A recorded multi-edit reply includes the committed summaries of all
     // operations. The legacy path kept only the last return from finish().
-    const result = process.env.WEBMEET_COMMITTED_HISTORY==='1'
+    // Turns recorded with their committed replies carry an id; earlier batches recorded the last reply only.
+    const result = process.env.WEBMEET_COMMITTED_HISTORY==='1'&&(past.id||!run)
       ? await (await import('../paths100/recorded.mjs')).recorded(active,state,past)
       : await active.remember(await execute(state,sentences(past.syntax,past.sourceOrder),past.calls,past.expectedStart))
     assert.deepEqual(past.after,result.session.scene)
@@ -153,11 +167,13 @@ async function prepare(row) {
     assert(past.reply === result.presentation.text || past.reply === result.response)
     state = result.session
   }
+  if(run&&row.history.length)asRecorded(false)
   assert.deepEqual(state.scene,row.scene)
   assert.equal(state.focus,row.focus ?? '')
   const snapshot = sha(state.scene)
   const syntax = sentences(row.syntax,row.sourceOrder)
-  let r = await execute(state,syntax,row.calls,row.expectedStart,row.expectedInput)
+  // The recorded hash of the input is that of version 1; a row built for a later version carries its own.
+  let r = await execute(state,syntax,row.calls,run?undefined:row.expectedStart,row.expectedInput)
   if(process.env.WEBMEET_SEGMENTS==='1'&&row.sourceOrder){
     assert(ordered&&process.argv[4]==='joint'&&!process.env.RELABEL54)
     const {segmented}=await import('../segments81/relabel.mjs')
@@ -250,6 +266,11 @@ try {
   for await (const line of createInterface({input:process.stdin})) {
     const q = JSON.parse(line)
     if (q.seeds) output(codec.atoms(q.seeds))
+    else if(process.env.WEBMEET_CHECK==='1'){
+      // Tell which rows can be packed for this version, and why not, without packing.
+      try{await prepare(q);output({id:q.id,ok:true})}
+      catch(e){if(run&&q.history?.length)asRecorded(false);output({id:q.id,ok:false,why:String(e.message).split('\n')[0].slice(0,80),at:String(e.stack).split('\n').filter(l=>l.includes('file://')).slice(0,2).map(l=>l.trim().split('/').slice(-2).join('/')).join(' < ')})}
+    }
     else {
       const result = await prepare(q)
       output({...codec.encode([result]),memory:[result.enc.worldCount]})
