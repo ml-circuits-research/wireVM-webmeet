@@ -15,6 +15,8 @@ import {get,all,serialize} from '../../../wireVMTools/common/wires.mjs'
 import {wireTarget} from '../../../wireVMTools/common/policy-contract.mjs'
 import {initial,start,add} from '../../../wireVMTools/diagram/scene.mjs'
 import {execution} from '../execution.mjs'
+import {bound} from '../../../wireVMTools/common/register.mjs'
+import registerBook from '../../../wireVMTools/diagram/register-book.mjs'
 import {positions,need,Skip} from './place.mjs'
 import {digest,rng,shuffled} from '../backward31/core.mjs'
 
@@ -91,7 +93,7 @@ async function teach(state,input,goal,row,itFirst){
   if(JSON.stringify(drawn)!==JSON.stringify(goal.edges.map(e=>e.map(low)))||goal.nodes.some(n=>!labels.includes(low(n))))
     harm(row.say,calls,r,'tool changed a right call')
   const done=await active.remember(r),after=done.session
-  return {state:after,row:{...row,syntax,sourceOrder,scene:state.scene,focus:state.focus,expectedStart,expectedInput,calls,
+  return {state:after,row:{...row,syntax,sourceOrder,scene:state.scene,focus:state.focus,mentions:state.mentions??[],expectedStart,expectedInput,calls,
     reply:done.presentation.text,replySyntax:done.replySyntax,after:after.scene,afterDigest:digest(after.scene),
     afterFocus:after.focus,targets}}
 }
@@ -163,6 +165,9 @@ async function act(state,input,ops,row,mode){
   const before=state.scene.objects,ids=new Map(before.filter(o=>o.kind==='node').map(o=>[low(o.label),o.id]))
   const want=new Map(before.map(o=>[o.id,{...o}])),calls=[],found=[],known=new Set()
   const later=new Set(ops.filter(o=>o[0]==='rename'||o[0]==='delete').flatMap(o=>o.slice(1)))
+  // What the virtual machine has in its register for this message, and the nodes the message names itself.
+  const register={mentions:(state.mentions??[]).filter(k=>before.some(o=>o.id===k)),focus:state.focus??''}
+  const namedNow=before.filter(o=>o.kind==='node'&&value(o.label)).map(o=>o.id)
   // New nodes come first, as in the rest of the training set, unless a name changes hands here.
   if(!later.size)ops=[...ops.filter(o=>o[0]==='node'),...ops.filter(o=>o[0]!=='node')]
   let serial=state.scene.serial
@@ -170,8 +175,19 @@ async function act(state,input,ops,row,mode){
     const id=ids.get(low(label))
     need(id,'an object from another part')
     if(known.has(id))return id
-    const query=value(label)??(mode?pointing.map(value).find(Boolean):undefined)
-    if(query){calls.push({type:'tool.draw-find',args:{query}});found.push(id)}
+    const named=value(label)
+    // A node that the message does not name: an expression of the message that the virtual machine resolves from
+    // its register to this node, alone or with others (both, them, the other one, the first). One lookup then
+    // gives all of them.
+    const pointer=!named&&mode?values.map(w=>[w.id,bound(registerBook,register,get(w,'text'),namedNow)]).find(([,b])=>b?.objects.includes(id)):undefined
+    if(pointer){
+      calls.push({type:'tool.draw-find',args:{query:pointer[0]}});found.push(pointer[1].objects)
+      for(const k of pointer[1].objects)known.add(k)
+      tally('lookup through the register')
+      return id
+    }
+    const query=named??(mode?pointing.map(value).find(Boolean):undefined)
+    if(query){calls.push({type:'tool.draw-find',args:{query}});found.push([id])}
     known.add(id)
     return id
   }
@@ -209,16 +225,19 @@ async function act(state,input,ops,row,mode){
   // it. As in the earlier batches, the node is looked up first.
   if(!ops.length){
     const about=before.filter(o=>o.kind==='node'&&value(o.label))
-    if(about.length===1){calls.push({type:'tool.draw-find',args:{query:value(about[0].label)}});found.push(about[0].id);tally('remark about one node')}
+    if(about.length===1){calls.push({type:'tool.draw-find',args:{query:value(about[0].label)}});found.push([about[0].id]);tally('remark about one node')}
     calls.push(remark)
   }
+  // A lookup through the register is taught only when the message works on every node it gives.
+  const used=new Set(calls.filter(c=>c.type!=='tool.draw-find').flatMap(c=>Object.values(c.args)))
+  need(found.every(set=>set===null||set.length<2||set.every(k=>used.has(k))),'lookup found something else')
   const expectedStart=digest([tx.enc.features,tx.enc.handles]),expectedInput=digest([tx.enc.features]),targets=[]
   let i=0
   const r=await tx.predict({begin:()=>enc=>{const call=calls[i++]??null;targets.push(wireTarget(active.lib.config,enc,call));return call}})
   need(!r.error&&!r.partial&&!r.interrupted&&!r.consent,'editor: '+(r.error||r.interrupted||(r.consent?'consent':'partial')).split('\n')[0].slice(0,60))
   const lookups=r.observations.filter(w=>w.type==='draw.outcome')
   need(lookups.length===found.length&&lookups.every((w,j)=>found[j]===null?get(w,'status')==='missing':
-    get(w,'status')==='found'&&all(w,'object').length===1&&all(w,'object')[0]===found[j]),'lookup found something else')
+    get(w,'status')==='found'&&all(w,'object').length===found[j].length&&all(w,'object').every(k=>found[j].includes(k))),'lookup found something else')
   // The executed drawing must be the declared one, object by object.
   const sure=(ok,why)=>{if(!ok)harm(row.say,calls,r,why)}
   const sizes=['tiny','small','medium','large','larger','huge'],old=new Map(before.map(o=>[o.id,o]))
@@ -233,7 +252,7 @@ async function act(state,input,ops,row,mode){
     else sure(o.size===w.size,'editor: other size')
   }
   const done=await active.remember(r),after=done.session
-  return {state:after,row:{...row,syntax,sourceOrder,scene:state.scene,focus:state.focus,expectedStart,expectedInput,calls,
+  return {state:after,row:{...row,syntax,sourceOrder,scene:state.scene,focus:state.focus,mentions:state.mentions??[],expectedStart,expectedInput,calls,
     reply:done.presentation.text,replySyntax:done.replySyntax,after:after.scene,afterDigest:digest(after.scene),
     afterFocus:after.focus,targets}}
 }
