@@ -1,18 +1,17 @@
 // Freeze subscription requests. This script never contacts a writer.
 import assert from 'node:assert/strict'
-import {existsSync,readFileSync} from 'node:fs'
+import {readFileSync} from 'node:fs'
 import {resolve} from 'node:path'
 import {gunzipSync} from 'node:zlib'
-import {digest,file,load,mk,put} from '../backward31/core.mjs'
+import {digest,file,load} from '../backward31/core.mjs'
 import {validateAssignments} from '../contrasts74/dispatch.mjs'
 import {checksum,sources} from '../pairs96/verify.mjs'
 import {inherited} from '../pairs96/roster.mjs'
 import {own} from './plans.mjs'
 import {validatePlan} from './verify.mjs'
+import {archive,initial,top,campaignNames,install} from './unsent.mjs'
 
-export const campaign='opuspaths100'
-const top='../paths100/'
-const base='subscription/'+campaign+'/'
+const campaign=campaignNames[0]
 export const system=`Write 100 original English visitor messages for a chat with a diagram editor. Each card is a different person and project. Return only one valid JSON object {"messages":[{"key":0,"say":"..."}]} with keys 0 through 99 in order. No notes, numbering, headings, assistant replies or code fences.
 Each say is ONE coherent chat message. Keep its parts in order. Place exactly one ||| between consecutive parts. A single part has none. Put all commentary and punctuation with the part it belongs to. Replacing each delimiter with one space must restore natural punctuation and flow. Never put a delimiter inside a part. Some longer messages should fit in one sentence. Others can tell a short story over several sentences.
 The diagram is the shared setting. Present lists the relevant names already drawn, possibly among unrelated content. Never repeat that list merely to establish context. Keep every supplied label exactly as printed, including capitals, digits, hyphens and internal spaces. Never replace it with a pronoun, shorter form or alternative spelling. You may quote labels. Do not introduce other diagram elements or edits.
@@ -78,6 +77,26 @@ export function allocate(plans,eligible){
   return {assignments,packets,order}
 }
 
+export function distribute(dry){
+  const batches=Object.fromEntries(campaignNames.map(name=>[name,[]]))
+  const assignments=[],order=[]
+  for(const [global,original] of dry.packets.entries()){
+    const campaign=campaignNames[global%3]
+    const part=batches[campaign].length
+    const packet={...original,i:part}
+    batches[campaign].push(packet)
+    for(const row of dry.assignments.slice(global*100,global*100+100)){
+      assert.equal(row.part,global)
+      assignments.push({...row,campaign,part})
+    }
+    order.push({campaign,part,request:digest(packet)})
+  }
+  assert.deepEqual(Object.values(batches).map(p=>p.length),[34,33,33])
+  assert.equal(validateAssignments(batches,assignments),10000)
+  assert.deepEqual(order.map(({campaign,part},i)=>({...batches[campaign][part],i})),dry.packets)
+  return {batches,assignments,order}
+}
+
 function main(){
   const [meta]=load(top+'allocation.json')
   const manifest=JSON.parse(readFileSync(file(top+'manifest.json')))
@@ -94,17 +113,24 @@ function main(){
   assert.equal(digest(raw),meta.sha256)
   const plans=raw.trimEnd().split('\n').map(JSON.parse)
   assert.equal(plans.length,meta.count)
-  const {assignments,packets,order}=allocate(plans,eligible)
-  const proof={campaign,writer:'opus',split:'train',inputs:digest(packets),plans:meta.sha256,
-    index:digest(assignments),order:digest(order),n:plans.length,script:checksum(readFileSync(import.meta.filename))}
-  const output=new Map([[top+'assignments.jsonl',assignments],[top+'order.jsonl',order],
-    [base+'inputs.jsonl',packets],[base+'allocation.json',[proof]]])
-  for(const [name,rows] of output)if(existsSync(file(name)))assert.deepEqual(load(name),rows,name)
-  mk(base)
-  for(const [name,rows] of output){
-    if(!existsSync(file(name)))put(name,rows)
-    assert.deepEqual(load(name),rows,name)
+  const dry=allocate(plans,eligible)
+  const prior=archive()
+  assert.deepEqual(load(initial+'assignments.jsonl'),dry.assignments)
+  assert.deepEqual(load(initial+'order.jsonl'),dry.order)
+  assert.deepEqual(load(initial+'opuspaths100/inputs.jsonl'),dry.packets)
+  const {batches,assignments,order}=distribute(dry)
+  const text=rows=>rows.map(r=>JSON.stringify(r)+'\n').join('')
+  const output={'assignments.jsonl':text(assignments),'order.jsonl':text(order)}
+  const shared={split:'train',plans:meta.sha256,index:digest(assignments),order:digest(order),
+    script:checksum(readFileSync(import.meta.filename)),initial:prior}
+  const counts={}
+  for(const [campaign,packets] of Object.entries(batches)){
+    const proof={campaign,writer:campaign.split('paths100')[0],...shared,inputs:digest(packets),n:packets.length*100}
+    output[campaign+'/inputs.jsonl']=text(packets)
+    output[campaign+'/allocation.json']=text([proof])
+    counts[campaign]=packets.length
   }
-  console.log({campaign,packets:packets.length,...proof})
+  const result=install(output,{...shared,counts,n:plans.length})
+  console.log({manifest:result,counts,n:plans.length,...shared})
 }
 if(process.argv[1]&&resolve(process.argv[1])===import.meta.filename)main()
