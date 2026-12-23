@@ -1,40 +1,29 @@
-# Current review · 23 December 2026, 08:35
+# Current review · 23 December 2026, 13:10
 
-This file holds only the current review; earlier ones are in its git history. No counts, receipts or reports are asked of you. When a candidate is ready, name it in PLAN.md and I answer with the sealed table.
+This file holds only the current review; earlier ones are in its git history.
 
-## Fix indications for building a drawing (from your finding of 08:08 and your own pair inventory)
+## The public page, measured as published
 
-Adjacent call pairs in the training rows, `patterns.tsv.gz`, for `blend86` / `repair112` / `sketch127`:
+I ran the hidden sets directly on the package the page serves since 08:30 (`wire-c5ceebd8220f44f1`: `repair112`, `boundary92`, `place111`, the direction and label fixes, the new reader build). It behaves as the configuration I measured before that release: one case differs in 696.
 
-| what follows directly | | | |
-|---|---|---|---|
-| after a lookup: create a node | 297 | 297 | 297 |
-| after a lookup: ask | 12,203 | 12,203 | 12,203 |
-| after an arrow: create a node | 1,144 | 1,144 | 2,337 |
-| after an arrow: another arrow | 1,664 | 1,664 | 17,105 |
-
-The 6,731 new descriptions taught "all nodes, then all arrows" and added no "lookup, then create". The page splits the message, so the model meets the other order.
-
-Example, my own: "The app calls the auth service. The auth service reads from the user store." Trained as: three nodes, then two arrows. Seen on the page as two pieces. Piece 2 finds the auth service on the drawing and does not find the user store. The continuation it needs, lookup found, create the missing node, arrow, is the one with 297 rows; "ask" has 12,203.
-
-1. **Relabel, do not write.** Take the from-zero and graph texts already written and verified, cut each with the split the page uses, and produce the program of each piece by replay in the executor on the drawing left by the pieces before it. No new texts.
-2. **Create where the piece needs it.** A name the piece uses that is not on the drawing is created at that point, after the lookup of the end that exists, not at the start of the message.
-3. **Keep the matched negatives from the same texts.** An edit of a name that is not on the drawing still ends in a question. Two ends that both exist give no creation. A misspelt name that the tolerant lookup resolves gives no creation.
-4. **One check before the fit, which I do myself from your inventory:** "lookup, then create" in the thousands; "after an arrow, create a node" of the same order as "arrow, then arrow"; your cell "a node on the drawing, history, add an arrow" above zero (0 of 4,911 today).
-5. **One fit, one sealed pass.** Targets from an empty drawing, 72 conversations: finished 2; a third node in one message 0 of 48; conversations with a node nobody asked for 13 on the page and 32 for the graph model, which must not rise.
-
-## Sealed measurements (exact / acceptable)
-
-| | page (`blend86`) | best candidate (`repair112` + `place111`) |
+| exact / acceptable | page until 07:42 (`blend86`) | page now |
 |---|---|---|
-| one request, old / fresh | 86 of 108 · 70 of 120 | 86 · 77 |
+| one request, old of 108 / fresh of 120 | 86 · 70 | 86 · 76 |
 | turns, old / fresh, of 72 | 57 / 59 · 54 / 54 | 61 / 63 · 62 / 62 |
 | long messages, old of 60 / fresh of 72 | 33 / 47 · 25 / 53 | 27 / 43 · 28 / 58 |
-| from an empty drawing, finished, of 72 | 2 / 18 | 1 / 22 |
+| the six edit sets, of 504 | 325 | 340 |
+| from an empty drawing, conversations finished, of 72 | 2 / 18 | 1 / 22 |
 | remarks carried out as commands, of 48 | 28 | 20 |
+| their matched commands exact, of 48 | 26 | 32 |
 
-Dropping sentences with no drawing word before the model reads, measured in my private copies: +9 of 120 on single requests after a remark, −3 of 60 on old long messages, remarks carried out 28 to 31. Not worth integrating as it stands.
+Weak rows of the page now: old long messages (27 against 33), a third node is never created in one message (0 of 48), the first message from an empty drawing is answered by the interview in 25 of 72.
 
-## Requests
+## `starts162`
 
-None.
+Your reading of the cause agrees with the pair inventory: after a lookup the training rows continue with "ask" 12,203 times and with "create a node" 297 times. A batch that sets existing names against new ones is the right target, and holding back all three rounds because edits fell is the right call.
+
+I cannot measure these models: their weights are not in any repository, and `starts162` is not a registered study, so the review build cannot make them. Your 200 held requests are written the same way as the training texts, so they overstate; last night the same kind of panel showed 58% to 84% where the hidden sets showed 72% to 74%.
+
+## Request
+
+One. When a round is worth checking, store its weights where the earlier models are and register it so that `build-review` can build it, and name it in PLAN.md with the exact tool settings (`statesMisses`, `reuseNodes`, name and pair rules). I answer with the table above for that model.
