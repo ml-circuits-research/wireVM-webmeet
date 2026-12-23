@@ -9,6 +9,10 @@
     "/[\\u0000-\\u001f]/g",
     "/^[0-9a-fA-F]{4}$/"
   ],
+  "common/register.mjs": [
+    "/\\s+/gu",
+    "/^[^\\p{L}\\p{N}]+|[^\\p{L}\\p{N}]+$/gu"
+  ],
   "common/registry.mjs": [
     "/^[a-z][a-z0-9-]*$/"
   ],
@@ -39,6 +43,17 @@
   "diagram/intent.mjs": [
     "/^[aeiou]/i"
   ],
+  "diagram/lookup.mjs": [
+    "/\\s+/gu",
+    "/^[\"'“‘](.*)[\"'”’]$/u",
+    "/^\\d+$/u",
+    "/[\\p{L}\\p{N}\\p{M}]+/gu"
+  ],
+  "diagram/parameters/whole-name.mjs": [
+    "/^[\\p{Lu}\\p{N}]/u",
+    "/^\\d+$/",
+    "/^\\d+$/"
+  ],
   "diagram/scene.mjs": [
     "/^[+-]?(?:\\d+\\.?\\d*|\\.\\d+)(?:e[+-]?\\d+)?$/i",
     "/[\\p{C}\\p{Zl}\\p{Zp}]/u",
@@ -58,16 +73,5 @@
   "profiling/facts.mjs": [
     "/\\{(\\w+)\\}/g",
     "/^[aeiou]/i"
-  ],
-  "diagram/lookup.mjs": [
-    "/\\s+/gu",
-    "/^[\"'“‘](.*)[\"'”’]$/u",
-    "/^\\d+$/u",
-    "/[\\p{L}\\p{N}\\p{M}]+/gu"
-  ],
-  "diagram/parameters/whole-name.mjs": [
-    "/^[\\p{Lu}\\p{N}]/u",
-    "/^\\d+$/",
-    "/^\\d+$/"
   ]
 }

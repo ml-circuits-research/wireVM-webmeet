@@ -66,6 +66,13 @@ async function lookupBook(write=false){
   if(write)await writeFile(overlay,exported)
   assert.equal(await readFile(overlay,'utf8'),exported,'Stale reference vocabulary')
   assert.deepEqual((await import(overlay)).default,references)
+  // Words that point at what the conversation named before; the virtual machine resolves them from its register.
+  const register=JSON.parse(await readFile(resolve(dataset,'worlds/diagram/editor/register.json'),'utf8'))
+  const registerPath=new URL('../wireVMTools/diagram/register-book.mjs',import.meta.url)
+  const registerModule='// Generated from worlds/diagram/editor/register.json by npm run lookup-book.\n'+
+    'export default '+JSON.stringify(register,null,2)+'\n'
+  if(write)await writeFile(registerPath,registerModule)
+  assert.equal(await readFile(registerPath,'utf8'),registerModule,'Stale register vocabulary')
   const expected='// Generated from worlds/diagram/editor/lookup.json by npm run lookup-book.\n'+
     'export default '+JSON.stringify(book,null,2)+'\n'
   if(write)await writeFile(modulePath,expected)

@@ -57,10 +57,3 @@ test('a model is run by its version of execution and by nothing else',()=>{
   assert.notEqual(one.project,two.project)
   assert.throws(()=>execution(9),/Unknown execution version/)
 })
-test('version 4 hides the content of the drawing and keeps the register of the conversation',()=>{
-  const two=execution(2),four=execution(4)
-  assert.equal(two.host.inputView.world,'rest')
-  assert.equal(four.host.inputView.world,'register')
-  assert.equal(four.words.size,two.words.size)
-  assert.deepEqual({...four.host,inputView:null},{...two.host,inputView:null})
-})

@@ -20,6 +20,8 @@ export const executions=Object.freeze({
   2:Object.freeze({
     host:{...editorExecution(),statesMisses:true,reuseNodes:true,
       parameterRules:{name:'whole',arrow:true,pairs:true,property:true,size:true,lookup:true},
+      // The virtual machine keeps a register of the conversation and resolves from it what points back at it.
+      conversationRegister:true,
       // The policy is shown the current request and the results of its own calls. The drawing is hidden and no
       // earlier message is shown: the tools read the drawing.
       inputView:{world:'rest',requests:false,replies:false},
@@ -27,19 +29,6 @@ export const executions=Object.freeze({
       valueOrder:'text'},
     words:'structure-words.json',
     // The list is fixed with the version: a model run with other words would be shown another input.
-    wordsSha256:'6c7a79597545a25c076cab8faa6ca8610091332f8631331da97d1fc2e83644af',
-    splitter:'cutter-r3.json'
-  }),
-  // 4, a trial against 2 that changes one thing: what of the drawing the policy is shown. Version 2 hides every
-  // wire of the drawing. Version 4 hides its content and keeps the register of the conversation: the node last
-  // talked about, a question that is open, a selection. (3 was a trial of a longer list of words; it did not
-  // lower the unasked changes and is deleted.) After the comparison one of 2 and 4 is deleted.
-  4:Object.freeze({
-    host:{...editorExecution(),statesMisses:true,reuseNodes:true,
-      parameterRules:{name:'whole',arrow:true,pairs:true,property:true,size:true,lookup:true},
-      inputView:{world:'register',requests:false,replies:false},
-      valueOrder:'text'},
-    words:'structure-words.json',
     wordsSha256:'6c7a79597545a25c076cab8faa6ca8610091332f8631331da97d1fc2e83644af',
     splitter:'cutter-r3.json'
   })

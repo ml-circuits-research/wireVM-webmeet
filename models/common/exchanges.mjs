@@ -23,7 +23,6 @@ function question(rows){
   for(const w of rows)if(ids.has(w.id))for(const [k,t,v] of w.slots)if(k==='member'&&t==='ref')ids.add(v)
   return rows.filter(w=>ids.has(w.id))
 }
-const register=new Set(['draw.focus','draw.pending','draw.selection'])
 export function exchangeProjection(active,condition,readReply){
   const config=active.lib.config,named=conditions[condition]
   if(!named)throw Error('Unknown conversation input')
@@ -37,10 +36,8 @@ export function exchangeProjection(active,condition,readReply){
     const prior=state.transcript??(opening.length?[{request:[],reply:opening}]:[])
     const before=prior.flatMap(t=>[...view.requests?t.request:[],...view.replies?t.reply:[]])
     const world=[...tx.state,...current]
-    // A hidden wire keeps its place, so a tool result can still point at it, and loses its content. 'rest' hides
-    // every wire of the drawing. 'register' hides its content and keeps what the conversation has established about
-    // it: the node last talked about, a question that is open, a selection.
-    const hidden=w=>view.world===false||w.type.startsWith('draw.')&&(view.world==='rest'||view.world==='register'&&!register.has(w.type))
+    // A hidden wire keeps its place, so a tool result can still point at it, and loses its content.
+    const hidden=w=>view.world===false||view.world==='rest'&&w.type.startsWith('draw.')
     const shown=world.map(w=>hidden(w)?wire(w.id,'opaque'):w),some=world.some(hidden)
     const encode=(support=[])=>{
       // Other parts of this same message may contribute a read-only SOP graph.

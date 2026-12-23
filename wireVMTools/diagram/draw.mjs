@@ -8,6 +8,8 @@ import {resolveReference,targetParameters} from './parameters/target.mjs'
 import {connectParameters} from './parameters/connect.mjs'
 import {render} from './svg.mjs'
 import {sha256} from './drawing-hashes.mjs'
+import {bound} from '../common/register.mjs'
+import registerBook from './register-book.mjs'
 const encoder=new TextEncoder()
 export const digest=svg=>Array.from(sha256(encoder.encode(svg)),b=>b.toString(16).padStart(2,'0')).join('')
 function describe(o){
@@ -38,7 +40,7 @@ export function direction(s,op){
   return [{...target,serial:Math.max(s.scene.serial,target.serial),revision:s.scene.revision+1},focus]
 }
 
-export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same,scope},draft){
+export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same,scope,register},draft){
   let {scene,focus,pending,revision,matches,history,response,svg}=draft
   scope=selectedScope(scope,args)
   const traceOffset=scope?.notes.length
@@ -77,7 +79,12 @@ export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same,scope},draft
     check(new Set(list).size===list.length,'Select distinct nodes.')
     add('selection',ref('source',by),...list.map(k=>ref('member',k)))
   }else if(op==='find'){
-    const result=resolveReference(c,scene,a.query,focus,scope,{type:'tool.draw-find',args,mem,evidence})
+    // An expression that points at what the conversation named before is resolved by the virtual machine from
+    // its register. Everything else is looked up on the drawing.
+    const said=c.conversationRegister&&register?
+      bound(registerBook,{mentions:register.mentions.filter(k=>scene.objects.some(o=>o.id===k)),focus},a.query,register.named):undefined
+    const result=said?{status:'found',objects:said.objects,basis:said.objects.map(()=>said.basis)}:
+      resolveReference(c,scene,a.query,focus,scope,{type:'tool.draw-find',args,mem,evidence})
     // The name that was looked for in vain stays with the empty result.
     matches=c.statesMisses&&result.status==='missing'?Object.assign([],{missed:a.query}):result.objects
     response=[...matches].map(k=>item(k).label||item(k).kind+' '+k).join(', ')||'No match.'

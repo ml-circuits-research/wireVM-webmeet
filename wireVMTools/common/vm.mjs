@@ -13,6 +13,7 @@ const same=(a,b)=>a===b||Boolean(a&&b&&typeof a==='object'&&typeof b==='object'&
   Array.isArray(a)===Array.isArray(b)&&Object.keys(a).length===Object.keys(b).length&&
   Object.keys(a).every(k=>Object.hasOwn(b,k)&&same(a[k],b[k])))
 import {handle,view,question,activeMemory,bar,clock,openState,changeState,readState} from './state.mjs'
+import {mentioned} from './register.mjs'
 export function context(c,s){
   const state=[wire('rev','draw.revision',atom('number',s.scene.revision))]
   for(const o of s.scene.objects)state.push(handle(o),view(c,'view.'+o.id,o,'rev'))
@@ -74,6 +75,9 @@ export function begin(c,parse,s,sentences,provided=[]){
   let graph=parent
   s={...s,...readState(c,graph)}
   const state=context(c,s),inputs=[...perception(c,sentences,s.index),...provided]
+  // The words of the message in order, and the nodes it names itself.
+  const said=sentences.flatMap(rows=>(rows.sourceOrder??[]).flatMap(p=>String(p.value).split(' ')))
+  const register={mentions:s.mentions??[],named:mentioned(s.scene.objects.filter(o=>o.kind==='node'),said)}
   for(const w of provided)check(['vm.value','draw.selection'].includes(w.type)&&get(w,'source')==='user',
     'Controls can only supply current literal values and selections')
   const mem=new Map(),calls=[],events=[]
@@ -188,7 +192,7 @@ export function begin(c,parse,s,sentences,provided=[]){
       reply=c.catalogReply({c,mem,args,s,parse,put,answer})
     }else{
       ;({scene,focus,pending,revision,matches,history,response,svg}=draw(
-        {c,s,op,args,a,by,id,add,put,mem,evidence,same,scope},
+        {c,s,op,args,a,by,id,add,put,mem,evidence,same,scope,register},
         {scene,focus,pending,revision,matches,history,response,svg}))
     }
     const changedDocument=scene!==previous.scene||focus!==previous.focus||pending!==previous.pending
@@ -248,7 +252,12 @@ export function begin(c,parse,s,sentences,provided=[]){
     call('tool.halt',{answer:lastWire.id})
     checkEffect(events.slice(-1),mem,['clock'])
     const last=changed?events.filter(w=>w.type==='draw.result'&&get(w,'status')==='changed').map(w=>get(w,'text')).join(' '):s.last
-    const session={...s,...stacks(s,history,changed),scene,focus,pending,names,last,index:s.index+2}
+    // The register of the conversation: what this message named or worked on, for the next message to point at.
+    const worked=events.filter(w=>w.type==='draw.outcome'&&get(w,'status')==='found'||w.type==='draw.result'&&get(w,'status')==='changed').flatMap(w=>all(w,'object'))
+    // A message that names nothing, a thanks or a remark, leaves the register as it was.
+    const fresh=mentioned(scene.objects.filter(o=>o.kind==='node'),said,worked)
+    const mentions=fresh.length?fresh:(s.mentions??[]).filter(k=>scene.objects.some(o=>o.id===k))
+    const session={...s,...stacks(s,history,changed),scene,focus,pending,names,last,mentions,index:s.index+2}
     session.current=graph.replace('clock',[clock(session)])
     session.world=world
     return {session,requested,calls,events,changed,response,reply,svg}

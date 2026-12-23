@@ -1,0 +1,46 @@
+// The register of the conversation. The virtual machine keeps it in the world state and resolves from it the
+// expressions of a request that point at something said before. No tool has rules of its own for them and the
+// policy resolves nothing: both receive the nodes.
+//   mentions   the nodes the message before named or worked on, in the order of naming
+//   focus      the node last talked about
+// The words come from the register book of the editor: group (both, them, all three), rest (the other one, the
+// rest) and order (the first, the last). No word is written here.
+const fold=s=>String(s??'').normalize('NFKC').toLowerCase().trim().replace(/\s+/gu,' ')
+
+// At the end of a message: the nodes it named, in the order of the text, then the nodes its calls found, made or
+// changed. words are the words of the message in order; touched are node ids in the order of the calls.
+export function mentioned(nodes,words,touched=[]){
+  const text=words.map(fold),at=new Map()
+  for(const o of nodes){
+    const label=fold(o.label).split(' ')
+    if(!label[0])continue
+    for(let i=0;i+label.length<=text.length;i++){
+      if(label.every((w,k)=>text[i+k].replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu,'')===w)){at.set(o.id,i);break}
+    }
+  }
+  const ids=[...at].sort((a,b)=>a[1]-b[1]).map(x=>x[0])
+  for(const id of touched)if(!ids.includes(id)&&nodes.some(o=>o.id===id))ids.push(id)
+  return ids
+}
+
+// One expression of the current request against the register. named: the nodes the current request names itself.
+// Returns the nodes and why, or nothing when the expression is not of this kind or the register cannot settle it.
+export function bound(book,register,expression,named=[]){
+  const text=fold(expression),{mentions=[],focus=''}=register
+  if(Object.hasOwn(book.group??{},text)){
+    const count=book.group[text]
+    if(mentions.length>=2&&(!count||count===mentions.length))return {objects:mentions.slice(),basis:'mentioned before'}
+    return
+  }
+  if((book.rest??[]).includes(text)){
+    // "The other one" is said against a node: one the request names, or the one last talked about.
+    const against=named.length?named:focus?[focus]:[]
+    const rest=mentions.filter(id=>!against.includes(id))
+    if(against.length&&rest.length&&rest.length<mentions.length)return {objects:rest,basis:'the rest of what was mentioned'}
+    return
+  }
+  if(Object.hasOwn(book.order??{},text)&&mentions.length>=2){
+    const n=book.order[text],i=n<0?mentions.length+n:n-1
+    if(i>=0&&i<mentions.length)return {objects:[mentions[i]],basis:'order of mention'}
+  }
+}
