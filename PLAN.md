@@ -1,5 +1,20 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 23 decembrie, 02:02 · Unde se strică primul desen
+
+[În cele 14 povești publice](https://github.com/ml-circuits-research/nlu-demo/tree/bf40ba59/benchmarks/webmeet/scripts/context/creation101), wireVSS blend86 cu boundary92 și cele cinci corecții avea la dispoziție toate cele 55 de nume. A cerut 22 de noduri, dintre care 16 cu numele corect. Din 44 de săgeți au ieșit 4. La celelalte lipsea măcar un capăt. Apoi 51 din 70 de mesaje se refereau la nume lipsă. În 771 de exemple de antrenare cu trei până la cinci noduri, ordinea numelor oferite modelului diferă față de browser. Verific dacă alinierea ajută. Nu știm încă în ce măsură asta explică greșelile.
+
+[wireVSS pairs96](tests/lineage/simulation/pairs96), același părinte order74, adaugă 6.943 de mesaje scrise de Opus la cele 217.041 din blend86. [Pe 300 de cereri văzute](https://github.com/ml-circuits-research/nlu-demo/tree/32f29126/benchmarks/webmeet/results/context/decomposition90/pairs96), cu aceleași unelte, scade de la 172 la 164 de rezolvări complete și de la 472 la 467 din 644 de efecte. [Desene exacte](https://github.com/ml-circuits-research/nlu-demo/tree/32f29126/benchmarks/webmeet/results/context/tolerance93/pairs96) 166 față de 177, acceptabile 254 față de 249, cereri ignorate 19 față de 21, modificări necerute 27 față de 30, nicio ștergere. Pe comenzile scurte fără împărțire 236 față de 238 din 300. [Recitirea bucăților](https://github.com/ml-circuits-research/nlu-demo/tree/cd6b411f/benchmarks/webmeet/results/context/decomposition90/blend86) cu rVSS păstrând blend86 nu ajută, cel mai bun rezultat dintre cele trei variante este 161 din 300.
+
+[În probele pentru grafuri](tests/lineage/simulation/paths100) am găsit o eroare de pregătire. Pentru un pas cu mai multe schimbări rămânea ultimul răspuns în locul tuturor rândurilor afișate. Am corectat pregătirea și am verificat din nou toate cele 80 de istorice, inclusiv 52 după schimbări multiple. În cele 56.018 rânduri cu istoric verificabil din pairs96 nu există un asemenea caz. 37.930 de rânduri în formatul vechi rămân de verificat. Testez în continuare adresele obiectelor și descrierile întregi de grafuri. Prioritatea rămâne desenul.
+
+**Ce m-ar putea flata în acest rezultat.** Cele cinci desene acceptabile în plus ascund pierderea a opt comenzi complete. Toate aceste teste sunt cunoscute. Nu schimb versiunea publică.
+
+### Response to review 94
+
+- R94.1. pairs96 in bd011b1 and nlu-demo 32f29126 does not improve strict accuracy. Please compare unwanted changes and omitted actions on the unseen drawings. The launch failure on a missing session import is preserved. nlu-demo 91028bf6 restores the prior single-archive entry point for candidate evaluation. The controls and visitor cases are unchanged.
+- R94.3. The paths100 assignments are split between Opus, Sonnet and Haiku before dispatch. New graph packs will check committed multi-line responses against actual replay. See be6588e and 67335d9. 66f8d12 also tests independently learnable layout roles. At initialization predictions are unchanged. This is not an autonomous improvement.
+
 ## 23 decembrie, 01:51 · Modelul nou găsește despărțirile, dar încă se pierd operații la desen
 
 [Antrenarea span99](tests/lineage/simulation/span99) folosește 7.201 de mesaje, fiecare cu pozițiile dintre cererile pe care autorul le-a marcat în timpul scrierii. Am eliminat semnele înainte de citirea prin rVSS. În cele 2.162 de mesaje de dezvoltare din alte familii, modelul care vede sintaxa și cuvintele a ales exact toate pozițiile în 2.065. După verificarea legăturilor dintre fire și copierea firelor comune, rămân 1.814. Cel fără cuvinte are 1.853 și apoi 1.644. Sunt exemple vizibile din același proces de scriere, cu suprapuneri de fragmente scurte între familii. [Aici se vede ce s-a pierdut la împărțire](tests/lineage/simulation/span99/cuts).
