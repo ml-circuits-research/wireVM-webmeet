@@ -1,4 +1,5 @@
 import {editorExecution} from '../../models/common/editor-execution.mjs'
+import {use,versionOf} from './execution.mjs'
 import {withAcknowledgement} from '../../wireVMTools/misc/acknowledgement.mjs'
 // Experimental weights only, deliberately separate from the public 66-operation release.
 import {readFile} from 'node:fs/promises'
@@ -42,14 +43,15 @@ export async function loadCandidate(mode,path,available,trace,{reusePrefix,profi
   }
   if(info.simulation.nominalSpans)runtime.host.nominalSpans=true
   const active=await policy(runtime,info.simulation.arm,available)
-  if(info.simulation.valueOrder)active.host.valueOrder=info.simulation.valueOrder
-  if(info.simulation.placeholders){
-    // The structure words the archive was trained with. Any other word is encoded as a numbered placeholder.
-    const {createHash}=await import('node:crypto')
-    const list=await readFile(new URL('../../tests/lineage/simulation/starts162/structure-words.json',import.meta.url))
-    if(createHash('sha256').update(list).digest('hex')!==info.simulation.placeholders)throw Error('Wrong structure words')
-    active.lib.config.words=new Set(JSON.parse(list).words)
+  // Everything about how this archive is run comes from its version of execution.
+  const version=versionOf(info.simulation)
+  if(version>1){
+    const run=use(version,active.host,active.lib.config)
+    if(info.simulation.placeholders&&info.simulation.placeholders!==run.wordsHash)throw Error('Wrong structure words')
   }
+  active.execution=version
+  // A test without a verdict yet. It goes into a version or is deleted with its code.
+  if(info.simulation.valueOrder)active.host.valueOrder=info.simulation.valueOrder
   if(info.simulation.quantityMenu){
     if(mode!=='wireVSS'||!info.simulation.sourceOrder||!info.simulation.quantityOverlay)
       throw Error('Wrong count contract')

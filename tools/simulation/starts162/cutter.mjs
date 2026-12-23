@@ -1,5 +1,3 @@
-// The learned splitter: boundary92 as released, or the weights named in CUTTER.
-import {readFileSync} from 'node:fs'
-import {boundaryModel} from '../boundary92/scorer.mjs'
-import released from '../boundary92/project.mjs'
-export const project=process.env.CUTTER?boundaryModel(JSON.parse(readFileSync(process.env.CUTTER))).project:released
+// The learned splitter of a version of execution: boundary92 as released for version 1, the retrained one for 2.
+import {execution} from '../execution.mjs'
+export const projector=version=>execution(version).project

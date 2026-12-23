@@ -42,3 +42,18 @@ test('structure words and signs keep their own code, and without the list nothin
   const coded=placeholders(new Set(['mill','depot','connect','to'])).coded(plain)
   assert.equal(code(encodeCircuit(base,[],plain)),code(encodeCircuit(base,[],coded)))
 })
+
+import {executions,editorExecution} from '../../models/common/editor-execution.mjs'
+import {execution,versionOf} from '../../tools/simulation/execution.mjs'
+test('a model is run by its version of execution and by nothing else',()=>{
+  assert.deepEqual(executions[1].host,editorExecution())
+  assert.equal(versionOf({}),1)
+  assert.equal(versionOf({execution:2}),2)
+  const one=execution(1),two=execution(2)
+  assert.equal(one.words,null)
+  assert(two.words.has('connect')&&!two.words.has('bakery'))
+  assert.equal(two.host.parameterRules.name,'whole')
+  assert.equal(two.host.reuseNodes,true)
+  assert.notEqual(one.project,two.project)
+  assert.throws(()=>execution(3),/Unknown execution version/)
+})

@@ -1,0 +1,29 @@
+// The version of execution of a model, for programs that run in Node: the loader of an archive, the builders of
+// training rows and the measuring scripts. The table itself is models/common/editor-execution.mjs.
+import {readFileSync} from 'node:fs'
+import {createHash} from 'node:crypto'
+import {executions} from '../../models/common/editor-execution.mjs'
+import {boundaryModel} from './boundary92/scorer.mjs'
+import released from './boundary92/project.mjs'
+const lineage=name=>new URL('../../tests/lineage/simulation/starts162/'+name,import.meta.url)
+export const versionOf=simulation=>simulation?.execution??(simulation?.placeholders?2:1)
+export function execution(version){
+  const entry=executions[version]
+  if(!entry)throw Error('Unknown execution version '+version)
+  const list=entry.words?readFileSync(lineage(entry.words)):null
+  return {
+    version,
+    host:structuredClone(entry.host),
+    words:list?new Set(JSON.parse(list).words):null,
+    wordsHash:list?createHash('sha256').update(list).digest('hex'):null,
+    // The projection that splits a message into parts.
+    project:entry.splitter?boundaryModel(JSON.parse(readFileSync(lineage(entry.splitter)))).project:released
+  }
+}
+// host: the options the tools read. config: what the encoder reads.
+export function use(version,host,config){
+  const run=execution(version)
+  Object.assign(host,run.host)
+  if(run.words)config.words=run.words
+  return run
+}

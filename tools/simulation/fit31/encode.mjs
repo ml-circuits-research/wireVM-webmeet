@@ -4,7 +4,6 @@ import {withAcknowledgement} from '../../../wireVMTools/misc/acknowledgement.mjs
 import assert from 'node:assert/strict'
 import {createInterface} from 'node:readline'
 import {open} from 'node:fs/promises'
-import {readFileSync} from 'node:fs'
 import {isDeepStrictEqual} from 'node:util'
 import {createHash} from 'node:crypto'
 import {openModel} from '../../../models/common/release.mjs'
@@ -12,6 +11,7 @@ import {sentences} from '../../../models/common/training/translate.mjs'
 import {inputRoles, valueRoles} from '../../../models/common/binding.mjs'
 import {constantFeatures} from '../../../models/common/encoder.mjs'
 import {conditions} from '../../../models/common/exchanges.mjs'
+import {execution} from '../execution.mjs'
 import {space} from '../../../models/common/space.mjs'
 import {start} from '../../../wireVMTools/diagram/scene.mjs'
 import {request} from '../../../wireVMTools/common/inference.mjs'
@@ -30,6 +30,9 @@ if(process.env.WEBMEET_NOMINAL_SPANS==='1')runtime.host.nominalSpans=true
 if(process.env.WEBMEET_STATES_MISSES==='1')runtime.host.statesMisses=true
 if(process.env.WEBMEET_CHAT_RULES==='1')Object.assign(runtime.host,{reuseNodes:true,
   parameterRules:{name:'whole',arrow:true,pairs:true,property:true,size:true,lookup:true}})
+// WEBMEET_EXECUTION=2: the rows are encoded for that version of execution, as the page will run it.
+const run=process.env.WEBMEET_EXECUTION?execution(Number(process.env.WEBMEET_EXECUTION)):null
+if(run)Object.assign(runtime.host,run.host)
 const ordered=process.env.WEBMEET_ORDERED==='1'
 const endpoints=process.env.WEBMEET_ENDPOINTS==='1'
 if(endpoints){
@@ -76,10 +79,9 @@ if(process.env.WEBMEET_RELATION_INPUT==='1'){
   await install(active,await fixtures())
 }
 const cfg = active.lib.config
-// WEBMEET_PLACEHOLDERS=structure-words.json: words outside the list are encoded as numbered placeholders.
-// WEBMEET_VALUE_ORDER=text: the values a tool can be pointed at keep the order of the text.
+if(run?.words)cfg.words=run.words
+// A test without a verdict yet. WEBMEET_VALUE_ORDER=text: the values a tool can be pointed at keep the order of the text.
 if(process.env.WEBMEET_VALUE_ORDER)for(const host of [runtime.host,active.host])host.valueOrder=process.env.WEBMEET_VALUE_ORDER
-if(process.env.WEBMEET_PLACEHOLDERS)cfg.words=new Set(JSON.parse(readFileSync(process.env.WEBMEET_PLACEHOLDERS)).words)
 const codec = encoder(active)
 const log = await open(path, 'wx')
 const sha = x => createHash('sha256').update(JSON.stringify(x)).digest('hex')

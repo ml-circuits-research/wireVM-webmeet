@@ -3,7 +3,7 @@
 import {readFileSync,writeFileSync} from 'node:fs'
 import {loadCandidate} from '../load.mjs'
 import {configure} from '../shared93/variants.mjs'
-import {project} from './cutter.mjs'
+import {projector} from './cutter.mjs'
 import {installCircuits} from '../../../models/common/circuit-policy.mjs'
 import {sentences} from '../../../models/common/training/translate.mjs'
 import {aligned,close} from '../contrasts74/reader.mjs'
@@ -11,11 +11,8 @@ import {initial,start,add,nodes} from '../../../wireVMTools/diagram/scene.mjs'
 const [stem,file,out,mode='split',lane='0',lanes='1']=process.argv.slice(2)
 const {model,runtime}=await loadCandidate('wireVSS',stem,undefined,undefined,{reusePrefix:false,circuits:false})
 await configure('place111',model,runtime)
-runtime.host.statesMisses=true
-if(process.env.REUSE)runtime.host.reuseNodes=true
-if(process.env.NAMES)runtime.host.parameterRules.name=process.env.NAMES
-if(process.env.PAIRS)runtime.host.parameterRules.pairs=process.env.PAIRS==='strong'?'strong':true
-if(mode==='split')installCircuits(model,project)
+// The archive names its version of execution; the loader has set the tools, the encoder and nothing is set here.
+if(mode==='split')installCircuits(model,projector(runtime.execution))
 const norm=s=>(s??'?').toLowerCase().trim().replace(/^(the|a|an) /,'')
 const totals={},rows=[]
 for(const [i,q] of readFileSync(file,'utf8').trim().split('\n').map(JSON.parse).entries()){

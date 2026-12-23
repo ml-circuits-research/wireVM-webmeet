@@ -14,7 +14,7 @@ import {request} from '../../../wireVMTools/common/inference.mjs'
 import {get,all,serialize} from '../../../wireVMTools/common/wires.mjs'
 import {wireTarget} from '../../../wireVMTools/common/policy-contract.mjs'
 import {initial,start,add} from '../../../wireVMTools/diagram/scene.mjs'
-import {project} from './cutter.mjs'
+import {execution} from '../execution.mjs'
 import {positions,need,Skip} from './place.mjs'
 import {digest,rng,shuffled} from '../backward31/core.mjs'
 
@@ -30,13 +30,14 @@ const [framesFile,labelsFile,out,copies='12',lane='0',lanes='1']=process.argv.sl
 const load=p=>readFileSync(p,'utf8').trim().split('\n').map(JSON.parse)
 const frames=framesFile.split(',').flatMap(load),families=load(labelsFile)
 const {runtime}=await openModel('wireVSS',{weights:false,tools:withAcknowledgement,observer:'typed'})
-Object.assign(runtime.host,{sourceOrder:true,nominalSpans:true,discussionFocus:true,partialResults:true,statesMisses:true,reuseNodes:true,
-  // The same tool rules as in the chat: what is taught is what the tools will do with it.
-  parameterRules:{name:'whole',arrow:true,pairs:true,property:true,size:true,lookup:true}})
+// Rows are built for one version of execution: what is taught is what the tools and the encoder of that version do.
+const run=execution(Number(process.env.WEBMEET_EXECUTION??2)),project=run.project
+Object.assign(runtime.host,{sourceOrder:true,nominalSpans:true},run.host)
 Object.assign(runtime,{inputCondition:'input4',readReply})
 const active=await policy(runtime,'frozen')
+if(run.words)active.lib.config.words=run.words
+// A test without a verdict yet.
 if(process.env.WEBMEET_VALUE_ORDER)for(const host of [runtime.host,active.host])host.valueOrder=process.env.WEBMEET_VALUE_ORDER
-if(process.env.WEBMEET_PLACEHOLDERS)active.lib.config.words=new Set(JSON.parse(readFileSync(process.env.WEBMEET_PLACEHOLDERS,'utf8')).words)
 const counts={}
 const tally=k=>{counts[k]=(counts[k]??0)+1}
 const low=s=>s.toLowerCase()

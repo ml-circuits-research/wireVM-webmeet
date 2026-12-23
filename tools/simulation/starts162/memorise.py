@@ -19,7 +19,9 @@ runs = base.runs
 out, folder = Path(sys.argv[1]), Path(sys.argv[2]).resolve()
 copies, share, seed, limit, test = map(int, sys.argv[3:8])
 codes = sys.argv[8] if len(sys.argv) > 8 else None
-rate, most, every, enough = .00015, 12000, 1000, .97
+# BUDGET=steps: a short comparison between variants stops there; the winner then gets a run to the end.
+rate, most, every, enough = .00015, 12000, 2000, .97
+budget = int(os.environ.get('BUDGET', 0))
 if os.environ.get('SMOKE'): most, every = 40, 20
 packs = sorted(str(p.relative_to(runs)) for p in folder.glob('pack-*') if p.is_dir())
 assert not out.exists() and packs
@@ -116,6 +118,7 @@ if limit: pool = pick(pool, limit, 500)
 renamed = pick(renamed, 3000, 163)
 check = pick(pool, 500, 162)
 if not os.environ.get('SMOKE'): most = max(most, len(pool))
+if budget: most = budget
 wordings = lambda p: len({family[i][j] for i, j in p})
 
 def batch(i, js):
@@ -205,7 +208,8 @@ print('done', n, m['exact'], m['requests'], flush=True)
 if not codes and not letters and not placeholder and not deeper and not limit and not os.environ.get('SMOKE'):
     # Trial weights for a look at the same requests on the path of the page. They stay in runs/ and are never a candidate.
     dest = out.with_name(out.stem+'-weights.zip')
-    encoded = {'placeholders': f.digest(folder/'placeholders.json')} if (folder/'placeholders.json').exists() else {}
+    # The version of execution the rows were packed for, so that the loader runs the weights the same way.
+    encoded = {'execution': int((folder/'execution.txt').read_text())} if (folder/'execution.txt').exists() else {'placeholders': f.digest(folder/'placeholders.json')} if (folder/'placeholders.json').exists() else {}
     if (folder/'value-order.txt').exists(): encoded['valueOrder'] = (folder/'value-order.txt').read_text().strip()
     params = {**info['simulation'], **encoded, 'source': f.digest(parent), 'corpus': 'mass38-repair112', 'seed': seed, 'lr': rate, 'steps': n,
               'agreement': agreement, 'starts162': dict(trial=out.stem, copies=copies, share=share)}
