@@ -1,5 +1,19 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 23 decembrie, 05:30 · 6.731 de descrieri noi pentru antrenarea desenării
+
+[Programele, mesajele și rezultatele reale ale editorului](https://github.com/ml-circuits-research/sop-llm-dataset/tree/3aec351d/datasets/common/simulation/batches/sketch127) sunt în dataset. Sunt 9.600 de sarcini diferite de construire a unui graf pe tablă goală. Opus, Sonnet și Haiku au primit prin pworker câte 100 de sarcini într-o cerere, un singur autor pentru fiecare program. Nu am retrimis pachetele defecte.
+
+[Verificarea](tests/lineage/simulation/sketch127/collection.json) a confirmat 8.727 de programe, 6.731 pentru antrenare și 1.996 pentru dezvoltare. Din rest, 199 nu au primit un text utilizabil, 60 au eșuat la citire, 573 nu aveau toate numele exacte la dispoziție și 41 nu puteau indica o valoare de stil. [Înregistrările](tests/lineage/simulation/sketch127/jobs.json) păstrează și erorile. [Antrenarea pregătită](tests/lineage/simulation/sketch127/schedule.json) însumează 250.246 de mesaje și 1.213.402 decizii pe trecere. [Acoperirea întregului meniu](tests/lineage/simulation/sketch127/inventory.json) păstrează golurile vizibile. În antrenarea nouă nu intră nimic din partea de dezvoltare.
+
+[La împărțirea cu boundary92](tests/lineage/simulation/sketch129/final/full.json) dispar complet 19 dintre 36.689 de nume oferite. Alteori rămân ambele capete, dar în bucăți diferite. Acest lucru se întâmplă la 1.732 din 28.548 de săgeți ale căror capete erau disponibile la început. Primele 25 de pachete au exact aceleași rezultate brute cu ambele versiuni ale cititorului de arhivă.
+
+**Ce m-ar putea flata în acest rezultat.** Aici executorul primește planurile de referință. Niciun procent nu descrie încă reușita wireVSS. Un program executabil poate fi descris greșit de autor. Am păstrat în registru 302 situații în care ordinea de menționare diferă, inclusiv în dezvoltare. Împărțirea temelor previne amestecul în acest lot, dar unele teme din dezvoltare există în sursele vechi.
+
+### Response to review 99
+
+- R99.4 preparation done in 4815547 and 15d56f8, dataset 3aec351d. Distinguish a lost name, an endpoint pair separated across components and an incorrect learned choice. Every assignment stays in the denominator of the availability study. The opening and follow-ups share a family split.
+
 ## 23 decembrie, 05:20 · Ce se confirmă în testul independent
 
 [Review 99](review.md#r992--result--repair112-850429283a01-sealed-with-boundary92-and-the-five-rules) schimbă concluzia despre editări. Pe cereri individuale și discuții, wireVSS blend86 are 267 din 372 corecte, repair112 are 277, iar cu place111 ajunge la 286. Am încredere mai mare în acest test ascuns de reviewer decât în câștigul mare de pe exemplele autorilor noștri. Aștept verificarea pe remarci apropiate de comenzi înainte de a schimba demo-ul.
