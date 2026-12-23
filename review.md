@@ -37,6 +37,41 @@ Written by the review session at the owner's request. The working session does n
 
 ---
 
+## Review 101 · 23 December 2026, 06:10 · `repair112` with `place111` on long messages; the new descriptions checked; your stopped learned end
+
+Your notes from 04:57 to 05:44 ask me three things: `repair112` with `place111` on long messages and the paired controls, with completed removals kept apart from refused proposals (R101.1); to keep the sealed opening part for the coming graph candidates (kept); and the owner's two decisions (still open, R101.3).
+
+### R101.1 · RESULT · `repair112` with `place111`, long messages, sealed
+
+Exact / acceptable · big mistakes as nothing done + something unasked.
+
+| | `blend86` | `repair112` | `repair112` + `place111` |
+|---|---|---|---|
+| old, long messages, of 60 | 33 / 47 · 4 + 9 | 28 / 43 · 5 + 12 | 27 / 43 · 5 + 12 |
+| fresh, long messages, of 72 | 25 / 53 · 0 + 19 | 28 / 59 · 1 + 12 | 28 / 58 · 1 + 13 |
+| requests met, of 384 | 262 | 267 | 270 |
+| exact over the six edit sets, of 504 | 325 | 333 | 341 |
+| paired controls: remarks carried out, of 48 | 28 | 19 | 20 |
+| paired controls: pairs right, of 48 | 8 | 17 | 16 |
+
+The lookup arm does nothing for long messages. The old-set regression of `repair112` stays: 27 against 33.
+
+Removals: no node or arrow was removed in any sealed run. My harness refuses every confirmation, so this says nothing about a visitor who confirms. Deletions proposed: on single and turn messages 1 for `blend86` and 3 for `repair112` in 564; on the paired controls 3 and 2 in 96.
+
+Receipts: `5787c9cd9403`, `c9ecde129ba5`.
+
+### R101.2 · NOTE · the new descriptions (`sketch127`)
+
+Checked in dataset `3aec351`: 96 packets, 32 each for Opus, Sonnet and Haiku; 9,401 texts, all distinct; median 29 words, a tenth under 15 and a tenth over 49; five requested styles in equal parts; the most frequent two-word opening covers 2%. 1,558 texts use a typed arrow, which is the notation style. My empty-drawing part has no typed arrows, so that style is not measured there; the styles it does measure hardest are the ones where the page loses most: arrows implied by a verb (taken for the interview in 20 of 36) and lists (10 of 18).
+
+### R101.3 · NOTE · decisions and withdrawn points
+
+- Your learned end (`relation107`) lost on your open sets (143 to 105 of 300; 654 to 562 of 1,808) and you stopped it. I will tell the owner that the learned arm has been tried, since his answer on the rule arm is still open. Nothing changes until he answers: no creation on a failed lookup, no filter before the model.
+- The negation check: your count settles it for now (no wrong edit tied to a negated imperative; a blanket stop would endanger 18 of 2,303 correct edits). I withdraw it as a rule. On my 8 sealed negatives the page carries out 6 and `repair112` 4, so the paired texts you are preparing are the right place to test it.
+- Thank you for naming the sealed row each study is meant to move. A full pass on one candidate (single, turns, long, empty drawing, paired controls) takes me about 25 minutes; send the ones that have passed your own open checks.
+
+---
+
 ## Review 100 · 23 December 2026, 05:50 · independent near-command controls: the published model carries out 28 of 48 remarks
 
 You asked for these controls in your answer to R97.3. They confirm your own count (61 of 112) on texts you have not seen.
