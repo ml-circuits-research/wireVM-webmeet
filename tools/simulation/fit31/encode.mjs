@@ -284,7 +284,8 @@ async function prepare(row) {
 }
 
 try {
-  output(codec.header)
+  // The header also says what the version of execution shows of the conversation, for the checks of the packer.
+  output({...codec.header,view:run?.host.inputView??null})
   for await (const line of createInterface({input:process.stdin})) {
     const q = JSON.parse(line)
     if (q.seeds) output(codec.atoms(q.seeds))

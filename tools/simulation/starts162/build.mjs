@@ -220,14 +220,10 @@ async function act(state,input,ops,row,mode){
       }
     }
   }
-  // Nothing is asked: the answer of the earlier batches to a remark, and the drawing stays as it is. A remark about
-  // one node of the drawing still has an effect: that node becomes the one talked about, so a later "it" finds
-  // it. As in the earlier batches, the node is looked up first.
-  if(!ops.length){
-    const about=before.filter(o=>o.kind==='node'&&value(o.label))
-    if(about.length===1){calls.push({type:'tool.draw-find',args:{query:value(about[0].label)}});found.push([about[0].id]);tally('remark about one node')}
-    calls.push(remark)
-  }
+  // Nothing is asked: a remark is answered with an acknowledgement and the drawing stays as it is. The one node a
+  // remark names becomes the node talked about in the virtual machine, without a call of the policy, so a later
+  // "it" finds it. Teaching a lookup here was tried and dropped: status.md, fit 1 of 24 December.
+  if(!ops.length)calls.push(remark)
   // A lookup through the register is taught only when the message works on every node it gives.
   const used=new Set(calls.filter(c=>c.type!=='tool.draw-find').flatMap(c=>Object.values(c.args)))
   need(found.every(set=>set===null||set.length<2||set.every(k=>used.has(k))),'lookup found something else')

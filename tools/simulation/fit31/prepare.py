@@ -49,8 +49,12 @@ def prepare(condition, data=training, folder=out, *, joint=False):
         if condition == 'input1':
             assert not rec['context']['history']
         if rec['turns'] and condition != 'input1':
-            assert 'user' in rec['context']['turns']
-            assert ('assistant' in rec['context']['turns']) == (condition == 'input4')
+            if (header.get('view') or {}).get('requests') is False:
+                # A version of execution that shows no earlier message: none may reach the policy.
+                assert not rec['context']['turns'] and not rec['context']['history']
+            else:
+                assert 'user' in rec['context']['turns']
+                assert ('assistant' in rec['context']['turns']) == (condition == 'input4')
     counts = Counter(e['reason'] for r in replay for e in r['excluded'])
     slots = [s for r in replay for s in r['candidates']]
     info = dict(menu=header['config'],input=condition,accepted=lock['accepted'],overlap=digest(folder/'overlap.json'),
