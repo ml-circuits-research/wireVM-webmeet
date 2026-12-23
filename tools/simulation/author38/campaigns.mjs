@@ -1,4 +1,7 @@
 export const jobs={
+  opusrounds131:['opusrounds131','rounds131'],
+  sonnetrounds131:['sonnetrounds131','rounds131'],
+  haikurounds131:['haikurounds131','rounds131'],
   opussketch127:['opussketch127','sketch127'],
   sonnetsketch127:['sonnetsketch127','sketch127'],
   haikusketch127:['haikusketch127','sketch127'],
