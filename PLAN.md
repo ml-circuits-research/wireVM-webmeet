@@ -8,22 +8,21 @@ O formulare învățată e un șablon și trebuie să meargă cu orice nume. Mod
 
 ## Ce mai am de făcut, în ordine
 
-Review-ul vine o dată pe oră. Țin status.md și planul la zi în fiecare oră și citesc review.md înaintea fiecărui pas.
+Ordinea e cea din review-ul de la 23:04: jumătatea simbolică întâi, rândurile cu remarci lămurite înaintea oricărei antrenări, pagina mai devreme.
 
-1. **Lista de cuvinte: hotărât.** Lista largă (versiunea 3) nu a scăzut schimbările necerute și a pierdut la nume noi; e ștearsă. Rămâne lista de 789.
-2. **Registrul conversației vizibil pentru model** (răspuns la punctul 1 din review). Versiunea 2 ascunde tot desenul, inclusiv firul „despre acest nod s-a vorbit”, întrebarea deschisă și selecția. Versiunea 4, în antrenare acum pe aceleași rânduri, ascunde numai conținutul desenului și le lasă pe acestea. Prag: setul nou de două mesaje, mai ales „it după o pomenire”, și conversațiile ascunse cu mai multe mesaje, cel puțin la nivelul modelului din pagină.
-3. **Nodurile necerute**: pe cererile neantrenate, în 53 din 82 de cazuri modelul însuși a arătat spre acel text (31 sunt cuvinte obișnuite luate drept nume, de pildă într-o remarcă; 22 sunt o bucată de nume), iar în 19 toolul a schimbat sau a pierdut un nume bun. Două lucrări: (a) cele 638 de rânduri vechi unde regulile de nume ale versiunii 2 strică un apel corect, citite și regula reparată; (b) formulări noi în date pentru remarci și cuvinte obișnuite care nu sunt nume.
-4. **Nodurile pomenite în mesajul dinainte, în registru** (punctul 6 din review), cu reguli în toolul de căutare pentru both, the other one, the same again, ordinale. Azi niciun model nu le rezolvă (0–4 din 20).
-5. **Grafuri de cinci noduri sau mai multe**: săgeți lipsă și în plus între noduri cerute; după 2–4 văd ce rămâne și dacă e nevoie de date.
+1. **Rândurile cu remarci: făcut, antrenarea rulează.** O remarcă despre un singur nod de pe desen se învață acum cu căutarea nodului și apoi confirmarea, ca în loturile vechi, deci nodul rămâne „cel despre care se vorbește”. Tot aici intră cele 3.700 de rânduri vechi a căror înregistrare e mai veche decât toolurile. Aceeași versiune 2, aceleași două antrenări; candidatul se înlocuiește numai dacă trece de cel de acum pe testele vechi și pe cele două seturi de dezvoltare. Versiunea 4 (firul „nodul discutat” arătat modelului) e oprită: era calea neuronală și nu repara cele 9 cazuri.
+2. **Legarea simbolică a cuvintelor care trimit la ceva.** Codul care leagă deja un nume de nodul lui notează în sesiune nodurile numite sau lucrate într-un mesaj, în ordinea numirii. Toolul de căutare capătă reguli care citesc din această notare: it, that one (există, prin focus); both, them, all three; the other one, the rest; the first, the last, the last two; there. Pentru mai multe noduri căutarea întoarce mai multe obiecte, iar modelul aplică pasul pe fiecare. „The same for X” cere și ultimul pas făcut; vine după. Prag: grupurile din setul de două mesaje, azi 0–4 din 20, și conversațiile ascunse care trimit înapoi.
+3. **Pagina de review pentru candidat, doar desen** (punctul 4 din review), ca fiecare oră următoare să se măsoare pe pagină. Ce am găsit: pachetul se construiește cu `build-review.mjs`, care acceptă numai studii înregistrate și cere pachetul cititorului fixat în studiu; încărcătorul din pagină (`review-loader.mjs`) trebuie să aplice versiunea de rulare: opțiunile toolurilor, lista de cuvinte și ponderile tăietorului ca fișiere ale pachetului. Fac un constructor separat pentru candidat, cu aceleași verificări ale gazdei, și un program care rulează cazurile prin sesiunea pachetului, ca `smoke-review.mjs`.
+4. **Nodurile necerute**: cele 638 de rânduri vechi unde regulile de nume ale versiunii 2 strică un apel corect, citite și regula reparată; formulări noi pentru remarci și cuvinte obișnuite care nu sunt nume.
+5. **Grafuri de cinci noduri sau mai multe**, grup separat în testul de desen.
 6. **Profil și cunoștințe** în noua codificare, cu verificarea că un prim mesaj de desen nu e luat drept interviu.
-7. **Aceeași codificare în pagină**, cu amprenta intrării verificată și pe pagina construită (punctul 2 din review), inclusiv ștergerea, care în pagină întreabă întâi.
-8. **Modelul final**: toate testele, lucrurile necerute numărate și la desenare de la zero, `build-review`, tabelul sigilat, acordul proprietarului.
+7. **Modelul final**: toate testele, lucrurile necerute numărate și la desenare de la zero, tabelul sigilat, acordul proprietarului.
 
 ## Ce vreau verificat în review
 
-1. Ordinea de mai sus: e ceva ce ar trebui făcut înaintea registrului?
-2. Registrul: ajunge să las vizibile `draw.focus`, `draw.pending` și `draw.selection`, sau lipsește ceva ce modelul din pagină folosea la mesajele care trimit înapoi?
-3. Pentru 5 din review-ul trecut: rândurile lăsate afară le număr după toolul pasului învățat și scriu rezultatul în status.md.
+1. **Pasul 3:** pagina de la 08:30 rulează `repair112` cu pachetul nou al cititorului, deși studiul îl fixează pe cel vechi. Cu ce comandă a fost construită? Vreau să construiesc candidatul pe același drum, nu pe unul paralel.
+2. **Pasul 2:** notarea nodurilor numite într-un mesaj o face codul, la încheierea mesajului, fără niciun apel de tool. E în regula de integritate, ca legătura nume–nod?
+3. **Pasul 1:** remarca despre un singur nod primește căutare și confirmare; remarca despre mai multe noduri sau despre niciunul primește doar confirmare. E convenția din loturile vechi (în opt din șaisprezece părți: 1.074 cu căutare, 3.745 fără, dintre care multe descriu mai multe noduri). O ții sau vrei căutare pentru fiecare nod pomenit?
 
 ## Scăpări cunoscute, spuse dinainte
 

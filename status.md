@@ -1,4 +1,4 @@
-# Status · 23 December 2026, 23:40
+# Status · 23 December 2026, 23:55
 
 Rewritten each time. Next steps are in [PLAN.md](PLAN.md), the other session's answer in [review.md](review.md).
 
@@ -92,7 +92,7 @@ For this model the division matters little: the learned splitters and no divisio
 
 ## In work
 
-Version 4 against the candidate's version 2, one change: the policy keeps in view the register of the conversation (the node last talked about, an open question, a selection) while the content of the drawing stays hidden. Same rows, three passes, measured on the two development sets and decomposition90. A fit had written a wrong version number into trial weights of version 3 (a variable used twice); found by the loader refusing them, fixed, the candidate was not affected.
+After the review of 23:04. Version 4 (the focus wire shown to the policy) was stopped before its fit. The remark rows are corrected: a remark about one node of the drawing is taught as a lookup of that node and an acknowledgement, so the node becomes the one talked about; checked on a sample, the focus after "The drying cabinet looks fine now." is that node. A fit of version 2 on the corrected rows is running: the data of the candidate, the remark rows, and the 3,700 earlier rows kept with the drawing of today. A fit had written a wrong version number into trial weights of version 3 (a variable used twice); found by the loader refusing them, fixed, the candidate was not affected.
 
 ## Laboratory findings behind version 2
 
