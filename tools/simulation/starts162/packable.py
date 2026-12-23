@@ -24,6 +24,6 @@ with subprocess.Popen(['node', here.parent/'fit31/encode.mjs', 'input4', audit, 
         why = 'kept' if answer['ok'] else answer['why']+' @ '+answer.get('at', '')
         counts[why] = counts.get(why, 0)+1
         if answer['ok']: good.write(json.dumps(row)+'\n')
-        else: bad.write(json.dumps(dict(id=row['id'], why=why))+'\n')
+        else: bad.write(json.dumps(dict(id=row['id'], why=why, **({'differs': answer['differs']} if 'differs' in answer else {})))+'\n')
     child.stdin.close()
 print(json.dumps(dict(source=Path(source).name, **dict(sorted(counts.items(), key=lambda x: -x[1])))))

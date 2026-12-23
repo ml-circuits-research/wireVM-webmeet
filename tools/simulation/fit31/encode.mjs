@@ -166,6 +166,11 @@ async function prepare(row) {
   // The row itself is then run and encoded for its own version.
   if(run&&row.history.length)asRecorded(true)
   for (const past of row.history) {
+    if(run){
+      // A turn recorded without a note of the parameter rules was run without those rules.
+      const rules=past.receipts&&!past.receipts.some(r=>r.resolution)?{}:recorded1.parameterRules
+      for(const host of new Set([runtime.host,active.host]))host.parameterRules=structuredClone(rules)
+    }
     assert.deepEqual(past.scene,state.scene)
     assert.equal(past.focus ?? '',state.focus)
     // A recorded multi-edit reply includes the committed summaries of all
@@ -286,7 +291,19 @@ try {
     else if(process.env.WEBMEET_CHECK==='1'){
       // Tell which rows can be packed for this version, and why not, without packing.
       try{await prepare(q);output({id:q.id,ok:true})}
-      catch(e){if(run&&q.history?.length)asRecorded(false);output({id:q.id,ok:false,why:String(e.message).split('\n')[0].slice(0,80),at:String(e.stack).split('\n').filter(l=>l.includes('file://')).slice(0,2).map(l=>l.trim().split('/').slice(-2).join('/')).join(' < ')})}
+      catch(e){
+        if(run&&q.history?.length)asRecorded(false)
+        // Where two recorded structures first differ, for the list of rows set aside.
+        const differ=(a,b,path='')=>{
+          if(isDeepStrictEqual(a,b))return ''
+          if(a&&b&&typeof a==='object'&&typeof b==='object')
+            for(const k of new Set([...Object.keys(a),...Object.keys(b)])){const d=differ(a[k],b[k],path+'/'+k);if(d)return d}
+          return path+' '+JSON.stringify(a)?.slice(0,60)+' | '+JSON.stringify(b)?.slice(0,60)
+        }
+        output({id:q.id,ok:false,why:String(e.message).split('\n')[0].slice(0,80),
+          at:String(e.stack).split('\n').filter(l=>l.includes('file://')).slice(0,2).map(l=>l.trim().split('/').slice(-2).join('/')).join(' < '),
+          ...(e.actual!==undefined&&typeof e.actual==='object'?{differs:differ(e.actual,e.expected)}:{})})
+      }
     }
     else {
       const result = await prepare(q)
