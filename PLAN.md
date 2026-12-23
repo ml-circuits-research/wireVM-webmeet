@@ -20,10 +20,17 @@ Rezultat exact în desen, cu împărțirea reală din chat.
 
 Prima rundă nu se publică. La editări pierde 23 de cereri și câștigă 10. În cel puțin 9 din cele pierdute creează un nod care există deja. Pe formulări din antrenare cu nume noi reușește 161 din 268, deci nici acestea nu sunt învățate bine.
 
-## Acum
+## Cauza principală
 
-Runda a doua, `starts162r2`, pornește tot din repair112. Are de două ori mai multe combinații de nume, trei treceri și aceleași cereri pe table unde o parte din noduri există deja. Fără datele sketch127, care coborâseră editările.
+La primul pas modelul nu compară numele cerute cu cele din desen. Alege între „creează” și „caută” aproape la fel, fie că numele există, fie că nu: contează doar dacă tabla e goală ([probă](tools/simulation/starts162/sight.mjs)). De aceea runda a doua a urcat la 96 la cererile separate și a coborât la 235 la editări: 22 din cele 43 de editări pierdute creează un nod în loc să-l caute.
 
-Se propune pentru demo numai dacă trece clar de 92 la cererile separate și nu coboară sub 266 la editări, fără mai multe noduri în plus sau săgeți inversate.
+## Acum: runda a treia, `starts162r3`
+
+- Legături învățate între numele din cerere și cele din desen, din `match110`. Pornesc de la zero și nu dau singure un răspuns.
+- 1.560 de conversații noi, cu 1 până la 4 mesaje, desen amestecat cu editare, corecturi, povești lungi, nume care lipsesc.
+- Tăietorul de mesaje reantrenat. Pe formulări ținute deoparte rupe 249 din 1.543 de legături, față de 551.
+- Mai puține întrebări: la un nume care nu e pe desen, toolul spune ce nu a găsit și ce a lăsat neschimbat.
+
+Se propune pentru demo numai dacă trece clar de 96 la cererile separate și nu coboară sub 266 la editări, fără mai multe noduri în plus, săgeți inversate sau întrebări.
 
 **Ce m-ar putea flata** — cele 300 de editări și greșelile lor le-am văzut. La cele 200 de cereri mă uit numai la totaluri, dar aleg între variante după ele, deci o confirmare finală cere cereri noi.

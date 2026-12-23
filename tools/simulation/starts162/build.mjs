@@ -30,7 +30,7 @@ const [framesFile,labelsFile,out,copies='12',lane='0',lanes='1']=process.argv.sl
 const load=p=>readFileSync(p,'utf8').trim().split('\n').map(JSON.parse)
 const frames=framesFile.split(',').flatMap(load),families=load(labelsFile)
 const {runtime}=await openModel('wireVSS',{weights:false,tools:withAcknowledgement,observer:'typed'})
-Object.assign(runtime.host,{sourceOrder:true,nominalSpans:true,discussionFocus:true,partialResults:true})
+Object.assign(runtime.host,{sourceOrder:true,nominalSpans:true,discussionFocus:true,partialResults:true,statesMisses:true})
 Object.assign(runtime,{inputCondition:'input4',readReply})
 const active=await policy(runtime,'frozen')
 const counts={}

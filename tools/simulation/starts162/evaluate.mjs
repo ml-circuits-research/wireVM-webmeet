@@ -11,6 +11,7 @@ import {initial,start,add,nodes} from '../../../wireVMTools/diagram/scene.mjs'
 const [stem,file,out,mode='split',lane='0',lanes='1']=process.argv.slice(2)
 const {model,runtime}=await loadCandidate('wireVSS',stem,undefined,undefined,{reusePrefix:false,circuits:false})
 await configure('place111',model,runtime)
+runtime.host.statesMisses=true
 if(mode==='split')installCircuits(model,project)
 const norm=s=>(s??'?').toLowerCase().trim().replace(/^(the|a|an) /,'')
 const totals={},rows=[]

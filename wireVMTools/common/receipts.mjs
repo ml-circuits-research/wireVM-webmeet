@@ -37,6 +37,7 @@ export function describeReceipt(r){
     return 'I took “'+source+'” to mean '+label+'.'
   }
   if(r.issue)return 'Could not '+name(r.type)+' ('+r.position+'). '+r.issue
+  if(r.stated)return ''
   if(r.status==='missing')return 'No matching object for lookup '+r.position+'.'
   if(r.status==='ambiguous')return 'Several objects match lookup '+r.position+'.'
   if(r.status==='conflict')return 'The hints for lookup '+r.position+' conflict.'
@@ -59,6 +60,11 @@ export function summarize(result,receipts){
         if(id)entry.description=answers.get(id)
       }
     }
+  }
+  // The next answer already says what was not found.
+  for(const [i,r] of receipts.entries()){
+    const next=receipts[i+1]
+    if(r.status==='missing'&&next?.type==='tool.draw-ask'&&next.status==='unchanged')r.stated=true
   }
   const failed=receipts.filter(r=>r.issue)
   const reports=receipts.map(describeReceipt).filter(Boolean)

@@ -77,8 +77,9 @@ export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same,scope},draft
     add('selection',ref('source',by),...list.map(k=>ref('member',k)))
   }else if(op==='find'){
     const result=resolveReference(c,scene,a.query,focus,scope,{type:'tool.draw-find',args,mem,evidence})
-    matches=result.objects
-    response=matches.map(k=>item(k).label||item(k).kind+' '+k).join(', ')||'No match.'
+    // The name that was looked for in vain stays with the empty result.
+    matches=c.statesMisses&&result.status==='missing'?Object.assign([],{missed:a.query}):result.objects
+    response=[...matches].map(k=>item(k).label||item(k).kind+' '+k).join(', ')||'No match.'
     add('outcome',ref('by',by),ref('revision',revision),atom('status',result.status),
         ...matches.map(k=>ref('object',k)),...result.basis.map(reason=>str('basis',reason)),
         ...result.guessed?[atom('guessed',result.guessed)]:[],
@@ -86,8 +87,13 @@ export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same,scope},draft
   }else if(op==='ask'||op==='ask-link'){
     pending=[a.problem,a.anchor||'',matches]
     put(question(id(),pending))
-    const custom=(a.problem==='which'&&matches.length>1)||(a.anchor&&matches.length>1)
-    answer(custom?'Which one, '+matches.map(k=>item(k).label).join(' or ')+'?':c.book.issue[a.problem],'question')
+    // Nothing to choose from: say what was not done. A later message can still name the object.
+    if(a.problem==='target'&&matches.missed)
+      answer('I can’t find “'+matches.missed+'” on the drawing, so I left that unchanged.','unchanged')
+    else{
+      const custom=(a.problem==='which'&&matches.length>1)||(a.anchor&&matches.length>1)
+      answer(custom?'Which one, '+matches.map(k=>item(k).label).join(' or ')+'?':c.book.issue[a.problem],'question')
+    }
   }else if(op==='select'){
     focus=a.target
     add('focus',ref('object',focus))

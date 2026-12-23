@@ -1,4 +1,4 @@
-"""Continue wireVSS from repair112 on its full schedule plus the starts162 rows.
+"""Continue wireVSS from repair112 on its full schedule plus the starts162 rows, with learned name links between request and drawing.
 usage: fit.py pack SCENE FOLDER | fit.py fit OUT.zip PACK [PACK ...]"""
 from collections import Counter
 from pathlib import Path
@@ -8,7 +8,7 @@ here = Path(__file__).resolve().parent
 root = here.parents[2]
 runs, logs = root/'runs', root/'tests/lineage/simulation'
 sys.path.insert(0, str(here.parent))
-seed, passes, rate, repeat = 731, 3, .00015, 2
+seed, passes, rate, repeat = 731, 3, .00015, 1
 
 def pack(scene, folder):
     from fit31.prepare import prepare, digest
@@ -18,6 +18,45 @@ def pack(scene, folder):
     rows = sum(1 for _ in scene.open())
     (folder/'overlap.json').write_text(json.dumps(dict(accepted=digest(scene), rows=rows, excludeParents=[])))
     prepare('input4', scene, folder, joint=True)
+    link(folder)
+
+def link(folder):
+    # Where a name in the request equals a name on the drawing. The learned
+    # relation of match110: it starts at zero and gives no answer by itself.
+    from match110.links import arrays
+    menu = json.loads((folder/'input4.json').read_bytes())['menu']
+    with np.load(folder/'input4.npz', allow_pickle=False) as z:
+        a = {k: z[k] for k in ('wire', 'gold', 'lens', 'types', 'sizes', 'offset', 'atoms', 'edges', 'memory')}
+    sizes, edges = arrays(a, menu['constants'])
+    np.savez_compressed(folder/'links.npz', sizes=sizes, edges=edges)
+
+def relations(info, state, sources, extra):
+    from match110.adapter import Training, metadata
+    from match110.links import VERSION
+    known = json.loads((runs/'match110/repair112/registry.json').read_bytes())
+    assert known['version'] == VERSION and known['complete']
+    files = {k: runs/'match110/repair112'/v['file'] for k, v in known['packs'].items()}
+    files.update({name: runs/name/'links.npz' for name in extra})
+    parts, roles = {}, set()
+    for name in sources:
+        with np.load(files[name], allow_pickle=False) as z: parts[name] = z['edges'], z['sizes'].astype(np.int64)
+        roles.update(np.unique(parts[name][0][:, 2]).tolist())
+    doc = dict(version=VERSION, roles=sorted(roles), base='repair112', extra=extra)
+    t = Training.__new__(Training)
+    t.doc, t.packs = doc, {}
+    codes = info['roles']+doc['roles']
+    assert max(info['roles']) < 2**32 <= min(doc['roles'])
+    t.info = {**info, 'roles': codes}
+    place = {r: i+1 for i, r in enumerate(codes)}
+    old = state['messages.weight']
+    assert len(old) == 2*(len(info['roles'])+1)
+    wide = old.new_zeros((2*(len(codes)+1), old.shape[1])); wide[:len(old)] = old
+    t.state = {**state, 'messages.weight': wide}
+    for name, (edges, sizes) in parts.items():
+        values, which = np.unique(edges[:, 2], return_inverse=True)
+        edges[:, 2] = np.array([place[v] for v in values], np.int64)[which]
+        t.packs[name] = edges, sizes, np.cumsum(sizes)-sizes
+    return t, metadata(doc)
 
 def fit(dest, extra):
     import torch
@@ -33,11 +72,13 @@ def fit(dest, extra):
     schedule = f.read(logs/'repair112/schedule.json')
     base = len(schedule['sources'])
     sources = list(schedule['sources']) + [str(p.resolve().relative_to(runs)) for p in extra]
+    relation, agreement = relations(info, state, sources, sources[base:])
     sets, scales, coverage, counts = [], {}, {}, Counter()
     for i, name in enumerate(sources):
         b, m, mask = f.data(runs/name/'input4', info)
         mask = np.ones(len(b.gold), np.float32) if mask is None else mask
         menu = m['menu']
+        assert len(relation.packs[name][1]) == len(b.actions)
         ops = Counter(menu['ops'][k] or 'STOP' for k in b.gold[mask>0, 2])
         counts.update(ops)
         coverage[name] = dict(rows=len(b.actions), decisions=len(mask), trace=m['trace'], operations=ops)
@@ -51,6 +92,7 @@ def fit(dest, extra):
     for i in scales: bonuses[i] *= scales[i]
     new = set(range(base, len(sources)))
     print('rows', sum(c['rows'] for c in coverage.values()), 'new', sum(coverage[sources[i]]['rows'] for i in new), flush=True)
+    info, state = relation.info, relation.state
     model = f.MODELS['wireVSS']({**menu, 'context': info['context']}, info['roles'])
     model.enable_argument_context(prefix=True)
     model.load_state_dict(state, strict=True)
@@ -76,6 +118,7 @@ def fit(dest, extra):
             a, j = np.where(np.arange(max(b.actions[ids])) < b.actions[ids, None])
             which = b.before[ids[a]]+j
             assert len(which) == len(batch[-1])
+            batch = relation.attach(sources[k], ids, a, batch)
             cuda = lambda x: torch.as_tensor(x, device='cuda', dtype=torch.float32)
             for g in opt.param_groups: g['lr'] = rate*(.05+.95*.5*(1+math.cos(math.pi*done/total_steps)))
             opt.zero_grad(set_to_none=True)
@@ -94,7 +137,7 @@ def fit(dest, extra):
         log.append(dict(epoch=epoch+1, decisions=n, loss=total/n, seconds=time.monotonic()-start))
         print(log[-1], flush=True)
     params = {**info['simulation'], 'source': f.digest(parent), 'corpus': 'mass38-repair112', 'seed': seed, 'passes': passes,
-              'lr': rate, 'decay': 'cosine', 'steps': done, 'profileBalance': balance,
+              'lr': rate, 'decay': 'cosine', 'steps': done, 'profileBalance': balance, 'agreement': agreement,
               'starts162': dict(repeat=repeat, traces={sources[i]: coverage[sources[i]]['trace'] for i in new})}
     f.pack_weights(dest, {k: v.cpu() for k, v in model.state_dict().items()},
         dict(mode='wireVSS', dataset=menu['dataset'], variant='twice', roles=info['roles'], context=info['context'],
