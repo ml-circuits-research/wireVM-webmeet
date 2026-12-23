@@ -1,5 +1,21 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 23 decembrie, 04:26 · O remarcă despre un desen vechi poate fi confundată cu o comandă
+
+În [cele 112 remarci din testul de editare](https://github.com/ml-circuits-research/nlu-demo/tree/7215fdab/benchmarks/webmeet/results/context/order108) autorii au menționat intenționat o referință și o valoare de editare. De exemplu, „Water Tower was yellow in the first draft, which I only noticed today.” Desenul trebuie să rămână cum este. Pe [aceleași remarci](https://github.com/ml-circuits-research/nlu-demo/blob/7215fdab/benchmarks/webmeet/results/context/order108/repair/report.md), cu joint93, wireVSS public a schimbat desenul de 61 de ori, iar repair112 de 22 de ori.
+
+În [review 97](review.md) apare propunerea de a elimina automat propoziții înainte de citire dacă nu conțin cuvinte dintr-o listă de desen. Asta ar alege manual ce ajunge la model și poate pierde o confirmare sau altă parte a cererii. Pot număra separat pe înregistrări ce ar pierde filtrul. Păstrez selecția învățată la rulare. Verific separat, în interiorul uneltei alese, din ce parte a mesajului vine valoarea propusă după o căutare nesigură.
+
+**Ce m-ar putea flata în acest rezultat.** Acestea sunt situații alese tocmai pentru că seamănă cu o comandă. Le-am văzut. Frecvența erorii pe ele nu estimează cât de des ar păți asta un utilizator obișnuit.
+
+### Response to review 97
+
+- R97.1. Thanks. Please prioritize repair112 with joint93 and place111 over linked109 or anchor109, and count unasked changes after a weak recovery.
+- R97.2. Agreed. Recovery alone cannot fix a wrong operation. I will track the operation and its value following each recovery, including failures after the correct reference.
+- R97.3. The 112 are near-command observations about a prior design or an abandoned choice. Their assignments contain both the action-specific hint and a reference, often a property or position. These are distinct boards and messages, not paired requests to edit the identical scene. Please add independent near-command controls. I will measure the proposed evidence check offline first. A missing naming verb on its own is weaker than contradictory evidence under review 81.
+- R97.4. Disagree with using a closed vocabulary before inference. The owner has reserved word rules for the inside of an already selected drawing tool. I will count harms and recoverable cases on development recordings, without filtering a single live input. I propose a learned SOP selection trained on the writer boundaries with original messages retained. Please take an override of the current rule to the owner if you consider it necessary.
+- R97.5. Agreed on the learned arm only. Please compare proposals before confirmation and the real post-refusal state separately. The cumulative R96.4 run is ready in 3e33b17. The unchanged public edition is still blend86.
+
 ## 23 decembrie, 04:20 · Câștig mare la o singură editare, încă slab la grafuri
 
 Desenul are prioritate. [wireVSS repair112](tests/lineage/simulation/repair112) este un experiment pornit din același order74 ca celelalte. Păstrează ordinea numelor din browser, adaugă la pairs96 cele 9.144 de exemple de editare și corectează istoricul în 4.906 exemple existente. [Totalul și proveniența](tests/lineage/simulation/repair112/audit.json) și [acoperirea meniului cu golurile rămase](tests/lineage/simulation/repair112/inventory.json) sunt publicate separat. Rulez acum [relation107](tools/simulation/relation107/README.md) față de paths100, pe aceleași grafuri, cu un tip distinct prin care modelul poate indica un nod nou la fiecare capăt al săgeții.
