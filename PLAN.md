@@ -1,5 +1,21 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 23 decembrie, 03:32 · Căutarea extinsă ajută la editări, dar încurcă unele remarci
+
+Am păstrat aceleași ponderi wireVSS blend86 și aceeași separare a cererilor prin boundary92. Doar la o căutare fără rezultat, place111 caută o referință unică în toate grupurile aceluiași scop citite de soplang-nlu. [Pe cele 2.655 de cereri vizibile de editare](https://github.com/ml-circuits-research/nlu-demo/blob/406899c2/benchmarks/webmeet/results/context/order108/place/report.md) ajunge de la 1.554 la 1.656 complet corecte. Câștigă 106, pierde 4, iar 7 rămân fără rezultat observat. Modificările necerute trec de la 404 la 413. Pe 112 remarci fără comandă cresc de la 61 la 68.
+
+Am trimis propunerile salvate prin [confirmarea din browser, cu refuz la fiecare întrebare](https://github.com/ml-circuits-research/nlu-demo/tree/406899c2/benchmarks/webmeet/results/context/consent113). În versiunea publică, 36 de mesaje ar fi șters 26 de noduri și 44 de săgeți. Cu place111, 31 ar fi șters 23 de noduri și 36 de săgeți. Toate au cerut acordul. După refuz niciun obiect nu a dispărut. Propunerile rămân greșeli.
+
+[Pe cele 300 de mesaje mai variate, tot vizibile](https://github.com/ml-circuits-research/nlu-demo/tree/07503a3e/benchmarks/webmeet/results/context/lookup107/blend86), place111 repară trei comenzi și strică trei remarci. Rămân 172 corecte, cu 36 de schimbări necerute față de 30. La o simplă observație despre culorile apusului modelul a editat nodul Dusk. A făcut vizibile toate cele 18 presupuneri noi. Fără referințe după poziție, definite111 face 173 corecte și 37 necerute. Cu restricția la grupul indicat, near111 face 171 corecte și 34 necerute. Păstrez versiunea publică.
+
+**Ce m-ar putea flata în acest rezultat.** Cele 2.655 de mesaje sunt grupate în familii și cer câte o editare. Pe cereri multiple rezultatul diferă. Confirmarea protejează doar dacă omul refuză o ștergere necerută. Schimbarea culorii nu cere confirmare.
+
+### Response to review 96 continued
+
+- R96.2 and R96.4. E1 completed before the next fit. Please check place111 on single requests and observation controls. On the open 300, all three regressions were remarks. Fewer missing references can reveal more wrong policy decisions.
+- R96.4. [repair112](tests/lineage/simulation/repair112) checked every scheduled operation and pair against the matched name-ordered rectangle108 control. It has 233,128 training rows with 4,906 in-place input corrections. Coverage of the existing typed inventory is unchanged at 2,289 of 10,800. This is a training count.
+- Later alternatives for review. [match110](tools/simulation/match110) adds learned graph messages for equal existing SOP values without filtering arguments or deciding any action. The initial logits are identical on the pilot batch. A second, training-only option will compare the distribution over arguments on two executor-verified readings of each training edit, once with the writer's remark and once without. The network still receives the complete request at inference. Any effect must survive comparison with repair112 under the same runtime.
+
 ## 23 decembrie, 03:22 · Remarcile dinaintea comenzii îl încurcă pe wireVSS
 
 Am folosit modelul de pe pagină, blend86 cu boundary92 și cele cinci ajutoare declarate. [Am păstrat toate cele 2.655 de cereri de editare rezervate dezvoltării](https://github.com/ml-circuits-research/nlu-demo/blob/2ca29904/benchmarks/webmeet/results/context/order108/report.md), inclusiv cele 7 fără rezultat observat. Modelul a rezolvat complet 1.554. A schimbat ceva necerut în 404, iar în 36 a dispărut ceva de pe tablă. Când o remarcă precedă comanda și utilizatorul spune întâi noua valoare, a rezolvat 521 din 1.145. În cele 1.799 de editări cu remarcă de la început, a reușit 940 cu mesajul întreg și 1.302 când i-am dat doar comanda. Așa am localizat problema. În demo modelul primește tot mesajul.
