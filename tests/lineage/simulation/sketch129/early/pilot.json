@@ -1,0 +1,4433 @@
+{
+  "version": "sketch129.v1",
+  "controls": {
+    "manifest": "b0d7e61bcd4ecf5885b53eeb606c91c3c05861771f5620a604896b7553359809",
+    "writers": "b391f5daa84d70bf8a8b8822cd70d5b68ea0e3457e24965a3ff1c18d9b82a15b",
+    "control": "e259f1af85b746c7ffa40ec65c58d63a3eb83cd7e6b303625661a4cb72fbc536"
+  },
+  "files": {
+    "tools/simulation/sketch129/receipts.mjs": "39c16bc45542203f1dd0ff250be4cdb698bf3e1de537df6c016a56d95a95a3be",
+    "tools/simulation/sketch129/evidence.mjs": "7c07ff5d93f36df46f93361ae43c9655dd30cba3c68dc79c736b0cce40a52ed4",
+    "tools/simulation/sketch129/inspect.mjs": "ff987321d250e010df84fcc8bf7c58098ed35f7921ac69c62f167014fe528cf5",
+    "tools/simulation/sketch129/witness.mjs": "de7b6048497d7c61d06f195dc7835026fd303ee56f3ca90464fe11ac981197d4",
+    "tools/simulation/remaining120/features.mjs": "cd1c8431ed975f7aed9c541c20bb25b68b612d0470aa146d3db19dcbb3a62df2",
+    "tools/simulation/boundary92/project.mjs": "067952d9d4601c8bcaa3d17ffb006055ce854ba8d570e53e62934e93efeb4f22",
+    "tools/simulation/boundary92/features.mjs": "9d126bcd4408e2c4fda64f8424f7fe0fbba029fd78c29c9235dbc4a5cd195b1a",
+    "tools/simulation/boundary92/scorer.mjs": "4cf167a5a1fb03df394cd154ba94c49c299c673b84273a1d87f34a6d30c5e98e",
+    "models/common/circuits.mjs": "ec6155cf801cf923dc20c3e8032320eed6c515e318d3283f01cf6c727f9f3700",
+    "wireVMTools/common/source-segments.mjs": "e112ba0d3de30afce8c733a91024810ee078f288b5d691d98cba3edd5f38bc5a",
+    "tests/lineage/simulation/boundary92/inputs.json": "a78ada291ea89591693049d09127bb4a4b4eed39f077cd69588891eb8a9b55ca",
+    "tests/lineage/simulation/boundary92/fit.json": "6a131ff8157e1066ca85edf592b90b7d6abafbc8820aae7693d7bb8ff562077a",
+    "tests/lineage/simulation/boundary92/weights.json": "d16d359fa8569e2b86201633a0e8dcba3a66e1eb3d1d42e3d782c33843ee5dde"
+  },
+  "report": "a6c7109045383a2350554efee15f67e9168aef8b49d1b05fa7a5fc06f8f7b4a7",
+  "note": "Training material only. Projections measure availability, never policy success. Physical handles come from intact forced programs only.",
+  "packets": {
+    "4": {
+      "header": "b4fa9863fe0f3b34a01b7fc77ba49848d20b6b9920e6d53d8f8e88af22249512",
+      "raw": "c983c3b7cea4eb849708456ad6073d01202bf2c4a3f787da64fa75adc9a5f545",
+      "source": "351cea6f9e791d13c6bd72915ea538d130bb7c5e07dc56a9757ff6fd7a7b0970",
+      "writer": "claude-sonnet-5-5"
+    }
+  },
+  "missing": [
+    0,
+    1,
+    2,
+    3,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95
+  ],
+  "total": {
+    "messages": {
+      "assigned": 100,
+      "verified": 91,
+      "read": 99,
+      "split": 43,
+      "allIntact": 91,
+      "allInUnion": 90,
+      "lostAtLeastOne": 1,
+      "gainedAtLeastOne": 0,
+      "allInOneGroup": 68,
+      "noCommonGroupForSomeEdge": 13,
+      "separatedIntact": 5,
+      "verifiedSeparated": 4,
+      "separatedVerifiedAllEndpointsInUnion": 4
+    },
+    "phases": {
+      "accepted": 91,
+      "names": 8,
+      "reading": 1
+    },
+    "nameOrder": {
+      "assigned": 96,
+      "unavailable": 1,
+      "uncertain": 1,
+      "reordered": 2
+    },
+    "parts": {
+      "1": 56,
+      "2": 25,
+      "3": 12,
+      "4": 5,
+      "6": 1
+    },
+    "raw": {
+      "exact": 400
+    },
+    "dispositions": {
+      "legal": 386,
+      "spanWithoutAddress": 7,
+      "noReading": 4,
+      "substringOnly": 3
+    },
+    "labels": {
+      "assigned": 400,
+      "read": 396,
+      "intact": 386,
+      "inUnion": 385,
+      "lost": 1,
+      "gained": 0,
+      "catalogOnly": 0,
+      "caseAddressOnly": 0,
+      "consistentSourceAndLiteral": 393,
+      "missingAddressExactSpan": 7,
+      "missingAddressExactSpanAfterProjection": 8
+    },
+    "links": {
+      "assigned": 313,
+      "read": 310,
+      "intact": 296,
+      "inUnion": 295,
+      "common": 290,
+      "lostFromUnion": 1,
+      "intactLostCommon": 6,
+      "commonOnlyAfterProjection": 0,
+      "separated": 5,
+      "sourceEarlier": 3,
+      "targetEarlier": 2,
+      "separatedIntact": 5,
+      "verifiedSeparated": 4,
+      "physicalHandlePairs": 279,
+      "physicalDistinct": 279,
+      "commonWithAllSpans": 304,
+      "separatedWithAllSpans": 3
+    },
+    "costs": {
+      "intactAddresses": 5604,
+      "sumPartAddresses": 5964,
+      "intactExtraByWidth": {
+        "2": 638,
+        "3": 869,
+        "4": 939,
+        "5": 840,
+        "6": 682,
+        "7": 529,
+        "8": 406,
+        "9": 300,
+        "10": 206,
+        "11": 138,
+        "12": 99,
+        "13": 73,
+        "14": 54,
+        "15": 37,
+        "16": 24,
+        "17": 13,
+        "18": 6,
+        "19": 2
+      },
+      "partsExtraByWidth": {
+        "2": 635,
+        "3": 832,
+        "4": 885,
+        "5": 777,
+        "6": 622,
+        "7": 472,
+        "8": 357,
+        "9": 255,
+        "10": 170,
+        "11": 110,
+        "12": 78,
+        "13": 58,
+        "14": 44,
+        "15": 30,
+        "16": 20,
+        "17": 12,
+        "18": 6,
+        "19": 2
+      }
+    },
+    "intactRecovery": {
+      "names": {
+        "2": 5,
+        "3": 2
+      },
+      "graphs": {
+        "2": 5,
+        "3": 2
+      },
+      "links": {
+        "2": 7,
+        "3": 4
+      }
+    },
+    "unionRecovery": {
+      "names": {
+        "2": 6,
+        "3": 2
+      },
+      "graphs": {
+        "2": 6,
+        "3": 2
+      },
+      "links": {
+        "2": 10,
+        "3": 4
+      }
+    },
+    "hiddenSpanTypes": {
+      "syntax.nominal/syntax.clause": 4,
+      "syntax.nominal/syntax.coordination/syntax.nominal": 1,
+      "syntax.nominal/syntax.clause/syntax.nominal": 1,
+      "syntax.clause/syntax.nominal": 1
+    },
+    "hiddenInternalRoles": {
+      "syntax.clause.complement>syntax.nominal": 1,
+      "none": 3,
+      "syntax.clause.subject>syntax.nominal": 1,
+      "syntax.coordination.conjunct>syntax.nominal": 1,
+      "syntax.clause.complement>syntax.nominal,syntax.clause.subject>syntax.nominal": 1
+    }
+  },
+  "writers": {
+    "claude-sonnet-5-5": {
+      "messages": {
+        "assigned": 100,
+        "verified": 91,
+        "read": 99,
+        "split": 43,
+        "allIntact": 91,
+        "allInUnion": 90,
+        "lostAtLeastOne": 1,
+        "gainedAtLeastOne": 0,
+        "allInOneGroup": 68,
+        "noCommonGroupForSomeEdge": 13,
+        "separatedIntact": 5,
+        "verifiedSeparated": 4,
+        "separatedVerifiedAllEndpointsInUnion": 4
+      },
+      "phases": {
+        "accepted": 91,
+        "names": 8,
+        "reading": 1
+      },
+      "nameOrder": {
+        "assigned": 96,
+        "unavailable": 1,
+        "uncertain": 1,
+        "reordered": 2
+      },
+      "parts": {
+        "1": 56,
+        "2": 25,
+        "3": 12,
+        "4": 5,
+        "6": 1
+      },
+      "raw": {
+        "exact": 400
+      },
+      "dispositions": {
+        "legal": 386,
+        "spanWithoutAddress": 7,
+        "noReading": 4,
+        "substringOnly": 3
+      },
+      "labels": {
+        "assigned": 400,
+        "read": 396,
+        "intact": 386,
+        "inUnion": 385,
+        "lost": 1,
+        "gained": 0,
+        "catalogOnly": 0,
+        "caseAddressOnly": 0,
+        "consistentSourceAndLiteral": 393,
+        "missingAddressExactSpan": 7,
+        "missingAddressExactSpanAfterProjection": 8
+      },
+      "links": {
+        "assigned": 313,
+        "read": 310,
+        "intact": 296,
+        "inUnion": 295,
+        "common": 290,
+        "lostFromUnion": 1,
+        "intactLostCommon": 6,
+        "commonOnlyAfterProjection": 0,
+        "separated": 5,
+        "sourceEarlier": 3,
+        "targetEarlier": 2,
+        "separatedIntact": 5,
+        "verifiedSeparated": 4,
+        "physicalHandlePairs": 279,
+        "physicalDistinct": 279,
+        "commonWithAllSpans": 304,
+        "separatedWithAllSpans": 3
+      },
+      "costs": {
+        "intactAddresses": 5604,
+        "sumPartAddresses": 5964,
+        "intactExtraByWidth": {
+          "2": 638,
+          "3": 869,
+          "4": 939,
+          "5": 840,
+          "6": 682,
+          "7": 529,
+          "8": 406,
+          "9": 300,
+          "10": 206,
+          "11": 138,
+          "12": 99,
+          "13": 73,
+          "14": 54,
+          "15": 37,
+          "16": 24,
+          "17": 13,
+          "18": 6,
+          "19": 2
+        },
+        "partsExtraByWidth": {
+          "2": 635,
+          "3": 832,
+          "4": 885,
+          "5": 777,
+          "6": 622,
+          "7": 472,
+          "8": 357,
+          "9": 255,
+          "10": 170,
+          "11": 110,
+          "12": 78,
+          "13": 58,
+          "14": 44,
+          "15": 30,
+          "16": 20,
+          "17": 12,
+          "18": 6,
+          "19": 2
+        }
+      },
+      "intactRecovery": {
+        "names": {
+          "2": 5,
+          "3": 2
+        },
+        "graphs": {
+          "2": 5,
+          "3": 2
+        },
+        "links": {
+          "2": 7,
+          "3": 4
+        }
+      },
+      "unionRecovery": {
+        "names": {
+          "2": 6,
+          "3": 2
+        },
+        "graphs": {
+          "2": 6,
+          "3": 2
+        },
+        "links": {
+          "2": 10,
+          "3": 4
+        }
+      },
+      "hiddenSpanTypes": {
+        "syntax.nominal/syntax.clause": 4,
+        "syntax.nominal/syntax.coordination/syntax.nominal": 1,
+        "syntax.nominal/syntax.clause/syntax.nominal": 1,
+        "syntax.clause/syntax.nominal": 1
+      },
+      "hiddenInternalRoles": {
+        "syntax.clause.complement>syntax.nominal": 1,
+        "none": 3,
+        "syntax.clause.subject>syntax.nominal": 1,
+        "syntax.coordination.conjunct>syntax.nominal": 1,
+        "syntax.clause.complement>syntax.nominal,syntax.clause.subject>syntax.nominal": 1
+      }
+    }
+  },
+  "folds": {
+    "train": {
+      "messages": {
+        "assigned": 75,
+        "verified": 68,
+        "read": 74,
+        "split": 31,
+        "allIntact": 68,
+        "allInUnion": 67,
+        "lostAtLeastOne": 1,
+        "gainedAtLeastOne": 0,
+        "allInOneGroup": 51,
+        "noCommonGroupForSomeEdge": 10,
+        "separatedIntact": 3,
+        "verifiedSeparated": 3,
+        "separatedVerifiedAllEndpointsInUnion": 3
+      },
+      "phases": {
+        "accepted": 68,
+        "names": 6,
+        "reading": 1
+      },
+      "nameOrder": {
+        "assigned": 71,
+        "unavailable": 1,
+        "uncertain": 1,
+        "reordered": 2
+      },
+      "parts": {
+        "1": 43,
+        "2": 19,
+        "3": 7,
+        "4": 4,
+        "6": 1
+      },
+      "raw": {
+        "exact": 305
+      },
+      "dispositions": {
+        "legal": 293,
+        "spanWithoutAddress": 5,
+        "noReading": 4,
+        "substringOnly": 3
+      },
+      "labels": {
+        "assigned": 305,
+        "read": 301,
+        "intact": 293,
+        "inUnion": 292,
+        "lost": 1,
+        "gained": 0,
+        "catalogOnly": 0,
+        "caseAddressOnly": 0,
+        "consistentSourceAndLiteral": 298,
+        "missingAddressExactSpan": 5,
+        "missingAddressExactSpanAfterProjection": 6
+      },
+      "links": {
+        "assigned": 244,
+        "read": 241,
+        "intact": 230,
+        "inUnion": 229,
+        "common": 226,
+        "lostFromUnion": 1,
+        "intactLostCommon": 4,
+        "commonOnlyAfterProjection": 0,
+        "separated": 3,
+        "sourceEarlier": 2,
+        "targetEarlier": 1,
+        "separatedIntact": 3,
+        "verifiedSeparated": 3,
+        "physicalHandlePairs": 219,
+        "physicalDistinct": 219,
+        "commonWithAllSpans": 237,
+        "separatedWithAllSpans": 1
+      },
+      "costs": {
+        "intactAddresses": 3866,
+        "sumPartAddresses": 4122,
+        "intactExtraByWidth": {
+          "2": 474,
+          "3": 646,
+          "4": 704,
+          "5": 617,
+          "6": 490,
+          "7": 373,
+          "8": 277,
+          "9": 195,
+          "10": 125,
+          "11": 76,
+          "12": 51,
+          "13": 36,
+          "14": 27,
+          "15": 20,
+          "16": 14,
+          "17": 8,
+          "18": 4,
+          "19": 1
+        },
+        "partsExtraByWidth": {
+          "2": 468,
+          "3": 615,
+          "4": 662,
+          "5": 570,
+          "6": 446,
+          "7": 329,
+          "8": 239,
+          "9": 158,
+          "10": 96,
+          "11": 54,
+          "12": 35,
+          "13": 25,
+          "14": 20,
+          "15": 15,
+          "16": 11,
+          "17": 7,
+          "18": 4,
+          "19": 1
+        }
+      },
+      "intactRecovery": {
+        "names": {
+          "2": 3,
+          "3": 2
+        },
+        "graphs": {
+          "2": 3,
+          "3": 2
+        },
+        "links": {
+          "2": 4,
+          "3": 4
+        }
+      },
+      "unionRecovery": {
+        "names": {
+          "2": 4,
+          "3": 2
+        },
+        "graphs": {
+          "2": 4,
+          "3": 2
+        },
+        "links": {
+          "2": 7,
+          "3": 4
+        }
+      },
+      "hiddenSpanTypes": {
+        "syntax.nominal/syntax.clause": 2,
+        "syntax.nominal/syntax.coordination/syntax.nominal": 1,
+        "syntax.nominal/syntax.clause/syntax.nominal": 1,
+        "syntax.clause/syntax.nominal": 1
+      },
+      "hiddenInternalRoles": {
+        "syntax.clause.complement>syntax.nominal": 1,
+        "none": 2,
+        "syntax.coordination.conjunct>syntax.nominal": 1,
+        "syntax.clause.complement>syntax.nominal,syntax.clause.subject>syntax.nominal": 1
+      }
+    },
+    "development": {
+      "messages": {
+        "assigned": 25,
+        "verified": 23,
+        "read": 25,
+        "split": 12,
+        "allIntact": 23,
+        "allInUnion": 23,
+        "lostAtLeastOne": 0,
+        "gainedAtLeastOne": 0,
+        "allInOneGroup": 17,
+        "noCommonGroupForSomeEdge": 3,
+        "separatedIntact": 2,
+        "verifiedSeparated": 1,
+        "separatedVerifiedAllEndpointsInUnion": 1
+      },
+      "phases": {
+        "accepted": 23,
+        "names": 2
+      },
+      "nameOrder": {
+        "assigned": 25
+      },
+      "parts": {
+        "1": 13,
+        "2": 6,
+        "3": 5,
+        "4": 1
+      },
+      "raw": {
+        "exact": 95
+      },
+      "dispositions": {
+        "legal": 93,
+        "spanWithoutAddress": 2
+      },
+      "labels": {
+        "assigned": 95,
+        "read": 95,
+        "intact": 93,
+        "inUnion": 93,
+        "lost": 0,
+        "gained": 0,
+        "catalogOnly": 0,
+        "caseAddressOnly": 0,
+        "consistentSourceAndLiteral": 95,
+        "missingAddressExactSpan": 2,
+        "missingAddressExactSpanAfterProjection": 2
+      },
+      "links": {
+        "assigned": 69,
+        "read": 69,
+        "intact": 66,
+        "inUnion": 66,
+        "common": 64,
+        "lostFromUnion": 0,
+        "intactLostCommon": 2,
+        "commonOnlyAfterProjection": 0,
+        "separated": 2,
+        "sourceEarlier": 1,
+        "targetEarlier": 1,
+        "separatedIntact": 2,
+        "verifiedSeparated": 1,
+        "physicalHandlePairs": 60,
+        "physicalDistinct": 60,
+        "commonWithAllSpans": 67,
+        "separatedWithAllSpans": 2
+      },
+      "costs": {
+        "intactAddresses": 1738,
+        "sumPartAddresses": 1842,
+        "intactExtraByWidth": {
+          "2": 164,
+          "3": 223,
+          "4": 235,
+          "5": 223,
+          "6": 192,
+          "7": 156,
+          "8": 129,
+          "9": 105,
+          "10": 81,
+          "11": 62,
+          "12": 48,
+          "13": 37,
+          "14": 27,
+          "15": 17,
+          "16": 10,
+          "17": 5,
+          "18": 2,
+          "19": 1
+        },
+        "partsExtraByWidth": {
+          "2": 167,
+          "3": 217,
+          "4": 223,
+          "5": 207,
+          "6": 176,
+          "7": 143,
+          "8": 118,
+          "9": 97,
+          "10": 74,
+          "11": 56,
+          "12": 43,
+          "13": 33,
+          "14": 24,
+          "15": 15,
+          "16": 9,
+          "17": 5,
+          "18": 2,
+          "19": 1
+        }
+      },
+      "intactRecovery": {
+        "names": {
+          "2": 2
+        },
+        "graphs": {
+          "2": 2
+        },
+        "links": {
+          "2": 3
+        }
+      },
+      "unionRecovery": {
+        "names": {
+          "2": 2
+        },
+        "graphs": {
+          "2": 2
+        },
+        "links": {
+          "2": 3
+        }
+      },
+      "hiddenSpanTypes": {
+        "syntax.nominal/syntax.clause": 2
+      },
+      "hiddenInternalRoles": {
+        "syntax.clause.subject>syntax.nominal": 1,
+        "none": 1
+      }
+    }
+  },
+  "status": {
+    "verified": {
+      "messages": {
+        "assigned": 91,
+        "verified": 91,
+        "read": 91,
+        "split": 39,
+        "allIntact": 91,
+        "allInUnion": 90,
+        "lostAtLeastOne": 1,
+        "gainedAtLeastOne": 0,
+        "allInOneGroup": 68,
+        "noCommonGroupForSomeEdge": 5,
+        "separatedIntact": 4,
+        "verifiedSeparated": 4,
+        "separatedVerifiedAllEndpointsInUnion": 4
+      },
+      "phases": {
+        "accepted": 91
+      },
+      "nameOrder": {
+        "assigned": 89,
+        "reordered": 2
+      },
+      "parts": {
+        "1": 52,
+        "2": 22,
+        "3": 11,
+        "4": 5,
+        "6": 1
+      },
+      "raw": {
+        "exact": 360
+      },
+      "dispositions": {
+        "legal": 360
+      },
+      "labels": {
+        "assigned": 360,
+        "read": 360,
+        "intact": 360,
+        "inUnion": 359,
+        "lost": 1,
+        "gained": 0,
+        "catalogOnly": 0,
+        "caseAddressOnly": 0,
+        "consistentSourceAndLiteral": 360,
+        "missingAddressExactSpan": 0,
+        "missingAddressExactSpanAfterProjection": 1
+      },
+      "links": {
+        "assigned": 279,
+        "read": 279,
+        "intact": 279,
+        "inUnion": 278,
+        "common": 274,
+        "lostFromUnion": 1,
+        "intactLostCommon": 5,
+        "commonOnlyAfterProjection": 0,
+        "separated": 4,
+        "sourceEarlier": 2,
+        "targetEarlier": 2,
+        "separatedIntact": 4,
+        "verifiedSeparated": 4,
+        "physicalHandlePairs": 279,
+        "physicalDistinct": 279,
+        "commonWithAllSpans": 277,
+        "separatedWithAllSpans": 2
+      },
+      "costs": {
+        "intactAddresses": 5192,
+        "sumPartAddresses": 5540,
+        "intactExtraByWidth": {
+          "2": 596,
+          "3": 811,
+          "4": 876,
+          "5": 785,
+          "6": 637,
+          "7": 494,
+          "8": 379,
+          "9": 280,
+          "10": 193,
+          "11": 131,
+          "12": 95,
+          "13": 71,
+          "14": 53,
+          "15": 37,
+          "16": 24,
+          "17": 13,
+          "18": 6,
+          "19": 2
+        },
+        "partsExtraByWidth": {
+          "2": 591,
+          "3": 773,
+          "4": 822,
+          "5": 722,
+          "6": 577,
+          "7": 437,
+          "8": 330,
+          "9": 235,
+          "10": 157,
+          "11": 103,
+          "12": 74,
+          "13": 56,
+          "14": 43,
+          "15": 30,
+          "16": 20,
+          "17": 12,
+          "18": 6,
+          "19": 2
+        }
+      },
+      "intactRecovery": {
+        "names": {},
+        "graphs": {},
+        "links": {}
+      },
+      "unionRecovery": {
+        "names": {
+          "2": 1
+        },
+        "graphs": {
+          "2": 1
+        },
+        "links": {
+          "2": 3
+        }
+      },
+      "hiddenSpanTypes": {},
+      "hiddenInternalRoles": {}
+    },
+    "rejected": {
+      "messages": {
+        "assigned": 9,
+        "verified": 0,
+        "read": 8,
+        "split": 4,
+        "allIntact": 0,
+        "allInUnion": 0,
+        "lostAtLeastOne": 0,
+        "gainedAtLeastOne": 0,
+        "allInOneGroup": 0,
+        "noCommonGroupForSomeEdge": 8,
+        "separatedIntact": 1,
+        "verifiedSeparated": 0,
+        "separatedVerifiedAllEndpointsInUnion": 0
+      },
+      "phases": {
+        "names": 8,
+        "reading": 1
+      },
+      "nameOrder": {
+        "assigned": 7,
+        "unavailable": 1,
+        "uncertain": 1
+      },
+      "parts": {
+        "1": 4,
+        "2": 3,
+        "3": 1
+      },
+      "raw": {
+        "exact": 40
+      },
+      "dispositions": {
+        "spanWithoutAddress": 7,
+        "legal": 26,
+        "noReading": 4,
+        "substringOnly": 3
+      },
+      "labels": {
+        "assigned": 40,
+        "read": 36,
+        "intact": 26,
+        "inUnion": 26,
+        "lost": 0,
+        "gained": 0,
+        "catalogOnly": 0,
+        "caseAddressOnly": 0,
+        "consistentSourceAndLiteral": 33,
+        "missingAddressExactSpan": 7,
+        "missingAddressExactSpanAfterProjection": 7
+      },
+      "links": {
+        "assigned": 34,
+        "read": 31,
+        "intact": 17,
+        "inUnion": 17,
+        "common": 16,
+        "lostFromUnion": 0,
+        "intactLostCommon": 1,
+        "commonOnlyAfterProjection": 0,
+        "separated": 1,
+        "sourceEarlier": 1,
+        "targetEarlier": 0,
+        "separatedIntact": 1,
+        "verifiedSeparated": 0,
+        "physicalHandlePairs": 0,
+        "physicalDistinct": 0,
+        "commonWithAllSpans": 27,
+        "separatedWithAllSpans": 1
+      },
+      "costs": {
+        "intactAddresses": 412,
+        "sumPartAddresses": 424,
+        "intactExtraByWidth": {
+          "2": 42,
+          "3": 58,
+          "4": 63,
+          "5": 55,
+          "6": 45,
+          "7": 35,
+          "8": 27,
+          "9": 20,
+          "10": 13,
+          "11": 7,
+          "12": 4,
+          "13": 2,
+          "14": 1
+        },
+        "partsExtraByWidth": {
+          "2": 44,
+          "3": 59,
+          "4": 63,
+          "5": 55,
+          "6": 45,
+          "7": 35,
+          "8": 27,
+          "9": 20,
+          "10": 13,
+          "11": 7,
+          "12": 4,
+          "13": 2,
+          "14": 1
+        }
+      },
+      "intactRecovery": {
+        "names": {
+          "2": 5,
+          "3": 2
+        },
+        "graphs": {
+          "2": 5,
+          "3": 2
+        },
+        "links": {
+          "2": 7,
+          "3": 4
+        }
+      },
+      "unionRecovery": {
+        "names": {
+          "2": 5,
+          "3": 2
+        },
+        "graphs": {
+          "2": 5,
+          "3": 2
+        },
+        "links": {
+          "2": 7,
+          "3": 4
+        }
+      },
+      "hiddenSpanTypes": {
+        "syntax.nominal/syntax.clause": 4,
+        "syntax.nominal/syntax.coordination/syntax.nominal": 1,
+        "syntax.nominal/syntax.clause/syntax.nominal": 1,
+        "syntax.clause/syntax.nominal": 1
+      },
+      "hiddenInternalRoles": {
+        "syntax.clause.complement>syntax.nominal": 1,
+        "none": 3,
+        "syntax.clause.subject>syntax.nominal": 1,
+        "syntax.coordination.conjunct>syntax.nominal": 1,
+        "syntax.clause.complement>syntax.nominal,syntax.clause.subject>syntax.nominal": 1
+      }
+    }
+  },
+  "parts": {
+    "unsplit": {
+      "messages": {
+        "assigned": 56,
+        "verified": 52,
+        "read": 56,
+        "split": 0,
+        "allIntact": 52,
+        "allInUnion": 52,
+        "lostAtLeastOne": 0,
+        "gainedAtLeastOne": 0,
+        "allInOneGroup": 52,
+        "noCommonGroupForSomeEdge": 4,
+        "separatedIntact": 0,
+        "verifiedSeparated": 0,
+        "separatedVerifiedAllEndpointsInUnion": 0
+      },
+      "phases": {
+        "accepted": 52,
+        "names": 4
+      },
+      "nameOrder": {
+        "assigned": 53,
+        "uncertain": 1,
+        "reordered": 2
+      },
+      "parts": {
+        "1": 56
+      },
+      "raw": {
+        "exact": 212
+      },
+      "dispositions": {
+        "legal": 206,
+        "spanWithoutAddress": 3,
+        "substringOnly": 3
+      },
+      "labels": {
+        "assigned": 212,
+        "read": 212,
+        "intact": 206,
+        "inUnion": 206,
+        "lost": 0,
+        "gained": 0,
+        "catalogOnly": 0,
+        "caseAddressOnly": 0,
+        "consistentSourceAndLiteral": 209,
+        "missingAddressExactSpan": 3,
+        "missingAddressExactSpanAfterProjection": 3
+      },
+      "links": {
+        "assigned": 163,
+        "read": 163,
+        "intact": 155,
+        "inUnion": 155,
+        "common": 155,
+        "lostFromUnion": 0,
+        "intactLostCommon": 0,
+        "commonOnlyAfterProjection": 0,
+        "separated": 0,
+        "sourceEarlier": 0,
+        "targetEarlier": 0,
+        "separatedIntact": 0,
+        "verifiedSeparated": 0,
+        "physicalHandlePairs": 144,
+        "physicalDistinct": 144,
+        "commonWithAllSpans": 160,
+        "separatedWithAllSpans": 0
+      },
+      "costs": {
+        "intactAddresses": 2910,
+        "sumPartAddresses": 2910,
+        "intactExtraByWidth": {
+          "2": 304,
+          "3": 397,
+          "4": 427,
+          "5": 391,
+          "6": 333,
+          "7": 267,
+          "8": 207,
+          "9": 150,
+          "10": 100,
+          "11": 64,
+          "12": 44,
+          "13": 32,
+          "14": 24,
+          "15": 16,
+          "16": 11,
+          "17": 6,
+          "18": 3,
+          "19": 1
+        },
+        "partsExtraByWidth": {
+          "2": 304,
+          "3": 397,
+          "4": 427,
+          "5": 391,
+          "6": 333,
+          "7": 267,
+          "8": 207,
+          "9": 150,
+          "10": 100,
+          "11": 64,
+          "12": 44,
+          "13": 32,
+          "14": 24,
+          "15": 16,
+          "16": 11,
+          "17": 6,
+          "18": 3,
+          "19": 1
+        }
+      },
+      "intactRecovery": {
+        "names": {
+          "2": 2,
+          "3": 1
+        },
+        "graphs": {
+          "2": 2,
+          "3": 1
+        },
+        "links": {
+          "2": 3,
+          "3": 2
+        }
+      },
+      "unionRecovery": {
+        "names": {
+          "2": 2,
+          "3": 1
+        },
+        "graphs": {
+          "2": 2,
+          "3": 1
+        },
+        "links": {
+          "2": 3,
+          "3": 2
+        }
+      },
+      "hiddenSpanTypes": {
+        "syntax.nominal/syntax.clause": 2,
+        "syntax.nominal/syntax.coordination/syntax.nominal": 1
+      },
+      "hiddenInternalRoles": {
+        "none": 1,
+        "syntax.clause.subject>syntax.nominal": 1,
+        "syntax.coordination.conjunct>syntax.nominal": 1
+      }
+    },
+    "split": {
+      "messages": {
+        "assigned": 43,
+        "verified": 39,
+        "read": 43,
+        "split": 43,
+        "allIntact": 39,
+        "allInUnion": 38,
+        "lostAtLeastOne": 1,
+        "gainedAtLeastOne": 0,
+        "allInOneGroup": 16,
+        "noCommonGroupForSomeEdge": 9,
+        "separatedIntact": 5,
+        "verifiedSeparated": 4,
+        "separatedVerifiedAllEndpointsInUnion": 4
+      },
+      "phases": {
+        "accepted": 39,
+        "names": 4
+      },
+      "nameOrder": {
+        "assigned": 43
+      },
+      "parts": {
+        "2": 25,
+        "3": 12,
+        "4": 5,
+        "6": 1
+      },
+      "raw": {
+        "exact": 184
+      },
+      "dispositions": {
+        "legal": 180,
+        "spanWithoutAddress": 4
+      },
+      "labels": {
+        "assigned": 184,
+        "read": 184,
+        "intact": 180,
+        "inUnion": 179,
+        "lost": 1,
+        "gained": 0,
+        "catalogOnly": 0,
+        "caseAddressOnly": 0,
+        "consistentSourceAndLiteral": 184,
+        "missingAddressExactSpan": 4,
+        "missingAddressExactSpanAfterProjection": 5
+      },
+      "links": {
+        "assigned": 147,
+        "read": 147,
+        "intact": 141,
+        "inUnion": 140,
+        "common": 135,
+        "lostFromUnion": 1,
+        "intactLostCommon": 6,
+        "commonOnlyAfterProjection": 0,
+        "separated": 5,
+        "sourceEarlier": 3,
+        "targetEarlier": 2,
+        "separatedIntact": 5,
+        "verifiedSeparated": 4,
+        "physicalHandlePairs": 135,
+        "physicalDistinct": 135,
+        "commonWithAllSpans": 144,
+        "separatedWithAllSpans": 3
+      },
+      "costs": {
+        "intactAddresses": 2694,
+        "sumPartAddresses": 3054,
+        "intactExtraByWidth": {
+          "2": 334,
+          "3": 472,
+          "4": 512,
+          "5": 449,
+          "6": 349,
+          "7": 262,
+          "8": 199,
+          "9": 150,
+          "10": 106,
+          "11": 74,
+          "12": 55,
+          "13": 41,
+          "14": 30,
+          "15": 21,
+          "16": 13,
+          "17": 7,
+          "18": 3,
+          "19": 1
+        },
+        "partsExtraByWidth": {
+          "2": 331,
+          "3": 435,
+          "4": 458,
+          "5": 386,
+          "6": 289,
+          "7": 205,
+          "8": 150,
+          "9": 105,
+          "10": 70,
+          "11": 46,
+          "12": 34,
+          "13": 26,
+          "14": 20,
+          "15": 14,
+          "16": 9,
+          "17": 6,
+          "18": 3,
+          "19": 1
+        }
+      },
+      "intactRecovery": {
+        "names": {
+          "2": 3,
+          "3": 1
+        },
+        "graphs": {
+          "2": 3,
+          "3": 1
+        },
+        "links": {
+          "2": 4,
+          "3": 2
+        }
+      },
+      "unionRecovery": {
+        "names": {
+          "2": 4,
+          "3": 1
+        },
+        "graphs": {
+          "2": 4,
+          "3": 1
+        },
+        "links": {
+          "2": 7,
+          "3": 2
+        }
+      },
+      "hiddenSpanTypes": {
+        "syntax.nominal/syntax.clause": 2,
+        "syntax.nominal/syntax.clause/syntax.nominal": 1,
+        "syntax.clause/syntax.nominal": 1
+      },
+      "hiddenInternalRoles": {
+        "syntax.clause.complement>syntax.nominal": 1,
+        "syntax.clause.complement>syntax.nominal,syntax.clause.subject>syntax.nominal": 1,
+        "none": 2
+      }
+    },
+    "unread": {
+      "messages": {
+        "assigned": 1,
+        "verified": 0,
+        "read": 0,
+        "split": 0,
+        "allIntact": 0,
+        "allInUnion": 0,
+        "lostAtLeastOne": 0,
+        "gainedAtLeastOne": 0,
+        "allInOneGroup": 0,
+        "noCommonGroupForSomeEdge": 0,
+        "separatedIntact": 0,
+        "verifiedSeparated": 0,
+        "separatedVerifiedAllEndpointsInUnion": 0
+      },
+      "phases": {
+        "reading": 1
+      },
+      "nameOrder": {
+        "unavailable": 1
+      },
+      "parts": {},
+      "raw": {
+        "exact": 4
+      },
+      "dispositions": {
+        "noReading": 4
+      },
+      "labels": {
+        "assigned": 4,
+        "read": 0,
+        "intact": 0,
+        "inUnion": 0,
+        "lost": 0,
+        "gained": 0,
+        "catalogOnly": 0,
+        "caseAddressOnly": 0,
+        "consistentSourceAndLiteral": 0,
+        "missingAddressExactSpan": 0,
+        "missingAddressExactSpanAfterProjection": 0
+      },
+      "links": {
+        "assigned": 3,
+        "read": 0,
+        "intact": 0,
+        "inUnion": 0,
+        "common": 0,
+        "lostFromUnion": 0,
+        "intactLostCommon": 0,
+        "commonOnlyAfterProjection": 0,
+        "separated": 0,
+        "sourceEarlier": 0,
+        "targetEarlier": 0,
+        "separatedIntact": 0,
+        "verifiedSeparated": 0,
+        "physicalHandlePairs": 0,
+        "physicalDistinct": 0,
+        "commonWithAllSpans": 0,
+        "separatedWithAllSpans": 0
+      },
+      "costs": {
+        "intactAddresses": 0,
+        "sumPartAddresses": 0,
+        "intactExtraByWidth": {},
+        "partsExtraByWidth": {}
+      },
+      "intactRecovery": {
+        "names": {},
+        "graphs": {},
+        "links": {}
+      },
+      "unionRecovery": {
+        "names": {},
+        "graphs": {},
+        "links": {}
+      },
+      "hiddenSpanTypes": {},
+      "hiddenInternalRoles": {}
+    }
+  },
+  "case": {
+    "title": {
+      "messages": {
+        "assigned": 50,
+        "verified": 47,
+        "read": 50,
+        "split": 22,
+        "allIntact": 47,
+        "allInUnion": 46,
+        "lostAtLeastOne": 1,
+        "gainedAtLeastOne": 0,
+        "allInOneGroup": 35,
+        "noCommonGroupForSomeEdge": 4,
+        "separatedIntact": 1,
+        "verifiedSeparated": 0,
+        "separatedVerifiedAllEndpointsInUnion": 0
+      },
+      "phases": {
+        "accepted": 47,
+        "names": 3
+      },
+      "nameOrder": {
+        "assigned": 48,
+        "reordered": 2
+      },
+      "parts": {
+        "1": 28,
+        "2": 14,
+        "3": 5,
+        "4": 2,
+        "6": 1
+      },
+      "raw": {
+        "exact": 200
+      },
+      "dispositions": {
+        "legal": 197,
+        "spanWithoutAddress": 3
+      },
+      "labels": {
+        "assigned": 200,
+        "read": 200,
+        "intact": 197,
+        "inUnion": 196,
+        "lost": 1,
+        "gained": 0,
+        "catalogOnly": 0,
+        "caseAddressOnly": 0,
+        "consistentSourceAndLiteral": 200,
+        "missingAddressExactSpan": 3,
+        "missingAddressExactSpanAfterProjection": 4
+      },
+      "links": {
+        "assigned": 158,
+        "read": 158,
+        "intact": 152,
+        "inUnion": 151,
+        "common": 150,
+        "lostFromUnion": 1,
+        "intactLostCommon": 2,
+        "commonOnlyAfterProjection": 0,
+        "separated": 1,
+        "sourceEarlier": 1,
+        "targetEarlier": 0,
+        "separatedIntact": 1,
+        "verifiedSeparated": 0,
+        "physicalHandlePairs": 147,
+        "physicalDistinct": 147,
+        "commonWithAllSpans": 156,
+        "separatedWithAllSpans": 2
+      },
+      "costs": {
+        "intactAddresses": 2965,
+        "sumPartAddresses": 3155,
+        "intactExtraByWidth": {
+          "2": 308,
+          "3": 439,
+          "4": 477,
+          "5": 428,
+          "6": 347,
+          "7": 271,
+          "8": 212,
+          "9": 159,
+          "10": 112,
+          "11": 76,
+          "12": 56,
+          "13": 44,
+          "14": 35,
+          "15": 25,
+          "16": 18,
+          "17": 11,
+          "18": 5,
+          "19": 2
+        },
+        "partsExtraByWidth": {
+          "2": 312,
+          "3": 425,
+          "4": 456,
+          "5": 404,
+          "6": 323,
+          "7": 249,
+          "8": 193,
+          "9": 142,
+          "10": 98,
+          "11": 65,
+          "12": 48,
+          "13": 39,
+          "14": 31,
+          "15": 22,
+          "16": 16,
+          "17": 10,
+          "18": 5,
+          "19": 2
+        }
+      },
+      "intactRecovery": {
+        "names": {
+          "2": 1,
+          "3": 2
+        },
+        "graphs": {
+          "2": 1,
+          "3": 2
+        },
+        "links": {
+          "2": 2,
+          "3": 4
+        }
+      },
+      "unionRecovery": {
+        "names": {
+          "2": 2,
+          "3": 2
+        },
+        "graphs": {
+          "2": 2,
+          "3": 2
+        },
+        "links": {
+          "2": 2,
+          "3": 4
+        }
+      },
+      "hiddenSpanTypes": {
+        "syntax.nominal/syntax.coordination/syntax.nominal": 1,
+        "syntax.nominal/syntax.clause/syntax.nominal": 1,
+        "syntax.nominal/syntax.clause": 1
+      },
+      "hiddenInternalRoles": {
+        "syntax.coordination.conjunct>syntax.nominal": 1,
+        "syntax.clause.complement>syntax.nominal,syntax.clause.subject>syntax.nominal": 1,
+        "none": 1
+      }
+    },
+    "lower": {
+      "messages": {
+        "assigned": 50,
+        "verified": 44,
+        "read": 49,
+        "split": 21,
+        "allIntact": 44,
+        "allInUnion": 44,
+        "lostAtLeastOne": 0,
+        "gainedAtLeastOne": 0,
+        "allInOneGroup": 33,
+        "noCommonGroupForSomeEdge": 9,
+        "separatedIntact": 4,
+        "verifiedSeparated": 4,
+        "separatedVerifiedAllEndpointsInUnion": 4
+      },
+      "phases": {
+        "accepted": 44,
+        "names": 5,
+        "reading": 1
+      },
+      "nameOrder": {
+        "assigned": 48,
+        "unavailable": 1,
+        "uncertain": 1
+      },
+      "parts": {
+        "1": 28,
+        "2": 11,
+        "3": 7,
+        "4": 3
+      },
+      "raw": {
+        "exact": 200
+      },
+      "dispositions": {
+        "legal": 189,
+        "spanWithoutAddress": 4,
+        "noReading": 4,
+        "substringOnly": 3
+      },
+      "labels": {
+        "assigned": 200,
+        "read": 196,
+        "intact": 189,
+        "inUnion": 189,
+        "lost": 0,
+        "gained": 0,
+        "catalogOnly": 0,
+        "caseAddressOnly": 0,
+        "consistentSourceAndLiteral": 193,
+        "missingAddressExactSpan": 4,
+        "missingAddressExactSpanAfterProjection": 4
+      },
+      "links": {
+        "assigned": 155,
+        "read": 152,
+        "intact": 144,
+        "inUnion": 144,
+        "common": 140,
+        "lostFromUnion": 0,
+        "intactLostCommon": 4,
+        "commonOnlyAfterProjection": 0,
+        "separated": 4,
+        "sourceEarlier": 2,
+        "targetEarlier": 2,
+        "separatedIntact": 4,
+        "verifiedSeparated": 4,
+        "physicalHandlePairs": 132,
+        "physicalDistinct": 132,
+        "commonWithAllSpans": 148,
+        "separatedWithAllSpans": 1
+      },
+      "costs": {
+        "intactAddresses": 2639,
+        "sumPartAddresses": 2809,
+        "intactExtraByWidth": {
+          "2": 330,
+          "3": 430,
+          "4": 462,
+          "5": 412,
+          "6": 335,
+          "7": 258,
+          "8": 194,
+          "9": 141,
+          "10": 94,
+          "11": 62,
+          "12": 43,
+          "13": 29,
+          "14": 19,
+          "15": 12,
+          "16": 6,
+          "17": 2,
+          "18": 1
+        },
+        "partsExtraByWidth": {
+          "2": 323,
+          "3": 407,
+          "4": 429,
+          "5": 373,
+          "6": 299,
+          "7": 223,
+          "8": 164,
+          "9": 113,
+          "10": 72,
+          "11": 45,
+          "12": 30,
+          "13": 19,
+          "14": 13,
+          "15": 8,
+          "16": 4,
+          "17": 2,
+          "18": 1
+        }
+      },
+      "intactRecovery": {
+        "names": {
+          "2": 4
+        },
+        "graphs": {
+          "2": 4
+        },
+        "links": {
+          "2": 5
+        }
+      },
+      "unionRecovery": {
+        "names": {
+          "2": 4
+        },
+        "graphs": {
+          "2": 4
+        },
+        "links": {
+          "2": 8
+        }
+      },
+      "hiddenSpanTypes": {
+        "syntax.nominal/syntax.clause": 3,
+        "syntax.clause/syntax.nominal": 1
+      },
+      "hiddenInternalRoles": {
+        "syntax.clause.complement>syntax.nominal": 1,
+        "none": 2,
+        "syntax.clause.subject>syntax.nominal": 1
+      }
+    }
+  },
+  "voice": {
+    "notation": {
+      "messages": {
+        "assigned": 20,
+        "verified": 18,
+        "read": 20,
+        "split": 2,
+        "allIntact": 18,
+        "allInUnion": 18,
+        "lostAtLeastOne": 0,
+        "gainedAtLeastOne": 0,
+        "allInOneGroup": 18,
+        "noCommonGroupForSomeEdge": 2,
+        "separatedIntact": 0,
+        "verifiedSeparated": 0,
+        "separatedVerifiedAllEndpointsInUnion": 0
+      },
+      "phases": {
+        "accepted": 18,
+        "names": 2
+      },
+      "nameOrder": {
+        "assigned": 19,
+        "uncertain": 1
+      },
+      "parts": {
+        "1": 18,
+        "2": 2
+      },
+      "raw": {
+        "exact": 80
+      },
+      "dispositions": {
+        "legal": 76,
+        "substringOnly": 3,
+        "spanWithoutAddress": 1
+      },
+      "labels": {
+        "assigned": 80,
+        "read": 80,
+        "intact": 76,
+        "inUnion": 76,
+        "lost": 0,
+        "gained": 0,
+        "catalogOnly": 0,
+        "caseAddressOnly": 0,
+        "consistentSourceAndLiteral": 77,
+        "missingAddressExactSpan": 1,
+        "missingAddressExactSpanAfterProjection": 1
+      },
+      "links": {
+        "assigned": 64,
+        "read": 64,
+        "intact": 59,
+        "inUnion": 59,
+        "common": 59,
+        "lostFromUnion": 0,
+        "intactLostCommon": 0,
+        "commonOnlyAfterProjection": 0,
+        "separated": 0,
+        "sourceEarlier": 0,
+        "targetEarlier": 0,
+        "separatedIntact": 0,
+        "verifiedSeparated": 0,
+        "physicalHandlePairs": 57,
+        "physicalDistinct": 57,
+        "commonWithAllSpans": 61,
+        "separatedWithAllSpans": 0
+      },
+      "costs": {
+        "intactAddresses": 548,
+        "sumPartAddresses": 554,
+        "intactExtraByWidth": {
+          "2": 35,
+          "3": 38,
+          "4": 34,
+          "5": 31,
+          "6": 28,
+          "7": 22,
+          "8": 15,
+          "9": 10,
+          "10": 5,
+          "11": 1
+        },
+        "partsExtraByWidth": {
+          "2": 35,
+          "3": 38,
+          "4": 34,
+          "5": 31,
+          "6": 29,
+          "7": 22,
+          "8": 15,
+          "9": 10,
+          "10": 5,
+          "11": 1
+        }
+      },
+      "intactRecovery": {
+        "names": {
+          "3": 1
+        },
+        "graphs": {
+          "3": 1
+        },
+        "links": {
+          "3": 2
+        }
+      },
+      "unionRecovery": {
+        "names": {
+          "3": 1
+        },
+        "graphs": {
+          "3": 1
+        },
+        "links": {
+          "3": 2
+        }
+      },
+      "hiddenSpanTypes": {
+        "syntax.nominal/syntax.clause/syntax.nominal": 1
+      },
+      "hiddenInternalRoles": {
+        "syntax.clause.complement>syntax.nominal,syntax.clause.subject>syntax.nominal": 1
+      }
+    },
+    "list": {
+      "messages": {
+        "assigned": 20,
+        "verified": 18,
+        "read": 20,
+        "split": 13,
+        "allIntact": 18,
+        "allInUnion": 17,
+        "lostAtLeastOne": 1,
+        "gainedAtLeastOne": 0,
+        "allInOneGroup": 6,
+        "noCommonGroupForSomeEdge": 5,
+        "separatedIntact": 2,
+        "verifiedSeparated": 2,
+        "separatedVerifiedAllEndpointsInUnion": 2
+      },
+      "phases": {
+        "accepted": 18,
+        "names": 2
+      },
+      "nameOrder": {
+        "assigned": 20
+      },
+      "parts": {
+        "1": 7,
+        "2": 5,
+        "3": 5,
+        "4": 3
+      },
+      "raw": {
+        "exact": 80
+      },
+      "dispositions": {
+        "legal": 78,
+        "spanWithoutAddress": 2
+      },
+      "labels": {
+        "assigned": 80,
+        "read": 80,
+        "intact": 78,
+        "inUnion": 77,
+        "lost": 1,
+        "gained": 0,
+        "catalogOnly": 0,
+        "caseAddressOnly": 0,
+        "consistentSourceAndLiteral": 80,
+        "missingAddressExactSpan": 2,
+        "missingAddressExactSpanAfterProjection": 3
+      },
+      "links": {
+        "assigned": 59,
+        "read": 59,
+        "intact": 56,
+        "inUnion": 55,
+        "common": 53,
+        "lostFromUnion": 1,
+        "intactLostCommon": 3,
+        "commonOnlyAfterProjection": 0,
+        "separated": 2,
+        "sourceEarlier": 0,
+        "targetEarlier": 2,
+        "separatedIntact": 2,
+        "verifiedSeparated": 2,
+        "physicalHandlePairs": 54,
+        "physicalDistinct": 54,
+        "commonWithAllSpans": 57,
+        "separatedWithAllSpans": 2
+      },
+      "costs": {
+        "intactAddresses": 649,
+        "sumPartAddresses": 713,
+        "intactExtraByWidth": {
+          "2": 126,
+          "3": 184,
+          "4": 178,
+          "5": 141,
+          "6": 97,
+          "7": 59,
+          "8": 40,
+          "9": 26,
+          "10": 14,
+          "11": 6,
+          "12": 2,
+          "13": 1
+        },
+        "partsExtraByWidth": {
+          "2": 129,
+          "3": 169,
+          "4": 160,
+          "5": 120,
+          "6": 78,
+          "7": 46,
+          "8": 32,
+          "9": 21,
+          "10": 11,
+          "11": 4,
+          "12": 1
+        }
+      },
+      "intactRecovery": {
+        "names": {
+          "2": 1,
+          "3": 1
+        },
+        "graphs": {
+          "2": 1,
+          "3": 1
+        },
+        "links": {
+          "2": 1,
+          "3": 2
+        }
+      },
+      "unionRecovery": {
+        "names": {
+          "2": 2,
+          "3": 1
+        },
+        "graphs": {
+          "2": 2,
+          "3": 1
+        },
+        "links": {
+          "2": 2,
+          "3": 2
+        }
+      },
+      "hiddenSpanTypes": {
+        "syntax.nominal/syntax.coordination/syntax.nominal": 1,
+        "syntax.clause/syntax.nominal": 1
+      },
+      "hiddenInternalRoles": {
+        "syntax.coordination.conjunct>syntax.nominal": 1,
+        "none": 1
+      }
+    },
+    "conversation": {
+      "messages": {
+        "assigned": 20,
+        "verified": 20,
+        "read": 20,
+        "split": 11,
+        "allIntact": 20,
+        "allInUnion": 20,
+        "lostAtLeastOne": 0,
+        "gainedAtLeastOne": 0,
+        "allInOneGroup": 13,
+        "noCommonGroupForSomeEdge": 1,
+        "separatedIntact": 1,
+        "verifiedSeparated": 1,
+        "separatedVerifiedAllEndpointsInUnion": 1
+      },
+      "phases": {
+        "accepted": 20
+      },
+      "nameOrder": {
+        "assigned": 20
+      },
+      "parts": {
+        "1": 9,
+        "2": 6,
+        "3": 4,
+        "6": 1
+      },
+      "raw": {
+        "exact": 80
+      },
+      "dispositions": {
+        "legal": 80
+      },
+      "labels": {
+        "assigned": 80,
+        "read": 80,
+        "intact": 80,
+        "inUnion": 80,
+        "lost": 0,
+        "gained": 0,
+        "catalogOnly": 0,
+        "caseAddressOnly": 0,
+        "consistentSourceAndLiteral": 80,
+        "missingAddressExactSpan": 0,
+        "missingAddressExactSpanAfterProjection": 0
+      },
+      "links": {
+        "assigned": 65,
+        "read": 65,
+        "intact": 65,
+        "inUnion": 65,
+        "common": 64,
+        "lostFromUnion": 0,
+        "intactLostCommon": 1,
+        "commonOnlyAfterProjection": 0,
+        "separated": 1,
+        "sourceEarlier": 1,
+        "targetEarlier": 0,
+        "separatedIntact": 1,
+        "verifiedSeparated": 1,
+        "physicalHandlePairs": 65,
+        "physicalDistinct": 65,
+        "commonWithAllSpans": 65,
+        "separatedWithAllSpans": 0
+      },
+      "costs": {
+        "intactAddresses": 1172,
+        "sumPartAddresses": 1297,
+        "intactExtraByWidth": {
+          "2": 225,
+          "3": 303,
+          "4": 343,
+          "5": 307,
+          "6": 245,
+          "7": 186,
+          "8": 139,
+          "9": 103,
+          "10": 73,
+          "11": 54,
+          "12": 40,
+          "13": 27,
+          "14": 20,
+          "15": 14,
+          "16": 10,
+          "17": 6,
+          "18": 3,
+          "19": 1
+        },
+        "partsExtraByWidth": {
+          "2": 220,
+          "3": 288,
+          "4": 320,
+          "5": 281,
+          "6": 217,
+          "7": 159,
+          "8": 114,
+          "9": 80,
+          "10": 56,
+          "11": 40,
+          "12": 30,
+          "13": 21,
+          "14": 16,
+          "15": 11,
+          "16": 8,
+          "17": 5,
+          "18": 3,
+          "19": 1
+        }
+      },
+      "intactRecovery": {
+        "names": {},
+        "graphs": {},
+        "links": {}
+      },
+      "unionRecovery": {
+        "names": {},
+        "graphs": {},
+        "links": {
+          "2": 1
+        }
+      },
+      "hiddenSpanTypes": {},
+      "hiddenInternalRoles": {}
+    },
+    "explicit": {
+      "messages": {
+        "assigned": 20,
+        "verified": 19,
+        "read": 20,
+        "split": 10,
+        "allIntact": 19,
+        "allInUnion": 19,
+        "lostAtLeastOne": 0,
+        "gainedAtLeastOne": 0,
+        "allInOneGroup": 18,
+        "noCommonGroupForSomeEdge": 1,
+        "separatedIntact": 0,
+        "verifiedSeparated": 0,
+        "separatedVerifiedAllEndpointsInUnion": 0
+      },
+      "phases": {
+        "accepted": 19,
+        "names": 1
+      },
+      "nameOrder": {
+        "assigned": 20
+      },
+      "parts": {
+        "1": 10,
+        "2": 7,
+        "3": 2,
+        "4": 1
+      },
+      "raw": {
+        "exact": 80
+      },
+      "dispositions": {
+        "legal": 79,
+        "spanWithoutAddress": 1
+      },
+      "labels": {
+        "assigned": 80,
+        "read": 80,
+        "intact": 79,
+        "inUnion": 79,
+        "lost": 0,
+        "gained": 0,
+        "catalogOnly": 0,
+        "caseAddressOnly": 0,
+        "consistentSourceAndLiteral": 80,
+        "missingAddressExactSpan": 1,
+        "missingAddressExactSpanAfterProjection": 1
+      },
+      "links": {
+        "assigned": 60,
+        "read": 60,
+        "intact": 59,
+        "inUnion": 59,
+        "common": 59,
+        "lostFromUnion": 0,
+        "intactLostCommon": 0,
+        "commonOnlyAfterProjection": 0,
+        "separated": 0,
+        "sourceEarlier": 0,
+        "targetEarlier": 0,
+        "separatedIntact": 0,
+        "verifiedSeparated": 0,
+        "physicalHandlePairs": 56,
+        "physicalDistinct": 56,
+        "commonWithAllSpans": 60,
+        "separatedWithAllSpans": 0
+      },
+      "costs": {
+        "intactAddresses": 1958,
+        "sumPartAddresses": 2073,
+        "intactExtraByWidth": {
+          "2": 115,
+          "3": 147,
+          "4": 157,
+          "5": 156,
+          "6": 144,
+          "7": 130,
+          "8": 113,
+          "9": 95,
+          "10": 78,
+          "11": 61,
+          "12": 48,
+          "13": 40,
+          "14": 31,
+          "15": 22,
+          "16": 14,
+          "17": 7,
+          "18": 3,
+          "19": 1
+        },
+        "partsExtraByWidth": {
+          "2": 110,
+          "3": 138,
+          "4": 145,
+          "5": 143,
+          "6": 132,
+          "7": 116,
+          "8": 99,
+          "9": 81,
+          "10": 63,
+          "11": 49,
+          "12": 38,
+          "13": 32,
+          "14": 25,
+          "15": 18,
+          "16": 12,
+          "17": 7,
+          "18": 3,
+          "19": 1
+        }
+      },
+      "intactRecovery": {
+        "names": {
+          "2": 1
+        },
+        "graphs": {
+          "2": 1
+        },
+        "links": {
+          "2": 1
+        }
+      },
+      "unionRecovery": {
+        "names": {
+          "2": 1
+        },
+        "graphs": {
+          "2": 1
+        },
+        "links": {
+          "2": 1
+        }
+      },
+      "hiddenSpanTypes": {
+        "syntax.nominal/syntax.clause": 1
+      },
+      "hiddenInternalRoles": {
+        "syntax.clause.complement>syntax.nominal": 1
+      }
+    },
+    "workflow": {
+      "messages": {
+        "assigned": 20,
+        "verified": 16,
+        "read": 19,
+        "split": 7,
+        "allIntact": 16,
+        "allInUnion": 16,
+        "lostAtLeastOne": 0,
+        "gainedAtLeastOne": 0,
+        "allInOneGroup": 13,
+        "noCommonGroupForSomeEdge": 4,
+        "separatedIntact": 2,
+        "verifiedSeparated": 1,
+        "separatedVerifiedAllEndpointsInUnion": 1
+      },
+      "phases": {
+        "accepted": 16,
+        "names": 3,
+        "reading": 1
+      },
+      "nameOrder": {
+        "assigned": 17,
+        "unavailable": 1,
+        "reordered": 2
+      },
+      "parts": {
+        "1": 12,
+        "2": 5,
+        "3": 1,
+        "4": 1
+      },
+      "raw": {
+        "exact": 80
+      },
+      "dispositions": {
+        "legal": 73,
+        "spanWithoutAddress": 3,
+        "noReading": 4
+      },
+      "labels": {
+        "assigned": 80,
+        "read": 76,
+        "intact": 73,
+        "inUnion": 73,
+        "lost": 0,
+        "gained": 0,
+        "catalogOnly": 0,
+        "caseAddressOnly": 0,
+        "consistentSourceAndLiteral": 76,
+        "missingAddressExactSpan": 3,
+        "missingAddressExactSpanAfterProjection": 3
+      },
+      "links": {
+        "assigned": 65,
+        "read": 62,
+        "intact": 57,
+        "inUnion": 57,
+        "common": 55,
+        "lostFromUnion": 0,
+        "intactLostCommon": 2,
+        "commonOnlyAfterProjection": 0,
+        "separated": 2,
+        "sourceEarlier": 2,
+        "targetEarlier": 0,
+        "separatedIntact": 2,
+        "verifiedSeparated": 1,
+        "physicalHandlePairs": 47,
+        "physicalDistinct": 47,
+        "commonWithAllSpans": 61,
+        "separatedWithAllSpans": 1
+      },
+      "costs": {
+        "intactAddresses": 1277,
+        "sumPartAddresses": 1327,
+        "intactExtraByWidth": {
+          "2": 137,
+          "3": 197,
+          "4": 227,
+          "5": 205,
+          "6": 168,
+          "7": 132,
+          "8": 99,
+          "9": 66,
+          "10": 36,
+          "11": 16,
+          "12": 9,
+          "13": 5,
+          "14": 3,
+          "15": 1
+        },
+        "partsExtraByWidth": {
+          "2": 141,
+          "3": 199,
+          "4": 226,
+          "5": 202,
+          "6": 166,
+          "7": 129,
+          "8": 97,
+          "9": 63,
+          "10": 35,
+          "11": 16,
+          "12": 9,
+          "13": 5,
+          "14": 3,
+          "15": 1
+        }
+      },
+      "intactRecovery": {
+        "names": {
+          "2": 3
+        },
+        "graphs": {
+          "2": 3
+        },
+        "links": {
+          "2": 5
+        }
+      },
+      "unionRecovery": {
+        "names": {
+          "2": 3
+        },
+        "graphs": {
+          "2": 3
+        },
+        "links": {
+          "2": 6
+        }
+      },
+      "hiddenSpanTypes": {
+        "syntax.nominal/syntax.clause": 3
+      },
+      "hiddenInternalRoles": {
+        "none": 2,
+        "syntax.clause.subject>syntax.nominal": 1
+      }
+    }
+  },
+  "size": {
+    "2": {
+      "messages": {
+        "assigned": 20,
+        "verified": 19,
+        "read": 20,
+        "split": 4,
+        "allIntact": 19,
+        "allInUnion": 18,
+        "lostAtLeastOne": 1,
+        "gainedAtLeastOne": 0,
+        "allInOneGroup": 18,
+        "noCommonGroupForSomeEdge": 2,
+        "separatedIntact": 0,
+        "verifiedSeparated": 0,
+        "separatedVerifiedAllEndpointsInUnion": 0
+      },
+      "phases": {
+        "accepted": 19,
+        "names": 1
+      },
+      "nameOrder": {
+        "assigned": 19,
+        "reordered": 1
+      },
+      "parts": {
+        "1": 16,
+        "2": 4
+      },
+      "raw": {
+        "exact": 40
+      },
+      "dispositions": {
+        "legal": 39,
+        "spanWithoutAddress": 1
+      },
+      "labels": {
+        "assigned": 40,
+        "read": 40,
+        "intact": 39,
+        "inUnion": 38,
+        "lost": 1,
+        "gained": 0,
+        "catalogOnly": 0,
+        "caseAddressOnly": 0,
+        "consistentSourceAndLiteral": 40,
+        "missingAddressExactSpan": 1,
+        "missingAddressExactSpanAfterProjection": 2
+      },
+      "links": {
+        "assigned": 20,
+        "read": 20,
+        "intact": 19,
+        "inUnion": 18,
+        "common": 18,
+        "lostFromUnion": 1,
+        "intactLostCommon": 1,
+        "commonOnlyAfterProjection": 0,
+        "separated": 0,
+        "sourceEarlier": 0,
+        "targetEarlier": 0,
+        "separatedIntact": 0,
+        "verifiedSeparated": 0,
+        "physicalHandlePairs": 19,
+        "physicalDistinct": 19,
+        "commonWithAllSpans": 19,
+        "separatedWithAllSpans": 1
+      },
+      "costs": {
+        "intactAddresses": 916,
+        "sumPartAddresses": 916,
+        "intactExtraByWidth": {
+          "2": 101,
+          "3": 131,
+          "4": 143,
+          "5": 138,
+          "6": 121,
+          "7": 101,
+          "8": 79,
+          "9": 59,
+          "10": 41,
+          "11": 28,
+          "12": 18,
+          "13": 12,
+          "14": 7,
+          "15": 3,
+          "16": 1
+        },
+        "partsExtraByWidth": {
+          "2": 101,
+          "3": 129,
+          "4": 141,
+          "5": 137,
+          "6": 121,
+          "7": 101,
+          "8": 80,
+          "9": 59,
+          "10": 41,
+          "11": 28,
+          "12": 18,
+          "13": 12,
+          "14": 7,
+          "15": 3,
+          "16": 1
+        }
+      },
+      "intactRecovery": {
+        "names": {
+          "2": 1
+        },
+        "graphs": {
+          "2": 1
+        },
+        "links": {
+          "2": 1
+        }
+      },
+      "unionRecovery": {
+        "names": {
+          "2": 2
+        },
+        "graphs": {
+          "2": 2
+        },
+        "links": {
+          "2": 1
+        }
+      },
+      "hiddenSpanTypes": {
+        "syntax.clause/syntax.nominal": 1
+      },
+      "hiddenInternalRoles": {
+        "none": 1
+      }
+    },
+    "3": {
+      "messages": {
+        "assigned": 20,
+        "verified": 19,
+        "read": 20,
+        "split": 10,
+        "allIntact": 19,
+        "allInUnion": 19,
+        "lostAtLeastOne": 0,
+        "gainedAtLeastOne": 0,
+        "allInOneGroup": 16,
+        "noCommonGroupForSomeEdge": 2,
+        "separatedIntact": 1,
+        "verifiedSeparated": 1,
+        "separatedVerifiedAllEndpointsInUnion": 1
+      },
+      "phases": {
+        "accepted": 19,
+        "names": 1
+      },
+      "nameOrder": {
+        "assigned": 20
+      },
+      "parts": {
+        "1": 10,
+        "2": 6,
+        "3": 3,
+        "4": 1
+      },
+      "raw": {
+        "exact": 60
+      },
+      "dispositions": {
+        "legal": 59,
+        "spanWithoutAddress": 1
+      },
+      "labels": {
+        "assigned": 60,
+        "read": 60,
+        "intact": 59,
+        "inUnion": 59,
+        "lost": 0,
+        "gained": 0,
+        "catalogOnly": 0,
+        "caseAddressOnly": 0,
+        "consistentSourceAndLiteral": 60,
+        "missingAddressExactSpan": 1,
+        "missingAddressExactSpanAfterProjection": 1
+      },
+      "links": {
+        "assigned": 45,
+        "read": 45,
+        "intact": 43,
+        "inUnion": 43,
+        "common": 42,
+        "lostFromUnion": 0,
+        "intactLostCommon": 1,
+        "commonOnlyAfterProjection": 0,
+        "separated": 1,
+        "sourceEarlier": 0,
+        "targetEarlier": 1,
+        "separatedIntact": 1,
+        "verifiedSeparated": 1,
+        "physicalHandlePairs": 43,
+        "physicalDistinct": 43,
+        "commonWithAllSpans": 45,
+        "separatedWithAllSpans": 0
+      },
+      "costs": {
+        "intactAddresses": 929,
+        "sumPartAddresses": 1056,
+        "intactExtraByWidth": {
+          "2": 123,
+          "3": 173,
+          "4": 198,
+          "5": 188,
+          "6": 162,
+          "7": 133,
+          "8": 102,
+          "9": 75,
+          "10": 52,
+          "11": 38,
+          "12": 31,
+          "13": 26,
+          "14": 21,
+          "15": 16,
+          "16": 11,
+          "17": 6,
+          "18": 3,
+          "19": 1
+        },
+        "partsExtraByWidth": {
+          "2": 123,
+          "3": 166,
+          "4": 185,
+          "5": 171,
+          "6": 144,
+          "7": 114,
+          "8": 85,
+          "9": 57,
+          "10": 37,
+          "11": 25,
+          "12": 21,
+          "13": 18,
+          "14": 15,
+          "15": 12,
+          "16": 9,
+          "17": 6,
+          "18": 3,
+          "19": 1
+        }
+      },
+      "intactRecovery": {
+        "names": {
+          "3": 1
+        },
+        "graphs": {
+          "3": 1
+        },
+        "links": {
+          "3": 2
+        }
+      },
+      "unionRecovery": {
+        "names": {
+          "3": 1
+        },
+        "graphs": {
+          "3": 1
+        },
+        "links": {
+          "2": 1,
+          "3": 2
+        }
+      },
+      "hiddenSpanTypes": {
+        "syntax.nominal/syntax.clause/syntax.nominal": 1
+      },
+      "hiddenInternalRoles": {
+        "syntax.clause.complement>syntax.nominal,syntax.clause.subject>syntax.nominal": 1
+      }
+    },
+    "4": {
+      "messages": {
+        "assigned": 20,
+        "verified": 18,
+        "read": 19,
+        "split": 9,
+        "allIntact": 18,
+        "allInUnion": 18,
+        "lostAtLeastOne": 0,
+        "gainedAtLeastOne": 0,
+        "allInOneGroup": 13,
+        "noCommonGroupForSomeEdge": 2,
+        "separatedIntact": 1,
+        "verifiedSeparated": 1,
+        "separatedVerifiedAllEndpointsInUnion": 1
+      },
+      "phases": {
+        "accepted": 18,
+        "names": 1,
+        "reading": 1
+      },
+      "nameOrder": {
+        "assigned": 19,
+        "unavailable": 1
+      },
+      "parts": {
+        "1": 10,
+        "2": 6,
+        "3": 3
+      },
+      "raw": {
+        "exact": 80
+      },
+      "dispositions": {
+        "legal": 75,
+        "spanWithoutAddress": 1,
+        "noReading": 4
+      },
+      "labels": {
+        "assigned": 80,
+        "read": 76,
+        "intact": 75,
+        "inUnion": 75,
+        "lost": 0,
+        "gained": 0,
+        "catalogOnly": 0,
+        "caseAddressOnly": 0,
+        "consistentSourceAndLiteral": 76,
+        "missingAddressExactSpan": 1,
+        "missingAddressExactSpanAfterProjection": 1
+      },
+      "links": {
+        "assigned": 62,
+        "read": 59,
+        "intact": 57,
+        "inUnion": 57,
+        "common": 56,
+        "lostFromUnion": 0,
+        "intactLostCommon": 1,
+        "commonOnlyAfterProjection": 0,
+        "separated": 1,
+        "sourceEarlier": 1,
+        "targetEarlier": 0,
+        "separatedIntact": 1,
+        "verifiedSeparated": 1,
+        "physicalHandlePairs": 55,
+        "physicalDistinct": 55,
+        "commonWithAllSpans": 59,
+        "separatedWithAllSpans": 0
+      },
+      "costs": {
+        "intactAddresses": 1066,
+        "sumPartAddresses": 1129,
+        "intactExtraByWidth": {
+          "2": 130,
+          "3": 164,
+          "4": 169,
+          "5": 142,
+          "6": 111,
+          "7": 86,
+          "8": 71,
+          "9": 54,
+          "10": 36,
+          "11": 24,
+          "12": 20,
+          "13": 16,
+          "14": 12,
+          "15": 9,
+          "16": 6,
+          "17": 4,
+          "18": 2,
+          "19": 1
+        },
+        "partsExtraByWidth": {
+          "2": 131,
+          "3": 161,
+          "4": 164,
+          "5": 136,
+          "6": 106,
+          "7": 84,
+          "8": 69,
+          "9": 53,
+          "10": 35,
+          "11": 23,
+          "12": 19,
+          "13": 15,
+          "14": 12,
+          "15": 9,
+          "16": 6,
+          "17": 4,
+          "18": 2,
+          "19": 1
+        }
+      },
+      "intactRecovery": {
+        "names": {
+          "3": 1
+        },
+        "graphs": {
+          "3": 1
+        },
+        "links": {
+          "3": 2
+        }
+      },
+      "unionRecovery": {
+        "names": {
+          "3": 1
+        },
+        "graphs": {
+          "3": 1
+        },
+        "links": {
+          "2": 1,
+          "3": 2
+        }
+      },
+      "hiddenSpanTypes": {
+        "syntax.nominal/syntax.coordination/syntax.nominal": 1
+      },
+      "hiddenInternalRoles": {
+        "syntax.coordination.conjunct>syntax.nominal": 1
+      }
+    },
+    "5": {
+      "messages": {
+        "assigned": 20,
+        "verified": 17,
+        "read": 20,
+        "split": 10,
+        "allIntact": 17,
+        "allInUnion": 17,
+        "lostAtLeastOne": 0,
+        "gainedAtLeastOne": 0,
+        "allInOneGroup": 11,
+        "noCommonGroupForSomeEdge": 3,
+        "separatedIntact": 1,
+        "verifiedSeparated": 0,
+        "separatedVerifiedAllEndpointsInUnion": 0
+      },
+      "phases": {
+        "accepted": 17,
+        "names": 3
+      },
+      "nameOrder": {
+        "assigned": 20
+      },
+      "parts": {
+        "1": 10,
+        "2": 5,
+        "3": 4,
+        "4": 1
+      },
+      "raw": {
+        "exact": 100
+      },
+      "dispositions": {
+        "legal": 97,
+        "spanWithoutAddress": 3
+      },
+      "labels": {
+        "assigned": 100,
+        "read": 100,
+        "intact": 97,
+        "inUnion": 97,
+        "lost": 0,
+        "gained": 0,
+        "catalogOnly": 0,
+        "caseAddressOnly": 0,
+        "consistentSourceAndLiteral": 100,
+        "missingAddressExactSpan": 3,
+        "missingAddressExactSpanAfterProjection": 3
+      },
+      "links": {
+        "assigned": 83,
+        "read": 83,
+        "intact": 79,
+        "inUnion": 79,
+        "common": 78,
+        "lostFromUnion": 0,
+        "intactLostCommon": 1,
+        "commonOnlyAfterProjection": 0,
+        "separated": 1,
+        "sourceEarlier": 1,
+        "targetEarlier": 0,
+        "separatedIntact": 1,
+        "verifiedSeparated": 0,
+        "physicalHandlePairs": 70,
+        "physicalDistinct": 70,
+        "commonWithAllSpans": 82,
+        "separatedWithAllSpans": 1
+      },
+      "costs": {
+        "intactAddresses": 1209,
+        "sumPartAddresses": 1272,
+        "intactExtraByWidth": {
+          "2": 141,
+          "3": 191,
+          "4": 199,
+          "5": 167,
+          "6": 128,
+          "7": 94,
+          "8": 66,
+          "9": 51,
+          "10": 37,
+          "11": 21,
+          "12": 13,
+          "13": 7,
+          "14": 4,
+          "15": 2,
+          "16": 1
+        },
+        "partsExtraByWidth": {
+          "2": 139,
+          "3": 178,
+          "4": 180,
+          "5": 145,
+          "6": 104,
+          "7": 73,
+          "8": 48,
+          "9": 36,
+          "10": 25,
+          "11": 14,
+          "12": 9,
+          "13": 6,
+          "14": 4,
+          "15": 2,
+          "16": 1
+        }
+      },
+      "intactRecovery": {
+        "names": {
+          "2": 3
+        },
+        "graphs": {
+          "2": 3
+        },
+        "links": {
+          "2": 4
+        }
+      },
+      "unionRecovery": {
+        "names": {
+          "2": 3
+        },
+        "graphs": {
+          "2": 3
+        },
+        "links": {
+          "2": 4
+        }
+      },
+      "hiddenSpanTypes": {
+        "syntax.nominal/syntax.clause": 3
+      },
+      "hiddenInternalRoles": {
+        "syntax.clause.complement>syntax.nominal": 1,
+        "syntax.clause.subject>syntax.nominal": 1,
+        "none": 1
+      }
+    },
+    "6": {
+      "messages": {
+        "assigned": 20,
+        "verified": 18,
+        "read": 20,
+        "split": 10,
+        "allIntact": 18,
+        "allInUnion": 18,
+        "lostAtLeastOne": 0,
+        "gainedAtLeastOne": 0,
+        "allInOneGroup": 10,
+        "noCommonGroupForSomeEdge": 4,
+        "separatedIntact": 2,
+        "verifiedSeparated": 2,
+        "separatedVerifiedAllEndpointsInUnion": 2
+      },
+      "phases": {
+        "accepted": 18,
+        "names": 2
+      },
+      "nameOrder": {
+        "assigned": 18,
+        "uncertain": 1,
+        "reordered": 1
+      },
+      "parts": {
+        "1": 10,
+        "2": 4,
+        "3": 2,
+        "4": 3,
+        "6": 1
+      },
+      "raw": {
+        "exact": 120
+      },
+      "dispositions": {
+        "legal": 116,
+        "spanWithoutAddress": 1,
+        "substringOnly": 3
+      },
+      "labels": {
+        "assigned": 120,
+        "read": 120,
+        "intact": 116,
+        "inUnion": 116,
+        "lost": 0,
+        "gained": 0,
+        "catalogOnly": 0,
+        "caseAddressOnly": 0,
+        "consistentSourceAndLiteral": 117,
+        "missingAddressExactSpan": 1,
+        "missingAddressExactSpanAfterProjection": 1
+      },
+      "links": {
+        "assigned": 103,
+        "read": 103,
+        "intact": 98,
+        "inUnion": 98,
+        "common": 96,
+        "lostFromUnion": 0,
+        "intactLostCommon": 2,
+        "commonOnlyAfterProjection": 0,
+        "separated": 2,
+        "sourceEarlier": 1,
+        "targetEarlier": 1,
+        "separatedIntact": 2,
+        "verifiedSeparated": 2,
+        "physicalHandlePairs": 92,
+        "physicalDistinct": 92,
+        "commonWithAllSpans": 99,
+        "separatedWithAllSpans": 1
+      },
+      "costs": {
+        "intactAddresses": 1484,
+        "sumPartAddresses": 1591,
+        "intactExtraByWidth": {
+          "2": 143,
+          "3": 210,
+          "4": 230,
+          "5": 205,
+          "6": 160,
+          "7": 115,
+          "8": 88,
+          "9": 61,
+          "10": 40,
+          "11": 27,
+          "12": 17,
+          "13": 12,
+          "14": 10,
+          "15": 7,
+          "16": 5,
+          "17": 3,
+          "18": 1
+        },
+        "partsExtraByWidth": {
+          "2": 141,
+          "3": 198,
+          "4": 215,
+          "5": 188,
+          "6": 147,
+          "7": 100,
+          "8": 75,
+          "9": 50,
+          "10": 32,
+          "11": 20,
+          "12": 11,
+          "13": 7,
+          "14": 6,
+          "15": 4,
+          "16": 3,
+          "17": 2,
+          "18": 1
+        }
+      },
+      "intactRecovery": {
+        "names": {
+          "2": 1
+        },
+        "graphs": {
+          "2": 1
+        },
+        "links": {
+          "2": 2
+        }
+      },
+      "unionRecovery": {
+        "names": {
+          "2": 1
+        },
+        "graphs": {
+          "2": 1
+        },
+        "links": {
+          "2": 3
+        }
+      },
+      "hiddenSpanTypes": {
+        "syntax.nominal/syntax.clause": 1
+      },
+      "hiddenInternalRoles": {
+        "none": 1
+      }
+    }
+  },
+  "graph": {
+    "chain": {
+      "messages": {
+        "assigned": 31,
+        "verified": 29,
+        "read": 31,
+        "split": 11,
+        "allIntact": 29,
+        "allInUnion": 28,
+        "lostAtLeastOne": 1,
+        "gainedAtLeastOne": 0,
+        "allInOneGroup": 22,
+        "noCommonGroupForSomeEdge": 5,
+        "separatedIntact": 2,
+        "verifiedSeparated": 2,
+        "separatedVerifiedAllEndpointsInUnion": 2
+      },
+      "phases": {
+        "accepted": 29,
+        "names": 2
+      },
+      "nameOrder": {
+        "assigned": 30,
+        "reordered": 1
+      },
+      "parts": {
+        "1": 20,
+        "2": 6,
+        "3": 4,
+        "4": 1
+      },
+      "raw": {
+        "exact": 85
+      },
+      "dispositions": {
+        "legal": 83,
+        "spanWithoutAddress": 2
+      },
+      "labels": {
+        "assigned": 85,
+        "read": 85,
+        "intact": 83,
+        "inUnion": 82,
+        "lost": 1,
+        "gained": 0,
+        "catalogOnly": 0,
+        "caseAddressOnly": 0,
+        "consistentSourceAndLiteral": 85,
+        "missingAddressExactSpan": 2,
+        "missingAddressExactSpanAfterProjection": 3
+      },
+      "links": {
+        "assigned": 54,
+        "read": 54,
+        "intact": 52,
+        "inUnion": 51,
+        "common": 49,
+        "lostFromUnion": 1,
+        "intactLostCommon": 3,
+        "commonOnlyAfterProjection": 0,
+        "separated": 2,
+        "sourceEarlier": 1,
+        "targetEarlier": 1,
+        "separatedIntact": 2,
+        "verifiedSeparated": 2,
+        "physicalHandlePairs": 49,
+        "physicalDistinct": 49,
+        "commonWithAllSpans": 53,
+        "separatedWithAllSpans": 1
+      },
+      "costs": {
+        "intactAddresses": 1566,
+        "sumPartAddresses": 1619,
+        "intactExtraByWidth": {
+          "2": 174,
+          "3": 233,
+          "4": 248,
+          "5": 224,
+          "6": 183,
+          "7": 144,
+          "8": 110,
+          "9": 80,
+          "10": 54,
+          "11": 36,
+          "12": 25,
+          "13": 19,
+          "14": 13,
+          "15": 7,
+          "16": 4,
+          "17": 2,
+          "18": 1
+        },
+        "partsExtraByWidth": {
+          "2": 179,
+          "3": 226,
+          "4": 241,
+          "5": 218,
+          "6": 178,
+          "7": 141,
+          "8": 110,
+          "9": 79,
+          "10": 54,
+          "11": 36,
+          "12": 25,
+          "13": 19,
+          "14": 13,
+          "15": 7,
+          "16": 4,
+          "17": 2,
+          "18": 1
+        }
+      },
+      "intactRecovery": {
+        "names": {
+          "2": 2
+        },
+        "graphs": {
+          "2": 2
+        },
+        "links": {
+          "2": 2
+        }
+      },
+      "unionRecovery": {
+        "names": {
+          "2": 3
+        },
+        "graphs": {
+          "2": 3
+        },
+        "links": {
+          "2": 4
+        }
+      },
+      "hiddenSpanTypes": {
+        "syntax.nominal/syntax.clause": 1,
+        "syntax.clause/syntax.nominal": 1
+      },
+      "hiddenInternalRoles": {
+        "syntax.clause.complement>syntax.nominal": 1,
+        "none": 1
+      }
+    },
+    "merge": {
+      "messages": {
+        "assigned": 7,
+        "verified": 6,
+        "read": 6,
+        "split": 4,
+        "allIntact": 6,
+        "allInUnion": 6,
+        "lostAtLeastOne": 0,
+        "gainedAtLeastOne": 0,
+        "allInOneGroup": 3,
+        "noCommonGroupForSomeEdge": 1,
+        "separatedIntact": 1,
+        "verifiedSeparated": 1,
+        "separatedVerifiedAllEndpointsInUnion": 1
+      },
+      "phases": {
+        "accepted": 6,
+        "reading": 1
+      },
+      "nameOrder": {
+        "assigned": 6,
+        "unavailable": 1
+      },
+      "parts": {
+        "1": 2,
+        "2": 2,
+        "3": 1,
+        "4": 1
+      },
+      "raw": {
+        "exact": 34
+      },
+      "dispositions": {
+        "legal": 30,
+        "noReading": 4
+      },
+      "labels": {
+        "assigned": 34,
+        "read": 30,
+        "intact": 30,
+        "inUnion": 30,
+        "lost": 0,
+        "gained": 0,
+        "catalogOnly": 0,
+        "caseAddressOnly": 0,
+        "consistentSourceAndLiteral": 30,
+        "missingAddressExactSpan": 0,
+        "missingAddressExactSpanAfterProjection": 0
+      },
+      "links": {
+        "assigned": 27,
+        "read": 24,
+        "intact": 24,
+        "inUnion": 24,
+        "common": 23,
+        "lostFromUnion": 0,
+        "intactLostCommon": 1,
+        "commonOnlyAfterProjection": 0,
+        "separated": 1,
+        "sourceEarlier": 0,
+        "targetEarlier": 1,
+        "separatedIntact": 1,
+        "verifiedSeparated": 1,
+        "physicalHandlePairs": 24,
+        "physicalDistinct": 24,
+        "commonWithAllSpans": 23,
+        "separatedWithAllSpans": 1
+      },
+      "costs": {
+        "intactAddresses": 536,
+        "sumPartAddresses": 563,
+        "intactExtraByWidth": {
+          "2": 53,
+          "3": 69,
+          "4": 78,
+          "5": 73,
+          "6": 62,
+          "7": 52,
+          "8": 42,
+          "9": 33,
+          "10": 23,
+          "11": 13,
+          "12": 7,
+          "13": 3,
+          "14": 2,
+          "15": 1
+        },
+        "partsExtraByWidth": {
+          "2": 50,
+          "3": 62,
+          "4": 67,
+          "5": 60,
+          "6": 50,
+          "7": 40,
+          "8": 33,
+          "9": 27,
+          "10": 18,
+          "11": 10,
+          "12": 5,
+          "13": 3,
+          "14": 2,
+          "15": 1
+        }
+      },
+      "intactRecovery": {
+        "names": {},
+        "graphs": {},
+        "links": {}
+      },
+      "unionRecovery": {
+        "names": {},
+        "graphs": {},
+        "links": {}
+      },
+      "hiddenSpanTypes": {},
+      "hiddenInternalRoles": {}
+    },
+    "feedback": {
+      "messages": {
+        "assigned": 4,
+        "verified": 4,
+        "read": 4,
+        "split": 2,
+        "allIntact": 4,
+        "allInUnion": 4,
+        "lostAtLeastOne": 0,
+        "gainedAtLeastOne": 0,
+        "allInOneGroup": 2,
+        "noCommonGroupForSomeEdge": 0,
+        "separatedIntact": 0,
+        "verifiedSeparated": 0,
+        "separatedVerifiedAllEndpointsInUnion": 0
+      },
+      "phases": {
+        "accepted": 4
+      },
+      "nameOrder": {
+        "assigned": 4
+      },
+      "parts": {
+        "1": 2,
+        "2": 1,
+        "6": 1
+      },
+      "raw": {
+        "exact": 22
+      },
+      "dispositions": {
+        "legal": 22
+      },
+      "labels": {
+        "assigned": 22,
+        "read": 22,
+        "intact": 22,
+        "inUnion": 22,
+        "lost": 0,
+        "gained": 0,
+        "catalogOnly": 0,
+        "caseAddressOnly": 0,
+        "consistentSourceAndLiteral": 22,
+        "missingAddressExactSpan": 0,
+        "missingAddressExactSpanAfterProjection": 0
+      },
+      "links": {
+        "assigned": 22,
+        "read": 22,
+        "intact": 22,
+        "inUnion": 22,
+        "common": 22,
+        "lostFromUnion": 0,
+        "intactLostCommon": 0,
+        "commonOnlyAfterProjection": 0,
+        "separated": 0,
+        "sourceEarlier": 0,
+        "targetEarlier": 0,
+        "separatedIntact": 0,
+        "verifiedSeparated": 0,
+        "physicalHandlePairs": 22,
+        "physicalDistinct": 22,
+        "commonWithAllSpans": 22,
+        "separatedWithAllSpans": 0
+      },
+      "costs": {
+        "intactAddresses": 202,
+        "sumPartAddresses": 240,
+        "intactExtraByWidth": {
+          "2": 39,
+          "3": 52,
+          "4": 59,
+          "5": 52,
+          "6": 39,
+          "7": 28,
+          "8": 19,
+          "9": 14,
+          "10": 10,
+          "11": 7,
+          "12": 6,
+          "13": 5,
+          "14": 4,
+          "15": 3,
+          "16": 2,
+          "17": 1
+        },
+        "partsExtraByWidth": {
+          "2": 37,
+          "3": 48,
+          "4": 52,
+          "5": 44,
+          "6": 30,
+          "7": 18,
+          "8": 10,
+          "9": 6,
+          "10": 2
+        }
+      },
+      "intactRecovery": {
+        "names": {},
+        "graphs": {},
+        "links": {}
+      },
+      "unionRecovery": {
+        "names": {},
+        "graphs": {},
+        "links": {}
+      },
+      "hiddenSpanTypes": {},
+      "hiddenInternalRoles": {}
+    },
+    "split": {
+      "messages": {
+        "assigned": 7,
+        "verified": 7,
+        "read": 7,
+        "split": 5,
+        "allIntact": 7,
+        "allInUnion": 7,
+        "lostAtLeastOne": 0,
+        "gainedAtLeastOne": 0,
+        "allInOneGroup": 3,
+        "noCommonGroupForSomeEdge": 0,
+        "separatedIntact": 0,
+        "verifiedSeparated": 0,
+        "separatedVerifiedAllEndpointsInUnion": 0
+      },
+      "phases": {
+        "accepted": 7
+      },
+      "nameOrder": {
+        "assigned": 7
+      },
+      "parts": {
+        "1": 2,
+        "2": 2,
+        "3": 3
+      },
+      "raw": {
+        "exact": 34
+      },
+      "dispositions": {
+        "legal": 34
+      },
+      "labels": {
+        "assigned": 34,
+        "read": 34,
+        "intact": 34,
+        "inUnion": 34,
+        "lost": 0,
+        "gained": 0,
+        "catalogOnly": 0,
+        "caseAddressOnly": 0,
+        "consistentSourceAndLiteral": 34,
+        "missingAddressExactSpan": 0,
+        "missingAddressExactSpanAfterProjection": 0
+      },
+      "links": {
+        "assigned": 27,
+        "read": 27,
+        "intact": 27,
+        "inUnion": 27,
+        "common": 27,
+        "lostFromUnion": 0,
+        "intactLostCommon": 0,
+        "commonOnlyAfterProjection": 0,
+        "separated": 0,
+        "sourceEarlier": 0,
+        "targetEarlier": 0,
+        "separatedIntact": 0,
+        "verifiedSeparated": 0,
+        "physicalHandlePairs": 27,
+        "physicalDistinct": 27,
+        "commonWithAllSpans": 27,
+        "separatedWithAllSpans": 0
+      },
+      "costs": {
+        "intactAddresses": 254,
+        "sumPartAddresses": 281,
+        "intactExtraByWidth": {
+          "2": 43,
+          "3": 56,
+          "4": 58,
+          "5": 50,
+          "6": 40,
+          "7": 29,
+          "8": 21,
+          "9": 15,
+          "10": 9,
+          "11": 6,
+          "12": 3,
+          "13": 1
+        },
+        "partsExtraByWidth": {
+          "2": 42,
+          "3": 51,
+          "4": 51,
+          "5": 41,
+          "6": 32,
+          "7": 22,
+          "8": 15,
+          "9": 10,
+          "10": 6,
+          "11": 4,
+          "12": 2
+        }
+      },
+      "intactRecovery": {
+        "names": {},
+        "graphs": {},
+        "links": {}
+      },
+      "unionRecovery": {
+        "names": {},
+        "graphs": {},
+        "links": {}
+      },
+      "hiddenSpanTypes": {},
+      "hiddenInternalRoles": {}
+    },
+    "fork": {
+      "messages": {
+        "assigned": 11,
+        "verified": 10,
+        "read": 11,
+        "split": 4,
+        "allIntact": 10,
+        "allInUnion": 10,
+        "lostAtLeastOne": 0,
+        "gainedAtLeastOne": 0,
+        "allInOneGroup": 10,
+        "noCommonGroupForSomeEdge": 1,
+        "separatedIntact": 0,
+        "verifiedSeparated": 0,
+        "separatedVerifiedAllEndpointsInUnion": 0
+      },
+      "phases": {
+        "accepted": 10,
+        "names": 1
+      },
+      "nameOrder": {
+        "assigned": 11
+      },
+      "parts": {
+        "1": 7,
+        "2": 3,
+        "4": 1
+      },
+      "raw": {
+        "exact": 45
+      },
+      "dispositions": {
+        "legal": 44,
+        "spanWithoutAddress": 1
+      },
+      "labels": {
+        "assigned": 45,
+        "read": 45,
+        "intact": 44,
+        "inUnion": 44,
+        "lost": 0,
+        "gained": 0,
+        "catalogOnly": 0,
+        "caseAddressOnly": 0,
+        "consistentSourceAndLiteral": 45,
+        "missingAddressExactSpan": 1,
+        "missingAddressExactSpanAfterProjection": 1
+      },
+      "links": {
+        "assigned": 34,
+        "read": 34,
+        "intact": 32,
+        "inUnion": 32,
+        "common": 32,
+        "lostFromUnion": 0,
+        "intactLostCommon": 0,
+        "commonOnlyAfterProjection": 0,
+        "separated": 0,
+        "sourceEarlier": 0,
+        "targetEarlier": 0,
+        "separatedIntact": 0,
+        "verifiedSeparated": 0,
+        "physicalHandlePairs": 32,
+        "physicalDistinct": 32,
+        "commonWithAllSpans": 34,
+        "separatedWithAllSpans": 0
+      },
+      "costs": {
+        "intactAddresses": 748,
+        "sumPartAddresses": 790,
+        "intactExtraByWidth": {
+          "2": 68,
+          "3": 86,
+          "4": 88,
+          "5": 81,
+          "6": 73,
+          "7": 64,
+          "8": 56,
+          "9": 45,
+          "10": 35,
+          "11": 28,
+          "12": 22,
+          "13": 18,
+          "14": 15,
+          "15": 12,
+          "16": 9,
+          "17": 6,
+          "18": 4,
+          "19": 2
+        },
+        "partsExtraByWidth": {
+          "2": 67,
+          "3": 83,
+          "4": 83,
+          "5": 75,
+          "6": 67,
+          "7": 57,
+          "8": 50,
+          "9": 37,
+          "10": 28,
+          "11": 22,
+          "12": 17,
+          "13": 14,
+          "14": 12,
+          "15": 10,
+          "16": 8,
+          "17": 6,
+          "18": 4,
+          "19": 2
+        }
+      },
+      "intactRecovery": {
+        "names": {
+          "3": 1
+        },
+        "graphs": {
+          "3": 1
+        },
+        "links": {
+          "3": 2
+        }
+      },
+      "unionRecovery": {
+        "names": {
+          "3": 1
+        },
+        "graphs": {
+          "3": 1
+        },
+        "links": {
+          "3": 2
+        }
+      },
+      "hiddenSpanTypes": {
+        "syntax.nominal/syntax.clause/syntax.nominal": 1
+      },
+      "hiddenInternalRoles": {
+        "syntax.clause.complement>syntax.nominal,syntax.clause.subject>syntax.nominal": 1
+      }
+    },
+    "independent": {
+      "messages": {
+        "assigned": 7,
+        "verified": 7,
+        "read": 7,
+        "split": 4,
+        "allIntact": 7,
+        "allInUnion": 7,
+        "lostAtLeastOne": 0,
+        "gainedAtLeastOne": 0,
+        "allInOneGroup": 4,
+        "noCommonGroupForSomeEdge": 0,
+        "separatedIntact": 0,
+        "verifiedSeparated": 0,
+        "separatedVerifiedAllEndpointsInUnion": 0
+      },
+      "phases": {
+        "accepted": 7
+      },
+      "nameOrder": {
+        "assigned": 7
+      },
+      "parts": {
+        "1": 3,
+        "2": 2,
+        "3": 1,
+        "4": 1
+      },
+      "raw": {
+        "exact": 34
+      },
+      "dispositions": {
+        "legal": 34
+      },
+      "labels": {
+        "assigned": 34,
+        "read": 34,
+        "intact": 34,
+        "inUnion": 34,
+        "lost": 0,
+        "gained": 0,
+        "catalogOnly": 0,
+        "caseAddressOnly": 0,
+        "consistentSourceAndLiteral": 34,
+        "missingAddressExactSpan": 0,
+        "missingAddressExactSpanAfterProjection": 0
+      },
+      "links": {
+        "assigned": 20,
+        "read": 20,
+        "intact": 20,
+        "inUnion": 20,
+        "common": 20,
+        "lostFromUnion": 0,
+        "intactLostCommon": 0,
+        "commonOnlyAfterProjection": 0,
+        "separated": 0,
+        "sourceEarlier": 0,
+        "targetEarlier": 0,
+        "separatedIntact": 0,
+        "verifiedSeparated": 0,
+        "physicalHandlePairs": 20,
+        "physicalDistinct": 20,
+        "commonWithAllSpans": 20,
+        "separatedWithAllSpans": 0
+      },
+      "costs": {
+        "intactAddresses": 426,
+        "sumPartAddresses": 454,
+        "intactExtraByWidth": {
+          "2": 40,
+          "3": 61,
+          "4": 60,
+          "5": 52,
+          "6": 37,
+          "7": 24,
+          "8": 22,
+          "9": 19,
+          "10": 16,
+          "11": 13,
+          "12": 11,
+          "13": 9,
+          "14": 7,
+          "15": 5,
+          "16": 3,
+          "17": 1
+        },
+        "partsExtraByWidth": {
+          "2": 42,
+          "3": 58,
+          "4": 57,
+          "5": 49,
+          "6": 34,
+          "7": 23,
+          "8": 21,
+          "9": 19,
+          "10": 16,
+          "11": 13,
+          "12": 11,
+          "13": 9,
+          "14": 7,
+          "15": 5,
+          "16": 3,
+          "17": 1
+        }
+      },
+      "intactRecovery": {
+        "names": {},
+        "graphs": {},
+        "links": {}
+      },
+      "unionRecovery": {
+        "names": {},
+        "graphs": {},
+        "links": {}
+      },
+      "hiddenSpanTypes": {},
+      "hiddenInternalRoles": {}
+    },
+    "join": {
+      "messages": {
+        "assigned": 11,
+        "verified": 10,
+        "read": 11,
+        "split": 2,
+        "allIntact": 10,
+        "allInUnion": 10,
+        "lostAtLeastOne": 0,
+        "gainedAtLeastOne": 0,
+        "allInOneGroup": 10,
+        "noCommonGroupForSomeEdge": 1,
+        "separatedIntact": 0,
+        "verifiedSeparated": 0,
+        "separatedVerifiedAllEndpointsInUnion": 0
+      },
+      "phases": {
+        "accepted": 10,
+        "names": 1
+      },
+      "nameOrder": {
+        "assigned": 11
+      },
+      "parts": {
+        "1": 9,
+        "2": 1,
+        "3": 1
+      },
+      "raw": {
+        "exact": 45
+      },
+      "dispositions": {
+        "legal": 44,
+        "spanWithoutAddress": 1
+      },
+      "labels": {
+        "assigned": 45,
+        "read": 45,
+        "intact": 44,
+        "inUnion": 44,
+        "lost": 0,
+        "gained": 0,
+        "catalogOnly": 0,
+        "caseAddressOnly": 0,
+        "consistentSourceAndLiteral": 45,
+        "missingAddressExactSpan": 1,
+        "missingAddressExactSpanAfterProjection": 1
+      },
+      "links": {
+        "assigned": 34,
+        "read": 34,
+        "intact": 33,
+        "inUnion": 33,
+        "common": 33,
+        "lostFromUnion": 0,
+        "intactLostCommon": 0,
+        "commonOnlyAfterProjection": 0,
+        "separated": 0,
+        "sourceEarlier": 0,
+        "targetEarlier": 0,
+        "separatedIntact": 0,
+        "verifiedSeparated": 0,
+        "physicalHandlePairs": 30,
+        "physicalDistinct": 30,
+        "commonWithAllSpans": 34,
+        "separatedWithAllSpans": 0
+      },
+      "costs": {
+        "intactAddresses": 669,
+        "sumPartAddresses": 698,
+        "intactExtraByWidth": {
+          "2": 67,
+          "3": 86,
+          "4": 91,
+          "5": 83,
+          "6": 72,
+          "7": 59,
+          "8": 48,
+          "9": 39,
+          "10": 31,
+          "11": 23,
+          "12": 19,
+          "13": 15,
+          "14": 12,
+          "15": 9,
+          "16": 6,
+          "17": 3,
+          "18": 1
+        },
+        "partsExtraByWidth": {
+          "2": 65,
+          "3": 82,
+          "4": 86,
+          "5": 77,
+          "6": 67,
+          "7": 53,
+          "8": 41,
+          "9": 33,
+          "10": 24,
+          "11": 17,
+          "12": 14,
+          "13": 11,
+          "14": 9,
+          "15": 7,
+          "16": 5,
+          "17": 3,
+          "18": 1
+        }
+      },
+      "intactRecovery": {
+        "names": {
+          "2": 1
+        },
+        "graphs": {
+          "2": 1
+        },
+        "links": {
+          "2": 1
+        }
+      },
+      "unionRecovery": {
+        "names": {
+          "2": 1
+        },
+        "graphs": {
+          "2": 1
+        },
+        "links": {
+          "2": 1
+        }
+      },
+      "hiddenSpanTypes": {
+        "syntax.nominal/syntax.clause": 1
+      },
+      "hiddenInternalRoles": {
+        "syntax.clause.subject>syntax.nominal": 1
+      }
+    },
+    "diamond": {
+      "messages": {
+        "assigned": 5,
+        "verified": 2,
+        "read": 5,
+        "split": 1,
+        "allIntact": 2,
+        "allInUnion": 2,
+        "lostAtLeastOne": 0,
+        "gainedAtLeastOne": 0,
+        "allInOneGroup": 2,
+        "noCommonGroupForSomeEdge": 3,
+        "separatedIntact": 1,
+        "verifiedSeparated": 0,
+        "separatedVerifiedAllEndpointsInUnion": 0
+      },
+      "phases": {
+        "names": 3,
+        "accepted": 2
+      },
+      "nameOrder": {
+        "assigned": 5
+      },
+      "parts": {
+        "1": 4,
+        "2": 1
+      },
+      "raw": {
+        "exact": 23
+      },
+      "dispositions": {
+        "legal": 20,
+        "spanWithoutAddress": 3
+      },
+      "labels": {
+        "assigned": 23,
+        "read": 23,
+        "intact": 20,
+        "inUnion": 20,
+        "lost": 0,
+        "gained": 0,
+        "catalogOnly": 0,
+        "caseAddressOnly": 0,
+        "consistentSourceAndLiteral": 23,
+        "missingAddressExactSpan": 3,
+        "missingAddressExactSpanAfterProjection": 3
+      },
+      "links": {
+        "assigned": 23,
+        "read": 23,
+        "intact": 17,
+        "inUnion": 17,
+        "common": 16,
+        "lostFromUnion": 0,
+        "intactLostCommon": 1,
+        "commonOnlyAfterProjection": 0,
+        "separated": 1,
+        "sourceEarlier": 1,
+        "targetEarlier": 0,
+        "separatedIntact": 1,
+        "verifiedSeparated": 0,
+        "physicalHandlePairs": 8,
+        "physicalDistinct": 8,
+        "commonWithAllSpans": 22,
+        "separatedWithAllSpans": 1
+      },
+      "costs": {
+        "intactAddresses": 266,
+        "sumPartAddresses": 271,
+        "intactExtraByWidth": {
+          "2": 37,
+          "3": 52,
+          "4": 58,
+          "5": 52,
+          "6": 44,
+          "7": 34,
+          "8": 26,
+          "9": 18,
+          "10": 12,
+          "11": 7,
+          "12": 4,
+          "13": 2,
+          "14": 1
+        },
+        "partsExtraByWidth": {
+          "2": 38,
+          "3": 52,
+          "4": 58,
+          "5": 52,
+          "6": 44,
+          "7": 34,
+          "8": 26,
+          "9": 18,
+          "10": 12,
+          "11": 7,
+          "12": 4,
+          "13": 2,
+          "14": 1
+        }
+      },
+      "intactRecovery": {
+        "names": {
+          "2": 2,
+          "3": 1
+        },
+        "graphs": {
+          "2": 2,
+          "3": 1
+        },
+        "links": {
+          "2": 4,
+          "3": 2
+        }
+      },
+      "unionRecovery": {
+        "names": {
+          "2": 2,
+          "3": 1
+        },
+        "graphs": {
+          "2": 2,
+          "3": 1
+        },
+        "links": {
+          "2": 4,
+          "3": 2
+        }
+      },
+      "hiddenSpanTypes": {
+        "syntax.nominal/syntax.clause": 2,
+        "syntax.nominal/syntax.coordination/syntax.nominal": 1
+      },
+      "hiddenInternalRoles": {
+        "none": 2,
+        "syntax.coordination.conjunct>syntax.nominal": 1
+      }
+    },
+    "cycle": {
+      "messages": {
+        "assigned": 11,
+        "verified": 11,
+        "read": 11,
+        "split": 7,
+        "allIntact": 11,
+        "allInUnion": 11,
+        "lostAtLeastOne": 0,
+        "gainedAtLeastOne": 0,
+        "allInOneGroup": 9,
+        "noCommonGroupForSomeEdge": 1,
+        "separatedIntact": 1,
+        "verifiedSeparated": 1,
+        "separatedVerifiedAllEndpointsInUnion": 1
+      },
+      "phases": {
+        "accepted": 11
+      },
+      "nameOrder": {
+        "assigned": 11
+      },
+      "parts": {
+        "1": 4,
+        "2": 5,
+        "3": 1,
+        "4": 1
+      },
+      "raw": {
+        "exact": 45
+      },
+      "dispositions": {
+        "legal": 45
+      },
+      "labels": {
+        "assigned": 45,
+        "read": 45,
+        "intact": 45,
+        "inUnion": 45,
+        "lost": 0,
+        "gained": 0,
+        "catalogOnly": 0,
+        "caseAddressOnly": 0,
+        "consistentSourceAndLiteral": 45,
+        "missingAddressExactSpan": 0,
+        "missingAddressExactSpanAfterProjection": 0
+      },
+      "links": {
+        "assigned": 45,
+        "read": 45,
+        "intact": 45,
+        "inUnion": 45,
+        "common": 44,
+        "lostFromUnion": 0,
+        "intactLostCommon": 1,
+        "commonOnlyAfterProjection": 0,
+        "separated": 1,
+        "sourceEarlier": 1,
+        "targetEarlier": 0,
+        "separatedIntact": 1,
+        "verifiedSeparated": 1,
+        "physicalHandlePairs": 45,
+        "physicalDistinct": 45,
+        "commonWithAllSpans": 45,
+        "separatedWithAllSpans": 0
+      },
+      "costs": {
+        "intactAddresses": 701,
+        "sumPartAddresses": 796,
+        "intactExtraByWidth": {
+          "2": 76,
+          "3": 113,
+          "4": 136,
+          "5": 120,
+          "6": 92,
+          "7": 66,
+          "8": 42,
+          "9": 23,
+          "10": 8,
+          "11": 1
+        },
+        "partsExtraByWidth": {
+          "2": 75,
+          "3": 112,
+          "4": 131,
+          "5": 114,
+          "6": 86,
+          "7": 60,
+          "8": 36,
+          "9": 17,
+          "10": 6
+        }
+      },
+      "intactRecovery": {
+        "names": {},
+        "graphs": {},
+        "links": {}
+      },
+      "unionRecovery": {
+        "names": {},
+        "graphs": {},
+        "links": {
+          "2": 1
+        }
+      },
+      "hiddenSpanTypes": {},
+      "hiddenInternalRoles": {}
+    },
+    "twoSources": {
+      "messages": {
+        "assigned": 4,
+        "verified": 3,
+        "read": 4,
+        "split": 1,
+        "allIntact": 3,
+        "allInUnion": 3,
+        "lostAtLeastOne": 0,
+        "gainedAtLeastOne": 0,
+        "allInOneGroup": 3,
+        "noCommonGroupForSomeEdge": 1,
+        "separatedIntact": 0,
+        "verifiedSeparated": 0,
+        "separatedVerifiedAllEndpointsInUnion": 0
+      },
+      "phases": {
+        "accepted": 3,
+        "names": 1
+      },
+      "nameOrder": {
+        "assigned": 2,
+        "uncertain": 1,
+        "reordered": 1
+      },
+      "parts": {
+        "1": 3,
+        "2": 1
+      },
+      "raw": {
+        "exact": 22
+      },
+      "dispositions": {
+        "legal": 19,
+        "substringOnly": 3
+      },
+      "labels": {
+        "assigned": 22,
+        "read": 22,
+        "intact": 19,
+        "inUnion": 19,
+        "lost": 0,
+        "gained": 0,
+        "catalogOnly": 0,
+        "caseAddressOnly": 0,
+        "consistentSourceAndLiteral": 19,
+        "missingAddressExactSpan": 0,
+        "missingAddressExactSpanAfterProjection": 0
+      },
+      "links": {
+        "assigned": 18,
+        "read": 18,
+        "intact": 15,
+        "inUnion": 15,
+        "common": 15,
+        "lostFromUnion": 0,
+        "intactLostCommon": 0,
+        "commonOnlyAfterProjection": 0,
+        "separated": 0,
+        "sourceEarlier": 0,
+        "targetEarlier": 0,
+        "separatedIntact": 0,
+        "verifiedSeparated": 0,
+        "physicalHandlePairs": 13,
+        "physicalDistinct": 13,
+        "commonWithAllSpans": 15,
+        "separatedWithAllSpans": 0
+      },
+      "costs": {
+        "intactAddresses": 164,
+        "sumPartAddresses": 167,
+        "intactExtraByWidth": {
+          "2": 24,
+          "3": 33,
+          "4": 37,
+          "5": 34,
+          "6": 28,
+          "7": 22,
+          "8": 15,
+          "9": 11,
+          "10": 7,
+          "11": 4,
+          "12": 2,
+          "13": 1
+        },
+        "partsExtraByWidth": {
+          "2": 23,
+          "3": 30,
+          "4": 33,
+          "5": 29,
+          "6": 23,
+          "7": 17,
+          "8": 10,
+          "9": 6,
+          "10": 3,
+          "11": 1
+        }
+      },
+      "intactRecovery": {
+        "names": {},
+        "graphs": {},
+        "links": {}
+      },
+      "unionRecovery": {
+        "names": {},
+        "graphs": {},
+        "links": {}
+      },
+      "hiddenSpanTypes": {},
+      "hiddenInternalRoles": {}
+    },
+    "branch": {
+      "messages": {
+        "assigned": 2,
+        "verified": 2,
+        "read": 2,
+        "split": 2,
+        "allIntact": 2,
+        "allInUnion": 2,
+        "lostAtLeastOne": 0,
+        "gainedAtLeastOne": 0,
+        "allInOneGroup": 0,
+        "noCommonGroupForSomeEdge": 0,
+        "separatedIntact": 0,
+        "verifiedSeparated": 0,
+        "separatedVerifiedAllEndpointsInUnion": 0
+      },
+      "phases": {
+        "accepted": 2
+      },
+      "nameOrder": {
+        "assigned": 2
+      },
+      "parts": {
+        "2": 1,
+        "3": 1
+      },
+      "raw": {
+        "exact": 11
+      },
+      "dispositions": {
+        "legal": 11
+      },
+      "labels": {
+        "assigned": 11,
+        "read": 11,
+        "intact": 11,
+        "inUnion": 11,
+        "lost": 0,
+        "gained": 0,
+        "catalogOnly": 0,
+        "caseAddressOnly": 0,
+        "consistentSourceAndLiteral": 11,
+        "missingAddressExactSpan": 0,
+        "missingAddressExactSpanAfterProjection": 0
+      },
+      "links": {
+        "assigned": 9,
+        "read": 9,
+        "intact": 9,
+        "inUnion": 9,
+        "common": 9,
+        "lostFromUnion": 0,
+        "intactLostCommon": 0,
+        "commonOnlyAfterProjection": 0,
+        "separated": 0,
+        "sourceEarlier": 0,
+        "targetEarlier": 0,
+        "separatedIntact": 0,
+        "verifiedSeparated": 0,
+        "physicalHandlePairs": 9,
+        "physicalDistinct": 9,
+        "commonWithAllSpans": 9,
+        "separatedWithAllSpans": 0
+      },
+      "costs": {
+        "intactAddresses": 72,
+        "sumPartAddresses": 85,
+        "intactExtraByWidth": {
+          "2": 17,
+          "3": 28,
+          "4": 26,
+          "5": 19,
+          "6": 12,
+          "7": 7,
+          "8": 5,
+          "9": 3,
+          "10": 1
+        },
+        "partsExtraByWidth": {
+          "2": 17,
+          "3": 28,
+          "4": 26,
+          "5": 18,
+          "6": 11,
+          "7": 7,
+          "8": 5,
+          "9": 3,
+          "10": 1
+        }
+      },
+      "intactRecovery": {
+        "names": {},
+        "graphs": {},
+        "links": {}
+      },
+      "unionRecovery": {
+        "names": {},
+        "graphs": {},
+        "links": {}
+      },
+      "hiddenSpanTypes": {},
+      "hiddenInternalRoles": {}
+    }
+  },
+  "folder": "probe-first",
+  "menu": "3d28ebd6e653fa402a98ebd0df70f3391049d240884c293cdcb724beb066e043",
+  "complete": false
+}
