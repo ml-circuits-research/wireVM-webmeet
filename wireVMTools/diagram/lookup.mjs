@@ -194,6 +194,8 @@ export function lookupObjects(c,scene,query,focus=''){
   if(!words.length)return strict
   const ignored=[]
   const attrs=attributes(words,vocabulary(c,c.lookupBook??defaults),ignored)
+  // An inconsistent rank has no well-defined set of remaining constraints.
+  if(!attrs)return strict
   const keys=Object.keys(attrs)
   const guessed=(rows,method,basis,skipped)=>({
     status:rows.length===1?'found':'ambiguous',
