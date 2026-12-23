@@ -19,7 +19,7 @@ base = module('starts', here/'fit.py'); f = module('mass', here.parent/'mass38/t
 runs = base.runs
 out, passes = Path(sys.argv[1]), int(sys.argv[2]); folders = [Path(p).resolve() for p in sys.argv[3:]]
 # PASSES 0 is a trial: thirty steps, the three counts, nothing written.
-rate, seed, smoke = .00015, 731, passes == 0
+rate, seed, smoke = float(os.environ.get('RATE', .00015)), 731, passes == 0
 passes = max(passes, 1)
 packs = sorted(str(p.relative_to(runs)) for folder in folders for p in folder.glob('pack-*') if p.is_dir())
 versions = {(folder/'execution.txt').read_text().strip() if (folder/'execution.txt').exists() else '2' for folder in folders}
@@ -75,7 +75,10 @@ def right(model, chosen, wrong_rows=None):
 
 torch.manual_seed(seed); rng = np.random.default_rng(seed)
 model = f.MODELS['wireVSS']({**menu, 'context': info['context']}, info['roles'])
-model.enable_argument_context(prefix=True); model.load_state_dict(state, strict=True); model = model.cuda()
+model.enable_argument_context(prefix=True); model.load_state_dict(state, strict=True)
+# START=weights.zip continues an earlier fit of this program; RATE sets the step size it resumes with.
+if os.environ.get('START'): model.load_state_dict(f.unpack(Path(os.environ['START']).resolve())[1], strict=True)
+model = model.cuda()
 for p in (model.words, model.lexical): p.requires_grad_(False)
 opt = torch.optim.AdamW([p for p in model.parameters() if p.requires_grad], lr=rate)
 by = defaultdict(list)
@@ -107,7 +110,7 @@ for k in range(1, passes+1):
         found = []; print('trained rows still wrong, of 200:', 200-right(model, pick(train, 200, 165), found)[0], found[:1], flush=True); break
     dest = out.with_name(f'{out.name}-pass{k}.zip')
     params = {**info['simulation'], 'execution': 2, 'source': f.digest(parent), 'corpus': 'mass38-repair112', 'seed': seed, 'lr': rate,
-              'steps': n, 'agreement': agreement, 'starts162': dict(trial=dest.stem, folders=[str(p.relative_to(runs)) for p in folders], passes=k)}
+              'steps': n, 'continues': Path(os.environ['START']).name if os.environ.get('START') else None, 'agreement': agreement, 'starts162': dict(trial=dest.stem, folders=[str(p.relative_to(runs)) for p in folders], passes=k)}
     f.pack_weights(dest, {key: v.cpu() for key, v in model.state_dict().items()},
         dict(mode='wireVSS', dataset=menu['dataset'], variant='twice', roles=info['roles'], context=info['context'], simulation=params, argumentContext='prefix'))
     dest.with_suffix('.json').write_text(json.dumps(dict(name=dest.stem, mode='wireVSS', params=params, sha256=f.digest(dest)))+'\n')
