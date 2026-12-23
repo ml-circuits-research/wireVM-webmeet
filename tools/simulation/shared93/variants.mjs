@@ -5,6 +5,12 @@ import {withSharedSyntax} from '../../../models/common/shared-syntax.mjs'
 
 export async function configure(name,model,runtime){
   const variants={
+    span99:{base:'span99',mode:'tight',features:'full'},
+    spanlookup99:{base:'span99',mode:'tight',features:'full',lookup:true},
+    sharedspan99:{base:'span99',mode:'shared',features:'full'},
+    sharedspanlookup99:{base:'span99',mode:'shared',features:'full',lookup:true},
+    structural99:{base:'span99',mode:'tight',features:'structural',lookup:true},
+    structuralshared99:{base:'span99',mode:'shared',features:'structural',lookup:true},
     goal98:{base:'goal98'},
     goallookup98:{base:'goal98',lookup:true},
     hybrid95:{base:'hybrid95'},
@@ -43,6 +49,12 @@ export async function configure(name,model,runtime){
     const b=await import('../goals95/project.mjs')
     files.push(...Object.keys(b.sources))
     project=description.overlap?b.overlapping:b.project
+  }
+  if(description.base==='span99'){
+    const {boundaryStudy}=await import('../span99/study.mjs')
+    const study=boundaryStudy(description)
+    files.push('tools/simulation/span99/study.mjs',...study.files)
+    project=study.project
   }
   if(description.base==='goal98'){
     files.push('tools/simulation/goal98/project.mjs')

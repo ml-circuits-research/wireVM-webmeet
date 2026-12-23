@@ -19,7 +19,7 @@ python -B tools/simulation/clauses99/collect.py --probe 0
 python -B tools/simulation/clauses99/pack.py probe 0
 ```
 
-The second command includes the first. The collector saves a diagnostic snapshot in `runs/clauses99/probe-0/` with the two scene files and boundary labels. The encoder verifies both against the original menu in temporary directories. The public overlap check here sees one packet. Its exclusions can grow when another member of a family arrives. Never train on a probe.
+The second command includes the first. The collector saves a diagnostic snapshot in `runs/clauses99/probe-0/` with the two scene files and boundary labels. The encoder verifies both against the original menu in temporary directories. The public overlap check here sees one packet. Its exclusions can grow when another member of a family arrives. A probe fit cannot be an experiment candidate. A disposable smoke fit on the first packet checked serialization and JS/Python agreement before the full set arrived. It never supplies a parent, a decision in the demo, or a benchmark prediction.
 
 ## Collect and encode the complete archive
 
