@@ -15,6 +15,8 @@ Rezultat exact în desen, cu împărțirea reală din chat.
 | repair112, public | 62 | 0 | 266 |
 | sketch127 | 78 | 7 | 227 |
 | starts162, prima rundă | 92 | 18 | 253 |
+| starts162, a doua | 96 | 17 | 235 |
+| starts162, a treia | 102 | 18 | 253 |
 
 [Tabele și formulările de antrenare](tests/lineage/simulation/starts162). [Cod](tools/simulation/starts162).
 
@@ -24,13 +26,23 @@ Prima rundă nu se publică. La editări pierde 23 de cereri și câștigă 10. 
 
 La primul pas modelul nu compară numele cerute cu cele din desen. Alege între „creează” și „caută” aproape la fel, fie că numele există, fie că nu: contează doar dacă tabla e goală ([probă](tools/simulation/starts162/sight.mjs)). De aceea runda a doua a urcat la 96 la cererile separate și a coborât la 235 la editări: 22 din cele 43 de editări pierdute creează un nod în loc să-l caute.
 
-## Acum: runda a treia, `starts162r3`
+## Runda a treia, `starts162r3`: nu se publică
 
-- Legături învățate între numele din cerere și cele din desen, din `match110`. Pornesc de la zero și nu dau singure un răspuns.
-- 1.560 de conversații noi, cu 1 până la 4 mesaje, desen amestecat cu editare, corecturi, povești lungi, nume care lipsesc.
-- Tăietorul de mesaje reantrenat. Pe formulări ținute deoparte rupe 249 din 1.543 de legături, față de 551.
-- Mai puține întrebări: la un nume care nu e pe desen, toolul spune ce nu a găsit și ce a lăsat neschimbat.
+- Editările rămân sub 266: pierde 26 și câștigă 13. Grafurile de la zero stau pe loc, la 18 din 75.
+- Alegerea între „creează” și „caută” ține acum cont de nume, dar nu destul: cu primul nume pe desen, caută în 66 din 96 de probe; cu numai alte nume, creează în 62 din 96.
+- Nu și-a învățat bine nici datele: pe un eșantion din antrenare, 425 din 660 de cereri au toți pașii corecți. Toolul e ales corect de obicei; greșesc numele și capetele săgeților. Pe formulări din antrenare cu nume noi reușește 137 din 268, sub runda a doua (190).
 
-Se propune pentru demo numai dacă trece clar de 96 la cererile separate și nu coboară sub 266 la editări, fără mai multe noduri în plus, săgeți inversate sau întrebări.
+## Datele și toolurile actuale
+
+- Date vechi, eșantion de 548 de cereri fără istoric din `circuit91`: aceeași intrare și același desen cu toolurile din chat. Restul surselor nu e verificat. Diferă textul răspunsului.
+- Date noi, 2.372 de cereri: în 62 toolurile din chat schimbă desenul corect. În exemplele citite, regula care completează numele adaugă cuvinte („First Hangar”). Datele au fost făcute fără această regulă.
+
+## Urmează
+
+1. Repar completarea numelor: păstrează numele corecte și completează bucățile. Prima variantă nu e bună: strică 34 din 822 de nume corecte, față de 6 acum.
+2. Refac datele cu exact toolurile din chat și opresc construirea când desenul diferă.
+3. Țin deoparte una din 12 formulări și măsor după fiecare trecere, ca să aflu dacă lipsesc treceri sau date.
+
+Se propune pentru demo numai dacă trece clar de 102 la cererile separate și nu coboară sub 266 la editări, fără mai multe noduri în plus, săgeți inversate sau întrebări.
 
 **Ce m-ar putea flata** — cele 300 de editări și greșelile lor le-am văzut. La cele 200 de cereri mă uit numai la totaluri, dar aleg între variante după ele, deci o confirmare finală cere cereri noi.

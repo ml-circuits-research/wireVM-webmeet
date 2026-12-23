@@ -2,7 +2,7 @@
 usage: fit.py pack SCENE FOLDER | fit.py fit OUT.zip PACK [PACK ...]"""
 from collections import Counter
 from pathlib import Path
-import importlib.util, json, math, os, sys, time
+import hashlib, importlib.util, json, math, os, sys, time
 import numpy as np
 here = Path(__file__).resolve().parent
 root = here.parents[2]
@@ -58,6 +58,14 @@ def relations(info, state, sources, extra):
         t.packs[name] = edges, sizes, np.cumsum(sizes)-sizes
     return t, metadata(doc)
 
+def relations_for(folder, place):
+    from match110.adapter import Training
+    t = Training.__new__(Training)
+    with np.load(folder/'links.npz', allow_pickle=False) as z: edges, sizes = z['edges'], z['sizes'].astype(np.int64)
+    edges[:, 2] = [place.get(r, 0) for r in edges[:, 2].tolist()]
+    t.packs = {'x': (edges, sizes, np.cumsum(sizes)-sizes)}
+    return t
+
 def fit(dest, extra):
     import torch
     spec = importlib.util.spec_from_file_location('mass', here.parent/'mass38/train.py')
@@ -91,6 +99,31 @@ def fit(dest, extra):
     bonuses, balance = mass.directional_bonus(sets, menu)
     for i in scales: bonuses[i] *= scales[i]
     new = set(range(base, len(sources)))
+    # One written request in twelve is never trained on. After every pass the same measure is taken
+    # on it and on as many trained ones: both low, train longer; only this one low, write more variety.
+    apart = {}
+    for i in new:
+        families = [json.loads(l)['parent'] for l in (runs/sources[i]/'input4.jsonl').open()]
+        assert len(families) == len(sets[i][0].actions)
+        apart[i] = np.array([int(hashlib.sha256(p.encode()).hexdigest()[:8], 16) % 12 == 0 for p in families])
+    def learned(held, limit=1500):
+        pool = np.array([(i, j) for i in sorted(new) for j in np.flatnonzero(apart[i] == held)])
+        pool = pool[np.random.default_rng(162).permutation(len(pool))[:limit]]
+        right = first = 0
+        model.eval()
+        for i in sorted(new):
+            rows = np.sort(pool[pool[:, 0] == i, 1])
+            for part in (rows[n:n+24] for n in range(0, len(rows), 24)):
+                b = sets[i][0]; batch = b.batch(part)
+                a = np.repeat(np.arange(len(part)), b.actions[part])
+                enc, inp, types, pos, y = relation.attach(sources[i], part, a, batch)
+                with torch.no_grad(), torch.autocast('cuda', dtype=torch.bfloat16):
+                    o, v = model(model.embed(*enc), inp, types, pos, y[:, 1], y[:, 2], previous=y[:, 3:-1])
+                op = (o.argmax(-1) == y[:, 2]).cpu().numpy()
+                good = op & ((v.argmax(-1) == y[:, 3:]) | (y[:, 3:] < 0)).all(1).cpu().numpy()
+                for r in range(len(part)): m = np.flatnonzero(a == r); right += good[m].all(); first += op[m[0]]
+        model.train()
+        return dict(requests=len(pool), exact=int(right), firstTool=int(first))
     print('rows', sum(c['rows'] for c in coverage.values()), 'new', sum(coverage[sources[i]]['rows'] for i in new), flush=True)
     info, state = relation.info, relation.state
     model = f.MODELS['wireVSS']({**menu, 'context': info['context']}, info['roles'])
@@ -106,6 +139,7 @@ def fit(dest, extra):
         for k, (b, _) in enumerate(sets):
             for _ in range(repeat if k in new else 1):
                 ids = rng.permutation(len(b.actions))
+                if k in new: ids = ids[~apart[k][ids]]
                 ids = ids[np.argsort(b.lens[ids]//48, kind='stable')]
                 plan.extend((k, ids[j:j+24]) for j in range(0, len(ids), 24))
         rng.shuffle(plan)
@@ -134,7 +168,7 @@ def fit(dest, extra):
             if os.environ.get('SMOKE') and step >= 40: print('smoke', float(value.detach()), torch.cuda.max_memory_allocated()/2**30, flush=True); break
             done += 1; n += len(which); total += float(value.detach())*len(which)
             if step % 500 == 0: print(epoch, step, len(plan), round(total/n, 4), round(time.monotonic()-start), flush=True)
-        log.append(dict(epoch=epoch+1, decisions=n, loss=total/n, seconds=time.monotonic()-start))
+        log.append(dict(epoch=epoch+1, decisions=n, loss=total/n, seconds=time.monotonic()-start, trained=learned(False), apart=learned(True)))
         print(log[-1], flush=True)
     params = {**info['simulation'], 'source': f.digest(parent), 'corpus': 'mass38-repair112', 'seed': seed, 'passes': passes,
               'lr': rate, 'decay': 'cosine', 'steps': done, 'profileBalance': balance, 'agreement': agreement,
