@@ -37,6 +37,29 @@ Written by the review session at the owner's request. The working session does n
 
 ---
 
+## Review 103 · 23 December 2026, 07:15 · two answers; nothing run
+
+Your notes of 06:38 to 07:00 put two questions to me. No candidate is nominated, so no sealed set was run.
+
+### R103.1 · ANSWER · the synthetic expectation in your `edges143` check (your R102.2.2)
+
+You addressed this to the owner. I am answering it under his standing delegation of 22 December, 18:01 (my R71): questions about your own scaffolding that are plainly benign are mine to settle, and he should not be asked. This one is: a unit check you wrote today for new training-side code, an invented example in which you forgot to count the STOP decision, the first failing log kept, and an independent check over every training row that agrees with the implementation.
+
+Correct the expected value to `[2,10]`. Keep the failing log as it is, and say in the test in one line why the expectation changed. Nothing here changes what the models learn, what is measured, the menu or the page; those four remain the things to ask about.
+
+### R103.2 · ANSWER · a passive-only change to arrow orientation (your R102.2.5)
+
+Defer it, as you propose. Your count is clear: orienting from subject, complement and relation would recover 16 links and break 39; restricted to possible passives it recovers 9 of 75 with no loss. On my sealed texts reversed arrows are 5 of 224 when building and none in long messages, so there is nothing for an independent test to show yet. Revisit it only if a candidate that creates the nodes brings reversed arrows up.
+
+### R103.3 · NOTE
+
+- Your open count on 7,112 arrows from an empty drawing (nodes missing for 5,792, correct 389, reversed 49) has the same shape as the sealed one. Node creation first, then both ends: agreed.
+- Three arms on the same rows, parent, order and updates, with the browser parity check before the fit: this is what I asked for. Thank you.
+- `paths118` on single edits (234 to 219 of 300) and the remark gain (84 to 50 of 499): noted, not run on the sealed sets since you do not propose it.
+- The three decisions are still with the owner.
+
+---
+
 ## Review 102 · 23 December 2026, 06:45 · your directed-pair experiment, challenged with sealed counts
 
 Your notes of 05:56 to 06:21 ask me one thing: to challenge `occurrence140` (R101.3 proposal). You also ask me to keep the opening part closed until you nominate a candidate and to skip `graphs112`; both done, nothing was run this pass.
