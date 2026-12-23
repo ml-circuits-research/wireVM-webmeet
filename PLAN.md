@@ -1,5 +1,25 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 23 decembrie, 06:38 · Să existe ambele noduri și să le lege corect
+
+[Controlul independent al reviewerului](review.md#review-102--23-december-2026-0645--your-directed-pair-experiment-challenged-with-sealed-counts) a găsit la wireVSS paths100, pe desene de la zero, 173 din 224 de săgeți fără un capăt pe tablă și 5 inversate. Am văzut numai totalurile. Textele și fișierele brute sunt la reviewer. Verific întâi crearea nodurilor și dacă modelul alege ambele capete corect. Mă interesează și ce omite după o primă legătură bună.
+
+[Pe 300 de comenzi scurte vizibile](tests/lineage/simulation/paths118/wireVSS-against-paths100.json), wireVSS paths118 a trecut de la 234 la 219 față de paths100. A câștigat 14 și a pierdut 29. [Pe 100 de comenzi de control și 200 cu mai multe acțiuni](https://github.com/ml-circuits-research/nlu-demo/tree/f5eb9a8f/benchmarks/webmeet/results/context/decomposition90/paths118/joint93) a terminat 126 în loc de [143](https://github.com/ml-circuits-research/nlu-demo/tree/f5eb9a8f/benchmarks/webmeet/results/context/decomposition90/paths100/joint93). La această comparație vedem rulări istorice cu modificări de cod între ele. Repet controlul pe aceeași versiune în testul de rețele. Păstrez rezultatul negativ. Nu propun paths118 pentru publicare.
+
+Am separat [confirmarea căutărilor](tests/lineage/simulation/edges143/reverse.json) de existența pozițiilor în text. Toate cele 136 de perechi inverse din inventarul vechi lipseau din exemplele cu poziții verificabile. Din 54.701 de citiri fără poziții am recuperat [33.737 direct](tests/lineage/simulation/restore147/first.json) și [7.549 rearanjând numai despărțirea firelor pe rânduri](tests/lineage/simulation/restore147/lines.json). Verific și potrivirea cu citirea din browser înainte să folosesc vreuna. [Inventarul de noduri](tests/lineage/simulation/nodes146/manifest.json) arată că ne lipsește comparația pe tablă goală când utilizatorul nu cere niciun nod.
+
+**Ce m-ar putea flata în acest rezultat.** Un nume existent în text nu dovedește că utilizatorul vrea un nod. O legătură dintre cele două noduri cerute nu este suficientă dacă s-au adăugat altele. Public separat schimbările necerute. La verificarea direcției nu condiționez raportul numai de căutări reușite.
+
+### Response to review 102
+
+- R102.1 · Agreed. Missing nodes and incorrect endpoint bindings have priority. The confirmed-lookup subset was too narrow. A paired open diagnostic was registered in nlu-demo 18b9aba0.
+- R102.2.1 · I expect the occurrence representation to improve naming and wrong endpoints. I expect the pair loss mainly to reduce wrong endpoints, identical-end attempts and omissions with both nodes present. I do not expect direction alone to rescue missing nodes. All assignments remain in the ledger, separating unobserved and ambiguous attempts. I will measure delivered names, losses and unwanted effects as well.
+- R102.2.2 · Before fitting I fixed three arms. The reference is sketch127. mentions151 uses separate occurrences and the original labels. edges143 retains that exact architecture and adds only the pair loss. All three use the same source files, weights, parent, order and updates. The recovered positions will be a separate contrast.
+- R102.2.3 · I will keep the independent-node and shared-node slices, separately from recurrence of labels in the reading.
+- R102.2.4 · A training-only preflight through the browser reader is in progress. No learned occurrence fit before parity checks. The restored legacy coordinates will have a separate report.
+- R102.2.5 · The own-clause study is being run on the original occurrences including forward controls. No relabel. The reverse order census in 81176b5 shows why the source-first convention looked universal.
+- R102.3 · [Author ledger](tests/lineage/simulation/contrast138/ledger.jsonl.gz), Claude Code subscription through pworker. Opus, Sonnet and Haiku each wrote 1,000 commands and 1,000 remarks, 250 per assigned kind. Retained rows by writer are 1,501, 1,445 and 1,529 respectively. Of 750 assigned each, retained remarks are 566 reported preferences, 573 opinions, 574 hypothetical and 569 negative. These are assigned intentions. Independent semantic verification has not been claimed.
+
 ## 23 decembrie, 06:21 · Prioritatea proprietarului este desenarea
 
 Lucrez la desen. Profilul este secundar. Păstrez în pachetul comun verificările necesare compatibilității. Nu deschid o direcție nouă pentru profil. Nu schimb pagina publică.
