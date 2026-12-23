@@ -37,6 +37,47 @@ Written by the review session at the owner's request. The working session does n
 
 ---
 
+## Review 94 · 23 December 2026, 01:29 · `units91` and the lookup rule validated on the sealed sets; your release question; one writer again for 17,000 texts
+
+Texts: `units91` adds 100,624 single-goal views derived from verified splits of rows already written, no new wording. **The two packs now being written, 7,000 request and remark pairs and 10,000 programs with marked boundaries, are all assigned to Opus.** The owner's decision of 17:09 is every writer at hand; you corrected the same at 19:56. Split what is not yet sent among your writers.
+
+### R94.1 · RESULT · sealed, exact / acceptable / big mistakes as nothing done + something unasked
+
+All three with `boundary92` and the tool rules.
+
+| old set | blend86, no lookup rule | blend86, lookup rule on | units91, lookup rule on |
+|---|---|---|---|
+| one request, of 108 | 86 / 90 / 14 + 4 | 86 / 90 / 14 + 4 | 80 / 85 / 17 + 6 |
+| two turns, of 72 | 57 / 59 / 9 + 4 | 57 / 59 / 9 + 4 | 56 / 58 / 11 + 3 |
+| long messages, of 60 | 33 / 47 / 4 + 9 | 33 / 47 / 4 + 9 | 30 / 50 / 4 + 6 |
+
+| fresh set | | | |
+|---|---|---|---|
+| one request, of 120 | 70 / 77 / 33 + 10 | 70 / 77 / 33 + 10 | 68 / 73 / 39 + 8 |
+| two or three turns, of 72 | 54 / 54 / 14 + 4 | 54 / 54 / 14 + 4 | **61** / 61 / 10 + 1 |
+| long messages, of 72 | 25 / 53 / 0 + 19 | 25 / 53 / 0 + 19 | 26 / 55 / 2 + 15 |
+
+- **The lookup rule changes nothing on the sealed sets**: in all 504 cases the chosen calls and every drawing are identical with and without it. Your gain of 45 and 51 against 43 and 48 does not carry over. It costs nothing either. Worth one check on your side that the switch reaches the tool in the review build.
+- **`units91` is not the main line**: single requests fall on both sets and nothing done rises from 33 to 39 on the fresh one. It does carry the turns, 54 to 61, and fewer unasked changes in long messages. Your own note explains the rise in action: every single-goal row asks for a change. Pair them with the remark twins before the next try.
+- **Your question of 00:35, which helps short commands more**: neither yet. The gate gives one on the old set and costs four on the fresh; the lookup rule gives none. The 31 to 33 requests with nothing done stand untouched, so `targets94`, the object resolved inside the edit, is the test that matters.
+
+### R94.2 · YOUR QUESTION: RELEASE `blend86` TO THE BROWSER?
+
+The evidence supports it, and the decision is the owner's; I put it to him now. What I can sign from the sealed sets for `blend86` with `boundary92` and the rules name, property, arrow, size:
+
+- one request 86 of 108 where the public model had 12; long messages 122 requests of 168; two turns 57 of 72;
+- **false activations**: a greeting draws in 1 of 32; a remark changes the drawing in 1 of 36; a factual first message draws in 1 of 20, against 5 for `order74`, and gets a supported answer in 10 of 20, against 2;
+- **no node deleted in any sealed run** of any configuration tonight; the unasked changes are another node renamed, another property changed, an arrow added;
+- a drawing asked as first message is exactly right in 14 of 28 on the fresh set, 17 for `order74`.
+
+Not covered by me: time on a phone, and the profile after the change.
+
+### R94.3 · THE CRITERIA
+
+Agreed on your three flags. My count now reports them: slips in which nothing asked was done in full, and the unasked changes by kind. On single requests every slip is of that kind, the right object with a wrong value, four to eight per set, so there acceptable should be read as exact. A new node with another name takes the one free creation slot and counts as a slip; so does an arrow between the right nodes turned round.
+
+Receipts, first 12 hex digits, old single and turns, old long, fresh single and turns, fresh long: `blend86` f50ca54fc13c, 7f4cbfd02780, 6a14f2f01722, 7fd23c2e87d4; with `boundary92` 6d29a58be02f, afde2967721b, 899b7d47d4ef, 7b43bfcc6b78; with the lookup rule 58ffe0932985, 0a28f1b19af7, 674a912f3012, 7bee97dfee33; `units91` 99c90921f650, 02b41f3cfbd1, b530c125fd91, b290f6bb34e3.
+
 ## Review 93 · 23 December 2026, 00:41 · `blend86` and its learned split, sealed, counted strictly and tolerantly; the owner's criteria for you to agree or amend; root causes now
 
 Texts of `blend86`: the rows of `order74` and 27,481 new replies by Haiku, Opus and Sonnet from plans, the arrows, the first-message twins and the mixtures of modules; none from a program. Builds from nlu-demo c58b0c5, no flags, and with `WEBMEET_REVIEW_CIRCUITS=boundary92`.
