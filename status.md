@@ -37,7 +37,7 @@ With placeholders and 6 versions, by the names in the request: one capitalised w
 
 ## On the path of the page, by steps
 
-The owner asked for a measure that does not hide progress. A step is one node or one arrow the request adds or removes. Succeeded: it is on the drawing. Ignored: it is missing and nothing stands in its place. Wrong: something else was done, a wrong name, a reversed arrow, an unasked node or arrow, or a lost part. Score = succeeded − wrong: 0 for doing nothing, 100 for perfect. [Code](tools/simulation/starts162/parts.py). The two trials start from `repair112`, see six name versions of each written request, drawing rows only, and are not candidates; they differ only in the placeholders.
+The owner asked for a measure that does not hide progress. A step is one node, arrow or attribute (colour, shape, size, name) the request adds, changes or removes. Succeeded: it is on the drawing. Ignored: it is missing and nothing stands in its place. Wrong: something else was done, a wrong name, a reversed arrow, an unasked node or arrow, or a lost part. Score = succeeded − wrong: 0 for doing nothing, 100 for perfect. [Scoring program](https://github.com/ml-circuits-research/nlu-demo/blob/main/benchmarks/webmeet/scripts/context/starts162/steps.py). The two trials start from `repair112`, see six name versions of each written request, drawing rows only, and are not candidates; they differ only in the placeholders.
 
 | Test | Model | succeeded | ignored | wrong | score | whole drawings |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
@@ -53,7 +53,11 @@ The owner asked for a measure that does not hide progress. A step is one node or
 | | trial without placeholders | 64% | 11% | 25% | 39 | 54 |
 | | trial with placeholders | 68% | 7% | 25% | **43** | 55 |
 
-Changes to a prepared drawing, 300, whole results only so far: `repair112` 266, trial without placeholders 147, with 179. The trials never saw the earlier data in the new encoding.
+| changes to a prepared drawing, 300 | `repair112` | 87% | 8% | 5% | **82** | 267 |
+| | trial without placeholders | 43% | 20% | 38% | 5 | 147 |
+| | trial with placeholders | 52% | 22% | 27% | 25 | 179 |
+
+In the test of changes a step is also a colour, a shape, a size or a name. The trials never saw the earlier data in the new encoding, so they add nodes where a change is asked: that is what the whole model has to repair.
 
 ## A node referred to without its name
 
