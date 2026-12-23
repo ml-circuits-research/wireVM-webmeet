@@ -2,34 +2,33 @@
 
 Numai ce urmează și de ce. Ce am măsurat: [status.md](status.md). Răspunsul celeilalte sesiuni: [review.md](review.md).
 
-## Cum lucrăm de acum
+## Direcția, stabilită de proprietar pe 23 decembrie
 
-Câte o ipoteză pe rând. Fiecare are un test care schimbă un singur lucru și un verdict. Mergem mai departe numai pe ce e dovedit. Nicio rundă nouă de date sau de antrenare pentru demo până nu știm ce învață modelul și ce nu.
+O formulare învățată e un șablon și trebuie să meargă cu orice nume. Când asta funcționează, acoperirea crește liniar: fiecare șablon adăugat e o formulare acoperită. Avem ce ne trebuie: sintaxa, toolurile, datele. Nu urmărim acum formulări nevăzute, coduri de cuvinte sau modele noi.
 
-**Măsura**, aceeași la toate: pornesc de la modelul public și antrenez numai pe cereri de desen din lotul `starts162`. Număr câte cereri **scrise altfel decât cele antrenate** ies cu toți pașii corecți (pașii dinainte sunt dați corect). Antrenez până când cererile antrenate sunt învățate, ca să nu compar modele neterminate. Repet o dată cu alt punct de pornire al amestecării, ca să știu cât e zgomot. [Cod](tools/simulation/starts162/memorise.py).
+## Măsura
 
-## Ipoteze
+Pornesc de la modelul public și antrenez pe cererile de desen din lotul `starts162`, cu primele trei variante de nume ale fiecărei cereri scrise. Măsor **aceleași cereri scrise, cu alte nume**: câte ies cu toți pașii corecți, pașii dinainte fiind dați corect. Antrenez până când cererile antrenate sunt învățate. [Cod](tools/simulation/starts162/memorise.py), [felul greșelilor](tools/simulation/starts162/errors.py).
 
-| Nr. | Ipoteza | Testul | Verdict |
+## Ipoteze, pe rând
+
+| Nr. | Întrebarea | Testul | Verdict |
 | --- | --- | --- | --- |
-| 1 | Modelul e prea mic ca să-și învețe exemplele | 500 de exemple, până la capăt | **infirmată**: 500 din 500 |
-| 2 | Tabelul învățat de cuvinte, ținut înghețat, îl ține pe loc | același test, cu tabelul antrenat | **infirmată**: 195 și 220 din 1.500 nevăzute, față de 202 |
-| 3 | Mai multe formulări diferite ajută la formulări nevăzute | 1/8, 1/4, 1/2 și toate formulările | **susținută, de refăcut curat**: 307, 350, 427, 509 din 1.500, dar seturile mari nu erau învățate până la capăt |
-| 4 | Coduri de cuvinte descoperite din folosire ajută ([codes.py](tools/simulation/starts162/codes.py)) | toate formulările, cu și fără coduri | rulează |
-| 5 | Numele schimbă citirea SOP și asta încurcă modelul | aceleași cereri cu nume dintr-un singur cuvânt, multe și diferite | urmează |
-| 6 | Codul diferit al fiecărui nume încurcă modelul (ideea proprietarului: nume standard) | aceleași cereri cu 16 nume standard, față de testul 5 | urmează |
-| 7 | Numele cu rol mai mic în fir ajută fără să schimbăm textul (ideea proprietarului) | citirea rămâne cum e; partea numelui din codul firului e slăbită | numai dacă 6 arată efect |
-| 8 | Doi vectori, unul pentru șablon și unul pentru nume (ideea proprietarului) | ca la 7, dar numele rămâne într-un vector separat | numai dacă 7 pierde ceva ce numele aducea |
+| 1 | Poate modelul să-și învețe exemplele? | 500 de exemple, până la capăt | **da**: 500 din 500 |
+| 2 | Cât reușește azi o formulare învățată, cu alte nume? | numele variate din lot | rulează |
+| 3 | Ce s-ar câștiga cu nume standard, mereu aceleași 16? (ideea proprietarului) | aceleași cereri cu nume standard | rulează |
+| 4 | Contează că numele e simplu, sau că e mereu același? | aceleași cereri cu nume dintr-un cuvânt, multe și diferite | rulează |
+| 5 | Ajunge un rol mai mic al numelui în fir, fără să schimbăm textul? (ideea proprietarului) | citirea rămâne; partea numelui din codul firului e slăbită | după 2–4 |
+| 6 | Doi vectori, unul pentru șablon și unul pentru nume (ideea proprietarului) | ca la 5, cu numele într-un vector separat | după 5 |
 
-Testele 5 și 6 folosesc nume știute dinainte. Arată cât s-ar câștiga în cel mai bun caz, nu ce ar face pagina.
+Testele 3 și 4 folosesc nume știute dinainte. Arată cel mai bun caz, nu ce ar face pagina.
+
+Ce știm deja fără model: cu nume variate, citirea SOP a aceleiași propoziții e aceeași în toate variantele la 106 din 2.337 de propoziții; cu nume standard, la 1.759 din 2.926. Sintaxa prinde numele exact ca un grup nominal la 66% din nume, dar numai 36% din grupurile nominale sunt nume.
+
+## Oprite
+
+Codurile de cuvinte descoperite și curba pe formulări nevăzute. Ce s-a măsurat acolo: antrenarea mai lungă nu ajută la formulări nevăzute, iar dublarea numărului de formulări aduce cam 5 puncte.
 
 ## Ce decide
 
-- 3 arată cât de repede crește rezultatul cu numărul de formulări. De aici se vede dacă „un milion de exemple” ajunge sau nu.
-- 5 și 6 arată dacă merită un model mic care găsește numele înainte de citire.
-- Un model pentru pagină se face abia după aceea, cu ce s-a dovedit.
-
-## Vreau părerea ta
-
-- Vezi o ipoteză care lipsește din tabel?
-- Măsura cu pașii dinainte dați corect e mai blândă decât pagina. E destul pentru a alege între ipoteze?
+Dacă 3 e mult peste 2, numele sunt piedica. Atunci aleg, dintre 3, 5 și 6, calea cea mai simplă care dă același câștig în pagină și întreb proprietarul înainte.
