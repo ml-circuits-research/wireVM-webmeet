@@ -2,6 +2,7 @@
 // of a duplicated endpoint, consult its successful lookups from this turn.
 import book from './book.mjs'
 import {field,note,objectMentions,occurrences,question} from './scope.mjs'
+import {pairDirection} from './direction.mjs'
 
 export function arrowParameters(scene,a,context){
   const {parts,notes,references}=context
@@ -47,8 +48,8 @@ export function arrowParameters(scene,a,context){
     const symbol=field(book.arrowSymbol,p.key)
     if(symbol){
       const same=anchors.filter(t=>t.span[0].sentence===p.sentence)
-      const left=same.filter(t=>t.span.at(-1).index<p.index).sort((x,y)=>y.span.at(-1).index-x.span.at(-1).index)[0]
-      const right=same.filter(t=>t.span[0].index>p.index).sort((x,y)=>x.span[0].index-y.span[0].index)[0]
+      const left=same.find(t=>t.span.at(-1).index===p.index-1)
+      const right=same.find(t=>t.span[0].index===p.index+1)
       if(left&&right&&left.id!==right.id)orient(p,right.id,symbol)
       continue
     }
@@ -78,6 +79,20 @@ export function arrowParameters(scene,a,context){
     'Which node should the arrow start at, and which should it point to?')
   const keep=(reason,confidence='weak')=>note('arrow',a,scope,'hint',{...a},[],reason,confidence)
   if(duplicate&&!repaired)return keep('no unique pair of looked up nodes','none')
+  const direct=!duplicate&&pairDirection(context,scene,mentions,pair)
+  if(direct?.conflict)return keep('conflicting directions for this pair')
+  if(direct){
+    const {from,to,markers,reason,source}=direct
+    // Offsets in the complete request have a different coordinate system.
+    // Never consume an unrelated token at the same offset in this part.
+    const selected=source==='part'?markers:[]
+    const r=note('arrow',a,scope,from===a.from?'both':'rule',{from,to},selected,reason)
+    if(source==='request'){
+      r.used=markers.map(p=>p.value)
+      r.requestOffsets=markers.map(p=>p.index)
+    }
+    return {...r,source}
+  }
   const selected=free[0]?.ends
   if(free.some(e=>e.ends.from!==selected.from))return keep('multiple orientations')
   if(markers.some(m=>local.some(p=>p.segment===m.segment&&p.index<m.index&&
@@ -89,5 +104,6 @@ export function arrowParameters(scene,a,context){
   if(repaired)return {...note('arrow',a,scope,'rule',resolved,markers,
     'two distinct nodes found by the policy in this turn'),found}
   return note('arrow',a,scope,!selected?'hint':selected.from===a.from?'both':'rule',resolved,markers,
-    !selected?'typed endpoints':selected.from===a.from?'confirmed orientation':'orientation from the endpoint relation')
+    !selected?'typed endpoints':selected.from===a.from?'confirmed orientation':'orientation from the endpoint relation',
+    selected?'strong':'none')
 }

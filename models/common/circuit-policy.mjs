@@ -81,7 +81,10 @@ export function installCircuits(model,project=syntaxCircuits,{link=false}={}){
     const steps=[]
     let current=state,preceding
     for(const part of parts){
-      const input=preceding?Object.assign([...part],{preceding}):part
+      // Keep the full, already formalized message available to a selected
+      // tool. Only the current part supplies argument pointers to the model.
+      const input=Object.assign([],part,{completeReading:reading})
+      if(preceding)input.preceding=preceding
       const result=await run(runtime,current,input)
       if(link)preceding=circuitLink(preceding,result,steps.length+1)
       if(!result.decisions&&!result.error)throw Error('Missing policy decision')

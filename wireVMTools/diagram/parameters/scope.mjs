@@ -38,7 +38,8 @@ export function requestScope(sentences,segments=false){
         types:ids.map(id=>wires.get(id).type)})
     }
   }
-  return {parts,notes:[],references:[],spans:segments?sourceSegments(sentences):undefined}
+  return {parts,notes:[],references:[],spans:segments?sourceSegments(sentences):undefined,
+    completeReading:sentences.completeReading}
 }
 
 // The policy selects a span through a typed argument pointer. Never search

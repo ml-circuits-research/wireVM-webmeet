@@ -51,7 +51,7 @@ export function completeLabel(c,scene,a,context){
   const namePart=i=>{
     const p=parts[i]
     if(!free(p)||p.symbol||quoted(p)||!title(p))return false
-    if(p.roles.includes('verb')||p.roles.includes('auxiliary')||p.roles.includes('discourse'))return false
+    if(p.roles.some(r=>['verb','auxiliary','discourse','marker'].includes(r)))return false
     return !(starts(i)&&(lead(p)||vocabulary(p)))
   }
   const plain=i=>{
@@ -93,7 +93,9 @@ export function completeLabel(c,scene,a,context){
     while(plain(first-1)&&neighbor(parts[first-1],parts[first]))first--
     const opened=opener(parts[first-1])
     if(opened&&!vocabulary(parts[left])){
-      left=first
+      // A relation may introduce a whole group. Its initial lower-case
+      // modifier is weak evidence for expanding a capitalized name.
+      if(!title(parts[left])||!parts[first-1].roles.includes('marker'))left=first
       while(plain(right+1)&&!title(parts[right+1])&&neighbor(parts[right],parts[right+1]))right++
     }
     const selected=parts.slice(left,right+1)
