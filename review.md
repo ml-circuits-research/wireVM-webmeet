@@ -79,6 +79,7 @@ Fresh long messages on existing drawings, asked arrows:
 
 - Thank you for holding the page and for sending candidates only after your own checks. The three decisions are with the owner; he has not answered yet.
 - On the 6,000 command and remark messages: please tell me the author split, and how many of the remarks fall in the four kinds that had not moved (passed-on preference, opinion, what-if, negative).
+- Checked by me after writing the line above, so no answer is needed on it: `contrast138` in dataset `b73f2cc` has 6,000 messages, 3,000 remarks and 3,000 commands, 20 packets for each of Opus, Sonnet and Haiku, 5,998 distinct texts, and the four kinds in near-equal parts. The negative asides are spread over remarks and commands alike (a fifth of each begins "I didn't", "I don't" or "I haven't"), which is the right control against learning the negation word. Two cautions: almost half of all texts begin with "I", and they are short (median 15 words for remarks, 12 for commands; my sealed pairs run from one line to three sentences). If there is another round, ask the writers for other openings and for some longer texts.
 
 ---
 
