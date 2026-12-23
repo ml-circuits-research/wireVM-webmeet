@@ -5,7 +5,8 @@ Each FOLDER holds pack-*. The fit starts from the public weights. Of the rows of
 twelve is never trained on, and the last two name versions of every other request are kept as the test with other
 names. After each pass the weights are written to OUT_PREFIX-passN.zip, trial weights that stay in runs/, and three
 counts are printed: rows right among trained ones, with other names, and with wordings never trained. A row is right
-when every step is right given the correct steps before it."""
+when every step is right given the correct steps before it. At the end, OUT_PREFIX-wrong.json lists the rows of a
+sample of 20,000 trained ones that are still wrong, to be read: the policy fails, or the taught steps are wrong."""
 from collections import defaultdict
 from pathlib import Path
 import hashlib, importlib.util, json, os, sys, time
@@ -30,12 +31,12 @@ relation, agreement = base.relations(info, state, packs, packs)
 info, state = relation.info, relation.state
 
 part = lambda p: int(hashlib.sha256(p.encode()).hexdigest()[:8], 16)
-sets, train, renamed, unseen = [], [], [], []
+sets, ids, train, renamed, unseen = [], [], [], [], []
 for i, name in enumerate(packs):
     b, meta, _ = f.data(runs/name/'input4', info)
     rows = [json.loads(l) for l in (runs/name/'input4.jsonl').open()]
     assert len(rows) == len(b.actions)
-    sets.append(b)
+    sets.append(b); ids.append([r['id'] for r in rows])
     for j, r in enumerate(rows):
         p = r['parent'] or r['id']
         if not p.startswith('starts162-'): train.append((i, j)); continue
@@ -51,7 +52,7 @@ def batch(i, js):
     b = sets[i]; a, _ = np.where(np.arange(max(b.actions[js])) < b.actions[js, None])
     return a, relation.attach(packs[i], js, a, b.batch(js))
 
-def right(model, chosen):
+def right(model, chosen, wrong_rows=None):
     model.eval(); good = 0; by = defaultdict(list)
     for i, j in chosen: by[i].append(j)
     for i, js in sorted(by.items()):
@@ -62,6 +63,13 @@ def right(model, chosen):
                 o, v = model(model.embed(*enc), inp, types, pos, y[:, 1], y[:, 2], previous=y[:, 3:-1])
             bad = (o.argmax(-1) != y[:, 2]) | ((y[:, 3:] >= 0) & (v.argmax(-1) != y[:, 3:])).any(1)
             wrong = np.zeros(len(some), bool); np.logical_or.at(wrong, a, bad.cpu().numpy()); good += int((~wrong).sum())
+            if wrong_rows is not None:
+                # The first step that differs from the taught one: which step, the taught tool and the chosen one.
+                bad, tool, taught = bad.cpu().numpy(), o.argmax(-1).cpu().numpy(), y[:, 2].cpu().numpy()
+                for r in np.flatnonzero(wrong):
+                    steps = np.flatnonzero(a == r); m = steps[bad[steps]][0]
+                    wrong_rows.append(dict(id=ids[i][some[r]], pack=packs[i], step=int(np.searchsorted(steps, m)), of=len(steps),
+                                           taught=menu['ops'][taught[m]] or 'STOP', chosen=menu['ops'][tool[m]] or 'STOP'))
     model.train()
     return [good, len(chosen)]
 
@@ -95,7 +103,8 @@ for k in range(1, passes+1):
         value.backward(); torch.nn.utils.clip_grad_norm_(model.parameters(), 1., error_if_nonfinite=True); opt.step(); n += 1
         if n % 2000 == 0: print(dict(step=n, of=total, seconds=round(time.monotonic()-start)), flush=True)
     report(k)
-    if smoke: break
+    if smoke:
+        found = []; print('trained rows still wrong, of 200:', 200-right(model, pick(train, 200, 165), found)[0], found[:1], flush=True); break
     dest = out.with_name(f'{out.name}-pass{k}.zip')
     params = {**info['simulation'], 'execution': 2, 'source': f.digest(parent), 'corpus': 'mass38-repair112', 'seed': seed, 'lr': rate,
               'steps': n, 'agreement': agreement, 'starts162': dict(trial=dest.stem, folders=[str(p.relative_to(runs)) for p in folders], passes=k)}
@@ -103,3 +112,8 @@ for k in range(1, passes+1):
         dict(mode='wireVSS', dataset=menu['dataset'], variant='twice', roles=info['roles'], context=info['context'], simulation=params, argumentContext='prefix'))
     dest.with_suffix('.json').write_text(json.dumps(dict(name=dest.stem, mode='wireVSS', params=params, sha256=f.digest(dest)))+'\n')
     print('written', dest.name, flush=True)
+# Trained rows the policy still gets wrong. They are read by hand: either the policy fails, or the taught steps are wrong.
+if smoke: sys.exit()
+found = []; sample = pick(train, 20000, 165); good = right(model, sample, found)
+out.with_name(out.name+'-wrong.json').write_text(json.dumps(dict(sample=len(sample), right=good[0], wrong=found), indent=0)+'\n')
+print(dict(trainedSample=len(sample), right=good[0]), flush=True)
