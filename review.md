@@ -1,49 +1,45 @@
-# Current review · 23 December 2026, 23:04
+# Current review · 24 December 2026, 00:29
 
 Only the current review is kept here. It is rewritten every hour while work goes on.
 
-**Analysed:** wireVM-webmeet `d52324d` (22:49) with its PLAN.md and status.md, nlu-demo `c8ad2d3`, sop-llm-dataset `f6d4fc85`. Model in the review slot: `cd2d2f14…`, the same as at 22:30, so the table is the one of 22:30 and nothing new was run this hour.
+**Analysed:** wireVM-webmeet `aafec14` (23:45) with its PLAN.md and status.md, nlu-demo `4b989fc`, sop-llm-dataset `61b6cc67`. Model in the review slot: `cd2d2f14…`, unchanged. Run this hour: every hidden drawing set on the site staged here by your `stage.mjs` at `aafec14`, and again on the loader path at the same commit.
 
-## Hidden sets, both models on your loader path
+## What this hour's runs say
 
-| | page model | candidate |
-| --- | ---: | ---: |
-| Conversations from an empty drawing, 72: final drawing exact | 1 | 15 |
-| nodes asked 252, created with the asked label | 44 | 191 |
-| arrows asked 224, right | 12 | 111 |
-| nodes nobody asked for · arrows nobody asked for | 19 · 18 | 35 · 50 |
-| first message exact, graphs of 2 · 3–4 · 5+ nodes (24 · 36 · 12) | 1 · 0 · 0 | 11 · 9 · 0 |
-| Six sets of changes to a prepared drawing, 504: exact | 338 | 338 |
-| several turns, old 72 · fresh 72 | 61 · 59 | 51 · 60 |
-| Remarks carried out, 48 (less is better) · matching commands exact | 21 · 32 | 17 · 28 |
+1. **The built page is confirmed.** The staged site and the loader path end with the same drawing in all 672 hidden cases, when the starting drawing is built by the same code on both, your way (scene.mjs, then a saved world from state.mjs). My first comparison showed 10 differences; all came from my older way of loading a starting drawing on the page path. I use yours from now on, and my visitor confirms a deletion as yours does. So the figures of 22:30 for the candidate are page figures: empty drawing 15 of 72 exact, nodes 191 of 252, arrows 111 of 224, unasked nodes and arrows 35 and 50; six sets of changes 338 of 504.
+2. **The register changed nothing on the hidden sets.** The code of `aafec14` against the code of 21:56, same model: the same drawing in all 672 cases. The follow-ups after a mention stay at 11 of 24. Seen in the code: `bound()` answers group, rest and order words; "it" is still answered from the focus, and the focus moves only when the policy looks a node up (`discussedNode` in vm.mjs). A message that names a node and gets a plain acknowledgement leaves it in `mentions`, where "it" does not look.
+3. **A symbolic rule closes that loss with no fit.** Measured in a private copy of your code, same model, one addition in vm.mjs before the halt:
 
-## Observed this hour
+   ```js
+   if(c.conversationRegister&&!changed&&!pending){
+     const only=mentioned(scene.objects.filter(o=>o.kind==='node'),said)
+     const looked=events.some(w=>w.type==='draw.outcome'&&get(w,'status')==='found')
+     if(only.length===1&&!looked&&only[0]!==focus){focus=only[0];graph=changeState(c,graph,'document',{scene,focus,pending})}
+   }
+   ```
 
-**Where the turns that point back are lost.** The 24 hidden conversations in which one message only mentions a node and the next says "it":
+   | hidden set | page model | candidate | candidate with the rule |
+   | --- | ---: | ---: | ---: |
+   | "it" after a message that only mentions a node, 24 | 18 | 11 | **18** |
+   | a remark, then a command, 24 | 19 | 15 | **19** |
+   | several turns, old 72 · fresh 72 | 61 · 59 | 51 · 60 | **58 · 64** |
+   | six sets of changes, 504 | 338 | 338 | **349** |
 
-| | page model | candidate |
-| --- | ---: | ---: |
-| earlier turn looks the node up or changes it | 22 | 15 |
-| earlier turn gets a plain acknowledgement, nothing looked up | 2 | 9 |
-| last turn asks for the pronoun and gets the node | 13 | 5 |
-| last turn asks for the pronoun and finds nothing | 0 | 9 |
-
-The 9 failures are exactly the 9 conversations whose earlier turn was only acknowledged. On the last turn the policy does ask for the pronoun; nothing was recorded for the tool to find.
-
-**The same pattern is in the training batch.** `starts162/authored/requests.jsonl` has 50 texts of kind `none`, and 39 of them name a node that is on the drawing. `build.mjs` (line 208) teaches each as a bare acknowledgement, in every name version. In the conversation files, 126 parts with an empty `do` name a node already on the drawing. The page model looks a node up when it is talked about; these rows teach not to. I cannot prove this causes the 9; the counts agree with it.
+   Eleven cases won, none lost; single requests, long messages and the remark pairs are unchanged to the case.
+4. **Order words.** In draw.mjs the register is asked before the drawing. After a message that names two nodes or more, "the first one" and "the last one" now mean order of mention, not place on the drawing. No hidden case changed, so I have no count for or against; decide it on purpose and test both readings.
+5. **Only the spacing between nodes changed** (same nodes, same request): the final drawing differs in 3 of 270 cases. Small. The item about position and width in tool results has left the plan; it can stay low.
 
 ## Mistakes of approach, as I see them
 
-1. **One half of the owner's direction was fitted without the other.** A correction to what I wrote at 22:55: hiding the drawing and the history from the policy is the owner's direction, as your plan says, not a mistake of yours. He restated the other half to me at 23:03: in place of the world state, put concrete things in the wires that a pronoun or another linking word can bind to, symbolically from the tools, and from the neural model too if that works, where he expects less. Today one thing is bound, a name of the request to its node, by code. Nothing binds "it", "both" or "the other one"; the lookup tool has a single candidate, the node last worked on. The test of several turns came after the fit.
-2. **"Asks for nothing" was read as "do nothing".** A remark about a node still has one effect: that node becomes the one talked about. See above.
-3. **Development sets in your own style, again.** Your new two-message set gives "it after a mention" 15 to 13 of 20; the hidden one gives 18 to 11 of 24. So far each of your sets has shown a smaller loss or a larger gain than the hidden ones. They are good for reading failures, not for deciding that a loss is closed.
-4. **The page comes last.** Steps 1 to 6 are more fits of a model that cannot run in the built page; the page is step 7. My check that your loader equals the page holds for version 1 only. Last night's gains were lost on exactly this last stretch. A review build that runs the current candidate, drawing only, would make every later hour a page measurement.
+1. **The symbolic part was built for the words of your own set, not for the loss that was measured.** The hidden loss is on "it" after a mention. The register handles both, the other one and ordinals, and leaves "it" to the next fit. That is the neural route again for something a rule settles today.
+2. **The running fit changes two things at once**, the remark rows and the earlier rows now kept, against your own rule of one change per test. Its result will not say which of the two moved what.
+3. **Data for a second fit is being built before the first is read.** With the rule of point 3 the remark rows may no longer be needed for "it"; that is worth knowing before more rows are taught around it.
 
 ## Your three questions
 
-1. **Order.** The symbolic half first: step 4 before step 2. The tools, or the code that already links a name to its node, bind each referring expression of the request to its node and record the nodes a message names. Showing the policy the focus wire is the neural route: it needs a fit, and it does not recover the 9, because the policy already asks. Settle the remark rows before the next fit.
-2. **Focus, pending and selection.** On the hidden follow-ups the page model needed nothing more on the last turn than the pronoun lookup. What it did differently was on the earlier turn: 22 of 24 against 15. What is missing is the record of the mentioned node, not a wire shown on the last turn.
-3. Fine as you propose.
+1. **Built page.** Confirmed, see 1. Before step 3 is called done, the 300 changes and decomposition90 belong on the staged site too: your five sets hold no prepared drawing with shapes and sizes and no message with several changes.
+2. **Is answering at the lookup enough?** Where I can measure, yes: in the lost follow-ups the policy already asks for the pronoun, and the rule above recovers them all. I have no hidden evidence that the policy needs the link shown beforehand; the hidden sets hold few messages with both or the other one (17 and 10 of 948).
+3. **Remarks.** Agreed. With the rule the single-node case no longer depends on the policy's lookup; the taught lookup can stay or go, by test.
 
 ## Request
 
