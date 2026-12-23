@@ -23,7 +23,7 @@ function evidence(parts,mentions,pair,scene){
       part.key.endsWith(' '+name):part.key.startsWith(name+' ')))
     if(matchesEdge.length===1)return matchesEdge[0][0]
   }
-  const claims=[]
+  const claims=[],adjacentClaims=[]
   const relations=[]
   const unique=items=>{
     const ids=new Set(items.map(m=>m.id))
@@ -40,11 +40,12 @@ function evidence(parts,mentions,pair,scene){
     return [...new Set(anchors.filter(m=>m.span.some(w=>w.sentence===p.sentence&&
       w.wires.some(id=>group.has(id)))).map(m=>m.id))]
   }
-  function propose(from,to,markers,reason){
+  function propose(from,to,markers,reason,immediate=false){
     if(!from||!to||from===to)return
     if(markers.some(m=>parts.some(w=>w.segment===m.segment&&!w.literal&&!labels.has(w)&&
       w.index<m.index&&book.negative.includes(w.key))))return
-    claims.push({from,to,markers,reason})
+    const choices=immediate?adjacentClaims:claims
+    choices.push({from,to,markers,reason})
   }
   const directional=p=>!p.literal&&!labels.has(p)&&(
     field(book.arrowSymbol,p.key)||p.types.includes('syntax.relation')&&field(book.endRole,p.key))
@@ -55,8 +56,8 @@ function evidence(parts,mentions,pair,scene){
     if(symbol){
       const left=adjacent(p,-1)
       const right=adjacent(p,1)
-      if(symbol==='to')propose(left,right,[p],'adjacent arrow symbol')
-      else propose(right,left,[p],'adjacent arrow symbol')
+      if(symbol==='to')propose(left,right,[p],'adjacent arrow symbol',true)
+      else propose(right,left,[p],'adjacent arrow symbol',true)
       continue
     }
     if(!p.types.includes('syntax.relation'))continue
@@ -66,8 +67,8 @@ function evidence(parts,mentions,pair,scene){
     if(!head||!tail)continue
     const left=adjacent(p,-1),right=adjacent(p,1)
     if(left&&right&&left!==right){
-      if(role==='to')propose(left,right,[p],'adjacent endpoints')
-      else propose(right,left,[p],'adjacent endpoints')
+      if(role==='to')propose(left,right,[p],'adjacent endpoints',true)
+      else propose(right,left,[p],'adjacent endpoints',true)
     }
     const objects=bound(p,tail)
     if(!objects.length)continue
@@ -88,8 +89,39 @@ function evidence(parts,mentions,pair,scene){
     for(const a of left.objects)for(const b of right.objects)
       propose(a,b,[left.p,right.p],'endpoints on the same relation')
   }
-  const adjacentClaims=claims.filter(c=>c.reason.startsWith('adjacent'))
-  return adjacentClaims.length?adjacentClaims:claims
+  if(adjacentClaims.length)return adjacentClaims
+  // An explicit relation attached to a verb may govern its subject, or
+  // the object transferred by the subject. Do not assume that every verb
+  // means a transfer or that every use of an auxiliary is passive.
+  for(const verb of parts){
+    if(verb.literal||labels.has(verb)||!verb.types.includes('syntax.clause')||!verb.roles.includes('verb'))continue
+    const subject=bound(verb,at(verb,'subject'))
+    if(!subject.length)continue
+    const complement=at(verb,'complement')
+    const member=p=>p.sentence===verb.sentence&&p.wires.some(w=>verb.wires.includes(w))
+    const subjectRole=field(book.endSubject,verb.key)
+    const active=subjectRole||field(book.endDependency,verb.key)||field(book.directSubject,verb.key)
+    const passive=field(book.passiveSubject,verb.key)
+    const connect=(role,targets,markers,reason)=>{
+      for(const a of subject)for(const b of targets){
+        if(role==='from')propose(a,b,markers,reason)
+        else propose(b,a,markers,reason)
+      }
+    }
+    if(active&&complement)connect(active,bound(verb,complement),[verb],'subject and object of a directed verb')
+    if(passive&&parts.some(p=>member(p)&&p.roles.includes('auxiliary'))){
+      for(const p of parts)if(p.sentence===verb.sentence&&!p.literal&&!labels.has(p)&&
+        p.types.includes('syntax.relation')&&verb.wires.includes(at(p,'from'))&&book.agentMarker.includes(p.key))
+        connect(passive,bound(p,at(p,'to')),[verb,p],'passive subject and agent')
+    }
+    for(const {p,role,head,objects} of relations){
+      if(p.sentence!==verb.sentence||p.index<=verb.index)continue
+      if(!verb.wires.includes(head)&&!(subjectRole&&complement===head))continue
+      if(subjectRole===role)continue
+      connect(role==='to'?'from':'to',objects,[verb,p],'subject and directed endpoint')
+    }
+  }
+  return claims
 }
 
 export function pairDirection(context,scene,mentions,pair){

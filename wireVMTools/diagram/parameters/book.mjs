@@ -268,6 +268,24 @@ export default {
     "hands": "from",
     "triggers": "from"
   },
+  "directSubject": {
+    "feed": "from",
+    "lead": "from",
+    "trigger": "from",
+    "require": "to",
+    "need": "to"
+  },
+  "agentMarker": [
+    "by"
+  ],
+  "passiveSubject": {
+    "fed": "to",
+    "triggered": "to",
+    "supplied": "to",
+    "caused": "to",
+    "informed": "to",
+    "required": "from"
+  },
   "negative": [
     "not",
     "never",

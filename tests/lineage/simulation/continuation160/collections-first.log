@@ -1,0 +1,10 @@
+npm notice run test
+npm notice run npm run audit && node --test "tests/**/*.test.mjs" && node scripts/catalog.mjs --check
+npm notice run audit
+npm notice run node tools/rejection-schema.mjs --check && node tools/lookup-book.mjs --check && python3 tools/check-collections.py && node --expose-internals tools/check-tool-inputs.mjs && node tools/check-schemas.mjs && python3 tools/check-world-boundaries.py
+Verified the diagram vocabulary, observation fields and drawing effects.
+wireVMTools/diagram/parameters/book.mjs line 2 requires review ['steps', 'magnitude', 'axes', 'increment', 'decrement', 'unit', 'multiplication', 'measure', 'vertical', 'named', 'endRole', 'arrowSymbol', 'endSubject', 'inkRole', 'labelSign', 'nameJoin', 'nameOpen', 'nameBoundary', 'nameLead', 'endDependency', 'directSubject', 'agentMarker', 'passiveSubject', 'negative']
+wireVMTools/diagram/parameters/book.mjs line 271 requires review ['feed=from', 'lead=from', 'trigger=from', 'require=to', 'need=to']
+wireVMTools/diagram/parameters/book.mjs line 281 requires review ['fed=to', 'triggered=to', 'supplied=to', 'caused=to', 'informed=to', 'required=from']
+wireVMTools/diagram/parameters/label.mjs line 54 requires review ['verb', 'auxiliary', 'discourse', 'marker']
+Remove stale entry ('wireVMTools/diagram/parameters/book.mjs', '["steps","magnitude","axes","increment","decrement","unit","multiplication","measure","vertical","named","endRole","arrowSymbol","endSubject","inkRole","labelSign","nameJoin","nameOpen","nameBoundary","nameLead","endDependency","negative"]')

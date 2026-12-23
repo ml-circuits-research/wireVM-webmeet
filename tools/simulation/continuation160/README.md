@@ -67,3 +67,42 @@ Of the 54 reversed split edges, 51 retained a reversed proposal and three
 overrode a correct proposal. Among 140 on whole input these counts were 131
 and nine. The analysis uses a surviving matching directed edge identity
 as represented in the final scene. It cannot attribute all earlier choices.
+
+## Parameter-only replay after the measurement
+
+Replay keeps every recorded tool decision, lookup and node identity fixed.
+The revised direction goes only into the comparison. It cannot change later
+model decisions. These counts describe selected arrow calls, not successful
+requests. A requested edge may occur more than once. More correct calls do
+not guarantee a better conversation.
+
+| Known development archive | Different IDs | Correct before | Correct after | Gained | Lost |
+|---|---:|---:|---:|---:|---:|
+| sketch139, sketch127, original splits | 4,152 | 1,222 | 1,269 | 49 | 2 |
+| sketch139, sketch127, entire input | 6,324 | 1,586 | 1,651 | 69 | 4 |
+| networks115, repair112 joint93 | 1,280 | 969 | 986 | 17 | 0 |
+
+The earlier paired prototype gained 36 and lost eight on the first row.
+The scoped prototype gained 37 and lost one. The selected version adds SOP
+subject and agent roles. Of the 54 reversed split goals, 18 now have at least
+one matching proposed link, nine D and nine F. This is a post-hoc count,
+without re-executing the conversation. In networks115 two other changes
+still missed their intended pair. Thirty-six repeated IDs stayed outside
+this comparison. The weights there match Pages. The lookup settings differ.
+
+Run replay.mjs with the argument roles on the restored inputs. For transfer,
+extract the networks115 cache and repair112-joint93-base145/actual tarballs
+from nlu-demo at 234b4423 under runs/continuation160/networks. Run transfer.mjs.
+To verify the old resolver, use the following from the repository root.
+
+```sh
+out=runs/continuation160/control
+mkdir -p "$out"
+git archive 7275434 wireVMTools | tar xf - -C "$out"
+node --import ./tools/simulation/continuation160/control.mjs tools/simulation/continuation160/transfer.mjs before
+```
+
+All 1,280 old orientations matched. Compressed action receipts and counts in
+the results directory have stems original, paired, scoped, roles, transfer
+and transfer-before. The incomplete first collection audit is retained.
+The vocabulary now declares the new fields in both provider inventories.
