@@ -14,7 +14,7 @@ Toolul de săgeți verifică sensul între cele două noduri alese de model. Dac
 
 ## Următoarea încercare
 
-1. Pregătim aceleași situații cu niciun nod, un nod sau ambele deja create. Păstrăm ordinea cererilor, a răspunsurilor reale și a efectelor în desen. Includem cereri de creare, simple mențiuni și căutări fără rezultat. Verificăm exemplele după împărțirea efectivă din chat.
+1. Refolosim [descrierile deja scrise](review.md). Le împărțim exact ca în demo și obținem apelurile prin executor. Acoperim perechi cu niciun nod, un nod sau ambele deja create. Păstrăm ordinea cererilor, a răspunsurilor reale și a efectelor în desen. Includem cereri de creare, simple mențiuni și căutări fără rezultat. Verificăm exemplele după împărțirea efectivă din chat.
 2. Antrenăm același wireVSS să prezică și modificările cerute, din diferența între desenul inițial și cel verificat. După fiecare apel vede ce mai lipsește. Modelul decide în continuare operațiile, argumentele și oprirea.
 3. Pe conversații noi raportăm separat rezultatul exact, cel utilizabil, omisiunile, inversările și distrugerile. Evaluăm alternativele ambigue separat. Renunțăm la idee dacă nu obținem mai multe rezultate utile fără mai multe greșeli grave.
 
