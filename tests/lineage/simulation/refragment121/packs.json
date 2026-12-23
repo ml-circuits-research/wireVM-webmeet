@@ -1,0 +1,1644 @@
+{
+  "stage": "refragment121",
+  "control": "e259f1af85b746c7ffa40ec65c58d63a3eb83cd7e6b303625661a4cb72fbc536",
+  "original": "66e2559c153f4f8e6f7ae322185e23856cc76e8ec2ede88074b776245f5e45cf",
+  "implementation": "ebd38d68ab4c12a602c1242f72ba3407062763ad9c659a3221536e692e5ce5ca",
+  "replayFolder": "refragment121-a",
+  "lanes": {
+    "0": {
+      "replay": "bc605984b59b2206ed3ec9f0fea67d01ece7e6abdaa02a3cfe12deb5bbd3e3c5",
+      "proof": "d9d1a0561fd4740b2a3e6f472d8b68b00f9c91e4c91487fd6914e5e3f4a88107",
+      "files": {
+        "header.json": "d6d19cea3bc047c4bad57873a882e0ae5f25945048522f74e7a6d2e8feb60a78",
+        "encoded.jsonl.gz": "44d51e38f3de7b4efa56194fcea70aa236f72c475056adf6f91fa6a128cd0927",
+        "evidence.jsonl.gz": "a41c5e4cec7a2700abe6a329fad62f7bab9dd24fe7ccfeaef7608a1dd6befa01"
+      },
+      "status": {
+        "merged": 307,
+        "existingWhole": 250,
+        "retained": 80,
+        "aligned": 84
+      },
+      "reasons": {
+        "goalDivided": 67,
+        "differentCoordinates": 8,
+        "missingWhole": 5
+      },
+      "counts": {
+        "originalSteps": 2439,
+        "activeSteps": 1414,
+        "originalDecisions": 9822,
+        "activeDecisions": 6539,
+        "existingWholeDecisions": 6675,
+        "originalMass": 16497,
+        "matchedMass": 16497,
+        "withHistory": 943
+      },
+      "original": {
+        "merged": 1238,
+        "existingWhole": 660,
+        "retained": 279,
+        "aligned": 262
+      },
+      "active": {
+        "merged": 873,
+        "existingWhole": 0,
+        "retained": 279,
+        "aligned": 262
+      },
+      "mass": 18973.00003325939
+    },
+    "1": {
+      "replay": "b84373fe7c0de8cc96a8091acb6198f913b2fcea2406b6525c89b933adac97e4",
+      "proof": "7d5c436553ea94d4dc0ce4fa46a8accc6942f0c5951ff1dca5b45d89164f8a89",
+      "files": {
+        "header.json": "d6d19cea3bc047c4bad57873a882e0ae5f25945048522f74e7a6d2e8feb60a78",
+        "encoded.jsonl.gz": "78b07f5b7df3193b292ea1a05aad0874dce32aa55f93d61f5cb20081573dcd83",
+        "evidence.jsonl.gz": "77b234f3de0af204b1f66b70a793fbb962d64ad37ce7d2747340b5609cb4efa3"
+      },
+      "status": {
+        "merged": 334,
+        "existingWhole": 256,
+        "aligned": 93,
+        "retained": 89
+      },
+      "reasons": {
+        "goalDivided": 73,
+        "missingWhole": 6,
+        "differentCoordinates": 9,
+        "missingPointer": 1
+      },
+      "counts": {
+        "originalSteps": 2637,
+        "activeSteps": 1564,
+        "originalDecisions": 10629,
+        "activeDecisions": 7259,
+        "existingWholeDecisions": 7169,
+        "originalMass": 17798,
+        "matchedMass": 17798,
+        "withHistory": 1048
+      },
+      "original": {
+        "merged": 1351,
+        "existingWhole": 683,
+        "aligned": 284,
+        "retained": 319
+      },
+      "active": {
+        "merged": 961,
+        "existingWhole": 0,
+        "aligned": 284,
+        "retained": 319
+      },
+      "mass": 20762.00007033348
+    },
+    "2": {
+      "replay": "cd452683403d7f5b7e43242977269f61da5119096d498f3e30af6ab84e395cea",
+      "proof": "ad4dc039b15e8de9afcc531a8a6b0cb96587f3f612ceb4c3319324109b0f9e50",
+      "files": {
+        "header.json": "d6d19cea3bc047c4bad57873a882e0ae5f25945048522f74e7a6d2e8feb60a78",
+        "encoded.jsonl.gz": "cade6afe1dae6f483a305393f7869e15b66e5c1c713f54603cbbac430f5c6f01",
+        "evidence.jsonl.gz": "e7cdf63e829921874d0222197f9a135ee84efabfa924f82784a1b6a0d8874d14"
+      },
+      "status": {
+        "aligned": 85,
+        "retained": 74,
+        "existingWhole": 217,
+        "merged": 290
+      },
+      "reasons": {
+        "differentCoordinates": 4,
+        "goalDivided": 60,
+        "missingWhole": 9,
+        "missingPointer": 1
+      },
+      "counts": {
+        "originalSteps": 2253,
+        "activeSteps": 1330,
+        "originalDecisions": 9042,
+        "activeDecisions": 6146,
+        "existingWholeDecisions": 6143,
+        "originalMass": 15185,
+        "matchedMass": 15185,
+        "withHistory": 881
+      },
+      "original": {
+        "aligned": 253,
+        "retained": 255,
+        "existingWhole": 583,
+        "merged": 1162
+      },
+      "active": {
+        "aligned": 253,
+        "retained": 255,
+        "existingWhole": 0,
+        "merged": 822
+      },
+      "mass": 17519.00006389618
+    },
+    "3": {
+      "replay": "7b700b2cbdf86ab27431dbda2fea156d19bfb001c0d0ba59cbe10ea9882d5c9e",
+      "proof": "df6713f81060e29a5904344e402938cde29a07781579d3ad33571795b0fd65a5",
+      "files": {
+        "header.json": "d6d19cea3bc047c4bad57873a882e0ae5f25945048522f74e7a6d2e8feb60a78",
+        "encoded.jsonl.gz": "e0c7502f2dd47d3bf8f04d8b313d38b65116505b6e43c9895aef14300e83e891",
+        "evidence.jsonl.gz": "22cc317d7a9e12753a1523a1b93a9d46fc40d9abe63a1b288cdcff82ee194827"
+      },
+      "status": {
+        "existingWhole": 234,
+        "retained": 92,
+        "merged": 315,
+        "aligned": 98
+      },
+      "reasons": {
+        "goalDivided": 78,
+        "missingWhole": 6,
+        "differentCoordinates": 7,
+        "missingPointer": 1
+      },
+      "counts": {
+        "originalSteps": 2477,
+        "activeSteps": 1510,
+        "originalDecisions": 9947,
+        "activeDecisions": 6943,
+        "existingWholeDecisions": 6844,
+        "originalMass": 16791,
+        "matchedMass": 16791,
+        "withHistory": 1005
+      },
+      "original": {
+        "existingWhole": 593,
+        "retained": 330,
+        "merged": 1255,
+        "aligned": 299
+      },
+      "active": {
+        "existingWhole": 0,
+        "retained": 330,
+        "merged": 881,
+        "aligned": 299
+      },
+      "mass": 19711.00004053116
+    },
+    "4": {
+      "replay": "48b345f671e3579471338ec02d862aabb26da26052733976e2aadc23de40e76d",
+      "proof": "6578496fda5bbc7d4507ece0280b7aef5c4aa1f9c8b1ef28f8734b58257273f9",
+      "files": {
+        "header.json": "d6d19cea3bc047c4bad57873a882e0ae5f25945048522f74e7a6d2e8feb60a78",
+        "encoded.jsonl.gz": "8264d36d4e71e2ad72259b3540ed9fe4a073be98b1381bc4eca6d5406a08c0e5",
+        "evidence.jsonl.gz": "924a6625ff9634f63c177b72d54850c44e276b3a379c8b5aba5c6f8eb8f79f25"
+      },
+      "status": {
+        "aligned": 101,
+        "existingWhole": 215,
+        "merged": 287,
+        "retained": 86
+      },
+      "reasons": {
+        "goalDivided": 76,
+        "missingWhole": 6,
+        "differentCoordinates": 3,
+        "missingPointer": 1
+      },
+      "counts": {
+        "originalSteps": 2313,
+        "activeSteps": 1434,
+        "originalDecisions": 9263,
+        "activeDecisions": 6506,
+        "existingWholeDecisions": 6334,
+        "originalMass": 15597,
+        "matchedMass": 15597,
+        "withHistory": 960
+      },
+      "original": {
+        "aligned": 319,
+        "existingWhole": 546,
+        "merged": 1161,
+        "retained": 287
+      },
+      "active": {
+        "aligned": 319,
+        "existingWhole": 0,
+        "merged": 828,
+        "retained": 287
+      },
+      "mass": 18098.000034451485
+    }
+  },
+  "reader": {
+    "model": "23342f01014c631b3e9fc6275711ea44344f70e47f6b5e6bf7aa76facdc66f1c",
+    "bundle": "0ebcc5f74057f06b59b13b179a419dd2e52aab478b070652a4f1ce0e428cd93e"
+  },
+  "menu": "dcf9aa0f163d46946437f9138a52f52a9597503284c7c88c41b9e48401b79ec6",
+  "files": {
+    "mass38/paths100-whole-0": {
+      "rows": 1454,
+      "trace": "19e54b30451f61557b3673295fd8867a13a511dce80f7705e82bc31ed8cc161b",
+      "accepted": "99876b81931a9d3c69abfa95e271586495fec707f546f903e0b808d44b1d33b1",
+      "packed": "6afde1e47f881ddad8110e18f40d031dde636fa01a95cf349acdd5ded4a8442d",
+      "overlap": "5621c6e39db54a49f6cda04deefd1d7d1e6cfcaeb2ef15a29ef771a015224345",
+      "metadata": "d0973a68258e81530af5a5feebb4db169d619272dbc11a6b826b68738c74eb92",
+      "encoder": "25e21607decc7dff7f51b50b5c89132701dcedd96fb6607da43eaf069a63217d",
+      "writer": "paths100",
+      "zone": "paths100",
+      "weightFile": "refragment121/paths100-whole-0.f32",
+      "weights": "19545aeddf8dc46326df6725a922deb589978f7954b33b56556ce21d0917d26f"
+    },
+    "mass38/refragment121-pieces-0": {
+      "rows": 1414,
+      "trace": "e4bf38a8440fa61b7efab5ebe2da77282ad2f9f7f2d132d0641b0fc9cf1f6384",
+      "accepted": "a41c5e4cec7a2700abe6a329fad62f7bab9dd24fe7ccfeaef7608a1dd6befa01",
+      "packed": "ffc6a1950485170d2251bed76980e672f95842693109bc808c52e74e2fcff587",
+      "overlap": "21ca4105094915b52e386d97e2ccfae92a8f1b9e0a93565c8534cec9b49a1bc9",
+      "metadata": "ab0be43963c62c1f87b86e889c77a3d3b63623994796558cd61aab659d017208",
+      "encoder": "c97cd90023b1fe965fe2bddabd3780f21d36b803e51244f671580d81584deda0",
+      "writer": "paths100",
+      "zone": "paths100",
+      "weightFile": "refragment121/refragment121-pieces-0.f32",
+      "weights": "704050ad08c80b34f82865fd191c1356eddaf66373401d0c6443890de7d58ffa"
+    },
+    "mass38/paths100-whole-1": {
+      "rows": 1608,
+      "trace": "0e2aae381b3fc5be8297d6f3796fe36d03c116bda92328627f8f0c6817e9babb",
+      "accepted": "cc4458bd9633c34d8e1dab2de5c3fa5ea5c641ec0ba4297085de9fd1c0414f90",
+      "packed": "bb10615fbb6988f74edbdc4eeff72379e9d9d556c00164a334466256c602335c",
+      "overlap": "6f17803f8af83fbe8c91b4a4b217e10b5d91ebfcbe20d546f6cab92c3dc295d1",
+      "metadata": "057fbb4b35e69f1b3a86ece9d3da3abfa39c8d7ef7413fe6c5451af51f5e519b",
+      "encoder": "25e21607decc7dff7f51b50b5c89132701dcedd96fb6607da43eaf069a63217d",
+      "writer": "paths100",
+      "zone": "paths100",
+      "weightFile": "refragment121/paths100-whole-1.f32",
+      "weights": "3ef4bd194b10406b24595a2fd9601a8598151bc7150678b441489250fb1d529c"
+    },
+    "mass38/refragment121-pieces-1": {
+      "rows": 1564,
+      "trace": "1084b611ff1cefe1d1ddbf0c603d3dc82fea614af618a6be5ad234593f395769",
+      "accepted": "77b234f3de0af204b1f66b70a793fbb962d64ad37ce7d2747340b5609cb4efa3",
+      "packed": "ce7112f067f0e8bd409ac3cd796872b13adcd64e74b2d2a42712dc71f3c476ea",
+      "overlap": "63b7ac99f806912b05197a295cb622c4be275210fecf2904120aba63c706ccf3",
+      "metadata": "5c1941eef6b1da6b57deea34eeb0410935b0b5c4fa585f8638b2e3c8a604cde0",
+      "encoder": "c97cd90023b1fe965fe2bddabd3780f21d36b803e51244f671580d81584deda0",
+      "writer": "paths100",
+      "zone": "paths100",
+      "weightFile": "refragment121/refragment121-pieces-1.f32",
+      "weights": "cdc4b1a2c892a5ffe2a8a60dad08cd019b18c6eb736a0dadc5b3d731fa4e6dad"
+    },
+    "mass38/paths100-whole-2": {
+      "rows": 1354,
+      "trace": "485337d2f29d6106eb98c470b6a1127a5d055bec4239c1928fc0306caa2c4fe1",
+      "accepted": "aeb0e728c300f05631f95ac1c9a99d5eeab481a9069d6e547b9b4375c47b681b",
+      "packed": "3a8024ec3c5ae1ab8c290fc6f2ae980d24933a56bf3a7d06c1ccdc96a9ae22df",
+      "overlap": "e0d78af4964b25202fd14e2c1435543915b872be39025d378d644d8867c5da6d",
+      "metadata": "1c6b34345ecf4823bf9444e5e5fbe732cfd6cc7680d942991db9a0a866e78725",
+      "encoder": "25e21607decc7dff7f51b50b5c89132701dcedd96fb6607da43eaf069a63217d",
+      "writer": "paths100",
+      "zone": "paths100",
+      "weightFile": "refragment121/paths100-whole-2.f32",
+      "weights": "3e962d3beefef2661c7e5cedb2a06b085b36b05ecf22807fc64a32395705a44d"
+    },
+    "mass38/refragment121-pieces-2": {
+      "rows": 1330,
+      "trace": "339403602dc0a69fb4ce8527a42208e968d2aca140ce4d2cc6c47fed826f21c1",
+      "accepted": "e7cdf63e829921874d0222197f9a135ee84efabfa924f82784a1b6a0d8874d14",
+      "packed": "4d518ae798cdc566c75d7fbc0f0f0b8af00607c9cd21ee05b7bcd6845517b1fc",
+      "overlap": "726e1fd27de963ab26c9bbcd8076bfb8dd4ab97aedb4b4875b27f201ede3e878",
+      "metadata": "f7cf384b834b774d20894464e3ec20d72c4aaa7d99914036483d01214fea13a3",
+      "encoder": "c97cd90023b1fe965fe2bddabd3780f21d36b803e51244f671580d81584deda0",
+      "writer": "paths100",
+      "zone": "paths100",
+      "weightFile": "refragment121/refragment121-pieces-2.f32",
+      "weights": "5f5188d507721fb67bc8e63ece878eb3bacd71bbd8bfde044ae635c26a946221"
+    },
+    "mass38/paths100-whole-3": {
+      "rows": 1584,
+      "trace": "bfb3d4b3a5c3aa29d7fb1a3827c995b32825da2a56e5992c2da36bd1573c0514",
+      "accepted": "ba5bfd7da4146be6bf8f4d8e839e6d88925d3b6d32f76f1c358fb05e076b0365",
+      "packed": "5da03c3ab9dcbd886604d0602baef6e3e4cc0c82b12a1632e1c4ae7e77fa4de6",
+      "overlap": "35e63a4d2dea04f101a29c7d4759a5598de7ded61bd4841354abdec805160be4",
+      "metadata": "a564355ba2bff972f6abd3b0eab889eff162cef07e8ce76a15dcea95ef2de253",
+      "encoder": "25e21607decc7dff7f51b50b5c89132701dcedd96fb6607da43eaf069a63217d",
+      "writer": "paths100",
+      "zone": "paths100",
+      "weightFile": "refragment121/paths100-whole-3.f32",
+      "weights": "907d5df392c81cfd7d963599b8c286937d88c7af9393f23b4ef9388770ce965c"
+    },
+    "mass38/refragment121-pieces-3": {
+      "rows": 1510,
+      "trace": "e6b47956603ee2cb0f805d63036a812fa28af5d725fc5468292d9c6bbaefb8fc",
+      "accepted": "22cc317d7a9e12753a1523a1b93a9d46fc40d9abe63a1b288cdcff82ee194827",
+      "packed": "133b381fa48cd6463b90680f0b0c3c31a5c0b678bfe5d8dc6c60cc798e0f465b",
+      "overlap": "09bb154c751103574418d8c9e5c7c1c8122e0bdf7a14db5f1aebdc1e4a52f52c",
+      "metadata": "e4b3224b55ef48028880463714ed8d6eeaeb3789a6f5ca07a828ffeb68ee3158",
+      "encoder": "c97cd90023b1fe965fe2bddabd3780f21d36b803e51244f671580d81584deda0",
+      "writer": "paths100",
+      "zone": "paths100",
+      "weightFile": "refragment121/refragment121-pieces-3.f32",
+      "weights": "cd56f3ab0364fc5d790993814b5273c01929f8c0213175ee7848467b75915579"
+    },
+    "mass38/paths100-whole-4": {
+      "rows": 1412,
+      "trace": "d732474696e1910ffb2f6af4669897491f1046a91751ac76ca6cd18028bbd176",
+      "accepted": "9dd983e49c2dfaa85941cb496005ba04a7733d0b51abf1a510391142ec89a827",
+      "packed": "4ae95e60f1b844e860af6357bc6e083723f920cc2623e2a69444283da6eb976c",
+      "overlap": "c574827fa96d6dd31e07b7ed000bd0b100ea7ff8ff559a63af05d90c7a758343",
+      "metadata": "8114c7d45ec74df672a4939bf3414583633a8580d0babf09ce018e864ed49941",
+      "encoder": "25e21607decc7dff7f51b50b5c89132701dcedd96fb6607da43eaf069a63217d",
+      "writer": "paths100",
+      "zone": "paths100",
+      "weightFile": "refragment121/paths100-whole-4.f32",
+      "weights": "ca5c326f003498e093072b1ae37058270183978ef99035c34cb0e8b626c6631c"
+    },
+    "mass38/refragment121-pieces-4": {
+      "rows": 1434,
+      "trace": "4afc7fe1b2c84bd7d19fb14d97c2b4a1808ea258904c5a6ca0b343195a496890",
+      "accepted": "924a6625ff9634f63c177b72d54850c44e276b3a379c8b5aba5c6f8eb8f79f25",
+      "packed": "045688cf3d57e5102e73f7abe4fd2b4469271f721178c10092965136c4c6c080",
+      "overlap": "a7e2283b88f4df4adc5ac1a6e7423364b4367560592805358dd42a06222e44d9",
+      "metadata": "9a1daca0d5d4d12242513daa79a5afbd9b5f3e863ee37cf61f0bbb24069b69b1",
+      "encoder": "c97cd90023b1fe965fe2bddabd3780f21d36b803e51244f671580d81584deda0",
+      "writer": "paths100",
+      "zone": "paths100",
+      "weightFile": "refragment121/refragment121-pieces-4.f32",
+      "weights": "f5523f51df50e10516fd809f167c83b505218a60f59a3d45d60a0c9faa8e97ea"
+    }
+  },
+  "sources": {
+    "mass38/paths100-pieces-0": "mass38/refragment121-pieces-0",
+    "mass38/paths100-pieces-1": "mass38/refragment121-pieces-1",
+    "mass38/paths100-pieces-2": "mass38/refragment121-pieces-2",
+    "mass38/paths100-pieces-3": "mass38/refragment121-pieces-3",
+    "mass38/paths100-pieces-4": "mass38/refragment121-pieces-4"
+  },
+  "originalSummary": {
+    "attempts": 10000,
+    "verified": 9662,
+    "retained": 7444,
+    "situations": 10999,
+    "families": 230,
+    "turns": 19531,
+    "decisions": 95063,
+    "withHistory": 8532,
+    "operations": {
+      "STOP": 19531,
+      "tool.dialog-reply": 1481,
+      "tool.draw-arrow": 23844,
+      "tool.draw-find": 34653,
+      "tool.draw-node": 12870,
+      "tool.draw-set": 2684
+    },
+    "writers": {
+      "claude-haiku-5-5": 6526,
+      "claude-opus-5-5": 6643,
+      "claude-sonnet-5-5": 6362
+    }
+  },
+  "summary": {
+    "attempts": 10000,
+    "verified": 9662,
+    "retained": 7444,
+    "situations": 9827,
+    "families": 230,
+    "turns": 14664,
+    "decisions": 79753,
+    "withHistory": 4837,
+    "operations": {
+      "tool.draw-find": 28777,
+      "tool.draw-arrow": 21243,
+      "STOP": 14664,
+      "tool.draw-node": 11282,
+      "tool.draw-set": 2306,
+      "tool.dialog-reply": 1481
+    },
+    "writers": {
+      "claude-opus-5-5": 4505,
+      "claude-sonnet-5-5": 4993,
+      "claude-haiku-5-5": 5166
+    }
+  },
+  "reasons": {
+    "goalDivided": 354,
+    "differentCoordinates": 31,
+    "missingWhole": 32,
+    "missingPointer": 4
+  },
+  "byKind": {
+    "merged": {
+      "situations": 1533,
+      "original": 25093,
+      "active": 21829,
+      "whole": 16515,
+      "massBefore": 41608,
+      "massAfter": 41608.00036430359
+    },
+    "existingWhole": {
+      "situations": 1172,
+      "original": 12046,
+      "active": 0,
+      "whole": 8768,
+      "massBefore": 20814,
+      "massAfter": 20813.999878168106
+    },
+    "retained": {
+      "situations": 421,
+      "original": 5964,
+      "active": 5964,
+      "whole": 3732,
+      "massBefore": 9696,
+      "massAfter": 9696.0
+    },
+    "aligned": {
+      "situations": 461,
+      "original": 5600,
+      "active": 5600,
+      "whole": 4150,
+      "massBefore": 9750,
+      "massAfter": 9750.0
+    }
+  },
+  "oldSteps": 12119,
+  "newSteps": 7252,
+  "referenceOperations": {
+    "STOP": 12119,
+    "tool.draw-arrow": 10698,
+    "tool.draw-find": 18633,
+    "tool.draw-node": 6043,
+    "tool.draw-set": 1210
+  },
+  "selectedOperations": {
+    "tool.draw-find": 12757,
+    "tool.draw-arrow": 8097,
+    "STOP": 7252,
+    "tool.draw-node": 4455,
+    "tool.draw-set": 832
+  },
+  "absorbedByWhole": {
+    "tool.draw-find": 4414,
+    "tool.draw-arrow": 2601,
+    "STOP": 3065,
+    "tool.draw-node": 1588,
+    "tool.draw-set": 378
+  },
+  "retainedWholeOperations": {
+    "tool.draw-find": 3029,
+    "tool.draw-arrow": 2601,
+    "STOP": 1172,
+    "tool.draw-node": 1588,
+    "tool.draw-set": 378
+  },
+  "originalMass": 95063,
+  "matchedMass": 95063.0002424717,
+  "situations": "10faf9406e65880228d3dda53632184ae1c5f4bc973a22f0a194e6de2965c826",
+  "families": {
+    "connections86-creative-95": {
+      "before": 406,
+      "after": 405.9999979734421,
+      "situations": 33
+    },
+    "connections86-work-203": {
+      "before": 356,
+      "after": 356.0000033378601,
+      "situations": 34
+    },
+    "connections86-places-153": {
+      "before": 477,
+      "after": 477.000000834465,
+      "situations": 33
+    },
+    "connections86-creative-92": {
+      "before": 494,
+      "after": 494.00000262260437,
+      "situations": 34
+    },
+    "connections86-creative-34": {
+      "before": 322,
+      "after": 322.0000009536743,
+      "situations": 34
+    },
+    "connections86-places-162": {
+      "before": 343,
+      "after": 343.00000262260437,
+      "situations": 33
+    },
+    "connections86-creative-81": {
+      "before": 385,
+      "after": 384.99999964237213,
+      "situations": 31
+    },
+    "connections86-places-108": {
+      "before": 331,
+      "after": 330.9999979734421,
+      "situations": 31
+    },
+    "connections86-creative-65": {
+      "before": 338,
+      "after": 338.0000025033951,
+      "situations": 33
+    },
+    "connections86-work-201": {
+      "before": 437,
+      "after": 437.000000834465,
+      "situations": 33
+    },
+    "connections86-work-291": {
+      "before": 468,
+      "after": 468.0000011920929,
+      "situations": 32
+    },
+    "connections86-work-216": {
+      "before": 463,
+      "after": 463.00000154972076,
+      "situations": 32
+    },
+    "connections86-creative-46": {
+      "before": 451,
+      "after": 451.00000059604645,
+      "situations": 31
+    },
+    "connections86-places-101": {
+      "before": 450,
+      "after": 450.00000190734863,
+      "situations": 32
+    },
+    "connections86-creative-17": {
+      "before": 642,
+      "after": 642.00000166893,
+      "situations": 32
+    },
+    "connections86-places-149": {
+      "before": 466,
+      "after": 466.00000393390656,
+      "situations": 34
+    },
+    "connections86-work-294": {
+      "before": 447,
+      "after": 446.99999821186066,
+      "situations": 33
+    },
+    "connections86-creative-90": {
+      "before": 472,
+      "after": 471.99999737739563,
+      "situations": 32
+    },
+    "connections86-creative-12": {
+      "before": 463,
+      "after": 463.000000834465,
+      "situations": 34
+    },
+    "connections86-places-110": {
+      "before": 371,
+      "after": 371.0000009536743,
+      "situations": 33
+    },
+    "connections86-places-170": {
+      "before": 533,
+      "after": 533.0000019073486,
+      "situations": 33
+    },
+    "connections86-creative-87": {
+      "before": 387,
+      "after": 387.0000034570694,
+      "situations": 33
+    },
+    "connections86-work-217": {
+      "before": 436,
+      "after": 436.00000047683716,
+      "situations": 34
+    },
+    "connections86-work-259": {
+      "before": 429,
+      "after": 429.00000166893005,
+      "situations": 31
+    },
+    "connections86-places-159": {
+      "before": 377,
+      "after": 377.00000047683716,
+      "situations": 32
+    },
+    "connections86-work-230": {
+      "before": 438,
+      "after": 438.0000010728836,
+      "situations": 34
+    },
+    "connections86-creative-2": {
+      "before": 374,
+      "after": 374.0000009536743,
+      "situations": 34
+    },
+    "connections86-work-249": {
+      "before": 445,
+      "after": 445.00000190734863,
+      "situations": 32
+    },
+    "connections86-work-235": {
+      "before": 539,
+      "after": 538.9999989271164,
+      "situations": 34
+    },
+    "connections86-work-239": {
+      "before": 405,
+      "after": 405.0000048875809,
+      "situations": 33
+    },
+    "connections86-work-252": {
+      "before": 369,
+      "after": 369.00000154972076,
+      "situations": 31
+    },
+    "connections86-places-124": {
+      "before": 359,
+      "after": 359.00000154972076,
+      "situations": 33
+    },
+    "connections86-places-130": {
+      "before": 362,
+      "after": 361.99999952316284,
+      "situations": 32
+    },
+    "connections86-work-298": {
+      "before": 370,
+      "after": 370.00000059604645,
+      "situations": 32
+    },
+    "connections86-work-267": {
+      "before": 400,
+      "after": 399.9999957084656,
+      "situations": 33
+    },
+    "connections86-creative-80": {
+      "before": 474,
+      "after": 474.0000013113022,
+      "situations": 32
+    },
+    "connections86-work-241": {
+      "before": 449,
+      "after": 448.99999928474426,
+      "situations": 33
+    },
+    "connections86-places-166": {
+      "before": 442,
+      "after": 441.9999976158142,
+      "situations": 33
+    },
+    "connections86-places-104": {
+      "before": 420,
+      "after": 420.00000166893005,
+      "situations": 32
+    },
+    "connections86-places-177": {
+      "before": 305,
+      "after": 305.0,
+      "situations": 24
+    },
+    "connections86-work-243": {
+      "before": 467,
+      "after": 467.00000286102295,
+      "situations": 34
+    },
+    "connections86-places-138": {
+      "before": 356,
+      "after": 356.000000834465,
+      "situations": 33
+    },
+    "connections86-creative-13": {
+      "before": 454,
+      "after": 453.9999997615814,
+      "situations": 31
+    },
+    "connections86-creative-60": {
+      "before": 372,
+      "after": 371.9999998807907,
+      "situations": 31
+    },
+    "connections86-work-248": {
+      "before": 429,
+      "after": 428.9999978542328,
+      "situations": 31
+    },
+    "connections86-work-219": {
+      "before": 462,
+      "after": 462.00000381469727,
+      "situations": 32
+    },
+    "connections86-creative-9": {
+      "before": 499,
+      "after": 499.00000500679016,
+      "situations": 31
+    },
+    "connections86-places-172": {
+      "before": 479,
+      "after": 479.0000009536743,
+      "situations": 33
+    },
+    "connections86-places-191": {
+      "before": 389,
+      "after": 389.0000009536743,
+      "situations": 33
+    },
+    "connections86-creative-42": {
+      "before": 432,
+      "after": 432.00000262260437,
+      "situations": 34
+    },
+    "connections86-places-188": {
+      "before": 532,
+      "after": 532.0000033378601,
+      "situations": 34
+    },
+    "connections86-work-261": {
+      "before": 312,
+      "after": 311.99999725818634,
+      "situations": 32
+    },
+    "connections86-creative-7": {
+      "before": 372,
+      "after": 372.0000021457672,
+      "situations": 32
+    },
+    "connections86-places-185": {
+      "before": 469,
+      "after": 469.00000393390656,
+      "situations": 33
+    },
+    "connections86-places-190": {
+      "before": 419,
+      "after": 419.0000011920929,
+      "situations": 33
+    },
+    "connections86-places-187": {
+      "before": 511,
+      "after": 511.00000262260437,
+      "situations": 34
+    },
+    "connections86-places-106": {
+      "before": 538,
+      "after": 538.0,
+      "situations": 32
+    },
+    "connections86-places-148": {
+      "before": 447,
+      "after": 447.0000047683716,
+      "situations": 32
+    },
+    "connections86-work-273": {
+      "before": 322,
+      "after": 322.00000047683716,
+      "situations": 33
+    },
+    "connections86-creative-20": {
+      "before": 439,
+      "after": 439.0000010728836,
+      "situations": 34
+    },
+    "connections86-places-171": {
+      "before": 469,
+      "after": 469.00000190734863,
+      "situations": 32
+    },
+    "connections86-creative-62": {
+      "before": 366,
+      "after": 366.00000035762787,
+      "situations": 33
+    },
+    "connections86-creative-51": {
+      "before": 352,
+      "after": 352.0,
+      "situations": 32
+    },
+    "connections86-work-208": {
+      "before": 471,
+      "after": 471.00000190734863,
+      "situations": 33
+    },
+    "connections86-work-269": {
+      "before": 440,
+      "after": 440.00000190734863,
+      "situations": 32
+    },
+    "connections86-work-290": {
+      "before": 365,
+      "after": 364.9999979734421,
+      "situations": 33
+    },
+    "connections86-creative-11": {
+      "before": 358,
+      "after": 358.00000274181366,
+      "situations": 32
+    },
+    "connections86-places-126": {
+      "before": 582,
+      "after": 582.0000032186508,
+      "situations": 33
+    },
+    "connections86-places-107": {
+      "before": 549,
+      "after": 549.0000056028366,
+      "situations": 34
+    },
+    "connections86-work-262": {
+      "before": 347,
+      "after": 347.0,
+      "situations": 33
+    },
+    "connections86-work-286": {
+      "before": 302,
+      "after": 302.0000001192093,
+      "situations": 33
+    },
+    "connections86-places-145": {
+      "before": 378,
+      "after": 378.0,
+      "situations": 32
+    },
+    "connections86-places-152": {
+      "before": 507,
+      "after": 506.99999713897705,
+      "situations": 34
+    },
+    "connections86-creative-61": {
+      "before": 432,
+      "after": 432.00000035762787,
+      "situations": 32
+    },
+    "connections86-places-144": {
+      "before": 361,
+      "after": 361.00000178813934,
+      "situations": 32
+    },
+    "connections86-creative-82": {
+      "before": 443,
+      "after": 443.0000009536743,
+      "situations": 33
+    },
+    "connections86-work-245": {
+      "before": 434,
+      "after": 433.9999969005585,
+      "situations": 32
+    },
+    "connections86-creative-39": {
+      "before": 371,
+      "after": 371.00000047683716,
+      "situations": 34
+    },
+    "connections86-creative-5": {
+      "before": 528,
+      "after": 527.9999998807907,
+      "situations": 34
+    },
+    "connections86-work-215": {
+      "before": 497,
+      "after": 497.00000286102295,
+      "situations": 33
+    },
+    "connections86-work-268": {
+      "before": 355,
+      "after": 355.00000393390656,
+      "situations": 32
+    },
+    "connections86-places-119": {
+      "before": 408,
+      "after": 408.0000014305115,
+      "situations": 32
+    },
+    "connections86-creative-78": {
+      "before": 411,
+      "after": 411.000003695488,
+      "situations": 33
+    },
+    "connections86-creative-47": {
+      "before": 372,
+      "after": 372.0000030994415,
+      "situations": 32
+    },
+    "connections86-creative-25": {
+      "before": 401,
+      "after": 400.99999928474426,
+      "situations": 34
+    },
+    "connections86-creative-0": {
+      "before": 349,
+      "after": 348.9999998807907,
+      "situations": 33
+    },
+    "connections86-work-200": {
+      "before": 357,
+      "after": 357.0000014305115,
+      "situations": 32
+    },
+    "connections86-places-186": {
+      "before": 426,
+      "after": 426.00000154972076,
+      "situations": 31
+    },
+    "connections86-places-118": {
+      "before": 424,
+      "after": 424.0000022649765,
+      "situations": 34
+    },
+    "connections86-places-103": {
+      "before": 419,
+      "after": 419.00000417232513,
+      "situations": 33
+    },
+    "connections86-places-178": {
+      "before": 539,
+      "after": 539.0000013113022,
+      "situations": 32
+    },
+    "connections86-creative-69": {
+      "before": 352,
+      "after": 352.00000298023224,
+      "situations": 33
+    },
+    "connections86-places-134": {
+      "before": 488,
+      "after": 487.9999978542328,
+      "situations": 33
+    },
+    "connections86-places-176": {
+      "before": 123,
+      "after": 123.00000023841858,
+      "situations": 22
+    },
+    "connections86-places-157": {
+      "before": 164,
+      "after": 164.00000095367432,
+      "situations": 20
+    },
+    "connections86-places-135": {
+      "before": 440,
+      "after": 439.99999737739563,
+      "situations": 33
+    },
+    "connections86-creative-31": {
+      "before": 489,
+      "after": 488.999999165535,
+      "situations": 31
+    },
+    "connections86-places-155": {
+      "before": 382,
+      "after": 382.00000262260437,
+      "situations": 32
+    },
+    "connections86-creative-3": {
+      "before": 407,
+      "after": 407.00000166893005,
+      "situations": 34
+    },
+    "connections86-work-274": {
+      "before": 498,
+      "after": 498.0000033378601,
+      "situations": 34
+    },
+    "connections86-work-226": {
+      "before": 444,
+      "after": 443.9999985694885,
+      "situations": 32
+    },
+    "connections86-places-137": {
+      "before": 481,
+      "after": 481.0000011920929,
+      "situations": 33
+    },
+    "connections86-creative-72": {
+      "before": 380,
+      "after": 380.0,
+      "situations": 33
+    },
+    "connections86-creative-26": {
+      "before": 443,
+      "after": 443.0,
+      "situations": 34
+    },
+    "connections86-work-276": {
+      "before": 331,
+      "after": 331.0000022649765,
+      "situations": 34
+    },
+    "connections86-creative-10": {
+      "before": 472,
+      "after": 472.00000262260437,
+      "situations": 33
+    },
+    "connections86-work-254": {
+      "before": 381,
+      "after": 381.00000059604645,
+      "situations": 32
+    },
+    "connections86-creative-89": {
+      "before": 325,
+      "after": 325.0000002384186,
+      "situations": 31
+    },
+    "connections86-work-296": {
+      "before": 326,
+      "after": 326.0000025033951,
+      "situations": 32
+    },
+    "connections86-creative-53": {
+      "before": 458,
+      "after": 458.0000046491623,
+      "situations": 34
+    },
+    "connections86-creative-50": {
+      "before": 423,
+      "after": 423.00000381469727,
+      "situations": 33
+    },
+    "connections86-places-197": {
+      "before": 348,
+      "after": 348.0000002384186,
+      "situations": 32
+    },
+    "connections86-places-128": {
+      "before": 534,
+      "after": 534.0000026226044,
+      "situations": 33
+    },
+    "connections86-places-113": {
+      "before": 453,
+      "after": 453.0000021457672,
+      "situations": 33
+    },
+    "connections86-work-270": {
+      "before": 379,
+      "after": 378.9999988079071,
+      "situations": 33
+    },
+    "connections86-creative-30": {
+      "before": 407,
+      "after": 407.00000047683716,
+      "situations": 31
+    },
+    "connections86-work-255": {
+      "before": 394,
+      "after": 394.00000190734863,
+      "situations": 33
+    },
+    "connections86-creative-29": {
+      "before": 377,
+      "after": 377.0000025033951,
+      "situations": 34
+    },
+    "connections86-places-132": {
+      "before": 376,
+      "after": 376.0000013113022,
+      "situations": 33
+    },
+    "connections86-creative-85": {
+      "before": 470,
+      "after": 470.0000009536743,
+      "situations": 34
+    },
+    "connections86-places-193": {
+      "before": 480,
+      "after": 479.99999952316284,
+      "situations": 33
+    },
+    "connections86-creative-56": {
+      "before": 407,
+      "after": 407.00000047683716,
+      "situations": 31
+    },
+    "connections86-creative-1": {
+      "before": 410,
+      "after": 410.0000014305115,
+      "situations": 32
+    },
+    "connections86-work-228": {
+      "before": 398,
+      "after": 398.00000262260437,
+      "situations": 33
+    },
+    "connections86-creative-63": {
+      "before": 404,
+      "after": 404.00000178813934,
+      "situations": 31
+    },
+    "connections86-work-204": {
+      "before": 313,
+      "after": 313.00000417232513,
+      "situations": 32
+    },
+    "connections86-work-233": {
+      "before": 502,
+      "after": 502.0000032186508,
+      "situations": 33
+    },
+    "connections86-places-156": {
+      "before": 451,
+      "after": 451.0000023841858,
+      "situations": 33
+    },
+    "connections86-places-199": {
+      "before": 358,
+      "after": 358.0000023841858,
+      "situations": 31
+    },
+    "connections86-places-125": {
+      "before": 455,
+      "after": 455.000003695488,
+      "situations": 33
+    },
+    "connections86-places-131": {
+      "before": 488,
+      "after": 488.0000054836273,
+      "situations": 33
+    },
+    "connections86-places-189": {
+      "before": 442,
+      "after": 442.00000035762787,
+      "situations": 33
+    },
+    "connections86-creative-38": {
+      "before": 434,
+      "after": 434.00000190734863,
+      "situations": 34
+    },
+    "connections86-work-287": {
+      "before": 476,
+      "after": 476.00000286102295,
+      "situations": 32
+    },
+    "connections86-work-220": {
+      "before": 439,
+      "after": 439.0000023841858,
+      "situations": 32
+    },
+    "connections86-work-246": {
+      "before": 405,
+      "after": 404.9999989271164,
+      "situations": 33
+    },
+    "connections86-creative-23": {
+      "before": 239,
+      "after": 238.99999868869781,
+      "situations": 23
+    },
+    "connections86-creative-40": {
+      "before": 320,
+      "after": 320.00000035762787,
+      "situations": 32
+    },
+    "connections86-work-277": {
+      "before": 508,
+      "after": 507.99999809265137,
+      "situations": 33
+    },
+    "connections86-places-184": {
+      "before": 244,
+      "after": 243.9999989271164,
+      "situations": 26
+    },
+    "connections86-places-150": {
+      "before": 371,
+      "after": 370.99999833106995,
+      "situations": 33
+    },
+    "connections86-places-102": {
+      "before": 449,
+      "after": 449.0000022649765,
+      "situations": 32
+    },
+    "connections86-work-247": {
+      "before": 425,
+      "after": 425.0000010728836,
+      "situations": 32
+    },
+    "connections86-work-264": {
+      "before": 418,
+      "after": 418.0000034570694,
+      "situations": 31
+    },
+    "connections86-places-109": {
+      "before": 447,
+      "after": 446.99999964237213,
+      "situations": 33
+    },
+    "connections86-creative-55": {
+      "before": 447,
+      "after": 447.0000046491623,
+      "situations": 32
+    },
+    "connections86-work-281": {
+      "before": 372,
+      "after": 371.9999997615814,
+      "situations": 32
+    },
+    "connections86-work-224": {
+      "before": 386,
+      "after": 385.9999976158142,
+      "situations": 31
+    },
+    "connections86-creative-6": {
+      "before": 408,
+      "after": 407.9999990463257,
+      "situations": 33
+    },
+    "connections86-places-181": {
+      "before": 444,
+      "after": 444.00000190734863,
+      "situations": 33
+    },
+    "connections86-creative-37": {
+      "before": 437,
+      "after": 436.99999928474426,
+      "situations": 33
+    },
+    "connections86-places-129": {
+      "before": 359,
+      "after": 359.0000020265579,
+      "situations": 31
+    },
+    "connections86-work-234": {
+      "before": 364,
+      "after": 364.0000021457672,
+      "situations": 34
+    },
+    "connections86-creative-49": {
+      "before": 406,
+      "after": 405.99999940395355,
+      "situations": 33
+    },
+    "connections86-places-182": {
+      "before": 476,
+      "after": 475.99999928474426,
+      "situations": 33
+    },
+    "connections86-work-210": {
+      "before": 391,
+      "after": 391.0000001192093,
+      "situations": 33
+    },
+    "connections86-creative-22": {
+      "before": 402,
+      "after": 402.00000512599945,
+      "situations": 31
+    },
+    "connections86-creative-21": {
+      "before": 450,
+      "after": 450.0000014305115,
+      "situations": 34
+    },
+    "connections86-places-194": {
+      "before": 413,
+      "after": 413.0000025033951,
+      "situations": 34
+    },
+    "connections86-creative-32": {
+      "before": 315,
+      "after": 315.000000834465,
+      "situations": 26
+    },
+    "connections86-creative-44": {
+      "before": 329,
+      "after": 329.00000035762787,
+      "situations": 33
+    },
+    "connections86-places-169": {
+      "before": 448,
+      "after": 448.000004529953,
+      "situations": 32
+    },
+    "connections86-creative-96": {
+      "before": 415,
+      "after": 415.00000154972076,
+      "situations": 31
+    },
+    "connections86-creative-75": {
+      "before": 344,
+      "after": 344.0000022649765,
+      "situations": 32
+    },
+    "connections86-work-206": {
+      "before": 435,
+      "after": 434.99999821186066,
+      "situations": 33
+    },
+    "connections86-work-293": {
+      "before": 290,
+      "after": 290.0000009536743,
+      "situations": 34
+    },
+    "connections86-creative-45": {
+      "before": 345,
+      "after": 345.00000154972076,
+      "situations": 32
+    },
+    "connections86-creative-14": {
+      "before": 384,
+      "after": 384.00000190734863,
+      "situations": 33
+    },
+    "connections86-work-227": {
+      "before": 409,
+      "after": 409.0000030994415,
+      "situations": 34
+    },
+    "connections86-places-154": {
+      "before": 365,
+      "after": 364.99999928474426,
+      "situations": 33
+    },
+    "connections86-places-174": {
+      "before": 467,
+      "after": 467.0000013113022,
+      "situations": 33
+    },
+    "connections86-creative-28": {
+      "before": 397,
+      "after": 397.0000013113022,
+      "situations": 33
+    },
+    "connections86-places-116": {
+      "before": 434,
+      "after": 434.0000023841858,
+      "situations": 33
+    },
+    "connections86-work-250": {
+      "before": 303,
+      "after": 303.0000013113022,
+      "situations": 33
+    },
+    "connections86-work-284": {
+      "before": 435,
+      "after": 435.0,
+      "situations": 33
+    },
+    "connections86-creative-15": {
+      "before": 363,
+      "after": 362.99999737739563,
+      "situations": 33
+    },
+    "connections86-work-223": {
+      "before": 439,
+      "after": 439.00000298023224,
+      "situations": 33
+    },
+    "connections86-places-163": {
+      "before": 351,
+      "after": 350.99999845027924,
+      "situations": 31
+    },
+    "connections86-work-279": {
+      "before": 377,
+      "after": 376.999999165535,
+      "situations": 33
+    },
+    "connections86-work-231": {
+      "before": 447,
+      "after": 447.0000011920929,
+      "situations": 34
+    },
+    "connections86-work-266": {
+      "before": 430,
+      "after": 430.00000047683716,
+      "situations": 33
+    },
+    "connections86-work-283": {
+      "before": 467,
+      "after": 466.99999952316284,
+      "situations": 33
+    },
+    "connections86-creative-68": {
+      "before": 360,
+      "after": 360.000000834465,
+      "situations": 33
+    },
+    "connections86-creative-91": {
+      "before": 486,
+      "after": 486.00000524520874,
+      "situations": 34
+    },
+    "connections86-work-232": {
+      "before": 436,
+      "after": 435.999999165535,
+      "situations": 33
+    },
+    "connections86-places-195": {
+      "before": 503,
+      "after": 502.9999988079071,
+      "situations": 33
+    },
+    "connections86-places-105": {
+      "before": 348,
+      "after": 348.000000834465,
+      "situations": 33
+    },
+    "connections86-places-141": {
+      "before": 481,
+      "after": 480.99999940395355,
+      "situations": 33
+    },
+    "connections86-work-263": {
+      "before": 464,
+      "after": 464.0000011920929,
+      "situations": 33
+    },
+    "connections86-work-221": {
+      "before": 400,
+      "after": 400.0000010728836,
+      "situations": 33
+    },
+    "connections86-creative-97": {
+      "before": 435,
+      "after": 435.0000057220459,
+      "situations": 34
+    },
+    "connections86-creative-36": {
+      "before": 325,
+      "after": 325.0000010728836,
+      "situations": 29
+    },
+    "connections86-creative-98": {
+      "before": 238,
+      "after": 238.00000202655792,
+      "situations": 25
+    },
+    "connections86-places-139": {
+      "before": 166,
+      "after": 165.99999976158142,
+      "situations": 22
+    },
+    "connections86-work-278": {
+      "before": 358,
+      "after": 358.0000010728836,
+      "situations": 32
+    },
+    "connections86-places-123": {
+      "before": 345,
+      "after": 345.0000001192093,
+      "situations": 33
+    },
+    "connections86-creative-83": {
+      "before": 373,
+      "after": 373.00000071525574,
+      "situations": 31
+    },
+    "connections86-work-229": {
+      "before": 359,
+      "after": 359.00000047683716,
+      "situations": 32
+    },
+    "connections86-places-165": {
+      "before": 559,
+      "after": 559.000000834465,
+      "situations": 34
+    },
+    "connections86-places-127": {
+      "before": 517,
+      "after": 517.0000026226044,
+      "situations": 32
+    },
+    "connections86-creative-84": {
+      "before": 353,
+      "after": 352.9999998807907,
+      "situations": 34
+    },
+    "connections86-work-285": {
+      "before": 463,
+      "after": 462.9999998807907,
+      "situations": 34
+    },
+    "connections86-work-299": {
+      "before": 452,
+      "after": 451.9999989271164,
+      "situations": 33
+    },
+    "connections86-places-147": {
+      "before": 465,
+      "after": 464.99999964237213,
+      "situations": 33
+    },
+    "connections86-places-192": {
+      "before": 457,
+      "after": 457.00000059604645,
+      "situations": 34
+    },
+    "connections86-places-115": {
+      "before": 480,
+      "after": 480.00000536441803,
+      "situations": 34
+    },
+    "connections86-places-164": {
+      "before": 506,
+      "after": 506.0000002384186,
+      "situations": 34
+    },
+    "connections86-work-218": {
+      "before": 506,
+      "after": 505.9999974966049,
+      "situations": 33
+    },
+    "connections86-work-202": {
+      "before": 334,
+      "after": 334.00000190734863,
+      "situations": 32
+    },
+    "connections86-work-214": {
+      "before": 401,
+      "after": 401.0000020265579,
+      "situations": 31
+    },
+    "connections86-work-280": {
+      "before": 420,
+      "after": 420.00000047683716,
+      "situations": 33
+    },
+    "connections86-places-111": {
+      "before": 490,
+      "after": 490.00000274181366,
+      "situations": 32
+    },
+    "connections86-places-160": {
+      "before": 369,
+      "after": 369.000000834465,
+      "situations": 32
+    },
+    "connections86-creative-16": {
+      "before": 317,
+      "after": 316.99999845027924,
+      "situations": 31
+    },
+    "connections86-creative-77": {
+      "before": 406,
+      "after": 406.00000190734863,
+      "situations": 32
+    },
+    "connections86-work-238": {
+      "before": 467,
+      "after": 466.999999165535,
+      "situations": 34
+    },
+    "connections86-places-198": {
+      "before": 389,
+      "after": 389.0000001192093,
+      "situations": 34
+    },
+    "connections86-work-237": {
+      "before": 386,
+      "after": 386.0000023841858,
+      "situations": 33
+    },
+    "connections86-creative-93": {
+      "before": 359,
+      "after": 358.99999833106995,
+      "situations": 33
+    },
+    "connections86-places-143": {
+      "before": 482,
+      "after": 482.0000025033951,
+      "situations": 32
+    },
+    "connections86-creative-86": {
+      "before": 483,
+      "after": 483.000000834465,
+      "situations": 33
+    },
+    "connections86-work-271": {
+      "before": 395,
+      "after": 395.000000834465,
+      "situations": 33
+    },
+    "connections86-work-211": {
+      "before": 433,
+      "after": 432.99999833106995,
+      "situations": 34
+    },
+    "connections86-places-117": {
+      "before": 450,
+      "after": 450.0000025033951,
+      "situations": 31
+    },
+    "connections86-work-275": {
+      "before": 398,
+      "after": 398.0000002384186,
+      "situations": 33
+    },
+    "connections86-work-282": {
+      "before": 404,
+      "after": 404.0000032186508,
+      "situations": 32
+    },
+    "connections86-places-158": {
+      "before": 380,
+      "after": 379.9999997615814,
+      "situations": 32
+    },
+    "connections86-work-288": {
+      "before": 489,
+      "after": 488.99999821186066,
+      "situations": 32
+    },
+    "connections86-creative-74": {
+      "before": 427,
+      "after": 427.0000013113022,
+      "situations": 32
+    },
+    "connections86-creative-66": {
+      "before": 369,
+      "after": 368.99999940395355,
+      "situations": 32
+    }
+  },
+  "scope": "Verified multi-goal graph teaching only. All intact rows stay. Merged weights preserve per-situation decision mass."
+}

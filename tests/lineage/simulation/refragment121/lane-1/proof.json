@@ -1,0 +1,38 @@
+{
+  "fold": 1,
+  "source": "b84373fe7c0de8cc96a8091acb6198f913b2fcea2406b6525c89b933adac97e4",
+  "outputs": {
+    "input4.npz": "ce7112f067f0e8bd409ac3cd796872b13adcd64e74b2d2a42712dc71f3c476ea",
+    "input4.json": "5c1941eef6b1da6b57deea34eeb0410935b0b5c4fa585f8638b2e3c8a604cde0",
+    "input4.jsonl": "1084b611ff1cefe1d1ddbf0c603d3dc82fea614af618a6be5ad234593f395769",
+    "overlap.json": "63b7ac99f806912b05197a295cb622c4be275210fecf2904120aba63c706ccf3"
+  },
+  "old": {
+    "merged": 1351,
+    "existingWhole": 683,
+    "aligned": 284,
+    "retained": 319
+  },
+  "new": {
+    "merged": 961,
+    "existingWhole": 0,
+    "aligned": 284,
+    "retained": 319
+  },
+  "operations": {
+    "tool.draw-find": 2758,
+    "tool.draw-arrow": 1747,
+    "STOP": 1564,
+    "tool.draw-node": 1011,
+    "tool.draw-set": 179
+  },
+  "scripts": {
+    "bridge.mjs": "cf3310e184d9f20124e6f22c8be93b23d9ef9f753138a8fc452bd94971a96e75",
+    "pack.py": "30b11ee4542829a7c18facdd1c4043ac5fdf265636f324b04853bc73f51d50eb"
+  },
+  "helpers": {
+    "tools/simulation/fit.py": "88d3eea80fddfc131fc0f50618991002b9c34f6ddef2d806750babb75dbec80f",
+    "tools/context/fit.py": "81de8de78ff107afdb53045c7567c79103f0c5f8f3a23b2c6be148668a7c517e",
+    "models/common/training/batches.py": "0fc5b6de26292bb66e045891a3d92f7efc2eeae79206ceb4be2d8924e9d899eb"
+  }
+}
