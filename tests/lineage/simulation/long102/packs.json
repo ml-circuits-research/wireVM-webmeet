@@ -1,0 +1,300 @@
+{
+  "collection": "4fff94f84f8145700936c11211539604974b6148147ed49302f79028ce0f2318",
+  "control": "47e93ea3f22aeb79c0ef22ac25924ebd0d31d8c9bb1d3f951ba3bc13206ee7dc",
+  "implementation": {
+    "tools/simulation/fit.py": "8bc0892b6d1d53eea0d30d466823b2378c33329666c0a667d4c047c0ada751bc",
+    "tools/simulation/fit31/encode.mjs": "25e21607decc7dff7f51b50b5c89132701dcedd96fb6607da43eaf069a63217d",
+    "tools/simulation/fit31/prepare.py": "e710d34f91116ccf943c013895287ebd5085744d0a66126b114c8770ea6b0cf0",
+    "tools/simulation/long102/collect.py": "ea5499598c8a5a5f75cfa513f343ffcc298b66b443f51e5bd2c644c8e121fc96",
+    "tools/simulation/long102/common.py": "28b71cd74eeb1951c65f0342b06af64cf56822fea6b4962d1697d6136a10a53e",
+    "tools/simulation/long102/pack.py": "146fb86ca37e0be36874cfebb9ae0ca99051ad2951e68fb3132647ccae849714",
+    "tools/simulation/long102/schedule.py": "9cd6f1a1e8c8a9e543eebcbb42c3031628f89bc3f039b195fe3bbc259ce96bba",
+    "tools/simulation/paths100/recorded.mjs": "26cbddfb5d8a77b98b36ea794c49bfda9d22a49b3ab48090b22a56d453b06a5d"
+  },
+  "ledger": "5e56aa911bd7255be73d4692726a7b16c4e8c45d4e171c33a7c6197203630e78",
+  "mapping": {
+    "openings86/paired/trunk59-a-changed-0": "long102/a/collected/packs/patch-065",
+    "openings86/paired/trunk59-a-changed-1": "long102/a/collected/packs/patch-066",
+    "openings86/paired/trunk59-a-changed-2": "long102/a/collected/packs/patch-067",
+    "openings86/paired/trunk59-a-changed-3": "long102/a/collected/packs/patch-068",
+    "trunk59/s1/bound54-mass38-drawFill39": "long102/a/collected/packs/patch-010",
+    "trunk59/s1/bound54-mass38-drawPlans38": "long102/a/collected/packs/patch-003",
+    "trunk59/s1/bound54-mass38-pairs39-00": "long102/a/collected/packs/patch-014",
+    "trunk59/s1/bound54-mass38-pairs39-01": "long102/a/collected/packs/patch-015",
+    "trunk59/s1/bound54-mass38-pairs39-02": "long102/a/collected/packs/patch-016",
+    "trunk59/s1/bound54-mass38-pairs39-03": "long102/a/collected/packs/patch-017",
+    "trunk59/s1/bound54-mass38-pairs39-04": "long102/a/collected/packs/patch-018",
+    "trunk59/s1/bound54-mass38-pairs39-05": "long102/a/collected/packs/patch-019",
+    "trunk59/s1/bound54-mass38-pairs39-06": "long102/a/collected/packs/patch-020",
+    "trunk59/s1/bound54-mass38-pairs39-07": "long102/a/collected/packs/patch-021",
+    "trunk59/s1/bound54-stories35-scene": "long102/a/collected/packs/patch-001",
+    "trunk59/s1/conversationPlans38-returns": "long102/a/collected/packs/patch-025",
+    "trunk59/s1/relabel54-conversationPlans38-flows": "long102/a/collected/packs/patch-008",
+    "trunk59/s1/relabel54-mass38-name39-balanced": "long102/a/collected/packs/patch-002"
+  },
+  "menu": "dcf9aa0f163d46946437f9138a52f52a9597503284c7c88c41b9e48401b79ec6",
+  "projection": {
+    "all.changed": 6269,
+    "all.equal": 23087,
+    "copy.changed": 937,
+    "copy.equal": 9299,
+    "node.changed": 3258,
+    "node.equal": 13768,
+    "shape.changed": 824,
+    "shape.equal": 19
+  },
+  "proofs": {
+    "long102/a/collected/packs/patch-001": "3d5b2fd46bc3abe0cf5f8706ae7ff151634a9351c8a39178035b06c9446dcf96",
+    "long102/a/collected/packs/patch-002": "44a20e51c92fad2cb6b3e55713cb28d4c54f0ed6e43bd8f0d16d6fa8e3b45805",
+    "long102/a/collected/packs/patch-003": "e99a865d8aa000b543117951ef9a9d432ce8ea15fe4a7b3ce73fa092dfb2e428",
+    "long102/a/collected/packs/patch-008": "072efdb6d5ed1418e2f2f7dc49252558c431d4458873eab228f84f479b0a9905",
+    "long102/a/collected/packs/patch-010": "195defc634534221992b58a693e7e18cc59b7c3b6644b36b97aa630985bd4f21",
+    "long102/a/collected/packs/patch-014": "43e88ca1df9a56dc7168c17fd95f96ce58f03c97f60b452cfc8643328920a436",
+    "long102/a/collected/packs/patch-015": "e0bbb28c31ea21f4aeaac6b0ee37cd7ec86ecfc201e8abbd7f32cb86274489d7",
+    "long102/a/collected/packs/patch-016": "700aaf84335c5956675f45e18123ee71e9f7785869bacc646a04e8b25f2efd8e",
+    "long102/a/collected/packs/patch-017": "320602b5aa5020160e2db5ee90480b0bdcbf23d48f099d6f4898a5f2612fd570",
+    "long102/a/collected/packs/patch-018": "a669bbf44b8417bf3a9b2f4286d7a84841e7e52ff260f6fe5ad5b7bc271b6a26",
+    "long102/a/collected/packs/patch-019": "8e5d223ae13d9cd7364fcbc21cc68bc94786c0438725e5f5107f23efc3f0db0a",
+    "long102/a/collected/packs/patch-020": "47581e2dc14cd150c7b5dc02c336001161312b49129d01ee9fdad0056fac8680",
+    "long102/a/collected/packs/patch-021": "353a33f02597563293a2348699186b3bc4aff2c29a600b1e727854a40ca2da10",
+    "long102/a/collected/packs/patch-025": "28e9f62b6ce73668db0766bedd99097b8f5c8e2c30427cb3fa6151775430a029",
+    "long102/a/collected/packs/patch-065": "b78bbc533ff95d75fb9f838a6e3e75706cc14ddcabdc5b0e3d7b95fe9f830416",
+    "long102/a/collected/packs/patch-066": "c69c5a010d574c15a37240a7559ab9b16177c3f45ba138572185875ff219fdab",
+    "long102/a/collected/packs/patch-067": "ad8e54235a37986d8a0ba5aa87e271182e3306d1950b6544096b32b8b22980e8",
+    "long102/a/collected/packs/patch-068": "6025cb61c58fae87217e0a80652820c91289f523b08de6fb6f0ac78d033e8f63"
+  },
+  "reader": {
+    "bundle": "0ebcc5f74057f06b59b13b179a419dd2e52aab478b070652a4f1ce0e428cd93e",
+    "model": "23342f01014c631b3e9fc6275711ea44344f70e47f6b5e6bf7aa76facdc66f1c"
+  },
+  "rows": 223984,
+  "selection": {
+    "long102/a/collected/packs/patch-001": {
+      "original": "trunk59/s1/bound54-stories35-scene",
+      "proof": "3d5b2fd46bc3abe0cf5f8706ae7ff151634a9351c8a39178035b06c9446dcf96",
+      "replacements": 1641,
+      "rows": 1654,
+      "trace": "022f58081da4d015fe579f9521196e6662099571b7695e2a027662bef543de46"
+    },
+    "long102/a/collected/packs/patch-002": {
+      "original": "trunk59/s1/relabel54-mass38-name39-balanced",
+      "proof": "44a20e51c92fad2cb6b3e55713cb28d4c54f0ed6e43bd8f0d16d6fa8e3b45805",
+      "replacements": 329,
+      "rows": 3201,
+      "trace": "c6fc17588ae847c16453513c8465438b4d048ba279f12e3a30cf819ddcf3d5af"
+    },
+    "long102/a/collected/packs/patch-003": {
+      "original": "trunk59/s1/bound54-mass38-drawPlans38",
+      "proof": "e99a865d8aa000b543117951ef9a9d432ce8ea15fe4a7b3ce73fa092dfb2e428",
+      "replacements": 215,
+      "rows": 1630,
+      "trace": "2b08286fae555fe7588561fa4250f23acbed4b991d234b3a0c45c056757e2a38"
+    },
+    "long102/a/collected/packs/patch-008": {
+      "original": "trunk59/s1/relabel54-conversationPlans38-flows",
+      "proof": "072efdb6d5ed1418e2f2f7dc49252558c431d4458873eab228f84f479b0a9905",
+      "replacements": 16,
+      "rows": 111,
+      "trace": "5d4c28a2b220ad23719198e28fc58d8d451e5ac021ab8cef44bf1c8950d1cec8"
+    },
+    "long102/a/collected/packs/patch-010": {
+      "original": "trunk59/s1/bound54-mass38-drawFill39",
+      "proof": "195defc634534221992b58a693e7e18cc59b7c3b6644b36b97aa630985bd4f21",
+      "replacements": 5,
+      "rows": 74,
+      "trace": "bf2a15a77979dc05b566fb54647fd7b0b5f09d8944ca75aa4c58ea9a3fb9b552"
+    },
+    "long102/a/collected/packs/patch-014": {
+      "original": "trunk59/s1/bound54-mass38-pairs39-00",
+      "proof": "43e88ca1df9a56dc7168c17fd95f96ce58f03c97f60b452cfc8643328920a436",
+      "replacements": 249,
+      "rows": 1467,
+      "trace": "348cfff5700fbe32124c23b8dfd849c6c2b2c7e43bacc850e24252efa6ba6ee9"
+    },
+    "long102/a/collected/packs/patch-015": {
+      "original": "trunk59/s1/bound54-mass38-pairs39-01",
+      "proof": "e0bbb28c31ea21f4aeaac6b0ee37cd7ec86ecfc201e8abbd7f32cb86274489d7",
+      "replacements": 164,
+      "rows": 1403,
+      "trace": "a415bb2394212fa7b83e86beec50d3a39df048606ab4ab31978a2ab9a0aa882d"
+    },
+    "long102/a/collected/packs/patch-016": {
+      "original": "trunk59/s1/bound54-mass38-pairs39-02",
+      "proof": "700aaf84335c5956675f45e18123ee71e9f7785869bacc646a04e8b25f2efd8e",
+      "replacements": 154,
+      "rows": 1437,
+      "trace": "b3c7fd4c5c1079de73bcbea1b63263795f265ff3d2cbf2897521ae4320144d81"
+    },
+    "long102/a/collected/packs/patch-017": {
+      "original": "trunk59/s1/bound54-mass38-pairs39-03",
+      "proof": "320602b5aa5020160e2db5ee90480b0bdcbf23d48f099d6f4898a5f2612fd570",
+      "replacements": 151,
+      "rows": 1434,
+      "trace": "0f3e6702304cb73f8f087d41704c403596befdf813d5b698b70c4153c99357c3"
+    },
+    "long102/a/collected/packs/patch-018": {
+      "original": "trunk59/s1/bound54-mass38-pairs39-04",
+      "proof": "a669bbf44b8417bf3a9b2f4286d7a84841e7e52ff260f6fe5ad5b7bc271b6a26",
+      "replacements": 233,
+      "rows": 1433,
+      "trace": "feea2d4c1794a1315b605df2d2e75a6ffd4a02692f4584e49df715d81856a338"
+    },
+    "long102/a/collected/packs/patch-019": {
+      "original": "trunk59/s1/bound54-mass38-pairs39-05",
+      "proof": "8e5d223ae13d9cd7364fcbc21cc68bc94786c0438725e5f5107f23efc3f0db0a",
+      "replacements": 207,
+      "rows": 1426,
+      "trace": "41e779983c59167409bf9fd3bb78117478c84917ea59c3593babd0959a298fe7"
+    },
+    "long102/a/collected/packs/patch-020": {
+      "original": "trunk59/s1/bound54-mass38-pairs39-06",
+      "proof": "47581e2dc14cd150c7b5dc02c336001161312b49129d01ee9fdad0056fac8680",
+      "replacements": 227,
+      "rows": 1433,
+      "trace": "6ecea32f44e8c328cb8523809cfa4b722744c8c8e43d0fb8b0d228b252c029eb"
+    },
+    "long102/a/collected/packs/patch-021": {
+      "original": "trunk59/s1/bound54-mass38-pairs39-07",
+      "proof": "353a33f02597563293a2348699186b3bc4aff2c29a600b1e727854a40ca2da10",
+      "replacements": 190,
+      "rows": 1413,
+      "trace": "e4bb099aec4560bfe3b33a45ca409e9c078dd7c66b15ca5d9bddc28d5e172e01"
+    },
+    "long102/a/collected/packs/patch-025": {
+      "original": "trunk59/s1/conversationPlans38-returns",
+      "proof": "28e9f62b6ce73668db0766bedd99097b8f5c8e2c30427cb3fa6151775430a029",
+      "replacements": 8,
+      "rows": 1287,
+      "trace": "4bfdcded61a89173634f5f1186dc0a4b5c2eda5e38d823cdd13a9a22cc10bc52"
+    },
+    "long102/a/collected/packs/patch-065": {
+      "original": "openings86/paired/trunk59-a-changed-0",
+      "proof": "b78bbc533ff95d75fb9f838a6e3e75706cc14ddcabdc5b0e3d7b95fe9f830416",
+      "replacements": 275,
+      "rows": 1342,
+      "trace": "c71c784ba2be418666f4c28b9ba44df5993a51f61891cef48d6097733dcd36df"
+    },
+    "long102/a/collected/packs/patch-066": {
+      "original": "openings86/paired/trunk59-a-changed-1",
+      "proof": "c69c5a010d574c15a37240a7559ab9b16177c3f45ba138572185875ff219fdab",
+      "replacements": 288,
+      "rows": 1342,
+      "trace": "b45c71bb987922bb094a198a0daa65ee93f152d2fdab2ef11f341f662d8f7465"
+    },
+    "long102/a/collected/packs/patch-067": {
+      "original": "openings86/paired/trunk59-a-changed-2",
+      "proof": "ad8e54235a37986d8a0ba5aa87e271182e3306d1950b6544096b32b8b22980e8",
+      "replacements": 278,
+      "rows": 1341,
+      "trace": "fc90c34d0b081e04bfd62638e69ddada1006eea2d6848f6eb10161a7e17bb0c4"
+    },
+    "long102/a/collected/packs/patch-068": {
+      "original": "openings86/paired/trunk59-a-changed-3",
+      "proof": "6025cb61c58fae87217e0a80652820c91289f523b08de6fb6f0ac78d033e8f63",
+      "replacements": 276,
+      "rows": 1341,
+      "trace": "48ecd03bd4f775123d2d1d0d3ca43e07491f0f707bfc1a7781f79eb0fcdff7b7"
+    }
+  },
+  "source": "long102/a/collected",
+  "stage": "long102",
+  "status": {
+    "all": {
+      "keepDeferred": 575,
+      "keepEqual": 23086,
+      "keepOnError": 789,
+      "verified": 4906
+    },
+    "copy": {
+      "keepDeferred": 53,
+      "keepEqual": 9299,
+      "keepOnError": 42,
+      "verified": 842
+    },
+    "node": {
+      "keepDeferred": 485,
+      "keepEqual": 13768,
+      "keepOnError": 704,
+      "verified": 2069
+    },
+    "shape": {
+      "keepDeferred": 37,
+      "keepEqual": 19,
+      "keepOnError": 31,
+      "verified": 756
+    }
+  },
+  "summary": {
+    "all": {
+      "accepted": 4906,
+      "attempts": 5695,
+      "automaticSpacing": 488,
+      "cause.effect": 588,
+      "cause.pointer": 130,
+      "cause.transaction": 71,
+      "currentFailure": 357,
+      "earlierFailure": 432,
+      "exact": 2115,
+      "layoutAdded": 2303,
+      "olderContextOnly": 114,
+      "preserved": 789,
+      "replyChanged": 4200,
+      "syntaxChanged": 138,
+      "withChangedHistory": 1660
+    },
+    "conversation": {
+      "accepted": 32,
+      "attempts": 453,
+      "cause.effect": 421,
+      "earlierFailure": 421,
+      "layoutAdded": 32,
+      "olderContextOnly": 24,
+      "preserved": 421,
+      "replyChanged": 8,
+      "syntaxChanged": 0,
+      "withChangedHistory": 0
+    },
+    "diagram": {
+      "accepted": 2444,
+      "attempts": 2797,
+      "cause.effect": 167,
+      "cause.pointer": 115,
+      "cause.transaction": 71,
+      "currentFailure": 353,
+      "exact": 2115,
+      "layoutAdded": 329,
+      "olderContextOnly": 1,
+      "preserved": 353,
+      "replyChanged": 1869,
+      "syntaxChanged": 4,
+      "withChangedHistory": 0
+    },
+    "openings": {
+      "accepted": 770,
+      "attempts": 771,
+      "cause.pointer": 1,
+      "currentFailure": 1,
+      "layoutAdded": 770,
+      "olderContextOnly": 0,
+      "preserved": 1,
+      "replyChanged": 770,
+      "syntaxChanged": 60,
+      "withChangedHistory": 0
+    },
+    "stories": {
+      "accepted": 2430,
+      "attempts": 2445,
+      "automaticSpacing": 488,
+      "cause.pointer": 15,
+      "currentFailure": 4,
+      "earlierFailure": 11,
+      "layoutAdded": 1942,
+      "olderContextOnly": 89,
+      "preserved": 15,
+      "replyChanged": 2323,
+      "syntaxChanged": 134,
+      "withChangedHistory": 1660
+    }
+  },
+  "writer": "original authors"
+}
