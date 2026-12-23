@@ -1,0 +1,2294 @@
+{
+  "stage": "position98",
+  "control": "47e93ea3f22aeb79c0ef22ac25924ebd0d31d8c9bb1d3f951ba3bc13206ee7dc",
+  "menu": "dcf9aa0f163d46946437f9138a52f52a9597503284c7c88c41b9e48401b79ec6",
+  "reader": {
+    "model": "23342f01014c631b3e9fc6275711ea44344f70e47f6b5e6bf7aa76facdc66f1c",
+    "bundle": "0ebcc5f74057f06b59b13b179a419dd2e52aab478b070652a4f1ce0e428cd93e"
+  },
+  "zone": "position",
+  "rows": 25676,
+  "decisions": 104281,
+  "sources": {
+    "position98/packs-b/lane-0": {
+      "accepted": "faa78688b1b214a25fdba71f07ccc87212556e0dec30d74ae2e7d6bb26e9bac7",
+      "encoder": "c69a3b727855bdb5ff291d0ba7f43c2e0e4ec4ad9cd2e233b172045811c095bb",
+      "metadata": "4909adc365f55e96781b3ada8c597d388b1c843d0aecb5f177161ff37558f9f5",
+      "overlap": "0310e7fa86377f80b1d833e4a750dc14aa2132467c026dd7296d4f6a7361981e",
+      "packed": "f9e47227085520ab7093dd465eed86abf47796f060a9f5da0c233ad8fbdec6fb",
+      "rows": 4508,
+      "trace": "3824332109a77240816a4df030f29d2d2bb92783ed6522e4ece393a23dc89c08",
+      "writer": "position98",
+      "zone": "position",
+      "weightFile": "position98/weights/view-0.f32",
+      "weights": "dda7c83c48b5ef1f464784864c4e3a97061ebd7bd5341d29d6a4c948ee2d2db7"
+    },
+    "position98/packs-b/lane-1": {
+      "accepted": "21b1a33310896a21d483009dc8acbb24183fd26c60247a6890dbdf61f91cddd4",
+      "encoder": "c69a3b727855bdb5ff291d0ba7f43c2e0e4ec4ad9cd2e233b172045811c095bb",
+      "metadata": "ceffbaee27019763ee41edc5ded95167d84c7498297a278134ab20825812e1cc",
+      "overlap": "94078b0b7eb3e143ee973eb347a32efd4a8af441fe296abaefed4a57cc3fa59d",
+      "packed": "a6a2609fd879bf7be22b81677907ba7d6190f394346a99b1ada8107f7cca4624",
+      "rows": 4245,
+      "trace": "ae8bd046074e403d20acacdb13fb43991fe620dad8f2cb927df3e6b5cd71198a",
+      "writer": "position98",
+      "zone": "position",
+      "weightFile": "position98/weights/view-1.f32",
+      "weights": "331d02611f6b3987182400d2675c205f657bd0df1cb34d0ea4e54fcba6c7b256"
+    },
+    "position98/packs-b/lane-2": {
+      "accepted": "769702802daf8ea2f05a7bfdf2e4b8eb1fb5302984fe8c8550d7e1bf097739a9",
+      "encoder": "c69a3b727855bdb5ff291d0ba7f43c2e0e4ec4ad9cd2e233b172045811c095bb",
+      "metadata": "f71e8f3d3538bc21a842259f35ea7e754aa75874bcfe800d80a31b3335c0f7bb",
+      "overlap": "2025072bfe7e6398c9323945c6b9cd1e24afc6564286b32c465a26036262a4e2",
+      "packed": "8aa275401181522add5c58820bc3aee5c589e27d1a493a94ef8b73d9a7bf2269",
+      "rows": 4463,
+      "trace": "bc76623e75f8d3c13b9e806a0fb4df537ea8984656f3796be30e777c8067242e",
+      "writer": "position98",
+      "zone": "position",
+      "weightFile": "position98/weights/view-2.f32",
+      "weights": "c567ae23e04630208a20db2629e3952824165e8e90f3e2b788e2f38e0f81203f"
+    },
+    "position98/packs-b/lane-3": {
+      "accepted": "f436519eb4efbc3406fe79d45d47c91e4052952b49f2968331f437e90b0ac24b",
+      "encoder": "c69a3b727855bdb5ff291d0ba7f43c2e0e4ec4ad9cd2e233b172045811c095bb",
+      "metadata": "8eb0ff7c6354749e9ef7fc55c85c4f131545cbf2b3267bc29d79813eeaa2d665",
+      "overlap": "c1ef5b9810c1e23c4adc6bf22249721f9266badb625f4e9c2b88faf0f55e0505",
+      "packed": "f322b144e4b426eb54641c6a231deb024807816f0c5a31f2d3533df6e353b3f5",
+      "rows": 3474,
+      "trace": "1c0c7268597202c0a150acb7cc4d604fbd3e1a4de5ed08011a40841b03abf7bf",
+      "writer": "position98",
+      "zone": "position",
+      "weightFile": "position98/weights/view-3.f32",
+      "weights": "8ee8aea8e10112123bcf66e12180e10ebe272216098861f71c6f77ebe8042175"
+    },
+    "position98/packs-b/lane-4": {
+      "accepted": "a2885c4f82ac95f4e5947fc87c6b845f1506ad18e801b2280af00e776c2bfa0b",
+      "encoder": "c69a3b727855bdb5ff291d0ba7f43c2e0e4ec4ad9cd2e233b172045811c095bb",
+      "metadata": "1d246d9f55ecba8219e52886e7cf9b66a6c6a19e9073e09208a078f0a11859fe",
+      "overlap": "918d9db61e2313b1e0624ac6c76941189046e6d286bd17ae66cdb1ffcb6702a4",
+      "packed": "065baec65421eb11dd8f064eeedeaa229ab81d7301888133189efc54c932c72a",
+      "rows": 4071,
+      "trace": "d60aec351a9ee3e504c2dae8d4481cc48037e12bef002ef64358839511bfbac5",
+      "writer": "position98",
+      "zone": "position",
+      "weightFile": "position98/weights/view-4.f32",
+      "weights": "ab41b652b5b601efb98737c66c727548bc5afc7dc218f8d861266ef270ceac62"
+    },
+    "position98/packs-b/lane-5": {
+      "accepted": "04c1355c0c30dc3ad2699e364c2296b4f202b96349eb54a0f91dab27efe79a61",
+      "encoder": "c69a3b727855bdb5ff291d0ba7f43c2e0e4ec4ad9cd2e233b172045811c095bb",
+      "metadata": "bad6e9f7819906139f84736cc05ea47917efe7c7db13bb59559b8fcf2898ec68",
+      "overlap": "f9731b0f497f2ae86333c37df98269447e8f106147c85c38cb08cff193b250f9",
+      "packed": "e64a5c08a3881263c71c32a1112ec8544d62c5de54c77738a318e015fa7dd8fb",
+      "rows": 4915,
+      "trace": "806c3bc3d21afecbaba2c492ad33bd1f8ae1b4d9bb1abfb3c3151a51653ecd2f",
+      "writer": "position98",
+      "zone": "position",
+      "weightFile": "position98/weights/view-5.f32",
+      "weights": "d3d40c4dac978b148093950fabadea83fab3852f89f62b8e39a64c32fafa1b24"
+    }
+  },
+  "proofs": {
+    "position98/packs-b/lane-0": "e0eccf0182a5c3f7f66b27a506855d82333f016fb6735306ddffe3014bc567cf",
+    "position98/packs-b/lane-1": "ba15fef71fb1aefaf2e50c59d0125ae8072fcd0dcbad30c9e17953a655a93aae",
+    "position98/packs-b/lane-2": "9faa3f3912810179e991b729e4b45c053b36590f1d58ed8e96a5b98362efd1de",
+    "position98/packs-b/lane-3": "64332b81670eb7b533ab735915a943e530d2aa74d679682b36b38ee59e62dc6b",
+    "position98/packs-b/lane-4": "60b53c5bf8438fb0ec729a5a7c195549bec1f8575c59fa567eb9028ee8ef3dd3",
+    "position98/packs-b/lane-5": "374f614cc4c23f50413ee8a72fd904e0b666c6cdbc43aa0ebfe0d17bea451be1"
+  },
+  "originalScales": {
+    "mass38/blend86-connections86-3": {
+      "rows": 2066,
+      "trace": "9011bed4697cd6c415fd7b981f49a6ee18b78bd1fb6b482d9964c5bb61bf02a9",
+      "paired": 2066,
+      "unchanged": 0,
+      "weightFile": "position98/weights/base-blend86-connections86-3.f32",
+      "weights": "1090a1056a2b67ae9083fc9087b472641c2ed2b1c4c81e796e845c8433d8ed9e"
+    },
+    "mass38/blend86-renames86-3": {
+      "rows": 978,
+      "trace": "b588c42cec45ee5a6c18827f7d3bd083df6c6a3ebce3bafddaa0eb50ee406472",
+      "paired": 978,
+      "unchanged": 0,
+      "weightFile": "position98/weights/base-blend86-renames86-3.f32",
+      "weights": "1dac09d6cbcb4c9f7c905a28cc876d9d8a6cb62ebba1cb3f12ba35c3633de6ed"
+    },
+    "mass38/connections86-0": {
+      "rows": 2095,
+      "trace": "af44696c698aab0c64d0a7657a6123adb959c836028de55b57a34d5f2800452b",
+      "paired": 2095,
+      "unchanged": 0,
+      "weightFile": "position98/weights/base-connections86-0.f32",
+      "weights": "a0fbb4cd67d6fd8fe07163819a9cc89c14f6de4db07b91bc87cf0f98efdf0ad7"
+    },
+    "mass38/connections86-1": {
+      "rows": 2100,
+      "trace": "b3f4c3be3584e3d980d475db67f43f0a808414e08b223cd2463c6a2d55974783",
+      "paired": 2100,
+      "unchanged": 0,
+      "weightFile": "position98/weights/base-connections86-1.f32",
+      "weights": "1ae2790e78c1fbbd6cd5acb65a1167821435d7ed20a1dc1d16022cbe790b64dd"
+    },
+    "mass38/connections86-2": {
+      "rows": 2140,
+      "trace": "6ef5d662468e05bbae16916ac91d9bf258c6d0d86685677547c56ab9c6e00114",
+      "paired": 2140,
+      "unchanged": 0,
+      "weightFile": "position98/weights/base-connections86-2.f32",
+      "weights": "8b574c34c6a31e9c762ed6d5b834767c219a870bfa59ffc61e2c86098280e96b"
+    },
+    "mass38/connections86-4": {
+      "rows": 2164,
+      "trace": "95ad57a438a3b9c76ed29b47d690f2919199989ae82e6b8a5b262d20e7d1d45a",
+      "paired": 2164,
+      "unchanged": 0,
+      "weightFile": "position98/weights/base-connections86-4.f32",
+      "weights": "988c92bb911d94efa780b812630b2135d982d389aea6c23bd45edae31657b3e8"
+    },
+    "mass38/connections86-5": {
+      "rows": 2171,
+      "trace": "cf564c137955a202f07b557152bf0733b62f4032a899f86cbf4663398057355d",
+      "paired": 2171,
+      "unchanged": 0,
+      "weightFile": "position98/weights/base-connections86-5.f32",
+      "weights": "b33be24131487e5963abe3378828c76f18eb46445e5d4a2f527b57241fc01d06"
+    },
+    "mass38/contrasts96-0": {
+      "rows": 1375,
+      "trace": "da062b10f26baee7b6400df736a58f846814c2f0c3a4bf030cff29cf8a016e31",
+      "paired": 1365,
+      "unchanged": 10,
+      "weightFile": "position98/weights/base-contrasts96-0.f32",
+      "weights": "83f7746b6932d22b9abe7e5f129a4a02131412339dabf199c52b4957f39ed08f"
+    },
+    "mass38/contrasts96-1": {
+      "rows": 1392,
+      "trace": "43a9e3aed21fc54439c323106960a0ec4e4ed404e210fdd3beaa407c1460e16d",
+      "paired": 1378,
+      "unchanged": 14,
+      "weightFile": "position98/weights/base-contrasts96-1.f32",
+      "weights": "ce4a4e2250f6a20e5e2ed43ac79bae63bd5d0fe00b6f2660489a40a58cde5567"
+    },
+    "mass38/contrasts96-2": {
+      "rows": 1392,
+      "trace": "69c3417d7cbf3e70bd68a7d1f60d006e66637c8f270a461264c6ebf5cb435323",
+      "paired": 1376,
+      "unchanged": 16,
+      "weightFile": "position98/weights/base-contrasts96-2.f32",
+      "weights": "8077a65fcd3e7db0d310e78f21c036c79bdf765db9c0a7128ec7bf719b5197c5"
+    },
+    "mass38/contrasts96-3": {
+      "rows": 1392,
+      "trace": "6de2ab519966c114ac22c21ba2f13e3aaea01cf8e061e66e09c099a0fe4f81ca",
+      "paired": 1387,
+      "unchanged": 5,
+      "weightFile": "position98/weights/base-contrasts96-3.f32",
+      "weights": "e44cb42ab80e4b9edc40947f7cdc228053ff5968216121e9a74744014a3ec1f7"
+    },
+    "mass38/contrasts96-4": {
+      "rows": 1392,
+      "trace": "0e631360f990e41fd8383a4f7687dc3e32df35535e9a3ac4b263a42283d5b899",
+      "paired": 1374,
+      "unchanged": 18,
+      "weightFile": "position98/weights/base-contrasts96-4.f32",
+      "weights": "f3c142be469be0abe7b1d05e14041ebe95dca02a3d66e42c5d27a0b9cdda0cfa"
+    },
+    "mass38/renames86-0": {
+      "rows": 1011,
+      "trace": "2cca034055a88d52a168f5128b00e04af1de756a1a1b95d4a976d81603ba1532",
+      "paired": 1011,
+      "unchanged": 0,
+      "weightFile": "position98/weights/base-renames86-0.f32",
+      "weights": "682415df6dd0854d510ffe772affb1b06629c8383eb5a7db57fe94c35b61d52e"
+    },
+    "mass38/renames86-1": {
+      "rows": 1002,
+      "trace": "51c83b45e3d818f3ac05bf574da60117eaaf074f048bf9d7cc8749ec4f369c71",
+      "paired": 1002,
+      "unchanged": 0,
+      "weightFile": "position98/weights/base-renames86-1.f32",
+      "weights": "30cf669a15c4586e8c3ecc6c74cee9a603df64135da1fd1d5423540773f7cddd"
+    },
+    "mass38/renames86-2": {
+      "rows": 1024,
+      "trace": "4fbe965449d9deb623939d362daea4b3aeecbeaa4d9a874231fda76629423fd2",
+      "paired": 1024,
+      "unchanged": 0,
+      "weightFile": "position98/weights/base-renames86-2.f32",
+      "weights": "87f26b627e95c40eb494f1f137f86d8cdc85ccee5df7c682a7d75b279b226af2"
+    },
+    "mass38/renames86-4": {
+      "rows": 1023,
+      "trace": "b74924c9f859a12a159448dc07cb7fd715ad48e607ffecd7377196160e3fc0a6",
+      "paired": 1023,
+      "unchanged": 0,
+      "weightFile": "position98/weights/base-renames86-4.f32",
+      "weights": "4efa17dabdbc9340314e7ef1ace00a2beafa33b193c137b0ba7e2039675aa07d"
+    },
+    "mass38/renames86-5": {
+      "rows": 1022,
+      "trace": "e3ea86a0277d65cb66d1ff05c7798dfa5acbb60f1b2cf9516875f9319aec8f6d",
+      "paired": 1022,
+      "unchanged": 0,
+      "weightFile": "position98/weights/base-renames86-5.f32",
+      "weights": "205ef23dbb1466705a96939db79c7fb52a3e718b9e52001b5619549698733397"
+    }
+  },
+  "excludedParents": [
+    "connections86-places-167"
+  ],
+  "totals": {
+    "admitted": 25676,
+    "decisions": 104281,
+    "fallback": 0,
+    "families": 299,
+    "finals": 23778,
+    "groups": 20398,
+    "moved": 17789,
+    "reordered": 25676,
+    "reproduced": 25739,
+    "retainedOnly": 63,
+    "sourceDecisions": 104407,
+    "sourceRows": 25739,
+    "withHistory": 7541,
+    "familyLanes": 754
+  },
+  "scopeOperations": {
+    "tool.draw-find": 46017,
+    "tool.draw-arrow": 16986,
+    "STOP": 25739,
+    "tool.draw-inspect": 1898,
+    "tool.draw-scale": 1381,
+    "tool.draw-set": 2702,
+    "tool.draw-rename": 6064,
+    "tool.dialog-reply": 3493,
+    "tool.draw-node": 127
+  },
+  "operations": {
+    "STOP": 25676,
+    "tool.dialog-reply": 3461,
+    "tool.draw-arrow": 16986,
+    "tool.draw-find": 46017,
+    "tool.draw-inspect": 1898,
+    "tool.draw-node": 96,
+    "tool.draw-rename": 6064,
+    "tool.draw-scale": 1381,
+    "tool.draw-set": 2702
+  },
+  "summary": {
+    "attempts": 25739,
+    "verified": 25676,
+    "situations": 23778,
+    "families": 299,
+    "turns": 25676,
+    "decisions": 104281,
+    "withHistory": 7541,
+    "writers": {
+      "claude-haiku-5-5": 6196,
+      "claude-opus-5-5": 13278,
+      "claude-sonnet-5-5": 6202
+    },
+    "operations": {
+      "STOP": 25676,
+      "tool.dialog-reply": 3461,
+      "tool.draw-arrow": 16986,
+      "tool.draw-find": 46017,
+      "tool.draw-inspect": 1898,
+      "tool.draw-node": 96,
+      "tool.draw-rename": 6064,
+      "tool.draw-scale": 1381,
+      "tool.draw-set": 2702
+    }
+  },
+  "diagnostics": {
+    "counts": {
+      "admittedContexts": {
+        "assistant": 6239,
+        "board": 13148,
+        "visitor": 6289
+      },
+      "admittedEdits": {
+        "none": 5359,
+        "one": 15877,
+        "several": 4440
+      },
+      "admittedPrograms": {
+        "0": 5359,
+        "1": 15877,
+        "2": 2250,
+        "3": 1908,
+        "4": 282
+      },
+      "admittedProject": {
+        "connections86": 12736,
+        "contrasts96": 6880,
+        "renames86": 6060
+      },
+      "admittedSourcePacks": {
+        "mass38/blend86-connections86-3": 2066,
+        "mass38/blend86-renames86-3": 978,
+        "mass38/connections86-0": 2095,
+        "mass38/connections86-1": 2100,
+        "mass38/connections86-2": 2140,
+        "mass38/connections86-4": 2164,
+        "mass38/connections86-5": 2171,
+        "mass38/contrasts96-0": 1365,
+        "mass38/contrasts96-1": 1378,
+        "mass38/contrasts96-2": 1376,
+        "mass38/contrasts96-3": 1387,
+        "mass38/contrasts96-4": 1374,
+        "mass38/renames86-0": 1011,
+        "mass38/renames86-1": 1002,
+        "mass38/renames86-2": 1024,
+        "mass38/renames86-4": 1023,
+        "mass38/renames86-5": 1022
+      },
+      "boardIntervention": {
+        "exact geometry": 7887,
+        "new positions": 17789
+      },
+      "families": {
+        "connections86-creative-10": 85,
+        "connections86-creative-11": 81,
+        "connections86-creative-2": 88,
+        "connections86-creative-20": 87,
+        "connections86-creative-23": 75,
+        "connections86-creative-24": 74,
+        "connections86-creative-25": 88,
+        "connections86-creative-29": 87,
+        "connections86-creative-3": 85,
+        "connections86-creative-32": 73,
+        "connections86-creative-37": 88,
+        "connections86-creative-38": 84,
+        "connections86-creative-39": 87,
+        "connections86-creative-43": 80,
+        "connections86-creative-45": 87,
+        "connections86-creative-54": 87,
+        "connections86-creative-55": 83,
+        "connections86-creative-57": 82,
+        "connections86-creative-61": 89,
+        "connections86-creative-62": 85,
+        "connections86-creative-63": 89,
+        "connections86-creative-64": 80,
+        "connections86-creative-70": 90,
+        "connections86-creative-76": 89,
+        "connections86-creative-77": 90,
+        "connections86-creative-78": 84,
+        "connections86-creative-79": 86,
+        "connections86-creative-80": 86,
+        "connections86-creative-83": 77,
+        "connections86-creative-84": 90,
+        "connections86-creative-85": 86,
+        "connections86-creative-86": 80,
+        "connections86-creative-87": 83,
+        "connections86-creative-88": 82,
+        "connections86-creative-89": 87,
+        "connections86-creative-92": 85,
+        "connections86-places-101": 84,
+        "connections86-places-102": 84,
+        "connections86-places-108": 87,
+        "connections86-places-109": 87,
+        "connections86-places-113": 88,
+        "connections86-places-118": 86,
+        "connections86-places-119": 83,
+        "connections86-places-120": 86,
+        "connections86-places-125": 89,
+        "connections86-places-127": 90,
+        "connections86-places-128": 87,
+        "connections86-places-131": 88,
+        "connections86-places-132": 85,
+        "connections86-places-133": 86,
+        "connections86-places-136": 88,
+        "connections86-places-137": 89,
+        "connections86-places-142": 82,
+        "connections86-places-148": 89,
+        "connections86-places-150": 89,
+        "connections86-places-152": 86,
+        "connections86-places-153": 88,
+        "connections86-places-155": 87,
+        "connections86-places-156": 87,
+        "connections86-places-159": 83,
+        "connections86-places-160": 85,
+        "connections86-places-163": 86,
+        "connections86-places-165": 87,
+        "connections86-places-166": 88,
+        "connections86-places-168": 89,
+        "connections86-places-170": 87,
+        "connections86-places-171": 88,
+        "connections86-places-173": 83,
+        "connections86-places-178": 88,
+        "connections86-places-180": 84,
+        "connections86-places-181": 90,
+        "connections86-places-184": 70,
+        "connections86-places-186": 87,
+        "connections86-places-187": 85,
+        "connections86-places-188": 88,
+        "connections86-places-190": 88,
+        "connections86-places-191": 85,
+        "connections86-places-193": 85,
+        "connections86-places-195": 87,
+        "connections86-places-196": 84,
+        "connections86-places-198": 85,
+        "connections86-places-199": 85,
+        "connections86-work-202": 83,
+        "connections86-work-203": 91,
+        "connections86-work-204": 89,
+        "connections86-work-205": 87,
+        "connections86-work-207": 87,
+        "connections86-work-211": 87,
+        "connections86-work-215": 86,
+        "connections86-work-217": 86,
+        "connections86-work-219": 83,
+        "connections86-work-220": 80,
+        "connections86-work-222": 90,
+        "connections86-work-225": 88,
+        "connections86-work-227": 89,
+        "connections86-work-229": 83,
+        "connections86-work-231": 90,
+        "connections86-work-233": 89,
+        "connections86-work-234": 88,
+        "connections86-work-235": 87,
+        "connections86-work-237": 89,
+        "connections86-work-241": 87,
+        "connections86-work-243": 88,
+        "connections86-work-245": 87,
+        "connections86-work-251": 86,
+        "connections86-work-252": 86,
+        "connections86-work-257": 88,
+        "connections86-work-261": 85,
+        "connections86-work-262": 88,
+        "connections86-work-265": 86,
+        "connections86-work-269": 85,
+        "connections86-work-270": 90,
+        "connections86-work-273": 84,
+        "connections86-work-279": 88,
+        "connections86-work-280": 88,
+        "connections86-work-283": 87,
+        "connections86-work-284": 86,
+        "connections86-work-285": 85,
+        "connections86-work-288": 90,
+        "connections86-work-289": 85,
+        "connections86-work-291": 87,
+        "connections86-work-292": 82,
+        "connections86-work-296": 89,
+        "connections86-work-297": 85,
+        "connections86-creative-0": 78,
+        "connections86-creative-12": 83,
+        "connections86-creative-14": 83,
+        "connections86-creative-15": 88,
+        "connections86-creative-19": 79,
+        "connections86-creative-22": 86,
+        "connections86-creative-26": 82,
+        "connections86-creative-28": 88,
+        "connections86-creative-31": 84,
+        "connections86-creative-34": 87,
+        "connections86-creative-4": 89,
+        "connections86-creative-40": 85,
+        "connections86-creative-42": 88,
+        "connections86-creative-44": 85,
+        "connections86-creative-47": 86,
+        "connections86-creative-48": 88,
+        "connections86-creative-49": 90,
+        "connections86-creative-50": 82,
+        "connections86-creative-51": 81,
+        "connections86-creative-68": 88,
+        "connections86-creative-7": 87,
+        "connections86-creative-71": 85,
+        "connections86-creative-72": 85,
+        "connections86-creative-73": 83,
+        "connections86-creative-74": 87,
+        "connections86-creative-75": 85,
+        "connections86-creative-8": 85,
+        "connections86-creative-9": 90,
+        "connections86-creative-93": 88,
+        "connections86-creative-95": 86,
+        "connections86-creative-96": 83,
+        "connections86-creative-97": 86,
+        "connections86-places-100": 90,
+        "connections86-places-105": 86,
+        "connections86-places-110": 89,
+        "connections86-places-111": 88,
+        "connections86-places-115": 81,
+        "connections86-places-126": 86,
+        "connections86-places-130": 86,
+        "connections86-places-135": 86,
+        "connections86-places-138": 86,
+        "connections86-places-140": 87,
+        "connections86-places-141": 81,
+        "connections86-places-143": 86,
+        "connections86-places-145": 86,
+        "connections86-places-149": 86,
+        "connections86-places-151": 88,
+        "connections86-places-154": 87,
+        "connections86-places-164": 89,
+        "connections86-places-169": 83,
+        "connections86-places-172": 87,
+        "connections86-places-174": 86,
+        "connections86-places-176": 78,
+        "connections86-places-182": 89,
+        "connections86-places-183": 89,
+        "connections86-places-185": 86,
+        "connections86-places-189": 85,
+        "connections86-places-192": 88,
+        "connections86-places-194": 87,
+        "connections86-work-201": 85,
+        "connections86-work-206": 87,
+        "connections86-work-210": 85,
+        "connections86-work-213": 86,
+        "connections86-work-224": 89,
+        "connections86-work-226": 88,
+        "connections86-work-228": 89,
+        "connections86-work-238": 88,
+        "connections86-work-246": 87,
+        "connections86-work-248": 84,
+        "connections86-work-250": 90,
+        "connections86-work-254": 89,
+        "connections86-work-255": 82,
+        "connections86-work-256": 87,
+        "connections86-work-259": 90,
+        "connections86-work-264": 89,
+        "connections86-work-267": 89,
+        "connections86-work-272": 86,
+        "connections86-work-274": 85,
+        "connections86-work-295": 90,
+        "connections86-work-298": 88,
+        "connections86-work-299": 86,
+        "connections86-creative-1": 85,
+        "connections86-creative-13": 85,
+        "connections86-creative-17": 85,
+        "connections86-creative-18": 86,
+        "connections86-creative-27": 80,
+        "connections86-creative-35": 87,
+        "connections86-creative-36": 81,
+        "connections86-creative-41": 86,
+        "connections86-creative-46": 87,
+        "connections86-creative-52": 72,
+        "connections86-creative-53": 88,
+        "connections86-creative-56": 85,
+        "connections86-creative-6": 84,
+        "connections86-creative-65": 85,
+        "connections86-creative-67": 88,
+        "connections86-creative-81": 89,
+        "connections86-creative-82": 86,
+        "connections86-creative-90": 89,
+        "connections86-creative-94": 81,
+        "connections86-creative-98": 71,
+        "connections86-places-106": 84,
+        "connections86-places-112": 86,
+        "connections86-places-116": 88,
+        "connections86-places-117": 87,
+        "connections86-places-123": 88,
+        "connections86-places-124": 88,
+        "connections86-places-146": 86,
+        "connections86-places-158": 88,
+        "connections86-places-161": 86,
+        "connections86-places-162": 90,
+        "connections86-places-175": 90,
+        "connections86-places-197": 89,
+        "connections86-work-200": 90,
+        "connections86-work-209": 88,
+        "connections86-work-212": 84,
+        "connections86-work-221": 84,
+        "connections86-work-223": 90,
+        "connections86-work-230": 84,
+        "connections86-work-232": 86,
+        "connections86-work-236": 87,
+        "connections86-work-240": 89,
+        "connections86-work-247": 87,
+        "connections86-work-249": 88,
+        "connections86-work-253": 86,
+        "connections86-work-260": 87,
+        "connections86-work-263": 88,
+        "connections86-work-266": 88,
+        "connections86-work-268": 89,
+        "connections86-work-271": 88,
+        "connections86-work-275": 86,
+        "connections86-work-276": 87,
+        "connections86-work-277": 85,
+        "connections86-work-278": 87,
+        "connections86-work-281": 89,
+        "connections86-work-282": 89,
+        "connections86-work-286": 82,
+        "connections86-work-287": 87,
+        "connections86-work-290": 84,
+        "connections86-work-293": 89,
+        "connections86-creative-5": 86,
+        "connections86-creative-58": 90,
+        "connections86-creative-59": 89,
+        "connections86-creative-60": 87,
+        "connections86-creative-69": 86,
+        "connections86-creative-99": 78,
+        "connections86-places-103": 84,
+        "connections86-places-104": 88,
+        "connections86-places-114": 86,
+        "connections86-places-122": 87,
+        "connections86-places-134": 86,
+        "connections86-places-139": 69,
+        "connections86-places-144": 84,
+        "connections86-places-147": 88,
+        "connections86-places-157": 62,
+        "connections86-places-177": 70,
+        "connections86-work-216": 87,
+        "connections86-work-218": 87,
+        "connections86-work-239": 87,
+        "connections86-work-242": 85,
+        "connections86-work-244": 88,
+        "connections86-work-258": 88,
+        "connections86-work-294": 90,
+        "connections86-creative-16": 90,
+        "connections86-creative-21": 87,
+        "connections86-creative-30": 86,
+        "connections86-creative-33": 88,
+        "connections86-creative-66": 88,
+        "connections86-creative-91": 88,
+        "connections86-places-107": 89,
+        "connections86-places-129": 83,
+        "connections86-places-179": 83,
+        "connections86-work-214": 90,
+        "connections86-places-121": 89,
+        "connections86-work-208": 85
+      },
+      "omittedByReason": {
+        "rekey/no alternative creation order": 63
+      },
+      "operations": {
+        "STOP": 25676,
+        "tool.dialog-reply": 3461,
+        "tool.draw-arrow": 16986,
+        "tool.draw-find": 46017,
+        "tool.draw-inspect": 1898,
+        "tool.draw-node": 96,
+        "tool.draw-rename": 6064,
+        "tool.draw-scale": 1381,
+        "tool.draw-set": 2702
+      },
+      "placementReason": {
+        "creation": 192,
+        "no-edit-witness": 28,
+        "position-in-plan": 2291,
+        "position-or-unknown-basis": 1577,
+        "prior-inspection": 3796,
+        "verified-nonspatial": 17789,
+        "weak-lookup": 3
+      },
+      "retainedOnlyEdits": {
+        "none": 32,
+        "one": 31
+      },
+      "sourceEdits": {
+        "none": 5391,
+        "one": 15908,
+        "several": 4440
+      },
+      "sourcePrograms": {
+        "0": 5391,
+        "1": 15908,
+        "2": 2250,
+        "3": 1908,
+        "4": 282
+      },
+      "sourceProject": {
+        "connections86": 12736,
+        "contrasts96": 6943,
+        "renames86": 6060
+      },
+      "startingContexts": {
+        "assistant": 6239,
+        "board": 13211,
+        "visitor": 6289
+      },
+      "writers": {
+        "claude-haiku-5-5": 6196,
+        "claude-opus-5-5": 13278,
+        "claude-sonnet-5-5": 6202
+      }
+    },
+    "original": {
+      "edits": {
+        "none": 5359,
+        "one": 15877,
+        "several": 4440
+      },
+      "evidence": {
+        "colour kind": 1000,
+        "focus": 6383,
+        "kind ordinal reverse": 23,
+        "kind ordinal side": 281,
+        "kind rank": 59,
+        "kind shape": 623,
+        "kind side": 543,
+        "kind size": 621,
+        "label": 34581,
+        "ordinal reverse": 217,
+        "ordinal side": 1683,
+        "shape": 1,
+        "side": 2
+      },
+      "focus": {
+        "focused": 6735,
+        "other": 39282
+      },
+      "history": {
+        "assistant": 5611,
+        "assistant,user,assistant": 628,
+        "none": 12524,
+        "user,assistant": 6267,
+        "user,assistant,user,assistant": 646
+      },
+      "question": {
+        "none": 13148,
+        "pending": 12528
+      },
+      "rankFromLeft": {
+        "1": 8824,
+        "2": 8640,
+        "3": 8822,
+        "4": 7201,
+        "5": 5627,
+        "6": 3850,
+        "7": 2141,
+        "8": 912
+      },
+      "rankFromRight": {
+        "1": 8771,
+        "2": 8710,
+        "3": 8634,
+        "4": 7279,
+        "5": 5636,
+        "6": 3880,
+        "7": 2257,
+        "8": 850
+      },
+      "reference": {
+        "older-result": 16986,
+        "previous-result": 29031
+      },
+      "role": {
+        "from": 16986,
+        "target": 12045,
+        "to": 16986
+      },
+      "storageIndex": {
+        "0": 8814,
+        "1": 8891,
+        "2": 8794,
+        "3": 7082,
+        "4": 5573,
+        "5": 3900,
+        "6": 2125,
+        "7": 838
+      }
+    },
+    "variant": {
+      "edits": {
+        "none": 5359,
+        "one": 15877,
+        "several": 4440
+      },
+      "evidence": {
+        "colour kind": 1000,
+        "focus": 6383,
+        "kind ordinal reverse": 23,
+        "kind ordinal side": 281,
+        "kind rank": 59,
+        "kind shape": 623,
+        "kind side": 543,
+        "kind size": 621,
+        "label": 34581,
+        "ordinal reverse": 217,
+        "ordinal side": 1683,
+        "shape": 1,
+        "side": 2
+      },
+      "focus": {
+        "focused": 6735,
+        "other": 39282
+      },
+      "history": {
+        "assistant": 5611,
+        "assistant,user,assistant": 628,
+        "none": 12524,
+        "user,assistant": 6267,
+        "user,assistant,user,assistant": 646
+      },
+      "question": {
+        "none": 13148,
+        "pending": 12528
+      },
+      "rankFromLeft": {
+        "1": 8679,
+        "2": 8813,
+        "3": 8884,
+        "4": 7154,
+        "5": 5565,
+        "6": 3846,
+        "7": 2231,
+        "8": 845
+      },
+      "rankFromRight": {
+        "1": 8667,
+        "2": 8871,
+        "3": 8677,
+        "4": 7090,
+        "5": 5699,
+        "6": 3919,
+        "7": 2252,
+        "8": 842
+      },
+      "reference": {
+        "older-result": 16986,
+        "previous-result": 29031
+      },
+      "role": {
+        "from": 16986,
+        "target": 12045,
+        "to": 16986
+      },
+      "storageIndex": {
+        "0": 8686,
+        "1": 8725,
+        "2": 8812,
+        "3": 7285,
+        "4": 5604,
+        "5": 3812,
+        "6": 2215,
+        "7": 878
+      }
+    },
+    "links": {
+      "roleUses": {
+        "tool.draw-arrow/from": 16986,
+        "tool.draw-arrow/to": 16986,
+        "tool.draw-inspect/target": 1898,
+        "tool.draw-set/target": 2702,
+        "tool.draw-scale/target": 1381,
+        "tool.draw-rename/target": 6064
+      },
+      "changedIdSlot": {
+        "tool.draw-arrow/from": 16986,
+        "tool.draw-arrow/to": 16986,
+        "tool.draw-inspect/target": 1898,
+        "tool.draw-set/target": 2702,
+        "tool.draw-scale/target": 1381,
+        "tool.draw-rename/target": 6064
+      },
+      "changedLeftAndRightRank": {
+        "tool.draw-arrow/from": 14384,
+        "tool.draw-arrow/to": 14384,
+        "tool.draw-set/target": 2516,
+        "tool.draw-scale/target": 1288,
+        "tool.draw-rename/target": 4330
+      },
+      "lastLookup": {
+        "tool.draw-arrow/to": 16986,
+        "tool.draw-inspect/target": 1898,
+        "tool.draw-set/target": 2702,
+        "tool.draw-scale/target": 1381,
+        "tool.draw-rename/target": 6064
+      },
+      "arrows": {
+        "original": 16986,
+        "variant": 16986
+      },
+      "sourceAtLeft": {
+        "original": 8557,
+        "switched": 8335,
+        "variant": 8448
+      },
+      "destinationIsLastLookup": {
+        "original": 16986,
+        "variant": 16986
+      },
+      "sourceStoredFirst": {
+        "variant": 8409,
+        "switched": 9820,
+        "original": 8571
+      },
+      "sourceFirstInLayout": {
+        "original": 8571,
+        "variant": 8571
+      },
+      "alreadyFocused": {
+        "tool.draw-arrow/from": 2147,
+        "tool.draw-arrow/to": 2136,
+        "tool.draw-rename/target": 2080,
+        "tool.draw-set/target": 256,
+        "tool.draw-scale/target": 116
+      },
+      "sourceIsFocused": {
+        "original": 2147,
+        "variant": 2147
+      },
+      "destinationIsFocused": {
+        "original": 2136,
+        "variant": 2136
+      }
+    },
+    "familyLanes": {
+      "connections86-creative-0": [
+        1,
+        3,
+        4
+      ],
+      "connections86-creative-1": [
+        2,
+        3
+      ],
+      "connections86-creative-10": [
+        0,
+        1,
+        5
+      ],
+      "connections86-creative-11": [
+        0,
+        4
+      ],
+      "connections86-creative-12": [
+        1,
+        3,
+        5
+      ],
+      "connections86-creative-13": [
+        2,
+        4,
+        5
+      ],
+      "connections86-creative-14": [
+        1,
+        2,
+        3
+      ],
+      "connections86-creative-15": [
+        1,
+        5
+      ],
+      "connections86-creative-16": [
+        4,
+        5
+      ],
+      "connections86-creative-17": [
+        2,
+        4,
+        5
+      ],
+      "connections86-creative-18": [
+        2,
+        4,
+        5
+      ],
+      "connections86-creative-19": [
+        1,
+        2,
+        4
+      ],
+      "connections86-creative-2": [
+        0,
+        2
+      ],
+      "connections86-creative-20": [
+        0,
+        4,
+        5
+      ],
+      "connections86-creative-21": [
+        4,
+        5
+      ],
+      "connections86-creative-22": [
+        1,
+        2,
+        4
+      ],
+      "connections86-creative-23": [
+        0,
+        1,
+        5
+      ],
+      "connections86-creative-24": [
+        0,
+        2,
+        4
+      ],
+      "connections86-creative-25": [
+        0,
+        1,
+        5
+      ],
+      "connections86-creative-26": [
+        1,
+        3,
+        4
+      ],
+      "connections86-creative-27": [
+        2,
+        5
+      ],
+      "connections86-creative-28": [
+        1,
+        5
+      ],
+      "connections86-creative-29": [
+        0,
+        1,
+        2
+      ],
+      "connections86-creative-3": [
+        0,
+        3,
+        4
+      ],
+      "connections86-creative-30": [
+        4
+      ],
+      "connections86-creative-31": [
+        1,
+        2
+      ],
+      "connections86-creative-32": [
+        0,
+        2,
+        4
+      ],
+      "connections86-creative-33": [
+        4,
+        5
+      ],
+      "connections86-creative-34": [
+        1,
+        2,
+        5
+      ],
+      "connections86-creative-35": [
+        2,
+        4
+      ],
+      "connections86-creative-36": [
+        2,
+        3,
+        5
+      ],
+      "connections86-creative-37": [
+        0,
+        1,
+        5
+      ],
+      "connections86-creative-38": [
+        0,
+        3
+      ],
+      "connections86-creative-39": [
+        0,
+        1
+      ],
+      "connections86-creative-4": [
+        1,
+        3,
+        5
+      ],
+      "connections86-creative-40": [
+        1,
+        3,
+        4
+      ],
+      "connections86-creative-41": [
+        2,
+        5
+      ],
+      "connections86-creative-42": [
+        1,
+        5
+      ],
+      "connections86-creative-43": [
+        0,
+        2,
+        3
+      ],
+      "connections86-creative-44": [
+        1,
+        2,
+        5
+      ],
+      "connections86-creative-45": [
+        0,
+        1
+      ],
+      "connections86-creative-46": [
+        2,
+        4
+      ],
+      "connections86-creative-47": [
+        1,
+        3
+      ],
+      "connections86-creative-48": [
+        1,
+        2,
+        3
+      ],
+      "connections86-creative-49": [
+        1,
+        4,
+        5
+      ],
+      "connections86-creative-5": [
+        3,
+        4
+      ],
+      "connections86-creative-50": [
+        1,
+        4,
+        5
+      ],
+      "connections86-creative-51": [
+        1,
+        3,
+        5
+      ],
+      "connections86-creative-52": [
+        2,
+        3
+      ],
+      "connections86-creative-53": [
+        2,
+        4,
+        5
+      ],
+      "connections86-creative-54": [
+        0,
+        3,
+        4
+      ],
+      "connections86-creative-55": [
+        0,
+        1
+      ],
+      "connections86-creative-56": [
+        2,
+        4
+      ],
+      "connections86-creative-57": [
+        0
+      ],
+      "connections86-creative-58": [
+        3,
+        5
+      ],
+      "connections86-creative-59": [
+        3,
+        5
+      ],
+      "connections86-creative-6": [
+        2,
+        5
+      ],
+      "connections86-creative-60": [
+        3,
+        4
+      ],
+      "connections86-creative-61": [
+        0,
+        1
+      ],
+      "connections86-creative-62": [
+        0
+      ],
+      "connections86-creative-63": [
+        0,
+        3,
+        4
+      ],
+      "connections86-creative-64": [
+        0,
+        2,
+        4
+      ],
+      "connections86-creative-65": [
+        2,
+        5
+      ],
+      "connections86-creative-66": [
+        4,
+        5
+      ],
+      "connections86-creative-67": [
+        2,
+        3
+      ],
+      "connections86-creative-68": [
+        1,
+        3
+      ],
+      "connections86-creative-69": [
+        3,
+        5
+      ],
+      "connections86-creative-7": [
+        1,
+        2
+      ],
+      "connections86-creative-70": [
+        0,
+        3
+      ],
+      "connections86-creative-71": [
+        1,
+        3,
+        5
+      ],
+      "connections86-creative-72": [
+        1,
+        3,
+        4
+      ],
+      "connections86-creative-73": [
+        1,
+        5
+      ],
+      "connections86-creative-74": [
+        1,
+        5
+      ],
+      "connections86-creative-75": [
+        1
+      ],
+      "connections86-creative-76": [
+        0,
+        1
+      ],
+      "connections86-creative-77": [
+        0,
+        2,
+        3
+      ],
+      "connections86-creative-78": [
+        0,
+        2,
+        5
+      ],
+      "connections86-creative-79": [
+        0,
+        5
+      ],
+      "connections86-creative-8": [
+        1,
+        2,
+        4
+      ],
+      "connections86-creative-80": [
+        0,
+        4,
+        5
+      ],
+      "connections86-creative-81": [
+        2,
+        3,
+        4
+      ],
+      "connections86-creative-82": [
+        2,
+        3,
+        4
+      ],
+      "connections86-creative-83": [
+        0,
+        2,
+        4
+      ],
+      "connections86-creative-84": [
+        0,
+        1,
+        4
+      ],
+      "connections86-creative-85": [
+        0,
+        1,
+        4
+      ],
+      "connections86-creative-86": [
+        0,
+        3,
+        5
+      ],
+      "connections86-creative-87": [
+        0,
+        2,
+        3
+      ],
+      "connections86-creative-88": [
+        0,
+        1,
+        3
+      ],
+      "connections86-creative-89": [
+        0,
+        2
+      ],
+      "connections86-creative-9": [
+        1
+      ],
+      "connections86-creative-90": [
+        2,
+        4
+      ],
+      "connections86-creative-91": [
+        4,
+        5
+      ],
+      "connections86-creative-92": [
+        0,
+        5
+      ],
+      "connections86-creative-93": [
+        1,
+        4
+      ],
+      "connections86-creative-94": [
+        2,
+        3
+      ],
+      "connections86-creative-95": [
+        1,
+        4,
+        5
+      ],
+      "connections86-creative-96": [
+        1,
+        2,
+        5
+      ],
+      "connections86-creative-97": [
+        1,
+        2,
+        4
+      ],
+      "connections86-creative-98": [
+        2,
+        4,
+        5
+      ],
+      "connections86-creative-99": [
+        3,
+        5
+      ],
+      "connections86-places-100": [
+        1,
+        2,
+        3
+      ],
+      "connections86-places-101": [
+        0,
+        5
+      ],
+      "connections86-places-102": [
+        0,
+        2,
+        3
+      ],
+      "connections86-places-103": [
+        3,
+        4
+      ],
+      "connections86-places-104": [
+        3,
+        5
+      ],
+      "connections86-places-105": [
+        1,
+        2,
+        5
+      ],
+      "connections86-places-106": [
+        2,
+        5
+      ],
+      "connections86-places-107": [
+        4,
+        5
+      ],
+      "connections86-places-108": [
+        0,
+        3,
+        5
+      ],
+      "connections86-places-109": [
+        0,
+        1
+      ],
+      "connections86-places-110": [
+        1,
+        2,
+        5
+      ],
+      "connections86-places-111": [
+        1,
+        3
+      ],
+      "connections86-places-112": [
+        2,
+        4,
+        5
+      ],
+      "connections86-places-113": [
+        0,
+        3,
+        4
+      ],
+      "connections86-places-114": [
+        3,
+        5
+      ],
+      "connections86-places-115": [
+        1,
+        4,
+        5
+      ],
+      "connections86-places-116": [
+        2,
+        3,
+        5
+      ],
+      "connections86-places-117": [
+        2,
+        5
+      ],
+      "connections86-places-118": [
+        0,
+        3
+      ],
+      "connections86-places-119": [
+        0,
+        2
+      ],
+      "connections86-places-120": [
+        0,
+        3,
+        4
+      ],
+      "connections86-places-121": [
+        5
+      ],
+      "connections86-places-122": [
+        3,
+        4,
+        5
+      ],
+      "connections86-places-123": [
+        2,
+        4,
+        5
+      ],
+      "connections86-places-124": [
+        2,
+        3,
+        4
+      ],
+      "connections86-places-125": [
+        0,
+        4
+      ],
+      "connections86-places-126": [
+        1,
+        4,
+        5
+      ],
+      "connections86-places-127": [
+        0,
+        3,
+        5
+      ],
+      "connections86-places-128": [
+        0,
+        2,
+        5
+      ],
+      "connections86-places-129": [
+        4,
+        5
+      ],
+      "connections86-places-130": [
+        1,
+        3,
+        5
+      ],
+      "connections86-places-131": [
+        0,
+        1
+      ],
+      "connections86-places-132": [
+        0,
+        1,
+        3
+      ],
+      "connections86-places-133": [
+        0,
+        1,
+        4
+      ],
+      "connections86-places-134": [
+        3,
+        5
+      ],
+      "connections86-places-135": [
+        1,
+        3,
+        5
+      ],
+      "connections86-places-136": [
+        0,
+        1,
+        2
+      ],
+      "connections86-places-137": [
+        0,
+        1,
+        2
+      ],
+      "connections86-places-138": [
+        1,
+        2
+      ],
+      "connections86-places-139": [
+        3,
+        4
+      ],
+      "connections86-places-140": [
+        1,
+        2,
+        3
+      ],
+      "connections86-places-141": [
+        1,
+        2,
+        3
+      ],
+      "connections86-places-142": [
+        0,
+        2,
+        3
+      ],
+      "connections86-places-143": [
+        1,
+        4,
+        5
+      ],
+      "connections86-places-144": [
+        3,
+        4
+      ],
+      "connections86-places-145": [
+        1,
+        3,
+        4
+      ],
+      "connections86-places-146": [
+        2,
+        4,
+        5
+      ],
+      "connections86-places-147": [
+        3,
+        5
+      ],
+      "connections86-places-148": [
+        0,
+        4,
+        5
+      ],
+      "connections86-places-149": [
+        1,
+        3
+      ],
+      "connections86-places-150": [
+        0,
+        4
+      ],
+      "connections86-places-151": [
+        1,
+        4
+      ],
+      "connections86-places-152": [
+        0,
+        1,
+        4
+      ],
+      "connections86-places-153": [
+        0,
+        1
+      ],
+      "connections86-places-154": [
+        1,
+        4
+      ],
+      "connections86-places-155": [
+        0,
+        2,
+        5
+      ],
+      "connections86-places-156": [
+        0,
+        1,
+        2
+      ],
+      "connections86-places-157": [
+        3,
+        4
+      ],
+      "connections86-places-158": [
+        2,
+        4
+      ],
+      "connections86-places-159": [
+        0,
+        1
+      ],
+      "connections86-places-160": [
+        0,
+        3,
+        4
+      ],
+      "connections86-places-161": [
+        2,
+        3
+      ],
+      "connections86-places-162": [
+        2,
+        3,
+        5
+      ],
+      "connections86-places-163": [
+        0,
+        1,
+        3
+      ],
+      "connections86-places-164": [
+        1,
+        3,
+        5
+      ],
+      "connections86-places-165": [
+        0,
+        1,
+        4
+      ],
+      "connections86-places-166": [
+        0,
+        1,
+        2
+      ],
+      "connections86-places-168": [
+        0,
+        1,
+        2
+      ],
+      "connections86-places-169": [
+        1,
+        2,
+        5
+      ],
+      "connections86-places-170": [
+        0,
+        2,
+        5
+      ],
+      "connections86-places-171": [
+        0,
+        1,
+        3
+      ],
+      "connections86-places-172": [
+        1,
+        4
+      ],
+      "connections86-places-173": [
+        0,
+        1,
+        3
+      ],
+      "connections86-places-174": [
+        1,
+        2,
+        5
+      ],
+      "connections86-places-175": [
+        2,
+        5
+      ],
+      "connections86-places-176": [
+        1,
+        2,
+        5
+      ],
+      "connections86-places-177": [
+        3,
+        5
+      ],
+      "connections86-places-178": [
+        0,
+        1
+      ],
+      "connections86-places-179": [
+        4,
+        5
+      ],
+      "connections86-places-180": [
+        0,
+        2,
+        3
+      ],
+      "connections86-places-181": [
+        0,
+        2,
+        3
+      ],
+      "connections86-places-182": [
+        1,
+        2
+      ],
+      "connections86-places-183": [
+        1,
+        5
+      ],
+      "connections86-places-184": [
+        0,
+        4
+      ],
+      "connections86-places-185": [
+        1,
+        3,
+        4
+      ],
+      "connections86-places-186": [
+        0,
+        1
+      ],
+      "connections86-places-187": [
+        0,
+        2,
+        3
+      ],
+      "connections86-places-188": [
+        0,
+        1,
+        4
+      ],
+      "connections86-places-189": [
+        1,
+        2,
+        5
+      ],
+      "connections86-places-190": [
+        0,
+        1,
+        2
+      ],
+      "connections86-places-191": [
+        0,
+        1,
+        5
+      ],
+      "connections86-places-192": [
+        1,
+        2,
+        5
+      ],
+      "connections86-places-193": [
+        0,
+        1
+      ],
+      "connections86-places-194": [
+        1,
+        3,
+        5
+      ],
+      "connections86-places-195": [
+        0,
+        4
+      ],
+      "connections86-places-196": [
+        0,
+        1
+      ],
+      "connections86-places-197": [
+        2,
+        3,
+        4
+      ],
+      "connections86-places-198": [
+        0,
+        3,
+        5
+      ],
+      "connections86-places-199": [
+        0,
+        5
+      ],
+      "connections86-work-200": [
+        2,
+        4,
+        5
+      ],
+      "connections86-work-201": [
+        1
+      ],
+      "connections86-work-202": [
+        0,
+        4
+      ],
+      "connections86-work-203": [
+        0,
+        1
+      ],
+      "connections86-work-204": [
+        0,
+        2
+      ],
+      "connections86-work-205": [
+        0,
+        2
+      ],
+      "connections86-work-206": [
+        1,
+        2,
+        4
+      ],
+      "connections86-work-207": [
+        0,
+        3,
+        5
+      ],
+      "connections86-work-208": [
+        5
+      ],
+      "connections86-work-209": [
+        2,
+        4,
+        5
+      ],
+      "connections86-work-210": [
+        1,
+        4,
+        5
+      ],
+      "connections86-work-211": [
+        0,
+        4,
+        5
+      ],
+      "connections86-work-212": [
+        2,
+        4,
+        5
+      ],
+      "connections86-work-213": [
+        1,
+        4,
+        5
+      ],
+      "connections86-work-214": [
+        4,
+        5
+      ],
+      "connections86-work-215": [
+        0
+      ],
+      "connections86-work-216": [
+        3,
+        4
+      ],
+      "connections86-work-217": [
+        0,
+        3,
+        5
+      ],
+      "connections86-work-218": [
+        3,
+        4
+      ],
+      "connections86-work-219": [
+        0,
+        2,
+        4
+      ],
+      "connections86-work-220": [
+        0,
+        5
+      ],
+      "connections86-work-221": [
+        2,
+        3,
+        4
+      ],
+      "connections86-work-222": [
+        0,
+        2,
+        5
+      ],
+      "connections86-work-223": [
+        2,
+        4,
+        5
+      ],
+      "connections86-work-224": [
+        1,
+        5
+      ],
+      "connections86-work-225": [
+        0,
+        1,
+        5
+      ],
+      "connections86-work-226": [
+        1,
+        2,
+        5
+      ],
+      "connections86-work-227": [
+        0,
+        1,
+        3
+      ],
+      "connections86-work-228": [
+        1,
+        3,
+        4
+      ],
+      "connections86-work-229": [
+        0,
+        2,
+        3
+      ],
+      "connections86-work-230": [
+        2,
+        3,
+        5
+      ],
+      "connections86-work-231": [
+        0,
+        1,
+        4
+      ],
+      "connections86-work-232": [
+        2,
+        3
+      ],
+      "connections86-work-233": [
+        0,
+        1,
+        4
+      ],
+      "connections86-work-234": [
+        0,
+        4
+      ],
+      "connections86-work-235": [
+        0,
+        1
+      ],
+      "connections86-work-236": [
+        2
+      ],
+      "connections86-work-237": [
+        0,
+        3,
+        4
+      ],
+      "connections86-work-238": [
+        1,
+        3,
+        5
+      ],
+      "connections86-work-239": [
+        3,
+        5
+      ],
+      "connections86-work-240": [
+        2,
+        3
+      ],
+      "connections86-work-241": [
+        0,
+        1,
+        2
+      ],
+      "connections86-work-242": [
+        3,
+        4,
+        5
+      ],
+      "connections86-work-243": [
+        0,
+        4,
+        5
+      ],
+      "connections86-work-244": [
+        3,
+        5
+      ],
+      "connections86-work-245": [
+        0,
+        1
+      ],
+      "connections86-work-246": [
+        1,
+        4,
+        5
+      ],
+      "connections86-work-247": [
+        2,
+        5
+      ],
+      "connections86-work-248": [
+        1,
+        2,
+        5
+      ],
+      "connections86-work-249": [
+        2,
+        3,
+        5
+      ],
+      "connections86-work-250": [
+        1,
+        3,
+        5
+      ],
+      "connections86-work-251": [
+        0,
+        2,
+        3
+      ],
+      "connections86-work-252": [
+        0,
+        2
+      ],
+      "connections86-work-253": [
+        2,
+        4
+      ],
+      "connections86-work-254": [
+        1,
+        3,
+        5
+      ],
+      "connections86-work-255": [
+        1,
+        2
+      ],
+      "connections86-work-256": [
+        1,
+        3
+      ],
+      "connections86-work-257": [
+        0,
+        3,
+        5
+      ],
+      "connections86-work-258": [
+        3,
+        5
+      ],
+      "connections86-work-259": [
+        1,
+        4,
+        5
+      ],
+      "connections86-work-260": [
+        2,
+        5
+      ],
+      "connections86-work-261": [
+        0,
+        4,
+        5
+      ],
+      "connections86-work-262": [
+        0,
+        4
+      ],
+      "connections86-work-263": [
+        2,
+        4
+      ],
+      "connections86-work-264": [
+        1,
+        5
+      ],
+      "connections86-work-265": [
+        0,
+        3
+      ],
+      "connections86-work-266": [
+        2,
+        3,
+        5
+      ],
+      "connections86-work-267": [
+        1,
+        2,
+        4
+      ],
+      "connections86-work-268": [
+        2
+      ],
+      "connections86-work-269": [
+        0,
+        2,
+        3
+      ],
+      "connections86-work-270": [
+        0,
+        2,
+        3
+      ],
+      "connections86-work-271": [
+        2,
+        5
+      ],
+      "connections86-work-272": [
+        1,
+        2,
+        5
+      ],
+      "connections86-work-273": [
+        0,
+        3
+      ],
+      "connections86-work-274": [
+        1,
+        2,
+        5
+      ],
+      "connections86-work-275": [
+        2,
+        4,
+        5
+      ],
+      "connections86-work-276": [
+        2,
+        4,
+        5
+      ],
+      "connections86-work-277": [
+        2,
+        4
+      ],
+      "connections86-work-278": [
+        2,
+        4,
+        5
+      ],
+      "connections86-work-279": [
+        0,
+        4
+      ],
+      "connections86-work-280": [
+        0,
+        2,
+        3
+      ],
+      "connections86-work-281": [
+        2,
+        3,
+        4
+      ],
+      "connections86-work-282": [
+        2,
+        3,
+        4
+      ],
+      "connections86-work-283": [
+        0,
+        2
+      ],
+      "connections86-work-284": [
+        0,
+        3,
+        5
+      ],
+      "connections86-work-285": [
+        0,
+        1,
+        5
+      ],
+      "connections86-work-286": [
+        2,
+        5
+      ],
+      "connections86-work-287": [
+        2,
+        4,
+        5
+      ],
+      "connections86-work-288": [
+        0,
+        2,
+        5
+      ],
+      "connections86-work-289": [
+        0,
+        3,
+        4
+      ],
+      "connections86-work-290": [
+        2,
+        4,
+        5
+      ],
+      "connections86-work-291": [
+        0,
+        2,
+        4
+      ],
+      "connections86-work-292": [
+        0,
+        2,
+        5
+      ],
+      "connections86-work-293": [
+        2,
+        3,
+        4
+      ],
+      "connections86-work-294": [
+        3,
+        4,
+        5
+      ],
+      "connections86-work-295": [
+        1,
+        2,
+        3
+      ],
+      "connections86-work-296": [
+        0,
+        1,
+        5
+      ],
+      "connections86-work-297": [
+        0,
+        1,
+        2
+      ],
+      "connections86-work-298": [
+        1,
+        4
+      ],
+      "connections86-work-299": [
+        1,
+        2
+      ]
+    }
+  },
+  "work": "2cc18860c6431e326d2ccd16410f2f80aa648269058f1b0d114a1fa81f25a36d",
+  "sourceRegister": "04367fd09046b499ca93ab413b64b1d495a8439fab590f1fb82694f9b8ff3c7d",
+  "ledgers": "ledger.jsonl.gz beside each new input4.npz",
+  "implementation": {
+    "pack.py": "8ad113b8f001efa11a34271c853f6e836c9cb6c9f90b3b12f7c8b41fcddd8a5a",
+    "position.mjs": "29da05db7a0ded9f164d53723e693eef06acb70499f843f5afa365f46e4d0195",
+    "prepare.py": "d12b9304a0e8a2fc2638c6cf9e9c8d474adb83702657f46674d0474eea725deb",
+    "replay.mjs": "a23970369690e606e17c78269f682ee3099e2824cab6d1ce5a63c346917eb4f5",
+    "schedule.py": "b458c74aab4761c50c8ea84523b395408f0be0591bd1f0761d5314a8e10b188f",
+    "verify.py": "3ab7632ef9360d38f6483f1ec73fe5d1c125198a21348fbfbf02b86f4ecd46aa"
+  }
+}

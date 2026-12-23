@@ -1,0 +1,36 @@
+{
+  "source": "2cc18860c6431e326d2ccd16410f2f80aa648269058f1b0d114a1fa81f25a36d",
+  "implementation": "c9606d8cd9517d6ab840a5eef9a73d2f7403664686aa89e1e45d05484e58a875",
+  "total": {
+    "arrows": 16986,
+    "SOP/destination-first": 3630,
+    "first-lookup/source": 16986,
+    "opposite-order": 3630,
+    "SOP/source-first": 8791,
+    "same-order": 8791,
+    "SOP/repeated": 4564,
+    "SOP/overlap": 1
+  },
+  "projects": {
+    "connections86": {
+      "arrows": 15553,
+      "SOP/destination-first": 2915,
+      "first-lookup/source": 15553,
+      "opposite-order": 2915,
+      "SOP/source-first": 8105,
+      "same-order": 8105,
+      "SOP/repeated": 4532,
+      "SOP/overlap": 1
+    },
+    "renames86": {},
+    "contrasts96": {
+      "arrows": 1433,
+      "SOP/source-first": 686,
+      "first-lookup/source": 1433,
+      "same-order": 686,
+      "SOP/destination-first": 715,
+      "opposite-order": 715,
+      "SOP/repeated": 32
+    }
+  }
+}
