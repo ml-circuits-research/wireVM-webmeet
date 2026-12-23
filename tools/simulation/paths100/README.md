@@ -49,4 +49,58 @@ PATHS100_VERIFY="$batch" node --test tools/simulation/paths100/design.test.mjs
 node tools/simulation/paths100/assign.mjs
 ```
 
-The assignment step only creates local request packets in `backward31/subscription/opuspaths100/` and the corresponding assignment and order records under `paths100/`. It cannot dispatch a writer. Keep the separate subscription and receipt checks in force.
+The assignment step checks or creates the three local subscription allocations. It cannot dispatch a writer. Keep the separate subscription and receipt checks in force.
+
+## Author allocation
+
+The initial Opus-only dry run is archived byte for byte at `paths100/initial-unsent/`. Its manifest pins the five files from the original dataset commit `fe1ea25d` and records the source revision `080a8dc`. Before changing the allocation, the installer checked that there were zero dispatch claims, zero receipts and no previous replays. It refuses to change an active assignment after any writer activity. Existing output can still be verified.
+
+`paths100/writers.json` binds the archive, assignment, packet order and input files. The active writer folders are under `backward31/subscription/`. The original 10,000 IDs and all request bodies are unchanged. Exactly one writer owns each message.
+
+| Campaign | Global packet indices | Local packet indices | Plans |
+| --- | --- | --- | ---: |
+| opuspaths100 | 0, 3, …, 99 | 0–33 | 3,400 |
+| sonnetpaths100 | 1, 4, …, 97 | 0–32 | 3,300 |
+| haikupaths100 | 2, 5, …, 98 | 0–32 | 3,300 |
+
+The zero-based line number in `order.jsonl` is the global packet. Its `part` field is the campaign-local packet. Each writer's local packet i has its own `sent-i.json` claim and `part-i.jsonl` receipt. A claim stores the global number as `group`. In a replay header, `part` is global and `writerPart` is local.
+
+```sh
+node --test tools/simulation/paths100/writers.test.mjs
+node tools/simulation/paths100/submitted.mjs --status
+node tools/simulation/paths100/submitted.mjs --ready
+```
+
+The read-only status table separates unclaimed, claimed without receipts, received, missing text, ready for replay and already replayed. The last line lists global IDs ready for replay. The ready flag denotes a recorded receipt. Invalid wording is retained as a failure during replay.
+
+## Replay and training packs
+
+Run the jobs through the registered worker. The replay arguments are first global packet, stride and exclusive upper bound. Missing receipts are skipped. A second pass checks and preserves completed outputs. The probe below reads only one packet for a local encoding check. It can be run for any available global index.
+
+```sh
+node tools/simulation/paths100/replay.mjs 0 1 100
+python -B tools/simulation/paths100/pack.py probe 0
+python -B tools/simulation/paths100/collect.py
+python -B tools/simulation/paths100/pack.py groups
+python -B tools/simulation/paths100/pack.py check
+```
+
+Run the complete collector after all 100 replay files exist. The encoder accepts `groups 0 5` through `groups 4 5` for parallel runs. Verification commands are `collect.py --check` and `pack.py check --verify`.
+
+The replay uses the original clauses99 transaction checks for drawing. For a preassigned remark it instead forces exactly one existing catalogue acknowledgement, checks the STOP, confirms unchanged drawing, focus and undo stack and captures the actual committed response and its SOP reading. No visitor wording selects this branch. The writer, program, typed target and world outcome are supervised data. None of these replays is a prediction benchmark.
+
+The same family split and normalized public-message collision checks as [clauses99](../clauses99/README-pack.md) apply. Each entire family stays in its SHA-256 fold. Public collisions and earlier known reservations block the entire family. The replay archive retains every original attempt. `runs/paths100/` contains the full ledger, overlap report and aligned boundaries. A probe directory is separate and has provisional reservations.
+
+The packed sources are `mass38/paths100-whole-0` through `-4` and `mass38/paths100-pieces-0` through `-4`. Only fully verified multi-part programs, drawn from the 5,000 requests with two or more parts, supply a second training trajectory. `tests/lineage/simulation/paths100/collection.json` gives counts by author campaign, graph, layout, call count and starting condition. `packs.json` records the common pairs96 control and the whole and pieces sources separately. A single request can yield two related trajectories. Count unique authorship separately from steps and decisions.
+
+## Preserving malformed writer output
+
+Global packet 4, Sonnet packet 1, contained two invalid JSON separators. Its first replay correctly recorded 100 missing messages. `repair.mjs` accepts only a complete, ordered JSON envelope with 100 keys and literal strings, and a specific extraneous `>"` immediately before the colon after a complete `"say"` key. It records the exact original offsets, reconstructs and verifies the complete original bytes in reverse, and checks every quoted value against its original byte range and SHA-256 digest. Missing, incomplete or unrecognized content remains rejected.
+
+```sh
+node --test tools/simulation/paths100/repair.test.mjs
+node tools/simulation/paths100/repair.mjs --status
+node tools/simulation/paths100/recover.mjs 4 1 5
+```
+
+The last command uses the registered worker and requires an original all-missing replay. It writes the separately verified outcome under `paths100/recovered/`. The primary files remain immutable. `submitted.mjs --status` describes the primary stream and `repair.mjs --status` lists recoverable, recovered and unresolved packets separately. Complete any desired recovery before final collection. The collector checks the original and derived hashes, recomputes the byte-level proof, and includes at most one version of each message. `rawVerified`, `verified`, `recoveredPackets` and each ledger entry's `stream` distinguish these outcomes.
