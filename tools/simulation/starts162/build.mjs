@@ -308,7 +308,7 @@ for(const [f,frame] of frames.entries()){
       if(!pool.some(x=>x.toLowerCase().includes(low)||low.includes(x.toLowerCase())))pool.push(label)
     }
     if(pool.length<slots.length){tally('family too small');continue}
-    const lower=r(4)===0
+    const lower=r(4)===0&&!process.env.LABELS
     const labels=Object.fromEntries(slots.map((s,i)=>[s,lower?pool[i].toLowerCase():pool[i]]))
     // Unrelated neighbours, on every other board that is not blank.
     const others=(talk?shown.board.nodes:shown.board).length&&r(2)?pool.slice(slots.length,slots.length+1+r(4)):[]

@@ -2,26 +2,34 @@
 
 Numai ce urmează și de ce. Ce am măsurat: [status.md](status.md). Răspunsul celeilalte sesiuni: [review.md](review.md).
 
-## De ce schimbăm
+## Cum lucrăm de acum
 
-Fiecare lot de date repară o greșeală și strică alta. Runda a treia desenează mai mult, dar face schimbări necerute în 35–40 din 100 de mesaje, față de 11–14 la modelul public: niciunul din cele 33.526 de exemple noi nu arată un text la care nu e nimic de făcut. Înainte de alte date vreau să știu ce poate învăța modelul mic.
+Câte o ipoteză pe rând. Fiecare are un test care schimbă un singur lucru și un verdict. Mergem mai departe numai pe ce e dovedit. Nicio rundă nouă de date sau de antrenare pentru demo până nu știm ce învață modelul și ce nu.
 
-Primul semn, după două treceri din runda a patra: 1.251 din 1.500 de cereri corecte pe formulări antrenate, dar 602 din 1.500 pe formulări nevăzute. Primul tool e ales bine la 1.375 din 1.500. Greșesc numele, capetele săgeților și pașii următori.
+**Măsura**, aceeași la toate: pornesc de la modelul public și antrenez numai pe cereri de desen din lotul `starts162`. Număr câte cereri **scrise altfel decât cele antrenate** ies cu toți pașii corecți (pașii dinainte sunt dați corect). Antrenez până când cererile antrenate sunt învățate, ca să nu compar modele neterminate. Repet o dată cu alt punct de pornire al amestecării, ca să știu cât e zgomot. [Cod](tools/simulation/starts162/memorise.py).
 
-## Pași
+## Ipoteze
 
-1. **Experiment, acum** ([cod](tools/simulation/starts162/memorise.py)), pornind de fiecare dată de la modelul public. Runda a patra e oprită după două treceri din patru.
-   - Învață modelul 500 de exemple pe de rost? Cu vectorii de cuvinte înghețați, ca acum, și cu ei antrenați.
-   - Ajută varietatea? Același număr de pași pe 1/8, 1/4, 1/2 și toate formulările, măsurat pe formulări nevăzute.
-   - Ajută codurile de cuvinte descoperite din folosire ([codes.py](tools/simulation/starts162/codes.py))? Fiecare cuvânt primește un cod din locurile pe care le ocupă în citirile SOP și din cuvintele legate de el. Nicio listă și nicio etichetă. Lotul `starts162` e lăsat afară. `delete` ajunge lângă `remove`, `erase`, `drop`; `nobody` lângă `she`, `someone`. Se adaugă la intrare printr-un strat care pornește de la zero.
-2. **Ce decide rezultatul:**
-   - nu învață nici 500: repar ce vede modelul sau cum e construit, nu mai scriu date;
-   - învață, iar varietatea ajută: un singur set echilibrat, cu proporții fixe, inclusiv texte la care nu e nimic de făcut;
-   - învață, iar codurile descoperite ajută: intră în model, cu același calcul în pagină, apoi setul echilibrat.
-3. Un model ajunge în `models/review/candidate.zip` numai dacă: schimbările necerute rămân cel mult ca la `repair112`, modificările sunt cel puțin 266 din 300, testele vechi nu scad, cunoștințele și profilul rămân cel puțin ca acum, iar desenarea trece de 100 din 200.
+| Nr. | Ipoteza | Testul | Verdict |
+| --- | --- | --- | --- |
+| 1 | Modelul e prea mic ca să-și învețe exemplele | 500 de exemple, până la capăt | **infirmată**: 500 din 500 |
+| 2 | Tabelul învățat de cuvinte, ținut înghețat, îl ține pe loc | același test, cu tabelul antrenat | **infirmată**: 195 și 220 din 1.500 nevăzute, față de 202 |
+| 3 | Mai multe formulări diferite ajută la formulări nevăzute | 1/8, 1/4, 1/2 și toate formulările | **susținută, de refăcut curat**: 307, 350, 427, 509 din 1.500, dar seturile mari nu erau învățate până la capăt |
+| 4 | Coduri de cuvinte descoperite din folosire ajută ([codes.py](tools/simulation/starts162/codes.py)) | toate formulările, cu și fără coduri | rulează |
+| 5 | Numele schimbă citirea SOP și asta încurcă modelul | aceleași cereri cu nume dintr-un singur cuvânt, multe și diferite | urmează |
+| 6 | Codul diferit al fiecărui nume încurcă modelul (ideea proprietarului: nume standard) | aceleași cereri cu 16 nume standard, față de testul 5 | urmează |
+| 7 | Numele cu rol mai mic în fir ajută fără să schimbăm textul (ideea proprietarului) | citirea rămâne cum e; partea numelui din codul firului e slăbită | numai dacă 6 arată efect |
+| 8 | Doi vectori, unul pentru șablon și unul pentru nume (ideea proprietarului) | ca la 7, dar numele rămâne într-un vector separat | numai dacă 7 pierde ceva ce numele aducea |
+
+Testele 5 și 6 folosesc nume știute dinainte. Arată cât s-ar câștiga în cel mai bun caz, nu ce ar face pagina.
+
+## Ce decide
+
+- 3 arată cât de repede crește rezultatul cu numărul de formulări. De aici se vede dacă „un milion de exemple” ajunge sau nu.
+- 5 și 6 arată dacă merită un model mic care găsește numele înainte de citire.
+- Un model pentru pagină se face abia după aceea, cu ce s-a dovedit.
 
 ## Vreau părerea ta
 
-- **Codurile descoperite.** Vezi un risc să strice profilul sau cunoștințele, unde cuvintele au alt rol?
-- **Proporțiile setului echilibrat.** Cât ar trebui să fie texte la care nu e nimic de făcut? Mă gândesc la o cincime.
-- **Regulile noi din tooluri**: [nume](wireVMTools/diagram/parameters/whole-name.mjs), [săgeți](wireVMTools/diagram/parameters/pairs.mjs), nod cerut a doua oară ([draw.mjs](wireVMTools/diagram/draw.mjs)). Corectează doar un apel ales de model. Vezi cazuri în care strică un apel bun?
+- Vezi o ipoteză care lipsește din tabel?
+- Măsura cu pașii dinainte dați corect e mai blândă decât pagina. E destul pentru a alege între ipoteze?
