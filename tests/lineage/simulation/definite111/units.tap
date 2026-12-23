@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: a definite reference in a later SOP group can identify a unique node
+ok 1 - a definite reference in a later SOP group can identify a unique node
+  ---
+  duration_ms: 8.478499
+  type: 'test'
+  ...
+# Subtest: a property is not a referent without a definite group
+ok 2 - a property is not a referent without a definite group
+  ---
+  duration_ms: 5.832974
+  type: 'test'
+  ...
+# Subtest: a missing pronoun can use a positional group while the restricted arm cannot
+ok 3 - a missing pronoun can use a positional group while the restricted arm cannot
+  ---
+  duration_ms: 2.921414
+  type: 'test'
+  ...
+# Subtest: leave ambiguity, conflicting subjects, negated and consumed groups alone
+ok 4 - leave ambiguity, conflicting subjects, negated and consumed groups alone
+  ---
+  duration_ms: 4.615482
+  type: 'test'
+  ...
+# Subtest: never replace a resolver outcome or escape a selected extent or tool
+ok 5 - never replace a resolver outcome or escape a selected extent or tool
+  ---
+  duration_ms: 0.813058
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 91.041134

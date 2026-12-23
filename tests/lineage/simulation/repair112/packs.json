@@ -1,0 +1,158 @@
+{
+  "stage": "repair112",
+  "control": "748b759903af628b3ded973060bce7e74295cb3e90c1faea87687b136d3e112a",
+  "reference": "rectangle108",
+  "graphResult": null,
+  "method": "4d43a05d919e97645356c45245aec8b47e119ed01a3654da32f4878c5464fadc",
+  "sources": {
+    "pairs96": "47e93ea3f22aeb79c0ef22ac25924ebd0d31d8c9bb1d3f951ba3bc13206ee7dc",
+    "long102": "c01e60857b275ad1d9c9729a6f3b74c777083adbf09aecc51b70e37665334353",
+    "rectangle108": "748b759903af628b3ded973060bce7e74295cb3e90c1faea87687b136d3e112a"
+  },
+  "alignment": {
+    "controlRows": 223984,
+    "selection": "d328c6784b1a6a1245ca72be3aaeec031194806f0c793b106613729a86e0a60c",
+    "replaced": 4906,
+    "unit": "One verified current-source input4 replay in the original source position.",
+    "held": "Full original row retained on any replay failure or missing context.",
+    "scope": "Same label sequence, parent, order, masks, weights and typed identities."
+  },
+  "repaired": {
+    "long102/a/collected/packs/patch-001": {
+      "original": "trunk59/s1/bound54-stories35-scene",
+      "rows": 1654,
+      "trace": "022f58081da4d015fe579f9521196e6662099571b7695e2a027662bef543de46",
+      "replacements": 1641,
+      "proof": "3d5b2fd46bc3abe0cf5f8706ae7ff151634a9351c8a39178035b06c9446dcf96"
+    },
+    "long102/a/collected/packs/patch-002": {
+      "original": "trunk59/s1/relabel54-mass38-name39-balanced",
+      "rows": 3201,
+      "trace": "c6fc17588ae847c16453513c8465438b4d048ba279f12e3a30cf819ddcf3d5af",
+      "replacements": 329,
+      "proof": "44a20e51c92fad2cb6b3e55713cb28d4c54f0ed6e43bd8f0d16d6fa8e3b45805"
+    },
+    "long102/a/collected/packs/patch-003": {
+      "original": "trunk59/s1/bound54-mass38-drawPlans38",
+      "rows": 1630,
+      "trace": "2b08286fae555fe7588561fa4250f23acbed4b991d234b3a0c45c056757e2a38",
+      "replacements": 215,
+      "proof": "e99a865d8aa000b543117951ef9a9d432ce8ea15fe4a7b3ce73fa092dfb2e428"
+    },
+    "long102/a/collected/packs/patch-008": {
+      "original": "trunk59/s1/relabel54-conversationPlans38-flows",
+      "rows": 111,
+      "trace": "5d4c28a2b220ad23719198e28fc58d8d451e5ac021ab8cef44bf1c8950d1cec8",
+      "replacements": 16,
+      "proof": "072efdb6d5ed1418e2f2f7dc49252558c431d4458873eab228f84f479b0a9905"
+    },
+    "long102/a/collected/packs/patch-010": {
+      "original": "trunk59/s1/bound54-mass38-drawFill39",
+      "rows": 74,
+      "trace": "bf2a15a77979dc05b566fb54647fd7b0b5f09d8944ca75aa4c58ea9a3fb9b552",
+      "replacements": 5,
+      "proof": "195defc634534221992b58a693e7e18cc59b7c3b6644b36b97aa630985bd4f21"
+    },
+    "long102/a/collected/packs/patch-014": {
+      "original": "trunk59/s1/bound54-mass38-pairs39-00",
+      "rows": 1467,
+      "trace": "348cfff5700fbe32124c23b8dfd849c6c2b2c7e43bacc850e24252efa6ba6ee9",
+      "replacements": 249,
+      "proof": "43e88ca1df9a56dc7168c17fd95f96ce58f03c97f60b452cfc8643328920a436"
+    },
+    "long102/a/collected/packs/patch-015": {
+      "original": "trunk59/s1/bound54-mass38-pairs39-01",
+      "rows": 1403,
+      "trace": "a415bb2394212fa7b83e86beec50d3a39df048606ab4ab31978a2ab9a0aa882d",
+      "replacements": 164,
+      "proof": "e0bbb28c31ea21f4aeaac6b0ee37cd7ec86ecfc201e8abbd7f32cb86274489d7"
+    },
+    "long102/a/collected/packs/patch-016": {
+      "original": "trunk59/s1/bound54-mass38-pairs39-02",
+      "rows": 1437,
+      "trace": "b3c7fd4c5c1079de73bcbea1b63263795f265ff3d2cbf2897521ae4320144d81",
+      "replacements": 154,
+      "proof": "700aaf84335c5956675f45e18123ee71e9f7785869bacc646a04e8b25f2efd8e"
+    },
+    "long102/a/collected/packs/patch-017": {
+      "original": "trunk59/s1/bound54-mass38-pairs39-03",
+      "rows": 1434,
+      "trace": "0f3e6702304cb73f8f087d41704c403596befdf813d5b698b70c4153c99357c3",
+      "replacements": 151,
+      "proof": "320602b5aa5020160e2db5ee90480b0bdcbf23d48f099d6f4898a5f2612fd570"
+    },
+    "long102/a/collected/packs/patch-018": {
+      "original": "trunk59/s1/bound54-mass38-pairs39-04",
+      "rows": 1433,
+      "trace": "feea2d4c1794a1315b605df2d2e75a6ffd4a02692f4584e49df715d81856a338",
+      "replacements": 233,
+      "proof": "a669bbf44b8417bf3a9b2f4286d7a84841e7e52ff260f6fe5ad5b7bc271b6a26"
+    },
+    "long102/a/collected/packs/patch-019": {
+      "original": "trunk59/s1/bound54-mass38-pairs39-05",
+      "rows": 1426,
+      "trace": "41e779983c59167409bf9fd3bb78117478c84917ea59c3593babd0959a298fe7",
+      "replacements": 207,
+      "proof": "8e5d223ae13d9cd7364fcbc21cc68bc94786c0438725e5f5107f23efc3f0db0a"
+    },
+    "long102/a/collected/packs/patch-020": {
+      "original": "trunk59/s1/bound54-mass38-pairs39-06",
+      "rows": 1433,
+      "trace": "6ecea32f44e8c328cb8523809cfa4b722744c8c8e43d0fb8b0d228b252c029eb",
+      "replacements": 227,
+      "proof": "47581e2dc14cd150c7b5dc02c336001161312b49129d01ee9fdad0056fac8680"
+    },
+    "long102/a/collected/packs/patch-021": {
+      "original": "trunk59/s1/bound54-mass38-pairs39-07",
+      "rows": 1413,
+      "trace": "e4bb099aec4560bfe3b33a45ca409e9c078dd7c66b15ca5d9bddc28d5e172e01",
+      "replacements": 190,
+      "proof": "353a33f02597563293a2348699186b3bc4aff2c29a600b1e727854a40ca2da10"
+    },
+    "long102/a/collected/packs/patch-025": {
+      "original": "trunk59/s1/conversationPlans38-returns",
+      "rows": 1287,
+      "trace": "4bfdcded61a89173634f5f1186dc0a4b5c2eda5e38d823cdd13a9a22cc10bc52",
+      "replacements": 8,
+      "proof": "28e9f62b6ce73668db0766bedd99097b8f5c8e2c30427cb3fa6151775430a029"
+    },
+    "long102/a/collected/packs/patch-065": {
+      "original": "openings86/paired/trunk59-a-changed-0",
+      "rows": 1342,
+      "trace": "c71c784ba2be418666f4c28b9ba44df5993a51f61891cef48d6097733dcd36df",
+      "replacements": 275,
+      "proof": "b78bbc533ff95d75fb9f838a6e3e75706cc14ddcabdc5b0e3d7b95fe9f830416"
+    },
+    "long102/a/collected/packs/patch-066": {
+      "original": "openings86/paired/trunk59-a-changed-1",
+      "rows": 1342,
+      "trace": "b45c71bb987922bb094a198a0daa65ee93f152d2fdab2ef11f341f662d8f7465",
+      "replacements": 288,
+      "proof": "c69c5a010d574c15a37240a7559ab9b16177c3f45ba138572185875ff219fdab"
+    },
+    "long102/a/collected/packs/patch-067": {
+      "original": "openings86/paired/trunk59-a-changed-2",
+      "rows": 1341,
+      "trace": "fc90c34d0b081e04bfd62638e69ddada1006eea2d6848f6eb10161a7e17bb0c4",
+      "replacements": 278,
+      "proof": "ad8e54235a37986d8a0ba5aa87e271182e3306d1950b6544096b32b8b22980e8"
+    },
+    "long102/a/collected/packs/patch-068": {
+      "original": "openings86/paired/trunk59-a-changed-3",
+      "rows": 1341,
+      "trace": "48ecd03bd4f775123d2d1d0d3ca43e07491f0f707bfc1a7781f79eb0fcdff7b7",
+      "replacements": 276,
+      "proof": "6025cb61c58fae87217e0a80652820c91289f523b08de6fb6f0ac78d033e8f63"
+    }
+  },
+  "epochs": [
+    "cf777f04392f8bd5dccbb66c624151b67707ca8a31b7ba76fee7f4b5ad6f164b",
+    "d7882ffa073fd490080d35a33ba5e627b149ac116c9faa8ae1299fc93a83bbfc",
+    "f893376cf6646e30b42e4652391553e24caa9d0a561a5ad6deb3b237bbc2125f"
+  ],
+  "seed": 731,
+  "batch": 24,
+  "lengthBucket": 48,
+  "mode": "wireVSS",
+  "inputCondition": "input4"
+}
