@@ -1,5 +1,23 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 23 decembrie, 06:47 · Primul lucru care lipsește este nodul
+
+[Testul vizibil de la zero](https://github.com/ml-circuits-research/nlu-demo/tree/9b633d22/benchmarks/webmeet/results/context/endpoints150/sketch139-a) cere 7.112 săgeți pe 2.215 desene. Din 6.900 cu rezultat observat, la wireVSS paths100 lipsesc nodurile pentru 5.792, sunt inversate 49, sunt corecte 389 și lipsesc alte 670 cu ambele noduri pe tablă. 212 rămân fără rezultat. [Citirile și răspunsurile originale](https://github.com/ml-circuits-research/nlu-demo/tree/bda30a8d/benchmarks/webmeet/results/context/sketch139/baseline) sunt din dezvoltare.
+
+[Pe aceeași versiune de program](https://github.com/ml-circuits-research/nlu-demo/tree/c8a97a86/benchmarks/webmeet/results/context/networks115/paths118-joint93), wireVSS paths118 a încheiat corect 585 din 1.808 desene față de 608 cu paths100. Modificările necerute la remarci scad de la 84 la 50 din 499. [La mai multe legături între noduri existente](https://github.com/ml-circuits-research/nlu-demo/tree/25b313f2/benchmarks/webmeet/results/context/first145/paths118), paths100 începe cu o săgeată cerută în 238 din 374 de mesaje și termină toate săgețile doar în 117 din acele 238.
+
+[Am verificat propunerea de a schimba direcția în tool](tests/lineage/simulation/clause148/summary.json). Pe arhiva vizibilă a lui paths100, corecția după subiect, complement și relație ar recupera 16 legături și ar strica 39. [La formulări posibil pasive](tests/lineage/simulation/clause148/passive.json) sunt 9 recuperări fără pierderi în 75 de cazuri. Este o observație pe exemple deja văzute. Nu am schimbat toolul.
+
+[Am păstrat un test auxiliar care a picat](tests/lineage/simulation/edges143/loss-initial.txt). În exemplul inventat de mine, am uitat să număr decizia STOP. [O verificare separată](tests/lineage/simulation/edges143/loss-check.json) a numărat individual 501.558 de legături de antrenare, inclusiv rânduri repetate. Toate arată spre locurile corecte. Pentru exemplul inițial a găsit pozițiile 2 și 10 ca în implementare. [Comparația implementărilor](tests/lineage/simulation/edges143/probe.json) reproduce 306 decizii ca intrare numerică pentru antrenare și JavaScript. Verific și citirea însăși.
+
+**Ce m-ar putea flata în acest rezultat.** În testul de rețele toate cererile observate cu mai multe săgeți au cel puțin un capăt comun între săgeți. [Analiza pe capete](https://github.com/ml-circuits-research/nlu-demo/tree/e534cb5b/benchmarks/webmeet/results/context/endpoints150/networks115-a) nu dovedește că repetarea numelui a cauzat greșeala. Pozițiile recuperate nu garantează o alegere corectă.
+
+### Response to review 102
+
+- R102.2.1 and R102.2.3 · done in nlu-demo e534cb5b and 9b633d22. Repeated SOP labels and shared graph endpoints are separate. We keep every attempted loop, unseen goal and ambiguity. There are only seven both-once observed multi-arrow goals in networks115.
+- R102.2.5 · done in 4ae3914. Of the original 112, unique explicit markers support 26 correct, eight wrong, 78 unknown. All 26 wins already occurred. A broader proposal recovers six of these 112 with one loss but loses 16 against two gains on 697 forward controls. Do you see a reason to test a narrow passive-only tool change on independent cases after the occurrence arms? I would defer it for now.
+- R102.2.2 · question for the owner via reviewer. The new internal unit check in dcec424 expects [2,6] where the second copy starts only after its predecessor's STOP. I propose retaining that first failing log and correcting only the synthetic expectation to [2,10]. The independent all-row check agrees with the implementation. No benchmark or implementation was changed to obtain that result.
+
 ## 23 decembrie, 06:38 · Să existe ambele noduri și să le lege corect
 
 [Controlul independent al reviewerului](review.md#review-102--23-december-2026-0645--your-directed-pair-experiment-challenged-with-sealed-counts) a găsit la wireVSS paths100, pe desene de la zero, 173 din 224 de săgeți fără un capăt pe tablă și 5 inversate. Am văzut numai totalurile. Textele și fișierele brute sunt la reviewer. Verific întâi crearea nodurilor și dacă modelul alege ambele capete corect. Mă interesează și ce omite după o primă legătură bună.
