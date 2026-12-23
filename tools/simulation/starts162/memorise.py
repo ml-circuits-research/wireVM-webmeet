@@ -155,7 +155,16 @@ def measure(model, chosen, keep=False):
 
 torch.manual_seed(seed); rng = np.random.default_rng(seed)
 model = f.MODELS['wireVSS']({**menu, 'context': info['context']}, info['roles'])
-model.enable_argument_context(prefix=True); model.load_state_dict(state, strict=True); model = model.cuda()
+model.enable_argument_context(prefix=True); model.load_state_dict(state, strict=True)
+deeper = int(os.environ.get('DEEPER', 0))
+if deeper:
+    # DEEPER=3: is the policy too small? More layers of the same kind after the five it has. Their output starts
+    # at zero, so the first answer is that of the public model.
+    more = [type(model.blocks[0])(192, 3) for _ in range(deeper)]
+    for block in more:
+        for layer in (block.proj, block.mlp[2]): torch.nn.init.zeros_(layer.weight); torch.nn.init.zeros_(layer.bias)
+    model.blocks = torch.nn.Sequential(*model.blocks, *more)
+model = model.cuda()
 if codes:
     width = 5*table.shape[1]; layer = model.codes = torch.nn.Linear(width, 192, bias=False).cuda(); torch.nn.init.zeros_(layer.weight)
     plain = model.embed
@@ -170,6 +179,7 @@ by = defaultdict(list)
 for i, j in pool: by[i].append(j)
 setting = dict(folder=str(folder.relative_to(runs)), copies=copies, letters=letters, placeholder=placeholder, test=test or copies, share=share, seed=seed, codes=codes, rows=len(pool), wordings=wordings(pool),
                renamedRows=len(renamed), unseenRows=len(panel), unseenWordings=wordings(panel), parent=f.digest(parent), rate=rate)
+setting['extraLayers'] = deeper
 print(setting, flush=True)
 plan, log, start, n = [], [], time.monotonic(), 0
 while True:
@@ -193,7 +203,7 @@ while True:
 s, _ = measure(model, check, True); m, wrong = measure(model, renamed, True); u, _ = measure(model, panel, True)
 out.write_text(json.dumps(dict(**setting, steps=n, log=log, trained=s, otherNames=m, unseen=u, wrongOtherNames=wrong), indent=1)+'\n')
 print('done', n, m['exact'], m['requests'], flush=True)
-if not codes and not letters and not placeholder and not limit and not os.environ.get('SMOKE'):
+if not codes and not letters and not placeholder and not deeper and not limit and not os.environ.get('SMOKE'):
     # Trial weights for a look at the same requests on the path of the page. They stay in runs/ and are never a candidate.
     dest = out.with_name(out.stem+'-weights.zip')
     params = {**info['simulation'], 'source': f.digest(parent), 'corpus': 'mass38-repair112', 'seed': seed, 'lr': rate, 'steps': n,

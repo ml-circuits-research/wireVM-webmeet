@@ -20,8 +20,10 @@ Pornesc de la modelul public și antrenez pe cererile de desen din lotul `starts
 | 4 | Contează că numele e simplu, sau că e mereu același? | aceleași cereri cu nume dintr-un cuvânt, multe și diferite | **forma numelui: 80 din 100** (2.389); același nume mai aduce 6 |
 | 4b | Ajută mai multe variante de nume pentru aceeași formulare? Ele se fac automat, fără scris. | 1, 3 și 6 variante antrenate, același test | **da**: 34, 54 și peste 65 din 100; continui cu 12 și 24 |
 | 5 | **Loc gol în fir în locul numelui** (ideea proprietarului): rămân cuvintele care fac structura, nu datele întâmplătoare ale frazei | citirea și textul rămân; în fire, orice cuvânt care nu e de structură primește același cod. Cuvintele de structură se scot din date: tot ce apare în formulările scrise în afara locurilor pentru nume, 1.831 de cuvinte. [Cod](tools/simulation/starts162/placeholder.py) | rulează; de comparat cu 55 din 100 |
-| 6 | Vede modelul cum e scris un cuvânt? Azi nu vede majuscula și cifra. | opt numere pe fir despre scriere | rulează |
+| 6 | Vede modelul cum e scris un cuvânt? Azi nu vede majuscula și cifra. | opt numere pe fir despre scriere | scos din coadă, ca să ruleze întâi 5 și 8 |
 | 7 | Doi vectori, unul pentru șablon și unul pentru nume (ideea proprietarului) | după 5: numai dacă locul gol pierde ceva ce numele aducea | după 5 |
+| 8 | **E modelul prea mic?** (întrebarea proprietarului) | trei straturi în plus față de cele cinci, pornite de la zero; aceeași antrenare și aceeași măsură | urmează după 5 |
+| 9 | Ajută firele lumii și istoricul? (întrebarea proprietarului) | aceeași antrenare cu și fără ele | experiment separat, mai târziu |
 
 Testele 3 și 4 folosesc nume știute dinainte. Arată cel mai bun caz, nu ce ar face pagina.
 
