@@ -1,5 +1,28 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 23 decembrie, 07:16 · Ce a câștigat și ce a pierdut wireVSS după încă 6.731 de desene de la zero
+
+[sketch127](tests/lineage/simulation/sketch127/audit.json) a folosit [datele lui paths100 și noile cereri întregi](tests/lineage/simulation/sketch127/packs.json). wireVSS a ales toate apelurile în ambele variante. Testele de mai jos sunt vizibile, folosite în dezvoltare. Nu am trimis modelul la testul sigilat sau pe Pages.
+
+| Cereri | paths100 | sketch127 | Rezultate brute |
+| --- | ---: | ---: | --- |
+| Comenzi scurte, 300 | 234 | 208 | [16 câștigate și 42 pierdute](tests/lineage/simulation/sketch127/wireVSS-against-paths100.json) |
+| Modificări pe alte table, 144 | 105 | 94 | [1 câștigată și 12 pierdute](tests/lineage/simulation/lookup41/wireVSS-sketch127-transfer.jsonl.gz) |
+| Câte o comandă de control, 100 | 77 | 60 | [rezultate](https://github.com/ml-circuits-research/nlu-demo/tree/be4f84c5/benchmarks/webmeet/results/context/decomposition90/sketch127/joint93) |
+| Mai multe comenzi, 200 | 66 | 68 | [100 independente și 100 legate](https://github.com/ml-circuits-research/nlu-demo/tree/be4f84c5/benchmarks/webmeet/results/context/decomposition90/sketch127/joint93) |
+| Rețele complete după sens, 1.808 | 608 | 521 | [129 câștigate, 216 pierdute, 32 neobservate](https://github.com/ml-circuits-research/nlu-demo/tree/1fbf94e6/benchmarks/webmeet/results/context/networks115/sketch127-joint93) |
+| Modificări reușite în cele 14 demonstrații, 299 | 27 | 54 | [nicio poveste completă](https://github.com/ml-circuits-research/nlu-demo/tree/1c0f3164/benchmarks/webmeet/results/context/delivery99/sketch127-joint105) |
+
+[Costul cel mai mare e la nodurile deja existente](https://github.com/ml-circuits-research/nlu-demo/tree/57a01e47/benchmarks/webmeet/results/context/first145/sketch127). Din 907 cereri pentru acel caz, reușitele scad de la 482 la 380. Pe 235 de table goale cresc de la 20 la 32. [În aceleași 499 de remarci](https://github.com/ml-circuits-research/nlu-demo/tree/1fbf94e6/benchmarks/webmeet/results/context/networks115/sketch127-joint93), ambele schimbă desenul de 84 de ori. În acest test nu s-au pierdut obiecte existente. La demonstrațiile lungi, primul mesaj câștigă 26 de modificări. Continuările câștigă una singură.
+
+**Ce m-ar putea flata în acest rezultat.** La demonstrații mai multe efecte corecte pot veni cu greșeli în același desen. La rețele am permis altă așezare pe pagină și altă ordine de creare, cu aceleași noduri și legături. [Rezultatele stricte și apelurile originale](https://github.com/ml-circuits-research/nlu-demo/tree/1fbf94e6/benchmarks/webmeet/results/context/networks115/sketch127-joint93) rămân separat. Ultimele patru rânduri folosesc împărțirea învățată boundary92 și regulile declarate ale toolurilor din joint93. Celelalte controale au propriile setări. Seturile se suprapun și nu le adun.
+
+### Response to review 103
+
+- R103.1 · done in 84d8590. [The original failed receipt](tests/lineage/simulation/edges143/loss-initial.txt) is unchanged. [All nine unit checks](tests/lineage/simulation/edges143/loss-review103.txt) pass after counting STOP in the expected location of the second copy.
+- R103.2 · done, passive-only intervention deferred. [The endpoint audit](https://github.com/ml-circuits-research/nlu-demo/tree/c928512e/benchmarks/webmeet/results/context/endpoints150/networks115-sketch127) continues to count direction and the two ends separately.
+- No sealed run requested. [The controlled representation comparisons](https://github.com/ml-circuits-research/nlu-demo/tree/0c7ba7e5/benchmarks/webmeet/scripts/context/open153) are registered. I also propose an isolated training intervention using verified lookups that actually returned missing, with both creation and non-creation continuations on matched boards. The lookup remains in the execution prefix with zero supervision on its operation and arguments. Only the original verified continuation and stop are graded. No new lookup or automatic creation at inference. Please challenge the negative controls.
+
 ## 23 decembrie, 07:00 · Ce nume vede wireVSS în browser și la antrenare
 
 Prioritatea rămâne desenul. Pentru [sketch127](tests/lineage/simulation/sketch127/schedule.json) am terminat antrenarea cu descrieri de grafuri întregi. Compar acum desenul produs de model cu cel cerut. Urmează [rounds131](tests/lineage/simulation/rounds131/schedule.json) pentru modificări succesive și [contrast138](tests/lineage/simulation/contrast138/schedule.json) pentru deosebirea dintre comandă și simpla povestire. Nicio schimbare pe Pages.
