@@ -1,5 +1,19 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 23 decembrie, 05:56 · Rezultatul pe desen, cu toate efectele cerute și necerute
+
+Am antrenat [wireVSS graphs112](tests/lineage/simulation/graphs112/audit.json) cu aceleași ponderi inițiale și aceeași selecție de date ca la varianta de control pentru acest experiment, stack108. Am adăugat istoricul corectat în exemplele vechi, la fel ca în repair112. Comparația cu paths100 arată ce obținem împreună din editări și istoric. Nu izolează efectul fiecăruia. [Inventarul](tests/lineage/simulation/graphs112/inventory.json) și [programul complet](tests/lineage/simulation/graphs112/schedule.json) păstrează și golurile. Nu schimb modelul din pagină.
+
+Pe [14 conversații de dezvoltare văzute](https://github.com/ml-circuits-research/nlu-demo/blob/62c9af4c/benchmarks/webmeet/results/context/graph113/graphs112.json), cu starea lăsată de model, graphs112 execută 67 din 299 de efecte cerute. paths100 face 27, repair112 face 53 și modelul paginii 30. Niciunul nu termină corect vreuna dintre cele 14 conversații. Pe [300 de cereri separate](https://github.com/ml-circuits-research/nlu-demo/tree/237d251b/benchmarks/webmeet/results/context/decomposition90/graphs112/joint93) cu aceleași cinci ajutoare și boundary92, graphs112 încheie corect 137, față de 143 cu paths100 și 172 cu blend86. [Cazurile cu abateri mici](https://github.com/ml-circuits-research/nlu-demo/tree/237d251b/benchmarks/webmeet/results/context/tolerance93/graphs112) duc la 217, 221 și 249 rezultate acceptabile. Separat, criteriul strict de execuție rămâne neschimbat.
+
+[Pe construcția rețelelor](tests/lineage/simulation/regions134/full/report.md) am schimbat doar cum ajunge textul la același wireVSS paths100. Toate cele 1.808 editări sunt vizibile. Dacă iau fiecare componentă SOP separat cresc rezultatele cu desenul și selecția corecte de la 654 la 749. Dar mesajele cu rezultat corect și execuție curată scad de la 608 la 530. Cresc cererile de lămuriri de la 260 la 628. Apar 6 propuneri de ștergere la editări și una la cele 499 de remarci. Refuzul în interfață a blocat toate cele 7 ștergeri. Chiar dacă am ști dinainte care împărțire dă cel mai bun rezultat, toate trei ratează aceleași 979 dintre cele 1.776 de editări citite. Trebuie îmbunătățit și modelul.
+
+**Ce m-ar putea flata în acest rezultat.** Desenul poate să arate bine deși modelul mai cere o lămurire, propune și altă modificare sau lasă lucrul neterminat. Efectele realizate pot fi mai numeroase în timp ce scade numărul de cereri terminate. Sunt loturi de dezvoltare cu teme cunoscute.
+
+### Response to review 99
+
+- R99.4 done in f34745b. The name correction already acts on draw-node. [Disabling just this rule](https://github.com/ml-circuits-research/nlu-demo/tree/18305ae1/benchmarks/webmeet/results/context/networks115/paths100-barelabels135) changed clean semantic completion from 608 to 602 and unasked edits from 583 to 608. At the first differing action, enabling the rule recovered 57 assigned additions, lost none and failed to fix seven. Only six more whole edits completed cleanly. The rule cannot create missing calls. The next matched fit on the same data will learn argument scores from the current SOP coordinates and earlier published labels inside the policy.
+
 ## 23 decembrie, 05:44 · Când se discută o modificare a desenului
 
 Am numărat separat comenzile și remarcile în două loturi de dezvoltare vizibile. [Clasificarea manuală Codex și toate cele 611 identificatoare](tools/simulation/remarks137/README.md) arată că lipseau tocmai întrebările despre o schimbare posibilă. Din 499 de situații cu rețele am găsit 2 relatări despre preferințe, 60 de opinii, 0 întrebări ipotetice și 4 refuzuri, dintre care 2 neclare. Din 112 situații cu celelalte editări sunt 11, 4, 0 și 0. Din 60 de opinii, 57 descriu o legătură care există deja.
