@@ -1,9 +1,0 @@
-wireVSS-mass38-repair112-731.zip split
-group           requests      exactmissingNode  extraNode      edges      right   reversed  extraEdge   lostNode
-blank-pair            25         11         12         10         25         11          0          9          0
-ALL                  200         62        119         52        397        148          3         54          4
-blank-graph           75          0         75         31        214         20          0         32          0
-blank-nodes           20          7         13          8          0          0          0          1          0
-extend                40         14         17          2         95         58          0          3          2
-edit                  25         15          2          1         36         32          3          9          2
-remark                15         15          0          0         27         27          0          0          0

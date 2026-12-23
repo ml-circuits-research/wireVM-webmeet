@@ -1,0 +1,467 @@
+{
+ "held": {
+  "repair112": {
+   "blank-pair": {
+    "requests": 25,
+    "exact": 11,
+    "missingNode": 12,
+    "extraNode": 10,
+    "edges": 25,
+    "right": 11,
+    "reversed": 0,
+    "extraEdge": 9,
+    "lostNode": 0
+   },
+   "ALL": {
+    "requests": 200,
+    "exact": 62,
+    "missingNode": 119,
+    "extraNode": 52,
+    "edges": 397,
+    "right": 148,
+    "reversed": 3,
+    "extraEdge": 54,
+    "lostNode": 4
+   },
+   "blank-graph": {
+    "requests": 75,
+    "exact": 0,
+    "missingNode": 75,
+    "extraNode": 31,
+    "edges": 214,
+    "right": 20,
+    "reversed": 0,
+    "extraEdge": 32,
+    "lostNode": 0
+   },
+   "blank-nodes": {
+    "requests": 20,
+    "exact": 7,
+    "missingNode": 13,
+    "extraNode": 8,
+    "edges": 0,
+    "right": 0,
+    "reversed": 0,
+    "extraEdge": 1,
+    "lostNode": 0
+   },
+   "extend": {
+    "requests": 40,
+    "exact": 14,
+    "missingNode": 17,
+    "extraNode": 2,
+    "edges": 95,
+    "right": 58,
+    "reversed": 0,
+    "extraEdge": 3,
+    "lostNode": 2
+   },
+   "edit": {
+    "requests": 25,
+    "exact": 15,
+    "missingNode": 2,
+    "extraNode": 1,
+    "edges": 36,
+    "right": 32,
+    "reversed": 3,
+    "extraEdge": 9,
+    "lostNode": 2
+   },
+   "remark": {
+    "requests": 15,
+    "exact": 15,
+    "missingNode": 0,
+    "extraNode": 0,
+    "edges": 27,
+    "right": 27,
+    "reversed": 0,
+    "extraEdge": 0,
+    "lostNode": 0
+   }
+  },
+  "sketch127": {
+   "blank-pair": {
+    "requests": 25,
+    "exact": 16,
+    "missingNode": 7,
+    "extraNode": 7,
+    "edges": 25,
+    "right": 16,
+    "reversed": 1,
+    "extraEdge": 6,
+    "lostNode": 0
+   },
+   "ALL": {
+    "requests": 200,
+    "exact": 78,
+    "missingNode": 78,
+    "extraNode": 50,
+    "edges": 397,
+    "right": 205,
+    "reversed": 10,
+    "extraEdge": 59,
+    "lostNode": 0
+   },
+   "blank-graph": {
+    "requests": 75,
+    "exact": 7,
+    "missingNode": 51,
+    "extraNode": 34,
+    "edges": 214,
+    "right": 63,
+    "reversed": 7,
+    "extraEdge": 38,
+    "lostNode": 0
+   },
+   "blank-nodes": {
+    "requests": 20,
+    "exact": 13,
+    "missingNode": 7,
+    "extraNode": 5,
+    "edges": 0,
+    "right": 0,
+    "reversed": 0,
+    "extraEdge": 1,
+    "lostNode": 0
+   },
+   "extend": {
+    "requests": 40,
+    "exact": 17,
+    "missingNode": 13,
+    "extraNode": 1,
+    "edges": 95,
+    "right": 65,
+    "reversed": 0,
+    "extraEdge": 2,
+    "lostNode": 0
+   },
+   "edit": {
+    "requests": 25,
+    "exact": 12,
+    "missingNode": 0,
+    "extraNode": 1,
+    "edges": 36,
+    "right": 34,
+    "reversed": 2,
+    "extraEdge": 12,
+    "lostNode": 0
+   },
+   "remark": {
+    "requests": 15,
+    "exact": 13,
+    "missingNode": 0,
+    "extraNode": 2,
+    "edges": 27,
+    "right": 27,
+    "reversed": 0,
+    "extraEdge": 0,
+    "lostNode": 0
+   }
+  },
+  "starts162": {
+   "blank-pair": {
+    "requests": 25,
+    "exact": 13,
+    "missingNode": 7,
+    "extraNode": 8,
+    "edges": 25,
+    "right": 16,
+    "reversed": 1,
+    "extraEdge": 8,
+    "lostNode": 0
+   },
+   "ALL": {
+    "requests": 200,
+    "exact": 92,
+    "missingNode": 64,
+    "extraNode": 44,
+    "edges": 397,
+    "right": 250,
+    "reversed": 6,
+    "extraEdge": 67,
+    "lostNode": 1
+   },
+   "blank-graph": {
+    "requests": 75,
+    "exact": 18,
+    "missingNode": 42,
+    "extraNode": 22,
+    "edges": 214,
+    "right": 102,
+    "reversed": 2,
+    "extraEdge": 40,
+    "lostNode": 0
+   },
+   "blank-nodes": {
+    "requests": 20,
+    "exact": 10,
+    "missingNode": 6,
+    "extraNode": 9,
+    "edges": 0,
+    "right": 0,
+    "reversed": 0,
+    "extraEdge": 3,
+    "lostNode": 0
+   },
+   "extend": {
+    "requests": 40,
+    "exact": 24,
+    "missingNode": 8,
+    "extraNode": 2,
+    "edges": 95,
+    "right": 73,
+    "reversed": 0,
+    "extraEdge": 5,
+    "lostNode": 0
+   },
+   "edit": {
+    "requests": 25,
+    "exact": 13,
+    "missingNode": 1,
+    "extraNode": 2,
+    "edges": 36,
+    "right": 32,
+    "reversed": 3,
+    "extraEdge": 11,
+    "lostNode": 1
+   },
+   "remark": {
+    "requests": 15,
+    "exact": 14,
+    "missingNode": 0,
+    "extraNode": 1,
+    "edges": 27,
+    "right": 27,
+    "reversed": 0,
+    "extraEdge": 0,
+    "lostNode": 0
+   }
+  }
+ },
+ "edits": {
+  "repair112": {
+   "colour": {
+    "requests": 50,
+    "exact": 48,
+    "extraObject": 0,
+    "lostObject": 0
+   },
+   "ALL": {
+    "requests": 300,
+    "exact": 266,
+    "extraObject": 12,
+    "lostObject": 0
+   },
+   "rename": {
+    "requests": 50,
+    "exact": 37,
+    "extraObject": 0,
+    "lostObject": 0
+   },
+   "connect": {
+    "requests": 50,
+    "exact": 42,
+    "extraObject": 0,
+    "lostObject": 0
+   },
+   "scale": {
+    "requests": 50,
+    "exact": 49,
+    "extraObject": 0,
+    "lostObject": 0
+   },
+   "shape": {
+    "requests": 50,
+    "exact": 48,
+    "extraObject": 0,
+    "lostObject": 0
+   },
+   "pair": {
+    "requests": 50,
+    "exact": 42,
+    "extraObject": 12,
+    "lostObject": 0
+   }
+  },
+  "sketch127": {
+   "colour": {
+    "requests": 50,
+    "exact": 35,
+    "extraObject": 5,
+    "lostObject": 0
+   },
+   "ALL": {
+    "requests": 300,
+    "exact": 227,
+    "extraObject": 23,
+    "lostObject": 0
+   },
+   "rename": {
+    "requests": 50,
+    "exact": 35,
+    "extraObject": 0,
+    "lostObject": 0
+   },
+   "connect": {
+    "requests": 50,
+    "exact": 42,
+    "extraObject": 1,
+    "lostObject": 0
+   },
+   "scale": {
+    "requests": 50,
+    "exact": 42,
+    "extraObject": 0,
+    "lostObject": 0
+   },
+   "shape": {
+    "requests": 50,
+    "exact": 38,
+    "extraObject": 1,
+    "lostObject": 0
+   },
+   "pair": {
+    "requests": 50,
+    "exact": 35,
+    "extraObject": 16,
+    "lostObject": 0
+   }
+  },
+  "starts162": {
+   "colour": {
+    "requests": 50,
+    "exact": 47,
+    "extraObject": 0,
+    "lostObject": 1
+   },
+   "ALL": {
+    "requests": 300,
+    "exact": 253,
+    "extraObject": 16,
+    "lostObject": 1
+   },
+   "rename": {
+    "requests": 50,
+    "exact": 36,
+    "extraObject": 2,
+    "lostObject": 0
+   },
+   "connect": {
+    "requests": 50,
+    "exact": 39,
+    "extraObject": 0,
+    "lostObject": 0
+   },
+   "scale": {
+    "requests": 50,
+    "exact": 43,
+    "extraObject": 1,
+    "lostObject": 0
+   },
+   "shape": {
+    "requests": 50,
+    "exact": 45,
+    "extraObject": 0,
+    "lostObject": 0
+   },
+   "pair": {
+    "requests": 50,
+    "exact": 43,
+    "extraObject": 13,
+    "lostObject": 0
+   }
+  }
+ },
+ "seen": {
+  "starts162": {
+   "command": {
+    "requests": 67,
+    "exact": 36,
+    "missingNode": 21,
+    "extraNode": 14,
+    "edges": 159,
+    "right": 107,
+    "reversed": 1,
+    "extraEdge": 25,
+    "lostNode": 0
+   },
+   "ALL": {
+    "requests": 268,
+    "exact": 161,
+    "missingNode": 75,
+    "extraNode": 51,
+    "edges": 483,
+    "right": 326,
+    "reversed": 7,
+    "extraEdge": 72,
+    "lostNode": 0
+   },
+   "listed": {
+    "requests": 29,
+    "exact": 16,
+    "missingNode": 9,
+    "extraNode": 5,
+    "edges": 68,
+    "right": 44,
+    "reversed": 3,
+    "extraEdge": 9,
+    "lostNode": 0
+   },
+   "process": {
+    "requests": 19,
+    "exact": 7,
+    "missingNode": 12,
+    "extraNode": 9,
+    "edges": 46,
+    "right": 22,
+    "reversed": 0,
+    "extraEdge": 10,
+    "lostNode": 0
+   },
+   "steps": {
+    "requests": 26,
+    "exact": 19,
+    "missingNode": 6,
+    "extraNode": 6,
+    "edges": 63,
+    "right": 54,
+    "reversed": 0,
+    "extraEdge": 7,
+    "lostNode": 0
+   },
+   "symbols": {
+    "requests": 11,
+    "exact": 1,
+    "missingNode": 6,
+    "extraNode": 4,
+    "edges": 31,
+    "right": 16,
+    "reversed": 0,
+    "extraEdge": 9,
+    "lostNode": 0
+   },
+   "nodes": {
+    "requests": 47,
+    "exact": 33,
+    "missingNode": 11,
+    "extraNode": 9,
+    "edges": 0,
+    "right": 0,
+    "reversed": 0,
+    "extraEdge": 1,
+    "lostNode": 0
+   },
+   "extend": {
+    "requests": 69,
+    "exact": 49,
+    "missingNode": 10,
+    "extraNode": 4,
+    "edges": 116,
+    "right": 83,
+    "reversed": 3,
+    "extraEdge": 11,
+    "lostNode": 0
+   }
+  }
+ }
+}
