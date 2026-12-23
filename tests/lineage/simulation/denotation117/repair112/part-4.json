@@ -1,0 +1,29 @@
+{
+  "stage": "repair112",
+  "tag": "a",
+  "source": "mass38/rectangle108-4",
+  "archive": "850429283a01207bc0bfbac30364a723a9b910ab122e565f413335e5e8368a1b",
+  "control": "217927c4f22ba67781259da372d7c3aa8d3da9a558811240bd052d5d6e1afc08",
+  "paired": "13cf53927dd26145662fdac4bd39f8f815fa82b11afc5ecacab56561e5e45cc4",
+  "inventory": "9f3e02161821e7539b0ea09147e0df11fbbb339a53601ed8b1a66b5606396e2c",
+  "trace": "f90ce4bbeeb425344380670abafb05f9359badb26db43b54b9c91e11fb51aa06",
+  "queries": 1239,
+  "rows": 1133,
+  "methods": {
+    "tools/simulation/denotation117/probe.py": "f978be31fce2fe2d4091994d5553605a9c6b3b7b4f49e93800bc959d60d05dbf",
+    "tools/simulation/denotation117/metrics.py": "15d20cfd327440f54fad1817235dd965de65f54fef2f3a7bd0ce4732c95c3807",
+    "tools/simulation/denotation117/verify.py": "e5f1d176f2baca747c4604a7d40116962129791f794586d2d7ef9454f71bc986",
+    "tools/simulation/evidence114/measure.py": "376b875d48bc1bda6515292eb22fa5af659c1c76022732521e6b5d547c983329",
+    "tools/simulation/consistency114/adapter.py": "43514d427386d67344a8a4c72f6d11af5dd862304aca5523c5d6208304cc6866",
+    "tools/simulation/consistency114/check.py": "24e3f9115eb73b6a7d6f0e47948d5cd73fb489a4484b99a14e5f8d8d6d89b763",
+    "tools/simulation/roles103/probe.py": "09a3dd2bec1250940d6f585643ea0dd593082e56b808204b9978908bdc2a09c6",
+    "tools/simulation/web31/continue.py": "30e295fa9d5242d48c9bcfa72f0374d7ff0fb92282f23aff6477fc2f39491820",
+    "models/common/training/policy.py": "d2df293993527adab7532c8ded5a4e2b27000b8688f61463f0f7c4d8b25878c0",
+    "models/common/training/batches.py": "0fc5b6de26292bb66e045891a3d92f7efc2eeae79206ceb4be2d8924e9d899eb",
+    "models/wireVSS/training/policy.py": "2eed88ef25d68361ed85fe367dd707c90ef07973fb58b118da4abd3ab2892979"
+  },
+  "evidence": "278a3e24a9fe663ceed8ac29a0d77a4141dd382521d2816a28104eccb26fcfed",
+  "trainingOnly": true,
+  "teacherForced": true,
+  "scope": "A raw query is measured given the recorded operation and verified prefix."
+}
