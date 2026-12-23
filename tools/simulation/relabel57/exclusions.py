@@ -3,20 +3,17 @@ import gzip
 import hashlib
 import json
 from pathlib import Path
-import re
 
 root = Path(__file__).resolve().parents[3]
 dest = root / 'tests/lineage/simulation/relabel57'
 base = dest.parent / 'relabel54'
-review = (root / 'review.md').read_text().split('## Review 57 ·', 1)[1].split('## Review 56 ·', 1)[0]
+# The original zero-based coordinates were extracted once from the review commit.
+coordinates = json.loads((dest / 'indexes.json').read_bytes())['indexes']
 schedule = json.loads((base / 'schedule.json').read_bytes())
-parts = review.split('Rows with an unrelated-word query, by source and ledger index `i`:', 1)[1].split(
-    'Rows with an old or kept attribute as query:')
-assert len(parts) == 2
 excluded = {}
-for text, reason, expected in zip(parts, ('unrelated', 'attribute'), (183, 25), strict=True):
+for reason, expected in (('unrelated', 183), ('attribute', 25)):
     count = 0
-    for key, numbers in re.findall(r'^- `([^`]+)`: ([0-9, ]+)$', text, re.M):
+    for key, numbers in coordinates[reason].items():
         meta = schedule['ledger'][key]
         source = meta['selected']
         kind, tag = source.split('/')
@@ -30,7 +27,7 @@ for text, reason, expected in zip(parts, ('unrelated', 'attribute'), (183, 25), 
         trace = (root / 'runs' / source / 'input4.jsonl').read_bytes()
         assert hashlib.sha256(trace).hexdigest() == schedule['sources'][source]['trace']
         rows = list(map(json.loads, trace.splitlines()))
-        for pos in map(int, numbers.split(',')):
+        for pos in numbers:
             row = rows[indexes[pos]]
             rec = records[pos]
             assert rec['i'] == pos and rec['bindings']

@@ -111,7 +111,7 @@ end. The audit has no access to that distinction.
   stop immediately. Some remarks are supposed to update conversational
   focus. They cannot all share a no-action label.
 
-[Review 92.1–92.4](../../../review.md) reports the reviewer's fresh sealed
+[Review 92.1–92.4](https://github.com/ml-circuits-research/wireVM-webmeet/blob/09eab52/review.md) reports the reviewer's fresh sealed
 `order74` runs, including 25 lookup misses or clarifications among 58
 single-request failures. Their reported weak groups include arrows at 6/18,
 rename at 8/18, scale at 10/18, place at 19/39 and colour or shape at 15/30.

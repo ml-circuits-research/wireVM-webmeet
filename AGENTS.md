@@ -19,18 +19,18 @@ Use pworker for all server-side model calls, including local generation, evaluat
 
 ## Whole-menu coverage and exploratory fits
 
-Before any new toolVSS or wireVSS fit, including a continuation or a learned argument projection, follow the owner's instructions in reviews 34–36 and the latest PLAN.md.
+Before any new toolVSS or wireVSS fit, including a continuation or a learned argument projection, use the owner's instructions summarized below and read the current PLAN.md.
 
 - Enumerate the full active contract, including control, every typed argument pattern, adjacent calls, reference method and match count, conversation transitions and diagram structures. Recheck the installed menu against the inventory. Subsets used by individual experiments cannot define product coverage.
 - Run exploratory fits as soon as a batch is ready, including when rows remain empty. Use one seed during exploration. Use the coverage gaps to guide further generation, as requested by the owner in review 36. Check the actual final training schedule after filtering and split assignment. Unclassified and unsupported rows remain visible and unresolved. No local experiment, reviewer or author can exclude a product row. Only the owner can decide exclusions. Record the owner's decision and scope. Keep evidence for contract impossibility distinct from an untested or failed witness.
 - Generate typed plans first. Verify every intended result in the real executor. Vary the world, labels and form of reference across paraphrases. Group by plan before splitting. Retain failed attempts, unknowns and repeated syntax. Keep all evaluation wording and sealed decisions separate.
-- Publish the training and evaluation coverage tables with any measured result. Answer review.md in PLAN.md. Do not edit review.md. Follow the server-side pworker rule above, including subscription-only Claude Code when generating text.
+- Publish the training and evaluation coverage tables with any measured result. Keep PLAN.md short and current. Link to evidence. The owner retired the running review and plan journals. Do not recreate them or poll for reviews. Follow the server-side pworker rule above, including subscription-only Claude Code when generating text.
 
 ## One current model per architecture
 
 - Continue from the current confirmed toolVSS or wireVSS archive. Record and verify the parent hash before fitting. Each new candidate accumulates the confirmed fixes. A run started from an older checkpoint must be labelled as a diagnostic.
 - A staged fit has a single deliverable. For the joint policy and the learned profile scores, fit the two score slots on the resulting joint weights. Verify the exported tensors, manifest, and visible panels before offering that archive for review.
-- Compare one change at a time after the cumulative baseline. Document what each candidate contains in the opening lines of PLAN.md. Preserve prior experiment records, failed runs, raw results and the separation between developer-visible and sealed prompts.
+- Compare one change at a time after the cumulative baseline. Keep candidate details with their results and summarize only the current decision in PLAN.md. Preserve prior experiment records, failed runs, raw results and the separation between developer-visible and sealed prompts.
 
 ## Generating training requests
 
