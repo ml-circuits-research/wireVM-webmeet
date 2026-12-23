@@ -47,6 +47,8 @@ export async function configure(name,model,runtime){
     sharedlookup93:{base:'shared',lookup:true},
     supportlookup93:{base:'components',support:true,lookup:true},
     common93:{base:'components'},
+    regionwhole134:{base:'intact',lookup:true},
+    regionparts134:{base:'components',lookup:true},
     intact93:{base:'intact'}
   }
   if(!Object.hasOwn(variants,name))throw Error('Unknown comparison')
