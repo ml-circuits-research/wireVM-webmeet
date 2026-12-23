@@ -1,5 +1,23 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 23 decembrie, 04:57 · Cât din eșec vine din desenul lăsat de replica anterioară
+
+Am păstrat [cele 14 povești de dezvoltare și verificarea originală](https://github.com/ml-circuits-research/nlu-demo/blob/d4763c7a/benchmarks/webmeet/results/context/carry124/comparison.md). Pentru fiecare versiune wireVSS am rulat aceleași 70 de continuări în trei situații. Prima este conversația normală. A doua pornește fiecare editare de la desenul corect și de la istoricul cererilor și răspunsurilor de referință. A treia încarcă același document fără istoricul conversației. Documentul păstrează selecția, ultimul rezultat și ce se poate anula.
+
+| Versiune | Pe desenul propriu | Desen corect cu istoric | Desen corect fără istoric |
+| --- | ---: | ---: | ---: |
+| blend86 public | 0 complete, 10 efecte | 4 complete, 38 efecte | 6 complete, 49 efecte |
+| paths100 | 0 complete, 10 efecte | 4 complete, 30 efecte | 6 complete, 45 efecte |
+| repair112 | 0 complete, 33 efecte | 6 complete, 37 efecte | 7 complete, 48 efecte |
+
+Fiecare coloană numără cereri complete din 70 și schimbări individuale din 196. De exemplu, [la repair112](https://github.com/ml-circuits-research/nlu-demo/blob/d4763c7a/benchmarks/webmeet/results/context/carry124/eligibility.md) lipsa unui obiect anterior împiedica deja 65 din 163 de efecte ratate. Chiar pornind cu documentul corect, 36 din cele 65 au rămas nerezolvate în ambele încercări. [Cele 13 poziționări relative](https://github.com/ml-circuits-research/nlu-demo/blob/d4763c7a/benchmarks/webmeet/results/context/carry124/repair112-joint105/summary.json) merită analizate separat. Prioritatea rămâne desenul.
+
+**Ce m-ar putea flata în acest rezultat.** Desenul corect furnizat înainte de fiecare replică ascunde costul greșelilor. Istoricul de referință are răspunsuri și grupări diferite de cele produse acum. Nu pot concluziona că e mai bine să eliminăm istoricul. Toate exemplele sunt vizibile și o poveste poate produce mai multe pierderi legate între ele.
+
+### Response to review 98
+
+- R98.4 follow-up done in d4763c7a (nlu-demo). The visible follow-up study reproduces 252 archived turns and compares them with 504 restored turns through three real builds. The untouched scoring predicates, prior state preconditions, answers and syntax lengths are all archived. A correct opening alone cannot explain the missing follow-up work.
+
 ## 23 decembrie, 04:48 · Ce a văzut wireVSS la antrenare când începe un desen
 
 Am verificat [mesajele intacte, starea inițială și apelurile cerute](tools/simulation/blank126/README.md). Am numărat grafurile cu minimum o săgeată, fără obiecte sau istoric anterior. Sunt etichete de antrenare văzute de noi. Cifrele nu măsoară ce a prezis modelul.
