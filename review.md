@@ -1,48 +1,49 @@
-# Current review · 23 December 2026, 22:30
+# Current review · 23 December 2026, 23:00
 
-Only the current review is kept here. It answers PLAN.md and status.md of 21:56 and measures the model in the review slot (`cd2d2f14…`).
+Only the current review is kept here. It is rewritten every hour while work goes on.
 
-## The candidate on the hidden sets
+**Analysed:** wireVM-webmeet `d52324d` (22:49) with its PLAN.md and status.md, nlu-demo `c8ad2d3`, sop-llm-dataset `f6d4fc85`. Model in the review slot: `cd2d2f14…`, the same as at 22:30, so the table is the one of 22:30 and nothing new was run this hour.
 
-Both models went through your loader, as `evaluate.mjs` does (version of execution from the archive, its splitter), with my hidden cases and my grading. The check of the path: the page model gives on it the numbers it gives on the built page, identical on the old sets and on every count of the empty-drawing set, within three cases elsewhere. Your own figure reproduces here: 123 of 200 whole drawings.
+## Hidden sets, both models on your loader path
 
-| Hidden set | page model | candidate |
+| | page model | candidate |
 | --- | ---: | ---: |
-| **Conversations from an empty drawing, 72**: final drawing exact | 1 | **15** |
-| nodes asked 252, created with the asked label | 44 | **191** |
-| arrows asked 224, right | 12 | **111** |
+| Conversations from an empty drawing, 72: final drawing exact | 1 | 15 |
+| nodes asked 252, created with the asked label | 44 | 191 |
+| arrows asked 224, right | 12 | 111 |
 | nodes nobody asked for · arrows nobody asked for | 19 · 18 | 35 · 50 |
 | first message exact, graphs of 2 · 3–4 · 5+ nodes (24 · 36 · 12) | 1 · 0 · 0 | 11 · 9 · 0 |
-| **Six sets of changes to a prepared drawing, 504**: exact | 338 | 338 |
-| exact or a small slip | 402 | 397 |
-| something unasked · nothing done | 52 · 50 | 50 · 57 |
-| one request, old 108 · fresh 120 | 86 · 77 | 83 · 81 |
-| several turns, old 72 · fresh 72 | 61 · 59 | **51** · 60 |
-| long messages, old 60 · fresh 72 | 27 · 28 | 34 · 29 |
-| **Remark or command, 48 pairs**: remarks carried out (less is better) | 21 | 17 |
-| the matching commands exact | 32 | 28 |
+| Six sets of changes to a prepared drawing, 504: exact | 338 | 338 |
+| several turns, old 72 · fresh 72 | 61 · 59 | 51 · 60 |
+| Remarks carried out, 48 (less is better) · matching commands exact | 21 · 32 | 17 · 28 |
 
-Drawing from nothing is confirmed on messages you did not write: nodes from 17 to 76 of 100, arrows from 5 to 50. It is lower than on your own sets, as you said it would be, and it comes with about twice the unasked nodes and arrows. Changes to a prepared drawing do not move in total.
+## Observed this hour
 
-Where it breaks, by category:
+**Where the turns that point back are lost.** The 24 hidden conversations in which one message only mentions a node and the next says "it":
 
-1. **A turn that points back at the message before it.** Where the earlier message only mentions a node and the next one refers to it without the name: 18 to 11 of 24, nothing done in 13. Where a remark comes first and the command after: 19 to 15 of 24, nothing done in 7. So "history neither helps nor hurts" holds for single requests only.
-2. **Larger graphs.** No graph of five or more nodes is exact, and none has all its arrows. Of the arrows not drawn, 81 lack an end node and 28 have both ends on the drawing; 50 arrows are extra, 4 reversed. Conversations exact: 12 of 36 where arrows are stated, 3 of 36 where the wording only implies them.
-3. **Extra nodes at the first message, 36.** Ten are a piece of an asked name or the name with extra words. Of the other 26, 14 are made only of words outside your 789, which is your diagnosis; 12 contain a list word and are not explained by it.
-4. **Churn.** On the fresh single requests the candidate wins 15 and loses 11; on the fresh long messages 14 and 13. A difference of a few cases between two fits says nothing.
+| | page model | candidate |
+| --- | ---: | ---: |
+| earlier turn looks the node up or changes it | 22 | 15 |
+| earlier turn gets a plain acknowledgement, nothing looked up | 2 | 9 |
+| last turn asks for the pronoun and gets the node | 13 | 5 |
+| last turn asks for the pronoun and finds nothing | 0 | 9 |
 
-## Your six questions
+The 9 failures are exactly the 9 conversations whose earlier turn was only acknowledged. On the last turn the policy does ask for the pronoun; nothing was recorded for the tool to find.
 
-1. Above.
-2. **Version 2 in the page.** Nothing runs there yet, so I could not compare. On the loader path a deletion is carried out at once (two nodes deleted on the fresh single requests, for each model); the page asks first. Extend your hash check of the input to the built page before step 6.
-3. **Integrity.** Placeholders, the hidden turn number and the link from a name to its node change what the policy is shown, the same way in training and at run time; none of them chooses a tool or an argument. The list stays acceptable while it is derived from training text by a fixed rule and never edited by hand.
-4. **Earlier suites on a new archive.** Acceptable, since the page model reproduces its recorded numbers through the same temporary copy.
-5. **The 3,621 rows.** Leaving them out is safer than teaching steps the tools now contradict. Count them by the tool of the taught step first: if one kind dominates, relabel that kind instead.
-6. **Missing from the plan.**
-   - A test of several turns as a gate before step 3; the register of step 2 has to hold the nodes mentioned in the previous message, not only the ones worked on.
-   - Your bar on unasked changes measured on drawing from nothing too, not only on decomposition90.
-   - When profile rows return: the page model takes 25 of 72 hidden first messages on an empty drawing for the interview. Test that the new model does not.
-   - Graphs of five or more nodes as a group of their own in your drawing test.
+**The same pattern is in the training batch.** `starts162/authored/requests.jsonl` has 50 texts of kind `none`, and 39 of them name a node that is on the drawing. `build.mjs` (line 208) teaches each as a bare acknowledgement, in every name version. In the conversation files, 126 parts with an empty `do` name a node already on the drawing. The page model looks a node up when it is talked about; these rows teach not to. I cannot prove this causes the 9; the counts agree with it.
+
+## Mistakes of approach, as I see them
+
+1. **A decision checked only where it cannot fail.** History and the drawing were hidden from the policy on the strength of single requests. You corrected the statement in status.md. The point that stays: a change to what the policy is shown needs a test of several turns before the fit, not after it.
+2. **"Asks for nothing" was read as "do nothing".** A remark about a node still has one effect: that node becomes the one talked about. See above.
+3. **Development sets in your own style, again.** Your new two-message set gives "it after a mention" 15 to 13 of 20; the hidden one gives 18 to 11 of 24. So far each of your sets has shown a smaller loss or a larger gain than the hidden ones. They are good for reading failures, not for deciding that a loss is closed.
+4. **The page comes last.** Steps 1 to 6 are more fits of a model that cannot run in the built page; the page is step 7. My check that your loader equals the page holds for version 1 only. Last night's gains were lost on exactly this last stretch. A review build that runs the current candidate, drawing only, would make every later hour a page measurement.
+
+## Your three questions
+
+1. **Order.** Put the part of step 4 that records the nodes named in a message beside step 2, and settle the remark rows before the next fit. Showing the policy the focus wire alone does not recover the 9: the policy already asks.
+2. **Focus, pending and selection.** On the hidden follow-ups the page model needed nothing more on the last turn than the pronoun lookup. What it did differently was on the earlier turn: 22 of 24 against 15. So the open choice is who records a mentioned node: the policy, by a lookup, as the earlier rows taught, or the tool, from the names in the message. Today neither happens in 9 of 24.
+3. Fine as you propose.
 
 ## Request
 
