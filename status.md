@@ -1,4 +1,4 @@
-# Status · 23 December 2026, 23:55
+# Status · 23 December 2026, 23:45
 
 Rewritten each time. Next steps are in [PLAN.md](PLAN.md), the other session's answer in [review.md](review.md).
 
@@ -78,9 +78,13 @@ Opus 5.5 read 260 trained rows the policy still got wrong after pass 3: taught s
 - **Where the unasked nodes of the candidate come from**, held-out wordings, 82 nodes: the policy pointed at that very text in 53 (22 of them a piece of an asked name or the name with more words, 31 ordinary words taken for a name, such as "oldest piece" in a remark); the tool changed a hint in 12 ("package registry" cut to "registry", "concourse" grown to "concourse point"); 10 have no matching hint; 7 asked nodes are missing although the policy pointed at the exact name.
 - **The rows left out of the fit** (review, point 5): of 4,424, 3,700 give the same drawing with the tools of the page and of version 2, so only their record is older than the tools; they are now kept with the drawing of today. 724 are changed by a rule of version 2: 638 by the three name rules, 73 by the arrow pair rule, 13 by others. Those stay out and are the cases to read for the name rules.
 
-## In work
+## Done since the review of 23:04
 
-After the review of 23:04. Version 4 (the focus wire shown to the policy) was stopped before its fit. The remark rows are corrected: a remark about one node of the drawing is taught as a lookup of that node and an acknowledgement, so the node becomes the one talked about; checked on a sample, the focus after "The drying cabinet looks fine now." is that node. A fit of version 2 on the corrected rows is running: the data of the candidate, the remark rows, and the 3,700 earlier rows kept with the drawing of today. A fit had written a wrong version number into trial weights of version 3 (a variable used twice); found by the loader refusing them, fixed, the candidate was not affected.
+- **The built page.** `node nlu-demo/scripts/candidate/stage.mjs OUT` stages the model of the review slot as the wireVSS policy of a copy of the published site, every policy file from the committed HEAD of wireVM-webmeet; the loader of the site applies the version of execution the model names. `tools/simulation/starts162/page-evaluate.sh OUT/ CASES.jsonl PREFIX` runs cases through that copy with the site's own session, reader, loader and tools, files read from the folder, no server. The site asks before it deletes; the visitor of the cases confirms. Candidate, 160 cases of two messages: the staged site and the loader path give the same drawing in every case, 69 whole each. The other sets are being compared now.
+- **The register of the conversation**, in the virtual machine ([register.mjs](wireVMTools/common/register.mjs), words in `worlds/diagram/editor/register.json` of sop-llm-dataset): after each message the nodes it named or worked on are recorded in order; a lookup of both, them, all three, the other one, the rest, the first, the second, the last is answered from it. No tool has rules of its own for these and no word is in the code. On in version 2 only. With it the candidate, unchanged, goes from 67 to 69 whole on the cases of two messages.
+- **Remark rows.** A remark about one node of the drawing is taught as a lookup of that node and an acknowledgement, so the node becomes the one talked about. A fit of version 2 on the corrected rows is running (also the 2,908 earlier rows kept with the drawing of today): after its first pass, rows right in the fit 80, other names 48, wordings never trained 38 of 100, as the candidate's fit at that point.
+- **Rows taught through the register.** The builder now teaches one lookup of the pointing expression when the virtual machine resolves it to the nodes the message works on: in the 300 conversations with references, 122 lookups a name version (the first 17, both 14, the second 12, the last 12, the other 12, them 7). Data for the next fit is being built.
+- Version 4 (the focus wire shown to the policy) was stopped before its fit and deleted. A fit had written a wrong version number into trial weights of version 3 (a variable used twice); found by the loader refusing them, fixed, the candidate was not affected.
 
 ## Laboratory findings behind version 2
 
