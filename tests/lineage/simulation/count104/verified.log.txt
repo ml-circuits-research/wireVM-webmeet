@@ -1,0 +1,22 @@
+TAP version 13
+# Subtest: each writer receives all quantities and numeric names in distinct balanced packets
+ok 1 - each writer receives all quantities and numeric names in distinct balanced packets
+  ---
+  duration_ms: 8.151453
+  type: 'test'
+  ...
+# Subtest: a complete packet and large controls reach the real typed executor
+ok 2 - a complete packet and large controls reach the real typed executor
+  ---
+  duration_ms: 2069.881553
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2458.782394

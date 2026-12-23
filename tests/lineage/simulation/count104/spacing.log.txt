@@ -1,0 +1,37 @@
+TAP version 13
+# Subtest: each writer receives all quantities and numeric names in distinct balanced packets
+ok 1 - each writer receives all quantities and numeric names in distinct balanced packets
+  ---
+  duration_ms: 8.044877
+  type: 'test'
+  ...
+# Subtest: a complete packet and large controls reach the real typed executor
+not ok 2 - a complete packet and large controls reach the real typed executor
+  ---
+  duration_ms: 1011.598613
+  type: 'test'
+  location: 'wireVM-webmeet/tools/simulation/count104/design.test.mjs:34:1'
+  failureType: 'testCodeFailure'
+  error: 'Interruption and Alibi would overlap.'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    requireThat (file://wireVM-webmeet/wireVMTools/diagram/scene.mjs:5:59)
+    verifyImage (file://wireVM-webmeet/wireVMTools/diagram/svg.mjs:109:5)
+    performVerify (file://wireVM-webmeet/wireVMTools/common/vm.mjs:180:5)
+    file://wireVM-webmeet/wireVMTools/common/vm.mjs:220:20
+    performFinish (file://wireVM-webmeet/wireVMTools/common/vm.mjs:191:7)
+    Object.finish (file://wireVM-webmeet/wireVMTools/common/vm.mjs:220:20)
+    witness (file://wireVM-webmeet/tools/simulation/count104/verify.mjs:180:21)
+    file://wireVM-webmeet/tools/simulation/count104/design.test.mjs:47:15
+    file://wireVM-webmeet/tools/simulation/paths100/verify.mjs:23:12
+    async witnessHost (file://wireVM-webmeet/tools/simulation/pairs96/verify.mjs:39:12)
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 1
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1307.383066
