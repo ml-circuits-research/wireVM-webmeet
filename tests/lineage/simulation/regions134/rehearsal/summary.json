@@ -1,0 +1,3347 @@
+{
+  "study": "regions134-rehearsal",
+  "weights": "32f9f36eaaa8ffaf6dcc1888560261f54a22dced18552aa6a6ed3c1babdfd7c7",
+  "code": {
+    "files.mjs": "6a00008bf17720462a6d357f12cbb5a750da161ac05c97af156b63cca2d96f81",
+    "PROTOCOL.md": "6affc5109d08496eef9cc41ad7d31aa7b62da7dd08c5ce5f2c1ec993b133af7a",
+    "paired.mjs": "3b15484c23f57df8ed620189f60cba2db6715a796f2bb01563e85e682694e55f",
+    "rehearse.mjs": "310283b8831cf0275023a2e04370f6731c22be991d409447845d0c77fa19ab03"
+  },
+  "sources": {
+    "B": {
+      "variant": "boundary92",
+      "header": "944a52e79a61ab1cffee18e7712bc9e51ca1ed3dfc7eb98723957ca4a81e1f93",
+      "raw": "814a46d930989fce5c72f51ac47cb91750f4760bcc53371565766faee521aafe",
+      "rules": "efb81785404ec96cd5ec154a822a0971a00a1e6e716eab2ff454ce85a3c773ee",
+      "classifier": "b7ed4167106053893fedeaf77296d602fee6845c52766a38b2e5375abe4a2f8d"
+    },
+    "I": {
+      "variant": "intact",
+      "header": "637245f2a7bd35ece1a3c5c86775288b3d134c6248f40e1cb7ceb440834e9e40",
+      "raw": "ad1f45e33732411678da98d220e117017057b4af8e64f3ad1d79c600703d29b6",
+      "rules": "efb81785404ec96cd5ec154a822a0971a00a1e6e716eab2ff454ce85a3c773ee",
+      "classifier": "b7ed4167106053893fedeaf77296d602fee6845c52766a38b2e5375abe4a2f8d"
+    },
+    "C": {
+      "variant": "components",
+      "header": "895ee2cd16a5f1e193cebca8b83d4abd58907839e5267b143bbe526a6cfc9310",
+      "raw": "7e1b3a5ad3d455e28cb34918a7c07d40a38c89b4baaed2ee4491522b70268f2f",
+      "rules": "efb81785404ec96cd5ec154a822a0971a00a1e6e716eab2ff454ce85a3c773ee",
+      "classifier": "b7ed4167106053893fedeaf77296d602fee6845c52766a38b2e5375abe4a2f8d"
+    }
+  },
+  "proof": {
+    "B": {
+      "independent": {
+        "header": "a55694daefaca438574a2c45482702e3e29595dd6555a95be78c47dd21e44c6c",
+        "payload": "84714e212d47adae2449d620e546b20fc7d64dca74b20adaa9ffe33673744449",
+        "runner": "c61bd1c67a2c4563ccc0049690e994f3f352f3b94e825845d53b59df088d49c8",
+        "files": [
+          "models/common/circuits.mjs",
+          "models/common/circuit-policy.mjs",
+          "models/common/circuit-link.mjs",
+          "models/common/editor-execution.mjs",
+          "models/common/exchanges.mjs",
+          "models/common/training/translate.mjs",
+          "wireVMTools/diagram/parameters/anaphora.mjs",
+          "wireVMTools/diagram/parameters/references.mjs",
+          "wireVMTools/diagram/parameters/scope.mjs",
+          "wireVMTools/diagram/parameters/book.mjs",
+          "wireVMTools/diagram/draw.mjs",
+          "wireVMTools/diagram/lookup.mjs",
+          "tools/simulation/load.mjs",
+          "tools/simulation/boundary92/project.mjs"
+        ]
+      },
+      "dependent": {
+        "header": "3a485c3682de8d9d22c53f79d7786abd3e6bfd6923254f7f7f64e39bb0f746f9",
+        "payload": "5a7dddb7d1d5e4ebca2e381bfdc1d1b9f9154982a3b32f597c30a9216128503f",
+        "runner": "c61bd1c67a2c4563ccc0049690e994f3f352f3b94e825845d53b59df088d49c8",
+        "files": [
+          "models/common/circuits.mjs",
+          "models/common/circuit-policy.mjs",
+          "models/common/circuit-link.mjs",
+          "models/common/editor-execution.mjs",
+          "models/common/exchanges.mjs",
+          "models/common/training/translate.mjs",
+          "wireVMTools/diagram/parameters/anaphora.mjs",
+          "wireVMTools/diagram/parameters/references.mjs",
+          "wireVMTools/diagram/parameters/scope.mjs",
+          "wireVMTools/diagram/parameters/book.mjs",
+          "wireVMTools/diagram/draw.mjs",
+          "wireVMTools/diagram/lookup.mjs",
+          "tools/simulation/load.mjs",
+          "tools/simulation/boundary92/project.mjs"
+        ]
+      },
+      "controls": {
+        "header": "720580cac50e9330fd0ebdfdd197c1f2dc16e635e0f05cb1bfdc7233ca2f3d59",
+        "payload": "ace7721bd3df4d25dfb196c1f2f07a9788987ebb7a5c97d1e8e38a7b6e2be95f",
+        "runner": "c61bd1c67a2c4563ccc0049690e994f3f352f3b94e825845d53b59df088d49c8",
+        "files": [
+          "models/common/circuits.mjs",
+          "models/common/circuit-policy.mjs",
+          "models/common/circuit-link.mjs",
+          "models/common/editor-execution.mjs",
+          "models/common/exchanges.mjs",
+          "models/common/training/translate.mjs",
+          "wireVMTools/diagram/parameters/anaphora.mjs",
+          "wireVMTools/diagram/parameters/references.mjs",
+          "wireVMTools/diagram/parameters/scope.mjs",
+          "wireVMTools/diagram/parameters/book.mjs",
+          "wireVMTools/diagram/draw.mjs",
+          "wireVMTools/diagram/lookup.mjs",
+          "tools/simulation/load.mjs",
+          "tools/simulation/boundary92/project.mjs"
+        ]
+      }
+    },
+    "I": {
+      "independent": {
+        "header": "05c2b8030b77f7c8154ea73327a466bfddd515d0e7816c7983619dae9f270567",
+        "payload": "52b7d65d6e3959801e87ad8b883df70772189281d8f5537205c9bbfc577ac727",
+        "runner": "4362c9731ec3d9cedd8304a1a635b3f1b385ebd077f2e8e1dcc22cf36fe4e066",
+        "files": [
+          "models/common/circuits.mjs",
+          "models/common/circuit-policy.mjs",
+          "models/common/circuit-link.mjs",
+          "wireVMTools/diagram/parameters/anaphora.mjs",
+          "wireVMTools/diagram/draw.mjs",
+          "tools/simulation/load.mjs"
+        ]
+      },
+      "dependent": {
+        "header": "95e763fab84f0d2db726a17ce5520331c77084d9b6193f8a6fd093debbf203b1",
+        "payload": "346dbf4cb26ab766da60a780c00f9c541c9b6a5f51e8e8489b69603a5b52f8f2",
+        "runner": "4362c9731ec3d9cedd8304a1a635b3f1b385ebd077f2e8e1dcc22cf36fe4e066",
+        "files": [
+          "models/common/circuits.mjs",
+          "models/common/circuit-policy.mjs",
+          "models/common/circuit-link.mjs",
+          "wireVMTools/diagram/parameters/anaphora.mjs",
+          "wireVMTools/diagram/draw.mjs",
+          "tools/simulation/load.mjs"
+        ]
+      },
+      "controls": {
+        "header": "3a81a78a635154b6ba3bcdf669cfb2e2e9b17701b49517e1419f16aef13ef07c",
+        "payload": "a5ff44be1c417bd8971dca5dac3ca864f90ab69d749df0e3dfc8edfb9cfc110d",
+        "runner": "4362c9731ec3d9cedd8304a1a635b3f1b385ebd077f2e8e1dcc22cf36fe4e066",
+        "files": [
+          "models/common/circuits.mjs",
+          "models/common/circuit-policy.mjs",
+          "models/common/circuit-link.mjs",
+          "wireVMTools/diagram/parameters/anaphora.mjs",
+          "wireVMTools/diagram/draw.mjs",
+          "tools/simulation/load.mjs"
+        ]
+      }
+    },
+    "C": {
+      "independent": {
+        "header": "ac7084ef21fbae1839ffe6ab43553e3a9bbfba54f89b3bff941ae4732a952bda",
+        "payload": "0ffa77d4a6e261ce3e80fd8790be0472dbd63fb539bc00f9ac4cd51822e8dded",
+        "runner": "4362c9731ec3d9cedd8304a1a635b3f1b385ebd077f2e8e1dcc22cf36fe4e066",
+        "files": [
+          "models/common/circuits.mjs",
+          "models/common/circuit-policy.mjs",
+          "models/common/circuit-link.mjs",
+          "wireVMTools/diagram/parameters/anaphora.mjs",
+          "wireVMTools/diagram/draw.mjs",
+          "tools/simulation/load.mjs"
+        ]
+      },
+      "dependent": {
+        "header": "8199ce9923634cf726f1207d2824480e461f97be22233f2ccd571ae4aa63f8d6",
+        "payload": "47069273df2b0e5c061084843f4088a486b5b0318dd06b9a8d5b2ac9d0a458af",
+        "runner": "4362c9731ec3d9cedd8304a1a635b3f1b385ebd077f2e8e1dcc22cf36fe4e066",
+        "files": [
+          "models/common/circuits.mjs",
+          "models/common/circuit-policy.mjs",
+          "models/common/circuit-link.mjs",
+          "wireVMTools/diagram/parameters/anaphora.mjs",
+          "wireVMTools/diagram/draw.mjs",
+          "tools/simulation/load.mjs"
+        ]
+      },
+      "controls": {
+        "header": "64ae2cbfda75141c19a6bdb97f7a95cfdc03615517d512161e8aba621e01536e",
+        "payload": "94a240545203b22007226fe8736aff24c0f2d8d49e7a80093ab6cc19a021f427",
+        "runner": "4362c9731ec3d9cedd8304a1a635b3f1b385ebd077f2e8e1dcc22cf36fe4e066",
+        "files": [
+          "models/common/circuits.mjs",
+          "models/common/circuit-policy.mjs",
+          "models/common/circuit-link.mjs",
+          "wireVMTools/diagram/parameters/anaphora.mjs",
+          "wireVMTools/diagram/draw.mjs",
+          "tools/simulation/load.mjs"
+        ]
+      }
+    }
+  },
+  "commonHeaders": {
+    "independent": {
+      "fixture": "90e51e95f730c98a01740dc5de6f724fc1e048c6fb05db4f436dac3b373eadf5",
+      "reader": {
+        "model": "23342f01014c631b3e9fc6275711ea44344f70e47f6b5e6bf7aa76facdc66f1c",
+        "bundle": "0ebcc5f74057f06b59b13b179a419dd2e52aab478b070652a4f1ce0e428cd93e"
+      },
+      "readings": "6cee1650f96de98b85a580c5be3efbcc37c143b9d40f3d9047793ad627f5da01",
+      "rules": [
+        "arrow",
+        "name",
+        "property",
+        "size"
+      ],
+      "grader": "a16ba44043a8a5b91d20756290090746ccd83d7127efbc6d1c5c23e96b3728b5",
+      "assembly": "4362c9731ec3d9cedd8304a1a635b3f1b385ebd077f2e8e1dcc22cf36fe4e066"
+    },
+    "dependent": {
+      "fixture": "9990d828ac1e85f98533756362053b0687292fdf582637b91cf805abd2105f5d",
+      "reader": {
+        "model": "23342f01014c631b3e9fc6275711ea44344f70e47f6b5e6bf7aa76facdc66f1c",
+        "bundle": "0ebcc5f74057f06b59b13b179a419dd2e52aab478b070652a4f1ce0e428cd93e"
+      },
+      "readings": "4f8d3002adc509d5e8736a8dff5167a736e266f86c03690bc1e4caf98030c5e0",
+      "rules": [
+        "arrow",
+        "name",
+        "property",
+        "size"
+      ],
+      "grader": "a16ba44043a8a5b91d20756290090746ccd83d7127efbc6d1c5c23e96b3728b5",
+      "assembly": "4362c9731ec3d9cedd8304a1a635b3f1b385ebd077f2e8e1dcc22cf36fe4e066"
+    },
+    "controls": {
+      "fixture": "3714be080332a739b653b17823539f03568a69f93d1b9336278632a134531921",
+      "reader": {
+        "model": "23342f01014c631b3e9fc6275711ea44344f70e47f6b5e6bf7aa76facdc66f1c",
+        "bundle": "0ebcc5f74057f06b59b13b179a419dd2e52aab478b070652a4f1ce0e428cd93e"
+      },
+      "readings": "b44daf0da67cf4b335e1e5ae383a8a8d116d0c3d01ba3e9d585a009843b27073",
+      "rules": [
+        "arrow",
+        "name",
+        "property",
+        "size"
+      ],
+      "grader": "a16ba44043a8a5b91d20756290090746ccd83d7127efbc6d1c5c23e96b3728b5",
+      "assembly": "4362c9731ec3d9cedd8304a1a635b3f1b385ebd077f2e8e1dcc22cf36fe4e066"
+    }
+  },
+  "commonSources": {
+    "models/common/circuits.mjs": "ec6155cf801cf923dc20c3e8032320eed6c515e318d3283f01cf6c727f9f3700",
+    "models/common/circuit-policy.mjs": "cf551369bca38eef5b6a6e8e394e1a0117f2d8e8850f98f1fe9a753e8cd64a4a",
+    "models/common/circuit-link.mjs": "fe577b8188206bde2c317456c8fd3dea00f470fa79cfc9db95eacba8b337f91c",
+    "models/common/editor-execution.mjs": "773b580f2b02b3e54761a9107ce3ce4877ea37d1753c1217c63495b3a6cc8b38",
+    "models/common/exchanges.mjs": "6e8d871ce20bb2571e96a8c9b06e0b226ff462b5ad75c6d8e926adbf1800dbb4",
+    "models/common/training/translate.mjs": "c88d308ac56b110fcb08ac8983b3586184097eedc55e18f3004ab3a7b87c37d9",
+    "wireVMTools/diagram/parameters/anaphora.mjs": "577522b0f10d4eec4243f582063bd57e98f9cd0ce55aa69ff4a2a9f273dc7e90",
+    "wireVMTools/diagram/parameters/references.mjs": "3f4b73ad95d70a9964ed41070d502b8f9008f7eb92ee6d64ec6d5a876e3f907f",
+    "wireVMTools/diagram/parameters/scope.mjs": "33ccb379ebe70def12d63e53cdcdbc1872886f09dbd5b980c5c23e205b0c345d",
+    "wireVMTools/diagram/parameters/book.mjs": "02d461cbd096569f884a544590c4521c989e0cb06d75a1346a2de0269bc0824c",
+    "wireVMTools/diagram/draw.mjs": "da2905a726b1cdbeb3374c5cd7d983d467b849354268f0a22dd8331811e80bfb",
+    "wireVMTools/diagram/lookup.mjs": "69a8f10b652e46c04ab80b1844eed000e4bfc1abd31929221db13d8fdaf47518",
+    "tools/simulation/load.mjs": "ccc54876bc07024e2fcbdbd4f29bdc9fef6778146e0c5cb71de9f0f18af3441c",
+    "tools/simulation/boundary92/project.mjs": "067952d9d4601c8bcaa3d17ffb006055ce854ba8d570e53e62934e93efeb4f22"
+  },
+  "tables": {
+    "all": {
+      "assigned": 300,
+      "totals": {
+        "B": {
+          "observed": 300,
+          "execution": 135,
+          "exact": 137,
+          "acceptable": 218,
+          "unasked": 52,
+          "lost": 0
+        },
+        "I": {
+          "observed": 300,
+          "execution": 117,
+          "exact": 118,
+          "acceptable": 182,
+          "unasked": 66,
+          "lost": 0
+        },
+        "C": {
+          "observed": 300,
+          "execution": 118,
+          "exact": 126,
+          "acceptable": 210,
+          "unasked": 68,
+          "lost": 0
+        }
+      },
+      "paired": {
+        "BI": {
+          "paired": 300,
+          "unpaired": 0,
+          "outcome": {
+            "execution": {
+              "both": 102,
+              "leftOnly": 33,
+              "rightOnly": 15,
+              "neither": 150
+            },
+            "exact": {
+              "both": 103,
+              "leftOnly": 34,
+              "rightOnly": 15,
+              "neither": 148
+            },
+            "acceptable": {
+              "both": 173,
+              "leftOnly": 45,
+              "rightOnly": 9,
+              "neither": 73
+            },
+            "unasked": {
+              "both": 38,
+              "leftOnly": 14,
+              "rightOnly": 28,
+              "neither": 220
+            },
+            "lost": {
+              "both": 0,
+              "leftOnly": 0,
+              "rightOnly": 0,
+              "neither": 300
+            }
+          }
+        },
+        "BC": {
+          "paired": 300,
+          "unpaired": 0,
+          "outcome": {
+            "execution": {
+              "both": 102,
+              "leftOnly": 33,
+              "rightOnly": 16,
+              "neither": 149
+            },
+            "exact": {
+              "both": 111,
+              "leftOnly": 26,
+              "rightOnly": 15,
+              "neither": 148
+            },
+            "acceptable": {
+              "both": 187,
+              "leftOnly": 31,
+              "rightOnly": 23,
+              "neither": 59
+            },
+            "unasked": {
+              "both": 39,
+              "leftOnly": 13,
+              "rightOnly": 29,
+              "neither": 219
+            },
+            "lost": {
+              "both": 0,
+              "leftOnly": 0,
+              "rightOnly": 0,
+              "neither": 300
+            }
+          }
+        },
+        "IC": {
+          "paired": 300,
+          "unpaired": 0,
+          "outcome": {
+            "execution": {
+              "both": 76,
+              "leftOnly": 41,
+              "rightOnly": 42,
+              "neither": 141
+            },
+            "exact": {
+              "both": 84,
+              "leftOnly": 34,
+              "rightOnly": 42,
+              "neither": 140
+            },
+            "acceptable": {
+              "both": 146,
+              "leftOnly": 36,
+              "rightOnly": 64,
+              "neither": 54
+            },
+            "unasked": {
+              "both": 28,
+              "leftOnly": 38,
+              "rightOnly": 40,
+              "neither": 194
+            },
+            "lost": {
+              "both": 0,
+              "leftOnly": 0,
+              "rightOnly": 0,
+              "neither": 300
+            }
+          }
+        }
+      },
+      "hindsight": {
+        "execution": {
+          "assigned": 300,
+          "matched": 300,
+          "unmatched": 0,
+          "patterns": {
+            "100": 6,
+            "101": 27,
+            "110": 27,
+            "111": 75,
+            "000": 135,
+            "001": 15,
+            "010": 14,
+            "011": 1
+          },
+          "wins": {
+            "B": 135,
+            "I": 117,
+            "C": 118
+          },
+          "any": 165,
+          "all": 75,
+          "none": 135,
+          "aboveB": 30,
+          "aboveBestFixed": 30,
+          "bestFixed": 135,
+          "bestPerFamily": null,
+          "bestPerGraph": null
+        },
+        "exact": {
+          "assigned": 300,
+          "matched": 300,
+          "unmatched": 0,
+          "patterns": {
+            "100": 6,
+            "101": 28,
+            "110": 20,
+            "111": 83,
+            "000": 134,
+            "001": 14,
+            "010": 14,
+            "011": 1
+          },
+          "wins": {
+            "B": 137,
+            "I": 118,
+            "C": 126
+          },
+          "any": 166,
+          "all": 83,
+          "none": 134,
+          "aboveB": 29,
+          "aboveBestFixed": 29,
+          "bestFixed": 137,
+          "bestPerFamily": null,
+          "bestPerGraph": null
+        },
+        "acceptable": {
+          "assigned": 300,
+          "matched": 300,
+          "unmatched": 0,
+          "patterns": {
+            "100": 4,
+            "101": 41,
+            "110": 27,
+            "111": 146,
+            "000": 50,
+            "001": 23,
+            "010": 9,
+            "011": 0
+          },
+          "wins": {
+            "B": 218,
+            "I": 182,
+            "C": 210
+          },
+          "any": 250,
+          "all": 146,
+          "none": 50,
+          "aboveB": 32,
+          "aboveBestFixed": 32,
+          "bestFixed": 218,
+          "bestPerFamily": null,
+          "bestPerGraph": null
+        },
+        "unasked": {
+          "assigned": 300,
+          "matched": 300,
+          "unmatched": 0,
+          "patterns": {
+            "100": 1,
+            "101": 13,
+            "110": 12,
+            "111": 26,
+            "000": 193,
+            "001": 27,
+            "010": 26,
+            "011": 2
+          },
+          "wins": {
+            "B": 52,
+            "I": 66,
+            "C": 68
+          },
+          "any": 107,
+          "all": 26,
+          "none": 193,
+          "aboveB": 55,
+          "aboveBestFixed": 39,
+          "bestFixed": 68,
+          "bestPerFamily": null,
+          "bestPerGraph": null
+        },
+        "lost": {
+          "assigned": 300,
+          "matched": 300,
+          "unmatched": 0,
+          "patterns": {
+            "100": 0,
+            "101": 0,
+            "110": 0,
+            "111": 0,
+            "000": 300,
+            "001": 0,
+            "010": 0,
+            "011": 0
+          },
+          "wins": {
+            "B": 0,
+            "I": 0,
+            "C": 0
+          },
+          "any": 0,
+          "all": 0,
+          "none": 300,
+          "aboveB": 0,
+          "aboveBestFixed": 0,
+          "bestFixed": 0,
+          "bestPerFamily": null,
+          "bestPerGraph": null
+        }
+      }
+    },
+    "edit": {
+      "assigned": 270,
+      "totals": {
+        "B": {
+          "observed": 270,
+          "execution": 112,
+          "exact": 113,
+          "acceptable": 194,
+          "unasked": 46,
+          "lost": 0
+        },
+        "I": {
+          "observed": 270,
+          "execution": 93,
+          "exact": 93,
+          "acceptable": 157,
+          "unasked": 61,
+          "lost": 0
+        },
+        "C": {
+          "observed": 270,
+          "execution": 102,
+          "exact": 108,
+          "acceptable": 192,
+          "unasked": 56,
+          "lost": 0
+        }
+      },
+      "paired": {
+        "BI": {
+          "paired": 270,
+          "unpaired": 0,
+          "outcome": {
+            "execution": {
+              "both": 79,
+              "leftOnly": 33,
+              "rightOnly": 14,
+              "neither": 144
+            },
+            "exact": {
+              "both": 79,
+              "leftOnly": 34,
+              "rightOnly": 14,
+              "neither": 143
+            },
+            "acceptable": {
+              "both": 149,
+              "leftOnly": 45,
+              "rightOnly": 8,
+              "neither": 68
+            },
+            "unasked": {
+              "both": 33,
+              "leftOnly": 13,
+              "rightOnly": 28,
+              "neither": 196
+            },
+            "lost": {
+              "both": 0,
+              "leftOnly": 0,
+              "rightOnly": 0,
+              "neither": 270
+            }
+          }
+        },
+        "BC": {
+          "paired": 270,
+          "unpaired": 0,
+          "outcome": {
+            "execution": {
+              "both": 88,
+              "leftOnly": 24,
+              "rightOnly": 14,
+              "neither": 144
+            },
+            "exact": {
+              "both": 94,
+              "leftOnly": 19,
+              "rightOnly": 14,
+              "neither": 143
+            },
+            "acceptable": {
+              "both": 170,
+              "leftOnly": 24,
+              "rightOnly": 22,
+              "neither": 54
+            },
+            "unasked": {
+              "both": 34,
+              "leftOnly": 12,
+              "rightOnly": 22,
+              "neither": 202
+            },
+            "lost": {
+              "both": 0,
+              "leftOnly": 0,
+              "rightOnly": 0,
+              "neither": 270
+            }
+          }
+        },
+        "IC": {
+          "paired": 270,
+          "unpaired": 0,
+          "outcome": {
+            "execution": {
+              "both": 62,
+              "leftOnly": 31,
+              "rightOnly": 40,
+              "neither": 137
+            },
+            "exact": {
+              "both": 67,
+              "leftOnly": 26,
+              "rightOnly": 41,
+              "neither": 136
+            },
+            "acceptable": {
+              "both": 129,
+              "leftOnly": 28,
+              "rightOnly": 63,
+              "neither": 50
+            },
+            "unasked": {
+              "both": 24,
+              "leftOnly": 37,
+              "rightOnly": 32,
+              "neither": 177
+            },
+            "lost": {
+              "both": 0,
+              "leftOnly": 0,
+              "rightOnly": 0,
+              "neither": 270
+            }
+          }
+        }
+      },
+      "hindsight": {
+        "execution": {
+          "assigned": 270,
+          "matched": 270,
+          "unmatched": 0,
+          "patterns": {
+            "100": 6,
+            "101": 27,
+            "110": 18,
+            "111": 61,
+            "000": 131,
+            "001": 13,
+            "010": 13,
+            "011": 1
+          },
+          "wins": {
+            "B": 112,
+            "I": 93,
+            "C": 102
+          },
+          "any": 139,
+          "all": 61,
+          "none": 131,
+          "aboveB": 27,
+          "aboveBestFixed": 27,
+          "bestFixed": 112,
+          "bestPerFamily": null,
+          "bestPerGraph": null
+        },
+        "exact": {
+          "assigned": 270,
+          "matched": 270,
+          "unmatched": 0,
+          "patterns": {
+            "100": 6,
+            "101": 28,
+            "110": 13,
+            "111": 66,
+            "000": 130,
+            "001": 13,
+            "010": 13,
+            "011": 1
+          },
+          "wins": {
+            "B": 113,
+            "I": 93,
+            "C": 108
+          },
+          "any": 140,
+          "all": 66,
+          "none": 130,
+          "aboveB": 27,
+          "aboveBestFixed": 27,
+          "bestFixed": 113,
+          "bestPerFamily": null,
+          "bestPerGraph": null
+        },
+        "acceptable": {
+          "assigned": 270,
+          "matched": 270,
+          "unmatched": 0,
+          "patterns": {
+            "100": 4,
+            "101": 41,
+            "110": 20,
+            "111": 129,
+            "000": 46,
+            "001": 22,
+            "010": 8,
+            "011": 0
+          },
+          "wins": {
+            "B": 194,
+            "I": 157,
+            "C": 192
+          },
+          "any": 224,
+          "all": 129,
+          "none": 46,
+          "aboveB": 30,
+          "aboveBestFixed": 30,
+          "bestFixed": 194,
+          "bestPerFamily": null,
+          "bestPerGraph": null
+        },
+        "unasked": {
+          "assigned": 270,
+          "matched": 270,
+          "unmatched": 0,
+          "patterns": {
+            "100": 1,
+            "101": 12,
+            "110": 11,
+            "111": 22,
+            "000": 176,
+            "001": 20,
+            "010": 26,
+            "011": 2
+          },
+          "wins": {
+            "B": 46,
+            "I": 61,
+            "C": 56
+          },
+          "any": 94,
+          "all": 22,
+          "none": 176,
+          "aboveB": 48,
+          "aboveBestFixed": 33,
+          "bestFixed": 61,
+          "bestPerFamily": null,
+          "bestPerGraph": null
+        },
+        "lost": {
+          "assigned": 270,
+          "matched": 270,
+          "unmatched": 0,
+          "patterns": {
+            "100": 0,
+            "101": 0,
+            "110": 0,
+            "111": 0,
+            "000": 270,
+            "001": 0,
+            "010": 0,
+            "011": 0
+          },
+          "wins": {
+            "B": 0,
+            "I": 0,
+            "C": 0
+          },
+          "any": 0,
+          "all": 0,
+          "none": 270,
+          "aboveB": 0,
+          "aboveBestFixed": 0,
+          "bestFixed": 0,
+          "bestPerFamily": null,
+          "bestPerGraph": null
+        }
+      }
+    },
+    "independent": {
+      "assigned": 100,
+      "totals": {
+        "B": {
+          "observed": 100,
+          "execution": 28,
+          "exact": 28,
+          "acceptable": 68,
+          "unasked": 20,
+          "lost": 0
+        },
+        "I": {
+          "observed": 100,
+          "execution": 19,
+          "exact": 19,
+          "acceptable": 50,
+          "unasked": 24,
+          "lost": 0
+        },
+        "C": {
+          "observed": 100,
+          "execution": 33,
+          "exact": 34,
+          "acceptable": 79,
+          "unasked": 15,
+          "lost": 0
+        }
+      },
+      "paired": {
+        "BI": {
+          "paired": 100,
+          "unpaired": 0,
+          "outcome": {
+            "execution": {
+              "both": 13,
+              "leftOnly": 15,
+              "rightOnly": 6,
+              "neither": 66
+            },
+            "exact": {
+              "both": 13,
+              "leftOnly": 15,
+              "rightOnly": 6,
+              "neither": 66
+            },
+            "acceptable": {
+              "both": 48,
+              "leftOnly": 20,
+              "rightOnly": 2,
+              "neither": 30
+            },
+            "unasked": {
+              "both": 14,
+              "leftOnly": 6,
+              "rightOnly": 10,
+              "neither": 70
+            },
+            "lost": {
+              "both": 0,
+              "leftOnly": 0,
+              "rightOnly": 0,
+              "neither": 100
+            }
+          }
+        },
+        "BC": {
+          "paired": 100,
+          "unpaired": 0,
+          "outcome": {
+            "execution": {
+              "both": 25,
+              "leftOnly": 3,
+              "rightOnly": 8,
+              "neither": 64
+            },
+            "exact": {
+              "both": 26,
+              "leftOnly": 2,
+              "rightOnly": 8,
+              "neither": 64
+            },
+            "acceptable": {
+              "both": 66,
+              "leftOnly": 2,
+              "rightOnly": 13,
+              "neither": 19
+            },
+            "unasked": {
+              "both": 12,
+              "leftOnly": 8,
+              "rightOnly": 3,
+              "neither": 77
+            },
+            "lost": {
+              "both": 0,
+              "leftOnly": 0,
+              "rightOnly": 0,
+              "neither": 100
+            }
+          }
+        },
+        "IC": {
+          "paired": 100,
+          "unpaired": 0,
+          "outcome": {
+            "execution": {
+              "both": 13,
+              "leftOnly": 6,
+              "rightOnly": 20,
+              "neither": 61
+            },
+            "exact": {
+              "both": 14,
+              "leftOnly": 5,
+              "rightOnly": 20,
+              "neither": 61
+            },
+            "acceptable": {
+              "both": 46,
+              "leftOnly": 4,
+              "rightOnly": 33,
+              "neither": 17
+            },
+            "unasked": {
+              "both": 7,
+              "leftOnly": 17,
+              "rightOnly": 8,
+              "neither": 68
+            },
+            "lost": {
+              "both": 0,
+              "leftOnly": 0,
+              "rightOnly": 0,
+              "neither": 100
+            }
+          }
+        }
+      },
+      "hindsight": {
+        "execution": {
+          "assigned": 100,
+          "matched": 100,
+          "unmatched": 0,
+          "patterns": {
+            "100": 2,
+            "101": 13,
+            "110": 1,
+            "111": 12,
+            "000": 59,
+            "001": 7,
+            "010": 5,
+            "011": 1
+          },
+          "wins": {
+            "B": 28,
+            "I": 19,
+            "C": 33
+          },
+          "any": 41,
+          "all": 12,
+          "none": 59,
+          "aboveB": 13,
+          "aboveBestFixed": 8,
+          "bestFixed": 33,
+          "bestPerFamily": null,
+          "bestPerGraph": null
+        },
+        "exact": {
+          "assigned": 100,
+          "matched": 100,
+          "unmatched": 0,
+          "patterns": {
+            "100": 2,
+            "101": 13,
+            "110": 0,
+            "111": 13,
+            "000": 59,
+            "001": 7,
+            "010": 5,
+            "011": 1
+          },
+          "wins": {
+            "B": 28,
+            "I": 19,
+            "C": 34
+          },
+          "any": 41,
+          "all": 13,
+          "none": 59,
+          "aboveB": 13,
+          "aboveBestFixed": 7,
+          "bestFixed": 34,
+          "bestPerFamily": null,
+          "bestPerGraph": null
+        },
+        "acceptable": {
+          "assigned": 100,
+          "matched": 100,
+          "unmatched": 0,
+          "patterns": {
+            "100": 0,
+            "101": 20,
+            "110": 2,
+            "111": 46,
+            "000": 17,
+            "001": 13,
+            "010": 2,
+            "011": 0
+          },
+          "wins": {
+            "B": 68,
+            "I": 50,
+            "C": 79
+          },
+          "any": 83,
+          "all": 46,
+          "none": 17,
+          "aboveB": 15,
+          "aboveBestFixed": 4,
+          "bestFixed": 79,
+          "bestPerFamily": null,
+          "bestPerGraph": null
+        },
+        "unasked": {
+          "assigned": 100,
+          "matched": 100,
+          "unmatched": 0,
+          "patterns": {
+            "100": 1,
+            "101": 5,
+            "110": 7,
+            "111": 7,
+            "000": 67,
+            "001": 3,
+            "010": 10,
+            "011": 0
+          },
+          "wins": {
+            "B": 20,
+            "I": 24,
+            "C": 15
+          },
+          "any": 33,
+          "all": 7,
+          "none": 67,
+          "aboveB": 13,
+          "aboveBestFixed": 9,
+          "bestFixed": 24,
+          "bestPerFamily": null,
+          "bestPerGraph": null
+        },
+        "lost": {
+          "assigned": 100,
+          "matched": 100,
+          "unmatched": 0,
+          "patterns": {
+            "100": 0,
+            "101": 0,
+            "110": 0,
+            "111": 0,
+            "000": 100,
+            "001": 0,
+            "010": 0,
+            "011": 0
+          },
+          "wins": {
+            "B": 0,
+            "I": 0,
+            "C": 0
+          },
+          "any": 0,
+          "all": 0,
+          "none": 100,
+          "aboveB": 0,
+          "aboveBestFixed": 0,
+          "bestFixed": 0,
+          "bestPerFamily": null,
+          "bestPerGraph": null
+        }
+      }
+    },
+    "edits/2": {
+      "assigned": 73,
+      "totals": {
+        "B": {
+          "observed": 73,
+          "execution": 20,
+          "exact": 20,
+          "acceptable": 50,
+          "unasked": 11,
+          "lost": 0
+        },
+        "I": {
+          "observed": 73,
+          "execution": 17,
+          "exact": 17,
+          "acceptable": 45,
+          "unasked": 14,
+          "lost": 0
+        },
+        "C": {
+          "observed": 73,
+          "execution": 26,
+          "exact": 26,
+          "acceptable": 54,
+          "unasked": 11,
+          "lost": 0
+        }
+      },
+      "paired": {
+        "BI": {
+          "paired": 73,
+          "unpaired": 0,
+          "outcome": {
+            "execution": {
+              "both": 12,
+              "leftOnly": 8,
+              "rightOnly": 5,
+              "neither": 48
+            },
+            "exact": {
+              "both": 12,
+              "leftOnly": 8,
+              "rightOnly": 5,
+              "neither": 48
+            },
+            "acceptable": {
+              "both": 45,
+              "leftOnly": 5,
+              "rightOnly": 0,
+              "neither": 23
+            },
+            "unasked": {
+              "both": 11,
+              "leftOnly": 0,
+              "rightOnly": 3,
+              "neither": 59
+            },
+            "lost": {
+              "both": 0,
+              "leftOnly": 0,
+              "rightOnly": 0,
+              "neither": 73
+            }
+          }
+        },
+        "BC": {
+          "paired": 73,
+          "unpaired": 0,
+          "outcome": {
+            "execution": {
+              "both": 18,
+              "leftOnly": 2,
+              "rightOnly": 8,
+              "neither": 45
+            },
+            "exact": {
+              "both": 18,
+              "leftOnly": 2,
+              "rightOnly": 8,
+              "neither": 45
+            },
+            "acceptable": {
+              "both": 44,
+              "leftOnly": 6,
+              "rightOnly": 10,
+              "neither": 13
+            },
+            "unasked": {
+              "both": 6,
+              "leftOnly": 5,
+              "rightOnly": 5,
+              "neither": 57
+            },
+            "lost": {
+              "both": 0,
+              "leftOnly": 0,
+              "rightOnly": 0,
+              "neither": 73
+            }
+          }
+        },
+        "IC": {
+          "paired": 73,
+          "unpaired": 0,
+          "outcome": {
+            "execution": {
+              "both": 12,
+              "leftOnly": 5,
+              "rightOnly": 14,
+              "neither": 42
+            },
+            "exact": {
+              "both": 12,
+              "leftOnly": 5,
+              "rightOnly": 14,
+              "neither": 42
+            },
+            "acceptable": {
+              "both": 41,
+              "leftOnly": 4,
+              "rightOnly": 13,
+              "neither": 15
+            },
+            "unasked": {
+              "both": 7,
+              "leftOnly": 7,
+              "rightOnly": 4,
+              "neither": 55
+            },
+            "lost": {
+              "both": 0,
+              "leftOnly": 0,
+              "rightOnly": 0,
+              "neither": 73
+            }
+          }
+        }
+      },
+      "hindsight": {
+        "execution": {
+          "assigned": 73,
+          "matched": 73,
+          "unmatched": 0,
+          "patterns": {
+            "100": 2,
+            "101": 6,
+            "110": 0,
+            "111": 12,
+            "000": 40,
+            "001": 8,
+            "010": 5,
+            "011": 0
+          },
+          "wins": {
+            "B": 20,
+            "I": 17,
+            "C": 26
+          },
+          "any": 33,
+          "all": 12,
+          "none": 40,
+          "aboveB": 13,
+          "aboveBestFixed": 7,
+          "bestFixed": 26,
+          "bestPerFamily": null,
+          "bestPerGraph": null
+        },
+        "exact": {
+          "assigned": 73,
+          "matched": 73,
+          "unmatched": 0,
+          "patterns": {
+            "100": 2,
+            "101": 6,
+            "110": 0,
+            "111": 12,
+            "000": 40,
+            "001": 8,
+            "010": 5,
+            "011": 0
+          },
+          "wins": {
+            "B": 20,
+            "I": 17,
+            "C": 26
+          },
+          "any": 33,
+          "all": 12,
+          "none": 40,
+          "aboveB": 13,
+          "aboveBestFixed": 7,
+          "bestFixed": 26,
+          "bestPerFamily": null,
+          "bestPerGraph": null
+        },
+        "acceptable": {
+          "assigned": 73,
+          "matched": 73,
+          "unmatched": 0,
+          "patterns": {
+            "100": 2,
+            "101": 3,
+            "110": 4,
+            "111": 41,
+            "000": 13,
+            "001": 10,
+            "010": 0,
+            "011": 0
+          },
+          "wins": {
+            "B": 50,
+            "I": 45,
+            "C": 54
+          },
+          "any": 60,
+          "all": 41,
+          "none": 13,
+          "aboveB": 10,
+          "aboveBestFixed": 6,
+          "bestFixed": 54,
+          "bestPerFamily": null,
+          "bestPerGraph": null
+        },
+        "unasked": {
+          "assigned": 73,
+          "matched": 73,
+          "unmatched": 0,
+          "patterns": {
+            "100": 0,
+            "101": 0,
+            "110": 5,
+            "111": 6,
+            "000": 55,
+            "001": 4,
+            "010": 2,
+            "011": 1
+          },
+          "wins": {
+            "B": 11,
+            "I": 14,
+            "C": 11
+          },
+          "any": 18,
+          "all": 6,
+          "none": 55,
+          "aboveB": 7,
+          "aboveBestFixed": 4,
+          "bestFixed": 14,
+          "bestPerFamily": null,
+          "bestPerGraph": null
+        },
+        "lost": {
+          "assigned": 73,
+          "matched": 73,
+          "unmatched": 0,
+          "patterns": {
+            "100": 0,
+            "101": 0,
+            "110": 0,
+            "111": 0,
+            "000": 73,
+            "001": 0,
+            "010": 0,
+            "011": 0
+          },
+          "wins": {
+            "B": 0,
+            "I": 0,
+            "C": 0
+          },
+          "any": 0,
+          "all": 0,
+          "none": 73,
+          "aboveB": 0,
+          "aboveBestFixed": 0,
+          "bestFixed": 0,
+          "bestPerFamily": null,
+          "bestPerGraph": null
+        }
+      }
+    },
+    "edits/3": {
+      "assigned": 80,
+      "totals": {
+        "B": {
+          "observed": 80,
+          "execution": 28,
+          "exact": 28,
+          "acceptable": 55,
+          "unasked": 18,
+          "lost": 0
+        },
+        "I": {
+          "observed": 80,
+          "execution": 18,
+          "exact": 18,
+          "acceptable": 39,
+          "unasked": 23,
+          "lost": 0
+        },
+        "C": {
+          "observed": 80,
+          "execution": 26,
+          "exact": 27,
+          "acceptable": 58,
+          "unasked": 16,
+          "lost": 0
+        }
+      },
+      "paired": {
+        "BI": {
+          "paired": 80,
+          "unpaired": 0,
+          "outcome": {
+            "execution": {
+              "both": 13,
+              "leftOnly": 15,
+              "rightOnly": 5,
+              "neither": 47
+            },
+            "exact": {
+              "both": 13,
+              "leftOnly": 15,
+              "rightOnly": 5,
+              "neither": 47
+            },
+            "acceptable": {
+              "both": 37,
+              "leftOnly": 18,
+              "rightOnly": 2,
+              "neither": 23
+            },
+            "unasked": {
+              "both": 13,
+              "leftOnly": 5,
+              "rightOnly": 10,
+              "neither": 52
+            },
+            "lost": {
+              "both": 0,
+              "leftOnly": 0,
+              "rightOnly": 0,
+              "neither": 80
+            }
+          }
+        },
+        "BC": {
+          "paired": 80,
+          "unpaired": 0,
+          "outcome": {
+            "execution": {
+              "both": 25,
+              "leftOnly": 3,
+              "rightOnly": 1,
+              "neither": 51
+            },
+            "exact": {
+              "both": 26,
+              "leftOnly": 2,
+              "rightOnly": 1,
+              "neither": 51
+            },
+            "acceptable": {
+              "both": 51,
+              "leftOnly": 4,
+              "rightOnly": 7,
+              "neither": 18
+            },
+            "unasked": {
+              "both": 13,
+              "leftOnly": 5,
+              "rightOnly": 3,
+              "neither": 59
+            },
+            "lost": {
+              "both": 0,
+              "leftOnly": 0,
+              "rightOnly": 0,
+              "neither": 80
+            }
+          }
+        },
+        "IC": {
+          "paired": 80,
+          "unpaired": 0,
+          "outcome": {
+            "execution": {
+              "both": 12,
+              "leftOnly": 6,
+              "rightOnly": 14,
+              "neither": 48
+            },
+            "exact": {
+              "both": 13,
+              "leftOnly": 5,
+              "rightOnly": 14,
+              "neither": 48
+            },
+            "acceptable": {
+              "both": 33,
+              "leftOnly": 6,
+              "rightOnly": 25,
+              "neither": 16
+            },
+            "unasked": {
+              "both": 9,
+              "leftOnly": 14,
+              "rightOnly": 7,
+              "neither": 50
+            },
+            "lost": {
+              "both": 0,
+              "leftOnly": 0,
+              "rightOnly": 0,
+              "neither": 80
+            }
+          }
+        }
+      },
+      "hindsight": {
+        "execution": {
+          "assigned": 80,
+          "matched": 80,
+          "unmatched": 0,
+          "patterns": {
+            "100": 2,
+            "101": 13,
+            "110": 1,
+            "111": 12,
+            "000": 46,
+            "001": 1,
+            "010": 5,
+            "011": 0
+          },
+          "wins": {
+            "B": 28,
+            "I": 18,
+            "C": 26
+          },
+          "any": 34,
+          "all": 12,
+          "none": 46,
+          "aboveB": 6,
+          "aboveBestFixed": 6,
+          "bestFixed": 28,
+          "bestPerFamily": null,
+          "bestPerGraph": null
+        },
+        "exact": {
+          "assigned": 80,
+          "matched": 80,
+          "unmatched": 0,
+          "patterns": {
+            "100": 2,
+            "101": 13,
+            "110": 0,
+            "111": 13,
+            "000": 46,
+            "001": 1,
+            "010": 5,
+            "011": 0
+          },
+          "wins": {
+            "B": 28,
+            "I": 18,
+            "C": 27
+          },
+          "any": 34,
+          "all": 13,
+          "none": 46,
+          "aboveB": 6,
+          "aboveBestFixed": 6,
+          "bestFixed": 28,
+          "bestPerFamily": null,
+          "bestPerGraph": null
+        },
+        "acceptable": {
+          "assigned": 80,
+          "matched": 80,
+          "unmatched": 0,
+          "patterns": {
+            "100": 0,
+            "101": 18,
+            "110": 4,
+            "111": 33,
+            "000": 16,
+            "001": 7,
+            "010": 2,
+            "011": 0
+          },
+          "wins": {
+            "B": 55,
+            "I": 39,
+            "C": 58
+          },
+          "any": 64,
+          "all": 33,
+          "none": 16,
+          "aboveB": 9,
+          "aboveBestFixed": 6,
+          "bestFixed": 58,
+          "bestPerFamily": null,
+          "bestPerGraph": null
+        },
+        "unasked": {
+          "assigned": 80,
+          "matched": 80,
+          "unmatched": 0,
+          "patterns": {
+            "100": 1,
+            "101": 4,
+            "110": 4,
+            "111": 9,
+            "000": 49,
+            "001": 3,
+            "010": 10,
+            "011": 0
+          },
+          "wins": {
+            "B": 18,
+            "I": 23,
+            "C": 16
+          },
+          "any": 31,
+          "all": 9,
+          "none": 49,
+          "aboveB": 13,
+          "aboveBestFixed": 8,
+          "bestFixed": 23,
+          "bestPerFamily": null,
+          "bestPerGraph": null
+        },
+        "lost": {
+          "assigned": 80,
+          "matched": 80,
+          "unmatched": 0,
+          "patterns": {
+            "100": 0,
+            "101": 0,
+            "110": 0,
+            "111": 0,
+            "000": 80,
+            "001": 0,
+            "010": 0,
+            "011": 0
+          },
+          "wins": {
+            "B": 0,
+            "I": 0,
+            "C": 0
+          },
+          "any": 0,
+          "all": 0,
+          "none": 80,
+          "aboveB": 0,
+          "aboveBestFixed": 0,
+          "bestFixed": 0,
+          "bestPerFamily": null,
+          "bestPerGraph": null
+        }
+      }
+    },
+    "edits/4": {
+      "assigned": 47,
+      "totals": {
+        "B": {
+          "observed": 47,
+          "execution": 10,
+          "exact": 10,
+          "acceptable": 32,
+          "unasked": 12,
+          "lost": 0
+        },
+        "I": {
+          "observed": 47,
+          "execution": 2,
+          "exact": 2,
+          "acceptable": 14,
+          "unasked": 21,
+          "lost": 0
+        },
+        "C": {
+          "observed": 47,
+          "execution": 10,
+          "exact": 10,
+          "acceptable": 32,
+          "unasked": 14,
+          "lost": 0
+        }
+      },
+      "paired": {
+        "BI": {
+          "paired": 47,
+          "unpaired": 0,
+          "outcome": {
+            "execution": {
+              "both": 0,
+              "leftOnly": 10,
+              "rightOnly": 2,
+              "neither": 35
+            },
+            "exact": {
+              "both": 0,
+              "leftOnly": 10,
+              "rightOnly": 2,
+              "neither": 35
+            },
+            "acceptable": {
+              "both": 10,
+              "leftOnly": 22,
+              "rightOnly": 4,
+              "neither": 11
+            },
+            "unasked": {
+              "both": 6,
+              "leftOnly": 6,
+              "rightOnly": 15,
+              "neither": 20
+            },
+            "lost": {
+              "both": 0,
+              "leftOnly": 0,
+              "rightOnly": 0,
+              "neither": 47
+            }
+          }
+        },
+        "BC": {
+          "paired": 47,
+          "unpaired": 0,
+          "outcome": {
+            "execution": {
+              "both": 8,
+              "leftOnly": 2,
+              "rightOnly": 2,
+              "neither": 35
+            },
+            "exact": {
+              "both": 8,
+              "leftOnly": 2,
+              "rightOnly": 2,
+              "neither": 35
+            },
+            "acceptable": {
+              "both": 30,
+              "leftOnly": 2,
+              "rightOnly": 2,
+              "neither": 13
+            },
+            "unasked": {
+              "both": 11,
+              "leftOnly": 1,
+              "rightOnly": 3,
+              "neither": 32
+            },
+            "lost": {
+              "both": 0,
+              "leftOnly": 0,
+              "rightOnly": 0,
+              "neither": 47
+            }
+          }
+        },
+        "IC": {
+          "paired": 47,
+          "unpaired": 0,
+          "outcome": {
+            "execution": {
+              "both": 1,
+              "leftOnly": 1,
+              "rightOnly": 9,
+              "neither": 36
+            },
+            "exact": {
+              "both": 1,
+              "leftOnly": 1,
+              "rightOnly": 9,
+              "neither": 36
+            },
+            "acceptable": {
+              "both": 10,
+              "leftOnly": 4,
+              "rightOnly": 22,
+              "neither": 11
+            },
+            "unasked": {
+              "both": 6,
+              "leftOnly": 15,
+              "rightOnly": 8,
+              "neither": 18
+            },
+            "lost": {
+              "both": 0,
+              "leftOnly": 0,
+              "rightOnly": 0,
+              "neither": 47
+            }
+          }
+        }
+      },
+      "hindsight": {
+        "execution": {
+          "assigned": 47,
+          "matched": 47,
+          "unmatched": 0,
+          "patterns": {
+            "100": 2,
+            "101": 8,
+            "110": 0,
+            "111": 0,
+            "000": 34,
+            "001": 1,
+            "010": 1,
+            "011": 1
+          },
+          "wins": {
+            "B": 10,
+            "I": 2,
+            "C": 10
+          },
+          "any": 13,
+          "all": 0,
+          "none": 34,
+          "aboveB": 3,
+          "aboveBestFixed": 3,
+          "bestFixed": 10,
+          "bestPerFamily": null,
+          "bestPerGraph": null
+        },
+        "exact": {
+          "assigned": 47,
+          "matched": 47,
+          "unmatched": 0,
+          "patterns": {
+            "100": 2,
+            "101": 8,
+            "110": 0,
+            "111": 0,
+            "000": 34,
+            "001": 1,
+            "010": 1,
+            "011": 1
+          },
+          "wins": {
+            "B": 10,
+            "I": 2,
+            "C": 10
+          },
+          "any": 13,
+          "all": 0,
+          "none": 34,
+          "aboveB": 3,
+          "aboveBestFixed": 3,
+          "bestFixed": 10,
+          "bestPerFamily": null,
+          "bestPerGraph": null
+        },
+        "acceptable": {
+          "assigned": 47,
+          "matched": 47,
+          "unmatched": 0,
+          "patterns": {
+            "100": 2,
+            "101": 20,
+            "110": 0,
+            "111": 10,
+            "000": 9,
+            "001": 2,
+            "010": 4,
+            "011": 0
+          },
+          "wins": {
+            "B": 32,
+            "I": 14,
+            "C": 32
+          },
+          "any": 38,
+          "all": 10,
+          "none": 9,
+          "aboveB": 6,
+          "aboveBestFixed": 6,
+          "bestFixed": 32,
+          "bestPerFamily": null,
+          "bestPerGraph": null
+        },
+        "unasked": {
+          "assigned": 47,
+          "matched": 47,
+          "unmatched": 0,
+          "patterns": {
+            "100": 0,
+            "101": 6,
+            "110": 1,
+            "111": 5,
+            "000": 18,
+            "001": 2,
+            "010": 14,
+            "011": 1
+          },
+          "wins": {
+            "B": 12,
+            "I": 21,
+            "C": 14
+          },
+          "any": 29,
+          "all": 5,
+          "none": 18,
+          "aboveB": 17,
+          "aboveBestFixed": 8,
+          "bestFixed": 21,
+          "bestPerFamily": null,
+          "bestPerGraph": null
+        },
+        "lost": {
+          "assigned": 47,
+          "matched": 47,
+          "unmatched": 0,
+          "patterns": {
+            "100": 0,
+            "101": 0,
+            "110": 0,
+            "111": 0,
+            "000": 47,
+            "001": 0,
+            "010": 0,
+            "011": 0
+          },
+          "wins": {
+            "B": 0,
+            "I": 0,
+            "C": 0
+          },
+          "any": 0,
+          "all": 0,
+          "none": 47,
+          "aboveB": 0,
+          "aboveBestFixed": 0,
+          "bestFixed": 0,
+          "bestPerFamily": null,
+          "bestPerGraph": null
+        }
+      }
+    },
+    "dependent": {
+      "assigned": 100,
+      "totals": {
+        "B": {
+          "observed": 100,
+          "execution": 30,
+          "exact": 30,
+          "acceptable": 69,
+          "unasked": 21,
+          "lost": 0
+        },
+        "I": {
+          "observed": 100,
+          "execution": 18,
+          "exact": 18,
+          "acceptable": 48,
+          "unasked": 34,
+          "lost": 0
+        },
+        "C": {
+          "observed": 100,
+          "execution": 29,
+          "exact": 29,
+          "acceptable": 65,
+          "unasked": 26,
+          "lost": 0
+        }
+      },
+      "paired": {
+        "BI": {
+          "paired": 100,
+          "unpaired": 0,
+          "outcome": {
+            "execution": {
+              "both": 12,
+              "leftOnly": 18,
+              "rightOnly": 6,
+              "neither": 64
+            },
+            "exact": {
+              "both": 12,
+              "leftOnly": 18,
+              "rightOnly": 6,
+              "neither": 64
+            },
+            "acceptable": {
+              "both": 44,
+              "leftOnly": 25,
+              "rightOnly": 4,
+              "neither": 27
+            },
+            "unasked": {
+              "both": 16,
+              "leftOnly": 5,
+              "rightOnly": 18,
+              "neither": 61
+            },
+            "lost": {
+              "both": 0,
+              "leftOnly": 0,
+              "rightOnly": 0,
+              "neither": 100
+            }
+          }
+        },
+        "BC": {
+          "paired": 100,
+          "unpaired": 0,
+          "outcome": {
+            "execution": {
+              "both": 26,
+              "leftOnly": 4,
+              "rightOnly": 3,
+              "neither": 67
+            },
+            "exact": {
+              "both": 26,
+              "leftOnly": 4,
+              "rightOnly": 3,
+              "neither": 67
+            },
+            "acceptable": {
+              "both": 59,
+              "leftOnly": 10,
+              "rightOnly": 6,
+              "neither": 25
+            },
+            "unasked": {
+              "both": 18,
+              "leftOnly": 3,
+              "rightOnly": 8,
+              "neither": 71
+            },
+            "lost": {
+              "both": 0,
+              "leftOnly": 0,
+              "rightOnly": 0,
+              "neither": 100
+            }
+          }
+        },
+        "IC": {
+          "paired": 100,
+          "unpaired": 0,
+          "outcome": {
+            "execution": {
+              "both": 12,
+              "leftOnly": 6,
+              "rightOnly": 17,
+              "neither": 65
+            },
+            "exact": {
+              "both": 12,
+              "leftOnly": 6,
+              "rightOnly": 17,
+              "neither": 65
+            },
+            "acceptable": {
+              "both": 38,
+              "leftOnly": 10,
+              "rightOnly": 27,
+              "neither": 25
+            },
+            "unasked": {
+              "both": 15,
+              "leftOnly": 19,
+              "rightOnly": 11,
+              "neither": 55
+            },
+            "lost": {
+              "both": 0,
+              "leftOnly": 0,
+              "rightOnly": 0,
+              "neither": 100
+            }
+          }
+        }
+      },
+      "hindsight": {
+        "execution": {
+          "assigned": 100,
+          "matched": 100,
+          "unmatched": 0,
+          "patterns": {
+            "100": 4,
+            "101": 14,
+            "110": 0,
+            "111": 12,
+            "000": 61,
+            "001": 3,
+            "010": 6,
+            "011": 0
+          },
+          "wins": {
+            "B": 30,
+            "I": 18,
+            "C": 29
+          },
+          "any": 39,
+          "all": 12,
+          "none": 61,
+          "aboveB": 9,
+          "aboveBestFixed": 9,
+          "bestFixed": 30,
+          "bestPerFamily": null,
+          "bestPerGraph": null
+        },
+        "exact": {
+          "assigned": 100,
+          "matched": 100,
+          "unmatched": 0,
+          "patterns": {
+            "100": 4,
+            "101": 14,
+            "110": 0,
+            "111": 12,
+            "000": 61,
+            "001": 3,
+            "010": 6,
+            "011": 0
+          },
+          "wins": {
+            "B": 30,
+            "I": 18,
+            "C": 29
+          },
+          "any": 39,
+          "all": 12,
+          "none": 61,
+          "aboveB": 9,
+          "aboveBestFixed": 9,
+          "bestFixed": 30,
+          "bestPerFamily": null,
+          "bestPerGraph": null
+        },
+        "acceptable": {
+          "assigned": 100,
+          "matched": 100,
+          "unmatched": 0,
+          "patterns": {
+            "100": 4,
+            "101": 21,
+            "110": 6,
+            "111": 38,
+            "000": 21,
+            "001": 6,
+            "010": 4,
+            "011": 0
+          },
+          "wins": {
+            "B": 69,
+            "I": 48,
+            "C": 65
+          },
+          "any": 79,
+          "all": 38,
+          "none": 21,
+          "aboveB": 10,
+          "aboveBestFixed": 10,
+          "bestFixed": 69,
+          "bestPerFamily": null,
+          "bestPerGraph": null
+        },
+        "unasked": {
+          "assigned": 100,
+          "matched": 100,
+          "unmatched": 0,
+          "patterns": {
+            "100": 0,
+            "101": 5,
+            "110": 3,
+            "111": 13,
+            "000": 55,
+            "001": 6,
+            "010": 16,
+            "011": 2
+          },
+          "wins": {
+            "B": 21,
+            "I": 34,
+            "C": 26
+          },
+          "any": 45,
+          "all": 13,
+          "none": 55,
+          "aboveB": 24,
+          "aboveBestFixed": 11,
+          "bestFixed": 34,
+          "bestPerFamily": null,
+          "bestPerGraph": null
+        },
+        "lost": {
+          "assigned": 100,
+          "matched": 100,
+          "unmatched": 0,
+          "patterns": {
+            "100": 0,
+            "101": 0,
+            "110": 0,
+            "111": 0,
+            "000": 100,
+            "001": 0,
+            "010": 0,
+            "011": 0
+          },
+          "wins": {
+            "B": 0,
+            "I": 0,
+            "C": 0
+          },
+          "any": 0,
+          "all": 0,
+          "none": 100,
+          "aboveB": 0,
+          "aboveBestFixed": 0,
+          "bestFixed": 0,
+          "bestPerFamily": null,
+          "bestPerGraph": null
+        }
+      }
+    },
+    "controls": {
+      "assigned": 100,
+      "totals": {
+        "B": {
+          "observed": 100,
+          "execution": 77,
+          "exact": 79,
+          "acceptable": 81,
+          "unasked": 11,
+          "lost": 0
+        },
+        "I": {
+          "observed": 100,
+          "execution": 80,
+          "exact": 81,
+          "acceptable": 84,
+          "unasked": 8,
+          "lost": 0
+        },
+        "C": {
+          "observed": 100,
+          "execution": 56,
+          "exact": 63,
+          "acceptable": 66,
+          "unasked": 27,
+          "lost": 0
+        }
+      },
+      "paired": {
+        "BI": {
+          "paired": 100,
+          "unpaired": 0,
+          "outcome": {
+            "execution": {
+              "both": 77,
+              "leftOnly": 0,
+              "rightOnly": 3,
+              "neither": 20
+            },
+            "exact": {
+              "both": 78,
+              "leftOnly": 1,
+              "rightOnly": 3,
+              "neither": 18
+            },
+            "acceptable": {
+              "both": 81,
+              "leftOnly": 0,
+              "rightOnly": 3,
+              "neither": 16
+            },
+            "unasked": {
+              "both": 8,
+              "leftOnly": 3,
+              "rightOnly": 0,
+              "neither": 89
+            },
+            "lost": {
+              "both": 0,
+              "leftOnly": 0,
+              "rightOnly": 0,
+              "neither": 100
+            }
+          }
+        },
+        "BC": {
+          "paired": 100,
+          "unpaired": 0,
+          "outcome": {
+            "execution": {
+              "both": 51,
+              "leftOnly": 26,
+              "rightOnly": 5,
+              "neither": 18
+            },
+            "exact": {
+              "both": 59,
+              "leftOnly": 20,
+              "rightOnly": 4,
+              "neither": 17
+            },
+            "acceptable": {
+              "both": 62,
+              "leftOnly": 19,
+              "rightOnly": 4,
+              "neither": 15
+            },
+            "unasked": {
+              "both": 9,
+              "leftOnly": 2,
+              "rightOnly": 18,
+              "neither": 71
+            },
+            "lost": {
+              "both": 0,
+              "leftOnly": 0,
+              "rightOnly": 0,
+              "neither": 100
+            }
+          }
+        },
+        "IC": {
+          "paired": 100,
+          "unpaired": 0,
+          "outcome": {
+            "execution": {
+              "both": 51,
+              "leftOnly": 29,
+              "rightOnly": 5,
+              "neither": 15
+            },
+            "exact": {
+              "both": 58,
+              "leftOnly": 23,
+              "rightOnly": 5,
+              "neither": 14
+            },
+            "acceptable": {
+              "both": 62,
+              "leftOnly": 22,
+              "rightOnly": 4,
+              "neither": 12
+            },
+            "unasked": {
+              "both": 6,
+              "leftOnly": 2,
+              "rightOnly": 21,
+              "neither": 71
+            },
+            "lost": {
+              "both": 0,
+              "leftOnly": 0,
+              "rightOnly": 0,
+              "neither": 100
+            }
+          }
+        }
+      },
+      "hindsight": {
+        "execution": {
+          "assigned": 100,
+          "matched": 100,
+          "unmatched": 0,
+          "patterns": {
+            "100": 0,
+            "101": 0,
+            "110": 26,
+            "111": 51,
+            "000": 15,
+            "001": 5,
+            "010": 3,
+            "011": 0
+          },
+          "wins": {
+            "B": 77,
+            "I": 80,
+            "C": 56
+          },
+          "any": 85,
+          "all": 51,
+          "none": 15,
+          "aboveB": 8,
+          "aboveBestFixed": 5,
+          "bestFixed": 80,
+          "bestPerFamily": null,
+          "bestPerGraph": null
+        },
+        "exact": {
+          "assigned": 100,
+          "matched": 100,
+          "unmatched": 0,
+          "patterns": {
+            "100": 0,
+            "101": 1,
+            "110": 20,
+            "111": 58,
+            "000": 14,
+            "001": 4,
+            "010": 3,
+            "011": 0
+          },
+          "wins": {
+            "B": 79,
+            "I": 81,
+            "C": 63
+          },
+          "any": 86,
+          "all": 58,
+          "none": 14,
+          "aboveB": 7,
+          "aboveBestFixed": 5,
+          "bestFixed": 81,
+          "bestPerFamily": null,
+          "bestPerGraph": null
+        },
+        "acceptable": {
+          "assigned": 100,
+          "matched": 100,
+          "unmatched": 0,
+          "patterns": {
+            "100": 0,
+            "101": 0,
+            "110": 19,
+            "111": 62,
+            "000": 12,
+            "001": 4,
+            "010": 3,
+            "011": 0
+          },
+          "wins": {
+            "B": 81,
+            "I": 84,
+            "C": 66
+          },
+          "any": 88,
+          "all": 62,
+          "none": 12,
+          "aboveB": 7,
+          "aboveBestFixed": 4,
+          "bestFixed": 84,
+          "bestPerFamily": null,
+          "bestPerGraph": null
+        },
+        "unasked": {
+          "assigned": 100,
+          "matched": 100,
+          "unmatched": 0,
+          "patterns": {
+            "100": 0,
+            "101": 3,
+            "110": 2,
+            "111": 6,
+            "000": 71,
+            "001": 18,
+            "010": 0,
+            "011": 0
+          },
+          "wins": {
+            "B": 11,
+            "I": 8,
+            "C": 27
+          },
+          "any": 29,
+          "all": 6,
+          "none": 71,
+          "aboveB": 18,
+          "aboveBestFixed": 2,
+          "bestFixed": 27,
+          "bestPerFamily": null,
+          "bestPerGraph": null
+        },
+        "lost": {
+          "assigned": 100,
+          "matched": 100,
+          "unmatched": 0,
+          "patterns": {
+            "100": 0,
+            "101": 0,
+            "110": 0,
+            "111": 0,
+            "000": 100,
+            "001": 0,
+            "010": 0,
+            "011": 0
+          },
+          "wins": {
+            "B": 0,
+            "I": 0,
+            "C": 0
+          },
+          "any": 0,
+          "all": 0,
+          "none": 100,
+          "aboveB": 0,
+          "aboveBestFixed": 0,
+          "bestFixed": 0,
+          "bestPerFamily": null,
+          "bestPerGraph": null
+        }
+      }
+    },
+    "edits/1": {
+      "assigned": 70,
+      "totals": {
+        "B": {
+          "observed": 70,
+          "execution": 54,
+          "exact": 55,
+          "acceptable": 57,
+          "unasked": 5,
+          "lost": 0
+        },
+        "I": {
+          "observed": 70,
+          "execution": 56,
+          "exact": 56,
+          "acceptable": 59,
+          "unasked": 3,
+          "lost": 0
+        },
+        "C": {
+          "observed": 70,
+          "execution": 40,
+          "exact": 45,
+          "acceptable": 48,
+          "unasked": 15,
+          "lost": 0
+        }
+      },
+      "paired": {
+        "BI": {
+          "paired": 70,
+          "unpaired": 0,
+          "outcome": {
+            "execution": {
+              "both": 54,
+              "leftOnly": 0,
+              "rightOnly": 2,
+              "neither": 14
+            },
+            "exact": {
+              "both": 54,
+              "leftOnly": 1,
+              "rightOnly": 2,
+              "neither": 13
+            },
+            "acceptable": {
+              "both": 57,
+              "leftOnly": 0,
+              "rightOnly": 2,
+              "neither": 11
+            },
+            "unasked": {
+              "both": 3,
+              "leftOnly": 2,
+              "rightOnly": 0,
+              "neither": 65
+            },
+            "lost": {
+              "both": 0,
+              "leftOnly": 0,
+              "rightOnly": 0,
+              "neither": 70
+            }
+          }
+        },
+        "BC": {
+          "paired": 70,
+          "unpaired": 0,
+          "outcome": {
+            "execution": {
+              "both": 37,
+              "leftOnly": 17,
+              "rightOnly": 3,
+              "neither": 13
+            },
+            "exact": {
+              "both": 42,
+              "leftOnly": 13,
+              "rightOnly": 3,
+              "neither": 12
+            },
+            "acceptable": {
+              "both": 45,
+              "leftOnly": 12,
+              "rightOnly": 3,
+              "neither": 10
+            },
+            "unasked": {
+              "both": 4,
+              "leftOnly": 1,
+              "rightOnly": 11,
+              "neither": 54
+            },
+            "lost": {
+              "both": 0,
+              "leftOnly": 0,
+              "rightOnly": 0,
+              "neither": 70
+            }
+          }
+        },
+        "IC": {
+          "paired": 70,
+          "unpaired": 0,
+          "outcome": {
+            "execution": {
+              "both": 37,
+              "leftOnly": 19,
+              "rightOnly": 3,
+              "neither": 11
+            },
+            "exact": {
+              "both": 41,
+              "leftOnly": 15,
+              "rightOnly": 4,
+              "neither": 10
+            },
+            "acceptable": {
+              "both": 45,
+              "leftOnly": 14,
+              "rightOnly": 3,
+              "neither": 8
+            },
+            "unasked": {
+              "both": 2,
+              "leftOnly": 1,
+              "rightOnly": 13,
+              "neither": 54
+            },
+            "lost": {
+              "both": 0,
+              "leftOnly": 0,
+              "rightOnly": 0,
+              "neither": 70
+            }
+          }
+        }
+      },
+      "hindsight": {
+        "execution": {
+          "assigned": 70,
+          "matched": 70,
+          "unmatched": 0,
+          "patterns": {
+            "100": 0,
+            "101": 0,
+            "110": 17,
+            "111": 37,
+            "000": 11,
+            "001": 3,
+            "010": 2,
+            "011": 0
+          },
+          "wins": {
+            "B": 54,
+            "I": 56,
+            "C": 40
+          },
+          "any": 59,
+          "all": 37,
+          "none": 11,
+          "aboveB": 5,
+          "aboveBestFixed": 3,
+          "bestFixed": 56,
+          "bestPerFamily": null,
+          "bestPerGraph": null
+        },
+        "exact": {
+          "assigned": 70,
+          "matched": 70,
+          "unmatched": 0,
+          "patterns": {
+            "100": 0,
+            "101": 1,
+            "110": 13,
+            "111": 41,
+            "000": 10,
+            "001": 3,
+            "010": 2,
+            "011": 0
+          },
+          "wins": {
+            "B": 55,
+            "I": 56,
+            "C": 45
+          },
+          "any": 60,
+          "all": 41,
+          "none": 10,
+          "aboveB": 5,
+          "aboveBestFixed": 4,
+          "bestFixed": 56,
+          "bestPerFamily": null,
+          "bestPerGraph": null
+        },
+        "acceptable": {
+          "assigned": 70,
+          "matched": 70,
+          "unmatched": 0,
+          "patterns": {
+            "100": 0,
+            "101": 0,
+            "110": 12,
+            "111": 45,
+            "000": 8,
+            "001": 3,
+            "010": 2,
+            "011": 0
+          },
+          "wins": {
+            "B": 57,
+            "I": 59,
+            "C": 48
+          },
+          "any": 62,
+          "all": 45,
+          "none": 8,
+          "aboveB": 5,
+          "aboveBestFixed": 3,
+          "bestFixed": 59,
+          "bestPerFamily": null,
+          "bestPerGraph": null
+        },
+        "unasked": {
+          "assigned": 70,
+          "matched": 70,
+          "unmatched": 0,
+          "patterns": {
+            "100": 0,
+            "101": 2,
+            "110": 1,
+            "111": 2,
+            "000": 54,
+            "001": 11,
+            "010": 0,
+            "011": 0
+          },
+          "wins": {
+            "B": 5,
+            "I": 3,
+            "C": 15
+          },
+          "any": 16,
+          "all": 2,
+          "none": 54,
+          "aboveB": 11,
+          "aboveBestFixed": 1,
+          "bestFixed": 15,
+          "bestPerFamily": null,
+          "bestPerGraph": null
+        },
+        "lost": {
+          "assigned": 70,
+          "matched": 70,
+          "unmatched": 0,
+          "patterns": {
+            "100": 0,
+            "101": 0,
+            "110": 0,
+            "111": 0,
+            "000": 70,
+            "001": 0,
+            "010": 0,
+            "011": 0
+          },
+          "wins": {
+            "B": 0,
+            "I": 0,
+            "C": 0
+          },
+          "any": 0,
+          "all": 0,
+          "none": 70,
+          "aboveB": 0,
+          "aboveBestFixed": 0,
+          "bestFixed": 0,
+          "bestPerFamily": null,
+          "bestPerGraph": null
+        }
+      }
+    },
+    "remark": {
+      "assigned": 30,
+      "totals": {
+        "B": {
+          "observed": 30,
+          "execution": 23,
+          "exact": 24,
+          "acceptable": 24,
+          "unasked": 6,
+          "lost": 0
+        },
+        "I": {
+          "observed": 30,
+          "execution": 24,
+          "exact": 25,
+          "acceptable": 25,
+          "unasked": 5,
+          "lost": 0
+        },
+        "C": {
+          "observed": 30,
+          "execution": 16,
+          "exact": 18,
+          "acceptable": 18,
+          "unasked": 12,
+          "lost": 0
+        }
+      },
+      "paired": {
+        "BI": {
+          "paired": 30,
+          "unpaired": 0,
+          "outcome": {
+            "execution": {
+              "both": 23,
+              "leftOnly": 0,
+              "rightOnly": 1,
+              "neither": 6
+            },
+            "exact": {
+              "both": 24,
+              "leftOnly": 0,
+              "rightOnly": 1,
+              "neither": 5
+            },
+            "acceptable": {
+              "both": 24,
+              "leftOnly": 0,
+              "rightOnly": 1,
+              "neither": 5
+            },
+            "unasked": {
+              "both": 5,
+              "leftOnly": 1,
+              "rightOnly": 0,
+              "neither": 24
+            },
+            "lost": {
+              "both": 0,
+              "leftOnly": 0,
+              "rightOnly": 0,
+              "neither": 30
+            }
+          }
+        },
+        "BC": {
+          "paired": 30,
+          "unpaired": 0,
+          "outcome": {
+            "execution": {
+              "both": 14,
+              "leftOnly": 9,
+              "rightOnly": 2,
+              "neither": 5
+            },
+            "exact": {
+              "both": 17,
+              "leftOnly": 7,
+              "rightOnly": 1,
+              "neither": 5
+            },
+            "acceptable": {
+              "both": 17,
+              "leftOnly": 7,
+              "rightOnly": 1,
+              "neither": 5
+            },
+            "unasked": {
+              "both": 5,
+              "leftOnly": 1,
+              "rightOnly": 7,
+              "neither": 17
+            },
+            "lost": {
+              "both": 0,
+              "leftOnly": 0,
+              "rightOnly": 0,
+              "neither": 30
+            }
+          }
+        },
+        "IC": {
+          "paired": 30,
+          "unpaired": 0,
+          "outcome": {
+            "execution": {
+              "both": 14,
+              "leftOnly": 10,
+              "rightOnly": 2,
+              "neither": 4
+            },
+            "exact": {
+              "both": 17,
+              "leftOnly": 8,
+              "rightOnly": 1,
+              "neither": 4
+            },
+            "acceptable": {
+              "both": 17,
+              "leftOnly": 8,
+              "rightOnly": 1,
+              "neither": 4
+            },
+            "unasked": {
+              "both": 4,
+              "leftOnly": 1,
+              "rightOnly": 8,
+              "neither": 17
+            },
+            "lost": {
+              "both": 0,
+              "leftOnly": 0,
+              "rightOnly": 0,
+              "neither": 30
+            }
+          }
+        }
+      },
+      "hindsight": {
+        "execution": {
+          "assigned": 30,
+          "matched": 30,
+          "unmatched": 0,
+          "patterns": {
+            "100": 0,
+            "101": 0,
+            "110": 9,
+            "111": 14,
+            "000": 4,
+            "001": 2,
+            "010": 1,
+            "011": 0
+          },
+          "wins": {
+            "B": 23,
+            "I": 24,
+            "C": 16
+          },
+          "any": 26,
+          "all": 14,
+          "none": 4,
+          "aboveB": 3,
+          "aboveBestFixed": 2,
+          "bestFixed": 24,
+          "bestPerFamily": null,
+          "bestPerGraph": null
+        },
+        "exact": {
+          "assigned": 30,
+          "matched": 30,
+          "unmatched": 0,
+          "patterns": {
+            "100": 0,
+            "101": 0,
+            "110": 7,
+            "111": 17,
+            "000": 4,
+            "001": 1,
+            "010": 1,
+            "011": 0
+          },
+          "wins": {
+            "B": 24,
+            "I": 25,
+            "C": 18
+          },
+          "any": 26,
+          "all": 17,
+          "none": 4,
+          "aboveB": 2,
+          "aboveBestFixed": 1,
+          "bestFixed": 25,
+          "bestPerFamily": null,
+          "bestPerGraph": null
+        },
+        "acceptable": {
+          "assigned": 30,
+          "matched": 30,
+          "unmatched": 0,
+          "patterns": {
+            "100": 0,
+            "101": 0,
+            "110": 7,
+            "111": 17,
+            "000": 4,
+            "001": 1,
+            "010": 1,
+            "011": 0
+          },
+          "wins": {
+            "B": 24,
+            "I": 25,
+            "C": 18
+          },
+          "any": 26,
+          "all": 17,
+          "none": 4,
+          "aboveB": 2,
+          "aboveBestFixed": 1,
+          "bestFixed": 25,
+          "bestPerFamily": null,
+          "bestPerGraph": null
+        },
+        "unasked": {
+          "assigned": 30,
+          "matched": 30,
+          "unmatched": 0,
+          "patterns": {
+            "100": 0,
+            "101": 1,
+            "110": 1,
+            "111": 4,
+            "000": 17,
+            "001": 7,
+            "010": 0,
+            "011": 0
+          },
+          "wins": {
+            "B": 6,
+            "I": 5,
+            "C": 12
+          },
+          "any": 13,
+          "all": 4,
+          "none": 17,
+          "aboveB": 7,
+          "aboveBestFixed": 1,
+          "bestFixed": 12,
+          "bestPerFamily": null,
+          "bestPerGraph": null
+        },
+        "lost": {
+          "assigned": 30,
+          "matched": 30,
+          "unmatched": 0,
+          "patterns": {
+            "100": 0,
+            "101": 0,
+            "110": 0,
+            "111": 0,
+            "000": 30,
+            "001": 0,
+            "010": 0,
+            "011": 0
+          },
+          "wins": {
+            "B": 0,
+            "I": 0,
+            "C": 0
+          },
+          "any": 0,
+          "all": 0,
+          "none": 30,
+          "aboveB": 0,
+          "aboveBestFixed": 0,
+          "bestFixed": 0,
+          "bestPerFamily": null,
+          "bestPerGraph": null
+        }
+      }
+    },
+    "edits/0": {
+      "assigned": 30,
+      "totals": {
+        "B": {
+          "observed": 30,
+          "execution": 23,
+          "exact": 24,
+          "acceptable": 24,
+          "unasked": 6,
+          "lost": 0
+        },
+        "I": {
+          "observed": 30,
+          "execution": 24,
+          "exact": 25,
+          "acceptable": 25,
+          "unasked": 5,
+          "lost": 0
+        },
+        "C": {
+          "observed": 30,
+          "execution": 16,
+          "exact": 18,
+          "acceptable": 18,
+          "unasked": 12,
+          "lost": 0
+        }
+      },
+      "paired": {
+        "BI": {
+          "paired": 30,
+          "unpaired": 0,
+          "outcome": {
+            "execution": {
+              "both": 23,
+              "leftOnly": 0,
+              "rightOnly": 1,
+              "neither": 6
+            },
+            "exact": {
+              "both": 24,
+              "leftOnly": 0,
+              "rightOnly": 1,
+              "neither": 5
+            },
+            "acceptable": {
+              "both": 24,
+              "leftOnly": 0,
+              "rightOnly": 1,
+              "neither": 5
+            },
+            "unasked": {
+              "both": 5,
+              "leftOnly": 1,
+              "rightOnly": 0,
+              "neither": 24
+            },
+            "lost": {
+              "both": 0,
+              "leftOnly": 0,
+              "rightOnly": 0,
+              "neither": 30
+            }
+          }
+        },
+        "BC": {
+          "paired": 30,
+          "unpaired": 0,
+          "outcome": {
+            "execution": {
+              "both": 14,
+              "leftOnly": 9,
+              "rightOnly": 2,
+              "neither": 5
+            },
+            "exact": {
+              "both": 17,
+              "leftOnly": 7,
+              "rightOnly": 1,
+              "neither": 5
+            },
+            "acceptable": {
+              "both": 17,
+              "leftOnly": 7,
+              "rightOnly": 1,
+              "neither": 5
+            },
+            "unasked": {
+              "both": 5,
+              "leftOnly": 1,
+              "rightOnly": 7,
+              "neither": 17
+            },
+            "lost": {
+              "both": 0,
+              "leftOnly": 0,
+              "rightOnly": 0,
+              "neither": 30
+            }
+          }
+        },
+        "IC": {
+          "paired": 30,
+          "unpaired": 0,
+          "outcome": {
+            "execution": {
+              "both": 14,
+              "leftOnly": 10,
+              "rightOnly": 2,
+              "neither": 4
+            },
+            "exact": {
+              "both": 17,
+              "leftOnly": 8,
+              "rightOnly": 1,
+              "neither": 4
+            },
+            "acceptable": {
+              "both": 17,
+              "leftOnly": 8,
+              "rightOnly": 1,
+              "neither": 4
+            },
+            "unasked": {
+              "both": 4,
+              "leftOnly": 1,
+              "rightOnly": 8,
+              "neither": 17
+            },
+            "lost": {
+              "both": 0,
+              "leftOnly": 0,
+              "rightOnly": 0,
+              "neither": 30
+            }
+          }
+        }
+      },
+      "hindsight": {
+        "execution": {
+          "assigned": 30,
+          "matched": 30,
+          "unmatched": 0,
+          "patterns": {
+            "100": 0,
+            "101": 0,
+            "110": 9,
+            "111": 14,
+            "000": 4,
+            "001": 2,
+            "010": 1,
+            "011": 0
+          },
+          "wins": {
+            "B": 23,
+            "I": 24,
+            "C": 16
+          },
+          "any": 26,
+          "all": 14,
+          "none": 4,
+          "aboveB": 3,
+          "aboveBestFixed": 2,
+          "bestFixed": 24,
+          "bestPerFamily": null,
+          "bestPerGraph": null
+        },
+        "exact": {
+          "assigned": 30,
+          "matched": 30,
+          "unmatched": 0,
+          "patterns": {
+            "100": 0,
+            "101": 0,
+            "110": 7,
+            "111": 17,
+            "000": 4,
+            "001": 1,
+            "010": 1,
+            "011": 0
+          },
+          "wins": {
+            "B": 24,
+            "I": 25,
+            "C": 18
+          },
+          "any": 26,
+          "all": 17,
+          "none": 4,
+          "aboveB": 2,
+          "aboveBestFixed": 1,
+          "bestFixed": 25,
+          "bestPerFamily": null,
+          "bestPerGraph": null
+        },
+        "acceptable": {
+          "assigned": 30,
+          "matched": 30,
+          "unmatched": 0,
+          "patterns": {
+            "100": 0,
+            "101": 0,
+            "110": 7,
+            "111": 17,
+            "000": 4,
+            "001": 1,
+            "010": 1,
+            "011": 0
+          },
+          "wins": {
+            "B": 24,
+            "I": 25,
+            "C": 18
+          },
+          "any": 26,
+          "all": 17,
+          "none": 4,
+          "aboveB": 2,
+          "aboveBestFixed": 1,
+          "bestFixed": 25,
+          "bestPerFamily": null,
+          "bestPerGraph": null
+        },
+        "unasked": {
+          "assigned": 30,
+          "matched": 30,
+          "unmatched": 0,
+          "patterns": {
+            "100": 0,
+            "101": 1,
+            "110": 1,
+            "111": 4,
+            "000": 17,
+            "001": 7,
+            "010": 0,
+            "011": 0
+          },
+          "wins": {
+            "B": 6,
+            "I": 5,
+            "C": 12
+          },
+          "any": 13,
+          "all": 4,
+          "none": 17,
+          "aboveB": 7,
+          "aboveBestFixed": 1,
+          "bestFixed": 12,
+          "bestPerFamily": null,
+          "bestPerGraph": null
+        },
+        "lost": {
+          "assigned": 30,
+          "matched": 30,
+          "unmatched": 0,
+          "patterns": {
+            "100": 0,
+            "101": 0,
+            "110": 0,
+            "111": 0,
+            "000": 30,
+            "001": 0,
+            "010": 0,
+            "011": 0
+          },
+          "wins": {
+            "B": 0,
+            "I": 0,
+            "C": 0
+          },
+          "any": 0,
+          "all": 0,
+          "none": 30,
+          "aboveB": 0,
+          "aboveBestFixed": 0,
+          "bestFixed": 0,
+          "bestPerFamily": null,
+          "bestPerGraph": null
+        }
+      }
+    }
+  },
+  "records": {
+    "n": 300,
+    "raw": "e1516e09cd2a6a855026d254e9e01b6af20d9ff90af7530ecc48a55d3b83d75d",
+    "compressed": "6679cab3856ced50e3a97573ee9778b5ec73be681d874ff1c047aa1cd4ae3908"
+  },
+  "markdown": "6d0ef51f645f98b30dc86860fc6c311ed5cecd69966660fb79e73e8130755c8f"
+}
