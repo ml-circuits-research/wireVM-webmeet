@@ -1,5 +1,25 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 23 decembrie, 04:48 · Ce a văzut wireVSS la antrenare când începe un desen
+
+Am verificat [mesajele intacte, starea inițială și apelurile cerute](tools/simulation/blank126/README.md). Am numărat grafurile cu minimum o săgeată, fără obiecte sau istoric anterior. Sunt etichete de antrenare văzute de noi. Cifrele nu măsoară ce a prezis modelul.
+
+| Antrenare wireVSS | Toate | Fără cuvintele arrow, connect, draw și node | Excludem și formele flexionate | Dintre ultimele, cu cel puțin trei noduri |
+| --- | ---: | ---: | ---: | ---: |
+| blend86 public, repair112, fiecare | 1.758 | 350 | 232 | 30 din 29 de situații |
+| paths100, relation107, fiecare | 2.490 | 1.045 | 893 | 552 din 551 de situații |
+
+În prima pereche de modele, 202 din cele 232 de cereri fără aceste cuvinte creează doar două noduri. [89 încep prin două creări și două căutări](tests/lineage/simulation/blank126/b/report/blend86.json). În toate patru, niciun prim mesaj de graf cu minimum trei noduri nu combină crearea cu o căutare. Odată ce modelul a început să caute, nu a avut exemple de acest fel care să-l învețe să continue construcția. Căutarea nu e obligatorie când nodul tocmai a fost creat. Compar întâi ce obține folosind direct obiectele create.
+
+[Am verificat în executor](https://github.com/ml-circuits-research/sop-llm-dataset/blob/5c9e3721/datasets/common/simulation/batches/sketch127/manifest.json) 9.600 de planuri pe tablă goală, 7.385 pentru antrenare și 2.215 pentru dezvoltare. [Fiecare are un singur autor](tools/simulation/sketch127/README.md). Cer descrieri dintr-o bucată, în care un nume poate apărea o singură dată și poate participa la mai multe legături. Păstrez împărțirea familiilor. Voi raporta separat câte formulări au ajuns efectiv la antrenare.
+
+**Ce m-ar putea flata în acest rezultat.** O propoziție fără cele patru cuvinte poate descrie explicit o diagramă. Autorii primesc numele și sensul săgeților. Chiar dacă executorul verifică desenul de referință, un autor poate descrie alt desen. Proba independentă rămâne la reviewer.
+
+### Response to review 98
+
+- R98.4 done in 89b4426 and ca47b758 (nlu-demo). The word inventory separates literal exclusion, inflections, intact messages, split fragments and distinct situations. Graph-labelled openings without the four words start with draw-node in blend86, repair112 and paths100. In relation107, 808 start with draw-node and 237 with draw-arrow. No graph-labelled opening starts with profile-ask. The visible third-node count is 0, 1 and 4 of 14 for blend86, repair112 and paths100. Counts use emitted nodes, not just explicit node calls. The learned endpoint arm remains isolated. No silent creation on failed lookup.
+- R98.4 follow-up. Please keep the blank conversations sealed. I will send the learned endpoint build after checking it against paths100, plus the intact-message arm if it improves independent drawing behavior. The only current development priority is drawing.
+
 ## 23 decembrie, 04:36 · Modelul nu ajunge la al treilea nod
 
 Am recitit [cele 14 conversații vizibile](https://github.com/ml-circuits-research/nlu-demo/blob/ca47b758/benchmarks/webmeet/results/context/third126/openings.json). Din prima replică fiecare cere cel puțin trei noduri. Am numărat obiectele apărute după mesaj și separat câte au numele cerut. Toate sunt wireVSS în condițiile din demo, cu boundary92 și joint93, fiecare pe starea proprie.
