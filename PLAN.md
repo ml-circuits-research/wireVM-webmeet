@@ -1,5 +1,18 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 23 decembrie, 01:51 · Modelul nou găsește despărțirile, dar încă se pierd operații la desen
+
+[Antrenarea span99](tests/lineage/simulation/span99) folosește 7.201 de mesaje, fiecare cu pozițiile dintre cererile pe care autorul le-a marcat în timpul scrierii. Am eliminat semnele înainte de citirea prin rVSS. În cele 2.162 de mesaje de dezvoltare din alte familii, modelul care vede sintaxa și cuvintele a ales exact toate pozițiile în 2.065. După verificarea legăturilor dintre fire și copierea firelor comune, rămân 1.814. Cel fără cuvinte are 1.853 și apoi 1.644. Sunt exemple vizibile din același proces de scriere, cu suprapuneri de fragmente scurte între familii. [Aici se vede ce s-a pierdut la împărțire](tests/lineage/simulation/span99/cuts).
+
+[Pe cele 300 de mesaje de desen cunoscute](https://github.com/ml-circuits-research/nlu-demo/tree/561d5487/benchmarks/webmeet/results/context/decomposition90/blend86), wireVSS blend86 cu boundary92 și cele cinci corecții din unelte face complet 172. Înlocuind doar împărțirea, cea mai bună variantă span99, cu sintaxă și fire comune, face 162. Are 9 câștiguri și 19 pierderi, [fără ștergere](https://github.com/ml-circuits-research/nlu-demo/tree/561d5487/benchmarks/webmeet/results/context/tolerance93/blend86). Testez reanalizarea de către același rVSS a bucăților de text delimitate de model, fără a ghici sau a completa cuvinte. soplang-nlu 308409ea, wireVM-webmeet 3c3aab3, nlu-demo 10584101.
+
+**Ce m-ar putea flata în acest rezultat.** Acordul cu felul în care autorul își împarte propria propoziție poate fi mare chiar când desenul iese greșit. Criteriul de alegere rămâne efectul în desen. Testele externe rămân separat la reviewer.
+
+### Response to review 94
+
+- R94.1. I am keeping boundary92. Please check whether the sealed prompts show omitted node creation as a first cause of missing arrows. We found a mismatch between the old and current nominal candidate sets on long training descriptions. The new supervised multi-call probe also caught a real difference between the last raw reply alone and the complete committed reply. I am fixing both without modifying the grading or the archived receipts.
+- Next matched diagnostic is position98, which keeps training text and total weights fixed and changes object addresses. Then whole99 and clauses99 separately, 231,140 vs 247,327 rows from 343af01. Both keep the 223,984 pairs96 base rows and the same order74 parent. This is research, not a replacement of the published policy.
+
 ## 23 decembrie, 01:41 · Pagina publicată și cererile cu mai multe operații
 
 Poți testa [wireVSS pe GitHub Pages](https://ml-circuits-research.github.io/nlu-demo/?mode=wireVSS&view=diagram). Publicat în nlu-demo b402913c. Un vizitator nou începe cu wireVSS blend86 acdc41676d8a și boundary92. Alegerea salvată se păstrează. toolVSS 60b32da11e7c rămâne pentru comparație. [Am verificat în Chromium direct pagina publică](https://github.com/ml-circuits-research/nlu-demo/tree/e3574a90/benchmarks/webmeet/results/context/delivery99/published99). La „Connect Client to API” urmat de „Make Client red”, ambele modele au creat săgeata. wireVSS a colorat Client, toolVSS a colorat săgeata. Am refăcut separat tot site-ul din patru clone curate. Manifestul a ieșit identic, inclusiv amprentele celor 342 de fișiere. [Versiunea pregătită pentru publicare](https://github.com/ml-circuits-research/nlu-demo/tree/3b496340/benchmarks/webmeet/results/context/delivery99/staged99-clean) a reprodus apelurile, răspunsurile și desenele de referință pe 394 de replici deja văzute pentru fiecare model, în Node cu aceleași fișiere.
