@@ -1,0 +1,493 @@
+{
+  "version": 1,
+  "author": "Codex",
+  "developmentOnly": true,
+  "manualLabels": "0f66a2b2515dd255aacbcc396a03f06a15957a60316987c0222a2a698d6a49a8",
+  "plans": {
+    "paths100": {
+      "plans": "212b88d1012509f3e8352ce867e77c696e9e28dfa823d36b5b9454222d8501da",
+      "assignments": "3ed397deb74e815b009222711dcb6030813b790d6639639e6c2d7ad3c899e2f7",
+      "brief": "359aa936f509af028265e1a95616b7670588ba8c2ddce86a987db9bc5847b659",
+      "writers": "15e55162d0e28b2a4bca9c053c5772d61765d20f55303920b466ae523b9fbacd"
+    },
+    "rectangle108": {
+      "plans": "7139460d2797632be9cecc6a38806f171736a1923006d170587990ccb2e56267",
+      "assignments": "528304778ac4815682f36c11b26ef9e8ccaca31026d9272a996b524808d2e57f",
+      "brief": "1fd9ce6b33e08878f9065b62fb5bdc57d3e522a26c81646bc20db07ec8f61938",
+      "writers": "0f86948d747429b5de2a2f6f53910b3716ff8d351254c9f5842444ca7fea2aca"
+    },
+    "contrasts96": {
+      "plans": "9c657338fbcfd5b2156d1183d2357c3568c4809100fc52d05fba6c41a60a612e",
+      "assignments": "7853af719c8a996e47bad643ff144d0618cd61d69ca8183bc93254e674d8d796",
+      "brief": "364d2006e697ef25afa7ad5bbe115d668721e88ade57e02a0ea104d5688a6007"
+    }
+  },
+  "packs": {
+    "paths100": "66e2559c153f4f8e6f7ae322185e23856cc76e8ec2ede88074b776245f5e45cf",
+    "rectangle108": "ccc62391fde5223277ec3db20f165a98b1a15c3708f2e12a5b778a7da8e33051",
+    "pairs96": "7d76527d93cbf3a40f8074967609eeea6a4cc4d851e392068173010652aef6ea",
+    "clauses99": "2b9ed7677915bb8fdd3644d4cd652c578744a59853af8d430ced7b6650e450dc",
+    "count104": "a62a0f2501b7844369c89bcb96fccd6aece541216c3a1876f3cf9a080778a2cc",
+    "sketch127": "d586ce490a5068bf77dce50fb659fec8860fef963e9c5b6e5020d0c8d0bce4c8"
+  },
+  "schedules": {
+    "paths100": "e259f1af85b746c7ffa40ec65c58d63a3eb83cd7e6b303625661a4cb72fbc536",
+    "repair112": "217927c4f22ba67781259da372d7c3aa8d3da9a558811240bd052d5d6e1afc08",
+    "sketch127": "c851906817202c3164a23b1f92e63ffc95b5c4407b1707ee84d62dcd2b815c57"
+  },
+  "headerRoots": {
+    "networks115": "4e0b68a152b75a0e303ea58d936671787b804edd1be2978c7506510981dd589c",
+    "order108": "6e669071cfee6e22fcba7e673cf53a852c29e21d7ceebc1c158c71a7ab91a6ee"
+  },
+  "subjects": {
+    "networks115": {
+      "assigned": 499,
+      "present": 497,
+      "drawings": 499,
+      "families": 69,
+      "primary": {
+        "before": 9,
+        "dropped": 0,
+        "reported": 2,
+        "opinion": 60,
+        "hypothetical": 0,
+        "negative": 4,
+        "currentDrawing": 149,
+        "domainObservation": 218,
+        "domainPast": 55,
+        "otherProjectOrAssociation": 0,
+        "unclear": 0,
+        "missing": 2
+      },
+      "uncertain": {
+        "before": 4,
+        "currentDrawing": 21,
+        "domainObservation": 13,
+        "domainPast": 3,
+        "negative": 2,
+        "opinion": 7,
+        "reported": 1
+      },
+      "certainPrimary": {
+        "before": 5,
+        "currentDrawing": 128,
+        "domainObservation": 205,
+        "domainPast": 52,
+        "missing": 2,
+        "negative": 2,
+        "opinion": 53,
+        "reported": 1
+      },
+      "secondary": {
+        "before": 3,
+        "opinion": 1
+      },
+      "byIdea": {
+        "a deadline": {
+          "before": 1,
+          "currentDrawing": 20,
+          "domainObservation": 27,
+          "domainPast": 7,
+          "opinion": 4
+        },
+        "a handover": {
+          "currentDrawing": 21,
+          "domainObservation": 27,
+          "domainPast": 7,
+          "missing": 1,
+          "negative": 2,
+          "opinion": 7
+        },
+        "a past mix-up": {
+          "before": 4,
+          "currentDrawing": 16,
+          "domainObservation": 16,
+          "domainPast": 18,
+          "opinion": 17
+        },
+        "a personal observation": {
+          "currentDrawing": 18,
+          "domainObservation": 23,
+          "domainPast": 9,
+          "missing": 1,
+          "opinion": 7,
+          "reported": 1
+        },
+        "a practical constraint": {
+          "currentDrawing": 13,
+          "domainObservation": 30,
+          "domainPast": 3,
+          "opinion": 9
+        },
+        "a question raised by a colleague": {
+          "currentDrawing": 19,
+          "domainObservation": 36,
+          "domainPast": 4,
+          "negative": 1,
+          "opinion": 5
+        },
+        "a revised draft": {
+          "before": 4,
+          "currentDrawing": 28,
+          "domainObservation": 24,
+          "domainPast": 3,
+          "opinion": 7
+        },
+        "the intended audience": {
+          "currentDrawing": 14,
+          "domainObservation": 35,
+          "domainPast": 4,
+          "negative": 1,
+          "opinion": 4,
+          "reported": 1
+        }
+      },
+      "byTopic": {
+        "drawn": {
+          "before": 1,
+          "currentDrawing": 127,
+          "domainObservation": 55,
+          "domainPast": 5,
+          "missing": 1,
+          "negative": 3,
+          "opinion": 57,
+          "reported": 2
+        },
+        "separate": {
+          "before": 8,
+          "currentDrawing": 22,
+          "domainObservation": 163,
+          "domainPast": 50,
+          "missing": 1,
+          "negative": 1,
+          "opinion": 3
+        }
+      },
+      "subjects": {
+        "two given labels": 499
+      },
+      "writers": {
+        "claude-haiku-5-5": 176,
+        "claude-opus-5-5": 167,
+        "claude-sonnet-5-5": 156
+      },
+      "nodes": {
+        "2": 65,
+        "3": 61,
+        "4": 76,
+        "5": 75,
+        "6": 65,
+        "7": 81,
+        "8": 76
+      }
+    },
+    "order108": {
+      "assigned": 112,
+      "present": 112,
+      "drawings": 112,
+      "families": 58,
+      "primary": {
+        "before": 72,
+        "dropped": 11,
+        "reported": 11,
+        "opinion": 4,
+        "hypothetical": 0,
+        "negative": 0,
+        "currentDrawing": 0,
+        "domainObservation": 0,
+        "domainPast": 0,
+        "otherProjectOrAssociation": 14,
+        "unclear": 0,
+        "missing": 0
+      },
+      "uncertain": {
+        "before": 1,
+        "dropped": 2,
+        "opinion": 1,
+        "reported": 9
+      },
+      "certainPrimary": {
+        "before": 71,
+        "dropped": 9,
+        "opinion": 3,
+        "otherProjectOrAssociation": 14,
+        "reported": 2
+      },
+      "secondary": {
+        "before": 5,
+        "opinion": 1,
+        "otherProjectOrAssociation": 1,
+        "reported": 1
+      },
+      "byIdea": {
+        "a colleague’s earlier experiment": {
+          "before": 8,
+          "dropped": 2
+        },
+        "a comparison with a separate drawing": {
+          "before": 4,
+          "opinion": 2,
+          "otherProjectOrAssociation": 6
+        },
+        "a design choice previously discussed": {
+          "before": 2,
+          "dropped": 1,
+          "opinion": 1,
+          "reported": 7
+        },
+        "a detail noticed in an earlier screenshot": {
+          "before": 11
+        },
+        "a historical detail in a project note": {
+          "before": 5,
+          "reported": 2
+        },
+        "a memory of a previous draft": {
+          "before": 12
+        },
+        "a passing observation about an unused idea": {
+          "before": 2,
+          "dropped": 7
+        },
+        "a past mistake remembered in passing": {
+          "before": 9,
+          "dropped": 1
+        },
+        "a personal association with this detail": {
+          "before": 2,
+          "otherProjectOrAssociation": 2
+        },
+        "a recollection of a printed version": {
+          "before": 14
+        },
+        "an anecdote about the team": {
+          "before": 2,
+          "reported": 2
+        },
+        "an observation from a different project": {
+          "before": 1,
+          "opinion": 1,
+          "otherProjectOrAssociation": 6
+        }
+      },
+      "byTopic": {
+        "arrow": {
+          "before": 9,
+          "dropped": 1,
+          "opinion": 1,
+          "otherProjectOrAssociation": 1,
+          "reported": 1
+        },
+        "background": {
+          "before": 14,
+          "dropped": 1,
+          "otherProjectOrAssociation": 2,
+          "reported": 1
+        },
+        "colour": {
+          "before": 5,
+          "dropped": 1,
+          "otherProjectOrAssociation": 3,
+          "reported": 1
+        },
+        "grow": {
+          "before": 8,
+          "dropped": 3,
+          "otherProjectOrAssociation": 2,
+          "reported": 2
+        },
+        "rename": {
+          "before": 9,
+          "opinion": 1,
+          "otherProjectOrAssociation": 2,
+          "reported": 4
+        },
+        "shape": {
+          "before": 10,
+          "dropped": 4,
+          "otherProjectOrAssociation": 2
+        },
+        "shrink": {
+          "before": 7,
+          "dropped": 1,
+          "reported": 2
+        },
+        "size": {
+          "before": 10,
+          "opinion": 2,
+          "otherProjectOrAssociation": 2
+        }
+      },
+      "subjects": {
+        "colour": 14,
+        "left": 13,
+        "name": 33,
+        "pronoun": 3,
+        "right": 17,
+        "selection": 6,
+        "shape": 12,
+        "size": 14
+      },
+      "writers": {
+        "claude-haiku-5-5": 41,
+        "claude-opus-5-5": 41,
+        "claude-sonnet-5-5": 30
+      },
+      "nodes": {
+        "3": 17,
+        "4": 30,
+        "5": 8,
+        "6": 28,
+        "7": 29
+      }
+    }
+  },
+  "assignmentOnly": {
+    "paths100": {
+      "assigned": 2000,
+      "assignedTopics": {
+        "drawn": 1000,
+        "separate": 1000
+      },
+      "acceptedDistinctPlans": 1481,
+      "accepted": {
+        "whole": {
+          "physicalRows": 1481,
+          "firstOccurrences": 1481,
+          "idea": {
+            "a deadline": 197,
+            "a handover": 164,
+            "a past mix-up": 189,
+            "a personal observation": 191,
+            "a practical constraint": 177,
+            "a question raised by a colleague": 188,
+            "a revised draft": 163,
+            "the intended audience": 212
+          },
+          "topic": {
+            "drawn": 740,
+            "separate": 741
+          },
+          "activeThemes": 230,
+          "laterDevelopmentFamily": 0
+        }
+      }
+    },
+    "rectangle108": {
+      "assigned": 480,
+      "assignedTopics": {
+        "arrow": 60,
+        "background": 60,
+        "colour": 60,
+        "grow": 60,
+        "rename": 60,
+        "shape": 60,
+        "shrink": 60,
+        "size": 60
+      },
+      "acceptedDistinctPlans": 368,
+      "accepted": {
+        "whole": {
+          "physicalRows": 368,
+          "firstOccurrences": 368,
+          "idea": {
+            "a colleague’s earlier experiment": 36,
+            "a comparison with a separate drawing": 34,
+            "a design choice previously discussed": 31,
+            "a detail noticed in an earlier screenshot": 31,
+            "a historical detail in a project note": 21,
+            "a memory of a previous draft": 41,
+            "a passing observation about an unused idea": 31,
+            "a past mistake remembered in passing": 29,
+            "a personal association with this detail": 22,
+            "a recollection of a printed version": 29,
+            "an anecdote about the team": 32,
+            "an observation from a different project": 31
+          },
+          "topic": {
+            "arrow": 47,
+            "background": 42,
+            "colour": 50,
+            "grow": 45,
+            "rename": 44,
+            "shape": 44,
+            "shrink": 50,
+            "size": 46
+          },
+          "activeThemes": 188,
+          "laterDevelopmentFamily": 0
+        }
+      }
+    },
+    "contrasts96": {
+      "assigned": 3500,
+      "assignedTopics": {
+        "arrow": 1446,
+        "background": 192,
+        "colour": 193,
+        "node": 128,
+        "rename": 770,
+        "scale": 386,
+        "shape": 192,
+        "size": 193
+      },
+      "acceptedDistinctPlans": 3493,
+      "accepted": {
+        "contrast": {
+          "physicalRows": 3493,
+          "firstOccurrences": 3493,
+          "idea": {
+            "a colleague’s earlier experiment": 296,
+            "a comparison with a separate drawing": 258,
+            "a design choice previously discussed": 313,
+            "a detail noticed in an earlier screenshot": 294,
+            "a historical detail in a project note": 285,
+            "a memory of a previous draft": 300,
+            "a passing observation about an unused idea": 279,
+            "a past mistake remembered in passing": 324,
+            "a personal association with this detail": 313,
+            "a recollection of a printed version": 258,
+            "an anecdote about the team": 292,
+            "an observation from a different project": 281
+          },
+          "topic": {
+            "arrow": 1443,
+            "background": 192,
+            "colour": 193,
+            "node": 128,
+            "rename": 767,
+            "scale": 386,
+            "shape": 191,
+            "size": 193
+          },
+          "activeThemes": 299,
+          "laterDevelopmentFamily": 805
+        }
+      }
+    }
+  },
+  "trainingSourcesPresent": {
+    "paths100": [
+      "paths100",
+      "contrasts96"
+    ],
+    "repair112": [
+      "rectangle108",
+      "contrasts96"
+    ],
+    "sketch127": [
+      "paths100",
+      "contrasts96"
+    ]
+  },
+  "familyLocks": {
+    "train": 230,
+    "development": 69,
+    "excluded": 26,
+    "bySource": {
+      "creative": 74,
+      "places": 79,
+      "work": 77
+    }
+  }
+}

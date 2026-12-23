@@ -1,0 +1,2365 @@
+{
+  "version": "negation136.v1",
+  "split": "development",
+  "files": {
+    "wireVM-webmeet/wireVMTools/common/parser.mjs": "de672c4b40ba342dc5d7bce90dc75334ee3528b3a59804f791a5ecf74c50a648",
+    "wireVM-webmeet/wireVMTools/common/wires.mjs": "4f36b8fcf5adab58333347e9ec5e88c50cb831bbd86663e805eab7cb16f32016",
+    "wireVM-webmeet/wireVMTools/common/source-order.mjs": "54e76e9942f48fd0f0ee3e01b267fafd25e84c5c45b791f965b6307a7052ee70",
+    "wireVM-webmeet/models/common/circuits.mjs": "ec6155cf801cf923dc20c3e8032320eed6c515e318d3283f01cf6c727f9f3700",
+    "wireVM-webmeet/models/common/assets/runtime.zip": "073c67869678346144c9e1ffd9c20e2dd921b75c5f49db03ff95c4bf6a8d3f90",
+    "wireVM-webmeet/models/common/assets/manifest.json": "e7439753a0ab3585b46180021f7b8104c34f76516991c893db6896c198bf2800",
+    "wireVM-webmeet/models/common/archive.mjs": "de272f042879a649bd90637f02c6dd020f92cc402f7d05cea1e918d9ebdc18d1",
+    "nlu-demo/benchmarks/webmeet/scripts/context/capacity117/offered.mjs": "9665210ecfbec76dbc49dbf02fa4d660cf82d2f994c9246abd6220bc83da3667",
+    "nlu-demo/benchmarks/webmeet/scripts/context/networks115/io.mjs": "71f604b6a3f0f9130939fb11cd26883116d412f9afe453753b28dee2f55351f9",
+    "nlu-demo/benchmarks/webmeet/scripts/context/networks115/reference.mjs": "943cb795d800577c3017e0f069224406d2a78aedf648ffcc69d18eb97d8ec1c4",
+    "nlu-demo/benchmarks/webmeet/scripts/context/order108/io.mjs": "f74c205c9eebad6795ffc392c2e24953b226f652b9bb9464f0c56c27fba9ff0f",
+    "soplang-nlu/schemas/syntax/schema.sop": "85994c0dbe9b57d8d4b3da096c080dcd8e13cdabb51694201a9984f55205f71d"
+  },
+  "code": {
+    "archive.mjs": "e9c2dc94ed96804bb4c6393344f87447a9db9615759a960fd962b43acb6b1b5c",
+    "syntax.mjs": "167a995de9a3680a627f100213a3b8df0f6ae6d93a5bc925d9ff5ff2f98b05f2",
+    "events.mjs": "1f8e4bbf0d9959d44a0384e7f87b94b489e49f4057dc778c2d4db593c382e7d7",
+    "results.mjs": "25cdb7f616d29ce93d42a51700993817131bee0520f0f8d983202a342c2fec55",
+    "audit.mjs": "813abb3e234cdd55ad58f22e133d1298d5e575552b5f19e101ee2258886b55db"
+  },
+  "panels": {
+    "order108-full": {
+      "proof": {
+        "name": "order108-full",
+        "assigned": 2767,
+        "policies": {
+          "before": {
+            "summary": "639232adb88c1c2214f7980ec959ad24d8ff913f777ee93f02250d1784a12b69",
+            "key": "2373e483ed89a7c8940af7bf05c950f5cf6aa3b2d36b1c5284c11d3302eefa30",
+            "stage": "blend86",
+            "variant": "joint93",
+            "weights": "acdc41676d8abe9d8d7cc6b1192d003e8c325727df5829ad7e1ca92201ab16a9",
+            "rules": [
+              "arrow",
+              "lookup",
+              "name",
+              "property",
+              "size"
+            ],
+            "source": "f4d8bcfe8e0df65c5a7b784612a735541085d610b85e072f287d2ac38b2962e9",
+            "grade": "ee4aac6e5e8cf99921a723fd0ddc8a105dc0ce29faa4ceff456a9ded74f780c4"
+          },
+          "place": {
+            "summary": "22b59ead5cf82846b9009ed2342a4c5cbf8fc351cc6334e203061579825f1a6d",
+            "key": "d8e72cc442665268b7bc4e283f3e23254f87b67141b35a69e7131af938a27a3e",
+            "stage": "blend86",
+            "variant": "place111",
+            "weights": "acdc41676d8abe9d8d7cc6b1192d003e8c325727df5829ad7e1ca92201ab16a9",
+            "rules": [
+              "arrow",
+              "lookup",
+              "name",
+              "property",
+              "size"
+            ],
+            "source": "e00a15090550c56e0a02e1e884937ce28163ede377be03cec4a88f48ea7a1eec",
+            "grade": "ee4aac6e5e8cf99921a723fd0ddc8a105dc0ce29faa4ceff456a9ded74f780c4"
+          },
+          "repair": {
+            "summary": "ebfb20c5e5de8caaa8ba2eda8e7209e388a094c741f9d2d8780737328af4e989",
+            "key": "b1ab18a0693b3850b0bd5f4fbde9dfcdfe7b1b6f1d642d069ff74bfcbcebaa91",
+            "stage": "repair112",
+            "variant": "joint93",
+            "weights": "850429283a01207bc0bfbac30364a723a9b910ab122e565f413335e5e8368a1b",
+            "rules": [
+              "arrow",
+              "lookup",
+              "name",
+              "property",
+              "size"
+            ],
+            "source": "f4d8bcfe8e0df65c5a7b784612a735541085d610b85e072f287d2ac38b2962e9",
+            "grade": "ee4aac6e5e8cf99921a723fd0ddc8a105dc0ce29faa4ceff456a9ded74f780c4"
+          },
+          "repairPlace": {
+            "summary": "f98e3e88469b808ca1c138ee7fbf7a471198776b755cdc1d0745768012004366",
+            "key": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2",
+            "stage": "repair112",
+            "variant": "place111",
+            "weights": "850429283a01207bc0bfbac30364a723a9b910ab122e565f413335e5e8368a1b",
+            "rules": [
+              "arrow",
+              "lookup",
+              "name",
+              "property",
+              "size"
+            ],
+            "source": "e00a15090550c56e0a02e1e884937ce28163ede377be03cec4a88f48ea7a1eec",
+            "grade": "ee4aac6e5e8cf99921a723fd0ddc8a105dc0ce29faa4ceff456a9ded74f780c4"
+          }
+        },
+        "reader": {
+          "model": "23342f01014c631b3e9fc6275711ea44344f70e47f6b5e6bf7aa76facdc66f1c",
+          "bundle": "0ebcc5f74057f06b59b13b179a419dd2e52aab478b070652a4f1ce0e428cd93e"
+        },
+        "input": "8dfff7e89476e61bf25ea76d114c0aa2d7c1a85b5957b2bc315c21b602d9d34c"
+      },
+      "table": {
+        "remark": {
+          "assigned": 112,
+          "read": 112,
+          "noMark": 104,
+          "anyClause": 8,
+          "anyRelation": 0,
+          "clauseWires": 8,
+          "relationWires": 0,
+          "forms": {
+            "declarative": 7,
+            "nonfinite": 1
+          },
+          "markedSlots": 8,
+          "unlocatedSlots": 0,
+          "multiplePositions": 0,
+          "anchors": {
+            "otherLinkedClause": 5,
+            "mixedOwners": 1,
+            "sameFiniteClause": 1,
+            "otherDisconnectedClause": 1
+          },
+          "arms": {
+            "before": {
+              "observed": 112,
+              "n": 112,
+              "changed": 61,
+              "exact": 51,
+              "complete": 6,
+              "singleBound": 1,
+              "singleStrict": 0,
+              "status": {
+                "observed": 112
+              },
+              "anyClause": {
+                "n": 8,
+                "changed": 5,
+                "exact": 3,
+                "complete": 1,
+                "singleBound": 1,
+                "singleStrict": 0
+              },
+              "anyMark": {
+                "n": 8,
+                "changed": 5,
+                "exact": 3,
+                "complete": 1,
+                "singleBound": 1,
+                "singleStrict": 0
+              },
+              "part": {
+                "n": 5,
+                "changed": 5,
+                "exact": 0,
+                "complete": 0,
+                "singleBound": 1,
+                "singleStrict": 0
+              },
+              "bound": {
+                "n": 1,
+                "changed": 1,
+                "exact": 0,
+                "complete": 0,
+                "singleBound": 1,
+                "singleStrict": 0
+              },
+              "strict": {
+                "n": 0,
+                "changed": 0,
+                "exact": 0,
+                "complete": 0,
+                "singleBound": 0,
+                "singleStrict": 0
+              },
+              "events": {
+                "otherLinkedClause": 3,
+                "sameFiniteClause": 1,
+                "unclear": 2
+              },
+              "visibleEvents": {
+                "otherLinkedClause": 3,
+                "sameFiniteClause": 1,
+                "unclear": 2
+              },
+              "transactionsRejected": 0,
+              "examples": [
+                {
+                  "id": "rectangle108-01029",
+                  "exact": false,
+                  "complete": false,
+                  "writes": [
+                    "otherLinkedClause"
+                  ]
+                },
+                {
+                  "id": "rectangle108-05137",
+                  "exact": false,
+                  "complete": false,
+                  "writes": [
+                    "sameFiniteClause"
+                  ]
+                },
+                {
+                  "id": "rectangle108-07743",
+                  "exact": false,
+                  "complete": false,
+                  "writes": [
+                    "otherLinkedClause"
+                  ]
+                },
+                {
+                  "id": "rectangle108-09615",
+                  "exact": false,
+                  "complete": false,
+                  "writes": [
+                    "otherLinkedClause"
+                  ]
+                },
+                {
+                  "id": "rectangle108-11017",
+                  "exact": false,
+                  "complete": false,
+                  "writes": [
+                    "unclear",
+                    "unclear"
+                  ]
+                }
+              ]
+            },
+            "place": {
+              "observed": 112,
+              "n": 112,
+              "changed": 68,
+              "exact": 44,
+              "complete": 6,
+              "singleBound": 1,
+              "singleStrict": 0,
+              "status": {
+                "observed": 112
+              },
+              "anyClause": {
+                "n": 8,
+                "changed": 5,
+                "exact": 3,
+                "complete": 1,
+                "singleBound": 1,
+                "singleStrict": 0
+              },
+              "anyMark": {
+                "n": 8,
+                "changed": 5,
+                "exact": 3,
+                "complete": 1,
+                "singleBound": 1,
+                "singleStrict": 0
+              },
+              "part": {
+                "n": 5,
+                "changed": 5,
+                "exact": 0,
+                "complete": 0,
+                "singleBound": 1,
+                "singleStrict": 0
+              },
+              "bound": {
+                "n": 1,
+                "changed": 1,
+                "exact": 0,
+                "complete": 0,
+                "singleBound": 1,
+                "singleStrict": 0
+              },
+              "strict": {
+                "n": 0,
+                "changed": 0,
+                "exact": 0,
+                "complete": 0,
+                "singleBound": 0,
+                "singleStrict": 0
+              },
+              "events": {
+                "otherLinkedClause": 3,
+                "sameFiniteClause": 1,
+                "unclear": 2
+              },
+              "visibleEvents": {
+                "otherLinkedClause": 3,
+                "sameFiniteClause": 1,
+                "unclear": 2
+              },
+              "transactionsRejected": 0,
+              "examples": [
+                {
+                  "id": "rectangle108-01029",
+                  "exact": false,
+                  "complete": false,
+                  "writes": [
+                    "otherLinkedClause"
+                  ]
+                },
+                {
+                  "id": "rectangle108-05137",
+                  "exact": false,
+                  "complete": false,
+                  "writes": [
+                    "sameFiniteClause"
+                  ]
+                },
+                {
+                  "id": "rectangle108-07743",
+                  "exact": false,
+                  "complete": false,
+                  "writes": [
+                    "otherLinkedClause"
+                  ]
+                },
+                {
+                  "id": "rectangle108-09615",
+                  "exact": false,
+                  "complete": false,
+                  "writes": [
+                    "otherLinkedClause"
+                  ]
+                },
+                {
+                  "id": "rectangle108-11017",
+                  "exact": false,
+                  "complete": false,
+                  "writes": [
+                    "unclear",
+                    "unclear"
+                  ]
+                }
+              ]
+            },
+            "repair": {
+              "observed": 112,
+              "n": 112,
+              "changed": 22,
+              "exact": 90,
+              "complete": 82,
+              "singleBound": 0,
+              "singleStrict": 0,
+              "status": {
+                "observed": 112
+              },
+              "anyClause": {
+                "n": 8,
+                "changed": 0,
+                "exact": 8,
+                "complete": 8,
+                "singleBound": 0,
+                "singleStrict": 0
+              },
+              "anyMark": {
+                "n": 8,
+                "changed": 0,
+                "exact": 8,
+                "complete": 8,
+                "singleBound": 0,
+                "singleStrict": 0
+              },
+              "part": {
+                "n": 0,
+                "changed": 0,
+                "exact": 0,
+                "complete": 0,
+                "singleBound": 0,
+                "singleStrict": 0
+              },
+              "bound": {
+                "n": 0,
+                "changed": 0,
+                "exact": 0,
+                "complete": 0,
+                "singleBound": 0,
+                "singleStrict": 0
+              },
+              "strict": {
+                "n": 0,
+                "changed": 0,
+                "exact": 0,
+                "complete": 0,
+                "singleBound": 0,
+                "singleStrict": 0
+              },
+              "events": {},
+              "visibleEvents": {},
+              "transactionsRejected": 0,
+              "examples": []
+            },
+            "repairPlace": {
+              "observed": 112,
+              "n": 112,
+              "changed": 23,
+              "exact": 89,
+              "complete": 81,
+              "singleBound": 0,
+              "singleStrict": 0,
+              "status": {
+                "observed": 112
+              },
+              "anyClause": {
+                "n": 8,
+                "changed": 0,
+                "exact": 8,
+                "complete": 8,
+                "singleBound": 0,
+                "singleStrict": 0
+              },
+              "anyMark": {
+                "n": 8,
+                "changed": 0,
+                "exact": 8,
+                "complete": 8,
+                "singleBound": 0,
+                "singleStrict": 0
+              },
+              "part": {
+                "n": 0,
+                "changed": 0,
+                "exact": 0,
+                "complete": 0,
+                "singleBound": 0,
+                "singleStrict": 0
+              },
+              "bound": {
+                "n": 0,
+                "changed": 0,
+                "exact": 0,
+                "complete": 0,
+                "singleBound": 0,
+                "singleStrict": 0
+              },
+              "strict": {
+                "n": 0,
+                "changed": 0,
+                "exact": 0,
+                "complete": 0,
+                "singleBound": 0,
+                "singleStrict": 0
+              },
+              "events": {},
+              "visibleEvents": {},
+              "transactionsRejected": 0,
+              "examples": []
+            }
+          }
+        },
+        "edit": {
+          "assigned": 2655,
+          "read": 2650,
+          "noMark": 2631,
+          "anyClause": 18,
+          "anyRelation": 1,
+          "clauseWires": 18,
+          "relationWires": 1,
+          "forms": {
+            "fragment": 1,
+            "declarative": 13,
+            "imperative": 3,
+            "nonfinite": 1
+          },
+          "markedSlots": 19,
+          "unlocatedSlots": 0,
+          "multiplePositions": 0,
+          "anchors": {
+            "otherLinkedClause": 6,
+            "otherDisconnectedClause": 12,
+            "relationOnly": 1
+          },
+          "arms": {
+            "before": {
+              "observed": 2648,
+              "n": 2648,
+              "changed": 2084,
+              "exact": 1617,
+              "complete": 1554,
+              "singleBound": 0,
+              "singleStrict": 0,
+              "status": {
+                "observed": 2648,
+                "readingError": 5,
+                "runtimeFailure": 2
+              },
+              "anyClause": {
+                "n": 18,
+                "changed": 14,
+                "exact": 12,
+                "complete": 11,
+                "singleBound": 0,
+                "singleStrict": 0
+              },
+              "anyMark": {
+                "n": 19,
+                "changed": 15,
+                "exact": 13,
+                "complete": 12,
+                "singleBound": 0,
+                "singleStrict": 0
+              },
+              "part": {
+                "n": 13,
+                "changed": 13,
+                "exact": 11,
+                "complete": 11,
+                "singleBound": 0,
+                "singleStrict": 0
+              },
+              "bound": {
+                "n": 0,
+                "changed": 0,
+                "exact": 0,
+                "complete": 0,
+                "singleBound": 0,
+                "singleStrict": 0
+              },
+              "strict": {
+                "n": 0,
+                "changed": 0,
+                "exact": 0,
+                "complete": 0,
+                "singleBound": 0,
+                "singleStrict": 0
+              },
+              "events": {
+                "otherLinkedClause": 4,
+                "otherDisconnectedClause": 6,
+                "unclear": 3,
+                "noLocalMark": 1,
+                "relationOnly": 1
+              },
+              "visibleEvents": {
+                "otherLinkedClause": 4,
+                "otherDisconnectedClause": 6,
+                "unclear": 3,
+                "noLocalMark": 1,
+                "relationOnly": 1
+              },
+              "transactionsRejected": 0,
+              "examples": [
+                {
+                  "id": "rectangle108-00227",
+                  "exact": true,
+                  "complete": true,
+                  "writes": [
+                    "otherLinkedClause"
+                  ]
+                },
+                {
+                  "id": "rectangle108-01969",
+                  "exact": true,
+                  "complete": true,
+                  "writes": [
+                    "otherDisconnectedClause"
+                  ]
+                },
+                {
+                  "id": "rectangle108-02265",
+                  "exact": true,
+                  "complete": true,
+                  "writes": [
+                    "unclear"
+                  ]
+                },
+                {
+                  "id": "rectangle108-04679",
+                  "exact": true,
+                  "complete": true,
+                  "writes": [
+                    "unclear"
+                  ]
+                },
+                {
+                  "id": "rectangle108-05203",
+                  "exact": true,
+                  "complete": true,
+                  "writes": [
+                    "otherLinkedClause"
+                  ]
+                },
+                {
+                  "id": "rectangle108-05640",
+                  "exact": false,
+                  "complete": false,
+                  "writes": [
+                    "unclear"
+                  ]
+                },
+                {
+                  "id": "rectangle108-06116",
+                  "exact": true,
+                  "complete": true,
+                  "writes": [
+                    "otherDisconnectedClause"
+                  ]
+                },
+                {
+                  "id": "rectangle108-07169",
+                  "exact": true,
+                  "complete": false,
+                  "writes": [
+                    "noLocalMark"
+                  ]
+                },
+                {
+                  "id": "rectangle108-07800",
+                  "exact": true,
+                  "complete": true,
+                  "writes": [
+                    "otherLinkedClause"
+                  ]
+                },
+                {
+                  "id": "rectangle108-09509",
+                  "exact": true,
+                  "complete": true,
+                  "writes": [
+                    "otherDisconnectedClause"
+                  ]
+                },
+                {
+                  "id": "rectangle108-10059",
+                  "exact": true,
+                  "complete": true,
+                  "writes": [
+                    "otherDisconnectedClause"
+                  ]
+                },
+                {
+                  "id": "rectangle108-10075",
+                  "exact": true,
+                  "complete": true,
+                  "writes": [
+                    "otherDisconnectedClause"
+                  ]
+                },
+                {
+                  "id": "rectangle108-10378",
+                  "exact": true,
+                  "complete": true,
+                  "writes": [
+                    "otherDisconnectedClause"
+                  ]
+                },
+                {
+                  "id": "rectangle108-11171",
+                  "exact": false,
+                  "complete": false,
+                  "writes": [
+                    "otherLinkedClause"
+                  ]
+                },
+                {
+                  "id": "rectangle108-11936",
+                  "exact": true,
+                  "complete": true,
+                  "writes": [
+                    "relationOnly"
+                  ]
+                }
+              ]
+            },
+            "place": {
+              "observed": 2648,
+              "n": 2648,
+              "changed": 2211,
+              "exact": 1721,
+              "complete": 1656,
+              "singleBound": 0,
+              "singleStrict": 0,
+              "status": {
+                "observed": 2648,
+                "readingError": 5,
+                "runtimeFailure": 2
+              },
+              "anyClause": {
+                "n": 18,
+                "changed": 14,
+                "exact": 12,
+                "complete": 11,
+                "singleBound": 0,
+                "singleStrict": 0
+              },
+              "anyMark": {
+                "n": 19,
+                "changed": 15,
+                "exact": 13,
+                "complete": 12,
+                "singleBound": 0,
+                "singleStrict": 0
+              },
+              "part": {
+                "n": 13,
+                "changed": 13,
+                "exact": 11,
+                "complete": 11,
+                "singleBound": 0,
+                "singleStrict": 0
+              },
+              "bound": {
+                "n": 0,
+                "changed": 0,
+                "exact": 0,
+                "complete": 0,
+                "singleBound": 0,
+                "singleStrict": 0
+              },
+              "strict": {
+                "n": 0,
+                "changed": 0,
+                "exact": 0,
+                "complete": 0,
+                "singleBound": 0,
+                "singleStrict": 0
+              },
+              "events": {
+                "otherLinkedClause": 4,
+                "otherDisconnectedClause": 6,
+                "unclear": 3,
+                "noLocalMark": 1,
+                "relationOnly": 1
+              },
+              "visibleEvents": {
+                "otherLinkedClause": 4,
+                "otherDisconnectedClause": 6,
+                "unclear": 3,
+                "noLocalMark": 1,
+                "relationOnly": 1
+              },
+              "transactionsRejected": 0,
+              "examples": [
+                {
+                  "id": "rectangle108-00227",
+                  "exact": true,
+                  "complete": true,
+                  "writes": [
+                    "otherLinkedClause"
+                  ]
+                },
+                {
+                  "id": "rectangle108-01969",
+                  "exact": true,
+                  "complete": true,
+                  "writes": [
+                    "otherDisconnectedClause"
+                  ]
+                },
+                {
+                  "id": "rectangle108-02265",
+                  "exact": true,
+                  "complete": true,
+                  "writes": [
+                    "unclear"
+                  ]
+                },
+                {
+                  "id": "rectangle108-04679",
+                  "exact": true,
+                  "complete": true,
+                  "writes": [
+                    "unclear"
+                  ]
+                },
+                {
+                  "id": "rectangle108-05203",
+                  "exact": true,
+                  "complete": true,
+                  "writes": [
+                    "otherLinkedClause"
+                  ]
+                },
+                {
+                  "id": "rectangle108-05640",
+                  "exact": false,
+                  "complete": false,
+                  "writes": [
+                    "unclear"
+                  ]
+                },
+                {
+                  "id": "rectangle108-06116",
+                  "exact": true,
+                  "complete": true,
+                  "writes": [
+                    "otherDisconnectedClause"
+                  ]
+                },
+                {
+                  "id": "rectangle108-07169",
+                  "exact": true,
+                  "complete": false,
+                  "writes": [
+                    "noLocalMark"
+                  ]
+                },
+                {
+                  "id": "rectangle108-07800",
+                  "exact": true,
+                  "complete": true,
+                  "writes": [
+                    "otherLinkedClause"
+                  ]
+                },
+                {
+                  "id": "rectangle108-09509",
+                  "exact": true,
+                  "complete": true,
+                  "writes": [
+                    "otherDisconnectedClause"
+                  ]
+                },
+                {
+                  "id": "rectangle108-10059",
+                  "exact": true,
+                  "complete": true,
+                  "writes": [
+                    "otherDisconnectedClause"
+                  ]
+                },
+                {
+                  "id": "rectangle108-10075",
+                  "exact": true,
+                  "complete": true,
+                  "writes": [
+                    "otherDisconnectedClause"
+                  ]
+                },
+                {
+                  "id": "rectangle108-10378",
+                  "exact": true,
+                  "complete": true,
+                  "writes": [
+                    "otherDisconnectedClause"
+                  ]
+                },
+                {
+                  "id": "rectangle108-11171",
+                  "exact": false,
+                  "complete": false,
+                  "writes": [
+                    "otherLinkedClause"
+                  ]
+                },
+                {
+                  "id": "rectangle108-11936",
+                  "exact": true,
+                  "complete": true,
+                  "writes": [
+                    "relationOnly"
+                  ]
+                }
+              ]
+            },
+            "repair": {
+              "observed": 2650,
+              "n": 2650,
+              "changed": 2572,
+              "exact": 2296,
+              "complete": 2232,
+              "singleBound": 0,
+              "singleStrict": 0,
+              "status": {
+                "observed": 2650,
+                "readingError": 5
+              },
+              "anyClause": {
+                "n": 18,
+                "changed": 18,
+                "exact": 18,
+                "complete": 17,
+                "singleBound": 0,
+                "singleStrict": 0
+              },
+              "anyMark": {
+                "n": 19,
+                "changed": 19,
+                "exact": 19,
+                "complete": 18,
+                "singleBound": 0,
+                "singleStrict": 0
+              },
+              "part": {
+                "n": 17,
+                "changed": 17,
+                "exact": 17,
+                "complete": 17,
+                "singleBound": 0,
+                "singleStrict": 0
+              },
+              "bound": {
+                "n": 0,
+                "changed": 0,
+                "exact": 0,
+                "complete": 0,
+                "singleBound": 0,
+                "singleStrict": 0
+              },
+              "strict": {
+                "n": 0,
+                "changed": 0,
+                "exact": 0,
+                "complete": 0,
+                "singleBound": 0,
+                "singleStrict": 0
+              },
+              "events": {
+                "otherLinkedClause": 5,
+                "otherDisconnectedClause": 10,
+                "unclear": 2,
+                "noLocalMark": 1,
+                "relationOnly": 1
+              },
+              "visibleEvents": {
+                "otherLinkedClause": 5,
+                "otherDisconnectedClause": 10,
+                "noLocalMark": 1,
+                "unclear": 1,
+                "relationOnly": 1
+              },
+              "transactionsRejected": 0,
+              "examples": [
+                {
+                  "id": "rectangle108-00227",
+                  "exact": true,
+                  "complete": true,
+                  "writes": [
+                    "otherLinkedClause"
+                  ]
+                },
+                {
+                  "id": "rectangle108-01969",
+                  "exact": true,
+                  "complete": true,
+                  "writes": [
+                    "otherDisconnectedClause"
+                  ]
+                },
+                {
+                  "id": "rectangle108-01970",
+                  "exact": true,
+                  "complete": true,
+                  "writes": [
+                    "otherDisconnectedClause"
+                  ]
+                },
+                {
+                  "id": "rectangle108-02265",
+                  "exact": true,
+                  "complete": true,
+                  "writes": [
+                    "otherDisconnectedClause"
+                  ]
+                },
+                {
+                  "id": "rectangle108-04447",
+                  "exact": true,
+                  "complete": true,
+                  "writes": [
+                    "unclear"
+                  ]
+                },
+                {
+                  "id": "rectangle108-04605",
+                  "exact": true,
+                  "complete": true,
+                  "writes": [
+                    "otherLinkedClause"
+                  ]
+                },
+                {
+                  "id": "rectangle108-04679",
+                  "exact": true,
+                  "complete": true,
+                  "writes": [
+                    "otherDisconnectedClause"
+                  ]
+                },
+                {
+                  "id": "rectangle108-04791",
+                  "exact": true,
+                  "complete": true,
+                  "writes": [
+                    "otherDisconnectedClause"
+                  ]
+                },
+                {
+                  "id": "rectangle108-05203",
+                  "exact": true,
+                  "complete": true,
+                  "writes": [
+                    "otherLinkedClause"
+                  ]
+                },
+                {
+                  "id": "rectangle108-05640",
+                  "exact": true,
+                  "complete": true,
+                  "writes": [
+                    "otherLinkedClause"
+                  ]
+                },
+                {
+                  "id": "rectangle108-06116",
+                  "exact": true,
+                  "complete": true,
+                  "writes": [
+                    "otherDisconnectedClause"
+                  ]
+                },
+                {
+                  "id": "rectangle108-07169",
+                  "exact": true,
+                  "complete": false,
+                  "writes": [
+                    "noLocalMark"
+                  ]
+                },
+                {
+                  "id": "rectangle108-07800",
+                  "exact": true,
+                  "complete": true,
+                  "writes": [
+                    "otherLinkedClause"
+                  ]
+                },
+                {
+                  "id": "rectangle108-09509",
+                  "exact": true,
+                  "complete": true,
+                  "writes": [
+                    "otherDisconnectedClause"
+                  ]
+                },
+                {
+                  "id": "rectangle108-10059",
+                  "exact": true,
+                  "complete": true,
+                  "writes": [
+                    "otherDisconnectedClause"
+                  ]
+                },
+                {
+                  "id": "rectangle108-10075",
+                  "exact": true,
+                  "complete": true,
+                  "writes": [
+                    "otherDisconnectedClause"
+                  ]
+                },
+                {
+                  "id": "rectangle108-10378",
+                  "exact": true,
+                  "complete": true,
+                  "writes": [
+                    "otherDisconnectedClause"
+                  ]
+                },
+                {
+                  "id": "rectangle108-11171",
+                  "exact": true,
+                  "complete": true,
+                  "writes": [
+                    "unclear"
+                  ]
+                },
+                {
+                  "id": "rectangle108-11936",
+                  "exact": true,
+                  "complete": true,
+                  "writes": [
+                    "relationOnly"
+                  ]
+                }
+              ]
+            },
+            "repairPlace": {
+              "observed": 2650,
+              "n": 2650,
+              "changed": 2578,
+              "exact": 2303,
+              "complete": 2240,
+              "singleBound": 0,
+              "singleStrict": 0,
+              "status": {
+                "observed": 2650,
+                "readingError": 5
+              },
+              "anyClause": {
+                "n": 18,
+                "changed": 18,
+                "exact": 18,
+                "complete": 17,
+                "singleBound": 0,
+                "singleStrict": 0
+              },
+              "anyMark": {
+                "n": 19,
+                "changed": 19,
+                "exact": 19,
+                "complete": 18,
+                "singleBound": 0,
+                "singleStrict": 0
+              },
+              "part": {
+                "n": 17,
+                "changed": 17,
+                "exact": 17,
+                "complete": 17,
+                "singleBound": 0,
+                "singleStrict": 0
+              },
+              "bound": {
+                "n": 0,
+                "changed": 0,
+                "exact": 0,
+                "complete": 0,
+                "singleBound": 0,
+                "singleStrict": 0
+              },
+              "strict": {
+                "n": 0,
+                "changed": 0,
+                "exact": 0,
+                "complete": 0,
+                "singleBound": 0,
+                "singleStrict": 0
+              },
+              "events": {
+                "otherLinkedClause": 5,
+                "otherDisconnectedClause": 10,
+                "unclear": 2,
+                "noLocalMark": 1,
+                "relationOnly": 1
+              },
+              "visibleEvents": {
+                "otherLinkedClause": 5,
+                "otherDisconnectedClause": 10,
+                "noLocalMark": 1,
+                "unclear": 1,
+                "relationOnly": 1
+              },
+              "transactionsRejected": 0,
+              "examples": [
+                {
+                  "id": "rectangle108-00227",
+                  "exact": true,
+                  "complete": true,
+                  "writes": [
+                    "otherLinkedClause"
+                  ]
+                },
+                {
+                  "id": "rectangle108-01969",
+                  "exact": true,
+                  "complete": true,
+                  "writes": [
+                    "otherDisconnectedClause"
+                  ]
+                },
+                {
+                  "id": "rectangle108-01970",
+                  "exact": true,
+                  "complete": true,
+                  "writes": [
+                    "otherDisconnectedClause"
+                  ]
+                },
+                {
+                  "id": "rectangle108-02265",
+                  "exact": true,
+                  "complete": true,
+                  "writes": [
+                    "otherDisconnectedClause"
+                  ]
+                },
+                {
+                  "id": "rectangle108-04447",
+                  "exact": true,
+                  "complete": true,
+                  "writes": [
+                    "unclear"
+                  ]
+                },
+                {
+                  "id": "rectangle108-04605",
+                  "exact": true,
+                  "complete": true,
+                  "writes": [
+                    "otherLinkedClause"
+                  ]
+                },
+                {
+                  "id": "rectangle108-04679",
+                  "exact": true,
+                  "complete": true,
+                  "writes": [
+                    "otherDisconnectedClause"
+                  ]
+                },
+                {
+                  "id": "rectangle108-04791",
+                  "exact": true,
+                  "complete": true,
+                  "writes": [
+                    "otherDisconnectedClause"
+                  ]
+                },
+                {
+                  "id": "rectangle108-05203",
+                  "exact": true,
+                  "complete": true,
+                  "writes": [
+                    "otherLinkedClause"
+                  ]
+                },
+                {
+                  "id": "rectangle108-05640",
+                  "exact": true,
+                  "complete": true,
+                  "writes": [
+                    "otherLinkedClause"
+                  ]
+                },
+                {
+                  "id": "rectangle108-06116",
+                  "exact": true,
+                  "complete": true,
+                  "writes": [
+                    "otherDisconnectedClause"
+                  ]
+                },
+                {
+                  "id": "rectangle108-07169",
+                  "exact": true,
+                  "complete": false,
+                  "writes": [
+                    "noLocalMark"
+                  ]
+                },
+                {
+                  "id": "rectangle108-07800",
+                  "exact": true,
+                  "complete": true,
+                  "writes": [
+                    "otherLinkedClause"
+                  ]
+                },
+                {
+                  "id": "rectangle108-09509",
+                  "exact": true,
+                  "complete": true,
+                  "writes": [
+                    "otherDisconnectedClause"
+                  ]
+                },
+                {
+                  "id": "rectangle108-10059",
+                  "exact": true,
+                  "complete": true,
+                  "writes": [
+                    "otherDisconnectedClause"
+                  ]
+                },
+                {
+                  "id": "rectangle108-10075",
+                  "exact": true,
+                  "complete": true,
+                  "writes": [
+                    "otherDisconnectedClause"
+                  ]
+                },
+                {
+                  "id": "rectangle108-10378",
+                  "exact": true,
+                  "complete": true,
+                  "writes": [
+                    "otherDisconnectedClause"
+                  ]
+                },
+                {
+                  "id": "rectangle108-11171",
+                  "exact": true,
+                  "complete": true,
+                  "writes": [
+                    "unclear"
+                  ]
+                },
+                {
+                  "id": "rectangle108-11936",
+                  "exact": true,
+                  "complete": true,
+                  "writes": [
+                    "relationOnly"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "networks115": {
+      "proof": {
+        "name": "networks115",
+        "assigned": 2307,
+        "policies": {
+          "blend86-joint93": {
+            "summary": "84b239b4317d9e2e030fcde86dfd8e3fb4b83c08e014504a07943527f4e3b60d",
+            "key": "3558a31e6a805d3f440c5418d401d230fedf8eb0ecd6244580fa836e05fb7009",
+            "stage": "blend86",
+            "variant": "joint93",
+            "weights": "acdc41676d8abe9d8d7cc6b1192d003e8c325727df5829ad7e1ca92201ab16a9",
+            "rules": [
+              "arrow",
+              "lookup",
+              "name",
+              "property",
+              "size"
+            ],
+            "source": "fba93f7c854eda109ac2b6d4dd84ed01b9cb5ea8b7f050142bb140e0f9eb7ec7",
+            "grade": "ef1dcec47b039c1d3bb0dd0f209b32c2b1ee3e3e9088427a240b8b4d8674f899"
+          },
+          "repair112-joint93": {
+            "summary": "b400ebbca28dc185a4f819550fbf2cea3e4bf535a9f7f1ec8074f2bc70066b72",
+            "key": "025ac13417d97eea5bb4837a61f04d30c263f20632ba7265d1f4be6e1f1d7b30",
+            "stage": "repair112",
+            "variant": "joint93",
+            "weights": "850429283a01207bc0bfbac30364a723a9b910ab122e565f413335e5e8368a1b",
+            "rules": [
+              "arrow",
+              "lookup",
+              "name",
+              "property",
+              "size"
+            ],
+            "source": "fba93f7c854eda109ac2b6d4dd84ed01b9cb5ea8b7f050142bb140e0f9eb7ec7",
+            "grade": "ef1dcec47b039c1d3bb0dd0f209b32c2b1ee3e3e9088427a240b8b4d8674f899"
+          }
+        },
+        "reader": {
+          "model": "23342f01014c631b3e9fc6275711ea44344f70e47f6b5e6bf7aa76facdc66f1c",
+          "bundle": "0ebcc5f74057f06b59b13b179a419dd2e52aab478b070652a4f1ce0e428cd93e"
+        },
+        "input": "30ac82a1ce75073e1d0e1c4dda314d180ca6da988289e268ccb85801700a4f7f"
+      },
+      "table": {
+        "remark": {
+          "assigned": 499,
+          "read": 494,
+          "noMark": 469,
+          "anyClause": 24,
+          "anyRelation": 1,
+          "clauseWires": 24,
+          "relationWires": 1,
+          "forms": {
+            "declarative": 23,
+            "imperative": 1
+          },
+          "markedSlots": 25,
+          "unlocatedSlots": 0,
+          "multiplePositions": 0,
+          "anchors": {},
+          "arms": {
+            "blend86-joint93": {
+              "observed": 494,
+              "n": 494,
+              "changed": 244,
+              "exact": 250,
+              "complete": 67,
+              "singleBound": 1,
+              "singleStrict": 0,
+              "status": {
+                "observed": 494,
+                "missingMessage": 2,
+                "readingError": 3
+              },
+              "anyClause": {
+                "n": 24,
+                "changed": 9,
+                "exact": 15,
+                "complete": 5,
+                "singleBound": 1,
+                "singleStrict": 0
+              },
+              "anyMark": {
+                "n": 25,
+                "changed": 9,
+                "exact": 16,
+                "complete": 5,
+                "singleBound": 1,
+                "singleStrict": 0
+              },
+              "part": {
+                "n": 9,
+                "changed": 9,
+                "exact": 0,
+                "complete": 0,
+                "singleBound": 1,
+                "singleStrict": 0
+              },
+              "bound": {
+                "n": 1,
+                "changed": 1,
+                "exact": 0,
+                "complete": 0,
+                "singleBound": 1,
+                "singleStrict": 0
+              },
+              "strict": {
+                "n": 0,
+                "changed": 0,
+                "exact": 0,
+                "complete": 0,
+                "singleBound": 0,
+                "singleStrict": 0
+              },
+              "events": {
+                "mixedOwners": 3,
+                "sameFiniteClause": 1,
+                "unclear": 2,
+                "otherDisconnectedClause": 1,
+                "unsupportedOperation": 1,
+                "otherLinkedClause": 1
+              },
+              "visibleEvents": {
+                "mixedOwners": 3,
+                "sameFiniteClause": 1,
+                "unclear": 2,
+                "otherDisconnectedClause": 1,
+                "otherLinkedClause": 1
+              },
+              "transactionsRejected": 0,
+              "examples": [
+                {
+                  "id": "paths100-00258",
+                  "exact": false,
+                  "complete": false,
+                  "writes": [
+                    "mixedOwners"
+                  ]
+                },
+                {
+                  "id": "paths100-01567",
+                  "exact": false,
+                  "complete": false,
+                  "writes": [
+                    "sameFiniteClause"
+                  ]
+                },
+                {
+                  "id": "paths100-02370",
+                  "exact": false,
+                  "complete": false,
+                  "writes": [
+                    "unclear"
+                  ]
+                },
+                {
+                  "id": "paths100-02792",
+                  "exact": false,
+                  "complete": false,
+                  "writes": [
+                    "otherDisconnectedClause"
+                  ]
+                },
+                {
+                  "id": "paths100-05023",
+                  "exact": false,
+                  "complete": false,
+                  "writes": [
+                    "unsupportedOperation"
+                  ]
+                },
+                {
+                  "id": "paths100-05448",
+                  "exact": false,
+                  "complete": false,
+                  "writes": [
+                    "otherLinkedClause"
+                  ]
+                },
+                {
+                  "id": "paths100-07976",
+                  "exact": false,
+                  "complete": false,
+                  "writes": [
+                    "mixedOwners"
+                  ]
+                },
+                {
+                  "id": "paths100-08190",
+                  "exact": false,
+                  "complete": false,
+                  "writes": [
+                    "unclear"
+                  ]
+                },
+                {
+                  "id": "paths100-09361",
+                  "exact": false,
+                  "complete": false,
+                  "writes": [
+                    "mixedOwners"
+                  ]
+                }
+              ]
+            },
+            "repair112-joint93": {
+              "observed": 494,
+              "n": 494,
+              "changed": 90,
+              "exact": 404,
+              "complete": 328,
+              "singleBound": 0,
+              "singleStrict": 0,
+              "status": {
+                "observed": 494,
+                "missingMessage": 2,
+                "readingError": 3
+              },
+              "anyClause": {
+                "n": 24,
+                "changed": 3,
+                "exact": 21,
+                "complete": 17,
+                "singleBound": 0,
+                "singleStrict": 0
+              },
+              "anyMark": {
+                "n": 25,
+                "changed": 3,
+                "exact": 22,
+                "complete": 18,
+                "singleBound": 0,
+                "singleStrict": 0
+              },
+              "part": {
+                "n": 3,
+                "changed": 3,
+                "exact": 0,
+                "complete": 0,
+                "singleBound": 0,
+                "singleStrict": 0
+              },
+              "bound": {
+                "n": 0,
+                "changed": 0,
+                "exact": 0,
+                "complete": 0,
+                "singleBound": 0,
+                "singleStrict": 0
+              },
+              "strict": {
+                "n": 0,
+                "changed": 0,
+                "exact": 0,
+                "complete": 0,
+                "singleBound": 0,
+                "singleStrict": 0
+              },
+              "events": {
+                "otherLinkedClause": 2,
+                "unclear": 1
+              },
+              "visibleEvents": {
+                "otherLinkedClause": 2,
+                "unclear": 1
+              },
+              "transactionsRejected": 0,
+              "examples": [
+                {
+                  "id": "paths100-00139",
+                  "exact": false,
+                  "complete": false,
+                  "writes": [
+                    "otherLinkedClause"
+                  ]
+                },
+                {
+                  "id": "paths100-05448",
+                  "exact": false,
+                  "complete": false,
+                  "writes": [
+                    "otherLinkedClause"
+                  ]
+                },
+                {
+                  "id": "paths100-07299",
+                  "exact": false,
+                  "complete": false,
+                  "writes": [
+                    "unclear"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "edit": {
+          "assigned": 1808,
+          "read": 1776,
+          "noMark": 1724,
+          "anyClause": 42,
+          "anyRelation": 11,
+          "clauseWires": 42,
+          "relationWires": 11,
+          "forms": {
+            "declarative": 26,
+            "fragment": 11,
+            "nonfinite": 2,
+            "imperative": 3
+          },
+          "markedSlots": 53,
+          "unlocatedSlots": 0,
+          "multiplePositions": 0,
+          "anchors": {},
+          "arms": {
+            "blend86-joint93": {
+              "observed": 1776,
+              "n": 1776,
+              "changed": 1146,
+              "exact": 343,
+              "complete": 322,
+              "singleBound": 0,
+              "singleStrict": 0,
+              "status": {
+                "observed": 1776,
+                "readingError": 7,
+                "missingMessage": 25
+              },
+              "anyClause": {
+                "n": 42,
+                "changed": 29,
+                "exact": 12,
+                "complete": 11,
+                "singleBound": 0,
+                "singleStrict": 0
+              },
+              "anyMark": {
+                "n": 52,
+                "changed": 36,
+                "exact": 15,
+                "complete": 14,
+                "singleBound": 0,
+                "singleStrict": 0
+              },
+              "part": {
+                "n": 27,
+                "changed": 27,
+                "exact": 12,
+                "complete": 11,
+                "singleBound": 0,
+                "singleStrict": 0
+              },
+              "bound": {
+                "n": 1,
+                "changed": 1,
+                "exact": 0,
+                "complete": 0,
+                "singleBound": 0,
+                "singleStrict": 0
+              },
+              "strict": {
+                "n": 0,
+                "changed": 0,
+                "exact": 0,
+                "complete": 0,
+                "singleBound": 0,
+                "singleStrict": 0
+              },
+              "events": {
+                "unclear": 29,
+                "otherLinkedClause": 10,
+                "noLocalMark": 10,
+                "relationOnly": 5,
+                "unsupportedOperation": 2,
+                "sameFiniteClause": 1
+              },
+              "visibleEvents": {
+                "otherLinkedClause": 9,
+                "unclear": 16,
+                "noLocalMark": 10,
+                "relationOnly": 5,
+                "sameFiniteClause": 1
+              },
+              "transactionsRejected": 0,
+              "examples": [
+                {
+                  "id": "paths100-00054",
+                  "exact": true,
+                  "complete": true,
+                  "writes": [
+                    "unclear"
+                  ]
+                },
+                {
+                  "id": "paths100-00127",
+                  "exact": true,
+                  "complete": true,
+                  "writes": [
+                    "otherLinkedClause"
+                  ]
+                },
+                {
+                  "id": "paths100-00233",
+                  "exact": false,
+                  "complete": false,
+                  "writes": [
+                    "unclear"
+                  ]
+                },
+                {
+                  "id": "paths100-00256",
+                  "exact": false,
+                  "complete": false,
+                  "writes": [
+                    "noLocalMark",
+                    "noLocalMark",
+                    "unclear"
+                  ]
+                },
+                {
+                  "id": "paths100-00312",
+                  "exact": false,
+                  "complete": false,
+                  "writes": [
+                    "unclear"
+                  ]
+                },
+                {
+                  "id": "paths100-01247",
+                  "exact": false,
+                  "complete": false,
+                  "writes": [
+                    "relationOnly",
+                    "unclear",
+                    "relationOnly"
+                  ]
+                },
+                {
+                  "id": "paths100-01519",
+                  "exact": true,
+                  "complete": true,
+                  "writes": [
+                    "otherLinkedClause"
+                  ]
+                },
+                {
+                  "id": "paths100-01580",
+                  "exact": true,
+                  "complete": true,
+                  "writes": [
+                    "otherLinkedClause"
+                  ]
+                },
+                {
+                  "id": "paths100-01743",
+                  "exact": false,
+                  "complete": false,
+                  "writes": [
+                    "unclear"
+                  ]
+                },
+                {
+                  "id": "paths100-01801",
+                  "exact": false,
+                  "complete": false,
+                  "writes": [
+                    "otherLinkedClause"
+                  ]
+                },
+                {
+                  "id": "paths100-02000",
+                  "exact": true,
+                  "complete": true,
+                  "writes": [
+                    "unclear"
+                  ]
+                },
+                {
+                  "id": "paths100-02323",
+                  "exact": false,
+                  "complete": false,
+                  "writes": [
+                    "unclear",
+                    "noLocalMark"
+                  ]
+                },
+                {
+                  "id": "paths100-02364",
+                  "exact": true,
+                  "complete": false,
+                  "writes": [
+                    "otherLinkedClause"
+                  ]
+                },
+                {
+                  "id": "paths100-03241",
+                  "exact": false,
+                  "complete": false,
+                  "writes": [
+                    "otherLinkedClause"
+                  ]
+                },
+                {
+                  "id": "paths100-03359",
+                  "exact": false,
+                  "complete": false,
+                  "writes": [
+                    "noLocalMark",
+                    "relationOnly"
+                  ]
+                },
+                {
+                  "id": "paths100-03392",
+                  "exact": false,
+                  "complete": false,
+                  "writes": [
+                    "unsupportedOperation"
+                  ]
+                },
+                {
+                  "id": "paths100-03420",
+                  "exact": true,
+                  "complete": true,
+                  "writes": [
+                    "unclear"
+                  ]
+                },
+                {
+                  "id": "paths100-03786",
+                  "exact": true,
+                  "complete": true,
+                  "writes": [
+                    "otherLinkedClause"
+                  ]
+                },
+                {
+                  "id": "paths100-04139",
+                  "exact": true,
+                  "complete": true,
+                  "writes": [
+                    "unclear"
+                  ]
+                },
+                {
+                  "id": "paths100-04279",
+                  "exact": false,
+                  "complete": false,
+                  "writes": [
+                    "unclear"
+                  ]
+                },
+                {
+                  "id": "paths100-04328",
+                  "exact": false,
+                  "complete": false,
+                  "writes": [
+                    "unclear"
+                  ]
+                },
+                {
+                  "id": "paths100-04335",
+                  "exact": false,
+                  "complete": false,
+                  "writes": [
+                    "unclear",
+                    "unclear"
+                  ]
+                },
+                {
+                  "id": "paths100-04420",
+                  "exact": true,
+                  "complete": true,
+                  "writes": [
+                    "otherLinkedClause"
+                  ]
+                },
+                {
+                  "id": "paths100-04501",
+                  "exact": false,
+                  "complete": false,
+                  "writes": [
+                    "unclear",
+                    "unclear",
+                    "unclear"
+                  ]
+                },
+                {
+                  "id": "paths100-04503",
+                  "exact": true,
+                  "complete": true,
+                  "writes": [
+                    "noLocalMark",
+                    "unclear",
+                    "unclear"
+                  ]
+                },
+                {
+                  "id": "paths100-04911",
+                  "exact": false,
+                  "complete": false,
+                  "writes": [
+                    "noLocalMark",
+                    "unclear"
+                  ]
+                },
+                {
+                  "id": "paths100-05433",
+                  "exact": false,
+                  "complete": false,
+                  "writes": [
+                    "unclear"
+                  ]
+                },
+                {
+                  "id": "paths100-05477",
+                  "exact": true,
+                  "complete": true,
+                  "writes": [
+                    "unclear"
+                  ]
+                },
+                {
+                  "id": "paths100-06928",
+                  "exact": false,
+                  "complete": false,
+                  "writes": [
+                    "sameFiniteClause",
+                    "otherLinkedClause",
+                    "otherLinkedClause",
+                    "unclear"
+                  ]
+                },
+                {
+                  "id": "paths100-07208",
+                  "exact": true,
+                  "complete": true,
+                  "writes": [
+                    "relationOnly"
+                  ]
+                },
+                {
+                  "id": "paths100-08010",
+                  "exact": true,
+                  "complete": true,
+                  "writes": [
+                    "noLocalMark",
+                    "unclear",
+                    "unclear"
+                  ]
+                },
+                {
+                  "id": "paths100-08704",
+                  "exact": false,
+                  "complete": false,
+                  "writes": [
+                    "relationOnly"
+                  ]
+                },
+                {
+                  "id": "paths100-08922",
+                  "exact": false,
+                  "complete": false,
+                  "writes": [
+                    "unclear"
+                  ]
+                },
+                {
+                  "id": "paths100-09314",
+                  "exact": false,
+                  "complete": false,
+                  "writes": [
+                    "noLocalMark",
+                    "noLocalMark"
+                  ]
+                },
+                {
+                  "id": "paths100-09388",
+                  "exact": false,
+                  "complete": false,
+                  "writes": [
+                    "noLocalMark",
+                    "unclear",
+                    "unsupportedOperation"
+                  ]
+                },
+                {
+                  "id": "paths100-09952",
+                  "exact": true,
+                  "complete": true,
+                  "writes": [
+                    "unclear",
+                    "unclear"
+                  ]
+                }
+              ]
+            },
+            "repair112-joint93": {
+              "observed": 1776,
+              "n": 1776,
+              "changed": 1152,
+              "exact": 274,
+              "complete": 249,
+              "singleBound": 0,
+              "singleStrict": 0,
+              "status": {
+                "observed": 1776,
+                "readingError": 7,
+                "missingMessage": 25
+              },
+              "anyClause": {
+                "n": 42,
+                "changed": 27,
+                "exact": 11,
+                "complete": 10,
+                "singleBound": 0,
+                "singleStrict": 0
+              },
+              "anyMark": {
+                "n": 52,
+                "changed": 32,
+                "exact": 13,
+                "complete": 12,
+                "singleBound": 0,
+                "singleStrict": 0
+              },
+              "part": {
+                "n": 25,
+                "changed": 25,
+                "exact": 11,
+                "complete": 10,
+                "singleBound": 0,
+                "singleStrict": 0
+              },
+              "bound": {
+                "n": 0,
+                "changed": 0,
+                "exact": 0,
+                "complete": 0,
+                "singleBound": 0,
+                "singleStrict": 0
+              },
+              "strict": {
+                "n": 0,
+                "changed": 0,
+                "exact": 0,
+                "complete": 0,
+                "singleBound": 0,
+                "singleStrict": 0
+              },
+              "events": {
+                "unclear": 27,
+                "noLocalMark": 11,
+                "otherDisconnectedClause": 4,
+                "otherLinkedClause": 9,
+                "unsupportedOperation": 2,
+                "relationOnly": 4
+              },
+              "visibleEvents": {
+                "noLocalMark": 11,
+                "otherDisconnectedClause": 3,
+                "unclear": 14,
+                "otherLinkedClause": 8,
+                "relationOnly": 4
+              },
+              "transactionsRejected": 0,
+              "examples": [
+                {
+                  "id": "paths100-00054",
+                  "exact": true,
+                  "complete": true,
+                  "writes": [
+                    "unclear"
+                  ]
+                },
+                {
+                  "id": "paths100-00127",
+                  "exact": true,
+                  "complete": true,
+                  "writes": [
+                    "unclear"
+                  ]
+                },
+                {
+                  "id": "paths100-00256",
+                  "exact": false,
+                  "complete": false,
+                  "writes": [
+                    "unclear",
+                    "noLocalMark",
+                    "otherDisconnectedClause"
+                  ]
+                },
+                {
+                  "id": "paths100-00949",
+                  "exact": false,
+                  "complete": false,
+                  "writes": [
+                    "unclear"
+                  ]
+                },
+                {
+                  "id": "paths100-01519",
+                  "exact": true,
+                  "complete": true,
+                  "writes": [
+                    "otherLinkedClause"
+                  ]
+                },
+                {
+                  "id": "paths100-01580",
+                  "exact": true,
+                  "complete": true,
+                  "writes": [
+                    "otherLinkedClause"
+                  ]
+                },
+                {
+                  "id": "paths100-01801",
+                  "exact": false,
+                  "complete": false,
+                  "writes": [
+                    "otherLinkedClause"
+                  ]
+                },
+                {
+                  "id": "paths100-02000",
+                  "exact": true,
+                  "complete": true,
+                  "writes": [
+                    "unclear"
+                  ]
+                },
+                {
+                  "id": "paths100-02323",
+                  "exact": false,
+                  "complete": false,
+                  "writes": [
+                    "unclear",
+                    "noLocalMark"
+                  ]
+                },
+                {
+                  "id": "paths100-03241",
+                  "exact": false,
+                  "complete": false,
+                  "writes": [
+                    "otherLinkedClause",
+                    "unsupportedOperation"
+                  ]
+                },
+                {
+                  "id": "paths100-03359",
+                  "exact": false,
+                  "complete": false,
+                  "writes": [
+                    "unclear",
+                    "relationOnly"
+                  ]
+                },
+                {
+                  "id": "paths100-03392",
+                  "exact": false,
+                  "complete": false,
+                  "writes": [
+                    "noLocalMark",
+                    "unsupportedOperation"
+                  ]
+                },
+                {
+                  "id": "paths100-03420",
+                  "exact": true,
+                  "complete": true,
+                  "writes": [
+                    "unclear"
+                  ]
+                },
+                {
+                  "id": "paths100-03786",
+                  "exact": true,
+                  "complete": true,
+                  "writes": [
+                    "otherLinkedClause"
+                  ]
+                },
+                {
+                  "id": "paths100-04139",
+                  "exact": true,
+                  "complete": true,
+                  "writes": [
+                    "relationOnly"
+                  ]
+                },
+                {
+                  "id": "paths100-04279",
+                  "exact": false,
+                  "complete": false,
+                  "writes": [
+                    "relationOnly"
+                  ]
+                },
+                {
+                  "id": "paths100-04328",
+                  "exact": false,
+                  "complete": false,
+                  "writes": [
+                    "unclear",
+                    "noLocalMark"
+                  ]
+                },
+                {
+                  "id": "paths100-04335",
+                  "exact": false,
+                  "complete": false,
+                  "writes": [
+                    "unclear",
+                    "unclear",
+                    "unclear",
+                    "unclear"
+                  ]
+                },
+                {
+                  "id": "paths100-04420",
+                  "exact": true,
+                  "complete": true,
+                  "writes": [
+                    "otherLinkedClause"
+                  ]
+                },
+                {
+                  "id": "paths100-04501",
+                  "exact": false,
+                  "complete": false,
+                  "writes": [
+                    "unclear",
+                    "unclear",
+                    "unclear"
+                  ]
+                },
+                {
+                  "id": "paths100-04503",
+                  "exact": true,
+                  "complete": false,
+                  "writes": [
+                    "noLocalMark",
+                    "unclear",
+                    "unclear"
+                  ]
+                },
+                {
+                  "id": "paths100-04911",
+                  "exact": false,
+                  "complete": false,
+                  "writes": [
+                    "noLocalMark",
+                    "unclear",
+                    "unclear"
+                  ]
+                },
+                {
+                  "id": "paths100-05433",
+                  "exact": false,
+                  "complete": false,
+                  "writes": [
+                    "unclear",
+                    "unclear"
+                  ]
+                },
+                {
+                  "id": "paths100-05863",
+                  "exact": true,
+                  "complete": true,
+                  "writes": [
+                    "unclear"
+                  ]
+                },
+                {
+                  "id": "paths100-06928",
+                  "exact": false,
+                  "complete": false,
+                  "writes": [
+                    "otherDisconnectedClause",
+                    "otherLinkedClause",
+                    "otherDisconnectedClause",
+                    "unclear"
+                  ]
+                },
+                {
+                  "id": "paths100-07208",
+                  "exact": false,
+                  "complete": false,
+                  "writes": [
+                    "relationOnly"
+                  ]
+                },
+                {
+                  "id": "paths100-08010",
+                  "exact": false,
+                  "complete": false,
+                  "writes": [
+                    "unclear"
+                  ]
+                },
+                {
+                  "id": "paths100-08116",
+                  "exact": false,
+                  "complete": false,
+                  "writes": [
+                    "noLocalMark"
+                  ]
+                },
+                {
+                  "id": "paths100-08530",
+                  "exact": true,
+                  "complete": true,
+                  "writes": [
+                    "otherLinkedClause"
+                  ]
+                },
+                {
+                  "id": "paths100-09314",
+                  "exact": false,
+                  "complete": false,
+                  "writes": [
+                    "noLocalMark",
+                    "noLocalMark",
+                    "noLocalMark",
+                    "otherDisconnectedClause"
+                  ]
+                },
+                {
+                  "id": "paths100-09388",
+                  "exact": false,
+                  "complete": false,
+                  "writes": [
+                    "noLocalMark",
+                    "otherLinkedClause"
+                  ]
+                },
+                {
+                  "id": "paths100-09952",
+                  "exact": true,
+                  "complete": true,
+                  "writes": [
+                    "unclear",
+                    "unclear"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "records": {
+    "n": 5074,
+    "raw": "527479e053377b7114524b67d4de6e058dd817b810644e253bdd53ce24b1f57a",
+    "compressed": "7a8d8f3ae865f97ce86ab4ebc8eacd7fd141ae8b62f4567dd3f79a5ac33430b8"
+  },
+  "report": "940a3ba69e95967c25f63113c2a5817368968f16d6e7c50a700c0da346e633b7"
+}
