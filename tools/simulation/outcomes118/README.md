@@ -124,11 +124,19 @@ JavaScript versus Python contribution difference using fixed nonzero test
 vectors is 8.03 × 10⁻⁹. This checks the new contribution in isolation.
 The trained quantized browser archive still needs its own evaluation.
 
-Submit the existing order74 pworker
-profile for the registered stage to train and refit, then run the shared
+Submit the order74 pworker profile for the registered stage to train and
+refit, then run the shared
 trunk59 audit and export. Keep each candidate and its raw results separate.
 
 ## Interpreting outcomes
+
+The projection cannot supply a missed call, resolve a missing node or
+restore wording outside the current SOP reading. It treats publication
+as an event, with no claim that the referenced object still exists. Current
+validation remains authoritative. A repeated failed call has no new typed
+result link to learn from. For fixed backbone weights the first operation
+and its first slot retain their original logits. Later slots can already
+use the new equality signal in that first call.
 
 The lookup order in the training set is very regular. A large gain on
 teacher-forced pointers could reflect that regularity alone. Compare actual
