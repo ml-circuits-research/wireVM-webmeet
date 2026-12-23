@@ -25,6 +25,18 @@ test('a name is completed from its other mentions and its nominal',()=>{
   assert.equal(name(read(['box','Orchard']),'box Orchard'),'Orchard')
   assert.equal(name(read(['Print','Shop']),'Print Shop'),'Print Shop')
 })
+test('a name does not take in the label of another node or the word for a node',()=>{
+  // The reader gives one nominal to the old label and the new name of a rename.
+  const scene=initial([['White Shell','red'],['Quay','red']])
+  const renamed=parameters(c,scene,'rename',{target:'obj1',name:'Rain Rail'},read('call',['White','Shell','Rain','Rail'])).name
+  assert.equal(renamed,'Rain Rail')
+  // A piece of a label of the drawing is still completed to that label.
+  assert.equal(name(read(['White','Shell']),'Shell',scene),'White Shell')
+  assert.equal(name(read('add','a',['tallwing','node']),'tallwing'),'tallwing')
+  // A nominal that also holds another label says nothing about this name, not even about its nearer words.
+  const fed=initial([['Breakfast Nook 95','red']])
+  assert.equal(name(read(['Breakfast','Nook','95','feeding','path'],'to','erwood'),'path to erwood',fed),'path to erwood')
+})
 test('an arrow moves one end to a stated pair and never leaves both selected ends',()=>{
   const scene=initial([['Ferry','red'],['Quarry','red'],['Choir','red'],['Pilot','red']])
   const ctx=()=>read('Ferry','>','Quarry','.','Pilot','>','Choir')

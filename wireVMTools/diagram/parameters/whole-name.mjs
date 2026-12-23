@@ -2,7 +2,7 @@
 // People repeat a node name when they connect it. A word that stands next to the hint every time belongs
 // to the name; a word that is missing from the other mentions does not. Falls back to the single-mention rule.
 import book from './book.mjs'
-import {folded,note,targetScope,words,occurrences,requestScope} from './scope.mjs'
+import {folded,note,targetScope,words,occurrences,requestScope,objectMentions} from './scope.mjs'
 import {completeLabel} from './label.mjs'
 
 const outer=new Set([...book.nameBoundary,...book.listJoin,...book.nameLead,...book.nameOrder])
@@ -81,10 +81,22 @@ export function wholeName(c,scene,a,context){
     const joined=(p,q)=>near(p,q)&&p.wires.some((w,k)=>p.types[k]==='syntax.nominal'&&q.wires.includes(w))
     // A name keeps its style: no lower-case word after a capitalised one, nothing after its number.
     const follows=(p,q)=>!(title(p)&&!title(q))&&!/^\d+$/.test(p.value)
+    // A nominal that runs into the label of another node of the drawing holds more than this name, as in
+    // "call White Shell Rain Rail", where the reader gives one nominal to the old label and the new name.
+    // On that side the nominal says nothing about where the name ends.
+    const labels=objectMentions(all,scene).map(m=>new Set(m.span.map(p=>p.index)))
     if(edge(all[i])&&edge(all[j])){
-      while(i&&joined(all[i-1],all[i])&&edge(all[i-1])&&!generic(all[i-1]))i--
-      while(all[j+1]&&joined(all[j],all[j+1])&&edge(all[j+1])&&follows(all[j],all[j+1])&&
-        (spans[0].length===1||/^\d+$/.test(all[j+1].value)))j++
+      const [a,b]=[i,j]
+      const other=k=>labels.some(l=>l.has(k)&&![...l].some(x=>x>=a&&x<=b))
+      while(i&&joined(all[i-1],all[i])&&edge(all[i-1])&&!generic(all[i-1])){
+        if(other(i-1)){i=a;break}
+        i--
+      }
+      while(all[j+1]&&joined(all[j],all[j+1])&&edge(all[j+1])&&follows(all[j],all[j+1])&&!generic(all[j+1])&&
+        (spans[0].length===1||/^\d+$/.test(all[j+1].value))){
+        if(other(j+1)){j=b;break}
+        j++
+      }
     }
     if((cut||i!==a0||j!==b0)&&j-i<5){
       const r=accept(all.slice(i,j+1),cut?'without the function word at its end':'the whole nominal')
