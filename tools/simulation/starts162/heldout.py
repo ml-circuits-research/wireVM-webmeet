@@ -8,6 +8,10 @@ import hashlib, json, random, re, sys
 batch = Path(__file__).resolve().parents[4]/'sop-llm-dataset/datasets/common/simulation/batches/starts162'
 part = lambda p: int(hashlib.sha256(p.encode()).hexdigest()[:8], 16)
 families = [[x for x in json.loads(l)['labels'] if not re.search(r'\d', x)] for l in (batch/'names.jsonl').open()]
+# A message that a fit has executed word for word, such as a short one without a name, is not a test.
+import gzip
+clean = lambda t: re.sub(r'\s+', ' ', t).strip().lower()
+taught = {clean(json.loads(l)['say']) for p in (batch/'episodes').glob('*.gz') for l in gzip.open(p, 'rt')}
 out = []
 for f in sorted((batch/'authored').glob('*.jsonl')):
     for l in f.open():
@@ -42,7 +46,7 @@ for f in sorted((batch/'authored').glob('*.jsonl')):
                     elif op == 'delete':
                         gone = name[a]; nodes.remove(gone); edges = [e for e in edges if gone not in e]; colours.pop(gone, None); shapes.pop(gone, None)
                     else: ok = False        # a size, or a question back to the person
-        if not ok: continue
+        if not ok or any(clean(''.join(fill(t) for t, _ in turn)) in taught for turn in turns): continue
         out.append(dict(id='h-'+r['id'], group=('several messages' if len(turns) > 1 else 'one message')+(', five nodes or more' if len(nodes) >= 5 else ''),
                         board=dict(nodes=[name[k] for k in board['nodes']], edges=[[name[a], name[b]] for a, b in board['edges']]),
                         turns=[''.join(fill(t) for t, _ in turn) for turn in turns], nodes=nodes, edges=edges, colours=colours, shapes=shapes))
