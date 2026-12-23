@@ -13,7 +13,8 @@ def _ranges(starts, lengths):
 
 
 class Paired:
-    def __init__(self, teacher, indices):
+    def __init__(self, teacher, indices, *, packed_ids=False):
+        self.packed_ids = packed_ids
         self.teacher = teacher
         self.lookup = indices['teacher']
         self.actions = indices['actions']
@@ -32,7 +33,8 @@ class Paired:
         """Return the independent view in original minibatch order. No new steps.
 
         labels, if supplied, is the full batch's 2-D gold tensor. The first
-        column of each batch is its own row number, which need not coincide.
+        column records global pack IDs for Batches, local offsets for readers
+        emitting a local stream. Explicitly bind this convention at load time.
         """
         ids = np.asarray(ids)
         if not len(ids):
@@ -73,7 +75,12 @@ class Paired:
                          edits=torch.as_tensor(np.repeat(~self.negative[rows], lengths), device=device),
                          slots=info)
         if labels is not None:
-            check_labels(selection, labels, tensor(np.repeat(in_batch, lengths)))
+            position = rows if self.packed_ids else in_batch
+            if self.packed_ids:
+                # Labels retain the pack row ID. batch[3] is the local row.
+                assert torch.equal(batch[-1][:,0], tensor(np.repeat(other, lengths)))
+                assert torch.equal(batch[3], tensor(np.repeat(np.arange(len(other)), lengths)))
+            check_labels(selection, labels, tensor(np.repeat(position, lengths)))
         return selection
 
 
@@ -148,4 +155,4 @@ def load(tag, source, data, origin):
     assert mask is None and meta['menu'] == read(runs/source/'input4.json')['menu']
     assert not b.dev.any() and meta['rows'] == proof['counts']['paired']
     with np.load(folder/'transport.npz', allow_pickle=False) as arrays:
-        return Paired(b, arrays)
+        return Paired(b, arrays, packed_ids=True)

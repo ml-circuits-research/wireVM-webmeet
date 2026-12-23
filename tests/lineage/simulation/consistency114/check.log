@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: coordinates require an exact independent suffix and immutable literals
+ok 1 - coordinates require an exact independent suffix and immutable literals
+  ---
+  duration_ms: 0.801345
+  type: 'test'
+  ...
+# Subtest: ambiguous surfaces keep the shared span evidence without using shared gold
+ok 2 - ambiguous surfaces keep the shared span evidence without using shared gold
+  ---
+  duration_ms: 0.432832
+  type: 'test'
+  ...
+# Subtest: an unmatched distractor remains in its true local domain
+ok 3 - an unmatched distractor remains in its true local domain
+  ---
+  duration_ms: 0.227393
+  type: 'test'
+  ...
+# Subtest: a result cannot shift outside its corresponding execution prefix
+ok 4 - a result cannot shift outside its corresponding execution prefix
+  ---
+  duration_ms: 0.157168
+  type: 'test'
+  ...
+# Subtest: capture validates typed choices including the actual STOP
+ok 5 - capture validates typed choices including the actual STOP
+  ---
+  duration_ms: 0.602801
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 80.449081
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.017s
+
+OK
+First-pass input4 controls and uniform legal domains {'batches': 379, 'paired': 5811, 'decisions': 17958, 'negative': 188, 'slots': 20768}
