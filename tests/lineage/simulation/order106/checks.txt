@@ -1,0 +1,70 @@
+TAP version 13
+# Subtest: four cells use archived source coordinates, including inverse SOP order
+ok 1 - four cells use archived source coordinates, including inverse SOP order
+  ---
+  duration_ms: 3.149171
+  type: 'test'
+  ...
+# Subtest: same component, shared evidence, fragment and unmarked separation stay unresolved
+ok 2 - same component, shared evidence, fragment and unmarked separation stay unresolved
+  ---
+  duration_ms: 0.803553
+  type: 'test'
+  ...
+# Subtest: repeated spans crossing the other operand are ambiguous
+ok 3 - repeated spans crossing the other operand are ambiguous
+  ---
+  duration_ms: 0.257441
+  type: 'test'
+  ...
+# Subtest: a multi-piece name cannot cross a marked boundary
+ok 4 - a multi-piece name cannot cross a marked boundary
+  ---
+  duration_ms: 0.184144
+  type: 'test'
+  ...
+# Subtest: catalog values and unsupported owners have no recoverable mention order
+ok 5 - catalog values and unsupported owners have no recoverable mention order
+  ---
+  duration_ms: 0.15152
+  type: 'test'
+  ...
+# Subtest: reject broken atom, owner, live type or source coordinates
+ok 6 - reject broken atom, owner, live type or source coordinates
+  ---
+  duration_ms: 3.504676
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 76.035597
+test_frozen_receipts (__main__.Counts.test_frozen_receipts) ... ok
+test_threshold (__main__.Counts.test_threshold) ... ok
+test_uncertain (__main__.Counts.test_uncertain) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.022s
+
+OK
+blend86 arrow wire {'same': 11735, 'OtoV': 0, 'VtoO': 0, 'unavailable': 329, 'unknownText': 3725}
+blend86 arrow pointer {'same': 6558, 'OtoV': 4505, 'VtoO': 1001, 'unavailable': 0, 'unknownText': 3725}
+blend86 typedCore wire {'same': 15385, 'OtoV': 3354, 'VtoO': 0, 'unavailable': 936, 'unknownText': 5105}
+blend86 typedCore pointer {'same': 9985, 'OtoV': 9213, 'VtoO': 477, 'unavailable': 0, 'unknownText': 5105}
+pairs96 arrow wire {'same': 13135, 'OtoV': 0, 'VtoO': 0, 'unavailable': 330, 'unknownText': 3757}
+pairs96 arrow pointer {'same': 7370, 'OtoV': 4797, 'VtoO': 1298, 'unavailable': 0, 'unknownText': 3757}
+pairs96 typedCore wire {'same': 16829, 'OtoV': 3407, 'VtoO': 0, 'unavailable': 944, 'unknownText': 5119}
+pairs96 typedCore pointer {'same': 10887, 'OtoV': 9740, 'VtoO': 553, 'unavailable': 0, 'unknownText': 5119}
+whole99 arrow wire {'same': 13285, 'OtoV': 0, 'VtoO': 0, 'unavailable': 330, 'unknownText': 3766}
+whole99 arrow pointer {'same': 7453, 'OtoV': 4826, 'VtoO': 1336, 'unavailable': 0, 'unknownText': 3766}
+whole99 typedCore wire {'same': 17845, 'OtoV': 3542, 'VtoO': 0, 'unavailable': 967, 'unknownText': 5233}
+whole99 typedCore pointer {'same': 11570, 'OtoV': 10180, 'VtoO': 604, 'unavailable': 0, 'unknownText': 5233}
+clauses99 arrow wire {'same': 15409, 'OtoV': 0, 'VtoO': 0, 'unavailable': 333, 'unknownText': 3774}
+clauses99 arrow pointer {'same': 8556, 'OtoV': 5338, 'VtoO': 1848, 'unavailable': 0, 'unknownText': 3774}
+clauses99 typedCore wire {'same': 25983, 'OtoV': 4822, 'VtoO': 0, 'unavailable': 1407, 'unknownText': 5302}
+clauses99 typedCore pointer {'same': 16859, 'OtoV': 14175, 'VtoO': 1178, 'unavailable': 0, 'unknownText': 5302}
