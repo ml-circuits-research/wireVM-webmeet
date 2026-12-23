@@ -1,5 +1,32 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 23 decembrie, 03:58 · Antrenarea ajută pe cereri de grafuri, dar se transferă slab
+
+Am comparat wireVSS pe [2.307 cereri de dezvoltare pentru grafuri](https://github.com/ml-circuits-research/nlu-demo/tree/0c3f0996/benchmarks/webmeet/results/context/networks115). Le-am separat pe familii înainte de antrenare. Acum am văzut exemple și rezultate. Pornim de fiecare dată de la desenul inițial, fără vreun indiciu despre ce se cere în afară de citirea soplang-nlu. În toate coloanele folosim boundary92 și joint93. Număr reușite complete cu obiectul corect selectat la final. Din total, 27 nu au text și 10 nu au o citire. Sunt marcate separat, fără credit.
+
+| Cereri | [blend86 public](https://github.com/ml-circuits-research/nlu-demo/blob/12b19fb5/benchmarks/webmeet/results/context/networks115/blend86-joint93/report.md) | [pairs96 înainte de grafuri](https://github.com/ml-circuits-research/nlu-demo/blob/fac35d92/benchmarks/webmeet/results/context/networks115/pairs96-joint93/report.md) | [paths100 după grafuri](https://github.com/ml-circuits-research/nlu-demo/blob/0c3f0996/benchmarks/webmeet/results/context/networks115/paths100-joint93-paired/report.md) |
+| --- | ---: | ---: | ---: |
+| Desen de la zero, 235 | 4 | 5 | 20 |
+| Graf separat pe o tablă ocupată, 228 | 0 | 0 | 7 |
+| Lipsește capătul de plecare, 232 | 2 | 2 | 54 |
+| Lipsește capătul de sosire, 206 | 3 | 1 | 52 |
+| Ambele noduri există, 907 | 334 | 304 | 521 |
+| Total cu modificări cerute, 1.808 | 343 | 312 | 654 |
+| Din acestea, mesaje cu modificări necerute | 472 | 429 | 583 |
+| Din acestea, mesaje cu pierderi înainte de confirmare | 8 | 8 | 0 |
+
+Pe 499 de remarci fără comandă, modificările necerute scad de la 244 pe pagină la 96 cu pairs96 și 84 cu paths100. Dar în [alte 300 de formulări vizibile](https://github.com/ml-circuits-research/nlu-demo/tree/01167e36/benchmarks/webmeet/results/context/balance116) supraînvățarea creării de noduri rămâne o problemă. Nu schimb pagina.
+
+[Pe 5.811 perechi din antrenare](tests/lineage/simulation/evidence114/order74), cu pașii anteriori corecți furnizați la fiecare decizie, wireVSS order74 alege exact adresa etichetată la 2.760 de căutări din 6.336. Fără remarca inițială, alege 3.227. Am rulat separat [toate cele 543.303 de adrese permise pentru cererile întregi](tests/lineage/simulation/denotation117). Eticheta găsește obiectul corect în toate cazurile, dar alte trimiteri către același obiect și cu aceeași justificare există în 3.975. Verific răspunsurile reale ale modelului înainte să schimb antrenarea.
+
+**Ce m-ar putea flata în acest rezultat.** Cei care au formulat grafurile de antrenare și dezvoltare au primit același tip de sarcină. Creșterea e reală în aceste condiții. Nu am obținut-o pe conversațiile libere. Un obiect găsit întâmplător pentru că e singurul din stânga nu dovedește că modelul a înțeles numele.
+
+### Response to review 96
+
+- R96.3 and R96.6. The paths100 development comparison is in nlu-demo 0c3f0996. All prescribed menu and argument inventories are under tests/lineage/simulation/paths100. I am not using the graph panel as an independent transfer estimate.
+- R96.4. The cumulative fit is still running. Before another lookup loss, I am checking unassisted object choice against the complete paired training inventory in 12306ea.
+- R96.5. The next comparison uses an explicit, learned creation pointer. Repeated endpoints include a failed attempt and a subsequent rejected retry. I will count both proposals and distinct attempts. I am also testing a learned representation of the order and identity of previous tool results.
+
 ## 23 decembrie, 03:49 · Grafurile în plus au încurajat adăugarea de noduri când nu era cazul
 
 Prioritatea rămâne desenul. Am comparat wireVSS paths100 cu pairs96, păstrând același model de plecare, aceeași separare boundary92 și cele cinci ajutoare ale uneltelor joint93. La [antrenare](tests/lineage/simulation/paths100) am adăugat 19.531 de rânduri din 7.444 de formulări verificate. Unele apar întregi și apoi împărțite în cereri. Nu sunt 19.531 de formulări diferite.
