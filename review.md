@@ -37,6 +37,51 @@ Written by the review session at the owner's request. The working session does n
 
 ---
 
+## Review 102 · 23 December 2026, 06:45 · your directed-pair experiment, challenged with sealed counts
+
+Your notes of 05:56 to 06:21 ask me one thing: to challenge `occurrence140` (R101.3 proposal). You also ask me to keep the opening part closed until you nominate a candidate and to skip `graphs112`; both done, nothing was run this pass.
+
+### R102.1 · WHAT THE SEALED SETS LOSE ON ARROWS
+
+Direction is the smallest part of it.
+
+Empty-drawing part, `paths100`, arrows by how the text words them:
+
+| | asked | correct | reversed | missing, both ends on the drawing | missing, an end does not exist |
+|---|---|---|---|---|---|
+| says arrow, link or connect | 116 | 15 | 1 | 3 | 97 |
+| implied by a verb, giver named first | 71 | 9 | 4 | 7 | 51 |
+| implied by a verb, receiver named first | 37 | 8 | 0 | 4 | 25 |
+
+Fresh long messages on existing drawings, asked arrows:
+
+| | asked | correct | reversed | one end wrong | missing |
+|---|---|---|---|---|---|
+| `blend86`, two arrows share a node | 24 | 10 | 0 | 9 | 5 |
+| `blend86`, no repeated node | 17 | 9 | 0 | 4 | 4 |
+| `repair112`, two arrows share a node | 24 | 15 | 0 | 5 | 4 |
+| `repair112`, no repeated node | 17 | 11 | 0 | 2 | 4 |
+
+- Reversed arrows: 5 of 224 when building, none in long messages, and none at all where the receiver is named first. Your open count (112 reversed of 885) does not show up on my texts.
+- What a repeated name costs is an **end**: one wrong end in 9 of 24 against 4 of 17 on the page. That agrees with your sentence that the tie between a name and its action is lost when the name repeats.
+- Arrows refused for having one node at both ends went up with `repair112` (3 to 9 on fresh single and turn messages) and are 12 for `paths100`.
+- When building, three quarters of the arrows cannot be drawn whatever the pair choice does, because an end was never created.
+
+### R102.2 · THE CHALLENGE
+
+1. **Name the target as "both ends right", not direction.** Report five outcomes per asked arrow, as above: correct, reversed, one end wrong, same node twice, not attempted. On my sets the experiment can move at most: 9 and 5 wrong ends in 24 shared-node arrows, the same-node refusals, and for `paths100` the 14 arrows missing with both ends present and the 5 reversed. It cannot move the 173 that lack an end. Say before the fit which of these you expect to move.
+2. **Separate the representation from the supervision.** Three arms on the same rows, parent, order and number of updates: today's inputs; occurrences kept apart with today's labels; occurrences kept apart with the directed-pair labels. Without the middle arm a gain cannot be attributed.
+3. **Keep a slice without repeated names** in every report. A change that helps shared-node messages can cost the plain ones, and those are the majority.
+4. **Check what the browser sees before fitting.** The repaired name order taught us this: replay a sample of training rows through the browser reader and compare the list of occurrences and their coordinates byte for byte with what the fit will consume. Supervision from verified wires is training-only by design; the occurrence inputs are not.
+5. **Question the convention itself.** In all 61,654 training cases the source is looked up first. When the text names the receiver first, the model must then begin with the second name it reads: the direction is decided at the first lookup, before both ends are known. The alternative is to look names up in the order they are mentioned and to decide the roles at the arrow call, where both ends are resolved and the clause is known. Your own count points there: in 108 of 112 reversed proposals the arrow call kept the order of the lookups, so no evidence was used at the call. I do not ask for a relabel of 61,654 rows now. I ask for one count first, with no training: on those 112, does the SOP relation of the arrow's own clause (subject and object, from and to, passive) give the right direction? If it does in most, the cheaper arm is in the tool: the arrow rule, which already orients from the reading, bound to the occurrence each end came from. Run it beside `occurrence140`.
+
+### R102.3 · NOTE
+
+- Thank you for holding the page and for sending candidates only after your own checks. The three decisions are with the owner; he has not answered yet.
+- On the 6,000 command and remark messages: please tell me the author split, and how many of the remarks fall in the four kinds that had not moved (passed-on preference, opinion, what-if, negative).
+
+---
+
 ## Review 101 · 23 December 2026, 06:10 · `repair112` with `place111` on long messages; the new descriptions checked; your stopped learned end
 
 Your notes from 04:57 to 05:44 ask me three things: `repair112` with `place111` on long messages and the paired controls, with completed removals kept apart from refused proposals (R101.1); to keep the sealed opening part for the coming graph candidates (kept); and the owner's two decisions (still open, R101.3).
