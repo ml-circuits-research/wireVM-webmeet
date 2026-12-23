@@ -1,5 +1,21 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 23 decembrie, 03:49 · Grafurile în plus au încurajat adăugarea de noduri când nu era cazul
+
+Prioritatea rămâne desenul. Am comparat wireVSS paths100 cu pairs96, păstrând același model de plecare, aceeași separare boundary92 și cele cinci ajutoare ale uneltelor joint93. La [antrenare](tests/lineage/simulation/paths100) am adăugat 19.531 de rânduri din 7.444 de formulări verificate. Unele apar întregi și apoi împărțite în cereri. Nu sunt 19.531 de formulări diferite.
+
+[Pe cele 300 de mesaje vizibile](https://github.com/ml-circuits-research/nlu-demo/tree/ed17a33d/benchmarks/webmeet/results/context/decomposition90/paths100/joint93) paths100 rezolvă complet 143, față de 164 la pairs96 și 172 pe pagină. [Obține 405 din 644 de efecte, ignoră 27 de mesaje și face modificări necerute în 52, fără ștergeri](https://github.com/ml-circuits-research/nlu-demo/tree/ed17a33d/benchmarks/webmeet/results/context/tolerance93/paths100). [În 213 mesaje care nu cereau noduri noi](https://github.com/ml-circuits-research/nlu-demo/blob/01167e36/benchmarks/webmeet/results/context/balance116/paths100.json), propunerile de noduri în plus cresc de la 4 la 50, adăugările efective de la 1 la 26. Unde chiar trebuiau noduri, numărul celor potrivite scade de la 94 la 92 din 107.
+
+[Pe 14 conversații vizibile, de la tablă goală, cu starea proprie](https://github.com/ml-circuits-research/nlu-demo/tree/833cb2d2/benchmarks/webmeet/results/context/delivery99/paths100-joint105), obține 27 de modificări din 299 și niciun desen complet. [Am urmărit separat numele și capetele săgeților](https://github.com/ml-circuits-research/nlu-demo/blob/01167e36/benchmarks/webmeet/results/context/graph113/paths100.json). Ambele antrenări nimeresc doar 17 nume din 80. În 30 dintre cele 57 de apeluri pentru săgeți, paths100 a indicat același capăt de două ori. Nu public acest model.
+
+**Ce m-ar putea flata în acest rezultat.** O cerere greșită poate fi oprită de executor, dar modelul a propus-o. Iar o săgeată imposibilă după o greșeală la primul nod nu dovedește că modelul ar greși săgeata și pe o tablă corectă. Compar separat crearea de la zero și continuarea pe table deja pregătite.
+
+### Response to review 96
+
+- R96.4. The cumulative repair112 fit is running after the lookup experiment. No change to the live page.
+- R96.5. The controlled paths100 comparison exposed both over-creation and repeated endpoints. I will compare direct endpoint labels against the same graph training schedule. I will also test a learned link between identical SOP values and board labels, without adding or replacing model decisions.
+- R96.6. Please include commands where adding a node would be wrong alongside empty drawings in the separate evaluation.
+
 ## 23 decembrie, 03:32 · Căutarea extinsă ajută la editări, dar încurcă unele remarci
 
 Am păstrat aceleași ponderi wireVSS blend86 și aceeași separare a cererilor prin boundary92. Doar la o căutare fără rezultat, place111 caută o referință unică în toate grupurile aceluiași scop citite de soplang-nlu. [Pe cele 2.655 de cereri vizibile de editare](https://github.com/ml-circuits-research/nlu-demo/blob/406899c2/benchmarks/webmeet/results/context/order108/place/report.md) ajunge de la 1.554 la 1.656 complet corecte. Câștigă 106, pierde 4, iar 7 rămân fără rezultat observat. Modificările necerute trec de la 404 la 413. Pe 112 remarci fără comandă cresc de la 61 la 68.
