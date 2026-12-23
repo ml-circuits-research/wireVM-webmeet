@@ -32,6 +32,10 @@ export function record(position,type,rows){
 const name=type=>type.replace('tool.draw-','').replace('tool.','').replaceAll('-',' ')
 export function describeReceipt(r){
   if(r.resolution?.decision==='ask')return r.issue
+  if(!r.issue&&r.resolution?.disclosure){
+    const {source,label}=r.resolution.disclosure
+    return 'I took “'+source+'” to mean '+label+'.'
+  }
   if(r.issue)return 'Could not '+name(r.type)+' ('+r.position+'). '+r.issue
   if(r.status==='missing')return 'No matching object for lookup '+r.position+'.'
   if(r.status==='ambiguous')return 'Several objects match lookup '+r.position+'.'
@@ -58,7 +62,7 @@ export function summarize(result,receipts){
   }
   const failed=receipts.filter(r=>r.issue)
   const reports=receipts.map(describeReceipt).filter(Boolean)
-  if((failed.length||reports.length>1)&&reports.length){
+  if((failed.length||reports.length>1||receipts.some(r=>r.resolution?.disclosure))&&reports.length){
     const question=result.interviewQuestion
     const other=result.response?.split('\n').filter(t=>t!==question&&!reports.includes(t))??[]
     if(!result.knowledgeReads&&result.observations.some(w=>w.type==='knowledge.answer'))reports.push(...other)

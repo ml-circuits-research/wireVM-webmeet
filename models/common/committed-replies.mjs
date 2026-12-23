@@ -1,3 +1,5 @@
+import {describeReceipt} from '../../wireVMTools/common/receipts.mjs'
+
 // Presentation only. Call after commit and reset consent. A finding is not an
 // answer until a real vm.result reports it. Neither API attempts nor the
 // executor's private (possibly expanded) call stream are answer sources.
@@ -90,7 +92,12 @@ export function committedReplies(result,{get,activeMemory,evidence,catalog}){
 
 // Canonical English spoken turn. Evidence labels and UI translations are presentation metadata.
 export function presentedReply(result,context){
-  const {text:answer,sources,speech}=committedReplies(result,context)
+  const {text:bodyText,sources,speech}=committedReplies(result,context)
+  // An answer from a later module can replace the last board reply. Keep
+  // visible inferences in the same committed turn and history in that case.
+  const notices=(result.receipts??[]).filter(r=>!r.issue&&r.resolution?.disclosure)
+    .map(describeReceipt).filter(line=>!bodyText.split('\n').includes(line))
+  const answer=notices.length?[...new Set(notices),bodyText].filter(Boolean).join('\n'):bodyText
   const facts=result.observations.filter(w=>w.type==='knowledge.answer')
   const knowledge=facts.length>0
   const citations=knowledge?sources.map(s=>({title:s})):[]

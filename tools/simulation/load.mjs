@@ -42,6 +42,15 @@ export async function loadCandidate(mode,path,available,trace,{reusePrefix,profi
   }
   if(info.simulation.nominalSpans)runtime.host.nominalSpans=true
   const active=await policy(runtime,info.simulation.arm,available)
+  if(info.simulation.quantityMenu){
+    if(mode!=='wireVSS'||!info.simulation.sourceOrder||!info.simulation.quantityOverlay)
+      throw Error('Wrong count contract')
+    const {install}=await import('./quantity100/runtime.mjs')
+    const {fixtures,sha}=await import('./quantity100/sources.mjs')
+    const file=new URL('../../tests/lineage/simulation/quantity100/menu.json',import.meta.url)
+    if(sha(await readFile(file))!==info.simulation.quantityMenu)throw Error('Wrong numeric menu')
+    await install(active,await fixtures())
+  }
   const item=manifest.active[mode]
   const result=await openStrategy(mode,{item,runtime:active,trace,reusePrefix,profileCost,load:k=>k===item.name+'.zip'?bytes:asset(k)})
   if(active.remember){

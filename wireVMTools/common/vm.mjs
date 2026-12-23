@@ -84,10 +84,23 @@ export function begin(c,parse,s,sentences,provided=[]){
   check(mem.size<c.workingWires,'Input exceeds working memory')
   checkLinks(state,mem)
   checkLinks(inputs,mem)
+  // Extend only a declared menu. No number may arrive from UI arguments.
+  const quantity=c.quantity?.prepare(inputs)
+  if(quantity){
+    for(const w of quantity.added){
+      check(w.type==='vm.num'&&!mem.has(w.id),'Invalid number pointer')
+      inputs.push(w)
+      mem.set(w.id,w)
+    }
+    check(mem.size<c.workingWires,'Input exceeds working memory')
+    // prepare() validates the extension schema. Verify live membership too.
+    for(const w of quantity.added)check(quantity.accepts('tool.draw-node','name',w,mem),'Unbound quantity')
+  }
   const evidence=new Set(inputs.map(w=>w.id))
   const scope=c.connectHints||c.endpointHints||c.targetHints||c.segmentValues||c.parameterRules&&Object.values(c.parameterRules).some(Boolean)?
     requestScope(sentences,c.segmentValues):undefined
   if(scope&&sentences.preceding)scope.preceding=sentences.preceding
+  const parameterLog=scope?.notes??(quantity?[]:undefined)
   let {scene,focus,pending,names}=s
   let world=s.world??emptyWorld()
   let d=0,revision='rev',matches=[],response='',history='',reply='',svg=''
@@ -119,17 +132,19 @@ export function begin(c,parse,s,sentences,provided=[]){
     const i=c.ops.indexOf(type)
     check(i>0&&calls.length<c.limit,'Unknown tool or too many calls')
     check(same(Object.keys(args).sort(),[...c.slots[i]].sort()),'Wrong arguments')
+    const counted=quantity?.accepts(type,'name',mem.get(args.name),mem)
     const a=Object.create(null)
     for(const [k,v] of Object.entries(args)){
       const w=mem.get(v),target=c.types[i][k]
       check(w&&(w.type===target||target==='draw.object'&&object(w)||
+        counted&&k==='name'||
         c.endpointHints&&endpointValue(type,k,w,evidence,mem)||
         c.targetHints&&targetValue(type,k,w,evidence,mem)),'Missing or incompatible reference '+v)
       if(k==='distance')check(evidence.has(v),'Distance needs explicit evidence')
       if(object(w))item(v)
       if(w.type==='draw.revision')check(v===revision,'Stale revision')
       if(w.type==='channel.turn')check(v==='user','Wrong turn')
-      if(k!=='revision')a[k]=unpack(v)
+      if(k!=='revision'&&!(counted&&k==='name'))a[k]=unpack(v)
     }
     const from=events.length
     const by=call(type,args)
@@ -139,7 +154,13 @@ export function begin(c,parse,s,sentences,provided=[]){
       response=text
       return put(wire(id(),'vm.result',ref('by',by),atom('status',status),str('text',text)))
     }
-    if(c.dialogue?.includes(type)){
+    if(counted){
+      const result=quantity.apply({by,mem,scene,history,put})
+      ;({scene,focus,pending,revision,matches,response}=result)
+      parameterLog.push({...result.receipt,rule:'quantity',decision:'hint',overrode:false,
+        confidence:'none',hint:{...args},resolved:{count:result.receipt.proof.quantity},
+        reason:'typed current cardinal selected by policy',used:[],consumed:[],skipped:[]})
+    }else if(c.dialogue?.includes(type)){
       const associations=s.associations?.map(w=>[get(graph.get(get(w,'subject')),'key'),get(graph.get(get(w,'parent')),'key'),get(w,'role')])
       const updated=perform({book:c.book,op,args,mem,evidence,id,put,answer,index:s.index,associations},world,names)
       world=updated.world
@@ -154,7 +175,9 @@ export function begin(c,parse,s,sentences,provided=[]){
     const changedDocument=scene!==previous.scene||focus!==previous.focus||pending!==previous.pending
     const changedMemory=world!==previous.world||names!==previous.names
     const results=events.slice(from)
-    checkEffect(results,mem,[...(changedDocument?['document']:[]),...(changedMemory?['memory']:[])],c.endpointHints,c.targetHints)
+    const writes=[...(changedDocument?['document']:[]),...(changedMemory?['memory']:[])]
+    if(counted)quantity.check(results,mem,writes)
+    else checkEffect(results,mem,writes,c.endpointHints,c.targetHints)
     if(changedDocument){
       if(previous.scene!==scene)verifyEdits(c,previous.scene,scene,results,revision)
       graph=changeState(c,graph,'document',{scene,focus,pending})
@@ -235,18 +258,19 @@ export function begin(c,parse,s,sentences,provided=[]){
   function savepoint(){
     check(!finished&&!aborted,'Transaction has ended')
     const old={graph,scene,focus,pending,names,world,d,revision,matches,response,history,reply,svg}
-    const prior=scope?.notes.length,lookups=scope?.references.length
+    const prior=parameterLog?.length,lookups=scope?.references.length
     const n=events.length,m=calls.length
     return ()=>{
       check(!finished,'Transaction has ended')
       for(const w of events.splice(n))mem.delete(w.id)
       calls.length=m
-      if(scope){scope.notes.length=prior;scope.references.length=lookups}
+      if(parameterLog)parameterLog.length=prior
+      if(scope)scope.references.length=lookups
       ;({graph,scene,focus,pending,names,world,d,revision,matches,response,history,reply,svg}=old)
       aborted=false
     }
   }
-  return {state,inputs,step,finish,events,calls,preview,verify,parameterLog:scope?.notes,...c.partialResults?{savepoint}:{},get circuit(){return graph},
+  return {state,inputs,step,finish,events,calls,preview,verify,parameterLog,...c.partialResults?{savepoint}:{},get circuit(){return graph},
     get projection(){check(!aborted,'Transaction has ended');return {scene,focus,pending,names,world,revision,response,reply,svg}}}
 }
 export const program=calls=>calls.map(serialize).join('\n')

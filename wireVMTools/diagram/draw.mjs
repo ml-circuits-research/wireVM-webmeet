@@ -76,7 +76,7 @@ export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same,scope},draft
     check(new Set(list).size===list.length,'Select distinct nodes.')
     add('selection',ref('source',by),...list.map(k=>ref('member',k)))
   }else if(op==='find'){
-    const result=resolveReference(c,scene,a.query,focus,scope)
+    const result=resolveReference(c,scene,a.query,focus,scope,{type:'tool.draw-find',args,mem,evidence})
     matches=result.objects
     response=matches.map(k=>item(k).label||item(k).kind+' '+k).join(', ')||'No match.'
     add('outcome',ref('by',by),ref('revision',revision),atom('status',result.status),
@@ -130,7 +130,13 @@ export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same,scope},draft
         a=connectParameters(c,scene,focus,a,args,scope,evidence,mem)
       }else if(c.targetHints&&mem.get(args.target)?.type==='vm.value'){
         a=targetParameters(c,scene,focus,op,a,args,scope,evidence,mem)
-      }else a=parameters(c,scene,op,a,scope)
+      }else{
+        const updated=c.linkParameters?.(c,scene,a,scope,{type:'tool.draw-'+op,args,mem,evidence})
+        if(updated?.resolution){
+          scope.notes.push(updated.resolution)
+          a=updated.resolved
+        }else a=parameters(c,scene,op,a,scope)
+      }
       const newInTurn=op==='set'&&a.property==='shape'&&!s.scene.objects.some(o=>o.id===a.target)
       ;[scene,focus]=edit(c,scene,op,a,newInTurn)
     }

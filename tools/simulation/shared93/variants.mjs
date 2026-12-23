@@ -22,6 +22,16 @@ export async function configure(name,model,runtime){
     support93:{base:'components',support:true},
     shared93:{base:'shared'},
     joint93:{base:'boundary',lookup:true},
+    local107:{base:'boundary',lookup:true,unique:'local'},
+    unique107:{base:'boundary',lookup:true,unique:'goal'},
+    position107:{base:'boundary',lookup:true,unique:'position'},
+    strict95:{base:'boundary',recover:'strict'},
+    evidence95:{base:'boundary',recover:'evidence'},
+    strictlookup95:{base:'boundary',lookup:true,recover:'strict'},
+    evidencelookup95:{base:'boundary',lookup:true,recover:'evidence'},
+    arrow99:{base:'boundary',lookup:true,links:['arrow']},
+    rename99:{base:'boundary',lookup:true,links:['rename','node','set']},
+    both99:{base:'boundary',lookup:true,links:['rename','node','set','arrow']},
     supported93:{base:'shared',support:true},
     sharedlookup93:{base:'shared',lookup:true},
     supportlookup93:{base:'components',support:true,lookup:true},
@@ -69,6 +79,25 @@ export async function configure(name,model,runtime){
     project=b.default
   }
   if(description.lookup)runtime.host.parameterRules.lookup=true
+  if(description.unique){
+    files.push('tools/simulation/unique107/resolve.mjs','wireVMTools/common/receipts.mjs',
+      'models/common/committed-replies.mjs',
+      'wireVMTools/diagram/parameters/target.mjs','wireVMTools/diagram/draw.mjs')
+    runtime.host.unique107=description.unique
+    runtime.host.resolveMissing=(await import('../unique107/resolve.mjs')).unique107
+  }
+  if(description.recover){
+    files.push('tools/simulation/resolution95/resolve.mjs','tools/simulation/resolution95/candidates.mjs',
+      'wireVMTools/diagram/parameters/target.mjs','wireVMTools/diagram/draw.mjs')
+    runtime.host.resolution95=description.recover
+    runtime.host.resolveMissing=(await import('../resolution95/resolve.mjs')).resolve95
+  }
+  if(description.links){
+    files.push('tools/simulation/links99/links.mjs','wireVMTools/diagram/draw.mjs')
+    runtime.host.links99='local-v1'
+    runtime.host.links99Operations=description.links.map(k=>'tool.draw-'+k)
+    runtime.host.linkParameters=(await import('../links99/links.mjs')).links99
+  }
   if(description.support)project=withSharedSyntax(model,project)
   return {project,description,files,lookup:!!description.lookup}
 }

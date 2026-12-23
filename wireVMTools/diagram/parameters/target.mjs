@@ -15,7 +15,8 @@ function lookupScope(scope){
   return {...scope,notes}
 }
 
-export function resolveReference(c,scene,query,focus,scope){
+export function resolveReference(c,scene,query,focus,scope,call){
+  const before=scope?.notes.length
   const enhanced=scope&&(scope.selected||c.parameterRules?.lookup)
   const local=enhanced?lookupScope(scope):scope
   const start=local?.notes.length
@@ -25,6 +26,16 @@ export function resolveReference(c,scene,query,focus,scope){
   const result=linked??direct
   if(scope&&!enhanced&&result.status==='found'&&result.objects.length===1)
     scope.references.push({id:result.objects[0],query:linked?scope.notes.at(-1).resolved.query:query})
+  if(result.status==='missing'&&scope&&call&&c.resolveMissing){
+    const extra=c.resolveMissing(c,scene,query,focus,scope,call,result)
+    const note=scope.notes.length>before?scope.notes.pop():undefined
+    const merged=extra.resolution
+    if(note)merged.initial=note
+    scope.notes.push(merged)
+    if(extra.result.status==='found'&&extra.result.objects.length===1)
+      scope.references.push({id:extra.result.objects[0],query:merged.resolved.query})
+    return extra.result
+  }
   return result
 }
 
@@ -37,7 +48,7 @@ export function targetParameters(c,scene,focus,op,hint,args,scope,evidence,mem){
     throw Error('Edit target requires a current reference')
   const local={...scope,notes:scope.notes.slice(),references:scope.references.slice()}
   const lookup=selectedScope(local,{query:id})
-  const result=resolveReference(c,scene,hint.target,focus,lookup)
+  const result=resolveReference(c,scene,hint.target,focus,lookup,{type:'tool.draw-'+op,args,mem,evidence})
   const selected=result.status==='found'&&result.objects.length===1&&
     scene.objects.find(o=>o.id===result.objects[0])
   const resolution=local.notes[scope.notes.length]
