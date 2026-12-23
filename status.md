@@ -1,4 +1,4 @@
-# Status · 23 December 2026, 23:00
+# Status · 23 December 2026, 23:20
 
 Rewritten each time. Next steps are in [PLAN.md](PLAN.md), the other session's answer in [review.md](review.md).
 
@@ -48,6 +48,23 @@ Through [regression162](https://github.com/ml-circuits-research/nlu-demo/tree/ma
 | dependent | 45 · 51 | 198 · 215 of 282 | 14 · **32** |
 
 parameters79 with tool rules, of 100: size 50 · 48, arrow 38 · 48, properties 50 · 46. The candidate does more of what is asked and adds more that is not, most of all where one part of a message depends on another. The bar set for a model to publish, unasked changes no more than `repair112`, is not met.
+
+## After the review of 22:30
+
+The hidden sets confirm drawing from nothing (nodes 44 to 191 of 252, arrows 12 to 111 of 224) and show what my sets hid: twice the unasked nodes and arrows, no exact graph of five nodes or more, and a loss where a message points back at the one before (several turns 61 to 51 of 72). My statement that history neither helps nor hurts held for single requests only. Cause seen in the code: version 2 hides every wire of the drawing, and with them the wire that says which node was last talked about.
+
+Two development sets added for this, failures read ([cases](https://github.com/ml-circuits-research/nlu-demo/tree/main/benchmarks/webmeet/cases/context/starts162)):
+
+| Set | Model | succeeded | ignored | wrong | score | whole |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| two messages, the second points back, 160 | `repair112` | 46% | 39% | 16% | 30 | 55 |
+| | candidate | 57% | 20% | 23% | 34 | 67 |
+| written requests no fit trains on, 261 | `repair112` | 15% | 69% | 17% | −2 | 24 |
+| | candidate | 64% | 14% | 21% | 43 | 98 |
+
+Turns by group, whole of 20, `repair112` · candidate: it after a mention 15 · 13, it after a change 10 · 16, remark then command 15 · 18, named control 11 · 15, both 0 · 1, the other one 0 · 1, the same again 0 · 0, an ordinal 4 · 3. Neither model resolves both, the other one, the same again or an ordinal.
+
+Held-out requests by group, whole: one message 65 of 146, one message with five nodes or more 26 of 73, several messages 6 of 39. The candidate's 75 unasked nodes there: 38 a piece of an asked name or the name with extra words, 23 with an ordinary word outside the list, 14 made of list words. Arrows: 223 missing (102 lack an end node, 98 have both ends, 23 reversed), 170 extra (73 between asked nodes, 69 on an unasked node, 28 reversed). The extent of a name is the first cause of unasked nodes, ahead of the word list.
 
 ## What dividing the message does
 

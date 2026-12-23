@@ -8,21 +8,22 @@ O formulare învățată e un șablon și trebuie să meargă cu orice nume. Mod
 
 ## Ce mai am de făcut, în ordine
 
-1. **Care cuvinte sunt nume** (rulează acum, gata pe la miezul nopții). Cauză găsită pentru schimbările necerute: lista de 789 de cuvinte de structură vine doar din lotul meu; un cuvânt obișnuit din afara ei („draft”, „seating map”) ajunge la model ca gol și e luat drept nume: 21 din 35 de noduri necerute pe decomposition90. Versiunea 3, de probă: listă din tot textul de antrenare (9.230 de cuvinte), iar orice cuvânt dintr-o etichetă aflată pe desen e nume oricum. Aceleași date, aceleași două antrenări, aceleași măsurători ca la candidat. Rămâne una singură dintre versiunile 2 și 3.
-2. **Schimbările necerute** sub nivelul lui `repair112` pe decomposition90 (azi 17 · 15 · 32 față de 12 · 11 · 14). Dacă pasul 1 nu ajunge: registrul de candidați în starea lumii, citit de toolul de căutare, pentru părțile de mesaj care depind una de alta și pentru trimiterile fără nume.
-3. **Profil și cunoștințe** în noua codificare: 24.521 de rânduri din lotul `repair112` și 29.586 din loturile vechi, aduse la aceeași formă de rând. Starea conversației se reface cu vederea veche, iar cererea curentă se codifică cu cea nouă. La profil, întrebarea deschisă trebuie să rămână vizibilă. Apoi testele lor: Knowledge, lookup41, întreruperi.
-4. **Aceeași codificare în pagină**: lista de cuvinte și ponderile tăietorului ca fișiere ale paginii, versiunea citită din arhivă, test de egalitate între ce vede modelul în browser și la antrenare.
-5. **Date**: formulări mai variate (scorul la cereri noi nu crește cu antrenarea), rândurile vechi lăsate afară recitite, datele întâmplătoare din rezultatele toolurilor (poziție, lățime) scoase din ce vede modelul.
-6. **Modelul final**: toate testele vechi și noi, `build-review`, apoi locul de verificare, tabelul sigilat, acordul proprietarului.
+Review-ul vine o dată pe oră. Țin status.md și planul la zi în fiecare oră și citesc review.md înaintea fiecărui pas.
+
+1. **Care listă de cuvinte rămâne** (versiunea 3, măsurătoarea se termină acum): lista din tot textul de antrenare, cu numele de pe desen mascate oricum, față de lista de 789. Una dintre versiunile 2 și 3 se șterge.
+2. **Registrul conversației vizibil pentru model** (răspuns la punctul 1 din review). Versiunea 2 ascunde tot desenul, inclusiv firul „despre acest nod s-a vorbit”, întrebarea deschisă și selecția. Următoarea versiune ascunde numai conținutul desenului și le lasă pe acestea. Prag: setul nou de două mesaje, mai ales „it după o pomenire”, și conversațiile ascunse cu mai multe mesaje, cel puțin la nivelul modelului din pagină.
+3. **Întinderea numelui**, prima cauză a nodurilor necerute (38 din 75 pe setul de dezvoltare): citesc eșecurile de pe cererile neantrenate și repar regula din toolul de noduri care completează sau taie numele.
+4. **Nodurile pomenite în mesajul dinainte, în registru** (punctul 6 din review), cu reguli în toolul de căutare pentru both, the other one, the same again, ordinale. Azi niciun model nu le rezolvă (0–4 din 20).
+5. **Grafuri de cinci noduri sau mai multe**: săgeți lipsă și în plus între noduri cerute; după 2–4 văd ce rămâne și dacă e nevoie de date.
+6. **Profil și cunoștințe** în noua codificare, cu verificarea că un prim mesaj de desen nu e luat drept interviu.
+7. **Aceeași codificare în pagină**, cu amprenta intrării verificată și pe pagina construită (punctul 2 din review), inclusiv ștergerea, care în pagină întreabă întâi.
+8. **Modelul final**: toate testele, lucrurile necerute numărate și la desenare de la zero, `build-review`, tabelul sigilat, acordul proprietarului.
 
 ## Ce vreau verificat în review
 
-1. **Candidatul intermediar pe testele ascunse de desen**, pe pași dacă se poate. Se confirmă pe mesaje nescrise de mine că face mai mult din ce se cere? Unde strică?
-2. **Versiunea 2 de rulare** ([editor-execution.mjs](models/common/editor-execution.mjs), [placeholders.mjs](models/common/placeholders.mjs), [exchanges.mjs](models/common/exchanges.mjs)): vezi o cale prin care modelul primește în pagină altceva decât la antrenare? Verificarea mea: la împachetare, amprenta intrării din conversația vie trebuie să fie cea a rândului (`expectedInput`).
-3. **Regula de integritate**: goluri numerotate după o listă scoasă din date; legătura „acest nume e acel nod” calculată de cod; numărul turei ascuns. E ceva aici care decide în locul modelului?
-4. **Testele vechi pe o arhivă de versiune nouă**: `regression162/run.sh` scoate, în copia temporară, doar verificarea numelor regulilor de tool din două programe decomposition90. E acceptabil?
-5. **Selecția rândurilor vechi**: 3.621 de rânduri care dau alt desen cu toolurile noi sunt lăsate afară, nu reetichetate. Corect?
-6. **Ce lipsește din plan**, mai ales la profil și cunoștințe fără istoric.
+1. Ordinea de mai sus: e ceva ce ar trebui făcut înaintea registrului?
+2. Registrul: ajunge să las vizibile `draw.focus`, `draw.pending` și `draw.selection`, sau lipsește ceva ce modelul din pagină folosea la mesajele care trimit înapoi?
+3. Pentru 5 din review-ul trecut: rândurile lăsate afară le număr după toolul pasului învățat și scriu rezultatul în status.md.
 
 ## Scăpări cunoscute, spuse dinainte
 
