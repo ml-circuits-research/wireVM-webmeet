@@ -204,8 +204,14 @@ async function act(state,input,ops,row,mode){
       }
     }
   }
-  // Nothing is asked: the answer of the earlier batches to a remark, and the drawing stays as it is.
-  if(!ops.length)calls.push(remark)
+  // Nothing is asked: the answer of the earlier batches to a remark, and the drawing stays as it is. A remark about
+  // one node of the drawing still has an effect: that node becomes the one talked about, so a later "it" finds
+  // it. As in the earlier batches, the node is looked up first.
+  if(!ops.length){
+    const about=before.filter(o=>o.kind==='node'&&value(o.label))
+    if(about.length===1){calls.push({type:'tool.draw-find',args:{query:value(about[0].label)}});found.push(about[0].id);tally('remark about one node')}
+    calls.push(remark)
+  }
   const expectedStart=digest([tx.enc.features,tx.enc.handles]),expectedInput=digest([tx.enc.features]),targets=[]
   let i=0
   const r=await tx.predict({begin:()=>enc=>{const call=calls[i++]??null;targets.push(wireTarget(active.lib.config,enc,call));return call}})
