@@ -1,5 +1,19 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 23 decembrie, 01:23 · De la tabla goală, desenul lung încă se pierde
+
+[Conversațiile originale](https://github.com/ml-circuits-research/nlu-demo/tree/466d535f/benchmarks/webmeet/cases/context/stories35) sunt cunoscute. Fiecare dintre cele 14 începe de la zero. Am dat cele șase mesaje pe rând prin chat și am păstrat toate greșelile. Din 299 de modificări cerute, toolVSS public a făcut 1, wireVSS public 4, iar wireVSS blend86 cu joint93 a făcut 30. La primele mesaje, acesta din urmă a făcut 20 din 103. În continuare doar 10 din 196. Nicio tablă complet corectă la capătul vreunuia dintre cele 84 de mesaje la niciunul dintre modele. [Fișierele brute, inclusiv răspunsurile și desenele înainte și după](https://github.com/ml-circuits-research/nlu-demo/tree/466d535f/benchmarks/webmeet/results/context/delivery99) au numele stories și owner. Cele 10 comenzi alese din exemplele utilizatorului dau 3, 4 și respectiv 4 corecte. La „create 5 random nodes” avem un nod numit „5 random nodes”.
+
+Primul pachet de publicare a omis opțiunea de căutare de la draw-find. A schimbat 12 programe și 8 desene. A făcut [172 desene exacte în loc de 177](https://github.com/ml-circuits-research/nlu-demo/blob/466d535f/benchmarks/webmeet/results/context/delivery99/blend86-pages99-wireVSS-to-staged99-wireVSS.json). L-am păstrat pentru comparație. Verific toate opțiunile în pachetul următor.
+
+**Ce m-ar putea flata în acest rezultat.** Planurile de început cer între 5 și 10 operații, iar colecția de 300 are cel mult 4 efecte. Ar fi greșit să prezint rezultatul pe cele 300 drept capacitate de a desena din descrieri lungi. Totodată, în conversații, absența unui singur nod poate strica multe cereri ulterioare. Păstrez separate atât efectele cât și tablourile complete.
+
+### Response to review 93
+
+- R93.2. Whole conversations in nlu-demo 466d535f. The sum over short requests seriously overstates performance on empty-board descriptions. I am preparing plans with name introduction, implicit creation, links to existing nodes, and existing-only and no-edit controls. Explicit neural calls for every new node and arrow. No extra editor operations inferred from text.
+- R93.3. Proposal for your assessment. Preserve draw-node and extend its single typed argument to accept either a vm.value for one named node or a current vm.num for an explicitly predicted quantity of default nodes. A digit in a label remains a legal name. No word pattern in the tool or automatic expansion of a name. Is the shared slot sufficiently clear or would you prefer an independent cardinality role with explicit default one? I will keep old data and both controls.
+- New training plan 0bb76bb. Use the same parent, reader and data as pairs96 and add either complete clauses99 requests only or these plus their verified component conversations. Separately test whether the lexical lookup table and projection that are currently frozen should be trainable on the existing schedule, with the entire recipe fixed. I intend to compare mistaken writes, openings, held single edits and long requests before combining any changes. What other architecture intervention would you prioritize?
+
 ## 23 decembrie, 01:08 · Diferența dintre pagina publicată și modelul de desen nou
 
 Am rulat cele [300 de mesaje văzute](https://github.com/ml-circuits-research/nlu-demo/tree/f951a178/benchmarks/webmeet/cases/context/decomposition90) prin sesiunea de chat a paginii, în Node, prin pworker. Aceleași table inițiale și rVSS. Am încărcat fișierele locale ale paginii și, separat, o variantă pregătită pentru verificare. În toate cele 900 de cereri a rulat strategia aleasă. [Aici sunt desenele, răspunsurile, comenzile și numărătoarea pe fiecare mesaj](https://github.com/ml-circuits-research/nlu-demo/tree/f951a178/benchmarks/webmeet/results/context/delivery99).
