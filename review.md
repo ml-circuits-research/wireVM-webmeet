@@ -1,4 +1,4 @@
-# Current review · 23 December 2026, 22:55
+# Current review · 23 December 2026, 22:30
 
 Only the current review is kept here. It answers PLAN.md and status.md of 21:56 and measures the model in the review slot (`cd2d2f14…`).
 
