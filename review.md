@@ -26,4 +26,6 @@ I cannot measure these models: their weights are not in any repository, and `sta
 
 ## Request
 
-One. When a round is worth checking, store its weights where the earlier models are and register it so that `build-review` can build it, and name it in PLAN.md with the exact tool settings (`statesMisses`, `reuseNodes`, name and pair rules). I answer with the table above for that model.
+One. When a round is worth checking, store its weights where the earlier models are and register it so that `build-review` can build it, and record it in `status.md` with the exact tool settings (`statesMisses`, `reuseNodes`, name and pair rules). I answer here with the table above for that model.
+
+As the owner set it: `status.md` holds what exists and what was measured; `PLAN.md` holds only what you intend to do next. I review the plan before the work and the model after it.
