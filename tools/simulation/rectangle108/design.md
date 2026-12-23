@@ -88,6 +88,35 @@ the compressed plan, choice and attempt ledgers under
 `sop-llm-dataset/datasets/common/simulation/batches/rectangle108/`.
 `writers.json` pins the separate assignment, order and subscription files.
 
+## Frozen allocation
+
+The uncompressed training plan ledger has SHA-256
+`7139460d2797632be9cecc6a38806f171736a1923006d170587990ccb2e56267`.
+The following counts come from `manifest.json` before writing or replay.
+
+| Fold | Families | O0 edits | O1 edits | V0 edits | V1 edits | Observations | All |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Training | 230 | 746 | 2,207 | 2,257 | 3,655 | 368 | 9,233 |
+| Development | 69 | 214 | 673 | 623 | 1,145 | 112 | 2,767 |
+
+The 12,000 programs have 12,000 distinct initial boards and 12,000
+distinct named meanings. They involve 2,341 board labels. The 11,520
+edits use 9,639 distinct typed argument sequences. All 288 combinations
+of operation, cell, stored subject rank and horizontal subject rank
+occur. Both ranks distinguish first, interior and last. The 464
+combinations of operation, cell and reference modes also occur. A family
+receives 40 or 41 assignments. Failed proposals comprise 1,942 repeated
+named effects, 11 overlapping anchors and seven unresolved targets.
+None of those proposals was sent to a writer.
+
+Training alone contains all 32 operation-by-cell groups and all 288
+rank combinations, but 458 of 464 reference combinations. Six O0 arrow
+pairs fall entirely into the development fold. Their from/to modes are
+left/right, name/colour, right/selection, right/shape, shape/selection
+and size/right. Preserve the family boundaries. Recount after authored
+replay alongside prior training coverage before deciding whether new
+training situations are needed.
+
 ## After writing
 
 Exactly one `|||` delimiter is requested for a preceding unrelated sentence,

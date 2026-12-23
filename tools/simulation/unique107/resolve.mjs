@@ -3,7 +3,8 @@
 // this goal contribute evidence. No pose, intent or graph change is inferred.
 import {all,get} from '../../../wireVMTools/common/wires.mjs'
 import {findTarget} from '../../../wireVMTools/diagram/lookup.mjs'
-import {words,objectMentions,folded} from '../../../wireVMTools/diagram/parameters/scope.mjs'
+import defaults from '../../../wireVMTools/diagram/lookup-book.mjs'
+import {words,objectMentions,folded,occurrences} from '../../../wireVMTools/diagram/parameters/scope.mjs'
 
 const key=(p,id)=>'u'+p.sentence+'.'+id
 const same=(a,b)=>a.length===b.length&&a.every((k,i)=>k===b[i])
@@ -19,7 +20,7 @@ export function unique107(c,scene,query,focus,scope,call,raw){
   function finish(reason,chosen){
     const span=chosen?parts.filter(p=>chosen.indices.includes(p.index)):[]
     const result=chosen?.result??raw
-    const resolution={rule:'lookup',arm:'unique107-'+arm,decision:chosen?'rule':'hint',
+    const resolution={rule:'lookup',arm:(c.relationEvidence?'relation109-':'unique107-')+arm,decision:chosen?'rule':'hint',
       overrode:!!chosen,confidence:chosen?'weak':'none',reason,raw,report,
       consumed:span.map(p=>p.index),used:span.map(p=>p.value),skipped:result.skipped??[],
       guessed:!!chosen||!!result.guessed,hint:{query,status:raw.status,objects:raw.objects},
@@ -45,7 +46,15 @@ export function unique107(c,scene,query,focus,scope,call,raw){
   const addresses=p=>p.wires.map(id=>key(p,id))
   if(parts.some(p=>!p.wires.length||addresses(p).some(k=>!graph.has(k))))return finish('unbound evidence')
   if([...graph].some(([id,w])=>!evidence.has(id)||!w||all(w,'negation').length||
-      w.type==='syntax.relation'||all(w,'ellipsis').length))return finish('negative or relational scope')
+      !c.relationEvidence&&w.type==='syntax.relation'||all(w,'ellipsis').length))return finish('negative or relational scope')
+  if(c.relationEvidence){
+    // A syntax.relation also links ordinary arguments and embedded clauses.
+    // An actual spatial anchor is not a target. Leave such readings untouched.
+    const relative=(c.lookupBook??defaults).relative
+    for(const marker of Object.keys(relative))
+      if(occurrences(parts,marker).some(span=>span.every(p=>!p.literal)&&
+        span.some(p=>p.types.includes('syntax.relation'))))return finish('positional anchor')
+  }
   const hint=parts.filter(p=>addresses(p).some(id=>from.has(id)))
   if(!hint.length)return finish('unlocated pointer')
   const segments=new Set(hint.map(p=>p.segment))

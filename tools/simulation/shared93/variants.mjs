@@ -25,6 +25,9 @@ export async function configure(name,model,runtime){
     scope107:{base:'boundary',lookup:true,scope:'all'},
     marked107:{base:'boundary',lookup:true,scope:'marked'},
     scopeunique107:{base:'boundary',lookup:true,scope:'all',unique:'goal'},
+    linked109:{base:'boundary',lookup:true,unique:'goal',relations:true},
+    spatial109:{base:'boundary',lookup:true,unique:'position',relations:true},
+    anchor109:{base:'boundary',lookup:true,unique:'local',relations:true},
     local107:{base:'boundary',lookup:true,unique:'local'},
     unique107:{base:'boundary',lookup:true,unique:'goal'},
     position107:{base:'boundary',lookup:true,unique:'position'},
@@ -92,6 +95,10 @@ export async function configure(name,model,runtime){
       'models/common/committed-replies.mjs',
       'wireVMTools/diagram/parameters/target.mjs','wireVMTools/diagram/draw.mjs')
     runtime.host.unique107=description.unique
+    if(description.relations){
+      files.push('wireVMTools/diagram/lookup-book.mjs')
+      runtime.host.relationEvidence=true
+    }
     runtime.host.resolveMissing=(await import('../unique107/resolve.mjs')).unique107
   }
   if(description.recover){
