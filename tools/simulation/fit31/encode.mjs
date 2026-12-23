@@ -25,6 +25,7 @@ const {runtime} = await openModel('wireVSS',{weights:false,tools:process.env.WEB
 // These older training packs predate linked nominal values. Reproduce their exact inputs.
 if(process.env.RELABEL54)runtime.host.valueProjection='nominal-v1'
 if(process.env.WEBMEET_NOMINAL_SPANS==='1')runtime.host.nominalSpans=true
+if(process.env.WEBMEET_STATES_MISSES==='1')runtime.host.statesMisses=true
 const ordered=process.env.WEBMEET_ORDERED==='1'
 const endpoints=process.env.WEBMEET_ENDPOINTS==='1'
 if(endpoints){

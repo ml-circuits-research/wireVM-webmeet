@@ -13,7 +13,7 @@ seed, passes, rate, repeat = 731, 3, .00015, 1
 def pack(scene, folder):
     from fit31.prepare import prepare, digest
     os.environ.update(WEBMEET_ACK='1', WEBMEET_ORDERED='1', WEBMEET_NOMINAL_SPANS='1', WEBMEET_COMPOSE_KNOWLEDGE='1',
-                      WEBMEET_COMMITTED_HISTORY='1', NODE_OPTIONS='--import '+str(here/'hooks.mjs'))
+                      WEBMEET_COMMITTED_HISTORY='1', WEBMEET_STATES_MISSES='1', NODE_OPTIONS='--import '+str(here/'hooks.mjs'))
     folder.mkdir(parents=True)
     rows = sum(1 for _ in scene.open())
     (folder/'overlap.json').write_text(json.dumps(dict(accepted=digest(scene), rows=rows, excludeParents=[])))
@@ -101,7 +101,7 @@ def fit(dest, extra):
     opt = torch.optim.AdamW([p for p in model.parameters() if p.requires_grad], lr=rate)
     rng = np.random.default_rng(seed)
     log, start, done, total_steps = [], time.monotonic(), 0, None
-    for epoch in range(passes):
+    for epoch in range(1 if os.environ.get('SMOKE') else passes):
         plan = []
         for k, (b, _) in enumerate(sets):
             for _ in range(repeat if k in new else 1):
@@ -131,7 +131,7 @@ def fit(dest, extra):
             value.backward()
             torch.nn.utils.clip_grad_norm_(model.parameters(), 1., error_if_nonfinite=True)
             opt.step()
-            if os.environ.get('SMOKE') and step >= 40: print('smoke', float(value.detach()), torch.cuda.max_memory_allocated()/2**30); return
+            if os.environ.get('SMOKE') and step >= 40: print('smoke', float(value.detach()), torch.cuda.max_memory_allocated()/2**30, flush=True); break
             done += 1; n += len(which); total += float(value.detach())*len(which)
             if step % 500 == 0: print(epoch, step, len(plan), round(total/n, 4), round(time.monotonic()-start), flush=True)
         log.append(dict(epoch=epoch+1, decisions=n, loss=total/n, seconds=time.monotonic()-start))

@@ -87,10 +87,11 @@ export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same,scope},draft
   }else if(op==='ask'||op==='ask-link'){
     pending=[a.problem,a.anchor||'',matches]
     put(question(id(),pending))
-    // Nothing to choose from: say what was not done. A later message can still name the object.
-    if(a.problem==='target'&&matches.missed)
+    // Nothing to choose from: say what was not done and leave no question open.
+    if(a.problem==='target'&&matches.missed){
+      pending=null
       answer('I can’t find “'+matches.missed+'” on the drawing, so I left that unchanged.','unchanged')
-    else{
+    }else{
       const custom=(a.problem==='which'&&matches.length>1)||(a.anchor&&matches.length>1)
       answer(custom?'Which one, '+matches.map(k=>item(k).label).join(' or ')+'?':c.book.issue[a.problem],'question')
     }
