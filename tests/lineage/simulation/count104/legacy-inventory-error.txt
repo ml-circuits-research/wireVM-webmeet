@@ -1,0 +1,10 @@
+Verified 3000 train Counter({'options': 4191, 'wholeOptions': 4128, 'attempts': 2304, 'read': 2304, 'projection': 2304, 'whole': 2272, 'pairAvailable': 2257, 'wholePairs': 2248, 'mentions': 1902, 'both': 1895, 'plannedMultiple': 1470, 'multipleNumbers': 1423, 'wholeMultiple': 1401}) all Counter({'options': 5436, 'wholeOptions': 5357, 'attempts': 3000, 'read': 3000, 'projection': 3000, 'whole': 2958, 'pairAvailable': 2944, 'wholePairs': 2931, 'mentions': 2468, 'both': 2459, 'plannedMultiple': 1892, 'multipleNumbers': 1837, 'wholeMultiple': 1810}) 090893b4c04aebe9b883a7c6db1a6f3b00787ffc0c9f6dba81502dfa8d75a5e0
+Verified {'attempts': 3000, 'verified': 2958, 'retained': 2272, 'turns': 2272, 'families': 230, 'withHistory': 0, 'decisions': 5451, 'options': 4128, 'multiple': 1401, 'pairAvailable': 2248, 'operations': Counter({'tool.draw-node': 2736, 'STOP': 2272, 'tool.dialog-reply': 443}), 'writers': Counter({'claude-sonnet-5-5': 768, 'claude-haiku-5-5': 754, 'claude-opus-5-5': 750}), 'classes': Counter({'count': 921, 'name': 908, 'remark': 443}), 'bound': Counter({'vm.value': 1815, 'vm.num': 921})} a62a0f2501b7844369c89bcb96fccd6aece541216c3a1876f3cf9a080778a2cc
+count104 125 226256 1068146 5 ['tool.frame-inverse', 'tool.frame-related'] 01f15dfb964bd8e4632f9a46bf4c786477c0ccf7651c957a07ae53c4e9521cac
+Traceback (most recent call last):
+  File "./wireVM-webmeet/tools/simulation/contrasts74/coverage.py", line 22, in <module>
+    for row in packed(name,name+'/input4',sources):observe(row,train)
+  File "./wireVM-webmeet/tools/simulation/product38/exposures.py", line 56, in packed
+    cls=menu['constants'][v]['type'] if v<n else classes[local[v-n]]
+                                                 ~~~~~~~^^^^^^^^^^^^
+IndexError: list index out of range
