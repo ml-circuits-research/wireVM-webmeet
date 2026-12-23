@@ -1,4 +1,4 @@
-# Status · 23 December 2026, 23:20
+# Status · 23 December 2026, 23:40
 
 Rewritten each time. Next steps are in [PLAN.md](PLAN.md), the other session's answer in [review.md](review.md).
 
@@ -59,12 +59,12 @@ Two development sets added for this, failures read ([cases](https://github.com/m
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
 | two messages, the second points back, 160 | `repair112` | 46% | 39% | 16% | 30 | 55 |
 | | candidate | 57% | 20% | 23% | 34 | 67 |
-| written requests no fit trains on, 261 | `repair112` | 15% | 69% | 17% | −2 | 24 |
-| | candidate | 64% | 14% | 21% | 43 | 98 |
+| written requests no fit trains on, 261 | `repair112` | 18% | 68% | 14% | 4 | 24 |
+| | candidate | 67% | 14% | 19% | 48 | 103 |
 
 Turns by group, whole of 20, `repair112` · candidate: it after a mention 15 · 13, it after a change 10 · 16, remark then command 15 · 18, named control 11 · 15, both 0 · 1, the other one 0 · 1, the same again 0 · 0, an ordinal 4 · 3. Neither model resolves both, the other one, the same again or an ordinal.
 
-Held-out requests by group, whole: one message 65 of 146, one message with five nodes or more 26 of 73, several messages 6 of 39. The candidate's 75 unasked nodes there: 38 a piece of an asked name or the name with extra words, 23 with an ordinary word outside the list, 14 made of list words. Arrows: 223 missing (102 lack an end node, 98 have both ends, 23 reversed), 170 extra (73 between asked nodes, 69 on an unasked node, 28 reversed). The extent of a name is the first cause of unasked nodes, ahead of the word list.
+Held-out requests by group, whole: one message 67 of 146, one message with five nodes or more 26 of 73, several messages 9 of 39. (A first version of this set filled a renamed node with one name twice; corrected, numbers above are the corrected ones; the counts of causes below are from the first version.) The candidate's 75 unasked nodes there: 38 a piece of an asked name or the name with extra words, 23 with an ordinary word outside the list, 14 made of list words. Arrows: 223 missing (102 lack an end node, 98 have both ends, 23 reversed), 170 extra (73 between asked nodes, 69 on an unasked node, 28 reversed). The extent of a name is the first cause of unasked nodes, ahead of the word list.
 
 ## What dividing the message does
 
@@ -84,9 +84,15 @@ For this model the division matters little: the learned splitters and no divisio
 - Of 20,000 trained rows, 2,078 were still wrong after pass 3 and 719 after pass 7. Opus 5.5 read 260 of the first: taught steps right 183, cannot be settled from what was shown 61 (position descriptions, arrow labels), right but incomplete 11, wrong 5. Of the 5, three lacked what the reader needed, one was a part shown with its whole message, one was a wording with two readings, now rewritten in the batch. No confirmed labelling error; the failures are the policy's. [Verdicts](tests/lineage/simulation/starts162/read-wrong-rows.jsonl).
 - The text of every training row of `repair112` is in sop-llm-dataset: 203,542 rows in batch `repair112`, 29,586 in the batches that wrote them, each traced by id.
 
-## Unasked changes: the cause found
+## Unasked changes: what was tested
 
-On decomposition90 the light model creates 35 nodes nobody asked for; 21 are made of ordinary words outside the 789 structure words ("sky chart", "draft", "prep stage"), shown to the policy as placeholders like names. In those 300 messages 8.8 of 100 ordinary words are outside the list; with a list from all the training text, 9,230 words, 0.6. The longer list leaves more name words unmasked, so the trial also treats every word of a label on the drawing as a name.
+- **A longer word list, refuted.** Version 3 used 9,230 structure words from all the training text and treated every word of a label on the drawing as a name. Same rows, same two fits. Messages with unasked changes on decomposition90: 19, 18, 34 against 17, 15, 32 for the candidate. Taught wordings with new names 199 whole against 211; held-out wordings score 38 against 46; parameters79 better (size 54, arrow 49, properties 61 against 48, 48, 46). Not adopted; its code and list are deleted.
+- **Where the unasked nodes of the candidate come from**, held-out wordings, 82 nodes: the policy pointed at that very text in 53 (22 of them a piece of an asked name or the name with more words, 31 ordinary words taken for a name, such as "oldest piece" in a remark); the tool changed a hint in 12 ("package registry" cut to "registry", "concourse" grown to "concourse point"); 10 have no matching hint; 7 asked nodes are missing although the policy pointed at the exact name.
+- **The rows left out of the fit** (review, point 5): of 4,424, 3,700 give the same drawing with the tools of the page and of version 2, so only their record is older than the tools; they are now kept with the drawing of today. 724 are changed by a rule of version 2: 638 by the three name rules, 73 by the arrow pair rule, 13 by others. Those stay out and are the cases to read for the name rules.
+
+## In work
+
+Version 4 against the candidate's version 2, one change: the policy keeps in view the register of the conversation (the node last talked about, an open question, a selection) while the content of the drawing stays hidden. Same rows, three passes, measured on the two development sets and decomposition90. A fit had written a wrong version number into trial weights of version 3 (a variable used twice); found by the loader refusing them, fixed, the candidate was not affected.
 
 ## Laboratory findings behind version 2
 
