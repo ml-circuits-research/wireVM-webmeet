@@ -1,0 +1,9 @@
+{
+  "task": "b31-restore156probecreservation",
+  "id": "gpu-9e00ba94b1d9",
+  "state": "cancelled",
+  "queued": "2026-12-23T06:22:09.888Z",
+  "runs": [
+    null
+  ]
+}

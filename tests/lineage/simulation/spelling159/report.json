@@ -1,0 +1,165 @@
+{
+  "summary": {
+    "rows": [
+      5581,
+      1150
+    ],
+    "parents": [
+      191,
+      39
+    ],
+    "distinctTitles": [
+      3934,
+      800
+    ],
+    "sharedTitles": 17,
+    "sharedTitleUses": 112
+  },
+  "matched": {
+    "plan": "ccb89f9ae669657f135b169e688b9007bee845a283a3a89bf0e3c73c7fc4c324",
+    "seed": 731,
+    "source": "5be2d207f06ef213f5ab4c30a6dbd44f12495b247a42f105976f047ed1afd90a",
+    "layers": "d5cffa8b7218850c7a8eeae03a6d0e238c809de3678e7b15f5e4c973d7739607",
+    "classes": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  "changes": {
+    "numeric to shape": {
+      "first": {
+        "neither": 202,
+        "both": 772,
+        "gain": 130,
+        "loss": 46
+      },
+      "exactCount": {
+        "both": 525,
+        "neither": 458,
+        "gain": 92,
+        "loss": 75
+      },
+      "topExact": {
+        "gain": 187,
+        "both": 379,
+        "neither": 518,
+        "loss": 66
+      },
+      "predictedExact": {
+        "gain": 132,
+        "both": 215,
+        "neither": 743,
+        "loss": 60
+      },
+      "anyTitle": {
+        "neither": 80,
+        "both": 928,
+        "gain": 88,
+        "loss": 54
+      },
+      "predictedLabels": {
+        "gain": 463,
+        "both": 3090,
+        "neither": 688,
+        "loss": 254
+      },
+      "knownLabels": {
+        "gain": 425,
+        "both": 3328,
+        "neither": 548,
+        "loss": 194
+      }
+    },
+    "numeric to folded": {
+      "first": {
+        "neither": 179,
+        "both": 752,
+        "gain": 153,
+        "loss": 66
+      },
+      "exactCount": {
+        "both": 511,
+        "neither": 435,
+        "gain": 115,
+        "loss": 89
+      },
+      "topExact": {
+        "gain": 207,
+        "both": 368,
+        "neither": 498,
+        "loss": 77
+      },
+      "predictedExact": {
+        "gain": 146,
+        "both": 204,
+        "neither": 729,
+        "loss": 71
+      },
+      "anyTitle": {
+        "neither": 78,
+        "both": 922,
+        "gain": 90,
+        "loss": 60
+      },
+      "predictedLabels": {
+        "gain": 537,
+        "both": 3028,
+        "neither": 614,
+        "loss": 316
+      },
+      "knownLabels": {
+        "gain": 476,
+        "both": 3273,
+        "neither": 497,
+        "loss": 249
+      }
+    },
+    "shape to folded": {
+      "first": {
+        "neither": 185,
+        "both": 842,
+        "gain": 63,
+        "loss": 60
+      },
+      "exactCount": {
+        "both": 541,
+        "neither": 448,
+        "gain": 85,
+        "loss": 76
+      },
+      "topExact": {
+        "both": 473,
+        "neither": 482,
+        "gain": 102,
+        "loss": 93
+      },
+      "predictedExact": {
+        "both": 261,
+        "neither": 714,
+        "gain": 89,
+        "loss": 86
+      },
+      "anyTitle": {
+        "neither": 90,
+        "both": 968,
+        "loss": 48,
+        "gain": 44
+      },
+      "predictedLabels": {
+        "both": 3283,
+        "neither": 660,
+        "loss": 270,
+        "gain": 282
+      },
+      "knownLabels": {
+        "both": 3524,
+        "neither": 517,
+        "loss": 229,
+        "gain": 225
+      }
+    }
+  }
+}

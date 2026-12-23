@@ -1,5 +1,13 @@
 # WebMeet · plan de lucru și raport pentru proprietar
 
+## 23 decembrie, 07:32 · Oprit la cererea proprietarului
+
+wireVSS a ales singur apelurile. Pe [2.215 descrieri de la zero](https://github.com/ml-circuits-research/nlu-demo/tree/4232165f/benchmarks/webmeet/results/context/sketch139/sketch127), paths100 a terminat corect 35 de desene, sketch127 a terminat 112. A câștigat 84 și a pierdut 7. Pe cele 1.808 cereri din tabelul de mai jos a scăzut de la 608 la 521. Am păstrat modelul public. [Analiza numelor](https://github.com/ml-circuits-research/nlu-demo/tree/4232165f/benchmarks/webmeet/results/context/titles154/paired) arată că din 513 căutări fără rezultat după numele exact, doar una e urmată de apariția nodului.
+
+[Proba separată pe nume](tests/lineage/simulation/spelling159) folosește exclusiv date de antrenare. Pe 1.150 de cereri puse deoparte pe familii, primul nume e corect de 818 ori cu intrarea inițială, de 902 ori cu informații despre litere și cifre și de 905 ori când adăugăm și conversia la litere mici. Aceste modele mici nu decid ce să deseneze. [Lucrările întrerupte și modificările neactivate](tests/lineage/simulation/handoff159) sunt păstrate separat.
+
+**Ce m-ar putea flata în acest rezultat.** Am văzut testele de dezvoltare. La proba de nume știm deja că trebuie create noduri. Asta nu măsoară succesul într-o conversație. Nu am demonstrat o îmbunătățire generală.
+
 ## 23 decembrie, 07:16 · Ce a câștigat și ce a pierdut wireVSS după încă 6.731 de desene de la zero
 
 [sketch127](tests/lineage/simulation/sketch127/audit.json) a folosit [datele lui paths100 și noile cereri întregi](tests/lineage/simulation/sketch127/packs.json). wireVSS a ales toate apelurile în ambele variante. Testele de mai jos sunt vizibile, folosite în dezvoltare. Nu am trimis modelul la testul sigilat sau pe Pages.

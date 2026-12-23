@@ -1,0 +1,139 @@
+[
+  {
+    "job": "b31-contrast138wireVSS",
+    "id": "gpu-ea118dc5527f",
+    "state": "cancelled",
+    "queued": "2026-12-23T05:20:25.771Z",
+    "attempts": []
+  },
+  {
+    "job": "b31-restore156fulla0",
+    "id": "gpu-90ccc2c6c38f",
+    "state": "cancelled",
+    "queued": "2026-12-23T06:30:26.000Z",
+    "attempts": [
+      {
+        "startedAt": "2026-12-23T06:30:32.682Z",
+        "endedAt": "2026-12-23T06:31:36.792Z",
+        "exit": null
+      }
+    ]
+  },
+  {
+    "job": "b31-restore156fulla1",
+    "id": "gpu-c4cc29f49f0a",
+    "state": "cancelled",
+    "queued": "2026-12-23T06:30:26.195Z",
+    "attempts": [
+      {
+        "startedAt": "2026-12-23T06:30:32.698Z",
+        "endedAt": "2026-12-23T06:31:36.960Z",
+        "exit": null
+      }
+    ]
+  },
+  {
+    "job": "b31-restore156fulla2",
+    "id": "gpu-21d3e89026b7",
+    "state": "cancelled",
+    "queued": "2026-12-23T06:30:26.384Z",
+    "attempts": [
+      {
+        "startedAt": "2026-12-23T06:30:32.716Z",
+        "endedAt": "2026-12-23T06:31:36.704Z",
+        "exit": null
+      }
+    ]
+  },
+  {
+    "job": "b31-restore156fulla3",
+    "id": "gpu-39db683ddd0d",
+    "state": "cancelled",
+    "queued": "2026-12-23T06:30:26.630Z",
+    "attempts": [
+      {
+        "startedAt": "2026-12-23T06:30:32.734Z",
+        "endedAt": "2026-12-23T06:31:36.859Z",
+        "exit": null
+      }
+    ]
+  },
+  {
+    "job": "b31-rounds131wireVSS",
+    "id": "gpu-0f20ff400a7e",
+    "state": "cancelled",
+    "queued": "2026-12-23T05:20:25.540Z",
+    "attempts": [
+      {
+        "startedAt": "2026-12-23T05:58:48.708Z",
+        "endedAt": "2026-12-23T06:31:36.087Z",
+        "exit": null
+      }
+    ]
+  },
+  {
+    "job": "b31-rounds142sketch1270",
+    "id": "gpu-f2a3963c89d6",
+    "state": "cancelled",
+    "queued": "2026-12-23T06:05:32.176Z",
+    "attempts": [
+      {
+        "startedAt": "2026-12-23T06:14:02.214Z",
+        "endedAt": "2026-12-23T06:31:36.345Z",
+        "exit": null
+      }
+    ]
+  },
+  {
+    "job": "b31-rounds142sketch1271",
+    "id": "gpu-3192e2c8599d",
+    "state": "cancelled",
+    "queued": "2026-12-23T06:05:32.521Z",
+    "attempts": [
+      {
+        "startedAt": "2026-12-23T06:14:02.236Z",
+        "endedAt": "2026-12-23T06:31:36.618Z",
+        "exit": null
+      }
+    ]
+  },
+  {
+    "job": "b31-rounds142sketch1272",
+    "id": "gpu-d1ad186ab443",
+    "state": "cancelled",
+    "queued": "2026-12-23T06:05:32.836Z",
+    "attempts": [
+      {
+        "startedAt": "2026-12-23T06:14:02.263Z",
+        "endedAt": "2026-12-23T06:31:36.203Z",
+        "exit": null
+      }
+    ]
+  },
+  {
+    "job": "b31-rounds142sketch1273",
+    "id": "gpu-b9f007b3065e",
+    "state": "cancelled",
+    "queued": "2026-12-23T06:05:33.123Z",
+    "attempts": [
+      {
+        "startedAt": "2026-12-23T06:14:02.278Z",
+        "endedAt": "2026-12-23T06:31:36.539Z",
+        "exit": null
+      }
+    ]
+  },
+  {
+    "job": "b31-rounds142sketch1274",
+    "id": "gpu-9373646486f4",
+    "state": "cancelled",
+    "queued": "2026-12-23T06:05:33.374Z",
+    "attempts": [
+      {
+        "startedAt": "2026-12-23T06:14:02.310Z",
+        "endedAt": "2026-12-23T06:31:36.455Z",
+        "exit": null
+      }
+    ]
+  }
+]
