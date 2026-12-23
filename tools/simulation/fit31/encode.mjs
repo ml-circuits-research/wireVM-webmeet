@@ -83,7 +83,8 @@ if(run?.words)cfg.words=run.words
 // requests the word is met in. A rare structure word then stands for the ordinary words a model will meet and not
 // know, so the policy has to tell a placeholder that is a name from one that is not by its place in the reading.
 const dropout=process.env.WEBMEET_WORD_DROPOUT&&run?.words?{rate:+process.env.WEBMEET_WORD_DROPOUT,
-  met:JSON.parse(readFileSync(new URL('../../../tests/lineage/simulation/starts162/word-counts.json',import.meta.url)))}:null
+  met:JSON.parse(readFileSync(new URL('../../../tests/lineage/simulation/starts162/'+
+    run.wordsFile.replace('structure-words','word-counts'),import.meta.url)))}:null
 if(dropout)assert(dropout.rate>0&&[...run.words].every(w=>dropout.met[w]>=3))
 const chance=(id,word)=>parseInt(createHash('sha256').update(id+' '+word).digest('hex').slice(0,8),16)/2**32
 const thinned=row=>dropout&&chance(row.id,'')<0.5?

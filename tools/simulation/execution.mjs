@@ -16,6 +16,7 @@ export function execution(version){
     version,
     host:structuredClone(entry.host),
     words:list?new Set(JSON.parse(list).words):null,
+    wordsFile:entry.words??null,
     wordsHash:list?createHash('sha256').update(list).digest('hex'):null,
     // The projection that splits a message into parts.
     project:entry.splitter?boundaryModel(JSON.parse(readFileSync(lineage(entry.splitter)))).project:released
