@@ -1,0 +1,10 @@
+#!/bin/bash
+# run.sh FOLDER NAME: fit, calibrate the two profile score slots on the same weights, then measure.
+set -e
+cd "$(dirname "$0")/../../.."; D=tools/simulation/starts162; W=$1; S=$W/wireVSS-mass38-$2-731
+[ -e $S-joint.zip ] || bash $D/gpu.sh $S-joint.zip $W/pack-*/
+[ -e $S.zip ] || SOP_GPU_LOCK=/home/salboaie/work/sopworlds/.pworker-home/control/gpu-shared.lock SOP_GPU_MEM_FRACTION=0.25 \
+  ../soplang-nlu/tools/gpu-run.sh ~/nlp-venv/bin/python -Bu tools/simulation/lookup41/profile_refit.py /dev/shm/profile43 $S-joint.zip $S.zip
+bash $D/evaluate.sh $S.zip runs/rootcause161/heldout.jsonl $W/held
+bash $D/evaluate.sh $S.zip edits $W/edits
+bash $D/evaluate.sh $S.zip runs/starts162/seen.jsonl $W/seen
