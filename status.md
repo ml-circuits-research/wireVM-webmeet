@@ -1,4 +1,4 @@
-# Status · 23 December 2026, 19:35
+# Status · 23 December 2026, 20:00
 
 Rewritten each time. Next steps and the questions for review are in [PLAN.md](PLAN.md).
 
@@ -31,7 +31,10 @@ Not a page measurement. Train on some name versions of each of about 2,450 writt
 | **numbered placeholders**, 3 · 6 · 12 versions | **66 · 76 · 84** |
 | three more layers | 57 |
 | no history, the board and the request only | 55 |
+| placeholders, 6 versions, through the real encoder: with history · without history · without history and with the drawing hidden | 77 · 76 · 75 |
 | best case, names known in advance: one capitalised word · the same 16 names | 80 · 86 |
+
+Hidden drawing: the wires of the drawing keep their places and lose their content; a link says which name of the request is which node. On wordings never trained the three runs give 48, 46 and 42 of 100. So for a taught wording the policy needs neither the history nor the content of the drawing; on a new wording the content is worth about 4 in 100.
 
 With placeholders and 6 versions, by the names in the request: one capitalised word 92, capitalised with several words 89, no capital 81, with a number 67.
 
@@ -72,7 +75,9 @@ In the test of changes a step is also a colour, a shape, a size or a name. The t
 - A name is exactly one nominal group of the reading for 66 of 100 names. Only 36 of 100 nominal groups are names.
 - My builder dropped every text that asks for nothing, 435 parts and 50 remarks. Round 3 had no such row.
 - Names with a number are 43 of 100 test requests of my batch, far more than a visitor would type.
-- The text behind 88 of the 127 earlier packs, 178,773 rows, had been left in working folders outside git. It is now in [sop-llm-dataset, batch `repair112`](https://github.com/ml-circuits-research/sop-llm-dataset/tree/main/datasets/common/simulation/batches/repair112), 113 MiB compressed, each file checked against the hash recorded in its pack. The other 39 packs, 54,355 rows, come from earlier pipelines; their text is in the batches their ids name and is not yet matched row by row. The packed tensors, 4.9 GiB, are derived and need no copy.
+- The text behind 88 of the 127 earlier packs, 178,773 rows, had been left in working folders outside git. It is now in [sop-llm-dataset, batch `repair112`](https://github.com/ml-circuits-research/sop-llm-dataset/tree/main/datasets/common/simulation/batches/repair112), 125 MiB compressed with the later packs, each file checked against the hash recorded in its pack. With 18 more packs found later it holds 203,542 of the 233,128 rows. The other 21 packs, 29,586 rows, are profile and Knowledge conversations already in that repository, in the batch that wrote them, each row traced by id; the README of the batch names the file of each pack. The packed tensors, 4.9 GiB, are derived and need no copy.
+- One version of execution per model replaced the separate switches ([table](models/common/editor-execution.mjs)). `repair112` under version 1 and the trial under version 2 give the same numbers as before the change.
+- Two fits at once on this GPU each run at half speed. Fits run one at a time.
 - By mistake commit `863be49` added `tools/simulation/contexts98/build.py`, a file of another session. The next commit took it out of the tree; it is still in the history.
 
 Not tested on any round: profile conversations, long stories, browser.
