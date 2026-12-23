@@ -23,3 +23,45 @@ test('group, rest and order are resolved from the register, and nothing is guess
   assert.equal(bound(book,{mentions:[],focus:''},'the first'),undefined)
   assert.equal(bound(book,three,'Billing'),undefined)
 })
+
+// Through the virtual machine: what a message leaves for the next one.
+import {after} from 'node:test'
+import {openModel} from '../../models/common/release.mjs'
+import {withAcknowledgement} from '../../wireVMTools/misc/acknowledgement.mjs'
+import {policy} from '../../tools/simulation/arms.mjs'
+import {request} from '../../wireVMTools/common/inference.mjs'
+import {initial,start} from '../../wireVMTools/diagram/scene.mjs'
+import {wire,str} from '../../wireVMTools/common/wires.mjs'
+import {execution} from '../../tools/simulation/execution.mjs'
+const {runtime}=await openModel('wireVSS',{weights:false,tools:withAcknowledgement,observer:'typed'})
+Object.assign(runtime.host,execution(2).host)
+const active=await policy(runtime,'frozen')
+after(()=>runtime.lib.close())
+function read(...words){
+  const rows=words.map((value,i)=>wire('a'+i,'syntax.nominal',str('head',value)))
+  rows.sourceOrder=words.map((value,i)=>({first:i,last:i,value,wires:['a'+i],boundary:false}))
+  return [rows]
+}
+const ack={type:'tool.dialog-reply',args:{choice:'speech.ack',source:'user'}}
+async function say(state,words,calls=[ack]){
+  let next=0
+  const r=await request(active,state,read(...words)).predict({begin:()=>()=>calls[next++]??null})
+  assert(!r.error,r.error)
+  return r.session
+}
+test('a remark that names one node makes it the node talked about; a remark about two leaves that alone',async()=>{
+  let s=start(initial([['Billing','grey'],['Audit','grey'],['Archive','grey']]))
+  assert.equal(s.focus??'','')
+  s=await say(s,['I','keep','thinking','about','Billing'])
+  assert.equal(s.focus,'obj1')
+  assert.deepEqual(s.mentions,['obj1'])
+  s=await say(s,['Audit','and','Archive','need','a','look'])
+  assert.equal(s.focus,'obj1')
+  assert.deepEqual(s.mentions,['obj2','obj3'])
+  s=await say(s,['Thanks'])
+  assert.deepEqual(s.mentions,['obj2','obj3'])
+  // The words that point back by order are the bare ordinals. "The first node" is left to the drawing.
+  const {default:registerBook}=await import('../../wireVMTools/diagram/register-book.mjs')
+  assert.deepEqual(bound(registerBook,s,'the first one').objects,['obj2'])
+  assert.equal(bound(registerBook,s,'the first node'),undefined)
+})

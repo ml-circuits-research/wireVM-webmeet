@@ -249,6 +249,16 @@ export function begin(c,parse,s,sentences,provided=[]){
         graph=changeState(c,graph,'document',{scene,focus,pending})
       }
     }
+    if(c.conversationRegister&&!changed&&!pending){
+      // A message that changes nothing and names one node of the drawing is about that node, whether or not the
+      // policy looked it up. The next message can then say "it" (review of 24 December 2026, 00:29).
+      const only=mentioned(scene.objects.filter(o=>o.kind==='node'),said)
+      const looked=events.some(w=>w.type==='draw.outcome'&&get(w,'status')==='found')
+      if(only.length===1&&!looked&&only[0]!==focus){
+        focus=only[0]
+        graph=changeState(c,graph,'document',{scene,focus,pending})
+      }
+    }
     call('tool.halt',{answer:lastWire.id})
     checkEffect(events.slice(-1),mem,['clock'])
     const last=changed?events.filter(w=>w.type==='draw.result'&&get(w,'status')==='changed').map(w=>get(w,'text')).join(' '):s.last
