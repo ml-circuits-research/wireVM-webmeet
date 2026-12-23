@@ -84,10 +84,14 @@ export default {
   "arrowSymbol": {
     "→": "to",
     "->": "to",
+    "-->": "to",
+    "==>": "to",
+    "⟶": "to",
     "⇒": "to",
     "=>": "to",
     "←": "from",
     "<-": "from",
+    "<--": "from",
     "⇐": "from",
     "<=": "from"
   },

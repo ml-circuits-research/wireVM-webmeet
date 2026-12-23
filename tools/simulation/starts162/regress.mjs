@@ -13,6 +13,7 @@ const [stem,,out,mode,lane,lanes]=process.argv.slice(2)
 const {model,runtime}=await loadCandidate('wireVSS',stem,undefined,undefined,{reusePrefix:false,circuits:false})
 await configure('place111',model,runtime)
 runtime.host.statesMisses=true
+if(process.env.REUSE)runtime.host.reuseNodes=true
 if(process.env.NAMES)runtime.host.parameterRules.name=process.env.NAMES
 if(process.env.PAIRS)runtime.host.parameterRules.pairs=process.env.PAIRS==='strong'?'strong':true
 if(mode==='split')installCircuits(model,project)

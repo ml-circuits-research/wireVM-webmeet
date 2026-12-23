@@ -1,3 +1,4 @@
+import book from './parameters/book.mjs'
 import {wire,str,atom,ref,get,all} from '../common/wires.mjs'
 import {handle,view,bar,question} from '../common/state.mjs'
 import {edit,lookup,requireThat as check} from './scene.mjs'
@@ -145,6 +146,20 @@ export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same,scope},draft
         }else a=parameters(c,scene,op,a,scope)
       }
       const newInTurn=op==='set'&&a.property==='shape'&&!s.scene.objects.some(o=>o.id===a.target)
+      if(op==='node'&&c.reuseNodes){
+        check(!Object.hasOwn(book.arrowSymbol,a.name.trim()),'An arrow sign is not a name.')
+        // A node asked for by the name of one that was on the drawing before this message is that node.
+        // Only once: the same request again is a repetition and is refused as such.
+        const known=s.scene.objects.find(o=>o.kind==='node'&&o.label.toLowerCase()===a.name.trim().toLowerCase())
+        if(known&&scene.objects.some(o=>o.id===known.id&&o.label===known.label)&&!evidence.reused?.has(known.id)){
+          (evidence.reused??=new Set()).add(known.id)
+          matches=[known.id]
+          response='“'+known.label+'” is already on the drawing.'
+          add('outcome',ref('by',by),ref('revision',revision),atom('status','found'),ref('object',known.id),str('basis','existing node'))
+          if(scope?.selected&&scope.notes[traceOffset])scope.notes[traceOffset].selected=scope.selected
+          return {scene,focus,pending,revision,matches,history,response,svg}
+        }
+      }
       ;[scene,focus]=edit(c,scene,op,a,newInTurn)
     }
     const removed=old.objects.filter(o=>!scene.objects.some(n=>o.id===n.id)).map(o=>o.id)
