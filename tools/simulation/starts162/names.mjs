@@ -5,10 +5,10 @@ import {openModel} from '../../../models/common/release.mjs'
 import {requestScope} from '../../../wireVMTools/diagram/parameters/index.mjs'
 import {folded} from '../../../wireVMTools/diagram/parameters/scope.mjs'
 import {completeLabel} from '../../../wireVMTools/diagram/parameters/label.mjs'
-import {nominalLabel} from './nominal.mjs'
+import {wholeName} from '../../../wireVMTools/diagram/parameters/whole-name.mjs'
 import {sentences} from '../../../models/common/training/translate.mjs'
 const {runtime}=await openModel('wireVSS',{weights:false}),c=runtime.host
-const rules={hint:()=>undefined,now:completeLabel,new:nominalLabel},T={},bad={}
+const rules={hint:()=>undefined,now:completeLabel,new:wholeName},T={},bad={}
 const show=process.env.SHOW
 for(const file of process.argv.slice(2))for(const [i,line] of readFileSync(file,'utf8').trim().split('\n').entries()){
   if(i%4||!line.includes('draw-node'))continue

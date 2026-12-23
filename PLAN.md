@@ -17,6 +17,7 @@ Rezultat exact în desen, cu împărțirea reală din chat.
 | starts162, prima rundă | 92 | 18 | 253 |
 | starts162, a doua | 96 | 17 | 235 |
 | starts162, a treia | 102 | 18 | 253 |
+| a treia, cu regulile noi din tooluri | 108 | 23 | 253 |
 
 [Tabele și formulările de antrenare](tests/lineage/simulation/starts162). [Cod](tools/simulation/starts162).
 
@@ -37,12 +38,20 @@ La primul pas modelul nu compară numele cerute cu cele din desen. Alege între 
 - Date vechi, eșantion de 548 de cereri fără istoric din `circuit91`: aceeași intrare și același desen cu toolurile din chat. Restul surselor nu e verificat. Diferă textul răspunsului.
 - Date noi, 2.372 de cereri: în 62 toolurile din chat schimbă desenul corect. În exemplele citite, regula care completează numele adaugă cuvinte („First Hangar”). Datele au fost făcute fără această regulă.
 
+## Reguli noi în tooluri
+
+Oprite implicit, deci chatul public nu se schimbă. Nu adaugă apeluri: corectează numai ce a cerut modelul.
+
+- **Nume** ([cod](wireVMTools/diagram/parameters/whole-name.mjs)): completează sau curăță numele după celelalte mențiuni din mesaj și după sintaxă. Fără model, pe 3.257 de bucăți de nume completează 2.405, față de 1.477. Strică 30 din 1.671 de nume corecte, față de 10.
+- **Săgeți** ([cod](wireVMTools/diagram/parameters/pairs.mjs)): dacă textul nu susține perechea aleasă, dar spune clar alta care păstrează un capăt, o folosește pe aceea.
+- Pe formulări din antrenare cu nume noi, runda a treia urcă de la 137 la 156 din 268. Regulile au fost ajustate pe aceste formulări. La cele 200 de cereri separate, regulile câștigă 10 și pierd 4. Pe repair112 câștigul e mic: 63 față de 62.
+
 ## Urmează
 
-1. Repar completarea numelor: păstrează numele corecte și completează bucățile. Prima variantă nu e bună: strică 34 din 822 de nume corecte, față de 6 acum.
-2. Refac datele cu exact toolurile din chat și opresc construirea când desenul diferă.
-3. Țin deoparte una din 12 formulări și măsor după fiecare trecere, ca să aflu dacă lipsesc treceri sau date.
+1. Refac datele cu exact toolurile din chat, cu regulile noi pornite, și opresc construirea când desenul diferă.
+2. Țin deoparte una din 12 formulări și măsor după fiecare trecere, ca să aflu dacă lipsesc treceri sau date.
+3. Ce rămâne nu se repară în tool: noduri pe care modelul nu le cere deloc și editările pierdute.
 
-Se propune pentru demo numai dacă trece clar de 102 la cererile separate și nu coboară sub 266 la editări, fără mai multe noduri în plus, săgeți inversate sau întrebări.
+Se propune pentru demo numai dacă trece clar de 108 la cererile separate și nu coboară sub 266 la editări, fără mai multe noduri în plus, săgeți inversate sau întrebări.
 
 **Ce m-ar putea flata** — cele 300 de editări și greșelile lor le-am văzut. La cele 200 de cereri mă uit numai la totaluri, dar aleg între variante după ele, deci o confirmare finală cere cereri noi.

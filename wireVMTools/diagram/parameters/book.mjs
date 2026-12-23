@@ -117,6 +117,42 @@ export default {
     ":",
     "≔"
   ],
+  "listJoin": [
+    "and",
+    "or",
+    "plus",
+    "both"
+  ],
+  "nameOrder": [
+    "first",
+    "second",
+    "third",
+    "last",
+    "next",
+    "other",
+    "another",
+    "only",
+    "each",
+    "every",
+    "all",
+    "namely",
+    "one",
+    "two",
+    "three",
+    "four",
+    "same",
+    "suppose",
+    "whatever",
+    "mark"
+  ],
+  "nodeWord": [
+    "box",
+    "boxes",
+    "node",
+    "nodes",
+    "arrow",
+    "arrows"
+  ],
   "nameJoin": [
     "of",
     "for",

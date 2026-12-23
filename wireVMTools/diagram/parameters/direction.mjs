@@ -3,7 +3,7 @@
 import book from './book.mjs'
 import {field,folded,objectMentions,requestScope} from './scope.mjs'
 
-function evidence(parts,mentions,pair,scene){
+export function evidence(parts,mentions,pair,scene){
   const labels=new Set(mentions.flatMap(m=>m.span))
   const anchors=mentions.filter(m=>pair.includes(m.id))
 

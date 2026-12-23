@@ -1,7 +1,9 @@
 // Tool-local parameter resolution. The operation and its typed subject have
 // already passed the current menu and object checks in the virtual machine.
 import {arrowParameters} from './arrow.mjs'
+import {statedArrow} from './pairs.mjs'
 import {completeLabel} from './label.mjs'
+import {wholeName} from './whole-name.mjs'
 import {nameParameters} from './name.mjs'
 import {propertyParameters} from './property.mjs'
 import {sizeParameters} from './size.mjs'
@@ -13,12 +15,18 @@ export function parameters(c,scene,op,a,context){
   if(!context)return a
   const rules=c.parameterRules??{}
   if(rules.arrow&&op==='arrow'){
+    const stated=rules.pairs&&statedArrow(scene,a,context)
+    if(stated&&(rules.pairs!=='strong'||stated.confidence==='strong')){
+      // Not consumed here: the orientation below reads the same marker again.
+      context.notes.push({...stated,consumed:[]})
+      a={...a,...stated.resolved}
+    }
     const result=arrowParameters(scene,a,context)
     context.notes.push(result)
     return {...a,...result.resolved}
   }
   if((rules.name||context.selected)&&(op==='node'||op==='rename'||op==='set'&&a.property==='label')){
-    const result=rules.name?completeLabel(c,scene,a,context):nameParameters(scene,a,context)
+    const result=rules.name==='whole'?wholeName(c,scene,a,context):rules.name?completeLabel(c,scene,a,context):nameParameters(scene,a,context)
     if(result){
       context.notes.push(result)
       return {...a,[op==='set'?'value':'name']:result.resolved.name}
