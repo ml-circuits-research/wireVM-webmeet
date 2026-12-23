@@ -1,0 +1,4 @@
+{"mode":"wireVSS","arm":"frozen","weights":"97f9ec438927bd4a934b3b6460956296970e156c24a6f48e0a176fcf6c26111c","uncreditedQuestion":{"id":"profile.question.0.0","turn":0,"axis":"lead","prompt":"When a group is stuck and nobody is in charge, what do you usually find yourself doing?","status":null}}
+{"say":"I keep an eye on the birds coming back to our river each spring.","invoked":true,"calls":"@t1 tool.dialog-reply choice=$speech.ack source=$user","text":"I see.","status":"chat","nodes":[],"scores":0}
+{"say":"Add a node named Orchard.","invoked":true,"calls":"@t1 tool.draw-node name=$literal.Orchard","text":"node Orchard.","status":"changed","nodes":["Orchard"],"scores":0}
+{"say":"Make Orchard blue.","invoked":true,"calls":"@t1 tool.draw-find query=$literal.Orchard\n@t2 tool.draw-set target=$obj1 property=$p.colour value=$literal.blue","text":"set Orchard.","status":"changed","nodes":["Orchard"],"scores":0}
