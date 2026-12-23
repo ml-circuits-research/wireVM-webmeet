@@ -27,6 +27,9 @@ export async function configure(name,model,runtime){
     scope107:{base:'boundary',lookup:true,scope:'all'},
     marked107:{base:'boundary',lookup:true,scope:'marked'},
     scopeunique107:{base:'boundary',lookup:true,scope:'all',unique:'goal'},
+    definite111:{base:'boundary',lookup:true,referenceSearch:'definite111'},
+    place111:{base:'boundary',lookup:true,referenceSearch:'place111'},
+    near111:{base:'boundary',lookup:true,referenceSearch:'near111'},
     linked109:{base:'boundary',lookup:true,unique:'goal',relations:true},
     spatial109:{base:'boundary',lookup:true,unique:'position',relations:true},
     anchor109:{base:'boundary',lookup:true,unique:'local',relations:true},
@@ -98,6 +101,10 @@ export async function configure(name,model,runtime){
     const gate=(await import('../isolate107/project.mjs')).installScope(model,{mode:description.scope,folder})
     files.push(...Object.keys(gate.sources))
     project=gate.projector
+  }
+  if(description.referenceSearch){
+    const extension=await import('../definite111/configure.mjs')
+    files.push(...extension.configure(runtime.host,description.referenceSearch))
   }
   if(description.unique){
     files.push('tools/simulation/unique107/resolve.mjs','wireVMTools/common/receipts.mjs',
