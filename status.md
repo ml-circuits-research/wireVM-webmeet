@@ -66,23 +66,11 @@ Turns by group, whole of 20, `repair112` · candidate: it after a mention 15 · 
 
 Held-out requests by group, whole: one message 67 of 146, one message with five nodes or more 26 of 73, several messages 9 of 39. (A first version of this set filled a renamed node with one name twice; corrected, numbers above are the corrected ones; the counts of causes below are from the first version.) The candidate's 75 unasked nodes there: 38 a piece of an asked name or the name with extra words, 23 with an ordinary word outside the list, 14 made of list words. Arrows: 223 missing (102 lack an end node, 98 have both ends, 23 reversed), 170 extra (73 between asked nodes, 69 on an unasked node, 28 reversed). The extent of a name is the first cause of unasked nodes, ahead of the word list.
 
-## What dividing the message does
+## What dividing the message does, and the data
 
-The same light model, pass 3, the same requests. Whole: no division. Learned: the splitter of version 2 and the one of the page. Symbolic: the two divisions of the syntax graph, which give the same numbers here.
+Same candidate, same requests, five ways of dividing a message: given whole or divided by either learned splitter the scores are within three points; the symbolic division of the syntax graph is three to seven lower. Not what holds the model back.
 
-| Score (whole drawings) | whole | learned, version 2 | learned, page | symbolic |
-| --- | ---: | ---: | ---: | ---: |
-| new drawing requests, 200 | 63 (127) | 66 (129) | 66 (129) | 62 (120) |
-| taught wordings, new names, 268 | 77 (193) | 75 (194) | 76 (190) | 72 (176) |
-| a node referred to without its name, 160 | 47 (54) | 50 (57) | 49 (55) | 43 (44) |
-
-For this model the division matters little: the learned splitters and no division are within three points; the symbolic division is three to seven points lower.
-
-## Found in the data
-
-- 183,762 earlier rows run again with the tools of version 2: 154,471 kept, 3,621 give another drawing and are left out, 803 stop, 24,521 ask for profile or Knowledge and wait for their step.
-- Of 20,000 trained rows, 2,078 were still wrong after pass 3 and 719 after pass 7. Opus 5.5 read 260 of the first: taught steps right 183, cannot be settled from what was shown 61 (position descriptions, arrow labels), right but incomplete 11, wrong 5. Of the 5, three lacked what the reader needed, one was a part shown with its whole message, one was a wording with two readings, now rewritten in the batch. No confirmed labelling error; the failures are the policy's. [Verdicts](tests/lineage/simulation/starts162/read-wrong-rows.jsonl).
-- The text of every training row of `repair112` is in sop-llm-dataset: 203,542 rows in batch `repair112`, 29,586 in the batches that wrote them, each traced by id.
+Opus 5.5 read 260 trained rows the policy still got wrong after pass 3: taught steps right 183, cannot be settled from what was shown 61, right but incomplete 11, wrong 5, none of the 5 a confirmed labelling error ([verdicts](tests/lineage/simulation/starts162/read-wrong-rows.jsonl)). The text of every training row of `repair112` is in sop-llm-dataset: 203,542 rows in batch `repair112`, 29,586 in the batches that wrote them.
 
 ## Unasked changes: what was tested
 
@@ -96,6 +84,6 @@ After the review of 23:04. Version 4 (the focus wire shown to the policy) was st
 
 ## Laboratory findings behind version 2
 
-Rows right of 100 on taught wordings with other names, one change at a time: nothing 55; placeholders 66; six and twelve name versions 76 and 84; values in the order of the text +5; three more layers +2 (noise); without history −1; without the content of the drawing −1, and −4 on wordings never trained.
+Rows right of 100 on taught wordings with other names, single requests, one change at a time: nothing 55; placeholders 66; six and twelve name versions 76 and 84; values in the order of the text +5; three more layers +2 (noise); without history −1; without the content of the drawing −1, and −4 on wordings never trained.
 
-Not measured on the candidate: Knowledge, profile, lookup41, long stories, browser.
+Not measured on the candidate: Knowledge, profile, lookup41, long stories, the built page.
