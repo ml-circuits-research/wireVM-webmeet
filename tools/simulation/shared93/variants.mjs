@@ -49,6 +49,7 @@ export async function configure(name,model,runtime){
     common93:{base:'components'},
     regionwhole134:{base:'intact',lookup:true},
     regionparts134:{base:'components',lookup:true},
+    barelabels135:{base:'boundary',lookup:true,name:false},
     intact93:{base:'intact'}
   }
   if(!Object.hasOwn(variants,name))throw Error('Unknown comparison')
@@ -92,6 +93,7 @@ export async function configure(name,model,runtime){
     project=b.default
   }
   if(description.lookup)runtime.host.parameterRules.lookup=true
+  if(description.name===false)runtime.host.parameterRules.name=false
   if(description.prior){
     const gate=(await import('../isolate107/prior.mjs')).installPrior(model,{mode:description.prior})
     files.push(...Object.keys(gate.sources))
