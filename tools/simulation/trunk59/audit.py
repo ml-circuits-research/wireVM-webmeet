@@ -98,23 +98,46 @@ for mode in modes:
             assert params['unitCases']==joint['unitCases']==spec['units']['manifest']
         else:
             kind=setup['kind']
-            assert kind in ('contrast','position','history','modifier','quantity')
+            assert kind in ('contrast','position','history','modifier','quantity','relation','agreement','outcomes')
             assert spec[kind]['selection']==digest(here/'packs.json')
             if kind=='modifier':
                 sys.path.insert(0,str(root/'tools/simulation'))
                 from modifiers104.binding import exported
                 exported(here,spec,manifest)
-            if stage in ('repair112','graphs112'):
+            if stage in ('repair112','graphs112','orientation119'):
                 matched=read(base/setup['control']/'schedule.json')
                 assert kind=='history' and spec['history']['reference']==setup['control']
                 assert spec['rows']==matched['rows'] and rec['ops']==matched['operations']
                 assert joint['schedule']==spec['history']['epochs']
                 assert len(spec['refreshed'])==18 and spec['history']['replaced']==4906
+            if stage=='orientation119':
+                assert spec['orientation']['proof']==digest(here/'changes.jsonl.gz')
+                assert spec['orientation']['original']==digest(base/'repair112/packs.json')
+                assert spec['orientation']['affected']==740
+                assert spec['orientation']['canonical']==['from','to']
             candidate=directory/(prefix+setup['control']+'-731.json')
-            if kind in ('modifier','history') and (stage not in ('repair112','graphs112') or candidate.exists()):
+            if kind in ('modifier','history','agreement','outcomes') and (stage not in ('repair112','graphs112') or candidate.exists()):
                 original=read(candidate)
+                if kind=='agreement':
+                    assert spec['agreement']['reference']==original['sha256']
                 assert joint['schedule']==original['params']['joint']['schedule']
                 assert rec['ops']==original['ops']
+            if kind=='agreement':
+                sys.path.insert(0,str(root/'tools/simulation'))
+                from match110.contract import exported
+                exported(here,spec,manifest)
+            if kind=='outcomes':
+                sys.path.insert(0,str(root/'tools/simulation'))
+                from outcomes118.contract import exported
+                assert spec['outcomes']['reference']==original['sha256']
+                exported(here,spec,manifest)
+            if kind=='relation':
+                assert params['relationMenu']==joint['relationMenu']==digest(here/'menu.json')
+                assert params['relationOverlay']==joint['relationOverlay']==digest(here/'overlay.json')
+                assert manifest['dataset']==read(here/'menu.json')['menu']['dataset']
+                assert manifest['roles'][-1]==read(here/'menu.json')['role']
+                assert joint['schedule']==read(directory/(prefix+'paths100-731.json'))['params']['joint']['schedule']
+                assert not params.get('quantityMenu')
             if kind=='quantity':
                 assert params['quantityMenu']==joint['quantityMenu']==digest(base/'quantity100/menu.json')
                 assert params['quantityOverlay']==joint['quantityOverlay']==digest(base/'quantity100/overlay.json')

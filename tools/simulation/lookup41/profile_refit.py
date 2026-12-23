@@ -67,6 +67,9 @@ def collect(work, info, state, device):
         if info['simulation'].get('quantityMenu'):
             from quantity100.adapter import score_menu
             menu=score_menu(info,menu)
+        if info['simulation'].get('relationMenu'):
+            from relation107.adapter import score_menu
+            menu=score_menu(info,menu)
         assert menu['dataset'] == info['dataset']
         assert menu['ops'][1:] == OPS[1:]
         if model is None:
@@ -75,6 +78,9 @@ def collect(work, info, state, device):
                 model.enable_argument_context(prefix=True)
             if 'intentTable' in info:
                 model.enable_intents(info['intentTable'])
+            if info['simulation'].get('outcomes'):
+                from outcomes118.adapter import extend,install,select
+                install(model,info['simulation']['outcomes'])
             model.load_state_dict(state, strict=True)
             model.requires_grad_(False)
             model.eval().to(device)
@@ -82,6 +88,8 @@ def collect(work, info, state, device):
         assert expected == menu
         b = Batches(menu,arrays,device,12)
         role_log[name] = frozen_roles(b,info['roles'])
+        if hasattr(model,'outcomes'):
+            prefixes = select(b,info['simulation']['outcomes']['features'])
         turns = np.array([r['turn'] for r in rows])
         order = np.argsort(b.lens[turns],kind='stable')
         ids = [i for i,c in enumerate(MENU['constants']) if c['type'] == 'profile.score']
@@ -90,6 +98,8 @@ def collect(work, info, state, device):
             selected = order[i:i+12]
             enc,inp,types,positions,targets = b.batch(turns[selected])
             assert len(targets) == len(selected)
+            if hasattr(model,'outcomes'):
+                inp = extend(inp,types,prefixes,selected)
             assert torch.equal(positions,torch.arange(len(selected),device=device))
             previous=targets[:,3:-1] if info.get('argumentContext')=='prefix' else None
             _,logits,_,k,available = model(model.embed(*enc),inp,types,positions,targets[:,1],
@@ -209,7 +219,7 @@ def main(work, source, destination, device):
     assert len(rows) == ready['kept'] == len(keys) == len(base)
     current, gain, quantized, log = fit(menu,rows,base,keys)
     assert digest(source) == audit['sha256']
-    inherited = {k:info['simulation'][k] for k in ('arm','inputCondition','acknowledgement','projection','nominalSpans','relabel','partialResults','discussionFocus','sourceOrder','reader','argumentContext','segmentValues','intentTable','intentLabels','composeKnowledge','inheritedPrefix','endpointHints','endpointMenu','targetHints','targetMenu','quantityMenu','quantityOverlay','unitCases') if k in info['simulation']}
+    inherited = {k:info['simulation'][k] for k in ('arm','inputCondition','acknowledgement','projection','nominalSpans','relabel','partialResults','discussionFocus','sourceOrder','reader','argumentContext','segmentValues','intentTable','intentLabels','composeKnowledge','inheritedPrefix','endpointHints','endpointMenu','targetHints','targetMenu','quantityMenu','quantityOverlay','relationMenu','relationOverlay','agreement','outcomes','unitCases') if k in info['simulation']}
     params = dict(inherited, corpus='profile43', source=audit['sha256'], seed=731,
                   context=info['context'], menu=menu['dataset'],
                   inputProjection='pointer', scoreSlots=log['slots'], approved=len(rows),

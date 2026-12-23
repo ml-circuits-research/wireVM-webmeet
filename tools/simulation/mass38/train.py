@@ -73,7 +73,7 @@ def directional_bonus(sets,menu):
 def main(mode,stage,extra):
     # Use exactly the archived joint schedule, RNG and parent in the paired fit.
     run=stage
-    modifier=quantity=None
+    modifier=extension_adapter=agreement=outcomes=None
     paired_prefix=run=='prefix73'
     use_prefix=paired_prefix or run in comparisons
     if run in comparisons:assert mode=='wireVSS' and not extra
@@ -133,15 +133,26 @@ def main(mode,stage,extra):
         if stage in drawing_studies:
             setup=drawing_studies[stage]
             assert specs['control']==f.digest(audit.parent/setup['control']/'schedule.json')
+            if setup['kind']=='outcomes':
+                from outcomes118.adapter import Training,install
+                outcomes=Training(audit,specs,info,f.digest(parent))
+            if setup['kind']=='agreement':
+                from match110.adapter import Training,metadata
+                agreement=Training(audit,specs,info,state,f.digest(parent))
+                info,state=agreement.info,agreement.state
             if setup['kind']=='modifier':
                 from modifiers104.binding import prepare
                 modifier,changes,info,state=prepare(audit,specs,info,state,f.digest(parent))
-            if setup['kind']=='quantity':
-                from quantity100.adapter import Training,menu_digest,overlay_digest
-                quantity=Training()
-                assert specs['quantity']['menu']==menu_digest and specs['quantity']['overlay']==overlay_digest
-                info,state=quantity.parent(info,state,f.digest(parent))
-            if setup['kind'] in ('contrast','position','history','quantity'):
+            if setup['kind'] in ('quantity','relation'):
+                if setup['kind']=='quantity':
+                    from quantity100.adapter import Training,menu_digest,overlay_digest
+                else:
+                    from relation107.adapter import Training,menu_digest,overlay_digest
+                extension_adapter=Training()
+                packed=specs[setup['kind']]
+                assert packed['menu']==menu_digest and packed['overlay']==overlay_digest
+                info,state=extension_adapter.parent(info,state,f.digest(parent))
+            if setup['kind'] in ('contrast','position','history','quantity','relation'):
                 assert specs[setup['kind']]['selection']==f.digest(audit/'packs.json')
         if stage in cumulative:
             assert f.digest(parent)==specs['parents'][mode]
@@ -229,11 +240,15 @@ def main(mode,stage,extra):
             # Each physical pack keeps its own exact manifest and vocabulary.
             expected=extended if source_field in specs['sources'][name] else base_menu
             origin={**info,'dataset':expected['dataset']}
-        if quantity and name in quantity.original:
-            b,m,mask=quantity.data(name,origin,f.Batches)
+        if extension_adapter and name in extension_adapter.original:
+            b,m,mask=extension_adapter.data(name,origin,f.Batches)
         else:
             b,m,mask=f.data(pack_path,origin)
-            if quantity:quantity.check_new(m)
+            if extension_adapter:extension_adapter.check_new(m)
+        if agreement:
+            agreement.add(name,b)
+        if outcomes:
+            outcomes.add(name,b)
         if extended is not None:assert m['menu']==expected
         if stage in control_stage:
             original=next((k for k,v in replacements(stage).items() if v==name),name)
@@ -270,9 +285,12 @@ def main(mode,stage,extra):
         assert abs(sum(float(x.sum(dtype=np.float64)) for x in scales.values())-specs.get('weightedDecisions',expected['decisions']))<1
     else:scales={}
     grouping={}
-    if quantity:
-        grouping={key:quantity.lengths(key) for key in quantity.original}
-    if stage in ('reading77','segments81','intents85','opening86','endpoints91','targets94','long102','repair112','graphs112'):
+    if extension_adapter:
+        # Hold grouping constant even when a relation contract contracts a
+        # sequence of calls and introduces extra source-backed addresses.
+        matched=sources if stage=='relation107' else extension_adapter.original
+        grouping={key:extension_adapter.lengths(key) for key in matched}
+    if stage in ('reading77','segments81','intents85','opening86','endpoints91','targets94','long102','repair112','graphs112','agree116','orientation119'):
         for key,r in specs['refreshed'].items():
             with np.load(base/r['original']/'input4.npz') as old:
                 grouping[key]=old['lens']
@@ -311,6 +329,9 @@ def main(mode,stage,extra):
         intent_table,intent_targets=load(audit,specs,sources,sets)
         model.enable_intents(intent_table)
         print('Intent labels',specs['intentLabels']['labels'],len(intent_table['forms']),flush=True)
+    if outcomes:
+        install(model,outcomes.description)
+        assert not torch.count_nonzero(model.outcomes.weight)
     model=model.cuda()
     if stage!='lexical104':
         for part in (model.words,model.lexical):part.requires_grad_(False)
@@ -339,7 +360,14 @@ def main(mode,stage,extra):
         schedule.append(f.sha([(k,ids.tolist()) for k,ids in plan]))
         if modifier:
             assert schedule[-1]==modifier['epochs'][epoch]
-        if stage in ('repair112','graphs112'):
+        if agreement:
+            assert schedule[-1]==specs['agreement']['epochs'][epoch]
+        if outcomes:
+            assert schedule[-1]==specs['outcomes']['epochs'][epoch]
+        if stage=='relation107':
+            reference=f.read(output/'wireVSS-mass38-paths100-731.json')
+            assert schedule[-1]==reference['params']['joint']['schedule'][epoch]
+        if stage in ('repair112','graphs112','orientation119'):
             assert schedule[-1]==specs['history']['epochs'][epoch]
         if stage=='long102':
             matched=f.read(output/'wireVSS-mass38-pairs96-731.json')
@@ -362,7 +390,11 @@ def main(mode,stage,extra):
             b,mask=sets[k]
             batch=b.batch(ids)
             a,j=np.where(np.arange(max(b.actions[ids]))<b.actions[ids,None])
+            if agreement:
+                batch=agreement.attach(sources[k],ids,a,batch)
             which=b.before[ids[a]]+j
+            if outcomes:
+                batch=outcomes.attach(sources[k],which,batch)
             count=len(which)
             assert count==len(batch[-1])
             opmask=torch.as_tensor(mask[which],device='cuda',dtype=torch.float32)
@@ -420,8 +452,14 @@ def main(mode,stage,extra):
         if stage=='lexical104':
             for k in changes['lexicalUpdates']:
                 assert not torch.equal(state[k].cpu(),model.state_dict()[k].cpu()),k
-    if quantity:
-        params.update(quantityMenu=menu_digest,quantityOverlay=overlay_digest)
+    if extension_adapter:
+        params[setup['kind']+'Menu']=menu_digest
+        params[setup['kind']+'Overlay']=overlay_digest
+    if agreement:
+        params.update(agreement=metadata(agreement.doc))
+    if outcomes:
+        assert torch.count_nonzero(model.outcomes.weight)
+        params.update(outcomes=outcomes.description)
     if stage=='units91':params.update(unitCases=specs['units']['manifest'])
     if stage=='intents85':
         extension['intentTable']=intent_table

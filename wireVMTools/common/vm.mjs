@@ -96,11 +96,23 @@ export function begin(c,parse,s,sentences,provided=[]){
     // prepare() validates the extension schema. Verify live membership too.
     for(const w of quantity.added)check(quantity.accepts('tool.draw-node','name',w,mem),'Unbound quantity')
   }
+  const relation=c.relation?.prepare(inputs,sentences)
+  if(relation){
+    check(!quantity,'Incompatible argument extensions')
+    for(const w of relation.added){
+      check(w.type==='vm.new-end'&&!mem.has(w.id),'Invalid endpoint pointer')
+      inputs.push(w)
+      mem.set(w.id,w)
+    }
+    check(mem.size<c.workingWires,'Input exceeds working memory')
+    for(const w of relation.added)
+      check(relation.accepts('tool.draw-arrow','from',w,mem),'Unbound endpoint')
+  }
   const evidence=new Set(inputs.map(w=>w.id))
   const scope=c.connectHints||c.endpointHints||c.targetHints||c.segmentValues||c.parameterRules&&Object.values(c.parameterRules).some(Boolean)?
     requestScope(sentences,c.segmentValues):undefined
   if(scope&&sentences.preceding)scope.preceding=sentences.preceding
-  const parameterLog=scope?.notes??(quantity?[]:undefined)
+  const parameterLog=scope?.notes??(quantity||relation?[]:undefined)
   let {scene,focus,pending,names}=s
   let world=s.world??emptyWorld()
   let d=0,revision='rev',matches=[],response='',history='',reply='',svg=''
@@ -133,18 +145,21 @@ export function begin(c,parse,s,sentences,provided=[]){
     check(i>0&&calls.length<c.limit,'Unknown tool or too many calls')
     check(same(Object.keys(args).sort(),[...c.slots[i]].sort()),'Wrong arguments')
     const counted=quantity?.accepts(type,'name',mem.get(args.name),mem)
+    const linked=relation&&type==='tool.draw-arrow'&&
+      (mem.get(args.from)?.type!=='draw.node'||mem.get(args.to)?.type!=='draw.node')
     const a=Object.create(null)
     for(const [k,v] of Object.entries(args)){
       const w=mem.get(v),target=c.types[i][k]
       check(w&&(w.type===target||target==='draw.object'&&object(w)||
         counted&&k==='name'||
+        linked&&relation.accepts(type,k,w,mem)||
         c.endpointHints&&endpointValue(type,k,w,evidence,mem)||
         c.targetHints&&targetValue(type,k,w,evidence,mem)),'Missing or incompatible reference '+v)
       if(k==='distance')check(evidence.has(v),'Distance needs explicit evidence')
       if(object(w))item(v)
       if(w.type==='draw.revision')check(v===revision,'Stale revision')
       if(w.type==='channel.turn')check(v==='user','Wrong turn')
-      if(k!=='revision'&&!(counted&&k==='name'))a[k]=unpack(v)
+      if(!linked&&k!=='revision'&&!(counted&&k==='name'))a[k]=unpack(v)
     }
     const from=events.length
     const by=call(type,args)
@@ -154,7 +169,11 @@ export function begin(c,parse,s,sentences,provided=[]){
       response=text
       return put(wire(id(),'vm.result',ref('by',by),atom('status',status),str('text',text)))
     }
-    if(counted){
+    if(linked){
+      const result=relation.apply({by,mem,scene,focus,pending,history,put})
+      ;({scene,focus,pending,revision,matches,response}=result)
+      parameterLog.push(result.receipt)
+    }else if(counted){
       const result=quantity.apply({by,mem,scene,history,put})
       ;({scene,focus,pending,revision,matches,response}=result)
       parameterLog.push({...result.receipt,rule:'quantity',decision:'hint',overrode:false,
@@ -176,7 +195,8 @@ export function begin(c,parse,s,sentences,provided=[]){
     const changedMemory=world!==previous.world||names!==previous.names
     const results=events.slice(from)
     const writes=[...(changedDocument?['document']:[]),...(changedMemory?['memory']:[])]
-    if(counted)quantity.check(results,mem,writes)
+    if(linked)relation.check(results,mem,writes)
+    else if(counted)quantity.check(results,mem,writes)
     else checkEffect(results,mem,writes,c.endpointHints,c.targetHints)
     if(changedDocument){
       if(previous.scene!==scene)verifyEdits(c,previous.scene,scene,results,revision)

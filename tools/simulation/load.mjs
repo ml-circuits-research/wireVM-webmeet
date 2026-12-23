@@ -51,6 +51,19 @@ export async function loadCandidate(mode,path,available,trace,{reusePrefix,profi
     if(sha(await readFile(file))!==info.simulation.quantityMenu)throw Error('Wrong numeric menu')
     await install(active,await fixtures())
   }
+  if(info.simulation.relationMenu){
+    if(mode!=='wireVSS'||!info.simulation.sourceOrder||!info.simulation.nominalSpans||
+       info.simulation.quantityMenu||!info.simulation.relationOverlay||info.simulation.segmentValues)
+      throw Error('Wrong relation contract')
+    const {install}=await import('./relation107/runtime.mjs')
+    const {fixtures}=await import('./relation107/menu.mjs')
+    const {hash}=await import('./relation107/source.mjs')
+    const base=new URL('../../tests/lineage/simulation/relation107/',import.meta.url)
+    if(hash(await readFile(new URL('menu.json',base)))!==info.simulation.relationMenu||
+       hash(await readFile(new URL('overlay.json',base)))!==info.simulation.relationOverlay)
+      throw Error('Unverified endpoint contract')
+    await install(active,await fixtures())
+  }
   const item=manifest.active[mode]
   const result=await openStrategy(mode,{item,runtime:active,trace,reusePrefix,profileCost,load:k=>k===item.name+'.zip'?bytes:asset(k)})
   if(active.remember){

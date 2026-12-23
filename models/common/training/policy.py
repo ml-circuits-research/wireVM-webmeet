@@ -77,7 +77,10 @@ class EditorPolicy(nn.Module):
         return torch.cat((roles[:,:1],conditioned),dim=1)
 
     def forward(self,table,inputs,types,batch,steps,actions=None,previous=None,training_features=False,current_values=None,forms=None):
-        ids,graph=inputs
+        if hasattr(self,'outcomes'):
+            ids,graph,outcome_links=inputs
+        else:
+            ids,graph=inputs
         constants=table[1:self.constants+1].expand(len(batch),-1,-1)
         x=propagate(torch.cat((constants,table[ids[batch]]),dim=1),graph,self.messages,self.passes)
         rep=x[:,self.constants:]
@@ -112,9 +115,13 @@ class EditorPolicy(nn.Module):
         if hasattr(self,'previous'):
             roles=self.conditioned_roles(roles,keys,previous)
         q=self.query(torch.cat([state[:,None,:].expand_as(roles),roles],dim=-1))
+        if hasattr(self,'outcomes'):
+            outcome_scores=self.outcomes(q,previous,outcome_links)
         if getattr(self,'input_projection',None)=='pointer':
             q=q+pooled[:,None]
         scores=torch.bmm(q,keys.transpose(1,2))/WIDTH**.5
+        if hasattr(self,'outcomes'):
+            scores=scores+outcome_scores
         available=torch.arange(scores.shape[2],device=rep.device)[None,:]<(self.constants+steps[:,None])
         allowed=self.domain[chosen].gather(2,types[batch,None,:].expand(-1,self.arity,-1).long())
         if self.current_slots is not None:

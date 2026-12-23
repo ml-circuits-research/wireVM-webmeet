@@ -70,5 +70,33 @@
   "graphs112": {
     "control": "pathsrectangle112",
     "kind": "history"
+  },
+  "relation107": {
+    "control": "paths100",
+    "kind": "relation"
+  },
+  "match110": {
+    "control": "pairs96",
+    "kind": "agreement"
+  },
+  "refer116": {
+    "control": "paths100",
+    "kind": "agreement"
+  },
+  "agree116": {
+    "control": "repair112",
+    "kind": "agreement"
+  },
+  "outcomes118": {
+    "control": "pairs96",
+    "kind": "outcomes"
+  },
+  "paths118": {
+    "control": "paths100",
+    "kind": "outcomes"
+  },
+  "orientation119": {
+    "control": "repair112",
+    "kind": "history"
   }
 }

@@ -43,7 +43,8 @@ export function exchangeProjection(active,condition,readReply){
           w.slots.some(([,kind,id])=>kind==='ref'&&!ids.has(id))))throw Error('Open shared syntax graph')
         return scoped(rows,'shared.'+i)
       })
-      const now=active.host.quantity?.currentInputs(tx.inputs,live)??[...tx.inputs,...live]
+      const adapter=active.host.relation??active.host.quantity
+      const now=adapter?.currentInputs(tx.inputs,live)??[...tx.inputs,...live]
       const input=[...base.markers,...before,...extra,...now]
       // Keep address positions to make every supervised pointer reachable.
       // Domain types are available only to the legal argument mask.

@@ -116,6 +116,19 @@ async function network(files,wasm,config,architecture,{trace,alpha,reusePrefix,p
     return norm('start',add(mat(prefix+'lexical',words.map(v=>v*scale)),mat('bundle',x.map(v=>v*scale))))
   }
   const rolesByCode=new Map(roles.map((k,i)=>[k,i+1]))
+  const agreement=files.get('manifest.json').simulation?.agreement
+  if(!!agreement!==roles.some(k=>k>=2**32)||
+      agreement&&(mode!=='wireVSS'||variant!=='twice'||!agreement.roles?.length||
+        agreement.roles.length!==roles.filter(k=>k>=2**32).length||
+        agreement.roles.some((role,k)=>role!==roles[roles.length-agreement.roles.length+k])))
+    throw Error('Mismatched learned equality roles')
+  const attach=agreement?(await import('../../tools/simulation/match110/runtime.mjs')).attachAgreement:null
+  const outcomes=metadata.simulation?.outcomes
+  if(!!outcomes!==!!tensors['outcomes.weight']||
+    outcomes&&(mode!=='wireVSS'||variant!=='twice'||!prefixContext||agreement))
+    throw Error('Mismatched outcome memory')
+  const outcomeKeys=outcomes?(await import('../../tools/simulation/outcomes118/runtime.mjs'))
+    .outcomeKeys(outcomes,rolesByCode,config.public.length,stride,tensors['outcomes.weight'],math):null
   const transform=space(config)
   const encoding=variant==='twice'?'linked':variant
   const convert=(f,prefix='')=>variant==='control'?{x:embed(f,prefix),edges:[]}:(()=>{
@@ -152,7 +165,7 @@ async function network(files,wasm,config,architecture,{trace,alpha,reusePrefix,p
     const values=publicRoles?.slice()
     let prior=project?.ordered?[]:null
     let advance=beginSequence()
-    let step=0,state,lastDelta,previousCount
+    let step=0,state,lastDelta,previousCount,linked=false
     return rep=>{
       const times=profileCost?{started:performance.now()}:null
       if(!input){
@@ -182,6 +195,11 @@ async function network(files,wasm,config,architecture,{trace,alpha,reusePrefix,p
       }
       if(rep.features.length>config.positions)throw Error('This decision needs '+rep.features.length+' positions. Model limit '+config.positions+'.')
       while(input.length<items.length+rep.features.length)input.push(convert(rep.features[input.length-items.length],prefix))
+      if(attach&&!linked){
+        // The initial graph stays fixed while the policy appends its own calls.
+        attach(agreement,rolesByCode,input,rep,items.length)
+        linked=true
+      }
       if(source&&!sourceScores)sourceScores=source(rep.types,input,items.length+rep.worldCount,input.length-1)
       if(project){
         while(values.length<input.length)values.push(valueRoles(rep.features[values.length-items.length]))
@@ -229,6 +247,7 @@ async function network(files,wasm,config,architecture,{trace,alpha,reusePrefix,p
       if(worldLogits)add(logits,worldLogits)
       const intent=chooseIntent?.(decision,logits)
       const op=intent?.operation??peak(logits)
+      const outcome=outcomeKeys?.(input,rep)
       // Read-only diagnostic on a frozen state. Expose numbers, never internal arrays.
       // A probe cannot submit a call or change the pointers used below.
       if(trace?.inspect)trace.inspect((operation,slot,preceding)=>{
@@ -239,10 +258,11 @@ async function network(files,wasm,config,architecture,{trace,alpha,reusePrefix,p
           j<0||!allowedPointer(config,k,i-picked.length+t,rep.types,j)))throw Error('Invalid pointer probe')
         const role=row('role',stride*k+i)
         const query=ff('query',join(decision,argumentRole(role,picked,keys)))
+        const extra=outcome?.(query,picked)
         if(inputProjection==='pointer')addScaled(query,pooled,gains?.[stride*k+i])
         const scores={}
         for(let p=0;p<keys.length-1;p++)if(allowedPointer(config,k,i,rep.types,p)){
-          const initial=dot(query,keys[p])/Math.sqrt(width)
+          const initial=(dot(query,keys[p])+(extra?.[p]??0))/Math.sqrt(width)
           scores[rep.handles[p]]=initial+(sourceScores?.score(k,i,p,initial)??0)+(projection?.(k,i,values[p],p,picked,prior)??0)
           if(literalPrior?.[p])scores[rep.handles[p]]+=literalPrior[p]
         }
@@ -258,6 +278,7 @@ async function network(files,wasm,config,architecture,{trace,alpha,reusePrefix,p
         // Preserve the immutable role table across actions and sessions.
         const conditioned=argumentRole(intent&&i===0?intent.specialize(role):role,selected,keys)
         const q=ff('query',join(decision,conditioned))
+        const extra=outcome?.(q,selected)
         if(inputProjection==='pointer')addScaled(q,pooled,gains?.[stride*op+i])
         let at=-1,score=-Infinity
         const allowed={}
@@ -265,6 +286,7 @@ async function network(files,wasm,config,architecture,{trace,alpha,reusePrefix,p
         for(let j=0;j<keys.length-1;j++){
           if(!allowedPointer(config,op,i,rep.types,j)||intent&&i===0&&!intent.permitted(rep.types[j]))continue
           let z=dot(q,keys[j])
+          if(extra)z+=extra[j]
           if(sourceScores)z+=Math.sqrt(width)*sourceScores.score(op,i,j,z/Math.sqrt(width))
           if(projection)z+=Math.sqrt(width)*projection(op,i,values[j],j,chosen,prior)
           if(beforePrior)beforePrior[i][rep.handles[j]]=z/Math.sqrt(width)

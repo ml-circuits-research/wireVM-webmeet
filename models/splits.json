@@ -5,6 +5,30 @@
   "pins": "common/training/sources.json",
   "base": "sop-llm-dataset/datasets/common/assistant/editor-circuits-v1",
   "simulation": {
+    "orientation119": {
+      "unit": "Use the complete repair112 schedule and family allocations. Do not add any examples.",
+      "train": "In rectangle108 arrows only, normalize the two adjacent lookups to source then destination. Preserve IDs, direction, effects, response, focus, history, original minibatches and their weights. Keep every other trigger and role unchanged.",
+      "development": "Use unchanged order108 text, original network descriptions, the open drawing stories and the established edit panels. Report direction changes, missing operations and unrequested edits separately.",
+      "sealed": "Reviewer only. No item in the training audit is independent evaluation data."
+    },
+    "outcomes118": {
+      "unit": "Keep all earlier families, paths, utterances, weights, splits and optimizer batches.",
+      "train": "Learn pointer keys from executed reference roles, relative operation order and earlier arguments. Match outcomes118 to pairs96 and paths118 to paths100.",
+      "development": "Use the open drawing recordings separately. Only training prefixes define the feature vocabulary.",
+      "sealed": "Independent reviewer only."
+    },
+    "match110": {
+      "unit": "Preserve complete conversations and the original family assignments. No actor, wording, world or split is added.",
+      "train": "Learn graph messages for the equality of SOP values between the initial drawing and the current input. The controls are pairs96 for match110, paths100 for refer116 and repair112 for agree116. Verify identical optimizer batches and labels.",
+      "development": "Use the existing open drawings with or without unrelated remarks, existing or absent endpoints, and free-running trajectories. No evaluation trace participates in the input projection.",
+      "sealed": "Independent reviewer only."
+    },
+    "relation107": {
+      "unit": "Keep the paths100 family, world and all original writer assignments. The pairs96 prefix uses unchanged targets.",
+      "train": "For paths100 only, replace executor-equivalent programs with typed endpoints on the original requested links. Each new endpoint requires its own model pointer. Retain the original program if a contraction would change the scene. Group all rows by their original lengths.",
+      "development": "Every original assigned graph request of the development families, the existing 14 stories and the earlier open drawings. Compare omitted creations, extra objects and reversals separately.",
+      "sealed": "Independent reviewer only."
+    },
     "repair112": {
       "unit": "Retain each original conversation family. Inherit the rectangle108 exclusions and long102 split without moving rows.",
       "train": "Add the 9144 verified rectangle108 requests to the long102 input corrections. A graph study may include the disjoint paths100 training rows only after recording the graph results. No replay failures replace their parents.",

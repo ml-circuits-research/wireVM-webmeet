@@ -48,12 +48,25 @@ with zipfile.ZipFile(src) as z:
                 assert params['unitCases']==selection['units']['manifest']
             else:
                 kind=drawing_studies[stage]['kind']
-                assert kind in ('contrast','position','history','modifier','quantity')
+                assert kind in ('contrast','position','history','modifier','quantity','relation','agreement','outcomes')
                 assert selection[kind]['selection']==sha(audit/'packs.json')
                 if kind=='modifier':
                     sys.path.insert(0,str(root/'tools/simulation'))
                     from modifiers104.binding import exported
                     exported(audit,selection,info)
+                if kind=='agreement':
+                    sys.path.insert(0,str(root/'tools/simulation'))
+                    from match110.contract import exported
+                    exported(audit,selection,info)
+                if kind=='outcomes':
+                    sys.path.insert(0,str(root/'tools/simulation'))
+                    from outcomes118.contract import exported
+                    exported(audit,selection,info)
+                if kind=='relation':
+                    assert params['relationMenu']==selection[kind]['menu']==sha(audit/'menu.json')
+                    assert params['relationOverlay']==selection[kind]['overlay']==sha(audit/'overlay.json')
+                    assert info['dataset']==read(audit/'menu.json')['menu']['dataset']
+                    assert info['roles'][-1]==read(audit/'menu.json')['role']
                 if kind=='quantity':
                     assert params['quantityMenu']==selection[kind]['menu']==sha(audit.parent/'quantity100/menu.json')
                     assert params['quantityOverlay']==selection[kind]['overlay']==sha(audit.parent/'quantity100/overlay.json')
