@@ -1,9 +1,9 @@
 """Does a taught wording work with other names? Also reported: requests written differently from the trained ones.
-usage: memorise.py OUT.json FOLDER COPIES SHARE SEED ROWS [CODES.npz]      through pworker, one job at a time
+usage: memorise.py OUT.json FOLDER COPIES SHARE SEED ROWS TEST [CODES.npz]      through pworker, one job at a time
 
 FOLDER holds pack-*. COPIES: name versions trained per written request; the later versions are the test with other names. SHARE: eighths of the written requests trained on.
-ROWS: 0 for all, or a number of rows drawn at random. One written request in twelve is never trained on, in any run.
-Every run starts from the public weights and stops when 97 of 100 trained rows are right, or after 12,000 steps.
+ROWS: 0 for all, or a number of rows drawn at random. TEST: first name version of the test with other names, 0 for COPIES. One written request in twelve is never trained on, in any run.
+Every run starts from the public weights and stops when 97 of 100 trained rows are right, or after as many steps as rows.
 A row is right when every step is right given the correct steps before it. No weights are kept.
 wrongOtherNames lists, for each wrong row, every step as [position, tool, arguments, chosen tool, chosen arguments]."""
 from collections import Counter, defaultdict
@@ -17,8 +17,8 @@ def module(name, path):
 base = module('starts', here/'fit.py'); f = module('mass', here.parent/'mass38/train.py').f
 runs = base.runs
 out, folder = Path(sys.argv[1]), Path(sys.argv[2]).resolve()
-copies, share, seed, limit = map(int, sys.argv[3:7])
-codes = sys.argv[7] if len(sys.argv) > 7 else None
+copies, share, seed, limit, test = map(int, sys.argv[3:8])
+codes = sys.argv[8] if len(sys.argv) > 8 else None
 rate, most, every, enough = .00015, 12000, 1000, .97
 if os.environ.get('SMOKE'): most, every = 40, 20
 packs = sorted(str(p.relative_to(runs)) for p in folder.glob('pack-*') if p.is_dir())
@@ -65,12 +65,13 @@ taught = lambda r: part(family[r[0]][r[1]]) % 12 and part('share'+family[r[0]][r
 first = lambda r: copy[r[0]][r[1]] < copies
 pool = [r for r in rows if taught(r) and first(r)]
 # The main question: does a taught wording work with other names? The later name versions of the taught requests.
-renamed = [r for r in rows if taught(r) and not first(r)]
+renamed = [r for r in rows if taught(r) and copy[r[0]][r[1]] >= (test or copies)]
 panel = [r for r in rows if part(family[r[0]][r[1]]) % 12 == 0 and first(r)]
 pick = lambda p, n, s: [p[k] for k in np.random.default_rng(s).permutation(len(p))[:n]]
 if limit: pool = pick(pool, limit, 500)
 renamed = pick(renamed, 3000, 163)
 check = pick(pool, 500, 162)
+if not os.environ.get('SMOKE'): most = max(most, len(pool))
 wordings = lambda p: len({family[i][j] for i, j in p})
 
 def batch(i, js):
@@ -114,7 +115,7 @@ for p in (model.words, model.lexical): p.requires_grad_(False)
 opt = torch.optim.AdamW([p for p in model.parameters() if p.requires_grad], lr=rate)
 by = defaultdict(list)
 for i, j in pool: by[i].append(j)
-setting = dict(folder=str(folder.relative_to(runs)), copies=copies, share=share, seed=seed, codes=codes, rows=len(pool), wordings=wordings(pool),
+setting = dict(folder=str(folder.relative_to(runs)), copies=copies, test=test or copies, share=share, seed=seed, codes=codes, rows=len(pool), wordings=wordings(pool),
                renamedRows=len(renamed), unseenRows=len(panel), unseenWordings=wordings(panel), parent=f.digest(parent), rate=rate)
 print(setting, flush=True)
 plan, log, start, n = [], [], time.monotonic(), 0

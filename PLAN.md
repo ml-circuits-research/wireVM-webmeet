@@ -15,11 +15,12 @@ Pornesc de la modelul public și antrenez pe cererile de desen din lotul `starts
 | Nr. | Întrebarea | Testul | Verdict |
 | --- | --- | --- | --- |
 | 1 | Poate modelul să-și învețe exemplele? | 500 de exemple, până la capăt | **da**: 500 din 500 |
-| 2 | Cât reușește azi o formulare învățată, cu alte nume? | numele variate din lot | rulează |
-| 3 | Ce s-ar câștiga cu nume standard, mereu aceleași 16? (ideea proprietarului) | aceleași cereri cu nume standard | rulează |
-| 4 | Contează că numele e simplu, sau că e mereu același? | aceleași cereri cu nume dintr-un cuvânt, multe și diferite | rulează |
-| 5 | Ajunge un rol mai mic al numelui în fir, fără să schimbăm textul? (ideea proprietarului) | citirea rămâne; partea numelui din codul firului e slăbită | după 2–4 |
-| 6 | Doi vectori, unul pentru șablon și unul pentru nume (ideea proprietarului) | ca la 5, cu numele într-un vector separat | după 5 |
+| 2 | Cât reușește azi o formulare învățată, cu alte nume? | numele variate din lot | **55 din 100** (1.651 din 3.000) |
+| 3 | Ce s-ar câștiga cu nume standard, mereu aceleași 16? (ideea proprietarului) | aceleași cereri cu nume standard | **86 din 100** (2.565) |
+| 4 | Contează că numele e simplu, sau că e mereu același? | aceleași cereri cu nume dintr-un cuvânt, multe și diferite | **forma numelui: 80 din 100** (2.389); același nume mai aduce 6 |
+| 4b | Ajută mai multe variante de nume pentru aceeași formulare? Ele se fac automat, fără scris. | 1, 3 și 6 variante antrenate, același test | rulează |
+| 5 | Ajunge un rol mai mic al numelui în fir, fără să schimbăm textul? (ideea proprietarului) | citirea rămâne; partea numelui din codul firului e slăbită | câștig posibil mic, cel mult 6 puncte; amânat |
+| 6 | Doi vectori, unul pentru șablon și unul pentru nume (ideea proprietarului) | ca la 5, cu numele într-un vector separat | amânat, ca 5 |
 
 Testele 3 și 4 folosesc nume știute dinainte. Arată cel mai bun caz, nu ce ar face pagina.
 
@@ -31,4 +32,9 @@ Codurile de cuvinte descoperite și curba pe formulări nevăzute. Ce s-a măsur
 
 ## Ce decide
 
-Dacă 3 e mult peste 2, numele sunt piedica. Atunci aleg, dintre 3, 5 și 6, calea cea mai simplă care dă același câștig în pagină și întreb proprietarul înainte.
+Numele sunt piedica: forma lor (mai multe cuvinte, cifre, fără majusculă), nu faptul că diferă. Greșeala tipică e întinderea numelui: o parte din el sau cuvinte în plus. Urmează 4b, cel mai ieftin remediu. Dacă nu ajunge, întreb proprietarul despre înlocuirea numelui cu unul standard înainte de citire: sigură pentru numele aflate deja pe desen, nerezolvată pentru numele noi.
+
+## Vreau părerea ta
+
+- Înlocuirea numelor de pe desen cu nume standard înainte de citire: încalcă regula că toată sintaxa trece prin soplang-nlu, sau e doar pregătirea intrării?
+- 43% din cererile de test au un nume cu număr („Hive tiles 52”). E un obicei al lotului meu. Cât de des apar astfel de nume la vizitatori?

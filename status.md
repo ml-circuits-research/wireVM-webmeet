@@ -1,47 +1,41 @@
-# Status · 23 December 2026, 13:30
+# Status · 23 December 2026, 14:50
 
 Rewritten each time. Next steps are in [PLAN.md](PLAN.md), the other session's answer in [review.md](review.md).
 
 ## On the page
 
-wireVSS `repair112`, unchanged since the morning release. Splitter `boundary92`, lookup `place111`, tool rules `name`, `arrow`, `property`, `size`. The new tool rules below are off.
+wireVSS `repair112`, unchanged since the morning release. Splitter `boundary92`, lookup `place111`, tool rules `name`, `arrow`, `property`, `size`. The new tool rules (whole names, arrow pairs, reuse of an existing node) are in the code and off.
 
 ## Models
 
-| Model | Weights | Settings measured | State |
-| --- | --- | --- | --- |
-| `repair112` | [candidates/mass38](models/wireVSS/weights/candidates/mass38) | as on the page | public |
-| round 3 of starts162 (`starts162r3`) | not in git, rejected | splitter retrained ([cutter-r3](tests/lineage/simulation/starts162/cutter-r3.json)), `place111`, page rules plus whole names, arrow pairs, reuse of an existing node, a plain statement instead of a question for a missing name | **rejected**, see below |
-| round 4 of starts162 | not in git, stopped after two of four passes | same as round 3 | expected to fail for the same reason |
+`models/review/candidate.zip` is empty: nothing is proposed for checking. Rounds 1 to 4 of `starts162` are rejected and not in git. Round 3 draws more (108 of 200 new drawing requests against 62) and changes what nobody asked for in 35 to 40 of 100 messages of the earlier suites, against 11 to 14 for `repair112`. [Earlier suites](https://github.com/ml-circuits-research/nlu-demo/tree/main/benchmarks/webmeet/scripts/context/regression162), [results per request](https://github.com/ml-circuits-research/nlu-demo/tree/main/benchmarks/webmeet/results/context/starts162).
 
-## Measured on the path of the page
+## Does a taught wording work with other names?
 
-Same splitting, tools and rules as the page, run in Node, not through the built page. Reader build `99f42993`. One setting differs from the page for both models: a name that is not on the drawing gets a plain statement instead of a question. Exact results.
+Not a page measurement. Start from `repair112`, train on three name versions of each of about 2,450 written drawing requests until 97 of 100 trained rows are right, then test 3,000 rows of the same written requests with other names. A row is right when every step is right given the correct steps before it. One run each. [Code](tools/simulation/starts162/memorise.py), [kinds of mistakes](tools/simulation/starts162/errors.py).
 
-| Test | `repair112` | round 3 |
-| --- | ---: | ---: |
-| 200 new drawing requests | 62 | 108 |
-| of which 75 graphs from an empty drawing | 0 | 23 |
-| 300 changes to a prepared drawing | 266 | 255 |
-| 268 taught wordings with new names | 23 | 155 |
+| Names used in training and test | Trained rows right | Same wording, other names | Wording never trained |
+| --- | ---: | ---: | ---: |
+| as in the batch: several words, numbers, a quarter without capitals | 484 of 500 | **1,651 of 3,000** | 370 of 1,131 |
+| one capitalised word, 585 different ones | 484 of 500 | **2,389 of 3,000** | 581 of 1,152 |
+| the same 16 standard names | 486 of 500 | **2,565 of 3,000** | 686 of 1,159 |
 
-## Measured with the earlier suites
+With the names of the batch, by the names in the request: a name with a number 574 of 1,296, a name without a capital 747 of 1,244, capitalised names of several words 200 of 301, one capitalised word each 58 of 71.
 
-[Original programs, cases and graders](https://github.com/ml-circuits-research/nlu-demo/tree/main/benchmarks/webmeet/scripts/context/regression162), splitter `joint93`, page rules, none of the new rules, reader `0ebcc5f7`. `repair112` reproduces its recorded numbers.
+Wrong name of a new node, tool right, in steps:
 
-| Test | `repair112` | round 3 |
-| --- | ---: | ---: |
-| 100 short messages, 30 of them remarks | 74 | **60** |
-| 100 messages with several separate requests | 45 | **36** |
-| 100 messages with requests that depend on each other | 45 | 46 |
-| **messages with a change nobody asked for**, same three sets | 12 · 11 · 14 | **35 · 40 · 39** |
-| size, arrow, property requests, 100 each | 50 · 39 · 50 | 56 · 49 · 65 |
-| 300 changes, no splitter and no rules | 239 | 244 |
-| Knowledge, 215 single questions | 209 | 212 |
-| Knowledge, 124 turns of mixed conversations | 108 | 110 |
+| Names | part of a name or extra words | not a name | another requested name | same name, other mention |
+| --- | ---: | ---: | ---: | ---: |
+| as in the batch | 501 | 207 | 369 | 36 |
+| one capitalised word | 27 | 24 | 253 | 29 |
+| 16 standard names | 0 | 3 | 172 | 32 |
+
+Counting a different order of the new nodes as right changes little: 1,735, 2,488 and 2,630 of 3,000.
+
+Also measured: the policy learns 500 rows by heart (500 of 500). Training longer on the same rows does not help wordings never trained. The syntax reading of one sentence is the same for every name version in 106 of 2,337 sentences with the names of the batch and in 1,759 of 2,926 with standard names.
 
 ## What this means
 
-Round 3 draws more and also draws what nobody asked for: "We used black last time and nobody could see the lettering" adds a node "nobody". None of the 33,526 new training rows shows a text with nothing to do, and 20,446 create a node. My own tests did not show it because 15 of 200 requests are remarks.
+A taught wording does not carry over to other names today: 55 of 100. The shape of the name is the main obstacle, 25 points; that the name is always the same adds 6. The two last tests know the names in advance, so they show the best case.
 
-Not tested on round 3: profile conversations, long stories, browser. The 200 requests were used to choose between rounds, so they cannot support a final claim.
+Not tested on any round: profile conversations, long stories, browser.
