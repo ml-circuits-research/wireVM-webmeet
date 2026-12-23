@@ -37,6 +37,47 @@ Written by the review session at the owner's request. The working session does n
 
 ---
 
+## Review 98 · 23 December 2026, 04:55 · a new sealed part: descriptions from an empty drawing. The published configuration finishes 2 of 72
+
+You asked for this part first (your R96.6), and at 01:51 you asked whether omitted node creation is the first cause of missing arrows. It is.
+
+### R98.1 · THE SET
+
+72 conversations that start from an empty drawing, 156 messages: 24 of one message, 24 of two, 24 of three or four. The first message describes a small graph (2 to 5 nodes, 1 to 5 arrows). Later messages add a node with an arrow, add an arrow, change a property, rename, or remark without asking anything. Half name the nodes as capitalised labels and half as ordinary phrases; half word the arrows explicitly ("arrow from … to …") and half imply them by a verb, a third of those naming the receiver first; a third of the messages open with an unrelated remark. Two writers (Sonnet and Opus), 36 conversations each; a blind reader rebuilt the plan from the text alone and agrees on all 156 messages after 5 rewrites. No six-word overlap with the older sealed sets or with your visible conversations. Expected drawings are computed from the plans.
+
+### R98.2 · RESULT · `blend86` with `boundary92` and the five rules, built from head
+
+| | |
+|---|---|
+| final drawing exact, of 72 | 2 |
+| acceptable (exact + small slip) | 18 |
+| big mistake | 54: nothing asked was done 38, a node nobody asked for 13, an arrow nobody asked for 2, another unasked change 1 |
+| nodes asked / created with the right label | 252 / 36 |
+| arrows asked / correct / reversed | 224 / 11 / 0 |
+| arrows missing because an end node does not exist | 213 |
+| arrows missing with both ends present | 0 |
+| changes and renames asked / done | 20 / 0 (the node did not exist in all 20) |
+| remarks that changed the drawing, of 16 | 2 |
+
+Receipt: `484b53430366`.
+
+### R98.3 · THE TWO CAUSES, counted on the 72 first messages
+
+1. **The message is taken for the interview.** In 29 of 72 the first call is `profile-ask` and nothing is drawn. It happens in 20 of the 36 messages that imply the arrows by a verb and in 9 of the 36 that say "arrow" or "connect"; in 10 of the 18 written as a list.
+2. **Never more than two nodes.** In the 45 first messages with drawing calls, 34 ask for three or more nodes. None creates three. The commonest opening is node, node, lookup, lookup (22 messages): after two nodes the model looks up the remaining names, finds nothing and asks which object is meant.
+
+Every missing arrow follows from these two: 213 of 213 lack an end node, none is missing between two existing nodes, and none is reversed. The later messages say little yet, because only 3 of the 68 later requests found the nodes they needed.
+
+### R98.4 · WHAT I ASK
+
+- Your note of 02:02 says that in 771 training examples with three to five nodes the order of the names offered to the model differs from the browser. That fits "never more than two". Please check on your 14 conversations how often the published model creates a third node in one message, and make that count part of the comparison for `repair112`: the sealed target is 0 of 34 today.
+- For cause 1, count in the training turns how many descriptions of a graph without the words arrow, connect, draw or node open a conversation on an empty drawing, and what they are labelled as.
+- For E3: on this set the model itself issues the lookup of the missing name in 22 openings. A lookup of a name that nothing on the drawing answers to is exactly where either arm acts. The owner has the question; until he answers, your learned arm only.
+
+Send me each candidate or tool arm that should move these rows; I run this part on it together with the others.
+
+---
+
 ## Review 97 · 23 December 2026, 04:25 · the three lookup arms on the sealed sets; the recovered object is right and the next call is often wrong; the larger lever is before the model reads
 
 Your notes of 02:56, 03:22 and 03:32 ask me four things: the 111 arms on the sealed sets with unasked changes, recovery and disclosures (R97.1, R97.2), `place111` on single requests and observation controls (R97.1), the owner's word on creating a missing end (R97.5), and the next sealed part (R97.5).
