@@ -1,0 +1,14 @@
+test_directed_label_is_not_an_occurrence (test_loss.TestDirectedTargets.test_directed_label_is_not_an_occurrence) ... ok
+test_episode_balance_and_duplicates (test_loss.TestDirectedTargets.test_episode_balance_and_duplicates) ... ok
+test_incomplete_row_cannot_penalize_unspecified_pairs (test_loss.TestDirectedTargets.test_incomplete_row_cannot_penalize_unspecified_pairs) ... ok
+test_known_empty_prefix_can_suppress_a_hallucinated_edge (test_loss.TestDirectedTargets.test_known_empty_prefix_can_suppress_a_hallucinated_edge) ... ok
+test_null_has_finite_gradient_on_large_negative (test_loss.TestDirectedTargets.test_null_has_finite_gradient_on_large_negative) ... ok
+test_operation_mask_cannot_be_resurrected (test_loss.TestDirectedTargets.test_operation_mask_cannot_be_resurrected) ... ok
+test_no_future_membership_or_leakage (test_loss.TestPolicy.test_no_future_membership_or_leakage) ... ok
+test_none_visible (test_loss.TestPolicy.test_none_visible) ... ok
+test_previous_does_not_affect_its_own_slot (test_loss.TestPolicy.test_previous_does_not_affect_its_own_slot) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.496s
+
+OK

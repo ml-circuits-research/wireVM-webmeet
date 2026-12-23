@@ -66,7 +66,8 @@ class TestDirectedTargets(unittest.TestCase):
         ix,rows,which=np.array([0,0,1]),np.array([0,0,1,1,2]),np.array([0,1,0,1,2])
         owner,cells,num,safe,weights=loss.targets(lab,which,ix,rows,a,'cpu')
         self.assertEqual(owner.tolist(),[0,2])
-        self.assertEqual(cells.tolist(),[2,6])
+        # The repeated row starts after two 2x2 grids, including the STOP that the first expectation missed.
+        self.assertEqual(cells.tolist(),[2,10])
         self.assertEqual(num.tolist(),[1,0,1,0,0])
         self.assertEqual(safe.tolist(),[True,True,True,True,False])
         torch.testing.assert_close(weights,torch.tensor([.75,.25,.75,.25,0])/3)
