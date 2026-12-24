@@ -595,9 +595,19 @@ export default {
     "quit",
     "cease",
     "disable",
+    "disabled",
     "halt",
     "end",
-    "mute"
+    "mute",
+    "no",
+    "uncheck",
+    "unchecked",
+    "untick",
+    "unticked",
+    "deactivate",
+    "deactivated",
+    "suspend",
+    "cancel"
   ],
   "rangeWord": [
     "to",
