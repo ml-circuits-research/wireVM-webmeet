@@ -15,13 +15,14 @@ one(){ # one NAME ROWS.jsonl: read again and checked in eight parts at once, put
   for part in $O/$1.part.0?; do for f in $part $part.read $part.kept $part.rejected $part.read.log $part.check.log; do [ ! -e $f ] || unlink $f; done; done
   echo "$1: rows $(wc -l < $2) | read again $(wc -l < $O/$1.read.jsonl) | pack $(wc -l < $O/$1.kept.jsonl)"
 }
-[ -z "$ONLY" ] || { node $D/interrupted-to-rows.mjs $O/interrupted39.rows.jsonl > $O/interrupted39.rows.log 2>&1 && one interrupted39 $O/interrupted39.rows.jsonl; exit; }
+# ONLY=NAME converts one source again, for example ONLY=conversationPlans38-returns or ONLY=interrupted39.
+wanted(){ [ -z "$ONLY" ] || [ "$ONLY" = "$1" ]; }
 for s in conversationPlans38/flows conversationPlans38/infer conversationPlans38/knowledge conversationPlans38/multi conversationPlans38/multiFill conversationPlans38/multiShort conversationPlans38/neutral conversationPlans38/observe conversationPlans38/refusal conversationPlans38/returns conversationPlans38/supplement response48/entry response48/infer response48/neutral response48/refusal; do
-  n=${s/\//-}
+  n=${s/\//-}; wanted $n || continue
   ( node $D/records-to-rows.mjs $B/$s/records.jsonl.gz $O/$n.rows.jsonl > $O/$n.rows.log 2>&1 && one $n $O/$n.rows.jsonl || echo "$n failed: $(tail -1 $O/$n.rows.log | cut -c1-120)" ) &
 done
 # The rows of personal facts are already one line a request.
-( gunzip -c $B/factsPlans38/accepted.jsonl.gz > $O/factsPlans38.rows.jsonl && one factsPlans38 $O/factsPlans38.rows.jsonl ) &
+! wanted factsPlans38 || ( gunzip -c $B/factsPlans38/accepted.jsonl.gz > $O/factsPlans38.rows.jsonl && one factsPlans38 $O/factsPlans38.rows.jsonl ) &
 wait
 # An answer to a profile question after a request to draw came between: put together from the conversations above.
-node $D/interrupted-to-rows.mjs $O/interrupted39.rows.jsonl > $O/interrupted39.rows.log 2>&1 && one interrupted39 $O/interrupted39.rows.jsonl
+! wanted interrupted39 || { node $D/interrupted-to-rows.mjs $O/interrupted39.rows.jsonl > $O/interrupted39.rows.log 2>&1 && one interrupted39 $O/interrupted39.rows.jsonl; }

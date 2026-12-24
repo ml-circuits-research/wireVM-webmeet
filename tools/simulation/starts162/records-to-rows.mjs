@@ -38,7 +38,7 @@ for(const doc of docs){
   for(const i of taught){
     if(!doc.turns[i]?.calls?.length)continue
     rows.push(JSON.stringify({id:doc.id+'#'+i,parent:doc.parent,split:'train',writer:doc.origin?.source?.campaign??doc.kind,
-      category:doc.kind,opening:'visitor',openingAxis:doc.axisFirst,history:Array.from({length:i},(_,k)=>turn(k)),...turn(i)}))
+      category:doc.kind,opening:'visitor',openingAxis:doc.axisFirst,...(doc.bankOrder?{bankOrder:doc.bankOrder}:{}),history:Array.from({length:i},(_,k)=>turn(k)),...turn(i)}))
     counts[doc.kind]=(counts[doc.kind]??0)+1
   }
 }

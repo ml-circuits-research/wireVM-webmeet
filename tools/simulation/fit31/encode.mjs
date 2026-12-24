@@ -134,7 +134,12 @@ async function prepare(row) {
   // Only the previous turn selects the question order. All questions stay available.
   const first=row.openingAxis
   if(first)assert(policyConfig.bank.some(b=>b.id===first))
-  questionOrder.splice(0,questionOrder.length,...policyConfig.bank.filter(b=>b.id===first),
+  // A row may carry the whole order of the questions of its conversation, where a table fixed it.
+  if(row.bankOrder){
+    assert(row.bankOrder.length===policyConfig.bank.length&&row.bankOrder[0]===first)
+    questionOrder.splice(0,questionOrder.length,...row.bankOrder.map(id=>policyConfig.bank.find(b=>b.id===id)))
+    assert(questionOrder.every(Boolean))
+  }else questionOrder.splice(0,questionOrder.length,...policyConfig.bank.filter(b=>b.id===first),
     ...policyConfig.bank.filter(b=>b.id!==first))
   if(units){
     const {encodeUnit}=await import('../circuit91/encode.mjs')
