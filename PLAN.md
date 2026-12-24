@@ -1,6 +1,6 @@
 # Plan: desenarea în WebMeet
 
-Starea e în [status.md](status.md). Review-ul vine o dată pe oră în [review.md](review.md); îl citesc înaintea fiecărui pas și măsor ce spune, nu îl iau de bun.
+Starea e în [status.md](status.md). De la 16:58 review-ul din [review.md](review.md) nu mai vine din oră în oră, ci când îl cere proprietarul; ce spune se măsoară, nu se ia de bun.
 
 ## Hotărârile proprietarului, 24 decembrie
 
@@ -18,26 +18,45 @@ Starea e în [status.md](status.md). Review-ul vine o dată pe oră în [review.
 
 ## Ce urmează, în ordine
 
-Pe pagină: **wireVSS 1.2.165** (17:52): mai puține ștergeri necerute, săgețile se pot scoate, toate cele 32 de layouturi în meniu, exemple noi, versiune în loc de numele lotului.
+Pe pagină: **wireVSS 1.2.166** (18:02): arhiva din 1.2.165, cu iconițe pe butoanele mici și versiunea în antetul chatului.
 
-1. **Versiunea 2.0: unelte noi în lista modelului.** Trei cereri ale proprietarului cer același pas: legarea automată după figură cu etichete automate (15:00), schițarea poveștii (18:10) și comutatorul ei, din buton și din vorbe (18:20). Lista de unelte a modelului e fixă în arhivă (72 de intrări), iar starea comutatorului trebuie să fie vizibilă modelului. Ordinea: (a) citesc cum s-au făcut lărgirile de meniu dinainte și scriu aici ce se schimbă în schemă, în arhivă și în pachete; (b) lărgesc meniul fără să schimb ce știe modelul și verific că cele șase seturi dau aceleași numere; (c) uneltele, cu teste; (d) exemple scrise de Opus 5.5, cu comutatorul pornit și oprit; (e) antrenare, măsurare, release 2.0. Până atunci o frază de poveste nu trebuie să deseneze nimic.
-2. **Poveștile din Replay tests**: zece povești noi sunt scrise, cu layout-figură la final. Le public când modelul le duce de la primul mesaj: mai trebuie exemple cu începutul „I'm Tomasz. I keep bees …” și cu eticheta pusă sigur pe săgeată.
-3. **Ce mai scapă la desen**: „Run the flow from left to right”; „Make me a pyramid of 10 nodes” într-o frază; „Label a4 as hot”; eticheta spusă liber; „Stop 1 through Stop 6” cu un nod în plus.
-4. **Faptele personale** (55 din 124): au scăzut cu datele de desen. Exemple noi sau antrenare cu pondere pe ele.
-5. **Liste „1) A 2) B”** și semnele de interval pierdute la citire: sunt în `known-failures.md` din soplang-nlu.
-6. **Cele 72 de exemple lungi de desen** (o diagramă întreagă într-un mesaj) au fost scoase din pagină, fiindcă modelul nu duce niciunul. Rămân ca țintă: când trec, se întorc.
+### 1. Versiunea 2.0: trei unelte noi
 
-## Ce vreau verificat în review
+Ce am aflat citind codul (18:10–18:25): lista modelului are 67 de unelte ale editorului și 5 de profil; o unealtă pusă **la coada listei** nu mută nimic din ce știe modelul, iar codul are deja un precedent (`tool.draw-connect`, neantrenat). În arhivă cresc doar trei tabele, cu câte un rând pe unealtă; rândurile vechi se copiază neschimbate. Pachetele de antrenare vechi rămân bune.
 
-1. **1.2.165** (`c0e85a2a…`, în locul de review): seturile ascunse de desen, de layout, de liste și serii, cele 72 de cereri de ștergere. Publicat înaintea tabelului, pe regula proprietarului de la 12:25.
-2. **Filtrul de golire** (`156705b`) și lista lui de cuvinte: e excesiv sau greșit? Oprește cele 3 goliri văzute de tine?
-3. **`conv-q`** (contraexemple și scoaterea unei săgeți) și scoaterea lui `conv-n`: confirmă seturile tale scăderea ștergerilor necerute?
-4. **Pagina publică**: meniul cu 32 de layouturi, drag-ul, id-urile, exemplele noi.
+| Unealtă | Ce primește de la model | Ce hotărăște unealta |
+| --- | --- | --- |
+| **links**: leagă nodurile după figură | selecția de noduri, ca la layout | perechile, după layoutul curent sau după cuvântul din mesaj (inel închis, lanț, raze din centru, piramidă …); etichete automate E1, E2 … |
+| **sketch**: schițează ce spune o propoziție | subiectul propoziției | nodurile și săgețile: subiect —verb→ complement; „eu” devine numele spus de vorbitor; layoutul potrivit formei; refuză dacă comutatorul e oprit |
+| **discussion**: comutatorul | nimic în afară de starea desenului | pornit sau oprit, după cuvintele mesajului; butonul paginii trimite aceeași frază prin model |
+
+Modelul nu vede comutatorul: alege `sketch` la o frază de poveste, iar unealta refuză când e oprit. Așa nu se schimbă ce vede modelul.
+
+Pași, fiecare cu verificarea lui:
+1. Uneltele și testele lor, fără model. Prototipul pentru `sketch` dă relații bune la cam două treimi din propoziții; restul vin din citire (timp luat drept complement, subiect pierdut), trecute în `known-failures.md`.
+2. Lista lărgită la 75 și conversia arhivei. Verificare: cele șase seturi dau exact aceleași numere ca 1.2.165.
+3. Exemple scrise de Opus 5.5: legare, povești schițate, comutator din vorbe și din buton; rândurile „poveste → nimic” de azi devin „poveste → sketch”.
+4. Probă de un minut, apoi antrenare; măsurat pe seturile de azi (nu au voie să scadă) și pe poveștile din Replay.
+5. Pagina: butonul comutator, poveștile noi din Replay, release 2.0.
+
+### 2. Restul
+
+- **Ce mai scapă la desen**: „Run the flow from left to right”; „Make me a pyramid of 10 nodes” într-o frază; „Label a4 as hot”; eticheta spusă liber; „Stop 1 through Stop 6” cu un nod în plus.
+- **Faptele personale** (55 din 124): au scăzut cu datele de desen.
+- **Liste „1) A 2) B”** și semnele de interval pierdute la citire: în `known-failures.md` din soplang-nlu.
+- **Cele 72 de exemple lungi de desen** au fost scoase din pagină, fiindcă modelul nu duce niciunul. Când trec, se întorc.
+
+## Ce vreau verificat la următorul review
+
+1. **1.2.165** (`c0e85a2a…`, în locul de review): seturile ascunse de desen, de layout, de liste și serii, cele 72 de cereri de ștergere.
+2. **Filtrul de golire** (`156705b`): oprește cele 3 goliri văzute pe seturile ascunse?
+3. **`conv-q`** și scoaterea lui `conv-n`: confirmă seturile ascunse scăderea ștergerilor necerute?
+4. **Proiectul 2.0** de mai sus: unde vezi o ocolire a modelului sau o unealtă care hotărăște în locul lui.
 
 ## Scăpări cunoscute, spuse dinainte
 
-- Ștergerea unei săgeți nu există ca operație învățată; cererea e refuzată cu explicație.
 - „Fă la fel și pentru X” cere ca mașina virtuală să țină minte ultima operație.
 - „Drop Parser, it remains unused.” e refuzat pe nedrept: cititorul dă același loc lui „unused” și lui „definitely”.
 - Layoutul în jurul unui nod numit („hub with X in the centre”) nu e declarat în date.
 - Două antrenări aproape identice diferă cu 15 puncte pe un set: orice comparație de date cere aceeași sămânță sau două rulări.
+- `sketch` va desena și greșeli de citire (un „One morning” ca personaj). Le număr pe poveștile din Replay înainte de release.
