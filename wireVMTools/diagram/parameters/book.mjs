@@ -371,6 +371,23 @@ export default {
     "we",
     "i"
   ],
+  "rangeWord": [
+    "to",
+    "through",
+    "thru",
+    "until",
+    "till",
+    "-",
+    "–",
+    "..",
+    "...",
+    "…"
+  ],
+  "rangeOnly": [
+    "through",
+    "thru"
+  ],
+  "seriesStem": "L",
   "layoutWord": {
     "row": "row",
     "line": "row",

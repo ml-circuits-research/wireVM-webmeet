@@ -130,6 +130,7 @@ export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same,scope,regist
   }else{
     check(!history,'Use history commands separately.')
     const old=scene
+    let series
     if(['undo','redo','reset'].includes(op)){
       check(revision==='rev','History must be first')
       history=op
@@ -167,7 +168,11 @@ export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same,scope,regist
           return {scene,focus,pending,revision,matches,history,response,svg}
         }
       }
-      ;[scene,focus]=edit(c,scene,op,a,newInTurn)
+      // A series of nodes from one call: the tool read their names from the message.
+      if(op==='node'&&a.series){
+        for(const name of a.series)[scene,focus]=edit(c,scene,op,{...a,name,series:undefined},newInTurn)
+        series=a.series
+      }else [scene,focus]=edit(c,scene,op,a,newInTurn)
     }
     const removed=old.objects.filter(o=>!scene.objects.some(n=>o.id===n.id)).map(o=>o.id)
     matches=[]
@@ -180,7 +185,7 @@ export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same,scope,regist
     if(focus)add('focus',ref('object',focus))
     if(op==='bar')put(bar(id(),[a.label,new Map(scene.bars).get(a.label)]))
     const name=focus?item(focus).label:''
-    answer(op+(name?' '+name:'')+'.','changed',focus?[focus]:[],removed)
+    answer(series?series.length+' nodes, '+series[0]+' to '+series.at(-1)+'.':op+(name?' '+name:'')+'.','changed',focus?[focus]:[],removed)
   }
   if(scope?.selected&&scope.notes[traceOffset])scope.notes[traceOffset].selected=scope.selected
   return {scene,focus,pending,revision,matches,history,response,svg}

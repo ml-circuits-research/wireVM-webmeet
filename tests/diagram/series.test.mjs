@@ -1,0 +1,60 @@
+// A series of nodes from one call of the node tool. Executor contract and the reading of the series: the calls
+// in this file are fixtures and receive no policy credit.
+import {test,after} from 'node:test'
+import assert from 'node:assert/strict'
+import {openModel} from '../../models/common/release.mjs'
+import {policy} from '../../tools/simulation/arms.mjs'
+import {request} from '../../wireVMTools/common/inference.mjs'
+import {initial,start,nodes} from '../../wireVMTools/diagram/scene.mjs'
+import {requestScope,parameters} from '../../wireVMTools/diagram/parameters/index.mjs'
+import {wire,str,ref,atom} from '../../wireVMTools/common/wires.mjs'
+
+const {runtime}=await openModel('wireVSS',{weights:false,observer:'typed'})
+runtime.host.partialResults=true
+runtime.host.parameterRules={series:true}
+const active=await policy(runtime,'frozen')
+after(()=>runtime.lib.close())
+const c={ink:{red:1},cat:{style:{}},book:{shape:{circle:1},scale:{small:1}},parameterRules:{series:true}}
+// One sentence: a verb, then nominals of one or more words, in the order of the text.
+function said(...chunks){
+  const rows=[wire('c','syntax.clause',atom('form','imperative'),str('verb','Add'),ref('complement','n0'))],order=[['Add','c']]
+  for(const [i,chunk] of chunks.entries()){
+    const words=[chunk].flat()
+    rows.push(wire('n'+i,'syntax.nominal',...words.map((v,j)=>str(j===words.length-1?'head':'dependent',v))))
+    for(const v of words)order.push([v,'n'+i])
+  }
+  rows.sourceOrder=order.map(([value,k],i)=>({value,first:i,last:i,wires:[k]}))
+  return rows
+}
+const read=(hint,scene,...chunks)=>parameters(c,scene,'node',{name:hint},requestScope([said(...chunks)]))
+const empty=initial([])
+test('two names with the same stem and rising numbers are a series; names that follow one another are a list',()=>{
+  assert.deepEqual(read('A1',empty,['5','nodes'],'labels','A1','A5').series,['A1','A2','A3','A4','A5'])
+  assert.deepEqual(read('5 nodes',empty,['5','nodes'],'labels','A1','A5').series,['A1','A2','A3','A4','A5'])
+  assert.deepEqual(read('Step 1',empty,['Step','1'],'through',['Step','4']).series,['Step 1','Step 2','Step 3','Step 4'])
+  assert.equal(read('A1',empty,'A1','A2','A3').series,undefined)
+  assert.equal(read('Gate 2',empty,['Gate','2'],'and',['Gate','5']).series,undefined)
+  // "Connect Stage 1 to Stage 3" is an arrow; "nodes N1 to N4" is a series.
+  assert.equal(read('Stage 1',empty,['Stage','1'],'to',['Stage','3']).series,undefined)
+  assert.deepEqual(read('N1',empty,'nodes','N1','to','N4').series,['N1','N2','N3','N4'])
+})
+test('a number of nodes without names is numbered on from the labels of the drawing; a number that differs is refused',()=>{
+  assert.deepEqual(read('3 nodes',empty,['3','nodes']).series,['L1','L2','L3'])
+  assert.deepEqual(read('3 nodes',initial([['L1','red'],['L7','red'],['Lab','red']]),['3','nodes']).series,['L8','L9','L10'])
+  assert.throws(()=>read('A1',empty,['4','nodes'],'labels','A1','A5'),/asks for 4 nodes and names 5/)
+  assert.throws(()=>read('N1',empty,'nodes','N1','to','N90'),/at most 40/)
+  // A number that ends a name and stands before "Box" is no number of boxes: "Box Truck 35, Box Truck 36".
+  assert.equal(read('Box Truck 35',empty,['Box','Truck','35'],['Box','Truck','36']).series,undefined)
+  // Names are given: the number is no series.
+  assert.equal(read('Parser',empty,['3','nodes'],'Parser','Cache','Queue').series,undefined)
+})
+test('one call of the node tool makes every node of the series, and the reply says which',async()=>{
+  const reading=[said(['10','nodes'])]
+  let k=0
+  const steps=[{type:'tool.draw-node',args:{name:'literal.10_20nodes'}}]
+  const r=await request(active,start(initial([['Kiln','red']])),reading).predict({begin:()=>()=>steps[k++]??null})
+  assert.equal(r.error,undefined)
+  assert.deepEqual(nodes(r.session.scene).map(o=>o.label),['Kiln','L1','L2','L3','L4','L5','L6','L7','L8','L9','L10'])
+  assert.match(r.response,/10 nodes, L1 to L10\./)
+  assert.equal(r.receipts[0].resolution.reason,'a number of nodes without names')
+})

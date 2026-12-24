@@ -9,6 +9,7 @@ import {propertyParameters} from './property.mjs'
 import {sizeParameters} from './size.mjs'
 import {statedDeletion} from './delete.mjs'
 import {layoutParameters} from './layout.mjs'
+import {seriesParameters} from './series.mjs'
 import book from './book.mjs'
 import {field,folded} from './scope.mjs'
 export {requestScope} from './scope.mjs'
@@ -50,6 +51,14 @@ function resolved(c,scene,op,a,context){
         {resolution:{...result,decision:'refuse',overrode:false,confidence:'strong',reason:'the request removes an arrow between these nodes'}})
     }
     return a
+  }
+  // A series of nodes: read from the message before the name is, since "10 nodes" is no name.
+  if(rules.series&&op==='node'){
+    const result=seriesParameters(c,scene,a,context)
+    if(result){
+      context.notes.push(result)
+      return {...a,...result.resolved}
+    }
   }
   if((rules.name||context.selected)&&(op==='node'||op==='rename'||op==='set'&&a.property==='label')){
     const result=rules.name==='whole'?wholeName(c,scene,a,context):rules.name?completeLabel(c,scene,a,context):nameParameters(scene,a,context)

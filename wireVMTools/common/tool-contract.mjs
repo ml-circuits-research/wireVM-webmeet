@@ -64,6 +64,11 @@ export function checkEffect(wires,mem,writes=[],endpointHints=false,targetHints=
   // Asking for a node that is already there only finds it. The result is that of a lookup.
   if(wires[0]?.type==='tool.draw-node'&&wires[1]?.type==='draw.outcome')
     table={...table,effects:{...table.effects,'tool.draw-node':table.effects['tool.draw-find']}}
+  // A series of nodes from one call ("A1 to A5", "10 nodes"): the result holds a node for each of them.
+  if(wires[0]?.type==='tool.draw-node'&&wires.filter(w=>w.type==='draw.node').length>1){
+    const rule=table.effects['tool.draw-node']
+    table={...table,effects:{...table.effects,'tool.draw-node':{...rule,many:[...rule.many,'draw.node']}}}
+  }
   return checkDeclaredEffect(table,wires,mem,writes)
 }
 
