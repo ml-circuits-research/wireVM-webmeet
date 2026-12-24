@@ -78,16 +78,18 @@ test('by role: a word is the content of a name where the reading puts it in a no
   again.scan(both)
   assert.deepEqual(again.coded(both).map(row=>row.slots[0][3]??row.slots[0][2]),['P1','check'])
 })
-test('by role with the code for an unknown word: a verb the model does not know is no name and is not shown',()=>{
+test('by role with the code for an unknown word: a verb the model does not know is no name and is not shown, grammar is',()=>{
   const names=placeholders(new Set(['a','the','box','it','to']),true,true)
   const rows=[
     {id:'x0',type:'syntax.nominal',slots:[['head','str','Loft']]},
     {id:'x1',type:'syntax.clause',slots:[['form','atom','declarative'],['verb','str','lends'],['subject','ref','x0']]},
+    {id:'x4',type:'syntax.clause',slots:[['form','atom','declarative'],['verb','str',"'s"],['auxiliary','str',"'ve"],['negation','str',"n't"],['modifier','str','gladly'],['subject','ref','x0']]},
     {id:'x2',type:'syntax.relation',slots:[['marker','str','to'],['from','ref','x1'],['to','ref','x3']]},
     {id:'x3',type:'syntax.nominal',slots:[['dependent','str','the'],['head','str','Trapdoor']]},
     {id:'v1',type:'vm.value',slots:[['text','str','lends'],['source','ref','x1']]},
     {id:'v2',type:'vm.value',slots:[['text','str','Trapdoor'],['source','ref','x3']]}]
   names.scan(rows)
   const text=names.coded(rows).map(row=>row.slots.filter(slot=>slot[1]==='str').map(slot=>slot[3]??slot[2]).join(' '))
-  assert.deepEqual(text,['P1','U','to','the P2','U','P2'])
+  // Grammar stays: the slots auxiliary, negation and marker, and a piece cut off at an apostrophe.
+  assert.deepEqual(text,['P1','U',"'s 've n't U",'to','the P2','U','P2'])
 })

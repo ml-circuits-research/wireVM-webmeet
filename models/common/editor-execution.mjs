@@ -29,6 +29,9 @@ export function editorExecution(parameters=editorParameters){
 //      wordings no fit trains on. Counted there: 12 of 100 words outside nominals have no learned vector, a verb
 //      such as "lends" or "listens", against 4 to 6 of 100 in the other sets; by role they were shown as they are,
 //      by the list they were placeholders. Here the reading says they are no name and the code says they are unknown.
+//      Words of grammar are not coded: the reading puts them in the slots auxiliary, negation, conjunction and
+//      marker, or cuts them off at an apostrophe. The list holds "don't" whole while the reader gives "do" and
+//      "n't", so by the list alone a negation was a placeholder.
 const light=Object.freeze({...editorExecution(),statesMisses:true,reuseNodes:true,
   parameterRules:Object.freeze({name:'whole',arrow:true,pairs:true,property:true,size:true,lookup:true}),
   // The virtual machine keeps a register of the conversation and resolves from it what points back at it.

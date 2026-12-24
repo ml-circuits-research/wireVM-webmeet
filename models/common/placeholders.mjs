@@ -21,7 +21,11 @@ const counter=(type,key,kind)=>kind==='atom'&&(type==='channel.turn'&&key==='ind
 // is content where the reading puts it in a nominal or where it stands in a label of the drawing; a verb, a marker
 // or a modifier is never content, whatever the word.
 // unknown, with byRole: a word outside a nominal that is not among words has no learned vector. It is written as
-// one code for a word the model does not know, which is not the code of a name.
+// one code for a word the model does not know, which is not the code of a name. The reading says which words are
+// grammar and stay as they are: those of the slots auxiliary, negation, conjunction and marker, and a piece the
+// reader cut off a word at an apostrophe ('s, 've). No list of them is kept here.
+const grammar=key=>key==='auxiliary'||key==='negation'||key==='conjunction'||key==='marker'
+const piece=(text,at)=>at>0&&/['’]/.test(text[at-1])&&(at===1||/\s/.test(text[at-2]))
 export function placeholders(words,byRole=false,unknown=false){
   const holds=type=>!byRole||type==='syntax.nominal'||type==='draw.node'||type==='draw.view'
   const number=new Map()
@@ -50,17 +54,19 @@ export function placeholders(words,byRole=false,unknown=false){
   }
   // By role a word of a clause, a relation or a coordination is written as it is, and elsewhere a word is replaced
   // only when it was met as the content of a name.
-  const other=w=>unknown&&!words.has(w.toLowerCase())?'U':w
-  const write=(text,type='')=>byRole?
-    type.startsWith('syntax.')&&type!=='syntax.nominal'?text.replace(word,other):
-      text.replace(word,w=>number.has(w.toLowerCase())?'P'+number.get(w.toLowerCase()):type==='syntax.nominal'?w:other(w)):
-    text.replace(word,w=>words.has(w.toLowerCase())?w:'P'+(number.get(w.toLowerCase())??most))
+  const write=(text,type='',key='')=>{
+    const other=(w,at)=>unknown&&!words.has(w.toLowerCase())&&!grammar(key)&&!piece(text,at)?'U':w
+    return byRole?
+      type.startsWith('syntax.')&&type!=='syntax.nominal'?text.replace(word,other):
+        text.replace(word,(w,at)=>number.has(w.toLowerCase())?'P'+number.get(w.toLowerCase()):type==='syntax.nominal'?w:other(w,at)):
+      text.replace(word,w=>words.has(w.toLowerCase())?w:'P'+(number.get(w.toLowerCase())??most))
+  }
   // The same wires with the text to encode beside each literal that holds an unknown word.
   const coded=rows=>rows.map(row=>({...row,slots:row.slots.map(slot=>{
     const [key,kind,value]=slot
     if(counter(row.type,key,kind))return [key,kind,value,'0']
     if(!worded(row.type,key,kind))return slot
-    const text=write(String(value),row.type)
+    const text=write(String(value),row.type,key)
     return text===String(value)?slot:[key,kind,value,text]
   })}))
   return {scan,write,coded}
