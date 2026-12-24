@@ -8,6 +8,7 @@
 // is kept: a deletion that the request words in its own way goes through.
 import book from './book.mjs'
 import lookup from '../lookup-book.mjs'
+import reference from '../reference-book.mjs'
 import {note,requestScope,targetScope} from './scope.mjs'
 
 export function statedDeletion(c,scene,a,context){
@@ -76,8 +77,8 @@ export function statedDeletion(c,scene,a,context){
       if(first.wires.some(w=>ids.has(w)))refuse([p],'the request says the node stays','The request says that “'+item.label+'” stays, so it was not deleted.')
     }
   }
-  // "They wanted Parser gone, but it stays. Make Cache green.": what stays is a word that points back, or is left
-  // out. It is the node named last before that word; the only node of the message where none comes before.
+  // "They wanted Parser gone, but it stays. Make Cache green.": what stays is a word or a phrase of the books that
+  // points back ("it", "this one"), or is left out. It is the node named last before that word; the only node of the message where none comes before.
   const back=new Set((c.lookupBook??lookup).focus)
   const named=new Set(scope.mentions.map(m=>m.id))
   for(const p of all){
@@ -85,7 +86,7 @@ export function statedDeletion(c,scene,a,context){
     const ids=held(p).map(l=>l.to)
     const words=all.filter(q=>!q.symbol&&q.wires.some(w=>ids.includes(w)))
     const left=book.stayWord.includes(p.key)&&!ids.length
-    if(!left&&!(words.length&&words.every(q=>back.has(q.key))))continue
+    if(!left&&!(words.length&&(words.every(q=>back.has(q.key))||(c.referenceBook??reference).focus.includes(words.map(q=>q.key).join(' ')))))continue
     const at=all.indexOf(left?p:words[0])
     const last=scope.mentions.filter(m=>all.indexOf(m.span.at(-1))<at).sort((x,y)=>all.indexOf(x.span[0])-all.indexOf(y.span[0])).at(-1)
     if((last?last.id:named.size===1?[...named][0]:undefined)===a.target)
