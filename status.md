@@ -43,9 +43,9 @@ Each looks at a fact the tool can read from the request and the drawing; none gu
 
 Version 7 after seven passes with the three: changes to a prepared drawing 260 → 271 whole of 300, steps 82 · 8 · 9 → 89 · 5 · 5; whole drawings of 1,349 853 → 865; no whole drawing lost.
 
-Tried and left out, because taught rows contradict them: a rename refused where an arrow sign stands between label and name (116 taught renames are written "A → B"); a deletion refused where the node is neither named nor found by a lookup (153 taught deletions point at a node through its neighbour, "the box after X"); a deletion that needs a word of removal (the taught deletions use more than fifty wordings).
+Tried and left out, because taught rows contradict them: a rename refused after an arrow sign (116 taught renames are written "A → B"); a deletion refused where the node is neither named nor found by a lookup (153 taught deletions point at a node through its neighbour); a deletion that needs a word of removal (the taught deletions use more than fifty wordings).
 
-A side effect to know: the eleven words the delete rule added to the book became visible to the policy, since versions 5 to 7 show the words of the books. Eight of them were not visible when the models were fitted. Five taught rows hold one. The hash of the visible words is computed but nothing checks it yet.
+A side effect: the eleven words the delete rule added to the book became visible to the policy, eight of them for the first time; five taught rows hold one. Nothing checks the visible words of a fitted model yet; see the plan.
 
 ## Wordings: their count, and new kinds
 
@@ -77,12 +77,10 @@ Version 6, three passes, 245,254 rows. A measure, not a proposal.
 - Drawing loses nothing by the other kinds. The converted rows bring the mixed conversations from 31 to 79; 51 of the 55 turns that still differ store the verb for the value ("My nightingale lives in Rome." keeps "lives").
 - Profile does not hold under placeholders where one answer covers several dimensions: 145 of 147 such trained rows stay wrong. The owner's decision: the profile tool chooses dimension and score itself; those scores will be the tool's, not the policy's.
 
-## How much comes from the reader
-
-A name written for the first time is not read as one nominal in 15 of 100 cases of my sets; those cases carry half of the unasked and of the missing nodes, a sixth on the hidden set that draws from nothing. Inputs, readings and counts: `known-failures.md` of soplang-nlu.
-
 ## On the GPU
 
 Version 7 with `conv-k` from three to seven passes, running.
+
+**Reader.** A name written for the first time is not read as one nominal in 15 of 100 cases of my sets, 9 of 100 on the hidden set; inputs and counts are in `known-failures.md` of soplang-nlu.
 
 **Rows in git.** Batch `repair112` of `sop-llm-dataset`: 183,762 rows and 19,711 converted ones. Batch `starts162`: 3,569 written requests and conversations, `conv-k` among them. Not measured on any new model: lookup41, long stories, the profile interview itself.
