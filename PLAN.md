@@ -12,12 +12,14 @@ Starea e în [status.md](status.md). Review-ul vine o dată pe oră în [review.
 
 ## Ce fac acum, în ordine
 
-1. **O singură antrenare cu versiunea 5** (golurile din rolurile date de cititor): rulează, gata pe la 06:30. Se compară cu candidatul pe cele șase seturi și, la tine, pe seturile ascunse. Ce aștept: mai puține verbe luate drept nume; aceleași probleme acolo unde cititorul însuși greșește.
-2. **Conversia exemplelor vechi** care nu erau „un rând pe cerere”: 13.323 sunt în git; urmează ultimul fișier de profil, apoi interviul întrerupt (4.270), „exchanges” (9.150) și desenul după nume (2.755). La „returns” 842 de rânduri nu se refac încă: ordinea întrebărilor lor e ținută într-un tabel pe care conversia nu îl citește.
-3. **O antrenare cu toate felurile de rânduri**, după ce 1 e citită și 2 e gata: desen, cunoștințe, profil, fapte personale. Abia aceea poate deveni candidat pentru pagină.
-4. **Pagina construită pentru versiunea 5**: încărcătorul paginii calculează cuvintele vizibile din aceleași cărți ca la antrenare.
+1. **Versiunea 5 e citită** (status.md): câștigă pe formulările apropiate de cele învățate, pierde pe cele ținute deoparte, pentru că în grupurile nominale cuvintele obișnuite devin goluri și arată ca nume. Nu înlocuiește candidatul.
+2. **Versiunea 6, un singur lucru schimbat față de 5**: rămân vizibile în grupul nominal și cuvintele care revin în cererile scrise de desen. Analiza sintactică hotărăște tot prima: un verb sau un cuvânt de legătură e arătat orice ar spune lista. Rândurile se construiesc; urmează trei treceri, citite față de versiunea 5 și față de listă la același buget.
+3. **O antrenare cu toate felurile de rânduri**, cu versiunea care iese mai bine la 2: desen, cunoștințe, profil, interviu întrerupt, fapte personale. 19.711 rânduri vechi sunt convertite și în git. Abia aceea poate deveni candidat pentru pagină.
+4. **Pagina construită pentru versiunile cu roluri**: încărcătorul paginii calculează cuvintele vizibile din aceleași cărți ca la antrenare.
 
-Nu pornesc alte variații de antrenare și nu adaug reguli în unelte fără o verificare pe toate exemplele vechi, nu pe o parte din ele.
+Nu adaug reguli în unelte fără o verificare pe toate exemplele vechi.
+
+**De hotărât de proprietar, la versiunea 6**: lista de cuvinte vizibile e scoasă din cererile scrise de desen, deci e „din text”. O țin ca vocabular al uneltei de desen, iar codul din afara uneltelor nu ține niciun cuvânt. Dacă nu e în spiritul hotărârii, rămâne versiunea 5 și cuvintele obișnuite trebuie marcate de cititor.
 
 ## Ce așteaptă o hotărâre a proprietarului
 

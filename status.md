@@ -1,4 +1,4 @@
-# Status · 24 December 2026, 05:45
+# Status · 24 December 2026, 06:20
 
 Rewritten each time. Next steps and questions: [PLAN.md](PLAN.md). The other session's answer: [review.md](review.md).
 
@@ -42,11 +42,22 @@ The reviewer's hidden sets, 04:07, with two rules that are since taken out: chan
 - **Does the form of a request decide its calls**, 7,515 earlier requests, no model ([templates.mjs](tools/simulation/starts162/templates.mjs)): 95.9 of 100 with the list of version 2, 90.6 with a whole nominal as one placeholder, **98.9** with the words the tools already know left visible, which is version 5.
 - **Knowledge**, three passes with rows of every kind: single questions 215 of 215 against 209 for `repair112`; turns of mixed conversations 31 against 108 of 124. The lost turns are personal facts: the rows that teach them were not among the rows of that fit. They are converted now, see below.
 
-## Version 5 of execution, in work
+## Version 5 of execution, read after seven passes
 
-A word is the content of a name where the reading puts it in a nominal, unless the tools and the virtual machine already know the word ([editor-words.mjs](wireVMTools/diagram/editor-words.mjs) collects the words of their books; the encoder holds none). A verb, a marker or a modifier is always shown. Known cost, counted: 9.5 of 100 words of nominals become a placeholder without being part of a name ("what", "board", "me"), and a verb the reader puts in a nominal is hidden with it. Known gain: 11.4 of 100 words outside nominals were hidden by the list and are shown.
+A word is the content of a name where the reading puts it in a nominal, unless the tools and the virtual machine already know the word ([editor-words.mjs](wireVMTools/diagram/editor-words.mjs) collects the words of their books; the encoder holds none). A verb, a marker or a modifier is always shown. One fit, the drawing rows of today, three passes and four at the smaller step. Steps succeeded · ignored · wrong of 100, then the score; candidate, then version 5, same tools.
 
-One fit is running on the drawing rows of today (154,699 earlier rows and the rows built from batch `starts162`), three passes then four at the smaller step. After two passes, rows right in the fit 87, other names 60, wordings never trained 38 of 100; the fit with the list stood at 85, 60 and 40 there.
+| Set | candidate | version 5 |
+| --- | --- | --- |
+| taught wordings, new names | 89 · 4 · 7 → 82 | 90 · 5 · 5 → **85** |
+| new drawing requests | 76 · 14 · 10 → 66 | 78 · 12 · 10 → **68** |
+| a node referred to without its name | 70 · 13 · 17 → **53** | 66 · 13 · 21 → 45 |
+| two messages, the second points back | 61 · 18 · 22 → 39 | 63 · 17 · 20 → **43** |
+| written requests no fit trains on | 67 · 15 · 18 → **49** | 63 · 14 · 23 → 40 |
+| changes to a prepared drawing | 86 · 8 · 6 → 80 | 85 · 9 · 6 → 79 |
+
+It gains where the wording is like the training text and loses on the wordings no fit trains on: 101 unasked nodes against 65 there, 186 unasked arrows against 152. The cause, counted after three passes: of 56 nodes drawn only by version 5, 28 are made of common words the list of version 2 kept visible ("what", "me", "office", "output"); inside a nominal they are now placeholders and look like names. It does not replace the candidate.
+
+**Version 6, in work**: version 5 with the words that come back in the written drawing requests left visible inside a nominal as well. The reading still decides first. Counted, no model: the form of a request decides its calls in 99.2 of 100 rows whose form comes back, 98.9 for version 5, 95.9 for the list alone. Its rows are being built; a fit of three passes follows, read against version 5 and the list after three passes.
 
 ## Name rules of the node tool, after a check on every earlier row
 
@@ -54,7 +65,7 @@ The cut of a name hint and the refusal of a hint that is no name are back, by de
 
 ## Rows of the page model that were not one line a request
 
-13,323 rows of the profile conversations and of personal facts are converted and stored, 11 MiB, in `sop-llm-dataset`, batch `repair112`, folder `converted/` ([convert.sh](tools/simulation/starts162/convert.sh)): each taught turn with the turns before it, read again by the reader of the page. 12,472 of them pack for version 5 with their conversations replayed. Still to convert: `conversationPlans38/infer` (2,118, in work), `exchanges-v1` (9,150), `interrupted39` (4,270), the drawing packs by name and rename (2,755).
+19,711 rows are converted and stored, 17 files, in `sop-llm-dataset`, batch `repair112`, folder `converted/` ([convert.sh](tools/simulation/starts162/convert.sh)): the profile conversations, the answers interrupted by a request to draw, and personal facts. Each taught turn stands with the turns before it and is read again by the reader of the page; 19,702 pack for version 5 with their conversations replayed. Not converted: `exchanges-v1` (9,150 rows, the earliest profile conversations, in an older record format) and the drawing packs by name and rename (2,755).
 
 ## Taken out this night
 
