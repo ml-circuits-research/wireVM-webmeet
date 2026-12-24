@@ -204,7 +204,9 @@ export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same,scope,regist
         for(const r of relations){
           const from=end(r.from),to=from&&end(r.to)
           if(!to||from===to||scene.objects.some(o=>o.kind==='edge'&&o.start===from&&o.end===to))continue
-          ;[scene]=edit(c,scene,'arrow',{from,to,label:fresh(scene,r.label)})
+          // The verb as it is, also where another arrow carries it; a name of a node is not taken.
+          const taken=scene.objects.some(o=>o.kind!=='edge'&&o.label.toLowerCase()===r.label.toLowerCase())
+          ;[scene]=edit(c,scene,'arrow',{from,to,label:taken?fresh(scene,r.label):r.label})
           lines.push(item(from).label+' —'+r.label+'→ '+item(to).label)
           if(!r.from.speaker)story={...story,last:from}
           focus=from

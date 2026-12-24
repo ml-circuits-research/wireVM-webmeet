@@ -100,6 +100,11 @@ test('a thing told of again with fewer words is the same node',async()=>{
   r=await run(r.session,second,[{type:'tool.draw-sketch',args:{subject:'literal.Rui'}}])
   assert.deepEqual(nodes(r.session.scene).map(o=>o.label),['Ana','Small ferry','Rui'])
   assert.deepEqual(edges(r.session.scene),['Ana pilot Small ferry','Rui painted Small ferry'])
+  // Two arrows may carry the same verb.
+  const third=reading([w('a','nominal',['head','Rui']),w('b','clause',['form','declarative'],['verb','painted'],['subject','→a'],['complement','→c']),
+    w('c','nominal',['dependent','the'],['head','pier'])])
+  r=await run(r.session,third,[{type:'tool.draw-sketch',args:{subject:'literal.Rui'}}])
+  assert.deepEqual(edges(r.session.scene).slice(-2),['Rui painted Small ferry','Rui painted Pier'])
 })
 test('discussion switches the sketch off and on by the wording, and the switch outlives the message',async()=>{
   const stop=reading([w('c','clause',['form','imperative'],['verb','Stop']),w('d','clause',['form','nonfinite'],['verb','drawing'],['complement','→e']),

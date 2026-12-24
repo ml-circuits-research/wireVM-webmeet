@@ -33,9 +33,11 @@ function number(s,min,max,integer=true){
   require(/^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(s.trim())&&v>=min&&v<=max&&(!integer||Number.isInteger(v)),'Number outside range')
   return v
 }
-function label(scene,name,id=''){
+// A name is unique on the drawing. The label of an arrow may stand on other arrows too, "gave" on two arrows of a
+// story: it says what the arrow means and is not what the arrow is called.
+function label(scene,name,id='',kind=''){
   require(name.trim()&&[...name].length<=80&&!/[\p{C}\p{Zl}\p{Zp}]/u.test(name),'Invalid label')
-  require(!scene.objects.some(o=>o.id!==id&&lower(o.label)===lower(name)),'Duplicate name')
+  require(!scene.objects.some(o=>o.id!==id&&lower(o.label)===lower(name)&&!(kind==='edge'&&o.kind==='edge')),'Duplicate name')
 }
 export function fresh(scene,base){
   const used=new Set(scene.objects.map(o=>lower(o.label)))
@@ -45,7 +47,7 @@ export function fresh(scene,base){
   }
 }
 export function add(scene,kind,name,attrs={}){
-  if(kind!=='edge'||name)label(scene,name)
+  if(kind!=='edge'||name)label(scene,name,'',kind)
   const id='obj'+(scene.serial+1),list=nodes(scene)
   const x=kind!=='node'||!list.length?0:Math.max(...list.map(o=>o.x))+step
   const item={id,kind,label:name,colour:'grey',background:'',size:'medium',shape:'rounded',style:'solid',
@@ -294,7 +296,7 @@ function apply(config,scene,op,a){
   }
   if(op==='rename'||op==='set'&&a.property==='label'){
     const name=op==='rename'?a.name:a.value
-    if(name!==''||item.kind!=='edge'||op==='rename')label(scene,name,id)
+    if(name!==''||item.kind!=='edge'||op==='rename')label(scene,name,id,item.kind)
     return change(item,{label:name})
   }
   if(op==='set'){
