@@ -58,3 +58,20 @@ test('one call of the node tool makes every node of the series, and the reply sa
   assert.match(r.response,/10 nodes, L1 to L10\./)
   assert.equal(r.receipts[0].resolution.reason,'a number of nodes without names')
 })
+test('a node asked for by the short id of a node of the drawing is that node; a label of that spelling is a new name',async()=>{
+  runtime.host.reuseNodes=true
+  runtime.host.parameterRules={series:true,lookup:true}
+  const reuse=await policy(runtime,'frozen')
+  const state=start(initial([['Kiln','red'],['Crating','red']]))
+  const reading=[said('n2')]
+  let k=0
+  const steps=[{type:'tool.draw-node',args:{name:'literal.n2'}}]
+  const r=await request(reuse,state,reading).predict({begin:()=>()=>steps[k++]??null})
+  assert.equal(r.error,undefined)
+  assert.deepEqual(nodes(r.session.scene).map(o=>o.label),['Kiln','Crating'])
+  assert.match(r.response,/“Crating” is already on the drawing\./)
+  // "n9" is no id here: the node is made.
+  k=0
+  const fresh=await request(reuse,state,[said('n9')]).predict({begin:()=>()=>[{type:'tool.draw-node',args:{name:'literal.n9'}}][k++]??null})
+  assert.deepEqual(nodes(fresh.session.scene).map(o=>o.label),['Kiln','Crating','n9'])
+})
