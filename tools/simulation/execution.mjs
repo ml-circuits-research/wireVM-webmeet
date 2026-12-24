@@ -13,10 +13,14 @@ export function execution(version){
   if(!entry)throw Error('Unknown execution version '+version)
   const list=entry.words?readFileSync(lineage(entry.words)):null
   if(list&&createHash('sha256').update(list).digest('hex')!==entry.wordsSha256)throw Error('The structure words are not those of version '+version)
+  const books=entry.visible?readFileSync(lineage(entry.visible)):null
+  if(books&&createHash('sha256').update(books).digest('hex')!==entry.visibleSha256)throw Error('The visible words are not those of version '+version)
   return {
     version,
     host:structuredClone(entry.host),
     words:list?new Set(JSON.parse(list).words):null,
+    // The words of the books of the editor that the version pins. Without them the books of the day are read.
+    books:books?JSON.parse(books).words:null,
     // By role: the placeholders come from the reading, and the words that stay visible from the books of the editor.
     byRole:entry.placeholders==='role',
     // A word outside a nominal that the model has no vector for is written as one code.
@@ -40,8 +44,8 @@ export function encoder(run,host,config){
   delete config.placeholders
   delete config.unknownWords
   if(run.byRole){
-    // The words the tools know, and for a version that names a list the words of that list too.
-    run.visible??=new Set([...editorWords(host),...(run.words??[])])
+    // The words the tools know, as the version pins them, and for a version that names a list its words too.
+    run.visible??=new Set([...(run.books??editorWords(host)),...(run.words??[])])
     run.words=run.visible
     run.wordsHash=createHash('sha256').update([...run.words].sort().join('\n')).digest('hex')
     config.words=run.words

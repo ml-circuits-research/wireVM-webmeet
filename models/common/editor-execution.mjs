@@ -32,6 +32,8 @@ export function editorExecution(parameters=editorParameters){
 //      Words of grammar are not coded: the reading puts them in the slots auxiliary, negation, conjunction and
 //      marker, or cuts them off at an apostrophe. The list holds "don't" whole while the reader gives "do" and
 //      "n't", so by the list alone a negation was a placeholder.
+// visible: the words of the books of the editor that a version by role shows the policy, as a file pinned by its
+// hash. The books go on growing with the tools; a fitted model keeps the words it was fitted with.
 const light=Object.freeze({...editorExecution(),statesMisses:true,reuseNodes:true,
   parameterRules:Object.freeze({name:'whole',arrow:true,pairs:true,property:true,size:true,lookup:true,delete:true}),
   // The virtual machine keeps a register of the conversation and resolves from it what points back at it.
@@ -53,11 +55,15 @@ export const executions=Object.freeze({
   5:Object.freeze({
     host:light,
     placeholders:'role',
+    visible:'visible-words.json',
+    visibleSha256:'6777abb458432f2302c9f4668f5d939921b64f25828279449d45f00e20e2f5e2',
     splitter:'cutter-r3.json'
   }),
   6:Object.freeze({
     host:light,
     placeholders:'role',
+    visible:'visible-words.json',
+    visibleSha256:'6777abb458432f2302c9f4668f5d939921b64f25828279449d45f00e20e2f5e2',
     words:'structure-words.json',
     wordsSha256:'6c7a79597545a25c076cab8faa6ca8610091332f8631331da97d1fc2e83644af',
     splitter:'cutter-r3.json'
@@ -65,6 +71,8 @@ export const executions=Object.freeze({
   7:Object.freeze({
     host:light,
     placeholders:'role',
+    visible:'visible-words.json',
+    visibleSha256:'6777abb458432f2302c9f4668f5d939921b64f25828279449d45f00e20e2f5e2',
     words:'structure-words.json',
     wordsSha256:'6c7a79597545a25c076cab8faa6ca8610091332f8631331da97d1fc2e83644af',
     unknown:'coded',
