@@ -2,8 +2,45 @@
 // Read the directed pairs the selected part does state, and move one end to the pair not drawn yet.
 // One selected end always stays. No pair stated in the part means no correction.
 import book from './book.mjs'
-import {note,objectMentions} from './scope.mjs'
+import {field,note,objectMentions} from './scope.mjs'
 import {evidence} from './direction.mjs'
+
+// A clause with one subject and several objects states an arrow between the subject and each object, and none
+// between two objects: "Table invites Estimates, Series and Chair", "Hunger goes to Rice and to Menu". The objects
+// are the complements of the clause and the ends of the relations that start at it, through any coordination.
+// The subject is the start of each arrow unless the verb is one that the book reads the other way.
+function hubPairs(parts,mentions){
+  const found=[]
+  const refs=(p,role)=>p.links.filter(l=>l.role===role).map(l=>l.to)
+  const named=wire=>mentions.filter(m=>m.span.some(w=>w.wires.includes(wire)))
+  for(const verb of parts){
+    if(verb.literal||!verb.roles.includes('verb'))continue
+    const clause=verb.wires[verb.types.indexOf('syntax.clause')]
+    if(!clause)continue
+    const subject=new Set(refs(verb,'subject').flatMap(named).map(m=>m.id))
+    if(subject.size!==1)continue
+    const same=parts.filter(p=>p.sentence===verb.sentence)
+    if(same.some(p=>!p.literal&&book.negative.includes(p.key)))continue
+    // The objects: the complements of the clause and the ends of the relations that start at the clause itself.
+    // A relation that starts at one of the objects, as in "goes to Room, which goes to Care", is another arrow.
+    const wires=new Set(refs(verb,'complement'))
+    for(const p of same)if(p.types.includes('syntax.relation')&&refs(p,'from').includes(clause))for(const w of refs(p,'to'))wires.add(w)
+    for(let more=true;more;){
+      more=false
+      for(const p of same){
+        if(!p.types.includes('syntax.coordination')||!p.wires.some(w=>wires.has(w)))continue
+        for(const w of refs(p,'conjunct'))if(!wires.has(w)){wires.add(w);more=true}
+      }
+    }
+    const [hub]=subject
+    const objects=[...wires].flatMap(named).filter(m=>m.id!==hub).sort((a,b)=>a.span[0].index-b.span[0].index)
+    const ids=[...new Set(objects.map(m=>m.id))]
+    if(ids.length<2)continue
+    const side=field(book.endDependency,verb.key)??field(book.directSubject,verb.key)??'from'
+    for(const id of ids)found.push(side==='to'?{from:id,to:hub,markers:[verb]}:{from:hub,to:id,markers:[verb]})
+  }
+  return found
+}
 
 export function statedPairs(parts,scene){
   const mentions=objectMentions(parts,scene)
@@ -13,6 +50,8 @@ export function statedPairs(parts,scene){
     for(const {from,to,markers} of claims)
       if(!found.some(p=>p.from===from&&p.to===to))found.push({from,to,markers})
   }
+  for(const p of hubPairs(parts,mentions))
+    if(!found.some(q=>q.from===p.from&&q.to===p.to||q.from===p.to&&q.to===p.from))found.push(p)
   return found.sort((a,b)=>a.markers.at(-1).index-b.markers.at(-1).index)
 }
 

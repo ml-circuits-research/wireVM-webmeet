@@ -45,3 +45,27 @@ test('an arrow moves one end to a stated pair and never leaves both selected end
   const off={...c,parameterRules:{arrow:true,name:true}}
   assert.deepEqual(parameters(off,scene,'arrow',{from:'obj4',to:'obj1'},ctx()),{from:'obj4',to:'obj1'})
 })
+
+// A reading with a clause: the subject, the verb and a list of objects.
+function clause(verb,subject,...objects){
+  const rows=[wire('x0','syntax.nominal',str('head',subject)),
+    wire('x1','syntax.clause',str('form','declarative'),str('verb',verb),ref('subject','x0'),ref('complement','x9')),
+    ...objects.map((name,i)=>wire('o'+i,'syntax.nominal',str('head',name))),
+    wire('x9','syntax.coordination',str('conjunction','and'),...objects.map((_,i)=>ref('conjunct','o'+i)))]
+  const order=[[subject,'x0'],[verb,'x1'],...objects.flatMap((name,i)=>i===objects.length-1?[['and','x9'],[name,'o'+i]]:[[name,'o'+i]])]
+  rows.sourceOrder=order.map(([value,id],i)=>({value,first:i,last:i,wires:[id],symbol:false}))
+  return requestScope([rows])
+}
+test('one subject and a list of objects: an arrow between two objects is moved to the subject',()=>{
+  const scene=initial([['Table','red'],['Estimates','red'],['Series','red'],['Chair','red']])
+  const ctx=verb=>clause(verb,'Table','Estimates','Series','Chair')
+  // The policy chains the list. The text states an arrow from the subject to each object.
+  assert.deepEqual(parameters(c,scene,'arrow',{from:'obj1',to:'obj2'},ctx('invites')),{from:'obj1',to:'obj2'})
+  assert.deepEqual(parameters(c,scene,'arrow',{from:'obj2',to:'obj3'},ctx('invites')),{from:'obj1',to:'obj3'})
+  assert.deepEqual(parameters(c,scene,'arrow',{from:'obj3',to:'obj4'},ctx('invites')),{from:'obj1',to:'obj4'})
+  // A verb that the book reads the other way keeps its direction.
+  assert.deepEqual(parameters(c,scene,'arrow',{from:'obj2',to:'obj3'},ctx('requires')),{from:'obj2',to:'obj1'})
+  // One object only: nothing is stated about a list and the hint stays.
+  const one=clause('invites','Table','Estimates')
+  assert.deepEqual(parameters(c,scene,'arrow',{from:'obj3',to:'obj2'},one),{from:'obj3',to:'obj2'})
+})
