@@ -14,11 +14,13 @@ Starea e în [status.md](status.md). Review-ul vine o dată pe oră în [review.
 - **16:55.** Metoda rămâne: eșecurile din folosire reală se împart în exemple lipsă (le scrie Opus 5.5) și capabilități lipsă în unelte.
 - **17:00–17:05.** Versiuni în loc de numele lotului: major.minor.build. Major: se schimbă lista de unelte a modelului sau ce vede modelul. Minor: model nou antrenat. Build: contor intern care continuă de la 162 și crește la fiecare build, publicat sau intern. Azi: 1.0.162 (12:34), 1.0.163 (13:56), 1.1.164 (16:28, pe pagină); runda de pe GPU e 1.2.165. Important e să se știe care e release-ul curent.
 
+- **18:10–18:20.** Desenul din discuție devine abilitate cu comutator. O stare a lumii, „desenează din discuție: pornit / oprit”, schimbată dintr-un buton al desenului și din vorbe; implicit pornit. Pornit: o frază de poveste e schițată (personaje și lucruri ca noduri, verbe ca săgeți cu etichetă, layout potrivit). Oprit: uneltele nu desenează nimic din discuție, doar comenzile explicite. Butoanele mici ale desenului au iconițe, nu text.
+
 ## Ce urmează, în ordine
 
 Pe pagină: **wireVSS 1.2.165** (17:52): mai puține ștergeri necerute, săgețile se pot scoate, toate cele 32 de layouturi în meniu, exemple noi, versiune în loc de numele lotului.
 
-1. **Conectarea automată după figură, cu etichete automate** (cererea de la 15:00): unealtă nouă, făcută ca layoutul, pe selecția tuturor nodurilor și un cuvânt din mesaj. Nu e în lista de unelte a modelului: cere meniu nou și conversia arhivei, deci versiunea 2.0. Întâi citesc cum s-au făcut lărgirile de meniu dinainte și scriu aici proiectul.
+1. **Versiunea 2.0: unelte noi în lista modelului.** Trei cereri ale proprietarului cer același pas: legarea automată după figură cu etichete automate (15:00), schițarea poveștii (18:10) și comutatorul ei, din buton și din vorbe (18:20). Lista de unelte a modelului e fixă în arhivă (72 de intrări), iar starea comutatorului trebuie să fie vizibilă modelului. Ordinea: (a) citesc cum s-au făcut lărgirile de meniu dinainte și scriu aici ce se schimbă în schemă, în arhivă și în pachete; (b) lărgesc meniul fără să schimb ce știe modelul și verific că cele șase seturi dau aceleași numere; (c) uneltele, cu teste; (d) exemple scrise de Opus 5.5, cu comutatorul pornit și oprit; (e) antrenare, măsurare, release 2.0. Până atunci o frază de poveste nu trebuie să deseneze nimic.
 2. **Poveștile din Replay tests**: zece povești noi sunt scrise, cu layout-figură la final. Le public când modelul le duce de la primul mesaj: mai trebuie exemple cu începutul „I'm Tomasz. I keep bees …” și cu eticheta pusă sigur pe săgeată.
 3. **Ce mai scapă la desen**: „Run the flow from left to right”; „Make me a pyramid of 10 nodes” într-o frază; „Label a4 as hot”; eticheta spusă liber; „Stop 1 through Stop 6” cu un nod în plus.
 4. **Faptele personale** (55 din 124): au scăzut cu datele de desen. Exemple noi sau antrenare cu pondere pe ele.
