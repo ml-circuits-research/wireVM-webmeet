@@ -73,10 +73,10 @@ export default [
     ],
     "effect": {
       "must": [
-        "draw.revision",
         "draw.result"
       ],
       "may": [
+        "draw.revision",
         "draw.focus"
       ],
       "many": [

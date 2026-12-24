@@ -18,6 +18,8 @@ export function execution(version){
   return {
     version,
     host:structuredClone(entry.host),
+    // The version appends tools to the menu: said to the host before the menu is compiled, never after.
+    extensions:!!entry.extensions,
     words:list?new Set(JSON.parse(list).words):null,
     // The words of the books of the editor that the version pins. Without them the books of the day are read.
     books:books?JSON.parse(books).words:null,

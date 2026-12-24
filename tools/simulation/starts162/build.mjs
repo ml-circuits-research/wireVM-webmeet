@@ -38,6 +38,7 @@ const {runtime}=await openModel('wireVSS',{weights:false,tools:withAcknowledgeme
 // Rows are built for one version of execution: what is taught is what the tools and the encoder of that version do.
 const run=execution(Number(process.env.WEBMEET_EXECUTION??2)),project=run.project
 Object.assign(runtime.host,{sourceOrder:true,nominalSpans:true},run.host)
+if(run.extensions)runtime.host.extensions=true
 Object.assign(runtime,{inputCondition:'input4',readReply})
 const active=await policy(runtime,'frozen')
 encoderOf(run,runtime.host,active.lib.config)
@@ -215,9 +216,29 @@ async function act(state,input,ops,row,mode){
     for(let at=enc.handles.length-2;at>=0;at--)if(allowedPointer(cfg,op,slot,enc.types,at))return enc.handles[at]
     need(false,'no result to point at')
   }
-  let layout,moved=new Map(),focus
+  let layout,moved=new Map(),focus,byTool,switched
   for(const [op,a,b,c] of ops){
-    if(op==='layout'){
+    if(op==='links'){
+      // ["links"] or ["links","ring"]: every node is selected and the selection is connected as the layout
+      // suggests. Which arrows, and their labels, is the tool's to decide: what is declared is the call.
+      need(before.filter(o=>o.kind==='node').length+ops.filter(o=>o[0]==='node').length>=2,'two nodes at least')
+      if(a)need(values.some(w=>said(w).split(' ').some(k=>parameterBook.layoutWord[k]===a)),'layout word not reachable')
+      calls.push(enc=>({type:'tool.draw-all',args:{revision:last(enc,'tool.draw-all','revision')}}),
+        enc=>({type:'tool.draw-links',args:{members:last(enc,'tool.draw-links','members')}}))
+      byTool='links'
+    }else if(op==='sketch'){
+      // ["sketch","my son"]: what the message tells about this subject is drawn. The subject is written in the
+      // message as it is; what the tool draws for it is the tool's to decide.
+      const subject=value(a)
+      need(subject,'subject not reachable')
+      calls.push({type:'tool.draw-sketch',args:{subject}})
+      byTool='sketch'
+    }else if(op==='discussion'){
+      // ["discussion","off"]: drawing from the discussion is switched; the tool reads which way from the wording.
+      need(a==='on'||a==='off','on or off')
+      calls.push(enc=>({type:'tool.draw-discussion',args:{revision:last(enc,'tool.draw-discussion','revision')}}))
+      switched=a
+    }else if(op==='layout'){
       // The whole drawing is arranged: every node is selected, then the selection is laid out.
       // The layout is the word of the message for it, which the tool looks up in its book: "circle" is a ring.
       const named=values.filter(w=>{
@@ -333,9 +354,14 @@ async function act(state,input,ops,row,mode){
   const sure=(ok,why)=>{if(!ok)harm(row.say,calls,r,why)}
   const sizes=['tiny','small','medium','large','larger','huge'],old=new Map(before.map(o=>[o.id,o]))
   const objects=r.session.scene.objects
-  sure(objects.length===want.size,'editor: other objects')
+  // A tool that decides what it draws: the declared objects are checked, and what it added is its own. A sketch
+  // must draw something, unless drawing from the discussion is off: then it must draw nothing.
+  const silent=byTool==='sketch'&&state.story?.off
+  sure(byTool&&!silent?objects.length>want.size:objects.length===want.size,byTool?'editor: the tool drew nothing':'editor: other objects')
+  if(switched)sure(!!r.session.story?.off===(switched==='off'),'editor: other switch')
   for(const o of objects){
     const w=want.get(o.id)
+    if(!w&&byTool)continue
     sure(w&&w.kind===o.kind,'editor: other objects')
     if(o.kind==='edge'){sure(o.start===w.start&&o.end===w.end&&(w.label===undefined||(o.label??'')===(w.label??'')),'editor: other arrow');continue}
     sure(low(o.label)===low(w.label)&&o.colour===w.colour&&o.shape===w.shape,'editor: other look')

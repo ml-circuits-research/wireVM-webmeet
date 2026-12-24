@@ -33,6 +33,7 @@ if(process.env.WEBMEET_CHAT_RULES==='1')Object.assign(runtime.host,{reuseNodes:t
 // WEBMEET_EXECUTION=2: the rows are encoded for that version of execution, as the page will run it.
 const run=process.env.WEBMEET_EXECUTION?execution(Number(process.env.WEBMEET_EXECUTION)):null
 if(run)Object.assign(runtime.host,run.host)
+if(run?.extensions)runtime.host.extensions=true
 const ordered=process.env.WEBMEET_ORDERED==='1'
 const endpoints=process.env.WEBMEET_ENDPOINTS==='1'
 if(endpoints){

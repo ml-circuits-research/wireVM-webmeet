@@ -171,7 +171,11 @@ export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same,scope,regist
       }else if(op==='sketch'){
         // What the message tells about the subject the policy pointed at, as nodes and labelled arrows.
         check(c.extensions,'Sketch unavailable')
-        check(!story?.off,'Drawing from the discussion is off.')
+        // Switched off: the message is heard and nothing is drawn. No refusal: the policy did what it does.
+        if(story?.off){
+          answer('Noted. I am not drawing from what you tell me.','unchanged')
+          return {scene,focus,pending,revision,matches,history,response,svg,story}
+        }
         const {named,relations}=told(scope?.sentences??[],a.subject)
         const node=k=>scene.objects.find(o=>o.id===k&&o.kind==='node')
         const byLabel=name=>scene.objects.find(o=>o.kind==='node'&&o.label.toLowerCase()===name.toLowerCase())
@@ -195,7 +199,11 @@ export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same,scope,regist
           if(!r.from.speaker)story={...story,last:from}
           focus=from
         }
-        check(scene!==old,relations.length?'That is already on the drawing.':'Nothing to draw about “'+a.subject+'”.')
+        // Nothing new to draw about this subject: heard, and the drawing stays as it is.
+        if(scene===old){
+          answer('Noted.','unchanged')
+          return {scene,focus,pending,revision,matches,history,response,svg,story}
+        }
         // The layout that fits what is drawn, unless the visitor placed the nodes or chose a figure.
         const fit=scene.layout&&!scene.layout.manual&&['row','flow','hub','ring'].includes(scene.layout.axis)?
           fitting(scene.objects.filter(o=>o.kind==='node'),scene.objects.filter(o=>o.kind==='edge')):undefined
