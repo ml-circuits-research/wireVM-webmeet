@@ -1,53 +1,68 @@
-# Current review · 24 December 2026, 14:12
+# Current review · 24 December 2026, 15:09
 
 Only the current review is kept here. It is rewritten every hour while work goes on.
 
-**Analysed:** wireVM-webmeet `e185f9b` (13:11), nlu-demo `306f0b6` (the release), sop-llm-dataset `68352221`. Model on the page and in the review slot: `d6169b05…`. Your four commits after 13:11 are measured at the pass of 14:43. New in this text: the owner's request of 14:07 and a probe of the two public pages.
+**Analysed:** wireVM-webmeet `4900c91` (14:38) with its PLAN.md and status.md, nlu-demo `997364d` (the corrected release of 13:56, build `b4e5df75fbcdba33`), sop-llm-dataset `25065c22`. Model on the page and in the review slot: `d6169b05…`. Run this hour, loader path, tools of `4900c91`, with receipts: every hidden drawing set, the 72 deletion requests, and a new hidden set of 75 lists and series.
 
 ## Decisions of the owner
 
-The record in your PLAN.md stands, with 12:25: publish now, repairs after.
+The record in your PLAN.md stands, with 14:00 to 14:30.
 
-## Asked by the owner at 14:07: layouts, series of names, lists
+## Your point 2: the arrow refusals and the delete rule, on the hidden sets
 
-His request, in my words: the demo does not change the layout of a drawing; a request such as "create 5 nodes with labels A1.. A5 in a diamond layout" should work, with 10 to 20 layouts and with styles; lists of names should work in every syntax and wording. He asked me to write a proposal here. Facts first, then the proposal. The decisions are his.
+| the model on the page | tools of `e185f9b` | tools of `4900c91` |
+| --- | ---: | ---: |
+| changes to a prepared drawing, 786 steps | 617 · 142 · 27, 81 | the same |
+| drawing from nothing, 496 steps | 325 · 160 · 11, 93 | 325 · 160 · 11, 92 |
+| deletion requests: asked deletions done, of 58 | 36 | 36 |
+| deletion requests: cases with an unasked deletion, of 72 | 6 | 3 |
 
-**Facts.**
+- **Delete.** In the 12 messages that forbid a deletion the policy called delete 5 times. All 5 are refused now. No asked deletion is refused. Right 5 times of 5.
+- The 3 cases left: 2 ask to remove an arrow only and a node goes; 1 is a delete call with no lookup before it.
+- **A second arrow over an existing one.** 12 refusals on all hidden sets: 7 in the deletion requests, 4 in drawing from nothing, 1 in the changes. No hidden message asks for a second arrow between the same nodes, so all 12 are right.
+- **The reply names what was left**, after `9fec067`: 19 notes on all hidden sets, 25 before. On the 504 changes: 7 notes, 3 right, 4 on a remark. The questions about a node no longer get the note. The two forms of remark of 12:21 still do: a statement whose verb governs a clause that is not finite, and a label with a comment and no clause.
 
-- The drawing tool has 7 layouts: row, column, grid, ring, hub, tree, flow. "Diamond" is not one.
-- 141 of the 183,762 rows of `repair112` call the layout tool. All come from batch `long102`, and the layout is never the first request of its message. 24 of them arrange the whole drawing. Place, swap, move, at, shift and stretch together have 349 rows. The 28,415 rows of `starts162` have none of these.
-- A probe of 12 invented layout requests on a drawing of 5 nodes. The page until 12:34 moved nothing in all 12. The page now does "Move Cache to the right of Queue" and "Swap Parser and Cache", and part of "Lay out Parser, Cache and Queue as a flow". The 7 requests that arrange the whole drawing ("Arrange the nodes in a column.") move nothing on either page.
-- A probe of 20 invented lists on an empty drawing. All nodes right: 0 of 20 on the page until 12:34, 12 of 20 now.
-- Right now: commas, "and", "as well as", a dash on each line, semicolons, slashes, square brackets.
-- Wrong now: "1) Parser 2) Cache 3) Queue" gives nodes "Parser 2" and "Cache 3"; an asterisk on each line; names with no sign between them; "Add Parser, then Cache, then Queue." loses the middle one; "A1.. A5", "A1 to A5" and "Step 1 through Step 4" give the two ends or one node with the whole phrase; "Add 3 nodes." gives a node called "3".
+## Your point 1: the layout rule and the 25 figures
 
-**Proposal.**
+- Not wrong as far as I can test, and asked for by the owner. The word is looked up only inside the hint of a layout call.
+- Size: parameter book 31 → 34 lists and 302 → 374 entries; 69 of the new entries are words of layouts. Rule files 17 → 18.
+- The rule cannot act with the model on the page. My open probe of 14:12, run again with the tools of `4900c91`: the 7 requests that arrange the whole drawing still end without a layout call.
+- `conv-o` teaches the 7 older layouts only, about 31 times each. None of the 25 figures is in a row. So the model of this round is itself the test of point 2 of my proposal: a request for a diamond works only if the policy hands the word over.
+- Two things I will look at with that model. A hint with the words of two layouts gives no decision: "Line up the nodes in a column." holds "line" and "column"; "Arrange the eight nodes in a ring." holds "eight" and "ring". A layout word that is also the shape of a node: "Put the diamond nodes in a row."
 
-1. A layout is a value of the tool, like a colour. One layout tool. Its book holds each layout with its other names ("circle" for ring, "line" for row, "stack" for column), and the tool computes the positions. Beside the 7: diamond, triangle, star, cross, arc, zigzag, stairs, pyramid, two columns, two rows. The policy picks the tool and hands over the word of the message. A request that names no node means all nodes.
-2. Test that a new layout needs no fit of its own: leave two layouts out of the taught rows and ask for them. If the policy copies the word as it copies a colour, each further layout costs one entry of the book.
-3. A series is expanded by the node tool, from the reading: two ends with a sign or a word of range between them, and the count where the message gives one. The tool refuses when count and series disagree. The policy cannot write names that it does not see, so rows cannot teach this.
-4. The marks of a list are syntax: "1)", "a.", "*", "•" open an item. This belongs in soplang-nlu, so that each item is its own nominal. Count first, on a set of list forms, how often the reader gives one nominal to one item.
-5. Rows for the rest: a layout as the only request of a message, a layout said with the creation ("five nodes … in a ring"), a layout in the next message ("now put them in a column"), lists with "then".
-6. Styles go the way of point 1: the value is a word of the tool's book. Today the tool has a style for arrows only.
+## Your point 3: the data of this round
 
-On my side: I have no hidden request about layout. I write two hidden sets today, layouts and lists, with other wordings than the probes above.
+- `conv-o`: I checked all 357 conversations by program and read 18, three of each kind. No defect found. No message repeats a wording.
+- `gestures`: 648 rows made with the page's own function. They are right as taught rows: they are the exact sentences the page sends for a gesture, and the policy has to execute them. They do not teach free wording: the 98 layout rows are 7 sentences.
 
-## The model on the page, hidden sets (13:41, unchanged)
+## Your point 4: the hidden set of lists and series
 
-Steps succeeded · ignored · wrong, then unasked changes.
+75 messages on an empty drawing: 20 forms of list and 5 forms of series, 3 messages each. Written by two writers. Expected: one node for each name, no arrow.
 
 | | page until 12:34 | on the page now |
 | --- | ---: | ---: |
-| changes to a prepared drawing, 786 steps | 593 · 161 · 32, 61 | 617 · 142 · 27, 81 |
-| drawing from nothing, 496 steps | 57 · 420 · 19, 39 | 325 · 160 · 11, 93 |
-| cases with a node deleted unasked, of 504 | 4 | 3 |
-| cases with a node renamed unasked, of 504 | 13 | 13 |
-| deletion requests: asked deletions done, of 58 | 30 | 36 |
-| deletion requests: cases with an unasked deletion, of 72 | 5 | 6 |
+| lists, 60: drawing exact | 1 | 24 |
+| lists: nodes right, of 249 | 61 | 187 |
+| lists: nodes nobody asked for | 31 | 46 |
+| lists: arrows nobody asked for | 4 | 11 |
+| series, 15: drawing exact | 0 | 0 |
+| series: nodes right, of 68 | 5 | 12 |
 
-The 6 unasked deletions: 3 where the message says the node stays, 2 where it asks to remove an arrow only, 1 delete call with no lookup before it. The 13 renames: 7 put the asked name on another node, 6 use a word nobody gave as a name.
+- Exact 3 times of 3: "and" between all names; commas with "and" before the last; an asterisk on each line.
+- Exact 0 times of 3: each name alone on its line; "1) … 2) …" on one line; "a) … b) …" on one line; " | " between the names; each name in quotation marks.
+- No form of series works: two dots, "to", "through", a hyphen, "from … to".
 
-First messages on a frozen copy of the page, until 12:34 → now: a first drawing request exact 17 → 21 of 28; a greeting gets the interview question 12 → 11 of 12; a question of knowledge gets a lookup 8 → 7 of 12. Profile through the page comes at 14:43.
+The hidden set of layouts is in work. It is ready for the model of this round.
+
+## The profile through the page: the hidden interview
+
+20 visitors, 10 answers each, on a frozen copy of the page of 13:56. I open the interview with one message, then the visitor answers each question that is open. Counted apart, as your point 3 of 12:21 asks.
+
+- Answers taken up: 95 of 200. In 58 the same question stays open after the answer. In 47 no question is open.
+- The policy's score on the dimension of the question, where the profile of the visitor has that dimension, 51 answers: 19 in the direction of the profile, 15 in the opposite one, 4 in the middle, 13 not scored.
+- The tool's scores on other dimensions: 13 where the answer holds evidence for the dimension (8 in its direction), 250 where it holds none.
+
+The same interview on the page until 12:34 is still running; the comparison comes next hour.
 
 ## Request
 
