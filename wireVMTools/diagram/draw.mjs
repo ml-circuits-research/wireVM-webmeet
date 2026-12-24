@@ -159,7 +159,9 @@ export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same,scope,regist
         const axis=said?.resolved.axis??scene.layout?.axis??'row'
         const joined=(from,to)=>scene.objects.some(o=>o.kind==='edge'&&(o.start===from&&o.end===to||o.start===to&&o.end===from))
         const pairs=links(axis,order.length).map(([i,j])=>[order[i],order[j]]).filter(([from,to])=>!joined(from,to))
-        check(pairs.length,'These nodes are already connected.')
+        // Nothing left to connect: said in the tool's own words, as a refusal with its reason.
+        if(!pairs.length)throw Object.assign(Error('These nodes are already connected.'),{resolution:{rule:'links',decision:'refuse',
+          confidence:'strong',overrode:false,hint:{},reason:'every pair that the layout suggests is connected',segment:null,consumed:[],used:[],skipped:[]}})
         const taken=new Set(scene.objects.map(o=>o.label.toLowerCase()))
         let number=0
         for(const [from,to] of pairs){
@@ -223,7 +225,9 @@ export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same,scope,regist
           const members=scene.layout.order.filter(k=>k!==fit.first)
           ;[scene]=edit(c,scene,'layout',{members:fit.first?[fit.first,...members]:members,axis:fit.axis})
         }
-        series={said:(lines.join('; ')||item(story.speaker).label)+'.'}
+        // The first sketch of a conversation says how to switch it off: on a phone no button explains itself.
+        series={said:(lines.join('; ')||item(story.speaker).label)+'.'+(story.told?'':' I draw what you tell me. Say “stop drawing what I say” to switch that off.')}
+        story={...story,told:true}
       }else if(op==='connect'){
         check(c.connectHints,'Connection signature unavailable')
         a=connectParameters(c,scene,focus,a,args,scope,evidence)

@@ -67,7 +67,12 @@ export function summarize(result,receipts){
     if(r.status==='missing'&&next?.type==='tool.draw-ask'&&next.status==='unchanged')r.stated=true
   }
   const failed=receipts.filter(r=>r.issue)
-  const reports=receipts.map(describeReceipt).filter(Boolean)
+  // What the visitor reads. Where something was done, a call that the policy repeated after its refusal adds
+  // nothing to what the refusal said. A refusal that the tool worded itself stands without the name of the call:
+  // "An arrow from “Kiln” to “Crating” is already on the drawing."
+  const worked=receipts.some(r=>!r.issue)
+  const shown=r=>worked&&r.status==='skipped'?'':r.issue&&r.resolution?.decision==='refuse'?r.issue:describeReceipt(r)
+  const reports=receipts.map(shown).filter(Boolean)
   if((failed.length||reports.length>1||receipts.some(r=>r.resolution?.disclosure))&&reports.length){
     const question=result.interviewQuestion
     const other=result.response?.split('\n').filter(t=>t!==question&&!reports.includes(t))??[]

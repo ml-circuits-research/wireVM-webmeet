@@ -28,7 +28,9 @@ test('immediate identical refusal interrupts the live decoder and keeps successf
   assert.deepEqual(r.calls,[node,fail,again])
   assert.deepEqual(r.receipts.map(q=>q.status),['changed','failed','skipped'])
   assert.match(r.interrupted,/Stopped at request 3/)
-  assert.match(r.response,/Stopped at request 3/)
+  // The visitor reads the refusal once; the repeated call is in the receipts.
+  assert.doesNotMatch(r.response,/Stopped at request 3/)
+  assert.match(r.response,/Could not arrow \(2\)/)
   assert.equal(r.partial,true)
   assert.equal(r.session.scene.objects[1].label,'Ferry')
   assert.equal(r.session.scene.objects[0].colour,'blue')
