@@ -34,6 +34,8 @@ export async function openRuntime({item,files,load,parse,lemmatiseWord,openSQL,t
       const {jointRuntime}=await import('./joint.mjs')
       config.dataset=item.joint.sourceMenu
       const settings=JSON.parse(new TextDecoder().decode(await load(item.joint.settings)))
+      // A release may name the terms by which the profile tool scores more dimensions of an answer.
+      if(item.joint.terms)settings.terms=JSON.parse(new TextDecoder().decode(await load(item.joint.terms)))
       return await jointRuntime(runtime,item,settings,limits)
     }
     config.dataset=item.dataset

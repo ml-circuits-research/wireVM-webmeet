@@ -4,6 +4,7 @@ import {connect,connectionProfile,connectionHost} from '../diagram/connection-me
 import {endpointProfile,endpointMenu,endpointDigest} from '../diagram/endpoint-menu.mjs'
 import {targetProfile,targetMenu,targetDigest} from '../diagram/target-menu.mjs'
 import {interviewTools} from './interview.mjs'
+import {answerScores} from './scores.mjs'
 import {compileMenu,argumentWidth} from '../common/policy-contract.mjs'
 import {compileState,validateWire} from '../common/sop-world-instance.mjs'
 import {get,wire,str,ref,atom,reading,turn} from '../common/wires.mjs'
@@ -185,6 +186,13 @@ export async function interviewPolicy(runtime,settings,{available=settings.bank,
     function finish(){
       require(!ended&&count,'Empty or closed transaction')
       ended=true
+      // Where the release names terms: an answer that the policy scored gets up to two more dimensions that its
+      // words support. They are added when the policy has stopped, so it never sees them; they are the tool's.
+      if(settings.terms&&published.some(w=>w.type==='profile.observation'&&get(w,'basis')==='inferred')){
+        const used=new Set(published.filter(w=>w.type==='profile.observation').map(w=>get(w,'axis')))
+        for(const {axis,score} of answerScores(syntax,settings.terms,available).filter(x=>!used.has('axis.'+x.axis)).slice(0,2))
+          tx.step({type:'tool.profile-infer',args:{axis:'axis.'+axis,score:'score.'+score}})
+      }
       const result=baseUsed?base.finish():{session:{...state,index:state.index+2},changed:false}
       if(!baseUsed)result.session.current=openState(active,state).replace('clock',[clock(result.session)])
       const profileState=tx.finish()

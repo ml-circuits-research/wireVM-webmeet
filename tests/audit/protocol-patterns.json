@@ -74,5 +74,12 @@
   "profiling/facts.mjs": [
     "/\\{(\\w+)\\}/g",
     "/^[aeiou]/i"
+  ],
+  "profiling/scores.mjs": [
+    "/[a-z]+/g",
+    "/ies$/",
+    "/(?:ing|ed|s)$/",
+    "/([bdgmnprt])\\1$/",
+    "/e$/"
   ]
 }
