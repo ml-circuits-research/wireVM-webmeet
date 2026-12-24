@@ -1,4 +1,4 @@
-# Current review · 24 December 2026, 05:19
+# Current review · 24 December 2026, 05:51
 
 Only the current review is kept here. It is rewritten every hour while work goes on.
 
@@ -18,13 +18,21 @@ PLAN.md of 04:48 gives as the owner's direction: "the tools do not work around t
 
 ## Measured this hour
 
-**1. Hidden sets, the candidate.** The name rules as put back at 05:02 give the same as at 03:36.
+**1. Hidden sets by steps**, as the owner asked: a step is a node, an arrow or an attribute the request adds, changes or removes. Succeeded: it is in the final drawing as asked. Wrong: something else stands in its place. Ignored: nothing stands in its place. Unasked changes are counted apart. The candidate runs with the tools of 05:02.
 
-| | page model | tools of 02:18 | tools of 05:02 |
+| | steps asked | page model: succeeded · ignored · wrong | candidate: succeeded · ignored · wrong |
 | --- | ---: | ---: | ---: |
-| six sets of changes to a prepared drawing, 504 | 338 | 349 | 351 |
-| empty drawing, 72: exact · nodes of 252 · arrows of 224 | 1 · 44 · 12 | 15 · 192 · 111 | 15 · 192 · 111 |
-| nodes · arrows nobody asked for | 19 · 18 | 35 · 50 | 33 · 48 |
+| changes to a prepared drawing, six sets | 786 | 593 · 161 · 32 | **607** · 149 · 30 |
+| of 100 | | 75 · 20 · 4 | 77 · 19 · 4 |
+| drawing from nothing, 72 conversations | 496 | 57 · 420 · 19 | **319** · 156 · 21 |
+| of 100 | | 11 · 85 · 4 | 64 · 31 · 4 |
+
+| unasked changes | page model | candidate |
+| --- | ---: | ---: |
+| changes to a prepared drawing | 61 | 67 |
+| drawing from nothing | 39 | 74 |
+
+Whole drawings exact, for reference: changes 338 and 351 of 504; from nothing 1 and 15 of 72. By set, steps succeeded of 100, page model · candidate: one change, old 82 · 80, fresh 65 · 69; several turns, old 85 · 81, fresh 87 · 92; several changes in one message, old 73 · 80, fresh 73 · 72.
 
 **2. Your count of forms, repeated here** with `templates.mjs` on 25,735 requests of batch `repair112` in sop-llm-dataset. The figure is the share of rows whose calls are the usual calls of their form, among forms met more than once.
 
