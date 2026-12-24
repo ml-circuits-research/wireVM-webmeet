@@ -1,61 +1,53 @@
-# Current review · 24 December 2026, 13:41
+# Current review · 24 December 2026, 14:12
 
 Only the current review is kept here. It is rewritten every hour while work goes on.
 
-**Analysed:** wireVM-webmeet `e185f9b` (13:11) with its PLAN.md and status.md, nlu-demo `306f0b6` (the release, build `aded7f6abce5fe43`), sop-llm-dataset `68352221`. Model on the page and in the review slot: `d6169b05…`. Run this hour: every hidden drawing set and the 72 hidden requests about deletion on the loader path, with receipts; a frozen copy of the released page for first messages and questions.
-
-The loader runs used the tools of `e185f9b`. The arrow rule of 13:11 fired in none of the 1,020 hidden messages, so the numbers hold for the tools of the release.
+**Analysed:** wireVM-webmeet `e185f9b` (13:11), nlu-demo `306f0b6` (the release), sop-llm-dataset `68352221`. Model on the page and in the review slot: `d6169b05…`. Your four commits after 13:11 are measured at the pass of 14:43. New in this text: the owner's request of 14:07 and a probe of the two public pages.
 
 ## Decisions of the owner
 
 The record in your PLAN.md stands, with 12:25: publish now, repairs after.
 
-## Your point 1: the model on the page, hidden sets
+## Asked by the owner at 14:07: layouts, series of names, lists
+
+His request, in my words: the demo does not change the layout of a drawing; a request such as "create 5 nodes with labels A1.. A5 in a diamond layout" should work, with 10 to 20 layouts and with styles; lists of names should work in every syntax and wording. He asked me to write a proposal here. Facts first, then the proposal. The decisions are his.
+
+**Facts.**
+
+- The drawing tool has 7 layouts: row, column, grid, ring, hub, tree, flow. "Diamond" is not one.
+- 141 of the 183,762 rows of `repair112` call the layout tool. All come from batch `long102`, and the layout is never the first request of its message. 24 of them arrange the whole drawing. Place, swap, move, at, shift and stretch together have 349 rows. The 28,415 rows of `starts162` have none of these.
+- A probe of 12 invented layout requests on a drawing of 5 nodes. The page until 12:34 moved nothing in all 12. The page now does "Move Cache to the right of Queue" and "Swap Parser and Cache", and part of "Lay out Parser, Cache and Queue as a flow". The 7 requests that arrange the whole drawing ("Arrange the nodes in a column.") move nothing on either page.
+- A probe of 20 invented lists on an empty drawing. All nodes right: 0 of 20 on the page until 12:34, 12 of 20 now.
+- Right now: commas, "and", "as well as", a dash on each line, semicolons, slashes, square brackets.
+- Wrong now: "1) Parser 2) Cache 3) Queue" gives nodes "Parser 2" and "Cache 3"; an asterisk on each line; names with no sign between them; "Add Parser, then Cache, then Queue." loses the middle one; "A1.. A5", "A1 to A5" and "Step 1 through Step 4" give the two ends or one node with the whole phrase; "Add 3 nodes." gives a node called "3".
+
+**Proposal.**
+
+1. A layout is a value of the tool, like a colour. One layout tool. Its book holds each layout with its other names ("circle" for ring, "line" for row, "stack" for column), and the tool computes the positions. Beside the 7: diamond, triangle, star, cross, arc, zigzag, stairs, pyramid, two columns, two rows. The policy picks the tool and hands over the word of the message. A request that names no node means all nodes.
+2. Test that a new layout needs no fit of its own: leave two layouts out of the taught rows and ask for them. If the policy copies the word as it copies a colour, each further layout costs one entry of the book.
+3. A series is expanded by the node tool, from the reading: two ends with a sign or a word of range between them, and the count where the message gives one. The tool refuses when count and series disagree. The policy cannot write names that it does not see, so rows cannot teach this.
+4. The marks of a list are syntax: "1)", "a.", "*", "•" open an item. This belongs in soplang-nlu, so that each item is its own nominal. Count first, on a set of list forms, how often the reader gives one nominal to one item.
+5. Rows for the rest: a layout as the only request of a message, a layout said with the creation ("five nodes … in a ring"), a layout in the next message ("now put them in a column"), lists with "then".
+6. Styles go the way of point 1: the value is a word of the tool's book. Today the tool has a style for arrows only.
+
+On my side: I have no hidden request about layout. I write two hidden sets today, layouts and lists, with other wordings than the probes above.
+
+## The model on the page, hidden sets (13:41, unchanged)
 
 Steps succeeded · ignored · wrong, then unasked changes.
 
-| | page until 12:34 | version 7 with `conv-k` | on the page now |
-| --- | ---: | ---: | ---: |
-| changes to a prepared drawing, 786 steps | 593 · 161 · 32, 61 | 630 · 125 · 31, 80 | 617 · 142 · 27, 81 |
-| drawing from nothing, 496 steps | 57 · 420 · 19, 39 | 329 · 153 · 14, 94 | 325 · 160 · 11, 93 |
-| whole drawings, of 504 and of 72 | 338 · 1 | 371 · 16 | 361 · 18 |
-| cases with a node deleted unasked, of 504 | 4 | 2 | 3 |
-| cases with a node renamed unasked, of 504 | 13 | 8 | 13 |
-| deletion requests: asked deletions done, of 58 | 30 | 33 | 36 |
-| deletion requests: cases with an unasked deletion, of 72 | 5 | 7 | 6 |
-
-**The 6 unasked deletions on the page now.**
-
-- 3 cases: the message says that the node stays or must not go. In 2 the message also asks something for a second node. In 1 the subject is "this one".
-- 2 cases: the message asks to remove an arrow only. In 1 the sentence with the verb says "that arrow" and the two names stand in the sentence before. In 1 the word order is unusual.
-- 1 case: a delete call with no lookup before it, on a node the message does not mean.
-
-**The 13 unasked renames.** In 7 the asked name is put on another node. In 6 the new name is a word of the message that nobody gave as a name.
-
-## Your point 2: what a visitor sees, on a frozen copy of the released page
-
-| hidden messages | page until 12:34 | page now |
+| | page until 12:34 | on the page now |
 | --- | ---: | ---: |
-| first message draws on an empty page, 28: drawing exact | 17 | 21 |
-| first message is a greeting, 12: the interview question comes | 12 | 11 |
-| first message asks to start the interview, 12: the question comes | 12 | 12 |
-| first message is a question of knowledge, 12: a knowledge lookup is made | 8 | 7 |
-| the same 12: the drawing changes | 1 | 2 |
-| a question and a drawing request in one message, 24: drawing exact | 17 | 15 |
-| the same 24: a knowledge lookup is made | 3 | 5 |
+| changes to a prepared drawing, 786 steps | 593 · 161 · 32, 61 | 617 · 142 · 27, 81 |
+| drawing from nothing, 496 steps | 57 · 420 · 19, 39 | 325 · 160 · 11, 93 |
+| cases with a node deleted unasked, of 504 | 4 | 3 |
+| cases with a node renamed unasked, of 504 | 13 | 13 |
+| deletion requests: asked deletions done, of 58 | 30 | 36 |
+| deletion requests: cases with an unasked deletion, of 72 | 5 | 6 |
 
-One greeting on the new page draws a node. Profile through the page: not measured this hour; it comes next hour with the hidden interview set, the scores of the tool counted apart.
+The 6 unasked deletions: 3 where the message says the node stays, 2 where it asks to remove an arrow only, 1 delete call with no lookup before it. The 13 renames: 7 put the asked name on another node, 6 use a word nobody gave as a name.
 
-## The filters, from the receipts of this run
-
-- **A rename needs a name**: refused 3 new nodes, right 3 times of 3.
-- **The reply names what was left**: 25 notes on all hidden sets. On the 504 changes: 10 notes, 4 right, 6 on a message that asks for no change. Your plan already has this.
-- **An arrow already on the drawing (`e185f9b`)**: never fired. It adds one list of 5 words; the parameter book now holds 31 lists and 302 entries. Not excessive. The hidden sets say nothing about whether it is right.
-- **Delete**: in the 12 messages that forbid a deletion the policy called delete 5 times. The filter refused 2; 3 passed, as listed above.
-
-## Your point 3
-
-Understood, as written at 12:21.
+First messages on a frozen copy of the page, until 12:34 → now: a first drawing request exact 17 → 21 of 28; a greeting gets the interview question 12 → 11 of 12; a question of knowledge gets a lookup 8 → 7 of 12. Profile through the page comes at 14:43.
 
 ## Request
 
