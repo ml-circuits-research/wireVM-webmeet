@@ -33,6 +33,10 @@ relation, agreement = base.relations(info, state, packs, packs)
 info, state = relation.info, relation.state
 
 part = lambda p: int(hashlib.sha256(p.encode()).hexdigest()[:8], 16)
+# WORDINGS=f fits on a share f of the written requests of starts162, a smaller share being a part of a larger
+# one, to see whether the count of wordings matters: the tests with other names and with unseen wordings stay the same.
+share = float(os.environ.get('WORDINGS', 1))
+kept = lambda p: int(hashlib.sha256(('wordings ' + p).encode()).hexdigest()[:8], 16) / 2**32 < share
 sets, ids, train, renamed, unseen = [], [], [], [], []
 for i, name in enumerate(packs):
     b, meta, _ = f.data(runs/name/'input4', info)
@@ -45,7 +49,7 @@ for i, name in enumerate(packs):
         names = int(r['id'][len(p)+1:].split('-')[0])        # which name version of its written request
         if part(p) % 12 == 0: unseen.append((i, j))
         elif names >= 10: renamed.append((i, j))
-        else: train.append((i, j))
+        elif kept(p): train.append((i, j))
 menu = meta['menu']
 pick = lambda p, n, s: [p[k] for k in np.random.default_rng(s).permutation(len(p))[:n]]
 check, renamed, unseen = pick(train, 1500, 162), pick(renamed, 3000, 163), pick(unseen, 3000, 164)
@@ -85,7 +89,7 @@ for p in (model.words, model.lexical): p.requires_grad_(False)
 opt = torch.optim.AdamW([p for p in model.parameters() if p.requires_grad], lr=rate)
 by = defaultdict(list)
 for i, j in train: by[i].append(j)
-print(dict(packs=len(packs), trained=len(train), otherNames=len(renamed), unseen=len(unseen), passes=passes, rate=rate, parent=f.digest(parent)), flush=True)
+print(dict(packs=len(packs), trained=len(train), otherNames=len(renamed), unseen=len(unseen), passes=passes, rate=rate, wordings=share, parent=f.digest(parent)), flush=True)
 start, n = time.monotonic(), 0
 report = lambda k: print(dict(passes=k, step=n, seconds=round(time.monotonic()-start), trained=right(model, check),
                               otherNames=right(model, renamed), unseen=right(model, unseen)), flush=True)
