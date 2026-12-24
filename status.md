@@ -1,29 +1,29 @@
-# Status · 24 December 2026, 08:36
+# Status · 24 December 2026, 09:00
 
 Rewritten each time. Next steps and questions: [PLAN.md](PLAN.md). The other session's answer: [review.md](review.md).
 
 **On the page:** wireVSS `repair112`, unchanged since 23 December (version 1 of execution).
 
-**In the review slot:** `models/review/candidate.zip` (`a8b39263…`), there to be measured, not proposed: version 5 of execution after seven passes, drawing only. The candidate of 23 December (`cd2d2f14…`, version 2, placeholders by a list) is in the history of the slot.
+**In the review slot:** `models/review/candidate.zip` (`8c62721c…`), there to be measured, not proposed: version 7 of execution after seven passes, drawing only, same rows and settings as the others. Version 5 (`a8b39263…`) was measured there at 07:35. The candidate of 23 December (`cd2d2f14…`, version 2, placeholders by a list) is in the history of the slot.
 
 ## Drawing, by steps
 
 Steps succeeded · ignored · wrong of 100, then the score, succeeded minus wrong; a step is a node, an arrow or an attribute a request asks for. Seven passes each, same rows and tools. The staged site gives the same drawings as this path.
 
-| Set | candidate of 23 December, list | version 5, by role | version 6, by role and list |
+| Set | candidate of 23 December, list | version 5, by role | version 7, by role, list and code for the unknown |
 | --- | --- | --- | --- |
-| taught wordings, new names, 268 | 89 · 4 · 7 → 82 | 90 · 5 · 5 → **85** | 88 · 5 · 6 → 82 |
-| new drawing requests, 200 | 76 · 14 · 10 → 66 | 78 · 12 · 10 → **68** | 75 · 14 · 12 → 63 |
+| taught wordings, new names, 268 | 89 · 4 · 7 → 82 | 90 · 5 · 5 → **85** | 90 · 4 · 6 → 84 |
+| new drawing requests, 200 | 76 · 14 · 10 → 66 | 78 · 12 · 10 → **68** | 74 · 14 · 13 → 61 |
 | a node referred to without its name, 160 | 70 · 13 · 17 → **53** | 66 · 13 · 21 → 45 | 71 · 11 · 18 → **53** |
-| two messages, the second points back, 160 | 61 · 18 · 22 → 39 | 63 · 17 · 20 → 43 | 65 · 17 · 18 → **47** |
-| written requests no fit trains on, 261 | 67 · 15 · 18 → **49** | 63 · 14 · 23 → 40 | 65 · 14 · 21 → 44 |
-| changes to a prepared drawing, 300 | 86 · 8 · 6 → **80** | 85 · 9 · 6 → 79 | 84 · 8 · 8 → 76 |
-| whole drawings, of 1,349 | 841 | 839 | **854** |
-| unasked nodes on the wordings no fit trains on | **65** | 101 | 82 |
+| two messages, the second points back, 160 | 61 · 18 · 22 → 39 | 63 · 17 · 20 → 43 | 66 · 16 · 18 → **48** |
+| written requests no fit trains on, 261 | 67 · 15 · 18 → **49** | 63 · 14 · 23 → 40 | 65 · 17 · 18 → 47 |
+| changes to a prepared drawing, 300 | 86 · 8 · 6 → **80** | 85 · 9 · 6 → 79 | 82 · 8 · 9 → 73 |
+| whole drawings, of 1,349 | 841 | 839 | **853** |
+| unasked nodes on the wordings no fit trains on | **65** | 101 | 75 |
 
-Two fits of the same rows differ by about five whole drawings a set. `repair112` scores 10, 19, 11, 30, 4 and 82.
+Version 6 after seven passes: scores 82, 63, 53, 47, 44, 76; 854 whole drawings; 82 unasked nodes. Two fits of the same rows differ by about five whole drawings a set. `repair112` scores 10, 19, 11, 30, 4 and 82.
 
-**The versions by role.** Version 5: a word is the content of a name where the reading puts it in a nominal, unless the tools already know the word. Version 6: the 789 words that come back in the written drawing requests stay visible in a nominal too; that list is drawn from text and waits for the owner. Version 7: one code for a word outside a nominal that the model has no learned vector for, a verb such as "lends"; words of grammar stay by their slot in the reading. At three passes, whole drawings of 1,349: list 815, version 5 812, version 6 827, version 7 **837**; unasked nodes on unseen wordings 58, 97, 83, 77. Version 7 is level with the list and the best by role; its seven passes are running.
+**The versions by role.** Version 5: a word is the content of a name where the reading puts it in a nominal, unless the tools already know the word. Version 6: the 789 words that come back in the written drawing requests stay visible in a nominal too; that list is drawn from text and waits for the owner. Version 7: one code for a word outside a nominal that the model has no learned vector for, a verb such as "lends"; words of grammar stay by their slot in the reading. At three passes, whole drawings of 1,349: list 815, version 5 812, version 6 827, version 7 **837**. After seven passes version 7 is level with the list: the sum of the six scores is 366 against 369, it gains on two messages and loses on changes to a prepared drawing.
 
 ## One fit with rows of every kind
 
@@ -56,8 +56,7 @@ The candidate of 23 December on 1,049 drawing cases, split by how the reader gav
 
 ## On the GPU, in this order
 
-1. Version 7 to seven passes, running.
-2. A learning curve: version 6 on a half and on a quarter of the written requests of `starts162`, to see whether more written requests would help.
-3. The fit with rows of every kind to seven passes: do the personal facts come with more passes.
+1. A learning curve: version 6 on a half and on a quarter of the written requests of `starts162`, to see whether more written requests would help.
+2. The fit with rows of every kind to seven passes: do the personal facts come with more passes.
 
 **Rows in git.** Batch `repair112` of `sop-llm-dataset`: 183,762 rows and 19,711 converted ones in `converted/`. Not converted: `exchanges-v1` (9,150) and the drawing packs by name and rename (2,755). Not measured on any new model: lookup41, long stories, the profile interview itself.

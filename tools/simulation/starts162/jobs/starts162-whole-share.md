@@ -4,7 +4,7 @@ The fit of starts162-whole on a share of the written requests of starts162: the 
 
 ## parameters
 ```json
-{"out":{"type":"path","doc":"prefix of the weights, in runs/"},"passes":{"type":"int","doc":"passes over the rows"},"share":{"type":"string","doc":"share of the written requests kept, between 0 and 1"},"old":{"type":"path","doc":"folder with the packs of the earlier rows"},"new":{"type":"path","doc":"folder with the packs of the new rows"}}
+{"out":{"type":"path","doc":"prefix of the weights, in runs/"},"passes":{"type":"int","doc":"passes over the rows"},"share":{"type":"number","doc":"share of the written requests kept, between 0 and 1"},"old":{"type":"path","doc":"folder with the packs of the earlier rows"},"new":{"type":"path","doc":"folder with the packs of the new rows"}}
 ```
 
 ## command
