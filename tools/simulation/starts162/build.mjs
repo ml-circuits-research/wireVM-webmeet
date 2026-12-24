@@ -12,13 +12,14 @@ import {aligned,readReply,close} from '../contrasts74/reader.mjs'
 import {sentences} from '../../../models/common/training/translate.mjs'
 import {request} from '../../../wireVMTools/common/inference.mjs'
 import {get,all,serialize} from '../../../wireVMTools/common/wires.mjs'
-import {wireTarget} from '../../../wireVMTools/common/policy-contract.mjs'
+import {wireTarget,allowedPointer} from '../../../wireVMTools/common/policy-contract.mjs'
 import {initial,start,add} from '../../../wireVMTools/diagram/scene.mjs'
 import {execution,encoder as encoderOf} from '../execution.mjs'
 import {bound} from '../../../wireVMTools/common/register.mjs'
 import registerBook from '../../../wireVMTools/diagram/register-book.mjs'
 import lookupBook from '../../../wireVMTools/diagram/lookup-book.mjs'
 import referenceBook from '../../../wireVMTools/diagram/reference-book.mjs'
+import parameterBook from '../../../wireVMTools/diagram/parameters/book.mjs'
 import {positions,need,Skip} from './place.mjs'
 import {digest,rng,shuffled} from '../backward31/core.mjs'
 
@@ -208,8 +209,43 @@ async function act(state,input,ops,row,mode){
     return id
   }
   const word=x=>{const v=value(x);need(v,'word not reachable');return v}
-  for(const [op,a,b] of ops){
-    if(op==='node'){
+  // The handle that the editor gave last for a kind of result, at the moment a call is chosen.
+  const last=(enc,type,key)=>{
+    const cfg=active.lib.config,op=cfg.ops.indexOf(type),slot=cfg.slots[op].indexOf(key)
+    for(let at=enc.handles.length-2;at>=0;at--)if(allowedPointer(cfg,op,slot,enc.types,at))return enc.handles[at]
+    need(false,'no result to point at')
+  }
+  let layout,moved=new Map(),focus
+  for(const [op,a,b,c] of ops){
+    if(op==='layout'){
+      // The whole drawing is arranged: every node is selected, then the selection is laid out.
+      // The layout is the word of the message for it, which the tool looks up in its book: "circle" is a ring.
+      const named=values.filter(w=>{const hit=[...new Set(said(w).split(' ').map(k=>parameterBook.layoutWord[k]).filter(Boolean))];return hit.length===1&&hit[0]===a})
+        .sort((x,y)=>said(x).length-said(y).length)[0]?.id
+      need(named,'layout word not reachable')
+      calls.push(enc=>({type:'tool.draw-all',args:{revision:last(enc,'tool.draw-all','revision')}}),
+        enc=>({type:'tool.draw-layout',args:{members:last(enc,'tool.draw-layout','members'),axis:named}}))
+      layout=a
+    }else if(op==='move'){
+      // "Move X 120 pixels to the right": the number is a word of the message.
+      const target=point(a),axis={left:['x',-1],right:['x',1],up:['y',-1],down:['y',1]}[b]
+      need(axis,'unknown direction')
+      calls.push({type:'tool.draw-shift',args:{target,direction:'p.'+b,distance:word(String(c))}})
+      const at=moved.get(target)??{x:0,y:0};at[axis[0]]+=axis[1]*c;moved.set(target,at)
+    }else if(op==='label'){
+      // "Label the arrow from A to B as hot": the arrow has no name, so the lookup is given the words for it
+      // ("the arrow") and the tool finds it by the two ends named beside it.
+      const from=ids.get(low(a)),to=ids.get(low(b))
+      const edge=[...want].find(([,e])=>e.kind==='edge'&&e.start===from&&e.end===to)
+      need(edge,'no such arrow')
+      const query=values.find(w=>said(w).split(' ').some(k=>lookupBook.kind[k]==='edge'||parameterBook.nodeWord.includes(k)&&!parameterBook.nodeNoun.includes(k)))?.id
+      need(query,'no word for the arrow')
+      calls.push({type:'tool.draw-find',args:{query}},{type:'tool.draw-set',args:{target:edge[0],property:'p.label',value:word(c)}})
+      found.push([edge[0]]);edge[1].label=c
+    }else if(op==='select'){
+      focus=point(a)
+      calls.push({type:'tool.draw-select',args:{target:focus}})
+    }else if(op==='node'){
       const name=value(a),id='obj'+(++serial)
       need(name,'name not reachable')
       calls.push({type:'tool.draw-node',args:{name}})
@@ -241,11 +277,15 @@ async function act(state,input,ops,row,mode){
   // "it" finds it. Teaching a lookup here was tried and dropped: status.md, fit 1 of 24 December.
   if(!ops.length)calls.push(remark)
   // A lookup through the register is taught only when the message works on every node it gives.
-  const used=new Set(calls.filter(c=>c.type!=='tool.draw-find').flatMap(c=>Object.values(c.args)))
+  const used=new Set(calls.filter(c=>typeof c!=='function'&&c.type!=='tool.draw-find').flatMap(c=>Object.values(c.args)))
   need(found.every(set=>set===null||set.length<2||set.every(k=>used.has(k))),'lookup found something else')
   const expectedStart=digest([tx.enc.features,tx.enc.handles]),expectedInput=digest([tx.enc.features]),targets=[]
   let i=0
-  const r=await tx.predict({begin:()=>enc=>{const call=calls[i++]??null;targets.push(wireTarget(active.lib.config,enc,call));return call}})
+  const r=await tx.predict({begin:()=>enc=>{
+    // A call that takes a result of the call before it is written when that result is there.
+    if(typeof calls[i]==='function')calls[i]=calls[i](enc)
+    const call=calls[i++]??null;targets.push(wireTarget(active.lib.config,enc,call));return call
+  }})
   need(!r.error&&!r.partial&&!r.interrupted&&!r.consent,'editor: '+(r.error||r.interrupted||(r.consent?'consent':'partial')).split('\n')[0].slice(0,60))
   const lookups=r.observations.filter(w=>w.type==='draw.outcome')
   need(lookups.length===found.length&&lookups.every((w,j)=>found[j]===null?get(w,'status')==='missing':
@@ -258,11 +298,17 @@ async function act(state,input,ops,row,mode){
   for(const o of objects){
     const w=want.get(o.id)
     sure(w&&w.kind===o.kind,'editor: other objects')
-    if(o.kind==='edge'){sure(o.start===w.start&&o.end===w.end,'editor: other arrow');continue}
+    if(o.kind==='edge'){sure(o.start===w.start&&o.end===w.end&&(w.label===undefined||(o.label??'')===(w.label??'')),'editor: other arrow');continue}
     sure(low(o.label)===low(w.label)&&o.colour===w.colour&&o.shape===w.shape,'editor: other look')
     if(w.size==='grow'||w.size==='shrink')sure((sizes.indexOf(o.size)-sizes.indexOf(old.get(o.id)?.size??'medium'))*(w.size==='grow'?1:-1)>0,'editor: other size')
     else sure(o.size===w.size,'editor: other size')
   }
+  if(layout)sure(r.session.scene.layout?.axis===layout,'editor: other layout')
+  else for(const [id,d] of moved){
+    const o=objects.find(x=>x.id===id),was=old.get(id)
+    sure(o&&was&&o.x-was.x===d.x&&o.y-was.y===d.y,'editor: other place')
+  }
+  if(focus)sure(r.session.focus===focus,'editor: other selection')
   const done=await active.remember(r),after=done.session
   return {state:after,row:{...row,syntax,sourceOrder,scene:state.scene,focus:state.focus,mentions:state.mentions??[],expectedStart,expectedInput,calls,
     reply:done.presentation.text,replySyntax:done.replySyntax,after:after.scene,afterDigest:digest(after.scene),
@@ -278,7 +324,7 @@ async function conversation(frame,labels,key,others){
   let scene=initial([...frame.board.nodes.map(k=>labels[k]),...others].map(x=>[x,'grey']))
   const node=k=>scene.objects.find(o=>o.label===labels[k]).id
   for(const [a,b] of frame.board.edges)[scene]=add(scene,'edge','',{start:node(a),end:node(b)})
-  const rows=[],id='starts162-'+frame.id+'-'+key,base={parent:'starts162-'+frame.id,writer:'opus',split:'train'}
+  const rows=[],id='starts162-'+frame.id+'-'+key,base={parent:'starts162-'+frame.id,writer:frame.writer??'opus',split:'train'}
   let state=start(scene),history=[]
   for(const [t,turn] of frame.turns.entries()){
     const raw=turn.map(s=>fill(s.text)).join(''),say=raw[0].toUpperCase()===raw[0]||key%4===0?raw:raw[0].toUpperCase()+raw.slice(1)

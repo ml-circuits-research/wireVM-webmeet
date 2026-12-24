@@ -35,7 +35,7 @@ export function editorExecution(parameters=editorParameters){
 // visible: the words of the books of the editor that a version by role shows the policy, as a file pinned by its
 // hash. The books go on growing with the tools; a fitted model keeps the words it was fitted with.
 const light=Object.freeze({...editorExecution(),statesMisses:true,statesUntouched:true,reuseNodes:true,reuseArrows:true,
-  parameterRules:Object.freeze({name:'whole',arrow:true,pairs:true,property:true,size:true,lookup:true,delete:true}),
+  parameterRules:Object.freeze({name:'whole',arrow:true,pairs:true,property:true,size:true,lookup:true,delete:true,layout:true}),
   // The virtual machine keeps a register of the conversation and resolves from it what points back at it.
   conversationRegister:true,
   // The policy is shown the current request and the results of its own calls. The drawing is hidden and no

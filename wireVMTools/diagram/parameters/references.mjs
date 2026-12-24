@@ -3,7 +3,38 @@
 import defaults from '../lookup-book.mjs'
 import references from '../reference-book.mjs'
 import {lookupObjects} from '../lookup.mjs'
+import book from './book.mjs'
 import {folded,objectMentions,occurrences,words,note} from './scope.mjs'
+
+// "the arrow from Kiln to Crating", "the arrow to Rejects": an arrow without a label of its own is meant by its
+// ends. The hint holds the word for an arrow. The relations of its nominal, and of the verb that acts on it, lead
+// to nodes of the drawing; exactly one arrow of the drawing fits them.
+function arrowByEnds(c,scene,parts,hits,labels){
+  const kinds=(c.lookupBook??defaults).kind
+  const head=hits.find(p=>!p.literal&&!p.symbol&&(kinds[p.key]==='edge'||book.nodeWord.includes(p.key)&&!book.nodeNoun.includes(p.key)))
+  if(!head)return
+  const line=parts.filter(p=>p.sentence===head.sentence)
+  // The verb that has the nominal of the arrow as an argument.
+  const verbs=line.filter(p=>p.roles.includes('verb')&&p.links.some(l=>head.wires.includes(l.to)))
+  const from=new Set([...head.wires,...verbs.flatMap(p=>p.wires)])
+  // What each relation that starts there leads to, with its marker; a coordination gives its members.
+  const reached=[]
+  for(const q of line){
+    if(!q.types.includes('syntax.relation')||!q.links.some(l=>l.role==='from'&&from.has(l.to)))continue
+    let ids=q.links.filter(l=>l.role!=='from').map(l=>l.to)
+    for(const k of line)if(k.types.includes('syntax.coordination')&&k.wires.some(w=>ids.includes(w)))ids=[...ids,...k.links.map(l=>l.to)]
+    for(const m of labels)if(!m.focus&&m.span.some(p=>p.wires.some(w=>ids.includes(w))))reached.push({id:m.id,role:book.endRole[q.key]})
+  }
+  const nodes=[...new Set(reached.map(x=>x.id))]
+  if(!nodes.length||nodes.length>2)return
+  const role=id=>reached.find(x=>x.id===id&&x.role)?.role
+  const edges=scene.objects.filter(o=>o.kind==='edge'&&(nodes.length===2?nodes.includes(o.start)&&nodes.includes(o.end):
+    role(nodes[0])==='from'?o.start===nodes[0]:role(nodes[0])==='to'?o.end===nodes[0]:o.start===nodes[0]||o.end===nodes[0]))
+  // Two arrows between the same nodes: the one that runs the way the markers say.
+  const stated=edges.filter(o=>nodes.every(id=>!role(id)||(role(id)==='from'?o.start===id:o.end===id)))
+  const fit=edges.length===1?edges:stated
+  return fit.length===1?fit[0]:undefined
+}
 
 export function findParameters(c,scene,query,focus,context){
   const direct=lookupObjects(c,scene,query,focus)
@@ -32,6 +63,11 @@ export function findParameters(c,scene,query,focus,context){
     if(result.status==='found'&&result.objects.length===1)
       context.references.push({id:result.objects[0],query:value})
     return result
+  }
+  const kindOf=id=>scene.objects.find(o=>o.id===id)?.kind
+  if(c.parameterRules?.lookup&&!(direct.status==='found'&&direct.objects.length===1&&kindOf(direct.objects[0])==='edge')){
+    const meant=arrowByEnds(c,scene,parts,hits,labels)
+    if(meant)return receipt({status:'found',objects:[meant.id],basis:['ends']},{span:hits},'rule','an arrow is meant by its ends',!segment)
   }
   if(direct.status==='found'){
     const same=targets.find(t=>t.id===direct.objects[0]&&t.span.some(p=>hits.includes(p)))

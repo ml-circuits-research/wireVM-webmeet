@@ -370,5 +370,33 @@ export default {
     "you",
     "we",
     "i"
-  ]
+  ],
+  "layoutWord": {
+    "row": "row",
+    "line": "row",
+    "horizontal": "row",
+    "side-by-side": "row",
+    "column": "column",
+    "stack": "column",
+    "stacked": "column",
+    "vertical": "column",
+    "grid": "grid",
+    "matrix": "grid",
+    "tree": "tree",
+    "top-down": "tree",
+    "hierarchy": "tree",
+    "hierarchical": "tree",
+    "flow": "flow",
+    "left-to-right": "flow",
+    "flowchart": "flow",
+    "ring": "ring",
+    "circle": "ring",
+    "circular": "ring",
+    "round": "ring",
+    "hub": "hub",
+    "hub-and-spoke": "hub",
+    "radial": "hub",
+    "spoke": "hub",
+    "spokes": "hub"
+  }
 }

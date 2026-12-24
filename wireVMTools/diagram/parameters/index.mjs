@@ -8,6 +8,7 @@ import {nameParameters} from './name.mjs'
 import {propertyParameters} from './property.mjs'
 import {sizeParameters} from './size.mjs'
 import {statedDeletion} from './delete.mjs'
+import {layoutParameters} from './layout.mjs'
 import book from './book.mjs'
 import {field,folded} from './scope.mjs'
 export {requestScope} from './scope.mjs'
@@ -56,6 +57,14 @@ function resolved(c,scene,op,a,context){
       context.notes.push(result)
       return {...a,[op==='set'?'value':'name']:result.resolved.name}
     }
+  }
+  if(rules.layout&&op==='layout'){
+    const result=layoutParameters(c,a,context)
+    if(result){
+      context.notes.push(result)
+      return {...a,...result.resolved}
+    }
+    return a
   }
   // A deletion is refused, with a statement, where the sentence of the node contradicts it.
   if(rules.delete&&op==='delete'){
