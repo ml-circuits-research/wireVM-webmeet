@@ -101,3 +101,30 @@ test('the note of what was left does not name a node that the message leaves out
   const after={...scene,objects:scene.objects.filter(o=>o.label!=='Cache')}
   assert.deepEqual(untouchedNodes(scene,after,[{type:'tool.draw-delete',args:{target:id('Cache')}}],instead),[])
 })
+
+test('a node looked up before a layout and named once is not deleted by the same part of a message',()=>{
+  const rules={ink:{red:1},cat:{style:{}},book:{shape:{circle:1},scale:{small:1}},parameterRules:{layout:true,delete:true}}
+  // "Arrange only Parser, Cache and Queue in a row": three lookups, a layout of two of them, a deletion of the third.
+  const arrange=()=>requestScope(reading([w('x0','clause',['form','imperative'],['verb','Arrange'],['complement','→x4']),
+    w('x1','nominal',['head','Parser']),w('x2','nominal',['head','Cache']),w('x3','nominal',['head','Queue']),
+    w('x4','coordination',['conjunction','and'],['conjunct','→x1'],['conjunct','→x2'],['conjunct','→x3']),
+    w('x5','relation',['marker','in'],['from','→x0'],['to','→x6']),w('x6','nominal',['dependent','a'],['head','row'])]))
+  const context=arrange()
+  context.lookups=[id('Parser'),id('Cache'),id('Queue')]
+  parameters(rules,scene,'layout',{members:[id('Parser'),id('Queue')],axis:'row'},context)
+  assert.throws(()=>parameters(rules,scene,'delete',{target:id('Cache')},context),/I looked “Cache” up to arrange it/)
+  // A node that the part never looked up is another matter.
+  assert.doesNotThrow(()=>parameters(rules,scene,'delete',{target:id('Store')},context))
+  // Without a layout call nothing is held.
+  const plain=arrange()
+  plain.lookups=[id('Cache')]
+  assert.doesNotThrow(()=>parameters(rules,scene,'delete',{target:id('Cache')},plain))
+  // "…, then remove Parser": named again, the node goes.
+  const twice=requestScope(reading([w('x0','clause',['form','imperative'],['verb','Put'],['complement','→x3']),
+    w('x1','nominal',['head','Parser']),w('x2','nominal',['head','Cache']),w('x3','coordination',['conjunction','and'],['conjunct','→x1'],['conjunct','→x2']),
+    w('x5','relation',['marker','in'],['from','→x0'],['to','→x6']),w('x6','nominal',['dependent','a'],['head','column']),
+    w('x7','clause',['form','imperative'],['modifier','then'],['verb','remove'],['complement','→x8']),w('x8','nominal',['head','Parser'])]))
+  twice.lookups=[id('Parser'),id('Cache'),id('Parser')]
+  parameters(rules,scene,'layout',{members:[id('Parser'),id('Cache')],axis:'column'},twice)
+  assert.doesNotThrow(()=>parameters(rules,scene,'delete',{target:id('Parser')},twice))
+})

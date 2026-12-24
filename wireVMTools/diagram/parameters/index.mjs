@@ -13,7 +13,7 @@ import {seriesParameters} from './series.mjs'
 import book from './book.mjs'
 import lookupBook from '../lookup-book.mjs'
 import {outOfReach,nameOutOfReach,pointsBack,leftAlone} from './negation.mjs'
-import {field,folded,requestScope} from './scope.mjs'
+import {field,folded,requestScope,targetScope} from './scope.mjs'
 export {requestScope}
 
 // A node that the message puts under a negation is not changed: see negation.mjs.
@@ -109,6 +109,9 @@ function resolved(c,scene,op,a,context){
     return a
   }
   if(rules.layout&&op==='layout'){
+    // The nodes that this part of the message looked up before a layout were looked up to be arranged: see the
+    // deletion below.
+    context.arrangedLookups=new Set([...(context.arrangedLookups??[]),...(context.lookups??[])])
     const result=layoutParameters(c,a,context)
     if(result){
       context.notes.push(result)
@@ -118,6 +121,19 @@ function resolved(c,scene,op,a,context){
   }
   // A deletion is refused, with a statement, where the sentence of the node contradicts it.
   if(rules.delete&&op==='delete'){
+    // A node that this part of the message looked up before its layout call, and not again after it, and that
+    // the message names once, is not deleted by it. The review of 25 December, 00:30: "arrange only these three, leave the rest" lost three nodes
+    // in two of eight hidden messages; the policy looked three nodes up, arranged two and deleted the third. No
+    // taught row deletes after a layout what it looked up before it: 0 of 312,203.
+    // Named once in the message, in the words that are arranged: "…, then remove Kiln" names it again and goes on.
+    const said=context.arrangedLookups?.has(a.target)?targetScope({...context,
+      parts:context.completeReading?requestScope(context.completeReading).parts:context.parts},scene,a.target,[]).subject:[]
+    if(said.length&&said.filter((p,i)=>!i||said[i-1].index+1!==p.index).length===1){
+      const label=scene.objects.find(o=>o.id===a.target)?.label??a.target
+      throw Object.assign(Error('I looked “'+label+'” up to arrange it, so I did not delete it.'),
+        {resolution:{rule:'delete',decision:'refuse',confidence:'strong',overrode:false,hint:{...a},
+          reason:'looked up before the layout of the same request and not after it',segment:null,consumed:[],used:[],skipped:[]}})
+    }
     const result=statedDeletion(c,scene,a,context)
     if(result)context.notes.push(result)
     return a

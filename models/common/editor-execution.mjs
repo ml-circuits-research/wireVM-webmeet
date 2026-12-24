@@ -50,6 +50,7 @@ export function editorExecution(parameters=editorParameters){
 //      reply tool with the same arguments; what it is shown afterwards is the reading of another reply.
 //      And a shape or a size that would make a node stand on another lays the drawing out again by its layout
 //      instead of being refused, where the visitor has not placed the nodes by hand (wireVMTools/diagram/scene.mjs).
+//      A part of the drawing arranged where other nodes stand is moved, as it is, to the nearest free place.
 // visible: the words of the books of the editor that a version by role shows the policy, as a file pinned by its
 // hash. The books go on growing with the tools; a fitted model keeps the words it was fitted with.
 const light=Object.freeze({...editorExecution(),statesMisses:true,statesUntouched:true,reuseNodes:true,reuseArrows:true,

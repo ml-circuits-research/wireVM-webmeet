@@ -106,3 +106,26 @@ test('from version 10 a shape that would stand on its neighbour lays the drawing
   const [kept]=edit(ten,moved,'set',{target:nodes(moved).find(o=>o.label==='Ines').id,property:'colour',value:'red'})
   assert.equal(kept.layout.manual,true)
 })
+test('from version 10 a part of the drawing that is arranged onto other nodes moves to a free place',()=>{
+  const ten={...runtime.host,layoutOrder:true,reshapeArranges:true}
+  const scene=drawing(['Kiln','Crating','Glaze','Shipping','Orders'],[])
+  const id=k=>nodes(scene).find(o=>o.label===k).id
+  const apart=s=>{
+    const boxes=nodes(s).map(o=>{const [w,h]=dimensions(ten,o);return [o.x-w/2,o.y-h/2,o.x+w/2,o.y+h/2]})
+    return boxes.every((p,i)=>boxes.slice(0,i).every(q=>p[2]+8<=q[0]||q[2]+8<=p[0]||p[3]+8<=q[1]||q[3]+8<=p[1]))
+  }
+  // Kiln and Orders in a row: Orders would stand where Crating is.
+  const members=[id('Kiln'),id('Orders')]
+  const [before]=edit(plain,scene,'layout',{members,axis:'row'})
+  const [after]=edit(ten,scene,'layout',{members,axis:'row'})
+  assert.equal(apart(before),false)
+  assert.equal(apart(after),true)
+  const at=(s,k)=>nodes(s).find(o=>o.label===k)
+  // The pair keeps its shape, side by side, and the nodes left out stay where they were.
+  assert.equal(at(after,'Kiln').y,at(after,'Orders').y)
+  assert.equal(at(after,'Orders').x-at(after,'Kiln').x,at(before,'Orders').x-at(before,'Kiln').x)
+  for(const k of ['Crating','Glaze','Shipping'])assert.deepEqual([at(after,k).x,at(after,k).y],[at(scene,k).x,at(scene,k).y])
+  // A part that meets nothing stays where the layout puts it.
+  const free=[id('Kiln'),id('Crating')]
+  assert.deepEqual(edit(ten,scene,'layout',{members:free,axis:'row'})[0],edit(plain,scene,'layout',{members:free,axis:'row'})[0])
+})
