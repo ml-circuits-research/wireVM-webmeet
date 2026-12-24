@@ -1,4 +1,4 @@
-# Status · 24 December 2026, 07:32
+# Status · 24 December 2026, 07:47
 
 Rewritten each time. Next steps and questions: [PLAN.md](PLAN.md). The other session's answer: [review.md](review.md).
 
@@ -40,7 +40,17 @@ Two fits of the same rows differ by about five whole drawings a set, so the thre
 
 ## How much comes from the reader
 
-Node mistakes of the candidate of 23 December on 461 drawing requests: 149 asked nodes missing, 92 drawn unasked. About one in five is a clear misreading of the name (read as a verb or a modifier, split or glued), one in ten more may be; more than half are the model's own. The three readers read names alike: exactly one nominal for rVSS 86.1, brainVSS 86.2, spaCy 81.9 of 100. Inputs and readings: `known-failures.md` of soplang-nlu.
+The candidate of 23 December on the five sets of drawing cases, 1,049 cases, split by how the reader gave the names a request writes for the first time ([reading-share.mjs](tools/simulation/starts162/reading-share.mjs), no model run).
+
+| Cases | | whole drawings | asked nodes right | unasked nodes | asked arrows right | unasked arrows |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| every new name read as one nominal | 619 | 62 of 100 | 95 of 100 | 53 | 76 of 100 | 227 |
+| one name or more not read as one nominal | 160 | 30 of 100 | 80 of 100 | 73 | 54 of 100 | 102 |
+| no new name, only nodes of the drawing | 270 | 53 of 100 | 98 of 100 | 14 | 89 of 100 | 78 |
+
+- A misread name is in 15 of 100 cases and carries 73 of the 140 unasked nodes and 123 of the 244 missing nodes. At the rate of the well-read cases about 60 unasked nodes, 90 missing nodes, 85 missing arrows and 50 whole drawings would be won: two fifths of the node mistakes, one sixth of the arrow mistakes.
+- The larger part is not the reader: with every name read well, a quarter of the asked arrows is still missing and 227 arrows are drawn unasked.
+- On unseen wordings, 35 of the candidate's 65 unasked nodes are an asked name cut or glued: a word of the name read as a verb ("paint shed", "roll call", "transfer tunnel"), a verb read into the nominal ("Clover patch trains drought"), a name the policy runs across a marker ("employee next to mileage log"), lines of a list read as one nominal. Inputs and readings: `known-failures.md` of soplang-nlu. The three readers read names alike: exactly one nominal for rVSS 86.1, brainVSS 86.2, spaCy 81.9 of 100.
 
 ## Rows of the page model, in git
 
