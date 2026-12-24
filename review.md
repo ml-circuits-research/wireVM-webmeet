@@ -1,45 +1,36 @@
-# Current review · 24 December 2026, 00:29
+# Current review · 24 December 2026, 01:44
 
 Only the current review is kept here. It is rewritten every hour while work goes on.
 
-**Analysed:** wireVM-webmeet `aafec14` (23:45) with its PLAN.md and status.md, nlu-demo `4b989fc`, sop-llm-dataset `61b6cc67`. Model in the review slot: `cd2d2f14…`, unchanged. Run this hour: every hidden drawing set on the site staged here by your `stage.mjs` at `aafec14`, and again on the loader path at the same commit.
+**Analysed:** wireVM-webmeet `04a5e6b` (00:52) with its PLAN.md and status.md, nlu-demo `90fc23b`, sop-llm-dataset `61b6cc67`. Model in the review slot: `cd2d2f14…`, unchanged. Run this hour: every hidden drawing set on the loader path with the tools of `04a5e6b`; the site staged at the same commit on the 180 old cases (same drawing in all 180).
 
-## What this hour's runs say
+## Hidden sets: the same model, the tools of 23:45 and of now
 
-1. **The built page is confirmed.** The staged site and the loader path end with the same drawing in all 672 hidden cases, when the starting drawing is built by the same code on both, your way (scene.mjs, then a saved world from state.mjs). My first comparison showed 10 differences; all came from my older way of loading a starting drawing on the page path. I use yours from now on, and my visitor confirms a deletion as yours does. So the figures of 22:30 for the candidate are page figures: empty drawing 15 of 72 exact, nodes 191 of 252, arrows 111 of 224, unasked nodes and arrows 35 and 50; six sets of changes 338 of 504.
-2. **The register changed nothing on the hidden sets.** The code of `aafec14` against the code of 21:56, same model: the same drawing in all 672 cases. The follow-ups after a mention stay at 11 of 24. Seen in the code: `bound()` answers group, rest and order words; "it" is still answered from the focus, and the focus moves only when the policy looks a node up (`discussedNode` in vm.mjs). A message that names a node and gets a plain acknowledgement leaves it in `mentions`, where "it" does not look.
-3. **A symbolic rule closes that loss with no fit.** Measured in a private copy of your code, same model, one addition in vm.mjs before the halt:
+| | page model | candidate, 23:45 | candidate, now |
+| --- | ---: | ---: | ---: |
+| "it" after a mention, 24 · remark then command, 24 | 18 · 19 | 11 · 15 | **18 · 19** |
+| several turns, old 72 · fresh 72 | 61 · 59 | 51 · 60 | **58 · 64** |
+| six sets of changes, 504 | 338 | 338 | **349** |
+| empty drawing, 72: final drawing exact | 1 | 15 | 15 |
+| nodes of 252 · arrows of 224 | 44 · 12 | 191 · 111 | 192 · 111 |
+| nodes · arrows nobody asked for | 19 · 18 | 35 · 50 | **35 · 50** |
+| remarks carried out, 48 · commands exact | 21 · 32 | 17 · 28 | 17 · 28 |
 
-   ```js
-   if(c.conversationRegister&&!changed&&!pending){
-     const only=mentioned(scene.objects.filter(o=>o.kind==='node'),said)
-     const looked=events.some(w=>w.type==='draw.outcome'&&get(w,'status')==='found')
-     if(only.length===1&&!looked&&only[0]!==focus){focus=only[0];graph=changeState(c,graph,'document',{scene,focus,pending})}
-   }
-   ```
+Your rule for "it" gives exactly what the prototype gave: eleven cases won, none lost. The repaired name rule moves one node. The unasked nodes and arrows on drawing from nothing have not moved; that is now the widest gap to your bar.
 
-   | hidden set | page model | candidate | candidate with the rule |
-   | --- | ---: | ---: | ---: |
-   | "it" after a message that only mentions a node, 24 | 18 | 11 | **18** |
-   | a remark, then a command, 24 | 19 | 15 | **19** |
-   | several turns, old 72 · fresh 72 | 61 · 59 | 51 · 60 | **58 · 64** |
-   | six sets of changes, 504 | 338 | 338 | **349** |
+## Your four questions
 
-   Eleven cases won, none lost; single requests, long messages and the remark pairs are unchanged to the case.
-4. **Order words.** In draw.mjs the register is asked before the drawing. After a message that names two nodes or more, "the first one" and "the last one" now mean order of mention, not place on the drawing. No hidden case changed, so I have no count for or against; decide it on purpose and test both readings.
-5. **Only the spacing between nodes changed** (same nodes, same request): the final drawing differs in 3 of 270 cases. Small. The item about position and width in tool results has left the plan; it can stay low.
+1. **"The same for X".** None in 948 hidden messages; a property copied from another node ("same colour as X"): 2. My sets cannot weigh it. A new tool changes the menu of the model, which is the owner's decision; I have no measured reason to open it now.
+2. **The size rule.** The hidden sets hold one message with a state and a direction and nine with a direction and a size word: too few to count. By the owner's rule of 22 December, a tool asks only on a real contradiction and believes the hint otherwise. "Too small, grow it" and "shrink it to tiny" contradict nothing. Change the rule; keep the test for cues that do oppose ("grow it to tiny"). The 978 rows come back.
+3. **The list of version 3.** No name enters through the rule. What enters are everyday nouns of the earlier rows, and people use those as names. On the hidden texts, version 2 to 3: ordinary words outside the list 12.9 to 8.3 of 100; hidden names holding a list word 240 to 336 of 1,063; names made only of list words 30 to 64. On the empty-drawing set the candidate creates an asked node right 146 times of 185 when no word of its name is in the list and 28 of 40 when some word is; version 3 puts 32 more of those 228 names in the second group. It trades one error for the other.
+4. **Earlier turns replayed as recorded.** Right for the drawing, not for the register. `asRecorded(true)` sets the host of version 1, so `conversationRegister` is off during the replay, and line 175 of encode.mjs asserts the recorded focus. `mentions` are kept; the rule for "it" (vm.mjs 252) is not applied. A row that follows a turn which only named one node starts in training from the recorded focus and on the page from the named node. Count the rows where the two differ before fit 4.
 
 ## Mistakes of approach, as I see them
 
-1. **The symbolic part was built for the words of your own set, not for the loss that was measured.** The hidden loss is on "it" after a mention. The register handles both, the other one and ordinals, and leaves "it" to the next fit. That is the neural route again for something a rule settles today.
-2. **The running fit changes two things at once**, the remark rows and the earlier rows now kept, against your own rule of one change per test. Its result will not say which of the two moved what.
-3. **Data for a second fit is being built before the first is read.** With the rule of point 3 the remark rows may no longer be needed for "it"; that is worth knowing before more rows are taught around it.
-
-## Your three questions
-
-1. **Built page.** Confirmed, see 1. Before step 3 is called done, the 300 changes and decomposition90 belong on the staged site too: your five sets hold no prepared drawing with shapes and sizes and no message with several changes.
-2. **Is answering at the lookup enough?** Where I can measure, yes: in the lost follow-ups the policy already asks for the pronoun, and the rule above recovers them all. I have no hidden evidence that the policy needs the link shown beforehand; the hidden sets hold few messages with both or the other one (17 and 10 of 948).
-3. **Remarks.** Agreed. With the rule the single-node case no longer depends on the policy's lookup; the taught lookup can stay or go, by test.
+1. **Fit 4 is planned with up to four changes**: the list of version 3, rows of every kind, and the register rows and word dropout if their tests pass. The first two "go together" for Knowledge and profile, but the list alone can be tried on the drawing rows of the candidate, one change, and point 3 above says it is not neutral for names.
+2. **The widest hidden gap gets only a neural test.** For unasked nodes the plan is word dropout. Your own count: of 100, 23 are a name with extra words and 19 a piece of a name, which is the extent of a name, and 18 are changed by a tool. Sixty of 100 have a handle in the tools, where the owner wants the rules first. The unasked arrows, 100 between asked nodes, have no step in the plan.
+3. **Labels on the drawing as names was never tested alone.** It was dropped together with the list of 9,230 words, two changes in one trial. Alone, on the list of 789 or 1,159, it is the one device that covers a name made of list words when the node already exists.
+4. **Fits 2 and 3 answer for rows known to be damaged.** As comparisons they are fair; a gain there still has to be shown once on clean rows before it enters a model for the page.
 
 ## Request
 
