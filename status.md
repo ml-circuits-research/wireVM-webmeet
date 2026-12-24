@@ -1,4 +1,4 @@
-# Status · 24 December 2026, 06:35
+# Status · 24 December 2026, 06:58
 
 Rewritten each time. Next steps and questions: [PLAN.md](PLAN.md). The other session's answer: [review.md](review.md).
 
@@ -34,11 +34,24 @@ Steps succeeded · ignored · wrong of 100, then the score, which is succeeded m
 
 `repair112` scores 10, 19, 11, 30, 4 and 82 on the same sets. The bar for a model to publish, no more unasked changes than `repair112`, is not met.
 
-## Version 5 and version 6 of execution
+## Placeholders by the role in the reading: versions 5, 6 and 7
 
-**Version 5**: a word is the content of a name where the reading puts it in a nominal, unless the tools and the virtual machine already know the word ([editor-words.mjs](wireVMTools/diagram/editor-words.mjs) collects the words of their books; the encoder holds none). A verb, a marker or a modifier is always shown. It gains where the wording is like the training text and loses on wordings no fit trains on: 101 unasked nodes against 65, 186 unasked arrows against 152. Counted after three passes: of 56 nodes drawn only by version 5, 28 are made of common words the list kept visible ("what", "me", "office", "output"); inside a nominal they became placeholders and look like names. It does not replace the candidate.
+All three are tests; nothing is built on them before the owner decides. Same rows, three passes each, same tools; score, then whole drawings.
 
-**Version 6, fitting**: version 5 with the words that come back in the written drawing requests left visible inside a nominal too. The reading still decides first. Counted, no model: the form of a request decides its calls in 99.2 of 100 rows whose form comes back, 98.9 for version 5, 95.9 for the list alone, 90.6 when a whole nominal is one placeholder. Three passes, read against version 5 and the list at the same budget.
+| Set | list, version 2 | version 5 | version 6 |
+| --- | --- | --- | --- |
+| taught wordings, new names | 73 · 186 | 76 · 196 | **77** · 196 |
+| new drawing requests | 65 · 123 | 64 · 127 | 65 · **128** |
+| a node referred to without its name | 52 · 56 | 51 · 56 | 52 · **58** |
+| two messages, the second points back | **49** · 83 | 46 · 82 | 48 · **86** |
+| written requests no fit trains on | **48 · 104** | 38 · 86 | 43 · 94 |
+| changes to a prepared drawing | 79 · 263 | 79 · 265 | 77 · 265 |
+
+- **Version 5**: a word is the content of a name where the reading puts it in a nominal, unless the tools and the virtual machine already know the word ([editor-words.mjs](wireVMTools/diagram/editor-words.mjs); the encoder holds none). A verb, a marker or a modifier is always shown. On wordings no fit trains on it draws 97 unasked nodes against 58: common words in nominals ("what", "office", "output") became placeholders.
+- **Version 6**: version 5 with the 789 words that come back in the written drawing requests left visible in a nominal too. It wins back half of that loss, 83 unasked nodes. The list is drawn from text, which the owner's principle 3 speaks against; the case is with him.
+- **Version 7**, data in work: version 6 with one code for a word outside a nominal that the model has no learned vector for. Counted: such words are 12 of 100 words outside nominals in the wordings no fit trains on ("lends", "listens") and 4 to 6 of 100 in the other sets; by role they are shown as they are, by the list they were placeholders.
+- **How often a name is exactly one placeholder**, rows built from `starts162`, no model ([name-forms.mjs](tools/simulation/starts162/name-forms.mjs)): list 55.8, version 5 64.7, version 6 54.4 of 100; with "written as a name" (a capital inside the sentence, a digit, quotes, a label of the drawing) 41.7, because many names of that batch are in small letters.
+- **Does the form of a request decide its calls**, 7,515 earlier requests ([templates.mjs](tools/simulation/starts162/templates.mjs)): list 95.9, version 5 98.9, version 6 99.2, a whole nominal as one placeholder 90.6 of 100.
 
 ## How much comes from the reader
 

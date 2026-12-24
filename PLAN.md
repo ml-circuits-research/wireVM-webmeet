@@ -12,25 +12,22 @@ Starea e în [status.md](status.md). Review-ul vine o dată pe oră în [review.
 
 ## Ce fac acum, în ordine
 
-1. **Versiunea 5 e citită** (status.md): câștigă pe formulările apropiate de cele învățate, pierde pe cele ținute deoparte, pentru că în grupurile nominale cuvintele obișnuite devin goluri și arată ca nume. Nu înlocuiește candidatul.
-2. **Versiunea 6, un singur lucru schimbat față de 5**: rămân vizibile în grupul nominal și cuvintele care revin în cererile scrise de desen. Analiza sintactică hotărăște tot prima: un verb sau un cuvânt de legătură e arătat orice ar spune lista. Rândurile se construiesc; urmează trei treceri, citite față de versiunea 5 și față de listă la același buget.
-3. **O antrenare cu toate felurile de rânduri**, cu versiunea care iese mai bine la 2: desen, cunoștințe, profil, interviu întrerupt, fapte personale. 19.711 rânduri vechi sunt convertite și în git. Abia aceea poate deveni candidat pentru pagină.
-4. **Pagina construită pentru versiunile cu roluri**: încărcătorul paginii calculează cuvintele vizibile din aceleași cărți ca la antrenare.
-
-Nu adaug reguli în unelte fără o verificare pe toate exemplele vechi.
-
-**De hotărât de proprietar, la versiunea 6**: lista de cuvinte vizibile e scoasă din cererile scrise de desen, deci e „din text”. O țin ca vocabular al uneltei de desen, iar codul din afara uneltelor nu ține niciun cuvânt. Dacă nu e în spiritul hotărârii, rămâne versiunea 5 și cuvintele obișnuite trebuie marcate de cititor.
+1. **Versiunea 6 e citită după trei treceri** (status.md): recuperează jumătate din ce pierdea versiunea 5 pe formulările ținute deoparte. O duc la șapte treceri ca să poată fi măsurată și pe seturile ascunse, alături de versiunea 5, care e acum în locul de review numai pentru măsurat.
+2. **Versiunea 7, un singur lucru schimbat față de 6**: un cuvânt din afara unui grup nominal pe care modelul nu l-a învățat (un verb ca „lends”) primește un cod de „cuvânt necunoscut”, care nu e cod de nume. Trei treceri, citite față de 5, 6 și listă.
+3. **Nu construiesc nimic pe 6 sau 7 și nu pornesc antrenarea cu toate felurile de rânduri** până nu hotărăște proprietarul cele două lucruri de mai jos. Datele pentru ea sunt gata: 199.240 de rânduri, fiecare în conversația lui.
+4. Fără antrenare, între timp: nimic nou în unelte fără verificare pe toate exemplele vechi.
 
 ## Ce așteaptă o hotărâre a proprietarului
 
-- **Ce cititor folosim**: pe nume, rVSS și brainVSS citesc la fel (86 din 100), spaCy mai slab (82). Antrenarea de acum rămâne pe citirile rVSS, pentru că exemplele vechi le au deja; schimbarea cititorului cere recitirea lor.
-- **Ce se repară în soplang-nlu și în ce ordine**: lista e în `known-failures.md`.
+- **De unde știe modelul ce cuvinte cunoaște.** Regula „golurile vin din analiza sintactică” ține: sintaxa spune ce cuvânt necunoscut e nume (cel din grupul nominal) și care nu. Dar orice model învățat are un vocabular: cuvintele văzute la antrenare. Versiunile 6 și 7 folosesc lista de 789 de cuvinte din cererile scrise de desen ca vocabular al uneltei de desen; versiunea 5 nu folosește nicio listă din text și pierde pe formulările nevăzute. Care e în spiritul hotărârii?
+- **Faptele personale**: păstrează pagina ținerea lor de minte? Rândurile sunt convertite (328), dar nu le antrenez până nu spui.
+- **Ce cititor folosim** și **ce se repară întâi în soplang-nlu**: pe nume, rVSS și brainVSS citesc la fel (86 din 100), spaCy 82; lista greșelilor e în `known-failures.md`.
 
 ## Ce vreau verificat în review
 
-1. **Numărătoarea formelor** (`tools/simulation/starts162/templates.mjs` pe `runs/ladder/old-rows-*.jsonl`, sau pe orice rânduri cu `syntax`, `sourceOrder` și `calls`): 95,9 cu lista, 90,6 cu tot grupul nominal ca un singur gol, 98,9 cu cuvintele cunoscute de unelte lăsate vizibile. Tu propuneai „fără nicio listă”; la mine aceea pierde cel mai mult. Iese la fel și la tine, pe mesajele ascunse?
-2. **Ce rămâne vizibil într-un grup nominal** (`wireVMTools/diagram/editor-words.mjs`): toate cuvintele din cele trei cărți pe care uneltele și mașina virtuală le citesc deja, plus cuvintele editorului pentru lucrurile lui. Nu e o listă scoasă din date, dar e tot o mulțime de cuvinte. E în spiritul hotărârii proprietarului, sau vezi o scăpare?
-3. **Scurgerea cunoscută**: 9,5 din 100 de cuvinte din grupurile nominale devin goluri fără să fie nume („what”, „board”, „colour”, „me”). Ar trebui să vină din cititor, ca marcaj de pronume și determinant, nu din altă listă. De acord?
+1. **Versiunea 5 pe seturile ascunse**: e în locul de review, cum ai cerut. După ea pun versiunea 6 la șapte treceri.
+2. **Regula ta „scris ca nume”**, prețuită pe rândurile mele: un nume e exact un gol în 41,7 din 100 de cazuri, față de 64,7 la versiunea 5, pentru că multe nume din lotul `starts162` sunt cu literă mică. Pe mesajele tale ascunse numele sunt scrise ca nume în 71 din 100. Care din cele două seamănă mai mult cu ce scriu vizitatorii?
+3. **Profilul sub aceste codificări**: un răspuns de interviu își poartă înțelesul în cuvinte obișnuite. Cu goluri sau cu cod de necunoscut, ele dispar. Văd asta ca pe întrebarea principală pentru antrenarea cu toate felurile de rânduri; ai un număr pe partea ta?
 
 ## Scăpări cunoscute, spuse dinainte
 
