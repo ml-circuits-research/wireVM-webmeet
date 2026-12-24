@@ -73,3 +73,43 @@ export function cells(name,n,w,h){
   for(let j=1;j<n;j++)while(placed.slice(0,j).some(p=>Math.abs(p[0]-placed[j][0])<w+16&&Math.abs(p[1]-placed[j][1])<h+16))placed[j][1]+=h+48
   return placed
 }
+
+// The arrows that a layout suggests between its n nodes, as pairs of places in the order of the layout
+// (owner, 24 December: connect automatically). An outline closes on itself, a line is a chain, a hub and a fan
+// spread from their first node, a pyramid and a funnel go down row by row, a grid joins neighbours.
+const closed=new Set(['ring','triangle','square','diamond','pentagon','hexagon','octagon','oval','heart','eight'])
+const spread=new Set(['hub','fan'])
+const lattice=new Set(['grid','ladder','honeycomb'])
+const near=1e-6
+export function links(name,n){
+  if(n<2)return []
+  const chain=Array.from({length:n-1},(_,i)=>[i,i+1])
+  if(closed.has(name))return n>2?[...chain,[n-1,0]]:chain
+  if(spread.has(name))return chain.map(([,j])=>[0,j])
+  // A tree with no arrows yet: two children under each node, in order.
+  if(name==='tree')return chain.map(([,j])=>[Math.floor((j-1)/2),j])
+  // Out from the middle along each of the four arms.
+  if(name==='cross')return chain.map(([,j])=>[j<5?0:j-4,j])
+  const points=name==='grid'?Array.from({length:n},(_,i)=>{const cols=Math.ceil(Math.sqrt(n));return [i%cols,Math.floor(i/cols)]}):
+    Object.hasOwn(figures,name)?figures[name](n):null
+  if(!points)return chain
+  const distance=(i,j)=>Math.hypot(points[i][0]-points[j][0],points[i][1]-points[j][1])
+  if(lattice.has(name)){
+    let least=Infinity
+    for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)least=Math.min(least,distance(i,j))
+    const out=[]
+    for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)if(distance(i,j)<=least*1.1)out.push([i,j])
+    return out
+  }
+  if(name==='pyramid'||name==='funnel'){
+    // Each node takes an arrow from the nearest node of the row above; two when they are equally near.
+    const rows=[...new Set(points.map(p=>p[1]))].sort((a,b)=>a-b).map(y=>points.flatMap((p,i)=>Math.abs(p[1]-y)<near?[i]:[]))
+    const out=[]
+    for(let r=1;r<rows.length;r++)for(const j of rows[r]){
+      const least=Math.min(...rows[r-1].map(i=>distance(i,j)))
+      for(const i of rows[r-1])if(distance(i,j)<=least+near)out.push([i,j])
+    }
+    return out
+  }
+  return chain
+}
