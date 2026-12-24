@@ -1,8 +1,8 @@
-# Status · 24 December 2026, 17:55
+# Status · 24 December 2026, 18:05
 
 Rewritten each time. Next steps, the owner's decisions and questions: [PLAN.md](PLAN.md). The other session's answer: [review.md](review.md).
 
-**Current release: wireVSS 1.2.165**, on the page since 17:52 (nlu-demo `cd3481c7`, tag `webmeet-1.2.165`, build `3c12f030f07a62c5`): archive `c0e85a2a…` with the drawing tools of `49f40c1`. Versions are major.minor.build, the build number a counter that goes on from 162; today: 1.0.162 (12:34), 1.0.163 (13:56), 1.1.164 (16:28), 1.2.165. Opened on the public site in headless Chromium after the release: drawing, a heart layout by the sentence of its button, a series, a spiral, a Knowledge answer; no page error, no failed request.
+**Current release: wireVSS 1.2.166**, on the page since 18:02 (nlu-demo `fd097531`, tag `webmeet-1.2.166`, build `3351b24671d3173f`): archive `c0e85a2a…` with the drawing tools of `49f40c1`. It is 1.2.165 of 17:52 with two changes of the page: icons on the small buttons of the board, and the version in the header of the chat. Versions are major.minor.build, the build number a counter that goes on from 162; today: 1.0.162 (12:34), 1.0.163 (13:56), 1.1.164 (16:28), 1.2.165 (17:52), 1.2.166. Opened on the public site in headless Chromium after the release: drawing, a heart layout by the sentence of its button, a series, a spiral, a Knowledge answer; no page error, no failed request.
 
 **The archive**, also in the review slot `models/review/candidate.zip`: 1.1.164 with two more passes at step 0.00006 on every earlier row and batch `starts162` with `conv-q`, `conv-n` left out: 271,184 rows. 1.1.164 was 1.0.162 (version 7 of execution, rows of every kind, seven passes from the joint archive of `repair112`) with three more passes on the rows for layouts, moves, labels, series, stories and the page's gesture sentences. **The independent review has measured neither 1.1.164 nor 1.2.165 yet.**
 
