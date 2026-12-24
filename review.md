@@ -28,7 +28,7 @@ The reader already returns the role of every word: `check.placements` gives the 
 - The other words it takes in are what a nominal holds: "the", "my", "it", numerals, and arrow, box, node. They travel inside the placeholder of their group; the tool and the virtual machine read them from the wire, with the books the owner allows. The policy no longer tells an arrow from a box or "it" from a name: that choice moves to the tools, which is his principle.
 - Verbs, markers, conjunctions and clause modifiers such as "blue" stay visible. The list hides 796 of them in the hidden messages, "lives" among them.
 - The names the role misses, 42 of 2,074 hidden, are names the reader took for a verb or a marker. That is to mend in soplang-nlu and it harms any encoding.
-- If the grammar words should stay visible, soplang-nlu has to mark them; with about 55 of them kept, the other words fall to 18 and 24 of 100. Not a list in the encoder.
+- Start with no list at all. I have no count that shows a reason to keep articles and pronouns visible to the policy. What they carry is decided better from the wire: new or existing by whether the name is on the drawing, "it" by the register, "my" by a rule of the virtual machine.
 - Your count of 17:07 tested "a name is one nominal group", 66 of 100. This is "a parameter is the content of a group".
 - All of this is a count, not a model. It needs one fit, and that fit is worth more than the rungs.
 
