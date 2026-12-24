@@ -14,7 +14,7 @@ import {request} from '../../../wireVMTools/common/inference.mjs'
 import {get,all,serialize} from '../../../wireVMTools/common/wires.mjs'
 import {wireTarget} from '../../../wireVMTools/common/policy-contract.mjs'
 import {initial,start,add} from '../../../wireVMTools/diagram/scene.mjs'
-import {execution} from '../execution.mjs'
+import {execution,encoder as encoderOf} from '../execution.mjs'
 import {bound} from '../../../wireVMTools/common/register.mjs'
 import registerBook from '../../../wireVMTools/diagram/register-book.mjs'
 import {positions,need,Skip} from './place.mjs'
@@ -37,8 +37,7 @@ const run=execution(Number(process.env.WEBMEET_EXECUTION??2)),project=run.projec
 Object.assign(runtime.host,{sourceOrder:true,nominalSpans:true},run.host)
 Object.assign(runtime,{inputCondition:'input4',readReply})
 const active=await policy(runtime,'frozen')
-if(run.words)active.lib.config.words=run.words
-if(run.labelWords)active.lib.config.labelWords=true
+encoderOf(run,runtime.host,active.lib.config)
 const counts={}
 const tally=k=>{counts[k]=(counts[k]??0)+1}
 const low=s=>s.toLowerCase()

@@ -5,28 +5,26 @@
 // calls are the most frequent calls of their form, which is the most any policy can reach from the form alone.
 //   list    a word outside the list of structure words of version 2 is a placeholder (as today)
 //   group   every word the reading puts only in nominals is a placeholder, one nominal one placeholder
-//   name    as group, but the small words of the grammar and the words of the editor's own books stay visible
+//   group with the words the tools and the virtual machine already know left visible (version 5 of execution)
 import {readFileSync} from 'node:fs'
 import {createInterface} from 'node:readline'
 import {createReadStream} from 'node:fs'
 import {sentences} from '../../../models/common/training/translate.mjs'
 import {requestScope} from '../../../wireVMTools/diagram/parameters/index.mjs'
-import book from '../../../wireVMTools/diagram/parameters/book.mjs'
-import lookup from '../../../wireVMTools/diagram/lookup-book.mjs'
 import {openModel} from '../../../models/common/release.mjs'
 import {execution} from '../execution.mjs'
 const {runtime}=await openModel('wireVSS',{weights:false})
 const host=runtime.host
 const list=execution(2).words
-// What the editor and the grammar already name: the books of the parameter rules, of the lookup and of the host.
-const own=new Set([...book.nameBoundary,...book.listJoin,...book.nameOrder,...book.nodeWord,...book.negative,
-  ...Object.keys(lookup.kind),...Object.keys(lookup.shape),...Object.keys(lookup.colour),...Object.keys(lookup.size??{}),
-  ...Object.keys(host.ink),...Object.keys(host.book.shape),...Object.keys(host.book.scale)].flatMap(k=>k.split(' ')))
+// What the tools and the virtual machine already know: wireVMTools/diagram/editor-words.mjs.
+import {editorWords} from '../../../wireVMTools/diagram/editor-words.mjs'
+const known=editorWords(host)
 await runtime.lib.close()
+const nominal=p=>p.types.every(t=>t==='syntax.nominal')
 const ways={
-  list:(p)=>!list.has(p.key)&&!p.symbol,
-  group:(p)=>p.types.every(t=>t==='syntax.nominal'),
-  name:(p)=>p.types.every(t=>t==='syntax.nominal')&&!own.has(p.key)&&!own.has(p.key.replace(/s$/,''))
+  list:p=>!list.has(p.key)&&!p.symbol,
+  group:p=>nominal(p),
+  'group, known words visible':p=>nominal(p)&&!known.has(p.key)
 }
 const forms=Object.fromEntries(Object.keys(ways).map(k=>[k,new Map()]))
 let rows=0
@@ -61,5 +59,5 @@ console.log('rows',rows)
 for(const [way,m] of Object.entries(forms)){
   let best=0,alone=0
   for(const c of m.values()){best+=Math.max(...c.values());if([...c.values()].reduce((a,b)=>a+b)===1)alone++}
-  console.log(way.padEnd(6),'forms',String(m.size).padStart(6),'| forms met once',String(alone).padStart(6),'| rows whose calls are the usual calls of their form',(100*best/rows).toFixed(1)+'%','| among forms met more than once',(100*(best-alone)/(rows-alone)).toFixed(1)+'%')
+  console.log(way.padEnd(30),'forms',String(m.size).padStart(6),'| forms met once',String(alone).padStart(6),'| rows whose calls are the usual calls of their form',(100*best/rows).toFixed(1)+'%','| among forms met more than once',(100*(best-alone)/(rows-alone)).toFixed(1)+'%')
 }

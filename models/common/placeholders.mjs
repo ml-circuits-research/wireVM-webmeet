@@ -16,19 +16,18 @@ const worded=(type,key,kind)=>kind==='str'&&(type.startsWith('syntax.')||type===
 const counter=(type,key,kind)=>kind==='atom'&&(type==='channel.turn'&&key==='index'||
   (type==='profile.source'||type==='profile.live-source')&&key==='turn')
 
-// labels: wires of the drawing as it is, for a version of execution that asks for it. Then a word of a label that
-// is on the drawing is a name wherever it stands, whatever the list says: the list alone leaves a name made of
-// common words, such as Review Board, unmasked.
-export function placeholders(words,labels=[]){
-  const named=new Set()
-  for(const {type,slots} of labels)for(const [key,kind,value] of slots)
-    if(type==='draw.node'&&key==='label'&&kind==='str')for(const m of String(value).matchAll(word))named.add(m[0].toLowerCase())
-  if(named.size){const known=words;words={has:k=>known.has(k)&&!named.has(k)}}
+// Two ways to tell the content of a name. By list: words is the set of structure words, and any other word is
+// content, wherever it stands. By role: words is the set of words that stay visible inside a nominal, and a word
+// is content where the reading puts it in a nominal or where it stands in a label of the drawing; a verb, a marker
+// or a modifier is never content, whatever the word.
+export function placeholders(words,byRole=false){
+  const holds=type=>!byRole||type==='syntax.nominal'||type==='draw.node'||type==='draw.view'
   const number=new Map()
   let last=0
   function scan(rows){
     for(const {type,slots} of rows){
       let run=null
+      if(!holds(type))continue
       for(const [key,kind,value] of slots){
         if(!worded(type,key,kind)){run=null;continue}
         const text=String(value)
@@ -47,13 +46,17 @@ export function placeholders(words,labels=[]){
       }
     }
   }
-  const write=text=>text.replace(word,w=>words.has(w.toLowerCase())?w:'P'+(number.get(w.toLowerCase())??most))
+  // By role a word of a clause, a relation or a coordination is written as it is, and elsewhere a word is replaced
+  // only when it was met as the content of a name.
+  const write=(text,type='')=>byRole?
+    type.startsWith('syntax.')&&type!=='syntax.nominal'?text:text.replace(word,w=>number.has(w.toLowerCase())?'P'+number.get(w.toLowerCase()):w):
+    text.replace(word,w=>words.has(w.toLowerCase())?w:'P'+(number.get(w.toLowerCase())??most))
   // The same wires with the text to encode beside each literal that holds an unknown word.
   const coded=rows=>rows.map(row=>({...row,slots:row.slots.map(slot=>{
     const [key,kind,value]=slot
     if(counter(row.type,key,kind))return [key,kind,value,'0']
     if(!worded(row.type,key,kind))return slot
-    const text=write(String(value))
+    const text=write(String(value),row.type)
     return text===String(value)?slot:[key,kind,value,text]
   })}))
   return {scan,write,coded}
@@ -61,8 +64,8 @@ export function placeholders(words,labels=[]){
 
 // encode(state,inputs) is the structural encoder. The current request is numbered first, so a taught wording
 // has the same numbers whatever the history and the board hold.
-export function numbered(words,encode,state,inputs,current=inputs,labels=[]){
-  const names=placeholders(words,labels)
+export function numbered(words,encode,state,inputs,current=inputs,byRole=false){
+  const names=placeholders(words,byRole)
   names.scan(current)
   names.scan(inputs)
   names.scan(state)

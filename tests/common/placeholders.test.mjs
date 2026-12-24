@@ -57,13 +57,24 @@ test('a model is run by its version of execution and by nothing else',()=>{
   assert.notEqual(one.project,two.project)
   assert.throws(()=>execution(9),/Unknown execution version/)
 })
-test('with the labels of the drawing given, a word of a label is a name whatever the list says',()=>{
-  // "the box" is a label here; both words are in the list.
-  const drawing=board(['the box','Mill'])
-  const plain=placeholders(words),named=placeholders(words,drawing)
-  plain.scan(request(['the','box'],['Mill']));named.scan(request(['the','box'],['Mill']))
-  assert.equal(plain.write('Connect the box to Mill'),'Connect the box to P1')
-  assert.equal(named.write('Connect the box to Mill'),'Connect P1 P1 to P2')
-  // Without labels nothing changes.
-  assert.equal(placeholders(words,[]).write('make a box'),'make a box')
+test('by role: a word is the content of a name where the reading puts it in a nominal; a verb never is',()=>{
+  const visible=new Set(['a','the','box','it'])
+  const names=placeholders(visible,true)
+  const rows=[
+    {id:'x0',type:'syntax.nominal',slots:[['dependent','str','Loft'],['head','str','Stairs']]},
+    {id:'x1',type:'syntax.clause',slots:[['form','atom','declarative'],['verb','str','supplies'],['subject','ref','x0'],['complement','ref','x2']]},
+    {id:'x2',type:'syntax.nominal',slots:[['dependent','str','the'],['dependent','str','Trapdoor'],['head','str','box']]},
+    {id:'v1',type:'vm.value',slots:[['text','str','supplies'],['source','ref','x1']]},
+    {id:'v2',type:'vm.value',slots:[['text','str','Trapdoor box'],['source','ref','x2']]},
+    {id:'obj1',type:'draw.node',slots:[['label','str','Mill Pond']]}]
+  names.scan(rows)
+  const text=names.coded(rows).map(row=>row.slots.filter(slot=>slot[1]==='str').map(slot=>slot[3]??slot[2]).join(' '))
+  assert.deepEqual(text,['P1 P1','supplies','the P2 box','supplies','P2 box','P3 P3'])
+  // The wire keeps its text for the tools.
+  assert.equal(names.coded(rows)[0].slots[0][2],'Loft')
+  // A word that is a name in one place and a verb in another is shown where it is a verb.
+  const again=placeholders(visible,true)
+  const both=[{id:'y0',type:'syntax.nominal',slots:[['head','str','Check']]},{id:'y1',type:'syntax.clause',slots:[['verb','str','check'],['complement','ref','y0']]}]
+  again.scan(both)
+  assert.deepEqual(again.coded(both).map(row=>row.slots[0][3]??row.slots[0][2]),['P1','check'])
 })

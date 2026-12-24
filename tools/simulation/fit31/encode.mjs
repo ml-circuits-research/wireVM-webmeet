@@ -4,7 +4,6 @@ import {withAcknowledgement} from '../../../wireVMTools/misc/acknowledgement.mjs
 import assert from 'node:assert/strict'
 import {createInterface} from 'node:readline'
 import {open} from 'node:fs/promises'
-import {readFileSync} from 'node:fs'
 import {isDeepStrictEqual} from 'node:util'
 import {createHash} from 'node:crypto'
 import {openModel} from '../../../models/common/release.mjs'
@@ -12,7 +11,7 @@ import {sentences} from '../../../models/common/training/translate.mjs'
 import {inputRoles, valueRoles} from '../../../models/common/binding.mjs'
 import {constantFeatures} from '../../../models/common/encoder.mjs'
 import {agreement} from '../match110/runtime.mjs'
-import {execution} from '../execution.mjs'
+import {execution,encoder as versionEncoder} from '../execution.mjs'
 import {space} from '../../../models/common/space.mjs'
 import {start} from '../../../wireVMTools/diagram/scene.mjs'
 import {request} from '../../../wireVMTools/common/inference.mjs'
@@ -77,19 +76,8 @@ if(process.env.WEBMEET_RELATION_INPUT==='1'){
   await install(active,await fixtures())
 }
 const cfg = active.lib.config
-if(run?.words)cfg.words=run.words
-if(run?.labelWords)cfg.labelWords=true
-// Word dropout at packing (Kiperwasser and Goldberg 2016), never at inference. WEBMEET_WORD_DROPOUT=a: in half of
-// the rows a structure word is encoded as a numbered placeholder with probability a/(a+n), n the number of written
-// requests the word is met in. A rare structure word then stands for the ordinary words a model will meet and not
-// know, so the policy has to tell a placeholder that is a name from one that is not by its place in the reading.
-const dropout=process.env.WEBMEET_WORD_DROPOUT&&run?.words?{rate:+process.env.WEBMEET_WORD_DROPOUT,
-  met:JSON.parse(readFileSync(new URL('../../../tests/lineage/simulation/starts162/'+
-    run.wordsFile.replace('structure-words','word-counts'),import.meta.url)))}:null
-if(dropout)assert(dropout.rate>0&&[...run.words].every(w=>dropout.met[w]>=3))
-const chance=(id,word)=>parseInt(createHash('sha256').update(id+' '+word).digest('hex').slice(0,8),16)/2**32
-const thinned=row=>dropout&&chance(row.id,'')<0.5?
-  new Set([...run.words].filter(w=>chance(row.id,w)>=dropout.rate/(dropout.rate+dropout.met[w]))):null
+// What the encoder reads for the version of the rows: its words and how its placeholders are told.
+if(run)versionEncoder(run,runtime.host,cfg)
 const codec = encoder(active)
 const log = await open(path, 'wx')
 const sha = x => createHash('sha256').update(JSON.stringify(x)).digest('hex')
@@ -127,11 +115,8 @@ function asRecorded(on){
     Object.assign(host,structuredClone(on?recorded1:run.host))
     if(on&&process.env.WEBMEET_STATES_MISSES==='1')host.statesMisses=true
   }
-  if(on){delete cfg.words;delete cfg.labelWords}
-  else{
-    if(run.words)cfg.words=run.words
-    if(run.labelWords)cfg.labelWords=true
-  }
+  if(on){delete cfg.words;delete cfg.placeholders}
+  else versionEncoder(run,runtime.host,cfg)
 }
 async function prepare(row) {
   assert.equal(row.split, 'train')
@@ -194,12 +179,7 @@ async function prepare(row) {
   const snapshot = sha(state.scene)
   const syntax = sentences(row.syntax,row.sourceOrder)
   // The recorded hash of the input is that of version 1; a row built for a later version carries its own.
-  // A row with word dropout is encoded with fewer structure words, so its input is not the one of the page.
-  const fewer=thinned(row)
-  if(fewer)cfg.words=fewer
-  let r
-  try{r = await execute(state,syntax,row.calls,run?undefined:row.expectedStart,fewer?undefined:row.expectedInput)}
-  finally{if(fewer)cfg.words=run.words}
+  let r = await execute(state,syntax,row.calls,run?undefined:row.expectedStart,row.expectedInput)
   if(process.env.WEBMEET_SEGMENTS==='1'&&row.sourceOrder){
     assert(ordered&&process.argv[4]==='joint'&&!process.env.RELABEL54)
     const {segmented}=await import('../segments81/relabel.mjs')

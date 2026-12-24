@@ -5,6 +5,7 @@ import {createHash} from 'node:crypto'
 import {executions} from '../../models/common/editor-execution.mjs'
 import {boundaryModel} from './boundary92/scorer.mjs'
 import released from './boundary92/project.mjs'
+import {editorWords} from '../../wireVMTools/diagram/editor-words.mjs'
 const lineage=name=>new URL('../../tests/lineage/simulation/starts162/'+name,import.meta.url)
 export const versionOf=simulation=>simulation?.execution??(simulation?.placeholders?2:1)
 export function execution(version){
@@ -16,9 +17,8 @@ export function execution(version){
     version,
     host:structuredClone(entry.host),
     words:list?new Set(JSON.parse(list).words):null,
-    wordsFile:entry.words??null,
-    // A word of a label on the drawing is a name whatever the list says.
-    labelWords:!!entry.labelWords,
+    // By role: the placeholders come from the reading, and the words that stay visible from the books of the editor.
+    byRole:entry.placeholders==='role',
     wordsHash:list?createHash('sha256').update(list).digest('hex'):null,
     // The projection that splits a message into parts.
     project:entry.splitter?boundaryModel(JSON.parse(readFileSync(lineage(entry.splitter)))).project:released
@@ -28,7 +28,18 @@ export function execution(version){
 export function use(version,host,config){
   const run=execution(version)
   Object.assign(host,run.host)
-  if(run.words)config.words=run.words
-  if(run.labelWords)config.labelWords=true
+  encoder(run,host,config)
   return run
+}
+// What the encoder reads for a version: the words and how the placeholders are told. host must hold the books of
+// the editor. For a version by role the words and their hash are filled in here.
+export function encoder(run,host,config){
+  delete config.words
+  delete config.placeholders
+  if(run.byRole){
+    run.words??=editorWords(host)
+    run.wordsHash??=createHash('sha256').update([...run.words].sort().join('\n')).digest('hex')
+    config.words=run.words
+    config.placeholders='role'
+  }else if(run.words)config.words=run.words
 }
