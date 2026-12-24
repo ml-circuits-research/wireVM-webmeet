@@ -48,3 +48,26 @@ test('talk, a landmark, a bare label and a piece of a longer label do not count'
   const work=sentence([clause('c','imperative','Grow',ref('complement','a')),nominal('a','Lab','Work')],['Grow','c'],['Lab','a'],['Work','a'])
   assert.deepEqual(labels(untouchedNodes(scene,scene,[],[work])),['Lab Work'])
 })
+test('a question about the drawing, a comment and what a statement holds do not count; a question put to the editor does',()=>{
+  const question=(subject,...order)=>sentence([clause('c','interrogative','make',ref('subject','s'),ref('complement','a')),
+    nominal('s',subject),nominal('a','Cache')],...order)
+  // "Can you make Cache red?" and "Can we ..." are put to the editor.
+  assert.deepEqual(labels(untouchedNodes(scene,scene,[],[question('you',['Can','c'],['you','s'],['make','c'],['Cache','a'])])),['Cache'])
+  assert.deepEqual(labels(untouchedNodes(scene,scene,[],[question('We',['Can','c'],['We','s'],['make','c'],['Cache','a'])])),['Cache'])
+  // "Does Parser have Cache?": the subject is no speaker.
+  assert.deepEqual(untouchedNodes(scene,scene,[],[question('Parser',['Does','c'],['Parser','s'],['have','c'],['Cache','a'])]),[])
+  // "I keep forgetting to mention Parser": the clause that names the node hangs on a statement.
+  const held=form=>sentence([clause('c',form,'keep',ref('subject','i')),nominal('i','I'),
+    wire('r','syntax.relation',str('marker','to'),ref('from','c'),ref('to','d')),
+    clause('d','nonfinite','mention',ref('complement','a')),nominal('a','Parser')],['I','i'],['keep','c'],['to','r'],['mention','d'],['Parser','a'])
+  assert.deepEqual(untouchedNodes(scene,scene,[],[held('declarative')]),[])
+  // "Remember to mention Parser": it hangs on an order.
+  assert.deepEqual(labels(untouchedNodes(scene,scene,[],[held('imperative')])),['Parser'])
+  // "Parser, what a mess.": the label is the address of the fragment, not an argument of it.
+  const comment=sentence([wire('c','syntax.clause',atom('form','fragment'),str('discourse','Parser'),ref('complement','m')),nominal('m','what','a','mess')],
+    ['Parser','c'],['what','m'],['a','m'],['mess','m'])
+  assert.deepEqual(untouchedNodes(scene,scene,[],[comment]),[])
+  // "Cache too.": the label is the argument of the fragment.
+  const too=sentence([wire('c','syntax.clause',atom('form','fragment'),str('modifier','too'),ref('complement','a')),nominal('a','Cache')],['Cache','a'],['too','c'])
+  assert.deepEqual(labels(untouchedNodes(scene,scene,[],[too])),['Cache'])
+})

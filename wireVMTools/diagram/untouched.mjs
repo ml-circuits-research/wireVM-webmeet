@@ -5,10 +5,17 @@
 //   Acted on: the node or one of its arrows differs after the message, or a call other than a lookup has the node
 //   as an argument, done or refused; the reply of that call speaks for itself.
 //   A landmark does not count: the label stands inside what a lookup searched for, "the star above Parser".
-//   Talk does not count. The node counts where it is an argument of an order or of a question, or stands in a
-//   sentence without a clause that holds more than labels, such as a typed note "Cache: red". It does not count
-//   in a statement ("Parser is the oldest part"), beside the clauses of its sentence without being an argument of
-//   one ("Tap Water and Filtered Water: get rid of Filtered Water"), or as a sentence of its own ("Dashboard.").
+//   Talk does not count. The node counts where it is an argument of an order, of a question put to the editor
+//   ("Can you make Parser red?", "Can we get Cache in green?") or of a typed note ("Cache: red", "Cheese too."),
+//   or stands in a sentence without a clause that holds more than labels. It does not count
+//     in a statement ("Parser is the oldest part"), or in a clause without a finite verb that hangs on a statement
+//     ("I keep forgetting to mention Parser to the team");
+//     in a question about the drawing, whose subject is not a speaker ("Does Parser have any arrows?");
+//     where its words are the clause's own and not an argument of it ("Parser, what a mess.");
+//     beside the clauses of its sentence without being an argument of one ("Tap Water and Filtered Water: get
+//     rid of Filtered Water"), or as a sentence of its own ("Dashboard.").
+//   Review of 24 December, 12:20: 12 of 30 notes on the hidden sets stood after a remark or a question.
+import book from './parameters/book.mjs'
 import {requestScope,objectMentions,occurrences} from './parameters/scope.mjs'
 
 const lookups=new Set(['tool.draw-find','tool.draw-inspect','tool.draw-count','tool.draw-list'])
@@ -37,8 +44,23 @@ export function untouchedNodes(before,after,calls,reading,receipts=[]){
     .flatMap(r=>[r.resolution.hint?.query,r.resolution.resolved?.query]).filter(Boolean).map(String)
   for(const query of queries)for(const span of occurrences(parts,query))for(const p of span)landmark.add(p)
   // The clauses of each sentence and the wires each one reaches through its arguments.
+  const slot=(w,key)=>w?.slots.find(([k])=>k===key)?.[2]
   const asked=span=>{
     const rows=reading[span[0].sentence]??[],byId=new Map(rows.map(w=>[w.id,w]))
+    // A clause without a finite verb says what the clause it hangs on says.
+    const holder=clause=>{
+      let at=clause
+      for(const passed=new Set();slot(at,'form')==='nonfinite'&&!passed.has(at.id);){
+        passed.add(at.id)
+        const relation=rows.find(w=>w.type==='syntax.relation'&&w.slots.some(([k,kind,to])=>k==='to'&&kind==='ref'&&to===at.id))
+        const from=byId.get(slot(relation,'from'))
+        const up=from?.type==='syntax.clause'?from:
+          rows.find(w=>w.type==='syntax.clause'&&w.id!==at.id&&w.slots.some(([,kind,to])=>kind==='ref'&&to===at.id))
+        if(!up)break
+        at=up
+      }
+      return at
+    }
     let stated=false
     for(const clause of rows){
       if(clause.type!=='syntax.clause')continue
@@ -58,9 +80,16 @@ export function untouchedNodes(before,after,calls,reading,receipts=[]){
           grown=true
         }
       }
-      if(!span.some(p=>p.wires.some(id=>seen.has(id))))continue
-      const form=clause.slots.find(([k])=>k==='form')?.[2]
-      if(form!=='declarative')return true
+      // Reached as an argument: a word of the clause itself, its verb or an address before it, is no argument.
+      if(!span.some(p=>p.wires.some(id=>id!==clause.id&&seen.has(id)))){
+        if(span.some(p=>p.wires.includes(clause.id)))stated=true
+        continue
+      }
+      const top=holder(clause),form=slot(top,'form')
+      // A question is put to the editor when its subject is a speaker: "Can you ...", "Could we ...".
+      const request=form==='interrogative'?book.speaker.includes(String(slot(byId.get(slot(top,'subject')),'head')??'').toLowerCase()):
+        form!=='declarative'
+      if(request)return true
       stated=true
     }
     if(stated||rows.some(w=>w.type==='syntax.clause'))return false

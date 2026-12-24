@@ -363,5 +363,10 @@ export default {
     "more",
     "extra",
     "additional"
+  ],
+  "speaker": [
+    "you",
+    "we",
+    "i"
   ]
 }
