@@ -11,12 +11,38 @@ import {statedDeletion} from './delete.mjs'
 import {layoutParameters} from './layout.mjs'
 import {seriesParameters} from './series.mjs'
 import book from './book.mjs'
+import lookupBook from '../lookup-book.mjs'
+import {outOfReach,nameOutOfReach,pointsBack,leftAlone} from './negation.mjs'
 import {field,folded,requestScope} from './scope.mjs'
 export {requestScope}
 
+// A node that the message puts under a negation is not changed: see negation.mjs.
+const changing=['delete','remove','set','scale','shift','at','move','stretch','dimensions','copy','place','swap']
+function guard(c,scene,op,a,context){
+  // A label is a name too: "label it Shutters instead of Morning Special".
+  if(op==='set'&&a.property==='label')return
+  const ids=op==='arrow'?[a.from,a.to]:changing.includes(op)?[a.target,...(op==='swap'?[a.other]:[])]:[]
+  if(ids.length){
+    const barred=outOfReach(context,scene)
+    for(const id of ids){
+      const entry=barred.get(id)
+      if(!entry)continue
+      const removal=op==='delete'||op==='remove'
+      if(entry.how==='negated'&&!removal&&pointsBack(context,(c.lookupBook??lookupBook).focus))continue
+      throw leftAlone(scene.objects.find(o=>o.id===id)?.label??id,entry,a)
+    }
+  }
+  if(op==='node'&&typeof a.name==='string'&&!a.series){
+    const entry=nameOutOfReach(context,a.name)
+    if(entry)throw leftAlone(a.name.trim(),entry,a)
+  }
+}
+
 export function parameters(c,scene,op,a,context){
   if(!context)return a
+  if(c.parameterRules?.negation&&op!=='arrow')guard(c,scene,op,a,context)
   const settled=resolved(c,scene,op,a,context)
+  if(c.parameterRules?.negation&&op==='arrow')guard(c,scene,op,settled,context)
   // An arrow asked for where one already runs between the same two nodes in the same direction is refused, and the
   // reply says that it is there. Unless the request asks for one more: "a second arrow", "another arrow".
   // The 10 taught rows that draw such an arrow, of 86,646 with an arrow, all say so.

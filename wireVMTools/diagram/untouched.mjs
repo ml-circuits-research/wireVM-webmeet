@@ -17,6 +17,7 @@
 //   Review of 24 December, 12:20: 12 of 30 notes on the hidden sets stood after a remark or a question.
 import book from './parameters/book.mjs'
 import {requestScope,objectMentions,occurrences} from './parameters/scope.mjs'
+import {outOfReach} from './parameters/negation.mjs'
 
 const lookups=new Set(['tool.draw-find','tool.draw-inspect','tool.draw-count','tool.draw-list'])
 
@@ -24,10 +25,13 @@ const lookups=new Set(['tool.draw-find','tool.draw-inspect','tool.draw-count','t
 export function untouchedNodes(before,after,calls,reading,receipts=[]){
   const nodes=before.objects.filter(o=>o.kind==='node')
   if(!nodes.length)return []
-  const parts=requestScope(reading).parts
+  const scope=requestScope(reading),parts=scope.parts
   const mentions=objectMentions(parts,before)
   if(!mentions.length)return []
   const acted=new Set(),ids=new Set(nodes.map(o=>o.id))
+  // A node that the message itself leaves out or forbids to touch was not forgotten: "Remove Cache instead of
+  // Parser", "Don't touch Lexer". Nothing is said of it (review of 24 December, 21:08).
+  for(const id of outOfReach(scope,before).keys())acted.add(id)
   // What differs on the drawing: the node itself, or an arrow that starts or ends at it.
   const now=new Map(after.objects.map(o=>[o.id,o]))
   for(const o of nodes){

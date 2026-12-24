@@ -409,6 +409,65 @@ export default {
     "thirty": 30,
     "forty": 40
   },
+  "exceptWord": [
+    "except",
+    "excepting",
+    "excluding",
+    "but",
+    "besides",
+    "save",
+    "bar",
+    "barring",
+    "apart from",
+    "aside from",
+    "other than",
+    "except for",
+    "with the exception of"
+  ],
+  "insteadWord": [
+    "instead of",
+    "rather than",
+    "in place of"
+  ],
+  "leaveWord": [
+    "keep",
+    "keeps",
+    "leave",
+    "leaves",
+    "spare",
+    "preserve",
+    "retain",
+    "skip"
+  ],
+  "universal": [
+    "all",
+    "every",
+    "each",
+    "everything",
+    "everyone",
+    "everybody",
+    "whole",
+    "entire"
+  ],
+  "wantVerb": [
+    "need",
+    "needs",
+    "needed",
+    "want",
+    "wants",
+    "wanted",
+    "require",
+    "requires",
+    "use",
+    "uses",
+    "like",
+    "likes",
+    "have",
+    "has",
+    "got",
+    "see",
+    "care"
+  ],
   "arrowStem": "E",
   "speakerName": "Me",
   "firstPerson": [
