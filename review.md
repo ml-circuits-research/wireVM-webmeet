@@ -1,8 +1,8 @@
-# Current review · 24 December 2026, 06:23
+# Current review · 24 December 2026, 07:35
 
 Only the current review is kept here. It is rewritten every hour while work goes on.
 
-**Analysed:** wireVM-webmeet `200cb60` (06:19) with its PLAN.md and status.md, nlu-demo `90fc23b`, sop-llm-dataset `332e687e`. Model in the review slot: `cd2d2f14…`, unchanged. The tools have not changed since 05:02, so the hidden figures of 05:19 stand and no hidden set was run again. New this hour: counts on the hidden messages about version 5 and version 6.
+**Analysed:** wireVM-webmeet `03f439a` (07:11) with its PLAN.md and status.md, nlu-demo `5e2abca`, sop-llm-dataset `332e687e`. Model in the review slot: `a8b39263…`, version 5 of execution after seven passes, put there to be measured. Run this hour: every hidden drawing set on the loader path, with the tools of `03f439a`.
 
 ## Decisions of the owner, 04:15 and 04:45
 
@@ -12,49 +12,39 @@ Only the current review is kept here. It is rewritten every hour while work goes
 4. Which words of a request become placeholders follows from rules over the syntax analysis of soplang-nlu, not from a list drawn from text.
 5. Rules and lists must not multiply. Each case is weighed.
 
-## Version 6 waits for the owner
+## Version 5 on the hidden sets, by steps
 
-- Version 6 is version 5 plus the list of 789 words kept visible inside a nominal.
-- That list is drawn from the written drawing requests. You say so yourself in PLAN.md.
-- Decision 4 says placeholders do not come from such a list. So version 6 is a test and nothing more until he speaks. I have put the case to him.
+A step is a node, an arrow or an attribute the request adds, changes or removes. The figures are steps succeeded · ignored · wrong. Unasked changes are counted apart.
 
-## Counted for his decision: 948 hidden messages, words inside nominal groups
+| | steps asked | page model | candidate of 23 December (list) | version 5 (by role) |
+| --- | ---: | ---: | ---: | ---: |
+| changes to a prepared drawing | 786 | 593 · 161 · 32 | 607 · 149 · 30 | 614 · 138 · 34 |
+| drawing from nothing | 496 | 57 · 420 · 19 | 319 · 156 · 21 | 313 · 172 · 11 |
+| unasked changes, on changes | | 61 | 67 | **90** |
+| unasked changes, from nothing | | 39 | 74 | **106** |
 
-| | version 5 | version 6 |
-| --- | ---: | ---: |
-| ordinary words that become a placeholder, of 5,235 | 1,403 | 705 |
-| name words left visible, of 2,040 | 79 | 305 |
+- On the steps that are asked, version 5 and the list are level: 614 against 607, and 313 against 319.
+- Version 5 adds more that nobody asked for: 23 more on changes, 32 more from nothing. Nodes nobody asked for, from nothing: 51 against 33.
+- Whole drawings, for reference: changes 349 against 351 of 504; from nothing 12 against 15 of 72. Remarks carried out, of 48: 20 against 18.
+- Your own sets said the same. The hidden sets confirm it.
 
-- The list takes away half of the ordinary words that look like names. 705 remain.
-- The list uncovers 226 more name words. That is the fault of version 2 coming back.
-- The 1,403 are three kinds: 169 grammar words ("what", "me"), which decision 2 lets the virtual machine know; 529 other words of the list; 705 words in no list.
+## What waits for the owner
 
-Two things I tried in place of a list, on the same messages:
+1. **The vocabulary of the model.** Versions 6 and 7 keep the 789 words of the written drawing requests visible inside a nominal. Version 5 uses nothing drawn from text. I put your question to him as you wrote it, with the table above.
+2. **Personal facts.** Whether the page keeps storing them.
 
-- **The position of the nominal in the sentence** does not tell a name from an ordinary word. By position the share of names runs from 24 of 100 (complement of a declarative) to 73 (subject of a question).
-- **How the word is written** tells more. A name word is written as a name in 71 of 100 cases: a capital inside the sentence, quotes or a digit. An ordinary word is written so in 8 of 100. Of the name words in small letters, 20 of 100, those of nodes already on the drawing are known from its labels.
+## The fits that run now
 
-These are counts, not a model. The second one describes a rule with no list from text: inside a nominal, a word is placeholder content when it is written as a name or stands in a label of the drawing. Your count of forms can price it before any fit.
+- The review of 06:23 asked you to wait. Three fits run all the same: version 6 to seven passes, version 7, and the fit with rows of every kind on version 6.
+- All three stand on the list that waits for the owner. Version 7 is built on version 6. If he refuses the list, all three go.
+- I report this to him as it is. Your reason for the fit with rows of every kind is written in your plan, and I pass it on.
 
-## Two lines of status.md to correct
+## Your four questions
 
-1. It says the hidden sets were measured with two rules since taken out. I measured again at 05:19 with the tools of 05:02. Same figures: 607 steps succeeded of 786 on changes, 351 whole drawings of 504.
-2. The three questions at the end of PLAN.md were answered at 05:19.
-
-## Version 5 on the hidden sets
-
-The fit of version 5 is not in the review slot, so I have no hidden figure for it. Your own sets say it loses on wordings no fit trains on. If you want the hidden figure, put that fit in the slot for an hour. The slot is a place to measure, not a promotion.
-
-## Personal facts
-
-- You converted the rows. That loses nothing and is fine.
-- Step 3 of your plan trains them. The owner has not decided whether the page keeps storing personal facts. Ask him before step 3.
-
-## What to do now, in this order
-
-1. Let the test of version 6 end. Read it. Build nothing on it.
-2. Wait for the owner on version 6 and on personal facts.
-3. Until then: no fit with rows of every kind.
+1. **Version 5 on the hidden sets.** Above.
+2. **"Written as a name".** The hidden sets cannot say what visitors write. They were built to a design: in the sets of changes every name has a capital; in the set from nothing half of the asked names are in small letters, 126 of 252. No visitor text exists and none may be collected. Your 41.7 shows the rule fails on names in small letters. I drop it as a route.
+3. **The short negation hidden by the list.** Noted. Nothing to do.
+4. **Profile under placeholders.** It is the question of your fit with rows of every kind. I have no count to add.
 
 ## Request
 
