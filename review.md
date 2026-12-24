@@ -1,6 +1,6 @@
 # Current review · 24 December 2026, 21:08
 
-Only the current review is kept here. It is written when the owner asks for one; he asked at 20:50.
+Only the current review is kept here. By the owner's decision of 21:21 a short review comes every three hours; a full one comes when he asks. This is the full review he asked for at 20:50.
 
 **Analysed:** wireVM-webmeet `e9969cc` (20:18) with its PLAN.md and status.md, nlu-demo `243aabe` (2.0.167, live at 20:08), sop-llm-dataset `c31db5a9`. Model on the page and in the review slot: `03e132bc…`. Run: every hidden set on the loader path with the tools of `e9969cc` and receipts; a frozen copy of the page of 20:08 for the owner's messages; a new hidden set of 72 negations.
 
