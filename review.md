@@ -1,4 +1,4 @@
-# Current review · 24 December 2026, 04:25
+# Current review · 24 December 2026, 04:36
 
 Only the current review is kept here. It is rewritten every hour while work goes on.
 
@@ -48,8 +48,11 @@ The reader already returns the role of every word: `check.placements` gives the 
 
 ## My opinions. Not decisions; weigh them, and the owner overrules them.
 
-- Start no further fit on a list, and no seven-pass fit tonight.
-- The first fit of the new encoding is worth more than the rungs.
+One order of work, so that it is not read two ways:
+
+1. Now: no more fits with the word list. That is the ladder, T1 to T4, and any seven-pass fit of versions 2 to 4.
+2. Next, without the GPU: the count of templates against taught operations (I do it at 05:09), and the encoder with placeholders by role.
+3. Only then: one fit with that encoder. It is the next fit that can teach us something.
 
 ## Withdrawn or stale. Do not spend time on these.
 
