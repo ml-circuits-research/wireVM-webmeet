@@ -28,6 +28,9 @@ test('a node named in an order and not acted on is left; one that changed or was
   const linked=sentence([clause('c','imperative','Link',ref('complement','a')),nominal('a','Parser'),
     wire('r','syntax.relation',str('marker','to'),ref('from','a'),ref('to','b')),nominal('b','Lab')],['Link','c'],['Parser','a'],['to','r'],['Lab','b'])
   assert.deepEqual(untouchedNodes(scene,after,[],[linked]),[])
+  // A label written on that arrow counts for both ends too.
+  const [labelled]=[{...after,objects:after.objects.map(o=>o.kind==='edge'?{...o,label:'hot'}:o)}]
+  assert.deepEqual(untouchedNodes(after,labelled,[],[linked]),[])
   assert.deepEqual(labels(untouchedNodes(scene,scene,[],[linked])),['Parser','Lab'])
 })
 test('talk, a landmark, a bare label and a piece of a longer label do not count',()=>{

@@ -59,8 +59,10 @@ export function intent(board,gesture){
   }
   const parts=[]
   if(!link&&(f.x!=null||f.y!=null)&&!(gesture.grip&&f.width!=null)){
-    const movement=offsets((f.x??o.x)-o.x,(f.y??o.y)-o.y)
-    if(movement)parts.push(L.move+name+' '+movement)
+    // A sentence for each direction, each with the name: a message is cut into parts at its clauses, and
+    // "and 40 pixels down" alone names no node.
+    const dx=(f.x??o.x)-o.x,dy=(f.y??o.y)-o.y
+    for(const movement of [offsets(dx,0),offsets(0,dy)])if(movement)parts.push(L.move+name+' '+movement)
   }
   if(f.width!=null)parts.push(reshape(name,f,o,gesture.grip))
   if(f.shape)parts.push(L.turn+name+L.into+article(f.shape==='rounded'?L.roundedBox:f.shape))

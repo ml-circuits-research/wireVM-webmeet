@@ -37,8 +37,17 @@ export function untouchedNodes(before,after,calls,reading,receipts=[]){
   const edges=scene=>new Map(scene.objects.filter(o=>o.kind==='edge').map(e=>[e.start+'>'+e.end,e]))
   const was=edges(before),is=edges(after)
   for(const [key,e] of [...was,...is])if(was.has(key)!==is.has(key)){acted.add(e.start);acted.add(e.end)}
+  // An arrow that stays and is changed, a label written on it, counts for both its ends too.
+  const arrows=new Map(before.objects.filter(o=>o.kind==='edge').map(e=>[e.id,e]))
+  for(const [id,e] of arrows){
+    const n=now.get(id)
+    if(n&&['label','colour','style','startcap','endcap','routing','start','end'].some(k=>n[k]!==e[k])){acted.add(e.start);acted.add(e.end)}
+  }
   // What a call other than a lookup took as an argument.
-  for(const call of calls)if(!lookups.has(call.type))for(const value of Object.values(call.args??{}))if(ids.has(value))acted.add(value)
+  for(const call of calls)if(!lookups.has(call.type))for(const value of Object.values(call.args??{})){
+    if(ids.has(value))acted.add(value)
+    if(arrows.has(value)){acted.add(arrows.get(value).start);acted.add(arrows.get(value).end)}
+  }
   // The words that the lookups of the message searched for, where they are longer than a label inside them.
   const landmark=new Set(),queries=receipts.filter(r=>r.resolution?.rule==='lookup')
     .flatMap(r=>[r.resolution.hint?.query,r.resolution.resolved?.query]).filter(Boolean).map(String)

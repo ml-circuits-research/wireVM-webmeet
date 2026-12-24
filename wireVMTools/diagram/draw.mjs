@@ -170,6 +170,8 @@ export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same,scope,regist
           matches=[known.id]
           response='“'+known.label+'” is already on the drawing.'
           add('outcome',ref('by',by),ref('revision',revision),atom('status','found'),ref('object',known.id),str('basis',byId?'id':'existing node'))
+          // Where the id stands in the message tells an arrow which end it is: "Connect n3 to n1".
+          if(byId)scope?.references.push({id:known.id,query:a.name})
           if(scope?.selected&&scope.notes[traceOffset])scope.notes[traceOffset].selected=scope.selected
           return {scene,focus,pending,revision,matches,history,response,svg}
         }

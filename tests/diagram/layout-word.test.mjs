@@ -25,6 +25,14 @@ test('a word of the book gives its layout, alone or among the words of its nomin
   // The value of the editor itself stays.
   assert.equal(axis('grid','grid'),'grid')
 })
+test('a hint beside the layout word is put right from the request, where it names exactly one layout',()=>{
+  // "Arrange everything as a heart", the policy pointing at "Arrange".
+  assert.equal(axis('Arrange','Arrange','everything','as','a','heart'),'heart')
+  // Two layouts in the request and none in the hint: the hint stays.
+  const rows=[wire('e','syntax.nominal',str('head','everything')),wire('n','syntax.nominal',str('dependent','a'),str('head','ring')),wire('m','syntax.nominal',str('dependent','a'),str('head','grid'))]
+  rows.sourceOrder=[['everything','e'],['a','n'],['ring','n'],['or','n'],['a','m'],['grid','m']].map(([value,k],i)=>({value,first:i,last:i,wires:[k]}))
+  assert.equal(parameters(c,scene,'layout',{members:['obj1','obj2'],axis:'everything'},requestScope([rows])).axis,'everything')
+})
 test('of two layout words in a hint, the one that ends a nominal of the message is the layout',()=>{
   // "Line up the nodes in a column": "Line" is a verb here, "column" the head of its nominal.
   const two=(hint,rows,order)=>{rows.sourceOrder=order.map(([value,k],i)=>({value,first:i,last:i,wires:[k]}));return parameters(c,scene,'layout',{members:['obj1','obj2'],axis:hint},requestScope([rows])).axis}

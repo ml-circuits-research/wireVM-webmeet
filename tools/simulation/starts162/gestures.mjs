@@ -31,7 +31,11 @@ for(let k=0;k<260;k++){
   const size=()=>pick([1,2,5,8,12,20,35,40,60,75,90,120,150,180,240,300,420])+r(7)
   const dx=r(5)?(r(2)?1:-1)*size():0,dy=!dx||r(2)?(r(2)?1:-1)*size():0
   const ops=[...(dx?[['move',name,dx>0?'right':'left',Math.abs(dx)]]:[]),...(dy?[['move',name,dy>0?'down':'up',Math.abs(dy)]]:[])]
-  add('gesture-move',b,intent(shown(b),{kind:'properties',target:'n'+at,fields:{x:dx,y:dy}}),ops)
+  // The page writes a sentence for each direction; each is a part of the message with its own operation.
+  const text=intent(shown(b),{kind:'properties',target:'n'+at,fields:{x:dx,y:dy}}),cut=text.indexOf('. ')+2
+  if(ops.length===2&&cut>1)lines.push({id:'g'+String(lines.length+1).padStart(4,'0'),kind:'gesture-move',writer:'page',board:b,
+    turns:[[{text:text.slice(0,cut),do:[ops[0]]},{text:text.slice(cut),do:[ops[1]]}]]})
+  else add('gesture-move',b,text,ops)
 }
 // A tap on a node.
 for(let k=0;k<40;k++){

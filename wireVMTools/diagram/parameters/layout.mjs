@@ -19,9 +19,19 @@ export function layoutParameters(c,a,context){
     const heads=context.parts.filter(p=>!p.literal&&!p.symbol&&words.includes(p.key)&&p.roles.includes('head')).map(p=>p.key)
     if(layouts(heads).length===1)named=layouts(heads)
   }
+  // No layout word in the hint: the policy pointed beside it, "Arrange" in "Arrange everything as a heart".
+  // The request then names the layout itself, where it holds the word of exactly one.
+  let reason='the word of a layout in the book'
+  if(!named.length){
+    const said=context.parts.filter(p=>!p.literal&&!p.symbol)
+    const keys=said.map(p=>p.key),pairs=keys.slice(0,-1).map((k,i)=>k+' '+keys[i+1]),triples=keys.slice(0,-2).map((k,i)=>k+' '+keys[i+1]+' '+keys[i+2])
+    const heads=layouts(said.filter(p=>p.roles.includes('head')).map(p=>p.key)),all=layouts([...keys,...pairs,...triples])
+    named=all.length===1?all:heads.length===1?heads:[]
+    reason='the layout that the request names'
+  }
   // No word of the book, or still two layouts: the editor answers the hint as it stands.
   if(named.length!==1)return
-  const chosen=context.parts.filter(p=>!p.literal&&words.includes(p.key)&&book.layoutWord[p.key]===named[0])
+  const chosen=context.parts.filter(p=>!p.literal&&book.layoutWord[p.key]===named[0])
   const scope={parts:context.parts,subject:[],segment:null,guessed:false}
-  return note('layout',a,scope,named[0]===a.axis?'both':'rule',{axis:named[0]},chosen,'the word of a layout in the book')
+  return note('layout',a,scope,named[0]===a.axis?'both':'rule',{axis:named[0]},chosen,reason)
 }
