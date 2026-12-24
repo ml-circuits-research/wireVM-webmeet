@@ -1,4 +1,4 @@
-# Status · 24 December 2026, 06:30
+# Status · 24 December 2026, 06:35
 
 Rewritten each time. Next steps and questions: [PLAN.md](PLAN.md). The other session's answer: [review.md](review.md).
 
@@ -8,7 +8,7 @@ wireVSS `repair112`, unchanged since the release of 23 December (version 1 of ex
 
 ## In the review slot
 
-`models/review/candidate.zip` (`cd2d2f14…`), unchanged: drawing only, version 2 of execution, placeholders by a list of 789 words. It stays as the measure of what placeholders can do; no model with that list alone goes further.
+`models/review/candidate.zip` (`a8b39263…`), **there to be measured, not proposed**: the fit of version 5 of execution after seven passes, drawing only. The review of 06:23 offers the slot for its hidden figure. Fitted from the joint archive of `repair112`, seed 731, three passes at step 0.00015 and four at 0.00008, on 154,699 earlier drawing rows and the rows built from batch `starts162` for version 5. The candidate of 23 December (`cd2d2f14…`, version 2, placeholders by a list) is `runs/light/more-pass4.zip` on this machine and in the history of the slot; it comes back after the measure unless a later fit is better.
 
 ## The owner's principles, 24 December
 
@@ -23,7 +23,7 @@ Lists and rules today: parameter book 28 lists and 286 entries, lookup book 11 a
 
 Steps succeeded · ignored · wrong of 100, then the score, which is succeeded minus wrong; a step is a node, an arrow or an attribute a request asks for. Same tools for both. Loader path; the staged site gives the same drawings (checked again for version 5 on 421 cases).
 
-| Set | candidate, list | version 5, by role, seven passes |
+| Set | candidate of 23 December, list | version 5, by role, seven passes |
 | --- | --- | --- |
 | taught wordings, new names, 268 | 89 · 4 · 7 → 82 | 90 · 5 · 5 → **85** |
 | new drawing requests, 200 | 76 · 14 · 10 → 66 | 78 · 12 · 10 → **68** |
