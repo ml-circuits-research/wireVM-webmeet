@@ -27,9 +27,18 @@ Scara de comparații, pe rând pe placa video, trei treceri fiecare (vreo 33 de 
 | T3 | versiunea 3 și rânduri de toate felurile, fiecare în conversația lui (făcută) | T2 | cunoștințele și profilul, și ce costă la desen |
 | T4 | versiunea 2 și etichetele de pe desen mereu nume | T1 | ideea aruncată odată cu lista de 9.230, niciodată încercată singură |
 
-Apoi combinația treptelor care câștigă se duce la șapte treceri și se măsoară pe toate testele vechi și pe pagina construită. „Word dropout” rămâne ultimul, după regulile pentru întinderea numelui.
+Rezultatele treptelor sunt în status.md. Până acum nicio treaptă nu e în față dincolo de împrăștiere.
 
-Fără antrenare, între trepte: regula de mărime; întinderea numelui (un nume care înghite un verb sau alt nume); grafuri de cinci noduri sau mai multe.
+**Ce am aflat despre modelul pentru pagină.** T3 răspunde la întrebările simple de cunoștințe mai bine decât modelul din pagină (215 față de 209 din 215), dar pierde faptele personale („My swan lives in Rome”, apoi „Where does my swan live?”): 31 față de 108 din 124. Rândurile care învață asta sunt printre cele 29.586 de rânduri ale modelului din pagină care nu sunt încă în formatul „un rând pe cerere” (21 de pachete, lista e în README-ul lotului `repair112`). Până nu le convertesc, niciun model din rețeta nouă nu poate ajunge în pagină. E următorul lucru mare; nu îl pot termina în noaptea asta.
+
+**În noaptea asta**, în ordine:
+
+1. T1 și T4 se termină; aleg treptele care se văd dincolo de împrăștiere.
+2. Regulile gata (mărime, întinderea numelui) intră în unelte când nu mai rulează împachetări; toate treptele se măsoară din nou cu ele.
+3. Combinația aleasă, numai pentru desen, se duce la șapte treceri și se măsoară pe testele vechi și pe pagina construită. Înlocuiește candidatul numai dacă îl întrece.
+4. Rămân simbolice: un nume care înghite alt nume printr-un cuvânt de legătură („Gamma to Delta”), bucăți de nume cu „and” („Lost and Found”), săgețile necerute care nu sunt de felul subiect și listă.
+
+Mâine, cu acordul tău: conversia celor 29.586 de rânduri, apoi antrenarea cu toate felurile, antrenarea de profil, tabelul sigilat.
 
 ## Ce vreau verificat în review
 
