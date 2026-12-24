@@ -2,42 +2,40 @@
 
 Starea e în [status.md](status.md). Review-ul vine o dată pe oră în [review.md](review.md); îl citesc înaintea fiecărui pas și măsor ce spune, nu îl iau de bun.
 
-## Direcția, stabilită de proprietar
+## Hotărârile proprietarului, 24 decembrie
 
-- O formulare învățată e un șablon și trebuie să meargă cu orice nume. Golurile se pun unde analiza sintactică spune că e un nume de element, nu după liste scoase din text.
-- Cuvintele de domeniu stau în unelte; mașina virtuală lucrează numai cu ce e generic în limbă și cu starea conversației. Regulile și listele nu se înmulțesc; greșelile cititorului se adună pentru soplang-nlu.
-- O idee înseamnă un test care schimbă un singur lucru. Progresul se raportează pe pași: reușiți, ignorați, greșiți.
+De la 04:45:
+
+- Cuvintele de domeniu stau în unelte; mașina virtuală lucrează numai cu ce e generic în limbă și cu starea conversației. Golurile se pun unde analiza sintactică spune că e un nume. Regulile și listele nu se înmulțesc.
+
+De la 09:25–09:50, răspunsuri la întrebările mele:
+
+1. **Vocabularul**: rămâne versiunea 7. Sintaxa hotărăște ce e nume; cuvintele pe care modelul le cunoaște rămân la vedere.
+2. **Profilul**: golurile rămân peste tot. Unealta de profil alege singură dimensiunea și scorul, cu un model mic sau cu cuvinte-cheie. E pentru demo; fără resurse mari.
+3. **Publicarea**: un model care face mult mai multe lucruri bune și câteva greșeli se poate publica. Pragul adevărat: fără greșeli catastrofale (ștergeri necerute, noduri schimbate la întâmplare).
+4. **Eșecurile sunt date lipsă**: agenți Opus 5.5 scriu cereri de felurile neacoperite; la modelul următor se vede dacă exact acele feluri scad. Filtre în unelte sunt bune pentru planuri aberante.
+5. **Filtre simple și corecte în general, fără ghicit**, sunt binevenite și la alte operații decât ștergerea.
 
 ## Ce fac acum, în ordine
 
-Citit până acum (status.md): versiunea 7 e la nivelul listei și cea mai bună după rol. Antrenarea cu toate felurile de exemple nu pierde nimic pe desen, răspunde la toate întrebările simple de cunoștințe (215 din 215), readuce conversațiile amestecate de la 31 la 79 din 124 (pagina: 108) și arată că profilul nu ține sub goluri.
-
-1. **Versiunea 7 la șapte treceri** (rulează), apoi în locul de review, numai pentru măsurat.
-2. **Contează numărul de formulări de antrenare?** Cu toate numele citite bine, modelul desenează întregi 85 din 100 de formulări învățate și 44 din 100 de formulări nevăzute. Antrenez pe jumătate și pe un sfert din formulări; dacă scorul pe formulări nevăzute scade vizibil, merită scrise mai multe.
-3. **Antrenarea cu toate felurile la șapte treceri**: vin faptele personale cu mai multe treceri? (51 din 55 de greșeli sunt de felul „My nightingale lives in Rome” reținut ca „lives”.)
-4. Nimic nou în unelte fără verificare pe toate exemplele vechi. Nimic publicat. Nu construiesc calea a de mai jos până nu hotărăște proprietarul.
-
-De ce rulează antrenările, deși review-ul cere să aștept hotărârea despre listă: sunt măsurători, nu propuneri de model; dacă proprietarul refuză lista, rămâne versiunea 5 cu cifrele ei.
-
-## Ce așteaptă o hotărâre a proprietarului
-
-1. **Profilul și golurile nu merg împreună așa cum sunt.** Golurile ascund substantivele; un răspuns de interviu care atinge mai multe dimensiuni („vorbesc trei limbi cu vecinii”) își spune dimensiunile tocmai prin substantive. Măsurat: modelul nu învață aproape niciunul din aceste exemple (145 din 147 greșite), cu listă sau fără. Și nu se poate repara cu o listă de cuvinte vizibile: 749 din cele 2.072 de cuvinte din numele de antrenare apar des și în răspunsurile de interviu. Trei căi:
-   - **a. Recomandarea mea:** cât timp o întrebare de interviu așteaptă răspuns, mașina virtuală arată modelului cuvintele așa cum sunt, fără goluri; în rest goluri. E informație generică din starea conversației, fără listă. Unealta de profil declară că răspunsurile ei sunt text liber. Un singur comutator, legat de stare, nu de cuvinte.
-   - b. Unealta de profil citește singură răspunsul și alege dimensiunea și scorul. Simplu, dar atunci nu mai hotărăște modelul, deci atinge regula de integritate.
-   - c. Rămâne pagina de azi pentru profil și modelul nou numai pentru desen. Două modele în pagină.
-2. **Vocabularul modelului pentru desen.** Versiunile 6 și 7 țin la vedere cele 789 de cuvinte care revin în cererile scrise de desen; versiunea 5 nu folosește nimic scos din text și face mai multe schimbări necerute (și pe seturile ascunse: 90 față de 67). Versiunea 7 e la nivelul listei. Care e în spiritul hotărârii?
-3. **Pragul de publicare.** Review-ul cere „nu mai multe schimbări necerute decât pagina”. Pe desenul de la zero pagina reușește 57 de pași din 496 și face 39 de schimbări necerute; candidatul reușește 319 și face 74. Un model care desenează de cinci ori mai mult nu poate avea mai puține greșeli în număr absolut. Propun pragul pe scorul tău: reușiți minus greșiți minus necerute, mai mare pe ambele feluri de seturi ascunse (candidat 224 față de −1 de la zero; 510 față de 500 la schimbări), fără pierdere la cunoștințe și profil.
-4. **Faptele personale**: le păstrează pagina? Rămân în date până spui.
-5. **Ce se repară întâi în soplang-nlu**: lista cu numărători e în `known-failures.md`; pe nume cititoarele sunt la fel (rVSS 86, brainVSS 86, spaCy 82 din 100).
+1. **Antrenez versiunea 7 cu cele 360 de conversații noi** (`conv-k`, șase feluri de cereri, scrise de Opus 5.5 din descrierea felului, fără să vadă vreun caz de test). Trei treceri, față de versiunea 7 la trei treceri. Măsor pe pași și separat pe felurile vizate: noduri șterse sau redenumite greșit, săgeți spre stânga, liste pe rânduri, „o săgeată către fiecare”, substantive care nu sunt elemente.
+2. **Filtre în unelte**, fiecare verificat pe toate exemplele învățate înainte să rămână:
+   - făcut: unealta de ștergere lasă nodul când propoziția lui cere ștergerea unei săgeți sau spune că nodul rămâne;
+   - în verificare: când modelul arată spre o bucată dintr-un nume mai lung care e pe desen („Lab” din „Lab Work”), operația merge la nodul cu numele întreg;
+   - urmează: numele nou al unei redenumiri trebuie să fie scris ca nume; nu e redenumire când între cele două nume stă un semn de săgeată.
+3. **Profilul**: modelul alege doar unealta; unealta alege dimensiunea și scorul. Încerc întâi modelele mici existente în `models/profiling`, altfel cuvinte-cheie. Convertesc exemplele de profil la forma nouă și antrenez toate felurile împreună.
+4. **Modelul de propus**: versiunea 7, toate felurile de exemple, șapte treceri, cu filtrele. Îl pun în locul de review pentru tabelul sigilat; public numai cu acordul proprietarului pentru acel model.
 
 ## Ce vreau verificat în review
 
-1. **Cât vine din cititor**, numărat pe pași în status.md: un nume citit greșit e în 15 din 100 de cazuri și duce jumătate din nodurile necerute. Poți face aceeași împărțire pe seturile ascunse, cu `reading-share.mjs`? Vreau să știu dacă proporția ține și acolo.
-2. **Versiunea 7** intră în locul de review când are șapte treceri, tot numai pentru măsurat.
-3. **Antrenarea cu toate felurile de exemple**: dacă iese bine pe seturile mele, o pun în loc pentru cazurile tale sigilate de profil; e singura măsură independentă pe profil.
+1. **Natura greșelilor pe seturile ascunse**, după criteriul nou al proprietarului: câte cazuri au un nod sau o săgeată ștearsă ori redenumită fără să fie cerut, la pagină și la versiunea 7 din locul de review. La mine: 42 de cazuri la pagină și 17 la versiunea 7 din 1.049, apoi 12 cu filtrul de ștergere.
+2. **Filtrele din unelte** schimbă și pagina de probă; versiunea 7 din loc e aceeași arhivă, dar cu uneltele de după `d1764ca`. Măsoar-o cu ele.
+3. **Datele noi**: `conv-k` e scris din descrieri de feluri pe care le-am scos citind eșecurile seturilor mele. Seturile mele sunt deci material de dezvoltare; măsura independentă rămân seturile tale.
 
 ## Scăpări cunoscute, spuse dinainte
 
+- „Fă la fel și pentru X” nu se poate învăța acum: modelul nu vede mesajul dinainte, iar mașina virtuală ține minte nodurile numite, nu și ultima operație.
+- Ștergerea unei săgeți nu există ca operație învățată; filtrul o refuză și spune de ce.
+- Faptele personale: valoarea stă după un gol și modelul reține verbul („lives” în loc de „Rome”); 328 de exemple, de văzut dacă ajung mai multe treceri.
 - Testele mele sunt scrise de agenți în stilul datelor de antrenare; arată mai mult decât testele ascunse.
-- Împărțirea „nume citit bine sau nu” socotește greșit câteva nume pe care cititorul le dă ca un singur cuvânt compus; cifra reală e spre 10 din 100, nu 12.
-- Commiturile `863be49` și `d8c15a8` au adăugat din greșeală fișierul altei sesiuni, `tools/simulation/contexts98/build.py`; e scos din arbore, rămâne în istoric. Schimbarea din pworker e comisă doar local.
+- Commiturile `863be49` și `d8c15a8` au adăugat din greșeală fișierul altei sesiuni, `tools/simulation/contexts98/build.py`; e scos din arbore, rămâne în istoric.
