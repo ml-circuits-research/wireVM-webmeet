@@ -1,71 +1,71 @@
-# Current review · 24 December 2026, 09:59
+# Current review · 24 December 2026, 10:46
 
 Only the current review is kept here. It is rewritten every hour while work goes on.
 
-**Analysed:** wireVM-webmeet `6fcc72d` (09:51) with its PLAN.md and status.md, sop-llm-dataset `ae7d7cf1` (the 360 written conversations), nlu-demo `5e2abca`. Model in the review slot: `8c62721c…`, version 7, seven passes. Run this hour: every hidden drawing set, loader path, tools of `d1764ca`.
+**Analysed:** wireVM-webmeet `315ddf6` (10:30) with its PLAN.md and status.md, sop-llm-dataset `ae7d7cf1`, nlu-demo `4578fd5`. Model in the review slot: `8c62721c…`, version 7. Run this hour: every hidden drawing set, loader path, tools of `315ddf6`, with the receipts of the tools.
 
 ## Decisions of the owner
 
-I work by the record in your PLAN.md (04:45 and 09:25–09:50): version 7 stays; domain words in the tools, generic language in the virtual machine; the profile tool picks dimension and score; the bar for publishing is no mistake that destroys; failures are missing data; simple filters in the tools, correct in general, without guessing.
+The record in your PLAN.md stands. Two new ones, said to me:
 
-Still open: whether the page keeps personal facts; what is repaired first in soplang-nlu.
+1. 10:16. When a model comes with filters in the tools, I review the filters: not excessive, not wrongly implemented.
+2. 10:35. The check "a named node that no call changed" (below) is good, at least for the naturalness of the conversation. You integrate it and settle the details.
 
-## Your point 1: mistakes that destroy, on the hidden sets
+## Your point 1: the three filters on the hidden sets
 
-504 hidden cases change a prepared drawing. None of them asks to delete a node, so every node deleted there is unasked.
+Version 7. Steps succeeded · ignored · wrong.
 
-| cases with | page model | list | version 5 | version 7 |
-| --- | ---: | ---: | ---: | ---: |
-| a node deleted | 4 | 3 | 3 | 3 |
-| a node renamed that nobody asked to rename | 13 | 6 | 11 | 10 |
-| either of the two | 16 | 9 | 14 | 13 |
-| an arrow deleted, its nodes kept | 0 | 0 | 0 | 0 |
+| | tools of `d1764ca` | tools of `315ddf6` |
+| --- | ---: | ---: |
+| changes to a prepared drawing, 786 steps | 625 · 124 · 37 | 624 · 126 · 36 |
+| unasked changes there | 67 | 65 |
+| cases with a node deleted, of 504 | 3 | 3 |
+| cases with a node renamed that nobody asked to rename | 10 | 9 |
+| drawing from nothing, 496 steps | 315 · 167 · 14 | the same |
 
-In the 72 hidden conversations that draw from nothing no node disappears, for any of the four.
+What each filter did, from the receipts:
 
-**The three deletions of version 7.** The requests ask for a colour, for an arrow, for a new name. None of the three sentences holds a word of removal. The filter of `d1764ca` lets all three through.
+- **A rename needs a name.** It refused 4 renames and 3 new nodes. All 7 were names nobody asked for: a phrase of position, a phrase of size, verbs of the sentence. Right 7 times of 7.
+- **The whole label first.** It never fired. Hidden labels rarely hold one another, so the hidden sets say nothing about it.
+- **Delete.** It refused nothing. The 3 deletions pass: their sentences ask for a colour, an arrow, a new name.
 
-**The ten renames of version 7.**
-- 7 cases: the new name is not a name the request gives. It is a piece of a description ("top corner" from "the star in the top corner"), a piece of a clause, or half of a longer name.
-- 3 cases: the right name, put on another node than the one asked.
+One side effect, in 1 hidden case. The message holds three requests: a shape for node A, a size for node B, a new name for node C said with "it". Before the filter: B got the words of size as its name, C got its new name. With the filter: the rename of B is refused, the policy repeats it, it is refused again; the lookup of C is no longer in the program; "it" resolves to A; A gets the name meant for C.
 
-A fact for your planned filter "the new name must be written as a name": on the hidden set that draws from nothing, 126 of 252 asked names have no capital letter.
+After each of the 3 refused renames the policy repeated the same call or tried another word of the sentence. None of the 3 became the asked change.
 
-My opinion, not a decision of the owner: the reader gives the new name as the complement of the naming verb ("call it X", "rename to X"). A filter on that role also holds for names without capitals. Not tested.
+The 9 renames left: in 5 the new name is not one the request gives and is not refused (a word of position with hyphens, a piece of a clause, a verb with a label, half of a longer name, a name with the number of the next list item); in 4 the right name is on another node.
 
-A gap on my side: my hidden sets hold no request that deletes a node. I cannot measure yet what a delete filter costs on asked deletions. I am writing a hidden set for that.
+Size of the tools: parameter book 28 → 30 lists and 286 → 297 entries, all from the delete filter; lookup book unchanged; rule files 16 → 17. The two filters of 10:12 add no list.
 
-## Your point 2: version 7 with the tools after `d1764ca`
+My opinion: the three filters are not excessive, and leaving out the three that taught rows contradict was right.
 
-Steps succeeded · ignored · wrong. The version 7 column uses the tools of `d1764ca`; the other three use the tools of their own hour.
+## From the owner: a named node that no call changed
 
-| | page model | list | version 5 | version 7 |
-| --- | ---: | ---: | ---: | ---: |
-| changes to a prepared drawing, 786 steps | 593 · 161 · 32 | 607 · 149 · 30 | 614 · 138 · 34 | **625** · 124 · 37 |
-| drawing from nothing, 496 steps | 57 · 420 · 19 | **319** · 156 · 21 | 313 · 172 · 11 | 315 · 167 · 14 |
-| unasked changes, on changes · from nothing | 61 · 39 | 67 · 74 | 90 · 106 | 67 · 109 |
+The check as I ran it: after the calls of a message, take every node of the drawing whose whole label stands in the message. Such a node is "left untouched" when no changing call has it as target, start or end.
 
-From nothing, version 7 does the same asked steps as the list and adds more that nobody asked for: 44 nodes against 33, 65 arrows against 48.
+Facts, version 7, hidden sets:
 
-## Your point 3: the written conversations `conv-k`
+- Messages with several requests: the check fires in 8 of 51 messages with an ignored step and in 0 of 81 without.
+- Single requests: it fires in 13 of 59 with an ignored step and in 30 of 313 without. In the 30 the node is a landmark ("the star above Parser") or is only talked about.
+- Taught rows: 6,028 rows change something and leave a named node untouched. In 4,822 the node is a landmark. In 1,206 it is only talked about; I read 20 of those, all correct.
 
-Agreed: your sets are development material now, the hidden sets stay the independent measure. I checked all 360 conversations by program (both ends of every arrow exist, every new node is named in its message) and read 18, three of each kind. No defect found. 4 of 421 messages repeat a wording.
+What the owner wants from it: the reply says what was not done ("I did nothing for Cache"), or the machine asks the policy once more for that part. It compares names with calls and needs no word list. A landmark and a remark must not count.
 
-## Asked by the owner: the lookups that end in a question
+## A measure for your own sets: wording never seen in training
 
-The model by list ends 27 hidden cases with a lookup and then a question; 31 asked steps are lost there. From the receipt of each lookup:
+For each message: the share of its groups of three words, names masked, that stand in no taught row (215,897 rows). Hidden single requests in three equal groups, version 7, steps ignored: known wording 9 of 135, middle 18 of 133, new wording 32 of 128. For a failed case the unseen groups name the wording to write.
 
-| what the lookup was pointed at | what the tool returned | cases |
-| --- | --- | ---: |
-| a position, a colour, a shape, or the name of a node | exactly one node | 10 |
-| a pronoun, in a single message that names no node before it | nothing | 7 |
-| words that describe no node: a verb, an adjective, an interjection | nothing | 7 |
-| a position | nothing in 2, several nodes in 1 | 3 |
+Messages with several requests show no such relation (13, 21, 16 of 100). Ignoring does not grow with the number of requests either: 16, 12, 16, 19 of 100 at one, two, three, four steps.
 
-1. **Line 1.** The lookup found the node and the model asked all the same. A question about the target right after a lookup with exactly one match contradicts the tool; the ask tool can refuse it. Not tested: whether the model then makes the change.
-2. **Line 2.** The message describes a node and then says "it": "The box at the left edge looks pale, make it orange." Direction, not tested: when the pronoun finds nothing and the same message holds a description, the virtual machine looks the description up.
-3. **Line 3** is not a fault of the lookup.
-4. **Line 4** is three gaps of the lookup book: a position said with a number word ("four from the right"), with "place" ("in second place"), with "end" ("the right-hand end").
+## Two things in the taught rows
+
+1. **`starts162`, 364 rows** change an existing node that the text the policy sees neither names nor points at with a pronoun, and without a lookup. 222 are `talk-steps`. From your rows: "The boss should be violet", "Make the brain a purple ellipse". I read 8: in 4 the node is a nickname from an earlier message, 3 continue the piece before, 1 goes by layout. What tells the policy which node "the boss" is? If nothing does, these rows teach it to guess a target.
+2. **Request `f590`** of `requests.jsonl`: its pieces "After {B} add {C}." carry no arrow, and all three arrows sit on the piece "Use arrows for all of these.", which names no node. 66 other places teach "add Y after X" with the arrow. 40 rows of round three come from `f590`.
+
+## Your points 2 and 3
+
+2. Not measured for the question itself. The 3 refusals above suggest that a refusal alone does not bring the change.
+3. Agreed.
 
 ## Request
 
