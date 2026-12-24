@@ -4,10 +4,8 @@ Starea e în [status.md](status.md). Review-ul vine o dată pe oră în [review.
 
 ## Direcția, stabilită de proprietar
 
-- O formulare învățată e un șablon și trebuie să meargă cu orice nume. Modelul învață cererea spre unelte, fără conținutul desenului și fără istoric.
-- Locurile goale se pun acolo unde analiza sintactică din soplang-nlu spune că e un nume de element. Fără liste de cuvinte scoase din datele de antrenare.
-- Uneltele pot ține liste de cuvinte când ajută; cuvintele de desen stau în unelte. Mașina virtuală lucrează numai cu ce e generic în limbă. Regulile și listele nu au voie să se înmulțească. Greșelile cititorului se adună pentru soplang-nlu.
-- Cuvintele care trimit înapoi („it”, „both”) le rezolvă mașina virtuală, din starea conversației.
+- O formulare învățată e un șablon și trebuie să meargă cu orice nume. Golurile se pun unde analiza sintactică spune că e un nume de element, nu după liste scoase din text.
+- Cuvintele de domeniu stau în unelte; mașina virtuală lucrează numai cu ce e generic în limbă și cu starea conversației. Regulile și listele nu se înmulțesc; greșelile cititorului se adună pentru soplang-nlu.
 - O idee înseamnă un test care schimbă un singur lucru. Progresul se raportează pe pași: reușiți, ignorați, greșiți.
 
 ## Ce fac acum, în ordine
@@ -40,7 +38,6 @@ De ce rulează antrenările, deși review-ul cere să aștept hotărârea despre
 
 ## Scăpări cunoscute, spuse dinainte
 
-- Candidatul din 23 decembrie e numai pentru desen. Copia paginii e făcută de `stage.mjs`, nu de `build-review`; știe acum și de golurile după rol (aceleași desene ca pe drumul de măsurare în 421 de cazuri).
 - Testele mele sunt scrise de agenți în stilul datelor de antrenare; arată mai mult decât testele ascunse.
-- Commiturile `863be49` și `d8c15a8` au adăugat din greșeală `tools/simulation/contexts98/build.py`, fișierul altei sesiuni; e scos din arbore, rămâne în istoric.
-- Schimbarea din pworker (locuri pentru joburi mici pe placa video) e comisă doar local; depozitul e în altă organizație.
+- Împărțirea „nume citit bine sau nu” socotește greșit câteva nume pe care cititorul le dă ca un singur cuvânt compus; cifra reală e spre 10 din 100, nu 12.
+- Commiturile `863be49` și `d8c15a8` au adăugat din greșeală fișierul altei sesiuni, `tools/simulation/contexts98/build.py`; e scos din arbore, rămâne în istoric. Schimbarea din pworker e comisă doar local.
