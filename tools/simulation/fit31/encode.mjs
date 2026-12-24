@@ -164,8 +164,9 @@ async function prepare(row) {
     assert.equal(past.focus ?? '',state.focus)
     // A recorded multi-edit reply includes the committed summaries of all
     // operations. The legacy path kept only the last return from finish().
-    // Turns recorded with their committed replies carry an id; earlier batches recorded the last reply only.
-    const result = process.env.WEBMEET_COMMITTED_HISTORY==='1'&&(past.id||!run)
+    // Turns recorded with their committed replies carry an id and the hash of their input; earlier batches
+    // recorded the last reply only.
+    const result = process.env.WEBMEET_COMMITTED_HISTORY==='1'&&(past.id&&past.expectedStart||!run)
       ? await (await import('../paths100/recorded.mjs')).recorded(active,state,past)
       : await active.remember(await execute(state,sentences(past.syntax,past.sourceOrder),past.calls,past.expectedStart))
     assert.deepEqual(past.after,result.session.scene)

@@ -1,19 +1,28 @@
-// reread.mjs EVERY FILE... : do the texts taught earlier still get the same syntax from the chat's reader?
-import {readFileSync} from 'node:fs'
+// reread.mjs IN.jsonl[.gz] OUT.jsonl
+// Rows of an earlier pipeline that carry the reading of their time without the order of its words. Each request,
+// and each earlier turn of its conversation, is read again by the reader of the page, so the row has the reading
+// and the order the encoder of today needs. The taught calls, the replies and the states are kept as they are;
+// packable.py then tells which rows still run. A row with a turn the reader rejects is set aside.
+import {readFileSync,writeFileSync} from 'node:fs'
 import {gunzipSync} from 'node:zlib'
 import {aligned,close} from '../contrasts74/reader.mjs'
-const [every,...files]=process.argv.slice(2),T={},ex=[]
-for(const file of files){
-  const text=file.endsWith('.gz')?gunzipSync(readFileSync(file)).toString():readFileSync(file,'utf8')
-  for(const [i,line] of text.trim().split('\n').entries()){
-    if(i%+every)continue
-    const row=JSON.parse(line),r=row.original??row
-    if(!r.say||!r.syntax||/-p\d+$/.test(r.id))continue
-    const t=T[file.split('/').slice(-2).join('/')]??={texts:0,same:0,unread:0}
-    t.texts++
-    try{const x=await aligned(r.say);const same=x.syntax.trim()===r.syntax.trim();t.same+=same;if(!same)ex.push([r.say.slice(0,160),r.syntax.replaceAll('\n',' ; ').slice(0,330),x.syntax.replaceAll('\n',' ; ').slice(0,330)])}
-    catch{t.unread++}
+const [source,out]=process.argv.slice(2)
+const bytes=readFileSync(source),text=(source.endsWith('.gz')?gunzipSync(bytes):bytes).toString('utf8')
+const kept=[],counts={kept:0}
+for(const line of text.trim().split('\n')){
+  const row=JSON.parse(line)
+  try{
+    for(const turn of [...(row.history??[]),row]){
+      const reading=await aligned(turn.say)
+      turn.syntax=reading.syntax
+      turn.sourceOrder=reading.sourceOrder
+    }
+    kept.push(JSON.stringify(row));counts.kept++
+  }catch(error){
+    const why=String(error.message).split('\n')[0].slice(0,60)
+    counts[why]=(counts[why]??0)+1
   }
 }
-console.table(T);for(const e of ex.filter((_,i)=>i%Math.ceil(ex.length/5)===0))console.log(e.join('\n   ')+'\n')
+writeFileSync(out,kept.length?kept.join('\n')+'\n':'')
+console.log(JSON.stringify({source:source.split('/').at(-1),...counts}))
 await close()
