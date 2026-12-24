@@ -43,6 +43,23 @@ export function withInitialQuestion(active,state,expected){
   return {...state,interview:world,interviewView:view}
 }
 
+// The interview as the earlier messages of a conversation left it: their profile calls, turn by turn, carried out
+// again on the state. A row records them, so that a row starts where the conversation stood, with the scores and
+// the questions of before, and not with an empty interview. The fits of 24 December that started every row from an
+// empty interview or from one fresh question read well and failed on the page, where the interview goes on.
+export function withInterviewLog(active,state,log){
+  if(!log?.length)return state
+  assert(!state.transcript)
+  const tools=active.interview
+  let world=state.interview??tools.initial,last=state.interview?0:-1
+  for(const [turn,calls] of log){
+    assert(Number.isInteger(turn)&&turn>last&&calls.length&&calls.every(c=>c.type.startsWith('tool.profile-')))
+    ;({world}=tools.execute(world,turn,[],calls))
+    last=turn
+  }
+  return {...state,interview:world,interviewView:tools.snapshot(world),index:2*last}
+}
+
 export function initialLength(active,state){
   if(state.transcript||!state.interview)return 0
   const [q]=state.interviewView.questions

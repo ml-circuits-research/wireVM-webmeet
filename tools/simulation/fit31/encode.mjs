@@ -157,6 +157,12 @@ async function prepare(row) {
     const {withInitialQuestion}=await import('../connections86/context.mjs')
     state=withInitialQuestion(active,state,row.initialQuestion)
   }
+  // The profile calls of the earlier messages of the conversation, where the row records them.
+  if(row.interviewLog){
+    assert(ordered&&!row.history.length)
+    const {withInterviewLog}=await import('../connections86/context.mjs')
+    state=withInterviewLog(active,state,row.interviewLog)
+  }
   // The turns before a row are replayed as they were recorded: the view, the words and the tool options of version 1.
   // The row itself is then run and encoded for its own version.
   if(run&&row.history.length)asRecorded(true)

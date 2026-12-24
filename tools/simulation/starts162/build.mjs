@@ -22,7 +22,7 @@ import referenceBook from '../../../wireVMTools/diagram/reference-book.mjs'
 import parameterBook from '../../../wireVMTools/diagram/parameters/book.mjs'
 import {positions,need,Skip} from './place.mjs'
 import {policyConfig} from '../../../models/profiling/interview/policy-config.mjs'
-import {withInitialQuestion} from '../connections86/context.mjs'
+import {withInitialQuestion,withInterviewLog} from '../connections86/context.mjs'
 import {digest,rng,shuffled} from '../backward31/core.mjs'
 
 // A request that names links can also be made on a board that already holds
@@ -451,20 +451,43 @@ async function conversation(frame,labels,key,others){
   const rows=[],id='starts162-'+frame.id+'-'+key,base={parent:'starts162-'+frame.id,writer:frame.writer??'opus',split:'train'}
   let state=start(scene),history=[]
   // From version 8 every row starts from the state that the encoder rebuilds from it: the drawing, the focus, the
-  // register of the conversation, and in one name version of three a question of the interview that the
-  // assistant has asked and nobody answered yet. On the page a question is open most of the time, and the fits
-  // before had no drawing request in that state: "make 5 nodes" then drew a node named "5" (review of 24
-  // December, 21:08). The question is another one for each message, by the id of the conversation.
-  const interviewed=run.extensions&&key%3===1
+  // register of the conversation, and the interview as the earlier messages of this conversation left it. In one
+  // name version of three the assistant has asked a question of the interview before the first message; in the
+  // others no question is open until one is asked. The profile calls of every message are kept in a log and
+  // carried out again for the rows that follow, so a row meets scores and answered questions as the page does.
+  // On the page a question is open most of the time, and the fits before had no drawing request in that state:
+  // "make 5 nodes" then drew a node named "5" (review of 24 December, 21:08).
+  const interviewed=run.extensions&&key%3===1,log=[]
+  const openingAxis=policyConfig.bank[parseInt(digest(frame.id+'/'+key).slice(0,8),16)%policyConfig.bank.length].id
   const at=(s,t)=>{
     if(!run.extensions)return [s,{}]
-    const plain={...start(s.scene),focus:s.focus??'',...(s.mentions?{mentions:s.mentions}:{}),...(s.story?{story:s.story}:{})}
+    let from={...start(s.scene),focus:s.focus??'',...(s.mentions?{mentions:s.mentions}:{}),...(s.story?{story:s.story}:{})}
+    const context={}
     bank.splice(0,bank.length,...policyConfig.bank)
-    if(!interviewed)return [plain,{}]
-    const axis=policyConfig.bank[parseInt(digest(frame.id+'/'+t).slice(0,8),16)%policyConfig.bank.length].id
-    const {prompt,syntax}=policyConfig.questions.readings.find(v=>v.id===axis)
-    bank.splice(0,bank.length,...policyConfig.bank.filter(b=>b.id===axis),...policyConfig.bank.filter(b=>b.id!==axis))
-    return [withInitialQuestion(active,plain,{axis,prompt,syntax}),{opening:'assistant',openingAxis:axis,initialQuestion:{axis,prompt,syntax}}]
+    if(interviewed){
+      const {prompt,syntax}=policyConfig.questions.readings.find(v=>v.id===openingAxis)
+      bank.splice(0,bank.length,...policyConfig.bank.filter(b=>b.id===openingAxis),...policyConfig.bank.filter(b=>b.id!==openingAxis))
+      from=withInitialQuestion(active,from,{axis:openingAxis,prompt,syntax})
+      Object.assign(context,{opening:'assistant',openingAxis,initialQuestion:{axis:openingAxis,prompt,syntax}})
+    }
+    if(log.length){
+      from=withInterviewLog(active,from,log)
+      context.interviewLog=structuredClone(log)
+    }
+    return [from,context]
+  }
+  // What a message did to the interview, for the rows after it: the question closed once, every score once, one
+  // question asked, as the page takes a message that is run in parts.
+  const logged=taught=>{
+    const calls=taught.flatMap(r=>r.calls).filter(c=>c.type.startsWith('tool.profile-')).map(({type,args})=>({type,args}))
+    const once=[],seen=new Set()
+    for(const c of calls){
+      const k=c.type==='tool.profile-infer'?c.type+c.args.axis:c.type
+      if(!seen.has(k)){seen.add(k);once.push(c)}
+    }
+    // A question is asked after everything else of the message.
+    once.sort((x,y)=>(x.type==='tool.profile-ask')-(y.type==='tool.profile-ask'))
+    if(once.length)log.push([(log.at(-1)?.[0]??0)+1,once])
   }
   for(const [t,turn] of frame.turns.entries()){
     const raw=turn.map(s=>fill(s.text)).join(''),say=raw[0].toUpperCase()===raw[0]||key%4===0?raw:raw[0].toUpperCase()+raw.slice(1)
@@ -483,6 +506,7 @@ async function conversation(frame,labels,key,others){
       if(!whole)return rows
       state=whole.state
       const {history:_,targets:__,...past}=whole.row;history.push(past)
+      logged([whole.row])
       continue
     }
     try{
@@ -518,12 +542,14 @@ async function conversation(frame,labels,key,others){
       }
       tally('message split');rows.push(...made)
       state=now;history=past
+      logged(whole?[whole.row]:made)
     }catch(e){
       if(!(e instanceof Skip))throw e
       tally('message split: '+e.message)
       if(!whole)return rows
       state=whole.state
       const {history:_,targets:__,...past}=whole.row;history.push(past)
+      logged([whole.row])
     }
   }
   return rows
