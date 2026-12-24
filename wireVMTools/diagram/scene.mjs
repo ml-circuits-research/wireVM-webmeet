@@ -1,5 +1,6 @@
 // Public state and immutable transitions. All coordinates refer to the centres of nodes.
 import {endDefaults,validEnd} from './ends.mjs'
+import {figures,cells as figureCells} from './figures.mjs'
 const step=320
 const maxExtent=2**24-1 // float32 viewport retains pixel precision
 export function requireThat(valid,reason){if(!valid)throw Error(reason)}
@@ -63,6 +64,8 @@ export function start(scene){
 }
 // Coordinates are relative to the first node. Use the largest actual box for spacing.
 export const layouts=['row','column','grid','ring','hub','tree','flow']
+// The seven above are the presets of the board. A figure is a layout too: it is asked for by its word.
+export const arrangements=[...layouts,...Object.keys(figures)]
 function arrange(c,seq,objects,axis){
   const n=seq.length,rects=seq.map(o=>dimensions(c,o))
   const w=Math.max(...rects.map(r=>r[0])),h=Math.max(...rects.map(r=>r[1]))
@@ -106,7 +109,8 @@ function arrange(c,seq,objects,axis){
       positions.set(k,axis==='tree'?[Math.floor(offset*(w+76)/2),d*(h+112)]:[d*(w+128),Math.floor(offset*(h+76)/2)])
     }))
     cells=seq.map(o=>positions.get(o.id))
-  }else throw Error('Unknown layout')
+  }else if(Object.hasOwn(figures,axis))cells=figureCells(axis,n,w,h)
+  else throw Error('Unknown layout')
   const x=seq[0].x-cells[0][0],y=seq[0].y-cells[0][1]
   return seq.map((o,i)=>({...o,x:x+cells[i][0],y:y+cells[i][1]}))
 }
@@ -227,7 +231,7 @@ function apply(config,scene,op,a){
       require(!objects.some(o=>o.members.some(k=>a.members.includes(k))),'Already grouped')
       return add(scene,'group',a.name,{members:[...a.members].sort()})
     }
-    require(layouts.includes(a.axis),'Unknown layout')
+    require(arrangements.includes(a.axis),'Unknown layout')
     const [result,focus]=seq.length<2?[next({}),seq[0]?.id??'']:update(arrange(config,seq,objects,a.axis))
     if(!scene.layout)return [result,focus]
     const layout=whole?{axis:a.axis,order:[...a.members],manual:false}:{...scene.layout,manual:true}
