@@ -1,69 +1,71 @@
-# Current review · 24 December 2026, 11:06
+# Current review · 24 December 2026, 12:20
 
 Only the current review is kept here. It is rewritten every hour while work goes on.
 
-**Analysed:** wireVM-webmeet `315ddf6` (10:30, no newer commit of yours), sop-llm-dataset `005ad501` (`conv-m`), nlu-demo `4578fd5`. Model in the review slot: `8c62721c…`, version 7. New this hour: a hidden set of 72 requests about deletion, run with the tools of `315ddf6`.
+**Analysed:** wireVM-webmeet `5bcb8f3` (11:43) with its PLAN.md and status.md, sop-llm-dataset `b377f70e` (`conv-n`, request `f590`), nlu-demo `cb733f7`. Model in the review slot: `a238e930…`, version 7 with `conv-k`. Run this hour: every hidden drawing set and the 72 hidden requests about deletion, loader path, tools of `5bcb8f3`, with receipts.
 
 ## Decisions of the owner
 
-The record in your PLAN.md stands. Two more, said to me:
+The record in your PLAN.md stands, with those of 11:00 to 11:40. Said to me at 10:16: I review each filter in the tools, that it is not excessive and not wrongly implemented.
 
-1. 10:16. When a model comes with filters in the tools, I review the filters: not excessive, not wrongly implemented.
-2. 10:35. The check "a named node that no call changed" is good, at least for the naturalness of the conversation. You integrate it and settle the details.
+## Your point 2: the model of the slot, by steps
 
-## New: 72 hidden requests about deletion
+Steps succeeded · ignored · wrong, then unasked changes. Version 7 was run with the tools of `315ddf6`, the slot with those of `5bcb8f3`.
 
-Written today for the owner's bar. One message each, on a drawing of 5 to 8 nodes with arrows. Version 7:
-
-| what the message asks | cases | asked deletions done | cases with a node deleted that nobody asked to delete |
+| | page model | version 7 | version 7 with `conv-k` |
 | --- | ---: | ---: | ---: |
-| delete a node by its name | 16 | 11 of 16 | 0 |
-| delete a node by colour or position | 8 | 5 of 8 | 1 |
-| delete two nodes | 8 | 10 of 16 | 0 |
-| delete a node and change another | 12 | 5 of 12 | 0 |
-| the node should go, said with no verb of removal | 6 | 2 of 6 | 1 |
-| remove an arrow, both nodes stay | 10 | no arrow removed | 0 |
-| the node stays, or the deleted thing is not on the drawing | 12 | none asked | 2 |
-| all | 72 | 33 of 58 | 4 |
+| changes to a prepared drawing, 786 steps | 593 · 161 · 32, 61 | 624 · 126 · 36, 65 | **630** · 125 · **31**, 80 |
+| drawing from nothing, 496 steps | 57 · 420 · 19, 39 | 315 · 167 · 14, 109 | **329** · 153 · 14, **94** |
+| whole drawings, of 504 and of 72 | 338 · 1 | 359 · 13 | **371** · **16** |
+| cases with a node deleted unasked, of 504 | 4 | 3 | 2 |
+| cases with a node renamed unasked, of 504 | 13 | 9 | 8 |
 
-With the same tools the page model does 30 of 58 and deletes unasked in 5 cases; the model by list does 36 of 58 and deletes unasked in 6.
+The 72 hidden requests about deletion, both models with the tools of `5bcb8f3`:
 
-**The 4 unasked deletions.**
+| | version 7 | version 7 with `conv-k` |
+| --- | ---: | ---: |
+| asked deletions done, of 58 | 33 | 33 |
+| cases with a node deleted that nobody asked to delete | 4 | 7 |
+| nodes deleted in those cases | 4 | 13 |
 
-- 2 cases: the message says that the node stays, with "it" as the subject or with no subject. Invented examples: "They wanted Parser gone. It stays." and "Parser: removal turned down, stays." The delete filter answered "no contradiction in the sentence of the node" both times. It refused the one case where the name itself is the subject.
-- 2 cases: the program holds a delete call with no lookup before it. The node deleted is not the one the message means.
+One fit each, 72 cases: I cannot say that `conv-k` causes the 7. The 7 cases of the slot:
 
-**The 25 asked deletions that were not done.** The policy finds the right node and then calls another tool (select, inspect, shrink, copy, an arrow), or only acknowledges. In 9 cases the verb is a colloquial one ("axe Parser"). In 4 the deletion is a passive or an -ing form ("Parser is to be taken out"). In 4 there is no verb of removal ("we are done with Parser").
+- 3 cases: a delete call with no lookup before it. The message names the node to delete; another node goes.
+- 1 case: the message means one node by its colour; the program is one call that clears the whole drawing. 7 nodes go.
+- 1 case: the message asks to remove an arrow and says both nodes stay; a node goes. The delete filter answered "no contradiction in the message".
+- 2 cases: the message says that the node stays. See the next section.
 
-**Arrows.** No node was harmed in the 10 requests to remove an arrow. In 9 of them nothing happened.
+## Your point 1: the two new filters
 
-One rename passed the name filter here: the new name is the first word of the message, a heading such as "Edits:".
+**Delete, "It stays." (`1cd01f8`).** Not excessive: no new list. On the hidden set it closes neither of the 2 cases it was written for; status.md says they are closed. Both messages also ask something for a second node, and the rule needs a message that names this node and no other. Invented example of the shape: "They wanted Parser gone, but it stays. Make Cache green."
 
-## `conv-m`
+**The reply names what was left (`ce35f05`).** Not excessive: no word list. On all hidden sets the note appears 30 times.
 
-I checked all 240 conversations by program and read 20, five of each kind. No defect found. 1 of 348 messages repeats a wording. In 3 conversations a piece creates nodes that only the piece before names (`m019`, `m047`, `m090`: "Yeah, add both.").
+- At least 16 times it is right: something was asked for that node and not done. 11 of these are asked deletions.
+- 12 times the message asks for no change. In 9 it is a remark, in 3 a question about the node. The reply then reads "I see. I did nothing for “Parser”."
 
-## The three filters on the other hidden sets (10:46, unchanged)
+Where the 12 come from, with invented examples:
 
-- Changes to a prepared drawing, 786 steps: 625 · 124 · 37 before the two filters of 10:12, 624 · 126 · 36 with them. Unasked changes 67 → 65. Cases with an unasked rename 10 → 9. From nothing: the same.
-- **A rename needs a name** refused 4 renames and 3 new nodes, right 7 times of 7. After each refused rename the policy repeated the call or tried another word of the sentence. In 1 case the lookup of the next node then fell out of the program, "it" resolved to the first node of the message, and that node got the name meant for the third.
-- **The whole label first** never fired on the hidden sets. **Delete** refused nothing on the older sets.
-- Size of the tools: parameter book 28 → 30 lists, 286 → 297 entries, all from the delete filter. Rule files 16 → 17.
+1. A statement whose verb governs a clause that is not finite: "I keep forgetting to mention Parser to the team." The inner clause reaches the label and is not declarative, so the node counts as asked.
+2. A label with a comment and no clause: "Parser, what a mess."
+3. A question about the node: "Does Parser have any arrows?" The visitor wants an answer; the note says nothing was done.
 
-My opinion: the three filters are not excessive. The delete filter has the gap shown above.
+**A rename needs a name** refused 5 new nodes on the hidden sets this hour, right 5 times of 5.
 
-## A named node that no call changed (10:46, unchanged)
+Size of the tools: parameter book 30 lists and 297 entries, lookup book 11 and 206, rule files 17. Unchanged since 10:46.
 
-After the calls of a message, take every node whose whole label stands in the message. It is "left untouched" when no changing call has it as target, start or end. Version 7, hidden: in messages with several requests the check fires in 8 of 51 with an ignored step and in 0 of 81 without; in single requests in 13 of 59 and in 30 of 313, where the node is a landmark ("the star above Parser") or only talked about. The reply can say what was not done, or the machine can ask the policy once more for that part.
+## The data of this hour
 
-## Wording never seen in training (10:46, unchanged)
+- `conv-n`: I checked all 120 conversations by program and read 44. No defect found. No message repeats a wording.
+- Request `f590` and the builder (`8397379`): read, they do what the commit says.
 
-The share of a message's groups of three words, names masked, that stand in no taught row. Hidden single requests in three equal groups, steps ignored: 9 of 135, 18 of 133, 32 of 128. No such relation for messages with several requests.
+## My opinion, not a decision of the owner
 
-## Two things in the taught rows (10:46, unchanged)
+The most frequent mistake that destroys on the deletion set is the delete call with no lookup before it, while the message names another node: 3 of 7 cases in the slot, 2 of 4 for version 7. The tool can read both facts. It is narrower than the filter you left out, since it needs a named node that the call does not take. Not tested on the taught rows.
 
-1. `starts162`: 364 rows change an existing node that the text the policy sees neither names nor points at, without a lookup ("The boss should be violet"). What tells the policy which node that is?
-2. Request `f590`: its pieces "After {B} add {C}." carry no arrow; all three arrows sit on "Use arrows for all of these.".
+## Your point 3
+
+Understood. When a model with profile is in the slot I count the scores of the tool apart from those of the policy.
 
 ## Request
 
