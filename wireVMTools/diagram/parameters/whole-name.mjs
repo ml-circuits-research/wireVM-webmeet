@@ -4,6 +4,7 @@
 import book from './book.mjs'
 import {folded,note,targetScope,words,occurrences,requestScope,objectMentions} from './scope.mjs'
 import {completeLabel} from './label.mjs'
+import lookup from '../lookup-book.mjs'
 
 const outer=new Set([...book.nameBoundary,...book.listJoin,...book.nameLead,...book.nameOrder])
 const title=p=>/^[\p{Lu}\p{N}]/u.test(p.value)
@@ -34,6 +35,28 @@ export function wholeName(c,scene,a,context){
   const edgeOf=p=>edge(p)||spoken(p)&&proper(p)
   const literal=all.some(p=>p.literal&&p.literal!=='compound'&&(' '+p.key+' ').includes(' '+folded(hint)+' '))
   const spans=literal?[]:occurrences(all,hint)
+  // A new node needs a name. Words that the sentence uses for something else are none: a lower-case verb with its
+  // subject or a small word of the grammar ("supplies", "there"), and the plural of what the drawing itself calls a node, a colour,
+  // a shape or a size ("boxes", "diamonds"). The call is refused with a statement and the rest of the request
+  // goes on. A word in quotes, a capitalised word inside a sentence and a word that follows "called" are always
+  // names, and so is the singular, as in "add a rectangle".
+  if(!a.target&&a.name!==undefined&&spans.length){
+    const kinds=p=>p.key.endsWith('s')&&(book.nodeWord.includes(p.key)||Object.hasOwn((c.lookupBook??lookup).kind,p.key)||
+      (k=>Object.hasOwn(c.ink,k)||Object.hasOwn(c.book.shape,k)||Object.hasOwn(c.book.scale,k))(p.key.slice(0,-1)))
+    const small=p=>outer.has(p.key)||book.negative.includes(p.key)||kinds(p)
+    // The reader takes a lower-case name in a list for an imperative verb: "cart, then checkout". A verb with a
+    // subject or an auxiliary is a real one: "We hired", "is delivered".
+    const stated=p=>p.links.some(l=>l.role==='subject')||
+      all.some(q=>q!==p&&q.roles.includes('auxiliary')&&q.wires.some(w=>p.wires.includes(w)))
+    // The discourse role is left out: the reader gives it to a word it cannot place, a name at a line end too.
+    const grammar=p=>p.roles.some(r=>r==='auxiliary'||r==='marker'||r==='conjunction')||
+      p.roles.includes('verb')&&stated(p)
+    const none=p=>!p.literal&&(p.value===p.key?grammar(p)||small(p):!inside(p)&&small(p))
+    const called=span=>book.nameOpen.includes(all[span[0].index-1]?.key)
+    if(spans.every(span=>span.every(none)&&!called(span)))
+      throw Object.assign(Error('“'+hint+'” is not written as a name, so no node was added for it.'),
+        {resolution:{...note('name',a,scope,'refuse',undefined,spans[0],'no word of the hint is written as a name'),overrode:false}})
+  }
   if(spans.length>1){
     // Grow while at least two mentions, and most of them, agree on the neighbouring word.
     let group=spans.map(s=>[s[0].index,s.at(-1).index]),grown=false

@@ -96,3 +96,26 @@ test('a hint that runs on past its name is cut where the reading shows the end',
   // The word for an arrow can end a name.
   assert.equal(name(read('call','it',['North','arrow']),'North arrow'),'North arrow')
 })
+
+test('a new node is refused when no word of its hint is written as a name',()=>{
+  const refused=(ctx,hint)=>assert.throws(()=>parameters(c,initial([]),'node',{name:hint},ctx),/not written as a name/)
+  // A verb, a small word of the grammar, a word the drawing uses for its own things.
+  const rows=[wire('x0','syntax.nominal',str('head','Loft')),
+    wire('x1','syntax.clause',str('form','declarative'),str('verb','supplies'),ref('subject','x0'),ref('complement','x2')),
+    wire('x2','syntax.nominal',str('head','Trapdoor'))]
+  rows.sourceOrder=[['Loft','x0'],['supplies','x1'],['Trapdoor','x2']].map(([value,id],i)=>({value,first:i,last:i,wires:[id],symbol:false}))
+  refused(requestScope([rows]),'supplies')
+  refused(read('put','it','there'),'there')
+  // A verb without a subject may be a name that the reader took for an order: "cart, then checkout".
+  const list=[wire('y0','syntax.nominal',str('head','cart')),wire('y1','syntax.clause',str('form','imperative'),str('verb','checkout'))]
+  list.sourceOrder=[['cart','y0'],['checkout','y1']].map(([value,id],i)=>({value,first:i,last:i,wires:[id],symbol:false}))
+  assert.equal(parameters(c,initial([]),'node',{name:'checkout'},requestScope([list])).name,'checkout')
+  refused(read('two','circles','and','squares'),'circles')
+  // A capitalised word inside the sentence, a quoted word and a word after "called" are names.
+  assert.equal(name(read('add','Circles','and','Clubs'),'Circles'),'Circles')
+  assert.equal(name(read('a','node','called','red'),'red'),'red')
+  assert.equal(name(read('add','mill'),'mill'),'mill')
+  // The singular of a shape names a node, as in "add a circle"; a capitalised word that opens a sentence too.
+  assert.equal(name(read('add','a','circle'),'circle'),'circle')
+  assert.equal(name(read('Chiller','next'),'Chiller'),'Chiller')
+})
