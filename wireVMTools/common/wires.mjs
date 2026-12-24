@@ -181,5 +181,5 @@ export function represent(config,state,inputs){
   if(state.some(w=>!stateSchema.scopes.document.includes(w.type)&&w.type!=='draw.history'&&!stateSchema.scopes.memory.includes(w.type)))
     throw Error('Expected only board and world observations')
   const {bins,classes,public:catalog,words}=config,base={bins,classes,public:catalog}
-  return words?numbered(words,(s,i)=>encodeCircuit(base,s,i),state,inputs,inputs,config.placeholders==='role'):encodeCircuit(base,state,inputs)
+  return words?numbered(words,(s,i)=>encodeCircuit(base,s,i),state,inputs,inputs,config.placeholders==='role',config.unknownWords===true):encodeCircuit(base,state,inputs)
 }

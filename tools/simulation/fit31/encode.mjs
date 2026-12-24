@@ -115,7 +115,7 @@ function asRecorded(on){
     Object.assign(host,structuredClone(on?recorded1:run.host))
     if(on&&process.env.WEBMEET_STATES_MISSES==='1')host.statesMisses=true
   }
-  if(on){delete cfg.words;delete cfg.placeholders}
+  if(on){delete cfg.words;delete cfg.placeholders;delete cfg.unknownWords}
   else versionEncoder(run,runtime.host,cfg)
 }
 async function prepare(row) {

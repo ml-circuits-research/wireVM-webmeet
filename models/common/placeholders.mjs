@@ -20,7 +20,9 @@ const counter=(type,key,kind)=>kind==='atom'&&(type==='channel.turn'&&key==='ind
 // content, wherever it stands. By role: words is the set of words that stay visible inside a nominal, and a word
 // is content where the reading puts it in a nominal or where it stands in a label of the drawing; a verb, a marker
 // or a modifier is never content, whatever the word.
-export function placeholders(words,byRole=false){
+// unknown, with byRole: a word outside a nominal that is not among words has no learned vector. It is written as
+// one code for a word the model does not know, which is not the code of a name.
+export function placeholders(words,byRole=false,unknown=false){
   const holds=type=>!byRole||type==='syntax.nominal'||type==='draw.node'||type==='draw.view'
   const number=new Map()
   let last=0
@@ -48,8 +50,10 @@ export function placeholders(words,byRole=false){
   }
   // By role a word of a clause, a relation or a coordination is written as it is, and elsewhere a word is replaced
   // only when it was met as the content of a name.
+  const other=w=>unknown&&!words.has(w.toLowerCase())?'U':w
   const write=(text,type='')=>byRole?
-    type.startsWith('syntax.')&&type!=='syntax.nominal'?text:text.replace(word,w=>number.has(w.toLowerCase())?'P'+number.get(w.toLowerCase()):w):
+    type.startsWith('syntax.')&&type!=='syntax.nominal'?text.replace(word,other):
+      text.replace(word,w=>number.has(w.toLowerCase())?'P'+number.get(w.toLowerCase()):type==='syntax.nominal'?w:other(w)):
     text.replace(word,w=>words.has(w.toLowerCase())?w:'P'+(number.get(w.toLowerCase())??most))
   // The same wires with the text to encode beside each literal that holds an unknown word.
   const coded=rows=>rows.map(row=>({...row,slots:row.slots.map(slot=>{
@@ -64,8 +68,8 @@ export function placeholders(words,byRole=false){
 
 // encode(state,inputs) is the structural encoder. The current request is numbered first, so a taught wording
 // has the same numbers whatever the history and the board hold.
-export function numbered(words,encode,state,inputs,current=inputs,byRole=false){
-  const names=placeholders(words,byRole)
+export function numbered(words,encode,state,inputs,current=inputs,byRole=false,unknown=false){
+  const names=placeholders(words,byRole,unknown)
   names.scan(current)
   names.scan(inputs)
   names.scan(state)

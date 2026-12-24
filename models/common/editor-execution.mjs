@@ -24,6 +24,11 @@ export function editorExecution(parameters=editorParameters){
 //      inside a nominal. Read after three passes, version 5 lost 18 whole drawings of 261 on wordings no fit
 //      trains on: common words of drawing talk, "what", "office", "output", stood in nominals as placeholders and
 //      were drawn as nodes. The reading still decides first: a verb or a marker is shown whatever the list says.
+//   7  under test: version 6 where a word outside a nominal that the model has no learned vector for is written
+//      as one code for an unknown word. After three passes version 6 won back half of what version 5 lost on
+//      wordings no fit trains on. Counted there: 12 of 100 words outside nominals have no learned vector, a verb
+//      such as "lends" or "listens", against 4 to 6 of 100 in the other sets; by role they were shown as they are,
+//      by the list they were placeholders. Here the reading says they are no name and the code says they are unknown.
 const light=Object.freeze({...editorExecution(),statesMisses:true,reuseNodes:true,
   parameterRules:Object.freeze({name:'whole',arrow:true,pairs:true,property:true,size:true,lookup:true}),
   // The virtual machine keeps a register of the conversation and resolves from it what points back at it.
@@ -52,6 +57,14 @@ export const executions=Object.freeze({
     placeholders:'role',
     words:'structure-words.json',
     wordsSha256:'6c7a79597545a25c076cab8faa6ca8610091332f8631331da97d1fc2e83644af',
+    splitter:'cutter-r3.json'
+  }),
+  7:Object.freeze({
+    host:light,
+    placeholders:'role',
+    words:'structure-words.json',
+    wordsSha256:'6c7a79597545a25c076cab8faa6ca8610091332f8631331da97d1fc2e83644af',
+    unknown:'coded',
     splitter:'cutter-r3.json'
   })
 })

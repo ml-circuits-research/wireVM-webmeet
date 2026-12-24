@@ -19,6 +19,8 @@ export function execution(version){
     words:list?new Set(JSON.parse(list).words):null,
     // By role: the placeholders come from the reading, and the words that stay visible from the books of the editor.
     byRole:entry.placeholders==='role',
+    // A word outside a nominal that the model has no vector for is written as one code.
+    codedUnknown:entry.unknown==='coded',
     wordsHash:list?createHash('sha256').update(list).digest('hex'):null,
     // The projection that splits a message into parts.
     project:entry.splitter?boundaryModel(JSON.parse(readFileSync(lineage(entry.splitter)))).project:released
@@ -36,6 +38,7 @@ export function use(version,host,config){
 export function encoder(run,host,config){
   delete config.words
   delete config.placeholders
+  delete config.unknownWords
   if(run.byRole){
     // The words the tools know, and for a version that names a list the words of that list too.
     run.visible??=new Set([...editorWords(host),...(run.words??[])])
@@ -43,5 +46,6 @@ export function encoder(run,host,config){
     run.wordsHash=createHash('sha256').update([...run.words].sort().join('\n')).digest('hex')
     config.words=run.words
     config.placeholders='role'
+    if(run.codedUnknown)config.unknownWords=true
   }else if(run.words)config.words=run.words
 }
