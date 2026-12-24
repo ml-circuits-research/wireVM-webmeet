@@ -47,7 +47,7 @@ function resolved(c,scene,op,a,context){
     const removed=rules.delete&&context.refusals?.find(n=>n.removes.includes(a.from)&&n.removes.includes(a.to))
     if(removed){
       const label=id=>scene.objects.find(o=>o.id===id)?.label
-      throw Object.assign(Error('That asks to remove an arrow between “'+label(a.from)+'” and “'+label(a.to)+'”, which I cannot do yet. No arrow was drawn.'),
+      throw Object.assign(Error('That asks to remove an arrow between “'+label(a.from)+'” and “'+label(a.to)+'”. No arrow was drawn.'),
         {resolution:{...result,decision:'refuse',overrode:false,confidence:'strong',reason:'the request removes an arrow between these nodes'}})
     }
     return a

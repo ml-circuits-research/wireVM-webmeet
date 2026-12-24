@@ -244,6 +244,16 @@ async function act(state,input,ops,row,mode){
       need(query,'no word for the arrow')
       calls.push({type:'tool.draw-find',args:{query}},{type:'tool.draw-set',args:{target:edge[0],property:'p.label',value:word(c)}})
       found.push([edge[0]]);edge[1].label=c
+    }else if(op==='unlink'){
+      // "Remove the arrow from A to B": the arrow is looked up by the words for it and its two ends, then deleted.
+      // Both nodes stay.
+      const from=ids.get(low(a)),to=ids.get(low(b))
+      const edge=[...want].find(([,e])=>e.kind==='edge'&&e.start===from&&e.end===to)
+      need(edge,'no such arrow')
+      const query=values.find(w=>said(w).split(' ').some(k=>lookupBook.kind[k]==='edge'||parameterBook.nodeWord.includes(k)&&!parameterBook.nodeNoun.includes(k)))?.id
+      need(query,'no word for the arrow')
+      calls.push({type:'tool.draw-find',args:{query}},{type:'tool.draw-delete',args:{target:edge[0]}})
+      found.push([edge[0]]);want.delete(edge[0])
     }else if(op==='series'){
       // ["series","N",1,6]: "nodes N1 to N6". One call, pointed at an end of the series; the node tool reads the
       // rest from the message and makes every node.

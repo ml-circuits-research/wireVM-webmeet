@@ -9,6 +9,7 @@
 import book from './book.mjs'
 import lookup from '../lookup-book.mjs'
 import reference from '../reference-book.mjs'
+import {shortId} from './references.mjs'
 import {note,requestScope,targetScope} from './scope.mjs'
 
 export function statedDeletion(c,scene,a,context){
@@ -68,8 +69,12 @@ export function statedDeletion(c,scene,a,context){
     const object=line.find(p=>nominal(p)&&(!before||p.index>before.index))
     const head=object&&line.filter(p=>p.wires[0]===object.wires[0]&&p.index<first.index).find(arrow)
     const tips=head&&ends([...head.wires,...(before?.wires??[])])
-    if(head&&first.wires.some(w=>tips.has(w)))
-      refuse([head],'the request removes an arrow','That asks to remove an arrow, which I cannot do yet. “'+item.label+'” stays.',nodesAt(tips))
+    if(head&&first.wires.some(w=>tips.has(w))){
+      // The arrow itself can go: the reply names it by the short id that the page shows.
+      const at=nodesAt(tips),between=scene.objects.filter(o=>o.kind==='edge'&&at.includes(o.start)&&at.includes(o.end))
+      const how=between.length===1&&shortId(between[0])?' Say “delete '+shortId(between[0])+'” to remove the arrow.':''
+      refuse([head],'the request removes an arrow','That asks to remove an arrow, not “'+item.label+'”, which stays.'+how,at)
+    }
     // A clause that says the node stays, and is not denied.
     for(const p of line){
       if(!staying(p))continue

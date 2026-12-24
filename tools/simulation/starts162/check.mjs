@@ -31,6 +31,7 @@ for(const file of process.argv.slice(2))for(const [i,line] of readFileSync(file,
       else if(op==='layout'){if(!layouts.has(a))fail(at+'unknown layout');if(on.size<2)fail(at+'a layout needs at least two nodes')}
       else if(op==='move'){need(a);if(!['left','right','up','down'].includes(b)||!Number.isInteger(c)||c<1||!said.includes(String(c)))fail(at+'a direction and a whole number of pixels that is written in the message')}
       else if(op==='select')need(a)
+      else if(op==='unlink'){need(a);need(b);if(!links.has(a+','+b))fail(at+'no arrow from '+a+' to '+b);links.delete(a+','+b)}
       else if(op==='series'){
         if(typeof a!=='string'||!a||!Number.isInteger(b)||!Number.isInteger(c)||c<=b||c-b>39)fail(at+'a stem and two whole numbers, the second larger, at most 40 nodes')
         else{if(!said.includes(a+b)||!said.includes(a+c))fail(at+'both ends must be written in the message');for(let k=b;k<=c;k++){if(on.has(a+k))fail(at+a+k+' already there');on.add(a+k)}}
