@@ -341,5 +341,20 @@ export default {
     "don't",
     "don’t",
     "neither"
+  ],
+  "unlinkWord": [
+    "unlink",
+    "disconnect",
+    "detach",
+    "uncouple",
+    "unhook"
+  ],
+  "keepWord": [
+    "stay",
+    "stays",
+    "keep",
+    "keeps",
+    "remain",
+    "remains"
   ]
 }

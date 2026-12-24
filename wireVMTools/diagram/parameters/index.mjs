@@ -7,6 +7,7 @@ import {wholeName} from './whole-name.mjs'
 import {nameParameters} from './name.mjs'
 import {propertyParameters} from './property.mjs'
 import {sizeParameters} from './size.mjs'
+import {statedDeletion} from './delete.mjs'
 import book from './book.mjs'
 import {field,folded} from './scope.mjs'
 export {requestScope} from './scope.mjs'
@@ -31,6 +32,12 @@ export function parameters(c,scene,op,a,context){
       context.notes.push(result)
       return {...a,[op==='set'?'value':'name']:result.resolved.name}
     }
+  }
+  // A deletion is refused, with a statement, where the sentence of the node contradicts it.
+  if(rules.delete&&op==='delete'){
+    const result=statedDeletion(c,scene,a,context)
+    if(result)context.notes.push(result)
+    return a
   }
   // A step word in a set value is relative to this node. Preserve explicit
   // labels, even when their spelling is also a size or a colour.

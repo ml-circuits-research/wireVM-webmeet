@@ -1,0 +1,68 @@
+// A deletion cannot be put right by drawing again. The policy selects the tool and the node; before the node goes,
+// the tool looks in the sentence that names it for a clear contradiction, and then leaves the node and says why:
+//   the request removes an arrow, not a node: "delete the arrow from Login to Admin Panel", "unlink Garage and Kitchen";
+//   the request says that the node stays: "Manager stays as is for now".
+// The words for an arrow are those the lookup book and the parameter book already hold. No list of deletion words
+// is kept: a deletion that the request words in its own way goes through.
+import book from './book.mjs'
+import lookup from '../lookup-book.mjs'
+import {note,requestScope,targetScope} from './scope.mjs'
+
+export function statedDeletion(c,scene,a,context){
+  const item=scene.objects.find(o=>o.id===a.target)
+  if(item?.kind!=='node')return
+  const all=context.completeReading?requestScope(context.completeReading).parts:context.parts
+  const scope=targetScope({...context,parts:all},scene,a.target,[])
+  if(!scope.subject.length)return
+  const kinds=(c.lookupBook??lookup).kind
+  const arrow=p=>!p.literal&&(kinds[p.key]==='edge'||book.nodeWord.includes(p.key)&&!book.nodeNoun.includes(p.key))
+  const nominal=p=>!p.symbol&&p.types.every(t=>t==='syntax.nominal')
+  const verb=p=>!p.symbol&&p.roles.includes('verb')
+  const refuse=(chosen,reason,stated)=>{
+    throw Object.assign(Error(stated),{resolution:{...note('delete',a,scope,'refuse',undefined,chosen,reason),overrode:false}})
+  }
+  // The wires a clause reaches: its own arguments, and the members of a coordination among them.
+  const reached=p=>{
+    const ids=new Set(p.links.map(l=>l.to))
+    for(const q of all)if(q.wires.some(w=>ids.has(w))&&q.types.includes('syntax.coordination'))for(const l of q.links)ids.add(l.to)
+    return ids
+  }
+  // The wires named as the ends of something: what its relations lead to, one after the other, and the members
+  // of a coordination on the way.
+  const ends=from=>{
+    const ids=new Set(from),found=new Set()
+    for(let grown=true;grown;){
+      grown=false
+      for(const q of all){
+        const to=q.links.filter(l=>l.role!=='from').map(l=>l.to)
+        const start=q.types.includes('syntax.relation')?q.links.some(l=>l.role==='from'&&ids.has(l.to)):
+          q.types.includes('syntax.coordination')&&q.wires.some(w=>ids.has(w))
+        if(start)for(const id of to)if(!ids.has(id)){ids.add(id);found.add(id);grown=true}
+      }
+    }
+    return found
+  }
+  // One mention at a time: the first word of each run of the subject.
+  const mentions=scope.subject.filter((p,i)=>!i||scope.subject[i-1].index+1!==p.index)
+  for(const first of mentions){
+    const line=all.filter(p=>p.sentence===first.sentence)
+    // The verb that governs the mention: the nearest one before it in its sentence.
+    const before=line.filter(p=>verb(p)&&p.index<first.index).at(-1)
+    if(before&&book.unlinkWord.includes(before.key))
+      refuse([before],'the verb removes a connection','That asks to remove a connection, which I cannot do yet. “'+item.label+'” stays.')
+    // What that verb acts on: the first nominal after it, or the first of the sentence when no verb comes before.
+    // It is an arrow, and the node is one of its ends: named after it through "from", "to" or "between".
+    const object=line.find(p=>nominal(p)&&(!before||p.index>before.index))
+    const head=object&&line.filter(p=>p.wires[0]===object.wires[0]&&p.index<first.index).find(arrow)
+    if(head&&first.wires.some(w=>ends([...head.wires,...(before?.wires??[])]).has(w)))
+      refuse([head],'the request removes an arrow','That asks to remove an arrow, which I cannot do yet. “'+item.label+'” stays.')
+    // A clause that says the node stays, and is not denied.
+    for(const p of line){
+      if(!verb(p)||!book.keepWord.includes(p.key))continue
+      if(line.some(q=>q.roles.includes('negation')&&q.wires.some(w=>p.wires.includes(w))))continue
+      const ids=reached(p)
+      if(first.wires.some(w=>ids.has(w)))refuse([p],'the request says the node stays','The request says that “'+item.label+'” stays, so it was not deleted.')
+    }
+  }
+  return note('delete',a,scope,'both',{target:a.target},[],'no contradiction in the sentence of the node')
+}

@@ -33,7 +33,7 @@ export function editorExecution(parameters=editorParameters){
 //      marker, or cuts them off at an apostrophe. The list holds "don't" whole while the reader gives "do" and
 //      "n't", so by the list alone a negation was a placeholder.
 const light=Object.freeze({...editorExecution(),statesMisses:true,reuseNodes:true,
-  parameterRules:Object.freeze({name:'whole',arrow:true,pairs:true,property:true,size:true,lookup:true}),
+  parameterRules:Object.freeze({name:'whole',arrow:true,pairs:true,property:true,size:true,lookup:true,delete:true}),
   // The virtual machine keeps a register of the conversation and resolves from it what points back at it.
   conversationRegister:true,
   // The policy is shown the current request and the results of its own calls. The drawing is hidden and no

@@ -114,3 +114,36 @@ test('a new node is refused when no word of its hint is written as a name',()=>{
   assert.equal(name(read('add','a','circle'),'circle'),'circle')
   assert.equal(name(read('Chiller','next'),'Chiller'),'Chiller')
 })
+test('a node is not deleted where its sentence removes an arrow or says that the node stays',()=>{
+  const d={...c,parameterRules:{...c.parameterRules,delete:true}}
+  const scene=initial([['Login','red'],['Admin Panel','red'],['Manager','red']])
+  const clause=(id,verb,...slots)=>wire(id,'syntax.clause',str('verb',verb),...slots)
+  const nominal=(id,...words)=>wire(id,'syntax.nominal',...words.map((v,j)=>str(j===words.length-1?'head':'dependent',v)))
+  function scope(rows,...order){
+    rows.sourceOrder=order.map(([value,id],i)=>({value,first:i,last:i,wires:[id]}))
+    return requestScope([rows])
+  }
+  const remove=(ctx,target)=>parameters(d,scene,'delete',{target},ctx)
+  // "Delete the arrow from Login to Admin Panel": what the verb acts on is an arrow.
+  const arrowGone=()=>scope([clause('c','Delete',ref('complement','a')),nominal('a','the','arrow'),
+    wire('r','syntax.relation',str('marker','from'),ref('from','a'),ref('to','n')),nominal('n','Login'),
+    wire('s','syntax.relation',str('marker','to'),ref('from','a'),ref('to','m')),nominal('m','Admin','Panel')],
+    ['Delete','c'],['the','a'],['arrow','a'],['from','r'],['Login','n'],['to','s'],['Admin','m'],['Panel','m'])
+  assert.throws(()=>remove(arrowGone(),'obj1'),/remove an arrow/)
+  assert.throws(()=>remove(arrowGone(),'obj2'),/remove an arrow/)
+  // "Unlink Login and Manager".
+  const unlinked=scope([clause('c','Unlink',ref('complement','k')),wire('k','syntax.coordination',str('conjunction','and'),ref('member','n'),ref('member','m')),
+    nominal('n','Login'),nominal('m','Manager')],['Unlink','c'],['Login','n'],['and','k'],['Manager','m'])
+  assert.throws(()=>remove(unlinked,'obj3'),/remove a connection/)
+  // "Manager stays as is": the node is the subject of a verb of staying. Denied, it may go.
+  const stays=(...more)=>scope([clause('c','stays',ref('subject','m'),...more),nominal('m','Manager')],['Manager','m'],['stays','c'],...more.map(()=>['not','c']))
+  assert.throws(()=>remove(stays(),'obj3'),/stays/)
+  assert.deepEqual(remove(stays(str('negation','not')),'obj3'),{target:'obj3'})
+  // A deletion worded in its own way goes through, and so does one that names an arrow after the node.
+  const plain=scope([clause('c','Scrap',ref('complement','n')),nominal('n','Login'),
+    wire('r','syntax.relation',str('marker','with'),ref('from','n'),ref('to','a')),nominal('a','its','arrows')],
+    ['Scrap','c'],['Login','n'],['with','r'],['its','a'],['arrows','a'])
+  assert.deepEqual(remove(plain,'obj1'),{target:'obj1'})
+  // Without the rule the tool does as it is told.
+  assert.deepEqual(parameters(c,scene,'delete',{target:'obj1'},arrowGone()),{target:'obj1'})
+})
