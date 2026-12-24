@@ -468,6 +468,18 @@ export default {
     "see",
     "care"
   ],
+  "negativePronoun": [
+    "nothing",
+    "none",
+    "nobody",
+    "no one",
+    "neither"
+  ],
+  "elided": [
+    "do",
+    "does",
+    "did"
+  ],
   "arrowStem": "E",
   "speakerName": "Me",
   "firstPerson": [

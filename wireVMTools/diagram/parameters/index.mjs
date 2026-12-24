@@ -17,21 +17,22 @@ import {field,folded,requestScope} from './scope.mjs'
 export {requestScope}
 
 // A node that the message puts under a negation is not changed: see negation.mjs.
-const changing=['delete','remove','set','scale','shift','at','move','stretch','dimensions','copy','place','swap']
+const changing=['delete','remove','rename','set','scale','shift','at','move','stretch','dimensions','copy','place','swap']
 function guard(c,scene,op,a,context){
-  // A label is a name too: "label it Shutters instead of Morning Special".
-  if(op==='set'&&a.property==='label')return
+  // A new name, or a label, which is a name too: only what is said to stay is kept from it. Under "not" and
+  // "instead of" the thing named is the wrong name: "label it Shutters instead of Morning Special".
+  const naming=op==='rename'||op==='set'&&a.property==='label'
   const ids=op==='arrow'?[a.from,a.to]:changing.includes(op)?[a.target,...(op==='swap'?[a.other]:[])]:[]
   if(ids.length){
     const barred=outOfReach(context,scene)
     for(const id of ids){
       const entry=barred.get(id)
-      if(!entry)continue
+      if(!entry||naming&&entry.how!=='kept'||entry.how==='end'&&op!=='arrow')continue
       const removal=op==='delete'||op==='remove'
       if(entry.how==='negated'&&!removal&&pointsBack(context,(c.lookupBook??lookupBook).focus))continue
       // An arrow is refused for an end that the message leaves out, "but not to Queue". A negated verb beside
       // an arrow is mostly a correction of its direction: "Not Knife -> Weave, the other way round".
-      if(op==='arrow'&&entry.how!=='excepted')continue
+      if(op==='arrow'&&entry.how!=='excepted'&&entry.how!=='end')continue
       throw leftAlone(scene.objects.find(o=>o.id===id)?.label??id,entry,a)
     }
   }

@@ -17,6 +17,8 @@ for folder in folders:
             r = json.loads(line)
             if r.get('turns') and isinstance(r['turns'][0], list):            # declared operations
                 for t in r['turns']: cases.append((f.name, r['id'], words(re.sub(r'\{[A-H]\}', '_', ''.join(s['text'] for s in t)))))
+            elif isinstance(r.get('board'), list):                             # a single written request
+                cases.append((f.name, r['id'], words(re.sub(r'\{[A-H]\}', '_', r['text']))))
             else:                                                             # a final drawing
                 names = sorted({*r.get('nodes', []), *r['board']['nodes']}, key=len, reverse=True)
                 for t in (r['turns'] if 'turns' in r else [r['text']]):

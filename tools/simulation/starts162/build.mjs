@@ -21,6 +21,8 @@ import lookupBook from '../../../wireVMTools/diagram/lookup-book.mjs'
 import referenceBook from '../../../wireVMTools/diagram/reference-book.mjs'
 import parameterBook from '../../../wireVMTools/diagram/parameters/book.mjs'
 import {positions,need,Skip} from './place.mjs'
+import {policyConfig} from '../../../models/profiling/interview/policy-config.mjs'
+import {withInitialQuestion} from '../connections86/context.mjs'
 import {digest,rng,shuffled} from '../backward31/core.mjs'
 
 // A request that names links can also be made on a board that already holds
@@ -44,7 +46,9 @@ const run=execution(Number(process.env.WEBMEET_EXECUTION??2)),project=run.projec
 Object.assign(runtime.host,{sourceOrder:true,nominalSpans:true},run.host)
 if(run.extensions)runtime.host.extensions=true
 Object.assign(runtime,{inputCondition:'input4',readReply})
-const active=await policy(runtime,'frozen')
+// The order of the questions of the interview is set for each row: the encoder does the same from the row.
+const bank=[...policyConfig.bank]
+const active=await policy(runtime,'frozen',bank)
 encoderOf(run,runtime.host,active.lib.config)
 if(run.extensions&&judged.length){
   const byId=new Map(frames.map(f=>[f.id,f]))
@@ -238,6 +242,11 @@ async function act(state,input,ops,row,mode){
     for(let at=enc.handles.length-2;at>=0;at--)if(allowedPointer(cfg,op,slot,enc.types,at))return enc.handles[at]
     need(false,'no result to point at')
   }
+  // ["answer",score]: the segment tells something about the teller. With a question of the interview open it is
+  // the answer to it: the question is closed, the dimension of the question is scored (1 to 5; 0 is an answer that
+  // says nothing of that dimension), and the next question is asked. With none open the interview starts.
+  const answer=ops.find(o=>o[0]==='answer')
+  ops=ops.filter(o=>o[0]!=='answer')
   let layout,moved=new Map(),focus,byTool,switched
   for(const [op,a,b,c] of ops){
     if(op==='links'){
@@ -358,7 +367,16 @@ async function act(state,input,ops,row,mode){
   // Nothing is asked: a remark is answered with an acknowledgement and the drawing stays as it is. The one node a
   // remark names becomes the node talked about in the virtual machine, without a call of the policy, so a later
   // "it" finds it. Teaching a lookup here was tried and dropped: status.md, fit 1 of 24 December.
-  if(!ops.length)calls.push(remark)
+  if(!ops.length&&!answer)calls.push(remark)
+  if(answer){
+    const open=state.interviewView?.questions.findLast(q=>q.status===null)
+    if(open){
+      const first=[{type:'tool.profile-close',args:{question:open.id,status:'status.answered'}}]
+      if(answer[1]>0)first.push({type:'tool.profile-infer',args:{axis:'axis.'+open.axis,score:'score.'+answer[1]}})
+      calls.unshift(...first)
+    }
+    calls.push({type:'tool.profile-ask',args:{action:'action.continue'}})
+  }
   // A lookup through the register is taught only when the message works on every node it gives.
   const used=new Set(calls.filter(c=>typeof c!=='function'&&c.type!=='tool.draw-find').flatMap(c=>Object.values(c.args)))
   need(found.every(set=>set===null||set==='all'||set.length<2||set.every(k=>used.has(k))),'lookup found something else')
@@ -417,6 +435,22 @@ async function conversation(frame,labels,key,others){
   for(const [a,b] of frame.board.edges)[scene]=add(scene,'edge','',{start:node(a),end:node(b)})
   const rows=[],id='starts162-'+frame.id+'-'+key,base={parent:'starts162-'+frame.id,writer:frame.writer??'opus',split:'train'}
   let state=start(scene),history=[]
+  // From version 8 every row starts from the state that the encoder rebuilds from it: the drawing, the focus, the
+  // register of the conversation, and in one name version of three a question of the interview that the
+  // assistant has asked and nobody answered yet. On the page a question is open most of the time, and the fits
+  // before had no drawing request in that state: "make 5 nodes" then drew a node named "5" (review of 24
+  // December, 21:08). The question is another one for each message, by the id of the conversation.
+  const interviewed=run.extensions&&key%3===1
+  const at=(s,t)=>{
+    if(!run.extensions)return [s,{}]
+    const plain={...start(s.scene),focus:s.focus??'',...(s.mentions?{mentions:s.mentions}:{}),...(s.story?{story:s.story}:{})}
+    bank.splice(0,bank.length,...policyConfig.bank)
+    if(!interviewed)return [plain,{}]
+    const axis=policyConfig.bank[parseInt(digest(frame.id+'/'+t).slice(0,8),16)%policyConfig.bank.length].id
+    const {prompt,syntax}=policyConfig.questions.readings.find(v=>v.id===axis)
+    bank.splice(0,bank.length,...policyConfig.bank.filter(b=>b.id===axis),...policyConfig.bank.filter(b=>b.id!==axis))
+    return [withInitialQuestion(active,plain,{axis,prompt,syntax}),{opening:'assistant',openingAxis:axis,initialQuestion:{axis,prompt,syntax}}]
+  }
   for(const [t,turn] of frame.turns.entries()){
     const raw=turn.map(s=>fill(s.text)).join(''),say=raw[0].toUpperCase()===raw[0]||key%4===0?raw:raw[0].toUpperCase()+raw.slice(1)
     // The stem of a series is written in the message as it is, "N1 to N6": it is no letter that stands for a name.
@@ -427,7 +461,7 @@ async function conversation(frame,labels,key,others){
     try{read=await aligned(say)}catch{tally('unread');return rows}
     const own={...base,say,kind:'talk-'+frame.kind}
     let whole
-    try{whole=await perform(state,read,ops,{...own,id:id+'-t'+t+'-w',history:structuredClone(history)});rows.push(whole.row);tally('message whole')}
+    try{const [from,context]=at(state,t);whole=await perform(from,read,ops,{...own,...context,id:id+'-t'+t+'-w',history:structuredClone(history)});rows.push(whole.row);tally('message whole')}
     catch(e){if(!(e instanceof Skip))throw e;tally('message whole: '+e.message)}
     const parts=project([sentences(read.syntax,read.sourceOrder)[0]]).parts
     if(parts.length<2){
@@ -459,9 +493,10 @@ async function conversation(frame,labels,key,others){
         need(goals[i].length||!asked.has(i),'part without a task')
         if(!goals[i].length)tally('remark part')
         const input={syntax:p.map(u=>u.map(serialize).join('\n')).join(' || '),sourceOrder:p.length>1?p.map(u=>u.sourceOrder):p[0].sourceOrder}
-        const same=x=>digest([request(active,now,x).enc.features])
+        const [from,context]=at(now,t)
+        const same=x=>digest([request(active,from,x).enc.features])
         assert.equal(same(sentences(input.syntax,input.sourceOrder)),same(p),'part encoding differs from the chat')
-        const r=await perform(now,input,goals[i],{...own,kind:own.kind+'-part',id:id+'-t'+t+'-p'+i,history:structuredClone(past)})
+        const r=await perform(from,input,goals[i],{...own,...context,kind:own.kind+'-part',id:id+'-t'+t+'-p'+i,history:structuredClone(past)})
         made.push(r.row)
         const {history:_,targets:__,...one}=r.row
         past.push(one);now=r.state
