@@ -13,32 +13,31 @@ Starea e în [status.md](status.md). Review-ul din [review.md](review.md) vine c
 
 ## Ce urmează, în ordine
 
-Pe pagină: **wireVSS 2.1.168** (21:31). Făcut din lista de la 20:40: bifa Auto-draw (schimbă starea direct), fără butonul de legare, timpul pe replică, exemplul cu eroare de sintaxă, legarea în alte cuvinte (12 din 20 față de 2). **Nefăcut**: profilul, comutatorul spus cu numele „auto-draw”, negațiile, layouturile.
+Pe pagină: **wireVSS 2.1.168** (21:31). Făcut din lista de la 20:40: bifa Auto-draw (schimbă starea direct), fără butonul de legare, timpul pe replică, exemplul cu eroare de sintaxă, legarea în alte cuvinte (12 din 20 față de 2). **Încă nu pe pagină**: profilul, comutatorul spus cu numele „auto-draw”, negațiile, layouturile. Scris la 22:25.
 
-### Ce a găsit review-ul de la 21:08
+### Făcut de la 21:35, în git, nepublicat
 
-- **Negații**, 72 de mesaje ascunse: desen exact în 27; lucrul exclus e făcut în 15, iar în 8 e șters chiar nodul protejat. „Toate în afară de X”: 0 din 12.
-- **Cu o întrebare a interviului deschisă**, o cerere de desen primește apeluri de profil (`profile-retract` în 3 mesaje, `profile-close` în 2), iar același mesaj desenează altfel („make 5 nodes” face un nod „5”). Seturile mele de dezvoltare rulează toate fără întrebare deschisă, deci nu vedeau asta.
-- O greșeală de tastare în „nodes” pierde cererea; grupurile spuse printr-o proprietate („odd nodes”, „the rest”) nu merg.
-- Pe seturile ascunse vechi 2.0.167 nu a stricat: schimbări 631 · 128 · 27 față de 617 · 142 · 27; ștergeri necerute 2 din 504 față de 3; layouturi 17 din 56 față de 0.
+- **Protecția la negație** (punctele 1 și 4 ale review-ului de la 21:08): unealta refuză un apel care schimbă sau șterge un nod pe care mesajul îl pune sub „nu”, „în afară de”, „în loc de”, „lasă”. Citește din sintaxa mesajului, nu din liste de nume. Verificat pe circa 26.000 de rânduri învățate: niciunul refuzat. Pe 89 de conversații scrise separat (`negation8`): lucrul exclus mai e făcut în 8 (11 cu prima formă a regulii).
+- **„Toate în afară de X”** (punctul 2): căutarea „toate nodurile” scade excepția. Modelul nu are încă rânduri pentru ea: 0 din 12 până la antrenare.
+- **Interviul cu întrebare deschisă** (proprietar 1, review 6): o treime din conversațiile de antrenare pornesc acum cu o întrebare deschisă. Cererea de desen nu atinge profilul; fraza despre vorbitor închide întrebarea, pune scorul și cere următoarea. 189 de fraze marcate de Opus 5.5.
+- **Date noi scrise de Opus 5.5**: 130 de conversații în perechi cu și fără negație, 80 de perechi „toate” cu și fără excepție, 77 de formulări pentru bifa Auto-draw.
 
-### Ordinea de lucru în noaptea asta
+### Ordinea de lucru, de acum
 
-1. **Protecție la negație, în unelte, din sintaxă** (review 1 și 4): un apel care schimbă sau șterge un nod pe care mesajul îl pune sub o negație e refuzat, cu explicație; nota „I did nothing for X” nu numește nodul exclus. Verificat pe rândurile învățate și pe un set propriu de negații, scris separat.
-2. **„Toate în afară de X”** (review 2): căutarea „all nodes” scade excepția citită din propoziție.
-3. **Întrebare deschisă a interviului** (proprietar 1, review 6): generatorul de rânduri rulează conversațiile și cu o întrebare deschisă. O cerere de desen nu atinge profilul. O frază de poveste despre vorbitor e răspuns: închide întrebarea, pune scorul (etichetat de Opus 5.5), schițează, pune întrebarea următoare. Unealta de profil nu deschide două întrebări într-un mesaj și nu închide o întrebare pusă în același mesaj. Seturile de dezvoltare se rulează și cu întrebare deschisă.
-4. **Date scrise de Opus 5.5**, în perechi cu și fără negație, pentru fiecare fel din tabelul review-ului; comutatorul în multe forme („turn auto-draw off”, „disable auto draw”); grupuri prin proprietate.
-5. **Layout**: vederea se potrivește pe desen; la aplicarea unui layout ordinea nodurilor e aleasă ca săgețile să se încrucișeze cât mai puțin. Modelul nu vede pozițiile, deci nu cere antrenare.
-6. **Antrenare și măsurare**, cu toate suitele vechi, inclusiv cele de profil, pe care nu le-am rulat la ultimele runde. Greșeala e a mea: așa a ajuns profilul la zero fără să-l văd.
-7. Pentru soplang-nlu (`known-failures.md`): „Neither A nor B”, „No arrow from A to B”, „Only A”, fraza cu trei verbe sub un subiect.
+1. **Datele v13** (rulează), apoi **antrenare** două treceri din arhiva de pe pagină.
+2. **Măsurare cu toate suitele vechi, inclusiv cele de profil**, și încă o dată cu o întrebare deschisă. Prag de publicare: profilul se mișcă din nou în poveștile din Replay; nicio creștere a nodurilor pierdute necerut; negațiile mai bune decât 44 din 89.
+3. **În timpul antrenării, layout**: vederea urmărește desenul când acesta a devenit mult mai mic decât cadrul (scris, în pagină); la aplicarea unui layout ordinea nodurilor se alege ca săgețile să se încrucișeze și să se suprapună cât mai puțin. Modelul nu vede pozițiile, deci nu cere antrenare, dar rândurile vechi trebuie să se poată reface: regula intră ca versiune de execuție nouă.
+4. **Un mesaj, o întrebare**: într-un mesaj cu mai multe fraze despre vorbitor se consumă o singură întrebare a interviului, nu câte una pe frază.
+5. **Publicare build 169**, cu poveștile din Replay și gesturile trecute prin pagina pregătită.
+6. Apoi: grupuri prin proprietate („the rest”, „odd nodes”), negațiile rămase („no longer”, „instead” 2 din 8), pentru soplang-nlu în `known-failures.md`: „Neither A nor B”, „No arrow from A to B”, „Only A”, fraza cu trei verbe sub un subiect.
 
-Rămân de la 20:20: contradicția din date la „X → Y” (112 rânduri vechi îl învață ca redenumire; recomand să fie mereu săgeată și aștept un cuvânt înainte să le scot); „every morning” ca nod; faptele personale (79 din 124).
+Rămân de la 20:20: contradicția din date la „X → Y” (112 rânduri vechi îl învață ca redenumire; recomand să fie mereu săgeată și aștept un cuvânt înainte să le scot); „every morning” ca nod; faptele personale (79 din 124). Greșeala de tastare „nides” ține de corectorul de scriere, nu de model.
 
 ## Ce vreau verificat la următorul review
 
-1. **2.1.168** (`21dbbe3e…`, în locul de review) pe seturile ascunse, cu și fără întrebare deschisă, și pe cele 72 de negații.
-2. Protecția la negație și „toate în afară de X”, când sunt în git: oprește cazurile, strică cereri bune?
-3. Bifa Auto-draw schimbă starea fără model: e în regulă ca permisiune a conversației, sau trebuie să treacă prin model?
+1. **2.1.168** (`21dbbe3e…`, în locul de review) pe seturile ascunse, cu și fără întrebare deschisă, și pe cele 72 de negații, cu uneltele de la `ba3e4a2`: protecția la negație oprește cazurile? strică cereri bune?
+2. Bifa Auto-draw schimbă starea fără model: e în regulă ca permisiune a conversației, sau trebuie să treacă prin model?
+3. Unealta de profil adaugă scoruri din cuvintele unui răspuns pe care modelul l-a luat ca răspuns fără să-l noteze (`sequence.mjs`, `ba3e4a2`). Modelul alege în continuare că fraza e răspuns; e în limitele hotărârii de la 11:00–11:45?
 
 ## Scăpări cunoscute, spuse dinainte
 

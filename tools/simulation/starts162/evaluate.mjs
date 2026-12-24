@@ -9,6 +9,11 @@ import {installCircuits} from '../../../models/common/circuit-policy.mjs'
 import {sentences} from '../../../models/common/training/translate.mjs'
 import {aligned,close} from '../contrasts74/reader.mjs'
 import {initial,start,add,nodes} from '../../../wireVMTools/diagram/scene.mjs'
+import {withInitialQuestion} from '../connections86/context.mjs'
+import {policyConfig} from '../../../models/profiling/interview/policy-config.mjs'
+// QUESTION=1: every case starts with a question of the interview open and unanswered, as it mostly is on the page.
+// The review of 24 December, 21:08, found that the same request draws differently in that state.
+const opening=process.env.QUESTION==='1'?policyConfig.questions.readings.find(v=>v.id===policyConfig.bank[0].id):null
 const [stem,file,out,mode='split',lane='0',lanes='1']=process.argv.slice(2)
 const {model,runtime}=await loadCandidate('wireVSS',stem,undefined,undefined,{reusePrefix:false,circuits:false})
 await configure('place111',model,runtime)
@@ -28,6 +33,7 @@ for(const [i,q] of readFileSync(file,'utf8').trim().split('\n').map(JSON.parse).
   const id=label=>nodes(scene).find(o=>o.label===label).id
   for(const [a,b] of q.board.edges)[scene]=add(scene,'edge','',{start:id(a),end:id(b)})
   let state=start(scene),r,error
+  if(opening)state=withInitialQuestion(runtime,state,{axis:opening.id,prompt:opening.prompt,syntax:opening.syntax})
   const calls=[],untouched=[]
   // A case is one message, or several in order: the drawing and what was last worked on carry over.
   for(const text of q.turns??[q.text]){

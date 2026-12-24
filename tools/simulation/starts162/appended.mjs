@@ -18,6 +18,10 @@ import {sentences} from '../../../models/common/training/translate.mjs'
 import {aligned,close} from '../contrasts74/reader.mjs'
 import {initial,start,add} from '../../../wireVMTools/diagram/scene.mjs'
 import {handle} from '../../../wireVMTools/common/wires.mjs'
+import {withInitialQuestion} from '../connections86/context.mjs'
+import {policyConfig} from '../../../models/profiling/interview/policy-config.mjs'
+// QUESTION=1: every conversation starts with a question of the interview open, as it mostly is on the page.
+const opening=process.env.QUESTION==='1'?policyConfig.questions.readings.find(v=>v.id===policyConfig.bank[0].id):null
 
 const [weights,casesFile,outFile,only]=process.argv.slice(2)
 const lines=p=>readFileSync(p,'utf8').trim().split('\n').map(l=>JSON.parse(l))
@@ -40,6 +44,7 @@ for(const frame of cases){
   const node=k=>scene.objects.find(o=>o.label===name[k]).id
   for(const [a,b] of frame.board.edges)[scene]=add(scene,'edge','',{start:node(a),end:node(b)})
   let state=start(scene)
+  if(opening)state=withInitialQuestion(runtime,state,{axis:opening.id,prompt:opening.prompt,syntax:opening.syntax})
   for(const [t,turn] of frame.turns.entries()){
     const say=turn.map(s=>fill(s.text)).join(''),ops=turn.flatMap(s=>s.do)
     const before=state.scene.objects.filter(o=>o.kind==='node').map(o=>[o.id,o.label])
@@ -50,6 +55,10 @@ for(const frame of cases){
     const calls=r.calls??[],kind=c=>c.type.replace('tool.draw-','')
     const sketched=calls.filter(c=>kind(c)==='sketch').map(c=>c.args.subject)
     const arrows=s=>s.scene.objects.filter(o=>o.kind==='edge').length
+    // Profile calls: wanted after a sentence about the teller, never after a drawing request.
+    const profile=calls.filter(c=>c.type.startsWith('tool.profile-')).length
+    total.profileCalls=(total.profileCalls??0)+profile
+    if(profile&&ops.length&&ops.every(o=>o[0]!=='sketch'&&o[0]!=='answer'))total.profileOnRequest=(total.profileOnRequest??0)+1
     const row={id:frame.id,turn:t,say,calls:calls.map(c=>kind(c).replace('tool.','')+'('+Object.values(c.args).join(',')+')').join(' '),reply:String(r.presentation?.text??r.response??r.error??'').replace(/\n/g,' / ').slice(0,200),steps:[]}
     total.messages++
     if(r.error)total.failed++

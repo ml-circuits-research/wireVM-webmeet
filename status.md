@@ -1,4 +1,4 @@
-# Status · 24 December 2026, 21:35
+# Status · 24 December 2026, 22:25
 
 Rewritten each time. Next steps, the owner's decisions and questions: [PLAN.md](PLAN.md). The other session's answer: [review.md](review.md).
 
@@ -6,7 +6,20 @@ Rewritten each time. Next steps, the owner's decisions and questions: [PLAN.md](
 
 **The archive**, also in the review slot `models/review/candidate.zip`: version 8 of execution, 75 operations. 2.0.167 with two more passes at step 0.00006 on the earlier rows (packs of version 7) and on batch `starts162` rebuilt for version 8 with `conv-j` and `conv-i`: 112,963 rows, `conv-n` left out. 2.0.167 was the archive of 1.2.165 with three passes at 0.0001.
 
-**Broken on the page, found by the owner and by the review of 21:08, not repaired:** the profile is not filled (no profile call in the 110 messages of the replay stories; 39 on the build of 12:34, 220 on the page of 23 December); with a question of the interview open a drawing request gets profile calls; the switch is not understood by the word of the box ("Turn auto-draw off." draws nodes); negations (27 of 72 hidden messages exact, the excluded thing done in 15); layouts crowd the middle. The suites of the profile were not run in the last rounds.
+**Broken on the page, found by the owner and by the review of 21:08:** the profile is not filled (no profile call in the 110 messages of the replay stories; 39 on the build of 12:34, 220 on the page of 23 December); with a question of the interview open a drawing request gets profile calls; the switch is not understood by the word of the box ("Turn auto-draw off." draws nodes); negations (27 of 72 hidden messages exact, the excluded thing done in 15); layouts crowd the middle. The suites of the profile were not run in the last rounds.
+
+## In git since 21:35, not on the page yet
+
+| What | Where | State |
+| --- | --- | --- |
+| A node that the message puts under a negation, an exception or "leave" is not given to a call that changes or deletes it; the refusal says why. Read from the syntax of the message; lists hold words of grammar only. | `wireVMTools/diagram/parameters/negation.mjs`, `8f8e98d`, `b47f365`, `5d30262` | None of about 26,000 sampled taught rows is refused. On 89 development conversations (below) with the archive of the page: the excluded change is made in 8, against 11 with the first form of the rule; without the rule: not measured yet. |
+| "All nodes" in a lookup gives every node less the ones the message leaves out. | `parameters/references.mjs`, `b47f365` | Works in probes; the policy has no rows for it before the next fit (0 of 12 exact). |
+| Rows with a question of the interview open, one name version of three. A drawing request leaves the question alone; a sentence in which the teller speaks of himself closes it, scores it and asks the next. | `tools/simulation/starts162/build.mjs`, `5d30262`, `ba3e4a2`; `overlay/interview.jsonl` of the batch, 189 segments marked by Opus 5.5, 176 of them with score 0 | In the data being built. |
+| Where the policy takes an answer without scoring it, the profile tool still adds up to two dimensions that its words support. | `wireVMTools/profiling/sequence.mjs`, `ba3e4a2` | By the owner's decision of 11:00 to 11:45 that the tool picks dimensions by words. For the review to judge. |
+| Written by Opus 5.5: 130 conversations in pairs with and without a negation, 80 pairs about all nodes with and without an exception, 77 wordings of the Auto-draw box. Each file passed `apart.py` against all case sets. | batch `starts162`, `conv-2a`, `conv-2b`, `conv-2c` | In the data being built. |
+| 89 development conversations with a negation or the box said in words, written apart from the training files, and their measure; every measure can start with a question open (`QUESTION=1`). | nlu-demo `cases/context/negation8`, `tools/simulation/starts162/negated.mjs` | Exact drawing with the archive of the page: 44 of 89. By kind, exact of cases: forbidden 7 of 8, beside an order 7 of 10, all but 0 of 12, "not that one" 5 of 7, instead 2 of 8, "but not" 3 of 8, only 6 of 6, no longer 1 of 6, change of mind 4 of 6, the box 9 of 18. |
+
+**Running:** the data of the next fit, `runs/v13/data`, version 8, the whole batch with the three new files and the two overlays. Then two passes from the archive of the page, all earlier suites with the ones of the profile, the same with a question open, and build 169.
 
 ## What version 8 adds
 
@@ -55,6 +68,6 @@ A connection asked in unusual words, or in one sentence with a number and a shap
 
 ## Tools of the day
 
-Filters that refuse: a deletion the request contradicts, an arrow already there or one the request removes, a rename without a name, a clearing of the drawing that the message does not ask for. Layout by the word of the message, 32 layouts; a series of nodes from one call, the number in digits or as a word; short ids; an arrow found by its ends and removable; the three tools of version 8. The sketch reads clauses only and its lists hold words of grammar: pronouns, determiners, forms of "be", subordinators. Parameter book: 49 lists. 266 tests pass, audit passes.
+Filters that refuse: a deletion the request contradicts, an arrow already there or one the request removes, a rename without a name, a clearing of the drawing that the message does not ask for. Layout by the word of the message, 32 layouts; a series of nodes from one call, the number in digits or as a word; short ids; an arrow found by its ends and removable; the three tools of version 8. The sketch reads clauses only and its lists hold words of grammar: pronouns, determiners, forms of "be", subordinators. Parameter book: 56 lists. 274 tests pass, audit passes.
 
-**Rows in git.** Batch `repair112` of `sop-llm-dataset`: 183,762 rows and 19,711 converted ones. Batch `starts162`: 5,871 written requests and conversations, of them 728 made by the page's function and 120 (`conv-n`) kept out of the fits, and an overlay of 127 earlier story sentences taught as sketches from version 8 on.
+**Rows in git.** Batch `repair112` of `sop-llm-dataset`: 183,762 rows and 19,711 converted ones. Batch `starts162`: 6,250 written requests and conversations, of them 728 made by the page's function and 120 (`conv-n`) kept out of the fits; two overlays used from version 8 on: 127 earlier story sentences taught as sketches, 189 segments about the teller taught as answers of the interview.
