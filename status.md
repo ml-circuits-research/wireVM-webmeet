@@ -1,4 +1,4 @@
-# Status · 24 December 2026, 14:30
+# Status · 24 December 2026, 15:50
 
 Rewritten each time. Next steps, the owner's decisions and questions: [PLAN.md](PLAN.md). The other session's answer: [review.md](review.md).
 
@@ -40,18 +40,42 @@ Run in Chromium on the public build and on the build of 23 December.
 
 Cause in the rows: 141 of 271,112 taught rows hold a layout, all of one family and 24 for the whole drawing; 215 hold a move, shift or stretch; none labels an arrow; none of batch `starts162` holds any of these. An arrow without a label could not be looked up at all.
 
+## The round of 15:00: what the model learned, and what it broke
+
+The archive of the page went on for three passes at step 0.00008 with every earlier row and batch `starts162` with `conv-n`, `conv-o` and `gestures` (265,498 rows). Not published. Loader path, tools of `78e4860`.
+
+| | on the page | round of 15:00 |
+| --- | ---: | ---: |
+| scores on the six sets | 84 · 67 · 53 · 55 · 52 · 81 | 84 · 67 · 52 · 51 · 50 · 80 |
+| whole drawings, of 1,349 | 878 | 872 |
+| a node that should stay is deleted or renamed, of 1,049 cases | 11 | **18** |
+| the six layout buttons of the board, as the page words them | 0 of 6 | 6 of 6 |
+| a layout in free words, 7 requests ("layout tree", "make it a hub and spoke") | 0 | 5 |
+| a layout by a figure word no row teaches ("spiral", "pyramid", "zigzag", "hexagon", "heart" in four wordings) | 0 | 7 of 8 |
+| "Label the arrow from A to B as …" | renames a node | the arrow gets the label |
+| a drag in one direction · in two, worded as two sentences | refused | both done |
+| a story sentence ("Last Sunday my wife took over the cooking …") | nodes | "I see." |
+
+- **Point 2 of the review of 14:12 holds:** the policy hands over a layout word it was never taught, so a further layout costs an entry of the book and its geometry.
+- **The harm is `conv-n`.** The 9 new cases with a node gone are deletions on "Violin goes gold", "Mentor as well.", "ditto Load Balancer". `conv-n` teaches sending a node away without a verb of removal ("{B} goes", "{B} is history"); both fits that hold it, this one and the final fit of 12:27, delete more (18 and 21 cases against 11). The fit now on the GPU leaves it out (`WITHOUT=n` of `whole.py`).
+- The ten new replay stories on this model: every final layout but one is reached and several arrows are labelled; a first message "I'm Tomasz. I keep three beehives …" still becomes nodes or a profile question in most stories, and a label is put on a node in some.
+
 ## Tools since the first build
 
-- **An arrow already there, or one the request removes, is refused** and the reply says so; "a second arrow" is still drawn. All 86,646 taught rows with an arrow unchanged.
-- **Delete**: "it keeps crashing" no longer reads as "it stays" (a defect of the first build); "but it stays" and "this one stays" hold beside another node. All 14,463 taught rows with a deletion unchanged.
-- **The reply** does not say "I did nothing for X" after a remark or a question about X.
-- **Layout by the word of the message** (`7f77da7`, not on the page): the layout tool looks up "circle", "stack", "left-to-right" in its book, as a colour is looked up; the seven layouts of the editor.
-- **An arrow found by its ends** (`7f77da7`, not on the page): "the arrow from Kiln to Crating". 48,534 taught rows with a lookup and a word for an arrow unchanged.
-- Parameter book: 35 lists.
+On the page (13:56): an arrow already there or one the request removes is refused; "it keeps crashing" is not "it stays"; no "I did nothing for X" after a question about X. All taught rows with an arrow or a deletion unchanged.
+
+Not on the page yet, all in git with tests, each checked on the taught rows it could touch (none changed):
+- **Layout by the word of the message**: the layout tool reads "circle", "stack", "left to right" in its book; of two layout words the one that ends a nominal; where the hint holds none, the one layout the request names.
+- **25 figures** beside the seven presets: outlines, lines and fills, for 1 to 40 nodes without two boxes touching.
+- **A series of nodes from one call**: "nodes A1 to A5", "Step 1 through Step 4"; "Create 10 nodes" gives L1 to L10, numbered on from the drawing; a number that differs from the series is asked about.
+- **Short ids**: n3 for a node, a5 for an arrow, found by the lookup and by the node tool; the page writes them small and grey, with a button to hide them, and in the title of the properties panel (release script of nlu-demo).
+- **An arrow found by its ends**; a label on an arrow counts for its ends in the note of the reply.
+- **The page**: a finger drags a node on every width (it did so only below 760 pixels); a drag in two directions is two sentences.
+- Parameter book: 38 lists.
 
 ## In work
 
-- **Rows** (sop-llm-dataset `84671008`): `conv-o`, 357 conversations by Opus 5.5 in six kinds (a layout alone, a drawing with its layout, a story with drawing lines, a layout with edits, words on an arrow, a move by pixels); `gestures`, 648 conversations made with the page's own function for the sentence of a gesture.
-- **On the GPU after the data is built:** the archive of the page goes on for three passes at step 0.00008 with every earlier row and the rows of batch `starts162` with these files. Then the six sets, the earlier suites, the replay stories and the layout and gesture requests through a staged page.
+- **On the GPU:** the archive of the page, three passes, every earlier row and batch `starts162` without `conv-n` and with `conv-p` (series, numbers of nodes, figures; 177 conversations by Opus 5.5): 90,852 rows of the batch built.
+- Then: the six sets, the earlier suites, the requests above and the stories; the review slot; a release with the page changes.
 
-**Rows in git.** Batch `repair112` of `sop-llm-dataset`: 183,762 rows and 19,711 converted ones. Batch `starts162`: 5,054 written requests and conversations.
+**Rows in git.** Batch `repair112` of `sop-llm-dataset`: 183,762 rows and 19,711 converted ones. Batch `starts162`: 5,231 written requests and conversations.
