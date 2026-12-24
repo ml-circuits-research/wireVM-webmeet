@@ -40,6 +40,10 @@ const frames=framesFile.split(',').flatMap(load),families=load(labelsFile)
 // A version that draws what a story tells teaches them as sketches; an earlier version leaves them as written.
 // Each line names a conversation, a message and a segment, and the subjects to sketch (see the batch README).
 const judged=process.env.SKETCH_OVERLAY?load(process.env.SKETCH_OVERLAY):[]
+// INTERVIEW_OVERLAY: segments of the story conversations in which the teller speaks of himself, with a score from
+// 0 to 5 for the question of the interview that is open for that message (the builder gives every message its
+// question by the id of the conversation). They become ["answer",score] on the segment.
+const answered=process.env.INTERVIEW_OVERLAY?load(process.env.INTERVIEW_OVERLAY):[]
 const {runtime}=await openModel('wireVSS',{weights:false,tools:withAcknowledgement,observer:'typed'})
 // Rows are built for one version of execution: what is taught is what the tools and the encoder of that version do.
 const run=execution(Number(process.env.WEBMEET_EXECUTION??2)),project=run.project
@@ -56,6 +60,14 @@ if(run.extensions&&judged.length){
     const piece=byId.get(id)?.turns?.[turn]?.[segment]
     if(!piece||piece.do.length)throw Error('The sketch overlay names a segment that is not there or asks for something: '+id)
     piece.do=sketch.map(subject=>['sketch',subject])
+  }
+}
+if(run.extensions&&answered.length){
+  const byId=new Map(frames.map(f=>[f.id,f]))
+  for(const {id,turn,segment,score} of answered){
+    const piece=byId.get(id)?.turns?.[turn]?.[segment]
+    if(!piece)throw Error('The interview overlay names a segment that is not there: '+id)
+    piece.do=[['answer',score],...piece.do]
   }
 }
 const counts={}

@@ -199,7 +199,11 @@ export async function interviewPolicy(runtime,settings,{available=settings.bank,
       // visitors, more weakly and on the side the correlation gives. They are added when the policy has stopped,
       // so it never sees them; they are the tool's scores, not the policy's.
       const own=published.filter(w=>w.type==='profile.observation'&&get(w,'basis')==='inferred')
-      if(own.length&&(settings.terms||settings.links)){
+      // An answer that the policy took as given without scoring it, a sentence of a story about the teller, moves
+      // the dimensions that its words support all the same (owner, 24 December, 20:40: the profile was not
+      // filled any more while a story was told).
+      const taken=published.some(w=>w.type==='profile.answer'&&get(w,'status')==='status.answered')
+      if((own.length||taken)&&(settings.terms||settings.links)){
         const used=new Set(published.filter(w=>w.type==='profile.observation').map(w=>get(w,'axis'))),bank=new Set(available.map(a=>a.id))
         const more=(axis,score)=>{
           if(used.has('axis.'+axis)||!bank.has(axis))return false
