@@ -37,14 +37,13 @@ The bar for a model to publish, unasked changes no more than `repair112`, is not
 
 Nodes and arrows nobody asked for, `repair112` · candidate: new drawing requests 60 · 30 nodes and 47 · 48 arrows; written requests no fit trains on 81 · 70 nodes and 67 · **156** arrows. Whole drawings among the cases that ask for five nodes or more: 0 · 4 of 12 and 4 · 28 of 76.
 
-## Done since the review of 01:44
+## Done this night
 
-- **A subject and a list of objects**, a rule in the arrow tool ([pairs.mjs](wireVMTools/diagram/parameters/pairs.mjs)): "Table invites Estimates, Series and Chair" states an arrow from the subject to each object and none between two objects. Candidate unchanged: four drawings change, three become whole, none is lost; unasked arrows 161 → 156 and 50 → 48; decomposition90, parameters79 and the 300 changes the same.
-- **The start of a row after replayed turns** (question 4 of the review), counted: in 1 of 40,097 rows with earlier turns the turn before only names a node that is not the recorded focus, and that row looks up no pronoun.
-- **Fits 1 and 2, read at seven passes**, candidate · fit 1 · fit 2, whole drawings: taught 211 · 208 · 210, drawing 123 · 122 · 126, references 59 · 65 · 61, two messages 75 · 75 · **82**, held-out 103 · 100 · 99, changes to a prepared drawing 264 · 250 · 259. Fit 2 is fit 1 with rows taught through the register: its groups both, the other one and ordinal go from 9 to 15 of 60, the rest moves within the spread between two fits, about five drawings a set. Neither replaces the candidate. A remark is taught as an acknowledgement again and rows with the drawing of today are left out.
-- **Version 3 of execution**, under test: the structure words by one rule over both batches, 1,159 words. The review measures that it trades one error for another on names; it is tested alone, see PLAN.md.
-- **Earlier rows of every kind in their conversations**: 178,748 of 183,762 can be packed for the new versions. Left out: 4,026 give another drawing than recorded, 978 are stopped by a question of the size rule, 10 other.
-- Earlier this night: "it" after a mention in the virtual machine (two messages 69 → 75), the name rule repaired, the built page checked on 1,049 cases, the 300 changes and decomposition90.
+- **Built page**: the staged site and the loader path give the same drawing for the candidate in 1,049 cases and the same grade in the 300 changes; the reviewer confirms it on the hidden sets.
+- **In the virtual machine**: a register of the conversation; a message that changes nothing and names one node makes it the node talked about, so "it" finds it (two messages 69 → 75; hidden sets +11, none lost).
+- **In the tools**: the name rule no longer takes in the label of another node or the word node; a clause with one subject and a list of objects states an arrow from the subject to each object (three drawings won, none lost).
+- **Fits 1 and 2**, seven passes, candidate · fit 1 · fit 2: taught 211 · 208 · 210, drawing 123 · 122 · 126, references 59 · 65 · 61, two messages 75 · 75 · 82, held-out 103 · 100 · 99, changes 264 · 250 · 259. Fit 2 adds rows taught through the register to fit 1. Neither replaces the candidate.
+- **Earlier rows of every kind in their conversations**: 178,748 of 183,762 pack for the new versions. In 1 of 40,097 rows with earlier turns the start differs from what the page would hold.
 
 ## The ladder, so far
 
@@ -72,8 +71,7 @@ Measured in a separate checkout, to leave the tools alone under the packs that r
 
 ## Found
 
-- Unasked nodes of the candidate, held-out wordings and new drawing requests, 100: the hint of the policy itself in 82 (40 ordinary words, 23 a name with extra words, 19 a piece of a name), a change by a tool in 18. Unasked arrows: 100 between asked nodes, 87 with an unasked node, 36 reversed; the policy chains a list after a verb it does not know. Whole drawings by nodes asked: two 43 of 64, three 87 of 154, four 59 of 146, five 20 of 54, six 7 of 24, more 4 of 10.
-- "The same for X", 20 cases: none right for either model. The policy finds X and is not shown what was done before; no tool repeats the last change on another node.
-- The size rule asks a question on 978 rows whose taught call is right ("too small, grow it", "shrink it to tiny"). An earlier test requires the question for opposing cues, so it is left as it is.
+- Unasked nodes of the candidate, held-out wordings and new drawing requests, 100: the hint of the policy itself in 82 (40 ordinary words, 23 a name with extra words, 19 a piece of a name), a change by a tool in 18. The reader takes "Cat points to Mouse" for one nominal, so the hint follows it. Unasked arrows: 100 between asked nodes, 87 with an unasked node, 36 reversed.
+- "The same for X", 20 cases: none right for either model; none in the hidden sets.
 
-Not measured on the candidate: Knowledge, profile, lookup41, long stories.
+Not measured on the candidate: Knowledge, profile, lookup41, long stories. Versions 3 and 4 of execution are under test and are deleted from the table when their steps are read.
