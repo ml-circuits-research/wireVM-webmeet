@@ -1,4 +1,4 @@
-# Status · 24 December 2026, 15:50
+# Status · 24 December 2026, 16:20
 
 Rewritten each time. Next steps, the owner's decisions and questions: [PLAN.md](PLAN.md). The other session's answer: [review.md](review.md).
 
@@ -73,9 +73,24 @@ Not on the page yet, all in git with tests, each checked on the taught rows it c
 - **The page**: a finger drags a node on every width (it did so only below 760 pixels); a drag in two directions is two sentences.
 - Parameter book: 38 lists.
 
-## In work
+## The round of 15:40, proposed for the page
 
-- **On the GPU:** the archive of the page, three passes, every earlier row and batch `starts162` without `conv-n` and with `conv-p` (series, numbers of nodes, figures; 177 conversations by Opus 5.5): 90,852 rows of the batch built.
-- Then: the six sets, the earlier suites, the requests above and the stories; the review slot; a release with the page changes.
+`models/review/candidate.zip` (`2682b616…`): the archive of the page, three more passes at step 0.00008 on every earlier row and batch `starts162` without `conv-n` and with `conv-o`, `conv-p` and `gestures` (266,894 rows). Loader path, tools of `78e4860`.
+
+| | on the page | proposed |
+| --- | ---: | ---: |
+| scores on the six sets | 84 · 67 · 53 · 55 · 52 · 81 | 84 · 69 · 53 · 51 · 52 · 82 |
+| whole drawings, of 1,349 | 878 | 883 |
+| a node that should stay is deleted or renamed, of 1,049 cases | 11 | 13 |
+| Knowledge, single questions, of 215 | 215 | 215 |
+| Knowledge mixed with personal facts, of 124 turns | 76 | **55** |
+| earlier transfer suite, of 144 | 122 | 115 |
+| layout buttons · layouts in free words and by figure words, of 11 | 0 · 0 | 6 of 6 · 10 |
+| a label on an arrow, a move, a selection, as the page words them | refused | done |
+| "Add nodes N1 to N4", "Create 6 nodes" | two nodes, a node "6" | the series, L1 to L6 |
+
+- Without `conv-n` the unasked deletions fall from 18 to 13 cases. The 4 that the page does not have: "Mentor as well.", "Records as well please.", "ditto Load Balancer", and one after a right deletion. A filter "no verb in the sentence, no deletion" was tried and left out: 110 right taught rows have none ("soundboard 1: out.", "Out with Fern Street").
+- Still wrong: "Run the flow from left to right"; "Make me a pyramid of 10 nodes" (a copy); a label said freely ("the link between A and B should say twice a day") takes the wrong words; "create 5 nodes with labels A1.. A5" makes the five and a node "labels".
+- Personal facts lose again; the owner put drawing first on 24 December.
 
 **Rows in git.** Batch `repair112` of `sop-llm-dataset`: 183,762 rows and 19,711 converted ones. Batch `starts162`: 5,231 written requests and conversations.
