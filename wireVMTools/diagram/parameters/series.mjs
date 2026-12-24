@@ -68,8 +68,13 @@ export function seriesParameters(c,scene,a,context){
     // Names of the taught drawings often carry numbers ("Byline 62, Byline 93"): side by side, only names
     // written as one word with their number count, "A1 A5".
     if(!marked&&(first.parts.length>1||last.parts.length>1))return
-    const near=line.slice(Math.max(0,i-3),i).some(p=>!p.literal&&p.sentence===first.parts[0].sentence&&book.nodeNoun.includes(p.key))
-    if(!near&&count===undefined)return
+    // "nodes N1 to N4", "T10 to T13 as nodes": the word for several nodes just before or after the names.
+    // "Connect node T10 to T13" speaks of one node and is an arrow; "The boxes: U 83, W, U 99. The arrows: U 83
+    // to U 99" lists boxes and then draws an arrow.
+    const end=j+last.parts.length
+    const several=[...line.slice(Math.max(0,i-3),i),...line.slice(end,end+3)].some(p=>!p.literal&&
+      p.sentence===first.parts[0].sentence&&book.nodeNoun.includes(p.key)&&p.key.endsWith('s'))
+    if(!several&&count===undefined)return
     return [first,last]
   }
   // The number of nodes that the message states: a number before the word for nodes.

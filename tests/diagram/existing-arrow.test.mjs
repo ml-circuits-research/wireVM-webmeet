@@ -7,6 +7,7 @@ import {policy} from '../../tools/simulation/arms.mjs'
 import {request} from '../../wireVMTools/common/inference.mjs'
 import {initial,start,add,nodes} from '../../wireVMTools/diagram/scene.mjs'
 import {wire,str,ref,atom} from '../../wireVMTools/common/wires.mjs'
+import {requestScope,parameters} from '../../wireVMTools/diagram/parameters/index.mjs'
 
 const {runtime}=await openModel('wireVSS',{weights:false,observer:'typed'})
 runtime.host.partialResults=true
@@ -64,4 +65,20 @@ test('a request for one more arrow gets it: a word of repetition in the nominal 
   assert.equal(edges((await run(state,[arrow(id('Kiln'),id('Crating'))],active,asked('another'))).session).length,2)
   // A word that repeats nothing leaves the arrow as it is.
   assert.equal(edges((await run(state,[arrow(id('Kiln'),id('Crating'))],active,asked('dashed'))).session).length,1)
+})
+test('the drawing is cleared only where the message has a word of clearing',()=>{
+  const rules={ink:{red:1},cat:{style:{}},book:{shape:{circle:1},scale:{small:1}},parameterRules:{clear:true}}
+  const {state}=board()
+  const said=(...words)=>{
+    const rows=[wire('c','syntax.clause',atom('form','imperative'),str('verb',words[0]),ref('complement','n')),wire('n','syntax.nominal',...words.slice(1).map((v,j,all)=>str(j===all.length-1?'head':'dependent',v)))]
+    rows.sourceOrder=words.map((value,i)=>({value,first:i,last:i,wires:[i?'n':'c']}))
+    return requestScope([rows])
+  }
+  // "Arrange everything in a ring", and the policy calls the tool that clears.
+  assert.throws(()=>parameters(rules,state.scene,'clear',{},said('Arrange','everything','ring')),/does not ask to clear the drawing/)
+  // "Clear the whole canvas", "everything off the board".
+  assert.deepEqual(parameters(rules,state.scene,'clear',{},said('Clear','the','whole','canvas')),{})
+  assert.deepEqual(parameters(rules,state.scene,'clear',{},said('Take','everything','off','board')),{})
+  // Without the rule the tool does as it is told.
+  assert.deepEqual(parameters({...rules,parameterRules:{name:true}},state.scene,'clear',{},said('Arrange','everything','ring')),{})
 })

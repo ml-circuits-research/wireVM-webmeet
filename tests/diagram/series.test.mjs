@@ -37,6 +37,9 @@ test('two names with the same stem and rising numbers are a series; names that f
   // "Connect Stage 1 to Stage 3" is an arrow; "nodes N1 to N4" is a series.
   assert.equal(read('Stage 1',empty,['Stage','1'],'to',['Stage','3']).series,undefined)
   assert.deepEqual(read('N1',empty,'nodes','N1','to','N4').series,['N1','N2','N3','N4'])
+  // The word for several nodes may come after the names; the word for one node says nothing of a series.
+  assert.deepEqual(read('T10',empty,'T10','to','T13','as','nodes').series,['T10','T11','T12','T13'])
+  assert.equal(read('T10',empty,'node','T10','to','T13').series,undefined)
 })
 test('a number of nodes without names is numbered on from the labels of the drawing; a number that differs is refused',()=>{
   assert.deepEqual(read('3 nodes',empty,['3','nodes']).series,['L1','L2','L3'])

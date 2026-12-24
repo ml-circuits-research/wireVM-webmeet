@@ -11,8 +11,8 @@ import {statedDeletion} from './delete.mjs'
 import {layoutParameters} from './layout.mjs'
 import {seriesParameters} from './series.mjs'
 import book from './book.mjs'
-import {field,folded} from './scope.mjs'
-export {requestScope} from './scope.mjs'
+import {field,folded,requestScope} from './scope.mjs'
+export {requestScope}
 
 export function parameters(c,scene,op,a,context){
   if(!context)return a
@@ -66,6 +66,17 @@ function resolved(c,scene,op,a,context){
       context.notes.push(result)
       return {...a,[op==='set'?'value':'name']:result.resolved.name}
     }
+  }
+  // The whole drawing is cleared only where the request says so. The model of 12:34 ended three hidden requests,
+  // two of them for a layout, in a call that clears everything (review of 24 December, 16:25). The 16 taught rows
+  // that clear the drawing all hold one of these words: "clear", "wipe", "empty", "everything off the canvas".
+  if(rules.clear&&op==='clear'){
+    const said=context.completeReading?requestScope(context.completeReading).parts:context.parts
+    if(!said.some(p=>!p.literal&&!p.symbol&&book.clearWord.includes(p.key)))
+      throw Object.assign(Error('The message does not ask to clear the drawing, so nothing was removed.'),
+        {resolution:{rule:'clear',decision:'refuse',confidence:'strong',overrode:false,hint:{...a},reason:'no word of clearing in the request',
+          segment:null,consumed:[],used:[],skipped:[]}})
+    return a
   }
   if(rules.layout&&op==='layout'){
     const result=layoutParameters(c,a,context)

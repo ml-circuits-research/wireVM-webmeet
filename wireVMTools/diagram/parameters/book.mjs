@@ -371,6 +371,20 @@ export default {
     "we",
     "i"
   ],
+  "clearWord": [
+    "clear",
+    "wipe",
+    "empty",
+    "erase",
+    "blank",
+    "reset",
+    "restart",
+    "scratch",
+    "fresh",
+    "replace",
+    "over",
+    "off"
+  ],
   "rangeWord": [
     "to",
     "through",
