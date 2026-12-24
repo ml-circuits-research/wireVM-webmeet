@@ -159,6 +159,12 @@ export default {
     "arrow",
     "arrows"
   ],
+  "nodeNoun": [
+    "box",
+    "boxes",
+    "node",
+    "nodes"
+  ],
   "nameJoin": [
     "of",
     "for",

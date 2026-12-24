@@ -4,6 +4,7 @@
 import book from './book.mjs'
 import {folded,note,targetScope,words,occurrences,requestScope,objectMentions} from './scope.mjs'
 import {completeLabel} from './label.mjs'
+import lookup from '../lookup-book.mjs'
 
 const outer=new Set([...book.nameBoundary,...book.listJoin,...book.nameLead,...book.nameOrder])
 const title=p=>/^[\p{Lu}\p{N}]/u.test(p.value)
@@ -26,8 +27,36 @@ export function wholeName(c,scene,a,context){
     return note('name',a,scope,key===folded(hint)?'both':'rule',{name:key===folded(hint)?hint:name},used,reason)
   }
   const near=(p,q)=>q&&p.sentence===q.sentence&&!q.boundary&&!p.literal&&!q.literal
+  // A word that can stand at the edge of a name. A capitalised word inside a sentence is written as part of a name
+  // even when it is a numeral or a small word: Guest Three, In Progress. "Now" after a full stop is not.
+  // Inside a sentence: after a word or a comma of the same sentence, not at a cut and not after another sign.
+  const inside=p=>(q=>!!q&&q.sentence===p.sentence&&!p.boundary&&(!q.symbol||q.key===','))(all[p.index-1])
+  const proper=p=>p.value!==p.key&&p.value.length>1&&inside(p)
+  const edgeOf=p=>edge(p)||spoken(p)&&proper(p)
   const literal=all.some(p=>p.literal&&p.literal!=='compound'&&(' '+p.key+' ').includes(' '+folded(hint)+' '))
   const spans=literal?[]:occurrences(all,hint)
+  // A new node needs a name. Words that the sentence uses for something else are none: a lower-case verb with its
+  // subject or a small word of the grammar ("supplies", "there"), and the plural of what the drawing itself calls a node, a colour,
+  // a shape or a size ("boxes", "diamonds"). The call is refused with a statement and the rest of the request
+  // goes on. A word in quotes, a capitalised word inside a sentence and a word that follows "called" are always
+  // names, and so is the singular, as in "add a rectangle".
+  if(!a.target&&a.name!==undefined&&spans.length){
+    const kinds=p=>p.key.endsWith('s')&&(book.nodeWord.includes(p.key)||Object.hasOwn((c.lookupBook??lookup).kind,p.key)||
+      (k=>Object.hasOwn(c.ink,k)||Object.hasOwn(c.book.shape,k)||Object.hasOwn(c.book.scale,k))(p.key.slice(0,-1)))
+    const small=p=>outer.has(p.key)||book.negative.includes(p.key)||kinds(p)
+    // The reader takes a lower-case name in a list for an imperative verb: "cart, then checkout". A verb with a
+    // subject or an auxiliary is a real one: "We hired", "is delivered".
+    const stated=p=>p.links.some(l=>l.role==='subject')||
+      all.some(q=>q!==p&&q.roles.includes('auxiliary')&&q.wires.some(w=>p.wires.includes(w)))
+    // The discourse role is left out: the reader gives it to a word it cannot place, a name at a line end too.
+    const grammar=p=>p.roles.some(r=>r==='auxiliary'||r==='marker'||r==='conjunction')||
+      p.roles.includes('verb')&&stated(p)
+    const none=p=>!p.literal&&(p.value===p.key?grammar(p)||small(p):!inside(p)&&small(p))
+    const called=span=>book.nameOpen.includes(all[span[0].index-1]?.key)
+    if(spans.every(span=>span.every(none)&&!called(span)))
+      throw Object.assign(Error('“'+hint+'” is not written as a name, so no node was added for it.'),
+        {resolution:{...note('name',a,scope,'refuse',undefined,spans[0],'no word of the hint is written as a name'),overrode:false}})
+  }
   if(spans.length>1){
     // Grow while at least two mentions, and most of them, agree on the neighbouring word.
     let group=spans.map(s=>[s[0].index,s.at(-1).index]),grown=false
@@ -37,7 +66,7 @@ export function wholeName(c,scene,a,context){
         const votes=new Map()
         for(const [i,j] of group){
           const p=side<0?all[i-1]:all[j+1]
-          if(!p||!(side<0?near(p,all[i]):near(all[j],p))||!edge(p))continue
+          if(!p||!(side<0?near(p,all[i]):near(all[j],p))||!edgeOf(p))continue
           votes.set(p.key,(votes.get(p.key)??0)+1)
         }
         const [word,count]=[...votes].sort((x,y)=>y[1]-x[1])[0]??[]
@@ -57,7 +86,7 @@ export function wholeName(c,scene,a,context){
     for(let i=0;i<s.length;i++)for(let j=s.length;j>i;j--){
       if(j-i===s.length||i&&j<s.length)continue
       const kept=s.slice(i,j),cut=[...s.slice(0,i),...s.slice(j)]
-      if(occurrences(all,words(kept)).length>1&&cut.some(p=>!edge(p)))shorter.push(kept)
+      if(occurrences(all,words(kept)).length>1&&cut.some(p=>!edgeOf(p)))shorter.push(kept)
     }
     shorter.sort((x,y)=>y.length-x.length)
     const r=shorter[0]&&accept(shorter[0],'the name said elsewhere, without the stray word')
@@ -76,6 +105,19 @@ export function wholeName(c,scene,a,context){
     const [a0,b0]=[i,j]
     while(i<j&&stray(all[i]))i++
     while(i<j&&stray(all[j])&&book.nameBoundary.includes(all[j].key))j--
+    // A hint can run on past its name, into what the sentence says about the node. Three ends are plain in the
+    // reading. A lower-case word that the reader gives the verb role, or a verb of connection: "Cat points",
+    // "Commit triggers Unit Tests".
+    // The word for a node after a capitalised name: "a Production box". A single letter or figure that numbers
+    // the next item of a list: "coil yard b) scale house".
+    const plain=p=>!p.literal&&p.value===p.key
+    // The reader sometimes takes a verb of connection for the head of the name before it: "Cat points to Mouse".
+    // Such a verb says something of the node when the sentence goes on after it.
+    const goesOn=p=>(q=>q&&q.sentence===p.sentence&&!q.symbol&&!book.listJoin.includes(q.key))(all[p.index+1])
+    const verb=all.slice(i+1,j+1).find(p=>plain(p)&&(p.roles.includes('verb')||linking.has(p.key)&&goesOn(p)))
+    if(verb)j=verb.index-1
+    if(i<j&&plain(all[j])&&book.nodeNoun.includes(all[j].key)&&title(all[j-1]))j--
+    if(i<j&&/^[\p{L}\p{N}]$/u.test(all[j].value)&&all[j+1]?.symbol&&all[j+1].key===')')j--
     const cut=i!==a0||j!==b0
     // Then the rest of the one nominal that the syntax reader gave these words.
     const joined=(p,q)=>near(p,q)&&p.wires.some((w,k)=>p.types[k]==='syntax.nominal'&&q.wires.includes(w))
@@ -85,21 +127,21 @@ export function wholeName(c,scene,a,context){
     // "call White Shell Rain Rail", where the reader gives one nominal to the old label and the new name.
     // On that side the nominal says nothing about where the name ends.
     const labels=objectMentions(all,scene).map(m=>new Set(m.span.map(p=>p.index)))
-    if(edge(all[i])&&edge(all[j])){
+    if(edgeOf(all[i])&&edgeOf(all[j])){
       const [a,b]=[i,j]
       const other=k=>labels.some(l=>l.has(k)&&![...l].some(x=>x>=a&&x<=b))
-      while(i&&joined(all[i-1],all[i])&&edge(all[i-1])&&!generic(all[i-1])){
+      while(i&&joined(all[i-1],all[i])&&edgeOf(all[i-1])&&!generic(all[i-1])){
         if(other(i-1)){i=a;break}
         i--
       }
-      while(all[j+1]&&joined(all[j],all[j+1])&&edge(all[j+1])&&follows(all[j],all[j+1])&&!generic(all[j+1])&&
+      while(all[j+1]&&joined(all[j],all[j+1])&&edgeOf(all[j+1])&&follows(all[j],all[j+1])&&!generic(all[j+1])&&
         (spans[0].length===1||/^\d+$/.test(all[j+1].value))){
         if(other(j+1)){j=b;break}
         j++
       }
     }
     if((cut||i!==a0||j!==b0)&&j-i<5){
-      const r=accept(all.slice(i,j+1),cut?'without the function word at its end':'the whole nominal')
+      const r=accept(all.slice(i,j+1),cut?'without the words after the name':'the whole nominal')
       if(r)return r
     }
   }
