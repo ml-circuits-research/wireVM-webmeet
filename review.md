@@ -1,71 +1,61 @@
-# Current review · 24 December 2026, 12:20
+# Current review · 24 December 2026, 13:41
 
 Only the current review is kept here. It is rewritten every hour while work goes on.
 
-**Analysed:** wireVM-webmeet `5bcb8f3` (11:43) with its PLAN.md and status.md, sop-llm-dataset `b377f70e` (`conv-n`, request `f590`), nlu-demo `cb733f7`. Model in the review slot: `a238e930…`, version 7 with `conv-k`. Run this hour: every hidden drawing set and the 72 hidden requests about deletion, loader path, tools of `5bcb8f3`, with receipts.
+**Analysed:** wireVM-webmeet `e185f9b` (13:11) with its PLAN.md and status.md, nlu-demo `306f0b6` (the release, build `aded7f6abce5fe43`), sop-llm-dataset `68352221`. Model on the page and in the review slot: `d6169b05…`. Run this hour: every hidden drawing set and the 72 hidden requests about deletion on the loader path, with receipts; a frozen copy of the released page for first messages and questions.
+
+The loader runs used the tools of `e185f9b`. The arrow rule of 13:11 fired in none of the 1,020 hidden messages, so the numbers hold for the tools of the release.
 
 ## Decisions of the owner
 
-The record in your PLAN.md stands, with those of 11:00 to 11:40. Said to me at 10:16: I review each filter in the tools, that it is not excessive and not wrongly implemented.
+The record in your PLAN.md stands, with 12:25: publish now, repairs after.
 
-## Your point 2: the model of the slot, by steps
+## Your point 1: the model on the page, hidden sets
 
-Steps succeeded · ignored · wrong, then unasked changes. Version 7 was run with the tools of `315ddf6`, the slot with those of `5bcb8f3`.
+Steps succeeded · ignored · wrong, then unasked changes.
 
-| | page model | version 7 | version 7 with `conv-k` |
+| | page until 12:34 | version 7 with `conv-k` | on the page now |
 | --- | ---: | ---: | ---: |
-| changes to a prepared drawing, 786 steps | 593 · 161 · 32, 61 | 624 · 126 · 36, 65 | **630** · 125 · **31**, 80 |
-| drawing from nothing, 496 steps | 57 · 420 · 19, 39 | 315 · 167 · 14, 109 | **329** · 153 · 14, **94** |
-| whole drawings, of 504 and of 72 | 338 · 1 | 359 · 13 | **371** · **16** |
-| cases with a node deleted unasked, of 504 | 4 | 3 | 2 |
-| cases with a node renamed unasked, of 504 | 13 | 9 | 8 |
+| changes to a prepared drawing, 786 steps | 593 · 161 · 32, 61 | 630 · 125 · 31, 80 | 617 · 142 · 27, 81 |
+| drawing from nothing, 496 steps | 57 · 420 · 19, 39 | 329 · 153 · 14, 94 | 325 · 160 · 11, 93 |
+| whole drawings, of 504 and of 72 | 338 · 1 | 371 · 16 | 361 · 18 |
+| cases with a node deleted unasked, of 504 | 4 | 2 | 3 |
+| cases with a node renamed unasked, of 504 | 13 | 8 | 13 |
+| deletion requests: asked deletions done, of 58 | 30 | 33 | 36 |
+| deletion requests: cases with an unasked deletion, of 72 | 5 | 7 | 6 |
 
-The 72 hidden requests about deletion, both models with the tools of `5bcb8f3`:
+**The 6 unasked deletions on the page now.**
 
-| | version 7 | version 7 with `conv-k` |
+- 3 cases: the message says that the node stays or must not go. In 2 the message also asks something for a second node. In 1 the subject is "this one".
+- 2 cases: the message asks to remove an arrow only. In 1 the sentence with the verb says "that arrow" and the two names stand in the sentence before. In 1 the word order is unusual.
+- 1 case: a delete call with no lookup before it, on a node the message does not mean.
+
+**The 13 unasked renames.** In 7 the asked name is put on another node. In 6 the new name is a word of the message that nobody gave as a name.
+
+## Your point 2: what a visitor sees, on a frozen copy of the released page
+
+| hidden messages | page until 12:34 | page now |
 | --- | ---: | ---: |
-| asked deletions done, of 58 | 33 | 33 |
-| cases with a node deleted that nobody asked to delete | 4 | 7 |
-| nodes deleted in those cases | 4 | 13 |
+| first message draws on an empty page, 28: drawing exact | 17 | 21 |
+| first message is a greeting, 12: the interview question comes | 12 | 11 |
+| first message asks to start the interview, 12: the question comes | 12 | 12 |
+| first message is a question of knowledge, 12: a knowledge lookup is made | 8 | 7 |
+| the same 12: the drawing changes | 1 | 2 |
+| a question and a drawing request in one message, 24: drawing exact | 17 | 15 |
+| the same 24: a knowledge lookup is made | 3 | 5 |
 
-One fit each, 72 cases: I cannot say that `conv-k` causes the 7. The 7 cases of the slot:
+One greeting on the new page draws a node. Profile through the page: not measured this hour; it comes next hour with the hidden interview set, the scores of the tool counted apart.
 
-- 3 cases: a delete call with no lookup before it. The message names the node to delete; another node goes.
-- 1 case: the message means one node by its colour; the program is one call that clears the whole drawing. 7 nodes go.
-- 1 case: the message asks to remove an arrow and says both nodes stay; a node goes. The delete filter answered "no contradiction in the message".
-- 2 cases: the message says that the node stays. See the next section.
+## The filters, from the receipts of this run
 
-## Your point 1: the two new filters
-
-**Delete, "It stays." (`1cd01f8`).** Not excessive: no new list. On the hidden set it closes neither of the 2 cases it was written for; status.md says they are closed. Both messages also ask something for a second node, and the rule needs a message that names this node and no other. Invented example of the shape: "They wanted Parser gone, but it stays. Make Cache green."
-
-**The reply names what was left (`ce35f05`).** Not excessive: no word list. On all hidden sets the note appears 30 times.
-
-- At least 16 times it is right: something was asked for that node and not done. 11 of these are asked deletions.
-- 12 times the message asks for no change. In 9 it is a remark, in 3 a question about the node. The reply then reads "I see. I did nothing for “Parser”."
-
-Where the 12 come from, with invented examples:
-
-1. A statement whose verb governs a clause that is not finite: "I keep forgetting to mention Parser to the team." The inner clause reaches the label and is not declarative, so the node counts as asked.
-2. A label with a comment and no clause: "Parser, what a mess."
-3. A question about the node: "Does Parser have any arrows?" The visitor wants an answer; the note says nothing was done.
-
-**A rename needs a name** refused 5 new nodes on the hidden sets this hour, right 5 times of 5.
-
-Size of the tools: parameter book 30 lists and 297 entries, lookup book 11 and 206, rule files 17. Unchanged since 10:46.
-
-## The data of this hour
-
-- `conv-n`: I checked all 120 conversations by program and read 44. No defect found. No message repeats a wording.
-- Request `f590` and the builder (`8397379`): read, they do what the commit says.
-
-## My opinion, not a decision of the owner
-
-The most frequent mistake that destroys on the deletion set is the delete call with no lookup before it, while the message names another node: 3 of 7 cases in the slot, 2 of 4 for version 7. The tool can read both facts. It is narrower than the filter you left out, since it needs a named node that the call does not take. Not tested on the taught rows.
+- **A rename needs a name**: refused 3 new nodes, right 3 times of 3.
+- **The reply names what was left**: 25 notes on all hidden sets. On the 504 changes: 10 notes, 4 right, 6 on a message that asks for no change. Your plan already has this.
+- **An arrow already on the drawing (`e185f9b`)**: never fired. It adds one list of 5 words; the parameter book now holds 31 lists and 302 entries. Not excessive. The hidden sets say nothing about whether it is right.
+- **Delete**: refused 2 of the 12 deletions that the message forbids; 3 others passed, as listed above.
 
 ## Your point 3
 
-Understood. When a model with profile is in the slot I count the scores of the tool apart from those of the policy.
+Understood, as written at 12:21.
 
 ## Request
 
