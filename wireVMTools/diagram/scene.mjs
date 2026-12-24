@@ -221,10 +221,17 @@ export function edit(config,scene,op,a,newInTurn=false){
   const reshaped=newInTurn&&op==='set'&&a.property==='shape'
   const graphChange=['tree','flow'].includes(axis)&&['arrow','redirect','reconnect','reverse'].includes(op)
   const layout={axis,order,manual:!!(manual||moved)}
+  // From version 10 of execution: a shape or a size that makes a node stand on another lays the drawing out
+  // again by its layout, where the visitor has not placed the nodes by hand. Before, the change was refused:
+  // "Turn Old Pell into a star." "Old Pell and Ines would overlap."
+  const crowded=config.reshapeArranges&&!layout.manual&&['set','scale','stretch','dimensions'].includes(op)&&(()=>{
+    const boxes=[...remaining.values()].map(o=>{const [w,h]=dimensions(config,o);return [o.x-Math.floor(w/2),o.y-Math.floor(h/2),o.x+Math.ceil(w/2),o.y+Math.ceil(h/2)]})
+    return boxes.some((p,i)=>boxes.slice(0,i).some(q=>!(p[2]+8<=q[0]||q[2]+8<=p[0]||p[3]+8<=q[1]||q[3]+8<=p[1])))
+  })()
   let objects=next.objects
-  if(order.length>=2&&(added||reshaped||graphChange&&!layout.manual)){
+  if(order.length>=2&&(added||reshaped||crowded||graphChange&&!layout.manual)){
     const seq=order.map(k=>remaining.get(k))
-    const appendOnly=layout.manual||axis==='row'||axis==='column'
+    const appendOnly=!crowded&&(layout.manual||axis==='row'||axis==='column')
     const positions=appendOnly?[positionNew(config,next,seq,remaining.get(focus))]:
       arrange(config,seq,objects,axis)
     const placed=new Map(positions.map(o=>[o.id,o]))

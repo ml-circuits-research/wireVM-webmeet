@@ -48,6 +48,8 @@ export function editorExecution(parameters=editorParameters){
 //      the four replies of the catalogue came round at every remark. The catalogue is part of the dataset that an
 //      archive names, so it stays as it is and the new wordings are a book of the tool. The policy still calls the
 //      reply tool with the same arguments; what it is shown afterwards is the reading of another reply.
+//      And a shape or a size that would make a node stand on another lays the drawing out again by its layout
+//      instead of being refused, where the visitor has not placed the nodes by hand (wireVMTools/diagram/scene.mjs).
 // visible: the words of the books of the editor that a version by role shows the policy, as a file pinned by its
 // hash. The books go on growing with the tools; a fitted model keeps the words it was fitted with.
 const light=Object.freeze({...editorExecution(),statesMisses:true,statesUntouched:true,reuseNodes:true,reuseArrows:true,
@@ -118,7 +120,7 @@ export const executions=Object.freeze({
     splitter:'cutter-r3.json'
   }),
   10:Object.freeze({
-    host:Object.freeze({...light,layoutOrder:true,variedReplies:true}),
+    host:Object.freeze({...light,layoutOrder:true,variedReplies:true,reshapeArranges:true}),
     extensions:true,
     placeholders:'role',
     visible:'visible-words.json',

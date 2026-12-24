@@ -3,7 +3,7 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {runtime} from '../common/fixture.mjs'
-import {initial,edit,add,nodes,layouts} from '../../wireVMTools/diagram/scene.mjs'
+import {initial,edit,add,nodes,layouts,dimensions} from '../../wireVMTools/diagram/scene.mjs'
 import {executions} from '../../models/common/editor-execution.mjs'
 const plain=runtime.host,c={...runtime.host,layoutOrder:true}
 const drawing=(labels,pairs)=>{
@@ -79,6 +79,30 @@ test('version 9 of execution is version 8 with the order of a layout, and earlie
   // Version 10 is version 9 with the wording of an acknowledgement.
   const {host:c,...ten}=executions[10]
   assert.deepEqual(ten,nine)
-  assert.deepEqual({...c,variedReplies:undefined},{...a,variedReplies:undefined})
+  assert.deepEqual({...c,variedReplies:undefined,reshapeArranges:undefined},{...a,variedReplies:undefined,reshapeArranges:undefined})
   assert.equal(c.variedReplies,true)
+  assert.equal(c.reshapeArranges,true)
+})
+test('from version 10 a shape that would stand on its neighbour lays the drawing out again',()=>{
+  const ten={...runtime.host,layoutOrder:true,reshapeArranges:true}
+  const scene=drawing(['Ines','Old Pell','Mila','Veil','Smoker'],[['Old Pell','Ines'],['Old Pell','Mila']])
+  const [ring]=edit(ten,scene,'layout',{members:all(scene),axis:'ring'})
+  const pell=nodes(ring).find(o=>o.label==='Old Pell').id
+  const apart=s=>{
+    const boxes=nodes(s).map(o=>{const [w,h]=dimensions(ten,o);return [o.x-w/2,o.y-h/2,o.x+w/2,o.y+h/2]})
+    return boxes.every((p,i)=>boxes.slice(0,i).every(q=>p[2]+8<=q[0]||q[2]+8<=p[0]||p[3]+8<=q[1]||q[3]+8<=p[1]))
+  }
+  // A star is twice as wide and as tall as it is wide: on the ring of five it reaches its neighbour.
+  const [before]=edit(plain,ring,'set',{target:pell,property:'shape',value:'star'})
+  const [after]=edit(ten,ring,'set',{target:pell,property:'shape',value:'star'})
+  assert.equal(apart(before),false)
+  assert.equal(apart(after),true)
+  assert.equal(after.layout.axis,'ring')
+  // A change that crowds nothing moves nothing.
+  const [coloured]=edit(ten,ring,'set',{target:pell,property:'colour',value:'red'})
+  assert.deepEqual(nodes(coloured).map(o=>[o.x,o.y]),nodes(ring).map(o=>[o.x,o.y]))
+  // Placed by hand: the drawing is left as the visitor put it.
+  const [moved]=edit(ten,ring,'shift',{target:pell,direction:'up',distance:'400'})
+  const [kept]=edit(ten,moved,'set',{target:nodes(moved).find(o=>o.label==='Ines').id,property:'colour',value:'red'})
+  assert.equal(kept.layout.manual,true)
 })
