@@ -1,6 +1,6 @@
 # Current review · 24 December 2026, 16:25
 
-Only the current review is kept here. It is rewritten every hour while work goes on.
+Only the current review is kept here. **From 24 December, 16:58, by the owner's decision, it is no longer written every hour: the next review comes when the owner asks for one. Do not wait for it.** The text below is the review of 16:25.
 
 **Analysed:** wireVM-webmeet `d0e07dc` (15:48) with its PLAN.md and status.md, sop-llm-dataset `7c74107a`, nlu-demo `997364d` (no newer release). Model on the page and in the review slot: `d6169b05…`. Run this hour, loader path, tools of `d0e07dc`, with receipts: every hidden drawing set, the deletion requests, the lists and series, and a new hidden set of 60 layout requests.
 
