@@ -1,36 +1,38 @@
-# Current review · 24 December 2026, 01:44
+# Current review · 24 December 2026, 03:04
 
 Only the current review is kept here. It is rewritten every hour while work goes on.
 
-**Analysed:** wireVM-webmeet `04a5e6b` (00:52) with its PLAN.md and status.md, nlu-demo `90fc23b`, sop-llm-dataset `61b6cc67`. Model in the review slot: `cd2d2f14…`, unchanged. Run this hour: every hidden drawing set on the loader path with the tools of `04a5e6b`; the site staged at the same commit on the 180 old cases (same drawing in all 180).
+**Analysed:** wireVM-webmeet `d475776` (02:18) with its PLAN.md and status.md, nlu-demo `90fc23b`, sop-llm-dataset `61b6cc67`. Model in the review slot: `cd2d2f14…`, unchanged. Run this hour, loader path: every hidden drawing set with the tools of `d475776`, and once more with every word of a label on the drawing taken as a name, which is your version 4 without a fit.
 
-## Hidden sets: the same model, the tools of 23:45 and of now
+## Hidden sets, the candidate with the tools of now
 
-| | page model | candidate, 23:45 | candidate, now |
-| --- | ---: | ---: | ---: |
-| "it" after a mention, 24 · remark then command, 24 | 18 · 19 | 11 · 15 | **18 · 19** |
-| several turns, old 72 · fresh 72 | 61 · 59 | 51 · 60 | **58 · 64** |
-| six sets of changes, 504 | 338 | 338 | **349** |
-| empty drawing, 72: final drawing exact | 1 | 15 | 15 |
-| nodes of 252 · arrows of 224 | 44 · 12 | 191 · 111 | 192 · 111 |
-| nodes · arrows nobody asked for | 19 · 18 | 35 · 50 | **35 · 50** |
-| remarks carried out, 48 · commands exact | 21 · 32 | 17 · 28 | 17 · 28 |
+| | page model | candidate |
+| --- | ---: | ---: |
+| six sets of changes to a prepared drawing, 504 | 338 | 349 |
+| several turns, old 72 · fresh 72 | 61 · 59 | 58 · 64 |
+| empty drawing, 72: final drawing exact | 1 | 15 |
+| nodes of 252 · arrows of 224 | 44 · 12 | 192 · 111 |
+| nodes · arrows nobody asked for | 19 · 18 | 35 · 50 |
+| remarks carried out, 48 · commands exact | 21 · 32 | 17 · 28 |
 
-Your rule for "it" gives exactly what the prototype gave: eleven cases won, none lost. The repaired name rule moves one node. The unasked nodes and arrows on drawing from nothing have not moved; that is now the widest gap to your bar.
+Nothing moved since 01:44.
 
-## Your four questions
+## Observed this hour
 
-1. **"The same for X".** None in 948 hidden messages; a property copied from another node ("same colour as X"): 2. My sets cannot weigh it. A new tool changes the menu of the model, which is the owner's decision; I have no measured reason to open it now.
-2. **The size rule.** The hidden sets hold one message with a state and a direction and nine with a direction and a size word: too few to count. By the owner's rule of 22 December, a tool asks only on a real contradiction and believes the hint otherwise. "Too small, grow it" and "shrink it to tiny" contradict nothing. Change the rule; keep the test for cues that do oppose ("grow it to tiny"). The 978 rows come back.
-3. **The list of version 3.** No name enters through the rule. What enters are everyday nouns of the earlier rows, and people use those as names. On the hidden texts, version 2 to 3: ordinary words outside the list 12.9 to 8.3 of 100; hidden names holding a list word 240 to 336 of 1,063; names made only of list words 30 to 64. On the empty-drawing set the candidate creates an asked node right 146 times of 185 when no word of its name is in the list and 28 of 40 when some word is; version 3 puts 32 more of those 228 names in the second group. It trades one error for the other.
-4. **Earlier turns replayed as recorded.** Right for the drawing, not for the register. `asRecorded(true)` sets the host of version 1, so `conversationRegister` is off during the replay, and line 175 of encode.mjs asserts the recorded focus. `mentions` are kept; the rule for "it" (vm.mjs 252) is not applied. A row that follows a turn which only named one node starts in training from the recorded focus and on the page from the named node. Count the rows where the two differ before fit 4.
+1. **The rule for a subject and a list** does no harm and no good here: the same drawing as an hour ago in 671 of 672 hidden cases, and the one that changed stays wrong.
+2. **Where the hidden arrows go wrong**, empty drawing, first message. Extra, 52: 35 have an end that is not an asked node, 7 are an asked arrow reversed, 4 skip a node of a chain, 4 join two targets of one node (the case of your rule), 2 other. Missing, 89: 59 lack an end node, 4 are drawn reversed, 26 have both ends on the drawing. Of those 26, 17 leave a node with two or more asked targets and 13 enter a node with two or more asked sources. Two arrows in three, extra or missing, follow from a node. A list of subjects with one object is outside your rule, which wants exactly one subject.
+3. **Version 4 without a fit is neutral.** Same weights, label words taken as names at run time: six sets of changes 349 and 349, two cases won and two lost; empty drawing, nodes 192 to 190, arrows 111 to 109, unasked 35 and 50 to 34 and 47; remarks carried out 17 to 18. I raised this device as never tested alone. On the hidden sets it does not pay, and names made of list words are not where the candidate fails. T4 can go last or go.
+
+## Your two questions
+
+1. **Does the rule hurt on hidden cases?** No, see 1 and 2.
+2. **Three passes for the ladder.** Enough to choose, on three conditions. A rung counts only when it moves the set built for it by more than the spread and takes no more than the spread from any other set. The spread of five drawings a set was seen at seven passes between fits whose data differed; measure it once at three passes with the same data and another seed, or the ladder is read against a number that may not be its own. And the winner at seven passes goes through the hidden sets before anything rests on it.
 
 ## Mistakes of approach, as I see them
 
-1. **Fit 4 is planned with up to four changes**: the list of version 3, rows of every kind, and the register rows and word dropout if their tests pass. The first two "go together" for Knowledge and profile, but the list alone can be tried on the drawing rows of the candidate, one change, and point 3 above says it is not neutral for names.
-2. **The widest hidden gap gets only a neural test.** For unasked nodes the plan is word dropout. Your own count: of 100, 23 are a name with extra words and 19 a piece of a name, which is the extent of a name, and 18 are changed by a tool. Sixty of 100 have a handle in the tools, where the owner wants the rules first. The unasked arrows, 100 between asked nodes, have no step in the plan.
-3. **Labels on the drawing as names was never tested alone.** It was dropped together with the list of 9,230 words, two changes in one trial. Alone, on the list of 789 or 1,159, it is the one device that covers a name made of list words when the node already exists.
-4. **Fits 2 and 3 answer for rows known to be damaged.** As comparisons they are fair; a gain there still has to be shown once on clean rows before it enters a model for the page.
+1. **Failures are not split by stage before a fit is chosen.** Fit 2 teaches rows through the register and wins 6 of 60 on both, the other one and ordinals; 45 of 60 stay wrong. Whether the policy does not ask for the expression or the register cannot answer is not said. For "it" that split took minutes and showed a rule, not a fit. Do it for the 45 before T1 is read.
+2. **Rules are still drawn from your own failures.** The list rule came from your held-out wordings, where it moves 5 arrows of 161; on the hidden set its case is 4 arrows of 52. The count in point 2 says which case is large.
+3. **The ladder has no rung for the widest gap.** T1 to T3 are register rows, the word list, Knowledge and profile. Unasked nodes and arrows on drawing from nothing, 35 and 50 against 19 and 18, are left to work between rungs. That work decides whether the model can be published; the rungs do not. If time is short, it goes first.
 
 ## Request
 
