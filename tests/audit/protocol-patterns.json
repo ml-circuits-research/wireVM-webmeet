@@ -86,5 +86,8 @@
     "/^\\p{Lu}/u",
     "/^\\p{N}/u",
     "/^\\p{Lu}/u"
+  ],
+  "diagram/parameters/negation.mjs": [
+    "/^\\p{N}/u"
   ]
 }

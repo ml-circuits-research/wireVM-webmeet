@@ -211,6 +211,16 @@ async function act(state,input,ops,row,mode){
       tally('lookup through the register')
       return id
     }
+    // A node that the message does not name, in a message that speaks of all of them ("all nodes", "every node",
+    // "everything"): one lookup of those words gives every node, without those the message leaves out. Which
+    // nodes that is, is the tool's to say; the message must then work on each of them.
+    const every=!named?values.find(w=>{const t=said(w).split(' ');return t.some(k=>parameterBook.universal.includes(k))&&!t.some(k=>lookupBook.kind[k]==='edge')}):undefined
+    if(every){
+      calls.push({type:'tool.draw-find',args:{query:every.id}});found.push('all')
+      for(const o of before)if(o.kind==='node')known.add(o.id)
+      tally('lookup of all of a kind')
+      return id
+    }
     const query=named??(mode?pointing.map(value).find(Boolean):undefined)
     if(query){calls.push({type:'tool.draw-find',args:{query}});found.push([id])}
     // Neither named, nor pointed at, nor described: "The boss should be violet", where "the boss" is a nickname
@@ -351,7 +361,7 @@ async function act(state,input,ops,row,mode){
   if(!ops.length)calls.push(remark)
   // A lookup through the register is taught only when the message works on every node it gives.
   const used=new Set(calls.filter(c=>typeof c!=='function'&&c.type!=='tool.draw-find').flatMap(c=>Object.values(c.args)))
-  need(found.every(set=>set===null||set.length<2||set.every(k=>used.has(k))),'lookup found something else')
+  need(found.every(set=>set===null||set==='all'||set.length<2||set.every(k=>used.has(k))),'lookup found something else')
   const expectedStart=digest([tx.enc.features,tx.enc.handles]),expectedInput=digest([tx.enc.features]),targets=[]
   let i=0
   const r=await tx.predict({begin:()=>enc=>{
@@ -362,6 +372,8 @@ async function act(state,input,ops,row,mode){
   need(!r.error&&!r.partial&&!r.interrupted&&!r.consent,'editor: '+(r.error||r.interrupted||(r.consent?'consent':'partial')).split('\n')[0].slice(0,60))
   const lookups=r.observations.filter(w=>w.type==='draw.outcome')
   need(lookups.length===found.length&&lookups.every((w,j)=>found[j]===null?get(w,'status')==='missing':
+    // All of a kind: the message works on every node the lookup gave, and on no other through it.
+    found[j]==='all'?get(w,'status')==='found'&&all(w,'object').length>1&&all(w,'object').every(k=>used.has(k)):
     get(w,'status')==='found'&&all(w,'object').length===found[j].length&&all(w,'object').every(k=>found[j].includes(k))),'lookup found something else')
   // The executed drawing must be the declared one, object by object.
   const sure=(ok,why)=>{if(!ok)harm(row.say,calls,r,why)}
@@ -483,7 +495,9 @@ for(const [f,frame] of frames.entries()){
     const lower=r(4)===0&&!process.env.LABELS
     const labels=Object.fromEntries(slots.map((s,i)=>[s,lower?pool[i].toLowerCase():pool[i]]))
     // Unrelated neighbours, on every other board that is not blank.
-    const others=(talk?shown.board.nodes:shown.board).length&&r(2)?pool.slice(slots.length,slots.length+1+r(4)):[]
+    // A conversation that speaks of all the nodes gets none: its writer declared a change for every node of the board.
+    const speaksOfAll=talk&&frame.turns.flat().some(s=>s.text.toLowerCase().split(/[^a-z]+/).some(k=>parameterBook.universal.includes(k)))
+    const others=!speaksOfAll&&(talk?shown.board.nodes:shown.board).length&&r(2)?pool.slice(slots.length,slots.length+1+r(4)):[]
     let rows
     try{rows=await (talk?conversation:example)(shown,labels,k,others)}
     catch(e){if(/Rejected reading/.test(e.message)){tally('unread');continue}throw Error(frame.id+': '+e.stack)}

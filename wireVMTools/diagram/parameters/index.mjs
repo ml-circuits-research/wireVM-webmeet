@@ -29,6 +29,9 @@ function guard(c,scene,op,a,context){
       if(!entry)continue
       const removal=op==='delete'||op==='remove'
       if(entry.how==='negated'&&!removal&&pointsBack(context,(c.lookupBook??lookupBook).focus))continue
+      // An arrow is refused for an end that the message leaves out, "but not to Queue". A negated verb beside
+      // an arrow is mostly a correction of its direction: "Not Knife -> Weave, the other way round".
+      if(op==='arrow'&&entry.how!=='excepted')continue
       throw leftAlone(scene.objects.find(o=>o.id===id)?.label??id,entry,a)
     }
   }

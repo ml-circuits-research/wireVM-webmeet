@@ -61,6 +61,18 @@ test('a verb of wanting, a form of "be", "why not" and "keep it tiny" put nothin
     [w('c','nominal',['head','That']),w('d','clause',['form','declarative'],['verb','leaves'],['subject','→c'],['complement','→e']),w('e','nominal',['head','Store'])])
   for(const text of [need,wrong,why,tiny])assert.deepEqual(reach(text),{})
 })
+test('a name of several words with a number is out of reach as a whole',()=>{
+  const board=initial([['Silo 3 92','red'],['Bakery','red'],['Leave requests','red']])
+  // "Make all nodes blue except Silo 3 92."
+  const silo=reading([w('x0','clause',['form','imperative'],['verb','Make'],['modifier','blue'],['complement','→x1']),w('x1','nominal',['dependent','all'],['head','nodes']),
+    w('x2','relation',['marker','except'],['from','→x0'],['to','→x3']),w('x3','nominal',['head','Silo']),w('x5','nominal',['head','3']),w('x7','nominal',['head','92']),
+    w('x4','relation',['from','→x3'],['to','→x5']),w('x6','relation',['from','→x3'],['to','→x7'])])
+  assert.deepEqual([...outOfReach(requestScope(silo),board).keys()],[board.objects[0].id])
+  // "Leave requests to absences.": the node is named "Leave requests"; nothing is put out of reach.
+  const leaveRequests=reading([w('x0','clause',['form','imperative'],['verb','Leave'],['complement','→x1']),w('x1','nominal',['head','requests']),
+    w('x2','relation',['marker','to'],['from','→x0'],['to','→x3']),w('x3','nominal',['head','absences'])])
+  assert.equal(outOfReach(requestScope(leaveRequests),board).size,0)
+})
 test('a node named again outside the negation is in reach',()=>{
   assert.deepEqual(reach(again),{})
 })

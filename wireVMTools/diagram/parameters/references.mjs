@@ -1,5 +1,6 @@
 // A lookup may recover a fuller subject. Only an actual lookup creates a match.
 // In particular a failed lookup here never turns into an edit.
+import {outOfReach} from './negation.mjs'
 import defaults from '../lookup-book.mjs'
 import references from '../reference-book.mjs'
 import {lookupObjects} from '../lookup.mjs'
@@ -75,6 +76,19 @@ export function findParameters(c,scene,query,focus,context){
     if(result.status==='found'&&result.objects.length===1)
       context.references.push({id:result.objects[0],query:value})
     return result
+  }
+  // All of a kind: "all nodes", "every node", "everything", "all the arrows". The lookup gives every one of them,
+  // without those the message leaves out: "all nodes except Parser" (review of 24 December, 21:08: an exception
+  // over all nodes worked in none of 12 hidden messages; "Make all nodes blue." asked which one).
+  if(c.parameterRules?.lookup&&direct.status!=='found'){
+    const said=folded(query).split(' '),kinds=(c.lookupBook??defaults).kind
+    if(said.some(w=>book.universal.includes(w))){
+      const kind=said.some(w=>kinds[w]==='edge')?'edge':'node'
+      const barred=c.parameterRules.negation?outOfReach(context,scene):new Map()
+      const objects=scene.objects.filter(o=>o.kind===kind&&!barred.has(o.id)).map(o=>o.id)
+      if(objects.length>1)return receipt({status:'found',objects,basis:objects.map(()=>'all of a kind')},hits.length?{span:hits}:null,
+        'rule','all of a kind, without what the message leaves out',!segment)
+    }
   }
   // A name comes first: a node that is labelled "n3" is found by its label.
   if(c.parameterRules?.lookup&&direct.status!=='found'){

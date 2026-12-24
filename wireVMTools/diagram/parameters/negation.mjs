@@ -27,7 +27,11 @@ function reach(rows){
     if(w?.type==='syntax.coordination'&&!book.insteadWord.includes(fold(slots(w,'conjunction').join(' '))))return slots(w,'conjunct').flatMap(nominals)
     return w?.type==='syntax.nominal'?[w.id]:[]
   }
-  const put=(ids,how)=>{for(const id of ids)if(!out.has(id))out.set(id,how)}
+  // A nominal that holds an arrow sign is a typed drawing, "Requests <- Staff Rota <- Absences", and nothing in
+  // it is left alone.
+  const typed=id=>wires.get(id).slots.some(([k,t,v])=>t==='str'&&String(v).split(' ').some(part=>Object.hasOwn(book.arrowSymbol,part)))
+  const put=(ids,how)=>{for(const id of ids)if(!out.has(id)&&!typed(id))out.set(id,how)}
+  const subjects=new Set(rows.filter(w=>w.type==='syntax.clause').flatMap(w=>slots(w,'subject')))
   for(const w of rows){
     if(w.type==='syntax.clause'){
       const verb=fold(slots(w,'verb').join(' '))
@@ -46,11 +50,23 @@ function reach(rows){
       const marker=fold(slots(w,'marker').join(' ')),from=wires.get(slots(w,'from')[0])
       // "other than": the reading gives "than" with "other" as a modifier of the clause.
       const other=marker==='than'&&from?.type==='syntax.clause'&&slots(from,'modifier').some(m=>fold(m)==='other')
+      // "We're finished, except that Hill Barn should be a document": what follows is a clause of its own, and
+      // its subject is not left out of anything. The reading may give "that Hill Barn" as one nominal.
       if(book.exceptWord.includes(marker)||book.insteadWord.includes(marker)||other||slots(w,'negation').length)
-        put(nominals(slots(w,'to')[0]),'excepted')
+        put(nominals(slots(w,'to')[0]).filter(id=>!subjects.has(id)&&fold(slots(wires.get(id),'dependent')[0])!=='that'),'excepted')
     }else if(w.type==='syntax.coordination'&&book.insteadWord.includes(fold(slots(w,'conjunction').join(' ')))){
       // "Remove Cache instead of Parser": the second is the one left alone.
       put(slots(w,'conjunct').slice(1).flatMap(nominals),'excepted')
+    }
+  }
+  // A name of several words may be read as a nominal with others hanging from it by a relation without a
+  // marker: "Silo 3 92", "Grain Cart 88". They share its fate.
+  for(let grown=true;grown;){
+    grown=false
+    for(const w of rows)if(w.type==='syntax.relation'&&!slots(w,'marker').length&&!slots(w,'negation').length){
+      const from=slots(w,'from')[0],to=slots(w,'to')[0]
+      // Only a number hangs so from a name: "Requests <- Staff Rota" is two names and an arrow sign.
+      if(out.has(from)&&wires.get(to)?.type==='syntax.nominal'&&!out.has(to)&&/^\p{N}/u.test(slots(wires.get(to),'head').join(''))){out.set(to,out.get(from));grown=true}
     }
   }
   return out
