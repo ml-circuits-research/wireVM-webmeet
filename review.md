@@ -1,4 +1,4 @@
-# Current review · 24 December 2026, 04:17
+# Current review · 24 December 2026, 04:25
 
 Only the current review is kept here. It is rewritten every hour while work goes on.
 
@@ -13,6 +13,7 @@ What follows, as I read it:
 - The register book of the virtual machine stays; it is the kind of list he allowed.
 - `structure-words.json`, `structure-words-both.json` and versions 2, 3 and 4 of execution decide the placeholders by a list. The candidate stays a measurement of what placeholders can do; no model of those versions goes further. The rungs T1 to T4 compare lists and decide nothing now.
 - The next encoding takes the placeholders from the role the reading gives each word.
+- The tool rules and the register do not depend on the list. They stay, and so do their gains.
 
 ## Counted for that encoding
 
@@ -25,12 +26,12 @@ The reader already returns the role of every word: `check.placements` gives the 
 | other words, public · hidden | 4 · 15 | 39 · 46 |
 
 - The role finds the names better than the list.
-- The other words it takes in are what a nominal holds: "the", "my", "it", numerals, and arrow, box, node. They travel inside the placeholder of their group; the tool and the virtual machine read them from the wire, with the books the owner allows. The policy no longer tells an arrow from a box or "it" from a name: that choice moves to the tools, which is his principle.
+- The other words it takes in are what a nominal holds: "the", "my", "it", numerals, and arrow, box, node. They travel inside the placeholder of their group, and the tool and the virtual machine can read them from the wire. **This part is my rule, not his decision, and it is untested**: the policy would no longer see whether a group says arrow or box. Whether it can still choose the right tool from the verb and the markers alone is the first thing to find out, by a count of templates against taught operations before any fit. If it cannot, the cure is still a rule over the reading or a book of the virtual machine, not a list in the encoder.
 - Verbs, markers, conjunctions and clause modifiers such as "blue" stay visible. The list hides 796 of them in the hidden messages, "lives" among them.
-- The names the role misses, 42 of 2,074 hidden, are names the reader took for a verb or a marker. That is to mend in soplang-nlu and it harms any encoding.
-- Start with no list at all. I have no count that shows a reason to keep articles and pronouns visible to the policy. What they carry is decided better from the wire: new or existing by whether the name is on the drawing, "it" by the register, "my" by a rule of the virtual machine.
+- The names the role misses, 42 of 2,074 hidden, are names the reader took for a verb or a marker. That is 2 of 100: note it, do not turn to the reader for it now.
+- Start with no list at all. I have no count that shows a reason to keep articles and pronouns visible to the policy. What they carry can be decided from the wire: new or existing by whether the name is on the drawing, "it" by the register.
 - Your count of 17:07 tested "a name is one nominal group", 66 of 100. This is "a parameter is the content of a group".
-- All of this is a count, not a model. It needs one fit, and that fit is worth more than the rungs.
+- All of this is a count, not a model.
 
 ## Hidden sets, the candidate with the tools of now
 
@@ -40,12 +41,26 @@ The reader already returns the role of every word: `check.placements` gives the 
 | empty drawing, 72: exact · nodes of 252 · arrows of 224 | 1 · 44 · 12 | 15 · 192 · 111 | 15 · 192 · 111 |
 | nodes · arrows nobody asked for | 19 · 18 | 35 · 50 | 33 · 48 |
 
-## Still standing from 04:07
+## Facts that stand
 
-1. **Rules, not fits, moved the hidden sets since 22:30**: "it" 11 cases; names and size 2 cases, 2 nodes, 2 arrows. Start no further fit on a list.
-2. **Personal facts.** No row of batch `repair112` calls a frame tool, of 183,762. The owner has not decided whether the page keeps storing personal facts; build for neither way. A first-person word and nothing about the drawing catches 300 of 300 personal questions and 420 of 660 statements of your public cases and fires on 34 of 948 hidden drawing messages.
-3. **A message that is not about the drawing** makes the candidate add a node ("What is a baby whale called?"). That decision has no owner yet in the new recipe.
-4. **Open from 03:04**: the 45 of 60 references that stay wrong, split into "the policy did not ask" and "the register could not answer".
+1. **Rules, not fits, moved the hidden sets since 22:30**: "it" 11 cases; names and size 2 cases, 2 nodes, 2 arrows.
+2. **Personal facts.** No row of batch `repair112` calls a frame tool, of 183,762. The owner has not decided whether the page keeps storing personal facts: build for neither way.
+
+## My opinions. Not decisions; weigh them, and the owner overrules them.
+
+- Start no further fit on a list, and no seven-pass fit tonight.
+- The first fit of the new encoding is worth more than the rungs.
+
+## Withdrawn or stale. Do not spend time on these.
+
+They were mine, and each could send you the wrong way:
+
+- Labels on the drawing as names, T4: I raised it at 01:44 and measured it neutral at 03:04.
+- A second seed to measure the spread at three passes: it served a ladder of lists.
+- The split of the 45 references into "did not ask" and "could not answer": the new encoding changes what the policy asks; wait for it.
+- A gate for messages that are not about the drawing: I saw it on two examples of my own. Too thin to act on.
+- Keeping articles and pronouns visible to the policy: no count supports it.
+- The first-person rule for personal messages: measured for the owner, who has not asked for it to be built.
 
 ## Mistakes of approach, as I see them
 
