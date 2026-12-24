@@ -20,9 +20,14 @@ export function statedDeletion(c,scene,a,context){
   const arrow=p=>!p.literal&&(kinds[p.key]==='edge'||book.nodeWord.includes(p.key)&&!book.nodeNoun.includes(p.key))
   const nominal=p=>!p.symbol&&p.types.every(t=>t==='syntax.nominal')
   const verb=p=>!p.symbol&&p.roles.includes('verb')
-  const refuse=(chosen,reason,stated)=>{
-    throw Object.assign(Error(stated),{resolution:{...note('delete',a,scope,'refuse',undefined,chosen,reason),overrode:false}})
+  // removes: the nodes at the ends of an arrow that the request removes. Kept for the calls that follow in this
+  // part of the message: an arrow drawn between them would contradict the request as well.
+  const refuse=(chosen,reason,stated,removes)=>{
+    const resolution={...note('delete',a,scope,'refuse',undefined,chosen,reason),overrode:false}
+    if(removes)context.refusals?.push({removes})
+    throw Object.assign(Error(stated),{resolution})
   }
+  const nodesAt=wires=>[...new Set(scope.mentions.filter(m=>m.span.some(p=>p.wires.some(w=>wires.has(w)))).map(m=>m.id))]
   // What a verb says to stay: the subject of "stay" and "remain", what "keep" acts on.
   const staying=p=>verb(p)&&(book.stayWord.includes(p.key)||book.keepWord.includes(p.key))&&
     !all.some(q=>q.sentence===p.sentence&&q.roles.includes('negation')&&q.wires.some(w=>p.wires.includes(w)))
@@ -55,13 +60,15 @@ export function statedDeletion(c,scene,a,context){
     // The verb that governs the mention: the nearest one before it in its sentence.
     const before=line.filter(p=>verb(p)&&p.index<first.index).at(-1)
     if(before&&book.unlinkWord.includes(before.key))
-      refuse([before],'the verb removes a connection','That asks to remove a connection, which I cannot do yet. “'+item.label+'” stays.')
+      refuse([before],'the verb removes a connection','That asks to remove a connection, which I cannot do yet. “'+item.label+'” stays.',
+        [...new Set(scope.mentions.filter(m=>m.span[0].sentence===first.sentence).map(m=>m.id))])
     // What that verb acts on: the first nominal after it, or the first of the sentence when no verb comes before.
     // It is an arrow, and the node is one of its ends: named after it through "from", "to" or "between".
     const object=line.find(p=>nominal(p)&&(!before||p.index>before.index))
     const head=object&&line.filter(p=>p.wires[0]===object.wires[0]&&p.index<first.index).find(arrow)
-    if(head&&first.wires.some(w=>ends([...head.wires,...(before?.wires??[])]).has(w)))
-      refuse([head],'the request removes an arrow','That asks to remove an arrow, which I cannot do yet. “'+item.label+'” stays.')
+    const tips=head&&ends([...head.wires,...(before?.wires??[])])
+    if(head&&first.wires.some(w=>tips.has(w)))
+      refuse([head],'the request removes an arrow','That asks to remove an arrow, which I cannot do yet. “'+item.label+'” stays.',nodesAt(tips))
     // A clause that says the node stays, and is not denied.
     for(const p of line){
       if(!staying(p))continue

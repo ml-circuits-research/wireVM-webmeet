@@ -1,6 +1,6 @@
 // Tool-local parameter resolution. The operation and its typed subject have
 // already passed the current menu and object checks in the virtual machine.
-import {arrowParameters} from './arrow.mjs'
+import {arrowParameters,anotherArrow} from './arrow.mjs'
 import {statedArrow,statedPairs} from './pairs.mjs'
 import {completeLabel} from './label.mjs'
 import {wholeName} from './whole-name.mjs'
@@ -14,6 +14,21 @@ export {requestScope} from './scope.mjs'
 
 export function parameters(c,scene,op,a,context){
   if(!context)return a
+  const settled=resolved(c,scene,op,a,context)
+  // An arrow asked for where one already runs between the same two nodes in the same direction is refused, and the
+  // reply says that it is there. Unless the request asks for one more: "a second arrow", "another arrow".
+  // The 10 taught rows that draw such an arrow, of 86,646 with an arrow, all say so.
+  // A refusal and not a lookup result: handed the arrow as found, the model of the page went on to rename it.
+  if(op==='arrow'&&c.reuseArrows&&!anotherArrow(c,context)){
+    const label=id=>scene.objects.find(o=>o.id===id)?.label
+    if(scene.objects.some(o=>o.kind==='edge'&&o.start===settled.from&&o.end===settled.to))
+      throw Object.assign(Error('An arrow from “'+label(settled.from)+'” to “'+label(settled.to)+'” is already on the drawing.'),
+        {resolution:{rule:'arrow',decision:'refuse',confidence:'strong',overrode:false,hint:{...a},reason:'the drawing already has this arrow',
+          segment:null,consumed:[],used:[],skipped:[]}})
+  }
+  return settled
+}
+function resolved(c,scene,op,a,context){
   const rules=c.parameterRules??{}
   if(rules.arrow&&op==='arrow'){
     const stated=rules.pairs&&statedArrow(scene,a,context)
@@ -24,7 +39,16 @@ export function parameters(c,scene,op,a,context){
     }
     const result=arrowParameters(scene,a,context,rules.pairs&&statedPairs(context.parts,scene))
     context.notes.push(result)
-    return {...a,...result.resolved}
+    a={...a,...result.resolved}
+    // The request removes an arrow between these two nodes: a deletion in this part of the message was refused
+    // for that. Drawing one between them, either way, contradicts the request as much as deleting a node did.
+    const removed=rules.delete&&context.refusals?.find(n=>n.removes.includes(a.from)&&n.removes.includes(a.to))
+    if(removed){
+      const label=id=>scene.objects.find(o=>o.id===id)?.label
+      throw Object.assign(Error('That asks to remove an arrow between “'+label(a.from)+'” and “'+label(a.to)+'”, which I cannot do yet. No arrow was drawn.'),
+        {resolution:{...result,decision:'refuse',overrode:false,confidence:'strong',reason:'the request removes an arrow between these nodes'}})
+    }
+    return a
   }
   if((rules.name||context.selected)&&(op==='node'||op==='rename'||op==='set'&&a.property==='label')){
     const result=rules.name==='whole'?wholeName(c,scene,a,context):rules.name?completeLabel(c,scene,a,context):nameParameters(scene,a,context)

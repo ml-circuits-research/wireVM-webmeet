@@ -1,4 +1,4 @@
-// An arrow that is already on the drawing is not drawn a second time. Executor contract only: the calls in this
+// An arrow that is already on the drawing is not drawn a second time: the call is refused. Executor contract only: the calls in this
 // file are fixtures and receive no policy credit.
 import {test,after} from 'node:test'
 import assert from 'node:assert/strict'
@@ -32,12 +32,15 @@ async function run(state,steps,executor=active,said=reading){
   const tx=request(executor,state,said)
   return tx.predict({begin:()=>()=>steps[k++]??null})
 }
-test('an arrow asked for where one already runs the same way is that arrow, and the reply says so',async()=>{
+test('an arrow asked for where one already runs the same way is refused, and the reply says that it is there',async()=>{
   const {state,id}=board()
   const r=await run(state,[arrow(id('Kiln'),id('Crating'))])
-  assert.equal(r.error,undefined)
-  assert.deepEqual(edges(r.session),edges(state))
-  assert.match(r.response,/An arrow from “Kiln” to “Crating” is already on the drawing\./)
+  assert.match(r.error,/An arrow from “Kiln” to “Crating” is already on the drawing\./)
+  assert.deepEqual(edges(r.session??state),edges(state))
+  assert.equal(r.receipts[0].resolution.decision,'refuse')
+  // An edit that follows it in the same message is kept.
+  const two=await run(state,[arrow(id('Kiln'),id('Crating')),arrow(id('Crating'),id('Broker'))])
+  assert.deepEqual(edges(two.session),[...edges(state),id('Crating')+'>'+id('Broker')])
 })
 test('the other direction and another pair of nodes are new arrows; without the setting a second one is drawn',async()=>{
   const {state,id}=board()

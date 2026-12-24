@@ -61,9 +61,9 @@ export function checkEffect(wires,mem,writes=[],endpointHints=false,targetHints=
     targets??={profile:targetProfile(profile),effects}
     table=targets
   }
-  // Asking for a node or an arrow that is already there only finds it. The result is that of a lookup.
-  if((wires[0]?.type==='tool.draw-node'||wires[0]?.type==='tool.draw-arrow')&&wires[1]?.type==='draw.outcome')
-    table={...table,effects:{...table.effects,[wires[0].type]:table.effects['tool.draw-find']}}
+  // Asking for a node that is already there only finds it. The result is that of a lookup.
+  if(wires[0]?.type==='tool.draw-node'&&wires[1]?.type==='draw.outcome')
+    table={...table,effects:{...table.effects,'tool.draw-node':table.effects['tool.draw-find']}}
   return checkDeclaredEffect(table,wires,mem,writes)
 }
 

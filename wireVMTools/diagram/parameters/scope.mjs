@@ -38,7 +38,9 @@ export function requestScope(sentences,segments=false){
         types:ids.map(id=>wires.get(id).type)})
     }
   }
-  return {parts,notes:[],references:[],spans:segments?sourceSegments(sentences):undefined,
+  // refusals: what a refused call established about the request, for the calls that follow in this part of the
+  // message. Unlike the notes it outlives the call: a failed call takes its notes back.
+  return {parts,notes:[],references:[],refusals:[],spans:segments?sourceSegments(sentences):undefined,
     completeReading:sentences.completeReading}
 }
 

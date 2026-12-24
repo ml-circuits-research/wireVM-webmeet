@@ -131,6 +131,13 @@ test('a node is not deleted where its sentence removes an arrow or says that the
     ['Delete','c'],['the','a'],['arrow','a'],['from','r'],['Login','n'],['to','s'],['Admin','m'],['Panel','m'])
   assert.throws(()=>remove(arrowGone(),'obj1'),/remove an arrow/)
   assert.throws(()=>remove(arrowGone(),'obj2'),/remove an arrow/)
+  // After that refusal no arrow is drawn between the two ends in the same part of the message, either way.
+  const part=arrowGone()
+  assert.throws(()=>remove(part,'obj1'),/remove an arrow/)
+  assert.throws(()=>parameters(d,scene,'arrow',{from:'obj1',to:'obj2'},part),/No arrow was drawn/)
+  assert.throws(()=>parameters(d,scene,'arrow',{from:'obj2',to:'obj1'},part),/No arrow was drawn/)
+  // The same arrow where no deletion was refused goes through: the tool does not read removal by itself.
+  assert.equal(parameters(d,scene,'arrow',{from:'obj1',to:'obj2'},arrowGone()).to,'obj2')
   // "Unlink Login and Manager".
   const unlinked=scope([clause('c','Unlink',ref('complement','k')),wire('k','syntax.coordination',str('conjunction','and'),ref('member','n'),ref('member','m')),
     nominal('n','Login'),nominal('m','Manager')],['Unlink','c'],['Login','n'],['and','k'],['Manager','m'])
