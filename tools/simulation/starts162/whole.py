@@ -24,9 +24,10 @@ rate, seed, smoke = float(os.environ.get('RATE', .00015)), int(os.environ.get('S
 passes = max(passes, 1)
 packs = sorted(str(p.relative_to(runs)) for folder in folders for p in folder.glob('pack-*') if p.is_dir())
 versions = {int((folder/'execution.txt').read_text()) for folder in folders}
-# One version of execution, or 7 beside 8: version 8 is version 7 with tools appended to the menu, so rows packed
-# for 7 mean the same under 8. The check below holds them to that.
-assert packs and (len(versions) == 1 or versions == {7, 8}) and not list(out.parent.glob(out.name+'-pass*'))
+# One version of execution, or 7 beside 8 and 9: version 8 is version 7 with tools appended to the menu, so rows
+# packed for 7 mean the same under 8; version 9 is version 8 with another order of the nodes in a layout, which the
+# policy is not shown. The check below holds them to that.
+assert packs and (len(versions) == 1 or versions <= {7, 8, 9}) and not list(out.parent.glob(out.name+'-pass*'))
 execution = max(versions)
 torch.set_num_threads(2)
 parent = runs/'repair112/wireVSS-mass38-repair112-731-joint.zip'

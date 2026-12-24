@@ -107,6 +107,23 @@ function arrange(c,seq,objects,axis){
     }
     const rows=[],positions=new Map()
     for(const [key,depth] of levels)(rows[depth]??=[]).push(key)
+    // Where the version of execution asks for it (owner, 24 December: arrows should run over each other as little
+    // as possible): going down, every row is put in the order of the mean place of the nodes it is linked to in
+    // the row above, so that the children of the left node stand left. A node without such a link keeps its place.
+    if(c.layoutOrder){
+      const linked=new Map(seq.map(o=>[o.id,[]]))
+      for(const {start,end} of objects)if(linked.has(start)&&linked.has(end)){linked.get(start).push(end);linked.get(end).push(start)}
+      const place=new Map()
+      rows.forEach((row,d)=>{
+        const own=i=>(2*i-row.length+1)/2
+        const mean=(k,i)=>{
+          const above=linked.get(k).filter(q=>levels.get(q)===d-1).map(q=>place.get(q))
+          return above.length?above.reduce((x,y)=>x+y,0)/above.length:own(i)
+        }
+        if(d)row.splice(0,row.length,...row.map((k,i)=>[k,mean(k,i),i]).sort((x,y)=>x[1]-y[1]||x[2]-y[2]).map(x=>x[0]))
+        row.forEach((k,i)=>place.set(k,own(i)))
+      })
+    }
     rows.forEach((row,d)=>row.forEach((k,i)=>{
       const offset=2*i-row.length+1
       positions.set(k,axis==='tree'?[Math.floor(offset*(w+76)/2),d*(h+112)]:[d*(w+128),Math.floor(offset*(h+76)/2)])
@@ -116,6 +133,55 @@ function arrange(c,seq,objects,axis){
   else throw Error('Unknown layout')
   const x=seq[0].x-cells[0][0],y=seq[0].y-cells[0][1]
   return seq.map((o,i)=>({...o,x:x+cells[i][0],y:y+cells[i][1]}))
+}
+// Which node stands where in a layout of fixed places: a ring, a row, a grid, a hub, a figure (owner, 24 December:
+// when the layout changes, the arrows should run over each other as little as possible). The places are those of
+// the layout. Counted for an order: every two arrows that cross, and twice every arrow that runs over a node it
+// does not end at. Two nodes change places only where that count gets strictly lower, so a drawing without arrows,
+// or one that is already clear, keeps its order. A tree and a flow take their places from the arrows themselves.
+const overNode=2
+function crosses([ax,ay],[bx,by],[cx,cy],[dx,dy]){
+  const side=(px,py,qx,qy,rx,ry)=>Math.sign((qx-px)*(ry-py)-(qy-py)*(rx-px))
+  return side(ax,ay,bx,by,cx,cy)*side(ax,ay,bx,by,dx,dy)<0&&side(cx,cy,dx,dy,ax,ay)*side(cx,cy,dx,dy,bx,by)<0
+}
+function apart([px,py],[ax,ay],[bx,by]){
+  const dx=bx-ax,dy=by-ay,length=dx*dx+dy*dy
+  const t=length?Math.max(0,Math.min(1,((px-ax)*dx+(py-ay)*dy)/length)):0
+  return Math.hypot(px-ax-t*dx,py-ay-t*dy)
+}
+function untangled(c,seq,objects,axis){
+  const n=seq.length
+  if(axis==='tree'||axis==='flow'||n<3||n>48)return seq
+  const index=new Map(seq.map((o,i)=>[o.id,i]))
+  const arrows=objects.filter(o=>o.kind==='edge'&&index.has(o.start)&&index.has(o.end)&&o.start!==o.end).map(o=>[index.get(o.start),index.get(o.end)])
+  if(!arrows.length)return seq
+  const places=arrange(c,seq,objects,axis).map(o=>[o.x,o.y])
+  const rects=seq.map(o=>dimensions(c,o)),near=Math.min(Math.max(...rects.map(r=>r[0])),Math.max(...rects.map(r=>r[1])))/2
+  // at[i]: the place of node i.
+  const at=seq.map((_,i)=>i)
+  const count=()=>{
+    let total=0
+    for(const [a,[s,e]] of arrows.entries()){
+      const from=places[at[s]],to=places[at[e]]
+      for(let k=0;k<n;k++)if(k!==s&&k!==e&&apart(places[at[k]],from,to)<near)total+=overNode
+      for(const [u,v] of arrows.slice(a+1))if(u!==s&&u!==e&&v!==s&&v!==e&&crosses(from,to,places[at[u]],places[at[v]]))total++
+    }
+    return total
+  }
+  let best=count()
+  for(let pass=0;pass<8&&best;pass++){
+    let better=false
+    for(let i=0;i<n;i++)for(let j=i+1;j<n&&best;j++){
+      [at[i],at[j]]=[at[j],at[i]]
+      const now=count()
+      if(now<best){best=now;better=true}
+      else [at[i],at[j]]=[at[j],at[i]]
+    }
+    if(!better)break
+  }
+  const order=[]
+  seq.forEach((o,i)=>{order[at[i]]=o})
+  return order
 }
 // The preset is part of the scene, so a failed transaction, undo or redo restores
 // both geometry and placement policy. Never feed a hidden action to the predictor.
@@ -236,9 +302,12 @@ function apply(config,scene,op,a){
       return add(scene,'group',a.name,{members:[...a.members].sort()})
     }
     require(arrangements.includes(a.axis),'Unknown layout')
-    const [result,focus]=seq.length<2?[next({}),seq[0]?.id??'']:update(arrange(config,seq,objects,a.axis))
+    // The whole drawing laid out anew takes the order with the fewest arrows over each other; a part of it that
+    // the request names keeps the order of the request.
+    const members=whole&&config.layoutOrder?untangled(config,seq,objects,a.axis):seq
+    const [result,focus]=seq.length<2?[next({}),seq[0]?.id??'']:update(arrange(config,members,objects,a.axis))
     if(!scene.layout)return [result,focus]
-    const layout=whole?{axis:a.axis,order:[...a.members],manual:false}:{...scene.layout,manual:true}
+    const layout=whole?{axis:a.axis,order:members.map(o=>o.id),manual:false}:{...scene.layout,manual:true}
     return [{...result,layout},focus]
   }
   if(op==='clear'||op==='clear-chart')return [next({bars:[],objects:op==='clear'?[]:objects}),'']

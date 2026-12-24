@@ -36,6 +36,12 @@ export function editorExecution(parameters=editorParameters){
 //      links connects a selection by the arrows its layout suggests, sketch draws what a message tells about a
 //      subject, discussion switches drawing from the discussion on or off. Owner, 24 December, 15:00 and 18:20.
 //      An archive of version 7 is widened by tools/simulation/starts162/widen.py: every row it has stays as it is.
+//   9  under test: version 8 where a layout of the whole drawing chooses which node stands where, so that arrows
+//      cross each other and run over other nodes as little as possible, and a tree or a flow orders every row by
+//      the row above (wireVMTools/diagram/scene.mjs). Owner, 24 December, 20:40. The policy is shown no place of
+//      a node, so its input and its menu are those of version 8 and an archive of version 8 runs as it is
+//      (tools/simulation/starts162/advance.py). Rows recorded under version 8 replay under version 8 only: the
+//      places after a layout differ.
 // visible: the words of the books of the editor that a version by role shows the policy, as a file pinned by its
 // hash. The books go on growing with the tools; a fitted model keeps the words it was fitted with.
 const light=Object.freeze({...editorExecution(),statesMisses:true,statesUntouched:true,reuseNodes:true,reuseArrows:true,
@@ -85,6 +91,17 @@ export const executions=Object.freeze({
   8:Object.freeze({
     host:light,
     // Read before the menu is compiled: the host and the policy get the appended tools.
+    extensions:true,
+    placeholders:'role',
+    visible:'visible-words.json',
+    visibleSha256:'6777abb458432f2302c9f4668f5d939921b64f25828279449d45f00e20e2f5e2',
+    words:'structure-words.json',
+    wordsSha256:'6c7a79597545a25c076cab8faa6ca8610091332f8631331da97d1fc2e83644af',
+    unknown:'coded',
+    splitter:'cutter-r3.json'
+  }),
+  9:Object.freeze({
+    host:Object.freeze({...light,layoutOrder:true}),
     extensions:true,
     placeholders:'role',
     visible:'visible-words.json',
