@@ -178,7 +178,16 @@ export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same,scope,regist
         }
         const {named,relations}=told(scope?.sentences??[],a.subject)
         const node=k=>scene.objects.find(o=>o.id===k&&o.kind==='node')
-        const byLabel=name=>scene.objects.find(o=>o.kind==='node'&&o.label.toLowerCase()===name.toLowerCase())
+        // A thing is the node of that name, or the one node whose name ends with it or with which it ends:
+        // "the ferry" after "the small ferry". Two nodes that fit leave it a thing of its own.
+        const byLabel=name=>{
+          const nodes=scene.objects.filter(o=>o.kind==='node'),words=v=>v.toLowerCase().split(' ')
+          const exact=nodes.find(o=>o.label.toLowerCase()===name.toLowerCase())
+          if(exact)return exact
+          const ends=(long,short)=>long.length>short.length&&short.every((v,i)=>v===long[long.length-short.length+i])
+          const near=nodes.filter(o=>ends(words(o.label),words(name))||ends(words(name),words(o.label)))
+          return near.length===1?near[0]:undefined
+        }
         // A name that an arrow already carries as its label gets the next free one.
         const make=name=>{[scene,focus]=edit(c,scene,'node',{name:fresh(scene,name)});return focus}
         // The speaker is one node through the conversation: named as he names himself, "Me" until he does.

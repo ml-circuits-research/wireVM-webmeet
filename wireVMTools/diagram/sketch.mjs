@@ -19,8 +19,18 @@ export function told(sentences,value){
   for(const rows of sentences){
     const wires=new Map(rows.map(w=>[w.id,w]))
     const phrase=w=>[...slots(w,'dependent'),...slots(w,'head')].join(' ')
+    // The name of a node: the words of the nominal without its determiners. Where the nominal ends in a name,
+    // "my neighbour Ines", "her daughter Mila", the node is the name with the capitalised words before it,
+    // "Ines", "Old Pell": the same person is then one node however she is introduced.
     const label=w=>{
-      const name=[...slots(w,'dependent').filter(v=>!has(book.determiner,v)),...slots(w,'head')].join(' ')
+      const words=[...slots(w,'dependent').filter(v=>!has(book.determiner,v)),...slots(w,'head')]
+      const capital=v=>/^\p{Lu}/u.test(v)
+      let from=0
+      if(words.length>1&&capital(words.at(-1))){
+        from=words.length-1
+        while(from>0&&capital(words[from-1]))from--
+      }
+      const name=words.slice(from).join(' ')
       return name.charAt(0).toUpperCase()+name.slice(1)
     }
     const nominals=id=>{

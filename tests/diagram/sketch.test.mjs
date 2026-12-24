@@ -74,6 +74,15 @@ test('a phrase before the subject sets the scene and "it" as the thing acted on 
     w('c','syntax.nominal',['head','it']),w('d','syntax.relation',['marker','on'],['from','→b'],['to','→e']),w('e','syntax.nominal',['dependent','the'],['head','bus'])]]
   assert.deepEqual(told(bus,'Grandma').relations.map(show),['Grandma brought on Bus'])
 })
+test('a nominal that ends in a name is the node of that name',()=>{
+  const rows=[[w('a','syntax.nominal',['dependent','My'],['dependent','neighbour'],['head','Ines']),
+    w('b','syntax.clause',['form','declarative'],['verb','held'],['subject','→a'],['complement','→c']),w('c','syntax.nominal',['dependent','the'],['dependent','old'],['head','lid']),
+    w('d','syntax.nominal',['dependent','Old'],['head','Pell']),w('e','syntax.clause',['form','declarative'],['verb','thanked'],['subject','→d'],['complement','→f']),
+    w('f','syntax.nominal',['dependent','her'],['dependent','daughter'],['head','Mila'])]]
+  assert.deepEqual(told(rows,'My neighbour Ines').relations.map(show),['Ines held Old lid'])
+  assert.deepEqual(told(rows,'Ines').relations.map(show),['Ines held Old lid'])
+  assert.deepEqual(told(rows,'Old Pell').relations.map(show),['Old Pell thanked Mila'])
+})
 test('"I" and "we" are the same speaker',()=>{
   // "I am Petra. We keep sheep."
   const petra=[[w('w1','syntax.nominal',['head','I']),w('w2','syntax.clause',['form','declarative'],['verb','am'],['subject','→w1'],['complement','→w3']),w('w3','syntax.nominal',['head','Petra']),

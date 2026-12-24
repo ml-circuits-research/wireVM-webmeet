@@ -91,6 +91,16 @@ test('sketch draws what the message tells about its subject, and the layout that
   assert.deepEqual(edges(next.session.scene).slice(-1),['Sam drive Van'])
   assert.equal(nodes(next.session.scene).length,5)
 })
+test('a thing told of again with fewer words is the same node',async()=>{
+  const first=reading([w('a','nominal',['head','Ana']),w('b','clause',['form','declarative'],['verb','pilot'],['subject','→a'],['complement','→c']),
+    w('c','nominal',['dependent','the'],['dependent','small'],['head','ferry'])])
+  const second=reading([w('a','nominal',['head','Rui']),w('b','clause',['form','declarative'],['verb','painted'],['subject','→a'],['complement','→c']),
+    w('c','nominal',['dependent','the'],['head','ferry'])])
+  let r=await run(start(initial([])),first,[{type:'tool.draw-sketch',args:{subject:'literal.Ana'}}])
+  r=await run(r.session,second,[{type:'tool.draw-sketch',args:{subject:'literal.Rui'}}])
+  assert.deepEqual(nodes(r.session.scene).map(o=>o.label),['Ana','Small ferry','Rui'])
+  assert.deepEqual(edges(r.session.scene),['Ana pilot Small ferry','Rui painted Small ferry'])
+})
 test('discussion switches the sketch off and on by the wording, and the switch outlives the message',async()=>{
   const stop=reading([w('c','clause',['form','imperative'],['verb','Stop']),w('d','clause',['form','nonfinite'],['verb','drawing'],['complement','→e']),
     w('e','nominal',['dependent','my'],['head','story']),w('r','relation',['from','→c'],['to','→d'])])

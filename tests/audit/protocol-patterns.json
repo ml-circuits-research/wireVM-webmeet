@@ -83,6 +83,7 @@
     "/e$/"
   ],
   "diagram/sketch.mjs": [
+    "/^\\p{Lu}/u",
     "/^\\p{N}/u",
     "/^\\p{Lu}/u"
   ]
