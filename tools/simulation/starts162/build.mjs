@@ -233,7 +233,8 @@ async function act(state,input,ops,row,mode){
     if(op==='links'){
       // ["links"] or ["links","ring"]: every node is selected and the selection is connected as the layout
       // suggests. Which arrows, and their labels, is the tool's to decide: what is declared is the call.
-      need(before.filter(o=>o.kind==='node').length+ops.filter(o=>o[0]==='node').length>=2,'two nodes at least')
+      // Nodes made earlier in the same message count: by name, by a number, by a series.
+      need(before.filter(o=>o.kind==='node').length+ops.reduce((n,o)=>n+(o[0]==='node'?1:o[0]==='count'?o[1]:o[0]==='series'?o[3]-o[2]+1:0),0)>=2,'two nodes at least')
       if(a)need(values.some(w=>said(w).split(' ').some(k=>parameterBook.layoutWord[k]===a)),'layout word not reachable')
       calls.push(enc=>({type:'tool.draw-all',args:{revision:last(enc,'tool.draw-all','revision')}}),
         enc=>({type:'tool.draw-links',args:{members:last(enc,'tool.draw-links','members')}}))
@@ -301,7 +302,7 @@ async function act(state,input,ops,row,mode){
     }else if(op==='count'){
       // ["count",10]: "Create 10 nodes". The policy points at the number with the word for nodes; the node tool
       // names them L and the next free numbers.
-      const name=values.filter(w=>{const t=said(w).split(' ');return t.includes(String(a))&&t.some(k=>parameterBook.nodeNoun.includes(k))})
+      const name=values.filter(w=>{const t=said(w).split(' ');return t.some(k=>k===String(a)||parameterBook.cardinal[k]===a)&&t.some(k=>parameterBook.nodeNoun.includes(k))})
         .sort((x,y)=>said(x).length-said(y).length)[0]?.id
       need(name,'number of nodes not reachable')
       calls.push({type:'tool.draw-node',args:{name}})

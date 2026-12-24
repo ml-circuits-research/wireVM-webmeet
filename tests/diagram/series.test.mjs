@@ -43,6 +43,10 @@ test('two names with the same stem and rising numbers are a series; names that f
 })
 test('a number of nodes without names is numbered on from the labels of the drawing; a number that differs is refused',()=>{
   assert.deepEqual(read('3 nodes',empty,['3','nodes']).series,['L1','L2','L3'])
+  // The number may be said as a word.
+  assert.deepEqual(read('four nodes',empty,['four','nodes']).series,['L1','L2','L3','L4'])
+  assert.deepEqual(read('Nine boxes',empty,['Nine','boxes']).series,['L1','L2','L3','L4','L5','L6','L7','L8','L9'])
+  assert.equal(read('Parser',empty,['two','nodes'],'Parser','Cache').series,undefined)
   assert.deepEqual(read('3 nodes',initial([['L1','red'],['L7','red'],['Lab','red']]),['3','nodes']).series,['L8','L9','L10'])
   assert.throws(()=>read('A1',empty,['4','nodes'],'labels','A1','A5'),/asks for 4 nodes and names 5/)
   assert.throws(()=>read('N1',empty,'nodes','N1','to','N90'),/at most 40/)

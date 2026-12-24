@@ -21,7 +21,11 @@ function numbered(word){
   while(at&&digits.includes(word[at-1]))at--
   return at<end?{stem:word.slice(0,at),number:Number(word.slice(at,end))}:undefined
 }
-const whole=word=>{const n=numbered(word);return n&&!n.stem?n.number:undefined}
+// A number as digits, or a number word of the book: "10 nodes", "four nodes".
+const whole=word=>{
+  const n=numbered(word)
+  return n?(n.stem?undefined:n.number):Object.hasOwn(book.cardinal,String(word).toLowerCase())?book.cardinal[String(word).toLowerCase()]:undefined
+}
 export function seriesParameters(c,scene,a,context){
   const hint=String(a.name??'').toLowerCase()
   const said=hint.split(' ').filter(Boolean)

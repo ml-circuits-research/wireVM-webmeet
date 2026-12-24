@@ -3,6 +3,7 @@ import {readFileSync} from 'node:fs'
 const colours=new Set('red green blue teal gold purple violet orange yellow pink grey black white brown'.split(' '))
 const layouts=new Set('row column grid tree flow ring hub triangle square diamond pentagon hexagon octagon oval heart eight arc horseshoe vee wave spiral zigzag stairs diagonal snake ladder honeycomb pyramid funnel cross fan sunflower'.split(' '))
 const shapes=new Set('circle ellipse rectangle diamond hexagon star document database cloud triangle'.split(' '))
+const cardinals=[null,...'one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty'.split(' ')]
 const letter=x=>typeof x==='string'&&x.length===1&&'ABCDEFGH'.includes(x)
 let bad=0,n=0;const kinds={},ids=new Set()
 for(const file of process.argv.slice(2))for(const [i,line] of readFileSync(file,'utf8').trim().split('\n').entries()){
@@ -44,7 +45,7 @@ for(const file of process.argv.slice(2))for(const [i,line] of readFileSync(file,
         else{if(!said.includes(a+b)||!said.includes(a+c))fail(at+'both ends must be written in the message');for(let k=b;k<=c;k++){if(on.has(a+k))fail(at+a+k+' already there');on.add(a+k)}}
       }
       else if(op==='count'){
-        if(!Number.isInteger(a)||a<1||a>40||!said.includes(String(a)))fail(at+'a whole number of nodes from 1 to 40 that is written in the message')
+        if(!Number.isInteger(a)||a<1||a>40||!(said.includes(String(a))||cardinals[a]&&said.toLowerCase().includes(cardinals[a])))fail(at+'a whole number of nodes from 1 to 40 that is written in the message, in digits or as a word')
         else{let from=0;for(const x of on){const n=x[0]==='L'&&x.length>1&&[...x.slice(1)].every(ch=>'0123456789'.includes(ch))?+x.slice(1):0;if(n>from)from=n};for(let k=1;k<=a;k++)on.add('L'+(from+k))}
       }
       else if(op==='label'){need(a);need(b);if(!links.has(a+','+b))fail(at+'no arrow from '+a+' to '+b+' yet');if(typeof c!=='string'||!c||!said.includes(c.length===1&&'ABCDEFGH'.includes(c)?'{'+c+'}':c))fail(at+'the label must be written in the message')}
