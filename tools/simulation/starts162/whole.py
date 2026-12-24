@@ -44,6 +44,13 @@ kept = lambda p: int(hashlib.sha256(('wordings ' + p).encode()).hexdigest()[:8],
 # in the checks alike. For a file that proved to teach harm: conv-n (ids n...), sending a node away without a verb
 # of removal, raised the cases with a node deleted unasked from 11 to 18 and 21 of 1,049 in two fits of 24 December.
 without = [x for x in os.environ.get('WITHOUT', '').split(',') if x]
+# Rows of earlier batches that contradict the rest and are left out of every fit from 25 December on, by their id:
+# left-out.jsonl of the batch, each with its reason. The first: an arrow sign between two names taught as a rename
+# ("MEN5689 → FOR6109"), while every other row draws an arrow for it (owner, 25 December: resolve contradictions
+# by logic).
+left_file = here.parents[3]/'sop-llm-dataset/datasets/common/simulation/batches/starts162/left-out.jsonl'
+left = {json.loads(l)['id'] for l in left_file.open()} if left_file.exists() else set()
+left_seen = 0
 # The menu of the fit is the widest one among the packs. A pack of a narrower menu is kept as it is when its
 # operations, slots and pointer domains are the beginning of the widest and its constants are the same: an index then names
 # the same operation and a pointer the same place.
@@ -72,6 +79,7 @@ for i, name in enumerate(packs):
     sets.append(b); ids.append([r['id'] for r in rows])
     for j, r in enumerate(rows):
         p = r['parent'] or r['id']
+        if r['id'] in left or p in left: left_seen += 1; continue
         if not p.startswith('starts162-'): train.append((i, j)); continue
         if any(p.startswith('starts162-'+x) for x in without): continue
         names = int(r['id'][len(p)+1:].split('-')[0])        # which name version of its written request
@@ -150,7 +158,7 @@ for k in range(1, passes+1):
     dest = out.with_name(f'{out.name}-pass{k}.zip')
     # menu: the menu the archive was fitted with, which is wider than the parent's when tools were appended.
     params = {**info['simulation'], 'menu': menu['dataset'], 'execution': execution, 'source': f.digest(parent), 'corpus': 'mass38-repair112', 'seed': seed, 'lr': rate,
-              'steps': n, 'continues': Path(os.environ['START']).name if os.environ.get('START') else None, 'agreement': agreement, 'starts162': dict(trial=dest.stem, folders=[str(p.relative_to(runs)) for p in folders], passes=k)}
+              'steps': n, 'continues': Path(os.environ['START']).name if os.environ.get('START') else None, 'agreement': agreement, 'starts162': dict(trial=dest.stem, folders=[str(p.relative_to(runs)) for p in folders], passes=k, leftOut=left_seen)}
     f.pack_weights(dest, {key: v.cpu() for key, v in model.state_dict().items()},
         dict(mode='wireVSS', dataset=menu['dataset'], variant='twice', roles=info['roles'], context=info['context'], simulation=params, argumentContext='prefix'))
     dest.with_suffix('.json').write_text(json.dumps(dict(name=dest.stem, mode='wireVSS', params=params, sha256=f.digest(dest)))+'\n')
