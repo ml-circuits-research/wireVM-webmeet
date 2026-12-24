@@ -37,6 +37,10 @@ part = lambda p: int(hashlib.sha256(p.encode()).hexdigest()[:8], 16)
 # one, to see whether the count of wordings matters: the tests with other names and with unseen wordings stay the same.
 share = float(os.environ.get('WORDINGS', 1))
 kept = lambda p: int(hashlib.sha256(('wordings ' + p).encode()).hexdigest()[:8], 16) / 2**32 < share
+# WITHOUT=n,x leaves out the written requests of starts162 whose id starts with one of the letters, in training and
+# in the checks alike. For a file that proved to teach harm: conv-n (ids n...), sending a node away without a verb
+# of removal, raised the cases with a node deleted unasked from 11 to 18 and 21 of 1,049 in two fits of 24 December.
+without = [x for x in os.environ.get('WITHOUT', '').split(',') if x]
 sets, ids, train, renamed, unseen = [], [], [], [], []
 for i, name in enumerate(packs):
     b, meta, _ = f.data(runs/name/'input4', info)
@@ -46,6 +50,7 @@ for i, name in enumerate(packs):
     for j, r in enumerate(rows):
         p = r['parent'] or r['id']
         if not p.startswith('starts162-'): train.append((i, j)); continue
+        if any(p.startswith('starts162-'+x) for x in without): continue
         names = int(r['id'][len(p)+1:].split('-')[0])        # which name version of its written request
         if part(p) % 12 == 0: unseen.append((i, j))
         elif names >= 10: renamed.append((i, j))
