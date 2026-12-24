@@ -52,6 +52,7 @@ The candidate of 23 December on 1,049 drawing cases, split by how the reader gav
 | no new name, only nodes of the drawing | 270 | 53 of 100 | 98 of 100 | 14 | 89 of 100 | 78 |
 
 - A misread name is in 15 of 100 cases and carries half of the unasked nodes and half of the missing nodes. Read well, about two fifths of the node mistakes and one sixth of the arrow mistakes would go. Inputs, readings and counts: `known-failures.md` of soplang-nlu.
+- On the reviewer's hidden set that draws from nothing the reader weighs less: 91 of 100 names are read as one nominal, and the 16 conversations of 72 with a misread name carry 6 of the candidate's 38 unasked nodes and 16 of its 57 missing nodes.
 - The larger part is not the reader. With every name read well a quarter of the asked arrows is still missing. And the wording weighs more than the name: with every name read well, 85 of 100 taught wordings are drawn whole, 69 of 100 new drawing requests, 44 of 100 unseen wordings.
 
 ## On the GPU, in this order
