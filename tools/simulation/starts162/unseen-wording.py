@@ -4,7 +4,7 @@ the drawing and the names a request creates count as one mark. For each case of 
 groups that stand in no taught request. The cases are then put in three equal groups by that share, and for each
 group the steps the model ignored are counted. Last, the unseen groups that come back most in cases with a step
 ignored or wrong: they name the wordings to write next. No model is run."""
-import collections, glob, json, re, sys
+import collections, glob, hashlib, json, re, sys
 from pathlib import Path
 here = Path(__file__).resolve().parent
 root = here.parents[2]
@@ -29,6 +29,9 @@ for f in files:
     for line in open(f):
         r = json.loads(line)
         say = r.get('say') or ''
+        # A written request of starts162 that no fit trains on is not taught: one parent in twelve, as in whole.py.
+        parent = r.get('parent') or r['id']
+        if parent.startswith('starts162-') and int(hashlib.sha256(parent.encode()).hexdigest()[:8], 16) % 12 == 0: continue
         if not say or say in seen: continue
         seen.add(say)
         names = [o.get('label') for o in r['scene']['objects'] if o.get('kind') == 'node']
@@ -57,6 +60,11 @@ print('| --- | ---: | ---: | ---: | ---: | ---: |')
 for name, part in (('known', rows[:third]), ('middle', rows[third:2*third]), ('new', rows[2*third:])):
     steps = sum(x['steps'] for x in part)
     print(f"| {name} | {len(part)} | {100*part[0]['share']:.0f} to {100*part[-1]['share']:.0f} of 100 | {sum(x['whole'] for x in part)} | {100*sum(x['missing'] for x in part)/steps:.0f} | {100*sum(x['extra'] for x in part)/steps:.0f} |")
+print('\n| set | cases | every group of three words is taught | whole among those | mean share of unseen groups | whole among the rest |')
+print('| --- | ---: | ---: | ---: | ---: | ---: |')
+for name in ('taught-phrasings', 'graph-requests', 'references', 'turns', 'heldout-wordings'):
+    part = [x for x in rows if x['set'] == name]; known = [x for x in part if not x['new']]; rest = [x for x in part if x['new']]
+    print(f"| {name} | {len(part)} | {len(known)} | {sum(x['whole'] for x in known)} | {100*sum(x['share'] for x in part)/len(part):.0f} of 100 | {sum(x['whole'] for x in rest)} of {len(rest)} |")
 bad, good = collections.Counter(), collections.Counter()
 for x in rows:
     for g in x['new']: (good if x['whole'] else bad)[g] += 1
