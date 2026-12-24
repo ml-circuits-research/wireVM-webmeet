@@ -36,6 +36,18 @@ function arrowByEnds(c,scene,parts,hits,labels){
   return fit.length===1?fit[0]:undefined
 }
 
+// The short id that the page writes beside every element: "n" and the number of a node, "a" and the number of an
+// arrow. The number is the one the editor gave the element when it was made, so an id never changes hands.
+// Owner, 24 December: automatic ids, to refer to an element quickly; an arrow without a label has no other name.
+export function shortId(o){
+  const letter={node:'n',edge:'a'}[o.kind]
+  return letter&&String(o.id).startsWith('obj')?letter+String(o.id).slice(3):undefined
+}
+function byShortId(scene,query){
+  const word=folded(query)
+  if(word.length<2||word.includes(' '))return
+  return scene.objects.find(o=>shortId(o)===word)
+}
 export function findParameters(c,scene,query,focus,context){
   const direct=lookupObjects(c,scene,query,focus)
   const {parts,notes}=context
@@ -63,6 +75,11 @@ export function findParameters(c,scene,query,focus,context){
     if(result.status==='found'&&result.objects.length===1)
       context.references.push({id:result.objects[0],query:value})
     return result
+  }
+  // A name comes first: a node that is labelled "n3" is found by its label.
+  if(c.parameterRules?.lookup&&direct.status!=='found'){
+    const meant=byShortId(scene,query)
+    if(meant)return receipt({status:'found',objects:[meant.id],basis:['id']},hits.length?{span:hits}:null,'rule','the short id of an element',!segment)
   }
   const kindOf=id=>scene.objects.find(o=>o.id===id)?.kind
   if(c.parameterRules?.lookup&&!(direct.status==='found'&&direct.objects.length===1&&kindOf(direct.objects[0])==='edge')){

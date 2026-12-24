@@ -46,3 +46,14 @@ test('one end is enough when one arrow fits; no arrow, or two that fit, is no re
   const plain=scope([clause('c','Colour',ref('complement','k')),nominal('k','Kiln')],['Colour','c'],['Kiln','k'])
   assert.deepEqual(find(plain,'Kiln').objects,[id('Kiln')])
 })
+test('the short id of the page finds a node or an arrow; a label of the same spelling comes first',()=>{
+  const ask=(word,drawing=scene)=>find(scope([clause('c','Colour',ref('complement','k')),nominal('k',word)],['Colour','c'],[word,'k']),word,drawing)
+  assert.deepEqual(ask('n'+id('Crating').slice(3)).objects,[id('Crating')])
+  assert.deepEqual(ask('a'+first.slice(3)).objects,[first])
+  assert.equal(ask('A'+second.slice(3)).basis[0],'id')
+  // No arrow has the number of a node, and no element the number 99.
+  assert.notEqual(ask('a'+id('Kiln').slice(3)).status,'found')
+  assert.notEqual(ask('n99').status,'found')
+  const named=initial([['Kiln','red'],['n1','red']])
+  assert.deepEqual(ask('n1',named).objects,[nodes(named).find(o=>o.label==='n1').id])
+})
