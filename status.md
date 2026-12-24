@@ -1,10 +1,12 @@
-# Status · 24 December 2026, 20:15
+# Status · 24 December 2026, 21:35
 
 Rewritten each time. Next steps, the owner's decisions and questions: [PLAN.md](PLAN.md). The other session's answer: [review.md](review.md).
 
-**Current release: wireVSS 2.0.167**, on the page since 20:08 (nlu-demo `a810ede9`, tag `webmeet-2.0.167`, build `19aef044a5296cda`): archive `03e132bc…` with the drawing tools of `c245c08`. Versions are major.minor.build, the build number a counter that goes on from 162; today: 1.0.162 (12:34), 1.0.163 (13:56), 1.1.164 (16:28), 1.2.165 (17:52), 1.2.166 (18:02), 2.0.167. The major number rose because the model has three tools more. Opened on the public site in headless Chromium after the release: a story drawn with labelled arrows, the switch off and on, a connection of everything, a heart layout, a Knowledge answer; no page error, no failed request.
+**Current release: wireVSS 2.1.168**, on the page since 21:31 (nlu-demo `64d804ff`, tag `webmeet-2.1.168`, build `751675de8e5617b8`): archive `21dbbe3e…` with the drawing tools of `54d7068`. Versions are major.minor.build, the build number a counter that goes on from 162; today: 1.0.162 (12:34), 1.0.163 (13:56), 1.1.164 (16:28), 1.2.165 (17:52), 1.2.166 (18:02), 2.0.167 (20:08), 2.1.168.
 
-**The archive**, also in the review slot `models/review/candidate.zip`: version 8 of execution, 75 operations. The archive of 1.2.165 with three more passes at step 0.0001 on the earlier rows (packs of version 7, kept as they are) and on batch `starts162` rebuilt for version 8: 108,372 rows with `conv-l`, `conv-h`, the sketch overlay and the gestures of two new buttons, `conv-n` left out. **The independent review has measured no archive since 12:34.**
+**The archive**, also in the review slot `models/review/candidate.zip`: version 8 of execution, 75 operations. 2.0.167 with two more passes at step 0.00006 on the earlier rows (packs of version 7) and on batch `starts162` rebuilt for version 8 with `conv-j` and `conv-i`: 112,963 rows, `conv-n` left out. 2.0.167 was the archive of 1.2.165 with three passes at 0.0001.
+
+**Broken on the page, found by the owner and by the review of 21:08, not repaired:** the profile is not filled (no profile call in the 110 messages of the replay stories; 39 on the build of 12:34, 220 on the page of 23 December); with a question of the interview open a drawing request gets profile calls; the switch is not understood by the word of the box ("Turn auto-draw off." draws nodes); negations (27 of 72 hidden messages exact, the excluded thing done in 15); layouts crowd the middle. The suites of the profile were not run in the last rounds.
 
 ## What version 8 adds
 
@@ -22,18 +24,19 @@ The switch is kept by the virtual machine beside the register of the conversatio
 
 Development sets of `starts162`, loader path, the tools of the page. Score = steps succeeded minus steps wrong, of 100.
 
-| | 1.1.164 | 1.2.165 and 1.2.166 | 2.0.167, on the page |
+| | 1.2.165 and 1.2.166 | 2.0.167 | 2.1.168, on the page |
 | --- | ---: | ---: | ---: |
-| scores: taught wordings · new requests · references · two messages · wordings no fit saw · changes | 84 · 69 · 53 · 51 · 52 · 82 | 83 · 69 · 55 · 58 · 49 · 82 | 84 · 68 · 51 · 50 · 51 · 84 |
-| whole drawings, of 1,349 | 883 | 873 | 880 |
-| a node that should stay is gone or renamed, of 1,049 cases | 13 | 8 | **14** |
+| scores: taught wordings · new requests · references · two messages · wordings no fit saw · changes | 83 · 69 · 55 · 58 · 49 · 82 | 84 · 68 · 51 · 50 · 51 · 84 | 86 · 68 · 55 · 52 · 51 · 83 |
+| whole drawings, of 1,349 | 873 | 880 | 883 |
+| a node that should stay is gone or renamed, of 1,049 cases | 8 | 14 | **13** |
 | Knowledge, single questions, of 215 | 215 | 215 | 215 |
-| Knowledge mixed with personal facts, of 124 turns | 55 | 55 | 55 |
-| earlier transfer suite, of 144 | 115 | 119 | 117 |
-| sketches done, of 80 declared on 53 conversations no fit saw | — | 0 | 48 |
-| switches done, of 9 | — | 0 | 6 |
-| connections of everything done, of 20 | — | 0 | **2** |
-| sketches nobody declared · messages that ask for nothing left alone · a node gone | — | 0 · 7 of 7 · 0 | 7 · 7 of 7 · 0 |
+| Knowledge mixed with personal facts, of 124 turns | 55 | 55 | 79 |
+| earlier transfer suite, of 144 | 119 | 117 | 120 |
+| sketches done, of 80 declared on 53 conversations no fit saw | 0 | 48 | 44 |
+| switches done, of 9 | 0 | 6 | 6 |
+| connections of everything done, of 20 | 0 | 2 | 12 |
+| sketches nobody declared · messages that ask for nothing left alone · a node gone | 0 · 7 of 7 · 0 | 7 · 7 of 7 · 0 | 9 · 7 of 7 · 0 |
+| profile calls in the replay stories of the page | 39 of 98 messages (build of 12:34) | 0 of 110 | 0 of 110 |
 
 The last four rows are measured by steps with `tools/simulation/starts162/appended.mjs` on `nlu-demo/benchmarks/webmeet/cases/context/appended8/dev.jsonl`, written by Opus 5.5 without sight of the training files. The count of sketches is strict: a sketch of "The buyer" for a declared "The buyer from Alba" is counted as ignored. The second pass of the fit gives 885 whole drawings, 13 nodes gone and 42 sketches.
 

@@ -1,6 +1,6 @@
 # Plan: desenarea în WebMeet
 
-Starea e în [status.md](status.md). De la 16:58 review-ul din [review.md](review.md) nu mai vine din oră în oră, ci când îl cere proprietarul; ce spune se măsoară, nu se ia de bun.
+Starea e în [status.md](status.md). Review-ul din [review.md](review.md) vine când îl cere proprietarul; îl citesc o dată la două ore și după fiecare review nou. Planul și starea se rescriu cel puțin o dată pe oră. Ce spune review-ul se măsoară, nu se ia de bun.
 
 ## Hotărârile proprietarului, 24 decembrie
 
@@ -8,30 +8,37 @@ Starea e în [status.md](status.md). De la 16:58 review-ul din [review.md](revie
 - **09:25–12:25.** Se publică un model care face mult mai mult bine și câteva greșeli; pragul e să nu strice: fără ștergeri necerute, fără noduri schimbate la întâmplare. Eșecurile sunt date lipsă (le scrie Opus 5.5) sau capabilități lipsă în unelte. Publică întâi, repară după. Profilul e doar pentru demo.
 - **14:00–15:20.** Layoutul și drag-ul trebuie să meargă; poveștile din Replay mai spectaculoase și mai coerente; serii și numere de noduri, 20–30 de layouturi în plus; conectare automată cu etichete automate; id-uri automate n1, a1.
 - **17:00.** Versiuni major.minor.build: major când se schimbă lista de unelte a modelului sau ce vede el, minor la model nou antrenat, build contor de la 162.
-- **18:10–18:35.** Desenul din discuție e abilitate cu comutator: o stare, schimbată din buton și din vorbe, implicit pornit; oprit, nu se desenează nimic din discuție. Unealta e aleasă de model (neuronal), ca să poată învăța ce merită desenat; o diagramă nu trebuie să se aglomereze. Butoanele mici au iconițe.
+- **18:10–18:35.** Desenul din discuție e abilitate cu comutator, implicit pornit; unealta e aleasă de model, ca să poată învăța ce merită desenat; diagrama nu trebuie să se aglomereze. Butoanele mici au iconițe.
+- **20:40–21:35, după 2.0.167 pe telefon.** (1) Profilul nu se mai completează deloc; scenariile cu multe comenzi nu mai mișcă profilul. (2) Un exemplu predefinit dă eroare de sintaxă. (3) Comutatorul: nu buton cu iconiță trimis modelului, ci o bifă care chiar face ceva; oprit înseamnă fără diagrame din text general, dar cu diagrame la cereri clare de desen; să poată fi schimbat și din vorbe, în cât mai multe forme, ca o comandă specială. (4) Fără buton „Connect all”; cererea rămâne din vorbe. (5) Timpul la fiecare replică, în secunde. (6) Layouturile să răspândească nodurile pe toată pagina, nu îngrămădite pe centru, iar la schimbarea layoutului liniile să se suprapună cât mai puțin. (7) În noaptea asta: seturi de date potrivite și antrenări, după review; negația e riscantă, cu grijă; disciplină: cod, date refăcute din git.
 
 ## Ce urmează, în ordine
 
-Pe pagină: **wireVSS 2.0.167** (20:08), cu trei unelte noi: leagă tot, schițează ce spune o poveste, comutatorul. Starea și cifrele: [status.md](status.md).
+Pe pagină: **wireVSS 2.1.168** (21:31). Făcut din lista de la 20:40: bifa Auto-draw (schimbă starea direct), fără butonul de legare, timpul pe replică, exemplul cu eroare de sintaxă, legarea în alte cuvinte (12 din 20 față de 2). **Nefăcut**: profilul, comutatorul spus cu numele „auto-draw”, negațiile, layouturile.
 
-**În lucru, runda 2.1 (pornită 20:12):** 212 conversații noi de la Opus 5.5 pentru cele patru slăbiciuni măsurate (legarea în alte cuvinte, cererea într-o singură frază cu număr și formă, contraexemple unde nimic nu se șterge sau redenumește, poveste lângă comandă în același mesaj); rândurile se reconstruiesc, apoi două treceri pornind de la 2.0.167. Se publică dacă nodurile pierdute necerut scad sub 14 și seturile vechi nu scad. Din cele 60 de contraexemple scrise, 16 au fost scoase: pusesem în cererea către Opus formulări din cazurile de dezvoltare, iar el le-a repetat. Greșeala e a mea; am comparat tot ce a scris cu toate seturile de cazuri înainte de folosire.
+### Ce a găsit review-ul de la 21:08
 
-1. **Ștergeri și redenumiri necerute: 14 cazuri din 1.049, față de 8 la 1.2.165.** Citite la 20:20: 11 sunt ștergeri, 3 redenumiri. Două filtre încercate pe rândurile învățate și respinse:
-   - *„șterge numai dacă mesajul are un cuvânt de ștergere”*: 1.623 din 14.518 mesaje învățate cu ștergere nu au niciun astfel de cuvânt („X can go”, „take X off the board”, „Stair Set: out.”). Lista ar trebui să cuprindă „go”, „out”, „off”, adică exact cuvintele care produc ștergerile greșite. Unealta rămâne cum e: nu ține o listă de cuvinte de ștergere.
-   - *„X → Y nu e redenumire”*: datele vechi învață chiar asta în 112 rânduri („Shared-Coast → GrandFord.” = redenumire), iar lotul de azi învață același semn ca săgeată spre un nod nou. E o contradicție în date, nu o greșeală de model. **Recomand** ca semnul de săgeată să însemne mereu săgeată și redenumirea să ceară un cuvânt de numire; atunci cele 112 rânduri vechi ies din antrenare. Aștept un cuvânt de la proprietar înainte să le scot.
-   Restul sunt cazuri de model: contraexemple noi (o comandă de culoare sau de ordine după o mențiune nu șterge nimic), ca la `conv-q`. Pe pagină orice ștergere cere confirmare; redenumirea nu.
-2. **Legarea pe formulări neobișnuite: 2 din 20.** Mai multe conversații scrise de Opus 5.5 (alte verbe, cererea într-o frază cu număr și formă), antrenare scurtă pornind de la 2.0.167, măsurat pe aceleași 53 de conversații nevăzute.
-3. **Schița: 48 din 80.** Cazurile ratate sunt mai ales o frază de poveste lângă o comandă în același mesaj și subiectul arătat cu alte cuvinte decât cele declarate. Exemple pentru primul fel; pentru al doilea, unealta acceptă deja mai multe forme.
-4. **Aglomerarea**: 7 schițe nedeclarate pe 121 de mesaje. Dacă pe folosire reală diagramele ies încărcate, modelul va arăta spre fiecare verb, nu spre subiect.
-5. **Mărunte**: „gave 2” ca etichetă la al doilea verb identic; „every morning” ca nod (vine din citire, e în `known-failures.md`); „Give me nine nodes.” primește un număr ca răspuns; „Run the flow from left to right”; faptele personale (55 din 124).
-6. **Neverificat la acest build**: compararea paginii cu calea de încărcare pe cele 421 de cazuri; o rulez la următorul build.
+- **Negații**, 72 de mesaje ascunse: desen exact în 27; lucrul exclus e făcut în 15, iar în 8 e șters chiar nodul protejat. „Toate în afară de X”: 0 din 12.
+- **Cu o întrebare a interviului deschisă**, o cerere de desen primește apeluri de profil (`profile-retract` în 3 mesaje, `profile-close` în 2), iar același mesaj desenează altfel („make 5 nodes” face un nod „5”). Seturile mele de dezvoltare rulează toate fără întrebare deschisă, deci nu vedeau asta.
+- O greșeală de tastare în „nodes” pierde cererea; grupurile spuse printr-o proprietate („odd nodes”, „the rest”) nu merg.
+- Pe seturile ascunse vechi 2.0.167 nu a stricat: schimbări 631 · 128 · 27 față de 617 · 142 · 27; ștergeri necerute 2 din 504 față de 3; layouturi 17 din 56 față de 0.
+
+### Ordinea de lucru în noaptea asta
+
+1. **Protecție la negație, în unelte, din sintaxă** (review 1 și 4): un apel care schimbă sau șterge un nod pe care mesajul îl pune sub o negație e refuzat, cu explicație; nota „I did nothing for X” nu numește nodul exclus. Verificat pe rândurile învățate și pe un set propriu de negații, scris separat.
+2. **„Toate în afară de X”** (review 2): căutarea „all nodes” scade excepția citită din propoziție.
+3. **Întrebare deschisă a interviului** (proprietar 1, review 6): generatorul de rânduri rulează conversațiile și cu o întrebare deschisă. O cerere de desen nu atinge profilul. O frază de poveste despre vorbitor e răspuns: închide întrebarea, pune scorul (etichetat de Opus 5.5), schițează, pune întrebarea următoare. Unealta de profil nu deschide două întrebări într-un mesaj și nu închide o întrebare pusă în același mesaj. Seturile de dezvoltare se rulează și cu întrebare deschisă.
+4. **Date scrise de Opus 5.5**, în perechi cu și fără negație, pentru fiecare fel din tabelul review-ului; comutatorul în multe forme („turn auto-draw off”, „disable auto draw”); grupuri prin proprietate.
+5. **Layout**: vederea se potrivește pe desen; la aplicarea unui layout ordinea nodurilor e aleasă ca săgețile să se încrucișeze cât mai puțin. Modelul nu vede pozițiile, deci nu cere antrenare.
+6. **Antrenare și măsurare**, cu toate suitele vechi, inclusiv cele de profil, pe care nu le-am rulat la ultimele runde. Greșeala e a mea: așa a ajuns profilul la zero fără să-l văd.
+7. Pentru soplang-nlu (`known-failures.md`): „Neither A nor B”, „No arrow from A to B”, „Only A”, fraza cu trei verbe sub un subiect.
+
+Rămân de la 20:20: contradicția din date la „X → Y” (112 rânduri vechi îl învață ca redenumire; recomand să fie mereu săgeată și aștept un cuvânt înainte să le scot); „every morning” ca nod; faptele personale (79 din 124).
 
 ## Ce vreau verificat la următorul review
 
-1. **2.0.167** (`03e132bc…`, în locul de review): seturile ascunse de desen, de layout, de liste și serii, cele 72 de cereri de ștergere. Publicat înaintea tabelului, pe regula proprietarului de la 12:25.
-2. **Uneltele noi**: e undeva o ocolire a modelului sau o unealtă care hotărăște în locul lui? `sketch` hotărăște ce desenează pentru subiectul ales de model; `discussion` citește din cuvinte dacă e oprit sau pornit.
-3. **Datele noi**: `conv-l`, `conv-h` și cele 127 de fraze vechi învățate acum ca schițe (`overlay/sketch.jsonl`): învață ceva greșit ca întreg?
-4. **Creșterea de la 8 la 14 a nodurilor pierdute necerut**: o confirmă seturile ascunse?
+1. **2.1.168** (`21dbbe3e…`, în locul de review) pe seturile ascunse, cu și fără întrebare deschisă, și pe cele 72 de negații.
+2. Protecția la negație și „toate în afară de X”, când sunt în git: oprește cazurile, strică cereri bune?
+3. Bifa Auto-draw schimbă starea fără model: e în regulă ca permisiune a conversației, sau trebuie să treacă prin model?
 
 ## Scăpări cunoscute, spuse dinainte
 
