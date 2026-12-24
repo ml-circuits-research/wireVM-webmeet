@@ -4,32 +4,33 @@ Starea e în [status.md](status.md). Review-ul vine o dată pe oră în [review.
 
 ## Hotărârile proprietarului, 24 decembrie
 
-- **04:45.** Cuvintele de domeniu stau în unelte; mașina virtuală lucrează numai cu ce e generic în limbă și cu starea conversației. Golurile se pun unde analiza sintactică spune că e un nume. Regulile și listele nu se înmulțesc.
-- **09:25–09:50.** Rămâne versiunea 7. Un model care face mult mai multe lucruri bune și câteva greșeli se poate publica; pragul adevărat e să nu strice: fără ștergeri necerute, fără noduri schimbate la întâmplare. Eșecurile sunt date lipsă: agenți Opus 5.5 scriu cereri de felurile neacoperite. Filtre simple, corecte în general și fără ghicit, sunt binevenite în unelte.
-- **10:35, prin review.** Răspunsul spune ce nod numit a rămas neatins.
-- **11:00–11:40.** Profilul e pentru demo: superficial la validare, vizibil la efecte; pagina spune că e minim antrenat și nevalidat. Golurile rămân; unealta de profil alege singură scoruri, cu cuvinte-cheie și cu corelații între dimensiuni. Mai important e desenul.
-- **12:25.** Publică acum, perfect sau nu; nimic nou înainte de publicare. Reparațiile vin după. **Făcut la 12:34**: wireVSS `starts162` e pe pagină.
+- **04:45.** Cuvintele de domeniu stau în unelte; mașina virtuală lucrează numai cu ce e generic în limbă și cu starea conversației. Regulile și listele nu se înmulțesc.
+- **09:25–09:50.** Rămâne versiunea 7. Se publică un model care face mult mai mult bine și câteva greșeli; pragul e să nu strice: fără ștergeri necerute, fără noduri schimbate la întâmplare. Eșecurile sunt date lipsă: Opus 5.5 scrie cereri de felurile neacoperite. Filtre simple în unelte sunt binevenite.
+- **11:00–11:40.** Profilul e pentru demo: unealta de profil alege singură scoruri, cu cuvinte-cheie și corelații.
+- **12:25.** Publică întâi, repară după. Făcut: 12:34 și, cu corecții, 13:56.
+- **14:00–14:30.** După testul lui de mână: layoutul nu merge deloc și trebuie antrenat; drag-ul nu merge; poveștile din „Replay tests” desenează slab și trebuie refăcute, mai spectaculoase și mai coerente, după ce văd cum rulează; „create 5 nodes with labels A1..A5” să meargă; să meargă și cereri vagi, „fă-mi o diagramă în formă de …” cu numărul de noduri ales, etichete puse automat (L1..L10) ca să fie ușor de redenumit, cu încă 20–30 de layouturi diverse pe care unealta de desen știe să le așeze și să le lege cu săgeți interesante.
 
 ## Ce urmează, în ordine
 
-1. **Săgeata desenată a doua oară.** La „Remove the arrow between A and B” ștergerea nodului e refuzată corect, dar modelul mai cere și o săgeată, care se desenează peste cea existentă. Filtru în unealta de săgeți: o săgeată care există deja între aceleași două noduri nu se mai desenează, afară de cazul în care cererea cere încă una. Verific pe toate exemplele învățate de săgeți.
-2. **Nota „I did nothing for X”** apare și la o remarcă sau la o întrebare despre nod (12 din 30 pe seturile ascunse, după review). O scot acolo unde mesajul nu cere nimic pentru nod.
-3. **Filtrul „It stays.”** nu închide cele 2 cazuri ascunse: mesajele cer ceva și pentru alt nod. Îl lărgesc numai dacă rămâne fără ghicit.
-4. **Antrenarea finală** (pe GPU): cu `conv-n` și rândurile reparate, șapte treceri. Dacă e mai bună pe aceleași seturi, al doilea release.
-5. **Faptele personale despre un animal** („My nightingale lives in Rome.”: 76 față de 108 din 124). Animalul ajunge gol ca un nume. Exemple noi sau un filtru în unealta de fapte (valoarea unui fapt nu e verbul propoziției).
-6. **Cuvinte necunoscute și sinonime.** Număr întâi ce cuvinte fără vector apar în cazurile greșite. Valorile (culori, forme, mărimi) merg în cărțile uneltelor. Verbele și expresiile merg ca listă de acoperit către Opus 5.5, care scrie conversații întregi cu ele. Înlocuirea mecanică din dicționar o măsor separat, ca ipoteză, cu o singură antrenare.
-7. **Abținerea unde modelul e nesigur.** Pașii greșiți stau unde probabilitatea deciziilor e mică (mediană 0,74 față de 0,994 la pașii buni). De încercat: sub un prag, partea de mesaj nu se execută și răspunsul o spune.
+1. **Runda de acum** (date construite, apoi pe GPU): layout spus liber și de la butoane, mutare cu pixeli (drag), etichete pe săgeți, poveste urmată de desen. Modelul de pe pagină continuă trei treceri cu toate datele. Măsor pe cele șase seturi, pe suitele vechi, pe cele zece povești și pe cererile de layout și de gest prin pagina construită. Dacă nu strică ce merge, release.
+2. **Drag-ul cu atingere**: îl încerc în browser, cu atingere emulată, pe modelul nou. Dacă gestul nici nu pornește, e defect de pagină și îl repar acolo.
+3. **Layouturi noi, 20–30**: cu regula de acum, un layout nou e un cuvânt în cartea uneltei plus geometria lui în editor. Întâi verific ipoteza reviewerului: las două layouturi afară din antrenare și văd dacă modelul copiază cuvântul, cum copiază o culoare. Apoi scriu geometriile: contururi (romb, triunghi, stea, cruce, hexagon), linii (arc, zigzag, scară, spirală, val, diagonală), umpleri (piramidă, două coloane, două rânduri, scară dublă).
+4. **Serii și număr de noduri**: „A1..A5”, „10 nodes” cu etichete L1..L10. Modelul nu poate scrie nume pe care nu le vede, deci seria o desface unealta de noduri, din citire: două capete cu un semn de interval, sau un număr. Cere schimbarea contractului uneltei (mai multe noduri dintr-o chemare) și exemple.
+5. **Săgeți după formă** („leagă-le în inel”, „lanț”, „fiecare cu următorul”): unealtă pentru săgeți pe toate nodurile, în ordinea formei. Unealta nu există în meniul modelului; un meniu nou înseamnă conversia arhivei. O proiectez după pașii 3 și 4.
+6. **Poveștile din Replay tests**: le rescriu când modelul le poate duce: desen mai bogat, forme și culori, etichete pe săgeți, un layout la sfârșit, fără cereri pe noduri care nu există. Rămân material de dezvoltare, nu de antrenare.
+7. **Rămase**: faptele personale despre un animal (76 din 124; antrenarea finală le avea 124, deci ține și de noroc); liste scrise „1) A 2) B” sau cu asterisc (citirea: le trec în `known-failures.md` din soplang-nlu); abținerea unde modelul e nesigur.
 
 ## Ce vreau verificat în review
 
-1. **Modelul de pe pagină** (`d6169b05…`, în locul de review): tabelul pe seturile ascunse și pe cele 72 de cereri de ștergere, cu uneltele de la `63e98ed`. A fost publicat înaintea acestui tabel, la cererea proprietarului.
-2. **Pagina publică**: ce vede un vizitator la desen, la cunoștințe, la profil.
-3. **Efectele de profil** sunt scoruri ale uneltei, nu ale modelului; la măsurătoarea de profil se numără separat.
+1. **Regulile noi din unelte** (`7f77da7`): layoutul citit din cuvântul mesajului, în cartea uneltei; săgeata găsită după capete. Sunt excesive sau greșite?
+2. **Refuzurile de săgeată** (`8b231aa`) și regula de ștergere cu „it keeps crashing” (`8a49fc4`, `a910e8b`), pe seturile ascunse.
+3. **Datele rundei**: `conv-o` și `gestures` din lotul `starts162`. Propozițiile gesturilor sunt generate cu funcția paginii, nu scrise; e în regulă ca date de antrenare?
+4. Seturile tale ascunse de layout și de liste, pe modelul rundei, când e în locul de review.
 
 ## Scăpări cunoscute, spuse dinainte
 
-- Ștergeri necerute rămân unde propoziția nu contrazice nimic: cererea voia o culoare sau o săgeată și modelul șterge. Le tratez ca date lipsă.
-- Golurile cărții de căutare găsite de review („four from the right”, „in second place”, „the right-hand end”): trei cazuri ascunse, neînchise.
-- Ștergerea unei săgeți și „fă la fel și pentru X” nu sunt învățate: prima nu există ca operație învățată, a doua cere ca mașina virtuală să țină minte ultima operație.
-- 116 exemple vechi învață „A → B” ca redenumire, altele ca săgeată; ambiguitatea e în date.
-- Testele mele sunt material de dezvoltare; măsura independentă sunt seturile ascunse.
+- Ștergerea unei săgeți nu există ca operație învățată; cererea e refuzată cu explicație.
+- „Fă la fel și pentru X” cere ca mașina virtuală să țină minte ultima operație.
+- „Drop Parser, it remains unused.” e refuzat pe nedrept: cititorul dă același loc lui „unused” și lui „definitely”.
+- Layoutul în jurul unui nod numit („hub with X in the centre”) nu e declarat în date.
+- Două antrenări aproape identice diferă cu 15 puncte pe un set: orice comparație de date cere aceeași sămânță sau două rulări.
