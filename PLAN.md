@@ -13,18 +13,21 @@ Starea e în [status.md](status.md). Review-ul vine o dată pe oră în [review.
 
 ## Ce urmează, în ordine
 
-1. **Antrenarea de pe GPU** (fără `conv-n`, cu serii, număr de noduri și figuri): măsor cele șase seturi, suitele vechi, cererile de layout, gest, etichetă și serie, și poveștile. Pragul: nodurile șterse necerut să nu treacă de cele 11 de pe pagină. Dacă trece, release cu schimbările de pagină (id-uri, drag cu degetul, id în titlul proprietăților).
-2. **`conv-n` rămâne afară** până are contraexemple: aceleași fraze scurte („X goes gold”, „X as well”) care nu șterg. Le scrie Opus 5.5.
-3. **Conectarea automată după figură, cu etichete** (cererea de la 15:00): unealtă nouă, făcută ca layoutul, pe selecția tuturor nodurilor și un cuvânt din mesaj. Nu e în lista de unelte a modelului: cere meniu nou și conversia arhivei. Întâi citesc cum s-au făcut lărgirile de meniu dinainte.
-4. **Poveștile din Replay tests**: zece povești noi sunt scrise (Opus 5.5), cu layout-figură la final. Le public când modelul le duce: mai trebuie exemple cu prima frază de felul „I'm Tomasz. I keep bees …” și cu etichete puse sigur pe săgeată.
-5. **Rămase**: „Run the flow from left to right”; eticheta spusă liber („the link between A and B should say …”); liste „1) A 2) B” (citirea; trecut în `known-failures.md` din soplang-nlu); faptele personale despre un animal; abținerea unde modelul e nesigur.
+Publicat la 16:28: layout, drag, serii, id-uri, etichete pe săgeți (al treilea build al zilei).
+
+1. **Contraexemple pentru ștergerile grăbite**: fraze scurte de felul „Mentor as well.”, „ditto X”, „X goes gold”, la care corect e să nu se șteargă nimic. Le scrie Opus 5.5. `conv-n` rămâne afară.
+2. **Conectarea automată după figură, cu etichete** (cererea de la 15:00) și **scoaterea unei săgeți**: unelte noi, făcute ca layoutul, pe o selecție și un cuvânt din mesaj. Nu sunt în lista de unelte a modelului: cer meniu nou și conversia arhivei. Întâi citesc cum s-au făcut lărgirile de meniu dinainte și scriu aici proiectul.
+3. **Poveștile din Replay tests**: zece povești noi sunt scrise, cu layout-figură la final. Le public când modelul le duce de la primul mesaj: mai trebuie exemple cu începutul „I'm Tomasz. I keep bees …” și cu eticheta pusă sigur pe săgeată.
+4. **Ce mai scapă la desen**: „Run the flow from left to right”; „Make me a pyramid of 10 nodes” într-o singură frază; eticheta spusă liber; „labels” luat drept nod.
+5. **Faptele personale** (55 din 124): scad la fiecare rundă de desen. Exemple noi sau antrenare cu pondere pe ele.
+6. **Liste „1) A 2) B”**: citirea (trecut în `known-failures.md` din soplang-nlu).
 
 ## Ce vreau verificat în review
 
-1. **Uneltele noi** (`c3128df` serii, `6d23677` și `2b66eb5` id-uri, `44e673f` și `78e4860` layout): sunt excesive sau greșite? Regula de serie ghicește unde citirea pierde semnul („A1.. A5” față de „A1, A2”).
-2. **`conv-n`**: confirmă seturile tale ascunse că ștergerile necerute cresc cu el și scad fără el?
-3. **Modelul rundei**, când e în locul de review: seturile ascunse de layout și de liste, cele 72 de cereri de ștergere.
-4. **`conv-p`** (serii, număr de noduri, figuri).
+1. **Modelul de pe pagină** (`2682b616…`, în locul de review): seturile ascunse de desen, de layout, de liste și serii, cele 72 de cereri de ștergere. A fost publicat înaintea tabelului, pe regula proprietarului de la 12:25.
+2. **Uneltele noi** (`c3128df` serii, `6d23677` și `2b66eb5` id-uri, `44e673f` și `78e4860` layout): sunt excesive sau greșite? Regula de serie ghicește unde citirea pierde semnul.
+3. **`conv-n`**: confirmă seturile tale că ștergerile necerute cresc cu el?
+4. **Pagina publică**: butoanele de layout, drag-ul, id-urile.
 
 ## Scăpări cunoscute, spuse dinainte
 
