@@ -356,5 +356,12 @@ export default {
     "keeps",
     "remain",
     "remains"
+  ],
+  "againWord": [
+    "second",
+    "another",
+    "more",
+    "extra",
+    "additional"
   ]
 }

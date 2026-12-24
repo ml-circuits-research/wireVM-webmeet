@@ -1,8 +1,19 @@
 // Only a pair supplied by the policy can be oriented. In the special case
 // of a duplicated endpoint, consult its successful lookups from this turn.
 import book from './book.mjs'
-import {field,note,objectMentions,occurrences,question} from './scope.mjs'
+import lookup from '../lookup-book.mjs'
+import {field,note,objectMentions,occurrences,question,requestScope} from './scope.mjs'
 import {pairDirection} from './direction.mjs'
+
+// "Add a second arrow from Import to Balance", "another arrow", "one more arrow": the request asks for an arrow
+// beside one that is already there. A word of repetition stands in the same nominal as the word for an arrow.
+export function anotherArrow(c,context){
+  const kinds=(c.lookupBook??lookup).kind
+  const all=context.completeReading?requestScope(context.completeReading).parts:context.parts
+  const arrow=p=>!p.literal&&!p.symbol&&(kinds[p.key]==='edge'||book.nodeWord.includes(p.key)&&!book.nodeNoun.includes(p.key))
+  return all.some(p=>!p.literal&&!p.symbol&&book.againWord.includes(p.key)&&
+    all.some(q=>q.sentence===p.sentence&&q.wires[0]===p.wires[0]&&arrow(q)))
+}
 
 export function arrowParameters(scene,a,context,foreign){
   const {parts,notes,references}=context

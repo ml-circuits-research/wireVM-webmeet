@@ -4,6 +4,7 @@ import {handle,view,bar,question} from '../common/state.mjs'
 import {edit,lookup,requireThat as check} from './scene.mjs'
 import {selectedScope} from './parameters/scope.mjs'
 import {parameters} from './parameters/index.mjs'
+import {anotherArrow} from './parameters/arrow.mjs'
 import {resolveReference,targetParameters} from './parameters/target.mjs'
 import {connectParameters} from './parameters/connect.mjs'
 import {render} from './svg.mjs'
@@ -163,6 +164,23 @@ export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same,scope,regist
           matches=[known.id]
           response='“'+known.label+'” is already on the drawing.'
           add('outcome',ref('by',by),ref('revision',revision),atom('status','found'),ref('object',known.id),str('basis','existing node'))
+          if(scope?.selected&&scope.notes[traceOffset])scope.notes[traceOffset].selected=scope.selected
+          return {scene,focus,pending,revision,matches,history,response,svg}
+        }
+      }
+      if(op==='arrow'&&c.reuseArrows){
+        // An arrow asked for where one already runs between the same two nodes in the same direction is that
+        // arrow: it is not drawn a second time on top of the first, and the reply says so. Unless the request
+        // asks for one more: the 10 taught rows that draw such an arrow, of 86,646 with an arrow, all say
+        // "a second arrow", "another arrow" or "one more arrow".
+        const known=scene.objects.find(o=>o.kind==='edge'&&o.start===a.from&&o.end===a.to)
+        if(known&&!(scope&&anotherArrow(c,scope))){
+          // The result is that of a lookup, as for a node that is already there. Measured on 1,049 cases with
+          // the model of the page, which was never taught this result: 609 whole drawings against 608 without
+          // the rule; as a bare statement of no change, 605.
+          matches=[known.id]
+          response='An arrow from “'+item(a.from).label+'” to “'+item(a.to).label+'” is already on the drawing.'
+          add('outcome',ref('by',by),ref('revision',revision),atom('status','found'),ref('object',known.id),str('basis','existing arrow'))
           if(scope?.selected&&scope.notes[traceOffset])scope.notes[traceOffset].selected=scope.selected
           return {scene,focus,pending,revision,matches,history,response,svg}
         }
