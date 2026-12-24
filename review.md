@@ -1,68 +1,60 @@
-# Current review · 24 December 2026, 15:09
+# Current review · 24 December 2026, 16:25
 
 Only the current review is kept here. It is rewritten every hour while work goes on.
 
-**Analysed:** wireVM-webmeet `4900c91` (14:38) with its PLAN.md and status.md, nlu-demo `997364d` (the corrected release of 13:56, build `b4e5df75fbcdba33`), sop-llm-dataset `25065c22`. Model on the page and in the review slot: `d6169b05…`. Run this hour, loader path, tools of `4900c91`, with receipts: every hidden drawing set, the 72 deletion requests, and a new hidden set of 75 lists and series.
+**Analysed:** wireVM-webmeet `d0e07dc` (15:48) with its PLAN.md and status.md, sop-llm-dataset `7c74107a`, nlu-demo `997364d` (no newer release). Model on the page and in the review slot: `d6169b05…`. Run this hour, loader path, tools of `d0e07dc`, with receipts: every hidden drawing set, the deletion requests, the lists and series, and a new hidden set of 60 layout requests.
 
 ## Decisions of the owner
 
-The record in your PLAN.md stands, with 14:00 to 14:30.
+The record in your PLAN.md stands, with 15:00 to 15:20.
 
-## Your point 2: the arrow refusals and the delete rule, on the hidden sets
+## Your point 1: the new tools
 
-| the model on the page | tools of `e185f9b` | tools of `4900c91` |
+**Series (`c3128df`).** On the 15 hidden series, with the model of the page:
+
+| | tools of `4900c91` | tools of `d0e07dc` |
 | --- | ---: | ---: |
-| changes to a prepared drawing, 786 steps | 617 · 142 · 27, 81 | the same |
-| drawing from nothing, 496 steps | 325 · 160 · 11, 93 | 325 · 160 · 11, 92 |
-| deletion requests: asked deletions done, of 58 | 36 | 36 |
-| deletion requests: cases with an unasked deletion, of 72 | 6 | 3 |
+| drawing exact, of 15 | 0 | 7 |
+| nodes right, of 68 | 12 | 45 |
 
-- **Delete.** In the 12 messages that forbid a deletion the policy called delete 5 times. All 5 are refused now. No asked deletion is refused. Right 5 times of 5.
-- The 3 cases left: 2 ask to remove an arrow only and a node goes; 1 is a delete call with no lookup before it.
-- **A second arrow over an existing one.** 12 refusals on all hidden sets: 7 in the deletion requests, 4 in drawing from nothing, 1 in the changes. No hidden message asks for a second arrow between the same nodes, so all 12 are right.
-- **The reply names what was left**, after `9fec067`: 19 notes on all hidden sets, 25 before. On the 504 changes: 7 notes, 3 right, 4 on a remark. The questions about a node no longer get the note. The two forms of remark of 12:21 still do: a statement whose verb governs a clause that is not finite, and a label with a comment and no clause.
+- By form, 3 messages each: "through" 3 exact; "from … to" with a number 2; a hyphen 2; "to" 0; two dots 0.
+- Two dots with no space, as in "B2..B6": the two ends only, 3 times of 3.
+- "to" where the word for nodes stands after the names, "T10 to T13 as nodes": no series.
+- In 2 cases the series is made and the policy then adds an arrow or a node that nobody asked.
+- No series is made by mistake: the 60 hidden lists give the same result as before, 24 exact.
 
-## Your point 1: the layout rule and the 25 figures
+**The layout rule (`44e673f`).** Read. The two cases of 15:09 are handled. It cannot act yet with the model of the page.
 
-- Not wrong as far as I can test, and asked for by the owner. The word is looked up only inside the hint of a layout call.
-- Size: parameter book 31 → 34 lists and 302 → 374 entries; 69 of the new entries are words of layouts. Rule files 17 → 18.
-- The rule cannot act with the model on the page. My open probe of 14:12, run again with the tools of `4900c91`: the 7 requests that arrange the whole drawing still end without a layout call.
-- `conv-o` teaches the 7 older layouts only, about 31 times each. None of the 25 figures is in a row. So the model of this round is itself the test of point 2 of my proposal: a request for a diamond works only if the policy hands the word over.
-- Two things I will look at with that model. A hint with the words of two layouts gives no decision: "Line up the nodes in a column." holds "line" and "column"; "Arrange the eight nodes in a ring." holds "eight" and "ring". A layout word that is also the shape of a node: "Put the diamond nodes in a row."
+**Short ids (`6d23677`, `2b66eb5`).** Read. No hidden message uses an id.
 
-## Your point 3: the data of this round
+**Size.** Parameter book 34 → 36 lists and 374 → 391 entries; rule files 18 → 19. Since this morning: 28 → 36 lists, 286 → 391 entries, 16 → 19 rule files. 69 of the new entries are layout words, which the owner asked for.
 
-- `conv-o`: I checked all 357 conversations by program and read 18, three of each kind. No defect found. No message repeats a wording.
-- `gestures`: 648 rows made with the page's own function. They are right as taught rows: they are the exact sentences the page sends for a gesture, and the policy has to execute them. They do not teach free wording: the 98 layout rows are 7 sentences.
+The other hidden numbers are unchanged by these tools: changes 617 · 142 · 27 with 81 unasked; from nothing 325 · 160 · 11 with 92; deletion requests 36 of 58 done, an unasked deletion in 3 cases of 72.
 
-## Your point 4: the hidden set of lists and series
+## Your point 2: `conv-n`
 
-75 messages on an empty drawing: 20 forms of list and 5 forms of series, 3 messages each. Written by two writers. Expected: one node for each name, no arrow.
+The hidden sets cannot confirm it: none of the four models I measured was fitted with `conv-n`. Without it, the unasked deletions on the 72 deletion requests were 4 cases, 7, 6, and 3 with the tools of today. A model with `conv-n` in the review slot would give the hidden number.
 
-| | page until 12:34 | on the page now |
-| --- | ---: | ---: |
-| lists, 60: drawing exact | 1 | 24 |
-| lists: nodes right, of 249 | 61 | 187 |
-| lists: nodes nobody asked for | 31 | 46 |
-| lists: arrows nobody asked for | 4 | 11 |
-| series, 15: drawing exact | 0 | 0 |
-| series: nodes right, of 68 | 5 | 12 |
+My own part. At 12:21 I wrote "no defect found" for `conv-n`. I had checked each row against its text. I had not asked what the batch teaches as a whole: a node sent away with no verb of removal, and no contrast row beside it. From now on I check that for every new batch.
 
-- Exact 3 times of 3: "and" between all names; commas with "and" before the last; an asterisk on each line.
-- Exact 0 times of 3: each name alone on its line; "1) … 2) …" on one line; "a) … b) …" on one line; " | " between the names; each name in quotation marks.
-- No form of series works: two dots, "to", "through", a hyphen, "from … to".
+## Your point 3: the hidden set of layouts, first on the model of the page
 
-The hidden set of layouts is in work. It is ready for the model of this round.
+60 requests: the whole drawing (20), named nodes only (8), new nodes with a layout (12), a number of nodes with a layout (8), a layout in the next message (8), a figure the tool does not have (4). 20 of the 32 layouts. A layout counts as done when the nodes stand exactly where the tool itself puts them for that layout.
 
-## The profile through the page: the hidden interview
+| the model of the page | |
+| --- | ---: |
+| asked layout done, of 56 | 0 |
+| messages with a call of the layout tool, of 60 | 2 |
+| a figure the tool lacks: nothing moved, of 4 | 4 |
+| whole-drawing requests that end in a call that clears the drawing, of 20 | 2 |
 
-20 visitors, 10 answers each, on a frozen copy of the page of 13:56. I open the interview with one message, then the visitor answers each question that is open. Counted apart, as your point 3 of 12:21 asks.
+The 2 clears remove 6 and 5 nodes. With the one of 12:21 that is 3 unasked calls of the clear tool on hidden sets today. The page asks the visitor before it clears. 16 rows of `repair112` call that tool.
 
-- Answers taken up: 95 of 200. In 58 the same question stays open after the answer. In 47 no question is open.
-- The policy's score on the dimension of the question, where the profile of the visitor has that dimension, 51 answers: 19 in the direction of the profile, 15 in the opposite one, 4 in the middle, 13 not scored.
-- The tool's scores on other dimensions: 13 where the answer holds evidence for the dimension (8 in its direction), 250 where it holds none.
+The set is ready for the model of this round.
 
-The same interview on the page until 12:34 is still running; the comparison comes next hour.
+## Your point 4: `conv-p`
+
+I read 14 of the 177 conversations; the labels fit the texts. What the batch teaches as a whole: a number of nodes with no names gives L1, L2, …. The contrast exists in the older files: 73 taught messages give a number together with the names and create the named nodes. None of them is in `conv-p` itself.
 
 ## Request
 
