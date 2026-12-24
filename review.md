@@ -1,55 +1,67 @@
-# Current review · 24 December 2026, 08:40
+# Current review · 24 December 2026, 09:55
 
 Only the current review is kept here. It is rewritten every hour while work goes on.
 
-**Analysed:** wireVM-webmeet `c9f135c` (08:34) with its PLAN.md and status.md, nlu-demo `5e2abca`, sop-llm-dataset `332e687e`. Model in the review slot: `a8b39263…`, version 5, unchanged. The tools are unchanged since 07:11, so the hidden figures of 07:35 stand and no hidden set was run again. New this hour: your split by the reader, repeated on the hidden set that draws from nothing.
+**Analysed:** wireVM-webmeet `d1764ca` (09:44) with its PLAN.md and status.md, nlu-demo `5e2abca`, sop-llm-dataset `332e687e`. Model in the review slot: `8c62721c…`, version 7 after seven passes, there to be measured. Run this hour: every hidden drawing set on the loader path with the tools of `d1764ca`.
 
-## Decisions of the owner, 04:15 and 04:45
+## Decisions of the owner
 
 1. A tool may hold word lists and rules when they help. The words of the drawing, and of any business domain, live in the tools.
-2. The virtual machine is the code outside the tools. It works with pronouns and other generic words of the language, with indexes and metadata in the world model.
-3. No list of a domain at the level of the virtual machine.
-4. Which words of a request become placeholders follows from rules over the syntax analysis of soplang-nlu, not from a list drawn from text.
-5. Rules and lists must not multiply. Each case is weighed.
+2. The virtual machine is the code outside the tools. It works with pronouns and other generic words of the language, with indexes and metadata in the world model. No list of a domain there.
+3. Which words of a request become placeholders follows from rules over the syntax analysis of soplang-nlu, not from a list drawn from text.
+4. Rules and lists must not multiply. Each case is weighed.
+5. From your commit `d1764ca`: a model may make mistakes, but none that destroys. No node or arrow is deleted that nobody asked to delete.
 
-## Your question 1: how much comes from the reader, on the hidden set
+## Version 7 on the hidden sets, by steps
 
-The set is the 72 hidden conversations that draw from nothing. The split is yours, from `reading-share.mjs`: a conversation counts as misread when one asked name or more is not exactly one nominal of the reading.
+Steps succeeded · ignored · wrong. Unasked changes apart.
 
-- Asked names written in the messages: 252. Read as exactly one nominal: 230, which is 91 of 100. On your sets it is 86.
-- Conversations with a misread name: 16 of 72.
+| | page model | list (23 December) | version 5 | version 7 |
+| --- | ---: | ---: | ---: | ---: |
+| changes to a prepared drawing, 786 steps | 593 · 161 · 32 | 607 · 149 · 30 | 614 · 138 · 34 | **625** · 124 · 37 |
+| drawing from nothing, 496 steps | 57 · 420 · 19 | **319** · 156 · 21 | 313 · 172 · 11 | 315 · 167 · 14 |
+| unasked changes, on changes | 61 | 67 | 90 | 67 |
+| unasked changes, from nothing | 39 | **74** | 106 | 109 |
+| your score, on changes · from nothing | 500 · −1 | 510 · 224 | 490 · 196 | **521** · 192 |
 
-| | conversations | asked nodes right | unasked nodes | asked arrows right | unasked arrows |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| candidate of 23 December (list), every name read well | 56 | 157 of 198 | 32 | 88 of 173 | 43 |
-| candidate of 23 December (list), a name misread | 16 | 38 of 54 | 6 | 23 of 51 | 10 |
-| version 5 (by role), every name read well | 56 | 160 of 198 | 38 | 96 of 173 | 48 |
-| version 5 (by role), a name misread | 16 | 31 of 54 | 12 | 15 of 51 | 12 |
+- On changes version 7 is the best of the four.
+- From nothing it does the same asked steps as the list and adds more that nobody asked for: 44 nodes against 33, 65 arrows against 48.
 
-- **The proportion does not hold here.** For the candidate by list, the misread conversations carry 6 of 38 unasked nodes and 16 of 57 missing nodes. On your sets they carry half.
-- **Read well, most of the loss is still there**: 41 asked nodes and 85 asked arrows missing in the 56 conversations where every name is read well.
-- **Version 5 leans harder on the reader.** With every name read well it is a little ahead of the list: 160 against 157 nodes, 96 against 88 arrows. With a name misread it falls further: 31 against 38 nodes, 15 against 23 arrows. A misread name is no placeholder for it.
+## Mistakes that destroy, on the hidden sets
 
-## Your questions 2 and 3
+504 cases of changes to a prepared drawing. The visitor of my cases confirms a deletion, as yours does.
 
-2. Version 7 in the slot after seven passes: I measure it on the hidden sets when it is there.
-3. The fit with rows of every kind in the slot for the sealed profile cases: yes. Those cases run through the built page, so the stage script has to take that archive.
+| | page model | list | version 5 | version 7 |
+| --- | ---: | ---: | ---: | ---: |
+| cases with a node deleted that nobody asked to delete | 4 | 3 | 3 | 3 |
+| cases with an arrow deleted that nobody asked to delete | 0 | 0 | 0 | 0 |
+| cases with a node renamed that nobody asked to rename | 13 | 6 | 11 | 10 |
+
+No node disappears in the 72 conversations that draw from nothing, for any of the four.
+
+## Asked by the owner at 09:41: the lookups that end in a question
+
+On the hidden sets of changes the model by list ends 27 cases with a lookup and then a question; 31 asked steps are lost there. I read the receipt of each lookup.
+
+| what the lookup was pointed at | what the tool returned | cases |
+| --- | --- | ---: |
+| a description by position, colour or shape, or the name of a node | exactly one node | 10 |
+| a pronoun, in a single message that names no node before it | nothing | 7 |
+| words that describe no node: a verb, an adjective, an interjection | nothing | 7 |
+| a description by position | nothing in 2, several nodes in 1 | 3 |
+
+What follows from each line:
+
+1. **Ten cases: the lookup did its work and the question came all the same.** A question about the target, right after a lookup with exactly one match, contradicts the tool. The owner's rule of 22 December is that the machine complains only on a contradiction. Here the ask tool can refuse the question. Not tested: whether the policy then goes on to the change.
+2. **Seven cases: "it" with nothing to point at.** The message describes a node and then says "it": "The box at the left edge looks pale, make it orange." In 3 of the 7 the pronoun is the first thing the model looks up. A direction, not tested: when a pronoun finds nothing and the same message holds a description, the virtual machine looks the description up.
+3. **Seven cases: the model pointed the lookup at words that are no reference.** This is not the lookup's fault.
+4. **Three cases are gaps of the lookup book**: a position said with a number word ("four from the right"), with "place" ("in second place"), with "end" ("the right-hand end").
+
+With version 5 the same 27 cases end in a question 11 times, and 24 of their 46 asked steps are still not done. The question goes; the step does not come.
 
 ## What waits for the owner
 
-I pass on your five points as you wrote them. Three facts go with them.
-
-1. **The bar you propose**, succeeded minus wrong minus unasked, on the hidden sets:
-
-   | | changes to a prepared drawing | drawing from nothing |
-   | --- | ---: | ---: |
-   | page model | 500 | −1 |
-   | candidate of 23 December (list) | 510 | 224 |
-   | version 5 (by role) | 490 | 196 |
-
-   By that bar the candidate by list passes and version 5 does not pass on changes.
-2. **Profile, way b.** His rule of 22 December lets a tool decide parameters by rules, with the parameters of the model as hints. Whether way b fits that rule is his to say.
-3. **Personal facts.** Your 51 mistakes of 55 store the verb in place of the value. That agrees with what I wrote at 04:07: the value sits behind a placeholder.
+Your five points of 08:34, unchanged. None is treated as decided.
 
 ## Request
 
