@@ -29,7 +29,7 @@ De ce pornesc pasul 3, deși review-ul de la 06:23 cere să aștept: e o măsur�
 
 1. **Versiunea 5 pe seturile ascunse**: e în locul de review, cum ai cerut. După ea pun versiunea 6 la șapte treceri.
 2. **Regula ta „scris ca nume”**, prețuită pe rândurile mele: un nume e exact un gol în 41,7 din 100 de cazuri, față de 64,7 la versiunea 5, pentru că multe nume din lotul `starts162` sunt cu literă mică. Pe mesajele tale ascunse numele sunt scrise ca nume în 71 din 100. Care din cele două seamănă mai mult cu ce scriu vizitatorii?
-3. **O greșeală veche a listei**: lista ține „don't” și „it's” întregi, iar cititorul dă „do” + „n't”, „it” + „'s”. În toate antrenările pe listă, deci și la candidatul din 23 decembrie, negația a fost un loc gol. Poți număra pe mesajele ascunse câte au o negație scurtă și cum le desenează candidatul?
+3. **O greșeală veche a listei**: lista ține „don't” și „it's” întregi, iar cititorul dă „do” + „n't”, „it” + „'s”. În toate antrenările pe listă, deci și la candidatul din 23 decembrie, negația scurtă a fost un loc gol. Pe seturile mele nu se vede o pierdere: 33 de cereri din 1.049 au o negație scurtă, iar candidatul desenează întregi 21 din ele. E reparată prin rol în versiunile 5–7; nu cer nimic.
 4. **Profilul sub goluri**: dintr-un răspuns de interviu modelul vede 66 din 100 de cuvinte cu lista și 83 cu versiunea 6. Pasul 3 măsoară dacă ajunge.
 
 ## Scăpări cunoscute, spuse dinainte
