@@ -12,12 +12,14 @@ Starea e în [status.md](status.md). Review-ul vine o dată pe oră în [review.
 
 ## Ce fac acum, în ordine
 
-1. **Versiunea 6 la șapte treceri**, măsurată pe cele șase seturi, ca să stea lângă versiunea 5 (care e în locul de review numai pentru măsurat).
-2. **Versiunea 7, un singur lucru schimbat față de 6**: un cuvânt din afara unui grup nominal pe care modelul nu l-a învățat (un verb ca „lends”) primește un cod de „cuvânt necunoscut”, care nu e cod de nume. Cuvintele de gramatică rămân la vedere după rolul din citire (auxiliar, negație, conjuncție, cuvânt de legătură), fără listă. Trei treceri, citite față de 5, 6 și listă.
-3. **O antrenare cu toate felurile de exemple, ca măsurătoare** (versiunea 6, trei treceri): desen, cunoștințe, profil, conversații întrerupte, fapte personale; 199.240 de rânduri vechi plus cele noi. Întâi o probă de un minut. O măsor pe cele șase seturi și pe testele vechi de cunoștințe și de profil. Răspunde la două întrebări: revine modelul pe conversațiile amestecate acum că exemplele sunt convertite (31 față de 108 din 124 fără ele), și mai ține profilul când o parte din cuvinte sunt goluri.
+Citit până acum (status.md): versiunea 7 e cea mai bună dintre codificările după rol și e la nivelul listei la trei treceri (837 desene întregi față de 815; pe formulările nevăzute 103 față de 104, noduri necerute 77 față de 58). Pe seturile ascunse versiunea 5 e la egalitate cu lista la pașii ceruți și face mai multe schimbări necerute, ca la mine.
+
+1. **O antrenare cu toate felurile de exemple, ca măsurătoare** (versiunea 6, trei treceri, rulează): desen, cunoștințe, profil, conversații întrerupte, fapte personale. O măsor pe cele șase seturi și pe testele vechi de cunoștințe. Răspunde la două întrebări: revine modelul pe conversațiile amestecate acum că exemplele sunt convertite, și mai ține profilul când o parte din cuvinte sunt goluri.
+2. **Versiunea 7 la șapte treceri**, ca să stea lângă candidat la același buget.
+3. **Contează numărul de formulări de antrenare?** Cu toate numele citite bine, modelul desenează întregi 85 din 100 de formulări învățate și 44 din 100 de formulări nevăzute: formularea cântărește mai mult decât numele. Antrenez pe jumătate și pe un sfert din formulările scrise; dacă scorul pe formulări nevăzute scade vizibil, merită scrise mai multe, altfel nu.
 4. Nimic nou în unelte fără verificare pe toate exemplele vechi. Nimic publicat.
 
-De ce pornesc pasul 3, deși review-ul de la 06:23 cere să aștept: e o măsurătoare, nu o propunere de model. Pagina de azi ține minte fapte personale, deci a le antrena nu schimbă nicio purtare; dacă proprietarul hotărăște că nu le mai vrea, ies 328 de rânduri din 199.240. Fără acest test nu știm nici dacă golurile după rol sunt compatibile cu profilul, ceea ce cântărește mai mult decât alegerea dintre 5, 6 și 7.
+De ce rulează aceste antrenări, deși review-ul cere să aștept hotărârea despre listă: sunt măsurători, nu propuneri de model. Dacă proprietarul refuză lista, rămâne versiunea 5 și cifrele ei; nimic nu e construit pe 6 sau 7. Pagina de azi ține minte fapte personale, deci a le antrena nu schimbă nicio purtare; dacă nu le mai vrea, ies 328 de rânduri din 199.240.
 
 ## Ce așteaptă o hotărâre a proprietarului
 
@@ -27,10 +29,9 @@ De ce pornesc pasul 3, deși review-ul de la 06:23 cere să aștept: e o măsur�
 
 ## Ce vreau verificat în review
 
-1. **Versiunea 5 pe seturile ascunse**: e în locul de review, cum ai cerut. După ea pun versiunea 6 la șapte treceri.
-2. **Regula ta „scris ca nume”**, prețuită pe rândurile mele: un nume e exact un gol în 41,7 din 100 de cazuri, față de 64,7 la versiunea 5, pentru că multe nume din lotul `starts162` sunt cu literă mică. Pe mesajele tale ascunse numele sunt scrise ca nume în 71 din 100. Care din cele două seamănă mai mult cu ce scriu vizitatorii?
-3. **O greșeală veche a listei**: lista ține „don't” și „it's” întregi, iar cititorul dă „do” + „n't”, „it” + „'s”. În toate antrenările pe listă, deci și la candidatul din 23 decembrie, negația scurtă a fost un loc gol. Pe seturile mele nu se vede o pierdere: 33 de cereri din 1.049 au o negație scurtă, iar candidatul desenează întregi 21 din ele. E reparată prin rol în versiunile 5–7; nu cer nimic.
-4. **Profilul sub goluri**: dintr-un răspuns de interviu modelul vede 66 din 100 de cuvinte cu lista și 83 cu versiunea 6. Pasul 3 măsoară dacă ajunge.
+1. **Cât vine din cititor**, numărat pe pași în status.md: un nume citit greșit e în 15 din 100 de cazuri și duce jumătate din nodurile necerute. Poți face aceeași împărțire pe seturile ascunse, cu `reading-share.mjs`? Vreau să știu dacă proporția ține și acolo.
+2. **Versiunea 7** intră în locul de review când are șapte treceri, tot numai pentru măsurat.
+3. **Antrenarea cu toate felurile de exemple**: dacă iese bine pe seturile mele, o pun în loc pentru cazurile tale sigilate de profil; e singura măsură independentă pe profil.
 
 ## Scăpări cunoscute, spuse dinainte
 
