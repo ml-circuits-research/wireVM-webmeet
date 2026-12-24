@@ -78,6 +78,7 @@ if(process.env.WEBMEET_RELATION_INPUT==='1'){
 }
 const cfg = active.lib.config
 if(run?.words)cfg.words=run.words
+if(run?.labelWords)cfg.labelWords=true
 // Word dropout at packing (Kiperwasser and Goldberg 2016), never at inference. WEBMEET_WORD_DROPOUT=a: in half of
 // the rows a structure word is encoded as a numbered placeholder with probability a/(a+n), n the number of written
 // requests the word is met in. A rare structure word then stands for the ordinary words a model will meet and not
@@ -126,8 +127,11 @@ function asRecorded(on){
     Object.assign(host,structuredClone(on?recorded1:run.host))
     if(on&&process.env.WEBMEET_STATES_MISSES==='1')host.statesMisses=true
   }
-  if(on)delete cfg.words
-  else if(run.words)cfg.words=run.words
+  if(on){delete cfg.words;delete cfg.labelWords}
+  else{
+    if(run.words)cfg.words=run.words
+    if(run.labelWords)cfg.labelWords=true
+  }
 }
 async function prepare(row) {
   assert.equal(row.split, 'train')

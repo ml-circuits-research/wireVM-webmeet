@@ -38,6 +38,7 @@ Object.assign(runtime.host,{sourceOrder:true,nominalSpans:true},run.host)
 Object.assign(runtime,{inputCondition:'input4',readReply})
 const active=await policy(runtime,'frozen')
 if(run.words)active.lib.config.words=run.words
+if(run.labelWords)active.lib.config.labelWords=true
 const counts={}
 const tally=k=>{counts[k]=(counts[k]??0)+1}
 const low=s=>s.toLowerCase()

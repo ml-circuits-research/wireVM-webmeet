@@ -57,3 +57,13 @@ test('a model is run by its version of execution and by nothing else',()=>{
   assert.notEqual(one.project,two.project)
   assert.throws(()=>execution(9),/Unknown execution version/)
 })
+test('with the labels of the drawing given, a word of a label is a name whatever the list says',()=>{
+  // "the box" is a label here; both words are in the list.
+  const drawing=board(['the box','Mill'])
+  const plain=placeholders(words),named=placeholders(words,drawing)
+  plain.scan(request(['the','box'],['Mill']));named.scan(request(['the','box'],['Mill']))
+  assert.equal(plain.write('Connect the box to Mill'),'Connect the box to P1')
+  assert.equal(named.write('Connect the box to Mill'),'Connect P1 P1 to P2')
+  // Without labels nothing changes.
+  assert.equal(placeholders(words,[]).write('make a box'),'make a box')
+})

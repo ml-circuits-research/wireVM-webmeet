@@ -17,6 +17,8 @@ export function execution(version){
     host:structuredClone(entry.host),
     words:list?new Set(JSON.parse(list).words):null,
     wordsFile:entry.words??null,
+    // A word of a label on the drawing is a name whatever the list says.
+    labelWords:!!entry.labelWords,
     wordsHash:list?createHash('sha256').update(list).digest('hex'):null,
     // The projection that splits a message into parts.
     project:entry.splitter?boundaryModel(JSON.parse(readFileSync(lineage(entry.splitter)))).project:released
@@ -27,5 +29,6 @@ export function use(version,host,config){
   const run=execution(version)
   Object.assign(host,run.host)
   if(run.words)config.words=run.words
+  if(run.labelWords)config.labelWords=true
   return run
 }
