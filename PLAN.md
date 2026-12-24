@@ -11,11 +11,14 @@ Starea e în [status.md](status.md). Review-ul vine o dată pe oră în [review.
 - **14:00–14:30.** După testul lui de mână: layoutul și drag-ul nu merg și trebuie antrenate; poveștile din „Replay tests” trebuie refăcute, mai spectaculoase și mai coerente; „create 5 nodes with labels A1..A5”; cereri vagi „fă-mi o diagramă în formă de …” cu număr ales de noduri, etichete automate (L1..L10), încă 20–30 de layouturi.
 - **15:00–15:20.** „Săgeți interesante” înseamnă: conectare automată și etichete automate pe săgeți. Id-uri automate pentru fiecare element (n1, a1), scrise mic și gri, cu un comutator, și afișate în popup-ul de proprietăți.
 
+- **16:55.** Metoda rămâne: eșecurile din folosire reală se împart în exemple lipsă (le scrie Opus 5.5) și capabilități lipsă în unelte.
+- **17:00.** Versiuni în loc de numele lotului: major.minor.build. Major: se schimbă lista de unelte a modelului sau ce vede modelul. Minor: model nou antrenat. Build: același model, alte unelte sau altă pagină. Azi: 1.0.0 (12:34), 1.0.1 (13:56), 1.1.0 (16:28); următorul model publicat e 1.2.0.
+
 ## Ce urmează, în ordine
 
 Publicat la 16:28: layout, drag, serii, id-uri, etichete pe săgeți (al treilea build al zilei).
 
-1. **Contraexemple pentru ștergerile grăbite**: fraze scurte de felul „Mentor as well.”, „ditto X”, „X goes gold”, la care corect e să nu se șteargă nimic. Le scrie Opus 5.5. `conv-n` rămâne afară.
+1. **Runda de pe GPU** (două treceri de la modelul paginii): contraexemple pentru ștergerile grăbite („Mentor as well.”, „X goes gold”) și scoaterea unei săgeți numite după capete. `conv-n` rămâne afară. Pragul: nodurile șterse necerut să scadă sub 13, fără pierderi la desen. Dacă trece, release 1.2.0, cu filtrul nou care nu lasă desenul să fie golit decât la cerere.
 2. **Conectarea automată după figură, cu etichete** (cererea de la 15:00) și **scoaterea unei săgeți**: unelte noi, făcute ca layoutul, pe o selecție și un cuvânt din mesaj. Nu sunt în lista de unelte a modelului: cer meniu nou și conversia arhivei. Întâi citesc cum s-au făcut lărgirile de meniu dinainte și scriu aici proiectul.
 3. **Poveștile din Replay tests**: zece povești noi sunt scrise, cu layout-figură la final. Le public când modelul le duce de la primul mesaj: mai trebuie exemple cu începutul „I'm Tomasz. I keep bees …” și cu eticheta pusă sigur pe săgeată.
 4. **Ce mai scapă la desen**: „Run the flow from left to right”; „Make me a pyramid of 10 nodes” într-o singură frază; eticheta spusă liber; „labels” luat drept nod.
