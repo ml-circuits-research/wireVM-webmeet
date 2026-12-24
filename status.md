@@ -8,11 +8,11 @@ wireVSS `repair112`, unchanged since the release of 23 December (version 1 of ex
 
 ## In the review slot
 
-`models/review/candidate.zip` (`a8b39263…`), **there to be measured, not proposed**: version 5 of execution after seven passes, drawing only. Measured on the hidden sets in the review of 07:35. Joint archive of `repair112`, seed 731, three passes at step 0.00015 and four at 0.00008, on 154,699 earlier drawing rows and the rows built from batch `starts162`. The candidate of 23 December (`cd2d2f14…`, version 2, placeholders by a list) is in the history of the slot and comes back unless a later fit is better.
+`models/review/candidate.zip` (`a8b39263…`), **there to be measured, not proposed**: version 5 of execution after seven passes, drawing only. Measured on the hidden sets in the review of 07:35. Fitted from the joint archive of `repair112`, seed 731, on 154,699 earlier drawing rows and the rows built from batch `starts162`. The candidate of 23 December (`cd2d2f14…`, version 2, placeholders by a list) is in the history of the slot and comes back unless a later fit is better.
 
 ## Measured, by steps
 
-Steps succeeded · ignored · wrong of 100, then the score, which is succeeded minus wrong; a step is a node, an arrow or an attribute a request asks for. Seven passes each, same rows, same tools. Loader path; the staged site gives the same drawings (checked for version 5 on 421 cases).
+Steps succeeded · ignored · wrong of 100, then the score, succeeded minus wrong; a step is a node, an arrow or an attribute a request asks for. Seven passes each, same rows and tools. The staged site gives the same drawings as this path (version 5, 421 cases).
 
 | Set | candidate of 23 December, list | version 5, by role | version 6, by role and list |
 | --- | --- | --- | --- |
@@ -42,10 +42,9 @@ Three passes each, same rows and tools; score, then whole drawings.
 | whole drawings, of 1,349 | 815 | 812 | 827 | **837** |
 | unasked nodes on the wordings no fit trains on | **58** | 97 | 83 | 77 |
 
-- **Version 5**: a word is the content of a name where the reading puts it in a nominal, unless the tools already know the word ([editor-words.mjs](wireVMTools/diagram/editor-words.mjs); the encoder holds none). A verb, a marker or a modifier is always shown.
+- **Version 5**: a word is the content of a name where the reading puts it in a nominal, unless the tools already know the word ([editor-words.mjs](wireVMTools/diagram/editor-words.mjs)). A verb, a marker or a modifier is always shown.
 - **Version 6**: version 5 with the 789 words that come back in the written drawing requests left visible in a nominal too. The list is drawn from text; the owner decides whether that fits his principle on placeholders.
-- **Version 7**: version 6 with one code for a word outside a nominal that the model has no learned vector for, a verb such as "lends": 9.3 of 100 words outside nominals in the unseen wordings, 2.6 to 7.6 in the other sets. Words of grammar stay as they are by their slot in the reading (auxiliary, negation, conjunction, marker), with no list. It is level with the list at three passes and the best of the three by role. Going on to seven passes.
-- The list holds "don't" whole while the reader gives "do" and "n't": by the list a short negation was a placeholder. No loss shows: 33 of 1,049 requests hold one and the candidate draws 21 of them whole.
+- **Version 7**: version 6 with one code for a word outside a nominal that the model has no learned vector for, a verb such as "lends" (9.3 of 100 words outside nominals in the unseen wordings). Words of grammar stay as they are by their slot in the reading: auxiliary, negation, conjunction, marker. Level with the list at three passes and the best of the three by role.
 
 ## How much comes from the reader
 
@@ -57,9 +56,9 @@ The candidate of 23 December on the five sets of drawing cases, 1,049 cases, spl
 | one name or more not read as one nominal | 160 | 30 of 100 | 80 of 100 | 73 | 54 of 100 | 102 |
 | no new name, only nodes of the drawing | 270 | 53 of 100 | 98 of 100 | 14 | 89 of 100 | 78 |
 
-- A misread name is in 15 of 100 cases and carries 73 of the 140 unasked nodes and 123 of the 244 missing nodes. At the rate of the well-read cases about 60 unasked nodes, 90 missing nodes, 85 missing arrows and 50 whole drawings would be won: two fifths of the node mistakes, one sixth of the arrow mistakes.
+- A misread name is in 15 of 100 cases and carries 73 of the 140 unasked nodes and 123 of the 244 missing nodes. At the rate of the well-read cases about 60 unasked nodes, 90 missing nodes and 85 missing arrows would be won: two fifths of the node mistakes, one sixth of the arrow mistakes.
 - The larger part is not the reader. With every name read well a quarter of the asked arrows is still missing and 227 are drawn unasked. And the wording weighs more than the name: with every name read well, 85 of 100 taught wordings are drawn whole, 69 of 100 new drawing requests, 44 of 100 unseen wordings.
-- On unseen wordings 35 of the candidate's 65 unasked nodes are an asked name cut or glued: a word of the name read as a verb ("paint shed", "roll call"), a verb read into the nominal ("Clover patch trains drought"), a name the policy runs across a marker ("employee next to mileage log"), lines of a list read as one nominal. Inputs and readings: `known-failures.md` of soplang-nlu. The three readers read names alike: exactly one nominal for rVSS 86.1, brainVSS 86.2, spaCy 81.9 of 100.
+- On unseen wordings 35 of the candidate's 65 unasked nodes are an asked name cut or glued: a word of the name read as a verb ("paint shed"), a verb read into the nominal ("Clover patch trains drought"), a name run across a marker ("employee next to mileage log"), lines of a list read as one nominal. Inputs and readings: `known-failures.md` of soplang-nlu. rVSS, brainVSS and spaCy read names alike: one nominal in 86, 86 and 82 of 100.
 
 ## On the GPU, in this order
 
