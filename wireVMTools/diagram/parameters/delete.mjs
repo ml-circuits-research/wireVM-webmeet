@@ -1,7 +1,9 @@
 // A deletion cannot be put right by drawing again. The policy selects the tool and the node; before the node goes,
 // the tool looks in the sentence that names it for a clear contradiction, and then leaves the node and says why:
 //   the request removes an arrow, not a node: "delete the arrow from Login to Admin Panel", "unlink Garage and Kitchen";
-//   the request says that the node stays: "Manager stays as is for now", "They wanted Parser gone. It stays."
+//   the request says that the node stays: "Manager stays as is for now", "keep Cache", "They wanted Parser gone,
+//   but it stays." A verb of staying says it of its subject, a verb of keeping of what it acts on: "it keeps
+//   crashing" says nothing of the kind.
 // The words for an arrow are those the lookup book and the parameter book already hold. No list of deletion words
 // is kept: a deletion that the request words in its own way goes through.
 import book from './book.mjs'
@@ -21,9 +23,13 @@ export function statedDeletion(c,scene,a,context){
   const refuse=(chosen,reason,stated)=>{
     throw Object.assign(Error(stated),{resolution:{...note('delete',a,scope,'refuse',undefined,chosen,reason),overrode:false}})
   }
-  // The wires a clause reaches: its own arguments, and the members of a coordination among them.
+  // What a verb says to stay: the subject of "stay" and "remain", what "keep" acts on.
+  const staying=p=>verb(p)&&(book.stayWord.includes(p.key)||book.keepWord.includes(p.key))&&
+    !all.some(q=>q.sentence===p.sentence&&q.roles.includes('negation')&&q.wires.some(w=>p.wires.includes(w)))
+  const held=p=>p.links.filter(l=>book.stayWord.includes(p.key)?l.role==='subject':l.role!=='subject')
+  // The wires that verb reaches: those arguments, and the members of a coordination among them.
   const reached=p=>{
-    const ids=new Set(p.links.map(l=>l.to))
+    const ids=new Set(held(p).map(l=>l.to))
     for(const q of all)if(q.wires.some(w=>ids.has(w))&&q.types.includes('syntax.coordination'))for(const l of q.links)ids.add(l.to)
     return ids
   }
@@ -58,27 +64,25 @@ export function statedDeletion(c,scene,a,context){
       refuse([head],'the request removes an arrow','That asks to remove an arrow, which I cannot do yet. “'+item.label+'” stays.')
     // A clause that says the node stays, and is not denied.
     for(const p of line){
-      if(!verb(p)||!book.keepWord.includes(p.key))continue
-      if(line.some(q=>q.roles.includes('negation')&&q.wires.some(w=>p.wires.includes(w))))continue
+      if(!staying(p))continue
       const ids=reached(p)
       if(first.wires.some(w=>ids.has(w)))refuse([p],'the request says the node stays','The request says that “'+item.label+'” stays, so it was not deleted.')
     }
   }
-  // "They wanted Parser gone. It stays.": a clause anywhere in the message says that something stays, with no
-  // subject or with a word that points back, and the message names this node and no other.
+  // "They wanted Parser gone, but it stays. Make Cache green.": what stays is a word that points back, or is left
+  // out. It is the node named last before that word; the only node of the message where none comes before.
+  const back=new Set((c.lookupBook??lookup).focus)
   const named=new Set(scope.mentions.map(m=>m.id))
-  if(named.size===1&&named.has(a.target)){
-    const back=new Set((c.lookupBook??lookup).focus)
-    for(const p of all){
-      if(!verb(p)||!book.keepWord.includes(p.key))continue
-      if(all.some(q=>q.roles.includes('negation')&&q.wires.some(w=>p.wires.includes(w))))continue
-      const subject=p.links.filter(l=>l.role==='subject').map(l=>l.to)
-      const words=all.filter(q=>!q.symbol&&q.wires.some(w=>subject.includes(w)))
-      // "keep a version of it" keeps something else: the clause must have nothing but its subject.
-      if(p.links.some(l=>l.role!=='subject'))continue
-      if(!subject.length||words.length&&words.every(q=>back.has(q.key)))
-        refuse([p],'the request says that it stays','The request says that “'+item.label+'” stays, so it was not deleted.')
-    }
+  for(const p of all){
+    if(!staying(p))continue
+    const ids=held(p).map(l=>l.to)
+    const words=all.filter(q=>!q.symbol&&q.wires.some(w=>ids.includes(w)))
+    const left=book.stayWord.includes(p.key)&&!ids.length
+    if(!left&&!(words.length&&words.every(q=>back.has(q.key))))continue
+    const at=all.indexOf(left?p:words[0])
+    const last=scope.mentions.filter(m=>all.indexOf(m.span.at(-1))<at).sort((x,y)=>all.indexOf(x.span[0])-all.indexOf(y.span[0])).at(-1)
+    if((last?last.id:named.size===1?[...named][0]:undefined)===a.target)
+      refuse([p],'the request says that it stays','The request says that “'+item.label+'” stays, so it was not deleted.')
   }
   return note('delete',a,scope,'both',{target:a.target},[],'no contradiction in the message')
 }

@@ -350,10 +350,12 @@ export default {
     "unhook"
   ],
   "keepWord": [
+    "keep",
+    "keeps"
+  ],
+  "stayWord": [
     "stay",
     "stays",
-    "keep",
-    "keeps",
     "remain",
     "remains"
   ],

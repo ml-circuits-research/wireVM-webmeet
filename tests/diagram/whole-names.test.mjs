@@ -151,6 +151,26 @@ test('a node is not deleted where its sentence removes an arrow or says that the
   assert.throws(()=>remove(back(),'obj3'),/stays/)
   // "Remove Manager. Everything stays.": another subject says nothing about Manager.
   assert.deepEqual(remove(back('Everything'),'obj3'),{target:'obj3'})
+  // "Delete Manager, it keeps crashing": a verb of keeping says nothing of its subject. "Keep it." does of its object.
+  const keeps=role=>{
+    const first=[clause('c','Delete',ref('complement','m')),nominal('m','Manager')]
+    first.sourceOrder=[['Delete','c'],['Manager','m']].map(([value,id],i)=>({value,first:i,last:i,wires:[id]}))
+    const second=[clause('d','keeps',ref(role,'i')),nominal('i','it')]
+    second.sourceOrder=[['it','i'],['keeps','d']].map(([value,id],i)=>({value,first:i,last:i,wires:[id]}))
+    return requestScope([first,second])
+  }
+  assert.deepEqual(remove(keeps('subject'),'obj3'),{target:'obj3'})
+  assert.throws(()=>remove(keeps('complement'),'obj3'),/stays/)
+  // "They wanted Manager gone, but it stays. Colour Login.": the word points back at the node named last before it.
+  const two=()=>{
+    const first=[clause('c','wanted',ref('complement','m')),nominal('m','Manager'),clause('d','stays',ref('subject','i')),nominal('i','it')]
+    first.sourceOrder=[['wanted','c'],['Manager','m'],['it','i'],['stays','d']].map(([value,id],i)=>({value,first:i,last:i,wires:[id]}))
+    const second=[clause('e','Colour',ref('complement','n')),nominal('n','Login')]
+    second.sourceOrder=[['Colour','e'],['Login','n']].map(([value,id],i)=>({value,first:i,last:i,wires:[id]}))
+    return requestScope([first,second])
+  }
+  assert.throws(()=>remove(two(),'obj3'),/stays/)
+  assert.deepEqual(remove(two(),'obj1'),{target:'obj1'})
   // A deletion worded in its own way goes through, and so does one that names an arrow after the node.
   const plain=scope([clause('c','Scrap',ref('complement','n')),nominal('n','Login'),
     wire('r','syntax.relation',str('marker','with'),ref('from','n'),ref('to','a')),nominal('a','its','arrows')],
