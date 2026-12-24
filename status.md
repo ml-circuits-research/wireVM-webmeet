@@ -31,22 +31,12 @@ Two fits of the same rows differ by about five whole drawings a set, so the thre
 
 ## Placeholders by the role in the reading: versions 5, 6 and 7
 
-All three are tests. Same rows, three passes each, same tools; score, then whole drawings.
-
-| Set | list, version 2 | version 5 | version 6 |
-| --- | --- | --- | --- |
-| taught wordings, new names | 73 · 186 | 76 · 196 | **77** · 196 |
-| new drawing requests | 65 · 123 | 64 · 127 | 65 · **128** |
-| a node referred to without its name | 52 · 56 | 51 · 56 | 52 · **58** |
-| two messages, the second points back | **49** · 83 | 46 · 82 | 48 · **86** |
-| written requests no fit trains on | **48 · 104** | 38 · 86 | 43 · 94 |
-| changes to a prepared drawing | 79 · 263 | 79 · 265 | 77 · 265 |
-
-- **Version 5**: a word is the content of a name where the reading puts it in a nominal, unless the tools already know the word ([editor-words.mjs](wireVMTools/diagram/editor-words.mjs); the encoder holds none). A verb, a marker or a modifier is always shown. On wordings no fit trains on it draws 97 unasked nodes against 58: common words in nominals ("what", "office", "output") became placeholders.
-- **Version 6**: version 5 with the 789 words that come back in the written drawing requests left visible in a nominal too. It wins back half of that loss, 83 unasked nodes. The list is drawn from text; the owner decides whether that fits principle 3. Its seven-pass fit (`8ec96218…`, in the table above) can go to the slot after version 5 is measured there.
-- **Version 7**, data in work: version 6 with one code for a word outside a nominal that the model has no learned vector for. Counted with the encoder: 9.3 of 100 words outside nominals in the wordings no fit trains on ("lends", "listens"), 2.6 to 7.6 in the other sets, nearly all verbs. Words of grammar stay as they are by their slot in the reading (auxiliary, negation, conjunction, marker), with no list.
-- **A defect of the list, found on the way**: it holds "don't" and "it's" whole, the reader gives "do" and "n't". In every fit by list, the candidate of 23 December among them, a short negation was a placeholder. By role it is shown. No loss shows on my sets: 33 of 1,049 requests hold a short negation, and the candidate draws 21 of them whole, 64 of 100 against 56 elsewhere.
-- Counted, no model. A name is exactly one placeholder ([name-forms.mjs](tools/simulation/starts162/name-forms.mjs)): list 55.8, version 5 64.7, version 6 54.4 of 100; "written as a name" (capital inside the sentence, digit, quotes, label of the drawing) 41.7, many names of that batch being in small letters. The form of a request decides its calls ([templates.mjs](tools/simulation/starts162/templates.mjs)): list 95.9, version 5 98.9, version 6 99.2 of 100.
+- **Version 5**: a word is the content of a name where the reading puts it in a nominal, unless the tools already know the word ([editor-words.mjs](wireVMTools/diagram/editor-words.mjs); the encoder holds none). A verb, a marker or a modifier is always shown. On unseen wordings common words in nominals ("what", "office", "output") became placeholders and were drawn.
+- **Version 6**: version 5 with the 789 words that come back in the written drawing requests left visible in a nominal too. The list is drawn from text; the owner decides whether that fits his principle on placeholders. Its seven-pass fit is `8ec96218…`.
+- **Version 7**, fitting, three passes: version 6 with one code for a word outside a nominal that the model has no learned vector for. Counted with the encoder: 9.3 of 100 words outside nominals in the unseen wordings ("lends", "listens"), 2.6 to 7.6 in the other sets, nearly all verbs. Words of grammar stay as they are by their slot in the reading (auxiliary, negation, conjunction, marker), with no list. To be read against three passes of the others; score on unseen wordings then: list 48, version 5 38, version 6 43.
+- **A defect of the list, found on the way**: it holds "don't" whole, the reader gives "do" and "n't", so by the list a short negation was a placeholder. By role it is shown. No loss shows: 33 of 1,049 requests hold one and the candidate draws 21 of them whole.
+- Counted, no model. A name is exactly one placeholder ([name-forms.mjs](tools/simulation/starts162/name-forms.mjs)): list 55.8, version 5 64.7, version 6 54.4 of 100; "written as a name" (capital inside the sentence, digit, quotes, label of the drawing) 41.7. The form of a request decides its calls ([templates.mjs](tools/simulation/starts162/templates.mjs)): list 95.9, version 5 98.9, version 6 99.2 of 100.
+- **Next on the GPU**: one fit with rows of every kind under version 6, three passes, as a measure of Knowledge and profile under these placeholders. A trial of thirty steps ran.
 
 ## How much comes from the reader
 
