@@ -44,8 +44,11 @@ export function interviewTools({base,ops,state,constants,bank},available=bank){
       return 0
     })[0]
   }
-  function transaction(world=initial,turn,sources){
-    check(Number.isInteger(turn)&&turn>=0,'Invalid interview turn')
+  // since: the turn at which the visitor's message began, where the message is run in several parts. The interview
+  // takes one turn a message: the question that was open when the message began is closed once, and one question
+  // is asked. A later part that closes that question again, or asks again, gets what the earlier part made.
+  function transaction(world=initial,turn,sources,since=turn){
+    check(Number.isInteger(turn)&&turn>=0&&Number.isInteger(since)&&since<=turn,'Invalid interview turn')
     const memory=new Map([...world,...sources].map(w=>[w.id,w]))
     const added=[],used=new Set()
     let answer,question
@@ -70,11 +73,20 @@ export function interviewTools({base,ops,state,constants,bank},available=bank){
         check(![...world,...added].some(w=>w.type==='profile.retraction'&&get(w,'observation')===args.observation),'Already retracted')
         put(wire(id('retraction'),'profile.retraction',at,ref('observation',args.observation)))
       }else if(type==='tool.profile-close'){
-        check(!answer&&!world.select('profile.answer',{question:args.question}).length&&
-          +get(world.get(args.question),'turn')<turn,'Question already closed or not yet asked')
+        const given=world.select('profile.answer',{question:args.question})[0]
+        if(!answer&&given&&since<turn&&+get(given,'turn')>=since){
+          answer=given.id
+          return [given]
+        }
+        check(!answer&&!given&&+get(world.get(args.question),'turn')<since,'Question already closed or not yet asked')
         answer=put(wire(id('answer'),'profile.answer',at,ref('question',args.question),ref('status',args.status)))
       }else if(type==='tool.profile-ask'){
         check(!question,'Repeated interview question')
+        const waiting=since<turn&&world.select('profile.question').find(q=>+get(q,'turn')>=since&&!world.select('profile.answer',{question:q.id}).length)
+        if(waiting){
+          question=get(waiting,'prompt')
+          return [waiting]
+        }
         const chosen=next(world.patch('state',{put:added}),get(memory.get(args.action),'kind'))
         check(chosen,'No unused question in the bank')
         question=chosen.question
@@ -94,8 +106,8 @@ export function interviewTools({base,ops,state,constants,bank},available=bank){
     }
     return {step,finish,savepoint}
   }
-  function execute(world,turn,sources,calls){
-    const tx=transaction(world,turn,sources)
+  function execute(world,turn,sources,calls,since){
+    const tx=transaction(world,turn,sources,since)
     for(const item of calls)tx.step(item)
     return tx.finish()
   }

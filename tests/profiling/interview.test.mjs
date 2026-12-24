@@ -51,3 +51,28 @@ test('a detour preserves the question, later scores attach to its answer and inf
   assert.throws(()=>tools.execute(next.world,4,[],[close(active.id)]))
   assert.equal(view.questions[1].status,null)
 })
+
+test('one turn of the interview a message: a later part closes and asks what the first part closed and asked',()=>{
+  const {world:asked,question:first}=tools.execute(tools.initial,1,[],[ask])
+  const open=tools.snapshot(asked).questions[0].id
+  // The message begins at turn 2 and is run in three parts.
+  const one=tools.execute(asked,2,[],[close(open),score(4),ask])
+  const two=tools.execute(one.world,3,[],[close(open),score(2,'craft'),ask],2)
+  const three=tools.execute(two.world,4,[],[close(open),ask],2)
+  const view=tools.snapshot(three.world)
+  assert.deepEqual(view.questions.map(q=>q.status),['answered',null])
+  assert.notEqual(one.question,first)
+  assert.equal(two.question,one.question)
+  assert.equal(three.question,one.question)
+  // Nothing is made twice, and the scores of every part hang from the one answer.
+  assert.deepEqual(two.added.map(w=>w.type),['profile.observation'])
+  assert.deepEqual(three.added,[])
+  assert.equal(new Set(view.observations.map(o=>o.answer)).size,1)
+  assert.equal(three.world.select('profile.answer').length,1)
+  // In a message of its own the same calls are refused as before: the question is closed.
+  assert.throws(()=>tools.execute(one.world,3,[],[close(open)]),/already closed/)
+  // The question that the message itself asked is not closed by it.
+  const waiting=view.questions[1].id
+  assert.throws(()=>tools.execute(two.world,4,[],[close(waiting)],2),/not yet asked/)
+  assert.throws(()=>tools.execute(asked,2,[],[],3),/Invalid interview turn/)
+})

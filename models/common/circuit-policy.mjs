@@ -48,7 +48,9 @@ export function assembleCircuits(before,steps,links){
   const controls=trace.calls.some(c=>c.type==='tool.draw-undo'||c.type==='tool.draw-redo')
   const changed=committed.some(r=>r.changed)
   if(changed&&!controls)session={...session,back:[...before.back,[before.scene,before.focus]],forward:[]}
-  const text=lines(steps.map(r=>r.error?r.response||r.error:r.presentation.text))
+  // The question of the interview is said once, after everything else: a message asks one.
+  const asked=committed.findLast(r=>r.interviewQuestion)?.interviewQuestion
+  const text=lines([...steps.map(r=>r.error?r.response||r.error:asked&&r.interviewQuestion?r.presentation.body:r.presentation.text),asked])
   const sources=steps.flatMap((r,i)=>(r.presentation?.sources??[]).map(s=>'Part '+(i+1)+' · '+s))
   const citations=committed.flatMap(r=>r.presentation.citations??[])
   const knowledge=committed.some(r=>r.presentation.knowledge)
@@ -102,12 +104,18 @@ export function installCircuits(model,project=syntaxCircuits,{link=false}={}){
       // tool. Only the current part supplies argument pointers to the model.
       const input=Object.assign([],part,{completeReading:reading})
       if(preceding)input.preceding=preceding
-      const result=await run(runtime,current,input)
+      // The later parts know where the message began: the interview takes one turn a message.
+      const result=await run(runtime,steps.length?{...current,messageIndex:state.index}:current,input)
       if(link)preceding=circuitLink(preceding,result,steps.length+1)
       if(!result.decisions&&!result.error)throw Error('Missing policy decision')
       steps.push(result)
       if(!result.error&&!result.cancelled)current=result.session
     }
-    return assembleCircuits(state,steps,original.map(p=>p.joins))
+    const whole=assembleCircuits(state,steps,original.map(p=>p.joins))
+    if(whole.session&&'messageIndex' in whole.session){
+      const {messageIndex,...session}=whole.session
+      whole.session=session
+    }
+    return whole
   }
 }

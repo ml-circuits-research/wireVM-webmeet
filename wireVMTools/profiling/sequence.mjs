@@ -114,25 +114,31 @@ export async function interviewPolicy(runtime,settings,{available=settings.bank,
   function decorate(base,state){
     const index=state.index/2+1
     const world=state.interview??tools.initial
-    const current=[...world].filter(w=>!catalog.has(w.id))
+    // One turn of the interview a message. Where the message is run in parts, a later part is shown the interview
+    // as it stood when the message began, which is what the visitor had seen when writing it; the tool gives a
+    // question closed again, or asked again, what the earlier part made (interview.mjs).
+    const since=state.messageIndex===undefined?index:state.messageIndex/2+1
+    const later=w=>since<index&&+get(w,'turn')>=since
+    const current=[...world].filter(w=>!catalog.has(w.id)&&!later(w))
     const syntax=base.inputs.filter(w=>w.type.startsWith('syntax.'))
     const sources=syntax.map(w=>wire('source.'+index+'.'+w.id,'profile.source',atom('turn',index),str('wire',w.id)))
     const live=sources.map(w=>wire(w.id,'profile.live-source',...w.slots,ref('syntax',get(w,'wire'))))
-    const open=world.select('profile.question').filter(q=>!world.select('profile.answer',{question:q.id}).length)
+    const open=world.select('profile.question').filter(q=>!later(q)&&!world.select('profile.answer',{question:q.id}).some(w=>!later(w)))
     const now=conversation?open.flatMap(q=>questions(world,q)):[]
     const past=state.interviewHistory??[]
+    const shown=past.filter(group=>!(since<index&&group.some(w=>w.id.startsWith('past.')&&+w.id.split('.')[1]>=since)))
     const blocks=[]
     let remaining=windowSize-1-base.state.length-base.inputs.length-base.markers.length-current.length-now.length-live.length
     if(windowSize<positions&&remaining<0)throw Error('Current state and input exceed the selected context size.')
-    if(conversation)for(let i=past.length-1;i>=0;i--){
-      if(past[i].length>remaining)break
-      blocks.unshift(past[i])
-      remaining-=past[i].length
+    if(conversation)for(let i=shown.length-1;i>=0;i--){
+      if(shown[i].length>remaining)break
+      blocks.unshift(shown[i])
+      remaining-=shown[i].length
     }
     const extra=[...current,...blocks.flat(),...now,...live]
     const mem=new Map([...config.public,...base.state,...base.inputs,...base.markers,...extra].map(w=>[w.id,w]))
     for(const row of extra)validateWire(profile,row,mem)
-    const tx=tools.transaction(world,index,sources)
+    const tx=tools.transaction(world,index,sources,since)
     const published=[],renamed=new Map()
     let count=0,baseUsed=false,ended=false
     function capacity(){
