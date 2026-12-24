@@ -220,7 +220,9 @@ async function act(state,input,ops,row,mode){
     if(op==='layout'){
       // The whole drawing is arranged: every node is selected, then the selection is laid out.
       // The layout is the word of the message for it, which the tool looks up in its book: "circle" is a ring.
-      const named=values.filter(w=>{const hit=[...new Set(said(w).split(' ').map(k=>parameterBook.layoutWord[k]).filter(Boolean))];return hit.length===1&&hit[0]===a})
+      const named=values.filter(w=>{
+        const t=said(w).split(' '),runs=[2,3].flatMap(n=>t.slice(0,Math.max(0,t.length-n+1)).map((_,i)=>t.slice(i,i+n).join(' ')))
+        const hit=[...new Set([...t,...runs].map(k=>parameterBook.layoutWord[k]).filter(Boolean))];return hit.length===1&&hit[0]===a})
         .sort((x,y)=>said(x).length-said(y).length)[0]?.id
       need(named,'layout word not reachable')
       calls.push(enc=>({type:'tool.draw-all',args:{revision:last(enc,'tool.draw-all','revision')}}),
