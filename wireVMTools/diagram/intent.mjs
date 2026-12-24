@@ -62,7 +62,13 @@ export function intent(board,gesture){
     // A sentence for each direction, each with the name: a message is cut into parts at its clauses, and
     // "and 40 pixels down" alone names no node.
     const dx=(f.x??o.x)-o.x,dy=(f.y??o.y)-o.y
-    for(const movement of [offsets(dx,0),offsets(0,dy)])if(movement)parts.push(L.move+name+' '+movement)
+    // The two moves are carried out and checked one after the other. Where going sideways first would put the
+    // node on another one and going up or down first would not, the second way is written.
+    const clear=(x,y)=>!o.extent||board.objects.every(q=>q===o||q.kind!=='node'||!q.extent||
+      Math.abs(q.x-x)>=(q.extent[0]+o.extent[0])/2+8||Math.abs(q.y-y)>=(q.extent[1]+o.extent[1])/2+8)
+    const moves=[offsets(dx,0),offsets(0,dy)]
+    if(dx&&dy&&!clear(o.x+dx,o.y)&&clear(o.x,o.y+dy))moves.reverse()
+    for(const movement of moves)if(movement)parts.push(L.move+name+' '+movement)
   }
   if(f.width!=null)parts.push(reshape(name,f,o,gesture.grip))
   if(f.shape)parts.push(L.turn+name+L.into+article(f.shape==='rounded'?L.roundedBox:f.shape))
