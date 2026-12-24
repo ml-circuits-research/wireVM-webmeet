@@ -19,7 +19,8 @@ base = module('starts', here/'fit.py'); f = module('mass', here.parent/'mass38/t
 runs = base.runs
 out, passes = Path(sys.argv[1]), int(sys.argv[2]); folders = [Path(p).resolve() for p in sys.argv[3:]]
 # PASSES 0 is a trial: thirty steps, the three counts, nothing written.
-rate, seed, smoke = float(os.environ.get('RATE', .00015)), 731, passes == 0
+# SEED=n gives another order of the rows and another dropout mask, to measure the spread between two fits of the same data.
+rate, seed, smoke = float(os.environ.get('RATE', .00015)), int(os.environ.get('SEED', 731)), passes == 0
 passes = max(passes, 1)
 packs = sorted(str(p.relative_to(runs)) for folder in folders for p in folder.glob('pack-*') if p.is_dir())
 versions = {(folder/'execution.txt').read_text().strip() for folder in folders}
