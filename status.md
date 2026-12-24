@@ -1,4 +1,4 @@
-# Status · 24 December 2026, 00:55
+# Status · 24 December 2026, 01:58
 
 Rewritten each time. Next steps and questions: [PLAN.md](PLAN.md). The other session's answer: [review.md](review.md).
 
@@ -19,11 +19,11 @@ Score = steps succeeded − steps wrong, of 100; a step is a node, arrow or attr
 | Set | score | whole |
 | --- | ---: | ---: |
 | taught wordings, new names, 268 | 10 · **82** | 23 · 211 |
-| new drawing requests, 200 | 19 · **64** | 62 · 123 |
-| a node referred to without its name, 160 | 11 · **50** | 6 · 59 |
+| new drawing requests, 200 | 19 · **64** | 62 · 124 |
+| a node referred to without its name, 160 | 11 · **50** | 6 · 60 |
 | changes to a prepared drawing, 300 | **82** · 80 | 267 · 264 |
 | two messages, the second points back, 160 (development) | 30 · **38** | 55 · 75 |
-| written requests no fit trains on, 261 (development) | 4 · **48** | 24 · 103 |
+| written requests no fit trains on, 261 (development) | 4 · **48** | 24 · 104 |
 
 decomposition90, messages with several changes, each model on its built page with the live reader and its own splitter: exact, requested changes reached, messages with unasked changes.
 
@@ -35,17 +35,20 @@ decomposition90, messages with several changes, each model on its built page wit
 
 The bar for a model to publish, unasked changes no more than `repair112`, is not met. The staged site and the loader path give the same drawing for the candidate in all 1,049 cases of the five sets and the same grade in all 300 changes.
 
-## Done since the review of 00:29
+Nodes and arrows nobody asked for, `repair112` · candidate: new drawing requests 60 · 30 nodes and 47 · 48 arrows; written requests no fit trains on 81 · 70 nodes and 67 · **156** arrows. Whole drawings among the cases that ask for five nodes or more: 0 · 4 of 12 and 4 · 28 of 76.
 
-- **"It" after a mention**, the rule of the review, in the virtual machine: a message that changes nothing and names one node makes it the node talked about. Candidate unchanged: the group 13 → 19 of 20, the set 69 → 75 whole. Order words are decided: the bare ordinals (the first, the second one, the last) point back when the message before named two nodes or more; "the first node" is left to the drawing. Both in a test.
-- **Name rule repaired**: a nominal that runs into the label of another node says nothing about the name on that side, and a word the drawing uses for a node ends a name. Changes to a prepared drawing 262 → 264; the rows of the earlier batch that the rule had changed are right again.
-- **Fit 1, read and dropped.** It changed two things, as the review says: a lookup taught before the acknowledgement of a remark about one node, and 2,908 earlier rows kept with the drawing of today. Against the candidate, same tools: taught 208 · 211, drawing 122 · 123, references 65 · 59, held-out 100 · 103, two messages 75 · 75, changes to a prepared drawing **250 · 264**, more unasked nodes and arrows. Which of the two did it is not known. Both are taken back: a remark is taught as an acknowledgement, and only rows that give their recorded drawing are kept.
-- **Version 3 of execution**, under test: the structure words by one rule over both batches, 1,159 words. The list of version 2 came from the new batch alone and hides one use in five of the words outside names in the earlier rows: select, duplicate, inspect, resize, replace, erase, clone, colours and shapes, and the words Knowledge and profile requests turn on.
-- **Earlier rows of every kind in their conversations**: 178,748 of 183,762 can be packed for the new versions, the turns before a row replayed as recorded. Left out: 4,026 give another drawing than recorded, 978 are stopped by a question of the size rule, 10 other.
+## Done since the review of 01:44
+
+- **A subject and a list of objects**, a rule in the arrow tool ([pairs.mjs](wireVMTools/diagram/parameters/pairs.mjs)): "Table invites Estimates, Series and Chair" states an arrow from the subject to each object and none between two objects. Candidate unchanged: four drawings change, three become whole, none is lost; unasked arrows 161 → 156 and 50 → 48; decomposition90, parameters79 and the 300 changes the same.
+- **The start of a row after replayed turns** (question 4 of the review), counted: in 1 of 40,097 rows with earlier turns the turn before only names a node that is not the recorded focus, and that row looks up no pronoun.
+- **Fits 1 and 2, read at seven passes**, candidate · fit 1 · fit 2, whole drawings: taught 211 · 208 · 210, drawing 123 · 122 · 126, references 59 · 65 · 61, two messages 75 · 75 · **82**, held-out 103 · 100 · 99, changes to a prepared drawing 264 · 250 · 259. Fit 2 is fit 1 with rows taught through the register: its groups both, the other one and ordinal go from 9 to 15 of 60, the rest moves within the spread between two fits, about five drawings a set. Neither replaces the candidate. A remark is taught as an acknowledgement again and rows with the drawing of today are left out.
+- **Version 3 of execution**, under test: the structure words by one rule over both batches, 1,159 words. The review measures that it trades one error for another on names; it is tested alone, see PLAN.md.
+- **Earlier rows of every kind in their conversations**: 178,748 of 183,762 can be packed for the new versions. Left out: 4,026 give another drawing than recorded, 978 are stopped by a question of the size rule, 10 other.
+- Earlier this night: "it" after a mention in the virtual machine (two messages 69 → 75), the name rule repaired, the built page checked on 1,049 cases, the 300 changes and decomposition90.
 
 ## Running
 
-Fit 2, rows taught through the register, on the data of fit 1; then fit 3, word dropout, against fit 2. Both are comparisons only: they carry the loss of fit 1. Data of version 3 is being packed.
+A ladder of fits of three passes, one change each, in PLAN.md. The first step, version 3 with rows of every kind, has its three passes; its chain to seven was stopped after the review.
 
 ## Tested and dropped
 
