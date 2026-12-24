@@ -1,7 +1,7 @@
 // Durable SOP codec shared by direct actions and both policy input representations.
 import {wire,atom,str,ref,get,all,object} from './wires.mjs'
 import {emptyWorld,view as conversationView} from '../profiling/facts.mjs'
-import {requireThat as check,layouts,dimensions} from '../diagram/scene.mjs'
+import {requireThat as check,arrangements,dimensions} from '../diagram/scene.mjs'
 import {endDefaults,validEnd} from '../diagram/ends.mjs'
 import {render,verifyImage} from '../diagram/svg.mjs'
 import {SOPWorldInstance} from './sop-world-instance.mjs'
@@ -71,7 +71,7 @@ function drawing(g){
   const layout=g.one('draw.layout',true)
   if(layout){
     const order=all(layout,'order'),axis=get(layout,'axis')
-    check(new Set(order).size===order.length&&layouts.includes(axis),'Invalid layout')
+    check(new Set(order).size===order.length&&arrangements.includes(axis),'Invalid layout')
     scene.layout={axis,order,manual:get(layout,'manual')==='true'}
   }
   const f=g.one('draw.focus',true),p=g.one('draw.pending',true)

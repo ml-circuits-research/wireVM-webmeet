@@ -98,7 +98,13 @@ for k in range(1, passes+1):
     plan = []
     for i, js in by.items():
         js = rng.permutation(np.array(js)); js = js[np.argsort(sets[i].lens[js]//48, kind='stable')]
-        plan += [(i, js[m:m+24]) for m in range(0, len(js), 24)]
+        # 24 rows in a step. Long rows take memory with the square of their length, so fewer of them: the fit of
+        # 24 December, 14:36, ran out of memory on story rows of up to 1,452 where the longest had been 1,075.
+        m = 0
+        while m < len(js):
+            longest = int(sets[i].lens[js[min(m+23, len(js)-1)]])
+            size = max(2, min(24, int(24*(700/max(700, longest))**2)))
+            plan.append((i, js[m:m+size])); m += size
     rng.shuffle(plan)
     if smoke: plan = plan[:30]
     total = passes*len(plan)

@@ -1,7 +1,7 @@
 // check.mjs FILE...: structure of written conversations. Prints every problem.
 import {readFileSync} from 'node:fs'
 const colours=new Set('red green blue teal gold purple violet orange yellow pink grey black white brown'.split(' '))
-const layouts=new Set('row column grid tree flow ring hub'.split(' '))
+const layouts=new Set('row column grid tree flow ring hub triangle square diamond pentagon hexagon octagon oval heart eight arc horseshoe vee wave spiral zigzag stairs diagonal snake ladder honeycomb pyramid funnel cross fan sunflower'.split(' '))
 const shapes=new Set('circle ellipse rectangle diamond hexagon star document database cloud triangle'.split(' '))
 let bad=0,n=0;const kinds={},ids=new Set()
 for(const file of process.argv.slice(2))for(const [i,line] of readFileSync(file,'utf8').trim().split('\n').entries()){
@@ -31,6 +31,14 @@ for(const file of process.argv.slice(2))for(const [i,line] of readFileSync(file,
       else if(op==='layout'){if(!layouts.has(a))fail(at+'unknown layout');if(on.size<2)fail(at+'a layout needs at least two nodes')}
       else if(op==='move'){need(a);if(!['left','right','up','down'].includes(b)||!Number.isInteger(c)||c<1||!said.includes(String(c)))fail(at+'a direction and a whole number of pixels that is written in the message')}
       else if(op==='select')need(a)
+      else if(op==='series'){
+        if(typeof a!=='string'||!a||!Number.isInteger(b)||!Number.isInteger(c)||c<=b||c-b>39)fail(at+'a stem and two whole numbers, the second larger, at most 40 nodes')
+        else{if(!said.includes(a+b)||!said.includes(a+c))fail(at+'both ends must be written in the message');for(let k=b;k<=c;k++){if(on.has(a+k))fail(at+a+k+' already there');on.add(a+k)}}
+      }
+      else if(op==='count'){
+        if(!Number.isInteger(a)||a<1||a>40||!said.includes(String(a)))fail(at+'a whole number of nodes from 1 to 40 that is written in the message')
+        else{let from=0;for(const x of on){const n=x[0]==='L'&&x.length>1&&[...x.slice(1)].every(ch=>'0123456789'.includes(ch))?+x.slice(1):0;if(n>from)from=n};for(let k=1;k<=a;k++)on.add('L'+(from+k))}
+      }
       else if(op==='label'){need(a);need(b);if(!links.has(a+','+b))fail(at+'no arrow from '+a+' to '+b+' yet');if(typeof c!=='string'||!c||!said.includes(c.length===1&&'ABCDEFGH'.includes(c)?'{'+c+'}':c))fail(at+'the label must be written in the message')}
       else fail(at+'unknown operation')
     }

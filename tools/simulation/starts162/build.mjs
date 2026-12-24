@@ -242,6 +242,33 @@ async function act(state,input,ops,row,mode){
       need(query,'no word for the arrow')
       calls.push({type:'tool.draw-find',args:{query}},{type:'tool.draw-set',args:{target:edge[0],property:'p.label',value:word(c)}})
       found.push([edge[0]]);edge[1].label=c
+    }else if(op==='series'){
+      // ["series","N",1,6]: "nodes N1 to N6". One call, pointed at an end of the series; the node tool reads the
+      // rest from the message and makes every node.
+      const names=Array.from({length:c-b+1},(_,k)=>a+(b+k))
+      const name=value(names[0])??value(names.at(-1))
+      need(name,'name not reachable')
+      calls.push({type:'tool.draw-node',args:{name}})
+      for(const label of names){
+        const id='obj'+(++serial)
+        ids.set(low(label),id);known.add(id);want.set(id,{kind:'node',label,colour:'grey',shape:'rounded',size:'medium'})
+      }
+    }else if(op==='count'){
+      // ["count",10]: "Create 10 nodes". The policy points at the number with the word for nodes; the node tool
+      // names them L and the next free numbers.
+      const name=values.filter(w=>{const t=said(w).split(' ');return t.includes(String(a))&&t.some(k=>parameterBook.nodeNoun.includes(k))})
+        .sort((x,y)=>said(x).length-said(y).length)[0]?.id
+      need(name,'number of nodes not reachable')
+      calls.push({type:'tool.draw-node',args:{name}})
+      let from=0
+      for(const o of want.values()){
+        const label=String(o.label??''),stem=parameterBook.seriesStem
+        if(o.kind==='node'&&label.startsWith(stem)&&label.length>stem.length&&[...label.slice(stem.length)].every(ch=>'0123456789'.includes(ch)))from=Math.max(from,+label.slice(stem.length))
+      }
+      for(let k=1;k<=a;k++){
+        const id='obj'+(++serial),label=parameterBook.seriesStem+(from+k)
+        ids.set(low(label),id);known.add(id);want.set(id,{kind:'node',label,colour:'grey',shape:'rounded',size:'medium'})
+      }
     }else if(op==='select'){
       focus=point(a)
       calls.push({type:'tool.draw-select',args:{target:focus}})
@@ -328,7 +355,8 @@ async function conversation(frame,labels,key,others){
   let state=start(scene),history=[]
   for(const [t,turn] of frame.turns.entries()){
     const raw=turn.map(s=>fill(s.text)).join(''),say=raw[0].toUpperCase()===raw[0]||key%4===0?raw:raw[0].toUpperCase()+raw.slice(1)
-    const op=o=>o.map((x,i)=>i&&/^[A-H]$/.test(x)?labels[x]:x)
+    // The stem of a series is written in the message as it is, "N1 to N6": it is no letter that stands for a name.
+    const op=o=>o[0]==='series'?o:o.map((x,i)=>i&&/^[A-H]$/.test(x)?labels[x]:x)
     const ops=turn.flatMap(s=>s.do.map(op))
     if(!ops.length)tally('message without a task')
     let read
