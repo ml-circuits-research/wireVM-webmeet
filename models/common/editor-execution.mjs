@@ -42,6 +42,12 @@ export function editorExecution(parameters=editorParameters){
 //      a node, so its input and its menu are those of version 8 and an archive of version 8 runs as it is
 //      (tools/simulation/starts162/advance.py). Rows recorded under version 8 replay under version 8 only: the
 //      places after a layout differ.
+//  10  under test: version 9 where an acknowledgement is worded anew at every reply (wireVMTools/misc/acknowledge.mjs):
+//      a plain wording out of some hundreds, the visitor's sentence said back in the second person, or a wording
+//      that leaves room to go on; none twice in a conversation before all have come. Owner, 24 December, 23:05:
+//      the four replies of the catalogue came round at every remark. The catalogue is part of the dataset that an
+//      archive names, so it stays as it is and the new wordings are a book of the tool. The policy still calls the
+//      reply tool with the same arguments; what it is shown afterwards is the reading of another reply.
 // visible: the words of the books of the editor that a version by role shows the policy, as a file pinned by its
 // hash. The books go on growing with the tools; a fitted model keeps the words it was fitted with.
 const light=Object.freeze({...editorExecution(),statesMisses:true,statesUntouched:true,reuseNodes:true,reuseArrows:true,
@@ -102,6 +108,17 @@ export const executions=Object.freeze({
   }),
   9:Object.freeze({
     host:Object.freeze({...light,layoutOrder:true}),
+    extensions:true,
+    placeholders:'role',
+    visible:'visible-words.json',
+    visibleSha256:'6777abb458432f2302c9f4668f5d939921b64f25828279449d45f00e20e2f5e2',
+    words:'structure-words.json',
+    wordsSha256:'6c7a79597545a25c076cab8faa6ca8610091332f8631331da97d1fc2e83644af',
+    unknown:'coded',
+    splitter:'cutter-r3.json'
+  }),
+  10:Object.freeze({
+    host:Object.freeze({...light,layoutOrder:true,variedReplies:true}),
     extensions:true,
     placeholders:'role',
     visible:'visible-words.json',

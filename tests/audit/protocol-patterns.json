@@ -89,5 +89,9 @@
   ],
   "diagram/parameters/negation.mjs": [
     "/^\\p{N}/u"
+  ],
+  "misc/acknowledge.mjs": [
+    "/’/g",
+    "/^(['’]|n['’]t$)/"
   ]
 }

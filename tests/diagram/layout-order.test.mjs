@@ -76,4 +76,9 @@ test('version 9 of execution is version 8 with the order of a layout, and earlie
   const {host:a,...nine}=executions[9],{host:b,...eight}=executions[8]
   assert.deepEqual(nine,eight)
   assert.deepEqual({...a,layoutOrder:undefined},{...b,layoutOrder:undefined})
+  // Version 10 is version 9 with the wording of an acknowledgement.
+  const {host:c,...ten}=executions[10]
+  assert.deepEqual(ten,nine)
+  assert.deepEqual({...c,variedReplies:undefined},{...a,variedReplies:undefined})
+  assert.equal(c.variedReplies,true)
 })

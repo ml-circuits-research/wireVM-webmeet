@@ -192,7 +192,7 @@ export function begin(c,parse,s,sentences,provided=[]){
       world=updated.world
       names=updated.names
     }else if(op==='reply'){
-      reply=c.catalogReply({c,mem,args,s,parse,put,answer})
+      reply=c.catalogReply({c,mem,args,s,parse,put,answer,sentences,story,remember:next=>{story=next}})
     }else{
       ;({scene,focus,pending,revision,matches,history,response,svg,story}=draw(
         {c,s,op,args,a,by,id,add,put,mem,evidence,same,scope,register},

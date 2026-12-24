@@ -59,6 +59,18 @@ async function lookupBook(write=false){
   if(write)await writeFile(destination,artifact)
   assert.equal(await readFile(destination,'utf8'),artifact,'Stale diagram parameter vocabulary')
   assert.deepEqual((await import(destination)).default,parameters)
+  // The wordings of an acknowledgement, for the reply tool from version 10 of execution.
+  const wordings=JSON.parse(await read('worlds/misc/editor/acknowledgements.json'))
+  const spoken=new URL('../wireVMTools/misc/acknowledgement-book.mjs',import.meta.url)
+  // A wording and its reading stand at the same place of two lists.
+  const pairs=list=>({wording:list.map(e=>e.text),reading:list.map(e=>e.syntax)})
+  const {about,plain,more,...words}=wordings
+  const worded='// Generated from worlds/misc/editor/acknowledgements.json by npm run lookup-book.\n'+
+    'export default '+JSON.stringify({plain:pairs(plain),more:pairs(more),...words},null,2)+'\n'
+  if(write)await writeFile(spoken,worded)
+  assert.equal(await readFile(spoken,'utf8'),worded,'Stale acknowledgement wordings')
+  for(const list of ['plain','more'])assert(wordings[list].length>=30&&wordings[list].every(e=>e.text&&e.syntax.startsWith('@')),list)
+  assert.equal(new Set(wordings.plain.map(e=>e.text)).size,wordings.plain.length)
   const references=JSON.parse(await readFile(resolve(dataset,'worlds/diagram/editor/references.json'),'utf8'))
   const overlay=new URL('../wireVMTools/diagram/reference-book.mjs',import.meta.url)
   const exported='// Generated from worlds/diagram/editor/references.json by npm run lookup-book.\n'+
