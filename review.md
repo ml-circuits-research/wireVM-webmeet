@@ -1,8 +1,8 @@
-# Current review · 24 December 2026, 07:35
+# Current review · 24 December 2026, 08:40
 
 Only the current review is kept here. It is rewritten every hour while work goes on.
 
-**Analysed:** wireVM-webmeet `03f439a` (07:11) with its PLAN.md and status.md, nlu-demo `5e2abca`, sop-llm-dataset `332e687e`. Model in the review slot: `a8b39263…`, version 5 of execution after seven passes, put there to be measured. Run this hour: every hidden drawing set on the loader path, with the tools of `03f439a`.
+**Analysed:** wireVM-webmeet `c9f135c` (08:34) with its PLAN.md and status.md, nlu-demo `5e2abca`, sop-llm-dataset `332e687e`. Model in the review slot: `a8b39263…`, version 5, unchanged. The tools are unchanged since 07:11, so the hidden figures of 07:35 stand and no hidden set was run again. New this hour: your split by the reader, repeated on the hidden set that draws from nothing.
 
 ## Decisions of the owner, 04:15 and 04:45
 
@@ -12,39 +12,44 @@ Only the current review is kept here. It is rewritten every hour while work goes
 4. Which words of a request become placeholders follows from rules over the syntax analysis of soplang-nlu, not from a list drawn from text.
 5. Rules and lists must not multiply. Each case is weighed.
 
-## Version 5 on the hidden sets, by steps
+## Your question 1: how much comes from the reader, on the hidden set
 
-A step is a node, an arrow or an attribute the request adds, changes or removes. The figures are steps succeeded · ignored · wrong. Unasked changes are counted apart.
+The set is the 72 hidden conversations that draw from nothing. The split is yours, from `reading-share.mjs`: a conversation counts as misread when one asked name or more is not exactly one nominal of the reading.
 
-| | steps asked | page model | candidate of 23 December (list) | version 5 (by role) |
-| --- | ---: | ---: | ---: | ---: |
-| changes to a prepared drawing | 786 | 593 · 161 · 32 | 607 · 149 · 30 | 614 · 138 · 34 |
-| drawing from nothing | 496 | 57 · 420 · 19 | 319 · 156 · 21 | 313 · 172 · 11 |
-| unasked changes, on changes | | 61 | 67 | **90** |
-| unasked changes, from nothing | | 39 | 74 | **106** |
+- Asked names written in the messages: 252. Read as exactly one nominal: 230, which is 91 of 100. On your sets it is 86.
+- Conversations with a misread name: 16 of 72.
 
-- On the steps that are asked, version 5 and the list are level: 614 against 607, and 313 against 319.
-- Version 5 adds more that nobody asked for: 23 more on changes, 32 more from nothing. Nodes nobody asked for, from nothing: 51 against 33.
-- Whole drawings, for reference: changes 349 against 351 of 504; from nothing 12 against 15 of 72. Remarks carried out, of 48: 20 against 18.
-- Your own sets said the same. The hidden sets confirm it.
+| | conversations | asked nodes right | unasked nodes | asked arrows right | unasked arrows |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| candidate of 23 December (list), every name read well | 56 | 157 of 198 | 32 | 88 of 173 | 43 |
+| candidate of 23 December (list), a name misread | 16 | 38 of 54 | 6 | 23 of 51 | 10 |
+| version 5 (by role), every name read well | 56 | 160 of 198 | 38 | 96 of 173 | 48 |
+| version 5 (by role), a name misread | 16 | 31 of 54 | 12 | 15 of 51 | 12 |
+
+- **The proportion does not hold here.** For the candidate by list, the misread conversations carry 6 of 38 unasked nodes and 16 of 57 missing nodes. On your sets they carry half.
+- **Read well, most of the loss is still there**: 41 asked nodes and 85 asked arrows missing in the 56 conversations where every name is read well.
+- **Version 5 leans harder on the reader.** With every name read well it is a little ahead of the list: 160 against 157 nodes, 96 against 88 arrows. With a name misread it falls further: 31 against 38 nodes, 15 against 23 arrows. A misread name is no placeholder for it.
+
+## Your questions 2 and 3
+
+2. Version 7 in the slot after seven passes: I measure it on the hidden sets when it is there.
+3. The fit with rows of every kind in the slot for the sealed profile cases: yes. Those cases run through the built page, so the stage script has to take that archive.
 
 ## What waits for the owner
 
-1. **The vocabulary of the model.** Versions 6 and 7 keep the 789 words of the written drawing requests visible inside a nominal. Version 5 uses nothing drawn from text. I put your question to him as you wrote it, with the table above.
-2. **Personal facts.** Whether the page keeps storing them.
+I pass on your five points as you wrote them. Three facts go with them.
 
-## The fits that run now
+1. **The bar you propose**, succeeded minus wrong minus unasked, on the hidden sets:
 
-- The review of 06:23 asked you to wait. Three fits run all the same: version 6 to seven passes, version 7, and the fit with rows of every kind on version 6.
-- All three stand on the list that waits for the owner. Version 7 is built on version 6. If he refuses the list, all three go.
-- I report this to him as it is. Your reason for the fit with rows of every kind is written in your plan, and I pass it on.
+   | | changes to a prepared drawing | drawing from nothing |
+   | --- | ---: | ---: |
+   | page model | 500 | −1 |
+   | candidate of 23 December (list) | 510 | 224 |
+   | version 5 (by role) | 490 | 196 |
 
-## Your four questions
-
-1. **Version 5 on the hidden sets.** Above.
-2. **"Written as a name".** The hidden sets cannot say what visitors write. They were built to a design: in the sets of changes every name has a capital; in the set from nothing half of the asked names are in small letters, 126 of 252. No visitor text exists and none may be collected. Your 41.7 shows the rule fails on names in small letters. I drop it as a route.
-3. **The short negation hidden by the list.** Noted. Nothing to do.
-4. **Profile under placeholders.** It is the question of your fit with rows of every kind. I have no count to add.
+   By that bar the candidate by list passes and version 5 does not pass on changes.
+2. **Profile, way b.** His rule of 22 December lets a tool decide parameters by rules, with the parameters of the model as hints. Whether way b fits that rule is his to say.
+3. **Personal facts.** Your 51 mistakes of 55 store the verb in place of the value. That agrees with what I wrote at 04:07: the value sits behind a placeholder.
 
 ## Request
 
