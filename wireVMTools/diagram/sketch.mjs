@@ -49,8 +49,13 @@ export function told(sentences,value){
     }
     const ends=id=>nominals(id).map(w=>end(w,true)).filter(Boolean)
     // "I" and "we" are the same speaker: a sketch of either reads every clause the speaker tells of himself.
-    const matches=w=>has(book.firstPerson,wanted)?has(book.firstPerson,slots(w,'head').join(' ')):
-      [phrase(w),slots(w,'head').join(' '),label(w)].some(form=>fold(form)===wanted)
+    // The policy may point at the whole nominal, at its head, or at its last words: "my neighbour Ines",
+    // "Ines", "neighbour Ines".
+    const matches=w=>{
+      if(has(book.firstPerson,wanted))return has(book.firstPerson,slots(w,'head').join(' '))
+      const words=fold(phrase(w)).split(' ')
+      return fold(label(w))===wanted||words.some((_,i)=>words.slice(i).join(' ')===wanted)
+    }
     const same=(a,b)=>a.speaker&&b.speaker||a.back&&b.back||a.label&&fold(a.label)===fold(b.label)
     const relate=(from,to,verb)=>{
       for(const a of from)for(const b of to)if(!same(a,b)&&!relations.some(r=>same(r.from,a)&&same(r.to,b)&&r.label===verb))

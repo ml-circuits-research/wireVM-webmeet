@@ -81,6 +81,8 @@ test('a nominal that ends in a name is the node of that name',()=>{
     w('f','syntax.nominal',['dependent','her'],['dependent','daughter'],['head','Mila'])]]
   assert.deepEqual(told(rows,'My neighbour Ines').relations.map(show),['Ines held Old lid'])
   assert.deepEqual(told(rows,'Ines').relations.map(show),['Ines held Old lid'])
+  assert.deepEqual(told(rows,'neighbour Ines').relations.map(show),['Ines held Old lid'])
+  assert.deepEqual(told(rows,'neighbour').relations,[])
   assert.deepEqual(told(rows,'Old Pell').relations.map(show),['Old Pell thanked Mila'])
 })
 test('"I" and "we" are the same speaker',()=>{

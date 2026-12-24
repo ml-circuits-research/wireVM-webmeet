@@ -1,7 +1,8 @@
 // appended.mjs WEIGHTS.zip CASES.jsonl OUT.json [id,...]: the three tools that version 8 of execution appends,
 // measured by steps on conversations the fit never saw. A case is a written conversation with its declared
 // operations, as in the batch. Only the messages are given to the policy; the declarations stay here.
-//   links        asked: all the nodes connected at once. Done when the policy calls the tool and arrows appear.
+//   links        asked: all the nodes connected at once. Done when the policy calls the tool. Whether arrows
+//                appeared is counted apart: the tool refuses where every pair is connected already.
 //   sketch       asked: what a sentence tells about a subject. Done when the policy sketches that subject.
 //   discussion   asked: the switch. Done when the policy calls the tool and the switch stands as asked.
 // A step is done, ignored (the tool is not called) or wrong (called and the result is another). Counted apart:
@@ -29,7 +30,7 @@ await configure('place111',model,runtime)
 installCircuits(model,projector(runtime.execution))
 const low=s=>String(s).toLowerCase()
 const tally=()=>({asked:0,done:0,ignored:0,wrong:0})
-const total={links:tally(),sketch:tally(),discussion:tally(),unaskedSketch:0,unaskedOther:0,messages:0,quietMessages:0,quietKept:0,nodeLost:0,failed:0},rows=[]
+const total={links:tally(),sketch:tally(),discussion:tally(),linksDrawn:0,unaskedSketch:0,unaskedOther:0,messages:0,quietMessages:0,quietKept:0,nodeLost:0,failed:0},rows=[]
 for(const frame of cases){
   const pool=families[number('appended/'+frame.id)%families.length]
   const letters=[...new Set([...frame.board.nodes,...frame.turns.flat().flatMap(s=>[...s.text.matchAll(/\{([A-H])\}/g)].map(m=>m[1]))])]
@@ -56,8 +57,9 @@ for(const frame of cases){
     for(const [op,a] of ops){
       if(op==='links'){
         const called=calls.some(c=>kind(c)==='links'),grew=arrows(after)>arrows(state)
-        const s=called&&grew?'done':called?'wrong':'ignored'
-        total.links.asked++;total.links[s]++;row.steps.push('links '+s)
+        const s=called?'done':'ignored'
+        total.links.asked++;total.links[s]++;row.steps.push('links '+s+(called&&!grew?', no new arrow':''))
+        if(called&&grew)total.linksDrawn++
       }else if(op==='sketch'){
         // The subject as written, or its last word: the policy may point at the head of the phrase.
         const forms=[a,a.split(' ').at(-1)].flatMap(x=>[x,low(x),x[0].toUpperCase()+x.slice(1)]).map(x=>'literal.'+handle(x))
