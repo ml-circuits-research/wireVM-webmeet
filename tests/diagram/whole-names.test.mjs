@@ -147,3 +147,21 @@ test('a node is not deleted where its sentence removes an arrow or says that the
   // Without the rule the tool does as it is told.
   assert.deepEqual(parameters(c,scene,'delete',{target:'obj1'},arrowGone()),{target:'obj1'})
 })
+test('a rename is refused when its new name is not written as one',()=>{
+  const scene=initial([['Exit','red'],['Mirror','red'],['Quay','red']])
+  const rename=(ctx,target,hint)=>parameters(c,scene,'rename',{target,name:hint},ctx)
+  // "make Mirror circles", "turn Exit into the next smaller size".
+  assert.throws(()=>rename(read('make','Mirror','circles'),'obj2','circles'),/nothing was renamed/)
+  assert.throws(()=>rename(read('turn','Exit','into',['the','next','smaller','size']),'obj1','next smaller size'),/nothing was renamed/)
+  // A capital inside the sentence and a word after "to" are names.
+  assert.equal(rename(read('rename','Exit','to','Bigger'),'obj1','Bigger').name,'Bigger')
+  assert.equal(rename(read('rename','Exit','to','step'),'obj1','step').name,'step')
+  // After a form of "to be" the role the reader gives says nothing: "Quay is now cementing". A word of the editor is still none.
+  const is=(...name)=>{
+    const rows=[wire('q','syntax.nominal',str('head','Quay')),wire('c','syntax.clause',str('auxiliary','is'),str('modifier','now'),str('verb',name[0]),ref('subject','q'))]
+    rows.sourceOrder=[['Quay','q'],['is','c'],['now','c'],[name[0],'c']].map(([value,id],i)=>({value,first:i,last:i,wires:[id]}))
+    return requestScope([rows])
+  }
+  assert.equal(rename(is('cementing'),'obj3','cementing').name,'cementing')
+  assert.throws(()=>rename(is('circles'),'obj3','circles'),/nothing was renamed/)
+})

@@ -3,7 +3,7 @@
 import defaults from '../lookup-book.mjs'
 import references from '../reference-book.mjs'
 import {lookupObjects} from '../lookup.mjs'
-import {objectMentions,occurrences,words,note} from './scope.mjs'
+import {folded,objectMentions,occurrences,words,note} from './scope.mjs'
 
 export function findParameters(c,scene,query,focus,context){
   const direct=lookupObjects(c,scene,query,focus)
@@ -35,6 +35,20 @@ export function findParameters(c,scene,query,focus,context){
   }
   if(direct.status==='found'){
     const same=targets.find(t=>t.id===direct.objects[0]&&t.span.some(p=>hits.includes(p)))
+    // The request never names the found node on its own: wherever the hint stands, its words are inside the
+    // longer label of one other node of the drawing ("Enlarge Lab Work", with nodes "Lab" and "Lab Work").
+    // The request names that node.
+    if(!same&&direct.objects.length===1){
+      const found=scene.objects.find(o=>o.id===direct.objects[0])
+      const own=new Set(folded(found?.label).split(' '))
+      const named=hits.filter(p=>own.has(p.key))
+      const holders=named.map(p=>targets.find(t=>!t.focus&&t.id!==found.id&&t.span.includes(p)))
+      if(found?.kind==='node'&&named.length&&holders.every(Boolean)&&new Set(holders.map(t=>t.id)).size===1){
+        const chosen=holders[0],result=lookupObjects(c,scene,words(chosen.span),focus)
+        if(result.status==='found'&&result.objects.length===1&&result.objects[0]===chosen.id)
+          return receipt(result,chosen,'rule','the hint stands inside a longer label of the drawing',!segment)
+      }
+    }
     return receipt(direct,same,same?'both':'hint','existing lookup',false)
   }
   if(!parts.length||direct.status==='conflict')return receipt(direct,null,'hint','no usable reading',false)

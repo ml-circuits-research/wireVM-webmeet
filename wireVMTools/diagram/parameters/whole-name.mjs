@@ -36,10 +36,13 @@ export function wholeName(c,scene,a,context){
   // a shape or a size ("boxes", "diamonds"). The call is refused with a statement and the rest of the request
   // goes on. A word in quotes, a capitalised word inside a sentence and a word that follows "called" are always
   // names, and so is the singular, as in "add a rectangle".
-  if(!a.target&&a.name!==undefined&&spans.length){
+  // The same holds for the new name of a rename, and there a word for a change of size is none either:
+  // "turn Exit into the next smaller size" asks for a size, not for a name.
+  if(a.name!==undefined&&spans.length){
     const kinds=p=>p.key.endsWith('s')&&(book.nodeWord.includes(p.key)||Object.hasOwn((c.lookupBook??lookup).kind,p.key)||
       (k=>Object.hasOwn(c.ink,k)||Object.hasOwn(c.book.shape,k)||Object.hasOwn(c.book.scale,k))(p.key.slice(0,-1)))
-    const small=p=>outer.has(p.key)||book.negative.includes(p.key)||kinds(p)
+    const small=p=>outer.has(p.key)||book.negative.includes(p.key)||kinds(p)||
+      !!a.target&&(Object.hasOwn(book.steps,p.key)||book.measure.includes(p.key))
     // The reader takes a lower-case name in a list for an imperative verb: "cart, then checkout". A verb with a
     // subject or an auxiliary is a real one: "We hired", "is delivered".
     const stated=p=>p.links.some(l=>l.role==='subject')||
@@ -49,8 +52,13 @@ export function wholeName(c,scene,a,context){
       p.roles.includes('verb')&&stated(p)
     const none=p=>!p.literal&&(p.value===p.key?grammar(p)||small(p):!inside(p)&&small(p))
     const called=span=>book.nameOpen.includes(all[span[0].index-1]?.key)
-    if(spans.every(span=>span.every(none)&&!called(span)))
-      throw Object.assign(Error('“'+hint+'” is not written as a name, so no node was added for it.'),
+    // In a rename the new name may follow the label and a form of "to be": "Soldering iron is now cementing".
+    // There the role the reader gives the word says nothing; a word of the editor or of the grammar is still none.
+    const be=span=>(q=>!!a.target&&!!q&&book.nameBoundary.includes(q.key)&&q.roles.some(r=>r==='verb'||r==='auxiliary'))(
+      all[span[0].index-(all[span[0].index-1]?.roles.includes('modifier')?2:1)])
+    const unnamed=span=>!called(span)&&(be(span)?span.every(p=>!p.literal&&p.value===p.key&&small(p)):span.every(none))
+    if(spans.every(unnamed))
+      throw Object.assign(Error('“'+hint+'” is not written as a name, so '+(a.target?'nothing was renamed.':'no node was added for it.')),
         {resolution:{...note('name',a,scope,'refuse',undefined,spans[0],'no word of the hint is written as a name'),overrode:false}})
   }
   if(spans.length>1){
