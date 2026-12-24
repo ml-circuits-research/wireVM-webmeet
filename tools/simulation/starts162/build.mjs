@@ -17,6 +17,8 @@ import {initial,start,add} from '../../../wireVMTools/diagram/scene.mjs'
 import {execution,encoder as encoderOf} from '../execution.mjs'
 import {bound} from '../../../wireVMTools/common/register.mjs'
 import registerBook from '../../../wireVMTools/diagram/register-book.mjs'
+import lookupBook from '../../../wireVMTools/diagram/lookup-book.mjs'
+import referenceBook from '../../../wireVMTools/diagram/reference-book.mjs'
 import {positions,need,Skip} from './place.mjs'
 import {digest,rng,shuffled} from '../backward31/core.mjs'
 
@@ -157,6 +159,12 @@ async function example(frame,labels,key,others=[]){
 // Conversations: several messages, drawing and editing together.
 const remark={type:'tool.dialog-reply',args:{choice:'speech.ack',source:'user'}}
 const pointing=['it','that','that one','this','this one','both','them','that box','the last one']
+// The expressions by which a piece can mean a node without its name: the words of the register, of the lookup
+// (what points at the node in focus, order, rank, side, kind, colour, shape, size) and of the reference book.
+const entries=section=>Array.isArray(section)?section:typeof section==='object'&&section?Object.keys(section):[]
+const expressions=[...new Set([...Object.values(registerBook),...Object.values(referenceBook),
+  ...['focus','ordinal','rank','extremum','side','relative','kind','colour','shape','size'].map(k=>lookupBook[k]),pointing]
+  .flatMap(entries).map(e=>' '+String(e).toLowerCase()+' '))]
 async function act(state,input,ops,row,mode){
   const {syntax,sourceOrder}=input
   const tx=request(active,state,sentences(syntax,sourceOrder))
@@ -168,6 +176,9 @@ async function act(state,input,ops,row,mode){
   // What the virtual machine has in its register for this message, and the nodes the message names itself.
   const register={mentions:(state.mentions??[]).filter(k=>before.some(o=>o.id===k)),focus:state.focus??''}
   const namedNow=before.filter(o=>o.kind==='node'&&value(o.label)).map(o=>o.id)
+  const asked=new Set(ops.filter(o=>o[0]==='colour'||o[0]==='shape').map(o=>' '+low(o[2])+' '))
+  const text=' '+(sourceOrder??[]).map(p=>low(String(p.value??''))).join(' ')+' '
+  const points=expressions.some(e=>!asked.has(e)&&text.includes(e))
   // New nodes come first, as in the rest of the training set, unless a name changes hands here.
   if(!later.size)ops=[...ops.filter(o=>o[0]==='node'),...ops.filter(o=>o[0]!=='node')]
   let serial=state.scene.serial
@@ -188,10 +199,11 @@ async function act(state,input,ops,row,mode){
     }
     const query=named??(mode?pointing.map(value).find(Boolean):undefined)
     if(query){calls.push({type:'tool.draw-find',args:{query}});found.push([id])}
-    // Neither named, nor pointed at, nor described from a node the piece names: "The boss should be violet",
-    // where "the boss" is a nickname of an earlier message. The policy sees no earlier message, so such a piece
-    // would teach it to pick a target by chance (review of 24 December, 10:46). The piece is left out.
-    else need(namedNow.length,'node neither named nor pointed at')
+    // Neither named, nor pointed at, nor described: "The boss should be violet", where "the boss" is a nickname
+    // of an earlier message. The policy sees no earlier message, so such a piece would teach it to pick a target
+    // by chance (review of 24 December, 10:46). The piece is left out. A piece is kept when it names another node
+    // of the drawing, or holds an expression of the books other than the colour or shape it asks for.
+    else need(namedNow.length||points,'node neither named nor pointed at')
     known.add(id)
     return id
   }
