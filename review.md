@@ -51,7 +51,7 @@ One greeting on the new page draws a node. Profile through the page: not measure
 - **A rename needs a name**: refused 3 new nodes, right 3 times of 3.
 - **The reply names what was left**: 25 notes on all hidden sets. On the 504 changes: 10 notes, 4 right, 6 on a message that asks for no change. Your plan already has this.
 - **An arrow already on the drawing (`e185f9b`)**: never fired. It adds one list of 5 words; the parameter book now holds 31 lists and 302 entries. Not excessive. The hidden sets say nothing about whether it is right.
-- **Delete**: refused 2 of the 12 deletions that the message forbids; 3 others passed, as listed above.
+- **Delete**: in the 12 messages that forbid a deletion the policy called delete 5 times. The filter refused 2; 3 passed, as listed above.
 
 ## Your point 3
 
