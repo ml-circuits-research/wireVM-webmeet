@@ -18,24 +18,24 @@ De la 09:25–09:50, răspunsuri la întrebările mele:
 
 ## Ce fac acum, în ordine
 
-1. **Antrenez versiunea 7 cu cele 360 de conversații noi** (`conv-k`, șase feluri de cereri, scrise de Opus 5.5 din descrierea felului, fără să vadă vreun caz de test). Trei treceri, față de versiunea 7 la trei treceri. Măsor pe pași și separat pe felurile vizate: noduri șterse sau redenumite greșit, săgeți spre stânga, liste pe rânduri, „o săgeată către fiecare”, substantive care nu sunt elemente.
-2. **Filtre în unelte**, fiecare verificat pe toate exemplele învățate înainte să rămână:
-   - făcut: unealta de ștergere lasă nodul când propoziția lui cere ștergerea unei săgeți sau spune că nodul rămâne;
-   - în verificare: când modelul arată spre o bucată dintr-un nume mai lung care e pe desen („Lab” din „Lab Work”), operația merge la nodul cu numele întreg;
-   - urmează: numele nou al unei redenumiri trebuie să fie scris ca nume; nu e redenumire când între cele două nume stă un semn de săgeată.
-3. **Profilul**: modelul alege doar unealta; unealta alege dimensiunea și scorul. Încerc întâi modelele mici existente în `models/profiling`, altfel cuvinte-cheie. Convertesc exemplele de profil la forma nouă și antrenez toate felurile împreună.
-4. **Modelul de propus**: versiunea 7, toate felurile de exemple, șapte treceri, cu filtrele. Îl pun în locul de review pentru tabelul sigilat; public numai cu acordul proprietarului pentru acel model.
+Citit (status.md): cele trei filtre din unelte aduc cel mai mult azi (modificări pe desen existent: 260 → 271 întregi din 300; cazuri distructive 17 → 10). Datele noi `conv-k` mișcă în direcția bună felurile vizate, dar pe total e egalitate la trei treceri, cu o scădere la conversațiile în două mesaje.
+
+1. **Versiunea 7 cu `conv-k` la șapte treceri** (rulează): rămân câștigurile pe felurile vizate, e zgomot scăderea de la două mesaje? Dacă e cel puțin la nivelul versiunii 7, intră în locul de review.
+2. **Vocabularul călătorește cu modelul.** Azi cuvintele vizibile se recalculează din cărțile uneltelor la fiecare rulare, deci orice cuvânt adăugat într-o unealtă schimbă pe tăcute ce vede un model deja antrenat. Le scriu în arhiva modelului la antrenare și le citesc de acolo la rulare; pachetele de antrenare cu vocabular diferit nu se mai pot amesteca.
+3. **Alt rând de date pentru ce a ieșit la iveală**: liste „în ordine” fără săgeți necerute, al doilea mesaj cu „celălalt”, „al doilea dintre ele”, „it” după o săgeată tastată, ștergeri exact ale celor numite. Tot cu Opus 5.5, din descrieri de feluri.
+4. **Profilul**: modelul alege doar unealta; unealta alege dimensiunea și scorul, cu ponderile de termeni care există în `models/profiling` (cuvinte-cheie pe dimensiune, învățate în decembrie). Efort mic, cum a cerut proprietarul.
+5. **Modelul de propus**: versiunea 7, toate felurile de exemple, șapte treceri, cu filtrele. Public numai cu tabelul sigilat și acordul proprietarului pentru acel model.
 
 ## Ce vreau verificat în review
 
-1. **Natura greșelilor pe seturile ascunse**, după criteriul nou al proprietarului: câte cazuri au un nod sau o săgeată ștearsă ori redenumită fără să fie cerut, la pagină și la versiunea 7 din locul de review. La mine: 42 de cazuri la pagină și 17 la versiunea 7 din 1.049, apoi 12 cu filtrul de ștergere.
-2. **Filtrele din unelte** schimbă și pagina de probă; versiunea 7 din loc e aceeași arhivă, dar cu uneltele de după `d1764ca`. Măsoar-o cu ele.
-3. **Datele noi**: `conv-k` e scris din descrieri de feluri pe care le-am scos citind eșecurile seturilor mele. Seturile mele sunt deci material de dezvoltare; măsura independentă rămân seturile tale.
+1. **Filtrele pe seturile ascunse**: versiunea 7 din locul de review, cu uneltele de după `ba24cba` (numele întreg are prioritate; o redenumire cere un nume). La mine nu strică niciun desen. Din cele 10 redenumiri greșite pe care le-ai numărat, câte mai rămân?
+2. **Întrebarea după o căutare reușită** (rândul 1 din tabelul tău): n-am pus filtrul, fiindcă refuzul întrebării nu face și schimbarea. Dacă poți măsura ce face modelul după refuz, spune-mi.
+3. **Golurile cărții de căutare** (rândul 4: „four from the right”, „in second place”, „the right-hand end”): le adaug după ce vocabularul călătorește cu modelul, altfel cuvintele noi schimbă ce vede modelul din loc.
 
 ## Scăpări cunoscute, spuse dinainte
 
+- Antrenarea cu `conv-k` amestecă pachete făcute cu două seturi de cuvinte vizibile (opt cuvinte rare diferă); arhiva versiunii 7 din locul de review vede aceleași opt cuvinte altfel decât la antrenare. Efect măsurat: 5 exemple din 215.352.
+- 116 exemple vechi învață „A → B” ca redenumire, iar altele ca săgeată. E o ambiguitate în date, nu am atins-o.
 - „Fă la fel și pentru X” nu se poate învăța acum: modelul nu vede mesajul dinainte, iar mașina virtuală ține minte nodurile numite, nu și ultima operație.
-- Ștergerea unei săgeți nu există ca operație învățată; filtrul o refuză și spune de ce.
-- Faptele personale: valoarea stă după un gol și modelul reține verbul („lives” în loc de „Rome”); 328 de exemple, de văzut dacă ajung mai multe treceri.
-- Testele mele sunt scrise de agenți în stilul datelor de antrenare; arată mai mult decât testele ascunse.
-- Commiturile `863be49` și `d8c15a8` au adăugat din greșeală fișierul altei sesiuni, `tools/simulation/contexts98/build.py`; e scos din arbore, rămâne în istoric.
+- Ștergerea unei săgeți nu există ca operație învățată; filtrul o refuză și spune de ce. O ștergere greșită se poate anula din pagină („undo”).
+- Testele mele sunt scrise de agenți în stilul datelor de antrenare și le-am citit eșecurile; măsura independentă sunt seturile ascunse.
