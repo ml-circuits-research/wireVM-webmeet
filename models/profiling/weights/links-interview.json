@@ -1,0 +1,438 @@
+{
+ "rule": "for each dimension, the two dimensions that go with it most over the reference profiles of the training visitors of interview-v1, where the correlation is 0.7 or more",
+ "visitors": 22,
+ "links": {
+  "adaptive": [
+   [
+    "experiment",
+    0.83
+   ],
+   [
+    "open",
+    0.81
+   ]
+  ],
+  "agency": [
+   [
+    "marketing",
+    0.72
+   ]
+  ],
+  "arts": [
+   [
+    "creative",
+    0.84
+   ],
+   [
+    "humanities",
+    0.76
+   ]
+  ],
+  "autonomy": [
+   [
+    "care",
+    -0.92
+   ],
+   [
+    "mediate",
+    -0.85
+   ]
+  ],
+  "care": [
+   [
+    "autonomy",
+    -0.92
+   ],
+   [
+    "mediate",
+    0.88
+   ]
+  ],
+  "community": [
+   [
+    "purpose",
+    0.86
+   ],
+   [
+    "mediate",
+    0.85
+   ]
+  ],
+  "creative": [
+   [
+    "arts",
+    0.84
+   ],
+   [
+    "open",
+    0.71
+   ]
+  ],
+  "enterprise": [
+   [
+    "social",
+    0.83
+   ],
+   [
+    "lead",
+    0.78
+   ]
+  ],
+  "execute": [
+   [
+    "order",
+    0.72
+   ]
+  ],
+  "experiment": [
+   [
+    "adaptive",
+    0.83
+   ],
+   [
+    "open",
+    0.77
+   ]
+  ],
+  "fairness": [
+   [
+    "mediate",
+    0.88
+   ],
+   [
+    "community",
+    0.84
+   ]
+  ],
+  "helping": [
+   [
+    "warmth",
+    0.87
+   ],
+   [
+    "community",
+    0.83
+   ]
+  ],
+  "horizon": [
+   [
+    "persist",
+    0.86
+   ],
+   [
+    "reasoning",
+    0.81
+   ]
+  ],
+  "humanities": [
+   [
+    "reading",
+    0.82
+   ],
+   [
+    "learning",
+    0.81
+   ]
+  ],
+  "initiative": [
+   [
+    "product",
+    0.83
+   ],
+   [
+    "enterprise",
+    0.74
+   ]
+  ],
+  "inquiry": [
+   [
+    "reading",
+    0.88
+   ],
+   [
+    "science",
+    0.86
+   ]
+  ],
+  "languages": [
+   [
+    "perspective",
+    0.72
+   ]
+  ],
+  "lead": [
+   [
+    "enterprise",
+    0.78
+   ],
+   [
+    "people",
+    0.76
+   ]
+  ],
+  "learning": [
+   [
+    "inquiry",
+    0.83
+   ],
+   [
+    "reading",
+    0.82
+   ]
+  ],
+  "marketing": [
+   [
+    "product",
+    0.79
+   ],
+   [
+    "people",
+    0.73
+   ]
+  ],
+  "mediate": [
+   [
+    "warmth",
+    0.94
+   ],
+   [
+    "care",
+    0.88
+   ]
+  ],
+  "mentor": [
+   [
+    "helping",
+    0.8
+   ]
+  ],
+  "money": [
+   [
+    "systems",
+    0.76
+   ],
+   [
+    "operations",
+    0.72
+   ]
+  ],
+  "movement": [
+   [
+    "steady",
+    0.72
+   ]
+  ],
+  "open": [
+   [
+    "adaptive",
+    0.81
+   ],
+   [
+    "perspective",
+    0.81
+   ]
+  ],
+  "operations": [
+   [
+    "systems",
+    0.73
+   ],
+   [
+    "money",
+    0.72
+   ]
+  ],
+  "optimism": [
+   [
+    "adaptive",
+    0.8
+   ],
+   [
+    "perspective",
+    0.74
+   ]
+  ],
+  "order": [
+   [
+    "persist",
+    0.78
+   ],
+   [
+    "security",
+    0.78
+   ]
+  ],
+  "people": [
+   [
+    "lead",
+    0.76
+   ],
+   [
+    "enterprise",
+    0.74
+   ]
+  ],
+  "persist": [
+   [
+    "horizon",
+    0.86
+   ],
+   [
+    "order",
+    0.78
+   ]
+  ],
+  "perspective": [
+   [
+    "open",
+    0.81
+   ],
+   [
+    "fairness",
+    0.78
+   ]
+  ],
+  "product": [
+   [
+    "sales",
+    0.84
+   ],
+   [
+    "initiative",
+    0.83
+   ]
+  ],
+  "purpose": [
+   [
+    "community",
+    0.86
+   ],
+   [
+    "fairness",
+    0.81
+   ]
+  ],
+  "reading": [
+   [
+    "inquiry",
+    0.88
+   ],
+   [
+    "science",
+    0.83
+   ]
+  ],
+  "reasoning": [
+   [
+    "horizon",
+    0.81
+   ],
+   [
+    "science",
+    0.75
+   ]
+  ],
+  "risk": [
+   [
+    "security",
+    -0.89
+   ],
+   [
+    "open",
+    0.81
+   ]
+  ],
+  "sales": [
+   [
+    "product",
+    0.84
+   ],
+   [
+    "enterprise",
+    0.73
+   ]
+  ],
+  "science": [
+   [
+    "inquiry",
+    0.86
+   ],
+   [
+    "reading",
+    0.83
+   ]
+  ],
+  "security": [
+   [
+    "risk",
+    -0.89
+   ],
+   [
+    "open",
+    -0.8
+   ]
+  ],
+  "social": [
+   [
+    "enterprise",
+    0.83
+   ],
+   [
+    "lead",
+    0.72
+   ]
+  ],
+  "steady": [
+   [
+    "movement",
+    0.72
+   ]
+  ],
+  "systems": [
+   [
+    "money",
+    0.76
+   ],
+   [
+    "operations",
+    0.73
+   ]
+  ],
+  "team": [
+   [
+    "helping",
+    0.74
+   ]
+  ],
+  "travel": [
+   [
+    "security",
+    -0.8
+   ],
+   [
+    "risk",
+    0.79
+   ]
+  ],
+  "trust": [
+   [
+    "adaptive",
+    0.75
+   ],
+   [
+    "open",
+    0.75
+   ]
+  ],
+  "warmth": [
+   [
+    "mediate",
+    0.94
+   ],
+   [
+    "care",
+    0.87
+   ]
+  ]
+ }
+}

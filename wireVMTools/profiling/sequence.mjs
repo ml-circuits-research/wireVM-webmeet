@@ -186,12 +186,28 @@ export async function interviewPolicy(runtime,settings,{available=settings.bank,
     function finish(){
       require(!ended&&count,'Empty or closed transaction')
       ended=true
-      // Where the release names terms: an answer that the policy scored gets up to two more dimensions that its
-      // words support. They are added when the policy has stopped, so it never sees them; they are the tool's.
-      if(settings.terms&&published.some(w=>w.type==='profile.observation'&&get(w,'basis')==='inferred')){
-        const used=new Set(published.filter(w=>w.type==='profile.observation').map(w=>get(w,'axis')))
-        for(const {axis,score} of answerScores(syntax,settings.terms,available).filter(x=>!used.has('axis.'+x.axis)).slice(0,2))
+      // For the demo, where the release names them (owner, 24 December): an answer that the policy scored moves more
+      // dimensions. Up to two that the words of the answer support, by the terms of the release. And for each
+      // dimension the policy scored off the middle, up to two that go with it in the profiles of the training
+      // visitors, more weakly and on the side the correlation gives. They are added when the policy has stopped,
+      // so it never sees them; they are the tool's scores, not the policy's.
+      const own=published.filter(w=>w.type==='profile.observation'&&get(w,'basis')==='inferred')
+      if(own.length&&(settings.terms||settings.links)){
+        const used=new Set(published.filter(w=>w.type==='profile.observation').map(w=>get(w,'axis'))),bank=new Set(available.map(a=>a.id))
+        const more=(axis,score)=>{
+          if(used.has('axis.'+axis)||!bank.has(axis))return false
+          used.add('axis.'+axis)
           tx.step({type:'tool.profile-infer',args:{axis:'axis.'+axis,score:'score.'+score}})
+          return true
+        }
+        if(settings.terms){
+          let added=0
+          for(const {axis,score} of answerScores(syntax,settings.terms,available))if(added<2&&more(axis,score))added++
+        }
+        for(const w of settings.links?own:[]){
+          const side=Math.sign(Number(get(world.get(get(w,'score')),'value'))-3)
+          if(side)for(const [other,r] of settings.links.links[get(world.get(get(w,'axis')),'key')]??[])more(other,side*Math.sign(r)>0?4:2)
+        }
       }
       const result=baseUsed?base.finish():{session:{...state,index:state.index+2},changed:false}
       if(!baseUsed)result.session.current=openState(active,state).replace('clock',[clock(result.session)])

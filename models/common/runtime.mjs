@@ -36,6 +36,8 @@ export async function openRuntime({item,files,load,parse,lemmatiseWord,openSQL,t
       const settings=JSON.parse(new TextDecoder().decode(await load(item.joint.settings)))
       // A release may name the terms by which the profile tool scores more dimensions of an answer.
       if(item.joint.terms)settings.terms=JSON.parse(new TextDecoder().decode(await load(item.joint.terms)))
+      // And the dimensions that go together, by which it moves the ones that go with a scored one.
+      if(item.joint.links)settings.links=JSON.parse(new TextDecoder().decode(await load(item.joint.links)))
       return await jointRuntime(runtime,item,settings,limits)
     }
     config.dataset=item.dataset
