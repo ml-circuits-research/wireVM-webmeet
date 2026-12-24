@@ -1,14 +1,16 @@
-# Status · 24 December 2026, 23:20
+# Status · 25 December 2026, 00:00
 
 Rewritten each time. Next steps, the owner's decisions and questions: [PLAN.md](PLAN.md). The other session's answer: [review.md](review.md).
 
-**Current release: wireVSS 2.1.168**, on the page since 21:31 (nlu-demo tag `webmeet-2.1.168`, build `751675de8e5617b8`, archive `21dbbe3e…`, tools of `54d7068`). Versions are major.minor.build, the build number a counter that goes on from 162.
+**Current release: wireVSS 2.1.169**, on the page since 24 December, 23:51 (nlu-demo `0572624b`, tag `webmeet-2.1.169`, build `a5b3ed56a6a15a82`, tools of `7b6efe1`). Versions are major.minor.build, the build number a counter that goes on from 162. The owner at 23:55: publish rarely, test locally; the next publication carries the work of the night together.
 
-**In the review slot, being staged as 2.1.169 (23:30):** `models/review/candidate.zip` = `0f33617af388aacf…`: the archive of 2.1.168 (`21dbbe3e…`) given the number of version 9 of execution by `advance.py`, byte for byte. With the tools of today it draws as it did: 884 whole drawings of 1,349, 13 nodes gone, 44 sketches of 80, no profile call.
+**The archive on the page and in the review slot:** `models/review/candidate.zip` = `0f33617af388aacf…`: the archive of 2.1.168 (`21dbbe3e…`) given the number of version 9 of execution by `advance.py`, byte for byte. With the tools of today it draws as it did: 884 whole drawings of 1,349, 13 nodes gone, 44 sketches of 80, no profile call.
+
+**Running:** the data of the next fit, `runs/v14/data`, version 9: the batch with `overlay/teller.jsonl` in place of the first interview overlay. A told segment is drawn and scored in the same message (`profile-infer` for the dimensions its words support, marked by Opus 5.5 on 330 segments, 140 with a dimension); with a question open every told segment also closes it and asks the next; with none open no question is asked. Then three passes from the archive of the page, every earlier suite, and the ten replay stories on a staged page before anything else.
 
 **Fitted and not published:** `runs/v13/fit9.zip` = `8b44d374410de513…` (the column "fit of 23:00" below): the archive of 2.1.168 with three more passes at step 0.00006 (`starts162-whole-without`, without=n, seed 731) on the earlier rows (packs of version 7, `runs/allk2/old7`) and on batch `starts162` rebuilt for version 8 with the three new files and the two overlays: 116,828 rows, 35,291 of them starting with a question of the interview open. **Why not:** on the staged page, in the ten replay stories, the profile is filled again (423 profile calls in 110 messages, observations in 8 stories of 10) but with a question open the story is no longer drawn: 2 to 9 nodes a story against 10 to 17, and 26 refused messages against 3, because a later message names a node that was never drawn. The development conversations did not show it (41 sketches of 80 with a question open). The earlier rows teach that a statement beside an open question is an answer and nothing more; 638 new rows did not outweigh them.
 
-## What changes with 2.1.169, and what waits for the next fit
+## What 2.1.169 carries, and what waits for the next fit
 
 | For | What | Where |
 | --- | --- | --- |
@@ -41,7 +43,7 @@ The column of 2.1.168 for the earlier suites and for the negations was run today
 
 ## Still wrong
 
-"All except X" in unusual words; the Auto-draw box said by its name is understood in half of the wordings; a connection asked in unusual words; a story sentence beside a drawing order in one message is often left undrawn; a time said without a preposition becomes a node ("every morning"); "she" is taken for the subject drawn last; groups by a property ("the rest", "odd nodes"); personal facts (76 of 124); the replies of acknowledgement repeat (four wordings; owner, 23:05: being widened).
+"All except X" in unusual words; the Auto-draw box said by its name is understood in half of the wordings; a connection asked in unusual words; a story sentence beside a drawing order in one message is often left undrawn; a time said without a preposition becomes a node ("every morning"); "she" is taken for the subject drawn last; groups by a property ("the rest", "odd nodes"); personal facts (76 of 124); the replies of acknowledgement repeat (four wordings; owner, 23:05: 420 wordings written by Opus 5.5, and a reply that says back the visitor's sentence, are being built as a version of execution of their own); a node dragged onto another is refused with the words of a mismatch, and the two moves of a drag are checked one by one.
 
 ## Tools
 
