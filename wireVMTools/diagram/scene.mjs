@@ -63,9 +63,10 @@ export function start(scene){
   return {scene,initial:scene,focus:'',back:[],forward:[],pending:null,names:[],last:'',index:0}
 }
 // Coordinates are relative to the first node. Use the largest actual box for spacing.
-export const layouts=['row','column','grid','ring','hub','tree','flow']
-// The seven above are the presets of the board. A figure is a layout too: it is asked for by its word.
-export const arrangements=[...layouts,...Object.keys(figures)]
+// Seven layouts follow the arrows or a grid; a figure is a layout too. The board offers all of them as buttons
+// and a visitor can ask for any by its word (owner, 24 December: the added layouts in the menu of the page).
+export const layouts=['row','column','grid','ring','hub','tree','flow',...Object.keys(figures)]
+export const arrangements=layouts
 function arrange(c,seq,objects,axis){
   const n=seq.length,rects=seq.map(o=>dimensions(c,o))
   const w=Math.max(...rects.map(r=>r[0])),h=Math.max(...rects.map(r=>r[1]))

@@ -7,6 +7,7 @@ import {initial,edit,nodes,arrangements,layouts,dimensions} from '../../wireVMTo
 import {figures,cells} from '../../wireVMTools/diagram/figures.mjs'
 import {requestScope,parameters} from '../../wireVMTools/diagram/parameters/index.mjs'
 import book from '../../wireVMTools/diagram/parameters/book.mjs'
+import {intent} from '../../wireVMTools/diagram/intent.mjs'
 import {wire,str} from '../../wireVMTools/common/wires.mjs'
 const c=runtime.host
 test('every figure places 1 to 40 boxes without two of them touching',()=>{
@@ -29,9 +30,15 @@ test('the editor arranges a drawing as a figure and keeps the figure as its layo
   }
   assert.throws(()=>edit(c,scene,'layout',{members,axis:'blob'}),/Unknown layout/)
 })
-test('every layout of the editor has a word in the book, and the buttons of the board are the seven presets',()=>{
+test('every layout of the editor has a word in the book and a button whose sentence names it',()=>{
   assert.deepEqual([...new Set(Object.values(book.layoutWord))].sort(),[...arrangements].sort())
-  assert.deepEqual(layouts,['row','column','grid','ring','hub','tree','flow'])
+  assert.deepEqual(layouts.slice(0,7),['row','column','grid','ring','hub','tree','flow'])
+  // The sentence that the page writes for the button of a layout names that layout in the book.
+  for(const preset of layouts){
+    const text=intent({objects:[]},{kind:'layout',preset})
+    const words=text.slice(0,-1).toLowerCase().split(' '),runs=[2,3].flatMap(n=>words.slice(0,Math.max(0,words.length-n+1)).map((_,i)=>words.slice(i,i+n).join(' ')))
+    assert.deepEqual([...new Set([...words,...runs].map(w=>book.layoutWord[w]).filter(Boolean))],[preset],text)
+  }
   const rows=[wire('n','syntax.nominal',str('dependent','a'),str('head','heart'))]
   rows.sourceOrder=['a','heart'].map((value,i)=>({value,first:i,last:i,wires:['n']}))
   const rules={...c,parameterRules:{layout:true}}
