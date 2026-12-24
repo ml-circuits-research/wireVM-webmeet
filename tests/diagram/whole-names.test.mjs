@@ -139,6 +139,18 @@ test('a node is not deleted where its sentence removes an arrow or says that the
   const stays=(...more)=>scope([clause('c','stays',ref('subject','m'),...more),nominal('m','Manager')],['Manager','m'],['stays','c'],...more.map(()=>['not','c']))
   assert.throws(()=>remove(stays(),'obj3'),/stays/)
   assert.deepEqual(remove(stays(str('negation','not')),'obj3'),{target:'obj3'})
+  // "Remove Manager? It stays.": the subject points back and Manager is the only node named.
+  const back=subject=>{
+    const first=[clause('c','Remove',ref('complement','m')),nominal('m','Manager')]
+    first.sourceOrder=[['Remove','c'],['Manager','m']].map(([value,id],i)=>({value,first:i,last:i,wires:[id]}))
+    const second=[clause('d','stays',...subject?[ref('subject','i')]:[]),...subject?[nominal('i',subject)]:[]]
+    second.sourceOrder=[...subject?[[subject,'i']]:[],['stays','d']].map(([value,id],i)=>({value,first:i,last:i,wires:[id]}))
+    return requestScope([first,second])
+  }
+  assert.throws(()=>remove(back('It'),'obj3'),/stays/)
+  assert.throws(()=>remove(back(),'obj3'),/stays/)
+  // "Remove Manager. Everything stays.": another subject says nothing about Manager.
+  assert.deepEqual(remove(back('Everything'),'obj3'),{target:'obj3'})
   // A deletion worded in its own way goes through, and so does one that names an arrow after the node.
   const plain=scope([clause('c','Scrap',ref('complement','n')),nominal('n','Login'),
     wire('r','syntax.relation',str('marker','with'),ref('from','n'),ref('to','a')),nominal('a','its','arrows')],
