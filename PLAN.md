@@ -12,7 +12,7 @@ Starea e în [status.md](status.md). Review-ul vine o dată pe oră în [review.
 - **15:00–15:20.** „Săgeți interesante” înseamnă: conectare automată și etichete automate pe săgeți. Id-uri automate pentru fiecare element (n1, a1), scrise mic și gri, cu un comutator, și afișate în popup-ul de proprietăți.
 
 - **16:55.** Metoda rămâne: eșecurile din folosire reală se împart în exemple lipsă (le scrie Opus 5.5) și capabilități lipsă în unelte.
-- **17:00.** Versiuni în loc de numele lotului: major.minor.build. Major: se schimbă lista de unelte a modelului sau ce vede modelul. Minor: model nou antrenat. Build: același model, alte unelte sau altă pagină. Azi: 1.0.0 (12:34), 1.0.1 (13:56), 1.1.0 (16:28); următorul model publicat e 1.2.0.
+- **17:00–17:05.** Versiuni în loc de numele lotului: major.minor.build. Major: se schimbă lista de unelte a modelului sau ce vede modelul. Minor: model nou antrenat. Build: contor intern care continuă de la 162 și crește la fiecare build, publicat sau intern. Azi: 1.0.162 (12:34), 1.0.163 (13:56), 1.1.164 (16:28, pe pagină); runda de pe GPU e 1.2.165. Important e să se știe care e release-ul curent.
 
 ## Ce urmează, în ordine
 

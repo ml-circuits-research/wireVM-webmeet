@@ -2,7 +2,7 @@
 
 Rewritten each time. Next steps, the owner's decisions and questions: [PLAN.md](PLAN.md). The other session's answer: [review.md](review.md).
 
-**On the page since 16:28:** wireVSS `starts162`, build `c913fe8c5c31543c` (nlu-demo `1ac0813f`, tag `webmeet-2026-12-24.2`): archive `2682b616…` with the drawing tools of `e602a5d`. It is the third build of the day; the owner tested the first two by hand (12:34, 13:56) and found that no layout request and no drag worked. Opened on the public site in headless Chromium after the release: a heart layout, a tree layout, "Make n2 red", a label on an arrow, "Create 6 nodes", a move and a Knowledge answer; no page error, no failed request.
+**Current release: wireVSS 1.1.164**, on the page since 16:28: batch name `starts162`, build `c913fe8c5c31543c` (nlu-demo `1ac0813f`, tag `webmeet-2026-12-24.2`): archive `2682b616…` with the drawing tools of `e602a5d`. It is the third build of the day; the owner tested the first two by hand (12:34, 13:56) and found that no layout request and no drag worked. Opened on the public site in headless Chromium after the release: a heart layout, a tree layout, "Make n2 red", a label on an arrow, "Create 6 nodes", a move and a Knowledge answer; no page error, no failed request.
 
 **The archive**, also in the review slot `models/review/candidate.zip`: the archive of 12:34 (version 7 of execution, rows of every kind, seven passes from the joint archive of `repair112`) with three more passes at step 0.00008 on every earlier row and batch `starts162` without `conv-n` and with `conv-o`, `conv-p` and `gestures`: 266,894 rows. **The independent review has not measured it yet.**
 
