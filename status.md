@@ -4,13 +4,15 @@ Rewritten each time. Next steps, the owner's decisions and questions: [PLAN.md](
 
 **Current release: wireVSS 2.1.168**, on the page since 21:31 (nlu-demo tag `webmeet-2.1.168`, build `751675de8e5617b8`, archive `21dbbe3e…`, tools of `54d7068`). Versions are major.minor.build, the build number a counter that goes on from 162.
 
-**In the review slot, being staged as 2.2.169:** `models/review/candidate.zip` = `8b44d374410de513…`, version 9 of execution, 75 operations. The archive of 2.1.168 with three more passes at step 0.00006 (`starts162-whole-without`, without=n, seed 731) on the earlier rows (packs of version 7, `runs/allk2/old7`) and on batch `starts162` rebuilt for version 8 with the three new files and the two overlays: 116,828 rows, 35,291 of them starting with a question of the interview open; `conv-n` left out. The fitted archive is `fbfd75c0…`; `advance.py` gave it the number 9 byte for byte.
+**In the review slot, being staged as 2.1.169 (23:30):** `models/review/candidate.zip` = `0f33617af388aacf…`: the archive of 2.1.168 (`21dbbe3e…`) given the number of version 9 of execution by `advance.py`, byte for byte. With the tools of today it draws as it did: 884 whole drawings of 1,349, 13 nodes gone, 44 sketches of 80, no profile call.
 
-## What changes with 2.2.169
+**Fitted and not published:** `runs/v13/fit9.zip` = `8b44d374410de513…` (the column "fit of 23:00" below): the archive of 2.1.168 with three more passes at step 0.00006 (`starts162-whole-without`, without=n, seed 731) on the earlier rows (packs of version 7, `runs/allk2/old7`) and on batch `starts162` rebuilt for version 8 with the three new files and the two overlays: 116,828 rows, 35,291 of them starting with a question of the interview open. **Why not:** on the staged page, in the ten replay stories, the profile is filled again (423 profile calls in 110 messages, observations in 8 stories of 10) but with a question open the story is no longer drawn: 2 to 9 nodes a story against 10 to 17, and 26 refused messages against 3, because a later message names a node that was never drawn. The development conversations did not show it (41 sketches of 80 with a question open). The earlier rows teach that a statement beside an open question is an answer and nothing more; 638 new rows did not outweigh them.
+
+## What changes with 2.1.169, and what waits for the next fit
 
 | For | What | Where |
 | --- | --- | --- |
-| The profile that was not filled (owner, 20:40) | A third of the taught conversations start with a question of the interview open. A drawing request leaves it alone; a sentence in which the teller speaks of himself closes it, scores it and asks the next (189 segments marked by Opus 5.5). Where the policy takes an answer without a score, the profile tool adds up to two dimensions that its words support. | `build.mjs`, `overlay/interview.jsonl`, `profiling/sequence.mjs` |
+| **Waits for the next fit.** The profile that was not filled (owner, 20:40) | A third of the taught conversations start with a question of the interview open. A drawing request leaves it alone; a sentence in which the teller speaks of himself closes it, scores it and asks the next (189 segments marked by Opus 5.5). Where the policy takes an answer without a score, the profile tool adds up to two dimensions that its words support. | `build.mjs`, `overlay/interview.jsonl`, `profiling/sequence.mjs` |
 | Three questions in one reply | The interview takes one turn a message: a later part of a message is shown the interview as it stood when the message began; a question closed again or asked again gets what the earlier part made. | `profiling/interview.mjs`, `sequence.mjs`, `circuit-policy.mjs` |
 | Negations (review of 21:08) | A node that the message puts under a negation, an exception, "instead of" or "leave" is not given to a call that changes or deletes it; the refusal says why. Read from the syntax; the lists hold words of grammar. "All nodes" in a lookup gives every node less the ones left out. | `diagram/parameters/negation.mjs`, `references.mjs` |
 | Layouts crowd the middle, lines over each other (owner, 20:40) | Version 9 of execution: a layout of the whole drawing chooses which node stands where, so that arrows cross and run over nodes as little as possible. On the page the frame is fitted on what is drawn, and a phone gives the board 48% of the height. | `diagram/scene.mjs`, nlu-demo `stage.mjs` |
@@ -20,7 +22,7 @@ Rewritten each time. Next steps, the owner's decisions and questions: [PLAN.md](
 
 Development sets, loader path, the tools of the commit named. Score = steps succeeded minus steps wrong, of 100.
 
-| | 2.0.167 | 2.1.168, on the page | candidate |
+| | 2.0.167 | 2.1.168, on the page | fit of 23:00 |
 | --- | ---: | ---: | ---: |
 | scores: taught wordings · new requests · references · two messages · wordings no fit saw · changes | 84 · 68 · 51 · 50 · 51 · 84 | 86 · 68 · 55 · 52 · 51 · 83 | 86 · 70 · 58 · 49 · 52 · 82 |
 | whole drawings, of 1,349 | 880 | 883 | **901** |

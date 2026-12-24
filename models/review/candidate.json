@@ -16,7 +16,7 @@
   "inputCondition": "input4",
   "passes": 3,
   "lr": 6e-05,
-  "steps": 35847,
+  "steps": 23656,
   "acknowledgement": true,
   "profileBalance": {
    "tool.profile-infer": {
@@ -79,20 +79,20 @@
     11216213402,
     11216213403
    ],
-   "registry": "ec6b4e15db4e5e9b030587e580c97a55b2a9a782e0debdfa8f6809aa891d781b"
+   "registry": "f095db4595d233c1bc251fc5665c8e2f66bda0404a0ec7a4d3635f0c59733e04"
   },
   "starts162": {
-   "trial": "fit-pass3",
+   "trial": "fit-pass2",
    "folders": [
     "allk2/old7",
-    "v13/data"
+    "v12/data"
    ],
-   "passes": 3
+   "passes": 2
   },
   "advanced": {
-   "source": "fbfd75c0d643c3470872d6b4d609dad3e2cb4bf1a72792d8eb40202ff142b6f4",
+   "source": "21dbbe3e1694ccf5b837e385f4a198164b5a3081219bd2edf203acbca43d440d",
    "execution": 8
   }
  },
- "sha256": "8b44d374410de513ca61b0ad0ee33d8b5b6b2465859ffd00f9bbf8d8f3c82e53"
+ "sha256": "0f33617af388aacf3b7616ba307040af87afe44af5c220d005d7b89d660c2ded"
 }
