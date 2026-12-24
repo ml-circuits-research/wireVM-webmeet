@@ -1,4 +1,4 @@
-import {editorExecution} from '../../models/common/editor-execution.mjs'
+import {editorExecution,executions} from '../../models/common/editor-execution.mjs'
 import {use,versionOf} from './execution.mjs'
 import {withAcknowledgement} from '../../wireVMTools/misc/acknowledgement.mjs'
 // Experimental weights only, deliberately separate from the public 66-operation release.
@@ -7,7 +7,10 @@ import {openModel,manifest,asset} from '../../models/common/release.mjs'
 import {openStrategy} from '../../models/index.mjs'
 import {unpack} from '../../models/common/archive.mjs'
 import {policy,observer} from './arms.mjs'
-export async function loadCandidate(mode,path,available,trace,{reusePrefix,profileCost,acknowledgement,partialResults,discussionFocus,circuits}={}){
+// execution: run the archive's settings with another version of execution. menuOnly: stop once the menu is
+// compiled and return the runtime without weights; tools/simulation/starts162/menu.mjs reads the menu of a
+// version this way, before any archive of that version exists.
+export async function loadCandidate(mode,path,available,trace,{reusePrefix,profileCost,acknowledgement,partialResults,discussionFocus,circuits,execution,menuOnly}={}){
   const bytes=Uint8Array.from(await readFile(path)).buffer
   const info=(await unpack(bytes)).get('manifest.json')
   if(info.mode!==mode||!info.simulation||info.interview)throw Error('Expected a joint simulation policy')
@@ -42,9 +45,11 @@ export async function loadCandidate(mode,path,available,trace,{reusePrefix,profi
     runtime.host.segmentValues=true
   }
   if(info.simulation.nominalSpans)runtime.host.nominalSpans=true
+  // Everything about how this archive is run comes from its version of execution. A version that appends tools
+  // says so before the menu is compiled.
+  const version=execution??versionOf(info.simulation)
+  if(executions[version]?.extensions)runtime.host.extensions=true
   const active=await policy(runtime,info.simulation.arm,available)
-  // Everything about how this archive is run comes from its version of execution.
-  const version=versionOf(info.simulation)
   if(version>1){
     const run=use(version,active.host,active.lib.config)
     if(info.simulation.placeholders&&info.simulation.placeholders!==run.wordsHash)throw Error('Wrong structure words')
@@ -72,6 +77,7 @@ export async function loadCandidate(mode,path,available,trace,{reusePrefix,profi
       throw Error('Unverified endpoint contract')
     await install(active,await fixtures())
   }
+  if(menuOnly)return {runtime:active}
   const item=manifest.active[mode]
   const result=await openStrategy(mode,{item,runtime:active,trace,reusePrefix,profileCost,load:k=>k===item.name+'.zip'?bytes:asset(k)})
   if(active.remember){

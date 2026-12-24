@@ -37,7 +37,7 @@ function label(scene,name,id=''){
   require(name.trim()&&[...name].length<=80&&!/[\p{C}\p{Zl}\p{Zp}]/u.test(name),'Invalid label')
   require(!scene.objects.some(o=>o.id!==id&&lower(o.label)===lower(name)),'Duplicate name')
 }
-function fresh(scene,base){
+export function fresh(scene,base){
   const used=new Set(scene.objects.map(o=>lower(o.label)))
   for(let n=1;;n++){
     const name=base+(n===1?'':' '+n)
@@ -214,7 +214,8 @@ function apply(config,scene,op,a){
   if(op==='arrow'){
     node(a.from);node(a.to)
     require(a.from!==a.to,'Two different nodes required')
-    return add(scene,'edge','',{start:a.from,end:a.to})
+    // A tool that draws several arrows gives each its label: the next automatic one, or the verb of a clause.
+    return add(scene,'edge',a.label??'',{start:a.from,end:a.to})
   }
   if(['redirect','reverse','reconnect'].includes(op)){
     const edge=find(a.edge,'edge')

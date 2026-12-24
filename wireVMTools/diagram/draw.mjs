@@ -1,7 +1,10 @@
 import book from './parameters/book.mjs'
 import {wire,str,atom,ref,get,all} from '../common/wires.mjs'
 import {handle,view,bar,question} from '../common/state.mjs'
-import {edit,lookup,requireThat as check} from './scene.mjs'
+import {edit,lookup,fresh,requireThat as check} from './scene.mjs'
+import {links} from './figures.mjs'
+import {told,fitting} from './sketch.mjs'
+import {layoutParameters} from './parameters/layout.mjs'
 import {selectedScope} from './parameters/scope.mjs'
 import {parameters} from './parameters/index.mjs'
 import {resolveReference,targetParameters} from './parameters/target.mjs'
@@ -42,7 +45,7 @@ export function direction(s,op){
 }
 
 export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same,scope,register},draft){
-  let {scene,focus,pending,revision,matches,history,response,svg}=draft
+  let {scene,focus,pending,revision,matches,history,response,svg,story}=draft
   scope=selectedScope(scope,args)
   const traceOffset=scope?.notes.length
   const item=k=>lookup(scene,k)
@@ -114,6 +117,13 @@ export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same,scope,regist
     answer(list.length+'.','answer',list.map(o=>o.id))
   }else if(op==='explain'){
     answer(s.last||'No change yet.')
+  }else if(op==='discussion'){
+    // The switch of drawing from the discussion, in the register of the conversation. The policy selected the
+    // tool; which of the two is asked stands in the wording: a word of stopping or a negation switches it off.
+    check(c.extensions,'Discussion switch unavailable')
+    const off=(scope?.parts??[]).some(p=>!p.literal&&(book.discussionOff.includes(p.key)||book.negative.includes(p.key)||p.roles.includes('negation')))
+    story={...story,off}
+    answer(off?'I will not draw from what you tell me. Say “draw what I say” to switch it back on.':'I will draw what you tell me.')
   }else if(op==='inspect'||op==='inventory'){
     const list=op==='inspect'?[item(a.target)]:scene.objects
     const lines=list.map(o=>{
@@ -138,7 +148,63 @@ export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same,scope,regist
       ;[scene,focus]=direction(s,op)
     }else{
       if(op==='bar')check(Object.values(args).every(k=>evidence.has(k)),'Bar chart needs explicit values.')
-      if(op==='connect'){
+      if(op==='links'){
+        // The arrows that the layout suggests between the selected nodes, each with the next automatic label.
+        // The layout is the one the request names, else the one of the drawing.
+        check(c.extensions,'Links unavailable')
+        const chosen=new Set(a.members)
+        const order=(scene.layout?.order??scene.objects.map(o=>o.id)).filter(k=>chosen.has(k)&&item(k).kind==='node')
+        check(order.length>=2&&order.length===chosen.size,'Two nodes at least')
+        const said=scope?layoutParameters(c,{axis:''},scope):undefined
+        const axis=said?.resolved.axis??scene.layout?.axis??'row'
+        const joined=(from,to)=>scene.objects.some(o=>o.kind==='edge'&&(o.start===from&&o.end===to||o.start===to&&o.end===from))
+        const pairs=links(axis,order.length).map(([i,j])=>[order[i],order[j]]).filter(([from,to])=>!joined(from,to))
+        check(pairs.length,'These nodes are already connected.')
+        const taken=new Set(scene.objects.map(o=>o.label.toLowerCase()))
+        let number=0
+        for(const [from,to] of pairs){
+          do number++;while(taken.has((book.arrowStem+number).toLowerCase()))
+          ;[scene]=edit(c,scene,'arrow',{from,to,label:book.arrowStem+number})
+        }
+        series={said:pairs.length+(pairs.length===1?' arrow':' arrows')+', as a '+axis+'.'}
+        focus=''
+      }else if(op==='sketch'){
+        // What the message tells about the subject the policy pointed at, as nodes and labelled arrows.
+        check(c.extensions,'Sketch unavailable')
+        check(!story?.off,'Drawing from the discussion is off.')
+        const {named,relations}=told(scope?.sentences??[],a.subject)
+        const node=k=>scene.objects.find(o=>o.id===k&&o.kind==='node')
+        const byLabel=name=>scene.objects.find(o=>o.kind==='node'&&o.label.toLowerCase()===name.toLowerCase())
+        const make=name=>{[scene,focus]=edit(c,scene,'node',{name});return focus}
+        // The speaker is one node through the conversation: named as he names himself, "Me" until he does.
+        function speaker(){
+          let known=node(story?.speaker)
+          if(named&&known&&known.label!==named&&!byLabel(named))[scene]=edit(c,scene,'rename',{target:known.id,name:named})
+          const id=known?.id??byLabel(named??book.speakerName)?.id??make(named??book.speakerName)
+          story={...story,speaker:id}
+          return id
+        }
+        const end=e=>e.speaker?speaker():e.back?node(story?.last)?.id??node(focus)?.id:byLabel(e.label)?.id??make(e.label)
+        const lines=[]
+        if(named&&!relations.length)speaker()
+        for(const r of relations){
+          const from=end(r.from),to=from&&end(r.to)
+          if(!to||from===to||scene.objects.some(o=>o.kind==='edge'&&o.start===from&&o.end===to))continue
+          ;[scene]=edit(c,scene,'arrow',{from,to,label:fresh(scene,r.label)})
+          lines.push(item(from).label+' '+r.label+' '+item(to).label)
+          if(!r.from.speaker)story={...story,last:from}
+          focus=from
+        }
+        check(scene!==old,relations.length?'That is already on the drawing.':'Nothing to draw about “'+a.subject+'”.')
+        // The layout that fits what is drawn, unless the visitor placed the nodes or chose a figure.
+        const fit=scene.layout&&!scene.layout.manual&&['row','flow','hub','ring'].includes(scene.layout.axis)?
+          fitting(scene.objects.filter(o=>o.kind==='node'),scene.objects.filter(o=>o.kind==='edge')):undefined
+        if(fit){
+          const members=scene.layout.order.filter(k=>k!==fit.first)
+          ;[scene]=edit(c,scene,'layout',{members:fit.first?[fit.first,...members]:members,axis:fit.axis})
+        }
+        series={said:(lines.join('; ')||item(story.speaker).label)+'.'}
+      }else if(op==='connect'){
         check(c.connectHints,'Connection signature unavailable')
         a=connectParameters(c,scene,focus,a,args,scope,evidence)
         op='arrow'
@@ -173,11 +239,13 @@ export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same,scope,regist
           // Where the id stands in the message tells an arrow which end it is: "Connect n3 to n1".
           if(byId)scope?.references.push({id:known.id,query:a.name})
           if(scope?.selected&&scope.notes[traceOffset])scope.notes[traceOffset].selected=scope.selected
-          return {scene,focus,pending,revision,matches,history,response,svg}
+          return {scene,focus,pending,revision,matches,history,response,svg,story}
         }
       }
       // A series of nodes from one call: the tool read their names from the message.
-      if(op==='node'&&a.series){
+      if(series){
+        // links and sketch have made their edits above.
+      }else if(op==='node'&&a.series){
         for(const name of a.series)[scene,focus]=edit(c,scene,op,{...a,name,series:undefined},newInTurn)
         series=a.series
       }else [scene,focus]=edit(c,scene,op,a,newInTurn)
@@ -193,8 +261,8 @@ export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same,scope,regist
     if(focus)add('focus',ref('object',focus))
     if(op==='bar')put(bar(id(),[a.label,new Map(scene.bars).get(a.label)]))
     const name=focus?item(focus).label:''
-    answer(series?series.length+' nodes, '+series[0]+' to '+series.at(-1)+'.':op+(name?' '+name:'')+'.','changed',focus?[focus]:[],removed)
+    answer(series?.said??(series?series.length+' nodes, '+series[0]+' to '+series.at(-1)+'.':op+(name?' '+name:'')+'.'),'changed',focus?[focus]:[],removed)
   }
   if(scope?.selected&&scope.notes[traceOffset])scope.notes[traceOffset].selected=scope.selected
-  return {scene,focus,pending,revision,matches,history,response,svg}
+  return {scene,focus,pending,revision,matches,history,response,svg,story}
 }

@@ -81,5 +81,9 @@
     "/(?:ing|ed|s)$/",
     "/([bdgmnprt])\\1$/",
     "/e$/"
+  ],
+  "diagram/sketch.mjs": [
+    "/^\\p{N}/u",
+    "/^\\p{Lu}/u"
   ]
 }

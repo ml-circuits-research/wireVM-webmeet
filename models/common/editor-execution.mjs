@@ -32,6 +32,10 @@ export function editorExecution(parameters=editorParameters){
 //      Words of grammar are not coded: the reading puts them in the slots auxiliary, negation, conjunction and
 //      marker, or cuts them off at an apostrophe. The list holds "don't" whole while the reader gives "do" and
 //      "n't", so by the list alone a negation was a placeholder.
+//   8  under test: version 7 with three tools more at the tail of the menu (wireVMTools/diagram/extension-menu.mjs):
+//      links connects a selection by the arrows its layout suggests, sketch draws what a message tells about a
+//      subject, discussion switches drawing from the discussion on or off. Owner, 24 December, 15:00 and 18:20.
+//      An archive of version 7 is widened by tools/simulation/starts162/widen.py: every row it has stays as it is.
 // visible: the words of the books of the editor that a version by role shows the policy, as a file pinned by its
 // hash. The books go on growing with the tools; a fitted model keeps the words it was fitted with.
 const light=Object.freeze({...editorExecution(),statesMisses:true,statesUntouched:true,reuseNodes:true,reuseArrows:true,
@@ -70,6 +74,18 @@ export const executions=Object.freeze({
   }),
   7:Object.freeze({
     host:light,
+    placeholders:'role',
+    visible:'visible-words.json',
+    visibleSha256:'6777abb458432f2302c9f4668f5d939921b64f25828279449d45f00e20e2f5e2',
+    words:'structure-words.json',
+    wordsSha256:'6c7a79597545a25c076cab8faa6ca8610091332f8631331da97d1fc2e83644af',
+    unknown:'coded',
+    splitter:'cutter-r3.json'
+  }),
+  8:Object.freeze({
+    host:light,
+    // Read before the menu is compiled: the host and the policy get the appended tools.
+    extensions:true,
     placeholders:'role',
     visible:'visible-words.json',
     visibleSha256:'6777abb458432f2302c9f4668f5d939921b64f25828279449d45f00e20e2f5e2',

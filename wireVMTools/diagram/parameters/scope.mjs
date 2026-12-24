@@ -40,8 +40,9 @@ export function requestScope(sentences,segments=false){
   }
   // refusals: what a refused call established about the request, for the calls that follow in this part of the
   // message. Unlike the notes it outlives the call: a failed call takes its notes back.
+  // sentences: the reading itself, for a tool that reads clauses: the sketch of a story.
   return {parts,notes:[],references:[],refusals:[],spans:segments?sourceSegments(sentences):undefined,
-    completeReading:sentences.completeReading}
+    completeReading:sentences.completeReading,sentences}
 }
 
 // The policy selects a span through a typed argument pointer. Never search

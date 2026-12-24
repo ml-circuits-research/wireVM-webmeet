@@ -118,6 +118,9 @@ export function begin(c,parse,s,sentences,provided=[]){
   if(scope&&sentences.preceding)scope.preceding=sentences.preceding
   const parameterLog=scope?.notes??(quantity||relation?[]:undefined)
   let {scene,focus,pending,names}=s
+  // Kept by the virtual machine beside the register of the conversation, outside the drawing: whether drawing from
+  // the discussion is off, which node is the speaker and which subject a sketch drew last. An undo leaves it.
+  let story=s.story??{}
   let world=s.world??emptyWorld()
   let d=0,revision='rev',matches=[],response='',history='',reply='',svg=''
   const id=()=>'d'+(++d)
@@ -191,9 +194,9 @@ export function begin(c,parse,s,sentences,provided=[]){
     }else if(op==='reply'){
       reply=c.catalogReply({c,mem,args,s,parse,put,answer})
     }else{
-      ;({scene,focus,pending,revision,matches,history,response,svg}=draw(
+      ;({scene,focus,pending,revision,matches,history,response,svg,story}=draw(
         {c,s,op,args,a,by,id,add,put,mem,evidence,same,scope,register},
-        {scene,focus,pending,revision,matches,history,response,svg}))
+        {scene,focus,pending,revision,matches,history,response,svg,story}))
     }
     const changedDocument=scene!==previous.scene||focus!==previous.focus||pending!==previous.pending
     const changedMemory=world!==previous.world||names!==previous.names
@@ -268,6 +271,7 @@ export function begin(c,parse,s,sentences,provided=[]){
     const fresh=mentioned(scene.objects.filter(o=>o.kind==='node'),said,worked)
     const mentions=fresh.length?fresh:(s.mentions??[]).filter(k=>scene.objects.some(o=>o.id===k))
     const session={...s,...stacks(s,history,changed),scene,focus,pending,names,last,mentions,index:s.index+2}
+    if(Object.keys(story).length)session.story=story
     session.current=graph.replace('clock',[clock(session)])
     session.world=world
     return {session,requested,calls,events,changed,response,reply,svg}
@@ -296,7 +300,7 @@ export function begin(c,parse,s,sentences,provided=[]){
   // scene are persistent values. Restore only unpublished state from this step.
   function savepoint(){
     check(!finished&&!aborted,'Transaction has ended')
-    const old={graph,scene,focus,pending,names,world,d,revision,matches,response,history,reply,svg}
+    const old={graph,scene,focus,pending,names,world,d,revision,matches,response,history,reply,svg,story}
     const prior=parameterLog?.length,lookups=scope?.references.length
     const n=events.length,m=calls.length
     return ()=>{
@@ -305,7 +309,7 @@ export function begin(c,parse,s,sentences,provided=[]){
       calls.length=m
       if(parameterLog)parameterLog.length=prior
       if(scope)scope.references.length=lookups
-      ;({graph,scene,focus,pending,names,world,d,revision,matches,response,history,reply,svg}=old)
+      ;({graph,scene,focus,pending,names,world,d,revision,matches,response,history,reply,svg,story}=old)
       aborted=false
     }
   }

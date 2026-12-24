@@ -1,6 +1,7 @@
 // The public menu grows at its tail. Previous operation indices remain stable.
 // Only the selected VSS policy chooses an operation, pointer or STOP.
 import {connect,connectionProfile,connectionHost} from '../diagram/connection-menu.mjs'
+import {extensions,extensionProfile,extensionHost} from '../diagram/extension-menu.mjs'
 import {endpointProfile,endpointMenu,endpointDigest} from '../diagram/endpoint-menu.mjs'
 import {targetProfile,targetMenu,targetDigest} from '../diagram/target-menu.mjs'
 import {interviewTools} from './interview.mjs'
@@ -33,6 +34,8 @@ function publicMenu(lib,tools,settings){
   const classes=[...new Set([...prior.classes,...tools.schema.scopes.state,...extra])]
   const ops=[...prior.ops.slice(1),...tools.operations]
   if(lib.profile.fields[connect])ops.push(connect)
+  // The tools of version 8 of execution come last, in their fixed order.
+  for(const op of extensions)if(lib.profile.fields[op])ops.push(op)
   const config=compileMenu({...prior,classes,public:constants},ops,profile)
   require(argumentWidth(prior)===argumentWidth(config),'Incompatible argument table')
   return {config,profile}
@@ -69,8 +72,12 @@ function previousReply(inputs,index){
 
 export async function interviewPolicy(runtime,settings,{available=settings.bank,conversation=true,positions=runtime.lib.config.positions,windowSize=positions}={}){
   const {tools:registry}=runtime
-  const host=runtime.host.connectHints?connectionHost(runtime.host):runtime.host
+  let host=runtime.host.connectHints?connectionHost(runtime.host):runtime.host
   let lib=host.connectHints?{...runtime.lib,profile:connectionProfile(runtime.lib.profile)}:runtime.lib
+  if(host.extensions){
+    host=extensionHost(host)
+    lib={...lib,profile:extensionProfile(lib.profile)}
+  }
   require(!runtime.decorate&&lib.config.ops.length===67,'Expected original typed editor')
   const tools=interviewTools(settings,available)
   let {config,profile}=publicMenu(lib,tools,settings)
