@@ -188,6 +188,10 @@ async function act(state,input,ops,row,mode){
     }
     const query=named??(mode?pointing.map(value).find(Boolean):undefined)
     if(query){calls.push({type:'tool.draw-find',args:{query}});found.push([id])}
+    // Neither named, nor pointed at, nor described from a node the piece names: "The boss should be violet",
+    // where "the boss" is a nickname of an earlier message. The policy sees no earlier message, so such a piece
+    // would teach it to pick a target by chance (review of 24 December, 10:46). The piece is left out.
+    else need(namedNow.length,'node neither named nor pointed at')
     known.add(id)
     return id
   }
