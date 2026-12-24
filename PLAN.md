@@ -33,11 +33,11 @@ Ce am aflat citind codul (18:10–18:25): lista modelului are 67 de unelte ale e
 Modelul nu vede comutatorul: alege `sketch` la o frază de poveste, iar unealta refuză când e oprit. Așa nu se schimbă ce vede modelul.
 
 Pași, fiecare cu verificarea lui:
-1. Uneltele și testele lor, fără model. Prototipul pentru `sketch` dă relații bune la cam două treimi din propoziții; restul vin din citire (timp luat drept complement, subiect pierdut), trecute în `known-failures.md`.
-2. Lista lărgită la 75 și conversia arhivei. Verificare: cele șase seturi dau exact aceleași numere ca 1.2.165.
-3. Exemple scrise de Opus 5.5: legare, povești schițate, comutator din vorbe și din buton; rândurile „poveste → nimic” de azi devin „poveste → sketch”.
-4. Probă de un minut, apoi antrenare; măsurat pe seturile de azi (nu au voie să scadă) și pe poveștile din Replay.
-5. Pagina: butonul comutator, poveștile noi din Replay, release 2.0.
+1. **Făcut (18:35).** Uneltele și testele lor, cu apeluri date de mână. `sketch` sare peste comenzi, întrebări, negații, expresii puse înaintea subiectului („In August …”) și peste „it”/„them” ca obiect.
+2. **Făcut (18:35–18:45).** Lista lărgită la 75 și arhiva lărgită: aceleași apeluri, răspunsuri și desene ca arhiva publicată pe 41 de replici; proba de antrenare de 30 de pași pornește și păstrează 1.484 din 1.500 rânduri de control.
+3. **Făcut (18:54).** Date scrise de Opus 5.5: 180 de conversații pentru legare, diagrame „în formă de …” și comutator; 200 de povești, cu o treime din fraze lăsate nedesenate ca diagrama să nu se aglomereze; 127 de fraze vechi de poveste, până acum învățate ca „nu desena”, rejudecate ca schițe; frazele celor două butoane noi ale paginii.
+4. **În lucru.** Rândurile pentru versiunea 8, apoi antrenarea pornind de la arhiva publicată. Măsurat: cele șase seturi de azi (nu au voie să scadă), ștergerile necerute, și uneltele noi pe pași, pe 60 de conversații nevăzute scrise separat: reușit, ignorat, greșit, schițe necerute.
+5. Pagina: butonul „leagă tot”, comutatorul, poveștile din Replay, release 2.0. Modificările paginii sunt scrise și așteaptă arhiva.
 
 ### 2. Restul
 
