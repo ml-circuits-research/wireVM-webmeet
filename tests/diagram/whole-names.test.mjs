@@ -37,6 +37,12 @@ test('a name does not take in the label of another node or the word for a node',
   const fed=initial([['Breakfast Nook 95','red']])
   assert.equal(name(read(['Breakfast','Nook','95','feeding','path'],'to','erwood'),'path to erwood',fed),'path to erwood')
 })
+test('a capitalised numeral or small word inside a sentence belongs to the name',()=>{
+  assert.equal(name(read('add',['Guest','Three']),'Three'),'Guest Three')
+  assert.equal(name(read('boxes',['In','Progress']),'Progress'),'In Progress')
+  // In lower case they stay outside.
+  assert.equal(name(read('add',['guest','three']),'guest'),'guest')
+})
 test('an arrow moves one end to a stated pair and never leaves both selected ends',()=>{
   const scene=initial([['Ferry','red'],['Quarry','red'],['Choir','red'],['Pilot','red']])
   const ctx=()=>read('Ferry','>','Quarry','.','Pilot','>','Choir')
@@ -68,4 +74,25 @@ test('one subject and a list of objects: an arrow between two objects is moved t
   // One object only: nothing is stated about a list and the hint stays.
   const one=clause('invites','Table','Estimates')
   assert.deepEqual(parameters(c,scene,'arrow',{from:'obj3',to:'obj2'},one),{from:'obj3',to:'obj2'})
+})
+
+test('a hint that runs on past its name is cut where the reading shows the end',()=>{
+  // A lower-case word with the verb role.
+  const rows=[wire('x0','syntax.nominal',str('head','Cat')),
+    wire('x1','syntax.clause',str('form','declarative'),str('verb','points'),ref('subject','x0')),
+    wire('x2','syntax.relation',str('marker','to'),ref('from','x1'),ref('to','x3')),wire('x3','syntax.nominal',str('head','Mouse'))]
+  rows.sourceOrder=[['Cat','x0'],['points','x1'],['to','x2'],['Mouse','x3']].map(([value,id],i)=>({value,first:i,last:i,wires:[id],symbol:false}))
+  assert.equal(parameters(c,initial([]),'node',{name:'Cat points'},requestScope([rows])).name,'Cat')
+  // A capitalised word keeps its place in a name even where the reader takes it for a verb.
+  rows[1]=wire('x1','syntax.clause',str('form','declarative'),str('verb','Points'),ref('subject','x0'))
+  rows.sourceOrder[1].value='Points'
+  assert.equal(parameters(c,initial([]),'node',{name:'Cat Points'},requestScope([rows])).name,'Cat Points')
+  // A verb of connection that the reader took for the head of the name, when the sentence goes on after it.
+  assert.equal(name(read(['Cat','points'],'to','Mouse'),'Cat points'),'Cat')
+  assert.equal(name(read('add',['Sales','leads'],'and','Marketing'),'Sales leads'),'Sales leads')
+  // The word for a node after a capitalised name, and not after a lower-case one.
+  assert.equal(name(read('a',['Production','box']),'Production box'),'Production')
+  assert.equal(name(read('a',['letter','box']),'letter box'),'letter box')
+  // The word for an arrow can end a name.
+  assert.equal(name(read('call','it',['North','arrow']),'North arrow'),'North arrow')
 })

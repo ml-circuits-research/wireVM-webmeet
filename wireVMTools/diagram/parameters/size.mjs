@@ -95,8 +95,17 @@ export function sizeParameters(c,scene,op,a,context){
     v.segment===p.segment&&v.index<p.index&&book.negative.includes(v.key)))))refuse('negated measure')
   const chosen=options[0]
   if(options.some(x=>x.value.unclear)&&hint)return keep('unspecified unit')
+  // The sizes in their order, and where a named size lies from the size the node has: before it, after it or on it.
+  const order=Object.keys(c.book.scale),from=size=>Math.sign(order.indexOf(size)-order.indexOf(subject.size))
   if(options.some(x=>x.value.unclear||!equal(chosen.value,x.value))){
     if(hint&&new Set(options.map(x=>x.parts[0].segment)).size>1)return keep('several clauses')
+    // Several measurements in one clause. A question is for a text that contradicts itself: two directions, or a
+    // direction and a named size that lies the other way, as in "grow it to tiny". "Too small, grow it" and
+    // "shrink it to tiny" contradict nothing, and the hint of the policy says which reading is meant.
+    const directions=new Set(options.map(x=>x.value.direction).filter(Boolean))
+    const plain=options.every(x=>x.value.direction||x.value.size)
+    const opposed=directions.size>1||options.some(x=>x.value.size&&[...directions].some(d=>from(x.value.size)*c.book.delta[d]<0))
+    if(hint&&plain&&!opposed)return keep('several measurements that do not oppose each other')
     refuse('several possible measurements')
   }
   if(!chosen){
@@ -110,7 +119,11 @@ export function sizeParameters(c,scene,op,a,context){
   const comparative=hint?.size==='larger'&&value.direction==='grow'&&chosen.parts.some(p=>p.key==='larger')
   const relative=hint?.direction&&((value.factor!==undefined&&(value.factor-1)*c.book.delta[hint.direction]>0)||
     (value.offset!==undefined&&value.offset*c.book.delta[hint.direction]>0))
-  if(hint&&!same&&!comparative&&!relative)refuse('conflicting measurements')
+  // A direction hint and one named size: the size the node already has describes it and the hint stands; a size
+  // that lies in the direction of the hint is where the text says to stop; a size the other way is a contradiction.
+  const along=hint?.direction&&value.size?from(value.size)*c.book.delta[hint.direction]:undefined
+  if(along===0)return keep('the size named is the size the node has')
+  if(hint&&!same&&!comparative&&!relative&&!(along>0))refuse('conflicting measurements')
   return note('size',a,scope,same?'both':'rule',value,chosen.parts,
-    same?'confirmed measurement':comparative?'relative to current size':'measurement from the segment')
+    same?'confirmed measurement':comparative?'relative to current size':along>0?'the named size, in the direction of the hint':'measurement from the segment')
 }

@@ -68,6 +68,20 @@ test('opposing cues, a negation and a conflicting typed direction require clarif
     assert.equal(r.response,'What size would you like for Pier?')
   }
 })
+test('a question is for a contradiction: a state with a direction and a direction towards a named size are none',async()=>{
+  // "Pier is too small, grow it": the node is small, the hint grows it one step.
+  const stated=await run(base('small'),[['Pier','small','grow']],[scale()])
+  assert.equal(stated.session.scene.objects[0].size,'medium')
+  assert.equal(stated.receipts[0].resolution.decision,'hint')
+  // "Shrink Pier to tiny" with a direction hint: the text says where to stop.
+  const stop=await run(base('large'),[['Pier','shrink','tiny']],[scale('shrink')])
+  assert.equal(stop.receipts[0].resolution.decision,'hint')
+  // "Grow Pier to tiny" contradicts itself.
+  const current=base('large')
+  const against=await run(current,[['Pier','grow','tiny']],[scale()])
+  assert.deepEqual(against.session.scene,current.scene)
+  assert.equal(against.receipts[0].resolution.decision,'ask')
+})
 test('relative and exact dimensions obey equal-side and range checks',async()=>{
   const s=base()
   const [w,h]=dimensions(active.host,s.scene.objects[0])

@@ -26,6 +26,12 @@ export function wholeName(c,scene,a,context){
     return note('name',a,scope,key===folded(hint)?'both':'rule',{name:key===folded(hint)?hint:name},used,reason)
   }
   const near=(p,q)=>q&&p.sentence===q.sentence&&!q.boundary&&!p.literal&&!q.literal
+  // A word that can stand at the edge of a name. A capitalised word inside a sentence is written as part of a name
+  // even when it is a numeral or a small word: Guest Three, In Progress. "Now" after a full stop is not.
+  // Inside a sentence: after a word or a comma of the same sentence, not at a cut and not after another sign.
+  const inside=p=>(q=>!!q&&q.sentence===p.sentence&&!p.boundary&&(!q.symbol||q.key===','))(all[p.index-1])
+  const proper=p=>p.value!==p.key&&p.value.length>1&&inside(p)
+  const edgeOf=p=>edge(p)||spoken(p)&&proper(p)
   const literal=all.some(p=>p.literal&&p.literal!=='compound'&&(' '+p.key+' ').includes(' '+folded(hint)+' '))
   const spans=literal?[]:occurrences(all,hint)
   if(spans.length>1){
@@ -37,7 +43,7 @@ export function wholeName(c,scene,a,context){
         const votes=new Map()
         for(const [i,j] of group){
           const p=side<0?all[i-1]:all[j+1]
-          if(!p||!(side<0?near(p,all[i]):near(all[j],p))||!edge(p))continue
+          if(!p||!(side<0?near(p,all[i]):near(all[j],p))||!edgeOf(p))continue
           votes.set(p.key,(votes.get(p.key)??0)+1)
         }
         const [word,count]=[...votes].sort((x,y)=>y[1]-x[1])[0]??[]
@@ -57,7 +63,7 @@ export function wholeName(c,scene,a,context){
     for(let i=0;i<s.length;i++)for(let j=s.length;j>i;j--){
       if(j-i===s.length||i&&j<s.length)continue
       const kept=s.slice(i,j),cut=[...s.slice(0,i),...s.slice(j)]
-      if(occurrences(all,words(kept)).length>1&&cut.some(p=>!edge(p)))shorter.push(kept)
+      if(occurrences(all,words(kept)).length>1&&cut.some(p=>!edgeOf(p)))shorter.push(kept)
     }
     shorter.sort((x,y)=>y.length-x.length)
     const r=shorter[0]&&accept(shorter[0],'the name said elsewhere, without the stray word')
@@ -76,6 +82,19 @@ export function wholeName(c,scene,a,context){
     const [a0,b0]=[i,j]
     while(i<j&&stray(all[i]))i++
     while(i<j&&stray(all[j])&&book.nameBoundary.includes(all[j].key))j--
+    // A hint can run on past its name, into what the sentence says about the node. Three ends are plain in the
+    // reading. A lower-case word that the reader gives the verb role, or a verb of connection: "Cat points",
+    // "Commit triggers Unit Tests".
+    // The word for a node after a capitalised name: "a Production box". A single letter or figure that numbers
+    // the next item of a list: "coil yard b) scale house".
+    const plain=p=>!p.literal&&p.value===p.key
+    // The reader sometimes takes a verb of connection for the head of the name before it: "Cat points to Mouse".
+    // Such a verb says something of the node when the sentence goes on after it.
+    const goesOn=p=>(q=>q&&q.sentence===p.sentence&&!q.symbol&&!book.listJoin.includes(q.key))(all[p.index+1])
+    const verb=all.slice(i+1,j+1).find(p=>plain(p)&&(p.roles.includes('verb')||linking.has(p.key)&&goesOn(p)))
+    if(verb)j=verb.index-1
+    if(i<j&&plain(all[j])&&book.nodeNoun.includes(all[j].key)&&title(all[j-1]))j--
+    if(i<j&&/^[\p{L}\p{N}]$/u.test(all[j].value)&&all[j+1]?.symbol&&all[j+1].key===')')j--
     const cut=i!==a0||j!==b0
     // Then the rest of the one nominal that the syntax reader gave these words.
     const joined=(p,q)=>near(p,q)&&p.wires.some((w,k)=>p.types[k]==='syntax.nominal'&&q.wires.includes(w))
@@ -85,21 +104,21 @@ export function wholeName(c,scene,a,context){
     // "call White Shell Rain Rail", where the reader gives one nominal to the old label and the new name.
     // On that side the nominal says nothing about where the name ends.
     const labels=objectMentions(all,scene).map(m=>new Set(m.span.map(p=>p.index)))
-    if(edge(all[i])&&edge(all[j])){
+    if(edgeOf(all[i])&&edgeOf(all[j])){
       const [a,b]=[i,j]
       const other=k=>labels.some(l=>l.has(k)&&![...l].some(x=>x>=a&&x<=b))
-      while(i&&joined(all[i-1],all[i])&&edge(all[i-1])&&!generic(all[i-1])){
+      while(i&&joined(all[i-1],all[i])&&edgeOf(all[i-1])&&!generic(all[i-1])){
         if(other(i-1)){i=a;break}
         i--
       }
-      while(all[j+1]&&joined(all[j],all[j+1])&&edge(all[j+1])&&follows(all[j],all[j+1])&&!generic(all[j+1])&&
+      while(all[j+1]&&joined(all[j],all[j+1])&&edgeOf(all[j+1])&&follows(all[j],all[j+1])&&!generic(all[j+1])&&
         (spans[0].length===1||/^\d+$/.test(all[j+1].value))){
         if(other(j+1)){j=b;break}
         j++
       }
     }
     if((cut||i!==a0||j!==b0)&&j-i<5){
-      const r=accept(all.slice(i,j+1),cut?'without the function word at its end':'the whole nominal')
+      const r=accept(all.slice(i,j+1),cut?'without the words after the name':'the whole nominal')
       if(r)return r
     }
   }
