@@ -1,6 +1,6 @@
 # Plan: desenarea în WebMeet
 
-Starea e în [status.md](status.md). Review-ul din [review.md](review.md) vine o dată la trei ore sau când îl cere proprietarul; îl citesc după fiecare review nou. Planul și starea se rescriu cel puțin o dată pe oră. Ce spune review-ul se măsoară, nu se ia de bun. Scris pe 25 decembrie, 00:00.
+Starea e în [status.md](status.md). Review-ul din [review.md](review.md) vine o dată la trei ore sau când îl cere proprietarul; îl citesc după fiecare review nou. Planul și starea se rescriu cel puțin o dată pe oră. Ce spune review-ul se măsoară, nu se ia de bun. Scris pe 25 decembrie, 00:40.
 
 ## Hotărârile proprietarului, 24 decembrie
 
@@ -10,6 +10,7 @@ Starea e în [status.md](status.md). Review-ul din [review.md](review.md) vine o
 - **20:40–21:35.** Profilul nu se mai completează; bifa Auto-draw care chiar face ceva și se poate schimba și din vorbe; fără buton „Connect all”; timpul pe replică; layouturi răspândite pe pagină, cu linii cât mai puțin suprapuse; în noaptea asta date și antrenări; negația cu grijă; cod și date refăcute din git.
 - **23:05.** Replicile fixe de tip „I see” se repetă prea mult: câteva sute de variante și alte procedee, cum ar fi să repete sau să reformuleze ce a înțeles.
 - **23:55.** Publicare rar, testare local: proprietarul nu se uită la fiecare build. Următoarea publicare adună lucrul nopții.
+- **25 decembrie, 00:00.** Contradicțiile din date le rezolv eu, cât mai logic, și le notez; fără întrebări despre notații.
 
 ## Unde suntem
 
@@ -19,15 +20,15 @@ Pe pagină: **wireVSS 2.1.169** (23:51). Același model ca 2.1.168, cu: protecț
 
 ## Ce urmează, în ordine
 
-1. **Profilul, a doua încercare** (rulează: datele v14, apoi trei treceri). Ipoteza: fraza povestită trebuie să fie și desenată, și notată în același mesaj, în toate rândurile, nu doar în câteva. Fără întrebare deschisă: nota de profil și desenul, fără întrebare nouă. Cu întrebare deschisă: o închide, notează, desenează, pune următoarea. Verdict după: poveștile din Replay pe pagina locală (noduri pe poveste ca la 2.1.169 și profil mișcat), apoi suitele vechi.
-2. **Replici variate** (în timpul antrenării): 420 de formulări scrise de Opus 5.5 în locul celor 4; replică ce reia fraza vizitatorului cu persoana schimbată („So, you coach the team on Saturdays.”); fără repetare în aceeași conversație. Catalogul vechi face parte din amprenta modelului, deci regula nouă intră ca versiune de execuție proprie. Se verifică dacă modelul se oprește corect după o replică pe care nu a mai văzut-o; dacă nu, se antrenează cu ele.
-3. **O singură publicare**, cu 1 și 2 verificate local împreună: Replay, exemple, gesturi, telefon.
-4. Apoi, pe rând: mutarea prin glisare verificată la poziția finală, nu pas cu pas, și refuzul spus limpede („ar ajunge peste X”); o formă schimbată care s-ar suprapune rearanjează în loc să refuze; „toate în afară de X” și bifa spusă pe nume în formulări neobișnuite (date); grupuri prin proprietate.
+1. **Profilul, a treia încercare** (rulează: datele v15, apoi trei treceri). Primele două au eșuat pe pagină din aceeași cauză: fiecare rând de antrenare pornea cu interviul gol sau cu o singură întrebare proaspătă, iar pe pagină interviul se adună de la mesaj la mesaj; modelul întâlnea stări pe care nu le văzuse. A doua încercare, oprită după prima trecere, desena 44 de noduri în cele zece povești în loc de 127. Acum fiecare rând pornește din starea lăsată de mesajele dinainte ale aceleiași conversații. Ipoteza se verifică întâi pe cele zece povești din Replay (`stories.mjs`, sub un minut): noduri pe poveste ca la 2.1.169 și profil mișcat. Dacă nu trece, arhiva nu merge mai departe.
+2. **Replici variate**: făcute în unelte (versiunea 10 de execuție) și incluse în datele de antrenare; rămâne verificarea pe pagina locală.
+3. **O singură publicare**, cu 1 și 2 verificate local împreună: poveștile din Replay, exemplele, gesturile, telefonul.
+4. Apoi, pe rând: „toate în afară de X” și bifa spusă pe nume în formulări neobișnuite (date); grupuri prin proprietate; numele proprii la începutul unei fraze reluate („So, Arrows go…”).
 
-## Aștept un cuvânt de la proprietar
+## Rezolvat fără întrebare, de știut
 
-- **„Depozit → Magazie”**: semnul „→” între două nume înseamnă mereu săgeată? 112 exemple vechi îl învață ca redenumire și contrazic restul. Recomand: mereu săgeată, iar cele 112 ies din antrenare (rămân în istoricul git). Până la răspuns nu le ating.
-- În timpul unei povești, fără întrebare deschisă, modelul nu pornește singur interviul: profilul se mișcă fără întrebări după fiecare replică. Dacă se doresc întrebări și atunci, se schimbă într-o linie a generatorului.
+- **„Depozit → Magazie”**: semnul „→” între două nume înseamnă săgeată. Cele 110 exemple vechi care îl învățau ca redenumire nu mai intră în antrenare (`left-out.jsonl` din lot, cu motivul); rămân în loturile lor.
+- În timpul unei povești, fără întrebare deschisă, modelul nu pornește singur interviul: profilul se mișcă fără întrebări după fiecare replică. Se schimbă într-o linie a generatorului, dacă se doresc întrebări.
 
 ## Ce vreau verificat la următorul review
 
