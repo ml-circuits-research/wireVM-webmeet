@@ -63,6 +63,27 @@ test('a pronoun, a number and a word that names nothing are no node',()=>{
   const he=[[w('a','syntax.nominal',['head','He']),w('b','syntax.clause',['form','declarative'],['verb','held'],['subject','→a'],['complement','→c']),w('c','syntax.nominal',['dependent','the'],['head','lid'])]]
   assert.deepEqual(told(he,'He').relations.map(show),['back held Lid'])
 })
+test('a phrase before the subject sets the scene and "it" as the thing acted on is no node',()=>{
+  // "In August a seal found the ropes."
+  const august=[[w('x0','syntax.relation',['marker','In'],['from','→x3'],['to','→x1']),w('x1','syntax.nominal',['head','August']),
+    w('x2','syntax.nominal',['dependent','a'],['head','seal']),w('x3','syntax.clause',['form','declarative'],['verb','found'],['subject','→x2'],['complement','→x4']),
+    w('x4','syntax.nominal',['dependent','the'],['head','ropes'])]]
+  assert.deepEqual(told(august,'a seal').relations.map(show),['Seal found Ropes'])
+  // "Grandma brought it on the bus."
+  const bus=[[w('a','syntax.nominal',['head','Grandma']),w('b','syntax.clause',['form','declarative'],['verb','brought'],['subject','→a'],['complement','→c']),
+    w('c','syntax.nominal',['head','it']),w('d','syntax.relation',['marker','on'],['from','→b'],['to','→e']),w('e','syntax.nominal',['dependent','the'],['head','bus'])]]
+  assert.deepEqual(told(bus,'Grandma').relations.map(show),['Grandma brought on Bus'])
+})
+test('"I" and "we" are the same speaker',()=>{
+  // "I am Petra. We keep sheep."
+  const petra=[[w('w1','syntax.nominal',['head','I']),w('w2','syntax.clause',['form','declarative'],['verb','am'],['subject','→w1'],['complement','→w3']),w('w3','syntax.nominal',['head','Petra']),
+    w('w6','syntax.nominal',['head','we']),w('w7','syntax.clause',['form','declarative'],['verb','keep'],['subject','→w6'],['complement','→w8']),w('w8','syntax.nominal',['head','sheep'])]]
+  for(const value of ['I','we']){
+    const {named,relations}=told(petra,value)
+    assert.equal(named,'Petra')
+    assert.deepEqual(relations.map(show),['me keep Sheep'])
+  }
+})
 test('the layout that fits: a hub, a flow, a ring',()=>{
   const nodes=['a','b','c','d'].map(id=>({id})),e=(start,end)=>({start,end})
   assert.deepEqual(fitting(nodes,[e('a','b'),e('a','c'),e('a','d')]),{axis:'hub',first:'a'})

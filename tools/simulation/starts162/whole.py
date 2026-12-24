@@ -23,9 +23,11 @@ out, passes = Path(sys.argv[1]), int(sys.argv[2]); folders = [Path(p).resolve() 
 rate, seed, smoke = float(os.environ.get('RATE', .00015)), int(os.environ.get('SEED', 731)), passes == 0
 passes = max(passes, 1)
 packs = sorted(str(p.relative_to(runs)) for folder in folders for p in folder.glob('pack-*') if p.is_dir())
-versions = {(folder/'execution.txt').read_text().strip() for folder in folders}
-assert packs and len(versions) == 1 and not list(out.parent.glob(out.name+'-pass*'))
-execution = int(versions.pop())
+versions = {int((folder/'execution.txt').read_text()) for folder in folders}
+# One version of execution, or 7 beside 8: version 8 is version 7 with tools appended to the menu, so rows packed
+# for 7 mean the same under 8. The check below holds them to that.
+assert packs and (len(versions) == 1 or versions == {7, 8}) and not list(out.parent.glob(out.name+'-pass*'))
+execution = max(versions)
 torch.set_num_threads(2)
 parent = runs/'repair112/wireVSS-mass38-repair112-731-joint.zip'
 info, state = f.unpack(parent)
@@ -41,9 +43,29 @@ kept = lambda p: int(hashlib.sha256(('wordings ' + p).encode()).hexdigest()[:8],
 # in the checks alike. For a file that proved to teach harm: conv-n (ids n...), sending a node away without a verb
 # of removal, raised the cases with a node deleted unasked from 11 to 18 and 21 of 1,049 in two fits of 24 December.
 without = [x for x in os.environ.get('WITHOUT', '').split(',') if x]
+# The menu of the fit is the widest one among the packs. A pack of a narrower menu is kept as it is when its
+# operations, slots and pointer domains are the beginning of the widest and its constants are the same: an index then names
+# the same operation and a pointer the same place.
+menus = {name: json.loads((runs/name/'input4.json').read_bytes())['menu'] for name in packs}
+menu = max(menus.values(), key=lambda m: len(m['ops']))
+for m in menus.values():
+    k = len(m['ops'])
+    assert all(m[key] == menu[key][:k] for key in ('ops', 'slots', 'domain')) and all(m[key] == menu[key] for key in ('bins', 'constants', 'dim', 'positions'))
+
+def widen(weights):
+    # An archive with fewer operations than the menu: rows of zeros for the appended ones and a bias below every
+    # bias it has, as widen.py writes them. Every row it has stays as it is.
+    old, new = len(weights['op.bias']), len(menu['ops'])
+    if new == old: return weights
+    stride = len(weights['role.weight'])//old
+    assert new > old and max(map(len, menu['slots'])) <= stride
+    grow = lambda t, rows, value=0.: torch.cat([t, t.new_full((rows, *t.shape[1:]), value)])
+    return {**weights, 'op.weight': grow(weights['op.weight'], new-old), 'role.weight': grow(weights['role.weight'], (new-old)*stride),
+            'op.bias': grow(weights['op.bias'], new-old, float(weights['op.bias'].min())-4)}
+
 sets, ids, train, renamed, unseen = [], [], [], [], []
 for i, name in enumerate(packs):
-    b, meta, _ = f.data(runs/name/'input4', info)
+    b, meta, _ = f.data(runs/name/'input4', {**info, 'dataset': menus[name]['dataset']})
     rows = [json.loads(l) for l in (runs/name/'input4.jsonl').open()]
     assert len(rows) == len(b.actions)
     sets.append(b); ids.append([r['id'] for r in rows])
@@ -55,7 +77,6 @@ for i, name in enumerate(packs):
         if part(p) % 12 == 0: unseen.append((i, j))
         elif names >= 10: renamed.append((i, j))
         elif kept(p): train.append((i, j))
-menu = meta['menu']
 pick = lambda p, n, s: [p[k] for k in np.random.default_rng(s).permutation(len(p))[:n]]
 check, renamed, unseen = pick(train, 1500, 162), pick(renamed, 3000, 163), pick(unseen, 3000, 164)
 
@@ -86,9 +107,9 @@ def right(model, chosen, wrong_rows=None):
 
 torch.manual_seed(seed); rng = np.random.default_rng(seed)
 model = f.MODELS['wireVSS']({**menu, 'context': info['context']}, info['roles'])
-model.enable_argument_context(prefix=True); model.load_state_dict(state, strict=True)
+model.enable_argument_context(prefix=True); model.load_state_dict(widen(state), strict=True)
 # START=weights.zip continues an earlier fit of this program; RATE sets the step size it resumes with.
-if os.environ.get('START'): model.load_state_dict(f.unpack(Path(os.environ['START']).resolve())[1], strict=True)
+if os.environ.get('START'): model.load_state_dict(widen(f.unpack(Path(os.environ['START']).resolve())[1]), strict=True)
 model = model.cuda()
 for p in (model.words, model.lexical): p.requires_grad_(False)
 opt = torch.optim.AdamW([p for p in model.parameters() if p.requires_grad], lr=rate)

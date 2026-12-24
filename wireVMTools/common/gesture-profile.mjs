@@ -63,7 +63,10 @@ export default {
     "ungroup": "Ungroup {name}.",
     "undo": "Undo.",
     "redo": "Redo.",
-    "cancel": "Cancel."
+    "cancel": "Cancel.",
+    "links": "Connect all the nodes.",
+    "discussion-off": "Stop drawing what I say.",
+    "discussion-on": "Draw what I say."
   },
   "an": "an ",
   "a": "a ",

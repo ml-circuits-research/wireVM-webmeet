@@ -75,6 +75,16 @@ for(let k=0;k<80;k++){
   view.objects.push({id:'e',kind:'edge',start:node(b,from).id,end:node(b,to).id,label:''})
   add('gesture-label',b,intent(view,{kind:'properties',target:'e',fields:{label:'{'+text+'}'}}),[['label',from,to,text]])
 }
+// Version 8 of execution. The button that connects all the nodes as their layout suggests, and the switch of
+// drawing from the discussion, which the page sends as a sentence like every other gesture.
+for(let k=0;k<40;k++){
+  const b=board(2)
+  add('gesture-links',b,intent(shown(b),{kind:'links'}),[['links']])
+}
+for(let k=0;k<40;k++){
+  const b=k%4?board(1):{nodes:[],edges:[]},way=k%2?'off':'on'
+  add('gesture-discussion',b,intent(shown(b),{kind:'discussion-'+way}),[['discussion',way]])
+}
 writeFileSync(process.argv[2],lines.map(x=>JSON.stringify(x)).join('\n')+'\n')
 const kinds={};for(const x of lines)kinds[x.kind]=(kinds[x.kind]??0)+1
 console.log(JSON.stringify({conversations:lines.length,kinds}))

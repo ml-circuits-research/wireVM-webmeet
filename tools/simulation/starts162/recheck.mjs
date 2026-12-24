@@ -28,7 +28,7 @@ const make=async version=>{
 }
 const {runtime,active}=await make(Number(process.env.WEBMEET_EXECUTION??2)),page=await make(1)
 const taught=async(side,row)=>{
-  const tx=request(side.active,{...start(row.scene),focus:row.focus??'',...(row.mentions?{mentions:row.mentions}:{})},sentences(row.syntax,row.sourceOrder))
+  const tx=request(side.active,{...start(row.scene),focus:row.focus??'',...(row.mentions?{mentions:row.mentions}:{}),...(row.story?{story:row.story}:{})},sentences(row.syntax,row.sourceOrder))
   let i=0
   return tx.predict({begin:()=>()=>row.calls[i++]??null})
 }

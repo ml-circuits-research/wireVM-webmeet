@@ -179,7 +179,8 @@ export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same,scope,regist
         const {named,relations}=told(scope?.sentences??[],a.subject)
         const node=k=>scene.objects.find(o=>o.id===k&&o.kind==='node')
         const byLabel=name=>scene.objects.find(o=>o.kind==='node'&&o.label.toLowerCase()===name.toLowerCase())
-        const make=name=>{[scene,focus]=edit(c,scene,'node',{name});return focus}
+        // A name that an arrow already carries as its label gets the next free one.
+        const make=name=>{[scene,focus]=edit(c,scene,'node',{name:fresh(scene,name)});return focus}
         // The speaker is one node through the conversation: named as he names himself, "Me" until he does.
         function speaker(){
           let known=node(story?.speaker)

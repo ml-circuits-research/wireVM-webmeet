@@ -34,6 +34,10 @@ const onBoard=(frame,k,r)=>{
 const [framesFile,labelsFile,out,copies='12',lane='0',lanes='1']=process.argv.slice(2)
 const load=p=>readFileSync(p,'utf8').trim().split('\n').map(JSON.parse)
 const frames=framesFile.split(',').flatMap(load),families=load(labelsFile)
+// SKETCH_OVERLAY: segments of earlier conversations that were written as asking for nothing and that tell a story.
+// A version that draws what a story tells teaches them as sketches; an earlier version leaves them as written.
+// Each line names a conversation, a message and a segment, and the subjects to sketch (see the batch README).
+const judged=process.env.SKETCH_OVERLAY?load(process.env.SKETCH_OVERLAY):[]
 const {runtime}=await openModel('wireVSS',{weights:false,tools:withAcknowledgement,observer:'typed'})
 // Rows are built for one version of execution: what is taught is what the tools and the encoder of that version do.
 const run=execution(Number(process.env.WEBMEET_EXECUTION??2)),project=run.project
@@ -42,6 +46,14 @@ if(run.extensions)runtime.host.extensions=true
 Object.assign(runtime,{inputCondition:'input4',readReply})
 const active=await policy(runtime,'frozen')
 encoderOf(run,runtime.host,active.lib.config)
+if(run.extensions&&judged.length){
+  const byId=new Map(frames.map(f=>[f.id,f]))
+  for(const {id,turn,segment,sketch} of judged){
+    const piece=byId.get(id)?.turns?.[turn]?.[segment]
+    if(!piece||piece.do.length)throw Error('The sketch overlay names a segment that is not there or asks for something: '+id)
+    piece.do=sketch.map(subject=>['sketch',subject])
+  }
+}
 const counts={}
 const tally=k=>{counts[k]=(counts[k]??0)+1}
 const low=s=>s.toLowerCase()
@@ -375,7 +387,8 @@ async function act(state,input,ops,row,mode){
   }
   if(focus)sure(r.session.focus===focus,'editor: other selection')
   const done=await active.remember(r),after=done.session
-  return {state:after,row:{...row,syntax,sourceOrder,scene:state.scene,focus:state.focus,mentions:state.mentions??[],expectedStart,expectedInput,calls,
+  // story: what the virtual machine keeps of the discussion beside the drawing: the switch, the speaker's node.
+  return {state:after,row:{...row,syntax,sourceOrder,scene:state.scene,focus:state.focus,mentions:state.mentions??[],...(state.story?{story:state.story}:{}),expectedStart,expectedInput,calls,
     reply:done.presentation.text,replySyntax:done.replySyntax,after:after.scene,afterDigest:digest(after.scene),
     afterFocus:after.focus,targets}}
 }

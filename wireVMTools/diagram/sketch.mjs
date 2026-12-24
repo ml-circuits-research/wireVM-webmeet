@@ -28,15 +28,19 @@ export function told(sentences,value){
       if(w?.type==='syntax.coordination')return slots(w,'conjunct').flatMap(nominals)
       return w?.type==='syntax.nominal'?[w]:[]
     }
-    function end(w){
+    // acted: the nominal is what the subject acts on. "He" as a subject is the one told about before; "it" or
+    // "them" as the thing acted on could be anything said before, so it gives no node.
+    function end(w,acted){
       const head=slots(w,'head').join(' ')
       if(has(book.firstPerson,head))return {speaker:true}
-      if(has(book.thirdPerson,head))return {back:true}
+      if(has(book.thirdPerson,head))return acted?undefined:{back:true}
       if(!head||has(book.emptyHead,head)||/^\p{N}/u.test(head))return
       return {label:label(w)}
     }
-    const ends=id=>nominals(id).map(end).filter(Boolean)
-    const matches=w=>[phrase(w),slots(w,'head').join(' '),label(w)].some(form=>fold(form)===wanted)
+    const ends=id=>nominals(id).map(w=>end(w,true)).filter(Boolean)
+    // "I" and "we" are the same speaker: a sketch of either reads every clause the speaker tells of himself.
+    const matches=w=>has(book.firstPerson,wanted)?has(book.firstPerson,slots(w,'head').join(' ')):
+      [phrase(w),slots(w,'head').join(' '),label(w)].some(form=>fold(form)===wanted)
     const same=(a,b)=>a.speaker&&b.speaker||a.back&&b.back||a.label&&fold(a.label)===fold(b.label)
     const relate=(from,to,verb)=>{
       for(const a of from)for(const b of to)if(!same(a,b)&&!relations.some(r=>same(r.from,a)&&same(r.to,b)&&r.label===verb))
@@ -48,7 +52,7 @@ export function told(sentences,value){
       const about=slots(clause,'subject').flatMap(nominals)
       if(!about.some(matches))continue
       subjects++
-      const from=about.filter(matches).map(end).filter(Boolean)
+      const from=about.filter(matches).map(w=>end(w)).filter(Boolean)
       if(!from.length)continue
       const verb=slots(clause,'verb').join(' ')
       if(has(book.copula,verb)){
@@ -67,7 +71,9 @@ export function told(sentences,value){
         const to=wires.get(slots(r,'to')[0]),marker=slots(r,'marker').join(' ')
         // "saw my son waiting": the one who waits. A clause joined by "while" or "because" tells its own.
         if(to?.type==='syntax.clause'){if(!marker)relate(from,slots(to,'subject').flatMap(ends),said)}
-        else if(marker&&!has(book.subordinator,marker)&&!has(book.possessive,marker))relate(from,ends(to?.id),said+' '+fold(marker))
+        // A phrase put before the subject sets the scene, when or where: "In August a seal found the ropes".
+        else if(marker&&!has(book.subordinator,marker)&&!has(book.possessive,marker)&&!about.some(w=>rows.indexOf(r)<rows.indexOf(w)))
+          relate(from,ends(to?.id),said+' '+fold(marker))
       }
     }
   }
