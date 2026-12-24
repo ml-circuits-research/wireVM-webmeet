@@ -34,7 +34,7 @@ export function editorExecution(parameters=editorParameters){
 //      "n't", so by the list alone a negation was a placeholder.
 // visible: the words of the books of the editor that a version by role shows the policy, as a file pinned by its
 // hash. The books go on growing with the tools; a fitted model keeps the words it was fitted with.
-const light=Object.freeze({...editorExecution(),statesMisses:true,reuseNodes:true,
+const light=Object.freeze({...editorExecution(),statesMisses:true,statesUntouched:true,reuseNodes:true,
   parameterRules:Object.freeze({name:'whole',arrow:true,pairs:true,property:true,size:true,lookup:true,delete:true}),
   // The virtual machine keeps a register of the conversation and resolves from it what points back at it.
   conversationRegister:true,

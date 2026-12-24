@@ -3,6 +3,7 @@
 // aggregate once, after its normal gesture and reset approval checks.
 import {syntaxCircuits} from './circuits.mjs'
 import {circuitLink} from './circuit-link.mjs'
+import {untouchedNodes} from '../../wireVMTools/diagram/untouched.mjs'
 
 const lines=items=>items.filter(Boolean).join('\n')
 const lookup=(mapping,value)=>mapping.get(value)??value
@@ -71,11 +72,27 @@ export function assembleCircuits(before,steps,links){
     response:lines(steps.map(r=>r.response||r.error))}
 }
 
+// The reply names the nodes of the drawing that the message named and nothing acted on. Only where the message
+// went to the drawing or to no tool at all, no question is left open and the reply does not speak of the node.
+function withUntouched(runtime,state,reading,result){
+  if(!runtime?.host?.statesUntouched||result.error||!state.scene||!result.session?.scene||result.session.pending)return result
+  const calls=result.calls??[]
+  if(calls.some(c=>!c.type.startsWith('tool.draw-')&&!c.type.startsWith('tool.dialog-')))return result
+  const said=result.presentation?.text??result.response??''
+  const left=untouchedNodes(state.scene,result.session.scene,calls,reading,result.receipts).filter(o=>!said.includes(o.label))
+  if(!left.length)return result
+  const names=left.map(o=>'“'+o.label+'”')
+  const note='I did nothing for '+(names.length>1?names.slice(0,-1).join(', ')+' and '+names.at(-1):names[0])+'.'
+  return {...result,untouched:left.map(o=>o.id),response:lines([result.response,note]),
+    ...(result.presentation?{presentation:{...result.presentation,text:lines([result.presentation.text,note])}}:{})}
+}
+
 export function installCircuits(model,project=syntaxCircuits,{link=false}={}){
   if(model.circuitPolicy)throw Error('Circuits already installed')
   const run=model.run.bind(model)
   model.circuitPolicy=true
-  model.run=async(runtime,state,reading)=>{
+  model.run=async(runtime,state,reading)=>withUntouched(runtime,state,reading,await parted(runtime,state,reading))
+  async function parted(runtime,state,reading){
     const {parts,original}=project(reading)
     if(parts.length<=1)return run(runtime,state,reading)
     const steps=[]

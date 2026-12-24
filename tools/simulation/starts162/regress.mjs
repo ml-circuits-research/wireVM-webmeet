@@ -25,17 +25,17 @@ else if(mode!=='whole')throw Error('Unknown division '+mode)
 const [size]=pickConditions('short'),totals={},rows=[]
 for(const c of pickCases(lane+'/'+lanes)){
   const scene=board({id:c.id,labels:c.labels},size)
-  let pass=false,after=scene,error,calls
+  let pass=false,after=scene,error,calls,untouched,said
   try{
     const x=await aligned(c.say),r=await model.run(runtime,start(scene),sentences(x.syntax,x.sourceOrder))
-    after=r.session.scene;error=r.error;calls=r.calls
+    after=r.session.scene;error=r.error;calls=r.calls;untouched=r.untouched;said=r.presentation?.text??r.response
     pass=!r.error&&!r.session.pending&&grade(runtime.host,scene,after,c.expected).matches
   }catch(e){error=e.message}
   const {done,ignored,wrong}=editSteps(runtime.host,scene,after,c.expected)
   const added=after.objects.length-scene.objects.length
   const m={requests:1,exact:+pass,extraObject:+(added>(c.group==='connect'?1:0)),lostObject:+(added<0),done,ignored,wrong}
   for(const g of [c.group,'ALL'])for(const k in m)(totals[g]??={})[k]=(totals[g][k]??0)+m[k]
-  rows.push({id:c.id,...m,error,calls})
+  rows.push({id:c.id,...m,error,calls,...(untouched?{untouched,said}:{})})
 }
 writeFileSync(out,JSON.stringify({stem,mode,totals,rows}),{flag:'wx'})
 await model.close?.();await runtime.lib.close();await close()
