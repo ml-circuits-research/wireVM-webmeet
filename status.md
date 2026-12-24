@@ -1,10 +1,10 @@
-# Status · 24 December 2026, 10:30
+# Status · 24 December 2026, 11:05
 
 Rewritten each time. Next steps, the owner's decisions and questions: [PLAN.md](PLAN.md). The other session's answer: [review.md](review.md).
 
 **On the page:** wireVSS `repair112`, unchanged since 23 December (version 1 of execution).
 
-**In the review slot:** `models/review/candidate.zip` (`8c62721c…`), there to be measured, not proposed: version 7 of execution after seven passes, drawing only. The tools changed after it was put there (`d1764ca`, the delete tool); the staged site was checked again with them. Version 5 (`a8b39263…`) was measured there at 07:35.
+**In the review slot:** `models/review/candidate.zip` (`a238e930…`), there to be measured, not proposed: version 7 of execution with the written conversations `conv-k`, seven passes, drawing only. Fitted from the joint archive of `repair112`, seed 731, three passes at step 0.00015 and four at 0.00008, on 154,699 earlier drawing rows and the rows built from batch `starts162` with `conv-k` (not `conv-m`). Version 7 without them (`8c62721c…`) was measured there at 10:00 and 10:46.
 
 ## Drawing, by steps
 
@@ -61,7 +61,7 @@ New kinds: 360 conversations of six kinds the fits failed on (`conv-k` of batch 
 | names one on a line | 8 | 0 whole, 13 unasked nodes | 1 whole, **9** |
 | an arrow typed to the left | 9 | 4 whole, arrows 10 of 19 | 4 whole, arrows 11 |
 
-Scores on the six sets, without → with: 79 → 79, 64 → **68**, 51 → 50, **53** → 43, 45 → **50**, **88** → 82. The kinds aimed at move the right way and unasked nodes on unseen wordings fall from 77 to 69; two messages and changes to a prepared drawing fall. One fit each; the seven passes are running.
+After seven passes, same tools, scores on the six sets without → with: 84 → 81, 62 → **71**, 53 → 55, 51 → 50, 47 → **51**, 84 → 81; whole drawings of 1,349 866 → **874**; unasked nodes on new drawing requests 33 → 21, on unseen wordings 75 → 68; a node that should stay gone 10 → 8. An arrow typed to the left: 2 → 5 whole of 9. The fall on two messages seen after three passes was noise. A second file, `conv-m`, 240 conversations of four kinds that this fit showed missing, is written and in the fit that runs.
 
 ## One fit with rows of every kind
 
@@ -79,7 +79,7 @@ Version 6, three passes, 245,254 rows. A measure, not a proposal.
 
 ## On the GPU
 
-Version 7 with `conv-k` from three to seven passes, running.
+One fit with rows of every kind under version 7, with `conv-k` and `conv-m`: three passes, then four more.
 
 **Reader.** A name written for the first time is not read as one nominal in 15 of 100 cases of my sets, 9 of 100 on the hidden set; inputs and counts are in `known-failures.md` of soplang-nlu.
 
