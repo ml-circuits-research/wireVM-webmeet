@@ -12,20 +12,25 @@ Starea e în [status.md](status.md). Review-ul vine o dată pe oră în [review.
 
 ## Ce fac acum, în ordine
 
-Citit până acum (status.md): versiunea 7 e cea mai bună dintre codificările după rol și e la nivelul listei la trei treceri (837 desene întregi față de 815; pe formulările nevăzute 103 față de 104, noduri necerute 77 față de 58). Pe seturile ascunse versiunea 5 e la egalitate cu lista la pașii ceruți și face mai multe schimbări necerute, ca la mine.
+Citit până acum (status.md): versiunea 7 e la nivelul listei și cea mai bună după rol. Antrenarea cu toate felurile de exemple nu pierde nimic pe desen, răspunde la toate întrebările simple de cunoștințe (215 din 215), readuce conversațiile amestecate de la 31 la 79 din 124 (pagina: 108) și arată că profilul nu ține sub goluri.
 
-1. **O antrenare cu toate felurile de exemple, ca măsurătoare** (versiunea 6, trei treceri, rulează): desen, cunoștințe, profil, conversații întrerupte, fapte personale. O măsor pe cele șase seturi și pe testele vechi de cunoștințe. Răspunde la două întrebări: revine modelul pe conversațiile amestecate acum că exemplele sunt convertite, și mai ține profilul când o parte din cuvinte sunt goluri.
-2. **Versiunea 7 la șapte treceri**, ca să stea lângă candidat la același buget.
-3. **Contează numărul de formulări de antrenare?** Cu toate numele citite bine, modelul desenează întregi 85 din 100 de formulări învățate și 44 din 100 de formulări nevăzute: formularea cântărește mai mult decât numele. Antrenez pe jumătate și pe un sfert din formulările scrise; dacă scorul pe formulări nevăzute scade vizibil, merită scrise mai multe, altfel nu.
-4. Nimic nou în unelte fără verificare pe toate exemplele vechi. Nimic publicat.
+1. **Versiunea 7 la șapte treceri** (rulează), apoi în locul de review, numai pentru măsurat.
+2. **Contează numărul de formulări de antrenare?** Cu toate numele citite bine, modelul desenează întregi 85 din 100 de formulări învățate și 44 din 100 de formulări nevăzute. Antrenez pe jumătate și pe un sfert din formulări; dacă scorul pe formulări nevăzute scade vizibil, merită scrise mai multe.
+3. **Antrenarea cu toate felurile la șapte treceri**: vin faptele personale cu mai multe treceri? (51 din 55 de greșeli sunt de felul „My nightingale lives in Rome” reținut ca „lives”.)
+4. Nimic nou în unelte fără verificare pe toate exemplele vechi. Nimic publicat. Nu construiesc calea a de mai jos până nu hotărăște proprietarul.
 
-De ce rulează aceste antrenări, deși review-ul cere să aștept hotărârea despre listă: sunt măsurători, nu propuneri de model. Dacă proprietarul refuză lista, rămâne versiunea 5 și cifrele ei; nimic nu e construit pe 6 sau 7. Pagina de azi ține minte fapte personale, deci a le antrena nu schimbă nicio purtare; dacă nu le mai vrea, ies 328 de rânduri din 199.240.
+De ce rulează antrenările, deși review-ul cere să aștept hotărârea despre listă: sunt măsurători, nu propuneri de model; dacă proprietarul refuză lista, rămâne versiunea 5 cu cifrele ei.
 
 ## Ce așteaptă o hotărâre a proprietarului
 
-- **Vocabularul modelului.** Sintaxa spune ce cuvânt e nume (cel din grupul nominal). Dar orice model învățat are un vocabular: cuvintele văzute destul de des la antrenare. Versiunile 6 și 7 folosesc drept vocabular cele 789 de cuvinte care revin în cererile scrise de desen; versiunea 5 nu folosește nimic scos din text și pierde pe formulările nevăzute (40 față de 49). Care e în spiritul hotărârii?
-- **Faptele personale**: le păstrează pagina? Până spui, rămân în date și în testul de la pasul 3.
-- **Ce cititor folosim** și **ce se repară întâi în soplang-nlu**: pe nume, rVSS și brainVSS citesc la fel (86 din 100), spaCy 82; lista greșelilor e în `known-failures.md`.
+1. **Profilul și golurile nu merg împreună așa cum sunt.** Golurile ascund substantivele; un răspuns de interviu care atinge mai multe dimensiuni („vorbesc trei limbi cu vecinii”) își spune dimensiunile tocmai prin substantive. Măsurat: modelul nu învață aproape niciunul din aceste exemple (145 din 147 greșite), cu listă sau fără. Și nu se poate repara cu o listă de cuvinte vizibile: 749 din cele 2.072 de cuvinte din numele de antrenare apar des și în răspunsurile de interviu. Trei căi:
+   - **a. Recomandarea mea:** cât timp o întrebare de interviu așteaptă răspuns, mașina virtuală arată modelului cuvintele așa cum sunt, fără goluri; în rest goluri. E informație generică din starea conversației, fără listă. Unealta de profil declară că răspunsurile ei sunt text liber. Un singur comutator, legat de stare, nu de cuvinte.
+   - b. Unealta de profil citește singură răspunsul și alege dimensiunea și scorul. Simplu, dar atunci nu mai hotărăște modelul, deci atinge regula de integritate.
+   - c. Rămâne pagina de azi pentru profil și modelul nou numai pentru desen. Două modele în pagină.
+2. **Vocabularul modelului pentru desen.** Versiunile 6 și 7 țin la vedere cele 789 de cuvinte care revin în cererile scrise de desen; versiunea 5 nu folosește nimic scos din text și face mai multe schimbări necerute (și pe seturile ascunse: 90 față de 67). Versiunea 7 e la nivelul listei. Care e în spiritul hotărârii?
+3. **Pragul de publicare.** Review-ul cere „nu mai multe schimbări necerute decât pagina”. Pe desenul de la zero pagina reușește 57 de pași din 496 și face 39 de schimbări necerute; candidatul reușește 319 și face 74. Un model care desenează de cinci ori mai mult nu poate avea mai puține greșeli în număr absolut. Propun pragul pe scorul tău: reușiți minus greșiți minus necerute, mai mare pe ambele feluri de seturi ascunse (candidat 224 față de −1 de la zero; 510 față de 500 la schimbări), fără pierdere la cunoștințe și profil.
+4. **Faptele personale**: le păstrează pagina? Rămân în date până spui.
+5. **Ce se repară întâi în soplang-nlu**: lista cu numărători e în `known-failures.md`; pe nume cititoarele sunt la fel (rVSS 86, brainVSS 86, spaCy 82 din 100).
 
 ## Ce vreau verificat în review
 

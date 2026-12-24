@@ -1,4 +1,4 @@
-# Status · 24 December 2026, 08:00
+# Status · 24 December 2026, 08:45
 
 Rewritten each time. Next steps and questions: [PLAN.md](PLAN.md). The other session's answer: [review.md](review.md).
 
@@ -42,9 +42,7 @@ Three passes each, same rows and tools; score, then whole drawings.
 | whole drawings, of 1,349 | 815 | 812 | 827 | **837** |
 | unasked nodes on the wordings no fit trains on | **58** | 97 | 83 | 77 |
 
-- **Version 5**: a word is the content of a name where the reading puts it in a nominal, unless the tools already know the word ([editor-words.mjs](wireVMTools/diagram/editor-words.mjs)). A verb, a marker or a modifier is always shown.
-- **Version 6**: version 5 with the 789 words that come back in the written drawing requests left visible in a nominal too. The list is drawn from text; the owner decides whether that fits his principle on placeholders.
-- **Version 7**: version 6 with one code for a word outside a nominal that the model has no learned vector for, a verb such as "lends" (9.3 of 100 words outside nominals in the unseen wordings). Words of grammar stay as they are by their slot in the reading: auxiliary, negation, conjunction, marker. Level with the list at three passes and the best of the three by role.
+- Version 5: a word is the content of a name where the reading puts it in a nominal, unless the tools already know the word. Version 6: the 789 words that come back in the written drawing requests stay visible in a nominal too; that list is drawn from text and waits for the owner. Version 7: one code for a word outside a nominal that the model has no learned vector for, a verb such as "lends"; words of grammar stay by their slot in the reading. Version 7 is level with the list and the best by role.
 
 ## How much comes from the reader
 
@@ -60,11 +58,27 @@ The candidate of 23 December on the five sets of drawing cases, 1,049 cases, spl
 - The larger part is not the reader. With every name read well a quarter of the asked arrows is still missing and 227 are drawn unasked. And the wording weighs more than the name: with every name read well, 85 of 100 taught wordings are drawn whole, 69 of 100 new drawing requests, 44 of 100 unseen wordings.
 - On unseen wordings 35 of the candidate's 65 unasked nodes are an asked name cut or glued: a word of the name read as a verb ("paint shed"), a verb read into the nominal ("Clover patch trains drought"), a name run across a marker ("employee next to mileage log"), lines of a list read as one nominal. Inputs and readings: `known-failures.md` of soplang-nlu. rVSS, brainVSS and spaCy read names alike: one nominal in 86, 86 and 82 of 100.
 
+## One fit with rows of every kind
+
+Version 6, three passes, 245,254 rows: drawing, Knowledge, profile, interrupted interviews, personal facts. A measure, not a proposal.
+
+| | `repair112`, the page | drawing rows only, version 6 | rows of every kind, version 6 |
+| --- | ---: | ---: | ---: |
+| whole drawings on the six sets, of 1,349 | | 827 | **847** |
+| Knowledge, single questions, of 215 | 209 | | **215** |
+| Knowledge mixed with personal facts, of 124 turns | **108** | | 79 |
+| earlier transfer suite, requests passed of 144 | 97 | | **129** |
+
+- Drawing loses nothing by the other kinds: scores 76, 67, 51, 48, 44, 76 on the six sets, level with the drawing-only fits.
+- The converted rows bring the mixed conversations from 31 (three passes without them) to 79. Of the 55 turns that still differ from the page, 51 are personal facts with the right tools and the wrong value: "My nightingale lives in Rome." stores "lives". There are 328 such rows in training.
+- **Profile does not hold under placeholders.** Trained rows still wrong at the step that infers a score: 1 to 6 of 100 where the question fixes the dimension, 22 to 33 of 100 in mixed conversations, 145 of 147 where one answer covers several dimensions ("I switch between three languages with my neighbours"): the nouns that tell the dimension are placeholders. The fit by list had the same, 27 of 100 against 24.
+- One list of visible words cannot serve both. Counted: of the 2,072 words of the training names, 749 come back in 20 or more requests of the other tools, 1,718 in three or more. A word is a name in a drawing request and content in an answer.
+
 ## On the GPU, in this order
 
-1. One fit with rows of every kind under version 6, three passes, running: 245,254 rows trained. Then the six sets and the earlier suites of Knowledge.
-2. Version 7 to seven passes.
-3. A learning curve: version 6 on a half and on a quarter of the written requests of `starts162`, to see whether more written requests would help before more are written.
+1. Version 7 to seven passes, running.
+2. A learning curve: version 6 on a half and on a quarter of the written requests of `starts162`, to see whether more written requests would help before more are written.
+3. The fit with rows of every kind to seven passes, to see whether the personal facts come with more passes.
 
 ## Rows of the page model, in git
 
