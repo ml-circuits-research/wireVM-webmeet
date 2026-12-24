@@ -5,7 +5,8 @@
 // calls are the most frequent calls of their form, which is the most any policy can reach from the form alone.
 //   list    a word outside the list of structure words of version 2 is a placeholder (as today)
 //   group   every word the reading puts only in nominals is a placeholder, one nominal one placeholder
-//   group with the words the tools and the virtual machine already know left visible (version 5 of execution)
+//   group with the words the tools and the virtual machine already know left visible (version 5 of execution),
+//   and with the words of the list of version 2 left visible too (version 6)
 import {readFileSync} from 'node:fs'
 import {createInterface} from 'node:readline'
 import {createReadStream} from 'node:fs'
@@ -24,7 +25,8 @@ const nominal=p=>p.types.every(t=>t==='syntax.nominal')
 const ways={
   list:p=>!list.has(p.key)&&!p.symbol,
   group:p=>nominal(p),
-  'group, known words visible':p=>nominal(p)&&!known.has(p.key)
+  'group, known words visible':p=>nominal(p)&&!known.has(p.key),
+  'group, known and list words visible':p=>nominal(p)&&!known.has(p.key)&&!list.has(p.key)
 }
 const forms=Object.fromEntries(Object.keys(ways).map(k=>[k,new Map()]))
 let rows=0
@@ -59,5 +61,5 @@ console.log('rows',rows)
 for(const [way,m] of Object.entries(forms)){
   let best=0,alone=0
   for(const c of m.values()){best+=Math.max(...c.values());if([...c.values()].reduce((a,b)=>a+b)===1)alone++}
-  console.log(way.padEnd(30),'forms',String(m.size).padStart(6),'| forms met once',String(alone).padStart(6),'| rows whose calls are the usual calls of their form',(100*best/rows).toFixed(1)+'%','| among forms met more than once',(100*(best-alone)/(rows-alone)).toFixed(1)+'%')
+  console.log(way.padEnd(38),'forms',String(m.size).padStart(6),'| forms met once',String(alone).padStart(6),'| rows whose calls are the usual calls of their form',(100*best/rows).toFixed(1)+'%','| among forms met more than once',(100*(best-alone)/(rows-alone)).toFixed(1)+'%')
 }

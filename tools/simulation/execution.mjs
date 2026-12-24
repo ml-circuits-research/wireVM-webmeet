@@ -37,8 +37,10 @@ export function encoder(run,host,config){
   delete config.words
   delete config.placeholders
   if(run.byRole){
-    run.words??=editorWords(host)
-    run.wordsHash??=createHash('sha256').update([...run.words].sort().join('\n')).digest('hex')
+    // The words the tools know, and for a version that names a list the words of that list too.
+    run.visible??=new Set([...editorWords(host),...(run.words??[])])
+    run.words=run.visible
+    run.wordsHash=createHash('sha256').update([...run.words].sort().join('\n')).digest('hex')
     config.words=run.words
     config.placeholders='role'
   }else if(run.words)config.words=run.words

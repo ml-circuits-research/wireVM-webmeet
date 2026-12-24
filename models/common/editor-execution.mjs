@@ -20,6 +20,10 @@ export function editorExecution(parameters=editorParameters){
 //      grammar or a word the editor has for its own things (wireVMTools/diagram/editor-words.mjs). A verb, a marker
 //      or a modifier is always shown. Owner's decision of 24 December: no list of words drawn from the training
 //      text. Versions 3 and 4 were trials of other lists; none was ahead of version 2 and both are deleted.
+//   6  under test: version 5 where the words that come back in the written drawing requests also stay visible
+//      inside a nominal. Read after three passes, version 5 lost 18 whole drawings of 261 on wordings no fit
+//      trains on: common words of drawing talk, "what", "office", "output", stood in nominals as placeholders and
+//      were drawn as nodes. The reading still decides first: a verb or a marker is shown whatever the list says.
 const light=Object.freeze({...editorExecution(),statesMisses:true,reuseNodes:true,
   parameterRules:Object.freeze({name:'whole',arrow:true,pairs:true,property:true,size:true,lookup:true}),
   // The virtual machine keeps a register of the conversation and resolves from it what points back at it.
@@ -41,6 +45,13 @@ export const executions=Object.freeze({
   5:Object.freeze({
     host:light,
     placeholders:'role',
+    splitter:'cutter-r3.json'
+  }),
+  6:Object.freeze({
+    host:light,
+    placeholders:'role',
+    words:'structure-words.json',
+    wordsSha256:'6c7a79597545a25c076cab8faa6ca8610091332f8631331da97d1fc2e83644af',
     splitter:'cutter-r3.json'
   })
 })
