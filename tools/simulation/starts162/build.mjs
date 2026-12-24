@@ -40,10 +40,10 @@ const frames=framesFile.split(',').flatMap(load),families=load(labelsFile)
 // A version that draws what a story tells teaches them as sketches; an earlier version leaves them as written.
 // Each line names a conversation, a message and a segment, and the subjects to sketch (see the batch README).
 const judged=process.env.SKETCH_OVERLAY?load(process.env.SKETCH_OVERLAY):[]
-// INTERVIEW_OVERLAY: segments of the story conversations in which the teller speaks of himself, with a score from
-// 0 to 5 for the question of the interview that is open for that message (the builder gives every message its
-// question by the id of the conversation). They become ["answer",score] on the segment.
-const answered=process.env.INTERVIEW_OVERLAY?load(process.env.INTERVIEW_OVERLAY):[]
+// TELLER_OVERLAY: segments of the story conversations in which the teller speaks of himself, with the dimensions of
+// the profile that its words support and a score for each (see the batch README). They become ["answer",labels]
+// on the segment.
+const answered=process.env.TELLER_OVERLAY?load(process.env.TELLER_OVERLAY):[]
 const {runtime}=await openModel('wireVSS',{weights:false,tools:withAcknowledgement,observer:'typed'})
 // Rows are built for one version of execution: what is taught is what the tools and the encoder of that version do.
 const run=execution(Number(process.env.WEBMEET_EXECUTION??2)),project=run.project
@@ -64,10 +64,10 @@ if(run.extensions&&judged.length){
 }
 if(run.extensions&&answered.length){
   const byId=new Map(frames.map(f=>[f.id,f]))
-  for(const {id,turn,segment,score} of answered){
+  for(const {id,turn,segment,labels} of answered){
     const piece=byId.get(id)?.turns?.[turn]?.[segment]
-    if(!piece)throw Error('The interview overlay names a segment that is not there: '+id)
-    piece.do=[['answer',score],...piece.do]
+    if(!piece)throw Error('The teller overlay names a segment that is not there: '+id)
+    piece.do=[['answer',labels],...piece.do]
   }
 }
 const counts={}
@@ -254,9 +254,11 @@ async function act(state,input,ops,row,mode){
     for(let at=enc.handles.length-2;at>=0;at--)if(allowedPointer(cfg,op,slot,enc.types,at))return enc.handles[at]
     need(false,'no result to point at')
   }
-  // ["answer",score]: the segment tells something about the teller. With a question of the interview open it is
-  // the answer to it: the question is closed, the dimension of the question is scored (1 to 5; 0 is an answer that
-  // says nothing of that dimension), and the next question is asked. With none open the interview starts.
+  // A told segment: one that is sketched, or one marked ["answer",labels] because the teller speaks of himself.
+  // It is drawn and scored in the same message: each label is a dimension of the profile with a score, a call of
+  // profile-infer before the sketch. With a question of the interview open the told segment also closes it and
+  // asks the next one; with none open no question is asked. A model fitted on rows where only a few told segments
+  // touched the interview filled the profile and stopped drawing the story (status.md, 24 December, 23:30).
   const answer=ops.find(o=>o[0]==='answer')
   ops=ops.filter(o=>o[0]!=='answer')
   let layout,moved=new Map(),focus,byTool,switched
@@ -380,14 +382,15 @@ async function act(state,input,ops,row,mode){
   // remark names becomes the node talked about in the virtual machine, without a call of the policy, so a later
   // "it" finds it. Teaching a lookup here was tried and dropped: status.md, fit 1 of 24 December.
   if(!ops.length&&!answer)calls.push(remark)
-  if(answer){
+  if(answer||ops.some(o=>o[0]==='sketch')){
+    const scores=(answer?.[1]??[]).map(([axis,score])=>({type:'tool.profile-infer',args:{axis:'axis.'+axis,score:'score.'+score}}))
     const open=state.interviewView?.questions.findLast(q=>q.status===null)
     if(open){
-      const first=[{type:'tool.profile-close',args:{question:open.id,status:'status.answered'}}]
-      if(answer[1]>0)first.push({type:'tool.profile-infer',args:{axis:'axis.'+open.axis,score:'score.'+answer[1]}})
-      calls.unshift(...first)
-    }
-    calls.push({type:'tool.profile-ask',args:{action:'action.continue'}})
+      calls.unshift({type:'tool.profile-close',args:{question:open.id,status:'status.answered'}},...scores)
+      calls.push({type:'tool.profile-ask',args:{action:'action.continue'}})
+    }else if(scores.length)calls.unshift(...scores)
+    // Told, with nothing to draw or to score and no question to close: an acknowledgement.
+    else if(!ops.length)calls.push(remark)
   }
   // A lookup through the register is taught only when the message works on every node it gives.
   const used=new Set(calls.filter(c=>typeof c!=='function'&&c.type!=='tool.draw-find').flatMap(c=>Object.values(c.args)))

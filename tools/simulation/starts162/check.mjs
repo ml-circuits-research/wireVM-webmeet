@@ -29,7 +29,7 @@ for(const file of process.argv.slice(2))for(const [i,line] of readFileSync(file,
       else if(op==='links'){if(a!==undefined&&(!layouts.has(a)||!said.toLowerCase().includes(a)))fail(at+'the layout must be a listed word in the message');if(on.size<2)fail(at+'links need at least two nodes');drawn=true}
       else if(op==='sketch'){if(typeof a!=='string'||!a||letter(a)||!said.includes(a))fail(at+'the subject must be written in the message as it is, without braces');drawn=true}
       else if(op==='discussion'){if(a!=='on'&&a!=='off')fail(at+'on or off')}
-      else if(op==='answer'){if(!Number.isInteger(a)||a<0||a>5)fail(at+'a score from 0 to 5')}
+      else if(op==='answer'){if(!Array.isArray(a)||a.length>2||a.some(x=>!Array.isArray(x)||typeof x[0]!=='string'||![1,2,4,5].includes(x[1])))fail(at+'up to two dimensions of the profile, each with a score of 1, 2, 4 or 5')}
       else if(op==='colour'){need(a);if(!colours.has(b)||!said.toLowerCase().includes(b))fail(at+'colour must be a listed word in the message')}
       else if(op==='shape'){need(a);if(!shapes.has(b)||!said.toLowerCase().includes(b))fail(at+'shape must be a listed word in the message')}
       else if(op==='grow'||op==='shrink')need(a)
