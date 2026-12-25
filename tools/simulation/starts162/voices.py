@@ -11,7 +11,11 @@ kind of request taken from an earlier brief, a manner of speaking, and 36 lines 
 about other tasks, as models of voice. The lines come from the public corpora in
 webmeet-dataset/corpus-annotations/train (owner, 25 December 2026: any source that fits may inspire the wording;
 the aim is as much real variety as possible). A line with a street address, a number of three digits or an at sign
-is not chosen, and no line is given twice.
+is not chosen. The lines of a call are drawn at random, so a line may come back in another call.
+
+A number whose file already stands in the batch is passed over, so a run over the same range with another SEED asks
+again only for the calls that failed. The calls share the subscription with the session that starts them: on 25
+December about 300 calls, 24 at a time, used up its five hours. Six at a time is the pace to keep.
 
 Every answer is numbered, checked (check.mjs), kept apart from the evaluation cases (apart.py), and a conversation
 that repeats five words in a row of a voice line is left out. What is kept is written to the batch as
@@ -103,6 +107,7 @@ def call(n):
     """One call: prompt, answer, checks. Returns (tag, kind, written, kept, messages)."""
     rnd = random.Random(seed*100003+n)
     tag = 'v%03d' % n
+    if (batch/'authored'/('conv-'+tag+'.jsonl')).exists(): return tag, 'there already', 20, 0, 0
     kind = rnd.choices(sorted(kinds), weights=[WEIGHT[k] for k in sorted(kinds)])[0]
     para = rnd.choice(kinds[kind])
     srcs = sorted(voices)
