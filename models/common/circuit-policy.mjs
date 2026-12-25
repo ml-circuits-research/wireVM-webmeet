@@ -54,7 +54,9 @@ export function assembleCircuits(before,steps,links){
   const refusals=new Set(steps.flatMap(r=>(r.receipts??[]).filter(t=>t.resolution?.decision==='refuse').map(t=>t.issue)))
   const heard=new Set()
   const once=part=>String(part??'').split('\n').filter(line=>!refusals.has(line)||!heard.has(line)&&heard.add(line)).join('\n')
-  const text=lines([...steps.map(r=>once(r.error?r.response||r.error:asked&&r.interviewQuestion?r.presentation.body:r.presentation.text)),asked])
+  // A part where the decoder could not complete a decision says nothing beside parts that did something.
+  const mute=r=>r.silent&&committed.length>0
+  const text=lines([...steps.map(r=>once(r.error?mute(r)?'':r.response||r.error:asked&&r.interviewQuestion?r.presentation.body:r.presentation.text)),asked])
   const sources=steps.flatMap((r,i)=>(r.presentation?.sources??[]).map(s=>'Part '+(i+1)+' · '+s))
   const citations=committed.flatMap(r=>r.presentation.citations??[])
   const knowledge=committed.some(r=>r.presentation.knowledge)

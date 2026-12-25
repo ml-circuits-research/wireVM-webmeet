@@ -78,6 +78,9 @@ export function interviewTools({base,ops,state,constants,bank},available=bank){
           answer=given.id
           return [given]
         }
+        // Closed by an earlier message: the question is closed, which is what the call asks for. Nothing is added
+        // and no later score is tied to that answer.
+        if(!answer&&given&&+get(given,'turn')<since)return []
         check(!answer&&!given&&+get(world.get(args.question),'turn')<since,'Question already closed or not yet asked')
         answer=put(wire(id('answer'),'profile.answer',at,ref('question',args.question),ref('status',args.status)))
       }else if(type==='tool.profile-ask'){

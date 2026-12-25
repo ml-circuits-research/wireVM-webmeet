@@ -136,7 +136,9 @@ export function request(runtime,state,reading,text){
           err=failure
         }
       }
-      const refused={session:state,decisions,error:err.message,response:'',raw,calls,observations}
+      // silent: the decoder could not complete a decision and nothing was done. Beside other parts of a message
+      // that is not said to the visitor ("Missing argument for question"); it stays in the record of the part.
+      const refused={session:state,decisions,error:err.message,response:'',raw,calls,observations,...err.attempt?{silent:true}:{}}
       if(independent)refused.receipts=receipts
       if(receipts.some(r=>r.resolution)&&receipts.every(r=>r.issue))
         refused.response=failedLines(receipts).join('\n')

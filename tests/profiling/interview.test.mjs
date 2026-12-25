@@ -48,7 +48,10 @@ test('a detour preserves the question, later scores attach to its answer and inf
   assert.notEqual(question,next.question)
   assert.equal(view.questions[0].status,'answered')
   assert.equal(next.world.get(view.observations[0].answer).type,'profile.answer')
-  assert.throws(()=>tools.execute(next.world,4,[],[close(active.id)]))
+  // Closing it again in a later message adds nothing: it is closed.
+  const again=tools.execute(next.world,4,[],[close(active.id)])
+  assert.deepEqual(again.added,[])
+  assert.equal(again.world.select('profile.answer').length,1)
   assert.equal(view.questions[1].status,null)
 })
 
@@ -69,8 +72,10 @@ test('one turn of the interview a message: a later part closes and asks what the
   assert.deepEqual(three.added,[])
   assert.equal(new Set(view.observations.map(o=>o.answer)).size,1)
   assert.equal(three.world.select('profile.answer').length,1)
-  // In a message of its own the same calls are refused as before: the question is closed.
-  assert.throws(()=>tools.execute(one.world,3,[],[close(open)]),/already closed/)
+  // In a message of its own the same call adds nothing and no score hangs from the old answer: the question is closed.
+  const later=tools.execute(one.world,3,[],[close(open),score(2,'craft')])
+  assert.deepEqual(later.added.map(w=>w.type),['profile.observation'])
+  assert.equal(tools.snapshot(later.world).observations.at(-1).answer,'')
   // The question that the message itself asked is not closed by it.
   const waiting=view.questions[1].id
   assert.throws(()=>tools.execute(two.world,4,[],[close(waiting)],2),/not yet asked/)
