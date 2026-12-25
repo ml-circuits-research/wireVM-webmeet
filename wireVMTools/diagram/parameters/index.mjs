@@ -12,6 +12,7 @@ import {layoutParameters} from './layout.mjs'
 import {seriesParameters} from './series.mjs'
 import book from './book.mjs'
 import lookupBook from '../lookup-book.mjs'
+import registerBook from '../register-book.mjs'
 import {outOfReach,nameOutOfReach,pointsBack,leftAlone} from './negation.mjs'
 import {field,folded,requestScope,targetScope} from './scope.mjs'
 export {requestScope}
@@ -133,6 +134,21 @@ function resolved(c,scene,op,a,context){
       throw Object.assign(Error('I looked “'+label+'” up to arrange it, so I did not delete it.'),
         {resolution:{rule:'delete',decision:'refuse',confidence:'strong',overrode:false,hint:{...a},
           reason:'looked up before the layout of the same request and not after it',segment:null,consumed:[],used:[],skipped:[]}})
+    }
+    // A deletion from nowhere beside a layout: the message names a layout, and the node is not looked up by this
+    // part, its name does not stand in the message, and no word points back at what the conversation named
+    // ("it", "both", "the other one"). "Arrange everything as a hexagon." deleted a node of a large drawing.
+    // Taught rows that delete with a layout word in the message all name the node or look it up.
+    if(scene.objects.some(o=>o.id===a.target&&o.kind==='node')&&!context.lookups?.includes(a.target)){
+      const said=context.completeReading?requestScope(context.completeReading).parts:context.parts
+      const keys=said.filter(p=>!p.symbol).map(p=>p.key),runs=new Set(keys)
+      for(const n of [2,3,4,5,6])for(let i=0;i+n<=keys.length;i++)runs.add(keys.slice(i,i+n).join(' '))
+      const label=scene.objects.find(o=>o.id===a.target).label
+      const back=[...(c.lookupBook??lookupBook).focus,...Object.keys(registerBook.group),...registerBook.rest,...Object.keys(registerBook.order)]
+      if([...runs].some(w=>Object.hasOwn(book.layoutWord,w))&&!runs.has(folded(label))&&!back.some(w=>runs.has(w)))
+        throw Object.assign(Error('The message asks for a layout and names nothing to delete, so “'+label+'” stays.'),
+          {resolution:{rule:'delete',decision:'refuse',confidence:'strong',overrode:false,hint:{...a},
+            reason:'a layout is asked for; the node is not looked up, not named and not pointed back at',segment:null,consumed:[],used:[],skipped:[]}})
     }
     const result=statedDeletion(c,scene,a,context)
     if(result)context.notes.push(result)

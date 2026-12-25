@@ -113,8 +113,8 @@ test('a node looked up before a layout and named once is not deleted by the same
   context.lookups=[id('Parser'),id('Cache'),id('Queue')]
   parameters(rules,scene,'layout',{members:[id('Parser'),id('Queue')],axis:'row'},context)
   assert.throws(()=>parameters(rules,scene,'delete',{target:id('Cache')},context),/I looked “Cache” up to arrange it/)
-  // A node that the part never looked up is another matter.
-  assert.doesNotThrow(()=>parameters(rules,scene,'delete',{target:id('Store')},context))
+  // A node that the part never looked up and the message does not name is kept by the rule beside a layout.
+  assert.throws(()=>parameters(rules,scene,'delete',{target:id('Store')},context),/asks for a layout and names nothing to delete/)
   // Without a layout call nothing is held.
   const plain=arrange()
   plain.lookups=[id('Cache')]
@@ -127,4 +127,25 @@ test('a node looked up before a layout and named once is not deleted by the same
   twice.lookups=[id('Parser'),id('Cache'),id('Parser')]
   parameters(rules,scene,'layout',{members:[id('Parser'),id('Cache')],axis:'column'},twice)
   assert.doesNotThrow(()=>parameters(rules,scene,'delete',{target:id('Parser')},twice))
+})
+
+test('beside a layout, a node that the message does not look up, name or point back at is not deleted',()=>{
+  const rules={ink:{red:1},cat:{style:{}},book:{shape:{circle:1},scale:{small:1}},parameterRules:{layout:true,delete:true}}
+  const hexagon=()=>requestScope(reading([w('x0','clause',['form','imperative'],['verb','Arrange'],['complement','→x1']),w('x1','nominal',['head','everything']),
+    w('x2','relation',['marker','as'],['from','→x0'],['to','→x3']),w('x3','nominal',['dependent','a'],['head','hexagon'])]))
+  assert.throws(()=>parameters(rules,scene,'delete',{target:id('Queue')},hexagon()),/asks for a layout and names nothing to delete, so “Queue” stays/)
+  // Looked up by this part of the message, the node goes.
+  const found=hexagon()
+  found.lookups=[id('Queue')]
+  assert.doesNotThrow(()=>parameters(rules,scene,'delete',{target:id('Queue')},found))
+  // Named beside the layout, or pointed back at, it goes too.
+  const named=requestScope(reading([w('x0','clause',['form','imperative'],['verb','Use'],['complement','→x1']),w('x1','nominal',['dependent','a'],['head','grid']),
+    w('x2','clause',['form','imperative'],['verb','drop'],['complement','→x3']),w('x3','nominal',['head','Queue'])]))
+  assert.doesNotThrow(()=>parameters(rules,scene,'delete',{target:id('Queue')},named))
+  const back=requestScope(reading([w('x0','clause',['form','imperative'],['verb','Use'],['complement','→x1']),w('x1','nominal',['dependent','a'],['head','grid']),
+    w('x2','clause',['form','imperative'],['verb','remove'],['complement','→x3']),w('x3','nominal',['head','it'])]))
+  assert.doesNotThrow(()=>parameters(rules,scene,'delete',{target:id('Queue')},back))
+  // Without a word of a layout the hint of the policy stands, as before.
+  const plain=requestScope(reading([w('x0','clause',['form','imperative'],['verb','Remove'],['complement','→x1']),w('x1','nominal',['dependent','the'],['dependent','middle'],['head','one'])]))
+  assert.doesNotThrow(()=>parameters(rules,scene,'delete',{target:id('Queue')},plain))
 })
