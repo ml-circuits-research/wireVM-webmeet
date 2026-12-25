@@ -6,7 +6,7 @@ usage: voices.py WORK FIRST COUNT PARALLEL [SEED]
   COUNT     how many calls; each asks for 80 conversations of one kind
   PARALLEL  how many calls run at once
 
-Each call gives the writer (Claude Opus 5.5, no tools, no file to read) the brief of the batch, the paragraph of one
+Each call gives the writer (a Claude model, see WRITER; no tools, no file to read) the brief of the batch, the paragraph of one
 kind of request taken from an earlier brief, a manner of speaking, and 36 lines that real people said to assistants
 about other tasks, as models of voice. The lines come from the public corpora in
 webmeet-dataset/corpus-annotations/train (owner, 25 December 2026: any source that fits may inspire the wording;
@@ -59,6 +59,13 @@ for path in sorted(glob.glob(str(batch/'briefs/*.prompt'))):
 kinds = {k: sorted(v) for k, v in kinds.items()}
 unweighted = sorted(set(kinds)-set(WEIGHT))
 assert not unweighted, unweighted
+
+# Who writes. Four briefs were given to three writers on 25 December and 70 conversations of each judged blind: the
+# declared operations were right in 69 (Opus 5.5), 63 (Sonnet 5.6) and 69 (Haiku 5.5). Sonnet has the widest wording
+# and made its errors where a message leans on another one; Haiku made none there. So Haiku writes the kinds in
+# which a message or a node depends on what came before, and Sonnet the others. WRITER=model overrides both.
+LEANING = {'follow', 'change', 'refer', 'other', 'both', 'new', 'several', 'look', 'some', 'themall', 'ordinal', 'boxtalk', 'mix', 'build'}
+writer = lambda kind: os.environ.get('WRITER') or ('claude-haiku-5-5' if kind in LEANING else 'claude-sonnet-5-6')
 
 MANNERS = [
     'Half of the people type on a phone: no capitals, few commas, short lines, a typo left in now and then.',
@@ -117,7 +124,7 @@ def call(n):
     out = work/(tag+'.out')
     if not out.exists() or out.stat().st_size < 2000:
         with open(out, 'w') as o, open(work/(tag+'.err'), 'w') as e:
-            subprocess.run(['claude', '-p', prompt, '--model', 'claude-opus-5-5', '--tools', ''], stdin=subprocess.DEVNULL, stdout=o, stderr=e, timeout=2400)
+            subprocess.run(['claude', '-p', prompt, '--model', writer(kind), '--tools', ''], stdin=subprocess.DEVNULL, stdout=o, stderr=e, timeout=2400)
     rows = []
     for l in out.read_text().splitlines():
         l = l.strip()
@@ -148,7 +155,7 @@ def call(n):
     if kept:
         (batch/'authored'/('conv-'+tag+'.jsonl')).write_text('\n'.join(kept)+'\n')
         (batch/'briefs'/('round13-%s-%s.prompt' % (tag, kind))).write_text(prompt)
-    return tag, kind, len(rows), len(kept), messages
+    return tag, kind+' '+writer(kind)[7:], len(rows), len(kept), messages
 
 voices = pool()
 print({k: len(v) for k, v in voices.items()}, 'kinds', {k: len(v) for k, v in kinds.items()}, flush=True)
