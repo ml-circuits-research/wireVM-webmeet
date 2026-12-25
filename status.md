@@ -1,10 +1,10 @@
-# Status · 25 December 2026, 23:03
+# Status · 26 December 2026, 00:32
 
 Rewritten each time. Next steps, the owner's decisions and questions: [PLAN.md](PLAN.md). The other session's answer: [review.md](review.md).
 
 **Current release: wireVSS 3.0.174**, on the page since 25 December, 15:33 (nlu-demo `27fc6678`, tag `webmeet-3.0.174`, build `704ab24696ac512d`, tools of `424a1ad`). Versions are major.minor.build, the build number a counter that goes on from 162. Its archive is `998e4f0d616f5e5a…`, version 14 of execution, the second pass of `runs/v23` (`8e93c210ac1cf693…`) given version 14 byte for byte. Two passes at step 0.00006 from `ee5c6c11` (the tensors of 2.2.170), job `starts162-whole-three`, seed 731, `without=n:9c`, on `runs/allk2/old7`, `runs/v23/data` (every written file to `conv-10*`, built in one build with the tools of `756d756`) and `runs/v23/data11` (`conv-11*`): 378,118 rows trained.
 
-**In the review slot, not published, waiting for the owner's word:** `models/review/candidate.zip` = `a04ff097437b2c00…`, the third pass of `runs/v29` (`04517993f41e4ae4…`) given version 14. Three passes at step 0.00006 from `ee5c6c11`, job `starts162-whole-six`, seed 731, `without=n:9c`, on `old7`, `v23/data`, `v23/data11b`, `v24/data12b`, `v24/data14b`, `v24/data16`.
+**In the review slot, being prepared as 3.1.175:** `models/review/candidate.zip` = `05850f822b2ab21a…`, the mean of the weights of the three passes of `runs/v31` (`mean.py`, `f7b38ddd48a96670…`) given version 14. Three passes at step 0.00006 from `v29` pass 3 (`04517993f41e4ae4…`), job `starts162-whole-list`, seed 731, `without=n:9c`, on `old7`, `v23/data`, `v23/data11b`, `v24/data12b`, `v24/data14b`, `v24/data16`, `v30/dataA`, `v30/dataB`.
 
 ## What the versions of execution add
 
@@ -59,7 +59,21 @@ On the staged page, headless Chromium: no page error; "Make all nodes blue." cha
 
 **The mass round.** `runs/v30`, the fast variant continued from `v28` pass 3 on the rows that Opus wrote (`v30/dataA`), one pass: on the same sample of 3,000 unseen wordings 1,970 right for 1,825 at its start; negations 55 of 89 exact for 50; whole drawings 608 for 611; a node lost by a deletion in 15 cases for 12, and 4 renames or deletions in the replay stories for 0. Cause found in the data: 357 conversations of the day take a node away without a word of removing ("{C} should go", "and {B}"). They are in `left-out.jsonl` and the builder refuses such a row since 22:53. That fit was stopped in its second pass.
 
-**Running and queued, both on all the data** (638,646 rows trained: `old7`, `v23/data`, `v23/data11b`, `v24/data12b`, `v24/data14b`, `v24/data16`, `v30/dataA`, `v30/dataB`; `without=n:9c`; three passes at 0.00006, job `starts162-whole-list`): `runs/v31`, the plain model from `v29` pass 3 (`gpu-1dc1832f64fb`, since 23:02; 1,947 of 3,000 unseen wordings at its start), then `runs/v32`, the fast variant from `v28` pass 3 (`gpu-c53a7bb073d1`). `unseen` is drawn anew for each set of folders, so its figures compare only within one fit.
+**The fit on all the data**, `runs/v31`, the plain model on 638,646 rows, development material:
+
+| | 3.0.174 | pass 1 | pass 2 | pass 3 | **mean of the three** |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| whole drawings, of 1,049 | 649 | 663 | 660 | 666 | **672** |
+| edits, of 300 | 272 | 278 | 277 | 275 | 274 |
+| a node lost · by a deletion | 15 · 10 | 13 · 9 | 16 · 12 | 16 · 12 | 13 · 10 |
+| negations, of 89, exact · excluded change made | 48 · 12 | 55 · 10 | 56 · 9 | 56 · 10 | 58 · 9 |
+| story messages that reach the profile, of 110 | 9 | 18 | 21 | 29 | 23 |
+| 24 questions that changed the drawing | 1 | 0 | 0 | 1 | 0 |
+| unseen wordings of the fit's test, of 3,000 (1,947 at the start) | another draw | 2,100 | 2,110 | 2,123 | not run |
+
+The mean against 3.0.174 case by case: 66 gained, 43 lost. It was chosen among five on these same sets. Running: `runs/v32`, the fast variant on the same rows (`gpu-c53a7bb073d1`), due about 02:00.
+
+**The reader of syntax is faster** (soplang-nlu `83af0674`, package `b1cd04e9…`): 16,553 readings the same byte for byte; in Chromium 484 ms for 731 on messages of more than 45 words, 83 for 93 on story messages.
 
 `v29` against 3.0.174 case by case on the 1,349 development cases: 56 gained, 52 lost, which is no difference; its gains are the profile, the questions and the wordings of the fit's own test. **The first 4,091 conversations in real voices did not move the development sets.** The fast variant (marks on keys, `v28`) costs 39 whole drawings of 1,049 on the same data; it answers in 2.3 s in the median and 4.8 s at most with the processor slowed six times, for 3.3 s and 11.3 s.
 
