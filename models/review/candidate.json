@@ -1,5 +1,5 @@
 {
- "name": "p1-14",
+ "name": "p2-14",
  "mode": "wireVSS",
  "params": {
   "source": "732ba778b7ce3d5bd2ad7919f5cf311cb5574c15a309c25ecf831f6773b2b210",
@@ -16,7 +16,7 @@
   "inputCondition": "input4",
   "passes": 3,
   "lr": 6e-05,
-  "steps": 15784,
+  "steps": 31568,
   "acknowledgement": true,
   "profileBalance": {
    "tool.profile-infer": {
@@ -82,19 +82,19 @@
    "registry": "b6d20e03107caa9ba35e3ea10766810be994129520c4d01e277dc060f4a85ad6"
   },
   "starts162": {
-   "trial": "fit-pass1",
+   "trial": "fit-pass2",
    "folders": [
     "allk2/old7",
     "v23/data",
     "v23/data11"
    ],
-   "passes": 1,
+   "passes": 2,
    "leftOut": 110
   },
   "advanced": {
-   "source": "8a9f32a47636f8e1103ee0c7b36a323bb8dc7d0176aae59923f8a2a02cf41589",
+   "source": "8e93c210ac1cf693e3243765658056cb25d5527e84b4e479457ef12c6bbf6816",
    "execution": 13
   }
  },
- "sha256": "cd06ae78ea1fcb5577f3a3800bf676c1645aaf9b02f28fea777d73913b83b2e2"
+ "sha256": "998e4f0d616f5e5a03748a8bd86d17eaa060018f0ae244b45d977ff867d57be5"
 }
