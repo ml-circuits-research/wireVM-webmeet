@@ -1,58 +1,57 @@
 # Plan: desenarea în WebMeet
 
-Starea e în [status.md](status.md). Review-ul din [review.md](review.md) vine o dată la trei ore sau când îl cere proprietarul; îl citesc după fiecare review nou. Planul și starea se rescriu cel puțin o dată pe oră cât se lucrează. Ce spune review-ul se măsoară, nu se ia de bun. Scris pe 25 decembrie, 02:05.
+Starea e în [status.md](status.md). Review-ul din [review.md](review.md) vine o dată la trei ore sau când îl cere proprietarul; îl citesc după fiecare review nou. Planul și starea se rescriu cel puțin o dată pe oră cât se lucrează. Ce spune review-ul se măsoară, nu se ia de bun. Scris pe 25 decembrie, 09:10.
 
 ## Hotărârile proprietarului
 
 - **24 decembrie, 04:45.** Cuvintele de domeniu stau în unelte; mașina virtuală lucrează numai cu ce e generic în limbă și cu starea conversației. Regulile și listele nu se înmulțesc.
-- **09:25–12:25.** Se publică un model care face mult mai mult bine și câteva greșeli; pragul e să nu strice: fără ștergeri necerute, fără noduri schimbate la întâmplare. Eșecurile sunt date lipsă (le scrie Opus 5.5) sau capabilități lipsă în unelte. Profilul e doar pentru demo.
-- **14:00–18:35.** Layoutul și drag-ul trebuie să meargă; povești în Replay; serii, layouturi; conectare automată; id-uri; versiuni major.minor.build; desenul din discuție cu comutator, implicit pornit, ales de model.
-- **20:40–21:35.** Profilul să se completeze din nou; bifa Auto-draw; timpul pe replică; layouturi răspândite pe pagină, cu linii cât mai puțin suprapuse; negația cu grijă; cod și date refăcute din git.
-- **23:05.** Replicile fixe de tip „I see” se repetă prea mult: câteva sute de variante și alte procedee.
-- **23:55.** Publicare rar, testare local.
+- **09:25–12:25.** Se publică un model care face mult mai mult bine și câteva greșeli; pragul e să nu strice: fără ștergeri necerute, fără noduri schimbate la întâmplare. Eșecurile sunt date lipsă (le scrie Opus 5.5) sau capabilități lipsă în unelte.
+- **14:00–23:55.** Layout, drag, povești în Replay, serii, conectare automată, id-uri, versiuni major.minor.build, bifa Auto-draw, timpul pe replică, replici variate. Publicare rar, testare local.
 - **25 decembrie, 00:00.** Contradicțiile din date le rezolv eu, cât mai logic, și le notez.
+- **07:30–08:50.**
+  - De acord în principiu cu o operație pe o mulțime de noduri. Proprietarul propune o mulțime de mulțimi cu etichete, iar eticheta să nu fie text. Răspunsul meu: o căutare întoarce un tabel, eticheta e locul rândului, iar o operație primește un rând sau un loc dintr-un rând. Nu construiesc până nu spune că e mulțumit de formă.
+  - „auto-draw” să fie recunoscut de model: aprobat.
+  - Cu bifa oprită pagina tot desena din vorbe: de reparat.
+  - Replicile de desen să fie propoziții întregi.
+  - Timpul să stea lângă răspuns, cu un contor care crește cât durează.
+  - Viteza: 15–28 de secunde pe telefon Android, în Chrome, pentru câteva propoziții.
 
 ## Unde suntem
 
-Pe pagină: **wireVSS 2.2.170** (25 decembrie, 01:59), singura publicare pentru lucrul nopții, verificată întâi local.
+Pe pagină: **wireVSS 2.2.170** (25 decembrie, 01:59). Pregătită local și verificată în browser, nepublicată încă: **2.2.171**, cu aceleași greutăți și cu reparațiile de azi-dimineață.
 
-| Cerut | Ce face 2.2.170 |
+| Găsit la 2.2.170 | În 2.2.171 |
 | --- | --- |
-| Profilul nu se completa | Se completează din nou, iar povestea rămâne desenată: în cele zece povești din Replay, 129 de noduri (127 înainte) și note de profil în 9 povești din 10 (înainte, niciuna). Fila Profile arată 8 din 54 de dimensiuni după o poveste de șase mesaje. |
-| „I see” la fiecare replică | 182 de formulări simple, 40 care lasă loc de continuare și replici care reiau fraza vizitatorului („Ah okay, you need a coffee first.”); fără repetare în aceeași conversație. |
-| Negații | Unealta nu lasă schimbat sau șters un nod pe care mesajul îl exclude. Pe setul ascuns al review-ului: schimbarea exclusă făcută în 6 mesaje din 72, față de 15. |
-| Layout: noduri pe centru, linii suprapuse | Ordinea nodurilor aleasă ca săgețile să se încrucișeze cât mai puțin; cadrul strâns pe desen; tabla mai înaltă pe telefon. |
-| Ștergeri necerute (review 00:30) | Un nod căutat ca să fie aranjat nu mai e șters; lângă o cerere de layout nu se șterge un nod pe care mesajul nu îl numește; o parte aranjată peste alte noduri se mută în loc liber. |
-| „Depozit → Magazie” | Semnul înseamnă săgeată; cele 110 exemple vechi care îl învățau ca redenumire nu mai intră în antrenare. |
+| „Remove every red node.” ștergea primele patru noduri, oricare ar fi culoarea | Căutarea „toate de un fel” ține seama de descriere: doar nodurile roșii |
+| O întrebare despre desen („Is every node a rectangle?”) schimba forma tuturor nodurilor (review 03:45) | Un mesaj care e numai întrebare nu schimbă nimic |
+| Ștergeri în șir pe tot desenul la o cerere de aranjare (review 03:45) | Toate de un fel se șterg doar dacă mesajul are un cuvânt de ștergere |
+| Cu Auto-draw oprit, 10 din 20 de propoziții obișnuite desenau | 0 din 20; cererile directe desenează ca înainte |
+| Timpul stătea lângă întrebare și nimic nu se mișca în timpul lucrului | Timpul sub răspuns; contor care crește |
+| Fiecare pas al modelului recalcula partea de la început | Refolosește calculul pașilor dinainte: rețeaua e de 2,4 ori mai rapidă pe un mesaj lung, cu aceleași apeluri și răspunsuri pe circa 1.700 de mesaje |
 
-De ce au eșuat primele două antrenări ale nopții, deși toate seturile de dezvoltare arătau bine: rândurile de antrenare porneau cu interviul gol, iar pe pagină interviul se adună de la mesaj la mesaj. Acum rândul pornește din starea lăsată de mesajele dinainte, iar poveștile din Replay se rulează înaintea oricărei alte măsurători.
+Unde se duce timpul, măsurat pe mesajul de șase propoziții al proprietarului, pe calculatorul de lucru: citirea sintaxei 0,5–0,75 s, rețeaua 1,09 s (0,44 s cu refolosire), uneltele și mașina virtuală 0,02 s. Modelul are aceeași mărime ca la 2.1.168. Telefonul e de vreo 15 ori mai lent.
 
 ## Ce urmează, în ordine
 
-Nimic nu se publică până nu e un grup de lucruri verificate local sau până nu cere proprietarul.
-
-1. **„Toate nodurile …”, cu sau fără „în afară de X”.** Măsurat la 02:10 cu 2.2.170, șase cereri simple („Make all nodes blue.”) pe desene de mărimi diferite: cu 3–4 noduri sunt schimbate toate în 4–5 cereri din 6; cu 5 noduri, într-o singură cerere din 6 (de obicei patru din cinci); cu 8–10 noduri niciodată mai mult de cinci sau șase. Cauza e de construcție: modelul face câte un apel pentru fiecare nod găsit și se oprește după cinci-șase, cât au cele mai lungi rânduri de antrenare. Formulările cu excepție merg la fel de bine sau de rău ca cele fără. **Propunere, de hotărât cu proprietarul pentru că schimbă ce face o unealtă a modelului (versiune majoră):** o singură operație aplicată pe tot rezultatul unei căutări („toate”), în loc de N apeluri; atunci numărul de noduri nu mai contează. Până atunci: nimic de câștigat din date noi. Separat: formulările neobișnuite din `negation8` (0 din 12), „Make everything red but Kiln.” citit greșit de cititorul de sintaxă (notat în `known-failures.md` din soplang-nlu), bifa Auto-draw spusă pe nume (9 din 18).
-   **Bifa spusă pe nume**, măsurat la 02:10 pe 12 formulări obișnuite: 10 merg („Switch off auto-draw please.”, „Untick Auto-draw.”, „Turn auto-draw on.”), două desenează noduri („Turn auto-draw off.”, „Disable auto draw.”). Cauza probabilă: cuvântul „auto-draw” ajunge la model ca nume ascuns, la fel ca numele unui nod, deci „Turn auto-draw off” arată ca „Turn Kiln off”. Ipoteza de încercat: „auto-draw” intră între cuvintele proprii ale editorului, pe care modelul le vede ca atare; asta cere o versiune de execuție nouă și o antrenare.
-2. **Aranjarea a doar câtorva noduri numite** (review 00:30: 0 din 8): unealta nu mai refuză și nu mai șterge; de văzut dacă modelul alege toate nodurile numite.
-3. **Cartea de parametri** (review 00:30: 56 de liste, 608 intrări; condiția e ca listele să nu se înmulțească): nicio listă nouă; de unit listele care spun același lucru.
-4. **Liste cu linii marcate** desenează noduri în plus (review 00:30: 53 față de 41).
-5. Mărunte: majuscula la primul substantiv al unei fraze reluate; grupuri prin proprietate („the rest”, „odd nodes”); „every morning” desenat ca nod.
-
-## De știut, fără să fie nevoie de răspuns
-
-- În timpul unei povești, fără întrebare deschisă, modelul nu pornește singur interviul: profilul se mișcă fără întrebări după fiecare replică. Cu o întrebare deschisă, fiecare mesaj povestit o închide și pune una nouă, o singură întrebare pe mesaj. Se schimbă într-o linie a generatorului, dacă se dorește altfel.
-- Cele șase seturi vechi de descompunere pierd unul până la trei cazuri din 100 fiecare față de 2.1.169; mesajele cu o schimbare necerută trec de la 129 la 141 din 600. În schimb întrebările de cunoștințe amestecate cu fapte personale trec de la 79 la 124 din 124.
+1. **Public 2.2.171** după ultima reverificare: toate exemplele de antrenare și toate măsurătorile, cu regulile noi.
+2. **Rezultatul afișat parte cu parte**: desenul și replica fiecărei părți a mesajului apar când e gata partea, nu la sfârșit.
+3. **Versiunea următoare a modelului (majoră, 3.0)**, de publicat doar cu acordul proprietarului:
+   - cuvintele bifei („auto-draw”, „autodraw”, „enable”, „disable”, „untick”) vizibile pentru model; azi „Turn auto-draw off.” desenează un nod numit „auto-draw” (6 formulări bune din 12);
+   - replicile de desen ca propoziții („I added “Shipping”.” în loc de „node Shipping.”);
+   - date noi, scrise de Opus 5.5 și trecute prin verificator: 120 de conversații cu bifa spusă pe nume, 60 cu figura de aranjare față de forma nodului („a triangle layout” față de „make every node a triangle”), 60 cu „toate nodurile roșii”.
+4. **Tabelul de mulțimi** (hotărârea de la 07:30), după răspunsul proprietarului. Până atunci „toate nodurile” rămâne câte un apel pe nod, cel mult cinci-șase.
+5. **Viteză, mai departe**: citirea sintaxei devine partea cea mai mare (ține de soplang-nlu; notez acolo măsurătoarea); buclele rețelei scrise în JavaScript mutate în WebAssembly; starea conversației calculată o dată pe mesaj.
+6. Rămase din review: „Give the whole drawing a triangle layout.” pune forma pe noduri (se repară cu datele de la 3); „Spread the nodes out evenly.” trage săgeți necerute prin unealta de conectare; aranjarea a doar câtorva noduri numite; liste cu linii marcate.
 
 ## Ce vreau verificat la următorul review
 
-1. **2.2.170** (`ee5c6c11…`, în locul de review) pe seturile ascunse, cu și fără întrebare deschisă: ștergeri necerute, layoutul câtorva noduri numite, „toate în afară de X”.
-2. Regulile noi de ștergere din `parameters/index.mjs` (`b3c8153`): opresc cazurile? refuză cereri bune?
-3. Rândurile pornesc din starea interviului lăsată de mesajele dinainte (`withInterviewLog`), iar un mesaj rulat în părți primește starea de la începutul mesajului: e în limitele regulii de integritate?
-4. Versiunile 9 și 10 de execuție schimbă doar ce face unealta cu un apel; arhiva 2.1.169 a primit numărul 9 fără antrenare (`advance.py`).
+1. Regulile noi din `b54af50` (`parameters/references.mjs`, `negation.mjs`, `index.mjs`, `request.mjs`): opresc șirurile necerute de pe seturile ascunse? refuză cereri bune?
+2. Cu Auto-draw oprit, uneltele de nod și săgeată desenează doar la cerere (`request.mjs`): e în limitele regulii de integritate? Unealta refuză, nu alege altă operație.
+3. Refolosirea calculelor pe pagină: aceleași apeluri ca fără ea și pe seturile ascunse?
 
 ## Scăpări cunoscute, spuse dinainte
 
+- „Toate nodurile …” schimbă cel mult cinci-șase noduri.
 - Comutatorul Auto-draw nu se salvează cu desenul; undo nu îl schimbă.
-- `sketch` desenează și greșeli de citire (un timp fără prepoziție ca nod) și ia „she” drept subiectul desenat ultimul.
-- Exemplele „Next:” din pagină cer desenul exemplului dinainte.
+- `sketch` desenează și greșeli de citire și ia „she” drept subiectul desenat ultimul.
 - Două antrenări aproape identice diferă cu până la 15 puncte pe un set: orice comparație de date cere aceeași sămânță sau două rulări.

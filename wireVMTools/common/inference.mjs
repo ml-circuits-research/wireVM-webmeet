@@ -3,7 +3,7 @@ import {inputValues} from '../../models/common/encoder.mjs'
 import {begin,parseProgram} from './vm.mjs'
 import {represent,serialize,get,all} from './wires.mjs'
 import {checkAction} from './policy-contract.mjs'
-import {rejection,record,summarize,describeReceipt} from './receipts.mjs'
+import {rejection,record,summarize,failedLines} from './receipts.mjs'
 import {open,modelInputs} from '../profiling/frames.mjs'
 
 export function request(runtime,state,reading,text){
@@ -107,7 +107,7 @@ export function request(runtime,state,reading,text){
             reject(next,reason,'skipped',[])
             const stopped={partial:true,interrupted:reason,repeatedRejection:position}
             if(receipts.every(r=>r.issue)){
-              const response=receipts.map(describeReceipt).join('\n')
+              const response=failedLines(receipts).join('\n')
               return {session:state,...result(),receipts,response,error:response,...stopped}
             }
             return {...commit(),...stopped}
@@ -116,7 +116,7 @@ export function request(runtime,state,reading,text){
         }
       }
       if(independent&&receipts.length&&receipts.every(r=>r.issue))
-        throw Error(receipts.map(describeReceipt).join('\n'))
+        throw Error(failedLines(receipts).join('\n'))
       return commit()
     }catch(err){
       if(independent&&!finishing&&receipts.some(r=>!r.issue)){
@@ -139,7 +139,7 @@ export function request(runtime,state,reading,text){
       const refused={session:state,decisions,error:err.message,response:'',raw,calls,observations}
       if(independent)refused.receipts=receipts
       if(receipts.some(r=>r.resolution)&&receipts.every(r=>r.issue))
-        refused.response=receipts.map(describeReceipt).join('\n')
+        refused.response=failedLines(receipts).join('\n')
       return refused
     }
   }

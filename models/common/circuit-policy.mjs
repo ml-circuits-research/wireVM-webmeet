@@ -50,7 +50,11 @@ export function assembleCircuits(before,steps,links){
   if(changed&&!controls)session={...session,back:[...before.back,[before.scene,before.focus]],forward:[]}
   // The question of the interview is said once, after everything else: a message asks one.
   const asked=committed.findLast(r=>r.interviewQuestion)?.interviewQuestion
-  const text=lines([...steps.map(r=>r.error?r.response||r.error:asked&&r.interviewQuestion?r.presentation.body:r.presentation.text),asked])
+  // A refusal in a tool's own words is said once in a reply, in whichever parts of the message it fell.
+  const refusals=new Set(steps.flatMap(r=>(r.receipts??[]).filter(t=>t.resolution?.decision==='refuse').map(t=>t.issue)))
+  const heard=new Set()
+  const once=part=>String(part??'').split('\n').filter(line=>!refusals.has(line)||!heard.has(line)&&heard.add(line)).join('\n')
+  const text=lines([...steps.map(r=>once(r.error?r.response||r.error:asked&&r.interviewQuestion?r.presentation.body:r.presentation.text)),asked])
   const sources=steps.flatMap((r,i)=>(r.presentation?.sources??[]).map(s=>'Part '+(i+1)+' · '+s))
   const citations=committed.flatMap(r=>r.presentation.citations??[])
   const knowledge=committed.some(r=>r.presentation.knowledge)
