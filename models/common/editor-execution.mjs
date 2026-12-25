@@ -179,4 +179,21 @@ export const executions=Object.freeze({
     unknown:'coded',
     splitter:'cutter-r3.json'
   })
+,
+  14:Object.freeze({
+    host:Object.freeze({...light,layoutOrder:true,variedReplies:true,reshapeArranges:true,fullReplies:true,setTargets:true,saidAnswers:true}),
+    // 13 with the answer to a question about the drawing as sentences: one node read out, the whole drawing read
+    // out, a count; and "an" before a vowel in the sentences about a layout or a shape (said.mjs). The menu and what
+    // the policy is shown are those of 13: an archive of 13 is given this version as it is.
+    extensions:true,
+    // Read before the menu is compiled, as extensions is: the slot target of three edits takes a row.
+    setTargets:true,
+    placeholders:'role',
+    visible:'visible-words-12.json',
+    visibleSha256:'ac736b63c2c5d1443ed1d3e93bb419961fdc622fc23c075f3181a9ad2bf62c1f',
+    words:'structure-words.json',
+    wordsSha256:'6c7a79597545a25c076cab8faa6ca8610091332f8631331da97d1fc2e83644af',
+    unknown:'coded',
+    splitter:'cutter-r3.json'
+  })
 })

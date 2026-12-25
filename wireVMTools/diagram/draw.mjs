@@ -8,7 +8,7 @@ import {layoutParameters} from './parameters/layout.mjs'
 import {selectedScope} from './parameters/scope.mjs'
 import {parameters} from './parameters/index.mjs'
 import {asksFor} from './parameters/request.mjs'
-import {saidEdit,saidSeries,saidLinks,saidSketch,saidRow} from './said.mjs'
+import {saidEdit,saidSeries,saidLinks,saidSketch,saidRow,saidThing,saidDrawing,saidCount} from './said.mjs'
 import {resolveReference,targetParameters} from './parameters/target.mjs'
 import {shortId} from './parameters/references.mjs'
 import {connectParameters} from './parameters/connect.mjs'
@@ -122,7 +122,7 @@ export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same,scope,regist
   }else if(op==='count'){
     check(Object.hasOwn(c.book.category,a.kind),'Unknown kind')
     const list=scene.objects.filter(o=>a.kind==='object'||o.kind===a.kind||a.kind==='box'&&o.kind==='node'&&c.book.primitives[o.shape]==='box')
-    answer(list.length+'.','answer',list.map(o=>o.id))
+    answer(c.saidAnswers?saidCount(list.length):list.length+'.','answer',list.map(o=>o.id))
   }else if(op==='explain'){
     answer(s.last||'No change yet.')
   }else if(op==='discussion'){
@@ -145,7 +145,8 @@ export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same,scope,regist
       return line
     })
     if(op==='inventory')for(const [k,v] of scene.bars)lines.push(k+' = '+v)
-    answer(lines.join(' / ')||'The board is empty.','answer',list.map(o=>o.id))
+    // From version 14 a question about the drawing is answered in sentences.
+    answer(c.saidAnswers?op==='inspect'?saidThing(scene,list[0]):saidDrawing(scene):lines.join(' / ')||'The board is empty.','answer',list.map(o=>o.id))
   }else{
     check(!history,'Use history commands separately.')
     const old=scene
