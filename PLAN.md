@@ -1,6 +1,6 @@
 # Plan: desenarea în WebMeet
 
-Starea e în [status.md](status.md). Review-ul din [review.md](review.md) vine o dată la trei ore sau când îl cere proprietarul; îl citesc după fiecare review nou. Planul și starea se rescriu cel puțin o dată pe oră cât se lucrează. Ce spune review-ul se măsoară, nu se ia de bun. Scris pe 25 decembrie, 09:10.
+Starea e în [status.md](status.md). Review-ul din [review.md](review.md) vine o dată la trei ore sau când îl cere proprietarul; îl citesc după fiecare review nou. Planul și starea se rescriu cel puțin o dată pe oră cât se lucrează. Ce spune review-ul se măsoară, nu se ia de bun. Scris pe 25 decembrie, 08:55.
 
 ## Hotărârile proprietarului
 
@@ -8,7 +8,7 @@ Starea e în [status.md](status.md). Review-ul din [review.md](review.md) vine o
 - **09:25–12:25.** Se publică un model care face mult mai mult bine și câteva greșeli; pragul e să nu strice: fără ștergeri necerute, fără noduri schimbate la întâmplare. Eșecurile sunt date lipsă (le scrie Opus 5.5) sau capabilități lipsă în unelte.
 - **14:00–23:55.** Layout, drag, povești în Replay, serii, conectare automată, id-uri, versiuni major.minor.build, bifa Auto-draw, timpul pe replică, replici variate. Publicare rar, testare local.
 - **25 decembrie, 00:00.** Contradicțiile din date le rezolv eu, cât mai logic, și le notez.
-- **07:30–08:50.**
+- **07:30–08:30.**
   - De acord în principiu cu o operație pe o mulțime de noduri. Proprietarul propune o mulțime de mulțimi cu etichete, iar eticheta să nu fie text. Răspunsul meu: o căutare întoarce un tabel, eticheta e locul rândului, iar o operație primește un rând sau un loc dintr-un rând. Nu construiesc până nu spune că e mulțumit de formă.
   - „auto-draw” să fie recunoscut de model: aprobat.
   - Cu bifa oprită pagina tot desena din vorbe: de reparat.
@@ -18,7 +18,7 @@ Starea e în [status.md](status.md). Review-ul din [review.md](review.md) vine o
 
 ## Unde suntem
 
-Pe pagină: **wireVSS 2.2.170** (25 decembrie, 01:59). Pregătită local și verificată în browser, nepublicată încă: **2.2.171**, cu aceleași greutăți și cu reparațiile de azi-dimineață.
+Pe pagină: **wireVSS 2.2.171** (25 decembrie, 08:40): aceleași greutăți ca 2.2.170, cu reparațiile de azi-dimineață. Verificată întâi local în browser, apoi pe pagina publică.
 
 | Găsit la 2.2.170 | În 2.2.171 |
 | --- | --- |
@@ -33,19 +33,18 @@ Unde se duce timpul, măsurat pe mesajul de șase propoziții al proprietarului,
 
 ## Ce urmează, în ordine
 
-1. **Public 2.2.171** după ultima reverificare: toate exemplele de antrenare și toate măsurătorile, cu regulile noi.
-2. **Rezultatul afișat parte cu parte**: desenul și replica fiecărei părți a mesajului apar când e gata partea, nu la sfârșit.
-3. **Versiunea următoare a modelului (majoră, 3.0)**, de publicat doar cu acordul proprietarului:
+1. **Rezultatul afișat parte cu parte**: desenul și replica fiecărei părți a mesajului apar când e gata partea, nu la sfârșit.
+2. **Versiunea următoare a modelului (majoră, 3.0)**, de publicat doar cu acordul proprietarului:
    - cuvintele bifei („auto-draw”, „autodraw”, „enable”, „disable”, „untick”) vizibile pentru model; azi „Turn auto-draw off.” desenează un nod numit „auto-draw” (6 formulări bune din 12);
    - replicile de desen ca propoziții („I added “Shipping”.” în loc de „node Shipping.”);
    - date noi, scrise de Opus 5.5 și trecute prin verificator: 120 de conversații cu bifa spusă pe nume, 60 cu figura de aranjare față de forma nodului („a triangle layout” față de „make every node a triangle”), 60 cu „toate nodurile roșii”.
-4. **Tabelul de mulțimi** (hotărârea de la 07:30), după răspunsul proprietarului. Până atunci „toate nodurile” rămâne câte un apel pe nod, cel mult cinci-șase.
-5. **Viteză, mai departe**: citirea sintaxei devine partea cea mai mare (ține de soplang-nlu; notez acolo măsurătoarea); buclele rețelei scrise în JavaScript mutate în WebAssembly; starea conversației calculată o dată pe mesaj.
-6. Rămase din review: „Give the whole drawing a triangle layout.” pune forma pe noduri (se repară cu datele de la 3); „Spread the nodes out evenly.” trage săgeți necerute prin unealta de conectare; aranjarea a doar câtorva noduri numite; liste cu linii marcate.
+3. **Tabelul de mulțimi** (hotărârea de la 07:30), după răspunsul proprietarului. Până atunci „toate nodurile” rămâne câte un apel pe nod, cel mult cinci-șase.
+4. **Viteză, mai departe**: citirea sintaxei devine partea cea mai mare (ține de soplang-nlu; notez acolo măsurătoarea); buclele rețelei scrise în JavaScript mutate în WebAssembly; starea conversației calculată o dată pe mesaj.
+5. Rămase din review: „Give the whole drawing a triangle layout.” pune forma pe noduri (se repară cu datele de la 2); „Spread the nodes out evenly.” trage săgeți necerute prin unealta de conectare; aranjarea a doar câtorva noduri numite; liste cu linii marcate.
 
 ## Ce vreau verificat la următorul review
 
-1. Regulile noi din `b54af50` (`parameters/references.mjs`, `negation.mjs`, `index.mjs`, `request.mjs`): opresc șirurile necerute de pe seturile ascunse? refuză cereri bune?
+1. Regulile noi din 2.2.171 (`parameters/references.mjs`, `negation.mjs`, `index.mjs`, `request.mjs`, până la `8beef4f`): opresc șirurile necerute de pe seturile ascunse? refuză cereri bune?
 2. Cu Auto-draw oprit, uneltele de nod și săgeată desenează doar la cerere (`request.mjs`): e în limitele regulii de integritate? Unealta refuză, nu alege altă operație.
 3. Refolosirea calculelor pe pagină: aceleași apeluri ca fără ea și pe seturile ascunse?
 

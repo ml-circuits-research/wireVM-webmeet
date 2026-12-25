@@ -1,21 +1,19 @@
-# Status · 25 December 2026, 09:20
+# Status · 25 December 2026, 08:55
 
 Rewritten each time. Next steps, the owner's decisions and questions: [PLAN.md](PLAN.md). The other session's answer: [review.md](review.md).
 
-**Current release: wireVSS 2.2.170**, on the page since 25 December, 01:59 (nlu-demo `6b0471e1`, tag `webmeet-2.2.170`, build `67c3d44e930247cc`, tools of `b3c8153`). Versions are major.minor.build, the build number a counter that goes on from 162.
-
-**Staged and checked locally, not published yet: 2.2.171**, build `6669a2e470049ec1`: the same archive with the tools of this morning, the time of a reply under the reply with a running counter, and the policy run with the cache of its earlier steps.
+**Current release: wireVSS 2.2.171**, on the page since 25 December, 08:40 (nlu-demo `12f51e3e`, tag `webmeet-2.2.171`, build `11210d17b0fb3b66`, tools of `8beef4f`). Versions are major.minor.build, the build number a counter that goes on from 162. A repair build: the archive of 2.2.170 with the tools of this morning, the time of a reply under the reply with a running counter, and the policy run with the cache of its earlier steps. The public page answered a conversation of nine messages at 08:50, no page error.
 
 **The archive on the page and in the review slot:** `models/review/candidate.zip` = `ee5c6c1137fe3ef9…`, version 10 of execution, 75 operations, 4,976,647 bytes (the archive of 2.1.168 has 4,976,778). The archive of 2.1.168 (`21dbbe3e…`) with three more passes at step 0.00006 (`starts162-whole-without`, without=n, seed 731) on the earlier rows (`runs/allk2/old7`, 110 rows left out) and on batch `starts162` built for version 10 (`runs/v15/data`, 117,070 rows). 286,350 rows trained.
 
-## Found on 2.2.170 this morning, and repaired in the tools (`b54af50` and after)
+## Found on 2.2.170 this morning, and repaired in 2.2.171
 
 | Found | By | Now |
 | --- | --- | --- |
 | "Remove every red node." deleted the first four nodes of a drawing, three of them grey: the lookup of all of a kind gave every node | a probe of mine | the lookup gives the nodes that the description fits (colour, shape, size); a description that fits nothing finds nothing |
 | A question about the drawing set a shape on every node: 15 nodes changed by 30 questions on drawings of 5, 7 and 10 nodes | review of 03:45 | a message that is nothing but a question about how things are changes nothing: 0 nodes changed |
 | Runs of deletions over every node after a request for a layout: 9 nodes in two hidden turns | review of 03:45 | all of a kind is deleted only where the message holds a word of removing |
-| With the Auto-draw box unticked, 10 of 20 plain statements still drew ("Orders go to Shipping."), through the node and arrow tools | the owner, on the page | 0 of 20; the four clear requests of six that drew before draw as before |
+| With the Auto-draw box unticked, 10 of 20 plain statements still drew ("Orders go to Shipping."), through the node and arrow tools | the owner, on the page | 0 of 20; the four clear requests of six that drew before draw as before; the owner's message of six sentences draws nothing |
 | The time of a reply stood beside the question; nothing moved while a reply was made | the owner | under the reply; a counter runs where the reply will stand |
 | 28 seconds for six sentences on an Android phone | the owner | see below |
 
@@ -23,13 +21,15 @@ Checked for the tool changes: the 117,070 taught rows of `runs/v15/data` replay 
 
 ## Where the time goes
 
-The owner's message of six sentences (452 characters), on the working machine, loader path: reading the syntax 0.5 to 0.75 s; the network 1.09 s; tools and virtual machine 0.02 s. The message is cut in three parts of three steps each, and every step walked its part from the start: 1,432 positions. With the cache of the earlier steps the network takes 0.44 s, and every call and reply of the stories, the six sets, the appended and the negated measures is the same (12 result files, about 1,700 messages). By profile, without the cache: 37% of the time in the attention written in plain JavaScript, 25% in the WebAssembly kernels, 19% in vector arithmetic in JavaScript, under 5% outside the network. On the staged page in headless Chromium that message takes 0.9 s for 1.3 s (drawing on) and 1.3 s for 1.8 s (drawing off). A short order takes 0.04 s to read and 0.04 s to answer.
+The owner's message of six sentences (452 characters), on the working machine, loader path: reading the syntax 0.5 to 0.75 s; the network 1.09 s; tools and virtual machine 0.02 s. The message is cut in three parts of three steps each, and every step walked its part from the start: 1,432 positions. With the cache of the earlier steps the network takes 0.44 s, and every call and reply of the stories, the six sets, the appended and the negated measures is the same (12 result files, about 1,700 messages). By profile, without the cache: 37% of the time in the attention written in plain JavaScript, 25% in the WebAssembly kernels, 19% in vector arithmetic in JavaScript, under 5% outside the network. On the staged page in headless Chromium that message takes 0.85 s for 1.3 s (drawing on) and 0.8 to 0.95 s for 1.7 to 1.85 s (drawing off). A short order takes 0.04 s to read and 0.04 s to answer.
 
 ## Measured
 
-Development material, loader path. Score = steps succeeded minus steps wrong, of 100. The numbers of 2.2.170 are the same with the tools of this morning.
+Development material, loader path. Score = steps succeeded minus steps wrong, of 100. 2.2.171 is the archive of 2.2.170: its numbers are the same with the tools of this morning, in every call and drawing.
 
-| | 2.1.169 | 2.2.170, on the page |
+On the staged page of 2.2.171 in headless Chromium: the ten replay stories reach 129 nodes and 122 arrows, a profile score in 9 stories of 10, no message refused, no rename, deletion or clearing; with the box unticked, of 104 story messages only the order "Turn Biscuit into a diamond." draws; the counter and the time under the reply; a finger drag; no page error.
+
+| | 2.1.169 | 2.2.170 and 2.2.171 |
 | --- | ---: | ---: |
 | the ten replay stories: nodes · arrows at the end | 127 · 118 | 125 · 123 |
 | the same: messages with a profile call, of 110 · scores · refused · rename, deletion or clearing | 0 · 0 · 2 · 0 | 20 · 29 · 0 · 0 |
@@ -52,4 +52,4 @@ Filters that refuse: a deletion the request contradicts, an arrow already there 
 
 ## Still wrong
 
-"All nodes" changes five or six nodes at most; the box by its name in half of the wordings; a layout figure taken for a node shape; unasked arrows from the connect tool; a group by a property ("the rest", "odd nodes"); a time said without a preposition becomes a node; "she" is taken for the subject drawn last; lists with bullet lines draw extra nodes; a reply to an edit is a call's name and not a sentence ("node Shipping.").
+"All nodes" changes five or six nodes at most; the box by its name in half of the wordings; a layout figure taken for a node shape; unasked arrows from the connect tool; a group by a property ("the rest", "odd nodes"); a time said without a preposition becomes a node; "she" is taken for the subject drawn last; lists with bullet lines draw extra nodes; a reply to an edit is a call's name and not a sentence ("node Shipping."); the Knowledge tool takes a told sentence for a personal fact ("Watching him set type by hand taught me patience." gave "Your name is patience."); an error of a profile call reaches the reply as it is ("Missing argument for question").
