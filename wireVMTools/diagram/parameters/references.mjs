@@ -1,6 +1,6 @@
 // A lookup may recover a fuller subject. Only an actual lookup creates a match.
 // In particular a failed lookup here never turns into an edit.
-import {outOfReach,askedAbout} from './negation.mjs'
+import {outOfReach} from './negation.mjs'
 import defaults from '../lookup-book.mjs'
 import references from '../reference-book.mjs'
 import {lookupObjects,describedObjects} from '../lookup.mjs'
@@ -75,14 +75,8 @@ export function findParameters(c,scene,query,focus,context){
     notes.push(trace)
     if(result.status==='found'&&result.objects.length===1)
       context.references.push({id:result.objects[0],query:value})
-    // What a question asks about is looked up and not changed: see the guard in index.mjs. Looked up again by
-    // words outside the question, it is in reach.
     // Looked up again in another way, a node is no longer one of all of a kind: see below.
     for(const id of result.objects)context.allOfKind?.delete(id)
-    if(c.parameterRules?.negation){
-      const asked=askedAbout(context,chosen?.span??hits)
-      context.asked=new Set([...(context.asked??[])].filter(id=>asked||!result.objects.includes(id)).concat(asked?result.objects:[]))
-    }
     return result
   }
   // All of a kind: "all nodes", "every node", "everything", "all the arrows". The lookup gives every one of them,

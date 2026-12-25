@@ -28,13 +28,7 @@ function guard(c,scene,op,a,context){
   if(ids.length){
     const barred=outOfReach(context,scene)
     for(const id of ids){
-      // What a message of questions asks about, by its name or by the description that looked it up: "Is every
-      // node a rectangle?". An arrow is drawn all the same: "where is Parser => Cache?".
-      const entry=barred.get(id)??(context.asked?.has(id)?{how:'asked',span:[]}:undefined)
-      if(entry?.how==='asked'){
-        if(op==='arrow')continue
-        throw leftAlone(scene.objects.find(o=>o.id===id)?.label??id,entry,a)
-      }
+      const entry=barred.get(id)
       if(!entry||naming&&entry.how!=='kept'||entry.how==='end'&&op!=='arrow')continue
       const removal=op==='delete'||op==='remove'
       if(entry.how==='negated'&&!removal&&pointsBack(context,(c.lookupBook??lookupBook).focus))continue

@@ -1,8 +1,7 @@
-// All of a kind: the lookup gives those that the description fits; what a question asks about is not changed; all
-// of a kind is deleted only where the message holds a word of removing.
+// All of a kind: the lookup gives those that the description fits; all of a kind is deleted only where the message
+// holds a word of removing; a shape in the plural is that shape.
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {outOfReach} from '../../wireVMTools/diagram/parameters/negation.mjs'
 import {findParameters} from '../../wireVMTools/diagram/parameters/references.mjs'
 import {requestScope,parameters} from '../../wireVMTools/diagram/parameters/index.mjs'
 import {initial} from '../../wireVMTools/diagram/scene.mjs'
@@ -30,8 +29,6 @@ const paint=()=>reading([w('x0','clause',['form','imperative'],['verb','Make'],[
 const circles=()=>reading([w('x0','clause',['form','imperative'],['verb','Make'],['complement','→x1']),w('x1','nominal',['dependent','all'],['dependent','red'],['dependent','nodes'],['head','circles'])])
 // "Colour every node blue."
 const every=()=>reading([w('x0','clause',['form','imperative'],['verb','Colour'],['modifier','blue'],['complement','→x1']),w('x1','nominal',['dependent','every'],['head','node'])])
-// "Is every node a circle?"
-const asked=()=>reading([w('x0','clause',['form','interrogative'],['verb','Is'],['subject','→x1'],['complement','→x2']),w('x1','nominal',['dependent','every'],['head','node']),w('x2','nominal',['dependent','a'],['head','circle'])])
 // "Tidy all the nodes."
 const tidy=()=>reading([w('x0','clause',['form','imperative'],['verb','Tidy'],['complement','→x1']),w('x1','nominal',['dependent','all'],['dependent','the'],['head','nodes'])])
 
@@ -51,41 +48,6 @@ test('a description that fits nothing finds nothing, and not all of the kind',()
   const [result]=find(blue,'every blue node')
   assert.equal(result.status,'missing')
   assert.deepEqual(result.objects,[])
-})
-test('what a question about how things are asks about is not changed',()=>{
-  const reach=text=>Object.fromEntries([...outOfReach(requestScope(text),scene)].map(([k,v])=>[labels([k])[0],v.how]))
-  // "Is Parser red?"
-  const one=()=>reading([w('x0','clause',['form','interrogative'],['verb','Is'],['modifier','red'],['subject','→x1']),w('x1','nominal',['head','Parser'])])
-  assert.deepEqual(reach(one()),{Parser:'asked'})
-  assert.throws(()=>parameters(c,scene,'set',{target:id('Parser'),property:'colour',value:'red'},requestScope(one())),/asks about “Parser”, so I changed nothing/)
-  // "Are Parser and Cache big?": both are asked about. An arrow is drawn all the same: "where is Parser => Cache?".
-  const pair=()=>reading([w('x0','clause',['form','interrogative'],['auxiliary','Are'],['verb','big'],['subject','→x3']),w('x1','nominal',['head','Parser']),w('x2','nominal',['head','Cache']),
-    w('x3','coordination',['conjunction','and'],['conjunct','→x1'],['conjunct','→x2'])])
-  assert.deepEqual(reach(pair()),{Parser:'asked',Cache:'asked'})
-  assert.throws(()=>parameters(c,scene,'scale',{target:id('Cache'),direction:'grow'},requestScope(pair())),/asks about “Cache”/)
-  assert.doesNotThrow(()=>parameters({...c,parameterRules:{negation:true}},scene,'arrow',{from:id('Parser'),to:id('Cache')},requestScope(pair())))
-  // "Can you make Parser red?" and "Could Parser be red?" ask for the change.
-  const can=reading([w('x0','clause',['form','interrogative'],['auxiliary','Can'],['verb','make'],['modifier','red'],['subject','→x1'],['complement','→x2']),w('x1','nominal',['head','you']),w('x2','nominal',['head','Parser'])])
-  const could=reading([w('x0','clause',['form','interrogative'],['auxiliary','Could'],['verb','be'],['modifier','red'],['subject','→x1']),w('x1','nominal',['head','Parser'])])
-  assert.deepEqual(reach(can),{})
-  assert.deepEqual(reach(could),{})
-  // "Why is Parser red? Make it blue.": the message says what to do after the question.
-  const why=reading([w('w1','clause',['form','interrogative'],['modifier','Why'],['verb','is'],['modifier','red'],['subject','→w2']),w('w2','nominal',['head','Parser']),
-    w('w3','clause',['form','imperative'],['verb','Make'],['modifier','blue'],['complement','→w4']),w('w4','nominal',['head','it'])])
-  assert.deepEqual(reach(why),{})
-  assert.equal(parameters(c,scene,'set',{target:id('Parser'),property:'colour',value:'blue'},requestScope(why)).target,id('Parser'))
-  // "Is Parser red? Make Parser blue.": named again outside the question.
-  const twice=reading([w('x0','clause',['form','interrogative'],['verb','Is'],['modifier','red'],['subject','→x1']),w('x1','nominal',['head','Parser'])],
-    [w('y0','clause',['form','imperative'],['verb','Make'],['modifier','blue'],['complement','→y1']),w('y1','nominal',['head','Parser'])])
-  assert.deepEqual(reach(twice),{})
-})
-test('what a description in a question looked up is not changed either',()=>{
-  const [result,context]=find(asked(),'every node')
-  assert.equal(result.objects.length,5)
-  assert.throws(()=>parameters(c,scene,'set',{target:id('Cache'),property:'shape',value:'circle'},context),/asks about “Cache”, so I changed nothing/)
-  // A request about every node is carried out.
-  const [,plain]=find(every(),'every node')
-  assert.equal(parameters(c,scene,'set',{target:id('Cache'),property:'colour',value:'blue'},plain).target,id('Cache'))
 })
 test('all of a kind is deleted only where the message holds a word of removing',()=>{
   const [,arranged]=find(tidy(),'all the nodes')
