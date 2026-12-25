@@ -47,6 +47,10 @@ def collect():
         for f in sorted((ROOT/folder).rglob('*')):
             name=f.relative_to(ROOT).as_posix()
             if 'assets' in f.parts or 'archive' in f.parts:continue
+            # The word library of soplang-nlu, copied by tools/words.mjs and checked against its source by the audit:
+            # words of English grammar by class, number words, irregular forms. Its home and its rule, only words
+            # of grammar, are in soplang-nlu/lib/words; it is not tool code and is not listed word by word here.
+            if name.startswith('wireVMTools/common/words/'):continue
             if f.suffix=='.py':
                 for line,terms in python_literals(f.read_text()):
                     yield name,line,terms
