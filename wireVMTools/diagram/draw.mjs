@@ -275,10 +275,13 @@ export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same,scope,regist
         // keeps is left and said; the others are changed. Where a rule keeps every one, the call is refused by it.
         check(c.setTargets&&['set','scale','delete'].includes(op)&&a.target.length>1,'A row of nodes is no target here')
         const done=[],kept=[]
+        // The wording is read once, for the first node: what it gives, "circles" read as circle, holds for the rest.
+        let read
         for(const target of a.target){
           try{
-            const each=parameters(c,scene,op,{...a,target},scope)
+            const each=parameters(c,scene,op,{...a,...read,target},scope)
             ;[scene]=edit(c,scene,op,each,false)
+            if(op==='set')read={property:each.property,value:each.value}
             done.push(target)
           }catch(error){
             if(!kept.length&&!done.length&&target===a.target.at(-1))throw error
