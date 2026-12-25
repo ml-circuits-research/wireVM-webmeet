@@ -105,15 +105,18 @@ export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same,scope,regist
     if(c.setTargets&&matches.length>1&&result.basis.every(reason=>reason==='all of a kind'))
       add('selection',ref('source',by),...matches.map(k=>ref('member',k)))
   }else if(op==='ask'||op==='ask-link'){
-    pending=[a.problem,a.anchor||'',matches]
+    // An open question holds nodes. Where the lookup met arrows ("Remove the arrow." with three of them), the
+    // question is asked all the same and its row leaves them out: with them the row was refused as malformed.
+    const nodes=matches.filter(k=>item(k).kind==='node')
+    pending=[a.problem,a.anchor||'',nodes]
     put(question(id(),pending))
     // Nothing to choose from: say what was not done and leave no question open.
     if(a.problem==='target'&&matches.missed){
       pending=null
       answer('I can’t find “'+matches.missed+'” on the drawing, so I left that unchanged.','unchanged')
     }else{
-      const custom=(a.problem==='which'&&matches.length>1)||(a.anchor&&matches.length>1)
-      answer(custom?'Which one, '+matches.map(k=>item(k).label).join(' or ')+'?':c.book.issue[a.problem],'question')
+      const custom=(a.problem==='which'&&nodes.length>1)||(a.anchor&&nodes.length>1)
+      answer(custom?'Which one, '+nodes.map(k=>item(k).label).join(' or ')+'?':c.book.issue[a.problem],'question')
     }
   }else if(op==='select'){
     focus=a.target

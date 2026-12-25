@@ -7,6 +7,11 @@ import {untouchedNodes} from '../../wireVMTools/diagram/untouched.mjs'
 
 const lines=items=>items.filter(Boolean).join('\n')
 const lookup=(mapping,value)=>mapping.get(value)??value
+// Where nothing was done, the visitor reads a sentence and not the decoder's own words ("Missing argument for
+// question" reached a reply of a replay story on 25 December, "Unfinished program" one of 26 December).
+const lost='I could not work out what to do with that.'
+// A message of one part: the same sentence, with the decoder's words kept as the cause.
+const plain=r=>r.error&&r.silent&&!r.response?{...r,error:lost,cause:r.error}:r
 
 // Reindex only the display trace. The executor, transcript and per-circuit
 // log all retain the real local IDs and arguments, including failed calls.
@@ -56,9 +61,6 @@ export function assembleCircuits(before,steps,links){
   const once=part=>String(part??'').split('\n').filter(line=>!refusals.has(line)||!heard.has(line)&&heard.add(line)).join('\n')
   // A part where the decoder could not complete a decision says nothing beside parts that did something.
   const mute=r=>r.silent&&committed.length>0
-  // Where no part did anything, the visitor reads a sentence and not the decoder's own words ("Missing argument for
-  // question" reached a reply of a replay story on 25 December).
-  const lost='I could not work out what to do with that.'
   const text=lines([...steps.map(r=>once(r.error?mute(r)?'':r.response||(r.silent?lost:r.error):asked&&r.interviewQuestion?r.presentation.body:r.presentation.text)),asked])
   const sources=steps.flatMap((r,i)=>(r.presentation?.sources??[]).map(s=>'Part '+(i+1)+' · '+s))
   const citations=committed.flatMap(r=>r.presentation.citations??[])
@@ -98,14 +100,22 @@ function withUntouched(runtime,state,reading,result){
     ...(result.presentation?{presentation:{...result.presentation,text:lines([result.presentation.text,note])}}:{})}
 }
 
+// A message whose only effect is an observation in the profile had an empty reply.
+export function withNoted(result){
+  if(result.error||result.cancelled||(result.presentation?.text??result.response))return result
+  if(!result.calls?.some((c,i)=>c.type==='tool.profile-infer'&&!result.receipts?.[i]?.issue))return result
+  const text='I noted that for your profile.'
+  return {...result,response:text,...(result.presentation?{presentation:{...result.presentation,text}}:{})}
+}
+
 export function installCircuits(model,project=syntaxCircuits,{link=false}={}){
   if(model.circuitPolicy)throw Error('Circuits already installed')
   const run=model.run.bind(model)
   model.circuitPolicy=true
-  model.run=async(runtime,state,reading)=>withUntouched(runtime,state,reading,await parted(runtime,state,reading))
+  model.run=async(runtime,state,reading)=>withNoted(withUntouched(runtime,state,reading,await parted(runtime,state,reading)))
   async function parted(runtime,state,reading){
     const {parts,original}=project(reading)
-    if(parts.length<=1)return run(runtime,state,reading)
+    if(parts.length<=1)return plain(await run(runtime,state,reading))
     const steps=[]
     let current=state,preceding
     for(const part of parts){
