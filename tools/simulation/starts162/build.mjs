@@ -20,6 +20,7 @@ import registerBook from '../../../wireVMTools/diagram/register-book.mjs'
 import lookupBook from '../../../wireVMTools/diagram/lookup-book.mjs'
 import referenceBook from '../../../wireVMTools/diagram/reference-book.mjs'
 import parameterBook from '../../../wireVMTools/diagram/parameters/book.mjs'
+import {formOf} from '../../../wireVMTools/diagram/parameters/scope.mjs'
 import {positions,need,Skip} from './place.mjs'
 import {policyConfig} from '../../../models/profiling/interview/policy-config.mjs'
 import {withInitialQuestion,withInterviewLog} from '../connections86/context.mjs'
@@ -71,6 +72,8 @@ if(run.extensions&&answered.length){
     piece.do=[['answer',labels],...piece.do]
   }
 }
+// Particles that say a thing goes where no verb does: "Out with Kiln.", "Kiln: away."
+const leaving=['out','away','off']
 const counts={}
 const tally=k=>{counts[k]=(counts[k]??0)+1}
 const low=s=>s.toLowerCase()
@@ -210,6 +213,16 @@ async function act(state,input,ops,row,mode){
   const asked=new Set(ops.filter(o=>o[0]==='colour'||o[0]==='shape').map(o=>' '+low(o[2])+' '))
   const text=' '+(sourceOrder??[]).map(p=>low(String(p.value??''))).join(' ')+' '
   const points=expressions.some(e=>!asked.has(e)&&text.includes(e))
+  // A deletion is taught only where the message itself says it. "Mentor as well.", "ditto Load Balancer", "Then the
+  // node itself." carry over the operation of the message before, which the policy is not shown. Of such messages
+  // only the deletions passed this builder, since a colour or a shape has no word in them to point at, and the
+  // fits learned to delete at "X as well": 10 to 14 of 160 development cases of two messages lost a node that way
+  // (25 December). The message says it where a clause has a verb, or a word of removing or of leaving stands in it.
+  if(ops.some(o=>o[0]==='delete')){
+    const verb=tx.inputWires.some(w=>w.type==='syntax.clause'&&get(w,'verb'))
+    const says=text.split(' ').some(k=>formOf(parameterBook.removeWord,k)||leaving.includes(k))
+    need(verb||says,'deletion carried over from an earlier message')
+  }
   // New nodes come first, as in the rest of the training set, unless a name changes hands here.
   if(!later.size)ops=[...ops.filter(o=>o[0]==='node'),...ops.filter(o=>o[0]!=='node')]
   let serial=state.scene.serial
