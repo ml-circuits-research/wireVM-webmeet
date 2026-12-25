@@ -93,12 +93,8 @@ export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same,scope,regist
       resolveReference(c,scene,a.query,focus,scope,{type:'tool.draw-find',args,mem,evidence})
     // The name that was looked for in vain stays with the empty result.
     matches=c.statesMisses&&result.status==='missing'?Object.assign([],{missed:a.query}):result.objects
-    // What this part of the message has looked up, for the rule on a deletion after a layout (parameters/index.mjs).
-    // Looked up again after the layout, a node is looked up for something else.
-    if(scope){
-      scope.lookups=[...(scope.lookups??[]),...matches]
-      for(const k of matches)scope.arrangedLookups?.delete(k)
-    }
+    // What this part of the message has looked up, for the rule on a deletion beside a layout (parameters/index.mjs).
+    if(scope)scope.lookups=[...(scope.lookups??[]),...matches]
     response=[...matches].map(k=>item(k).label||item(k).kind+' '+k).join(', ')||'No match.'
     add('outcome',ref('by',by),ref('revision',revision),atom('status',result.status),
         ...matches.map(k=>ref('object',k)),...result.basis.map(reason=>str('basis',reason)),
