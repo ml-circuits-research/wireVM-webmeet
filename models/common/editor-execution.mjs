@@ -54,6 +54,11 @@ export function editorExecution(parameters=editorParameters){
 //  11  under test: version 10 where the reply to an edit is a sentence about what changed, "I added “Shipping”.",
 //      "I drew an arrow from “Kiln” to “Glaze”.", in place of the name of the operation, "node Shipping."
 //      (wireVMTools/diagram/said.mjs). Owner, 25 December: the replies of a drawing read badly.
+//  12  under test: version 11 where the policy is shown the name of the box Auto-draw and the words that switch
+//      it, "auto-draw", "autodraw", "enable", "disable", "untick", 44 words more (visible-words-12.json; the lists
+//      discussionOff and discussionWord of the parameter book). Owner, 25 December. Before it the name of the box
+//      reached the policy as the content of a name, as a node's would, and "Turn auto-draw off." drew a node
+//      called auto-draw: 6 of 12 common wordings switched the box. An archive needs a fit for this version.
 // visible: the words of the books of the editor that a version by role shows the policy, as a file pinned by its
 // hash. The books go on growing with the tools; a fitted model keeps the words it was fitted with.
 const light=Object.freeze({...editorExecution(),statesMisses:true,statesUntouched:true,reuseNodes:true,reuseArrows:true,
@@ -140,6 +145,17 @@ export const executions=Object.freeze({
     placeholders:'role',
     visible:'visible-words.json',
     visibleSha256:'6777abb458432f2302c9f4668f5d939921b64f25828279449d45f00e20e2f5e2',
+    words:'structure-words.json',
+    wordsSha256:'6c7a79597545a25c076cab8faa6ca8610091332f8631331da97d1fc2e83644af',
+    unknown:'coded',
+    splitter:'cutter-r3.json'
+  }),
+  12:Object.freeze({
+    host:Object.freeze({...light,layoutOrder:true,variedReplies:true,reshapeArranges:true,fullReplies:true}),
+    extensions:true,
+    placeholders:'role',
+    visible:'visible-words-12.json',
+    visibleSha256:'ac736b63c2c5d1443ed1d3e93bb419961fdc622fc23c075f3181a9ad2bf62c1f',
     words:'structure-words.json',
     wordsSha256:'6c7a79597545a25c076cab8faa6ca8610091332f8631331da97d1fc2e83644af',
     unknown:'coded',
