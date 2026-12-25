@@ -149,6 +149,11 @@ for k in range(1, passes+1):
         while m < len(js):
             longest = int(sets[i].lens[js[min(m+23, len(js)-1)]])
             size = max(2, min(24, int(24*(700/max(700, longest))**2)))
+            # A row is one snapshot of its sequence for each of its decisions, so the decisions count as well: the
+            # fit of 25 December, 15:50, ran out of memory on rows of up to 1,118 with 12 to 15 decisions each,
+            # nine of them in a step. At most 160 snapshots of 700 positions, fewer with the square of the length.
+            budget = 160*(700/max(700, longest))**2
+            while size > 1 and sets[i].actions[js[m:m+size]].sum() > budget: size -= 1
             plan.append((i, js[m:m+size])); m += size
     rng.shuffle(plan)
     if smoke: plan = plan[:30]
