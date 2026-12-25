@@ -135,7 +135,7 @@ opt = torch.optim.AdamW([p for p in model.parameters() if p.requires_grad], lr=r
 by = defaultdict(list)
 for i, j in train: by[i].append(j)
 print(dict(packs=len(packs), trained=len(train), otherNames=len(renamed), unseen=len(unseen), passes=passes, rate=rate, wordings=share, parent=f.digest(parent)), flush=True)
-start, n = time.monotonic(), 0
+start, n, halved = time.monotonic(), 0, 0
 report = lambda k: print(dict(passes=k, step=n, seconds=round(time.monotonic()-start), trained=right(model, check),
                               otherNames=right(model, renamed), unseen=right(model, unseen)), flush=True)
 report(0)
@@ -156,18 +156,32 @@ for k in range(1, passes+1):
             while size > 1 and sets[i].actions[js[m:m+size]].sum() > budget: size -= 1
             plan.append((i, js[m:m+size])); m += size
     rng.shuffle(plan)
-    if smoke: plan = plan[:30]
+    # A trial takes the fifteen dearest steps first: what does not fit in memory shows in a minute and not in an hour.
+    cost = lambda step: int(sets[step[0]].actions[step[1]].sum())*int(sets[step[0]].lens[step[1]].max())
+    if smoke: plan = sorted(plan, key=cost, reverse=True)[:15]+plan[:15]
     total = passes*len(plan)
     for i, js in plan:
-        a, b = batch(i, js)
         # A short rise, then a slow fall to a tenth over the whole fit.
         for g in opt.param_groups: g['lr'] = rate*min(1, (n+1)/200)*(1-.9*n/total)
-        opt.zero_grad(set_to_none=True)
-        with torch.autocast('cuda', dtype=torch.bfloat16): value = f.loss(model, b, torch.ones(len(a), device='cuda'))
-        assert torch.isfinite(value)
-        value.backward(); torch.nn.utils.clip_grad_norm_(model.parameters(), 1., error_if_nonfinite=True); opt.step(); n += 1
+        # A step that does not fit in memory is done again in halves, each weighed by its share of the decisions, so
+        # the step stays the same (25 December, 22:24: rows of up to 1,198 positions with marks on keys).
+        pieces, whole_step = [js], int(sets[i].actions[js].sum())
+        while True:
+            opt.zero_grad(set_to_none=True)
+            try:
+                for piece in pieces:
+                    a, b = batch(i, piece)
+                    with torch.autocast('cuda', dtype=torch.bfloat16): value = f.loss(model, b, torch.ones(len(a), device='cuda'))
+                    assert torch.isfinite(value)
+                    (value*(len(a)/whole_step)).backward()
+                break
+            except torch.OutOfMemoryError:
+                value = b = None; torch.cuda.empty_cache(); halved += 1
+                if max(map(len, pieces)) == 1: raise
+                pieces = [h for piece in pieces for h in ((piece[:len(piece)//2], piece[len(piece)//2:]) if len(piece) > 1 else (piece,))]
+        torch.nn.utils.clip_grad_norm_(model.parameters(), 1., error_if_nonfinite=True); opt.step(); n += 1
         if n % 2000 == 0: print(dict(step=n, of=total, seconds=round(time.monotonic()-start)), flush=True)
-    report(k)
+    report(k); print(dict(halved=halved, peakGiB=round(torch.cuda.max_memory_allocated()/2**30, 1)), flush=True)
     if smoke:
         found = []; print('trained rows still wrong, of 200:', 200-right(model, pick(train, 200, 165), found)[0], found[:1], flush=True); break
     dest = out.with_name(f'{out.name}-pass{k}.zip')
