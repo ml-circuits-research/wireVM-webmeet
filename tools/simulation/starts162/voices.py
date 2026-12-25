@@ -54,7 +54,7 @@ for path in sorted(glob.glob(str(batch/'briefs/*.prompt'))):
     text = Path(path).read_text()
     at = text.rfind('This file holds')
     if at < 0: continue
-    end = min(e for e in (text.find('\n\nThe voices.', at), text.find('\n\nOutput:', at), len(text)) if e > 0)
+    end = min(e for e in (text.find('\n\nThe manner of this file.', at), text.find('\n\nThe voices.', at), text.find('\n\nOutput:', at), len(text)) if e > 0)
     kinds.setdefault(kind, set()).add(text[at:end].strip())
 kinds = {k: sorted(v) for k, v in kinds.items()}
 unweighted = sorted(set(kinds)-set(WEIGHT))

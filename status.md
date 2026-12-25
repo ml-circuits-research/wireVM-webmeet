@@ -1,8 +1,10 @@
-# Status · 25 December 2026, 17:26
+# Status · 25 December 2026, 22:07
 
 Rewritten each time. Next steps, the owner's decisions and questions: [PLAN.md](PLAN.md). The other session's answer: [review.md](review.md).
 
-**Current release: wireVSS 3.0.174**, on the page since 25 December, 15:33 (nlu-demo `27fc6678`, tag `webmeet-3.0.174`, build `704ab24696ac512d`, tools of `424a1ad`). Versions are major.minor.build, the build number a counter that goes on from 162. Its archive is `998e4f0d616f5e5a…`, version 14 of execution, and stands in the review slot `models/review/candidate.zip`: the second pass of `runs/v23` (`8e93c210ac1cf693…`) given version 14 byte for byte. Two passes at step 0.00006 from `ee5c6c11` (the tensors of 2.2.170), job `starts162-whole-three`, seed 731, `without=n:9c`, on `runs/allk2/old7`, `runs/v23/data` (every written file to `conv-10*`, built in one build with the tools of `756d756`) and `runs/v23/data11` (`conv-11*`): 378,118 rows trained.
+**Current release: wireVSS 3.0.174**, on the page since 25 December, 15:33 (nlu-demo `27fc6678`, tag `webmeet-3.0.174`, build `704ab24696ac512d`, tools of `424a1ad`). Versions are major.minor.build, the build number a counter that goes on from 162. Its archive is `998e4f0d616f5e5a…`, version 14 of execution, the second pass of `runs/v23` (`8e93c210ac1cf693…`) given version 14 byte for byte. Two passes at step 0.00006 from `ee5c6c11` (the tensors of 2.2.170), job `starts162-whole-three`, seed 731, `without=n:9c`, on `runs/allk2/old7`, `runs/v23/data` (every written file to `conv-10*`, built in one build with the tools of `756d756`) and `runs/v23/data11` (`conv-11*`): 378,118 rows trained.
+
+**In the review slot, not published, waiting for the owner's word:** `models/review/candidate.zip` = `a04ff097437b2c00…`, the third pass of `runs/v29` (`04517993f41e4ae4…`) given version 14. Three passes at step 0.00006 from `ee5c6c11`, job `starts162-whole-six`, seed 731, `without=n:9c`, on `old7`, `v23/data`, `v23/data11b`, `v24/data12b`, `v24/data14b`, `v24/data16`.
 
 ## What the versions of execution add
 
@@ -44,19 +46,22 @@ On the staged page, headless Chromium: no page error; "Make all nodes blue." cha
 
 ## Fits of the evening
 
-| | 3.0.174 (`v23` pass 2) | `v26` pass 2, control | `v25` pass 1, marks, trial |
-| --- | ---: | ---: | ---: |
-| data | to `conv-11*` | the same without `conv-11*` | adds `conv-12*`, `conv-13*`; one pass from `v23` pass 3 |
-| whole drawings, of 1,049 | 649 | 643 | 586 |
-| a node that should stay is gone | 15 | 9 | 15 |
-| the fit's own test: unseen wordings, of 3,000 | 1,840 | 1,892 (pass 3: 1,900) | 1,758 |
-| story messages that reach the profile, of 110 | 9 | 18 | 11 |
+| | 3.0.174 | `v26` pass 2, control | **`v29` pass 3, in the slot** | `v28` pass 3, the fast variant |
+| --- | ---: | ---: | ---: | ---: |
+| data | to `conv-11*` | without `conv-11*` | to `conv-16*` | the same as `v29` |
+| whole drawings, of 1,049 | 649 | 643 | 650 | 611 |
+| edits of a drawing, of 300 | 272 | 271 | 275 | 271 |
+| the fit's own test: unseen wordings, of 3,000 | 1,840 | 1,892 | 1,902 | 1,835 |
+| a node that should stay is gone | 15 | 9 | 14 | 15 |
+| negations, 89: exact · the excluded change made | 48 · 12 | 49 · 12 | 52 · 8 | 50 · 10 |
+| story messages that reach the profile, of 110 | 9 | 18 | 32 | 32 |
+| 24 questions of our own that changed the drawing | 1 | not run | 0 | 0 |
 
-Queued on the GPU, one at a time: `runs/v28` (`gpu-b793350a17bf`, running since 17:21: marks on keys, three passes from `ee5c6c11` on `old7`, `v23/data`, `v23/data11b`, `v24/data12b`, `v24/data14b`, `v24/data16`, `without=n:9c`); `runs/v29`, the same data without marks; `runs/v27`, marks on the data of `v26`, the clean pair.
+`v29` against 3.0.174 case by case on the 1,349 development cases: 56 gained, 52 lost, which is no difference; its gains are the profile, the questions and the wordings of the fit's own test. **The first 4,091 conversations in real voices did not move the development sets.** The fast variant (marks on keys, `v28`) costs 39 whole drawings of 1,049 on the same data; it answers in 2.3 s in the median and 4.8 s at most with the processor slowed six times, for 3.3 s and 11.3 s.
 
 ## Data
 
-Batch `starts162` holds 15,989 written requests and conversations; 9,739 were written today by Opus 5.5 in twelve rounds, each with the text given to the writer in `briefs/`. `conv-n` and `conv-9c` (deletions said softly) are left out of every fit: with either, a fit deletes nodes nobody asked to delete. The builder keeps a deletion only where the message says it (`756d756`).
+Batch `starts162` holds 35,648 written requests and conversations; 29,398 were written today, each with the text given to the writer in `briefs/`. The last round, in volume (owner, 17:38: fifty thousand messages), holds 19,659 conversations, 33,622 messages, by Opus 5.5 through `voices.py`; 31,873 of the messages are distinct once names are replaced. It met the limit of the subscription at 18:33 with 158 calls missing; they are being written by Sonnet 5.6 (kinds that stand alone) and Haiku 5.5 (kinds that lean on an earlier message), chosen by a blind comparison of 70 conversations each (declared operations right: Opus 69, Sonnet 63, Haiku 69). Rows of the first part are being built with four sets of names each (`runs/v30/dataA`). `conv-n` and `conv-9c` (deletions said softly) are left out of every fit: with either, a fit deletes nodes nobody asked to delete. The builder keeps a deletion only where the message says it (`756d756`).
 
 **In real voices.** `conv-12*` to `conv-15*` (4,091 after 230 were left out for sharing five words in a row with a voice line): each call got 36 real requests to assistants from ten public corpora as models of voice, read from `webmeet-dataset/corpus-annotations/train`. The review of 16:05 asked about the rules on sources and on real people; the owner answered at 16:46: any source that fits may inspire the wording, approval is needed only for a source with an unusual licence used whole. The rule stands in `AGENTS.md` and `SOURCES.md`. `conv-16*` (157): questions about the state of the drawing that sound like orders. The fit counts the decisions of a row in the size of a step since the first fit on the long rows ran out of GPU memory (`a95bbfc`).
 

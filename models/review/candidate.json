@@ -1,5 +1,5 @@
 {
- "name": "p2-14",
+ "name": "p3-14",
  "mode": "wireVSS",
  "params": {
   "source": "732ba778b7ce3d5bd2ad7919f5cf311cb5574c15a309c25ecf831f6773b2b210",
@@ -16,7 +16,7 @@
   "inputCondition": "input4",
   "passes": 3,
   "lr": 6e-05,
-  "steps": 31568,
+  "steps": 57299,
   "acknowledgement": true,
   "profileBalance": {
    "tool.profile-infer": {
@@ -79,22 +79,25 @@
     11216213402,
     11216213403
    ],
-   "registry": "b6d20e03107caa9ba35e3ea10766810be994129520c4d01e277dc060f4a85ad6"
+   "registry": "01f6b96184ce5f7e79adc67b3cc1e657834dbdb374b8056e49f49f7fcce70c4c"
   },
   "starts162": {
-   "trial": "fit-pass2",
+   "trial": "fit-pass3",
    "folders": [
     "allk2/old7",
     "v23/data",
-    "v23/data11"
+    "v23/data11b",
+    "v24/data12b",
+    "v24/data14b",
+    "v24/data16"
    ],
-   "passes": 2,
+   "passes": 3,
    "leftOut": 110
   },
   "advanced": {
-   "source": "8e93c210ac1cf693e3243765658056cb25d5527e84b4e479457ef12c6bbf6816",
+   "source": "04517993f41e4ae4f3bd00df8114ceab09f986fd5b26e476d1634b84e9646dc9",
    "execution": 13
   }
  },
- "sha256": "998e4f0d616f5e5a03748a8bd86d17eaa060018f0ae244b45d977ff867d57be5"
+ "sha256": "a04ff097437b2c00029c73b111bd09cba95a52dcfd6900db938d1a8e2b2a2f55"
 }
