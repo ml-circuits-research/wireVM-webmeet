@@ -1,12 +1,12 @@
-# Status · 25 December 2026, 08:55
+# Status · 25 December 2026, 09:15
 
 Rewritten each time. Next steps, the owner's decisions and questions: [PLAN.md](PLAN.md). The other session's answer: [review.md](review.md).
 
-**Current release: wireVSS 2.2.171**, on the page since 25 December, 08:40 (nlu-demo `12f51e3e`, tag `webmeet-2.2.171`, build `11210d17b0fb3b66`, tools of `8beef4f`). Versions are major.minor.build, the build number a counter that goes on from 162. A repair build: the archive of 2.2.170 with the tools of this morning, the time of a reply under the reply with a running counter, and the policy run with the cache of its earlier steps. The public page answered a conversation of nine messages at 08:50, no page error.
+**Current release: wireVSS 2.2.172**, on the page since 25 December, 09:12 (nlu-demo `e1d9154e`, tag `webmeet-2.2.172`, build `b145a47d52f9cc0d`, tools of `282c1ab`). Versions are major.minor.build, the build number a counter that goes on from 162. Two builds this morning on the model of 2.2.170: 2.2.171 at 08:40, repairs of the tools, the time under the reply, the cache of the earlier steps; 2.2.172, the reply to an edit as a sentence (version 11 of execution), each part of a message shown when it is ready, and a rename that the message does not ask for refused. The public page answered a conversation of nine messages at 09:16, no page error.
 
-**The archive on the page:** `ee5c6c1137fe3ef9…`, version 10 of execution, 75 operations, 4,976,647 bytes (the archive of 2.1.168 has 4,976,778). **In the review slot, for the next build:** `models/review/candidate.zip` = `90f479d1dfe1e505…`, the same tensors byte for byte with the number of version 11 of execution (`advance.py`): the reply to an edit is a sentence about what changed, "I added “Shipping”.", in place of "node Shipping.". The policy is shown the result of its own call, so a few calls move: of about 1,700 messages 48 have other calls; whole drawings 887 for 885, a node that should stay gone 13 for 13, stories, appended and negated measures equal (`runs/v16/measure11` against `runs/v15/measure5`). Rows recorded under version 10 replay under version 10 only. The archive of 2.1.168 (`21dbbe3e…`) with three more passes at step 0.00006 (`starts162-whole-without`, without=n, seed 731) on the earlier rows (`runs/allk2/old7`, 110 rows left out) and on batch `starts162` built for version 10 (`runs/v15/data`, 117,070 rows). 286,350 rows trained.
+**The archive on the page and in the review slot:** `models/review/candidate.zip` = `90f479d1dfe1e505…`, version 11 of execution, 75 operations, 4,976,647 bytes: the tensors of `ee5c6c1137fe3ef9…` (2.2.170) byte for byte with the number of version 11 (`advance.py`). That one is the archive of 2.1.168 (`21dbbe3e…`) with three more passes at step 0.00006 (`starts162-whole-without`, without=n, seed 731) on the earlier rows (`runs/allk2/old7`, 110 rows left out) and on batch `starts162` built for version 10 (`runs/v15/data`, 117,070 rows); 286,350 rows trained. Under version 11 the reply to an edit is a sentence about what changed. The policy is shown the result of its own call, so a few calls move: of about 1,700 messages 48 have other calls; whole drawings 887 for 885, a node that should stay gone 13 for 13, stories, appended and negated measures equal (`runs/v16/measure11` against `runs/v15/measure5`). Rows recorded under version 10 replay under version 10 only.
 
-## Found on 2.2.170 this morning, and repaired in 2.2.171
+## Found on 2.2.170 this morning, and repaired in 2.2.171 and 2.2.172
 
 | Found | By | Now |
 | --- | --- | --- |
@@ -15,7 +15,9 @@ Rewritten each time. Next steps, the owner's decisions and questions: [PLAN.md](
 | Runs of deletions over every node after a request for a layout: 9 nodes in two hidden turns | review of 03:45 | all of a kind is deleted only where the message holds a word of removing |
 | With the Auto-draw box unticked, 10 of 20 plain statements still drew ("Orders go to Shipping."), through the node and arrow tools | the owner, on the page | 0 of 20; the four clear requests of six that drew before draw as before; the owner's message of six sentences draws nothing |
 | The time of a reply stood beside the question; nothing moved while a reply was made | the owner | under the reply; a counter runs where the reply will stand |
-| 28 seconds for six sentences on an Android phone | the owner | see below |
+| 28 seconds for six sentences on an Android phone | the owner | see below; each part of the message is shown when it is ready |
+| "node gather dust." as the reply to an edit | the owner | a sentence: "I added “Billing”.", "I made “Mila” gold." |
+| "… Leo hugged Biscuit." renamed Biscuit to Leo, in 2 of 4 stories that end so | a check of mine on the staged page | a name that another node carries, or that is the subject of a clause acting on the node, is refused |
 
 Checked for the tool changes: the 117,070 taught rows of `runs/v15/data` replay unchanged, none refused; the stories, the six sets, the appended and the negated measures of the archive give the numbers of the table below; 299 tests, audit.
 
@@ -29,7 +31,7 @@ Development material, loader path. Score = steps succeeded minus steps wrong, of
 
 On the staged page of 2.2.171 in headless Chromium: the ten replay stories reach 129 nodes and 122 arrows, a profile score in 9 stories of 10, no message refused, no rename, deletion or clearing; with the box unticked, of 104 story messages only the order "Turn Biscuit into a diamond." draws; the counter and the time under the reply; a finger drag; no page error.
 
-| | 2.1.169 | 2.2.170 and 2.2.171 |
+| | 2.1.169 | 2.2.170 and 2.2.171 (version 10) |
 | --- | ---: | ---: |
 | the ten replay stories: nodes · arrows at the end | 127 · 118 | 125 · 123 |
 | the same: messages with a profile call, of 110 · scores · refused · rename, deletion or clearing | 0 · 0 · 2 · 0 | 20 · 29 · 0 · 0 |
@@ -46,10 +48,10 @@ The hidden sets of the review, 25 December, 03:45, for 2.2.170: negations exact 
 
 ## Tools
 
-Filters that refuse: a deletion the request contradicts, an arrow already there or one the request removes, a rename without a name, a clearing the message does not ask for, a change to a node under a negation or that a question asks about, a deletion of a node looked up to be arranged, a deletion beside a layout that nothing in the message leads to, a deletion of all of a kind without a word of removing, a node or an arrow from a statement while drawing from the discussion is off. A refusal in a tool's own words is said once in a reply. Parameter book: 54 lists and tables, 626 entries. 299 tests pass, audit passes.
+Filters that refuse: a deletion the request contradicts, an arrow already there or one the request removes, a rename without a name, a clearing the message does not ask for, a change to a node under a negation or that a question asks about, a deletion of a node looked up to be arranged, a deletion beside a layout that nothing in the message leads to, a deletion of all of a kind without a word of removing, a node or an arrow from a statement while drawing from the discussion is off, a rename to the name of another node or to the subject of a clause that acts on the node. A refusal in a tool's own words is said once in a reply. Parameter book: 54 lists and tables, 626 entries. 304 tests pass, audit passes.
 
 **Rows in git.** Batch `repair112` of `sop-llm-dataset`: 183,762 rows and 19,711 converted ones. Batch `starts162`: 6,472 written requests and conversations; new on 25 December, in no fit yet: `conv-3a` and `conv-3b` (115, the box by its name), `conv-3c` (58, a figure as layout beside a figure as shape), `conv-3d` (49, all the nodes of one look). Cases in nlu-demo: `starts162` (six sets), `appended8` (53 conversations), `negation8` (89), all development material.
 
 ## Still wrong
 
-"All nodes" changes five or six nodes at most; the box by its name in half of the wordings; a layout figure taken for a node shape; unasked arrows from the connect tool; a group by a property ("the rest", "odd nodes"); a time said without a preposition becomes a node; "she" is taken for the subject drawn last; lists with bullet lines draw extra nodes; a reply to an edit is a call's name and not a sentence ("node Shipping."); the Knowledge tool takes a told sentence for a personal fact ("Watching him set type by hand taught me patience." gave "Your name is patience."); an error of a profile call reaches the reply as it is ("Missing argument for question").
+"All nodes" changes five or six nodes at most; the box by its name in half of the wordings; a layout figure taken for a node shape; unasked arrows from the connect tool; a group by a property ("the rest", "odd nodes"); a time said without a preposition becomes a node; "she" is taken for the subject drawn last; lists with bullet lines draw extra nodes; the Knowledge tool takes a told sentence for a personal fact ("Watching him set type by hand taught me patience." gave "Your name is patience."); an error of a profile call reaches the reply as it is ("Missing argument for question").
