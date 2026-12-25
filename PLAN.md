@@ -1,6 +1,6 @@
 # Plan: desenarea în WebMeet
 
-Starea e în [status.md](status.md). Review-ul din [review.md](review.md) vine o dată la trei ore sau când îl cere proprietarul. Planul și starea se rescriu cel puțin o dată pe oră cât se lucrează. Scris pe 25 decembrie, 13:01.
+Starea e în [status.md](status.md). Review-ul din [review.md](review.md) vine o dată la trei ore sau când îl cere proprietarul. Planul și starea se rescriu cel puțin o dată pe oră cât se lucrează. Scris pe 25 decembrie, 13:40.
 
 ## Hotărârile proprietarului
 
@@ -11,6 +11,7 @@ Starea e în [status.md](status.md). Review-ul din [review.md](review.md) vine o
 - **10:45.** Prea multă atenție pe greșeli și prea mult cod în unelte; multe greșeli vin din faptul că modelul a văzut prea puține date. **De acum: date mai multe și mai bune, nu reguli noi.** Reguli doar pentru acțiuni distructive, pentru o setare aleasă de vizitator și pentru erori ale uneltei. După antrenare, regulile care nu mai sunt declanșate se scot.
 - **12:40.** Fără grabă cu publicarea: proprietarul testează spre seară. Aleg varianta cea mai bună și o public în după-amiaza asta.
 - **13:00.** Din propunerile review-ului de la 12:55 se iau cele care au sens. Reguli în unelte cât mai puține și mai compacte, cu sprijin de la mașina virtuală. Datele, documentația despre cum se fac lucrurile, construirea și arhitectura se țin în ordine.
+- **13:10.** Felul unui cuvânt și forma lui de bază se fac ca extensie separată în soplang-nlu, fără să fie atins ce există acolo.
 
 ## Unde suntem
 
@@ -29,21 +30,26 @@ Pe pagină: **wireVSS 2.2.173** (25 decembrie, 10:40).
 
 Slăbiciuni găsite de review: de patru ori o formă pusă pe toate nodurile la o cerere de aranjare (21 de schimbări necerute); două ștergeri de rând, 12 noduri, oprite doar de regula de azi; ștergerile spuse blând scad.
 
-**Date azi:** 4.363 de conversații noi scrise de Opus 5.5, în cinci runde; lotul are 10.613 (6.250 aseară). O a șasea rundă mică (forme la plural) e în scriere.
+**Date azi:** 5.331 de conversații noi scrise de Opus 5.5, în opt runde; lotul are 11.581 (6.250 aseară). Ultimele trei runde răspund review-ului: forme la plural (283), aranjare față de formă pe tot desenul, ștergeri spuse blând, ștergeri de două-trei noduri, săgeți șterse, mesaje care nu cer nimic (458), întrebări despre desen care primesc răspuns (227, cu două operații noi în formatul de scriere).
 
-**În lucru acum:** toate rândurile se reconstruiesc într-o singură construcție (`runs/v22`), după ce am găsit că exemplele cu o formă la plural („into circles”) erau aruncate; urmează antrenarea pe tot.
+**În lucru acum:** antrenarea `runs/v22` (`gpu-0c61584c4bb8`, 372.052 de rânduri, trei treceri, gata pe la 14:25) pe toate rundele. Reconstrucția completă a rândurilor am oprit-o la jumătate: mai dura 20 de minute și aducea doar exemplele cu forme la plural din fișierele vechi; rămâne pentru antrenarea următoare.
+
+**Făcut din lista review-ului, de la 13:00:**
+- Bucla peste o mulțime de noduri e a mașinii virtuale (`wireVMTools/common/sets.mjs`); unealta de desen editează un singur nod. A dispărut din unealtă lista celor trei operații și bucla ei. Șase fâșii de rânduri reconstruite ies identice octet cu octet.
+- În soplang-nlu, un modul adăugat (`lib/word-detail.mjs`): clasa unui cuvânt de gramatică, numerale, forma de bază a verbului, singularul substantivului. Cititorii și sintaxa lor nu sunt atinși.
+- O eroare a uneltei: o formă la plural („diamonds”) era înțeleasă doar pentru primul nod al mesajului. Reparată.
+- Documentația are o secțiune despre desen, în engleză și română.
 
 ## Ce urmează, în ordine
 
-1. **Antrenarea `runs/v22` pe toate datele, măsurată și publicată ca 3.0.174** în după-amiaza asta, cu varianta cea mai bună dintre `v18`, `v20`, `v21`, `v22`.
-2. **Bucla peste o mulțime trece în mașina virtuală** (review, 6.3). Azi e în unealta de desen, pentru trei operații numite într-o listă. În mașină, orice loc care primește un obiect primește și o mulțime, iar unealta e chemată o dată pe nod, pe drumul pentru un singur nod.
-3. **O singură regulă pentru ștergeri în locul celor cinci** (review, 5.2): un nod pleacă doar dacă e obiectul unei propoziții care cere ștergerea; altfel vizitatorul e întrebat, nu refuzat.
-4. **Registrul de mulțimi cu etichete în starea conversației**, ținut de mașină (review, 6.1 și 6.2; forma propusă de proprietar): pomenite, schimbate, create, găsite, excluse. Din el se rezolvă „the new one”, „the rest”, „them”, iar apoi „same for X” (0 din 20 azi).
-5. **Cuvintele de gramatică într-un singur loc, la mașina virtuală** (review, 5.4): 292 din cele 664 de cuvinte ale uneltei de desen sunt gramatică generală; trec într-o carte comună, folosită și de unealta de profil. Tot aici: listele se citesc pe locul din propoziție, nu oriunde în mesaj (review, 5.1).
-6. **Date pentru golurile din review:** întrebări despre desen care primesc răspuns (cere operații noi în formatul de scriere: descrie un nod, numără, descrie desenul), ștergeri spuse blând, aranjare față de formă pe tot desenul.
-7. **Documentația** (`docs/index.html`, `docs/ro.html`, nescrise din 21 decembrie): versiunile de execuție, drumul datelor de la cerința către scriitor până la antrenare, construirea unei versiuni a paginii, mulțimile și regulile uneltei de desen.
-8. Notat în soplang-nlu ca cerere, nu făcut aici: felul unui cuvânt dependent, pronumele ca nucleu și forma de bază a verbului ar scoate circa 110 cuvinte din liste (review, 5.5).
-9. **Viteză, mai departe**: citirea sintaxei; buclele rețelei din JavaScript în WebAssembly.
+1. **Antrenarea `runs/v22` măsurată și publicată ca 3.0.174** în după-amiaza asta, cu varianta cea mai bună dintre `v18`, `v20`, `v21`, `v22`. Înainte de publicare scot regulile care nu mai refuză nimic pe seturile măsurate.
+2. **O singură regulă pentru ștergeri în locul celor cinci** (review, 5.2): un nod pleacă doar dacă mesajul îi cere ștergerea; altfel vizitatorul e întrebat. Pagina întreabă deja înaintea oricărei ștergeri, deci regula se sprijină pe asta. O fac după publicare și o judec pe seturile ascunse ale review-ului, fiindcă schimbă o acțiune distructivă.
+3. **Registrul de mulțimi cu etichete în starea conversației**, ținut de mașină (review, 6.1, 6.2, 6.4; forma propusă de proprietar): pomenite, schimbate, create, găsite, excluse. „Toate în afară de X” devine o diferență de mulțimi făcută înaintea apelurilor, nu un refuz pe fiecare nod.
+4. **Cuvintele de gramatică scoase din unealtă** (review, 5.4, 5.5): unealta întreabă modulul din soplang-nlu. Cere ca pagina să încarce tabelele de cuvinte, adică o versiune nouă a pachetului cititorului.
+5. **Răspunsurile la întrebări ca propoziții.** Acum sunt brute („rug (rounded, grey, medium, x=320, y=0) → Side table”). Modelul vede textul răspunsului, deci e o versiune nouă de execuție, cu măsurare.
+6. **Întrebări despre număr** („câte noduri sunt?”): operația există, dar nu înțelege pluralul; se leagă de punctul 4.
+7. **Reconstrucția tuturor rândurilor și o antrenare pe ele**, cu tot ce s-a reparat azi în unealtă.
+8. **Viteză, mai departe**: citirea sintaxei; buclele rețelei din JavaScript în WebAssembly.
 
 ## Ce vreau verificat la următorul review
 
