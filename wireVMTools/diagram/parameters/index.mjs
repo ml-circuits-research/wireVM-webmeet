@@ -14,7 +14,7 @@ import book from './book.mjs'
 import lookupBook from '../lookup-book.mjs'
 import registerBook from '../register-book.mjs'
 import {outOfReach,nameOutOfReach,pointsBack,leftAlone} from './negation.mjs'
-import {field,folded,formOf,requestScope,targetScope} from './scope.mjs'
+import {field,folded,formOf,occurrences,requestScope,targetScope} from './scope.mjs'
 export {requestScope}
 
 // A node that the message puts under a negation is not changed: see negation.mjs.
@@ -49,10 +49,37 @@ function guard(c,scene,op,a,context){
   }
 }
 
+// A new name for a node that the message does not give it. Two forms, both found on 25 December in stories of
+// several sentences that end with one person acting on another: "… Leo hugged Biscuit." renamed Biscuit to Leo,
+// "… Vera hugged Sam." renamed Sam to Vera.
+//   The name is that of another node of the drawing: two nodes of one name cannot be told apart by a lookup.
+//   The name is the subject of a clause that acts on the node: the sentence tells what one did to the other.
+//   A form of "be" names, "Parser is now Lexer", and is left to the policy.
+function renamed(c,scene,op,a,context){
+  const node=scene.objects.find(o=>o.id===a.target&&o.kind==='node')
+  const name=op==='rename'?a.name:op==='set'&&a.property==='label'?a.value:undefined
+  if(!node||typeof name!=='string'||!name.trim())return
+  const refuse=(said,reason)=>{throw Object.assign(Error(said),{resolution:{rule:'name',decision:'refuse',confidence:'strong',overrode:false,
+    hint:{...a},reason,segment:null,consumed:[],used:[],skipped:[]}})}
+  if(scene.objects.some(o=>o.kind==='node'&&o.id!==node.id&&folded(o.label)===folded(name)))
+    refuse('“'+name.trim()+'” is already the name of another node, so “'+node.label+'” keeps its name.','another node carries the name')
+  const fresh=occurrences(context.parts,name).flat(),old=occurrences(context.parts,node.label).flat()
+  const slots=(w,key)=>w.slots.filter(([k])=>k===key).map(([,,v])=>v)
+  for(const rows of context.sentences??[])for(const w of rows){
+    if(w.type!=='syntax.clause'||book.copula.includes(folded(slots(w,'auxiliary')[0]??slots(w,'verb')[0])))continue
+    const within=(ids,span)=>span.length>0&&span.every(p=>p.wires.some(id=>ids.includes(id)))
+    const subjects=slots(w,'subject'),complements=slots(w,'complement')
+    if(within(subjects,fresh.filter(p=>p.wires.some(id=>subjects.includes(id))))&&fresh.some(p=>p.wires.some(id=>subjects.includes(id)))&&
+       old.some(p=>p.wires.some(id=>complements.includes(id))))
+      refuse('That tells what “'+name.trim()+'” did to “'+node.label+'”, so I renamed nothing.','the new name is the subject of a clause that acts on the node')
+  }
+}
+
 export function parameters(c,scene,op,a,context){
   if(!context)return a
   if(c.parameterRules?.negation&&op!=='arrow')guard(c,scene,op,a,context)
   const settled=resolved(c,scene,op,a,context)
+  if(c.parameterRules?.name)renamed(c,scene,op,settled,context)
   if(c.parameterRules?.negation&&op==='arrow')guard(c,scene,op,settled,context)
   // An arrow asked for where one already runs between the same two nodes in the same direction is refused, and the
   // reply says that it is there. Unless the request asks for one more: "a second arrow", "another arrow".
