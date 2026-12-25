@@ -1,4 +1,4 @@
-# Status · 25 December 2026, 10:41
+# Status · 25 December 2026, 11:25
 
 Rewritten each time. Next steps, the owner's decisions and questions: [PLAN.md](PLAN.md). The other session's answer: [review.md](review.md).
 
@@ -20,6 +20,14 @@ Rewritten each time. Next steps, the owner's decisions and questions: [PLAN.md](
 | "… Leo hugged Biscuit." renamed Biscuit to Leo, in 2 of 4 stories that end so | a check of mine on the staged page | a name that another node carries, or that is the subject of a clause acting on the node, is refused |
 
 Checked for the tool changes: the 117,070 taught rows of `runs/v15/data` replay unchanged, none refused; the stories, the six sets, the appended and the negated measures of the archive give the numbers of the table below; 299 tests, audit.
+
+## Under way: a fit on more data, with one call on a row of nodes
+
+Owner, 10:45: better data in place of more rules. Since 10:50 Opus 5.5 wrote 2,560 conversations in 32 calls; 2,388 passed the checker and the comparison with the cases and are in batch `starts162` as `conv-4a` to `conv-4p` (the weakest kinds) and `conv-5a` to `conv-5q` (sixteen other kinds). With `conv-3a` to `conv-3d` of the morning the batch has 8,860 written requests and conversations, 2,610 of them written today.
+
+`runs/v18`: rows built for version 13 of execution, in which a lookup of all of a kind also gives the row of what it found and a change of look, of size or a deletion takes the row as its target: 171,208 rows (120,871 for version 12), 3,586 of them with one call on a row. The fit `gpu-b2e7425d95a3` started at 11:25: three passes at step 0.00006 from `ee5c6c11` on `runs/allk2/old7`, `runs/v18/data` and `runs/v18/data5`, 327,132 rows trained, without `conv-n`. Before the first step the archive of the page has 1,378 of 1,500 trained rows right, 2,211 of 3,000 with other names and 1,623 of 3,000 unseen wordings.
+
+What the measures say of the cause: 99 of 100 trained rows right, 89 with other names, 58 unseen wordings; the learning curve of 24 December (a quarter, a half, all of the written wordings from the public weights: 920, 1,066 and 1,272 of 3,000 unseen wordings right) gives about six points for each doubling of the wordings.
 
 ## The fit of version 12, measured and not proposed
 
@@ -65,7 +73,9 @@ The hidden sets of the review, 25 December, 03:45, for 2.2.170: negations exact 
 
 Filters that refuse: a deletion the request contradicts, an arrow already there or one the request removes, a rename without a name, a clearing the message does not ask for, a change to a node under a negation or that a question asks about, a deletion of a node looked up to be arranged, a deletion beside a layout that nothing in the message leads to, a deletion of all of a kind without a word of removing, a node or an arrow from a statement while drawing from the discussion is off, a rename to the name of another node or to the subject of a clause that acts on the node, a deletion of a node that a told sentence only mentions, a node named after the box Auto-draw. Closing an interview question that an earlier message closed adds nothing and is no failure. A refusal in a tool's own words is said once in a reply. Parameter book: 56 lists and tables, 661 entries. 306 tests pass, audit passes.
 
-**Rows in git.** Batch `repair112` of `sop-llm-dataset`: 183,762 rows and 19,711 converted ones. Batch `starts162`: 6,472 written requests and conversations; new on 25 December, in no fit yet: `conv-3a` and `conv-3b` (115, the box by its name), `conv-3c` (58, a figure as layout beside a figure as shape), `conv-3d` (49, all the nodes of one look). Cases in nlu-demo: `starts162` (six sets), `appended8` (53 conversations), `negation8` (89), all development material.
+**Rows in git.** Batch `repair112` of `sop-llm-dataset`: 183,762 rows and 19,711 converted ones. Batch `starts162`: 8,860 written requests and conversations with the text given to each writer of today in `briefs/`; `conv-n` (120) kept out of the fits; overlays `sketch.jsonl` and `teller.jsonl`; `left-out.jsonl`. Cases in nlu-demo: `starts162` (six sets), `appended8` (53 conversations), `negation8` (89), all development material.
+
+Code of the tools: 12,300 written lines; in the drawing tool 2,460 for the editor and 2,230 for the rules that read the wording, which grew by 1,425 lines in three days. After the fit the rules of today that no longer fire are to be removed.
 
 ## Still wrong
 
