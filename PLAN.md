@@ -1,6 +1,6 @@
 # Plan: desenarea în WebMeet
 
-Starea e în [status.md](status.md). Review-ul din [review.md](review.md) vine o dată la trei ore sau când îl cere proprietarul. Planul și starea se rescriu cel puțin o dată pe oră cât se lucrează. Scris pe 25 decembrie, 22:23.
+Starea e în [status.md](status.md). Review-ul din [review.md](review.md) vine o dată la trei ore sau când îl cere proprietarul. Planul și starea se rescriu cel puțin o dată pe oră cât se lucrează. Scris pe 25 decembrie, 23:30.
 
 ## Hotărârile proprietarului
 
@@ -18,6 +18,7 @@ Starea e în [status.md](status.md). Review-ul din [review.md](review.md) vine o
 - **16:46.** Pentru feluri de formulare mă pot inspira din orice sursă care se potrivește; acordul e necesar doar pentru o sursă cu licență neobișnuită folosită întreagă. Scopul: cât mai multă diversitate reală în datele de antrenare. Regula e în `AGENTS.md`.
 - **17:38.** 50.000 de mesaje variate, pe toate acțiunile de desen, mai ales cazurile rare („toate în afară de X” etc.), scrise de agenți; eu doar supraveghez.
 - **21:59.** Se poate scrie și cu Sonnet sau Haiku, ca să rămână din abonament; important e ca datele să fie bune.
+- **23:29.** Se publică o singură dată, la sfârșitul rundei de antrenare din noaptea asta, dacă modelul e mai bun. Până la 8 dimineața proprietarul nu verifică nimic; atunci se discută rezultatele.
 
 ## Unde suntem
 
@@ -37,8 +38,8 @@ Pe pagină: **wireVSS 3.0.174** (25 decembrie, 15:33). Față de 2.2.173, pe set
 
 ## Ce urmează, în ordine
 
-1. **Antrenarea pe datele în masă.** Scrise până la 18:33: 33.622 de mesaje (Opus). Restul până la 50.000 se scrie acum: Sonnet pe mesajele de sine stătătoare, Haiku pe cele legate de un mesaj dinainte (comparație oarbă: operații declarate corect 69, 63, 69 din 70 la Opus, Sonnet, Haiku). Varianta rapidă se antrenează acum pe prima parte (`runs/v30`, trei treceri), apoi pe tot.
-2. **Publicarea.** În locul de review stă `runs/v29`: pe seturile de dezvoltare e la fel ca 3.0.174 (56 de cazuri câștigate, 52 pierdute), dar profilul se completează din nou (32 de mesaje din 110, față de 9) și nicio întrebare nu mai schimbă desenul. Se publică cu acordul proprietarului, sau se așteaptă modelul pe datele în masă.
+1. **Antrenarea pe toate datele**, în noaptea asta: runda în masă e completă (53.210 mesaje). `runs/v31`, modelul obișnuit, rulează din 23:02; `runs/v32`, varianta rapidă, urmează. Sunt scoase 357 de conversații care cer o ștergere fără s-o spună limpede.
+2. **Publicarea, o singură dată, după ambele.** Se alege modelul mai bun decât 3.0.174 la desene întregi, formulări nevăzute și ștergeri necerute; apoi o verificare în browser și publicarea. Dacă niciunul nu e mai bun, rămâne 3.0.174. Intră și propoziția în locul mesajului intern „Missing argument for question”, singura reparație făcută după 3.0.174 care nu e pe pagină.
 3. **De ce nu urcă formulările nevăzute.** Din 261 de cereri, 109 nu ies la niciuna din șase antrenări. La 21 modelul nu vede un nume întreg („paint shed” cu „paint” luat drept verb); versiunea 15 de execuție dă înapoi jumătate din ele, e scrisă și oprită. La celelalte 88 numele se văd. Cererile scrise cu săgeți („A → B, B → C”, liste cu „- A → B”) ies în 14 cazuri din 30, cât restul (110 din 231), deși scrierea lor nu lasă loc de interpretare: aici ar trebui să fie aproape toate. Se vede întâi cât aduc datele în masă.
 4. **Ștergerile necerute** (review 16:05: 14 noduri pe seturile ascunse, față de 9): ștergerea cerută limpede trece, restul prin acordul vizitatorului.
 5. **Viteza**: varianta rapidă costă 39 de desene din 1.049 pe aceleași date și scurtează cea mai lungă așteptare de la 11,3 s la 4,8 s, cu procesorul încetinit de 6 ori. Se alege după antrenarea pe tot. Cititorul de sintaxă rămâne o treime până la jumătate din așteptare.
