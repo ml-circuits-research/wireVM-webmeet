@@ -56,7 +56,10 @@ export function assembleCircuits(before,steps,links){
   const once=part=>String(part??'').split('\n').filter(line=>!refusals.has(line)||!heard.has(line)&&heard.add(line)).join('\n')
   // A part where the decoder could not complete a decision says nothing beside parts that did something.
   const mute=r=>r.silent&&committed.length>0
-  const text=lines([...steps.map(r=>once(r.error?mute(r)?'':r.response||r.error:asked&&r.interviewQuestion?r.presentation.body:r.presentation.text)),asked])
+  // Where no part did anything, the visitor reads a sentence and not the decoder's own words ("Missing argument for
+  // question" reached a reply of a replay story on 25 December).
+  const lost='I could not work out what to do with that.'
+  const text=lines([...steps.map(r=>once(r.error?mute(r)?'':r.response||(r.silent?lost:r.error):asked&&r.interviewQuestion?r.presentation.body:r.presentation.text)),asked])
   const sources=steps.flatMap((r,i)=>(r.presentation?.sources??[]).map(s=>'Part '+(i+1)+' · '+s))
   const citations=committed.flatMap(r=>r.presentation.citations??[])
   const knowledge=committed.some(r=>r.presentation.knowledge)
