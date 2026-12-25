@@ -44,7 +44,8 @@ for(const demo of demos){
     if(calls.some(c=>['rename','delete','clear','remove'].includes(c)))row.harm++
     if(r.error&&!r.session)row.failed++
     else if(r.error||(r.receipts?.length&&r.receipts.every(t=>t.issue)))row.refused++
-    row.turns.push({say,calls:calls.join(' '),reply:reply.slice(0,300)})
+    const refusals=(r.receipts??[]).filter(t=>t.resolution?.decision==='refuse').map(t=>t.resolution.rule+': '+t.resolution.reason)
+    row.turns.push({say,calls:calls.join(' '),reply:reply.slice(0,300),...(refusals.length?{refusals}:{})})
     if(r.session&&!r.error)state=r.session
   }
   const objects=state.scene.objects,view=state.interviewView
