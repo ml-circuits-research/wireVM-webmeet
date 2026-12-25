@@ -71,7 +71,10 @@ function renamed(c,scene,op,a,context){
     const subjects=slots(w,'subject'),complements=slots(w,'complement')
     // Only where the clause acts on the node itself. The name as the subject of another clause may be a naming all
     // the same, "In the end Parser won by a small margin": 54 taught rows that a wider form refused.
-    if(fresh.some(p=>p.wires.some(id=>subjects.includes(id)))&&old.some(p=>p.wires.some(id=>complements.includes(id))))
+    // What the clause acts on: its complements, and what a relation leads to from it or from one of them: "Mr Abel
+    // drove his tractor to the post office" renamed Post office to Mr Abel on the staged page of 25 December.
+    const reached=[...complements,...rows.filter(r=>r.type==='syntax.relation'&&slots(r,'from').some(id=>id===w.id||complements.includes(id))).flatMap(r=>slots(r,'to'))]
+    if(fresh.some(p=>p.wires.some(id=>subjects.includes(id)))&&old.some(p=>p.wires.some(id=>reached.includes(id))))
       refuse('That tells what “'+name.trim()+'” did to “'+node.label+'”, so I renamed nothing.','the new name is the subject of a clause that acts on the node')
   }
 }

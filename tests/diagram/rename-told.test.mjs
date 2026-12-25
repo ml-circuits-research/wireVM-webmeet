@@ -29,6 +29,12 @@ test('the subject of a clause that acts on a node is not its new name',()=>{
   assert.equal(parameters(c,scene,'rename',{target:id('Biscuit'),name:'Leo'},asked()).name,'Leo')
   assert.equal(parameters(c,scene,'rename',{target:id('Biscuit'),name:'Leo'},now()).name,'Leo')
 })
+test('what a relation leads to from the clause is acted on too',()=>{
+  // "Leo walked to Biscuit."
+  const walked=requestScope(reading([w('x0','nominal',['head','Leo']),w('x1','clause',['form','declarative'],['verb','walked'],['subject','→x0']),
+    w('x2','relation',['marker','to'],['from','→x1'],['to','→x3']),w('x3','nominal',['head','Biscuit'])]))
+  assert.throws(()=>parameters(c,scene,'rename',{target:id('Biscuit'),name:'Leo'},walked),/tells what “Leo” did to “Biscuit”/)
+})
 test('the name of another node is not given to a second one',()=>{
   // "Rename Biscuit to Dina."
   const dina=requestScope(reading([w('x0','clause',['form','imperative'],['verb','Rename'],['complement','→x1']),w('x1','nominal',['head','Biscuit']),
