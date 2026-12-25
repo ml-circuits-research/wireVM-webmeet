@@ -1,10 +1,12 @@
-# Status · 25 December 2026, 11:25
+# Status · 25 December 2026, 12:10
 
 Rewritten each time. Next steps, the owner's decisions and questions: [PLAN.md](PLAN.md). The other session's answer: [review.md](review.md).
 
 **Current release: wireVSS 2.2.173**, on the page since 25 December, 10:40 (nlu-demo `a75f1362`, tag `webmeet-2.2.173`, build `cf5821999fc88250`, tools of `df4a979`). Versions are major.minor.build, the build number a counter that goes on from 162. Three builds this morning on the model of 2.2.170: 2.2.171 at 08:40 (repairs of the tools, the time under the reply, the cache of the earlier steps), 2.2.172 at 09:12 (replies to edits as sentences, each part of a message shown when ready, an unasked rename refused), 2.2.173 (the interview no longer stops a story, a told sentence deletes nothing it only mentions, the name of the box is no node). The owner at 10:38: too much time goes into checks. From now on: after a change of the tools the taught rows and the stories, about four minutes; the whole set with the browser once before a publication; fewer publications.
 
-**The archive on the page and in the review slot:** `models/review/candidate.zip` = `90f479d1dfe1e505…`, version 11 of execution, 75 operations, 4,976,647 bytes: the tensors of `ee5c6c1137fe3ef9…` (2.2.170) byte for byte with the number of version 11 (`advance.py`). That one is the archive of 2.1.168 (`21dbbe3e…`) with three more passes at step 0.00006 (`starts162-whole-without`, without=n, seed 731) on the earlier rows (`runs/allk2/old7`, 110 rows left out) and on batch `starts162` built for version 10 (`runs/v15/data`, 117,070 rows); 286,350 rows trained. Under version 11 the reply to an edit is a sentence about what changed. The policy is shown the result of its own call, so a few calls move: of about 1,700 messages 48 have other calls; whole drawings 887 for 885, a node that should stay gone 13 for 13, stories, appended and negated measures equal (`runs/v16/measure11` against `runs/v15/measure5`). Rows recorded under version 10 replay under version 10 only.
+**The archive on the page:** `90f479d1dfe1e505…`, version 11 of execution, the tensors of `ee5c6c11…` (2.2.170).
+
+**In the review slot, proposed for 3.0.174:** `models/review/candidate.zip`, the third pass of `runs/v18` (see below), version 13 of execution: a row of nodes as the target of an edit, the words of the box Auto-draw shown to the policy, replies as sentences. Three passes at step 0.00006 from `ee5c6c11` (`starts162-whole-three`, without=n, seed 731) on `runs/allk2/old7`, `runs/v18/data` and `runs/v18/data5`: 327,132 rows trained, built from 8,860 written requests and conversations. A major version: published only with the owner's word.
 
 ## Found on 2.2.170 this morning, and repaired in 2.2.171 and 2.2.172
 
@@ -21,13 +23,31 @@ Rewritten each time. Next steps, the owner's decisions and questions: [PLAN.md](
 
 Checked for the tool changes: the 117,070 taught rows of `runs/v15/data` replay unchanged, none refused; the stories, the six sets, the appended and the negated measures of the archive give the numbers of the table below; 299 tests, audit.
 
-## Under way: a fit on more data, with one call on a row of nodes
+## The fit on more data, with one call on a row of nodes (`runs/v18`, pass 3, in the review slot)
 
-Owner, 10:45: better data in place of more rules. Since 10:50 Opus 5.5 wrote 2,560 conversations in 32 calls; 2,388 passed the checker and the comparison with the cases and are in batch `starts162` as `conv-4a` to `conv-4p` (the weakest kinds) and `conv-5a` to `conv-5q` (sixteen other kinds). With `conv-3a` to `conv-3d` of the morning the batch has 8,860 written requests and conversations, 2,610 of them written today.
+Owner, 10:45: better data in place of more rules. From 10:50 to 11:36 Opus 5.5 wrote 3,840 conversations in 48 calls; 3,569 passed the checker and the comparison with the cases. With `conv-3a` to `conv-3d` the batch has 10,041 written requests and conversations, 3,791 of them written today; `conv-6*` (1,181) came after the rows of this fit were built and are in the fit `runs/v20`, under way since 12:05.
 
-`runs/v18`: rows built for version 13 of execution, in which a lookup of all of a kind also gives the row of what it found and a change of look, of size or a deletion takes the row as its target: 171,208 rows (120,871 for version 12), 3,586 of them with one call on a row. The fit `gpu-b2e7425d95a3` started at 11:25: three passes at step 0.00006 from `ee5c6c11` on `runs/allk2/old7`, `runs/v18/data` and `runs/v18/data5`, 327,132 rows trained, without `conv-n`. Before the first step the archive of the page has 1,378 of 1,500 trained rows right, 2,211 of 3,000 with other names and 1,623 of 3,000 unseen wordings.
+Loader path, development material, tools of today. Score = steps succeeded minus steps wrong, of 100.
 
-What the measures say of the cause: 99 of 100 trained rows right, 89 with other names, 58 unseen wordings; the learning curve of 24 December (a quarter, a half, all of the written wordings from the public weights: 920, 1,066 and 1,272 of 3,000 unseen wordings right) gives about six points for each doubling of the wordings.
+| | on the page | `runs/v18` pass 3 |
+| --- | ---: | ---: |
+| "all nodes", six plain requests on a drawing of 10 nodes: every node changed | 0 of 6 | 5 of 6 |
+| all the nodes of one look, 8 requests: exact | 2 | 8 |
+| the box Auto-draw by its name, 24 wordings | 11 | 21 |
+| a layout of the whole drawing, 48 wordings on 5, 7 and 10 nodes: arranged | 36 | 44 |
+| the ten replay stories: nodes · arrows · refused · a rename or deletion called | 125 · 123 · 0 · 0 | 137 · 136 · 1 · 0 |
+| the same with a question of the interview open: nodes · arrows | 129 · 124 | 142 · 145 |
+| sketches done, of 80 · with a question open | 48 · 50 | 59 · 56 |
+| negations, 89 conversations: drawing exact · the excluded change made | 43 · 7 | 50 · 6 |
+| whole drawings, of 1,349 | 888 | 890 |
+| of them: taught wordings · new requests · references · two messages · wordings no fit saw · changes | 219 · 133 · 68 · 90 · 111 · 267 | 223 · 142 · 63 · 88 · 105 · 269 |
+| scores of the same six | 86 · 71 · 56 · 51 · 50 · 81 | 86 · 74 · 53 · 51 · 47 · 78 |
+| a node that should stay gone or renamed, of 1,049 | 12 | 15 |
+| the fit's own test: other names · unseen wordings, of 3,000 | 2,211 · 1,623 | 2,657 · 1,788 |
+
+The three nodes more that are lost are single wrong targets of a rename or a deletion, none through a row. References and the wordings no fit saw lose five and six whole drawings; the third round of data aims at them.
+
+Rules of the tools that refused, over the 1,569 messages of the six sets and the stories: an arrow that is already there in 38 messages (40 with the archive of the page), a name not written as a name in 9 (7), a node only mentioned in a statement in 1 (2); no other rule fired with either archive. On the probes of the morning the new archive still needs the rule on a name that tells what someone did (1 of 4 stories, 2 before) and the rule of Auto-draw off (10 of 20 statements go to the node and arrow tools, as before).
 
 ## The fit of version 12, measured and not proposed
 
