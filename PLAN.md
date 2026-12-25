@@ -31,7 +31,7 @@ De ce au eșuat primele două antrenări ale nopții, deși toate seturile de de
 
 Nimic nu se publică până nu e un grup de lucruri verificate local sau până nu cere proprietarul.
 
-1. **„Toate în afară de X” și bifa Auto-draw spusă pe nume**, în formulări neobișnuite: datele noi nu le-au mișcat (0 din 12, 9 din 18). Ipoteza de încercat: formulările scrise de Opus sunt prea apropiate între ele; se cer formulări cu structură diferită și se măsoară pe `negation8`.
+1. **„Toate în afară de X”**. Măsurat la 02:05 pe zece formulări simple cu 2.2.170: cinci sunt făcute corect („Make all nodes except Kiln blue.”), deci datele noi au ajutat la formulările obișnuite. Ce rămâne: (a) modelul face câte un apel pentru fiecare nod găsit și se oprește cu unul mai devreme la cinci noduri („Make all nodes blue.” colorează patru din cinci); ipoteza de încercat: conversații de antrenare cu 5–8 noduri, nu doar 3–4; alternativa, o singură operație pe tot rezultatul căutării, schimbă lista de unelte a modelului (versiune majoră) și se face doar dacă prima nu ajunge; (b) formulările neobișnuite din `negation8` (0 din 12); (c) „Make everything red but Kiln.” e citit greșit de cititorul de sintaxă (notat în `known-failures.md` din soplang-nlu). Tot aici: bifa Auto-draw spusă pe nume (9 din 18).
 2. **Aranjarea a doar câtorva noduri numite** (review 00:30: 0 din 8): unealta nu mai refuză și nu mai șterge; de văzut dacă modelul alege toate nodurile numite.
 3. **Cartea de parametri** (review 00:30: 56 de liste, 608 intrări; condiția e ca listele să nu se înmulțească): nicio listă nouă; de unit listele care spun același lucru.
 4. **Liste cu linii marcate** desenează noduri în plus (review 00:30: 53 față de 41).
