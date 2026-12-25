@@ -72,3 +72,16 @@ export function saidEdit(c,op,a,before,after){
 export const saidSeries=names=>'I added '+names.length+' nodes, '+names[0]+' to '+names.at(-1)+'.'
 export const saidLinks=(n,axis)=>'I connected the nodes with '+n+(n===1?' arrow':' arrows')+', as a '+axis+'.'
 export const saidSketch=lines=>'I drew '+(lines.length>1?lines.slice(0,-1).join(', ')+' and '+lines.at(-1):lines[0])+'.'
+// What an edit of a row did: "I made all 5 nodes orange.", "I deleted 3 nodes."
+export function saidRow(c,op,before,after,done){
+  const was=id=>before.objects.find(o=>o.id===id),is=id=>after.objects.find(o=>o.id===id)
+  const every=before.objects.filter(o=>o.kind==='node').length===done.length
+  const nodes=(every?'all ':'')+done.length+' nodes'
+  if(op==='delete')return 'I deleted '+nodes+'.'
+  const old=was(done[0]),now=is(done[0])
+  if(op==='scale'&&old&&now&&old.size!==now.size)return 'I made '+nodes+' '+(Number(c.book.scale[now.size])>Number(c.book.scale[old.size])?'bigger':'smaller')+'.'
+  const key=old&&now?looks.find(k=>old[k]!==now[k]):undefined
+  if(key==='shape')return 'I gave '+nodes+' the shape of a '+now.shape+'.'
+  if(key)return 'I made '+nodes+' '+now[key]+'.'
+  return 'I changed '+nodes+'.'
+}

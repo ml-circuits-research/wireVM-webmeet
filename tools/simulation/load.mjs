@@ -52,6 +52,7 @@ export async function loadCandidate(mode,path,available,trace,{reusePrefix,profi
   // says so before the menu is compiled.
   const version=execution??versionOf(info.simulation)
   if(executions[version]?.extensions)runtime.host.extensions=true
+  if(executions[version]?.setTargets)runtime.host.setTargets=true
   const active=await policy(runtime,info.simulation.arm,available)
   if(version>1){
     const run=use(version,active.host,active.lib.config)

@@ -23,6 +23,7 @@ const make=async version=>{
   const {runtime}=await openModel('wireVSS',{weights:false,tools:withAcknowledgement,observer:'typed'})
   Object.assign(runtime.host,{sourceOrder:true,nominalSpans:true},run.host)
   if(run.extensions)runtime.host.extensions=true
+  if(run.setTargets)runtime.host.setTargets=true
   Object.assign(runtime,{inputCondition:'input4',readReply})
   return {runtime,active:await policy(runtime,'frozen')}
 }

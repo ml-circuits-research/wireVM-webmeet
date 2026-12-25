@@ -49,6 +49,7 @@ const {runtime}=await openModel('wireVSS',{weights:false,tools:withAcknowledgeme
 const run=execution(Number(process.env.WEBMEET_EXECUTION??2)),project=run.project
 Object.assign(runtime.host,{sourceOrder:true,nominalSpans:true},run.host)
 if(run.extensions)runtime.host.extensions=true
+if(run.setTargets)runtime.host.setTargets=true
 Object.assign(runtime,{inputCondition:'input4',readReply})
 // The order of the questions of the interview is set for each row: the encoder does the same from the row.
 const bank=[...policyConfig.bank]
@@ -212,6 +213,8 @@ async function act(state,input,ops,row,mode){
   // New nodes come first, as in the rest of the training set, unless a name changes hands here.
   if(!later.size)ops=[...ops.filter(o=>o[0]==='node'),...ops.filter(o=>o[0]!=='node')]
   let serial=state.scene.serial
+  // The words of the message that speak of all the nodes: "all nodes", "every node", "everything".
+  const everything=values.find(w=>{const t=said(w).split(' ');return t.some(k=>parameterBook.universal.includes(k))&&!t.some(k=>lookupBook.kind[k]==='edge')})
   const point=label=>{
     const id=ids.get(low(label))
     need(id,'an object from another part')
@@ -230,7 +233,7 @@ async function act(state,input,ops,row,mode){
     // A node that the message does not name, in a message that speaks of all of them ("all nodes", "every node",
     // "everything"): one lookup of those words gives every node, without those the message leaves out. Which
     // nodes that is, is the tool's to say; the message must then work on each of them.
-    const every=!named?values.find(w=>{const t=said(w).split(' ');return t.some(k=>parameterBook.universal.includes(k))&&!t.some(k=>lookupBook.kind[k]==='edge')}):undefined
+    const every=!named?everything:undefined
     if(every){
       calls.push({type:'tool.draw-find',args:{query:every.id}});found.push('all')
       for(const o of before)if(o.kind==='node')known.add(o.id)
@@ -262,7 +265,42 @@ async function act(state,input,ops,row,mode){
   const answer=ops.find(o=>o[0]==='answer')
   ops=ops.filter(o=>o[0]!=='answer')
   let layout,moved=new Map(),focus,byTool,switched
-  for(const [op,a,b,c] of ops){
+  // Version 13 of execution: the same change for two or more nodes that the message does not name, in a message
+  // that speaks of all of them, is one call on the row that the lookup of those words gives. rows: the index of
+  // the first operation of such a run -> the operations of the run. The nodes of a row count as worked on.
+  const rows=new Map(),inRow=new Set(),rowUsed=new Set()
+  if(active.host.setTargets&&everything){
+    const whole=o=>['colour','shape','grow','shrink','delete'].includes(o[0])&&!value(o[1])&&ids.has(low(o[1]))&&!known.has(ids.get(low(o[1])))
+    for(let i=0;i<ops.length;){
+      let j=i
+      if(whole(ops[i]))while(j+1<ops.length&&whole(ops[j+1])&&ops[j+1][0]===ops[i][0]&&ops[j+1][2]===ops[i][2])j++
+      if(j>i){
+        rows.set(i,ops.slice(i,j+1))
+        for(let k=i+1;k<=j;k++)inRow.add(k)
+      }
+      i=j+1
+    }
+  }
+  for(const [at,[op,a,b,c]] of ops.entries()){
+    if(inRow.has(at))continue
+    if(rows.has(at)){
+      const run=rows.get(at),members=run.map(o=>point(o[1]))
+      const type=op==='delete'?'tool.draw-delete':op==='grow'||op==='shrink'?'tool.draw-scale':'tool.draw-set'
+      const value=op==='colour'||op==='shape'?word(b):undefined
+      calls.push(enc=>({type,args:{target:last(enc,type,'target'),...op==='delete'?{}:op==='grow'||op==='shrink'?{direction:'p.'+op}:{property:'p.'+op,value}}}))
+      for(const target of members){
+        rowUsed.add(target)
+        const o=want.get(target)
+        if(op==='colour'||op==='shape')o[op]=b
+        else if(op==='grow'||op==='shrink')o.size=op
+        else{
+          want.delete(target);ids.delete(low(run[members.indexOf(target)][1]))
+          for(const [k,e] of want)if(e.kind==='edge'&&(e.start===target||e.end===target))want.delete(k)
+        }
+      }
+      tally('one call on a row of '+(members.length>6?'7 or more':members.length))
+      continue
+    }
     if(op==='links'){
       // ["links"] or ["links","ring"]: every node is selected and the selection is connected as the layout
       // suggests. Which arrows, and their labels, is the tool's to decide: what is declared is the call.
@@ -393,7 +431,7 @@ async function act(state,input,ops,row,mode){
     else if(!ops.length)calls.push(remark)
   }
   // A lookup through the register is taught only when the message works on every node it gives.
-  const used=new Set(calls.filter(c=>typeof c!=='function'&&c.type!=='tool.draw-find').flatMap(c=>Object.values(c.args)))
+  const used=new Set([...calls.filter(c=>typeof c!=='function'&&c.type!=='tool.draw-find').flatMap(c=>Object.values(c.args)),...rowUsed])
   need(found.every(set=>set===null||set==='all'||set.length<2||set.every(k=>used.has(k))),'lookup found something else')
   const expectedStart=digest([tx.enc.features,tx.enc.handles]),expectedInput=digest([tx.enc.features]),targets=[]
   let i=0

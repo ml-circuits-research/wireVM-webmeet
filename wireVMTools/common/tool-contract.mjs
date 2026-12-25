@@ -7,6 +7,7 @@ import {extensions,extensionProfile,extensionEffects} from '../diagram/extension
 
 import {endpointProfile} from '../diagram/endpoint-menu.mjs'
 import {targetProfile,targetOperations} from '../diagram/target-menu.mjs'
+import {selectionProfile,selectionEffects,selectionOperations} from '../diagram/selection-menu.mjs'
 
 const {profile,effects,host}=declarations
 let endpoints,targets
@@ -65,7 +66,7 @@ export function checkLinks(wires,mem){
   }
 }
 
-export function checkEffect(wires,mem,writes=[],endpointHints=false,targetHints=false){
+export function checkEffect(wires,mem,writes=[],endpointHints=false,targetHints=false,setTargets=false){
   let table=wires[0]?.type===connect?extended:extensions.includes(wires[0]?.type)?declared(false,true):declarations
   if(endpointHints&&wires[0]?.type==='tool.draw-arrow'){
     endpoints??={profile:endpointProfile(profile),effects}
@@ -75,6 +76,9 @@ export function checkEffect(wires,mem,writes=[],endpointHints=false,targetHints=
     targets??={profile:targetProfile(profile),effects}
     table=targets
   }
+  // Version 13 of execution: the lookup may give a row, and three edits may take one as their target.
+  if(setTargets&&(wires[0]?.type==='tool.draw-find'||selectionOperations.includes(wires[0]?.type)))
+    table={profile:selectionProfile(table.profile),effects:selectionEffects(table.effects)}
   // Asking for a node that is already there only finds it. The result is that of a lookup.
   if(wires[0]?.type==='tool.draw-node'&&wires[1]?.type==='draw.outcome')
     table={...table,effects:{...table.effects,'tool.draw-node':table.effects['tool.draw-find']}}

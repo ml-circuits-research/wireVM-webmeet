@@ -59,6 +59,11 @@ export function editorExecution(parameters=editorParameters){
 //      discussionOff and discussionWord of the parameter book). Owner, 25 December. Before it the name of the box
 //      reached the policy as the content of a name, as a node's would, and "Turn auto-draw off." drew a node
 //      called auto-draw: 6 of 12 common wordings switched the box. An archive needs a fit for this version.
+//  13  under test: version 12 where a lookup of all of a kind also gives a row, the nodes it found as one thing,
+//      and a change of look, of size or a deletion may take that row as its target: one call for all the nodes in
+//      place of one call a node (wireVMTools/diagram/selection-menu.mjs). Owner, 25 December: a request about all
+//      nodes changed five or six at most, the longest run a fit had seen. The menu allows one class more in the
+//      slot target of three operations, so an archive needs a fit for this version.
 // visible: the words of the books of the editor that a version by role shows the policy, as a file pinned by its
 // hash. The books go on growing with the tools; a fitted model keeps the words it was fitted with.
 const light=Object.freeze({...editorExecution(),statesMisses:true,statesUntouched:true,reuseNodes:true,reuseArrows:true,
@@ -153,6 +158,19 @@ export const executions=Object.freeze({
   12:Object.freeze({
     host:Object.freeze({...light,layoutOrder:true,variedReplies:true,reshapeArranges:true,fullReplies:true}),
     extensions:true,
+    placeholders:'role',
+    visible:'visible-words-12.json',
+    visibleSha256:'ac736b63c2c5d1443ed1d3e93bb419961fdc622fc23c075f3181a9ad2bf62c1f',
+    words:'structure-words.json',
+    wordsSha256:'6c7a79597545a25c076cab8faa6ca8610091332f8631331da97d1fc2e83644af',
+    unknown:'coded',
+    splitter:'cutter-r3.json'
+  }),
+  13:Object.freeze({
+    host:Object.freeze({...light,layoutOrder:true,variedReplies:true,reshapeArranges:true,fullReplies:true,setTargets:true}),
+    extensions:true,
+    // Read before the menu is compiled, as extensions is: the slot target of three edits takes a row.
+    setTargets:true,
     placeholders:'role',
     visible:'visible-words-12.json',
     visibleSha256:'ac736b63c2c5d1443ed1d3e93bb419961fdc622fc23c075f3181a9ad2bf62c1f',

@@ -7,6 +7,7 @@ import {checkEffect,checkMenu,checkLinks} from './tool-contract.mjs'
 import {direction,draw,digest,discussedNode} from '../diagram/draw.mjs'
 import {endpointValue} from '../diagram/endpoint-menu.mjs'
 import {targetValue} from '../diagram/target-menu.mjs'
+import {selectionValue} from '../diagram/selection-menu.mjs'
 import {requestScope} from '../diagram/parameters/index.mjs'
 // Records can come back from a snapshot with another field order. Arrays stay ordered.
 const same=(a,b)=>a===b||Boolean(a&&b&&typeof a==='object'&&typeof b==='object'&&
@@ -161,7 +162,8 @@ export function begin(c,parse,s,sentences,provided=[]){
         counted&&k==='name'||
         linked&&relation.accepts(type,k,w,mem)||
         c.endpointHints&&endpointValue(type,k,w,evidence,mem)||
-        c.targetHints&&targetValue(type,k,w,evidence,mem)),'Missing or incompatible reference '+v)
+        c.targetHints&&targetValue(type,k,w,evidence,mem)||
+        c.setTargets&&selectionValue(type,k,w)),'Missing or incompatible reference '+v)
       if(k==='distance')check(evidence.has(v),'Distance needs explicit evidence')
       if(object(w))item(v)
       if(w.type==='draw.revision')check(v===revision,'Stale revision')
@@ -204,7 +206,7 @@ export function begin(c,parse,s,sentences,provided=[]){
     const writes=[...(changedDocument?['document']:[]),...(changedMemory?['memory']:[])]
     if(linked)relation.check(results,mem,writes)
     else if(counted)quantity.check(results,mem,writes)
-    else checkEffect(results,mem,writes,c.endpointHints,c.targetHints)
+    else checkEffect(results,mem,writes,c.endpointHints,c.targetHints,c.setTargets)
     if(changedDocument){
       if(previous.scene!==scene)verifyEdits(c,previous.scene,scene,results,revision)
       graph=changeState(c,graph,'document',{scene,focus,pending})

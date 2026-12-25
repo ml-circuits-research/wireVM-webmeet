@@ -8,7 +8,7 @@ import {layoutParameters} from './parameters/layout.mjs'
 import {selectedScope} from './parameters/scope.mjs'
 import {parameters} from './parameters/index.mjs'
 import {asksFor} from './parameters/request.mjs'
-import {saidEdit,saidSeries,saidLinks,saidSketch} from './said.mjs'
+import {saidEdit,saidSeries,saidLinks,saidSketch,saidRow} from './said.mjs'
 import {resolveReference,targetParameters} from './parameters/target.mjs'
 import {shortId} from './parameters/references.mjs'
 import {connectParameters} from './parameters/connect.mjs'
@@ -104,6 +104,10 @@ export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same,scope,regist
         ...matches.map(k=>ref('object',k)),...result.basis.map(reason=>str('basis',reason)),
         ...result.guessed?[atom('guessed',result.guessed)]:[],
         ...(result.skipped??[]).map(token=>str('skipped',token)))
+    // Version 13 of execution: all of a kind is also given as a row, the nodes of the lookup as one thing that
+    // an edit can take as its target. What the message leaves out is not in it.
+    if(c.setTargets&&matches.length>1&&result.basis.every(reason=>reason==='all of a kind'))
+      add('selection',ref('source',by),...matches.map(k=>ref('member',k)))
   }else if(op==='ask'||op==='ask-link'){
     pending=[a.problem,a.anchor||'',matches]
     put(question(id(),pending))
@@ -266,6 +270,25 @@ export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same,scope,regist
         a=connectParameters(c,scene,focus,a,args,scope,evidence,mem)
       }else if(c.targetHints&&mem.get(args.target)?.type==='vm.value'){
         a=targetParameters(c,scene,focus,op,a,args,scope,evidence,mem)
+      }else if(Array.isArray(a.target)){
+        // A row of nodes: the edit on each of them, each under the rules that hold for one. A node that a rule
+        // keeps is left and said; the others are changed. Where a rule keeps every one, the call is refused by it.
+        check(c.setTargets&&['set','scale','delete'].includes(op)&&a.target.length>1,'A row of nodes is no target here')
+        const done=[],kept=[]
+        for(const target of a.target){
+          try{
+            const each=parameters(c,scene,op,{...a,target},scope)
+            ;[scene]=edit(c,scene,op,each,false)
+            done.push(target)
+          }catch(error){
+            if(!kept.length&&!done.length&&target===a.target.at(-1))throw error
+            kept.push([target,error])
+          }
+        }
+        if(!done.length)throw kept[0][1]
+        const said=[...new Set(kept.map(([,error])=>error.message))]
+        series={said:[saidRow(c,op,old,scene,done),...said].join(' ')}
+        focus=''
       }else{
         const updated=c.linkParameters?.(c,scene,a,scope,{type:'tool.draw-'+op,args,mem,evidence})
         if(updated?.resolution){
@@ -273,7 +296,7 @@ export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same,scope,regist
           a=updated.resolved
         }else a=parameters(c,scene,op,a,scope)
       }
-      const newInTurn=op==='set'&&a.property==='shape'&&!s.scene.objects.some(o=>o.id===a.target)
+      const newInTurn=op==='set'&&a.property==='shape'&&!Array.isArray(a.target)&&!s.scene.objects.some(o=>o.id===a.target)
       if(op==='node'&&c.reuseNodes){
         check(!Object.hasOwn(book.arrowSymbol,a.name.trim()),'An arrow sign is not a name.')
         // A node asked for by the name of one that was on the drawing before this message is that node.
@@ -298,6 +321,8 @@ export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same,scope,regist
       // A series of nodes from one call: the tool read their names from the message.
       if(series){
         // links and sketch have made their edits above.
+      }else if(Array.isArray(a.target)){
+        // The row has been edited above.
       }else if(op==='node'&&a.series){
         for(const name of a.series)[scene,focus]=edit(c,scene,op,{...a,name,series:undefined},newInTurn)
         series=a.series

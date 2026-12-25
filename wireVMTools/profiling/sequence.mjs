@@ -4,6 +4,7 @@ import {connect,connectionProfile,connectionHost} from '../diagram/connection-me
 import {extensions,extensionProfile,extensionHost} from '../diagram/extension-menu.mjs'
 import {endpointProfile,endpointMenu,endpointDigest} from '../diagram/endpoint-menu.mjs'
 import {targetProfile,targetMenu,targetDigest} from '../diagram/target-menu.mjs'
+import {selectionProfile,selectionMenu,selectionDigest} from '../diagram/selection-menu.mjs'
 import {interviewTools} from './interview.mjs'
 import {answerScores} from './scores.mjs'
 import {compileMenu,argumentWidth} from '../common/policy-contract.mjs'
@@ -93,6 +94,12 @@ export async function interviewPolicy(runtime,settings,{available=settings.bank,
     profile=targetProfile(profile)
     lib={...lib,profile:targetProfile(lib.profile)}
   }
+  // Version 13 of execution: a row of nodes may be the target of three edits.
+  if(host.setTargets){
+    config=selectionMenu(config)
+    profile=selectionProfile(profile)
+    lib={...lib,profile:selectionProfile(lib.profile)}
+  }
   const questions=questionReadings(runtime,settings)
   const catalog=new Set(config.public.map(w=>w.id))
   // At least a call wire and a decision are added per step. The visible window
@@ -107,6 +114,7 @@ export async function interviewPolicy(runtime,settings,{available=settings.bank,
     limit:config.limit,state:settings.state,context:settings.context,questions:settings.questions}
   if(host.endpointHints)Object.assign(contract,{endpointDigest,currentSlots:config.currentSlots})
   if(host.targetHints)Object.assign(contract,{targetDigest,currentSlots:config.currentSlots})
+  if(host.setTargets)Object.assign(contract,{selectionDigest})
   config.dataset=await digest(contract)
   const active={...host,limit:config.limit,workingWires:config.workingWires,positions}
   const owner=t=>tools.operations.includes(t)?'profiling':registry.owner(t)

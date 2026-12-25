@@ -57,7 +57,8 @@ test('a model is run by its version of execution and by nothing else',()=>{
   assert.notEqual(one.project,two.project)
   assert.equal(execution(11).host.fullReplies,true)
   assert(execution(12).books.includes('auto-draw')&&!execution(11).books.includes('auto-draw'))
-  assert.throws(()=>execution(13),/Unknown execution version/)
+  assert.equal(execution(13).setTargets,true)
+  assert.throws(()=>execution(14),/Unknown execution version/)
 })
 test('by role: a word is the content of a name where the reading puts it in a nominal; a verb never is',()=>{
   const visible=new Set(['a','the','box','it'])
