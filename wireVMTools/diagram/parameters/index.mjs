@@ -15,6 +15,7 @@ import lookupBook from '../lookup-book.mjs'
 import registerBook from '../register-book.mjs'
 import {outOfReach,nameOutOfReach,pointsBack,leftAlone} from './negation.mjs'
 import {field,folded,formOf,occurrences,requestScope,targetScope} from './scope.mjs'
+import {asksFor} from './request.mjs'
 export {requestScope}
 
 // A node that the message puts under a negation is not changed: see negation.mjs.
@@ -67,12 +68,24 @@ function renamed(c,scene,op,a,context){
   const slots=(w,key)=>w.slots.filter(([k])=>k===key).map(([,,v])=>v)
   for(const rows of context.sentences??[])for(const w of rows){
     if(w.type!=='syntax.clause'||book.copula.includes(folded(slots(w,'auxiliary')[0]??slots(w,'verb')[0])))continue
-    const within=(ids,span)=>span.length>0&&span.every(p=>p.wires.some(id=>ids.includes(id)))
     const subjects=slots(w,'subject'),complements=slots(w,'complement')
-    if(within(subjects,fresh.filter(p=>p.wires.some(id=>subjects.includes(id))))&&fresh.some(p=>p.wires.some(id=>subjects.includes(id)))&&
-       old.some(p=>p.wires.some(id=>complements.includes(id))))
+    // Only where the clause acts on the node itself. The name as the subject of another clause may be a naming all
+    // the same, "In the end Parser won by a small margin": 54 taught rows that a wider form refused.
+    if(fresh.some(p=>p.wires.some(id=>subjects.includes(id)))&&old.some(p=>p.wires.some(id=>complements.includes(id))))
       refuse('That tells what “'+name.trim()+'” did to “'+node.label+'”, so I renamed nothing.','the new name is the subject of a clause that acts on the node')
   }
+}
+
+// The name of the box Auto-draw is no name for a node. Where the reading gives no verb, "Untick auto-draw.",
+// "Auto draw: off", "I want auto-draw off.", a fit that is shown the words of the box still drew a node named
+// after it. Every word of the name is one the editor has for the box or for switching it, and one of them names it.
+function boxName(c,a){
+  if(!c.extensions||a.series||typeof a.name!=='string')return
+  const said=folded(a.name).split(' ').map(w=>w.replace(/[:;,.!?]+$/u,'')).filter(Boolean)
+  if(said.length&&said.some(w=>book.discussionName.includes(w))&&said.every(w=>book.discussionWord.includes(w)||book.discussionOff.includes(w)))
+    throw Object.assign(Error('“'+a.name.trim()+'” is the Auto-draw box, not a node. Say “turn auto-draw off” or “turn auto-draw on” to switch it.'),
+      {resolution:{rule:'discussion',decision:'refuse',confidence:'strong',overrode:false,hint:{...a},reason:'the name is made of the words of the box Auto-draw',
+        segment:null,consumed:[],used:[],skipped:[]}})
 }
 
 export function parameters(c,scene,op,a,context){
@@ -80,6 +93,7 @@ export function parameters(c,scene,op,a,context){
   if(c.parameterRules?.negation&&op!=='arrow')guard(c,scene,op,a,context)
   const settled=resolved(c,scene,op,a,context)
   if(c.parameterRules?.name)renamed(c,scene,op,settled,context)
+  if(op==='node')boxName(c,settled)
   if(c.parameterRules?.negation&&op==='arrow')guard(c,scene,op,settled,context)
   // An arrow asked for where one already runs between the same two nodes in the same direction is refused, and the
   // reply says that it is there. Unless the request asks for one more: "a second arrow", "another arrow".
@@ -182,6 +196,33 @@ function resolved(c,scene,op,a,context){
         throw Object.assign(Error('The message asks for a layout and names nothing to delete, so “'+label+'” stays.'),
           {resolution:{rule:'delete',decision:'refuse',confidence:'strong',overrode:false,hint:{...a},
             reason:'a layout is asked for; the node is not looked up, not named and not pointed back at',segment:null,consumed:[],used:[],skipped:[]}})
+    }
+    // A node that a told sentence only mentions is not deleted by it: "I called the number on the tag. Mr Bryce
+    // answered the phone." deleted the node Tag and its two arrows in a fit of 25 December. The part of the message
+    // asks for nothing, holds no word of removing and does not say that the node is unwanted; the node is named in
+    // it, in a clause with a verb, and is the subject of none. "Kiln goes.", "Kiln can go.", "Out with Kiln." and
+    // "We do not need Kiln." delete as before: read from the 775 taught rows that a wider form refused.
+    if(c.parameterRules?.negation&&context.sentences?.length&&!asksFor(c,context)&&
+       !context.parts.some(p=>!p.literal&&!p.symbol&&formOf(book.removeWord,p.key))){
+      const part=(w,key)=>w.slots.filter(([k])=>k===key).map(([,,v])=>v)
+      const clauses=context.sentences.flatMap(rows=>rows.filter(w=>w.type==='syntax.clause'))
+      const unwanted=clauses.some(w=>part(w,'negation').length&&book.wantVerb.includes(folded(part(w,'verb')[0])))
+      const told=clauses.some(w=>part(w,'verb').length&&part(w,'form')[0]!=='fragment'),loose=clauses.some(w=>part(w,'form')[0]==='fragment')
+      // The subjects, with the members of a coordination among them.
+      const wires=new Map(context.sentences.flatMap(rows=>rows.map(w=>[w.id,w])))
+      const open=id=>wires.get(id)?.type==='syntax.coordination'?part(wires.get(id),'conjunct').flatMap(open):[id]
+      const subjects=new Set(clauses.flatMap(w=>part(w,'subject').flatMap(open)))
+      const named=occurrences(context.parts,scene.objects.find(o=>o.id===a.target)?.label??'').flat()
+      // What the speaker acts on himself is meant: "Sorry, I meant Kiln." The tag of the story hangs from "the
+      // number" by "on".
+      const said=id=>(wires.get(id)?.slots??[]).filter(t=>t[1]==='str').flatMap(t=>folded(t[2]).split(' '))
+      const meant=new Set(clauses.filter(w=>part(w,'subject').some(id=>said(id).some(k=>book.speaker.includes(k)))).flatMap(w=>part(w,'complement').flatMap(open)))
+      if(named.length&&told&&!loose&&!unwanted&&!named.some(p=>p.wires.some(id=>subjects.has(id)||meant.has(id)))){
+        const label=scene.objects.find(o=>o.id===a.target).label
+        throw Object.assign(Error('That tells something about “'+label+'” and does not ask to delete it, so it stays.'),
+          {resolution:{rule:'delete',decision:'refuse',confidence:'strong',overrode:false,hint:{...a},
+            reason:'the node is only mentioned in a statement: no request, no word of removing, not the subject of a clause',segment:null,consumed:[],used:[],skipped:[]}})
+      }
     }
     // All of a kind goes only where the message says so in a word of removing. Review of 25 December, 03:45: two
     // runs of deletions over every node of a drawing, nine nodes, answered a request for a layout and a question

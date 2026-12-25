@@ -49,6 +49,12 @@
     "/^\\d+$/u",
     "/[\\p{L}\\p{N}\\p{M}]+/gu"
   ],
+  "diagram/parameters/index.mjs": [
+    "/[:;,.!?]+$/u"
+  ],
+  "diagram/parameters/negation.mjs": [
+    "/^\\p{N}/u"
+  ],
   "diagram/parameters/whole-name.mjs": [
     "/^[\\p{Lu}\\p{N}]/u",
     "/^[\\p{L}\\p{N}]$/u",
@@ -62,11 +68,20 @@
     "/^-?\\d+,-?\\d+( -?\\d+,-?\\d+)*$/",
     "/[ ,]/"
   ],
+  "diagram/sketch.mjs": [
+    "/^\\p{Lu}/u",
+    "/^\\p{N}/u",
+    "/^\\p{Lu}/u"
+  ],
   "diagram/svg.mjs": [
     "/../g",
     "/../g",
     "/<g id=\"(obj\\d+)\" data-kind=\"(\\w+)\"([^>]*)>([\\s\\S]*?)<\\/g>/g",
     "/<g data-kind=\"bar\" data-label=\"([^\"]*)\" data-value=\"([^\"]*)\">/g"
+  ],
+  "misc/acknowledge.mjs": [
+    "/’/g",
+    "/^(['’]|n['’]t$)/"
   ],
   "misc/reply.mjs": [
     "/ +(?=@[a-zA-Z0-9_.-]+ syntax\\.)/g"
@@ -81,17 +96,5 @@
     "/(?:ing|ed|s)$/",
     "/([bdgmnprt])\\1$/",
     "/e$/"
-  ],
-  "diagram/sketch.mjs": [
-    "/^\\p{Lu}/u",
-    "/^\\p{N}/u",
-    "/^\\p{Lu}/u"
-  ],
-  "diagram/parameters/negation.mjs": [
-    "/^\\p{N}/u"
-  ],
-  "misc/acknowledge.mjs": [
-    "/’/g",
-    "/^(['’]|n['’]t$)/"
   ]
 }

@@ -644,6 +644,14 @@ export default {
     "suspend",
     "cancel"
   ],
+  "discussionName": [
+    "auto-draw",
+    "autodraw",
+    "auto",
+    "automatic",
+    "auto-drawing",
+    "autodrawing"
+  ],
   "discussionWord": [
     "auto-draw",
     "autodraw",
@@ -651,6 +659,8 @@ export default {
     "automatic",
     "auto-drawing",
     "autodrawing",
+    "draw",
+    "drawing",
     "checkbox",
     "toggle",
     "option",

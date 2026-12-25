@@ -35,3 +35,27 @@ test('the name of another node is not given to a second one',()=>{
     w('x2','relation',['marker','to'],['from','→x0'],['to','→x3']),w('x3','nominal',['head','Dina'])]))
   assert.throws(()=>parameters(c,scene,'rename',{target:id('Biscuit'),name:'Dina'},dina),/“Dina” is already the name of another node, so “Biscuit” keeps its name/)
 })
+
+test('a node that a told sentence only mentions is not deleted by it',()=>{
+  const rules={...c,parameterRules:{delete:true,negation:true}}
+  // "I called the number on the lamp. Dina answered the phone."
+  const told=()=>requestScope(reading([w('x0','nominal',['head','I']),w('x1','clause',['form','declarative'],['verb','called'],['subject','→x0'],['complement','→x2']),
+    w('x2','nominal',['dependent','the'],['head','number']),w('x3','relation',['marker','on'],['from','→x2'],['to','→x4']),w('x4','nominal',['dependent','the'],['head','Lamp'])]))
+  assert.throws(()=>parameters(rules,scene,'delete',{target:id('Lamp')},told()),/tells something about “Lamp” and does not ask to delete it, so it stays/)
+  // "Lamp goes.", "Out with Lamp.", "Sorry, I meant Lamp.", "We do not need Lamp." and "Remove Lamp." delete.
+  const goes=requestScope(reading([w('x0','nominal',['head','Lamp']),w('x1','clause',['form','declarative'],['verb','goes'],['subject','→x0'])]))
+  const out=requestScope(reading([w('x0','clause',['form','fragment'],['modifier','Out']),w('x1','relation',['marker','with'],['from','→x0'],['to','→x2']),w('x2','nominal',['head','Lamp'])]))
+  const meant=requestScope(reading([w('x0','nominal',['head','I']),w('x1','clause',['form','declarative'],['discourse','Sorry'],['verb','meant'],['subject','→x0'],['complement','→x2']),w('x2','nominal',['head','Lamp'])]))
+  const need=requestScope(reading([w('x0','nominal',['head','We']),w('x1','clause',['form','declarative'],['auxiliary','do'],['negation','not'],['verb','need'],['subject','→x0'],['complement','→x2']),
+    w('x2','nominal',['dependent','the'],['head','light']),w('x3','relation',['marker','of'],['from','→x2'],['to','→x4']),w('x4','nominal',['head','Lamp'])]))
+  const remove=requestScope(reading([w('x0','clause',['form','imperative'],['verb','Remove'],['complement','→x1']),w('x1','nominal',['head','Lamp'])]))
+  for(const scope of [goes,out,meant,need,remove])assert.equal(parameters(rules,scene,'delete',{target:id('Lamp')},scope).target,id('Lamp'))
+})
+test('the name of the box Auto-draw is no name for a node',()=>{
+  const box={...c,extensions:true,parameterRules:{}}
+  const scope=()=>requestScope(reading([w('x0','nominal',['dependent','Untick'],['head','auto-draw']),w('x1','clause',['form','fragment'])]))
+  for(const name of ['auto-draw','Untick auto-draw','auto-draw off','Auto draw: off'])
+    assert.throws(()=>parameters(box,scene,'node',{name},scope()),/is the Auto-draw box, not a node/)
+  // A name with another word in it is a name: "Auto parts", "Draw bridge".
+  for(const name of ['Auto parts','Draw bridge','Autopilot'])assert.equal(parameters(box,scene,'node',{name},scope()).name,name)
+})
