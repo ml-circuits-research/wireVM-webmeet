@@ -16,7 +16,7 @@
   "inputCondition": "input4",
   "passes": 3,
   "lr": 6e-05,
-  "steps": 23656,
+  "steps": 35856,
   "acknowledgement": true,
   "profileBalance": {
    "tool.profile-infer": {
@@ -65,7 +65,7 @@
   },
   "composeKnowledge": true,
   "inheritedPrefix": true,
-  "execution": 9,
+  "execution": 10,
   "continues": "fit.zip",
   "agreement": {
    "version": "match110.draw.view.v1",
@@ -79,20 +79,17 @@
     11216213402,
     11216213403
    ],
-   "registry": "f095db4595d233c1bc251fc5665c8e2f66bda0404a0ec7a4d3635f0c59733e04"
+   "registry": "1fd2e7aaedf94abe899c36eadf36f71ad44cd775fd489070f31ece791d0e4738"
   },
   "starts162": {
-   "trial": "fit-pass2",
+   "trial": "fit-pass3",
    "folders": [
     "allk2/old7",
-    "v12/data"
+    "v15/data"
    ],
-   "passes": 2
-  },
-  "advanced": {
-   "source": "21dbbe3e1694ccf5b837e385f4a198164b5a3081219bd2edf203acbca43d440d",
-   "execution": 8
+   "passes": 3,
+   "leftOut": 110
   }
  },
- "sha256": "0f33617af388aacf3b7616ba307040af87afe44af5c220d005d7b89d660c2ded"
+ "sha256": "ee5c6c1137fe3ef98874d82c05e0106d1b54957d625304845d710108ebb2115d"
 }

@@ -14,6 +14,11 @@ import {installCircuits} from '../../../models/common/circuit-policy.mjs'
 import {sentences} from '../../../models/common/training/translate.mjs'
 import {aligned,close} from '../contrasts74/reader.mjs'
 import {initial,start} from '../../../wireVMTools/diagram/scene.mjs'
+import {withInitialQuestion} from '../connections86/context.mjs'
+import {policyConfig} from '../../../models/profiling/interview/policy-config.mjs'
+// QUESTION=1: every story starts with a question of the interview open, as after a greeting that the policy
+// answered with a question.
+const opening=process.env.QUESTION==='1'?policyConfig.questions.readings.find(v=>v.id===policyConfig.bank[0].id):null
 
 const [weights,demosFile,outFile]=process.argv.slice(2)
 const demos=JSON.parse(readFileSync(demosFile,'utf8'))
@@ -23,6 +28,7 @@ installCircuits(model,projector(runtime.execution))
 const stories=[],total={stories:demos.length,messages:0,nodes:0,arrows:0,profileMessages:0,scores:0,questions:0,severalQuestions:0,refused:0,harm:0,failed:0}
 for(const demo of demos){
   let state=start(initial([]))
+  if(opening)state=withInitialQuestion(runtime,state,{axis:opening.id,prompt:opening.prompt,syntax:opening.syntax})
   const row={id:demo.id??demo.title,messages:0,profileMessages:0,questions:0,refused:0,harm:0,failed:0,turns:[]}
   for(const {say} of demo.turns){
     let r
