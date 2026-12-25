@@ -1,6 +1,6 @@
 # Plan: desenarea în WebMeet
 
-Starea e în [status.md](status.md). Review-ul din [review.md](review.md) vine o dată la trei ore sau când îl cere proprietarul. Planul și starea se rescriu cel puțin o dată pe oră cât se lucrează. Scris pe 25 decembrie, 15:35.
+Starea e în [status.md](status.md). Review-ul din [review.md](review.md) vine o dată la trei ore sau când îl cere proprietarul. Planul și starea se rescriu cel puțin o dată pe oră cât se lucrează. Scris pe 25 decembrie, 15:51.
 
 ## Hotărârile proprietarului
 
@@ -36,7 +36,12 @@ Pe pagină: **wireVSS 3.0.174** (25 decembrie, 15:33). Față de 2.2.173, pe set
 
 1. **Antrenarea următoare, cu runda în voci reale** (2.173 de conversații; fiecare apel a primit 36 de cereri reale către asistenți ca model de voce). Fără `conv-11`, ca să văd dacă profilul revine. Se judecă pe formulările nevăzute și pe desenele întregi.
 2. **Încă date pe formulările nevăzute**, în același fel, pe felurile de cerere cu cele mai multe greșeli: referințe („the other one”, „the second”), două mesaje la rând, liste cu liniuțe, expresii de timp.
-3. **Viteza pe telefon.** Măsurat cu procesorul încetinit de 6 ori: 2,1 s în medie, 3,9 s cel mult; două treimi modelul de unelte, o treime cititorul de sintaxă. Întâi profilul pe funcții, apoi buclele cele mai grele în WebAssembly și starea calculată o singură dată pe mesaj.
+3. **Viteza pe telefon.** Măsurat pe mesajul lung de șase propoziții: 0,76 s citirea sintaxei și 1 s modelul de unelte; cu procesorul încetinit de 6 ori, 2,1 s în medie pe mesajele din povești. Ce am aflat azi:
+   - Nucleul WebAssembly e deja vectorizat (45% din timpul modelului); buclele JavaScript iau 39%.
+   - **Cauza mare:** la fiecare pas al unei cereri rețeaua reface toată secvența, fiindcă firele vechi primesc „mesaje” de la apelul nou. Refolosirea pașilor câștigă azi doar 17%.
+   - Proba fără reantrenare (păstrez ce s-a calculat, adaug doar pozițiile noi) e de 3 ori mai rapidă, dar strică acuratețea: 129 de desene întregi din 1.049, față de 649. Respinsă.
+   - **Ce urmează:** o variantă antrenată în care mesajele de la apeluri ajung doar la cheile spre care arată modelul, nu în secvență. Atunci pașii se calculează incremental și exact. Cere schimbări în antrenare și în rularea din pagină, plus o antrenare; se judecă pe acuratețe și pe timp.
+   - Cititorul de sintaxă ia o treime până la jumătate din așteptare, în bucle JavaScript din soplang-nlu. Accelerarea lui cere schimbări în codul cititorului, fără să-i schimbe rezultatele.
 4. **„Același lucru și pentru X”**: mașina virtuală ține minte ultima editare, iar o operație nouă o repetă pe alt nod. Rezolvă felul de mesaj la care modelul vede prea puțin.
 5. **Cuvintele de gramatică scoase din unealta de desen**: unealta întreabă biblioteca `soplang-nlu/lib/words`, de care mașina are deja o copie verificată. Circa 110 cuvinte ies din liste.
 6. **Registrul de mulțimi cu etichete** ținut de mașină (pomenite, schimbate, create, găsite, excluse); „toate în afară de X” ca diferență de mulțimi.
