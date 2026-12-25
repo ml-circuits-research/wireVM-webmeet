@@ -44,7 +44,9 @@ kept = lambda p: int(hashlib.sha256(('wordings ' + p).encode()).hexdigest()[:8],
 # WITHOUT=n,x leaves out the written requests of starts162 whose id starts with one of the letters, in training and
 # in the checks alike. For a file that proved to teach harm: conv-n (ids n...), sending a node away without a verb
 # of removal, raised the cases with a node deleted unasked from 11 to 18 and 21 of 1,049 in two fits of 24 December.
-without = [x for x in os.environ.get('WITHOUT', '').split(',') if x]
+# conv-9c (ids 9c...), written on 25 December for the same kind of request, deleted a node of a replay story at a
+# told sentence in both passes measured. A job gives several, joined by a colon: n:9c.
+without = [x for x in os.environ.get('WITHOUT', '').replace(':', ',').split(',') if x]
 # Rows of earlier batches that contradict the rest and are left out of every fit from 25 December on, by their id:
 # left-out.jsonl of the batch, each with its reason. The first: an arrow sign between two names taught as a rename
 # ("MEN5689 → FOR6109"), while every other row draws an arrow for it (owner, 25 December: resolve contradictions
