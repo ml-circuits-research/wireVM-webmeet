@@ -263,6 +263,20 @@ async function act(state,input,ops,row,mode){
     known.add(id)
     return id
   }
+  // A name that the reading breaks up, "paint shed" with "paint" as a verb, is no value of its own. The node tool
+  // completes a name from a part of it (whole-name.mjs), so the part is what the policy is taught to point at: the
+  // nominal that holds most of the name and nothing else, the last one among equals. The row is kept only if the
+  // editor then draws the declared name, as for every row. It saves few rows: 1 of the 7 dropped for a name in a
+  // sample of 361 messages (25 December), since the tool needs a second mention of the name to complete it.
+  const part=label=>{
+    const all=low(label).split(' ')
+    if(all.length<2)return
+    const inside=values.map(w=>({id:w.id,words:said(w).split(' ')})).filter(({words})=>words.length<all.length&&all.some((_,i)=>words.every((k,j)=>all[i+j]===k)))
+    const longest=Math.max(0,...inside.map(x=>x.words.length))
+    const best=inside.filter(x=>x.words.length===longest).at(-1)
+    if(best)tally('a name pointed at by a part of it')
+    return best?.id
+  }
   // A shape may stand in the message in the plural, "into circles": the tool reads it as the shape.
   const word=x=>{const v=value(x)??value(x+'s')??value(x+'es');need(v,'word not reachable');return v}
   // The handle that the editor gave last for a kind of result, at the moment a call is chosen.
@@ -410,7 +424,7 @@ async function act(state,input,ops,row,mode){
       focus=point(a)
       calls.push({type:'tool.draw-select',args:{target:focus}})
     }else if(op==='node'){
-      const name=value(a),id='obj'+(++serial)
+      const name=value(a)??part(a),id='obj'+(++serial)
       need(name,'name not reachable')
       calls.push({type:'tool.draw-node',args:{name}})
       ids.set(low(a),id);known.add(id);want.set(id,{kind:'node',label:a,colour:'grey',shape:'rounded',size:'medium'})
