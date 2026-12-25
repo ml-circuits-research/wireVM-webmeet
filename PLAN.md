@@ -1,6 +1,6 @@
 # Plan: desenarea în WebMeet
 
-Starea e în [status.md](status.md). Review-ul din [review.md](review.md) vine o dată la trei ore sau când îl cere proprietarul. Planul și starea se rescriu cel puțin o dată pe oră cât se lucrează. Scris pe 25 decembrie, 13:40.
+Starea e în [status.md](status.md). Review-ul din [review.md](review.md) vine o dată la trei ore sau când îl cere proprietarul. Planul și starea se rescriu cel puțin o dată pe oră cât se lucrează. Scris pe 25 decembrie, 14:24.
 
 ## Hotărârile proprietarului
 
@@ -12,6 +12,7 @@ Starea e în [status.md](status.md). Review-ul din [review.md](review.md) vine o
 - **12:40.** Fără grabă cu publicarea: proprietarul testează spre seară. Aleg varianta cea mai bună și o public în după-amiaza asta.
 - **13:00.** Din propunerile review-ului de la 12:55 se iau cele care au sens. Reguli în unelte cât mai puține și mai compacte, cu sprijin de la mașina virtuală. Datele, documentația despre cum se fac lucrurile, construirea și arhitectura se țin în ordine.
 - **13:10.** Felul unui cuvânt și forma lui de bază se fac ca extensie separată în soplang-nlu, fără să fie atins ce există acolo.
+- **14:16.** Semantic-goal a fost ceva mai mare, care a eșuat: biblioteca de cuvinte se face doar pentru ce avem nevoie, refolosibilă, în soplang-nlu, fără amestec cu semantic-goal și fără dublură în mașina virtuală.
 
 ## Unde suntem
 
@@ -30,26 +31,30 @@ Pe pagină: **wireVSS 2.2.173** (25 decembrie, 10:40).
 
 Slăbiciuni găsite de review: de patru ori o formă pusă pe toate nodurile la o cerere de aranjare (21 de schimbări necerute); două ștergeri de rând, 12 noduri, oprite doar de regula de azi; ștergerile spuse blând scad.
 
-**Date azi:** 5.331 de conversații noi scrise de Opus 5.5, în opt runde; lotul are 11.581 (6.250 aseară). Ultimele trei runde răspund review-ului: forme la plural (283), aranjare față de formă pe tot desenul, ștergeri spuse blând, ștergeri de două-trei noduri, săgeți șterse, mesaje care nu cer nimic (458), întrebări despre desen care primesc răspuns (227, cu două operații noi în formatul de scriere).
+**Date azi:** 5.331 de conversații noi scrise de Opus 5.5, în opt runde; lotul are 11.581 (6.250 aseară). Ultimele trei runde răspund review-ului: forme la plural, aranjare față de formă, ștergeri, săgeți șterse, mesaje care nu cer nimic, întrebări despre desen care primesc răspuns.
 
-**În lucru acum:** antrenarea `runs/v22` (`gpu-0c61584c4bb8`, 372.052 de rânduri, trei treceri, gata pe la 14:25) pe toate rundele. Reconstrucția completă a rândurilor am oprit-o la jumătate: mai dura 20 de minute și aducea doar exemplele cu forme la plural din fișierele vechi; rămâne pentru antrenarea următoare.
+**De ce nu e publicat încă 3.0.174.** Antrenarea pe toate rundele (`runs/v22`) e mai bună la formele la plural (25 din 30 de noduri, față de 15), la „toate nodurile” (6 din 6 cereri) și la întrebări, dar are două defecte de ștergere:
+- Șterge un nod dintr-o poveste din Replay la o propoziție povestită. Bănuit: fișierul `conv-9c`, ștergeri spuse blând („X can go”). Același fel de date (`conv-n`) fusese scos pe 24 decembrie pentru același efect; am repetat greșeala.
+- Șterge nodul la „Mentor as well.”. Cauza e în construcția datelor: din mesajele care doar continuă mesajul dinainte treceau numai ștergerile, din două conversații scrise. Ștergerile care pierd un nod pe seturile de dezvoltare: 9, 14, 17 în trei antrenări la rând. Constructorul învață acum o ștergere doar unde mesajul o spune.
+
+**În lucru acum:** o antrenare scurtă fără `conv-9c`, ca să confirm cauza (pe la 14:40); reconstrucția tuturor rândurilor cu reparațiile de azi (`runs/v23/data`, pe la 14:55); apoi antrenarea finală, măsurare și publicare. Dacă nici ea nu e curată la ștergeri, public varianta măsurată de review la 12:55, care nu are aceste două defecte.
 
 **Făcut din lista review-ului, de la 13:00:**
-- Bucla peste o mulțime de noduri e a mașinii virtuale (`wireVMTools/common/sets.mjs`); unealta de desen editează un singur nod. A dispărut din unealtă lista celor trei operații și bucla ei. Șase fâșii de rânduri reconstruite ies identice octet cu octet.
-- În soplang-nlu, un modul adăugat (`lib/word-detail.mjs`): clasa unui cuvânt de gramatică, numerale, forma de bază a verbului, singularul substantivului. Cititorii și sintaxa lor nu sunt atinși.
+- Bucla peste o mulțime de noduri e a mașinii virtuale (`wireVMTools/common/sets.mjs`); unealta de desen editează un singur nod. Rândurile reconstruite ies identice octet cu octet.
+- Două reguli scoase, care nu mai refuzau nimic pe niciun set măsurat: ștergerea după o aranjare și „o întrebare nu schimbă nimic”. Circa 120 de rânduri mai puțin în unealtă.
+- Biblioteca de cuvinte `soplang-nlu/lib/words`, de sine stătătoare: cuvinte de gramatică pe clase, numerale, dacă un cuvânt scris e o formă a altuia. Mașina virtuală ține o copie verificată a ei; unealta de desen nu o folosește încă. Pe listele de gramatică ale uneltei cunoaște 110 din 114 cuvinte.
 - O eroare a uneltei: o formă la plural („diamonds”) era înțeleasă doar pentru primul nod al mesajului. Reparată.
-- Documentația are o secțiune despre desen, în engleză și română.
+- Documentația are o secțiune despre desen și un tabel cu ținta pentru mulțimi și starea fiecărei părți.
 
 ## Ce urmează, în ordine
 
-1. **Antrenarea `runs/v22` măsurată și publicată ca 3.0.174** în după-amiaza asta, cu varianta cea mai bună dintre `v18`, `v20`, `v21`, `v22`. Înainte de publicare scot regulile care nu mai refuză nimic pe seturile măsurate.
-2. **O singură regulă pentru ștergeri în locul celor cinci** (review, 5.2): un nod pleacă doar dacă mesajul îi cere ștergerea; altfel vizitatorul e întrebat. Pagina întreabă deja înaintea oricărei ștergeri, deci regula se sprijină pe asta. O fac după publicare și o judec pe seturile ascunse ale review-ului, fiindcă schimbă o acțiune distructivă.
-3. **Registrul de mulțimi cu etichete în starea conversației**, ținut de mașină (review, 6.1, 6.2, 6.4; forma propusă de proprietar): pomenite, schimbate, create, găsite, excluse. „Toate în afară de X” devine o diferență de mulțimi făcută înaintea apelurilor, nu un refuz pe fiecare nod.
-4. **Cuvintele de gramatică scoase din unealtă** (review, 5.4, 5.5): unealta întreabă modulul din soplang-nlu. Cere ca pagina să încarce tabelele de cuvinte, adică o versiune nouă a pachetului cititorului.
-5. **Răspunsurile la întrebări ca propoziții.** Acum sunt brute („rug (rounded, grey, medium, x=320, y=0) → Side table”). Modelul vede textul răspunsului, deci e o versiune nouă de execuție, cu măsurare.
-6. **Întrebări despre număr** („câte noduri sunt?”): operația există, dar nu înțelege pluralul; se leagă de punctul 4.
-7. **Reconstrucția tuturor rândurilor și o antrenare pe ele**, cu tot ce s-a reparat azi în unealtă.
-8. **Viteză, mai departe**: citirea sintaxei; buclele rețelei din JavaScript în WebAssembly.
+1. **Antrenarea finală, măsurată și publicată ca 3.0.174** în după-amiaza asta.
+2. **Cuvintele de gramatică scoase din unealtă** (review, 5.4, 5.5): unealta întreabă biblioteca. Circa 110 cuvinte ies din liste. Se face cu rândurile reconstruite, fiindcă schimbă ce recunoaște unealta.
+3. **Ștergerile.** Am măsurat pe rândurile învățate o singură regulă scrisă de mână („un nod pleacă doar dacă mesajul îi cere ștergerea”): recunoaște 76% din ștergerile cerute și ar lăsa să plece 5% din nodurile doar pomenite. Nu e destul de bună ca regulă. Pagina cere deja acordul vizitatorului înaintea oricărei ștergeri; propun ca acesta să rămână protecția, iar regulile de ștergere să iasă pe măsură ce nu mai refuză nimic. Aștept părerea review-ului.
+4. **Registrul de mulțimi cu etichete în starea conversației**, ținut de mașină (review, 6.1, 6.2, 6.4): pomenite, schimbate, create, găsite, excluse. „Toate în afară de X” devine o diferență de mulțimi făcută înaintea apelurilor.
+5. **Răspunsurile la întrebări ca propoziții** (acum sunt brute) și articolul greșit din „as a oval”. Modelul vede textul răspunsului, deci e o versiune nouă de execuție.
+6. **„Același lucru și pentru X”**: cere o operație nouă, care repetă ultima editare pe alt nod. Până atunci modelul nu mai învață să șteargă la astfel de mesaje.
+7. **Viteză, mai departe**: citirea sintaxei; buclele rețelei din JavaScript în WebAssembly.
 
 ## Ce vreau verificat la următorul review
 
