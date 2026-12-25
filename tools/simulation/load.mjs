@@ -11,6 +11,9 @@ import {policy,observer} from './arms.mjs'
 // compiled and return the runtime without weights; tools/simulation/starts162/menu.mjs reads the menu of a
 // version this way, before any archive of that version exists.
 export async function loadCandidate(mode,path,available,trace,{reusePrefix,profileCost,acknowledgement,partialResults,discussionFocus,circuits,execution,menuOnly}={}){
+  // WEBMEET_REUSE=1: every measuring script runs the policy with the cache of the earlier steps, as the page of
+  // 25 December does, whatever the script asks for. For the comparison of the two ways of running one archive.
+  if(process.env.WEBMEET_REUSE==='1')reusePrefix=true
   const bytes=Uint8Array.from(await readFile(path)).buffer
   const info=(await unpack(bytes)).get('manifest.json')
   if(info.mode!==mode||!info.simulation||info.interview)throw Error('Expected a joint simulation policy')
