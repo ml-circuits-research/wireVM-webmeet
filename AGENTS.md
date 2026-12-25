@@ -30,6 +30,7 @@ One home for each kind of data. The layout already exists: use it, do not invent
 - State in the case README whether a set is independent, used for choosing candidates, or development material whose failures were read.
 - No intermediate models in git, whatever the model. One place holds the model proposed for checking: `wireVM-webmeet/models/review/candidate.zip`, a fixed name overwritten each time. Put a model there only when you believe it is worth checking, and enter it in `status.md` with its exact settings. Intermediate rounds stay on the machine that made them and are deleted when their comparison is done. Measure on the path of the page: same splitter, tools and settings. State them. Publish only after the sealed table in `review.md` and the owner's agreement.
 - Record which batches a model was trained on. If a source cannot be traced to a home, list it as missing. Do not call the run reproducible.
+- Sources of wording for training data (owner, 25 December 2026): to give training requests the real variety of how people speak, a writer may be shown lines from any source that fits, as models of phrasing, without asking first. The owner's approval is needed only where a source with an unusual licence is used whole. The README of the batch says where the lines came from. The lines stay with the brief: a written conversation that repeats five words in a row of a line is left out. An evaluation case is never shown to a writer.
 
 ## Language
 
