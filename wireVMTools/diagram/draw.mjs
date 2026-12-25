@@ -46,7 +46,7 @@ export function direction(s,op){
   return [{...target,serial:Math.max(s.scene.serial,target.serial),revision:s.scene.revision+1},focus]
 }
 
-export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same,scope,register},draft){
+export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same,scope,register,row},draft){
   let {scene,focus,pending,revision,matches,history,response,svg,story}=draft
   scope=selectedScope(scope,args)
   const traceOffset=scope?.notes.length
@@ -270,26 +270,11 @@ export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same,scope,regist
         a=connectParameters(c,scene,focus,a,args,scope,evidence,mem)
       }else if(c.targetHints&&mem.get(args.target)?.type==='vm.value'){
         a=targetParameters(c,scene,focus,op,a,args,scope,evidence,mem)
-      }else if(Array.isArray(a.target)){
-        // A row of nodes: the edit on each of them, each under the rules that hold for one. A node that a rule
-        // keeps is left and said; the others are changed. Where a rule keeps every one, the call is refused by it.
-        check(c.setTargets&&['set','scale','delete'].includes(op)&&a.target.length>1,'A row of nodes is no target here')
-        const done=[],kept=[]
-        // The wording is read once, for the first node: what it gives, "circles" read as circle, holds for the rest.
-        let read
-        for(const target of a.target){
-          try{
-            const each=parameters(c,scene,op,{...a,...read,target},scope)
-            ;[scene]=edit(c,scene,op,each,false)
-            if(op==='set')read={property:each.property,value:each.value}
-            done.push(target)
-          }catch(error){
-            if(!kept.length&&!done.length&&target===a.target.at(-1))throw error
-            kept.push([target,error])
-          }
-        }
-        if(!done.length)throw kept[0][1]
-        const said=[...new Set(kept.map(([,error])=>error.message))]
+      }else if(row){
+        // A set of nodes where one node is asked for: the machine gives its members one at a time (common/sets.mjs)
+        // and each is edited under the rules that hold for one. A node that a rule keeps is left and said.
+        check(row.members.length>1,'A row of nodes is no target here')
+        const {done,said}=row.each(member=>{[scene]=edit(c,scene,op,parameters(c,scene,op,{...a,[row.slot]:member},scope),false)})
         series={said:[saidRow(c,op,old,scene,done),...said].join(' ')}
         focus=''
       }else{
@@ -299,7 +284,7 @@ export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same,scope,regist
           a=updated.resolved
         }else a=parameters(c,scene,op,a,scope)
       }
-      const newInTurn=op==='set'&&a.property==='shape'&&!Array.isArray(a.target)&&!s.scene.objects.some(o=>o.id===a.target)
+      const newInTurn=op==='set'&&a.property==='shape'&&!row&&!s.scene.objects.some(o=>o.id===a.target)
       if(op==='node'&&c.reuseNodes){
         check(!Object.hasOwn(book.arrowSymbol,a.name.trim()),'An arrow sign is not a name.')
         // A node asked for by the name of one that was on the drawing before this message is that node.
@@ -323,9 +308,7 @@ export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same,scope,regist
       }
       // A series of nodes from one call: the tool read their names from the message.
       if(series){
-        // links and sketch have made their edits above.
-      }else if(Array.isArray(a.target)){
-        // The row has been edited above.
+        // links, sketch and an edit of a set have made their edits above.
       }else if(op==='node'&&a.series){
         for(const name of a.series)[scene,focus]=edit(c,scene,op,{...a,name,series:undefined},newInTurn)
         series=a.series

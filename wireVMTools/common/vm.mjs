@@ -8,6 +8,7 @@ import {direction,draw,digest,discussedNode} from '../diagram/draw.mjs'
 import {endpointValue} from '../diagram/endpoint-menu.mjs'
 import {targetValue} from '../diagram/target-menu.mjs'
 import {selectionValue} from '../diagram/selection-menu.mjs'
+import {over,setClass} from './sets.mjs'
 import {requestScope} from '../diagram/parameters/index.mjs'
 // Records can come back from a snapshot with another field order. Arrays stay ordered.
 const same=(a,b)=>a===b||Boolean(a&&b&&typeof a==='object'&&typeof b==='object'&&
@@ -170,6 +171,10 @@ export function begin(c,parse,s,sentences,provided=[]){
       if(w.type==='channel.turn')check(v==='user','Wrong turn')
       if(!linked&&k!=='revision'&&!(counted&&k==='name'))a[k]=unpack(v)
     }
+    // A slot that the contract opens to a set has received one. The loop over its members is the machine's
+    // (sets.mjs): the tool is handed it and edits one member at a time, by its rules for one.
+    const setSlot=Object.keys(args).find(k=>mem.get(args[k]).type===setClass&&c.types[i][k]!==setClass)
+    const row=setSlot?{slot:setSlot,members:a[setSlot],each:one=>over(a[setSlot],one,parameterLog)}:undefined
     const from=events.length
     const by=call(type,args)
     const op=type.slice(type.indexOf('-')+1)
@@ -197,7 +202,7 @@ export function begin(c,parse,s,sentences,provided=[]){
       reply=c.catalogReply({c,mem,args,s,parse,put,answer,sentences,story,remember:next=>{story=next}})
     }else{
       ;({scene,focus,pending,revision,matches,history,response,svg,story}=draw(
-        {c,s,op,args,a,by,id,add,put,mem,evidence,same,scope,register},
+        {c,s,op,args,a,by,id,add,put,mem,evidence,same,scope,register,row},
         {scene,focus,pending,revision,matches,history,response,svg,story}))
     }
     const changedDocument=scene!==previous.scene||focus!==previous.focus||pending!==previous.pending
