@@ -1,6 +1,6 @@
 # Plan: desenarea în WebMeet
 
-Starea e în [status.md](status.md). Review-ul din [review.md](review.md) vine o dată la trei ore sau când îl cere proprietarul. Planul și starea se rescriu cel puțin o dată pe oră cât se lucrează. Scris pe 25 decembrie, 17:00.
+Starea e în [status.md](status.md). Review-ul din [review.md](review.md) vine o dată la trei ore sau când îl cere proprietarul. Planul și starea se rescriu cel puțin o dată pe oră cât se lucrează. Scris pe 25 decembrie, 22:23.
 
 ## Hotărârile proprietarului
 
@@ -16,6 +16,8 @@ Starea e în [status.md](status.md). Review-ul din [review.md](review.md) vine o
 - **15:05.** Nu se pierde vremea cu finețuri: poveștile din Replay sunt bune pentru demonstrație, nu o măsură. O greșeală oprește o publicare doar dacă e distructivă și trece de fereastra de acord, sau dacă e deasă pe seturile generale.
 - **15:10.** Date mai bune și antrenare mai bună, ca o parte din greșeli să se rezolve singure: Opus 5.5 scrie date pe formulările nevăzute, cu stiluri de vorbire luate din corpusuri reale. Timp pentru performanță. Se repară greșelile știute, performanța și formulările necunoscute.
 - **16:46.** Pentru feluri de formulare mă pot inspira din orice sursă care se potrivește; acordul e necesar doar pentru o sursă cu licență neobișnuită folosită întreagă. Scopul: cât mai multă diversitate reală în datele de antrenare. Regula e în `AGENTS.md`.
+- **17:38.** 50.000 de mesaje variate, pe toate acțiunile de desen, mai ales cazurile rare („toate în afară de X” etc.), scrise de agenți; eu doar supraveghez.
+- **21:59.** Se poate scrie și cu Sonnet sau Haiku, ca să rămână din abonament; important e ca datele să fie bune.
 
 ## Unde suntem
 
@@ -35,13 +37,13 @@ Pe pagină: **wireVSS 3.0.174** (25 decembrie, 15:33). Față de 2.2.173, pe set
 
 ## Ce urmează, în ordine
 
-1. **Varianta rapidă pe toate datele** (`runs/v28`, în rând pe placa video, gata pe la 18:25): pașii unei cereri se calculează incremental și exact; datele includ cele 4.091 de conversații în voci reale și povestirile la persoana întâi cu etichete de profil. Dacă iese cel puțin la nivelul lui 3.0.174 pe desenele întregi și pe formulările nevăzute, se publică. Pe pagina construită local, cu procesorul încetinit de 6 ori, cea mai lungă așteptare scade de la 11,3 s la 4,8 s, iar mediana de la 3,3 s la 2,3 s.
-2. **Perechea curată** (`runs/v26` fără variantă, `runs/v27` cu ea, aceleași date): cât costă varianta în acuratețe.
-3. **Ștergerile necerute** (review 16:05: 14 noduri pe seturile ascunse, față de 9). Pagina cere acordul înaintea oricărei ștergeri. Pasul următor: o ștergere cerută limpede (nodul e obiectul unui verb de ștergere) trece fără întrebare; restul trec prin acord, iar măsurătorile numără ce ar fi oprit acordul. Înlocuiește patru reguli de ștergere.
-4. **Cititorul de sintaxă**, o treime până la jumătate din așteptare: operațiile lui pe vectori rulează ca bucle JavaScript în soplang-nlu. Măsurat și notat acolo; mutarea lor în nucleul WebAssembly nu schimbă rezultatele, dar e cod al cititorului.
-5. **„Același lucru și pentru X”**: mașina virtuală ține minte ultima editare, iar o operație nouă o repetă pe alt nod.
-6. **Cuvintele de gramatică scoase din unealta de desen**: unealta întreabă biblioteca `soplang-nlu/lib/words`, de care mașina are o copie verificată.
-7. **Registrul de mulțimi cu etichete** ținut de mașină; „toate în afară de X” ca diferență de mulțimi.
+1. **Antrenarea pe datele în masă.** Scrise până la 18:33: 33.622 de mesaje (Opus). Restul până la 50.000 se scrie acum: Sonnet pe mesajele de sine stătătoare, Haiku pe cele legate de un mesaj dinainte (comparație oarbă: operații declarate corect 69, 63, 69 din 70 la Opus, Sonnet, Haiku). Varianta rapidă se antrenează acum pe prima parte (`runs/v30`, trei treceri), apoi pe tot.
+2. **Publicarea.** În locul de review stă `runs/v29`: pe seturile de dezvoltare e la fel ca 3.0.174 (56 de cazuri câștigate, 52 pierdute), dar profilul se completează din nou (32 de mesaje din 110, față de 9) și nicio întrebare nu mai schimbă desenul. Se publică cu acordul proprietarului, sau se așteaptă modelul pe datele în masă.
+3. **De ce nu urcă formulările nevăzute.** Din 261 de cereri, 109 nu ies la niciuna din șase antrenări. La 21 modelul nu vede un nume întreg („paint shed” cu „paint” luat drept verb); versiunea 15 de execuție dă înapoi jumătate din ele, e scrisă și oprită. La celelalte 88 numele se văd. O grupă clară: **cererile scrise cu săgeți** („A → B, B → C”, liste cu „- A → B”, „A <-- B <-- C”), unde se pierde câte o săgeată sau tot. De văzut dacă țin de date sau de unealtă.
+4. **Ștergerile necerute** (review 16:05: 14 noduri pe seturile ascunse, față de 9): ștergerea cerută limpede trece, restul prin acordul vizitatorului.
+5. **Viteza**: varianta rapidă costă 39 de desene din 1.049 pe aceleași date și scurtează cea mai lungă așteptare de la 11,3 s la 4,8 s, cu procesorul încetinit de 6 ori. Se alege după antrenarea pe tot. Cititorul de sintaxă rămâne o treime până la jumătate din așteptare.
+6. **„Același lucru și pentru X”**: mașina virtuală ține minte ultima editare, o operație nouă o repetă.
+7. **Cuvintele de gramatică scoase din unealta de desen**, prin biblioteca `soplang-nlu/lib/words`; registrul de mulțimi cu etichete.
 
 ## Ce vreau verificat la următorul review
 
