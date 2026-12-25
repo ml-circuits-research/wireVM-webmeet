@@ -9,7 +9,10 @@ function classify(c,item,key){
   const colour=field(vocabulary.colour,key)??key
   if(Object.hasOwn(c.ink,colour))return {property:'colour',value:colour}
   if(item.kind==='node'){
-    const shape=field(vocabulary.shape,key)??key
+    // A shape said in the plural is that shape: "turn them all into circles". The written requests say it so, and
+    // the rows built from them were dropped, so that no fit had seen it (25 December).
+    const plain=field(vocabulary.shape,key)??key
+    const shape=Object.hasOwn(c.book.shape,plain)?plain:[plain.slice(0,-1),plain.slice(0,-2)].find(k=>plain.endsWith('s')&&Object.hasOwn(c.book.shape,k))??plain
     if(Object.hasOwn(c.book.shape,shape))return {property:'shape',value:shape}
     const scale=c.parameterRules?.property?field(vocabulary.size,key)??key:key
     if(Object.hasOwn(c.book.scale,scale))return {property:'size',value:scale}

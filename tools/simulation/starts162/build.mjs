@@ -250,7 +250,8 @@ async function act(state,input,ops,row,mode){
     known.add(id)
     return id
   }
-  const word=x=>{const v=value(x);need(v,'word not reachable');return v}
+  // A shape may stand in the message in the plural, "into circles": the tool reads it as the shape.
+  const word=x=>{const v=value(x)??value(x+'s')??value(x+'es');need(v,'word not reachable');return v}
   // The handle that the editor gave last for a kind of result, at the moment a call is chosen.
   const last=(enc,type,key)=>{
     const cfg=active.lib.config,op=cfg.ops.indexOf(type),slot=cfg.slots[op].indexOf(key)

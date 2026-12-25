@@ -14,7 +14,11 @@ function vocabulary(c,book){
   for(const term of book.ignore)put(term,'',null)
   for(const term of Object.keys(c.ink))put(term,'colour',term)
   for(const term of Object.keys(c.book.scale))put(term,'size',term)
-  for(const [term,shape] of Object.entries(c.book.shape))put(term,'shape',shape)
+  // A shape in the plural names the nodes of that shape: "all the circles".
+  for(const [term,shape] of Object.entries(c.book.shape)){
+    put(term,'shape',shape)
+    if(c.setTargets&&!terms.has(term+'s'))put(term+(term.endsWith('s')||term.endsWith('x')?'es':'s'),'shape',shape)
+  }
   // 'node' is also an alias for the default shape when creating a new object.
   for(const key of ['colour','shape','size','side','rank','ordinal','extremum','kind'])
     for(const [term,v] of Object.entries(book[key]))put(term,key,v)
