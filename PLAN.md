@@ -1,6 +1,6 @@
 # Plan: desenarea în WebMeet
 
-Starea e în [status.md](status.md). Review-ul din [review.md](review.md) vine o dată la trei ore sau când îl cere proprietarul. Planul și starea se rescriu cel puțin o dată pe oră cât se lucrează. Scris pe 25 decembrie, 15:51.
+Starea e în [status.md](status.md). Review-ul din [review.md](review.md) vine o dată la trei ore sau când îl cere proprietarul. Planul și starea se rescriu cel puțin o dată pe oră cât se lucrează. Scris pe 25 decembrie, 17:00.
 
 ## Hotărârile proprietarului
 
@@ -15,6 +15,7 @@ Starea e în [status.md](status.md). Review-ul din [review.md](review.md) vine o
 - **14:16.** Semantic-goal a fost ceva mai mare, care a eșuat: biblioteca de cuvinte se face doar pentru ce avem nevoie, refolosibilă, în soplang-nlu, fără amestec cu semantic-goal și fără dublură în mașina virtuală.
 - **15:05.** Nu se pierde vremea cu finețuri: poveștile din Replay sunt bune pentru demonstrație, nu o măsură. O greșeală oprește o publicare doar dacă e distructivă și trece de fereastra de acord, sau dacă e deasă pe seturile generale.
 - **15:10.** Date mai bune și antrenare mai bună, ca o parte din greșeli să se rezolve singure: Opus 5.5 scrie date pe formulările nevăzute, cu stiluri de vorbire luate din corpusuri reale. Timp pentru performanță. Se repară greșelile știute, performanța și formulările necunoscute.
+- **16:46.** Pentru feluri de formulare mă pot inspira din orice sursă care se potrivește; acordul e necesar doar pentru o sursă cu licență neobișnuită folosită întreagă. Scopul: cât mai multă diversitate reală în datele de antrenare. Regula e în `AGENTS.md`.
 
 ## Unde suntem
 
@@ -30,22 +31,17 @@ Pe pagină: **wireVSS 3.0.174** (25 decembrie, 15:33). Față de 2.2.173, pe set
 
 Întrebările despre desen primesc acum răspuns în propoziții. Seturile ascunse ale review-ului nu au fost rulate pe această arhivă înainte de publicare.
 
-**Știute și nereparate în 3.0.174:** profilul se completează în mai puține povești din Replay când nu e deschisă o întrebare a interviului (4 din 10, față de 8–9); „Turn auto-draw off.” nu e înțeles după unele mesaje, ca și înainte; „Now Depot as well.” șterge nodul.
+**Știute și nereparate în 3.0.174:** profilul se completează în mai puține povești din Replay când nu e deschisă o întrebare a interviului (4 din 10, față de 8–9; cauza găsită: povestirile la persoana întâi nu aveau etichete de profil, acum le au); pe seturile ascunse ale review-ului, 14 noduri șterse necerut, față de 9, și trei schimbări „pe toate nodurile” unde se cerea altceva; „Turn auto-draw off.” nu e înțeles după unele mesaje, ca și înainte.
 
 ## Ce urmează, în ordine
 
-1. **Antrenarea următoare, cu runda în voci reale** (2.173 de conversații; fiecare apel a primit 36 de cereri reale către asistenți ca model de voce). Fără `conv-11`, ca să văd dacă profilul revine. Se judecă pe formulările nevăzute și pe desenele întregi.
-2. **Încă date pe formulările nevăzute**, în același fel, pe felurile de cerere cu cele mai multe greșeli: referințe („the other one”, „the second”), două mesaje la rând, liste cu liniuțe, expresii de timp.
-3. **Viteza pe telefon.** Măsurat pe mesajul lung de șase propoziții: 0,76 s citirea sintaxei și 1 s modelul de unelte; cu procesorul încetinit de 6 ori, 2,1 s în medie pe mesajele din povești. Ce am aflat azi:
-   - Nucleul WebAssembly e deja vectorizat (45% din timpul modelului); buclele JavaScript iau 39%.
-   - **Cauza mare:** la fiecare pas al unei cereri rețeaua reface toată secvența, fiindcă firele vechi primesc „mesaje” de la apelul nou. Refolosirea pașilor câștigă azi doar 17%.
-   - Proba fără reantrenare (păstrez ce s-a calculat, adaug doar pozițiile noi) e de 3 ori mai rapidă, dar strică acuratețea: 129 de desene întregi din 1.049, față de 649. Respinsă.
-   - **Ce urmează:** o variantă antrenată în care mesajele de la apeluri ajung doar la cheile spre care arată modelul, nu în secvență. Atunci pașii se calculează incremental și exact. Cere schimbări în antrenare și în rularea din pagină, plus o antrenare; se judecă pe acuratețe și pe timp.
-   - Cititorul de sintaxă ia o treime până la jumătate din așteptare, în bucle JavaScript din soplang-nlu. Accelerarea lui cere schimbări în codul cititorului, fără să-i schimbe rezultatele.
-4. **„Același lucru și pentru X”**: mașina virtuală ține minte ultima editare, iar o operație nouă o repetă pe alt nod. Rezolvă felul de mesaj la care modelul vede prea puțin.
-5. **Cuvintele de gramatică scoase din unealta de desen**: unealta întreabă biblioteca `soplang-nlu/lib/words`, de care mașina are deja o copie verificată. Circa 110 cuvinte ies din liste.
-6. **Registrul de mulțimi cu etichete** ținut de mașină (pomenite, schimbate, create, găsite, excluse); „toate în afară de X” ca diferență de mulțimi.
-7. **Ștergerile**: pagina cere deja acordul înaintea oricărei ștergeri; regulile de ștergere din unealtă ies pe măsură ce nu mai refuză nimic. O singură regulă scrisă de mână a ieșit prea slabă la măsurare (76% din ștergerile cerute recunoscute).
+1. **Varianta rapidă pe toate datele** (`runs/v28`, în rând pe placa video, gata pe la 18:25): pașii unei cereri se calculează incremental și exact; datele includ cele 4.091 de conversații în voci reale și povestirile la persoana întâi cu etichete de profil. Dacă iese cel puțin la nivelul lui 3.0.174 pe desenele întregi și pe formulările nevăzute, se publică. Pe pagina construită local, cu procesorul încetinit de 6 ori, cea mai lungă așteptare scade de la 11,3 s la 4,8 s, iar mediana de la 3,3 s la 2,3 s.
+2. **Perechea curată** (`runs/v26` fără variantă, `runs/v27` cu ea, aceleași date): cât costă varianta în acuratețe.
+3. **Ștergerile necerute** (review 16:05: 14 noduri pe seturile ascunse, față de 9). Pagina cere acordul înaintea oricărei ștergeri. Pasul următor: o ștergere cerută limpede (nodul e obiectul unui verb de ștergere) trece fără întrebare; restul trec prin acord, iar măsurătorile numără ce ar fi oprit acordul. Înlocuiește patru reguli de ștergere.
+4. **Cititorul de sintaxă**, o treime până la jumătate din așteptare: operațiile lui pe vectori rulează ca bucle JavaScript în soplang-nlu. Măsurat și notat acolo; mutarea lor în nucleul WebAssembly nu schimbă rezultatele, dar e cod al cititorului.
+5. **„Același lucru și pentru X”**: mașina virtuală ține minte ultima editare, iar o operație nouă o repetă pe alt nod.
+6. **Cuvintele de gramatică scoase din unealta de desen**: unealta întreabă biblioteca `soplang-nlu/lib/words`, de care mașina are o copie verificată.
+7. **Registrul de mulțimi cu etichete** ținut de mașină; „toate în afară de X” ca diferență de mulțimi.
 
 ## Ce vreau verificat la următorul review
 
