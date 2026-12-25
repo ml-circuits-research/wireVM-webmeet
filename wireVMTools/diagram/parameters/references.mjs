@@ -1,9 +1,9 @@
 // A lookup may recover a fuller subject. Only an actual lookup creates a match.
 // In particular a failed lookup here never turns into an edit.
-import {outOfReach} from './negation.mjs'
+import {outOfReach,askedAbout} from './negation.mjs'
 import defaults from '../lookup-book.mjs'
 import references from '../reference-book.mjs'
-import {lookupObjects} from '../lookup.mjs'
+import {lookupObjects,describedObjects} from '../lookup.mjs'
 import book from './book.mjs'
 import {folded,objectMentions,occurrences,words,note} from './scope.mjs'
 
@@ -75,6 +75,14 @@ export function findParameters(c,scene,query,focus,context){
     notes.push(trace)
     if(result.status==='found'&&result.objects.length===1)
       context.references.push({id:result.objects[0],query:value})
+    // What a question asks about is looked up and not changed: see the guard in index.mjs. Looked up again by
+    // words outside the question, it is in reach.
+    // Looked up again in another way, a node is no longer one of all of a kind: see below.
+    for(const id of result.objects)context.allOfKind?.delete(id)
+    if(c.parameterRules?.negation){
+      const asked=askedAbout(context,chosen?.span??hits)
+      context.asked=new Set([...(context.asked??[])].filter(id=>asked||!result.objects.includes(id)).concat(asked?result.objects:[]))
+    }
     return result
   }
   // All of a kind: "all nodes", "every node", "everything", "all the arrows". The lookup gives every one of them,
@@ -85,9 +93,24 @@ export function findParameters(c,scene,query,focus,context){
     if(said.some(w=>book.universal.includes(w))){
       const kind=said.some(w=>kinds[w]==='edge')?'edge':'node'
       const barred=c.parameterRules.negation?outOfReach(context,scene):new Map()
-      const objects=scene.objects.filter(o=>o.kind===kind&&!barred.has(o.id)).map(o=>o.id)
-      if(objects.length>1)return receipt({status:'found',objects,basis:objects.map(()=>'all of a kind')},hits.length?{span:hits}:null,
-        'rule','all of a kind, without what the message leaves out',!segment)
+      // All of those that the description fits: "every red node" is the red nodes and no other. "Remove every red
+      // node." deleted the first four nodes of a drawing, three of them grey (25 December). The hint may hold a
+      // part of the description, "all the grey": the rest of its nominal is read with it.
+      const wires=new Set(hits.flatMap(p=>p.wires.filter((id,i)=>p.types[i]==='syntax.nominal')))
+      const nominal=parts.filter(p=>!p.symbol&&p.wires.some(id=>wires.has(id)))
+      // What follows the word for the kind is not said of it: "Make all red nodes circles" may be read as one nominal.
+      const named=folded(nominal.length?words(nominal):query).split(' '),end=named.findIndex(w=>kinds[w])
+      const fits=describedObjects(c,scene,(end<0?named:named.slice(0,end+1)).join(' '))
+      const objects=scene.objects.filter(o=>o.kind===kind&&!barred.has(o.id)&&(!fits||fits.includes(o.id))).map(o=>o.id)
+      if(objects.length>1||fits&&objects.length){
+        const result=receipt({status:'found',objects,basis:objects.map(()=>'all of a kind')},hits.length?{span:hits}:null,
+          'rule',fits?'all of a kind that fit the description, without what the message leaves out':'all of a kind, without what the message leaves out',!segment)
+        // For the deletion of all of a kind: see index.mjs.
+        context.allOfKind=new Set([...(context.allOfKind??[]),...objects])
+        return result
+      }
+      // The description fits nothing on the drawing: nothing is found, and not all of the kind.
+      if(fits)return receipt({status:'missing',objects:[],basis:[]},hits.length?{span:hits}:null,'rule','nothing on the drawing fits the description',!segment)
     }
   }
   // A name comes first: a node that is labelled "n3" is found by its label.

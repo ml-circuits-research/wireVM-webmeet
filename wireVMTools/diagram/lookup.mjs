@@ -99,6 +99,15 @@ function filter(c,objects,fields){
   return byPosition(rows,fields)
 }
 
+// What a description says of the look of a thing, its other words left aside: "all the red nodes" gives the
+// objects that are red. Undefined where it says nothing of colour, shape or size: "every node", "all of them".
+export function describedObjects(c,scene,query){
+  const words=unquote(normalize(query)).split(' ').filter(Boolean)
+  const said=attributes(words,vocabulary(c,c.lookupBook??defaults),[])
+  if(!said||!(said.colour||said.shape||said.size))return
+  return filter(c,scene.objects,{colour:said.colour,shape:said.shape,size:said.size}).map(o=>o.id)
+}
+
 // Retain the strict primitive for historical audits and the first lookup pass.
 export function findObjects(c,scene,query,focus=''){
   const book=c.lookupBook??defaults

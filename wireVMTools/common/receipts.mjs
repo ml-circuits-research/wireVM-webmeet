@@ -72,7 +72,15 @@ export function summarize(result,receipts){
   // "An arrow from “Kiln” to “Crating” is already on the drawing."
   const worked=receipts.some(r=>!r.issue)
   const shown=r=>worked&&r.status==='skipped'?'':r.issue&&r.resolution?.decision==='refuse'?r.issue:describeReceipt(r)
-  const reports=receipts.map(shown).filter(Boolean)
+  // A refusal in the tool's own words is said once, however many calls it refused.
+  const refusals=new Set()
+  const reports=receipts.map(r=>{
+    const line=shown(r)
+    if(!r.issue||r.resolution?.decision!=='refuse')return line
+    if(refusals.has(line))return ''
+    refusals.add(line)
+    return line
+  }).filter(Boolean)
   if((failed.length||reports.length>1||receipts.some(r=>r.resolution?.disclosure))&&reports.length){
     const question=result.interviewQuestion
     const other=result.response?.split('\n').filter(t=>t!==question&&!reports.includes(t))??[]

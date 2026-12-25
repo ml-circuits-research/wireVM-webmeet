@@ -7,6 +7,7 @@ import {told,fitting} from './sketch.mjs'
 import {layoutParameters} from './parameters/layout.mjs'
 import {selectedScope} from './parameters/scope.mjs'
 import {parameters} from './parameters/index.mjs'
+import {asksFor} from './parameters/request.mjs'
 import {resolveReference,targetParameters} from './parameters/target.mjs'
 import {shortId} from './parameters/references.mjs'
 import {connectParameters} from './parameters/connect.mjs'
@@ -154,6 +155,13 @@ export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same,scope,regist
       ;[scene,focus]=direction(s,op)
     }else{
       if(op==='bar')check(Object.values(args).every(k=>evidence.has(k)),'Bar chart needs explicit values.')
+      // Switched off, nothing is drawn from what the visitor tells, by any tool: a node or an arrow is added only
+      // where the message asks for one. Owner, 25 December: with the Auto-draw box unticked the page still drew
+      // from talk; 10 of 20 plain statements did, "Orders go to Shipping.", through the node and arrow tools.
+      if(story?.off&&c.extensions&&scope&&['node','arrow','connect','links'].includes(op)&&!asksFor(c,scope))
+        throw Object.assign(Error('Auto-draw is off, so I drew nothing from that. Ask for it, “add a node …”, or switch Auto-draw on.'),
+          {resolution:{rule:'discussion',decision:'refuse',confidence:'strong',overrode:false,hint:{...a},
+            reason:'drawing from the discussion is switched off and the message does not ask for a drawing',segment:null,consumed:[],used:[],skipped:[]}})
       if(op==='links'){
         // The arrows that the layout suggests between the selected nodes, each with the next automatic label.
         // The layout is the one the request names, else the one of the drawing.

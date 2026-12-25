@@ -7,7 +7,14 @@
 //             "Make Parser red, not Cache";
 //   excepted  the far end of a relation of exception, or what stands after "instead of": "all nodes except
 //             Parser", "everything apart from Cache and Queue", "Remove Cache instead of Parser";
-//   kept      what a verb of leaving acts on: "Leave Parser as it is", "Keep Cache".
+//   kept      what a verb of leaving acts on: "Leave Parser as it is", "Keep Cache";
+//   asked     what a question about how things are asks about, its subject: "Is every node a rectangle?",
+//             "Are all the nodes connected?", "Is Parser red?". Such a question opens with a form of "be".
+//             "Can you make every node a rectangle?" and "Could Parser be red?" ask for a change. Only in a
+//             message that holds nothing but such questions: "What were Parser and Cache for again? Remove them."
+//             and "Why is Parser late? Because Cache is late." say what to do after the question. And never
+//             for an arrow: "where is Parser => Cache?" draws one. Read from the 103 taught rows of 117,070
+//             that the first form of the rule refused.
 // The lists are words of grammar in the book: markers of exception, "instead of", verbs of leaving, verbs of
 // wanting. No word of drawing: which change is meant is not asked. A node that the message also names outside the
 // negation is in reach again: "Do not remove Parser. Make Parser red." A new name is never refused for it: in
@@ -19,8 +26,14 @@ import {objectMentions,occurrences} from './scope.mjs'
 const fold=s=>String(s??'').trim().normalize('NFKC').toLowerCase()
 const slots=(w,key)=>w.slots.filter(([k])=>k===key).map(([,,v])=>v)
 
+// A clause that opens a question about how things are, and a message that holds nothing else.
+const asks=w=>slots(w,'form')[0]==='interrogative'&&book.copula.includes(fold(slots(w,'auxiliary')[0]??slots(w,'verb')[0]))
+function onlyAsks(context){
+  const clauses=(context.completeReading??context.sentences??[]).flatMap(rows=>rows.filter(w=>w.type==='syntax.clause'&&slots(w,'verb').length))
+  return clauses.length>0&&clauses.every(asks)
+}
 // The nominals out of reach in each sentence: wire id -> the way it is put out of reach.
-function reach(rows){
+function reach(rows,questions){
   const wires=new Map(rows.map(w=>[w.id,w])),out=new Map()
   const nominals=id=>{
     const w=wires.get(id)
@@ -36,6 +49,9 @@ function reach(rows){
   for(const w of rows){
     if(w.type==='syntax.clause'){
       const verb=fold(slots(w,'verb').join(' '))
+      // A question about how things are. Review of 25 December, 03:45: two questions about the drawing ended in a
+      // run of changes over every node.
+      if(questions&&asks(w))put(slots(w,'subject').flatMap(nominals),'asked')
       if(slots(w,'negation').length){
         // The verb left out, "inspection goes purple; Work Order doesn't": its subject is left out of what was said.
         // Only where that subject is a name and no more: the reading may give half the sentence as the subject.
@@ -102,7 +118,8 @@ function reach(rows){
 export function outOfReach(context,scene){
   const result=new Map(),sentences=context.sentences??[]
   if(!sentences.length)return result
-  const all=context.parts,barred=sentences.map(reach)
+  const only=onlyAsks(context)
+  const all=context.parts,barred=sentences.map(rows=>reach(rows,only))
   const how=p=>p.wires.map(id=>barred[p.sentence]?.get(id)).find(Boolean)
   // In the order of the text. A negated verb rules out its own action: a node named again outside it is in reach.
   // What is left out or kept is so until the message says otherwise: the last mention decides, "Paint Cape gold.
@@ -119,8 +136,15 @@ export function outOfReach(context,scene){
     else free.add(m.id)
     last.set(m.id,way)
   }
-  for(const id of free)if(result.get(id)?.how==='negated'||!last.get(id))result.delete(id)
+  for(const id of free)if(['negated','asked'].includes(result.get(id)?.how)||!last.get(id))result.delete(id)
   return result
+}
+// The words of a description that stand in a nominal all stand in what a question asks about.
+export function askedAbout(context,span){
+  const sentences=context.sentences??[],named=(span??[]).filter(p=>p.types?.includes('syntax.nominal'))
+  if(!named.length||!sentences.length||!onlyAsks(context))return false
+  const barred=sentences.map(rows=>reach(rows,true))
+  return named.every(p=>p.wires.some(id=>barred[p.sentence]?.get(id)==='asked'))
 }
 // "Don't delete Parser, rename it to Lexer": a clause without a negation that acts on a word pointing back. The
 // negated verb then rules out its own action and no other; which action that is, is not asked: only a deletion
@@ -147,9 +171,10 @@ export function nameOutOfReach(context,name){
 }
 // The reply and the record of a refusal.
 export function leftAlone(label,{how,span},hint){
-  const said=how==='end'?'The message wants no arrow at “'+label+'”, so I drew none.':how==='excepted'?'The message leaves “'+label+'” out, so I did not change it.':
+  const said=how==='asked'?'That asks about “'+label+'”, so I changed nothing.':how==='end'?'The message wants no arrow at “'+label+'”, so I drew none.':how==='excepted'?'The message leaves “'+label+'” out, so I did not change it.':
     how==='kept'?'The message says to leave “'+label+'” as it is, so I did not change it.':
     'The message says not to do that to “'+label+'”, so I left it as it is.'
   return Object.assign(Error(said),{resolution:{rule:'negation',decision:'refuse',confidence:'strong',overrode:false,hint:{...hint},
-    reason:'the message puts the node under a negation: '+how,segment:null,consumed:span.map(p=>p.index),used:span.map(p=>p.value),skipped:[]}})
+    reason:how==='asked'?'the message asks a question about the node':'the message puts the node under a negation: '+how,
+    segment:null,consumed:span.map(p=>p.index),used:span.map(p=>p.value),skipped:[]}})
 }

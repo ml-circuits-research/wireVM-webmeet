@@ -5,6 +5,9 @@ import book from './book.mjs'
 export const folded=value=>String(value??'').trim().normalize('NFKC').toLowerCase()
 export const field=(table,key)=>Object.hasOwn(table,key)?table[key]:undefined
 export const words=parts=>parts.map(p=>p.value).join(' ')
+// A verb of a list in one of its regular forms: "delete", "deletes", "deleted", "deleting", "dropped".
+export const formOf=(list,word)=>list.some(v=>word===v||word===v+'s'||word===v+'es'||word===v+'d'||word===v+'ed'||word===v+'ing'||
+  v.endsWith('e')&&word===v.slice(0,-1)+'ing'||word===v+v.at(-1)+'ed'||word===v+v.at(-1)+'ing')
 
 export function requestScope(sentences,segments=false){
   const parts=[]

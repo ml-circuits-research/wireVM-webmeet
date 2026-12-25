@@ -14,7 +14,7 @@ import book from './book.mjs'
 import lookupBook from '../lookup-book.mjs'
 import registerBook from '../register-book.mjs'
 import {outOfReach,nameOutOfReach,pointsBack,leftAlone} from './negation.mjs'
-import {field,folded,requestScope,targetScope} from './scope.mjs'
+import {field,folded,formOf,requestScope,targetScope} from './scope.mjs'
 export {requestScope}
 
 // A node that the message puts under a negation is not changed: see negation.mjs.
@@ -27,7 +27,13 @@ function guard(c,scene,op,a,context){
   if(ids.length){
     const barred=outOfReach(context,scene)
     for(const id of ids){
-      const entry=barred.get(id)
+      // What a message of questions asks about, by its name or by the description that looked it up: "Is every
+      // node a rectangle?". An arrow is drawn all the same: "where is Parser => Cache?".
+      const entry=barred.get(id)??(context.asked?.has(id)?{how:'asked',span:[]}:undefined)
+      if(entry?.how==='asked'){
+        if(op==='arrow')continue
+        throw leftAlone(scene.objects.find(o=>o.id===id)?.label??id,entry,a)
+      }
       if(!entry||naming&&entry.how!=='kept'||entry.how==='end'&&op!=='arrow')continue
       const removal=op==='delete'||op==='remove'
       if(entry.how==='negated'&&!removal&&pointsBack(context,(c.lookupBook??lookupBook).focus))continue
@@ -149,6 +155,18 @@ function resolved(c,scene,op,a,context){
         throw Object.assign(Error('The message asks for a layout and names nothing to delete, so “'+label+'” stays.'),
           {resolution:{rule:'delete',decision:'refuse',confidence:'strong',overrode:false,hint:{...a},
             reason:'a layout is asked for; the node is not looked up, not named and not pointed back at',segment:null,consumed:[],used:[],skipped:[]}})
+    }
+    // All of a kind goes only where the message says so in a word of removing. Review of 25 December, 03:45: two
+    // runs of deletions over every node of a drawing, nine nodes, answered a request for a layout and a question
+    // about the drawing. The 11 taught requests that delete three nodes or more all hold such a word.
+    if(context.allOfKind?.has(a.target)){
+      const said=context.completeReading?requestScope(context.completeReading).parts:context.parts
+      if(!said.some(p=>!p.literal&&!p.symbol&&formOf(book.removeWord,p.key))){
+        const label=scene.objects.find(o=>o.id===a.target)?.label??a.target
+        throw Object.assign(Error('The message does not ask to delete these, so “'+label+'” stays.'),
+          {resolution:{rule:'delete',decision:'refuse',confidence:'strong',overrode:false,hint:{...a},
+            reason:'all of a kind was looked up and the message holds no word of removing',segment:null,consumed:[],used:[],skipped:[]}})
+      }
     }
     const result=statedDeletion(c,scene,a,context)
     if(result)context.notes.push(result)
