@@ -1,4 +1,10 @@
 {
+  "common/adjacent.mjs": [
+    "/^[\\p{L}\\p{N}][\\p{L}\\p{N}'’&-]*$/u",
+    "/^\\p{Lu}$/u",
+    "/\\s+/u",
+    "/\\s+/u"
+  ],
   "common/knowledge-context.mjs": [
     "/\\s+/gu"
   ],

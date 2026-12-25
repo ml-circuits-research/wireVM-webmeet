@@ -195,5 +195,20 @@ export const executions=Object.freeze({
     wordsSha256:'6c7a79597545a25c076cab8faa6ca8610091332f8631331da97d1fc2e83644af',
     unknown:'coded',
     splitter:'cutter-r3.json'
+  }),
+  15:Object.freeze({
+    host:Object.freeze({...light,layoutOrder:true,variedReplies:true,reshapeArranges:true,fullReplies:true,setTargets:true,saidAnswers:true,adjacentValues:true}),
+    // Under test: 14 where two words that stand side by side and that the reading divides are also offered as one
+    // value (wireVMTools/common/adjacent.mjs). The policy is shown more values, so an archive needs a fit.
+    extensions:true,
+    // Read before the menu is compiled, as extensions is: the slot target of three edits takes a row.
+    setTargets:true,
+    placeholders:'role',
+    visible:'visible-words-12.json',
+    visibleSha256:'ac736b63c2c5d1443ed1d3e93bb419961fdc622fc23c075f3181a9ad2bf62c1f',
+    words:'structure-words.json',
+    wordsSha256:'6c7a79597545a25c076cab8faa6ca8610091332f8631331da97d1fc2e83644af',
+    unknown:'coded',
+    splitter:'cutter-r3.json'
   })
 })

@@ -28,7 +28,7 @@ versions = {int((folder/'execution.txt').read_text()) for folder in folders}
 # rows packed for 7 mean the same under 8; version 9 is version 8 with another order of the nodes in a layout, which
 # the policy is not shown; version 10 is version 9 with other words in an acknowledgement, after which the policy
 # stops as before. The check below holds them to that.
-assert packs and (len(versions) == 1 or versions <= {7, 8, 9, 10, 11, 12, 13}) and not list(out.parent.glob(out.name+'-pass*'))
+assert packs and (len(versions) == 1 or versions <= {7, 8, 9, 10, 11, 12, 13, 14, 15}) and not list(out.parent.glob(out.name+'-pass*'))
 execution = max(versions)
 torch.set_num_threads(2)
 parent = runs/'repair112/wireVSS-mass38-repair112-731-joint.zip'

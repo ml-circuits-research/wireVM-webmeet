@@ -1,3 +1,4 @@
+import {adjacentValues} from './adjacent.mjs'
 import {sourceSegments} from './source-segments.mjs'
 import {sourceValues} from './source-order.mjs'
 import stateSchema from './state-profile.mjs'
@@ -151,6 +152,8 @@ export function perception(config,sentences,index){
   if(config.valueProjection!=='nominal-v1')linkedValues(syntax,config.copyGroup,sources)
   if(config.valueProjection==='connected-nominals-v2')connectedValues(syntax,config.copyGroup,sources)
   const offered=config.sourceOrder&&sentences.length?sourceValues(sentences,sources):sources
+  // Version 15 of execution: words side by side that the reading divides, as one value more (adjacent.mjs).
+  if(config.adjacentValues&&sentences.length)for(const [value,ids] of adjacentValues(sentences,[...offered.keys()]))offered.set(value,ids)
   // By default the values are laid out in alphabetical order, so the place of a name among them changes with its
   // spelling. valueOrder 'text' keeps the order in which the reading meets them.
   for(const value of config.valueOrder==='text'?[...offered.keys()]:[...offered.keys()].sort(sort)){
