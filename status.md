@@ -1,4 +1,4 @@
-# Status · 25 December 2026, 16:27
+# Status · 25 December 2026, 17:26
 
 Rewritten each time. Next steps, the owner's decisions and questions: [PLAN.md](PLAN.md). The other session's answer: [review.md](review.md).
 
@@ -35,21 +35,34 @@ On the staged page, headless Chromium: no page error; "Make all nodes blue." cha
 
 ## Known wrong in 3.0.174
 
-- **The profile fills in fewer replay stories** where no question of the interview is open: 4 of 10 on the page for 8 or 9. Suspected: `conv-11*`, told sentences without profile labels. The next fit leaves it out to see.
+- **The profile fills in fewer replay stories** where no question of the interview is open: 4 of 10 on the page for 8 or 9. Cause found: `conv-11*`, a person telling about themselves, had no profile labels, so a fit learned to draw such a sentence and not to score it. The control fit `runs/v26` without the file reaches the profile in 18 to 27 of 110 story messages for 9, and draws the owner's message of six sentences with two junk nodes in all three passes; with the file it is drawn as told. 472 of its 926 segments now carry labels (`overlay/teller.jsonl`), and its rows are built again (`runs/v23/data11b`).
+- **Unasked deletions on the hidden sets** (review, 16:05): 14 nodes for 9. On the development sets the count moves between 9 and 22 from one fit to the next (`runs/v26` pass 2: 9; 3.0.174: 15).
+- Three calls take a row of nodes where one node or a layout is asked (review): 23 unasked changes.
 - "Turn auto-draw off." is not understood after some earlier messages, as in 2.2.173; on a fresh drawing it switches the box.
-- A layout asked with "Arrange every node into a square." sets a shape; "Is the whole thing in a ring?" arranges a ring.
-- "Now Depot as well." deletes the node: the earlier packs `old7` still hold such rows.
+- "Is the whole thing in a ring?" arranges a ring; 157 written conversations for such questions are in the batch (`conv-16*`).
 - References (71 of 160 whole), wordings no fit saw (124 of 261), lists with bullet lines, a time said without a preposition becomes a node.
+
+## Fits of the evening
+
+| | 3.0.174 (`v23` pass 2) | `v26` pass 2, control | `v25` pass 1, marks, trial |
+| --- | ---: | ---: | ---: |
+| data | to `conv-11*` | the same without `conv-11*` | adds `conv-12*`, `conv-13*`; one pass from `v23` pass 3 |
+| whole drawings, of 1,049 | 649 | 643 | 586 |
+| a node that should stay is gone | 15 | 9 | 15 |
+| the fit's own test: unseen wordings, of 3,000 | 1,840 | 1,892 (pass 3: 1,900) | 1,758 |
+| story messages that reach the profile, of 110 | 9 | 18 | 11 |
+
+Queued on the GPU, one at a time: `runs/v28` (`gpu-b793350a17bf`, running since 17:21: marks on keys, three passes from `ee5c6c11` on `old7`, `v23/data`, `v23/data11b`, `v24/data12b`, `v24/data14b`, `v24/data16`, `without=n:9c`); `runs/v29`, the same data without marks; `runs/v27`, marks on the data of `v26`, the clean pair.
 
 ## Data
 
-Batch `starts162` holds 15,832 written requests and conversations; 9,582 were written today by Opus 5.5 in eleven rounds, each with the text given to the writer in `briefs/`. `conv-n` and `conv-9c` (deletions said softly) are left out of every fit: with either, a fit deletes nodes nobody asked to delete. The builder keeps a deletion only where the message says it (`756d756`).
+Batch `starts162` holds 15,989 written requests and conversations; 9,739 were written today by Opus 5.5 in twelve rounds, each with the text given to the writer in `briefs/`. `conv-n` and `conv-9c` (deletions said softly) are left out of every fit: with either, a fit deletes nodes nobody asked to delete. The builder keeps a deletion only where the message says it (`756d756`).
 
-**In real voices, open with the owner.** `conv-12*` to `conv-15*` (4,091 after 230 were left out for sharing five words in a row with a voice line): each call got 36 real requests to assistants from ten public corpora as models of voice, read from `webmeet-dataset/corpus-annotations/train`. The review of 16:05 points at two standing rules, a source outside the four repositories and "no real people"; `SOURCES.md` lists the source as waiting for the owner's word, and no published model is fitted on these files. The first fit on them ran out of GPU memory (long rows with many decisions); the fit now counts the decisions of a row in the size of a step (`a95bbfc`). Their rows are being built again after the cleanup (`runs/v24/data12b`, `data14b`).
+**In real voices.** `conv-12*` to `conv-15*` (4,091 after 230 were left out for sharing five words in a row with a voice line): each call got 36 real requests to assistants from ten public corpora as models of voice, read from `webmeet-dataset/corpus-annotations/train`. The review of 16:05 asked about the rules on sources and on real people; the owner answered at 16:46: any source that fits may inspire the wording, approval is needed only for a source with an unusual licence used whole. The rule stands in `AGENTS.md` and `SOURCES.md`. `conv-16*` (157): questions about the state of the drawing that sound like orders. The fit counts the decisions of a row in the size of a step since the first fit on the long rows ran out of GPU memory (`a95bbfc`).
 
 ## Speed
 
-The staged page, headless Chromium: a reply waits 0.56 s in the median and 1.2 s at most; with the processor slowed six times, as on a phone, 2.1 s and 3.9 s. A message of six sentences: 0.76 s for the reading of syntax, about 1 s for the policy. In the policy the WebAssembly kernel, already vectorised, takes 45 in a hundred, a loop of attention in JavaScript 24, other JavaScript loops 15. **Every step of a request walks the whole sequence again**, since a call sends a message back to the wires it points at: 1,676 positions for about 500 new ones on that message; the cache of earlier steps saves 17 in a hundred. Keeping the earlier positions without a fit is three times faster and wrong (129 whole drawings of 1,049 for 649). A variant in which the calls mark the keys of what they point at and send nothing back into the sequence is written at training and on the page (`99170d2`) and is being fitted: `runs/v25`, `gpu-5cefed64902e`, three passes from `runs/v23` pass 3 with `MARKS=keys`; at its start 451 of 1,500 trained rows are right for 1,466. The reading of syntax is a third to a half of the wait; its vector operations run as JavaScript loops in soplang-nlu, measured there in `known-failures.md` and not changed.
+The staged page, headless Chromium: a reply waits 0.56 s in the median and 1.2 s at most; with the processor slowed six times, as on a phone, 2.1 s and 3.9 s. A message of six sentences: 0.76 s for the reading of syntax, about 1 s for the policy. In the policy the WebAssembly kernel, already vectorised, takes 45 in a hundred, a loop of attention in JavaScript 24, other JavaScript loops 15. **Every step of a request walks the whole sequence again**, since a call sends a message back to the wires it points at: 1,676 positions for about 500 new ones on that message; the cache of earlier steps saves 17 in a hundred. Keeping the earlier positions without a fit is three times faster and wrong (129 whole drawings of 1,049 for 649). A variant in which the calls mark the keys of what they point at and send nothing back into the sequence is written at training and on the page (`99170d2`) and was tried for one pass (`runs/v25`, from `runs/v23` pass 3): the calls of all 1,349 development cases are the same with incremental steps and with full recomputation; a second step of a part takes 9 ms for 250. On the staged page with the processor slowed six times a reply waits 2.3 s in the median and 4.8 s at most, for 3.3 s and 11.3 s with 3.0.174 measured in the same minutes. Its accuracy after that one pass is in the table above; the fit on all the data is running. The reading of syntax is a third to a half of the wait; its vector operations run as JavaScript loops in soplang-nlu, measured there in `known-failures.md` and not changed.
 
 ## Tools since the morning
 
