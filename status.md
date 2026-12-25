@@ -1,4 +1,4 @@
-# Status · 25 December 2026, 13:19
+# Status · 25 December 2026, 14:25
 
 Rewritten each time. Next steps, the owner's decisions and questions: [PLAN.md](PLAN.md). The other session's answer: [review.md](review.md).
 
@@ -39,21 +39,30 @@ The owner's message of six sentences about swimming: the archive of the page and
 
 ## Data and cause
 
-Owner, 10:45: better data in place of more rules; a mistake is first a sign of too little data. The measures agree: 99 of 100 trained rows right, 89 with other names, 58 unseen wordings; the learning curve of 24 December (a quarter, a half, all of the written wordings from the public weights: 920, 1,066, 1,272 of 3,000 unseen wordings right) gives about six points for each doubling.
+Owner, 10:45: better data in place of more rules. Batch `starts162` holds 11,581 written requests and conversations; 5,331 were written today by Opus 5.5 in eight rounds, each with the text given to the writer in `briefs/`. The last three answer the review of 12:55: `conv-8*` (283, a shape said in the plural, nodes meant together), `conv-9*` (458, a layout of all the nodes against a shape for every node, deletions, an arrow removed, messages that ask for nothing), `conv-10*` (227, questions about the drawing that get an answer, with two operations added to the written format, `describe` and `list`).
 
-Batch `starts162` holds 11,354 written requests and conversations; 5,104 were written today by Opus 5.5 in seven rounds, each with the text given to the writer in `briefs/`. The last three: `conv-7*` (572, the weak kinds of the reference set), `conv-8*` (283, a shape said in the plural and nodes meant together), `conv-9*` (458, for the review of 12:55: a layout of all the nodes against a shape for every node, deletions said without "delete" or "remove", two or three nodes deleted at once, an arrow removed with both nodes kept, conversations in which half of the messages ask for nothing).
+**Fits of the afternoon, tools of now, development material.**
 
-**A shape in the plural was never taught** ("Turn all the nodes into circles."): the builder looked for the singular it was declared with and dropped the row, the tool knew the singular only, and in a row the first node used up the word. Repaired in `56c6769` and `81e288d`. All rows are being built again in one build, `runs/v22/data`, since 12:57.
+| | `v18` pass 2, in the slot | `v21` pass 2 | `v22` pass 1 |
+| --- | ---: | ---: | ---: |
+| written files in the fit | to `conv-5*` | to `conv-7*` | to `conv-10*` |
+| stories: nodes · arrows · a rename or deletion done | 133 · 129 · 0 | 132 · 132 · 0 | 140 · 136 · 1 |
+| the same with a question open | 142 · 139 | 135 · 136 | 147 · 149 |
+| whole drawings, of 1,049 | 622 | 640 | 620 |
+| references · two messages · wordings no fit saw | 65 · 86 · 114 | 74 · 93 · 117 | 68 · 84 · 121 |
+| a node that should stay is gone: all · by a deletion call | 14 · 9 | 16 · 14 | 22 · 17 |
+| sketches done, of 80 · negations exact, of 89 | 55 · 50 | 53 · 50 | 60 · 53 |
+| nodes given a shape said in the plural, of 30 | 15 | 15 | 25 |
+| "all nodes", six requests on 10 nodes | 5 | 5 | 6 |
+| 24 questions of my own: answered by a look at the drawing · changed the drawing | 19 · 1 | 19 · 1 | 21 · 1 |
 
-**Fits.** `runs/v20` (adds `conv-6*`): stories 135·134, 138·129, 133·131 by pass, box 22, 22, 21 of 24, unseen wordings 1,775, 1,787, 1,798 of 3,000. `runs/v21` (`gpu-81dbf8dca3ce`, adds `conv-7*`, rows from before the repair) is in its second pass. Next: `runs/v22` on the rebuilt rows with `conv-8*` and `conv-9*`, then the best of `v18` pass 2, `v20`, `v21`, `v22` is measured whole once and published as 3.0.174.
+**Not published yet, for two faults of deletion.** (1) `v22` deletes a node of a replay story at a told sentence, in both passes measured ("Now Pepper sleeps by the lamp again, on Finn's old scarf."). Suspected: `conv-9c`, deletions said softly; `conv-n`, the same kind, was left out on 24 December for the same effect. A fit of one pass without `conv-9c` is running to see (`gpu-8c18ba1e1878`). (2) "Mentor as well.", "ditto Load Balancer": a message that carries over the operation of the message before. Of such messages only the deletions passed the builder, from two written conversations, and the fits with both learned to delete there. The builder now keeps a deletion only where the message says it (`756d756`). All rows are being built again with the repairs of today, `runs/v23/data`; the final fit follows.
 
 ## Tools
 
 Three builds this morning repaired the tools on the model of 2.2.170: the lookup of all of a kind keeps its description; a message that is only a question changes nothing; Auto-draw off holds for the node and arrow tools; a reply shows its time and each part of a message when it is ready; the policy runs with the cache of its earlier steps (the network 2.4 times faster on a long message); the interview no longer stops a story. Rules that refuse, added today: nine. Over the 1,569 messages of the six sets and the stories only three rules refuse anything with either archive: an arrow that is already there (38 to 40 messages), a name not written as a name (7 to 9), a node only mentioned in a statement (1 to 2). On the probes the new archive still needs the rule on a name that tells what someone did and the rule of Auto-draw off.
 
-Code of the tools: 12,300 written lines; in the drawing tool 2,460 for the editor and 2,230 for the rules that read the wording, 59 lists with 664 words, 27 places that refuse. 312 tests pass, audit passes.
-
-**Taken from the review of 12:55** (owner, 13:00: few and compact rules, the generic parts in the virtual machine), in the order of `PLAN.md`: the loop over a set of nodes as a module of the machine, `wireVMTools/common/sets.mjs`, written and tested, not wired in yet; one licence for a deletion in place of five rules, with the visitor asked where it lacks; a registry of labelled sets in the state of the conversation; the grammar words out of the tool. For the last one soplang-nlu has a new module that leaves its readers alone, `lib/word-detail.mjs` (`84245b08`): the class of a grammar word, numbers, the base form of a verb, the singular of a noun, beside a circuit that stays as it is. `docs/index.html` and `docs/ro.html` have a section on the drawing demo: versions of execution, data, measures, publishing.
+**Since 13:00, from the review of 12:55** (owner: few and compact rules, the generic parts in the virtual machine). The loop over a set of nodes is the machine's (`wireVMTools/common/sets.mjs`) and the drawing tool edits one member; rows built again are the same byte for byte. Two rules are gone that refused nothing on any measured set: the deletion after a layout and "a question changes nothing"; about 120 lines less. A plural shape read by a second node of a message is that shape. The word library `soplang-nlu/lib/words` stands alone, apart from the semantic-goal layer (owner, 14:16), and the machine holds a checked copy (`wireVMTools/common/words`, `node tools/words.mjs`); the drawing tool does not use it yet. `docs/index.html` and `docs/ro.html` describe the drawing demo and the target for sets of nodes with the state of each part. 311 tests pass, audit passes.
 
 ## Still wrong
 
