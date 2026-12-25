@@ -38,7 +38,9 @@ export function propertyParameters(c,scene,a,context){
     choices.push({...value,parts})
     if(pair)i++
   }
-  const keep=reason=>note('property',a,scope,'hint',{property:a.property,value:a.value},[],reason,'weak')
+  // The word the policy pointed at is kept as the value it names: "diamonds", already read for another node of the
+  // same message, is a diamond for this one too. Kept as written, it was no shape, and such rows were dropped.
+  const keep=reason=>note('property',a,scope,'hint',{property:a.property,value:hint?.property===a.property?hint.value:a.value},[],reason,'weak')
   const refuse=(reason,parts)=>question(note('property',a,scope,'ask',undefined,parts,reason),
     'Which property should I change on '+(item.label||item.kind)+', and to what value?')
   const matching=choices.filter(x=>x.parts.some(p=>markers.includes(p)))

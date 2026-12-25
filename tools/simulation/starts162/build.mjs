@@ -387,6 +387,12 @@ async function act(state,input,ops,row,mode){
         const id='obj'+(++serial),label=parameterBook.seriesStem+(from+k)
         ids.set(low(label),id);known.add(id);want.set(id,{kind:'node',label,colour:'grey',shape:'rounded',size:'medium'})
       }
+    }else if(op==='list'){
+      // ["list"]: a question about the drawing as a whole. The drawing is read out and nothing changes.
+      calls.push(enc=>({type:'tool.draw-inventory',args:{revision:last(enc,'tool.draw-inventory','revision')}}))
+    }else if(op==='describe'){
+      // ["describe",X]: a question about one node. The node is read out, with its look and its arrows.
+      calls.push({type:'tool.draw-inspect',args:{target:point(a)}})
     }else if(op==='select'){
       focus=point(a)
       calls.push({type:'tool.draw-select',args:{target:focus}})
@@ -441,7 +447,10 @@ async function act(state,input,ops,row,mode){
     if(typeof calls[i]==='function')calls[i]=calls[i](enc)
     const call=calls[i++]??null;targets.push(wireTarget(active.lib.config,enc,call));return call
   }})
-  need(!r.error&&!r.partial&&!r.interrupted&&!r.consent,'editor: '+(r.error||r.interrupted||(r.consent?'consent':'partial')).split('\n')[0].slice(0,60))
+  // A call that the tool refused: the row is left out, and the tally says which rule refused and why.
+  const refused=(r.receipts??[]).map(x=>x.resolution).filter(x=>x?.decision==='refuse').map(x=>x.rule+', '+x.reason)[0]
+  if(r.partial&&process.env.PARTIAL)appendFileSync(process.env.PARTIAL,JSON.stringify({say:row.say,refused,lines:r.apiLines??r.response})+'\n')
+  need(!r.error&&!r.partial&&!r.interrupted&&!r.consent,'editor: '+(r.error||r.interrupted||(r.consent?'consent':'partial'+(refused?': '+refused:''))).split('\n')[0].slice(0,90))
   const lookups=r.observations.filter(w=>w.type==='draw.outcome')
   need(lookups.length===found.length&&lookups.every((w,j)=>found[j]===null?get(w,'status')==='missing':
     // All of a kind: the message works on every node the lookup gave, and on no other through it.

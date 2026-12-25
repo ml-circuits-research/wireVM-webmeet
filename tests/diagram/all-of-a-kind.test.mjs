@@ -99,3 +99,16 @@ test('all of a kind is deleted only where the message holds a word of removing',
   assert.equal(parameters(c,scene,'delete',{target:id('Parser')},named).target,id('Parser'))
   assert.throws(()=>parameters(c,scene,'delete',{target:id('Cache')},named),/does not ask to delete these/)
 })
+
+test('a shape in the plural is that shape for every node of the message, also after another call has read the word',()=>{
+  // "Make Parser and Cache circles.", read with the shape in the clause of the nodes.
+  const text=reading([w('x0','clause',['form','imperative'],['verb','Make'],['complement','→x1'],['complement','→x2'],['modifier','circles']),
+    w('x1','nominal',['head','Parser']),w('x2','nominal',['head','Cache'])])
+  const plain={...c,book:{shape:{circle:'circle'},scale:{small:1}},parameterRules:{...c.parameterRules,property:true}},context=requestScope(text)
+  const first=parameters(plain,scene,'set',{target:id('Parser'),property:'shape',value:'circles'},context)
+  // The word has now been read for the first node. "I want diamonds. Not for Kiln. The rest." gave the first node
+  // of the rest its shape and left the others with a word that is no shape.
+  assert.deepEqual(context.notes.at(-1).consumed.length,1)
+  const second=parameters(plain,scene,'set',{target:id('Cache'),property:'shape',value:'circles'},context)
+  assert.deepEqual([first.value,second.value],['circle','circle'])
+})
