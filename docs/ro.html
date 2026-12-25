@@ -206,6 +206,17 @@ python3 models/train.py --fit --device cuda --experiment verified --prepared run
         <dt>12</dt><dd>Politica vede cuvintele bifei Auto-draw (<code>visible-words-12.json</code>).</dd>
         <dt>13</dt><dd>O căutare a tuturor de un fel dă și un rând de noduri, iar o editare poate primi rândul ca țintă. Ce locuri primesc o mulțime se declară odată cu meniul (<a data-source="wireVMTools/diagram/selection-menu.mjs">selection-menu.mjs</a>). Bucla peste membri este a mașinii virtuale (<a data-source="wireVMTools/common/sets.mjs">sets.mjs</a>): o unealtă editează un singur membru, după regulile ei pentru unul, iar un membru pe care o regulă îl păstrează rămâne neatins și e spus.</dd>
       </dl>
+      <h3>Mulțimi de noduri: ținta și unde am ajuns</h3>
+      <p>Ținta (proprietarul, 25 decembrie; review-ul din 25 decembrie, 12:55, secțiunea 6): mulțimile de obiecte țin de mașina virtuală, nu de o unealtă. Mașina le păstrează, un apel poate primi una acolo unde primește un obiect, iar unealta lucrează pe un singur membru.</p>
+      <table>
+        <tr><th>Parte din țintă</th><th>Stare</th></tr>
+        <tr><td>O căutare a tuturor de un fel dă o mulțime spre care un apel poate arăta.</td><td>Făcut, versiunea 13.</td></tr>
+        <tr><td>Bucla peste membri este a mașinii; o unealtă editează un membru după regulile ei pentru unul.</td><td>Făcut (<a data-source="wireVMTools/common/sets.mjs">sets.mjs</a>). Trei operații primesc azi o mulțime: schimbarea aspectului, a mărimii, ștergerea. Meniul spune care; unealta nu ține nicio listă.</td></tr>
+        <tr><td>Un registru de mulțimi cu etichete în starea conversației: pomenite, găsite, create, schimbate, excluse. Etichetele sunt atomi, nu text.</td><td>Parțial: registrul ține ce s-a pomenit și nodul despre care s-a vorbit ultima dată (<a data-source="wireVMTools/common/register.mjs">register.mjs</a>). Celelalte mulțimi trăiesc în regulile uneltei de desen, cât un mesaj.</td></tr>
+        <tr><td>„Toate în afară de X” ca diferență de mulțimi făcută înaintea apelurilor.</td><td>Încă nu: căutarea lasă deoparte ce exclude mesajul, iar o regulă păzește nodul exclus la fiecare apel.</td></tr>
+        <tr><td>O operație distructivă pe o mulțime cere acordul vizitatorului.</td><td>Pe pagină orice ștergere întreabă întâi. În unealtă o regulă refuză ștergerea tuturor de un fel când mesajul nu are niciun cuvânt de ștergere.</td></tr>
+        <tr><td>Cuvintele de gramatică ale englezei (all, every, both, the rest, numerale, pronume) vin dintr-un singur loc.</td><td>Încă nu: unealta de desen ține liste. Sursa e gata: <code>soplang-nlu/lib/word-detail.mjs</code> dă clasa unui cuvânt de gramatică, numeralele și formele de bază, pe lângă o citire care rămâne neschimbată.</td></tr>
+      </table>
       <h3>Regulile și listele de cuvinte ale uneltei de desen</h3>
       <p>Listele de cuvinte sunt date: stau în <code>sop-llm-dataset/worlds/diagram/editor/</code>, iar <code>npm run lookup-book</code> generează cărțile din <code>wireVMTools/diagram/</code>. Hotărârile proprietarului din 25 decembrie: o greșeală e întâi semn că datele sunt prea puține, deci unui eșec i se răspunde cu conversații scrise pentru felul lui; o regulă care refuză se păstrează doar pentru o acțiune distructivă, pentru o setare aleasă de vizitator sau pentru o eroare a uneltei; mecanismele generale țin de mașina virtuală. <code>tools/simulation/starts162/rules-fired.py</code> numără ce reguli mai refuză ceva pentru o arhivă măsurată.</p>
       <h3>Date de antrenare pentru desen</h3>

@@ -116,3 +116,7 @@ footer{padding:26px 0 42px;color:var(--muted);font-size:14px}
 @media(max-width:740px){.out{gap:10px}.out > a:first-of-type{display:none}}
 @media(max-width:520px){.out > a:last-child{display:none}.languages a{padding:5px 8px}}
 @media(max-width:350px){.brand span{display:none}}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-weight:600;font-size:13px}
+td:first-child{width:46%}
