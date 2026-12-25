@@ -1,4 +1,4 @@
-# Status · 25 December 2026, 12:31
+# Status · 25 December 2026, 13:19
 
 Rewritten each time. Next steps, the owner's decisions and questions: [PLAN.md](PLAN.md). The other session's answer: [review.md](review.md).
 
@@ -35,19 +35,25 @@ Development material. Loader path unless said; tools of today. Score = steps suc
 
 The owner's message of six sentences about swimming: the archive of the page and pass 3 make nodes "gather dust" and "swimming easy"; passes 1 and 2 sketch it as told (Medals gather Dust, Me teach Adults, Me volunteer at Leisure center). Pass 2 is proposed for that.
 
-The hidden sets of the review are from 03:45, for 2.2.170: changes to a drawing 168 of 204 steps right, 6 wrong, 34 unasked; "all except X" 7 of 50; layouts 18 of 56; negations exact 38 of 72; 18 nodes lost in 11 of 587 turns.
+**The hidden sets of the review, 12:55, this candidate against the tensors of the page** (five sets, 587 turns, loader path, tools of `71899f2`): "all … except X" 25 of 50 asked changes done (7); negations 45 of 72 exact (38), 67 of 112 asked changes (46); layouts 23 of 56 (18); changes to a drawing 164 of 204 steps right, 4 wrong, 26 unasked (169, 6, 29); asked deletions done 33 of 58 (39); nodes deleted unasked 6 in 5 cases (2 in 2); nodes that had to stay and are gone 11 in 10 cases (9 in 9). The row operation: 6 asked calls make 25 asked changes; 4 calls set a shape on every node where a layout was asked (21 changes); 2 deletions of a row, 12 nodes, are stopped by the rule on all of a kind.
 
 ## Data and cause
 
 Owner, 10:45: better data in place of more rules; a mistake is first a sign of too little data. The measures agree: 99 of 100 trained rows right, 89 with other names, 58 unseen wordings; the learning curve of 24 December (a quarter, a half, all of the written wordings from the public weights: 920, 1,066, 1,272 of 3,000 unseen wordings right) gives about six points for each doubling.
 
-From 10:50 to 11:36 Opus 5.5 wrote 3,840 conversations in 48 calls; 3,569 passed `check.mjs` and `apart.py`. Batch `starts162` has 10,041 written requests and conversations, 3,791 of them written today, with the text given to each call in `briefs/`. `conv-6*` (1,181, the kinds with most failures) are in the fit `runs/v20` (`gpu-c7032251d51a`, the same settings with a fourth folder `runs/v18/data6`), under way since 12:05.
+Batch `starts162` holds 11,354 written requests and conversations; 5,104 were written today by Opus 5.5 in seven rounds, each with the text given to the writer in `briefs/`. The last three: `conv-7*` (572, the weak kinds of the reference set), `conv-8*` (283, a shape said in the plural and nodes meant together), `conv-9*` (458, for the review of 12:55: a layout of all the nodes against a shape for every node, deletions said without "delete" or "remove", two or three nodes deleted at once, an arrow removed with both nodes kept, conversations in which half of the messages ask for nothing).
+
+**A shape in the plural was never taught** ("Turn all the nodes into circles."): the builder looked for the singular it was declared with and dropped the row, the tool knew the singular only, and in a row the first node used up the word. Repaired in `56c6769` and `81e288d`. All rows are being built again in one build, `runs/v22/data`, since 12:57.
+
+**Fits.** `runs/v20` (adds `conv-6*`): stories 135·134, 138·129, 133·131 by pass, box 22, 22, 21 of 24, unseen wordings 1,775, 1,787, 1,798 of 3,000. `runs/v21` (`gpu-81dbf8dca3ce`, adds `conv-7*`, rows from before the repair) is in its second pass. Next: `runs/v22` on the rebuilt rows with `conv-8*` and `conv-9*`, then the best of `v18` pass 2, `v20`, `v21`, `v22` is measured whole once and published as 3.0.174.
 
 ## Tools
 
 Three builds this morning repaired the tools on the model of 2.2.170: the lookup of all of a kind keeps its description; a message that is only a question changes nothing; Auto-draw off holds for the node and arrow tools; a reply shows its time and each part of a message when it is ready; the policy runs with the cache of its earlier steps (the network 2.4 times faster on a long message); the interview no longer stops a story. Rules that refuse, added today: nine. Over the 1,569 messages of the six sets and the stories only three rules refuse anything with either archive: an arrow that is already there (38 to 40 messages), a name not written as a name (7 to 9), a node only mentioned in a statement (1 to 2). On the probes the new archive still needs the rule on a name that tells what someone did and the rule of Auto-draw off.
 
-Code of the tools: 12,300 written lines; in the drawing tool 2,460 for the editor and 2,230 for the rules that read the wording, 56 lists with 661 words. 307 tests pass, audit passes.
+Code of the tools: 12,300 written lines; in the drawing tool 2,460 for the editor and 2,230 for the rules that read the wording, 59 lists with 664 words, 27 places that refuse. 312 tests pass, audit passes.
+
+**Taken from the review of 12:55** (owner, 13:00: few and compact rules, the generic parts in the virtual machine), in the order of `PLAN.md`: the loop over a set of nodes as a module of the machine, `wireVMTools/common/sets.mjs`, written and tested, not wired in yet; one licence for a deletion in place of five rules, with the visitor asked where it lacks; a registry of labelled sets in the state of the conversation; the grammar words out of the tool. For the last one soplang-nlu has a new module that leaves its readers alone, `lib/word-detail.mjs` (`84245b08`): the class of a grammar word, numbers, the base form of a verb, the singular of a noun, beside a circuit that stays as it is. `docs/index.html` and `docs/ro.html` have a section on the drawing demo: versions of execution, data, measures, publishing.
 
 ## Still wrong
 
