@@ -30,6 +30,7 @@
     <a href="#data">Date și scheme</a>
     <a href="#build">Build și teste</a>
     <a href="#training">Antrenare</a>
+    <a href="#drawing">Desen</a>
     <a href="#extending">Extindere</a>
   </nav></aside>
   <main id="content">
@@ -186,8 +187,41 @@ python3 models/train.py --prepare-only --workers 7 --experiment verified --out r
 python3 models/train.py --fit --device cuda --experiment verified --prepared runs/verified-input --out runs/verified-fit</code></pre>
       <p>Evaluează rezultatele pe setul de dezvoltare înainte de a înlocui ponderile livrate. Build-ul folosește arhivele din <code>weights/</code> și sumele de control din <a data-source="models/common/assets/manifest.json">manifest.json</a>.</p>
     </section>
+    <section id="drawing">
+      <div class="eyebrow">07 / Desen prin conversație</div>
+      <h2>Desenul: versiuni, mulțimi de noduri, date și publicare</h2>
+      <p>Secțiunea descrie demonstrația de desen așa cum a fost construită din 23 decembrie 2026: cum se rulează un mesaj, ce este o versiune de execuție, cum se scriu și se antrenează datele și cum ajunge o construcție pe pagină. Starea curentă e mereu în <a data-source="status.md">status.md</a>, pașii următori și hotărârile proprietarului în <a data-source="PLAN.md">PLAN.md</a>, verificarea independentă în <a data-source="review.md">review.md</a>.</p>
+      <h3>Cum se rulează un mesaj</h3>
+      <ol>
+        <li>Cititorul din <code>soplang-nlu</code> dă sintaxa SOP a mesajului. Un despărțitor învățat (<code>cutter-r3</code>) îl taie în părți; <a data-source="models/common/circuit-policy.mjs">circuit-policy.mjs</a> rulează politica pe fiecare parte și adoptă sesiunea o singură dată, pentru tot mesajul.</li>
+        <li>Politica, wireVSS, vede sintaxa părții și rezultatele propriilor apeluri. Nu vede desenul și nici mesajele dinainte. Cuvintele dintr-un grup nominal îi ajung ca locuri numerotate, în afară de cuvintele de structură și de cele pe care editorul le are pentru lucrurile lui (<a data-source="models/common/placeholders.mjs">placeholders.mjs</a>).</li>
+        <li>Politica alege unealta, argumentele ei ca indicatori și momentul opririi. O unealtă poate rezolva sau refuza parametrii după formularea propoziției ei (<a data-source="wireVMTools/diagram/parameters/">parameters/</a>); nu alege niciodată operația. Mașina virtuală (<a data-source="wireVMTools/common/vm.mjs">vm.mjs</a>) verifică fiecare apel și efectele lui față de contractele declarate.</li>
+      </ol>
+      <h3>Versiuni de execuție</h3>
+      <p>Tot ce ține de felul în care se rulează o arhivă e numit printr-un singur număr, declarat în <a data-source="models/common/editor-execution.mjs">editor-execution.mjs</a> și citit de pagină, de încărcător, de constructorii de rânduri de antrenare și de scripturile de măsurare. O arhivă își poartă numărul. O versiune care schimbă doar ce face o unealtă cu un apel se dă unei arhive octet cu octet, cu <code>tools/simulation/starts162/advance.py</code>; o versiune care schimbă meniul sau ce i se arată politicii cere o antrenare.</p>
+      <dl>
+        <dt>8</dt><dd>Trei unelte adăugate la meniu: <code>links</code>, <code>sketch</code>, <code>discussion</code> (comutatorul Auto-draw).</dd>
+        <dt>9, 10</dt><dd>Ordinea nodurilor într-o aranjare; confirmări formulate altfel la fiecare replică.</dd>
+        <dt>11</dt><dd>Replica la o editare e o propoziție despre ce s-a schimbat (<a data-source="wireVMTools/diagram/said.mjs">said.mjs</a>).</dd>
+        <dt>12</dt><dd>Politica vede cuvintele bifei Auto-draw (<code>visible-words-12.json</code>).</dd>
+        <dt>13</dt><dd>O căutare a tuturor de un fel dă și un rând de noduri, iar o editare poate primi rândul ca țintă (<a data-source="wireVMTools/diagram/selection-menu.mjs">selection-menu.mjs</a>).</dd>
+      </dl>
+      <h3>Regulile și listele de cuvinte ale uneltei de desen</h3>
+      <p>Listele de cuvinte sunt date: stau în <code>sop-llm-dataset/worlds/diagram/editor/</code>, iar <code>npm run lookup-book</code> generează cărțile din <code>wireVMTools/diagram/</code>. Hotărârile proprietarului din 25 decembrie: o greșeală e întâi semn că datele sunt prea puține, deci unui eșec i se răspunde cu conversații scrise pentru felul lui; o regulă care refuză se păstrează doar pentru o acțiune distructivă, pentru o setare aleasă de vizitator sau pentru o eroare a uneltei; mecanismele generale țin de mașina virtuală. <code>tools/simulation/starts162/rules-fired.py</code> numără ce reguli mai refuză ceva pentru o arhivă măsurată.</p>
+      <h3>Date de antrenare pentru desen</h3>
+      <p>Lotul este <code>sop-llm-dataset/datasets/common/simulation/batches/starts162</code>. <code>README.md</code> descrie fiecare fișier, <code>manifest.json</code> le ține amprentele, <code>BRIEF.md</code> spune ce i se cere unui scriitor, iar <code>briefs/</code> păstrează textul exact dat fiecărui apel.</p>
+      <ol>
+        <li>Un scriitor (Claude Opus 5.5, un apel pe fișier, fără unelte și fără fișiere de citit) primește cerința și descrierea unui fel de cerere și întoarce conversații ca linii JSON: textul fiecărui segment și operațiile pe care le declară.</li>
+        <li><code>node tools/simulation/starts162/check.mjs FIȘIER</code> verifică formatul. <code>python3 tools/simulation/starts162/apart.py</code> scoate orice conversație prea apropiată de un caz de evaluare. <code>python3 tools/check-batch.py LOT CAZURI --write</code> reface lista de fișiere și respinge un lot care conține un caz.</li>
+        <li><code>WEBMEET_EXECUTION=13 bash tools/simulation/starts162/data.sh runs/NUME/data 12</code> pune nume, execută fiecare conversație în editorul real, aruncă orice rând al cărui desen diferă de cel declarat și împachetează rândurile.</li>
+        <li>O antrenare rulează prin pworker, câte o singură sarcină pe placa video, cu o sarcină din <code>tools/simulation/starts162/jobs/</code> (<code>whole.py</code>): continuă de la arhiva de pe pagină și scrie câte o arhivă la fiecare trecere.</li>
+        <li>Măsurători, în această ordine: poveștile din Replay ale paginii (<code>stories.mjs</code>), apoi cele șase seturi de dezvoltare (<code>sets.sh</code>), conversațiile adăugate și cele cu negații. După o schimbare în unelte se rulează doar rândurile învățate (<code>packable.py</code>) și poveștile; setul întreg, cu pagina construită local într-un browser, o singură dată, înaintea unei publicări.</li>
+      </ol>
+      <h3>Publicarea unei construcții</h3>
+      <p>Modelul propus pentru verificare stă în <code>models/review/candidate.zip</code>, cu setările lui în <code>status.md</code>. În <code>nlu-demo</code>, <code>scripts/starts162/stage.mjs</code> fixează commitul acestui depozit, amprenta arhivei și versiunea pe care o citește vizitatorul și construiește situl lângă depozit, numai din acele commituri. <code>node scripts/build.mjs --verify</code> și <code>--check-starts162</code> îl verifică, <code>--activate-starts162</code> îl pune în <code>docs/</code>, iar notele de versiune merg în <code>benchmarks/webmeet/results/context/release162/</code>. O versiune este <code>major.minor.build</code>: major când se schimbă uneltele modelului sau ce i se arată, minor pentru o arhivă nou antrenată, build un contor.</p>
+    </section>
     <section id="extending">
-      <div class="eyebrow">07 / Dezvoltare</div>
+      <div class="eyebrow">08 / Dezvoltare</div>
       <h2>Cum adaugi o capacitate</h2>
       <ol>
         <li>Alege un nume unic și creează directorul cu acest nume în <code>wireVMTools</code>, <code>datasets</code>, <code>schemas</code> și <code>worlds</code>. Pune infrastructura reutilizabilă în <code>common</code>.</li>

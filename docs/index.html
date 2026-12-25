@@ -30,6 +30,7 @@
     <a href="#data">Data and schemas</a>
     <a href="#build">Build and tests</a>
     <a href="#training">Training</a>
+    <a href="#drawing">Drawing</a>
     <a href="#extending">Adding a capability</a>
   </nav></aside>
   <main id="content">
@@ -186,8 +187,41 @@ python3 models/train.py --prepare-only --workers 7 --experiment verified --out r
 python3 models/train.py --fit --device cuda --experiment verified --prepared runs/verified-input --out runs/verified-fit</code></pre>
       <p>Evaluate development results before replacing released weights. The build uses the archives in each model’s <code>weights/</code> directory and the checksums in <a data-source="models/common/assets/manifest.json">manifest.json</a>.</p>
     </section>
+    <section id="drawing">
+      <div class="eyebrow">07 / Drawing by conversation</div>
+      <h2>Drawing: versions, sets of nodes, data and releases</h2>
+      <p>This section describes the drawing demo as it has been built since 23 December 2026: how a message is run, what a version of execution is, how training data is written and fitted, and how a build reaches the page. The current state is always in <a data-source="status.md">status.md</a>, the next steps and the owner's decisions in <a data-source="PLAN.md">PLAN.md</a>, the independent check in <a data-source="review.md">review.md</a>.</p>
+      <h3>How a message is run</h3>
+      <ol>
+        <li>The reader of <code>soplang-nlu</code> gives the SOP syntax of the message. A learned splitter (<code>cutter-r3</code>) cuts it into parts; <a data-source="models/common/circuit-policy.mjs">circuit-policy.mjs</a> runs the policy on each part and adopts the session once for the whole message.</li>
+        <li>The policy, wireVSS, sees the syntax of the part and the results of its own calls. It does not see the drawing or earlier messages. Words inside a noun group reach it as numbered placeholders, unless they are structure words or words the editor has for its own things (<a data-source="models/common/placeholders.mjs">placeholders.mjs</a>).</li>
+        <li>The policy chooses a tool, its arguments as pointers, and when to stop. A tool may resolve or refuse its parameters from the wording of its clause (<a data-source="wireVMTools/diagram/parameters/">parameters/</a>); it never chooses the operation. The virtual machine (<a data-source="wireVMTools/common/vm.mjs">vm.mjs</a>) checks every call and its effects against the declared contracts.</li>
+      </ol>
+      <h3>Versions of execution</h3>
+      <p>Everything about how an archive is run is named by one number, declared in <a data-source="models/common/editor-execution.mjs">editor-execution.mjs</a> and read by the page, the loader, the builders of training rows and the measuring scripts. An archive carries its number. A version that changes only what a tool does with a call is given to an archive byte for byte by <code>tools/simulation/starts162/advance.py</code>; a version that changes the menu or what the policy is shown needs a fit.</p>
+      <dl>
+        <dt>8</dt><dd>Three tools appended to the menu: <code>links</code>, <code>sketch</code>, <code>discussion</code> (the Auto-draw switch).</dd>
+        <dt>9, 10</dt><dd>The order of nodes in a layout; acknowledgements worded anew at every reply.</dd>
+        <dt>11</dt><dd>The reply to an edit is a sentence about what changed (<a data-source="wireVMTools/diagram/said.mjs">said.mjs</a>).</dd>
+        <dt>12</dt><dd>The policy is shown the words of the Auto-draw box (<code>visible-words-12.json</code>).</dd>
+        <dt>13</dt><dd>A lookup of all of a kind also gives a row of nodes, and an edit may take the row as its target (<a data-source="wireVMTools/diagram/selection-menu.mjs">selection-menu.mjs</a>).</dd>
+      </dl>
+      <h3>Rules and word lists of the drawing tool</h3>
+      <p>The word lists are data: they live in <code>sop-llm-dataset/worlds/diagram/editor/</code> and <code>npm run lookup-book</code> generates the books under <code>wireVMTools/diagram/</code>. Owner's decisions of 25 December: a mistake is first a sign of too little data, so a failure is answered with written conversations for its kind; a rule that refuses is kept only for a destructive action, a setting the visitor chose, or a bug of the tool; generic mechanisms belong to the virtual machine. <code>tools/simulation/starts162/rules-fired.py</code> counts which rules still refuse anything for a measured archive.</p>
+      <h3>Training data for drawing</h3>
+      <p>The batch is <code>sop-llm-dataset/datasets/common/simulation/batches/starts162</code>. Its <code>README.md</code> lists every file, <code>manifest.json</code> their hashes, <code>BRIEF.md</code> what a writer is told, <code>briefs/</code> the exact text given to each call.</p>
+      <ol>
+        <li>A writer (Claude Opus 5.5, one call a file, no tools, no file to read) gets the brief and the description of one kind of request, and returns conversations as JSON lines: the text of each segment and the operations it declares.</li>
+        <li><code>node tools/simulation/starts162/check.mjs FILE</code> checks the format. <code>python3 tools/simulation/starts162/apart.py</code> leaves out any conversation too close to an evaluation case. <code>python3 tools/check-batch.py BATCH CASES --write</code> refreshes the manifest and refuses a batch that holds a case.</li>
+        <li><code>WEBMEET_EXECUTION=13 bash tools/simulation/starts162/data.sh runs/NAME/data 12</code> fills in names, executes every conversation in the real editor, drops any row whose drawing differs from the declared one, and packs the rows.</li>
+        <li>A fit runs through pworker, one GPU job at a time, with a job of <code>tools/simulation/starts162/jobs/</code> (<code>whole.py</code>): it continues from the archive of the page and writes one archive a pass.</li>
+        <li>Measures, in this order: the replay stories of the page (<code>stories.mjs</code>), then the six development sets (<code>sets.sh</code>), the appended and negated conversations. After a change of the tools only the taught rows (<code>packable.py</code>) and the stories are run; the whole set, with the staged page in a browser, once before a publication.</li>
+      </ol>
+      <h3>Publishing a build</h3>
+      <p>The model proposed for checking stands in <code>models/review/candidate.zip</code>, with its settings in <code>status.md</code>. In <code>nlu-demo</code>, <code>scripts/starts162/stage.mjs</code> pins the commit of this repository, the hash of the archive and the version a visitor reads, and builds the site beside the checkout from those commits alone. <code>node scripts/build.mjs --verify</code> and <code>--check-starts162</code> check it, <code>--activate-starts162</code> puts it into <code>docs/</code>, and the release notes go to <code>benchmarks/webmeet/results/context/release162/</code>. A version is <code>major.minor.build</code>: major when the tools of the model or what it is shown change, minor for a newly fitted archive, build a counter.</p>
+    </section>
     <section id="extending">
-      <div class="eyebrow">07 / Development</div>
+      <div class="eyebrow">08 / Development</div>
       <h2>Adding a capability</h2>
       <ol>
         <li>Pick a unique name. Create matching directories under <code>wireVMTools</code>, <code>datasets</code>, <code>schemas</code>, and <code>worlds</code>. Put reusable infrastructure in <code>common</code>.</li>
