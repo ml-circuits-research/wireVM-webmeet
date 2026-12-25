@@ -1,4 +1,4 @@
-# Status · 25 December 2026, 22:07
+# Status · 25 December 2026, 23:03
 
 Rewritten each time. Next steps, the owner's decisions and questions: [PLAN.md](PLAN.md). The other session's answer: [review.md](review.md).
 
@@ -42,7 +42,7 @@ On the staged page, headless Chromium: no page error; "Make all nodes blue." cha
 - Three calls take a row of nodes where one node or a layout is asked (review): 23 unasked changes.
 - "Turn auto-draw off." is not understood after some earlier messages, as in 2.2.173; on a fresh drawing it switches the box.
 - "Is the whole thing in a ring?" arranges a ring; 157 written conversations for such questions are in the batch (`conv-16*`).
-- References (71 of 160 whole), wordings no fit saw (124 of 261), lists with bullet lines, a time said without a preposition becomes a node.
+- References (71 of 160 whole), wordings no fit saw (124 of 261). Of those 261, 109 come out right with none of six fits; in 21 a name reaches the policy in no value ("paint shed" with paint read as a verb). Version 15 of execution (`wireVMTools/common/adjacent.mjs`) gives back 12 of the 25 names and stays off. Requests written with arrow signs come out as often as the others, 14 of 30.
 
 ## Fits of the evening
 
@@ -57,11 +57,15 @@ On the staged page, headless Chromium: no page error; "Make all nodes blue." cha
 | story messages that reach the profile, of 110 | 9 | 18 | 32 | 32 |
 | 24 questions of our own that changed the drawing | 1 | not run | 0 | 0 |
 
+**The mass round.** `runs/v30`, the fast variant continued from `v28` pass 3 on the rows that Opus wrote (`v30/dataA`), one pass: on the same sample of 3,000 unseen wordings 1,970 right for 1,825 at its start; negations 55 of 89 exact for 50; whole drawings 608 for 611; a node lost by a deletion in 15 cases for 12, and 4 renames or deletions in the replay stories for 0. Cause found in the data: 357 conversations of the day take a node away without a word of removing ("{C} should go", "and {B}"). They are in `left-out.jsonl` and the builder refuses such a row since 22:53. That fit was stopped in its second pass.
+
+**Running and queued, both on all the data** (638,646 rows trained: `old7`, `v23/data`, `v23/data11b`, `v24/data12b`, `v24/data14b`, `v24/data16`, `v30/dataA`, `v30/dataB`; `without=n:9c`; three passes at 0.00006, job `starts162-whole-list`): `runs/v31`, the plain model from `v29` pass 3 (`gpu-1dc1832f64fb`, since 23:02; 1,947 of 3,000 unseen wordings at its start), then `runs/v32`, the fast variant from `v28` pass 3 (`gpu-c53a7bb073d1`). `unseen` is drawn anew for each set of folders, so its figures compare only within one fit.
+
 `v29` against 3.0.174 case by case on the 1,349 development cases: 56 gained, 52 lost, which is no difference; its gains are the profile, the questions and the wordings of the fit's own test. **The first 4,091 conversations in real voices did not move the development sets.** The fast variant (marks on keys, `v28`) costs 39 whole drawings of 1,049 on the same data; it answers in 2.3 s in the median and 4.8 s at most with the processor slowed six times, for 3.3 s and 11.3 s.
 
 ## Data
 
-Batch `starts162` holds 35,648 written requests and conversations; 29,398 were written today, each with the text given to the writer in `briefs/`. The last round, in volume (owner, 17:38: fifty thousand messages), holds 19,659 conversations, 33,622 messages, by Opus 5.5 through `voices.py`; 31,873 of the messages are distinct once names are replaced. It met the limit of the subscription at 18:33 with 158 calls missing; they are being written by Sonnet 5.6 (kinds that stand alone) and Haiku 5.5 (kinds that lean on an earlier message), chosen by a blind comparison of 70 conversations each (declared operations right: Opus 69, Sonnet 63, Haiku 69). Rows of the first part are being built with four sets of names each (`runs/v30/dataA`). `conv-n` and `conv-9c` (deletions said softly) are left out of every fit: with either, a fit deletes nodes nobody asked to delete. The builder keeps a deletion only where the message says it (`756d756`).
+Batch `starts162` holds 47,338 written requests and conversations; about 41,000 were written today, each with the text given to the writer in `briefs/`. The last round, in volume (owner, 17:38: fifty thousand messages), is complete: 31,349 conversations, 53,210 messages, 50,640 of them distinct once names are replaced, through `voices.py`: 33,622 messages by Opus 5.5, 9,498 by Sonnet 5.6 (kinds that stand alone), 10,090 by Haiku 5.5 (kinds that lean on an earlier message); a blind comparison of 70 conversations each found the declared operations right in 69, 63 and 69. `conv-n` and `conv-9c` (deletions said softly) are left out of every fit: with either, a fit deletes nodes nobody asked to delete. The builder keeps a deletion only where the message says it (`756d756`).
 
 **In real voices.** `conv-12*` to `conv-15*` (4,091 after 230 were left out for sharing five words in a row with a voice line): each call got 36 real requests to assistants from ten public corpora as models of voice, read from `webmeet-dataset/corpus-annotations/train`. The review of 16:05 asked about the rules on sources and on real people; the owner answered at 16:46: any source that fits may inspire the wording, approval is needed only for a source with an unusual licence used whole. The rule stands in `AGENTS.md` and `SOURCES.md`. `conv-16*` (157): questions about the state of the drawing that sound like orders. The fit counts the decisions of a row in the size of a step since the first fit on the long rows ran out of GPU memory (`a95bbfc`).
 
