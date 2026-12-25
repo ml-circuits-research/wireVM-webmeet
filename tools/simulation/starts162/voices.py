@@ -20,7 +20,11 @@ December about 300 calls, 24 at a time, used up its five hours. Six at a time is
 Every answer is numbered, checked (check.mjs), kept apart from the evaluation cases (apart.py), and a conversation
 that repeats five words in a row of a voice line is left out. What is kept is written to the batch as
 authored/conv-vNNN.jsonl, and the exact text of the call to briefs/round13-vNNN-KIND.prompt. The README and the
-manifest of the batch are written by hand after a run: this program prints the counts."""
+manifest of the batch are written by hand after a run: this program prints the counts.
+
+KINDS=FILE.json asks for other kinds: {"kind": [CALLS, "This file holds ..."]}, a file of the batch. Its calls are
+written as conv-wNNN.jsonl and round14-wNNN-KIND.prompt, by Haiku and Sonnet in turn, and call N of the run is
+kind N of the list with every kind repeated as often as it says."""
 import csv, glob, json, os, random, re, subprocess, sys, time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -46,6 +50,8 @@ WEIGHT = {'every': 4, 'everyelse': 4, 'only': 3, 'not': 4, 'kinds': 2, 'plural':
           'figureall': 2, 'figure': 2, 'shape': 2, 'list': 3, 'numbers': 2, 'arrowwork': 3, 'unlinkonly': 2, 'twodelete': 1,
           'typed': 2, 'wish': 2, 'graph': 2, 'ask': 2, 'askstate': 2, 'box': 2, 'boxtalk': 1, 'remark': 1, 'nothing': 1,
           'plain': 2, 'mix': 3}
+own = json.loads((batch/os.environ['KINDS']).read_text()) if os.environ.get('KINDS') else None
+series, turn = ('w', 'round14') if own else ('v', 'round13')
 kinds = {}
 for path in sorted(glob.glob(str(batch/'briefs/*.prompt'))):
     name = re.sub(r'^(round\d+-)?([st]\d\d-|v\d+-)?', '', Path(path).stem)
@@ -57,6 +63,9 @@ for path in sorted(glob.glob(str(batch/'briefs/*.prompt'))):
     end = min(e for e in (text.find('\n\nThe manner of this file.', at), text.find('\n\nThe voices.', at), text.find('\n\nOutput:', at), len(text)) if e > 0)
     kinds.setdefault(kind, set()).add(text[at:end].strip())
 kinds = {k: sorted(v) for k, v in kinds.items()}
+if own: kinds, WEIGHT = {k: [text] for k, (n, text) in own.items()}, {k: n for k, (n, text) in own.items()}
+listed = [k for k in sorted(own or {}) for _ in range(own[k][0])]
+random.Random(seed).shuffle(listed)
 unweighted = sorted(set(kinds)-set(WEIGHT))
 assert not unweighted, unweighted
 
@@ -113,9 +122,10 @@ norm = lambda t: re.sub(r"[^a-z0-9' ]+", ' ', t.lower()).split()
 def call(n):
     """One call: prompt, answer, checks. Returns (tag, kind, written, kept, messages)."""
     rnd = random.Random(seed*100003+n)
-    tag = 'v%03d' % n
+    tag = series+'%03d' % n
     if (batch/'authored'/('conv-'+tag+'.jsonl')).exists(): return tag, 'there already', 20, 0, 0
-    kind = rnd.choices(sorted(kinds), weights=[WEIGHT[k] for k in sorted(kinds)])[0]
+    kind = listed[(n-1) % len(listed)] if own else rnd.choices(sorted(kinds), weights=[WEIGHT[k] for k in sorted(kinds)])[0]
+    model = os.environ.get('WRITER') or ('claude-haiku-5-5', 'claude-sonnet-5-6')[n % 2] if own else writer(kind)
     para = rnd.choice(kinds[kind])
     srcs = sorted(voices)
     lines = [rnd.choice(voices[srcs[(i+n) % len(srcs)]]) for i in range(36)]
@@ -124,7 +134,7 @@ def call(n):
     out = work/(tag+'.out')
     if not out.exists() or out.stat().st_size < 2000:
         with open(out, 'w') as o, open(work/(tag+'.err'), 'w') as e:
-            subprocess.run(['claude', '-p', prompt, '--model', writer(kind), '--tools', ''], stdin=subprocess.DEVNULL, stdout=o, stderr=e, timeout=2400)
+            subprocess.run(['claude', '-p', prompt, '--model', model, '--tools', ''], stdin=subprocess.DEVNULL, stdout=o, stderr=e, timeout=2400)
     rows = []
     for l in out.read_text().splitlines():
         l = l.strip()
@@ -139,7 +149,7 @@ def call(n):
     check = subprocess.run(['node', str(here.parent/'check.mjs'), str(raw)], capture_output=True, text=True).stdout
     bad = {'%s%03d' % (tag, int(m.group(1))) for m in re.finditer(r'\.raw\.jsonl:(\d+) ', check)}
     kept_file = work/('conv-'+tag+'.apart.jsonl')
-    subprocess.run([sys.executable, str(here.parent/'apart.py'), str(raw), str(kept_file), str(cases/'starts162'), str(cases/'appended8'), str(cases/'negation8')],
+    subprocess.run([sys.executable, str(here.parent/'apart.py'), str(raw), str(kept_file), str(cases/'starts162'), str(cases/'appended8'), str(cases/'negation8'), str(cases/'othertools')],
                    capture_output=True, text=True)
     grams = set()
     for l in lines:
@@ -154,8 +164,8 @@ def call(n):
         kept.append(l); messages += len(d['turns'])
     if kept:
         (batch/'authored'/('conv-'+tag+'.jsonl')).write_text('\n'.join(kept)+'\n')
-        (batch/'briefs'/('round13-%s-%s.prompt' % (tag, kind))).write_text(prompt)
-    return tag, kind+' '+writer(kind)[7:], len(rows), len(kept), messages
+        (batch/'briefs'/('%s-%s-%s.prompt' % (turn, tag, kind))).write_text(prompt)
+    return tag, kind+' '+model[7:], len(rows), len(kept), messages
 
 voices = pool()
 print({k: len(v) for k, v in voices.items()}, 'kinds', {k: len(v) for k, v in kinds.items()}, flush=True)

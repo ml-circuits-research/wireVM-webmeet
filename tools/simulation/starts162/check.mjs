@@ -16,10 +16,16 @@ for(const file of process.argv.slice(2))for(const [i,line] of readFileSync(file,
   // After a sketch or links the tool has drawn nodes and arrows that this file cannot know: a node named in
   // full ("Side gate") and an arrow are then left to the builder, which runs the real editor.
   let drawn=false
+  // The steps of the history, one a message that asks for a change, and the groups.
+  const groups=new Set(),past=[],future=[]
+  const snap=()=>[[...on],[...links],[...groups]]
+  const restore=step=>[on,links,groups].forEach((set,i)=>{set.clear();for(const x of step[i])set.add(x)})
   for(const e of f.board.edges)if(!e.every(x=>on.has(x)))fail('board edge without its node')
   for(const [t,turn] of f.turns.entries()){
     if(!turn.length||!turn.some(s=>s.text.trim()))fail('empty turn')
-    for(const s of turn)for(const [op,a,b,c] of s.do){
+    const steps=turn.flatMap(s=>s.do.map(o=>o[0])),kept=snap()
+    for(const s of turn)for(const raw of s.do){
+      const [op,a,b,c]=raw
       const at='turn '+(t+1)+' '+[op,a,b].join(' ')+': '
       const need=x=>{if(!on.has(x)&&!(drawn&&!letter(x)))fail(at+x+' is not on the drawing yet')}
       const said=turn.map(x=>x.text).join('')
@@ -44,6 +50,20 @@ for(const file of process.argv.slice(2))for(const [i,line] of readFileSync(file,
       else if(op==='list'){if(!on.size)fail(at+'nothing on the drawing to read out')}
       else if(op==='describe')need(a)
       else if(op==='unlink'){need(a);need(b);if(!links.has(a+','+b))fail(at+'no arrow from '+a+' to '+b);links.delete(a+','+b)}
+      else if(op==='reverse'){need(a);need(b);if(!links.has(a+','+b))fail(at+'no arrow from '+a+' to '+b);links.delete(a+','+b);links.add(b+','+a)}
+      else if(op==='redirect'||op==='reconnect'){need(a);need(b);need(c);const to=op==='redirect'?a+','+c:c+','+b;if(!links.has(a+','+b))fail(at+'no arrow from '+a+' to '+b);if(links.has(to)||c===a||c===b)fail(at+'the new end must be a third node without that arrow');links.delete(a+','+b);links.add(to)}
+      else if(op==='swap'){need(a);need(b);if(a===b)fail(at+'two different nodes')}
+      else if(op==='copy'){need(a);if(b!==undefined){if(on.has(b))fail(at+'name taken');names(b);on.add(b)}}
+      else if(op==='place'){need(a);need(c);if(!['above','below','left','right'].includes(b)||a===c)fail(at+'above, below, left or right of another node')}
+      else if(op==='nudge'){need(a);if(!['left','right','up','down','top','bottom','farleft','farright'].includes(b))fail(at+'unknown direction')}
+      else if(op==='stretch'){need(a);if(!['wider','narrower','taller','shorter'].includes(b)||!Number.isInteger(c)||!said.includes(String(c)))fail(at+'wider, narrower, taller or shorter and a whole number that is written in the message')}
+      else if(op==='size'){need(a);if(![b,c].every(n=>Number.isInteger(n)&&n>0&&said.includes(String(n))))fail(at+'a width and a height that are written in the message')}
+      else if(op==='group'){const all=raw.slice(1);if(all.length<3)fail(at+'two nodes at least and a name');all.slice(0,-1).forEach(need);const name=all.at(-1);if(on.has(name))fail(at+'name taken');names(name);groups.add(name)}
+      else if(op==='ungroup'){if(!groups.has(a))fail(at+'no such group');names(a);groups.delete(a)}
+      else if(op==='undo'||op==='redo'){if(turn.flatMap(x=>x.do).length!==1)fail(at+'a step of the history stands alone in its message')
+        const stack=op==='undo'?past:future,step=stack.pop();if(!step)fail(at+'no change to go to');else{(op==='undo'?future:past).push(snap());restore(step)}}
+      else if(op==='clear'){if(!on.size||turn.flatMap(x=>x.do).length!==1)fail(at+'something to clear, and nothing else asked');on.clear();links.clear();groups.clear()}
+      else if(op==='help'){}
       else if(op==='series'){
         if(typeof a!=='string'||!a||!Number.isInteger(b)||!Number.isInteger(c)||c<=b||c-b>39)fail(at+'a stem and two whole numbers, the second larger, at most 40 nodes')
         else{if(!said.includes(a+b)||!said.includes(a+c))fail(at+'both ends must be written in the message');for(let k=b;k<=c;k++){if(on.has(a+k))fail(at+a+k+' already there');on.add(a+k)}}
@@ -55,6 +75,7 @@ for(const file of process.argv.slice(2))for(const [i,line] of readFileSync(file,
       else if(op==='label'){need(a);need(b);if(!links.has(a+','+b))fail(at+'no arrow from '+a+' to '+b+' yet');if(typeof c!=='string'||!c||!said.includes(c.length===1&&'ABCDEFGH'.includes(c)?'{'+c+'}':c))fail(at+'the label must be written in the message')}
       else fail(at+'unknown operation')
     }
+    if(steps.some(k=>!['undo','redo','list','describe','help','missing','select','discussion','answer'].includes(k))){past.push(kept);future.length=0}
   }
 }
 console.log({conversations:n,problems:bad,kinds})

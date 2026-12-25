@@ -292,6 +292,19 @@ async function act(state,input,ops,row,mode){
   const answer=ops.find(o=>o[0]==='answer')
   ops=ops.filter(o=>o[0]!=='answer')
   let layout,moved=new Map(),focus,byTool,switched
+  // What else must hold on the drawing after the message, for the operations that the declared objects do not show.
+  const holds=[]
+  // An arrow has no name: the lookup is given the words for it and the tool finds it by the two ends named beside.
+  const arrowOf=(a,b)=>{
+    const from=ids.get(low(a)),to=ids.get(low(b))
+    const edge=[...want].find(([,e])=>e.kind==='edge'&&e.start===from&&e.end===to)
+    need(edge,'no such arrow')
+    const query=values.find(w=>said(w).split(' ').some(k=>lookupBook.kind[k]==='edge'||parameterBook.nodeWord.includes(k)&&!parameterBook.nodeNoun.includes(k)))?.id
+    need(query,'no word for the arrow')
+    calls.push({type:'tool.draw-find',args:{query}});found.push([edge[0]])
+    return edge
+  }
+  const joined=(from,to)=>[...want.values()].some(e=>e.kind==='edge'&&e.start===from&&e.end===to)
   // Version 13 of execution: the same change for two or more nodes that the message does not name, in a message
   // that speaks of all of them, is one call on the row that the lookup of those words gives. rows: the index of
   // the first operation of such a run -> the operations of the run. The nodes of a row count as worked on.
@@ -386,6 +399,79 @@ async function act(state,input,ops,row,mode){
       need(query,'no word for the arrow')
       calls.push({type:'tool.draw-find',args:{query}},{type:'tool.draw-delete',args:{target:edge[0]}})
       found.push([edge[0]]);want.delete(edge[0])
+    }else if(op==='reverse'){
+      // "Turn the arrow from A to B around."
+      const [edge,e]=arrowOf(a,b)
+      need(!joined(e.end,e.start),'an arrow runs that way already')
+      calls.push({type:'tool.draw-reverse',args:{edge}});[e.start,e.end]=[e.end,e.start]
+    }else if(op==='redirect'||op==='reconnect'){
+      // ["redirect",A,B,C]: the arrow from A to B now ends at C. ["reconnect",A,B,C]: it now starts at C.
+      const [edge,e]=arrowOf(a,b),end=point(c)
+      need(op==='redirect'?!joined(e.start,end):!joined(end,e.end),'an arrow runs that way already')
+      calls.push({type:'tool.draw-'+op,args:{edge,[op==='redirect'?'to':'start']:end}});e[op==='redirect'?'end':'start']=end
+    }else if(op==='swap'){
+      const target=point(a),other=point(b),at=id=>before.find(o=>o.id===id)
+      need(at(target)&&at(other),'two nodes that were there before the message')
+      calls.push({type:'tool.draw-swap',args:{target,other}})
+      holds.push(objects=>[[target,other],[other,target]].every(([k,q])=>{const o=objects.find(x=>x.id===k);return o.x===at(q).x&&o.y===at(q).y}))
+    }else if(op==='copy'){
+      // ["copy",A] or ["copy",A,C]: "a copy of A", "a copy of A called C". The tool names the copy after its node.
+      const target=point(a),id='obj'+(++serial),o=want.get(target)
+      calls.push({type:'tool.draw-copy',args:{target}})
+      want.set(id,{...o,label:o.label+' copy'})
+      if(b){
+        const name=value(b);need(name,'name not reachable')
+        calls.push({type:'tool.draw-rename',args:{target:id,name}});want.get(id).label=b
+      }
+      ids.set(low(want.get(id).label),id);known.add(id)
+    }else if(op==='place'){
+      // ["place",A,"below",B]: beside another node.
+      const target=point(a),anchor=point(c)
+      need(['above','below','left','right'].includes(b),'unknown side')
+      calls.push({type:'tool.draw-place',args:{target,relation:'p.'+b,anchor}})
+      holds.push(objects=>{const [o,q]=[target,anchor].map(k=>objects.find(x=>x.id===k));return b==='above'?o.y<q.y:b==='below'?o.y>q.y:b==='left'?o.x<q.x:o.x>q.x})
+    }else if(op==='nudge'){
+      // ["nudge",A,"up"]: moved without a number, by a step of the board, or to an edge of the drawing.
+      const target=point(a),was=before.find(o=>o.id===target)
+      need(['left','right','up','down','top','bottom','farleft','farright'].includes(b)&&was,'unknown direction')
+      calls.push({type:'tool.draw-move',args:{target,position:'p.'+b}})
+      holds.push(objects=>{const o=objects.find(x=>x.id===target);return b==='up'||b==='top'?o.y<was.y:b==='down'||b==='bottom'?o.y>was.y:b==='left'||b==='farleft'?o.x<was.x:o.x>was.x})
+    }else if(op==='stretch'||op==='size'){
+      // ["stretch",A,"wider",40] and ["size",A,200,80]: the numbers are words of the message.
+      const target=point(a)
+      if(op==='stretch'){
+        need(['wider','narrower','taller','shorter'].includes(b),'unknown change')
+        calls.push({type:'tool.draw-stretch',args:{target,change:'p.'+b+'.centre',distance:word(String(c))}})
+      }else{
+        calls.push({type:'tool.draw-dimensions',args:{target,width:word(String(b)),height:word(String(c))}})
+        holds.push(objects=>{const o=objects.find(x=>x.id===target);return o.width===b&&o.height===c})
+      }
+    }else if(op==='group'){
+      // ["group",A,B,NAME]: two nodes or more, the last one is the name of the group.
+      const list=ops[at].slice(1,-1).map(point),label=ops[at].at(-1),name=value(label),id='obj'+(++serial)
+      need(list.length>1&&name,'a name and two nodes at least')
+      calls.push({type:'tool.draw-pair',args:{first:list[0],second:list[1]}})
+      for(const member of list.slice(2))calls.push(enc=>({type:'tool.draw-include',args:{selection:last(enc,'tool.draw-include','selection'),member}}))
+      calls.push(enc=>({type:'tool.draw-group',args:{members:last(enc,'tool.draw-group','members'),name}}))
+      want.set(id,{kind:'group',label,members:[...list].sort()});ids.set(low(label),id);known.add(id)
+    }else if(op==='ungroup'){
+      const target=ids.get(low(a))??before.find(o=>o.kind==='group'&&low(o.label)===low(a))?.id,query=value(a)
+      need(target&&query,'no such group')
+      calls.push({type:'tool.draw-find',args:{query}},{type:'tool.draw-ungroup',args:{target}});found.push([target]);want.delete(target)
+    }else if(op==='undo'||op==='redo'){
+      // One step of the history, alone in its message. The drawing must become the one that the history holds.
+      const stack=op==='undo'?state.back:state.forward
+      need(ops.length===1,'a step of the history stands alone')
+      need(stack?.length,'no step to go to')
+      want.clear();for(const o of stack.at(-1)[0].objects)want.set(o.id,{...o})
+      calls.push(enc=>({type:'tool.draw-'+op,args:{revision:last(enc,'tool.draw-'+op,'revision')}}))
+    }else if(op==='clear'){
+      need(before.length&&ops.length===1,'something to clear, and nothing else asked')
+      want.clear()
+      calls.push(enc=>({type:'tool.draw-clear',args:{revision:last(enc,'tool.draw-clear','revision')}}))
+    }else if(op==='help'){
+      // What the assistant can do: its own list is read out.
+      calls.push({type:'tool.draw-help',args:{source:'user'}})
     }else if(op==='series'){
       // ["series","N",1,6]: "nodes N1 to N6". One call, pointed at an end of the series; the node tool reads the
       // rest from the message and makes every node.
@@ -495,6 +581,7 @@ async function act(state,input,ops,row,mode){
     const w=want.get(o.id)
     if(!w&&byTool)continue
     sure(w&&w.kind===o.kind,'editor: other objects')
+    if(o.kind==='group'){sure(low(o.label)===low(w.label)&&String([...o.members].sort())===String(w.members),'editor: other group');continue}
     if(o.kind==='edge'){sure(o.start===w.start&&o.end===w.end&&(w.label===undefined||(o.label??'')===(w.label??'')),'editor: other arrow');continue}
     sure(low(o.label)===low(w.label)&&o.colour===w.colour&&o.shape===w.shape,'editor: other look')
     if(w.size==='grow'||w.size==='shrink')sure((sizes.indexOf(o.size)-sizes.indexOf(old.get(o.id)?.size??'medium'))*(w.size==='grow'?1:-1)>0,'editor: other size')
@@ -506,9 +593,12 @@ async function act(state,input,ops,row,mode){
     sure(o&&was&&o.x-was.x===d.x&&o.y-was.y===d.y,'editor: other place')
   }
   if(focus)sure(r.session.focus===focus,'editor: other selection')
+  if(!layout)for(const ok of holds)sure(ok(objects),'editor: other place')
   const done=await active.remember(r),after=done.session
   // story: what the virtual machine keeps of the discussion beside the drawing: the switch, the speaker's node.
-  return {state:after,row:{...row,syntax,sourceOrder,scene:state.scene,focus:state.focus,mentions:state.mentions??[],...(state.story?{story:state.story}:{}),expectedStart,expectedInput,calls,
+  return {state:after,row:{...row,syntax,sourceOrder,scene:state.scene,focus:state.focus,mentions:state.mentions??[],...(state.story?{story:state.story}:{}),
+    // A step of the history needs the drawing it goes to: the encoder starts from the row alone.
+    ...(ops.some(o=>o[0]==='undo'||o[0]==='redo')?{back:state.back.slice(-1),forward:state.forward.slice(-1)}:{}),expectedStart,expectedInput,calls,
     reply:done.presentation.text,replySyntax:done.replySyntax,after:after.scene,afterDigest:digest(after.scene),
     afterFocus:after.focus,targets}}
 }
@@ -535,7 +625,7 @@ async function conversation(frame,labels,key,others){
   const openingAxis=policyConfig.bank[parseInt(digest(frame.id+'/'+key).slice(0,8),16)%policyConfig.bank.length].id
   const at=(s,t)=>{
     if(!run.extensions)return [s,{}]
-    let from={...start(s.scene),focus:s.focus??'',...(s.mentions?{mentions:s.mentions}:{}),...(s.story?{story:s.story}:{})}
+    let from={...start(s.scene),focus:s.focus??'',...(s.mentions?{mentions:s.mentions}:{}),...(s.story?{story:s.story}:{}),back:s.back??[],forward:s.forward??[]}
     const context={}
     bank.splice(0,bank.length,...policyConfig.bank)
     if(interviewed){
@@ -563,12 +653,16 @@ async function conversation(frame,labels,key,others){
     once.sort((x,y)=>(x.type==='tool.profile-ask')-(y.type==='tool.profile-ask'))
     if(once.length)log.push([(log.at(-1)?.[0]??0)+1,once])
   }
+  let inParts=false
   for(const [t,turn] of frame.turns.entries()){
     const raw=turn.map(s=>fill(s.text)).join(''),say=raw[0].toUpperCase()===raw[0]||key%4===0?raw:raw[0].toUpperCase()+raw.slice(1)
     // The stem of a series is written in the message as it is, "N1 to N6": it is no letter that stands for a name.
     const op=o=>o[0]==='series'?o:o.map((x,i)=>i&&/^[A-H]$/.test(x)?labels[x]:x)
     const ops=turn.flatMap(s=>s.do.map(op))
     if(!ops.length)tally('message without a task')
+    // The page undoes a message as one step; here a message in parts left one step for each part.
+    if(inParts&&ops.some(o=>o[0]==='undo'||o[0]==='redo')){tally('a step back over a message in parts');return rows}
+    inParts=false
     let read
     try{read=await aligned(say)}catch{tally('unread');return rows}
     const own={...base,say,kind:'talk-'+frame.kind}
@@ -614,7 +708,7 @@ async function conversation(frame,labels,key,others){
         const {history:_,targets:__,...one}=r.row
         past.push(one);now=r.state
       }
-      tally('message split');rows.push(...made)
+      tally('message split');rows.push(...made);inParts=made.length>1
       state=now;history=past
       logged(whole?[whole.row]:made)
     }catch(e){
