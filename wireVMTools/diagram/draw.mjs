@@ -8,6 +8,7 @@ import {layoutParameters} from './parameters/layout.mjs'
 import {selectedScope} from './parameters/scope.mjs'
 import {parameters} from './parameters/index.mjs'
 import {asksFor} from './parameters/request.mjs'
+import {saidEdit,saidSeries,saidLinks,saidSketch} from './said.mjs'
 import {resolveReference,targetParameters} from './parameters/target.mjs'
 import {shortId} from './parameters/references.mjs'
 import {connectParameters} from './parameters/connect.mjs'
@@ -182,7 +183,7 @@ export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same,scope,regist
           do number++;while(taken.has((book.arrowStem+number).toLowerCase()))
           ;[scene]=edit(c,scene,'arrow',{from,to,label:book.arrowStem+number})
         }
-        series={said:pairs.length+(pairs.length===1?' arrow':' arrows')+', as a '+axis+'.'}
+        series={said:c.fullReplies?saidLinks(pairs.length,axis):pairs.length+(pairs.length===1?' arrow':' arrows')+', as a '+axis+'.'}
         focus=''
       }else if(op==='sketch'){
         // What the message tells about the subject the policy pointed at, as nodes and labelled arrows.
@@ -254,7 +255,7 @@ export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same,scope,regist
           ;[scene]=edit(c,scene,'layout',{members:fit.first?[fit.first,...members]:members,axis:fit.axis})
         }
         // The first sketch of a conversation says how to switch it off: on a phone no button explains itself.
-        series={said:(lines.join('; ')||item(story.speaker).label)+'.'+(story.told?'':' I draw what you tell me. Say “stop drawing what I say” to switch that off.')}
+        series={said:(c.fullReplies?saidSketch(lines.length?lines:[item(story.speaker).label]):(lines.join('; ')||item(story.speaker).label)+'.')+(story.told?'':' I draw what you tell me. Say “stop drawing what I say” to switch that off.')}
         story={...story,told:true}
       }else if(op==='connect'){
         check(c.connectHints,'Connection signature unavailable')
@@ -313,7 +314,9 @@ export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same,scope,regist
     if(focus)add('focus',ref('object',focus))
     if(op==='bar')put(bar(id(),[a.label,new Map(scene.bars).get(a.label)]))
     const name=focus?item(focus).label:''
-    answer(series?.said??(series?series.length+' nodes, '+series[0]+' to '+series.at(-1)+'.':op+(name?' '+name:'')+'.'),'changed',focus?[focus]:[],removed)
+    // From version 11 the reply is a sentence about what changed; before it, the name of the operation.
+    answer(series?.said??(series?c.fullReplies?saidSeries(series):series.length+' nodes, '+series[0]+' to '+series.at(-1)+'.':
+      c.fullReplies?saidEdit(c,history||op,a,old,scene):op+(name?' '+name:'')+'.'),'changed',focus?[focus]:[],removed)
   }
   if(scope?.selected&&scope.notes[traceOffset])scope.notes[traceOffset].selected=scope.selected
   return {scene,focus,pending,revision,matches,history,response,svg,story}

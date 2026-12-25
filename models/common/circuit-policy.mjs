@@ -113,6 +113,9 @@ export function installCircuits(model,project=syntaxCircuits,{link=false}={}){
       if(link)preceding=circuitLink(preceding,result,steps.length+1)
       if(!result.decisions&&!result.error)throw Error('Missing policy decision')
       steps.push(result)
+      // A page may show each part when it is ready. The hook is told, never asked: nothing it does reaches the
+      // policy, the tools or the session, which is adopted once for the whole message.
+      runtime.progress?.({part:steps.length,of:parts.length,result})
       if(!result.error&&!result.cancelled)current=result.session
     }
     const whole=assembleCircuits(state,steps,original.map(p=>p.joins))

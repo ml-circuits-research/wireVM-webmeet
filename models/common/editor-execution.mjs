@@ -51,6 +51,9 @@ export function editorExecution(parameters=editorParameters){
 //      And a shape or a size that would make a node stand on another lays the drawing out again by its layout
 //      instead of being refused, where the visitor has not placed the nodes by hand (wireVMTools/diagram/scene.mjs).
 //      A part of the drawing arranged where other nodes stand is moved, as it is, to the nearest free place.
+//  11  under test: version 10 where the reply to an edit is a sentence about what changed, "I added “Shipping”.",
+//      "I drew an arrow from “Kiln” to “Glaze”.", in place of the name of the operation, "node Shipping."
+//      (wireVMTools/diagram/said.mjs). Owner, 25 December: the replies of a drawing read badly.
 // visible: the words of the books of the editor that a version by role shows the policy, as a file pinned by its
 // hash. The books go on growing with the tools; a fitted model keeps the words it was fitted with.
 const light=Object.freeze({...editorExecution(),statesMisses:true,statesUntouched:true,reuseNodes:true,reuseArrows:true,
@@ -122,6 +125,17 @@ export const executions=Object.freeze({
   }),
   10:Object.freeze({
     host:Object.freeze({...light,layoutOrder:true,variedReplies:true,reshapeArranges:true}),
+    extensions:true,
+    placeholders:'role',
+    visible:'visible-words.json',
+    visibleSha256:'6777abb458432f2302c9f4668f5d939921b64f25828279449d45f00e20e2f5e2',
+    words:'structure-words.json',
+    wordsSha256:'6c7a79597545a25c076cab8faa6ca8610091332f8631331da97d1fc2e83644af',
+    unknown:'coded',
+    splitter:'cutter-r3.json'
+  }),
+  11:Object.freeze({
+    host:Object.freeze({...light,layoutOrder:true,variedReplies:true,reshapeArranges:true,fullReplies:true}),
     extensions:true,
     placeholders:'role',
     visible:'visible-words.json',

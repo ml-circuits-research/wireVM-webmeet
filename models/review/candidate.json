@@ -1,5 +1,5 @@
 {
- "name": "candidate",
+ "name": "fit11",
  "mode": "wireVSS",
  "params": {
   "source": "732ba778b7ce3d5bd2ad7919f5cf311cb5574c15a309c25ecf831f6773b2b210",
@@ -65,7 +65,7 @@
   },
   "composeKnowledge": true,
   "inheritedPrefix": true,
-  "execution": 10,
+  "execution": 11,
   "continues": "fit.zip",
   "agreement": {
    "version": "match110.draw.view.v1",
@@ -89,7 +89,11 @@
    ],
    "passes": 3,
    "leftOut": 110
+  },
+  "advanced": {
+   "source": "ee5c6c1137fe3ef98874d82c05e0106d1b54957d625304845d710108ebb2115d",
+   "execution": 10
   }
  },
- "sha256": "ee5c6c1137fe3ef98874d82c05e0106d1b54957d625304845d710108ebb2115d"
+ "sha256": "90f479d1dfe1e5059de325ab4d617c565a72514418385605d076dd1358564684"
 }
