@@ -57,3 +57,27 @@ test('the short id of the page finds a node or an arrow; a label of the same spe
   const named=initial([['Kiln','red'],['n1','red']])
   assert.deepEqual(ask('n1',named).objects,[nodes(named).find(o=>o.label==='n1').id])
 })
+
+test('a message that gives an arrow another end names three nodes: the arrow is the one between the first two',()=>{
+  // "The arrow from Kiln to Crating should go to Rejects.": every relation hangs from the verb.
+  const says=(...names)=>scope([clause('c','go',ref('subject','a')),nominal('a','the','arrow'),
+    ...names.flatMap((name,i)=>[relation('r'+i,i?'to':'from','c','n'+i),nominal('n'+i,name)])],
+    ['the','a'],['arrow','a'],...names.flatMap((name,i)=>[[i?'to':'from','r'+i],[name,'n'+i]]),['go','c'])
+  assert.deepEqual(find(says('Kiln','Crating','Rejects'),'the arrow').objects,[first])
+  assert.deepEqual(find(says('Crating','Rejects','Kiln'),'the arrow').objects,[second])
+  // "from Kiln to Rejects instead of Crating": no arrow runs between the first two and one between any two.
+  const [one]=add(empty,'edge','',{start:id('Kiln'),end:id('Crating')}),only=one.objects.at(-1).id
+  assert.deepEqual(find(says('Kiln','Rejects','Crating'),'the arrow',one).objects,[only])
+  // Two arrows fit: this rule gives none.
+  assert.notDeepEqual(find(says('Kiln','Rejects','Crating'),'the arrow').status,'found')
+})
+
+test('two nodes in the sentence and one arrow between them are enough, whatever joins them to the word for it',()=>{
+  // "Turn the Kiln to Crating arrow around.": no relation starts at the arrow or at the verb.
+  const loose=(...names)=>scope([clause('c','Turn',ref('complement','a')),nominal('a','arrow'),...names.map((name,i)=>nominal('n'+i,name))],
+    ['Turn','c'],['the','a'],...names.map((name,i)=>[name,'n'+i]),['arrow','a'])
+  assert.deepEqual(find(loose('Kiln','Crating'),'arrow').objects,[first])
+  // No arrow runs between them, or only one node is named: this rule gives none.
+  assert.notEqual(find(loose('Kiln','Rejects'),'arrow').status,'found')
+  assert.notEqual(find(loose('Crating'),'arrow').status,'found')
+})

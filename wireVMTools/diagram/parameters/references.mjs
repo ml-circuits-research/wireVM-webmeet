@@ -9,7 +9,9 @@ import {folded,objectMentions,occurrences,words,note} from './scope.mjs'
 
 // "the arrow from Kiln to Crating", "the arrow to Rejects": an arrow without a label of its own is meant by its
 // ends. The hint holds the word for an arrow. The relations of its nominal, and of the verb that acts on it, lead
-// to nodes of the drawing; exactly one arrow of the drawing fits them.
+// to nodes of the drawing; exactly one arrow of the drawing fits them. A message that gives the arrow another end
+// names three: "The arrow from Kiln to Crating should go to Rejects." The arrow is then the one between the two
+// named first, or the only one that runs between any two of the three.
 function arrowByEnds(c,scene,parts,hits,labels){
   const kinds=(c.lookupBook??defaults).kind
   const head=hits.find(p=>!p.literal&&!p.symbol&&(kinds[p.key]==='edge'||book.nodeWord.includes(p.key)&&!book.nodeNoun.includes(p.key)))
@@ -26,15 +28,26 @@ function arrowByEnds(c,scene,parts,hits,labels){
     for(const k of line)if(k.types.includes('syntax.coordination')&&k.wires.some(w=>ids.includes(w)))ids=[...ids,...k.links.map(l=>l.to)]
     for(const m of labels)if(!m.focus&&m.span.some(p=>p.wires.some(w=>ids.includes(w))))reached.push({id:m.id,role:book.endRole[q.key]})
   }
+  const place=id=>Math.min(...labels.filter(m=>m.id===id&&!m.focus).map(m=>parts.indexOf(m.span[0])))
+  const between=ids=>{
+    const list=[...new Set(ids)].sort((a,b)=>place(a)-place(b))
+    const among=some=>scene.objects.filter(o=>o.kind==='edge'&&some.includes(o.start)&&some.includes(o.end))
+    const first=among(list.slice(0,2)),any=among(list)
+    return first.length===1?first[0]:any.length===1?any[0]:undefined
+  }
+  // However the nodes are joined to the word for the arrow, "the Kiln to Crating arrow", "the arrow that goes Kiln
+  // to Crating": the sentence names two nodes or more and one arrow of the drawing runs between them.
+  const named=()=>between(labels.filter(m=>!m.focus&&m.span.some(p=>p.sentence===head.sentence)).map(m=>m.id))
   const nodes=[...new Set(reached.map(x=>x.id))]
-  if(!nodes.length||nodes.length>2)return
+  if(nodes.length>2)return between(nodes)
+  if(!nodes.length)return named()
   const role=id=>reached.find(x=>x.id===id&&x.role)?.role
   const edges=scene.objects.filter(o=>o.kind==='edge'&&(nodes.length===2?nodes.includes(o.start)&&nodes.includes(o.end):
     role(nodes[0])==='from'?o.start===nodes[0]:role(nodes[0])==='to'?o.end===nodes[0]:o.start===nodes[0]||o.end===nodes[0]))
   // Two arrows between the same nodes: the one that runs the way the markers say.
   const stated=edges.filter(o=>nodes.every(id=>!role(id)||(role(id)==='from'?o.start===id:o.end===id)))
   const fit=edges.length===1?edges:stated
-  return fit.length===1?fit[0]:undefined
+  return fit.length===1?fit[0]:named()
 }
 
 // The short id that the page writes beside every element: "n" and the number of a node, "a" and the number of an
