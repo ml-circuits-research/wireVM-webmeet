@@ -1,8 +1,8 @@
-# Status · 25 December 2026, 09:15
+# Status · 25 December 2026, 10:41
 
 Rewritten each time. Next steps, the owner's decisions and questions: [PLAN.md](PLAN.md). The other session's answer: [review.md](review.md).
 
-**Current release: wireVSS 2.2.172**, on the page since 25 December, 09:12 (nlu-demo `e1d9154e`, tag `webmeet-2.2.172`, build `b145a47d52f9cc0d`, tools of `282c1ab`). Versions are major.minor.build, the build number a counter that goes on from 162. Two builds this morning on the model of 2.2.170: 2.2.171 at 08:40, repairs of the tools, the time under the reply, the cache of the earlier steps; 2.2.172, the reply to an edit as a sentence (version 11 of execution), each part of a message shown when it is ready, and a rename that the message does not ask for refused. The public page answered a conversation of nine messages at 09:16, no page error.
+**Current release: wireVSS 2.2.173**, on the page since 25 December, 10:40 (nlu-demo `a75f1362`, tag `webmeet-2.2.173`, build `cf5821999fc88250`, tools of `df4a979`). Versions are major.minor.build, the build number a counter that goes on from 162. Three builds this morning on the model of 2.2.170: 2.2.171 at 08:40 (repairs of the tools, the time under the reply, the cache of the earlier steps), 2.2.172 at 09:12 (replies to edits as sentences, each part of a message shown when ready, an unasked rename refused), 2.2.173 (the interview no longer stops a story, a told sentence deletes nothing it only mentions, the name of the box is no node). The owner at 10:38: too much time goes into checks. From now on: after a change of the tools the taught rows and the stories, about four minutes; the whole set with the browser once before a publication; fewer publications.
 
 **The archive on the page and in the review slot:** `models/review/candidate.zip` = `90f479d1dfe1e505…`, version 11 of execution, 75 operations, 4,976,647 bytes: the tensors of `ee5c6c1137fe3ef9…` (2.2.170) byte for byte with the number of version 11 (`advance.py`). That one is the archive of 2.1.168 (`21dbbe3e…`) with three more passes at step 0.00006 (`starts162-whole-without`, without=n, seed 731) on the earlier rows (`runs/allk2/old7`, 110 rows left out) and on batch `starts162` built for version 10 (`runs/v15/data`, 117,070 rows); 286,350 rows trained. Under version 11 the reply to an edit is a sentence about what changed. The policy is shown the result of its own call, so a few calls move: of about 1,700 messages 48 have other calls; whole drawings 887 for 885, a node that should stay gone 13 for 13, stories, appended and negated measures equal (`runs/v16/measure11` against `runs/v15/measure5`). Rows recorded under version 10 replay under version 10 only.
 
@@ -20,6 +20,21 @@ Rewritten each time. Next steps, the owner's decisions and questions: [PLAN.md](
 | "… Leo hugged Biscuit." renamed Biscuit to Leo, in 2 of 4 stories that end so | a check of mine on the staged page | a name that another node carries, or that is the subject of a clause acting on the node, is refused |
 
 Checked for the tool changes: the 117,070 taught rows of `runs/v15/data` replay unchanged, none refused; the stories, the six sets, the appended and the negated measures of the archive give the numbers of the table below; 299 tests, audit.
+
+## The fit of version 12, measured and not proposed
+
+`runs/v17`: three passes at step 0.00006 from `ee5c6c11` on `runs/allk2/old7` and `runs/v17/data` (120,871 rows built for version 12, of them 3,971 from `conv-3a` to `conv-3d`; 289,067 rows trained). Against the archive on the page, same tools:
+
+| | on the page | pass 1 | pass 3 |
+| --- | ---: | ---: | ---: |
+| the box by its name, 24 wordings of mine | 11 | 17 | 18 |
+| a layout in a figure that is also a shape, of 12 · nodes reshaped | 9 · 10 | 11 · 0 | 10 · 5 |
+| stories, a question open: nodes · arrows | 129 · 124 | 146 · 141 | 134 · 129 |
+| stories, none open: nodes · arrows · a rename or deletion called | 125 · 123 · 0 | 129 · 122 · 0 | 125 · 115 · 1 |
+| whole drawings, of 1,349 · new requests whole, of 200 | 887 · 133 | 878 · 123 | 891 · 136 |
+| negations: the excluded change made, of 89 | 7 | 8 | 11 |
+
+The words of the box shown as they are lift the switch from 11 to 17 or 18 of 24. No pass is ahead everywhere; the passes differ as two fits do. The words and the new rows go into the next fit.
 
 ## Where the time goes
 
@@ -48,7 +63,7 @@ The hidden sets of the review, 25 December, 03:45, for 2.2.170: negations exact 
 
 ## Tools
 
-Filters that refuse: a deletion the request contradicts, an arrow already there or one the request removes, a rename without a name, a clearing the message does not ask for, a change to a node under a negation or that a question asks about, a deletion of a node looked up to be arranged, a deletion beside a layout that nothing in the message leads to, a deletion of all of a kind without a word of removing, a node or an arrow from a statement while drawing from the discussion is off, a rename to the name of another node or to the subject of a clause that acts on the node. A refusal in a tool's own words is said once in a reply. Parameter book: 54 lists and tables, 626 entries. 304 tests pass, audit passes.
+Filters that refuse: a deletion the request contradicts, an arrow already there or one the request removes, a rename without a name, a clearing the message does not ask for, a change to a node under a negation or that a question asks about, a deletion of a node looked up to be arranged, a deletion beside a layout that nothing in the message leads to, a deletion of all of a kind without a word of removing, a node or an arrow from a statement while drawing from the discussion is off, a rename to the name of another node or to the subject of a clause that acts on the node, a deletion of a node that a told sentence only mentions, a node named after the box Auto-draw. Closing an interview question that an earlier message closed adds nothing and is no failure. A refusal in a tool's own words is said once in a reply. Parameter book: 56 lists and tables, 661 entries. 306 tests pass, audit passes.
 
 **Rows in git.** Batch `repair112` of `sop-llm-dataset`: 183,762 rows and 19,711 converted ones. Batch `starts162`: 6,472 written requests and conversations; new on 25 December, in no fit yet: `conv-3a` and `conv-3b` (115, the box by its name), `conv-3c` (58, a figure as layout beside a figure as shape), `conv-3d` (49, all the nodes of one look). Cases in nlu-demo: `starts162` (six sets), `appended8` (53 conversations), `negation8` (89), all development material.
 

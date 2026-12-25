@@ -1,6 +1,6 @@
 # Plan: desenarea în WebMeet
 
-Starea e în [status.md](status.md). Review-ul din [review.md](review.md) vine o dată la trei ore sau când îl cere proprietarul; îl citesc după fiecare review nou. Planul și starea se rescriu cel puțin o dată pe oră cât se lucrează. Ce spune review-ul se măsoară, nu se ia de bun. Scris pe 25 decembrie, 10:32.
+Starea e în [status.md](status.md). Review-ul din [review.md](review.md) vine o dată la trei ore sau când îl cere proprietarul; îl citesc după fiecare review nou. Planul și starea se rescriu cel puțin o dată pe oră cât se lucrează. Ce spune review-ul se măsoară, nu se ia de bun. Scris pe 25 decembrie, 10:41.
 
 ## Hotărârile proprietarului
 
@@ -18,7 +18,9 @@ Starea e în [status.md](status.md). Review-ul din [review.md](review.md) vine o
 
 ## Unde suntem
 
-Pe pagină: **wireVSS 2.2.172** (25 decembrie, 09:12). Două publicări azi-dimineață pe modelul de la 2.2.170, fiecare verificată întâi local în browser: 2.2.171 la 08:40 (reparații) și 2.2.172 (replici ca propoziții, rezultatul afișat parte cu parte, o redenumire necerută oprită).
+Pe pagină: **wireVSS 2.2.173** (25 decembrie, 10:40). Trei publicări azi-dimineață pe modelul de la 2.2.170: 2.2.171 la 08:40 (reparații), 2.2.172 la 09:12 (replici ca propoziții, rezultat afișat parte cu parte), 2.2.173 (interviul nu mai oprește povestea, un nod doar pomenit nu se șterge, numele bifei nu devine nod).
+
+**Proprietarul, 10:38: se pierde prea mult timp cu verificările.** De acum: după o schimbare în unelte rulez doar exemplele de antrenare și poveștile, circa patru minute; setul întreg cu browserul o singură dată, înaintea unei publicări; publicări mai rare. Tabelul de mulțimi îl încep fără să mai aștept, în forma descrisă.
 
 | Găsit la 2.2.170 | Acum |
 | --- | --- |
@@ -36,11 +38,7 @@ Unde se duce timpul, măsurat pe mesajul de șase propoziții al proprietarului,
 
 ## Ce urmează, în ordine
 
-1. **Public 2.2.173**, tot pe modelul de la 2.2.170, cu patru reparații în unelte făcute de la 09:30 încoace și verificate pe exemplele de antrenare:
-   - cu o întrebare de interviu deschisă, 9 mesaje din 110 din povești cereau închiderea unei întrebări deja închise; partea era refuzată, propozițiile ei nu se desenau, iar vizitatorul citea „Could not profile close (1)…”. Acum apelul nu mai e o eroare: 129 de noduri în loc de 120, niciun mesaj refuzat, nicio linie internă în replici;
-   - un nod doar pomenit într-o propoziție povestită nu mai poate fi șters („I called the number on the tag…” ștergea nodul Tag într-o antrenare de azi);
-   - numele bifei Auto-draw nu mai poate deveni nod („Untick auto-draw.”); replica spune cum se comută;
-   - „Missing argument for question” nu mai ajunge în replică.
+1. **Tabelul de mulțimi pentru „toate nodurile”** (hotărârea de la 07:30), în forma descrisă proprietarului: o căutare întoarce rânduri, fiecare rând o mulțime de noduri legată de grupul de cuvinte din care a ieșit; o operație primește un rând sau un nod. Pași: unealta aplică o operație pe un rând, cu protecțiile de azi pe fiecare nod și o singură replică; meniul modelului primește rândul ca țintă; exemplele scrise se recompilează; antrenare cu cuvintele bifei și datele noi. Versiune majoră, de publicat cu acordul proprietarului.
 2. **Antrenarea pentru bifa spusă pe nume (versiunea 12 de execuție), făcută la 09:35–10:10, nu o propun pentru publicare.** Trei treceri pornite de la modelul publicat, pe 120.871 de rânduri (3.971 din fișierele noi). Ce am măsurat, față de modelul publicat cu aceleași unelte:
 
    | | publicat | trecerea 1 | trecerea 3 |
@@ -54,9 +52,8 @@ Unde se duce timpul, măsurat pe mesajul de șase propoziții al proprietarului,
    | Negații: schimbarea exclusă făcută, din 89 | 7 | 8 | 11 |
 
    Ipoteza se confirmă: cu cuvintele bifei vizibile, modelul comută bifa în 17–18 formulări din 24. Dar nicio trecere nu e mai bună peste tot: prima pierde 10 cereri simple de desen („Draw an arrow from Warehouse to Shop.” primește doar o replică), a treia face mai des schimbarea exclusă de o negație și a șters un nod într-o poveste (acum oprit de unealtă). Diferențele dintre treceri sunt cât zgomotul dintre două antrenări. Cuvintele bifei și datele noi intră în antrenarea următoare, cea pentru tabelul de mulțimi.
-3. **Tabelul de mulțimi** (hotărârea de la 07:30), după răspunsul proprietarului. Până atunci „toate nodurile” rămâne câte un apel pe nod, cel mult cinci-șase.
-4. **Viteză, mai departe**: citirea sintaxei e acum partea cea mai mare (ține de soplang-nlu, unde pagina cere deja o singură citire); buclele rețelei scrise în JavaScript mutate în WebAssembly; starea conversației calculată o dată pe mesaj.
-5. Rămase: „Spread the nodes out evenly.” trage săgeți necerute prin unealta de conectare; aranjarea a doar câtorva noduri numite; liste cu linii marcate; unealta de cunoștințe ia o propoziție povestită drept fapt personal („Your name is patience.”).
+3. **Viteză, mai departe**: citirea sintaxei e acum partea cea mai mare (ține de soplang-nlu, unde pagina cere deja o singură citire); buclele rețelei scrise în JavaScript mutate în WebAssembly; starea conversației calculată o dată pe mesaj.
+4. Rămase: „Spread the nodes out evenly.” trage săgeți necerute prin unealta de conectare; aranjarea a doar câtorva noduri numite; liste cu linii marcate; unealta de cunoștințe ia o propoziție povestită drept fapt personal („Your name is patience.”).
 
 ## Ce vreau verificat la următorul review
 
