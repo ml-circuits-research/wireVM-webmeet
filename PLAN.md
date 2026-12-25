@@ -1,6 +1,6 @@
 # Plan: desenarea în WebMeet
 
-Starea e în [status.md](status.md). Review-ul din [review.md](review.md) vine o dată la trei ore sau când îl cere proprietarul; îl citesc după fiecare review nou. Planul și starea se rescriu cel puțin o dată pe oră cât se lucrează. Ce spune review-ul se măsoară, nu se ia de bun. Scris pe 25 decembrie, 09:15.
+Starea e în [status.md](status.md). Review-ul din [review.md](review.md) vine o dată la trei ore sau când îl cere proprietarul; îl citesc după fiecare review nou. Planul și starea se rescriu cel puțin o dată pe oră cât se lucrează. Ce spune review-ul se măsoară, nu se ia de bun. Scris pe 25 decembrie, 10:32.
 
 ## Hotărârile proprietarului
 
@@ -36,16 +36,31 @@ Unde se duce timpul, măsurat pe mesajul de șase propoziții al proprietarului,
 
 ## Ce urmează, în ordine
 
-1. **Versiunea următoare a modelului (majoră, 3.0)**, de publicat doar cu acordul proprietarului:
-   - cuvintele bifei („auto-draw”, „autodraw”, „enable”, „disable”, „untick”) vizibile pentru model; azi „Turn auto-draw off.” desenează un nod numit „auto-draw” (6 formulări bune din 12);
-   - date noi, scrise de Opus 5.5 și trecute prin verificator: 120 de conversații cu bifa spusă pe nume, 60 cu figura de aranjare față de forma nodului („a triangle layout” față de „make every node a triangle”), 60 cu „toate nodurile roșii”.
-2. **Tabelul de mulțimi** (hotărârea de la 07:30), după răspunsul proprietarului. Până atunci „toate nodurile” rămâne câte un apel pe nod, cel mult cinci-șase.
-3. **Viteză, mai departe**: citirea sintaxei devine partea cea mai mare (ține de soplang-nlu; notez acolo măsurătoarea); buclele rețelei scrise în JavaScript mutate în WebAssembly; starea conversației calculată o dată pe mesaj.
-4. Rămase din review: „Give the whole drawing a triangle layout.” pune forma pe noduri (se repară cu datele de la 1); „Spread the nodes out evenly.” trage săgeți necerute prin unealta de conectare; aranjarea a doar câtorva noduri numite; liste cu linii marcate.
+1. **Public 2.2.173**, tot pe modelul de la 2.2.170, cu patru reparații în unelte făcute de la 09:30 încoace și verificate pe exemplele de antrenare:
+   - cu o întrebare de interviu deschisă, 9 mesaje din 110 din povești cereau închiderea unei întrebări deja închise; partea era refuzată, propozițiile ei nu se desenau, iar vizitatorul citea „Could not profile close (1)…”. Acum apelul nu mai e o eroare: 129 de noduri în loc de 120, niciun mesaj refuzat, nicio linie internă în replici;
+   - un nod doar pomenit într-o propoziție povestită nu mai poate fi șters („I called the number on the tag…” ștergea nodul Tag într-o antrenare de azi);
+   - numele bifei Auto-draw nu mai poate deveni nod („Untick auto-draw.”); replica spune cum se comută;
+   - „Missing argument for question” nu mai ajunge în replică.
+2. **Antrenarea pentru bifa spusă pe nume (versiunea 12 de execuție), făcută la 09:35–10:10, nu o propun pentru publicare.** Trei treceri pornite de la modelul publicat, pe 120.871 de rânduri (3.971 din fișierele noi). Ce am măsurat, față de modelul publicat cu aceleași unelte:
+
+   | | publicat | trecerea 1 | trecerea 3 |
+   | --- | ---: | ---: | ---: |
+   | Bifa spusă pe nume, din 24 de formulări | 11 | 17 | 18 |
+   | Aranjare cu figură, din 12 · forme schimbate greșit | 9 · 10 | 11 · 0 | 10 · 5 |
+   | Povești, cu întrebare deschisă: noduri · săgeți | 129 · 124 | 146 · 141 | 134 · 129 |
+   | Povești, fără întrebare: noduri · săgeți | 125 · 123 | 129 · 122 | 125 · 115 |
+   | Desene întregi, din 1.349 | 887 | 878 | 891 |
+   | Cereri noi de desen, întregi din 200 | 133 | 123 | 136 |
+   | Negații: schimbarea exclusă făcută, din 89 | 7 | 8 | 11 |
+
+   Ipoteza se confirmă: cu cuvintele bifei vizibile, modelul comută bifa în 17–18 formulări din 24. Dar nicio trecere nu e mai bună peste tot: prima pierde 10 cereri simple de desen („Draw an arrow from Warehouse to Shop.” primește doar o replică), a treia face mai des schimbarea exclusă de o negație și a șters un nod într-o poveste (acum oprit de unealtă). Diferențele dintre treceri sunt cât zgomotul dintre două antrenări. Cuvintele bifei și datele noi intră în antrenarea următoare, cea pentru tabelul de mulțimi.
+3. **Tabelul de mulțimi** (hotărârea de la 07:30), după răspunsul proprietarului. Până atunci „toate nodurile” rămâne câte un apel pe nod, cel mult cinci-șase.
+4. **Viteză, mai departe**: citirea sintaxei e acum partea cea mai mare (ține de soplang-nlu, unde pagina cere deja o singură citire); buclele rețelei scrise în JavaScript mutate în WebAssembly; starea conversației calculată o dată pe mesaj.
+5. Rămase: „Spread the nodes out evenly.” trage săgeți necerute prin unealta de conectare; aranjarea a doar câtorva noduri numite; liste cu linii marcate; unealta de cunoștințe ia o propoziție povestită drept fapt personal („Your name is patience.”).
 
 ## Ce vreau verificat la următorul review
 
-1. Regulile noi din 2.2.171 și 2.2.172 (`parameters/references.mjs`, `negation.mjs`, `index.mjs`, `request.mjs`, până la `282c1ab`): opresc șirurile necerute de pe seturile ascunse? refuză cereri bune?
+1. Regulile noi de azi (`parameters/references.mjs`, `negation.mjs`, `index.mjs`, `request.mjs`, `profiling/interview.mjs`, până la `767c63c`): opresc șirurile necerute de pe seturile ascunse? refuză cereri bune?
 2. Cu Auto-draw oprit, uneltele de nod și săgeată desenează doar la cerere (`request.mjs`): e în limitele regulii de integritate? Unealta refuză, nu alege altă operație.
 3. Refolosirea calculelor pe pagină: aceleași apeluri ca fără ea și pe seturile ascunse?
 4. Versiunea 11 de execuție schimbă textul rezultatului unei editări, pe care modelul îl vede: 48 de mesaje din circa 1.700 au alte apeluri, cu aceleași totaluri. Cum arată pe seturile ascunse?
