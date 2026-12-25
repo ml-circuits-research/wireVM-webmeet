@@ -1,4 +1,4 @@
-# Current review · 25 December 2026, 13:35
+# Current review · 25 December 2026, 12:55
 
 Only the current review is kept here. A short review comes every three hours (owner, 24 Dec 21:21). This one is longer: the owner asked today (11:39, 12:46) for a check of the new data, for ideas that cut the number of rules, and for a look at the sets of nodes.
 
