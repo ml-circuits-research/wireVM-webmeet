@@ -57,9 +57,12 @@ left_seen = 0
 # the same operation and a pointer the same place.
 menus = {name: json.loads((runs/name/'input4.json').read_bytes())['menu'] for name in packs}
 menu = max(menus.values(), key=lambda m: len(m['ops']))
+# From version 13 a slot may allow one class more in the widest menu (a row of nodes as the target of an edit): a
+# pack of a menu that allows less is kept, since every pointer it holds is still allowed.
+within = lambda narrow, wide: all(len(a) == len(b) and all(len(x) == len(y) and all(q or not p for p, q in zip(x, y)) for x, y in zip(a, b)) for a, b in zip(narrow, wide))
 for m in menus.values():
     k = len(m['ops'])
-    assert all(m[key] == menu[key][:k] for key in ('ops', 'slots', 'domain')) and all(m[key] == menu[key] for key in ('bins', 'constants', 'dim', 'positions'))
+    assert all(m[key] == menu[key][:k] for key in ('ops', 'slots')) and within(m['domain'], menu['domain'][:k]) and all(m[key] == menu[key] for key in ('bins', 'constants', 'dim', 'positions'))
 
 def widen(weights):
     # An archive with fewer operations than the menu: rows of zeros for the appended ones and a bias below every
