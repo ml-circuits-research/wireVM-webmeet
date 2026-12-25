@@ -212,6 +212,9 @@ class Batches:
         edge=np.repeat(start.reshape(-1)[ix]-(length.cumsum()-length),length)+np.arange(len(src))
         dest,role=self.edges[edge].T
         if np.any(dest>=count[src//width]):raise ValueError('Reference to a future result')
+        # Which links start at a call or a result of this request: a wire at or after its first choose position.
+        # A policy with marks on keys (policy.py) lets such a wire send nothing back into the sequence.
+        late=src%width>=(self.constants+self.gold[self.before[idx[row]],1])[src//width]
         dest=dest+src//width*width
-        graph=torch.as_tensor(np.stack((src,dest,role)),device=self.device,dtype=torch.long)
+        graph=torch.as_tensor(np.stack((src,dest,role,late)),device=self.device,dtype=torch.long)
         return encoded,(tensor(inv),graph),tensor(kinds),tensor(a),tensor(labels)

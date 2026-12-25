@@ -70,4 +70,6 @@ class Training:
         constant = types.shape[1]-ids.shape[1]
         added[:,:2] += (constant+prefixes*types.shape[1])[:,None]
         delta = torch.as_tensor(added.T, device=graph.device, dtype=torch.long)
+        # The fourth row of a graph says which links start at a call or a result: a name link never does.
+        if len(graph) > 3: delta = torch.cat((delta, delta.new_zeros((len(graph)-3, delta.shape[1]))))
         return encoded, (ids,torch.cat((graph,delta),1)), types, sample, labels

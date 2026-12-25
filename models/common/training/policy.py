@@ -82,7 +82,12 @@ class EditorPolicy(nn.Module):
         else:
             ids,graph=inputs
         constants=table[1:self.constants+1].expand(len(batch),-1,-1)
-        x=propagate(torch.cat((constants,table[ids[batch]]),dim=1),graph,self.messages,self.passes)
+        # Marks on keys: the calls and results of a request send no message back to the wires before them, so that
+        # what was computed for those wires stays as it is when a call is added, and a step computes its new
+        # positions only. What a call points at is marked on its key instead (25 December: every step walked the
+        # whole sequence again, three times the positions of a long message).
+        late=graph[3].bool() if getattr(self,'marks',False) and len(graph)>3 else None
+        x=propagate(torch.cat((constants,table[ids[batch]]),dim=1),graph,self.messages,self.passes,late)
         rep=x[:,self.constants:]
         if hasattr(self,'address_codes'):
             # Only the arguments can address the world. Causal reads start at
@@ -111,7 +116,15 @@ class EditorPolicy(nn.Module):
         roles=self.role(self.arity*chosen[:,None]+torch.arange(self.arity,device=rep.device))
         if forms is not None:
             roles=self.intent.condition(roles,forms)
-        keys=self.keys(torch.cat([x[:,:self.constants],wires],dim=1))
+        cells=torch.cat([x[:,:self.constants],wires],dim=1)
+        if late is not None:
+            # The mark of a wire: every call or result that points at it, as it stands after the passes, through
+            # the inverse map of the role.
+            flat=x.flatten(0,1)
+            mark=torch.zeros_like(flat)
+            mark.index_add_(0,graph[1][late],flat[graph[0][late]]*self.messages(2*graph[2][late]+1))
+            cells=cells+mark.view_as(x)
+        keys=self.keys(cells)
         if hasattr(self,'previous'):
             roles=self.conditioned_roles(roles,keys,previous)
         q=self.query(torch.cat([state[:,None,:].expand_as(roles),roles],dim=-1))
@@ -134,16 +147,18 @@ class EditorPolicy(nn.Module):
         return output
 
 
-def propagate(original, graph, messages, passes):
+def propagate(original, graph, messages, passes, late=None):
     if passes not in (1,2):raise ValueError('Expected one or two graph passes')
-    src,dest,role=graph
+    src,dest,role=graph[:3]
+    # late: the links whose source sends nothing back.
+    back=slice(None) if late is None else ~late
     base=original.flatten(0,1)
     state=base
     forward,inverse=messages(2*role),messages(2*role+1)
     for _ in range(passes):
         delta=torch.zeros_like(base)
         delta.index_add_(0,src,state[dest]*forward)
-        delta.index_add_(0,dest,state[src]*inverse)
+        delta.index_add_(0,dest[back],state[src[back]]*inverse[back])
         # Preserve a single copy of the direct neighbours at depth two.
         # The same parameters are used in both synchronous passes.
         state=base+delta

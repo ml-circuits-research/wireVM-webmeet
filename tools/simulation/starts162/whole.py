@@ -123,6 +123,10 @@ def right(model, chosen, wrong_rows=None):
 torch.manual_seed(seed); rng = np.random.default_rng(seed)
 model = f.MODELS['wireVSS']({**menu, 'context': info['context']}, info['roles'])
 model.enable_argument_context(prefix=True); model.load_state_dict(widen(state), strict=True)
+# MARKS=keys: the calls and results of a request send nothing back into the sequence and mark the keys of what
+# they point at (models/common/training/policy.py). The page then computes only the new positions of a step.
+marks = os.environ.get('MARKS'); assert marks in (None, 'keys')
+if marks: model.marks = True
 # START=weights.zip continues an earlier fit of this program; RATE sets the step size it resumes with.
 if os.environ.get('START'): model.load_state_dict(widen(f.unpack(Path(os.environ['START']).resolve())[1]), strict=True)
 model = model.cuda()
@@ -166,7 +170,7 @@ for k in range(1, passes+1):
     params = {**info['simulation'], 'menu': menu['dataset'], 'execution': execution, 'source': f.digest(parent), 'corpus': 'mass38-repair112', 'seed': seed, 'lr': rate,
               'steps': n, 'continues': Path(os.environ['START']).name if os.environ.get('START') else None, 'agreement': agreement, 'starts162': dict(trial=dest.stem, folders=[str(p.relative_to(runs)) for p in folders], passes=k, leftOut=left_seen)}
     f.pack_weights(dest, {key: v.cpu() for key, v in model.state_dict().items()},
-        dict(mode='wireVSS', dataset=menu['dataset'], variant='twice', roles=info['roles'], context=info['context'], simulation=params, argumentContext='prefix'))
+        dict(mode='wireVSS', dataset=menu['dataset'], variant='twice', roles=info['roles'], context=info['context'], simulation=params, argumentContext='prefix', **({'marks': marks} if marks else {})))
     dest.with_suffix('.json').write_text(json.dumps(dict(name=dest.stem, mode='wireVSS', params=params, sha256=f.digest(dest)))+'\n')
     print('written', dest.name, flush=True)
 # Trained rows the policy still gets wrong. They are read by hand: either the policy fails, or the taught steps are wrong.

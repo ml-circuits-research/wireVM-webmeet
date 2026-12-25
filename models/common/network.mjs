@@ -4,7 +4,7 @@ import {allowedPointer,argumentWidth} from '../../wireVMTools/common/policy-cont
 import {request} from '../../wireVMTools/common/inference.mjs'
 import {encodeCircuit,constantFeatures,bundle,atomBytes} from './encoder.mjs'
 import {unpack} from './archive.mjs'
-import {messages} from './propagation.mjs'
+import {messages,marks} from './propagation.mjs'
 import {intentDecoder} from './intents.mjs'
 import {sourceLayer} from './source-features.mjs'
 import {space} from './space.mjs'
@@ -49,6 +49,11 @@ export function localStrategy(mode,architecture){
 async function network(files,wasm,config,architecture,{trace,alpha,reusePrefix,profileCost}){
   const body=files.get('weights')
   const {mode,tensors,dataset,variant='control',roles=[]}=files.get('manifest.json')
+  // Marks on keys: the calls and results of a request send nothing back into the sequence; what they point at is
+  // marked on its key. The wires before a new call then stay as they were computed, and a step computes only
+  // its new positions.
+  const marked=files.get('manifest.json').marks
+  if(marked!==undefined&&marked!=='keys')throw Error('Unknown marks contract')
   const stride=argumentWidth(config)
   if(tensors['role.weight']?.shape[0]!==stride*config.ops.length||
      tensors['op.weight']?.shape[0]!==config.ops.length)throw Error('Action dimensions disagree with contracts')
@@ -162,6 +167,9 @@ async function network(files,wasm,config,architecture,{trace,alpha,reusePrefix,p
   }
   return {mode,interviewFeatures,mat,literalPriorVersion:1,begin(){
     let keys,input,prefix,fixed,pooled,projection,sourceScores,worldLogits,literalPrior
+    // With marks on keys: where the calls and results of the request begin, what the sequence gave for each
+    // position, and the positions that carried a mark at the step before.
+    let late,hidden=[],markedBefore=new Set()
     const values=publicRoles?.slice()
     let prior=project?.ordered?[]:null
     let advance=beginSequence()
@@ -210,12 +218,16 @@ async function network(files,wasm,config,architecture,{trace,alpha,reusePrefix,p
             project.ordered?orderedPositions(values,input,items.length,start,end):undefined)
         }
       }
-      let delta
+      let delta,mark
       if(times)times.encoded=performance.now()
       if(encoding==='linked'){
         // The incoming neighbourhood may have changed. Recompute the prefix
         // with the currently visible wires only, just as in the training batch.
-        delta=messages(input,rolesByCode,k=>row('messages',k),variant==='twice'?2:1)
+        if(marked&&late===undefined){
+          if(outputAddresses)throw Error('Marks on keys with output addresses are not supported')
+          late=items.length+rep.features.length-1
+        }
+        delta=messages(input,rolesByCode,k=>row('messages',k),variant==='twice'?2:1,late)
         if(advance.truncate){
           step=previousCount===rep.worldCount?unchangedPrefix(lastDelta,delta,items.length,
             Math.min(step,rep.features.length-1)):0
@@ -227,7 +239,23 @@ async function network(files,wasm,config,architecture,{trace,alpha,reusePrefix,p
           advance=beginSequence()
         }
         keys.length=items.length+step
-        for(let i=0;i<items.length;i++)keys[i]=delta.has(i)?mat('keys',add(input[i].x.slice(),delta.get(i))):fixed[i]
+        mark=marked?marks(input,rolesByCode,k=>row('messages',k),delta,late):undefined
+        for(let i=0;i<items.length;i++){
+          const d=delta.get(i),m=mark?.get(i)
+          if(!d&&!m){keys[i]=fixed[i];continue}
+          const x=input[i].x.slice()
+          if(d)add(x,d)
+          if(m)add(x,m)
+          keys[i]=mat('keys',x)
+        }
+        if(marked){
+          // The key of an earlier position follows its mark: marked now, or marked before and no longer.
+          for(let p=0;p<step;p++){
+            const at=items.length+p,m=mark.get(at)
+            if(m)keys[at]=mat('keys',add(hidden[p].slice(),m))
+            else if(markedBefore.has(p))keys[at]=mat('keys',hidden[p])
+          }
+        }
       }
       if(times){times.propagated=performance.now();times.reused=step}
       // Anonymous argument keys never enter the policy sequence or its position count.
@@ -238,8 +266,12 @@ async function network(files,wasm,config,architecture,{trace,alpha,reusePrefix,p
         let x=input[at].x.slice()
         if(delta?.has(at))add(x,delta.get(at))
         state=advance(x,step-skip,rep.worldCount-skip)
-        keys.push(mat('keys',x))
+        if(marked)hidden[step]=x
+        // A position computed now may be pointed at already, by a result that came with it.
+        const m=mark?.get(at)
+        keys.push(mat('keys',m?add(x.slice(),m):x))
       }
+      if(mark)markedBefore=new Set([...mark.keys()].filter(at=>at>=items.length).map(at=>at-items.length))
       if(times)times.layers=performance.now()
       const decision=inputProjection==='values'?add(state.slice(),pooled):state
       trace?.snapshot?.(decision.slice())
