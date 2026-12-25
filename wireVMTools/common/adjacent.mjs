@@ -1,13 +1,14 @@
 // Words that stand side by side, offered as one value beside those of the reading.
-// The reading may divide a name of two words: "paint shed" with "paint" as a verb, "pump house" in two groups. The
-// policy then has nothing to point at that is the whole name. Of the names of two words in 261 development requests
-// one in five is divided (25 December), and a request that holds one is carried out half as often.
+// The reading may divide a name of two words, "paint shed" with "paint" as a verb. The segments of the reading
+// (source-segments.mjs, nominal spans) give most such names back; where they do not, the policy has nothing to point
+// at that is the whole name. On the path of the page that is so in 20 of 261 development requests (25 December).
 // The machine offers every run of two content words that no cut and no sign parts and that is no value yet. Which
 // of them is a name is the policy's to choose. No word is named here: a word of grammar, by the word library, opens
 // no run and stands inside none; a number or a capital letter by itself may close one ("Server Two", "Store A"). A
 // stretch between two signs that the reading keeps in one piece, "dialect atlas" in "Speakers ==> dialect atlas ==>
 // phonetic notes", is offered whole, up to four words, small words among them.
-// On those requests it gives back 103 of 111 divided names for 2.1 values more on 18 a message.
+// There it gives back 12 of 25 names for 0.9 values more on 24 a part. A first measure of the same evening said 103 of
+// 111: it ran without the source order and the nominal spans that the page has, and was wrong.
 import {classesOf,numberOf} from './words/index.mjs'
 
 const word=/^[\p{L}\p{N}][\p{L}\p{N}'’&-]*$/u
