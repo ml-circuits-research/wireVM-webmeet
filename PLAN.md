@@ -1,6 +1,6 @@
 # Plan: desenarea în WebMeet
 
-Starea e în [status.md](status.md). Review-ul din [review.md](review.md) vine o dată la trei ore sau când îl cere proprietarul. Planul și starea se rescriu cel puțin o dată pe oră cât se lucrează. Scris pe 25 decembrie, 23:30.
+Starea e în [status.md](status.md). Review-ul din [review.md](review.md) vine o dată la trei ore sau când îl cere proprietarul. Planul și starea se rescriu cel puțin o dată pe oră cât se lucrează. Scris pe 26 decembrie, 00:41.
 
 ## Hotărârile proprietarului
 
@@ -22,33 +22,35 @@ Starea e în [status.md](status.md). Review-ul din [review.md](review.md) vine o
 
 ## Unde suntem
 
-Pe pagină: **wireVSS 3.0.174** (25 decembrie, 15:33). Față de 2.2.173, pe seturile de dezvoltare:
+Pe pagină: **wireVSS 3.0.174** (25 decembrie, 15:33). În pregătire: **3.1.175**, cu un model antrenat pe toate datele, inclusiv cele 53.210 de mesaje scrise ieri. Pe seturile de dezvoltare:
 
-| Ce se măsoară | 2.2.173 | 3.0.174 |
+| Ce se măsoară | 3.0.174 | 3.1.175 |
 | --- | ---: | ---: |
-| Desene întregi corecte, din 1.049 | 621 | 649 |
-| Formulări nevăzute corecte, din 3.000 | 1.623 | 1.840 |
-| „Toate nodurile”: toate schimbate, din 6 cereri | 0 | 6 |
-| Noduri cu o formă spusă la plural, din 30 | 15 | 25 |
-| Noduri care trebuiau să rămână și au dispărut, din 1.049 cazuri | 12 | 15 |
+| Desene întregi corecte, din 1.049 | 649 | 672 |
+| Negații făcute exact, din 89 | 48 | 58 |
+| Mesaje din povești care completează profilul, din 110 | 9 | 23 |
+| Auto-draw spus pe nume, din 24 | 21 | 24 |
+| Noduri care trebuiau să rămână și au fost șterse | 10 | 10 |
+| Întrebări care schimbă desenul, din 24 | 1 | 0 |
 
-Întrebările despre desen primesc acum răspuns în propoziții. Seturile ascunse ale review-ului nu au fost rulate pe această arhivă înainte de publicare.
+Modelul e media ponderilor celor trei treceri ale antrenării. A fost ales dintre cinci variante chiar pe aceste seturi, deci pe mesaje cu totul noi avantajul poate fi mai mic. Seturile ascunse ale review-ului nu au fost rulate pe el.
 
-**Știute și nereparate în 3.0.174:** profilul se completează în mai puține povești din Replay când nu e deschisă o întrebare a interviului (4 din 10, față de 8–9; cauza găsită: povestirile la persoana întâi nu aveau etichete de profil, acum le au); pe seturile ascunse ale review-ului, 14 noduri șterse necerut, față de 9, și trei schimbări „pe toate nodurile” unde se cerea altceva; „Turn auto-draw off.” nu e înțeles după unele mesaje, ca și înainte.
+Intră în aceeași publicare: cititorul de sintaxă mai rapid (cu 10–36% în browser, aceleași citiri) și trei răspunsuri reparate, în care vizitatorul citea mesaje interne sau nimic.
 
 ## Ce urmează, în ordine
 
-1. **Antrenarea pe toate datele**, în noaptea asta: runda în masă e completă (53.210 mesaje). `runs/v31`, modelul obișnuit, rulează din 23:02; `runs/v32`, varianta rapidă, urmează. Sunt scoase 357 de conversații care cer o ștergere fără s-o spună limpede.
-2. **Publicarea, o singură dată, după ambele.** Se alege modelul mai bun decât 3.0.174 la desene întregi, formulări nevăzute și ștergeri necerute; apoi o verificare în browser și publicarea. Dacă niciunul nu e mai bun, rămâne 3.0.174. Intră și propoziția în locul mesajului intern „Missing argument for question”, singura reparație făcută după 3.0.174 care nu e pe pagină.
-3. **De ce nu urcă formulările nevăzute.** Din 261 de cereri, 109 nu ies la niciuna din șase antrenări. La 21 modelul nu vede un nume întreg („paint shed” cu „paint” luat drept verb); versiunea 15 de execuție dă înapoi jumătate din ele, e scrisă și oprită. La celelalte 88 numele se văd. Cererile scrise cu săgeți („A → B, B → C”, liste cu „- A → B”) ies în 14 cazuri din 30, cât restul (110 din 231), deși scrierea lor nu lasă loc de interpretare: aici ar trebui să fie aproape toate. Se vede întâi cât aduc datele în masă.
-4. **Ștergerile necerute** (review 16:05: 14 noduri pe seturile ascunse, față de 9): ștergerea cerută limpede trece, restul prin acordul vizitatorului.
-5. **Viteza**: varianta rapidă costă 39 de desene din 1.049 pe aceleași date și scurtează cea mai lungă așteptare de la 11,3 s la 4,8 s, cu procesorul încetinit de 6 ori. Se alege după antrenarea pe tot. Cititorul de sintaxă rămâne o treime până la jumătate din așteptare.
-6. **„Același lucru și pentru X”**: mașina virtuală ține minte ultima editare, o operație nouă o repetă.
-7. **Cuvintele de gramatică scoase din unealta de desen**, prin biblioteca `soplang-nlu/lib/words`; registrul de mulțimi cu etichete.
+1. **Varianta rapidă pe toate datele** (`runs/v32`), gata pe la 02:00. Ia locul modelului de mai sus numai dacă răspunde vizibil mai repede și nu pierde la desene și la ștergeri. Pe date mai puține pierdea 39 de desene din 1.049.
+2. **Publicarea, o singură dată**, după această alegere, cu verificările din browser făcute pe pagina care se publică.
+3. **Dimineața: rezultatele, împreună cu proprietarul.**
+4. **Ștergerile necerute.** La 10 mesaje de dezvoltare se șterge un nod care trebuia să rămână; patru greșesc la fel la toate antrenările, deci sunt de căutat în date („Remove the last two.”, „Colour the two of them green.”). Ștergerea cerută limpede trece, restul prin acordul vizitatorului.
+5. **Formulările nevăzute.** Pe proba antrenării au urcat de la 1.947 la 2.123 din 3.000. Din cele 261 de cereri ale setului separat, 109 nu ieșeau la niciuna din șase antrenări de dinainte; se numără din nou cu modelul nou. La 21 modelul nu primește numele întreg; versiunea 15 de execuție dă înapoi jumătate și cere o antrenare.
+6. **Viteza.** Modelul reia toată secvența la fiecare pas; numai varianta rapidă ocolește asta. Dacă nu ajunge destul de bună, de încercat o antrenare mai lungă a ei.
+7. **„Același lucru și pentru X”**: mașina virtuală ține minte ultima editare, o operație nouă o repetă.
+8. **Cuvintele de gramatică scoase din unealta de desen**, prin biblioteca `soplang-nlu/lib/words`; registrul de mulțimi cu etichete.
 
 ## Ce vreau verificat la următorul review
 
-1. 3.0.174 (`models/review/candidate.zip`, versiunea 14) pe seturile ascunse, față de varianta măsurată la 12:55: ștergerile necerute, forma pusă pe toate nodurile la o cerere de aranjare, „toate în afară de X”.
+1. Modelul nou (`models/review/candidate.zip`) pe seturile ascunse, față de 3.0.174: ștergerile necerute, forma pusă pe toate nodurile la o cerere de aranjare, „toate în afară de X”.
 2. Cele două reguli scoase (ștergerea după o aranjare, „o întrebare nu schimbă nimic”): lipsesc undeva pe seturile ascunse?
 3. Ștergerile: e de ajuns fereastra de acord a paginii ca protecție, cu regulile scoase treptat?
 
@@ -56,4 +58,4 @@ Pe pagină: **wireVSS 3.0.174** (25 decembrie, 15:33). Față de 2.2.173, pe set
 
 - Comutatorul Auto-draw nu se salvează cu desenul.
 - Două antrenări aproape identice diferă cu până la 15 puncte pe un set, iar poveștile din Replay cu vreo 8 noduri de la o trecere la alta: o comparație cere seturile generale, nu poveștile.
-- Rândurile mai vechi (`runs/allk2/old7`) nu au fost reconstruite cu reparațiile de azi.
+- Rândurile mai vechi (`runs/allk2/old7`) nu au fost reconstruite cu reparațiile din 25 decembrie.
