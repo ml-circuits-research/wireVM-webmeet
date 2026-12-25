@@ -217,11 +217,10 @@ async function act(state,input,ops,row,mode){
   // node itself." carry over the operation of the message before, which the policy is not shown. Of such messages
   // only the deletions passed this builder, since a colour or a shape has no word in them to point at, and the
   // fits learned to delete at "X as well": 10 to 14 of 160 development cases of two messages lost a node that way
-  // (25 December). The message says it where a clause has a verb, or a word of removing or of leaving stands in it.
+  // (25 December). The message says it where a word of removing or of leaving stands in it. A verb of any kind was
+  // enough until 22:53: "{C} should go" then taught the mass round's first pass to delete at told sentences.
   if(ops.some(o=>o[0]==='delete')){
-    const verb=tx.inputWires.some(w=>w.type==='syntax.clause'&&get(w,'verb'))
-    const says=text.split(' ').some(k=>formOf(parameterBook.removeWord,k)||leaving.includes(k))
-    need(verb||says,'deletion carried over from an earlier message')
+    need(text.split(' ').some(k=>formOf(parameterBook.removeWord,k)||leaving.includes(k)),'deletion said without a word of removing')
   }
   // New nodes come first, as in the rest of the training set, unless a name changes hands here.
   if(!later.size)ops=[...ops.filter(o=>o[0]==='node'),...ops.filter(o=>o[0]!=='node')]
