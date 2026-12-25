@@ -125,7 +125,7 @@ model = f.MODELS['wireVSS']({**menu, 'context': info['context']}, info['roles'])
 model.enable_argument_context(prefix=True); model.load_state_dict(widen(state), strict=True)
 # MARKS=keys: the calls and results of a request send nothing back into the sequence and mark the keys of what
 # they point at (models/common/training/policy.py). The page then computes only the new positions of a step.
-marks = os.environ.get('MARKS'); assert marks in (None, 'keys')
+marks = os.environ.get('MARKS'); marks = None if marks == 'none' else marks; assert marks in (None, 'keys')
 if marks: model.marks = True
 # START=weights.zip continues an earlier fit of this program; RATE sets the step size it resumes with.
 if os.environ.get('START'): model.load_state_dict(widen(f.unpack(Path(os.environ['START']).resolve())[1]), strict=True)
