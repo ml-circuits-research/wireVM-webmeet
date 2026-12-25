@@ -6,7 +6,7 @@ Rewritten each time. Next steps, the owner's decisions and questions: [PLAN.md](
 
 **The archive on the page:** `90f479d1dfe1e505…`, version 11 of execution, the tensors of `ee5c6c11…` (2.2.170).
 
-**In the review slot, proposed for 3.0.174:** `models/review/candidate.zip`, the third pass of `runs/v18` (see below), version 13 of execution: a row of nodes as the target of an edit, the words of the box Auto-draw shown to the policy, replies as sentences. Three passes at step 0.00006 from `ee5c6c11` (`starts162-whole-three`, without=n, seed 731) on `runs/allk2/old7`, `runs/v18/data` and `runs/v18/data5`: 327,132 rows trained, built from 8,860 written requests and conversations. A major version: published only with the owner's word.
+**In the review slot, proposed for 3.0.174:** `models/review/candidate.zip`, the second pass of `runs/v18` (see below; the third pass reads the same on the sets and draws two wrong nodes from the owner's long message, which the second sketches as told), version 13 of execution: a row of nodes as the target of an edit, the words of the box Auto-draw shown to the policy, replies as sentences. Two passes at step 0.00006 from `ee5c6c11` (`starts162-whole-three`, without=n, seed 731) on `runs/allk2/old7`, `runs/v18/data` and `runs/v18/data5`: 327,132 rows trained, built from 8,860 written requests and conversations. A major version: published only with the owner's word.
 
 ## Found on 2.2.170 this morning, and repaired in 2.2.171 and 2.2.172
 
@@ -23,11 +23,13 @@ Rewritten each time. Next steps, the owner's decisions and questions: [PLAN.md](
 
 Checked for the tool changes: the 117,070 taught rows of `runs/v15/data` replay unchanged, none refused; the stories, the six sets, the appended and the negated measures of the archive give the numbers of the table below; 299 tests, audit.
 
-## The fit on more data, with one call on a row of nodes (`runs/v18`, pass 3, in the review slot)
+## The fit on more data, with one call on a row of nodes (`runs/v18`; pass 2 is in the review slot)
 
 Owner, 10:45: better data in place of more rules. From 10:50 to 11:36 Opus 5.5 wrote 3,840 conversations in 48 calls; 3,569 passed the checker and the comparison with the cases. With `conv-3a` to `conv-3d` the batch has 10,041 written requests and conversations, 3,791 of them written today; `conv-6*` (1,181) came after the rows of this fit were built and are in the fit `runs/v20`, under way since 12:05.
 
 Loader path, development material, tools of today. Score = steps succeeded minus steps wrong, of 100.
+
+Pass 2 on the same measures: stories 133 nodes and 129 arrows, none refused, no rename or deletion called; with a question open 142 and 139; sketches 55 and 58 of 80; negations exact 50, the excluded change made in 8; whole drawings 889 (220 · 137 · 65 · 86 · 114 · 267); a node lost 14; the box by its name 21 of 24; all of one look 8 of 8; all nodes on a drawing of 10 in 5 of 6.
 
 | | on the page | `runs/v18` pass 3 |
 | --- | ---: | ---: |
