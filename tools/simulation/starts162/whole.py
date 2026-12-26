@@ -159,7 +159,27 @@ torch.manual_seed(seed); rng = np.random.default_rng(seed)
 model = f.MODELS[mode]({**menu, 'context': info['context'] if mode == 'wireVSS' else 'sum'}, info['roles'])
 model.enable_argument_context(prefix=True)
 if mode == 'wireVSS': model.load_state_dict(widen(state), strict=True)
-else: assert os.environ.get('START'), 'The parent is a wireVSS: name the weights to start from'
+elif not os.environ.get('FORM'): assert os.environ.get('START'), 'The parent is a wireVSS: name the weights to start from'
+# FORM asks what limits a policy, its size or the way it reads the request (compare3/size.md). Its part between the
+# wires and the decision is made new in the size named, and everything around it, the same in both policies, starts
+# from START whichever policy that is of:
+#   sum:M:A:B       toolVSS with a sum of M numbers, a layer of A before it and one of B after it; today 192:384:384
+#   blocks:N:P      wireVSS with N blocks of attention, today 5, and a table of P positions
+# Nothing is written but the counts: the archives of these sizes are not for the page.
+form = os.environ.get('FORM', '').split(':') if os.environ.get('FORM') else None
+if form:
+    from torch import nn
+    W, (kind, *size) = 192, form; size = [int(x) for x in size]; torch.manual_seed(seed)
+    assert kind == ('sum' if mode == 'toolVSS' else 'blocks')
+    if kind == 'sum':
+        M, A, B = size
+        model.project = nn.Sequential(nn.Linear(W, A), nn.GELU(), nn.Linear(A, M))
+        model.read = nn.Sequential(nn.LayerNorm(M+W), nn.Linear(M+W, B), nn.GELU(), nn.Linear(B, W), nn.LayerNorm(W))
+    else:
+        # Made new as well: the state loaded above is that of the released wireVSS.
+        fresh = f.MODELS[mode]({**menu, 'context': info['context']}, info['roles'])
+        model.blocks, model.read = fresh.blocks[:size[0]], fresh.read
+        model.pos = nn.Embedding(size[1], W); nn.init.normal_(model.pos.weight, std=.02)
 def seated(head, weights):
     # A start of another line of fits: each role of a link keeps what was learned for it, a role it never had starts at
     # zero, and so do the projections of the arguments chosen before, as they did in wireVSS when they were added.
@@ -176,8 +196,13 @@ marks = os.environ.get('MARKS'); marks = None if marks == 'none' else marks; ass
 if marks: model.marks = True
 # START=weights.zip continues an earlier fit of this program; RATE sets the step size it resumes with.
 if os.environ.get('START'):
-    head, weights = f.unpack(Path(os.environ['START']).resolve()); assert head['mode'] == mode
-    model.load_state_dict(widen(seated(head, weights)), strict=True)
+    head, weights = f.unpack(Path(os.environ['START']).resolve()); assert form or head['mode'] == mode
+    if form:
+        own = ('project.', 'read.', 'blocks.', 'pos.')
+        weights = {k: v for k, v in widen(seated(head, weights)).items() if not k.startswith(own)}
+        missed = model.load_state_dict(weights, strict=False); assert not missed.unexpected_keys and all(k.startswith(own) for k in missed.missing_keys), missed
+        print(dict(form=':'.join(form), numbers=sum(p.numel() for p in model.parameters()), new=sum(p.numel() for k, p in model.named_parameters() if k.startswith(own))), flush=True)
+    else: model.load_state_dict(widen(seated(head, weights)), strict=True)
 model = model.cuda()
 for p in (model.words, model.lexical): p.requires_grad_(False)
 opt = torch.optim.AdamW([p for p in model.parameters() if p.requires_grad], lr=rate)
@@ -237,6 +262,7 @@ for k in range(1, passes+1):
     report(k); print(dict(halved=halved, peakGiB=round(torch.cuda.max_memory_allocated()/2**30, 1)), flush=True)
     if smoke:
         found = []; print('trained rows still wrong, of 200:', 200-right(model, pick(train, 200, 165), found)[0], found[:1], flush=True); break
+    if form: continue
     dest = out.with_name(f'{out.name}-pass{k}.zip')
     # menu: the menu the archive was fitted with, which is wider than the parent's when tools were appended.
     params = {**info['simulation'], **({'shown': shown} if shown else {}), 'menu': menu['dataset'], 'execution': execution, 'source': f.digest(parent), 'corpus': 'mass38-repair112', 'seed': seed, 'lr': rate,
