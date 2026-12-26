@@ -99,7 +99,7 @@ Criteriul e cel cerut de proprietar la 15:37: fiecare lucru se judecă după pri
 - **26 decembrie, 18:27.** Exemplele vechi nu se aruncă, se repară. → *106.273 din 121.606 puse la loc în v39; din cele 8.093 care contraziceau uneltele de azi, 7.982 sunt reparate.*
 - **26 decembrie, 18:38.** O versiune intermediară care oricum trebuie refăcută nu se antrenează: întâi se repară datele. → *Antrenarea pornită la 18:35 a fost oprită.*
 - **26 decembrie, 18:42.** Toate datele se aduc la zi, apoi wireVSS și toolLLM se reantrenează, ca versiuni curate, comparabile. Placa grafică nu se consumă pe versiuni inutile; e destul să fie gata până dimineață, cu calm. Pentru scris și judecat date se pot folosi agy și abonamentul Codex, ca să fie cruțat abonamentul curent. → *În lucru: vezi „Ce urmează”.*
-- **26 decembrie, 20:25.** Modelul mic de 5 MB de la care pornește programul de antrenare intră în git, ca singura excepție de la „fără modele intermediare în git”. → *Făcut: `models/wireVSS/weights/starting/`. Programul de antrenare îl citește de acolo; pornirea a ieșit identică.*
+- **26 decembrie, 20:25.** Modelul mic de 5 MB de la care pornește programul de antrenare intră în git, ca singura excepție de la „fără modele intermediare în git”. → *Făcut: `models/wireVSS/weights/starting/`. Folosește doar unei antrenări de la zero. O antrenare care continuă un model nou își ia de la 20:38 și forma, și toate numerele din acela și nu îl mai deschide (întrebarea ownerului). Verificat: și înainte numerele lui erau înlocuite toate; cu numere la întâmplare în locul lor, pornirea iese identică.*
 
 ## Ce vreau verificat la review
 

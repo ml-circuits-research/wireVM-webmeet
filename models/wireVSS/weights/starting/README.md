@@ -6,9 +6,10 @@
 
 `links-registry.json` lists the kinds of links that the same fit knew; the trainer reads it with the model.
 
-Every fit of `tools/simulation/starts162/whole.py` and `fit.py` reads it: it gives the form of the policy, its table of kinds of
-links and, when no `START` is named, its first weights. A later fit names the weights it continues from in `START`; those of the
-fit `v40` are `models/review/candidate.zip` of 26 December.
+It is for a fit from the beginning, with no `START`, and for the sizes tried with `FORM` (`tools/simulation/starts162/whole.py`),
+for `fit.py` and for `memorise.py`. A fit that names `START` takes the form, the kinds of links and every weight from that archive
+and does not open this one. Before 26 December, 20:38, `whole.py` read this model first and then wrote all the weights of `START`
+over it: with random numbers in its place the fit began from the same weights to the byte.
 
 It is the released `candidates/mass38/wireVSS-mass38-repair112-731.zip` without the two tables that were fitted afterwards for the
 visitor profile (`current.weight`, `gain.weight`); the other 82 tables are the same to the byte.

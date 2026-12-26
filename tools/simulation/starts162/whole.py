@@ -48,7 +48,12 @@ if execution >= 18:
         subprocess.run(['node', str(Path(__file__).with_name('shown-words.mjs')), '--check', str(own)], check=True)
 torch.set_num_threads(2)
 parent = here.parents[2]/'models/wireVSS/weights/starting/wireVSS-mass38-repair112-731-joint.zip'
+# The form of the policy is that of the archive the fit continues, START; the starting model gives it only to a fit from the
+# beginning and to the sizes tried with FORM. The kinds of links with a code from 2**32 on are those of the packs, added below.
+if os.environ.get('START') and not os.environ.get('FORM'): parent = Path(os.environ['START']).resolve()
 info, state = f.unpack(parent)
+own = [r for r in info['roles'] if r < 2**32]; assert info['roles'][:len(own)] == own
+info, state = {**info, 'roles': own}, {**state, 'messages.weight': state['messages.weight'][:2*(len(own)+1)]}
 relation, agreement = base.relations(info, state, packs, packs)
 info, state = relation.info, relation.state
 
@@ -164,8 +169,8 @@ def right(model, chosen, wrong_rows=None):
 torch.manual_seed(seed); rng = np.random.default_rng(seed)
 model = f.MODELS[mode]({**menu, 'context': info['context'] if mode == 'wireVSS' else 'sum'}, info['roles'])
 model.enable_argument_context(prefix=True)
-if mode == 'wireVSS': model.load_state_dict(widen(state), strict=True)
-elif not os.environ.get('FORM'): assert os.environ.get('START'), 'The parent is a wireVSS: name the weights to start from'
+if mode == 'wireVSS' and (os.environ.get('FORM') or not os.environ.get('START')): model.load_state_dict(widen(state), strict=True)
+elif not os.environ.get('FORM'): assert os.environ.get('START'), 'The starting model is a wireVSS: name the weights to start from'
 # FORM asks what limits a policy, its size or the way it reads the request (compare3/size.md). Its part between the
 # wires and the decision is made new in the size named, and everything around it, the same in both policies, starts
 # from START whichever policy that is of:
