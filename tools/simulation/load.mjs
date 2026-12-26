@@ -55,7 +55,7 @@ export async function loadCandidate(mode,path,available,trace,{reusePrefix,profi
   if(executions[version]?.setTargets)runtime.host.setTargets=true
   const active=await policy(runtime,info.simulation.arm,available)
   if(version>1){
-    const run=use(version,active.host,active.lib.config)
+    const run=use(version,active.host,active.lib.config,info.simulation.shown)
     if(info.simulation.placeholders&&info.simulation.placeholders!==run.wordsHash)throw Error('Wrong structure words')
   }
   active.execution=version

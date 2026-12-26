@@ -44,7 +44,7 @@ test('structure words and signs keep their own code, and without the list nothin
 })
 
 import {executions,editorExecution} from '../../models/common/editor-execution.mjs'
-import {execution,versionOf} from '../../tools/simulation/execution.mjs'
+import {encoder,execution,versionOf} from '../../tools/simulation/execution.mjs'
 test('a model is run by its version of execution and by nothing else',()=>{
   assert.deepEqual(executions[1].host,editorExecution())
   assert.equal(versionOf({}),1)
@@ -63,7 +63,17 @@ test('a model is run by its version of execution and by nothing else',()=>{
   assert.equal(execution(16).host.describedLookup,true)
   assert.equal(execution(16).host.adjacentValues,undefined)
   assert.equal(execution(17).host.describedLookup,true)
-  assert.throws(()=>execution(18),/Unknown execution version/)
+  assert.equal(execution(18).host.describedLookup,true)
+  assert.throws(()=>execution(19),/Unknown execution version/)
+})
+test('version 18 shows the policy the words of its archive, and does not run without them',()=>{
+  const {WEBMEET_SHOWN:kept}=process.env;delete process.env.WEBMEET_SHOWN
+  const host=()=>({ink:{},book:{shape:{},scale:{},category:{},direction:{},compass:{},delta:{}}}),config={}
+  encoder(execution(18,{words:['undo','modify']}),host(),config)
+  assert.deepEqual([...config.words].sort(),['modify','undo'])
+  assert.equal(config.placeholders,'role')
+  assert.throws(()=>encoder(execution(18),host(),{}),/needs the list of words of its archive/)
+  if(kept)process.env.WEBMEET_SHOWN=kept
 })
 test('version 17 shows the words of every operation of the menu; before it "Undo." and "Redo." were one input',()=>{
   const shown=version=>{

@@ -243,5 +243,18 @@ export const executions=Object.freeze({
     wordsSha256:'7684664ef88a5693480b324bb84bfa790e21492bd7ca072e06724fd88921e80e',
     unknown:'coded',
     splitter:'cutter-r3.json'
+  }),
+  18:Object.freeze({
+    host:Object.freeze({...light,layoutOrder:true,variedReplies:true,reshapeArranges:true,fullReplies:true,setTargets:true,saidAnswers:true,describedLookup:true}),
+    // Under test: 17 where the words the policy is shown are those of the archive. The list is made from the data and
+    // the books of the tools with the rows of a fit (tools/simulation/starts162/shown-words.mjs), so a new list needs
+    // no version of its own and none can fall behind the data (owner and review, 26 December).
+    extensions:true,
+    // Read before the menu is compiled, as extensions is: the slot target of three edits takes a row.
+    setTargets:true,
+    placeholders:'role',
+    shown:'archive',
+    unknown:'coded',
+    splitter:'cutter-r3.json'
   })
 })

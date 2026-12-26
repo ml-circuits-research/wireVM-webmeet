@@ -9,7 +9,7 @@ when every step is right given the correct steps before it. At the end, OUT_PREF
 sample of 20,000 trained ones that are still wrong, to be read: the policy fails, or the taught steps are wrong."""
 from collections import defaultdict
 from pathlib import Path
-import hashlib, importlib.util, json, os, sys, time
+import hashlib, importlib.util, json, os, subprocess, sys, time
 import numpy as np, torch
 here = Path(__file__).resolve().parent
 sys.path.insert(0, str(here.parent))
@@ -29,8 +29,19 @@ versions = {int((folder/'execution.txt').read_text()) for folder in folders}
 # the policy is not shown; version 10 is version 9 with other words in an acknowledgement, after which the policy
 # stops as before. The check below holds them to that. Version 17 shows the policy more words: folders are packed
 # again for it (repack.sh), and the oldest rows, packed for 7, still show one code for such a word.
-assert packs and (len(versions) == 1 or versions <= {7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17}) and not list(out.parent.glob(out.name+'-pass*'))
+assert packs and (len(versions) == 1 or versions <= {7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18}) and not list(out.parent.glob(out.name+'-pass*'))
 execution = max(versions)
+# From version 18 the words the policy is shown are made with the rows (shown-words.mjs): one list for every folder of
+# that version, the one that the data and the books of the tools give today, and it goes into the archive. SHOWN=kept fits
+# on the list of the folders whatever the day, to repeat an earlier fit.
+shown = None
+if execution >= 18:
+    lists = {(folder/'shown-words.json').read_bytes() for folder in folders if int((folder/'execution.txt').read_text()) == execution}
+    assert len(lists) == 1, 'The folders were packed with different lists of words'
+    shown = json.loads(next(iter(lists)))
+    if os.environ.get('SHOWN') != 'kept':
+        own = next(folder for folder in folders if int((folder/'execution.txt').read_text()) == execution)/'shown-words.json'
+        subprocess.run(['node', str(Path(__file__).with_name('shown-words.mjs')), '--check', str(own)], check=True)
 torch.set_num_threads(2)
 parent = runs/'repair112/wireVSS-mass38-repair112-731-joint.zip'
 info, state = f.unpack(parent)
@@ -205,7 +216,7 @@ for k in range(1, passes+1):
         found = []; print('trained rows still wrong, of 200:', 200-right(model, pick(train, 200, 165), found)[0], found[:1], flush=True); break
     dest = out.with_name(f'{out.name}-pass{k}.zip')
     # menu: the menu the archive was fitted with, which is wider than the parent's when tools were appended.
-    params = {**info['simulation'], 'menu': menu['dataset'], 'execution': execution, 'source': f.digest(parent), 'corpus': 'mass38-repair112', 'seed': seed, 'lr': rate,
+    params = {**info['simulation'], **({'shown': shown} if shown else {}), 'menu': menu['dataset'], 'execution': execution, 'source': f.digest(parent), 'corpus': 'mass38-repair112', 'seed': seed, 'lr': rate,
               'steps': n, 'continues': Path(os.environ['START']).name if os.environ.get('START') else None, 'agreement': agreement, 'starts162': dict(trial=dest.stem, folders=[str(p.relative_to(runs)) for p in folders], passes=k, leftOut=left_seen)}
     f.pack_weights(dest, {key: v.cpu() for key, v in model.state_dict().items()},
         dict(mode='wireVSS', dataset=menu['dataset'], variant='twice', roles=info['roles'], context=info['context'], simulation=params, argumentContext='prefix', **({'marks': marks} if marks else {})))

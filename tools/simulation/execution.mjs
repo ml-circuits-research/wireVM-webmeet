@@ -7,8 +7,14 @@ import {boundaryModel} from './boundary92/scorer.mjs'
 import released from './boundary92/project.mjs'
 import {editorWords} from '../../wireVMTools/diagram/editor-words.mjs'
 const lineage=name=>new URL('../../tests/lineage/simulation/starts162/'+name,import.meta.url)
+const shownWords=shown=>{
+  const words=shown?.words??(process.env.WEBMEET_SHOWN?JSON.parse(readFileSync(process.env.WEBMEET_SHOWN)).words:null)
+  return words?new Set(words):null
+}
 export const versionOf=simulation=>simulation?.execution??(simulation?.placeholders?2:1)
-export function execution(version){
+// shown: the list of words of the archive, for a version that reads it there. The packer has no archive yet and names
+// the file made with the rows in WEBMEET_SHOWN.
+export function execution(version,shown){
   const entry=executions[version]
   if(!entry)throw Error('Unknown execution version '+version)
   const list=entry.words?readFileSync(lineage(entry.words)):null
@@ -22,9 +28,10 @@ export function execution(version){
     extensions:!!entry.extensions,
     // The version lets a row of nodes be the target of an edit: said to the host before the menu is compiled too.
     setTargets:!!entry.setTargets,
-    words:list?new Set(JSON.parse(list).words):null,
+    words:entry.shown==='archive'?shownWords(shown):list?new Set(JSON.parse(list).words):null,
+    ownWords:entry.shown==='archive',
     // The words of the books of the editor that the version pins. Without them the books of the day are read.
-    books:books?JSON.parse(books).words:null,
+    books:entry.shown==='archive'?[]:books?JSON.parse(books).words:null,
     // By role: the placeholders come from the reading, and the words that stay visible from the books of the editor.
     byRole:entry.placeholders==='role',
     // A word outside a nominal that the model has no vector for is written as one code.
@@ -35,8 +42,8 @@ export function execution(version){
   }
 }
 // host: the options the tools read. config: what the encoder reads.
-export function use(version,host,config){
-  const run=execution(version)
+export function use(version,host,config,shown){
+  const run=execution(version,shown)
   Object.assign(host,run.host)
   encoder(run,host,config)
   return run
@@ -47,6 +54,7 @@ export function encoder(run,host,config){
   delete config.words
   delete config.placeholders
   delete config.unknownWords
+  if(run.ownWords&&!run.words)throw Error('Version '+run.version+' of execution needs the list of words of its archive')
   if(run.byRole){
     // The words the tools know, as the version pins them, and for a version that names a list its words too.
     run.visible??=new Set([...(run.books??editorWords(host)),...(run.words??[])])

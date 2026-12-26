@@ -19,6 +19,8 @@ def pack(scene, folder):
     folder.mkdir(parents=True)
     # The version of execution the rows are packed for; a fit reads it and writes it into its weights.
     (folder.parent/'execution.txt').write_text(os.environ['WEBMEET_EXECUTION']+'\n')
+    # From version 18 the list of words the policy is shown goes with the packs, and from them into the archive.
+    if os.environ.get('WEBMEET_SHOWN'): (folder.parent/'shown-words.json').write_bytes(Path(os.environ['WEBMEET_SHOWN']).read_bytes())
     rows = sum(1 for _ in scene.open())
     (folder/'overlap.json').write_text(json.dumps(dict(accepted=digest(scene), rows=rows, excludeParents=[])))
     prepare('input4', scene, folder, joint=True)
