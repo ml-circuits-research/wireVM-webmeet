@@ -1,4 +1,4 @@
-// shown-words.mjs --write FILE.json [LEAST] : the words a policy is shown, for the rows of one fit.
+// shown-words.mjs --write FILE.json [LEAST] [INSIDE] : the words a policy is shown, for the rows of one fit.
 // shown-words.mjs --check FILE.json         : the same list made again from the data and the books of today; ends with
 //                                             an error where the file is another one.
 // Every other word reaches the policy as a numbered name or as one code for an unknown word
@@ -6,11 +6,15 @@
 // versions kept the one of 23 December while the data grew to 53,010 requests: "Undo." and "Redo." were one input.
 // From version 18 of execution the list is made with the rows, goes into the folder of the packs and from there into the
 // archive, and the archive is run with its own list. A fit refuses a list that is not the one of today (whole.py).
-// The list is the union of
+// words is the union of
 //   the words of the books of the tools (editor-words.mjs), all of them;
 //   the words of the written requests of starts162, outside the name slots: a word met in at least three requests, the
 //   forms of its base together in at least LEAST. One request in twelve is kept apart for testing and not counted. A word
 //   written mostly with a capital inside a sentence is a name and stays one.
+// inside is the part of the list shown inside a nominal too, where the names stand: the words of the books, and those
+// whose forms together are met in at least INSIDE requests. Of the training names 56 of 100 hold a word of the whole
+// list and 30 of 100 a word met in 100 requests, as with the list of 23 December (27); what v35 lost on names is in
+// models/common/placeholders.mjs.
 import {readFileSync,readdirSync,writeFileSync} from 'node:fs'
 import {createHash} from 'node:crypto'
 import {openModel} from '../../../models/common/release.mjs'
@@ -24,7 +28,7 @@ const apart=id=>parseInt(digest('starts162-'+id).slice(0,8),16)%12===0
 const word=/[A-Za-z0-9]+(?:[-'’][A-Za-z0-9]+)*/g
 const own=3
 
-export async function shownWords(least){
+export async function shownWords(least,most){
   const met=new Map(),family=new Map(),inside=new Map(),bases=new Map()
   const add=(map,key)=>map.set(key,(map.get(key)??0)+1)
   const base=w=>{if(!bases.has(w))bases.set(w,[...new Set([w,...baseForms(w)])]);return bases.get(w)}
@@ -57,19 +61,20 @@ export async function shownWords(least){
     for(const w of String(entry).toLowerCase().split(' '))if(/^[a-z][a-z'-]*$/.test(w))books.add(w)
   // A contraction such as "I'm" has its capital from "I"; the possessive of a name is one with the name.
   const name=w=>{const [small,capital]=inside.get(w)??[1,0];return capital>small&&!/['’](?!s$)/.test(w)}
-  const data=[...met].filter(([w,n])=>n>=own&&!name(w)&&base(w).some(b=>family.get(b)>=least)).map(([w])=>w)
+  const said=count=>[...new Set([...books,...[...met].filter(([w,n])=>n>=own&&!name(w)&&base(w).some(b=>family.get(b)>=count)).map(([w])=>w)])].sort()
   return {rule:'the words of the books of the tools, and the words met in at least '+own+' written requests of starts162 whose forms together are met in at least '+least+
     ', outside the name slots, without the words written mostly as names and without the requests kept apart for testing',
-    least,requests,books:books.size,words:[...new Set([...books,...data])].sort()}
+    least,most,requests,books:books.size,words:said(least),inside:said(most)}
 }
-const [mode,file,least]=process.argv.slice(2)
+const [mode,file,least,most]=process.argv.slice(2)
 if(mode==='--write'){
-  const list=await shownWords(Number(least??10)),text=JSON.stringify(list)+'\n'
+  const list=await shownWords(Number(least??10),Number(most??100)),text=JSON.stringify(list)+'\n'
   writeFileSync(file,text)
-  console.log(list.words.length,'words,',list.books,'of the books,',list.requests,'requests',digest(text))
+  console.log(list.words.length,'words,',list.inside.length,'inside a nominal,',list.books,'of the books,',list.requests,'requests',digest(text))
 }else if(mode==='--check'){
-  const kept=JSON.parse(readFileSync(file)),now=await shownWords(kept.least),a=new Set(kept.words),b=new Set(now.words)
-  const missing=now.words.filter(w=>!a.has(w)),gone=kept.words.filter(w=>!b.has(w))
+  const kept=JSON.parse(readFileSync(file)),now=await shownWords(kept.least,kept.most)
+  const both=list=>[...list.words,...(list.inside??[]).map(w=>w+' inside a nominal')],a=new Set(both(kept)),b=new Set(both(now))
+  const missing=[...b].filter(w=>!a.has(w)),gone=[...a].filter(w=>!b.has(w))
   if(missing.length||gone.length){
     console.error('The list of words is not that of the data and the books of today: '+missing.length+' missing ('+missing.slice(0,12).join(', ')+'), '+gone.length+' no longer there. Pack the rows again with a new list.')
     process.exitCode=1

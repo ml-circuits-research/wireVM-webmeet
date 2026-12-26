@@ -75,6 +75,25 @@ test('version 18 shows the policy the words of its archive, and does not run wit
   assert.throws(()=>encoder(execution(18),host(),{}),/needs the list of words of its archive/)
   if(kept)process.env.WEBMEET_SHOWN=kept
 })
+test('version 18: inside a nominal a word of the smaller list only is shown, elsewhere every word of the list',()=>{
+  const host=()=>({ink:{},book:{shape:{},scale:{},category:{},direction:{},compass:{},delta:{}}}),config={}
+  const run=encoder(execution(18,{words:['the','box','search','index','feeds'],inside:['the','box']}),host(),config)
+  assert.equal(run,undefined)
+  assert.deepEqual([...config.nominalWords].sort(),['box','the'])
+  const names=placeholders(config.words,true,true,config.nominalWords)
+  const rows=[
+    {id:'x0',type:'syntax.nominal',slots:[['dependent','str','the'],['dependent','str','search'],['head','str','index']]},
+    {id:'x1',type:'syntax.clause',slots:[['verb','str','feeds'],['subject','ref','x0'],['complement','ref','x2']]},
+    {id:'x2',type:'syntax.nominal',slots:[['dependent','str','the'],['head','str','box']]},
+    {id:'x3',type:'syntax.clause',slots:[['verb','str','search'],['complement','ref','x2']]},
+    {id:'v1',type:'vm.value',slots:[['text','str','search index'],['source','ref','x0']]}]
+  names.scan(rows)
+  assert.deepEqual(names.coded(rows).map(row=>row.slots.filter(slot=>slot[1]==='str').map(slot=>slot[3]??slot[2]).join(' ')),
+    ['the P1 P1','feeds','the box','search','P1 P1'])
+  // An archive with one list only is read as before.
+  encoder(execution(18,{words:['the','search']}),host(),config)
+  assert.equal(config.nominalWords,undefined)
+})
 test('version 17 shows the words of every operation of the menu; before it "Undo." and "Redo." were one input',()=>{
   const shown=version=>{
     const run=execution(version),words=new Set([...run.books,...run.words])

@@ -26,7 +26,11 @@ const counter=(type,key,kind)=>kind==='atom'&&(type==='channel.turn'&&key==='ind
 // reader cut off a word at an apostrophe ('s, 've). No list of them is kept here.
 const grammar=key=>key==='auxiliary'||key==='negation'||key==='conjunction'||key==='marker'
 const piece=(text,at)=>at>0&&/['’]/.test(text[at-1])&&(at===1||/\s/.test(text[at-2]))
-export function placeholders(words,byRole=false,unknown=false){
+// inside, with byRole: the words that stay visible inside a nominal, a smaller set than words. A nominal is where the
+// names stand, and a word that is often part of one ("search index", "claims desk") must stay a name there. The first
+// pass of v35, 26 December, showed the same 2,111 words everywhere: whole drawings rose from 66 to 73 of 100 where no
+// name held a shown word, and fell from 66 to 60 where one held a word shown for the first time.
+export function placeholders(words,byRole=false,unknown=false,inside=words){
   const holds=type=>!byRole||type==='syntax.nominal'||type==='draw.node'||type==='draw.view'
   const number=new Map()
   let last=0
@@ -40,9 +44,9 @@ export function placeholders(words,byRole=false,unknown=false){
         let end=0
         for(const m of text.matchAll(word)){
           const k=m[0].toLowerCase()
-          if(text.slice(end,m.index).trim()||words.has(k))run=null
+          if(text.slice(end,m.index).trim()||inside.has(k))run=null
           end=m.index+m[0].length
-          if(words.has(k))continue
+          if(inside.has(k))continue
           if(number.has(k))run=number.get(k)
           else{
             if(run===null)run=Math.min(++last,most)
@@ -74,8 +78,8 @@ export function placeholders(words,byRole=false,unknown=false){
 
 // encode(state,inputs) is the structural encoder. The current request is numbered first, so a taught wording
 // has the same numbers whatever the history and the board hold.
-export function numbered(words,encode,state,inputs,current=inputs,byRole=false,unknown=false){
-  const names=placeholders(words,byRole,unknown)
+export function numbered(words,encode,state,inputs,current=inputs,byRole=false,unknown=false,inside=words){
+  const names=placeholders(words,byRole,unknown,inside)
   names.scan(current)
   names.scan(inputs)
   names.scan(state)

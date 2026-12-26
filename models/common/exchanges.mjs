@@ -53,7 +53,7 @@ export function exchangeProjection(active,condition,readReply){
       const input=[...base.markers,...before,...extra,...now]
       // Keep address positions to make every supervised pointer reachable.
       // Domain types are available only to the legal argument mask.
-      const code=state=>config.words?numbered(config.words,(s,i)=>encodeCircuit(config,s,i),state,input,now,config.placeholders==='role',config.unknownWords===true)
+      const code=state=>config.words?numbered(config.words,(s,i)=>encodeCircuit(config,s,i),state,input,now,config.placeholders==='role',config.unknownWords===true,config.nominalWords)
         :encodeCircuit(config,state,input)
       const enc=code(shown)
       if(some){
