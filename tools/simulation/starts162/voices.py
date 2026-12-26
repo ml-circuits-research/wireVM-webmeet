@@ -152,6 +152,8 @@ def call(n):
     raw = work/('conv-'+tag+'.raw.jsonl')
     raw.write_text(''.join(json.dumps(d, ensure_ascii=False, separators=(',', ':'))+'\n' for d in rows))
     check = subprocess.run(['node', str(here.parent/'check.mjs'), str(raw)], capture_output=True, text=True).stdout
+    # A checker that stopped has checked nothing after that line: two files of round 20 went in so (26 December).
+    if "conversations:" not in check: raise RuntimeError('the check of '+tag+' did not end')
     bad = {'%s%03d' % (tag, int(m.group(1))) for m in re.finditer(r'\.raw\.jsonl:(\d+) ', check)}
     kept_file = work/('conv-'+tag+'.apart.jsonl')
     subprocess.run([sys.executable, str(here.parent/'apart.py'), str(raw), str(kept_file), str(cases/'starts162'), str(cases/'appended8'), str(cases/'negation8'), str(cases/'othertools')],

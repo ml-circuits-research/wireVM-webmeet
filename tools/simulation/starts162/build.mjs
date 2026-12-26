@@ -620,7 +620,7 @@ async function act(state,input,ops,row,mode){
       const target=point(a),other=point(b),at=id=>before.find(o=>o.id===id)
       need(at(target)&&at(other),'two nodes that were there before the message')
       calls.push({type:'tool.draw-swap',args:{target,other}})
-      holds.push(objects=>[[target,other],[other,target]].every(([k,q])=>{const o=objects.find(x=>x.id===k);return o.x===at(q).x&&o.y===at(q).y}))
+      holds.push(objects=>[[target,other],[other,target]].every(([k,q])=>{const o=objects.find(x=>x.id===k);return !o||o.x===at(q).x&&o.y===at(q).y}))   // deleted later in the message
     }else if(op==='copy'){
       // ["copy",A] or ["copy",A,C]: "a copy of A", "a copy of A called C". The tool names the copy after its node.
       const target=point(a),id='obj'+(++serial),o=want.get(target)
@@ -857,7 +857,7 @@ async function conversation(frame,labels,key,others){
   let scene=initial([...frame.board.nodes.map(k=>[labels[k],frame.board.colour?.[k]??'grey']),...others.map(x=>[x,'grey'])])
   for(const [k,shape] of Object.entries(frame.board.shape??{}))scene.objects.find(o=>o.label===labels[k]).shape=shape
   const node=k=>scene.objects.find(o=>o.label===labels[k]).id
-  for(const [a,b] of frame.board.edges)[scene]=add(scene,'edge','',{start:node(a),end:node(b)})
+  for(const [a,b] of frame.board.edges??[])[scene]=add(scene,'edge','',{start:node(a),end:node(b)})
   const rows=[],id='starts162-'+frame.id+'-'+key,base={parent:'starts162-'+frame.id,writer:frame.writer??'opus',split:'train'}
   let state=start(scene),history=[]
   // From version 8 every row starts from the state that the encoder rebuilds from it: the drawing, the focus, the

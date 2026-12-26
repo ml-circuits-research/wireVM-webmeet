@@ -13,6 +13,7 @@ for(const file of process.argv.slice(2))for(const [i,line] of readFileSync(file,
   let f;try{f=JSON.parse(line)}catch{fail('not JSON');continue}
   if(ids.has(f.id))fail('duplicate id '+f.id);ids.add(f.id)
   kinds[f.kind]=(kinds[f.kind]??0)+1
+  f.board.edges??=[]   // a board of nodes alone
   const on=new Set(f.board.nodes),links=new Set(f.board.edges.map(String))
   // After a sketch or links the tool has drawn nodes and arrows that this file cannot know: a node named in
   // full ("Side gate") and an arrow are then left to the builder, which runs the real editor.
