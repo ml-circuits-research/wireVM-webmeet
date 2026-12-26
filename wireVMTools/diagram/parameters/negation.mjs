@@ -15,6 +15,9 @@
 // Each exception here was read from taught rows that the first form of the rule refused: 54 of 19,400.
 import book from './book.mjs'
 import {objectMentions,occurrences} from './scope.mjs'
+import register from '../register-book.mjs'
+import said from '../described-book.mjs'
+import {formAmong,numberOf} from '../../common/words/index.mjs'
 
 const fold=s=>String(s??'').trim().normalize('NFKC').toLowerCase()
 const slots=(w,key)=>w.slots.filter(([k])=>k===key).map(([,,v])=>v)
@@ -32,6 +35,8 @@ function reach(rows){
   const typed=id=>wires.get(id).slots.some(([k,t,v])=>t==='str'&&String(v).split(' ').some(part=>Object.hasOwn(book.arrowSymbol,part)))
   const tight=new Set()
   const put=(ids,how,whole)=>{for(const id of ids)if(!out.has(id)&&!typed(id)){out.set(id,how);if(whole)tight.add(id)}}
+  // The sentence speaks of all of something.
+  const all=rows.some(w=>w.type==='syntax.nominal'&&[...slots(w,'dependent'),...slots(w,'head')].some(v=>fold(v).split(' ').some(k=>book.universal.includes(k))))
   const subjects=new Set(rows.filter(w=>w.type==='syntax.clause').flatMap(w=>slots(w,'subject')))
   for(const w of rows){
     if(w.type==='syntax.clause'){
@@ -57,7 +62,11 @@ function reach(rows){
         else if(slots(w,'ellipsis').length)put(slots(w,'complement').flatMap(nominals),'excepted')
       // An order to leave a thing alone: "Leave Parser as it is", "Keep Cache". "Keep Cache tiny" asks for a
       // change, and "that leaves Cache without a purpose" is no order.
-      }else if(book.leaveWord.includes(verb)&&slots(w,'form')[0]==='imperative'&&!slots(w,'modifier').length)
+      // "Excluding Kiln", "leaving Kiln out", "leaving Kiln and Mill alone": said beside the order, in -ing.
+      // "An arrow leaving Kiln" leaves nothing out.
+      }else if(verb.endsWith('ing')&&!slots(w,'subject').length&&(book.exceptWord.includes(verb)||slots(w,'modifier').length&&formAmong(verb,book.leaveWord)))
+        put(slots(w,'complement').flatMap(nominals),'excepted')
+      else if(book.leaveWord.includes(verb)&&slots(w,'form')[0]==='imperative'&&!slots(w,'modifier').length)
         put(slots(w,'complement').flatMap(nominals),'kept')
     }else if(w.type==='syntax.relation'){
       const marker=fold(slots(w,'marker').join(' ')),from=wires.get(slots(w,'from')[0])
@@ -73,9 +82,21 @@ function reach(rows){
       if(!none&&(book.exceptWord.includes(marker)||book.insteadWord.includes(marker)||other))put(ends,'excepted')
       // "Connect Parser to Cache but not to Queue", "never to Translators": the end of an arrow that is not
       // wanted. The node itself may be made, coloured or named.
-      else if(slots(w,'negation').length)put(ends,'end')
+      // "Orange for all of them, not Kiln": no marker, and it hangs from the word for all.
+      else if(slots(w,'negation').length)put(ends,!marker&&all&&from?.type==='syntax.nominal'?'excepted':'end')
+      // "Every node that isn't Kiln".
+      if(all&&from?.type==='syntax.nominal'&&to?.type==='syntax.clause'&&slots(to,'negation').length&&book.copula.includes(fold(slots(to,'verb')[0])))
+        put(slots(to,'complement').flatMap(nominals),'excepted')
+      // "Everything in circles, without touching Kiln."
+      if(all&&book.negative.includes(marker)&&to?.type==='syntax.clause')put(slots(to,'complement').flatMap(nominals),'excepted')
       // "Rather than scrapping Rail, scrap Desk": what the clause after it acts on.
       if(book.insteadWord.includes(marker)&&to?.type==='syntax.clause')put(slots(to,'complement').flatMap(nominals),'excepted')
+    // "All of them but Kiln": the reading joins the two, as names or as two pieces without a verb.
+    }else if(w.type==='syntax.coordination'&&book.exceptWord.includes(fold(slots(w,'conjunction').join(' ')))){
+      if(all)put(slots(w,'conjunct').slice(1).flatMap(id=>{
+        const x=wires.get(id)
+        return x?.type==='syntax.clause'&&!slots(x,'verb').length&&!slots(x,'negation').length?slots(x,'complement').flatMap(nominals):nominals(id)
+      }),'excepted')
     }else if(w.type==='syntax.coordination'&&book.insteadWord.includes(fold(slots(w,'conjunction').join(' ')))){
       // "Remove Cache instead of Parser": the second is the one left alone.
       put(slots(w,'conjunct').slice(1).flatMap(nominals),'excepted')
@@ -99,7 +120,9 @@ function reach(rows){
 
 // The nodes of the drawing that the message puts out of reach: node id -> {how, span}. A node named again
 // outside every negation is not among them.
-export function outOfReach(context,scene){
+// left, from version 19: also what a later sentence names again. "Delete every node but Kiln. And give Kiln a new name" deleted Kiln
+// with the others (26 December): what is left out of all of them stays out of them, whatever is said of it after.
+export function outOfReach(context,scene,left){
   const result=new Map(),sentences=context.sentences??[]
   if(!sentences.length)return result
   const all=context.parts,barred=sentences.map(rows=>reach(rows))
@@ -107,7 +130,7 @@ export function outOfReach(context,scene){
   // In the order of the text. A negated verb rules out its own action: a node named again outside it is in reach.
   // What is left out or kept is so until the message says otherwise: the last mention decides, "Paint Cape gold.
   // No, leave Cape be."
-  const free=new Set(),last=new Map()
+  const free=new Set(),last=new Map(),out=new Map()
   for(const m of objectMentions(all,scene).sort((a,b)=>a.span[0].index-b.span[0].index)){
     // Every word of the name stands in what is put out of reach: "Leave requests", a node, is not what "leave"
     // acts on.
@@ -115,21 +138,29 @@ export function outOfReach(context,scene){
     // And where the reading must hold the name alone, it does.
     const alone=m.span.every(p=>p.wires.every(id=>!barred[p.sentence]?.tight?.has(id)||barred[p.sentence].words.get(id)===m.span.length))
     const way=ways.every(Boolean)&&alone?ways[0]:undefined
+    if(way==='excepted'||way==='kept')out.set(m.id,{how:way,span:m.span})
     if(way)result.set(m.id,{how:way,span:m.span})
     else free.add(m.id)
     last.set(m.id,way)
   }
   for(const id of free)if(result.get(id)?.how==='negated'||!last.get(id))result.delete(id)
+  if(left)for(const [id,entry] of out)result.set(id,entry)
   return result
 }
 // "Don't delete Parser, rename it to Lexer": a clause without a negation that acts on a word pointing back. The
 // negated verb then rules out its own action and no other; which action that is, is not asked: only a deletion
 // stays refused.
 export function pointsBack(context,back){
+  // "It", "them", "both"; "that one", "those two".
+  const several=k=>Object.hasOwn(register.group,k)
+  const pointing=w=>{
+    const head=fold(slots(w,'head').join(' ')),before=slots(w,'dependent').map(fold)
+    return back.includes(head)||several(head)||(said.head.includes(head)||!!numberOf(head))&&before.some(k=>back.includes(k)||several(k))
+  }
   return (context.sentences??[]).some(rows=>{
     const wires=new Map(rows.map(w=>[w.id,w]))
     return rows.some(w=>w.type==='syntax.clause'&&!slots(w,'negation').length&&slots(w,'verb').length&&
-      slots(w,'complement').some(id=>wires.get(id)?.type==='syntax.nominal'&&back.includes(fold(slots(wires.get(id),'head').join(' ')))))
+      slots(w,'complement').some(id=>wires.get(id)?.type==='syntax.nominal'&&pointing(wires.get(id))))
   })
 }
 // The same for a name that is not on the drawing yet: "Add Parser and Cache but not Queue".

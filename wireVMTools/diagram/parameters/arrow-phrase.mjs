@@ -97,6 +97,8 @@ export function describedArrows(kinds,scene,parts,hits,names,focus){
   if(before.some(p=>is('none',p)||is('rest',p)||is('indefinite',p)))return
   const every=before.some(p=>book.universal.includes(p.key)),count=before.map(p=>numberOf(p.key)).find(n=>n?.kind==='cardinal')?.value
   const several=every||looksPlural(head.key)
+  // "Draw one arrow leaving Kiln": one that is not there yet.
+  if(!several&&before.some(p=>p.key==='a'||p.key==='an'||numberOf(p.key)?.value===1))return
   const ends=endsAfter(line,at,nameAt),fit=fitting(edges,ends)
   // Three names give the arrow another end: "The arrow from Kiln to Crating should go to Rejects." See arrowByEnds.
   if(!several)return ends.length&&ends.length<3&&fit.length===1?{objects:[fit[0].id],reason:'an arrow told by its ends'}:undefined

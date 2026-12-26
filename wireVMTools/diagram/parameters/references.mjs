@@ -182,21 +182,38 @@ function lookedUp(c,scene,query,focus,context){
     if(universal>=0){
       // The kind is told after the word for all: "link every one of these" is no "every link".
       const kind=all.slice(universal).some(w=>isEdge(kinds,{key:w}))?'edge':'node'
-      const barred=c.parameterRules.negation?outOfReach(context,scene):new Map()
+      const barred=c.parameterRules.negation?outOfReach(context,scene,c.setTargets>1):new Map()
       // All of those that the description fits: "every red node" is the red nodes and no other. "Remove every red
       // node." deleted the first four nodes of a drawing, three of them grey (25 December). The hint may hold a
       // part of the description, "all the grey": the rest of its nominal is read with it.
       const wires=new Set(hits.flatMap(p=>p.wires.filter((id,i)=>p.types[i]==='syntax.nominal')))
       const nominal=parts.filter(p=>!p.symbol&&p.wires.some(id=>wires.has(id)))
       // The word for the kind is no description: "arrow" is also the name of a shape. What follows it is not said of it: "Make all red nodes circles" may be read as one nominal.
-      const named=folded(nominal.length?words(nominal):query).split(' '),end=named.findIndex(w=>kinds[w]||book.nodeWord.includes(w))
+      // Nor does what stands before the word for all: "Diamonds for the whole set".
+      const line=folded(nominal.length?words(nominal):query).split(' '),named=line.slice(Math.max(0,line.findIndex(w=>book.universal.includes(w)))),end=named.findIndex(w=>kinds[w]||book.nodeWord.includes(w))
       // "Make them all circles": the pronoun with the word for all says it whole, and what follows is the change.
       const whole=hits.find(p=>book.universal.includes(p.key)),before=whole&&parts[parts.indexOf(whole)-1]
-      const fits=before&&!before.literal&&whole.sentence===before.sentence&&Object.hasOwn(register.group,before.key+' '+whole.key)?undefined:describedObjects(c,scene,(end<0?named:named.slice(0,end)).join(' '))
+      let fits=before&&!before.literal&&whole.sentence===before.sentence&&Object.hasOwn(register.group,before.key+' '+whole.key)||end<0&&said.unit.includes(named[0])?undefined:describedObjects(c,scene,(end<0?named:named.slice(0,end)).join(' '))
       // "All the arrows except the one from Kiln to Glaze", "except those of Kiln": an arrow is left out by its ends.
       const but=parts.findIndex(p=>!p.literal&&p.key!=='but'&&book.exceptWord.includes(p.key))
       const ends=new Set(but<0?[]:labels.filter(m=>parts.indexOf(m.span[0])>but&&m.span[0].sentence===parts[but].sentence).map(m=>m.id))
       const out=o=>o.kind!=='edge'?barred.has(o.id):ends.size>0&&[o.start,o.end][ends.size===1?'some':'every'](id=>ends.has(id))
+      // "Each of the stars", "every one of the red nodes": the description stands behind "of".
+      const of=whole?parts.findIndex((p,i)=>i>parts.indexOf(whole)&&i<parts.indexOf(whole)+3&&p.key==='of'&&p.sentence===whole.sentence):-1
+      const told=[]
+      for(let i=of+1;of>0&&i<parts.length&&told.length<3;i++){
+        if(book.determiner.includes(parts[i].key)&&!told.length)continue
+        const field=parts[i].literal||parts[i].symbol?undefined:descriptionFields(c,[parts[i].key])
+        if(!(field?.colour||field?.shape||field?.size))break
+        told.push(parts[i].key)
+      }
+      const behind=told.length?describedObjects(c,scene,told.join(' ')):undefined
+      if(behind)fits=behind
+      // "Every node that isn't linked with Kiln": a condition that nothing here reads. It is not all of them.
+      const condition=!fits&&!barred.size&&whole&&(context.sentences?.[whole.sentence]??[]).some(w=>w.type==='syntax.relation'&&
+        w.slots.some(([k,,v])=>k==='marker'&&said.relative.includes(folded(v)))&&w.slots.some(([k,,v])=>k==='from'&&whole.wires.includes(v))&&
+        context.sentences[whole.sentence].some(x=>x.type==='syntax.clause'&&w.slots.some(([k,,v])=>k==='to'&&v===x.id)))
+      if(condition)return receipt({status:'missing',objects:[],basis:[]},hits.length?{span:hits}:null,'rule','all that meet a condition which is not read',!segment)
       const objects=scene.objects.filter(o=>o.kind===kind&&!out(o)&&(!fits||fits.includes(o.id))).map(o=>o.id)
       if(objects.length>1||fits&&objects.length){
         const result=receipt({status:'found',objects,basis:objects.map(()=>'all of a kind')},hits.length?{span:hits}:null,

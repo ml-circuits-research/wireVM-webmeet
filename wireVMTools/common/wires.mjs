@@ -1,4 +1,5 @@
 import {adjacentValues} from './adjacent.mjs'
+import {saidValues} from './said-values.mjs'
 import {sourceSegments} from './source-segments.mjs'
 import {sourceValues} from './source-order.mjs'
 import stateSchema from './state-profile.mjs'
@@ -154,6 +155,8 @@ export function perception(config,sentences,index){
   const offered=config.sourceOrder&&sentences.length?sourceValues(sentences,sources):sources
   // Version 15 of execution: words side by side that the reading divides, as one value more (adjacent.mjs).
   if(config.adjacentValues&&sentences.length)for(const [value,ids] of adjacentValues(sentences,[...offered.keys()]))offered.set(value,ids)
+  // Version 19: a text to be written that is no nominal, as one value more (said-values.mjs).
+  if(config.saidValues&&sentences.length)for(const [value,ids] of saidValues(sentences,[...offered.keys()]))offered.set(value,ids)
   // By default the values are laid out in alphabetical order, so the place of a name among them changes with its
   // spelling. valueOrder 'text' keeps the order in which the reading meets them.
   for(const value of config.valueOrder==='text'?[...offered.keys()]:[...offered.keys()].sort(sort)){

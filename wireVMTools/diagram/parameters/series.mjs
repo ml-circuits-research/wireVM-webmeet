@@ -4,11 +4,15 @@
 //   of range, or side by side with numbers between them left out: "nodes A1 to A5", "Step 1 through Step 4",
 //   "A1-A5", "A1.. A5". The reading drops the signs, so "A1, A2, A3" also stands side by side: names whose
 //   numbers follow one another are a list, which the policy draws itself;
-//   "to" also joins the ends of an arrow, so such a series needs the word for nodes before it: "nodes A1 to A5";
+//   "to" also joins the ends of an arrow: without the word for nodes, "nodes A1 to A5", see below;
 //   a number of nodes with no names: "Create 10 nodes" gives L1 to L10, numbered on from the L labels of the
 //   drawing, so the visitor can rename them.
 // A stated number that differs from the series is refused. Owner and review, 24 December.
 import book from './book.mjs'
+import lookup from '../lookup-book.mjs'
+import described from '../described-book.mjs'
+import {formAmong} from '../../common/words/index.mjs'
+import {isEdge} from './described.mjs'
 import {note} from './scope.mjs'
 
 const most=40
@@ -78,7 +82,18 @@ export function seriesParameters(c,scene,a,context){
     const end=j+last.parts.length
     const several=[...line.slice(Math.max(0,i-3),i),...line.slice(end,end+3)].some(p=>!p.literal&&
       p.sentence===first.parts[0].sentence&&book.nodeNoun.includes(p.key)&&p.key.endsWith('s'))
-    if(!several&&count===undefined)return
+    if(several||count!==undefined)return [first,last]
+    // Without it, "Make Step 1 to Step 4", "I need W1 to W5 in a row": the policy that chose to add a node there
+    // chose a series, unless the words speak of an arrow or name what is on the drawing. Two numbers side by side
+    // are the two ends of an arrow, and so are far ones. Owner, 24 December: "create 5 nodes with labels A1.. A5";
+    // 436 written messages say it so and none was taught (26 December).
+    const opening=line.slice(0,i).filter(p=>p.sentence===first.parts[0].sentence)
+    const arrow=p=>!p.literal&&(isEdge(lookup.kind,p)||!!formAmong(p.key,described.link))
+    const drawn=x=>scene.objects.some(o=>String(o.label).toLowerCase()===(x.stem+x.number).toLowerCase())
+    // Nothing but "Stage 1 to Stage 3", or a second pair of the same stem beside it: arrows.
+    const pairs=line.filter((p,k)=>{const x=nameAt(k),y=x&&line[k+x.parts.length]&&book.rangeWord.includes(line[k+x.parts.length].key)&&nameAt(k+x.parts.length+1);return y&&same(x,first)&&same(y,first)}).length
+    if(!opening.length&&end===line.length||pairs>1)return
+    if(!marked||last.number-first.number<2||last.number-first.number>=most||opening.some(arrow)||line[end]&&arrow(line[end])||drawn(first)||drawn(last))return
     return [first,last]
   }
   // The number of nodes that the message states: a number before the word for nodes.

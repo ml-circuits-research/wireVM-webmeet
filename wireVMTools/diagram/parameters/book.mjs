@@ -763,6 +763,7 @@ export default {
     "figure-eight": "eight",
     "figure eight": "eight",
     "figure of eight": "eight",
+    "an eight": "eight",
     "arc": "arc",
     "arch": "arc",
     "semicircle": "arc",

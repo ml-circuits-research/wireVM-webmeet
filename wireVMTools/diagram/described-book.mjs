@@ -172,6 +172,10 @@ export default {
     "collect",
     "pull"
   ],
+  "unit": [
+    "whole",
+    "entire"
+  ],
   "indefinite": [
     "another",
     "some",

@@ -4,7 +4,12 @@ import defaults from '../lookup-book.mjs'
 import book from './book.mjs'
 import {field,folded,note,question,targetScope} from './scope.mjs'
 
-function classify(c,item,key){
+// "Diamond-shaped", "gold-coloured": the first part of the compound is the value.
+function classify(c,item,said){
+  const first=said.split('-')[0]
+  return valued(c,item,said)??(first!==said&&first?valued(c,item,first):undefined)
+}
+function valued(c,item,key){
   const vocabulary=c.lookupBook??defaults
   const colour=field(vocabulary.colour,key)??key
   if(Object.hasOwn(c.ink,colour))return {property:'colour',value:colour}

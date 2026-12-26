@@ -22,6 +22,11 @@
   "common/registry.mjs": [
     "/^[a-z][a-z0-9-]*$/"
   ],
+  "common/said-values.mjs": [
+    "/^[\\p{L}\\p{N}][\\p{L}\\p{N}'’&.-]*$/u",
+    "/\\s+/u",
+    "/\\s+/u"
+  ],
   "common/sop-world-instance.mjs": [
     "/^[^?$@#\"\\s]\\S*$/",
     "/^[+-]?(?:\\d+\\.?\\d*|\\.\\d+)(?:[eE][+-]?\\d+)?$/"

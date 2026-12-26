@@ -16,8 +16,9 @@ const active=await policy(runtime,'frozen')
 after(()=>runtime.lib.close())
 const c={ink:{red:1},cat:{style:{}},book:{shape:{circle:1},scale:{small:1}},parameterRules:{series:true}}
 // One sentence: a verb, then nominals of one or more words, in the order of the text.
+let verb='Add'
 function said(...chunks){
-  const rows=[wire('c','syntax.clause',atom('form','imperative'),str('verb','Add'),ref('complement','n0'))],order=[['Add','c']]
+  const rows=[wire('c','syntax.clause',atom('form','imperative'),str('verb',verb),ref('complement','n0'))],order=[[verb,'c']]
   for(const [i,chunk] of chunks.entries()){
     const words=[chunk].flat()
     rows.push(wire('n'+i,'syntax.nominal',...words.map((v,j)=>str(j===words.length-1?'head':'dependent',v))))
@@ -34,12 +35,20 @@ test('two names with the same stem and rising numbers are a series; names that f
   assert.deepEqual(read('Step 1',empty,['Step','1'],'through',['Step','4']).series,['Step 1','Step 2','Step 3','Step 4'])
   assert.equal(read('A1',empty,'A1','A2','A3').series,undefined)
   assert.equal(read('Gate 2',empty,['Gate','2'],'and',['Gate','5']).series,undefined)
-  // "Connect Stage 1 to Stage 3" is an arrow; "nodes N1 to N4" is a series.
-  assert.equal(read('Stage 1',empty,['Stage','1'],'to',['Stage','3']).series,undefined)
+  // "Add Stage 1 to Stage 3" is a series, "Connect Stage 1 to Stage 3" an arrow. So are two numbers side by side, a
+  // name that is on the drawing, and a second pair of the same names.
+  const stages=[['Stage','1'],'to',['Stage','3']]
+  assert.deepEqual(read('Stage 1',empty,...stages).series,['Stage 1','Stage 2','Stage 3'])
+  assert.equal(read('Stage 1',empty,['Stage','1'],'to',['Stage','2']).series,undefined)
+  assert.equal(read('Stage 3',initial([['Stage 1','red']]),...stages).series,undefined)
+  assert.equal(read('Stage 1',empty,...stages,['Stage','3'],'to',['Stage','5']).series,undefined)
+  verb='Connect'
+  assert.equal(read('Stage 1',empty,...stages).series,undefined)
   assert.deepEqual(read('N1',empty,'nodes','N1','to','N4').series,['N1','N2','N3','N4'])
   // The word for several nodes may come after the names; the word for one node says nothing of a series.
   assert.deepEqual(read('T10',empty,'T10','to','T13','as','nodes').series,['T10','T11','T12','T13'])
   assert.equal(read('T10',empty,'node','T10','to','T13').series,undefined)
+  verb='Add'
 })
 test('a number of nodes without names is numbered on from the labels of the drawing; a number that differs is refused',()=>{
   assert.deepEqual(read('3 nodes',empty,['3','nodes']).series,['L1','L2','L3'])

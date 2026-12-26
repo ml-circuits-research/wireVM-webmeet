@@ -11,6 +11,7 @@ import {asksFor} from './parameters/request.mjs'
 import {saidEdit,saidSeries,saidLinks,saidSketch,saidRow,saidThing,saidDrawing,saidCount} from './said.mjs'
 import {resolveReference,targetParameters} from './parameters/target.mjs'
 import {shortId} from './parameters/references.mjs'
+import {outOfReach} from './parameters/negation.mjs'
 import {connectParameters} from './parameters/connect.mjs'
 import {render} from './svg.mjs'
 import {sha256} from './drawing-hashes.mjs'
@@ -91,7 +92,10 @@ export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same,scope,regist
     // its register. Everything else is looked up on the drawing.
     const meant=c.conversationRegister&&register?
       bound(registerBook,{mentions:register.mentions.filter(k=>scene.objects.some(o=>o.id===k)),focus,groups:register.groups},a.query,register.named):undefined
-    const said=meant?.objects.every(k=>scene.objects.some(o=>o.id===k))?meant:undefined
+    // From version 19 without those that the message leaves out: "Pink for all of them but Kiln".
+    const left=meant?.objects.length>1&&c.setTargets>1&&c.parameterRules?.negation&&scope?outOfReach(scope,scene,true):undefined
+    if(left?.size)meant.objects=meant.objects.filter(k=>!left.has(k))
+    const said=meant?.objects.length&&meant.objects.every(k=>scene.objects.some(o=>o.id===k))?meant:undefined
     const result=said?{status:'found',objects:said.objects,basis:said.objects.map(()=>said.basis)}:
       resolveReference(c,scene,a.query,focus,scope,{type:'tool.draw-find',args,mem,evidence})
     // The name that was looked for in vain stays with the empty result.
@@ -105,7 +109,8 @@ export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same,scope,regist
         ...(result.skipped??[]).map(token=>str('skipped',token)))
     // Version 13 of execution: all of a kind is also given as a row, the nodes of the lookup as one thing that
     // an edit can take as its target. What the message leaves out is not in it.
-    if(c.setTargets&&matches.length>1&&result.basis.every(reason=>reason==='all of a kind'||reason==='described'))
+    // From version 19 whatever a lookup gives more than one of is a row: "both", "them", "the other two" as well.
+    if(c.setTargets&&matches.length>1&&(c.setTargets>1?result.status==='found':result.basis.every(reason=>reason==='all of a kind'||reason==='described')))
       add('selection',ref('source',by),...matches.map(k=>ref('member',k)))
   }else if(op==='ask'||op==='ask-link'){
     // An open question holds nodes. Where the lookup met arrows ("Remove the arrow." with three of them), the

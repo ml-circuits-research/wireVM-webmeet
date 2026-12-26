@@ -23,6 +23,7 @@ import parameterBook from '../../../wireVMTools/diagram/parameters/book.mjs'
 import describedBook from '../../../wireVMTools/diagram/described-book.mjs'
 import {formOf,requestScope} from '../../../wireVMTools/diagram/parameters/scope.mjs'
 import {findParameters} from '../../../wireVMTools/diagram/parameters/references.mjs'
+import {outOfReach} from '../../../wireVMTools/diagram/parameters/negation.mjs'
 import {positions,need,Skip} from './place.mjs'
 import {policyConfig} from '../../../models/profiling/interview/policy-config.mjs'
 import {withInitialQuestion,withInterviewLog} from '../connections86/context.mjs'
@@ -253,6 +254,12 @@ async function act(state,input,ops,row,mode){
     context.references=[...known].map(k=>({id:k}))
     context.notes.push(...taken)
     if(state.namedGroups)context.spoken=state.namedGroups.slice(1).flat()
+    // From version 19 what the conversation named before is a row as well: "both", "them", "the other two".
+    const mentioned=active.host.setTargets>1?bound(registerBook,register,get(w,'text'),namedNow):undefined
+    if(mentioned){
+      const left=outOfReach(context,state.scene,true)
+      return {query:w.id,length:said(w).length,objects:mentioned.objects.length>1?mentioned.objects.filter(k=>!left.has(k)):mentioned.objects}
+    }
     const r=findParameters(active.host,state.scene,get(w,'text'),state.focus??'',context)
     return {query:w.id,note:context.notes.at(-1),length:said(w).length,objects:r.status==='found'&&!r.guessed?r.objects:[]}
   }).filter(d=>d.objects.length&&d.objects.every(k=>before.some(o=>o.id===k&&o.kind==='node'))).sort((x,y)=>y.length-x.length)
@@ -289,7 +296,7 @@ async function act(state,input,ops,row,mode){
       // The policy is not shown the drawing. To point at a node that no lookup found is to guess, and this is what
       // the rows built for version 13 taught wherever a node was described.
       need(one,'no lookup finds the node meant')
-      calls.push({type:'tool.draw-find',args:{query:one.query}});found.push(one.objects);taken.push(one.note)
+      calls.push({type:'tool.draw-find',args:{query:one.query}});found.push(one.objects);taken.push(...one.note?[one.note]:[])
       for(const k of one.objects)known.add(k)
       tally('lookup of a description of '+(one.objects.length>1?'several':'one'))
       return id
@@ -319,7 +326,7 @@ async function act(state,input,ops,row,mode){
     return best?.id
   }
   // A shape may stand in the message in the plural, "into circles": the tool reads it as the shape.
-  const word=x=>{const v=value(x)??value(x+'s')??value(x+'es');need(v,'word not reachable');return v}
+  const word=x=>{const v=value(x)??value(x+'s')??value(x+'es')??values.find(w=>said(w).startsWith(low(x)+'-')&&!said(w).includes(' '))?.id;need(v,'word not reachable');return v}
   // The handle that the editor gave last for a kind of result, at the moment a call is chosen.
   const last=(enc,type,key)=>{
     const cfg=active.lib.config,op=cfg.ops.indexOf(type),slot=cfg.slots[op].indexOf(key)
@@ -350,7 +357,7 @@ async function act(state,input,ops,row,mode){
   // Version 13 of execution: the same change for two or more nodes that the message does not name, in a message
   // that speaks of all of them, is one call on the row that the lookup of those words gives. rows: the index of
   // the first operation of such a run -> the operations of the run. The nodes of a row count as worked on.
-  const rows=new Map(),inRow=new Set(),rowUsed=new Set()
+  const rows=new Map(),inRow=new Set(),rowUsed=new Set(),rowFind=new Map()
   if(active.host.setTargets&&everything){
     const whole=o=>['colour','shape','grow','shrink','delete'].includes(o[0])&&!value(o[1])&&ids.has(low(o[1]))&&!known.has(ids.get(low(o[1])))
     for(let i=0;i<ops.length;){
@@ -363,9 +370,27 @@ async function act(state,input,ops,row,mode){
       i=j+1
     }
   }
+  // From version 19 the row may hold nodes that the message names as well, where the lookup gives just these: "Whole
+  // board blue. Kiln gold." The run goes on over the row that holds them.
+  if(active.host.setTargets>1){
+    const same=o=>['colour','shape','grow','shrink','delete'].includes(o[0])&&typeof o[1]==='string'&&ids.has(low(o[1]))
+    for(let i=0;i<ops.length;){
+      let j=i
+      if(same(ops[i]))while(j+1<ops.length&&same(ops[j+1])&&ops[j+1][0]===ops[i][0]&&ops[j+1][2]===ops[i][2])j++
+      const run=j>i?ops.slice(i,j+1):[],members=new Set(run.map(o=>ids.get(low(o[1]))))
+      if(run.length&&members.size===run.length&&run.some(o=>!value(o[1]))){
+        const d=describing(t=>itself(t)||t.split(' ').some(k=>parameterBook.universal.includes(k))).find(d=>d.objects.length===members.size&&d.objects.every(k=>members.has(k)))
+        if(d){
+          for(let k=i;k<=j;k++){rows.delete(k);inRow.delete(k)}
+          rows.set(i,run);rowFind.set(i,d)
+          for(let k=i+1;k<=j;k++)inRow.add(k)
+        }
+      }
+      i=j+1
+    }
+  }
   // From version 16 also where a description finds exactly the nodes of such a run: "the last two", "the green ones".
-  const rowFind=new Map()
-  if(active.host.describedLookup&&!everything){
+  if(active.host.describedLookup&&!everything&&!(active.host.setTargets>1)){
     const alike=o=>['colour','shape','grow','shrink','delete'].includes(o[0])&&!value(o[1])&&ids.has(low(o[1]))
     for(let i=0;i<ops.length;){
       let j=i
@@ -401,7 +426,7 @@ async function act(state,input,ops,row,mode){
       if(!d)continue
       const type='tool.draw-arrow'
       // The lookup may find the one node too, where this message made it.
-      calls.push({type:'tool.draw-find',args:{query:d.query}});found.push(Object.assign([...d.objects],{but:fixed}));taken.push(d.note)
+      calls.push({type:'tool.draw-find',args:{query:d.query}});found.push(Object.assign([...d.objects],{but:fixed}));taken.push(...d.note?[d.note]:[])
       calls.push(enc=>({type,args:slot==='to'?{from:fixed,to:last(enc,type,'to')}:{from:last(enc,type,'from'),to:fixed}}))
       // The tool draws them in the order of the row.
       for(const m of d.objects){
@@ -448,7 +473,7 @@ async function act(state,input,ops,row,mode){
       const run=rows.get(at),d=rowFind.get(at)
       // The nodes of a description are looked up again where another call came between: the row is then the last.
       if(d){
-        calls.push({type:'tool.draw-find',args:{query:d.query}});found.push(d.objects);taken.push(d.note)
+        calls.push({type:'tool.draw-find',args:{query:d.query}});found.push(d.objects);taken.push(...d.note?[d.note]:[])
         for(const k of d.objects)known.add(k)
         tally('lookup of a description of several')
       }

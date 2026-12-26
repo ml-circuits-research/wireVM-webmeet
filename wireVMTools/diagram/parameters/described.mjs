@@ -135,7 +135,7 @@ export function describedNodes(c,scene,span,context,focus=''){
   if(!fields||fields.kind&&fields.kind!=='node'||fields.rank==='middle')return
   const looks=!!(fields.colour||fields.shape||fields.size||fields.extremum),placed=!!(fields.rank||fields.ordinal!==undefined||fields.side)
   if(looks){rows=nodesThatFit(c,rows,fields);reason.push('by the look')}
-  if(c.parameterRules?.negation&&plural){const barred=outOfReach(context,scene);rows=rows.filter(o=>!barred.has(o.id))}
+  if(c.parameterRules?.negation&&plural){const barred=outOfReach(context,scene,c.setTargets>1);rows=rows.filter(o=>!barred.has(o.id))}
   if(placed||fresh){
     // The order on the drawing where the nodes stand in a line, else the order in which they were drawn.
     const list=fresh&&!placed?rows:inOrder(rows,fields.side),n=count??1

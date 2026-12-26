@@ -122,3 +122,28 @@ test('beside a layout, a node that the message does not look up, name or point b
   const plain=requestScope(reading([w('x0','clause',['form','imperative'],['verb','Remove'],['complement','→x1']),w('x1','nominal',['dependent','the'],['dependent','middle'],['head','one'])]))
   assert.doesNotThrow(()=>parameters(rules,scene,'delete',{target:id('Queue')},plain))
 })
+test('what is left out of all of them: "excluding", "leaving ... out", "all but", "that isn\'t", "without touching"',()=>{
+  const order=(...more)=>reading([w('x0','clause',['form','imperative'],['verb','Make'],['modifier','blue'],['complement','→x1']),w('x1','nominal',['dependent','all'],['head','nodes']),...more])
+  const beside=(verb,...modifier)=>order(w('x2','clause',['form','nonfinite'],['verb',verb],...modifier.map(v=>['modifier',v]),['complement','→x3']),w('x3','nominal',['head','Parser']))
+  assert.deepEqual(reach(beside('excluding')),{Parser:'excepted'})
+  assert.deepEqual(reach(beside('leaving','out')),{Parser:'excepted'})
+  assert.deepEqual(reach(beside('leaving')),{})
+  assert.deepEqual(reach(order(w('x2','coordination',['conjunction','but'],['conjunct','→x1'],['conjunct','→x3']),w('x3','nominal',['head','Parser']))),{Parser:'excepted'})
+  assert.deepEqual(reach(order(w('x2','relation',['marker','that'],['from','→x1'],['to','→x3']),w('x3','clause',['form','declarative'],['verb','is'],['negation',"n't"],['complement','→x4']),w('x4','nominal',['head','Parser']))),{Parser:'excepted'})
+  assert.deepEqual(reach(order(w('x2','relation',['marker','without'],['from','→x0'],['to','→x3']),w('x3','clause',['form','nonfinite'],['verb','touching'],['complement','→x4']),w('x4','nominal',['head','Parser']))),{Parser:'excepted'})
+})
+test('a node that is left out may be given another change after the others got theirs, and never theirs',()=>{
+  const context=requestScope(except),call=(target,value)=>parameters(c,scene,'set',{target:id(target),property:'colour',value},context)
+  assert.throws(()=>call('Parser','gold'),/leaves “Parser” out/)
+  call('Cache','blue')
+  assert.throws(()=>call('Parser','blue'),/leaves “Parser” out/)
+  assert.equal(call('Parser','gold').target,id('Parser'))
+  assert.throws(()=>parameters(c,scene,'delete',{target:id('Parser')},context),/leaves “Parser” out/)
+})
+test('a node left out of all of them stays out where a later sentence names it',()=>{
+  const twice=reading([w('x0','clause',['form','imperative'],['verb','Delete'],['complement','→x1']),w('x1','nominal',['dependent','every'],['head','node']),
+    w('x2','relation',['marker','except'],['from','→x0'],['to','→x3']),w('x3','nominal',['head','Parser'])],
+    [w('y0','clause',['form','imperative'],['verb','Rename'],['complement','→y1']),w('y1','nominal',['head','Parser'])])
+  assert.deepEqual(reach(twice),{})
+  assert.deepEqual([...outOfReach(requestScope(twice),scene,true).keys()],[id('Parser')])
+})

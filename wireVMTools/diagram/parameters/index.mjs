@@ -12,6 +12,7 @@ import {layoutParameters} from './layout.mjs'
 import {seriesParameters} from './series.mjs'
 import book from './book.mjs'
 import lookupBook from '../lookup-book.mjs'
+import described from '../described-book.mjs'
 import registerBook from '../register-book.mjs'
 import {outOfReach,nameOutOfReach,pointsBack,leftAlone} from './negation.mjs'
 import {field,folded,formOf,occurrences,requestScope,targetScope} from './scope.mjs'
@@ -20,6 +21,8 @@ import {formAmong} from '../../common/words/index.mjs'
 export {requestScope}
 
 // A node that the message puts under a negation is not changed: see negation.mjs.
+// One change, whatever node it is made on.
+const changeOf=(op,a)=>[op,a.property??a.direction??'',folded(a.value??'')].join(' ')
 const changing=['delete','remove','rename','set','scale','shift','at','move','stretch','dimensions','copy','place','swap']
 function guard(c,scene,op,a,context){
   // A new name, or a label, which is a name too: only what is said to stay is kept from it. Under "not" and
@@ -33,6 +36,11 @@ function guard(c,scene,op,a,context){
       if(!entry||naming&&entry.how!=='kept'||entry.how==='end'&&op!=='arrow')continue
       const removal=op==='delete'||op==='remove'
       if(entry.how==='negated'&&!removal&&pointsBack(context,(c.lookupBook??lookupBook).focus))continue
+      // "Make all of them gold, except Kiln, which is blue", "Keep Mill but make it a document": what is left out is
+      // left out of what the others get. Another change that the message then asks for it, by a word that points
+      // back or after the others got theirs, is no part of the exception. 311 written messages were refused so.
+      if((entry.how==='excepted'||entry.how==='kept')&&!removal&&op!=='arrow'&&(pointsBack(context,(c.lookupBook??lookupBook).focus)||
+        context.changes?.length&&!context.changes.includes(changeOf(op,a))))continue
       // An arrow is refused for an end that the message leaves out, "but not to Queue". A negated verb beside
       // an arrow is mostly a correction of its direction: "Not Knife -> Weave, the other way round".
       if(op==='arrow'&&entry.how!=='excepted'&&entry.how!=='end')continue
@@ -90,6 +98,7 @@ export function parameters(c,scene,op,a,context,ofRow){
   if(!context)return a
   if(c.parameterRules?.negation&&op!=='arrow')guard(c,scene,op,a,context)
   const settled=resolved(c,scene,op,a,context,ofRow)
+  if(changing.includes(op))context.changes=[...new Set([...(context.changes??[]),changeOf(op,a)])]
   if(c.parameterRules?.name)renamed(c,scene,op,settled,context)
   if(op==='node')boxName(c,settled)
   if(c.parameterRules?.negation&&op==='arrow')guard(c,scene,op,settled,context)
@@ -218,7 +227,9 @@ function resolved(c,scene,op,a,context,ofRow){
     // "strip the board of its links", "off with the arrows".
     if(context.allOfKind?.has(a.target)&&scene.objects.find(o=>o.id===a.target)?.kind!=='edge'){
       const said=context.completeReading?requestScope(context.completeReading).parts:context.parts
-      if(!said.some(p=>!p.literal&&!p.symbol&&formOf(book.removeWord,p.key))){
+      // "Take away all but Kiln", "take every node off": a verb of taking with a word of going away behind it.
+      const taken=said.some((p,i)=>!p.literal&&formAmong(p.key,described.receive)&&said.slice(i+1,i+8).some(q=>q.sentence===p.sentence&&!q.literal&&described.away.includes(q.key)))
+      if(!taken&&!said.some(p=>!p.literal&&!p.symbol&&formOf(book.removeWord,p.key))){
         const label=scene.objects.find(o=>o.id===a.target)?.label??a.target
         throw Object.assign(Error('The message does not ask to delete these, so “'+label+'” stays.'),
           {resolution:{rule:'delete',decision:'refuse',confidence:'strong',overrode:false,hint:{...a},

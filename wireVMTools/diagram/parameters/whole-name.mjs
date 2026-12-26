@@ -76,15 +76,22 @@ function resolvedName(c,scene,a,context){
         {resolution:{...note('name',a,scope,'refuse',undefined,spans[0],'no word of the hint is written as a name'),overrode:false}})
   }
   // The policy is offered every piece of the message, "Flight Kitchen" beside "title Flight Kitchen" and "Kitchen".
-  // Where it chose several words it chose where the name begins and ends, and nothing is added or cut but an article
-  // or its like before it. One word may be a piece of the name: "Run" of "the Ski Run". What is written on an arrow is no name.
-  // Counted on 26 December: among calls known to be right, the rows of round seventeen, the rule changed 220 names,
-  // "on failure" to "failure"; over 1,649 messages played by the policy it repaired 5 and spoiled 3.
-  if(spans.length&&(folded(hint).includes(' ')||scene.objects.find(o=>o.id===a.target)?.kind==='edge')){
-    const said=spans[0],from=said.length>1&&book.determiner.includes(said[0].value)?1:0
-    return from?accept(said.slice(from),'without the article before the name'):note('name',a,scope,'hint',{name:hint},said,'the words that the policy chose')
+  // Where it chose several words it chose where the name begins and ends. Only what the writing shows is corrected:
+  // an article or another small word before a capital, "namely Salt Bridge", and a number or a capitalised word that
+  // the reading holds in the same nominal, "Lead Wall" of "Lead Wall 44". One word may be a piece of any name, "Run"
+  // of "the Ski Run". What is written on an arrow is no name.
+  // Counted on 26 December: among calls known to be right, the rows of round seventeen, the wider rule changed 220
+  // names, "on failure" to "failure", "cabin crew" to "title cabin crew".
+  const chosen=spans.length>0&&folded(hint).includes(' '),edge0=scene.objects.find(o=>o.id===a.target)?.kind==='edge'
+  const kept=()=>note('name',a,scope,'hint',{name:hint},spans[0],'the words that the policy chose')
+  if(spans.length&&edge0)return kept()
+  if(chosen){
+    const said=spans[0]
+    let from=0
+    while(from<said.length-1&&said[from].value===said[from].key&&(book.determiner.includes(said[from].key)||outer.has(said[from].key)&&title(said[from+1])))from++
+    if(from)return accept(said.slice(from),'without the small word before the name')
   }
-  if(spans.length>1){
+  if(spans.length>1&&!chosen){
     // Grow while at least two mentions, and most of them, agree on the neighbouring word.
     let group=spans.map(s=>[s[0].index,s.at(-1).index]),grown=false
     for(let again=true;again;){
@@ -127,7 +134,7 @@ function resolvedName(c,scene,a,context){
     if(edge(all[i])&&edge(all[j])){
       const [a,b]=[i,j]
       const other=k=>labels.some(l=>l.has(k)&&![...l].some(x=>x>=a&&x<=b))
-      while(i&&joined(all[i-1],all[i])&&edge(all[i-1])&&title(all[i-1])&&!generic(all[i-1])){
+      while(i&&joined(all[i-1],all[i])&&edge(all[i-1])&&title(all[i-1])&&!(chosen&&starts(all[i-1]))&&!generic(all[i-1])){
         if(other(i-1)){i=a;break}
         i--
       }
@@ -141,6 +148,7 @@ function resolvedName(c,scene,a,context){
       if(r)return r
     }
   }
+  if(chosen)return kept()
   const r=completeLabel(c,scene,a,context)
   if(r?.decision!=='rule'||!spans.length)return r
   // The earlier rule may not put back a word that cannot begin or end a name.
