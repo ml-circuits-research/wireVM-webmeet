@@ -76,9 +76,11 @@ test('the drawing is cleared only where the message has a word of clearing',()=>
   }
   // "Arrange everything in a ring", and the policy calls the tool that clears.
   assert.throws(()=>parameters(rules,state.scene,'clear',{},said('Arrange','everything','ring')),/does not ask to clear the drawing/)
-  // "Clear the whole canvas", "everything off the board".
+  // "Clear the whole canvas".
   assert.deepEqual(parameters(rules,state.scene,'clear',{},said('Clear','the','whole','canvas')),{})
-  assert.deepEqual(parameters(rules,state.scene,'clear',{},said('Take','everything','off','board')),{})
+  // "Everything off the board" is refused since 26 December: "everything red off the board" holds the same words and
+  // would clear the rest too. Nothing is removed, and the visitor is told so.
+  assert.throws(()=>parameters(rules,state.scene,'clear',{},said('Take','everything','off','board')),/does not ask to clear the drawing/)
   // Without the rule the tool does as it is told.
   assert.deepEqual(parameters({...rules,parameterRules:{name:true}},state.scene,'clear',{},said('Arrange','everything','ring')),{})
 })

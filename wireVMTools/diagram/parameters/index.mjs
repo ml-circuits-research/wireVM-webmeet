@@ -144,9 +144,9 @@ function resolved(c,scene,op,a,context){
     }
   }
   // The whole drawing is cleared only where the request says so. The model of 12:34 ended three hidden requests,
-  // two of them for a layout, in a call that clears everything (review of 24 December, 16:25). The 16 taught rows
-  // that clear the drawing all hold one of these words: "clear", "wipe", "empty", "everything off the canvas". Any
-  // form of the word counts: "Could the page be wiped?", "Clearing everything would be lovely."
+  // two of them for a layout, in a call that clears everything (review of 24 December, 16:25). The 584 taught
+  // messages that clear the drawing all hold one of these words: "clear", "wipe", "empty", "blank". "Off" and "over"
+  // are none: they stand in requests to remove one node (review of 26 December, 03:45). Any form of the word counts: "Could the page be wiped?", "Clearing everything would be lovely."
   if(rules.clear&&op==='clear'){
     const said=context.completeReading?requestScope(context.completeReading).parts:context.parts
     if(!said.some(p=>!p.literal&&!p.symbol&&formAmong(p.key,book.clearWord)))

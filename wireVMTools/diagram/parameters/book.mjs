@@ -379,11 +379,7 @@ export default {
     "blank",
     "reset",
     "restart",
-    "scratch",
-    "fresh",
-    "replace",
-    "over",
-    "off"
+    "scratch"
   ],
   "removeWord": [
     "delete",

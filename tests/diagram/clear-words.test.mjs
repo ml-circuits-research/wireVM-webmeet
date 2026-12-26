@@ -22,3 +22,8 @@ test('a message without such a word is refused, and says so',()=>{
   assert.throws(()=>clear('Tidy','the','page'),/does not ask to clear the drawing/)
   assert.throws(()=>clear('Clearly','the','page'),/does not ask to clear the drawing/)
 })
+test('a word that only goes with a removal is no word of clearing: "take the red one off the board"',()=>{
+  // Review of 26 December, 03:45: a request to remove one node, said with "off", cleared the drawing.
+  assert.throws(()=>clear('Take','the','red','one','off','the','board'),/does not ask to clear the drawing/)
+  assert.throws(()=>clear('Replace','the','red','one'),/does not ask to clear the drawing/)
+})
