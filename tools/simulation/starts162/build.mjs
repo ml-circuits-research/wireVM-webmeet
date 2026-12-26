@@ -346,6 +346,7 @@ async function act(state,input,ops,row,mode){
   let layout,moved=new Map(),focus,byTool,switched
   // What else must hold on the drawing after the message, for the operations that the declared objects do not show.
   const holds=[]
+  const bars=new Map(state.scene.bars.map(([k,v])=>[low(k),String(v)]))
   // An arrow has no name: the lookup is given the words for it and the tool finds it by the two ends named beside.
   // A message may hold several such words, "the edge", "connections", "the one": the one whose lookup finds this arrow,
   // after the lookups that the message has had so far.
@@ -679,6 +680,30 @@ async function act(state,input,ops,row,mode){
       // Something the assistant has no tool for: the drawing is left as it is and the reply says so.
       need(ops.length===1&&!state.pending,'it stands alone')
       calls.push({type:'tool.draw-cancel',args:{source:'user'}})
+    }else if(op==='howmany'){
+      // ["howmany","node"]: "how many nodes are there?" is answered with the number, not by reading the drawing out.
+      need(['node','edge','group'].includes(a),'unknown kind')
+      calls.push({type:'tool.draw-count',args:{kind:'p.'+a}})
+    }else if(op==='explain'){
+      // ["explain"]: "what did you just change?" The last change is told again. Nothing changes.
+      calls.push(enc=>({type:'tool.draw-explain',args:{revision:last(enc,'tool.draw-explain','revision')}}))
+    }else if(op==='at'){
+      // ["at",A,300,120]: the middle of a node goes to a point of the board; both numbers are words of the message.
+      const target=point(a)
+      calls.push({type:'tool.draw-at',args:{target,x:word(String(b)),y:word(String(c))}})
+      holds.push(objects=>{const o=objects.find(x=>x.id===target);return o.x===b&&o.y===c})
+    }else if(op==='bend'){
+      // ["bend",A,B,"up",40]: the arrow from A to B is bent by a number of pixels that the message states.
+      const [edge]=arrowOf(a,b),n=ops[at][4]
+      calls.push({type:'tool.draw-bend',args:{edge,direction:'p.'+c,distance:word(String(n))}})
+      holds.push(objects=>!!objects.find(x=>x.id===edge).route)
+    }else if(op==='bar'){
+      // ["bar",A,40]: a bar of the chart, or its new height. The name of a bar is not a node.
+      const label=value(a);need(label,'name not reachable')
+      calls.push({type:'tool.draw-bar',args:{label,amount:word(String(b))}});bars.set(low(a),String(b))
+    }else if(op==='clearchart'){
+      need(state.scene.bars.length&&ops.length===1,'a chart to clear, and nothing else asked');bars.clear()
+      calls.push(enc=>({type:'tool.draw-clear-chart',args:{revision:last(enc,'tool.draw-clear-chart','revision')}}))
     }else if(op==='help'){
       // What the assistant can do: its own list is read out.
       calls.push({type:'tool.draw-help',args:{source:'user'}})
@@ -799,6 +824,7 @@ async function act(state,input,ops,row,mode){
   const sure=(ok,why)=>{if(!ok)harm(row.say,calls,r,why)}
   const sizes=['tiny','small','medium','large','larger','huge'],old=new Map(before.map(o=>[o.id,o]))
   const objects=r.session.scene.objects
+  if(!ops.some(o=>o[0]==='undo'||o[0]==='redo'||o[0]==='clear'))sure(isDeepStrictEqual(r.session.scene.bars.map(([k,v])=>[low(k),String(v)]).sort(),[...bars].sort()),'editor: other chart')
   // A tool that decides what it draws: the declared objects are checked, and what it added is its own. A sketch
   // must draw something, unless drawing from the discussion is off: then it must draw nothing.
   const silent=byTool==='sketch'&&state.story?.off
@@ -871,7 +897,7 @@ async function conversation(frame,labels,key,others){
   const openingAxis=policyConfig.bank[parseInt(digest(frame.id+'/'+key).slice(0,8),16)%policyConfig.bank.length].id
   const at=(s,t)=>{
     if(!run.extensions)return [s,{}]
-    let from={...start(s.scene),focus:s.focus??'',...(s.mentions?{mentions:s.mentions}:{}),...(s.namedGroups?{namedGroups:s.namedGroups}:{}),...(s.story?{story:s.story}:{}),back:s.back??[],forward:s.forward??[]}
+    let from={...start(s.scene),focus:s.focus??'',...(s.mentions?{mentions:s.mentions}:{}),...(s.namedGroups?{namedGroups:s.namedGroups}:{}),...(s.story?{story:s.story}:{}),back:s.back??[],forward:s.forward??[],last:s.last??''}
     const context={}
     bank.splice(0,bank.length,...policyConfig.bank)
     if(interviewed){

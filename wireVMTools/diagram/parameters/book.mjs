@@ -434,13 +434,38 @@ export default {
     "cut",
     "cancel",
     "disappear",
-    "vanish"
+    "vanish",
+    "deletion",
+    "removal"
   ],
   "goingWord": [
     "go",
     "out",
     "away",
     "off"
+  ],
+  "denialWord": [
+    "need",
+    "want",
+    "require",
+    "belong",
+    "use",
+    "more",
+    "longer",
+    "anymore",
+    "without",
+    "stay",
+    "keep",
+    "leave",
+    "remain"
+  ],
+  "replaceVerb": [
+    "replace"
+  ],
+  "nameNoun": [
+    "name",
+    "label",
+    "title"
   ],
   "onlyWord": [
     "only",

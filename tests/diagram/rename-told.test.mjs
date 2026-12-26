@@ -68,3 +68,9 @@ test('the name of the box Auto-draw is no name for a node',()=>{
   // A name with another word in it is a name: "Auto parts", "Draw bridge".
   for(const name of ['Auto parts','Draw bridge','Autopilot'])assert.equal(parameters(box,scene,'node',{name},scope()).name,name)
 })
+test('"Leo should replace Biscuit" and "Leo should be the new name for Biscuit" give the name',()=>{
+  const replace=requestScope(reading([w('x0','nominal',['head','Leo']),w('x1','clause',['form','declarative'],['auxiliary','should'],['verb','replace'],['subject','→x0'],['complement','→x2']),w('x2','nominal',['head','Biscuit'])]))
+  const naming=requestScope(reading([w('x0','nominal',['head','Leo']),w('x1','clause',['form','declarative'],['auxiliary','should'],['verb','be'],['subject','→x0'],['complement','→x2']),
+    w('x2','nominal',['dependent','the'],['dependent','new'],['head','name']),w('x3','relation',['marker','for'],['from','→x2'],['to','→x4']),w('x4','nominal',['head','Biscuit'])]))
+  for(const scope of [replace,naming])assert.equal(parameters(c,scene,'rename',{target:id('Biscuit'),name:'Leo'},scope).name,'Leo')
+})

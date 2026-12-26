@@ -21,6 +21,8 @@ const amount=p=>p&&!p.literal&&p.roles.includes('head')&&countOf(p.key)!==undefi
 export function quantityOf(c,context,hint){
   const line=context.parts.filter(p=>!p.symbol)
   const group=p=>line.filter(q=>q.sentence===p.sentence&&q.wires[0]===p.wires[0])
+  // A word of grammar, of look, or one that sets no node apart.
+  const says=p=>classesOf(p.key).length||book.anyNode.includes(p.key)||classify(c,{kind:'node'},p.key)
   for(const span of occurrences(line,hint)){
     let parts=group(span.at(-1)),before
     const at=line.indexOf(parts[0]),end=line.indexOf(parts.at(-1))
@@ -47,9 +49,12 @@ export function quantityOf(c,context,hint){
     for(const p of parts.slice(0,-1).reverse()){
       const said=stated.includes(p)?undefined:classify(c,{kind:'node'},p.key)
       if(said)look[said.property]??=said.value
-      if(said||stated.includes(p)||classesOf(p.key).length||book.anyNode.includes(p.key))beside=false
+      if(stated.includes(p)||says(p))beside=false
       else if(beside)own.unshift(p.value)
     }
+    // "Color Sorter 63 node", "Wren Bay 29, two boxes": a word that the hint points at and that says nothing of the
+    // group, before its number, belongs to a name. A word of degree there, "exactly 5 nodes", is no noun.
+    if(stated.length&&span.some(p=>parts.includes(p)&&parts.indexOf(p)<parts.indexOf(stated[0])&&!says(p)))continue
     const count=stated.length?countOf(stated[0].key):1
     if(count===1&&own.length)continue
     return {count,look,stem:own.length?own.join(' ')+' ':book.seriesStem,head,parts:all}

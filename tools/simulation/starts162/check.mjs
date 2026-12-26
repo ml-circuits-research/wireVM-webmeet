@@ -19,7 +19,7 @@ for(const file of process.argv.slice(2))for(const [i,line] of readFileSync(file,
   // full ("Side gate") and an arrow are then left to the builder, which runs the real editor.
   let drawn=false
   // The steps of the history, one a message that asks for a change, and the groups.
-  const groups=new Set(),past=[],future=[]
+  const groups=new Set(),bars=new Set(),past=[],future=[]
   const snap=()=>[[...on],[...links],[...groups]]
   const restore=step=>[on,links,groups].forEach((set,i)=>{set.clear();for(const x of step[i])set.add(x)})
   for(const e of f.board.edges)if(!e.every(x=>on.has(x)))fail('board edge without its node')
@@ -66,6 +66,12 @@ for(const file of process.argv.slice(2))for(const [i,line] of readFileSync(file,
         const stack=op==='undo'?past:future,step=stack.pop();if(!step)fail(at+'no change to go to');else{(op==='undo'?future:past).push(snap());restore(step)}}
       else if(op==='clear'){if(!on.size||turn.flatMap(x=>x.do).length!==1)fail(at+'something to clear, and nothing else asked');on.clear();links.clear();groups.clear()}
       else if(op==='help'){}
+      else if(op==='howmany'){if(!['node','edge','group'].includes(a))fail(at+'node, edge or group')}
+      else if(op==='explain'){if(!t)fail(at+'nothing was changed before the first message')}
+      else if(op==='at'){need(a);if(![b,c].every(n=>Number.isInteger(n)&&n>=0&&said.includes(String(n))))fail(at+'two whole numbers that are written in the message')}
+      else if(op==='bend'){need(a);need(b);const n=raw[4];if(!links.has(a+','+b))fail(at+'no arrow from '+a+' to '+b);if(!['left','right','up','down'].includes(c)||!Number.isInteger(n)||n<1||!said.includes(String(n)))fail(at+'a direction and a whole number of pixels that is written in the message')}
+      else if(op==='bar'){names(a);if(on.has(a))fail(at+'a bar is not a node: another letter');if(!Number.isInteger(b)||b<0||!said.includes(String(b)))fail(at+'a whole number that is written in the message');bars.add(a)}
+      else if(op==='clearchart'){if(!bars.size||turn.flatMap(x=>x.do).length!==1)fail(at+'a chart to clear, and nothing else asked');bars.clear()}
       else if(op==='cannot'){if(turn.flatMap(x=>x.do).length!==1)fail(at+'it stands alone in its message')}
       else if(op==='series'){
         if(typeof a!=='string'||!a||!Number.isInteger(b)||!Number.isInteger(c)||c<=b||c-b>39)fail(at+'a stem and two whole numbers, the second larger, at most 40 nodes')
@@ -81,7 +87,7 @@ for(const file of process.argv.slice(2))for(const [i,line] of readFileSync(file,
       else if(op==='label'){need(a);need(b);if(!links.has(a+','+b))fail(at+'no arrow from '+a+' to '+b+' yet');if(typeof c!=='string'||!c||!said.includes(c.length===1&&'ABCDEFGH'.includes(c)?'{'+c+'}':c))fail(at+'the label must be written in the message')}
       else fail(at+'unknown operation')
     }
-    if(steps.some(k=>!['undo','redo','list','describe','help','cannot','missing','select','discussion','answer'].includes(k))){past.push(kept);future.length=0}
+    if(steps.some(k=>!['undo','redo','list','describe','help','explain','howmany','cannot','missing','select','discussion','answer'].includes(k))){past.push(kept);future.length=0}
   }
 }
 console.log({conversations:n,problems:bad,kinds})

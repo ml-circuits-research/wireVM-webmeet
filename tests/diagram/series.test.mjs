@@ -146,3 +146,8 @@ test('names come from the words right before the word for nodes; a number of the
   assert.equal(ask('nodes',empty,['nodes'],'until','there','are','10').series,undefined)
   assert.equal(ask('CIRCLES',empty,['TWO','CIRCLES']).series.length,2)
 })
+test('a name that ends in a number and stands before the word for a node is a name, not as many nodes',()=>{
+  assert.equal(ask('Color Sorter 63',empty,['Color','Sorter','63','node']).series,undefined)
+  assert.equal(ask('Eyepiece 42',empty,['a','Eyepiece','42','box']).series,undefined)
+  assert.deepEqual(ask('4 nodes',empty,['exactly','4','nodes']).series,['L1','L2','L3','L4'])
+})

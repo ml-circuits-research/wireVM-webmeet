@@ -25,7 +25,10 @@ manifest of the batch are written by hand after a run: this program prints the c
 KINDS=FILE.json asks for other kinds: {"kind": [CALLS, "This file holds ..."]}, a file of the batch. Its calls are
 written as conv-wNNN.jsonl and round14-wNNN-KIND.prompt, by Haiku and Sonnet in turn, and call N of the run is
 kind N of the list with every kind repeated as often as it says. SERIES=x ROUND=15 write conv-xNNN.jsonl and
-round15-xNNN-KIND.prompt instead."""
+round15-xNNN-KIND.prompt instead.
+
+WRITERS="gpt-6.2-sol agy" gives the calls in turn to Codex and to agy (owner, 26 December 2026: their subscriptions may be
+used, to spare this one). They run in an empty folder and get the prompt and nothing else."""
 import csv, glob, json, os, random, re, subprocess, sys, time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -40,6 +43,7 @@ cases = root/'nlu-demo/benchmarks/webmeet/cases/context'
 work, first, count, parallel = Path(sys.argv[1]), int(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4])
 seed = int(sys.argv[5]) if len(sys.argv) > 5 else 2026
 work.mkdir(parents=True, exist_ok=True)
+empty = work/'empty'; empty.mkdir(exist_ok=True)     # where the other writers run: nothing to read there
 csv.field_size_limit(10**9)
 
 # The kinds: the paragraph that says what a file holds, from the briefs of the earlier rounds. Left out: the kinds
@@ -128,7 +132,8 @@ def call(n):
     tag = series+'%03d' % n
     if (batch/'authored'/('conv-'+tag+'.jsonl')).exists(): return tag, 'there already', 20, 0, 0
     kind = listed[(n-1) % len(listed)] if own else rnd.choices(sorted(kinds), weights=[WEIGHT[k] for k in sorted(kinds)])[0]
-    model = os.environ.get('WRITER') or ('claude-haiku-5-5', 'claude-sonnet-5-6')[n % 2] if own else writer(kind)
+    names = os.environ.get('WRITERS', '').split()     # several writers in turn, by the number of the call
+    model = names[n % len(names)] if names else os.environ.get('WRITER') or ('claude-haiku-5-5', 'claude-sonnet-5-6')[n % 2] if own else writer(kind)
     para = rnd.choice(kinds[kind])
     srcs = sorted(voices)
     lines = [rnd.choice(voices[srcs[(i+n) % len(srcs)]]) for i in range(36)]
@@ -137,7 +142,12 @@ def call(n):
     out = work/(tag+'.out')
     if not out.exists() or out.stat().st_size < 2000:
         with open(out, 'w') as o, open(work/(tag+'.err'), 'w') as e:
-            subprocess.run(['claude', '-p', prompt, '--model', model, '--tools', ''], stdin=subprocess.DEVNULL, stdout=o, stderr=e, timeout=2400)
+            if model.startswith('gpt-'):     # Codex: the prompt on its input, the last message into the file
+                subprocess.run(['codex', 'exec', '--skip-git-repo-check', '--ephemeral', '-s', 'read-only', '-m', model, '-c', 'model_reasoning_effort=low', '-o', str(out.resolve()), '-'],
+                               input=prompt, text=True, cwd=empty, stdout=e, stderr=e, timeout=2400)
+            elif model.startswith('agy'):    # agy, or agy:MODEL
+                subprocess.run(['agy', '--sandbox', '--mode', 'plan', '--print-timeout', '1500s', *(['--model', model[4:]] if model[3:] else []), '-p', prompt], cwd=empty, stdin=subprocess.DEVNULL, stdout=o, stderr=e, timeout=2400)
+            else: subprocess.run(['claude', '-p', prompt, '--model', model, '--tools', ''], stdin=subprocess.DEVNULL, stdout=o, stderr=e, timeout=2400)
     rows = []
     for l in out.read_text().splitlines():
         l = l.strip()
@@ -172,7 +182,7 @@ def call(n):
     if kept:
         (batch/'authored'/('conv-'+tag+'.jsonl')).write_text('\n'.join(kept)+'\n')
         (batch/'briefs'/('%s-%s-%s.prompt' % (turn, tag, kind))).write_text(prompt)
-    return tag, kind+' '+model[7:], len(rows), len(kept), messages
+    return tag, kind+' '+model.removeprefix('claude-'), len(rows), len(kept), messages
 
 voices = pool()
 print({k: len(v) for k, v in voices.items()}, 'kinds', {k: len(v) for k, v in kinds.items()}, flush=True)

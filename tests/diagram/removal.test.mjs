@@ -28,3 +28,9 @@ test('a verb read together with its particle is a sign: "take away", "out of"',(
   assert.equal(asksRemoval(joined('get','Kiln','out of','there')),true)
   assert.equal(asksRemoval(joined('look at','Kiln')),false)
 })
+
+test('a denial of something else than needing or staying is no sign, and a deletion may be named by its noun',()=>{
+  for(const text of ['Kiln is not blue',"I didn't mean Kiln",'nobody saw Kiln'])
+    assert.equal(asksRemoval(said(text,['not',"didn't"])),false,text)
+  assert.equal(asksRemoval(said('two deletions , Kiln and Oven')),true)
+})

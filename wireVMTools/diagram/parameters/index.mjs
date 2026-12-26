@@ -13,7 +13,7 @@ import {seriesParameters} from './series.mjs'
 import book from './book.mjs'
 import lookupBook from '../lookup-book.mjs'
 import {outOfReach,nameOutOfReach,pointsBack,leftAlone} from './negation.mjs'
-import {field,folded,occurrences,requestScope,targetScope} from './scope.mjs'
+import {field,folded,formOf,occurrences,requestScope,targetScope} from './scope.mjs'
 import {asksRemoval} from './removal.mjs'
 import {formAmong} from '../../common/words/index.mjs'
 export {requestScope}
@@ -68,7 +68,11 @@ function renamed(c,scene,op,a,context){
   const fresh=occurrences(context.parts,name).flat(),old=occurrences(context.parts,node.label).flat()
   const slots=(w,key)=>w.slots.filter(([k])=>k===key).map(([,,v])=>v)
   for(const rows of context.sentences??[])for(const w of rows){
-    if(w.type!=='syntax.clause'||book.copula.includes(folded(slots(w,'auxiliary')[0]??slots(w,'verb')[0])))continue
+    const verb=folded(slots(w,'verb')[0])
+    if(w.type!=='syntax.clause'||[verb,folded(slots(w,'auxiliary')[0])].some(v=>book.copula.includes(v)))continue
+    // "Reversal should replace Fall from power" and "Reversal becomes the new name for it" give the name, whoever is the
+    // subject: 826 taught rows that this rule refused until 26 December, 19:00.
+    if(formOf(book.replaceVerb,verb)||context.parts.some(p=>!p.literal&&p.sentence===fresh[0]?.sentence&&book.nameNoun.includes(p.key)))continue
     const subjects=slots(w,'subject'),complements=slots(w,'complement')
     // Only where the clause acts on the node itself. The name as the subject of another clause may be a naming all
     // the same, "In the end Parser won by a small margin": 54 taught rows that a wider form refused.
