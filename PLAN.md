@@ -1,6 +1,6 @@
 # Plan: desenarea în WebMeet
 
-Starea e în [status.md](status.md). Review-ul din [review.md](review.md) vine o dată la trei ore sau când îl cere proprietarul. Planul și starea se rescriu cel puțin o dată pe oră cât se lucrează. Scris pe 26 decembrie, 06:58.
+Starea e în [status.md](status.md). Review-ul din [review.md](review.md) vine o dată la trei ore sau când îl cere proprietarul. Planul și starea se rescriu cel puțin o dată pe oră cât se lucrează. Scris pe 26 decembrie, 07:39.
 
 ## Hotărârile proprietarului
 
@@ -25,17 +25,7 @@ Starea e în [status.md](status.md). Review-ul din [review.md](review.md) vine o
 
 ## Unde suntem
 
-Pe pagină e tot **3.0.174**; în noaptea asta nu s-a publicat nimic. Greșeli găsite și reparate:
-
-1. **Operații lipsă din date** (00:43). Anularea, refacerea, golirea, întoarcerea unei săgeți, copierea, grupurile și ajutorul nu apăreau în nicio conversație de antrenare. Am adăugat 5.672 de conversații.
-2. **Noduri ghicite** (01:20). Modelul nu vede desenul, îl văd uneltele. La „colorează ultimele două”, datele îl învățau totuși să arate spre un nod. Am refăcut 16.864 de conversații: acum trimite descrierea la unealta de căutare.
-3. **Lista de cuvinte cunoscute, rămasă în urmă** (03:06). Modelul primește doar cuvintele dintr-o listă, făcută pe 23 decembrie. „undo”, „redo”, „reverse”, „clear”, „erase” lipseau din ea, așa că „Undo.” și „Redo.” arătau la fel. Am refăcut lista din toate cererile de azi.
-4. **Tot desenul golit la o cerere de a șterge un nod** (review, 03:45). Regula de golire accepta orice mesaj cu „off”. Reparată la 03:49; cele 584 de mesaje de golire din date trec în continuare.
-5. **Noduri spuse prin săgeata lor** (04:10). „Cel dinainte de X”, „cine primește ceva de la X”: 1 din 20 reușite. Unealta de căutare le înțelege acum după săgeți, cu orice verb, și am scris 3.818 conversații pentru ele.
-6. **Lista mare de cuvinte strică numele** (04:24, prima trecere a antrenării în curs). Desenele cu un nume ca „search index” au scăzut de la 66% la 60%, celelalte au crescut de la 66% la 73%. Din antrenarea următoare, în nume decide iar analiza sintactică (hotărârea din 24 decembrie): modelul vede acolo doar cuvintele uneltelor, niciunul scos din mesaje.
-
-7. **„Celălalt” nu era o lipsă din date** (06:10). Un mesaj ca „fă A roz și celălalt verde” se execută în două părți, iar prima ștergea ce noduri fuseseră pomenite înainte. Căutarea din partea a doua nu găsea nimic, oricât de bine ar fi ales modelul. Reparat; la fel și căutarea după o bucată de expresie („make the” din „make the all nodes”). Pe mesajele ținute deoparte: 6 câștigate, niciunul pierdut.
-8. **Propoziții lipite în date** (05:57): în 738 de conversații lipsea spațiul dintre două propoziții. Reparate în text; intră în antrenarea următoare.
+Pe pagină e **4.0.175**, publicată la 06:57, singura publicare din noaptea asta.
 
 | procente | 3.0.174 | antrenarea dinainte (v35) | **4.0.175, pe pagină** (v36) |
 | --- | ---: | ---: | ---: |
@@ -47,33 +37,36 @@ Pe pagină e tot **3.0.174**; în noaptea asta nu s-a publicat nimic. Greșeli g
 | cereri imposibile: spune că nu poate | 0 | 38 | **48** |
 | mesaje scrise, ținute deoparte: corecte | 68 | 84 | **85** |
 
+**Reparate după publicare, încă nu pe pagină:**
+
+1. **„Șterge toate liniile” ștergea toate nodurile.** Căutarea citea doar „șterge toate”, nu expresia întreagă. Greșeala e și pe pagină, dar acolo vizitatorul e întrebat înainte de orice ștergere.
+2. **Ce era deja făcut oprea restul mesajului.** La „fă Kiln roșu și restul albastre”, dacă nodul Kiln era deja roșu, restul rămânea neatins.
+3. **„Tot restul”, „toate celelalte”** sunt înțelese ca nodurile rămase.
+4. **Regula care completează numele** nu mai strică niciun nume din cele 3.181 numărate (înainte strica 7).
+5. **„De două ori mai mare”** era citit ca două mărimi.
+
+Pe toate seturile cifrele rămân practic aceleași: seturile nu conțin aproape deloc astfel de formulări. Câștigul l-am văzut pe vreo 60 de cereri scrise anume.
+
 ## Ce urmează, în ordine
 
-1. **Publicat la 06:57: 4.0.175**, cu modelul v36, după tabelul review-ului de la 06:55: pe cele cinci seturi ascunse e egal sau mai bun la fiecare rând, iar nodurile șterse fără să se ceară scad de la 14 la 5.
-2. **Regula care completează numele** strică 7 nume alese bine de model și repară 50 (din 3.181). Se repară cele 7: un nume nu se întinde peste „la”, „din”, „către” dacă modelul nu a cerut asta, iar o literă sau un număr dintr-un nume („Store A”, „Server Two”) nu e un cuvânt în plus.
-3. **Din review-ul de la 06:55:** „else”, „many” și „number” într-o carte a uneltei; un rând în `npm run audit` care numără cuvintele din cărți neștiute de modelul publicat; golirea desenului cerută de verbul propoziției, nu de un cuvânt de oriunde; o cerere de mărire pentru un singur nod care le mărește pe toate zece (de citit cauza).
-4. **Dimineața: rezultatele, împreună cu proprietarul.**
-5. **Antrenarea următoare, cu runda 16 de date** (v37): cele 113.007 rânduri noi sunt construite (06:51) și se împachetează; antrenarea pornește singură după aceea și durează cam o oră și jumătate. Runda e scrisă (4.585 de conversații, 6.171 de mesaje) și e comandată după cauze numărate cu `starts162/counted-gaps.py`, care pune alături câte mesaje învață un fel de cerere și cât de des reușește:
-   - fiecare săgeată cerută iese greșit cam o dată din șase, deci mesajele cu mai multe se strică repede: 83% cu o săgeată, 67% cu două, 52% cu trei–patru, 2 din 12 cu cinci sau mai multe. Cele cu trei–patru au crescut de la 3.880 la 4.580; **cele cu cinci sau mai multe doar de la 872 la 906**, fiindcă scriitorii s-au oprit la minimul cerut; comanda următoare (`kinds-many.json`) cere cel puțin cinci în fiecare mesaj;
-   - operațiile rare: refacerea de la 215 la 427, mutarea începutului unei săgeți de la 371 la 719, mărimile de la 194 la 370, grupurile de la 599 la 700;
-   - o săgeată doar pomenită („acum că A duce la B, fă-l pe B verde”): de la 111 la 230, față de peste 5.000 în care e cerută;
-   - verbe necunoscute modelului: 653, din care primele 160 acum.
-   Pentru ea se refac și conversațiile pe care constructorul le sărea din cauza greșelii cu „celălalt”. Cuvântul „help” apare deja de 278 de ori cu alt înțeles: acolo nu lipsesc date, cauza rămâne de găsit.
-6. **Rundele de după**, fiecare schimbare măsurată separat:
-   - **runda 17 de date**, comandată (25 de fișiere): cel puțin cinci săgeți într-un mesaj, text dictat fără punctuație, cuvinte scrise pe o săgeată care există (20 din 30 reușite; de 2–3 ori modelul șterge săgeata în loc s-o eticheteze);
-   - **etichetele din date sunt bune.** Din 1.200 de mesaje pe care le-a învățat, modelul greșea încă 93; le-am citit pe toate, iar eticheta e discutabilă la două–trei. Lipsesc feluri de cereri, nu corectitudine;
-   - **nume tăiate în două de cititorul de sintaxă** („paint shed”, cu „paint” luat drept verb): modelul nu are spre ce să arate, fiindcă numele întreg nu îi este oferit. Unealta scrisă pe 25 decembrie (versiunea 15) îi dă înapoi 12 din 25 de astfel de nume. A rămas neintegrată; câștigul e mic, dar principiul e corect. Cere reconstruirea datelor, altfel modelul ar învăța să nu folosească numele oferite;
-   - **varianta rapidă** (`v32`): lăsată deoparte pentru că pierdea 17 noduri față de 13; de reluat pe datele noi, fiindcă viteza pe telefon contează;
-   - **ipoteză: numele sărite.** Din 327 de desene greșite ale lui v36, la 117 lipsește un nod, în total 161 de nume. 29 nu i-au fost oferite întregi (le-a tăiat cititorul), la 51 a ales altă tăietură a numelui, iar 81 le-a sărit pur și simplu, deși le avea în față. Le sare aproape la fel de des la începutul mesajului (7%), la mijloc (8%) și la sfârșit (10%), deci nu din cauza listelor lungi. Mașina virtuală știe ce nume au rămas neatinse, modelul nu: de încercat să i le arate înainte să se oprească, iar el să hotărască dacă mai are ceva de făcut;
-   - tăietorul de mesaje, neantrenat din 23 decembrie, și rândurile vechi din `old7`, refăcute cu uneltele de azi.
-7. **Cererile obișnuite**, 84% din pași după ce au stat mult la 80%, și cei 12 pași greșiți la schimbări (review): de citit ce vede modelul acolo.
-8. **O singură sursă pentru mulțimi** („restul”, „celelalte”, „ultimele două”): azi „restul” are două înțelesuri, în registrul mașinii virtuale și în căutare (review, punctul 4). Registrul știe acum și ce s-a pomenit în părțile dinainte ale mesajului (`22f30d2`). Tot acolo, „același lucru și pentru X”.
-9. **Cuvintele de gramatică scoase din unealta de desen**, prin biblioteca `soplang-nlu/lib/words`.
+1. **De discutat cu proprietarul dimineața:** publicăm reparațiile acum, ca 4.0.176, sau împreună cu modelul următor?
+2. **Modelul următor (v37)** se antrenează din 07:09, până pe la 08:40. A primit runda 16 de date: 4.585 de conversații. Se măsoară pe toate seturile și se compară cu 4.0.175; dacă e mai bun, merge la review.
+3. **Runda 17 de date**, 49 de fișiere, scrisă de la 07:41. E comandată din ce lipsește, numărat pe greșelile lui 4.0.175:
+   - redenumiri spuse fără cuvântul „rename”: 10 din cele 26 de schimbări greșite; „replace” și „shorten” nu apar deloc în date;
+   - săgeți spuse începând cu capătul lor: 6 din 26; cam 150 de mesaje din 43.954;
+   - mărimi schimbate cu o treaptă sau de câteva ori: 98 și 39 de mesaje;
+   - noduri legate cu alte verbe („chain”, „string”): 106 mesaje, iar modelul a șters nodurile în loc să le lege;
+   - „A cu B, B cu C”: 5 mesaje; un nod legat de toate celelalte; cel puțin cinci săgeți într-un mesaj; text dictat.
+4. **Antrenarea de după**, cu runda 17, lista de cuvinte refăcută și conversațiile cu „tot restul” (186) reconstruite cu uneltele reparate.
+5. **Ipoteză: numele sărite.** Din 327 de desene greșite, la 117 lipsește un nod. Jumătate din numele lipsă (81 din 161) i-au fost oferite modelului și nu le-a folosit. De încercat să i se arate ce nume au rămas neatinse înainte să se oprească; el hotărăște dacă mai are ceva de făcut.
+6. **O săgeată către mai multe noduri deodată.** „Leagă Harbour de toate celelalte” face 3 săgeți din 7, fiindcă apelul primește un singur nod. Schimbă ce i se arată modelului, deci cere o antrenare.
+7. **Din review:** golirea desenului cerută de verbul propoziției, nu de un cuvânt de oriunde; „many” și „number” într-o carte a uneltei; mărirea unui nod care le mărește pe toate zece (pe 12 cereri scrise de mine nu s-a repetat).
+8. **Mai târziu:** numele tăiate în două de cititor; varianta rapidă pentru telefon, pe datele noi; tăietorul de mesaje, neantrenat din 23 decembrie; rândurile vechi din `old7`; o singură sursă pentru mulțimi; cuvintele de gramatică scoase din unealta de desen.
 
 ## Ce vreau verificat la review
 
 1. **4.0.175, așa cum e pe pagină**: conversații întregi, nu doar mesaje separate.
-2. **Regula care completează numele**, după reparație: pe seturile ascunse, câte nume repară și câte strică?
+2. **Reparațiile de după publicare** (`6e0ddb7`), pe seturile ascunse: mai ales mulțimi de săgeți („toate săgețile în afară de…”) și „tot restul”. Strică ceva?
 3. **Schimbările pe un desen**, neclintite la 80% din pași în cinci antrenări: ce au în comun cele 32 de pași ignorați?
 
 ## Scăpări cunoscute

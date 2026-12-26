@@ -1,10 +1,10 @@
-# Status · 26 December 2026, 06:58
+# Status · 26 December 2026, 07:39
 
 Rewritten each time. Next steps, the owner's decisions and questions for the review: [PLAN.md](PLAN.md). The other session's answer: [review.md](review.md).
 
 **On the page: wireVSS 4.0.175**, since 26 December, 06:57 (nlu-demo `e4b23ad6`, tag `webmeet-4.0.175`, build `04624206fc4020df`, archive `d9aa192020ea7dd3…`, **version 18** of execution, tools of `bf980a5`, reader package `fff88f4e…` of soplang-nlu `86808dec`). It is the mean of the three passes of `runs/v36` and replaces 3.0.174. Published once, at the end of the round, as the owner asked on 25 December, 23:29, after the review of 06:55: on its five hidden sets every line is equal or better, and nodes lost unasked fall from 14 to 5. The 136 files of the build on the public page are the ones checked here.
 
-**`models/review/candidate.zip`** is the same archive. The next candidate is `v37`, in preparation.
+**`models/review/candidate.zip`** is the same archive. The next candidate is `v37`: job `gpu-2cd2504931e8`, started 07:09 from the mean of `v36` on 113,007 rows (round 16 and the repaired conversations), three passes, ends about 08:40.
 
 ## Measured, in percent
 
@@ -31,8 +31,6 @@ Rewritten each time. Next steps, the owner's decisions and questions for the rev
 - 3.0.174 and `v35` were measured before the three lookup repairs of 06:20, `v36` after them. The repairs are worth 5 or 6 messages of set 4 and took none away.
 - **The page built with it, in local Chromium** (build `04624206fc4020df`): the ten replay stories reach 143 nodes and 147 arrows, a profile in 9 of 10, nothing deleted; the longest reply 1.2 s; three conversations over all the operations, dragging by touch and mouse, questions, "all nodes except": no page error. Known: with auto-draw off and an empty board "Arrange everything as a ring." adds nodes.
 
-- **The rule that completes a name** (`parameters/label.mjs`, `whole-name.mjs`), counted on sets 1 and 4 with this archive: of 3,181 names the policy chose it repaired 50 and spoiled 7 ("Point Quarry at Orchard" drew "Quarry at Orchard"; "Store A" became "Store"). It stays; the 7 are being repaired.
-
 ## Why messages fail, by counting
 
 `starts162/counted-gaps.py` puts the taught messages of a way of asking beside its success on set 4 (`v36`, pass 1).
@@ -49,7 +47,18 @@ Rewritten each time. Next steps, the owner's decisions and questions for the rev
 - Of 296 failures of set 4, a lookup found nothing in 45; in the other 251 the policy itself chose wrongly.
 - **The labels are good.** Of 1,200 messages the model was trained on, the first pass still got 93 wrong; all 93 were read, and the label is doubtful in two or three. Of 45 failures of set 4 read by hand, text or label was doubtful in 5.
 
-**Hidden sets of the review, 03:45** (its numbers, 587 messages, in percent; A is the page, C the model that was in the slot then, `v34`): negations exact 67 for A and 74 for C; "all except X" 68 and 84; deletions asked and done 69 and 76; layout 38 and 52; lists 43 and 50; changes to a drawing, done / ignored / wrong, 79 / 17 / 4 and 77 / 17 / 6; a node that had to stay is gone after 12 and 7 of 587 messages. The slot has no such table yet.
+**What a count of the failures of 4.0.175 says is missing from the data** (07:00). Round 17 is ordered from it, `kinds-many.json`, 49 calls.
+
+| fails on | taught messages today |
+| --- | ---: |
+| a rename told without the word "rename" (10 of the 26 failing edits) | under half of 2,472; "replace" and "shorten" 0 |
+| an arrow told by its end first (6 of 26) | about 150 of 43,954 with an arrow |
+| a size changed by a step, "a bit bigger" (5 of 26) | 98 of 7,689 |
+| a size changed by a factor, "double" | 39 |
+| "chain", "string" and other verbs that join nodes | 106 |
+| "A with B, B with C" | 5 |
+
+Names passed over: 117 of 327 wrong drawings lack a node, 161 names. 29 were not offered whole by the reader, 51 were cut otherwise, 81 were offered and not used, as often at the start of a message as at its end.
 
 ## How each was made
 
@@ -64,23 +73,28 @@ All: job `starts162-whole-list`, step 0.00006, seed 731, `without=n:9c`. Set asi
 
 **What the new list of words costs.** On the first pass, where a name holds a word that the list shows for the first time ("search index", "claims desk"), whole drawings fell from 66 to 60 of 100; where no name holds a shown word they rose from 66 to 73. `v36` hides such words inside names. 280 rows of `v34/data` were left out of it: today's tools do not carry them out as recorded.
 
-## Changed in the night
+## Repaired after the publication, on main, NOT on the page (`6e0ddb7`)
 
-- **Version 16 of execution:** a lookup resolves a description on the board: "the last two", "the green one". Before it, 16,864 of 51,633 conversations taught the policy to point at a node it is not shown.
-- **Version 17:** the list of words the policy is shown, made again (2,111 words). The list of 23 December lacked "undo", "redo", "reverse", "clear": "Undo." and "Redo." were one input.
-- **Version 18, its first model is being fitted** (`697d3e1`, `770405e`): the list is made with the rows of a fit and travels in the archive; a fit does not start on a list that is not that of today. Outside the names, 3,453 words. Inside a nominal, where the names stand, only the 1,019 words of the tools and none taken from the requests: the reading decides (owner, 24 and 26 December). Of the nominals that open with "a", "the", "my" or a count, 96 of 100 are no name, and the policy sees those words. A first trial of this rule on 24 December, on far less data, lost 18 of 261 drawings.
-- **Nodes told by their arrow** (`30bd8f0`): "the one before X", "whoever X passes things to" are resolved from the arrows on the board, whatever the verb. Of the development requests that need it 1 of 20 succeeded, so round 15 was written for it.
-- **Clearing rule** (`077a9cf`, fault 1 of the review): "off", "over", "fresh" and "replace" no longer allow the drawing to be cleared. All 584 taught clearing messages hold another word of clearing.
-- **`check-batch.py`** reads every case set (`cc4be08`). It found one sentence of `othertools/outside` (u009) in the training data since an earlier day; it is out of every fit from `v36` on.
-- **Found on a page built with version 18, and repaired** (`20cc381`, `3b6ab47`): "Make nodes Alder, Birch, Cedar and Damson." named the first node "nodes Alder"; "Make Office wider." was refused for want of a number and now widens by a quarter; "Undo." with nothing to undo answers "There is nothing to undo.". The measures of the slot are the same before and after.
+| | what went wrong | commit |
+| --- | --- | --- |
+| 1 | **"Delete all the lines." deleted all the nodes.** The lookup read the hint "delete all" and not the phrase. The page has this fault; it asks the visitor before it deletes | `1d09b8d`, `b32ff4c` |
+| 2 | What is so already stopped the rest: "Colour Kiln red and everything else blue." did nothing where Kiln was red | `6e0ddb7` |
+| 3 | "Everything else", "all the others" were not understood as what is left | `3b1387e` |
+| 4 | The rule that completes a name spoiled 7 names of 3,181 and repaired 50; now 5 better, 0 worse, the rest left to the policy | `8407539` |
+| 5 | "Twice as large" was read as two measures | `ba75337` |
 
-- **Three lookup repairs, 06:20** (`22f30d2`, `8ce8068`, `a658665`): a later part of a message knows the nodes its earlier parts spoke of, "Colour Audit pink, and the other one teal."; a lookup that finds nothing reads the phrase to its end, "make the" of "make the all nodes like a database"; "the other two" are two. Both attempts stay in the record.
+Measured with the archive of the page and the repaired tools, all sets: whole drawings 724 of 1,049 (722 before), changes 273 of 300 (274), negations 65 of 89 (63), nodes lost 8 (8), set 2 227 of 325 (227), set 4 1,631 of 1,918 (1,631) with 28 that destroy a node (28). The sets hardly contain these wordings, so they show that nothing broke, not what was gained; the gain was seen on about 60 requests written for the purpose. The one change lost: "Set Car Lift to a rectangle, with no rounded corners." All tests pass, the audit too. `npm run audit` now also says which words of the tools the proposed policy is not shown: 1 of 1,020, "else".
+
+Changed in the night, versions 16 to 18 of execution: see `git log` and the release notes of 4.0.175 in nlu-demo.
 
 ## Known wrong
 
-- Unasked deletions: 13 nodes on the hidden sets with C, 14 with A; 7 of the 13 came from the clearing fault. The page asks the visitor before every deletion.
-- Wrong steps on changes to a drawing: 12 with C, 8 with A. Not read yet.
-- "The same again for X": 0 of 20; it needs an operation that does not exist.
+- **Fault 1 above, on the page**, behind the question to the visitor.
+- "Chain Harbour, Mill and Archive." deleted the three nodes: the policy does not know the verb. Round 17.
+- "Connect Harbour to all the others." draws 3 of 7 arrows: no arrow call takes a row of nodes.
+- Not possible today: "the same colour as Kiln", "reverse all the arrows", "the same again for X".
+- One hidden case of the review resizes 10 nodes for one; 12 requests of the same kind written here were right. Cause not found.
+- 186 taught conversations with "everything else" or "all the others", and those with sets of arrows, were built with the old lookup. To be built again for the fit after `v37`.
 - `conv-n` and `conv-9c`, deletions said softly, stay out of every fit. The rows of `old7` were not built again.
 
 ## Data and tools
