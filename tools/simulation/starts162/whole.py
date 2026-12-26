@@ -47,7 +47,7 @@ if execution >= 18:
         own = next(folder for folder in folders if int((folder/'execution.txt').read_text()) == execution)/'shown-words.json'
         subprocess.run(['node', str(Path(__file__).with_name('shown-words.mjs')), '--check', str(own)], check=True)
 torch.set_num_threads(2)
-parent = runs/'repair112/wireVSS-mass38-repair112-731-joint.zip'
+parent = here.parents[2]/'models/wireVSS/weights/starting/wireVSS-mass38-repair112-731-joint.zip'
 info, state = f.unpack(parent)
 relation, agreement = base.relations(info, state, packs, packs)
 info, state = relation.info, relation.state

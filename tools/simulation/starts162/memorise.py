@@ -25,7 +25,7 @@ if os.environ.get('SMOKE'): most, every = 40, 20
 packs = sorted(str(p.relative_to(runs)) for p in folder.glob('pack-*') if p.is_dir())
 assert not out.exists() and packs
 torch.set_num_threads(2)
-parent = runs/'repair112/wireVSS-mass38-repair112-731-joint.zip'
+parent = here.parents[2]/'models/wireVSS/weights/starting/wireVSS-mass38-repair112-731-joint.zip'
 info, state = f.unpack(parent)
 relation, agreement = base.relations(info, state, packs, packs)
 info, state = relation.info, relation.state

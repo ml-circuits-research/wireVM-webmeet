@@ -46,7 +46,7 @@ def link(folder):
 def relations(info, state, sources, extra):
     from match110.adapter import Training, metadata
     from match110.links import VERSION
-    known = json.loads((runs/'match110/repair112/registry.json').read_bytes())
+    known = json.loads((here.parents[2]/'models/wireVSS/weights/starting/links-registry.json').read_bytes())
     assert known['version'] == VERSION and known['complete']
     files = {k: runs/'match110/repair112'/v['file'] for k, v in known['packs'].items()}
     files.update({name: runs/name/'links.npz' for name in extra})
@@ -86,7 +86,7 @@ def fit(dest, extra):
     f = mass.f
     assert not dest.exists()
     torch.manual_seed(seed); torch.set_num_threads(2)
-    parent = runs/'repair112/wireVSS-mass38-repair112-731-joint.zip'
+    parent = here.parents[2]/'models/wireVSS/weights/starting/wireVSS-mass38-repair112-731-joint.zip'
     meta = f.read(parent.with_suffix('.json'))
     assert f.digest(parent) == meta['sha256']
     info, state = f.unpack(parent)
