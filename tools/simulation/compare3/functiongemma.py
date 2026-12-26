@@ -7,7 +7,7 @@
 # PASSES, BATCH, RATE         SECONDS_ONLY=n takes ordinary steps for n seconds and says how long a whole pass takes
 # LOSS is taken on what the model writes: its calls and the end of its turn; never on the request or on tool answers.
 #
-# The declarations are the same 4,600 tokens in every row. They are read once in a step, with their gradient, and every
+# The declarations are the same 620 tokens in every row (4,600 in the long form of the first trials). They are read once in a step, with their gradient, and every
 # row of the step continues from there: the same numbers as with the declarations in front of each row.
 import gzip,json,math,os,random,sys,time
 from pathlib import Path
@@ -43,7 +43,8 @@ def load(method,device):
     return model
 
 def prefix(tok,tools):
-    text=tok.apply_chat_template([{'role':'developer','content':OPENING}],tools=json.load(open(tools))['tools'],tokenize=False)
+    told=json.load(open(tools));short=told.get('signatures')   # a line for each tool; the first files have only the long form
+    text=tok.apply_chat_template([{'role':'developer','content':'\n'.join([OPENING,*short]) if short else OPENING}],tools=None if short else told['tools'],tokenize=False)
     return text,tok(text,add_special_tokens=False).input_ids
 
 def read(tok,files,limit=0):

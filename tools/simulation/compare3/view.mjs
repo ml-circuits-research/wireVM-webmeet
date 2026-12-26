@@ -16,6 +16,9 @@ import {declare,fixed,nameOf,clean,faceOf,situation} from '../../../models/apiLL
 export {fixed,nameOf,menuOf,faceOf,spanOf,wiresOf,fromText} from '../../../models/apiLLM/tool-text.mjs'
 
 // The declarations, as the tools of the chat template of the model.
+// The same tools and arguments, a line each and without a description: 602 tokens for 4,601. A fitted model knows what
+// they mean, and in a browser, on one thread, the long form takes 53 seconds to read before the first answer, this 9.
+export const signatures=config=>declarations(config).map(({function:f})=>f.name+'('+Object.keys(f.parameters?.properties??{}).join(',')+')')
 export function declarations(config){
   return declare(config).map(({name,description,slots})=>({type:'function',function:{name,description,parameters:{type:'OBJECT',
     properties:Object.fromEntries(slots.map(s=>[s.name,{type:'STRING',description:s.takes}])),required:slots.map(s=>s.name)}}}))

@@ -8,7 +8,7 @@ A comparison asked for by the owner on 26 December 2026: wireVSS (the page), too
 | --- | --- | --- |
 | Request | its syntactic reading; the words of names are placeholders | the text as typed |
 | Drawing | hidden; learned links say which words of the request are the name of something on it | names and ids of its nodes |
-| Tools | 75 outputs, one for each tool and one to stop | 74 declarations, 4,601 tokens, in the format of FunctionGemma |
+| Tools | 75 outputs, one for each tool and one to stop | the same 74, a line each with the names of the arguments, 602 tokens; the long form, 4,601 tokens, takes 53 seconds to read in a browser |
 | Own calls so far | the call and its result | the call and its result: ids, status, reason of a refusal |
 | Interview | the open question | the open question and the last score noted |
 | Earlier messages | none | none |
