@@ -5,6 +5,9 @@ import {join} from 'node:path'
 import {dataset,openModel} from '../../models/common/release.mjs'
 import {prepare} from '../../tools/interview/sequence.mjs'
 import {sentences} from '../../models/common/training/translate.mjs'
+import {interviewPolicy} from '../../wireVMTools/profiling/sequence.mjs'
+import {policyConfig} from '../../models/profiling/interview/policy-config.mjs'
+import {start,initial} from '../../wireVMTools/diagram/scene.mjs'
 import {wireTarget} from '../../wireVMTools/common/policy-contract.mjs'
 import {request} from '../../wireVMTools/common/inference.mjs'
 import {get,serialize} from '../../wireVMTools/common/wires.mjs'
@@ -56,4 +59,17 @@ test('A source from the previous reply cannot support a new statement',async t=>
   const observation=turns[0].steps.find(s=>s.call.type==='tool.profile-observe')
   await assert.rejects(async()=>next.step(observation.call))
   assert.equal(session.interview.toSOP(),before)
+})
+test('Scores that the tool adds on its own fill the profile and are not shown to the policy',async t=>{
+  const {runtime}=await openModel('wireVSS',{weights:false})
+  t.after(()=>runtime.lib.close())
+  const [a,b,c]=policyConfig.bank.map(q=>q.id)
+  const active=await interviewPolicy(runtime,{...policyConfig,links:{links:{[a]:[[b,.9],[c,-.8]]}}},{positions:4096})
+  const {turns}=await example('profile-v1'),syntax=sentences(turns[0].syntax)
+  const tx=request(active,start(initial([])),syntax)
+  await tx.step({type:'tool.profile-infer',args:{axis:'axis.'+a,score:'score.5'}})
+  const {session}=tx.finish()
+  assert.deepEqual(session.interviewView.observations.map(o=>[o.axis,o.score]),[[a,5],[b,4],[c,2]])
+  const next=request(active,session,syntax)
+  assert.deepEqual(next.markers.filter(w=>w.type==='profile.observation').map(w=>get(w,'axis')),['axis.'+a])
 })

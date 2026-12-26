@@ -4,6 +4,8 @@ import {wire,get,ref,atom,str} from '../common/wires.mjs'
 import {parse} from '../common/parser.mjs'
 const check=(ok,why)=>{if(!ok)throw Error(why)}
 const types=s=>parse(s).filter(w=>w.type==='core.type').map(w=>w.attrs.of[0])
+// A score that the profile tool adds on its own, beside those the policy chose, is told by its id.
+export const derived=w=>w.id.startsWith('profile.derived.')
 export function interviewTools({base,ops,state,constants,bank},available=bank){
   const operations=types(ops)
   const schema=compileState([base,state,ops],{state:types(state),calls:operations})
@@ -55,7 +57,7 @@ export function interviewTools({base,ops,state,constants,bank},available=bank){
     const put=w=>{added.push(w);memory.set(w.id,w);return w.id}
     const id=k=>'profile.'+k+'.'+turn+'.'+added.length
     const at=atom('turn',turn)
-    function step({type,args}){
+    function step({type,args,byTool}){
       const start=added.length
       check(operations.includes(type),'Unknown interview operation')
       const call=wire(id('call'),type,...Object.entries(args).map(([k,v])=>ref(k,v)))
@@ -67,7 +69,7 @@ export function interviewTools({base,ops,state,constants,bank},available=bank){
         check(!used.has(axis)&&!world.select('profile.observation',{turn:String(turn),axis}).length,'Repeated score for this turn')
         used.add(axis)
         if(source&&!world.select('profile.source').some(w=>w.id===source)&&!added.includes(span))put(span)
-        put(wire(id('observation'),'profile.observation',at,ref('axis',axis),ref('score',score),...source?[ref('source',source)]:[],
+        put(wire(id(byTool?'derived':'observation'),'profile.observation',at,ref('axis',axis),ref('score',score),...source?[ref('source',source)]:[],
           atom('basis',type==='tool.profile-observe'?'stated':'inferred'),...answer?[ref('answer',answer)]:[]))
       }else if(type==='tool.profile-retract'){
         check(![...world,...added].some(w=>w.type==='profile.retraction'&&get(w,'observation')===args.observation),'Already retracted')

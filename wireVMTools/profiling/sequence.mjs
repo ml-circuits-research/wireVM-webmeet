@@ -5,7 +5,7 @@ import {extensions,extensionProfile,extensionHost} from '../diagram/extension-me
 import {endpointProfile,endpointMenu,endpointDigest} from '../diagram/endpoint-menu.mjs'
 import {targetProfile,targetMenu,targetDigest} from '../diagram/target-menu.mjs'
 import {selectionProfile,selectionMenu,selectionDigest} from '../diagram/selection-menu.mjs'
-import {interviewTools} from './interview.mjs'
+import {derived,interviewTools} from './interview.mjs'
 import {answerScores} from './scores.mjs'
 import {compileMenu,argumentWidth} from '../common/policy-contract.mjs'
 import {compileState,validateWire} from '../common/sop-world-instance.mjs'
@@ -127,7 +127,10 @@ export async function interviewPolicy(runtime,settings,{available=settings.bank,
     // question closed again, or asked again, what the earlier part made (interview.mjs).
     const since=state.messageIndex===undefined?index:state.messageIndex/2+1
     const later=w=>since<index&&+get(w,'turn')>=since
-    const current=[...world].filter(w=>!catalog.has(w.id)&&!later(w))
+    // The scores that the tool added on its own are in the profile and are not shown: no fit has seen them. Until
+    // 26 December they were, from the next message on: after four messages of a story the policy had 18 scores before
+    // it, 5 of them its own, and answered "Arrange everything as a sunflower." with one more.
+    const current=[...world].filter(w=>!catalog.has(w.id)&&!later(w)&&!derived(w))
     const syntax=base.inputs.filter(w=>w.type.startsWith('syntax.'))
     const sources=syntax.map(w=>wire('source.'+index+'.'+w.id,'profile.source',atom('turn',index),str('wire',w.id)))
     const live=sources.map(w=>wire(w.id,'profile.live-source',...w.slots,ref('syntax',get(w,'wire'))))
@@ -211,7 +214,7 @@ export async function interviewPolicy(runtime,settings,{available=settings.bank,
       // dimensions. Up to two that the words of the answer support, by the terms of the release. And for each
       // dimension the policy scored off the middle, up to two that go with it in the profiles of the training
       // visitors, more weakly and on the side the correlation gives. They are added when the policy has stopped,
-      // so it never sees them; they are the tool's scores, not the policy's.
+      // and it is not shown them later either; they are the tool's scores, not the policy's.
       const own=published.filter(w=>w.type==='profile.observation'&&get(w,'basis')==='inferred')
       // An answer that the policy took as given without scoring it, a sentence of a story about the teller, moves
       // the dimensions that its words support all the same (owner, 24 December, 20:40: the profile was not
@@ -222,7 +225,7 @@ export async function interviewPolicy(runtime,settings,{available=settings.bank,
         const more=(axis,score)=>{
           if(used.has('axis.'+axis)||!bank.has(axis))return false
           used.add('axis.'+axis)
-          tx.step({type:'tool.profile-infer',args:{axis:'axis.'+axis,score:'score.'+score}})
+          tx.step({type:'tool.profile-infer',args:{axis:'axis.'+axis,score:'score.'+score},byTool:true})
           return true
         }
         if(settings.terms){
