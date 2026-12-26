@@ -49,7 +49,7 @@ A: the model on the page. B: the evening's fit, all data up to 25 December. C: B
 | C | `v33` | B | the same and round 14 (`v33`): 705,298 rows | mean of 3 |
 | D | `v34` | C | the same, 16,864 conversations built again under version 16 (`v34/data`, 195,101 rows) | 1 of 3 |
 | running | `v35` | `v34` pass 2 | the same rows, all but `old7` packed again under version 17 | 3, due about 05:00 |
-| after it | `v36` | mean of `v35` | the same and round 15, packed under version 18 with the smaller list for names | 3, about 05:10 to 06:25 |
+| after it | `v36` | mean of `v35` | the same and round 15, packed under version 18, names decided by the reading | 3, about 05:10 to 06:25 |
 
 All: job `starts162-whole-list`, step 0.00006, seed 731, `without=n:9c`. Set aside: `v32`, the fast variant (17 nodes lost for 13), and weights between B and C (the drawings stay, the new operations are lost).
 
@@ -59,7 +59,7 @@ All: job `starts162-whole-list`, step 0.00006, seed 731, `without=n:9c`. Set asi
 
 - **Version 16 of execution:** a lookup resolves a description on the board: "the last two", "the green one". Before it, 16,864 of 51,633 conversations taught the policy to point at a node it is not shown.
 - **Version 17:** the list of words the policy is shown, made again (2,111 words). The list of 23 December lacked "undo", "redo", "reverse", "clear": "Undo." and "Redo." were one input.
-- **Version 18, no model yet** (`697d3e1`, `d76c619`): the list is made with the rows of a fit and travels in the archive; a fit does not start on a list that is not that of today. Two lists by one rule: 3,452 words met in ten requests, and of them 1,732 met in a hundred, the only ones shown inside a nominal, where the names stand. Of the training names 30 of 100 then hold a shown word, against 56.
+- **Version 18, no model yet** (`697d3e1`, `770405e`): the list is made with the rows of a fit and travels in the archive; a fit does not start on a list that is not that of today. Outside the names, 3,453 words. Inside a nominal, where the names stand, only the 1,019 words of the tools and none taken from the requests: the reading decides (owner, 24 and 26 December). Of the nominals that open with "a", "the", "my" or a count, 96 of 100 are no name, and the policy sees those words. A first trial of this rule on 24 December, on far less data, lost 18 of 261 drawings.
 - **Nodes told by their arrow** (`30bd8f0`): "the one before X", "whoever X passes things to" are resolved from the arrows on the board, whatever the verb. Of the development requests that need it 1 of 20 succeeded, so round 15 was written for it.
 - **Clearing rule** (`077a9cf`, fault 1 of the review): "off", "over", "fresh" and "replace" no longer allow the drawing to be cleared. All 584 taught clearing messages hold another word of clearing.
 - **`check-batch.py`** reads every case set (`cc4be08`). It found one sentence of `othertools/outside` (u009) in the training data since an earlier day; it is out of every fit from `v36` on.

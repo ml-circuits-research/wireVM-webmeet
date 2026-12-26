@@ -31,7 +31,7 @@ Pe pagină e tot **3.0.174**; în noaptea asta nu s-a publicat nimic. Greșeli g
 3. **Lista de cuvinte cunoscute, rămasă în urmă** (03:06). Modelul primește doar cuvintele dintr-o listă, făcută pe 23 decembrie. „undo”, „redo”, „reverse”, „clear”, „erase” lipseau din ea, așa că „Undo.” și „Redo.” arătau la fel. Am refăcut lista din toate cererile de azi.
 4. **Tot desenul golit la o cerere de a șterge un nod** (review, 03:45). Regula de golire accepta orice mesaj cu „off”. Reparată la 03:49; cele 584 de mesaje de golire din date trec în continuare.
 5. **Noduri spuse prin săgeata lor** (04:10). „Cel dinainte de X”, „cine primește ceva de la X”: 1 din 20 reușite. Unealta de căutare le înțelege acum după săgeți, cu orice verb, și am scris 3.818 conversații pentru ele.
-6. **Lista mare de cuvinte strică numele** (04:24, prima trecere a antrenării în curs). Desenele cu un nume ca „search index” au scăzut de la 66% la 60%, celelalte au crescut de la 66% la 73%. În nume, modelul vede acum doar cuvintele foarte dese; în restul propoziției, lista întreagă. Intră în antrenarea următoare.
+6. **Lista mare de cuvinte strică numele** (04:24, prima trecere a antrenării în curs). Desenele cu un nume ca „search index” au scăzut de la 66% la 60%, celelalte au crescut de la 66% la 73%. Din antrenarea următoare, în nume decide iar analiza sintactică (hotărârea din 24 decembrie): modelul vede acolo doar cuvintele uneltelor, niciunul scos din mesaje.
 
 | procente | pe pagină | seara de 25 | + operații lipsă | + descrieri corectate |
 | --- | ---: | ---: | ---: | ---: |
@@ -50,19 +50,20 @@ Câștigul e la operațiile lipsă și la mesajele noi. Pe cererile obișnuite, 
 2. **Antrenarea următoare** (v36) pornește imediat după ea, cu runda nouă de date și cu lista separată pentru nume; gata pe la 06:25, măsurată pe la 06:45.
 3. **Publicarea, o singură dată, înainte de ora 8**, cu cel mai bun dintre ele, după tabelul review-ului pe seturile ascunse, dacă e mai bun și nu șterge mai mult decât cel de pe pagină. Fereastra de acord la ștergere rămâne.
 4. **Dimineața: rezultatele, împreună cu proprietarul.**
-5. **Rundele de după**, fiecare schimbare măsurată separat:
+5. **Runda 16 de date, cerută de cuvintele necunoscute** (ideea proprietarului, 04:36). Un cuvânt rar arată ce lipsește din date: cu toate cuvintele cunoscute, 83% din mesajele noi ies exact, cu un verb necunoscut 71%. `starts162/lacking-words.py` compară verbele din 163.651 de mesaje de desen și din textele generale cu lista modelului: lipsesc 653, printre primele „align”, „plot”, „display”, „rotate”, „distribute”. Primele 400 sunt în `kinds-verbs.json`, câte 10 pentru fiecare din 40 de apeluri. Se scriu după publicare, ca să nu se termine abonamentul înaintea ei. Pasul se repetă la fiecare rundă. În 118 din 213 mesaje cuvântul necunoscut era o bucată de nume citită greșit de cititorul de sintaxă: lista arată și greșelile lui.
+6. **Rundele de după**, fiecare schimbare măsurată separat:
    - **nume tăiate în două de cititorul de sintaxă** („paint shed”, cu „paint” luat drept verb): modelul nu are spre ce să arate, fiindcă numele întreg nu îi este oferit. Unealta scrisă pe 25 decembrie (versiunea 15) îi dă înapoi 12 din 25 de astfel de nume. A rămas neintegrată; câștigul e mic, dar principiul e corect. Cere reconstruirea datelor, altfel modelul ar învăța să nu folosească numele oferite;
    - **varianta rapidă** (`v32`): lăsată deoparte pentru că pierdea 17 noduri față de 13; de reluat pe datele noi, fiindcă viteza pe telefon contează;
    - **ipoteză:** în 146 din 343 de desene greșite lipsește un nod, pentru că modelul sare un nume. Mașina virtuală știe ce nume au rămas neatinse: i le arată modelului înainte să se oprească, iar el hotărăște dacă mai are ceva de făcut;
    - tăietorul de mesaje, neantrenat din 23 decembrie, și rândurile vechi din `old7`, refăcute cu uneltele de azi.
-6. **Cererile obișnuite, blocate la 80%**, și cei 12 pași greșiți la schimbări (review): de citit ce vede modelul acolo.
-7. **O singură sursă pentru mulțimi** („restul”, „celelalte”, „ultimele două”): azi „restul” are două înțelesuri, în registrul mașinii virtuale și în căutare (review, punctul 4). Tot acolo, „același lucru și pentru X”.
-8. **Cuvintele de gramatică scoase din unealta de desen**, prin biblioteca `soplang-nlu/lib/words`.
+7. **Cererile obișnuite, blocate la 80%**, și cei 12 pași greșiți la schimbări (review): de citit ce vede modelul acolo.
+8. **O singură sursă pentru mulțimi** („restul”, „celelalte”, „ultimele două”): azi „restul” are două înțelesuri, în registrul mașinii virtuale și în căutare (review, punctul 4). Tot acolo, „același lucru și pentru X”.
+9. **Cuvintele de gramatică scoase din unealta de desen**, prin biblioteca `soplang-nlu/lib/words`.
 
 ## Ce vreau verificat la review
 
 1. **Pe la 05:45, modelul nou din `models/review/candidate.zip`** (versiunea 17) pe aceleași cinci seturi ascunse, față de 3.0.174. Tabelul acesta e condiția publicării.
-2. **Cele două liste de cuvinte** (`d76c619`): lista întreagă în propoziție, doar cuvintele foarte dese în nume. Pragurile (10 și 100 de cereri) sunt alese pe numele din antrenare. E o regulă destul de generală?
+2. **Cuvintele arătate în nume** (`770405e`): doar cele ale uneltelor; restul e ascuns de citirea sintactică. Ce se pierde față de o listă scoasă din mesaje?
 3. **Regula de golire reparată** (`077a9cf`): mai golește vreun mesaj ascuns desenul fără să fie cerut?
 4. **Căutarea după săgeată** (`30bd8f0`): alege vreodată alt nod decât cel spus?
 
