@@ -172,7 +172,14 @@ def right(model, chosen, wrong_rows=None):
     return [good, len(chosen)]
 
 torch.manual_seed(seed); rng = np.random.default_rng(seed)
-model = f.MODELS[mode]({**menu, 'context': info['context'] if mode == 'wireVSS' else 'sum'}, info['roles'])
+form = os.environ.get('FORM', '').split(':') if os.environ.get('FORM') else None
+# toolVSS is the name of the small fast policy, whatever its reading (owner, 26 December, 22:55): the sum, or a transformer of
+# few layers, which MODEL=toolVSS FORM=blocks:N:P makes and START continues.
+start_state = f.unpack(Path(os.environ['START']).resolve())[1] if os.environ.get('START') else {}
+layers = len([k for k in start_state if k.endswith('.attn.weight')]) if not form else int(form[1]) if form[0] == 'blocks' else 0
+reading = 'wireVSS' if layers else mode; context = info['context'] if mode == 'wireVSS' else 'copied' if layers else 'sum'
+model = f.MODELS[reading]({**menu, 'context': context}, info['roles'])
+if layers and mode == 'toolVSS': model.blocks = model.blocks[:layers]
 model.enable_argument_context(prefix=True)
 if mode == 'wireVSS' and (os.environ.get('FORM') or not os.environ.get('START')): model.load_state_dict(widen(bare(state)), strict=True)
 elif not os.environ.get('FORM'): assert os.environ.get('START'), 'The starting model is a wireVSS: name the weights to start from'
@@ -181,19 +188,18 @@ elif not os.environ.get('FORM'): assert os.environ.get('START'), 'The starting m
 # from START whichever policy that is of:
 #   sum:M:A:B       toolVSS with a sum of M numbers, a layer of A before it and one of B after it; today 192:384:384
 #   blocks:N:P      wireVSS with N blocks of attention, today 5, and a table of P positions
-# Nothing is written but the counts: the archives of these sizes are not for the page.
-form = os.environ.get('FORM', '').split(':') if os.environ.get('FORM') else None
+# Only the toolVSS of few layers is written, for the page; of the other sizes nothing but the counts.
 if form:
     from torch import nn
     W, (kind, *size) = 192, form; size = [int(x) for x in size]; torch.manual_seed(seed)
-    assert kind == ('sum' if mode == 'toolVSS' else 'blocks')
+    assert mode == 'toolVSS' or kind == 'blocks'; assert not (mode == 'toolVSS' and kind == 'blocks') or size[1] == menu['positions']
     if kind == 'sum':
         M, A, B = size
         model.project = nn.Sequential(nn.Linear(W, A), nn.GELU(), nn.Linear(A, M))
         model.read = nn.Sequential(nn.LayerNorm(M+W), nn.Linear(M+W, B), nn.GELU(), nn.Linear(B, W), nn.LayerNorm(W))
     else:
         # Made new as well: the state loaded above is that of the released wireVSS.
-        fresh = f.MODELS[mode]({**menu, 'context': info['context']}, info['roles'])
+        fresh = f.MODELS['wireVSS']({**menu, 'context': 'copied'}, info['roles'])
         model.blocks, model.read = fresh.blocks[:size[0]], fresh.read
         model.pos = nn.Embedding(size[1], W); nn.init.normal_(model.pos.weight, std=.02)
 def seated(head, weights):
@@ -285,13 +291,13 @@ for k in range(1, passes+1):
     report(k); learned(); print(dict(halved=halved, peakGiB=round(torch.cuda.max_memory_allocated()/2**30, 1)), flush=True)
     if smoke:
         found = []; print('trained rows still wrong, of 200:', 200-right(model, pick(train, 200, 165), found)[0], found[:1], flush=True); break
-    if form: continue
+    if form and not (mode == 'toolVSS' and layers): continue
     dest = out.with_name(f'{out.name}-pass{k}.zip')
     # menu: the menu the archive was fitted with, which is wider than the parent's when tools were appended.
     params = {**info['simulation'], **({'shown': shown} if shown else {}), 'menu': menu['dataset'], 'execution': execution, 'source': f.digest(parent), 'corpus': 'mass38-repair112', 'seed': seed, 'lr': rate,
               'steps': n, 'continues': Path(os.environ['START']).name if os.environ.get('START') else None, 'agreement': agreement, 'starts162': dict(trial=dest.stem, folders=[str(p.relative_to(runs)) for p in folders], passes=k, leftOut=left_seen)}
     f.pack_weights(dest, {key: v.cpu() for key, v in model.state_dict().items()},
-        dict(mode=mode, dataset=menu['dataset'], variant='twice', roles=info['roles'], context=info['context'] if mode == 'wireVSS' else 'sum', simulation=params, argumentContext='prefix', **({'marks': marks} if marks else {})))
+        dict(mode=mode, dataset=menu['dataset'], variant='twice', roles=info['roles'], context=context, simulation=params, argumentContext='prefix', **({'marks': marks} if marks else {})))
     dest.with_suffix('.json').write_text(json.dumps(dict(name=dest.stem, mode=mode, params=params, sha256=f.digest(dest)))+'\n')
     print('written', dest.name, flush=True)
 # Trained rows the policy still gets wrong. They are read by hand: either the policy fails, or the taught steps are wrong.

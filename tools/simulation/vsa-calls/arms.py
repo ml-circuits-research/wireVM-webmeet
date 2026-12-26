@@ -8,6 +8,8 @@ MIDDLE  sum     the wires added up, nothing tells one from another: toolVSS unti
         graph   four rounds in which each wire hears only from the wires it is linked with, then the eight questions; the work grows with
                 the number of links
         blocks  five layers of attention: wireVSS; blocks1 and blocks2 keep one and two of them
+        With _sorted after it the wires are read in the order of their dependencies: a wire after every wire it names with $, and wires that
+        do not depend on each other as they were written. With _s7 or another number, another order of the rows and another beginning
 WAY     pick    a tool out of 74 or STOP, and a pointer to a wire for each argument: the policies of today
         vector  one VSA vector for the whole call, TOOL*tool + the sum of slot*argument, cleaned by likeness under the schema of the tool
         placed  as vector, and the code of a wire also holds its place in the sequence, so two equal wires differ
@@ -22,16 +24,16 @@ PASSES 0 is a trial of thirty steps. No arm has a table of words beside the vect
                 this tries is the way the code gets into the call, not names never seen"""
 from collections import defaultdict
 from pathlib import Path
-import base64, hashlib, importlib.util, json, os, subprocess, sys, time
+import base64, hashlib, heapq, importlib.util, json, os, subprocess, sys, time
 import numpy as np, torch
 from torch import nn
 here = Path(__file__).resolve().parent; sys.path.insert(0, str(here.parent))
 def module(name, path):
     spec = importlib.util.spec_from_file_location(name, path); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m); return m
 base = module('starts', here.parent/'starts162/fit.py'); f = module('mass', here.parent/'mass38/train.py').f; runs = base.runs
-middle, way, out, passes = sys.argv[1], sys.argv[2], Path(sys.argv[3]), int(sys.argv[4]); folders = [Path(p).resolve() for p in sys.argv[5:]]
+(middle, *tags), way, out, passes = sys.argv[1].split('_'), sys.argv[2], Path(sys.argv[3]), int(sys.argv[4]); folders = [Path(p).resolve() for p in sys.argv[5:]]
 assert middle in ('sum', 'bound', 'wide', 'asked', 'graph', 'blocks', 'blocks1', 'blocks2') and not (middle == 'wide' and way == 'pick') and way in ('pick', 'vector', 'placed', 'linked', 'copied', 'sharp'); mode = 'wireVSS' if middle.startswith('blocks') else 'toolVSS'; smoke = passes == 0; passes = max(passes, 1)
-torch.set_num_threads(2); seed = 731; rate = float(os.environ.get('RATE') or f.MODELS[mode].learning_rate)
+torch.set_num_threads(2); seed = next((int(x[1:]) for x in tags if x[1:].isdigit()), 731); ordered = 'sorted' in tags; assert not ordered or middle.startswith('blocks'); rate = float(os.environ.get('RATE') or f.MODELS[mode].learning_rate)
 packs = sorted(str(p.relative_to(runs)) for folder in folders for p in folder.glob('pack-*') if p.is_dir())
 lists = {(folder/'shown-words.json').read_bytes() for folder in folders}; assert len(lists) == 1
 info, state = f.unpack(here.parents[2]/'models/wireVSS/weights/starting/wireVSS-mass38-repair112-731-joint.zip'); own = [r for r in info['roles'] if r < 2**32]
@@ -146,12 +148,41 @@ model = (Graph if middle == 'graph' else Asked if middle == 'asked' else Bound i
 if middle in ('blocks1', 'blocks2'): model.blocks = model.blocks[:int(middle[-1])]
 if way != 'pick': model.calls = Calls(len(info['roles']))
 model = model.cuda(); S = menu['constants']
+if ordered:
+    plainly = model.represent
+    def represent(w):
+        # The wires after the decision wait at the end, so that the decision reads all that stood before it and nothing else.
+        n, L, _ = w.shape; at = torch.arange(L, device=w.device)[None]; now = model.now[:, None]; o = model.order
+        rank = torch.where(o < now, at, L+at); rank = torch.where(o == now, torch.full_like(rank, L), rank); rank = torch.where(o > now, 2*L+o, rank)
+        o = o.gather(1, rank.argsort(1)); back = o.argsort(1); index = o[..., None].expand_as(w)
+        state, h = plainly(w.gather(1, index)); index = back[..., None].expand_as(w)
+        return state.gather(1, index), h.gather(1, index)
+    model.represent = represent
 def allowed(types, a, y, tools, width):
     ok = model.domain[tools].gather(2, types[a, None, :].expand(-1, model.arity, -1).long())
     if model.current_slots is not None: ok[:, :, :S] &= ~model.current_slots[tools, :, None]
     return ok & (torch.arange(width, device=y.device)[None, None, :] < S+y[:, 1, None, None])
+def by_dependency(b, j):
+    """The places of the wires of a row in the order of their dependencies. A result names only what stood before it, so the order of
+    a request does not change when calls are added."""
+    n = int(b.lens[j]); wires = b.wire[b.starts[j]:b.starts[j]+n]; need, used = [0]*n, [[] for _ in range(n)]
+    for k, w in enumerate(wires):
+        for to in {int(d)-S for d in b.edges[b.offset[w]:b.offset[w+1], 0] if d >= S and d-S != k}: need[k] += 1; used[to].append(k)
+    ready, order = [k for k in range(n) if not need[k]], []
+    heapq.heapify(ready)
+    while ready:
+        k = heapq.heappop(ready); order.append(k)
+        for u in used[k]:
+            need[u] -= 1
+            if not need[u]: heapq.heappush(ready, u)
+    return order if len(order) == n else list(range(n))   # wires that name each other keep their places
 def batch(i, js):
-    b = sets[i]; a, _ = np.where(np.arange(max(b.actions[js])) < b.actions[js, None]); return a, relation.attach(packs[i], js, a, b.batch(js))
+    b = sets[i]; a, _ = np.where(np.arange(max(b.actions[js])) < b.actions[js, None]); whole = relation.attach(packs[i], js, a, b.batch(js))
+    if ordered:
+        L = whole[2].shape[1]-S; order = np.tile(np.arange(L), (len(js), 1))
+        for m, j in enumerate(js): o = by_dependency(b, j); order[m, :len(o)] = o
+        model.order = torch.as_tensor(order[a], device='cuda')
+    return a, whole
 def from_whole(state, y): return model.whole[torch.arange(len(y), device=y.device), y[:, 1]] if middle == 'wide' else state
 def loss(b):
     model.now, model.links = b[4][:, 1], b[1][1]

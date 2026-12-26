@@ -1,9 +1,13 @@
 import {localStrategy} from '../common/network.mjs'
 import {add,join,vector} from '../common/tensors.mjs'
+import {sequence as attention} from '../wireVSS/inference.mjs'
 
-// A running sum of projected wires, combined with the current decision marker.
-export const sequence=({width,layers,norm,ff})=>{
-  if(layers)throw Error('Unexpected attention weights for toolVSS')
+// The small fast policy, whatever its reading: a transformer of few layers when the archive holds them, and otherwise a running sum of
+// projected wires, combined with the current decision marker.
+export const sequence=(math,options)=>{
+  const {width,layers,norm,ff}=math
+  if(layers>=5)throw Error('toolVSS reads with fewer layers than wireVSS')
+  if(layers)return attention(math,options)
   return function begin(){
     const sum=vector(width)
     return (x,step)=>{
