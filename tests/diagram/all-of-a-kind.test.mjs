@@ -43,6 +43,21 @@ test('all of a kind with a colour gives the nodes of that colour, also from a pa
   // Without a description, all of the kind.
   assert.equal(find(every(),'every node')[0].objects.length,5)
 })
+test('where the hint is a piece of the phrase and finds nothing, the phrase is read to its end',()=>{
+  // "Make the all nodes blue.": the hint is "Make the".
+  const odd=reading([w('x0','clause',['form','imperative'],['verb','Make'],['complement','→x1'],['complement','→x2']),w('x1','nominal',['dependent','the'],['dependent','all'],['head','nodes']),w('x2','nominal',['head','blue'])])
+  const [all,context]=find(odd,'Make the')
+  assert.equal(all.objects.length,5)
+  // Both attempts stay in the record: the hint of the policy found nothing, the whole phrase did.
+  assert.deepEqual(context.notes.map(n=>[n.resolved.query,n.resolved.status]),[['Make the','missing'],['all nodes','found']])
+  // What the nominal says of the kind counts here too. A phrase without a word for all or for the rest is not read on.
+  assert.deepEqual(labels(find(red(),'Remove')[0].objects),['Parser','Queue','Lexer'])
+  const one=reading([w('x0','clause',['form','imperative'],['verb','Make'],['complement','→x1']),w('x1','nominal',['dependent','the'],['dependent','red'],['head','node'])])
+  assert.equal(find(one,'Make the')[0].status,'missing')
+  // "Link every one of these": the kind is told after the word for all.
+  const link=reading([w('x0','clause',['form','imperative'],['verb','Link'],['complement','→x1']),w('x1','nominal',['dependent','every'],['head','one'])])
+  assert.equal(find(link,'Link every')[0].objects.length,5)
+})
 test('a description that fits nothing finds nothing, and not all of the kind',()=>{
   const blue=reading([w('x0','clause',['form','imperative'],['verb','Remove'],['complement','→x1']),w('x1','nominal',['dependent','every'],['dependent','blue'],['head','node'])])
   const [result]=find(blue,'every blue node')

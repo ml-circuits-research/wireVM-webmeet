@@ -7,6 +7,8 @@ import {lookupObjects,describedObjects} from '../lookup.mjs'
 import book from './book.mjs'
 import {folded,objectMentions,occurrences,words,note} from './scope.mjs'
 import {describedNodes} from './described.mjs'
+import said from '../described-book.mjs'
+import {numberOf} from '../../common/words/index.mjs'
 
 // "the arrow from Kiln to Crating", "the arrow to Rejects": an arrow without a label of its own is meant by its
 // ends. The hint holds the word for an arrow. The relations of its nominal, and of the verb that acts on it, lead
@@ -63,7 +65,35 @@ function byShortId(scene,query){
   if(word.length<2||word.includes(' '))return
   return scene.objects.find(o=>shortId(o)===word)
 }
+// The policy points at a piece of a phrase, and the phrase goes on after it: "make the" of "make the all nodes like
+// a database", "them" of "connect them all". Read on through the words for all, for what is left, for a number or a
+// kind, in the same sentence. A colour or a shape there is as often the change that is asked for: "make them all
+// circles". The phrase begins at its own word for all or for what is left.
+function wholePhrase(c,scene,parts,query){
+  const kinds=(c.lookupBook??defaults).kind,names=new Set(objectMentions(parts,scene).flatMap(m=>m.span))
+  const leads=p=>book.universal.includes(p.key)||said.rest.includes(p.key)
+  const goesOn=p=>!!p&&!p.literal&&!p.symbol&&!names.has(p)&&
+    (leads(p)||!!kinds[p.key]||said.head.includes(p.key)||numberOf(p.key)?.kind==='cardinal')
+  for(const span of occurrences(parts,query)){
+    const line=parts.filter(p=>p.sentence===span[0].sentence),from=line.indexOf(span[0])
+    let end=line.indexOf(span.at(-1))+1
+    const first=end
+    while(goesOn(line[end]))end++
+    const lead=line.findIndex((p,i)=>i>=from&&i<end&&leads(p))
+    if(end>first&&lead>=0)return words(line.slice(lead,end))
+  }
+}
 export function findParameters(c,scene,query,focus,context){
+  const result=lookedUp(c,scene,query,focus,context)
+  if(result.status!=='missing'||!c.parameterRules?.lookup)return result
+  const whole=wholePhrase(c,scene,context.parts,query)
+  if(!whole)return result
+  const again=lookedUp(c,scene,whole,focus,context)
+  if(again.status==='found')return again
+  context.notes.pop()
+  return result
+}
+function lookedUp(c,scene,query,focus,context){
   const direct=lookupObjects(c,scene,query,focus)
   const {parts,notes}=context
   const hits=occurrences(parts,query).flat()
@@ -111,9 +141,10 @@ export function findParameters(c,scene,query,focus,context){
   // without those the message leaves out: "all nodes except Parser" (review of 24 December, 21:08: an exception
   // over all nodes worked in none of 12 hidden messages; "Make all nodes blue." asked which one).
   if(c.parameterRules?.lookup&&direct.status!=='found'){
-    const said=folded(query).split(' '),kinds=(c.lookupBook??defaults).kind
-    if(said.some(w=>book.universal.includes(w))){
-      const kind=said.some(w=>kinds[w]==='edge')?'edge':'node'
+    const all=folded(query).split(' '),kinds=(c.lookupBook??defaults).kind,universal=all.findIndex(w=>book.universal.includes(w))
+    if(universal>=0){
+      // The kind is told after the word for all: "link every one of these" is no "every link".
+      const kind=all.slice(universal).some(w=>kinds[w]==='edge')?'edge':'node'
       const barred=c.parameterRules.negation?outOfReach(context,scene):new Map()
       // All of those that the description fits: "every red node" is the red nodes and no other. "Remove every red
       // node." deleted the first four nodes of a drawing, three of them grey (25 December). The hint may hold a
