@@ -47,6 +47,9 @@ test('beside a named node, along the arrows',()=>{
   assert.equal(find('the one before Glaze bigger','the one before'),'Kiln')
   assert.equal(find('grow the ones that Glaze points to','the ones'),'Crating Rejects')
   assert.equal(find('Kiln red and the one after it blue','the one after it',id('Kiln')),'Glaze')
+  assert.equal(find('copy the two that Glaze points to','the two that'),'Crating Rejects')
+  assert.equal(find('copy the two that Glaze points to','the two'),'Crating Rejects')
+  assert.notEqual(find('copy the two that Kiln points to','the two'),'Glaze')
 })
 test('who does something to a named node stands before it, whom it does something to after it, whatever the verb',()=>{
   // Kiln -> Glaze -> Crating, Glaze -> Rejects

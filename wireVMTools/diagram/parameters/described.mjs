@@ -34,7 +34,8 @@ const among=(list,p)=>!!p&&!p.literal&&!!formAmong(p.key,said[list])
 //   what X feeds, where X's arrow ends: next           what X gets its work from, what X is fed by: past
 // Returns the side, the words before the head (a colour, a number) and whether it was told by the order.
 function besideName(kinds,gap,tail){
-  const h=gap.findIndex(p=>isHead(kinds,p))
+  // "The two that Glaze points to": the number stands for the nodes where no word for them does.
+  const noun=gap.findIndex(p=>isHead(kinds,p)),h=noun>=0?noun:gap.findIndex(p=>!p.literal&&numberOf(p.key)?.kind==='cardinal')
   if(h<0||gap.some(p=>p.symbol||p.literal))return
   const between=gap.slice(h+1).filter(p=>is('relative',p)||!book.determiner.includes(p.key)),last=between.findLast(p=>p.key!=='of'),open=is('open',gap[h])
   const told=(side,order=false)=>({side,order,words:gap.slice(0,h+1).filter(p=>!is('near',p))})
