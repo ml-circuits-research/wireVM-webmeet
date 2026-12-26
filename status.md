@@ -1,10 +1,19 @@
-# Status · 26 December 2026, 11:04
+# Status · 26 December 2026, 11:27
 
 Rewritten each time. Next steps, the owner's decisions and questions for the review: [PLAN.md](PLAN.md). The other session's answer: [review.md](review.md).
 
 **On the page: wireVSS 4.0.175**, since 26 December, 06:57 (nlu-demo `e4b23ad6`, tag `webmeet-4.0.175`, archive `d9aa192020ea7dd3…`, **version 18** of execution, tools of `bf980a5`, reader package `fff88f4e…` of soplang-nlu `86808dec`). The mean of the three passes of `runs/v36`.
 
-**`models/review/candidate.zip`** is still `v37` (archive `79d008e7f030040f…`, version 18, 844,934 rows). **It is not proposed for the page.** The review of 10:10, on its hidden sets: changes done 167 of 204 steps for 164, unasked changes 19 for 27, but 7 nodes lost for 5, asked deletions 44 of 58 for 47, and two unasked renames.
+**`models/review/candidate.zip`** is still `v37` (archive `79d008e7f030040f…`, version 18, 844,934 rows). **It is proposed for the page as 4.0.176, with the repaired tools; the owner's word is awaited.** The review of 10:10, on its hidden sets: changes done 167 of 204 steps for 164, unasked changes 19 for 27, but 7 nodes lost for 5, asked deletions 44 of 58 for 47, and two unasked renames. The two nodes were first taken as a reason to hold it; that was wrong, since every larger set says the opposite:
+
+| messages where a node that should be there is not | cases | 4.0.175 | `v37` |
+| --- | ---: | ---: | ---: |
+| set 1, development | 1,049 | 8 | 7 |
+| set 2, rare operations | 325 | 14 | 11 |
+| set 4, kept out of the fits | 1,918 | 28 | 18 |
+| hidden sets of the review | 587 | 5 | 7 |
+
+The 18 of set 4 were read: in 8 the model deleted something it should not have, in 10 a node was not added or got another name. Of the 8, some are doubtful as requests ("Conveyor 23 I could take or leave."), some are plain faults ("Just Paper Drawers. Take Canvas Rolls away." deletes Paper Drawers).
 
 **Being made: `v38`**, version 19. Since 10:48 every written conversation is built again by the tools of one commit (`73b542b`), five versions of the names each; then packs, a trial, and three passes from the mean of `v37`. The earlier rows came from builds of different days and contradicted each other. `old7`, 199,240 rows packed for version 7, is left out of this fit and tried apart.
 
