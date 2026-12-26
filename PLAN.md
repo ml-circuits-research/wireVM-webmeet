@@ -1,6 +1,6 @@
 # Plan: desenarea în WebMeet
 
-Starea e în [status.md](status.md). Review-ul din [review.md](review.md) vine o dată la trei ore sau când îl cere proprietarul. Planul și starea se rescriu cel puțin o dată pe oră cât se lucrează. Scris pe 26 decembrie, 03:53.
+Starea e în [status.md](status.md). Review-ul din [review.md](review.md) vine o dată la trei ore sau când îl cere proprietarul. Planul și starea se rescriu cel puțin o dată pe oră cât se lucrează. Scris pe 26 decembrie, 04:27.
 
 ## Hotărârile proprietarului
 
@@ -24,12 +24,14 @@ Starea e în [status.md](status.md). Review-ul din [review.md](review.md) vine o
 
 ## Unde suntem
 
-Pe pagină e tot **3.0.174**; în noaptea asta nu s-a publicat nimic. Patru greșeli găsite, trei în date și în pregătirea lor, una într-o unealtă:
+Pe pagină e tot **3.0.174**; în noaptea asta nu s-a publicat nimic. Greșeli găsite și reparate:
 
 1. **Operații lipsă din date** (00:43). Anularea, refacerea, golirea, întoarcerea unei săgeți, copierea, grupurile și ajutorul nu apăreau în nicio conversație de antrenare. Am adăugat 5.672 de conversații.
 2. **Noduri ghicite** (01:20). Modelul nu vede desenul, îl văd uneltele. La „colorează ultimele două”, datele îl învățau totuși să arate spre un nod. Am refăcut 16.864 de conversații: acum trimite descrierea la unealta de căutare.
 3. **Lista de cuvinte cunoscute, rămasă în urmă** (03:06). Modelul primește doar cuvintele dintr-o listă, făcută pe 23 decembrie. „undo”, „redo”, „reverse”, „clear”, „erase” lipseau din ea, așa că „Undo.” și „Redo.” arătau la fel. Am refăcut lista din toate cererile de azi.
 4. **Tot desenul golit la o cerere de a șterge un nod** (review, 03:45). Regula de golire accepta orice mesaj cu „off”. Reparată la 03:49; cele 584 de mesaje de golire din date trec în continuare.
+5. **Noduri spuse prin săgeata lor** (04:10). „Cel dinainte de X”, „cine primește ceva de la X”: 1 din 20 reușite. Unealta de căutare le înțelege acum după săgeți, cu orice verb, și am scris 3.818 conversații pentru ele.
+6. **Lista mare de cuvinte strică numele** (04:24, prima trecere a antrenării în curs). Desenele cu un nume ca „search index” au scăzut de la 66% la 60%, celelalte au crescut de la 66% la 73%. În nume, modelul vede acum doar cuvintele foarte dese; în restul propoziției, lista întreagă. Intră în antrenarea următoare.
 
 | procente | pe pagină | seara de 25 | + operații lipsă | + descrieri corectate |
 | --- | ---: | ---: | ---: | ---: |
@@ -44,22 +46,23 @@ Câștigul e la operațiile lipsă și la mesajele noi. Pe cererile obișnuite, 
 
 ## Ce urmează, în ordine
 
-1. **Antrenarea cu lista nouă de cuvinte** a pornit la 03:49: trei treceri, gata pe la 05:20, măsurată pe la 05:45. Modelul ajunge atunci în `models/review/candidate.zip`.
-2. **Publicarea, o singură dată, înainte de ora 8**, după tabelul review-ului pe seturile ascunse, dacă modelul e mai bun și nu șterge mai mult decât cel de pe pagină. Fereastra de acord la ștergere rămâne.
-3. **Dimineața: rezultatele, împreună cu proprietarul.**
-4. **Runda următoare de antrenare**, fiecare schimbare măsurată separat:
-   - lista de cuvinte făcută odată cu datele și purtată de arhiva modelului (scrisă la 03:51, versiunea 18; o antrenare cu listă veche nu pornește);
+1. **Antrenarea cu lista nouă de cuvinte** (v35) se termină pe la 05:00, măsurată pe la 05:15. Cel mai bun model al ei ajunge în `models/review/candidate.zip` pe la 05:45.
+2. **Antrenarea următoare** (v36) pornește imediat după ea, cu runda nouă de date și cu lista separată pentru nume; gata pe la 06:25, măsurată pe la 06:45.
+3. **Publicarea, o singură dată, înainte de ora 8**, cu cel mai bun dintre ele, după tabelul review-ului pe seturile ascunse, dacă e mai bun și nu șterge mai mult decât cel de pe pagină. Fereastra de acord la ștergere rămâne.
+4. **Dimineața: rezultatele, împreună cu proprietarul.**
+5. **Rundele de după**, fiecare schimbare măsurată separat:
    - **ipoteză:** în 146 din 343 de desene greșite lipsește un nod, pentru că modelul sare un nume. Mașina virtuală știe ce nume au rămas neatinse: i le arată modelului înainte să se oprească, iar el hotărăște dacă mai are ceva de făcut;
    - tăietorul de mesaje, neantrenat din 23 decembrie, și rândurile vechi din `old7`, refăcute cu uneltele de azi.
-5. **Cererile obișnuite, blocate la 80%**, și cei 12 pași greșiți la schimbări (review): de citit ce vede modelul acolo.
-6. **O singură sursă pentru mulțimi** („restul”, „celelalte”, „ultimele două”): azi „restul” are două înțelesuri, în registrul mașinii virtuale și în căutare (review, punctul 4). Tot acolo, „același lucru și pentru X”.
-7. **Cuvintele de gramatică scoase din unealta de desen**, prin biblioteca `soplang-nlu/lib/words`.
+6. **Cererile obișnuite, blocate la 80%**, și cei 12 pași greșiți la schimbări (review): de citit ce vede modelul acolo.
+7. **O singură sursă pentru mulțimi** („restul”, „celelalte”, „ultimele două”): azi „restul” are două înțelesuri, în registrul mașinii virtuale și în căutare (review, punctul 4). Tot acolo, „același lucru și pentru X”.
+8. **Cuvintele de gramatică scoase din unealta de desen**, prin biblioteca `soplang-nlu/lib/words`.
 
 ## Ce vreau verificat la review
 
 1. **Pe la 05:45, modelul nou din `models/review/candidate.zip`** (versiunea 17) pe aceleași cinci seturi ascunse, față de 3.0.174. Tabelul acesta e condiția publicării.
-2. **Regula de golire reparată** (`077a9cf`): mai golește vreun mesaj ascuns desenul fără să fie cerut?
-3. **Pasul de construire a listei** (`697d3e1`): e ce ați propus?
+2. **Cele două liste de cuvinte** (`d76c619`): lista întreagă în propoziție, doar cuvintele foarte dese în nume. Pragurile (10 și 100 de cereri) sunt alese pe numele din antrenare. E o regulă destul de generală?
+3. **Regula de golire reparată** (`077a9cf`): mai golește vreun mesaj ascuns desenul fără să fie cerut?
+4. **Căutarea după săgeată** (`30bd8f0`): alege vreodată alt nod decât cel spus?
 
 ## Scăpări cunoscute
 
