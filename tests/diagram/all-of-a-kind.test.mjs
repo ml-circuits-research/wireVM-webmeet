@@ -64,17 +64,16 @@ test('a description that fits nothing finds nothing, and not all of the kind',()
   assert.equal(result.status,'missing')
   assert.deepEqual(result.objects,[])
 })
-test('all of a kind is deleted only where the message holds a word of removing',()=>{
+test('a node of all of a kind is deleted only where the message holds a sign of removing',()=>{
   const [,arranged]=find(tidy(),'all the nodes')
-  assert.throws(()=>parameters(c,scene,'delete',{target:id('Cache')},arranged),/does not ask to delete these, so “Cache” stays/)
+  assert.throws(()=>parameters(c,scene,'delete',{target:id('Cache')},arranged),/Nothing in the message asks to delete “Cache”, so it stays/)
   const [,removed]=find(red(),'every red node')
   assert.equal(parameters(c,scene,'delete',{target:id('Queue')},removed).target,id('Queue'))
-  // "Tidy all the nodes. Parser goes.": looked up again by its name, a node is deleted as before.
+  // "Tidy all the nodes. Parser goes.": the sign of going holds for the message, so Parser goes.
   const named=requestScope(reading(tidy()[0],[w('y0','clause',['form','declarative'],['verb','goes'],['subject','→y1']),w('y1','nominal',['head','Parser'])]))
   findParameters(c,scene,'all the nodes','',named)
   findParameters(c,scene,'Parser','',named)
   assert.equal(parameters(c,scene,'delete',{target:id('Parser')},named).target,id('Parser'))
-  assert.throws(()=>parameters(c,scene,'delete',{target:id('Cache')},named),/does not ask to delete these/)
 })
 
 test('a shape in the plural is that shape for every node of the message, also after another call has read the word',()=>{

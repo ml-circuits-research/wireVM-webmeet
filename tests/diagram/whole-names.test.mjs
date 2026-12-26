@@ -188,7 +188,7 @@ test('a node is not deleted where its sentence removes an arrow or says that the
   // "They wanted Manager gone, but it stays. Colour Login.": the word points back at the node named last before it.
   const two=()=>{
     const first=[clause('c','wanted',ref('complement','m')),nominal('m','Manager'),clause('d','stays',ref('subject','i')),nominal('i','it')]
-    first.sourceOrder=[['wanted','c'],['Manager','m'],['it','i'],['stays','d']].map(([value,id],i)=>({value,first:i,last:i,wires:[id]}))
+    first.sourceOrder=[['wanted','c'],['Manager','m'],['gone','c'],['it','i'],['stays','d']].map(([value,id],i)=>({value,first:i,last:i,wires:[id]}))
     const second=[clause('e','Colour',ref('complement','n')),nominal('n','Login')]
     second.sourceOrder=[['Colour','e'],['Login','n']].map(([value,id],i)=>({value,first:i,last:i,wires:[id]}))
     return requestScope([first,second])

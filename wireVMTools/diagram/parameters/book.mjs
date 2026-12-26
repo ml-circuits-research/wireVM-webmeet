@@ -423,7 +423,28 @@ export default {
     "thrown",
     "threw",
     "toss",
-    "gone"
+    "gone",
+    "lose",
+    "zap",
+    "axe",
+    "dump",
+    "chuck",
+    "nuke",
+    "strike",
+    "cut",
+    "cancel",
+    "disappear",
+    "vanish"
+  ],
+  "goingWord": [
+    "go",
+    "out",
+    "away",
+    "off"
+  ],
+  "onlyWord": [
+    "only",
+    "just"
   ],
   "cardinal": {
     "one": 1,

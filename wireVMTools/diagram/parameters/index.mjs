@@ -12,11 +12,9 @@ import {layoutParameters} from './layout.mjs'
 import {seriesParameters} from './series.mjs'
 import book from './book.mjs'
 import lookupBook from '../lookup-book.mjs'
-import described from '../described-book.mjs'
-import registerBook from '../register-book.mjs'
 import {outOfReach,nameOutOfReach,pointsBack,leftAlone} from './negation.mjs'
-import {field,folded,formOf,occurrences,requestScope,targetScope} from './scope.mjs'
-import {asksFor} from './request.mjs'
+import {field,folded,occurrences,requestScope,targetScope} from './scope.mjs'
+import {asksRemoval} from './removal.mjs'
 import {formAmong} from '../../common/words/index.mjs'
 export {requestScope}
 
@@ -178,65 +176,13 @@ function resolved(c,scene,op,a,context,ofRow){
   // A deletion is refused, with a statement, where the sentence of the node contradicts it. "remove", the operation
   // for an object that nothing refers to, is one too: a replay story called it at a told sentence (26 December).
   if(rules.delete&&(op==='delete'||op==='remove')){
-    // A deletion from nowhere beside a layout: the message names a layout, and the node is not looked up by this
-    // part, its name does not stand in the message, and no word points back at what the conversation named
-    // ("it", "both", "the other one"). "Arrange everything as a hexagon." deleted a node of a large drawing.
-    // Taught rows that delete with a layout word in the message all name the node or look it up.
-    if(scene.objects.some(o=>o.id===a.target&&o.kind==='node')&&!context.lookups?.includes(a.target)){
-      const said=context.completeReading?requestScope(context.completeReading).parts:context.parts
-      const keys=said.filter(p=>!p.symbol).map(p=>p.key),runs=new Set(keys)
-      for(const n of [2,3,4,5,6])for(let i=0;i+n<=keys.length;i++)runs.add(keys.slice(i,i+n).join(' '))
-      const label=scene.objects.find(o=>o.id===a.target).label
-      const back=[...(c.lookupBook??lookupBook).focus,...Object.keys(registerBook.group),...registerBook.rest,...Object.keys(registerBook.order)]
-      if([...runs].some(w=>Object.hasOwn(book.layoutWord,w))&&!runs.has(folded(label))&&!back.some(w=>runs.has(w)))
-        throw Object.assign(Error('The message asks for a layout and names nothing to delete, so “'+label+'” stays.'),
-          {resolution:{rule:'delete',decision:'refuse',confidence:'strong',overrode:false,hint:{...a},
-            reason:'a layout is asked for; the node is not looked up, not named and not pointed back at',segment:null,consumed:[],used:[],skipped:[]}})
-    }
-    // A node that a told sentence only mentions is not deleted by it: "I called the number on the tag. Mr Bryce
-    // answered the phone." deleted the node Tag and its two arrows in a fit of 25 December. The part of the message
-    // asks for nothing, holds no word of removing and does not say that the node is unwanted; the node is named in
-    // it, in a clause with a verb, and is the subject of none. "Kiln goes.", "Kiln can go.", "Out with Kiln." and
-    // "We do not need Kiln." delete as before: read from the 775 taught rows that a wider form refused.
-    if(c.parameterRules?.negation&&context.sentences?.length&&!asksFor(c,context)&&
-       !context.parts.some(p=>!p.literal&&!p.symbol&&formOf(book.removeWord,p.key))){
-      const part=(w,key)=>w.slots.filter(([k])=>k===key).map(([,,v])=>v)
-      const clauses=context.sentences.flatMap(rows=>rows.filter(w=>w.type==='syntax.clause'))
-      const unwanted=clauses.some(w=>part(w,'negation').length&&book.wantVerb.includes(folded(part(w,'verb')[0])))
-      const told=clauses.some(w=>part(w,'verb').length&&part(w,'form')[0]!=='fragment'),loose=clauses.some(w=>part(w,'form')[0]==='fragment')
-      // The subjects, with the members of a coordination among them.
-      const wires=new Map(context.sentences.flatMap(rows=>rows.map(w=>[w.id,w])))
-      const open=id=>wires.get(id)?.type==='syntax.coordination'?part(wires.get(id),'conjunct').flatMap(open):[id]
-      const subjects=new Set(clauses.flatMap(w=>part(w,'subject').flatMap(open)))
-      const named=occurrences(context.parts,scene.objects.find(o=>o.id===a.target)?.label??'').flat()
-      // What the speaker acts on himself is meant: "Sorry, I meant Kiln." The tag of the story hangs from "the
-      // number" by "on".
-      const said=id=>(wires.get(id)?.slots??[]).filter(t=>t[1]==='str').flatMap(t=>folded(t[2]).split(' '))
-      const meant=new Set(clauses.filter(w=>part(w,'subject').some(id=>said(id).some(k=>book.speaker.includes(k)))).flatMap(w=>part(w,'complement').flatMap(open)))
-      if(named.length&&told&&!loose&&!unwanted&&!named.some(p=>p.wires.some(id=>subjects.has(id)||meant.has(id)))){
-        const label=scene.objects.find(o=>o.id===a.target).label
-        throw Object.assign(Error('That tells something about “'+label+'” and does not ask to delete it, so it stays.'),
-          {resolution:{rule:'delete',decision:'refuse',confidence:'strong',overrode:false,hint:{...a},
-            reason:'the node is only mentioned in a statement: no request, no word of removing, not the subject of a clause',segment:null,consumed:[],used:[],skipped:[]}})
-      }
-    }
-    // All of a kind goes only where the message says so in a word of removing. Review of 25 December, 03:45: two
-    // runs of deletions over every node of a drawing, nine nodes, answered a request for a layout and a question
-    // about the drawing. The 11 taught requests that delete three nodes or more all hold such a word.
-    // Arrows are looked up as arrows, and what is done with all of them is said in many ways: "take the lines off",
-    // "strip the board of its links", "off with the arrows".
-    if(context.allOfKind?.has(a.target)&&scene.objects.find(o=>o.id===a.target)?.kind!=='edge'){
-      const said=context.completeReading?requestScope(context.completeReading).parts:context.parts
-      // "Take away all but Kiln", "take every node off": a verb of taking with a word of going away behind it.
-      const taken=said.some((p,i)=>!p.literal&&formAmong(p.key,described.receive)&&said.slice(i+1,i+8).some(q=>q.sentence===p.sentence&&!q.literal&&described.away.includes(q.key)))
-      if(!taken&&!said.some(p=>!p.literal&&!p.symbol&&formOf(book.removeWord,p.key))){
-        const label=scene.objects.find(o=>o.id===a.target)?.label??a.target
-        throw Object.assign(Error('The message does not ask to delete these, so “'+label+'” stays.'),
-          {resolution:{rule:'delete',decision:'refuse',confidence:'strong',overrode:false,hint:{...a},
-            reason:'all of a kind was looked up and the message holds no word of removing',segment:null,consumed:[],used:[],skipped:[]}})
-      }
-    }
     const result=statedDeletion(c,scene,a,context)
+    // What the sentence of the node says against it was looked at above; now, does the message ask for a deletion at all: removal.mjs.
+    const item=scene.objects.find(o=>o.id===a.target)
+    if(item?.kind==='node'&&context.parts.length&&!asksRemoval(context))
+      throw Object.assign(Error('Nothing in the message asks to delete “'+item.label+'”, so it stays. Say “delete '+item.label+'” to remove it.'),
+        {resolution:{rule:'delete',decision:'refuse',confidence:'strong',overrode:false,hint:{...a},
+          reason:'no word of removing, no denial and no "keep only" in the message',segment:null,consumed:[],used:[],skipped:[]}})
     if(result)context.notes.push(result)
     return a
   }

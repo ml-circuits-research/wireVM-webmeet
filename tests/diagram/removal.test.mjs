@@ -1,0 +1,23 @@
+// The one rule for deletions: a sign that something is to go, anywhere in the message.
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {asksRemoval} from '../../wireVMTools/diagram/parameters/removal.mjs'
+const said=(text,negated=[],names=[])=>({parts:text.split(' ').map((value,index)=>({value,key:value.toLowerCase(),index,sentence:0,literal:names.includes(value),
+  symbol:false,roles:negated.includes(value)?['negation']:[],types:[],wires:[]}))})
+
+test('words of removing and of going ask for a deletion',()=>{
+  for(const text of ['Lose Kiln','zap the star','every star should go','Kiln goes','take Kiln off','out with Kiln','dropping Kiln would help','Kiln can disappear'])
+    assert.equal(asksRemoval(said(text)),true,text)
+})
+test('a denial asks for a deletion, and so does keeping only some',()=>{
+  for(const text of ['no more Kiln','we can do without Kiln','nothing should remain','keep only Kiln and Oven','just leave Kiln'])
+    assert.equal(asksRemoval(said(text)),true,text)
+  assert.equal(asksRemoval(said("we don't need Kiln",["don't"])),true)
+})
+test('a message with none of these does not',()=>{
+  for(const text of ['get Kiln and colour it gold','take Kiln for a second','same with Kiln','Kiln still owes arrows to some','I called the number on Kiln','keep Kiln blue','only Kiln is blue','Kiln too'])
+    assert.equal(asksRemoval(said(text)),false,text)
+})
+test('a word inside a quoted name is no sign',()=>{
+  assert.equal(asksRemoval(said('colour Drop gold',[],['Drop'])),false)
+})

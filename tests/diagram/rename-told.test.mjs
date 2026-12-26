@@ -47,16 +47,18 @@ test('a node that a told sentence only mentions is not deleted by it',()=>{
   // "I called the number on the lamp. Dina answered the phone."
   const told=()=>requestScope(reading([w('x0','nominal',['head','I']),w('x1','clause',['form','declarative'],['verb','called'],['subject','→x0'],['complement','→x2']),
     w('x2','nominal',['dependent','the'],['head','number']),w('x3','relation',['marker','on'],['from','→x2'],['to','→x4']),w('x4','nominal',['dependent','the'],['head','Lamp'])]))
-  assert.throws(()=>parameters(rules,scene,'delete',{target:id('Lamp')},told()),/tells something about “Lamp” and does not ask to delete it, so it stays/)
-  assert.throws(()=>parameters(rules,scene,'remove',{target:id('Lamp')},told()),/tells something about “Lamp” and does not ask to delete it, so it stays/)
-  // "Lamp goes.", "Out with Lamp.", "Sorry, I meant Lamp.", "We do not need Lamp." and "Remove Lamp." delete.
+  assert.throws(()=>parameters(rules,scene,'delete',{target:id('Lamp')},told()),/Nothing in the message asks to delete “Lamp”, so it stays/)
+  assert.throws(()=>parameters(rules,scene,'remove',{target:id('Lamp')},told()),/Nothing in the message asks to delete “Lamp”, so it stays/)
+  // "Lamp goes.", "Out with Lamp.", "We do not need Lamp." and "Remove Lamp." delete. "Sorry, I meant Lamp." leans on
+  // the message before, which the policy is not shown: what was meant can be a colour, so Lamp stays.
   const goes=requestScope(reading([w('x0','nominal',['head','Lamp']),w('x1','clause',['form','declarative'],['verb','goes'],['subject','→x0'])]))
   const out=requestScope(reading([w('x0','clause',['form','fragment'],['modifier','Out']),w('x1','relation',['marker','with'],['from','→x0'],['to','→x2']),w('x2','nominal',['head','Lamp'])]))
   const meant=requestScope(reading([w('x0','nominal',['head','I']),w('x1','clause',['form','declarative'],['discourse','Sorry'],['verb','meant'],['subject','→x0'],['complement','→x2']),w('x2','nominal',['head','Lamp'])]))
   const need=requestScope(reading([w('x0','nominal',['head','We']),w('x1','clause',['form','declarative'],['auxiliary','do'],['negation','not'],['verb','need'],['subject','→x0'],['complement','→x2']),
     w('x2','nominal',['dependent','the'],['head','light']),w('x3','relation',['marker','of'],['from','→x2'],['to','→x4']),w('x4','nominal',['head','Lamp'])]))
   const remove=requestScope(reading([w('x0','clause',['form','imperative'],['verb','Remove'],['complement','→x1']),w('x1','nominal',['head','Lamp'])]))
-  for(const scope of [goes,out,meant,need,remove])assert.equal(parameters(rules,scene,'delete',{target:id('Lamp')},scope).target,id('Lamp'))
+  assert.throws(()=>parameters(rules,scene,'delete',{target:id('Lamp')},meant),/Nothing in the message asks to delete “Lamp”/)
+  for(const scope of [goes,out,need,remove])assert.equal(parameters(rules,scene,'delete',{target:id('Lamp')},scope).target,id('Lamp'))
 })
 test('the name of the box Auto-draw is no name for a node',()=>{
   const box={...c,extensions:true,parameterRules:{}}
