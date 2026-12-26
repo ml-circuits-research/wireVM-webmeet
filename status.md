@@ -1,4 +1,4 @@
-# Status · 26 December 2026, 00:40
+# Status · 26 December 2026, 01:50
 
 Rewritten each time. Next steps, the owner's decisions and questions: [PLAN.md](PLAN.md). The other session's answer: [review.md](review.md).
 
@@ -10,6 +10,7 @@ Rewritten each time. Next steps, the owner's decisions and questions: [PLAN.md](
 
 - **12, 13:** the policy is shown the words of the box Auto-draw; a lookup of all of a kind gives a row of nodes and one edit takes the row. The loop over the row is the virtual machine's.
 - **14:** a question about the drawing is answered in sentences, and "an" before a vowel. The menu and the input of the policy are those of 13, so an archive of 13 is advanced byte for byte.
+- **16, under test:** a lookup resolves a description ("the last two", "the green one", "the others") on the board (`wireVMTools/diagram/parameters/described.mjs`). The menu and input are those of 14, the taught calls are not: it needs a fit.
 - **15, off:** two words that stand side by side can be one name (`wireVMTools/common/adjacent.mjs`). It gives back 12 of 25 names lost and needs a fit.
 
 ## Measured
@@ -32,7 +33,16 @@ Development material, loader path, tools of the day. The passes of `v31` differ 
 
 The mean against 3.0.174 case by case: 66 whole drawings gained, 43 lost. The hidden sets of the review have not been run on it. **`v28`** is the fast variant: the calls mark the keys of what they point at and send nothing back, so each step computes only its new positions. On the same data as `v29` it costs 39 whole drawings.
 
-**Running:** `runs/v32`, the fast variant on the rows of `v31` (`gpu-c53a7bb073d1`), third pass due about 02:00. It takes the place of the mean only if it loses nothing in drawings and deletions and is clearly faster.
+**The fast variant, `runs/v32`, is set aside:** pass 1 633 whole, 275 edits, 11 nodes lost; pass 2 629, 270, 17, of them 12 by a deletion call. Cancelled after pass 2.
+
+**Operations no earlier fit saw** (`cases/context/othertools`, written on 26 December, not read): of 325 messages 3.0.174 does 15 exactly and destroys a node in 40; the mean 14 and 39. Of 40 requests that no tool serves, none is refused by either.
+
+**Written messages kept out of every fit**, 2,023, the mean: 1,530 exact, 47 destroy a node. By the writer's kind: figures of speech for a kind 47%, references 52%, lists and mixed requests 58%. The failures were read, so this is development material.
+
+## Running
+
+- **`runs/v33`** (`gpu-8c8a94e7c7a8`, since 01:23): the plain model, three passes from the mean of `v31` at version 13, on the rows of `v31` plus `v33/dataA` and `v33/dataB`: 705,298 rows, the missing operations among them. Pass 3 due about 02:35.
+- **`runs/v34/data`** (since 01:36): 16,864 of 51,633 written conversations built again under version 16 of execution. They work on a node the message does not name, and their rows taught a pointer to a node the policy is not shown; half of the boards also held nodes added after the writer's. A fit from the mean of `v33` follows.
 
 ## Known wrong
 
@@ -43,14 +53,15 @@ The mean against 3.0.174 case by case: 66 whole drawings gained, 43 lost. The hi
 
 ## Data
 
-Batch `starts162` holds 47,338 written requests and conversations. The last round is complete: 31,349 conversations, 53,210 messages, 50,640 distinct once names are replaced; 33,622 messages by Opus 5.5, 9,498 by Sonnet 5.6, 10,090 by Haiku 5.5. Blind comparison of 70 conversations each: declared operations right in 69, 63 and 69. How the voices were chosen: the README of the batch. The rows of `runs/allk2/old7` were not built again with the repairs of 25 December.
+Batch `starts162` holds 53,010 written requests and conversations. Round 14 (01:15): 5,672 conversations, 9,694 messages, 5,273 by Sonnet 5.6 and 4,421 by Haiku 5.5, for undo, redo, clear, reverse, reconnect, swap, place, copy, sizes in figures, groups and help, and requests that no tool serves. None of these was in the 47,338 before. The rows of `runs/allk2/old7` were not built again with the repairs of 25 December.
 
 ## Speed
 
 - **Reading of syntax** (soplang-nlu `83af0674`, package `b1cd04e9…`): 16,553 readings the same byte for byte. In Chromium 484 ms for 731 on messages of more than 45 words, 83 for 93 on story messages.
 - **Whole wait**, 44 story messages, processor slowed six times, a fit running: 2.3 s in the median with either reader; two runs of one page differ by more than the reader gains.
 - **Policy:** every step walks the whole sequence again, since a call sends a message back to the wires it points at. The fast variant answered in 2.3 s in the median and 4.8 s at most for 3.3 s and 11.3 s, measured in the same minutes.
+- **Lines** (soplang-nlu `86808dec`, package `fff88f4e…`): the end of a line is now a boundary, so "Kiln -> Glaze" over "Glaze -> Oven" no longer gives a name "Glaze Glaze". Same circuits on 234 messages. The tables above were measured before it.
 
 ## Tools since 3.0.174
 
-The question after a lookup that meets several arrows is asked (it was refused as malformed); "Unfinished program" and "Missing argument for question" are said as a sentence; a message that only notes something in the profile is answered. 326 tests pass, audit passes.
+The question after a lookup that meets several arrows is asked (it was refused as malformed); "Unfinished program" and "Missing argument for question" are said as a sentence; a message that only notes something in the profile is answered. An arrow is found by the two nodes named; clearing accepts every form of its words; a request no tool serves is answered so. 337 tests pass, audit passes.

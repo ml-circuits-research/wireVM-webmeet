@@ -11,7 +11,9 @@ assert.equal(sha(bytes),model)
 // The released site reads with a newer bundle than the one used in training.
 export const actualBundle=sha(readFileSync(bundle))
 // b1cd04e9…, 26 December 2026: the package 99f42993… of the page made faster; 16,553 readings are the same byte for byte.
-assert.equal(actualBundle,'b1cd04e93766975b3919e48678306a3d1b1b66708472ab5cccab9456ba14c8e4')
+// fff88f4e…, 26 December 2026 (soplang-nlu 86808dec): the end of a line is a boundary of the source order. The circuits are the same
+// on 234 messages, the order too on the 170 of one line; 12 of 64 with several lines change. Rows built before 01:42 have the old order.
+assert.equal(actualBundle,'fff88f4ea3746113fedeb16c1ca172fa964ee07f9ab5f077f0193eaa730e5fa9')
 const old=globalThis.fetch
 globalThis.fetch=async loc=>{
   const u=new URL(loc)
