@@ -15,7 +15,8 @@ import {classesOf} from '../../common/words/index.mjs'
 
 export function asksRemoval(context){
   const parts=(context.completeReading?requestScope(context.completeReading).parts:context.parts).filter(p=>!p.literal&&!p.symbol)
-  const holds=list=>parts.some(p=>formOf(list,p.key))
+  // A verb read with its particle is one part: "take away".
+  const holds=list=>parts.some(p=>p.key.split(' ').some(word=>formOf(list,word)))
   return holds(book.removeWord)||holds(book.goingWord)||
     parts.some(p=>p.roles.includes('negation')||classesOf(p.key).includes('negation')||book.negativePronoun.includes(p.key))||
     parts.some(p=>book.keepWord.includes(p.key)||book.leaveWord.includes(p.key))&&parts.some(p=>book.onlyWord.includes(p.key))

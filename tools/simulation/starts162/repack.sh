@@ -12,10 +12,13 @@ import sys,json
 gone=set(open(sys.argv[3]).read().split());a=b=0
 with open(sys.argv[2],'w') as o:
     for l in open(sys.argv[1]):
-        i=l.find('"parent":"');p=l[i+10:l.index('"',i+10)];a+=1
-        if p in gone:continue
-        r=json.loads(l);r.pop('expectedInput',None);o.write(json.dumps(r,ensure_ascii=False)+'\n');b+=1
+        # The id was cut out of the text until 26 December, 18:20: a row written with a space after the colon was never
+        # found in the list, and 121,606 rows to be left out came near a fit.
+        r=json.loads(l);a+=1
+        if r['parent'] in gone:continue
+        r.pop('expectedInput',None);o.write(json.dumps(r,ensure_ascii=False)+'\n');b+=1
 print(sys.argv[1],'rows',a,'kept',b)
+assert not gone or b<a or 'rows-' not in sys.argv[1],'a list of rows to leave out that leaves none out'
 P
 [ -s $T/rows-$i.jsonl ] || { rm -f $T/rows-$i.jsonl; return; }
 P="nice $HOME/nlp-venv/bin/python -B tools/simulation/starts162"
