@@ -11,8 +11,9 @@ const id=label=>nodes(scene).find(o=>o.label===label).id
 for(const [a,b] of [['Kiln','Glaze'],['Mill','Oven'],['Glaze','Mill'],['Oven','Kiln']])[scene]=add(scene,'edge','',{start:id(a),end:id(b)})
 const name=k=>nodes(scene).find(o=>o.id===k)?.label
 const find=(text,query,drawing=scene)=>{
-  const words=text.match(/[A-Za-z]+|,/g),rows=words.map((v,i)=>wire('w'+i,'syntax.nominal',str('head',v)))
-  rows.sourceOrder=words.map((value,i)=>({value,first:i,last:i,wires:['w'+i],...(value===','?{symbol:true}:{})}))
+  // "goes/verb": the role of a word where it is not a nominal.
+  const words=text.split(' ').map(v=>v.split('/')),rows=words.map(([v,role],i)=>role?wire('w'+i,'syntax.clause',str(role,v)):wire('w'+i,'syntax.nominal',str('head',v)))
+  rows.sourceOrder=words.map(([value],i)=>({value,first:i,last:i,wires:['w'+i],...(/^\p{L}/u.test(value)?{}:{symbol:true})}))
   const r=findParameters(c,drawing,query,'',requestScope([rows]))
   return r.status!=='found'?r.status:r.objects.map(k=>drawing.objects.find(o=>o.id===k)).map(e=>e.kind==='edge'?name(e.start)[0]+name(e.end)[0]:e.label).sort().join(' ')
 }
@@ -43,4 +44,25 @@ test('no arrow fits the ends: none is found, and never all of them',()=>{
   let one=initial([['Kiln','red'],['Glaze','red'],['Mill','red']])
   ;[one]=add(one,'edge','',{start:one.objects[0].id,end:one.objects[1].id});[one]=add(one,'edge','',{start:one.objects[0].id,end:one.objects[2].id})
   assert.equal(find('Remove all the arrows into Kiln','all the arrows',one),'missing')
+})
+test('a verb about the arrow ends the phrase; what comes after it is where the arrow is to go',()=>{
+  assert.equal(find('The arrow into Mill should/auxiliary come/verb from Oven','arrow'),'GM')
+  assert.equal(find('the edge into Mill should/auxiliary come/verb from Oven','edge into Mill'),'GM')
+  assert.equal(find('can the arrow going into Glaze start/verb at Mill','arrow'),'KG')
+  assert.equal(find('drop the arrow that Mill sends/verb to Oven','arrow'),'MO')
+})
+test('two names are the two ends of one arrow, whatever stands between them and on either side of the word',()=>{
+  assert.equal(find('remove the line that joins Mill with Oven','line'),'MO')
+  assert.equal(find('drop arrow Glaze -> Mill','arrow'),'GM')
+  assert.equal(find('drop arrow Mill <- Glaze','arrow'),'GM')
+  assert.equal(find('Glaze to Mill arrow : late','arrow'),'GM')
+  assert.equal(find('remove the one from Mill to Oven','one'),'MO')
+  assert.notEqual(find('make the one after Mill blue','one'),'MO')
+})
+test('the same words said twice are two arrows, and one that the message puts out of reach is passed over',()=>{
+  const text='on the arrow from Kiln to Glaze write/verb yes , on the arrow from Glaze to Mill write/verb no'
+  const words=text.split(' ').map(v=>v.split('/')),rows=words.map(([v,role],i)=>role?wire('w'+i,'syntax.clause',str(role,v)):wire('w'+i,'syntax.nominal',str('head',v)))
+  rows.sourceOrder=words.map(([value],i)=>({value,first:i,last:i,wires:['w'+i],...(value===','?{symbol:true}:{})}))
+  const context=requestScope([rows]),next=()=>findParameters(c,scene,'arrow','',context).objects.map(k=>{const e=scene.objects.find(o=>o.id===k);return name(e.start)[0]+name(e.end)[0]}).join(' ')
+  assert.deepEqual([next(),next()],['KG','GM'])
 })

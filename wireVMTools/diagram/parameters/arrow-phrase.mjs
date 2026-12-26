@@ -16,29 +16,46 @@ const outward=p=>is('away',p)||verb('outgoing',p),inward=p=>is('toward',p)&&p.ke
 
 // What the words after the word for the arrow say of its ends: rows of {id, role}. The phrase ends at a sign, at a
 // word that opens another clause, or where the words go on without a name.
+const sign=p=>p?.symbol?book.arrowSymbol[p.key]:undefined
+const acts=p=>plain(p)&&['verb','auxiliary'].some(r=>p.roles.includes(r))
 function endsAfter(line,at,nameAt){
   const ends=[]
-  let gap=[],role,i=at+1
+  let gap=[],role,i=at+1,doer=false
   for(;i<line.length;i++){
     const p=line[i],m=nameAt.get(p)
     if(m){
       const from=gap.some(outward),to=gap.some(inward),bare=gap.every(q=>is('relative',q)||book.determiner.includes(q.key))
-      if(gap.some(q=>plain(q)&&q.key==='between'))role='among'
+      const way=gap.map(sign).find(Boolean)
+      if(way){
+        // "Mill -> Oven": the sign says it of both.
+        role=way
+        if(ends.at(-1)?.role==='either')ends.at(-1).role=way==='to'?'from':'to'
+      }
+      else if(gap.some(q=>plain(q)&&q.key==='between'))role='among'
       else if(ends.length&&gap.every(joins))role=ends.at(-1).role
       else if(from!==to)role=from?'from':'to'
       else if(from||!bare)role='either'
       // "The arrow that Mill sends out", "the arrow Mill gets": the named node does it.
       else{
         const next=line.slice(i+m.span.length,i+m.span.length+3)
-        role=next.some(q=>verb('receive',q))?'to':next.some(q=>is('toward',q)||is('away',q))||gap.length&&next.length?'from':'either'
+        doer=true
+        role=sign(next[0])?sign(next[0])==='to'?'from':'to':next.some(q=>verb('receive',q))?'to':next.some(q=>is('toward',q)||is('away',q))||gap.length&&next.length?'from':'either'
       }
+      // "The arrow that lands on Mill to Oven": the second place is where it is to go, and no end that it has.
+      if(ends.length&&['from','to'].includes(role)&&ends.at(-1).role===role&&!gap.some(joins))break
       ends.push({id:m.id,role})
       gap=[]
       i+=m.span.length-1
       continue
     }
     const next=line[i+1]
-    if(p.symbol&&p.key!==','||p.literal)break
+    if(p.symbol&&p.key!==','&&!(sign(p)&&ends.length&&nameAt.has(next))||p.literal)break
+    // "The arrow into Mill should come from Oven": the verb says what is to happen to the arrow. Only the verb of a node
+    // that does it belongs to the phrase, "the arrow that Mill sends to Oven".
+    if(ends.length&&acts(p)&&!gap.some(q=>joins(q)||is('relative',q))){
+      if(!doer)break
+      doer=false
+    }
     // "A, B and C", "into or out of A": the list goes on. Another joining word opens another part of the message.
     // "Into Glaze, Kiln can stay": a name after a comma belongs to the list only where the list goes on or ends.
     const after=nameAt.has(next)?line[i+1+nameAt.get(next).span.length]:undefined
@@ -49,6 +66,20 @@ function endsAfter(line,at,nameAt){
   }
   return ends
 }
+// "The Mill to Oven arrow", "Mill to Oven arrow: late": the ends stand before the word.
+function endsBefore(line,at,names){
+  const until=k=>names.find(m=>m.span.at(-1)===line[k]),b=until(at-1)
+  if(!b)return []
+  let k=at-1-b.span.length
+  const joint=line[k]
+  if(is('toward',joint)||sign(joint)||joint?.symbol||joint?.key==='and')k--
+  const a=until(k)
+  if(!a||a.id===b.id)return []
+  const way=is('toward',joint)?'to':sign(joint)
+  return way?[{id:a.id,role:way==='to'?'from':'to'},{id:b.id,role:way}]:[a,b].map(m=>({id:m.id,role:'either'}))
+}
+// One arrow has two ends: each node that is named is one of them.
+const endsOf=(edges,ends)=>edges.filter(e=>ends.every(x=>x.role==='from'?e.start===x.id:x.role==='to'?e.end===x.id:e.start===x.id||e.end===x.id))
 const fitting=(edges,ends)=>{
   const of=role=>ends.filter(e=>e.role===role).map(e=>e.id),from=of('from'),to=of('to'),either=of('either'),among=of('among')
   return edges.filter(e=>(!from.length||from.includes(e.start))&&(!to.length||to.includes(e.end))&&
@@ -85,8 +116,9 @@ function leftOut(line,edges,nameAt,kinds,head){
 // reason, or nothing where the words are not about arrows or say something this does not read.
 export function describedArrows(kinds,scene,parts,hits,names,focus){
   const edges=scene.objects.filter(o=>o.kind==='edge'),inName=new Set(names.flatMap(m=>m.span))
-  const head=hits.find(p=>plain(p)&&!inName.has(p)&&isEdge(kinds,p))
-  if(!head||!edges.length)return
+  // "The one from Mill to Oven" is an arrow as well: no node runs from one to another.
+  const word=hits.find(p=>plain(p)&&!inName.has(p)&&isEdge(kinds,p)),head=word??hits.find(p=>plain(p)&&!inName.has(p)&&p.key==='one')
+  if(!head||!edges.length||hits.some(p=>is('head',p)&&p!==head))return
   const line=parts.filter(p=>p.sentence===head.sentence),at=line.indexOf(head)
   const nameAt=new Map(names.map(m=>[m.span[0],m]))
   if(focus)for(const p of line)if(plain(p)&&p.key==='it'&&!inName.has(p)&&line.indexOf(p)>at)nameAt.set(p,{id:focus,span:[p]})
@@ -99,9 +131,12 @@ export function describedArrows(kinds,scene,parts,hits,names,focus){
   const several=every||looksPlural(head.key)
   // "Draw one arrow leaving Kiln": one that is not there yet.
   if(!several&&before.some(p=>p.key==='a'||p.key==='an'||numberOf(p.key)?.value===1))return
-  const ends=endsAfter(line,at,nameAt),fit=fitting(edges,ends)
+  const after=endsAfter(line,at,nameAt),ends=several||after.length?after:endsBefore(line,at,names),fit=several?fitting(edges,ends):endsOf(edges,ends)
   // Three names give the arrow another end: "The arrow from Kiln to Crating should go to Rejects." See arrowByEnds.
-  if(!several)return ends.length&&ends.length<3&&fit.length===1?{objects:[fit[0].id],reason:'an arrow told by its ends'}:undefined
+  if(!word&&!['from','to'].every(role=>ends.some(e=>e.role===role)))return
+  if(!several)return ends.length&&ends.length<3&&fit.length===1?{objects:[fit[0].id],reason:'an arrow told by its ends',
+    // Said so plainly that a name inside the hint is an end: "edge into Mill" of "the edge into Mill".
+    sure:!head.roles.includes('verb')&&(ends.length===2||before.some(p=>book.determiner.includes(p.key)))}:undefined
   const open=line[at+1]
   if(!ends.length&&!every&&(!before.length||is('relative',open)||plain(open)&&open.roles.includes('marker')&&!outward(open)))return
   const out=leftOut(line,edges,nameAt,kinds,head),objects=fit.filter(e=>!out.has(e.id)).map(e=>e.id)

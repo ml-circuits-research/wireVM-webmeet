@@ -1,6 +1,6 @@
 // A lookup may recover a fuller subject. Only an actual lookup creates a match.
 // In particular a failed lookup here never turns into an edit.
-import {outOfReach} from './negation.mjs'
+import {outOfReach,barredWord} from './negation.mjs'
 import defaults from '../lookup-book.mjs'
 import references from '../reference-book.mjs'
 import {lookupObjects,describedObjects,descriptionFields} from '../lookup.mjs'
@@ -129,6 +129,12 @@ function lookedUp(c,scene,query,focus,context){
   const local=segment?parts.filter(p=>p.segment===segment):parts
   const used=new Set(notes.flatMap(r=>r.consumed))
   const labels=objectMentions(parts,scene)
+  // The same words said twice are two arrows: "on the arrow from A to B write yes, on the arrow from B to C write no".
+  // Each lookup goes on to the next place that says them and that the message does not put out of reach. Without this
+  // the second arrow could not be told at all: about 500 written messages, 26 December.
+  const looked=new Set(notes.filter(r=>r.rule==='lookup').flatMap(r=>r.consumed)),barred=barredWord(context)
+  const places=occurrences(parts,query),fresh=places.filter(s=>!s.every(p=>looked.has(p.index)))
+  const place=fresh.find(s=>!s.some(barred))??fresh[0]??places[0]??[]
   const targets=[...labels]
   if(focus&&scene.objects.some(o=>o.kind==='node'&&o.id===focus)){
     const catalog=c.lookupBook??defaults
@@ -151,11 +157,13 @@ function lookedUp(c,scene,query,focus,context){
     return result
   }
   // Arrows told in words: see arrow-phrase.mjs.
-  if(c.parameterRules?.lookup&&direct.status!=='found'&&!folded(query).split(' ').some(w=>said.head.includes(w))){
-    const meant=describedArrows((c.lookupBook??defaults).kind,scene,parts,hits,labels,focus)
-    if(meant){
+  const kinds=(c.lookupBook??defaults).kind
+  const arrows=direct.status!=='found'||place.some(p=>isEdge(kinds,p)&&!p.literal&&!labels.some(m=>m.span.includes(p)))
+  if(c.parameterRules?.lookup&&arrows){
+    const meant=describedArrows(kinds,scene,parts,place,labels,focus)
+    if(meant&&(direct.status!=='found'||meant.sure)){
       const status=!meant.objects.length?'missing':meant.several?'ambiguous':'found'
-      const result=receipt({status,objects:meant.objects,basis:meant.objects.map(()=>meant.objects.length>1?'all of a kind':'ends')},{span:hits},'rule',meant.reason,!segment)
+      const result=receipt({status,objects:meant.objects,basis:meant.objects.map(()=>meant.objects.length>1?'all of a kind':'ends')},{span:place},'rule',meant.reason,!segment)
       if(meant.objects.length>1)context.allOfKind=new Set([...(context.allOfKind??[]),...meant.objects])
       return result
     }
@@ -233,8 +241,8 @@ function lookedUp(c,scene,query,focus,context){
   }
   const kindOf=id=>scene.objects.find(o=>o.id===id)?.kind
   if(c.parameterRules?.lookup&&!(direct.status==='found'&&direct.objects.length===1&&kindOf(direct.objects[0])==='edge')){
-    const meant=arrowByEnds(c,scene,parts,hits,labels)
-    if(meant)return receipt({status:'found',objects:[meant.id],basis:['ends']},{span:hits},'rule','an arrow is meant by its ends',!segment)
+    const meant=arrowByEnds(c,scene,parts,place,labels)
+    if(meant)return receipt({status:'found',objects:[meant.id],basis:['ends']},{span:place},'rule','an arrow is meant by its ends',!segment)
   }
   if(direct.status==='found'){
     const same=targets.find(t=>t.id===direct.objects[0]&&t.span.some(p=>hits.includes(p)))

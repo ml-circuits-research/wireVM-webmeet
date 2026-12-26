@@ -344,13 +344,28 @@ async function act(state,input,ops,row,mode){
   // What else must hold on the drawing after the message, for the operations that the declared objects do not show.
   const holds=[]
   // An arrow has no name: the lookup is given the words for it and the tool finds it by the two ends named beside.
+  // A message may hold several such words, "the edge", "connections", "the one": the one whose lookup finds this arrow,
+  // after the lookups that the message has had so far.
+  const arrowWord=id=>{
+    const edgeWord=k=>lookupBook.kind[k]==='edge'||parameterBook.nodeWord.includes(k)&&!parameterBook.nodeNoun.includes(k)
+    const words=values.filter(w=>said(w).split(' ').some(k=>edgeWord(k)||k==='one')).sort((x,y)=>said(y).split(' ').some(edgeWord)-said(x).split(' ').some(edgeWord))
+    for(const w of words){
+      const context=requestScope(sentences(syntax,sourceOrder))
+      context.references=[...known].map(k=>({id:k}));context.notes.push(...taken)
+      if(state.namedGroups)context.spoken=state.namedGroups.slice(1).flat()
+      let r
+      try{r=findParameters(active.host,state.scene,get(w,'text'),state.focus??'',context)}catch{continue}
+      if(r.status==='found'&&r.objects.length===1&&r.objects[0]===id){taken.push(context.notes.at(-1));return w.id}
+    }
+    const query=words.find(w=>said(w).split(' ').some(edgeWord))?.id
+    need(query,'no word for the arrow')
+    return query
+  }
   const arrowOf=(a,b)=>{
     const from=ids.get(low(a)),to=ids.get(low(b))
     const edge=[...want].find(([,e])=>e.kind==='edge'&&e.start===from&&e.end===to)
     need(edge,'no such arrow')
-    const query=values.find(w=>said(w).split(' ').some(k=>lookupBook.kind[k]==='edge'||parameterBook.nodeWord.includes(k)&&!parameterBook.nodeNoun.includes(k)))?.id
-    need(query,'no word for the arrow')
-    calls.push({type:'tool.draw-find',args:{query}});found.push([edge[0]])
+    calls.push({type:'tool.draw-find',args:{query:arrowWord(edge[0])}});found.push([edge[0]])
     return edge
   }
   const joined=(from,to)=>[...want.values()].some(e=>e.kind==='edge'&&e.start===from&&e.end===to)
@@ -374,18 +389,28 @@ async function act(state,input,ops,row,mode){
   // board blue. Kiln gold." The run goes on over the row that holds them.
   if(active.host.setTargets>1){
     const same=o=>['colour','shape','grow','shrink','delete'].includes(o[0])&&typeof o[1]==='string'&&ids.has(low(o[1]))
+    // The word for all of them is the hint that the other rows teach; a longer piece only where that one is not enough.
+    const found=describing(t=>itself(t)||t.split(' ').some(k=>parameterBook.universal.includes(k)))
+      .sort((x,y)=>(y.query===everything?.id)-(x.query===everything?.id))
+    // The longest part of the run that one lookup gives; what stands before and after it is looked at again.
+    const cover=(i,j)=>{
+      for(let n=j-i+1;n>1;n--)for(let a=i;a+n-1<=j;a++){
+        const run=ops.slice(a,a+n),members=new Set(run.map(o=>ids.get(low(o[1]))))
+        if(rows.get(a)?.length===n)return
+        if(members.size!==n||run.every(o=>value(o[1])))continue
+        const d=found.find(d=>d.objects.length===n&&d.objects.every(k=>members.has(k)))
+        if(!d)continue
+        for(let k=a;k<a+n;k++){rows.delete(k);inRow.delete(k)}
+        rows.set(a,run);rowFind.set(a,d)
+        for(let k=a+1;k<a+n;k++)inRow.add(k)
+        cover(i,a-1);cover(a+n,j)
+        return
+      }
+    }
     for(let i=0;i<ops.length;){
       let j=i
       if(same(ops[i]))while(j+1<ops.length&&same(ops[j+1])&&ops[j+1][0]===ops[i][0]&&ops[j+1][2]===ops[i][2])j++
-      const run=j>i?ops.slice(i,j+1):[],members=new Set(run.map(o=>ids.get(low(o[1]))))
-      if(run.length&&members.size===run.length&&run.some(o=>!value(o[1]))){
-        const d=describing(t=>itself(t)||t.split(' ').some(k=>parameterBook.universal.includes(k))).find(d=>d.objects.length===members.size&&d.objects.every(k=>members.has(k)))
-        if(d){
-          for(let k=i;k<=j;k++){rows.delete(k);inRow.delete(k)}
-          rows.set(i,run);rowFind.set(i,d)
-          for(let k=i+1;k<=j;k++)inRow.add(k)
-        }
-      }
+      if(j>i)cover(i,j)
       i=j+1
     }
   }
@@ -472,7 +497,7 @@ async function act(state,input,ops,row,mode){
     if(rows.has(at)){
       const run=rows.get(at),d=rowFind.get(at)
       // The nodes of a description are looked up again where another call came between: the row is then the last.
-      if(d){
+      if(d&&!(found.at(-1)?.length===d.objects.length&&d.objects.every(k=>found.at(-1).includes(k)))){
         calls.push({type:'tool.draw-find',args:{query:d.query}});found.push(d.objects);taken.push(...d.note?[d.note]:[])
         for(const k of d.objects)known.add(k)
         tally('lookup of a description of several')
@@ -538,9 +563,7 @@ async function act(state,input,ops,row,mode){
       const from=ids.get(low(a)),to=ids.get(low(b))
       const edge=[...want].find(([,e])=>e.kind==='edge'&&e.start===from&&e.end===to)
       need(edge,'no such arrow')
-      const query=values.find(w=>said(w).split(' ').some(k=>lookupBook.kind[k]==='edge'||parameterBook.nodeWord.includes(k)&&!parameterBook.nodeNoun.includes(k)))?.id
-      need(query,'no word for the arrow')
-      calls.push({type:'tool.draw-find',args:{query}},{type:'tool.draw-set',args:{target:edge[0],property:'p.label',value:word(c)}})
+      calls.push({type:'tool.draw-find',args:{query:arrowWord(edge[0])}},{type:'tool.draw-set',args:{target:edge[0],property:'p.label',value:word(c)}})
       found.push([edge[0]]);edge[1].label=c
     }else if(op==='unlink'){
       // "Remove the arrow from A to B": the arrow is looked up by the words for it and its two ends, then deleted.
@@ -548,9 +571,7 @@ async function act(state,input,ops,row,mode){
       const from=ids.get(low(a)),to=ids.get(low(b))
       const edge=[...want].find(([,e])=>e.kind==='edge'&&e.start===from&&e.end===to)
       need(edge,'no such arrow')
-      const query=values.find(w=>said(w).split(' ').some(k=>lookupBook.kind[k]==='edge'||parameterBook.nodeWord.includes(k)&&!parameterBook.nodeNoun.includes(k)))?.id
-      need(query,'no word for the arrow')
-      calls.push({type:'tool.draw-find',args:{query}},{type:'tool.draw-delete',args:{target:edge[0]}})
+      calls.push({type:'tool.draw-find',args:{query:arrowWord(edge[0])}},{type:'tool.draw-delete',args:{target:edge[0]}})
       found.push([edge[0]]);want.delete(edge[0])
     }else if(op==='reverse'){
       // "Turn the arrow from A to B around."

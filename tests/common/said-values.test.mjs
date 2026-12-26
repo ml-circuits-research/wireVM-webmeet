@@ -21,6 +21,11 @@ test('a run after a verb, "with", "as" or a colon that ends at a sign or before 
   assert.ok(offered('Label/verb the edge as/marker only on/marker weekdays').includes('only on weekdays'))
   assert.ok(offered('Write/verb this : first we measure').includes('first we measure'))
 })
+test('a nominal with what the verb makes of it is no text to write',()=>{
+  assert.deepEqual(offered('Make/verb Kiln red/modifier .'),[])
+  assert.deepEqual(offered('Make/verb red ones smaller/modifier .'),[])
+  assert.ok(offered('say/verb prices rise/verb .').includes('prices rise'))
+})
 test('what the reading offers already, a single word and a long run are left out',()=>{
   assert.deepEqual(offered('Write/verb late .'),[])
   assert.deepEqual(offered('say/verb once more .',['once more']),[])

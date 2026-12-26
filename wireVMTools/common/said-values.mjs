@@ -25,6 +25,8 @@ export function saidValues(sentences,known,longest=5){
         // A sentence of its own is offered only whole: its first words are as often an order.
         if(!ends&&(alone||!role(next,'marker','conjunction')))continue
         const run=source.slice(first,last+1),text=run.map(p=>p.value).join(' ')
+        // "Make Kiln red", "the red ones smaller": a nominal and what the verb makes of it, no text to write.
+        if(role(run[0],'head','dependent')&&run.some(p=>role(p,'modifier'))&&run.every(p=>role(p,'head','dependent','modifier')))continue
         if(seen.has(fold(text)))continue
         seen.add(fold(text))
         result.set(text,new Set(run.flatMap(p=>p.wires).map(id=>'u'+sentence+'.'+id)))

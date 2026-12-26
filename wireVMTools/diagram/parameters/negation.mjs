@@ -122,6 +122,11 @@ function reach(rows){
 // outside every negation is not among them.
 // left, from version 19: also what a later sentence names again. "Delete every node but Kiln. And give Kiln a new name" deleted Kiln
 // with the others (26 December): what is left out of all of them stays out of them, whatever is said of it after.
+// The same for one word, for what has no name: "Don't touch the arrow from Kiln to Mill. Remove the arrow into Kiln."
+export function barredWord(context){
+  const barred=(context.sentences??[]).map(rows=>reach(rows))
+  return p=>p.wires.some(id=>barred[p.sentence]?.has(id))
+}
 export function outOfReach(context,scene,left){
   const result=new Map(),sentences=context.sentences??[]
   if(!sentences.length)return result

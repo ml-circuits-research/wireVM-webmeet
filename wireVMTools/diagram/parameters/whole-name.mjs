@@ -148,8 +148,13 @@ function resolvedName(c,scene,a,context){
       if(r)return r
     }
   }
-  if(chosen)return kept()
   const r=completeLabel(c,scene,a,context)
+  // A name that the reading holds in one nominal was offered whole, and the policy chose less of it. "Tenor sax 35"
+  // read as "Tenor" and "sax 35" was not: there was nothing to point at but the piece, so the rule completes it.
+  if(chosen){
+    const span=r?.decision==='rule'?occurrences(all,r.resolved.name)[0]:undefined
+    if(!span||span.length<=spans[0].length||span.slice(1).every((q,k)=>span[k].wires.some((w,n)=>span[k].types[n]==='syntax.nominal'&&q.wires.includes(w))))return kept()
+  }
   if(r?.decision!=='rule'||!spans.length)return r
   // The earlier rule may not put back a word that cannot begin or end a name.
   const old=new Set(folded(hint).split(' ')),added=folded(r.resolved.name).split(' ').filter(w=>!old.has(w))

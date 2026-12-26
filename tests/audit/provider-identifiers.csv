@@ -66,5 +66,5 @@ wireVMTools/diagram/said.mjs,"[""colour"",""detail"",""outline"",""shape"",""siz
 wireVMTools/diagram/selection-menu.mjs,"[""from"",""to"",""tool.draw-arrow"",""tool.draw-delete"",""tool.draw-reverse"",""tool.draw-scale"",""tool.draw-set""]","The edits whose target may be a row of nodes, and the operations and the ends of an arrow opened to a row in version 19"
 wireVMTools/common/adjacent.mjs,"[""marker"",""conjunction"",""auxiliary"",""negation""]",Slots of the syntax schema.
 wireVMTools/diagram/parameters/described.mjs,"[""away"",""filler"",""near"",""objects"",""reason=no node stands there"",""reason=several nodes stand there"",""relative"",""several"",""toward""]",Names of the lists of the book of descriptions and fields of the result of a description.
-wireVMTools/diagram/parameters/arrow-phrase.mjs,"[""objects"",""reason=an arrow told by its ends""]",Fields of the result of a description of arrows.
+wireVMTools/diagram/parameters/arrow-phrase.mjs,"[""auxiliary"",""from"",""id"",""objects"",""reason=an arrow told by its ends"",""role=either"",""sure"",""to"",""verb""]",Fields of the result of a description of arrows.
 wireVMTools/common/said-values.mjs,"[""as"",""with""]",Two words of grammar after which a text to be written stands.

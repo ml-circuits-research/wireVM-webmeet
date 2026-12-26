@@ -4,7 +4,8 @@
 // at that is the whole name. On the path of the page that is so in 20 of 261 development requests (25 December).
 // The machine offers every run of two content words that no cut and no sign parts and that is no value yet. Which
 // of them is a name is the policy's to choose. No word is named here: a word of grammar, by the word library, opens
-// no run and stands inside none; a number or a capital letter by itself may close one ("Server Two", "Store A"). A
+// no run and stands inside none; a number or a capital letter by itself may close one ("Server Two", "Store A",
+// "Tenor sax 35": it does not count among the two). A
 // stretch between two signs that the reading keeps in one piece, "dialect atlas" in "Speakers ==> dialect atlas ==>
 // phonetic notes", is offered whole, up to four words, small words among them.
 // There it gives back 12 of 25 names for 0.9 values more on 24 a part. A first measure of the same evening said 103 of
@@ -39,9 +40,9 @@ export function adjacentValues(sentences,known,longest=2){
     const closing=p=>p&&!p.literal&&(numberOf(p.value)!==null||letter.test(p.value))
     for(let first=0;first<source.length;first++){
       if(!content(source[first]))continue
-      for(let last=first+1;last<source.length&&last-first<longest;last++){
+      for(let last=first+1;last<source.length&&last-first<=longest;last++){
         const p=source[last]
-        if(p.boundary||!content(p)&&!closing(p))break
+        if(p.boundary||!content(p)&&!closing(p)||last-first===longest&&!closing(p))break
         if(p.whole===undefined||p.whole!==source[first].whole)offer(sentence,source.slice(first,last+1))
         if(!content(p))break
       }

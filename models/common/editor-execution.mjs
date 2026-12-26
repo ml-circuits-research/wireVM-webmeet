@@ -258,9 +258,10 @@ export const executions=Object.freeze({
     splitter:'cutter-r3.json'
   }),
   19:Object.freeze({
-    host:Object.freeze({...light,layoutOrder:true,variedReplies:true,reshapeArranges:true,fullReplies:true,setTargets:2,saidAnswers:true,describedLookup:true,saidValues:true}),
+    host:Object.freeze({...light,layoutOrder:true,variedReplies:true,reshapeArranges:true,fullReplies:true,setTargets:2,saidAnswers:true,describedLookup:true,adjacentValues:true,saidValues:true}),
     // Under test: 18 where an arrow may start or end at a row of nodes and a row of arrows may be reversed, and where
-    // a text to be written that is no nominal is offered whole (wireVMTools/common/said-values.mjs). An archive
+    // a text to be written that is no nominal, and a name that the reading divides, are offered whole
+    // (wireVMTools/common/said-values.mjs, adjacent.mjs). An archive
     // needs a fit for this version: its menu is another one.
     extensions:true,
     // Read before the menu is compiled, as extensions is: the slots that take a row (selection-menu.mjs, table 2).
