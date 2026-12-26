@@ -63,6 +63,25 @@ one decision over 85 wires, one thread (`speed.py`):
 | eight questions | 58.0 | 87.5 | 79.2 | 1.54 ms |
 | links only, then eight questions | 53.8 | 82.7 | 80.2 | 4.56 ms |
 
+The algebra of the wires, tried in the same way. "Sorted" reads a wire after every wire it names. "The owner's form" writes a wire as
+TYPE + KEY ⊙ value for each key, one code for a repeated key and KEY ⊙ NUMBER of its appearances, with no ADDRESS pair. Two figures are two fits:
+
+| Reading | Wires | Out | Whole requests |
+| --- | --- | --- | --- |
+| two layers | as today | as today | 69.1, 69.0 |
+| two layers | sorted | as today | 72.0, 69.3 |
+| two layers | sorted, links one, two and three away added apart | as today | 70.2 |
+| two layers | sorted, the owner's form | as today | 73.3 |
+| two layers | sorted | each argument said in pieces, each piece cleaned in its own list | 67.7 |
+| one layer | as today; sorted | as today | 67.5, 69.0; 68.7, 67.6 |
+| five layers | as today | as today | 71.3 |
+| five layers | sorted, the owner's form | as today | 74.4 |
+| five layers | as today | one vector, codes joined by BUNDLE | 59.8 |
+| five layers | as today | one vector, codes joined by BIND | 54.7 |
+
+With BIND the nearest wrong wire is 0.06 to 0.15 alike and not 0.73 to 0.89, and the fit is worse: a code of which one part is wrong is like
+nothing at all, so a half-learned answer finds no neighbour. Pieces, each cleaned by itself, are the best form of the idea so far.
+
 The links were tried only with the eight questions after them, which are weak by themselves, so this says little of links alone.
 
 `where.mjs`: once the syntax is read (136 ms), a message takes 429 ms with wireVSS, 384 of them in the five layers, and 104 ms with toolVSS, 55
