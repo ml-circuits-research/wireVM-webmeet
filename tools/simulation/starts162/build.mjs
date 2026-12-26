@@ -23,6 +23,8 @@ import referenceBook from '../../../wireVMTools/diagram/reference-book.mjs'
 import parameterBook from '../../../wireVMTools/diagram/parameters/book.mjs'
 import describedBook from '../../../wireVMTools/diagram/described-book.mjs'
 import {formOf,requestScope} from '../../../wireVMTools/diagram/parameters/scope.mjs'
+import {quantityOf,countOf} from '../../../wireVMTools/diagram/parameters/quantity.mjs'
+import {classify} from '../../../wireVMTools/diagram/parameters/property.mjs'
 import {findParameters} from '../../../wireVMTools/diagram/parameters/references.mjs'
 import {outOfReach} from '../../../wireVMTools/diagram/parameters/negation.mjs'
 import {positions,need,Skip} from './place.mjs'
@@ -692,20 +694,32 @@ async function act(state,input,ops,row,mode){
         ids.set(low(label),id);known.add(id);want.set(id,{kind:'node',label,colour:'grey',shape:'rounded',size:'medium'})
       }
     }else if(op==='count'){
-      // ["count",10]: "Create 10 nodes". The policy points at the number with the word for nodes; the node tool
-      // names them L and the next free numbers.
-      const name=values.filter(w=>{const t=said(w).split(' ');return t.some(k=>k===String(a)||parameterBook.cardinal[k]===a)&&t.some(k=>parameterBook.nodeNoun.includes(k))})
-        .sort((x,y)=>said(x).length-said(y).length)[0]?.id
+      // ["count",10], or with what the words say of the nodes: ["count",3,{colour:"red",shape:"square",size:"small"}],
+      // ["count",3,{name:"payment"}] for "3 payment nodes". The policy points at the group of words that holds the
+      // number and the word for nodes, or at its nearest piece; the node tool reads it. The piece is one from which
+      // the tool reads what is declared, so a message that the tool reads otherwise gives no row.
+      const {name:own,...look}=b??{},context=requestScope(sentences(syntax,sourceOrder))
+      const reads=w=>{
+        const q=quantityOf(active.host,context,said(w))
+        return q&&q.count===a&&low(q.stem.trim())===low(own??parameterBook.seriesStem)&&
+          ['colour','shape','size'].every(k=>q.look[k]===(look[k]&&classify(active.host,{kind:'node'},look[k])?.value))&&q
+      }
+      const near=values.map(w=>({w,q:reads(w)})).filter(x=>x.q).map(({w,q})=>{
+        const t=said(w).split(' '),stated=q.parts.find(p=>p!==q.head&&countOf(p.key)!==undefined)
+        return {id:w.id,length:t.length,whole:t.includes(q.head.key)&&(!stated||t.includes(stated.key)),head:t.includes(q.head.key)}
+      })
+      const name=near.sort((x,y)=>y.whole-x.whole||y.head-x.head||x.length-y.length)[0]?.id
       need(name,'number of nodes not reachable')
       calls.push({type:'tool.draw-node',args:{name}})
-      let from=0
+      const stem=own?own+' ':parameterBook.seriesStem;let from=0
       for(const o of want.values()){
-        const label=String(o.label??''),stem=parameterBook.seriesStem
-        if(o.kind==='node'&&label.startsWith(stem)&&label.length>stem.length&&[...label.slice(stem.length)].every(ch=>'0123456789'.includes(ch)))from=Math.max(from,+label.slice(stem.length))
+        const label=low(o.label??'')
+        if(o.kind==='node'&&label.startsWith(low(stem))&&label.length>stem.length&&[...label.slice(stem.length)].every(ch=>'0123456789'.includes(ch)))from=Math.max(from,+label.slice(stem.length))
       }
       for(let k=1;k<=a;k++){
-        const id='obj'+(++serial),label=parameterBook.seriesStem+(from+k)
-        ids.set(low(label),id);known.add(id);want.set(id,{kind:'node',label,colour:'grey',shape:'rounded',size:'medium'})
+        const id='obj'+(++serial),label=stem+(from+k),node={kind:'node',label,colour:'grey',shape:'rounded',size:'medium'}
+        for(const [k,v] of Object.entries(look))node[k]=classify(active.host,{kind:'node'},v).value
+        ids.set(low(label),id);known.add(id);want.set(id,node)
       }
     }else if(op==='list'){
       // ["list"]: a question about the drawing as a whole. The drawing is read out and nothing changes.

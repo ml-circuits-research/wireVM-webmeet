@@ -120,3 +120,20 @@ test('the same words pointed at twice give their nodes once',()=>{
   assert.equal(parameters(full,empty,'node',{name:'7 new random nodes'},context).series.length,7)
   assert.throws(()=>parameters(full,empty,'node',{name:'random nodes'},context),/on the drawing already/)
 })
+test('a couple of small boxes: the quantity is a noun of its own, and the whole of it can be pointed at',()=>{
+  const couple=()=>{
+    const rows=[wire('c','syntax.clause',atom('form','imperative'),str('verb','Add'),ref('complement','q')),
+      wire('q','syntax.nominal',str('dependent','a'),str('head','couple'),ref('modifier','of')),
+      wire('of','syntax.phrase',str('marker','of'),ref('complement','n')),wire('n','syntax.nominal',str('dependent','small'),str('head','boxes'))]
+    rows.sourceOrder=[['Add','c'],['a','q'],['couple','q'],['of','of'],['small','n'],['boxes','n']].map(([value,k],i)=>({value,first:i,last:i,wires:[k]}))
+    return requestScope([rows])
+  }
+  for(const hint of ['couple of small boxes','small boxes','couple']){
+    const a=parameters(full,empty,'node',{name:hint},couple())
+    assert.deepEqual([a.series,a.look],[['L1','L2'],{size:'small'}],hint)
+  }
+})
+test('a word for an arrow between the nodes and two names of one stem: the names are its ends, not a series',()=>{
+  assert.deepEqual(ask('5 nodes',empty,['5','nodes'],'connect','N1','to','N3').series,['L1','L2','L3','L4','L5'])
+  assert.deepEqual(ask('3 red nodes',empty,['3','red','nodes'],'N1','to','N3'),{name:'N1',series:['N1','N2','N3'],look:{colour:'red'}})
+})

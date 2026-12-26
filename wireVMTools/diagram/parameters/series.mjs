@@ -30,6 +30,8 @@ const whole=word=>{
   const n=numbered(word)
   return n?(n.stem?undefined:n.number):Object.hasOwn(book.cardinal,String(word).toLowerCase())?book.cardinal[String(word).toLowerCase()]:undefined
 }
+// How the nodes look, where their group of words says so and speaks of as many.
+const looks=(some,count=some?.count)=>some?.count===count&&Object.keys(some?.look??{}).length?{look:some.look}:{}
 export function seriesParameters(c,scene,a,context){
   const hint=String(a.name??'').toLowerCase()
   const said=hint.split(' ').filter(Boolean)
@@ -49,6 +51,7 @@ export function seriesParameters(c,scene,a,context){
   }
   const same=(x,y)=>x.stem.toLowerCase()===y.stem.toLowerCase()
   // The two ends of a series that starts at a place of the message.
+  const arrow=p=>!p.literal&&(isEdge(lookup.kind,p)||!!formAmong(p.key,described.link))
   const seriesAt=i=>{
     // Both ends in one word, with a sign of range inside: "A1-A5".
     for(const sign of book.rangeWord){
@@ -82,13 +85,15 @@ export function seriesParameters(c,scene,a,context){
     const end=j+last.parts.length
     const several=[...line.slice(Math.max(0,i-3),i),...line.slice(end,end+3)].some(p=>!p.literal&&
       p.sentence===first.parts[0].sentence&&book.nodeNoun.includes(p.key)&&p.key.endsWith('s'))
+    // "Add 5 nodes and connect N1 to N5": between the word for nodes and the names stands a word for an arrow.
+    const noun=line.findLastIndex((p,k)=>k<i&&!p.literal&&p.sentence===first.parts[0].sentence&&book.nodeNoun.includes(p.key))
+    if(marked&&noun>=0&&line.slice(noun+1,i).some(arrow))return
     if(several||count!==undefined)return [first,last]
     // Without it, "Make Step 1 to Step 4", "I need W1 to W5 in a row": the policy that chose to add a node there
     // chose a series, unless the words speak of an arrow or name what is on the drawing. Two numbers side by side
     // are the two ends of an arrow, and so are far ones. Owner, 24 December: "create 5 nodes with labels A1.. A5";
     // 436 written messages say it so and none was taught (26 December).
     const opening=line.slice(0,i).filter(p=>p.sentence===first.parts[0].sentence)
-    const arrow=p=>!p.literal&&(isEdge(lookup.kind,p)||!!formAmong(p.key,described.link))
     const drawn=x=>scene.objects.some(o=>String(o.label).toLowerCase()===(x.stem+x.number).toLowerCase())
     // Nothing but "Stage 1 to Stage 3", or a second pair of the same stem beside it: arrows.
     const pairs=line.filter((p,k)=>{const x=nameAt(k),y=x&&line[k+x.parts.length]&&book.rangeWord.includes(line[k+x.parts.length].key)&&nameAt(k+x.parts.length+1);return y&&same(x,first)&&same(y,first)}).length
@@ -113,7 +118,7 @@ export function seriesParameters(c,scene,a,context){
     if(count!==undefined&&count!==size)
       refuse([counted,...chosen],'the number and the series differ','The message asks for '+count+' nodes and names '+size+', '+first.stem+first.number+' to '+last.stem+last.number+'. Which is it?')
     const names=Array.from({length:size},(_,k)=>first.stem+(first.number+k))
-    return note('name',a,scope,'rule',{name:names[0],series:names},chosen,'a series of names')
+    return note('name',a,scope,'rule',{name:names[0],series:names,...looks(quantityOf(c,context,a.name),size)},chosen,'a series of names')
   }
   // A number of nodes and no name.
   const some=quantityOf(c,context,a.name)
@@ -128,5 +133,5 @@ export function seriesParameters(c,scene,a,context){
     if(n&&n.stem.toLowerCase()===some.stem.toLowerCase()&&n.number>from)from=n.number
   }
   const names=Array.from({length:some.count},(_,k)=>some.stem+(from+1+k))
-  return note('name',a,scope,'rule',{name:names[0],series:names,...(Object.keys(some.look).length?{look:some.look}:{})},some.parts,'a number of nodes without names')
+  return note('name',a,scope,'rule',{name:names[0],series:names,...looks(some)},some.parts,'a number of nodes without names')
 }
