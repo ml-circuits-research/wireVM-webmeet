@@ -1,30 +1,32 @@
-# Status · 26 December 2026, 07:51
+# Status · 26 December 2026, 08:47
 
 Rewritten each time. Next steps, the owner's decisions and questions for the review: [PLAN.md](PLAN.md). The other session's answer: [review.md](review.md).
 
 **On the page: wireVSS 4.0.175**, since 26 December, 06:57 (nlu-demo `e4b23ad6`, tag `webmeet-4.0.175`, build `04624206fc4020df`, archive `d9aa192020ea7dd3…`, **version 18** of execution, tools of `bf980a5`, reader package `fff88f4e…` of soplang-nlu `86808dec`). It is the mean of the three passes of `runs/v36` and replaces 3.0.174. Published once, at the end of the round, as the owner asked on 25 December, 23:29, after the review of 06:55: on its five hidden sets every line is equal or better, and nodes lost unasked fall from 14 to 5. The 136 files of the build on the public page are the ones checked here.
 
-**`models/review/candidate.zip`** is the same archive. The next candidate is `v37`: job `gpu-2cd2504931e8`, started 07:09 from the mean of `v36` on 113,007 rows (round 16 and the repaired conversations), three passes, ends about 08:40. Its first pass, 07:41: 706 whole drawings (first pass of `v36`: 696), set 2 229 of 325 with 11 that destroy a node (`v36`: 227 and 14), set 3 21 of 40 (19).
+**`models/review/candidate.zip`** is `v37` since 08:47: archive `79d008e7f030040f…`, version 18, tools of `main` (`6e0ddb7` and later, with the repairs below), the mean of three passes from the mean of `v36` on 844,934 rows, 113,007 of them new (round 16 and the repaired conversations), step 0.00006, 07:09 to 08:43. On ordinary requests it is level with the page; it is better on the rare operations and on kept-out messages, and it loses fewer nodes.
 
 ## Measured, in percent
 
-| | cases | 3.0.174 | `v35` | **4.0.175** (`v36`) |
+| | cases | 3.0.174 | **4.0.175** (`v36`, on the page) | `v37` (candidate) |
 | --- | ---: | ---: | ---: | ---: |
-| **1. Development sets**, steps asked: done | ~4,600 steps | 80 | 80 | **84** |
-| steps ignored | | 9 | 9 | **7** |
-| steps done wrong | | 11 | 11 | **9** |
-| whole drawings right | 1,049 | 62 | 63 | **69** |
-| changes to a drawing right | 300 | 91 | 90 | 91 |
-| a node that should stay is gone | 1,049 | 1.4 | 1.0 | **0.8** |
-| negations exact | 89 | 54 | 70 | **71** |
-| **2. Operations missing from the data until now**: message right | 325 | 5 | 67 | **70** |
-| a node destroyed | 325 | 12 | **3** | 4 |
-| **3. Requests no tool can serve**: said so, drawing untouched | 40 | 0 | 38 | **48** |
-| **4. Written messages kept out of the fits**: message right | 1,918 | 68 | 84 | **85** |
-| a node destroyed | 1,918 | 2.7 | **1.5** | **1.5** |
-| of these, the node is not named ("the last two") | 739 | 65 | 85 | **88** |
+| **1. Development sets**, steps asked: done | ~4,360 steps | 80 | **84.1** | 84.2 |
+| steps ignored | | 9 | **6.5** | 6.4 |
+| steps done wrong | | 11 | **9.4** | 9.5 |
+| whole drawings right | 1,049 | 62 | **69** | 69 (728) |
+| changes to a drawing right | 300 | 91 | **91** | 92 |
+| a node that should stay is gone | 1,049 | 1.4 | **0.8** | 0.7 |
+| negations exact | 89 | 54 | **71** | 71 |
+| **2. Operations missing from the data until 26 December**: message right | 325 | 5 | **70** | 72 |
+| a node destroyed | 325 | 12 | **4** | 3 |
+| **3. Requests no tool can serve**: said so, drawing untouched | 40 | 0 | **48** | 55 |
+| **4. Written messages kept out of the fits**: message right | 1,918 | 68 | **85** | 86 |
+| a node destroyed | 1,918 | 2.7 | **1.5** | 1.1 |
+| of these, the node is not named ("the last two") | 739 | 65 | **88** | 89 |
+| **5. Round 17**, wordings written because the page fails on them, seen by neither: message right | 597 | | | 26 |
 
 - **Sets 2 to 4 are now compared as a visitor sees the drawing** (`messages.mjs`): the same nodes and arrows by name, whatever the order they were made in, places only where the message asks for them. Until 05:50 a drawing made in another order counted as wrong; that hid 13 to 24 messages of set 4 for each model.
+- Set 5: 600 of the messages of round 17 with an arrow, built without the rule of the tool on arrows so that nothing is left out that the rule spoils; played by the second pass of `v37`, which was not taught them. It is in the training data from the next fit on.
 - Set 1: `cases/starts162` and `edits`, development material, read many times. The three passes of `v36` gave 696, 708 and an unmeasured third; their mean 722 whole drawings of 1,049; 3.0.174 has 649.
 - Sets 2 and 3: `cases/context/othertools`, written by Opus on 26 December. The candidates were compared on them. Set 3 has 40 cases: 38 and 48 are 15 and 19 of them.
 - Set 4: a twelfth of the written conversations, never trained on. The same writers wrote the training data, so it is easier than real use. Its failures were read.
