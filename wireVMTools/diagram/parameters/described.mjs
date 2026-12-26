@@ -114,11 +114,14 @@ export function describedNodes(c,scene,span,context,focus=''){
   }
   if(words.some(p=>p.symbol||p.literal))return
   const has=list=>words.some(p=>is(list,p))
+  // "The other two get blue" with the hint "the other": the number and the noun after it belong to the description.
+  if(has('rest'))for(let i=line.indexOf(span.at(-1))+1;i&&i<line.length&&!line[i].symbol&&!inName.has(line[i])&&
+    (isHead(kinds,line[i])||numberOf(line[i].key)?.kind==='cardinal');i++)words=[...words,line[i]]
   fresh||=has('fresh')
   if(has('rest')){
     // All that the message neither names nor has looked up before this.
     const whole=context.completeReading?requestScope(context.completeReading).parts:parts
-    const spoken=new Set([...objectMentions(whole,scene).map(m=>m.id),...context.references.map(r=>r.id)])
+    const spoken=new Set([...objectMentions(whole,scene).map(m=>m.id),...context.references.map(r=>r.id),...context.spoken??[]])
     if(!spoken.size)return
     rows=rows.filter(o=>!spoken.has(o.id));reason.push('the rest')
   }

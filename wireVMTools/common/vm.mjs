@@ -79,7 +79,7 @@ export function begin(c,parse,s,sentences,provided=[]){
   const state=context(c,s),inputs=[...perception(c,sentences,s.index),...provided]
   // The words of the message in order, and the nodes it names itself.
   const said=sentences.flatMap(rows=>(rows.sourceOrder??[]).flatMap(p=>String(p.value).split(' ')))
-  const register={mentions:s.mentions??[],named:mentioned(s.scene.objects.filter(o=>o.kind==='node'),said)}
+  const register={mentions:s.mentions??[],named:mentioned(s.scene.objects.filter(o=>o.kind==='node'),said),groups:s.namedGroups}
   for(const w of provided)check(['vm.value','draw.selection'].includes(w.type)&&get(w,'source')==='user',
     'Controls can only supply current literal values and selections')
   const mem=new Map(),calls=[],events=[]
@@ -118,6 +118,8 @@ export function begin(c,parse,s,sentences,provided=[]){
   const scope=c.connectHints||c.endpointHints||c.targetHints||c.segmentValues||c.parameterRules&&Object.values(c.parameterRules).some(Boolean)?
     requestScope(sentences,c.segmentValues):undefined
   if(scope&&sentences.preceding)scope.preceding=sentences.preceding
+  // The nodes that earlier parts of this message spoke of, those deleted since among them.
+  if(scope&&s.namedGroups)scope.spoken=s.namedGroups.slice(1).flat()
   const parameterLog=scope?.notes??(quantity||relation?[]:undefined)
   let {scene,focus,pending,names}=s
   // Kept by the virtual machine beside the register of the conversation, outside the drawing: whether drawing from
@@ -278,6 +280,12 @@ export function begin(c,parse,s,sentences,provided=[]){
     const fresh=mentioned(scene.objects.filter(o=>o.kind==='node'),said,worked)
     const mentions=fresh.length?fresh:(s.mentions??[]).filter(k=>scene.objects.some(o=>o.id===k))
     const session={...s,...stacks(s,history,changed),scene,focus,pending,names,last,mentions,index:s.index+2}
+    // For the later parts of the same message (installCircuits): what this part spoke of, as one group.
+    if(s.namedGroups){
+      const nodes=new Set([...s.scene.objects,...scene.objects].filter(o=>o.kind==='node').map(o=>o.id))
+      const group=[...new Set([...register.named,...fresh,...worked])].filter(id=>nodes.has(id))
+      session.namedGroups=group.length?[...s.namedGroups,group]:s.namedGroups
+    }
     if(Object.keys(story).length)session.story=story
     session.current=graph.replace('clock',[clock(session)])
     session.world=world

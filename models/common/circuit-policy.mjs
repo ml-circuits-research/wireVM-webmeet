@@ -117,7 +117,8 @@ export function installCircuits(model,project=syntaxCircuits,{link=false}={}){
     const {parts,original}=project(reading)
     if(parts.length<=1)return plain(await run(runtime,state,reading))
     const steps=[]
-    let current=state,preceding
+    // namedGroups: the nodes named together so far, those of the message before first (common/register.mjs).
+    let current={...state,namedGroups:[state.mentions??[]]},preceding
     for(const part of parts){
       // Keep the full, already formalized message available to a selected
       // tool. Only the current part supplies argument pointers to the model.
@@ -134,8 +135,9 @@ export function installCircuits(model,project=syntaxCircuits,{link=false}={}){
       if(!result.error&&!result.cancelled)current=result.session
     }
     const whole=assembleCircuits(state,steps,original.map(p=>p.joins))
-    if(whole.session&&'messageIndex' in whole.session){
-      const {messageIndex,...session}=whole.session
+    // Where every part failed the session is the one before the message, untouched.
+    if(whole.session&&whole.session!==state){
+      const {messageIndex,namedGroups,...session}=whole.session
       whole.session=session
     }
     return whole

@@ -89,8 +89,9 @@ export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same,scope,regist
   }else if(op==='find'){
     // An expression that points at what the conversation named before is resolved by the virtual machine from
     // its register. Everything else is looked up on the drawing.
-    const said=c.conversationRegister&&register?
-      bound(registerBook,{mentions:register.mentions.filter(k=>scene.objects.some(o=>o.id===k)),focus},a.query,register.named):undefined
+    const meant=c.conversationRegister&&register?
+      bound(registerBook,{mentions:register.mentions.filter(k=>scene.objects.some(o=>o.id===k)),focus,groups:register.groups},a.query,register.named):undefined
+    const said=meant?.objects.every(k=>scene.objects.some(o=>o.id===k))?meant:undefined
     const result=said?{status:'found',objects:said.objects,basis:said.objects.map(()=>said.basis)}:
       resolveReference(c,scene,a.query,focus,scope,{type:'tool.draw-find',args,mem,evidence})
     // The name that was looked for in vain stays with the empty result.

@@ -3,6 +3,8 @@
 // policy resolves nothing: both receive the nodes.
 //   mentions   the nodes the message before named or worked on, in the order of naming
 //   focus      the node last talked about
+//   groups     in a later part of a message: the nodes named together, those of the message before first, then those
+//              of each earlier part that named any
 // The words come from the register book of the editor: group (both, them, all three), rest (the other one, the
 // rest) and order (the first, the last). No word is written here.
 const fold=s=>String(s??'').normalize('NFKC').toLowerCase().trim().replace(/\s+/gu,' ')
@@ -26,17 +28,22 @@ export function mentioned(nodes,words,touched=[]){
 // One expression of the current request against the register. named: the nodes the current request names itself.
 // Returns the nodes and why, or nothing when the expression is not of this kind or the register cannot settle it.
 export function bound(book,register,expression,named=[]){
-  const text=fold(expression),{mentions=[],focus=''}=register
+  const text=fold(expression),{mentions=[],focus='',groups=[]}=register
   if(Object.hasOwn(book.group??{},text)){
     const count=book.group[text]
     if(mentions.length>=2&&(!count||count===mentions.length))return {objects:mentions.slice(),basis:'mentioned before'}
     return
   }
   if((book.rest??[]).includes(text)){
-    // "The other one" is said against a node: one the request names, or the one last talked about.
-    const against=named.length?named:focus?[focus]:[]
-    const rest=mentions.filter(id=>!against.includes(id))
-    if(against.length&&rest.length&&rest.length<mentions.length)return {objects:rest,basis:'the rest of what was mentioned'}
+    // "Colour Audit pink, and the other one teal." runs in two parts, and the first left only Audit in the register.
+    // The latest nodes named together of which the message has spoken of some, and not of all, are the ones meant.
+    // Otherwise it is said against a node the request names, or the one last talked about.
+    const later=groups.length>1,spoken=new Set(later||named.length?named:[focus])
+    for(const group of later?groups.toReversed():[mentions]){
+      const rest=group.filter(id=>!spoken.has(id))
+      if(rest.length&&rest.length<group.length)return {objects:rest,basis:'the rest of what was mentioned'}
+      for(const id of group)spoken.add(id)
+    }
     return
   }
   if(Object.hasOwn(book.order??{},text)&&mentions.length>=2){

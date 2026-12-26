@@ -23,6 +23,15 @@ test('group, rest and order are resolved from the register, and nothing is guess
   assert.equal(bound(book,{mentions:[],focus:''},'the first'),undefined)
   assert.equal(bound(book,three,'Billing'),undefined)
 })
+test('in a later part of a message, the other one is the rest of the latest nodes named together',()=>{
+  const other=(groups,named=[],mentions=groups.at(-1))=>bound(book,{mentions,focus:mentions.at(-1),groups},'the other one',named)?.objects
+  assert.deepEqual(other([['obj2','obj3'],['obj3']]),['obj2'])                 // "Colour Day shift pink, and the other one teal."
+  assert.deepEqual(other([['obj1','obj4'],['obj1','obj2']]),['obj4'])          // "Arrow from Billing to Audit. Same for the other one."
+  assert.deepEqual(other([[],['obj1','obj2'],['obj1']]),['obj2'])              // "Take Billing and Audit. Make Billing red and the other one blue."
+  assert.deepEqual(other([['obj1','obj2','obj3'],['obj1'],['obj2']]),['obj3']) // "Billing red, Audit green, the other one blue."
+  assert.equal(other([[],['obj1','obj2']]),undefined)                          // not one of the two that were just coloured
+  assert.deepEqual(other([['obj1','obj2']],[],['obj1','obj2']),['obj1'])       // nothing named yet in this message: against the focus
+})
 
 // Through the virtual machine: what a message leaves for the next one.
 import {after} from 'node:test'
