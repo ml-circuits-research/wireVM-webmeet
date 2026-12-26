@@ -31,6 +31,8 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 here = Path(__file__).resolve()
+sys.path.insert(0, str(here.parent))
+from spaced import spaced
 root = here.parents[4]
 batch = root/'sop-llm-dataset/datasets/common/simulation/batches/starts162'
 corpora = root/'webmeet-dataset/corpus-annotations/train'
@@ -143,6 +145,8 @@ def call(n):
         try: d = json.loads(l)
         except Exception: continue
         if not isinstance(d.get('turns'), list) or 'board' not in d: continue
+        try: spaced(d['turns'])
+        except (KeyError, TypeError): continue
         d['id'] = '%s%03d' % (tag, len(rows)+1); rows.append(d)
     if len(rows) < 20: return tag, kind, len(rows), 0, 0
     raw = work/('conv-'+tag+'.raw.jsonl')
