@@ -84,6 +84,7 @@ Criteriul e cel cerut de proprietar la 15:37: fiecare lucru se judecă după pri
 - **26 decembrie, 15:37.** O regulă sau o tăiere se judecă după cât e de corectă ca principiu; testele pot să nu fie realiste, deci criteriul e calitativ, nu numeric. Cererile de felul „add 7 new random nodes” intră pe lista de probleme. → *În vigoare.*
 - **26 decembrie, 17:40.** toolLLM și toolVSS, fiecare în cea mai nouă versiune, intră în „Compare models” indiferent de cifre. → *La publicarea următoare. Pe pagină e deja toolVSS antrenat cu datele lui v38; se reantrenează pe datele lui v39, după wireVSS.*
 - **26 decembrie, 17:45.** Fișierele temporare nu stau în folderul depozitului. → *De făcut după antrenările de diseară: `runs/` (158 GB, ignorat de git) se mută în `sopworlds/runs/wireVM-webmeet`, lângă cel al lui soplang-nlu, cu o legătură pe locul vechi. Pachetele unei versiuni se șterg singure după ultima ei antrenare.*
+- **26 decembrie, 17:47.** Antrenările vechi se șterg; rămâne doar ce se folosește. → *Făcut pentru experimentele din 14–18 decembrie (141 GB); resturile din `runs/` sunt puse deoparte și se șterg după ce antrenarea lui v39 pornește fără ele. Textele lor stau arhivate în `local-data/old-trainings-text`. Seturile de test și programele care stăteau în foldere temporare sunt în git: `kept162` în nlu-demo, `tools/simulation/measures` aici. În afara git a rămas modelul de la care pornește fiecare antrenare (`runs/repair112`, 5 MB, cu o copie în `local-data`).*
 
 ## Ce vreau verificat la review
 
