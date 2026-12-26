@@ -157,6 +157,8 @@ export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same,scope,regist
     check(!history,'Use history commands separately.')
     const old=scene
     let series
+    // What the drawing says already, where the call asks for nothing new.
+    let already
     if(['undo','redo','reset'].includes(op)){
       check(revision==='rev','History must be first')
       history=op
@@ -315,7 +317,16 @@ export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same,scope,regist
       }else if(op==='node'&&a.series){
         for(const name of a.series)[scene,focus]=edit(c,scene,op,{...a,name,series:undefined},newInTurn)
         series=a.series
-      }else [scene,focus]=edit(c,scene,op,a,newInTurn)
+      }else try{
+        [scene,focus]=edit(c,scene,op,a,newInTurn)
+      }catch(error){
+        // "Colour Kiln red and everything else blue", where Kiln is red: what is asked for is so, which is no failure,
+        // and the rest of the message goes on. The policy is shown the node as it stands, the visitor reads that it
+        // was so already.
+        if(!error.already)throw error
+        focus=a.target
+        already='“'+item(focus).label+'”'+error.message.slice(error.message.indexOf(' already has that '))
+      }
     }
     const removed=old.objects.filter(o=>!scene.objects.some(n=>o.id===n.id)).map(o=>o.id)
     matches=[]
@@ -323,13 +334,13 @@ export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same,scope,regist
     revision=add('revision',atom('number',scene.revision),ref('by',by)).id
     for(const o of scene.objects){
       if(!mem.has(o.id))put(handle(o))
-      if(!old.objects.some(q=>same(q,o)))put(view(c,id(),o,revision))
+      if(!old.objects.some(q=>same(q,o))||already&&o.id===focus)put(view(c,id(),o,revision))
     }
     if(focus)add('focus',ref('object',focus))
     if(op==='bar')put(bar(id(),[a.label,new Map(scene.bars).get(a.label)]))
     const name=focus?item(focus).label:''
     // From version 11 the reply is a sentence about what changed; before it, the name of the operation.
-    answer(series?.said??(series?c.fullReplies?saidSeries(series):series.length+' nodes, '+series[0]+' to '+series.at(-1)+'.':
+    answer(already??series?.said??(series?c.fullReplies?saidSeries(series):series.length+' nodes, '+series[0]+' to '+series.at(-1)+'.':
       c.fullReplies?saidEdit(c,history||op,a,old,scene):op+(name?' '+name:'')+'.'),'changed',focus?[focus]:[],removed)
   }
   if(scope?.selected&&scope.notes[traceOffset])scope.notes[traceOffset].selected=scope.selected

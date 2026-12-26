@@ -84,3 +84,13 @@ test('the drawing is cleared only where the message has a word of clearing',()=>
   // Without the rule the tool does as it is told.
   assert.deepEqual(parameters({...rules,parameterRules:{name:true}},state.scene,'clear',{},said('Arrange','everything','ring')),{})
 })
+test('a node that already has the colour asked for is no failure, and the edits after it are made',async()=>{
+  const {state,id}=board(),said=[['Kiln','red','Broker','blue'].map((v,i)=>wire('n'+i,'syntax.nominal',str('head',v)))]
+  const red={type:'tool.draw-set',args:{target:id('Kiln'),property:'p.colour',value:'literal.red'}},blue={type:'tool.draw-set',args:{target:id('Broker'),property:'p.colour',value:'literal.blue'}}
+  const r=await run(state,[red,blue],active,said)
+  assert.equal(r.error,undefined)
+  assert.deepEqual(r.receipts.map(c=>c.status),['changed','changed'])
+  assert.match(JSON.stringify(r.receipts[0]),/“Kiln” already has that colour\./)
+  const colour=k=>nodes(r.session.scene).find(o=>o.id===id(k)).colour
+  assert.deepEqual([colour('Kiln'),colour('Broker')],['red','blue'])
+})

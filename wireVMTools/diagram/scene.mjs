@@ -268,7 +268,7 @@ function apply(config,scene,op,a){
     if(!Object.entries(patch).some(([k,v])=>v!==o[k])){
       const target=o.kind==='edge'?node(o.start).label+' → '+node(o.end).label:o.label
       if(op==='redirect'||op==='reconnect')throw Error('That arrow already runs from '+node(o.start).label+' to '+node(o.end).label+'.')
-      throw Error(target+' already has that '+(a.property||Object.keys(patch)[0])+'.')
+      throw Object.assign(Error(target+' already has that '+(a.property||Object.keys(patch)[0])+'.'),{already:true})
     }
     return update([{...o,...patch}])
   }
