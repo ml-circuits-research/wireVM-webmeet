@@ -78,16 +78,18 @@ if way == 'tied':
     torch.cuda.empty_cache()
 keyed = 'once' in tags; assert not (keyed and way == 'tied'); named = {h: (kind, key, held) for kind, key, held, n, h in json.loads((here/'keys.json').read_text())} if keyed else {}
 if keyed:
+    # TYPE*type + SOURCE*source + for every key KEY*value and VALUE*value, a link as KEY*reference, and KEY*NUMBER n where the key is repeated (owner, 26 December,
+    # 23:30). Without ADDRESS*session, once for the wire and once more for every link, which says nothing and grows with the square of the links.
     for b, name in zip(sets, packs):
         with np.load(runs/name/'input4.npz') as z: pairs = z['atoms']
-        wire = np.repeat(np.arange(len(b.sizes)), b.sizes); old, where = np.unique(pairs[:, 0], return_inverse=True); values, what = np.unique(pairs[:, 1], return_inverse=True)
-        new = np.array([seed_of('r'+json.dumps([*named[h], 0], separators=(',', ':'))) if h in named else h for h in old.tolist()], np.uint32)
-        A, B, V = (torch.from_numpy(atoms_of(s)).cuda() for s in (old, new, values)); first = int(np.searchsorted(wire, 500)); again = torch.zeros(500, menu['dim'], device='cuda')
-        again.index_add_(0, torch.from_numpy(wire[:first]).cuda(), (A[torch.from_numpy(where[:first]).cuda()]*V[torch.from_numpy(what[:first]).cuda()]).float()); assert torch.equal(again, b.vectors[:500].float()), 'The codes are not those of the pack'
-        moved = np.flatnonzero((old != new)[where]); whole = b.vectors.float()
-        for m in range(0, len(moved), 65536):
-            at = moved[m:m+65536]; k, v = torch.from_numpy(where[at]).cuda(), torch.from_numpy(what[at]).cuda(); whole.index_add_(0, torch.from_numpy(wire[at]).cuda(), ((B[k]-A[k])*V[v]).float())
-        b.vectors = whole.to(b.vectors.dtype); del whole, A, B, V
+        wire = np.repeat(np.arange(len(b.sizes)), b.sizes); keep = pairs[:, 0] != seed_of('raddress'); wire, pairs = wire[keep], pairs[keep].astype(np.int64)
+        old, where = np.unique(pairs[:, 0], return_inverse=True); one = np.array([seed_of('r'+json.dumps([*named[h], 0], separators=(',', ':'))) if h in named else h for h in old.tolist()], np.int64); pairs[:, 0] = one[where]
+        (rows, count) = np.unique(np.stack((wire[np.isin(where, [k for k, h in enumerate(old.tolist()) if h in named])], pairs[np.isin(where, [k for k, h in enumerate(old.tolist()) if h in named]), 0])), axis=1, return_counts=True); many = count > 1
+        reference = seed_of('vreference'); linked = pairs[:, 1] == reference; first = np.ones(len(pairs), bool); same = np.unique(np.stack((wire[linked], pairs[linked, 0])), axis=1, return_index=True)[1]; first[linked] = False; first[np.flatnonzero(linked)[same]] = True
+        wire = np.concatenate((wire[first], rows[0, many])); pairs = np.concatenate((pairs[first], np.stack((rows[1, many], [seed_of(f'vNUMBER {n}') for n in count[many]]), 1) if many.any() else pairs[:0]))
+        (keys, k), (values, v) = (np.unique(pairs[:, c], return_inverse=True) for c in (0, 1)); A, V = (torch.from_numpy(atoms_of(s)).cuda() for s in (keys, values)); whole = torch.zeros(len(b.sizes), menu['dim'], device='cuda')
+        for m in range(0, len(wire), 65536): at = slice(m, m+65536); whole.index_add_(0, torch.from_numpy(wire[at]).cuda(), (A[torch.from_numpy(k[at]).cuda()]*V[torch.from_numpy(v[at]).cuda()]).float())
+        b.vectors = whole.to(b.vectors.dtype); b.sizes = np.maximum(np.bincount(wire, minlength=len(b.sizes)), 1).astype(b.sizes.dtype); del whole, A, V
     torch.cuda.empty_cache()
 pick = lambda p, n, s: [p[k] for k in np.random.default_rng(s).permutation(len(p))[:n]]
 check, unseen = pick(train, 1500, 162), pick(unseen, 3000, 164)
