@@ -1,12 +1,12 @@
 # Plan: desenarea în WebMeet
 
-Starea și cifrele sunt în [status.md](status.md), review-ul în [review.md](review.md). Scris pe 26 decembrie, 18:36. Lista hotărârilor e întreagă, de aceea planul trece de o pagină: o hotărâre pleacă din ea numai dacă o retrage proprietarul.
+Starea și cifrele sunt în [status.md](status.md), review-ul în [review.md](review.md). Scris pe 26 decembrie, 19:05. Lista hotărârilor e întreagă, de aceea planul trece de o pagină: o hotărâre pleacă din ea numai dacă o retrage proprietarul.
 
-**Greșeală de-a mea, în v38 și aproape repetată în v39:** pe 26 decembrie, la 12:32, am lăsat afară din antrenare toate cele 121.606 exemple vechi de desen, după proveniență, fiindcă „au fost făcute de unelte mai vechi”. Proprietarul a întrebat la 18:27 de ce nu le repar. Verificate pe rând, abia **15.333 (13%)** au un motiv: 7.240 sunt vorbele puse deja la loc, 4.583 numără nodurile cu altă unealtă decât azi, 2.997 învață o întrebare acolo unde căutarea de azi găsește nodul, 444 tratează „mai mare” ca pe un nume de mărime, 69 nu se pot rula. **Restul de 106.273 sunt bune** și conțin aproape toate cele 89.208 formulări care nu mai apar nicăieri altundeva. Analiza lor sintactică e aceeași cu cea de azi (300 din 300 verificate). Fără ele, v38 a pierdut 25 din 932 de cazuri pe care v37 le știa și a câștigat 4. Se pun la loc în v39, în toolVSS și în toolLLM, care nu le-a văzut deloc. *Regulă de acum: un exemplu se scoate numai cu motivul lui, verificat pe el (`old-rows.mjs`), nu după dată sau dosar, și se spune proprietarului câte formulări se pierd.*
+**Greșeală de-a mea, în v38 și aproape repetată în v39:** pe 26 decembrie, la 12:32, am lăsat afară din antrenare toate cele 121.606 exemple vechi de desen, după proveniență, fiindcă „au fost făcute de unelte mai vechi”. Proprietarul a întrebat la 18:27 de ce nu le repar. Verificate pe rând, abia **15.333 (13%)** au un motiv: 7.240 sunt vorbele puse deja la loc, 4.583 numără nodurile cu altă unealtă decât azi, 2.997 învață o întrebare acolo unde căutarea de azi găsește nodul, 444 tratează „mai mare” ca pe un nume de mărime, 69 nu se pot rula. **Restul de 106.273 sunt bune** și conțin aproape toate cele 89.208 formulări care nu mai apar nicăieri altundeva. Analiza lor sintactică e aceeași cu cea de azi (300 din 300 verificate). Fără ele, v38 a pierdut 25 din 932 de cazuri pe care v37 le știa și a câștigat 4. Sunt puse la loc pentru toate trei modelele. Din cele 8.093 care contraziceau uneltele de azi, 7.982 au acum răspunsul corect: la numărat nu ele greșeau, ci 62 de mesaje noi, care citeau tot desenul la întrebarea „câte sunt?”; la întrebări, acțiunea cerută a fost spusă de două modele care se potrivesc sau de Codex, iar nodul l-a dat căutarea. *Regulă de acum: un exemplu se scoate numai cu motivul lui, verificat pe el (`old-rows.mjs`), nu după dată sau dosar, și se spune proprietarului câte formulări se pierd.*
 
 ## Unde suntem
 
-Pe pagină e **5.0.177**, din 26 decembrie, 15:29. Datele modelului următor, v39, sunt scrise; se antrenează în seara asta.
+Pe pagină e **5.0.177**, din 26 decembrie, 15:29. Datele se aduc toate la zi în seara asta; abia apoi se antrenează, o singură dată, wireVSS și toolLLM (18:42).
 
 **Constatarea zilei: modelul de limbaj mic (toolLLM, adică FunctionGemma cu 270 de milioane de numere) înțelege cererile mai bine decât wireVSS**, deși a văzut o singură dată un sfert din exemple, iar wireVSS le-a văzut pe toate de trei ori. Au fost măsurate cu același program, aceleași unelte și fără reîncercări; cifrele sunt în [status.md](status.md). Am citit cazurile în care diferă:
 
@@ -51,13 +51,21 @@ Criteriul e cel cerut de proprietar la 15:37: fiecare lucru se judecă după pri
 
 ## Ce urmează, în ordine
 
-1. **Datele lui v39:** rundele 18–20 (6.343 de mesaje), cererile despre lucruri absente (11.243), cele 7.240 de vorbe puse la loc, runda 21 și runda 22 (sume și trepte care se scad, noduri alese întâi și schimbate apoi), pentru problemele 1–4. *Gata.*
-2. **Uneltele lui v39:** numărul, forma, culoarea și regula unică la ștergeri sunt gata. Rămâne citirea regulilor una câte una. Propunerea review-ului de la 17:52, ca semnul de ștergere să se refere la nodul șters și nu la tot mesajul, e corectă ca principiu: 88 din 214 mesaje fără cerere de ștergere au undeva un astfel de cuvânt. Se încearcă pe cele 14.697 de ștergeri învățate: dacă le recunoaște pe toate, înlocuiește regula de acum.
-3. **Antrenarea v39**, apoi citirea cazurilor, review și propunerea de publicare.
-4. **toolLLM:** a doua antrenare, pe încă 303.743 de exemple, s-a terminat la 18:06 și e mai bună la aproape tot (desene întregi 76%, față de 74 înainte și 70 la wireVSS). Urmează o adaptare la uneltele lui v39, ca toate modelele să aibă aceleași unelte, apoi intră în „Compare models”. Numele scrise altfel decât cele oferite rămân la fel de dese (1,2% din decizii); mai multe exemple nu le repară.
+1. **Toate datele aduse la zi, înainte de orice antrenare.** Făcut până la 19:05:
+   - cele 7.982 de exemple vechi cu răspuns greșit, reparate;
+   - patru greșeli ale uneltei, găsite citind exemplele pe care le refuza, și reparate: un nume terminat în cifre lângă cuvântul „node” („Color Sorter 63 node”) era citit ca 63 de noduri; „X should replace Y” și „X should be the new name for Y” nu redenumeau; „deletion” și „junk” nu erau semne de ștergere; orice negație era semn de ștergere, acum doar una despre nevoie sau rămânere („we don't need X”);
+   - cele 193 de conversații (`conv-n`, `conv-9c`) și cele 357 de mesaje cu ștergeri, scoase pe 24–25 decembrie cu tot fișierul sau cu o listă mai veche decât regula uneltei, trec acum prin regula uneltei, fiecare rând pe rând;
+   - cinci cereri pe care nu le învăța nimic: „ce ai schimbat?”, mutarea la un punct, îndoirea unei săgeți, graficul cu bare, golirea lui;
+   - runda 23, 48 de fișiere a câte 80 de conversații, scrise de agy și de Codex: cele cinci de mai sus, numere spuse vag, anulări spuse cu un verb de ștergere, liste de redenumiri, noduri lăsate pe loc, mărimi prin comparație. *Se scrie.*
+   - Toate conversațiile se construiesc din nou cu uneltele reparate. *Merge din 19:00.*
+2. **O singură antrenare pentru fiecare, pe exact aceleași exemple:** wireVSS, toolLLM, apoi toolVSS. Gata până dimineață. Fără versiuni intermediare.
+3. **Măsurare și citirea cazurilor**, apoi review și propunerea de publicare, cu toate modelele în „Compare models”.
+4. **Citirea regulilor din unelte, una câte una**, după principiu. Făcute: regula capetelor de săgeată (rămâne), ștergerea, numele, numărul. Semnul de ștergere legat de nodul șters, propunerea review-ului, a fost încercat pe 2.624 de ștergeri învățate: ar refuza pe nedrept 562 (21%), deci nu se ia.
 5. **Ipoteză nouă, din constatarea zilei: wireVSS să primească de la început sensul cuvintelor**, luat dintr-un model de limbaj, în loc să îl învețe doar din exemplele noastre. Cuvintele rare, care ajung azi toate la el sub același semn, ar avea fiecare locul lui. Rămâne mic și rapid. Se încearcă întâi pe 77.000 de exemple, cu și fără. **toolVSS rămâne reper**: îl ține pe loc felul în care citește, nu mărimea.
 6. **Ipoteză: numele sărite.** Să i se arate modelului ce nume au rămas neatinse înainte să se oprească; el hotărăște.
-7. **Mai târziu:** varianta rapidă pentru telefon, căutată ca wireVSS cu mai puține straturi; mulțimea de mulțimi și o singură sursă pentru mulțimi; cuvintele de gramatică scoase din unealta de desen (57 de liste, 677 de cuvinte); numele tăiate de cititor; cele aproximativ 4.000 de mesaje fără exemple; modele externe mai noi în setări; motorul vechi al paginii.
+7. **Continuările foarte scurte** („Bigger.”, „Yellow.” după o cerere despre un nod). Modelul nu vede nodul din mesajul dinainte și nu are pe ce să arate; 94 din 310 astfel de mesaje scrise acum nu se pot învăța. Trebuie o schimbare a ceea ce i se arată: mașina virtuală să ofere nodul despre care s-a vorbit ultima oară.
+8. **Numere cerute prin socoteală** („până sunt 10”, „dublează-le”): unealta de noduri nu poate socoti încă.
+9. **Mai târziu:** varianta rapidă pentru telefon, căutată ca wireVSS cu mai puține straturi; mulțimea de mulțimi și o singură sursă pentru mulțimi; cuvintele de gramatică scoase din unealta de desen (57 de liste, 677 de cuvinte); numele tăiate de cititor; cele aproximativ 4.000 de mesaje fără exemple; modele externe mai noi în setări; motorul vechi al paginii.
 
 ## Hotărârile proprietarului, toate, cu starea lor
 
@@ -87,7 +95,9 @@ Criteriul e cel cerut de proprietar la 15:37: fiecare lucru se judecă după pri
 - **26 decembrie, 17:40.** toolLLM și toolVSS, fiecare în cea mai nouă versiune, intră în „Compare models” indiferent de cifre. → *La publicarea următoare. Pe pagină e deja toolVSS antrenat cu datele lui v38; se reantrenează pe datele lui v39, după wireVSS.*
 - **26 decembrie, 17:45.** Fișierele temporare nu stau în folderul depozitului. → *De făcut după antrenările de diseară: `runs/` (158 GB, ignorat de git) se mută în `sopworlds/runs/wireVM-webmeet`, lângă cel al lui soplang-nlu, cu o legătură pe locul vechi. Pachetele unei versiuni se șterg singure după ultima ei antrenare.*
 - **26 decembrie, 17:47.** Antrenările vechi se șterg; rămâne doar ce se folosește. → *Făcut pentru experimentele din 14–18 decembrie (141 GB); resturile din `runs/` (98 GB) șterse la 18:19, după ce antrenarea lui v39 a pornit fără ele. Liberi: 307 GB. Textele lor stau arhivate în `local-data/old-trainings-text`. Seturile de test și programele care stăteau în foldere temporare sunt în git: `kept162` în nlu-demo, `tools/simulation/measures` aici. În afara git a rămas modelul de la care pornește fiecare antrenare (`runs/repair112`, 5 MB, cu o copie în `local-data`).*
-- **26 decembrie, 18:27.** Exemplele vechi nu se aruncă, se repară. → *106.273 din 121.606 puse la loc în v39; pentru cele 8.093 care contrazic uneltele de azi (numărat, întrebări, „mai mare”), răspunsul se rescrie după unealta de azi, după această antrenare.*
+- **26 decembrie, 18:27.** Exemplele vechi nu se aruncă, se repară. → *106.273 din 121.606 puse la loc în v39; din cele 8.093 care contraziceau uneltele de azi, 7.982 sunt reparate.*
+- **26 decembrie, 18:38.** O versiune intermediară care oricum trebuie refăcută nu se antrenează: întâi se repară datele. → *Antrenarea pornită la 18:35 a fost oprită.*
+- **26 decembrie, 18:42.** Toate datele se aduc la zi, apoi wireVSS și toolLLM se reantrenează, ca versiuni curate, comparabile. Placa grafică nu se consumă pe versiuni inutile; e destul să fie gata până dimineață, cu calm. Pentru scris și judecat date se pot folosi agy și abonamentul Codex, ca să fie cruțat abonamentul curent. → *În lucru: vezi „Ce urmează”.*
 
 ## Ce vreau verificat la review
 
