@@ -62,7 +62,22 @@ test('a model is run by its version of execution and by nothing else',()=>{
   assert.equal(execution(15).host.adjacentValues,true)
   assert.equal(execution(16).host.describedLookup,true)
   assert.equal(execution(16).host.adjacentValues,undefined)
-  assert.throws(()=>execution(17),/Unknown execution version/)
+  assert.equal(execution(17).host.describedLookup,true)
+  assert.throws(()=>execution(18),/Unknown execution version/)
+})
+test('version 17 shows the words of every operation of the menu; before it "Undo." and "Redo." were one input',()=>{
+  const shown=version=>{
+    const run=execution(version),words=new Set([...run.books,...run.words])
+    return ['Undo','Redo'].map(head=>{
+      const names=placeholders(words,true,run.codedUnknown),rows=[{id:'x0',type:'syntax.nominal',slots:[['head','str',head]]}]
+      names.scan(rows)
+      return names.coded(rows)[0].slots[0].slice(2).at(-1)
+    })
+  }
+  assert.deepEqual(shown(16),['P1','P1'])
+  assert.deepEqual(shown(17),['Undo','Redo'])
+  const words=execution(17).words
+  for(const word of ['undo','redo','clear','reverse','swap','copy','group','ungroup','help','flip','erase','arrange'])assert(words.has(word),word)
 })
 test('by role: a word is the content of a name where the reading puts it in a nominal; a verb never is',()=>{
   const visible=new Set(['a','the','box','it'])
