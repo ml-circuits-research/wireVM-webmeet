@@ -1,6 +1,6 @@
 # Plan: desenarea în WebMeet
 
-Starea e în [status.md](status.md). Review-ul din [review.md](review.md) vine o dată la trei ore sau când îl cere proprietarul. Planul și starea se rescriu cel puțin o dată pe oră cât se lucrează. Scris pe 26 decembrie, 10:52.
+Starea e în [status.md](status.md). Review-ul din [review.md](review.md) vine o dată la trei ore sau când îl cere proprietarul. Planul și starea se rescriu cel puțin o dată pe oră cât se lucrează. Scris pe 26 decembrie, 11:04.
 
 ## Hotărârile proprietarului
 
@@ -60,7 +60,7 @@ Pe pagină e **4.0.175**, publicată la 06:57. Modelul următor, v37, e antrenat
 
 ## Ce vreau verificat la review
 
-1. **Modelul v38**, când ajunge în `models/review/candidate.zip` (estimat 13:30): seturile ascunse față de 4.0.175.
+1. **Modelul v38**, când ajunge în `models/review/candidate.zip` (estimat 14:30): seturile ascunse față de 4.0.175.
 2. **Excepțiile**: „toate în afară de X”, urmate de altă schimbare pentru X. Mai e vreo formulare în care X primește schimbarea celorlalte?
 3. **Schimbările pe un desen**: ce au în comun cei 32 de pași ignorați?
 
