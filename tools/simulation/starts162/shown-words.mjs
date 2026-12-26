@@ -15,6 +15,8 @@ import {readFileSync,readdirSync,writeFileSync} from 'node:fs'
 import {createHash} from 'node:crypto'
 import {openModel} from '../../../models/common/release.mjs'
 import {editorWords} from '../../../wireVMTools/diagram/editor-words.mjs'
+import described from '../../../wireVMTools/diagram/described-book.mjs'
+import references from '../../../wireVMTools/diagram/reference-book.mjs'
 import {baseForms} from '../../../wireVMTools/common/words/index.mjs'
 const batch=new URL('../../../../sop-llm-dataset/datasets/common/simulation/batches/starts162/authored/',import.meta.url)
 const digest=text=>createHash('sha256').update(text).digest('hex')
@@ -50,6 +52,9 @@ export async function shownWords(least){
     }
   const {runtime}=await openModel('wireVSS',{weights:false}),books=editorWords(runtime.host)
   await runtime.lib.close()
+  // The words of descriptions and of the ways to point at a node, which the lookup reads.
+  for(const entry of [described,references].flatMap(b=>Object.values(b)).flatMap(v=>Array.isArray(v)?v:v&&typeof v==='object'?Object.keys(v):[]))
+    for(const w of String(entry).toLowerCase().split(' '))if(/^[a-z][a-z'-]*$/.test(w))books.add(w)
   // A contraction such as "I'm" has its capital from "I"; the possessive of a name is one with the name.
   const name=w=>{const [small,capital]=inside.get(w)??[1,0];return capital>small&&!/['’](?!s$)/.test(w)}
   const data=[...met].filter(([w,n])=>n>=own&&!name(w)&&base(w).some(b=>family.get(b)>=least)).map(([w])=>w)
