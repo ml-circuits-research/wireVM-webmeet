@@ -305,7 +305,15 @@ try {
       }
     }
     else {
-      const result = await prepare(q)
+      let result
+      try{result=await prepare(q)}
+      catch(e){
+        // WEBMEET_SKIP: a row of an earlier day that is not carried out as recorded is told and left out (repack.sh).
+        if(process.env.WEBMEET_SKIP!=='1')throw e
+        if(run&&q.history?.length)asRecorded(false)
+        output({skipped:q.id,why:String(e.message).split('\n')[0].slice(0,80)})
+        continue
+      }
       output({...codec.encode([result]),memory:[result.enc.worldCount]})
     }
   }

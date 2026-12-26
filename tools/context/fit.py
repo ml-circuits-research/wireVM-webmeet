@@ -29,7 +29,7 @@ def unpack(file):
         state[k]=torch.from_numpy(x)
     return info,state
 
-def pack(child,header,groups,memory=None,current_values=None,*,retain_atoms=False):
+def pack(child,header,groups,memory=None,current_values=None,*,retain_atoms=False,skipped=None):
     menu=header['config']
     keys={'[0,[[0,0,0]],[]]':0}
     for s in header['constants']:keys[s]=len(keys)
@@ -37,6 +37,10 @@ def pack(child,header,groups,memory=None,current_values=None,*,retain_atoms=Fals
     wires=[];gold=[];lens=[]
     for i,group in enumerate(groups):
         data=request(child,group)
+        if 'skipped' in data:
+            # A row that the tools of today do not carry out as recorded: left out and told, where the caller asks for it.
+            skipped.append(data)
+            continue
         if memory is not None:
             assert len(data['memory'])==len(data['lens'])
             memory.extend(data['memory'])

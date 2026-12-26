@@ -2,6 +2,7 @@
 from collections import Counter
 from pathlib import Path
 import json
+import os
 import subprocess
 import sys
 
@@ -36,11 +37,18 @@ def prepare(condition, data=training, folder=out, *, joint=False):
     with subprocess.Popen(['node',here/'encode.mjs',condition,audit,*(['joint'] if joint else [])], stdin=subprocess.PIPE,
                           stdout=subprocess.PIPE,text=True) as child:
         header = read(child)
-        arrays = pack(child, header, rows, memory=memory, retain_atoms=True)
+        skipped = [] if os.environ.get('WEBMEET_SKIP') == '1' else None
+        arrays = pack(child, header, rows, memory=memory, retain_atoms=True, skipped=skipped)
         child.stdin.close()
         if child.wait():
             raise RuntimeError('Replay worker failed')
     assert digest(data) == lock['accepted']
+    if skipped:
+        # Rows of an earlier day that the tools of today do not carry out as recorded.
+        prefix.with_suffix('.skipped.jsonl').write_text(''.join(json.dumps(q)+'\n' for q in skipped))
+        gone = {q['skipped'] for q in skipped}
+        rows = [q for q in rows if q['id'] not in gone]
+        assert len(skipped) < .02*len(raw), 'More than two rows of a hundred are not carried out as recorded'
     replay = list(map(json.loads,audit.read_bytes().splitlines()))
     assert len(replay) == len(rows) == len(memory)
     for row, rec in zip(rows,replay,strict=True):
