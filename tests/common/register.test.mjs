@@ -3,7 +3,7 @@ import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {mentioned,bound} from '../../wireVMTools/common/register.mjs'
 const nodes=[{id:'obj1',label:'Billing'},{id:'obj2',label:'Audit'},{id:'obj3',label:'Day shift'},{id:'obj4',label:'Archive'}]
-const book={group:{both:2,them:0,'all three':3},rest:['the other one','the rest'],order:{'the first':1,'the second':2,'the last one':-1}}
+const book={group:{both:2,them:0,'all three':3},rest:['the other one','the rest','the others','the other two'],order:{'the first':1,'the second':2,'the last one':-1}}
 test('a message leaves the nodes it named, in the order of the text, then the nodes its calls touched',()=>{
   assert.deepEqual(mentioned(nodes,'Check audit, then the Day shift.'.split(' '),['obj4','obj2']),['obj2','obj3','obj4'])
   assert.deepEqual(mentioned(nodes,['hello'],[]),[])
@@ -30,6 +30,12 @@ test('in a later part of a message, the other one is the rest of the latest node
   assert.deepEqual(other([[],['obj1','obj2'],['obj1']]),['obj2'])              // "Take Billing and Audit. Make Billing red and the other one blue."
   assert.deepEqual(other([['obj1','obj2','obj3'],['obj1'],['obj2']]),['obj3']) // "Billing red, Audit green, the other one blue."
   assert.equal(other([[],['obj1','obj2']]),undefined)                          // not one of the two that were just coloured
+  // "Billing and Audit are the ends. The other two lead to Billing.": not Audit alone; the drawing says which two.
+  const said=(words,groups,named)=>bound(book,{mentions:groups.at(-1),focus:'',groups},words,named)?.objects
+  assert.equal(said('the other two',[[],['obj1','obj2']],['obj1']),undefined)
+  assert.equal(said('the others',[[],['obj1','obj2']],['obj1']),undefined)
+  assert.deepEqual(said('the other two',[['obj1','obj2','obj3'],['obj1']],[]),['obj2','obj3'])
+  assert.equal(bound(book,{mentions:['obj1','obj2','obj3'],focus:'obj1'},'the other one'),undefined)
   assert.deepEqual(other([['obj1','obj2']],[],['obj1','obj2']),['obj1'])       // nothing named yet in this message: against the focus
 })
 

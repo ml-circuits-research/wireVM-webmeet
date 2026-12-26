@@ -7,6 +7,7 @@
 //              of each earlier part that named any
 // The words come from the register book of the editor: group (both, them, all three), rest (the other one, the
 // rest) and order (the first, the last). No word is written here.
+import {numberOf,looksPlural} from './words/index.mjs'
 const fold=s=>String(s??'').normalize('NFKC').toLowerCase().trim().replace(/\s+/gu,' ')
 
 // At the end of a message: the nodes it named, in the order of the text, then the nodes its calls found, made or
@@ -25,6 +26,12 @@ export function mentioned(nodes,words,touched=[]){
   return ids
 }
 
+// "The other one" is one node, "the other two" are two, "the others" more than one; "the rest" is any number.
+function agrees(words,count){
+  const last=words.split(' ').at(-1),n=numberOf(last)
+  return n?.kind==='cardinal'?n.value===count:!looksPlural(last)||count>1
+}
+
 // One expression of the current request against the register. named: the nodes the current request names itself.
 // Returns the nodes and why, or nothing when the expression is not of this kind or the register cannot settle it.
 export function bound(book,register,expression,named=[]){
@@ -41,7 +48,7 @@ export function bound(book,register,expression,named=[]){
     const later=groups.length>1,spoken=new Set(later||named.length?named:[focus])
     for(const group of later?groups.toReversed():[mentions]){
       const rest=group.filter(id=>!spoken.has(id))
-      if(rest.length&&rest.length<group.length)return {objects:rest,basis:'the rest of what was mentioned'}
+      if(rest.length&&rest.length<group.length&&agrees(text,rest.length))return {objects:rest,basis:'the rest of what was mentioned'}
       for(const id of group)spoken.add(id)
     }
     return

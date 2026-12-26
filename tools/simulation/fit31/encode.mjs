@@ -152,7 +152,7 @@ async function prepare(row) {
   }
   const initial = row.history[0] ?? row
   // The register of the conversation, where the row records it, is part of the state the row starts from.
-  let state = {...start(initial.scene), focus:initial.focus ?? '', ...(initial.mentions?{mentions:initial.mentions}:{}), ...(initial.story?{story:initial.story}:{}), ...(initial.back?{back:initial.back,forward:initial.forward}:{})}
+  let state = {...start(initial.scene), focus:initial.focus ?? '', ...(initial.mentions?{mentions:initial.mentions}:{}), ...(initial.namedGroups?{namedGroups:initial.namedGroups}:{}), ...(initial.story?{story:initial.story}:{}), ...(initial.back?{back:initial.back,forward:initial.forward}:{})}
   if(row.initialQuestion){
     assert(ordered&&row.opening==='assistant'&&row.initialQuestion.axis===first)
     const {withInitialQuestion}=await import('../connections86/context.mjs')

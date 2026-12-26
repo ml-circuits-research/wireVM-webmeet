@@ -217,7 +217,7 @@ async function act(state,input,ops,row,mode){
   const want=new Map(before.map(o=>[o.id,{...o}])),calls=[],found=[],known=new Set()
   const later=new Set(ops.filter(o=>o[0]==='rename'||o[0]==='delete').flatMap(o=>o.slice(1)))
   // What the virtual machine has in its register for this message, and the nodes the message names itself.
-  const register={mentions:(state.mentions??[]).filter(k=>before.some(o=>o.id===k)),focus:state.focus??''}
+  const register={mentions:(state.mentions??[]).filter(k=>before.some(o=>o.id===k)),focus:state.focus??'',groups:state.namedGroups}
   const namedNow=before.filter(o=>o.kind==='node'&&value(o.label)).map(o=>o.id)
   const asked=new Set(ops.filter(o=>o[0]==='colour'||o[0]==='shape').map(o=>' '+low(o[2])+' '))
   const text=' '+(sourceOrder??[]).map(p=>low(String(p.value??''))).join(' ')+' '
@@ -252,6 +252,7 @@ async function act(state,input,ops,row,mode){
     const context=requestScope(sentences(syntax,sourceOrder))
     context.references=[...known].map(k=>({id:k}))
     context.notes.push(...taken)
+    if(state.namedGroups)context.spoken=state.namedGroups.slice(1).flat()
     const r=findParameters(active.host,state.scene,get(w,'text'),state.focus??'',context)
     return {query:w.id,note:context.notes.at(-1),length:said(w).length,objects:r.status==='found'&&!r.guessed?r.objects:[]}
   }).filter(d=>d.objects.length&&d.objects.every(k=>before.some(o=>o.id===k&&o.kind==='node'))).sort((x,y)=>y.length-x.length)
@@ -666,7 +667,7 @@ async function act(state,input,ops,row,mode){
   if(!layout)for(const ok of holds)sure(ok(objects),'editor: other place')
   const done=await active.remember(r),after=done.session
   // story: what the virtual machine keeps of the discussion beside the drawing: the switch, the speaker's node.
-  return {state:after,row:{...row,syntax,sourceOrder,scene:state.scene,focus:state.focus,mentions:state.mentions??[],...(state.story?{story:state.story}:{}),
+  return {state:after,row:{...row,syntax,sourceOrder,scene:state.scene,focus:state.focus,mentions:state.mentions??[],...(state.namedGroups?{namedGroups:state.namedGroups}:{}),...(state.story?{story:state.story}:{}),
     // A step of the history needs the drawing it goes to: the encoder starts from the row alone.
     ...(ops.some(o=>o[0]==='undo'||o[0]==='redo')?{back:state.back.slice(-1),forward:state.forward.slice(-1)}:{}),expectedStart,expectedInput,calls,
     reply:done.presentation.text,replySyntax:done.replySyntax,after:after.scene,afterDigest:digest(after.scene),
@@ -695,7 +696,7 @@ async function conversation(frame,labels,key,others){
   const openingAxis=policyConfig.bank[parseInt(digest(frame.id+'/'+key).slice(0,8),16)%policyConfig.bank.length].id
   const at=(s,t)=>{
     if(!run.extensions)return [s,{}]
-    let from={...start(s.scene),focus:s.focus??'',...(s.mentions?{mentions:s.mentions}:{}),...(s.story?{story:s.story}:{}),back:s.back??[],forward:s.forward??[]}
+    let from={...start(s.scene),focus:s.focus??'',...(s.mentions?{mentions:s.mentions}:{}),...(s.namedGroups?{namedGroups:s.namedGroups}:{}),...(s.story?{story:s.story}:{}),back:s.back??[],forward:s.forward??[]}
     const context={}
     bank.splice(0,bank.length,...policyConfig.bank)
     if(interviewed){
@@ -763,7 +764,8 @@ async function conversation(frame,labels,key,others){
           goals[i<0?touched[0]:part(a+i)].push(o)
         }
       }
-      let now=state
+      // As in the chat: a later part knows the nodes its earlier parts spoke of.
+      let now={...state,namedGroups:[state.mentions??[]]}
       const past=structuredClone(history),made=[]
       for(const [i,p] of parts.entries()){
         // Taught as a remark only where the writer marked the text as asking for nothing.
@@ -779,7 +781,8 @@ async function conversation(frame,labels,key,others){
         past.push(one);now=r.state
       }
       tally('message split');rows.push(...made);inParts=made.length>1
-      state=now;history=past
+      const {namedGroups,...left}=now
+      state=left;history=past
       logged(whole?[whole.row]:made)
     }catch(e){
       if(!(e instanceof Skip))throw e
