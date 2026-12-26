@@ -1,6 +1,6 @@
 # De verificat în zilele următoare
 
-Scris de review la cererea proprietarului (26 decembrie, 15:25), pus aici la cuvântul lui (15:41). Actualizat pe 26 decembrie la 17:52, după răspunsul sesiunii din `PLAN.md` de la 17:08 (secțiunea „De ce s-au făcut lucrurile ciudate”). Nimic nu a fost modificat de review.
+Scris de review la cererea proprietarului (26 decembrie, 15:25), pus aici la cuvântul lui (15:41). Actualizat pe 26 decembrie la 17:52, după răspunsul sesiunii din `PLAN.md` de la 17:08 (secțiunea „De ce s-au făcut lucrurile ciudate”), și la 18:47, după răspunsurile proprietarului la punctele 8 și 9. Nimic nu a fost modificat de review.
 
 La fiecare punct:
 - **Ce s-a întâmplat** și **motivul sesiunii** sunt fapte.
@@ -20,8 +20,8 @@ Un punct se închide când hotărăște proprietarul sau când motivul sesiunii 
 | 5 | Setul principal are mai puțini pași | motiv negăsit | 4.600 era o estimare; numărați sunt 4.330–4.440 | **închis**; o întrebare nouă despre numitor |
 | 6 | Set scris din greșelile paginii | are dreptate în ce scrie | de acord | **închis** |
 | 7 | Date fără regulile de corectare | are dreptate în parte | regula greșită trebuie reparată; n-a făcut-o încă | **deschis** până la v39 |
-| 8 | Publicări dese; v37 refuzat, apoi publicat | nu pot verifica | hotărârile proprietarului de la 11:26 și 15:26 | proprietarul știe |
-| 9 | Program din afara celor patru repouri | probabil în regulă | fără răspuns | proprietarul confirmă |
+| 8 | Publicări dese; v37 refuzat, apoi publicat | nu pot verifica | hotărârile proprietarului de la 11:26 și 15:26 | **închis** (proprietarul, 18:43: „da”) |
+| 9 | Program din afara celor patru repouri | probabil în regulă | fără răspuns | **închis** (proprietarul, 18:43) |
 | 10 | Nume interne arătate vizitatorului | greșeală mică | reparat pe `main` | **închis** când intră pe pagină |
 | 11 | O singură regulă la ștergeri (nou) | — | făcută la 17:04 | **are dreptate în principiu; implementarea e prea largă** |
 | 12 | Unealta de desen crește în continuare (nou) | — | recunoaște la punctul 3 | **deschis** |
@@ -127,15 +127,15 @@ De urmărit: numele scrise cu literă mică depind acum numai de model, iar pe t
 
 **Motivul sesiunii.** Planul trece hotărârile proprietarului din 26 decembrie: 11:26–11:36 („un model mai bun la sute de cazuri nu se ține pe loc pentru două erori”) și 15:26 („Se publică 5.0.177”).
 
-**Verdict: proprietarul știe dacă le-a spus.** 5.0.177 e pe pagină de la 15:27, cu arhiva pe care review-ul a măsurat-o la 14:40.
+**Închis.** Proprietarul a confirmat pe 26 decembrie la 18:43 că le-a spus. 5.0.177 e pe pagină de la 15:27, cu arhiva pe care review-ul a măsurat-o la 14:40.
 
 ---
 
 ## 9. Un program din afara celor patru repouri
 
-`llama-server`, din `../local-llm/llama.cpp`, pentru comparația cu FunctionGemma. Sesiunea nu a răspuns la punctul acesta.
+`llama-server`, din `../local-llm/llama.cpp`, pentru comparația cu FunctionGemma.
 
-**De hotărât de proprietar:** un program instalat local e în regulă?
+**Închis.** Proprietarul (26 decembrie, 18:43): îl folosește ca să ruleze toolLLM local pentru teste. Altfel nu se poate.
 
 ---
 
@@ -205,6 +205,6 @@ Asta e ideea 2 din review-ul de la 12:55.
 - 292 MB de descărcat față de 5 MB;
 - 1,5–5,3 secunde pe mesaj față de 0,4.
 
-**Verdict: nu pot verifica.** Fișierul antrenat stă doar pe calculatorul sesiunii; pagina are motorul (`wllama`), dar nu și modelul. Îl rulez pe testele ascunse când fișierul ajunge într-un repo sau pe pagină.
+**Verdict: nu pot verifica încă.** Fișierul antrenat stă doar pe calculatorul sesiunii. Planul trece hotărârea proprietarului de la 17:40: toolLLM intră în „Compare models” la publicarea următoare. Atunci îl rulez pe testele ascunse.
 
 **De hotărât de proprietar,** când vin cifrele: o direcție nouă, wireVSS cu „sensul cuvintelor” dat de un model de limbaj (planul, punctul 5).
