@@ -1,4 +1,4 @@
-# Status · 26 December 2026, 14:10
+# Status · 26 December 2026, 14:27
 
 Rewritten each time; earlier states are in git. Next steps, the owner's decisions and questions for the review: [PLAN.md](PLAN.md). The other session's answer: [review.md](review.md).
 
@@ -10,7 +10,7 @@ What is new in its rows: every written conversation was built again by the tools
 
 ## Measured, in percent
 
-Both with the tools of `5c00552`. The same sets are being played again with the tools to be published.
+`v38` was played with the tools of `5c00552` and again with those to be published (`b36f453`): the same figures on every set.
 
 | | cases | 4.1.176 (`v37`, on the page) | **`v38`** |
 | --- | ---: | ---: | ---: |
@@ -47,7 +47,7 @@ Of 2,375 kept-out messages `v38` gets 465 wrong.
 | five or more | 21% of 93 |
 | the ends told by source, target, head, receiver | 53% of 64 |
 
-A wrong name for a new node stands in 139 of the 465: 97 of the 185 names are words that name nothing to be drawn ("famous architect"), 34 hold a neighbour's word, 36 are cut or mixed, 11 are names of the board or of a copy, 7 run over a line break. Round 19 (`kinds-causes2.json`, being written) is ordered by these counts.
+A wrong name for a new node stands in 139 of the 465: 97 of the 185 names are words that name nothing to be drawn ("famous architect"), 34 hold a neighbour's word, 36 are cut or mixed, 11 are names of the board or of a copy, 7 run over a line break. Round 19 (`conv-z069` to `z099`, 2,620 messages) is ordered by these counts.
 
 ## The four models have the same 74 tools
 
@@ -57,10 +57,11 @@ What the old menu did better was several nodes at once. From **version 20** of e
 
 The lookup now also finds "the reds", "both diamonds", "the ones that aren't orange", "all but the last three", "the two that Mill points to". On 750 older conversations no row was lost. The builder had read every board as grey, whatever look the writer gave it: 57 conversations, all of round 18.
 
-**toolVSS** is being fitted on the rows of `v38` (`gpu-47f292c3b0a7`, three passes, until about 14:40). On the rows of `v37` it reached 57% of whole drawings (wireVSS 69%), 88% of changes, 54% of rare operations. **FunctionGemma 270M** follows by itself: 607,513 rows converted, a timed trial, then one pass if it takes under three hours. It already runs in a trial page (292 MB, first words after 9 s, then about 2 s a call).
+**toolVSS** is being fitted on the rows of `v38` (`gpu-47f292c3b0a7`, three passes, until about 14:36). After two passes, against its fit on the rows of `v37` and `v38` of wireVSS: whole drawings 56% (57, 70), changes 90% (88, 93), rare operations 54% (54, 69), questions of fact 86% (42, 88), round 17 48% (36, 56). The gap is one of design: of 20,000 rows it was trained on it gets 69% right, wireVSS 96%. It decides from a running sum of the request (`models/toolVSS/inference.mjs`), and holds 2.5 million numbers against 5.1; which of the two weighs more was not tested. It stays as a reference in the comparison. **FunctionGemma 270M** follows by itself: 607,513 rows converted, a timed trial, then one pass if it takes under three hours. It already runs in a trial page (292 MB, first words after 9 s, then about 2 s a call).
 
 ## Known wrong
 
+- Requests about things that are not on the drawing: on an empty drawing 10 of 48 make nodes of their own words ("How many nodes are there?" draws "many nodes"), 12 of 48 on the page. Of 18,640 written conversations that open on an empty drawing, 75 held such a request. `absent.py` makes 11,243 from the written ones, for the next fit.
 - Deletions that nothing in the message asks for: "Raincoat and friends: the nodes need to form a hexagon" deletes Raincoat, "Take Bird hide and make it a hexagon" deletes it. The page asks before it deletes.
 - "Just Paper Drawers. Take Canvas Rolls away." deletes Paper Drawers. "scrap the last change" deletes a node instead of undoing.
 - About 4,000 written messages have no rows: a follow-up without an object ("Red as well."), a node told by its relations, corrections. Deletions said softly stay out on purpose, and so do `conv-n` and `conv-9c`.
