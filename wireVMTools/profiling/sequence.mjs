@@ -96,9 +96,9 @@ export async function interviewPolicy(runtime,settings,{available=settings.bank,
   }
   // Version 13 of execution: a row of nodes may be the target of three edits.
   if(host.setTargets){
-    config=selectionMenu(config)
-    profile=selectionProfile(profile)
-    lib={...lib,profile:selectionProfile(lib.profile)}
+    config=selectionMenu(config,host.setTargets)
+    profile=selectionProfile(profile,host.setTargets)
+    lib={...lib,profile:selectionProfile(lib.profile,host.setTargets)}
   }
   const questions=questionReadings(runtime,settings)
   const catalog=new Set(config.public.map(w=>w.id))
@@ -114,7 +114,7 @@ export async function interviewPolicy(runtime,settings,{available=settings.bank,
     limit:config.limit,state:settings.state,context:settings.context,questions:settings.questions}
   if(host.endpointHints)Object.assign(contract,{endpointDigest,currentSlots:config.currentSlots})
   if(host.targetHints)Object.assign(contract,{targetDigest,currentSlots:config.currentSlots})
-  if(host.setTargets)Object.assign(contract,{selectionDigest})
+  if(host.setTargets)Object.assign(contract,{selectionDigest:selectionDigest(host.setTargets)})
   config.dataset=await digest(contract)
   const active={...host,limit:config.limit,workingWires:config.workingWires,positions}
   const owner=t=>tools.operations.includes(t)?'profiling':registry.owner(t)

@@ -166,7 +166,7 @@ export function begin(c,parse,s,sentences,provided=[]){
         linked&&relation.accepts(type,k,w,mem)||
         c.endpointHints&&endpointValue(type,k,w,evidence,mem)||
         c.targetHints&&targetValue(type,k,w,evidence,mem)||
-        c.setTargets&&selectionValue(type,k,w)),'Missing or incompatible reference '+v)
+        c.setTargets&&selectionValue(type,k,w,c.setTargets)),'Missing or incompatible reference '+v)
       if(k==='distance')check(evidence.has(v),'Distance needs explicit evidence')
       if(object(w))item(v)
       if(w.type==='draw.revision')check(v===revision,'Stale revision')

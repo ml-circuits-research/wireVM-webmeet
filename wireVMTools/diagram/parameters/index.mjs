@@ -86,10 +86,10 @@ function boxName(c,a){
         segment:null,consumed:[],used:[],skipped:[]}})
 }
 
-export function parameters(c,scene,op,a,context){
+export function parameters(c,scene,op,a,context,ofRow){
   if(!context)return a
   if(c.parameterRules?.negation&&op!=='arrow')guard(c,scene,op,a,context)
-  const settled=resolved(c,scene,op,a,context)
+  const settled=resolved(c,scene,op,a,context,ofRow)
   if(c.parameterRules?.name)renamed(c,scene,op,settled,context)
   if(op==='node')boxName(c,settled)
   if(c.parameterRules?.negation&&op==='arrow')guard(c,scene,op,settled,context)
@@ -106,8 +106,11 @@ export function parameters(c,scene,op,a,context){
   }
   return settled
 }
-function resolved(c,scene,op,a,context){
+function resolved(c,scene,op,a,context,ofRow){
   const rules=c.parameterRules??{}
+  // The ends of an arrow of a row are the row and the node that the policy chose. The rules below read the two names
+  // beside an arrow in the text, and the names that stand beside a row are not its ends: "all but Mill to Kiln".
+  if(ofRow&&op==='arrow')return a
   if(rules.arrow&&op==='arrow'){
     const stated=rules.pairs&&statedArrow(scene,a,context)
     if(stated&&(rules.pairs!=='strong'||stated.confidence==='strong')){

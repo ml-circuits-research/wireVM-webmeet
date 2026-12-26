@@ -26,7 +26,7 @@ export function execution(version,shown){
     // The version appends tools to the menu: said to the host before the menu is compiled, never after.
     extensions:!!entry.extensions,
     // The version lets a row of nodes be the target of an edit: said to the host before the menu is compiled too.
-    setTargets:!!entry.setTargets,
+    setTargets:entry.setTargets??false,
     words:own?setOf(own.words):list?new Set(JSON.parse(list).words):null,
     ownWords:entry.shown==='archive',
     // The part of them that stays visible inside a nominal, where the names stand.
