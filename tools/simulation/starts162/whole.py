@@ -70,7 +70,7 @@ without = [x for x in os.environ.get('WITHOUT', '').replace(':', ',').split(',')
 left_file = here.parents[3]/'sop-llm-dataset/datasets/common/simulation/batches/starts162/left-out.jsonl'
 left = {json.loads(l)['id'] for l in left_file.open()} if left_file.exists() else set()
 left_seen = 0
-# REPLACED=ids.txt: conversations built again (unnamed.py). Their rows are taken only from the folders packed for
+# REPLACED=ids.txt: conversations built again (unnamed.py), or of an old set and left out of this fit. Their rows are taken only from the folders packed for
 # the latest version of execution among those given; the earlier rows of the same conversations are left out.
 replaced = set(Path(os.environ['REPLACED']).read_text().split()) if os.environ.get('REPLACED') else set()
 latest = {folder for folder in folders if int((folder/'execution.txt').read_text()) == execution}
@@ -119,9 +119,10 @@ for i, name in enumerate(packs):
     for j, r in enumerate(rows):
         p = r['parent'] or r['id']
         if r['id'] in left or p in left: left_seen += 1; continue
+        # Before anything else: until 26 December only conversations of starts162 were looked up in the list.
+        if p in replaced and (runs/name).parent not in latest: replaced_seen += 1; continue
         if not p.startswith('starts162-'): train.append((i, j)); continue
         if any(p.startswith('starts162-'+x) for x in without): continue
-        if p in replaced and (runs/name).parent not in latest: replaced_seen += 1; continue
         names = int(r['id'][len(p)+1:].split('-')[0])        # which name version of its written request
         if part(p) % 12 == 0: unseen.append((i, j))
         elif names >= 10: renamed.append((i, j))
