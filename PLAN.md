@@ -83,6 +83,7 @@ Criteriul e cel cerut de proprietar la 15:37: fiecare lucru se judecă după pri
 - **26 decembrie, 15:26.** Se publică 5.0.177. Ciudățeniile din review se explică pe rând, aici și direct. → *Făcut.*
 - **26 decembrie, 15:37.** O regulă sau o tăiere se judecă după cât e de corectă ca principiu; testele pot să nu fie realiste, deci criteriul e calitativ, nu numeric. Cererile de felul „add 7 new random nodes” intră pe lista de probleme. → *În vigoare.*
 - **26 decembrie, 17:40.** toolLLM și toolVSS, fiecare în cea mai nouă versiune, intră în „Compare models” indiferent de cifre. → *La publicarea următoare. Pe pagină e deja toolVSS antrenat cu datele lui v38; se reantrenează pe datele lui v39, după wireVSS.*
+- **26 decembrie, 17:45.** Fișierele temporare nu stau în folderul depozitului. → *De făcut după antrenările de diseară: `runs/` (158 GB, ignorat de git) se mută în `sopworlds/runs/wireVM-webmeet`, lângă cel al lui soplang-nlu, cu o legătură pe locul vechi. Pachetele unei versiuni se șterg singure după ultima ei antrenare.*
 
 ## Ce vreau verificat la review
 
