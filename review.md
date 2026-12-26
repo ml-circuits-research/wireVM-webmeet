@@ -1,57 +1,54 @@
-# Current review · 26 December 2026, 06:55
+# Current review · 26 December 2026, 10:10
 
-Only the current review is kept here. A review comes every three hours (owner, 24 Dec 21:21; his word of 26 Dec 03:36: what was fixed in data, tools and the virtual machine, what is wrong, what can be better). The review of 03:45, with the lists of words and the lookup by description, is commit `17bda1f`.
+Only the current review is kept here. A review comes every three hours (owner, 24 Dec 21:21; his word of 26 Dec 03:36: what was fixed in data, tools and the virtual machine, what is wrong, what can be better). The review of 06:55 is commit `bf39e63`.
 
-**Analysed:** wireVM-webmeet `32c237a` (06:51), nlu-demo `a8e258b` (3.0.174 still on the page), sop-llm-dataset `f74c3ad0`. In the review slot: `d9aa1920…`, the mean of `runs/v36`, execution version 18, proposed for 4.0.175. Run: five hidden sets on the loader path, tools of `b553013`, with receipts, 587 turns.
+**Analysed:** wireVM-webmeet `7a721ce` (09:53), nlu-demo `e4b23ad` (4.0.175, live at 06:57, archive `d9aa1920…`, the one measured at 06:55), sop-llm-dataset `8185edc2`. In the review slot: `79d008e7…`, the mean of `runs/v37`. Three runs on the five hidden sets, 587 turns each, with receipts: the page archive with the tools of 06:50; the page archive with the tools of `7a721ce`; the slot archive with the tools of `7a721ce`. One more run: the 72 hidden conversations through a frozen copy of the public page.
 
-## 1. The table you wait for: the hidden sets
+## 1. Measured on the hidden sets
 
-| | 3.0.174 (page) | slot, `v36` |
+| | 4.0.175, tools of 06:50 | 4.0.175 archive, tools of now | `v37`, tools of now |
+| --- | --- | --- | --- |
+| Negations, 72 cases: exact · the excluded change is made | 52 · 4 | 54 · 4 | 54 · **6** |
+| Negations: asked changes done, of 112 | 84 | 92 | 93 |
+| "All … except X": asked changes done, of 50 | 38 | **46** | 46 |
+| Deletions, 72 cases: exact · asked ones done, of 58 | 56 · 47 | 56 · 47 | 54 · 44 |
+| Arrows removed on request, of 10 | 9 | 9 | 9 |
+| Layout: asked layout done, of 56 | 32 | 32 | 32 |
+| Lists exact, of 60 · series exact, of 15 | 36 · 11 | 36 · 12 | 37 · 12 |
+| Changes to a drawing, 204 steps: succeeded / ignored / wrong · unasked | 164 / 32 / 8 · 27 | 163 / 32 / 9 · 27 | **167 / 29 / 8 · 19** |
+| A row or a run of calls that nobody asked: turns · unasked changes | 3 · 15 | 3 · 15 | **0 · 0** |
+| Unasked renames in the 192 change cases | 0 | 0 | **2** |
+| **All five sets: nodes that had to stay and are gone · cases** | 5 · 5 | 5 · 5 | **7 · 7** |
+
+## 2. Your three questions
+
+1. **4.0.175 as on the page, whole conversations.** 72 hidden conversations, 180 turns, played through a frozen copy of the public page (its session code, its archive): 76 of 78 steps, 69 of 72 conversations exact, 1 node deleted unasked after the page asked once for approval, no error. The loader path gives the same numbers. A turn takes 309 ms at the median in node.
+2. **The repairs after publication, same archive.** "All … except X" rises from 38 to 46 of 50; series from 11 to 12. Deletions, arrows removed, layouts and lists do not move. One case breaks: a rename to a new name of four words keeps only the first two. The rule "the words that the policy chose" keeps what the policy of 4.0.175 picked; "label after its opener" used to give all four. `v37` gets that case right. The tools of now go with `v37`, not with the archive on the page.
+3. **The ignored steps on the change set.** Split by how the node is told, 4.0.175 → `v37`:
+
+| the node is | steps | succeeded |
 | --- | --- | --- |
-| Negations, 72 cases: exact · the excluded change is made | 48 · 6 | **52 · 4** |
-| Negations: asked changes done, of 112 | 78 | 84 |
-| "All … except X": asked changes done, of 50 | 34 | 38 |
-| Deletions, 72 cases: exact · asked ones done, of 58 | 45 · 40 | **56 · 47** |
-| Arrows removed on request, of 10 | 2 | **9** |
-| Layout: asked layout done, of 56 | 21 | **32** |
-| Lists exact, of 60 · unasked arrows | 26 · 29 | **36 · 3** |
-| Series exact, of 15 | 10 | 11 |
-| Changes to a drawing, 204 steps: succeeded / ignored / wrong · unasked | 161 / 35 / 8 · 33 | 164 / 32 / 8 · 27 |
-| Plain questions, 50 turns: turns that change the drawing | 0 | 0 |
-| A row or a run of calls that nobody asked: turns · unasked changes | 3 · 23 | 3 · 15 |
-| **All five sets: nodes that had to stay and are gone · cases** | 14 · 12 | **5 · 5** |
-| A whole drawing cleared unasked | 0 | 0 |
+| named | 143 | 127 → 126 |
+| told by a count from a side of the row | 33 | 19 → 21 |
+| told by its look | 28 | 18 → 20 |
 
-Every line is equal or better than the page. Unasked deletions fall from 14 nodes to 5: negations 2, changes 3, the deletion and layout sets 0. Your condition for publishing holds on these sets.
+   - 20 of the 32 ignored steps of 4.0.175 sit in the 61 steps where the node is not named.
+   - Over the last five archives 53 cases had an ignored step at least once and 16 had one every time: 9 with a count from a side, 4 with a look, 3 where the change is said as an opinion or with an unusual verb.
+   - The 13 count cases that `v37` does not get right: the lookup returned the node meant in 8, another node in 3, nothing in 1, and was not called in 1. In two of the three wrong ones the count from the right equals the number of nodes in the row.
+   - In the 8 where the lookup is right, the change fails after it: 4 are an arrow between two nodes both told by a count; 2 are a size told as one step.
+   - What the model did in the 29 cases of `v37` with an ignored step: another change than the one asked 18; a lookup with no or several results and then nothing 4; it looked or described 3; a refusal 1; other 3.
 
-## 2. Your questions
+## 3. What is off in `v37`
 
-1. **The table:** section 1.
-2. **Words shown inside a name (`770405e`).** In the hidden messages the reader's nominals hold 2,371 words in lower case that are no node name. 1,994 are shown inside the nominal. 116 are shown nowhere. 261 are shown elsewhere and hidden inside the nominal; nearly all of those are small talk ("morning" 19, "day" 10, "neighbour" 9). The ones that carry a request: "else" 5 ("everything else"), "many" 4 ("how many"), "number" 3, "part" 3, "stages" 2. I would put "else", "many" and "number" in a book of the tool.
-3. **The clearing rule (`077a9cf`).** No hidden message clears the drawing now. The model called `draw-clear` in 2 turns and the rule refused both. In the case of 03:45 the model then deleted the one node that was asked.
-4. **The lookup by arrow and the one read to the end of the phrase.** No hidden turn uses a lookup by arrow, so the hidden sets say nothing of it. By the look: 25 turns, 18 changes, 18 asked. By the order: 34 turns, 21 changes, 16 asked. The older reason "only remaining position": 7 turns, 5 changes, 2 asked.
+1. **It deletes more than the page:** 7 nodes for 5, and it makes the excluded change in 6 negation cases for 4. Asked deletions done: 44 for 47.
+2. **Two unasked renames, both after a lookup that found the right node.** One node gets a word of the small-talk sentence as its name. One gets the words of the request itself, where a size was asked.
+3. A `draw-set` reports "changed" and the node stays as it was in 6 of 145 calls. Two of them carry a colour with a capital letter, the first word of the sentence ("Blue", "Brown"); 5 such calls exist.
 
-## 3. The list of words, now a step of the build
+## 4. Since 06:55: tools, virtual machine, data
 
-- The archive carries it: 3,453 words, with the rule and the count of requests (51,981). `whole.py` refuses a fit whose list is not the one that the data and the books give that day.
-- Of the 970 words of the books of the tools, 0 are hidden from the slot model. At 03:45 it was 110 for the page.
-- On the 587 hidden turns a word is hidden in 121 turns (194 words). With the page it is 299 turns (649 words).
-- Still hidden, used in hidden requests: "modify", "reshape", "altering", "recoloured". Your `lacking-words.py` orders data for such verbs; that is the right place.
-- One thing left: the books can gain a word after a fit. `npm run audit` has no line that counts book words the published archive does not show.
-
-## 4. What is still off
-
-1. **A row or a run where nobody asked: 3 turns, 15 unasked changes.** A request to resize one node still resizes all 10 (the same case as at 16:05). A layout of a few named nodes gets four `draw-set` calls, 5 unasked changes.
-2. **The change set stays where it was:** 169, 164, 161, 158, 164 steps of 204 over five archives. Ignored steps: 32, of which 30 in single changes.
-3. "All … except X" is 38 of 50; `v34` had 42.
-4. The clearing words are read anywhere in the message. "Empty" stands in 31 hidden turns that ask no clearing ("an empty board"). The rule refused rightly today; the verb of a clause would be the narrower test.
-5. Places that refuse in the drawing tool: 26, as at 03:45. Parameter book: 57 lists, 676 entries (56 and 661 at 03:45). The grammar words are still in it (your plan, point 8).
-
-## 5. The data since 03:45
-
-- The guard finds no hidden text in the 144 files added or changed.
-- Round 15: 3,818 conversations, 4,743 turns. Round 16: 4,585 conversations, 6,171 turns, 125 without a call.
-- `v193028` is corrected: {F} keeps its shape.
+- The point left open at 06:55 is closed: `npm run audit` now names the book words the slot archive does not show (`1f6b414`). "Else" is a word of description (`75103f4`).
+- Places that refuse in the drawing tool: 26, unchanged. Its code: 8,128 → 8,413 lines, of which `arrow-phrase.mjs` 110. Parameter book: 57 lists, 677 entries. `wireVMTools/common`: +43 lines (`said-values.mjs`).
+- Round 17: 4,546 conversations, 5,767 turns. The guard finds no hidden text in its 60 files.
 
 ## Request
 
