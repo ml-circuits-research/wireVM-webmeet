@@ -6,7 +6,7 @@ import hashlib, importlib.util, json, math, os, sys, time
 import numpy as np
 here = Path(__file__).resolve().parent
 root = here.parents[2]
-runs, logs = root/'runs', root/'tests/lineage/simulation'
+runs, logs = (root/'runs').resolve(), root/'tests/lineage/simulation'   # in a second checkout runs is a link
 sys.path.insert(0, str(here.parent))
 # Earlier packs open with a lookup in 160,040 of 233,128 rows and with a new node in 9,133. The new rows are
 # seen three times a pass, so that drawing from nothing is not a rarity.

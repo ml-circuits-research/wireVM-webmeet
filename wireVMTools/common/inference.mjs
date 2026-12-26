@@ -93,7 +93,7 @@ export function request(runtime,state,reading,text){
         const choose=model.begin()
         for(;;){
           decisions++
-          const next=choose(enc)
+          const next=await choose(enc)
           if(!next)break
           // A refusal rolled the call back. Only an immediately repeated
           // selection by the live decoder is deterministic on that world.

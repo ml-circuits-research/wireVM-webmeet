@@ -12,6 +12,8 @@ from pathlib import Path
 import hashlib, importlib.util, json, os, subprocess, sys, time
 import numpy as np, torch
 here = Path(__file__).resolve().parent
+# MODEL=toolVSS fits the other policy of this menu on the same rows, in the same order and the same steps (compare3).
+mode = os.environ.get('MODEL', 'wireVSS')
 sys.path.insert(0, str(here.parent))
 def module(name, path):
     spec = importlib.util.spec_from_file_location(name, path); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m); return m
@@ -21,6 +23,8 @@ out, passes = Path(sys.argv[1]), int(sys.argv[2]); folders = [Path(p).resolve() 
 # PASSES 0 is a trial: thirty steps, the three counts, nothing written.
 # SEED=n gives another order of the rows and another dropout mask, to measure the spread between two fits of the same data.
 rate, seed, smoke = float(os.environ.get('RATE', .00015)), int(os.environ.get('SEED', 731)), passes == 0
+# SECONDS_ONLY=n with PASSES 0 takes the ordinary steps for n seconds and says what a whole pass would take.
+seconds = float(os.environ.get('SECONDS_ONLY', 0))
 passes = max(passes, 1)
 packs = sorted(str(p.relative_to(runs)) for folder in folders for p in folder.glob('pack-*') if p.is_dir())
 versions = {int((folder/'execution.txt').read_text()) for folder in folders}
@@ -151,14 +155,28 @@ def right(model, chosen, wrong_rows=None):
     return [good, len(chosen)]
 
 torch.manual_seed(seed); rng = np.random.default_rng(seed)
-model = f.MODELS['wireVSS']({**menu, 'context': info['context']}, info['roles'])
-model.enable_argument_context(prefix=True); model.load_state_dict(widen(state), strict=True)
+model = f.MODELS[mode]({**menu, 'context': info['context'] if mode == 'wireVSS' else 'sum'}, info['roles'])
+model.enable_argument_context(prefix=True)
+if mode == 'wireVSS': model.load_state_dict(widen(state), strict=True)
+else: assert os.environ.get('START'), 'The parent is a wireVSS: name the weights to start from'
+def seated(head, weights):
+    # A start of another line of fits: each role of a link keeps what was learned for it, a role it never had starts at
+    # zero, and so do the projections of the arguments chosen before, as they did in wireVSS when they were added.
+    if head['roles'] != info['roles']:
+        old, place = weights['messages.weight'], {r: i+1 for i, r in enumerate(head['roles'])}
+        table = old.new_zeros((2*(len(info['roles'])+1), old.shape[1])); table[:2] = old[:2]
+        for i, r in enumerate(info['roles'], 1):
+            if r in place: table[2*i:2*i+2] = old[2*place[r]:2*place[r]+2]
+        weights = {**weights, 'messages.weight': table}
+    return {**{k: torch.zeros_like(v).cpu() for k, v in model.state_dict().items() if k.startswith(('previous.', 'earlier.'))}, **weights}
 # MARKS=keys: the calls and results of a request send nothing back into the sequence and mark the keys of what
 # they point at (models/common/training/policy.py). The page then computes only the new positions of a step.
 marks = os.environ.get('MARKS'); marks = None if marks == 'none' else marks; assert marks in (None, 'keys')
 if marks: model.marks = True
 # START=weights.zip continues an earlier fit of this program; RATE sets the step size it resumes with.
-if os.environ.get('START'): model.load_state_dict(widen(f.unpack(Path(os.environ['START']).resolve())[1]), strict=True)
+if os.environ.get('START'):
+    head, weights = f.unpack(Path(os.environ['START']).resolve()); assert head['mode'] == mode
+    model.load_state_dict(widen(seated(head, weights)), strict=True)
 model = model.cuda()
 for p in (model.words, model.lexical): p.requires_grad_(False)
 opt = torch.optim.AdamW([p for p in model.parameters() if p.requires_grad], lr=rate)
@@ -188,8 +206,9 @@ for k in range(1, passes+1):
     rng.shuffle(plan)
     # A trial takes the fifteen dearest steps first: what does not fit in memory shows in a minute and not in an hour.
     cost = lambda step: int(sets[step[0]].actions[step[1]].sum())*int(sets[step[0]].lens[step[1]].max())
-    if smoke: plan = sorted(plan, key=cost, reverse=True)[:15]+plan[:15]
+    if smoke and not seconds: plan = sorted(plan, key=cost, reverse=True)[:15]+plan[:15]
     total = passes*len(plan)
+    timed = time.monotonic()
     for i, js in plan:
         # A short rise, then a slow fall to a tenth over the whole fit.
         for g in opt.param_groups: g['lr'] = rate*min(1, (n+1)/200)*(1-.9*n/total)
@@ -210,6 +229,9 @@ for k in range(1, passes+1):
                 if max(map(len, pieces)) == 1: raise
                 pieces = [h for piece in pieces for h in ((piece[:len(piece)//2], piece[len(piece)//2:]) if len(piece) > 1 else (piece,))]
         torch.nn.utils.clip_grad_norm_(model.parameters(), 1., error_if_nonfinite=True); opt.step(); n += 1
+        if seconds and time.monotonic()-timed > seconds:
+            torch.cuda.synchronize(); spent = time.monotonic()-timed
+            print(dict(timed=n, of=len(plan), seconds=round(spent, 1), passSeconds=round(spent/n*len(plan))), flush=True); break
         if n % 2000 == 0: print(dict(step=n, of=total, seconds=round(time.monotonic()-start)), flush=True)
     report(k); print(dict(halved=halved, peakGiB=round(torch.cuda.max_memory_allocated()/2**30, 1)), flush=True)
     if smoke:
@@ -219,8 +241,8 @@ for k in range(1, passes+1):
     params = {**info['simulation'], **({'shown': shown} if shown else {}), 'menu': menu['dataset'], 'execution': execution, 'source': f.digest(parent), 'corpus': 'mass38-repair112', 'seed': seed, 'lr': rate,
               'steps': n, 'continues': Path(os.environ['START']).name if os.environ.get('START') else None, 'agreement': agreement, 'starts162': dict(trial=dest.stem, folders=[str(p.relative_to(runs)) for p in folders], passes=k, leftOut=left_seen)}
     f.pack_weights(dest, {key: v.cpu() for key, v in model.state_dict().items()},
-        dict(mode='wireVSS', dataset=menu['dataset'], variant='twice', roles=info['roles'], context=info['context'], simulation=params, argumentContext='prefix', **({'marks': marks} if marks else {})))
-    dest.with_suffix('.json').write_text(json.dumps(dict(name=dest.stem, mode='wireVSS', params=params, sha256=f.digest(dest)))+'\n')
+        dict(mode=mode, dataset=menu['dataset'], variant='twice', roles=info['roles'], context=info['context'] if mode == 'wireVSS' else 'sum', simulation=params, argumentContext='prefix', **({'marks': marks} if marks else {})))
+    dest.with_suffix('.json').write_text(json.dumps(dict(name=dest.stem, mode=mode, params=params, sha256=f.digest(dest)))+'\n')
     print('written', dest.name, flush=True)
 # Trained rows the policy still gets wrong. They are read by hand: either the policy fails, or the taught steps are wrong.
 if smoke: sys.exit()

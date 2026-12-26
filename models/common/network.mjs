@@ -123,7 +123,7 @@ async function network(files,wasm,config,architecture,{trace,alpha,reusePrefix,p
   const rolesByCode=new Map(roles.map((k,i)=>[k,i+1]))
   const agreement=files.get('manifest.json').simulation?.agreement
   if(!!agreement!==roles.some(k=>k>=2**32)||
-      agreement&&(mode!=='wireVSS'||variant!=='twice'||!agreement.roles?.length||
+      agreement&&(!['wireVSS','toolVSS'].includes(mode)||variant!=='twice'||!agreement.roles?.length||
         agreement.roles.length!==roles.filter(k=>k>=2**32).length||
         agreement.roles.some((role,k)=>role!==roles[roles.length-agreement.roles.length+k])))
     throw Error('Mismatched learned equality roles')
