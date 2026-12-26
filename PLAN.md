@@ -21,6 +21,7 @@ Starea e în [status.md](status.md). Review-ul din [review.md](review.md) vine o
 - **23:45.** Erorile și încetinelile din soplang-nlu le pot repara fără să întreb; testez, nu stric nimic și spun după aceea.
 - **03:28.** Pune starea și planul la zi, pentru un review. Cifrele spuse clar, în procente pe pași.
 - **26 decembrie, 03:41.** Euristicile generale sunt bune cât nu ajung reguli scrise pentru un caz anume. Listele de cuvinte se refac ca pas de construire la fiecare antrenare nouă.
+- **26 decembrie, 05:50.** O idee corectă în principiu nu se lasă pentru câteva puncte în plus sau în minus. Cauza se caută numărând ce lipsește din date, iar pentru ea se scriu date noi; scopul nu e un model cu puțin mai bun de la o rundă la alta.
 
 ## Unde suntem
 
@@ -50,8 +51,15 @@ Câștigul e la operațiile lipsă și la mesajele noi. Pe cererile obișnuite, 
 2. **Antrenarea următoare** (v36), cu runda nouă de date și cu numele decise de sintaxă, merge de la 05:09; gata pe la 06:35, măsurată pe la 06:50. O păstrez doar dacă o întrece pe prima.
 3. **Publicarea, o singură dată, înainte de ora 8**, cu cel mai bun dintre ele, după tabelul review-ului pe seturile ascunse, dacă e mai bun și nu șterge mai mult decât cel de pe pagină. Fereastra de acord la ștergere rămâne.
 4. **Dimineața: rezultatele, împreună cu proprietarul.**
-5. **Runda 16 de date, cerută de cuvintele necunoscute** (ideea proprietarului, 04:36). Un cuvânt rar arată ce lipsește din date: cu toate cuvintele cunoscute, 83% din mesajele noi ies exact, cu un verb necunoscut 71%. `starts162/lacking-words.py` compară verbele din 163.651 de mesaje de desen și din textele generale cu lista modelului: lipsesc 653, printre primele „align”, „plot”, „display”, „rotate”, „distribute”. Primele 400 sunt în `kinds-verbs.json`, câte 10 pentru fiecare din 40 de apeluri. Se scriu după publicare, ca să nu se termine abonamentul înaintea ei. Pasul se repetă la fiecare rundă. În 118 din 213 mesaje cuvântul necunoscut era o bucată de nume citită greșit de cititorul de sintaxă: lista arată și greșelile lui.
+5. **Runda 16 de date, comandată după cauze numărate** (în scriere de la 05:50, 65 de fișiere a câte 80 de conversații, `kinds-causes.json` și `kinds-contrast.json`). `starts162/counted-gaps.py` pune alături câte mesaje învață un fel de cerere și cât de des reușește pe mesaje ținute deoparte:
+   - fiecare săgeată cerută are cam 17% șanse să iasă greșit, așa că mesajele cu mai multe se strică repede: 83% cu o săgeată, 67% cu două, 52% cu trei–patru, 2 din 12 cu cinci sau mai multe. Mesajele cu cinci sau mai multe sunt 872 din 94.000;
+   - „celălalt”, „ceilalți”: 1.848 de mesaje, 20 din 35 reușite;
+   - operații cu sub 700 de mesaje: refacere, grupuri, copiere, mutarea unui capăt de săgeată, mărimi, ajutor (săgeata simplă are 27.500);
+   - o săgeată doar pomenită („acum că A duce la B, fă-l pe B verde”): 111 mesaje, față de 5.488 în care e cerută sau schimbată;
+   - verbe necunoscute modelului: 653, din care primele 160 acum.
+   Cuvântul „help” apare deja de 278 de ori cu alt înțeles: acolo nu lipsesc date, cauza e alta și rămâne de găsit.
 6. **Rundele de după**, fiecare schimbare măsurată separat:
+   - **etichete greșite în datele deja scrise.** Din 45 de eșecuri citite, la 5 textul sau eticheta noastră e discutabilă. Mesajele învățate pe care modelul le greșește și după trei treceri sunt primele de verificat;
    - **nume tăiate în două de cititorul de sintaxă** („paint shed”, cu „paint” luat drept verb): modelul nu are spre ce să arate, fiindcă numele întreg nu îi este oferit. Unealta scrisă pe 25 decembrie (versiunea 15) îi dă înapoi 12 din 25 de astfel de nume. A rămas neintegrată; câștigul e mic, dar principiul e corect. Cere reconstruirea datelor, altfel modelul ar învăța să nu folosească numele oferite;
    - **varianta rapidă** (`v32`): lăsată deoparte pentru că pierdea 17 noduri față de 13; de reluat pe datele noi, fiindcă viteza pe telefon contează;
    - **ipoteză:** în 146 din 343 de desene greșite lipsește un nod, pentru că modelul sare un nume. Mașina virtuală știe ce nume au rămas neatinse: i le arată modelului înainte să se oprească, iar el hotărăște dacă mai are ceva de făcut;

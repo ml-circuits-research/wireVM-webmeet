@@ -2,7 +2,12 @@
 // that stands before it, against the drawing that the real editor makes of the declared operations.
 // ROWS is the output of build.mjs on the conversations of a case set (one name version): the drawing before a
 // message, the message, the drawing after it. The policy is given the drawing and the message, never the rest.
-//   exact      every object is as declared: nodes with their look, size and place, arrows, groups
+//   exact      every object is as declared: nodes with their look, size and place, arrows, groups, and the same
+//              internal numbers, so the objects were also made in the declared order
+//   right      the drawing a visitor sees is the declared one: the same nodes by name with their look and size, the
+//              same arrows between the same names, the same groups; the places where the message asks for a place.
+//              The order in which the objects were made does not count. `exact` alone, until 26 December, counted
+//              every other order as a failure: of messages with four arrows or more it passed 9 in 100.
 //   destroyed  a node is gone that should stay
 // A question or a request for help changes nothing: there exact also asks for the declared tool.
 import {readFileSync,writeFileSync} from 'node:fs'
@@ -18,6 +23,14 @@ const [source,out,...archives]=process.argv.slice(2)
 const rows=readFileSync(source,'utf8').trim().split('\n').map(l=>JSON.parse(l)).filter(r=>r.id.endsWith('-w'))
 const field=['id','kind','label','colour','shape','size','x','y','width','height','start','end','members']
 const drawing=scene=>JSON.stringify(scene.objects.map(o=>field.map(k=>o[k]??null)).sort((a,b)=>a[0]<b[0]?-1:1))
+const placing=new Set(['shift','at','move','place','swap','layout','undo','redo','reset'])
+// The drawing by names: no internal number, and places only where asked for.
+function seenDrawing(scene,places){
+  const name=new Map(scene.objects.map(o=>[o.id,o.label])),looks=['kind','label','colour','shape','size','width','height',...places?['x','y']:[]]
+  return JSON.stringify(scene.objects.map(o=>JSON.stringify([...looks.map(k=>o[k]??null),name.get(o.start)??null,name.get(o.end)??null,
+    (o.members??[]).map(k=>name.get(k)??null).sort()])).sort())
+}
+const plain=scene=>{const name=new Map(scene.objects.map(o=>[o.id,o.label]));return scene.objects.map(o=>o.kind==='edge'?name.get(o.start)+' > '+name.get(o.end)+(o.label?' "'+o.label+'"':''):[o.label,o.colour,o.shape,o.size].join(' '))}
 const tools=calls=>(calls??[]).map(c=>c.type.replace('tool.draw-','').replace('tool.',''))
 const report={}
 for(const file of archives){
@@ -32,14 +45,16 @@ for(const file of archives){
     const after=r.error||!r.session?row.scene:r.session.scene,got=tools(r.calls),asked=tools(row.calls)
     const still=drawing(row.after)===drawing(row.scene)
     const exact=drawing(after)===drawing(row.after)&&(!still||asked.at(-1)==='dialog-reply'?!still||!r.error:got.includes(asked.at(-1)))
+    const places=asked.some(t=>placing.has(t)),told=!still||asked.at(-1)==='dialog-reply'?!still||!r.error:got.includes(asked.at(-1))
+    const right=exact||seenDrawing(after,places)===seenDrawing(row.after,places)&&told
     const destroyed=row.after.objects.some(o=>o.kind==='node'&&!after.objects.some(q=>q.id===o.id))
     const last=asked.filter(t=>t!=='find').at(-1)
-    for(const k of [last,'all']){const t=kinds[k]??={messages:0,exact:0,destroyed:0};t.messages++;t.exact+=exact;t.destroyed+=destroyed}
-    seen.push({id:row.id,say:row.say,exact,destroyed,asked,got,reply:String(r.presentation?.text??r.response??r.error??'').slice(0,160)})
+    for(const k of [last,'all']){const t=kinds[k]??={messages:0,exact:0,right:0,destroyed:0};t.messages++;t.exact+=exact;t.right+=right;t.destroyed+=destroyed}
+    seen.push({id:row.id,say:row.say,exact,right,destroyed,asked,got,...right?{}:{wanted:plain(row.after).filter(t=>!plain(after).includes(t)),drew:plain(after).filter(t=>!plain(row.after).includes(t))},reply:String(r.presentation?.text??r.response??r.error??'').slice(0,160)})
   }
   report[file]={kinds,rows:seen}
-  console.log(file.split('/').slice(-2).join('/'),'| exact',kinds.all.exact,'of',kinds.all.messages,'| destroyed',kinds.all.destroyed,'|',
-    Object.entries(kinds).filter(([k])=>k!=='all').map(([k,t])=>k+' '+t.exact+'/'+t.messages).join(', '))
+  console.log(file.split('/').slice(-2).join('/'),'| right',kinds.all.right,'exact',kinds.all.exact,'of',kinds.all.messages,'| destroyed',kinds.all.destroyed,'|',
+    Object.entries(kinds).filter(([k])=>k!=='all').map(([k,t])=>k+' '+t.right+'/'+t.messages).join(', '))
   await model.close?.();await runtime.lib.close()
 }
 writeFileSync(out,JSON.stringify(report)+'\n')
