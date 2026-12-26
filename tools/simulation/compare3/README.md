@@ -20,14 +20,14 @@ Two arguments with one legal value, the current revision of the drawing and the 
 
 | File | Does |
 | --- | --- |
-| `view.mjs` | the text for FunctionGemma, one source for training and use. Names, descriptions and values come from `models/apiLLM/tool-text.mjs`, shared with the external model |
+| `view.mjs`, `policy.mjs` | the text and the policy of FunctionGemma are in `models/toolLLM` (`text.mjs`, `policy.mjs`), one source for training, measuring and the page; here, the same asked through a server. Names and values come from `models/apiLLM/tool-text.mjs`, shared with the external model |
 | `external.mjs`, `menu.mjs` | the external model (`models/apiLLM`) on messages of one's own, and the count and hash of what it is told |
 | `convert.sh`, `convert.mjs` | rows of any list of folders to that text, by carrying out the taught calls; the same selection of rows as `starts162/whole.py`; a row whose calls do not read back the same is left out and counted |
 | `declarations.mjs` | the tools of a version of execution |
 | `functiongemma.py`, `gemma.py` | the fit, `METHOD=full` or `lora`; the declarations are read once in a step |
 | `export.py` | a fit as one file for llama.cpp |
 | `measure.sh`, `serve.sh`, `table.py` | the sets of wireVSS, for any of the three, and one table |
-| `hooks.mjs`, `load.mjs`, `reader.mjs`, `texts.mjs`, `policy.mjs` | let the measuring scripts of `starts162` run all three unchanged |
+| `hooks.mjs`, `load.mjs`, `reader.mjs`, `texts.mjs` | let the measuring scripts of `starts162` run all three unchanged |
 | `jobs/` | the kinds for pworker |
 
 toolVSS needs no converter: `starts162/whole.py` with `MODEL=toolVSS` fits it on the packs of wireVSS, with the same rows and steps.

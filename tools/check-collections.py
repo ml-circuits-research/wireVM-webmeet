@@ -66,7 +66,7 @@ def category(name):
     if name.startswith('models/profiling/interview/'):return 'training'
     if name.startswith('wireVMTools/profiling/discovery/') or name.startswith('models/profiling/'):
         return 'separate-profile'
-    if name.startswith('models/apiLLM/'):return 'external-policy'
+    if name.startswith(('models/apiLLM/','models/toolLLM/')):return 'external-policy'
     if name.endswith('.py') or '/training/' in name:return 'training'
     return 'protocol'
 
