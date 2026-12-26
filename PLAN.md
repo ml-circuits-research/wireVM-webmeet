@@ -82,6 +82,7 @@ Criteriul e cel cerut de proprietar la 15:37: fiecare lucru se judecă după pri
 - **26 decembrie, în jur de 13:00.** Toate modelele din pagină, și cel extern (apiLLM), au aceleași unelte; instrucțiunile celui extern se aduc la zi. → *Făcut, publicat în 5.0.177.*
 - **26 decembrie, 15:26.** Se publică 5.0.177. Ciudățeniile din review se explică pe rând, aici și direct. → *Făcut.*
 - **26 decembrie, 15:37.** O regulă sau o tăiere se judecă după cât e de corectă ca principiu; testele pot să nu fie realiste, deci criteriul e calitativ, nu numeric. Cererile de felul „add 7 new random nodes” intră pe lista de probleme. → *În vigoare.*
+- **26 decembrie, 17:40.** toolLLM și toolVSS, fiecare în cea mai nouă versiune, intră în „Compare models” indiferent de cifre. → *La publicarea următoare. Pe pagină e deja toolVSS antrenat cu datele lui v38; se reantrenează pe datele lui v39, după wireVSS.*
 
 ## Ce vreau verificat la review
 
