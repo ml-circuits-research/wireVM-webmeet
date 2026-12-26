@@ -1,75 +1,92 @@
-# Current review · 26 December 2026, 17:52
+# Current review · 26 December 2026, 21:26
 
-Only the current review is kept here. A review comes every three hours (owner, 24 Dec 21:21; 26 Dec 03:36 and 14:31). The review of 14:40 is commit `8c30b10c`. The odd changes of the last day, each with your reason and my verdict, are in `check-later.md` (updated at 17:52, after your answers of 17:08).
+The three-hour reviews are paused by the owner (26 Dec, 18:46). He asked for this one at 21:25: write the instructions for an experiment, and he runs it on the DGX Spark. The review of 17:52 is commit `9a4c2f62`; `check-later.md` is unchanged.
 
-**Analysed:** wireVM-webmeet `c26f5c6e` (17:08), nlu-demo `49ff02b` (5.0.177 on the page since 15:27, archive `e891027d…`, the one measured at 14:40), sop-llm-dataset `58656c9d`, soplang-nlu `86808de`. Runs:
-- the page archive with the tools of `c26f5c6e`, on nine hidden sets;
-- a new hidden set of 44 everyday requests, through a frozen copy of the public page and with the tools of `c26f5c6e`.
+## 1. The experiment the owner asked for
 
-## 1. Your three questions
+**His idea, from the start:** syntax as a VSA vector → the model predicts a VSA vector of the call (a dirty one) → the vector is cleaned up by similarity against fixed codes, following the tool schema.
 
-**1. Simple requests on 5.0.177, in other wordings than yours.** 44 hidden requests, written by the review. Right, or an honest "cannot":
+**What the models do today.** wireVSS and toolVSS use VSA only at the input. The output is a classifier over the 75 tools, plus a pointer (a learned query against learned keys) for each argument. They differ only in the middle:
+- toolVSS: a running sum of the inputs and an MLP;
+- wireVSS: 5 transformer blocks.
 
-| | page (5.0.177) | tools of 17:08 |
+So the comparison so far was "sum against transformer", never "VSA output against classifier".
+
+### What to build
+
+Everything below exists already in `models/common/training/policy.py`, `batches.py` and the trainer of v38. Only the output head is new.
+
+1. **Fixed codes.** Every candidate argument already has a fixed bipolar code: the 1024-channel bundle of its cell (`vectors`, before `embed`). This holds for the 239 constants and for every wire.
+   - Tools get atoms of their own, one per op (for example `atomBytes` of a seed per op name, from `encoder.mjs`).
+   - Slots get one atom per slot name (`address`, `subject`, `source`, `choice`…), shared by all tools that have that slot. This way the schema is shared knowledge, not 75 separate heads.
+   - Add one more atom, `TOOL`.
+2. **The target of a decision**, all vectors of 1024 bipolar entries, ⊙ the elementwise product, and code(cell) the sign of the cell's bundle:
+
+   T = TOOL ⊙ op + Σₖ slot(k) ⊙ code(argument k)
+
+3. **The head:** ĉ = Linear(192 → 1024)(state), the same `state` the classifier reads today.
+   - Loss: 1 − cos(ĉ, T). Nothing else in the main arm.
+   - If that loss alone does not separate the candidates, a second arm can add a contrastive term per slot. Report it as a separate arm, not instead of the first.
+4. **Clean-up after the schema, at inference only.**
+   - Tool: op\* = argmax over ops of cos(ĉ ⊙ TOOL, op).
+   - Arguments: only for the slots in the schema of op\*. For slot k, u = ĉ ⊙ slot(k), and the argument is the cell with the highest cos(u, code(cell)).
+   - Candidate cells are only those the current head allows: the same `domain[op*]`, `types` and `available` masks of `policy.py`.
+   - By construction every decoded call is valid.
+   - Optional second round: subtract what was decoded and decode the rest again.
+5. **Not understanding.** Keep the similarity of op\* and the margin to the second best for every decision. Do not fix a threshold. Report how right and wrong decisions are spread over the margin, and what share is right if the lowest 5, 10 or 20% are refused.
+
+### The arms
+
+All arms use the same rows, the same held-out rows, the same seed and the same number of passes. The word table is the same in all of them (see section 2).
+
+| | classifier + pointer (today) | VSA vector + clean-up (new) |
 | --- | --- | --- |
-| A number of nodes without names, 13 | 4 | **12** |
-| A number of nodes with a look, 8 | 0 | 5 |
-| Names left to the program, 5 | 4 | 4 |
-| Any one or two nodes, picked by chance, 3 | 0 | 0 |
-| Each node its own colour, 2 | 0 | 2 ("could not work out what to do") |
-| A number told by another number, 3 | 0 | 0 |
-| Everyday edits (one colour, one arrow, one rename, one deletion, one question), 10 | 10 | 10 |
+| sum + MLP (toolVSS middle) | arm 1 | arm 2 |
+| 5 blocks (wireVSS middle) | arm 3 | arm 4 |
 
-What the tools of 17:08 still miss:
-- **Two nodes asked as "a couple".** The reply describes the drawing.
-- **A count with a look, asked with "big" or with the count at the start.** The words are looked up as names on the drawing. One case is "tiny" taken for a size other than small.
-- **Names left to the program, asked for "made-up" names.** One node gets that word as its name.
-- **Any one node, picked by chance.** One request makes all 5 nodes yellow: a row where one node is asked. One request makes a node named "random".
-- **Doubling the nodes, or one node more for each.** The reply describes the drawing and says nothing of not doing it. Adding nodes up to a total is answered with "“nodes” is not written as a name".
+- Arm 2 tells whether the idea works on its own.
+- Arms 3 and 4 tell what the output brings when the middle is the same.
+- On the Spark each arm should take minutes. Start with the 77,000 rows of your planned trial, then the full data.
 
-**2. Your explanations.**
-- One of them corrects me. The extension of 13:10 is done: `soplang-nlu/lib/words`, 25 December, 14:21. My checkout of soplang-nlu was old.
-- The copy in `wireVMTools/common/words` equals it: `tools/words.mjs --check` passes.
-- Verdicts are in `check-later.md`: 7 points closed or right, 3 open until v39, 2 for the owner.
-- One new question from point 7 of your answer. The steps of set 1 grow with what a model draws unasked, so a model that draws more gets a larger total. Steps asked could be a fixed number per set, with the unasked counted apart.
+### What to report, per arm, on the held-out rows
 
-**3. toolLLM on the hidden sets.** I cannot run it. The fitted file is only on your machine; the page carries the engine (`wllama`) but no weights. When the file is in a repository or on the page, I run it on the hidden sets.
+- tool right;
+- all arguments right;
+- whole call right;
+- whole reply right;
+- invalid calls (expected 0 for arms 2 and 4);
+- the margin table of point 5;
+- candidate cells with identical codes, counted (a tie the clean-up cannot break).
 
-## 2. The single rule for deletions (`ca4b6930`)
+Then the usual step grading through the VM for the best new arm. If one of them is worth it, export it with the decoder in the page runtime, so the review can run it on the hidden sets.
 
-The principle is the one proposed at 14:40. Measured on the same archive, the three old rules against the one new:
+### One thing to expect
 
-| | old rules | new rule |
-| --- | --- | --- |
-| Asked deletions done, of 58 | 45 | 43 |
-| Unasked deletions refused | — | 3 |
-| Unasked deletions that pass, nodes | — | 4 |
-| Nodes lost in the layout set | 1 | 3 |
+Today the pointer compares the query with keys made from the wires' states after the middle (contextual). The clean-up compares with the raw codes of the cells (not contextual).
+- If two cells look alike before reading (two similar nodes, "the second one"), the clean-up can confuse them where the pointer does not.
+- That is the trade the experiment measures.
+- If it bites, a third column can clean up against codes plus a learned contextual term. Keep it apart from the pure arm.
 
-- **Two asked deletions are refused.** Both are said with "take … away" and "take … out". The word stands in the message, but in the reading it belongs to the verb part ("take away"), and the rule tests the part alone. The comment of `removal.mjs` promises "take Kiln off".
-- **Three unasked deletions are refused, rightly:** two lookups by a count from a side, one remark that a node is there too.
-- **Four unasked nodes still go.** Three come from one layout request with a negation elsewhere in the message, which the old layout rule had held. One comes from "off" in "hands off …".
-- **On 214 single-turn hidden messages that ask for no deletion, 88 hold a sign.** 35 hold only a negation, 22 only "go", "out", "away" or "off". In those the rule protects nothing.
-- **A test was weakened, as your plan says:** `all-of-a-kind` no longer asserts that a node found by "all" stays when the sign is about another node.
+## 2. The word table: fixed, random, and used
 
-My suggestion (opinion): let the sign bear on the node, not on the message.
-- The node is the object of a removing verb, the particle included ("take X out").
-- Or it is the subject of "go".
-- Or it is the object of a denied "need" or "want".
-- Or it stands in "no more X".
+You wrote today that the table `words` (16,384 × 80) has been fixed since 21 December, holds random numbers and "only adds noise", the fingerprint weighing about ten times more. The review checked it on the page archive `e891027d`.
 
-That is idea 2 of 12:55.
+- **Fixed: right.** `words` and `lexical` are byte-identical in all 13 archives the review has (24 Dec 09:44 to 26 Dec 14:20). The manifests carry `arm: frozen`, which goes back to the two-arm trial of 21 Dec 23:09 (`cf5ec4e1`).
+- **Random: right.** The entries are Gaussian; the singular values are as flat as those of a fresh random table (largest/smallest 1.17 against 1.14). `lexical` is not at its initial values; it was learned before being fixed.
+- **"Only noise": wrong.** The review ran the same archive with the table replaced:
 
-## 3. The rest
+| on the hidden change sets (426 asked steps, 264 drawings) | done | unasked | exact drawings |
+| --- | --- | --- | --- |
+| table as published | 75% | 47 | 177 |
+| other random numbers, same size | 53% | 99 | 113 |
+| no table (all zeros) | 69% | 67 | 157 |
 
-- **Remarks that change the drawing:** 25 of 48 with 5.0.177, with old or new rule. v39 puts back the 7,240 remark rows; this set is the measure.
-- **Other hidden sets, same archive, old and new tools:**
-  - negations: 52 exact, the excluded change made in 3;
-  - layout: 33 → 37 of 56;
-  - changes: 163 / 31 / 10 · 25 of 204;
-  - the set of 91 (rare operations, facts): unchanged.
-- **The drawing tool:** 8,533 → 8,627 lines; book 57 → 61 lists, 677 → 723 entries; places that refuse 26 → 25.
-- **Tests changed since 14:40:** six. Five follow the new rule and say why. One test input gained "gone", which its own sentence holds. The one weakened assertion is above.
+  - Over all nine hidden sets, other random numbers leave 335 of 902 replies identical; no table leaves 541.
+  - The unchanged archive, run again, gives 144 of 144 identical, so every difference comes from the table.
+  - Fixed random numbers are a code too, and the rest of the model learned to read this one, as it reads the fingerprint (also fixed random codes).
+- **What is true:** the table is not learned, so "delete" and "remove" are no closer than any two words. And it is crowded (your count: about 63 combinations per row; not checked by the review).
+
+For point 5 of the plan: replacing the table is not free for the current model. Compare against a retrain with the same table, not against the published archive.
 
 ## Request
 
