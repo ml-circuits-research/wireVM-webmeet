@@ -1,4 +1,5 @@
 import {describeReceipt} from '../../wireVMTools/common/receipts.mjs'
+import {sentence} from '../../wireVMTools/knowledge/sentences.mjs'
 
 // Presentation only. Call after commit and reset consent. A finding is not an
 // answer until a real vm.result reports it. Neither API attempts nor the
@@ -103,9 +104,10 @@ export function presentedReply(result,context){
   const citations=knowledge?sources.map(s=>({title:s})):[]
   // A drawing label may contain brackets. Remove citation metadata only
   // from actual library answers in the composed response.
+  const published=new Map(result.observations.map(w=>[w.id,w]))
   const rendered=new Map(facts.map(w=>{
     const text=context.get(w,'text')
-    return [text,text.replace(/ \[[^\]\n]+\](?= \/ |$)/gm,'')]
+    return [text,sentence(w,published)??text.replace(/ \[[^\]\n]+\](?= \/ |$)/gm,'')]
   }))
   const readable=knowledge?answer.split('\n').map(line=>rendered.get(line)??line).join('\n'):answer
   const follow=result.interviewQuestion

@@ -11,7 +11,7 @@
 // archive, and the archive is run with its own list. A fit refuses a list that is not the one of today (whole.py).
 // words is the union of
 //   the words of the books of the tools (editor-words.mjs), all of them;
-//   the words of the written requests of starts162, outside the name slots: a word met in at least three requests, the
+//   the words of the written requests of starts162 and knowledge163, outside the name slots: a word met in at least three requests, the
 //   forms of its base together in at least LEAST. One request in twelve is kept apart for testing and not counted. A word
 //   written mostly with a capital inside a sentence is a name and stays one.
 // inside is the part of the list shown inside a nominal too, where the names stand: the words of the books, and no word
@@ -24,8 +24,10 @@ import {unpack} from '../../../models/common/archive.mjs'
 import {editorWords} from '../../../wireVMTools/diagram/editor-words.mjs'
 import described from '../../../wireVMTools/diagram/described-book.mjs'
 import references from '../../../wireVMTools/diagram/reference-book.mjs'
+import fields from '../../../wireVMTools/knowledge/field-book.mjs'
 import {baseForms} from '../../../wireVMTools/common/words/index.mjs'
-const batch=new URL('../../../../sop-llm-dataset/datasets/common/simulation/batches/starts162/authored/',import.meta.url)
+// The drawing conversations, and from 26 December the questions of fact.
+const batches=['starts162','knowledge163'].map(b=>new URL('../../../../sop-llm-dataset/datasets/common/simulation/batches/'+b+'/authored/',import.meta.url))
 const digest=text=>createHash('sha256').update(text).digest('hex')
 const apart=id=>parseInt(digest('starts162-'+id).slice(0,8),16)%12===0
 const word=/[A-Za-z0-9]+(?:[-'’][A-Za-z0-9]+)*/g
@@ -35,7 +37,7 @@ async function bookWords(){
   const {runtime}=await openModel('wireVSS',{weights:false}),books=editorWords(runtime.host)
   await runtime.lib.close()
   // The words of descriptions and of the ways to point at a node, which the lookup reads.
-  for(const entry of [described,references].flatMap(b=>Object.values(b)).flatMap(v=>Array.isArray(v)?v:v&&typeof v==='object'?Object.keys(v):[]))
+  for(const entry of [described,references,fields].flatMap(b=>Object.values(b)).flatMap(v=>Array.isArray(v)?v:v&&typeof v==='object'?Object.keys(v):[]))
     for(const w of String(entry).toLowerCase().split(' '))if(/^[a-z][a-z'-]*$/.test(w))books.add(w)
   return books
 }
@@ -44,7 +46,7 @@ export async function shownWords(least){
   const add=(map,key)=>map.set(key,(map.get(key)??0)+1)
   const base=w=>{if(!bases.has(w))bases.set(w,[...new Set([w,...baseForms(w)])]);return bases.get(w)}
   let requests=0
-  for(const file of readdirSync(batch).filter(f=>f.endsWith('.jsonl')).sort())
+  for(const batch of batches)for(const file of readdirSync(batch).filter(f=>f.endsWith('.jsonl')).sort())
     for(const line of readFileSync(new URL(file,batch),'utf8').split('\n')){
       if(!line)continue
       const r=JSON.parse(line)
@@ -52,7 +54,7 @@ export async function shownWords(least){
       requests++
       const words=new Set()
       for(const text of 'text' in r?[r.text]:r.turns.flat().map(s=>s.text)){
-        const plain=text.replace(/\{[A-H]\}/g,' ')
+        const plain=(r.term?text.replaceAll(r.term,' '):text).replace(/\{[A-H]\}|\{XS?\}/g,' ')
         for(const m of plain.matchAll(word)){
           if(/\d/.test(m[0]))continue
           const w=m[0].toLowerCase();words.add(w)
@@ -69,7 +71,7 @@ export async function shownWords(least){
   // A contraction such as "I'm" has its capital from "I"; the possessive of a name is one with the name.
   const name=w=>{const [small,capital]=inside.get(w)??[1,0];return capital>small&&!/['’](?!s$)/.test(w)}
   const said=[...met].filter(([w,n])=>n>=own&&!name(w)&&base(w).some(b=>family.get(b)>=least)).map(([w])=>w)
-  return {rule:'the words of the books of the tools, and the words met in at least '+own+' written requests of starts162 whose forms together are met in at least '+least+
+  return {rule:'the words of the books of the tools, and the words met in at least '+own+' written requests of starts162 and knowledge163 whose forms together are met in at least '+least+
     ', outside the name slots, without the words written mostly as names and without the requests kept apart for testing',
     least,requests,books:books.size,words:[...new Set([...books,...said])].sort(),inside:[...books].sort()}
 }

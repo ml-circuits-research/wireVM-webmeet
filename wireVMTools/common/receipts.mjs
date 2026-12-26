@@ -66,16 +66,16 @@ export function failedLines(receipts){
 // the approved tool answers, including any follow-up question, for history.
 export function summarize(result,receipts){
   if(result.knowledgeReads){
-    const {unfinished}=result.knowledgeReads
+    const {unfinished,empty}=result.knowledgeReads
     const answers=new Map(result.observations.filter(w=>w.type==='knowledge.answer').map(w=>[w.id,get(w,'text')]))
     for(const entry of receipts){
       if(entry.type==='tool.knowledge-find'&&entry.rows.some(id=>unfinished.includes(id))){
         entry.status='incomplete'
         entry.issue='The lookup has no answer.'
       }
-      if(entry.type==='tool.knowledge-get'&&!entry.issue){
-        const id=entry.rows.find(id=>answers.has(id))
-        if(id)entry.description=answers.get(id)
+      if(entry.type.startsWith('tool.knowledge-')&&!entry.issue){
+        const text=entry.rows.map(id=>answers.get(id)??empty?.get(id)).find(Boolean)
+        if(text)entry.description=text
       }
     }
   }

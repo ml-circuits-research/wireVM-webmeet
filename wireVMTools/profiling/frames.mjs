@@ -285,17 +285,19 @@ export function bindEditor(c,lib,s,vm){
     // removes the batch and its uses together with any other observations.
     const calls=published.filter(w=>w.type.startsWith('tool.'))
     const used=new Set(calls.filter(w=>w.type==='tool.knowledge-get').map(w=>get(w,'batch')))
-    const unfinished=[...snapshots.keys()].filter(id=>!used.has(id))
+    // Nothing on record is an answer too. Before 26 December the reply was "I can't do that".
+    const empty=new Map([...snapshots.keys()].map(id=>mem.get(id)).filter(w=>!used.has(w.id)&&!published.some(f=>f.type==='knowledge.fact'&&get(f,'batch')===w.id))
+      .map(w=>[w.id,'I have nothing on record about “'+get(mem.get(get(mem.get(get(w,'by')),'query')),'text')+'”.']))
+    const unfinished=[...snapshots.keys()].filter(id=>!used.has(id)&&!empty.has(id))
     need(!unfinished.length||c.partialResults,'A library lookup has no answer')
     const answers=published.filter(w=>w.type==='knowledge.answer')
     const edited=vm.calls.length>0
     const result=edited?vm.finish():conclude(c,s,vm.circuit,answers.at(-1),calls,published)
     // Advance the clock once. Keep the editor's undo stack and the immutable
     // proof IDs for each answer, even with interleaved and reversed reads.
-    const lines=published.filter(w=>w.type==='knowledge.answer'||w.type==='draw.result')
-      .map(w=>get(w,'text')).filter(Boolean)
+    const lines=published.map(w=>w.type==='knowledge.answer'||w.type==='draw.result'?get(w,'text'):empty.get(w.id)).filter(Boolean)
     if(edited&&result.response&&!published.some(w=>w.type==='draw.result'))lines.unshift(result.response)
-    return {...result,knowledgeReads:{unfinished},response:lines.join('\n')}
+    return {...result,knowledgeReads:{unfinished,empty},response:lines.join('\n')}
   }
   function savepoint(){
     need(!busy&&!aborted,'Inactive request')

@@ -35,7 +35,7 @@ test('A committed drawing and a factual interruption reach the next VSS decision
     for(const call of calls)await tx.step(call)
     const r=await active.remember({...tx.finish(),observations:tx.observations,calls})
     assert.equal(r.response,step.response)
-    assert.equal(r.presentation.text,i===3?'Brussels':step.response)
+    assert.equal(r.presentation.text,i===3?'The capital of Belgium is Brussels.':step.response)
     assert.equal(state.index,i*2)
     assert.equal(r.session.transcript.length,i+2)
     const group=r.session.transcript.at(-1)
@@ -46,7 +46,7 @@ test('A committed drawing and a factual interruption reach the next VSS decision
     const failed=await active.remember({session:state,error:'rejected'})
     assert.equal(failed.session,state)
   }
-  assert.deepEqual(bodies,['node Lyon.','arrow.','arrow.','Brussels','set Seville.','arrow.'])
+  assert.deepEqual(bodies,['node Lyon.','arrow.','arrow.','The capital of Belgium is Brussels.','set Seville.','arrow.'])
   assert.equal(state.interview.toSOP(),fixture.final.profile)
   assert.deepEqual(request(active,initial,sentences(fixture.turns[0].syntax)).enc.context.turns,['assistant'])
 })

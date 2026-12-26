@@ -1,4 +1,4 @@
-import test from 'node:test'
+import test,{after} from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {runtime} from '../common/fixture.mjs'
@@ -6,7 +6,9 @@ import {sentences} from '../../models/common/training/translate.mjs'
 import {request,evidence} from '../../wireVMTools/common/inference.mjs'
 import {start,initial} from '../../wireVMTools/diagram/scene.mjs'
 import {dump} from '../../wireVMTools/common/state.mjs'
-import {asset} from '../../models/common/release.mjs'
+import {sentence} from '../../wireVMTools/knowledge/sentences.mjs'
+import {asset,openModel} from '../../models/common/release.mjs'
+import {policy} from '../../tools/simulation/arms.mjs'
 import {verified} from '../../wireVMTools/common/knowledge-context.mjs'
 
 const readings=JSON.parse(readFileSync(new URL('../common/capability-readings.json',import.meta.url)))
@@ -32,4 +34,21 @@ test('tampering with a catalog file fails verification',async()=>{
   const hash=Buffer.from(await crypto.subtle.digest('SHA-256',data)).toString('hex')
   new Uint8Array(data)[0]^=1
   await assert.rejects(verified(data,hash))
+})
+test('the reply is a sentence and the answer wire keeps the values',async()=>{
+  const {observations}=await run(start(initial([])),find,get),wires=new Map(observations.map(w=>[w.id,w]))
+  const answer=observations.find(w=>w.type==='knowledge.answer')
+  assert.equal(sentence(answer,wires),'A cat has 4 legs.')
+  assert.equal(sentence(answer,new Map()),null)
+})
+test('a lookup with nothing on record says so and is no failure',async()=>{
+  const {runtime:page}=await openModel('wireVSS',{weights:false,observer:'typed'})
+  Object.assign(page.host,{partialResults:true,composeKnowledge:true})
+  const active=await policy(page,'frozen')
+  after(()=>page.lib.close())
+  const calls=[{...find,args:{...find.args,source:'knowledge.places'}}]
+  const result=await request(active,start(initial([])),sentences(readings[text]),text).predict({begin:()=>()=>calls.shift()})
+  assert.equal(result.error,undefined)
+  assert.equal(result.response,'I have nothing on record about “cats”.')
+  assert.deepEqual(result.receipts.map(r=>[r.status,r.description]),[['done','I have nothing on record about “cats”.']])
 })
