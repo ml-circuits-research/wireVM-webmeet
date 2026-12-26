@@ -52,7 +52,7 @@ const {runtime}=await openModel('wireVSS',{weights:false,tools:withAcknowledgeme
 const run=execution(Number(process.env.WEBMEET_EXECUTION??2)),project=run.project
 Object.assign(runtime.host,{sourceOrder:true,nominalSpans:true},run.host)
 if(run.extensions)runtime.host.extensions=true
-if(run.setTargets)runtime.host.setTargets=true
+if(run.setTargets)runtime.host.setTargets=run.setTargets
 Object.assign(runtime,{inputCondition:'input4',readReply})
 // The order of the questions of the interview is set for each row: the encoder does the same from the row.
 const bank=[...policyConfig.bank]
@@ -248,7 +248,7 @@ async function act(state,input,ops,row,mode){
     return plain(t[0])&&(name?true:t.every(k=>plain(k)||k==='of')&&!parameterBook.determiner.includes(t.at(-1))||pointing.includes(text))
   }
   const taken=[]
-  const describing=()=>values.filter(w=>itself(said(w))).map(w=>{
+  const describing=(fits=itself)=>values.filter(w=>fits(said(w))).map(w=>{
     const context=requestScope(sentences(syntax,sourceOrder))
     context.references=[...known].map(k=>({id:k}))
     context.notes.push(...taken)
@@ -381,8 +381,41 @@ async function act(state,input,ops,row,mode){
       i=j+1
     }
   }
+  // From version 19 the arrows between one node and the nodes that a description finds are one call: "connect Harbour
+  // to all the others", "every red box points to Mill". The description may find the one node too, and nodes that are
+  // joined to it already: the tool leaves both out. Read when the first arrow of the run is reached: the one node may
+  // be made by this message, and "the others" are others than it.
+  const fan=at=>{
+    const free=o=>o[0]==='arrow'&&o.length===3&&ids.has(low(o[1]))&&ids.has(low(o[2]))
+    for(const [slot,one] of [['to',1],['from',2]]){
+      const many=3-one,run=[]
+      for(let k=at;k<ops.length&&free(ops[k])&&low(ops[k][one])===low(ops[at][one])&&!value(ops[k][many]);k++)run.push(ops[k])
+      const ends=new Set(run.map(o=>ids.get(low(o[many]))))
+      if(run.length<2||ends.size!==run.length)continue
+      const fixed=point(run[0][one]),end=slot==='to'?['start','end']:['end','start']
+      const there=m=>m===fixed||[...want.values()].some(e=>e.kind==='edge'&&e[end[0]]===fixed&&e[end[1]]===m)
+      const d=describing(t=>itself(t)||parameterBook.universal.includes(t)).find(d=>{
+        const open=d.objects.filter(m=>!there(m))
+        return open.length===ends.size&&open.every(m=>ends.has(m))
+      })
+      if(!d)continue
+      const type='tool.draw-arrow'
+      // The lookup may find the one node too, where this message made it.
+      calls.push({type:'tool.draw-find',args:{query:d.query}});found.push(Object.assign([...d.objects],{but:fixed}));taken.push(d.note)
+      calls.push(enc=>({type,args:slot==='to'?{from:fixed,to:last(enc,type,'to')}:{from:last(enc,type,'from'),to:fixed}}))
+      // The tool draws them in the order of the row.
+      for(const m of d.objects){
+        known.add(m);rowUsed.add(m)
+        if(ends.has(m))want.set('obj'+(++serial),{kind:'edge',start:slot==='to'?fixed:m,end:slot==='to'?m:fixed})
+      }
+      for(let k=at+1;k<at+run.length;k++)inRow.add(k)
+      tally('one call for the arrows of a row')
+      return true
+    }
+  }
   for(const [at,[op,a,b,c]] of ops.entries()){
     if(inRow.has(at))continue
+    if(op==='arrow'&&active.host.setTargets>1&&fan(at))continue
     if(rows.has(at)){
       const run=rows.get(at),d=rowFind.get(at)
       // The nodes of a description are looked up again where another call came between: the row is then the last.
@@ -635,10 +668,15 @@ async function act(state,input,ops,row,mode){
   if(r.partial&&process.env.PARTIAL)appendFileSync(process.env.PARTIAL,JSON.stringify({say:row.say,refused,lines:r.apiLines??r.response})+'\n')
   need(!r.error&&!r.partial&&!r.interrupted&&!r.consent,'editor: '+(r.error||r.interrupted||(r.consent?'consent':'partial'+(refused?': '+refused:''))).split('\n')[0].slice(0,90))
   const lookups=r.observations.filter(w=>w.type==='draw.outcome')
+  // The same objects. The node at the other end of the arrows of a row may be among them or not (fan).
+  const alike=(got,meant)=>{
+    const rest=list=>list.filter(k=>k!==meant.but)
+    return rest(got).length===rest(meant).length&&rest(got).every(k=>meant.includes(k))
+  }
   need(lookups.length===found.length&&lookups.every((w,j)=>found[j]===null?get(w,'status')==='missing':
     // All of a kind: the message works on every node the lookup gave, and on no other through it.
     found[j]==='all'?get(w,'status')==='found'&&all(w,'object').length>1&&all(w,'object').every(k=>used.has(k)):
-    get(w,'status')==='found'&&all(w,'object').length===found[j].length&&all(w,'object').every(k=>found[j].includes(k))),'lookup found something else')
+    get(w,'status')==='found'&&alike(all(w,'object'),found[j])),'lookup found something else')
   // The executed drawing must be the declared one, object by object.
   const sure=(ok,why)=>{if(!ok)harm(row.say,calls,r,why)}
   const sizes=['tiny','small','medium','large','larger','huge'],old=new Map(before.map(o=>[o.id,o]))

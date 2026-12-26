@@ -256,5 +256,17 @@ export const executions=Object.freeze({
     shown:'archive',
     unknown:'coded',
     splitter:'cutter-r3.json'
+  }),
+  19:Object.freeze({
+    host:Object.freeze({...light,layoutOrder:true,variedReplies:true,reshapeArranges:true,fullReplies:true,setTargets:2,saidAnswers:true,describedLookup:true}),
+    // Under test: 18 where an arrow may start or end at a row of nodes and a row of arrows may be reversed. An archive
+    // needs a fit for this version: its menu is another one.
+    extensions:true,
+    // Read before the menu is compiled, as extensions is: the slots that take a row (selection-menu.mjs, table 2).
+    setTargets:2,
+    placeholders:'role',
+    shown:'archive',
+    unknown:'coded',
+    splitter:'cutter-r3.json'
   })
 })

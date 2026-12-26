@@ -279,8 +279,15 @@ export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same,scope,regist
         // A set of nodes where one node is asked for: the machine gives its members one at a time (common/sets.mjs)
         // and each is edited under the rules that hold for one. A node that a rule keeps is left and said.
         check(row.members.length>1,'A row of nodes is no target here')
-        const {done,said}=row.each(member=>{[scene]=edit(c,scene,op,parameters(c,scene,op,{...a,[row.slot]:member},scope),false)})
-        series={said:[saidRow(c,op,old,scene,done),...said].join(' ')}
+        // An arrow from or to every node of a row: the node at its other end may be one of them, and an arrow that is
+        // there already is not drawn a second time.
+        if(op==='arrow'){
+          const other=a[row.slot==='from'?'to':'from'],open=row.members.filter(k=>k!==other)
+          check(!Array.isArray(other)&&open.length&&open.every(k=>item(k).kind==='node'),'An arrow of a row needs one node at its other end')
+          row.members.splice(0,row.members.length,...open)
+        }
+        const {done,said}=row.each(member=>{[scene]=edit(c,scene,op,parameters(c,scene,op,{...a,[row.slot]:member},scope,true),false)})
+        series={said:[saidRow(c,op,old,scene,done,row.slot,a),...said].join(' ')}
         focus=''
       }else{
         const updated=c.linkParameters?.(c,scene,a,scope,{type:'tool.draw-'+op,args,mem,evidence})

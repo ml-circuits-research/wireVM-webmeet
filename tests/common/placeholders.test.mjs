@@ -64,7 +64,7 @@ test('a model is run by its version of execution and by nothing else',()=>{
   assert.equal(execution(16).host.adjacentValues,undefined)
   assert.equal(execution(17).host.describedLookup,true)
   assert.equal(execution(18).host.describedLookup,true)
-  assert.throws(()=>execution(19),/Unknown execution version/)
+  assert.throws(()=>execution(20),/Unknown execution version/)
 })
 test('version 18 shows the policy the words of its archive, and does not run without them',()=>{
   const {WEBMEET_SHOWN:kept}=process.env;delete process.env.WEBMEET_SHOWN
