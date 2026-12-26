@@ -1,4 +1,4 @@
-// convert.mjs ROWS.jsonl... > TEXT.jsonl        training rows as the conversation of a language model with the tools
+// convert.mjs ROWS.jsonl[.gz]... > TEXT.jsonl        training rows as the conversation of a language model with the tools
 //
 // Reads rows of the builder (starts162/build.mjs and the earlier batches), carries out their taught calls through the
 // tools of the version WEBMEET_EXECUTION, and writes for each row {id, input, turns}: the text the model is shown, then
@@ -12,6 +12,7 @@
 // KEPT=1                only the written requests kept out of the training, for the test
 import {createReadStream,readFileSync} from 'node:fs'
 import {createInterface} from 'node:readline'
+import {createGunzip} from 'node:zlib'
 import {isDeepStrictEqual} from 'node:util'
 import {createHash} from 'node:crypto'
 import {openModel} from '../../../models/common/release.mjs'
@@ -112,7 +113,8 @@ async function convert(row){
 let n=0,out=[]
 // Awaited: what a pipe has not yet taken is lost when the process ends.
 const flush=async()=>{const text=out.map(l=>l+'\n').join('');out=[];if(text)await new Promise((yes,no)=>process.stdout.write(text,e=>e?no(e):yes()))}
-for(const file of files)for await(const line of createInterface({input:createReadStream(file)})){
+const lines=file=>createInterface({input:file.endsWith('.gz')?createReadStream(file).pipe(createGunzip()):createReadStream(file)})
+for(const file of files)for await(const line of lines(file)){
   n++
   if(n%parts!==part||every>1&&Math.floor(n/parts)%every)continue
   const at=line.indexOf('"parent"'),id=/"parent": ?"([^"]*)"/.exec(line.slice(Math.max(0,at),at+200))?.[1]
