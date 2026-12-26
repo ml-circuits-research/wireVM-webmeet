@@ -163,8 +163,9 @@ function resolved(c,scene,op,a,context){
     }
     return a
   }
-  // A deletion is refused, with a statement, where the sentence of the node contradicts it.
-  if(rules.delete&&op==='delete'){
+  // A deletion is refused, with a statement, where the sentence of the node contradicts it. "remove", the operation
+  // for an object that nothing refers to, is one too: a replay story called it at a told sentence (26 December).
+  if(rules.delete&&(op==='delete'||op==='remove')){
     // A deletion from nowhere beside a layout: the message names a layout, and the node is not looked up by this
     // part, its name does not stand in the message, and no word points back at what the conversation named
     // ("it", "both", "the other one"). "Arrange everything as a hexagon." deleted a node of a large drawing.

@@ -48,6 +48,7 @@ test('a node that a told sentence only mentions is not deleted by it',()=>{
   const told=()=>requestScope(reading([w('x0','nominal',['head','I']),w('x1','clause',['form','declarative'],['verb','called'],['subject','→x0'],['complement','→x2']),
     w('x2','nominal',['dependent','the'],['head','number']),w('x3','relation',['marker','on'],['from','→x2'],['to','→x4']),w('x4','nominal',['dependent','the'],['head','Lamp'])]))
   assert.throws(()=>parameters(rules,scene,'delete',{target:id('Lamp')},told()),/tells something about “Lamp” and does not ask to delete it, so it stays/)
+  assert.throws(()=>parameters(rules,scene,'remove',{target:id('Lamp')},told()),/tells something about “Lamp” and does not ask to delete it, so it stays/)
   // "Lamp goes.", "Out with Lamp.", "Sorry, I meant Lamp.", "We do not need Lamp." and "Remove Lamp." delete.
   const goes=requestScope(reading([w('x0','nominal',['head','Lamp']),w('x1','clause',['form','declarative'],['verb','goes'],['subject','→x0'])]))
   const out=requestScope(reading([w('x0','clause',['form','fragment'],['modifier','Out']),w('x1','relation',['marker','with'],['from','→x0'],['to','→x2']),w('x2','nominal',['head','Lamp'])]))
