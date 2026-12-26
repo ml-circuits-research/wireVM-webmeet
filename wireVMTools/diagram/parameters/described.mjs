@@ -13,7 +13,7 @@ import book from './book.mjs'
 import {objectMentions,requestScope} from './scope.mjs'
 
 const is=(list,p)=>!p.literal&&!p.symbol&&said[list].includes(p.key)
-const isEdge=(kinds,p)=>kinds[p.key]==='edge'||book.nodeWord.includes(p.key)&&!book.nodeNoun.includes(p.key)
+export const isEdge=(kinds,p)=>kinds[p.key]==='edge'||book.nodeWord.includes(p.key)&&!book.nodeNoun.includes(p.key)
 
 const isHead=(kinds,p)=>is('head',p)||!p.literal&&kinds[p.key]==='node'
 // A word that carries meaning of its own: no word of grammar, no number, none of the small words of a description.

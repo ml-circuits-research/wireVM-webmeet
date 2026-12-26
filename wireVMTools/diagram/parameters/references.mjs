@@ -3,10 +3,11 @@
 import {outOfReach} from './negation.mjs'
 import defaults from '../lookup-book.mjs'
 import references from '../reference-book.mjs'
-import {lookupObjects,describedObjects} from '../lookup.mjs'
+import {lookupObjects,describedObjects,descriptionFields} from '../lookup.mjs'
 import book from './book.mjs'
+import register from '../register-book.mjs'
 import {folded,objectMentions,occurrences,words,note} from './scope.mjs'
-import {describedNodes} from './described.mjs'
+import {describedNodes,isEdge} from './described.mjs'
 import said from '../described-book.mjs'
 import {numberOf} from '../../common/words/index.mjs'
 
@@ -73,19 +74,22 @@ function wholePhrase(c,scene,parts,query){
   const kinds=(c.lookupBook??defaults).kind,names=new Set(objectMentions(parts,scene).flatMap(m=>m.span))
   const leads=p=>book.universal.includes(p.key)||said.rest.includes(p.key)
   const goesOn=p=>!!p&&!p.literal&&!p.symbol&&!names.has(p)&&
-    (leads(p)||!!kinds[p.key]||said.head.includes(p.key)||numberOf(p.key)?.kind==='cardinal')
+    (leads(p)||!!kinds[p.key]||isEdge(kinds,p)||said.head.includes(p.key)||numberOf(p.key)?.kind==='cardinal')
   for(const span of occurrences(parts,query)){
     const line=parts.filter(p=>p.sentence===span[0].sentence),from=line.indexOf(span[0])
     let end=line.indexOf(span.at(-1))+1
     const first=end
-    // "All the others", "all of the rest": small words may stand between the word for all and what is left.
-    const small=p=>!!p&&!p.literal&&!p.symbol&&(book.determiner.includes(p.key)||p.key==='of')
+    // After the word for all, small words and the look may stand before the word that says what is meant: "all the
+    // others", "all of the rest", "all the red lines". Without such a word they are no part: "make them all circles".
+    const between=p=>!!p&&!p.literal&&!p.symbol&&!names.has(p)&&
+      (book.determiner.includes(p.key)||p.key==='of'||!!descriptionFields(c,[p.key]))
     for(;;){
       while(goesOn(line[end]))end++
       let next=end
-      while(small(line[next]))next++
-      if(next===end||!line[next]||!said.rest.includes(line[next].key)||line[next].literal||names.has(line[next])||
-        !line.slice(from,end).some(p=>book.universal.includes(p.key)))break
+      while(between(line[next])&&!goesOn(line[next]))next++
+      // "All my boxes a red line": the phrase has said what it means and ends there.
+      const phrase=line.slice(from,end)
+      if(next===end||!goesOn(line[next])||!phrase.some(p=>book.universal.includes(p.key))||phrase.some(p=>kinds[p.key]||book.nodeWord.includes(p.key)))break
       end=next
     }
     const lead=line.findIndex((p,i)=>i>=from&&i<end&&leads(p))
@@ -94,16 +98,25 @@ function wholePhrase(c,scene,parts,query){
 }
 export function findParameters(c,scene,query,focus,context){
   if(!c.parameterRules?.lookup)return lookedUp(c,scene,query,focus,context)
-  const whole=wholePhrase(c,scene,context.parts,query)
-  const [left,before]=[whole,query].map(q=>folded(q??'').split(' ').some(w=>said.rest.includes(w)))
-  // "Everything" finds all the nodes; the phrase says "everything else", and that is what is left.
-  if(left&&!before)query=whole
-  const result=lookedUp(c,scene,query,focus,context)
-  if(result.status!=='missing'||!whole||whole===query)return result
-  const again=lookedUp(c,scene,whole,focus,context)
+  const whole=wholePhrase(c,scene,context.parts,query),kinds=(c.lookupBook??defaults).kind
+  if(!whole)return lookedUp(c,scene,query,focus,context)
+  // A hint that holds the word for all says less than its phrase: "everything" of "everything else", "delete all" of
+  // "delete all the lines", which took the nodes for the lines (26 December). There the phrase goes first, and where
+  // it speaks of arrows the hint alone may not find nodes. Any other hint goes before its phrase.
+  const ofAll=folded(query).split(' ').some(w=>book.universal.includes(w)||said.rest.includes(w))
+  const result=lookedUp(c,scene,ofAll?whole:query,focus,context)
+  keepHint(context,query)
+  if(result.status!=='missing'||ofAll&&folded(whole).split(' ').some(w=>isEdge(kinds,{key:w})))return result
+  const again=lookedUp(c,scene,ofAll?query:whole,focus,context)
+  keepHint(context,query)
   if(again.status==='found')return again
   context.notes.pop()
   return result
+}
+// The receipt keeps the hint of the policy, whatever was read for it.
+function keepHint(context,query){
+  const trace=context.notes.at(-1)
+  if(trace?.rule==='lookup')trace.hint={...trace.hint,query}
 }
 function lookedUp(c,scene,query,focus,context){
   const direct=lookupObjects(c,scene,query,focus)
@@ -156,17 +169,23 @@ function lookedUp(c,scene,query,focus,context){
     const all=folded(query).split(' '),kinds=(c.lookupBook??defaults).kind,universal=all.findIndex(w=>book.universal.includes(w))
     if(universal>=0){
       // The kind is told after the word for all: "link every one of these" is no "every link".
-      const kind=all.slice(universal).some(w=>kinds[w]==='edge')?'edge':'node'
+      const kind=all.slice(universal).some(w=>isEdge(kinds,{key:w}))?'edge':'node'
       const barred=c.parameterRules.negation?outOfReach(context,scene):new Map()
       // All of those that the description fits: "every red node" is the red nodes and no other. "Remove every red
       // node." deleted the first four nodes of a drawing, three of them grey (25 December). The hint may hold a
       // part of the description, "all the grey": the rest of its nominal is read with it.
       const wires=new Set(hits.flatMap(p=>p.wires.filter((id,i)=>p.types[i]==='syntax.nominal')))
       const nominal=parts.filter(p=>!p.symbol&&p.wires.some(id=>wires.has(id)))
-      // What follows the word for the kind is not said of it: "Make all red nodes circles" may be read as one nominal.
-      const named=folded(nominal.length?words(nominal):query).split(' '),end=named.findIndex(w=>kinds[w])
-      const fits=describedObjects(c,scene,(end<0?named:named.slice(0,end+1)).join(' '))
-      const objects=scene.objects.filter(o=>o.kind===kind&&!barred.has(o.id)&&(!fits||fits.includes(o.id))).map(o=>o.id)
+      // The word for the kind is no description: "arrow" is also the name of a shape. What follows it is not said of it: "Make all red nodes circles" may be read as one nominal.
+      const named=folded(nominal.length?words(nominal):query).split(' '),end=named.findIndex(w=>kinds[w]||book.nodeWord.includes(w))
+      // "Make them all circles": the pronoun with the word for all says it whole, and what follows is the change.
+      const whole=hits.find(p=>book.universal.includes(p.key)),before=whole&&parts[parts.indexOf(whole)-1]
+      const fits=before&&!before.literal&&whole.sentence===before.sentence&&Object.hasOwn(register.group,before.key+' '+whole.key)?undefined:describedObjects(c,scene,(end<0?named:named.slice(0,end)).join(' '))
+      // "All the arrows except the one from Kiln to Glaze", "except those of Kiln": an arrow is left out by its ends.
+      const but=parts.findIndex(p=>!p.literal&&p.key!=='but'&&book.exceptWord.includes(p.key))
+      const ends=new Set(but<0?[]:labels.filter(m=>parts.indexOf(m.span[0])>but&&m.span[0].sentence===parts[but].sentence).map(m=>m.id))
+      const out=o=>o.kind!=='edge'?barred.has(o.id):ends.size>0&&[o.start,o.end][ends.size===1?'some':'every'](id=>ends.has(id))
+      const objects=scene.objects.filter(o=>o.kind===kind&&!out(o)&&(!fits||fits.includes(o.id))).map(o=>o.id)
       if(objects.length>1||fits&&objects.length){
         const result=receipt({status:'found',objects,basis:objects.map(()=>'all of a kind')},hits.length?{span:hits}:null,
           'rule',fits?'all of a kind that fit the description, without what the message leaves out':'all of a kind, without what the message leaves out',!segment)

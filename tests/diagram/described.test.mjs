@@ -90,3 +90,29 @@ test('"everything else" and "all the others" are what is left, also where the hi
   // Nothing is left out where nothing says so.
   assert.equal(find('make everything bigger','everything'),'Kiln Glaze Crating Rejects Office')
 })
+test('the word for all is read with the word that says what is meant: lines are never taken for nodes',()=>{
+  const arrows=nodes(scene).length,found=(message,hint)=>{
+    const words=message.split(' '),rows=[wire('n','syntax.nominal',...words.map((v,i)=>str(i===words.length-1?'head':'dependent',v)))]
+    rows.sourceOrder=words.map((value,i)=>({value,first:i,last:i,wires:['n']}))
+    const context=requestScope([rows]),r=findParameters(c,scene,hint,'',context)
+    return [r.status,new Set(r.objects.map(k=>scene.objects.find(o=>o.id===k).kind)),context.notes.at(-1)?.hint?.query]
+  }
+  assert.equal(arrows,5)
+  for(const message of ['delete all the lines','delete all arrows','remove every arrow','all the arrows go'])
+    assert.deepEqual(found(message,message.split(' ').slice(0,2).join(' ')),['found',new Set(['edge']),message.split(' ').slice(0,2).join(' ')],message)
+  assert.deepEqual(found('delete all the red lines','delete all').slice(0,2),['missing',new Set()])
+  assert.deepEqual(found('delete all the boxes','delete all').slice(0,2),['found',new Set(['node'])])
+})
+test('an exception of arrows is told by their ends, and "them all" says it whole',()=>{
+  const arrows=(message,hint)=>{
+    const words=message.split(' '),rows=[wire('n','syntax.nominal',...words.map((v,i)=>str(i===words.length-1?'head':'dependent',v)))]
+    rows.sourceOrder=words.map((value,i)=>({value,first:i,last:i,wires:['n']}))
+    const label=k=>scene.objects.find(o=>o.id===k).label
+    return findParameters(c,scene,hint,'',requestScope([rows])).objects.map(k=>scene.objects.find(o=>o.id===k)).map(o=>o.kind==='edge'?label(o.start)+'>'+label(o.end):o.label).join(' ')
+  }
+  assert.equal(arrows('remove all the arrows except the one from Kiln to Glaze','remove all'),'Glaze>Crating Glaze>Rejects')
+  assert.equal(arrows('delete every arrow except those of Kiln','every arrow'),'Glaze>Crating Glaze>Rejects')
+  assert.equal(arrows('remove all arrows but make Kiln blue','all arrows'),'Kiln>Glaze Glaze>Crating Glaze>Rejects')
+  assert.equal(arrows('make them all circles','them all'),'Kiln Glaze Crating Rejects Office')
+  assert.equal(arrows('all circles go','all circles'),'Rejects')
+})
