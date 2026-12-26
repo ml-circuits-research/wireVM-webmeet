@@ -1,10 +1,10 @@
-# Status · 26 December 2026, 17:10
+# Status · 26 December 2026, 18:20
 
 Rewritten each time; earlier states are in git. Next steps, the owner's decisions and questions for the review: [PLAN.md](PLAN.md). The other session's answer: [review.md](review.md).
 
 **On the page: wireVSS 5.0.177**, since 26 December, 15:29 (nlu-demo tag `webmeet-5.0.177`, build `8398699361368378`, all 372 public files equal to the checked ones). wireVSS is `v38` (`e891027d37dd…`, also in `models/review/candidate.zip`): the mean of three passes over 608,149 rows from the mean of `v37` (job `gpu-64969b015811`, `starts162-whole-list`, step 0.00006, seed 731, `without=n:9c`), version 19 of execution, tools of `a8e33f6`, reader package `fff88f4e…` of soplang-nlu `86808dec`, splitter `cutter-r3.json`. toolVSS is `3a123829051c…`, fitted on the same rows. All four models have the same 74 tools; the external one answers again.
 
-**No model is proposed now.** The rows of the next fit, `v39`, were built under version 20 by 16:30 (`4398ddc`: 599,227 rows, and 23,447 about things that are not on the drawing). Beside them: rounds 20 and 21 (29,603 rows; 30 boards without a list of arrows had stopped the checker and are repaired), 7,240 told sentences put back, and round 22 (2,487 rows), amounts that come off a node, written because `v38` deletes the node at "take a step off it". They are being packed; the trial and the fit are queued behind the second fit of toolLLM. On `main`, not on the page: one rule for deletions in place of three (`wireVMTools/diagram/parameters/removal.mjs`), 384 tests pass, the audit passes; its effect on the sets is not measured yet.
+**No model is proposed now.** The rows of the next fit, `v39`, were built under version 20 by 16:30 (`4398ddc`: 599,227 rows, and 23,447 about things that are not on the drawing). Beside them: rounds 20 and 21 (29,603 rows; 30 boards without a list of arrows had stopped the checker and are repaired), 7,240 told sentences put back, and round 22 (2,487 rows), amounts that come off a node, written because `v38` deletes the node at "take a step off it". Packed by 17:45, 747,000 rows. The first trial, 18:08, ran out of its share of the card; the vectors now stay in the machine's memory (`whole.py`), and the trial runs again from 18:09. On `main`, not on the page: one rule for deletions in place of three (`wireVMTools/diagram/parameters/removal.mjs`), 384 tests pass, the audit passes; its effect on the sets is not measured yet.
 
 What is new in its rows: every written conversation was built again by the tools of one commit, five versions of the names each (earlier rows came from builds of different days and contradicted each other); round 17; 7,018 rows of questions of fact (batch `knowledge163`), which had been in no fit since the summer set. Of `old7`, 199,240 rows of version 7, only the conversations with calls of the profile or of the knowledge tool stay, 77,634 rows.
 
@@ -57,28 +57,28 @@ From **version 20** of execution (for the fit after `v38`) `draw-move`, `draw-sh
 
 The lookup now also finds "the reds", "both diamonds", "the ones that aren't orange", "all but the last three", "the two that Mill points to". On 750 older conversations no row was lost. The builder had read every board as grey, whatever look the writer gave it: 57 conversations, all of round 18.
 
-## The three models of the page, one script, 16:50
+## The three models, one script, 18:17
 
 `tools/simulation/compare3/measure.sh`, tools of `e4077c8`, version 19, every call in the real tools, no second try for any of them. In percent.
 
-| | cases | wireVSS `v38` | toolVSS `v38` | **toolLLM**, a quarter of the rows |
-| --- | ---: | ---: | ---: | ---: |
-| whole drawings right | 1,049 | 70 | 57 | **74** |
-| changes to a drawing right | 300 | 93 | 88 | **96** |
-| negations exact | 89 | 74 | 67 | **88** |
-| rare operations right | 325 | 69 | 55 | **86** |
-| requests no tool can serve: said so | 40 | 45 | 60 | **95** |
-| ends of arrows not said by name | 272 | 63 | 52 | **73** |
-| questions of fact | 202 | 88 | 90 | **97** |
-| round 17, kept out | 457 | 56 | 49 | **75** |
-| a node destroyed, in the rare operations, the ordinary ones beside them and the arrow ends | 713 | 22 cases | 26 cases | **7 cases** |
-| size | | 5.0 MB | 2.4 MB | 292 MB |
-| time a message, browser on this machine | | 0.4 s | not timed today | 1.5 to 5.3 s |
+| | cases | wireVSS `v38` | toolVSS `v38` | toolLLM, first fit | **toolLLM, second fit** |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| whole drawings right | 1,049 | 70 | 57 | 74 | **76** |
+| changes to a drawing right | 300 | 93 | 88 | **96** | 95 |
+| negations exact | 89 | 74 | 67 | **88** | 87 |
+| rare operations right | 325 | 69 | 55 | 86 | **88** |
+| requests no tool can serve: said so | 40 | 45 | 60 | 95 | **100** |
+| ends of arrows not said by name | 272 | 63 | 52 | 73 | **83** |
+| questions of fact | 202 | 88 | 90 | 97 | **98** |
+| round 17, kept out | 457 | 56 | 49 | 75 | **78** |
+| a node destroyed, in the rare operations, the ordinary ones beside them and the arrow ends | 713 | 22 cases | 26 cases | 7 cases | **6 cases** |
+| size | | 5.0 MB | 2.4 MB | 292 MB | 292 MB |
+| time a message, browser on this machine | | 0.4 s | not timed today | 1.5 to 5.3 s | the same size |
 
 - **toolLLM** is FunctionGemma 270M (`runs/compare/gemma-v38q`), a language model that knew English before it saw our data; one pass over 151,899 rows (44 minutes), against three passes over 608,149 for wireVSS. It is shown the names on the drawing and the text of the message; wireVSS is shown neither, but the syntax.
 - Of the 771 messages of the rare, impossible and arrow-end sets it alone is right on 150, wireVSS alone on 42. Read case by case: it wins on wordings ("the last change has to be withdrawn"), and loses where it writes a name that is not offered as a choice, 122 of 11,351 decisions; the part then ends with nothing done.
 - wireVSS wins on the wordings nearest to the taught ones (87 against 79 on `taught-phrasings`).
-- A second fit goes on from these weights over 303,743 rows it has not seen (`gpu-cbbdbfbf509d`, from 16:41, about 85 minutes).
+- The second fit went on from these weights over 303,743 rows it had not seen (`gpu-cbbdbfbf509d`, 16:41 to 18:06, `runs/compare/gemma-v38h`). It gains most where an end of an arrow is described and not named (225 of 272, before 198). The names written that are not offered stay: 141 of 11,335 decisions. More rows do not cure that.
 - toolVSS is held back by how it reads, not by its size: of the rows they were taught, a sum as today learned 78%, a sum with almost twice the numbers 79%, and one block that can go back to any word 92% ([size.md](tools/simulation/compare3/size.md)).
 
 ## Known wrong
