@@ -3,6 +3,7 @@
 # DATA=a.jsonl.gz:b.jsonl.gz  rows for training      TEST=c.jsonl.gz   written requests kept out (KEPT=1 of convert.mjs)
 # TOOLS=tools.json            the declarations (declarations.mjs)
 # METHOD=full|lora            all weights but the embedding, as in the fits of 16 to 18 December; or rank-16 additions
+# START=weights             continues from the weights of another fit of the same method
 # PASSES, BATCH, RATE         SECONDS_ONLY=n takes ordinary steps for n seconds and says how long a whole pass takes
 # LOSS is taken on what the model writes: its calls and the end of its turn; never on the request or on tool answers.
 #
@@ -20,7 +21,7 @@ from gemma import Reader
 
 BASE=Path.home()/'.cache/huggingface/hub/models--unsloth--functiongemma-270m-it/snapshots/79eaaa84125b897f5a0ad6638362b864fec813ad'
 env=os.environ.get
-WARM=12   # steps before a timed trial starts its clock, for the layer to be compiled
+WARM=40   # steps before a timed trial starts its clock, for the layer to be compiled
 OPENING='You are a model that can do function calling with the following functions'
 
 class Added(nn.Module):
@@ -108,7 +109,7 @@ def save(model,method,path,dtype=torch.float32):
 
 def main(out):
     method,batch=env('METHOD','full'),int(env('BATCH','64'));rate=float(env('RATE','0.00005' if method=='full' else '0.0002'))
-    most=int(env('PLACES','24000'))
+    most=int(env('PLACES','12000'))
     passes,seconds=int(env('PASSES','1')),float(env('SECONDS_ONLY','0'))
     torch.cuda.set_per_process_memory_fraction(0.4)
     torch.backends.cuda.matmul.allow_tf32=True;torch.manual_seed(731)
@@ -117,7 +118,13 @@ def main(out):
     of=int(env('ROWS_OF_A_PASS',str(len(rows))))
     print({'method':method,'rows':len(rows),'test':len(test),'declarations':len(head),'tokens':round(sum(len(x) for x,_ in rows)/len(rows),1),
         'written':round(sum(int(y.sum()) for _,y in rows)/len(rows),1),'readSeconds':round(time.time()-began),'batch':batch,'rate':rate},flush=True)
-    model=load(method,'cuda');model.train();reader=Reader(model,head);weights=[p for p in model.parameters() if p.requires_grad]
+    model=load(method,'cuda');model.train()
+    if env('START'):   # weights of an earlier or interrupted fit of the same method: OUT.part.safetensors is written every 4,000 steps
+        from safetensors.torch import load_file
+        kept=load_file(env('START'));mine=dict(model.named_parameters());assert set(kept)=={n for n,p in mine.items() if p.requires_grad}
+        with torch.no_grad():
+            for n,t in kept.items():mine[n].copy_(t)
+    reader=Reader(model,head,compiled=method=='full');weights=[p for p in model.parameters() if p.requires_grad]
     print({'trained':sum(p.numel() for p in weights),'of':sum(p.numel() for p in model.parameters())},flush=True)
     adam=torch.optim.AdamW(weights,lr=rate,betas=(.9,.95),weight_decay=.01,fused=True)
     steps=max(1,passes)*math.ceil(len(rows)/batch);step=0;spent=0;did=0
@@ -131,7 +138,7 @@ def main(out):
             nn.utils.clip_grad_norm_(weights,1.);adam.step();adam.zero_grad(set_to_none=True);step+=1;did+=len(at)
             if step==WARM and seconds:torch.cuda.synchronize();began=time.time();did=0
             if step%50==0:print({'step':step,'of':steps,'loss':round(loss,4),'seconds':round(time.time()-began)},flush=True)
-            if seconds and time.time()-began>seconds:
+            if seconds and step>WARM and time.time()-began>seconds:
                 torch.cuda.synchronize();spent=time.time()-began;stop=True;break
             if not seconds and step%4000==0:save(model,method,out+'.part.safetensors')
         if stop:break
@@ -140,7 +147,7 @@ def main(out):
     if seconds:
         print({'timed':step-WARM,'rows':did,'seconds':round(spent,1),'rowsPerSecond':round(did/spent,1),'passSeconds':round(of*spent/did),'ofRows':of,'peakGiB':peak},flush=True)
         if test:print({'step':step,'unseen':right(model,reader,test[:300],batch,'cuda')},flush=True)
-        if env('KEEP'):save(model,method,out+'.safetensors',torch.float16)
+        if env('KEEP')=='1':save(model,method,out+'.safetensors',torch.float16)
         return
     save(model,method,out+'.safetensors',torch.float16 if method=='full' else torch.float32)
     Path(out+'.part.safetensors').unlink(missing_ok=True)
