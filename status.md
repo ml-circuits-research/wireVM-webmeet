@@ -1,14 +1,14 @@
-# Status · 26 December 2026, 06:51
+# Status · 26 December 2026, 06:58
 
 Rewritten each time. Next steps, the owner's decisions and questions for the review: [PLAN.md](PLAN.md). The other session's answer: [review.md](review.md).
 
-**On the page: wireVSS 3.0.174**, since 25 December, 15:33 (nlu-demo `27fc6678`, archive `998e4f0d616f5e5a…`, version 14 of execution, tools of `424a1ad`). Nothing was published in the night.
+**On the page: wireVSS 4.0.175**, since 26 December, 06:57 (nlu-demo `e4b23ad6`, tag `webmeet-4.0.175`, build `04624206fc4020df`, archive `d9aa192020ea7dd3…`, **version 18** of execution, tools of `bf980a5`, reader package `fff88f4e…` of soplang-nlu `86808dec`). It is the mean of the three passes of `runs/v36` and replaces 3.0.174. Published once, at the end of the round, as the owner asked on 25 December, 23:29, after the review of 06:55: on its five hidden sets every line is equal or better, and nodes lost unasked fall from 14 to 5. The 136 files of the build on the public page are the ones checked here.
 
-**For the review, `models/review/candidate.zip`** = `d9aa192020ea7dd3…`, **version 18** of execution, since 06:37: the mean of the three passes of `runs/v36`. Tools of this commit, reader package `fff88f4e…` (soplang-nlu `86808dec`). It replaces `7dd7e7b6ffcb…` (`v35`, version 17), which stays the fallback. Proposed for publication as 4.0.175 before 08:00; the page with it is built and played locally (below).
+**`models/review/candidate.zip`** is the same archive. The next candidate is `v37`, in preparation.
 
 ## Measured, in percent
 
-| | cases | page | `v35`, fallback | **`v36`, slot** |
+| | cases | 3.0.174 | `v35` | **4.0.175** (`v36`) |
 | --- | ---: | ---: | ---: | ---: |
 | **1. Development sets**, steps asked: done | ~4,600 steps | 80 | 80 | **84** |
 | steps ignored | | 9 | 9 | **7** |
@@ -25,11 +25,13 @@ Rewritten each time. Next steps, the owner's decisions and questions for the rev
 | of these, the node is not named ("the last two") | 739 | 65 | 85 | **88** |
 
 - **Sets 2 to 4 are now compared as a visitor sees the drawing** (`messages.mjs`): the same nodes and arrows by name, whatever the order they were made in, places only where the message asks for them. Until 05:50 a drawing made in another order counted as wrong; that hid 13 to 24 messages of set 4 for each model.
-- Set 1: `cases/starts162` and `edits`, development material, read many times. The three passes of `v36` gave 696, 708 and an unmeasured third; their mean 722 whole drawings of 1,049. The page has 649.
+- Set 1: `cases/starts162` and `edits`, development material, read many times. The three passes of `v36` gave 696, 708 and an unmeasured third; their mean 722 whole drawings of 1,049; 3.0.174 has 649.
 - Sets 2 and 3: `cases/context/othertools`, written by Opus on 26 December. The candidates were compared on them. Set 3 has 40 cases: 38 and 48 are 15 and 19 of them.
 - Set 4: a twelfth of the written conversations, never trained on. The same writers wrote the training data, so it is easier than real use. Its failures were read.
-- The page and `v35` were measured before the three lookup repairs of 06:20, `v36` after them. The repairs are worth 5 or 6 messages of set 4 and took none away.
+- 3.0.174 and `v35` were measured before the three lookup repairs of 06:20, `v36` after them. The repairs are worth 5 or 6 messages of set 4 and took none away.
 - **The page built with it, in local Chromium** (build `04624206fc4020df`): the ten replay stories reach 143 nodes and 147 arrows, a profile in 9 of 10, nothing deleted; the longest reply 1.2 s; three conversations over all the operations, dragging by touch and mouse, questions, "all nodes except": no page error. Known: with auto-draw off and an empty board "Arrange everything as a ring." adds nodes.
+
+- **The rule that completes a name** (`parameters/label.mjs`, `whole-name.mjs`), counted on sets 1 and 4 with this archive: of 3,181 names the policy chose it repaired 50 and spoiled 7 ("Point Quarry at Orchard" drew "Quarry at Orchard"; "Store A" became "Store"). It stays; the 7 are being repaired.
 
 ## Why messages fail, by counting
 
