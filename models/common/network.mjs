@@ -115,9 +115,11 @@ async function network(files,wasm,config,architecture,{trace,alpha,reusePrefix,p
   if(alternate&&(!(questionClass>0)||!tensors['profile_lexical.weight']))throw Error('Missing question embedding contract')
   function embed(pairs,prefix=''){
     if(cache.size>8192)cache.clear()
-    const x=bundle(pairs,config.dim,cache),words=vector(wordWidth)
+    const x=bundle(pairs,config.dim,cache),scale=1/Math.sqrt(pairs.length)
+    // The archives from v40 on carry no table of hashed words: a wire is its VSA vector alone.
+    if(!wordWidth)return norm('start',mat('bundle',x.map(v=>v*scale)))
+    const words=vector(wordWidth)
     for(const [,,k] of pairs)add(words,row(prefix+'words',k))
-    const scale=1/Math.sqrt(pairs.length)
     return norm('start',add(mat(prefix+'lexical',words.map(v=>v*scale)),mat('bundle',x.map(v=>v*scale))))
   }
   const rolesByCode=new Map(roles.map((k,i)=>[k,i+1]))

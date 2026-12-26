@@ -11,9 +11,13 @@ class EditorPolicy(nn.Module):
         self.messages=nn.Embedding(2*(len(roles)+1),WIDTH)
         nn.init.normal_(self.messages.weight,std=WIDTH**-.5)
         nn.init.zeros_(self.messages.weight[:2])
-        self.words=nn.Embedding(catalog['bins'],FEATURES,padding_idx=0)
+        # A wire is its VSA vector alone. The policies up to v38 added a table of 16,384 rows beside it, looked up by a
+        # hash of field and value; `table` keeps it for them. See docs, "How a message reaches the policy".
+        if catalog.get('table',True):
+            self.words=nn.Embedding(catalog['bins'],FEATURES,padding_idx=0)
         self.bundle=nn.Linear(catalog['dim'],WIDTH,bias=False)
-        self.lexical=nn.Linear(FEATURES,WIDTH)
+        if catalog.get('table',True):
+            self.lexical=nn.Linear(FEATURES,WIDTH)
         self.start=nn.LayerNorm(WIDTH)
         self.keys=nn.Linear(WIDTH,WIDTH)
         self.configure(catalog)
@@ -34,8 +38,10 @@ class EditorPolicy(nn.Module):
         # Each learned component is a hashed role-value feature. The fixed contribution
         # is the exact 1024-channel bundle of bound bipolar role and value vectors.
         n=count.float().rsqrt().unsqueeze(-1)
-        words=self.words(terms).sum(-2)*n
-        return self.start(self.lexical(words)+self.bundle(vectors.float()*n))
+        wires=self.bundle(vectors.float()*n)
+        if hasattr(self,'words'):
+            wires=wires+self.lexical(self.words(terms).sum(-2)*n)
+        return self.start(wires)
 
     def enable_intents(self,table):
         from .intents import Intents

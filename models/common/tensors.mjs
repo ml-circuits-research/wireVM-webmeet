@@ -62,5 +62,5 @@ export async function tensorsFor(wasm,tensors,body){
   const ops=await matrices(wasm,tensors,body)
   const width=tensors['op.weight'].shape[1]
   const layers=Object.keys(tensors).filter(k=>k.endsWith('.attn.weight')).length
-  return {...ops,width,layers,wordWidth:tensors['words.weight'].shape[1]}
+  return {...ops,width,layers,wordWidth:tensors['words.weight']?.shape[1]}
 }

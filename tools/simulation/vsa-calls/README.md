@@ -25,4 +25,33 @@ takes the code of the name out of the request exactly.
 | 4,096 | 99.8% | 100% |
 | 8,192 | 100% | 100% |
 
-Status: capacity measured; B and C are not written.
+`ceiling.py` asks what comes back when the exact vector of a taught call is cleaned under the schema, with nothing learned. A wire says that
+it refers to something and not to what, so two results of a lookup, or two clauses with the same words, have one code:
+
+| The code of a wire holds | Calls that point at a wire with an equal one |
+| --- | --- |
+| what it says | 21 to 24 in 100; 81 to 83 calls in 100 come back whole |
+| and the wires it is linked with | 5.9 |
+| links two away | 5.4 |
+| links three away | 1.1, mostly the same word said twice |
+| what it says and its place | 0; all calls come back whole |
+
+`arms.py` fits, from nothing and on the same 65,172 rows, two ways out for a policy without attention and one with it: the choice and the
+pointers of today, and one vector with codes made by links or by place. No arm has a table of words. Status, 21:58: the arms are running.
+
+## The table of words, tried and taken out
+
+A table of 16,384 rows stood beside the VSA vector of a wire, looked up by a hash. Four passes over the same 65,172 rows, all from `v38`,
+which had learned with the table. Of 3,000 requests never trained, right with the steps before given; then drawings right of 480 messages
+with a word absent from the trial, with one met once or twice, and with common words only:
+
+| | requests right | absent | rare | common |
+| --- | --- | --- | --- | --- |
+| no table | 80.5 | 34.0 | 40.6 | 66.0 |
+| the old table, held fixed | 81.7 | 35.0 | 43.1 | 67.5 |
+| the old table, learned | 82.9 | 36.2 | 43.5 | 67.7 |
+| a row a word, from nothing | 80.9 | 34.4 | 41.9 | 64.6 |
+| a row a word, begun from the word table of ModernBERT | 80.0 | 33.8 | 41.0 | 65.0 |
+
+The old table leads by one to three points, in part because `v38` had learned with it, and it puts 63 unrelated things on a row. Rows made
+properly, one a word, bring nothing, real meanings included. No policy fitted from now on has a table.

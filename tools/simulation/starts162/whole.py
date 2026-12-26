@@ -1,7 +1,7 @@
 """Fit one policy on every drawing row packed for one version of execution: the earlier rows and the new ones.
 usage: whole.py OUT_PREFIX PASSES FOLDER...          through pworker, one job at a time
 
-Each FOLDER holds pack-*. The fit starts from the public weights. Of the rows of starts162, one written request in
+Each FOLDER holds pack-*. The fit continues START. Of the rows of starts162, one written request in
 twelve is never trained on, and the last two name versions of every other request are kept as the test with other
 names. After each pass the weights are written to OUT_PREFIX-passN.zip, trial weights that stay in runs/, and three
 counts are printed: rows right among trained ones, with other names, and with wordings never trained. A row is right
@@ -92,6 +92,11 @@ for m in menus.values():
     k = len(m['ops'])
     assert all(m[key] == menu[key][:k] for key in ('ops', 'slots')) and within(m['domain'], menu['domain'][:k]) and all(m[key] == menu[key] for key in ('bins', 'constants', 'dim', 'positions'))
 
+# A wire is its VSA vector alone (owner, 26 December, 20:41 and 20:50: is that table needed, is it proven?). The table of hashed
+# words that stood beside it held the numbers of 21 December, near to chance, 63 things on a row, and every fit kept them fixed.
+menu = {**menu, 'table': False}
+def bare(weights): return {k: v for k, v in weights.items() if k not in ('words.weight', 'lexical.weight', 'lexical.bias')}
+
 def widen(weights):
     # An archive with fewer operations than the menu: rows of zeros for the appended ones and a bias below every
     # bias it has, as widen.py writes them. Every row it has stays as it is.
@@ -169,7 +174,7 @@ def right(model, chosen, wrong_rows=None):
 torch.manual_seed(seed); rng = np.random.default_rng(seed)
 model = f.MODELS[mode]({**menu, 'context': info['context'] if mode == 'wireVSS' else 'sum'}, info['roles'])
 model.enable_argument_context(prefix=True)
-if mode == 'wireVSS' and (os.environ.get('FORM') or not os.environ.get('START')): model.load_state_dict(widen(state), strict=True)
+if mode == 'wireVSS' and (os.environ.get('FORM') or not os.environ.get('START')): model.load_state_dict(widen(bare(state)), strict=True)
 elif not os.environ.get('FORM'): assert os.environ.get('START'), 'The starting model is a wireVSS: name the weights to start from'
 # FORM asks what limits a policy, its size or the way it reads the request (compare3/size.md). Its part between the
 # wires and the decision is made new in the size named, and everything around it, the same in both policies, starts
@@ -200,6 +205,7 @@ def seated(head, weights):
         for i, r in enumerate(info['roles'], 1):
             if r in place: table[2*i:2*i+2] = old[2*place[r]:2*place[r]+2]
         weights = {**weights, 'messages.weight': table}
+    weights = bare(weights)
     return {**{k: torch.zeros_like(v).cpu() for k, v in model.state_dict().items() if k.startswith(('previous.', 'earlier.'))}, **weights}
 # MARKS=keys: the calls and results of a request send nothing back into the sequence and mark the keys of what
 # they point at (models/common/training/policy.py). The page then computes only the new positions of a step.
@@ -215,8 +221,14 @@ if os.environ.get('START'):
         print(dict(form=':'.join(form), numbers=sum(p.numel() for p in model.parameters()), new=sum(p.numel() for k, p in model.named_parameters() if k.startswith(own))), flush=True)
     else: model.load_state_dict(widen(seated(head, weights)), strict=True)
 model = model.cuda()
-for p in (model.words, model.lexical): p.requires_grad_(False)
-opt = torch.optim.AdamW([p for p in model.parameters() if p.requires_grad], lr=rate)
+assert all(p.requires_grad for p in model.parameters()), 'Every part of the policy learns'
+opt = torch.optim.AdamW(model.parameters(), lr=rate)
+before = {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}
+def learned():
+    # A part that a fit leaves as it was ends the fit with an error, whoever held it and whenever (owner, 26 December, 20:41:
+    # how do you make sure not to forget). The word table had stood still for five days and nothing said so.
+    still = [k for k, v in model.state_dict().items() if torch.equal(v.cpu(), before[k])]
+    assert not still, f'The fit left these parts as they were: {still}'
 by = defaultdict(list)
 for i, j in train: by[i].append(j)
 print(dict(packs=len(packs), trained=len(train), otherNames=len(renamed), unseen=len(unseen), passes=passes, rate=rate, wordings=share, replaced=replaced_seen, parent=f.digest(parent)), flush=True)
@@ -270,7 +282,7 @@ for k in range(1, passes+1):
             torch.cuda.synchronize(); spent = time.monotonic()-timed
             print(dict(timed=n, of=len(plan), seconds=round(spent, 1), passSeconds=round(spent/n*len(plan))), flush=True); break
         if n % 2000 == 0: print(dict(step=n, of=total, seconds=round(time.monotonic()-start)), flush=True)
-    report(k); print(dict(halved=halved, peakGiB=round(torch.cuda.max_memory_allocated()/2**30, 1)), flush=True)
+    report(k); learned(); print(dict(halved=halved, peakGiB=round(torch.cuda.max_memory_allocated()/2**30, 1)), flush=True)
     if smoke:
         found = []; print('trained rows still wrong, of 200:', 200-right(model, pick(train, 200, 165), found)[0], found[:1], flush=True); break
     if form: continue
