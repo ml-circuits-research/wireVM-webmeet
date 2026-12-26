@@ -50,7 +50,7 @@ for(const file of archives){
     const destroyed=row.after.objects.some(o=>o.kind==='node'&&!after.objects.some(q=>q.id===o.id))
     const last=asked.filter(t=>t!=='find').at(-1)
     for(const k of [last,'all']){const t=kinds[k]??={messages:0,exact:0,right:0,destroyed:0};t.messages++;t.exact+=exact;t.right+=right;t.destroyed+=destroyed}
-    seen.push({id:row.id,say:row.say,exact,right,destroyed,asked,got,...right?{}:{wanted:plain(row.after).filter(t=>!plain(after).includes(t)),drew:plain(after).filter(t=>!plain(row.after).includes(t))},reply:String(r.presentation?.text??r.response??r.error??'').slice(0,160)})
+    seen.push({id:row.id,say:row.say,exact,right,destroyed,asked,got,...right?{}:{wanted:plain(row.after).filter(t=>!plain(after).includes(t)),drew:plain(after).filter(t=>!plain(row.after).includes(t))},rules:(r.receipts??[]).filter(t=>t.resolution).map(t=>[t.resolution.decision,t.resolution.rule,t.resolution.reason].filter(Boolean).join(': ')),reply:String(r.presentation?.text??r.response??r.error??'').slice(0,160)})
   }
   report[file]={kinds,rows:seen}
   console.log(file.split('/').slice(-2).join('/'),'| right',kinds.all.right,'exact',kinds.all.exact,'of',kinds.all.messages,'| destroyed',kinds.all.destroyed,'|',

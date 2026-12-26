@@ -31,7 +31,9 @@ test('immediate identical refusal interrupts the live decoder and keeps successf
   assert.match(r.interrupted,/Stopped at request 3/)
   // The visitor reads the refusal once; the repeated call is in the receipts.
   assert.doesNotMatch(r.response,/Stopped at request 3/)
-  assert.match(r.response,/Could not arrow \(2\)/)
+  // A sentence, without the name of the call and its number.
+  assert.match(r.response,/I could not do that\. /)
+  assert.doesNotMatch(r.response,/Could not arrow/)
   assert.equal(r.partial,true)
   assert.equal(r.session.scene.objects[1].label,'Ferry')
   assert.equal(r.session.scene.objects[0].colour,'blue')
@@ -45,7 +47,8 @@ test('two rejections and no success report the interrupted position without chan
   assert.equal(r.repeatedRejection,2)
   assert.match(r.interrupted,/Stopped at request 2/)
   // The visitor reads the refusal once; the call that repeated it adds nothing to it.
-  assert.match(r.response,/^Could not arrow \(1\)/)
+  assert.match(r.response,/^I could not do that\. /)
+  assert.equal(r.response.split('\n').length,1)
   assert.doesNotMatch(r.response,/Stopped at request 2/)
 })
 

@@ -48,7 +48,9 @@ test('a failed arrow preserves a new node and the next independent edit, one und
   assert.deepEqual(control(r.session,'undo').scene,
     {...before.scene,serial:r.session.scene.serial,revision:r.session.scene.revision+1})
   assert.match(r.response,/Ferry/)
-  assert.match(r.response,/arrow/)
+  // The receipt names the call; the visitor reads a sentence without it.
+  assert.ok(r.receipts.some(q=>q.type==='tool.draw-arrow'&&q.issue))
+  assert.doesNotMatch(r.response,/Could not arrow/)
   assert.match(r.response,/obj90/)
   assert.match(r.response,/Pier/)
   assert(evidence(r).some(x=>x.includes('Rejected')&&x.includes('arrow')))

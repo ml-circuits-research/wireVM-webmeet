@@ -39,7 +39,9 @@ export function describeReceipt(r){
   // Undo or redo with nothing to go back to, a layout with nothing to lay out, in words for a visitor. The policy reads the tool's own short reason.
   if(r.issue==='Empty history')return 'There is nothing to '+name(r.type)+'.'
   if(r.issue==='Not enough nodes')return 'The drawing has fewer than two nodes, so there is nothing to arrange or connect.'
-  if(r.issue)return 'Could not '+name(r.type)+' ('+r.position+'). '+r.issue
+  // The visitor reads a sentence. The name of the call and its number stand in the receipts: a request that went to
+  // the knowledge tool was answered with three lines "Could not knowledge find (1)" (review of 26 December, 14:40).
+  if(r.issue)return r.issue.endsWith('.')||r.issue.endsWith('?')?r.issue:'I could not do that. '+r.issue+'.'
   if(r.stated)return ''
   if(r.status==='missing')return 'I found nothing on the drawing that fits that.'
   if(r.status==='ambiguous')return 'More than one thing on the drawing fits that.'
@@ -47,19 +49,15 @@ export function describeReceipt(r){
   return r.description??''
 }
 
-// What the visitor reads where every call of a part failed. A refusal in the tool's own words stands as it is,
-// once, without the name of the call; a call that the policy repeated after it adds nothing. With Auto-draw off a
-// statement was answered "Could not node (1). Auto-draw is off, …" and then "Could not node (2). Stopped at
-// request 2. It repeats the rejected request 1." (owner, 25 December: the replies read badly).
+// What the visitor reads where every call of a part failed: each reason once. A call that the policy repeated after
+// a refusal adds nothing to it (owner, 25 December: the replies read badly).
 export function failedLines(receipts){
   const said=new Set(),own=receipts.some(r=>r.issue&&r.status!=='skipped')
   return receipts.map(r=>{
-    if(r.resolution?.decision==='refuse'){
-      if(said.has(r.issue))return ''
-      said.add(r.issue)
-      return r.issue
-    }
-    return own&&r.status==='skipped'?'':describeReceipt(r)
+    const line=r.resolution?.decision==='refuse'?r.issue:own&&r.status==='skipped'?'':describeReceipt(r)
+    if(r.issue&&said.has(line))return ''
+    said.add(line)
+    return line
   }).filter(Boolean)
 }
 
@@ -72,7 +70,7 @@ export function summarize(result,receipts){
     for(const entry of receipts){
       if(entry.type==='tool.knowledge-find'&&entry.rows.some(id=>unfinished.includes(id))){
         entry.status='incomplete'
-        entry.issue='The lookup has no answer.'
+        entry.issue='I could not look that up.'
       }
       if(entry.type.startsWith('tool.knowledge-')&&!entry.issue){
         const text=entry.rows.map(id=>answers.get(id)??empty?.get(id)).find(Boolean)
@@ -91,11 +89,11 @@ export function summarize(result,receipts){
   // "An arrow from “Kiln” to “Crating” is already on the drawing."
   const worked=receipts.some(r=>!r.issue)
   const shown=r=>worked&&r.status==='skipped'?'':r.issue&&r.resolution?.decision==='refuse'?r.issue:describeReceipt(r)
-  // A refusal in the tool's own words is said once, however many calls it refused.
+  // A reason is said once, however many calls it stopped.
   const refusals=new Set()
   const reports=receipts.map(r=>{
     const line=shown(r)
-    if(!r.issue||r.resolution?.decision!=='refuse')return line
+    if(!r.issue)return line
     if(refusals.has(line))return ''
     refusals.add(line)
     return line
