@@ -53,6 +53,7 @@ test('undo with nothing to go back to is said in words for a visitor',()=>{
   const row=(position,status,issue)=>({position,type:'tool.draw-undo',status,issue})
   assert.deepEqual(failedLines([row(1,'failed','Empty history'),row(2,'skipped','Stopped at request 2. It repeats the rejected request 1.')]),['There is nothing to undo.'])
   assert.deepEqual(failedLines([{...row(1,'failed','Empty history'),type:'tool.draw-redo'}]),['There is nothing to redo.'])
+  assert.deepEqual(failedLines([{...row(1,'failed','Not enough nodes'),type:'tool.draw-all'},row(2,'skipped','Stopped at request 2. It repeats the rejected request 1.')]),['The drawing has fewer than two nodes, so there is nothing to arrange or connect.'])
 })
 
 test('different arguments, a real STOP, or an intervening success do not trigger interruption',async()=>{
