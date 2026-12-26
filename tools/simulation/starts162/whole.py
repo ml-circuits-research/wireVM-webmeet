@@ -109,10 +109,16 @@ class Terms:
         n = self.sizes[where].long(); grid = torch.arange(int(n.max()), device=n.device); inside = grid < n[:, None]
         return self.flat[torch.where(inside, self.starts[where][:, None] + grid, 0)] * inside
 
+class Kept:
+    """The vectors of the wires of a pack, in the memory of the machine; a batch brings the rows it asks for to the
+    card. On the card they grew with the data: the 747,000 rows of 26 December no longer fitted in its share."""
+    def __init__(self, vectors): self.rows = vectors.cpu()
+    def __getitem__(self, where): return self.rows[where.cpu()].to(where.device)
+
 sets, ids, train, renamed, unseen = [], [], [], [], []
 for i, name in enumerate(packs):
     b, meta, _ = f.data(runs/name/'input4', {**info, 'dataset': menus[name]['dataset']})
-    b.terms = Terms(b.terms, b.sizes); torch.cuda.empty_cache()
+    b.terms = Terms(b.terms, b.sizes); b.vectors = Kept(b.vectors); torch.cuda.empty_cache()
     rows = [json.loads(l) for l in (runs/name/'input4.jsonl').open()]
     assert len(rows) == len(b.actions)
     sets.append(b); ids.append([r['id'] for r in rows])
