@@ -80,3 +80,13 @@ test('a name goes first, and a word that is not known leaves the hint to the res
   assert.equal(find('make Office bigger','Office'),'Office')
   assert.equal(find('make the summary one bigger','the summary one'),'missing')
 })
+test('"everything else" and "all the others" are what is left, also where the hint stops at the word for all',()=>{
+  const left='Glaze Crating Rejects Office'
+  assert.equal(find('colour Kiln red and everything else blue','everything else'),left)
+  assert.equal(find('colour Kiln red and everything else blue','everything'),left)
+  assert.equal(find('Kiln stays , make all the others small','make all'),left)
+  assert.equal(find('make Kiln a star and all other boxes diamonds','all'),left)
+  assert.equal(find('make Kiln a star , all of the rest circles','all'),left)
+  // Nothing is left out where nothing says so.
+  assert.equal(find('make everything bigger','everything'),'Kiln Glaze Crating Rejects Office')
+})

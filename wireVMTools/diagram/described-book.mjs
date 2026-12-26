@@ -41,7 +41,8 @@ export default {
     "other",
     "others",
     "rest",
-    "remaining"
+    "remaining",
+    "else"
   ],
   "fresh": [
     "new",

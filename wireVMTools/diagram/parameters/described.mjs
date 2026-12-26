@@ -127,8 +127,10 @@ export function describedNodes(c,scene,span,context,focus=''){
   }
   const number=p=>{const n=p.key==='one'?undefined:numberOf(p.key);return n&&n.kind!=='ordinal'&&n.value>1&&n.value<=nodes.length?n.value:undefined}
   const count=words.map(number).find(Boolean)
-  const plural=!!count||has('many')||words.some(p=>looksPlural(p.key)&&(kinds[p.key]==='node'||baseForms(p.key).some(k=>c.book.shape[k])))
-  const rest=words.filter(p=>!is('head',p)&&!is('rest',p)&&!is('fresh',p)&&!is('filler',p)&&!number(p)&&!book.determiner.includes(p.key))
+  // "Everything else": the word for all, said of what is left.
+  const every=p=>has('rest')&&book.universal.includes(p.key)
+  const plural=!!count||has('many')||words.some(every)||words.some(p=>looksPlural(p.key)&&(kinds[p.key]==='node'||baseForms(p.key).some(k=>c.book.shape[k])))
+  const rest=words.filter(p=>!is('head',p)&&!is('rest',p)&&!is('fresh',p)&&!is('filler',p)&&!number(p)&&!every(p)&&!book.determiner.includes(p.key))
   const fields=rest.length?descriptionFields(c,rest.map(p=>p.key)):{}
   if(!fields||fields.kind&&fields.kind!=='node'||fields.rank==='middle')return
   const looks=!!(fields.colour||fields.shape||fields.size||fields.extremum),placed=!!(fields.rank||fields.ordinal!==undefined||fields.side)

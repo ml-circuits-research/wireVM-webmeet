@@ -78,16 +78,28 @@ function wholePhrase(c,scene,parts,query){
     const line=parts.filter(p=>p.sentence===span[0].sentence),from=line.indexOf(span[0])
     let end=line.indexOf(span.at(-1))+1
     const first=end
-    while(goesOn(line[end]))end++
+    // "All the others", "all of the rest": small words may stand between the word for all and what is left.
+    const small=p=>!!p&&!p.literal&&!p.symbol&&(book.determiner.includes(p.key)||p.key==='of')
+    for(;;){
+      while(goesOn(line[end]))end++
+      let next=end
+      while(small(line[next]))next++
+      if(next===end||!line[next]||!said.rest.includes(line[next].key)||line[next].literal||names.has(line[next])||
+        !line.slice(from,end).some(p=>book.universal.includes(p.key)))break
+      end=next
+    }
     const lead=line.findIndex((p,i)=>i>=from&&i<end&&leads(p))
     if(end>first&&lead>=0)return words(line.slice(lead,end))
   }
 }
 export function findParameters(c,scene,query,focus,context){
-  const result=lookedUp(c,scene,query,focus,context)
-  if(result.status!=='missing'||!c.parameterRules?.lookup)return result
+  if(!c.parameterRules?.lookup)return lookedUp(c,scene,query,focus,context)
   const whole=wholePhrase(c,scene,context.parts,query)
-  if(!whole)return result
+  const [left,before]=[whole,query].map(q=>folded(q??'').split(' ').some(w=>said.rest.includes(w)))
+  // "Everything" finds all the nodes; the phrase says "everything else", and that is what is left.
+  if(left&&!before)query=whole
+  const result=lookedUp(c,scene,query,focus,context)
+  if(result.status!=='missing'||!whole||whole===query)return result
   const again=lookedUp(c,scene,whole,focus,context)
   if(again.status==='found')return again
   context.notes.pop()
