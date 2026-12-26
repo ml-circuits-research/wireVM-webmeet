@@ -116,3 +116,22 @@ test('an exception of arrows is told by their ends, and "them all" says it whole
   assert.equal(arrows('make them all circles','them all'),'Kiln Glaze Crating Rejects Office')
   assert.equal(arrows('all circles go','all circles'),'Rejects')
 })
+test('the plural of a colour, both of a shape, and the look that a node does not have',()=>{
+  // Kiln red, Glaze grey, Crating red, Rejects a grey circle, Office blue
+  assert.equal(find('copy the reds','the reds'),'Kiln Crating')
+  assert.equal(find('move the two reds up','the two reds'),'Kiln Crating')
+  assert.equal(find('move both reds up','both reds'),'Kiln Crating')
+  assert.equal(find('move both red ones up','both red ones'),'Kiln Crating')
+  assert.notEqual(find('move both blues up','both blues'),'Office')
+  for(const said of ["the ones that aren't grey",'the ones that arent grey','the ones that are not grey','whichever ones are not grey'])
+    assert.equal(find('move '+said+' up',said.split(' ').slice(0,2).join(' ')),'Kiln Crating Office',said)
+  assert.equal(find('move the ones that are not a circle up','the ones'),'Kiln Glaze Crating Office')
+  // A negation elsewhere in the sentence is no part of the description.
+  assert.equal(find('the blue one goes to Kiln not Glaze','the blue one'),'Office')
+})
+test('all of them but those of a description',()=>{
+  assert.equal(find('move all but the last three up','all'),'Kiln Glaze')
+  assert.equal(find('copy everything but the first one please','everything'),'Glaze Crating Rejects Office')
+  assert.equal(find('delete everything except the red ones','everything'),'Glaze Rejects Office')
+  assert.equal(find('make all nodes teal','all nodes'),'Kiln Glaze Crating Rejects Office')
+})

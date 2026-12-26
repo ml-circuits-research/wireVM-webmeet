@@ -10,6 +10,7 @@ import defaults from '../lookup-book.mjs'
 import said from '../described-book.mjs'
 import {outOfReach} from './negation.mjs'
 import book from './book.mjs'
+import register from '../register-book.mjs'
 import {objectMentions,requestScope} from './scope.mjs'
 
 const is=(list,p)=>!p.literal&&!p.symbol&&said[list].includes(p.key)
@@ -19,6 +20,11 @@ const isHead=(kinds,p)=>is('head',p)||!p.literal&&kinds[p.key]==='node'
 // A word that carries meaning of its own: no word of grammar, no number, none of the small words of a description.
 const content=p=>!p.symbol&&!p.literal&&!classesOf(p.key).length&&!numberOf(p.key)&&!book.determiner.includes(p.key)&&
   !['toward','away','filler','near','relative'].some(list=>is(list,p))
+// "Not", and an auxiliary with it in one word, "aren't", also as it is typed in haste, "arent".
+const negates=p=>{
+  const bare=p.key.replaceAll("'",'').replaceAll('’',''),stem=bare.endsWith('nt')?bare.slice(0,-2):''
+  return !p.literal&&(classesOf(p.key).includes('negation')||!!stem&&stem!=='be'&&!!auxiliaryOf(stem))
+}
 const among=(list,p)=>!!p&&!p.literal&&!!formAmong(p.key,said[list])
 
 // On which side of a named node the described one stands. gap: the words from the start of the description to the
@@ -112,6 +118,22 @@ export function describedNodes(c,scene,span,context,focus=''){
       words=run.slice(0,own).filter(p=>!is('filler',p))
     }
   }
+  // "The ones that aren't orange": every node but those of the look that stands behind the negation. Between the
+  // word for the node and the negation stand words of grammar alone: "the new one goes to Kiln, not Mill" is no such.
+  const top=reason.length?-1:run.findIndex(p=>isHead(kinds,p)),not=top<0?-1:run.findIndex((p,i)=>i>top&&negates(p)),gap=run.slice(top,Math.max(0,not))
+  if(not>0&&gap.every(p=>isHead(kinds,p)||is('relative',p)||is('filler',p)||auxiliaryOf(p.key))&&gap.some(p=>is('relative',p)||is('open',p)&&p.key!=='one'&&p.key!=='ones')){
+    const look={}
+    for(const p of run.slice(not+1)){
+      if(book.determiner.includes(p.key)&&!Object.keys(look).length)continue
+      const field=p.literal||p.symbol?undefined:descriptionFields(c,[p.key])
+      if(!(field?.colour||field?.shape||field?.size))break
+      Object.assign(look,field)
+    }
+    if(!Object.keys(look).length)return
+    const fit=new Set(nodesThatFit(c,rows,look))
+    rows=rows.filter(o=>!fit.has(o));reason.push('not of that look')
+    words=run.slice(0,not).filter(p=>!is('relative',p)&&!is('filler',p)&&!auxiliaryOf(p.key))
+  }
   if(words.some(p=>p.symbol||p.literal))return
   const has=list=>words.some(p=>is(list,p))
   // "The other two get blue" with the hint "the other": the number and the noun after it belong to the description.
@@ -125,13 +147,15 @@ export function describedNodes(c,scene,span,context,focus=''){
     if(!spoken.size)return
     rows=rows.filter(o=>!spoken.has(o.id));reason.push('the rest')
   }
-  const number=p=>{const n=p.key==='one'?undefined:numberOf(p.key);return n&&n.kind!=='ordinal'&&n.value>1&&n.value<=nodes.length?n.value:undefined}
+  // "Both diamonds" are two of them, and "the reds" are the red ones.
+  const tint=p=>looksPlural(p.key)?baseForms(p.key).slice(1).find(k=>c.ink?.[k]):undefined
+  const number=p=>{if(register.group[p.key]>1)return register.group[p.key];const n=p.key==='one'?undefined:numberOf(p.key);return n&&n.kind!=='ordinal'&&n.value>1&&n.value<=nodes.length?n.value:undefined}
   const count=words.map(number).find(Boolean)
   // "Everything else": the word for all, said of what is left.
   const every=p=>has('rest')&&book.universal.includes(p.key)
-  const plural=!!count||has('many')||words.some(every)||words.some(p=>looksPlural(p.key)&&(kinds[p.key]==='node'||baseForms(p.key).some(k=>c.book.shape[k])))
+  const plural=!!count||has('many')||words.some(every)||words.some(tint)||words.some(p=>looksPlural(p.key)&&(kinds[p.key]==='node'||baseForms(p.key).some(k=>c.book.shape[k])))
   const rest=words.filter(p=>!is('head',p)&&!is('rest',p)&&!is('fresh',p)&&!is('filler',p)&&!number(p)&&!every(p)&&!book.determiner.includes(p.key))
-  const fields=rest.length?descriptionFields(c,rest.map(p=>p.key)):{}
+  const fields=rest.length?descriptionFields(c,rest.map(p=>tint(p)??p.key)):{}
   if(!fields||fields.kind&&fields.kind!=='node'||fields.rank==='middle')return
   const looks=!!(fields.colour||fields.shape||fields.size||fields.extremum),placed=!!(fields.rank||fields.ordinal!==undefined||fields.side)
   if(looks){rows=nodesThatFit(c,rows,fields);reason.push('by the look')}

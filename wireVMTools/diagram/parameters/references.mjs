@@ -197,8 +197,8 @@ function lookedUp(c,scene,query,focus,context){
       const wires=new Set(hits.flatMap(p=>p.wires.filter((id,i)=>p.types[i]==='syntax.nominal')))
       const nominal=parts.filter(p=>!p.symbol&&p.wires.some(id=>wires.has(id)))
       // The word for the kind is no description: "arrow" is also the name of a shape. What follows it is not said of it: "Make all red nodes circles" may be read as one nominal.
-      // Nor does what stands before the word for all: "Diamonds for the whole set".
-      const line=folded(nominal.length?words(nominal):query).split(' '),named=line.slice(Math.max(0,line.findIndex(w=>book.universal.includes(w)))),end=named.findIndex(w=>kinds[w]||book.nodeWord.includes(w))
+      // Nor does what stands before the word for all, "Diamonds for the whole set", or after a word of exception.
+      const line=folded(nominal.length?words(nominal):query).split(' ').filter((w,i,all)=>!all.slice(1,i+1).some(k=>book.exceptWord.includes(k))),named=line.slice(Math.max(0,line.findIndex(w=>book.universal.includes(w)))),end=named.findIndex(w=>kinds[w]||book.nodeWord.includes(w))
       // "Make them all circles": the pronoun with the word for all says it whole, and what follows is the change.
       const whole=hits.find(p=>book.universal.includes(p.key)),before=whole&&parts[parts.indexOf(whole)-1]
       let fits=before&&!before.literal&&whole.sentence===before.sentence&&Object.hasOwn(register.group,before.key+' '+whole.key)||end<0&&said.unit.includes(named[0])?undefined:describedObjects(c,scene,(end<0?named:named.slice(0,end)).join(' '))
@@ -222,7 +222,15 @@ function lookedUp(c,scene,query,focus,context){
         w.slots.some(([k,,v])=>k==='marker'&&said.relative.includes(folded(v)))&&w.slots.some(([k,,v])=>k==='from'&&whole.wires.includes(v))&&
         context.sentences[whole.sentence].some(x=>x.type==='syntax.clause'&&w.slots.some(([k,,v])=>k==='to'&&v===x.id)))
       if(condition)return receipt({status:'missing',objects:[],basis:[]},hits.length?{span:hits}:null,'rule','all that meet a condition which is not read',!segment)
-      const objects=scene.objects.filter(o=>o.kind===kind&&!out(o)&&(!fits||fits.includes(o.id))).map(o=>o.id)
+      // "All but the last three", "everything except the red ones": what is left out is told by a description.
+      const spared=new Set(),apart=kind==='node'&&whole&&!barred.size&&c.describedLookup?parts.findIndex((p,i)=>i>parts.indexOf(whole)&&p.sentence===whole.sentence&&!p.literal&&book.exceptWord.includes(p.key)):-1
+      for(let n=apart<0?0:6;n&&!spared.size;n--){
+        const span=parts.slice(apart+1,apart+1+n)
+        if(span.length<n||span.some(p=>p.symbol||p.sentence!==whole.sentence))continue
+        const left=describedNodes(c,scene,span,context,focus)
+        if(left&&!left.several)for(const id of left.objects)spared.add(id)
+      }
+      const objects=scene.objects.filter(o=>o.kind===kind&&!spared.has(o.id)&&!out(o)&&(!fits||fits.includes(o.id))).map(o=>o.id)
       if(objects.length>1||fits&&objects.length){
         const result=receipt({status:'found',objects,basis:objects.map(()=>'all of a kind')},hits.length?{span:hits}:null,
           'rule',fits?'all of a kind that fit the description, without what the message leaves out':'all of a kind, without what the message leaves out',!segment)

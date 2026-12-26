@@ -837,7 +837,11 @@ async function performed(state,input,ops,row){
 }
 async function conversation(frame,labels,key,others){
   const fill=s=>s.replace(/\{([A-H])\}/g,(_,k)=>labels[k])
-  let scene=initial([...frame.board.nodes.map(k=>labels[k]),...others].map(x=>[x,'grey']))
+  // The writer may give the nodes of the board a colour or a shape: "colour":{"A":"red"}. Until 26 December, 13:42 that was not read
+  // and every node was grey: 57 conversations of the eighteenth round.
+  for(const key of ['colour','shape'])for(const k of Object.keys(frame.board[key]??{}))need(frame.board.nodes.includes(k),'the board gives a look to no node of its own')
+  let scene=initial([...frame.board.nodes.map(k=>[labels[k],frame.board.colour?.[k]??'grey']),...others.map(x=>[x,'grey'])])
+  for(const [k,shape] of Object.entries(frame.board.shape??{}))scene.objects.find(o=>o.label===labels[k]).shape=shape
   const node=k=>scene.objects.find(o=>o.label===labels[k]).id
   for(const [a,b] of frame.board.edges)[scene]=add(scene,'edge','',{start:node(a),end:node(b)})
   const rows=[],id='starts162-'+frame.id+'-'+key,base={parent:'starts162-'+frame.id,writer:frame.writer??'opus',split:'train'}
