@@ -12,7 +12,18 @@ export default {
     "whatever",
     "thing",
     "things",
-    "anything"
+    "anything",
+    "whoever",
+    "whichever",
+    "who",
+    "where",
+    "wherever",
+    "place",
+    "step",
+    "steps",
+    "item",
+    "items",
+    "end"
   ],
   "many": [
     "ones",
@@ -21,7 +32,10 @@ export default {
     "nodes",
     "boxes",
     "things",
-    "anything"
+    "anything",
+    "what",
+    "whatever",
+    "whoever"
   ],
   "rest": [
     "other",
@@ -65,11 +79,13 @@ export default {
   ],
   "after": [
     "after",
-    "following"
+    "following",
+    "follow"
   ],
   "before": [
     "before",
-    "preceding"
+    "preceding",
+    "precede"
   ],
   "link": [
     "point",
@@ -90,7 +106,9 @@ export default {
   ],
   "away": [
     "from",
-    "by"
+    "by",
+    "out",
+    "off"
   ],
   "filler": [
     "of",
@@ -113,5 +131,58 @@ export default {
     "a",
     "any",
     "there"
+  ],
+  "open": [
+    "one",
+    "ones",
+    "what",
+    "whatever",
+    "whoever",
+    "whichever",
+    "who",
+    "where",
+    "wherever",
+    "thing",
+    "things",
+    "anything",
+    "place",
+    "end"
+  ],
+  "relative": [
+    "that",
+    "which",
+    "who",
+    "where"
+  ],
+  "near": [
+    "right",
+    "just",
+    "directly",
+    "immediately",
+    "straight",
+    "next",
+    "only",
+    "also"
+  ],
+  "receive": [
+    "get",
+    "receive",
+    "take",
+    "collect",
+    "pull"
+  ],
+  "wanted": [
+    "need",
+    "want",
+    "miss",
+    "lack"
+  ],
+  "either": [
+    "connect",
+    "link",
+    "attach",
+    "join",
+    "tie",
+    "wire"
   ]
 }

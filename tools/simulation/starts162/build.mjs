@@ -20,6 +20,7 @@ import registerBook from '../../../wireVMTools/diagram/register-book.mjs'
 import lookupBook from '../../../wireVMTools/diagram/lookup-book.mjs'
 import referenceBook from '../../../wireVMTools/diagram/reference-book.mjs'
 import parameterBook from '../../../wireVMTools/diagram/parameters/book.mjs'
+import describedBook from '../../../wireVMTools/diagram/described-book.mjs'
 import {formOf,requestScope} from '../../../wireVMTools/diagram/parameters/scope.mjs'
 import {findParameters} from '../../../wireVMTools/diagram/parameters/references.mjs'
 import {positions,need,Skip} from './place.mjs'
@@ -203,9 +204,9 @@ const expressions=[...new Set([...Object.values(registerBook),...Object.values(r
 // The words a description of nodes is made of: articles, order, kind, look, side, what is left, what is new.
 const opening=new Set([...parameterBook.determiner,...expressions.flatMap(e=>e.trim().split(' ')),...Object.keys(parameterBook.cardinal),
   ...[active.host.ink,active.host.book.shape,active.host.book.scale].flatMap(t=>Object.keys(t).flatMap(k=>k.split(' ')).flatMap(k=>[k,k+'s',k+'es'])),
-  ...'one ones other others rest remaining new newest latest what whatever anything own alone no nothing with has that is its'.split(' ')]
+  ...['head','rest','fresh','alone','itself','none','relative'].flatMap(k=>describedBook[k]),...'with has is its'.split(' ')]
   .filter(k=>!['to','from','at','in','by','a','an'].includes(k)))
-const alone=new Set([...Object.keys(registerBook.group),...Object.keys(registerBook.order),'others','cards','blocks','tiles','shapes','nodes','boxes','vertices',
+const alone=new Set([...'what whatever who whoever where wherever'.split(' '),...Object.keys(registerBook.group),...Object.keys(registerBook.order),'others','cards','blocks','tiles','shapes','nodes','boxes','vertices',
   ...Object.keys(active.host.book.shape).flatMap(k=>[k+'s',k+'es'])])
 async function act(state,input,ops,row,mode){
   const {syntax,sourceOrder}=input

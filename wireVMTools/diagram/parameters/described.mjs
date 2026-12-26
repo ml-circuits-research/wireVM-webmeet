@@ -4,7 +4,7 @@
 // fit it. Of 2,023 written messages that no fit saw, 331 speak of a node without its name; wireVSS picked it right
 // in 150 when it had to compare colours and count nodes itself (26 December).
 // Every word of the description must be known here: a hint with any other word is left to the rest of the lookup.
-import {numberOf,looksPlural,formAmong,baseForms} from '../../common/words/index.mjs'
+import {auxiliaryOf,classesOf,numberOf,looksPlural,formAmong,baseForms} from '../../common/words/index.mjs'
 import {descriptionFields,nodesThatFit,inOrder} from '../lookup.mjs'
 import defaults from '../lookup-book.mjs'
 import said from '../described-book.mjs'
@@ -14,6 +14,57 @@ import {objectMentions,requestScope} from './scope.mjs'
 
 const is=(list,p)=>!p.literal&&!p.symbol&&said[list].includes(p.key)
 const isEdge=(kinds,p)=>kinds[p.key]==='edge'||book.nodeWord.includes(p.key)&&!book.nodeNoun.includes(p.key)
+
+const isHead=(kinds,p)=>is('head',p)||!p.literal&&kinds[p.key]==='node'
+// A word that carries meaning of its own: no word of grammar, no number, none of the small words of a description.
+const content=p=>!p.symbol&&!p.literal&&!classesOf(p.key).length&&!numberOf(p.key)&&!book.determiner.includes(p.key)&&
+  !['toward','away','filler','near','relative'].some(list=>is(list,p))
+const among=(list,p)=>!!p&&!p.literal&&!!formAmong(p.key,said[list])
+
+// On which side of a named node the described one stands. gap: the words from the start of the description to the
+// name; tail: the words after the name. No list of verbs is kept: whoever does something to the name stands before
+// it, whoever the name does something to stands after it, with "from" and "by" the other way round, whatever the verb.
+//   what feeds X, the one sending work to X: past      what gets work from X, the one fed by X: next
+//   what X feeds, where X's arrow ends: next           what X gets its work from, what X is fed by: past
+// Returns the side, the words before the head (a colour, a number) and whether it was told by the order.
+function besideName(kinds,gap,tail){
+  const h=gap.findIndex(p=>isHead(kinds,p))
+  if(h<0||gap.some(p=>p.symbol||p.literal))return
+  const between=gap.slice(h+1).filter(p=>is('relative',p)||!book.determiner.includes(p.key)),last=between.findLast(p=>p.key!=='of'),open=is('open',gap[h])
+  const told=(side,order=false)=>({side,order,words:gap.slice(0,h+1).filter(p=>!is('near',p))})
+  // The name does it: nothing but "that" or "which" stands before the name.
+  if(between.every(p=>is('relative',p))){
+    if(!open&&!between.length&&!tail.slice(0,4).some(p=>among('link',p)))return
+    const words=[]
+    for(const p of tail.slice(0,7)){
+      if(p.symbol||p.literal||p.key==='and'||p.key==='or')break
+      if(content(p)&&!isEdge(kinds,p)&&words.some(q=>content(q)&&!isEdge(kinds,q)))break
+      if(words.length&&words.some(content)&&auxiliaryOf(p.key))break
+      words.push(p)
+    }
+    const verb=words.find(p=>content(p)&&!isEdge(kinds,p))
+    if(!verb)return
+    if(among('after',verb))return told('past')
+    if(among('before',verb))return told('next')
+    return told(words.some(p=>is('away',p))||among('receive',verb)?'past':'next')
+  }
+  // The described node does it. A description goes on with "that", with "with", with a form in -ing or a participle, or
+  // with the word of order itself; "what" and "whoever" with the verb. "The blue one needs an arrow to X" goes on
+  // with the verb of its sentence and describes nothing.
+  const first=between.find(p=>!is('near',p)),rest=between.filter(p=>!is('near',p)&&!is('relative',p)&&!is('filler',p))
+  const ordered=p=>is('after',p)||is('before',p)
+  if(!first||!last||between.length>7||between.some(p=>auxiliaryOf(p.key)?.modal||among('wanted',p)))return
+  if(!(is('open',gap[h])&&gap[h].key!=='one'&&gap[h].key!=='ones'||is('relative',first)||first.key==='with'||ordered(first)||
+    first.key.endsWith('ing')||isEdge(kinds,first)||content(first)&&baseForms(first.key).length>1&&!looksPlural(first.key)&&between.length>1))return
+  if(ordered(last))return told(is('after',last)?'next':'past',true)
+  const verb=rest.find(p=>content(p))
+  if(!verb||!(is('toward',last)||is('away',last)||content(last)))return
+  if(among('after',verb)&&last===verb)return told('next')
+  if(among('before',verb)&&last===verb)return told('past')
+  // "The one linked to X" does not say which way the arrow runs.
+  if((verb.key.endsWith('ed')||verb.key.endsWith('t'))&&among('either',verb)&&is('toward',last))return told('either')
+  return told(is('away',last)?'next':'past')
+}
 
 // span: the words of the hint in the message. Returns the nodes and the reason, or nothing.
 export function describedNodes(c,scene,span,context,focus=''){
@@ -32,22 +83,17 @@ export function describedNodes(c,scene,span,context,focus=''){
   let words=span.filter(p=>!inName.has(p)),rows=nodes,reason=[]
 
   // Beside a named node, along the arrows: "the one after Kiln", "what feeds Kiln", "the one Kiln points to".
-  if(anchor&&run.some(p=>is('head',p))){
-    const at=run.indexOf(anchor.span[0]),gap=run.slice(0,at),last=gap.findLast(p=>!book.determiner.includes(p.key))
-    const verb=gap.findIndex(links),order=gap.findIndex(p=>is('after',p)||is('before',p))
-    const next=edges.filter(e=>e.start===anchor.id).map(e=>e.end),past=edges.filter(e=>e.end===anchor.id).map(e=>e.start)
-    let side,cut
-    if(order>=0&&last===gap[order]){
-      side=is('after',last)?next:past;cut=order
-      const i=nodes.findIndex(o=>o.id===anchor.id)+(is('after',last)?1:-1)
-      if(!side.length&&nodes[i])side=[nodes[i].id]
-    }else if(verb>=0){
-      side=last===gap[verb]&&!isEdge(kinds,last)||is('toward',last)?past:is('away',last)?next:undefined;cut=verb
-    }else if(gap.every(p=>is('head',p)||is('filler',p)||book.determiner.includes(p.key))&&
-      run.slice(at+anchor.span.length,at+anchor.span.length+4).some(links)){side=next;cut=at}
-    if(side){
+  if(anchor){
+    const at=run.indexOf(anchor.span[0]),told=besideName(kinds,run.slice(0,at),run.slice(at+anchor.span.length))
+    if(told){
+      const next=edges.filter(e=>e.start===anchor.id).map(e=>e.end),past=edges.filter(e=>e.end===anchor.id).map(e=>e.start)
+      let side=told.side==='next'?next:told.side==='past'?past:new Set([...next,...past]).size===1?[...next,...past]:past
+      // On a drawing without any arrow "after" and "before" can only mean the order in which the nodes stand.
+      if(told.order&&!edges.length)side=[nodes[nodes.findIndex(o=>o.id===anchor.id)+(told.side==='next'?1:-1)]?.id]
       rows=nodes.filter(o=>side.includes(o.id));reason.push('beside a named node')
-      words=gap.slice(0,cut)
+      // Told by its arrow, and there is no such arrow: nothing is meant, least of all the named node itself.
+      if(!rows.length)return {objects:[],reason:'no node stands there'}
+      words=told.words
     }
   }
   // The last one drawn, told by what was done: "the one I just added".
@@ -101,6 +147,8 @@ export function describedNodes(c,scene,span,context,focus=''){
     if(count||!words.some(p=>kinds[p.key]==='node'||book.nodeNoun.includes(p.key))||!plural&&nodes.length>1)return
     reason.push(plural?'all of the kind':'the only one')
   }
+  // The arrows lead to several nodes and the words mean one: which of them is a question for the person.
+  if(rows.length>1&&!plural&&!count&&reason[0]==='beside a named node')return {objects:rows.map(o=>o.id),several:true,reason:'several nodes stand there'}
   if(!rows.length||count&&rows.length!==count||rows.length>1&&!plural)return
   return {objects:rows.map(o=>o.id),reason:reason.join(', ')}
 }

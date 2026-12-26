@@ -48,6 +48,29 @@ test('beside a named node, along the arrows',()=>{
   assert.equal(find('grow the ones that Glaze points to','the ones'),'Crating Rejects')
   assert.equal(find('Kiln red and the one after it blue','the one after it',id('Kiln')),'Glaze')
 })
+test('who does something to a named node stands before it, whom it does something to after it, whatever the verb',()=>{
+  // Kiln -> Glaze -> Crating, Glaze -> Rejects
+  for(const hint of ['the one that comes right before Glaze','whoever hands work to Glaze','whatever sends to Glaze','the node supplying Glaze',
+    'what Glaze gets its work from','what Glaze is fed by','the box with an arrow to Glaze','the one that Glaze follows'])
+    assert.equal(find('make '+hint+' teal',hint),'Kiln',hint)
+  for(const hint of ['the one that comes right after Kiln','whoever gets something from Kiln','the one Kiln hands work to','whatever Kiln wakes',
+    'the thing fed by Kiln','where the arrow from Kiln ends','the box that the arrow out of Kiln goes to','whatever follows Kiln','the one linked to Kiln'])
+    assert.equal(find('make '+hint+' teal',hint),'Glaze',hint)
+  assert.equal(find('grow whatever Glaze wakes','whatever Glaze wakes'),'Crating Rejects')
+  assert.equal(find('grow the one that Glaze wakes','the one that Glaze wakes'),'ambiguous')
+})
+test('a sentence about a node is no description of its neighbour',()=>{
+  for(const [message,hint] of [['the blue one needs an arrow to Glaze','the blue one'],['the blue one should feed Glaze','the blue one'],
+    ['the blue one goes to Glaze','the blue one']])assert.equal(find(message,hint),'Office',message)
+  assert.notEqual(find('whatever needs an arrow to Glaze','whatever needs an arrow to Glaze'),'Kiln')
+})
+test('after and before follow the order of the nodes only where the drawing has no arrow',()=>{
+  assert.equal(find('make the one after Office teal','the one after Office'),'missing')
+  const kept=scene
+  scene=initial([['Kiln','red'],['Glaze','grey'],['Crating','red']])
+  assert.equal(find('make the one after Kiln teal','the one after Kiln'),'Glaze')
+  scene=kept
+})
 test('without an arrow, and all of the kind',()=>{
   assert.equal(find('delete the one with no arrows','the one with no arrows'),'Office')
   assert.equal(find('the one on its own becomes teal','the one on its own'),'Office')

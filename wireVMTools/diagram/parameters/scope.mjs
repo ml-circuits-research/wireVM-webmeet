@@ -60,12 +60,13 @@ export function selectedScope(scope,args){
 }
 
 // Locate whole source spans, including repeated occurrences of the same value.
-export function occurrences(parts,value){
+// across: also where the words run over a cut inside their sentence, as a description may, "the thing that | feeds X".
+export function occurrences(parts,value,across=false){
   const key=folded(value),matches=[]
   if(!key)return matches
   for(let j=0;j<parts.length;j++){
     let found=''
-    for(let k=j;k<parts.length&&parts[k].segment===parts[j].segment;k++){
+    for(let k=j;k<parts.length&&(across?parts[k].sentence===parts[j].sentence:parts[k].segment===parts[j].segment);k++){
       found+=(found?' ':'')+parts[k].key
       if(found===key)matches.push(parts.slice(j,k+1))
       if(!key.startsWith(found+' '))break
