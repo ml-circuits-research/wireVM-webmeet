@@ -22,7 +22,8 @@ import lookupBook from '../../../wireVMTools/diagram/lookup-book.mjs'
 import referenceBook from '../../../wireVMTools/diagram/reference-book.mjs'
 import parameterBook from '../../../wireVMTools/diagram/parameters/book.mjs'
 import describedBook from '../../../wireVMTools/diagram/described-book.mjs'
-import {formOf,requestScope} from '../../../wireVMTools/diagram/parameters/scope.mjs'
+import {requestScope} from '../../../wireVMTools/diagram/parameters/scope.mjs'
+import {asksRemoval} from '../../../wireVMTools/diagram/parameters/removal.mjs'
 import {quantityOf,countOf} from '../../../wireVMTools/diagram/parameters/quantity.mjs'
 import {classify} from '../../../wireVMTools/diagram/parameters/property.mjs'
 import {findParameters} from '../../../wireVMTools/diagram/parameters/references.mjs'
@@ -78,8 +79,6 @@ if(run.extensions&&answered.length){
     piece.do=[['answer',labels],...piece.do]
   }
 }
-// Particles that say a thing goes where no verb does: "Out with Kiln.", "Kiln: away."
-const leaving=['out','away','off']
 const counts={}
 const tally=k=>{counts[k]=(counts[k]??0)+1}
 const low=s=>s.toLowerCase()
@@ -230,11 +229,9 @@ async function act(state,input,ops,row,mode){
   // node itself." carry over the operation of the message before, which the policy is not shown. Of such messages
   // only the deletions passed this builder, since a colour or a shape has no word in them to point at, and the
   // fits learned to delete at "X as well": 10 to 14 of 160 development cases of two messages lost a node that way
-  // (25 December). The message says it where a word of removing or of leaving stands in it. A verb of any kind was
-  // enough until 22:53: "{C} should go" then taught the mass round's first pass to delete at told sentences.
-  if(ops.some(o=>o[0]==='delete')){
-    need(text.split(' ').some(k=>formOf(parameterBook.removeWord,k)||leaving.includes(k)),'deletion said without a word of removing')
-  }
+  // (25 December). The sign that the message says it is the one that the tool of the page asks for (removal.mjs): until
+  // 26 December, 19:10, a list of its own stood here, and "Lose the middle one" was refused as said without a word.
+  if(ops.some(o=>o[0]==='delete'))need(asksRemoval(requestScope(sentences(syntax,sourceOrder))),'deletion said without a word of removing')
   // New nodes come first, as in the rest of the training set, unless a name changes hands here.
   if(!later.size)ops=[...ops.filter(o=>o[0]==='node'),...ops.filter(o=>o[0]!=='node')]
   let serial=state.scene.serial

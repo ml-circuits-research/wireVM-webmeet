@@ -37,6 +37,7 @@ def main(out,files):
             board=None
             if kinds<=WHOLE and not said:
                 board,do,kind=[],[['list']],'whole'
+            elif kinds=={'howmany'} and len(ops)==1:board,do,kind=[],ops,'whole'
             elif kinds<=NAMED and len(kinds)==1 and len([s for s in turn if s.get('do')])==1:
                 named=[x for x in ops[0][1:] if isinstance(x,str) and re.fullmatch('[A-H]',x)]
                 if not named or not set(named)<=said or named[0] not in on or said-on-set(x for o in ops for x in o[1:] if isinstance(x,str)):continue

@@ -436,7 +436,9 @@ export default {
     "disappear",
     "vanish",
     "deletion",
-    "removal"
+    "removal",
+    "junk",
+    "nix"
   ],
   "goingWord": [
     "go",
