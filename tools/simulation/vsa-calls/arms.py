@@ -2,13 +2,20 @@
 usage: arms.py MIDDLE WAY OUT.json PASSES FOLDER...     through pworker, one job at a time
 MIDDLE  sum     the wires added up, nothing tells one from another: toolVSS until 26 December
         bound   the wires added up, half of the sum with each wire bound to its place (BIND, then BUNDLE); no attention
-        blocks  five layers of attention: wireVSS
+        wide    as bound, with 2,048 numbers in the sum and 1,024 to write the call from, in place of 1,024 and 192
+        asked   eight learned questions put to all the wires at once, three times, each time from what the last answers said; the work
+                grows with the number of wires and not with its square
+        graph   four rounds in which each wire hears only from the wires it is linked with, then the eight questions; the work grows with
+                the number of links
+        blocks  five layers of attention: wireVSS; blocks1 and blocks2 keep one and two of them
 WAY     pick    a tool out of 74 or STOP, and a pointer to a wire for each argument: the policies of today
         vector  one VSA vector for the whole call, TOOL*tool + the sum of slot*argument, cleaned by likeness under the schema of the tool
         placed  as vector, and the code of a wire also holds its place in the sequence, so two equal wires differ
         linked  as vector, and the code of a wire also holds the wires it is linked with, each bound to the kind of the link,
                 three links away; no place: SOP Lang says by its links what depends on what, so the order does not count (owner)
 PASSES 0 is a trial of thirty steps. No arm has a table of words beside the vector.
+        sharp   as linked, and the fit also asks that the clean-up chooses rightly. The code of the wire wanted and that of the nearest
+                other one allowed there are 0.73 to 0.89 alike (rivals.py), so a vector near to the right one still falls on another wire
         copied  as linked, and the call may take the code of a wire out of the request instead of writing it: the wires, each bound to
                 a key learned from it, are added into one vector (BIND, BUNDLE), and the key that the policy asks for is unbound from it.
                 Names are numbered places here as in every policy, and 95 in 100 of the wires pointed at were met in training, so what
@@ -23,7 +30,7 @@ def module(name, path):
     spec = importlib.util.spec_from_file_location(name, path); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m); return m
 base = module('starts', here.parent/'starts162/fit.py'); f = module('mass', here.parent/'mass38/train.py').f; runs = base.runs
 middle, way, out, passes = sys.argv[1], sys.argv[2], Path(sys.argv[3]), int(sys.argv[4]); folders = [Path(p).resolve() for p in sys.argv[5:]]
-assert middle in ('sum', 'bound', 'blocks') and way in ('pick', 'vector', 'placed', 'linked', 'copied'); mode = 'wireVSS' if middle == 'blocks' else 'toolVSS'; smoke = passes == 0; passes = max(passes, 1)
+assert middle in ('sum', 'bound', 'wide', 'asked', 'graph', 'blocks', 'blocks1', 'blocks2') and not (middle == 'wide' and way == 'pick') and way in ('pick', 'vector', 'placed', 'linked', 'copied', 'sharp'); mode = 'wireVSS' if middle.startswith('blocks') else 'toolVSS'; smoke = passes == 0; passes = max(passes, 1)
 torch.set_num_threads(2); seed = 731; rate = float(os.environ.get('RATE') or f.MODELS[mode].learning_rate)
 packs = sorted(str(p.relative_to(runs)) for folder in folders for p in folder.glob('pack-*') if p.is_dir())
 lists = {(folder/'shown-words.json').read_bytes() for folder in folders}; assert len(lists) == 1
@@ -44,16 +51,18 @@ for i, name in enumerate(packs):
 pick = lambda p, n, s: [p[k] for k in np.random.default_rng(s).permutation(len(p))[:n]]
 check, unseen = pick(train, 1500, 162), pick(unseen, 3000, 164)
 
+FROM = 1024 if middle == 'wide' else 192   # the numbers from which a call is written
 class Calls(nn.Module):
     """One vector for a call. Codes are fixed; the only learned part is the matrix that writes the vector."""
     def __init__(self, links=0):
         super().__init__(); D = menu['dim']; names = sorted({s for k in menu['slots'] for s in k}); self.D = D
-        asked = ['part TOOL', *('tool '+(o or 'STOP') for o in menu['ops']), *('slot '+s for s in names), 'even', *(f'place {i}' for i in range(menu['positions'] if way == 'placed' else 0)), *(f'link {i}' for i in range(2*(links+1) if way in ('linked', 'copied') else 0))]
+        asked = ['part TOOL', *('tool '+(o or 'STOP') for o in menu['ops']), *('slot '+s for s in names), 'even', *(f'place {i}' for i in range(menu['positions'] if way == 'placed' else 0)), *(f'link {i}' for i in range(2*(links+1) if way in ('linked', 'copied', 'sharp') else 0))]
         raw = subprocess.run(['node', str(here/'atoms.mjs'), str(D)], input=json.dumps(asked).encode(), stdout=subprocess.PIPE, check=True).stdout
         atoms = torch.from_numpy(np.unpackbits(np.frombuffer(raw, np.uint8).reshape(len(asked), D//8), axis=1, bitorder='little').astype(np.float32)*2-1)
         n = len(menu['ops']); arity = max(map(len, menu['slots'])); k = 1+n+len(names)
-        self.write = nn.Linear(192, D)
-        if way == 'copied': self.key, self.ask, self.weigh = nn.Linear(192, D), nn.Linear(192, D), nn.Linear(192, 1)
+        self.write = nn.Linear(FROM, D)
+        self.sure = nn.Parameter(torch.tensor(3.)) if way == 'sharp' else None   # how strongly a small difference in likeness counts
+        if way == 'copied': self.key, self.ask, self.weigh = nn.Linear(192, D), nn.Linear(FROM, D), nn.Linear(192, 1)
         for key, v in dict(tool=atoms[0], ops=atoms[1:1+n], slots=torch.cat((atoms[1+n:k], torch.zeros(1, D))), even=atoms[k], places=atoms[k+1:], ends=atoms[k+1:]).items(): self.register_buffer(key, v, persistent=False)
         self.register_buffer('slot', torch.tensor([[names.index(s) for s in o]+[len(names)]*(arity-len(o)) for o in menu['slots']]), persistent=False)
     @torch.no_grad()
@@ -64,7 +73,7 @@ class Calls(nn.Module):
             # Bound with nothing learned: what the wire says, and where it stands.
             c = torch.cat((c[:, :S], (c[:, S:]+self.places[:ids.shape[1]])/2**.5), 1)
         c = c[a]
-        if way in ('linked', 'copied'):
+        if way in ('linked', 'copied', 'sharp'):
             # Half what the wire says, half the wires it is linked with, each bound to the kind and the direction of its link; those
             # hold the wires they are linked with, and so on. Without a place 24 calls in 100 point at a wire that has an equal one;
             # with links one, two and three away 5.9, 5.4 and 1.1, and the last are mostly the same word said twice.
@@ -95,17 +104,46 @@ class Calls(nn.Module):
 
 class Bound(f.MODELS['toolVSS']):
     def configure(self, catalog):
-        M, W = 1024, 192; g = torch.Generator().manual_seed(162)
+        M, W = 2048 if middle == 'wide' else 1024, 192; g = torch.Generator().manual_seed(162)
         self.project = nn.Sequential(nn.Linear(W, 2*W), nn.GELU(), nn.Linear(2*W, M))
-        self.read = nn.Sequential(nn.LayerNorm(M+W), nn.Linear(M+W, 2*W), nn.GELU(), nn.Linear(2*W, W), nn.LayerNorm(W))
+        self.read = nn.Sequential(nn.LayerNorm(M+W), nn.Linear(M+W, FROM), nn.GELU(), nn.Linear(FROM, FROM), nn.LayerNorm(FROM)) if middle == 'wide' else nn.Sequential(nn.LayerNorm(M+W), nn.Linear(M+W, 2*W), nn.GELU(), nn.Linear(2*W, W), nn.LayerNorm(W))
         places = torch.randint(0, 2, (catalog['positions'], M), generator=g).float()*2-1; places[:, :M//2] = 1; self.register_buffer('places', places, persistent=False)
     def represent(self, w):
         n = torch.arange(1, w.shape[1]+1, device=w.device).float().rsqrt()[None, :, None]
         summed = (self.project(w).float()*self.places[:w.shape[1]]).cumsum(1)*n
-        return self.read(torch.cat((summed, w), -1)), w
+        h = self.read(torch.cat((summed, w), -1)); self.whole = h   # what the call is written from; the choice of today, unused here, takes 192 of it
+        return h[..., :192], w
+
+class Asked(f.MODELS['toolVSS']):
+    def configure(self, catalog):
+        W, self.many = 192, 8; self.pos = nn.Embedding(catalog['positions'], W); nn.init.normal_(self.pos.weight, std=.02)
+        self.key, self.value, self.question, self.before, self.read = nn.Linear(W, W), nn.Linear(W, W), nn.Linear(W, self.many*W), nn.LayerNorm(W), nn.LayerNorm(W)
+        self.mix = nn.Sequential(nn.LayerNorm((self.many+1)*W), nn.Linear((self.many+1)*W, 2*W), nn.GELU(), nn.Linear(2*W, W))
+    def represent(self, w):
+        # self.now: the place of the decision in each row; nothing after it is read.
+        at = torch.arange(len(w), device=w.device); x = w+self.pos.weight[:w.shape[1]]; hidden = torch.arange(w.shape[1], device=w.device)[None] > self.now[:, None]; k, v, h = self.key(x), self.value(x), x[at, self.now]
+        for _ in range(3):
+            q = self.question(self.before(h)).view(len(w), self.many, -1)
+            told = (torch.bmm(q, k.transpose(1, 2))/192**.5).float().masked_fill(hidden[:, None], -torch.inf).softmax(-1).to(v.dtype) @ v
+            h = h+self.mix(torch.cat((told.flatten(1), h), -1))
+        return self.read(h)[:, None].expand(-1, w.shape[1], -1), w
+
+class Graph(Asked):
+    def configure(self, catalog):
+        super().configure(catalog); W = 192; self.link = nn.Embedding(2*(len(info['roles'])+1), W); nn.init.normal_(self.link.weight, std=W**-.5)
+        self.rounds = nn.ModuleList(nn.Sequential(nn.LayerNorm(3*W), nn.Linear(3*W, 2*W), nn.GELU(), nn.Linear(2*W, W)) for _ in range(4))
+    def represent(self, w):
+        n, L, W = w.shape; S = self.constants; src, dest, role = self.links[:3]; width = S+L; both = (src % width >= S) & (dest % width >= S); src, dest, role = src[both], dest[both], role[both]
+        s, d = src//width*L+src % width-S, dest//width*L+dest % width-S; h = w.reshape(-1, W)
+        for step in self.rounds:
+            out = torch.zeros_like(h, dtype=torch.float32).index_add_(0, s, (h[d]*self.link(2*role)).float()); into = torch.zeros_like(out).index_add_(0, d, (h[s]*self.link(2*role+1)).float())
+            h = h+step(torch.cat((h, out, into), -1))
+        h = h.view(n, L, W); state, _ = super().represent(h)
+        return state, h
 
 torch.manual_seed(seed); rng = np.random.default_rng(seed)
-model = (Bound if middle == 'bound' else f.MODELS[mode])({**menu, 'context': 'copied' if mode == 'wireVSS' else 'sum'}, info['roles']); model.enable_argument_context(prefix=True)
+model = (Graph if middle == 'graph' else Asked if middle == 'asked' else Bound if middle in ('bound', 'wide') else f.MODELS[mode])({**menu, 'context': 'copied' if mode == 'wireVSS' else 'sum'}, info['roles']); model.enable_argument_context(prefix=True)
+if middle in ('blocks1', 'blocks2'): model.blocks = model.blocks[:int(middle[-1])]
 if way != 'pick': model.calls = Calls(len(info['roles']))
 model = model.cuda(); S = menu['constants']
 def allowed(types, a, y, tools, width):
@@ -114,12 +152,18 @@ def allowed(types, a, y, tools, width):
     return ok & (torch.arange(width, device=y.device)[None, None, :] < S+y[:, 1, None, None])
 def batch(i, js):
     b = sets[i]; a, _ = np.where(np.arange(max(b.actions[js])) < b.actions[js, None]); return a, relation.attach(packs[i], js, a, b.batch(js))
+def from_whole(state, y): return model.whole[torch.arange(len(y), device=y.device), y[:, 1]] if middle == 'wide' else state
 def loss(b):
+    model.now, model.links = b[4][:, 1], b[1][1]
     if way == 'pick': return f.loss(model, b, torch.ones(len(b[4]), device='cuda'))
-    enc, inp, types, a, y = b; _, _, state, cells, _ = model(model.embed(*enc), inp, types, a, y[:, 1], y[:, 2], previous=y[:, 3:-1], training_features=True)
+    enc, inp, types, a, y = b; _, _, state, cells, _ = model(model.embed(*enc), inp, types, a, y[:, 1], y[:, 2], previous=y[:, 3:-1], training_features=True); state = from_whole(state, y)
     with torch.autocast('cuda', enabled=False):
         code = model.calls.codes(enc, inp[0], S, a, inp[1]); said = model.calls.said(state.float(), cells.float(), code, y, S); wanted = model.calls.target(y, code, a)
-        return (1-nn.functional.cosine_similarity(said, wanted, dim=-1)).mean()
+        near = (1-nn.functional.cosine_similarity(said, wanted, dim=-1)).mean()
+        if way != 'sharp': return near
+        o, v = model.calls.clean(said, code, a, y[:, 2]); times = model.calls.sure.exp(); ok = allowed(types, a, y, y[:, 2], v.shape[2]); given = y[:, 3:] >= 0
+        args = nn.functional.cross_entropy(v.masked_fill(~ok, -1e4)[given]*times, y[:, 3:][given], reduction='sum')/len(y)
+        return near+nn.functional.cross_entropy(o*times, y[:, 2])+args
 
 def measure(chosen, full=False):
     """Each decision given the right ones before it. margin: how far the tool, and each argument, stood before the next best; the least of them."""
@@ -130,7 +174,7 @@ def measure(chosen, full=False):
         for n in range(0, len(js), 12):
             some = js[n:n+12]; aa, (enc, inp, types, a, y) = batch(i, some)
             with torch.no_grad(), torch.autocast('cuda', dtype=torch.bfloat16):
-                table = model.embed(*enc); o, v, state, cells, _ = model(table, inp, types, a, y[:, 1], y[:, 2], previous=y[:, 3:-1], training_features=True)
+                model.now, model.links = y[:, 1], inp[1]; table = model.embed(*enc); o, v, state, cells, _ = model(table, inp, types, a, y[:, 1], y[:, 2], previous=y[:, 3:-1], training_features=True); state = from_whole(state, y)
             with torch.no_grad():
                 if way == 'pick': o, v = o.float().log_softmax(-1), v.float().masked_fill(v <= -9e3, -torch.inf).log_softmax(-1).nan_to_num(-torch.inf)
                 else:

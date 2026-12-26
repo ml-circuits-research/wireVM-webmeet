@@ -13,7 +13,7 @@ meta = json.loads((pack/'input4.json').read_text()); menu = meta['menu']
 with np.load(pack/'input4.npz', allow_pickle=False) as z: arrays = {k: z[k] for k in z.files if k not in ('atoms', 'memory')}
 b = Batches(menu, arrays, 'cpu', 12); S = menu['constants']; rows = np.random.default_rng(5).permutation(len(b.actions))[:count]; domain = torch.tensor(menu['domain'], dtype=torch.bool)
 for way in ('vector', 'placed', 'linked'):
-    scope = dict(nn=nn, torch=torch, np=np, json=json, subprocess=subprocess, menu=menu, way=way, here=here); exec(body, scope); calls = scope['Calls'](len(b.roles)); n = good = tool = twins = 0; short = []
+    scope = dict(nn=nn, torch=torch, np=np, json=json, subprocess=subprocess, menu=menu, way=way, here=here, middle='bound', FROM=192); exec(body, scope); calls = scope['Calls'](len(b.roles)); n = good = tool = twins = 0; short = []
     for k in range(0, len(rows), 8):
         enc, inp, types, a, y = b.batch(np.sort(rows[k:k+8])); ids = inp[0]
         with torch.no_grad():
