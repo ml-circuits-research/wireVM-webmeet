@@ -1,4 +1,4 @@
-// shown-words.mjs --write FILE.json [LEAST] : the words a policy is shown, for the rows of one fit.
+// shown-words.mjs --write FILE.json         : the words a policy is shown, for the rows of one fit.
 // shown-words.mjs --check FILE.json         : the same list made again from the data and the books of today; ends with
 //                                             an error where the file is another one.
 // shown-words.mjs --unknown ARCHIVE.zip     : the words of the books of today that the policy of this archive is
@@ -11,9 +11,11 @@
 // archive, and the archive is run with its own list. A fit refuses a list that is not the one of today (whole.py).
 // words is the union of
 //   the words of the books of the tools (editor-words.mjs), all of them;
-//   the words of the written requests of starts162 and knowledge163, outside the name slots: a word met in at least three requests, the
-//   forms of its base together in at least LEAST. One request in twelve is kept apart for testing and not counted. A word
-//   written mostly with a capital inside a sentence is a name and stays one.
+//   the words of the written requests of starts162 and knowledge163, outside the name slots, that are met in more than one of them. A word met
+//   once teaches nothing that comes back; those words stay under the code for an unknown word, and so the policy learns what to
+//   do with a word it never met. Until 26 December, 20:50, a word needed three requests and its forms together ten, and 6,552
+//   words of the data were hidden. One request in twelve is kept apart for testing and not counted. A word written mostly with
+//   a capital inside a sentence is a name and stays one.
 // inside is the part of the list shown inside a nominal too, where the names stand: the words of the books, and no word
 // taken from the requests. The reading decides what is the content of a name (owner, 24 and 26 December). It also shows
 // what the word itself would say: of the nominals that open with "a", "the", "my" or a count, 96 of 100 are no name.
@@ -25,13 +27,11 @@ import {editorWords} from '../../../wireVMTools/diagram/editor-words.mjs'
 import described from '../../../wireVMTools/diagram/described-book.mjs'
 import references from '../../../wireVMTools/diagram/reference-book.mjs'
 import fields from '../../../wireVMTools/knowledge/field-book.mjs'
-import {baseForms} from '../../../wireVMTools/common/words/index.mjs'
 // The drawing conversations, and from 26 December the questions of fact.
 const batches=['starts162','knowledge163'].map(b=>new URL('../../../../sop-llm-dataset/datasets/common/simulation/batches/'+b+'/authored/',import.meta.url))
 const digest=text=>createHash('sha256').update(text).digest('hex')
 const apart=id=>parseInt(digest('starts162-'+id).slice(0,8),16)%12===0
 const word=/[A-Za-z0-9]+(?:[-'’][A-Za-z0-9]+)*/g
-const own=3
 
 async function bookWords(){
   const {runtime}=await openModel('wireVSS',{weights:false}),books=editorWords(runtime.host)
@@ -41,10 +41,9 @@ async function bookWords(){
     for(const w of String(entry).toLowerCase().split(' '))if(/^[a-z][a-z'-]*$/.test(w))books.add(w)
   return books
 }
-export async function shownWords(least){
-  const met=new Map(),family=new Map(),inside=new Map(),bases=new Map()
+export async function shownWords(){
+  const met=new Map(),inside=new Map()
   const add=(map,key)=>map.set(key,(map.get(key)??0)+1)
-  const base=w=>{if(!bases.has(w))bases.set(w,[...new Set([w,...baseForms(w)])]);return bases.get(w)}
   let requests=0
   for(const batch of batches)for(const file of readdirSync(batch).filter(f=>f.endsWith('.jsonl')).sort())
     for(const line of readFileSync(new URL(file,batch),'utf8').split('\n')){
@@ -65,23 +64,22 @@ export async function shownWords(least){
         }
       }
       for(const w of words)add(met,w)
-      for(const b of new Set([...words].flatMap(base)))add(family,b)
     }
   const books=await bookWords()
   // A contraction such as "I'm" has its capital from "I"; the possessive of a name is one with the name.
   const name=w=>{const [small,capital]=inside.get(w)??[1,0];return capital>small&&!/['’](?!s$)/.test(w)}
-  const said=[...met].filter(([w,n])=>n>=own&&!name(w)&&base(w).some(b=>family.get(b)>=least)).map(([w])=>w)
-  return {rule:'the words of the books of the tools, and the words met in at least '+own+' written requests of starts162 and knowledge163 whose forms together are met in at least '+least+
+  const said=[...met].filter(([w,n])=>n>1&&!name(w)).map(([w])=>w)
+  return {rule:'the words of the books of the tools, and the words met in more than one written request of starts162 and knowledge163'+
     ', outside the name slots, without the words written mostly as names and without the requests kept apart for testing',
-    least,requests,books:books.size,words:[...new Set([...books,...said])].sort(),inside:[...books].sort()}
+    requests,books:books.size,words:[...new Set([...books,...said])].sort(),inside:[...books].sort()}
 }
-const [mode,file,least]=process.argv.slice(2)
+const [mode,file]=process.argv.slice(2)
 if(mode==='--write'){
-  const list=await shownWords(Number(least??10)),text=JSON.stringify(list)+'\n'
+  const list=await shownWords(),text=JSON.stringify(list)+'\n'
   writeFileSync(file,text)
   console.log(list.words.length,'words,',list.inside.length,'inside a nominal,',list.books,'of the books,',list.requests,'requests',digest(text))
 }else if(mode==='--check'){
-  const kept=JSON.parse(readFileSync(file)),now=await shownWords(kept.least)
+  const kept=JSON.parse(readFileSync(file)),now=await shownWords()
   const both=list=>[...list.words,...(list.inside??[]).map(w=>w+' inside a nominal')],a=new Set(both(kept)),b=new Set(both(now))
   const missing=[...b].filter(w=>!a.has(w)),gone=[...a].filter(w=>!b.has(w))
   if(missing.length||gone.length){
