@@ -172,6 +172,23 @@ export default {
     "collect",
     "pull"
   ],
+  "indefinite": [
+    "another",
+    "some",
+    "any",
+    "more"
+  ],
+  "outgoing": [
+    "leave",
+    "start",
+    "begin"
+  ],
+  "incoming": [
+    "enter",
+    "reach",
+    "end",
+    "arrive"
+  ],
   "wanted": [
     "need",
     "want",

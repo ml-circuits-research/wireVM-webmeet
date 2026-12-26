@@ -744,6 +744,21 @@ async function perform(...args){
   catch(e){if(!(e instanceof Skip)||!e.message.startsWith('lookup'))throw e}
   return act(...args,false)
 }
+// The declared calls are what the policy is taught. Where a rule of the tool that corrects a hint changes one of them,
+// the wording is one that the rule misreads, and the policy never saw it: 270 messages of round seventeen, on
+// 26 December. Such a message is carried out without those rules, and its row says so, for the packer.
+const correcting=['name','arrow','pairs','property','size']
+async function performed(state,input,ops,row){
+  try{return await perform(state,input,ops,row)}
+  catch(e){if(!(e instanceof Skip)||!e.message.startsWith('editor'))throw e}
+  const rules=active.host.parameterRules
+  active.host.parameterRules={...rules,...Object.fromEntries(correcting.map(k=>[k,false]))}
+  try{
+    const result=await perform(state,input,ops,{...row,rulesOff:correcting})
+    tally('carried out without the rules that correct a hint')
+    return result
+  }finally{active.host.parameterRules=rules}
+}
 async function conversation(frame,labels,key,others){
   const fill=s=>s.replace(/\{([A-H])\}/g,(_,k)=>labels[k])
   let scene=initial([...frame.board.nodes.map(k=>labels[k]),...others].map(x=>[x,'grey']))
@@ -804,7 +819,7 @@ async function conversation(frame,labels,key,others){
     try{read=await aligned(say)}catch{tally('unread');return rows}
     const own={...base,say,kind:'talk-'+frame.kind}
     let whole
-    try{const [from,context]=at(state,t);whole=await perform(from,read,ops,{...own,...context,id:id+'-t'+t+'-w',history:structuredClone(history)});rows.push(whole.row);tally('message whole')}
+    try{const [from,context]=at(state,t);whole=await performed(from,read,ops,{...own,...context,id:id+'-t'+t+'-w',history:structuredClone(history)});rows.push(whole.row);tally('message whole')}
     catch(e){if(!(e instanceof Skip))throw e;tally('message whole: '+e.message);if(process.env.SHOW)console.error('SKIP '+e.message.slice(0,60)+' | '+say.slice(0,150).replace(/\n/g,' / ')+' | '+JSON.stringify(ops).slice(0,160)+' | '+state.scene.objects.filter(o=>o.kind==='node').map(o=>o.label+(o.colour==='grey'?'':':'+o.colour)+(o.shape==='rounded'?'':':'+o.shape)).join(', ').slice(0,170))}
     const parts=project([sentences(read.syntax,read.sourceOrder)[0]]).parts
     if(parts.length<2){
@@ -841,7 +856,7 @@ async function conversation(frame,labels,key,others){
         const [from,context]=at(now,t)
         const same=x=>digest([request(active,from,x).enc.features])
         assert.equal(same(sentences(input.syntax,input.sourceOrder)),same(p),'part encoding differs from the chat')
-        const r=await perform(from,input,goals[i],{...own,...context,kind:own.kind+'-part',id:id+'-t'+t+'-p'+i,history:structuredClone(past)})
+        const r=await performed(from,input,goals[i],{...own,...context,kind:own.kind+'-part',id:id+'-t'+t+'-p'+i,history:structuredClone(past)})
         made.push(r.row)
         const {history:_,targets:__,...one}=r.row
         past.push(one);now=r.state

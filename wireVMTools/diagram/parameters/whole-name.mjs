@@ -116,6 +116,8 @@ function resolvedName(c,scene,a,context){
     const [a0,b0]=[i,j]
     // The rest of the one nominal that the syntax reader gave this word.
     const joined=(p,q)=>near(p,q)&&p.wires.some((w,k)=>p.types[k]==='syntax.nominal'&&q.wires.includes(w))
+    // Only a word that the writing shows to be a part of a name is added. In lower case nothing but the nominal of
+    // the reader says where a name ends, and "motor channels into spin test" is one nominal there up to "channels".
     // A name keeps its style: no lower-case word after a capitalised one, nothing after its number.
     const follows=(p,q)=>!(title(p)&&!title(q))&&!/^\d+$/.test(p.value)
     // A nominal that runs into the label of another node of the drawing holds more than this name, as in
@@ -125,11 +127,11 @@ function resolvedName(c,scene,a,context){
     if(edge(all[i])&&edge(all[j])){
       const [a,b]=[i,j]
       const other=k=>labels.some(l=>l.has(k)&&![...l].some(x=>x>=a&&x<=b))
-      while(i&&joined(all[i-1],all[i])&&edge(all[i-1])&&!generic(all[i-1])){
+      while(i&&joined(all[i-1],all[i])&&edge(all[i-1])&&title(all[i-1])&&!generic(all[i-1])){
         if(other(i-1)){i=a;break}
         i--
       }
-      while(all[j+1]&&joined(all[j],all[j+1])&&edge(all[j+1])&&follows(all[j],all[j+1])&&!generic(all[j+1])){
+      while(all[j+1]&&joined(all[j],all[j+1])&&edge(all[j+1])&&title(all[j+1])&&follows(all[j],all[j+1])&&!generic(all[j+1])){
         if(other(j+1)){j=b;break}
         j++
       }

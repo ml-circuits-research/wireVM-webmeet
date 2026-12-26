@@ -193,7 +193,11 @@ async function prepare(row) {
   const snapshot = sha(state.scene)
   const syntax = sentences(row.syntax,row.sourceOrder)
   // The recorded hash of the input is that of version 1; a row built for a later version carries its own.
+  // A row whose taught calls a correcting rule of the tool would change is carried out without those rules: build.mjs.
+  const rules=active.host.parameterRules
+  if(row.rulesOff)active.host.parameterRules={...rules,...Object.fromEntries(row.rulesOff.map(k=>[k,false]))}
   let r = await execute(state,syntax,row.calls,run?undefined:row.expectedStart,row.expectedInput)
+  active.host.parameterRules=rules
   if(process.env.WEBMEET_SEGMENTS==='1'&&row.sourceOrder){
     assert(ordered&&process.argv[4]==='joint'&&!process.env.RELABEL54)
     const {segmented}=await import('../segments81/relabel.mjs')

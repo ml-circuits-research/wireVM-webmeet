@@ -8,6 +8,7 @@ import book from './book.mjs'
 import register from '../register-book.mjs'
 import {folded,objectMentions,occurrences,words,note} from './scope.mjs'
 import {describedNodes,isEdge} from './described.mjs'
+import {describedArrows} from './arrow-phrase.mjs'
 import said from '../described-book.mjs'
 import {numberOf} from '../../common/words/index.mjs'
 
@@ -148,6 +149,16 @@ function lookedUp(c,scene,query,focus,context){
     // Looked up again in another way, a node is no longer one of all of a kind: see below.
     for(const id of result.objects)context.allOfKind?.delete(id)
     return result
+  }
+  // Arrows told in words: see arrow-phrase.mjs.
+  if(c.parameterRules?.lookup&&direct.status!=='found'&&!folded(query).split(' ').some(w=>said.head.includes(w))){
+    const meant=describedArrows((c.lookupBook??defaults).kind,scene,parts,hits,labels,focus)
+    if(meant){
+      const status=!meant.objects.length?'missing':meant.several?'ambiguous':'found'
+      const result=receipt({status,objects:meant.objects,basis:meant.objects.map(()=>meant.objects.length>1?'all of a kind':'ends')},{span:hits},'rule',meant.reason,!segment)
+      if(meant.objects.length>1)context.allOfKind=new Set([...(context.allOfKind??[]),...meant.objects])
+      return result
+    }
   }
   // A description without a name, from version 16 of execution: see described.mjs. A name of the drawing goes first.
   const told=!c.describedLookup?[]:hits.length?occurrences(parts,query):occurrences(parts,query,true)

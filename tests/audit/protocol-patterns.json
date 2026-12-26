@@ -81,8 +81,6 @@
   ],
   "diagram/parameters/whole-name.mjs": [
     "/^[\\p{Lu}\\p{N}]/u",
-    "/^[\\p{L}\\p{N}]$/u",
-    "/^\\d+$/",
     "/^\\d+$/"
   ],
   "diagram/said.mjs": [

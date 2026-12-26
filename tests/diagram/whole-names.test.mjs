@@ -21,7 +21,9 @@ function read(...chunks){
 const name=(ctx,hint,scene=initial([]))=>parameters(c,scene,'node',{name:hint},ctx).name
 test('a name is completed from its other mentions and its nominal',()=>{
   assert.equal(name(read(['Crew','Tender'],'.',['Crew','Tender'],'.','Quay'),'Tender'),'Crew Tender')
-  assert.equal(name(read(['mess','hall']),'hall'),'mess hall')
+  assert.equal(name(read(['Mess','Hall']),'Hall'),'Mess Hall')
+  // In lower case the nominal does not say where a name ends: "motor channels into spin test".
+  assert.equal(name(read(['motor','channels']),'motor'),'motor')
   assert.equal(name(read(['box','Orchard']),'box Orchard'),'Orchard')
   assert.equal(name(read(['Print','Shop']),'Print Shop'),'Print Shop')
 })

@@ -214,7 +214,9 @@ function resolved(c,scene,op,a,context,ofRow){
     // All of a kind goes only where the message says so in a word of removing. Review of 25 December, 03:45: two
     // runs of deletions over every node of a drawing, nine nodes, answered a request for a layout and a question
     // about the drawing. The 11 taught requests that delete three nodes or more all hold such a word.
-    if(context.allOfKind?.has(a.target)){
+    // Arrows are looked up as arrows, and what is done with all of them is said in many ways: "take the lines off",
+    // "strip the board of its links", "off with the arrows".
+    if(context.allOfKind?.has(a.target)&&scene.objects.find(o=>o.id===a.target)?.kind!=='edge'){
       const said=context.completeReading?requestScope(context.completeReading).parts:context.parts
       if(!said.some(p=>!p.literal&&!p.symbol&&formOf(book.removeWord,p.key))){
         const label=scene.objects.find(o=>o.id===a.target)?.label??a.target
