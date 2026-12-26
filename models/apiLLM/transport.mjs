@@ -4,6 +4,8 @@ const routes={
   openai:{origin:'https://api.openai.com',path:'/v1/chat/completions'},
   anthropic:{origin:'https://api.anthropic.com',path:'/v1/messages'}
 }
+// The models that think by default and take a level of effort.
+const effortful=new Set(['claude-opus-5-5','claude-sonnet-5-5','claude-haiku-5-5','claude-opus-5-6','claude-sonnet-5-6'])
 const node=()=>!!globalThis.process?.versions?.node
 const record=v=>v!==null&&typeof v==='object'&&!Array.isArray(v)
 const positive=v=>Number.isFinite(v)&&v>=0
@@ -97,10 +99,13 @@ function create({provider,model,maxTokens=1024},post,key){
     }
     if(tools){
       if(native){
+        // The tools and the rules are the same at every step: marked, they are read from the provider's cache.
+        body.system=[{type:'text',text:system,cache_control:{type:'ephemeral'}}]
+        if(effortful.has(model))body.output_config={effort:'low'}
         body.tools=tools.map(({name,description,parameters})=>({name,description,input_schema:parameters}))
         body.tool_choice={type:'auto',disable_parallel_tool_use:true}
       }else{
-        if(model==='gpt-6-luna')body.reasoning_effort='none'
+        if(model==='gpt-6-luna'||model==='gpt-6.1-terra')body.reasoning_effort='none'
         body.tools=tools.map(fn=>({type:'function',function:fn}))
         body.tool_choice='required'
         body.parallel_tool_calls=false
