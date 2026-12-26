@@ -1,14 +1,14 @@
-# Status · 26 December 2026, 06:22
+# Status · 26 December 2026, 06:37
 
 Rewritten each time. Next steps, the owner's decisions and questions for the review: [PLAN.md](PLAN.md). The other session's answer: [review.md](review.md).
 
 **On the page: wireVSS 3.0.174**, since 25 December, 15:33 (nlu-demo `27fc6678`, archive `998e4f0d616f5e5a…`, version 14 of execution, tools of `424a1ad`). Nothing was published in the night.
 
-**For the review, `models/review/candidate.zip`** = `7dd7e7b6ffcb5997…`, version 17 of execution: the mean of the three passes of `runs/v35`. Tools of this commit, reader package `fff88f4e…` (soplang-nlu `86808dec`). **It will be replaced about 06:35** by the mean of `runs/v36`, version 18, if that measures better; its second pass already does on set 1. The better one is proposed for publication as 4.0.175.
+**For the review, `models/review/candidate.zip`** = `d9aa192020ea7dd3…`, **version 18** of execution, since 06:37: the mean of the three passes of `runs/v36`. Tools of this commit, reader package `fff88f4e…` (soplang-nlu `86808dec`). It replaces `7dd7e7b6ffcb…` (`v35`, version 17), which stays the fallback. It is being measured and is proposed for publication as 4.0.175 before 08:00.
 
 ## Measured, in percent
 
-| | cases | page | slot (`v35`) | `v36`, pass 2 of 3 |
+| | cases | page | `v35` | `v36`, pass 2 of 3 |
 | --- | ---: | ---: | ---: | ---: |
 | **1. Development sets**: whole drawings right | 1,049 | 62 | 63 | **67** |
 | a node that should stay is gone | 1,049 | 1.4 | 1.0 | **0.6** |
@@ -21,7 +21,7 @@ Rewritten each time. Next steps, the owner's decisions and questions for the rev
 | of these, the node is not named ("the last two") | 739 | 65 | 85 | **86** |
 
 - **Sets 2 to 4 are now compared as a visitor sees the drawing** (`messages.mjs`): the same nodes and arrows by name, whatever the order they were made in, places only where the message asks for them. Until 05:50 a drawing made in another order counted as wrong; that hid 13 to 24 messages of set 4 for each model.
-- Set 1: `cases/starts162` and `edits`, development material, read many times. Of about 4,600 steps asked there, the page and the slot do 80, ignore 9 and get 11 wrong.
+- Set 1: `cases/starts162` and `edits`, development material, read many times. Of about 4,600 steps asked there, the page and `v35` do 80, ignore 9 and get 11 wrong.
 - Sets 2 and 3: `cases/context/othertools`, written by Opus on 26 December. The candidates were compared on them. Set 3 has 40 cases: 38 and 48 are 15 and 19 of them.
 - Set 4: a twelfth of the written conversations, never trained on. The same writers wrote the training data, so it is easier than real use. Its failures were read.
 - The table was measured before the two lookup repairs of 06:20 (below). They add 6 messages of set 4 to the first pass of `v36` and take none away.
@@ -50,8 +50,8 @@ Rewritten each time. Next steps, the owner's decisions and questions for the rev
 | --- | --- | --- | --- | --- |
 | B | `v31` | `v29` pass 3 | `old7`, `v23`, `v24`, `v30`: 638,646 rows | mean of 3 |
 | C | `v34` | `v33`, mean of 3 | the same and round 14 (705,298 rows), then 16,864 conversations built again under version 16 (`v34/data`, 195,101 rows) | 1 of 3 |
-| slot | `v35` | `v34` pass 2 | the same rows, all but `old7` packed again under version 17 | mean of 3 |
-| running | `v36` | mean of `v35` | 785,788 rows: the same and round 15, packed under version 18, names decided by the reading | 3, 05:09 to about 06:33 |
+| fallback | `v35` | `v34` pass 2 | the same rows, all but `old7` packed again under version 17 | mean of 3 |
+| **slot** | `v36` | mean of `v35` | 785,788 rows: the same and round 15, packed under version 18, names decided by the reading | mean of 3, 05:09 to 06:36 |
 
 All: job `starts162-whole-list`, step 0.00006, seed 731, `without=n:9c`. Set aside: `v32`, the fast variant (17 nodes lost for 13), and weights between B and C (the drawings stay, the new operations are lost).
 
