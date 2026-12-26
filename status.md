@@ -1,10 +1,10 @@
-# Status · 26 December 2026, 03:32
+# Status · 26 December 2026, 03:53
 
 Rewritten each time. Next steps, the owner's decisions and questions for the review: [PLAN.md](PLAN.md). The other session's answer: [review.md](review.md).
 
 **On the page: wireVSS 3.0.174**, since 25 December, 15:33 (nlu-demo `27fc6678`, archive `998e4f0d616f5e5a…`, version 14 of execution, tools of `424a1ad`). Nothing was published in the night.
 
-**For the review, `models/review/candidate.zip`** = `41ff529d752e890e…`, version 16 of execution: the first pass of `runs/v34`. It will be replaced about 05:45 by the model of `runs/v35`, the one meant for the page. Tools of this commit, reader package `fff88f4e…` (soplang-nlu `86808dec`).
+**For the review, `models/review/candidate.zip`** = `41ff529d752e890e…`, version 16 of execution: the first pass of `runs/v34`. It will be replaced about 05:45 by the model of `runs/v35`, the one meant for the page. The table of 03:45 used the tools of `85fc288`; since then the clearing rule changed (below). Tools of this commit, reader package `fff88f4e…` (soplang-nlu `86808dec`).
 
 ## Measured, in percent
 
@@ -27,7 +27,19 @@ A: the model on the page. B: the evening's fit, all data up to 25 December. C: B
 - Sets 1: `cases/starts162` and `edits`, development material, read many times. A was measured with its tools of 25 December, the others with those of today.
 - Sets 2 and 3: `cases/context/othertools`, written by Opus on 26 December. The rows were not read, but B, C and D were compared on them.
 - Set 4: a twelfth of the written conversations, never trained on. The same writers wrote the training data, so it is easier than real use. Its failures were read.
-- The hidden sets of the review have not been run on B, C or D.
+
+**Hidden sets of the review, 03:45** (its numbers, 587 messages, in percent):
+
+| | A page | **D slot** |
+| --- | ---: | ---: |
+| negations exact, of 72 | 67 | **74** |
+| "all except X": changes done, of 50 | 68 | **84** |
+| deletions asked and done, of 58 | 69 | **76** |
+| layout asked and done, of 56 | 38 | **52** |
+| lists exact, of 60 | 43 | **50** |
+| changes to a drawing, of 204 steps: done / ignored / wrong | 79 / 17 / 4 | 77 / 17 / 6 |
+| messages after which a node that had to stay is gone | 12 of 587 | **7 of 587** |
+
 
 ## How each was made
 
@@ -40,18 +52,22 @@ A: the model on the page. B: the evening's fit, all data up to 25 December. C: B
 
 All: job `starts162-whole-list`, step 0.00006, seed 731, `without=n:9c`. Set aside: `v32`, the fast variant (17 nodes lost for 13), and weights between B and C (the drawings stay, the new operations are lost).
 
-## Versions of execution added in the night
+## Changed in the night
 
-- **16:** a lookup resolves a description on the board: "the last two", "the green one", "the others" (`wireVMTools/diagram/parameters/described.mjs`). Before it, 16,864 of 51,633 conversations taught the policy to point at a node it is not shown.
-- **17:** the list of words the policy is shown, made again by its rule from 53,010 requests (`structure-words-17.json`, 2,111 words, 1,248 new). The list of 23 December lacked "undo", "redo", "reverse", "clear", "erase", "arrange": they reached the policy as one code, so "Undo." and "Redo." were one input.
+- **Version 16 of execution:** a lookup resolves a description on the board: "the last two", "the green one", "the others". Before it, 16,864 of 51,633 conversations taught the policy to point at a node it is not shown.
+- **Version 17:** the list of words the policy is shown, made again from 53,010 requests (2,111 words). The list of 23 December lacked "undo", "redo", "reverse", "clear": "Undo." and "Redo." were one input. The fit now running uses it.
+- **Version 18, no model yet** (`697d3e1`): the list is made with the rows of a fit by `starts162/shown-words.mjs`, holds every word of the tool books, and travels in the archive. A fit does not start on a list that is not that of today. At a threshold of ten per base form: 3,265 words.
+- **Clearing rule** (`077a9cf`, fault 1 of the review): "off", "over", "fresh" and "replace" no longer allow the drawing to be cleared. All 584 taught clearing messages hold another word of clearing. "Take everything off the board" is now refused and nothing is removed.
 
 ## Known wrong
 
 - In D "Redo." may undo and a second "Undo." may redo: the fault that version 17 addresses.
 - "Make nodes Alder, Birch." draws a node "nodes Alder": the reader gives the two words as one name.
-- Unasked deletions, 14 nodes on the hidden sets with A (review, 16:05), are not measured again. The page asks the visitor before every deletion.
+- Unasked deletions: 13 nodes on the hidden sets with D, 14 with A; 7 of the 13 came from the clearing fault. The page asks the visitor before every deletion.
+- Wrong steps on changes to a drawing: 12 with D, 8 with A. Not read yet.
+- `v193028` of the training data gives the excepted node the change too.
 - `conv-n` and `conv-9c`, deletions said softly, stay out of every fit. The rows of `old7` were not built again.
 
 ## Data and tools
 
-Batch `starts162`: 53,010 written requests and conversations. Round 14: 5,672 conversations, 9,694 messages, 5,273 by Sonnet 5.6 and 4,421 by Haiku 5.5. Reader: the end of a line now divides two names. 338 tests, audit passes.
+Batch `starts162`: 53,010 written requests and conversations. Round 14: 5,672 conversations, 9,694 messages, 5,273 by Sonnet 5.6 and 4,421 by Haiku 5.5. Reader: the end of a line now divides two names. 340 tests, audit passes.

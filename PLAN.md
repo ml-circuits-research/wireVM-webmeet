@@ -1,6 +1,6 @@
 # Plan: desenarea în WebMeet
 
-Starea e în [status.md](status.md). Review-ul din [review.md](review.md) vine o dată la trei ore sau când îl cere proprietarul. Planul și starea se rescriu cel puțin o dată pe oră cât se lucrează. Scris pe 26 decembrie, 03:32.
+Starea e în [status.md](status.md). Review-ul din [review.md](review.md) vine o dată la trei ore sau când îl cere proprietarul. Planul și starea se rescriu cel puțin o dată pe oră cât se lucrează. Scris pe 26 decembrie, 03:53.
 
 ## Hotărârile proprietarului
 
@@ -9,7 +9,6 @@ Starea e în [status.md](status.md). Review-ul din [review.md](review.md) vine o
 - **07:30–08:30.** De acord în principiu cu o operație pe o mulțime de noduri; proprietarul propune o mulțime de mulțimi cu etichete care nu sunt text. „auto-draw” să fie recunoscut de model. Replicile de desen să fie propoziții. Timpul lângă răspuns, cu contor. Viteza pe telefon.
 - **10:38.** Se pierde prea mult timp cu verificările: după o schimbare în unelte, doar verificarea rapidă; setul întreg o dată, înaintea unei publicări; publicări mai rare.
 - **10:45.** Prea multă atenție pe greșeli și prea mult cod în unelte; multe greșeli vin din faptul că modelul a văzut prea puține date. **De acum: date mai multe și mai bune, nu reguli noi.** Reguli doar pentru acțiuni distructive, pentru o setare aleasă de vizitator și pentru erori ale uneltei. După antrenare, regulile care nu mai sunt declanșate se scot.
-- **12:40.** Fără grabă cu publicarea: proprietarul testează spre seară. Aleg varianta cea mai bună și o public în după-amiaza asta.
 - **13:00.** Din propunerile review-ului de la 12:55 se iau cele care au sens. Reguli în unelte cât mai puține și mai compacte, cu sprijin de la mașina virtuală. Datele, documentația despre cum se fac lucrurile, construirea și arhitectura se țin în ordine.
 - **13:10.** Felul unui cuvânt și forma lui de bază se fac ca extensie separată în soplang-nlu, fără să fie atins ce există acolo.
 - **14:16.** Semantic-goal a fost ceva mai mare, care a eșuat: biblioteca de cuvinte se face doar pentru ce avem nevoie, refolosibilă, în soplang-nlu, fără amestec cu semantic-goal și fără dublură în mașina virtuală.
@@ -20,16 +19,17 @@ Starea e în [status.md](status.md). Review-ul din [review.md](review.md) vine o
 - **21:59.** Se poate scrie și cu Sonnet sau Haiku, ca să rămână din abonament; important e ca datele să fie bune.
 - **23:29.** Se publică o singură dată, la sfârșitul rundei de antrenare din noaptea asta, dacă modelul e mai bun. Până la 8 dimineața proprietarul nu verifică nimic; atunci se discută rezultatele.
 - **23:45.** Erorile și încetinelile din soplang-nlu le pot repara fără să întreb; testez, nu stric nimic și spun după aceea.
-
 - **03:28.** Pune starea și planul la zi, pentru un review. Cifrele spuse clar, în procente pe pași.
+- **26 decembrie, 03:41.** Euristicile generale sunt bune cât nu ajung reguli scrise pentru un caz anume. Listele de cuvinte se refac ca pas de construire la fiecare antrenare nouă.
 
 ## Unde suntem
 
-Pe pagină e tot **3.0.174**; în noaptea asta nu s-a publicat nimic. Trei greșeli găsite, toate în date și în pregătirea lor, nu în rețea:
+Pe pagină e tot **3.0.174**; în noaptea asta nu s-a publicat nimic. Patru greșeli găsite, trei în date și în pregătirea lor, una într-o unealtă:
 
 1. **Operații lipsă din date** (00:43). Anularea, refacerea, golirea, întoarcerea unei săgeți, copierea, grupurile și ajutorul nu apăreau în nicio conversație de antrenare. Am adăugat 5.672 de conversații.
 2. **Noduri ghicite** (01:20). Modelul nu vede desenul, îl văd uneltele. La „colorează ultimele două”, datele îl învățau totuși să arate spre un nod. Am refăcut 16.864 de conversații: acum trimite descrierea la unealta de căutare.
-3. **Cuvinte ascunse** (03:06). Modelul primește doar cuvintele dintr-o listă, făcută pe 23 decembrie. „undo”, „redo”, „reverse”, „clear”, „erase” lipseau din ea, așa că „Undo.” și „Redo.” arătau la fel. Am refăcut lista din toate cererile de azi.
+3. **Lista de cuvinte cunoscute, rămasă în urmă** (03:06). Modelul primește doar cuvintele dintr-o listă, făcută pe 23 decembrie. „undo”, „redo”, „reverse”, „clear”, „erase” lipseau din ea, așa că „Undo.” și „Redo.” arătau la fel. Am refăcut lista din toate cererile de azi.
+4. **Tot desenul golit la o cerere de a șterge un nod** (review, 03:45). Regula de golire accepta orice mesaj cu „off”. Reparată la 03:49; cele 584 de mesaje de golire din date trec în continuare.
 
 | procente | pe pagină | seara de 25 | + operații lipsă | + descrieri corectate |
 | --- | ---: | ---: | ---: | ---: |
@@ -44,21 +44,22 @@ Câștigul e la operațiile lipsă și la mesajele noi. Pe cererile obișnuite, 
 
 ## Ce urmează, în ordine
 
-1. **Antrenarea cu descrierile corectate** se oprește după a doua trecere, pe la 03:45.
-2. **Antrenarea cu lista nouă de cuvinte** pornește din ea: trei treceri, gata pe la 05:15, măsurată pe la 05:45.
-3. **Publicarea, o singură dată, înainte de ora 8**, cu cel mai bun model, dacă nu șterge mai mult decât cel de pe pagină. Fereastra de acord la ștergere rămâne.
-4. **Dimineața: rezultatele, împreună cu proprietarul.**
-5. **Cererile obișnuite, blocate la 80%**: de citit ce pași sunt ignorați sau greșiți și ce vede modelul acolo, după metoda care a găsit cele trei greșeli.
-6. **Ștergerile necerute.**
-7. **„Același lucru și pentru X”**: mașina virtuală ține minte ultima editare, o operație nouă o repetă.
-8. **Cuvintele de gramatică scoase din unealta de desen**, prin biblioteca `soplang-nlu/lib/words`; registrul de mulțimi cu etichete.
+1. **Antrenarea cu lista nouă de cuvinte** a pornit la 03:49: trei treceri, gata pe la 05:20, măsurată pe la 05:45. Modelul ajunge atunci în `models/review/candidate.zip`.
+2. **Publicarea, o singură dată, înainte de ora 8**, după tabelul review-ului pe seturile ascunse, dacă modelul e mai bun și nu șterge mai mult decât cel de pe pagină. Fereastra de acord la ștergere rămâne.
+3. **Dimineața: rezultatele, împreună cu proprietarul.**
+4. **Runda următoare de antrenare**, fiecare schimbare măsurată separat:
+   - lista de cuvinte făcută odată cu datele și purtată de arhiva modelului (scrisă la 03:51, versiunea 18; o antrenare cu listă veche nu pornește);
+   - **ipoteză:** în 146 din 343 de desene greșite lipsește un nod, pentru că modelul sare un nume. Mașina virtuală știe ce nume au rămas neatinse: i le arată modelului înainte să se oprească, iar el hotărăște dacă mai are ceva de făcut;
+   - tăietorul de mesaje, neantrenat din 23 decembrie, și rândurile vechi din `old7`, refăcute cu uneltele de azi.
+5. **Cererile obișnuite, blocate la 80%**, și cei 12 pași greșiți la schimbări (review): de citit ce vede modelul acolo.
+6. **O singură sursă pentru mulțimi** („restul”, „celelalte”, „ultimele două”): azi „restul” are două înțelesuri, în registrul mașinii virtuale și în căutare (review, punctul 4). Tot acolo, „același lucru și pentru X”.
+7. **Cuvintele de gramatică scoase din unealta de desen**, prin biblioteca `soplang-nlu/lib/words`.
 
 ## Ce vreau verificat la review
 
-1. **Modelul din `models/review/candidate.zip`** pe seturile ascunse, față de 3.0.174: ștergeri necerute, „toate în afară de X”, liste, schimbări pe un desen. Rulează cu versiunea 16. Pe la 05:45 îi ia locul cel cu lista nouă de cuvinte.
-2. **Lista de cuvinte** (versiunea 17): e bun pragul de 10 cereri? Sunt pe listă cuvinte care ar trebui să rămână nume?
-3. **Căutarea după descriere** (`wireVMTools/diagram/parameters/described.mjs`): rezolvă doar ce spune mesajul sau alege și în locul modelului?
-4. **Cele 80%**: unde credeți că e limita, în date, în unelte sau în ce i se arată modelului?
+1. **Pe la 05:45, modelul nou din `models/review/candidate.zip`** (versiunea 17) pe aceleași cinci seturi ascunse, față de 3.0.174. Tabelul acesta e condiția publicării.
+2. **Regula de golire reparată** (`077a9cf`): mai golește vreun mesaj ascuns desenul fără să fie cerut?
+3. **Pasul de construire a listei** (`697d3e1`): e ce ați propus?
 
 ## Scăpări cunoscute
 
