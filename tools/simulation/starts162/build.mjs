@@ -469,6 +469,10 @@ async function act(state,input,ops,row,mode){
       need(before.length&&ops.length===1,'something to clear, and nothing else asked')
       want.clear()
       calls.push(enc=>({type:'tool.draw-clear',args:{revision:last(enc,'tool.draw-clear','revision')}}))
+    }else if(op==='cannot'){
+      // Something the assistant has no tool for: it says that it does not understand, and the drawing stays.
+      need(ops.length===1,'it stands alone')
+      calls.push({type:'tool.dialog-reply',args:{choice:'speech.clarify',source:'user'}})
     }else if(op==='help'){
       // What the assistant can do: its own list is read out.
       calls.push({type:'tool.draw-help',args:{source:'user'}})

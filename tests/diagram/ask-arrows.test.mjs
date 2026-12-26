@@ -27,4 +27,6 @@ test('several arrows that match are asked about, and nothing is changed',async()
   assert.equal(r.receipts[1].issue,undefined)
   assert.deepEqual(r.session.scene.objects,before.scene.objects)
   assert.deepEqual(r.session.pending[2],[])
+  // The question is said, without a line about the lookup before it.
+  assert.equal(r.response,'Which object do you mean?')
 })

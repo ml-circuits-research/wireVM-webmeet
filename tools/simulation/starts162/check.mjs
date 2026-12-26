@@ -64,6 +64,7 @@ for(const file of process.argv.slice(2))for(const [i,line] of readFileSync(file,
         const stack=op==='undo'?past:future,step=stack.pop();if(!step)fail(at+'no change to go to');else{(op==='undo'?future:past).push(snap());restore(step)}}
       else if(op==='clear'){if(!on.size||turn.flatMap(x=>x.do).length!==1)fail(at+'something to clear, and nothing else asked');on.clear();links.clear();groups.clear()}
       else if(op==='help'){}
+      else if(op==='cannot'){if(turn.flatMap(x=>x.do).length!==1)fail(at+'it stands alone in its message')}
       else if(op==='series'){
         if(typeof a!=='string'||!a||!Number.isInteger(b)||!Number.isInteger(c)||c<=b||c-b>39)fail(at+'a stem and two whole numbers, the second larger, at most 40 nodes')
         else{if(!said.includes(a+b)||!said.includes(a+c))fail(at+'both ends must be written in the message');for(let k=b;k<=c;k++){if(on.has(a+k))fail(at+a+k+' already there');on.add(a+k)}}
@@ -75,7 +76,7 @@ for(const file of process.argv.slice(2))for(const [i,line] of readFileSync(file,
       else if(op==='label'){need(a);need(b);if(!links.has(a+','+b))fail(at+'no arrow from '+a+' to '+b+' yet');if(typeof c!=='string'||!c||!said.includes(c.length===1&&'ABCDEFGH'.includes(c)?'{'+c+'}':c))fail(at+'the label must be written in the message')}
       else fail(at+'unknown operation')
     }
-    if(steps.some(k=>!['undo','redo','list','describe','help','missing','select','discussion','answer'].includes(k))){past.push(kept);future.length=0}
+    if(steps.some(k=>!['undo','redo','list','describe','help','cannot','missing','select','discussion','answer'].includes(k))){past.push(kept);future.length=0}
   }
 }
 console.log({conversations:n,problems:bad,kinds})

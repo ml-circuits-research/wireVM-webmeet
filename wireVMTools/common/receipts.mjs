@@ -38,9 +38,9 @@ export function describeReceipt(r){
   }
   if(r.issue)return 'Could not '+name(r.type)+' ('+r.position+'). '+r.issue
   if(r.stated)return ''
-  if(r.status==='missing')return 'No matching object for lookup '+r.position+'.'
-  if(r.status==='ambiguous')return 'Several objects match lookup '+r.position+'.'
-  if(r.status==='conflict')return 'The hints for lookup '+r.position+' conflict.'
+  if(r.status==='missing')return 'I found nothing on the drawing that fits that.'
+  if(r.status==='ambiguous')return 'More than one thing on the drawing fits that.'
+  if(r.status==='conflict')return 'What that says of the thing does not fit any one on the drawing.'
   return r.description??''
 }
 
@@ -77,10 +77,10 @@ export function summarize(result,receipts){
       }
     }
   }
-  // The next answer already says what was not found.
+  // The next answer already says what was not found, or asks which of several is meant.
   for(const [i,r] of receipts.entries()){
     const next=receipts[i+1]
-    if(r.status==='missing'&&next?.type==='tool.draw-ask'&&next.status==='unchanged')r.stated=true
+    if(next?.type==='tool.draw-ask'&&!next.issue&&(r.status==='missing'&&next.status==='unchanged'||r.status==='ambiguous'))r.stated=true
   }
   const failed=receipts.filter(r=>r.issue)
   // What the visitor reads. Where something was done, a call that the policy repeated after its refusal adds
