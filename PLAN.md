@@ -1,6 +1,6 @@
 # Plan: desenarea în WebMeet
 
-Starea e în [status.md](status.md). Review-ul din [review.md](review.md) vine o dată la trei ore sau când îl cere proprietarul. Planul și starea se rescriu cel puțin o dată pe oră cât se lucrează. Scris pe 26 decembrie, 12:30.
+Starea e în [status.md](status.md). Review-ul din [review.md](review.md) vine o dată la trei ore sau când îl cere proprietarul. Planul și starea se rescriu cel puțin o dată pe oră cât se lucrează. Scris pe 26 decembrie, 13:10.
 
 ## Hotărârile proprietarului
 
@@ -25,6 +25,7 @@ Starea e în [status.md](status.md). Review-ul din [review.md](review.md) vine o
 
 - **26 decembrie, 11:26–11:36.** Un model mai bun la sute de cazuri nu se ține pe loc pentru două erori: se adună toate seturile și se citesc cazurile. Numărul de noduri din povești e subiectiv; important e ca modelul să nu inventeze și să nu strice.
 - **26 decembrie, 11:33.** toolVSS și modelul de apeluri (FunctionGemma) se reantrenează pe datele mari de acum și se compară.
+- **26 decembrie, în jur de 13:00.** Toate modelele din pagină, și cel extern (apiLLM), au aceleași unelte; instrucțiunile celui extern se aduc la zi.
 
 ## Unde suntem
 
@@ -51,15 +52,17 @@ Pe pagină e **4.1.176** (modelul v37), de la 11:43.
 
 ## Ce urmează, în ordine
 
-1. **v38: build-ul e la ultimele bucăți (12:30)**, apoi împachetare, probă, trei treceri. Estimat: antrenat pe la 14:15, măsurat pe la 14:45.
-2. **Datele modelului următor (v38), în construire de la 10:48.** Toate conversațiile, cele vechi și cele noi, trec prin aceleași unelte, câte cinci variante de nume. Până acum exemplele veneau din construiri diferite și se contraziceau: aceeași cerere avea uneori două răspunsuri.
+1. **v38 se antrenează din 12:48**, trei treceri; estimat gata pe la 13:50, măsurat pe la 14:45. Dacă e mai bun la adunarea tuturor seturilor, devine versiunea 5.0.177 și intră la review.
+2. **Datele lui v38**: 608.149 de exemple. Toate conversațiile, cele vechi și cele noi, au trecut prin aceleași unelte, câte cinci variante de nume. Până acum exemplele veneau din construiri diferite și se contraziceau: aceeași cerere avea uneori două răspunsuri.
 3. **Ce primește modelul nou în plus** (versiunea 19 de execuție): un singur apel pentru mai multe săgeți sau pentru o mulțime găsită deja („both”, „them”); numele rupte de cititor, oferite și întregi (cam 2% din mesaje: „Tenor sax 35” ajungea „sax 35”); textele de scris pe săgeți care nu sunt nume („at least once”).
 4. **Antrenare**: probă scurtă, trei treceri pornind de la v37, medie, măsurare pe toate seturile, review. Din `old7` (199.240 de exemple vechi) intră numai conversațiile cu profil sau cunoștințe, 77.634 de exemple: datele noi au 1.880 de exemple cu o notă de profil, cele vechi 30.668, iar fără ele modelul poate uita profilul. Restul lui `old7`, desene care nu au fost reconstruite cu uneltele de azi, rămâne afară. Dacă e mai bun: versiunea 5.0.
 5. **Ce nu se poate construi nici acum** (circa 4.000 de mesaje): descrieri pe care căutarea nu le citește („cel mai nou”, „cutia cu trei săgeți”, „ce alimentează X”), schițe de poveste care nu desenează nimic, ștergeri spuse fără un cuvânt de ștergere (rămân afară dinadins). De reparat doar ce e frecvent, cu reguli generale.
 6. **Ipoteză: numele sărite.** Jumătate din numele lipsă din desenele greșite (81 din 161) i-au fost oferite modelului și nu le-a folosit. De încercat să i se arate ce nume au rămas neatinse înainte să se oprească; el hotărăște.
-7. **Comparație cerută de proprietar.** toolVSS, antrenat pe exact exemplele lui v37, după două treceri: 54% din desene întregi corecte (wireVSS 69%), 86% din modificări (92%); versiunea lui veche face 8 din 128 de cereri, cea nouă 79. Greșește o treime chiar din exemplele pe care a învățat, deci îl limitează antrenarea scurtă sau mărimea, nu cantitatea de date. După v38 primește încă trei treceri pe datele noi; dacă rămâne pe la 60%, e prea mic. FunctionGemma: după aceea, o trecere, aprox. 4 ore; în pagină are nevoie de codul care îl pornește, iar fișierul lui are 292 MB.
+7. **Aceleași unelte la toate modelele.** Modelul extern avea pe pagină o listă veche, de 94 de unelte. Acum primește exact cele 74 ale modelelor locale, cu instrucțiuni noi, și trece prin aceeași execuție. Merge în pagina de probă, cu un furnizor simulat; pe 14 cereri ale mele, date unui model Claude, toate au ieșit corect. Tot aici s-a găsit că, pe pagina publicată, în chat modelul extern nu răspunde deloc (eroare internă la fiecare mesaj); repararea intră în versiunea următoare.
+8. **De la modelul extern merită luat un singur lucru: mutarea, alăturarea și copierea mai multor noduri deodată.** Uneltele de azi `draw-move`, `draw-shift`, `draw-place` și `draw-copy` să accepte o mulțime găsită, cum fac deja culoarea și mărimea. Lista rămâne la 74. Are nevoie de exemple noi, deci intră în antrenarea de după v38.
+9. **Comparație cerută de proprietar.** toolVSS, antrenat pe exemplele lui v37, după trei treceri: 57% din desene întregi corecte (wireVSS 69%), 88% din modificări (92%). După v38 primește încă trei treceri pe datele noi (pornesc singure, aprox. 45 de minute); dacă rămâne pe la 60%, e prea mic. FunctionGemma: după aceea, o trecere, aprox. 4 ore; în pagină are nevoie de codul care îl pornește, iar fișierul lui are 292 MB.
    **Din review:** redenumiri necerute; săgeți între două noduri spuse prin poziție („al doilea din dreapta”); culoarea cu majusculă, care pe 40 de propoziții ale mele a mers.
-8. **Mai târziu:** numele tăiate în două de cititor; varianta rapidă pentru telefon, pe datele noi; tăietorul de mesaje; rândurile vechi din `old7`; o singură sursă pentru mulțimi; cuvintele de gramatică scoase din unealta de desen.
+10. **Mai târziu:** numele tăiate în două de cititor; varianta rapidă pentru telefon, pe datele noi; tăietorul de mesaje; rândurile vechi din `old7`; o singură sursă pentru mulțimi; cuvintele de gramatică scoase din unealta de desen.
 
 ## Ce vreau verificat la review
 

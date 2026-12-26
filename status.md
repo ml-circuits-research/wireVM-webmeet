@@ -1,4 +1,4 @@
-# Status · 26 December 2026, 12:30
+# Status · 26 December 2026, 13:10
 
 Rewritten each time. Next steps, the owner's decisions and questions for the review: [PLAN.md](PLAN.md). The other session's answer: [review.md](review.md).
 
@@ -19,7 +19,7 @@ The 18 of set 4 were read: in 8 the model deleted something it should not have, 
 
 **Questions of fact were no longer taught.** The owner asked the page "What do you know about Rome?" and was told "Hmm, okay.". Of the 844,934 rows of `v37`, 6,604 call the knowledge tool, all in the old set `old7`; none of the 645,694 written since does. Batch `knowledge163` (1,669 questions, 7,018 rows; 202 questions kept apart in `cases/context/knowledge163`) goes into `v38`, and the list of words it is shown gains 61, from the questions and from a book of the field names. The tool now answers in a sentence, and says "I have nothing on record about …" where the page said "I can't do that". On `main`, not on the page.
 
-**Being made: `v38`**, version 19. Since 10:48 every written conversation is built again by the tools of one commit (`73b542b`), five versions of the names each; then packs, a trial, and three passes from the mean of `v37`. The earlier rows came from builds of different days and contradicted each other. Of `old7`, 199,240 rows packed for version 7, only the conversations with calls of the profile or of the knowledge tool stay, 77,634 rows: the new data has 1,880 rows with a score of the profile, the old 30,668.
+**Being fitted since 12:48: `v38`**, version 19, 608,149 rows, three passes from the mean of `v37` (job `gpu-64969b015811`). Every written conversation was built again by the tools of one commit (`73b542b`), five versions of the names each. The earlier rows came from builds of different days and contradicted each other. Of `old7`, 199,240 rows packed for version 7, only the conversations with calls of the profile or of the knowledge tool stay, 77,634 rows: the new data has 1,880 rows with a score of the profile, the old 30,668.
 
 ## Measured, in percent
 
@@ -101,15 +101,18 @@ Measured with `v37` and the final tools, version 18, all sets: whole drawings 72
 
 Batch `starts162`: about 65,300 conversations, 104,500 messages. Round 17, written this morning from the counts of failures: 4,546 conversations, 5,767 messages. FunctionGemma follows after `v38` (one pass, about 4 hours by a one-minute trial). Branch `compare-models`, `tools/simulation/compare3`.
 
-**toolVSS fitted on the rows of `v37`**, step 0.0005, from its version of 22 December, about 18 minutes a pass. After pass 2, same sets and tools as `v37`:
+**toolVSS fitted on the rows of `v37`**, step 0.0005, from its version of 22 December, about 18 minutes a pass. Same sets and tools as `v37`; three more passes on the rows of `v38` follow its fit:
 
-| percent | cases | toolVSS | wireVSS `v37` |
-| --- | ---: | ---: | ---: |
-| whole drawings right | 1,049 | 54 | 69 |
-| changes right | 300 | 86 | 92 |
-| rare operations | 325 | 55 | 72 |
-| negations exact | 89 | 63 | 71 |
-| rows of the fit right, in the trainer | 1,500 | 66 | 98 |
-| rows never trained on, in the trainer | 3,000 | 58 | 73 |
+| percent | cases | toolVSS, pass 2 | pass 3 | wireVSS `v37` |
+| --- | ---: | ---: | ---: | ---: |
+| whole drawings right | 1,049 | 54 | 57 | 69 |
+| changes right | 300 | 86 | 88 | 92 |
+| rare operations | 325 | 55 | 54 | 72 |
+| negations exact | 89 | 63 | 63 | 71 |
+| rows of the fit right, in the trainer | 20,000 | | 69 | |
 
-The old toolVSS does 8 of 128 of these requests, the new one 79, wireVSS 89. The old one was run without one setting it does not have. It misses a third of the rows it was taught, so its size or its short fit holds it back before the amount of data does; not yet told apart.
+It misses a third of the rows it was taught, so its size or its short fit holds it back before the amount of data does; not yet told apart.
+
+**Knowledge**, 202 questions kept apart: `v37` has 50% right (one field 102 of 161, "what do you know about" 0 of 27, unknown subjects 0 of 14). `v38` is the first fit taught them.
+
+**The external model** (`models/apiLLM`) had an older menu of 94 tools on the page. On `main` it has the 74 of the local policies, declared as provider functions, with new instructions, and runs through the same runtime (`policy.mjs`, `instructions.mjs`, `tool-text.mjs`; the last is shared with FunctionGemma). Tried on 14 messages of my own through Claude Sonnet: all as asked, a word of thanks answered with two calls for one. **In the chat of the published page every message to it ends with "Cannot access 'text' before initialization"**; the next build repairs it, and `nlu-demo/tests/external-browser.mjs` holds it.
