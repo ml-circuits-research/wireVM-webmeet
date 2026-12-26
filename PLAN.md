@@ -1,6 +1,6 @@
 # Plan: desenarea în WebMeet
 
-Starea e în [status.md](status.md). Review-ul din [review.md](review.md) vine o dată la trei ore sau când îl cere proprietarul. Planul și starea se rescriu cel puțin o dată pe oră cât se lucrează. Scris pe 26 decembrie, 01:50.
+Starea e în [status.md](status.md). Review-ul din [review.md](review.md) vine o dată la trei ore sau când îl cere proprietarul. Planul și starea se rescriu cel puțin o dată pe oră cât se lucrează. Scris pe 26 decembrie, 03:26.
 
 ## Hotărârile proprietarului
 
@@ -36,14 +36,16 @@ Greșeala e a mea: runda de 50.000 de mesaje trebuia să acopere toate acțiunil
 
 **A doua greșeală, găsită la 01:20.** Modelul nu vede desenul, îl văd doar uneltele. Totuși, la „colorează-l pe cel verde” sau „șterge ultimele două”, datele îl învățau să arate direct spre un nod, adică să ghicească. Sunt 16.864 de conversații din 51.633, unele cu ștergeri. Acum modelul e învățat să trimită descrierea la unealta de căutare, care o rezolvă pe desen.
 
+**A treia, găsită la 03:06.** Modelul nu primește toate cuvintele, ci doar pe cele dintr-o listă; restul ajung la el drept „cuvânt necunoscut” sau „un nume”. Lista era din 23 decembrie. Lipseau „undo”, „redo”, „reverse”, „clear”, „erase”, „arrange”, „spiral”: pentru model, „Undo.” și „Redo.” erau același mesaj. Am refăcut-o din cele 53.010 cereri de azi, cu 1.248 de cuvinte noi.
+
 ## Ce urmează, în ordine
 
-1. **Antrenarea cu operațiile lipsă** (în lucru, gata pe la 02:35): modelul obișnuit, pornit din cel de ieri noapte, cu încă 5.672 de conversații. Varianta rapidă a fost lăsată deoparte: după a doua trecere pierdea 17 noduri, față de 13.
-2. **Antrenarea cu descrierile corectate**, pornită din prima. Cele 16.864 de conversații se construiesc din nou acum.
+1. **Antrenarea cu descrierile corectate** (în lucru): după prima trecere, 1.548 de mesaje nevăzute făcute exact din 1.918, față de 1.501. Se oprește după a doua trecere, pe la 03:42.
+2. **Antrenarea cu lista nouă de cuvinte**, pornită din ea, trei treceri, gata pe la 05:15.
 3. **Publicarea, o singură dată, înainte de ora 8**, cu cel mai bun dintre modele, dacă nu pierde nimic din ce știa. Dacă antrenările nu reușesc, se publică modelul de ieri noapte.
 4. **Dimineața: rezultatele, împreună cu proprietarul.**
 5. **Ștergerile necerute.** Ștergerea cerută limpede trece, restul prin acordul vizitatorului.
-6. **Formulările nevăzute**: pe 2.023 de mesaje scrise și ținute deoparte, modelul de ieri noapte face exact 1.530. Slabe rămân listele, cererile amestecate și cele cu multe editări.
+6. **Formulările nevăzute**: pe 1.918 mesaje scrise și ținute deoparte, modelul de ieri noapte face exact 1.510. Slabe rămân listele, cererile amestecate și cele cu multe editări.
 7. **„Același lucru și pentru X”**: mașina virtuală ține minte ultima editare, o operație nouă o repetă.
 8. **Cuvintele de gramatică scoase din unealta de desen**, prin biblioteca `soplang-nlu/lib/words`; registrul de mulțimi cu etichete.
 

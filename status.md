@@ -1,4 +1,4 @@
-# Status · 26 December 2026, 01:50
+# Status · 26 December 2026, 03:26
 
 Rewritten each time. Next steps, the owner's decisions and questions: [PLAN.md](PLAN.md). The other session's answer: [review.md](review.md).
 
@@ -11,6 +11,7 @@ Rewritten each time. Next steps, the owner's decisions and questions: [PLAN.md](
 - **12, 13:** the policy is shown the words of the box Auto-draw; a lookup of all of a kind gives a row of nodes and one edit takes the row. The loop over the row is the virtual machine's.
 - **14:** a question about the drawing is answered in sentences, and "an" before a vowel. The menu and the input of the policy are those of 13, so an archive of 13 is advanced byte for byte.
 - **16, under test:** a lookup resolves a description ("the last two", "the green one", "the others") on the board (`wireVMTools/diagram/parameters/described.mjs`). The menu and input are those of 14, the taught calls are not: it needs a fit.
+- **17, being fitted:** 16 with the new list of words (`structure-words-17.json`).
 - **15, off:** two words that stand side by side can be one name (`wireVMTools/common/adjacent.mjs`). It gives back 12 of 25 names lost and needs a fit.
 
 ## Measured
@@ -35,14 +36,24 @@ The mean against 3.0.174 case by case: 66 whole drawings gained, 43 lost. The hi
 
 **The fast variant, `runs/v32`, is set aside:** pass 1 633 whole, 275 edits, 11 nodes lost; pass 2 629, 270, 17, of them 12 by a deletion call. Cancelled after pass 2.
 
-**Operations no earlier fit saw** (`cases/context/othertools`, written on 26 December, not read): of 325 messages 3.0.174 does 15 exactly and destroys a node in 40; the mean 14 and 39. Of 40 requests that no tool serves, none is refused by either.
+**The night's fits**, with the tools and the reader of 26 December (version 16), each the mean of its passes unless a pass is named. The written messages are never trained on; their failures were read, so they are development material.
 
-**Written messages kept out of every fit**, 2,023, the mean: 1,530 exact, 47 destroy a node. By the writer's kind: figures of speech for a kind 47%, references 52%, lists and mixed requests 58%. The failures were read, so this is development material.
+| | mean of `v31`, in the slot | mean of `v33` | `v34` pass 1 |
+| --- | ---: | ---: | ---: |
+| `othertools`, operations no earlier fit saw, 325: exact · a node destroyed | 14 · 40 | 193 · 17 | 203 · 19 |
+| requests no tool serves, 40: refused as they should be | 0 | 17 | 17 |
+| written messages kept out, 1,918: exact · a node destroyed | 1,510 · 37 | 1,501 · 32 | **1,548** · 34 |
+| of these, the node is not named, 739: exact | 562 | 562 | **600** |
+| whole drawings, of 1,049 | **675** | 663 | 659 |
+| edits, of 300 | **275** | 267 | 271 |
+| a node that should stay is gone · by a deletion call | 13 · 10 | **10 · 6** | 11 · 9 |
+
+Weights halfway between `v31` and `v33` keep the drawings (678) and lose the operations (46 of 325); three quarters of the way 673 and 123. Neither is used.
 
 ## Running
 
-- **`runs/v33`** (`gpu-8c8a94e7c7a8`, since 01:23): the plain model, three passes from the mean of `v31` at version 13, on the rows of `v31` plus `v33/dataA` and `v33/dataB`: 705,298 rows, the missing operations among them. Pass 3 due about 02:35.
-- **`runs/v34/data`** (since 01:36): 16,864 of 51,633 written conversations built again under version 16 of execution. They work on a node the message does not name, and their rows taught a pointer to a node the policy is not shown; half of the boards also held nodes added after the writer's. A fit from the mean of `v33` follows.
+- **`runs/v34`** (`gpu-5be215c81742`, since 02:44): from the mean of `v33`, with 16,864 conversations built again under version 16 (195,101 rows), whose node the message does not name. It is stopped after its second pass, about 03:42.
+- **`runs/v35`** follows from that pass: **version 17**, the list of words made again. The list of 23 December did not hold "undo", "redo", "reverse", "clear", "erase", "flip", "arrange", "spiral": as verbs they reached the policy as one code for an unknown word, alone as a name, so "Undo." and "Redo." were one input. The new list, by the same rule from 53,010 requests, has 2,111 words, 1,248 of them new. Every folder but `old7` is packed again. Three passes, due about 05:15.
 
 ## Known wrong
 
@@ -64,4 +75,4 @@ Batch `starts162` holds 53,010 written requests and conversations. Round 14 (01:
 
 ## Tools since 3.0.174
 
-The question after a lookup that meets several arrows is asked (it was refused as malformed); "Unfinished program" and "Missing argument for question" are said as a sentence; a message that only notes something in the profile is answered. An arrow is found by the two nodes named; clearing accepts every form of its words; a request no tool serves is answered so. 337 tests pass, audit passes.
+The question after a lookup that meets several arrows is asked (it was refused as malformed); "Unfinished program" and "Missing argument for question" are said as a sentence; a message that only notes something in the profile is answered. An arrow is found by the two nodes named; clearing accepts every form of its words; a request no tool serves is answered so. 338 tests and the audit pass.
