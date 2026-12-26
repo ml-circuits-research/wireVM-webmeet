@@ -13,8 +13,9 @@ The policies of today take VSA vectors in, one for each wire, and choose a tool 
 B against A tests the way out alone; C against B tests the way in. C stands where toolVSS stands, which adds the wires up with nothing that tells
 one from another. Same rows, same held-out requests, same tools for all.
 
-A network cannot be asked to write the code of a name it never saw. It predicts the key, the place and the field to read, and the binding
-takes the code of the name out of the request exactly.
+A name never enters the network: it is a numbered place, P1 or P2, in every policy and in every arm. In C the network predicts a key and the
+binding takes the code of a wire out of the request, so it need not write that code itself. Of the wires that the held-out requests of the
+trial point at, 95.3% were met with the same content in training.
 
 `capacity.py` asks, with no learning, what one vector can hold. 600 requests of round 23, 2,291 values, half of the requests above 30 fields:
 

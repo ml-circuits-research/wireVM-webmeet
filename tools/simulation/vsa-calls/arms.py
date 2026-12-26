@@ -8,7 +8,11 @@ WAY     pick    a tool out of 74 or STOP, and a pointer to a wire for each argum
         placed  as vector, and the code of a wire also holds its place in the sequence, so two equal wires differ
         linked  as vector, and the code of a wire also holds the wires it is linked with, each bound to the kind of the link,
                 three links away; no place: SOP Lang says by its links what depends on what, so the order does not count (owner)
-PASSES 0 is a trial of thirty steps. No arm has a table of words beside the vector."""
+PASSES 0 is a trial of thirty steps. No arm has a table of words beside the vector.
+        copied  as linked, and the call may take the code of a wire out of the request instead of writing it: the wires, each bound to
+                a key learned from it, are added into one vector (BIND, BUNDLE), and the key that the policy asks for is unbound from it.
+                Names are numbered places here as in every policy, and 95 in 100 of the wires pointed at were met in training, so what
+                this tries is the way the code gets into the call, not names never seen"""
 from collections import defaultdict
 from pathlib import Path
 import base64, hashlib, importlib.util, json, os, subprocess, sys, time
@@ -19,7 +23,7 @@ def module(name, path):
     spec = importlib.util.spec_from_file_location(name, path); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m); return m
 base = module('starts', here.parent/'starts162/fit.py'); f = module('mass', here.parent/'mass38/train.py').f; runs = base.runs
 middle, way, out, passes = sys.argv[1], sys.argv[2], Path(sys.argv[3]), int(sys.argv[4]); folders = [Path(p).resolve() for p in sys.argv[5:]]
-assert middle in ('sum', 'bound', 'blocks') and way in ('pick', 'vector', 'placed', 'linked'); mode = 'wireVSS' if middle == 'blocks' else 'toolVSS'; smoke = passes == 0; passes = max(passes, 1)
+assert middle in ('sum', 'bound', 'blocks') and way in ('pick', 'vector', 'placed', 'linked', 'copied'); mode = 'wireVSS' if middle == 'blocks' else 'toolVSS'; smoke = passes == 0; passes = max(passes, 1)
 torch.set_num_threads(2); seed = 731; rate = float(os.environ.get('RATE') or f.MODELS[mode].learning_rate)
 packs = sorted(str(p.relative_to(runs)) for folder in folders for p in folder.glob('pack-*') if p.is_dir())
 lists = {(folder/'shown-words.json').read_bytes() for folder in folders}; assert len(lists) == 1
@@ -44,11 +48,12 @@ class Calls(nn.Module):
     """One vector for a call. Codes are fixed; the only learned part is the matrix that writes the vector."""
     def __init__(self, links=0):
         super().__init__(); D = menu['dim']; names = sorted({s for k in menu['slots'] for s in k}); self.D = D
-        asked = ['part TOOL', *('tool '+(o or 'STOP') for o in menu['ops']), *('slot '+s for s in names), 'even', *(f'place {i}' for i in range(menu['positions'] if way == 'placed' else 0)), *(f'link {i}' for i in range(2*(links+1) if way == 'linked' else 0))]
+        asked = ['part TOOL', *('tool '+(o or 'STOP') for o in menu['ops']), *('slot '+s for s in names), 'even', *(f'place {i}' for i in range(menu['positions'] if way == 'placed' else 0)), *(f'link {i}' for i in range(2*(links+1) if way in ('linked', 'copied') else 0))]
         raw = subprocess.run(['node', str(here/'atoms.mjs'), str(D)], input=json.dumps(asked).encode(), stdout=subprocess.PIPE, check=True).stdout
         atoms = torch.from_numpy(np.unpackbits(np.frombuffer(raw, np.uint8).reshape(len(asked), D//8), axis=1, bitorder='little').astype(np.float32)*2-1)
         n = len(menu['ops']); arity = max(map(len, menu['slots'])); k = 1+n+len(names)
         self.write = nn.Linear(192, D)
+        if way == 'copied': self.key, self.ask, self.weigh = nn.Linear(192, D), nn.Linear(192, D), nn.Linear(192, 1)
         for key, v in dict(tool=atoms[0], ops=atoms[1:1+n], slots=torch.cat((atoms[1+n:k], torch.zeros(1, D))), even=atoms[k], places=atoms[k+1:], ends=atoms[k+1:]).items(): self.register_buffer(key, v, persistent=False)
         self.register_buffer('slot', torch.tensor([[names.index(s) for s in o]+[len(names)]*(arity-len(o)) for o in menu['slots']]), persistent=False)
     @torch.no_grad()
@@ -59,7 +64,7 @@ class Calls(nn.Module):
             # Bound with nothing learned: what the wire says, and where it stands.
             c = torch.cat((c[:, :S], (c[:, S:]+self.places[:ids.shape[1]])/2**.5), 1)
         c = c[a]
-        if way == 'linked':
+        if way in ('linked', 'copied'):
             # Half what the wire says, half the wires it is linked with, each bound to the kind and the direction of its link; those
             # hold the wires they are linked with, and so on. Without a place 24 calls in 100 point at a wire that has an equal one;
             # with links one, two and three away 5.9, 5.4 and 1.1, and the last are mostly the same word said twice.
@@ -72,6 +77,14 @@ class Calls(nn.Module):
                 flat = nn.functional.normalize(first+near*self.D**.5/near.norm(dim=1, keepdim=True).clamp_min(1e-6), dim=-1)*self.D**.5
             c = flat.view_as(c)
         return c
+    def said(self, state, cells, code, y, S):
+        """The vector of the call as the policy writes it, not clean."""
+        v = self.write(state)
+        if way == 'copied':
+            seen = (torch.arange(cells.shape[1]-S, device=y.device)[None] < y[:, 1, None]).unsqueeze(-1); wires = cells[:, S:]
+            memory = (self.key(wires)*code[:, S:]*torch.sigmoid(self.weigh(wires))*seen).sum(1)
+            v = v+memory*self.ask(state)
+        return v
     def target(self, y, code, a):
         given = (y[:, 3:] >= 0).unsqueeze(-1); arguments = code[torch.arange(len(y), device=y.device)[:, None], y[:, 3:].clamp_min(0)]
         return self.tool*self.ops[y[:, 2]] + (self.slots[self.slot[y[:, 2]]]*arguments*given).sum(1)
@@ -103,9 +116,9 @@ def batch(i, js):
     b = sets[i]; a, _ = np.where(np.arange(max(b.actions[js])) < b.actions[js, None]); return a, relation.attach(packs[i], js, a, b.batch(js))
 def loss(b):
     if way == 'pick': return f.loss(model, b, torch.ones(len(b[4]), device='cuda'))
-    enc, inp, types, a, y = b; state = model(model.embed(*enc), inp, types, a, y[:, 1], y[:, 2], previous=y[:, 3:-1], training_features=True)[2]
+    enc, inp, types, a, y = b; _, _, state, cells, _ = model(model.embed(*enc), inp, types, a, y[:, 1], y[:, 2], previous=y[:, 3:-1], training_features=True)
     with torch.autocast('cuda', enabled=False):
-        said = model.calls.write(state.float()); wanted = model.calls.target(y, model.calls.codes(enc, inp[0], S, a, inp[1]), a)
+        code = model.calls.codes(enc, inp[0], S, a, inp[1]); said = model.calls.said(state.float(), cells.float(), code, y, S); wanted = model.calls.target(y, code, a)
         return (1-nn.functional.cosine_similarity(said, wanted, dim=-1)).mean()
 
 def measure(chosen, full=False):
@@ -117,11 +130,11 @@ def measure(chosen, full=False):
         for n in range(0, len(js), 12):
             some = js[n:n+12]; aa, (enc, inp, types, a, y) = batch(i, some)
             with torch.no_grad(), torch.autocast('cuda', dtype=torch.bfloat16):
-                table = model.embed(*enc); o, v, state, _, _ = model(table, inp, types, a, y[:, 1], y[:, 2], previous=y[:, 3:-1], training_features=True)
+                table = model.embed(*enc); o, v, state, cells, _ = model(table, inp, types, a, y[:, 1], y[:, 2], previous=y[:, 3:-1], training_features=True)
             with torch.no_grad():
                 if way == 'pick': o, v = o.float().log_softmax(-1), v.float().masked_fill(v <= -9e3, -torch.inf).log_softmax(-1).nan_to_num(-torch.inf)
                 else:
-                    code = model.calls.codes(enc, inp[0], S, a, inp[1]); said = model.calls.write(state.float()); o, v = model.calls.clean(said, code, a, y[:, 2])
+                    code = model.calls.codes(enc, inp[0], S, a, inp[1]); said = model.calls.said(state.float(), cells.float(), code, y, S); o, v = model.calls.clean(said, code, a, y[:, 2])
                     ok = allowed(types, a, y, y[:, 2], v.shape[2]); v = v.masked_fill(~ok, -torch.inf)
                     given = y[:, 3:] >= 0; gold = y[:, 3:].clamp_min(0); same = (torch.bmm(code[torch.arange(len(y), device=y.device)[:, None], gold], code.transpose(1, 2)) > model.calls.D*.999) & ok
                     R['twins'].append(((same.sum(2) > 1) & given).any(1).cpu().numpy())
@@ -138,7 +151,7 @@ def measure(chosen, full=False):
         if 'twins' in R: r['argumentHasATwin'] = share(R['twins']); r['callsWithoutTwins'] = share(whole[~R['twins']]); r['callsWithTwins'] = share(whole[R['twins']]) if R['twins'].any() else None
     return r
 
-used = [p for k, p in model.named_parameters() if way == 'pick' or not k.startswith(('op.', 'role.', 'query.', 'keys.', 'previous.', 'earlier.'))]
+used = [p for k, p in model.named_parameters() if way == 'pick' or not k.startswith(('op.', 'role.', 'query.', 'previous.', 'earlier.') if way == 'copied' else ('op.', 'role.', 'query.', 'keys.', 'previous.', 'earlier.'))]
 opt = torch.optim.AdamW(used, lr=rate); by = defaultdict(list)
 for i, j in train: by[i].append(j)
 print(dict(middle=middle, way=way, trained=len(train), unseen=len(unseen), passes=passes, rate=rate, numbers=sum(p.numel() for p in used)), flush=True)
