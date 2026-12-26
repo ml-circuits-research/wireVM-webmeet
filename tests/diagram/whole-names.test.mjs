@@ -25,6 +25,14 @@ test('a name is completed from its other mentions and its nominal',()=>{
   assert.equal(name(read(['box','Orchard']),'box Orchard'),'Orchard')
   assert.equal(name(read(['Print','Shop']),'Print Shop'),'Print Shop')
 })
+test('a name the policy chose whole keeps its letter, its number and its last word',()=>{
+  assert.equal(name(read('Depot','to',['Store','A'],'and',['Store','B']),'Store A'),'Store A')
+  assert.equal(name(read('Client','to',['Server','One'],'and',['Server','Two']),'Server Two'),'Server Two')
+  assert.equal(name(read('add',['Stage','left'],'and','Trapdoor'),'Stage left'),'Stage left')
+  assert.equal(name(read('put','Quarry','at','Orchard'),'Quarry'),'Quarry')
+  // A small word before the name is still no part of it.
+  assert.equal(name(read('add',['the','Kiln']),'the Kiln'),'Kiln')
+})
 test('the word for the nodes before the first name of a list is no part of it',()=>{
   // One word of the reading: "Make nodes Alder, Birch, Cedar and Damson."
   assert.equal(name(read('Make',['nodes Alder'],['Birch'],['Cedar']),'nodes Alder'),'Alder')

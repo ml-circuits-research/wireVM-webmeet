@@ -64,8 +64,8 @@ export function completeLabel(c,scene,a,context){
     let left=parts.indexOf(span[0]),right=left+span.length-1
     const canJoin=i=>free(parts[i])&&joins(parts[i])&&!title(parts[i])&&!quoted(parts[i])
     if(span.length===1&&quoted(span[0]))return accept(span,'quoted replacement of current label')
-    // Cross a nominal boundary only where the adjacent atoms are names in
-    // their own right. Keep an intact attachment in preference to a guess.
+    // A hint that is itself a word of joining stands between two names in their own right. Nothing else crosses
+    // such a word: the policy that chose "Quarry" in "Point Quarry at Orchard" did not mean "Quarry at Orchard".
     if(span.length===1&&canJoin(left)&&namePart(left-1)&&namePart(right+1)&&
       neighbor(parts[left-1],parts[left])&&neighbor(parts[right],parts[right+1])){
       left--
@@ -82,8 +82,7 @@ export function completeLabel(c,scene,a,context){
             if(hasGroup&&!attached(parts[k],parts[j])&&!opener(parts[left-1])&&
               !Number.isFinite(Number(parts[k].value)))break
             j=k
-          }else if(canJoin(k)&&namePart(k+direction)&&adjacent(k))j+=2*direction
-          else break
+          }else break
         }
         if(direction===1)right=j
         else left=j

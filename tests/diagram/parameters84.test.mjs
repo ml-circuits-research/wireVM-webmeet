@@ -25,12 +25,12 @@ function read(...chunks){
 }
 const rename=(ctx,name)=>parameters(c,scene,'rename',{target:'obj1',name},ctx).name
 
-test('a label can extend over a number, a compound or a joining word without crossing another label',()=>{
+test('a label can extend over a number or a compound, and over a joining word only from that word',()=>{
   const number=read('Jetty','to',{atoms:['Night','Bus']},'17')
   assert.equal(rename(number,'Bus 17'),'Night Bus 17')
   const compound=read('Jetty','as','Fuse',{atoms:['E-6'],literal:'compound'})
   assert.equal(rename(compound,'Fuse'),'Fuse E-6')
-  assert.equal(rename(read('Jetty','as','House','of','Mirrors'),'Mirrors'),'House of Mirrors')
+  assert.equal(rename(read('Jetty','as','House','of','Mirrors'),'Mirrors'),'Mirrors')
   assert.equal(rename(read('Jetty','to','House','of','Mirrors'),'of'),'House of Mirrors')
   assert.equal(rename(read('Jetty','to','House','of','Inlet'),'House'),'House')
   assert.equal(rename(read('Jetty','to','Blue','Pond'),'Blue'),'Blue')

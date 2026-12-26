@@ -104,7 +104,8 @@ function resolvedName(c,scene,a,context){
     for(let i=0;i<s.length;i++)for(let j=s.length;j>i;j--){
       if(j-i===s.length||i&&j<s.length)continue
       const kept=s.slice(i,j),cut=[...s.slice(0,i),...s.slice(j)]
-      if(occurrences(all,words(kept)).length>1&&cut.some(p=>!edge(p)))shorter.push(kept)
+      // A capital or a figure inside the sentence is part of a name: "Server One and Server Two", "Store A".
+      if(occurrences(all,words(kept)).length>1&&cut.some(p=>!edge(p)&&!(title(p)&&inside(p))))shorter.push(kept)
     }
     shorter.sort((x,y)=>y.length-x.length)
     const r=shorter[0]&&accept(shorter[0],'the name said elsewhere, without the stray word')
@@ -116,13 +117,13 @@ function resolvedName(c,scene,a,context){
     // What the drawing itself can say about a node, such as its kind, colour or shape, is not its name.
     const generic=p=>(p.value===p.key||starts(p))&&(book.nodeWord.includes(p.key)||
       Object.hasOwn(c.ink,p.key)||Object.hasOwn(c.book.shape,p.key)||Object.hasOwn(c.book.scale,p.key))
-    // Function words at either end are not part of a name, unless written as one inside the sentence.
+    // A function word before the name is not part of it, unless written as one inside the sentence. After the name
+    // it may well be: "Stage left", "Sign up", "Check in".
     const stray=p=>!p.literal&&(p.value===p.key||starts(p))&&
       (outer.has(p.key)||book.nodeWord.includes(p.key)&&!all[p.index-1]?.symbol&&(p.value===p.key||first(p))||p.roles.some(r=>r==='marker'||r==='auxiliary'))
     let [i,j]=[spans[0][0].index,spans[0].at(-1).index]
     const [a0,b0]=[i,j]
     while(i<j&&stray(all[i]))i++
-    while(i<j&&stray(all[j])&&book.nameBoundary.includes(all[j].key))j--
     // A hint can run on past its name, into what the sentence says about the node. Three ends are plain in the
     // reading. A lower-case word that the reader gives the verb role. The word for a node after a capitalised name
     // in a nominal that opens with a small word: "a Production box". A single letter or figure that numbers the
