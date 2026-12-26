@@ -112,6 +112,16 @@ export function describedObjects(c,scene,query){
   return filter(c,scene.objects,{colour:said.colour,shape:said.shape,size:said.size}).map(o=>o.id)
 }
 
+// For the lookup of a description (parameters/described.mjs): what its words say, or undefined where one is not
+// known; the nodes of a look; and nodes in their order, by the axis on which they stand in a line, else as drawn.
+export const descriptionFields=(c,words)=>attributes(words,vocabulary(c,c.lookupBook??defaults))
+export const nodesThatFit=(c,rows,{colour,shape,size,extremum})=>filter(c,rows,{colour,shape,size,extremum})
+export function inOrder(rows,side){
+  side??=rows.every(o=>o.y===rows[0].y)?'left':rows.every(o=>o.x===rows[0].x)?'top':undefined
+  if(!side)return rows
+  return rows.slice().sort((a,b)=>(a[axes[side]]-b[axes[side]])*orientation(side))
+}
+
 // Retain the strict primitive for historical audits and the first lookup pass.
 export function findObjects(c,scene,query,focus=''){
   const book=c.lookupBook??defaults

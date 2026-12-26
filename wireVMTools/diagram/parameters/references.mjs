@@ -6,6 +6,7 @@ import references from '../reference-book.mjs'
 import {lookupObjects,describedObjects} from '../lookup.mjs'
 import book from './book.mjs'
 import {folded,objectMentions,occurrences,words,note} from './scope.mjs'
+import {describedNodes} from './described.mjs'
 
 // "the arrow from Kiln to Crating", "the arrow to Rejects": an arrow without a label of its own is meant by its
 // ends. The hint holds the word for an arrow. The relations of its nominal, and of the verb that acts on it, lead
@@ -91,6 +92,17 @@ export function findParameters(c,scene,query,focus,context){
     // Looked up again in another way, a node is no longer one of all of a kind: see below.
     for(const id of result.objects)context.allOfKind?.delete(id)
     return result
+  }
+  // A description without a name, from version 16 of execution: see described.mjs. A name of the drawing goes first.
+  if(c.describedLookup&&hits.length&&!(direct.status==='found'&&!direct.guessed&&direct.basis.some(b=>b.split(' ').includes('label')))){
+    const spans=occurrences(parts,query),span=spans.find(s=>s.every(p=>!used.has(p.index)))??spans[0]
+    const meant=describedNodes(c,scene,span,context,focus)
+    if(meant){
+      const result=receipt({status:'found',objects:meant.objects,basis:meant.objects.map(()=>'described')},{span},'rule','a description: '+meant.reason,!segment)
+      // A deletion of several asks for a word of removing, as with all of a kind: see index.mjs.
+      if(meant.objects.length>1)context.allOfKind=new Set([...(context.allOfKind??[]),...meant.objects])
+      return result
+    }
   }
   // All of a kind: "all nodes", "every node", "everything", "all the arrows". The lookup gives every one of them,
   // without those the message leaves out: "all nodes except Parser" (review of 24 December, 21:08: an exception

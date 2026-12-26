@@ -104,7 +104,7 @@ export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same,scope,regist
         ...(result.skipped??[]).map(token=>str('skipped',token)))
     // Version 13 of execution: all of a kind is also given as a row, the nodes of the lookup as one thing that
     // an edit can take as its target. What the message leaves out is not in it.
-    if(c.setTargets&&matches.length>1&&result.basis.every(reason=>reason==='all of a kind'))
+    if(c.setTargets&&matches.length>1&&result.basis.every(reason=>reason==='all of a kind'||reason==='described'))
       add('selection',ref('source',by),...matches.map(k=>ref('member',k)))
   }else if(op==='ask'||op==='ask-link'){
     // An open question holds nodes. Where the lookup met arrows ("Remove the arrow." with three of them), the

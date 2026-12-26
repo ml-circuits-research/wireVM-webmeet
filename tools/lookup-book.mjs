@@ -85,6 +85,13 @@ async function lookupBook(write=false){
     'export default '+JSON.stringify(register,null,2)+'\n'
   if(write)await writeFile(registerPath,registerModule)
   assert.equal(await readFile(registerPath,'utf8'),registerModule,'Stale register vocabulary')
+  // The words of a description that holds no name, for the lookup from version 16 of execution.
+  const described=JSON.parse(await read('worlds/diagram/editor/described.json'))
+  const describedPath=new URL('../wireVMTools/diagram/described-book.mjs',import.meta.url)
+  const describedModule='// Generated from worlds/diagram/editor/described.json by npm run lookup-book.\n'+
+    'export default '+JSON.stringify(described,null,2)+'\n'
+  if(write)await writeFile(describedPath,describedModule)
+  assert.equal(await readFile(describedPath,'utf8'),describedModule,'Stale vocabulary of descriptions')
   const expected='// Generated from worlds/diagram/editor/lookup.json by npm run lookup-book.\n'+
     'export default '+JSON.stringify(book,null,2)+'\n'
   if(write)await writeFile(modulePath,expected)

@@ -28,7 +28,7 @@ versions = {int((folder/'execution.txt').read_text()) for folder in folders}
 # rows packed for 7 mean the same under 8; version 9 is version 8 with another order of the nodes in a layout, which
 # the policy is not shown; version 10 is version 9 with other words in an acknowledgement, after which the policy
 # stops as before. The check below holds them to that.
-assert packs and (len(versions) == 1 or versions <= {7, 8, 9, 10, 11, 12, 13, 14, 15}) and not list(out.parent.glob(out.name+'-pass*'))
+assert packs and (len(versions) == 1 or versions <= {7, 8, 9, 10, 11, 12, 13, 14, 15, 16}) and not list(out.parent.glob(out.name+'-pass*'))
 execution = max(versions)
 torch.set_num_threads(2)
 parent = runs/'repair112/wireVSS-mass38-repair112-731-joint.zip'
@@ -54,6 +54,11 @@ without = [x for x in os.environ.get('WITHOUT', '').replace(':', ',').split(',')
 left_file = here.parents[3]/'sop-llm-dataset/datasets/common/simulation/batches/starts162/left-out.jsonl'
 left = {json.loads(l)['id'] for l in left_file.open()} if left_file.exists() else set()
 left_seen = 0
+# REPLACED=ids.txt: conversations built again (unnamed.py). Their rows are taken only from the folders packed for
+# the latest version of execution among those given; the earlier rows of the same conversations are left out.
+replaced = set(Path(os.environ['REPLACED']).read_text().split()) if os.environ.get('REPLACED') else set()
+latest = {folder for folder in folders if int((folder/'execution.txt').read_text()) == execution}
+replaced_seen = 0
 # The menu of the fit is the widest one among the packs. A pack of a narrower menu is kept as it is when its
 # operations, slots and pointer domains are the beginning of the widest and its constants are the same: an index then names
 # the same operation and a pointer the same place.
@@ -77,9 +82,21 @@ def widen(weights):
     return {**weights, 'op.weight': grow(weights['op.weight'], new-old), 'role.weight': grow(weights['role.weight'], (new-old)*stride),
             'op.bias': grow(weights['op.bias'], new-old, float(weights['op.bias'].min())-4)}
 
+class Terms:
+    """The terms of the wires of a pack, one after the other, padded only for the wires a batch asks for. The loader
+    pads every wire to the longest of its pack, which took more of the graphics memory than all else together."""
+    def __init__(self, padded, sizes):
+        sizes = torch.as_tensor(np.asarray(sizes), dtype=torch.long, device=padded.device)
+        self.flat = padded[torch.arange(padded.shape[1], device=padded.device) < sizes[:, None]]
+        self.sizes, self.starts = sizes.int(), sizes.cumsum(0) - sizes
+    def __getitem__(self, where):
+        n = self.sizes[where].long(); grid = torch.arange(int(n.max()), device=n.device); inside = grid < n[:, None]
+        return self.flat[torch.where(inside, self.starts[where][:, None] + grid, 0)] * inside
+
 sets, ids, train, renamed, unseen = [], [], [], [], []
 for i, name in enumerate(packs):
     b, meta, _ = f.data(runs/name/'input4', {**info, 'dataset': menus[name]['dataset']})
+    b.terms = Terms(b.terms, b.sizes); torch.cuda.empty_cache()
     rows = [json.loads(l) for l in (runs/name/'input4.jsonl').open()]
     assert len(rows) == len(b.actions)
     sets.append(b); ids.append([r['id'] for r in rows])
@@ -88,6 +105,7 @@ for i, name in enumerate(packs):
         if r['id'] in left or p in left: left_seen += 1; continue
         if not p.startswith('starts162-'): train.append((i, j)); continue
         if any(p.startswith('starts162-'+x) for x in without): continue
+        if p in replaced and (runs/name).parent not in latest: replaced_seen += 1; continue
         names = int(r['id'][len(p)+1:].split('-')[0])        # which name version of its written request
         if part(p) % 12 == 0: unseen.append((i, j))
         elif names >= 10: renamed.append((i, j))
@@ -134,7 +152,7 @@ for p in (model.words, model.lexical): p.requires_grad_(False)
 opt = torch.optim.AdamW([p for p in model.parameters() if p.requires_grad], lr=rate)
 by = defaultdict(list)
 for i, j in train: by[i].append(j)
-print(dict(packs=len(packs), trained=len(train), otherNames=len(renamed), unseen=len(unseen), passes=passes, rate=rate, wordings=share, parent=f.digest(parent)), flush=True)
+print(dict(packs=len(packs), trained=len(train), otherNames=len(renamed), unseen=len(unseen), passes=passes, rate=rate, wordings=share, replaced=replaced_seen, parent=f.digest(parent)), flush=True)
 start, n, halved = time.monotonic(), 0, 0
 report = lambda k: print(dict(passes=k, step=n, seconds=round(time.monotonic()-start), trained=right(model, check),
                               otherNames=right(model, renamed), unseen=right(model, unseen)), flush=True)

@@ -1,0 +1,59 @@
+// A lookup finds nodes by a description that holds no name of theirs. Mechanics only, no policy accuracy.
+import {test} from 'node:test'
+import assert from 'node:assert/strict'
+import {wire,str} from '../../wireVMTools/common/wires.mjs'
+import {initial,add,nodes} from '../../wireVMTools/diagram/scene.mjs'
+import {requestScope} from '../../wireVMTools/diagram/parameters/index.mjs'
+import {findParameters} from '../../wireVMTools/diagram/parameters/references.mjs'
+import {openModel} from '../../models/common/release.mjs'
+
+const {runtime}=await openModel('wireVSS',{weights:false,observer:'typed'})
+const c={...runtime.host,describedLookup:true,setTargets:true,parameterRules:{lookup:true}}
+await runtime.lib.close()
+let scene=initial([['Kiln','red'],['Glaze','grey'],['Crating','red'],['Rejects','grey'],['Office','blue']])
+const id=l=>nodes(scene).find(o=>o.label===l).id
+for(const [a,b] of [['Kiln','Glaze'],['Glaze','Crating'],['Glaze','Rejects']])[scene]=add(scene,'edge','',{start:id(a),end:id(b)})
+nodes(scene).find(o=>o.label==='Rejects').shape='circle'
+
+// The message as one flat reading: every word hangs from the same nominal; signs stand alone.
+function find(message,hint,focus=''){
+  const words=message.split(' '),rows=[wire('n','syntax.nominal',...words.map((v,i)=>str(i===words.length-1?'head':'dependent',v)))]
+  rows.sourceOrder=words.map((value,i)=>({value,first:i,last:i,wires:['n'],...(/^[,.:]$/.test(value)?{symbol:true}:{})}))
+  const context=requestScope([rows]),r=findParameters(c,scene,hint,focus,context)
+  return r.status==='found'?r.objects.map(k=>scene.objects.find(o=>o.id===k).label).join(' '):r.status
+}
+test('by the order in which the nodes stand, one or a number of them',()=>{
+  assert.equal(find('colour the last two teal','the last two'),'Rejects Office')
+  assert.equal(find('make the first three bigger','the first three'),'Kiln Glaze Crating')
+  assert.equal(find('make the second one bigger','the second one'),'Glaze')
+  assert.equal(find('the newest one goes','the newest one'),'Office')
+  assert.equal(find('shrink the one I just added','the one I'),'Office')
+})
+test('by the look: one, or all that have it when the description is in the plural',()=>{
+  assert.equal(find('delete the blue one','the blue one'),'Office')
+  assert.equal(find('shrink the red ones','the red ones'),'Kiln Crating')
+  assert.equal(find('make the circles teal','the circles'),'Rejects')
+  assert.notEqual(find('delete the red one','the red one'),'Kiln Crating')
+})
+test('the rest is what the message does not name; without a name there is no rest',()=>{
+  assert.equal(find('Kiln red and the others blue','the others'),'Glaze Crating Rejects Office')
+  assert.notEqual(find('Kiln red and the other two blue','the other two'),'Glaze Crating')
+  assert.equal(find('make the others blue','the others'),'missing')
+})
+test('beside a named node, along the arrows',()=>{
+  assert.equal(find('the one after Kiln can go','the one after Kiln'),'Glaze')
+  assert.equal(find('make what feeds Glaze teal','what feeds Glaze'),'Kiln')
+  assert.equal(find('make the one Kiln points to violet','the one'),'Glaze')
+  assert.equal(find('the one before Glaze bigger','the one before'),'Kiln')
+  assert.equal(find('grow the ones that Glaze points to','the ones'),'Crating Rejects')
+  assert.equal(find('Kiln red and the one after it blue','the one after it',id('Kiln')),'Glaze')
+})
+test('without an arrow, and all of the kind',()=>{
+  assert.equal(find('delete the one with no arrows','the one with no arrows'),'Office')
+  assert.equal(find('the one on its own becomes teal','the one on its own'),'Office')
+  assert.equal(find('make the cards smaller','the cards'),'Kiln Glaze Crating Rejects Office')
+})
+test('a name goes first, and a word that is not known leaves the hint to the rest of the lookup',()=>{
+  assert.equal(find('make Office bigger','Office'),'Office')
+  assert.equal(find('make the summary one bigger','the summary one'),'missing')
+})

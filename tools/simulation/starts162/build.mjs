@@ -20,7 +20,8 @@ import registerBook from '../../../wireVMTools/diagram/register-book.mjs'
 import lookupBook from '../../../wireVMTools/diagram/lookup-book.mjs'
 import referenceBook from '../../../wireVMTools/diagram/reference-book.mjs'
 import parameterBook from '../../../wireVMTools/diagram/parameters/book.mjs'
-import {formOf} from '../../../wireVMTools/diagram/parameters/scope.mjs'
+import {formOf,requestScope} from '../../../wireVMTools/diagram/parameters/scope.mjs'
+import {findParameters} from '../../../wireVMTools/diagram/parameters/references.mjs'
 import {positions,need,Skip} from './place.mjs'
 import {policyConfig} from '../../../models/profiling/interview/policy-config.mjs'
 import {withInitialQuestion,withInterviewLog} from '../connections86/context.mjs'
@@ -199,6 +200,13 @@ const entries=section=>Array.isArray(section)?section:typeof section==='object'&
 const expressions=[...new Set([...Object.values(registerBook),...Object.values(referenceBook),
   ...['focus','ordinal','rank','extremum','side','relative','kind','colour','shape','size'].map(k=>lookupBook[k]),pointing]
   .flatMap(entries).map(e=>' '+String(e).toLowerCase()+' '))]
+// The words a description of nodes is made of: articles, order, kind, look, side, what is left, what is new.
+const opening=new Set([...parameterBook.determiner,...expressions.flatMap(e=>e.trim().split(' ')),...Object.keys(parameterBook.cardinal),
+  ...[active.host.ink,active.host.book.shape,active.host.book.scale].flatMap(t=>Object.keys(t).flatMap(k=>k.split(' ')).flatMap(k=>[k,k+'s',k+'es'])),
+  ...'one ones other others rest remaining new newest latest what whatever anything own alone no nothing with has that is its'.split(' ')]
+  .filter(k=>!['to','from','at','in','by','a','an'].includes(k)))
+const alone=new Set([...Object.keys(registerBook.group),...Object.keys(registerBook.order),'others','cards','blocks','tiles','shapes','nodes','boxes','vertices',
+  ...Object.keys(active.host.book.shape).flatMap(k=>[k+'s',k+'es'])])
 async function act(state,input,ops,row,mode){
   const {syntax,sourceOrder}=input
   const tx=request(active,state,sentences(syntax,sourceOrder))
@@ -227,6 +235,25 @@ async function act(state,input,ops,row,mode){
   let serial=state.scene.serial
   // The words of the message that speak of all the nodes: "all nodes", "every node", "everything".
   const everything=values.find(w=>{const t=said(w).split(' ');return t.some(k=>parameterBook.universal.includes(k))&&!t.some(k=>lookupBook.kind[k]==='edge')})
+  // The nodes that the operations work on, and what the lookup finds for each value of the message as things stand.
+  const worked=new Set(ops.flatMap(o=>o.slice(1)).map(x=>ids.get(low(String(x)))).filter(Boolean))
+  // Only the description itself is taught as what to look up, "the second one", and no longer piece of the message
+  // that the lookup also understands, "from the second step to the".
+  const names=before.filter(o=>o.kind==='node').map(o=>low(o.label))
+  const itself=text=>{
+    const t=text.split(' '),name=names.find(n=>(' '+text+' ').includes(' '+n+' ')),plain=k=>opening.has(k)||/^\d+$/.test(k)
+    // One word alone is a description only where it points: "it", "others", "last", and not "bigger" or "red".
+    if(t.length===1&&!pointing.includes(text)&&!alone.has(text))return false
+    return plain(t[0])&&(name?true:t.every(k=>plain(k)||k==='of')&&!parameterBook.determiner.includes(t.at(-1))||pointing.includes(text))
+  }
+  const taken=[]
+  const describing=()=>values.filter(w=>itself(said(w))).map(w=>{
+    const context=requestScope(sentences(syntax,sourceOrder))
+    context.references=[...known].map(k=>({id:k}))
+    context.notes.push(...taken)
+    const r=findParameters(active.host,state.scene,get(w,'text'),state.focus??'',context)
+    return {query:w.id,note:context.notes.at(-1),length:said(w).length,objects:r.status==='found'&&!r.guessed?r.objects:[]}
+  }).filter(d=>d.objects.length&&d.objects.every(k=>before.some(o=>o.id===k&&o.kind==='node'))).sort((x,y)=>y.length-x.length)
   const point=label=>{
     const id=ids.get(low(label))
     need(id,'an object from another part')
@@ -250,6 +277,19 @@ async function act(state,input,ops,row,mode){
       calls.push({type:'tool.draw-find',args:{query:every.id}});found.push('all')
       for(const o of before)if(o.kind==='node')known.add(o.id)
       tally('lookup of all of a kind')
+      return id
+    }
+    // From version 16 the lookup finds nodes by a description, "the last two", "the green one", "the others". The
+    // longest words that find this node and no other are taught, or those that find nodes the message all works on.
+    if(!named&&active.host.describedLookup){
+      const fits=describing(),one=fits.find(d=>d.objects.length===1&&d.objects[0]===id)??
+        fits.find(d=>d.objects.length>1&&d.objects.includes(id)&&d.objects.every(k=>worked.has(k)))
+      // The policy is not shown the drawing. To point at a node that no lookup found is to guess, and this is what
+      // the rows built for version 13 taught wherever a node was described.
+      need(one,'no lookup finds the node meant')
+      calls.push({type:'tool.draw-find',args:{query:one.query}});found.push(one.objects);taken.push(one.note)
+      for(const k of one.objects)known.add(k)
+      tally('lookup of a description of '+(one.objects.length>1?'several':'one'))
       return id
     }
     const query=named??(mode?pointing.map(value).find(Boolean):undefined)
@@ -321,10 +361,35 @@ async function act(state,input,ops,row,mode){
       i=j+1
     }
   }
+  // From version 16 also where a description finds exactly the nodes of such a run: "the last two", "the green ones".
+  const rowFind=new Map()
+  if(active.host.describedLookup&&!everything){
+    const alike=o=>['colour','shape','grow','shrink','delete'].includes(o[0])&&!value(o[1])&&ids.has(low(o[1]))
+    for(let i=0;i<ops.length;){
+      let j=i
+      if(alike(ops[i]))while(j+1<ops.length&&alike(ops[j+1])&&ops[j+1][0]===ops[i][0]&&ops[j+1][2]===ops[i][2])j++
+      if(j>i){
+        const run=ops.slice(i,j+1),members=new Set(run.map(o=>ids.get(low(o[1]))))
+        const d=describing().find(d=>d.objects.length===members.size&&d.objects.every(k=>members.has(k)))
+        if(d&&members.size===run.length){
+          rows.set(i,run);rowFind.set(i,d)
+          for(let k=i+1;k<=j;k++)inRow.add(k)
+        }
+      }
+      i=j+1
+    }
+  }
   for(const [at,[op,a,b,c]] of ops.entries()){
     if(inRow.has(at))continue
     if(rows.has(at)){
-      const run=rows.get(at),members=run.map(o=>point(o[1]))
+      const run=rows.get(at),d=rowFind.get(at)
+      // The nodes of a description are looked up again where another call came between: the row is then the last.
+      if(d){
+        calls.push({type:'tool.draw-find',args:{query:d.query}});found.push(d.objects);taken.push(d.note)
+        for(const k of d.objects)known.add(k)
+        tally('lookup of a description of several')
+      }
+      const members=run.map(o=>d?ids.get(low(o[1])):point(o[1]))
       const type=op==='delete'?'tool.draw-delete':op==='grow'||op==='shrink'?'tool.draw-scale':'tool.draw-set'
       const value=op==='colour'||op==='shape'?word(b):undefined
       calls.push(enc=>({type,args:{target:last(enc,type,'target'),...op==='delete'?{}:op==='grow'||op==='shrink'?{direction:'p.'+op}:{property:'p.'+op,value}}}))
@@ -672,7 +737,7 @@ async function conversation(frame,labels,key,others){
     const own={...base,say,kind:'talk-'+frame.kind}
     let whole
     try{const [from,context]=at(state,t);whole=await perform(from,read,ops,{...own,...context,id:id+'-t'+t+'-w',history:structuredClone(history)});rows.push(whole.row);tally('message whole')}
-    catch(e){if(!(e instanceof Skip))throw e;tally('message whole: '+e.message)}
+    catch(e){if(!(e instanceof Skip))throw e;tally('message whole: '+e.message);if(process.env.SHOW)console.error('SKIP '+e.message.slice(0,60)+' | '+say.slice(0,150).replace(/\n/g,' / ')+' | '+JSON.stringify(ops).slice(0,160)+' | '+state.scene.objects.filter(o=>o.kind==='node').map(o=>o.label+(o.colour==='grey'?'':':'+o.colour)+(o.shape==='rounded'?'':':'+o.shape)).join(', ').slice(0,170))}
     const parts=project([sentences(read.syntax,read.sourceOrder)[0]]).parts
     if(parts.length<2){
       if(!whole)return rows
@@ -745,7 +810,10 @@ for(const [f,frame] of frames.entries()){
     // Unrelated neighbours, on every other board that is not blank.
     // A conversation that speaks of all the nodes gets none: its writer declared a change for every node of the board.
     const speaksOfAll=talk&&frame.turns.flat().some(s=>s.text.toLowerCase().split(/[^a-z]+/).some(k=>parameterBook.universal.includes(k)))
-    const others=!speaksOfAll&&(talk?shown.board.nodes:shown.board).length&&r(2)?pool.slice(slots.length,slots.length+1+r(4)):[]
+    // From version 16 none either where the conversation works on a node that the message does not name: "the last
+    // two", "the others", "the rest" were said of the writer's board, and with neighbours after it they are others.
+    const unnamed=talk&&run.host.describedLookup&&frame.turns.some(t=>t.some(s=>s.do.some(o=>o[0]!=='node'&&o.slice(1).some(x=>/^[A-H]$/.test(x)&&!t.some(q=>q.text.includes('{'+x+'}'))))))
+    const others=!speaksOfAll&&!unnamed&&(talk?shown.board.nodes:shown.board).length&&r(2)?pool.slice(slots.length,slots.length+1+r(4)):[]
     let rows
     try{rows=await (talk?conversation:example)(shown,labels,k,others)}
     catch(e){if(/Rejected reading/.test(e.message)){tally('unread');continue}throw Error(frame.id+': '+e.stack)}

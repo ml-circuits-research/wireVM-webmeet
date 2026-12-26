@@ -210,5 +210,21 @@ export const executions=Object.freeze({
     wordsSha256:'6c7a79597545a25c076cab8faa6ca8610091332f8631331da97d1fc2e83644af',
     unknown:'coded',
     splitter:'cutter-r3.json'
+  }),
+  16:Object.freeze({
+    host:Object.freeze({...light,layoutOrder:true,variedReplies:true,reshapeArranges:true,fullReplies:true,setTargets:true,saidAnswers:true,describedLookup:true}),
+    // 14 where the lookup is also given a description that holds no name, "the last two", "the others", and finds
+    // the nodes that fit it (wireVMTools/diagram/parameters/described.mjs). The menu and what the policy is shown
+    // are those of 13. An archive of 13 can be given it; what it gains comes from a fit that points at descriptions.
+    extensions:true,
+    // Read before the menu is compiled, as extensions is: the slot target of three edits takes a row.
+    setTargets:true,
+    placeholders:'role',
+    visible:'visible-words-12.json',
+    visibleSha256:'ac736b63c2c5d1443ed1d3e93bb419961fdc622fc23c075f3181a9ad2bf62c1f',
+    words:'structure-words.json',
+    wordsSha256:'6c7a79597545a25c076cab8faa6ca8610091332f8631331da97d1fc2e83644af',
+    unknown:'coded',
+    splitter:'cutter-r3.json'
   })
 })

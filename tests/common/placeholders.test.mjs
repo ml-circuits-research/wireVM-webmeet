@@ -60,7 +60,9 @@ test('a model is run by its version of execution and by nothing else',()=>{
   assert.equal(execution(13).setTargets,true)
   assert.equal(execution(14).host.saidAnswers,true)
   assert.equal(execution(15).host.adjacentValues,true)
-  assert.throws(()=>execution(16),/Unknown execution version/)
+  assert.equal(execution(16).host.describedLookup,true)
+  assert.equal(execution(16).host.adjacentValues,undefined)
+  assert.throws(()=>execution(17),/Unknown execution version/)
 })
 test('by role: a word is the content of a name where the reading puts it in a nominal; a verb never is',()=>{
   const visible=new Set(['a','the','box','it'])
