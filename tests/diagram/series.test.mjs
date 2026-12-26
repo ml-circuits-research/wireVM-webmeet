@@ -151,3 +151,10 @@ test('a name that ends in a number and stands before the word for a node is a na
   assert.equal(ask('Eyepiece 42',empty,['a','Eyepiece','42','box']).series,undefined)
   assert.deepEqual(ask('4 nodes',empty,['exactly','4','nodes']).series,['L1','L2','L3','L4'])
 })
+test('a look right after the group is said of all of them, a look of something else is not',()=>{
+  const look=(hint,...after)=>ask(hint,empty,hint.split(' '),...after).look??{}
+  assert.equal(look('three circles','in','red').colour,'red')
+  assert.equal(look('two boxes','both','red').colour,'red')
+  assert.equal(look('3 circles','and',['red','squares']).colour,undefined)
+  assert.equal(look('4 nodes','red','and',['green','ones']).colour,undefined)
+})

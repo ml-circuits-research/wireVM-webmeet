@@ -10,7 +10,7 @@
 import book from './book.mjs'
 import {classify} from './property.mjs'
 import {folded,occurrences} from './scope.mjs'
-import {classesOf,numberOf} from '../../common/words/index.mjs'
+import {classesOf,looksPlural,numberOf} from '../../common/words/index.mjs'
 
 export const countOf=key=>{
   const n=numberOf(key)
@@ -51,6 +51,23 @@ export function quantityOf(c,context,hint){
       if(said)look[said.property]??=said.value
       if(stated.includes(p)||says(p))beside=false
       else if(beside)own.unshift(p.value)
+    }
+    // "Two boxes, both blue", "3 circles in red", "eight circles, tiny and teal": a look right after the group is theirs.
+    // "And" may join two looks, not begin them, "3 circles and red squares"; one property told twice, "red and blue
+    // ones", or another shape is not said of all of them.
+    // The reading marks a full stop like a comma: "3 nodes. Arrow from Kiln", "3 nodes. Red for Kiln" say it of another.
+    if(stated.length){
+      const after={};let clear=true,apart=false
+      for(const p of context.parts.slice(context.parts.indexOf(head)+1)){
+        if(p.symbol&&p.key===',')continue
+        const said=p.sentence!==head.sentence||p.literal||p.symbol?undefined:classify(c,{kind:'node'},p.key)
+        apart||=!!p.boundary
+        if(said){clear&&=!Object.hasOwn(after,said.property)&&!(said.property==='shape'&&(kind||!looksPlural(p.key)));after[said.property]=said.value}
+        else if(p.sentence===head.sentence&&!p.literal&&!p.symbol&&(p.key==='in'||p.key==='both'||p.key==='they'||book.universal.includes(p.key)||book.copula.includes(p.key)||
+          book.listJoin.includes(p.key)&&Object.keys(after).length))continue
+        else{if(apart&&p.sentence===head.sentence&&(p.key==='one'||p.roles.includes('marker')))clear=false;break}
+      }
+      if(clear)for(const [property,value] of Object.entries(after))look[property]??=value
     }
     // "Color Sorter 63 node", "Wren Bay 29, two boxes": a word that the hint points at and that says nothing of the
     // group, before its number, belongs to a name. A word of degree there, "exactly 5 nodes", is no noun.

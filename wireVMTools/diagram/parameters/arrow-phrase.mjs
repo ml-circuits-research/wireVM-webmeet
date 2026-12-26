@@ -6,7 +6,7 @@
 import book from './book.mjs'
 import said from '../described-book.mjs'
 import {formAmong,looksPlural,numberOf} from '../../common/words/index.mjs'
-import {isEdge} from './described.mjs'
+import {isEdge,negates} from './described.mjs'
 
 const plain=p=>!!p&&!p.literal&&!p.symbol
 const is=(list,p)=>plain(p)&&said[list].includes(p.key)
@@ -33,7 +33,8 @@ function endsAfter(line,at,nameAt){
       }
       else if(gap.some(q=>plain(q)&&q.key==='between'))role='among'
       else if(ends.length&&gap.every(joins))role=ends.at(-1).role
-      else if(from!==to)role=from?'from':'to'
+      // "Connected to Kiln", "attached to it": either end, whichever way the arrow runs.
+      else if(from!==to)role=from?'from':gap.some(q=>verb('either',q))?'either':'to'
       else if(from||!bare)role='either'
       // "The arrow that Mill sends out", "the arrow Mill gets": the named node does it.
       else{
@@ -82,6 +83,9 @@ function endsBefore(line,at,names){
 const endsOf=(edges,ends)=>edges.filter(e=>ends.every(x=>x.role==='from'?e.start===x.id:x.role==='to'?e.end===x.id:e.start===x.id||e.end===x.id))
 const fitting=(edges,ends)=>{
   const of=role=>ends.filter(e=>e.role===role).map(e=>e.id),from=of('from'),to=of('to'),either=of('either'),among=of('among')
+  // "From A to B and from C to D": an end that comes back after the other one begins another pair.
+  const again=ends.findIndex((e,i)=>['from','to'].includes(e.role)&&ends.slice(0,i).some((b,k)=>b.role===e.role&&ends.slice(k,i).some(x=>['from','to'].includes(x.role)&&x.role!==e.role)))
+  if(again>0){const pairs=[ends.slice(0,again),ends.slice(again)].map(part=>new Set(fitting(edges,part)));return edges.filter(e=>pairs.some(p=>p.has(e)))}
   return edges.filter(e=>(!from.length||from.includes(e.start))&&(!to.length||to.includes(e.end))&&
     (!either.length||either.includes(e.start)||either.includes(e.end))&&(!among.length||among.includes(e.start)&&among.includes(e.end)))
 }
@@ -139,7 +143,12 @@ export function describedArrows(kinds,scene,parts,hits,names,focus){
     sure:!head.roles.includes('verb')&&(ends.length===2||before.some(p=>book.determiner.includes(p.key)))}:undefined
   const open=line[at+1]
   if(!ends.length&&!every&&(!before.length||is('relative',open)||plain(open)&&open.roles.includes('marker')&&!outward(open)))return
-  const out=leftOut(line,edges,nameAt,kinds,head),objects=fit.filter(e=>!out.has(e.id)).map(e=>e.id)
+  // "All arrows that don't touch Kiln": those that the ends do not tell. "All arrows that are not dashed": not all of them.
+  // Only up to a sign or a word that opens another part: "all the arrows, but not the one into Kiln" leaves one out.
+  const stop=line.findIndex((p,i)=>i>at&&(nameAt.has(p)||p.symbol||joins(p)||book.exceptWord.includes(p.key))),denied=line.slice(at+1,stop<0?at+6:stop).some(negates)
+  if(denied&&!ends.length)return {objects:[],reason:'a condition on the arrows that is not read'}
+  const told=denied?edges.filter(e=>!fit.includes(e)):fit
+  const out=leftOut(line,edges,nameAt,kinds,head),objects=told.filter(e=>!out.has(e.id)).map(e=>e.id)
   return {objects,several:count!==undefined&&count>1&&count!==objects.length,
     reason:(ends.length?'the arrows told by their ends':'all the arrows')+(out.size?', without those the message leaves out':'')}
 }

@@ -3,11 +3,11 @@
 import {outOfReach,barredWord} from './negation.mjs'
 import defaults from '../lookup-book.mjs'
 import references from '../reference-book.mjs'
-import {lookupObjects,describedObjects,descriptionFields} from '../lookup.mjs'
+import {lookupObjects,describedObjects,descriptionFields,nodesThatFit} from '../lookup.mjs'
 import book from './book.mjs'
 import register from '../register-book.mjs'
 import {folded,objectMentions,occurrences,words,note} from './scope.mjs'
-import {describedNodes,isEdge} from './described.mjs'
+import {describedNodes,isEdge,looksIn,negates} from './described.mjs'
 import {describedArrows} from './arrow-phrase.mjs'
 import said from '../described-book.mjs'
 import {numberOf} from '../../common/words/index.mjs'
@@ -217,16 +217,21 @@ function lookedUp(c,scene,query,focus,context){
       }
       const behind=told.length?describedObjects(c,scene,told.join(' ')):undefined
       if(behind)fits=behind
+      // "All red and blue nodes": the reading may give two nominals, and the word for all is said of both.
+      const run=whole&&kind==='node'?parts.slice(parts.indexOf(whole)+1).filter(p=>p.sentence===whole.sentence):[],both=looksIn(c,run)
+      if(both.looks.length>1&&(kinds[run[both.taken]?.key]==='node'||said.head.includes(run[both.taken]?.key)))fits=[...new Set(both.looks.flatMap(l=>nodesThatFit(c,scene.objects.filter(o=>o.kind==='node'),l)))].map(o=>o.id)
       // "Every node that isn't linked with Kiln": a condition that nothing here reads. It is not all of them.
-      const condition=!fits&&!barred.size&&whole&&(context.sentences?.[whole.sentence]??[]).some(w=>w.type==='syntax.relation'&&
+      const condition=!barred.size&&whole&&(context.sentences?.[whole.sentence]??[]).some(w=>w.type==='syntax.relation'&&
         w.slots.some(([k,,v])=>k==='marker'&&said.relative.includes(folded(v)))&&w.slots.some(([k,,v])=>k==='from'&&whole.wires.includes(v))&&
         context.sentences[whole.sentence].some(x=>x.type==='syntax.clause'&&w.slots.some(([k,,v])=>k==='to'&&v===x.id)))
-      if(condition)return receipt({status:'missing',objects:[],basis:[]},hits.length?{span:hits}:null,'rule','all that meet a condition which is not read',!segment)
+      const denied=whole&&nominal.some(p=>nominal.indexOf(p)>nominal.indexOf(whole)&&negates(p))
+      if(condition||denied)return receipt({status:'missing',objects:[],basis:[]},hits.length?{span:hits}:null,'rule','all that meet a condition which is not read',!segment)
       // "All but the last three", "everything except the red ones": what is left out is told by a description.
       const spared=new Set(),apart=kind==='node'&&whole&&!barred.size&&c.describedLookup?parts.findIndex((p,i)=>i>parts.indexOf(whole)&&p.sentence===whole.sentence&&!p.literal&&book.exceptWord.includes(p.key)):-1
       for(let n=apart<0?0:6;n&&!spared.size;n--){
         const span=parts.slice(apart+1,apart+1+n)
-        if(span.length<n||span.some(p=>p.symbol||p.sentence!==whole.sentence))continue
+        // "The red or blue ones" is not "the red".
+        if(span.length<n||span.some(p=>p.symbol||p.sentence!==whole.sentence)||parts[apart+1+n]?.key==='or')continue
         const left=describedNodes(c,scene,span,context,focus)
         if(left&&!left.several)for(const id of left.objects)spared.add(id)
       }

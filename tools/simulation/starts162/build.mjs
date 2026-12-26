@@ -813,9 +813,11 @@ async function act(state,input,ops,row,mode){
     const rest=list=>list.filter(k=>k!==meant.but)
     return rest(got).length===rest(meant).length&&rest(got).every(k=>meant.includes(k))
   }
+  // LOOKS=1 says what each lookup of a refused message gave, to find a tool that is wrong.
+  if(process.env.LOOKS)console.error('LOOKS',row.say,JSON.stringify(r.receipts?.filter(x=>x.resolution?.rule==='lookup'||x.type==='tool.draw-find').map(x=>[x.resolution?.reason,x.status,x.objects])),JSON.stringify(lookups.map(w=>[get(w,'status'),...all(w,'object').map(k=>want.get(k)?.label??state.scene.objects.find(o=>o.id===k)?.label??k)])))
   need(lookups.length===found.length&&lookups.every((w,j)=>found[j]===null?get(w,'status')==='missing':
     // All of a kind: the message works on every node the lookup gave, and on no other through it.
-    found[j]==='all'?get(w,'status')==='found'&&all(w,'object').length>1&&all(w,'object').every(k=>used.has(k)):
+    found[j]==='all'?get(w,'status')==='found'&&all(w,'object').length>0&&all(w,'object').every(k=>used.has(k)):
     get(w,'status')==='found'&&alike(all(w,'object'),found[j])),'lookup found something else')
   // The executed drawing must be the declared one, object by object.
   const sure=(ok,why)=>{if(!ok)harm(row.say,calls,r,why)}

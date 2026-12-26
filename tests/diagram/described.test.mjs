@@ -138,3 +138,25 @@ test('all of them but those of a description',()=>{
   assert.equal(find('delete everything except the red ones','everything'),'Glaze Rejects Office')
   assert.equal(find('make all nodes teal','all nodes'),'Kiln Glaze Crating Rejects Office')
 })
+// 26 December, evening: messages derived from a reading of the rules by another model. Each of these gave more nodes than the
+// message asks for, all of them or the wrong ones, and a deletion with it took them away.
+test('a condition on all of them is read, or nothing is found; never all of them',()=>{
+  // Kiln and Crating are red, Office is blue; Office has no arrow.
+  assert.equal(find('delete every node that is red','every node'),'Kiln Crating')
+  assert.equal(find('everything that is red goes','everything'),'Kiln Crating')
+  assert.equal(find("everything that isn't red goes",'everything'),'Glaze Rejects Office')
+  assert.equal(find('delete everything with no arrows','everything'),'Office')
+  assert.equal(find('delete every red node that feeds Glaze','every red node'),'Kiln')
+  assert.notEqual(find("delete every node that doesn't feed Glaze",'every node'),'Kiln')
+})
+test('one look or the other: those of either',()=>{
+  assert.equal(find('shrink the red or blue ones','the red or blue ones'),'Kiln Crating Office')
+  assert.equal(find('delete all red and blue nodes','all red and blue nodes'),'Kiln Crating Office')
+  assert.equal(find("paint the ones that aren't red or blue green",'the ones'),'Glaze Rejects')
+  // The second colour is the change, no part of the look.
+  assert.equal(find("make the ones that aren't red blue",'the ones'),'Glaze Rejects Office')
+  assert.equal(find('delete all nodes except the red or blue ones','all nodes'),'Glaze Rejects')
+})
+test('linked to a named node, in the plural: on either side of it',()=>{
+  assert.equal(find('make the nodes linked to Glaze teal','the nodes linked to Glaze'),'Kiln Crating Rejects')
+})

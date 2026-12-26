@@ -21,11 +21,31 @@ const isHead=(kinds,p)=>is('head',p)||!p.literal&&kinds[p.key]==='node'
 const content=p=>!p.symbol&&!p.literal&&!classesOf(p.key).length&&!numberOf(p.key)&&!book.determiner.includes(p.key)&&
   !['toward','away','filler','near','relative'].some(list=>is(list,p))
 // "Not", and an auxiliary with it in one word, "aren't", also as it is typed in haste, "arent".
-const negates=p=>{
+export const negates=p=>{
   const bare=p.key.replaceAll("'",'').replaceAll('’',''),stem=bare.endsWith('nt')?bare.slice(0,-2):''
   return !p.literal&&(classesOf(p.key).includes('negation')||!!stem&&stem!=='be'&&!!auxiliaryOf(stem))
 }
 const among=(list,p)=>!!p&&!p.literal&&!!formAmong(p.key,said[list])
+// "Red or blue", "red, blue and tiny": one look after the other, each a description for itself. In "aren't red or blue
+// green" the second colour in a row is the change and no part of the look. What the last one says of another kind is
+// said of all: "red or blue circles". Returns the looks and how many of the words they take.
+const joint=p=>p.symbol?p.key===',':!p.literal&&book.listJoin.includes(p.key)
+export function looksIn(c,ps,key=p=>p.key){
+  const read=p=>{const f=!p||p.literal||p.symbol?undefined:descriptionFields(c,[key(p)]);return f&&(f.colour||f.shape||f.size)?f:undefined}
+  const looks=[{}];let i=0
+  for(;i<ps.length;i++){
+    const p=ps[i],now=looks.at(-1),some=Object.keys(now).length>0
+    if(book.determiner.includes(p.key)&&!some)continue
+    if(some&&joint(p)&&read(ps.slice(i+1).find(q=>!book.determiner.includes(q.key)))){looks.push({});continue}
+    const field=read(p)
+    if(!field||Object.keys(field).some(k=>Object.hasOwn(now,k)))break
+    Object.assign(now,field)
+  }
+  if(!Object.keys(looks[0]).length)return {looks:[],taken:0}
+  const last=looks.at(-1),alike=looks.slice(0,-1).every(l=>Object.keys(l).some(k=>Object.hasOwn(last,k)))
+  // "Big and red" is one look told in two words.
+  return {looks:looks.length<2?looks:alike?looks.map(l=>({...last,...l})):[Object.assign({},...looks)],taken:i}
+}
 
 // On which side of a named node the described one stands. gap: the words from the start of the description to the
 // name; tail: the words after the name. No list of verbs is kept: whoever does something to the name stands before
@@ -45,6 +65,7 @@ function besideName(kinds,gap,tail){
     const words=[]
     for(const p of tail.slice(0,7)){
       if(p.symbol||p.literal||p.key==='and'||p.key==='or')break
+      if(negates(p))return
       if(content(p)&&!isEdge(kinds,p)&&words.some(q=>content(q)&&!isEdge(kinds,q)))break
       if(words.length&&words.some(content)&&auxiliaryOf(p.key))break
       words.push(p)
@@ -60,7 +81,7 @@ function besideName(kinds,gap,tail){
   // with the verb of its sentence and describes nothing.
   const first=between.find(p=>!is('near',p)),rest=between.filter(p=>!is('near',p)&&!is('relative',p)&&!is('filler',p))
   const ordered=p=>is('after',p)||is('before',p)
-  if(!first||!last||between.length>7||between.some(p=>auxiliaryOf(p.key)?.modal||among('wanted',p)))return
+  if(!first||!last||between.length>7||between.some(p=>auxiliaryOf(p.key)?.modal||negates(p)||among('wanted',p)))return
   if(!(is('open',gap[h])&&gap[h].key!=='one'&&gap[h].key!=='ones'||is('relative',first)||first.key==='with'||ordered(first)||
     first.key.endsWith('ing')||isEdge(kinds,first)||content(first)&&baseForms(first.key).length>1&&!looksPlural(first.key)&&between.length>1))return
   if(ordered(last))return told(is('after',last)?'next':'past',true)
@@ -75,6 +96,8 @@ function besideName(kinds,gap,tail){
 
 // span: the words of the hint in the message. Returns the nodes and the reason, or nothing.
 export function describedNodes(c,scene,span,context,focus=''){
+  // The hint may begin with the verb of the request, "Delete everything": the description starts after it.
+  while(span.length>1&&span[0].roles.includes('verb')&&!span[0].literal)span=span.slice(1)
   const kinds=(c.lookupBook??defaults).kind,nodes=scene.objects.filter(o=>o.kind==='node'),edges=scene.objects.filter(o=>o.kind==='edge')
   const {parts}=context,names=objectMentions(parts,scene),inName=new Set(names.flatMap(m=>m.span))
   if(!nodes.length||!span.length||span[0].literal||inName.has(span[0]))return
@@ -87,6 +110,8 @@ export function describedNodes(c,scene,span,context,focus=''){
   const it=run.findIndex((p,i)=>i&&p.key==='it'&&!p.literal),leaning=focus&&it>0?[...names,{id:focus,span:[run[it]]}]:names
   const anchor=leaning.filter(m=>run.includes(m.span[0])).sort((x,y)=>run.indexOf(x.span[0])-run.indexOf(y.span[0]))[0]
   const links=p=>!p.literal&&!!formAmong(p.key,said.link)||isEdge(kinds,p)
+  // "Everything that is red", "all with no arrows": the word for all stands for the nodes.
+  const whole=p=>{const next=run[run.indexOf(p)+1];return !p.literal&&book.universal.includes(p.key)&&!!next&&(is('relative',next)||next.key==='with')}
   let words=span.filter(p=>!inName.has(p)),rows=nodes,reason=[]
 
   // Beside a named node, along the arrows: "the one after Kiln", "what feeds Kiln", "the one Kiln points to".
@@ -94,7 +119,9 @@ export function describedNodes(c,scene,span,context,focus=''){
     const at=run.indexOf(anchor.span[0]),told=besideName(kinds,run.slice(0,at),run.slice(at+anchor.span.length))
     if(told){
       const next=edges.filter(e=>e.start===anchor.id).map(e=>e.end),past=edges.filter(e=>e.end===anchor.id).map(e=>e.start)
-      let side=told.side==='next'?next:told.side==='past'?past:new Set([...next,...past]).size===1?[...next,...past]:past
+      // "The nodes linked to Kiln": several are meant, and the words do not say which way.
+      const both=[...new Set([...next,...past])],many=told.words.some(p=>book.universal.includes(p.key)||looksPlural(p.key))
+      let side=told.side==='next'?next:told.side==='past'?past:many||both.length===1?both:past
       // On a drawing without any arrow "after" and "before" can only mean the order in which the nodes stand.
       if(told.order&&!edges.length)side=[nodes[nodes.findIndex(o=>o.id===anchor.id)+(told.side==='next'?1:-1)]?.id]
       rows=nodes.filter(o=>side.includes(o.id));reason.push('beside a named node')
@@ -114,26 +141,30 @@ export function describedNodes(c,scene,span,context,focus=''){
   if(!reason.length){
     const own=run.findIndex((p,i)=>is('alone',p)||is('itself',p)&&i&&is('possessive',run[i-1])||
       is('none',p)&&run.slice(i+1,i+4).some(links))
-    if(own>=0&&run.slice(0,own).some(p=>is('head',p)||kinds[p.key]==='node')&&run.slice(0,own).every(p=>!inName.has(p))){
+    if(own>=0&&run.slice(0,own).some(p=>is('head',p)||kinds[p.key]==='node'||whole(p))&&run.slice(0,own).every(p=>!inName.has(p))){
       rows=rows.filter(o=>!edges.some(e=>e.start===o.id||e.end===o.id));reason.push('without an arrow')
       words=run.slice(0,own).filter(p=>!is('filler',p))
     }
   }
   // "The ones that aren't orange": every node but those of the look that stands behind the negation. Between the
   // word for the node and the negation stand words of grammar alone: "the new one goes to Kiln, not Mill" is no such.
-  const top=reason.length?-1:run.findIndex(p=>isHead(kinds,p)),not=top<0?-1:run.findIndex((p,i)=>i>top&&negates(p)),gap=run.slice(top,Math.max(0,not))
-  if(not>0&&gap.every(p=>isHead(kinds,p)||is('relative',p)||is('filler',p)||auxiliaryOf(p.key))&&gap.some(p=>is('relative',p)||is('open',p)&&p.key!=='one'&&p.key!=='ones')){
-    const look={}
-    for(const p of run.slice(not+1)){
-      if(book.determiner.includes(p.key)&&!Object.keys(look).length)continue
-      const field=p.literal||p.symbol?undefined:descriptionFields(c,[p.key])
-      if(!(field?.colour||field?.shape||field?.size))break
-      Object.assign(look,field)
-    }
-    if(!Object.keys(look).length)return
-    const fit=new Set(nodesThatFit(c,rows,look))
+  const top=reason.length?-1:run.findIndex(p=>isHead(kinds,p)||whole(p)),not=top<0?-1:run.findIndex((p,i)=>i>top&&negates(p)),gap=run.slice(top,Math.max(0,not))
+  if(not>0&&gap.every(p=>isHead(kinds,p)||whole(p)||is('relative',p)||is('filler',p)||auxiliaryOf(p.key))&&gap.some(p=>is('relative',p)||is('open',p)&&p.key!=='one'&&p.key!=='ones')){
+    const {looks}=looksIn(c,run.slice(not+1))
+    if(!looks.length)return
+    const fit=new Set(looks.flatMap(look=>nodesThatFit(c,rows,look)))
     rows=rows.filter(o=>!fit.has(o));reason.push('not of that look')
     words=run.slice(0,not).filter(p=>!is('relative',p)&&!is('filler',p)&&!auxiliaryOf(p.key))
+  }
+  // "All nodes that are blue", "the ones which are red or tiny": the same without a negation.
+  const link=reason.length||top<0?-1:run.findIndex((p,i)=>i>top&&book.copula.includes(p.key))
+  if(link>0&&run.slice(top+1,link).some(p=>is('relative',p))&&run.slice(top+1,link).every(p=>is('relative',p)||is('filler',p)||auxiliaryOf(p.key))){
+    const {looks}=looksIn(c,run.slice(link+1))
+    if(looks.length){
+      const fit=new Set(looks.flatMap(look=>nodesThatFit(c,rows,look)))
+      rows=rows.filter(o=>fit.has(o));reason.push('of that look')
+      words=run.slice(0,link).filter(p=>!is('relative',p)&&!is('filler',p)&&!auxiliaryOf(p.key))
+    }
   }
   if(words.some(p=>p.symbol||p.literal))return
   const has=list=>words.some(p=>is(list,p))
@@ -152,15 +183,20 @@ export function describedNodes(c,scene,span,context,focus=''){
   const tint=p=>looksPlural(p.key)?baseForms(p.key).slice(1).find(k=>c.ink?.[k]):undefined
   const number=p=>{if(register.group[p.key]>1)return register.group[p.key];const n=p.key==='one'?undefined:numberOf(p.key);return n&&n.kind!=='ordinal'&&n.value>1&&n.value<=nodes.length?n.value:undefined}
   const count=words.map(number).find(Boolean)
-  // "Everything else": the word for all, said of what is left.
-  const every=p=>has('rest')&&book.universal.includes(p.key)
+  // "Everything else", "every red node that feeds Kiln": the word for all, said of what the description leaves.
+  const every=p=>reason.length>0&&book.universal.includes(p.key)
   const plural=!!count||has('many')||words.some(every)||words.some(tint)||words.some(p=>looksPlural(p.key)&&(kinds[p.key]==='node'||baseForms(p.key).some(k=>c.book.shape[k])))
   const rest=words.filter(p=>!is('head',p)&&!is('rest',p)&&!is('fresh',p)&&!is('filler',p)&&!number(p)&&!every(p)&&!book.determiner.includes(p.key))
-  const fields=rest.length?descriptionFields(c,rest.map(p=>tint(p)??p.key)):{}
+  // "The red or blue ones": those of either look.
+  const either=rest.some(joint)?looksIn(c,rest,p=>tint(p)??p.key):undefined
+  if(either&&(either.taken<rest.length||!either.looks.length))return
+  const fields=either?.looks.length>1?{}:either?either.looks[0]:rest.length?descriptionFields(c,rest.map(p=>tint(p)??p.key)):{}
   if(!fields||fields.kind&&fields.kind!=='node'||fields.rank==='middle')return
   const looks=!!(fields.colour||fields.shape||fields.size||fields.extremum),placed=!!(fields.rank||fields.ordinal!==undefined||fields.side)
   if(looks){rows=nodesThatFit(c,rows,fields);reason.push('by the look')}
-  if(c.parameterRules?.negation&&plural){const barred=outOfReach(context,scene,c.setTargets>1);rows=rows.filter(o=>!barred.has(o.id))}
+  if(either?.looks.length>1){const fit=new Set(either.looks.flatMap(l=>nodesThatFit(c,rows,l)));rows=rows.filter(o=>fit.has(o));reason.push('by either look')}
+  const barred=c.parameterRules?.negation&&plural?outOfReach(context,scene,c.setTargets>1):new Map()
+  if(barred.size)rows=rows.filter(o=>!barred.has(o.id))
   if(placed||fresh){
     // The order on the drawing where the nodes stand in a line, else the order in which they were drawn.
     const list=fresh&&!placed?rows:inOrder(rows,fields.side),n=count??1
@@ -175,6 +211,8 @@ export function describedNodes(c,scene,span,context,focus=''){
   // In the singular, the only node of the drawing: "the box should be violet".
   if(!reason.length){
     if(count||!words.some(p=>kinds[p.key]==='node'||book.nodeNoun.includes(p.key))||!plural&&nodes.length>1)return
+    // "All nodes except the red ones": what is left out is read where all of a kind are looked up.
+    if(!barred.size&&run.slice(span.length).some((p,i)=>book.exceptWord.includes(p.key)&&(!i||p.key!=='but')))return
     reason.push(plural?'all of the kind':'the only one')
   }
   // The arrows lead to several nodes and the words mean one: which of them is a question for the person.
