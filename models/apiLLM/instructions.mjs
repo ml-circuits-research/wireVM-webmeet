@@ -27,7 +27,7 @@ const more={
   'draw-discussion':'Auto-draw: whether what the visitor tells is drawn.',
   'draw-cancel':'For a wish that none of the tools can carry out.',
   'draw-help':'For questions on what this page does.',
-  'dialog-reply':'For thanks, greetings, remarks and anything said without a wish.',
+  'dialog-reply':'For thanks, greetings, remarks and anything said without a wish. At most one a message.',
   'knowledge-find':'source is places for countries and cities, general for animals and things, basics for the days and other sequences.',
   'knowledge-get':'capital and country go with direction out, or capital with in for "what is it the capital of"; eats with out; the others with value. One call for each field that was asked, or for each field found when the visitor asks to be told about it.',
   'profile-infer':'5 when the visitor shows a lot of it, 1 when the opposite, 3 is neutral.',
