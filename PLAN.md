@@ -1,10 +1,17 @@
 # Plan: desenarea în WebMeet
 
-Starea și cifrele sunt în [status.md](status.md), review-ul în [review.md](review.md). Scris pe 26 decembrie, 15:39. Lista hotărârilor e întreagă, de aceea planul trece de o pagină: o hotărâre pleacă din ea numai dacă o retrage proprietarul.
+Starea și cifrele sunt în [status.md](status.md), review-ul în [review.md](review.md). Scris pe 26 decembrie, 16:50. Lista hotărârilor e întreagă, de aceea planul trece de o pagină: o hotărâre pleacă din ea numai dacă o retrage proprietarul.
 
 ## Unde suntem
 
-Pe pagină e **5.0.177**, din 26 decembrie, 15:29. Se construiesc exemplele pentru modelul următor, v39.
+Pe pagină e **5.0.177**, din 26 decembrie, 15:29. Se scriu ultimele date pentru modelul următor, v39.
+
+**Constatarea zilei: modelul de limbaj mic (toolLLM, adică FunctionGemma cu 270 de milioane de numere) înțelege cererile mai bine decât wireVSS**, deși a văzut o singură dată un sfert din exemple, iar wireVSS le-a văzut pe toate de trei ori. Au fost măsurate cu același program, aceleași unelte și fără reîncercări; cifrele sunt în [status.md](status.md). Am citit cazurile în care diferă:
+
+- **De ce câștigă:** știa engleza dinainte. „The last change has to be withdrawn” e pentru el o anulare, iar la „Turn off the lights in the kitchen” spune că nu poate. wireVSS știe un cuvânt numai dacă l-a întâlnit în exemplele noastre.
+- **Ce nu e egal:** el vede numele nodurilor de pe tablă și citește textul; wireVSS nu vede conținutul tablei și citește analiza sintactică.
+- **Unde pierde:** uneori scrie un nume stricat sau unul pe care programul nu îl oferă ca alegere, și cererea rămâne nefăcută, fără explicație.
+- **Cât costă:** 292 MB de descărcat, față de 5 MB, și între 1,5 și 5,3 secunde pe mesaj în browserul de pe calculator, față de 0,4. Pe telefon nu e măsurat.
 
 ## De ce s-au făcut lucrurile ciudate din review-ul de la 14:40
 
@@ -31,20 +38,21 @@ Criteriul e cel cerut de proprietar la 15:37: fiecare lucru se judecă după pri
 1. **Un număr de noduri fără nume.** Exemplul proprietarului, „add 7 new random nodes”, face două noduri, numite „7 new random nodes” și „random nodes”. La fel: „add a few nodes” face nodul „few”; „add three more nodes”, nodul „more nodes”; „add 3 red squares”, un nod „3 red squares”; „draw 6 circles” caută cercuri. Merge doar „create 5 nodes”.
    - *Cauza:* datele învață că după „add” vine un nume. Din cele aproximativ 111.000 de mesaje, 1.078 cer un număr de noduri și 872 dintre ele spun exact „N nodes”. Forme, culori, „a few” sau „random” aproape lipsesc.
    - *Principiul:* un număr cu un cuvânt pentru noduri sau forme spune câte și ce fel, nu cum se numesc.
-   - *Ce se face:* date noi, iar unealta citește numărul, forma și culoarea din grupul de cuvinte arătat de model.
-2. **Numele lăsate la alegerea programului**: „3 nodes named after fruits” face un nod „fruits”; „10 boxes with random names”, un nod „random names”. Să pună nume neutre și să spună asta.
+   - *Făcut, 16:35:* unealta citește numărul, forma, culoarea și mărimea din grupul de cuvinte arătat de model. Cu modelul de pe pagină, exemplul proprietarului face acum 7 noduri, iar „add 3 red squares”, 3 pătrate roșii. „3 payment nodes” face payment 1, payment 2 și payment 3. Intră pe pagină cu versiunea următoare.
+   - *În lucru:* runda 21 de date, pentru cererile la care modelul nici nu ajunge la unealtă („a couple of nodes”, „I need a dozen nodes”).
+2. **Numele lăsate la alegerea programului**: „3 nodes named after fruits” face un nod „fruits”; „10 boxes with random names”, un nod „random names”. Să pună nume neutre și să spună asta. *În runda 21.*
 3. **Alegerea la întâmplare**: „pick a random node and make it red” creează un nod „random”; „give every node a different colour” nu face și nu spune nimic; „connect the nodes randomly” face un rând.
-4. **Numărul spus prin altceva**: „double the number of nodes”, „add nodes until there are 10”, „2 nodes for each node”.
+4. **Numărul spus prin altceva**: „double the number of nodes”, „add nodes until there are 10”, „2 nodes for each node”. *Pentru 3 și 4, runda 21 învață deocamdată modelul să spună că nu poate; o unealtă pentru ele vine mai târziu.*
 5. **Vorbele care nu cer nimic** și schimbă desenul; **cererile despre ce nu e pe desen** („How many nodes are there?” pe un desen gol).
 6. **Seturile noastre nu seamănă destul cu cererile simple ale oamenilor**: niciunul din cele 1.109 cazuri nu cere un număr de noduri fără nume. Se face o listă de cereri de toate zilele, citite caz cu caz înaintea unei publicări.
 
 ## Ce urmează, în ordine
 
-1. **Datele lui v39:** rundele 18–20 (6.343 de mesaje), cererile despre lucruri absente (11.243), cele 7.240 de vorbe puse la loc și o rundă nouă pentru problemele 1–4.
-2. **Uneltele lui v39:** numărul, forma și culoarea la problema 1; o singură regulă la ștergeri; regulile citite una câte una.
+1. **Datele lui v39:** rundele 18–20 (6.343 de mesaje), cererile despre lucruri absente (11.243), cele 7.240 de vorbe puse la loc și runda 21, pentru problemele 1–4, care se scrie acum.
+2. **Uneltele lui v39:** numărul, forma și culoarea sunt gata. Rămân o singură regulă la ștergeri și citirea regulilor una câte una.
 3. **Antrenarea v39**, apoi citirea cazurilor, review și propunerea de publicare.
-4. **toolVSS rămâne reper.** Întrebarea dacă e prea mic are răspuns: mărit aproape de două ori, nu învață mai mult; cu un singur strat care se poate întoarce la orice cuvânt al cererii, învață. Îl ține pe loc felul în care citește: adună toată cererea într-o singură sumă.
-5. **toolLLM (FunctionGemma)**: se antrenează pe un sfert din date; dacă iese bun, intră în „Compare models”.
+4. **toolLLM:** o a doua antrenare, pe încă o jumătate din exemple, rulează din 16:41 până pe la 18:05. Apoi intră în „Compare models” la publicarea următoare. Se îndreaptă și cererile pierdute din cauza unui nume scris altfel.
+5. **Ipoteză nouă, din constatarea zilei: wireVSS să primească de la început sensul cuvintelor**, luat dintr-un model de limbaj, în loc să îl învețe doar din exemplele noastre. Cuvintele rare, care ajung azi toate la el sub același semn, ar avea fiecare locul lui. Rămâne mic și rapid. Se încearcă întâi pe 77.000 de exemple, cu și fără. **toolVSS rămâne reper**: îl ține pe loc felul în care citește, nu mărimea.
 6. **Ipoteză: numele sărite.** Să i se arate modelului ce nume au rămas neatinse înainte să se oprească; el hotărăște.
 7. **Mai târziu:** varianta rapidă pentru telefon, căutată ca wireVSS cu mai puține straturi; mulțimea de mulțimi și o singură sursă pentru mulțimi; cuvintele de gramatică scoase din unealta de desen (57 de liste, 677 de cuvinte); numele tăiate de cititor; cele aproximativ 4.000 de mesaje fără exemple; modele externe mai noi în setări; motorul vechi al paginii.
 
@@ -69,7 +77,7 @@ Criteriul e cel cerut de proprietar la 15:37: fiecare lucru se judecă după pri
 - **26 decembrie, 03:41.** Euristicile generale sunt bune cât nu ajung reguli scrise pentru un caz anume. Listele de cuvinte se refac ca pas de construire la fiecare antrenare nouă. → *În vigoare; lista se reface și pentru v39.*
 - **26 decembrie, 05:50.** O idee corectă în principiu nu se lasă pentru câteva puncte în plus sau în minus. Cauza se caută numărând ce lipsește din date, iar pentru ea se scriu date noi; scopul nu e un model cu puțin mai bun de la o rundă la alta. → *În vigoare.*
 - **26 decembrie, 11:26–11:36.** Un model mai bun la sute de cazuri nu se ține pe loc pentru două erori: se adună toate seturile și se citesc cazurile. Numărul de noduri din povești e subiectiv; important e ca modelul să nu inventeze și să nu strice. → *În vigoare.*
-- **26 decembrie, 11:33.** toolVSS și modelul de apeluri (FunctionGemma) se reantrenează pe datele mari de acum și se compară. → *toolVSS: făcut. FunctionGemma: se antrenează.*
+- **26 decembrie, 11:33.** toolVSS și modelul de apeluri (FunctionGemma) se reantrenează pe datele mari de acum și se compară. → *Făcut: toate trei sunt măsurate la fel. FunctionGemma continuă pe mai multe exemple.*
 - **26 decembrie, în jur de 13:00.** Toate modelele din pagină, și cel extern (apiLLM), au aceleași unelte; instrucțiunile celui extern se aduc la zi. → *Făcut, publicat în 5.0.177.*
 - **26 decembrie, 15:26.** Se publică 5.0.177. Ciudățeniile din review se explică pe rând, aici și direct. → *Făcut.*
 - **26 decembrie, 15:37.** O regulă sau o tăiere se judecă după cât e de corectă ca principiu; testele pot să nu fie realiste, deci criteriul e calitativ, nu numeric. Cererile de felul „add 7 new random nodes” intră pe lista de probleme. → *În vigoare.*
@@ -78,6 +86,7 @@ Criteriul e cel cerut de proprietar la 15:37: fiecare lucru se judecă după pri
 
 1. **5.0.177 pe pagină**: cereri simple, de felul celor din „Probleme”, în alte formulări decât ale mele.
 2. **Explicațiile de mai sus**: e vreuna greșită sau lipsește vreo ciudățenie?
+3. **toolLLM pe seturile ascunse ale review-ului**: iese mai bun și acolo? Fișierele sunt `runs/compare/gemma-v38q.*`, iar comanda e în `tools/simulation/compare3/serve.sh`.
 
 ## Scăpări cunoscute
 

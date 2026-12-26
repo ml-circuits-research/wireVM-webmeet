@@ -137,3 +137,12 @@ test('a word for an arrow between the nodes and two names of one stem: the names
   assert.deepEqual(ask('5 nodes',empty,['5','nodes'],'connect','N1','to','N3').series,['L1','L2','L3','L4','L5'])
   assert.deepEqual(ask('3 red nodes',empty,['3','red','nodes'],'N1','to','N3'),{name:'N1',series:['N1','N2','N3'],look:{colour:'red'}})
 })
+test('names come from the words right before the word for nodes; a number of them may stand after',()=>{
+  assert.deepEqual(ask('two vendor boxes',empty,['maybe','two','vendor','boxes']).series,['vendor 1','vendor 2'])
+  assert.deepEqual(ask('3 nodes',empty,['just','3','nodes']).series,['L1','L2','L3'])
+  const pink=ask('2 bright pink squares',empty,['2','bright','red','squares']);assert.equal(pink.series,undefined)
+  assert.deepEqual(ask('squares',empty,['2','bright','red','squares']).series,['L1','L2'])
+  assert.deepEqual(ask('sensor nodes',empty,['sensor','nodes'],'4','of','them').series,['sensor 1','sensor 2','sensor 3','sensor 4'])
+  assert.equal(ask('nodes',empty,['nodes'],'until','there','are','10').series,undefined)
+  assert.equal(ask('CIRCLES',empty,['TWO','CIRCLES']).series.length,2)
+})

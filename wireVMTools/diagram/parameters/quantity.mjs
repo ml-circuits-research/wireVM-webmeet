@@ -28,18 +28,27 @@ export function quantityOf(c,context,hint){
     else if(line[at-1]?.key==='of'&&amount(line[at-2]))before=group(line[at-2])
     const head=parts.at(-1),all=[...before??[],...parts]
     if(!head.roles.includes('head')||all.some(p=>p.literal&&p.literal!=='compound')||span.some(p=>p.key!=='of'&&!all.includes(p)))continue
-    // "Seven Circles", written so inside a sentence, is a name.
-    if(head.value!==head.key&&head.index)continue
+    // "Seven Circles", written so inside a sentence, is a name; "SEVEN CIRCLES PLEASE" is not.
+    if(head.value!==head.key&&head.value!==head.value.toUpperCase()&&head.index)continue
     const node=book.nodeNoun.includes(head.key)||head.key==='ones',kind=node?undefined:classify(c,{kind:'node'},head.key)
     if(!node&&kind?.property!=='shape')continue
     const stated=all.filter(p=>p!==head&&countOf(p.key)!==undefined),several=head.key.endsWith('s')
+    // "Sensor nodes, 4 of them": the number stands after the group and points back at it.
+    if(!stated.length&&several){
+      const after=line.filter((p,k)=>k>line.indexOf(head)&&p.sentence===head.sentence&&countOf(p.key)!==undefined&&
+        line[k+1]?.key==='of'&&classesOf(line[k+2]?.key).some(x=>x==='pronoun'||x==='demonstrative'))
+      if(after.length===1){stated.push(after[0]);all.push(after[0])}
+    }
     // A shape alone, "add a circle", keeps the words that the visitor gave it; "add a node" has none to keep.
     if(!stated.length&&(several||!node))continue
-    const look=kind?{shape:kind.value}:{},own=[]
-    for(const p of parts)if(p!==head&&!stated.includes(p)){
-      const said=classify(c,{kind:'node'},p.key)
+    // What the nodes are stands right before the word for them. A word further off, "just 3 nodes", "maybe two red
+    // boxes", "bright pink ones", says nothing of their names.
+    const look=kind?{shape:kind.value}:{},own=[];let beside=true
+    for(const p of parts.slice(0,-1).reverse()){
+      const said=stated.includes(p)?undefined:classify(c,{kind:'node'},p.key)
       if(said)look[said.property]??=said.value
-      else if(!classesOf(p.key).length&&!book.anyNode.includes(p.key))own.push(p.value)
+      if(said||stated.includes(p)||classesOf(p.key).length||book.anyNode.includes(p.key))beside=false
+      else if(beside)own.unshift(p.value)
     }
     const count=stated.length?countOf(stated[0].key):1
     if(count===1&&own.length)continue
