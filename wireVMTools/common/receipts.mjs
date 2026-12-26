@@ -36,6 +36,8 @@ export function describeReceipt(r){
     const {source,label}=r.resolution.disclosure
     return 'I took “'+source+'” to mean '+label+'.'
   }
+  // Undo or redo with nothing to go back to, in words for a visitor. The policy reads the tool's own short reason.
+  if(r.issue==='Empty history')return 'There is nothing to '+name(r.type)+'.'
   if(r.issue)return 'Could not '+name(r.type)+' ('+r.position+'). '+r.issue
   if(r.stated)return ''
   if(r.status==='missing')return 'I found nothing on the drawing that fits that.'
@@ -49,7 +51,7 @@ export function describeReceipt(r){
 // statement was answered "Could not node (1). Auto-draw is off, …" and then "Could not node (2). Stopped at
 // request 2. It repeats the rejected request 1." (owner, 25 December: the replies read badly).
 export function failedLines(receipts){
-  const said=new Set(),own=receipts.some(r=>r.resolution?.decision==='refuse')
+  const said=new Set(),own=receipts.some(r=>r.issue&&r.status!=='skipped')
   return receipts.map(r=>{
     if(r.resolution?.decision==='refuse'){
       if(said.has(r.issue))return ''

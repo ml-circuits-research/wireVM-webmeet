@@ -1,6 +1,7 @@
 // Exercise the host with explicit decisions. No model receives prediction credit.
 import {test,after} from 'node:test'
 import assert from 'node:assert/strict'
+import {failedLines} from '../../wireVMTools/common/receipts.mjs'
 import {openModel} from '../../models/common/release.mjs'
 import {policy} from '../../tools/simulation/arms.mjs'
 import {request} from '../../wireVMTools/common/inference.mjs'
@@ -42,8 +43,16 @@ test('two rejections and no success report the interrupted position without chan
   assert.equal(r.session,s)
   assert.equal(r.decisions,2)
   assert.equal(r.repeatedRejection,2)
-  assert.match(r.error,/Stopped at request 2/)
-  assert.match(r.response,/Stopped at request 2/)
+  assert.match(r.interrupted,/Stopped at request 2/)
+  // The visitor reads the refusal once; the call that repeated it adds nothing to it.
+  assert.match(r.response,/^Could not arrow \(1\)/)
+  assert.doesNotMatch(r.response,/Stopped at request 2/)
+})
+
+test('undo with nothing to go back to is said in words for a visitor',()=>{
+  const row=(position,status,issue)=>({position,type:'tool.draw-undo',status,issue})
+  assert.deepEqual(failedLines([row(1,'failed','Empty history'),row(2,'skipped','Stopped at request 2. It repeats the rejected request 1.')]),['There is nothing to undo.'])
+  assert.deepEqual(failedLines([{...row(1,'failed','Empty history'),type:'tool.draw-redo'}]),['There is nothing to redo.'])
 })
 
 test('different arguments, a real STOP, or an intervening success do not trigger interruption',async()=>{
