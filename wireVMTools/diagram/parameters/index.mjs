@@ -6,7 +6,7 @@ import {completeLabel} from './label.mjs'
 import {wholeName} from './whole-name.mjs'
 import {nameParameters} from './name.mjs'
 import {propertyParameters} from './property.mjs'
-import {sizeParameters} from './size.mjs'
+import {sizeParameters,stretchParameters} from './size.mjs'
 import {statedDeletion} from './delete.mjs'
 import {layoutParameters} from './layout.mjs'
 import {seriesParameters} from './series.mjs'
@@ -234,6 +234,12 @@ function resolved(c,scene,op,a,context){
       context.notes.push(result)
       return {...a,...result.resolved}
     }
+  }
+  if(rules.size&&op==='stretch'){
+    const record=stretchParameters(c,scene,a,context)
+    if(!record)return a
+    context.notes.push(record)
+    return {...a,...record.resolved}
   }
   if(step||(rules.size||context.selected)&&(op==='scale'||op==='dimensions'||op==='set'&&a.property==='size')){
     const record=sizeParameters(c,scene,op,a,context)

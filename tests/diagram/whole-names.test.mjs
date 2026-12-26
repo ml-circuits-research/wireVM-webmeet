@@ -25,6 +25,13 @@ test('a name is completed from its other mentions and its nominal',()=>{
   assert.equal(name(read(['box','Orchard']),'box Orchard'),'Orchard')
   assert.equal(name(read(['Print','Shop']),'Print Shop'),'Print Shop')
 })
+test('the word for the nodes before the first name of a list is no part of it',()=>{
+  // One word of the reading: "Make nodes Alder, Birch, Cedar and Damson."
+  assert.equal(name(read('Make',['nodes Alder'],['Birch'],['Cedar']),'nodes Alder'),'Alder')
+  assert.equal(name(read('Make',['node Alder'],['Birch']),'node Alder'),'Alder')
+  assert.equal(name(read('Make',['Nodes Alder']),'Nodes Alder'),'Nodes Alder')
+  assert.equal(name(read('Make',['night Alder']),'night Alder'),'night Alder')
+})
 test('a name does not take in the label of another node or the word for a node',()=>{
   // The reader gives one nominal to the old label and the new name of a rename.
   const scene=initial([['White Shell','red'],['Quay','red']])

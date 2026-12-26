@@ -13,7 +13,22 @@ const spoken=p=>p&&!p.symbol&&!p.roles.some(r=>['verb','auxiliary','marker','dis
 const linking=new Set([book.endDependency,book.endSubject,book.directSubject].flatMap(t=>Object.keys(t??{})))
 const edge=p=>spoken(p)&&!outer.has(p.key)&&!(linking.has(p.key)&&p.value===p.key)
 
+// The plural of what the drawing itself calls a node, a colour, a shape or a size: "boxes", "diamonds".
+const kindPlural=(c,key)=>key.endsWith('s')&&(book.nodeWord.includes(key)||Object.hasOwn((c.lookupBook??lookup).kind,key)||
+  (k=>Object.hasOwn(c.ink,k)||Object.hasOwn(c.book.shape,k)||Object.hasOwn(c.book.scale,k))(key.slice(0,-1)))
+
+// The reader gives the word for the nodes and the first name of a longer list as one word: "Make nodes Alder,
+// Birch, Cedar and Damson." read "nodes Alder". A lower-case word for a node before a capitalised name is no part
+// of it, unless the message writes both inside quotes.
 export function wholeName(c,scene,a,context){
+  const hint=a.name??a.value,r=resolvedName(c,scene,a,context),[first,...rest]=(r?.resolved?.name??'').trim().split(' ')
+  if(!rest.length||first!==folded(first)||rest[0]===folded(rest[0])||!(book.nodeWord.includes(first)||kindPlural(c,first)))return r
+  if(context.parts.some(p=>p.literal&&p.literal!=='compound'&&p.key.includes(folded(r.resolved.name))))return r
+  return note('name',a,targetScope(context,scene,a.target,[hint]),'rule',{name:rest.join(' ')},
+    context.parts.filter(p=>p.key===folded(r.resolved.name)),'without the word for the nodes before the name')
+}
+
+function resolvedName(c,scene,a,context){
   const hint=a.name??a.value
   if(!hint)return
   const scope=targetScope(context,scene,a.target,[hint])
@@ -39,8 +54,7 @@ export function wholeName(c,scene,a,context){
   // The same holds for the new name of a rename, and there a word for a change of size is none either:
   // "turn Exit into the next smaller size" asks for a size, not for a name.
   if(a.name!==undefined&&spans.length){
-    const kinds=p=>p.key.endsWith('s')&&(book.nodeWord.includes(p.key)||Object.hasOwn((c.lookupBook??lookup).kind,p.key)||
-      (k=>Object.hasOwn(c.ink,k)||Object.hasOwn(c.book.shape,k)||Object.hasOwn(c.book.scale,k))(p.key.slice(0,-1)))
+    const kinds=p=>kindPlural(c,p.key)
     const small=p=>outer.has(p.key)||book.negative.includes(p.key)||kinds(p)||
       !!a.target&&(Object.hasOwn(book.steps,p.key)||book.measure.includes(p.key))
     // The reader takes a lower-case name in a list for an imperative verb: "cart, then checkout". A verb with a

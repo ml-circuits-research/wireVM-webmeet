@@ -2,7 +2,9 @@
 // measurements use the same validators and geometry as the original calls.
 import book from './book.mjs'
 import lookup from '../lookup-book.mjs'
-import {field,folded,note,question,targetScope} from './scope.mjs'
+import {dimensions} from '../scene.mjs'
+import {numberOf} from '../../common/words/index.mjs'
+import {field,folded,note,question,requestScope,targetScope} from './scope.mjs'
 
 const numeric=p=>{
   const key=p.key
@@ -126,4 +128,20 @@ export function sizeParameters(c,scene,op,a,context){
   if(hint&&!same&&!comparative&&!relative&&!(along>0))refuse('conflicting measurements')
   return note('size',a,scope,same?'both':'rule',value,chosen.parts,
     same?'confirmed measurement':comparative?'relative to current size':along>0?'the named size, in the direction of the hint':'measurement from the segment')
+}
+
+// "Make Office wider." says no number, and the operation needs one: the policy can then only point at a word. The
+// side changes by a quarter, as "wider" does in the rule of sizes above. A number written as a word counts where a
+// unit follows it, "forty pixels"; "one" and "two" alone point at nodes. A request with digits keeps the hint.
+export function stretchParameters(c,scene,a,context){
+  const said=context.completeReading?requestScope(context.completeReading).parts:context.parts
+  if(numeric({key:folded(a.distance)})!==undefined||said.some(p=>numeric(p)!==undefined))return
+  const node=scene.objects.find(o=>o.id===a.target&&o.kind==='node'),change=folded(a.change).split('.')[0]
+  const axis=field(book.increment,change)??field(book.decrement,change)
+  if(!node||!axis)return
+  const count=p=>(n=>n?.kind==='cardinal'?n.value:0)(numberOf(p.key))
+  const spelled=said.find((p,i)=>count(p)>0&&field(book.unit,said[i+1]?.key)==='px')
+  const distance=String(spelled?count(spelled):Math.round(dimensions(c,node)[axis==='width'?0:1]/4))
+  return note('size',a,targetScope(context,scene,a.target,[]),'rule',{distance},spelled?[spelled]:[],
+    spelled?'the number written before the unit':'no number in the request: a quarter of the side')
 }
