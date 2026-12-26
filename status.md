@@ -1,10 +1,12 @@
-# Status · 26 December 2026, 11:27
+# Status · 26 December 2026, 11:42
 
 Rewritten each time. Next steps, the owner's decisions and questions for the review: [PLAN.md](PLAN.md). The other session's answer: [review.md](review.md).
 
-**On the page: wireVSS 4.0.175**, since 26 December, 06:57 (nlu-demo `e4b23ad6`, tag `webmeet-4.0.175`, archive `d9aa192020ea7dd3…`, **version 18** of execution, tools of `bf980a5`, reader package `fff88f4e…` of soplang-nlu `86808dec`). The mean of the three passes of `runs/v36`.
+**On the page: wireVSS 4.1.176**, since 26 December, 11:43 (nlu-demo tag `webmeet-4.1.176`, build `33be00b17bdc16bd`, archive `79d008e7f030040f…`, which is `v37` and `models/review/candidate.zip`, **version 18** of execution, tools of `9594750`, reader package `fff88f4e…` of soplang-nlu `86808dec`). By the owner's word of 11:30. With it: new Settings, and "Compare models" for every model.
 
-**`models/review/candidate.zip`** is still `v37` (archive `79d008e7f030040f…`, version 18, 844,934 rows). **It is proposed for the page as 4.0.176, with the repaired tools; the owner's word is awaited.** The review of 10:10, on its hidden sets: changes done 167 of 204 steps for 164, unasked changes 19 for 27, but 7 nodes lost for 5, asked deletions 44 of 58 for 47, and two unasked renames. The two nodes were first taken as a reason to hold it; that was wrong, since every larger set says the opposite:
+**A fault of the page that no measure showed**, repaired in it (`9594750`): the scores that the profile tool adds on its own were shown to the policy from the next message on. No fit had seen them, and the measures outside the browser run without those terms. In a long story "Arrange everything as a sunflower." became one more score. The ten stories now give the same calls in the page and outside it, 110 of 110 messages; in 4.0.175 27 differed, 19 of them in what was drawn.
+
+The review of 10:10, on its hidden sets, with the tools of 09:53: changes done 167 of 204 steps for 164, unasked changes 19 for 27, but 7 nodes lost for 5, asked deletions 44 of 58 for 47, and two unasked renames. The two nodes were first taken as a reason to hold it; every larger set says the opposite:
 
 | messages where a node that should be there is not | cases | 4.0.175 | `v37` |
 | --- | ---: | ---: | ---: |
@@ -19,7 +21,7 @@ The 18 of set 4 were read: in 8 the model deleted something it should not have, 
 
 ## Measured, in percent
 
-| | cases | 3.0.174 | **4.0.175** (`v36`, on the page) | `v37` (candidate) |
+| | cases | 3.0.174 | **4.0.175** (`v36`) | 4.1.176 (`v37`, on the page) |
 | --- | ---: | ---: | ---: | ---: |
 | **1. Development sets**, steps asked: done | ~4,360 steps | 80 | **84.1** | 84.2 |
 | steps ignored | | 9 | **6.5** | 6.4 |
@@ -41,8 +43,6 @@ The 18 of set 4 were read: in 8 the model deleted something it should not have, 
 - Set 1: `cases/starts162` and `edits`, development material, read many times. The three passes of `v36` gave 696, 708 and an unmeasured third; their mean 722 whole drawings of 1,049; 3.0.174 has 649.
 - Sets 2 and 3: `cases/context/othertools`, written by Opus on 26 December. The candidates were compared on them. Set 3 has 40 cases: 38 and 48 are 15 and 19 of them.
 - Set 4: a twelfth of the written conversations, never trained on. The same writers wrote the training data, so it is easier than real use. Its failures were read.
-- 3.0.174 and `v35` were measured before the three lookup repairs of 06:20, `v36` after them. The repairs are worth 5 or 6 messages of set 4 and took none away.
-- **The page built with it, in local Chromium** (build `04624206fc4020df`): the ten replay stories reach 143 nodes and 147 arrows, a profile in 9 of 10, nothing deleted; the longest reply 1.2 s; three conversations over all the operations, dragging by touch and mouse, questions, "all nodes except": no page error. Known: with auto-draw off and an empty board "Arrange everything as a ring." adds nodes.
 
 ## Why messages fail, by counting
 
@@ -66,21 +66,16 @@ Names passed over: 117 of 327 wrong drawings lack a node, 161 names. 29 were not
 
 | | run | start | data | passes |
 | --- | --- | --- | --- | --- |
-| B | `v31` | `v29` pass 3 | `old7`, `v23`, `v24`, `v30`: 638,646 rows | mean of 3 |
-| C | `v34` | `v33`, mean of 3 | the same and round 14 (705,298 rows), then 16,864 conversations built again under version 16 (`v34/data`, 195,101 rows) | 1 of 3 |
-| fallback | `v35` | `v34` pass 2 | the same rows, all but `old7` packed again under version 17 | mean of 3 |
-| **page** | `v36` | mean of `v35` | 785,788 rows: the same and round 15, packed under version 18, names decided by the reading | mean of 3, 05:09 to 06:36 |
-| slot | `v37` | mean of `v36` | 844,934 rows: the same, round 16 and the conversations repaired by then | mean of 3, 07:09 to 08:43 |
+| 4.0.175 | `v36` | mean of `v35` | 785,788 rows: the same and round 15, packed under version 18, names decided by the reading | mean of 3, 05:09 to 06:36 |
+| **page** | `v37` | mean of `v36` | 844,934 rows: the same, round 16 and the conversations repaired by then | mean of 3, 07:09 to 08:43 |
 
 All: job `starts162-whole-list`, step 0.00006, seed 731, `without=n:9c`. Set aside: `v32`, the fast variant (17 nodes lost for 13), and weights between B and C (the drawings stay, the new operations are lost).
 
-**What the new list of words costs.** On the first pass, where a name holds a word that the list shows for the first time ("search index", "claims desk"), whole drawings fell from 66 to 60 of 100; where no name holds a shown word they rose from 66 to 73. `v36` hides such words inside names. 280 rows of `v34/data` were left out of it: today's tools do not carry them out as recorded.
-
-## Repaired after the publication, on main, NOT on the page (`73b542b`)
+## Repaired since 4.0.175, on the page (`73b542b`)
 
 | | what went wrong |
 | --- | --- |
-| 1 | **"Delete all the lines." deleted all the nodes**: the lookup read "delete all" and not the phrase. The page has this fault; it asks the visitor first |
+| 1 | **"Delete all the lines." deleted all the nodes**: the lookup read "delete all" and not the phrase |
 | 2 | "Colour Kiln red and everything else blue." did nothing where Kiln was red; "everything else", "all the others" were not what is left |
 | 3 | "All … except X", then another change for X: X was changed with the others. Hidden set of the review: 38 to 46 of 50 |
 | 4 | A second arrow told by the same words was never found; arrows told by their ends, by signs, or before a verb |
@@ -89,11 +84,10 @@ All: job `starts162-whole-list`, step 0.00006, seed 731, `without=n:9c`. Set asi
 
 These faults also kept written messages out of the training data, because the builder drops a message whose drawing is not the declared one: **10% of the messages written before round 17 never reached a fit**. Of 12,749 messages of the conversations concerned, 3,002 had rows; now 7,815.
 
-Measured with `v37` and the final tools, version 18, all sets: whole drawings 729 of 1,049, changes 276 of 300, negations 63 of 89, nodes lost 7, set 2 235 of 325 with 11 that destroy a node, set 3 22 of 40, set 4 1,651 of 1,918 with 18 that destroy a node. The same as before the repairs of arrows and names, two messages of set 4 better. One loss is known (review): with the archive of the page a new name of four words keeps two, so these tools go with the next model. 372 tests pass, the audit too.
+Measured with `v37` and the final tools, version 18, all sets: whole drawings 729 of 1,049, changes 276 of 300, negations 63 of 89, nodes lost 7, set 2 235 of 325 with 11 that destroy a node, set 3 22 of 40, set 4 1,651 of 1,918 with 18 that destroy a node. The same as before the repairs of arrows and names, two messages of set 4 better. 372 tests pass, the audit too.
 
 ## Known wrong
 
-- **Fault 1 above, on the page**, behind the question to the visitor.
 - "Chain Harbour, Mill and Archive." deleted the three nodes; "Take Bird hide and make it a hexagon." deletes the node. Round 17 teaches both, from `v38` on.
 - "Connect Harbour to all the others." draws 3 of 7 arrows. Version 19 lets one call draw them all.
 - About 4,000 written messages still have no rows: a follow-up without an object ("Red as well."), a node told by its relations ("the one everything goes into"), corrections ("no, I mean from X"), "the other arrow". Deletions said softly stay out on purpose.
@@ -103,4 +97,4 @@ Measured with `v37` and the final tools, version 18, all sets: whole drawings 72
 
 ## Data and tools
 
-Batch `starts162`: about 65,300 conversations, 104,500 messages. Round 17, written this morning from the counts of failures: 4,546 conversations, 5,767 messages. Settings and "Compare models" are done again on branch `settings-compare` of nlu-demo (`ac7fb771`), not published. toolVSS and FunctionGemma are being prepared for a comparison on the same data, branch `compare-models`; their fits run after `v38`.
+Batch `starts162`: about 65,300 conversations, 104,500 messages. Round 17, written this morning from the counts of failures: 4,546 conversations, 5,767 messages. toolVSS is being fitted on the 844,934 rows of `v37` since 11:36 (three passes, about 56 minutes); FunctionGemma follows after `v38` (one pass over its rows, about 4 hours by a one-minute trial). Branch `compare-models`, `tools/simulation/compare3`.

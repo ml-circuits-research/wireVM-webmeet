@@ -1,6 +1,6 @@
 # Plan: desenarea în WebMeet
 
-Starea e în [status.md](status.md). Review-ul din [review.md](review.md) vine o dată la trei ore sau când îl cere proprietarul. Planul și starea se rescriu cel puțin o dată pe oră cât se lucrează. Scris pe 26 decembrie, 11:27.
+Starea e în [status.md](status.md). Review-ul din [review.md](review.md) vine o dată la trei ore sau când îl cere proprietarul. Planul și starea se rescriu cel puțin o dată pe oră cât se lucrează. Scris pe 26 decembrie, 11:42.
 
 ## Hotărârile proprietarului
 
@@ -47,20 +47,19 @@ Pe pagină e **4.0.175**, publicată la 06:57. Modelul următor, v37, e antrenat
 
 ## Ce urmează, în ordine
 
-1. **v37 cu uneltele reparate se propune pentru pagină, ca 4.0.176**, împreună cu pagina de setări și „Compare models”. Se așteaptă acordul proprietarului. Hotărârea de la 10:50, de a nu-l propune, era greșită: se sprijinea pe 7 noduri pierdute față de 5 într-un set de 587 de mesaje. Pe celelalte 3.292 de mesaje v37 pierde noduri în 36, iar modelul de pe pagină în 50.
+1. **Publicat: 4.1.176** (v37 cu uneltele reparate, setările noi, „Compare models” pentru toate modelele), cu acordul proprietarului de la 11:30. La verificarea în browser s-a găsit o greșeală veche a paginii: notele de profil adăugate de unealtă ajungeau la model și, într-o poveste lungă, „Arrange everything as a sunflower.” era luat drept răspuns pentru profil. E reparată.
 2. **Datele modelului următor (v38), în construire de la 10:48.** Toate conversațiile, cele vechi și cele noi, trec prin aceleași unelte, câte cinci variante de nume. Până acum exemplele veneau din construiri diferite și se contraziceau: aceeași cerere avea uneori două răspunsuri.
 3. **Ce primește modelul nou în plus** (versiunea 19 de execuție): un singur apel pentru mai multe săgeți sau pentru o mulțime găsită deja („both”, „them”); numele rupte de cititor, oferite și întregi (cam 2% din mesaje: „Tenor sax 35” ajungea „sax 35”); textele de scris pe săgeți care nu sunt nume („at least once”).
 4. **Antrenare**: probă scurtă, trei treceri pornind de la v37, medie, măsurare pe toate seturile, review. Întâi fără `old7` (199.000 de exemple vechi, în alt format); apoi, separat, cu ele, ca să se vadă dacă ajută. Dacă e mai bun: versiunea 5.0.
 5. **Ce nu se poate construi nici acum** (circa 4.000 de mesaje): descrieri pe care căutarea nu le citește („cel mai nou”, „cutia cu trei săgeți”, „ce alimentează X”), schițe de poveste care nu desenează nimic, ștergeri spuse fără un cuvânt de ștergere (rămân afară dinadins). De reparat doar ce e frecvent, cu reguli generale.
 6. **Ipoteză: numele sărite.** Jumătate din numele lipsă din desenele greșite (81 din 161) i-au fost oferite modelului și nu le-a folosit. De încercat să i se arate ce nume au rămas neatinse înainte să se oprească; el hotărăște.
-7. **Comparație cerută de proprietar:** toolVSS și FunctionGemma (modelul de tool calling scos din setări), antrenate pe aceleași date ca wireVSS și măsurate la fel; cât durează și ce reușește fiecare. Se pregătește; antrenările lor pornesc după v38.
-   **Pagina de setări și „Compare models”** sunt refăcute pe ramura `settings-compare` din nlu-demo și intră la publicarea următoare.
+7. **Comparație cerută de proprietar.** toolVSS se antrenează de la 11:36 pe exact exemplele lui v37 (aprox. 56 de minute), ca să fie comparabil cu ce e pe pagină. FunctionGemma pornește după v38, o trecere, aprox. 4 ore. În pagină, toolVSS nou intră la publicarea următoare; FunctionGemma are nevoie și de codul care îl pornește în browser, iar fișierul lui are 292 MB.
    **Din review:** redenumiri necerute; săgeți între două noduri spuse prin poziție („al doilea din dreapta”); culoarea cu majusculă, care pe 40 de propoziții ale mele a mers.
 8. **Mai târziu:** numele tăiate în două de cititor; varianta rapidă pentru telefon, pe datele noi; tăietorul de mesaje; rândurile vechi din `old7`; o singură sursă pentru mulțimi; cuvintele de gramatică scoase din unealta de desen.
 
 ## Ce vreau verificat la review
 
-1. **Modelul v38**, când ajunge în `models/review/candidate.zip` (estimat 14:30): seturile ascunse față de 4.0.175.
+1. **Modelul v38**, când ajunge în `models/review/candidate.zip` (estimat 14:30): seturile ascunse față de 4.1.176.
 2. **Cele 7 cazuri cu noduri pierdute ale lui v37**: ce fel de greșeală e fiecare, fără a cita textul? Un nod străin șters, un mesaj ambiguu, o corectare în vorbire („șterge A, ba nu, B”)?
 3. **Excepțiile**: „toate în afară de X”, urmate de altă schimbare pentru X. Mai e vreo formulare în care X primește schimbarea celorlalte?
 4. **Schimbările pe un desen**: ce au în comun cei 32 de pași ignorați?
