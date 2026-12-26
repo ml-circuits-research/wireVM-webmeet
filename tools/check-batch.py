@@ -16,22 +16,34 @@ for folder in (batch, cases):
         m.write_text(json.dumps({**old, 'files': now}, indent=1)+'\n')
     elif json.loads(m.read_text())['files'] != now: bad.append(f'{folder} differs from its manifest')
 clean = lambda s: re.sub(r'\s+', ' ', s).strip().lower()
+# Rows of the batch that no fit reads, each with its reason.
+out = {json.loads(l)['id'].split('-', 1)[1] for l in (batch/'left-out.jsonl').open()} if (batch/'left-out.jsonl').exists() else set()
 taught = {clean(r['say']) for p in (batch/'episodes').glob('*.gz') for r in lines(p)}
 wording = set()
 for p in (batch/'authored').glob('*.jsonl'):
     for r in lines(p):
+        if r['id'] in out: continue
         turns = [''.join(s['text'] for s in t) for t in r['turns']] if 'turns' in r else [r['text']]
         wording |= {clean(re.sub(r'\{[A-H]\}', '_', t)) for t in turns}
 for p in sorted(cases.glob('*.jsonl')):
-    # A case is one message, or several in order.
-    said = lambda r: r['turns'] if 'turns' in r else [r['text']]
-    rows = lines(p); same = [r['id'] for r in rows if any(clean(t) in taught for t in said(r))]; near = 0
+    rows = lines(p); same = []; near = 0
     for r in rows:
+        turns = r['turns'] if 'turns' in r else [r['text']]
+        if turns and isinstance(turns[0], list):
+            # A case written like a training conversation: segments, and letters for the names. It has no names to
+            # execute, so a message with six words of its own that is also written in the batch is the same. Shorter ones,
+            # such as "remove the arrow from _ to _", are what anybody says, and are counted as a taught wording.
+            said = [clean(re.sub(r'\{[A-H]\}', '_', ''.join(s['text'] for s in t))) for t in turns]
+            if any(t in wording and len(re.findall(r"[a-z][a-z'-]*", t)) >= 6 for t in said): same.append(r['id'])
+            near += any(t in wording for t in said)
+            continue
+        # A case is one message, or several in order, and the drawing that must come out.
+        if any(clean(t) in taught for t in turns): same.append(r['id'])
         blank = []
-        for t in said(r):
+        for t in turns:
             for n in sorted({*r['nodes'], *r['board']['nodes']}, key=len, reverse=True): t = re.sub(re.escape(n), '_', t, flags=re.I)
             blank.append(clean(t))
         near += any(t in wording for t in blank)
-    print(f'{p.name}: {len(rows)} requests, {len(same)} executed in training word for word, {near} with a taught wording')
+    print(f'{p.name}: {len(rows)} requests, {len(same)} taught word for word, {near} with a taught wording')
     if same: bad.append(f'{p.name}: {len(same)} requests are training requests')
 print('\n'.join(bad) or 'ok'); sys.exit(bool(bad))
