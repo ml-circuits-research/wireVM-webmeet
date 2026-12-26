@@ -33,7 +33,7 @@ versions = {int((folder/'execution.txt').read_text()) for folder in folders}
 # the policy is not shown; version 10 is version 9 with other words in an acknowledgement, after which the policy
 # stops as before. The check below holds them to that. Version 17 shows the policy more words: folders are packed
 # again for it (repack.sh), and the oldest rows, packed for 7, still show one code for such a word.
-assert packs and (len(versions) == 1 or versions <= {7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19}) and not list(out.parent.glob(out.name+'-pass*'))
+assert packs and (len(versions) == 1 or versions <= {7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20}) and not list(out.parent.glob(out.name+'-pass*'))
 execution = max(versions)
 # From version 18 the words the policy is shown are made with the rows (shown-words.mjs): one list for every folder of
 # that version, the one that the data and the books of the tools give today, and it goes into the archive. SHOWN=kept fits
