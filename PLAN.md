@@ -1,6 +1,6 @@
 # Plan: desenarea în WebMeet
 
-Starea e în [status.md](status.md). Review-ul din [review.md](review.md) vine o dată la trei ore sau când îl cere proprietarul. Planul și starea se rescriu cel puțin o dată pe oră cât se lucrează. Scris pe 26 decembrie, 03:26.
+Starea e în [status.md](status.md). Review-ul din [review.md](review.md) vine o dată la trei ore sau când îl cere proprietarul. Planul și starea se rescriu cel puțin o dată pe oră cât se lucrează. Scris pe 26 decembrie, 03:32.
 
 ## Hotărârile proprietarului
 
@@ -21,39 +21,44 @@ Starea e în [status.md](status.md). Review-ul din [review.md](review.md) vine o
 - **23:29.** Se publică o singură dată, la sfârșitul rundei de antrenare din noaptea asta, dacă modelul e mai bun. Până la 8 dimineața proprietarul nu verifică nimic; atunci se discută rezultatele.
 - **23:45.** Erorile și încetinelile din soplang-nlu le pot repara fără să întreb; testez, nu stric nimic și spun după aceea.
 
+- **03:28.** Pune starea și planul la zi, pentru un review. Cifrele spuse clar, în procente pe pași.
+
 ## Unde suntem
 
-Pe pagină: **wireVSS 3.0.174** (25 decembrie, 15:33). Modelul antrenat pe toate datele de ieri e mai bun la ce măsuram: 672 de desene întregi din 1.049, față de 649, și tot atâtea ștergeri greșite (10).
+Pe pagină e tot **3.0.174**; în noaptea asta nu s-a publicat nimic. Trei greșeli găsite, toate în date și în pregătirea lor, nu în rețea:
 
-**Golul găsit la 00:43.** Modelul are unelte pentru anulare, refacere, golire, întoarcerea unei săgeți, alt capăt pentru o săgeată, schimbarea locurilor, așezarea lângă alt nod, copiere, mărimi în cifre, grupuri și ajutor, dar în cele 47.338 de conversații scrise nu era niciuna dintre ele. Nici seturile de măsură nu le aveau, așa că tabelele nu arătau nimic. Pe un set nou, scris de Opus și necitit de mine:
+1. **Operații lipsă din date** (00:43). Anularea, refacerea, golirea, întoarcerea unei săgeți, copierea, grupurile și ajutorul nu apăreau în nicio conversație de antrenare. Am adăugat 5.672 de conversații.
+2. **Noduri ghicite** (01:20). Modelul nu vede desenul, îl văd uneltele. La „colorează ultimele două”, datele îl învățau totuși să arate spre un nod. Am refăcut 16.864 de conversații: acum trimite descrierea la unealta de căutare.
+3. **Cuvinte ascunse** (03:06). Modelul primește doar cuvintele dintr-o listă, făcută pe 23 decembrie. „undo”, „redo”, „reverse”, „clear”, „erase” lipseau din ea, așa că „Undo.” și „Redo.” arătau la fel. Am refăcut lista din toate cererile de azi.
 
-| 325 de mesaje cu aceste operații | 3.0.174 | modelul de ieri noapte |
-| --- | ---: | ---: |
-| făcute exact cum se cere | 15 | 14 |
-| au distrus un nod | 40 | 39 |
+| procente | pe pagină | seara de 25 | + operații lipsă | + descrieri corectate |
+| --- | ---: | ---: | ---: | ---: |
+| cereri de desen obișnuite: pași făcuți | 80 | 81 | 80 | 80 |
+| pași ignorați | 9 | 9 | 9 | 10 |
+| pași greșiți | 11 | 10 | 11 | 10 |
+| operațiile lipsă: mesaj făcut exact | 5 | 4 | 59 | **62** |
+| cereri imposibile: spune că nu poate | 0 | 0 | 43 | **43** |
+| mesaje scrise, ținute deoparte: exact | 68 | 79 | 78 | **81** |
 
-Greșeala e a mea: runda de 50.000 de mesaje trebuia să acopere toate acțiunile de desen, iar eu am pornit de la felurile de cereri din rundele vechi, fără să le compar cu lista de unelte.
-
-**A doua greșeală, găsită la 01:20.** Modelul nu vede desenul, îl văd doar uneltele. Totuși, la „colorează-l pe cel verde” sau „șterge ultimele două”, datele îl învățau să arate direct spre un nod, adică să ghicească. Sunt 16.864 de conversații din 51.633, unele cu ștergeri. Acum modelul e învățat să trimită descrierea la unealta de căutare, care o rezolvă pe desen.
-
-**A treia, găsită la 03:06.** Modelul nu primește toate cuvintele, ci doar pe cele dintr-o listă; restul ajung la el drept „cuvânt necunoscut” sau „un nume”. Lista era din 23 decembrie. Lipseau „undo”, „redo”, „reverse”, „clear”, „erase”, „arrange”, „spiral”: pentru model, „Undo.” și „Redo.” erau același mesaj. Am refăcut-o din cele 53.010 cereri de azi, cu 1.248 de cuvinte noi.
+Câștigul e la operațiile lipsă și la mesajele noi. Pe cererile obișnuite, setul vechi stă pe loc la 80%.
 
 ## Ce urmează, în ordine
 
-1. **Antrenarea cu descrierile corectate** (în lucru): după prima trecere, 1.548 de mesaje nevăzute făcute exact din 1.918, față de 1.501. Se oprește după a doua trecere, pe la 03:42.
-2. **Antrenarea cu lista nouă de cuvinte**, pornită din ea, trei treceri, gata pe la 05:15.
-3. **Publicarea, o singură dată, înainte de ora 8**, cu cel mai bun dintre modele, dacă nu pierde nimic din ce știa. Dacă antrenările nu reușesc, se publică modelul de ieri noapte.
+1. **Antrenarea cu descrierile corectate** se oprește după a doua trecere, pe la 03:45.
+2. **Antrenarea cu lista nouă de cuvinte** pornește din ea: trei treceri, gata pe la 05:15, măsurată pe la 05:45.
+3. **Publicarea, o singură dată, înainte de ora 8**, cu cel mai bun model, dacă nu șterge mai mult decât cel de pe pagină. Fereastra de acord la ștergere rămâne.
 4. **Dimineața: rezultatele, împreună cu proprietarul.**
-5. **Ștergerile necerute.** Ștergerea cerută limpede trece, restul prin acordul vizitatorului.
-6. **Formulările nevăzute**: pe 1.918 mesaje scrise și ținute deoparte, modelul de ieri noapte face exact 1.510. Slabe rămân listele, cererile amestecate și cele cu multe editări.
+5. **Cererile obișnuite, blocate la 80%**: de citit ce pași sunt ignorați sau greșiți și ce vede modelul acolo, după metoda care a găsit cele trei greșeli.
+6. **Ștergerile necerute.**
 7. **„Același lucru și pentru X”**: mașina virtuală ține minte ultima editare, o operație nouă o repetă.
 8. **Cuvintele de gramatică scoase din unealta de desen**, prin biblioteca `soplang-nlu/lib/words`; registrul de mulțimi cu etichete.
 
-## Ce vreau verificat la următorul review
+## Ce vreau verificat la review
 
-1. Modelul nou (`models/review/candidate.zip`) pe seturile ascunse, față de 3.0.174: ștergerile necerute, forma pusă pe toate nodurile la o cerere de aranjare, „toate în afară de X”.
-2. Cele două reguli scoase (ștergerea după o aranjare, „o întrebare nu schimbă nimic”): lipsesc undeva pe seturile ascunse?
-3. Ștergerile: e de ajuns fereastra de acord a paginii ca protecție, cu regulile scoase treptat?
+1. **Modelul din `models/review/candidate.zip`** pe seturile ascunse, față de 3.0.174: ștergeri necerute, „toate în afară de X”, liste, schimbări pe un desen. Rulează cu versiunea 16. Pe la 05:45 îi ia locul cel cu lista nouă de cuvinte.
+2. **Lista de cuvinte** (versiunea 17): e bun pragul de 10 cereri? Sunt pe listă cuvinte care ar trebui să rămână nume?
+3. **Căutarea după descriere** (`wireVMTools/diagram/parameters/described.mjs`): rezolvă doar ce spune mesajul sau alege și în locul modelului?
+4. **Cele 80%**: unde credeți că e limita, în date, în unelte sau în ce i se arată modelului?
 
 ## Scăpări cunoscute
 
