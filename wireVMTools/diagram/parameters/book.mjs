@@ -165,6 +165,27 @@ export default {
     "node",
     "nodes"
   ],
+  "thing": [
+    "board",
+    "page",
+    "canvas",
+    "diagram",
+    "diagrams",
+    "drawings",
+    "picture",
+    "pictures",
+    "colour",
+    "colours",
+    "color",
+    "colors",
+    "layout",
+    "layouts",
+    "labels",
+    "names",
+    "position",
+    "copy",
+    "copies"
+  ],
   "nameJoin": [
     "of",
     "for",

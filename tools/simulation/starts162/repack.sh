@@ -5,7 +5,7 @@
 # taught calls run and give the recorded drawing. Where a row of an earlier day no longer does, the lane is packed
 # without it and rejected-N.jsonl says why.
 # From version 18 WEBMEET_SHOWN names the list of words of the fit, made once for all its folders just before:
-#   node tools/simulation/starts162/shown-words.mjs --write runs/NAME/shown-words.json 10 100
+#   node tools/simulation/starts162/shown-words.mjs --write runs/NAME/shown-words.json 10
 cd "$(dirname "$0")/../../.."; F=$1; T=$2; K=${4:-/dev/null}; export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1; mkdir -p $T; echo ${WEBMEET_EXECUTION:?} > $T/execution.txt
 one(){ i=$1; python3 - $F/rows-$i.jsonl $T/rows-$i.jsonl $K <<'P'
 import sys,json
