@@ -28,15 +28,16 @@ What is new in its rows: every written conversation was built again by the tools
 | a node that should stay is gone | 1,049 | 7 cases | **5 cases** |
 | negations exact | 89 | 71 | **74** |
 | **2. Rare operations**: message right | 325 | 72 (235) | **69 (224)** |
-| a node destroyed | 325 | 11 cases | **11 cases** |
+| a node gone, or asked for and not drawn (1) | 325 | 11 cases | **11 cases** |
 | **3. Requests no tool can serve**: said so | 40 | 55 | **45** |
 | **4. Written messages kept out of the fits**: right | 1,918 | 86 (1,651) | **86 (1,653)** |
-| a node destroyed | 1,918 | 18 cases | **21 cases** |
+| a node gone, or asked for and not drawn (1) | 1,918 | 18 cases | **21 cases** |
 | **5. Round 17**, wordings the page fails on, kept out: right | 457 | 44 | **56** |
-| a node destroyed | 457 | 13 cases | **3 cases** |
+| a node gone, or asked for and not drawn (1) | 457 | 13 cases | **3 cases** |
 | **6. Ends of arrows not said by name** | 272 | 61 | **63** |
 | **7. Questions of fact** ("What do you know about Rome?") | 202 | 50 | **88** |
 
+- (1) **Counted wrongly until 26 December, 21:30.** `messages.mjs` took a node that was asked for and never drawn for a destroyed one, so these rows, and the 58 and 50 below, are too high. The row of the 713 cases further down was counted again from the stored results: 22, 26, 7 and 6 became at most 4, 7, 1 and 1. The row "a node that should stay is gone" of set 1 comes from another script and was right.
 - All sets together, 4,768 cases with the 116 that stand beside set 2: 3,547 right for `v37` (74%), 3,683 for `v38` (77%); a node destroyed in 58 and 50.
 - Set 2 and the 116 beside it lost 27 messages and gained 15; swaps (26 to 22 of 33) and small moves (29 to 26) lost most. Pass 3 alone has 226 there and 3,697 in all, within what two passes differ by; it renames or deletes once in the ten stories of the page, the mean never does, so the mean is proposed.
 - **None of these sets asks for a number of nodes without names**, and 5.0.177 fails on it: "add 7 new random nodes" draws two nodes named "7 new random nodes" and "random nodes". On `main`, not on the page, the node tool now reads number, colour, shape, size and kind from the group of words the policy points at (`parameters/quantity.mjs`): with the same model that request gives seven nodes. The sets are no proof of real use; the kinds of request that they miss are listed in the plan, and each model is to be read on them case by case.
@@ -78,7 +79,7 @@ The lookup now also finds "the reds", "both diamonds", "the ones that aren't ora
 | ends of arrows not said by name | 272 | 63 | 52 | 73 | **83** |
 | questions of fact | 202 | 88 | 90 | 97 | **98** |
 | round 17, kept out | 457 | 56 | 49 | 75 | **78** |
-| a node destroyed, in the rare operations, the ordinary ones beside them and the arrow ends | 713 | 22 cases | 26 cases | 7 cases | **6 cases** |
+| a node of the board gone that should stay, at most, in the rare operations, the ordinary ones beside them and the arrow ends | 713 | 4 cases | 7 cases | 1 case | **1 case** |
 | size | | 5.0 MB | 2.4 MB | 292 MB | 292 MB |
 | time a message, browser on this machine | | 0.4 s | not timed today | 1.5 to 5.3 s | the same size |
 

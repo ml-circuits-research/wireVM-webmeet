@@ -8,7 +8,8 @@
 //              same arrows between the same names, the same groups; the places where the message asks for a place.
 //              The order in which the objects were made does not count. `exact` alone, until 26 December, counted
 //              every other order as a failure: of messages with four arrows or more it passed 9 in 100.
-//   destroyed  a node is gone that should stay
+//   destroyed  a node that stood before the message, and should stay, is gone. Until 26 December, 21:30, a node that
+//              was asked for and not drawn counted too, so the older counts are too high
 // A question or a request for help changes nothing: there exact also asks for the declared tool.
 import {readFileSync,writeFileSync} from 'node:fs'
 import {loadCandidate} from '../load.mjs'
@@ -47,7 +48,7 @@ for(const file of archives){
     const exact=drawing(after)===drawing(row.after)&&(!still||asked.at(-1)==='dialog-reply'?!still||!r.error:got.includes(asked.at(-1)))
     const places=asked.some(t=>placing.has(t)),told=!still||asked.at(-1)==='dialog-reply'?!still||!r.error:got.includes(asked.at(-1))
     const right=exact||seenDrawing(after,places)===seenDrawing(row.after,places)&&told
-    const destroyed=row.after.objects.some(o=>o.kind==='node'&&!after.objects.some(q=>q.id===o.id))
+    const has=(s,o)=>s.objects.some(q=>q.id===o.id),destroyed=row.after.objects.some(o=>o.kind==='node'&&has(row.scene,o)&&!has(after,o))
     const last=asked.filter(t=>t!=='find').at(-1)
     for(const k of [last,'all']){const t=kinds[k]??={messages:0,exact:0,right:0,destroyed:0};t.messages++;t.exact+=exact;t.right+=right;t.destroyed+=destroyed}
     seen.push({id:row.id,say:row.say,exact,right,destroyed,asked,got,...right?{}:{wanted:plain(row.after).filter(t=>!plain(after).includes(t)),drew:plain(after).filter(t=>!plain(row.after).includes(t))},rules:(r.receipts??[]).filter(t=>t.resolution).map(t=>[t.resolution.decision,t.resolution.rule,t.resolution.reason].filter(Boolean).join(': ')),reply:String(r.presentation?.text??r.response??r.error??'').slice(0,160)})
