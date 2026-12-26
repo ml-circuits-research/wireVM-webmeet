@@ -69,7 +69,11 @@ export function saidEdit(c,op,a,before,after){
   return 'Done.'
 }
 // A row of nodes made at once, the arrows of a connection of everything, and what a story told.
-export const saidSeries=names=>'I added '+names.length+' nodes, '+names[0]+' to '+names.at(-1)+'.'
+export function saidSeries(names,look={}){
+  if(names.length===1)return 'I added '+quoted(names[0])+'.'
+  const shape=look.shape&&look.shape!=='rounded'?look.shape+(look.shape.endsWith('s')?'es':'s'):'nodes'
+  return 'I added '+[names.length,look.size,look.colour,shape].filter(Boolean).join(' ')+', '+names[0]+' to '+names.at(-1)+'.'
+}
 export const saidLinks=(n,axis)=>'I connected the nodes with '+n+(n===1?' arrow':' arrows')+', as a '+axis+'.'
 export const saidSketch=lines=>'I drew '+(lines.length>1?lines.slice(0,-1).join(', ')+' and '+lines.at(-1):lines[0])+'.'
 // What an edit of a row did: "I made all 5 nodes orange.", "I deleted 3 nodes.", "I deleted all 4 arrows."

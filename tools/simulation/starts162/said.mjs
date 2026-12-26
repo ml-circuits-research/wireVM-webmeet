@@ -17,7 +17,7 @@ for(const given of readFileSync(messages,'utf8').trim().split('\n').map(l=>JSON.
   let r;try{const x=await aligned(given.say);r=await model.run(runtime,board,sentences(x.syntax,x.sourceOrder))}catch(e){r={error:e.message.slice(0,160)}}
   const objects=(r.error?board:r.session??board).scene.objects,label=id=>objects.find(o=>o.id===id)?.label
   rows.push({...given,calls:(r.calls??[]).map(c=>[c.type.replace('tool.draw-','').replace('tool.',''),...Object.values(c.args??{})].join(' ').slice(0,90)),
-    after:objects.filter(o=>o.kind==='node').map(o=>o.label),arrows:objects.filter(o=>o.kind==='edge').map(o=>label(o.start)+'>'+label(o.end)),
+    after:objects.filter(o=>o.kind==='node').map(o=>o.label),look:[...new Set(objects.filter(o=>o.kind==='node'&&!board.scene.objects.some(q=>q.id===o.id)).map(o=>[o.colour,o.shape,o.size].join(' ')))].join(', '),arrows:objects.filter(o=>o.kind==='edge').map(o=>label(o.start)+'>'+label(o.end)),
     reply:String(r.presentation?.text??r.response??r.error??'').slice(0,240)})
 }
 writeFileSync(out,JSON.stringify(rows)+'\n');await model.close?.();await runtime.lib.close();await close()

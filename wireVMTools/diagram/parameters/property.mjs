@@ -5,7 +5,7 @@ import book from './book.mjs'
 import {field,folded,note,question,targetScope} from './scope.mjs'
 
 // "Diamond-shaped", "gold-coloured": the first part of the compound is the value.
-function classify(c,item,said){
+export function classify(c,item,said){
   const first=said.split('-')[0]
   return valued(c,item,said)??(first!==said&&first?valued(c,item,first):undefined)
 }

@@ -91,3 +91,32 @@ test('a node asked for by the short id of a node of the drawing is that node; a 
   const fresh=await request(reuse,state,[said('n9')]).predict({begin:()=>()=>[{type:'tool.draw-node',args:{name:'literal.n9'}}][k++]??null})
   assert.deepEqual(nodes(fresh.session.scene).map(o=>o.label),['Kiln','Crating','n9'])
 })
+
+// Owner, 26 December: "add 7 new random nodes" drew two nodes with these words as names.
+const full={ink:{red:1,green:1},cat:{style:{}},book:{shape:{circle:'circle',square:'square',diamond:'diamond',node:'rounded'},scale:{small:1,medium:1}},parameterRules:{series:true}}
+const ask=(hint,scene,...chunks)=>parameters(full,scene,'node',{name:hint},requestScope([said(...chunks)]))
+test('a word for nodes or for a shape names nothing: the group says how many and how they look',()=>{
+  for(const hint of ['7 new random nodes','random nodes','random','7'])
+    assert.deepEqual(ask(hint,empty,['7','new','random','nodes']).series,['L1','L2','L3','L4','L5','L6','L7'],hint)
+  assert.equal(ask('few',empty,['a','few','nodes']).series.length,3)
+  assert.equal(ask('more nodes',empty,['three','more','nodes']).series.length,3)
+  assert.equal(ask('dozen nodes',empty,['a','dozen','nodes']).series.length,12)
+  assert.deepEqual(ask('3 red squares',empty,['3','red','squares']).look,{shape:'square',colour:'red'})
+  assert.deepEqual(ask('green nodes',empty,['5','small','green','nodes']).look,{size:'small',colour:'green'})
+  assert.deepEqual(ask('another node',empty,['another','node']).series,['L1'])
+})
+test('any other word is what the nodes are, and gives their names',()=>{
+  assert.deepEqual(ask('payment nodes',empty,['3','payment','nodes']).series,['payment 1','payment 2','payment 3'])
+  assert.deepEqual(ask('payment nodes',initial([['payment 1','grey'],['payment 2','grey']]),['2','payment','nodes']).series,['payment 3','payment 4'])
+})
+test('a name stays a name: written with capitals, one node with a word of its own, a number after the word',()=>{
+  assert.equal(ask('Seven Circles',empty,['Seven','Circles']).series,undefined)
+  assert.equal(ask('payment node',empty,['a','payment','node']).series,undefined)
+  assert.equal(ask('node 5',empty,['node','5']).series,undefined)
+  assert.equal(ask('Kiln',empty,['3','nodes'],'called','Kiln').series,undefined)
+})
+test('the same words pointed at twice give their nodes once',()=>{
+  const context=requestScope([said(['7','new','random','nodes'])])
+  assert.equal(parameters(full,empty,'node',{name:'7 new random nodes'},context).series.length,7)
+  assert.throws(()=>parameters(full,empty,'node',{name:'random nodes'},context),/on the drawing already/)
+})

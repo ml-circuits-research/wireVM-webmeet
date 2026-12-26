@@ -33,6 +33,8 @@ test('a layout, a history step, a series, a connection of everything and a sketc
   assert.equal(saidEdit(c,'layout',{members:members.slice(0,2),axis:'row'},before,before),'I arranged 2 nodes as a row.')
   assert.equal(saidEdit(c,'undo',{},before,before),'I undid the last change.')
   assert.equal(saidSeries(['L1','L2','L3']),'I added 3 nodes, L1 to L3.')
+  assert.equal(saidSeries(['L1','L2','L3'],{colour:'red',shape:'square'}),'I added 3 red squares, L1 to L3.')
+  assert.equal(saidSeries(['L1']),'I added “L1”.')
   assert.equal(saidLinks(2,'row'),'I connected the nodes with 2 arrows, as a row.')
   assert.equal(saidSketch(['Dina —lit→ Lamp','Dina —lit on→ Pier']),'I drew Dina —lit→ Lamp and Dina —lit on→ Pier.')
 })

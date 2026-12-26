@@ -334,7 +334,11 @@ export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same,scope,regist
       if(series){
         // links, sketch and an edit of a set have made their edits above.
       }else if(op==='node'&&a.series){
-        for(const name of a.series)[scene,focus]=edit(c,scene,op,{...a,name,series:undefined},newInTurn)
+        for(const name of a.series){
+          [scene,focus]=edit(c,scene,op,{...a,name,series:undefined,look:undefined},newInTurn)
+          // How they look stands in the words that say how many: "3 red squares".
+          for(const [property,value] of Object.entries(a.look??{}))if(item(focus)[property]!==value)[scene,focus]=edit(c,scene,'set',{target:focus,property,value})
+        }
         series=a.series
       }else try{
         [scene,focus]=edit(c,scene,op,a,newInTurn)
@@ -359,7 +363,7 @@ export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same,scope,regist
     if(op==='bar')put(bar(id(),[a.label,new Map(scene.bars).get(a.label)]))
     const name=focus?item(focus).label:''
     // From version 11 the reply is a sentence about what changed; before it, the name of the operation.
-    answer(already??series?.said??(series?c.fullReplies?saidSeries(series):series.length+' nodes, '+series[0]+' to '+series.at(-1)+'.':
+    answer(already??series?.said??(series?c.fullReplies?saidSeries(series,a.look):series.length+' nodes, '+series[0]+' to '+series.at(-1)+'.':
       c.fullReplies?saidEdit(c,history||op,a,old,scene):op+(name?' '+name:'')+'.'),'changed',focus?[focus]:[],removed)
   }
   if(scope?.selected&&scope.notes[traceOffset])scope.notes[traceOffset].selected=scope.selected

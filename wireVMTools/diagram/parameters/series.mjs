@@ -5,8 +5,7 @@
 //   "A1-A5", "A1.. A5". The reading drops the signs, so "A1, A2, A3" also stands side by side: names whose
 //   numbers follow one another are a list, which the policy draws itself;
 //   "to" also joins the ends of an arrow: without the word for nodes, "nodes A1 to A5", see below;
-//   a number of nodes with no names: "Create 10 nodes" gives L1 to L10, numbered on from the L labels of the
-//   drawing, so the visitor can rename them.
+//   a number of nodes with no names, "Create 10 nodes", "3 red squares": see quantity.mjs.
 // A stated number that differs from the series is refused. Owner and review, 24 December.
 import book from './book.mjs'
 import lookup from '../lookup-book.mjs'
@@ -14,6 +13,7 @@ import described from '../described-book.mjs'
 import {formAmong} from '../../common/words/index.mjs'
 import {isEdge} from './described.mjs'
 import {note} from './scope.mjs'
+import {quantityOf} from './quantity.mjs'
 
 const most=40
 const digits='0123456789'
@@ -115,16 +115,18 @@ export function seriesParameters(c,scene,a,context){
     const names=Array.from({length:size},(_,k)=>first.stem+(first.number+k))
     return note('name',a,scope,'rule',{name:names[0],series:names},chosen,'a series of names')
   }
-  // A number of nodes and no name: the hint is the number with the word for nodes.
-  const plain=w=>whole(w)!==undefined||book.nodeNoun.includes(w)||book.nameBoundary.includes(w)||book.nameLead.includes(w)
-  if(count!==undefined&&count>0&&noun&&said.some(w=>whole(w)===count)&&said.every(plain)){
-    if(count>most)refuse([counted],'more nodes than the tool makes at once','That is '+count+' nodes. I make at most '+most+' at once.')
-    let from=0
-    for(const o of scene.objects){
-      const n=o.kind==='node'&&numbered(String(o.label))
-      if(n&&n.stem===book.seriesStem&&n.number>from)from=n.number
-    }
-    const names=Array.from({length:count},(_,k)=>book.seriesStem+(from+1+k))
-    return note('name',a,scope,'rule',{name:names[0],series:names},[counted],'a number of nodes without names')
+  // A number of nodes and no name.
+  const some=quantityOf(c,context,a.name)
+  if(!some)return
+  // Pointed at twice, by two pieces of the same words: the nodes stand already.
+  if((context.counted??=new Set()).has(some.head.index))refuse(some.parts,'these words have given their nodes','Those nodes are on the drawing already.')
+  if(some.count>most)refuse(some.parts,'more nodes than the tool makes at once','That is '+some.count+' nodes. I make at most '+most+' at once.')
+  context.counted.add(some.head.index)
+  let from=0
+  for(const o of scene.objects){
+    const n=o.kind==='node'&&numbered(String(o.label))
+    if(n&&n.stem.toLowerCase()===some.stem.toLowerCase()&&n.number>from)from=n.number
   }
+  const names=Array.from({length:some.count},(_,k)=>some.stem+(from+1+k))
+  return note('name',a,scope,'rule',{name:names[0],series:names,...(Object.keys(some.look).length?{look:some.look}:{})},some.parts,'a number of nodes without names')
 }
