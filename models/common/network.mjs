@@ -1,10 +1,11 @@
 // Shared local model lifecycle, SOP encoding, graph propagation and argument scoring.
 // Each architecture supplies its own state update for a sequence of wires.
+import {wireKeys} from './wires.mjs'
 import {allowedPointer,argumentWidth} from '../../wireVMTools/common/policy-contract.mjs'
 import {request} from '../../wireVMTools/common/inference.mjs'
 import {encodeCircuit,constantFeatures,bundle,atomBytes} from './encoder.mjs'
 import {unpack} from './archive.mjs'
-import {messages,marks} from './propagation.mjs'
+import {messages,marks,apart,byDependency} from './propagation.mjs'
 import {intentDecoder} from './intents.mjs'
 import {sourceLayer} from './source-features.mjs'
 import {space} from './space.mjs'
@@ -14,10 +15,10 @@ import {vector,add,addScaled,join,dot,tensorsFor} from './tensors.mjs'
 // An appended call can affect earlier wires through inverse edges. The
 // original embeddings are immutable for this transaction. Reuse only the
 // causal prefix whose final graph updates are exactly equal across decisions.
-function unchangedPrefix(previous,current,base,count){
+function unchangedPrefix(previous,current,base,count,order){
   if(!previous)return 0
   for(let n=0;n<count;n++){
-    const i=base+n,a=previous.get(i),b=current.get(i)
+    const i=base+(order?order[n]:n),a=previous.get(i),b=current.get(i)
     if(a===b)continue
     if(!a||!b||a.length!==b.length)return n
     for(let j=0;j<a.length;j++)if(!Object.is(a[j],b[j]))return n
@@ -54,6 +55,10 @@ async function network(files,wasm,config,architecture,{trace,alpha,reusePrefix,p
   // its new positions.
   const marked=files.get('manifest.json').marks
   if(marked!==undefined&&marked!=='keys')throw Error('Unknown marks contract')
+  // links: 'apart' adds the wires one, two and three links away each with weights of their own. order: 'links' reads a wire after every wire it names.
+  const {links:reach,order:reading}=files.get('manifest.json')
+  if(reach!==undefined&&reach!=='apart'||reading!==undefined&&reading!=='links'||marked&&(reach||reading))throw Error('Unknown reading of the links')
+  if((reach==='apart')!==!!tensors['further.0.weight'])throw Error('Mismatched weights of the links')
   const stride=argumentWidth(config)
   if(tensors['role.weight']?.shape[0]!==stride*config.ops.length||
      tensors['op.weight']?.shape[0]!==config.ops.length)throw Error('Action dimensions disagree with contracts')
@@ -138,9 +143,13 @@ async function network(files,wasm,config,architecture,{trace,alpha,reusePrefix,p
     .outcomeKeys(outcomes,rolesByCode,config.public.length,stride,tensors['outcomes.weight'],math):null
   const transform=space(config)
   const encoding=variant==='twice'?'linked':variant
+  // The names of the keys, in the archives whose wires are written as wires.mjs says.
+  const names=files.get('manifest.json').wires
+  if(names&&encoding!=='linked')throw Error('Wires by their keys need the links apart')
+  const form=names?wireKeys(names):undefined
   const convert=(f,prefix='')=>variant==='control'?{x:embed(f,prefix),edges:[]}:(()=>{
     const z=transform(f)
-    return {x:embed(z[encoding],prefix),edges:encoding==='linked'?z.edges:[]}
+    return {x:embed(form?form(z[encoding]):z[encoding],prefix),edges:encoding==='linked'?z.edges:[]}
   })()
   const base=constantFeatures(config)
   const source=sourceLayer(files,config)
@@ -175,7 +184,7 @@ async function network(files,wasm,config,architecture,{trace,alpha,reusePrefix,p
     const values=publicRoles?.slice()
     let prior=project?.ordered?[]:null
     let advance=beginSequence()
-    let step=0,state,lastDelta,previousCount,linked=false
+    let step=0,state,lastDelta,previousCount,linked=false,order
     return rep=>{
       const times=profileCost?{started:performance.now()}:null
       if(!input){
@@ -229,10 +238,18 @@ async function network(files,wasm,config,architecture,{trace,alpha,reusePrefix,p
           if(outputAddresses)throw Error('Marks on keys with output addresses are not supported')
           late=items.length+rep.features.length-1
         }
-        delta=messages(input,rolesByCode,k=>row('messages',k),variant==='twice'?2:1,late)
+        delta=reach?apart(input,rolesByCode,[k=>row('messages',k),k=>row('further.0',k),k=>row('further.1',k)]):
+          messages(input,rolesByCode,k=>row('messages',k),variant==='twice'?2:1,late)
+        if(reading){
+          if(outputAddresses)throw Error('An order of reading with output addresses is not supported')
+          const now=byDependency(input,items.length)
+          let same=0
+          while(same<step&&now[same]===order[same])same++
+          step=same;order=now
+        }
         if(advance.truncate){
           step=previousCount===rep.worldCount?unchangedPrefix(lastDelta,delta,items.length,
-            Math.min(step,rep.features.length-1)):0
+            Math.min(step,rep.features.length-1),order):0
           advance.truncate(outputAddresses?Math.max(0,step-rep.worldCount):step)
           lastDelta=delta
           previousCount=rep.worldCount
@@ -240,7 +257,7 @@ async function network(files,wasm,config,architecture,{trace,alpha,reusePrefix,p
           step=0
           advance=beginSequence()
         }
-        keys.length=items.length+step
+        if(!order)keys.length=items.length+step
         mark=marked?marks(input,rolesByCode,k=>row('messages',k),delta,late):undefined
         for(let i=0;i<items.length;i++){
           const d=delta.get(i),m=mark?.get(i)
@@ -264,14 +281,14 @@ async function network(files,wasm,config,architecture,{trace,alpha,reusePrefix,p
       const skip=outputAddresses?rep.worldCount:0
       for(;step<skip;step++)keys.push(ordinalKey(step))
       for(;step<rep.features.length;step++){
-        const at=items.length+step
+        const at=items.length+(order?order[step]:step)
         let x=input[at].x.slice()
         if(delta?.has(at))add(x,delta.get(at))
         state=advance(x,step-skip,rep.worldCount-skip)
         if(marked)hidden[step]=x
         // A position computed now may be pointed at already, by a result that came with it.
         const m=mark?.get(at)
-        keys.push(mat('keys',m?add(x.slice(),m):x))
+        keys[at]=mat('keys',m?add(x.slice(),m):x)
       }
       if(mark)markedBefore=new Set([...mark.keys()].filter(at=>at>=items.length).map(at=>at-items.length))
       if(times)times.layers=performance.now()

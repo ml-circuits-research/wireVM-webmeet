@@ -13,11 +13,13 @@ import hashlib, importlib.util, json, os, subprocess, sys, time
 import numpy as np, torch
 here = Path(__file__).resolve().parent
 # MODEL=toolVSS fits the other policy of this menu on the same rows, in the same order and the same steps (compare3).
+for name in ('FORM', 'MARKS', 'WIRES', 'LINKS', 'ORDER'):
+    if os.environ.get(name) == 'none': del os.environ[name]   # a job says none where there is nothing to say
 mode = os.environ.get('MODEL', 'wireVSS')
 sys.path.insert(0, str(here.parent))
 def module(name, path):
     spec = importlib.util.spec_from_file_location(name, path); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m); return m
-base = module('starts', here/'fit.py'); f = module('mass', here.parent/'mass38/train.py').f
+algebra = module('algebra', here/'algebra.py'); base = module('starts', here/'fit.py'); f = module('mass', here.parent/'mass38/train.py').f
 runs = base.runs
 out, passes = Path(sys.argv[1]), int(sys.argv[2]); folders = [Path(p).resolve() for p in sys.argv[3:]]
 # PASSES 0 is a trial: thirty steps, the three counts, nothing written.
@@ -108,16 +110,9 @@ def widen(weights):
     return {**weights, 'op.weight': grow(weights['op.weight'], new-old), 'role.weight': grow(weights['role.weight'], (new-old)*stride),
             'op.bias': grow(weights['op.bias'], new-old, float(weights['op.bias'].min())-4)}
 
-class Terms:
-    """The terms of the wires of a pack, one after the other, padded only for the wires a batch asks for. The loader
-    pads every wire to the longest of its pack, which took more of the graphics memory than all else together."""
-    def __init__(self, padded, sizes):
-        sizes = torch.as_tensor(np.asarray(sizes), dtype=torch.long, device=padded.device)
-        self.flat = padded[torch.arange(padded.shape[1], device=padded.device) < sizes[:, None]]
-        self.sizes, self.starts = sizes.int(), sizes.cumsum(0) - sizes
-    def __getitem__(self, where):
-        n = self.sizes[where].long(); grid = torch.arange(int(n.max()), device=n.device); inside = grid < n[:, None]
-        return self.flat[torch.where(inside, self.starts[where][:, None] + grid, 0)] * inside
+class NoTerms:
+    """The rows of the table of hashed words, which no policy reads any more."""
+    def __getitem__(self, where): return where[:, None][:, :0]
 
 class Kept:
     """The vectors of the wires of a pack, in the memory of the machine; a batch brings the rows it asks for to the
@@ -125,10 +120,17 @@ class Kept:
     def __init__(self, vectors): self.rows = vectors.cpu()
     def __getitem__(self, where): return self.rows[where.cpu()].to(where.device)
 
+# WIRES=keys: a wire as algebra.py writes it, without the pair that said nothing and with one code for a key that the wire repeats.
+wires = os.environ.get('WIRES'); assert wires in (None, 'keys')
+# LINKS=apart adds the wires one, two and three links away each with its own weights; ORDER=links reads a wire after every wire it names.
+reach, order = os.environ.get('LINKS'), os.environ.get('ORDER'); assert reach in (None, 'apart') and order in (None, 'links')
 sets, ids, train, renamed, unseen = [], [], [], [], []
 for i, name in enumerate(packs):
     b, meta, _ = f.data(runs/name/'input4', {**info, 'dataset': menus[name]['dataset']})
-    b.terms = Terms(b.terms, b.sizes); b.vectors = Kept(b.vectors); torch.cuda.empty_cache()
+    b.terms = NoTerms()
+    if wires:
+        with np.load(runs/name/'input4.npz', allow_pickle=False) as z: b.vectors, b.sizes = algebra.bundle(z['atoms'], b.sizes, menu['dim'])
+    b.vectors = Kept(b.vectors); torch.cuda.empty_cache()
     rows = [json.loads(l) for l in (runs/name/'input4.jsonl').open()]
     assert len(rows) == len(b.actions)
     sets.append(b); ids.append([r['id'] for r in rows])
@@ -148,7 +150,12 @@ check, renamed, unseen = pick(train, 1500, 162), pick(renamed, 3000, 163), pick(
 
 def batch(i, js):
     b = sets[i]; a, _ = np.where(np.arange(max(b.actions[js])) < b.actions[js, None])
-    return a, relation.attach(packs[i], js, a, b.batch(js))
+    whole = relation.attach(packs[i], js, a, b.batch(js))
+    if order:
+        L = whole[2].shape[1]-menu['constants']; places = np.tile(np.arange(L), (len(js), 1))
+        for m, j in enumerate(js): o = algebra.by_dependency(b, j, menu['constants']); places[m, :len(o)] = o
+        model.order, model.now = torch.as_tensor(places[a], device='cuda'), whole[4][:, 1]
+    return a, whole
 
 def right(model, chosen, wrong_rows=None):
     model.eval(); good = 0; by = defaultdict(list)
@@ -226,6 +233,9 @@ if os.environ.get('START'):
         missed = model.load_state_dict(weights, strict=False); assert not missed.unexpected_keys and all(k.startswith(own) for k in missed.missing_keys), missed
         print(dict(form=':'.join(form), numbers=sum(p.numel() for p in model.parameters()), new=sum(p.numel() for k, p in model.named_parameters() if k.startswith(own))), flush=True)
     else: model.load_state_dict(widen(seated(head, weights)), strict=True)
+if wires: model.messages = algebra.Shared(model.messages, info['roles'])
+if reach: algebra.links_apart(model, info['roles'], sys.modules[next(c for c in type(model).__mro__ if 'conditioned_roles' in c.__dict__).__module__])
+if order: algebra.read_by_links(model)
 model = model.cuda()
 assert all(p.requires_grad for p in model.parameters()), 'Every part of the policy learns'
 opt = torch.optim.AdamW(model.parameters(), lr=rate)
@@ -296,8 +306,9 @@ for k in range(1, passes+1):
     # menu: the menu the archive was fitted with, which is wider than the parent's when tools were appended.
     params = {**info['simulation'], **({'shown': shown} if shown else {}), 'menu': menu['dataset'], 'execution': execution, 'source': f.digest(parent), 'corpus': 'mass38-repair112', 'seed': seed, 'lr': rate,
               'steps': n, 'continues': Path(os.environ['START']).name if os.environ.get('START') else None, 'agreement': agreement, 'starts162': dict(trial=dest.stem, folders=[str(p.relative_to(runs)) for p in folders], passes=k, leftOut=left_seen)}
-    f.pack_weights(dest, {key: v.cpu() for key, v in model.state_dict().items()},
-        dict(mode=mode, dataset=menu['dataset'], variant='twice', roles=info['roles'], context=context, simulation=params, argumentContext='prefix', **({'marks': marks} if marks else {})))
+    weights = {key: v.cpu() for key, v in model.state_dict().items() if not key.startswith('messages.')}; weights['messages.weight'] = model.messages.weight.detach().cpu().clone()
+    f.pack_weights(dest, weights,
+        dict(mode=mode, dataset=menu['dataset'], variant='twice', roles=info['roles'], context=context, simulation=params, argumentContext='prefix', **({'marks': marks} if marks else {}), **({'wires': json.loads(algebra.table.read_text())} if wires else {}), **({'links': reach} if reach else {}), **({'order': order} if order else {})))
     dest.with_suffix('.json').write_text(json.dumps(dict(name=dest.stem, mode=mode, params=params, sha256=f.digest(dest)))+'\n')
     print('written', dest.name, flush=True)
 # Trained rows the policy still gets wrong. They are read by hand: either the policy fails, or the taught steps are wrong.
