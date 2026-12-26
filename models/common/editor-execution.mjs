@@ -270,5 +270,17 @@ export const executions=Object.freeze({
     shown:'archive',
     unknown:'coded',
     splitter:'cutter-r3.json'
+  }),
+  20:Object.freeze({
+    host:Object.freeze({...light,layoutOrder:true,variedReplies:true,reshapeArranges:true,fullReplies:true,setTargets:3,saidAnswers:true,describedLookup:true,adjacentValues:true,saidValues:true}),
+    // Under test: 19 where the target of move, shift, place and copy may be a row too (selection-menu.mjs, table 3).
+    // An archive needs a fit for this version: its menu is another one.
+    extensions:true,
+    // Read before the menu is compiled, as extensions is: the slots that take a row (selection-menu.mjs, table 3).
+    setTargets:3,
+    placeholders:'role',
+    shown:'archive',
+    unknown:'coded',
+    splitter:'cutter-r3.json'
   })
 })

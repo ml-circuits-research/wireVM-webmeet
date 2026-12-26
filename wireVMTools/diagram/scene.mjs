@@ -231,7 +231,7 @@ export function edit(config,scene,op,a,newInTurn=false){
   const order=scene.layout.order.filter(k=>remaining.has(k))
   const known=new Set(order)
   for(const k of remaining.keys())if(!known.has(k))order.push(k)
-  const moved=['at','shift','move','swap','place'].includes(op)||
+  const moved=['at','shift','move','swap','place','together'].includes(op)||
     op==='stretch'&&remaining.get(focus)&&['x','y'].some(k=>remaining.get(focus)[k]!==lookup(scene,focus)[k])
   const added=['node','shape','copy'].includes(op)
   const reshaped=newInTurn&&op==='set'&&a.property==='shape'
@@ -271,6 +271,28 @@ function apply(config,scene,op,a){
       throw Object.assign(Error(target+' already has that '+(a.property||Object.keys(patch)[0])+'.'),{already:true})
     }
     return update([{...o,...patch}])
+  }
+  if(op==='together'){
+    // Several nodes moved as one: each by the way that a node alone would go, further where it would land on a node
+    // that stays. To an edge of the drawing the nearest of them goes one step beyond it.
+    const list=a.moves.map(m=>node(m.target)),stay=nodes(scene).filter(o=>!list.includes(o)),{direction,position,distance}=a.moves[0]
+    const [dx,dy]=(book.direction[direction??position]??'0 0').split(' ').map(Number)
+    let x=0,y=0
+    if(a.op==='shift'){
+      const n=number(distance,1,100000)
+      require(dx||dy,'Unknown direction')
+      x=n*dx;y=n*dy
+    }else if(dx||dy){
+      do{x+=dx*step;y+=dy*step}while(list.some(o=>stay.some(q=>q.x===o.x+x&&q.y===o.y+y)))
+    }else{
+      const all=nodes(scene),most=(f,k,rows)=>Math[f](...rows.map(o=>o[k]))
+      const edge={bottom:['y',most('max','y',all)+step-most('min','y',list)],top:['y',most('min','y',all)-step-most('max','y',list)],
+        farleft:['x',most('min','x',all)-step-most('max','x',list)],farright:['x',most('max','x',all)+step-most('min','x',list)]}
+      require(Object.hasOwn(edge,position),'Unknown direction')
+      if(edge[position][0]==='x')x=edge[position][1]
+      else y=edge[position][1]
+    }
+    return update(list.map(o=>({...o,x:number(String(o.x+x),-100000,100000),y:number(String(o.y+y),-100000,100000)})))
   }
   if(op==='shift'||op==='bend'){
     const n=number(a.distance,1,100000)

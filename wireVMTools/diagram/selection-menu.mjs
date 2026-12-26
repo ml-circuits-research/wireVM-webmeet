@@ -6,9 +6,12 @@
 // one slot of three operations.
 // Version 19 opens three slots more. An arrow may start or end at a row, "Connect Harbour to all the others", and a
 // row of arrows may be reversed. The policy is not shown the board: with one call an arrow it drew 3 of 7.
+// Version 20 opens the target of the four tools that move or copy: "Put these three under Kiln", "Shift the red ones
+// left by 40" (the external model had tools of its own for a group; owner, 26 December: the same tools for all).
 const selection='draw.selection'
 const looks={'tool.draw-set':['target'],'tool.draw-scale':['target'],'tool.draw-delete':['target']}
-const opened={1:looks,2:{...looks,'tool.draw-arrow':['from','to'],'tool.draw-reverse':['edge']}}
+const joined={...looks,'tool.draw-arrow':['from','to'],'tool.draw-reverse':['edge']}
+const opened={1:looks,2:joined,3:{...joined,'tool.draw-move':['target'],'tool.draw-shift':['target'],'tool.draw-place':['target'],'tool.draw-copy':['target']}}
 // true, in the versions before 19, is the first table.
 const table=level=>opened[Number(level)]
 export const selectionOperation=(op,level)=>!!table(level)[op]

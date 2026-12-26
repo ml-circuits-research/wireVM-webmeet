@@ -291,7 +291,14 @@ export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same,scope,regist
           check(!Array.isArray(other)&&open.length&&open.every(k=>item(k).kind==='node'),'An arrow of a row needs one node at its other end')
           row.members.splice(0,row.members.length,...open)
         }
-        const {done,said}=row.each(member=>{[scene]=edit(c,scene,op,parameters(c,scene,op,{...a,[row.slot]:member},scope,true),false)})
+        // Nodes that are moved together keep their places among themselves: how each would move is read first.
+        const together=op==='move'||op==='shift',moves=[]
+        const {done,said}=row.each(member=>{
+          const given=parameters(c,scene,op,{...a,[row.slot]:member},scope,true)
+          if(together)moves.push(given)
+          else [scene]=edit(c,scene,op,given,false)
+        })
+        if(together)[scene]=edit(c,scene,'together',{op,moves})
         series={said:[saidRow(c,op,old,scene,done,row.slot,a),...said].join(' ')}
         focus=''
       }else{

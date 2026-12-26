@@ -80,6 +80,8 @@ export function saidRow(c,op,before,after,done,slot,args){
   const nodes=(every?'all ':'')+done.length+(kind==='edge'?' arrows':kind==='group'?' groups':' nodes')
   if(op==='delete')return 'I deleted '+nodes+'.'
   if(op==='reverse')return 'I reversed '+nodes+'.'
+  if(op==='copy')return 'I copied '+nodes+'.'
+  if(['move','shift','place'].includes(op))return 'I moved '+nodes+'.'
   if(op==='arrow'){
     const one=is(args[slot==='from'?'to':'from'])
     return 'I drew '+done.length+(done.length===1?' arrow':' arrows')+(slot==='from'?' to ':' from ')+quoted(one.label)+'.'

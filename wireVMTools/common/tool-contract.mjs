@@ -92,6 +92,11 @@ export function checkEffect(wires,mem,writes=[],endpointHints=false,targetHints=
     const rule=table.effects['tool.draw-arrow']
     table={...table,effects:{...table.effects,'tool.draw-arrow':{...rule,many:[...rule.many,'draw.edge']}}}
   }
+  // A copy of every node of a row, from version 20: a node for each of them.
+  if(setTargets>2&&wires[0]?.type==='tool.draw-copy'&&wires.filter(w=>w.type==='draw.node').length>1){
+    const rule=table.effects['tool.draw-copy']
+    table={...table,effects:{...table.effects,'tool.draw-copy':{...rule,many:[...rule.many,'draw.node']}}}
+  }
   return checkDeclaredEffect(table,wires,mem,writes)
 }
 
