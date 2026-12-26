@@ -1,30 +1,35 @@
-# Status · 26 December 2026, 06:37
+# Status · 26 December 2026, 06:43
 
 Rewritten each time. Next steps, the owner's decisions and questions for the review: [PLAN.md](PLAN.md). The other session's answer: [review.md](review.md).
 
 **On the page: wireVSS 3.0.174**, since 25 December, 15:33 (nlu-demo `27fc6678`, archive `998e4f0d616f5e5a…`, version 14 of execution, tools of `424a1ad`). Nothing was published in the night.
 
-**For the review, `models/review/candidate.zip`** = `d9aa192020ea7dd3…`, **version 18** of execution, since 06:37: the mean of the three passes of `runs/v36`. Tools of this commit, reader package `fff88f4e…` (soplang-nlu `86808dec`). It replaces `7dd7e7b6ffcb…` (`v35`, version 17), which stays the fallback. It is being measured and is proposed for publication as 4.0.175 before 08:00.
+**For the review, `models/review/candidate.zip`** = `d9aa192020ea7dd3…`, **version 18** of execution, since 06:37: the mean of the three passes of `runs/v36`. Tools of this commit, reader package `fff88f4e…` (soplang-nlu `86808dec`). It replaces `7dd7e7b6ffcb…` (`v35`, version 17), which stays the fallback. Proposed for publication as 4.0.175 before 08:00; the page with it is built and played locally (below).
 
 ## Measured, in percent
 
-| | cases | page | `v35` | `v36`, pass 2 of 3 |
+| | cases | page | `v35`, fallback | **`v36`, slot** |
 | --- | ---: | ---: | ---: | ---: |
-| **1. Development sets**: whole drawings right | 1,049 | 62 | 63 | **67** |
-| a node that should stay is gone | 1,049 | 1.4 | 1.0 | **0.6** |
-| negations exact | 89 | 54 | 70 | 70 |
-| **2. Operations missing from the data until now**: message right | 325 | 5 | 67 | **69** |
-| a node destroyed | 325 | 12 | **3** | 6 |
+| **1. Development sets**, steps asked: done | ~4,600 steps | 80 | 80 | **84** |
+| steps ignored | | 9 | 9 | **7** |
+| steps done wrong | | 11 | 11 | **9** |
+| whole drawings right | 1,049 | 62 | 63 | **69** |
+| changes to a drawing right | 300 | 91 | 90 | 91 |
+| a node that should stay is gone | 1,049 | 1.4 | 1.0 | **0.8** |
+| negations exact | 89 | 54 | 70 | **71** |
+| **2. Operations missing from the data until now**: message right | 325 | 5 | 67 | **70** |
+| a node destroyed | 325 | 12 | **3** | 4 |
 | **3. Requests no tool can serve**: said so, drawing untouched | 40 | 0 | 38 | **48** |
-| **4. Written messages kept out of the fits**: message right | 1,918 | 68 | **84** | **84** |
-| a node destroyed | 1,918 | 2.7 | **1.5** | 1.7 |
-| of these, the node is not named ("the last two") | 739 | 65 | 85 | **86** |
+| **4. Written messages kept out of the fits**: message right | 1,918 | 68 | 84 | **85** |
+| a node destroyed | 1,918 | 2.7 | **1.5** | **1.5** |
+| of these, the node is not named ("the last two") | 739 | 65 | 85 | **88** |
 
 - **Sets 2 to 4 are now compared as a visitor sees the drawing** (`messages.mjs`): the same nodes and arrows by name, whatever the order they were made in, places only where the message asks for them. Until 05:50 a drawing made in another order counted as wrong; that hid 13 to 24 messages of set 4 for each model.
-- Set 1: `cases/starts162` and `edits`, development material, read many times. Of about 4,600 steps asked there, the page and `v35` do 80, ignore 9 and get 11 wrong.
+- Set 1: `cases/starts162` and `edits`, development material, read many times. The three passes of `v36` gave 696, 708 and an unmeasured third; their mean 722 whole drawings of 1,049. The page has 649.
 - Sets 2 and 3: `cases/context/othertools`, written by Opus on 26 December. The candidates were compared on them. Set 3 has 40 cases: 38 and 48 are 15 and 19 of them.
 - Set 4: a twelfth of the written conversations, never trained on. The same writers wrote the training data, so it is easier than real use. Its failures were read.
-- The table was measured before the two lookup repairs of 06:20 (below). They add 6 messages of set 4 to the first pass of `v36` and take none away.
+- The page and `v35` were measured before the three lookup repairs of 06:20, `v36` after them. The repairs are worth 5 or 6 messages of set 4 and took none away.
+- **The page built with it, in local Chromium** (build `04624206fc4020df`): the ten replay stories reach 143 nodes and 147 arrows, a profile in 9 of 10, nothing deleted; the longest reply 1.2 s; three conversations over all the operations, dragging by touch and mouse, questions, "all nodes except": no page error. Known: with auto-draw off and an empty board "Arrange everything as a ring." adds nodes.
 
 ## Why messages fail, by counting
 
@@ -40,7 +45,7 @@ Rewritten each time. Next steps, the owner's decisions and questions for the rev
 
 - **Not every gap was the data.** "The other one" had 1,848 messages and 20 of 35 right. In a message of two parts the first part wiped out which nodes had been mentioned, so the lookup of the second found nothing; the builder dropped the same conversations from the training data. Repaired; 24 of 35.
 - Of 296 failures of set 4, a lookup found nothing in 45; in the other 251 the policy itself chose wrongly.
-- Of 1,200 messages the model was trained on it still gets 93 wrong. Of 45 failures of set 4 read by hand, the text or the label was doubtful in 5.
+- **The labels are good.** Of 1,200 messages the model was trained on, the first pass still got 93 wrong; all 93 were read, and the label is doubtful in two or three. Of 45 failures of set 4 read by hand, text or label was doubtful in 5.
 
 **Hidden sets of the review, 03:45** (its numbers, 587 messages, in percent; A is the page, C the model that was in the slot then, `v34`): negations exact 67 for A and 74 for C; "all except X" 68 and 84; deletions asked and done 69 and 76; layout 38 and 52; lists 43 and 50; changes to a drawing, done / ignored / wrong, 79 / 17 / 4 and 77 / 17 / 6; a node that had to stay is gone after 12 and 7 of 587 messages. The slot has no such table yet.
 
@@ -67,7 +72,7 @@ All: job `starts162-whole-list`, step 0.00006, seed 731, `without=n:9c`. Set asi
 - **`check-batch.py`** reads every case set (`cc4be08`). It found one sentence of `othertools/outside` (u009) in the training data since an earlier day; it is out of every fit from `v36` on.
 - **Found on a page built with version 18, and repaired** (`20cc381`, `3b6ab47`): "Make nodes Alder, Birch, Cedar and Damson." named the first node "nodes Alder"; "Make Office wider." was refused for want of a number and now widens by a quarter; "Undo." with nothing to undo answers "There is nothing to undo.". The measures of the slot are the same before and after.
 
-- **Two lookup repairs, 06:20** (`22f30d2`, `8ce8068`): a later part of a message knows the nodes its earlier parts spoke of, "Colour Audit pink, and the other one teal."; a lookup that finds nothing reads the phrase to its end, "make the" of "make the all nodes like a database". Both attempts stay in the record.
+- **Three lookup repairs, 06:20** (`22f30d2`, `8ce8068`, `a658665`): a later part of a message knows the nodes its earlier parts spoke of, "Colour Audit pink, and the other one teal."; a lookup that finds nothing reads the phrase to its end, "make the" of "make the all nodes like a database"; "the other two" are two. Both attempts stay in the record.
 
 ## Known wrong
 

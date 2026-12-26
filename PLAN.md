@@ -1,6 +1,6 @@
 # Plan: desenarea în WebMeet
 
-Starea e în [status.md](status.md). Review-ul din [review.md](review.md) vine o dată la trei ore sau când îl cere proprietarul. Planul și starea se rescriu cel puțin o dată pe oră cât se lucrează. Scris pe 26 decembrie, 06:24.
+Starea e în [status.md](status.md). Review-ul din [review.md](review.md) vine o dată la trei ore sau când îl cere proprietarul. Planul și starea se rescriu cel puțin o dată pe oră cât se lucrează. Scris pe 26 decembrie, 06:43.
 
 ## Hotărârile proprietarului
 
@@ -37,39 +37,42 @@ Pe pagină e tot **3.0.174**; în noaptea asta nu s-a publicat nimic. Greșeli g
 7. **„Celălalt” nu era o lipsă din date** (06:10). Un mesaj ca „fă A roz și celălalt verde” se execută în două părți, iar prima ștergea ce noduri fuseseră pomenite înainte. Căutarea din partea a doua nu găsea nimic, oricât de bine ar fi ales modelul. Reparat; la fel și căutarea după o bucată de expresie („make the” din „make the all nodes”). Pe mesajele ținute deoparte: 6 câștigate, niciunul pierdut.
 8. **Propoziții lipite în date** (05:57): în 738 de conversații lipsea spațiul dintre două propoziții. Reparate în text; intră în antrenarea următoare.
 
-| procente | pe pagină | modelul propus acum | antrenarea în curs, după 2 din 3 treceri |
+| procente | pe pagină | antrenarea dinainte (v35) | **modelul propus** (v36) |
 | --- | ---: | ---: | ---: |
-| cereri obișnuite: desene întregi corecte | 62 | 63 | **67** |
-| desene în care dispare un nod care trebuia să rămână | 1,4 | 1,0 | **0,6** |
-| operațiile lipsă: mesaj făcut corect | 5 | 67 | **69** |
+| cereri obișnuite: pași făcuți | 80 | 80 | **84** |
+| pași ignorați / greșiți | 9 / 11 | 9 / 11 | **7 / 9** |
+| desene întregi corecte | 62 | 63 | **69** |
+| desene în care dispare un nod care trebuia să rămână | 1,4 | 1,0 | **0,8** |
+| operațiile lipsă: mesaj făcut corect | 5 | 67 | **70** |
 | cereri imposibile: spune că nu poate | 0 | 38 | **48** |
-| mesaje scrise, ținute deoparte: corecte | 68 | **84** | **84** |
+| mesaje scrise, ținute deoparte: corecte | 68 | 84 | **85** |
 
 ## Ce urmează, în ordine
 
-1. **Antrenarea în curs** (v36: datele despre capetele săgeților și numele decise de sintaxă) se termină pe la 06:33. Media celor trei treceri se pune în `models/review/candidate.zip` și se măsoară până pe la 06:50.
-2. **Alegerea între ea și modelul propus acum** (media lui v35): după desenele întregi, nodurile pierdute și tabelul review-ului.
-3. **Publicarea, o singură dată, înainte de ora 8**, cu cel mai bun dintre ele, după tabelul review-ului pe seturile ascunse, dacă e mai bun și nu șterge mai mult decât cel de pe pagină. Fereastra de acord la ștergere rămâne.
+1. **Antrenarea v36 e gata** (06:36) și măsurată: întrece modelul de pe pagină peste tot. E în `models/review/candidate.zip`; pagina cu ea e construită și încercată local.
+2. **Tabelul review-ului** pe seturile ascunse, pentru modelul acesta.
+3. **Publicarea, o singură dată, înainte de ora 8**, cu el, ca 4.0.175, după tabelul review-ului pe seturile ascunse, dacă e mai bun și nu șterge mai mult decât cel de pe pagină. Fereastra de acord la ștergere rămâne.
 4. **Dimineața: rezultatele, împreună cu proprietarul.**
-5. **Antrenarea următoare, cu runda 16 de date.** Runda e scrisă (4.585 de conversații, 6.171 de mesaje) și e comandată după cauze numărate cu `starts162/counted-gaps.py`, care pune alături câte mesaje învață un fel de cerere și cât de des reușește:
-   - fiecare săgeată cerută iese greșit cam o dată din șase, deci mesajele cu mai multe se strică repede: 83% cu o săgeată, 67% cu două, 52% cu trei–patru, 2 din 12 cu cinci sau mai multe. Cele cu trei–patru au crescut de la 3.880 la 4.580; **cele cu cinci sau mai multe doar de la 872 la 906: tot aici trebuie scris mai departe**;
+5. **Antrenarea următoare, cu runda 16 de date** (v37): rândurile se construiesc de la 06:27, antrenarea pornește singură după ele, pe la 07:15, și durează cam o oră și jumătate. Runda e scrisă (4.585 de conversații, 6.171 de mesaje) și e comandată după cauze numărate cu `starts162/counted-gaps.py`, care pune alături câte mesaje învață un fel de cerere și cât de des reușește:
+   - fiecare săgeată cerută iese greșit cam o dată din șase, deci mesajele cu mai multe se strică repede: 83% cu o săgeată, 67% cu două, 52% cu trei–patru, 2 din 12 cu cinci sau mai multe. Cele cu trei–patru au crescut de la 3.880 la 4.580; **cele cu cinci sau mai multe doar de la 872 la 906**, fiindcă scriitorii s-au oprit la minimul cerut; comanda următoare (`kinds-many.json`) cere cel puțin cinci în fiecare mesaj;
    - operațiile rare: refacerea de la 215 la 427, mutarea începutului unei săgeți de la 371 la 719, mărimile de la 194 la 370, grupurile de la 599 la 700;
    - o săgeată doar pomenită („acum că A duce la B, fă-l pe B verde”): de la 111 la 230, față de peste 5.000 în care e cerută;
    - verbe necunoscute modelului: 653, din care primele 160 acum.
-   Înainte de antrenare se refac conversațiile pe care constructorul le sărea din cauza greșelii cu „celălalt”. Cuvântul „help” apare deja de 278 de ori cu alt înțeles: acolo nu lipsesc date, cauza rămâne de găsit.
+   Pentru ea se refac și conversațiile pe care constructorul le sărea din cauza greșelii cu „celălalt”. Cuvântul „help” apare deja de 278 de ori cu alt înțeles: acolo nu lipsesc date, cauza rămâne de găsit.
 6. **Rundele de după**, fiecare schimbare măsurată separat:
-   - **etichete greșite în datele deja scrise.** Din 45 de eșecuri citite, la 5 textul sau eticheta noastră e discutabilă. Din 1.200 de mesaje pe care le-a învățat, modelul greșește încă 93: sunt primele de verificat;
+   - **runda 17 de date**, comandată (25 de fișiere): cel puțin cinci săgeți într-un mesaj, text dictat fără punctuație, cuvinte scrise pe o săgeată care există (20 din 30 reușite; de 2–3 ori modelul șterge săgeata în loc s-o eticheteze);
+   - **etichetele din date sunt bune.** Din 1.200 de mesaje pe care le-a învățat, modelul greșea încă 93; le-am citit pe toate, iar eticheta e discutabilă la două–trei. Lipsesc feluri de cereri, nu corectitudine;
    - **nume tăiate în două de cititorul de sintaxă** („paint shed”, cu „paint” luat drept verb): modelul nu are spre ce să arate, fiindcă numele întreg nu îi este oferit. Unealta scrisă pe 25 decembrie (versiunea 15) îi dă înapoi 12 din 25 de astfel de nume. A rămas neintegrată; câștigul e mic, dar principiul e corect. Cere reconstruirea datelor, altfel modelul ar învăța să nu folosească numele oferite;
    - **varianta rapidă** (`v32`): lăsată deoparte pentru că pierdea 17 noduri față de 13; de reluat pe datele noi, fiindcă viteza pe telefon contează;
    - **ipoteză:** în 146 din 343 de desene greșite lipsește un nod, pentru că modelul sare un nume. Mașina virtuală știe ce nume au rămas neatinse: i le arată modelului înainte să se oprească, iar el hotărăște dacă mai are ceva de făcut;
    - tăietorul de mesaje, neantrenat din 23 decembrie, și rândurile vechi din `old7`, refăcute cu uneltele de azi.
-7. **Cererile obișnuite, blocate la 80%**, și cei 12 pași greșiți la schimbări (review): de citit ce vede modelul acolo.
+7. **Cererile obișnuite**, 84% din pași după ce au stat mult la 80%, și cei 12 pași greșiți la schimbări (review): de citit ce vede modelul acolo.
 8. **O singură sursă pentru mulțimi** („restul”, „celelalte”, „ultimele două”): azi „restul” are două înțelesuri, în registrul mașinii virtuale și în căutare (review, punctul 4). Registrul știe acum și ce s-a pomenit în părțile dinainte ale mesajului (`22f30d2`). Tot acolo, „același lucru și pentru X”.
 9. **Cuvintele de gramatică scoase din unealta de desen**, prin biblioteca `soplang-nlu/lib/words`.
 
 ## Ce vreau verificat la review
 
-1. **Modelul din `models/review/candidate.zip`** pe aceleași cinci seturi ascunse, față de 3.0.174. De pe la 06:35 e acolo media lui v36 (versiunea 18), dacă iese mai bună; până atunci, media lui v35 (versiunea 17). Tabelul acesta e condiția publicării.
+1. **Modelul din `models/review/candidate.zip`** pe aceleași cinci seturi ascunse, față de 3.0.174. De la 06:36 e acolo media lui v36 (versiunea 18). Tabelul acesta e condiția publicării.
 2. **Cuvintele arătate în nume** (`770405e`): doar cele ale uneltelor; restul e ascuns de citirea sintactică. Ce se pierde față de o listă scoasă din mesaje?
 3. **Regula de golire reparată** (`077a9cf`): mai golește vreun mesaj ascuns desenul fără să fie cerut?
 4. **Căutarea după săgeată** (`30bd8f0`) și **cea citită până la capătul expresiei** (`8ce8068`): aleg vreodată alt nod decât cel spus?
