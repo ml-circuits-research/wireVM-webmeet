@@ -30,3 +30,15 @@ test('several arrows that match are asked about, and nothing is changed',async()
   // The question is said, without a line about the lookup before it.
   assert.equal(r.response,'Which object do you mean?')
 })
+
+test('a call that leaves the drawing says why: a question is taken back, or the request cannot be served',async()=>{
+  const reading=[[wire('n0','syntax.nominal',str('head','zoom'))]]
+  const cancel=()=>[{type:'tool.draw-cancel',args:{source:'user'}}],s=start(initial([['Pier','blue']]))
+  const run=state=>{const steps=cancel();return request(active,state,reading).predict({begin:()=>()=>steps.shift()??null})}
+  const before=active.host.saidAnswers
+  try{
+    active.host.saidAnswers=true
+    assert.equal((await run(s)).response,'I can’t do that, so I left the drawing unchanged.')
+    assert.equal((await run({...s,pending:['target','',[]]})).response,'I left the drawing unchanged.')
+  }finally{active.host.saidAnswers=before}
+})

@@ -71,8 +71,10 @@ export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same,scope,regist
     const entries=op==='help'?c.book.help:c.book.example
     answer(Object.entries(entries).map(([k,v])=>k+' — '+v.replaceAll('|',' → ')).join(' / '))
   }else if(op==='cancel'){
+    // With a question open it is taken back. With none open the policy found nothing to do for a request.
+    const open=pending
     pending=null
-    answer('I left the drawing unchanged.','unchanged')
+    answer(c.saidAnswers&&!open?'I can’t do that, so I left the drawing unchanged.':'I left the drawing unchanged.','unchanged')
   }else if(op==='export'){
     svg=render(c,scene)
     add('svg',ref('by',by),ref('revision',revision),str('digest',digest(svg)))
