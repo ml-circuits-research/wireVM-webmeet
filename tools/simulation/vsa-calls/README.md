@@ -51,6 +51,20 @@ The codes made by links are 0.73 to 0.89 alike for the wires to be told apart (`
 today are a clean-up too: a vector for each argument, compared with every wire that the schema allows, whose code goes through a learned
 matrix. Two things differ, learned codes and one vector an argument, and the trial does not separate them.
 
+Cheaper readings, all with the choice and pointers of today, four passes, held-out requests whole; the time is that of the reading alone for
+one decision over 85 wires, one thread (`speed.py`):
+
+| Reading | Whole requests | Tool | Arguments | Time |
+| --- | --- | --- | --- | --- |
+| five layers of attention | 71.3 | 93.3 | 86.3 | 4.96 ms |
+| two layers | 69.1 | 92.3 | 85.0 | 1.85 ms |
+| one layer | 67.5 | 91.9 | 83.7 | 0.94 ms |
+| the plain sum | 62.5 | 91.6 | 79.6 | 0.72 ms |
+| eight questions | 58.0 | 87.5 | 79.2 | 1.54 ms |
+| links only, then eight questions | 53.8 | 82.7 | 80.2 | 4.56 ms |
+
+The links were tried only with the eight questions after them, which are weak by themselves, so this says little of links alone.
+
 `where.mjs`: once the syntax is read (136 ms), a message takes 429 ms with wireVSS, 384 of them in the five layers, and 104 ms with toolVSS, 55
 of them in its sum. `speed.py` times the readings alone.
 
