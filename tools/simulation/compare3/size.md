@@ -23,4 +23,14 @@ The shared part was trained around a sum, which favours the first two fits. A di
 
 ## Result
 
-Not run yet.
+Run on 26 December, 14:43 to 15:33 (jobs `gpu-fe47eeac5019`, `gpu-861dd64d61f7`, `gpu-c237ed6f2afe`), 77,429 rows, eight passes each.
+
+| Fit | Numbers | Trained rows right, of 20,000 | Never trained, of 3,000 |
+| --- | ---: | ---: | ---: |
+| small sum, as today | 2,486,219 | 15,544 (78%) | 1,592 (53%) |
+| large sum | 4,726,027 | 15,704 (79%) | 1,584 (53%) |
+| one block of attention | 2,953,739 | 18,311 (92%) | 1,773 (59%) |
+
+The second case: **the sum is the cause.** Almost twice the numbers change nothing; one block that can go back to any wire, with fewer numbers than the large sum and a start that favoured the other two, learns 13 to 14 in 100 more of what it is taught and 6 in 100 more of what it is not. One fit of each kind.
+
+What follows: toolVSS is not made larger. It stays as the reference in the comparison. A small policy for a phone is to be sought as a wireVSS with fewer blocks, not as a larger sum.
