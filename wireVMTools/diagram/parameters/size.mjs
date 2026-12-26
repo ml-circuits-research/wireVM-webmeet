@@ -74,7 +74,8 @@ function candidates(c,scope){
           insert({direction},[p])
         }else insert({unclear:true},[p,...numbers])
       }else{
-        const size=sizes(c,key)
+        // "Twice as large": the factor is the measure, and the word after "as" says what is compared.
+        const size=group[i-1]?.key==='as'&&group.some(q=>field(book.magnitude,q.key))?undefined:sizes(c,key)
         if(size&&(Object.hasOwn(c.book.scale,key)||scope.markers.includes(p)))insert({size},[p])
       }
     }

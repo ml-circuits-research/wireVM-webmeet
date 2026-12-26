@@ -33,3 +33,15 @@ test('a side stretched without a number changes by a quarter, and by a number wr
   const args=parameters(c,scene,'stretch',{target:node.id,change:'wider.centre',distance:'wider'},said('make Office wider'))
   assert.equal(dimensions(c,edit(c,scene,'stretch',args)[0].objects[0])[0],w+Math.round(w/4))
 })
+
+test('"twice as large" is one measure, the factor, and "as large as you can" names a size',()=>{
+  const c={...runtime.host,parameterRules:{size:true}},scene=initial([['Office','navy']])
+  const said=text=>{
+    const words=text.split(' '),rows=words.map((v,i)=>wire('x'+i,'syntax.nominal',str(v==='twice'?'modifier':'head',v)))
+    rows.sourceOrder=words.map((value,i)=>({value,first:i,last:i,wires:['x'+i]}))
+    return requestScope([rows])
+  }
+  const width=text=>dimensions(c,edit(c,scene,'scale',parameters(c,scene,'scale',{target:'obj1',direction:'grow'},said(text)))[0].objects[0])[0]
+  assert.equal(width('make Office twice as large'),2*dimensions(c,scene.objects[0])[0])
+  assert.equal(width('make Office as large'),dimensions(c,{...scene.objects[0],size:'large'})[0])
+})
