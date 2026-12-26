@@ -1,6 +1,6 @@
 # Plan: desenarea în WebMeet
 
-Starea e în [status.md](status.md). Review-ul din [review.md](review.md) vine o dată la trei ore sau când îl cere proprietarul. Planul și starea se rescriu cel puțin o dată pe oră cât se lucrează. Scris pe 26 decembrie, 04:27.
+Starea e în [status.md](status.md). Review-ul din [review.md](review.md) vine o dată la trei ore sau când îl cere proprietarul. Planul și starea se rescriu cel puțin o dată pe oră cât se lucrează. Scris pe 26 decembrie, 05:27.
 
 ## Hotărârile proprietarului
 
@@ -33,21 +33,21 @@ Pe pagină e tot **3.0.174**; în noaptea asta nu s-a publicat nimic. Greșeli g
 5. **Noduri spuse prin săgeata lor** (04:10). „Cel dinainte de X”, „cine primește ceva de la X”: 1 din 20 reușite. Unealta de căutare le înțelege acum după săgeți, cu orice verb, și am scris 3.818 conversații pentru ele.
 6. **Lista mare de cuvinte strică numele** (04:24, prima trecere a antrenării în curs). Desenele cu un nume ca „search index” au scăzut de la 66% la 60%, celelalte au crescut de la 66% la 73%. Din antrenarea următoare, în nume decide iar analiza sintactică (hotărârea din 24 decembrie): modelul vede acolo doar cuvintele uneltelor, niciunul scos din mesaje.
 
-| procente | pe pagină | seara de 25 | + operații lipsă | + descrieri corectate |
+| procente | pe pagină | seara de 25 | + operații și descrieri | + lista nouă de cuvinte |
 | --- | ---: | ---: | ---: | ---: |
 | cereri de desen obișnuite: pași făcuți | 80 | 81 | 80 | 80 |
-| pași ignorați | 9 | 9 | 9 | 10 |
-| pași greșiți | 11 | 10 | 11 | 10 |
-| operațiile lipsă: mesaj făcut exact | 5 | 4 | 59 | **62** |
-| cereri imposibile: spune că nu poate | 0 | 0 | 43 | **43** |
-| mesaje scrise, ținute deoparte: exact | 68 | 79 | 78 | **81** |
+| pași ignorați | 9 | 9 | 10 | 9 |
+| pași greșiți | 11 | 10 | 10 | 11 |
+| operațiile lipsă: mesaj făcut exact | 5 | 4 | 62 | **67** |
+| cereri imposibile: spune că nu poate | 0 | 0 | **43** | 38 |
+| mesaje scrise, ținute deoparte: exact | 68 | 79 | 81 | **83** |
 
 Câștigul e la operațiile lipsă și la mesajele noi. Pe cererile obișnuite, setul vechi stă pe loc la 80%.
 
 ## Ce urmează, în ordine
 
-1. **Antrenarea cu lista nouă de cuvinte** (v35) se termină pe la 05:00, măsurată pe la 05:15. Cel mai bun model al ei ajunge în `models/review/candidate.zip` pe la 05:45.
-2. **Antrenarea următoare** (v36) pornește imediat după ea, cu runda nouă de date și cu lista separată pentru nume; gata pe la 06:25, măsurată pe la 06:45.
+1. **Antrenarea cu lista nouă de cuvinte** (v35) e gata: media celor trei treceri e în `models/review/candidate.zip` de la 05:27. Față de pagină: 67% la operațiile lipsă (5%), 83% la mesajele noi (68%), 63% desene întregi (62%).
+2. **Antrenarea următoare** (v36), cu runda nouă de date și cu numele decise de sintaxă, merge de la 05:09; gata pe la 06:35, măsurată pe la 06:50. O păstrez doar dacă o întrece pe prima.
 3. **Publicarea, o singură dată, înainte de ora 8**, cu cel mai bun dintre ele, după tabelul review-ului pe seturile ascunse, dacă e mai bun și nu șterge mai mult decât cel de pe pagină. Fereastra de acord la ștergere rămâne.
 4. **Dimineața: rezultatele, împreună cu proprietarul.**
 5. **Runda 16 de date, cerută de cuvintele necunoscute** (ideea proprietarului, 04:36). Un cuvânt rar arată ce lipsește din date: cu toate cuvintele cunoscute, 83% din mesajele noi ies exact, cu un verb necunoscut 71%. `starts162/lacking-words.py` compară verbele din 163.651 de mesaje de desen și din textele generale cu lista modelului: lipsesc 653, printre primele „align”, „plot”, „display”, „rotate”, „distribute”. Primele 400 sunt în `kinds-verbs.json`, câte 10 pentru fiecare din 40 de apeluri. Se scriu după publicare, ca să nu se termine abonamentul înaintea ei. Pasul se repetă la fiecare rundă. În 118 din 213 mesaje cuvântul necunoscut era o bucată de nume citită greșit de cititorul de sintaxă: lista arată și greșelile lui.
@@ -62,7 +62,7 @@ Câștigul e la operațiile lipsă și la mesajele noi. Pe cererile obișnuite, 
 
 ## Ce vreau verificat la review
 
-1. **Pe la 05:45, modelul nou din `models/review/candidate.zip`** (versiunea 17) pe aceleași cinci seturi ascunse, față de 3.0.174. Tabelul acesta e condiția publicării.
+1. **Acum, modelul nou din `models/review/candidate.zip`** (versiunea 17, media lui v35) pe aceleași cinci seturi ascunse, față de 3.0.174. Tabelul acesta e condiția publicării.
 2. **Cuvintele arătate în nume** (`770405e`): doar cele ale uneltelor; restul e ascuns de citirea sintactică. Ce se pierde față de o listă scoasă din mesaje?
 3. **Regula de golire reparată** (`077a9cf`): mai golește vreun mesaj ascuns desenul fără să fie cerut?
 4. **Căutarea după săgeată** (`30bd8f0`): alege vreodată alt nod decât cel spus?
