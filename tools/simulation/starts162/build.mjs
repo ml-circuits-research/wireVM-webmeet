@@ -413,8 +413,36 @@ async function act(state,input,ops,row,mode){
       return true
     }
   }
+  // From version 19 the same is done to all the arrows that an expression finds by one call: "remove all the arrows
+  // except the one from Mill to Oven", "make every arrow run the other way".
+  const swept=at=>{
+    const op=ops[at][0],run=[]
+    for(let k=at;k<ops.length&&ops[k][0]===op;k++)run.push(ops[k])
+    if(run.length<2||run.every(o=>value(o[1])&&value(o[2])))return
+    const meant=run.map(o=>[...want].find(([,e])=>e.kind==='edge'&&e.start===ids.get(low(o[1]))&&e.end===ids.get(low(o[2])))?.[0])
+    if(meant.some(k=>!k))return
+    const context=()=>Object.assign(requestScope(sentences(syntax,sourceOrder)),{references:[...known].map(id=>({id}))})
+    const query=values.filter(w=>said(w).split(' ').some(k=>lookupBook.kind[k]==='edge'||parameterBook.nodeWord.includes(k)&&!parameterBook.nodeNoun.includes(k))).sort((x,y)=>said(x).length-said(y).length).find(w=>{
+      const r=findParameters(active.host,state.scene,get(w,'text'),state.focus??'',context())
+      return r.objects.length===meant.length&&r.objects.every(k=>meant.includes(k))
+    })?.id
+    if(!query)return
+    const type=op==='unlink'?'tool.draw-delete':'tool.draw-reverse',key=op==='unlink'?'target':'edge'
+    calls.push({type:'tool.draw-find',args:{query}});found.push(meant)
+    calls.push(enc=>({type,args:{[key]:last(enc,type,key)}}))
+    for(const k of meant){
+      rowUsed.add(k)
+      const e=want.get(k)
+      if(op==='unlink')want.delete(k)
+      else [e.start,e.end]=[e.end,e.start]
+    }
+    for(let k=at+1;k<at+run.length;k++)inRow.add(k)
+    tally('one call for a row of arrows')
+    return true
+  }
   for(const [at,[op,a,b,c]] of ops.entries()){
     if(inRow.has(at))continue
+    if((op==='unlink'||op==='reverse')&&active.host.setTargets>1&&swept(at))continue
     if(op==='arrow'&&active.host.setTargets>1&&fan(at))continue
     if(rows.has(at)){
       const run=rows.get(at),d=rowFind.get(at)
