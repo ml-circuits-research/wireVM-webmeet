@@ -1,10 +1,10 @@
-# Status · 26 December 2026, 07:39
+# Status · 26 December 2026, 07:51
 
 Rewritten each time. Next steps, the owner's decisions and questions for the review: [PLAN.md](PLAN.md). The other session's answer: [review.md](review.md).
 
 **On the page: wireVSS 4.0.175**, since 26 December, 06:57 (nlu-demo `e4b23ad6`, tag `webmeet-4.0.175`, build `04624206fc4020df`, archive `d9aa192020ea7dd3…`, **version 18** of execution, tools of `bf980a5`, reader package `fff88f4e…` of soplang-nlu `86808dec`). It is the mean of the three passes of `runs/v36` and replaces 3.0.174. Published once, at the end of the round, as the owner asked on 25 December, 23:29, after the review of 06:55: on its five hidden sets every line is equal or better, and nodes lost unasked fall from 14 to 5. The 136 files of the build on the public page are the ones checked here.
 
-**`models/review/candidate.zip`** is the same archive. The next candidate is `v37`: job `gpu-2cd2504931e8`, started 07:09 from the mean of `v36` on 113,007 rows (round 16 and the repaired conversations), three passes, ends about 08:40.
+**`models/review/candidate.zip`** is the same archive. The next candidate is `v37`: job `gpu-2cd2504931e8`, started 07:09 from the mean of `v36` on 113,007 rows (round 16 and the repaired conversations), three passes, ends about 08:40. Its first pass, 07:41: 706 whole drawings (first pass of `v36`: 696), set 2 229 of 325 with 11 that destroy a node (`v36`: 227 and 14), set 3 21 of 40 (19).
 
 ## Measured, in percent
 
@@ -91,7 +91,8 @@ Changed in the night, versions 16 to 18 of execution: see `git log` and the rele
 
 - **Fault 1 above, on the page**, behind the question to the visitor.
 - "Chain Harbour, Mill and Archive." deleted the three nodes: the policy does not know the verb. Round 17.
-- "Connect Harbour to all the others." draws 3 of 7 arrows: no arrow call takes a row of nodes.
+- "Connect Harbour to all the others." draws 3 of 7 arrows: one call an arrow, to nodes the policy is not shown. Version 19 of execution (branch `arrows-to-rows`, `f63535c`) lets one call draw them all and one call reverse a set of arrows; it needs a fit, the one after `v37`.
+- "Take Bird hide and make it a hexagon." deletes the node: 4 taught messages of 99,398 say it so. Round 17.
 - Not possible today: "the same colour as Kiln", "reverse all the arrows", "the same again for X".
 - One hidden case of the review resizes 10 nodes for one; 12 requests of the same kind written here were right. Cause not found.
 - 186 taught conversations with "everything else" or "all the others", and those with sets of arrows, were built with the old lookup. To be built again for the fit after `v37`.

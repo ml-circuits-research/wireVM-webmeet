@@ -1,6 +1,6 @@
 # Plan: desenarea în WebMeet
 
-Starea e în [status.md](status.md). Review-ul din [review.md](review.md) vine o dată la trei ore sau când îl cere proprietarul. Planul și starea se rescriu cel puțin o dată pe oră cât se lucrează. Scris pe 26 decembrie, 07:39.
+Starea e în [status.md](status.md). Review-ul din [review.md](review.md) vine o dată la trei ore sau când îl cere proprietarul. Planul și starea se rescriu cel puțin o dată pe oră cât se lucrează. Scris pe 26 decembrie, 07:51.
 
 ## Hotărârile proprietarului
 
@@ -51,15 +51,17 @@ Pe toate seturile cifrele rămân practic aceleași: seturile nu conțin aproape
 
 1. **De discutat cu proprietarul dimineața:** publicăm reparațiile acum, ca 4.0.176, sau împreună cu modelul următor?
 2. **Modelul următor (v37)** se antrenează din 07:09, până pe la 08:40. A primit runda 16 de date: 4.585 de conversații. Se măsoară pe toate seturile și se compară cu 4.0.175; dacă e mai bun, merge la review.
-3. **Runda 17 de date**, 49 de fișiere, scrisă de la 07:41. E comandată din ce lipsește, numărat pe greșelile lui 4.0.175:
+3. **Runda 17 de date**, 60 de fișiere, în lucru de la 07:41. E comandată din ce lipsește, numărat pe greșelile lui 4.0.175:
    - redenumiri spuse fără cuvântul „rename”: 10 din cele 26 de schimbări greșite; „replace” și „shorten” nu apar deloc în date;
    - săgeți spuse începând cu capătul lor: 6 din 26; cam 150 de mesaje din 43.954;
    - mărimi schimbate cu o treaptă sau de câteva ori: 98 și 39 de mesaje;
    - noduri legate cu alte verbe („chain”, „string”): 106 mesaje, iar modelul a șters nodurile în loc să le lege;
-   - „A cu B, B cu C”: 5 mesaje; un nod legat de toate celelalte; cel puțin cinci săgeți într-un mesaj; text dictat.
+   - „A cu B, B cu C”: 5 mesaje; un nod legat de toate celelalte; cel puțin cinci săgeți într-un mesaj; text dictat;
+   - „ia X și fă-l …”: 4 mesaje din 99.398; modelul citește „ia” drept „scoate” și șterge nodul;
+   - toate săgețile deodată: 3 mesaje cer ștergerea lor, niciunul întoarcerea lor.
 4. **Antrenarea de după**, cu runda 17, lista de cuvinte refăcută și conversațiile cu „tot restul” (186) reconstruite cu uneltele reparate.
 5. **Ipoteză: numele sărite.** Din 327 de desene greșite, la 117 lipsește un nod. Jumătate din numele lipsă (81 din 161) i-au fost oferite modelului și nu le-a folosit. De încercat să i se arate ce nume au rămas neatinse înainte să se oprească; el hotărăște dacă mai are ceva de făcut.
-6. **O săgeată către mai multe noduri deodată.** „Leagă Harbour de toate celelalte” face 3 săgeți din 7, fiindcă apelul primește un singur nod. Schimbă ce i se arată modelului, deci cere o antrenare.
+6. **Un singur apel pentru mai multe săgeți** (versiunea 19 de execuție, gata pe ramura `arrows-to-rows`, cu teste). „Leagă Harbour de toate celelalte” cerea câte un apel pentru fiecare nod, iar modelul făcea 3 săgeți din 7. Acum căutarea dă mulțimea, iar unealta face săgețile; la fel pentru „întoarce toate săgețile”. Nu ajută modelul de pe pagină: intră cu antrenarea de la punctul 4. Din datele scrise, 153 de rânduri enumerau astfel de săgeți una câte una; acum 11.
 7. **Din review:** golirea desenului cerută de verbul propoziției, nu de un cuvânt de oriunde; „many” și „number” într-o carte a uneltei; mărirea unui nod care le mărește pe toate zece (pe 12 cereri scrise de mine nu s-a repetat).
 8. **Mai târziu:** numele tăiate în două de cititor; varianta rapidă pentru telefon, pe datele noi; tăietorul de mesaje, neantrenat din 23 decembrie; rândurile vechi din `old7`; o singură sursă pentru mulțimi; cuvintele de gramatică scoase din unealta de desen.
 
