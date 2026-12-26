@@ -100,14 +100,15 @@ export function findParameters(c,scene,query,focus,context){
   if(!c.parameterRules?.lookup)return lookedUp(c,scene,query,focus,context)
   const whole=wholePhrase(c,scene,context.parts,query),kinds=(c.lookupBook??defaults).kind
   if(!whole)return lookedUp(c,scene,query,focus,context)
-  // A hint that holds the word for all says less than its phrase: "everything" of "everything else", "delete all" of
-  // "delete all the lines", which took the nodes for the lines (26 December). There the phrase goes first, and where
-  // it speaks of arrows the hint alone may not find nodes. Any other hint goes before its phrase.
-  const ofAll=folded(query).split(' ').some(w=>book.universal.includes(w)||said.rest.includes(w))
-  const result=lookedUp(c,scene,ofAll?whole:query,focus,context)
+  // A hint that stops at the word for all can say another thing than its phrase: "everything" of "everything else",
+  // "delete all" of "delete all the lines", which took the nodes for the lines (26 December). Where the phrase says
+  // what is left, or speaks of arrows, it goes first, and the hint alone may not find nodes in place of arrows.
+  const hint=folded(query).split(' '),phrase=folded(whole).split(' ').filter(w=>!hint.includes(w))
+  const arrows=phrase.some(w=>isEdge(kinds,{key:w})),first=arrows||phrase.some(w=>said.rest.includes(w))
+  const result=lookedUp(c,scene,first?whole:query,focus,context)
   keepHint(context,query)
-  if(result.status!=='missing'||ofAll&&folded(whole).split(' ').some(w=>isEdge(kinds,{key:w})))return result
-  const again=lookedUp(c,scene,ofAll?query:whole,focus,context)
+  if(result.status!=='missing'||arrows)return result
+  const again=lookedUp(c,scene,first?query:whole,focus,context)
   keepHint(context,query)
   if(again.status==='found')return again
   context.notes.pop()
