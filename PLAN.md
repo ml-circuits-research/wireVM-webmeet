@@ -1,6 +1,6 @@
 # Plan: desenarea în WebMeet
 
-Starea e în [status.md](status.md). Review-ul din [review.md](review.md) vine o dată la trei ore sau când îl cere proprietarul. Planul și starea se rescriu cel puțin o dată pe oră cât se lucrează. Scris pe 26 decembrie, 06:43.
+Starea e în [status.md](status.md). Review-ul din [review.md](review.md) vine o dată la trei ore sau când îl cere proprietarul. Planul și starea se rescriu cel puțin o dată pe oră cât se lucrează. Scris pe 26 decembrie, 06:51.
 
 ## Hotărârile proprietarului
 
@@ -53,7 +53,7 @@ Pe pagină e tot **3.0.174**; în noaptea asta nu s-a publicat nimic. Greșeli g
 2. **Tabelul review-ului** pe seturile ascunse, pentru modelul acesta.
 3. **Publicarea, o singură dată, înainte de ora 8**, cu el, ca 4.0.175, după tabelul review-ului pe seturile ascunse, dacă e mai bun și nu șterge mai mult decât cel de pe pagină. Fereastra de acord la ștergere rămâne.
 4. **Dimineața: rezultatele, împreună cu proprietarul.**
-5. **Antrenarea următoare, cu runda 16 de date** (v37): rândurile se construiesc de la 06:27, antrenarea pornește singură după ele, pe la 07:15, și durează cam o oră și jumătate. Runda e scrisă (4.585 de conversații, 6.171 de mesaje) și e comandată după cauze numărate cu `starts162/counted-gaps.py`, care pune alături câte mesaje învață un fel de cerere și cât de des reușește:
+5. **Antrenarea următoare, cu runda 16 de date** (v37): cele 113.007 rânduri noi sunt construite (06:51) și se împachetează; antrenarea pornește singură după aceea și durează cam o oră și jumătate. Runda e scrisă (4.585 de conversații, 6.171 de mesaje) și e comandată după cauze numărate cu `starts162/counted-gaps.py`, care pune alături câte mesaje învață un fel de cerere și cât de des reușește:
    - fiecare săgeată cerută iese greșit cam o dată din șase, deci mesajele cu mai multe se strică repede: 83% cu o săgeată, 67% cu două, 52% cu trei–patru, 2 din 12 cu cinci sau mai multe. Cele cu trei–patru au crescut de la 3.880 la 4.580; **cele cu cinci sau mai multe doar de la 872 la 906**, fiindcă scriitorii s-au oprit la minimul cerut; comanda următoare (`kinds-many.json`) cere cel puțin cinci în fiecare mesaj;
    - operațiile rare: refacerea de la 215 la 427, mutarea începutului unei săgeți de la 371 la 719, mărimile de la 194 la 370, grupurile de la 599 la 700;
    - o săgeată doar pomenită („acum că A duce la B, fă-l pe B verde”): de la 111 la 230, față de peste 5.000 în care e cerută;
@@ -64,7 +64,7 @@ Pe pagină e tot **3.0.174**; în noaptea asta nu s-a publicat nimic. Greșeli g
    - **etichetele din date sunt bune.** Din 1.200 de mesaje pe care le-a învățat, modelul greșea încă 93; le-am citit pe toate, iar eticheta e discutabilă la două–trei. Lipsesc feluri de cereri, nu corectitudine;
    - **nume tăiate în două de cititorul de sintaxă** („paint shed”, cu „paint” luat drept verb): modelul nu are spre ce să arate, fiindcă numele întreg nu îi este oferit. Unealta scrisă pe 25 decembrie (versiunea 15) îi dă înapoi 12 din 25 de astfel de nume. A rămas neintegrată; câștigul e mic, dar principiul e corect. Cere reconstruirea datelor, altfel modelul ar învăța să nu folosească numele oferite;
    - **varianta rapidă** (`v32`): lăsată deoparte pentru că pierdea 17 noduri față de 13; de reluat pe datele noi, fiindcă viteza pe telefon contează;
-   - **ipoteză:** în 146 din 343 de desene greșite lipsește un nod, pentru că modelul sare un nume. Mașina virtuală știe ce nume au rămas neatinse: i le arată modelului înainte să se oprească, iar el hotărăște dacă mai are ceva de făcut;
+   - **ipoteză: numele sărite.** Din 327 de desene greșite ale lui v36, la 117 lipsește un nod, în total 161 de nume. 29 nu i-au fost oferite întregi (le-a tăiat cititorul), la 51 a ales altă tăietură a numelui, iar 81 le-a sărit pur și simplu, deși le avea în față. Le sare aproape la fel de des la începutul mesajului (7%), la mijloc (8%) și la sfârșit (10%), deci nu din cauza listelor lungi. Mașina virtuală știe ce nume au rămas neatinse, modelul nu: de încercat să i le arate înainte să se oprească, iar el să hotărască dacă mai are ceva de făcut;
    - tăietorul de mesaje, neantrenat din 23 decembrie, și rândurile vechi din `old7`, refăcute cu uneltele de azi.
 7. **Cererile obișnuite**, 84% din pași după ce au stat mult la 80%, și cei 12 pași greșiți la schimbări (review): de citit ce vede modelul acolo.
 8. **O singură sursă pentru mulțimi** („restul”, „celelalte”, „ultimele două”): azi „restul” are două înțelesuri, în registrul mașinii virtuale și în căutare (review, punctul 4). Registrul știe acum și ce s-a pomenit în părțile dinainte ale mesajului (`22f30d2`). Tot acolo, „același lucru și pentru X”.

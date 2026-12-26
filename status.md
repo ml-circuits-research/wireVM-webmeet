@@ -1,4 +1,4 @@
-# Status · 26 December 2026, 06:43
+# Status · 26 December 2026, 06:51
 
 Rewritten each time. Next steps, the owner's decisions and questions for the review: [PLAN.md](PLAN.md). The other session's answer: [review.md](review.md).
 
@@ -83,4 +83,4 @@ All: job `starts162-whole-list`, step 0.00006, seed 731, `without=n:9c`. Set asi
 
 ## Data and tools
 
-Batch `starts162`: 98,749 written messages. Round 16, 05:50 to 06:15, ordered by the counts above: 4,585 conversations, 6,171 messages, half by Sonnet 5.6 and half by Haiku 5.5; no fit has it yet. In 738 conversations of the last rounds two sentences were joined without a space; repaired in the text, the fits up to `v36` were trained before that. Reader: the end of a line now divides two names. 349 tests, audit passes.
+Batch `starts162`: 98,749 written messages. Round 16, 05:50 to 06:15, ordered by the counts above: 4,585 conversations, 6,171 messages, half by Sonnet 5.6 and half by Haiku 5.5; its 113,007 rows, with the repaired conversations of earlier rounds, were built at 06:51 for the next fit, `v37`, which starts by itself from the mean of `v36`. In 738 conversations of the last rounds two sentences were joined without a space; repaired in the text, the fits up to `v36` were trained before that. Reader: the end of a line now divides two names. 349 tests, audit passes.
