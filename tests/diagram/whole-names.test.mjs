@@ -85,13 +85,13 @@ test('one subject and a list of objects: an arrow between two objects is moved t
   assert.deepEqual(parameters(c,scene,'arrow',{from:'obj3',to:'obj2'},one),{from:'obj3',to:'obj2'})
 })
 
-test('a hint that runs on past its name is cut where the reading shows the end',()=>{
-  // A lower-case word with the verb role.
+test('a name of several words stands as the policy chose it',()=>{
+  // Also where the reader takes its last word for a verb: the policy was offered "Cat" alone too.
   const rows=[wire('x0','syntax.nominal',str('head','Cat')),
     wire('x1','syntax.clause',str('form','declarative'),str('verb','points'),ref('subject','x0')),
     wire('x2','syntax.relation',str('marker','to'),ref('from','x1'),ref('to','x3')),wire('x3','syntax.nominal',str('head','Mouse'))]
   rows.sourceOrder=[['Cat','x0'],['points','x1'],['to','x2'],['Mouse','x3']].map(([value,id],i)=>({value,first:i,last:i,wires:[id],symbol:false}))
-  assert.equal(parameters(c,initial([]),'node',{name:'Cat points'},requestScope([rows])).name,'Cat')
+  assert.equal(parameters(c,initial([]),'node',{name:'Cat points'},requestScope([rows])).name,'Cat points')
   // A capitalised word keeps its place in a name even where the reader takes it for a verb.
   rows[1]=wire('x1','syntax.clause',str('form','declarative'),str('verb','Points'),ref('subject','x0'))
   rows.sourceOrder[1].value='Points'
@@ -99,11 +99,11 @@ test('a hint that runs on past its name is cut where the reading shows the end',
   // A word of connection inside a name stays: only the role the reader gives ends a name.
   assert.equal(name(read('add',['Contract','after','Service'],'please'),'Contract after Service'),'Contract after Service')
   assert.equal(name(read('add',['Sales','leads'],'and','Marketing'),'Sales leads'),'Sales leads')
-  // The word for a node after a capitalised name, and not after a lower-case one.
-  assert.equal(name(read('draw',['a','Production','box']),'Production box'),'Production')
+  // What is written on an arrow is no name: "on failure", "next week".
+  assert.equal(name(read('draw',['a','Production','box']),'Production box'),'Production box')
+  assert.equal(name(read('say',['on','failure']),'on failure'),'on failure')
   assert.equal(name(read('rename','it',['Royal','box']),'Royal box'),'Royal box')
   assert.equal(name(read('a',['letter','box']),'letter box'),'letter box')
-  // The word for an arrow can end a name.
   assert.equal(name(read('call','it',['North','arrow']),'North arrow'),'North arrow')
 })
 

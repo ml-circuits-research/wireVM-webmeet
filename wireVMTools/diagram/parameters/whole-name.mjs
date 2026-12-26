@@ -75,6 +75,15 @@ function resolvedName(c,scene,a,context){
       throw Object.assign(Error('“'+hint+'” is not written as a name, so '+(a.target?'nothing was renamed.':'no node was added for it.')),
         {resolution:{...note('name',a,scope,'refuse',undefined,spans[0],'no word of the hint is written as a name'),overrode:false}})
   }
+  // The policy is offered every piece of the message, "Flight Kitchen" beside "title Flight Kitchen" and "Kitchen".
+  // Where it chose several words it chose where the name begins and ends, and nothing is added or cut but an article
+  // or its like before it. One word may be a piece of the name: "Run" of "the Ski Run". What is written on an arrow is no name.
+  // Counted on 26 December: among calls known to be right, the rows of round seventeen, the rule changed 220 names,
+  // "on failure" to "failure"; over 1,649 messages played by the policy it repaired 5 and spoiled 3.
+  if(spans.length&&(folded(hint).includes(' ')||scene.objects.find(o=>o.id===a.target)?.kind==='edge')){
+    const said=spans[0],from=said.length>1&&book.determiner.includes(said[0].value)?1:0
+    return from?accept(said.slice(from),'without the article before the name'):note('name',a,scope,'hint',{name:hint},said,'the words that the policy chose')
+  }
   if(spans.length>1){
     // Grow while at least two mentions, and most of them, agree on the neighbouring word.
     let group=spans.map(s=>[s[0].index,s.at(-1).index]),grown=false
@@ -98,48 +107,14 @@ function resolvedName(c,scene,a,context){
     const [i,j]=group[0],r=accept(all.slice(i,j+1),grown?'same words at every mention':'whole name at every mention')
     if(r)return r
   }
-  if(spans.length===1&&spans[0].length>1){
-    // The hint as a whole is said once. Is it a repeated name with a stray word at one end?
-    const s=spans[0],shorter=[]
-    for(let i=0;i<s.length;i++)for(let j=s.length;j>i;j--){
-      if(j-i===s.length||i&&j<s.length)continue
-      const kept=s.slice(i,j),cut=[...s.slice(0,i),...s.slice(j)]
-      // A capital or a figure inside the sentence is part of a name: "Server One and Server Two", "Store A".
-      if(occurrences(all,words(kept)).length>1&&cut.some(p=>!edge(p)&&!(title(p)&&inside(p))))shorter.push(kept)
-    }
-    shorter.sort((x,y)=>y.length-x.length)
-    const r=shorter[0]&&accept(shorter[0],'the name said elsewhere, without the stray word')
-    if(r)return r
-  }
   if(spans.length){
-    const first=p=>!all[p.index-1]||p.sentence!==all[p.index-1].sentence
     const starts=p=>!all[p.index-1]||p.sentence!==all[p.index-1].sentence||p.boundary
     // What the drawing itself can say about a node, such as its kind, colour or shape, is not its name.
     const generic=p=>(p.value===p.key||starts(p))&&(book.nodeWord.includes(p.key)||
       Object.hasOwn(c.ink,p.key)||Object.hasOwn(c.book.shape,p.key)||Object.hasOwn(c.book.scale,p.key))
-    // A function word before the name is not part of it, unless written as one inside the sentence. After the name
-    // it may well be: "Stage left", "Sign up", "Check in".
-    const stray=p=>!p.literal&&(p.value===p.key||starts(p))&&
-      (outer.has(p.key)||book.nodeWord.includes(p.key)&&!all[p.index-1]?.symbol&&(p.value===p.key||first(p))||p.roles.some(r=>r==='marker'||r==='auxiliary'))
     let [i,j]=[spans[0][0].index,spans[0].at(-1).index]
     const [a0,b0]=[i,j]
-    while(i<j&&stray(all[i]))i++
-    // A hint can run on past its name, into what the sentence says about the node. Three ends are plain in the
-    // reading. A lower-case word that the reader gives the verb role. The word for a node after a capitalised name
-    // in a nominal that opens with a small word: "a Production box". A single letter or figure that numbers the
-    // next item of a list: "coil yard b) scale house".
-    const plain=p=>!p.literal&&p.value===p.key
-    // Only the role the reader gives counts. A cut at a word of connection was tried: it broke names that hold
-    // one, "Contract after Service", in 0.25 of 100 earlier rows. "Cat points", read as one nominal, is for the reader.
-    const verb=all.slice(i+1,j+1).find(p=>plain(p)&&p.roles.includes('verb'))
-    if(verb)j=verb.index-1
-    // "a Production box": the nominal opens with a small word, then the name, then the word for a node. A name that
-    // ends in such a word stands without one: "rename it Royal box".
-    const opened=(q=>!!q&&outer.has(q.key)&&q.wires.some((w,k)=>q.types[k]==='syntax.nominal'&&all[i].wires.includes(w)))(all[i-1])
-    if(i<j&&plain(all[j])&&book.nodeNoun.includes(all[j].key)&&title(all[j-1])&&opened)j--
-    if(i<j&&/^[\p{L}\p{N}]$/u.test(all[j].value)&&all[j+1]?.symbol&&all[j+1].key===')')j--
-    const cut=i!==a0||j!==b0
-    // Then the rest of the one nominal that the syntax reader gave these words.
+    // The rest of the one nominal that the syntax reader gave this word.
     const joined=(p,q)=>near(p,q)&&p.wires.some((w,k)=>p.types[k]==='syntax.nominal'&&q.wires.includes(w))
     // A name keeps its style: no lower-case word after a capitalised one, nothing after its number.
     const follows=(p,q)=>!(title(p)&&!title(q))&&!/^\d+$/.test(p.value)
@@ -154,14 +129,13 @@ function resolvedName(c,scene,a,context){
         if(other(i-1)){i=a;break}
         i--
       }
-      while(all[j+1]&&joined(all[j],all[j+1])&&edge(all[j+1])&&follows(all[j],all[j+1])&&!generic(all[j+1])&&
-        (spans[0].length===1||/^\d+$/.test(all[j+1].value))){
+      while(all[j+1]&&joined(all[j],all[j+1])&&edge(all[j+1])&&follows(all[j],all[j+1])&&!generic(all[j+1])){
         if(other(j+1)){j=b;break}
         j++
       }
     }
-    if((cut||i!==a0||j!==b0)&&j-i<5){
-      const r=accept(all.slice(i,j+1),cut?'without the words after the name':'the whole nominal')
+    if((i!==a0||j!==b0)&&j-i<5){
+      const r=accept(all.slice(i,j+1),'the whole nominal')
       if(r)return r
     }
   }
