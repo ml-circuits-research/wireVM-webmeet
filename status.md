@@ -1,10 +1,10 @@
-# Status · 26 December 2026, 16:55
+# Status · 26 December 2026, 17:10
 
 Rewritten each time; earlier states are in git. Next steps, the owner's decisions and questions for the review: [PLAN.md](PLAN.md). The other session's answer: [review.md](review.md).
 
 **On the page: wireVSS 5.0.177**, since 26 December, 15:29 (nlu-demo tag `webmeet-5.0.177`, build `8398699361368378`, all 372 public files equal to the checked ones). wireVSS is `v38` (`e891027d37dd…`, also in `models/review/candidate.zip`): the mean of three passes over 608,149 rows from the mean of `v37` (job `gpu-64969b015811`, `starts162-whole-list`, step 0.00006, seed 731, `without=n:9c`), version 19 of execution, tools of `a8e33f6`, reader package `fff88f4e…` of soplang-nlu `86808dec`, splitter `cutter-r3.json`. toolVSS is `3a123829051c…`, fitted on the same rows. All four models have the same 74 tools; the external one answers again.
 
-**No model is proposed now.** The rows of the next fit, `v39`, were built under version 20 by 16:30 (`4398ddc`: 599,227 rows, and 23,447 about things that are not on the drawing). Round 21, numbers of nodes without names, is being written and is built beside them.
+**No model is proposed now.** The rows of the next fit, `v39`, were built under version 20 by 16:30 (`4398ddc`: 599,227 rows, and 23,447 about things that are not on the drawing). Beside them: rounds 20 and 21 (29,603 rows; 30 boards without a list of arrows had stopped the checker and are repaired), 7,240 told sentences put back, and round 22 (2,487 rows), amounts that come off a node, written because `v38` deletes the node at "take a step off it". They are being packed; the trial and the fit are queued behind the second fit of toolLLM. On `main`, not on the page: one rule for deletions in place of three (`wireVMTools/diagram/parameters/removal.mjs`), 384 tests pass, the audit passes; its effect on the sets is not measured yet.
 
 What is new in its rows: every written conversation was built again by the tools of one commit, five versions of the names each (earlier rows came from builds of different days and contradicted each other); round 17; 7,018 rows of questions of fact (batch `knowledge163`), which had been in no fit since the summer set. Of `old7`, 199,240 rows of version 7, only the conversations with calls of the profile or of the knowledge tool stay, 77,634 rows.
 
