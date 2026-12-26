@@ -21,3 +21,10 @@ test('a message with none of these does not',()=>{
 test('a word inside a quoted name is no sign',()=>{
   assert.equal(asksRemoval(said('colour Drop gold',[],['Drop'])),false)
 })
+
+test('a verb read together with its particle is a sign: "take away", "out of"',()=>{
+  const joined=(...keys)=>({parts:keys.map((key,index)=>({value:key,key,index,sentence:0,literal:/^[A-Z]/.test(key),symbol:false,roles:[],types:[],wires:[]}))})
+  assert.equal(asksRemoval(joined('take away','Kiln')),true)
+  assert.equal(asksRemoval(joined('get','Kiln','out of','there')),true)
+  assert.equal(asksRemoval(joined('look at','Kiln')),false)
+})
