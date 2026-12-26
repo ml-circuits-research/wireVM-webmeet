@@ -1,6 +1,6 @@
 # Plan: desenarea în WebMeet
 
-Starea e în [status.md](status.md). Review-ul din [review.md](review.md) vine o dată la trei ore sau când îl cere proprietarul. Planul și starea se rescriu cel puțin o dată pe oră cât se lucrează. Scris pe 26 decembrie, 00:41.
+Starea e în [status.md](status.md). Review-ul din [review.md](review.md) vine o dată la trei ore sau când îl cere proprietarul. Planul și starea se rescriu cel puțin o dată pe oră cât se lucrează. Scris pe 26 decembrie, 01:04.
 
 ## Hotărârile proprietarului
 
@@ -22,29 +22,25 @@ Starea e în [status.md](status.md). Review-ul din [review.md](review.md) vine o
 
 ## Unde suntem
 
-Pe pagină: **wireVSS 3.0.174** (25 decembrie, 15:33). În pregătire: **3.1.175**, cu un model antrenat pe toate datele, inclusiv cele 53.210 de mesaje scrise ieri. Pe seturile de dezvoltare:
+Pe pagină: **wireVSS 3.0.174** (25 decembrie, 15:33). Modelul antrenat pe toate datele de ieri e mai bun la ce măsuram: 672 de desene întregi din 1.049, față de 649, și tot atâtea ștergeri greșite (10).
 
-| Ce se măsoară | 3.0.174 | 3.1.175 |
+**Golul găsit la 00:43.** Modelul are unelte pentru anulare, refacere, golire, întoarcerea unei săgeți, alt capăt pentru o săgeată, schimbarea locurilor, așezarea lângă alt nod, copiere, mărimi în cifre, grupuri și ajutor, dar în cele 47.338 de conversații scrise nu era niciuna dintre ele. Nici seturile de măsură nu le aveau, așa că tabelele nu arătau nimic. Pe un set nou, scris de Opus și necitit de mine:
+
+| 325 de mesaje cu aceste operații | 3.0.174 | modelul de ieri noapte |
 | --- | ---: | ---: |
-| Desene întregi corecte, din 1.049 | 649 | 672 |
-| Negații făcute exact, din 89 | 48 | 58 |
-| Mesaje din povești care completează profilul, din 110 | 9 | 23 |
-| Auto-draw spus pe nume, din 24 | 21 | 24 |
-| Noduri care trebuiau să rămână și au fost șterse | 10 | 10 |
-| Întrebări care schimbă desenul, din 24 | 1 | 0 |
+| făcute exact cum se cere | 15 | 14 |
+| au distrus un nod | 40 | 39 |
 
-Modelul e media ponderilor celor trei treceri ale antrenării. A fost ales dintre cinci variante chiar pe aceste seturi, deci pe mesaje cu totul noi avantajul poate fi mai mic. Seturile ascunse ale review-ului nu au fost rulate pe el.
-
-Intră în aceeași publicare: cititorul de sintaxă mai rapid (cu 10–36% în browser, aceleași citiri) și trei răspunsuri reparate, în care vizitatorul citea mesaje interne sau nimic.
+Greșeala e a mea: runda de 50.000 de mesaje trebuia să acopere toate acțiunile de desen, iar eu am pornit de la felurile de cereri din rundele vechi, fără să le compar cu lista de unelte.
 
 ## Ce urmează, în ordine
 
-1. **Varianta rapidă pe toate datele** (`runs/v32`), gata pe la 02:00. Ia locul modelului de mai sus numai dacă răspunde vizibil mai repede și nu pierde la desene și la ștergeri. Pe date mai puține pierdea 39 de desene din 1.049.
-2. **Publicarea, o singură dată**, după această alegere, cu verificările din browser făcute pe pagina care se publică.
-3. **Dimineața: rezultatele, împreună cu proprietarul.**
-4. **Ștergerile necerute.** La 10 mesaje de dezvoltare se șterge un nod care trebuia să rămână; patru greșesc la fel la toate antrenările, deci sunt de căutat în date („Remove the last two.”, „Colour the two of them green.”). Ștergerea cerută limpede trece, restul prin acordul vizitatorului.
-5. **Formulările nevăzute.** Pe proba antrenării au urcat de la 1.947 la 2.123 din 3.000. Din cele 261 de cereri ale setului separat, 109 nu ieșeau la niciuna din șase antrenări de dinainte; se numără din nou cu modelul nou. La 21 modelul nu primește numele întreg; versiunea 15 de execuție dă înapoi jumătate și cere o antrenare.
-6. **Viteza.** Modelul reia toată secvența la fiecare pas; numai varianta rapidă ocolește asta. Dacă nu ajunge destul de bună, de încercat o antrenare mai lungă a ei.
+1. **În noaptea asta: date pentru uneltele lipsă**, circa 5.500 de conversații (Haiku și Sonnet), și încă circa 450 cu cereri pe care nicio unealtă nu le poate îndeplini, la care răspunsul bun e să spună asta și să nu atingă desenul. Rândurile se construiesc din 01:02.
+2. **Două antrenări pe toate datele**, una după alta: modelul obișnuit, pornit din cel de ieri noapte, apoi varianta rapidă (după o trecere: 633 de desene, 6 ștergeri greșite, față de 663 și 9 la cel obișnuit).
+3. **Publicarea, o singură dată, înainte de ora 8**, cu cel mai bun dintre ele, dacă nu pierde nimic din ce știa. Dacă antrenările nu reușesc, se publică modelul de ieri noapte.
+4. **Dimineața: rezultatele, împreună cu proprietarul.**
+5. **Ștergerile necerute.** Ștergerea cerută limpede trece, restul prin acordul vizitatorului.
+6. **Formulările nevăzute**: pe proba antrenării au urcat de la 1.947 la 2.123 din 3.000.
 7. **„Același lucru și pentru X”**: mașina virtuală ține minte ultima editare, o operație nouă o repetă.
 8. **Cuvintele de gramatică scoase din unealta de desen**, prin biblioteca `soplang-nlu/lib/words`; registrul de mulțimi cu etichete.
 
