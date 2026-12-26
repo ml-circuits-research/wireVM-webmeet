@@ -38,7 +38,21 @@ it refers to something and not to what, so two results of a lookup, or two claus
 | what it says and its place | 0; all calls come back whole |
 
 `arms.py` fits, from nothing and on the same 65,172 rows, two ways out for a policy without attention and one with it: the choice and the
-pointers of today, and one vector with codes made by links or by place. No arm has a table of words. Status, 21:58: the arms are running.
+pointers of today, and one vector with codes made by links or by place. No arm has a table of words. Four passes; held-out requests with every step right, of 3,000:
+
+| Reading | The choice and pointers of today | One vector, a likeness asked | One vector, the right choice asked too |
+| --- | --- | --- | --- |
+| the plain sum, toolVSS | 62.5 | | |
+| the sum, half of it bound to places | | 38.5 by links, 25.6 by place | 57.5 |
+| eight questions | | | 49.6 |
+| five layers of attention, wireVSS | 71.3 | | 59.8 |
+
+The codes made by links are 0.73 to 0.89 alike for the wires to be told apart (`rivals.py`), and no training moves a fixed code. The pointers of
+today are a clean-up too: a vector for each argument, compared with every wire that the schema allows, whose code goes through a learned
+matrix. Two things differ, learned codes and one vector an argument, and the trial does not separate them.
+
+`where.mjs`: once the syntax is read (136 ms), a message takes 429 ms with wireVSS, 384 of them in the five layers, and 104 ms with toolVSS, 55
+of them in its sum. `speed.py` times the readings alone.
 
 ## The table of words, tried and taken out
 
