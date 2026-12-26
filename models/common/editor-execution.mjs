@@ -226,5 +226,22 @@ export const executions=Object.freeze({
     wordsSha256:'6c7a79597545a25c076cab8faa6ca8610091332f8631331da97d1fc2e83644af',
     unknown:'coded',
     splitter:'cutter-r3.json'
+  }),
+  17:Object.freeze({
+    host:Object.freeze({...light,layoutOrder:true,variedReplies:true,reshapeArranges:true,fullReplies:true,setTargets:true,saidAnswers:true,describedLookup:true}),
+    // Under test: 16 with the list of words made again by its rule from the 53,010 written requests of 26 December,
+    // words met in at least ten of them. The list of 23 December came from the first few thousand: "undo", "redo",
+    // "reverse", "clear", "erase", "flip", "arrange" and "spiral" are not in it, so the policy was shown one code for
+    // an unknown word, or a name, and could not tell "Undo." from "Redo.". An archive needs a fit for this version.
+    extensions:true,
+    // Read before the menu is compiled, as extensions is: the slot target of three edits takes a row.
+    setTargets:true,
+    placeholders:'role',
+    visible:'visible-words-12.json',
+    visibleSha256:'ac736b63c2c5d1443ed1d3e93bb419961fdc622fc23c075f3181a9ad2bf62c1f',
+    words:'structure-words-17.json',
+    wordsSha256:'7684664ef88a5693480b324bb84bfa790e21492bd7ca072e06724fd88921e80e',
+    unknown:'coded',
+    splitter:'cutter-r3.json'
   })
 })
