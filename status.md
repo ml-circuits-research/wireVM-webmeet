@@ -1,4 +1,4 @@
-# Status · 26 December 2026, 11:42
+# Status · 26 December 2026, 12:35
 
 Rewritten each time. Next steps, the owner's decisions and questions for the review: [PLAN.md](PLAN.md). The other session's answer: [review.md](review.md).
 
@@ -16,6 +16,8 @@ The review of 10:10, on its hidden sets, with the tools of 09:53: changes done 1
 | hidden sets of the review | 587 | 5 | 7 |
 
 The 18 of set 4 were read: in 8 the model deleted something it should not have, in 10 a node was not added or got another name. Of the 8, some are doubtful as requests ("Conveyor 23 I could take or leave."), some are plain faults ("Just Paper Drawers. Take Canvas Rolls away." deletes Paper Drawers).
+
+**Questions of fact were no longer taught.** The owner asked the page "What do you know about Rome?" and was told "Hmm, okay.". No row with a knowledge call was found among the 844,934 of `v37`. Batch `knowledge163` (1,669 questions, 7,018 rows; 202 questions kept apart in `cases/context/knowledge163`) goes into `v38`, and the list of words it is shown gains 61, from the questions and from a book of the field names. The tool now answers in a sentence, and says "I have nothing on record about …" where the page said "I can't do that". On `main`, not on the page.
 
 **Being made: `v38`**, version 19. Since 10:48 every written conversation is built again by the tools of one commit (`73b542b`), five versions of the names each; then packs, a trial, and three passes from the mean of `v37`. The earlier rows came from builds of different days and contradicted each other. `old7`, 199,240 rows packed for version 7, is left out of this fit and tried apart.
 
@@ -97,4 +99,18 @@ Measured with `v37` and the final tools, version 18, all sets: whole drawings 72
 
 ## Data and tools
 
-Batch `starts162`: about 65,300 conversations, 104,500 messages. Round 17, written this morning from the counts of failures: 4,546 conversations, 5,767 messages. toolVSS is being fitted on the 844,934 rows of `v37` since 11:36 (three passes, about 56 minutes); FunctionGemma follows after `v38` (one pass over its rows, about 4 hours by a one-minute trial). Branch `compare-models`, `tools/simulation/compare3`.
+Batch `starts162`: about 65,300 conversations, 104,500 messages. Round 17, written this morning from the counts of failures: 4,546 conversations, 5,767 messages. FunctionGemma follows after `v38` (one pass, about 4 hours by a one-minute trial). Branch `compare-models`, `tools/simulation/compare3`.
+
+**toolVSS fitted on the rows of `v37`**, step 0.0005, from its version of 22 December, about 18 minutes a pass. After pass 2, same sets and tools as `v37`:
+
+| percent | cases | toolVSS | wireVSS `v37` |
+| --- | ---: | ---: | ---: |
+| whole drawings right | 1,049 | 54 | 69 |
+| changes right | 300 | 86 | 92 |
+| rare operations | 325 | 55 | 72 |
+| negations exact | 89 | 63 | 71 |
+| a node destroyed, rare operations and the messages beside them | 441 | 2.0 | not counted alike |
+| rows of the fit right, in the trainer | 1,500 | 66 | 98 |
+| rows never trained on, in the trainer | 3,000 | 58 | 73 |
+
+The old toolVSS does 8 of 128 of these requests, the new one 79, wireVSS 89. The old one was run without one setting it does not have. It misses a third of the rows it was taught, so its size or its short fit holds it back before the amount of data does; not yet told apart.
