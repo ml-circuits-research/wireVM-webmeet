@@ -1,5 +1,5 @@
 // facts.mjs AUTHORED.jsonl TERMS.json NAMES.jsonl OUT.jsonl COPIES LANE LANES: training rows for questions of fact.
-// No fit since 23 December had met one: 0 of 844,934 rows of the model of 26 December call the knowledge tool, and the
+// Of the 844,934 rows of the model of 26 December 6,604 call the knowledge tool, all of an earlier set (old7), and the
 // page answered "Hmm, okay." (owner, 26 December, 12:00). Each line of AUTHORED is a question with what it asks:
 //   {id,text,kind}            {X}, {XS} stand for a thing of TERMS, another one in each copy
 //   {id,text,kind,term}       the thing is named in the text; two copies, on two boards
