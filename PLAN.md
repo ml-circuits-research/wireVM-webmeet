@@ -1,6 +1,6 @@
 # Plan: desenarea în WebMeet
 
-Starea e în [status.md](status.md). Review-ul din [review.md](review.md) vine o dată la trei ore sau când îl cere proprietarul. Planul și starea se rescriu cel puțin o dată pe oră cât se lucrează. Scris pe 26 decembrie, 12:35.
+Starea e în [status.md](status.md). Review-ul din [review.md](review.md) vine o dată la trei ore sau când îl cere proprietarul. Planul și starea se rescriu cel puțin o dată pe oră cât se lucrează. Scris pe 26 decembrie, 12:30.
 
 ## Hotărârile proprietarului
 
@@ -51,7 +51,7 @@ Pe pagină e **4.1.176** (modelul v37), de la 11:43.
 
 ## Ce urmează, în ordine
 
-1. **v38: build-ul e la ultimele bucăți (12:35)**, apoi împachetare, probă, trei treceri. Estimat: antrenat pe la 14:15, măsurat pe la 14:45.
+1. **v38: build-ul e la ultimele bucăți (12:30)**, apoi împachetare, probă, trei treceri. Estimat: antrenat pe la 14:15, măsurat pe la 14:45.
 2. **Datele modelului următor (v38), în construire de la 10:48.** Toate conversațiile, cele vechi și cele noi, trec prin aceleași unelte, câte cinci variante de nume. Până acum exemplele veneau din construiri diferite și se contraziceau: aceeași cerere avea uneori două răspunsuri.
 3. **Ce primește modelul nou în plus** (versiunea 19 de execuție): un singur apel pentru mai multe săgeți sau pentru o mulțime găsită deja („both”, „them”); numele rupte de cititor, oferite și întregi (cam 2% din mesaje: „Tenor sax 35” ajungea „sax 35”); textele de scris pe săgeți care nu sunt nume („at least once”).
 4. **Antrenare**: probă scurtă, trei treceri pornind de la v37, medie, măsurare pe toate seturile, review. Întâi fără `old7` (199.000 de exemple vechi, în alt format); apoi, separat, cu ele, ca să se vadă dacă ajută. Dacă e mai bun: versiunea 5.0.

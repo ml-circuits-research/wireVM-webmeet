@@ -1,4 +1,4 @@
-# Status · 26 December 2026, 12:35
+# Status · 26 December 2026, 12:30
 
 Rewritten each time. Next steps, the owner's decisions and questions for the review: [PLAN.md](PLAN.md). The other session's answer: [review.md](review.md).
 
@@ -109,7 +109,6 @@ Batch `starts162`: about 65,300 conversations, 104,500 messages. Round 17, writt
 | changes right | 300 | 86 | 92 |
 | rare operations | 325 | 55 | 72 |
 | negations exact | 89 | 63 | 71 |
-| a node destroyed, rare operations and the messages beside them | 441 | 2.0 | not counted alike |
 | rows of the fit right, in the trainer | 1,500 | 66 | 98 |
 | rows never trained on, in the trainer | 3,000 | 58 | 73 |
 
