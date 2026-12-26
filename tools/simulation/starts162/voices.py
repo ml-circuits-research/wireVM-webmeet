@@ -24,7 +24,8 @@ manifest of the batch are written by hand after a run: this program prints the c
 
 KINDS=FILE.json asks for other kinds: {"kind": [CALLS, "This file holds ..."]}, a file of the batch. Its calls are
 written as conv-wNNN.jsonl and round14-wNNN-KIND.prompt, by Haiku and Sonnet in turn, and call N of the run is
-kind N of the list with every kind repeated as often as it says."""
+kind N of the list with every kind repeated as often as it says. SERIES=x ROUND=15 write conv-xNNN.jsonl and
+round15-xNNN-KIND.prompt instead."""
 import csv, glob, json, os, random, re, subprocess, sys, time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -51,7 +52,7 @@ WEIGHT = {'every': 4, 'everyelse': 4, 'only': 3, 'not': 4, 'kinds': 2, 'plural':
           'typed': 2, 'wish': 2, 'graph': 2, 'ask': 2, 'askstate': 2, 'box': 2, 'boxtalk': 1, 'remark': 1, 'nothing': 1,
           'plain': 2, 'mix': 3}
 own = json.loads((batch/os.environ['KINDS']).read_text()) if os.environ.get('KINDS') else None
-series, turn = ('w', 'round14') if own else ('v', 'round13')
+series, turn = (os.environ.get('SERIES', 'w'), 'round'+os.environ.get('ROUND', '14')) if own else ('v', 'round13')
 kinds = {}
 for path in sorted(glob.glob(str(batch/'briefs/*.prompt'))):
     name = re.sub(r'^(round\d+-)?([st]\d\d-|v\d+-)?', '', Path(path).stem)
