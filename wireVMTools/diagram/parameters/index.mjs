@@ -16,6 +16,7 @@ import registerBook from '../register-book.mjs'
 import {outOfReach,nameOutOfReach,pointsBack,leftAlone} from './negation.mjs'
 import {field,folded,formOf,occurrences,requestScope,targetScope} from './scope.mjs'
 import {asksFor} from './request.mjs'
+import {formAmong} from '../../common/words/index.mjs'
 export {requestScope}
 
 // A node that the message puts under a negation is not changed: see negation.mjs.
@@ -144,10 +145,11 @@ function resolved(c,scene,op,a,context){
   }
   // The whole drawing is cleared only where the request says so. The model of 12:34 ended three hidden requests,
   // two of them for a layout, in a call that clears everything (review of 24 December, 16:25). The 16 taught rows
-  // that clear the drawing all hold one of these words: "clear", "wipe", "empty", "everything off the canvas".
+  // that clear the drawing all hold one of these words: "clear", "wipe", "empty", "everything off the canvas". Any
+  // form of the word counts: "Could the page be wiped?", "Clearing everything would be lovely."
   if(rules.clear&&op==='clear'){
     const said=context.completeReading?requestScope(context.completeReading).parts:context.parts
-    if(!said.some(p=>!p.literal&&!p.symbol&&book.clearWord.includes(p.key)))
+    if(!said.some(p=>!p.literal&&!p.symbol&&formAmong(p.key,book.clearWord)))
       throw Object.assign(Error('The message does not ask to clear the drawing, so nothing was removed.'),
         {resolution:{rule:'clear',decision:'refuse',confidence:'strong',overrode:false,hint:{...a},reason:'no word of clearing in the request',
           segment:null,consumed:[],used:[],skipped:[]}})
