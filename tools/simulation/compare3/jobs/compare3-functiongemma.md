@@ -4,12 +4,12 @@ The fine-tuning of FunctionGemma 270M on the rows of compare3/convert.sh. `metho
 
 ## parameters
 ```json
-{"out":{"type":"path","doc":"prefix of the weights, in runs/compare"},"data":{"type":"path","doc":"prefix of the converted rows: NAME-0..3.jsonl.gz and NAME-test.jsonl.gz"},"tools":{"type":"path","doc":"the declarations"},"method":{"type":"name","doc":"full or lora"},"passes":{"type":"int","doc":"passes over the rows"},"batch":{"type":"int","doc":"rows of a step"},"rate":{"type":"name","doc":"step of the fit"},"seconds":{"type":"int","doc":"length of a timed trial, 0 for none"},"of":{"type":"int","doc":"rows of a whole pass, for the trial"},"keep":{"type":"int","doc":"1 writes the weights of a trial too"}}
+{"out":{"type":"path","doc":"prefix of the weights, in runs/compare"},"data":{"type":"path","doc":"prefix of the converted rows: NAME-0..3.jsonl.gz and NAME-test.jsonl.gz"},"tools":{"type":"path","doc":"the declarations"},"start":{"type":"path","doc":"the weights to go on from, or none"},"method":{"type":"name","doc":"full or lora"},"passes":{"type":"int","doc":"passes over the rows"},"batch":{"type":"int","doc":"rows of a step"},"rate":{"type":"name","doc":"step of the fit"},"seconds":{"type":"int","doc":"length of a timed trial, 0 for none"},"of":{"type":"int","doc":"rows of a whole pass, for the trial"},"keep":{"type":"int","doc":"1 writes the weights of a trial too"}}
 ```
 
 ## command
 ```
-bash -c 'METHOD=${method} BATCH=${batch} RATE=${rate} PASSES=${passes} SECONDS_ONLY=${seconds} ROWS_OF_A_PASS=${of} KEEP=${keep} TOOLS=${tools} TEST=${data}-test.jsonl.gz DATA=${data}-0.jsonl.gz:${data}-1.jsonl.gz:${data}-2.jsonl.gz:${data}-3.jsonl.gz ~/nlp-venv/bin/python -Bu tools/simulation/compare3/functiongemma.py ${out}'
+bash -c 'START=${start} METHOD=${method} BATCH=${batch} RATE=${rate} PASSES=${passes} SECONDS_ONLY=${seconds} ROWS_OF_A_PASS=${of} KEEP=${keep} TOOLS=${tools} TEST=${data}-test.jsonl.gz DATA=${data}-0.jsonl.gz:${data}-1.jsonl.gz:${data}-2.jsonl.gz:${data}-3.jsonl.gz ~/nlp-venv/bin/python -Bu tools/simulation/compare3/functiongemma.py ${out}'
 ```
 
 ## inputs

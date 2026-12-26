@@ -120,7 +120,7 @@ def main(out):
     print({'method':method,'rows':len(rows),'test':len(test),'declarations':len(head),'tokens':round(sum(len(x) for x,_ in rows)/len(rows),1),
         'written':round(sum(int(y.sum()) for _,y in rows)/len(rows),1),'readSeconds':round(time.time()-began),'batch':batch,'rate':rate},flush=True)
     model=load(method,'cuda');model.train()
-    if env('START'):   # weights of an earlier or interrupted fit of the same method: OUT.part.safetensors is written every 4,000 steps
+    if env('START','none')!='none':   # weights of an earlier or interrupted fit of the same method: OUT.part.safetensors is written every 4,000 steps
         from safetensors.torch import load_file
         kept=load_file(env('START'));mine=dict(model.named_parameters());assert set(kept)=={n for n,p in mine.items() if p.requires_grad}
         with torch.no_grad():
