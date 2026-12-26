@@ -3,6 +3,7 @@
 // editor twice: whole, and in the parts the released chat would execute.
 // Names must be reachable as exact values in the current reading, otherwise
 // the row is dropped and counted.
+import {isDeepStrictEqual} from 'node:util'
 import assert from 'node:assert/strict'
 import {readFileSync,writeFileSync,appendFileSync,rmSync,existsSync} from 'node:fs'
 import {openModel} from '../../../models/common/release.mjs'
@@ -387,8 +388,11 @@ async function act(state,input,ops,row,mode){
   }
   // From version 19 the row may hold nodes that the message names as well, where the lookup gives just these: "Whole
   // board blue. Kiln gold." The run goes on over the row that holds them.
+  // From version 20 also the same move, place beside one node, or copy.
+  const runs=['colour','shape','grow','shrink','delete',...(active.host.setTargets>2?['move','nudge','place','copy']:[])]
+  const alikeOps=(p,q)=>p[0]===q[0]&&isDeepStrictEqual(p.slice(2),q.slice(2))
   if(active.host.setTargets>1){
-    const same=o=>['colour','shape','grow','shrink','delete'].includes(o[0])&&typeof o[1]==='string'&&ids.has(low(o[1]))
+    const same=o=>runs.includes(o[0])&&typeof o[1]==='string'&&ids.has(low(o[1]))&&!(o[0]==='copy'&&o.length>2)
     // The word for all of them is the hint that the other rows teach; a longer piece only where that one is not enough.
     const found=describing(t=>itself(t)||t.split(' ').some(k=>parameterBook.universal.includes(k)))
       .sort((x,y)=>(y.query===everything?.id)-(x.query===everything?.id))
@@ -409,7 +413,7 @@ async function act(state,input,ops,row,mode){
     }
     for(let i=0;i<ops.length;){
       let j=i
-      if(same(ops[i]))while(j+1<ops.length&&same(ops[j+1])&&ops[j+1][0]===ops[i][0]&&ops[j+1][2]===ops[i][2])j++
+      if(same(ops[i]))while(j+1<ops.length&&same(ops[j+1])&&alikeOps(ops[j+1],ops[i]))j++
       if(j>i)cover(i,j)
       i=j+1
     }
@@ -490,12 +494,26 @@ async function act(state,input,ops,row,mode){
     tally('one call for a row of arrows')
     return true
   }
+  // What a move must have done to one node, alone or in a row.
+  const shifted=(target,way,n)=>{
+    const axis={left:['x',-1],right:['x',1],up:['y',-1],down:['y',1]}[way]
+    need(axis,'unknown direction')
+    const at=moved.get(target)??{x:0,y:0};at[axis[0]]+=axis[1]*n;moved.set(target,at)
+  }
+  const beside=(target,side,anchor)=>objects=>{const [o,q]=[target,anchor].map(k=>objects.find(x=>x.id===k));return side==='above'?o.y<q.y:side==='below'?o.y>q.y:side==='left'?o.x<q.x:o.x>q.x}
+  const nudged=(target,way)=>{
+    const was=before.find(o=>o.id===target)
+    need(['left','right','up','down','top','bottom','farleft','farright'].includes(way)&&was,'unknown direction')
+    return objects=>{const o=objects.find(x=>x.id===target);return way==='up'||way==='top'?o.y<was.y:way==='down'||way==='bottom'?o.y>was.y:way==='left'||way==='farleft'?o.x<was.x:o.x>was.x}
+  }
   for(const [at,[op,a,b,c]] of ops.entries()){
     if(inRow.has(at))continue
     if((op==='unlink'||op==='reverse')&&active.host.setTargets>1&&swept(at))continue
     if(op==='arrow'&&active.host.setTargets>1&&fan(at))continue
     if(rows.has(at)){
       const run=rows.get(at),d=rowFind.get(at)
+      // The node beside which they go is looked up before them: the row is then the last thing found.
+      const anchor=op==='place'?point(c):undefined
       // The nodes of a description are looked up again where another call came between: the row is then the last.
       if(d&&!(found.at(-1)?.length===d.objects.length&&d.objects.every(k=>found.at(-1).includes(k)))){
         calls.push({type:'tool.draw-find',args:{query:d.query}});found.push(d.objects);taken.push(...d.note?[d.note]:[])
@@ -503,9 +521,23 @@ async function act(state,input,ops,row,mode){
         tally('lookup of a description of several')
       }
       const members=run.map(o=>d?ids.get(low(o[1])):point(o[1]))
-      const type=op==='delete'?'tool.draw-delete':op==='grow'||op==='shrink'?'tool.draw-scale':'tool.draw-set'
-      const value=op==='colour'||op==='shape'?word(b):undefined
-      calls.push(enc=>({type,args:{target:last(enc,type,'target'),...op==='delete'?{}:op==='grow'||op==='shrink'?{direction:'p.'+op}:{property:'p.'+op,value}}}))
+      const type='tool.draw-'+({delete:'delete',grow:'scale',shrink:'scale',move:'shift',nudge:'move',place:'place',copy:'copy'}[op]??'set')
+      const more=op==='delete'||op==='copy'?{}:op==='grow'||op==='shrink'?{direction:'p.'+op}:op==='move'?{direction:'p.'+b,distance:word(String(c))}:
+        op==='nudge'?{position:'p.'+b}:op==='place'?{relation:'p.'+b,anchor}:{property:'p.'+op,value:word(b)}
+      calls.push(enc=>({type,args:{target:last(enc,type,'target'),...more}}))
+      if(['move','nudge','place','copy'].includes(op)){
+        for(const target of members)rowUsed.add(target)
+        if(op==='move')for(const target of members)shifted(target,b,c)
+        else if(op==='copy'){
+          // The tool copies them in the order of the drawing.
+          for(const target of [...want.keys()].filter(k=>members.includes(k))){
+            const id='obj'+(++serial),label=want.get(target).label+' copy'
+            want.set(id,{...want.get(target),label});ids.set(low(label),id);known.add(id)
+          }
+        }else for(const target of members)holds.push(op==='nudge'?nudged(target,b):beside(target,b,anchor))
+        tally('one call moves or copies a row of '+(members.length>6?'7 or more':members.length))
+        continue
+      }
       for(const target of members){
         rowUsed.add(target)
         const o=want.get(target)
@@ -553,10 +585,9 @@ async function act(state,input,ops,row,mode){
       layout=a
     }else if(op==='move'){
       // "Move X 120 pixels to the right": the number is a word of the message.
-      const target=point(a),axis={left:['x',-1],right:['x',1],up:['y',-1],down:['y',1]}[b]
-      need(axis,'unknown direction')
+      const target=point(a)
+      shifted(target,b,c)
       calls.push({type:'tool.draw-shift',args:{target,direction:'p.'+b,distance:word(String(c))}})
-      const at=moved.get(target)??{x:0,y:0};at[axis[0]]+=axis[1]*c;moved.set(target,at)
     }else if(op==='label'){
       // "Label the arrow from A to B as hot": the arrow has no name, so the lookup is given the words for it
       // ("the arrow") and the tool finds it by the two ends named beside it.
@@ -603,13 +634,12 @@ async function act(state,input,ops,row,mode){
       const target=point(a),anchor=point(c)
       need(['above','below','left','right'].includes(b),'unknown side')
       calls.push({type:'tool.draw-place',args:{target,relation:'p.'+b,anchor}})
-      holds.push(objects=>{const [o,q]=[target,anchor].map(k=>objects.find(x=>x.id===k));return b==='above'?o.y<q.y:b==='below'?o.y>q.y:b==='left'?o.x<q.x:o.x>q.x})
+      holds.push(beside(target,b,anchor))
     }else if(op==='nudge'){
       // ["nudge",A,"up"]: moved without a number, by a step of the board, or to an edge of the drawing.
-      const target=point(a),was=before.find(o=>o.id===target)
-      need(['left','right','up','down','top','bottom','farleft','farright'].includes(b)&&was,'unknown direction')
+      const target=point(a)
+      holds.push(nudged(target,b))
       calls.push({type:'tool.draw-move',args:{target,position:'p.'+b}})
-      holds.push(objects=>{const o=objects.find(x=>x.id===target);return b==='up'||b==='top'?o.y<was.y:b==='down'||b==='bottom'?o.y>was.y:b==='left'||b==='farleft'?o.x<was.x:o.x>was.x})
     }else if(op==='stretch'||op==='size'){
       // ["stretch",A,"wider",40] and ["size",A,200,80]: the numbers are words of the message.
       const target=point(a)
