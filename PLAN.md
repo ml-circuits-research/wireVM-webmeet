@@ -1,6 +1,6 @@
 # Plan: desenarea în WebMeet
 
-Starea și toate cifrele sunt în [status.md](status.md). Review-ul din [review.md](review.md) vine o dată la trei ore sau când îl cere proprietarul. Planul și starea se rescriu cel puțin o dată pe oră cât se lucrează. Scris pe 26 decembrie, 14:10.
+Starea și toate cifrele sunt în [status.md](status.md). Review-ul din [review.md](review.md) vine o dată la trei ore sau când îl cere proprietarul. Planul și starea se rescriu cel puțin o dată pe oră cât se lucrează. Scris pe 26 decembrie, 14:41.
 
 ## Hotărârile proprietarului, în vigoare
 
@@ -29,11 +29,15 @@ Scade la operațiile rare și la recunoașterea cererilor imposibile (18 din 40 
 
 ## Ce urmează, în ordine
 
-1. **Versiunea 5.0.177.** Se măsoară acum exact cu uneltele de publicat. Intră în ea: v38; aceleași 74 de unelte la toate modelele; chatul reparat al modelului extern, care pe pagina publicată dă eroare la fiecare mesaj; toolVSS antrenat pe datele noi. Pagina e pregătită pe la 15:00, apoi review și acordul proprietarului.
-2. **toolVSS** se antrenează până pe la 14:40, trei treceri. Întrebarea: datele mai multe îl ajută, sau e prea mic? Pe datele lui v37 făcea 57% din desenele întregi, față de 69% la wireVSS.
-3. **FunctionGemma** pornește singur după toolVSS: o probă cronometrată, apoi o trecere, dacă durează sub trei ore. Dacă iese bun, intră în „Compare models” la publicarea următoare; fișierul are 292 MB.
-4. **Runda 19 de date**, 31 de apeluri, se scrie acum după cauzele numărate: mesaje lungi cu multe săgeți (21% corecte la cinci sau mai multe, față de 87% la mesajele fără săgeți), dictate fără punctuație, capete spuse prin „source / destination”, perechi cu „with”, cuvinte care nu sunt noduri, liste, pași de mărime. De adăugat: schimbul de locuri, anularea și cererile imposibile, unde v38 a scăzut.
-5. **Antrenarea v39**: versiunea 20 de execuție, cu **mai multe noduri mutate, alăturate sau copiate deodată**, singurul lucru bun din uneltele vechi ale modelului extern. Uneltele și 709 mesaje sunt gata. Toate conversațiile se construiesc din nou, cam o oră și un sfert, apoi o oră de antrenare.
+1. **Versiunea 5.0.177** e construită și a trecut toate verificările în browser. Așteaptă acordul proprietarului. Intră în ea: v38; aceleași 74 de unelte la toate modelele; chatul reparat al modelului extern, care pe pagina publicată dă eroare la fiecare mesaj; toolVSS antrenat pe datele noi.
+2. **toolVSS: e prea mic sau citește prost?** Întrebarea proprietarului. Datele noi l-au ajutat la întrebările de cunoștințe (de la 42% la 90%), dar nimerește doar 71% din exemplele pe care a fost antrenat, față de 96% la wireVSS. Trei antrenări scurte despart cauzele: toolVSS ca acum, toolVSS mărit, wireVSS micșorat. Dacă mărirea nu ajută, toolVSS rămâne doar reper în comparație.
+3. **toolLLM (FunctionGemma)** pornește singur după ele: o trecere, dacă durează sub trei ore. Fișierul are 292 MB. Dacă iese bun, intră în „Compare models” la publicarea următoare.
+4. **Antrenarea v39**, după cauze numărate. Toate conversațiile se construiesc din nou acum. Intră în ea:
+   - mesaje lungi cu multe săgeți, dictate, liste, perechi cu „with” (runda 19, 2.620 de mesaje; la cinci săgeți sau mai multe, v38 face 21%);
+   - schimbul de locuri, anularea, care capăt al săgeții se mută, grupuri și copii cu nume, cereri imposibile (runda 20, se scrie);
+   - mai multe noduri mutate, alăturate sau copiate deodată (runda 18, 709 mesaje);
+   - **cereri despre lucruri care nu sunt pe desen**, 11.243, făcute de un program din cele scrise. Fără ele, pe un desen gol „How many nodes are there?” desenează un nod „many nodes”.
+5. **Publicarea lui v39** doar dacă adună mai mult pe toate seturile și nu strică nimic în plus.
 6. **Ipoteză: numele sărite.** Să i se arate modelului ce nume au rămas neatinse înainte să se oprească; el hotărăște.
 7. **Mai târziu:** varianta rapidă pentru telefon pe datele noi; numele tăiate de cititor; cele aproximativ 4.000 de mesaje fără exemple (cereri fără obiect, corecturi); modele externe mai noi în setări; motorul vechi al paginii, scos când nu mai e folosit.
 

@@ -1,10 +1,10 @@
-# Status · 26 December 2026, 14:27
+# Status · 26 December 2026, 14:41
 
 Rewritten each time; earlier states are in git. Next steps, the owner's decisions and questions for the review: [PLAN.md](PLAN.md). The other session's answer: [review.md](review.md).
 
 **On the page: wireVSS 4.1.176**, since 26 December, 11:43 (nlu-demo tag `webmeet-4.1.176`, build `33be00b17bdc16bd`, archive `79d008e7f030…`, which is `v37`, version 18 of execution, tools of `9594750`).
 
-**Proposed for checking: `v38`**, in `models/review/candidate.zip` (`e891027d37dd…`), to become 5.0.177. The mean of three passes over 608,149 rows from the mean of `v37`, 12:48 to 13:50 (job `gpu-64969b015811`, `starts162-whole-list`, step 0.00006, seed 731, `without=n:9c`). Version 19 of execution: one call may act on a set of nodes or arrows that a lookup found. Tools of `b36f453` or later on `main`. Reader package `fff88f4e…` of soplang-nlu `86808dec`, splitter `cutter-r3.json`, as on the page.
+**Proposed for checking: `v38`**, in `models/review/candidate.zip` (`e891027d37dd…`), to become 5.0.177: page built at 14:38 (`runs/page/release-177`, build `8398699361368378`), every browser check passed, **not published, it waits for the owner**. The mean of three passes over 608,149 rows from the mean of `v37`, 12:48 to 13:50 (job `gpu-64969b015811`, `starts162-whole-list`, step 0.00006, seed 731, `without=n:9c`). Version 19 of execution: one call may act on a set of nodes or arrows that a lookup found. Tools of `b36f453` or later on `main`. Reader package `fff88f4e…` of soplang-nlu `86808dec`, splitter `cutter-r3.json`, as on the page.
 
 What is new in its rows: every written conversation was built again by the tools of one commit, five versions of the names each (earlier rows came from builds of different days and contradicted each other); round 17; 7,018 rows of questions of fact (batch `knowledge163`), which had been in no fit since the summer set. Of `old7`, 199,240 rows of version 7, only the conversations with calls of the profile or of the knowledge tool stay, 77,634 rows.
 
@@ -47,7 +47,7 @@ Of 2,375 kept-out messages `v38` gets 465 wrong.
 | five or more | 21% of 93 |
 | the ends told by source, target, head, receiver | 53% of 64 |
 
-A wrong name for a new node stands in 139 of the 465: 97 of the 185 names are words that name nothing to be drawn ("famous architect"), 34 hold a neighbour's word, 36 are cut or mixed, 11 are names of the board or of a copy, 7 run over a line break. Round 19 (`conv-z069` to `z099`, 2,620 messages) is ordered by these counts.
+A wrong name for a new node stands in 139 of the 465: 97 of the 185 names are words that name nothing to be drawn ("famous architect"), 34 hold a neighbour's word, 36 are cut or mixed, 11 are names of the board or of a copy, 7 run over a line break. Round 19 (`conv-z069` to `z099`, 2,620 messages) is ordered by these counts; round 20, being written, by the failures of set 2 and 3. All conversations are being built again under version 20 for `v39`.
 
 ## The four models have the same 74 tools
 
@@ -57,7 +57,9 @@ What the old menu did better was several nodes at once. From **version 20** of e
 
 The lookup now also finds "the reds", "both diamonds", "the ones that aren't orange", "all but the last three", "the two that Mill points to". On 750 older conversations no row was lost. The builder had read every board as grey, whatever look the writer gave it: 57 conversations, all of round 18.
 
-**toolVSS** is being fitted on the rows of `v38` (`gpu-47f292c3b0a7`, three passes, until about 14:36). After two passes, against its fit on the rows of `v37` and `v38` of wireVSS: whole drawings 56% (57, 70), changes 90% (88, 93), rare operations 54% (54, 69), questions of fact 86% (42, 88), round 17 48% (36, 56). The gap is one of design: of 20,000 rows it was trained on it gets 69% right, wireVSS 96%. It decides from a running sum of the request (`models/toolVSS/inference.mjs`), and holds 2.5 million numbers against 5.1; which of the two weighs more was not tested. It stays as a reference in the comparison. **FunctionGemma 270M** follows by itself: 607,513 rows converted, a timed trial, then one pass if it takes under three hours. It already runs in a trial page (292 MB, first words after 9 s, then about 2 s a call).
+**toolVSS** was fitted on the rows of `v38` (`gpu-47f292c3b0a7`, three passes, ended 14:35) and stands at `models/toolVSS/weights/starts162.zip` for the release. In percent, against its fit on the rows of `v37`, and wireVSS `v38`: whole drawings 57 (57, 70), changes 88 (88, 93), rare operations 55 (54, 69), questions of fact 90 (42, 88), round 17 49 (36, 56), impossible requests 60 (52, 45). Of 20,000 rows it was trained on it gets 71% right, wireVSS 96%. Whether it is too small (2.5 million numbers against 5.1) or held back by deciding from one sum of the request is put to the test: `compare3/size.md` on branch `compare-models`, three fits, running.
+
+**FunctionGemma 270M** follows after them by itself: 607,513 rows converted, a timed trial, then one pass if it takes under three hours. It already runs in a trial page (292 MB, first words after 9 s, then about 2 s a call).
 
 ## Known wrong
 
