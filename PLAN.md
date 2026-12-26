@@ -1,6 +1,6 @@
 # Plan: desenarea în WebMeet
 
-Starea e în [status.md](status.md). Review-ul din [review.md](review.md) vine o dată la trei ore sau când îl cere proprietarul. Planul și starea se rescriu cel puțin o dată pe oră cât se lucrează. Scris pe 26 decembrie, 09:56.
+Starea e în [status.md](status.md). Review-ul din [review.md](review.md) vine o dată la trei ore sau când îl cere proprietarul. Planul și starea se rescriu cel puțin o dată pe oră cât se lucrează. Scris pe 26 decembrie, 10:52.
 
 ## Hotărârile proprietarului
 
@@ -41,24 +41,26 @@ Pe pagină e **4.0.175**, publicată la 06:57. Modelul următor, v37, e antrenat
 | mesaje cu exemple de antrenare | înainte | acum |
 | --- | ---: | ---: |
 | runda 17, scrisă pe greșelile lui 4.0.175 (5.767 de mesaje) | 74% din conversații | 87% |
-| mesajele pierdute din rundele dinainte (12.749) | 3.002 | 7.270 |
+| mesajele pierdute din rundele dinainte (12.749) | 3.002 | 7.815 |
 
 **Greșeli adevărate ale uneltelor găsite așa**, reparate pe `main`, încă nu pe pagină: „Step 1 to Step 4” făcea două noduri, nu patru; „toate în afară de X. Și dă-i lui X alt nume” schimba sau ștergea și nodul X; „fiecare dintre stele” însemna toate nodurile; „toate nodurile care nu sunt legate de X” însemna toate nodurile; un nume de mai multe cuvinte ales bine de model era corectat greșit. Pe seturile de verificare cifrele rămân la fel: ele nu conțin astfel de formulări.
 
 ## Ce urmează, în ordine
 
-1. **Întrebare deschisă pentru proprietar:** reparațiile merg pe pagină acum, ca 4.0.176, sau împreună cu modelul următor? Până la răspuns nu public.
-2. **Datele modelului următor (v38), în lucru de la 09:55.** Toate conversațiile folosite se construiesc o dată cu uneltele de azi și se compară cu exemplele vechi; unde apelurile învățate diferă, se refac, ca modelul să nu primească două răspunsuri la aceeași cerere. Se adaugă runda 17 și mesajele recuperate.
-3. **Un singur apel pentru mai multe săgeți sau noduri** (versiunea 19 de execuție). „Leagă Harbour de toate celelalte” cerea câte un apel pentru fiecare nod, iar modelul făcea 3 săgeți din 7. Acum căutarea dă mulțimea, iar unealta lucrează pe ea. În datele vechi, 12.057 de exemple din 1.648 de conversații arătau modelul schimbând pe rând nodurile unei mulțimi deja găsite: se refac.
-4. **Antrenare**: probă scurtă, apoi trei treceri pornind de la v37, medie, măsurare pe toate seturile, review. Dacă e mai bun: versiunea 5.0.
+1. **v37 nu se publică.** Review-ul de la 10:10, pe seturile ascunse: mai bun la schimbări (167 de pași din 204 față de 164, 19 schimbări necerute față de 27), dar pierde 7 noduri față de 5 și redenumește de două ori fără să i se ceară. Reparațiile uneltelor merg pe pagină cu modelul următor.
+2. **Datele modelului următor (v38), în construire de la 10:48.** Toate conversațiile, cele vechi și cele noi, trec prin aceleași unelte, câte cinci variante de nume. Până acum exemplele veneau din construiri diferite și se contraziceau: aceeași cerere avea uneori două răspunsuri.
+3. **Ce primește modelul nou în plus** (versiunea 19 de execuție): un singur apel pentru mai multe săgeți sau pentru o mulțime găsită deja („both”, „them”); numele rupte de cititor, oferite și întregi (cam 2% din mesaje: „Tenor sax 35” ajungea „sax 35”); textele de scris pe săgeți care nu sunt nume („at least once”).
+4. **Antrenare**: probă scurtă, trei treceri pornind de la v37, medie, măsurare pe toate seturile, review. Întâi fără `old7` (199.000 de exemple vechi, în alt format); apoi, separat, cu ele, ca să se vadă dacă ajută. Dacă e mai bun: versiunea 5.0.
 5. **Ce nu se poate construi nici acum** (circa 4.000 de mesaje): descrieri pe care căutarea nu le citește („cel mai nou”, „cutia cu trei săgeți”, „ce alimentează X”), schițe de poveste care nu desenează nimic, ștergeri spuse fără un cuvânt de ștergere (rămân afară dinadins). De reparat doar ce e frecvent, cu reguli generale.
 6. **Ipoteză: numele sărite.** Jumătate din numele lipsă din desenele greșite (81 din 161) i-au fost oferite modelului și nu le-a folosit. De încercat să i se arate ce nume au rămas neatinse înainte să se oprească; el hotărăște.
-7. **Din review:** „many” și „number” într-o carte a uneltei; mărirea unui nod care le mărește pe toate zece (nu s-a repetat pe 12 cereri scrise de mine).
+7. **Comparație cerută de proprietar:** toolVSS și FunctionGemma (modelul de tool calling scos din setări), antrenate pe aceleași date ca wireVSS și măsurate la fel; cât durează și ce reușește fiecare. Se pregătește; antrenările lor pornesc după v38.
+   **Pagina de setări și „Compare models”** sunt refăcute pe ramura `settings-compare` din nlu-demo și intră la publicarea următoare.
+   **Din review:** redenumiri necerute; săgeți între două noduri spuse prin poziție („al doilea din dreapta”); culoarea cu majusculă, care pe 40 de propoziții ale mele a mers.
 8. **Mai târziu:** numele tăiate în două de cititor; varianta rapidă pentru telefon, pe datele noi; tăietorul de mesaje; rândurile vechi din `old7`; o singură sursă pentru mulțimi; cuvintele de gramatică scoase din unealta de desen.
 
 ## Ce vreau verificat la review
 
-1. **Candidatul v37 cu uneltele de pe `main`** (`7a721ce`), pe seturile ascunse, față de 4.0.175: poate merge pe pagină?
+1. **Modelul v38**, când ajunge în `models/review/candidate.zip` (estimat 13:30): seturile ascunse față de 4.0.175.
 2. **Excepțiile**: „toate în afară de X”, urmate de altă schimbare pentru X. Mai e vreo formulare în care X primește schimbarea celorlalte?
 3. **Schimbările pe un desen**: ce au în comun cei 32 de pași ignorați?
 
