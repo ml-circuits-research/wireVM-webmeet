@@ -9,7 +9,9 @@
 
 TYPE is a key like any other. A key has a code of its own for each type of wire, and a key that the wire repeats also has KEY*NUMBER n. What $x puts in the
 pair: where x is a wire that only carries a text (vm.value) its text, a name being a numbered hole already (P1); every other wire is a
-numbered hole of this message, the same wherever it is named, and the wire says its own with WIRE*HOLE. A wire known to every message, such as a
+numbered hole of this message, the same wherever it is named, and the wire says its own with WIRE*HOLE. With `kinds` the nodes are counted from 1, and so
+are the lookups, the results and each other kind that a call may name, every kind with codes of its own; all the wires that no call can name are one more
+kind. Counted together, a node of a long message was HOLE80, a code hardly met in training. A wire known to every message, such as a
 trait of the profile, has a fixed code. On the way in a wire also says SOURCE*where it comes from. The call that the policy predicts is
 TYPE*tool + KEY*value for its keys: cleaned by likeness, first the tool, then under its schema each key among the values allowed.
 usage: holes.py check PACK ROWS.jsonl [ID]     prints the vectors of a request pair by pair, and decodes the exact vector of every taught call"""
@@ -19,7 +21,8 @@ import numpy as np, torch
 from torch import nn
 
 class Holes:
-    def __init__(self, menu, keys, atoms_of, seed_of, device):
+    def __init__(self, menu, keys, atoms_of, seed_of, device, kinds=False):
+        self.kinds = 1+max(k for domain in menu['domain'] for k in [len(domain[0])]) if kinds else 1
         self.menu, self.S, self.D, self.device, self.atoms_of, self.seed = menu, menu['constants'], menu['dim'], device, atoms_of, seed_of
         self.named = {h: (kind, key, held) for kind, key, held, _, h in json.loads(Path(keys).read_text())}; self.first = {}
         self.one = lambda h: self.first.setdefault(h, seed_of('r'+json.dumps([*self.named[h], 0], separators=(',', ':'))) if h in self.named else h)
@@ -37,11 +40,11 @@ class Holes:
         size = np.bincount(fixed[0], minlength=len(b.sizes))+np.diff(offset)+(value == 0); s = dict(fixed=fixed, value=value, size=np.maximum(size, 1), key=pairs[linked, 0], to=edges[:, 0].astype(np.int64), offset=offset)
         self.sets.append((b, s)); b.holes = s; self.seeds += [np.unique(fixed[1]), np.unique(value), np.unique(s['key'])]; self.most = max(self.most, int(b.lens.max()))
     def ready(self):
-        menu = self.menu; self.hole = np.array([self.seed(f'vHOLE {k}') for k in range(1, self.most+1)], np.int64); wide = max(map(len, menu['slots']))
+        menu = self.menu; self.hole = np.array([self.seed(f'vHOLE {k}' if self.kinds == 1 else f'vHOLE {c} {k}') for c in range(self.kinds) for k in range(1, self.most+1)], np.int64); wide = max(map(len, menu['slots']))
         tools = [self.seed('v'+(o or 'STOP')) for o in menu['ops']]; keys = [[self.seed('r'+json.dumps([o, k, 'ref', 0], separators=(',', ':'))) for k in ks]+[0]*(wide-len(ks)) for o, ks in zip(menu['ops'], menu['slots'])]
-        self.all = np.unique(np.concatenate((*self.seeds, self.hole, tools, np.ravel(keys), [self.seed('rtype'), self.seed('rwire')]))); at = lambda x: torch.from_numpy(np.searchsorted(self.all, x)).to(self.device)
+        self.all = np.unique(np.concatenate((*self.seeds, self.hole, tools, np.ravel(keys), [self.seed('rtype'), self.seed('rwire'), self.seed('rvalue')]))); at = lambda x: torch.from_numpy(np.searchsorted(self.all, x)).to(self.device)
         self.table = torch.from_numpy(np.concatenate([self.atoms_of(self.all[i:i+65536]) for i in range(0, len(self.all), 65536)])).to(self.device); self.table[at(np.array([0]))] = 0   # 0 is no value
-        self.type, self.own, self.tools, self.keys = self.table[at(np.array([self.seed('rtype')]))[0]].float(), self.table[at(np.array([self.seed('rwire')]))[0]].float(), self.table[at(np.array(tools))].float(), self.table[at(np.array(keys))].float()
+        self.said = self.table[at(np.array([self.seed('rvalue')]))[0]].float(); self.type, self.own, self.tools, self.keys = self.table[at(np.array([self.seed('rtype')]))[0]].float(), self.table[at(np.array([self.seed('rwire')]))[0]].float(), self.table[at(np.array(tools))].float(), self.table[at(np.array(keys))].float()
         for b, s in self.sets:
             (wire, pairs) = s.pop('fixed'); whole = torch.zeros(len(b.sizes), self.D, device=self.device); k, v = at(pairs[:, 0]), at(pairs[:, 1]); wire = torch.from_numpy(wire).to(self.device)
             for m in range(0, len(wire), 65536): whole.index_add_(0, wire[m:m+65536], (self.table[k[m:m+65536]]*self.table[v[m:m+65536]]).float())
@@ -50,7 +53,9 @@ class Holes:
     def places(self, b, js):
         """For the wires of each message: which they are, and the code that $ to them puts in a pair."""
         s = b.holes; n = b.lens[js]; L = int(n.max()); grid = np.arange(L); there = grid < n[:, None]; w = np.where(there, b.wire[np.where(there, b.starts[js, None]+grid, 0)], 0)
-        blank = there & s['blank'][w]; return w, there, blank, np.where(blank, self.hole[np.maximum(np.cumsum(blank, 1)-1, 0)], np.where(there, s['value'][w], 0))
+        blank = there & s['blank'][w]; kind = np.where(blank, b.types[w], -1) if self.kinds > 1 else np.where(blank, 0, -1); number = np.zeros(w.shape, np.int64)
+        for c in np.unique(kind[blank]): m = kind == c; number[m] = (c*self.most+np.cumsum(m, 1)-1)[m]
+        return w, there, blank, np.where(blank, self.hole[number], np.where(there, s['value'][w], 0))
     def pairs(self, b, w, there, code):
         """KEY*value of every $ in the messages: the cell it stands in, the key, the code of what it points at."""
         s = b.holes; row, col = np.nonzero(there); start = s['offset'][w[row, col]]; many = s['offset'][w[row, col]+1]-start; e = np.repeat(start-(np.cumsum(many)-many), many)+np.arange(many.sum()); row = np.repeat(row, many); to = s['to'][e]
@@ -64,6 +69,10 @@ class Holes:
         consts = torch.arange(self.S+1, device=self.device); count = T(b.holes['size']).long(); enc = torch.cat((b.vectors[consts].float(), new)), torch.zeros(self.S+1+w.size, 1, dtype=torch.long, device=self.device), torch.cat((count[consts], count[T(w.ravel())]))
         self.known = T(b.holes['value'][1:self.S+1]); ids = (self.S+1+torch.arange(w.size, device=self.device)).view(w.shape); ids = torch.where(T(there), ids, 0)
         return enc, (ids, *inputs[1:]), types, a, y
+    def unbound(self, enc, ids):
+        """UNBIND: out of the vector of every wire of the messages, as it is read, its own value, not clean. VALUE holds a text, WIRE the hole of any other."""
+        cells = torch.cat((torch.arange(1, self.S+1, device=ids.device).expand(len(ids), -1), ids), 1)
+        return (nn.functional.normalize(enc[0].float(), dim=-1)*self.D**.5*(self.said+self.own))[cells]
     def values(self, a):
         """What every wire known to the message puts in a pair of the call."""
         return self.table[torch.cat((self.known.expand(len(self.now), -1), self.now), 1)][a].float()
