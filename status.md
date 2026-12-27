@@ -1,4 +1,4 @@
-# Status · 27 December 2026, 21:31
+# Status · 27 December 2026, 23:57
 
 Rewritten each time; earlier states are in git. Next steps, the owner's decisions and questions for the review: [PLAN.md](PLAN.md). The other session's answer: [review.md](review.md).
 
@@ -13,7 +13,7 @@ Rewritten each time; earlier states are in git. Next steps, the owner's decision
 
 wireVSS, toolVSS and toolLLM learned from 845,157 rows of 26 December and went on from earlier fits. All have 74 tools, version 20 of execution, splitter `cutter-r3.json`.
 
-**Being fitted:** wireVSS from nothing on the 884,559 rows of textVSA, four passes with the same steps, so that the two designs can be compared (`runs/v41/wire-new.sh`).
+**Being fitted:** wireVSS from nothing on the 884,559 rows of textVSA, four passes with the same steps, so that the two designs can be compared (`runs/v41/wire-new.sh`); after three passes 78.4% of 3,000 unseen rows are right (textVSA after its five: 83.8%). Behind it: the first fit of syntacticChunker (soplang-nlu, words to `syntactic-chunk` wires) and three small trials of textVSA. Codex terra and Gemini Hydrogen settle the messages on which the syntax readers differ, each message by one of them.
 
 ## Measured, in percent, with the tools of the page
 
