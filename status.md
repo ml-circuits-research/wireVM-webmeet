@@ -1,4 +1,4 @@
-# Status · 27 December 2026, 23:57
+# Status · 28 December 2026, 00:26
 
 Rewritten each time; earlier states are in git. Next steps, the owner's decisions and questions for the review: [PLAN.md](PLAN.md). The other session's answer: [review.md](review.md).
 
@@ -13,7 +13,11 @@ Rewritten each time; earlier states are in git. Next steps, the owner's decision
 
 wireVSS, toolVSS and toolLLM learned from 845,157 rows of 26 December and went on from earlier fits. All have 74 tools, version 20 of execution, splitter `cutter-r3.json`.
 
-**Being fitted:** wireVSS from nothing on the 884,559 rows of textVSA, four passes with the same steps, so that the two designs can be compared (`runs/v41/wire-new.sh`); after three passes 78.4% of 3,000 unseen rows are right (textVSA after its five: 83.8%). Behind it: the first fit of syntacticChunker (soplang-nlu, words to `syntactic-chunk` wires) and three small trials of textVSA. Codex terra and Gemini Hydrogen settle the messages on which the syntax readers differ, each message by one of them.
+**wireVSS from nothing on the 884,559 rows of textVSA** (four passes, `runs/v41/fits/wirenew`, measured 28 December, 00:22): with the same data textVSA, which needs no syntax, is as good or better almost everywhere (wireVSS new / textVSA, percent): whole drawings 69.0 / 68.9, changes 92.7 / 94.7, rare operations 78.2 / 86.5, ends of arrows not said by name 64.3 / 69.9, impossible requests 75.0 / 90.0, round 17 65.6 / 70.0, messages kept out 88.9 / 92.2, negations 83.1 / 82.0. textVSA had five passes and other names in the last two. The new wireVSS does not replace the published one (whole drawings 72.8).
+
+**syntacticChunker** (soplang-nlu, 19 MB, words to `syntactic-chunk` wires), first fit, 28 December, 00:19: four passes over 1,185,908 messages in under five minutes. Taught calls of 4,714 requests kept out, executed by the same tools: 95.1% of the drawings right with the wires of the reader, 94.2% with those of syntacticChunker (48 lost, 6 won, most of the lost ones a few story sentences). Labels of the second fit are being settled by Codex terra and Gemini Hydrogen, each message by one of them.
+
+**Being fitted:** three small trials of textVSA (two layers; the syntax beside the words; unknown names as holes).
 
 ## Measured, in percent, with the tools of the page
 
