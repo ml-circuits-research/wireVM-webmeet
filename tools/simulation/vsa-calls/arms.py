@@ -482,7 +482,7 @@ def search():
             else: x = torch.cat(x, 1).float().mean(1)*100; print('SEARCH', title, name, 'calls %.1f, tool %.1f' % tuple(x.tolist()), *(['whole requests %.1f' % (100*whole[name]/len(chosen))] if name in whole else []), flush=True)
 if 'search' in tags: search(); sys.exit()
 if 'read' in tags: read_again(); sys.exit()
-used = [p for k, p in model.named_parameters() if way in ('pick', 'pieces') or not k.startswith(('op.', 'role.', 'query.', 'previous.', 'earlier.') if way == 'copied' else ('op.', 'role.', 'query.', 'keys.', 'previous.', 'earlier.'))]
+used = [p for k, p in model.named_parameters() if way in ('pick', 'pieces') or not k.startswith(('op.', 'role.', 'query.', 'previous.', 'earlier.') if way == 'copied' or way == 'wire' and model.calls.heads else ('op.', 'role.', 'query.', 'keys.', 'previous.', 'earlier.'))]
 opt = torch.optim.AdamW(used, lr=rate); by = defaultdict(list)
 for i, j in train: by[i].append(j)
 print(dict(middle=middle, way=way, trained=len(train), unseen=len(unseen), passes=passes, rate=rate, numbers=sum(p.numel() for p in used)), flush=True)
@@ -501,7 +501,10 @@ for k in range(1, passes+1):
         for g in opt.param_groups: g['lr'] = rate*min(1, (n+1)/200)*(1-.9*n/total)
         a, b = batch(i, js); opt.zero_grad(set_to_none=True)
         with torch.autocast('cuda', dtype=torch.bfloat16): value = loss(b)
-        assert torch.isfinite(value); value.backward(); torch.nn.utils.clip_grad_norm_(used, 1., error_if_nonfinite=True); opt.step(); n += 1
+        assert torch.isfinite(value); value.backward()
+        if not n:   # a part that the choice reads and the fit leaves as it was born: `keys` of the arms with _unbind until 27 December, 09:24
+            mine = {id(p) for p in used}; left = [k for k, p in model.named_parameters() if id(p) not in mine and p.grad is not None and p.grad.abs().sum() > 0]; assert not left, ('read and not fitted', left)
+        torch.nn.utils.clip_grad_norm_(used, 1., error_if_nonfinite=True); opt.step(); n += 1
     last = smoke or k == passes; report.append(dict(passes=k, step=n, seconds=round(time.monotonic()-start), loss=round(float(value), 4), trained=measure(check[:300] if smoke else check), unseen=measure(unseen[:300] if smoke else unseen, full=last)))
     print(report[-1], flush=True)
 print(dict(peakGiB=round(torch.cuda.max_memory_allocated()/2**30, 1)), flush=True)

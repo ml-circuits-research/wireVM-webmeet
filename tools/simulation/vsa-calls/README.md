@@ -146,10 +146,15 @@ from the way out: `_plain` reads as wireVSS and writes the call as here, `_holes
 | a `$` read as a reference | 74.5 (93.1) | 70.5 (87.1) |
 | a `$` read as its hole | 72.8 (94.1) | 68.5 (86.7) |
 
-One fit each. The way out costs 4 points, the holes read some 2, which may be chance. The way out chooses as wireVSS does by now, so what is left is how it is
+One fit each; 72.8 asks for the very wire, the others for its text, which gives some 0.1 to 0.7 more. The way out costs 4 points, the holes read some 2, which may be chance. The way out chooses as wireVSS does by now, so what is left is how it is
 taught: the likeness is taken after the choice, and a wrong choice that is sure is hardly corrected, as what the right wire could gain is weighed by how
 little it was chosen. `_told` gives the fit the choice itself, and the likeness of the tool as it is, not scaled to one. What is cleaned, and how, is unchanged.
-Being fitted.
+With the holes read 70.0 (trained 90.1), without them 73.4 (91.4).
+
+**A defect in all the arms with `_unbind` until 27 December, 09:24, found by going through every difference from wireVSS:** attention compares its question with
+the wires as `keys` projects them, and `keys` was on the list of parts that an arm of this kind does not use, from the time when the call was written without
+looking at the wires. So it was read and never fitted; it stayed as it was born. Every figure of `_unbind`, `_steps`, `_first`, `_exact` and `_told` above is with that
+defect. The fit now stops when a part has a gradient and is not fitted. Being fitted again, twice each, with wireVSS a second time as well.
 
 ## The table of words, tried and taken out
 
