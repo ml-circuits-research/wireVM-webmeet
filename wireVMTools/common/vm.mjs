@@ -131,7 +131,7 @@ export function begin(c,parse,s,sentences,provided=[]){
     for(const [k,v] of Object.entries(args)){
       const w=mem.get(v),target=c.types[i][k]
       check(w&&(w.type===target||target==='draw.object'&&object(w)||
-        c.setTargets&&selectionValue(type,k,w,c.setTargets)),'Missing or incompatible reference '+v)
+        c.setTargets&&selectionValue(type,k,w)),'Missing or incompatible reference '+v)
       if(k==='distance')check(evidence.has(v),'Distance needs explicit evidence')
       if(object(w))item(v)
       if(w.type==='draw.revision')check(v===revision,'Stale revision')

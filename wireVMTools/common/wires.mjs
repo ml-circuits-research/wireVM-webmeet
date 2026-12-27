@@ -110,7 +110,8 @@ export function perception(config,sentences,index){
       sources.get(value).add(w.id)
     }
   }
-  linkedValues(syntax,config.copyGroup,sources)
+  // The archived interview trajectories are replayed without the linked values (tools/interview/sequence.mjs).
+  if(config.valueProjection!=='nominal-v1')linkedValues(syntax,config.copyGroup,sources)
   const offered=config.sourceOrder&&sentences.length?sourceValues(sentences,sources):sources
   // Version 15 of execution: words side by side that the reading divides, as one value more (adjacent.mjs).
   if(config.adjacentValues&&sentences.length)for(const [value,ids] of adjacentValues(sentences,[...offered.keys()]))offered.set(value,ids)
@@ -133,10 +134,10 @@ export function perception(config,sentences,index){
 
 // The application boundary constrains the origin of inputs. The encoder itself
 // receives no dictionary, type-specific rules, raw question or answer. A model may come
-// with a set of structure words: then the other words are numbered here, before the encoder.
+// with a set of words: then the names are numbered here, before the encoder.
 export function represent(config,state,inputs){
   if(state.some(w=>!stateSchema.scopes.document.includes(w.type)&&w.type!=='draw.history'&&!stateSchema.scopes.memory.includes(w.type)))
     throw Error('Expected only board and world observations')
   const {bins,classes,public:catalog,words}=config,base={bins,classes,public:catalog}
-  return words?numbered(words,(s,i)=>encodeCircuit(base,s,i),state,inputs,inputs,config.placeholders==='role',config.unknownWords===true,config.nominalWords):encodeCircuit(base,state,inputs)
+  return words?numbered(words,(s,i)=>encodeCircuit(base,s,i),state,inputs,inputs,config.nominalWords):encodeCircuit(base,state,inputs)
 }

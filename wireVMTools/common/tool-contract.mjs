@@ -51,9 +51,9 @@ export function checkLinks(wires,mem){
 
 export function checkEffect(wires,mem,writes=[],setTargets=false){
   let table=extensions.includes(wires[0]?.type)?extended:declarations
-  // Version 13 of execution: the lookup may give a row, and three edits may take one as their target.
-  if(setTargets&&(wires[0]?.type==='tool.draw-find'||selectionOperation(wires[0]?.type,setTargets)))
-    table={profile:selectionProfile(table.profile,setTargets),effects:selectionEffects(table.effects)}
+  // The lookup may give a row, and an edit may take one as its target.
+  if(setTargets&&(wires[0]?.type==='tool.draw-find'||selectionOperation(wires[0]?.type)))
+    table={profile:selectionProfile(table.profile),effects:selectionEffects(table.effects)}
   // Asking for a node that is already there only finds it. The result is that of a lookup.
   if(wires[0]?.type==='tool.draw-node'&&wires[1]?.type==='draw.outcome')
     table={...table,effects:{...table.effects,'tool.draw-node':table.effects['tool.draw-find']}}
@@ -67,8 +67,8 @@ export function checkEffect(wires,mem,writes=[],setTargets=false){
     const rule=table.effects['tool.draw-arrow']
     table={...table,effects:{...table.effects,'tool.draw-arrow':{...rule,many:[...rule.many,'draw.edge']}}}
   }
-  // A copy of every node of a row, from version 20: a node for each of them.
-  if(setTargets>2&&wires[0]?.type==='tool.draw-copy'&&wires.filter(w=>w.type==='draw.node').length>1){
+  // A copy of every node of a row: a node for each of them.
+  if(setTargets&&wires[0]?.type==='tool.draw-copy'&&wires.filter(w=>w.type==='draw.node').length>1){
     const rule=table.effects['tool.draw-copy']
     table={...table,effects:{...table.effects,'tool.draw-copy':{...rule,many:[...rule.many,'draw.node']}}}
   }

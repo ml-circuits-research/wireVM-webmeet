@@ -1,31 +1,29 @@
-// A row of nodes as the target of an edit. Version 13 of execution (owner, 25 December: one operation on all the
+// A row of nodes as the target of an edit (owner, 25 December: one operation on all the
 // nodes a lookup gave, in place of one call a node; a request about all nodes changed five or six at most).
-// A lookup of all of a kind gives, beside its outcome, a selection: the row of what it found. The target of a
+// A lookup of more than one gives, beside its outcome, a selection: the row of what it found. The target of a
 // change of look, of size or of a deletion may be that row, and the tool then works on each of its nodes with the
 // protections it has for one. Nothing else moves: the same operations, the same slots, one class more allowed in
-// one slot of three operations.
-// Version 19 opens three slots more. An arrow may start or end at a row, "Connect Harbour to all the others", and a
-// row of arrows may be reversed. The policy is not shown the board: with one call an arrow it drew 3 of 7.
-// Version 20 opens the target of the four tools that move or copy: "Put these three under Kiln", "Shift the red ones
+// the slots named here.
+// An arrow may start or end at a row, "Connect Harbour to all the others", and a row of arrows may be reversed. The
+// policy is not shown the board: with one call an arrow it drew 3 of 7.
+// So may the target of the four tools that move or copy: "Put these three under Kiln", "Shift the red ones
 // left by 40" (the external model had tools of its own for a group; owner, 26 December: the same tools for all).
 const selection='draw.selection'
-const looks={'tool.draw-set':['target'],'tool.draw-scale':['target'],'tool.draw-delete':['target']}
-const joined={...looks,'tool.draw-arrow':['from','to'],'tool.draw-reverse':['edge']}
-const opened={1:looks,2:joined,3:{...joined,'tool.draw-move':['target'],'tool.draw-shift':['target'],'tool.draw-place':['target'],'tool.draw-copy':['target']}}
-// true, in the versions before 19, is the first table.
-const table=level=>opened[Number(level)]
-export const selectionOperation=(op,level)=>!!table(level)[op]
+const opened={'tool.draw-set':['target'],'tool.draw-scale':['target'],'tool.draw-delete':['target'],
+  'tool.draw-arrow':['from','to'],'tool.draw-reverse':['edge'],
+  'tool.draw-move':['target'],'tool.draw-shift':['target'],'tool.draw-place':['target'],'tool.draw-copy':['target']}
+export const selectionOperation=op=>!!opened[op]
 // Part of the contract that names a menu: an archive fitted without rows as targets has another menu.
-export const selectionDigest=level=>'row-targets-'+Number(level)+':'+Object.keys(table(level)).join(',')
+export const selectionDigest='row-targets-3:'+Object.keys(opened).join(',')
 function require(ok){
   if(!ok)throw Error('Incompatible row target contract')
 }
 // The pointer of the slot target may land on a selection.
-export function selectionMenu(config,level){
+export function selectionMenu(config){
   const {classes,ops,slots,domain}=config,at=classes.indexOf(selection)
   require(at>0&&slots.length===ops.length&&domain.length===ops.length)
   const updated=domain.slice()
-  for(const [operation,keys] of Object.entries(table(level))){
+  for(const [operation,keys] of Object.entries(opened)){
     const op=ops.indexOf(operation)
     require(op>0)
     updated[op]=domain[op].slice()
@@ -38,9 +36,9 @@ export function selectionMenu(config,level){
   }
   return {...config,domain:updated}
 }
-export function selectionProfile(profile,level){
+export function selectionProfile(profile){
   const fields={...profile.fields}
-  for(const [op,keys] of Object.entries(table(level)))for(const key of keys){
+  for(const [op,keys] of Object.entries(opened))for(const key of keys){
     const entry=fields[op]
     require(entry?.[key]&&!entry[key].to.includes(selection))
     fields[op]={...entry,[key]:{...entry[key],to:[...entry[key].to,selection]}}
@@ -56,4 +54,4 @@ export function selectionEffects(effects){
   const find=effects['tool.draw-find']
   return {...effects,'tool.draw-find':{...find,may:[...find.may,selection]}}
 }
-export const selectionValue=(op,key,wire,level)=>!!table(level)[op]?.includes(key)&&wire?.type===selection
+export const selectionValue=(op,key,wire)=>!!opened[op]?.includes(key)&&wire?.type===selection

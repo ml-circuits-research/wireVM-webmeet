@@ -1,4 +1,4 @@
-// Version 20 of execution: one call moves, shifts, places or copies every node of a row. Executor contract only: the
+// One call moves, shifts, places or copies every node of a row. Executor contract only: the
 // calls in this file are fixtures and receive no policy credit.
 import {test,after} from 'node:test'
 import assert from 'node:assert/strict'
@@ -9,15 +9,15 @@ import {request} from '../../wireVMTools/common/inference.mjs'
 import {initial,start,nodes} from '../../wireVMTools/diagram/scene.mjs'
 import {wire,str} from '../../wireVMTools/common/wires.mjs'
 
-async function open(version){
+async function open(){
   const {runtime}=await openModel('wireVSS',{weights:false,observer:'typed'})
-  Object.assign(runtime.host,structuredClone(executions[version].host),{partialResults:true})
+  Object.assign(runtime.host,structuredClone(executions[20].host),{partialResults:true})
   runtime.host.extensions=true
-  runtime.host.setTargets=executions[version].setTargets
+  runtime.host.setTargets=true
   return {runtime,active:await policy(runtime,'frozen')}
 }
-const now=await open(20),before=await open(19)
-after(async()=>{await now.runtime.lib.close();await before.runtime.lib.close()})
+const now=await open()
+after(()=>now.runtime.lib.close())
 // Kiln, Crating, Broker and Mill in a row, 320 apart.
 const scene=initial([['Kiln','red'],['Crating','red'],['Broker','blue'],['Mill','grey']]),state=start(scene)
 const id=label=>nodes(scene).find(o=>o.label===label).id
@@ -63,9 +63,4 @@ test('each node of a row is copied',async()=>{
   assert.equal(r.error,undefined,r.error)
   assert.equal(Object.keys(at(r)).length,6)
   assert.match(JSON.stringify(r.receipts.at(-1)),/I copied 2 nodes\./)
-})
-test('version 19 moves one node a call',async()=>{
-  const r=await run(before,reading(['the red ones']),[find('the red ones'),{type:'tool.draw-move',args:{target:'d2',position:'p.top'}}])
-  assert.match(JSON.stringify(r.receipts.at(-1)),/eference/)
-  assert.deepEqual(at({session:r.session??state}),was)
 })

@@ -2,9 +2,9 @@
 # convert.sh OUT_FOLDER: the conversations of the earlier profile pipelines, the rows of personal facts and the
 # interrupted answers, as rows
 # of today: one row a taught turn, read again by the reader of the page, checked for the version of execution in
-# WEBMEET_EXECUTION (5 if not set). One process a source. OUT_FOLDER/NAME.kept.jsonl are the rows that pack.
+# WEBMEET_EXECUTION (20 if not set). One process a source. OUT_FOLDER/NAME.kept.jsonl are the rows that pack.
 cd "$(dirname "$0")/../../.."; D=tools/simulation/starts162; . $D/home.sh; O=$1; mkdir -p $O
-export WEBMEET_EXECUTION=${WEBMEET_EXECUTION:-5} OMP_NUM_THREADS=1
+export WEBMEET_EXECUTION=${WEBMEET_EXECUTION:-20} OMP_NUM_THREADS=1
 B=$(dirname $BATCH)
 one(){ # one NAME ROWS.jsonl: read again and checked in eight parts at once, put together in the order of the rows
   split -n l/8 -d $2 $O/$1.part.

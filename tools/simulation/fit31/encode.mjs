@@ -11,6 +11,7 @@ import {sentences} from '../../../models/common/training/translate.mjs'
 import {inputRoles, valueRoles} from '../../../models/common/binding.mjs'
 import {constantFeatures} from '../../../models/common/encoder.mjs'
 import {agreement} from '../match110/runtime.mjs'
+import {editorExecution} from '../../../models/common/editor-execution.mjs'
 import {execution,encoder as versionEncoder} from '../execution.mjs'
 import {space} from '../../../models/common/space.mjs'
 import {start} from '../../../wireVMTools/diagram/scene.mjs'
@@ -24,15 +25,16 @@ import {closeReader} from '../exchanges/reader.mjs'
 const [condition, path] = process.argv.slice(2)
 assert(['input1','input4','input5'].includes(condition))
 const {runtime} = await openModel('wireVSS',{weights:false,tools:process.env.WEBMEET_ACK==='1'?withAcknowledgement:undefined,observer:'typed'})
+// These older training packs predate linked nominal values. Reproduce their exact inputs.
+if(process.env.RELABEL54)runtime.host.valueProjection='nominal-v1'
 // Experiments whose code left the tools on 27 December 2026. A pack that asks for one is refused, not made without it.
-for(const [name,off] of Object.entries({RELABEL54:'',WEBMEET_ENDPOINTS:'0',WEBMEET_TARGETS:'0',WEBMEET_SEGMENTS:'0',
-  WEBMEET_CIRCUIT_REPLAY:'0',WEBMEET_QUANTITY_INPUT:'0',WEBMEET_RELATION_INPUT:'0'}))
-  if(![undefined,'',off].includes(process.env[name]))throw Error(name+': this experiment is no longer in the tools')
+for(const name of ['WEBMEET_ENDPOINTS','WEBMEET_TARGETS','WEBMEET_SEGMENTS','WEBMEET_CIRCUIT_REPLAY','WEBMEET_QUANTITY_INPUT','WEBMEET_RELATION_INPUT'])
+  if(process.env[name]==='1')throw Error(name+': this experiment is no longer in the tools')
 if(process.env.WEBMEET_NOMINAL_SPANS==='1')runtime.host.nominalSpans=true
 if(process.env.WEBMEET_STATES_MISSES==='1')runtime.host.statesMisses=true
 if(process.env.WEBMEET_CHAT_RULES==='1')Object.assign(runtime.host,{reuseNodes:true,
   parameterRules:{name:'whole',arrow:true,pairs:true,property:true,size:true,lookup:true}})
-// WEBMEET_EXECUTION=2: the rows are encoded for that version of execution, as the page will run it.
+// WEBMEET_EXECUTION: the rows are encoded for that version of execution, as the page will run it.
 const run=process.env.WEBMEET_EXECUTION?execution(Number(process.env.WEBMEET_EXECUTION)):null
 if(run)Object.assign(runtime.host,run.host)
 if(run?.extensions)runtime.host.extensions=true
@@ -47,8 +49,8 @@ runtime.inputCondition = condition
 const questionOrder = [...policyConfig.bank]
 const active = await policy(runtime, 'frozen', questionOrder)
 const cfg = active.lib.config
-// What the encoder reads for the version of the rows: its words and how its placeholders are told.
-if(run)versionEncoder(run,runtime.host,cfg)
+// What the encoder reads for the version of the rows: the words the policy is shown.
+if(run)versionEncoder(run,cfg)
 const codec = encoder(active)
 const log = await open(path, 'wx')
 const sha = x => createHash('sha256').update(JSON.stringify(x)).digest('hex')
@@ -79,15 +81,15 @@ async function execute(state, reading, calls, expectedStart, expectedInput) {
   return {enc:tx.enc, targets, ...tx.finish(), observations:tx.observations, calls}
 }
 
-const recorded1=run?execution(1).host:null
+const recorded1=run?editorExecution():null
 function asRecorded(on){
   for(const host of new Set([runtime.host,active.host])){
     for(const key of Object.keys(run.host))delete host[key]
     Object.assign(host,structuredClone(on?recorded1:run.host))
     if(on&&process.env.WEBMEET_STATES_MISSES==='1')host.statesMisses=true
   }
-  if(on){delete cfg.words;delete cfg.placeholders;delete cfg.unknownWords}
-  else versionEncoder(run,runtime.host,cfg)
+  if(on)delete cfg.words
+  else versionEncoder(run,cfg)
 }
 async function prepare(row) {
   assert.equal(row.split, 'train')
@@ -126,7 +128,7 @@ async function prepare(row) {
     const {withInterviewLog}=await import('../connections86/context.mjs')
     state=withInterviewLog(active,state,row.interviewLog)
   }
-  // The turns before a row are replayed as they were recorded: the view, the words and the tool options of version 1.
+  // The turns before a row are replayed as they were recorded: the view, the words and the tool options of 23 December.
   // The row itself is then run and encoded for its own version.
   if(run&&row.history.length)asRecorded(true)
   for (const past of row.history) {
@@ -154,12 +156,16 @@ async function prepare(row) {
   assert.equal(state.focus,row.focus ?? '')
   const snapshot = sha(state.scene)
   const syntax = sentences(row.syntax,row.sourceOrder)
-  // The recorded hash of the input is that of version 1; a row built for a later version carries its own.
+  // The recorded hash of the input is that of 23 December; a row built for a later version carries its own.
   // A row whose taught calls a correcting rule of the tool would change is carried out without those rules: build.mjs.
   const rules=active.host.parameterRules
   if(row.rulesOff)active.host.parameterRules={...rules,...Object.fromEntries(row.rulesOff.map(k=>[k,false]))}
-  const r = await execute(state,syntax,row.calls,run?undefined:row.expectedStart,row.expectedInput)
+  let r = await execute(state,syntax,row.calls,run?undefined:row.expectedStart,row.expectedInput)
   active.host.parameterRules=rules
+  if(process.env.RELABEL54){
+    const {relabel}=await import('../relabel54/plan.mjs')
+    r=await relabel(active,state,syntax,row.calls,r)
+  }
   if(row.afterDigest&&ordered)assert.equal(sha(r.session.scene),row.afterDigest)
   else assert.deepEqual(r.session.scene,row.after)
   const {enc, targets} = r
@@ -169,7 +175,7 @@ async function prepare(row) {
   const audit = {
     id:row.id, parent:row.parent, writer:row.writer, turns:row.history.length,
     input:sha(row.syntax), before:snapshot, after:sha(r.session.scene),
-    labels:sha(row.calls), query:queryDigest(enc,targets[0][0]), context:enc.context,
+    labels:r.audit?.labels??sha(row.calls), relabel:r.audit, query:queryDigest(enc,targets[0][0]), context:enc.context,
     step:action[0], operation:action[1], prefix:row.calls.length-1,
     candidates:[], excluded:[]
   }

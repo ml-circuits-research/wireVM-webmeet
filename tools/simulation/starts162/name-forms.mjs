@@ -8,15 +8,15 @@
 //   role+list  version 6: as role, with the words of the list left visible too
 //   written  a word of a nominal that is written as a name: a capital inside the sentence, a digit, quotes, or a
 //            word of a label on the drawing; every other word is shown
-import {createReadStream} from 'node:fs'
+import {createReadStream,readFileSync} from 'node:fs'
 import {createInterface} from 'node:readline'
 import {sentences} from '../../../models/common/training/translate.mjs'
 import {requestScope} from '../../../wireVMTools/diagram/parameters/index.mjs'
 import {openModel} from '../../../models/common/release.mjs'
-import {execution} from '../execution.mjs'
 import {editorWords} from '../../../wireVMTools/diagram/editor-words.mjs'
 const {runtime}=await openModel('wireVSS',{weights:false})
-const list=execution(2).words,known=editorWords(runtime.host)
+const list=new Set(JSON.parse(readFileSync(new URL('../../../tests/lineage/simulation/starts162/structure-words.json',import.meta.url))).words)
+const known=editorWords(runtime.host)
 await runtime.lib.close()
 const nominal=p=>p.types.every(t=>t==='syntax.nominal')
 const word=/[\p{L}\p{N}]+/gu

@@ -1,6 +1,6 @@
 // recheck.mjs IN.jsonl[.gz] KEPT.jsonl REJECTED.jsonl
-// Earlier training rows, run again with the tools of version 2 of execution. A row is kept when its taught calls
-// still give the drawing that was recorded, or give with the tools of the page the same drawing as with version 2. It is written without its earlier turns: the drawing before the request
+// Earlier training rows, run again with the tools of today. A row is kept when its taught calls
+// still give the drawing that was recorded, or give with the settings of 23 December the same drawing as with those of today. It is written without its earlier turns: the drawing before the request
 // is in the row itself. A row that asks for more than drawing needs the state of its conversation and is set aside.
 import {readFileSync,writeFileSync} from 'node:fs'
 import {gunzipSync} from 'node:zlib'
@@ -12,22 +12,21 @@ import {policy} from '../arms.mjs'
 import {sentences} from '../../../models/common/training/translate.mjs'
 import {request} from '../../../wireVMTools/common/inference.mjs'
 import {start} from '../../../wireVMTools/diagram/scene.mjs'
+import {editorExecution} from '../../../models/common/editor-execution.mjs'
 import {execution} from '../execution.mjs'
 import {readReply,close} from '../rootcause161/reader.mjs'
 const [source,keptFile,rejectedFile]=process.argv.slice(2)
 const text=source.endsWith('.gz')?gunzipSync(readFileSync(source)).toString():readFileSync(source,'utf8')
-// The tools of the version the rows are rebuilt for, and the tools of the page, version 1, to tell a drawing that
+// The tools as the rows are rebuilt for, and as they were set on 23 December, to tell a drawing that
 // was recorded with older tools from a drawing that the new tool rules change.
-const make=async version=>{
-  const run=execution(version)
+const make=async host=>{
   const {runtime}=await openModel('wireVSS',{weights:false,tools:withAcknowledgement,observer:'typed'})
-  Object.assign(runtime.host,{sourceOrder:true,nominalSpans:true},run.host)
-  if(run.extensions)runtime.host.extensions=true
-  if(run.setTargets)runtime.host.setTargets=run.setTargets
+  Object.assign(runtime.host,{sourceOrder:true,nominalSpans:true},host)
   Object.assign(runtime,{inputCondition:'input4',readReply})
   return {runtime,active:await policy(runtime,'frozen')}
 }
-const {runtime,active}=await make(Number(process.env.WEBMEET_EXECUTION??2)),page=await make(1)
+const {host,extensions,setTargets}=execution(Number(process.env.WEBMEET_EXECUTION??20))
+const {runtime,active}=await make({...host,extensions,setTargets}),page=await make(editorExecution())
 const taught=async(side,row)=>{
   const tx=request(side.active,{...start(row.scene),focus:row.focus??'',...(row.mentions?{mentions:row.mentions}:{}),...(row.namedGroups?{namedGroups:row.namedGroups}:{}),...(row.story?{story:row.story}:{})},sentences(row.syntax,row.sourceOrder))
   let i=0
@@ -46,16 +45,16 @@ for(const line of text.trim().split('\n')){
   else{
     try{
       const r=await taught({active},row)
-      if(r.error||r.partial||r.interrupted||r.session.pending&&!row.calls.some(c=>c.type.startsWith('tool.draw-ask')))why='the tools of version 2 stop: '+String(r.error||r.interrupted||'partial').split('\n')[0].slice(0,50)
+      if(r.error||r.partial||r.interrupted||r.session.pending&&!row.calls.some(c=>c.type.startsWith('tool.draw-ask')))why='the tools stop: '+String(r.error||r.interrupted||'partial').split('\n')[0].slice(0,50)
       // Some rows record the drawing after the request, others only its hash.
       else if(row.after?!same(r.session.scene,row.after):sha(r.session.scene)!==row.afterDigest){
-        // The same steps with the tools of the page. The same drawing again: the record is older than the tools,
+        // The same steps with the settings of 23 December. The same drawing again: the record is older than the tools,
         // the steps are still what the tools do, and the row is kept with the drawing of today.
         const old=await taught(page,row)
         if(!old.error&&same(old.session.scene,r.session.scene)){
           if(row.after)row.after=r.session.scene
           row.afterDigest=sha(r.session.scene);row.drawingOfToday=true;rerecorded++
-        }else why='another drawing with the tools of version 2'
+        }else why='another drawing with the tools of today'
       }
     }catch(e){why='cannot run: '+e.message.split('\n')[0].slice(0,50)}
   }

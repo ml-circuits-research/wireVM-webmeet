@@ -3,7 +3,7 @@
 // placeholders. The form is the request with its placeholders in; the calls are the tools of the taught steps in
 // order, with the property of a set. For each way: the number of different forms, and the share of rows whose
 // calls are the most frequent calls of their form, which is the most any policy can reach from the form alone.
-//   list    a word outside the list of structure words of version 2 is a placeholder (as today)
+//   list    a word outside the list of structure words of version 2 is a placeholder
 //   group   every word the reading puts only in nominals is a placeholder, one nominal one placeholder
 //   group with the words the tools and the virtual machine already know left visible (version 5 of execution),
 //   and with the words of the list of version 2 left visible too (version 6)
@@ -13,10 +13,9 @@ import {createReadStream} from 'node:fs'
 import {sentences} from '../../../models/common/training/translate.mjs'
 import {requestScope} from '../../../wireVMTools/diagram/parameters/index.mjs'
 import {openModel} from '../../../models/common/release.mjs'
-import {execution} from '../execution.mjs'
 const {runtime}=await openModel('wireVSS',{weights:false})
 const host=runtime.host
-const list=execution(2).words
+const list=new Set(JSON.parse(readFileSync(new URL('../../../tests/lineage/simulation/starts162/structure-words.json',import.meta.url))).words)
 // What the tools and the virtual machine already know: wireVMTools/diagram/editor-words.mjs.
 import {editorWords} from '../../../wireVMTools/diagram/editor-words.mjs'
 const known=editorWords(host)

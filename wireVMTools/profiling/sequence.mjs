@@ -31,7 +31,7 @@ function publicMenu(lib,tools,settings){
   require(new Set(constants.map(w=>w.id)).size===constants.length,'Conflicting public constants')
   const classes=[...new Set([...prior.classes,...tools.schema.scopes.state,...extra])]
   const ops=[...prior.ops.slice(1),...tools.operations]
-  // The tools of version 8 of execution come last, in their fixed order.
+  // The appended tools come last, in their fixed order.
   for(const op of extensions)if(lib.profile.fields[op])ops.push(op)
   const config=compileMenu({...prior,classes,public:constants},ops,profile)
   require(argumentWidth(prior)===argumentWidth(config),'Incompatible argument table')
@@ -77,11 +77,11 @@ export async function interviewPolicy(runtime,settings,{available=settings.bank,
   require(!runtime.decorate&&lib.config.ops.length===67,'Expected original typed editor')
   const tools=interviewTools(settings,available)
   let {config,profile}=publicMenu(lib,tools,settings)
-  // Version 13 of execution: a row of nodes may be the target of three edits.
+  // A row of nodes may be the target of an edit.
   if(host.setTargets){
-    config=selectionMenu(config,host.setTargets)
-    profile=selectionProfile(profile,host.setTargets)
-    lib={...lib,profile:selectionProfile(lib.profile,host.setTargets)}
+    config=selectionMenu(config)
+    profile=selectionProfile(profile)
+    lib={...lib,profile:selectionProfile(lib.profile)}
   }
   const questions=questionReadings(runtime,settings)
   const catalog=new Set(config.public.map(w=>w.id))
@@ -95,7 +95,7 @@ export async function interviewPolicy(runtime,settings,{available=settings.bank,
   const contract={version,conversation,base:lib.config.dataset,ops:config.ops,slots:config.slots,
     public:config.public,classes:config.classes,domain:config.domain,positions,workingWires:config.workingWires,
     limit:config.limit,state:settings.state,context:settings.context,questions:settings.questions}
-  if(host.setTargets)Object.assign(contract,{selectionDigest:selectionDigest(host.setTargets)})
+  if(host.setTargets)contract.selectionDigest=selectionDigest
   config.dataset=await digest(contract)
   const active={...host,limit:config.limit,workingWires:config.workingWires,positions}
   const owner=t=>tools.operations.includes(t)?'profiling':registry.owner(t)

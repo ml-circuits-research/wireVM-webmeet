@@ -197,7 +197,7 @@ function lookedUp(c,scene,query,focus,context){
     if(universal>=0){
       // The kind is told after the word for all: "link every one of these" is no "every link".
       const kind=all.slice(universal).some(w=>isEdge(kinds,{key:w}))?'edge':'node'
-      const barred=c.parameterRules.negation?outOfReach(context,scene,c.setTargets>1):new Map()
+      const barred=c.parameterRules.negation?outOfReach(context,scene,true):new Map()
       // All of those that the description fits: "every red node" is the red nodes and no other. "Remove every red
       // node." deleted the first four nodes of a drawing, three of them grey (25 December). The hint may hold a
       // part of the description, "all the grey": the rest of its nominal is read with it.

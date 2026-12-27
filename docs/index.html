@@ -240,12 +240,12 @@ python3 models/train.py --fit --device cuda --experiment verified --prepared run
         <li>The policy chooses a tool, its arguments as pointers, and when to stop. A tool may resolve or refuse its parameters from the wording of its clause (<a data-source="wireVMTools/diagram/parameters/">parameters/</a>); it never chooses the operation. The virtual machine (<a data-source="wireVMTools/common/vm.mjs">vm.mjs</a>) checks every call and its effects against the declared contracts.</li>
       </ol>
       <h3>Versions of execution</h3>
-      <p>Everything about how an archive is run is named by one number, declared in <a data-source="models/common/editor-execution.mjs">editor-execution.mjs</a> and read by the page, the loader, the builders of training rows and the measuring scripts. An archive carries its number. A version that changes only what a tool does with a call is given to an archive byte for byte by <code>tools/simulation/starts162/advance.py</code>; a version that changes the menu or what the policy is shown needs a fit.</p>
+      <p>Everything about how an archive is run is named by one number, declared in <a data-source="models/common/editor-execution.mjs">editor-execution.mjs</a> and read by the page, the loader, the builders of training rows and the measuring scripts. An archive carries its number. The tools hold version 20 only: an archive of another version is refused when it is opened, and the settings of the earlier versions are in the history of that file, up to commit <code>7f7b2ce</code>. A version that changes only what a tool does with a call is given to an archive byte for byte by <code>tools/simulation/starts162/advance.py</code>; a version that changes the menu or what the policy is shown needs a fit.</p>
       <dl>
         <dt>8</dt><dd>Three tools appended to the menu: <code>links</code>, <code>sketch</code>, <code>discussion</code> (the Auto-draw switch).</dd>
         <dt>9, 10</dt><dd>The order of nodes in a layout; acknowledgements worded anew at every reply.</dd>
         <dt>11</dt><dd>The reply to an edit is a sentence about what changed (<a data-source="wireVMTools/diagram/said.mjs">said.mjs</a>).</dd>
-        <dt>12</dt><dd>The policy is shown the words of the Auto-draw box (<code>visible-words-12.json</code>).</dd>
+        <dt>12</dt><dd>The policy is shown the words of the Auto-draw box.</dd>
         <dt>13</dt><dd>A lookup of all of a kind also gives a row of nodes, and an edit may take the row as its target. Which slots take a set is declared with the menu (<a data-source="wireVMTools/diagram/selection-menu.mjs">selection-menu.mjs</a>). The loop over the members is the virtual machine's (<a data-source="wireVMTools/common/sets.mjs">sets.mjs</a>): a tool edits one member, under its rules for one, and a member that a rule keeps is left and said.</dd>
       </dl>
       <h3>Sets of nodes: the target and where it stands</h3>
@@ -266,7 +266,7 @@ python3 models/train.py --fit --device cuda --experiment verified --prepared run
       <ol>
         <li>A writer (Claude Opus 5.5, one call a file, no tools, no file to read) gets the brief and the description of one kind of request, and returns conversations as JSON lines: the text of each segment and the operations it declares.</li>
         <li><code>node tools/simulation/starts162/check.mjs FILE</code> checks the format. <code>python3 tools/simulation/starts162/apart.py</code> leaves out any conversation too close to an evaluation case. <code>python3 tools/check-batch.py BATCH CASES --write</code> refreshes the manifest and refuses a batch that holds a case.</li>
-        <li><code>WEBMEET_EXECUTION=13 bash tools/simulation/starts162/data.sh runs/NAME/data 12</code> fills in names, executes every conversation in the real editor, drops any row whose drawing differs from the declared one, and packs the rows.</li>
+        <li><code>WEBMEET_EXECUTION=20 bash tools/simulation/starts162/data.sh runs/NAME/data 12</code> fills in names, executes every conversation in the real editor, drops any row whose drawing differs from the declared one, and packs the rows.</li>
         <li>A fit runs through pworker, one GPU job at a time, with a job of <code>tools/simulation/starts162/jobs/</code> (<code>whole.py</code>): it continues from the archive of the page and writes one archive a pass.</li>
         <li>Measures, in this order: the replay stories of the page (<code>stories.mjs</code>), then the six development sets (<code>sets.sh</code>), the appended and negated conversations. After a change of the tools only the taught rows (<code>packable.py</code>) and the stories are run; the whole set, with the staged page in a browser, once before a publication.</li>
       </ol>

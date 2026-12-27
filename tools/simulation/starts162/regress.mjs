@@ -2,7 +2,7 @@
 import {writeFileSync} from 'node:fs'
 import {loadCandidate} from '../load.mjs'
 import {configure} from '../shared93/variants.mjs'
-import {projector} from './cutter.mjs'
+import {projector,released} from './cutter.mjs'
 import {editSteps} from './grade.mjs'
 import {installCircuits} from '../../../models/common/circuit-policy.mjs'
 import {sentences} from '../../../models/common/training/translate.mjs'
@@ -15,12 +15,11 @@ const {model,runtime}=await loadCandidate('wireVSS',stem,undefined,undefined,{re
 await configure('place111',model,runtime)
 // The archive names its version of execution; the loader has set the tools, the encoder and nothing is set here.
 // How a message is divided before the policy sees it. split: the learned splitter of the version of execution.
-// released: the learned splitter of the page of 23 December. components and linked: the two symbolic divisions of
+// released: the learned splitter of the page of 23 December. components: the symbolic division of
 // the syntax graph. whole: no division, the policy gets the message at once.
 if(mode==='split')installCircuits(model,projector(runtime.execution))
-else if(mode==='released')installCircuits(model,projector(1))
+else if(mode==='released')installCircuits(model,released)
 else if(mode==='components')installCircuits(model)
-else if(mode==='linked')installCircuits(model,undefined,{link:true})
 else if(mode!=='whole')throw Error('Unknown division '+mode)
 const [size]=pickConditions('short'),totals={},rows=[]
 for(const c of pickCases(lane+'/'+lanes)){

@@ -28,7 +28,7 @@ if(run.extensions)runtime.host.extensions=true
 if(run.setTargets)runtime.host.setTargets=run.setTargets
 runtime.inputCondition='input4'
 const active=await policy(runtime,'frozen',[...policyConfig.bank])
-versionEncoder(run,runtime.host,active.lib.config)
+versionEncoder(run,active.lib.config)
 const is=(call,name)=>call.type==='tool.draw-'+name
 const status=rows=>rows.find(w=>w.type==='draw.outcome')?.slots.find(([role])=>role==='status')?.[2]
 

@@ -15,11 +15,11 @@ seed, passes, rate, repeat = 731, 4, .00015, 3
 def pack(scene, folder):
     from fit31.prepare import prepare, digest
     os.environ.update(WEBMEET_ACK='1', WEBMEET_ORDERED='1', WEBMEET_NOMINAL_SPANS='1', WEBMEET_COMPOSE_KNOWLEDGE='1',
-                      WEBMEET_COMMITTED_HISTORY='1', WEBMEET_EXECUTION=os.environ.get('WEBMEET_EXECUTION', '2'), NODE_OPTIONS='--import '+str(here/'hooks.mjs'))
+                      WEBMEET_COMMITTED_HISTORY='1', WEBMEET_EXECUTION=os.environ.get('WEBMEET_EXECUTION', '20'), NODE_OPTIONS='--import '+str(here/'hooks.mjs'))
     folder.mkdir(parents=True)
     # The version of execution the rows are packed for; a fit reads it and writes it into its weights.
     (folder.parent/'execution.txt').write_text(os.environ['WEBMEET_EXECUTION']+'\n')
-    # From version 18 the list of words the policy is shown goes with the packs, and from them into the archive.
+    # The list of words the policy is shown goes with the packs, and from them into the archive.
     if os.environ.get('WEBMEET_SHOWN'): (folder.parent/'shown-words.json').write_bytes(Path(os.environ['WEBMEET_SHOWN']).read_bytes())
     rows = sum(1 for _ in scene.open())
     (folder/'overlap.json').write_text(json.dumps(dict(accepted=digest(scene), rows=rows, excludeParents=[])))

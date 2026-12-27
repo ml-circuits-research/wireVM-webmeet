@@ -56,9 +56,9 @@ import {policy} from '../../tools/simulation/arms.mjs'
 import {request} from '../../wireVMTools/common/inference.mjs'
 import {initial,start} from '../../wireVMTools/diagram/scene.mjs'
 import {wire,str} from '../../wireVMTools/common/wires.mjs'
-import {execution} from '../../tools/simulation/execution.mjs'
+import {executions} from '../../models/common/editor-execution.mjs'
 const {runtime}=await openModel('wireVSS',{weights:false,tools:withAcknowledgement,observer:'typed'})
-Object.assign(runtime.host,execution(2).host)
+Object.assign(runtime.host,executions[20].host)
 const active=await policy(runtime,'frozen')
 after(()=>runtime.lib.close())
 function read(...words){

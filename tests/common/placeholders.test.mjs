@@ -3,7 +3,7 @@ import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {encodeCircuit} from '../../models/common/encoder.mjs'
 import {placeholders,numbered} from '../../models/common/placeholders.mjs'
-const words=new Set(['connect','to','a','box','make','and','it','the'])
+const words=new Set(['connect','to','a','box','make','and','it','the','12'])
 const base={bins:16384,classes:['syntax.clause','syntax.nominal','syntax.relation','vm.value','draw.node'],public:[]}
 const encode=(on,state,inputs)=>on?numbered(words,(s,i)=>encodeCircuit(base,s,i),state,inputs):encodeCircuit(base,state,inputs)
 const request=(a,b)=>[
@@ -26,7 +26,7 @@ test('a name keeps its number in the request, on the board and in a later result
   names.scan(request(['Royal','Annex'],['Quay','Crane']))
   names.scan(board(['Quay Crane','Mill','Royal Annex']))
   assert.equal(names.write('Connect Royal Annex to Quay Crane'),'Connect P1 P1 to P2 P2')
-  assert.equal(names.write('Mill and the Quay Crane, 12'),'P3 and the P2 P2, P32')
+  assert.equal(names.write('Mill and the Quay Crane, 12'),'P3 and the P2 P2, 12')
   const enc=encode(true,board(['Quay Crane']),request(['Mill'],['Quay','Crane']))
   const same=encode(true,board(['Fuel Stop']),request(['Depot'],['Fuel','Stop']))
   assert.equal(code(enc),code(same))
@@ -43,46 +43,30 @@ test('structure words and signs keep their own code, and without the list nothin
   assert.equal(code(encodeCircuit(base,[],plain)),code(encodeCircuit(base,[],coded)))
 })
 
-import {executions,editorExecution} from '../../models/common/editor-execution.mjs'
 import {encoder,execution,versionOf} from '../../tools/simulation/execution.mjs'
-test('a model is run by its version of execution and by nothing else',()=>{
-  assert.deepEqual(executions[1].host,editorExecution())
+test('a model is run by its version of execution, and a version the tools do not hold is refused',()=>{
   assert.equal(versionOf({}),1)
-  assert.equal(versionOf({execution:2}),2)
-  const one=execution(1),two=execution(2)
-  assert.equal(one.words,null)
-  assert(two.words.has('connect')&&!two.words.has('bakery'))
-  assert.equal(two.host.parameterRules.name,'whole')
-  assert.equal(two.host.reuseNodes,true)
-  assert.notEqual(one.project,two.project)
-  assert.equal(execution(11).host.fullReplies,true)
-  assert(execution(12).books.includes('auto-draw')&&!execution(11).books.includes('auto-draw'))
-  assert.equal(execution(13).setTargets,true)
-  assert.equal(execution(14).host.saidAnswers,true)
-  assert.equal(execution(15).host.adjacentValues,true)
-  assert.equal(execution(16).host.describedLookup,true)
-  assert.equal(execution(16).host.adjacentValues,undefined)
-  assert.equal(execution(19).setTargets,2)
-  assert.equal(execution(20).setTargets,3)
-  assert.equal(execution(17).host.describedLookup,true)
-  assert.equal(execution(18).host.describedLookup,true)
-  assert.throws(()=>execution(21),/Unknown execution version/)
+  assert.equal(versionOf({placeholders:'x'}),2)
+  assert.equal(versionOf({execution:20}),20)
+  const run=execution(20,{words:['connect']})
+  assert.deepEqual([...run.words],['connect'])
+  assert.equal(run.host.parameterRules.name,'whole')
+  assert.equal(run.extensions&&run.setTargets,true)
+  for(const old of [1,2,7,19,21])assert.throws(()=>execution(old),/Unknown execution version/)
 })
-test('version 18 shows the policy the words of its archive, and does not run without them',()=>{
+test('the policy is shown the words of its archive, and does not run without them',()=>{
   const {WEBMEET_SHOWN:kept}=process.env;delete process.env.WEBMEET_SHOWN
-  const host=()=>({ink:{},book:{shape:{},scale:{},category:{},direction:{},compass:{},delta:{}}}),config={}
-  encoder(execution(18,{words:['undo','modify']}),host(),config)
+  const config={}
+  encoder(execution(20,{words:['undo','modify']}),config)
   assert.deepEqual([...config.words].sort(),['modify','undo'])
-  assert.equal(config.placeholders,'role')
-  assert.throws(()=>encoder(execution(18),host(),{}),/needs the list of words of its archive/)
+  assert.throws(()=>encoder(execution(20),{}),/needs the list of words of its archive/)
   if(kept)process.env.WEBMEET_SHOWN=kept
 })
-test('version 18: inside a nominal a word of the smaller list only is shown, elsewhere every word of the list',()=>{
-  const host=()=>({ink:{},book:{shape:{},scale:{},category:{},direction:{},compass:{},delta:{}}}),config={}
-  const run=encoder(execution(18,{words:['the','box','search','index','feeds'],inside:['the','box']}),host(),config)
-  assert.equal(run,undefined)
+test('inside a nominal a word of the smaller list only is shown, elsewhere every word of the list',()=>{
+  const config={}
+  encoder(execution(20,{words:['the','box','search','index','feeds'],inside:['the','box']}),config)
   assert.deepEqual([...config.nominalWords].sort(),['box','the'])
-  const names=placeholders(config.words,true,true,config.nominalWords)
+  const names=placeholders(config.words,config.nominalWords)
   const rows=[
     {id:'x0',type:'syntax.nominal',slots:[['dependent','str','the'],['dependent','str','search'],['head','str','index']]},
     {id:'x1',type:'syntax.clause',slots:[['verb','str','feeds'],['subject','ref','x0'],['complement','ref','x2']]},
@@ -93,26 +77,12 @@ test('version 18: inside a nominal a word of the smaller list only is shown, els
   assert.deepEqual(names.coded(rows).map(row=>row.slots.filter(slot=>slot[1]==='str').map(slot=>slot[3]??slot[2]).join(' ')),
     ['the P1 P1','feeds','the box','search','P1 P1'])
   // An archive with one list only is read as before.
-  encoder(execution(18,{words:['the','search']}),host(),config)
+  encoder(execution(20,{words:['the','search']}),config)
   assert.equal(config.nominalWords,undefined)
 })
-test('version 17 shows the words of every operation of the menu; before it "Undo." and "Redo." were one input',()=>{
-  const shown=version=>{
-    const run=execution(version),words=new Set([...run.books,...run.words])
-    return ['Undo','Redo'].map(head=>{
-      const names=placeholders(words,true,run.codedUnknown),rows=[{id:'x0',type:'syntax.nominal',slots:[['head','str',head]]}]
-      names.scan(rows)
-      return names.coded(rows)[0].slots[0].slice(2).at(-1)
-    })
-  }
-  assert.deepEqual(shown(16),['P1','P1'])
-  assert.deepEqual(shown(17),['Undo','Redo'])
-  const words=execution(17).words
-  for(const word of ['undo','redo','clear','reverse','swap','copy','group','ungroup','help','flip','erase','arrange'])assert(words.has(word),word)
-})
-test('by role: a word is the content of a name where the reading puts it in a nominal; a verb never is',()=>{
-  const visible=new Set(['a','the','box','it'])
-  const names=placeholders(visible,true)
+test('a word is the content of a name where the reading puts it in a nominal; a verb never is',()=>{
+  const visible=new Set(['a','the','box','it']),known=new Set([...visible,'supplies','check'])
+  const names=placeholders(known,visible)
   const rows=[
     {id:'x0',type:'syntax.nominal',slots:[['dependent','str','Loft'],['head','str','Stairs']]},
     {id:'x1',type:'syntax.clause',slots:[['form','atom','declarative'],['verb','str','supplies'],['subject','ref','x0'],['complement','ref','x2']]},
@@ -126,13 +96,13 @@ test('by role: a word is the content of a name where the reading puts it in a no
   // The wire keeps its text for the tools.
   assert.equal(names.coded(rows)[0].slots[0][2],'Loft')
   // A word that is a name in one place and a verb in another is shown where it is a verb.
-  const again=placeholders(visible,true)
+  const again=placeholders(known,visible)
   const both=[{id:'y0',type:'syntax.nominal',slots:[['head','str','Check']]},{id:'y1',type:'syntax.clause',slots:[['verb','str','check'],['complement','ref','y0']]}]
   again.scan(both)
   assert.deepEqual(again.coded(both).map(row=>row.slots[0][3]??row.slots[0][2]),['P1','check'])
 })
-test('by role with the code for an unknown word: a verb the model does not know is no name and is not shown, grammar is',()=>{
-  const names=placeholders(new Set(['a','the','box','it','to']),true,true)
+test('a verb the model does not know is no name and is not shown, grammar is',()=>{
+  const names=placeholders(new Set(['a','the','box','it','to']))
   const rows=[
     {id:'x0',type:'syntax.nominal',slots:[['head','str','Loft']]},
     {id:'x1',type:'syntax.clause',slots:[['form','atom','declarative'],['verb','str','lends'],['subject','ref','x0']]},

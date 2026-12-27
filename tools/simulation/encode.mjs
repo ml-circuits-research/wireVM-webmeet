@@ -24,7 +24,7 @@ import {detour} from './detour.mjs'
 const [mode,arm,corpus='original',features]=process.argv.slice(2)
 const {runtime}=await openModel(mode,{weights:false,observer:observer(arm)})
 // These older training packs predate linked nominal values. Reproduce their exact inputs.
-if(process.env.RELABEL54)throw Error('RELABEL54: the value projection nominal-v1 is no longer in the tools')
+if(process.env.RELABEL54)runtime.host.valueProjection='nominal-v1'
 const experiment=process.argv[6]
 if(experiment){
   assert(corpus==='interleaved'&&arm==='frozen')

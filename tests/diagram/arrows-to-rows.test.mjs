@@ -1,4 +1,4 @@
-// Version 19 of execution: one call draws the arrows between a node and every node of a row, and reverses a row of
+// One call draws the arrows between a node and every node of a row, and reverses a row of
 // arrows. Executor contract only: the calls in this file are fixtures and receive no policy credit.
 import {test,after} from 'node:test'
 import assert from 'node:assert/strict'
@@ -9,15 +9,15 @@ import {request} from '../../wireVMTools/common/inference.mjs'
 import {initial,start,add,nodes} from '../../wireVMTools/diagram/scene.mjs'
 import {wire,str} from '../../wireVMTools/common/wires.mjs'
 
-async function open(version){
+async function open(){
   const {runtime}=await openModel('wireVSS',{weights:false,observer:'typed'})
-  Object.assign(runtime.host,structuredClone(executions[version].host),{partialResults:true})
+  Object.assign(runtime.host,structuredClone(executions[20].host),{partialResults:true})
   runtime.host.extensions=true
-  runtime.host.setTargets=executions[version].setTargets
+  runtime.host.setTargets=true
   return {runtime,active:await policy(runtime,'frozen')}
 }
-const now=await open(19),before=await open(18)
-after(async()=>{await now.runtime.lib.close();await before.runtime.lib.close()})
+const now=await open()
+after(()=>now.runtime.lib.close())
 function board(two){
   const empty=initial([['Kiln','red'],['Crating','red'],['Broker','blue'],['Mill','grey']]),id=label=>nodes(empty).find(o=>o.label===label).id
   let [scene]=add(empty,'edge','',{start:id('Kiln'),end:id('Crating')})
@@ -57,10 +57,4 @@ test('a row of arrows is reversed by one call',async()=>{
   assert.equal(r.error,undefined,r.error)
   assert.deepEqual(arrows(r.session,name),['Broker>Mill','Crating>Kiln'])
   assert.match(JSON.stringify(r.receipts.at(-1)),/I reversed all 2 arrows\./)
-})
-test('version 18 takes no row at the end of an arrow',async()=>{
-  const {state,id,name}=board(),said=reading(['Kiln','all the others'])
-  const r=await run(before,state,said,[find('all the others'),{type:'tool.draw-arrow',args:{from:id('Kiln'),to:'d2'}}])
-  assert.match(JSON.stringify(r.receipts.at(-1)),/eference/)
-  assert.deepEqual(arrows(r.session??state,name),['Kiln>Crating'])
 })

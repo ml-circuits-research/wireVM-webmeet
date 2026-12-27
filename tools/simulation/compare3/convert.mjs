@@ -51,7 +51,7 @@ runtime.inputCondition='input4'
 const order=[...policyConfig.bank]
 const active=await policy(runtime,'frozen',order)
 const config=active.lib.config
-versionEncoder(run,runtime.host,config)
+versionEncoder(run,config)
 const sha=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex')
 const count={},why={},kept=!!process.env.KEPT
 const refuse=reason=>{throw Object.assign(Error(reason),{plain:true})}

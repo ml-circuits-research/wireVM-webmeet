@@ -31,7 +31,7 @@ if(run.extensions)runtime.host.extensions=true
 if(run.setTargets)runtime.host.setTargets=run.setTargets
 runtime.inputCondition='input4'
 const active=await policy(runtime,'frozen',[...policyConfig.bank])
-versionEncoder(run,runtime.host,active.lib.config)
+versionEncoder(run,active.lib.config)
 const {aligned}=await import('../contrasts74/reader.mjs')
 const low=s=>s.toLowerCase(),is=(c,...names)=>names.some(n=>c.type==='tool.draw-'+n)
 const slot=(w,role)=>w.slots.filter(([r])=>r===role).map(s=>s[2])

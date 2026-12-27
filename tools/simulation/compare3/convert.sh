@@ -6,7 +6,7 @@
 # WEBMEET_EXECUTION must be the version the rows were built with. Writes OUT-0..3.jsonl.gz, OUT-test.jsonl.gz (written
 # requests kept out of the training) and OUT.log with what was left out and why.
 set -eu; cd "$(dirname "$0")/../../.."
-out=$1; list=$2; export WEBMEET_SHOWN=$3 WEBMEET_EXECUTION=${WEBMEET_EXECUTION:-18}; every=${4:-1}
+out=$1; list=$2; export WEBMEET_SHOWN=$3 WEBMEET_EXECUTION=${WEBMEET_EXECUTION:-20}; every=${4:-1}
 one(){ # share, more settings
   while read -r folder gone; do
     env ${gone:+LEFT_OUT=$gone} SHARE=$1/4 "${@:2}" nice -n 10 node --import ./tools/simulation/starts162/hooks.mjs tools/simulation/compare3/convert.mjs "$folder"/rows-*.jsonl* < /dev/null

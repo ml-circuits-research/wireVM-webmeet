@@ -204,7 +204,7 @@ export function describedNodes(c,scene,span,context,focus=''){
   const looks=!!(fields.colour||fields.shape||fields.size||fields.extremum),placed=!!(fields.rank||fields.ordinal!==undefined||fields.side)
   if(looks){rows=nodesThatFit(c,rows,fields);reason.push('by the look')}
   if(either?.looks.length>1){const fit=new Set(either.looks.flatMap(l=>nodesThatFit(c,rows,l)));rows=rows.filter(o=>fit.has(o));reason.push('by either look')}
-  const barred=c.parameterRules?.negation&&plural?outOfReach(context,scene,c.setTargets>1):new Map()
+  const barred=c.parameterRules?.negation&&plural?outOfReach(context,scene,true):new Map()
   if(barred.size)rows=rows.filter(o=>!barred.has(o.id))
   if(placed||fresh){
     // The order on the drawing where the nodes stand in a line, else the order in which they were drawn.

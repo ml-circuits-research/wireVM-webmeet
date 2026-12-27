@@ -1,5 +1,5 @@
 """Which earlier rows can be packed for a version of execution, with the turns before them replayed as recorded.
-usage: packable.py IN.jsonl[.gz] KEPT.jsonl REJECTED.jsonl [EVERY]      WEBMEET_EXECUTION names the version, 2 if not set
+usage: packable.py IN.jsonl[.gz] KEPT.jsonl REJECTED.jsonl [EVERY]      WEBMEET_EXECUTION names the version, 20 if not set
 Unlike recheck.mjs this keeps the turns before a row: a profile or Knowledge row needs the state of its conversation.
 A row is kept when the packer reaches its end: the earlier turns give the recorded replies and drawings, and the
 taught steps of the row itself run with the tools of the version and give the recorded drawing."""
@@ -8,7 +8,7 @@ import gzip, json, os, subprocess, sys, tempfile
 here = Path(__file__).resolve().parent
 source, kept, rejected = sys.argv[1:4]; every = int(sys.argv[4]) if len(sys.argv) > 4 else 1
 os.environ.update(WEBMEET_ACK='1', WEBMEET_ORDERED='1', WEBMEET_NOMINAL_SPANS='1', WEBMEET_COMPOSE_KNOWLEDGE='1',
-                  WEBMEET_COMMITTED_HISTORY='1', WEBMEET_EXECUTION=os.environ.get('WEBMEET_EXECUTION', '2'), WEBMEET_CHECK='1',
+                  WEBMEET_COMMITTED_HISTORY='1', WEBMEET_EXECUTION=os.environ.get('WEBMEET_EXECUTION', '20'), WEBMEET_CHECK='1',
                   NODE_OPTIONS='--import '+str(here/'hooks.mjs'))
 rows = [json.loads(l) for l in (gzip.open(source, 'rt') if source.endswith('.gz') else open(source))][::every]
 audit = Path(tempfile.mkdtemp())/'audit.jsonl'

@@ -30,7 +30,7 @@ if(run.extensions)runtime.host.extensions=true
 if(run.setTargets)runtime.host.setTargets=run.setTargets
 Object.assign(runtime,{inputCondition:'input4',readReply})
 const bank=[...policyConfig.bank],active=await policy(runtime,'frozen',bank)
-encoder(run,runtime.host,active.lib.config)
+encoder(run,active.lib.config)
 // Which records and which side of a field each question asks for.
 const fields={capital:['places','capital','out'],'capital-of':['places','capital','in'],population:['places','population','value'],country:['places','country','out'],
   next:['basics','next','out'],legs:['general','legs','value'],eats:['general','eats','out'],habitat:['general','habitat','value'],sound:['general','sound','value'],baby:['general','baby','value']}

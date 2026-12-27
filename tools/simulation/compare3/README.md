@@ -35,8 +35,8 @@ toolVSS needs no converter: `starts162/whole.py` with `MODEL=toolVSS` fits it on
 ## A round on another list of folders
 
 1. `LIST` names a folder of rows a line, then the file with replaced conversations where there is one; `SHOWN` is the word list of the packs.
-2. `WEBMEET_EXECUTION=19 WEBMEET_SHOWN=SHOWN node --import ./tools/simulation/starts162/hooks.mjs tools/simulation/compare3/declarations.mjs runs/compare/tools-19.json < /dev/null`
-3. `WEBMEET_EXECUTION=19 tools/simulation/compare3/convert.sh runs/compare/v38 LIST SHOWN`
+2. `WEBMEET_EXECUTION=20 WEBMEET_SHOWN=SHOWN node --import ./tools/simulation/starts162/hooks.mjs tools/simulation/compare3/declarations.mjs runs/compare/tools-20.json < /dev/null`
+3. `WEBMEET_EXECUTION=20 tools/simulation/compare3/convert.sh runs/compare/v38 LIST SHOWN`
 4. The kinds `compare3-toolvss`, `compare3-functiongemma`, then `compare3-measure`, and `measure.sh` for the two archives.
 
 ## Checked

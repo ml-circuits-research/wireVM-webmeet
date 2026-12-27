@@ -1,10 +1,9 @@
-// Which node stands where when the whole drawing is laid out: version 9 of execution. Mechanics only, no policy
+// Which node stands where when the whole drawing is laid out. Mechanics only, no policy
 // accuracy.
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {runtime} from '../common/fixture.mjs'
 import {initial,edit,add,nodes,layouts,dimensions} from '../../wireVMTools/diagram/scene.mjs'
-import {executions} from '../../models/common/editor-execution.mjs'
 const plain=runtime.host,c={...runtime.host,layoutOrder:true}
 const drawing=(labels,pairs)=>{
   let scene=initial(labels.map(k=>[k,'grey']))
@@ -70,20 +69,7 @@ test('a tree orders a row by the row above',()=>{
   const clear=drawing(['R','P','Q','Q1','P1','Q2','P2'],[['R','P'],['R','Q'],['Q','Q1'],['P','P1'],['Q','Q2'],['P','P2']])
   assert.deepEqual(edit(c,clear,'layout',{members:all(clear),axis:'tree'})[0],edit(plain,clear,'layout',{members:all(clear),axis:'tree'})[0])
 })
-test('version 9 of execution is version 8 with the order of a layout, and earlier versions do not have it',()=>{
-  assert.equal(executions[9].host.layoutOrder,true)
-  for(const v of [2,5,6,7,8])assert.equal(executions[v].host.layoutOrder,undefined)
-  const {host:a,...nine}=executions[9],{host:b,...eight}=executions[8]
-  assert.deepEqual(nine,eight)
-  assert.deepEqual({...a,layoutOrder:undefined},{...b,layoutOrder:undefined})
-  // Version 10 is version 9 with the wording of an acknowledgement.
-  const {host:c,...ten}=executions[10]
-  assert.deepEqual(ten,nine)
-  assert.deepEqual({...c,variedReplies:undefined,reshapeArranges:undefined},{...a,variedReplies:undefined,reshapeArranges:undefined})
-  assert.equal(c.variedReplies,true)
-  assert.equal(c.reshapeArranges,true)
-})
-test('from version 10 a shape that would stand on its neighbour lays the drawing out again',()=>{
+test('a shape that would stand on its neighbour lays the drawing out again',()=>{
   const ten={...runtime.host,layoutOrder:true,reshapeArranges:true}
   const scene=drawing(['Ines','Old Pell','Mila','Veil','Smoker'],[['Old Pell','Ines'],['Old Pell','Mila']])
   const [ring]=edit(ten,scene,'layout',{members:all(scene),axis:'ring'})

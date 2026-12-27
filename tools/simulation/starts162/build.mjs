@@ -54,7 +54,7 @@ const judged=process.env.SKETCH_OVERLAY?load(process.env.SKETCH_OVERLAY):[]
 const answered=process.env.TELLER_OVERLAY?load(process.env.TELLER_OVERLAY):[]
 const {runtime}=await openModel('wireVSS',{weights:false,tools:withAcknowledgement,observer:'typed'})
 // Rows are built for one version of execution: what is taught is what the tools and the encoder of that version do.
-const run=execution(Number(process.env.WEBMEET_EXECUTION??2)),project=run.project
+const run=execution(Number(process.env.WEBMEET_EXECUTION??20)),project=run.project
 Object.assign(runtime.host,{sourceOrder:true,nominalSpans:true},run.host)
 if(run.extensions)runtime.host.extensions=true
 if(run.setTargets)runtime.host.setTargets=run.setTargets
@@ -62,7 +62,7 @@ Object.assign(runtime,{inputCondition:'input4',readReply})
 // The order of the questions of the interview is set for each row: the encoder does the same from the row.
 const bank=[...policyConfig.bank]
 const active=await policy(runtime,'frozen',bank)
-encoderOf(run,runtime.host,active.lib.config)
+encoderOf(run,active.lib.config)
 if(run.extensions&&judged.length){
   const byId=new Map(frames.map(f=>[f.id,f]))
   for(const {id,turn,segment,sketch} of judged){
@@ -258,8 +258,8 @@ async function act(state,input,ops,row,mode){
     context.references=[...known].map(k=>({id:k}))
     context.notes.push(...taken)
     if(state.namedGroups)context.spoken=state.namedGroups.slice(1).flat()
-    // From version 19 what the conversation named before is a row as well: "both", "them", "the other two".
-    const mentioned=active.host.setTargets>1?bound(registerBook,register,get(w,'text'),namedNow):undefined
+    // What the conversation named before is a row as well: "both", "them", "the other two".
+    const mentioned=bound(registerBook,register,get(w,'text'),namedNow)
     if(mentioned){
       const left=outOfReach(context,state.scene,true)
       return {query:w.id,length:said(w).length,objects:mentioned.objects.length>1?mentioned.objects.filter(k=>!left.has(k)):mentioned.objects}
@@ -374,11 +374,11 @@ async function act(state,input,ops,row,mode){
     return edge
   }
   const joined=(from,to)=>[...want.values()].some(e=>e.kind==='edge'&&e.start===from&&e.end===to)
-  // Version 13 of execution: the same change for two or more nodes that the message does not name, in a message
+  // The same change for two or more nodes that the message does not name, in a message
   // that speaks of all of them, is one call on the row that the lookup of those words gives. rows: the index of
   // the first operation of such a run -> the operations of the run. The nodes of a row count as worked on.
   const rows=new Map(),inRow=new Set(),rowUsed=new Set(),rowFind=new Map()
-  if(active.host.setTargets&&everything){
+  if(everything){
     const whole=o=>['colour','shape','grow','shrink','delete'].includes(o[0])&&!value(o[1])&&ids.has(low(o[1]))&&!known.has(ids.get(low(o[1])))
     for(let i=0;i<ops.length;){
       let j=i
@@ -390,56 +390,37 @@ async function act(state,input,ops,row,mode){
       i=j+1
     }
   }
-  // From version 19 the row may hold nodes that the message names as well, where the lookup gives just these: "Whole
+  // The row may hold nodes that the message names as well, where the lookup gives just these: "Whole
   // board blue. Kiln gold." The run goes on over the row that holds them.
-  // From version 20 also the same move, place beside one node, or copy.
-  const runs=['colour','shape','grow','shrink','delete',...(active.host.setTargets>2?['move','nudge','place','copy']:[])]
+  // Also the same move, place beside one node, or copy.
+  const runs=['colour','shape','grow','shrink','delete','move','nudge','place','copy']
   const alikeOps=(p,q)=>p[0]===q[0]&&isDeepStrictEqual(p.slice(2),q.slice(2))
-  if(active.host.setTargets>1){
-    const same=o=>runs.includes(o[0])&&typeof o[1]==='string'&&ids.has(low(o[1]))&&!(o[0]==='copy'&&o.length>2)
-    // The word for all of them is the hint that the other rows teach; a longer piece only where that one is not enough.
-    const found=describing(t=>itself(t)||t.split(' ').some(k=>parameterBook.universal.includes(k)))
-      .sort((x,y)=>(y.query===everything?.id)-(x.query===everything?.id))
-    // The longest part of the run that one lookup gives; what stands before and after it is looked at again.
-    const cover=(i,j)=>{
-      for(let n=j-i+1;n>1;n--)for(let a=i;a+n-1<=j;a++){
-        const run=ops.slice(a,a+n),members=new Set(run.map(o=>ids.get(low(o[1]))))
-        if(rows.get(a)?.length===n)return
-        if(members.size!==n||run.every(o=>value(o[1])))continue
-        const d=found.find(d=>d.objects.length===n&&d.objects.every(k=>members.has(k)))
-        if(!d)continue
-        for(let k=a;k<a+n;k++){rows.delete(k);inRow.delete(k)}
-        rows.set(a,run);rowFind.set(a,d)
-        for(let k=a+1;k<a+n;k++)inRow.add(k)
-        cover(i,a-1);cover(a+n,j)
-        return
-      }
-    }
-    for(let i=0;i<ops.length;){
-      let j=i
-      if(same(ops[i]))while(j+1<ops.length&&same(ops[j+1])&&alikeOps(ops[j+1],ops[i]))j++
-      if(j>i)cover(i,j)
-      i=j+1
+  const same=o=>runs.includes(o[0])&&typeof o[1]==='string'&&ids.has(low(o[1]))&&!(o[0]==='copy'&&o.length>2)
+  // The word for all of them is the hint that the other rows teach; a longer piece only where that one is not enough.
+  const fitting=describing(t=>itself(t)||t.split(' ').some(k=>parameterBook.universal.includes(k)))
+    .sort((x,y)=>(y.query===everything?.id)-(x.query===everything?.id))
+  // The longest part of the run that one lookup gives; what stands before and after it is looked at again.
+  const cover=(i,j)=>{
+    for(let n=j-i+1;n>1;n--)for(let a=i;a+n-1<=j;a++){
+      const run=ops.slice(a,a+n),members=new Set(run.map(o=>ids.get(low(o[1]))))
+      if(rows.get(a)?.length===n)return
+      if(members.size!==n||run.every(o=>value(o[1])))continue
+      const d=fitting.find(d=>d.objects.length===n&&d.objects.every(k=>members.has(k)))
+      if(!d)continue
+      for(let k=a;k<a+n;k++){rows.delete(k);inRow.delete(k)}
+      rows.set(a,run);rowFind.set(a,d)
+      for(let k=a+1;k<a+n;k++)inRow.add(k)
+      cover(i,a-1);cover(a+n,j)
+      return
     }
   }
-  // From version 16 also where a description finds exactly the nodes of such a run: "the last two", "the green ones".
-  if(active.host.describedLookup&&!everything&&!(active.host.setTargets>1)){
-    const alike=o=>['colour','shape','grow','shrink','delete'].includes(o[0])&&!value(o[1])&&ids.has(low(o[1]))
-    for(let i=0;i<ops.length;){
-      let j=i
-      if(alike(ops[i]))while(j+1<ops.length&&alike(ops[j+1])&&ops[j+1][0]===ops[i][0]&&ops[j+1][2]===ops[i][2])j++
-      if(j>i){
-        const run=ops.slice(i,j+1),members=new Set(run.map(o=>ids.get(low(o[1]))))
-        const d=describing().find(d=>d.objects.length===members.size&&d.objects.every(k=>members.has(k)))
-        if(d&&members.size===run.length){
-          rows.set(i,run);rowFind.set(i,d)
-          for(let k=i+1;k<=j;k++)inRow.add(k)
-        }
-      }
-      i=j+1
-    }
+  for(let i=0;i<ops.length;){
+    let j=i
+    if(same(ops[i]))while(j+1<ops.length&&same(ops[j+1])&&alikeOps(ops[j+1],ops[i]))j++
+    if(j>i)cover(i,j)
+    i=j+1
   }
-  // From version 19 the arrows between one node and the nodes that a description finds are one call: "connect Harbour
+  // The arrows between one node and the nodes that a description finds are one call: "connect Harbour
   // to all the others", "every red box points to Mill". The description may find the one node too, and nodes that are
   // joined to it already: the tool leaves both out. Read when the first arrow of the run is reached: the one node may
   // be made by this message, and "the others" are others than it.
@@ -512,8 +493,8 @@ async function act(state,input,ops,row,mode){
   }
   for(const [at,[op,a,b,c]] of ops.entries()){
     if(inRow.has(at))continue
-    if((op==='unlink'||op==='reverse')&&active.host.setTargets>1&&swept(at))continue
-    if(op==='arrow'&&active.host.setTargets>1&&fan(at))continue
+    if((op==='unlink'||op==='reverse')&&swept(at))continue
+    if(op==='arrow'&&fan(at))continue
     if(rows.has(at)){
       const run=rows.get(at),d=rowFind.get(at)
       // The node beside which they go is looked up before them: the row is then the last thing found.

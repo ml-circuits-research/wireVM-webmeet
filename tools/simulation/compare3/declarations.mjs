@@ -14,7 +14,7 @@ if(run.extensions)runtime.host.extensions=true
 if(run.setTargets)runtime.host.setTargets=run.setTargets
 runtime.inputCondition='input4'
 const active=await policy(runtime,'frozen',[...policyConfig.bank]),config=active.lib.config
-encoder(run,runtime.host,config)
+encoder(run,config)
 writeFileSync(process.argv[2],JSON.stringify({execution:Number(process.env.WEBMEET_EXECUTION),tools:declarations(config),signatures:signatures(config),menu:menuOf(config)},null,1)+'\n')
 console.log(config.ops.length,JSON.stringify(menuOf(config)).slice(0,1500))
 await runtime.lib.close();process.exit(0)

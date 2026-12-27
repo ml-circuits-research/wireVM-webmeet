@@ -89,8 +89,8 @@ export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same,scope,regist
     const meant=c.conversationRegister&&register?
       bound(registerBook,{mentions:register.mentions.filter(k=>scene.objects.some(o=>o.id===k)),focus,groups:register.groups,
         made:scene.objects.filter(o=>o.kind==='node'&&!s.scene.objects.some(q=>q.id===o.id)).map(o=>o.id)},a.query,register.named):undefined
-    // From version 19 without those that the message leaves out: "Pink for all of them but Kiln".
-    const left=meant?.objects.length>1&&c.setTargets>1&&c.parameterRules?.negation&&scope?outOfReach(scope,scene,true):undefined
+    // Without those that the message leaves out: "Pink for all of them but Kiln".
+    const left=meant?.objects.length>1&&c.parameterRules?.negation&&scope?outOfReach(scope,scene,true):undefined
     if(left?.size)meant.objects=meant.objects.filter(k=>!left.has(k))
     const said=meant?.objects.length&&meant.objects.every(k=>scene.objects.some(o=>o.id===k))?meant:undefined
     const result=said?{status:'found',objects:said.objects,basis:said.objects.map(()=>said.basis)}:
@@ -104,10 +104,9 @@ export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same,scope,regist
         ...matches.map(k=>ref('object',k)),...result.basis.map(reason=>str('basis',reason)),
         ...result.guessed?[atom('guessed',result.guessed)]:[],
         ...(result.skipped??[]).map(token=>str('skipped',token)))
-    // Version 13 of execution: all of a kind is also given as a row, the nodes of the lookup as one thing that
-    // an edit can take as its target. What the message leaves out is not in it.
-    // From version 19 whatever a lookup gives more than one of is a row: "both", "them", "the other two" as well.
-    if(c.setTargets&&matches.length>1&&(c.setTargets>1?result.status==='found':result.basis.every(reason=>reason==='all of a kind'||reason==='described')))
+    // Whatever a lookup gives more than one of is also given as a row, the nodes of the lookup as one thing that an
+    // edit can take as its target: "all the red ones", "both", "them". What the message leaves out is not in it.
+    if(c.setTargets&&matches.length>1&&result.status==='found')
       add('selection',ref('source',by),...matches.map(k=>ref('member',k)))
   }else if(op==='ask'||op==='ask-link'){
     // An open question holds nodes. Where the lookup met arrows ("Remove the arrow." with three of them), the
