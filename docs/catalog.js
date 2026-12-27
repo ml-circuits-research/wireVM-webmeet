@@ -14,6 +14,10 @@ const webmeetCatalog={
       "weights": null
     },
     {
+      "name": "textVSA",
+      "weights": null
+    },
+    {
       "name": "apiLLM",
       "weights": null
     }
