@@ -514,6 +514,7 @@ export default {
     "apart from",
     "aside from",
     "other than",
+    "minus",
     "except for",
     "with the exception of"
   ],
