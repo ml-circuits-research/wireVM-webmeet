@@ -59,7 +59,8 @@ function reach(rows){
         }
         // As a fragment that leans on a clause before it, "but not Parser", "not Cache". "Why not, Cache too"
         // leans on nothing.
-        else if(slots(w,'ellipsis').length)put(slots(w,'complement').flatMap(nominals),'excepted')
+        // "Not only Kiln", "not just Kiln" takes Kiln in and more beside it.
+        else if(slots(w,'ellipsis').length&&!slots(w,'modifier').some(m=>book.onlyWord.includes(fold(m))))put(slots(w,'complement').flatMap(nominals),'excepted')
       // An order to leave a thing alone: "Leave Parser as it is", "Keep Cache". "Keep Cache tiny" asks for a
       // change, and "that leaves Cache without a purpose" is no order.
       // "Excluding Kiln", "leaving Kiln out", "leaving Kiln and Mill alone": said beside the order, in -ing.

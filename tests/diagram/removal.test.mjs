@@ -41,3 +41,12 @@ test('a word that only looks like a form of a word of removing is no sign',()=>{
   for(const text of ['getting rid of Kiln','axing Kiln','he binned Kiln','cutting Kiln','Kiln vanishes'])
     assert.equal(asksRemoval(said(text)),true,text)
 })
+
+test('the verb of a denied clause is no sign, except in a question',()=>{
+  const denied=form=>({sentences:[[{id:'x0',type:'syntax.clause',slots:[['form','atom',form],['negation','str','not'],['verb','str','erase']]}]],
+    parts:['Kiln','must','not','erase'].map((key,index)=>({value:key,key:key.toLowerCase(),index,sentence:0,literal:false,symbol:false,
+      roles:key==='not'?['negation']:key==='erase'?['verb']:[],types:[],wires:key==='Kiln'?['x1']:['x0']}))})
+  assert.equal(asksRemoval(denied('declarative')),false)
+  assert.equal(asksRemoval(denied('imperative')),false)
+  assert.equal(asksRemoval(denied('interrogative')),true)
+})

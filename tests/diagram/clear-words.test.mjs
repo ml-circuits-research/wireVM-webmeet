@@ -27,3 +27,10 @@ test('a word that only goes with a removal is no word of clearing: "take the red
   assert.throws(()=>clear('Take','the','red','one','off','the','board'),/does not ask to clear the drawing/)
   assert.throws(()=>clear('Replace','the','red','one'),/does not ask to clear the drawing/)
 })
+
+test('a clearing leaves no node out, so it is refused where the message does',()=>{
+  const rows=[wire('r','syntax.relation',str('marker','Apart from'),ref('from','c'),ref('to','n')),wire('n','syntax.nominal',str('head','Kiln')),
+    wire('c','syntax.clause',str('form','imperative'),str('verb','wipe'),ref('complement','a')),wire('a','syntax.nominal',str('dependent','the'),str('head','lot'))]
+  rows.sourceOrder=[['Apart from','r'],['Kiln','n'],['wipe','c'],['the','a'],['lot','a']].map(([value,k],i)=>({value,first:i,last:i,wires:[k]}))
+  assert.throws(()=>parameters(c,scene,'clear',{source:'user'},{...requestScope([rows]),notes:[]}),/leaves “Kiln” out, so I did not clear the drawing/)
+})
