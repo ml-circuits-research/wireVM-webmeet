@@ -55,6 +55,7 @@ Criteriul e cel cerut de proprietar la 15:37: fiecare lucru se judecă după pri
 
 9. **„Add two nodes and connect them” leagă tot desenul**, nu doar cele două noduri noi (27 decembrie, 02:29). Datele învață așa: după noduri noi urmează alegerea tuturor nodurilor, care e corectă numai pe un desen gol.
    - *Principiul:* „them” înseamnă nodurile tocmai numite sau făcute în mesaj. Pe un desen care nu e gol, exemplul trebuie să le caute pe acelea, nu să ia tot.
+   - *Unealta, întâi:* căutarea după „them” cunoaște azi numai nodurile din mesajul dinainte. Când mesajul curent a făcut cel puțin două noduri, „them” și „both” trebuie să le însemne pe acelea; cu un singur nod nou rămâne ca acum, iar cele 285 de exemple de felul „All of them feed Points” nu se schimbă. Se face în registrul conversației (`common/register.mjs`), împreună cu datele.
    - *De făcut în runda următoare:* cele 641 de mesaje în care se adaugă noduri și apoi se iau toate, citite pe rând: unde se spune „everything”, rămân; unde se spune „them”, se corectează.
 
 ## Ce urmează, în ordine
