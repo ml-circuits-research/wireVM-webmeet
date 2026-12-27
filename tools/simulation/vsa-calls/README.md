@@ -204,6 +204,8 @@ read for each part; `_words_table`, only its table of words; each with `_modern`
 The table alone is as good as the whole model, so nothing has to run beside the policy: 30,522 words of 192 numbers, once the matrix that reads them is known, some 6 MB. The owner's
 form, 13:07: the embeddings of the words go straight in, by a matrix of their own (`_direct`), no wire of syntax is read, and what comes out is one VSA vector for the call:
 `blocks_sorted_once_holes_kinds_learned_plain_words_table_direct wire`. The same input with the choice of wireVSS, `blocks_sorted_once_words_table_direct pick`, tells the way in from the way out.
+The second idea of the owner, 13:08, the input made as simple as it can be: a wire of words holds only what the whole of DistilBERT gives for the sentence, no TYPE, no TEXT, no
+POSITION (`_only`): `blocks_sorted_once_holes_kinds_learned_plain_words_direct_only wire`. ModernBERT after it only if it does well.
 `_words_bare` tells whether the meaning matters or only that the words stand in place of the syntax.
 
 **The full fit** had the form before this: holes read, `_named`. `tools/simulation/starts162/calls.py` holds the way out and the holes for `whole.py`, `models/wireVSA/calls.mjs`

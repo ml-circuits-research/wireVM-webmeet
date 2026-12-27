@@ -13,6 +13,8 @@ spread 1 over the trained words, and carried to 1,024 by a fixed random matrix, 
     _modern         with either of them: ModernBERT-base (150 million numbers) in place of DistilBERT (66 million)
     _words_bare     position alone, no meaning
     _direct         with a meaning: it does not go into the sum of the wire; the policy reads its 768 numbers by a matrix of its own (owner, 13:01)
+    _only           with _direct: a wire of words holds nothing but its meaning, no TYPE, no TEXT, no POSITION. With the whole of DistilBERT the policy so learns
+                    from the embeddings of the sentence alone, which know the place of each word already (owner, 13:08)
     _words_beside   the meanings and the positions, and the syntax stays"""
 import json
 from pathlib import Path
@@ -44,8 +46,8 @@ def meanings(texts, table, modern=False, device='cuda'):
     return out, first
 
 class Words:
-    def __init__(self, S, D, atoms_of, seed_of, kind, modern=False, never=None, direct=False, device='cuda'):
-        self.direct, self.said = direct, 0
+    def __init__(self, S, D, atoms_of, seed_of, kind, modern=False, never=None, direct=False, only=False, device='cuda'):
+        assert direct or not only; self.direct, self.only, self.said = direct, only, 0
         self.never = never   # a class of wire that no argument may name: what a wire taken out is said to be
         assert kind in ('whole', 'table', 'bare'); self.modern = modern; self.S, self.D, self.kind, self.device, self.sets = S, D, kind, device, []; T = lambda x: torch.from_numpy(atoms_of(np.array(x, np.int64))).to(device).float()
         self.word = T([seed_of('rword')])[0]; self.places = T([seed_of('rposition')])[0]*T([seed_of(f'vPLACE {k}') for k in range(2048)])
@@ -81,7 +83,8 @@ class Words:
         (vectors, terms, sizes), (ids, graph), types, a, y = whole; s, S, (n, L) = b.said, self.S, ids.shape; device = self.device
         new = torch.cat((vectors[:S+1], vectors[ids.ravel()])).float(); count = torch.cat((sizes[:S+1], sizes[ids.ravel()])).clone(); there = np.arange(L) < b.lens[js][:, None]; at = np.where(there, b.starts[js, None]+np.arange(L), 0)
         many = np.where(there, s['many'][at], 0).ravel(); cell = np.repeat(np.arange(n*L), many); e = np.repeat(s['first'][at].ravel()-(np.cumsum(many)-many), many)+np.arange(many.sum()); T = lambda x: torch.from_numpy(np.ascontiguousarray(x)).to(device); to, place = T(cell)+S+1, s['place'][e]
-        new.index_add_(0, to, self.places[T(np.minimum(place, 2047))]); count = count+torch.cat((count.new_zeros(S+1), T(many+(many > 0)*(self.kind != 'bare' and not self.direct))))
+        if self.only: words = torch.cat((torch.zeros(S+1, dtype=torch.bool, device=device), T(many > 0))); new[words] = 0; count[words] = 1
+        else: new.index_add_(0, to, self.places[T(np.minimum(place, 2047))]); count = count+torch.cat((count.new_zeros(S+1), T(many+(many > 0)*(self.kind != 'bare' and not self.direct))))
         if self.direct: self.flat = torch.zeros(len(new), 768, device=device).index_add_(0, to, self.means[T(s['base'][js][cell//L]+place)].float()*T(s['share'][e])[:, None])
         elif self.kind != 'bare': new.index_add_(0, to, (self.means[T(s['base'][js][cell//L]+place)].float() @ self.carry)*self.word*T(s['share'][e])[:, None])
         ids = torch.where(T(there), S+1+torch.arange(n*L, device=device).view(n, L), 0); self.gone = T(self.hidden(b, js, L)); width = S+L; seen = torch.cat((torch.zeros(n, S, dtype=torch.bool, device=device), self.gone), 1)[a]
