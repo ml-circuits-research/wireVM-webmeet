@@ -22,8 +22,8 @@ class Values:
         wire = np.repeat(np.arange(len(sizes)), sizes); own = np.isin(atoms[:, 0], self.text); value = np.zeros(len(sizes), np.int64); value[wire[own]] = atoms[own, 1]
         known = value[1:self.S+1]; value[1:self.S+1] = np.where(known == 0, [algebra.seed_of(f'vKNOWN {k}') for k in range(self.S)], known); b.value = value; self.seeds.append(np.unique(value))
         if self.inside:
-            one = algebra.keys(); linked = np.isin(atoms[:, 0], list(one)) & (atoms[:, 1] == algebra.seed_of('vreference')); assert (np.bincount(wire[linked], minlength=len(sizes)) == np.diff(b.offset)).all()
-            b.key = np.array([one[h] for h in atoms[linked, 0].tolist()], np.int64); self.seeds.append(np.unique(b.key))
+            one = algebra.keys(); linked = algebra.links(atoms); assert (np.bincount(wire[linked], minlength=len(sizes)) == np.diff(b.offset)).all()
+            b.key = np.array([one.get(h, h) for h in atoms[linked, 0].tolist()], np.int64); self.seeds.append(np.unique(b.key))
     def ready(self, sets, device):
         holes = np.array([[algebra.seed_of(f'vHOLE {c} {k}') for k in range(1, self.most+1)] for c in range(self.classes)], np.int64)
         self.all = np.unique(np.concatenate((*self.seeds, holes.ravel(), [0, algebra.seed_of('rwire')]))); self.holes = np.searchsorted(self.all, holes); self.table = torch.from_numpy(algebra.atoms_of(self.all, self.D)).to(device)

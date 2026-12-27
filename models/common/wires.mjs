@@ -17,19 +17,21 @@ export const wireKeys=names=>{
   // edges, held and own: the links of the wire, what every wire puts in a pair, and the code that this one says of itself.
   return (pairs,edges,held,own)=>{
     const out=[],count=new Map(),linked=new Set()
-    for(const [role,value] of pairs){
+    for(const [i,[role,value]] of pairs.entries()){
       if(role===address)continue
+      // A link is a key and after it the address that it names; a text may be the word "reference" itself.
+      const link=held&&value===reference&&pairs[i+1]?.[0]===address
       const key=one.get(role)
-      if(key===undefined){out.push([role,value]);continue}
+      if(key===undefined){if(!link)out.push([role,value]);continue}
       count.set(key,(count.get(key)??0)+1)
-      if(value===reference){
+      if(held?link:value===reference){
         if(held||linked.has(key))continue
         linked.add(key)
       }
       out.push([key,value])
     }
     if(held){
-      for(const [to,role] of edges)out.push([one.get(role),held[to]])
+      for(const [to,role] of edges)out.push([one.get(role)??role,held[to]])
       if(own)out.push([self,own])
     }
     for(const [key,n] of count)if(n>1)out.push([key,number(n)])
