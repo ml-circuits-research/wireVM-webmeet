@@ -138,6 +138,9 @@ const result = await model.run(runtime, state, reading)</code></pre>
       <article><h3><a data-source="models/wireVSS/">wireVSS</a> <small>Local · Transformer</small></h3>
         <p>Reads SOP elements in sequence through five causal attention layers. Each decision can use results the executor has already returned.</p>
         <p class="files"><a data-source="models/wireVSS/inference.mjs">inference.mjs</a> · <a data-source="models/wireVSS/training/policy.py">training/policy.py</a> · <a data-source="models/wireVSS/weights/">weights/</a></p></article>
+      <article><h3><a data-source="models/textVSA/">textVSA</a> <small>Local · words in, one vector out</small></h3>
+        <p>Reads the words of a message and not its syntax. What a word means comes from a table taken from DistilBERT; the rest of DistilBERT is not used. It writes the call as one VSA vector, which is cleaned by likeness: the tool first, then each key of its schema.</p>
+        <p class="files"><a data-source="models/textVSA/words.mjs">words.mjs</a> · <a data-source="models/textVSA/calls.mjs">calls.mjs</a> · <a data-source="models/textVSA/inference.mjs">inference.mjs</a> · <a data-source="models/textVSA/weights/">weights/</a></p></article>
       <article><h3><a data-source="models/apiLLM/">apiLLM</a> <small>External · optional</small></h3>
         <p>An external provider proposes a single SOP call or <code>STOP</code> at each step. The local executor validates the proposal. This strategy also supports bulk edits and questions that stay open across turns.</p>
         <p>Choose a provider, model, and key in Settings. The provider receives the request, visible session state including profile details, and tool results. Requests may incur charges. The tests use simulated provider responses.</p>
@@ -162,13 +165,30 @@ const result = await model.run(runtime, state, reading)</code></pre>
       <h3>3. Wires that refer to each other are linked</h3>
       <p><code>complement=$x1</code> is a reference. Each wire receives the vector of the wires it refers to, and of those that refer to it, changed by numbers learned for that kind of reference. This is done twice, so a wire also hears from the neighbours of its neighbours. The wires are then put in the order of these references: a wire is read after every wire it refers to.</p>
       <h3>4. The wires are read together</h3>
-      <p>This is the only place where the two models differ.</p>
+      <p>This is the only place where wireVSS and toolVSS differ. textVSA has the attention of wireVSS and differs at both ends, as told below.</p>
       <ul>
         <li><strong>wireVSS</strong> has five layers of attention, as in a language model: at every step it can look back at any wire already read.</li>
         <li><strong>toolVSS</strong> is the small and fast one: two layers of the same kind. Until version 5.0.177 it added all the wires into one sum, which loses which action belongs to which name.</li>
       </ul>
       <h3>5. The model chooses</h3>
       <p>It chooses one of the 74 tools, or to stop. For each argument it makes a vector and compares it with the vector of every wire present: the most alike wire is the argument. The schema of the tool says which kinds of wire are allowed. The model points at things that exist and cannot invent a node or a name.</p>
+      <p><strong>textVSA</strong> differs at both ends. On the way in, the wires of the syntax are left out. Each text of the message says where it stands and whether a pause, such as a comma or a new line, is beside it:</p>
+      <pre><code>Mould, Casting
+
+    TYPE ⊙ vm.value
+  + TEXT ⊙ Mould
+  + POSITION ⊙ 1
+  + PAUSE ⊙ after</code></pre>
+      <p>What the text means is added beside the vector: 192 numbers for each piece of a word. They come from the word table of DistilBERT, 30,522 pieces, seen through a matrix that the fit learned. The syntax still cuts the message into parts and still says which texts a call may name.</p>
+      <p>On the way out, the model writes one vector for the whole call:</p>
+      <pre><code>@t2 tool.draw-set target=$obj3
+    property=$p.colour value=$literal.red
+
+    TYPE ⊙ tool.draw-set
+  + TARGET ⊙ (code of $obj3)
+  + PROPERTY ⊙ (code of $p.colour)
+  + VALUE ⊙ (code of $literal.red)</code></pre>
+      <p>The vector is not clean. It is compared with TYPE ⊙ tool for every tool, and the most alike is chosen. The schema of that tool says which keys follow. Each key is unbound from the vector, and the result is compared with the codes of the wires that the schema allows there. The network makes the code of a wire while it reads, so names that it never met have one too.</p>
       <h3>6. The call is run and read back</h3>
       <p>The virtual machine checks and runs the call. The call and its result become new wires, and the model chooses again from step 2, until it stops. For the example it makes two calls: find the node named "Pearl diver", then set its colour to "red".</p>
       <h3>What supports each part</h3>
@@ -184,7 +204,7 @@ const result = await model.run(runtime, state, reading)</code></pre>
         <tr><td>Table of words beside the VSA vector</td><td>removed</td><td>A table with one row for each word brought nothing, not even when it began from the meanings of a language model.</td></tr>
       </table>
       <p>A part that stays the same through a training ends the training with an error (<a data-source="tools/simulation/starts162/whole.py">whole.py</a>), so nothing can be held fixed and forgotten.</p>
-      <p>The first idea of the project goes further: the model predicts the VSA vector of the whole call, not clean, and the vector is cleaned by likeness under the schema of the tool. It is being tried with small trainings since 27 December 2026. The best form so far cleans the kind of the tool first, then asks for each key of its schema in turn; it gets 69% of the unseen requests right, against 74% for pointing at wires on the same examples. The models of this page point at wires; the trials are in <a data-source="tools/simulation/vsa-calls/">vsa-calls</a>.</p>
+      <p>The first idea of the project goes further: the model predicts the VSA vector of the whole call, not clean, and the vector is cleaned by likeness under the schema of the tool. It is textVSA, on the page since 27 December 2026. It gets 68.9% of 1,049 whole drawings right, against 72.8% for wireVSS and 67.1% for toolVSS, and 64.0% against 59.0% for wireVSS on the 261 of them whose wordings no model was taught. The three were not fitted alike: textVSA began from nothing, on 884,559 examples, five passes, the last two with other names put in place of the names in half of them; the other two went on from earlier models, on 845,157. The trials are in <a data-source="tools/simulation/vsa-calls/">vsa-calls</a>.</p>
     </section>
     <section id="data">
       <div class="eyebrow">05 / Layout</div>

@@ -138,6 +138,9 @@ const result = await model.run(runtime, state, reading)</code></pre>
       <article><h3><a data-source="models/wireVSS/">wireVSS</a> <small>Local · Transformer</small></h3>
         <p>Citește în ordine elementele SOP prin cinci straturi de atenție cauzală. Fiecare pas poate folosi rezultatele pe care executorul le-a publicat deja.</p>
         <p class="files"><a data-source="models/wireVSS/inference.mjs">inference.mjs</a> · <a data-source="models/wireVSS/training/policy.py">training/policy.py</a> · <a data-source="models/wireVSS/weights/">weights/</a></p></article>
+      <article><h3><a data-source="models/textVSA/">textVSA</a> <small>Local · cuvinte la intrare, un vector la ieșire</small></h3>
+        <p>Citește cuvintele mesajului, nu sintaxa lui. Înțelesul unui cuvânt vine dintr-un tabel luat din DistilBERT; restul lui DistilBERT nu se folosește. Scrie apelul ca un singur vector VSA, care se curăță prin asemănare: întâi unealta, apoi fiecare cheie din schema ei.</p>
+        <p class="files"><a data-source="models/textVSA/words.mjs">words.mjs</a> · <a data-source="models/textVSA/calls.mjs">calls.mjs</a> · <a data-source="models/textVSA/inference.mjs">inference.mjs</a> · <a data-source="models/textVSA/weights/">weights/</a></p></article>
       <article><h3><a data-source="models/apiLLM/">apiLLM</a> <small>Extern · opțional</small></h3>
         <p>Un furnizor extern propune un apel SOP sau <code>STOP</code> la fiecare pas. Același executor local validează apelurile. Strategia poate folosi și operațiile de grup și întrebările care rămân deschise între mesaje.</p>
         <p>Utilizatorul alege furnizorul, modelul și cheia în setări. Furnizorul primește cererea, starea vizibilă a sesiunii, inclusiv datele de profil, și rezultatele toolurilor. Apelurile pot genera costuri. Testele folosesc răspunsuri simulate.</p>
@@ -162,13 +165,30 @@ const result = await model.run(runtime, state, reading)</code></pre>
       <h3>3. Firele care trimit unul la altul se leagă</h3>
       <p><code>complement=$x1</code> este o trimitere. Fiecare fir primește vectorul firelor la care trimite și al celor care trimit la el, schimbat prin numere învățate pentru felul acela de trimitere. Se face de două ori, așa că un fir află și de la vecinii vecinilor. Apoi firele se așază în ordinea acestor trimiteri: un fir se citește după toate firele la care trimite.</p>
       <h3>4. Firele se citesc împreună</h3>
-      <p>Este singurul loc în care cele două modele diferă.</p>
+      <p>Este singurul loc în care wireVSS și toolVSS diferă. textVSA are atenția lui wireVSS și diferă la ambele capete, cum se spune mai jos.</p>
       <ul>
         <li><strong>wireVSS</strong> are cinci straturi de atenție, ca un model de limbaj: la fiecare pas se poate uita înapoi la orice fir deja citit.</li>
         <li><strong>toolVSS</strong> este modelul mic și rapid: două straturi de același fel. Până la versiunea 5.0.177 aduna toate firele într-o singură sumă, în care se pierde ce acțiune ține de ce nume.</li>
       </ul>
       <h3>5. Modelul alege</h3>
       <p>Alege una dintre cele 74 de unelte sau oprirea. Pentru fiecare parametru face un vector și îl compară cu vectorul fiecărui fir prezent: firul cel mai asemănător este parametrul. Schema uneltei spune ce feluri de fire sunt permise. Modelul arată spre lucruri care există și nu poate inventa un nod sau un nume.</p>
+      <p><strong>textVSA</strong> diferă la ambele capete. La intrare, firele de sintaxă lipsesc. Fiecare text din mesaj spune unde stă (<code>POSITION</code>) și dacă lângă el e o pauză (<code>PAUSE</code>), de exemplu o virgulă sau un rând nou:</p>
+      <pre><code>Mould, Casting
+
+    TYPE ⊙ vm.value
+  + TEXT ⊙ Mould
+  + POSITION ⊙ 1
+  + PAUSE ⊙ after</code></pre>
+      <p>Înțelesul textului se adună lângă vector: 192 de numere pentru fiecare bucată de cuvânt. Ele vin din tabelul de cuvinte al lui DistilBERT, 30.522 de bucăți, văzut printr-o matrice învățată la antrenare. Sintaxa taie în continuare mesajul în părți și spune ce texte poate numi un apel.</p>
+      <p>La ieșire, modelul scrie un singur vector pentru tot apelul:</p>
+      <pre><code>@t2 tool.draw-set target=$obj3
+    property=$p.colour value=$literal.red
+
+    TYPE ⊙ tool.draw-set
+  + TARGET ⊙ (code of $obj3)
+  + PROPERTY ⊙ (code of $p.colour)
+  + VALUE ⊙ (code of $literal.red)</code></pre>
+      <p>Vectorul nu e curat. Se compară cu <code>TYPE</code> ⊙ unealtă pentru fiecare unealtă și se alege cea mai asemănătoare. Schema ei spune ce chei urmează. Fiecare cheie se desface din vector, iar rezultatul se compară cu codurile firelor pe care schema le permite acolo. Codul unui fir îl face rețeaua când citește, așa că și numele pe care nu le-a mai întâlnit au unul.</p>
       <h3>6. Apelul se execută și se citește înapoi</h3>
       <p>Mașina virtuală verifică și execută apelul. Apelul și rezultatul lui devin fire noi, iar modelul alege din nou, de la pasul 2, până se oprește. În exemplu face două apeluri: caută nodul numit „Pearl diver”, apoi îi pune culoarea „red”.</p>
       <h3>Pe ce se sprijină fiecare parte</h3>
@@ -184,7 +204,7 @@ const result = await model.run(runtime, state, reading)</code></pre>
         <tr><td>Tabelul de cuvinte de lângă vectorul VSA</td><td>scos</td><td>Un tabel cu un rând pentru fiecare cuvânt nu a adus nimic, nici când a pornit de la înțelesurile unui model de limbaj.</td></tr>
       </table>
       <p>O parte care rămâne neschimbată după o antrenare oprește antrenarea cu eroare (<a data-source="tools/simulation/starts162/whole.py">whole.py</a>), ca nimic să nu poată fi ținut fix și uitat.</p>
-      <p>Prima idee a proiectului merge mai departe: modelul prezice vectorul VSA al întregului apel, necurățat, iar vectorul se curăță prin asemănare, sub schema uneltei. Se încearcă din 27 decembrie 2026, în antrenări mici. Forma cea mai bună de până acum curăță întâi tipul uneltei, apoi întreabă pe rând de fiecare cheie din schema ei; are 69% din cererile nevăzute corecte, față de 74% când modelul arată spre fire, pe aceleași exemple. Modelele de pe pagină arată spre fire; probele sunt în <a data-source="tools/simulation/vsa-calls/">vsa-calls</a>.</p>
+      <p>Prima idee a proiectului: modelul prezice vectorul VSA al întregului apel, necurat, iar vectorul se curăță prin asemănare, după schema uneltei. Acesta este textVSA, pe pagină din 27 decembrie 2026. Rezolvă 68,9% din 1.049 de desene întregi, față de 72,8% la wireVSS și 67,1% la toolVSS, și 64,0% față de 59,0% la wireVSS pe cele 261 ale căror formulări nu le-a învățat niciun model. Cele trei nu au fost antrenate la fel: textVSA a pornit de la zero, pe 884.559 de exemple, cinci treceri, ultimele două cu alte nume puse în locul numelor din jumătate dintre ele; celelalte două au continuat modele mai vechi, pe 845.157. Încercările sunt în <a data-source="tools/simulation/vsa-calls/">vsa-calls</a>.</p>
     </section>
     <section id="data">
       <div class="eyebrow">05 / Organizare</div>
