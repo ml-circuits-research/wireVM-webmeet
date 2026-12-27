@@ -60,6 +60,9 @@ def written(base):
             self.write = nn.Linear(W, menu['dim'])                                   # the first pair of the call, not clean
             self.before, self.key = nn.Linear(menu['dim'], W), nn.Linear(menu['dim'], W)   # the call as far as it is cleaned; the key that is asked for
             self.query = nn.Sequential(nn.Linear(3*W, 2*W), nn.GELU(), nn.Linear(2*W, W))
+            # From the clean value of a key, HOLE2, the wire that it names is looked up, and what stands in it is told to the question of every later key.
+            self.named = nn.ModuleList(nn.Linear(W, W, bias=False) for _ in range(self.arity-1))
+            for m in self.named: nn.init.zeros_(m.weight)
             code = lambda texts: torch.from_numpy(algebra.atoms_of([algebra.seed_of(t) if t else 0 for t in texts], menu['dim'])).float()
             self.register_buffer('kind', code(['rtype'])[0], persistent=False); self.register_buffer('tools', code(['v'+(o or 'STOP') for o in menu['ops']]), persistent=False)
             self.register_buffer('slots', torch.stack([code([f'r{json.dumps([o, k, "ref", 0], separators=(",", ":"))}' for k in ks]+['']*(self.arity-len(ks))) for o, ks in zip(menu['ops'], menu['slots'])]), persistent=False)
@@ -76,7 +79,9 @@ def written(base):
                 state, keys = state.float(), keys.float(); first = self.write(state); tools = (first*self.kind) @ self.tools.T/D**.5; slots = self.slots[actions]; held = self.values[batch]
                 put = self.codes[held.gather(1, previous.clamp_min(0))].float()*(previous >= 0).unsqueeze(-1); pairs = slots[:, :-1]*put
                 call = torch.cat(((self.kind*self.tools[actions])[:, None], pairs), 1).cumsum(1); call = nn.functional.normalize(call, dim=-1)*D**.5
-                asked = self.query(torch.cat((state[:, None].expand(-1, self.arity, -1), self.before(call), self.key(slots)), -1))
+                wires = keys[rows[:, None], previous.clamp_min(0)]*(previous >= 0).unsqueeze(-1); key = self.key(slots)
+                for away, m in enumerate(self.named, 1): key = torch.cat((key[:, :away], key[:, away:]+m(wires[:, :wires.shape[1]+1-away])), 1)
+                asked = self.query(torch.cat((state[:, None].expand(-1, self.arity, -1), self.before(call), key), -1))
                 scores = (torch.bmm(asked, keys.transpose(1, 2))/W**.5).masked_fill(~allowed, -1e4)
             self.kept = dict(first=first, scores=scores, held=held, allowed=allowed, slots=slots, actions=actions)
             return tools, scores

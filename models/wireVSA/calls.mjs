@@ -2,7 +2,8 @@
 // the tool among all tools, then each key of its schema among the values that the schema allows.
 //   @t2 tool.draw-set target=$obj3 property=$p.shape value=$literal.star      TYPE*tool.draw-set + TARGET*HOLE2 + PROPERTY*shape + VALUE*star
 // What a wire puts in a pair: models/common/holes.mjs. For each key, attention over the allowed wires says which one holds the value, asked with the
-// state, the call as far as it is cleaned, and the key; its value is unbound, cleaned, and bound to the key.
+// state, the call as far as it is cleaned, and the key; its value is unbound, cleaned, and bound to the key. From the clean value, HOLE2, the wire that
+// it names is looked up, and what stands in it is told to the question of every later key.
 // tools/simulation/starts162/calls.py fits the same.
 import {atomBytes,seed} from '../common/encoder.mjs'
 import {allowedPointer} from '../../wireVMTools/common/policy-contract.mjs'
@@ -33,7 +34,9 @@ export function calls({config,math}){
     const first=mat('write',state),logits=Float32Array.from(tools,tool=>dot(first,tool)/Math.sqrt(dim)),op=peak(logits)
     const call=tools[op].slice(),chosen=[],scores=[]
     for(const [i,slot] of slots[op].entries()){
-      const question=ff('query',join(join(state,mat('before',levelled(call))),asked[op][i])),allowed=[]
+      const key=asked[op][i].slice(),allowed=[]
+      for(let away=1;away<=i;away++)add(key,mat('named.'+(away-1),keys[chosen[i-away]]))
+      const question=ff('query',join(join(state,mat('before',levelled(call))),key))
       for(let j=0;j<keys.length-1;j++)if(allowedPointer(config,op,i,rep.types,j))allowed.push([j,dot(question,keys[j])/Math.sqrt(width)])
       scores.push(Object.fromEntries(allowed.map(([j,z])=>[rep.handles[j],z])))
       if(!allowed.length)return {op,logits,chosen,scores,missing:i}

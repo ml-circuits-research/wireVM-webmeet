@@ -245,7 +245,7 @@ if os.environ.get('START'):
     elif values and head['mode'] == 'wireVSS':
         # wireVSA begins from what a wireVSS learned of reading the wires; its own way out is new.
         out_of = ('op.', 'role.', 'query.', 'previous.', 'earlier.'); missed = model.load_state_dict({k: v for k, v in seated(head, weights).items() if not k.startswith(out_of)}, strict=False)
-        assert not missed.unexpected_keys and all(k.startswith(('write.', 'before.', 'key.', 'query.')) for k in missed.missing_keys), missed
+        assert not missed.unexpected_keys and all(k.startswith(('write.', 'before.', 'key.', 'named.', 'query.')) for k in missed.missing_keys), missed
         print(dict(begunFrom=Path(os.environ['START']).name, numbers=sum(p.numel() for p in model.parameters()), new=sorted({k.split('.')[0] for k in missed.missing_keys})), flush=True)
     else: model.load_state_dict(seated(head, weights) if values else widen(seated(head, weights)), strict=True)
 if wires: model.messages = algebra.Shared(model.messages, info['roles'], held=bool(os.environ.get('START') and head.get('wires')))
