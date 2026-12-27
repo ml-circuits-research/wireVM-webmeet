@@ -192,7 +192,7 @@ so far, and the only one since `_kinds` that does not choose its arguments one b
 
 The words of the message in place of its syntax, as VSA points: WORD*what the word means + POSITION*its place, the meaning from DistilBERT or ModernBERT, frozen; all else is
 wireVSS. `text.py` has the form with an example and the arms, `words.mjs` and `words.sh` write which wire is which word. Checked on all 70,380 rows: the wires are the same as in the
-packs, every text is found among the words, no argument that is taught names a wire of syntax. 1.8 of 6.7 million wires are taken out. Arms: `_words`, the whole model
+packs in all but 9, every text is found among the words, and of 163,590 arguments that are taught one names a wire of syntax. 1.8 of 6.7 million wires are taken out. Arms: `_words`, the whole model
 read for each part; `_words_table`, only its table of words; each with `_modern`; `_words_bare`, position alone.
 
 **The full fit** had the form before this: holes read, `_named`. `tools/simulation/starts162/calls.py` holds the way out and the holes for `whole.py`, `models/wireVSA/calls.mjs`
