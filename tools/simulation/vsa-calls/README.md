@@ -133,7 +133,13 @@ median, 0.50 where the call is wrong.
 `_first`: in the fit the tool was cleaned from the whole vector, its arguments already in it, and in use from the first part alone. Cleaned alone in both it is
 **65.2**, not better (tool 90.9, trained 78.1): the correction is right in principle and the cause was not there. What remains dirty is the value itself: unbound
 from a wire of many pairs it is 0.20 to 0.34 alike to the right one, also where it is chosen right, and in 7 wires of 100 another value of the message is
-nearer. `_exact` cleans it before it is bound again; being fitted.
+nearer. `_exact` cleans it before it is bound again.
+
+`_exact`: 67.9 with the tool cleaned from the whole vector, **68.5** with the tool cleaned alone (trained 85.5 and 86.7). The predicted values are clean now,
+0.72 to 0.96 alike to the right one, but the requests are no more often right than with `_steps`, 68.7. By kind of value, tool cleaned alone: 87.3, 96.3, 87.0, 88.4,
+74.1; the tool 92.1. So the dirt was not the cause either. The arguments are 2.6 under wireVSS, the tool 2.1, and the trained rows 86.7 against 93.1: the policy
+learns less of the same rows. What still differs from wireVSS is the way in, where every wire carries the random codes of its holes. Two arms tell the way in
+from the way out: `_plain` reads as wireVSS and writes the call as here, `_holes_kinds-pick` reads the holes and points at wires. Being fitted.
 
 ## The table of words, tried and taken out
 

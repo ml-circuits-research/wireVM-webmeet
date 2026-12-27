@@ -27,7 +27,8 @@ WAY     pick    a tool out of 74 or STOP, and a pointer to a wire for each argum
                 anew: attention says which wire holds it, UNBIND takes it out of the vector of that wire, BIND puts it under a key of the call. With _steps the tool is cleaned first and put back, then each key of its
                 schema is asked for with the exact vector of the call as written so far, over the wires that the schema allows. With _first the fit cleans as use does: the tool from TYPE*tool alone, each value from what was
                 unbound for its key, and only then is all of it added. With _exact what UNBIND gives is cleaned before it is
-                bound again: the value itself, as every wire of the message is there to be read; `holes.py check` prints and decodes it
+                bound again: the value itself, as every wire of the message is there to be read. To tell the way in from the way out: _plain writes the call so but reads
+                the wires as wireVSS does, a $ being only `reference`, and _holes with pick reads the holes and points at a wire; `holes.py check` prints and decodes it
 PASSES 0 is a trial of thirty steps. No arm has a table of words beside the vector.
         sharp   as linked, and the fit also asks that the clean-up chooses rightly. The code of the wire wanted and that of the nearest
                 other one allowed there are 0.73 to 0.89 alike (rivals.py), so a vector near to the right one still falls on another wire
@@ -84,8 +85,8 @@ if way == 'tied':
     for b, name in zip(sets, packs):
         with np.load(runs/name/'input4.npz') as z: b.vectors = torch.cat((b.vectors, tied(z['atoms'], b.sizes, 'cuda')), 1)   # the bundle that the policy reads, and beside it the code
     torch.cuda.empty_cache()
-holes = 'holes' in tags; assert holes == (way == 'wire'); keyed = 'once' in tags; assert not (keyed and way == 'tied'); apart = 'apart' in tags; assert not apart or keyed and way == 'sharp'; named = {h: (kind, key, held) for kind, key, held, n, h in json.loads((here/'keys.json').read_text())} if keyed else {}
-if keyed and not holes:   # holes.py writes the same form, and the holes with it
+holes = 'holes' in tags; plain = 'plain' in tags; assert holes or way != 'wire'; keyed = 'once' in tags; assert not (keyed and way == 'tied'); apart = 'apart' in tags; assert not apart or keyed and way == 'sharp'; named = {h: (kind, key, held) for kind, key, held, n, h in json.loads((here/'keys.json').read_text())} if keyed else {}
+if keyed and (plain or not holes):   # holes.py writes the same form, and the holes with it
     held_by = []
     # TYPE*type + SOURCE*source + for every key KEY*value and VALUE*value, a link as KEY*reference, and KEY*NUMBER n where the key is repeated (owner, 26 December,
     # 23:30). Without ADDRESS*session, once for the wire and once more for every link, which says nothing and grows with the square of the links.
@@ -113,11 +114,12 @@ if holes or beside:
     from holes import Holes; before = [(b.vectors, b.terms, b.sizes) for b in sets]
     kept = Holes(menu, here/'keys.json', atoms_of, seed_of, 'cuda', 'kinds' in tags)
     for b, name in zip(sets, packs):
-        if beside: b.sizes = b.written
+        if beside or plain: b.sizes = b.written
         with np.load(runs/name/'input4.npz') as z: kept.add(b, z['atoms'], z['edges'], z['offset'])
     kept.ready(); torch.cuda.empty_cache()
-    if beside:
+    if beside or plain:
         for b, (b.vectors, b.terms, b.sizes) in zip(sets, before): pass
+    del before
 pick = lambda p, n, s: [p[k] for k in np.random.default_rng(s).permutation(len(p))[:n]]
 check, unseen = pick(train, 1500, 162), pick(unseen, 3000, 164)
 
@@ -332,7 +334,8 @@ def by_dependency(b, j):
     return order if len(order) == n else list(range(n))   # wires that name each other keep their places
 def batch(i, js):
     b = sets[i]; a, _ = np.where(np.arange(max(b.actions[js])) < b.actions[js, None]); whole = relation.attach(packs[i], js, a, b.batch(js))
-    if holes: whole = kept.numbered(b, js, whole)
+    if plain: kept.now, kept.known = torch.from_numpy(np.ascontiguousarray(kept.places(b, js)[3])).cuda(), torch.from_numpy(b.holes['value'][1:S+1]).cuda()
+    elif holes: whole = kept.numbered(b, js, whole)
     if ordered:
         L = whole[2].shape[1]-S; order = np.tile(np.arange(L), (len(js), 1))
         for m, j in enumerate(js): o = by_dependency(b, j); order[m, :len(o)] = o
@@ -416,7 +419,7 @@ def by_pack(rows):
     out = defaultdict(list)
     for i, j in rows: out[i].append(j)
     return out
-if way == 'wire' and smoke and not {'read', 'search'} & set(tags): check_wires()
+if way == 'wire' and smoke and not {'read', 'search', 'plain'} & set(tags): check_wires()
 def read_again():
     """Where a fitted `wire` policy goes wrong: its arguments by what they hold, on trained rows and on unseen ones. The tag _read; the fit is not touched."""
     model.load_state_dict(torch.load(out.with_name(out.name.replace('_read', '').replace('-0.json', '-4.pt'))), strict=False); model.eval()
