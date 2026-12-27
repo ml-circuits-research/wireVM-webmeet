@@ -17,6 +17,8 @@ export function request(runtime,state,reading,text){
   const {enc,board}=runtime.projection?{enc:runtime.projection.encode(tx)}:lib?modelInputs(lib,state,text,tx):{enc:represent(host,tx.state,tx.inputs)}
   // Lazily encode the current typed reading only for archives requesting this layer.
   Object.defineProperty(enc,'currentValues',{get:()=>inputValues(reading,menu.bins)})
+  // The wires of the message and its words in order, for a policy that reads words (models/textVSA).
+  Object.defineProperty(enc,'message',{get:()=>({wires:tx.inputs,words:reading.flatMap(rows=>(rows.sourceOrder??[]).map(o=>String(o.value)))})})
   const calls=[],observations=[]
   async function step(item){
     calls.push(item)

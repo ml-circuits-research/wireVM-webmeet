@@ -5,6 +5,7 @@ const strategies={
   toolVSS:()=>import('./toolVSS/inference.mjs'),
   wireVSS:()=>import('./wireVSS/inference.mjs'),
   wireVSA:()=>import('./wireVSA/inference.mjs'),
+  textVSA:()=>import('./textVSA/inference.mjs'),
   apiLLM:()=>import('./apiLLM/inference.mjs')
 }
 export const strategyNames=Object.freeze(Object.keys(strategies))

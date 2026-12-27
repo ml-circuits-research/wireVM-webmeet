@@ -9,8 +9,8 @@ import {dump} from '../../wireVMTools/common/state.mjs'
 
 const fixture=JSON.parse(readFileSync(new URL('../common/capability-readings.json',import.meta.url)))
 const text='How many legs do cats have?'
-// wireVSA has no archive of the first editor; its call is tested in tests/models/written-call.test.mjs.
-for(const mode of strategyNames.filter(m=>m!=='wireVSA'))test(mode+' proposes a sourced answer through the same run interface',async t=>{
+// wireVSA and textVSA have no archive of the first editor; their calls are tested in written-call.test.mjs and textvsa.test.mjs.
+for(const mode of strategyNames.filter(m=>!['wireVSA','textVSA'].includes(m)))test(mode+' proposes a sourced answer through the same run interface',async t=>{
   const replies=['@t1 tool.knowledge-find query=$literal.cats source=$knowledge.general',
     '@t2 tool.knowledge-get batch=$batch.t1 field=$kb.legs direction=$direction.value','STOP']
   const client={provider:'mock',model:'fixture',async completeWire(){

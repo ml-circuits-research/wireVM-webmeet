@@ -55,9 +55,11 @@ if __name__ == '__main__':
     for p in sys.argv[1:]: print(*prepare(p), flush=True)
     sys.exit()
 
-import torch
+import os, zipfile, torch
 from torch import nn
 import algebra
+INSIDE = ('meaning.', 'sure')   # weights that the page does not read: they stand in the table, or serve the fit alone
+beside = lambda archive: Path(archive).with_suffix('.said.pt')
 
 class Said:
     """What the wires of the messages say, for a fit."""
@@ -77,6 +79,22 @@ class Said:
         for b in self.sets:
             s = b.said; times = np.bincount(s['text'], minlength=len(s['pieces'])); np.add.at(often, s['piece'], np.repeat(times, s['pieces'])*s['weight'])
         w = torch.from_numpy(often/often.sum()).to(self.device).float()[:, None]; mean = (table*w).sum(0); spread = ((table-mean)**2*w).sum(0).sqrt().clamp_min(1e-4); self.table = ((table-mean)/spread).clamp(-6, 6)
+        self.raw, self.mean, self.spread = table, mean, spread
+    def begun(self, archive, model):
+        """The way in of an earlier fit: what stood beside its archive, to go on from it; or with SAID=archive the table that the archive holds, as the page reads it."""
+        if os.environ.get('SAID') == 'archive':
+            with zipfile.ZipFile(archive) as z: many, wide = json.loads(z.read('manifest.json'))['said'].values(); body = z.read('said')
+            self.table = torch.from_numpy(np.frombuffer(body, '<f4', many)[:, None]*np.frombuffer(body, 'i1', offset=4*many).reshape(many, wide)).to(self.device); model.meaning = nn.Identity(); return
+        kept = torch.load(beside(archive)); self.mean, self.spread = kept['mean'].to(self.device), kept['spread'].to(self.device)
+        self.table = ((self.raw-self.mean)/self.spread).clamp(-6, 6); model.meaning.load_state_dict({'weight': kept['meaning']}); model.sure.data.fill_(float(kept['sure']))
+    def write(self, archive, model):
+        """Into the archive the table that the page reads, 192 numbers for each piece, eight bits each, and the pieces; beside it what a fit needs to go on."""
+        from transformers import AutoTokenizer
+        table = (self.table @ model.meaning.weight.detach().T).float().cpu().numpy(); scale = np.maximum(abs(table).max(1, keepdims=True), 1e-12)/127; names = AutoTokenizer.from_pretrained(NAME, local_files_only=True).get_vocab()
+        with zipfile.ZipFile(archive, 'a') as z:
+            for name, content in (('said', scale.astype('<f4').tobytes()+np.rint(table/scale).clip(-127, 127).astype('i1').tobytes()), ('vocab.json', json.dumps(sorted(names, key=names.get), ensure_ascii=False, separators=(',', ':')).encode())): z.writestr(zipfile.ZipInfo(name), content, compress_type=zipfile.ZIP_DEFLATED, compresslevel=9)
+        torch.save(dict(meaning=model.meaning.weight.detach().cpu(), mean=self.mean.cpu(), spread=self.spread.cpu(), sure=model.sure.item()), beside(archive))
+    def manifest(self): return {'said': {'pieces': len(self.table), 'width': 192}}
     def hidden(self, b, j): n = b.starts[j]; return b.said['gone'][n:n+b.lens[j]]
     def written(self, b, js, whole, a):
         """The batch with a vector of its own for every cell: POSITION goes into the wires with a text, their meaning into self.flat; what is taken out loses its links."""

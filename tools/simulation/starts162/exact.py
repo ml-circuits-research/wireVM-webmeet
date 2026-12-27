@@ -14,7 +14,7 @@ put("'cuda'", "'cpu'", None); put('.cuda()', '', None); put('torch.cuda.empty_ca
 # The packs load on the processor, and one pack stands for the folder.
 put('runs = base.runs\n', "runs = base.runs; _B = f.data.__globals__['Batches']; f.data.__globals__['Batches'] = lambda m, a, d, n: _B(m, a, 'cpu', n); _U = algebra.bundle; algebra.bundle = lambda p, s, d, **k: _U(p, s, d, 'cpu', **k)\n")
 put("for p in folder.glob('pack-*') if p.is_dir()", f"for p in folder.glob('pack-{pack}') if p.is_dir()")
-os.environ.update(START=str(Path(archive).resolve()), SHOWN='kept')
+os.environ.update(START=str(Path(archive).resolve()), SHOWN='kept', SAID='archive')
 from importlib import util
 spec = util.spec_from_file_location('mass', here.parent/'mass38/train.py'); m = util.module_from_spec(spec); spec.loader.exec_module(m)
 head = m.f.unpack(Path(archive).resolve())[0]; os.environ['MODEL'] = head['mode']

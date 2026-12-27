@@ -19,8 +19,9 @@ export async function loadCandidate(mode,path,available,trace,{reusePrefix,profi
   // Everything about how this archive is run comes from its version of execution. An archive of a version that the
   // tools no longer hold is refused here.
   const version=execution??versionOf(info.simulation),{extensions,setTargets}=described(version,info.simulation.shown)
-  // wireVSA has no archive of the first editor: its tools and its runtime are those of wireVSS.
-  const {runtime}=await openModel(mode==='wireVSA'?'wireVSS':mode,{weights:false,tools:(acknowledgement??info.simulation.acknowledgement)?withAcknowledgement:undefined,observer:observer(info.simulation.arm)})
+  // wireVSA and textVSA have no archive of the first editor: their tools and their runtime are those of wireVSS.
+  const later=mode==='wireVSA'||mode==='textVSA'
+  const {runtime}=await openModel(later?'wireVSS':mode,{weights:false,tools:(acknowledgement??info.simulation.acknowledgement)?withAcknowledgement:undefined,observer:observer(info.simulation.arm)})
   if(info.simulation.inputCondition)runtime.inputCondition=info.simulation.inputCondition
   if(info.simulation.sourceOrder){
     if(!info.simulation.nominalSpans)throw Error('Missing nominal spans')
@@ -39,7 +40,7 @@ export async function loadCandidate(mode,path,available,trace,{reusePrefix,profi
   if(info.simulation.placeholders&&info.simulation.placeholders!==run.wordsHash)throw Error('Wrong structure words')
   active.execution=version
   if(menuOnly)return {runtime:active}
-  const item=mode==='wireVSA'?{...manifest.active.wireVSS,name:'wireVSA',mode}:manifest.active[mode]
+  const item=later?{...manifest.active.wireVSS,name:mode,mode}:manifest.active[mode]
   const result=await openStrategy(mode,{item,runtime:active,trace,reusePrefix,profileCost,load:k=>k===item.name+'.zip'?bytes:asset(k)})
   if(active.remember){
     const run=result.model.run
