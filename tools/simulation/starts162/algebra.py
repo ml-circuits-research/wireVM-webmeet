@@ -29,12 +29,14 @@ def keys():
         for n in range(80): assert code(n) not in out, name; out[code(n)] = code(0)
     return out
 
-def bundle(pairs, sizes, dim, device='cuda'):
+def bundle(pairs, sizes, dim, device='cuda', references=True):
+    """references=False leaves KEY*reference out: calls.py puts KEY*what the link points at in its place, for each message."""
     one = keys(); address, reference = seed_of('raddress'), seed_of('vreference'); wire = np.repeat(np.arange(len(sizes)), sizes)
     keep = pairs[:, 0] != address; wire, pairs = wire[keep], pairs[keep].astype(np.int64)
     old, where = np.unique(pairs[:, 0], return_inverse=True); named = np.array([h in one for h in old.tolist()])[where]; pairs[:, 0] = np.array([one.get(h, h) for h in old.tolist()], np.int64)[where]
     at = wire.astype(np.int64)*2**32+pairs[:, 0]; held, count = np.unique(at[named], return_counts=True); many = count > 1
-    first = np.ones(len(pairs), bool); linked = np.flatnonzero(named & (pairs[:, 1] == reference)); first[linked] = False; first[linked[np.unique(at[linked], return_index=True)[1]]] = True
+    first = np.ones(len(pairs), bool); linked = np.flatnonzero(named & (pairs[:, 1] == reference)); first[linked] = False
+    if references: first[linked[np.unique(at[linked], return_index=True)[1]]] = True
     wire = np.concatenate((wire[first], held[many] >> 32)); pairs = np.concatenate((pairs[first], np.stack((held[many] & 0xffffffff, np.array([seed_of(f'vNUMBER {n}') for n in count[many]], np.int64)), 1)))
     (names, k), (values, v) = (np.unique(pairs[:, c], return_inverse=True) for c in (0, 1)); A, V = (torch.from_numpy(atoms_of(s, dim)).to(device) for s in (names, values)); whole = torch.zeros(len(sizes), dim, device=device)
     for m in range(0, len(wire), 65536):

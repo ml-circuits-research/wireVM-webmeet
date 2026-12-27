@@ -12,13 +12,13 @@ def put(a, b, n=1):
     assert source.count(a) == n or n is None and a in source, a; source = source.replace(a, b)
 put("'cuda'", "'cpu'", None); put('.cuda()', '', None); put('torch.cuda.empty_cache()', 'None', None); put('torch.set_num_threads(2)', 'torch.set_num_threads(4)')
 # The packs load on the processor, and one pack stands for the folder.
-put('runs = base.runs\n', "runs = base.runs; _B = f.data.__globals__['Batches']; f.data.__globals__['Batches'] = lambda m, a, d, n: _B(m, a, 'cpu', n); _U = algebra.bundle; algebra.bundle = lambda p, s, d: _U(p, s, d, 'cpu')\n")
+put('runs = base.runs\n', "runs = base.runs; _B = f.data.__globals__['Batches']; f.data.__globals__['Batches'] = lambda m, a, d, n: _B(m, a, 'cpu', n); _U = algebra.bundle; algebra.bundle = lambda p, s, d, **k: _U(p, s, d, 'cpu', **k)\n")
 put("for p in folder.glob('pack-*') if p.is_dir()", f"for p in folder.glob('pack-{pack}') if p.is_dir()")
 os.environ.update(START=str(Path(archive).resolve()), SHOWN='kept')
 from importlib import util
 spec = util.spec_from_file_location('mass', here.parent/'mass38/train.py'); m = util.module_from_spec(spec); spec.loader.exec_module(m)
 head = m.f.unpack(Path(archive).resolve())[0]; os.environ['MODEL'] = head['mode']
-for key, name in (('wires', 'WIRES'), ('links', 'LINKS'), ('order', 'ORDER')): os.environ[name] = 'none' if not head.get(key) else 'keys' if key == 'wires' else head[key]
+for key, name in (('wires', 'WIRES'), ('links', 'LINKS'), ('order', 'ORDER')): os.environ[name] = 'none' if not head.get(key) else ('holes' if head.get('holes') else 'keys') if key == 'wires' else head[key]
 sys.argv = ['whole.py', str(Path(out).with_suffix('')), '0', str(folder)]
 g = {'__name__': 'whole', '__file__': str(here/'whole.py')}; exec(compile(source, 'whole.py', 'exec'), g)
 model, rows = g['model'], []; model.eval(); N = min(N, len(g['ids'][0]))

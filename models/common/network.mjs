@@ -1,6 +1,7 @@
 // Shared local model lifecycle, SOP encoding, graph propagation and argument scoring.
 // Each architecture supplies its own state update for a sequence of wires.
 import {wireKeys} from './wires.mjs'
+import {holes} from './holes.mjs'
 import {allowedPointer,argumentWidth} from '../../wireVMTools/common/policy-contract.mjs'
 import {request} from '../../wireVMTools/common/inference.mjs'
 import {encodeCircuit,constantFeatures,bundle,atomBytes} from './encoder.mjs'
@@ -149,17 +150,21 @@ async function network(files,wasm,config,architecture,{trace,alpha,reusePrefix,p
   const names=files.get('manifest.json').wires
   if(names&&encoding!=='linked')throw Error('Wires by their keys need the links apart')
   const form=names?wireKeys(names):undefined
-  const write=writer?.({config,math,names})
+  const inside=files.get('manifest.json').holes
+  if(writer&&!names||inside&&!writer)throw Error('Holes need the names of the keys and a call written as a vector')
+  const write=writer?.({config,math})
   if(write&&(marked||alternate||outcomes||worldInput||inputProjection||metadata.intentTable))throw Error('A call written as a vector does not know this part of the archive')
-  const convert=(f,prefix='')=>variant==='control'?{x:embed(f,prefix),edges:[]}:(()=>{
+  // said: what every wire puts in a pair, and whether the wire of this place says its own.
+  const convert=(f,prefix='',said,at)=>variant==='control'?{x:embed(f,prefix),edges:[]}:(()=>{
     const z=transform(f)
-    return {x:embed(form?form(z[encoding]):z[encoding],prefix),edges:encoding==='linked'?z.edges:[]}
+    return {x:embed(form?form(z[encoding],...inside?[z.edges,said.held,said.own[at]?said.held[at]:0]:[]):z[encoding],prefix),edges:encoding==='linked'?z.edges:[]}
   })()
   const base=constantFeatures(config)
   const source=sourceLayer(files,config)
   const project=argumentProjection(files,config)
   const publicRoles=project&&base.map(valueRoles)
-  const items=base.map(f=>convert(f))
+  const carried=writer?holes(names,base):null
+  const items=base.map((f,at)=>convert(f,'',{held:carried?.constants,own:carried?.constants.map(()=>true)},at))
   const questionItems=alternate?base.map(f=>convert(f,'profile_')):null
   const questionKeys=questionItems?.map(r=>mat('keys',r.x))
   const constants=items.map(r=>mat('keys',r.x))
@@ -189,7 +194,7 @@ async function network(files,wasm,config,architecture,{trace,alpha,reusePrefix,p
     let prior=project?.ordered?[]:null
     let advance=beginSequence()
     let step=0,state,lastDelta,previousCount,linked=false,order
-    const written=write?.(base)
+    const say=carried?.begin()
     return rep=>{
       const times=profileCost?{started:performance.now()}:null
       if(!input){
@@ -218,7 +223,8 @@ async function network(files,wasm,config,architecture,{trace,alpha,reusePrefix,p
         input=(active?questionItems:items).slice()
       }
       if(rep.features.length>config.positions)throw Error('This decision needs '+rep.features.length+' positions. Model limit '+config.positions+'.')
-      while(input.length<items.length+rep.features.length)input.push(convert(rep.features[input.length-items.length],prefix))
+      const said=say?.(rep)
+      while(input.length<items.length+rep.features.length)input.push(convert(rep.features[input.length-items.length],prefix,said,input.length))
       if(attach&&!linked){
         // The initial graph stays fixed while the policy appends its own calls.
         attach(agreement,rolesByCode,input,rep,items.length)
@@ -299,9 +305,9 @@ async function network(files,wasm,config,architecture,{trace,alpha,reusePrefix,p
       if(times)times.layers=performance.now()
       const decision=inputProjection==='values'?add(state.slice(),pooled):state
       trace?.snapshot?.(decision.slice())
-      if(written){
+      if(write){
         if(literalPrior)throw Error('A call written as a vector takes no prior on literals')
-        const {op,logits,chosen,scores,missing}=written(decision,keys,rep),args={}
+        const {op,logits,chosen,scores,missing}=write(decision,keys,rep,said.held),args={}
         chosen.forEach((at,i)=>{args[config.slots[op][i]]=rep.handles[at]})
         if(times)profileCost({...times,end:performance.now(),positions:step})
         trace?.({logits:[...logits],scores})

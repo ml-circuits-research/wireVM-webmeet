@@ -121,19 +121,20 @@ class Kept:
     def __getitem__(self, where): return self.rows[where.cpu()].to(where.device)
 
 # WIRES=keys: a wire as algebra.py writes it, without the pair that said nothing and with one code for a key that the wire repeats.
-wires = os.environ.get('WIRES'); assert wires in (None, 'keys')
+# WIRES=holes, for wireVSA: a link as KEY*what it points at, and every wire says its own (calls.py).
+wires = os.environ.get('WIRES'); assert wires in (None, 'keys', 'holes')
 # LINKS=apart adds the wires one, two and three links away each with its own weights; ORDER=links reads a wire after every wire it names.
 reach, order = os.environ.get('LINKS'), os.environ.get('ORDER'); assert reach in (None, 'apart') and order in (None, 'links')
 sets, ids, train, renamed, unseen = [], [], [], [], []
 # wireVSA writes the call as a vector (calls.py): `values` holds what each wire puts in a pair of it.
-values = calls.Values(menu, menu['positions']) if mode == 'wireVSA' else None; assert not values or wires and order
+values = calls.Values(menu, menu['positions'], wires == 'holes') if mode == 'wireVSA' else None; assert not values or wires and order; assert values or wires != 'holes'
 for i, name in enumerate(packs):
     b, meta, _ = f.data(runs/name/'input4', {**info, 'dataset': menus[name]['dataset']})
     b.terms = NoTerms()
     if wires:
         with np.load(runs/name/'input4.npz', allow_pickle=False) as z:
             if values: values.add(b, z['atoms'], b.sizes)
-            b.vectors, b.sizes = algebra.bundle(z['atoms'], b.sizes, menu['dim'])
+            b.vectors, b.sizes = algebra.bundle(z['atoms'], b.sizes, menu['dim'], references=wires != 'holes')
     b.vectors = Kept(b.vectors); torch.cuda.empty_cache()
     rows = [json.loads(l) for l in (runs/name/'input4.jsonl').open()]
     assert len(rows) == len(b.actions)
@@ -160,7 +161,9 @@ def batch(i, js):
         L = whole[2].shape[1]-menu['constants']; places = np.tile(np.arange(L), (len(js), 1))
         for m, j in enumerate(js): o = algebra.by_dependency(b, j, menu['constants']); places[m, :len(o)] = o
         model.order, model.now = torch.as_tensor(places[a], device='cuda'), whole[4][:, 1]
-    if values: model.values = values.of(b, js)
+    if values:
+        model.values = values.of(b, js)
+        if wires == 'holes': whole = values.numbered(b, whole)
     return a, whole
 
 def right(model, chosen, wrong_rows=None):
@@ -321,7 +324,7 @@ for k in range(1, passes+1):
               'steps': n, 'continues': Path(os.environ['START']).name if os.environ.get('START') else None, 'agreement': agreement, 'starts162': dict(trial=dest.stem, folders=[str(p.relative_to(runs)) for p in folders], passes=k, leftOut=left_seen)}
     weights = {key: v.cpu() for key, v in model.state_dict().items() if not key.startswith('messages.')}; weights['messages.weight'] = model.messages.weight.detach().cpu().clone()
     f.pack_weights(dest, weights,
-        dict(mode=mode, dataset=menu['dataset'], variant='twice', roles=info['roles'], context=context, simulation=params, **({} if values else {'argumentContext': 'prefix'}), **({'marks': marks} if marks else {}), **({'wires': json.loads(algebra.table.read_text())} if wires else {}), **({'links': reach} if reach else {}), **({'order': order} if order else {})))
+        dict(mode=mode, dataset=menu['dataset'], variant='twice', roles=info['roles'], context=context, simulation=params, **({} if values else {'argumentContext': 'prefix'}), **({'marks': marks} if marks else {}), **({'wires': json.loads(algebra.table.read_text())} if wires else {}), **({'holes': True} if wires == 'holes' else {}), **({'links': reach} if reach else {}), **({'order': order} if order else {})))
     dest.with_suffix('.json').write_text(json.dumps(dict(name=dest.stem, mode=mode, params=params, sha256=f.digest(dest)))+'\n')
     print('written', dest.name, flush=True)
 # Trained rows the policy still gets wrong. They are read by hand: either the policy fails, or the taught steps are wrong.

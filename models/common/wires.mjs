@@ -1,4 +1,5 @@
 // A wire as the policy reads it, for the archives that say `wires: "keys"` (from v40 on; owner, 26 December, 23:30):
+//   (with `holes`, from wireVSA on, a link is KEY*what it points at, for every link, and a wire without a text of its own adds WIRE*its code: holes.mjs)
 //   TYPE*type + SOURCE*source + for every key KEY*value and VALUE*value, a link as KEY*reference; a key that the wire repeats has one code, and once
 //   more KEY*NUMBER n.
 // The encoder gives the first, second and third place of a key a code each, and adds ADDRESS*session for the wire and for every link: that pair said
@@ -12,7 +13,9 @@ export const wireKeys=names=>{
   }
   const address=seed('raddress'),reference=seed('vreference'),numbers=new Map()
   const number=n=>numbers.get(n)??numbers.set(n,seed('vNUMBER '+n)).get(n)
-  return pairs=>{
+  const self=seed('rwire')
+  // edges, held and own: the links of the wire, what every wire puts in a pair, and the code that this one says of itself.
+  return (pairs,edges,held,own)=>{
     const out=[],count=new Map(),linked=new Set()
     for(const [role,value] of pairs){
       if(role===address)continue
@@ -20,10 +23,14 @@ export const wireKeys=names=>{
       if(key===undefined){out.push([role,value]);continue}
       count.set(key,(count.get(key)??0)+1)
       if(value===reference){
-        if(linked.has(key))continue
+        if(held||linked.has(key))continue
         linked.add(key)
       }
       out.push([key,value])
+    }
+    if(held){
+      for(const [to,role] of edges)out.push([one.get(role),held[to]])
+      if(own)out.push([self,own])
     }
     for(const [key,n] of count)if(n>1)out.push([key,number(n)])
     return out

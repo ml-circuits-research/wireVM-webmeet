@@ -6,7 +6,7 @@ and the vector is cleaned by likeness, in this order: the tool among all tools; 
 What a wire puts in a pair: its text, for a wire that only carries one (vm.value; a name is P1, P2 already); a fixed code of its own, for a wire known to every
 message; and for any other a hole, counted from 1 among the wires of its class in the message. A value is not written anew: for each key, attention over the
 allowed wires says which one holds it, asked with the state, the code of the key and the exact vector of the call as far as it is cleaned; its value is unbound,
-cleaned, and bound to the key. The trials that led here: tools/simulation/vsa-calls. The page does the same in models/wireVSA/calls.mjs."""
+cleaned, and bound to the key. With WIRES=holes the wires on the way in are written by the same rule: KEY*what $x puts in a pair, and WIRE*hole for the wire itself. The trials that led here: tools/simulation/vsa-calls. The page does the same in models/wireVSA/calls.mjs."""
 import json
 import numpy as np, torch
 from torch import nn
@@ -14,24 +14,41 @@ import algebra
 
 class Values:
     """What every wire of the packs puts in a pair of a call."""
-    def __init__(self, menu, positions):
-        self.S, self.D, self.classes, self.most, self.seeds = menu['constants'], menu['dim'], len(menu['domain'][0][0]), positions, []
+    def __init__(self, menu, positions, holes=False):
+        self.inside = holes; self.S, self.D, self.classes, self.most, self.seeds = menu['constants'], menu['dim'], len(menu['domain'][0][0]), positions, []
         self.text = [h for h, name in ((algebra.seed_of('r'+json.dumps([*name, 0], separators=(',', ':'), ensure_ascii=False)), name) for name in json.loads(algebra.table.read_text())) if name[:2] == ['vm.value', 'text']]
         assert len(self.text) >= 1
     def add(self, b, atoms, sizes):
         wire = np.repeat(np.arange(len(sizes)), sizes); own = np.isin(atoms[:, 0], self.text); value = np.zeros(len(sizes), np.int64); value[wire[own]] = atoms[own, 1]
         known = value[1:self.S+1]; value[1:self.S+1] = np.where(known == 0, [algebra.seed_of(f'vKNOWN {k}') for k in range(self.S)], known); b.value = value; self.seeds.append(np.unique(value))
+        if self.inside:
+            one = algebra.keys(); linked = np.isin(atoms[:, 0], list(one)) & (atoms[:, 1] == algebra.seed_of('vreference')); assert (np.bincount(wire[linked], minlength=len(sizes)) == np.diff(b.offset)).all()
+            b.key = np.array([one[h] for h in atoms[linked, 0].tolist()], np.int64); self.seeds.append(np.unique(b.key))
     def ready(self, sets, device):
         holes = np.array([[algebra.seed_of(f'vHOLE {c} {k}') for k in range(1, self.most+1)] for c in range(self.classes)], np.int64)
-        self.all = np.unique(np.concatenate((*self.seeds, holes.ravel(), [0]))); self.holes = np.searchsorted(self.all, holes); self.table = torch.from_numpy(algebra.atoms_of(self.all, self.D)).to(device)
-        for b in sets: b.blank = b.value == 0; b.value = np.searchsorted(self.all, b.value)
+        self.all = np.unique(np.concatenate((*self.seeds, holes.ravel(), [0, algebra.seed_of('rwire')]))); self.holes = np.searchsorted(self.all, holes); self.table = torch.from_numpy(algebra.atoms_of(self.all, self.D)).to(device)
+        for b in sets:
+            b.blank = b.value == 0; b.value = np.searchsorted(self.all, b.value)
+            if self.inside: b.key = np.searchsorted(self.all, b.key); b.sizes = b.sizes+np.diff(b.offset)+b.blank; b.sizes[1:self.S+1] += 1; b.to = np.asarray(b.edges[:, 0]).astype(np.int64)
+        self.own = self.table[int(np.searchsorted(self.all, algebra.seed_of('rwire')))].float()
     def of(self, b, js):
         """For each message, the place in the table of what its constants and its wires put in a pair."""
         n = b.lens[js]; L = int(n.max()); grid = np.arange(L); there = grid < n[:, None]; w = np.where(there, b.wire[np.where(there, b.starts[js, None]+grid, 0)], 0)
         blank = there & b.blank[w]; kind = np.where(blank, b.types[w], -1); number = np.zeros(w.shape, np.int64)
         for c in np.unique(kind[blank]): m = kind == c; number[m] = (np.cumsum(m, 1)-1)[m]
         now = np.where(blank, self.holes[np.maximum(kind, 0), number], np.where(there, b.value[w], np.searchsorted(self.all, 0)))
+        self.cells = w, there, blank, now
         return torch.from_numpy(np.concatenate((np.tile(b.value[1:self.S+1], (len(js), 1)), now), 1)).to(self.table.device)
+    def numbered(self, b, whole):
+        """After of: the batch with KEY*what $x puts for every link, and WIRE*its own for every wire that carries no text and every known one."""
+        (w, there, blank, now), (_, inputs, types, at, y) = self.cells, whole; device = self.table.device; T = lambda x: torch.from_numpy(np.ascontiguousarray(x)).to(device); S = self.S; consts = np.arange(S+1); assert inputs[0].shape == w.shape
+        every = np.concatenate((consts, w.ravel())); new = b.vectors[torch.from_numpy(every)].to(device).float(); start = b.offset[every]; many = b.offset[every+1]-start; many[S+1:][~there.ravel()] = 0
+        cell = np.repeat(np.arange(len(every)), many); e = np.repeat(start-(np.cumsum(many)-many), many)+np.arange(many.sum()); to = b.to[e]; row = np.maximum(cell-S-1, 0)//w.shape[1]
+        put = np.where(to < S, b.value[np.minimum(to, S-1)+1], now[row, np.maximum(to-S, 0)]); assert (to[cell <= S] < S).all()
+        own = np.concatenate((np.arange(1, S+1), S+1+np.flatnonzero(blank.ravel()))); mine = np.concatenate((b.value[1:S+1], now.ravel()[np.flatnonzero(blank.ravel())])); cell, key, put = T(cell), T(b.key[e]), T(put)
+        for m in range(0, len(cell), 65536): new.index_add_(0, cell[m:m+65536], (self.table[key[m:m+65536]]*self.table[put[m:m+65536]]).float())
+        new.index_add_(0, T(own), self.own*self.table[T(mine)].float()); ids = np.where(there, S+1+np.arange(w.size).reshape(w.shape), 0)
+        return (new, torch.zeros(len(every), 0, dtype=torch.long, device=device), T(b.sizes[every])), (T(ids), *inputs[1:]), types, at, y
 
 def written(base):
     """The policy `base` with this way out. It reads the wires as `base` does, whose reading it may be begun from."""
