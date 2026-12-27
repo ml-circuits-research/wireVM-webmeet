@@ -18,7 +18,7 @@ export function requestScope(sentences){
     chunks.push(groups)
     let section=0,owner
     for(const [i,p] of order.entries()){
-      const chunk=of[i],{kind}=chunk,current=clauseOf(chunk,groups),previous=parts.at(-1)
+      const chunk=of[i],{kind}=chunk,current=clauseOf(chunk,groups,order),previous=parts.at(-1)
       if(kind==='conjunction'||p.boundary&&!p.literal&&!previous?.literal&&!p.symbol&&!previous?.symbol||
         current&&owner&&current!==owner){
         section++
@@ -35,16 +35,20 @@ export function requestScope(sentences){
   return {parts,chunks,notes:[],references:[],refusals:[],
     completeReading:sentences.completeReading,sentences}
 }
-// The verb whose clause a group is a part of: itself, the verb of a small word, the verb that it is the one argument of;
-// the names of a list may go on with a verb of their own. A piece without a verb is a clause all the same, "but not
+// The verb whose clause a group is a part of: itself, the verb of a small word, the verb that it is an argument of. The
+// names of a list, with a word of joining or a pause between them, may go on with a verb of their own; the two arguments
+// of "Give the one I just added a diamond shape" are no list. A piece without a verb is a clause all the same, "but not
 // Kiln", "Kiln a circle", and its first nominal stands for it.
-function clauseOf(c,groups){
+function clauseOf(c,groups,order){
   const at=groups.indexOf(c),bare=g=>g?.role&&!g.verb
   if(c.kind==='verb')return c
   if(c.kind==='marker'||c.kind==='conjunction'||c.kind==='nominal'&&!c.role)return
   if(c.kind==='negation'&&!c.verb?.negated)return (x=>x.marker?undefined:x)(groups.slice(at).find(x=>x.negated)??c)
   if(c.negated||bare(c))return groups[groups.findLastIndex((g,i)=>i<at&&!bare(g))+1]
-  return c.kind==='nominal'&&c.verb.under.some(x=>x!==c&&x.kind==='nominal'&&x.role===c.role)?undefined:c.verb
+  if(c.kind!=='nominal')return c.verb
+  const same=c.verb.under.filter(x=>x.kind==='nominal'&&x.role===c.role),i=same.indexOf(c)
+  const joined=(a,b)=>a&&b&&(order[b.parts[0]].boundary||groups.slice(groups.indexOf(a),groups.indexOf(b)).some(x=>x.kind==='conjunction'))
+  return joined(same[i-1],c)||joined(c,same[i+1])?undefined:c.verb
 }
 // The group that a word counts for: its own, a small word for its verb, "is not", "make green".
 export const unit=p=>['nominal','verb'].includes(p.chunk.kind)?p.chunk:p.chunk.verb??p.chunk

@@ -65,27 +65,34 @@ export function chunksOf(rows,requests,{near=false}={}){
 //   value, key   the words of the group as they stand and folded, as a word of the reading has them (scope.mjs); no tool
 //             reads a `text`, the name of the message itself (tools/check-tool-inputs.mjs)
 //   under     the groups that hang from this one
-//   ties      of a marker, the groups that it ties: "to" of "to Kiln and Glaze" ties both
+//   ties      of a marker, the groups that it ties, up to the next marker with its word: "to" of "to Kiln and Glaze" ties
+//             both, and of "to Kiln rather than to Glaze" only the first
 export function groupsOf(rows){
   const groups=chunksOf(rows,undefined,{near:true}),byId=new Map(groups.map(c=>[c.id,c]))
   for(const c of groups){
     const value=c.parts.map(i=>rows.sourceOrder[i].value).join(' ')
     Object.assign(c,{value,key:value.trim().normalize('NFKC').toLowerCase(),verb:byId.get(c.verb),under:[]})
   }
+  // A reading may hang two groups from each other; one of them then stands alone, so that every walk upwards ends.
+  for(const c of groups)for(let g=c.verb,n=groups.length;g&&n--;g=g.verb)if(g===c)c.verb=undefined
   for(const [i,c] of groups.entries()){
     c.verb?.under.push(c)
     if(c.kind!=='marker')continue
-    const rest=groups.slice(i+1),next=rest.findIndex(x=>x.kind==='marker'&&x.key===c.key)
-    const marked=rest.slice(0,next<0?undefined:next).filter(x=>x.marker&&(' '+x.marker.toLowerCase()+' ').includes(' '+c.key+' '))
+    const holds=marker=>!!marker&&(' '+marker.toLowerCase()+' ').includes(' '+c.key+' ')
+    const rest=groups.slice(i+1),next=rest.findIndex(x=>x.kind==='marker'&&holds(x.key))
+    const marked=rest.slice(0,next<0?undefined:next).filter(x=>holds(x.marker)&&!rows.sourceOrder[x.parts[0]].symbol)
     c.ties=marked.filter(x=>x.verb===marked[0].verb)
   }
   return groups
 }
 
 // The subjects of a verb. "Make Kiln feed Glaze" has one group for what "make" acts on and what "feed" speaks of, and a
-// group hangs from one verb only: a bare verb without a subject takes what the verb above it acts on.
+// group hangs from one verb only: a bare verb without a subject takes what the verb above it acts on, where that,
+// with all that describes it, stands right before: "let Kiln 75 feed", "have each of them feed".
 export function subjectsOf(verb){
   const own=verb.under.filter(c=>c.role==='subject'),above=verb.verb
   if(own.length||verb.form!=='nonfinite'||verb.key.endsWith('ing')||verb.marker||above?.kind!=='verb')return own
-  return above.under.filter(c=>c.role==='complement'&&c.parts[0]<verb.parts[0])
+  const before=above.under.filter(c=>c.role==='complement'&&c.parts[0]<verb.parts[0])
+  const reaches=c=>!!c&&(c.parts.at(-1)===verb.parts[0]-1||c.under.some(reaches))
+  return reaches(before.at(-1))?before:own
 }
