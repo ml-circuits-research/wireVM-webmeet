@@ -277,6 +277,8 @@ def learned():
     # A part that a fit leaves as it was ends the fit with an error, whoever held it and whenever (owner, 26 December, 20:41:
     # how do you make sure not to forget). The word table had stood still for five days and nothing said so.
     still = [k for k, v in model.state_dict().items() if torch.equal(v.cpu(), before[k])]
+    # What a fourth argument takes from the first learns only from calls with four, 272 of 3.9 million: thirty steps meet none.
+    if smoke: rare = [k for k in still if k.startswith('earlier.')]; print(dict(notMetInThirtySteps=rare), flush=True); still = [k for k in still if k not in rare]
     assert not still, f'The fit left these parts as they were: {still}'
 by = defaultdict(list)
 for i, j in train: by[i].append(j)
