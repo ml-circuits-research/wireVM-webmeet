@@ -88,8 +88,8 @@ test('a call that changes a node out of reach is refused in words; the others pa
 test('a negated verb with a clause that points back rules out the deletion and not the other change',()=>{
   const scope=()=>requestScope(rename)
   assert.equal(pointsBack(scope(),['it','that','this']),true)
-  assert.throws(()=>parameters({...c,lookupBook:{focus:['it'],kind:{}}},scene,'delete',{target:id('Parser')},scope()),/says not to do that/)
-  assert.equal(parameters({...c,lookupBook:{focus:['it'],kind:{}}},scene,'scale',{target:id('Parser'),direction:'grow'},scope()).target,id('Parser'))
+  assert.throws(()=>parameters(c,scene,'delete',{target:id('Parser')},scope()),/says not to do that/)
+  assert.equal(parameters(c,scene,'scale',{target:id('Parser'),direction:'grow'},scope()).target,id('Parser'))
 })
 test('a name that the message leaves out is not made a node',()=>{
   const add=reading([w('x0','clause',['form','imperative'],['verb','Add'],['complement','→x1']),w('x1','nominal',['head','Lexer']),

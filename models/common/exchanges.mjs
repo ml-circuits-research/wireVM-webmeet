@@ -1,5 +1,5 @@
-// The policy sees the current request, optionally the current world and/or
-// earlier turns. Executor state and the selected operation prefix stay intact.
+// The policy sees the current request, the current world and earlier turns, or what of them the version of execution
+// shows (inputView). Executor state and the selected operation prefix stay intact.
 import {wire,turn,reading,ref,get} from '../../wireVMTools/common/wires.mjs'
 import {activeMemory} from '../../wireVMTools/common/state.mjs'
 import {evidence} from '../../wireVMTools/common/inference.mjs'
@@ -7,13 +7,9 @@ import {encodeCircuit} from './encoder.mjs'
 import {numbered} from './placeholders.mjs'
 import {presentedReply} from './committed-replies.mjs'
 
-export const conditions={
-  input1:{world:true,requests:false,replies:false},
-  input2:{world:false,requests:true,replies:false},
-  input3:{world:false,requests:true,replies:true},
-  input4:{world:true,requests:true,replies:true},
-  input5:{world:true,requests:true,replies:false}
-}
+// The name of the input is part of the contract that names a menu. Where a host does not say what is shown, all of it is:
+// so were the turns before an old training row recorded.
+export const conditions={input4:{world:true,requests:true,replies:true}}
 function scoped(rows,prefix){
   const key=id=>prefix+'.'+id
   return rows.map(w=>wire(key(w.id),w.type,...w.slots.map(([k,t,v])=>t==='ref'?ref(k,key(v)):[k,t,v])))
@@ -44,7 +40,7 @@ export function exchangeProjection(active,condition,readReply){
       .map(w=>w.type==='profile.observation'?wire(w.id,w.type,...w.slots.filter(([k])=>k!=='answer')):w)
     const world=[...tx.state,...interview]
     // A hidden wire keeps its place, so a tool result can still point at it, and loses its content.
-    const hidden=w=>view.world===false||view.world==='rest'&&w.type.startsWith('draw.')
+    const hidden=w=>view.world==='rest'&&w.type.startsWith('draw.')
     const shown=world.map(w=>hidden(w)?wire(w.id,'opaque'):w),some=world.some(hidden)
     const encode=()=>{
       const now=[...tx.inputs,...live]

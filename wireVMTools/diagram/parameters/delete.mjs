@@ -18,7 +18,7 @@ export function statedDeletion(c,scene,a,context){
   const all=context.completeReading?requestScope(context.completeReading).parts:context.parts
   const scope=targetScope({...context,parts:all},scene,a.target,[])
   if(!scope.subject.length)return
-  const kinds=(c.lookupBook??lookup).kind
+  const kinds=lookup.kind
   const arrow=p=>!p.literal&&(kinds[p.key]==='edge'||book.nodeWord.includes(p.key)&&!book.nodeNoun.includes(p.key))
   const nominal=p=>!p.symbol&&p.types.every(t=>t==='syntax.nominal')
   const verb=p=>!p.symbol&&p.roles.includes('verb')
@@ -84,14 +84,14 @@ export function statedDeletion(c,scene,a,context){
   }
   // "They wanted Parser gone, but it stays. Make Cache green.": what stays is a word or a phrase of the books that
   // points back ("it", "this one"), or is left out. It is the node named last before that word; the only node of the message where none comes before.
-  const back=new Set((c.lookupBook??lookup).focus)
+  const back=new Set(lookup.focus)
   const named=new Set(scope.mentions.map(m=>m.id))
   for(const p of all){
     if(!staying(p))continue
     const ids=held(p).map(l=>l.to)
     const words=all.filter(q=>!q.symbol&&q.wires.some(w=>ids.includes(w)))
     const left=book.stayWord.includes(p.key)&&!ids.length
-    if(!left&&!(words.length&&(words.every(q=>back.has(q.key))||(c.referenceBook??reference).focus.includes(words.map(q=>q.key).join(' ')))))continue
+    if(!left&&!(words.length&&(words.every(q=>back.has(q.key))||reference.focus.includes(words.map(q=>q.key).join(' ')))))continue
     const at=all.indexOf(left?p:words[0])
     const last=scope.mentions.filter(m=>all.indexOf(m.span.at(-1))<at).sort((x,y)=>all.indexOf(x.span[0])-all.indexOf(y.span[0])).at(-1)
     if((last?last.id:named.size===1?[...named][0]:undefined)===a.target)

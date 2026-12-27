@@ -14,7 +14,7 @@ const linking=new Set([book.endDependency,book.endSubject,book.directSubject].fl
 const edge=p=>spoken(p)&&!outer.has(p.key)&&!(linking.has(p.key)&&p.value===p.key)
 
 // The plural of what the drawing itself calls a node, a colour, a shape or a size: "boxes", "diamonds".
-const kindPlural=(c,key)=>key.endsWith('s')&&(book.nodeWord.includes(key)||Object.hasOwn((c.lookupBook??lookup).kind,key)||
+const kindPlural=(c,key)=>key.endsWith('s')&&(book.nodeWord.includes(key)||Object.hasOwn(lookup.kind,key)||
   (k=>Object.hasOwn(c.ink,k)||Object.hasOwn(c.book.shape,k)||Object.hasOwn(c.book.scale,k))(key.slice(0,-1)))
 
 // The reader gives the word for the nodes and the first name of a longer list as one word: "Make nodes Alder,

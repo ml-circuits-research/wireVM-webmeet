@@ -50,7 +50,7 @@ test('a model is run by its version of execution, and a version the tools do not
   assert.equal(versionOf({execution:20}),20)
   const run=execution(20,{words:['connect']})
   assert.deepEqual([...run.words],['connect'])
-  assert.equal(run.host.parameterRules.name,'whole')
+  assert.equal(run.host.parameterRules.name,true)
   assert.equal(run.extensions&&run.setTargets,true)
   for(const old of [1,2,7,19,21])assert.throws(()=>execution(old),/Unknown execution version/)
 })

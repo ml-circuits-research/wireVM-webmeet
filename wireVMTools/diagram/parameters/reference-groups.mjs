@@ -80,7 +80,7 @@ export function referenceGroups(c,scene,query,focus,scope,call,raw){
   const hinted=grounded(call,query,parts)
   if(!hinted)return finish('unbound or negative reading')
   report.hintSegments=[...hinted]
-  const forms=c.referenceForms,book=c.lookupBook??defaults
+  const forms=c.referenceForms,book=defaults
   const {admissible,positional}=terms(c,book,forms)
   const definite=p=>p&&!p.literal&&forms.definite.includes(p.key)
   const indefinite=p=>p&&!p.literal&&forms.indefinite.includes(p.key)

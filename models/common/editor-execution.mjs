@@ -18,7 +18,7 @@ export const executions=Object.freeze({
       partialResults:true,
       discussionFocus:true,
       // The rules by which a tool reads its parameters from the message (wireVMTools/diagram/parameters/index.mjs).
-      parameterRules:Object.freeze({name:'whole',arrow:true,pairs:true,property:true,size:true,lookup:true,delete:true,layout:true,series:true,clear:true,negation:true}),
+      parameterRules:Object.freeze({name:true,arrow:true,pairs:true,property:true,size:true,lookup:true,delete:true,layout:true,series:true,clear:true,negation:true}),
       // A name that is not on the drawing is answered with a statement, and a node that is named and that nothing
       // acted on is told.
       statesMisses:true,statesUntouched:true,

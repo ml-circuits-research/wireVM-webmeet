@@ -17,7 +17,7 @@ const fold=s=>String(s??'').trim().normalize('NFKC').toLowerCase()
 const slots=(w,key)=>w.slots.filter(([k])=>k===key).map(([,,v])=>v)
 
 export function asksFor(c,context){
-  const kinds=(c.lookupBook??lookup).kind
+  const kinds=lookup.kind
   return (context.sentences??[]).some(rows=>{
     const wires=new Map(rows.map(w=>[w.id,w]))
     const said=id=>wires.get(id)?.type==='syntax.nominal'?wires.get(id).slots.filter(s=>s[1]==='str').flatMap(s=>fold(s[2]).split(' ')):[]

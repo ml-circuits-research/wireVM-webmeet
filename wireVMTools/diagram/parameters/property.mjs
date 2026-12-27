@@ -10,7 +10,7 @@ export function classify(c,item,said){
   return valued(c,item,said)??(first!==said&&first?valued(c,item,first):undefined)
 }
 function valued(c,item,key){
-  const vocabulary=c.lookupBook??defaults
+  const vocabulary=defaults
   const colour=field(vocabulary.colour,key)??key
   if(Object.hasOwn(c.ink,colour))return {property:'colour',value:colour}
   if(item.kind==='node'){

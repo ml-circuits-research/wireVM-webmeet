@@ -23,7 +23,7 @@ import {policyConfig} from '../../../models/profiling/interview/policy-config.mj
 import {closeReader} from '../exchanges/reader.mjs'
 
 const [condition, path] = process.argv.slice(2)
-assert(['input1','input4','input5'].includes(condition))
+assert.equal(condition,'input4')
 const {runtime} = await openModel('wireVSS',{weights:false,tools:process.env.WEBMEET_ACK==='1'?withAcknowledgement:undefined,observer:'typed'})
 // These older training packs predate linked nominal values. Reproduce their exact inputs.
 if(process.env.RELABEL54)runtime.host.valueProjection='nominal-v1'
@@ -33,7 +33,7 @@ for(const name of ['WEBMEET_ENDPOINTS','WEBMEET_TARGETS','WEBMEET_SEGMENTS','WEB
 if(process.env.WEBMEET_NOMINAL_SPANS==='1')runtime.host.nominalSpans=true
 if(process.env.WEBMEET_STATES_MISSES==='1')runtime.host.statesMisses=true
 if(process.env.WEBMEET_CHAT_RULES==='1')Object.assign(runtime.host,{reuseNodes:true,
-  parameterRules:{name:'whole',arrow:true,pairs:true,property:true,size:true,lookup:true}})
+  parameterRules:{name:true,arrow:true,pairs:true,property:true,size:true,lookup:true}})
 // WEBMEET_EXECUTION: the rows are encoded for that version of execution, as the page will run it.
 const run=process.env.WEBMEET_EXECUTION?execution(Number(process.env.WEBMEET_EXECUTION)):null
 if(run)Object.assign(runtime.host,run.host)

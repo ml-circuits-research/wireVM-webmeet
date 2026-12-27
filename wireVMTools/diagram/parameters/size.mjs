@@ -11,7 +11,7 @@ const numeric=p=>{
   const value=Number(key.endsWith('px')?key.slice(0,-2):key.endsWith('%')?key.slice(0,-1):key)
   return Number.isFinite(value)&&value>0?value:undefined
 }
-const sizes=(c,key)=>Object.hasOwn(c.book.scale,key)?key:field((c.lookupBook??lookup).size,key)
+const sizes=(c,key)=>Object.hasOwn(c.book.scale,key)?key:field(lookup.size,key)
 const dimension=(width,height)=>({width:String(width),height:String(height)})
 const equal=(a,b)=>a&&b&&Object.keys(a).length===Object.keys(b).length&&Object.keys(a).every(k=>a[k]===b[k])
 
@@ -51,7 +51,7 @@ function candidates(c,scope){
     for(let i=0;i<group.length;i++){
       const p=group[i],key=p.key
       const other=group[i+1]
-      const pair=other&&other.index===p.index+1?field((c.lookupBook??lookup).size,key+' '+other.key):undefined
+      const pair=other&&other.index===p.index+1?field(lookup.size,key+' '+other.key):undefined
       if(pair){insert({size:pair},[p,other]);i++;continue}
       const factor=field(book.magnitude,key)
       const inc=field(book.increment,key),dec=field(book.decrement,key)

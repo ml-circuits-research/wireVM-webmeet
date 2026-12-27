@@ -5,18 +5,14 @@ import {hasher,seed} from './encoder.mjs'
 export function space(config){
   const {bins,positions}=config
   const count=config.public?.length??config.constants
-  const gaps=config.sessionGaps??0
-  const boundary=count-gaps
   const pair=hasher(bins),tag=seed('raddress')
   const physical=new Map()
   const local=[],linked=[]
   for(let i=0;i<count+positions;i++){
     const a=pair('address',String(i))
     if(physical.has(a[1]))throw Error('Ambiguous address code')
-    const name=i<boundary?'catalog':'session'
-    // Skip physical holes in the local sequence. KV positions and the actual
-    // candidate table are never renumbered in the executor.
-    const id=i<boundary?i:i-boundary-gaps
+    const name=i<count?'catalog':'session'
+    const id=i<count?i:i-count
     physical.set(a[1],{i,check:a[2],address:name+'/'+id})
     local.push(pair('address',name+'/'+id))
     linked.push(pair('address',name))

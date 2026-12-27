@@ -2,7 +2,6 @@
 // already passed the current menu and object checks in the virtual machine.
 import {arrowParameters,anotherArrow} from './arrow.mjs'
 import {statedArrow,statedPairs} from './pairs.mjs'
-import {completeLabel} from './label.mjs'
 import {wholeName} from './whole-name.mjs'
 import {propertyParameters} from './property.mjs'
 import {sizeParameters,stretchParameters} from './size.mjs'
@@ -10,7 +9,7 @@ import {statedDeletion} from './delete.mjs'
 import {layoutParameters} from './layout.mjs'
 import {seriesParameters} from './series.mjs'
 import book from './book.mjs'
-import lookupBook from '../lookup-book.mjs'
+import lookup from '../lookup-book.mjs'
 import {outOfReach,nameOutOfReach,pointsBack,leftAlone} from './negation.mjs'
 import {field,folded,occurrences,requestScope,targetScope} from './scope.mjs'
 import {asksRemoval} from './removal.mjs'
@@ -32,11 +31,11 @@ function guard(c,scene,op,a,context){
       const entry=barred.get(id)
       if(!entry||naming&&entry.how!=='kept'||entry.how==='end'&&op!=='arrow')continue
       const removal=op==='delete'||op==='remove'
-      if(entry.how==='negated'&&!removal&&pointsBack(context,(c.lookupBook??lookupBook).focus))continue
+      if(entry.how==='negated'&&!removal&&pointsBack(context,lookup.focus))continue
       // "Make all of them gold, except Kiln, which is blue", "Keep Mill but make it a document": what is left out is
       // left out of what the others get. Another change that the message then asks for it, by a word that points
       // back or after the others got theirs, is no part of the exception. 311 written messages were refused so.
-      if((entry.how==='excepted'||entry.how==='kept')&&!removal&&op!=='arrow'&&(pointsBack(context,(c.lookupBook??lookupBook).focus)||
+      if((entry.how==='excepted'||entry.how==='kept')&&!removal&&op!=='arrow'&&(pointsBack(context,lookup.focus)||
         context.changes?.length&&!context.changes.includes(changeOf(op,a))))continue
       // An arrow is refused for an end that the message leaves out, "but not to Queue". A negated verb beside
       // an arrow is mostly a correction of its direction: "Not Knife -> Weave, the other way round".
@@ -150,7 +149,7 @@ function resolved(c,scene,op,a,context,ofRow){
     }
   }
   if(rules.name&&(op==='node'||op==='rename'||op==='set'&&a.property==='label')){
-    const result=rules.name==='whole'?wholeName(c,scene,a,context):completeLabel(c,scene,a,context)
+    const result=wholeName(c,scene,a,context)
     if(result){
       context.notes.push(result)
       return {...a,[op==='set'?'value':'name']:result.resolved.name}

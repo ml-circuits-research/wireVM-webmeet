@@ -8,7 +8,7 @@ import {pairDirection} from './direction.mjs'
 // "Add a second arrow from Import to Balance", "another arrow", "one more arrow": the request asks for an arrow
 // beside one that is already there. A word of repetition stands in the same nominal as the word for an arrow.
 export function anotherArrow(c,context){
-  const kinds=(c.lookupBook??lookup).kind
+  const kinds=lookup.kind
   const all=context.completeReading?requestScope(context.completeReading).parts:context.parts
   const arrow=p=>!p.literal&&!p.symbol&&(kinds[p.key]==='edge'||book.nodeWord.includes(p.key)&&!book.nodeNoun.includes(p.key))
   return all.some(p=>!p.literal&&!p.symbol&&book.againWord.includes(p.key)&&

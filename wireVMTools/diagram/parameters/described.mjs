@@ -99,7 +99,7 @@ function besideName(kinds,gap,tail){
 export function describedNodes(c,scene,span,context,focus=''){
   // The hint may begin with the verb of the request, "Delete everything": the description starts after it.
   while(span.length>1&&span[0].roles.includes('verb')&&!span[0].literal)span=span.slice(1)
-  const kinds=(c.lookupBook??defaults).kind,nodes=scene.objects.filter(o=>o.kind==='node'),edges=scene.objects.filter(o=>o.kind==='edge')
+  const kinds=defaults.kind,nodes=scene.objects.filter(o=>o.kind==='node'),edges=scene.objects.filter(o=>o.kind==='edge')
   const {parts}=context,names=objectMentions(parts,scene),inName=new Set(names.flatMap(m=>m.span))
   if(!nodes.length||!span.length||span[0].literal||inName.has(span[0]))return
   // The clause from the hint on, as far as the next sign: a name in it can be what the description leans on.

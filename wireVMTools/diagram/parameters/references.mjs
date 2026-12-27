@@ -13,7 +13,7 @@ import said from '../described-book.mjs'
 import {numberOf} from '../../common/words/index.mjs'
 
 // Whether a word begins a phrase that the lookup passes over, such as "all the way": there "all" is no word for the nodes.
-const passedOver=(c,parts,p)=>{const i=parts.indexOf(p);return i>=0&&(c.lookupBook??defaults).ignore.some(term=>term.includes(' ')&&term.split(' ').every((k,j)=>parts[i+j]?.key===k))}
+const passedOver=(c,parts,p)=>{const i=parts.indexOf(p);return i>=0&&defaults.ignore.some(term=>term.includes(' ')&&term.split(' ').every((k,j)=>parts[i+j]?.key===k))}
 
 // "the arrow from Kiln to Crating", "the arrow to Rejects": an arrow without a label of its own is meant by its
 // ends. The hint holds the word for an arrow. The relations of its nominal, and of the verb that acts on it, lead
@@ -21,7 +21,7 @@ const passedOver=(c,parts,p)=>{const i=parts.indexOf(p);return i>=0&&(c.lookupBo
 // names three: "The arrow from Kiln to Crating should go to Rejects." The arrow is then the one between the two
 // named first, or the only one that runs between any two of the three.
 function arrowByEnds(c,scene,parts,hits,labels){
-  const kinds=(c.lookupBook??defaults).kind
+  const kinds=defaults.kind
   const head=hits.find(p=>!p.literal&&!p.symbol&&(kinds[p.key]==='edge'||book.nodeWord.includes(p.key)&&!book.nodeNoun.includes(p.key)))
   if(!head)return
   const line=parts.filter(p=>p.sentence===head.sentence)
@@ -75,7 +75,7 @@ function byShortId(scene,query){
 // kind, in the same sentence. A colour or a shape there is as often the change that is asked for: "make them all
 // circles". The phrase begins at its own word for all or for what is left.
 function wholePhrase(c,scene,parts,query){
-  const kinds=(c.lookupBook??defaults).kind,names=new Set(objectMentions(parts,scene).flatMap(m=>m.span))
+  const kinds=defaults.kind,names=new Set(objectMentions(parts,scene).flatMap(m=>m.span))
   const leads=p=>book.universal.includes(p.key)||said.rest.includes(p.key)
   const goesOn=p=>!!p&&!p.literal&&!p.symbol&&!names.has(p)&&
     (leads(p)||!!kinds[p.key]||isEdge(kinds,p)||said.head.includes(p.key)||numberOf(p.key)?.kind==='cardinal')
@@ -102,7 +102,7 @@ function wholePhrase(c,scene,parts,query){
 }
 export function findParameters(c,scene,query,focus,context){
   if(!c.parameterRules?.lookup)return lookedUp(c,scene,query,focus,context)
-  const whole=wholePhrase(c,scene,context.parts,query),kinds=(c.lookupBook??defaults).kind
+  const whole=wholePhrase(c,scene,context.parts,query),kinds=defaults.kind
   if(!whole)return lookedUp(c,scene,query,focus,context)
   // A hint that stops at the word for all can say another thing than its phrase: "everything" of "everything else",
   // "delete all" of "delete all the lines", which took the nodes for the lines (26 December). Where the phrase says
@@ -140,7 +140,7 @@ function lookedUp(c,scene,query,focus,context){
   const place=fresh.find(s=>!s.some(barred))??fresh[0]??places[0]??[]
   const targets=[...labels]
   if(focus&&scene.objects.some(o=>o.kind==='node'&&o.id===focus)){
-    const catalog=c.lookupBook??defaults
+    const catalog=defaults
     for(const term of new Set([...catalog.focus,...c.discussionFocus?references.focus:[]]))
       for(const span of occurrences(parts,term)){
         if(span.some(p=>p.literal||labels.some(m=>m.span.includes(p))))continue
@@ -162,7 +162,7 @@ function lookedUp(c,scene,query,focus,context){
   const others=c.parameterRules?.lookup&&c.describedLookup?keptAlone(context,scene,hits):undefined
   if(others)return receipt({status:'found',objects:others,basis:others.map(()=>'the others')},{span:hits},'rule','all but the nodes that alone are kept',!segment)
   // Arrows told in words: see arrow-phrase.mjs.
-  const kinds=(c.lookupBook??defaults).kind
+  const kinds=defaults.kind
   const arrows=direct.status!=='found'||place.some(p=>isEdge(kinds,p)&&!p.literal&&!labels.some(m=>m.span.includes(p)))
   if(c.parameterRules?.lookup&&arrows){
     const meant=describedArrows(kinds,scene,parts,place,labels,focus)
@@ -191,7 +191,7 @@ function lookedUp(c,scene,query,focus,context){
   // without those the message leaves out: "all nodes except Parser" (review of 24 December, 21:08: an exception
   // over all nodes worked in none of 12 hidden messages; "Make all nodes blue." asked which one).
   if(c.parameterRules?.lookup&&direct.status!=='found'){
-    const all=folded(query).split(' '),kinds=(c.lookupBook??defaults).kind,
+    const all=folded(query).split(' '),kinds=defaults.kind,
       // "The one all the way to the right": the words of a way are no word for all the nodes.
       universal=all.findIndex((w,i)=>book.universal.includes(w)&&!(c.describedLookup&&passedOver(c,parts,hits.find(p=>p.key===w))))
     if(universal>=0){

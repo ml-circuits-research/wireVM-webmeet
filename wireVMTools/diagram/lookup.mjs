@@ -107,14 +107,14 @@ function filter(c,objects,fields){
 // objects that are red. Undefined where it says nothing of colour, shape or size: "every node", "all of them".
 export function describedObjects(c,scene,query){
   const words=unquote(normalize(query)).split(' ').filter(Boolean)
-  const said=attributes(words,vocabulary(c,c.lookupBook??defaults),[])
+  const said=attributes(words,vocabulary(c,defaults),[])
   if(!said||!(said.colour||said.shape||said.size))return
   return filter(c,scene.objects,{colour:said.colour,shape:said.shape,size:said.size}).map(o=>o.id)
 }
 
 // For the lookup of a description (parameters/described.mjs): what its words say, or undefined where one is not
 // known; the nodes of a look; and nodes in their order, by the axis on which they stand in a line, else as drawn.
-export const descriptionFields=(c,words)=>attributes(words,vocabulary(c,c.lookupBook??defaults))
+export const descriptionFields=(c,words)=>attributes(words,vocabulary(c,defaults))
 export const nodesThatFit=(c,rows,{colour,shape,size,extremum})=>filter(c,rows,{colour,shape,size,extremum})
 export function inOrder(rows,side){
   side??=rows.every(o=>o.y===rows[0].y)?'left':rows.every(o=>o.x===rows[0].x)?'top':undefined
@@ -124,7 +124,7 @@ export function inOrder(rows,side){
 
 // Retain the strict primitive for historical audits and the first lookup pass.
 export function findObjects(c,scene,query,focus=''){
-  const book=c.lookupBook??defaults
+  const book=defaults
   const vocab=vocabulary(c,book)
   const all=scene.objects
   const reference=normalize(query)
@@ -216,7 +216,7 @@ export function lookupObjects(c,scene,query,focus=''){
   const words=unquote(normalize(query)).split(' ').filter(Boolean)
   if(!words.length)return strict
   const ignored=[]
-  const attrs=attributes(words,vocabulary(c,c.lookupBook??defaults),ignored)
+  const attrs=attributes(words,vocabulary(c,defaults),ignored)
   // An inconsistent rank has no well-defined set of remaining constraints.
   if(!attrs)return strict
   const keys=Object.keys(attrs)
