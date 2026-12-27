@@ -381,7 +381,27 @@ def by_pack(rows):
     out = defaultdict(list)
     for i, j in rows: out[i].append(j)
     return out
-if way == 'wire' and smoke: check_wires()
+if way == 'wire' and smoke and 'read' not in tags: check_wires()
+def read_again():
+    """Where a fitted `wire` policy goes wrong: its arguments by what they hold, on trained rows and on unseen ones. The tag _read; the fit is not touched."""
+    model.load_state_dict(torch.load(out.with_name(out.name.replace('_read', '').replace('-0.json', '-4.pt'))), strict=False); model.eval()
+    words = json.loads((folders[0]/'shown-words.json').read_text()); words = words if isinstance(words, list) else next(v for v in words.values() if isinstance(v, list) and len(v) > 999)
+    at = lambda names: torch.from_numpy(np.isin(kept.all, [seed_of('v'+x) for x in names])).cuda(); single, name = at(words), at([' '.join([f'P{n}']*k) for n in range(1, 40) for k in range(1, 6)]); hole = torch.zeros(len(kept.all), dtype=torch.bool, device='cuda'); hole[torch.from_numpy(kept.hole).cuda()] = True
+    for title, chosen in (('trained', check), ('unseen', unseen)):
+        R = defaultdict(list)
+        for i, js in by_pack(chosen).items():
+            js = np.sort(np.array(js))
+            for n in range(0, len(js), 12):
+                a, (enc, inp, types, aa, y) = batch(i, js[n:n+12])
+                with torch.no_grad(), torch.autocast('cuda', dtype=torch.bfloat16):
+                    model.now, model.links = y[:, 1], inp[1]; _, _, state, cells, _ = model(model.embed(*enc), inp, types, aa, y[:, 1], y[:, 2], previous=y[:, 3:-1], training_features=True)
+                with torch.no_grad():
+                    code = model.calls.codes(enc, inp[0], S, aa, inp[1]); which = torch.cat((kept.known.expand(len(kept.now), -1), kept.now), 1)[aa]; said = model.calls.said(state.float(), cells.float(), code, y, S); o, v = model.calls.clean(said, code, aa, y[:, 2]); ok = allowed(types, aa, y, y[:, 2], v.shape[2]); v = v.masked_fill(~ok, -torch.inf)
+                    given = y[:, 3:] >= 0; gold = y[:, 3:].clamp_min(0); at_row = torch.arange(len(y), device='cuda')[:, None]; want, got = which[at_row, gold], which[at_row, v.argmax(-1)]; right = want == got; many = ok.sum(2); like = v.gather(2, gold[..., None])[..., 0]; rank = (v > like[..., None]).sum(2)
+                    kind = torch.where(gold < S, 0, torch.where(hole[want], 1, torch.where(name[want], 2, torch.where(single[want], 3, 4))))
+                    for k in range(5): m = given & (kind == k); R[k].append(torch.stack((right[m].float(), (rank[m] < 3).float(), many[m].float(), like[m])))
+        for k, label in enumerate(('known to every message', 'a hole: a node, a result', 'a name of the message (P1)', 'one word of the message', 'several words of the message')): r = torch.cat(R[k], 1); print('READ', title, label, r.shape[1], *(['right %.1f, among the first three %.1f, allowed %.0f, likeness of the right one %.2f' % (100*r[0].mean(), 100*r[1].mean(), r[2].mean(), r[3].mean())] if r.shape[1] else []), flush=True)
+if 'read' in tags: read_again(); sys.exit()
 used = [p for k, p in model.named_parameters() if way in ('pick', 'pieces') or not k.startswith(('op.', 'role.', 'query.', 'previous.', 'earlier.') if way == 'copied' else ('op.', 'role.', 'query.', 'keys.', 'previous.', 'earlier.'))]
 opt = torch.optim.AdamW(used, lr=rate); by = defaultdict(list)
 for i, j in train: by[i].append(j)

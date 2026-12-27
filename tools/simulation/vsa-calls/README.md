@@ -87,6 +87,19 @@ The links were tried only with the eight questions after them, which are weak by
 `where.mjs`: once the syntax is read (136 ms), a message takes 429 ms with wireVSS, 384 of them in the five layers, and 104 ms with toolVSS, 55
 of them in its sum. `speed.py` times the readings alone.
 
+## The form agreed with the owner, 27 December
+
+Until then the value of an argument was the whole wire that carries it, with its type and links, and a `$` on the way in said only "reference". `holes.py`
+has the agreed form, with an example: the call is the vector of its own wire, TYPE*tool + KEY*value, a value is its text or a numbered hole, and the same
+hole stands in the wires that are read. `arms.py 0` with `blocks_sorted_once_holes wire` prints a request and decodes the exact vector of 13,489 taught calls: tool
+and values right in all, the nearest wrong value 0.10 alike (the median; before, 0.80).
+
+Five layers, four passes, one fit: **42.5** of the unseen requests whole, against 74.4 for the pointers of wireVSS, in the same time (387 and 351 s). It is
+57.4 and 93.0 on the rows they were taught, so more rows are not what is missing. The tool is right in 91.9 (94.2), the arguments in 60.4 (87.6). By what the argument holds
+(`_read`), unseen, right: a value known to every message 82, a hole 71 though some 4 are allowed, a name 74, several words of the message 39. What has to be
+copied from the message is what fails. The policy keeps 192 numbers and has to write the 1,024 of a code from them; that this is the cause is a guess, not
+yet tried.
+
 ## The table of words, tried and taken out
 
 A table of 16,384 rows stood beside the VSA vector of a wire, looked up by a hash. Four passes over the same 65,172 rows, all from `v38`,
