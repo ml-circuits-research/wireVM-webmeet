@@ -219,6 +219,11 @@ All the data (884,559 rows, from nothing): after one pass 73.4 of the unseen req
 does right, 115 go wrong at the name of a node: "Mould, Casting, Finishing" became one node. The words carry no punctuation, so nothing told the model where a name must end. From `d758188` a text
 says PAUSE*before and PAUSE*after where the reader noted a mark or the end of a line. This is not the whole gap: in messages with no mark inside, textVSA is behind as well, 68.1 against 84.0.
 
+After two passes, still without pauses: 78.5 of the unseen requests, 56.8 of the whole drawings. By set, textVSA against the published wireVSS: wordings never taught 61.3 and 59.0; wordings that
+the data also teach 59.3 and 88.8; graphs 48.5 and 76.0; references 48.1 and 61.9; turns 64.4 and 75.6. The gap is where wireVSS, which began from an earlier model, had met the wordings in many
+fits; of its trained rows it knew 91.3 at that point, textVSA 82.5. A wireVSS fitted from nothing on the same rows is owed before the two forms are called better or worse.
+The pauses on the small data: 82.1, as without them. That data has few lists of nodes, where they should matter.
+
 The table alone is as good as the whole model, so nothing has to run beside the policy: 30,522 words of 192 numbers, once the matrix that reads them is known, some 6 MB. The owner's
 form, 13:07: the embeddings of the words go straight in, by a matrix of their own (`_direct`), no wire of syntax is read, and what comes out is one VSA vector for the call:
 `blocks_sorted_once_holes_kinds_learned_plain_words_table_direct wire`. The same input with the choice of wireVSS, `blocks_sorted_once_words_table_direct pick`, tells the way in from the way out.
