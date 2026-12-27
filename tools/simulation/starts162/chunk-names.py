@@ -14,13 +14,23 @@ import json, re, sys
 CITY = 'Boston Vienna Denver Madrid Toronto Dublin Warsaw Lisbon Prague Helsinki Seattle Geneva Oslo Berlin Chicago Athens'.split()
 THING = 'violin kettle ladder candle basket hammer pillow lantern bottle camera blanket trumpet wallet helmet saddle teapot'.split()
 HOLE = re.compile(r'\{([A-Z]\d*)\}')
+ENDS = re.compile(r'[.!?…]["\')\]]*\s*$|[^:\s]\s*\n\s*$')   # a title with a colon goes with what it introduces
 def templates(folder):
     out = {}
     for p in sorted(Path(folder).glob('*.jsonl')):
         for r in map(json.loads, open(p)):
             if 'turns' in r and isinstance(r['turns'], list):
-                out[r['id']] = [[(s['text'], bool(s.get('do', True))) for s in t] if isinstance(t, list) else [(t, True)] for t in r['turns']]
+                out[r['id']] = [[q for s in t for q in polite(s['text'], bool(s.get('do', True)))] if isinstance(t, list) else [(t, True)] for t in r['turns']]
     return out
+# What people say out of courtesy, as a sentence by itself: "Thank you so much.", "Good morning!", "Lovely work so far."
+COURTESY = r'(?:hi|hello|hey|good(?: morning| afternoon| evening| day| night| job| work| one)?|thanks|thank you|many thanks|cheers|great|perfect|nice|lovely|awesome|brilliant|excellent|wonderful|sorry|bye|goodbye)\b[^.!?;:,{}\n]{0,32}[.!]+'
+def polite(piece, asks):
+    """A courtesy that its writer left in one piece with the request beside it, as a piece of its own."""
+    if not asks: return [(piece, False)]
+    out = []; m = re.match(r'\s*'+COURTESY+r'\s+(?=\S)', piece, re.I)
+    if m: out.append((m[0], False)); piece = piece[m.end():]
+    m = re.search(r'(?<=[.!?])\s+'+COURTESY+r'\s*$', piece, re.I)
+    return out+([(piece[:m.start()], True), (m[0], False)] if m else [(piece, True)])
 def spans(template, text):
     """The holes of the template in the text; a letter that comes twice stands for the same words. None where the text is another."""
     at, parts, seen = 0, [], set()
@@ -46,16 +56,19 @@ def moved(at, names, other):
         shift = d-b
     return at+shift
 def begins(pieces, text, names):
-    """Where each request begins in the text; the holes of the pieces stand where the names do. A piece that asks for nothing, a
-    greeting or a reason, is no request of its own: it goes with the one after it, the last with the one before, as in cuts.mjs.
-    The writers divided such pieces off or not as it came (28 December 2026)."""
+    """Where each request begins in the text; the holes of the pieces stand where the names do. A piece that asks for nothing is an
+    act of its own when it is a whole sentence, "Good morning!", "Oh yes, the allotment."; a part of a sentence goes with the
+    rest of it, "so the team notices it", "Hello," whether its writer divided it off or not (28 December 2026)."""
     holes, out, at, begun = [[*m.span()] for m in HOLE.finditer(''.join(p for p, _ in pieces))], [], 0, None
+    ended = True
     for piece, asks in pieces:
         if piece.strip():
-            if begun is None: begun = moved(at+len(piece)-len(piece.lstrip()), holes, names)
-            if asks: out.append(begun); begun = None
+            ends = bool(ENDS.search(piece))
+            if begun is None and (asks or ended): begun = moved(at+len(piece)-len(piece.lstrip()), holes, names)
+            if begun is not None and (asks or ends): out.append(begun); begun = None
+            ended = ends
         at += len(piece)
-    if not out and begun is not None: out = [begun]
+    if begun is not None: out.append(begun)
     return out if out and out == sorted(set(out)) and out[-1] < len(text) else None
 def plain(text, names):
     out, at, use, places = '', 0, {}, []
