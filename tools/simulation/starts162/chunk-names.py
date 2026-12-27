@@ -19,7 +19,7 @@ def templates(folder):
     for p in sorted(Path(folder).glob('*.jsonl')):
         for r in map(json.loads, open(p)):
             if 'turns' in r and isinstance(r['turns'], list):
-                out[r['id']] = [[s['text'] for s in t] if isinstance(t, list) else [t] for t in r['turns']]
+                out[r['id']] = [[(s['text'], bool(s.get('do', True))) for s in t] if isinstance(t, list) else [(t, True)] for t in r['turns']]
     return out
 def spans(template, text):
     """The holes of the template in the text; a letter that comes twice stands for the same words. None where the text is another."""
@@ -46,12 +46,17 @@ def moved(at, names, other):
         shift = d-b
     return at+shift
 def begins(pieces, text, names):
-    """Where each piece of the written request begins in the text; its holes stand where the names do."""
-    holes, out, at = [[*m.span()] for m in HOLE.finditer(''.join(pieces))], [], 0
-    for piece in pieces:
-        if piece.strip(): out.append(moved(at+len(piece)-len(piece.lstrip()), holes, names))
+    """Where each request begins in the text; the holes of the pieces stand where the names do. A piece that asks for nothing, a
+    greeting or a reason, is no request of its own: it goes with the one after it, the last with the one before, as in cuts.mjs.
+    The writers divided such pieces off or not as it came (28 December 2026)."""
+    holes, out, at, begun = [[*m.span()] for m in HOLE.finditer(''.join(p for p, _ in pieces))], [], 0, None
+    for piece, asks in pieces:
+        if piece.strip():
+            if begun is None: begun = moved(at+len(piece)-len(piece.lstrip()), holes, names)
+            if asks: out.append(begun); begun = None
         at += len(piece)
-    return out if out == sorted(set(out)) and out[-1] < len(text) else None
+    if not out and begun is not None: out = [begun]
+    return out if out and out == sorted(set(out)) and out[-1] < len(text) else None
 def plain(text, names):
     out, at, use, places = '', 0, {}, []
     for a, b in names:
@@ -83,7 +88,7 @@ if __name__ == '__main__':
         if not t or int(m[2]) >= len(t): count['no_template'] += 1; continue
         key = (say, m[1], m[2])
         if key in tried: continue
-        tried.add(key); s = spans(''.join(t[int(m[2])]), say)
+        tried.add(key); s = spans(''.join(p for p, _ in t[int(m[2])]), say)
         if s is None: count['other_text'] += 1; continue
         cut = begins(t[int(m[2])], say, s)
         if say not in found: found[say] = [s, cut]
