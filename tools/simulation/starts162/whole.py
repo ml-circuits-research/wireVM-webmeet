@@ -13,7 +13,7 @@ import hashlib, importlib.util, json, os, subprocess, sys, time
 import numpy as np, torch
 here = Path(__file__).resolve().parent
 # MODEL=toolVSS fits the other policy of this menu on the same rows, in the same order and the same steps (compare3).
-for name in ('FORM', 'MARKS', 'WIRES', 'LINKS', 'ORDER', 'START'):
+for name in ('FORM', 'MARKS', 'WIRES', 'LINKS', 'ORDER', 'START', 'NAMES'):
     if os.environ.get(name) == 'none': del os.environ[name]   # a job says none where there is nothing to say
 # START=new: from first numbers by lot, as textVSA begins, and not from the starting model or an earlier fit.
 fresh = os.environ.get('START') == 'new'
@@ -31,6 +31,8 @@ rate, seed, smoke = float(os.environ.get('RATE', .00015)), int(os.environ.get('S
 # SECONDS_ONLY=n with PASSES 0 takes the ordinary steps for n seconds and says what a whole pass would take.
 seconds = float(os.environ.get('SECONDS_ONLY', 0))
 passes = max(passes, 1)
+# NAMES=.5, for textVSA: in half of the rows of a step the names of the message mean other words, drawn by lot (textvsa.py, others).
+swap = float(os.environ.get('NAMES') or 0)
 packs = sorted(str(p.relative_to(runs)) for folder in folders for p in folder.glob('pack-*') if p.is_dir())
 versions = {int((folder/'execution.txt').read_text()) for folder in folders}
 # One version of execution, or 7 beside the later ones: version 8 is version 7 with tools appended to the menu, so
@@ -158,6 +160,8 @@ for i, name in enumerate(packs):
         elif kept(p): train.append((i, j))
 if values: values.ready(sets, 'cuda')
 if said: said.ready(); print(dict(rowsWithoutWords=wordless, wiresTakenOut=sum(int(b.said['gone'].sum()) for b in sets), of=sum(int(b.lens.sum()) for b in sets)), flush=True)
+others = 0.   # the share of the rows that get other names while the policy is counted, not taught
+if said: print(said.others(menu, train, {w.lower() for w in shown['inside']}, {w.lower() for w in shown['words']}, seed), flush=True)
 pick = lambda p, n, s: [p[k] for k in np.random.default_rng(s).permutation(len(p))[:n]]
 check, renamed, unseen = pick(train, 1500, 162), pick(renamed, 3000, 163), pick(unseen, 3000, 164)
 
@@ -168,7 +172,7 @@ def batch(i, js):
         L = whole[2].shape[1]-menu['constants']; places = np.tile(np.arange(L), (len(js), 1))
         for m, j in enumerate(js): o = algebra.by_dependency(b, j, menu['constants'], said and said.hidden(b, j)); places[m, :len(o)] = o
         model.order, model.now = torch.as_tensor(places[a], device='cuda'), whole[4][:, 1]
-    if said: whole = said.written(b, js, whole, a); model.gone = said.gone
+    if said: said.swapped = swap if model.training else others; whole = said.written(b, js, whole, a); model.gone = said.gone
     if values:
         model.values = values.of(b, js)
         if wires == 'holes': whole = values.numbered(b, whole)
@@ -278,8 +282,13 @@ by = defaultdict(list)
 for i, j in train: by[i].append(j)
 print(dict(packs=len(packs), trained=len(train), otherNames=len(renamed), unseen=len(unseen), passes=passes, rate=rate, wordings=share, replaced=replaced_seen, parent=f.digest(parent)), flush=True)
 start, n, halved = time.monotonic(), 0, 0
+def unnamed():
+    # The unseen requests once more, with other names in every one of them, the same each time.
+    global others
+    if not said: return {}
+    kept, said.lot, others = said.lot, np.random.default_rng(166), 1.; found = right(model, unseen); said.lot, others = kept, 0.; return dict(unseenOtherNames=found)
 report = lambda k: print(dict(passes=k, step=n, seconds=round(time.monotonic()-start), trained=right(model, check),
-                              otherNames=right(model, renamed), unseen=right(model, unseen)), flush=True)
+                              otherNames=right(model, renamed), unseen=right(model, unseen), **unnamed()), flush=True)
 report(0)
 for k in range(1, passes+1):
     plan = []
@@ -333,7 +342,7 @@ for k in range(1, passes+1):
     if form and not (mode == 'toolVSS' and layers): continue
     dest = out.with_name(f'{out.name}-pass{k}.zip')
     # menu: the menu the archive was fitted with, which is wider than the parent's when tools were appended.
-    params = {**info['simulation'], **({'shown': shown} if shown else {}), 'menu': menu['dataset'], 'execution': execution, 'source': f.digest(parent), 'corpus': 'mass38-repair112', 'seed': seed, 'lr': rate,
+    params = {**info['simulation'], **({'shown': shown} if shown else {}), 'menu': menu['dataset'], 'execution': execution, 'source': f.digest(parent), 'corpus': 'mass38-repair112', 'seed': seed, 'lr': rate, **({'names': swap} if swap else {}),
               'steps': n, 'continues': Path(os.environ['START']).name if os.environ.get('START') else None, 'agreement': agreement, 'starts162': dict(trial=dest.stem, folders=[str(p.relative_to(runs)) for p in folders], passes=k, leftOut=left_seen)}
     weights = {key: v.cpu() for key, v in model.state_dict().items() if not key.startswith(('messages.', *(textvsa.INSIDE if said else ())))}; weights['messages.weight'] = model.messages.weight.detach().cpu().clone()
     f.pack_weights(dest, weights,

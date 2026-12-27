@@ -4,12 +4,12 @@ The fit of a small policy on any number of folders of packs, named one a line in
 
 ## parameters
 ```json
-{"model":{"type":"name","doc":"wireVSS, toolVSS or textVSA"},"form":{"type":"name","doc":"none or blocks:N:4096"},"wires":{"type":"name","doc":"keys or none"},"links":{"type":"name","doc":"apart or none"},"order":{"type":"name","doc":"links or none"},"out":{"type":"path","doc":"prefix of the weights"},"passes":{"type":"int","doc":"passes over the rows; 0 is a trial"},"seconds":{"type":"int","doc":"length of a timed trial, 0 for none"},"start":{"type":"path","doc":"weights to begin from"},"rate":{"type":"name","doc":"step of the fit"},"seed":{"type":"int","doc":"order of the rows and beginning of what is new"},"list":{"type":"path","doc":"file with the folders of packs, one a line"},"replaced":{"type":"path","doc":"file with the ids of conversations built again; an empty file for none"},"shown":{"type":"name","doc":"none: the list of words must be that of today; kept: the list of the folders, to repeat an earlier fit"}}
+{"model":{"type":"name","doc":"wireVSS, toolVSS or textVSA"},"form":{"type":"name","doc":"none or blocks:N:4096"},"wires":{"type":"name","doc":"keys or none"},"links":{"type":"name","doc":"apart or none"},"order":{"type":"name","doc":"links or none"},"out":{"type":"path","doc":"prefix of the weights"},"passes":{"type":"int","doc":"passes over the rows; 0 is a trial"},"seconds":{"type":"int","doc":"length of a timed trial, 0 for none"},"start":{"type":"path","doc":"weights to begin from"},"rate":{"type":"name","doc":"step of the fit"},"seed":{"type":"int","doc":"order of the rows and beginning of what is new"},"list":{"type":"path","doc":"file with the folders of packs, one a line"},"replaced":{"type":"path","doc":"file with the ids of conversations built again; an empty file for none"},"names":{"type":"name","doc":"none, or for textVSA the share of the rows whose names mean other words, by lot"},"shown":{"type":"name","doc":"none: the list of words must be that of today; kept: the list of the folders, to repeat an earlier fit"}}
 ```
 
 ## command
 ```
-bash -c 'SHOWN=${shown} MODEL=${model} FORM=${form} WIRES=${wires} LINKS=${links} ORDER=${order} SEED=${seed} SECONDS_ONLY=${seconds} START=${start} RATE=${rate} REPLACED=${replaced} ~/nlp-venv/bin/python -Bu tools/simulation/starts162/whole.py ${out} ${passes} $(cat ${list})'
+bash -c 'SHOWN=${shown} NAMES=${names} MODEL=${model} FORM=${form} WIRES=${wires} LINKS=${links} ORDER=${order} SEED=${seed} SECONDS_ONLY=${seconds} START=${start} RATE=${rate} REPLACED=${replaced} ~/nlp-venv/bin/python -Bu tools/simulation/starts162/whole.py ${out} ${passes} $(cat ${list})'
 ```
 
 ## inputs

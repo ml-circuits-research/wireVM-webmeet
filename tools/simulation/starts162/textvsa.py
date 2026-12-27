@@ -60,11 +60,13 @@ from torch import nn
 import algebra
 INSIDE = ('meaning.', 'sure')   # weights that the page does not read: they stand in the table, or serve the fit alone
 beside = lambda archive: Path(archive).with_suffix('.said.pt')
+# The keys that take a name out of the message.
+TAKES = {('tool.draw-node', 'name'), ('tool.draw-rename', 'name'), ('tool.draw-group', 'name'), ('tool.draw-bar', 'label'), ('tool.draw-find', 'query'), ('tool.knowledge-find', 'query')}
 
 class Said:
     """What the wires of the messages say, for a fit."""
     def __init__(self, menu, device):
-        self.S, self.D, self.device, self.sets = menu['constants'], menu['dim'], device, []; code = lambda names: torch.from_numpy(algebra.atoms_of([algebra.seed_of(n) for n in names], menu['dim'])).to(device).float()
+        self.S, self.D, self.device, self.sets = menu['constants'], menu['dim'], device, []; self.swapped = 0.; code = lambda names: torch.from_numpy(algebra.atoms_of([algebra.seed_of(n) for n in names], menu['dim'])).to(device).float()
         self.places = torch.cat((code(['rposition'])*code([f'vPLACE {k}' for k in range(MOST)]), code(['rpause'])*code(['vbefore', 'vafter']))); domain = menu['domain']
         self.never = next(c for c in range(len(domain[0][0])) if not any(row[c] for tool in domain for row in tool))   # a class of wire that no argument may name
     def add(self, b, pack):
@@ -80,6 +82,32 @@ class Said:
             s = b.said; times = np.bincount(s['text'], minlength=len(s['pieces'])); np.add.at(often, s['piece'], np.repeat(times, s['pieces'])*s['weight'])
         w = torch.from_numpy(often/often.sum()).to(self.device).float()[:, None]; mean = (table*w).sum(0); spread = ((table-mean)**2*w).sum(0).sqrt().clamp_min(1e-4); self.table = ((table-mean)/spread).clamp(-6, 6)
         self.raw, self.mean, self.spread = table, mean, spread
+    def others(self, menu, rows, inside, words, seed, least=.4):
+        """The names of a message are anybody's, and a table that says what words mean lets a fit learn those of its rows by heart: on 27 December the same 265
+        taught wordings were right in 80.8 of 100 with names of the rows and in 58.1 with others (wireVSS, to which a name is a place, 85.3 and 89.1). So in a
+        share of the rows of a fit, `swapped`, every word that is a name means another word, drawn by lot, the same all through the message.
+        A word is a name where the taught calls take it as one in `least` of the rows that say it; a word of the books of the tools, `inside`, never is. It becomes one of
+        these or a word of the table that no list of ours has (`words`). `rows` are the taught ones, pairs of a pack and a row."""
+        from transformers import AutoTokenizer
+        vocab = AutoTokenizer.from_pretrained(NAME, local_files_only=True).get_vocab(); piece_of = sorted(vocab, key=vocab.get); inner = np.array([p.startswith('##') for p in piece_of]); taught = [np.zeros(len(b.lens), bool) for b in self.sets]
+        takes = np.array([[k < len(ks) and (op, ks[k]) in TAKES for k in range(max(map(len, menu['slots'])))] for op, ks in zip(menu['ops'], menu['slots'])]); said, taken, spelt = {}, {}, {}
+        for i, j in rows: taught[i][j] = True
+        for b, use in zip(self.sets, taught):
+            s = b.said; piece = s['piece']; head = np.flatnonzero(~inner[piece]); size = np.diff(np.append(head, len(piece))); at = np.arange(len(piece))-np.repeat(head, size)
+            with np.errstate(over='ignore'): word = np.add.reduceat((piece.astype(np.uint64)+1)*np.power(np.uint64(1000003), at.astype(np.uint64)), head)
+            s['word'] = np.repeat(word, size); lo = np.searchsorted(head, s['begun']); many = np.searchsorted(head, s['begun']+s['pieces'])-lo; row = np.repeat(np.arange(len(b.lens)), b.lens)
+            def count(cells, into):
+                cells = cells[use[row[s['cell'][cells]]]]; t = s['text'][cells]; m = many[t]; e = np.repeat(lo[t]-(np.cumsum(m)-m), m)+np.arange(m.sum())
+                pairs = np.unique(np.stack((np.repeat(row[s['cell'][cells]], m).astype(np.uint64), word[e])), axis=1); found, times = np.unique(pairs[1], return_counts=True)
+                for w, n in zip(found.tolist(), times.tolist()): into[w] = into.get(w, 0)+n
+            count(np.arange(len(s['cell'])), said); gold = b.gold; args = gold[:, 3:]; r, k = np.nonzero(takes[gold[:, 2]][:, :args.shape[1]] & (args >= self.S))
+            cells = s['at'][b.starts[gold[r, 0]]+args[r, k]-self.S]; count(np.unique(cells[cells >= 0]), taken)
+            first = np.unique(word, return_index=True); spelt.update({int(w): tuple(piece[head[n]:head[n]+size[n]].tolist()) for w, n in zip(*first)})
+        plain = lambda w: ''.join(piece_of[p].removeprefix('##') for p in spelt[w]); names = [w for w in sorted(taken) if taken[w] >= least*said[w] and plain(w).isalpha() and len(plain(w)) > 1 and plain(w) not in inside]
+        known = np.array(names, np.uint64)
+        for b in self.sets: w = b.said['word']; n = np.searchsorted(known, w).clip(max=len(known)-1); b.said['word'] = np.where(known[n] == w, n, -1).astype(np.int32)
+        self.pool = [spelt[w] for w in names]+[(n,) for n, p in enumerate(piece_of) if p.isascii() and p.isalpha() and len(p) > 2 and p not in words]; self.lot = np.random.default_rng(seed); self.names = len(names)
+        return dict(names=len(names), others=len(self.pool), some=[plain(w) for w in names[::max(1, len(names)//12)]])
     def begun(self, archive, model):
         """The way in of an earlier fit: what stood beside its archive, to go on from it; or with SAID=archive the table that the archive holds, as the page reads it."""
         if os.environ.get('SAID') == 'archive':
@@ -103,7 +131,13 @@ class Said:
         k = np.where(there, s['at'][where], -1).ravel(); cells = np.flatnonzero(k >= 0); k = k[cells]
         def spread(begin, many): e = np.repeat(begin-(np.cumsum(many)-many), many)+np.arange(many.sum()); return np.repeat(cells, many), e
         to, e = spread(s['placed'][k], s['many'][k]); new.index_add_(0, T(to)+S+1, self.places[T(s['place'][e].astype(np.int64))]); count.index_add_(0, T(cells)+S+1, T(s['many'][k]).to(count.dtype))
-        text = s['text'][k]; to, e = spread(s['begun'][text], s['pieces'][text]); self.flat = torch.zeros(len(new), self.table.shape[1], device=device).index_add_(0, T(to)+S+1, self.table[T(s['piece'][e].astype(np.int64))]*T(s['weight'][e])[:, None])
+        text = s['text'][k]; to, e = spread(s['begun'][text], s['pieces'][text]); which, table = s['piece'][e].astype(np.int64), self.table
+        if self.swapped:
+            # One lot for the row, whether its names change, and one for each of its names.
+            word, row = s['word'][e], to//L; turn = (word >= 0) & (self.lot.random(n) < self.swapped)[row]; own, back = np.unique(row[turn]*self.names+word[turn], return_inverse=True); given = self.lot.integers(len(self.pool), size=len(own))
+            mine = [self.pool[g] for g in given]; size = np.array([len(p) for p in mine], np.int64); flat = T(np.array([p for x in mine for p in x], np.int64))
+            table = torch.cat((table, table.new_zeros(len(own), table.shape[1]).index_add_(0, T(np.repeat(np.arange(len(own)), size)), table[flat]*T(np.repeat(1/np.maximum(size, 1), size).astype(np.float32))[:, None]))); which[turn] = len(self.table)+back.ravel()
+        self.flat = torch.zeros(len(new), table.shape[1], device=device).index_add_(0, T(to)+S+1, table[T(which)]*T(s['weight'][e])[:, None])
         gone = T(there & s['gone'][where]); self.gone = gone[T(a)]; seen = torch.cat((torch.zeros(n, S, dtype=torch.bool, device=device), gone), 1); types = torch.where(seen, torch.full_like(types, self.never), types); seen = seen[T(a)]; width = S+L
         off = seen[graph[0]//width, graph[0] % width] | seen[graph[1]//width, graph[1] % width]; ids = torch.where(T(there), S+1+torch.arange(n*L, device=device).view(n, L), 0)
         return (new, torch.zeros(len(new), 0, dtype=torch.long, device=device), count), (ids, graph[:, ~off]), types, at, y

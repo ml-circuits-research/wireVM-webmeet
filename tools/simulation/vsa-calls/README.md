@@ -224,6 +224,18 @@ the data also teach 59.3 and 88.8; graphs 48.5 and 76.0; references 48.1 and 61.
 fits; of its trained rows it knew 91.3 at that point, textVSA 82.5. A wireVSS fitted from nothing on the same rows is owed before the two forms are called better or worse.
 The pauses on the small data: 82.1, as without them. That data has few lists of nodes, where they should matter.
 
+After three passes, the third with pauses: 80.7 of the unseen requests, more than wireVSS, 79.4, and still 56.2 of the whole drawings. **The reason above, that wireVSS had met the wordings in many
+fits, was wrong. It is the names.** The unseen requests have names that other rows have too; the sets have names of their own. The same requests with nothing changed but the names of the nodes:
+
+| right, percent | textVSA, own names | names of the rows | wireVSS, own names | names of the rows |
+| --- | ---: | ---: | ---: | ---: |
+| 265 wordings that the data teach | 58.1 | 80.8 | 89.1 | 85.3 |
+| 200 graphs, never taught | 49.0 | 82.5 | 76.0 | 83.0 |
+
+To wireVSS an unknown name is a place, P1; textVSA is also told what its words mean, and learned the names of the rows by heart. `NAMES=0.5` (`textvsa.py`, `others`): in half of the rows of a step each
+name means another word, drawn by lot. A name is a word that the taught calls take as one in 40% of the rows that say it, and that is no word of the books of the tools: 2,684 in the small data.
+The trainer also counts the unseen requests with other names in all of them (`unseenOtherNames`): the small textVSA has 82.0 with the names of the rows and 76.5 with others.
+
 The table alone is as good as the whole model, so nothing has to run beside the policy: 30,522 words of 192 numbers, once the matrix that reads them is known, some 6 MB. The owner's
 form, 13:07: the embeddings of the words go straight in, by a matrix of their own (`_direct`), no wire of syntax is read, and what comes out is one VSA vector for the call:
 `blocks_sorted_once_holes_kinds_learned_plain_words_table_direct wire`. The same input with the choice of wireVSS, `blocks_sorted_once_words_table_direct pick`, tells the way in from the way out.
