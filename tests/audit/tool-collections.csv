@@ -789,6 +789,7 @@ wireVMTools/diagram/parameters/negation.mjs,protocol,"[""rule=negation"",""decis
 wireVMTools/diagram/parameters/negation.mjs,protocol,"[""how=spared"",""span"",""removes""]",Fields of a node named apart from what is asked of all the others.
 wireVMTools/diagram/parameters/references.mjs,protocol,"[""node=n"",""edge=a""]","The letter of a short id for each kind of element, n for a node and a for an arrow (owner, 24 December: automatic ids to refer to an element quickly)."
 wireVMTools/diagram/parameters/references.mjs,protocol,"[""status=found"",""objects"",""basis""]",An arrow without a label is found by the nodes named as its ends beside the word for it.
+wireVMTools/diagram/parameters/references.mjs,protocol,"[""status=found"",""objects"",""basis""]",An arrow without a label is found by the nodes named as its ends beside the word for it.
 wireVMTools/diagram/parameters/references.mjs,protocol,"[""status=missing"",""objects"",""basis""]",Result of a lookup of the drawing tool: fixed keys of the outcome
 wireVMTools/diagram/parameters/references.mjs,protocol,"[""status=found"",""objects"",""basis""]",An arrow without a label is found by the nodes named as its ends beside the word for it.
 wireVMTools/diagram/parameters/references.mjs,protocol,"[""status=found"",""objects"",""basis""]",An arrow without a label is found by the nodes named as its ends beside the word for it.

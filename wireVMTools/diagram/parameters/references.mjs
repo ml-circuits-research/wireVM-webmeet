@@ -1,6 +1,6 @@
 // A lookup may recover a fuller subject. Only an actual lookup creates a match.
 // In particular a failed lookup here never turns into an edit.
-import {outOfReach,barredWord} from './negation.mjs'
+import {outOfReach,barredWord,keptAlone} from './negation.mjs'
 import defaults from '../lookup-book.mjs'
 import references from '../reference-book.mjs'
 import {lookupObjects,describedObjects,descriptionFields,nodesThatFit} from '../lookup.mjs'
@@ -159,6 +159,8 @@ function lookedUp(c,scene,query,focus,context){
     for(const id of result.objects)context.allOfKind?.delete(id)
     return result
   }
+  const others=c.parameterRules?.lookup&&c.describedLookup?keptAlone(context,scene,hits):undefined
+  if(others)return receipt({status:'found',objects:others,basis:others.map(()=>'the others')},{span:hits},'rule','all but the nodes that alone are kept',!segment)
   // Arrows told in words: see arrow-phrase.mjs.
   const kinds=(c.lookupBook??defaults).kind
   const arrows=direct.status!=='found'||place.some(p=>isEdge(kinds,p)&&!p.literal&&!labels.some(m=>m.span.includes(p)))

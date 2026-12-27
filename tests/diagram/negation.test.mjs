@@ -1,7 +1,7 @@
 // What a message puts out of reach, read from its clauses: negated, excepted, kept.
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {outOfReach,nameOutOfReach,pointsBack,spared} from '../../wireVMTools/diagram/parameters/negation.mjs'
+import {outOfReach,nameOutOfReach,pointsBack,spared,keptAlone} from '../../wireVMTools/diagram/parameters/negation.mjs'
 import {requestScope,parameters} from '../../wireVMTools/diagram/parameters/index.mjs'
 import {untouchedNodes} from '../../wireVMTools/diagram/untouched.mjs'
 import {initial} from '../../wireVMTools/diagram/scene.mjs'
@@ -163,17 +163,27 @@ test('a node named apart from all the others, beside a sign of exception, stays 
   for(const text of ['Remove/v all of them , just not Parser','Delete/v everything . Not Parser','Delete/v everything , Parser stays/v',
     'Delete/v all of them , I still need/v Parser','Remove/v them all , leave/v Parser alone','Delete/v everything without Parser',
     'Delete/v all nodes , with the exception of Parser','Apart from Parser , delete/v everything','Delete/v everything , Parser must not be deleted/v',
-    'Make/v them all red , just not Parser','Bin/v every node aside from Parser , Cache is going/v too'])assert.deepEqual(left(text),['Parser'],text)
+    'Make/v them all red , just not Parser','Make/v everything red , leave/v Parser alone','All of them smaller , Parser stays/v as it is','Bin/v every node aside from Parser , Cache is going/v too'])assert.deepEqual(left(text),['Parser'],text)
   assert.deepEqual(left('Delete/v all nodes , just not Cache , Queue or Parser'),['Cache','Parser','Queue'])
   assert.deepEqual(left('Remove/v everything , Cache and Parser stay'),['Cache','Parser'])
 })
 test('a node named beside no such sign, or taken in by it, is no exception',()=>{
   for(const text of ['Delete/v everything , not only Parser','Delete/v everything , we do not need/v Parser any more','Delete/v everything , Parser too',
     'Remove/v all the arrows and delete/v Parser','Make/v everything blue , do not forget/v the arrow from Parser to Cache','Delete/v Parser . I still need/v Cache',
-    'Make/v every node a circle and make/v Parser red','We looked/v at everything on the left side , Parser and Cache'])assert.deepEqual(left(text),[],text)
+    'Make/v every node a circle and make/v Parser red','Delete/v all the arrows leaving/v Parser','We looked/v at everything on the left side , Parser and Cache'])assert.deepEqual(left(text),[],text)
 })
 test('what is left out of a deletion of all is not deleted, and what is left out of a colour may be',()=>{
   const context=text=>({...said(text),sentences:text.split(' . ').map(()=>[]),notes:[],references:[],refusals:[]}),remove=text=>parameters({...c,parameterRules:{negation:true}},scene,'delete',{target:id('Parser')},context(text))
   assert.throws(()=>remove('Delete/v everything , just not Parser'),/Parser/)
   assert.equal(remove('Make/v everything gold , just not Parser . Delete/v Parser').target,id('Parser'))
+})
+test('what alone is kept tells the others',()=>{
+  const others=(text,hint)=>{const context=said(text);return keptAlone(context,scene,context.parts.filter(p=>hint.split(' ').includes(p.value)))?.map(k=>scene.objects.find(o=>o.id===k).label)}
+  assert.deepEqual(others('Keep/v only Parser','only Parser'),['Cache','Queue','Store'])
+  assert.deepEqual(others('Only Parser and the Cache stay/v','Only Parser'),['Queue','Store'])
+  assert.deepEqual(others('Just keep/v Parser , Queue and Store','Just keep'),['Cache'])
+  assert.deepEqual(others('Nothing but Parser should remain/v','Nothing but Parser'),['Cache','Queue','Store'])
+  assert.equal(others('Make/v only Parser red','only Parser'),undefined)
+  assert.equal(others('Keep/v only Parser','Parser'),undefined)
+  assert.equal(others('Only the title stays/v','Only the title'),undefined)
 })

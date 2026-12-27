@@ -246,8 +246,12 @@ async function act(state,input,ops,row,mode){
     const t=text.split(' '),name=names.find(n=>(' '+text+' ').includes(' '+n+' ')),plain=k=>opening.has(k)||/^\d+$/.test(k)
     // One word alone is a description only where it points: "it", "others", "last", and not "bigger" or "red".
     if(t.length===1&&!pointing.includes(text)&&!alone.has(text))return false
+    // "Keep only Kiln": the others are told by what shuts them out. See keptAlone in negation.mjs.
+    if(parameterBook.onlyWord.includes(t[0]))return t.length>1
     return plain(t[0])&&(name?true:t.every(k=>plain(k)||k==='of')&&!parameterBook.determiner.includes(t.at(-1))||pointing.includes(text))
   }
+  // "Leave only Kiln, delete the rest": the words that say the others themselves go before those that shut them out.
+  const shuts=d=>parameterBook.onlyWord.includes(said(values.find(w=>w.id===d.query)).split(' ')[0])
   const taken=[]
   const describing=(fits=itself)=>values.filter(w=>fits(said(w))).map(w=>{
     const context=requestScope(sentences(syntax,sourceOrder))
@@ -262,7 +266,7 @@ async function act(state,input,ops,row,mode){
     }
     const r=findParameters(active.host,state.scene,get(w,'text'),state.focus??'',context)
     return {query:w.id,note:context.notes.at(-1),length:said(w).length,objects:r.status==='found'&&!r.guessed?r.objects:[]}
-  }).filter(d=>d.objects.length&&d.objects.every(k=>before.some(o=>o.id===k&&o.kind==='node'))).sort((x,y)=>y.length-x.length)
+  }).filter(d=>d.objects.length&&d.objects.every(k=>before.some(o=>o.id===k&&o.kind==='node'))).sort((x,y)=>shuts(x)-shuts(y)||y.length-x.length)
   const point=label=>{
     const id=ids.get(low(label))
     need(id,'an object from another part')

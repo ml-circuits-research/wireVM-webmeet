@@ -120,23 +120,45 @@ function reach(rows){
   return out
 }
 
+// What the readers of loose words below share: the nodes named, the words that are no part of a name, and those that
+// go on with a list, "Kiln, the Oven and Press".
+const any=(words,...lists)=>words.some(p=>p.key.split(' ').some(k=>lists.some(list=>formAmong(k,book[list]))))
+function named(parts,scene){
+  const names=objectMentions(parts,scene),inName=new Set(names.flatMap(m=>m.span))
+  return {names,inName,loose:p=>!p.literal&&!p.symbol&&!inName.has(p),
+    joins:p=>p.symbol?p.key===',':!inName.has(p)&&(book.listJoin.includes(p.key)||book.determiner.includes(p.key))}
+}
+
+// "Keep only Kiln", "only Kiln and Oven stay", "nothing but Kiln should remain": what is said is what stays, and the
+// hint, which holds the word that shuts the others out, means those others. Undefined where nothing is kept so.
+export function keptAlone(context,scene,hint){
+  const {parts}=context,{names,inName,loose,joins}=named(parts,scene)
+  const shuts=hint.find(p=>loose(p)&&(book.onlyWord.includes(p.key)||
+    book.negativePronoun.includes(p.key)&&book.exceptWord.includes(parts[parts.indexOf(p)+1]?.key)))
+  if(!shuts||!any(parts.filter(p=>p.sentence===shuts.sentence&&loose(p)),'keepWord','leaveWord','stayWord'))return
+  const inside=i=>parts[i]?.sentence===shuts.sentence
+  let i=parts.indexOf(shuts)+1
+  while(inside(i)&&!inName.has(parts[i]))i++
+  const kept=new Set()
+  for(;inside(i)&&(inName.has(parts[i])||joins(parts[i]));i++)for(const m of names)if(m.span.includes(parts[i]))kept.add(m.id)
+  const others=scene.objects.filter(o=>o.kind==='node'&&!kept.has(o.id)).map(o=>o.id)
+  return kept.size&&others.length?others:undefined
+}
+
 // All of them but one, however the exception is said. The clauses above read the forms that the reading ties to the
 // name; "just not Kiln", "leave Kiln alone", "with the exception of Kiln", "I still need Kiln" hang loose from it, and of
 // sixteen such messages eight deleted Kiln with the others (27 December). One principle for them: where something is
 // asked of all the nodes, a node named apart beside a sign of exception stays out of that, and of nothing else: "all of
 // them green except Kiln, and delete Kiln". The words beside a name are those between it and the next sign of the text
-// or word of joining, across a list of names. The signs: a negation, a marker of exception, and where all are to be
-// removed also a verb of keeping, staying, needing or leaving.
+// or word of joining, across a list of names. The signs: a negation, a marker of exception, a verb of keeping, staying
+// or leaving, and where all are to be removed also one of needing.
 //   No exception: "not only Kiln", "not even Kiln", which take it in; "we do not need Kiln", which denies the need; "Kiln goes too".
 // Returns the mentions, each with removes: whether what was asked of all is that they go.
 export function spared(context,scene){
   const {parts}=context.completeReading?requestScope(context.completeReading):context
   const every=parts.map((p,i)=>!p.literal&&!p.symbol&&book.universal.includes(p.key)?i:-1).filter(i=>i>=0)
   if(!every.length)return []
-  const names=objectMentions(parts,scene),inName=new Set(names.flatMap(m=>m.span))
-  const any=(words,...lists)=>words.some(p=>p.key.split(' ').some(k=>lists.some(list=>formAmong(k,book[list]))))
-  const loose=p=>!p.literal&&!p.symbol&&!inName.has(p)
-  const joins=p=>p.symbol?p.key===',':!inName.has(p)&&(book.listJoin.includes(p.key)||book.determiner.includes(p.key))
+  const {names,inName,loose,joins}=named(parts,scene)
   // From one end of the name outwards: over a list of names, then the words as far as the next sign or joining word.
   const beside=(i,step,list=true)=>{
     let k=i+step
@@ -167,8 +189,9 @@ export function spared(context,scene){
     // "But" may only join two sentences; it leaves out what stands right after it.
     if(!after&&book.exceptWord.some(term=>term==='but'?text.endsWith(' but '):text.includes(' '+term+' ')))return true
     const near=after?words:words.slice(-3)
-    // "The left side", "in use": these two are signs only as verbs.
-    return removes&&(any(near,'keepWord','stayWord')||any(near.filter(p=>p.roles.includes('verb')),'leaveWord','wantVerb'))
+    // "The left side", "in use": these two are signs only as verbs, and "all the arrows leaving Kiln" is a direction.
+    const verbs=near.filter(p=>p.roles.includes('verb'))
+    return any(near,'keepWord','stayWord')||verbs.some(p=>book.leaveWord.includes(p.key))||removes&&any(verbs,'wantVerb')
   }
   return names.map(m=>{
     if(every.some(i=>m.span.includes(parts[i])))return
