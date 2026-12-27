@@ -1,4 +1,4 @@
-# Status · 27 December 2026, 08:35
+# Status · 27 December 2026, 10:04
 
 Rewritten each time; earlier states are in git. Next steps, the owner's decisions and questions for the review: [PLAN.md](PLAN.md). The other session's answer: [review.md](review.md).
 
@@ -9,7 +9,7 @@ Rewritten each time; earlier states are in git. Next steps, the owner's decision
 | wireVSS | `596a89a0a114…`, also `models/review/candidate.zip` | five layers of attention; the mean of three passes from `v38`, step 0.0002, seed 731 (`gpu-3f83c29e8ab1`) |
 | toolVSS | `bab9d03d9ab6…`, `models/toolVSS/weights/starts162.zip` | two layers of attention in place of the sum; third pass, step 0.0003 (`gpu-ee40efa41013`) |
 | toolLLM | `runs/compare/gemma-v40.gguf`, 292 MB, on the page in seven parts | FunctionGemma 270M; one pass over the same rows from its second fit (`gpu-1599ca2084cc`) |
-| wireVSA | not on the page | small trials only: 68.7 of the unseen requests, against 74.5 for wireVSS on the same rows ([vsa-calls](tools/simulation/vsa-calls/README.md)) |
+| wireVSA | not on the page | being fitted on all 845,157 rows since 10:02, three passes, begun from what the published wireVSS learned of reading the wires. Small trials, one fit each: 70.3% of the unseen requests, against 74.4% for wireVSS on the same rows ([vsa-calls](tools/simulation/vsa-calls/README.md)) |
 
 The same for all: 905,390 packed rows, 845,157 trained and the rest kept out; the list of words of the same day (7,232); wires written as TYPE + KEY ⊙ value and read in the order of their references; no table of words; 74 tools, version 20 of execution, tools of `d9d010c`, splitter `cutter-r3.json`.
 
