@@ -10,6 +10,10 @@ const webmeetCatalog={
       "weights": "twice-wireVSS-061e149f3e23"
     },
     {
+      "name": "wireVSA",
+      "weights": null
+    },
+    {
       "name": "apiLLM",
       "weights": null
     }

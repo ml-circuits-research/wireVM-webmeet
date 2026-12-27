@@ -236,6 +236,14 @@ class Wired(nn.Module):
         self.steps, self.alone, self.exact, self.parts = 'steps' in tags, 'first' in tags, 'exact' in tags, None
         if self.steps: self.before, self.key, self.ask = nn.Linear(self.D, 192), nn.Linear(self.D, 192), nn.Sequential(nn.Linear(FROM+384, 384), nn.GELU(), nn.Linear(384, 192))
         elif self.heads: self.ask, self.under = nn.Linear(FROM, self.heads*192), nn.Linear(FROM, self.heads*self.D)
+        # _named: from the clean value of a key, HOLE2, the wire that it names is looked up, and what stands in it is told to the question of every later
+        # key. HOLE2 alone is a number; wireVSS is told the wire itself (previous, earlier).
+        self.named = nn.ModuleList(nn.Linear(192, 192, bias=False) for _ in range(self.heads-1)) if 'named' in tags else None
+        for m in self.named or (): nn.init.zeros_(m.weight)
+    def told_of(self, cells, y):
+        wires = cells[torch.arange(len(y), device=y.device)[:, None], y[:, 3:].clamp_min(0)]*(y[:, 3:] >= 0).unsqueeze(-1); out = torch.zeros_like(wires)
+        for away, m in enumerate(self.named, 1): out[:, away:] = out[:, away:]+m(wires[:, :-away]).to(out.dtype)
+        return out
     def codes(self, enc, ids, S, a, graph):
         code = kept.values(a)
         if self.heads: self.held, self.rows = (code, slice(None)) if self.exact else (kept.unbound(enc, ids), a)
@@ -245,7 +253,9 @@ class Wired(nn.Module):
         if self.steps:
             keys = kept.keys[y[:, 2]]; pairs = keys*code[torch.arange(len(y), device=y.device)[:, None], y[:, 3:].clamp_min(0)]*(y[:, 3:] >= 0).unsqueeze(-1)
             written = nn.functional.normalize((kept.type*kept.tools[y[:, 2]])[:, None]+pairs.cumsum(1)-pairs, dim=-1)*self.D**.5
-            asked = self.ask(torch.cat((state[:, None].expand(-1, keys.shape[1], -1), self.before(written), self.key(keys)), -1))
+            code_of = self.key(keys)
+            if self.named: code_of = code_of+self.told_of(cells, y)
+            asked = self.ask(torch.cat((state[:, None].expand(-1, keys.shape[1], -1), self.before(written), code_of), -1))
             self.asks = (torch.bmm(asked, cells.transpose(1, 2))/192**.5).masked_fill(~self.ok, -1e4); which = self.asks.softmax(-1)
             value = torch.bmm(which, self.held[self.rows])
             if self.alone:
