@@ -43,15 +43,17 @@ def bundle(pairs, sizes, dim, device='cuda'):
 
 class Shared(nn.Module):
     """One vector for a key of a kind of wire, and beside it what its first, second or third place learns of its own, from nothing. The archive holds their sum."""
-    def __init__(self, own, roles):
+    def __init__(self, own, roles, held=False):
         super().__init__(); one = keys(); place = {k: i+1 for i, k in enumerate(sorted({one[r] for r in roles if r in one}))}; kinds = [0]+[place.get(one.get(r), 0) for r in roles]
         of = torch.tensor([2*k+d if k else 0 for k in kinds for d in (0, 1)]); self.own, self.key = own, nn.Embedding(2*len(place)+2, own.embedding_dim); self.register_buffer('of', of, persistent=False)
         with torch.no_grad():
-            # Begun from what the first place knew, so that a fit may go on from an earlier archive.
+            # Begun from what the first place knew, so that a fit may go on from an earlier archive. An archive that has this form already (held) keeps
+            # what each place learned of its own.
             self.key.weight.zero_()
             for i in reversed(range(len(of))):
                 if of[i]: self.key.weight[of[i]] = own.weight[i]
-            own.weight[of > 0] = 0
+            if held: own.weight[of > 0] -= self.key.weight[of[of > 0]]
+            else: own.weight[of > 0] = 0
     @property
     def weight(self): return self.own.weight+self.key.weight[self.of]*(self.of > 0)[:, None]
     def forward(self, i): return self.own(i)+self.key(self.of[i])*(self.of[i] > 0).unsqueeze(-1)

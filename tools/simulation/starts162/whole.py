@@ -233,7 +233,7 @@ if os.environ.get('START'):
         missed = model.load_state_dict(weights, strict=False); assert not missed.unexpected_keys and all(k.startswith(own) for k in missed.missing_keys), missed
         print(dict(form=':'.join(form), numbers=sum(p.numel() for p in model.parameters()), new=sum(p.numel() for k, p in model.named_parameters() if k.startswith(own))), flush=True)
     else: model.load_state_dict(widen(seated(head, weights)), strict=True)
-if wires: model.messages = algebra.Shared(model.messages, info['roles'])
+if wires: model.messages = algebra.Shared(model.messages, info['roles'], held=bool(os.environ.get('START') and head.get('wires')))
 if reach: algebra.links_apart(model, info['roles'], sys.modules[next(c for c in type(model).__mro__ if 'conditioned_roles' in c.__dict__).__module__])
 if order: algebra.read_by_links(model)
 model = model.cuda()
