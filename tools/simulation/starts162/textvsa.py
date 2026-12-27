@@ -38,7 +38,7 @@ def prepare(pack):
     assert len(ids) == len(lens); start = np.cumsum(lens)-lens; gone = np.zeros(int(lens.sum()), bool); texts, cell, text, many, place, lost, bad = {}, [], [], [], [], 0, []
     for j, i in enumerate(ids):
         r = rows.get(i)
-        if r is None or 'error' in r or r['cells'] > lens[j]: bad.append(i); continue
+        if r is None or 'error' in r or not r['words'] or r['cells'] > lens[j]: bad.append(i); continue
         words = [w[0] for w in r['words']]
         for c, kind, said, _ in r['wires']:
             if kind != 'vm.value': gone[start[j]+c] = True; continue

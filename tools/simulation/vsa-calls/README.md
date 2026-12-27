@@ -212,6 +212,9 @@ show: one VSA vector 81.3, the choice of wireVSS 80.8. With the syntax in, the o
 The second fits, another order of the rows and other first numbers: textVSA 80.9 after 81.3, wireVSS 73.8 after 74.4. The gain, 7 points, is ten times the spread. textVSA goes to
 the big trainer (starts162/textvsa.py) and to the page (models/textVSA).
 
+The big trainer on the same small data, four passes: 82.1 of the unseen requests (64.8, 72.0, 78.8 after the first three), so it learns as the trial did. On 168 taught rows the page gives the
+scores of the trainer within 6e-6 at 365 of 366 decisions; at the last one the tool itself answers otherwise than when the row was packed, and wireVSS differs there too.
+
 The table alone is as good as the whole model, so nothing has to run beside the policy: 30,522 words of 192 numbers, once the matrix that reads them is known, some 6 MB. The owner's
 form, 13:07: the embeddings of the words go straight in, by a matrix of their own (`_direct`), no wire of syntax is read, and what comes out is one VSA vector for the call:
 `blocks_sorted_once_holes_kinds_learned_plain_words_table_direct wire`. The same input with the choice of wireVSS, `blocks_sorted_once_words_table_direct pick`, tells the way in from the way out.
