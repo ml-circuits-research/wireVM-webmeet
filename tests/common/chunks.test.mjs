@@ -38,3 +38,11 @@ test('two arguments of one verb stay in its segment, and the names of a list may
   assert.equal(segments('Give/c Oak/a a/b star/b',clause('c','imperative','Give',ref('complement','a'),ref('complement','b')),nominal('a','Oak'),nominal('b','star','a')),1)
   assert.equal(segments('Give/c Oak/a and/k Elm/b',clause('c','imperative','Give',ref('complement','k')),wire('k','syntax.coordination',str('conjunction','and'),ref('conjunct','a'),ref('conjunct','b')),nominal('a','Oak'),nominal('b','Elm')),2)
 })
+
+test('chunksOf is the function of soplang-nlu, letter for letter, where that repository stands beside this one',async t=>{
+  const {existsSync,readFileSync}=await import('node:fs')
+  const theirs=new URL('../../../soplang-nlu/lib/chunks.mjs',import.meta.url),own=new URL('../../wireVMTools/common/chunks.mjs',import.meta.url)
+  if(!existsSync(theirs))return t.skip('soplang-nlu is not here')
+  const body=u=>readFileSync(u,'utf8').match(/^export function chunksOf.*?^}\n/ms)[0]
+  assert.equal(body(own),body(theirs))
+})

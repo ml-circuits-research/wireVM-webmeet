@@ -58,6 +58,9 @@ export function chunksOf(rows,requests,{near=false}={}){
       if(c.kind==='verb'&&slots(w,'form')[0]!=='fragment')c.form=slots(w,'form')[0]
     }else if(is(w,'clause')){const verb=anchor(c.wire);if(verb)c.verb=verb}
   }
+  // A reading may hang two groups from each other; one of them then stands alone, so that every walk upwards ends.
+  const named=new Map(chunks.map(c=>[c.id,c]))
+  for(const c of chunks)for(let g=named.get(c.verb),n=chunks.length;g&&n--;g=named.get(g.verb))if(g===c)delete c.verb
   return chunks
 }
 
@@ -73,8 +76,6 @@ export function groupsOf(rows){
     const value=c.parts.map(i=>rows.sourceOrder[i].value).join(' ')
     Object.assign(c,{value,key:value.trim().normalize('NFKC').toLowerCase(),verb:byId.get(c.verb),under:[]})
   }
-  // A reading may hang two groups from each other; one of them then stands alone, so that every walk upwards ends.
-  for(const c of groups)for(let g=c.verb,n=groups.length;g&&n--;g=g.verb)if(g===c)c.verb=undefined
   for(const [i,c] of groups.entries()){
     c.verb?.under.push(c)
     if(c.kind!=='marker')continue
