@@ -1,4 +1,4 @@
-# Status · 27 December 2026, 01:02
+# Status · 27 December 2026, 02:12
 
 Rewritten each time; earlier states are in git. Next steps, the owner's decisions and questions for the review: [PLAN.md](PLAN.md). The other session's answer: [review.md](review.md).
 
@@ -6,12 +6,31 @@ Rewritten each time; earlier states are in git. Next steps, the owner's decision
 
 **`v40` is being fitted.** The owner left the choices, the fits and the publication of the night to this session (26 December, 23:34). Every model learns the same 905,390 packed rows, 845,157 of them trained and the rest kept out; the list of words is that of the same day (7,232).
 
-| Model | What changes | State at 01:02 |
+| Model | What changes | State at 02:12 |
 | --- | --- | --- |
-| toolVSS | two layers of attention in place of the sum; wires in the owner's form; read in the order of their references | second pass of three (`gpu-ee40efa41013`, step 0.0003, begun around `v38`) |
-| wireVSS | five layers as before; the same form and order of the wires; no table of words | queued (`gpu-3f83c29e8ab1`, step 0.0002, from `v38`, three passes) |
+| toolVSS | two layers of attention in place of the sum; wires in the owner's form; read in the order of their references | **done**, three passes (`gpu-ee40efa41013`, step 0.0003); pass 3 is taken, the mean of the passes is weaker on seven sets of ten |
+| wireVSS | five layers as before; the same form and order of the wires; no table of words | first pass of three ends about 02:20 (`gpu-3f83c29e8ab1`, step 0.0002, from `v38`) |
 | toolLLM | goes on from its second fit, one pass, version 20 of the tools | after wireVSS, some four hours |
 
+The new toolVSS beside the two models of the page, tools of today, in percent unless said otherwise:
+
+| | cases | wireVSS `v38` | toolVSS `v38` | **toolVSS `v40`** |
+| --- | ---: | ---: | ---: | ---: |
+| whole drawings right | 1,049 | 69.9 | 57.5 | **67.1** |
+| a node lost | 1,049 | 0.5 | 0.5 | **0.6** |
+| changes to a drawing right | 300 | 93.0 | 88.0 | **93.3** |
+| rare operations right | 325 | 68.9 | 54.8 | **79.4** |
+| ends of arrows not said by name | 272 | 62.9 | 52.2 | **61.8** |
+| requests no tool can serve: said so | 40 | 45.0 | 60.0 | **77.5** |
+| negations exact | 89 | 74.2 | 67.4 | **76.4** |
+| a node that was to be left alone is changed | 89 | 5.6 | 15.7 | **10.1** |
+| written messages kept out of the fits, right | 1,918 | 86.3 | 82.2 | **86.5** |
+| questions of fact right | 202 | 88.6 | 89.6 | **91.6** |
+| round 17, kept out, right | 457 | 56.5 | 49.0 | **60.6** |
+| time per message without the syntax, one core | | 149 ms | 37 ms | **67 ms** |
+
+- **Found by the ten stories, repaired on `main`, not on the page.** (1) "Rosie now rides the number 9 with Mr Bryce" deleted four nodes: "rides" passed for a form of "rid". (2) With the interview on, the policy was shown every question answered before; it closed one again without end and did not draw the sentence. It is shown the open question only. With a question open, the ten stories now give 152 nodes (wireVSS `v38`, 145 before) and 149 (toolVSS `v40`), and 16 and 20 questions in 110 messages.
+- No model loses or renames a node in the ten stories. toolVSS `v40` still fails on "add a couple of nodes" (reads out the board) and "I need a dozen nodes" (only acknowledges).
 - **The form of a wire** is TYPE + KEY ⊙ value for each key, one code for a repeated key and KEY ⊙ NUMBER of its appearances. The pair ADDRESS ⊙ session is out: it said nothing and took 43% of the vector of a wire with one link, 82% with four or more. On the small set (65,172 rows, 3,000 requests kept out) form and order together give 73.3 against 70.7 with two layers and 74.4 against 71.3 with five, one fit each ([the trials](tools/simulation/vsa-calls/README.md)).
 - **Page and trainer score alike:** `exact.sh`, 177 taught steps of the first pass of toolVSS, the largest difference of a score 1.4e-5.
 - **wireVSA is not fitted on all the rows.** A call as one vector gives 55 to 60 against 71 for pointing at wires; said in pieces, each cleaned in its own list, 68.
