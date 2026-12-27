@@ -184,7 +184,7 @@ const result = await model.run(runtime, state, reading)</code></pre>
         <tr><td>Table of words beside the VSA vector</td><td>removed</td><td>A table with one row for each word brought nothing, not even when it began from the meanings of a language model.</td></tr>
       </table>
       <p>A part that stays the same through a training ends the training with an error (<a data-source="tools/simulation/starts162/whole.py">whole.py</a>), so nothing can be held fixed and forgotten.</p>
-      <p>The first idea of the project goes further: the model predicts the VSA vector of the whole call, not clean, and the vector is cleaned by likeness under the schema of the tool. It was tried on 26 December 2026 with small trainings. One vector for the whole call gives 55% to 60% of the messages right, against 71% for pointing at wires. Predicted piece by piece, each piece cleaned in its own list, it gives 68%. The models of this page point at wires; the trials are in <a data-source="tools/simulation/vsa-calls/">vsa-calls</a>.</p>
+      <p>The first idea of the project goes further: the model predicts the VSA vector of the whole call, not clean, and the vector is cleaned by likeness under the schema of the tool. It is being tried with small trainings since 27 December 2026. The best form so far cleans the kind of the tool first, then asks for each key of its schema in turn; it gets 69% of the unseen requests right, against 74% for pointing at wires on the same examples. The models of this page point at wires; the trials are in <a data-source="tools/simulation/vsa-calls/">vsa-calls</a>.</p>
     </section>
     <section id="data">
       <div class="eyebrow">05 / Layout</div>

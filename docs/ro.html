@@ -184,7 +184,7 @@ const result = await model.run(runtime, state, reading)</code></pre>
         <tr><td>Tabelul de cuvinte de lângă vectorul VSA</td><td>scos</td><td>Un tabel cu un rând pentru fiecare cuvânt nu a adus nimic, nici când a pornit de la înțelesurile unui model de limbaj.</td></tr>
       </table>
       <p>O parte care rămâne neschimbată după o antrenare oprește antrenarea cu eroare (<a data-source="tools/simulation/starts162/whole.py">whole.py</a>), ca nimic să nu poată fi ținut fix și uitat.</p>
-      <p>Prima idee a proiectului merge mai departe: modelul prezice vectorul VSA al întregului apel, necurățat, iar vectorul se curăță prin asemănare, sub schema uneltei. A fost încercată pe 26 decembrie 2026, în antrenări mici. Un singur vector pentru tot apelul dă între 55% și 60% din mesaje corecte, față de 71% când modelul arată spre fire. Prezis pe bucăți, fiecare curățată în lista ei, dă 68%. Modelele de pe pagină arată spre fire; probele sunt în <a data-source="tools/simulation/vsa-calls/">vsa-calls</a>.</p>
+      <p>Prima idee a proiectului merge mai departe: modelul prezice vectorul VSA al întregului apel, necurățat, iar vectorul se curăță prin asemănare, sub schema uneltei. Se încearcă din 27 decembrie 2026, în antrenări mici. Forma cea mai bună de până acum curăță întâi tipul uneltei, apoi întreabă pe rând de fiecare cheie din schema ei; are 69% din cererile nevăzute corecte, față de 74% când modelul arată spre fire, pe aceleași exemple. Modelele de pe pagină arată spre fire; probele sunt în <a data-source="tools/simulation/vsa-calls/">vsa-calls</a>.</p>
     </section>
     <section id="data">
       <div class="eyebrow">05 / Organizare</div>
