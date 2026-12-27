@@ -26,7 +26,8 @@ WAY     pick    a tool out of 74 or STOP, and a pointer to a wire for each argum
                 holes.py, where the form agreed with the owner on 27 December stands with an example. With _unbind a value of the message is not written
                 anew: attention says which wire holds it, UNBIND takes it out of the vector of that wire, BIND puts it under a key of the call. With _steps the tool is cleaned first and put back, then each key of its
                 schema is asked for with the exact vector of the call as written so far, over the wires that the schema allows. With _first the fit cleans as use does: the tool from TYPE*tool alone, each value from what was
-                unbound for its key, and only then is all of it added; `holes.py check` prints and decodes it
+                unbound for its key, and only then is all of it added. With _exact what UNBIND gives is cleaned before it is
+                bound again: the value itself, as every wire of the message is there to be read; `holes.py check` prints and decodes it
 PASSES 0 is a trial of thirty steps. No arm has a table of words beside the vector.
         sharp   as linked, and the fit also asks that the clean-up chooses rightly. The code of the wire wanted and that of the nearest
                 other one allowed there are 0.73 to 0.89 alike (rivals.py), so a vector near to the right one still falls on another wire
@@ -229,12 +230,13 @@ class Wired(nn.Module):
     """The call as one vector in the form of its own wire. Codes are fixed; the only learned part is the matrix that writes the vector."""
     def __init__(self):
         super().__init__(); self.D = menu['dim']; self.write = nn.Linear(FROM, self.D); self.sure = nn.Parameter(torch.tensor(3.)); self.heads = max(map(len, menu['slots'])) if 'unbind' in tags else 0
-        self.steps, self.alone, self.parts = 'steps' in tags, 'first' in tags, None
+        self.steps, self.alone, self.exact, self.parts = 'steps' in tags, 'first' in tags, 'exact' in tags, None
         if self.steps: self.before, self.key, self.ask = nn.Linear(self.D, 192), nn.Linear(self.D, 192), nn.Sequential(nn.Linear(FROM+384, 384), nn.GELU(), nn.Linear(384, 192))
         elif self.heads: self.ask, self.under = nn.Linear(FROM, self.heads*192), nn.Linear(FROM, self.heads*self.D)
     def codes(self, enc, ids, S, a, graph):
-        if self.heads: self.held, self.rows = kept.unbound(enc, ids), a
-        return kept.values(a)
+        code = kept.values(a)
+        if self.heads: self.held, self.rows = (code, slice(None)) if self.exact else (kept.unbound(enc, ids), a)
+        return code
     def said(self, state, cells, code, y, S):
         if not self.heads: return self.write(state)
         if self.steps:
@@ -403,7 +405,7 @@ def check_wires(show='starts162-z'):
     for i, js in ((i, np.sort(np.array(js))) for i, js in by_pack(check+unseen).items()):
         for n in range(0, len(js), 12):
             a, (enc, inp, types, _, y) = batch(i, js[n:n+12]); value = model.calls.codes(enc, inp[0], S, inp[0].new_tensor(a), inp[1]); model.current_slots = model.current_slots; o, v = model.calls.clean(model.calls.target(y, value, a), value, a, y[:, 2]); ok = allowed(types, torch.as_tensor(a, device='cuda'), y, y[:, 2], v.shape[2])
-            if model.calls.heads:
+            if model.calls.heads and not model.calls.exact:
                 # UNBIND alone: the value taken out of each wire, against the values of all the wires of its message.
                 held, own = model.calls.held, torch.cat((kept.known.expand(len(kept.now), -1), kept.now), 1); own = torch.where(torch.cat((torch.ones_like(own[:, :S], dtype=torch.bool), inp[0] > 0), 1), own, 0)
                 near = torch.bmm(held, kept.table[own].float().transpose(1, 2)).masked_fill((own == 0)[:, None], -torch.inf).argmax(-1); R['UNBIND gives back the value of a wire'].append((own.gather(1, near) == own)[:, S:][own[:, S:] > 0])

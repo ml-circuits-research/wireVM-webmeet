@@ -130,6 +130,11 @@ tool 68.8, the call that leaves the least of the vector unexplained 68.4, the ca
 and 62.6. The right call is among the eight in 89.6% of the calls and first in 84.1%. How much of the vector a call explains does tell doubt: 0.79 at the
 median, 0.50 where the call is wrong.
 
+`_first`: in the fit the tool was cleaned from the whole vector, its arguments already in it, and in use from the first part alone. Cleaned alone in both it is
+**65.2**, not better (tool 90.9, trained 78.1): the correction is right in principle and the cause was not there. What remains dirty is the value itself: unbound
+from a wire of many pairs it is 0.20 to 0.34 alike to the right one, also where it is chosen right, and in 7 wires of 100 another value of the message is
+nearer. `_exact` cleans it before it is bound again; being fitted.
+
 ## The table of words, tried and taken out
 
 A table of 16,384 rows stood beside the VSA vector of a wire, looked up by a hash. Four passes over the same 65,172 rows, all from `v38`,
