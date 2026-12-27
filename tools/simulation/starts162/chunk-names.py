@@ -3,7 +3,11 @@ A written request has holes for its names, "where does {B} lead?", so the names 
 often takes one for something else ("returns desk", "Good Laundry"), and that says nothing about the sentence. OUT has a line for
 each line of LIST whose request is found, {"i", "text", "plain", "names"}: names are [start, end] in the text, and in `plain`
 every name is one word that no reader mistakes: a city, or after an article a thing. What a reader says of that word holds for
-the name whole."""
+the name whole. `starts` and `plain_starts` say where each request of the message begins, as its writer divided it, in the text and
+in `plain`; they are left out where two writers divided the same words in two ways.
+
+chunk-names.py wordings LIST.jsonl NAMES.jsonl FOLDER: FOLDER/plain/messages.jsonl, every different wording with plain names once,
+and FOLDER/not-named.json, the numbers of the lines of LIST that hold no name of ours and are read as they are."""
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 import json, re, sys
@@ -15,7 +19,7 @@ def templates(folder):
     for p in sorted(Path(folder).glob('*.jsonl')):
         for r in map(json.loads, open(p)):
             if 'turns' in r and isinstance(r['turns'], list):
-                out[r['id']] = [''.join(s['text'] for s in t) if isinstance(t, list) else t for t in r['turns']]
+                out[r['id']] = [[s['text'] for s in t] if isinstance(t, list) else [t] for t in r['turns']]
     return out
 def spans(template, text):
     """The holes of the template in the text; a letter that comes twice stands for the same words. None where the text is another."""
@@ -34,29 +38,61 @@ def spans(template, text):
     pattern += re.sub(r'(\\?\s)+', r'\\s+', re.escape(template[at:]))
     m = re.fullmatch(pattern, text, re.I | re.S)
     return [[*m.span(n+1)] for n in range(m.re.groups)] if m else None
+def moved(at, names, other):
+    """A place outside the names of one text, in the same text with other names."""
+    shift = 0
+    for (a, b), (c, d) in zip(names, other):
+        if at < b: break
+        shift = d-b
+    return at+shift
+def begins(pieces, text, names):
+    """Where each piece of the written request begins in the text; its holes stand where the names do."""
+    holes, out, at = [[*m.span()] for m in HOLE.finditer(''.join(pieces))], [], 0
+    for piece in pieces:
+        if piece.strip(): out.append(moved(at+len(piece)-len(piece.lstrip()), holes, names))
+        at += len(piece)
+    return out if out == sorted(set(out)) and out[-1] < len(text) else None
 def plain(text, names):
-    out, at, use = '', 0, {}
+    out, at, use, places = '', 0, {}, []
     for a, b in names:
         k = text[a:b].lower(); n = use.setdefault(k, len(use)); before = re.search(r"(\w+)\W*$", text[:a])
         thing = bool(before) and before[1].lower() in ('a', 'an', 'the', 'this', 'that', 'my', 'our', 'your', 'their', 'his', 'her', 'its', 'another', 'every', 'each', 'no', 'new')
-        out += text[at:a]+(THING if thing else CITY)[n % 16]; at = b
-    return out+text[at:]
+        out += text[at:a]; new = (THING if thing else CITY)[n % 16]; places.append([len(out), len(out)+len(new)]); out += new; at = b
+    return out+text[at:], places
 def pack(p):
     return [(r['id'], r['say']) for r in map(json.loads, open(p)) if r['id'].startswith('starts162-')]
+def wordings(messages, named, folder):
+    """A wording of six words of its own that the fits keep out is kept out with any names; a shorter one is what anybody says."""
+    M = [json.loads(l) for l in open(messages)]; N = {r['i']: r for r in map(json.loads, open(named)) if r['names']}; P = {}
+    words = lambda s: re.findall(r'\w+', s.lower()); given = {w.lower() for w in CITY+THING}
+    for i in sorted(N):
+        x = P.setdefault(N[i]['plain'], dict(copies=0, of=[])); x['copies'] += M[i]['copies']; x['of'].append(i)
+    own = lambda t: sum(w not in given and not w.isdigit() for w in words(t))
+    kept = {' '.join(words(p)) for p, x in P.items() if own(p) >= 6 and any(M[i]['held'] for i in x['of'])}
+    with open(folder/'plain/messages.jsonl', 'w') as f:
+        for p, x in P.items(): f.write(json.dumps(dict(text=p, held=all(M[i]['held'] for i in x['of']) or ' '.join(words(p)) in kept, **x), ensure_ascii=False)+'\n')
+    json.dump([i for i in range(len(M)) if i not in N], open(folder/'not-named.json', 'w')); print(json.dumps(dict(wordings=len(P), named=len(N))))
 if __name__ == '__main__':
-    asked = templates(sys.argv[2]); found = {}; count = dict(rows=0, no_template=0, other_text=0)
+    if sys.argv[1] == 'wordings': wordings(sys.argv[2], sys.argv[3], Path(sys.argv[4])); sys.exit()
+    asked = templates(sys.argv[2]); found = {}; tried = set(); divided = set(); count = dict(rows=0, no_template=0, other_text=0)
     with ProcessPoolExecutor(8) as e: rows = [r for x in e.map(pack, sorted(Path(sys.argv[1]).glob('*/pack-*/words.jsonl'))) for r in x]
     wanted = {json.loads(l)['text'] for l in open(sys.argv[3])}
     for id, say in rows:
-        if say in found or say not in wanted: continue
+        if say not in wanted: continue
         count['rows'] += 1; m = re.match(r'starts162-(.+?)n?-\d+-t(\d+)', id); t = asked.get(m[1]) if m else None
         if not t or int(m[2]) >= len(t): count['no_template'] += 1; continue
-        s = spans(t[int(m[2])], say)
+        key = (say, m[1], m[2])
+        if key in tried: continue
+        tried.add(key); s = spans(''.join(t[int(m[2])]), say)
         if s is None: count['other_text'] += 1; continue
-        found[say] = s
+        cut = begins(t[int(m[2])], say, s)
+        if say not in found: found[say] = [s, cut]
+        elif found[say][1] != cut: found[say][1] = None; divided.add(say)
     n = 0
     with open(sys.argv[4], 'w') as f:
         for i, l in enumerate(open(sys.argv[3])):
             t = json.loads(l)['text']
-            if t in found: f.write(json.dumps(dict(i=i, text=t, plain=plain(t, found[t]), names=found[t]), ensure_ascii=False)+'\n'); n += 1
-    print(json.dumps({**count, 'found': n, 'templates': len(asked)}))
+            if t not in found: continue
+            names, cut = found[t]; p, places = plain(t, names); n += 1
+            f.write(json.dumps(dict(i=i, text=t, plain=p, names=names, **(dict(starts=cut, plain_starts=[moved(k, names, places) for k in cut]) if cut else {})), ensure_ascii=False)+'\n')
+    print(json.dumps({**count, 'found': n, 'divided_in_two_ways': len(divided), 'templates': len(asked)}))
