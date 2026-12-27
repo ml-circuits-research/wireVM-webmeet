@@ -154,7 +154,24 @@ With the holes read 70.0 (trained 90.1), without them 73.4 (91.4).
 **A defect in all the arms with `_unbind` until 27 December, 09:24, found by going through every difference from wireVSS:** attention compares its question with
 the wires as `keys` projects them, and `keys` was on the list of parts that an arm of this kind does not use, from the time when the call was written without
 looking at the wires. So it was read and never fitted; it stayed as it was born. Every figure of `_unbind`, `_steps`, `_first`, `_exact` and `_told` above is with that
-defect. The fit now stops when a part has a gradient and is not fitted. Being fitted again, twice each, with wireVSS a second time as well.
+defect. The fit now stops when a part has a gradient and is not fitted. Fitted again, one fit each, it was not what kept
+wireVSA behind: the figures stayed where they were, within what one fit differs from another.
+
+| the very wire, 27 December, 09:32 to 09:49 | unseen requests whole | trained | tool | arguments |
+| --- | ---: | ---: | ---: | ---: |
+| wireVSS | 74.4 | 93.0 | 94.2 | 87.6 |
+| `_told`, holes read | 68.5 (69.1 with the defect) | 86.5 (88.9) | 93.4 | 84.6 |
+| `_told_plain`, wires read as wireVSS does | 71.4 (72.8) | 89.8 (89.8) | 93.9 | 86.0 |
+| `_told_named`, holes read, the named wire told | 70.3 | 90.1 | 93.5 | 85.4 |
+
+`_named`: once a key is clean, HOLE2 for example, the question of the next key was told HOLE2 and no more, a number. wireVSS is told what stands in the wire that
+it chose. So the wire that the clean hole names is looked up, and what stands in it goes to the question of every later key. Nothing that is not clean goes back.
+It gives 3.6 points on trained rows; the 1.8 on unseen ones may be chance. The second fits that were promised, and wireVSS a second time, wait until the fit
+on all the rows is done.
+
+**The full fit** has this form: holes read, `_named`. `tools/simulation/starts162/calls.py` holds the way out and the holes for `whole.py`, `models/wireVSA/calls.mjs`
+and `models/common/holes.mjs` for the page; `exact.sh` finds the same scores in both, tools and arguments, to 0.0003. Two differences from the trials: a wire known to every
+message says its own code as every other wire does, and the fit begins from what the published wireVSS learned of reading the wires.
 
 ## The table of words, tried and taken out
 
