@@ -1,4 +1,4 @@
-# Status · 27 December 2026, 10:04
+# Status · 27 December 2026, 11:20
 
 Rewritten each time; earlier states are in git. Next steps, the owner's decisions and questions for the review: [PLAN.md](PLAN.md). The other session's answer: [review.md](review.md).
 
@@ -9,7 +9,7 @@ Rewritten each time; earlier states are in git. Next steps, the owner's decision
 | wireVSS | `596a89a0a114…`, also `models/review/candidate.zip` | five layers of attention; the mean of three passes from `v38`, step 0.0002, seed 731 (`gpu-3f83c29e8ab1`) |
 | toolVSS | `bab9d03d9ab6…`, `models/toolVSS/weights/starts162.zip` | two layers of attention in place of the sum; third pass, step 0.0003 (`gpu-ee40efa41013`) |
 | toolLLM | `runs/compare/gemma-v40.gguf`, 292 MB, on the page in seven parts | FunctionGemma 270M; one pass over the same rows from its second fit (`gpu-1599ca2084cc`) |
-| wireVSA | not on the page | being fitted on all 845,157 rows since 10:02, three passes, begun from what the published wireVSS learned of reading the wires. Small trials, one fit each: 70.3% of the unseen requests, against 74.4% for wireVSS on the same rows ([vsa-calls](tools/simulation/vsa-calls/README.md)) |
+| wireVSA | not on the page | being fitted on all 845,157 rows since 10:02, three passes, end near 12:15, begun from what the published wireVSS learned of reading the wires. After the first pass 74.0% of 3,000 unseen requests whole; at that point wireVSS had 75.9 and toolVSS 70.4. A trial page of 6.2.180 with it passes every browser check. Small trials, one fit each: 70.3% of the unseen requests, against 74.4% for wireVSS on the same rows ([vsa-calls](tools/simulation/vsa-calls/README.md)) |
 
 The same for all: 905,390 packed rows, 845,157 trained and the rest kept out; the list of words of the same day (7,232); wires written as TYPE + KEY ⊙ value and read in the order of their references; no table of words; 74 tools, version 20 of execution, tools of `d9d010c`, splitter `cutter-r3.json`.
 
@@ -37,6 +37,26 @@ All played with the tools of the page; toolLLM on 27 December, 07:20 to 07:35.
 - **In headless Chromium**, the ten replay stories with each model: no node lost, no page error; 155 nodes and 162 arrows with wireVSS, 156 and 168 with toolVSS. A reply takes some 0.1 to 0.2 s with toolVSS and 0.3 to 0.5 s with wireVSS, syntax included. No phone was tried.
 - **toolLLM in the page:** the ten stories, 110 messages, no node lost, no page error. A prediction takes 570 ms, against 78 for wireVSS and 29 for toolVSS; a message 1.7 s on average, against 0.23 and 0.09, slowest 3.1 s. 1.4% of its calls name something that is not there and are refused. Edits fell with this fit, 95.3 to 92.3.
 - **Page and trainer score alike:** `exact.sh`, largest difference of a score 1.6e-5. 418 tests pass.
+
+## The tools for 6.2.180, on `main`, not on the page
+
+Tools of `7f7b2ce`; the two published archives, in percent. The rows that are not here did not move.
+
+| | cases | wireVSS | toolVSS |
+| --- | ---: | ---: | ---: |
+| whole drawings right | 1,049 | 72.8 | 67.1 |
+| negations exact | 89 | 84.3 | 77.5 |
+| written messages kept out of the fits, right | 1,918 | 89.8 | 86.5 |
+| of these, a node that should stay is gone | 1,918 | 0.2 | 0.2 |
+| a remark that asks for nothing: drawing untouched | 80 | 67.5 | 58.8 |
+| a request in nearly the same words: done | 80 | 91.2 | 90.0 |
+| a node told by its place ("the last one on the right") | 45 | 91.1 | 91.1 |
+| "delete all but X", 16 ways to say it: X is lost | 16 | 0 | 0 |
+
+- The last four sets are of this morning, written after the review of 08:10, and their failures are read. Before the repairs X was lost in 8 of the 16.
+- "Delete all the boxes including X" deleted only X; "hangs off X" passed for a wish to delete. Both repaired. Of 2,308 taught deletions with "off", "out", "away" or "go" none is lost.
+- "Keep only X" now means that the others go. No published policy was taught to ask for it.
+- **Being rebuilt since 11:01 for the next fit:** every written conversation, with rounds 24 and 25 of this morning (4,109 conversations: remarks in words of a request, nodes told by place, exceptions, "connect them"). The list of words is remade: 7,538.
 
 ## Known wrong on the page
 
