@@ -5,6 +5,7 @@ import {failedLines} from '../../wireVMTools/common/receipts.mjs'
 import {openModel} from '../../models/common/release.mjs'
 import {policy} from '../../tools/simulation/arms.mjs'
 import {request} from '../../wireVMTools/common/inference.mjs'
+import {exchangeProjection} from '../../models/common/exchanges.mjs'
 import {initial,start} from '../../wireVMTools/diagram/scene.mjs'
 import {wire,str} from '../../wireVMTools/common/wires.mjs'
 import {withInitialQuestion} from '../../tools/simulation/connections86/context.mjs'
@@ -67,6 +68,27 @@ test('a call that gave back nothing but itself is not made again and again',asyn
   assert.equal(r.repeatedCall,3)
   assert.equal(r.interrupted,undefined)
   assert.equal(r.session.scene.objects[1].label,'Ferry')
+})
+
+test('the policy is shown the question that is open and none that was answered',async()=>{
+  const shown={...active}
+  exchangeProjection(shown,'input4')
+  shown.host={...shown.host,inputView:{world:'rest',requests:false,replies:false}}
+  const {id,prompt,syntax}=policyConfig.questions.readings.find(v=>v.id===policyConfig.bank[0].id)
+  const open=withInitialQuestion(active,state(),{axis:id,prompt,syntax})
+  const close={type:'tool.profile-close',args:{question:'profile.question.0.0',status:'status.answered'}}
+  const score={type:'tool.profile-infer',args:{axis:'axis.'+policyConfig.bank[0].id,score:'score.4'}}
+  const ask={type:'tool.profile-ask',args:{action:'action.continue'}}
+  const seen=session=>request(shown,session,reading).enc.handles.filter(h=>/^profile\.(question|answer|observation)\./.test(h)).map(h=>h.split('.')[1])
+  assert.deepEqual(seen(open).filter(k=>k!=='question'),[])
+  const {session}=await predict(open,[close,score,ask])
+  const world=[...session.interview].map(w=>w.type)
+  assert.equal(world.filter(k=>k==='profile.question').length,2)
+  assert.deepEqual(seen(session).filter(k=>k==='answer'),[])
+  assert.equal(seen(session).filter(k=>k==='observation').length,1)
+  const ids=request(shown,session,reading).enc.handles.filter(h=>/^profile\.question\.\d+\.\d+$/.test(h))
+  assert.equal(ids.length,1)
+  assert.notEqual(ids[0],'profile.question.0.0')
 })
 
 test('a call that changes something may be made twice',async()=>{

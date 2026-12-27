@@ -35,7 +35,14 @@ export function exchangeProjection(active,condition,readReply){
     const opening=state.transcript?[]:question(now)
     const prior=state.transcript??(opening.length?[{request:[],reply:opening}]:[])
     const before=prior.flatMap(t=>[...view.requests?t.request:[],...view.replies?t.reply:[]])
-    const world=[...tx.state,...current]
+    // Of the interview the policy is shown the question that is open and the scores. The questions answered before, and
+    // which answer a score came from, stay with the tools: nearly every taught message has at most one question before
+    // it. Until 27 December a story of ten messages laid seven before the policy, six of them closed, and it closed one
+    // of those again, some without end, in place of drawing the sentence.
+    const closed=new Set(current.filter(w=>w.type==='profile.answer').map(w=>get(w,'question')))
+    const interview=current.filter(w=>w.type!=='profile.answer'&&!closed.has(w.id))
+      .map(w=>w.type==='profile.observation'?wire(w.id,w.type,...w.slots.filter(([k])=>k!=='answer')):w)
+    const world=[...tx.state,...interview]
     // A hidden wire keeps its place, so a tool result can still point at it, and loses its content.
     const hidden=w=>view.world===false||view.world==='rest'&&w.type.startsWith('draw.')
     const shown=world.map(w=>hidden(w)?wire(w.id,'opaque'):w),some=world.some(hidden)

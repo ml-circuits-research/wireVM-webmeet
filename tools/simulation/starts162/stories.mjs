@@ -3,7 +3,8 @@
 // messages only; nothing here is expected of the policy but counted: the nodes and arrows at the end, the
 // messages with a profile call, the scores of the profile, the questions asked, and what went wrong on the way.
 //   refused    a message whose calls were all refused or that failed
-//   harm       a rename, a deletion or a clearing that no message of these stories asks for
+//   harm       messages after which a node is gone or has another name; no message of these stories asks for that.
+//              Until 27 December every call of a rename or a deletion counted, also one that its tool had refused
 // The fit of 24 December, 23:00, read well on every development set and stopped drawing these stories once a
 // question of the interview was open: they are run before any other measure of a fit.
 import {readFileSync,writeFileSync} from 'node:fs'
@@ -42,12 +43,15 @@ for(const demo of demos){
     if(calls.some(c=>c.startsWith('profile-')))row.profileMessages++
     if(asked.length)row.questions++
     if(new Set(asked).size>1)total.severalQuestions++
-    if(calls.some(c=>['rename','delete','clear','remove'].includes(c)))row.harm++
     if(r.error&&!r.session)row.failed++
     else if(r.error||(r.receipts?.length&&r.receipts.every(t=>t.issue)))row.refused++
     const refusals=(r.receipts??[]).filter(t=>t.resolution?.decision==='refuse').map(t=>t.resolution.rule+': '+t.resolution.reason)
     row.turns.push({say,calls:calls.join(' '),reply:reply.slice(0,300),...(refusals.length?{refusals}:{})})
-    if(r.session&&!r.error)state=r.session
+    if(r.session&&!r.error){
+      const after=new Map(r.session.scene.objects.map(o=>[o.id,o.label]))
+      if(state.scene.objects.some(o=>o.kind==='node'&&after.get(o.id)!==o.label))row.harm++
+      state=r.session
+    }
   }
   const objects=state.scene.objects,view=state.interviewView
   row.nodes=objects.filter(o=>o.kind==='node').length
