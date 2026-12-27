@@ -195,6 +195,11 @@ wireVSS. `text.py` has the form with an example and the arms, `words.mjs` and `w
 packs in all but 9, every text is found among the words, and of 163,590 arguments that are taught one names a wire of syntax. 1.8 of 6.7 million wires are taken out. Arms: `_words`, the whole model
 read for each part; `_words_table`, only its table of words; each with `_modern`; `_words_bare`, position alone.
 
+| one fit each, percent | unseen requests whole | trained | tool | arguments |
+| --- | ---: | ---: | ---: | ---: |
+| wireVSS, reads the syntax | 74.4 | 93.0 | 94.2 | 87.6 |
+| `_words`, the whole of DistilBERT | **78.4** | 93.3 | 95.8 | 89.0 |
+
 **The full fit** had the form before this: holes read, `_named`. `tools/simulation/starts162/calls.py` holds the way out and the holes for `whole.py`, `models/wireVSA/calls.mjs`
 and `models/common/holes.mjs` for the page; `exact.sh` finds the same scores in both, tools and arguments, to 0.0003. Two differences from the trials: a wire known to every
 message says its own code as every other wire does, and the fit begins from what the published wireVSS learned of reading the wires.
