@@ -33,6 +33,11 @@ WAY     pick    a tool out of 74 or STOP, and a pointer to a wire for each argum
 PASSES 0 is a trial of thirty steps. No arm has a table of words beside the vector.
                 With _texts a text of the message is a numbered hole too, as every other wire: the code of a text never met is a random vector that no
                 policy can write, a hole is one of a short list (27 December, after the owner's question whether wireVSA still predicts a point)
+                With _shuffled the holes of a message are numbered by lot in the fit, so that every number is met as often and what is learned is to
+                copy the number of a wire, not to know some numbers by heart (27 December, 12:10)
+                With _learned the call is still one vector written at once, TYPE*tool + KEY*code, and cleaned by likeness, but the code of a wire is not a random
+                one: it is what the policy made of that wire while it read the message (27 December, 12:20)
+                With _words the policy reads the words of the message, each with what DistilBERT makes of it and its place, and not its syntax: textVSA, see text.py
         sharp   as linked, and the fit also asks that the clean-up chooses rightly. The code of the wire wanted and that of the nearest
                 other one allowed there are 0.73 to 0.89 alike (rivals.py), so a vector near to the right one still falls on another wire
         copied  as linked, and the call may take the code of a wire out of the request instead of writing it: the wires, each bound to
@@ -88,7 +93,7 @@ if way == 'tied':
     for b, name in zip(sets, packs):
         with np.load(runs/name/'input4.npz') as z: b.vectors = torch.cat((b.vectors, tied(z['atoms'], b.sizes, 'cuda')), 1)   # the bundle that the policy reads, and beside it the code
     torch.cuda.empty_cache()
-holes = 'holes' in tags; plain = 'plain' in tags; assert holes or way != 'wire'; keyed = 'once' in tags; assert not (keyed and way == 'tied'); apart = 'apart' in tags; assert not apart or keyed and way == 'sharp'; named = {h: (kind, key, held) for kind, key, held, n, h in json.loads((here/'keys.json').read_text())} if keyed else {}
+lots = np.random.default_rng(seed+1); holes = 'holes' in tags; plain = 'plain' in tags; assert holes or way != 'wire'; keyed = 'once' in tags; assert not (keyed and way == 'tied'); apart = 'apart' in tags; assert not apart or keyed and way == 'sharp'; named = {h: (kind, key, held) for kind, key, held, n, h in json.loads((here/'keys.json').read_text())} if keyed else {}
 if keyed and (plain or not holes):   # holes.py writes the same form, and the holes with it
     held_by = []
     # TYPE*type + SOURCE*source + for every key KEY*value and VALUE*value, a link as KEY*reference, and KEY*NUMBER n where the key is repeated (owner, 26 December,
@@ -123,6 +128,11 @@ if holes or beside:
     if beside or plain:
         for b, (b.vectors, b.terms, b.sizes) in zip(sets, before): pass
     del before
+told = None
+if 'words' in tags:
+    from text import Words
+    assert way == 'pick' and ordered and not holes; told = Words(menu['constants'], menu['dim'], atoms_of, seed_of, 'bare' if 'bare' in tags else 'table' if 'table' in tags else 'whole', 'modern' in tags, never=next(c for c in range(len(menu['domain'][0][0])) if not any(row[c] for tool in menu['domain'] for row in tool))); lost = sum(told.add(b, runs/name, ids[i], 'beside' in tags) for i, (b, name) in enumerate(zip(sets, packs)))
+    mine = [set() for _ in sets]; [mine[i].add(j) for i, j in train]; told.ready(mine); del mine; torch.cuda.empty_cache(); print(dict(words=sum(len(b.said['cell']) for b in sets), textsNotFound=lost, wiresTakenOut=sum(int(b.said['gone'].sum()) for b in sets), of=sum(int(b.lens.sum()) for b in sets)), flush=True)
 pick = lambda p, n, s: [p[k] for k in np.random.default_rng(s).permutation(len(p))[:n]]
 check, unseen = pick(train, 1500, 162), pick(unseen, 3000, 164)
 
@@ -234,8 +244,9 @@ if middle in ('blocks1', 'blocks2'): model.blocks = model.blocks[:int(middle[-1]
 class Wired(nn.Module):
     """The call as one vector in the form of its own wire. Codes are fixed; the only learned part is the matrix that writes the vector."""
     def __init__(self):
-        super().__init__(); self.D = menu['dim']; self.write = nn.Linear(FROM, self.D); self.sure = nn.Parameter(torch.tensor(3.)); self.heads = max(map(len, menu['slots'])) if 'unbind' in tags else 0
+        super().__init__(); self.D = menu['dim']; self.learn = 'learned' in tags; self.write = nn.Sequential(nn.Linear(FROM, 768), nn.GELU(), nn.Linear(768, self.D)) if self.learn else nn.Linear(FROM, self.D); self.sure = nn.Parameter(torch.tensor(3.)); self.heads = max(map(len, menu['slots'])) if 'unbind' in tags else 0
         self.steps, self.alone, self.exact, self.parts = 'steps' in tags, 'first' in tags, 'exact' in tags, None
+        if self.learn: self.point = nn.Linear(192, self.D); assert not self.heads and not self.steps
         if self.steps: self.before, self.key, self.ask = nn.Linear(self.D, 192), nn.Linear(self.D, 192), nn.Sequential(nn.Linear(FROM+384, 384), nn.GELU(), nn.Linear(384, 192))
         elif self.heads: self.ask, self.under = nn.Linear(FROM, self.heads*192), nn.Linear(FROM, self.heads*self.D)
         # _named: from the clean value of a key, HOLE2, the wire that it names is looked up, and what stands in it is told to the question of every later
@@ -247,6 +258,7 @@ class Wired(nn.Module):
         for away, m in enumerate(self.named, 1): out[:, away:] = out[:, away:]+m(wires[:, :-away]).to(out.dtype)
         return out
     def codes(self, enc, ids, S, a, graph):
+        if self.learn: return nn.functional.normalize(self.point(self.cells.float()), dim=-1)*self.D**.5
         code = kept.values(a)
         if self.heads: self.held, self.rows = (code, slice(None)) if self.exact else (kept.unbound(enc, ids), a)
         return code
@@ -323,6 +335,7 @@ if ordered:
         # The wires after the decision wait at the end, so that the decision reads all that stood before it and nothing else.
         n, L, _ = w.shape; at = torch.arange(L, device=w.device)[None]; now = model.now[:, None]; o = model.order
         rank = torch.where(o < now, at, L+at); rank = torch.where(o == now, torch.full_like(rank, L), rank); rank = torch.where(o > now, 2*L+o, rank)
+        if told: rank = torch.where(told.gone[model.rows].gather(1, o), 4*L+rank, rank)   # what is taken out stands after all else: nothing that decides reads it
         o = o.gather(1, rank.argsort(1)); back = o.argsort(1); index = o[..., None].expand_as(w)
         state, h = plainly(w.gather(1, index)); index = back[..., None].expand_as(w)
         return state.gather(1, index), h.gather(1, index)
@@ -334,9 +347,10 @@ def allowed(types, a, y, tools, width):
 def by_dependency(b, j):
     """The places of the wires of a row in the order of their dependencies. A result names only what stood before it, so the order of
     a request does not change when calls are added."""
-    n = int(b.lens[j]); wires = b.wire[b.starts[j]:b.starts[j]+n]; need, used = [0]*n, [[] for _ in range(n)]
+    n = int(b.lens[j]); wires = b.wire[b.starts[j]:b.starts[j]+n]; need, used = [0]*n, [[] for _ in range(n)]; gone = b.said['gone'][b.starts[j]:b.starts[j]+n] if told else None
     for k, w in enumerate(wires):
-        for to in {int(d)-S for d in b.edges[b.offset[w]:b.offset[w+1], 0] if d >= S and d-S != k}: need[k] += 1; used[to].append(k)
+        if told and gone[k]: continue
+        for to in {int(d)-S for d in b.edges[b.offset[w]:b.offset[w+1], 0] if d >= S and d-S != k and not (told and gone[d-S])}: need[k] += 1; used[to].append(k)
     ready, order = [k for k in range(n) if not need[k]], []
     heapq.heapify(ready)
     while ready:
@@ -346,9 +360,11 @@ def by_dependency(b, j):
             if not need[u]: heapq.heappush(ready, u)
     return order if len(order) == n else list(range(n))   # wires that name each other keep their places
 def batch(i, js):
+    if holes: kept.draw = lots if 'shuffled' in tags and model.training else None   # the holes are numbered by lot in the fit alone
     b = sets[i]; a, _ = np.where(np.arange(max(b.actions[js])) < b.actions[js, None]); whole = relation.attach(packs[i], js, a, b.batch(js))
     if plain: kept.now, kept.known = torch.from_numpy(np.ascontiguousarray(kept.places(b, js)[3])).cuda(), torch.from_numpy(b.holes['value'][1:S+1]).cuda()
     elif holes: whole = kept.numbered(b, js, whole)
+    if told: whole = told.written(b, js, whole); model.rows = torch.from_numpy(a).cuda()
     if ordered:
         L = whole[2].shape[1]-S; order = np.tile(np.arange(L), (len(js), 1))
         for m, j in enumerate(js): o = by_dependency(b, j); order[m, :len(o)] = o
@@ -365,7 +381,7 @@ def loss(b):
             return nn.functional.cross_entropy(o.float(), y[:, 2])+nn.functional.cross_entropy(v[given], y[:, 3:][given], reduction='sum')/len(y)+parts/4
     enc, inp, types, a, y = b; _, _, state, cells, _ = model(model.embed(*enc), inp, types, a, y[:, 1], y[:, 2], previous=y[:, 3:-1], training_features=True); state = from_whole(state, y)
     with torch.autocast('cuda', enabled=False):
-        code = model.calls.codes(enc, inp[0], S, a, inp[1]); model.calls.ok = allowed(types, a, y, y[:, 2], code.shape[1]); said = model.calls.said(state.float(), cells.float(), code, y, S); wanted = model.calls.target(y, code, a)
+        model.calls.cells = cells; code = model.calls.codes(enc, inp[0], S, a, inp[1]); model.calls.ok = allowed(types, a, y, y[:, 2], code.shape[1]); said = model.calls.said(state.float(), cells.float(), code, y, S); wanted = model.calls.target(y, code.detach() if way == 'wire' and model.calls.learn else code, a)
         near = (1-nn.functional.cosine_similarity(said, wanted, dim=-1)).mean()
         if way not in ('sharp', 'tied', 'wire'): return near
         o, v = model.calls.clean(said, code, a, y[:, 2]); times = model.calls.sure.exp(); ok = allowed(types, a, y, y[:, 2], v.shape[2]); given = y[:, 3:] >= 0
@@ -392,7 +408,7 @@ def measure(chosen, full=False):
                 if way == 'pieces': v, _ = model.pieces(model.asked, enc, inp[0], S, a, inp[1], y, v.float())
                 if way in ('pick', 'pieces'): o, v = o.float().log_softmax(-1), v.float().masked_fill(v <= -9e3, -torch.inf).log_softmax(-1).nan_to_num(-torch.inf)
                 else:
-                    code = model.calls.codes(enc, inp[0], S, a, inp[1]); model.calls.ok = allowed(types, a, y, y[:, 2], code.shape[1]); said = model.calls.said(state.float(), cells.float(), code, y, S); o, v = model.calls.clean(said, code, a, y[:, 2])
+                    model.calls.cells = cells; code = model.calls.codes(enc, inp[0], S, a, inp[1]); model.calls.ok = allowed(types, a, y, y[:, 2], code.shape[1]); said = model.calls.said(state.float(), cells.float(), code, y, S); o, v = model.calls.clean(said, code, a, y[:, 2])
                     ok = allowed(types, a, y, y[:, 2], v.shape[2]); v = v.masked_fill(~ok, -torch.inf)
                     given = y[:, 3:] >= 0; gold = y[:, 3:].clamp_min(0); same = (torch.bmm(code[torch.arange(len(y), device=y.device)[:, None], gold], code.transpose(1, 2)) > model.calls.D*.999) & ok
                     R['twins'].append(((same.sum(2) > 1) & given).any(1).cpu().numpy())
@@ -435,7 +451,7 @@ def by_pack(rows):
     out = defaultdict(list)
     for i, j in rows: out[i].append(j)
     return out
-if way == 'wire' and smoke and not {'read', 'search', 'plain'} & set(tags): check_wires()
+if way == 'wire' and smoke and not {'read', 'search', 'plain', 'learned'} & set(tags): check_wires()
 def read_again():
     """Where a fitted `wire` policy goes wrong: its arguments by what they hold, on trained rows and on unseen ones. The tag _read; the fit is not touched."""
     model.load_state_dict(torch.load(out.with_name(out.name.replace('_read', '').replace('-0.json', '-4.pt'))), strict=False); model.eval()
@@ -451,7 +467,7 @@ def read_again():
                     model.now, model.links = y[:, 1], inp[1]; o, points, state, cells, _ = model(model.embed(*enc), inp, types, aa, y[:, 1], y[:, 2], previous=y[:, 3:-1], training_features=True)
                 with torch.no_grad():
                     if beside: kept.now = torch.from_numpy(np.ascontiguousarray(kept.places(sets[i], js[n:n+12])[3])).cuda(); kept.known = torch.from_numpy(sets[i].holes['value'][1:S+1]).cuda()
-                    code = None if beside else model.calls.codes(enc, inp[0], S, aa, inp[1]); which = torch.cat((kept.known.expand(len(kept.now), -1), kept.now), 1)[aa]; ok = allowed(types, aa, y, y[:, 2], points.shape[2])
+                    code = None if beside else (setattr(model.calls, 'cells', cells), model.calls.codes(enc, inp[0], S, aa, inp[1]))[1]; which = torch.cat((kept.known.expand(len(kept.now), -1), kept.now), 1)[aa]; ok = allowed(types, aa, y, y[:, 2], points.shape[2])
                     if not beside: model.calls.ok = ok
                     o, v = (o, points.float()) if beside else model.calls.clean(model.calls.said(state.float(), cells.float(), code, y, S), code, aa, y[:, 2]); v = v.masked_fill(~ok, -torch.inf)
                     given = y[:, 3:] >= 0; gold = y[:, 3:].clamp_min(0); at_row = torch.arange(len(y), device='cuda')[:, None]; want, got = which[at_row, gold], which[at_row, v.argmax(-1)]; right = want == got; number = torch.zeros(len(kept.all), device='cuda'); number[torch.from_numpy(kept.hole).cuda()] = 1+torch.arange(len(kept.hole), device='cuda').float() % kept.most; wrong = np.zeros(len(js[n:n+12]), bool); np.logical_or.at(wrong, aa.cpu().numpy(), ~((o.argmax(-1) == y[:, 2]) & (~given | right).all(1)).cpu().numpy()); replies += int((~wrong).sum()); m = given & hole[want] & (gold >= S); R['holes'].append(torch.stack((right[m].float(), number[want][m]))); many = ok.sum(2); like = v.gather(2, gold[..., None])[..., 0]; rank = (v > like[..., None]).sum(2)
@@ -494,7 +510,7 @@ def search():
             else: x = torch.cat(x, 1).float().mean(1)*100; print('SEARCH', title, name, 'calls %.1f, tool %.1f' % tuple(x.tolist()), *(['whole requests %.1f' % (100*whole[name]/len(chosen))] if name in whole else []), flush=True)
 if 'search' in tags: search(); sys.exit()
 if 'read' in tags: read_again(); sys.exit()
-used = [p for k, p in model.named_parameters() if way in ('pick', 'pieces') or not k.startswith(('op.', 'role.', 'query.', 'previous.', 'earlier.') if way == 'copied' or way == 'wire' and model.calls.heads else ('op.', 'role.', 'query.', 'keys.', 'previous.', 'earlier.'))]
+used = [p for k, p in model.named_parameters() if way in ('pick', 'pieces') or not k.startswith(('op.', 'role.', 'query.', 'previous.', 'earlier.') if way == 'copied' or way == 'wire' and (model.calls.heads or model.calls.learn) else ('op.', 'role.', 'query.', 'keys.', 'previous.', 'earlier.'))]
 opt = torch.optim.AdamW(used, lr=rate); by = defaultdict(list)
 for i, j in train: by[i].append(j)
 print(dict(middle=middle, way=way, trained=len(train), unseen=len(unseen), passes=passes, rate=rate, numbers=sum(p.numel() for p in used)), flush=True)

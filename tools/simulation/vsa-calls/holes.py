@@ -23,7 +23,7 @@ from torch import nn
 
 class Holes:
     def __init__(self, menu, keys, atoms_of, seed_of, device, kinds=False, texts=False):
-        self.texts = texts
+        self.texts, self.draw = texts, None   # draw: a generator, only in the fit of _shuffled
         self.kinds = 1+max(k for domain in menu['domain'] for k in [len(domain[0])]) if kinds else 1
         self.menu, self.S, self.D, self.device, self.atoms_of, self.seed = menu, menu['constants'], menu['dim'], device, atoms_of, seed_of
         self.named = {h: (kind, key, held) for kind, key, held, _, h in json.loads(Path(keys).read_text())}; self.first = {}
@@ -57,8 +57,14 @@ class Holes:
         """For the wires of each message: which they are, and the code that $ to them puts in a pair."""
         s = b.holes; n = b.lens[js]; L = int(n.max()); grid = np.arange(L); there = grid < n[:, None]; w = np.where(there, b.wire[np.where(there, b.starts[js, None]+grid, 0)], 0)
         blank = there & s['blank'][w]; kind = np.where(blank, b.types[w], -1) if self.kinds > 1 else np.where(blank, 0, -1); number = np.zeros(w.shape, np.int64)
-        for c in np.unique(kind[blank]): m = kind == c; number[m] = (c*self.most+np.cumsum(m, 1)-1)[m]
+        for c in np.unique(kind[blank]): m = kind == c; number[m] = (c*self.most+self.numbers(m))[m]
         return w, there, blank, np.where(blank, self.hole[number], np.where(there, s['value'][w], 0))
+    def numbers(self, m):
+        """Which hole each wire of a class is: the first, the second and so on. A number means nothing by itself, it only tells one wire from another; counted
+        from 1 the great ones are hardly met and are learned by heart badly. With draw every message takes its numbers by lot among the first 256."""
+        count = np.cumsum(m, 1)-1
+        if self.draw is None: return count
+        pool = min(self.most, max(256, m.shape[1])); lot = self.draw.random((len(m), pool)).argsort(1); return np.take_along_axis(lot, np.maximum(count, 0), 1)
     def pairs(self, b, w, there, code):
         """KEY*value of every $ in the messages: the cell it stands in, the key, the code of what it points at."""
         s = b.holes; row, col = np.nonzero(there); start = s['offset'][w[row, col]]; many = s['offset'][w[row, col]+1]-start; e = np.repeat(start-(np.cumsum(many)-many), many)+np.arange(many.sum()); row = np.repeat(row, many); to = s['to'][e]

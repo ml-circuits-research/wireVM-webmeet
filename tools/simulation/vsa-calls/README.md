@@ -169,7 +169,33 @@ it chose. So the wire that the clean hole names is looked up, and what stands in
 It gives 3.6 points on trained rows; the 1.8 on unseen ones may be chance. The second fits that were promised, and wireVSS a second time, wait until the fit
 on all the rows is done.
 
-**The full fit** has this form: holes read, `_named`. `tools/simulation/starts162/calls.py` holds the way out and the holes for `whole.py`, `models/wireVSA/calls.mjs`
+**The owner's question of 11:53: does it still predict a VSA point, or has it become wireVSS?** Only the tool is a point. From `_unbind` on each argument is
+chosen by attention over the wires, as in wireVSS, and the vector holds the choice. The fit on all the rows, begun at 10:02, was stopped at 11:55, after
+two of three passes (76.2 of the unseen requests whole; wireVSS ends at 79.4), as it could say nothing of the idea. `_kinds` is the last form that writes the whole
+call as one vector: 57.6, and 38 for a text of several words, whose code is a random vector never met.
+
+`_texts`: a text of the message is a numbered hole too, so all that a call may hold is in a known list. The exact vectors decode all 13,489 calls. One fit:
+**44.6**, worse (trained 60.9; tool 91.2, arguments 56.9). By the number of the hole, unseen, right: 1 to 3 89.7, 4 to 10 78.7, 11 to 30 24.8, 31 to 60 5.3, over
+60 0.5. There are more holes now, so greater numbers, and a number hardly met is not written: the codes were learned by heart, one by one, and
+not copied from the wire. `_shuffled` numbers the holes of a message by lot in the fit, as a number means nothing by itself; in use they are counted from 1.
+**23.1** (trained 29.1; tool 92.0): not the cure. The hole that is written is 0.01 alike to the right one, so copying was not learned at all; without lots at least the
+frequent numbers were known by heart. A random code has to pass from 1,024 numbers to 192, through five layers and out again, and nothing in the rows
+tells the matrices on the two sides to agree. Words known to every message, which have a code that never changes, are right in 84.3.
+
+`_learned`: the call is still one vector written at once and cleaned by likeness, tool first and then each key of its schema, but the code of a wire is what the
+policy made of it while it read the message, not a random one. The codes of the tools and of the keys stay random and fixed.
+**71.5 and 71.2**, two fits (trained 87.9 and 89.0; tool 93.5 and 93.8, arguments 86.7 and 85.7), against 74.4 for wireVSS, whose second fit is under way, and 72.8
+for wireVSS with the holes read. So the whole call can be predicted as one point, if the point stands among codes that the policy has made. It is the best form of wireVSA
+so far, and the only one since `_kinds` that does not choose its arguments one by one.
+
+## textVSA (owner, 27 December, 12:29)
+
+The words of the message in place of its syntax, as VSA points: WORD*what the word means + POSITION*its place, the meaning from DistilBERT or ModernBERT, frozen; all else is
+wireVSS. `text.py` has the form with an example and the arms, `words.mjs` and `words.sh` write which wire is which word. Checked on all 70,380 rows: the wires are the same as in the
+packs, every text is found among the words, no argument that is taught names a wire of syntax. 1.8 of 6.7 million wires are taken out. Arms: `_words`, the whole model
+read for each part; `_words_table`, only its table of words; each with `_modern`; `_words_bare`, position alone.
+
+**The full fit** had the form before this: holes read, `_named`. `tools/simulation/starts162/calls.py` holds the way out and the holes for `whole.py`, `models/wireVSA/calls.mjs`
 and `models/common/holes.mjs` for the page; `exact.sh` finds the same scores in both, tools and arguments, to 0.0003. Two differences from the trials: a wire known to every
 message says its own code as every other wire does, and the fit begins from what the published wireVSS learned of reading the wires.
 
