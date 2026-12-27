@@ -27,6 +27,7 @@
     <a href="#discovery">Profile</a>
     <a href="#catalog">Catalog de tooluri</a>
     <a href="#strategies">Strategii</a>
+    <a href="#policy">În interiorul unui model</a>
     <a href="#data">Date și scheme</a>
     <a href="#build">Build și teste</a>
     <a href="#training">Antrenare</a>
@@ -131,8 +132,8 @@ npm test</code></pre>
       <pre><code>const { runtime, model } = await openStrategy(mode, options)
 const result = await model.run(runtime, state, reading)</code></pre>
       <p>Pentru ambele modele VSS, <code>reading</code> conține analiza sintactică în SOP. Doar strategia separată apiLLM primește mesajul original ca al patrulea argument. Aplicația verifică <code>result.error</code> și confirmările necesare înainte de a adopta <code>result.session</code>. <code>calls</code> și <code>observations</code> păstrează pașii și rezultatele lor.</p>
-      <article><h3><a data-source="models/toolVSS/">toolVSS</a> <small>Local · agregare</small></h3>
-        <p>Combină reprezentările vectoriale ale elementelor SOP vizibile într-o sumă normalizată. Folosește această sumă și elementul curent pentru a alege operația și argumentele.</p>
+      <article><h3><a data-source="models/toolVSS/">toolVSS</a> <small>Local · atenție scurtă</small></h3>
+        <p>Modelul mic și rapid. Citește elementele SOP pe rând, prin două straturi de atenție care privesc doar înapoi, și în rest lucrează la fel ca wireVSS. Până la versiunea 5.0.177 aduna toate elementele într-o singură sumă.</p>
         <p class="files"><a data-source="models/toolVSS/inference.mjs">inference.mjs</a> · <a data-source="models/toolVSS/training/policy.py">training/policy.py</a> · <a data-source="models/toolVSS/weights/">weights/</a></p></article>
       <article><h3><a data-source="models/wireVSS/">wireVSS</a> <small>Local · Transformer</small></h3>
         <p>Citește în ordine elementele SOP prin cinci straturi de atenție cauzală. Fiecare pas poate folosi rezultatele pe care executorul le-a publicat deja.</p>
@@ -144,8 +145,49 @@ const result = await model.run(runtime, state, reading)</code></pre>
       <p><a data-source="models/common/">models/common/</a> conține încărcarea resurselor, codificarea SOP, propagarea pe graf și selecția argumentelor după tip. Cele două modele locale folosesc JavaScript și un nucleu WebAssembly pentru operațiile matriciale.</p>
       <p>Modelele pot alege un tool greșit. Verifică pașii din demo, în special la întrebări de cultură generală. Separarea modulelor păstrează ponderile antrenate anterior.</p>
     </section>
+    <section id="policy">
+      <div class="eyebrow">04 / În interiorul unui model</div>
+      <h2>Cum devine un mesaj apel de unealtă</h2>
+      <p>Aceiași pași pentru wireVSS și toolVSS, pe un singur mesaj: <code>Make Pearl diver red.</code></p>
+      <h3>1. Mesajul devine fire</h3>
+      <p>Cititorul din <code>soplang-nlu</code> scrie sintaxa mesajului în SOP Lang, câte un fir pe rând. Modelul nu vede niciodată litere.</p>
+      <pre><code>@x0 syntax.clause form=imperative verb="Make" modifier="red" complement=$x1
+@x1 syntax.nominal dependent="Pearl" head="diver"</code></pre>
+      <p>Numele și cuvintele care nu sunt în lista de cuvinte cunoscute ajung la model ca locuri numerotate (P1, P2) sau ca „necunoscut”. Lista nu e scrisă de mână: <a data-source="tools/simulation/starts162/shown-words.mjs">shown-words.mjs</a> o face înaintea fiecărei antrenări, din cuvintele uneltelor de desen și din orice cuvânt întâlnit în cel puțin două mesaje de antrenare. O antrenare nu pornește cu o listă mai veche.</p>
+      <h3>2. Un fir devine vector VSA</h3>
+      <p>Fiecare nume de câmp și fiecare valoare are un cod fix de 1.024 de numere, fiecare +1 sau −1, calculat din textul ei. <strong>Bind</strong>: codul câmpului se înmulțește cu codul valorii, număr cu număr. <strong>Bundle</strong>: produsele unui fir se adună. Rezultatul spune ce valoare stă în ce câmp. Aici nu se învață nimic (<a data-source="models/common/wires.mjs">wires.mjs</a>).</p>
+      <p><strong>vectorul unui fir = TIP + CHEIE ⊙ valoare + CHEIE ⊙ valoare + …</strong><br><strong>o cheie care apare de două ori + CHEIE ⊙ NUMĂRUL 2</strong></p>
+      <p>O cheie are codul ei în fiecare fel de fir: <code>object</code> dintr-un rezultat nu e <code>object</code> dintr-o cerere. O cheie care apare de mai multe ori în același fir păstrează un singur cod, iar numărul aparițiilor se adaugă.</p>
+      <p>Apoi o matrice învățată transformă cele 1.024 de numere în 192. Codurile a două cuvinte nu seamănă niciodată, orice ar însemna ele, așa că modelul trebuie să învețe din mesaje că „delete” și „remove” cer același lucru. Pe lângă acest vector, modelul nu are alt tabel de cuvinte.</p>
+      <h3>3. Firele care trimit unul la altul se leagă</h3>
+      <p><code>complement=$x1</code> este o trimitere. Fiecare fir primește vectorul firelor la care trimite și al celor care trimit la el, schimbat prin numere învățate pentru felul acela de trimitere. Se face de două ori, așa că un fir află și de la vecinii vecinilor. Apoi firele se așază în ordinea acestor trimiteri: un fir se citește după toate firele la care trimite.</p>
+      <h3>4. Firele se citesc împreună</h3>
+      <p>Este singurul loc în care cele două modele diferă.</p>
+      <ul>
+        <li><strong>wireVSS</strong> are cinci straturi de atenție, ca un model de limbaj: la fiecare pas se poate uita înapoi la orice fir deja citit.</li>
+        <li><strong>toolVSS</strong> este modelul mic și rapid: două straturi de același fel. Până la versiunea 5.0.177 aduna toate firele într-o singură sumă, în care se pierde ce acțiune ține de ce nume.</li>
+      </ul>
+      <h3>5. Modelul alege</h3>
+      <p>Alege una dintre cele 74 de unelte sau oprirea. Pentru fiecare parametru face un vector și îl compară cu vectorul fiecărui fir prezent: firul cel mai asemănător este parametrul. Schema uneltei spune ce feluri de fire sunt permise. Modelul arată spre lucruri care există și nu poate inventa un nod sau un nume.</p>
+      <h3>6. Apelul se execută și se citește înapoi</h3>
+      <p>Mașina virtuală verifică și execută apelul. Apelul și rezultatul lui devin fire noi, iar modelul alege din nou, de la pasul 2, până se oprește. În exemplu face două apeluri: caută nodul numit „Pearl diver”, apoi îi pune culoarea „red”.</p>
+      <h3>Pe ce se sprijină fiecare parte</h3>
+      <table>
+        <tr><th>Partea</th><th>Se învață?</th><th>Ce s-a măsurat</th></tr>
+        <tr><td>Codurile de 1.024 de numere</td><td>nu, sunt fixe</td><td>Un apel de unealtă se recuperează dintr-un singur vector fără greșeală în 1.554 din 1.554 de cazuri. Un mesaj întreg nu: 57,5% la 1.024 de numere, 99,8% la 4.096 (<a data-source="tools/simulation/vsa-calls/">vsa-calls</a>). Alte mărimi nu au fost încercate în modele.</td></tr>
+        <tr><td>Forma vectorului și firele în ordinea trimiterilor</td><td>nu</td><td>În antrenări mici, mesaje întregi corecte dintre cele nevăzute: 73,3% față de 70,7% cu două straturi, 74,4% față de 71,3% cu cinci. Două antrenări ale aceluiași model pot diferi cu unu până la trei puncte.</td></tr>
+        <tr><td>Legăturile dintre fire, două treceri</td><td>da</td><td>Legăturile la distanța unu, doi și trei, adunate separat, nu aduc nimic: 70,2% față de 70,7%.</td></tr>
+        <tr><td>Atenție față de sumă</td><td>da</td><td>Un singur strat de atenție învață 92% din exemplele lui de antrenare, o sumă 78%, iar o sumă de două ori mai mare 79%. Limita este suma (<a data-source="tools/simulation/compare3/size.md">size.md</a>).</td></tr>
+        <tr><td>Numărul de straturi de atenție</td><td>ales prin probe</td><td>În antrenări mici, cu forma veche a firelor: cinci straturi 71%, două 69%, unul 68%, suma 63%. Două straturi citesc în cam o treime din timpul celor cinci.</td></tr>
+        <tr><td>Arătatul spre fire</td><td>da</td><td>Păstrat din principiu: ce nu există nu poate fi numit. Nu s-a comparat cu altă cale.</td></tr>
+        <tr><td>Cuvinte cunoscute, restul numerotate</td><td>listă făcută din date</td><td>Cu un prag de zece mesaje erau ascunse 6.552 de cuvinte, iar „Undo” și „Redo” au fost o vreme aceeași intrare. Din 26 decembrie ajung două mesaje.</td></tr>
+        <tr><td>Tabelul de cuvinte de lângă vectorul VSA</td><td>scos</td><td>Un tabel cu un rând pentru fiecare cuvânt nu a adus nimic, nici când a pornit de la înțelesurile unui model de limbaj.</td></tr>
+      </table>
+      <p>O parte care rămâne neschimbată după o antrenare oprește antrenarea cu eroare (<a data-source="tools/simulation/starts162/whole.py">whole.py</a>), ca nimic să nu poată fi ținut fix și uitat.</p>
+      <p>Prima idee a proiectului merge mai departe: modelul prezice vectorul VSA al întregului apel, necurățat, iar vectorul se curăță prin asemănare, sub schema uneltei. A fost încercată pe 26 decembrie 2026, în antrenări mici. Un singur vector pentru tot apelul dă între 55% și 60% din mesaje corecte, față de 71% când modelul arată spre fire. Prezis pe bucăți, fiecare curățată în lista ei, dă 68%. Modelele de pe pagină arată spre fire; probele sunt în <a data-source="tools/simulation/vsa-calls/">vsa-calls</a>.</p>
+    </section>
     <section id="data">
-      <div class="eyebrow">04 / Organizare</div>
+      <div class="eyebrow">05 / Organizare</div>
       <h2>Date, scheme și execuție</h2>
       <p>Aceleași cinci nume apar în patru locuri. Pentru a urmări o funcție de profilare, caută <code>profiling/</code> în fiecare dintre directoarele de mai jos.</p>
       <dl>
@@ -157,7 +199,7 @@ const result = await model.run(runtime, state, reading)</code></pre>
       <p><a href="https://github.com/ml-circuits-research/nlu-demo">nlu-demo</a> conține interfața, analiza sintactică, setările și comparația între versiunile modelelor. Datele despre interlocutor aparțin sesiunii. Un fișier de sesiune salvat poate conține detalii personale și corecții anterioare.</p>
     </section>
     <section id="build">
-      <div class="eyebrow">05 / Reproducere</div>
+      <div class="eyebrow">06 / Reproducere</div>
       <h2>Build și teste</h2>
       <p>Folosește Node.js 22.15 sau mai nou. Clonează cele trei repo-uri în același director. Build-ul demo-ului folosește doar aceste surse.</p>
       <pre><code>git clone https://github.com/ml-circuits-research/sop-llm-dataset.git
@@ -174,7 +216,7 @@ node --test tests/*.test.mjs</code></pre>
       <p><a data-source="tests/">Testele WebMeet</a> urmăresc contractele, memoria, desenarea, dovezile din catalog, dezactivarea modulelor și cele trei strategii. Testele din <code>nlu-demo</code> verifică integrarea prin sesiunea de chat. Testul separat <code>tests/editor-browser.mjs</code> folosește Chromium și Playwright.</p>
     </section>
     <section id="training">
-      <div class="eyebrow">06 / Modele locale</div>
+      <div class="eyebrow">07 / Modele locale</div>
       <h2>Antrenare</h2>
       <p>Programează prin pworker toate rulările de modele pe server, inclusiv probele pe CPU. În <code>wireVM-webmeet</code>, folosește Python 3.12 cu NumPy, PyTorch și safetensors. Prima comandă verifică datele și contractele. A doua rulează pe CPU un eșantion de antrenare și dezvoltare pentru ambele modele și exportă arhive temporare, fără să schimbe ponderile.</p>
       <pre><code>python3 models/common/training/data.py
@@ -188,7 +230,7 @@ python3 models/train.py --fit --device cuda --experiment verified --prepared run
       <p>Evaluează rezultatele pe setul de dezvoltare înainte de a înlocui ponderile livrate. Build-ul folosește arhivele din <code>weights/</code> și sumele de control din <a data-source="models/common/assets/manifest.json">manifest.json</a>.</p>
     </section>
     <section id="drawing">
-      <div class="eyebrow">07 / Desen prin conversație</div>
+      <div class="eyebrow">08 / Desen prin conversație</div>
       <h2>Desenul: versiuni, mulțimi de noduri, date și publicare</h2>
       <p>Secțiunea descrie demonstrația de desen așa cum a fost construită din 23 decembrie 2026: cum se rulează un mesaj, ce este o versiune de execuție, cum se scriu și se antrenează datele și cum ajunge o construcție pe pagină. Starea curentă e mereu în <a data-source="status.md">status.md</a>, pașii următori și hotărârile proprietarului în <a data-source="PLAN.md">PLAN.md</a>, verificarea independentă în <a data-source="review.md">review.md</a>.</p>
       <h3>Cum se rulează un mesaj</h3>
@@ -232,7 +274,7 @@ python3 models/train.py --fit --device cuda --experiment verified --prepared run
       <p>Modelul propus pentru verificare stă în <code>models/review/candidate.zip</code>, cu setările lui în <code>status.md</code>. În <code>nlu-demo</code>, <code>scripts/starts162/stage.mjs</code> fixează commitul acestui depozit, amprenta arhivei și versiunea pe care o citește vizitatorul și construiește situl lângă depozit, numai din acele commituri. <code>node scripts/build.mjs --verify</code> și <code>--check-starts162</code> îl verifică, <code>--activate-starts162</code> îl pune în <code>docs/</code>, iar notele de versiune merg în <code>benchmarks/webmeet/results/context/release162/</code>. O versiune este <code>major.minor.build</code>: major când se schimbă uneltele modelului sau ce i se arată, minor pentru o arhivă nou antrenată, build un contor.</p>
     </section>
     <section id="extending">
-      <div class="eyebrow">08 / Dezvoltare</div>
+      <div class="eyebrow">09 / Dezvoltare</div>
       <h2>Cum adaugi o capacitate</h2>
       <ol>
         <li>Alege un nume unic și creează directorul cu acest nume în <code>wireVMTools</code>, <code>datasets</code>, <code>schemas</code> și <code>worlds</code>. Pune infrastructura reutilizabilă în <code>common</code>.</li>

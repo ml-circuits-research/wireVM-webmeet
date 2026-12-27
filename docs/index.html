@@ -27,6 +27,7 @@
     <a href="#discovery">Profile</a>
     <a href="#catalog">Tool catalog</a>
     <a href="#strategies">Strategies</a>
+    <a href="#policy">Inside a model</a>
     <a href="#data">Data and schemas</a>
     <a href="#build">Build and tests</a>
     <a href="#training">Training</a>
@@ -131,8 +132,8 @@ npm test</code></pre>
       <pre><code>const { runtime, model } = await openStrategy(mode, options)
 const result = await model.run(runtime, state, reading)</code></pre>
       <p>For both VSS strategies, <code>reading</code> holds typed SOP syntax. Only the separate apiLLM strategy takes the original text as a fourth argument. The application checks <code>result.error</code> and any required approvals before adopting <code>result.session</code>. The <code>calls</code> and <code>observations</code> arrays record each step and its results.</p>
-      <article><h3><a data-source="models/toolVSS/">toolVSS</a> <small>Local · aggregation</small></h3>
-        <p>Combines vector representations of visible SOP elements into a normalized sum. It uses this sum and the current element to choose the operation and arguments.</p>
+      <article><h3><a data-source="models/toolVSS/">toolVSS</a> <small>Local · short attention</small></h3>
+        <p>The small and fast one. Reads SOP elements in sequence through two causal attention layers, and otherwise works as wireVSS does. Until version 5.0.177 it combined all the elements into one sum.</p>
         <p class="files"><a data-source="models/toolVSS/inference.mjs">inference.mjs</a> · <a data-source="models/toolVSS/training/policy.py">training/policy.py</a> · <a data-source="models/toolVSS/weights/">weights/</a></p></article>
       <article><h3><a data-source="models/wireVSS/">wireVSS</a> <small>Local · Transformer</small></h3>
         <p>Reads SOP elements in sequence through five causal attention layers. Each decision can use results the executor has already returned.</p>
@@ -144,8 +145,49 @@ const result = await model.run(runtime, state, reading)</code></pre>
       <p><a data-source="models/common/">models/common/</a> contains asset loading, the SOP encoder, graph propagation, and type checks for argument selection. Both local models use JavaScript and a WebAssembly kernel for matrix operations.</p>
       <p>The models can select an incorrect tool. Inspect the steps in the demo, especially for general knowledge questions. The module split preserves the existing trained weights.</p>
     </section>
+    <section id="policy">
+      <div class="eyebrow">04 / Inside a model</div>
+      <h2>How a message becomes a call</h2>
+      <p>The same steps for wireVSS and toolVSS, on one message: <code>Make Pearl diver red.</code></p>
+      <h3>1. The message becomes wires</h3>
+      <p>The reader of <code>soplang-nlu</code> writes the syntax of the message in SOP Lang, one wire a line. The model never sees letters.</p>
+      <pre><code>@x0 syntax.clause form=imperative verb="Make" modifier="red" complement=$x1
+@x1 syntax.nominal dependent="Pearl" head="diver"</code></pre>
+      <p>Names and words that are not in the list of known words reach the model as numbered places (P1, P2) or as "unknown". The list is not written by hand: <a data-source="tools/simulation/starts162/shown-words.mjs">shown-words.mjs</a> makes it before every training from the words of the drawing tools and every word met in at least two training messages. A training does not start with an older list.</p>
+      <h3>2. A wire becomes a VSA vector</h3>
+      <p>Every field name and every value has a fixed code of 1,024 numbers, each +1 or −1, computed from its text. <strong>Bind</strong>: the code of the field is multiplied with the code of its value, number by number. <strong>Bundle</strong>: the products of one wire are added. The result says which value stands in which field. Nothing is learned here (<a data-source="models/common/wires.mjs">wires.mjs</a>).</p>
+      <p><strong>vector of a wire = TYPE + KEY ⊙ value + KEY ⊙ value + …</strong><br><strong>a key that stands twice + KEY ⊙ NUMBER 2</strong></p>
+      <p>A key has its own code in each kind of wire: <code>object</code> of a result is not <code>object</code> of a request. A key that stands several times in one wire keeps one code, and the number of its appearances is added.</p>
+      <p>A learned matrix then turns the 1,024 numbers into 192. The codes of two words are never alike, whatever the words mean, so the model has to learn from the messages that "delete" and "remove" ask for the same thing. The model has no other table of words beside this vector.</p>
+      <h3>3. Wires that refer to each other are linked</h3>
+      <p><code>complement=$x1</code> is a reference. Each wire receives the vector of the wires it refers to, and of those that refer to it, changed by numbers learned for that kind of reference. This is done twice, so a wire also hears from the neighbours of its neighbours. The wires are then put in the order of these references: a wire is read after every wire it refers to.</p>
+      <h3>4. The wires are read together</h3>
+      <p>This is the only place where the two models differ.</p>
+      <ul>
+        <li><strong>wireVSS</strong> has five layers of attention, as in a language model: at every step it can look back at any wire already read.</li>
+        <li><strong>toolVSS</strong> is the small and fast one: two layers of the same kind. Until version 5.0.177 it added all the wires into one sum, which loses which action belongs to which name.</li>
+      </ul>
+      <h3>5. The model chooses</h3>
+      <p>It chooses one of the 74 tools, or to stop. For each argument it makes a vector and compares it with the vector of every wire present: the most alike wire is the argument. The schema of the tool says which kinds of wire are allowed. The model points at things that exist and cannot invent a node or a name.</p>
+      <h3>6. The call is run and read back</h3>
+      <p>The virtual machine checks and runs the call. The call and its result become new wires, and the model chooses again from step 2, until it stops. For the example it makes two calls: find the node named "Pearl diver", then set its colour to "red".</p>
+      <h3>What supports each part</h3>
+      <table>
+        <tr><th>Part</th><th>Learned?</th><th>Measured</th></tr>
+        <tr><td>Codes of 1,024 numbers</td><td>no, fixed</td><td>A call of a tool is read back from one vector without error in 1,554 of 1,554 cases. A whole message is not: 57.5% at 1,024 numbers, 99.8% at 4,096 (<a data-source="tools/simulation/vsa-calls/">vsa-calls</a>). Other sizes were not tried in the models.</td></tr>
+        <tr><td>The form of the vector, and wires in the order of their references</td><td>no</td><td>In small trainings, whole messages right among those never seen: 73.3% against 70.7% with two layers, 74.4% against 71.3% with five. Two trainings of the same model can differ by one to three points.</td></tr>
+        <tr><td>Links between wires, two passes</td><td>yes</td><td>Links at distance one, two and three added apart bring nothing: 70.2% against 70.7%.</td></tr>
+        <tr><td>Attention against a sum</td><td>yes</td><td>One attention layer learns 92% of its training rows, a sum 78%, and a sum twice as large 79%. The sum is the limit (<a data-source="tools/simulation/compare3/size.md">size.md</a>).</td></tr>
+        <tr><td>Number of attention layers</td><td>chosen by trial</td><td>In small trainings with the older form of the wires: five layers 71%, two 69%, one 68%, the sum 63%. Two layers read in about a third of the time of five.</td></tr>
+        <tr><td>Pointing at wires</td><td>yes</td><td>Kept by principle: what is not on the board cannot be named. Not measured against another way.</td></tr>
+        <tr><td>Known words, others numbered</td><td>list made from the data</td><td>With a threshold of ten messages 6,552 words were hidden and "Undo" and "Redo" were once the same input. Two messages are enough since 26 December.</td></tr>
+        <tr><td>Table of words beside the VSA vector</td><td>removed</td><td>A table with one row for each word brought nothing, not even when it began from the meanings of a language model.</td></tr>
+      </table>
+      <p>A part that stays the same through a training ends the training with an error (<a data-source="tools/simulation/starts162/whole.py">whole.py</a>), so nothing can be held fixed and forgotten.</p>
+      <p>The first idea of the project goes further: the model predicts the VSA vector of the whole call, not clean, and the vector is cleaned by likeness under the schema of the tool. It was tried on 26 December 2026 with small trainings. One vector for the whole call gives 55% to 60% of the messages right, against 71% for pointing at wires. Predicted piece by piece, each piece cleaned in its own list, it gives 68%. The models of this page point at wires; the trials are in <a data-source="tools/simulation/vsa-calls/">vsa-calls</a>.</p>
+    </section>
     <section id="data">
-      <div class="eyebrow">04 / Layout</div>
+      <div class="eyebrow">05 / Layout</div>
       <h2>Data, schemas, and execution</h2>
       <p>The same five directory names appear under four roots. To follow a profile feature from examples to execution, look for <code>profiling/</code> in each of these locations.</p>
       <dl>
@@ -157,7 +199,7 @@ const result = await model.run(runtime, state, reading)</code></pre>
       <p><a href="https://github.com/ml-circuits-research/nlu-demo">nlu-demo</a> owns the interface, syntax readers, settings, and checkpoint comparison page. Profile facts belong to the current session. Saved session files can contain personal details and earlier corrections.</p>
     </section>
     <section id="build">
-      <div class="eyebrow">05 / Reproduction</div>
+      <div class="eyebrow">06 / Reproduction</div>
       <h2>Build and tests</h2>
       <p>Use Node.js 22.15 or newer. Clone the three repositories into the same parent directory. The demo builds entirely from these sources.</p>
       <pre><code>git clone https://github.com/ml-circuits-research/sop-llm-dataset.git
@@ -174,7 +216,7 @@ node --test tests/*.test.mjs</code></pre>
       <p>The <a data-source="tests/">WebMeet tests</a> cover contracts, session memory, diagrams, catalog evidence, disabled modules, and all three strategies. Tests in <code>nlu-demo</code> exercise the public chat interface. The separate <code>tests/editor-browser.mjs</code> test uses Chromium and Playwright.</p>
     </section>
     <section id="training">
-      <div class="eyebrow">06 / Local models</div>
+      <div class="eyebrow">07 / Local models</div>
       <h2>Training</h2>
       <p>Schedule all server-side model work through pworker, including CPU probes. In <code>wireVM-webmeet</code>, use Python 3.12 with NumPy, PyTorch, and safetensors. The first command verifies the data and contracts. The second runs a small CPU check on training and development samples for both models, then exports temporary archives without updating the weights.</p>
       <pre><code>python3 models/common/training/data.py
@@ -188,7 +230,7 @@ python3 models/train.py --fit --device cuda --experiment verified --prepared run
       <p>Evaluate development results before replacing released weights. The build uses the archives in each model’s <code>weights/</code> directory and the checksums in <a data-source="models/common/assets/manifest.json">manifest.json</a>.</p>
     </section>
     <section id="drawing">
-      <div class="eyebrow">07 / Drawing by conversation</div>
+      <div class="eyebrow">08 / Drawing by conversation</div>
       <h2>Drawing: versions, sets of nodes, data and releases</h2>
       <p>This section describes the drawing demo as it has been built since 23 December 2026: how a message is run, what a version of execution is, how training data is written and fitted, and how a build reaches the page. The current state is always in <a data-source="status.md">status.md</a>, the next steps and the owner's decisions in <a data-source="PLAN.md">PLAN.md</a>, the independent check in <a data-source="review.md">review.md</a>.</p>
       <h3>How a message is run</h3>
@@ -232,7 +274,7 @@ python3 models/train.py --fit --device cuda --experiment verified --prepared run
       <p>The model proposed for checking stands in <code>models/review/candidate.zip</code>, with its settings in <code>status.md</code>. In <code>nlu-demo</code>, <code>scripts/starts162/stage.mjs</code> pins the commit of this repository, the hash of the archive and the version a visitor reads, and builds the site beside the checkout from those commits alone. <code>node scripts/build.mjs --verify</code> and <code>--check-starts162</code> check it, <code>--activate-starts162</code> puts it into <code>docs/</code>, and the release notes go to <code>benchmarks/webmeet/results/context/release162/</code>. A version is <code>major.minor.build</code>: major when the tools of the model or what it is shown change, minor for a newly fitted archive, build a counter.</p>
     </section>
     <section id="extending">
-      <div class="eyebrow">08 / Development</div>
+      <div class="eyebrow">09 / Development</div>
       <h2>Adding a capability</h2>
       <ol>
         <li>Pick a unique name. Create matching directories under <code>wireVMTools</code>, <code>datasets</code>, <code>schemas</code>, and <code>worlds</code>. Put reusable infrastructure in <code>common</code>.</li>
