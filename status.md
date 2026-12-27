@@ -1,4 +1,4 @@
-# Status · 27 December 2026, 11:57
+# Status · 27 December 2026, 13:00
 
 Rewritten each time; earlier states are in git. Next steps, the owner's decisions and questions for the review: [PLAN.md](PLAN.md). The other session's answer: [review.md](review.md).
 
@@ -9,7 +9,8 @@ Rewritten each time; earlier states are in git. Next steps, the owner's decision
 | wireVSS | `596a89a0a114…`, also `models/review/candidate.zip` | five layers of attention; the mean of three passes from `v38`, step 0.0002, seed 731 (`gpu-3f83c29e8ab1`) |
 | toolVSS | `bab9d03d9ab6…`, `models/toolVSS/weights/starts162.zip` | two layers of attention in place of the sum; third pass, step 0.0003 (`gpu-ee40efa41013`) |
 | toolLLM | `runs/compare/gemma-v40.gguf`, 292 MB, on the page in seven parts | FunctionGemma 270M; one pass over the same rows from its second fit (`gpu-1599ca2084cc`) |
-| wireVSA | not on the page | its fit on all the rows was stopped at 11:55, after two of three passes (76.2% of 3,000 unseen requests whole; wireVSS ends at 79.4): it chose each argument by attention over the wires, as wireVSS does, and only the tool was predicted as a VSA point. On trial since 11:56: the whole call as one VSA vector, every text of the message a numbered hole ([vsa-calls](tools/simulation/vsa-calls/README.md)) |
+| wireVSA | not on the page | its fit on all the rows was stopped at 11:55, after two of three passes (76.2% of 3,000 unseen requests whole; wireVSS ends at 79.4): it chose each argument by attention over the wires, as wireVSS does, and only the tool was predicted as a VSA point. The whole call as one VSA vector works where the policy makes the code of each wire: 71.5 and 71.2 of the unseen requests in small trials, wireVSS 74.4 ([vsa-calls](tools/simulation/vsa-calls/README.md)) |
+| textVSA | not on the page | small trials since 12:48: wireVSS that reads the words of a message, with their meaning from DistilBERT, in place of its syntax. First fit 78.4 of the unseen requests, wireVSS 74.4 on the same rows; repeats and a version with the table of words alone are being fitted |
 
 The same for all: 905,390 packed rows, 845,157 trained and the rest kept out; the list of words of the same day (7,232); wires written as TYPE + KEY ⊙ value and read in the order of their references; no table of words; 74 tools, version 20 of execution, tools of `d9d010c`, splitter `cutter-r3.json`.
 
@@ -56,6 +57,7 @@ Tools of `7f7b2ce`; the two published archives, in percent. The rows that are no
 - The last four sets are of this morning, written after the review of 08:10, and their failures are read. Before the repairs X was lost in 8 of the 16.
 - "Delete all the boxes including X" deleted only X; "hangs off X" passed for a wish to delete. Both repaired. Of 2,308 taught deletions with "off", "out", "away" or "go" none is lost.
 - "Keep only X" now means that the others go. No published policy was taught to ask for it.
+- Since `c8a9479` the tools hold version 20 of execution only; what older versions and the experiments of December used is in the history. Same rows, same calls, 414 tests pass.
 - **Being rebuilt since 11:01 for the next fit:** every written conversation, with rounds 24 and 25 of this morning (4,109 conversations: remarks in words of a request, nodes told by place, exceptions, "connect them"). The list of words is remade: 7,538.
 
 ## Known wrong on the page
