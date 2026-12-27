@@ -199,6 +199,11 @@ read for each part; `_words_table`, only its table of words; each with `_modern`
 | --- | ---: | ---: | ---: | ---: |
 | wireVSS, reads the syntax | 74.4 | 93.0 | 94.2 | 87.6 |
 | `_words`, the whole of DistilBERT | **78.4** | 93.3 | 95.8 | 89.0 |
+| `_words_table`, only its table of words | **78.8** | 93.9 | 95.5 | 89.3 |
+
+The table alone is as good as the whole model, so nothing has to run beside the policy: 30,522 words of 192 numbers, once the matrix that reads them is known, some 6 MB. The trials
+after it change one thing of `_words_table`: `_direct`, the meaning goes to the policy by a matrix of its own and not in the sum of the wire; `_role`, the wire also says what the
+reading makes of the word. `_words_bare` tells whether the meaning matters or only that the words stand in place of the syntax.
 
 **The full fit** had the form before this: holes read, `_named`. `tools/simulation/starts162/calls.py` holds the way out and the holes for `whole.py`, `models/wireVSA/calls.mjs`
 and `models/common/holes.mjs` for the page; `exact.sh` finds the same scores in both, tools and arguments, to 0.0003. Two differences from the trials: a wire known to every

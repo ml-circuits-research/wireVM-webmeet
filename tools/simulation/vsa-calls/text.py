@@ -12,6 +12,8 @@ spread 1 over the trained words, and carried to 1,024 by a fixed random matrix, 
     _words_table    only its table of words: the same vector for a word in every sentence, nothing to run but a lookup
     _modern         with either of them: ModernBERT-base (150 million numbers) in place of DistilBERT (66 million)
     _words_bare     position alone, no meaning
+    _direct         with a meaning: it does not go into the sum of the wire; the policy reads its 768 numbers by a matrix of its own (owner, 13:01)
+    _role           also ROLE*verb, head, dependent, modifier or marker, what the reading of soplang-nlu makes of the word (owner, 13:01)
     _words_beside   the meanings and the positions, and the syntax stays"""
 import json
 from pathlib import Path
@@ -43,24 +45,28 @@ def meanings(texts, table, modern=False, device='cuda'):
     return out, first
 
 class Words:
-    def __init__(self, S, D, atoms_of, seed_of, kind, modern=False, never=None, device='cuda'):
+    def __init__(self, S, D, atoms_of, seed_of, kind, modern=False, never=None, direct=False, roles=False, device='cuda'):
+        self.direct, self.roles, self.names, self.said = direct, roles, ['']+['verb', 'head', 'dependent', 'modifier', 'marker', 'auxiliary', 'negation', 'conjunction', 'discourse', 'complement', 'other'], 0
         self.never = never   # a class of wire that no argument may name: what a wire taken out is said to be
         assert kind in ('whole', 'table', 'bare'); self.modern = modern; self.S, self.D, self.kind, self.device, self.sets = S, D, kind, device, []; T = lambda x: torch.from_numpy(atoms_of(np.array(x, np.int64))).to(device).float()
         self.word = T([seed_of('rword')])[0]; self.places = T([seed_of('rposition')])[0]*T([seed_of(f'vPLACE {k}') for k in range(2048)])
+        self.role = T([seed_of('rrole')])[0]*T([seed_of('vROLE '+k) for k in self.names]); self.role[0] = 0
         g = torch.Generator().manual_seed(162); self.carry = (torch.randn(768, D, generator=g)/768**.5).to(device)
     def add(self, b, folder, ids, keep_syntax):
         """What stands in each cell of each row of a pack: the places of its words, and whether the policy sees it at all."""
         rows = {}
         for l in open(Path(folder)/'words.jsonl'): r = json.loads(l); rows[r['id']] = r
         assert not [i for i in ids if i not in rows or 'error' in rows[i]], 'a row without its words'
-        start = np.cumsum(b.lens)-b.lens; gone = np.zeros(int(b.lens.sum()), bool); cell, place, share, texts, lost = [], [], [], [], 0
+        start = np.cumsum(b.lens)-b.lens; gone = np.zeros(int(b.lens.sum()), bool); cell, place, share, texts, lost, base, roles = [], [], [], [], 0, [], []
         for j, i in enumerate(ids):
-            r = rows[i]; words = [w for w, _ in r['words']]; texts.append(words); assert r['cells'] <= b.lens[j]
+            r = rows[i]; words = [w[0] for w in r['words']]; texts.append(words); base.append(self.said); self.said += len(words)
+            if self.roles: roles += [self.names.index(w[2]) if w[2] in self.names else len(self.names)-1 for w in r['words']]
+            assert r['cells'] <= b.lens[j]
             for c, kind, text, _ in r['wires']:
                 if kind != 'vm.value': gone[start[j]+c] = not keep_syntax; continue
                 found = [k for p, q in spans(words, text) for k in range(p, q+1)]; lost += not found
                 cell += [start[j]+c]*len(found); place += found; share += [1/max(1, len(found))]*len(found)
-        b.said = dict(gone=gone, cell=np.array(cell, np.int64), place=np.array(place, np.int64), share=np.array(share, np.float32), many=np.bincount(cell, minlength=len(gone)), texts=texts); b.said['first'] = np.cumsum(b.said['many'])-b.said['many']; self.sets.append(b)
+        b.said = dict(gone=gone, cell=np.array(cell, np.int64), place=np.array(place, np.int64), share=np.array(share, np.float32), many=np.bincount(cell, minlength=len(gone)), texts=texts, base=np.array(base), role=np.array(roles, np.int64)); b.said['first'] = np.cumsum(b.said['many'])-b.said['many']; self.sets.append(b)
         order = np.argsort(b.said['cell'], kind='stable'); assert (order == np.arange(len(order))).all(), 'cells out of order'; return lost
     def ready(self, trained):
         """The meanings of all the words, brought to the same scale with what the trained rows say. trained: for each pack, which rows."""
@@ -68,8 +74,7 @@ class Words:
         whole, held = meanings([t for b in self.sets for t in b.said['texts']], self.kind == 'table', self.modern); row = 0; mine = np.zeros(len(whole), bool)
         for b, js in zip(self.sets, trained):
             for j, t in enumerate(b.said.pop('texts')):
-                b.said.setdefault('base', []).append(held[row]); mine[held[row]:held[row]+len(t)] = j in js; row += 1
-            b.said['base'] = np.array(b.said['base'])
+                assert held[row] == b.said['base'][j]; mine[held[row]:held[row]+len(t)] = j in js; row += 1
         some = whole[torch.from_numpy(np.flatnonzero(mine)[::max(1, int(mine.sum()//200000))]).to(self.device)].float(); mean, spread = some.mean(0), some.std(0).clamp_min(1e-4)
         self.means = torch.cat([((whole[n:n+65536].float()-mean)/spread).clamp(-6, 6).half() for n in range(0, len(whole), 65536)])
     def hidden(self, b, js, L):
@@ -79,8 +84,10 @@ class Words:
         (vectors, terms, sizes), (ids, graph), types, a, y = whole; s, S, (n, L) = b.said, self.S, ids.shape; device = self.device
         new = torch.cat((vectors[:S+1], vectors[ids.ravel()])).float(); count = torch.cat((sizes[:S+1], sizes[ids.ravel()])).clone(); there = np.arange(L) < b.lens[js][:, None]; at = np.where(there, b.starts[js, None]+np.arange(L), 0)
         many = np.where(there, s['many'][at], 0).ravel(); cell = np.repeat(np.arange(n*L), many); e = np.repeat(s['first'][at].ravel()-(np.cumsum(many)-many), many)+np.arange(many.sum()); T = lambda x: torch.from_numpy(np.ascontiguousarray(x)).to(device); to, place = T(cell)+S+1, s['place'][e]
-        new.index_add_(0, to, self.places[T(np.minimum(place, 2047))]); count = count+torch.cat((count.new_zeros(S+1), T(many+(many > 0)*(self.kind != 'bare'))))
-        if self.kind != 'bare': new.index_add_(0, to, (self.means[T(s['base'][js][cell//L]+place)].float() @ self.carry)*self.word*T(s['share'][e])[:, None])
+        new.index_add_(0, to, self.places[T(np.minimum(place, 2047))]); count = count+torch.cat((count.new_zeros(S+1), T(many*(1+self.roles)+(many > 0)*(self.kind != 'bare' and not self.direct))))
+        if self.roles: new.index_add_(0, to, self.role[T(s['role'][s['base'][js][cell//L]-s['base'][0]+place])])
+        if self.direct: self.flat = torch.zeros(len(new), 768, device=device).index_add_(0, to, self.means[T(s['base'][js][cell//L]+place)].float()*T(s['share'][e])[:, None])
+        elif self.kind != 'bare': new.index_add_(0, to, (self.means[T(s['base'][js][cell//L]+place)].float() @ self.carry)*self.word*T(s['share'][e])[:, None])
         ids = torch.where(T(there), S+1+torch.arange(n*L, device=device).view(n, L), 0); self.gone = T(self.hidden(b, js, L)); width = S+L; seen = torch.cat((torch.zeros(n, S, dtype=torch.bool, device=device), self.gone), 1)[a]
         types = torch.where(torch.cat((torch.zeros(n, S, dtype=torch.bool, device=device), self.gone), 1), torch.full_like(types, self.never), types)
         off = seen[graph[0]//width, graph[0] % width] | seen[graph[1]//width, graph[1] % width]
