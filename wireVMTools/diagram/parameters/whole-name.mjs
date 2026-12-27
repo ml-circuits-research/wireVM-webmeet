@@ -8,7 +8,7 @@ import lookup from '../lookup-book.mjs'
 
 const outer=new Set([...book.nameBoundary,...book.listJoin,...book.nameLead,...book.nameOrder])
 const title=p=>/^[\p{Lu}\p{N}]/u.test(p.value)
-const spoken=p=>p&&!p.symbol&&!p.roles.some(r=>['verb','auxiliary','marker','discourse','conjunction'].includes(r))
+const spoken=p=>p&&!p.symbol&&!['verb','auxiliary','marker','discourse','conjunction'].includes(p.kind)
 // Verbs of connection that the reader sometimes attaches to the name before them.
 const linking=new Set([book.endDependency,book.endSubject,book.directSubject].flatMap(t=>Object.keys(t??{})))
 const edge=p=>spoken(p)&&!outer.has(p.key)&&!(linking.has(p.key)&&p.value===p.key)
@@ -59,17 +59,15 @@ function resolvedName(c,scene,a,context){
       !!a.target&&(Object.hasOwn(book.steps,p.key)||book.measure.includes(p.key))
     // The reader takes a lower-case name in a list for an imperative verb: "cart, then checkout". A verb with a
     // subject or an auxiliary is a real one: "We hired", "is delivered".
-    const stated=p=>p.links.some(l=>l.role==='subject')||
-      all.some(q=>q!==p&&q.roles.includes('auxiliary')&&q.wires.some(w=>p.wires.includes(w)))
+    const stated=p=>p.chunk.under.some(c=>c.role==='subject'||c.kind==='auxiliary')
     // The discourse role is left out: the reader gives it to a word it cannot place, a name at a line end too.
-    const grammar=p=>p.roles.some(r=>r==='auxiliary'||r==='marker'||r==='conjunction')||
-      p.roles.includes('verb')&&stated(p)
+    const grammar=p=>['auxiliary','marker','conjunction'].includes(p.kind)||p.kind==='verb'&&stated(p)
     const none=p=>!p.literal&&(p.value===p.key?grammar(p)||small(p):!inside(p)&&small(p))
     const called=span=>book.nameOpen.includes(all[span[0].index-1]?.key)
     // In a rename the new name may follow the label and a form of "to be": "Soldering iron is now cementing".
     // There the role the reader gives the word says nothing; a word of the editor or of the grammar is still none.
-    const be=span=>(q=>!!a.target&&!!q&&book.nameBoundary.includes(q.key)&&q.roles.some(r=>r==='verb'||r==='auxiliary'))(
-      all[span[0].index-(all[span[0].index-1]?.roles.includes('modifier')?2:1)])
+    const be=span=>(q=>!!a.target&&!!q&&book.nameBoundary.includes(q.key)&&(q.kind==='verb'||q.kind==='auxiliary'))(
+      all[span[0].index-(all[span[0].index-1]?.kind==='modifier'?2:1)])
     const unnamed=span=>!called(span)&&(be(span)?span.every(p=>!p.literal&&p.value===p.key&&small(p)):span.every(none))
     if(spans.every(unnamed))
       throw Object.assign(Error('“'+hint+'” is not written as a name, so '+(a.target?'nothing was renamed.':'no node was added for it.')),
@@ -122,7 +120,7 @@ function resolvedName(c,scene,a,context){
     let [i,j]=[spans[0][0].index,spans[0].at(-1).index]
     const [a0,b0]=[i,j]
     // The rest of the one nominal that the syntax reader gave this word.
-    const joined=(p,q)=>near(p,q)&&p.wires.some((w,k)=>p.types[k]==='syntax.nominal'&&q.wires.includes(w))
+    const joined=(p,q)=>near(p,q)&&p.kind==='nominal'&&p.chunk===q.chunk
     // Only a word that the writing shows to be a part of a name is added. In lower case nothing but the nominal of
     // the reader says where a name ends, and "motor channels into spin test" is one nominal there up to "channels".
     // A name keeps its style: no lower-case word after a capitalised one, nothing after its number.
@@ -153,7 +151,7 @@ function resolvedName(c,scene,a,context){
   // read as "Tenor" and "sax 35" was not: there was nothing to point at but the piece, so the rule completes it.
   if(chosen){
     const span=r?.decision==='rule'?occurrences(all,r.resolved.name)[0]:undefined
-    if(!span||span.length<=spans[0].length||span.slice(1).every((q,k)=>span[k].wires.some((w,n)=>span[k].types[n]==='syntax.nominal'&&q.wires.includes(w))))return kept()
+    if(!span||span.length<=spans[0].length||span.slice(1).every((q,k)=>q.kind==='nominal'&&q.chunk===span[k].chunk))return kept()
   }
   if(r?.decision!=='rule'||!spans.length)return r
   // The earlier rule may not put back a word that cannot begin or end a name.

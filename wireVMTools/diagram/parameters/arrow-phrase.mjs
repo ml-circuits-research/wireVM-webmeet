@@ -17,7 +17,7 @@ const outward=p=>is('away',p)||verb('outgoing',p),inward=p=>is('toward',p)&&p.ke
 // What the words after the word for the arrow say of its ends: rows of {id, role}. The phrase ends at a sign, at a
 // word that opens another clause, or where the words go on without a name.
 const sign=p=>p?.symbol?book.arrowSymbol[p.key]:undefined
-const acts=p=>plain(p)&&['verb','auxiliary'].some(r=>p.roles.includes(r))
+const acts=p=>plain(p)&&['verb','auxiliary'].includes(p.kind)
 function endsAfter(line,at,nameAt){
   const ends=[]
   let gap=[],role,i=at+1,doer=false
@@ -140,9 +140,9 @@ export function describedArrows(kinds,scene,parts,hits,names,focus){
   if(!word&&!['from','to'].every(role=>ends.some(e=>e.role===role)))return
   if(!several)return ends.length&&ends.length<3&&fit.length===1?{objects:[fit[0].id],reason:'an arrow told by its ends',
     // Said so plainly that a name inside the hint is an end: "edge into Mill" of "the edge into Mill".
-    sure:!head.roles.includes('verb')&&(ends.length===2||before.some(p=>book.determiner.includes(p.key)))}:undefined
+    sure:head.kind!=='verb'&&(ends.length===2||before.some(p=>book.determiner.includes(p.key)))}:undefined
   const open=line[at+1]
-  if(!ends.length&&!every&&(!before.length||is('relative',open)||plain(open)&&open.roles.includes('marker')&&!outward(open)))return
+  if(!ends.length&&!every&&(!before.length||is('relative',open)||plain(open)&&open.kind==='marker'&&!outward(open)))return
   // "All arrows that don't touch Kiln": those that the ends do not tell. "All arrows that are not dashed": not all of them.
   // Only up to a sign or a word that opens another part: "all the arrows, but not the one into Kiln" leaves one out.
   const stop=line.findIndex((p,i)=>i>at&&(nameAt.has(p)||p.symbol||joins(p)||book.exceptWord.includes(p.key))),denied=line.slice(at+1,stop<0?at+6:stop).some(negates)

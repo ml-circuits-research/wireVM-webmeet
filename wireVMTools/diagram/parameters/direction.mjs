@@ -1,7 +1,8 @@
 // Resolve an orientation only for the two IDs in a selected arrow call.
 // The two labels must be tied to the same operator or syntactic relation.
 import book from './book.mjs'
-import {field,folded,objectMentions,requestScope} from './scope.mjs'
+import {subjectsOf} from '../../common/chunks.mjs'
+import {field,folded,objectMentions,requestScope,unit} from './scope.mjs'
 
 export function evidence(parts,mentions,pair,scene){
   const labels=new Set(mentions.flatMap(m=>m.span))
@@ -29,17 +30,7 @@ export function evidence(parts,mentions,pair,scene){
     const ids=new Set(items.map(m=>m.id))
     if(ids.size===1)return items[0].id
   }
-  const at=(p,role)=>p.links.find(l=>l.role===role)?.to
-  const bound=(p,wire)=>{
-    if(!wire)return []
-    const group=new Set([wire])
-    for(const q of parts){
-      if(q.sentence!==p.sentence||!q.wires.includes(wire)||!q.types.includes('syntax.coordination'))continue
-      for(const link of q.links)if(link.role==='conjunct')group.add(link.to)
-    }
-    return [...new Set(anchors.filter(m=>m.span.some(w=>w.sentence===p.sentence&&
-      w.wires.some(id=>group.has(id)))).map(m=>m.id))]
-  }
+  const bound=groups=>[...new Set(anchors.filter(m=>m.span.some(w=>groups.includes(unit(w)))).map(m=>m.id))]
   function propose(from,to,markers,reason,immediate=false){
     if(!from||!to||from===to)return
     if(markers.some(m=>parts.some(w=>w.segment===m.segment&&!w.literal&&!labels.has(w)&&
@@ -48,7 +39,7 @@ export function evidence(parts,mentions,pair,scene){
     choices.push({from,to,markers,reason})
   }
   const directional=p=>!p.literal&&!labels.has(p)&&(
-    field(book.arrowSymbol,p.key)||p.types.includes('syntax.relation')&&field(book.endRole,p.key))
+    field(book.arrowSymbol,p.key)||p.kind==='marker'&&field(book.endRole,p.key))
   const between=(a,b)=>parts.some(w=>w.index>a&&w.index<b&&directional(w))
   for(const p of parts){
     if(p.literal||labels.has(p))continue
@@ -60,21 +51,21 @@ export function evidence(parts,mentions,pair,scene){
       else propose(right,left,[p],'adjacent arrow symbol',true)
       continue
     }
-    if(!p.types.includes('syntax.relation'))continue
+    if(p.kind!=='marker')continue
     const role=field(book.endRole,p.key)
     if(!role)continue
-    const head=at(p,'from'),tail=at(p,'to')
-    if(!head||!tail)continue
+    const tied=p.chunk.ties,head=tied[0]?.verb
+    if(!tied.length)continue
     const left=adjacent(p,-1),right=adjacent(p,1)
     if(left&&right&&left!==right){
       if(role==='to')propose(left,right,[p],'adjacent endpoints',true)
       else propose(right,left,[p],'adjacent endpoints',true)
     }
-    const objects=bound(p,tail)
+    const objects=bound(tied)
     if(!objects.length)continue
-    const sources=bound(p,head)
+    const sources=bound([head])
     for(const a of sources)for(const b of objects){
-      if(!anchors.some(m=>m.id===a&&m.span.some(w=>w.sentence===p.sentence&&w.wires.includes(head)&&
+      if(!anchors.some(m=>m.id===a&&m.span.some(w=>unit(w)===head&&
         w.index<p.index&&!between(w.index,p.index))))continue
       if(role==='to')propose(a,b,[p],'directed relation')
       else propose(b,a,[p],'directed relation')
@@ -84,7 +75,7 @@ export function evidence(parts,mentions,pair,scene){
   // Two prepositions can share one governor. Coordination can attach
   // several target nouns to one marker. None authorizes another call.
   for(const left of relations)for(const right of relations){
-    if(left.role!=='from'||right.role!=='to'||left.head!==right.head||left.p.sentence!==right.p.sentence)continue
+    if(left.role!=='from'||right.role!=='to'||left.head!==right.head||!left.head&&left.p.segment!==right.p.segment)continue
     if(left.p.index>right.p.index||between(left.p.index,right.p.index))continue
     for(const a of left.objects)for(const b of right.objects)
       propose(a,b,[left.p,right.p],'endpoints on the same relation')
@@ -94,11 +85,9 @@ export function evidence(parts,mentions,pair,scene){
   // the object transferred by the subject. Do not assume that every verb
   // means a transfer or that every use of an auxiliary is passive.
   for(const verb of parts){
-    if(verb.literal||labels.has(verb)||!verb.types.includes('syntax.clause')||!verb.roles.includes('verb'))continue
-    const subject=bound(verb,at(verb,'subject'))
+    if(verb.literal||labels.has(verb)||verb.kind!=='verb')continue
+    const {under}=verb.chunk,subject=bound(subjectsOf(verb.chunk)),complement=under.filter(c=>c.role==='complement')
     if(!subject.length)continue
-    const complement=at(verb,'complement')
-    const member=p=>p.sentence===verb.sentence&&p.wires.some(w=>verb.wires.includes(w))
     const subjectRole=field(book.endSubject,verb.key)
     const active=subjectRole||field(book.endDependency,verb.key)||field(book.directSubject,verb.key)
     const passive=field(book.passiveSubject,verb.key)
@@ -108,15 +97,14 @@ export function evidence(parts,mentions,pair,scene){
         else propose(b,a,markers,reason)
       }
     }
-    if(active&&complement)connect(active,bound(verb,complement),[verb],'subject and object of a directed verb')
-    if(passive&&parts.some(p=>member(p)&&p.roles.includes('auxiliary'))){
-      for(const p of parts)if(p.sentence===verb.sentence&&!p.literal&&!labels.has(p)&&
-        p.types.includes('syntax.relation')&&verb.wires.includes(at(p,'from'))&&book.agentMarker.includes(p.key))
-        connect(passive,bound(p,at(p,'to')),[verb,p],'passive subject and agent')
+    if(active&&complement.length)connect(active,bound(complement),[verb],'subject and object of a directed verb')
+    if(passive&&under.some(c=>c.kind==='auxiliary')){
+      for(const p of parts)if(!p.literal&&!labels.has(p)&&p.kind==='marker'&&p.chunk.ties[0]?.verb===verb.chunk&&book.agentMarker.includes(p.key))
+        connect(passive,bound(p.chunk.ties),[verb,p],'passive subject and agent')
     }
     for(const {p,role,head,objects} of relations){
       if(p.sentence!==verb.sentence||p.index<=verb.index)continue
-      if(!verb.wires.includes(head)&&!(subjectRole&&complement===head))continue
+      if(head!==verb.chunk&&!(subjectRole&&complement.includes(head)))continue
       if(subjectRole===role)continue
       connect(role==='to'?'from':'to',objects,[verb,p],'subject and directed endpoint')
     }

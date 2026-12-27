@@ -1,7 +1,7 @@
 // A name hint points into the selected SOP reading. Quoted atoms already
 // preserve spelling and punctuation. Compounds can belong to longer names.
 import book from './book.mjs'
-import {folded,note,occurrences,targetScope,words} from './scope.mjs'
+import {folded,note,occurrences,targetScope,together as attached,words} from './scope.mjs'
 const quoted=p=>p.literal&&p.literal!=='compound'
 const opener=p=>p&&!quoted(p)&&(p.symbol?book.labelSign:book.nameOpen).includes(p.key)
 const joins=p=>book.nameJoin.includes(p.key)
@@ -11,7 +11,6 @@ const title=p=>{
   return first&&(first!==first.toLowerCase()||first>='0'&&first<='9')
 }
 const neighbor=(p,q)=>p.segment===q.segment&&p.index+1===q.index&&!q.boundary
-const attached=(p,q)=>p.wires.some(w=>q.wires.includes(w))
 
 export function completeLabel(c,scene,a,context){
   const hint=a.name??a.value
@@ -51,13 +50,13 @@ export function completeLabel(c,scene,a,context){
   const namePart=i=>{
     const p=parts[i]
     if(!free(p)||p.symbol||quoted(p)||!title(p))return false
-    if(p.roles.some(r=>['verb','auxiliary','discourse','marker'].includes(r)))return false
+    if(['verb','auxiliary','discourse','marker'].includes(p.kind))return false
     return !(starts(i)&&(lead(p)||vocabulary(p)))
   }
   const plain=i=>{
     const p=parts[i]
     return free(p)&&!p.symbol&&!quoted(p)&&!lead(p)&&!vocabulary(p)&&
-      !book.negative.includes(p.key)&&p.types.includes('syntax.nominal')
+      !book.negative.includes(p.key)&&p.kind==='nominal'
   }
   const runs=[]
   for(const span of seeds){
@@ -94,7 +93,7 @@ export function completeLabel(c,scene,a,context){
     if(opened&&!vocabulary(parts[left])){
       // A relation may introduce a whole group. Its initial lower-case
       // modifier is weak evidence for expanding a capitalized name.
-      if(!title(parts[left])||!parts[first-1].roles.includes('marker'))left=first
+      if(!title(parts[left])||parts[first-1].kind!=='marker')left=first
       while(plain(right+1)&&!title(parts[right+1])&&neighbor(parts[right],parts[right+1]))right++
     }
     const selected=parts.slice(left,right+1)

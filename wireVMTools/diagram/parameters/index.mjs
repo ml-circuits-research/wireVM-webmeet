@@ -64,20 +64,18 @@ function renamed(c,scene,op,a,context){
   if(scene.objects.some(o=>o.kind==='node'&&o.id!==node.id&&folded(o.label)===folded(name)))
     refuse('“'+name.trim()+'” is already the name of another node, so “'+node.label+'” keeps its name.','another node carries the name')
   const fresh=occurrences(context.parts,name).flat(),old=occurrences(context.parts,node.label).flat()
-  const slots=(w,key)=>w.slots.filter(([k])=>k===key).map(([,,v])=>v)
-  for(const rows of context.sentences??[])for(const w of rows){
-    const verb=folded(slots(w,'verb')[0])
-    if(w.type!=='syntax.clause'||[verb,folded(slots(w,'auxiliary')[0])].some(v=>book.copula.includes(v)))continue
+  for(const v of context.chunks.flat()){
+    const helper=v.under.find(c=>c.kind==='auxiliary')
+    if(v.kind!=='verb'||[v,helper].some(c=>book.copula.includes(c?.key)))continue
     // "Reversal should replace Fall from power" and "Reversal becomes the new name for it" give the name, whoever is the
     // subject: 826 taught rows that this rule refused until 26 December, 19:00.
-    if(formAmong(verb,book.replaceVerb)||context.parts.some(p=>!p.literal&&p.sentence===fresh[0]?.sentence&&book.nameNoun.includes(p.key)))continue
-    const subjects=slots(w,'subject'),complements=slots(w,'complement')
+    if(formAmong(v.key,book.replaceVerb)||context.parts.some(p=>!p.literal&&p.sentence===fresh[0]?.sentence&&book.nameNoun.includes(p.key)))continue
     // Only where the clause acts on the node itself. The name as the subject of another clause may be a naming all
     // the same, "In the end Parser won by a small margin": 54 taught rows that a wider form refused.
-    // What the clause acts on: its complements, and what a relation leads to from it or from one of them: "Mr Abel
+    // What the clause acts on: its complements, and what hangs from it or from one of them by a marker: "Mr Abel
     // drove his tractor to the post office" renamed Post office to Mr Abel on the staged page of 25 December.
-    const reached=[...complements,...rows.filter(r=>r.type==='syntax.relation'&&slots(r,'from').some(id=>id===w.id||complements.includes(id))).flatMap(r=>slots(r,'to'))]
-    if(fresh.some(p=>p.wires.some(id=>subjects.includes(id)))&&old.some(p=>p.wires.some(id=>reached.includes(id))))
+    const acted=c=>c.verb===v&&c.role!=='subject'||c.verb?.verb===v&&c.verb.role==='complement'&&!c.role
+    if(fresh.some(p=>p.chunk.verb===v&&p.chunk.role==='subject')&&old.some(p=>p.kind==='nominal'&&acted(p.chunk)))
       refuse('That tells what “'+name.trim()+'” did to “'+node.label+'”, so I renamed nothing.','the new name is the subject of a clause that acts on the node')
   }
 }

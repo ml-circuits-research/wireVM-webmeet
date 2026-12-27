@@ -7,89 +7,77 @@ import book from './parameters/book.mjs'
 
 const fold=s=>String(s??'').trim().normalize('NFKC').toLowerCase()
 const has=(list,word)=>list.includes(fold(word))
-const slots=(w,key)=>w.slots.filter(([k])=>k===key).map(([,,v])=>v)
 
-// sentences: the reading of the message, a list of wires for each sentence. value: the subject the policy
+// chunks: the groups of the message, a list for each sentence. value: the subject the policy
 // pointed at, as it stands in the message: "I", "my son", "son", "Ines".
 // Returns named, the name the speaker gave for himself, and relations {from,to,label}. An end is
 // {speaker:true}, {back:true} for "he", "she", "it", "they", or {label}.
-export function told(sentences,value){
+export function told(chunks,value){
   const wanted=fold(value),relations=[]
   let named,subjects=0
-  for(const rows of sentences){
-    const wires=new Map(rows.map(w=>[w.id,w]))
-    const phrase=w=>[...slots(w,'dependent'),...slots(w,'head')].join(' ')
-    // The name of a node: the words of the nominal without its determiners. Where the nominal ends in a name,
-    // "my neighbour Ines", "her daughter Mila", the node is the name with the capitalised words before it,
-    // "Ines", "Old Pell": the same person is then one node however she is introduced.
-    const label=w=>{
-      const words=[...slots(w,'dependent').filter(v=>!has(book.determiner,v)),...slots(w,'head')]
-      const capital=v=>/^\p{Lu}/u.test(v)
-      let from=0
-      if(words.length>1&&capital(words.at(-1))){
-        from=words.length-1
-        while(from>0&&capital(words[from-1]))from--
+  // The name of a node: the words of the nominal without its determiners. Where the nominal ends in a name,
+  // "my neighbour Ines", "her daughter Mila", the node is the name with the capitalised words before it,
+  // "Ines", "Old Pell": the same person is then one node however she is introduced.
+  const label=g=>{
+    const all=g.value.split(' '),words=all.filter((v,i)=>i===all.length-1||!has(book.determiner,v))
+    const capital=v=>/^\p{Lu}/u.test(v)
+    let from=0
+    if(words.length>1&&capital(words.at(-1))){
+      from=words.length-1
+      while(from>0&&capital(words[from-1]))from--
+    }
+    const name=words.slice(from).join(' ')
+    return name.charAt(0).toUpperCase()+name.slice(1)
+  }
+  // The noun of a nominal: its last word, before a number, "Depot 6".
+  const number=v=>/^\p{N}/u.test(v),headOf=g=>g.value.split(' ').findLast((v,i)=>!i||!number(v))
+  // acted: the nominal is what the subject acts on. "He" as a subject is the one told about before; "it" or
+  // "them" as the thing acted on could be anything said before, so it gives no node.
+  function end(g,acted){
+    const head=headOf(g)
+    if(has(book.firstPerson,head))return {speaker:true}
+    if(has(book.thirdPerson,head))return acted?undefined:{back:true}
+    if(has(book.emptyHead,head)||number(head))return
+    return {label:label(g)}
+  }
+  // "I" and "we" are the same speaker: a sketch of either reads every clause the speaker tells of himself.
+  // The policy may point at the whole nominal, at its head, or at its last words: "my neighbour Ines",
+  // "Ines", "neighbour Ines".
+  const matches=g=>{
+    if(has(book.firstPerson,wanted))return has(book.firstPerson,headOf(g))
+    const words=g.key.split(' ')
+    return fold(label(g))===wanted||words.some((_,i)=>words.slice(i).join(' ')===wanted)
+  }
+  const same=(a,b)=>a.speaker&&b.speaker||a.back&&b.back||a.label&&fold(a.label)===fold(b.label)
+  const relate=(from,groups,verb)=>{
+    for(const a of from)for(const b of groups.map(g=>end(g,true)).filter(Boolean))if(!same(a,b)&&!relations.some(r=>same(r.from,a)&&same(r.to,b)&&r.label===verb))
+      relations.push({from:a,to:b,label:verb})
+  }
+  for(const groups of chunks)for(const clause of groups){
+    if(clause.kind!=='verb'||!['declarative','nonfinite'].includes(clause.form)||clause.negated)continue
+    const under=clause.under.filter(g=>!g.negated),argument=(c,role)=>c.under.filter(g=>g.kind==='nominal'&&g.role===role&&!g.negated)
+    const about=argument(clause,'subject')
+    if(!about.some(matches))continue
+    subjects++
+    const from=about.filter(matches).map(g=>end(g)).filter(Boolean)
+    if(!from.length)continue
+    const said=clause.key
+    if(has(book.copula,said)){
+      // "I'm Sam": the name of the speaker. "Sam is Leo's dad": Sam, dad, Leo.
+      for(const part of argument(clause,'complement')){
+        const owners=part.under.filter(g=>g.kind==='nominal'&&has(book.possessive,g.marker)),head=headOf(part)
+        if(owners.length)relate(from,owners,fold(head))
+        else if(from[0].speaker&&!named&&/^\p{Lu}/u.test(head)&&!part.value.includes(' ')&&!has(book.emptyHead,head))named=head
       }
-      const name=words.slice(from).join(' ')
-      return name.charAt(0).toUpperCase()+name.slice(1)
+      continue
     }
-    const nominals=id=>{
-      const w=wires.get(id)
-      if(w?.type==='syntax.coordination')return slots(w,'conjunct').flatMap(nominals)
-      return w?.type==='syntax.nominal'?[w]:[]
-    }
-    // acted: the nominal is what the subject acts on. "He" as a subject is the one told about before; "it" or
-    // "them" as the thing acted on could be anything said before, so it gives no node.
-    function end(w,acted){
-      const head=slots(w,'head').join(' ')
-      if(has(book.firstPerson,head))return {speaker:true}
-      if(has(book.thirdPerson,head))return acted?undefined:{back:true}
-      if(!head||has(book.emptyHead,head)||/^\p{N}/u.test(head))return
-      return {label:label(w)}
-    }
-    const ends=id=>nominals(id).map(w=>end(w,true)).filter(Boolean)
-    // "I" and "we" are the same speaker: a sketch of either reads every clause the speaker tells of himself.
-    // The policy may point at the whole nominal, at its head, or at its last words: "my neighbour Ines",
-    // "Ines", "neighbour Ines".
-    const matches=w=>{
-      if(has(book.firstPerson,wanted))return has(book.firstPerson,slots(w,'head').join(' '))
-      const words=fold(phrase(w)).split(' ')
-      return fold(label(w))===wanted||words.some((_,i)=>words.slice(i).join(' ')===wanted)
-    }
-    const same=(a,b)=>a.speaker&&b.speaker||a.back&&b.back||a.label&&fold(a.label)===fold(b.label)
-    const relate=(from,to,verb)=>{
-      for(const a of from)for(const b of to)if(!same(a,b)&&!relations.some(r=>same(r.from,a)&&same(r.to,b)&&r.label===verb))
-        relations.push({from:a,to:b,label:verb})
-    }
-    const links=rows.filter(w=>w.type==='syntax.relation')
-    for(const clause of rows){
-      if(clause.type!=='syntax.clause'||!['declarative','nonfinite'].includes(slots(clause,'form')[0])||slots(clause,'negation').length)continue
-      const about=slots(clause,'subject').flatMap(nominals)
-      if(!about.some(matches))continue
-      subjects++
-      const from=about.filter(matches).map(w=>end(w)).filter(Boolean)
-      if(!from.length)continue
-      const verb=slots(clause,'verb').join(' ')
-      if(has(book.copula,verb)){
-        // "I'm Sam": the name of the speaker. "Sam is Leo's dad": Sam, dad, Leo.
-        for(const part of slots(clause,'complement').flatMap(nominals)){
-          const owners=links.filter(r=>slots(r,'from')[0]===part.id&&has(book.possessive,slots(r,'marker')[0])).flatMap(r=>ends(slots(r,'to')[0]))
-          const head=slots(part,'head').join(' ')
-          if(owners.length)relate(from,owners,fold(head))
-          else if(from[0].speaker&&!named&&/^\p{Lu}/u.test(head)&&!slots(part,'dependent').length&&!has(book.emptyHead,head))named=head
-        }
-        continue
-      }
-      const said=fold(verb)
-      for(const id of slots(clause,'complement'))relate(from,ends(id),said)
-      for(const r of links)if(slots(r,'from')[0]===clause.id){
-        const to=wires.get(slots(r,'to')[0]),marker=slots(r,'marker').join(' ')
-        // "saw my son waiting": the one who waits. A clause joined by "while" or "because" tells its own.
-        if(to?.type==='syntax.clause'){if(!marker)relate(from,slots(to,'subject').flatMap(ends),said)}
-        // A phrase put before the subject sets the scene, when or where: "In August a seal found the ropes".
-        else if(marker&&!has(book.subordinator,marker)&&!has(book.possessive,marker)&&!about.some(w=>rows.indexOf(r)<rows.indexOf(w)))
-          relate(from,ends(to?.id),said+' '+fold(marker))
-      }
+    relate(from,argument(clause,'complement'),said)
+    for(const g of under)if(!g.role&&(g.kind==='verb'||g.kind==='nominal')){
+      // "saw my son waiting": the one who waits. A clause joined by "while" or "because" tells its own.
+      if(g.kind==='verb'){if(!g.marker)relate(from,argument(g,'subject'),said)}
+      // A phrase put before the subject sets the scene, when or where: "In August a seal found the ropes".
+      else if(g.marker&&!has(book.subordinator,g.marker)&&!has(book.possessive,g.marker)&&!about.some(a=>groups.indexOf(g)<groups.indexOf(a)))
+        relate(from,[g],said+' '+fold(g.marker))
     }
   }
   return {named,relations,subjects}

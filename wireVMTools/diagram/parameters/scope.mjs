@@ -1,47 +1,54 @@
 // Only the selected diagram provider sees this projection. The coordinates and
-// attachments come from the validated SOP reading. There is no command parser.
+// attachments come from the validated SOP reading, as chunks. There is no command parser.
 import book from './book.mjs'
+import {groupsOf} from '../../common/chunks.mjs'
 export const folded=value=>String(value??'').trim().normalize('NFKC').toLowerCase()
 export const field=(table,key)=>Object.hasOwn(table,key)?table[key]:undefined
 export const words=parts=>parts.map(p=>p.value).join(' ')
+// The words of a message in order, each with its group (common/chunks.mjs) and the kind of that group; a word of
+// marking or joining is a group of its own. head: the last word of a nominal. A segment ends at a pause, at a word of
+// joining and where the verb changes.
 export function requestScope(sentences){
-  const parts=[]
+  const parts=[],chunks=[]
   for(const [sentence,rows] of sentences.entries()){
-    const wires=new Map(rows.map(w=>[w.id,w]))
-    const clause=new Map()
-    for(const w of rows)if(w.type==='syntax.clause'){
-      clause.set(w.id,w.id)
-      for(const [,kind,id] of w.slots)if(kind==='ref'&&wires.get(id)?.type==='syntax.nominal'){
-        if(!clause.has(id))clause.set(id,w.id)
-        else if(clause.get(id)!==w.id)clause.set(id,null)
-      }
-    }
+    const known=new Set(rows.map(w=>w.id)),order=rows.sourceOrder??[]
+    if(order.some(p=>!p.wires.length||p.wires.some(id=>!known.has(id))))throw Error('Unbound diagram parameter')
+    const groups=groupsOf(rows),of=[]
+    for(const c of groups)for(const i of c.parts)of[i]=c
+    chunks.push(groups)
     let section=0,owner
-    for(const p of rows.sourceOrder??[]){
-      const ids=p.wires.filter(id=>wires.has(id))
-      if(!ids.length||ids.length!==p.wires.length)throw Error('Unbound diagram parameter')
-      const owners=new Set(ids.map(k=>clause.get(k)).filter(Boolean))
-      const current=owners.size===1?[...owners][0]:undefined
-      const previous=parts.at(-1)
-      if(ids.some(id=>wires.get(id).type==='syntax.coordination')||
-        p.boundary&&!p.literal&&!previous?.literal&&!p.symbol&&!previous?.symbol||
+    for(const [i,p] of order.entries()){
+      const chunk=of[i],{kind}=chunk,current=clauseOf(chunk,groups),previous=parts.at(-1)
+      if(kind==='conjunction'||p.boundary&&!p.literal&&!previous?.literal&&!p.symbol&&!previous?.symbol||
         current&&owner&&current!==owner){
         section++
         owner=undefined
       }
       owner=current??owner
-      const roles=ids.flatMap(id=>wires.get(id).slots.filter(([,t,s])=>t==='str'&&folded(s)===folded(p.value)).map(([k])=>k))
-      const links=ids.flatMap(id=>wires.get(id).slots.filter(([,kind])=>kind==='ref').map(([role,,to])=>({role,to})))
-      parts.push({...p,index:parts.length,key:folded(p.value),segment:sentence+'.'+section,sentence,roles,links,
-        types:ids.map(id=>wires.get(id).type)})
+      parts.push({...p,index:parts.length,key:folded(p.value),segment:sentence+'.'+section,sentence,chunk,kind,
+        head:kind==='nominal'&&chunk.parts.at(-1)===i})
     }
   }
   // refusals: what a refused call established about the request, for the calls that follow in this part of the
   // message. Unlike the notes it outlives the call: a failed call takes its notes back.
-  // sentences: the reading itself, for a tool that reads clauses: the sketch of a story.
-  return {parts,notes:[],references:[],refusals:[],
+  // sentences: the reading itself, for the replies, which read its clauses (misc/acknowledge.mjs).
+  return {parts,chunks,notes:[],references:[],refusals:[],
     completeReading:sentences.completeReading,sentences}
 }
+// The verb whose clause a group is a part of: itself, the verb of a small word, the verb that it is the one argument of;
+// the names of a list may go on with a verb of their own. A piece without a verb is a clause all the same, "but not
+// Kiln", "Kiln a circle", and its first nominal stands for it.
+function clauseOf(c,groups){
+  const at=groups.indexOf(c),bare=g=>g?.role&&!g.verb
+  if(c.kind==='verb')return c
+  if(c.kind==='marker'||c.kind==='conjunction'||c.kind==='nominal'&&!c.role)return
+  if(c.kind==='negation'&&!c.verb?.negated)return (x=>x.marker?undefined:x)(groups.slice(at).find(x=>x.negated)??c)
+  if(c.negated||bare(c))return groups[groups.findLastIndex((g,i)=>i<at&&!bare(g))+1]
+  return c.kind==='nominal'&&c.verb.under.some(x=>x!==c&&x.kind==='nominal'&&x.role===c.role)?undefined:c.verb
+}
+// The group that a word counts for: its own, a small word for its verb, "is not", "make green".
+export const unit=p=>['nominal','verb'].includes(p.chunk.kind)?p.chunk:p.chunk.verb??p.chunk
+export const together=(p,q)=>unit(p)===unit(q)
 
 // Locate whole source spans, including repeated occurrences of the same value.
 // across: also where the words run over a cut inside their sentence, as a description may, "the thing that | feeds X".

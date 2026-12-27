@@ -16,7 +16,7 @@
 //     rid of Filtered Water"), or as a sentence of its own ("Dashboard.").
 //   Review of 24 December, 12:20: 12 of 30 notes on the hidden sets stood after a remark or a question.
 import book from './parameters/book.mjs'
-import {requestScope,objectMentions,occurrences} from './parameters/scope.mjs'
+import {requestScope,objectMentions,occurrences,unit} from './parameters/scope.mjs'
 import {outOfReach} from './parameters/negation.mjs'
 
 const lookups=new Set(['tool.draw-find','tool.draw-inspect','tool.draw-count','tool.draw-list'])
@@ -56,59 +56,30 @@ export function untouchedNodes(before,after,calls,reading,receipts=[]){
   const landmark=new Set(),queries=receipts.filter(r=>r.resolution?.rule==='lookup')
     .flatMap(r=>[r.resolution.hint?.query,r.resolution.resolved?.query]).filter(Boolean).map(String)
   for(const query of queries)for(const span of occurrences(parts,query))for(const p of span)landmark.add(p)
-  // The clauses of each sentence and the wires each one reaches through its arguments.
-  const slot=(w,key)=>w?.slots.find(([k])=>k===key)?.[2]
   const asked=span=>{
-    const rows=reading[span[0].sentence]??[],byId=new Map(rows.map(w=>[w.id,w]))
-    // A clause without a finite verb says what the clause it hangs on says.
-    const holder=clause=>{
-      let at=clause
-      for(const passed=new Set();slot(at,'form')==='nonfinite'&&!passed.has(at.id);){
-        passed.add(at.id)
-        const relation=rows.find(w=>w.type==='syntax.relation'&&w.slots.some(([k,kind,to])=>k==='to'&&kind==='ref'&&to===at.id))
-        const from=byId.get(slot(relation,'from'))
-        const up=from?.type==='syntax.clause'?from:
-          rows.find(w=>w.type==='syntax.clause'&&w.id!==at.id&&w.slots.some(([,kind,to])=>kind==='ref'&&to===at.id))
-        if(!up)break
-        at=up
-      }
-      return at
-    }
+    const groups=scope.chunks[span[0].sentence]
     let stated=false
-    for(const clause of rows){
-      if(clause.type!=='syntax.clause')continue
-      const seen=new Set(),queue=[clause.id]
-      while(queue.length){
-        const w=byId.get(queue.pop())
-        if(!w||seen.has(w.id))continue
-        seen.add(w.id)
-        for(const [,kind,to] of w.slots)if(kind==='ref'&&(byId.get(to)?.type!=='syntax.clause'))queue.push(to)
+    for(const p of span){
+      // What the node hangs from, one after the other. A word of a clause itself, its verb or an address before it, is no
+      // argument of that clause. What hangs from no verb stands in a typed note.
+      for(let at=unit(p);at;at=at.verb){
+        if(!at.verb&&at.kind==='nominal'&&(at.role||at.marker))return true
+        if(at.verb?.kind!=='verb')continue
+        // A clause without a finite verb says what the clause it hangs on says.
+        let top=at.verb
+        while(top.form==='nonfinite'&&top.verb?.kind==='verb')top=top.verb
+        // A question is put to the editor when its subject is a speaker: "Can you ...", "Could we ...".
+        const subject=top.under.find(c=>c.role==='subject')
+        if(top.form==='interrogative'?book.speaker.includes(subject?.key):top.form!=='declarative')return true
+        stated=true
+        // "The one that feeds Kiln": what a clause acts on is an argument of that clause alone.
+        if(at.role)break
       }
-      // A relation hangs on what it starts from: follow it from there to its end.
-      for(let grown=true;grown;){
-        grown=false
-        for(const w of rows)if(w.type==='syntax.relation'&&!seen.has(w.id)&&w.slots.some(([k,kind,to])=>k==='from'&&kind==='ref'&&seen.has(to))){
-          seen.add(w.id)
-          for(const [,kind,to] of w.slots)if(kind==='ref')seen.add(to)
-          grown=true
-        }
-      }
-      // Reached as an argument: a word of the clause itself, its verb or an address before it, is no argument.
-      if(!span.some(p=>p.wires.some(id=>id!==clause.id&&seen.has(id)))){
-        if(span.some(p=>p.wires.includes(clause.id)))stated=true
-        continue
-      }
-      const top=holder(clause),form=slot(top,'form')
-      // A question is put to the editor when its subject is a speaker: "Can you ...", "Could we ...".
-      const request=form==='interrogative'?book.speaker.includes(String(slot(byId.get(slot(top,'subject')),'head')??'').toLowerCase()):
-        form!=='declarative'
-      if(request)return true
-      stated=true
     }
-    if(stated||rows.some(w=>w.type==='syntax.clause'))return false
+    if(stated||groups.some(c=>c.kind==='verb'||c.role||['auxiliary','modifier','discourse'].includes(c.kind)))return false
     // No clause in the sentence: a note, if it says more than the labels of the drawing.
     const named=new Set(mentions.flatMap(m=>m.span))
-    return parts.some(p=>p.sentence===span[0].sentence&&!named.has(p)&&!p.symbol&&!p.types.includes('syntax.coordination'))
+    return parts.some(p=>p.sentence===span[0].sentence&&!named.has(p)&&!p.symbol&&p.kind!=='conjunction')
   }
   const left=new Map()
   for(const {id,span} of mentions){

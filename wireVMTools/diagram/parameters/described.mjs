@@ -98,7 +98,7 @@ function besideName(kinds,gap,tail){
 // span: the words of the hint in the message. Returns the nodes and the reason, or nothing.
 export function describedNodes(c,scene,span,context,focus=''){
   // The hint may begin with the verb of the request, "Delete everything": the description starts after it.
-  while(span.length>1&&span[0].roles.includes('verb')&&!span[0].literal)span=span.slice(1)
+  while(span.length>1&&span[0].kind==='verb'&&!span[0].literal)span=span.slice(1)
   const kinds=defaults.kind,nodes=scene.objects.filter(o=>o.kind==='node'),edges=scene.objects.filter(o=>o.kind==='edge')
   const {parts}=context,names=objectMentions(parts,scene),inName=new Set(names.flatMap(m=>m.span))
   if(!nodes.length||!span.length||span[0].literal||inName.has(span[0]))return
@@ -111,7 +111,7 @@ export function describedNodes(c,scene,span,context,focus=''){
   // the same nominal, a place in the order or a look, belongs to the description. Without it another node was changed.
   if(isHead(kinds,span[0]))for(let i=from-1;i>=0;i--){
     const p=line[i]
-    if(p.symbol||p.literal||inName.has(p)||!p.wires.some((id,k)=>p.types[k]==='syntax.nominal'&&span.at(0).wires.includes(id))||
+    if(p.symbol||p.literal||inName.has(p)||p.kind!=='nominal'||p.chunk!==span[0].chunk||
       !Object.keys(descriptionFields(c,[p.key])??{}).length)break
     span=[p,...span]
   }

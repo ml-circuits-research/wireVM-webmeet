@@ -2,7 +2,7 @@
 // of a duplicated endpoint, consult its successful lookups from this turn.
 import book from './book.mjs'
 import lookup from '../lookup-book.mjs'
-import {field,note,objectMentions,occurrences,question,requestScope} from './scope.mjs'
+import {field,note,objectMentions,occurrences,question,requestScope,together,unit} from './scope.mjs'
 import {pairDirection} from './direction.mjs'
 
 // "Add a second arrow from Import to Balance", "another arrow", "one more arrow": the request asks for an arrow
@@ -12,7 +12,7 @@ export function anotherArrow(c,context){
   const all=context.completeReading?requestScope(context.completeReading).parts:context.parts
   const arrow=p=>!p.literal&&!p.symbol&&(kinds[p.key]==='edge'||book.nodeWord.includes(p.key)&&!book.nodeNoun.includes(p.key))
   return all.some(p=>!p.literal&&!p.symbol&&book.againWord.includes(p.key)&&
-    all.some(q=>q.sentence===p.sentence&&q.wires[0]===p.wires[0]&&arrow(q)))
+    all.some(q=>together(p,q)&&arrow(q)))
 }
 
 export function arrowParameters(scene,a,context,foreign){
@@ -49,7 +49,7 @@ export function arrowParameters(scene,a,context,foreign){
       const left=local.filter(t=>t.span.at(-1).index<p.index).sort((x,y)=>y.span.at(-1).index-x.span.at(-1).index)[0]
       const right=local.filter(t=>t.span[0].index>p.index).sort((x,y)=>x.span[0].index-y.span[0].index)[0]
       if(left&&right&&left.id!==right.id){
-        const connected=t=>t.span.some(q=>q.segment===p.segment||p.links.some(l=>q.wires.includes(l.to)))
+        const connected=t=>t.span.some(q=>q.segment===p.segment||q.chunk.role&&q.chunk.verb===p.chunk||p.chunk.ties?.some(c=>c===q.chunk||c.verb===q.chunk))
         if(connected(left)&&connected(right)){
           const ends=order==='from'?{from:left.id,to:right.id}:{from:right.id,to:left.id}
           dependency.push({marker:p,ends})
@@ -64,15 +64,11 @@ export function arrowParameters(scene,a,context,foreign){
       if(left&&right&&left.id!==right.id)orient(p,right.id,symbol)
       continue
     }
-    const relation=p.types.includes('syntax.relation')&&field(book.endRole,p.key)
-    const subject=p.types.includes('syntax.clause')&&field(book.endSubject,p.key)
+    const relation=p.kind==='marker'&&field(book.endRole,p.key),subject=p.kind==='verb'&&field(book.endSubject,p.key)
     if(!relation&&!subject)continue
-    for(const {role,to} of p.links){
-      if(role!==(relation?'to':'subject'))continue
-      for(const {id,span} of anchors){
-        if(span.some(q=>q.sentence===p.sentence&&q.wires.includes(to)))orient(p,id,relation||subject)
-      }
-    }
+    // One group: of a list, "to Kiln, Glaze and Oven", each member may be the end of another arrow.
+    const [end,...list]=relation?p.chunk.ties:p.chunk.under.filter(c=>c.role==='subject')
+    if(!list.length)for(const {id,span} of anchors)if(span.some(q=>unit(q)===end))orient(p,id,relation||subject)
   }
   // A marker on a different pair in a coordinated command is not evidence.
   // Prefer the smallest segment containing both anchors and that relation.

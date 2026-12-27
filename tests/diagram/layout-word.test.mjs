@@ -2,7 +2,7 @@
 // policy accuracy.
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {wire,str} from '../../wireVMTools/common/wires.mjs'
+import {wire,str,ref} from '../../wireVMTools/common/wires.mjs'
 import {initial} from '../../wireVMTools/diagram/scene.mjs'
 import {requestScope,parameters} from '../../wireVMTools/diagram/parameters/index.mjs'
 const c={ink:{red:1},cat:{style:{}},book:{shape:{circle:1},scale:{small:1}},parameterRules:{layout:true}}
@@ -29,8 +29,8 @@ test('a hint beside the layout word is put right from the request, where it name
   // "Arrange everything as a heart", the policy pointing at "Arrange".
   assert.equal(axis('Arrange','Arrange','everything','as','a','heart'),'heart')
   // Two layouts in the request and none in the hint: the hint stays.
-  const rows=[wire('e','syntax.nominal',str('head','everything')),wire('n','syntax.nominal',str('dependent','a'),str('head','ring')),wire('m','syntax.nominal',str('dependent','a'),str('head','grid'))]
-  rows.sourceOrder=[['everything','e'],['a','n'],['ring','n'],['or','n'],['a','m'],['grid','m']].map(([value,k],i)=>({value,first:i,last:i,wires:[k]}))
+  const rows=[wire('e','syntax.nominal',str('head','everything')),wire('n','syntax.nominal',str('dependent','a'),str('head','ring')),wire('m','syntax.nominal',str('dependent','a'),str('head','grid')),wire('o','syntax.coordination',str('conjunction','or'),ref('conjunct','n'),ref('conjunct','m'))]
+  rows.sourceOrder=[['everything','e'],['a','n'],['ring','n'],['or','o'],['a','m'],['grid','m']].map(([value,k],i)=>({value,first:i,last:i,wires:[k]}))
   assert.equal(parameters(c,scene,'layout',{members:['obj1','obj2'],axis:'everything'},requestScope([rows])).axis,'everything')
 })
 test('of two layout words in a hint, the one that ends a nominal of the message is the layout',()=>{
@@ -49,8 +49,8 @@ test('of two layout words in a hint, the one that ends a nominal of the message 
 test('no word of the book, or words of two layouts, leave the hint for the editor to answer',()=>{
   assert.equal(axis('nice shape','nice','shape'),'nice shape')
   // "a grid or a ring": two nominals, each ending with a layout.
-  const either=[wire('n','syntax.nominal',str('dependent','a'),str('head','grid')),wire('m','syntax.nominal',str('dependent','a'),str('head','ring'))]
-  either.sourceOrder=[['a','n'],['grid','n'],['or','n'],['a','m'],['ring','m']].map(([value,k],i)=>({value,first:i,last:i,wires:[k]}))
+  const either=[wire('n','syntax.nominal',str('dependent','a'),str('head','grid')),wire('m','syntax.nominal',str('dependent','a'),str('head','ring')),wire('o','syntax.coordination',str('conjunction','or'),ref('conjunct','n'),ref('conjunct','m'))]
+  either.sourceOrder=[['a','n'],['grid','n'],['or','o'],['a','m'],['ring','m']].map(([value,k],i)=>({value,first:i,last:i,wires:[k]}))
   assert.equal(parameters(c,scene,'layout',{members:['obj1','obj2'],axis:'a grid or a ring'},requestScope([either])).axis,'a grid or a ring')
   // Without the rule the hint is not read.
   assert.equal(parameters({...c,parameterRules:{name:true}},scene,'layout',{members:['obj1','obj2'],axis:'circle'},said('circle')).axis,'circle')

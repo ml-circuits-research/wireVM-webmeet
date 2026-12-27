@@ -60,7 +60,7 @@ function candidates(c,scope){
       if(factor){
         // A fraction in an unrelated nominal is descriptive. Require a
         // measurement unit, axis or a verbal/modifier reading of the factor.
-        if(!axis&&!marked(book.measure)&&!p.roles.some(r=>r==='verb'||r==='modifier'))continue
+        if(!axis&&!marked(book.measure)&&p.kind!=='verb'&&p.kind!=='modifier')continue
         insert({factor,...axis?{axis}:{}},[p,...axes])
       }else if((direction||inc||dec)&&!(key==='larger'&&marked(book.named))){
         if((key==='up'||key==='down')&&!marked(book.measure))continue

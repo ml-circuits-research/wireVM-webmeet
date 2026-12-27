@@ -6,7 +6,7 @@ import references from '../reference-book.mjs'
 import {lookupObjects,describedObjects,descriptionFields,nodesThatFit} from '../lookup.mjs'
 import book from './book.mjs'
 import register from '../register-book.mjs'
-import {folded,objectMentions,occurrences,words,note} from './scope.mjs'
+import {folded,objectMentions,occurrences,together,words,note} from './scope.mjs'
 import {describedNodes,isEdge,looksIn,negates} from './described.mjs'
 import {describedArrows} from './arrow-phrase.mjs'
 import said from '../described-book.mjs'
@@ -24,18 +24,10 @@ function arrowByEnds(c,scene,parts,hits,labels){
   const kinds=defaults.kind
   const head=hits.find(p=>!p.literal&&!p.symbol&&(kinds[p.key]==='edge'||book.nodeWord.includes(p.key)&&!book.nodeNoun.includes(p.key)))
   if(!head)return
-  const line=parts.filter(p=>p.sentence===head.sentence)
-  // The verb that has the nominal of the arrow as an argument.
-  const verbs=line.filter(p=>p.roles.includes('verb')&&p.links.some(l=>head.wires.includes(l.to)))
-  const from=new Set([...head.wires,...verbs.flatMap(p=>p.wires)])
-  // What each relation that starts there leads to, with its marker; a coordination gives its members.
-  const reached=[]
-  for(const q of line){
-    if(!q.types.includes('syntax.relation')||!q.links.some(l=>l.role==='from'&&from.has(l.to)))continue
-    let ids=q.links.filter(l=>l.role!=='from').map(l=>l.to)
-    for(const k of line)if(k.types.includes('syntax.coordination')&&k.wires.some(w=>ids.includes(w)))ids=[...ids,...k.links.map(l=>l.to)]
-    for(const m of labels)if(!m.focus&&m.span.some(p=>p.wires.some(w=>ids.includes(w))))reached.push({id:m.id,role:book.endRole[q.key]})
-  }
+  // What hangs by a marker from its nominal, or from the verb that has it as an argument.
+  const arrow=head.chunk,from=[arrow,arrow.role&&arrow.verb]
+  const reached=labels.flatMap(m=>m.focus?[]:m.span.map(p=>p.chunk).filter(g=>g.marker&&!g.role&&from.includes(g.verb))
+    .map(g=>({id:m.id,role:book.endRole[folded(g.marker)]})))
   const place=id=>Math.min(...labels.filter(m=>m.id===id&&!m.focus).map(m=>parts.indexOf(m.span[0])))
   const between=ids=>{
     const list=[...new Set(ids)].sort((a,b)=>place(a)-place(b))
@@ -201,8 +193,7 @@ function lookedUp(c,scene,query,focus,context){
       // All of those that the description fits: "every red node" is the red nodes and no other. "Remove every red
       // node." deleted the first four nodes of a drawing, three of them grey (25 December). The hint may hold a
       // part of the description, "all the grey": the rest of its nominal is read with it.
-      const wires=new Set(hits.flatMap(p=>p.wires.filter((id,i)=>p.types[i]==='syntax.nominal')))
-      const nominal=parts.filter(p=>!p.symbol&&p.wires.some(id=>wires.has(id)))
+      const groups=new Set(hits.filter(p=>p.kind==='nominal').map(p=>p.chunk)),nominal=parts.filter(p=>!p.symbol&&groups.has(p.chunk))
       // The word for the kind is no description: "arrow" is also the name of a shape. What follows it is not said of it: "Make all red nodes circles" may be read as one nominal.
       // Nor does what stands before the word for all, "Diamonds for the whole set", or after a word of exception.
       const line=folded(nominal.length?words(nominal):query).split(' ').filter((w,i,all)=>!all.slice(1,i+1).some(k=>book.exceptWord.includes(k))),named=line.slice(Math.max(0,line.findIndex(w=>book.universal.includes(w)))),end=named.findIndex(w=>kinds[w]||book.nodeWord.includes(w))
@@ -228,9 +219,7 @@ function lookedUp(c,scene,query,focus,context){
       const run=whole&&kind==='node'?parts.slice(parts.indexOf(whole)+1).filter(p=>p.sentence===whole.sentence):[],both=looksIn(c,run)
       if(both.looks.length>1&&(kinds[run[both.taken]?.key]==='node'||said.head.includes(run[both.taken]?.key)))fits=[...new Set(both.looks.flatMap(l=>nodesThatFit(c,scene.objects.filter(o=>o.kind==='node'),l)))].map(o=>o.id)
       // "Every node that isn't linked with Kiln": a condition that nothing here reads. It is not all of them.
-      const condition=!barred.size&&whole&&(context.sentences?.[whole.sentence]??[]).some(w=>w.type==='syntax.relation'&&
-        w.slots.some(([k,,v])=>k==='marker'&&said.relative.includes(folded(v)))&&w.slots.some(([k,,v])=>k==='from'&&whole.wires.includes(v))&&
-        context.sentences[whole.sentence].some(x=>x.type==='syntax.clause'&&w.slots.some(([k,,v])=>k==='to'&&v===x.id)))
+      const condition=!barred.size&&whole&&whole.chunk.under.some(c=>c.kind==='verb'&&said.relative.includes(folded(c.marker)))
       const denied=whole&&nominal.some(p=>nominal.indexOf(p)>nominal.indexOf(whole)&&negates(p))
       if(condition||denied)return receipt({status:'missing',objects:[],basis:[]},hits.length?{span:hits}:null,'rule','all that meet a condition which is not read',!segment)
       // "All but the last three", "everything except the red ones": what is left out is told by a description.
@@ -289,7 +278,7 @@ function lookedUp(c,scene,query,focus,context){
   // different nominal elsewhere in the sentence is not evidence of identity.
   const shared=available.filter(t=>t.span.some(p=>hits.includes(p)))
   const linked=available.filter(t=>t.span.every(p=>local.includes(p))&&
-    t.span.some(p=>hits.some(h=>p.segment===h.segment&&p.wires.some(id=>h.wires.includes(id)))))
+    t.span.some(p=>hits.some(h=>p.segment===h.segment&&together(p,h))))
   const choices=shared.length?shared:linked
   if(new Set(choices.map(t=>t.id)).size!==1)
     return receipt(direct,null,'hint','no unique reference',false)

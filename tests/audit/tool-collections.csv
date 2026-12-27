@@ -690,7 +690,8 @@ wireVMTools/common/register.mjs,protocol,"[""objects"",""basis=mentioned before"
 wireVMTools/common/register.mjs,protocol,"[""objects"",""basis=the rest of what was mentioned""]",Field names of the register of the conversation.
 wireVMTools/common/register.mjs,protocol,"[""objects"",""basis=order of mention""]",Field names of the register of the conversation.
 wireVMTools/common/register.mjs,protocol,"[""objects"",""basis=made by this request""]",Field names of the register of the conversation.
-wireVMTools/diagram/parameters/whole-name.mjs,protocol,"[""verb"",""auxiliary"",""marker"",""discourse"",""conjunction""]",SOP slot roles that cannot extend a proposed name.
+wireVMTools/diagram/parameters/whole-name.mjs,protocol,"[""verb"",""auxiliary"",""marker"",""discourse"",""conjunction""]",Kinds of a syntactic chunk that cannot extend a proposed name.
+wireVMTools/diagram/parameters/whole-name.mjs,protocol,"[""auxiliary"",""marker"",""conjunction""]",Kinds of a syntactic chunk that are grammar and no name.
 wireVMTools/profiling/scores.mjs,protocol,"[""(?:ing|ed|s)$"",""pattern""]",Fields of the terms of a profile dimension that the tool reads to score more dimensions of an answer.
 wireVMTools/profiling/sequence.mjs,protocol,"[""type=tool.profile-infer"",""args"",""byTool""]","The call the profile tool makes itself for a further dimension of an answer, where the release names terms (owner, 24 December: the tool chooses profile scores for the demo)."
 models/profiling/interview/links.mjs,training,"[""agent-data.jsonl"",""agent-transfer.jsonl""]",The two files of visitors of interview-v1 and the fields of the written table of dimensions that go together.
@@ -909,3 +910,7 @@ wireVMTools/diagram/parameters/book.mjs,protocol,"[""touch"",""change"",""alter"
 wireVMTools/diagram/parameters/book.mjs,protocol,"[""alone"",""untouched"",""unchanged"",""unharmed"",""intact"",""exempt"",""aside""]","Beside a name, the node stays as it was: ""Kiln unchanged"", ""leave Kiln alone"" (negation.mjs)."
 wireVMTools/diagram/parameters/book.mjs,protocol,"[""forget"",""miss"",""omit""]","Denied beside a name, the node is taken in: ""do not forget Kiln"" (negation.mjs)."
 wireVMTools/diagram/parameters/book.mjs,protocol,"[""as"",""be"",""out""]","After a name and a verb of leaving or ""let"": ""leaving Kiln as it is"", ""let Kiln be"" (negation.mjs)."
+wireVMTools/common/chunks.mjs,protocol,"[""auxiliary=auxiliary"",""modifier=modifier"",""negation=negation"",""discourse=discourse"",""marker=marker"",""conjunction=conjunction""]",String slots of the syntax schema whose words become a small word of the same kind among the syntactic chunks.
+wireVMTools/common/chunks.mjs,protocol,"[""subject"",""complement""]","The two roles of an argument in the syntax schema, kept by the syntactic chunks."
+wireVMTools/diagram/parameters/scope.mjs,protocol,"[""nominal"",""verb""]",Kinds of a syntactic chunk that stand for themselves; any other word counts for its verb.
+wireVMTools/diagram/untouched.mjs,protocol,"[""auxiliary"",""modifier"",""discourse""]",Kinds of a syntactic chunk that make a sentence more than the labels of the drawing.

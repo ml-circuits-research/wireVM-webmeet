@@ -17,10 +17,10 @@ export const countOf=key=>{
   return n&&['cardinal','numeral','group'].includes(n.kind)&&Number.isInteger(n.value)?n.value:Object.hasOwn(book.vagueCount,key)?book.vagueCount[key]:undefined
 }
 // "a couple of", "a bunch of", "a dozen of": the quantity is a noun of its own before the group.
-const amount=p=>p&&!p.literal&&p.roles.includes('head')&&countOf(p.key)!==undefined
+const amount=p=>p&&!p.literal&&p.head&&countOf(p.key)!==undefined
 export function quantityOf(c,context,hint){
   const line=context.parts.filter(p=>!p.symbol)
-  const group=p=>line.filter(q=>q.sentence===p.sentence&&q.wires[0]===p.wires[0])
+  const group=p=>line.filter(q=>q.chunk===p.chunk)
   // A word of grammar, of look, or one that sets no node apart.
   const says=p=>classesOf(p.key).length||book.anyNode.includes(p.key)||classify(c,{kind:'node'},p.key)
   for(const span of occurrences(line,hint)){
@@ -29,7 +29,7 @@ export function quantityOf(c,context,hint){
     if(amount(parts.at(-1))&&line[end+1]?.key==='of'&&line[end+2])[before,parts]=[parts,group(line[end+2])]
     else if(line[at-1]?.key==='of'&&amount(line[at-2]))before=group(line[at-2])
     const head=parts.at(-1),all=[...before??[],...parts]
-    if(!head.roles.includes('head')||all.some(p=>p.literal&&p.literal!=='compound')||span.some(p=>p.key!=='of'&&!all.includes(p)))continue
+    if(!head.head||all.some(p=>p.literal&&p.literal!=='compound')||span.some(p=>p.key!=='of'&&!all.includes(p)))continue
     // "Seven Circles", written so inside a sentence, is a name; "SEVEN CIRCLES PLEASE" is not.
     if(head.value!==head.key&&head.value!==head.value.toUpperCase()&&head.index)continue
     const node=book.nodeNoun.includes(head.key)||head.key==='ones',kind=node?undefined:classify(c,{kind:'node'},head.key)
@@ -65,7 +65,7 @@ export function quantityOf(c,context,hint){
         if(said){clear&&=!Object.hasOwn(after,said.property)&&!(said.property==='shape'&&(kind||!looksPlural(p.key)));after[said.property]=said.value}
         else if(p.sentence===head.sentence&&!p.literal&&!p.symbol&&(p.key==='in'||p.key==='both'||p.key==='they'||book.universal.includes(p.key)||book.copula.includes(p.key)||
           book.listJoin.includes(p.key)&&Object.keys(after).length))continue
-        else{if(apart&&p.sentence===head.sentence&&(p.key==='one'||p.roles.includes('marker')))clear=false;break}
+        else{if(apart&&p.sentence===head.sentence&&(p.key==='one'||p.kind==='marker'))clear=false;break}
       }
       if(clear)for(const [property,value] of Object.entries(after))look[property]??=value
     }

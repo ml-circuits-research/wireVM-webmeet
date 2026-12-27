@@ -104,7 +104,7 @@ export function seriesParameters(c,scene,a,context){
   // The number of nodes that the message states: a number before the word for nodes.
   // "Box Truck 35, Box Truck 36" has a number before "Box" too: the number and the word stand in one nominal.
   const counted=line.find((p,i)=>!p.literal&&whole(p.value)!==undefined&&line[i+1]&&book.nodeNoun.includes(line[i+1].key)&&
-    line[i+1].sentence===p.sentence&&line[i+1].wires[0]===p.wires[0])
+    line[i+1].chunk===p.chunk)
   const count=counted&&whole(counted.value)
   const noun=said.some(w=>book.nodeNoun.includes(w))
   for(let i=0;i<line.length;i++){

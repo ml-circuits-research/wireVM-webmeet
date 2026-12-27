@@ -7,11 +7,12 @@ import {untouchedNodes} from '../../wireVMTools/diagram/untouched.mjs'
 import {initial} from '../../wireVMTools/diagram/scene.mjs'
 import {wire,str,ref,atom} from '../../wireVMTools/common/wires.mjs'
 
-// A reading as the reader gives it: wires in the order of the text, each word of a string slot a part.
+// A reading as the reader gives it: wires in the order of the text, each word of a string slot a part, a marker or a
+// word of joining whole.
 const w=(id,type,...slots)=>wire(id,'syntax.'+type,...slots.map(([k,v])=>String(v).startsWith('→')?ref(k,String(v).slice(1)):k==='form'?atom(k,v):str(k,v)))
 function reading(...sentences){
   return sentences.map(rows=>{
-    const order=rows.flatMap(row=>row.slots.filter(s=>s[1]==='str').flatMap(s=>String(s[2]).split(' ').map(v=>[v,row.id])))
+    const order=rows.flatMap(row=>row.slots.filter(s=>s[1]==='str').flatMap(s=>(['marker','conjunction'].includes(s[0])?[s[2]]:String(s[2]).split(' ')).map(v=>[v,row.id])))
     rows.sourceOrder=order.map(([value,k],i)=>({value,first:i,last:i,wires:[k]}))
     return rows
   })
@@ -153,7 +154,7 @@ const said=text=>({parts:text.split(' . ').flatMap((sentence,s)=>{
   let boundary=false
   return sentence.split(' ').flatMap(word=>{
     if(word===','){boundary=true;return []}
-    const [value,verb]=word.split('/'),part={value,key:value.toLowerCase(),sentence:s,segment:s+'.0',boundary,roles:verb?['verb']:[],wires:[],links:[],types:[]}
+    const [value,verb]=word.split('/'),kind=verb?'verb':'nominal',part={value,key:value.toLowerCase(),sentence:s,segment:s+'.0',boundary,kind,chunk:{key:value.toLowerCase(),kind,under:[]}}
     boundary=false
     return [part]
   })
@@ -173,7 +174,7 @@ test('a node named beside no such sign, or taken in by it, is no exception',()=>
     'Make/v every node a circle and make/v Parser red','I wanted/v to keep/v Parser , no , drop/v all the nodes , including Parser','Lose/v everything , do not leave/v Parser behind','Why keep/v Parser . Bin/v the whole lot , Parser included','Do not forget/v Parser when you turn/v all the nodes into ellipses','Delete/v all the arrows leaving/v Parser','We looked/v at everything on the left side , Parser and Cache'])assert.deepEqual(left(text),[],text)
 })
 test('what is left out of a deletion of all is not deleted, and what is left out of a colour may be',()=>{
-  const context=text=>({...said(text),sentences:text.split(' . ').map(()=>[]),notes:[],references:[],refusals:[]}),remove=text=>parameters({...c,parameterRules:{negation:true}},scene,'delete',{target:id('Parser')},context(text))
+  const context=text=>({...said(text),chunks:text.split(' . ').map(()=>[]),notes:[],references:[],refusals:[]}),remove=text=>parameters({...c,parameterRules:{negation:true}},scene,'delete',{target:id('Parser')},context(text))
   assert.throws(()=>remove('Delete/v everything , just not Parser'),/Parser/)
   assert.equal(remove('Make/v everything gold , just not Parser . Delete/v Parser').target,id('Parser'))
 })

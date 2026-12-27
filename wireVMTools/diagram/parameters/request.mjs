@@ -13,23 +13,17 @@
 import book from './book.mjs'
 import lookup from '../lookup-book.mjs'
 
-const fold=s=>String(s??'').trim().normalize('NFKC').toLowerCase()
-const slots=(w,key)=>w.slots.filter(([k])=>k===key).map(([,,v])=>v)
-
 export function asksFor(c,context){
   const kinds=lookup.kind
-  return (context.sentences??[]).some(rows=>{
-    const wires=new Map(rows.map(w=>[w.id,w]))
-    const said=id=>wires.get(id)?.type==='syntax.nominal'?wires.get(id).slots.filter(s=>s[1]==='str').flatMap(s=>fold(s[2]).split(' ')):[]
-    const earlier=(id,w)=>id!==w.id&&wires.get(id)?.type==='syntax.clause'&&rows.indexOf(wires.get(id))<rows.indexOf(w)
-    const hangs=w=>rows.some(r=>r.type==='syntax.relation'&&!slots(r,'marker').length&&
-      [...slots(r,'from'),...slots(r,'to')].includes(w.id)&&[...slots(r,'from'),...slots(r,'to')].some(id=>earlier(id,w)))
-    return rows.some(w=>{
-      if(w.type==='syntax.nominal')return said(w.id).some(part=>Object.hasOwn(book.arrowSymbol,part))
-      if(w.type!=='syntax.clause')return false
-      const form=slots(w,'form')[0],speaker=slots(w,'subject').some(id=>said(id).some(k=>book.speaker.includes(k)))
-      return form==='imperative'&&!hangs(w)||form==='interrogative'&&speaker||
-        speaker&&slots(w,'complement').some(id=>said(id).some(k=>kinds[k]||book.nodeWord.includes(k)))
+  return context.chunks.some(groups=>{
+    const earlier=(a,b)=>a?.kind==='verb'&&groups.indexOf(a)<groups.indexOf(b)
+    const hangs=v=>!v.marker&&!v.role&&earlier(v.verb,v)||v.under.some(u=>!u.marker&&!u.role&&earlier(u,v))
+    return groups.some(g=>{
+      if(g.kind==='nominal')return g.key.split(' ').some(part=>Object.hasOwn(book.arrowSymbol,part))
+      if(g.kind!=='verb')return false
+      const said=role=>g.under.filter(x=>x.role===role).flatMap(x=>x.key.split(' ')),speaker=said('subject').some(k=>book.speaker.includes(k))
+      return g.form==='imperative'&&!hangs(g)||g.form==='interrogative'&&speaker||
+        speaker&&said('complement').some(k=>kinds[k]||book.nodeWord.includes(k))
     })
   })
 }

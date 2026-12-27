@@ -3,7 +3,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {asksRemoval} from '../../wireVMTools/diagram/parameters/removal.mjs'
 const said=(text,negated=[],names=[])=>({parts:text.split(' ').map((value,index)=>({value,key:value.toLowerCase(),index,sentence:0,literal:names.includes(value),
-  symbol:false,roles:negated.includes(value)?['negation']:[],types:[],wires:[]}))})
+  symbol:false,kind:negated.includes(value)?'negation':'nominal'}))})
 
 test('words of removing and of going ask for a deletion',()=>{
   for(const text of ['Lose Kiln','zap the star','every star should go','Kiln goes','take Kiln off','out with Kiln','dropping Kiln would help','Kiln can disappear'])
@@ -23,7 +23,7 @@ test('a word inside a quoted name is no sign',()=>{
 })
 
 test('a verb read together with its particle is a sign: "take away", "out of"',()=>{
-  const joined=(...keys)=>({parts:keys.map((key,index)=>({value:key,key,index,sentence:0,literal:/^[A-Z]/.test(key),symbol:false,roles:[],types:[],wires:[]}))})
+  const joined=(...keys)=>({parts:keys.map((key,index)=>({value:key,key,index,sentence:0,literal:/^[A-Z]/.test(key),symbol:false,kind:'nominal'}))})
   assert.equal(asksRemoval(joined('take away','Kiln')),true)
   assert.equal(asksRemoval(joined('get','Kiln','out of','there')),true)
   assert.equal(asksRemoval(joined('look at','Kiln')),false)
@@ -43,9 +43,8 @@ test('a word that only looks like a form of a word of removing is no sign',()=>{
 })
 
 test('the verb of a denied clause is no sign, except in a question',()=>{
-  const denied=form=>({sentences:[[{id:'x0',type:'syntax.clause',slots:[['form','atom',form],['negation','str','not'],['verb','str','erase']]}]],
-    parts:['Kiln','must','not','erase'].map((key,index)=>({value:key,key:key.toLowerCase(),index,sentence:0,literal:false,symbol:false,
-      roles:key==='not'?['negation']:key==='erase'?['verb']:[],types:[],wires:key==='Kiln'?['x1']:['x0']}))})
+  const denied=form=>({parts:['Kiln','must','not','erase'].map((key,index)=>({value:key,key:key.toLowerCase(),index,sentence:0,literal:false,symbol:false,
+      kind:key==='not'?'negation':key==='erase'?'verb':'nominal',chunk:{form,negated:true,under:[]}}))})
   assert.equal(asksRemoval(denied('declarative')),false)
   assert.equal(asksRemoval(denied('imperative')),false)
   assert.equal(asksRemoval(denied('interrogative')),true)
@@ -54,10 +53,9 @@ test('the verb of a denied clause is no sign, except in a question',()=>{
 test('"off" and "out of" that lead to a node ask for a link: "Ward hangs off Kiln"',()=>{
   // Each part: its words and what it is in the sentence. A subject stands before the verb, or is not said.
   const read=(...rows)=>{
-    const at=rows.findIndex(r=>r[1]==='verb'),subject=at>0?[['subject','ref','n']]:[]
-    return {sentences:[[{id:'c',type:'syntax.clause',slots:[['verb','str','v'],...subject]},{id:'n',type:'syntax.nominal',slots:[]}]],
-      parts:rows.map(([value,role='head',boundary=false],index)=>({value,key:value.toLowerCase(),index,sentence:0,segment:'0.0',boundary,literal:false,symbol:false,
-        roles:[role],types:[role==='verb'?'syntax.clause':role==='marker'?'syntax.relation':'syntax.nominal'],wires:[role==='verb'?'c':'n']}))}
+    const at=rows.findIndex(r=>r[1]==='verb'),under=at>0?[{kind:'nominal',role:'subject'}]:[]
+    return {parts:rows.map(([value,kind='nominal',boundary=false],index)=>({value,key:value.toLowerCase(),index,sentence:0,segment:'0.0',boundary,literal:false,symbol:false,
+      kind,chunk:{kind,under}}))}
   }
   const scene={objects:[{id:'obj1',kind:'node',label:'Kiln'},{id:'obj2',kind:'node',label:'Ward'}]}
   for(const rows of [
@@ -72,7 +70,7 @@ test('"off" and "out of" that lead to a node ask for a link: "Ward hangs off Kil
     [['you'],['take','verb'],['off','modifier'],['Kiln']],
     [['Ward'],['comes','verb'],['off','marker'],['board']],
     [['take','verb'],['Ward'],['out of','marker'],['it']],
-    [['take','verb'],['Ward'],['out','modifier'],['Kiln','head',true],['stays','verb']],
+    [['take','verb'],['Ward'],['out','modifier'],['Kiln','nominal',true],['stays','verb']],
     [['everything'],['goes','verb'],['except','marker'],['Kiln']],
     [['Ward'],['goes','verb']],
   ])assert.equal(asksRemoval(read(...rows),scene),true,rows.map(r=>r[0]).join(' '))

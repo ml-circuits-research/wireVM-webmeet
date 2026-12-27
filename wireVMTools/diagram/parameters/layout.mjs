@@ -16,7 +16,7 @@ export function layoutParameters(c,a,context){
   // Words of two layouts in the hint, "Line up the nodes in a column", "Put the diamond nodes in a row": the
   // layout is the one that a nominal of the message ends with, "a column", "a row" (review of 24 December, 15:09).
   if(named.length>1){
-    const heads=context.parts.filter(p=>!p.literal&&!p.symbol&&words.includes(p.key)&&p.roles.includes('head')).map(p=>p.key)
+    const heads=context.parts.filter(p=>!p.literal&&!p.symbol&&words.includes(p.key)&&p.head).map(p=>p.key)
     if(layouts(heads).length===1)named=layouts(heads)
   }
   // No layout word in the hint: the policy pointed beside it, "Arrange" in "Arrange everything as a heart".
@@ -25,7 +25,7 @@ export function layoutParameters(c,a,context){
   if(!named.length){
     const said=context.parts.filter(p=>!p.literal&&!p.symbol)
     const keys=said.map(p=>p.key),pairs=keys.slice(0,-1).map((k,i)=>k+' '+keys[i+1]),triples=keys.slice(0,-2).map((k,i)=>k+' '+keys[i+1]+' '+keys[i+2])
-    const heads=layouts(said.filter(p=>p.roles.includes('head')).map(p=>p.key)),all=layouts([...keys,...pairs,...triples])
+    const heads=layouts(said.filter(p=>p.head).map(p=>p.key)),all=layouts([...keys,...pairs,...triples])
     named=all.length===1?all:heads.length===1?heads:[]
     reason='the layout that the request names'
   }

@@ -2,7 +2,7 @@
 // exactly one of the installed properties of that kind of object.
 import defaults from '../lookup-book.mjs'
 import book from './book.mjs'
-import {field,folded,note,question,targetScope} from './scope.mjs'
+import {field,folded,note,question,targetScope,together} from './scope.mjs'
 
 // "Diamond-shaped", "gold-coloured": the first part of the compound is the value.
 export function classify(c,item,said){
@@ -69,7 +69,7 @@ export function propertyParameters(c,scene,a,context){
   if(kind==='colour'&&item.kind!=='edge'){
     const roles=available.filter(p=>field(book.inkRole,p.key)&&
       (!chosen||p.segment===chosen.parts[0].segment))
-    const attached=roles.filter(p=>used.some(q=>q.sentence===p.sentence&&q.wires.some(k=>p.wires.includes(k))))
+    const attached=roles.filter(p=>used.some(q=>together(p,q)))
     const cues=attached.length?attached:roles
     const sides=new Set(cues.map(p=>book.inkRole[p.key]))
     if(sides.size>1)return keep('several colour surfaces')

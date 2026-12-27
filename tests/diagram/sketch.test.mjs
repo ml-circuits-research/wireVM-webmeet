@@ -1,9 +1,15 @@
 // What the sketch reads from the clauses of a message, and the layout that fits a drawing.
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {told,fitting} from '../../wireVMTools/diagram/sketch.mjs'
+import {told as relate,fitting} from '../../wireVMTools/diagram/sketch.mjs'
+import {requestScope} from '../../wireVMTools/diagram/parameters/scope.mjs'
 
 const w=(id,type,...slots)=>({id,type,slots:slots.map(([k,v])=>[k,String(v).startsWith('→')?'ref':'str',String(v).replace(/^→/,'')])})
+// The wires stand in the order of the text, and so do the words of each.
+const told=(sentences,value)=>relate(requestScope(sentences.map(rows=>{
+  rows.sourceOrder=rows.flatMap(row=>row.slots.filter(([k,kind])=>kind==='str'&&k!=='form').flatMap(([,,v])=>v.split(' ').map(value=>({value,wires:[row.id]}))))
+  return rows
+})).chunks,value)
 // "I'm Sam, Leo's dad. I organize pickup at our primary school."
 const sam=[[
   w('w1','syntax.nominal',['head','I']),

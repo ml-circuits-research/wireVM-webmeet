@@ -21,26 +21,23 @@ export function asksRemoval(context,scene){
   const whole=context.completeReading?requestScope(context.completeReading):context
   const parts=whole.parts.filter(p=>!p.literal&&!p.symbol)
   // "Kiln you must not erase": the verb of a denied clause is no sign. In a question it is, "why don't you delete Kiln?"
-  const asked=p=>whole.sentences?.[p.sentence]?.some(w=>p.wires.includes(w.id)&&w.slots.some(([k,,v])=>k==='form'&&v==='interrogative'))
-  const denied=p=>p.roles.includes('verb')&&!asked(p)&&parts.some(q=>q.sentence===p.sentence&&q.roles.includes('negation')&&q.wires.some(w=>p.wires.includes(w)))
+  const denied=p=>p.kind==='verb'&&p.chunk.negated&&p.chunk.form!=='interrogative'
   // A verb read with its particle is one part: "take away".
   const holds=(list,from=parts)=>from.some(p=>p.key.split(' ').some(word=>formAmong(word,list)))
   const stated=parts.filter(p=>!denied(p))
   const named=new Set(scene?objectMentions(whole.parts,scene).map(m=>m.span[0]):[])
-  const wires=new Map((whole.sentences??[]).flat().map(w=>[w.id,w]))
-  const has=(p,role)=>p?.wires.some(id=>wires.get(id)?.slots.some(([k])=>k===role))
   const leads=p=>{
     const near=whole.parts.filter(q=>q.segment===p.segment),at=near.indexOf(p),before=near[at-1]
     // "goes off Kiln": the verb leads where its particle leads.
-    if(p.roles.includes('verb'))return !!near[at+1]&&formAmong(near[at+1].key.split(' ')[0],book.goingWord)&&leads(near[at+1])
-    const to=near[at+1],verb=before?.roles.includes('verb')
+    if(p.kind==='verb')return !!near[at+1]&&formAmong(near[at+1].key.split(' ')[0],book.goingWord)&&leads(near[at+1])
+    const to=near[at+1],verb=before?.kind==='verb'
     if(!to||to.boundary||!formAmong(p.key.split(' ')[0],book.goingWord))return false
     // "Take off Kiln": a verb with nobody before it, or with the one who is asked.
-    const asked=near.slice(0,at).filter(q=>q.types.includes('syntax.nominal')&&!book.speaker.includes(q.key))
-    if(verb&&!has(before,'subject')||!asked.length)return false
+    const asked=near.slice(0,at).filter(q=>q.kind==='nominal'&&!book.speaker.includes(q.key))
+    if(verb&&!before.chunk.under.some(c=>c.role==='subject')||!asked.length)return false
     return named.has(to)||verb&&book.thirdPerson.includes(to.key)
   }
   return holds(book.removeWord,stated)||holds(book.goingWord,stated.filter(p=>!leads(p)))||
-    holds(book.denialWord)&&parts.some(p=>p.roles.includes('negation')||classesOf(p.key).includes('negation')||book.negativePronoun.includes(p.key))||
+    holds(book.denialWord)&&parts.some(p=>p.kind==='negation'||classesOf(p.key).includes('negation')||book.negativePronoun.includes(p.key))||
     holds([...book.keepWord,...book.leaveWord,...book.stayWord])&&parts.some(p=>book.onlyWord.includes(p.key))
 }

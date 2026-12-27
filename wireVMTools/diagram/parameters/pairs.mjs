@@ -7,33 +7,20 @@ import {evidence} from './direction.mjs'
 
 // A clause with one subject and several objects states an arrow between the subject and each object, and none
 // between two objects: "Table invites Estimates, Series and Chair", "Hunger goes to Rice and to Menu". The objects
-// are the complements of the clause and the ends of the relations that start at it, through any coordination.
+// are the complements of the clause and what hangs from it by a marker.
 // The subject is the start of each arrow unless the verb is one that the book reads the other way.
 function hubPairs(parts,mentions){
   const found=[]
-  const refs=(p,role)=>p.links.filter(l=>l.role===role).map(l=>l.to)
-  const named=wire=>mentions.filter(m=>m.span.some(w=>w.wires.includes(wire)))
+  const named=(verb,ends)=>mentions.filter(m=>m.span.some(p=>p.chunk.verb===verb.chunk&&ends(p.chunk)))
   for(const verb of parts){
-    if(verb.literal||!verb.roles.includes('verb'))continue
-    const clause=verb.wires[verb.types.indexOf('syntax.clause')]
-    if(!clause)continue
-    const subject=new Set(refs(verb,'subject').flatMap(named).map(m=>m.id))
+    if(verb.literal||verb.kind!=='verb')continue
+    const subject=new Set(named(verb,c=>c.role==='subject').map(m=>m.id))
     if(subject.size!==1)continue
-    const same=parts.filter(p=>p.sentence===verb.sentence)
-    if(same.some(p=>!p.literal&&book.negative.includes(p.key)))continue
-    // The objects: the complements of the clause and the ends of the relations that start at the clause itself.
-    // A relation that starts at one of the objects, as in "goes to Room, which goes to Care", is another arrow.
-    const wires=new Set(refs(verb,'complement'))
-    for(const p of same)if(p.types.includes('syntax.relation')&&refs(p,'from').includes(clause))for(const w of refs(p,'to'))wires.add(w)
-    for(let more=true;more;){
-      more=false
-      for(const p of same){
-        if(!p.types.includes('syntax.coordination')||!p.wires.some(w=>wires.has(w)))continue
-        for(const w of refs(p,'conjunct'))if(!wires.has(w)){wires.add(w);more=true}
-      }
-    }
+    if(parts.some(p=>p.sentence===verb.sentence&&!p.literal&&book.negative.includes(p.key)))continue
+    // The objects: the complements of the clause and what hangs from the clause itself by a marker.
+    // What hangs so from one of the objects, as in "goes to Room, which goes to Care", is another arrow.
     const [hub]=subject
-    const objects=[...wires].flatMap(named).filter(m=>m.id!==hub).sort((a,b)=>a.span[0].index-b.span[0].index)
+    const objects=named(verb,c=>c.role==='complement'||!c.role&&c.marker).filter(m=>m.id!==hub).sort((a,b)=>a.span[0].index-b.span[0].index)
     const ids=[...new Set(objects.map(m=>m.id))]
     if(ids.length<2)continue
     const side=field(book.endDependency,verb.key)??field(book.directSubject,verb.key)??'from'
@@ -63,7 +50,7 @@ function plausible(parts,scene,stated,a){
   for(const [i,m] of mentions.entries()){
     const before=mentions[i-1],first=m.span[0].index
     const gap=before?parts.filter(p=>p.index>before.span.at(-1).index&&p.index<first):[]
-    const listed=before&&gap.every(p=>p.types.includes('syntax.coordination')||p.symbol&&!Object.hasOwn(book.arrowSymbol,p.key)||book.listJoin.includes(p.key))
+    const listed=before&&gap.every(p=>p.kind==='conjunction'||p.symbol&&!Object.hasOwn(book.arrowSymbol,p.key)||book.listJoin.includes(p.key))
     const opens=(n,k)=>stated.some(p=>p.from===n.id&&p.markers.some(q=>q.index===k))
     const own=before&&stated.find(p=>p.from===m.id&&p.markers[0].index>first)
     if(listed&&(!own||opens(before,own.markers[0].index)))groups.at(-1).push(m.id)

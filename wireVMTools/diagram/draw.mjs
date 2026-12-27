@@ -136,7 +136,7 @@ export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same,scope,regist
     // The switch of drawing from the discussion, in the register of the conversation. The policy selected the
     // tool; which of the two is asked stands in the wording: a word of stopping or a negation switches it off.
     check(c.extensions,'Discussion switch unavailable')
-    const off=(scope?.parts??[]).some(p=>!p.literal&&(book.discussionOff.includes(p.key)||book.negative.includes(p.key)||p.roles.includes('negation')))
+    const off=(scope?.parts??[]).some(p=>!p.literal&&(book.discussionOff.includes(p.key)||book.negative.includes(p.key)||p.kind==='negation'))
     story={...story,off}
     answer(off?'I will not draw from what you tell me. Say “draw what I say” to switch it back on.':'I will draw what you tell me.')
   }else if(op==='inspect'||op==='inventory'){
@@ -211,7 +211,7 @@ export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same,scope,regist
           answer(heard,'unchanged')
           return {scene,focus,pending,revision,matches,history,response,svg,story}
         }
-        const {named,relations}=told(scope?.sentences??[],a.subject)
+        const {named,relations}=told(scope?.chunks??[],a.subject)
         const node=k=>scene.objects.find(o=>o.id===k&&o.kind==='node')
         // A thing is the node of that name, or the one node whose name ends with it or with which it ends:
         // "the ferry" after "the small ferry". Two nodes that fit leave it a thing of its own.

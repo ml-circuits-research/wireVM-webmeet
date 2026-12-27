@@ -15,7 +15,7 @@ function sentence(rows,...order){
 }
 const labels=list=>list.map(o=>o.label)
 const order=()=>sentence([clause('c','imperative','Make',ref('complement','k')),
-  wire('k','syntax.coordination',str('conjunction','and'),ref('member','a'),ref('member','b')),nominal('a','Cache'),nominal('b','Queue')],
+  wire('k','syntax.coordination',str('conjunction','and'),ref('conjunct','a'),ref('conjunct','b')),nominal('a','Cache'),nominal('b','Queue')],
   ['Make','c'],['Cache','a'],['and','k'],['Queue','b'])
 test('a node named in an order and not acted on is left; one that changed or was an argument is not',()=>{
   const [after]=add(scene,'edge','',{start:id('Parser'),end:id('Lab')})
@@ -52,7 +52,7 @@ test('talk, a landmark, a bare label and a piece of a longer label do not count'
   assert.deepEqual(labels(untouchedNodes(scene,scene,[],[work])),['Lab Work'])
 })
 test('a question about the drawing, a comment and what a statement holds do not count; a question put to the editor does',()=>{
-  const question=(subject,...order)=>sentence([clause('c','interrogative','make',ref('subject','s'),ref('complement','a')),
+  const question=(subject,...order)=>sentence([clause('c','interrogative',order[2][0],ref('subject','s'),ref('complement','a')),
     nominal('s',subject),nominal('a','Cache')],...order)
   // "Can you make Cache red?" and "Can we ..." are put to the editor.
   assert.deepEqual(labels(untouchedNodes(scene,scene,[],[question('you',['Can','c'],['you','s'],['make','c'],['Cache','a'])])),['Cache'])

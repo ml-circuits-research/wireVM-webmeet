@@ -37,7 +37,7 @@ test('a side stretched without a number changes by a quarter, and by a number wr
 test('"twice as large" is one measure, the factor, and "as large as you can" names a size',()=>{
   const c={...runtime.host,parameterRules:{size:true}},scene=initial([['Office','navy']])
   const said=text=>{
-    const words=text.split(' '),rows=words.map((v,i)=>wire('x'+i,'syntax.nominal',str(v==='twice'?'modifier':'head',v)))
+    const words=text.split(' '),rows=words.map((v,i)=>v==='twice'?wire('x'+i,'syntax.clause',str('modifier',v)):wire('x'+i,'syntax.nominal',str('head',v)))
     rows.sourceOrder=words.map((value,i)=>({value,first:i,last:i,wires:['x'+i]}))
     return requestScope([rows])
   }
