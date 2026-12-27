@@ -1,7 +1,7 @@
 // words.mjs < ROWS.jsonl > WORDS.jsonl: for each row the wires of the message as the policy is shown them, in the order of the pack, with what the pack
 // keeps only as a hash: the text of every vm.value. For textVSA (owner, 27 December 2026, 12:29), which reads the words of a message and not its syntax.
 // Run with the same environment as `fit.py pack`, see words.sh. No call is run: the message stands before the first choice.
-// {id, cells, wires: [[cell, type, text, [cells it names]]]}, only vm.value, vm.evidence and syntax.* wires; words: the words of the message, the cells they stand in and their role.
+// {id, cells, wires: [[cell, type, text, [cells it names]]]}, only vm.value, vm.evidence and syntax.* wires; order: the words of the message with the cells they stand in.
 import assert from 'node:assert/strict'
 import {createInterface} from 'node:readline'
 import {withAcknowledgement} from '../../../wireVMTools/misc/acknowledgement.mjs'
@@ -23,8 +23,6 @@ Object.assign(runtime.host,{nominalSpans:true,sourceOrder:true,discussionFocus:t
 const questions=[...policyConfig.bank],active=await policy(runtime,'frozen',questions);versionEncoder(run,runtime.host,active.lib.config)
 // The words in order. A row of several sentences has a list for each.
 const said=list=>!list?[]:Array.isArray(list[0])?list.flatMap((l,s)=>l.map(o=>[o,s])):list.map(o=>[o,0])
-// What the reading makes of a word: the key it stands under in its wire, verb, head, dependent, modifier, marker.
-const role=(o,s,wires)=>{for(const x of o.wires??[]){const w=wires.find(w=>w.id==='u'+s+'.'+x),k=w?.slots.find(([,kind,v])=>kind==='str'&&(v===o.value||String(v).split(' ').includes(o.value)));if(k)return k[0]}return ''}
 const wanted=t=>t==='vm.value'||t==='vm.evidence'||t.startsWith('syntax.')
 for await(const line of createInterface({input:process.stdin})){
   const row=JSON.parse(line)
@@ -41,7 +39,7 @@ for await(const line of createInterface({input:process.stdin})){
       const refs=w.slots.filter(s=>s[1]==='ref'&&at.has(s[2])).map(s=>at.get(s[2]))
       wires.push([at.get(w.id),w.type,w.type==='vm.value'?String(w.slots.find(s=>s[0]==='text')?.[2]??''):'',refs])
     }
-    console.log(JSON.stringify({id:row.id,cells:tx.enc.features.length,world:tx.enc.worldCount,say:row.say,words:said(row.sourceOrder).map(([o,s])=>[o.value,(o.wires??[]).map(x=>at.get('u'+s+'.'+x)??-1),role(o,s,tx.inputWires)]),wires}))
+    console.log(JSON.stringify({id:row.id,cells:tx.enc.features.length,world:tx.enc.worldCount,say:row.say,words:said(row.sourceOrder).map(([o,s])=>[o.value,(o.wires??[]).map(x=>at.get('u'+s+'.'+x)??-1)]),wires}))
   }catch(e){console.log(JSON.stringify({id:row.id,error:String(e.message).slice(0,160)}))}
 }
 await closeReader?.();await runtime.lib.close();process.exit(0)

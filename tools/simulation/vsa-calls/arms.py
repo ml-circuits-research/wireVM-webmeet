@@ -131,7 +131,7 @@ if holes or beside:
 told = None
 if 'words' in tags:
     from text import Words
-    assert way == 'pick' and ordered and not holes; told = Words(menu['constants'], menu['dim'], atoms_of, seed_of, 'bare' if 'bare' in tags else 'table' if 'table' in tags else 'whole', 'modern' in tags, never=next(c for c in range(len(menu['domain'][0][0])) if not any(row[c] for tool in menu['domain'] for row in tool)), direct='direct' in tags, roles='role' in tags); lost = sum(told.add(b, runs/name, ids[i], 'beside' in tags) for i, (b, name) in enumerate(zip(sets, packs)))
+    assert ordered and (way == 'pick' and not holes or way == 'wire' and plain and 'learned' in tags); told   # the words in, and out a pointer or the one vector of the call = Words(menu['constants'], menu['dim'], atoms_of, seed_of, 'bare' if 'bare' in tags else 'table' if 'table' in tags else 'whole', 'modern' in tags, never=next(c for c in range(len(menu['domain'][0][0])) if not any(row[c] for tool in menu['domain'] for row in tool)), direct='direct' in tags); lost = sum(told.add(b, runs/name, ids[i], 'beside' in tags) for i, (b, name) in enumerate(zip(sets, packs)))
     mine = [set() for _ in sets]; [mine[i].add(j) for i, j in train]; told.ready(mine); del mine; torch.cuda.empty_cache(); print(dict(words=sum(len(b.said['cell']) for b in sets), textsNotFound=lost, wiresTakenOut=sum(int(b.said['gone'].sum()) for b in sets), of=sum(int(b.lens.sum()) for b in sets)), flush=True)
 pick = lambda p, n, s: [p[k] for k in np.random.default_rng(s).permutation(len(p))[:n]]
 check, unseen = pick(train, 1500, 162), pick(unseen, 3000, 164)
