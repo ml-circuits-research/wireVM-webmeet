@@ -1,0 +1,125 @@
+"""textvsa.py: the policy that reads the words of a message and writes the call as one VSA vector (owner, 27 December 2026, 12:29 and 13:07).
+
+In.  Of a message the policy is not shown the syntax: the wires syntax.* and vm.evidence are taken out with their links. A wire that carries a text of
+     the message, a word or a run of words that a call may name, holds
+         TYPE*vm.value + TEXT*its text (P1 for a name) + POSITION*k for every place k where the message says it,   read by the matrix of all wires
+         and beside it what the text means: the mean over its words of the vectors of their pieces in the table of DistilBERT, read by a matrix of its own.
+     The table is frozen, each of its 768 numbers brought to mean 0 and spread 1; nothing of DistilBERT runs but the lookup. The page needs the product of the
+     table and the matrix alone, 192 numbers for each of 30,522 pieces.
+Out. One vector for the call, the vector of its own wire:
+         @t2 tool.draw-set target=$obj3 property=$p.shape value=$literal.star      TYPE*tool.draw-set + TARGET*code of $obj3 + PROPERTY*code of $p.shape + VALUE*code of $literal.star
+     cleaned by likeness: the tool among all tools, then each key of its schema among the wires that the schema allows. The codes of TYPE, of the tools and of the
+     keys are fixed. The code of a wire is made by the policy from what it read there, since a random one, seen in one message only, cannot be predicted.
+Small trials: tools/simulation/vsa-calls/README.md (81.3 of the unseen requests, wireVSS 74.4 on the same rows).
+usage: textvsa.py PACK...      writes said.npz beside words.jsonl (vsa-calls/words.sh) in each pack"""
+import json, sys
+from pathlib import Path
+import numpy as np
+here = Path(__file__).resolve().parent; NAME = 'distilbert-base-uncased'; MOST = 2048
+
+def spans(words, text):
+    """Where a text stands among the words of the message, first and last place, every time it is said. The reader keeps some pairs as one word, `up to`,
+    and a text may end inside it."""
+    want, out, parts = ''.join(text.split()), [], [(part, k) for k, w in enumerate(words) for part in w.split()]
+    for i in range(len(parts)):
+        got = ''
+        for part, k in parts[i:]:
+            got += part
+            if not want.startswith(got): break
+            if got == want: out.append((parts[i][1], k)); break
+    return out
+
+def prepare(pack):
+    """said.npz of a pack: which cells of its rows are taken out, and for every cell with a text which text it is and where the message says it; for every text its pieces."""
+    from transformers import AutoTokenizer
+    pack = Path(pack); cut = AutoTokenizer.from_pretrained(NAME, local_files_only=True); ids = [json.loads(l)['id'] for l in (pack/'input4.jsonl').open()]; rows = {}
+    for l in (pack/'words.jsonl').open(): r = json.loads(l); rows[r['id']] = r
+    with np.load(pack/'input4.npz', allow_pickle=False) as z: lens = z['lens']
+    assert len(ids) == len(lens); start = np.cumsum(lens)-lens; gone = np.zeros(int(lens.sum()), bool); texts, cell, text, many, place, lost, bad = {}, [], [], [], [], 0, []
+    for j, i in enumerate(ids):
+        r = rows.get(i)
+        if r is None or 'error' in r or r['cells'] > lens[j]: bad.append(i); continue
+        words = [w[0] for w in r['words']]
+        for c, kind, said, _ in r['wires']:
+            if kind != 'vm.value': gone[start[j]+c] = True; continue
+            at = [min(k, MOST-1) for p, q in spans(words, said) for k in range(p, q+1)]; lost += not at; cell.append(start[j]+c); text.append(texts.setdefault(said, len(texts))); many.append(len(at)); place += at
+    # The meaning of a text is the mean over its words, and that of a word the mean over its pieces.
+    known = list(texts); owns = [w for t in known for w in t.split()]; count = np.array([len(t.split()) for t in known], np.int64); assert (count > 0).all()
+    pieces = cut(owns, add_special_tokens=False)['input_ids'] if owns else []; size = np.array([len(p) for p in pieces], np.int64); assert (size > 0).all(), 'a word without pieces'
+    each = np.repeat(1/np.repeat(count, count)/size, size).astype(np.float32); per = np.add.reduceat(size, np.cumsum(count)-count) if len(count) else size
+    order = np.argsort(cell, kind='stable'); assert (order == np.arange(len(order))).all()
+    np.savez(pack/'said.npz', gone=gone, cell=np.array(cell, np.int64), text=np.array(text, np.int32), many=np.array(many, np.int32), place=np.array(place, np.uint16), piece=np.array([p for x in pieces for p in x], np.int32), weight=each, pieces=per.astype(np.int32))
+    (pack/'said.json').write_text(json.dumps(dict(rows=len(ids), withoutWords=bad, textsNotFound=lost, texts=len(known)))+'\n'); return pack.name, len(ids), len(bad), lost
+
+if __name__ == '__main__':
+    for p in sys.argv[1:]: print(*prepare(p), flush=True)
+    sys.exit()
+
+import torch
+from torch import nn
+import algebra
+
+class Said:
+    """What the wires of the messages say, for a fit."""
+    def __init__(self, menu, device):
+        self.S, self.D, self.device, self.sets = menu['constants'], menu['dim'], device, []; code = lambda names: torch.from_numpy(algebra.atoms_of([algebra.seed_of(n) for n in names], menu['dim'])).to(device).float()
+        self.places = code(['rposition'])*code([f'vPLACE {k}' for k in range(MOST)]); domain = menu['domain']
+        self.never = next(c for c in range(len(domain[0][0])) if not any(row[c] for tool in domain for row in tool))   # a class of wire that no argument may name
+    def add(self, b, pack):
+        """The rows without their words are given back, to be left out."""
+        with np.load(Path(pack)/'said.npz') as z: s = {k: z[k] for k in z.files}
+        assert len(s['gone']) == int(b.lens.sum()); at = np.full(len(s['gone']), -1, np.int32); at[s['cell']] = np.arange(len(s['cell'])); first = lambda n: np.cumsum(n, dtype=np.int64)-n
+        s.update(at=at, placed=first(s['many']), begun=first(s['pieces'])); b.said = s; self.sets.append(b); return set(json.loads((Path(pack)/'said.json').read_text())['withoutWords'])
+    def ready(self):
+        """The table of DistilBERT, each number brought to mean 0 and spread 1 over the pieces as often as the messages say them."""
+        from transformers import AutoModel
+        table = AutoModel.from_pretrained(NAME, local_files_only=True).get_input_embeddings().weight.detach().to(self.device).float(); often = np.zeros(len(table))
+        for b in self.sets:
+            s = b.said; times = np.bincount(s['text'], minlength=len(s['pieces'])); np.add.at(often, s['piece'], np.repeat(times, s['pieces'])*s['weight'])
+        w = torch.from_numpy(often/often.sum()).to(self.device).float()[:, None]; mean = (table*w).sum(0); spread = ((table-mean)**2*w).sum(0).sqrt().clamp_min(1e-4); self.table = ((table-mean)/spread).clamp(-6, 6)
+    def hidden(self, b, j): n = b.starts[j]; return b.said['gone'][n:n+b.lens[j]]
+    def written(self, b, js, whole, a):
+        """The batch with a vector of its own for every cell: POSITION goes into the wires with a text, their meaning into self.flat; what is taken out loses its links."""
+        (vectors, terms, sizes), (ids, graph), types, at, y = whole; s, S, (n, L), device = b.said, self.S, ids.shape, self.device; T = lambda x: torch.from_numpy(np.ascontiguousarray(x)).to(device)
+        there = np.arange(L) < b.lens[js][:, None]; where = np.where(there, b.starts[js, None]+np.arange(L), 0); new = torch.cat((vectors[:S+1], vectors[ids.ravel()])).float(); count = torch.cat((sizes[:S+1], sizes[ids.ravel()])).clone()
+        k = np.where(there, s['at'][where], -1).ravel(); cells = np.flatnonzero(k >= 0); k = k[cells]
+        def spread(begin, many): e = np.repeat(begin-(np.cumsum(many)-many), many)+np.arange(many.sum()); return np.repeat(cells, many), e
+        to, e = spread(s['placed'][k], s['many'][k]); new.index_add_(0, T(to)+S+1, self.places[T(s['place'][e].astype(np.int64))]); count.index_add_(0, T(cells)+S+1, T(s['many'][k]).to(count.dtype))
+        text = s['text'][k]; to, e = spread(s['begun'][text], s['pieces'][text]); self.flat = torch.zeros(len(new), self.table.shape[1], device=device).index_add_(0, T(to)+S+1, self.table[T(s['piece'][e].astype(np.int64))]*T(s['weight'][e])[:, None])
+        gone = T(there & s['gone'][where]); self.gone = gone[T(a)]; seen = torch.cat((torch.zeros(n, S, dtype=torch.bool, device=device), gone), 1); types = torch.where(seen, torch.full_like(types, self.never), types); seen = seen[T(a)]; width = S+L
+        off = seen[graph[0]//width, graph[0] % width] | seen[graph[1]//width, graph[1] % width]; ids = torch.where(T(there), S+1+torch.arange(n*L, device=device).view(n, L), 0)
+        return (new, torch.zeros(len(new), 0, dtype=torch.long, device=device), count), (ids, graph[:, ~off]), types, at, y
+
+def written(base):
+    """The policy `base`, whose layers read the wires, with the words in and this way out."""
+    class TextVSA(base):
+        mode = 'textVSA'
+        def __init__(self, menu, roles):
+            super().__init__(menu, roles); W, self.D = self.op.in_features, menu['dim']; del self.op, self.role, self.query
+            self.meaning = nn.Linear(768, W, bias=False); self.write = nn.Sequential(nn.Linear(W, 768), nn.GELU(), nn.Linear(768, self.D)); self.point = nn.Linear(W, self.D); self.sure = nn.Parameter(torch.tensor(3.))
+            code = lambda texts: torch.from_numpy(algebra.atoms_of([algebra.seed_of(t) if t else 0 for t in texts], self.D)).float()
+            kind = code(['rtype'])[0]; self.register_buffer('tools', kind*code(['v'+(o or 'STOP') for o in menu['ops']]), persistent=False)   # TYPE*tool
+            self.register_buffer('slots', torch.stack([code([f'r{json.dumps([o, k, "ref", 0], separators=(",", ":"))}' for k in ks]+['']*(self.arity-len(ks))) for o, ks in zip(menu['ops'], menu['slots'])]), persistent=False)
+        def embed(self, vectors, terms, count):
+            assert len(vectors) == len(self.said.flat); return self.start(self.bundle(vectors.float()*count.float().rsqrt().unsqueeze(-1))+self.meaning(self.said.flat))
+        def forward(self, table, inputs, types, batch, steps, actions=None, previous=None):
+            """The likeness of the predicted vector to every tool, and for each key of the chosen tool to every wire that it may name."""
+            from common.training.policy import propagate
+            ids, graph = inputs; S = self.constants; assert not getattr(self, 'marks', False)
+            x = propagate(torch.cat((table[1:S+1].expand(len(batch), -1, -1), table[ids[batch]]), 1), graph, self.messages, self.passes, None)
+            features, wires = self.represent(x[:, S:]); state = features[torch.arange(len(steps), device=x.device), steps]; keys = self.keys(torch.cat((x[:, :S], wires), 1))
+            with torch.autocast(x.device.type, enabled=False):
+                self.call = nn.functional.normalize(self.write(state.float()), dim=-1); self.codes = nn.functional.normalize(self.point(keys.float()), dim=-1)*self.D**.5
+                tools = self.call @ self.tools.T*self.D**-.5; chosen = tools.argmax(-1) if actions is None else actions
+                allowed = self.domain[chosen].gather(2, types[batch, None, :].expand(-1, self.arity, -1).long())
+                if self.current_slots is not None: allowed[:, :, :S] &= ~self.current_slots[chosen, :, None]
+                allowed &= torch.arange(keys.shape[1], device=x.device)[None, None] < (S+steps[:, None, None])
+                return tools, (torch.bmm(self.call[:, None]*self.slots[chosen], self.codes.transpose(1, 2))*self.D**-.5).masked_fill(~allowed, -1e4)
+        def taught(self, enc, inputs, types, batch, y):
+            """The loss: the vector is drawn to that of the call's own wire, and the right tool and the right wires must be the likest."""
+            tools, scores = self(self.embed(*enc), inputs, types, batch, y[:, 1], y[:, 2]); given = y[:, 3:] >= 0; gold = y[:, 3:]
+            with torch.autocast(tools.device.type, enabled=False):
+                values = self.codes.detach()[torch.arange(len(y), device=y.device)[:, None], gold.clamp_min(0)]; wire = self.tools[y[:, 2]]+(self.slots[y[:, 2]]*values*given.unsqueeze(-1)).sum(1); times = self.sure.exp()
+                chosen = scores[given]; chosen = torch.where(chosen > -9e3, chosen*times, chosen)
+                return (1-nn.functional.cosine_similarity(self.call, wire, dim=-1)).mean()+nn.functional.cross_entropy(tools*times, y[:, 2])+nn.functional.cross_entropy(chosen, gold[given], reduction='sum')/len(y)
+    return TextVSA

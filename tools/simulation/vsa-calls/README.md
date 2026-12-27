@@ -203,6 +203,10 @@ read for each part; `_words_table`, only its table of words; each with `_modern`
 | `_words_modern_table`, the table of ModernBERT | 77.8 | 93.3 | 95.7 | 88.9 |
 | the table of DistilBERT straight in, one VSA vector of the call out (`…_learned_plain_words_table_direct wire`) | **81.3** | 93.5 | 95.9 | 90.7 |
 | only what the whole of DistilBERT gives for the sentence, no TYPE, TEXT or POSITION, one VSA vector out (`…_words_direct_only wire`) | 80.8 | 95.5 | 95.7 | 90.5 |
+| the table of DistilBERT straight in, and the choice of wireVSS out (`_words_table_direct pick`) | 80.8 | 96.8 | 96.0 | 91.1 |
+
+So the gain is on the way in: the meaning read by a matrix of its own, 80.8, and not added into the vector of the wire, 78.8. The way out makes no difference that one fit can
+show: one VSA vector 81.3, the choice of wireVSS 80.8. With the syntax in, the one vector was 3 points behind.
 
 The table alone is as good as the whole model, so nothing has to run beside the policy: 30,522 words of 192 numbers, once the matrix that reads them is known, some 6 MB. The owner's
 form, 13:07: the embeddings of the words go straight in, by a matrix of their own (`_direct`), no wire of syntax is read, and what comes out is one VSA vector for the call:

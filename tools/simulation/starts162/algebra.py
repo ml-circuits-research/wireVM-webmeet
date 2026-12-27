@@ -63,12 +63,13 @@ class Shared(nn.Module):
     def weight(self): return self.own.weight+self.key.weight[self.of]*(self.of > 0)[:, None]
     def forward(self, i): return self.own(i)+self.key(self.of[i])*(self.of[i] > 0).unsqueeze(-1)
 
-def by_dependency(b, j, S):
+def by_dependency(b, j, S, gone=None):
     """The places of the wires of a row in the order of their dependencies: a wire after every wire it names, and otherwise as they were written.
-    A result names only what stood before it, so the order of a request does not change when calls are added."""
+    A result names only what stood before it, so the order of a request does not change when calls are added. gone: the wires that are taken out (textvsa.py)."""
     n = int(b.lens[j]); wires = b.wire[b.starts[j]:b.starts[j]+n]; need, used = [0]*n, [[] for _ in range(n)]
     for k, w in enumerate(wires):
-        for to in {int(d)-S for d in b.edges[b.offset[w]:b.offset[w+1], 0] if d >= S and d-S != k}: need[k] += 1; used[to].append(k)
+        if gone is not None and gone[k]: continue
+        for to in {int(d)-S for d in b.edges[b.offset[w]:b.offset[w+1], 0] if d >= S and d-S != k and not (gone is not None and gone[d-S])}: need[k] += 1; used[to].append(k)
     ready, order = [k for k in range(n) if not need[k]], []
     heapq.heapify(ready)
     while ready:
@@ -93,11 +94,12 @@ def links_apart(model, roles, policy):
     policy.propagate = propagate
 def read_by_links(model):
     """The wires are read in the order given in model.order (ORDER=links). Those after the decision, model.now, wait at the end, so that the decision reads
-    all that stood before it and nothing else."""
+    all that stood before it and nothing else. Those in model.gone, taken out of the message (textvsa.py), stand after all of them."""
     plainly = model.represent
     def represent(w):
         n, L, _ = w.shape; at = torch.arange(L, device=w.device)[None]; now = model.now[:, None]; o = model.order
         rank = torch.where(o < now, at, L+at); rank = torch.where(o == now, torch.full_like(rank, L), rank); rank = torch.where(o > now, 2*L+o, rank)
+        if getattr(model, 'gone', None) is not None: rank = torch.where(model.gone.gather(1, o), 4*L+rank, rank)
         o = o.gather(1, rank.argsort(1)); back = o.argsort(1); index = o[..., None].expand_as(w)
         state, h = plainly(w.gather(1, index)); index = back[..., None].expand_as(w)
         return state.gather(1, index), h.gather(1, index)

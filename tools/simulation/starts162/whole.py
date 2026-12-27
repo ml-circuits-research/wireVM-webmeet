@@ -13,13 +13,13 @@ import hashlib, importlib.util, json, os, subprocess, sys, time
 import numpy as np, torch
 here = Path(__file__).resolve().parent
 # MODEL=toolVSS fits the other policy of this menu on the same rows, in the same order and the same steps (compare3).
-for name in ('FORM', 'MARKS', 'WIRES', 'LINKS', 'ORDER'):
+for name in ('FORM', 'MARKS', 'WIRES', 'LINKS', 'ORDER', 'START'):
     if os.environ.get(name) == 'none': del os.environ[name]   # a job says none where there is nothing to say
 mode = os.environ.get('MODEL', 'wireVSS')
 sys.path.insert(0, str(here.parent))
 def module(name, path):
     spec = importlib.util.spec_from_file_location(name, path); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m); return m
-algebra = module('algebra', here/'algebra.py'); sys.modules['algebra'] = algebra; calls = module('calls', here/'calls.py'); base = module('starts', here/'fit.py'); f = module('mass', here.parent/'mass38/train.py').f
+algebra = module('algebra', here/'algebra.py'); sys.modules['algebra'] = algebra; calls = module('calls', here/'calls.py'); textvsa = module('textvsa', here/'textvsa.py'); base = module('starts', here/'fit.py'); f = module('mass', here.parent/'mass38/train.py').f
 runs = base.runs
 out, passes = Path(sys.argv[1]), int(sys.argv[2]); folders = [Path(p).resolve() for p in sys.argv[3:]]
 # PASSES 0 is a trial: thirty steps, the three counts, nothing written.
@@ -45,7 +45,7 @@ if execution >= 18:
     lists = {(folder/'shown-words.json').read_bytes() for folder in folders if int((folder/'execution.txt').read_text()) == execution}
     assert len(lists) == 1, 'The folders were packed with different lists of words'
     shown = json.loads(next(iter(lists)))
-    if os.environ.get('SHOWN') != 'kept':
+    if os.environ.get('SHOWN') != 'kept' and not smoke:   # a trial of thirty steps writes nothing
         own = next(folder for folder in folders if int((folder/'execution.txt').read_text()) == execution)/'shown-words.json'
         subprocess.run(['node', str(Path(__file__).with_name('shown-words.mjs')), '--check', str(own)], check=True)
 torch.set_num_threads(2)
@@ -128,6 +128,8 @@ reach, order = os.environ.get('LINKS'), os.environ.get('ORDER'); assert reach in
 sets, ids, train, renamed, unseen = [], [], [], [], []
 # wireVSA writes the call as a vector (calls.py): `values` holds what each wire puts in a pair of it.
 values = calls.Values(menu, menu['positions'], wires == 'holes') if mode == 'wireVSA' else None; assert not values or wires and order; assert values or wires != 'holes'
+# textVSA reads the words of the message in place of its syntax, and writes the call as one vector (textvsa.py).
+said = textvsa.Said(menu, 'cuda') if mode == 'textVSA' else None; assert not said or wires == 'keys' and order and not reach; wordless = 0
 for i, name in enumerate(packs):
     b, meta, _ = f.data(runs/name/'input4', {**info, 'dataset': menus[name]['dataset']})
     b.terms = NoTerms()
@@ -135,12 +137,13 @@ for i, name in enumerate(packs):
         with np.load(runs/name/'input4.npz', allow_pickle=False) as z:
             if values: values.add(b, z['atoms'], b.sizes)
             b.vectors, b.sizes = algebra.bundle(z['atoms'], b.sizes, menu['dim'], references=wires != 'holes')
-    b.vectors = Kept(b.vectors); torch.cuda.empty_cache()
+    b.vectors = Kept(b.vectors); torch.cuda.empty_cache(); without_words = said.add(b, runs/name) if said else ()
     rows = [json.loads(l) for l in (runs/name/'input4.jsonl').open()]
     assert len(rows) == len(b.actions)
     sets.append(b); ids.append([r['id'] for r in rows])
     for j, r in enumerate(rows):
         p = r['parent'] or r['id']
+        if r['id'] in without_words: wordless += 1; continue
         if r['id'] in left or p in left: left_seen += 1; continue
         # Before anything else: until 26 December only conversations of starts162 were looked up in the list.
         if p in replaced and (runs/name).parent not in latest: replaced_seen += 1; continue
@@ -151,6 +154,7 @@ for i, name in enumerate(packs):
         elif names >= 10: renamed.append((i, j))
         elif kept(p): train.append((i, j))
 if values: values.ready(sets, 'cuda')
+if said: said.ready(); print(dict(rowsWithoutWords=wordless, wiresTakenOut=sum(int(b.said['gone'].sum()) for b in sets), of=sum(int(b.lens.sum()) for b in sets)), flush=True)
 pick = lambda p, n, s: [p[k] for k in np.random.default_rng(s).permutation(len(p))[:n]]
 check, renamed, unseen = pick(train, 1500, 162), pick(renamed, 3000, 163), pick(unseen, 3000, 164)
 
@@ -159,8 +163,9 @@ def batch(i, js):
     whole = relation.attach(packs[i], js, a, b.batch(js))
     if order:
         L = whole[2].shape[1]-menu['constants']; places = np.tile(np.arange(L), (len(js), 1))
-        for m, j in enumerate(js): o = algebra.by_dependency(b, j, menu['constants']); places[m, :len(o)] = o
+        for m, j in enumerate(js): o = algebra.by_dependency(b, j, menu['constants'], said and said.hidden(b, j)); places[m, :len(o)] = o
         model.order, model.now = torch.as_tensor(places[a], device='cuda'), whole[4][:, 1]
+    if said: whole = said.written(b, js, whole, a); model.gone = said.gone
     if values:
         model.values = values.of(b, js)
         if wires == 'holes': whole = values.numbered(b, whole)
@@ -194,12 +199,12 @@ form = os.environ.get('FORM', '').split(':') if os.environ.get('FORM') else None
 # few layers, which MODEL=toolVSS FORM=blocks:N:P makes and START continues.
 start_state = f.unpack(Path(os.environ['START']).resolve())[1] if os.environ.get('START') else {}
 layers = len([k for k in start_state if k.endswith('.attn.weight')]) if not form else int(form[1]) if form[0] == 'blocks' else 0
-reading = 'wireVSS' if layers or values else mode; context = info['context'] if mode == 'wireVSS' else 'copied' if layers or values else 'sum'
-model = (calls.written(f.MODELS[reading]) if values else f.MODELS[reading])({**menu, 'context': context}, info['roles'])
+reading = 'wireVSS' if layers or values or said else mode; context = info['context'] if mode == 'wireVSS' else 'copied' if layers or values or said else 'sum'
+model = (calls.written(f.MODELS[reading]) if values else textvsa.written(f.MODELS[reading]) if said else f.MODELS[reading])({**menu, 'context': context}, info['roles'])
 if layers and mode == 'toolVSS': model.blocks = model.blocks[:layers]
-if not values: model.enable_argument_context(prefix=True)
+if not values and not said: model.enable_argument_context(prefix=True)
 if mode == 'wireVSS' and (os.environ.get('FORM') or not os.environ.get('START')): model.load_state_dict(widen(bare(state)), strict=True)
-elif not os.environ.get('FORM'): assert os.environ.get('START'), 'The starting model is a wireVSS: name the weights to start from'
+elif not os.environ.get('FORM') and not said: assert os.environ.get('START'), 'The starting model is a wireVSS: name the weights to start from'
 # FORM asks what limits a policy, its size or the way it reads the request (compare3/size.md). Its part between the
 # wires and the decision is made new in the size named, and everything around it, the same in both policies, starts
 # from START whichever policy that is of:
@@ -253,6 +258,7 @@ if reach: algebra.links_apart(model, info['roles'], sys.modules[next(c for c in 
 if order: algebra.read_by_links(model)
 model = model.cuda()
 if values: model.codes = values.table
+if said: model.said = said
 assert all(p.requires_grad for p in model.parameters()), 'Every part of the policy learns'
 opt = torch.optim.AdamW(model.parameters(), lr=rate)
 before = {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}
@@ -301,7 +307,7 @@ for k in range(1, passes+1):
             try:
                 for piece in pieces:
                     a, b = batch(i, piece)
-                    with torch.autocast('cuda', dtype=torch.bfloat16): value = model.taught(*b) if values else f.loss(model, b, torch.ones(len(a), device='cuda'))
+                    with torch.autocast('cuda', dtype=torch.bfloat16): value = model.taught(*b) if values or said else f.loss(model, b, torch.ones(len(a), device='cuda'))
                     assert torch.isfinite(value)
                     (value*(len(a)/whole_step)).backward()
                 break
@@ -324,7 +330,7 @@ for k in range(1, passes+1):
               'steps': n, 'continues': Path(os.environ['START']).name if os.environ.get('START') else None, 'agreement': agreement, 'starts162': dict(trial=dest.stem, folders=[str(p.relative_to(runs)) for p in folders], passes=k, leftOut=left_seen)}
     weights = {key: v.cpu() for key, v in model.state_dict().items() if not key.startswith('messages.')}; weights['messages.weight'] = model.messages.weight.detach().cpu().clone()
     f.pack_weights(dest, weights,
-        dict(mode=mode, dataset=menu['dataset'], variant='twice', roles=info['roles'], context=context, simulation=params, **({} if values else {'argumentContext': 'prefix'}), **({'marks': marks} if marks else {}), **({'wires': json.loads(algebra.table.read_text())} if wires else {}), **({'holes': True} if wires == 'holes' else {}), **({'links': reach} if reach else {}), **({'order': order} if order else {})))
+        dict(mode=mode, dataset=menu['dataset'], variant='twice', roles=info['roles'], context=context, simulation=params, **({} if values or said else {'argumentContext': 'prefix'}), **({'marks': marks} if marks else {}), **({'wires': json.loads(algebra.table.read_text())} if wires else {}), **({'holes': True} if wires == 'holes' else {}), **({'links': reach} if reach else {}), **({'order': order} if order else {})))
     dest.with_suffix('.json').write_text(json.dumps(dict(name=dest.stem, mode=mode, params=params, sha256=f.digest(dest)))+'\n')
     print('written', dest.name, flush=True)
 # Trained rows the policy still gets wrong. They are read by hand: either the policy fails, or the taught steps are wrong.
