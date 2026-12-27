@@ -106,6 +106,14 @@ export function describedNodes(c,scene,span,context,focus=''){
   let end=from
   while(end<line.length&&end<from+12&&(!line[end].symbol||span.includes(line[end])))end++
   const run=line.slice(from,end)
+  // The hint "one from the left" out of "the second one from the left": what stands before the word for the node in
+  // the same nominal, a place in the order or a look, belongs to the description. Without it another node was changed.
+  if(isHead(kinds,span[0]))for(let i=from-1;i>=0;i--){
+    const p=line[i]
+    if(p.symbol||p.literal||inName.has(p)||!p.wires.some((id,k)=>p.types[k]==='syntax.nominal'&&span.at(0).wires.includes(id))||
+      !Object.keys(descriptionFields(c,[p.key])??{}).length)break
+    span=[p,...span]
+  }
   // "The one after it": what was talked about last stands for its name.
   const it=run.findIndex((p,i)=>i&&p.key==='it'&&!p.literal),leaning=focus&&it>0?[...names,{id:focus,span:[run[it]]}]:names
   const anchor=leaning.filter(m=>run.includes(m.span[0])).sort((x,y)=>run.indexOf(x.span[0])-run.indexOf(y.span[0]))[0]
@@ -201,7 +209,9 @@ export function describedNodes(c,scene,span,context,focus=''){
     // The order on the drawing where the nodes stand in a line, else the order in which they were drawn.
     const list=fresh&&!placed?rows:inOrder(rows,fields.side),n=count??1
     if(n>list.length||plural&&!count)return
-    if(fresh&&!placed||fields.rank==='last')rows=list.slice(-n)
+    // "The last one on the right" stands at that end; "the last one from the right" is counted from it.
+    const outermost=fields.side&&!words.some(p=>is('away',p))
+    if(fresh&&!placed||fields.rank==='last'&&!outermost)rows=list.slice(-n)
     else if(fields.reverse)rows=[list[list.length-fields.ordinal]].filter(Boolean)
     else if(fields.ordinal!==undefined)rows=n>1?[]:[list[fields.ordinal-1]].filter(Boolean)
     else rows=list.slice(0,n)

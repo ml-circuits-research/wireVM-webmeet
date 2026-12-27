@@ -12,6 +12,9 @@ import {describedArrows} from './arrow-phrase.mjs'
 import said from '../described-book.mjs'
 import {numberOf} from '../../common/words/index.mjs'
 
+// Whether a word begins a phrase that the lookup passes over, such as "all the way": there "all" is no word for the nodes.
+const passedOver=(c,parts,p)=>{const i=parts.indexOf(p);return i>=0&&(c.lookupBook??defaults).ignore.some(term=>term.includes(' ')&&term.split(' ').every((k,j)=>parts[i+j]?.key===k))}
+
 // "the arrow from Kiln to Crating", "the arrow to Rejects": an arrow without a label of its own is meant by its
 // ends. The hint holds the word for an arrow. The relations of its nominal, and of the verb that acts on it, lead
 // to nodes of the drawing; exactly one arrow of the drawing fits them. A message that gives the arrow another end
@@ -186,7 +189,9 @@ function lookedUp(c,scene,query,focus,context){
   // without those the message leaves out: "all nodes except Parser" (review of 24 December, 21:08: an exception
   // over all nodes worked in none of 12 hidden messages; "Make all nodes blue." asked which one).
   if(c.parameterRules?.lookup&&direct.status!=='found'){
-    const all=folded(query).split(' '),kinds=(c.lookupBook??defaults).kind,universal=all.findIndex(w=>book.universal.includes(w))
+    const all=folded(query).split(' '),kinds=(c.lookupBook??defaults).kind,
+      // "The one all the way to the right": the words of a way are no word for all the nodes.
+      universal=all.findIndex((w,i)=>book.universal.includes(w)&&!(c.describedLookup&&passedOver(c,parts,hits.find(p=>p.key===w))))
     if(universal>=0){
       // The kind is told after the word for all: "link every one of these" is no "every link".
       const kind=all.slice(universal).some(w=>isEdge(kinds,{key:w}))?'edge':'node'

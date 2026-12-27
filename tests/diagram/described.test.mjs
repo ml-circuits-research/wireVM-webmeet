@@ -29,6 +29,18 @@ test('by the order in which the nodes stand, one or a number of them',()=>{
   assert.equal(find('the newest one goes','the newest one'),'Office')
   assert.equal(find('shrink the one I just added','the one I'),'Office')
 })
+// "The last one on the right" was the node furthest to the left, and a hint without the word of order changed the
+// first node for the second, both without a word to the visitor (27 December).
+test('told by its place: the end of a side, counted from a side, and a hint that leaves out the word of order',()=>{
+  assert.equal(find('colour the last one on the right teal','the last one on the right'),'Office')
+  assert.equal(find('colour the last two on the left teal','the last two on the left'),'Kiln Glaze')
+  assert.equal(find('colour the last one from the right teal','the last one from the right'),'Kiln')
+  assert.equal(find('colour the second one from the left teal','one from the left'),'Glaze')
+  assert.equal(find('colour the third node from the right teal','node from the right'),'Crating')
+  assert.equal(find('colour the one from the left teal','one from the left'),'Kiln')
+  // "All the way" is no word for all the nodes.
+  assert.notEqual(find('turn the one all the way to the right teal','turn the one all'),'Kiln Glaze Crating Rejects Office')
+})
 test('by the look: one, or all that have it when the description is in the plural',()=>{
   assert.equal(find('delete the blue one','the blue one'),'Office')
   assert.equal(find('shrink the red ones','the red ones'),'Kiln Crating')
