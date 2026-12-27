@@ -27,6 +27,10 @@ Two arguments with one legal value, the current revision of the drawing and the 
 | `functiongemma.py`, `gemma.py` | the fit, `METHOD=full` or `lora`; the declarations are read once in a step |
 | `export.py` | a fit as one file for llama.cpp |
 | `measure.sh`, `serve.sh`, `table.py` | the sets of wireVSS, for any of the three, and one table |
+| `kept.sh` | questions of fact (`knowledge163`), `round17` and `before-round14` (`kept162`) on the path of the page |
+| `probes.sh` | `remark-pairs` (`starts162`) and `place` / `all-but-one` (`kept162/probes.jsonl`) on the path of the page |
+| `said-wires.mjs` | run single `{say, nodes}` messages on the path of the page and record calls, resulting board and reply |
+| `place-check.py` | score `said-wires.mjs` outputs for nodes told by place |
 | `hooks.mjs`, `load.mjs`, `reader.mjs`, `texts.mjs` | let the measuring scripts of `starts162` run all three unchanged |
 | `jobs/` | the kinds for pworker |
 

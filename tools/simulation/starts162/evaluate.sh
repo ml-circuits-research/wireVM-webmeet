@@ -1,8 +1,8 @@
 #!/bin/bash
-# evaluate.sh WEIGHTS.zip REQUESTS.jsonl OUT_PREFIX [split|released|components|whole]: 8 processes, one merged table
+# evaluate.sh WEIGHTS.zip REQUESTS.jsonl OUT_PREFIX [split|released|components|whole]: LANES (default 8) processes, one merged table
 cd "$(dirname "$0")/../../.."
-D=tools/simulation/starts162; n=8; mode=${4:-split}; script=evaluate; [ "$2" = edits ] && script=regress
-for i in $(seq 0 $((n-1))); do node --import ./$D/hooks.mjs $D/$script.mjs "$1" "$2" "$3.$i.json" $mode $i $n || echo "lane $i failed" & done; wait
+D=tools/simulation/starts162; n=${LANES:-8}; mode=${4:-split}; script=evaluate; [ "$2" = edits ] && script=regress; H=${HOOKS:-./$D/hooks.mjs}
+for i in $(seq 0 $((n-1))); do nice -n "${NICE:-0}" node --import "$H" $D/$script.mjs "$1" "$2" "$3.$i.json" $mode $i $n || echo "lane $i failed" & done; wait
 python3 - "$3" $n <<'P'
 import json,sys
 p,n=sys.argv[1],int(sys.argv[2]);T={};rows=[]
