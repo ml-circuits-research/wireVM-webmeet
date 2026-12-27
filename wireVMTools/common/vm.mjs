@@ -1,4 +1,5 @@
 // Transactional tool executor. Never expose the proposed calls or their results to an earlier decision.
+import {chunksOf,rowsOf} from './chunks.mjs'
 import {wire,str,atom,ref,get,all,object,perception,serialize} from './wires.mjs'
 import {lookup,requireThat as check} from '../diagram/scene.mjs'
 import {render,verifyImage} from '../diagram/svg.mjs'
@@ -69,6 +70,12 @@ export function parseProgram(program){
   check(calls.length&&calls.at(-1).type,'Incomplete program')
   return calls
 }
+// TRIAL ONLY (the branch of the chunks): the tools read what the chunks hold of the reading. CHUNKS=verb or near.
+function throughChunks(sentences){
+  const near=process.env.CHUNKS==='near',back=rows=>rows.sourceOrder?rowsOf(chunksOf(rows,undefined,{near}),rows.sourceOrder):rows
+  const all=x=>Object.assign(x.map(back),x.completeReading?{completeReading:x.completeReading.map(back)}:{})
+  return all(sentences)
+}
 export function begin(c,parse,s,sentences,provided=[]){
   checkMenu(c)
   const parent=openState(c,s)
@@ -89,7 +96,7 @@ export function begin(c,parse,s,sentences,provided=[]){
   checkLinks(state,mem)
   checkLinks(inputs,mem)
   const evidence=new Set(inputs.map(w=>w.id))
-  const scope=c.parameterRules&&Object.values(c.parameterRules).some(Boolean)?requestScope(sentences):undefined
+  const scope=c.parameterRules&&Object.values(c.parameterRules).some(Boolean)?requestScope(process.env.CHUNKS?throughChunks(sentences):sentences):undefined
   // The nodes that earlier parts of this message spoke of, those deleted since among them.
   if(scope&&s.namedGroups)scope.spoken=s.namedGroups.slice(1).flat()
   const parameterLog=scope?.notes
