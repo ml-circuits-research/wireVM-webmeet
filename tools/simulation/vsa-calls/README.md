@@ -97,8 +97,27 @@ and values right in all, the nearest wrong value 0.10 alike (the median; before,
 Five layers, four passes, one fit: **42.5** of the unseen requests whole, against 74.4 for the pointers of wireVSS, in the same time (387 and 351 s). It is
 57.4 and 93.0 on the rows they were taught, so more rows are not what is missing. The tool is right in 91.9 (94.2), the arguments in 60.4 (87.6). By what the argument holds
 (`_read`), unseen, right: a value known to every message 82, a hole 71 though some 4 are allowed, a name 74, several words of the message 39. What has to be
-copied from the message is what fails. The policy keeps 192 numbers and has to write the 1,024 of a code from them; that this is the cause is a guess, not
-yet tried.
+copied from the message is what fails.
+
+Two corrections, each fitted once in the same way. `_kinds`: the holes were counted together with the syntax, so that a node was HOLE80 in a long message;
+right by number in the first fit, 98 for holes 1 to 3 and some 35 above 30. Now each kind a call may name is counted from 1. `_unbind`: the value is not
+written anew, attention says which wire holds it, UNBIND takes it out of that wire's vector (right in 93.0 of the wires, nothing learned) and BIND puts it
+under a key.
+
+| unseen, percent | wireVSS | first | `_kinds` | `_kinds_unbind` |
+| --- | ---: | ---: | ---: | ---: |
+| whole requests | 74.4 | 42.5 | 57.6 | 61.8 |
+| the tool | 94.2 | 91.9 | 91.2 | 92.1 |
+| the arguments | 87.6 | 60.4 | 71.3 | 76.6 |
+| known to every message | 92.5 | 82.0 | 82.4 | 81.7 |
+| a hole: a node, a result | 96.1 | 71.0 | 91.7 | 92.1 |
+| a name of the message | 88.9 | 74.2 | 73.9 | 79.1 |
+| one word of the message | 86.8 | 66.4 | 68.1 | 73.6 |
+| several words of the message | 76.8 | 39.4 | 37.8 | 54.5 |
+
+On trained rows 93.0, 57.4, 77.9 and 81.7 whole. The calls before the one to be chosen are always the right ones, exact, in the fit and in this measure. The
+arguments of wireVSS are scored with the right arguments before them, those of wireVSA all at once. What is left, not yet tried: wireVSA writes all the
+arguments together, none of them knowing the others or which tool was chosen.
 
 ## The table of words, tried and taken out
 

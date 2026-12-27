@@ -96,7 +96,7 @@ if keyed and not holes:   # holes.py writes the same form, and the holes with it
         if apart: held_by.append((wire, pairs))
         (keys, k), (values, v) = (np.unique(pairs[:, c], return_inverse=True) for c in (0, 1)); A, V = (torch.from_numpy(atoms_of(s)).cuda() for s in (keys, values)); whole = torch.zeros(len(b.sizes), menu['dim'], device='cuda')
         for m in range(0, len(wire), 65536): at = slice(m, m+65536); whole.index_add_(0, torch.from_numpy(wire[at]).cuda(), (A[torch.from_numpy(k[at]).cuda()]*V[torch.from_numpy(v[at]).cuda()]).float())
-        b.vectors = whole.to(b.vectors.dtype); b.sizes = np.maximum(np.bincount(wire, minlength=len(b.sizes)), 1).astype(b.sizes.dtype); del whole, A, V
+        b.vectors = whole.to(b.vectors.dtype); b.written = b.sizes; b.sizes = np.maximum(np.bincount(wire, minlength=len(b.sizes)), 1).astype(b.sizes.dtype); del whole, A, V
     if apart:
         joined = [np.unique((p[:, 0].astype(np.uint64) << np.uint64(32)) | p[:, 1].astype(np.uint64), return_inverse=True, return_counts=True) for _, p in held_by]
         pair, at_all = np.unique(np.concatenate([u for u, _, _ in joined]), return_inverse=True); wires = sum(len(b.sizes) for b in sets); often = np.bincount(at_all, np.concatenate([c for _, _, c in joined])); weigh = np.log(wires/often).clip(.05)
@@ -105,12 +105,16 @@ if keyed and not holes:   # holes.py writes the same form, and the holes with it
             for m in range(0, len(wire), 65536): at = slice(m, m+65536); code.index_add_(0, torch.from_numpy(wire[at]).cuda(), (A[torch.from_numpy(k[at]).cuda()]*V[torch.from_numpy(v[at]).cuda()]).float()*w[at, None])
             code = (nn.functional.normalize(code, dim=-1)*menu['dim']**.5*24).round().clamp(-127, 127).to(torch.int8); b.vectors = torch.cat((b.vectors.clamp(-127, 127).to(torch.int8), code), 1); del code, A, V
     torch.cuda.empty_cache()
-if holes:
-    from holes import Holes
+beside = 'read' in tags and way == 'pick'   # the policy of today read by the same kinds of value
+if holes or beside:
+    from holes import Holes; before = [(b.vectors, b.terms, b.sizes) for b in sets]
     kept = Holes(menu, here/'keys.json', atoms_of, seed_of, 'cuda', 'kinds' in tags)
     for b, name in zip(sets, packs):
+        if beside: b.sizes = b.written
         with np.load(runs/name/'input4.npz') as z: kept.add(b, z['atoms'], z['edges'], z['offset'])
     kept.ready(); torch.cuda.empty_cache()
+    if beside:
+        for b, (b.vectors, b.terms, b.sizes) in zip(sets, before): pass
 pick = lambda p, n, s: [p[k] for k in np.random.default_rng(s).permutation(len(p))[:n]]
 check, unseen = pick(train, 1500, 162), pick(unseen, 3000, 164)
 
@@ -406,9 +410,10 @@ def read_again():
             for n in range(0, len(js), 12):
                 a, (enc, inp, types, aa, y) = batch(i, js[n:n+12])
                 with torch.no_grad(), torch.autocast('cuda', dtype=torch.bfloat16):
-                    model.now, model.links = y[:, 1], inp[1]; _, _, state, cells, _ = model(model.embed(*enc), inp, types, aa, y[:, 1], y[:, 2], previous=y[:, 3:-1], training_features=True)
+                    model.now, model.links = y[:, 1], inp[1]; _, points, state, cells, _ = model(model.embed(*enc), inp, types, aa, y[:, 1], y[:, 2], previous=y[:, 3:-1], training_features=True)
                 with torch.no_grad():
-                    code = model.calls.codes(enc, inp[0], S, aa, inp[1]); which = torch.cat((kept.known.expand(len(kept.now), -1), kept.now), 1)[aa]; said = model.calls.said(state.float(), cells.float(), code, y, S); o, v = model.calls.clean(said, code, aa, y[:, 2]); ok = allowed(types, aa, y, y[:, 2], v.shape[2]); v = v.masked_fill(~ok, -torch.inf)
+                    if beside: kept.now = torch.from_numpy(np.ascontiguousarray(kept.places(sets[i], js[n:n+12])[3])).cuda(); kept.known = torch.from_numpy(sets[i].holes['value'][1:S+1]).cuda()
+                    code = None if beside else model.calls.codes(enc, inp[0], S, aa, inp[1]); which = torch.cat((kept.known.expand(len(kept.now), -1), kept.now), 1)[aa]; v = points.float() if beside else model.calls.clean(model.calls.said(state.float(), cells.float(), code, y, S), code, aa, y[:, 2])[1]; ok = allowed(types, aa, y, y[:, 2], v.shape[2]); v = v.masked_fill(~ok, -torch.inf)
                     given = y[:, 3:] >= 0; gold = y[:, 3:].clamp_min(0); at_row = torch.arange(len(y), device='cuda')[:, None]; want, got = which[at_row, gold], which[at_row, v.argmax(-1)]; right = want == got; number = torch.zeros(len(kept.all), device='cuda'); number[torch.from_numpy(kept.hole).cuda()] = 1+torch.arange(len(kept.hole), device='cuda').float() % kept.most; m = given & hole[want] & (gold >= S); R['holes'].append(torch.stack((right[m].float(), number[want][m]))); many = ok.sum(2); like = v.gather(2, gold[..., None])[..., 0]; rank = (v > like[..., None]).sum(2)
                     kind = torch.where(gold < S, 0, torch.where(hole[want], 1, torch.where(name[want], 2, torch.where(single[want], 3, 4))))
                     for k in range(5): m = given & (kind == k); R[k].append(torch.stack((right[m].float(), (rank[m] < 3).float(), many[m].float(), like[m])))
