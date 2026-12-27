@@ -62,7 +62,10 @@ export function saidEdit(c,op,a,before,after){
   if(op==='clear')return 'I cleared the drawing.'
   if(op==='clear-chart')return 'I cleared the chart.'
   if(op==='bar')return 'I set the bar '+quoted(a.label)+'.'
-  if(op==='shape')return 'New nodes are now drawn as '+a.shape+'.'
+  if(op==='shape'){
+    const o=made.find(o=>o.kind==='node'),shape=String(a.shape).trim().toLowerCase()
+    return 'I added '+quoted(o?.label??shape)+', '+article(shape)+' '+shape+'.'
+  }
   if(op==='undo')return 'I undid the last change.'
   if(op==='redo')return 'I did that change again.'
   if(op==='reset')return 'I put the drawing back as it was at the start.'
@@ -70,8 +73,12 @@ export function saidEdit(c,op,a,before,after){
 }
 // A row of nodes made at once, the arrows of a connection of everything, and what a story told.
 export function saidSeries(names,look={}){
-  if(names.length===1)return 'I added '+quoted(names[0])+'.'
-  const shape=look.shape&&look.shape!=='rounded'?look.shape+(look.shape.endsWith('s')?'es':'s'):'nodes'
+  const own=look.shape&&look.shape!=='rounded'?look.shape:''
+  if(names.length===1){
+    const words=[look.size,look.colour,own].filter(Boolean)
+    return 'I added '+quoted(names[0])+(words.length?', '+article(words[0])+' '+words.join(' ')+(own?'':' node'):'')+'.'
+  }
+  const shape=own?own+(own.endsWith('s')?'es':'s'):'nodes'
   return 'I added '+[names.length,look.size,look.colour,shape].filter(Boolean).join(' ')+', '+names[0]+' to '+names.at(-1)+'.'
 }
 export const saidLinks=(n,axis)=>'I connected the nodes with '+n+(n===1?' arrow':' arrows')+', as a '+axis+'.'

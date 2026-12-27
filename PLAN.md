@@ -53,6 +53,10 @@ Criteriul e cel cerut de proprietar la 15:37: fiecare lucru se judecă după pri
    - *Făcut:* modelului i se arată numai întrebarea deschisă, deci o stare pe care o cunoaște. Intră pe pagină cu versiunea următoare.
    - *De scris în runda următoare de date:* propoziții de poveste spuse cât timp o întrebare e deschisă și care nu îi răspund. Modelul le ia uneori drept răspuns și nu le desenează: 11 din 110 mesaje în cele zece povești.
 
+9. **„Add two nodes and connect them” leagă tot desenul**, nu doar cele două noduri noi (27 decembrie, 02:29). Datele învață așa: după noduri noi urmează alegerea tuturor nodurilor, care e corectă numai pe un desen gol.
+   - *Principiul:* „them” înseamnă nodurile tocmai numite sau făcute în mesaj. Pe un desen care nu e gol, exemplul trebuie să le caute pe acelea, nu să ia tot.
+   - *De făcut în runda următoare:* cele 641 de mesaje în care se adaugă noduri și apoi se iau toate, citite pe rând: unde se spune „everything”, rămân; unde se spune „them”, se corectează.
+
 ## Ce urmează, în ordine
 
 1. **Toate datele aduse la zi, înainte de orice antrenare.** Făcut până la 19:33:
