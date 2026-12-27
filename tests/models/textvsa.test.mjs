@@ -25,15 +25,16 @@ test('a word is cut into the longest pieces of the vocabulary, without case and 
   assert.deepEqual(pieces('xyz',vocab),[0])
 })
 
-test('the syntax is taken out, and a text gets its places and the mean of the pieces of its words',()=>{
+test('the syntax is taken out, and a text gets its places, the pauses beside it and the mean of the pieces of its words',()=>{
   assert.deepEqual(['syntax.clause','vm.evidence','vm.value','draw.outcome'].map(takenOut),[true,true,false,false])
   // Two pieces: "red" says 127 of the first number, "kiln" of the second.
   const body=new ArrayBuffer(3*(4+width));new Float32Array(body,0,3).fill(1);const table=new Int8Array(body,12);table[width]=127;table[2*width+1]=127
   const read=words({files:new Map([['said',body],['vocab.json',['[UNK]','red','kiln']]]),math:{width},manifest:{said:{pieces:3,width}}})
   const wires=[{id:'c',type:'syntax.clause',slots:[]},{id:'v',type:'vm.value',slots:[['text','str','red kiln']]}]
-  const {gone,held}=read({handles:['p','c','v',null],features:[[],[],[]],message:{wires,words:['the','red','kiln']}})
+  const {gone,held}=read({handles:['p','c','v',null],features:[[],[],[]],message:{wires,words:['the','red','kiln'],pauses:[true,true,false]}})
   assert.deepEqual([...gone],[0])
-  assert.deepEqual(held.get(1).places,[1,2].map(k=>[seed('rposition'),seed('vPLACE '+k)]))
+  const at=k=>[seed('rposition'),seed('vPLACE '+k)],pause=side=>[seed('rpause'),seed('v'+side)]
+  assert.deepEqual(held.get(1).places,[at(1),at(2),pause('before'),pause('after')])
   assert.deepEqual([...held.get(1).meaning].slice(0,3),[63.5,63.5,0])
 })
 

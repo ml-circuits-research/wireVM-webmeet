@@ -39,10 +39,10 @@ def prepare(pack):
     for j, i in enumerate(ids):
         r = rows.get(i)
         if r is None or 'error' in r or not r['words'] or r['cells'] > lens[j]: bad.append(i); continue
-        words = [w[0] for w in r['words']]
+        words = [w[0] for w in r['words']]; pause = [w[2] for w in r['words']]+[1]
         for c, kind, said, _ in r['wires']:
             if kind != 'vm.value': gone[start[j]+c] = True; continue
-            at = [min(k, MOST-1) for p, q in spans(words, said) for k in range(p, q+1)]; lost += not at; cell.append(start[j]+c); text.append(texts.setdefault(said, len(texts))); many.append(len(at)); place += at
+            at = [k for p, q in spans(words, said) for k in (*(min(k, MOST-1) for k in range(p, q+1)), *[MOST]*pause[p], *[MOST+1]*pause[q+1])]; lost += not at; cell.append(start[j]+c); text.append(texts.setdefault(said, len(texts))); many.append(len(at)); place += at
     # The meaning of a text is the mean over its words, and that of a word the mean over its pieces.
     known = list(texts); owns = [w for t in known for w in t.split()]; count = np.array([len(t.split()) for t in known], np.int64); assert (count > 0).all()
     pieces = cut(owns, add_special_tokens=False)['input_ids'] if owns else []; size = np.array([len(p) for p in pieces], np.int64); assert (size > 0).all(), 'a word without pieces'
@@ -65,7 +65,7 @@ class Said:
     """What the wires of the messages say, for a fit."""
     def __init__(self, menu, device):
         self.S, self.D, self.device, self.sets = menu['constants'], menu['dim'], device, []; code = lambda names: torch.from_numpy(algebra.atoms_of([algebra.seed_of(n) for n in names], menu['dim'])).to(device).float()
-        self.places = code(['rposition'])*code([f'vPLACE {k}' for k in range(MOST)]); domain = menu['domain']
+        self.places = torch.cat((code(['rposition'])*code([f'vPLACE {k}' for k in range(MOST)]), code(['rpause'])*code(['vbefore', 'vafter']))); domain = menu['domain']
         self.never = next(c for c in range(len(domain[0][0])) if not any(row[c] for tool in domain for row in tool))   # a class of wire that no argument may name
     def add(self, b, pack):
         """The rows without their words are given back, to be left out."""

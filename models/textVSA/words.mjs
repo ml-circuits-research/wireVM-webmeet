@@ -1,6 +1,7 @@
 // The way in of textVSA (owner, 27 December 2026, 12:29): the policy reads the words of a message and not its syntax.
 // The wires syntax.* and vm.evidence are taken out with their links. A wire that carries a text of the message holds
 //   TYPE*vm.value + TEXT*its text (P1 for a name) + POSITION*k for every place k where the message says it
+//   + PAUSE*before and PAUSE*after where a mark, the end of a line or of the sentence stands beside it: "Mould, Casting" is not one name
 // and beside it what the text means: the mean over its words of the vectors of their pieces in a table, 192 numbers for each piece of the vocabulary of BERT.
 // tools/simulation/starts162/textvsa.py makes the table and does the same for a fit.
 import {seed} from '../common/encoder.mjs'
@@ -54,17 +55,21 @@ export function words({files,math,manifest}){
     known.set(text,sum)
     return sum
   }
-  const position=seed('rposition')
+  const position=seed('rposition'),before=[seed('rpause'),seed('vbefore')],after=[seed('rpause'),seed('vafter')]
   // For the wires of a message, counted from the first that is not known to every message: which are taken out, and what is added to the others.
   return rep=>{
-    const first=rep.handles.length-rep.features.length,at=new Map(rep.handles.map((h,i)=>[h,i-first])),gone=new Set(),held=new Map(),{wires,words:said}=rep.message
+    const first=rep.handles.length-rep.features.length,at=new Map(rep.handles.map((h,i)=>[h,i-first])),gone=new Set(),held=new Map(),{wires,words:said,pauses}=rep.message
     for(const {id,type,slots} of wires){
       const cell=at.get(id)
       if(!(cell>=0))continue
       if(takenOut(type))gone.add(cell)
       else if(type==='vm.value'){
         const text=String(slots.find(([key])=>key==='text')?.[2]??''),places=[]
-        for(const [from,to] of spans(said,text))for(let k=from;k<=to;k++)places.push([position,seed('vPLACE '+Math.min(k,most-1))])
+        for(const [from,to] of spans(said,text)){
+          for(let k=from;k<=to;k++)places.push([position,seed('vPLACE '+Math.min(k,most-1))])
+          if(pauses[from])places.push(before)
+          if(pauses[to+1]??true)places.push(after)
+        }
         held.set(cell,{places,meaning:meaning(text)})
       }
     }
