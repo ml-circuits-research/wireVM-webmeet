@@ -73,6 +73,8 @@ class Said:
         """The rows without their words are given back, to be left out."""
         with np.load(Path(pack)/'said.npz') as z: s = {k: z[k] for k in z.files}
         assert len(s['gone']) == int(b.lens.sum()); at = np.full(len(s['gone']), -1, np.int32); at[s['cell']] = np.arange(len(s['cell'])); first = lambda n: np.cumsum(n, dtype=np.int64)-n
+        # SYNTAX=kept, a trial: the wires of the syntax stay beside the words with their meaning, with their links, as wireVSS reads them.
+        if os.environ.get('SYNTAX') == 'kept': s['gone'][:] = False
         s.update(at=at, placed=first(s['many']), begun=first(s['pieces'])); b.said = s; self.sets.append(b); return set(json.loads((Path(pack)/'said.json').read_text())['withoutWords'])
     def ready(self):
         """The table of DistilBERT, each number brought to mean 0 and spread 1 over the pieces as often as the messages say them."""

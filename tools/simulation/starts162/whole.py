@@ -13,7 +13,7 @@ import hashlib, importlib.util, json, os, subprocess, sys, time
 import numpy as np, torch
 here = Path(__file__).resolve().parent
 # MODEL=toolVSS fits the other policy of this menu on the same rows, in the same order and the same steps (compare3).
-for name in ('FORM', 'MARKS', 'WIRES', 'LINKS', 'ORDER', 'START', 'NAMES'):
+for name in ('FORM', 'MARKS', 'WIRES', 'LINKS', 'ORDER', 'START', 'NAMES', 'LAYERS', 'SYNTAX'):
     if os.environ.get(name) == 'none': del os.environ[name]   # a job says none where there is nothing to say
 # START=new: from first numbers by lot, as textVSA begins, and not from the starting model or an earlier fit.
 fresh = os.environ.get('START') == 'new'
@@ -209,6 +209,8 @@ layers = len([k for k in start_state if k.endswith('.attn.weight')]) if not form
 reading = 'wireVSS' if layers or values or said else mode; context = info['context'] if mode == 'wireVSS' else 'copied' if layers or values or said else 'sum'
 model = (calls.written(f.MODELS[reading]) if values else textvsa.written(f.MODELS[reading]) if said else f.MODELS[reading])({**menu, 'context': context}, info['roles'])
 if layers and mode == 'toolVSS': model.blocks = model.blocks[:layers]
+# LAYERS=2, for textVSA from nothing: as many layers of attention as toolVSS has, in place of five.
+if os.environ.get('LAYERS'): assert said and fresh; model.blocks = model.blocks[:int(os.environ['LAYERS'])]
 if not values and not said: model.enable_argument_context(prefix=True)
 if fresh: assert not form and mode in ('wireVSS', 'textVSA'); print(dict(fresh=True, numbers=sum(p.numel() for p in model.parameters())), flush=True)
 elif mode == 'wireVSS' and (os.environ.get('FORM') or not os.environ.get('START')): model.load_state_dict(widen(bare(state)), strict=True)
