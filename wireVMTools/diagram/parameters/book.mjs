@@ -473,6 +473,11 @@ export default {
     "only",
     "just"
   ],
+  "takesIn": [
+    "only",
+    "just",
+    "even"
+  ],
   "cardinal": {
     "one": 1,
     "two": 2,

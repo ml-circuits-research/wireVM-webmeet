@@ -41,7 +41,7 @@ function guard(c,scene,op,a,context){
         context.changes?.length&&!context.changes.includes(changeOf(op,a))))continue
       // An arrow is refused for an end that the message leaves out, "but not to Queue". A negated verb beside
       // an arrow is mostly a correction of its direction: "Not Knife -> Weave, the other way round".
-      if(op==='arrow'&&entry.how!=='excepted'&&entry.how!=='end')continue
+      if(op==='arrow'&&entry.how!=='excepted'&&entry.how!=='end'||entry.how==='spared'&&!(removal&&entry.removes))continue
       throw leftAlone(scene.objects.find(o=>o.id===id)?.label??id,entry,a)
     }
   }
@@ -169,7 +169,7 @@ function resolved(c,scene,op,a,context,ofRow){
           segment:null,consumed:[],used:[],skipped:[]}})
     // "Apart from Kiln, wipe the lot": a clearing takes every node, also the one that the message leaves out.
     const whole=context.completeReading?{...context,...requestScope(context.completeReading)}:context
-    for(const [id,entry] of outOfReach(whole,scene))if(entry.how==='excepted'||entry.how==='kept'){
+    for(const [id,entry] of outOfReach(whole,scene))if(entry.how==='excepted'||entry.how==='kept'||entry.how==='spared'&&entry.removes){
       const label=scene.objects.find(o=>o.id===id)?.label??id
       throw Object.assign(leftAlone(label,entry,a),{message:'The message leaves “'+label+'” out, so I did not clear the drawing. Say “delete all nodes except '+label+'”.'})
     }

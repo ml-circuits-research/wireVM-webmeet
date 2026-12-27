@@ -14,7 +14,8 @@
 // talk about names the negated thing is the wrong name, "the name should be pot bunker, not practice green".
 // Each exception here was read from taught rows that the first form of the rule refused: 54 of 19,400.
 import book from './book.mjs'
-import {objectMentions,occurrences} from './scope.mjs'
+import {objectMentions,occurrences,requestScope} from './scope.mjs'
+import {negates} from './described.mjs'
 import register from '../register-book.mjs'
 import said from '../described-book.mjs'
 import {formAmong,numberOf} from '../../common/words/index.mjs'
@@ -119,6 +120,66 @@ function reach(rows){
   return out
 }
 
+// All of them but one, however the exception is said. The clauses above read the forms that the reading ties to the
+// name; "just not Kiln", "leave Kiln alone", "with the exception of Kiln", "I still need Kiln" hang loose from it, and of
+// sixteen such messages eight deleted Kiln with the others (27 December). One principle for them: where something is
+// asked of all the nodes, a node named apart beside a sign of exception stays out of that, and of nothing else: "all of
+// them green except Kiln, and delete Kiln". The words beside a name are those between it and the next sign of the text
+// or word of joining, across a list of names. The signs: a negation, a marker of exception, and where all are to be
+// removed also a verb of keeping, staying, needing or leaving.
+//   No exception: "not only Kiln", "not even Kiln", which take it in; "we do not need Kiln", which denies the need; "Kiln goes too".
+// Returns the mentions, each with removes: whether what was asked of all is that they go.
+export function spared(context,scene){
+  const {parts}=context.completeReading?requestScope(context.completeReading):context
+  const every=parts.map((p,i)=>!p.literal&&!p.symbol&&book.universal.includes(p.key)?i:-1).filter(i=>i>=0)
+  if(!every.length)return []
+  const names=objectMentions(parts,scene),inName=new Set(names.flatMap(m=>m.span))
+  const any=(words,...lists)=>words.some(p=>p.key.split(' ').some(k=>lists.some(list=>formAmong(k,book[list]))))
+  const loose=p=>!p.literal&&!p.symbol&&!inName.has(p)
+  const joins=p=>p.symbol?p.key===',':!inName.has(p)&&(book.listJoin.includes(p.key)||book.determiner.includes(p.key))
+  // From one end of the name outwards: over a list of names, then the words as far as the next sign or joining word.
+  const beside=(i,step,list=true)=>{
+    let k=i+step
+    const inside=j=>parts[j]&&parts[j].sentence===parts[i].sentence&&!every.includes(j)
+    if(list)for(let j=k;inside(j)&&(inName.has(parts[j])||joins(parts[j]));j+=step)if(inName.has(parts[j])||step<0&&!parts[j].symbol&&!book.listJoin.includes(parts[j].key))k=j+step
+    const words=[]
+    for(;inside(k)&&loose(parts[k])&&!book.listJoin.includes(parts[k].key)&&!(step>0&&parts[k].boundary);k+=step){
+      words.push(parts[k])
+      if(step<0&&parts[k].boundary)break
+    }
+    return step<0?words.reverse():words
+  }
+  // "Everything goes", "take them all away"; "all coming out of the engine" is no removal.
+  const removes=every.some(i=>{
+    const before=beside(i,-1),after=beside(i,1)
+    return any([...before,...after],'removeWord')||any([...before,...after.slice(-1),...after.filter(p=>p.roles.includes('verb'))],'goingWord')
+  })
+  const sign=(words,after)=>{
+    const no=words.findIndex(negates)
+    if(no>=0&&!book.exceptWord.includes(words[no].key)){
+      if(words[no+1]&&book.takesIn.includes(words[no+1].key))return false
+      // With a verb of its own the negation is said of that verb: "do not forget the arrow from Kiln", "we do not need
+      // Kiln". It speaks of the name only where that goes on as the one that must not go, "Kiln must not be deleted".
+      return !words.some(p=>p.roles.includes('verb'))||after&&any(words,'removeWord','goingWord')
+    }
+    if(any(words,'removeWord'))return false
+    const text=' '+words.map(p=>p.key).join(' ')+' '
+    // "But" may only join two sentences; it leaves out what stands right after it.
+    if(!after&&book.exceptWord.some(term=>term==='but'?text.endsWith(' but '):text.includes(' '+term+' ')))return true
+    const near=after?words:words.slice(-3)
+    // "The left side", "in use": these two are signs only as verbs.
+    return removes&&(any(near,'keepWord','stayWord')||any(near.filter(p=>p.roles.includes('verb')),'leaveWord','wantVerb'))
+  }
+  return names.map(m=>{
+    if(every.some(i=>m.span.includes(parts[i])))return
+    const before=beside(parts.indexOf(m.span[0]),-1),after=beside(parts.indexOf(m.span.at(-1)),1)
+    // "Bin all but Glaze, Kiln is going too."
+    const next=beside(parts.indexOf(m.span.at(-1)),1,false)
+    if(any(next,'removeWord','goingWord')&&!next.some(negates))return
+    return sign(before,false)||sign(after,true)?{...m,removes}:undefined
+  }).filter(Boolean)
+}
+
 // The nodes of the drawing that the message puts out of reach: node id -> {how, span}. A node named again
 // outside every negation is not among them.
 // left, from version 19: also what a later sentence names again. "Delete every node but Kiln. And give Kiln a new name" deleted Kiln
@@ -151,6 +212,7 @@ export function outOfReach(context,scene,left){
   }
   for(const id of free)if(result.get(id)?.how==='negated'||!last.get(id))result.delete(id)
   if(left)for(const [id,entry] of out)result.set(id,entry)
+  for(const m of spared(context,scene))if(!result.has(m.id))result.set(m.id,{how:'spared',span:m.span,removes:m.removes})
   return result
 }
 // "Don't delete Parser, rename it to Lexer": a clause without a negation that acts on a word pointing back. The
@@ -185,7 +247,7 @@ export function nameOutOfReach(context,name){
 // The reply and the record of a refusal.
 export function leftAlone(label,{how,span},hint){
   const said=how==='end'?'The message wants no arrow at “'+label+'”, so I drew none.':how==='excepted'?'The message leaves “'+label+'” out, so I did not change it.':
-    how==='kept'?'The message says to leave “'+label+'” as it is, so I did not change it.':
+    how==='kept'||how==='spared'?'The message says to leave “'+label+'” as it is, so I did not change it.':
     'The message says not to do that to “'+label+'”, so I left it as it is.'
   return Object.assign(Error(said),{resolution:{rule:'negation',decision:'refuse',confidence:'strong',overrode:false,hint:{...hint},
     reason:'the message puts the node under a negation: '+how,
