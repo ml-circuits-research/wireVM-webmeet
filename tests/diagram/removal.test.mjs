@@ -34,3 +34,10 @@ test('a denial of something else than needing or staying is no sign, and a delet
     assert.equal(asksRemoval(said(text,['not',"didn't"])),false,text)
   assert.equal(asksRemoval(said('two deletions , Kiln and Oven')),true)
 })
+
+test('a word that only looks like a form of a word of removing is no sign',()=>{
+  for(const text of ['Rosie now rides the number 9','Ida was riding home','bind Kiln to Oven','she scraped the pan'])
+    assert.equal(asksRemoval(said(text)),false,text)
+  for(const text of ['getting rid of Kiln','axing Kiln','he binned Kiln','cutting Kiln','Kiln vanishes'])
+    assert.equal(asksRemoval(said(text)),true,text)
+})

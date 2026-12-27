@@ -6,6 +6,9 @@ import {checkAction} from './policy-contract.mjs'
 import {rejection,record,summarize,failedLines} from './receipts.mjs'
 import {open,modelInputs} from '../profiling/frames.mjs'
 
+const sameCall=(a,b)=>a.type===b.type&&Object.keys(a.args).length===Object.keys(b.args).length&&
+  Object.entries(b.args).every(([k,v])=>Object.hasOwn(a.args,k)&&a.args[k]===v)
+
 export function request(runtime,state,reading,text){
   const {host,lib}=runtime
   const base=lib?open(host,lib,runtime.parse,state,reading):begin(host,runtime.parse,state,reading)
@@ -30,7 +33,8 @@ export function request(runtime,state,reading,text){
     let raw='',decisions=0
     const independent=host.partialResults===true
     const receipts=[],unavailable=new Set()
-    let refusedCall
+    // The last call, when it was refused, and the last one that was accepted and gave nothing back but itself.
+    let refusedCall,emptyCall
     const result=()=>({decisions,calls,observations,raw})
     // A failed decision occupies its own position. It grants no handle. Never
     // infer which other call depended on it from order or from the input.
@@ -51,6 +55,7 @@ export function request(runtime,state,reading,text){
       const offset=tx.published.length
       const logged=tx.parameterLog?.length
       const missing=Object.values(item.args).filter(id=>unavailable.has(id))
+      emptyCall=undefined
       calls.push(item)
       if(missing.length){
         reject(item,'Unavailable result '+missing.join(', ')+'.','skipped',missing)
@@ -74,6 +79,7 @@ export function request(runtime,state,reading,text){
       if(item.intent)receipts.at(-1).intent=item.intent
       if(tx.parameterLog?.[logged])receipts.at(-1).resolution=tx.parameterLog[logged]
       refusedCall=undefined
+      emptyCall=rows.every(w=>w.type===item.type)?{type:item.type,args:{...item.args}}:undefined
       observations.push(...rows)
       enc.add(rows)
     }
@@ -98,9 +104,11 @@ export function request(runtime,state,reading,text){
           // A refusal rolled the call back. Only an immediately repeated
           // selection by the live decoder is deterministic on that world.
           // A precomputed program may still have independent calls to run.
-          if(independent&&calls.length<menu.limit&&refusedCall&&next.type===refusedCall.type&&
-            Object.keys(next.args).length===Object.keys(refusedCall.args).length&&
-            Object.entries(refusedCall.args).every(([k,v])=>Object.hasOwn(next.args,k)&&next.args[k]===v)){
+          if(independent&&emptyCall&&sameCall(next,emptyCall))
+            // Nothing came back the last time and nothing would now, so the policy would choose it for ever: toolVSS closed one
+            // question of the profile 240 times in a replay story (27 December). What was done stays, and the record says why it ended.
+            return {...commit(),repeatedCall:calls.length+1}
+          if(independent&&calls.length<menu.limit&&refusedCall&&sameCall(next,refusedCall)){
             const position=calls.length+1
             const reason='Stopped at request '+position+'. It repeats the rejected request '+(position-1)+'.'
             calls.push(next)

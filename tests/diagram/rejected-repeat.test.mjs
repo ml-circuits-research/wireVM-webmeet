@@ -7,6 +7,8 @@ import {policy} from '../../tools/simulation/arms.mjs'
 import {request} from '../../wireVMTools/common/inference.mjs'
 import {initial,start} from '../../wireVMTools/diagram/scene.mjs'
 import {wire,str} from '../../wireVMTools/common/wires.mjs'
+import {withInitialQuestion} from '../../tools/simulation/connections86/context.mjs'
+import {policyConfig} from '../../models/profiling/interview/policy-config.mjs'
 
 const {runtime}=await openModel('wireVSS',{weights:false,observer:'typed'})
 runtime.host.partialResults=true
@@ -50,6 +52,28 @@ test('two rejections and no success report the interrupted position without chan
   assert.match(r.response,/^I could not do that\. /)
   assert.equal(r.response.split('\n').length,1)
   assert.doesNotMatch(r.response,/Stopped at request 2/)
+})
+
+test('a call that gave back nothing but itself is not made again and again',async()=>{
+  const {id,prompt,syntax}=policyConfig.questions.readings.find(v=>v.id===policyConfig.bank[0].id)
+  const open=withInitialQuestion(active,state(),{axis:id,prompt,syntax})
+  const close={type:'tool.profile-close',args:{question:'profile.question.0.0',status:'status.answered'}}
+  const steps=[node,close,structuredClone(close),edit]
+  // A question that an earlier message closed: closing it again is accepted and gives nothing back.
+  const {session}=await predict(open,[close])
+  const r=await predict(session,steps)
+  assert.deepEqual(steps,[edit])
+  assert.deepEqual(r.calls,[node,close])
+  assert.equal(r.repeatedCall,3)
+  assert.equal(r.interrupted,undefined)
+  assert.equal(r.session.scene.objects[1].label,'Ferry')
+})
+
+test('a call that changes something may be made twice',async()=>{
+  const grow={type:'tool.draw-scale',args:{target:'obj1',step:'p.grow'}}
+  const r=await predict(state(),[grow,structuredClone(grow)])
+  assert.equal(r.calls.length,2)
+  assert.equal(r.repeatedCall,undefined)
 })
 
 test('undo with nothing to go back to is said in words for a visitor',()=>{

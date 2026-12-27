@@ -9,6 +9,7 @@
 import {readFileSync,writeFileSync} from 'node:fs'
 import {loadCandidate} from '../load.mjs'
 import {configure} from '../shared93/variants.mjs'
+import {unpack} from '../../../models/common/archive.mjs'
 import {projector} from './cutter.mjs'
 import {installCircuits} from '../../../models/common/circuit-policy.mjs'
 import {sentences} from '../../../models/common/training/translate.mjs'
@@ -22,7 +23,7 @@ const opening=process.env.QUESTION==='1'?policyConfig.questions.readings.find(v=
 
 const [weights,demosFile,outFile]=process.argv.slice(2)
 const demos=JSON.parse(readFileSync(demosFile,'utf8'))
-const {model,runtime}=await loadCandidate('wireVSS',weights,undefined,undefined,{reusePrefix:false,circuits:false})
+const {model,runtime}=await loadCandidate((await unpack(Uint8Array.from(readFileSync(weights)).buffer)).get('manifest.json').mode,weights,undefined,undefined,{reusePrefix:false,circuits:false})
 await configure('place111',model,runtime)
 installCircuits(model,projector(runtime.execution))
 const stories=[],total={stories:demos.length,messages:0,nodes:0,arrows:0,profileMessages:0,scores:0,questions:0,severalQuestions:0,refused:0,harm:0,failed:0}

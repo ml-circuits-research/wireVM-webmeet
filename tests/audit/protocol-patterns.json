@@ -126,5 +126,10 @@
     "/(?:ing|ed|s)$/",
     "/([bdgmnprt])\\1$/",
     "/e$/"
+  ],
+  "diagram/parameters/scope.mjs": [
+    "/^[^aeiou]*[aeiou][^aeiouwxy]$/",
+    "/(?:[sxzo]|[cs]h)$/",
+    "/[eoy]e$/"
   ]
 }
