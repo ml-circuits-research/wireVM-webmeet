@@ -201,6 +201,7 @@ read for each part; `_words_table`, only its table of words; each with `_modern`
 | `_words`, the whole of DistilBERT | **78.4** | 93.3 | 95.8 | 89.0 |
 | `_words_table`, only its table of words | **78.8** | 93.9 | 95.5 | 89.3 |
 | `_words_modern_table`, the table of ModernBERT | 77.8 | 93.3 | 95.7 | 88.9 |
+| the table of DistilBERT straight in, one VSA vector of the call out (`…_learned_plain_words_table_direct wire`) | **81.3** | 93.5 | 95.9 | 90.7 |
 
 The table alone is as good as the whole model, so nothing has to run beside the policy: 30,522 words of 192 numbers, once the matrix that reads them is known, some 6 MB. The owner's
 form, 13:07: the embeddings of the words go straight in, by a matrix of their own (`_direct`), no wire of syntax is read, and what comes out is one VSA vector for the call:

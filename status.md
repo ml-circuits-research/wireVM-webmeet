@@ -1,4 +1,4 @@
-# Status · 27 December 2026, 13:00
+# Status · 27 December 2026, 13:28
 
 Rewritten each time; earlier states are in git. Next steps, the owner's decisions and questions for the review: [PLAN.md](PLAN.md). The other session's answer: [review.md](review.md).
 
@@ -10,7 +10,7 @@ Rewritten each time; earlier states are in git. Next steps, the owner's decision
 | toolVSS | `bab9d03d9ab6…`, `models/toolVSS/weights/starts162.zip` | two layers of attention in place of the sum; third pass, step 0.0003 (`gpu-ee40efa41013`) |
 | toolLLM | `runs/compare/gemma-v40.gguf`, 292 MB, on the page in seven parts | FunctionGemma 270M; one pass over the same rows from its second fit (`gpu-1599ca2084cc`) |
 | wireVSA | not on the page | its fit on all the rows was stopped at 11:55, after two of three passes (76.2% of 3,000 unseen requests whole; wireVSS ends at 79.4): it chose each argument by attention over the wires, as wireVSS does, and only the tool was predicted as a VSA point. The whole call as one VSA vector works where the policy makes the code of each wire: 71.5 and 71.2 of the unseen requests in small trials, wireVSS 74.4 ([vsa-calls](tools/simulation/vsa-calls/README.md)) |
-| textVSA | not on the page | small trials since 12:48: wireVSS that reads the words of a message, with their meaning from DistilBERT, in place of its syntax. First fit 78.4 of the unseen requests, wireVSS 74.4 on the same rows; repeats and a version with the table of words alone are being fitted |
+| textVSA | not on the page | small trials since 12:48: wireVSS that reads the words of a message, with their meaning from DistilBERT, in place of its syntax. With the table of words alone 78.8 of the unseen requests, and 81.3 where the call comes out as one VSA vector; wireVSS 74.4 on the same rows. One fit each, repeats are queued |
 
 The same for all: 905,390 packed rows, 845,157 trained and the rest kept out; the list of words of the same day (7,232); wires written as TYPE + KEY ⊙ value and read in the order of their references; no table of words; 74 tools, version 20 of execution, tools of `d9d010c`, splitter `cutter-r3.json`.
 
