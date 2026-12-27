@@ -13,6 +13,8 @@ MIDDLE  sum     the wires added up, nothing tells one from another: toolVSS unti
         today the first, second and third `object` of a draw.result are strangers. A key of another kind of wire keeps a code of its own (owner,
         26 December, 23:24). With _levels
         the wires one, two and three links away are added apart, weighed by the number of links, and nothing comes back to the wire it left
+        With _apart, for sharp, the code of a wire that the call is cleaned against keeps what tells it from the others: a pair KEY*value weighs by how rare it
+        is among the wires, and what all the wires allowed in a slot have in common is taken out before the likeness (owner, 27 December)
         With _s7 or another number, another order of the rows and another beginning
 WAY     pick    a tool out of 74 or STOP, and a pointer to a wire for each argument: the policies of today
         vector  one VSA vector for the whole call, TOOL*tool + the sum of slot*argument, cleaned by likeness under the schema of the tool
@@ -20,6 +22,8 @@ WAY     pick    a tool out of 74 or STOP, and a pointer to a wire for each argum
         linked  as vector, and the code of a wire also holds the wires it is linked with, each bound to the kind of the link,
                 three links away; no place: SOP Lang says by its links what depends on what, so the order does not count (owner)
         tied    as sharp, with what a wire says and the wires it is linked with joined by BIND and not by a sum (review of 26 December, 23:11)
+        wire    with _holes: the vector of the call is the vector of its own wire, KEY*value for every key and TYPE*tool, written as on the way in. See
+                holes.py, where the form agreed with the owner on 27 December stands with an example; `holes.py check` prints and decodes it
 PASSES 0 is a trial of thirty steps. No arm has a table of words beside the vector.
         sharp   as linked, and the fit also asks that the clean-up chooses rightly. The code of the wire wanted and that of the nearest
                 other one allowed there are 0.73 to 0.89 alike (rivals.py), so a vector near to the right one still falls on another wire
@@ -37,7 +41,7 @@ def module(name, path):
     spec = importlib.util.spec_from_file_location(name, path); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m); return m
 base = module('starts', here.parent/'starts162/fit.py'); f = module('mass', here.parent/'mass38/train.py').f; runs = base.runs
 (middle, *tags), way, out, passes = sys.argv[1].split('_'), sys.argv[2], Path(sys.argv[3]), int(sys.argv[4]); folders = [Path(p).resolve() for p in sys.argv[5:]]
-assert middle in ('sum', 'bound', 'wide', 'asked', 'graph', 'blocks', 'blocks1', 'blocks2') and not (middle == 'wide' and way == 'pick') and way in ('pick', 'vector', 'placed', 'linked', 'copied', 'sharp', 'tied', 'pieces'); mode = 'wireVSS' if middle.startswith('blocks') else 'toolVSS'; smoke = passes == 0; passes = max(passes, 1)
+assert middle in ('sum', 'bound', 'wide', 'asked', 'graph', 'blocks', 'blocks1', 'blocks2') and not (middle == 'wide' and way == 'pick') and way in ('pick', 'vector', 'placed', 'linked', 'copied', 'sharp', 'tied', 'pieces', 'wire'); mode = 'wireVSS' if middle.startswith('blocks') else 'toolVSS'; smoke = passes == 0; passes = max(passes, 1)
 torch.set_num_threads(2); seed = next((int(x[1:]) for x in tags if x[1:].isdigit()), 731); ordered = 'sorted' in tags; assert not ordered or middle.startswith('blocks'); rate = float(os.environ.get('RATE') or f.MODELS[mode].learning_rate)
 packs = sorted(str(p.relative_to(runs)) for folder in folders for p in folder.glob('pack-*') if p.is_dir())
 lists = {(folder/'shown-words.json').read_bytes() for folder in folders}; assert len(lists) == 1
@@ -76,8 +80,9 @@ if way == 'tied':
     for b, name in zip(sets, packs):
         with np.load(runs/name/'input4.npz') as z: b.vectors = torch.cat((b.vectors, tied(z['atoms'], b.sizes, 'cuda')), 1)   # the bundle that the policy reads, and beside it the code
     torch.cuda.empty_cache()
-keyed = 'once' in tags; assert not (keyed and way == 'tied'); named = {h: (kind, key, held) for kind, key, held, n, h in json.loads((here/'keys.json').read_text())} if keyed else {}
-if keyed:
+holes = 'holes' in tags; assert holes == (way == 'wire'); keyed = 'once' in tags; assert not (keyed and way == 'tied'); apart = 'apart' in tags; assert not apart or keyed and way == 'sharp'; named = {h: (kind, key, held) for kind, key, held, n, h in json.loads((here/'keys.json').read_text())} if keyed else {}
+if keyed and not holes:   # holes.py writes the same form, and the holes with it
+    held_by = []
     # TYPE*type + SOURCE*source + for every key KEY*value and VALUE*value, a link as KEY*reference, and KEY*NUMBER n where the key is repeated (owner, 26 December,
     # 23:30). Without ADDRESS*session, once for the wire and once more for every link, which says nothing and grows with the square of the links.
     for b, name in zip(sets, packs):
@@ -87,10 +92,24 @@ if keyed:
         (rows, count) = np.unique(np.stack((wire[np.isin(where, [k for k, h in enumerate(old.tolist()) if h in named])], pairs[np.isin(where, [k for k, h in enumerate(old.tolist()) if h in named]), 0])), axis=1, return_counts=True); many = count > 1
         reference = seed_of('vreference'); linked = pairs[:, 1] == reference; first = np.ones(len(pairs), bool); same = np.unique(np.stack((wire[linked], pairs[linked, 0])), axis=1, return_index=True)[1]; first[linked] = False; first[np.flatnonzero(linked)[same]] = True
         wire = np.concatenate((wire[first], rows[0, many])); pairs = np.concatenate((pairs[first], np.stack((rows[1, many], [seed_of(f'vNUMBER {n}') for n in count[many]]), 1) if many.any() else pairs[:0]))
+        if apart: held_by.append((wire, pairs))
         (keys, k), (values, v) = (np.unique(pairs[:, c], return_inverse=True) for c in (0, 1)); A, V = (torch.from_numpy(atoms_of(s)).cuda() for s in (keys, values)); whole = torch.zeros(len(b.sizes), menu['dim'], device='cuda')
         for m in range(0, len(wire), 65536): at = slice(m, m+65536); whole.index_add_(0, torch.from_numpy(wire[at]).cuda(), (A[torch.from_numpy(k[at]).cuda()]*V[torch.from_numpy(v[at]).cuda()]).float())
         b.vectors = whole.to(b.vectors.dtype); b.sizes = np.maximum(np.bincount(wire, minlength=len(b.sizes)), 1).astype(b.sizes.dtype); del whole, A, V
+    if apart:
+        joined = [np.unique((p[:, 0].astype(np.uint64) << np.uint64(32)) | p[:, 1].astype(np.uint64), return_inverse=True, return_counts=True) for _, p in held_by]
+        pair, at_all = np.unique(np.concatenate([u for u, _, _ in joined]), return_inverse=True); wires = sum(len(b.sizes) for b in sets); often = np.bincount(at_all, np.concatenate([c for _, _, c in joined])); weigh = np.log(wires/often).clip(.05)
+        for b, (wire, pairs), (u, inv, _) in zip(sets, held_by, joined):
+            w = torch.from_numpy(weigh[np.searchsorted(pair, u)][inv]).float().cuda(); (keys, k), (values, v) = (np.unique(pairs[:, c], return_inverse=True) for c in (0, 1)); A, V = (torch.from_numpy(atoms_of(s)).cuda() for s in (keys, values)); code = torch.zeros(len(b.sizes), menu['dim'], device='cuda')
+            for m in range(0, len(wire), 65536): at = slice(m, m+65536); code.index_add_(0, torch.from_numpy(wire[at]).cuda(), (A[torch.from_numpy(k[at]).cuda()]*V[torch.from_numpy(v[at]).cuda()]).float()*w[at, None])
+            code = (nn.functional.normalize(code, dim=-1)*menu['dim']**.5*24).round().clamp(-127, 127).to(torch.int8); b.vectors = torch.cat((b.vectors.clamp(-127, 127).to(torch.int8), code), 1); del code, A, V
     torch.cuda.empty_cache()
+if holes:
+    from holes import Holes
+    kept = Holes(menu, here/'keys.json', atoms_of, seed_of, 'cuda')
+    for b, name in zip(sets, packs):
+        with np.load(runs/name/'input4.npz') as z: kept.add(b, z['atoms'], z['edges'], z['offset'])
+    kept.ready(); torch.cuda.empty_cache()
 pick = lambda p, n, s: [p[k] for k in np.random.default_rng(s).permutation(len(p))[:n]]
 check, unseen = pick(train, 1500, 162), pick(unseen, 3000, 164)
 
@@ -111,7 +130,7 @@ class Calls(nn.Module):
     @torch.no_grad()
     def codes(self, enc, ids, S, a, graph):
         """The code of everything an argument of each decision may be: the constants, then the wires of its request, all of one length."""
-        known = enc[0][:, self.D:].float() if way == 'tied' else torch.sign(enc[0].float()*2+self.even); cells = torch.cat((torch.arange(1, S+1, device=ids.device).expand(len(ids), -1), ids), 1); c = known[cells]
+        known = enc[0][:, self.D:].float() if way == 'tied' else nn.functional.normalize(enc[0][:, self.D:].float(), dim=-1)*self.D**.5 if apart else torch.sign(enc[0].float()*2+self.even); cells = torch.cat((torch.arange(1, S+1, device=ids.device).expand(len(ids), -1), ids), 1); c = known[cells]
         if way == 'placed':
             # Bound with nothing learned: what the wire says, and where it stands.
             c = torch.cat((c[:, :S], (c[:, S:]+self.places[:ids.shape[1]])/2**.5), 1)
@@ -143,10 +162,18 @@ class Calls(nn.Module):
         return v
     def target(self, y, code, a):
         given = (y[:, 3:] >= 0).unsqueeze(-1); arguments = code[torch.arange(len(y), device=y.device)[:, None], y[:, 3:].clamp_min(0)]
+        if apart: arguments = nn.functional.normalize(arguments-self.common(code)[0], dim=-1)*self.D**.5
         return self.tool*self.ops[y[:, 2]] + (self.slots[self.slot[y[:, 2]]]*arguments*given).sum(1)
+    def common(self, code):
+        """What the wires allowed in each slot have in common, and how much is left of every wire without it. A slot with one wire keeps it whole."""
+        n = self.ok.sum(2, keepdim=True); m = torch.bmm(self.ok.float(), code)/n.clamp_min(1)*(n > 1)
+        left = ((code**2).sum(-1)[:, None]-2*torch.bmm(m, code.transpose(1, 2))+(m**2).sum(-1, keepdim=True)).clamp_min(1e-4*self.D).sqrt(); return m, left
     def clean(self, vector, code, a, tools):
         """Likeness of the tools, and of everything on the board under each slot of the given tools."""
         v = nn.functional.normalize(vector, dim=-1)*self.D**-.5
+        if apart:
+            m, left = self.common(code); q = v[:, None]*self.slots[self.slot[tools]]
+            return (v*self.tool) @ self.ops.T, (torch.bmm(q, code.transpose(1, 2))-(q*m).sum(-1, keepdim=True))/left*self.D**.5
         return (v*self.tool) @ self.ops.T, torch.bmm(v[:, None]*self.slots[self.slot[tools]], code.transpose(1, 2))
 
 class Bound(f.MODELS['toolVSS']):
@@ -191,7 +218,20 @@ class Graph(Asked):
 torch.manual_seed(seed); rng = np.random.default_rng(seed)
 model = (Graph if middle == 'graph' else Asked if middle == 'asked' else Bound if middle in ('bound', 'wide') else f.MODELS[mode])({**menu, 'context': 'copied' if mode == 'wireVSS' else 'sum'}, info['roles']); model.enable_argument_context(prefix=True)
 if middle in ('blocks1', 'blocks2'): model.blocks = model.blocks[:int(middle[-1])]
-if way not in ('pick', 'pieces'): model.calls = Calls(len(info['roles']))
+class Wired(nn.Module):
+    """The call as one vector in the form of its own wire. Codes are fixed; the only learned part is the matrix that writes the vector."""
+    def __init__(self):
+        super().__init__(); self.D = menu['dim']; self.write = nn.Linear(FROM, self.D); self.sure = nn.Parameter(torch.tensor(3.))
+    def codes(self, enc, ids, S, a, graph): return kept.values(a)
+    def said(self, state, cells, code, y, S): return self.write(state)
+    def target(self, y, code, a):
+        given = (y[:, 3:] >= 0).unsqueeze(-1); values = code[torch.arange(len(y), device=y.device)[:, None], y[:, 3:].clamp_min(0)]
+        return kept.type*kept.tools[y[:, 2]]+(kept.keys[y[:, 2]]*values*given).sum(1)
+    def clean(self, vector, code, a, tools):
+        v = nn.functional.normalize(vector, dim=-1)*self.D**-.5
+        return (v*kept.type) @ kept.tools.T, torch.bmm(v[:, None]*kept.keys[tools], code.transpose(1, 2))
+if way == 'wire': model.calls = Wired()
+elif way not in ('pick', 'pieces'): model.calls = Calls(len(info['roles']))
 class Shared(nn.Module):
     """One vector for a key of a kind of wire, and beside it what its first, second or third place learns of its own, from nothing."""
     def __init__(self, own, of):
@@ -231,7 +271,7 @@ class Pieces(nn.Module):
             same = torch.bmm(code[at, gold], code.transpose(1, 2)) > .999; same = same.scatter(2, gold[..., None], True) & ~no
             parts = parts-p.masked_fill(~same, -1e4).logsumexp(-1)[given].sum()
         return score.masked_fill(no, -1e4), parts/len(y)
-if way == 'tied': whole_embed = model.embed; model.embed = lambda v, *rest: whole_embed(v[:, :menu['dim']], *rest)
+if way == 'tied' or apart: whole_embed = model.embed; model.embed = lambda v, *rest: whole_embed(v[:, :menu['dim']], *rest)
 if way == 'pieces': model.pieces = Pieces(); model.query.register_forward_hook(lambda m, i, o: setattr(model, 'asked', o))
 model = model.cuda(); S = menu['constants']
 if ordered:
@@ -264,6 +304,7 @@ def by_dependency(b, j):
     return order if len(order) == n else list(range(n))   # wires that name each other keep their places
 def batch(i, js):
     b = sets[i]; a, _ = np.where(np.arange(max(b.actions[js])) < b.actions[js, None]); whole = relation.attach(packs[i], js, a, b.batch(js))
+    if holes: whole = kept.numbered(b, js, whole)
     if ordered:
         L = whole[2].shape[1]-S; order = np.tile(np.arange(L), (len(js), 1))
         for m, j in enumerate(js): o = by_dependency(b, j); order[m, :len(o)] = o
@@ -280,9 +321,9 @@ def loss(b):
             return nn.functional.cross_entropy(o.float(), y[:, 2])+nn.functional.cross_entropy(v[given], y[:, 3:][given], reduction='sum')/len(y)+parts/4
     enc, inp, types, a, y = b; _, _, state, cells, _ = model(model.embed(*enc), inp, types, a, y[:, 1], y[:, 2], previous=y[:, 3:-1], training_features=True); state = from_whole(state, y)
     with torch.autocast('cuda', enabled=False):
-        code = model.calls.codes(enc, inp[0], S, a, inp[1]); said = model.calls.said(state.float(), cells.float(), code, y, S); wanted = model.calls.target(y, code, a)
+        code = model.calls.codes(enc, inp[0], S, a, inp[1]); model.calls.ok = allowed(types, a, y, y[:, 2], code.shape[1]); said = model.calls.said(state.float(), cells.float(), code, y, S); wanted = model.calls.target(y, code, a)
         near = (1-nn.functional.cosine_similarity(said, wanted, dim=-1)).mean()
-        if way not in ('sharp', 'tied'): return near
+        if way not in ('sharp', 'tied', 'wire'): return near
         o, v = model.calls.clean(said, code, a, y[:, 2]); times = model.calls.sure.exp(); ok = allowed(types, a, y, y[:, 2], v.shape[2]); given = y[:, 3:] >= 0
         args = nn.functional.cross_entropy(v.masked_fill(~ok, -1e4)[given]*times, y[:, 3:][given], reduction='sum')/len(y)
         return near+nn.functional.cross_entropy(o*times, y[:, 2])+args
@@ -301,7 +342,7 @@ def measure(chosen, full=False):
                 if way == 'pieces': v, _ = model.pieces(model.asked, enc, inp[0], S, a, inp[1], y, v.float())
                 if way in ('pick', 'pieces'): o, v = o.float().log_softmax(-1), v.float().masked_fill(v <= -9e3, -torch.inf).log_softmax(-1).nan_to_num(-torch.inf)
                 else:
-                    code = model.calls.codes(enc, inp[0], S, a, inp[1]); said = model.calls.said(state.float(), cells.float(), code, y, S); o, v = model.calls.clean(said, code, a, y[:, 2])
+                    code = model.calls.codes(enc, inp[0], S, a, inp[1]); model.calls.ok = allowed(types, a, y, y[:, 2], code.shape[1]); said = model.calls.said(state.float(), cells.float(), code, y, S); o, v = model.calls.clean(said, code, a, y[:, 2])
                     ok = allowed(types, a, y, y[:, 2], v.shape[2]); v = v.masked_fill(~ok, -torch.inf)
                     given = y[:, 3:] >= 0; gold = y[:, 3:].clamp_min(0); same = (torch.bmm(code[torch.arange(len(y), device=y.device)[:, None], gold], code.transpose(1, 2)) > model.calls.D*.999) & ok
                     R['twins'].append(((same.sum(2) > 1) & given).any(1).cpu().numpy())
@@ -318,6 +359,29 @@ def measure(chosen, full=False):
         if 'twins' in R: r['argumentHasATwin'] = share(R['twins']); r['callsWithoutTwins'] = share(whole[~R['twins']]); r['callsWithTwins'] = share(whole[R['twins']]) if R['twins'].any() else None
     return r
 
+def check_wires(show='starts162-z'):
+    """The form itself, nothing learned: a request printed pair by pair, and the exact vector of every taught call cleaned as the predicted one is."""
+    words = json.loads((folders[0]/'shown-words.json').read_text()); words = words if isinstance(words, list) else next(v for v in words.values() if isinstance(v, list) and len(v) > 999)
+    said = {seed_of('v'+w): w for w in [*words, *(o or 'STOP' for o in menu['ops']), *(k[0] for k in kept.named.values()), *(f'P{n}' for n in range(1, 9)), *(' '.join(f'P{n}' for _ in range(k)) for n in range(1, 9) for k in (2, 3)), 'found', 'label', 'you', 'a', 'execution', 'input', 'state', 'opaque', 'reference']}
+    said |= {seed_of(f'vHOLE {k}'): f'HOLE{k}' for k in range(1, 999)} | {seed_of(f'vNUMBER {k}'): f'NUMBER {k}' for k in range(99)}; keys = {seed_of('r'+k): k.upper() for k in ('type', 'source', 'value', 'wire')} | {h: v[1].upper() for h, v in kept.named.items()}
+    i = next(i for i, p in enumerate(packs) if 'late/' in p); j = next(j for j, x in enumerate(ids[i]) if x.startswith(show)); b = sets[i]; js = np.array([j]); w, there, blank, code = kept.places(b, js); cell, key, value = kept.pairs(b, w, there, code)
+    with np.load(runs/packs[i]/'input4.npz') as z: atoms, sizes = z['atoms'], z['sizes']
+    first = np.cumsum(sizes)-sizes; name = lambda s: said.get(int(s), f'"{int(s):x}"'); print('REQUEST', ids[i][j])
+    for p in range(w.shape[1]):
+        k = w[0, p]; rows = [(int(a), int(c)) for a, c in atoms[first[k]:first[k]+sizes[k]] if int(c) != seed_of('vreference') and int(a) != seed_of('raddress')]
+        out = [f'{keys.get(a, hex(a))}*{name(c)}' for a, c in rows]+[f'{keys.get(int(kept.all[q]), "?")}*{name(kept.all[v])}' for c, q, v in zip(cell, key, value) if c == p]; print(f'  {p:3}', *(['WIRE*'+name(kept.all[code[0, p]])] if blank[0, p] else []), '+', ' + '.join(out))
+    R = defaultdict(list)
+    for i, js in ((i, np.sort(np.array(js))) for i, js in by_pack(check+unseen).items()):
+        for n in range(0, len(js), 12):
+            a, (enc, inp, types, _, y) = batch(i, js[n:n+12]); value = model.calls.codes(enc, inp[0], S, inp[0].new_tensor(a), inp[1]); model.current_slots = model.current_slots; o, v = model.calls.clean(model.calls.target(y, value, a), value, a, y[:, 2]); ok = allowed(types, torch.as_tensor(a, device='cuda'), y, y[:, 2], v.shape[2])
+            v = v.masked_fill(~ok, -torch.inf); given = y[:, 3:] >= 0; gold = y[:, 3:].clamp_min(0); best = v.argmax(-1); at = torch.arange(len(y), device='cuda')[:, None]; same = (value[at, best]*value[at, gold]).sum(-1) > menu['dim']*.999; rival = v.scatter(2, gold[..., None], -torch.inf).max(-1).values
+            R['tool'].append(o.argmax(-1) == y[:, 2]); R['the very wire'].append((~given | (best == gold)).all(1)); R['the same value'].append((~given | same).all(1)); R['the nearest wrong value'].append((rival/v.gather(2, gold[..., None])[..., 0])[given & rival.isfinite()].float())
+    for k, v in R.items(): v = torch.cat(v).float(); print('EXACT VECTORS', k, len(v), round(100*float(v.mean()), 2) if k != 'the nearest wrong value' else [round(float(x), 2) for x in v.quantile(torch.tensor([.5, .9, .99], device='cuda'))], flush=True)
+def by_pack(rows):
+    out = defaultdict(list)
+    for i, j in rows: out[i].append(j)
+    return out
+if way == 'wire' and smoke: check_wires()
 used = [p for k, p in model.named_parameters() if way in ('pick', 'pieces') or not k.startswith(('op.', 'role.', 'query.', 'previous.', 'earlier.') if way == 'copied' else ('op.', 'role.', 'query.', 'keys.', 'previous.', 'earlier.'))]
 opt = torch.optim.AdamW(used, lr=rate); by = defaultdict(list)
 for i, j in train: by[i].append(j)
