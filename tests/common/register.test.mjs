@@ -23,6 +23,15 @@ test('group, rest and order are resolved from the register, and nothing is guess
   assert.equal(bound(book,{mentions:[],focus:''},'the first'),undefined)
   assert.equal(bound(book,three,'Billing'),undefined)
 })
+// "Add Oven, Fridge and Sink, then link them together." joined the nodes that stood there before as well (27 December).
+test('them and both are the nodes that the request in hand has made, where it made two or more',()=>{
+  const before={mentions:['obj1','obj2'],focus:'obj2'}
+  assert.deepEqual(bound(book,{...before,made:['obj3','obj4']},'them').objects,['obj3','obj4'])
+  assert.deepEqual(bound(book,{...before,made:['obj3','obj4']},'both').objects,['obj3','obj4'])
+  assert.deepEqual(bound(book,{...before,made:['obj3']},'them').objects,['obj1','obj2'])
+  assert.deepEqual(bound(book,{...before,made:['obj2','obj3','obj4']},'both').objects,['obj1','obj2'])
+  assert.deepEqual(bound(book,{mentions:[],made:['obj3','obj4']},'them').objects,['obj3','obj4'])
+})
 test('in a later part of a message, the other one is the rest of the latest nodes named together',()=>{
   const other=(groups,named=[],mentions=groups.at(-1))=>bound(book,{mentions,focus:mentions.at(-1),groups},'the other one',named)?.objects
   assert.deepEqual(other([['obj2','obj3'],['obj3']]),['obj2'])                 // "Colour Day shift pink, and the other one teal."

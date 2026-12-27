@@ -557,7 +557,28 @@ async function act(state,input,ops,row,mode){
       // Nodes made earlier in the same message count: by name, by a number, by a series.
       need(before.filter(o=>o.kind==='node').length+ops.reduce((n,o)=>n+(o[0]==='node'?1:o[0]==='count'?o[1]:o[0]==='series'?o[3]-o[2]+1:0),0)>=2,'two nodes at least')
       if(a)need(values.some(w=>said(w).split(' ').some(k=>parameterBook.layoutWord[k]===a)),'layout word not reachable')
-      calls.push(enc=>({type:'tool.draw-all',args:{revision:last(enc,'tool.draw-all','revision')}}),
+      // "Add Oven, Fridge and Sink, then link them": the nodes that this message made, looked up by the word for them.
+      // Until 27 December every node of the drawing was taken here too, which is right on an empty drawing alone, and
+      // the policy joined the nodes that stood there before.
+      const made=ops.slice(0,at).reduce((n,o)=>n+(o[0]==='node'?1:o[0]==='count'?o[1]:o[0]==='series'?o[3]-o[2]+1:0),0)
+      // Where the message runs in parts the nodes were made in an earlier part, and the register holds them.
+      const earlier=new Set(state.namedGroups?.slice(1).flat()??[])
+      const them=values.find(w=>{
+        const count=registerBook.group[low(said(w))]
+        if(count===undefined)return false
+        if(made>=2)return !count||count===made
+        const meant=bound(registerBook,register,get(w,'text'),namedNow)?.objects??[]
+        return meant.length>1&&meant.every(k=>earlier.has(k))
+      })
+      need(them||made<2&&earlier.size<2||!before.some(o=>o.kind==='node')||values.some(w=>said(w).split(' ').some(k=>parameterBook.universal.includes(k))),'which nodes are connected is not said')
+      if(them){
+        // Nodes made in this part have no number yet: the check asks for as many, none of which stood there before.
+        const meant=made>=2?{made}:bound(registerBook,register,get(them,'text'),namedNow).objects
+        found.push(meant)
+        if(!meant.made)for(const k of meant)rowUsed.add(k)
+        tally('the nodes just made are connected')
+      }
+      calls.push(them?{type:'tool.draw-find',args:{query:them.id}}:enc=>({type:'tool.draw-all',args:{revision:last(enc,'tool.draw-all','revision')}}),
         enc=>({type:'tool.draw-links',args:{members:last(enc,'tool.draw-links','members')}}))
       byTool='links'
     }else if(op==='sketch'){
@@ -795,7 +816,7 @@ async function act(state,input,ops,row,mode){
   }
   // A lookup through the register is taught only when the message works on every node it gives.
   const used=new Set([...calls.filter(c=>typeof c!=='function'&&c.type!=='tool.draw-find').flatMap(c=>Object.values(c.args)),...rowUsed])
-  need(found.every(set=>set===null||set==='all'||set.length<2||set.every(k=>used.has(k))),'lookup found something else')
+  need(found.every(set=>set===null||set==='all'||set.made||set.length<2||set.every(k=>used.has(k))),'lookup found something else')
   const expectedStart=digest([tx.enc.features,tx.enc.handles]),expectedInput=digest([tx.enc.features]),targets=[]
   let i=0
   const r=await tx.predict({begin:()=>enc=>{
@@ -818,6 +839,7 @@ async function act(state,input,ops,row,mode){
   need(lookups.length===found.length&&lookups.every((w,j)=>found[j]===null?get(w,'status')==='missing':
     // All of a kind: the message works on every node the lookup gave, and on no other through it.
     found[j]==='all'?get(w,'status')==='found'&&all(w,'object').length>0&&all(w,'object').every(k=>used.has(k)):
+    found[j].made?get(w,'status')==='found'&&all(w,'object').length===found[j].made&&all(w,'object').every(k=>!before.some(o=>o.id===k)):
     get(w,'status')==='found'&&alike(all(w,'object'),found[j])),'lookup found something else')
   // The executed drawing must be the declared one, object by object.
   const sure=(ok,why)=>{if(!ok)harm(row.say,calls,r,why)}

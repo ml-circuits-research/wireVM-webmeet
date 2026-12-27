@@ -2,6 +2,7 @@
 // expressions of a request that point at something said before. No tool has rules of its own for them and the
 // policy resolves nothing: both receive the nodes.
 //   mentions   the nodes the message before named or worked on, in the order of naming
+//   made       the nodes that the request in hand has made so far
 //   focus      the node last talked about
 //   groups     in a later part of a message: the nodes named together, those of the message before first, then those
 //              of each earlier part that named any
@@ -35,9 +36,11 @@ function agrees(words,count){
 // One expression of the current request against the register. named: the nodes the current request names itself.
 // Returns the nodes and why, or nothing when the expression is not of this kind or the register cannot settle it.
 export function bound(book,register,expression,named=[]){
-  const text=fold(expression),{mentions=[],focus='',groups=[]}=register
+  const text=fold(expression),{mentions=[],focus='',groups=[],made=[]}=register
   if(Object.hasOwn(book.group??{},text)){
     const count=book.group[text]
+    // "Add Oven, Fridge and Sink, then link them": the nodes just made, and not every node of the drawing.
+    if(made.length>=2&&(!count||count===made.length))return {objects:made.slice(),basis:'made by this request'}
     if(mentions.length>=2&&(!count||count===mentions.length))return {objects:mentions.slice(),basis:'mentioned before'}
     return
   }

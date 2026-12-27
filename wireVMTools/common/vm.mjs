@@ -276,8 +276,12 @@ export function begin(c,parse,s,sentences,provided=[]){
     const last=changed?events.filter(w=>w.type==='draw.result'&&get(w,'status')==='changed').map(w=>get(w,'text')).join(' '):s.last
     // The register of the conversation: what this message named or worked on, for the next message to point at.
     const worked=events.filter(w=>w.type==='draw.outcome'&&get(w,'status')==='found'||w.type==='draw.result'&&get(w,'status')==='changed').flatMap(w=>all(w,'object'))
+    // "Create four nodes" makes four with one call, whose result tells one of them: all four are what "them" means next.
+    // What a step back brings to the drawing again was not made by this message.
+    const back=events.some(w=>w.type==='tool.draw-undo'||w.type==='tool.draw-redo')
+    const made=back?[]:scene.objects.filter(o=>o.kind==='node'&&!s.scene.objects.some(q=>q.id===o.id)).map(o=>o.id)
     // A message that names nothing, a thanks or a remark, leaves the register as it was.
-    const fresh=mentioned(scene.objects.filter(o=>o.kind==='node'),said,worked)
+    const fresh=mentioned(scene.objects.filter(o=>o.kind==='node'),said,[...made,...worked])
     const mentions=fresh.length?fresh:(s.mentions??[]).filter(k=>scene.objects.some(o=>o.id===k))
     const session={...s,...stacks(s,history,changed),scene,focus,pending,names,last,mentions,index:s.index+2}
     // For the later parts of the same message (installCircuits): what this part spoke of, as one group.
