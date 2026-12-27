@@ -116,8 +116,19 @@ under a key.
 | several words of the message | 76.8 | 39.4 | 37.8 | 54.5 |
 
 On trained rows 93.0, 57.4, 77.9 and 81.7 whole. The calls before the one to be chosen are always the right ones, exact, in the fit and in this measure. The
-arguments of wireVSS are scored with the right arguments before them, those of wireVSA all at once. What is left, not yet tried: wireVSA writes all the
-arguments together, none of them knowing the others or which tool was chosen.
+arguments of wireVSS are scored with the right arguments before them, those of wireVSA all at once.
+
+`_steps`: the tool is cleaned first and put back, then each key of its schema is asked for with the exact vector of the call as written so far, as wireVSS and
+toolVSS have always done. In the fit two wires with the same text are the same value. Whole unseen requests, counted so for all: wireVSS 74.5, `_unbind` 62.1,
+`_steps` **68.7** (trained 93.1, 82.7, 83.9). By kind of value 87.9, 96.1, 85.4, 88.4 and 71.9, in the order of the table: the pointers to nodes are as good
+as those of wireVSS, one word a little better, the rest 3 to 5 behind. The tool is right in 92.0.
+
+**The owner's question: are the random vectors far enough apart, and would a search do better?** (`_search`) No limit of likeness is used, the most alike is
+taken. The 75 tools are as far apart as chance leaves them: the most alike two 0.113, the typical pair 0.021; so are the keys and the holes, and no two holes share a
+code. Then eight tools were tried for each call, each filled in by its schema, nothing given but the calls before. Whole unseen requests with `_steps`: the most alike
+tool 68.8, the call that leaves the least of the vector unexplained 68.4, the call most likely as a whole, of three tools, 69.3; with `_unbind` 62.1, 61.0
+and 62.6. The right call is among the eight in 89.6% of the calls and first in 84.1%. How much of the vector a call explains does tell doubt: 0.79 at the
+median, 0.50 where the call is wrong.
 
 ## The table of words, tried and taken out
 
