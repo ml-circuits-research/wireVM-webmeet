@@ -15,6 +15,9 @@ here = Path(__file__).resolve().parent
 # MODEL=toolVSS fits the other policy of this menu on the same rows, in the same order and the same steps (compare3).
 for name in ('FORM', 'MARKS', 'WIRES', 'LINKS', 'ORDER', 'START'):
     if os.environ.get(name) == 'none': del os.environ[name]   # a job says none where there is nothing to say
+# START=new: from first numbers by lot, as textVSA begins, and not from the starting model or an earlier fit.
+fresh = os.environ.get('START') == 'new'
+if fresh: del os.environ['START']
 mode = os.environ.get('MODEL', 'wireVSS')
 sys.path.insert(0, str(here.parent))
 def module(name, path):
@@ -203,7 +206,8 @@ reading = 'wireVSS' if layers or values or said else mode; context = info['conte
 model = (calls.written(f.MODELS[reading]) if values else textvsa.written(f.MODELS[reading]) if said else f.MODELS[reading])({**menu, 'context': context}, info['roles'])
 if layers and mode == 'toolVSS': model.blocks = model.blocks[:layers]
 if not values and not said: model.enable_argument_context(prefix=True)
-if mode == 'wireVSS' and (os.environ.get('FORM') or not os.environ.get('START')): model.load_state_dict(widen(bare(state)), strict=True)
+if fresh: assert not form and mode in ('wireVSS', 'textVSA'); print(dict(fresh=True, numbers=sum(p.numel() for p in model.parameters())), flush=True)
+elif mode == 'wireVSS' and (os.environ.get('FORM') or not os.environ.get('START')): model.load_state_dict(widen(bare(state)), strict=True)
 elif not os.environ.get('FORM') and not said: assert os.environ.get('START'), 'The starting model is a wireVSS: name the weights to start from'
 # FORM asks what limits a policy, its size or the way it reads the request (compare3/size.md). Its part between the
 # wires and the decision is made new in the size named, and everything around it, the same in both policies, starts
