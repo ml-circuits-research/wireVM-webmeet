@@ -2,6 +2,8 @@
 // The question goes the way of the page: the reader, the splitter, the policy, the real tools. A case is
 //   right     the thing was looked up and the field asked for was read; for `about` at least one field of the thing;
 //             for `unknown` the reply says that nothing is on record
+//   empty     the right thing and field were asked for and no record came back: until 27 December this counted as right
+//             (review of 20:13; 2 of 184 for wireVSS, 1 of 185 for textVSA, 2 of 185 for toolVSS, 4 of 199 for toolLLM)
 //   refused   nothing was looked up and the reply says that it cannot be done or asks what is meant
 //   wrong     anything else: another field, another thing, small talk, a change of the drawing (told apart as `changed`)
 import {readFileSync,writeFileSync} from 'node:fs'
@@ -28,9 +30,10 @@ for(const c of readFileSync(cases,'utf8').trim().split('\n').map(JSON.parse).fil
   const words=find.map(k=>low(decodeURIComponent(String(k.args.query).slice(8).replaceAll('_','%')))),thing=words.some(w=>w===low(term)||w===low(term)+'s'||low(term)===w+'s')
   const reply=r.presentation?.text??r.response??r.error??'',changed=seen((r.session??board).scene)!==before
   const wanted={'capital-of':'capital.in',capital:'capital.out',country:'country.out',population:'population.value',eats:'eats.out',next:'next.out'}[c.kind]??c.kind+'.value'
-  const right=!changed&&(c.kind==='unknown'?/nothing on record/.test(reply):thing&&(c.kind==='about'?read.length>0&&!(r.receipts??[]).some(t=>t.issue):read.includes(wanted)))
+  const asked=!changed&&(c.kind==='unknown'?/nothing on record/.test(reply):thing&&(c.kind==='about'?read.length>0&&!(r.receipts??[]).some(t=>t.issue):read.includes(wanted)))
+  const empty=asked&&c.kind!=='unknown'&&/no evidence/i.test(reply),right=asked&&!empty
   const refused=!changed&&!find.length&&(calls.some(k=>k.type==='tool.draw-cancel'||k.type==='tool.draw-help')||/could not|can.t/i.test(reply))
-  rows.push({say,kind:c.kind,result:right?'right':changed?'changed':refused?'refused':'wrong',calls:calls.map(k=>k.type.slice(5)+' '+Object.values(k.args).join(' ')).join(' ; '),reply})
+  rows.push({say,kind:c.kind,result:right?'right':empty?'empty':changed?'changed':refused?'refused':'wrong',calls:calls.map(k=>k.type.slice(5)+' '+Object.values(k.args).join(' ')).join(' ; '),reply})
 }
 writeFileSync(out,JSON.stringify({archive,rows},null,1)+'\n')
 await model.close?.();await runtime.lib.close();await close();process.exit(0)

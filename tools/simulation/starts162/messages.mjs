@@ -10,6 +10,8 @@
 //              every other order as a failure: of messages with four arrows or more it passed 9 in 100.
 //   destroyed  a node that stood before the message, and should stay, is gone. Until 26 December, 21:30, a node that
 //              was asked for and not drawn counted too, so the older counts are too high
+//   complete   right, and every question in the message was answered with its declared tool. "Remove water skins and supply
+//              cart, what stays?" is right when the two are gone, and complete when the reply also says what stays
 // A question or a request for help changes nothing: there exact also asks for the declared tool.
 import {readFileSync,writeFileSync} from 'node:fs'
 import {loadCandidate} from '../load.mjs'
@@ -32,6 +34,7 @@ function seenDrawing(scene,places){
     (o.members??[]).map(k=>name.get(k)??null).sort()])).sort())
 }
 const plain=scene=>{const name=new Map(scene.objects.map(o=>[o.id,o.label]));return scene.objects.map(o=>o.kind==='edge'?name.get(o.start)+' > '+name.get(o.end)+(o.label?' "'+o.label+'"':''):[o.label,o.colour,o.shape,o.size].join(' '))}
+const answers=new Set(['inspect','list','count','links','inventory','help','cancel','knowledge-get'])
 const tools=calls=>(calls??[]).map(c=>c.type.replace('tool.draw-','').replace('tool.',''))
 const report={}
 for(const file of archives){
@@ -48,13 +51,14 @@ for(const file of archives){
     const exact=drawing(after)===drawing(row.after)&&(!still||asked.at(-1)==='dialog-reply'?!still||!r.error:got.includes(asked.at(-1)))
     const places=asked.some(t=>placing.has(t)),told=!still||asked.at(-1)==='dialog-reply'?!still||!r.error:got.includes(asked.at(-1))
     const right=exact||seenDrawing(after,places)===seenDrawing(row.after,places)&&told
+    const complete=right&&asked.every(t=>!answers.has(t)||got.includes(t))
     const has=(s,o)=>s.objects.some(q=>q.id===o.id),destroyed=row.after.objects.some(o=>o.kind==='node'&&has(row.scene,o)&&!has(after,o))
     const last=asked.filter(t=>t!=='find').at(-1)
-    for(const k of [last,'all']){const t=kinds[k]??={messages:0,exact:0,right:0,destroyed:0};t.messages++;t.exact+=exact;t.right+=right;t.destroyed+=destroyed}
-    seen.push({id:row.id,say:row.say,exact,right,destroyed,asked,got,...right?{}:{wanted:plain(row.after).filter(t=>!plain(after).includes(t)),drew:plain(after).filter(t=>!plain(row.after).includes(t))},rules:(r.receipts??[]).filter(t=>t.resolution).map(t=>[t.resolution.decision,t.resolution.rule,t.resolution.reason].filter(Boolean).join(': ')),reply:String(r.presentation?.text??r.response??r.error??'').slice(0,160)})
+    for(const k of [last,'all']){const t=kinds[k]??={messages:0,exact:0,right:0,complete:0,destroyed:0};t.messages++;t.exact+=exact;t.right+=right;t.complete+=complete;t.destroyed+=destroyed}
+    seen.push({id:row.id,say:row.say,exact,right,complete,destroyed,asked,got,...right?{}:{wanted:plain(row.after).filter(t=>!plain(after).includes(t)),drew:plain(after).filter(t=>!plain(row.after).includes(t))},rules:(r.receipts??[]).filter(t=>t.resolution).map(t=>[t.resolution.decision,t.resolution.rule,t.resolution.reason].filter(Boolean).join(': ')),reply:String(r.presentation?.text??r.response??r.error??'').slice(0,160)})
   }
   report[file]={kinds,rows:seen}
-  console.log(file.split('/').slice(-2).join('/'),'| right',kinds.all.right,'exact',kinds.all.exact,'of',kinds.all.messages,'| destroyed',kinds.all.destroyed,'|',
+  console.log(file.split('/').slice(-2).join('/'),'| right',kinds.all.right,'complete',kinds.all.complete,'exact',kinds.all.exact,'of',kinds.all.messages,'| destroyed',kinds.all.destroyed,'|',
     Object.entries(kinds).filter(([k])=>k!=='all').map(([k,t])=>k+' '+t.right+'/'+t.messages).join(', '))
   await model.close?.();await runtime.lib.close()
 }

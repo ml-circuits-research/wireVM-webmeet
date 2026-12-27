@@ -10,6 +10,7 @@ def read(o):
     whole=[r for s in SETS for r in rows(s)]
     for s in SETS:r=rows(s);t[s]=(sum(bool(x.get('exact')) for x in r),len(r))
     t['whole drawings']=(sum(bool(x.get('exact')) for x in whole),len(whole))
+    t['whole drawings right, a call refused']=(sum(bool(x.get('exact') and (x.get('error') or x.get('refusals'))) for x in whole),len(whole))
     t['a node lost']=(sum(bool(x.get('lostNode')) for x in whole),len(whole))
     r=rows('edits');t['edits']=(sum(bool(x.get('exact')) for x in r),len(r))
     for p,name in (('held-*.json','rare operations'),('ends-*.json','kept-out messages'),('outside.json','impossible requests')):

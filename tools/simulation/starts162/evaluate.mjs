@@ -48,6 +48,8 @@ for(const [i,q] of readFileSync(file,'utf8').trim().split('\n').map(JSON.parse).
     }catch(e){error=e.message}
   }
   const {m,got,links,look,wanted}=grade(q,state.scene.objects,runtime.host.book.shape)
+  // The drawing may be right though a call was refused: `exact` scores the drawing alone, and this says so beside it.
+  if(m.exact&&(error??r?.error??refusals[0]))m.exactThoughRefused=1
   for(const g of [q.group,'ALL'])for(const k in m)(totals[g]??={})[k]=(totals[g][k]??0)+m[k]
   rows.push({id:q.id,...m,error:error??r?.error,got,links,...q.colours||q.shapes?{look,wanted}:{},calls,...(untouched.length?{untouched}:{}),...(refusals.length?{refusals}:{})})
 }
