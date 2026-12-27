@@ -159,5 +159,7 @@ Criteriul e cel cerut de proprietar la 15:37: fiecare lucru se judecă după pri
 
 ## Scăpări cunoscute
 
+- **„My name is Alex.” nu mai e ținut minte** (găsit pe 28 decembrie, 00:10, de Opus din agy, verificat pe date). wireVSS caută un nod „Alex”, toolVSS răspunde doar politicos; pagina e în regulă, alegerea e a modelului, de la versiunile 4.0.175 (wireVSS) și 5.0.177 (toolVSS). Cauza: în datele de antrenare numele apare în 109 mesaje mai lungi și niciodată singur. *De făcut:* un lot mic de prezentări scurte, pe tablă goală și pe desen, împreună cu celelalte două lipsuri știute („Turn NAME into SHAPE” și remarcile care schimbă desenul necerute). Cele două teste din `nlu-demo/tests/support.test.mjs` rămân picate până la reantrenare, nu se slăbesc.
+
 - Comutatorul Auto-draw nu se salvează cu desenul.
 - Două antrenări aproape identice diferă cu până la 15 puncte pe un set.
