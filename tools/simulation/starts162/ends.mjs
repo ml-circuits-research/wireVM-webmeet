@@ -22,12 +22,12 @@ for(const file of files)for(const [i,line] of readFileSync(file,'utf8').trim().s
     const other=ids.filter(x=>x!==good.from&&x!==good.to);if(!other.length)continue
     tests.push(['wrong '+side,r.calls.map((c,j)=>j===k?{...c,args:{...good,[side]:other[i%other.length]}}:c)])
   }
-  for(const [kind,calls] of tests)for(const mode of [false,'strong',true]){
+  for(const [kind,calls] of tests)for(const mode of [false,true]){
     runtime.host.parameterRules.pairs=mode
     let n=0,ok=false,done
     try{done=await request(runtime,{...start(r.scene),focus:r.focus??''},sentences(r.syntax,r.sourceOrder)).predict({begin:()=>()=>calls[n++]??null})
       ok=look(done.session.scene)===look(r.after)}catch{}
-    const t=T[kind]??={cases:0,false:0,strong:0,true:0};if(mode===false)t.cases++
+    const t=T[kind]??={cases:0,false:0,true:0};if(mode===false)t.cases++
     t[mode]+=ok
     if(kind==='right'&&mode===true&&!ok&&done?.receipts?.some(x=>JSON.stringify(x).includes('states this arrow')))ex.push(r.say.slice(0,220).replaceAll('\n',' / '))
   }

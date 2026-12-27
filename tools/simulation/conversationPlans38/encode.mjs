@@ -18,7 +18,7 @@ const [path]=process.argv.slice(2)
 const log=await open(path,'wx')
 const {runtime}=await openModel('wireVSS',{weights:false,observer:'typed'})
 // These older training packs predate linked nominal values. Reproduce their exact inputs.
-if(process.env.RELABEL54)runtime.host.valueProjection='nominal-v1'
+if(process.env.RELABEL54)throw Error('RELABEL54: the value projection nominal-v1 is no longer in the tools')
 runtime.inputCondition='input4'
 const bank=[...policyConfig.bank]
 const active=await policy(runtime,'frozen',bank)

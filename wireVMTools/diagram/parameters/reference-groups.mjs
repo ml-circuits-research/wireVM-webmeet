@@ -56,9 +56,7 @@ function terms(c,book,forms){
 }
 
 export function referenceGroups(c,scene,query,focus,scope,call,raw){
-  const arm=c.referenceSearch
-  if(!['definite111','place111','near111'].includes(arm)||call.type!=='tool.draw-find')
-    throw Error('Undeclared diagram reference experiment')
+  if(call.type!=='tool.draw-find')throw Error('Undeclared diagram reference experiment')
   const {parts}=scope
   const alternatives=[],excluded=[]
   const report={type:call.type,args:{...call.args},alternatives,excluded}
@@ -68,7 +66,7 @@ export function referenceGroups(c,scene,query,focus,scope,call,raw){
     const selected=parts.filter(p=>consumed.includes(p.index))
     const resolvedQuery=winner?words(selected):query
     const target=winner&&scene.objects.find(o=>o.id===result.objects[0])
-    const resolution={rule:'lookup',arm,reason,overrode:!!winner,confidence:winner?'weak':'none',
+    const resolution={rule:'lookup',arm:c.referenceSearch,reason,overrode:!!winner,confidence:winner?'weak':'none',
       decision:winner?'rule':'hint',hint:{query,status:raw.status,objects:raw.objects},raw,report,consumed,
       used:selected.map(p=>p.value),
       skipped:parts.filter(p=>!consumed.includes(p.index)).map(p=>p.value),
@@ -78,7 +76,7 @@ export function referenceGroups(c,scene,query,focus,scope,call,raw){
     return {result,resolution}
   }
   if(raw.status!=='missing')return finish('retain '+raw.status)
-  if(!scene.objects.length||!parts.length||scope.selected)return finish('no other active groups')
+  if(!scene.objects.length||!parts.length)return finish('no other active groups')
   const hinted=grounded(call,query,parts)
   if(!hinted)return finish('unbound or negative reading')
   report.hintSegments=[...hinted]
@@ -95,7 +93,6 @@ export function referenceGroups(c,scene,query,focus,scope,call,raw){
   const discarded=(span,why)=>excluded.push({indices:span.map(p=>p.index),why})
   function offer(span,role,result){
     const indices=span.map(p=>p.index),segments=[...new Set(span.map(p=>p.segment))]
-    if(arm==='near111'&&segments.some(x=>!hinted.has(x)))return discarded(span,'other segment')
     if(indices.some(i=>used.has(i)))return discarded(span,'already consumed')
     if(result.objects.every(id=>occupied.has(id)))return discarded(span,'already resolved')
     if(taken.has(indices.join(',')))return
@@ -136,8 +133,7 @@ export function referenceGroups(c,scene,query,focus,scope,call,raw){
     }
     if(!chosen)continue
     for(const item of chosen.span)covered.add(item)
-    if(chosen.role==='position'&&arm==='definite111')discarded(chosen.span,'position not enabled')
-    else offer(chosen.span,chosen.role,chosen.result)
+    offer(chosen.span,chosen.role,chosen.result)
   }
   for(const {span} of named){
     if(span.some(p=>covered.has(p)))continue

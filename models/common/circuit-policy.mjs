@@ -2,7 +2,6 @@
 // Only its committed state can reach a later partition. The UI adopts the
 // aggregate once, after its normal gesture and reset approval checks.
 import {syntaxCircuits} from './circuits.mjs'
-import {circuitLink} from './circuit-link.mjs'
 import {untouchedNodes} from '../../wireVMTools/diagram/untouched.mjs'
 
 const lines=items=>items.filter(Boolean).join('\n')
@@ -108,7 +107,7 @@ export function withNoted(result){
   return {...result,response:text,...(result.presentation?{presentation:{...result.presentation,text}}:{})}
 }
 
-export function installCircuits(model,project=syntaxCircuits,{link=false}={}){
+export function installCircuits(model,project=syntaxCircuits){
   if(model.circuitPolicy)throw Error('Circuits already installed')
   const run=model.run.bind(model)
   model.circuitPolicy=true
@@ -118,15 +117,13 @@ export function installCircuits(model,project=syntaxCircuits,{link=false}={}){
     if(parts.length<=1)return plain(await run(runtime,state,reading))
     const steps=[]
     // namedGroups: the nodes named together so far, those of the message before first (common/register.mjs).
-    let current={...state,namedGroups:[state.mentions??[]]},preceding
+    let current={...state,namedGroups:[state.mentions??[]]}
     for(const part of parts){
       // Keep the full, already formalized message available to a selected
       // tool. Only the current part supplies argument pointers to the model.
       const input=Object.assign([],part,{completeReading:reading})
-      if(preceding)input.preceding=preceding
       // The later parts know where the message began: the interview takes one turn a message.
       const result=await run(runtime,steps.length?{...current,messageIndex:state.index}:current,input)
-      if(link)preceding=circuitLink(preceding,result,steps.length+1)
       if(!result.decisions&&!result.error)throw Error('Missing policy decision')
       steps.push(result)
       // A page may show each part when it is ready. The hook is told, never asked: nothing it does reaches the

@@ -1,9 +1,6 @@
 // The public menu grows at its tail. Previous operation indices remain stable.
 // Only the selected VSS policy chooses an operation, pointer or STOP.
-import {connect,connectionProfile,connectionHost} from '../diagram/connection-menu.mjs'
 import {extensions,extensionProfile,extensionHost} from '../diagram/extension-menu.mjs'
-import {endpointProfile,endpointMenu,endpointDigest} from '../diagram/endpoint-menu.mjs'
-import {targetProfile,targetMenu,targetDigest} from '../diagram/target-menu.mjs'
 import {selectionProfile,selectionMenu,selectionDigest} from '../diagram/selection-menu.mjs'
 import {derived,interviewTools} from './interview.mjs'
 import {answerScores} from './scores.mjs'
@@ -34,7 +31,6 @@ function publicMenu(lib,tools,settings){
   require(new Set(constants.map(w=>w.id)).size===constants.length,'Conflicting public constants')
   const classes=[...new Set([...prior.classes,...tools.schema.scopes.state,...extra])]
   const ops=[...prior.ops.slice(1),...tools.operations]
-  if(lib.profile.fields[connect])ops.push(connect)
   // The tools of version 8 of execution come last, in their fixed order.
   for(const op of extensions)if(lib.profile.fields[op])ops.push(op)
   const config=compileMenu({...prior,classes,public:constants},ops,profile)
@@ -73,8 +69,7 @@ function previousReply(inputs,index){
 
 export async function interviewPolicy(runtime,settings,{available=settings.bank,conversation=true,positions=runtime.lib.config.positions,windowSize=positions}={}){
   const {tools:registry}=runtime
-  let host=runtime.host.connectHints?connectionHost(runtime.host):runtime.host
-  let lib=host.connectHints?{...runtime.lib,profile:connectionProfile(runtime.lib.profile)}:runtime.lib
+  let {host,lib}=runtime
   if(host.extensions){
     host=extensionHost(host)
     lib={...lib,profile:extensionProfile(lib.profile)}
@@ -82,18 +77,6 @@ export async function interviewPolicy(runtime,settings,{available=settings.bank,
   require(!runtime.decorate&&lib.config.ops.length===67,'Expected original typed editor')
   const tools=interviewTools(settings,available)
   let {config,profile}=publicMenu(lib,tools,settings)
-  if(host.endpointHints){
-    require(!host.connectHints,'Select only one endpoint contract')
-    config=endpointMenu(config)
-    profile=endpointProfile(profile)
-    lib={...lib,profile:endpointProfile(lib.profile)}
-  }
-  if(host.targetHints){
-    require(!host.connectHints&&!host.endpointHints,'Select one reference contract')
-    config=targetMenu(config)
-    profile=targetProfile(profile)
-    lib={...lib,profile:targetProfile(lib.profile)}
-  }
   // Version 13 of execution: a row of nodes may be the target of three edits.
   if(host.setTargets){
     config=selectionMenu(config,host.setTargets)
@@ -112,8 +95,6 @@ export async function interviewPolicy(runtime,settings,{available=settings.bank,
   const contract={version,conversation,base:lib.config.dataset,ops:config.ops,slots:config.slots,
     public:config.public,classes:config.classes,domain:config.domain,positions,workingWires:config.workingWires,
     limit:config.limit,state:settings.state,context:settings.context,questions:settings.questions}
-  if(host.endpointHints)Object.assign(contract,{endpointDigest,currentSlots:config.currentSlots})
-  if(host.targetHints)Object.assign(contract,{targetDigest,currentSlots:config.currentSlots})
   if(host.setTargets)Object.assign(contract,{selectionDigest:selectionDigest(host.setTargets)})
   config.dataset=await digest(contract)
   const active={...host,limit:config.limit,workingWires:config.workingWires,positions}

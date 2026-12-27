@@ -5,14 +5,12 @@ import {edit,lookup,fresh,requireThat as check} from './scene.mjs'
 import {links} from './figures.mjs'
 import {told,fitting} from './sketch.mjs'
 import {layoutParameters} from './parameters/layout.mjs'
-import {selectedScope} from './parameters/scope.mjs'
 import {parameters} from './parameters/index.mjs'
 import {asksFor} from './parameters/request.mjs'
 import {saidEdit,saidSeries,saidLinks,saidSketch,saidRow,saidThing,saidDrawing,saidCount} from './said.mjs'
-import {resolveReference,targetParameters} from './parameters/target.mjs'
+import {resolveReference} from './parameters/target.mjs'
 import {shortId} from './parameters/references.mjs'
 import {outOfReach} from './parameters/negation.mjs'
-import {connectParameters} from './parameters/connect.mjs'
 import {render} from './svg.mjs'
 import {sha256} from './drawing-hashes.mjs'
 import {bound} from '../common/register.mjs'
@@ -49,8 +47,6 @@ export function direction(s,op){
 
 export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same,scope,register,row},draft){
   let {scene,focus,pending,revision,matches,history,response,svg,story}=draft
-  scope=selectedScope(scope,args)
-  const traceOffset=scope?.notes.length
   const item=k=>lookup(scene,k)
   function answer(text,status='answer',ids=[],removed=[]){
     check(text,'Empty response')
@@ -174,7 +170,7 @@ export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same,scope,regist
       // Switched off, nothing is drawn from what the visitor tells, by any tool: a node or an arrow is added only
       // where the message asks for one. Owner, 25 December: with the Auto-draw box unticked the page still drew
       // from talk; 10 of 20 plain statements did, "Orders go to Shipping.", through the node and arrow tools.
-      if(story?.off&&c.extensions&&scope&&['node','arrow','connect','links'].includes(op)&&!asksFor(c,scope))
+      if(story?.off&&c.extensions&&scope&&['node','arrow','links'].includes(op)&&!asksFor(c,scope))
         throw Object.assign(Error('Auto-draw is off, so I drew nothing from that. Ask for it, “add a node …”, or switch Auto-draw on.'),
           {resolution:{rule:'discussion',decision:'refuse',confidence:'strong',overrode:false,hint:{...a},
             reason:'drawing from the discussion is switched off and the message does not ask for a drawing',segment:null,consumed:[],used:[],skipped:[]}})
@@ -272,15 +268,6 @@ export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same,scope,regist
         // The first sketch of a conversation says how to switch it off: on a phone no button explains itself.
         series={said:(c.fullReplies?saidSketch(lines.length?lines:[item(story.speaker).label]):(lines.join('; ')||item(story.speaker).label)+'.')+(story.told?'':' I draw what you tell me. Say “stop drawing what I say” to switch that off.')}
         story={...story,told:true}
-      }else if(op==='connect'){
-        check(c.connectHints,'Connection signature unavailable')
-        a=connectParameters(c,scene,focus,a,args,scope,evidence)
-        op='arrow'
-      }else if(op==='arrow'&&c.endpointHints&&
-        (mem.get(args.from)?.type==='vm.value'||mem.get(args.to)?.type==='vm.value')){
-        a=connectParameters(c,scene,focus,a,args,scope,evidence,mem)
-      }else if(c.targetHints&&mem.get(args.target)?.type==='vm.value'){
-        a=targetParameters(c,scene,focus,op,a,args,scope,evidence,mem)
       }else if(row){
         // A set of nodes where one node is asked for: the machine gives its members one at a time (common/sets.mjs)
         // and each is edited under the rules that hold for one. A node that a rule keeps is left and said.
@@ -302,13 +289,7 @@ export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same,scope,regist
         if(together)[scene]=edit(c,scene,'together',{op,moves})
         series={said:[saidRow(c,op,old,scene,done,row.slot,a),...said].join(' ')}
         focus=''
-      }else{
-        const updated=c.linkParameters?.(c,scene,a,scope,{type:'tool.draw-'+op,args,mem,evidence})
-        if(updated?.resolution){
-          scope.notes.push(updated.resolution)
-          a=updated.resolved
-        }else a=parameters(c,scene,op,a,scope)
-      }
+      }else a=parameters(c,scene,op,a,scope)
       const newInTurn=op==='set'&&a.property==='shape'&&!row&&!s.scene.objects.some(o=>o.id===a.target)
       if(op==='node'&&c.reuseNodes){
         check(!Object.hasOwn(book.arrowSymbol,a.name.trim()),'An arrow sign is not a name.')
@@ -327,7 +308,6 @@ export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same,scope,regist
           add('outcome',ref('by',by),ref('revision',revision),atom('status','found'),ref('object',known.id),str('basis',byId?'id':'existing node'))
           // Where the id stands in the message tells an arrow which end it is: "Connect n3 to n1".
           if(byId)scope?.references.push({id:known.id,query:a.name})
-          if(scope?.selected&&scope.notes[traceOffset])scope.notes[traceOffset].selected=scope.selected
           return {scene,focus,pending,revision,matches,history,response,svg,story}
         }
       }
@@ -367,6 +347,5 @@ export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same,scope,regist
     answer(already??series?.said??(series?c.fullReplies?saidSeries(series,a.look):series.length+' nodes, '+series[0]+' to '+series.at(-1)+'.':
       c.fullReplies?saidEdit(c,history||op,a,old,scene):op+(name?' '+name:'')+'.'),'changed',focus?[focus]:[],removed)
   }
-  if(scope?.selected&&scope.notes[traceOffset])scope.notes[traceOffset].selected=scope.selected
   return {scene,focus,pending,revision,matches,history,response,svg,story}
 }

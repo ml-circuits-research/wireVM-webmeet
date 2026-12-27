@@ -24,8 +24,10 @@ import {closeReader} from '../exchanges/reader.mjs'
 const [condition, path] = process.argv.slice(2)
 assert(['input1','input4','input5'].includes(condition))
 const {runtime} = await openModel('wireVSS',{weights:false,tools:process.env.WEBMEET_ACK==='1'?withAcknowledgement:undefined,observer:'typed'})
-// These older training packs predate linked nominal values. Reproduce their exact inputs.
-if(process.env.RELABEL54)runtime.host.valueProjection='nominal-v1'
+// Experiments whose code left the tools on 27 December 2026. A pack that asks for one is refused, not made without it.
+for(const [name,off] of Object.entries({RELABEL54:'',WEBMEET_ENDPOINTS:'0',WEBMEET_TARGETS:'0',WEBMEET_SEGMENTS:'0',
+  WEBMEET_CIRCUIT_REPLAY:'0',WEBMEET_QUANTITY_INPUT:'0',WEBMEET_RELATION_INPUT:'0'}))
+  if(![undefined,'',off].includes(process.env[name]))throw Error(name+': this experiment is no longer in the tools')
 if(process.env.WEBMEET_NOMINAL_SPANS==='1')runtime.host.nominalSpans=true
 if(process.env.WEBMEET_STATES_MISSES==='1')runtime.host.statesMisses=true
 if(process.env.WEBMEET_CHAT_RULES==='1')Object.assign(runtime.host,{reuseNodes:true,
@@ -36,24 +38,6 @@ if(run)Object.assign(runtime.host,run.host)
 if(run?.extensions)runtime.host.extensions=true
 if(run?.setTargets)runtime.host.setTargets=run.setTargets
 const ordered=process.env.WEBMEET_ORDERED==='1'
-const endpoints=process.env.WEBMEET_ENDPOINTS==='1'
-if(endpoints){
-  assert(ordered&&process.argv[4]==='joint'&&!process.env.RELABEL54)
-  runtime.host.endpointHints=true
-}
-const targetsEnabled=process.env.WEBMEET_TARGETS==='1'
-if(targetsEnabled){
-  assert(ordered&&condition==='input4'&&process.argv[4]==='joint'&&process.env.WEBMEET_ACK==='1')
-  assert(!endpoints&&!process.env.RELABEL54&&process.env.WEBMEET_SEGMENTS!=='1'&&process.env.WEBMEET_CIRCUIT_REPLAY!=='1')
-  runtime.host.targetHints=true
-}
-const units=process.env.WEBMEET_CIRCUIT_REPLAY==='1'
-if(units){
-  assert(ordered&&condition==='input4'&&process.argv[4]==='joint'&&process.env.WEBMEET_ACK==='1')
-  assert(!endpoints&&!process.env.RELABEL54&&process.env.WEBMEET_SEGMENTS!=='1')
-  const {editorExecution}=await import('../../../models/common/editor-execution.mjs')
-  Object.assign(runtime.host,editorExecution())
-}
 const currentReader=ordered?await import('../contrasts74/reader.mjs'):null
 if(ordered){
   runtime.readReply=currentReader.readReply
@@ -62,21 +46,6 @@ if(ordered){
 runtime.inputCondition = condition
 const questionOrder = [...policyConfig.bank]
 const active = await policy(runtime, 'frozen', questionOrder)
-if(process.env.WEBMEET_QUANTITY_INPUT==='1'){
-  assert(ordered&&condition==='input4'&&process.argv[4]==='joint'&&process.env.WEBMEET_ACK==='1')
-  assert(!endpoints&&!targetsEnabled&&!units&&!process.env.RELABEL54&&process.env.WEBMEET_SEGMENTS!=='1')
-  const {install}=await import('../quantity100/runtime.mjs')
-  const {fixtures}=await import('../quantity100/sources.mjs')
-  await install(active,await fixtures())
-}
-if(process.env.WEBMEET_RELATION_INPUT==='1'){
-  assert(ordered&&condition==='input4'&&process.argv[4]==='joint'&&process.env.WEBMEET_ACK==='1')
-  assert(!endpoints&&!targetsEnabled&&!units&&!process.env.RELABEL54&&process.env.WEBMEET_SEGMENTS!=='1')
-  assert(process.env.WEBMEET_QUANTITY_INPUT!=='1')
-  const {install}=await import('../relation107/runtime.mjs')
-  const {fixtures}=await import('../relation107/menu.mjs')
-  await install(active,await fixtures())
-}
 const cfg = active.lib.config
 // What the encoder reads for the version of the rows: its words and how its placeholders are told.
 if(run)versionEncoder(run,runtime.host,cfg)
@@ -143,13 +112,6 @@ async function prepare(row) {
     assert(questionOrder.every(Boolean))
   }else questionOrder.splice(0,questionOrder.length,...policyConfig.bank.filter(b=>b.id===first),
     ...policyConfig.bank.filter(b=>b.id!==first))
-  if(units){
-    const {encodeUnit}=await import('../circuit91/encode.mjs')
-    const result=await encodeUnit(active,row)
-    result.audit.query=queryDigest(result.enc,result.targets[0][0])
-    await log.writeFile(JSON.stringify(result.audit)+'\n')
-    return result
-  }
   const initial = row.history[0] ?? row
   // The register of the conversation, where the row records it, is part of the state the row starts from.
   let state = {...start(initial.scene), focus:initial.focus ?? '', ...(initial.mentions?{mentions:initial.mentions}:{}), ...(initial.namedGroups?{namedGroups:initial.namedGroups}:{}), ...(initial.story?{story:initial.story}:{}), ...(initial.back?{back:initial.back,forward:initial.forward}:{})}
@@ -196,36 +158,19 @@ async function prepare(row) {
   // A row whose taught calls a correcting rule of the tool would change is carried out without those rules: build.mjs.
   const rules=active.host.parameterRules
   if(row.rulesOff)active.host.parameterRules={...rules,...Object.fromEntries(row.rulesOff.map(k=>[k,false]))}
-  let r = await execute(state,syntax,row.calls,run?undefined:row.expectedStart,row.expectedInput)
+  const r = await execute(state,syntax,row.calls,run?undefined:row.expectedStart,row.expectedInput)
   active.host.parameterRules=rules
-  if(process.env.WEBMEET_SEGMENTS==='1'&&row.sourceOrder){
-    assert(ordered&&process.argv[4]==='joint'&&!process.env.RELABEL54)
-    const {segmented}=await import('../segments81/relabel.mjs')
-    r=await segmented(active,state,syntax,row.calls,r,execute)
-  }
-  if(endpoints&&row.sourceOrder){
-    const {connected}=await import('../connect87/relabel.mjs')
-    r=await connected(active,state,syntax,r.calls,r,execute)
-  }
-  if(targetsEnabled&&row.sourceOrder){
-    const {targeted}=await import('../targets94/relabel.mjs')
-    r=await targeted(active,state,syntax,r.calls,r,execute)
-  }
-  if(process.env.RELABEL54){
-    const {relabel}=await import('../relabel54/plan.mjs')
-    r=await relabel(active,state,syntax,row.calls,r)
-  }
   if(row.afterDigest&&ordered)assert.equal(sha(r.session.scene),row.afterDigest)
   else assert.deepEqual(r.session.scene,row.after)
   const {enc, targets} = r
   const action = targets.at(-2)
-  const last = endpoints||targetsEnabled?r.calls.at(-1):row.calls.at(-1)
+  const last = row.calls.at(-1)
   assert.equal(cfg.ops[action[1]],last.type)
   const audit = {
     id:row.id, parent:row.parent, writer:row.writer, turns:row.history.length,
     input:sha(row.syntax), before:snapshot, after:sha(r.session.scene),
-    labels:r.audit?.labels??sha(row.calls), relabel:r.audit, query:queryDigest(enc,targets[0][0]), context:enc.context,
-    step:action[0], operation:action[1], prefix:(endpoints||targetsEnabled?r.calls:row.calls).length-1,
+    labels:sha(row.calls), query:queryDigest(enc,targets[0][0]), context:enc.context,
+    step:action[0], operation:action[1], prefix:row.calls.length-1,
     candidates:[], excluded:[]
   }
   // Joint supervision needs only the actual complete transaction. A prefix

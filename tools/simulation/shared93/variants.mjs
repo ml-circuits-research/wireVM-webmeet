@@ -1,7 +1,6 @@
 // Only explicit development experiments. None of these options is implicit in
 // a wireVSS build. All continue to call the same policy for every action.
 import {syntaxCircuits} from '../../../models/common/circuits.mjs'
-import {withSharedSyntax} from '../../../models/common/shared-syntax.mjs'
 
 export async function configure(name,model,runtime){
   const variants={
@@ -19,7 +18,6 @@ export async function configure(name,model,runtime){
     overlap95:{base:'goals95',overlap:true},
     goalslookup95:{base:'goals95',lookup:true},
     overlaplookup95:{base:'goals95',overlap:true,lookup:true},
-    support93:{base:'components',support:true},
     shared93:{base:'shared'},
     joint93:{base:'boundary',lookup:true},
     prior107:{base:'boundary',lookup:true,prior:'prior'},
@@ -27,9 +25,7 @@ export async function configure(name,model,runtime){
     scope107:{base:'boundary',lookup:true,scope:'all'},
     marked107:{base:'boundary',lookup:true,scope:'marked'},
     scopeunique107:{base:'boundary',lookup:true,scope:'all',unique:'goal'},
-    definite111:{base:'boundary',lookup:true,referenceSearch:'definite111'},
     place111:{base:'boundary',lookup:true,referenceSearch:'place111'},
-    near111:{base:'boundary',lookup:true,referenceSearch:'near111'},
     linked109:{base:'boundary',lookup:true,unique:'goal',relations:true},
     spatial109:{base:'boundary',lookup:true,unique:'position',relations:true},
     anchor109:{base:'boundary',lookup:true,unique:'local',relations:true},
@@ -40,12 +36,7 @@ export async function configure(name,model,runtime){
     evidence95:{base:'boundary',recover:'evidence'},
     strictlookup95:{base:'boundary',lookup:true,recover:'strict'},
     evidencelookup95:{base:'boundary',lookup:true,recover:'evidence'},
-    arrow99:{base:'boundary',lookup:true,links:['arrow']},
-    rename99:{base:'boundary',lookup:true,links:['rename','node','set']},
-    both99:{base:'boundary',lookup:true,links:['rename','node','set','arrow']},
-    supported93:{base:'shared',support:true},
     sharedlookup93:{base:'shared',lookup:true},
-    supportlookup93:{base:'components',support:true,lookup:true},
     common93:{base:'components'},
     regionwhole134:{base:'intact',lookup:true},
     regionparts134:{base:'components',lookup:true},
@@ -54,7 +45,7 @@ export async function configure(name,model,runtime){
   }
   if(!Object.hasOwn(variants,name))throw Error('Unknown comparison')
   const description=variants[name]
-  const files=['models/common/shared-syntax.mjs']
+  const files=[]
   let project=syntaxCircuits
   if(description.base==='intact')project=null
   if(description.base==='shared'){
@@ -127,12 +118,5 @@ export async function configure(name,model,runtime){
     runtime.host.resolution95=description.recover
     runtime.host.resolveMissing=(await import('../resolution95/resolve.mjs')).resolve95
   }
-  if(description.links){
-    files.push('tools/simulation/links99/links.mjs','wireVMTools/diagram/draw.mjs')
-    runtime.host.links99='local-v1'
-    runtime.host.links99Operations=description.links.map(k=>'tool.draw-'+k)
-    runtime.host.linkParameters=(await import('../links99/links.mjs')).links99
-  }
-  if(description.support)project=withSharedSyntax(model,project)
   return {project,description,files,lookup:!!description.lookup}
 }

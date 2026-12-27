@@ -35,19 +35,7 @@ export async function loadCandidate(mode,path,available,trace,{reusePrefix,profi
   if(info.simulation.sourceOrder&&process.env.WEBMEET_ARCHIVE_CONTROL!=='1'){
     Object.assign(runtime.host,editorExecution())
   }
-  if(info.simulation.targetHints){
-    if(info.simulation.endpointHints||!info.simulation.sourceOrder||!info.simulation.targetMenu)throw Error('Wrong edit target contract')
-    runtime.host.targetHints=true
-  }
-  if(info.simulation.endpointHints){
-    if(!info.simulation.sourceOrder||!info.simulation.endpointMenu)throw Error('Missing endpoint contract')
-    runtime.host.endpointHints=true
-  }
   if(info.simulation.composeKnowledge)runtime.host.composeKnowledge=true
-  if(info.simulation.segmentValues){
-    if(!runtime.host.sourceOrder)throw Error('Missing ordered segments')
-    runtime.host.segmentValues=true
-  }
   if(info.simulation.nominalSpans)runtime.host.nominalSpans=true
   // Everything about how this archive is run comes from its version of execution. A version that appends tools
   // says so before the menu is compiled.
@@ -60,28 +48,6 @@ export async function loadCandidate(mode,path,available,trace,{reusePrefix,profi
     if(info.simulation.placeholders&&info.simulation.placeholders!==run.wordsHash)throw Error('Wrong structure words')
   }
   active.execution=version
-  if(info.simulation.quantityMenu){
-    if(mode!=='wireVSS'||!info.simulation.sourceOrder||!info.simulation.quantityOverlay)
-      throw Error('Wrong count contract')
-    const {install}=await import('./quantity100/runtime.mjs')
-    const {fixtures,sha}=await import('./quantity100/sources.mjs')
-    const file=new URL('../../tests/lineage/simulation/quantity100/menu.json',import.meta.url)
-    if(sha(await readFile(file))!==info.simulation.quantityMenu)throw Error('Wrong numeric menu')
-    await install(active,await fixtures())
-  }
-  if(info.simulation.relationMenu){
-    if(mode!=='wireVSS'||!info.simulation.sourceOrder||!info.simulation.nominalSpans||
-       info.simulation.quantityMenu||!info.simulation.relationOverlay||info.simulation.segmentValues)
-      throw Error('Wrong relation contract')
-    const {install}=await import('./relation107/runtime.mjs')
-    const {fixtures}=await import('./relation107/menu.mjs')
-    const {hash}=await import('./relation107/source.mjs')
-    const base=new URL('../../tests/lineage/simulation/relation107/',import.meta.url)
-    if(hash(await readFile(new URL('menu.json',base)))!==info.simulation.relationMenu||
-       hash(await readFile(new URL('overlay.json',base)))!==info.simulation.relationOverlay)
-      throw Error('Unverified endpoint contract')
-    await install(active,await fixtures())
-  }
   if(menuOnly)return {runtime:active}
   const item=mode==='wireVSA'?{...manifest.active.wireVSS,name:'wireVSA',mode}:manifest.active[mode]
   const result=await openStrategy(mode,{item,runtime:active,trace,reusePrefix,profileCost,load:k=>k===item.name+'.zip'?bytes:asset(k)})
@@ -92,8 +58,8 @@ export async function loadCandidate(mode,path,available,trace,{reusePrefix,profi
   if(circuits){
     if(mode!=='wireVSS'||!active.host.sourceOrder||!active.remember)throw Error('Wrong circuit input')
     const {installCircuits}=await import('../../models/common/circuit-policy.mjs')
-    if(circuits!==true&&circuits!=='components'&&circuits!=='linked')throw Error('Unknown projection')
-    installCircuits(result.model,undefined,{link:circuits==='linked'})
+    if(circuits!==true&&circuits!=='components')throw Error('Unknown projection')
+    installCircuits(result.model)
   }
   return result
 }

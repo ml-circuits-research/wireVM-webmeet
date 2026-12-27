@@ -46,18 +46,9 @@ export function exchangeProjection(active,condition,readReply){
     // A hidden wire keeps its place, so a tool result can still point at it, and loses its content.
     const hidden=w=>view.world===false||view.world==='rest'&&w.type.startsWith('draw.')
     const shown=world.map(w=>hidden(w)?wire(w.id,'opaque'):w),some=world.some(hidden)
-    const encode=(support=[])=>{
-      // Other parts of this same message may contribute a read-only SOP graph.
-      // They do not become past exchanges or additional value candidates.
-      const extra=support.flatMap((rows,i)=>{
-        const ids=new Set(rows.map(w=>w.id))
-        if(ids.size!==rows.length||rows.some(w=>!w.type.startsWith('syntax.')||
-          w.slots.some(([,kind,id])=>kind==='ref'&&!ids.has(id))))throw Error('Open shared syntax graph')
-        return scoped(rows,'shared.'+i)
-      })
-      const adapter=active.host.relation??active.host.quantity
-      const now=adapter?.currentInputs(tx.inputs,live)??[...tx.inputs,...live]
-      const input=[...base.markers,...before,...extra,...now]
+    const encode=()=>{
+      const now=[...tx.inputs,...live]
+      const input=[...base.markers,...before,...now]
       // Keep address positions to make every supervised pointer reachable.
       // Domain types are available only to the legal argument mask.
       const code=state=>config.words?numbered(config.words,(s,i)=>encodeCircuit(config,s,i),state,input,now,config.placeholders==='role',config.unknownWords===true,config.nominalWords)
@@ -70,7 +61,6 @@ export function exchangeProjection(active,condition,readReply){
       }
       enc.context={condition,world:world.length,history:before.length,
         turns:before.filter(w=>w.type==='channel.turn').map(w=>get(w,'speaker'))}
-      if(extra.length)enc.context.shared=extra.length
       if(enc.features.length>config.positions)throw Error('Transcript exceeds position budget')
       const add=enc.add
       enc.add=rows=>{

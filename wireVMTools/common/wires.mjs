@@ -1,6 +1,5 @@
 import {adjacentValues} from './adjacent.mjs'
 import {saidValues} from './said-values.mjs'
-import {sourceSegments} from './source-segments.mjs'
 import {sourceValues} from './source-order.mjs'
 import stateSchema from './state-profile.mjs'
 // A wire has an id, a type, and ordered slots of the form [key, str|atom|ref, value].
@@ -76,45 +75,7 @@ function linkedValues(syntax,nominal,sources){
   }
   for(const id of links.keys())extend(id,phrase(wires.get(id)),[id])
 }
-// Experimental value projection. Include adjacent nominal relations sharing a
-// syntactic component, even when several attach to the clause. The policy
-// sees all alternatives. No word, label, world or target is consulted.
-function connectedValues(syntax,nominal,sources){
-  const parents=new Map(syntax.map(w=>[w.id,w.id]))
-  const modifiers=new Map()
-  function root(id){
-    while(parents.get(id)!==id)id=parents.get(id)
-    return id
-  }
-  for(const w of syntax){
-    for(const [,kind,id] of w.slots){
-      if(kind==='ref'&&parents.has(id))parents.set(root(w.id),root(id))
-    }
-    if(w.type==='syntax.clause'&&!all(w,'negation').length){
-      for(const id of all(w,'complement'))modifiers.set(id,w)
-    }
-  }
-  const words=w=>[...all(w,nominal.parts),get(w,nominal.head)]
-  for(const [i,start] of syntax.entries()){
-    if(start.type!==nominal.type)continue
-    const clause=modifiers.get(start.id)
-    const candidates=[{tokens:words(start),ids:[start.id]}]
-    if(clause)for(const m of all(clause,'modifier')){
-      candidates.push({tokens:[...words(start),m],ids:[start.id,clause.id]})
-    }
-    for(let j=i+1;j+1<syntax.length;j+=2){
-      const link=syntax[j],end=syntax[j+1],marker=all(link,'marker')
-      if(link.type!=='syntax.relation'||all(link,'negation').length||end.type!==nominal.type||
-          get(link,'to')!==end.id||!marker.length||root(link.id)!==root(start.id))break
-      for(const {tokens,ids} of candidates){
-        tokens.push(...marker,...words(end))
-        ids.push(link.id,end.id)
-        const value=tokens.join(' ')
-        if(!sources.has(value))sources.set(value,new Set(ids))
-      }
-    }
-  }
-}
+
 export function perception(config,sentences,index){
   const syntax=sentences.flatMap((a,i)=>turn(a,i,'user').slice(1))
   const user=wire('user','channel.turn',atom('speaker','user'),atom('listener','assistant'),atom('index',index),
@@ -135,8 +96,7 @@ export function perception(config,sentences,index){
     if(w.type===nominal.type&&deps.length){
       const parts=[...deps,get(w,nominal.head)]
       values.push(parts.join(' '))
-      // V1 is opt-in for paired comparisons. All contiguous subgroups are
-      // independent options. The projection never checks a label or a goal.
+      // All contiguous subgroups are independent options. The projection never checks a label or a goal.
       if(config.nominalSpans){
         for(let first=0;first<parts.length;first++){
           for(let end=first+2;end<=parts.length;end++){
@@ -150,8 +110,7 @@ export function perception(config,sentences,index){
       sources.get(value).add(w.id)
     }
   }
-  if(config.valueProjection!=='nominal-v1')linkedValues(syntax,config.copyGroup,sources)
-  if(config.valueProjection==='connected-nominals-v2')connectedValues(syntax,config.copyGroup,sources)
+  linkedValues(syntax,config.copyGroup,sources)
   const offered=config.sourceOrder&&sentences.length?sourceValues(sentences,sources):sources
   // Version 15 of execution: words side by side that the reading divides, as one value more (adjacent.mjs).
   if(config.adjacentValues&&sentences.length)for(const [value,ids] of adjacentValues(sentences,[...offered.keys()]))offered.set(value,ids)
@@ -167,14 +126,6 @@ export function perception(config,sentences,index){
       result.push(wire(source,'vm.evidence',ref('turn','user'),...ids.map(k=>ref('source',k))))
     }
     result.push(wire('literal.'+key,'vm.value',str('text',value),ref('source',source)))
-  }
-  if(config.segmentValues&&sentences.length){
-    if(!config.sourceOrder)throw Error('Segments require ordered SOP')
-    for(const {id,surface,wires} of sourceSegments(sentences).values()){
-      const source='evidence.'+id
-      result.push(wire(source,'vm.evidence',ref('turn','user'),...wires.map(k=>ref('source',k))))
-      result.push(wire(id,'vm.value',str('text',surface),ref('source',source)))
-    }
   }
   for(const k of Object.keys(config.book.issue))result.push(wire('issue.'+k,'draw.issue',ref('source','user'),str('field',k)))
   return result

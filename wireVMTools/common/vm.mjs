@@ -5,8 +5,6 @@ import {render,verifyImage} from '../diagram/svg.mjs'
 import {emptyWorld,perform} from '../profiling/facts.mjs'
 import {checkEffect,checkMenu,checkLinks} from './tool-contract.mjs'
 import {direction,draw,digest,discussedNode} from '../diagram/draw.mjs'
-import {endpointValue} from '../diagram/endpoint-menu.mjs'
-import {targetValue} from '../diagram/target-menu.mjs'
 import {selectionValue} from '../diagram/selection-menu.mjs'
 import {over,setClass} from './sets.mjs'
 import {requestScope} from '../diagram/parameters/index.mjs'
@@ -90,37 +88,11 @@ export function begin(c,parse,s,sentences,provided=[]){
   check(mem.size<c.workingWires,'Input exceeds working memory')
   checkLinks(state,mem)
   checkLinks(inputs,mem)
-  // Extend only a declared menu. No number may arrive from UI arguments.
-  const quantity=c.quantity?.prepare(inputs)
-  if(quantity){
-    for(const w of quantity.added){
-      check(w.type==='vm.num'&&!mem.has(w.id),'Invalid number pointer')
-      inputs.push(w)
-      mem.set(w.id,w)
-    }
-    check(mem.size<c.workingWires,'Input exceeds working memory')
-    // prepare() validates the extension schema. Verify live membership too.
-    for(const w of quantity.added)check(quantity.accepts('tool.draw-node','name',w,mem),'Unbound quantity')
-  }
-  const relation=c.relation?.prepare(inputs,sentences)
-  if(relation){
-    check(!quantity,'Incompatible argument extensions')
-    for(const w of relation.added){
-      check(w.type==='vm.new-end'&&!mem.has(w.id),'Invalid endpoint pointer')
-      inputs.push(w)
-      mem.set(w.id,w)
-    }
-    check(mem.size<c.workingWires,'Input exceeds working memory')
-    for(const w of relation.added)
-      check(relation.accepts('tool.draw-arrow','from',w,mem),'Unbound endpoint')
-  }
   const evidence=new Set(inputs.map(w=>w.id))
-  const scope=c.connectHints||c.endpointHints||c.targetHints||c.segmentValues||c.parameterRules&&Object.values(c.parameterRules).some(Boolean)?
-    requestScope(sentences,c.segmentValues):undefined
-  if(scope&&sentences.preceding)scope.preceding=sentences.preceding
+  const scope=c.parameterRules&&Object.values(c.parameterRules).some(Boolean)?requestScope(sentences):undefined
   // The nodes that earlier parts of this message spoke of, those deleted since among them.
   if(scope&&s.namedGroups)scope.spoken=s.namedGroups.slice(1).flat()
-  const parameterLog=scope?.notes??(quantity||relation?[]:undefined)
+  const parameterLog=scope?.notes
   let {scene,focus,pending,names}=s
   // Kept by the virtual machine beside the register of the conversation, outside the drawing: whether drawing from
   // the discussion is off, which node is the speaker and which subject a sketch drew last. An undo leaves it.
@@ -155,23 +127,16 @@ export function begin(c,parse,s,sentences,provided=[]){
     const i=c.ops.indexOf(type)
     check(i>0&&calls.length<c.limit,'Unknown tool or too many calls')
     check(same(Object.keys(args).sort(),[...c.slots[i]].sort()),'Wrong arguments')
-    const counted=quantity?.accepts(type,'name',mem.get(args.name),mem)
-    const linked=relation&&type==='tool.draw-arrow'&&
-      (mem.get(args.from)?.type!=='draw.node'||mem.get(args.to)?.type!=='draw.node')
     const a=Object.create(null)
     for(const [k,v] of Object.entries(args)){
       const w=mem.get(v),target=c.types[i][k]
       check(w&&(w.type===target||target==='draw.object'&&object(w)||
-        counted&&k==='name'||
-        linked&&relation.accepts(type,k,w,mem)||
-        c.endpointHints&&endpointValue(type,k,w,evidence,mem)||
-        c.targetHints&&targetValue(type,k,w,evidence,mem)||
         c.setTargets&&selectionValue(type,k,w,c.setTargets)),'Missing or incompatible reference '+v)
       if(k==='distance')check(evidence.has(v),'Distance needs explicit evidence')
       if(object(w))item(v)
       if(w.type==='draw.revision')check(v===revision,'Stale revision')
       if(w.type==='channel.turn')check(v==='user','Wrong turn')
-      if(!linked&&k!=='revision'&&!(counted&&k==='name'))a[k]=unpack(v)
+      if(k!=='revision')a[k]=unpack(v)
     }
     // A slot that the contract opens to a set has received one. The loop over its members is the machine's
     // (sets.mjs): the tool is handed it and edits one member at a time, by its rules for one.
@@ -185,17 +150,7 @@ export function begin(c,parse,s,sentences,provided=[]){
       response=text
       return put(wire(id(),'vm.result',ref('by',by),atom('status',status),str('text',text)))
     }
-    if(linked){
-      const result=relation.apply({by,mem,scene,focus,pending,history,put})
-      ;({scene,focus,pending,revision,matches,response}=result)
-      parameterLog.push(result.receipt)
-    }else if(counted){
-      const result=quantity.apply({by,mem,scene,history,put})
-      ;({scene,focus,pending,revision,matches,response}=result)
-      parameterLog.push({...result.receipt,rule:'quantity',decision:'hint',overrode:false,
-        confidence:'none',hint:{...args},resolved:{count:result.receipt.proof.quantity},
-        reason:'typed current cardinal selected by policy',used:[],consumed:[],skipped:[]})
-    }else if(c.dialogue?.includes(type)){
+    if(c.dialogue?.includes(type)){
       const associations=s.associations?.map(w=>[get(graph.get(get(w,'subject')),'key'),get(graph.get(get(w,'parent')),'key'),get(w,'role')])
       const updated=perform({book:c.book,op,args,mem,evidence,id,put,answer,index:s.index,associations},world,names)
       world=updated.world
@@ -211,9 +166,7 @@ export function begin(c,parse,s,sentences,provided=[]){
     const changedMemory=world!==previous.world||names!==previous.names
     const results=events.slice(from)
     const writes=[...(changedDocument?['document']:[]),...(changedMemory?['memory']:[])]
-    if(linked)relation.check(results,mem,writes)
-    else if(counted)quantity.check(results,mem,writes)
-    else checkEffect(results,mem,writes,c.endpointHints,c.targetHints,c.setTargets)
+    checkEffect(results,mem,writes,c.setTargets)
     if(changedDocument){
       if(previous.scene!==scene)verifyEdits(c,previous.scene,scene,results,revision)
       graph=changeState(c,graph,'document',{scene,focus,pending})

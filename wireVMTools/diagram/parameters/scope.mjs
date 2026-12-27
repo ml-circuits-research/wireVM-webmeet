@@ -1,11 +1,10 @@
 // Only the selected diagram provider sees this projection. The coordinates and
 // attachments come from the validated SOP reading. There is no command parser.
-import {sourceSegments} from '../../common/source-segments.mjs'
 import book from './book.mjs'
 export const folded=value=>String(value??'').trim().normalize('NFKC').toLowerCase()
 export const field=(table,key)=>Object.hasOwn(table,key)?table[key]:undefined
 export const words=parts=>parts.map(p=>p.value).join(' ')
-export function requestScope(sentences,segments=false){
+export function requestScope(sentences){
   const parts=[]
   for(const [sentence,rows] of sentences.entries()){
     const wires=new Map(rows.map(w=>[w.id,w]))
@@ -40,19 +39,8 @@ export function requestScope(sentences,segments=false){
   // refusals: what a refused call established about the request, for the calls that follow in this part of the
   // message. Unlike the notes it outlives the call: a failed call takes its notes back.
   // sentences: the reading itself, for a tool that reads clauses: the sketch of a story.
-  return {parts,notes:[],references:[],refusals:[],spans:segments?sourceSegments(sentences):undefined,
+  return {parts,notes:[],references:[],refusals:[],
     completeReading:sentences.completeReading,sentences}
-}
-
-// The policy selects a span through a typed argument pointer. Never search
-// for one at execution time or change the subject or the operation here.
-export function selectedScope(scope,args){
-  if(!scope?.spans)return scope
-  const span=scope.spans.get(args.query??args.value??args.name)
-  if(!span)return scope
-  const parts=scope.parts.slice(span.first,span.last+1)
-  if(words(parts)!==span.surface)throw Error('Segment coordinate mismatch')
-  return {...scope,parts,selected:span}
 }
 
 // Locate whole source spans, including repeated occurrences of the same value.

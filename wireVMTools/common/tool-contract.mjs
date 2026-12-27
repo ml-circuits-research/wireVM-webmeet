@@ -1,30 +1,13 @@
 // Shared by browser and simulator. Only the current step and its causal prefix are visible.
 import declarations from './effect-profile.mjs'
 import {validateWire} from './sop-world-instance.mjs'
-import connection from '../diagram/connection-contract.mjs'
-import {connect,connectionProfile} from '../diagram/connection-menu.mjs'
 import {extensions,extensionProfile,extensionEffects} from '../diagram/extension-menu.mjs'
-
-import {endpointProfile} from '../diagram/endpoint-menu.mjs'
-import {targetProfile,targetOperations} from '../diagram/target-menu.mjs'
 import {selectionProfile,selectionEffects,selectionOperation} from '../diagram/selection-menu.mjs'
 
 const {profile,effects,host}=declarations
-let endpoints,targets
 const expected=Object.keys(effects).filter(t=>!host.includes(t)).sort()
-const extended={profile:connectionProfile(profile),effects:{...effects,[connect]:connection.effect}}
-// The declarations that a host is checked against: the base, with the optional connection and with the tools
-// that version 8 of execution appends.
-const tables=new Map()
-function declared(connection,appended){
-  const key=(connection?1:0)+(appended?2:0)
-  if(!tables.has(key)){
-    let table=connection?extended:declarations
-    if(appended)table={profile:extensionProfile(table.profile),effects:{...table.effects,...extensionEffects}}
-    tables.set(key,table)
-  }
-  return tables.get(key)
-}
+// The declarations that a host with the appended tools (extension-menu.mjs) is checked against.
+const extended={profile:extensionProfile(profile),effects:{...effects,...extensionEffects}}
 
 function need(ok,why){if(!ok)throw Error(why)}
 // A reader-specific way to copy multi-part text, exclusively for vm.value
@@ -37,8 +20,8 @@ export function checkCopyGroup(group){
 }
 export function checkMenu(c){
   checkCopyGroup(c.copyGroup)
-  const {profile,effects}=declared(c.connectHints,c.extensions)
-  const tail=[...(c.connectHints?[connect]:[]),...(c.extensions?extensions:[])]
+  const {profile,effects}=c.extensions?extended:declarations
+  const tail=c.extensions?extensions:[]
   need(c.ops[0]===null&&c.ops.length===expected.length+1+tail.length&&
     expected.every((k,i)=>k===c.ops[i+1])&&tail.every((k,i)=>k===c.ops[expected.length+1+i]),
     'Incomplete or unexpected tool catalog')
@@ -66,16 +49,8 @@ export function checkLinks(wires,mem){
   }
 }
 
-export function checkEffect(wires,mem,writes=[],endpointHints=false,targetHints=false,setTargets=false){
-  let table=wires[0]?.type===connect?extended:extensions.includes(wires[0]?.type)?declared(false,true):declarations
-  if(endpointHints&&wires[0]?.type==='tool.draw-arrow'){
-    endpoints??={profile:endpointProfile(profile),effects}
-    table=endpoints
-  }
-  if(targetHints&&targetOperations.includes(wires[0]?.type)){
-    targets??={profile:targetProfile(profile),effects}
-    table=targets
-  }
+export function checkEffect(wires,mem,writes=[],setTargets=false){
+  let table=extensions.includes(wires[0]?.type)?extended:declarations
   // Version 13 of execution: the lookup may give a row, and three edits may take one as their target.
   if(setTargets&&(wires[0]?.type==='tool.draw-find'||selectionOperation(wires[0]?.type,setTargets)))
     table={profile:selectionProfile(table.profile,setTargets),effects:selectionEffects(table.effects)}

@@ -4,7 +4,6 @@ import {arrowParameters,anotherArrow} from './arrow.mjs'
 import {statedArrow,statedPairs} from './pairs.mjs'
 import {completeLabel} from './label.mjs'
 import {wholeName} from './whole-name.mjs'
-import {nameParameters} from './name.mjs'
 import {propertyParameters} from './property.mjs'
 import {sizeParameters,stretchParameters} from './size.mjs'
 import {statedDeletion} from './delete.mjs'
@@ -124,7 +123,7 @@ function resolved(c,scene,op,a,context,ofRow){
   if(ofRow&&op==='arrow')return a
   if(rules.arrow&&op==='arrow'){
     const stated=rules.pairs&&statedArrow(scene,a,context)
-    if(stated&&(rules.pairs!=='strong'||stated.confidence==='strong')){
+    if(stated){
       // Not consumed here: the orientation below reads the same marker again.
       context.notes.push({...stated,consumed:[]})
       a={...a,...stated.resolved}
@@ -150,8 +149,8 @@ function resolved(c,scene,op,a,context,ofRow){
       return {...a,...result.resolved}
     }
   }
-  if((rules.name||context.selected)&&(op==='node'||op==='rename'||op==='set'&&a.property==='label')){
-    const result=rules.name==='whole'?wholeName(c,scene,a,context):rules.name?completeLabel(c,scene,a,context):nameParameters(scene,a,context)
+  if(rules.name&&(op==='node'||op==='rename'||op==='set'&&a.property==='label')){
+    const result=rules.name==='whole'?wholeName(c,scene,a,context):completeLabel(c,scene,a,context)
     if(result){
       context.notes.push(result)
       return {...a,[op==='set'?'value':'name']:result.resolved.name}
@@ -201,7 +200,7 @@ function resolved(c,scene,op,a,context,ofRow){
   const step=rules.property&&op==='set'&&a.property!=='label'&&field(book.steps,folded(a.value))&&
     scene.objects.some(o=>o.id===a.target&&o.kind==='node')&&
     (a.property==='size'||!book.vertical.includes(folded(a.value)))
-  if((rules.property||context.selected)&&!step&&op==='set'&&(!(rules.size||context.selected)||a.property!=='size')){
+  if(rules.property&&!step&&op==='set'&&(!rules.size||a.property!=='size')){
     const result=propertyParameters(c,scene,a,context)
     if(result){
       context.notes.push(result)
@@ -214,7 +213,7 @@ function resolved(c,scene,op,a,context,ofRow){
     context.notes.push(record)
     return {...a,...record.resolved}
   }
-  if(step||(rules.size||context.selected)&&(op==='scale'||op==='dimensions'||op==='set'&&a.property==='size')){
+  if(step||rules.size&&(op==='scale'||op==='dimensions'||op==='set'&&a.property==='size')){
     const record=sizeParameters(c,scene,op,a,context)
     if(record){
       context.notes.push(record)

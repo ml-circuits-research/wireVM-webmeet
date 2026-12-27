@@ -12,10 +12,7 @@ export async function jointRuntime(base,item,settings,limits={}){
   }
   if(arm!=='frozen'||base.lib.config.dataset!==item.joint.sourceMenu)
     throw Error('Unsupported joint model contract')
-  if(item.joint.sourceOrder){
-    Object.assign(base.host,editorExecution(),{sourceOrder:true,nominalSpans:true})
-    if(item.joint.segmentValues)base.host.segmentValues=true
-  }
+  if(item.joint.sourceOrder)Object.assign(base.host,editorExecution(),{sourceOrder:true,nominalSpans:true})
   const runtime=await interviewPolicy(base,settings,{positions,windowSize:contextSize})
   adjacent(runtime)
   const config=runtime.lib.config

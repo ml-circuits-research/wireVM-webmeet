@@ -1,6 +1,6 @@
 // Words that stand side by side, offered as one value beside those of the reading.
 // The reading may divide a name of two words, "paint shed" with "paint" as a verb. The segments of the reading
-// (source-segments.mjs, nominal spans) give most such names back; where they do not, the policy has nothing to point
+// (nominal spans) give most such names back; where they do not, the policy has nothing to point
 // at that is the whole name. On the path of the page that is so in 20 of 261 development requests (25 December).
 // The machine offers every run of two content words that no cut and no sign parts and that is no value yet. Which
 // of them is a name is the policy's to choose. No word is named here: a word of grammar, by the word library, opens
