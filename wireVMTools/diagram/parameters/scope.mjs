@@ -5,14 +5,6 @@ import book from './book.mjs'
 export const folded=value=>String(value??'').trim().normalize('NFKC').toLowerCase()
 export const field=(table,key)=>Object.hasOwn(table,key)?table[key]:undefined
 export const words=parts=>parts.map(p=>p.value).join(' ')
-// A verb of a list in one of its regular forms: "delete", "deletes", "deleted", "deleting", "dropped".
-// Spelled as English spells a form: "-es" after a hiss or an o, "-d" after an e, and a short word that ends in one consonant doubles it.
-// Until 27 December "rides" and "riding" were forms of "rid" and "bind" one of "bin", so a told ride was read as a wish to delete.
-const short=/^[^aeiou]*[aeiou][^aeiouwxy]$/
-export const formOf=(list,word)=>list.some(v=>word===v||word===v+'s'||/(?:[sxzo]|[cs]h)$/.test(v)&&word===v+'es'||
-  (v.endsWith('e')?word===v+'d'||word===(/[eoy]e$/.test(v)?v:v.slice(0,-1))+'ing':!short.test(v)&&(word===v+'ed'||word===v+'ing'))||
-  word===v+v.at(-1)+'ed'||word===v+v.at(-1)+'ing')
-
 export function requestScope(sentences,segments=false){
   const parts=[]
   for(const [sentence,rows] of sentences.entries()){

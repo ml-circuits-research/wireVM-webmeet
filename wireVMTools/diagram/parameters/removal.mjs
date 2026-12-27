@@ -12,8 +12,8 @@
 // refused by the third. What it does not read is a request that leans on the message before, "Kiln too": the policy is
 // not shown that message and cannot know that a deletion was meant, so the node stays and the reply says how to ask.
 import book from './book.mjs'
-import {formOf,requestScope} from './scope.mjs'
-import {classesOf} from '../../common/words/index.mjs'
+import {requestScope} from './scope.mjs'
+import {classesOf,formAmong} from '../../common/words/index.mjs'
 
 export function asksRemoval(context){
   const whole=context.completeReading?requestScope(context.completeReading):context
@@ -22,7 +22,7 @@ export function asksRemoval(context){
   const asked=p=>whole.sentences?.[p.sentence]?.some(w=>p.wires.includes(w.id)&&w.slots.some(([k,,v])=>k==='form'&&v==='interrogative'))
   const denied=p=>p.roles.includes('verb')&&!asked(p)&&parts.some(q=>q.sentence===p.sentence&&q.roles.includes('negation')&&q.wires.some(w=>p.wires.includes(w)))
   // A verb read with its particle is one part: "take away".
-  const holds=(list,from=parts)=>from.some(p=>p.key.split(' ').some(word=>formOf(list,word)))
+  const holds=(list,from=parts)=>from.some(p=>p.key.split(' ').some(word=>formAmong(word,list)))
   const stated=parts.filter(p=>!denied(p))
   return holds(book.removeWord,stated)||holds(book.goingWord,stated)||
     holds(book.denialWord)&&parts.some(p=>p.roles.includes('negation')||classesOf(p.key).includes('negation')||book.negativePronoun.includes(p.key))||

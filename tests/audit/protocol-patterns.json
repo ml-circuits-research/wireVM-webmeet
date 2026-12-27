@@ -54,9 +54,11 @@
     "/^\\d+$/u",
     "/^\\d+(?:st|nd|rd|th)$/u",
     "/\\D/gu",
+    "/^[^aeiou]*[aeiou][^aeiouwxy]$/u",
     "/([b-df-hj-np-tv-z])\\1$/u",
     "/^(.+)ies$/u",
     "/^(.+)es$/u",
+    "/(?:[sxzo]|[cs]h)$/u",
     "/^(.+[^s])s$/u",
     "/^(.+)ied$/u",
     "/^(.+)ed$/u",
@@ -126,10 +128,5 @@
     "/(?:ing|ed|s)$/",
     "/([bdgmnprt])\\1$/",
     "/e$/"
-  ],
-  "diagram/parameters/scope.mjs": [
-    "/^[^aeiou]*[aeiou][^aeiouwxy]$/",
-    "/(?:[sxzo]|[cs]h)$/",
-    "/[eoy]e$/"
   ]
 }

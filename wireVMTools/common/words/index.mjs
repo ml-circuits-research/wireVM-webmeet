@@ -1,4 +1,4 @@
-// Copied by tools/words.mjs from soplang-nlu, lib/words/index.mjs (sha256 d7a2c70607f7cca3e96cdd095f22272edeefcbc1fe4be9b489cff158545165b2). Do not edit here: change it there and run the tool again.
+// Copied by tools/words.mjs from soplang-nlu, lib/words/index.mjs (sha256 0125a687115fcf74f0669482597b150a5936c9494ecf0e4e093ead11976d3c67). Do not edit here: change it there and run the tool again.
 // Words beside the syntax: what kind of word a word is, and which words it may be a form of.
 // A syntax circuit places every word and does not say what it is: "every", "the", "three" and "red" are each a
 // dependent of their nominal, and a verb stands as it is written ("stays", "removed"). An application that must
@@ -46,6 +46,9 @@ export function numberOf(word) {
 }
 
 // A doubled consonant before an ending: "dropped", "dropping".
+// English adds "es" only after a hiss or an o, and a short word that ends in one consonant doubles it before "ed" and "ing". So "rides" and
+// "riding" are forms of "ride" and not of "rid", whose forms are "rids" and "ridding".
+const whole = stem => /^[^aeiou]*[aeiou][^aeiouwxy]$/u.test(stem) ? [] : [stem]
 const single = stem => /([b-df-hj-np-tv-z])\1$/u.test(stem) ? [stem.slice(0, -1)] : []
 /**
  * The words that a written word may be a form of, the word itself first. Irregular forms come from the lexicon
@@ -60,12 +63,12 @@ export function baseForms(word) {
   if (verbOf.has(w)) add(verbOf.get(w))
   let m
   if ((m = /^(.+)ies$/u.exec(w))) add(m[1] + 'y')
-  if ((m = /^(.+)es$/u.exec(w))) add(m[1], m[1] + 'e')
+  if ((m = /^(.+)es$/u.exec(w))) add(...(/(?:[sxzo]|[cs]h)$/u.test(m[1]) ? [m[1]] : []), m[1] + 'e')
   if ((m = /^(.+[^s])s$/u.exec(w))) add(m[1])
   if ((m = /^(.+)ied$/u.exec(w))) add(m[1] + 'y')
-  if ((m = /^(.+)ed$/u.exec(w))) add(m[1], m[1] + 'e', ...single(m[1]))
+  if ((m = /^(.+)ed$/u.exec(w))) add(...whole(m[1]), m[1] + 'e', ...single(m[1]))
   if ((m = /^(.+)ying$/u.exec(w))) add(m[1] + 'ie')
-  if ((m = /^(.+)ing$/u.exec(w))) add(m[1], m[1] + 'e', ...single(m[1]))
+  if ((m = /^(.+)ing$/u.exec(w))) add(...whole(m[1]), m[1] + 'e', ...single(m[1]))
   return out
 }
 /** Whether a written word is a form of a given word: isFormOf('circles', 'circle'), isFormOf('went', 'go'). */
