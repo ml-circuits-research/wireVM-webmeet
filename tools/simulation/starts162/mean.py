@@ -23,7 +23,7 @@ for path in passes:
             scale = np.frombuffer(body, '<f4', shape[0], at).reshape([shape[0]]+[1]*(len(shape)-1))
             x = np.frombuffer(body, 'i1', int(np.prod(shape)), at+4*shape[0]).reshape(shape)*scale
         sums[key] = sums.get(key, 0)+x.astype(np.float64)/len(passes)
-same = lambda head: {k: head[k] for k in ('mode', 'dataset', 'variant', 'roles', 'marks') if k in head}
+same = lambda head: {k: head[k] for k in ('mode', 'dataset', 'variant', 'roles', 'marks', 'wires', 'links', 'order') if k in head}
 assert all(same(h) == same(heads[0]) and h['tensors'] == heads[0]['tensors'] for h in heads), 'Passes of different models'
 pack_weights(out, {k: torch.tensor(v, dtype=torch.float32) for k, v in sums.items()}, {k: v for k, v in heads[-1].items() if k != 'tensors'})
 digest = lambda path: sha256(path.read_bytes()).hexdigest()

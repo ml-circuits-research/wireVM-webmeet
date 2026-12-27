@@ -1,17 +1,29 @@
-# Status · 26 December 2026, 19:33
+# Status · 27 December 2026, 01:02
 
 Rewritten each time; earlier states are in git. Next steps, the owner's decisions and questions for the review: [PLAN.md](PLAN.md). The other session's answer: [review.md](review.md).
 
 **On the page: wireVSS 5.0.177**, since 26 December, 15:29 (nlu-demo tag `webmeet-5.0.177`, build `8398699361368378`, all 372 public files equal to the checked ones). wireVSS is `v38` (`e891027d37dd…`, also in `models/review/candidate.zip`): the mean of three passes over 608,149 rows from the mean of `v37` (job `gpu-64969b015811`, `starts162-whole-list`, step 0.00006, seed 731, `without=n:9c`), version 19 of execution, tools of `a8e33f6`, reader package `fff88f4e…` of soplang-nlu `86808dec`, splitter `cutter-r3.json`. toolVSS is `3a123829051c…`, fitted on the same rows. All four models have the same 74 tools; the external one answers again.
 
-**No model is proposed now, and no fit runs.** Owner, 18:42: all the data are brought up to date first, then wireVSS and toolLLM are fitted once, on exactly the same rows. The packs of `v39` are dropped without a fit; the next model is `v40`.
+**`v40` is being fitted.** The owner left the choices, the fits and the publication of the night to this session (26 December, 23:34). Every model learns the same 905,390 packed rows, 845,157 of them trained and the rest kept out; the list of words is that of the same day (7,232).
+
+| Model | What changes | State at 01:02 |
+| --- | --- | --- |
+| toolVSS | two layers of attention in place of the sum; wires in the owner's form; read in the order of their references | second pass of three (`gpu-ee40efa41013`, step 0.0003, begun around `v38`) |
+| wireVSS | five layers as before; the same form and order of the wires; no table of words | queued (`gpu-3f83c29e8ab1`, step 0.0002, from `v38`, three passes) |
+| toolLLM | goes on from its second fit, one pass, version 20 of the tools | after wireVSS, some four hours |
+
+- **The form of a wire** is TYPE + KEY ⊙ value for each key, one code for a repeated key and KEY ⊙ NUMBER of its appearances. The pair ADDRESS ⊙ session is out: it said nothing and took 43% of the vector of a wire with one link, 82% with four or more. On the small set (65,172 rows, 3,000 requests kept out) form and order together give 73.3 against 70.7 with two layers and 74.4 against 71.3 with five, one fit each ([the trials](tools/simulation/vsa-calls/README.md)).
+- **Page and trainer score alike:** `exact.sh`, 177 taught steps of the first pass of toolVSS, the largest difference of a score 1.4e-5.
+- **wireVSA is not fitted on all the rows.** A call as one vector gives 55 to 60 against 71 for pointing at wires; said in pieces, each cleaned in its own list, 68.
+- **There is no sealed table of the review for these models.** Its session is not open tonight. The owner's agreement to publish is that of 23:34.
+
+What went into the rows of `v40`:
 
 - **Old rows.** Of 121,606 drawing rows left out of `v38` by their age, 106,273 agree with the tools of today, 7,240 were back already, and of the 8,093 others 7,982 have a right answer now (`old-repair.mjs`): 4,583 questions of number were right as they stood (the 62 new messages that read out the whole drawing for "how many" are changed instead), 1,936 have the act named by Codex, 1,040 the act on which wireVSS and toolLLM agree, 423 take one size step. 111 stay out. The lookup finds the node in all of them; no one wrote a node by hand.
 - **Rows thrown away by a list.** `conv-n` and `conv-9c` (193 conversations) and 357 messages with a deletion had been left out whole; the builder now asks for each message what the tool itself asks before it deletes. `left-out.jsonl` keeps 111 entries.
 - **Tools repaired from the rows they refused:** "Color Sorter 63 node" is no longer read as 63 nodes; "X should replace Y" and "X should be the new name for Y" rename; "deletion", "removal", "junk" are signs of a deletion; a negation is a sign only when it speaks of need or staying ("we don't need X"). 226 tests of the drawing pass.
 - **Groups found wrongly by the tool**, though the policy pointed at the right words: "all nodes except the red or blue ones" spared the red ones only, "everything with no arrows" took all, "arrows not touching X" took those that touch it, "the nodes linked to X" one side of it. A condition is read now, or nothing is found (`458e7b1`). Found by turning a reading of all rules by Codex into 65 messages with their right calls; on some 13,500 taught rows the old and the new tools give the same drawings.
 - **Round 23**, 48 calls to agy and Codex (`gpt-6.2-sol`), 80 conversations each: "what did you change", a node put at a point, a bent arrow, bars of a chart, loose quantities, undo said with a verb of deletion, lists of renames, nodes to be left alone, sizes by comparison: 3,504 conversations, 6,688 messages. Each writer's conversations were judged by the other one (`cross.py`): 10 named, 6 repaired, 3 left out; on 20 conversations spoiled on purpose among 80, both judges named the 20 and no other.
-- **Running:** the build of every written conversation (from 19:00, `runs/v40`, tools of `75da0b7`); the messages it refuses are built again with `458e7b1`, which also packs every row; then a trial, wireVSS, toolLLM, toolVSS, one after the other, over the same rows.
 
 What is new in its rows: every written conversation was built again by the tools of one commit, five versions of the names each (earlier rows came from builds of different days and contradicted each other); round 17; 7,018 rows of questions of fact (batch `knowledge163`), which had been in no fit since the summer set. Of `old7`, 199,240 rows of version 7, only the conversations with calls of the profile or of the knowledge tool stay, 77,634 rows.
 
