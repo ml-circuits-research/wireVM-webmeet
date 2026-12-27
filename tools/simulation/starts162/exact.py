@@ -25,7 +25,10 @@ model, rows = g['model'], []; model.eval(); N = min(N, len(g['ids'][0]))
 for n in range(0, N, 8):
     js = np.arange(n, min(n+8, N)); a, (enc, inp, types, pos, y) = g['batch'](0, js)
     with torch.no_grad(): o, v = model(model.embed(*enc), inp, types, pos, y[:, 1], y[:, 2], previous=y[:, 3:-1])
+    if g['values']: v = model.cleaned()[0]
+    asked = model.kept['scores'] if g['values'] else v
     for r in range(len(js)):
         s = np.flatnonzero(a == r); right = (o[s].argmax(-1) == y[s, 2]) & ((v[s].argmax(-1) == y[s, 3:]) | (y[s, 3:] < 0)).all(1)
-        rows.append(dict(id=g['ids'][0][js[r]], logits=[[round(x, 5) for x in o[k].tolist()] for k in s], right=right.tolist()))
+        rows.append(dict(id=g['ids'][0][js[r]], logits=[[round(x, 5) for x in o[k].tolist()] for k in s], right=right.tolist(),
+                         args=[[sorted(round(x, 5) for x in asked[k, i].tolist() if x > -9e3) for i in range(int((y[k, 3:] >= 0).sum()))] for k in s]))
 Path(out).write_text(json.dumps(dict(rows=rows)))

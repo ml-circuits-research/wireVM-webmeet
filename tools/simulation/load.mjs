@@ -17,7 +17,8 @@ export async function loadCandidate(mode,path,available,trace,{reusePrefix,profi
   const bytes=Uint8Array.from(await readFile(path)).buffer
   const info=(await unpack(bytes)).get('manifest.json')
   if(info.mode!==mode||!info.simulation||info.interview)throw Error('Expected a joint simulation policy')
-  const {runtime}=await openModel(mode,{weights:false,tools:(acknowledgement??info.simulation.acknowledgement)?withAcknowledgement:undefined,observer:observer(info.simulation.arm)})
+  // wireVSA has no archive of the first editor: its tools and its runtime are those of wireVSS.
+  const {runtime}=await openModel(mode==='wireVSA'?'wireVSS':mode,{weights:false,tools:(acknowledgement??info.simulation.acknowledgement)?withAcknowledgement:undefined,observer:observer(info.simulation.arm)})
   if(info.simulation.inputCondition)runtime.inputCondition=info.simulation.inputCondition
   if(partialResults??info.simulation.partialResults)runtime.host.partialResults=true
   if(discussionFocus??info.simulation.discussionFocus)runtime.host.discussionFocus=true
@@ -82,7 +83,7 @@ export async function loadCandidate(mode,path,available,trace,{reusePrefix,profi
     await install(active,await fixtures())
   }
   if(menuOnly)return {runtime:active}
-  const item=manifest.active[mode]
+  const item=mode==='wireVSA'?{...manifest.active.wireVSS,name:'wireVSA',mode}:manifest.active[mode]
   const result=await openStrategy(mode,{item,runtime:active,trace,reusePrefix,profileCost,load:k=>k===item.name+'.zip'?bytes:asset(k)})
   if(active.remember){
     const run=result.model.run

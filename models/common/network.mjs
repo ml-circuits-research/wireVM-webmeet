@@ -28,7 +28,8 @@ function unchangedPrefix(previous,current,base,count,order){
 
 const peak=x=>{let j=0;for(let i=1;i<x.length;i++)if(x[i]>x[j])j=i;return j}
 
-export function localStrategy(mode,architecture){
+// `writer` is another way out: it turns the state and the keys of a decision into the tool and the wires of its arguments.
+export function localStrategy(mode,architecture,writer){
   return async function createStrategy({runtime,item,load,trace,alpha=0,reusePrefix,profileCost}){
     const config=runtime.lib?.config??runtime.host
     const [zip,wasm]=await Promise.all([load(item.name+'.zip'),load('kernels.wasm')])
@@ -37,7 +38,7 @@ export function localStrategy(mode,architecture){
     if(item.mode!==mode||info.mode!==mode)throw Error('Unexpected model for '+mode)
     if(info.variant!==item.variant||item.variant&&!info.roles?.length)throw Error('Incorrect linked archive')
     const cache=reusePrefix??(info.keyCache==='exact-prefix')
-    const model=await network(files,wasm,config,architecture,{trace,alpha,reusePrefix:cache,profileCost})
+    const model=await network(files,wasm,config,architecture,{trace,alpha,reusePrefix:cache,profileCost,writer})
     model.run=(runtime,state,reading)=>request(runtime,state,reading).predict(model)
     if(info.interview){
       const {extend}=await import('../profiling/interview.mjs')
@@ -47,7 +48,7 @@ export function localStrategy(mode,architecture){
   }
 }
 
-async function network(files,wasm,config,architecture,{trace,alpha,reusePrefix,profileCost}){
+async function network(files,wasm,config,architecture,{trace,alpha,reusePrefix,profileCost,writer}){
   const body=files.get('weights')
   const {mode,tensors,dataset,variant='control',roles=[]}=files.get('manifest.json')
   // Marks on keys: the calls and results of a request send nothing back into the sequence; what they point at is
@@ -60,7 +61,8 @@ async function network(files,wasm,config,architecture,{trace,alpha,reusePrefix,p
   if(reach!==undefined&&reach!=='apart'||reading!==undefined&&reading!=='links'||marked&&(reach||reading))throw Error('Unknown reading of the links')
   if((reach==='apart')!==!!tensors['further.0.weight'])throw Error('Mismatched weights of the links')
   const stride=argumentWidth(config)
-  if(tensors['role.weight']?.shape[0]!==stride*config.ops.length||
+  if(writer?tensors['write.weight']?.shape[0]!==config.dim||tensors['op.weight']||tensors['role.weight']:
+     tensors['role.weight']?.shape[0]!==stride*config.ops.length||
      tensors['op.weight']?.shape[0]!==config.ops.length)throw Error('Action dimensions disagree with contracts')
   if((mode==='wireVSS'||tensors['pos.weight'])&&tensors['pos.weight']?.shape[0]!==config.positions)throw Error('Mismatched position table')
   if(files.has('order.json'))throw Error('External score adjustments are not supported')
@@ -147,6 +149,8 @@ async function network(files,wasm,config,architecture,{trace,alpha,reusePrefix,p
   const names=files.get('manifest.json').wires
   if(names&&encoding!=='linked')throw Error('Wires by their keys need the links apart')
   const form=names?wireKeys(names):undefined
+  const write=writer?.({config,math,names})
+  if(write&&(marked||alternate||outcomes||worldInput||inputProjection||metadata.intentTable))throw Error('A call written as a vector does not know this part of the archive')
   const convert=(f,prefix='')=>variant==='control'?{x:embed(f,prefix),edges:[]}:(()=>{
     const z=transform(f)
     return {x:embed(form?form(z[encoding]):z[encoding],prefix),edges:encoding==='linked'?z.edges:[]}
@@ -176,7 +180,7 @@ async function network(files,wasm,config,architecture,{trace,alpha,reusePrefix,p
     }
     return result
   }
-  return {mode,interviewFeatures,mat,literalPriorVersion:1,begin(){
+  return {mode,interviewFeatures,mat,...writer?{}:{literalPriorVersion:1},begin(){
     let keys,input,prefix,fixed,pooled,projection,sourceScores,worldLogits,literalPrior
     // With marks on keys: where the calls and results of the request begin, what the sequence gave for each
     // position, and the positions that carried a mark at the step before.
@@ -185,6 +189,7 @@ async function network(files,wasm,config,architecture,{trace,alpha,reusePrefix,p
     let prior=project?.ordered?[]:null
     let advance=beginSequence()
     let step=0,state,lastDelta,previousCount,linked=false,order
+    const written=write?.(base)
     return rep=>{
       const times=profileCost?{started:performance.now()}:null
       if(!input){
@@ -294,6 +299,18 @@ async function network(files,wasm,config,architecture,{trace,alpha,reusePrefix,p
       if(times)times.layers=performance.now()
       const decision=inputProjection==='values'?add(state.slice(),pooled):state
       trace?.snapshot?.(decision.slice())
+      if(written){
+        if(literalPrior)throw Error('A call written as a vector takes no prior on literals')
+        const {op,logits,chosen,scores,missing}=written(decision,keys,rep),args={}
+        chosen.forEach((at,i)=>{args[config.slots[op][i]]=rep.handles[at]})
+        if(times)profileCost({...times,end:performance.now(),positions:step})
+        trace?.({logits:[...logits],scores})
+        if(missing!==undefined){
+          const slot=config.slots[op][missing]
+          throw Object.assign(Error('Missing argument for '+slot),{attempt:{type:config.ops[op],args,slot}})
+        }
+        return op?{type:config.ops[op],args}:null
+      }
       const logits=mat('op',decision)
       if(worldLogits)add(logits,worldLogits)
       const intent=chooseIntent?.(decision,logits)
