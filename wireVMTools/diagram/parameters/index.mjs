@@ -189,7 +189,7 @@ function resolved(c,scene,op,a,context,ofRow){
     const result=statedDeletion(c,scene,a,context)
     // What the sentence of the node says against it was looked at above; now, does the message ask for a deletion at all: removal.mjs.
     const item=scene.objects.find(o=>o.id===a.target)
-    if(item?.kind==='node'&&context.parts.length&&!asksRemoval(context))
+    if(item?.kind==='node'&&context.parts.length&&!asksRemoval(context,scene))
       throw Object.assign(Error('Nothing in the message asks to delete “'+item.label+'”, so it stays. Say “delete '+item.label+'” to remove it.'),
         {resolution:{rule:'delete',decision:'refuse',confidence:'strong',overrode:false,hint:{...a},
           reason:'no word of removing, no denial and no "keep only" in the message',segment:null,consumed:[],used:[],skipped:[]}})

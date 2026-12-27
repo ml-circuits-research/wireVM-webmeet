@@ -50,3 +50,30 @@ test('the verb of a denied clause is no sign, except in a question',()=>{
   assert.equal(asksRemoval(denied('imperative')),false)
   assert.equal(asksRemoval(denied('interrogative')),true)
 })
+
+test('"off" and "out of" that lead to a node ask for a link: "Ward hangs off Kiln"',()=>{
+  // Each part: its words and what it is in the sentence. A subject stands before the verb, or is not said.
+  const read=(...rows)=>{
+    const at=rows.findIndex(r=>r[1]==='verb'),subject=at>0?[['subject','ref','n']]:[]
+    return {sentences:[[{id:'c',type:'syntax.clause',slots:[['verb','str','v'],...subject]},{id:'n',type:'syntax.nominal',slots:[]}]],
+      parts:rows.map(([value,role='head',boundary=false],index)=>({value,key:value.toLowerCase(),index,sentence:0,segment:'0.0',boundary,literal:false,symbol:false,
+        roles:[role],types:[role==='verb'?'syntax.clause':role==='marker'?'syntax.relation':'syntax.nominal'],wires:[role==='verb'?'c':'n']}))}
+  }
+  const scene={objects:[{id:'obj1',kind:'node',label:'Kiln'},{id:'obj2',kind:'node',label:'Ward'}]}
+  for(const rows of [
+    [['Ward'],['hangs','verb'],['off','marker'],['Kiln']],
+    [['Ward'],['comes','verb'],['out of','marker'],['Kiln']],
+    [['Ward'],['goes','verb'],['off','marker'],['Kiln']],
+    [['Ward'],['hangs','verb'],['off','marker'],['it']],
+    [['put','verb'],['Ward'],['off','marker'],['Kiln']],
+  ])assert.equal(asksRemoval(read(...rows),scene),false,rows.map(r=>r[0]).join(' '))
+  for(const rows of [
+    [['take','verb'],['off','modifier'],['Kiln']],
+    [['you'],['take','verb'],['off','modifier'],['Kiln']],
+    [['Ward'],['comes','verb'],['off','marker'],['board']],
+    [['take','verb'],['Ward'],['out of','marker'],['it']],
+    [['take','verb'],['Ward'],['out','modifier'],['Kiln','head',true],['stays','verb']],
+    [['everything'],['goes','verb'],['except','marker'],['Kiln']],
+    [['Ward'],['goes','verb']],
+  ])assert.equal(asksRemoval(read(...rows),scene),true,rows.map(r=>r[0]).join(' '))
+})
