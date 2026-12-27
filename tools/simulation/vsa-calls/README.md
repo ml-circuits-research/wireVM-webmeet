@@ -139,7 +139,17 @@ nearer. `_exact` cleans it before it is bound again.
 0.72 to 0.96 alike to the right one, but the requests are no more often right than with `_steps`, 68.7. By kind of value, tool cleaned alone: 87.3, 96.3, 87.0, 88.4,
 74.1; the tool 92.1. So the dirt was not the cause either. The arguments are 2.6 under wireVSS, the tool 2.1, and the trained rows 86.7 against 93.1: the policy
 learns less of the same rows. What still differs from wireVSS is the way in, where every wire carries the random codes of its holes. Two arms tell the way in
-from the way out: `_plain` reads as wireVSS and writes the call as here, `_holes_kinds-pick` reads the holes and points at wires. Being fitted.
+from the way out: `_plain` reads as wireVSS and writes the call as here, `_holes_kinds-pick` reads the holes and points at wires.
+
+| unseen requests whole (trained) | points at wires | writes the call |
+| --- | ---: | ---: |
+| a `$` read as a reference | 74.5 (93.1) | 70.5 (87.1) |
+| a `$` read as its hole | 72.8 (94.1) | 68.5 (86.7) |
+
+One fit each. The way out costs 4 points, the holes read some 2, which may be chance. The way out chooses as wireVSS does by now, so what is left is how it is
+taught: the likeness is taken after the choice, and a wrong choice that is sure is hardly corrected, as what the right wire could gain is weighed by how
+little it was chosen. `_told` gives the fit the choice itself, and the likeness of the tool as it is, not scaled to one. What is cleaned, and how, is unchanged.
+Being fitted.
 
 ## The table of words, tried and taken out
 

@@ -28,7 +28,8 @@ WAY     pick    a tool out of 74 or STOP, and a pointer to a wire for each argum
                 schema is asked for with the exact vector of the call as written so far, over the wires that the schema allows. With _first the fit cleans as use does: the tool from TYPE*tool alone, each value from what was
                 unbound for its key, and only then is all of it added. With _exact what UNBIND gives is cleaned before it is
                 bound again: the value itself, as every wire of the message is there to be read. To tell the way in from the way out: _plain writes the call so but reads
-                the wires as wireVSS does, a $ being only `reference`, and _holes with pick reads the holes and points at a wire; `holes.py check` prints and decodes it
+                the wires as wireVSS does, a $ being only `reference`, and _holes with pick reads the holes and points at a wire. With _told the fit is told which wires hold the right
+                value, and the tool by its likeness as it is, not scaled to one; what is cleaned, and how, stays the same; `holes.py check` prints and decodes it
 PASSES 0 is a trial of thirty steps. No arm has a table of words beside the vector.
         sharp   as linked, and the fit also asks that the clean-up chooses rightly. The code of the wire wanted and that of the nearest
                 other one allowed there are 0.73 to 0.89 alike (rivals.py), so a vector near to the right one still falls on another wire
@@ -245,7 +246,7 @@ class Wired(nn.Module):
             keys = kept.keys[y[:, 2]]; pairs = keys*code[torch.arange(len(y), device=y.device)[:, None], y[:, 3:].clamp_min(0)]*(y[:, 3:] >= 0).unsqueeze(-1)
             written = nn.functional.normalize((kept.type*kept.tools[y[:, 2]])[:, None]+pairs.cumsum(1)-pairs, dim=-1)*self.D**.5
             asked = self.ask(torch.cat((state[:, None].expand(-1, keys.shape[1], -1), self.before(written), self.key(keys)), -1))
-            which = (torch.bmm(asked, cells.transpose(1, 2))/192**.5).masked_fill(~self.ok, -1e4).softmax(-1)
+            self.asks = (torch.bmm(asked, cells.transpose(1, 2))/192**.5).masked_fill(~self.ok, -1e4); which = self.asks.softmax(-1)
             value = torch.bmm(which, self.held[self.rows])
             if self.alone:
                 self.parts = nn.functional.normalize(self.write(state), dim=-1), nn.functional.normalize(value, dim=-1); return self.parts[0]+(self.parts[1]*keys).sum(1)
@@ -358,6 +359,9 @@ def loss(b):
         o, v = model.calls.clean(said, code, a, y[:, 2]); times = model.calls.sure.exp(); ok = allowed(types, a, y, y[:, 2], v.shape[2]); given = y[:, 3:] >= 0
         if way == 'wire' and model.calls.steps:   # two wires with the same text are the same value
             text = torch.cat((kept.known.expand(len(kept.now), -1), kept.now), 1)[a]; same = text[:, None] == text.gather(1, y[:, 3:].clamp_min(0))[..., None]; v = (v.masked_fill(~ok, -1e4)*times).log_softmax(-1)
+            if 'told' in tags:
+                # A likeness taken after the choice hardly corrects a choice that is wrong and sure: what the right wire would have to gain is weighed by how much it was chosen.
+                v = model.calls.asks.log_softmax(-1); o, times = (model.calls.write(state.float())*kept.type) @ kept.tools.T.float()/kept.D**.5, 1
             args = -v.masked_fill(~(same & ok), -1e4).logsumexp(-1)[given].sum()/len(y)
         else: args = nn.functional.cross_entropy(v.masked_fill(~ok, -1e4)[given]*times, y[:, 3:][given], reduction='sum')/len(y)
         return near+nn.functional.cross_entropy(o*times, y[:, 2])+args
