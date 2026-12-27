@@ -1,4 +1,4 @@
-# Status · 27 December 2026, 14:09
+# Status · 27 December 2026, 14:31
 
 Rewritten each time; earlier states are in git. Next steps, the owner's decisions and questions for the review: [PLAN.md](PLAN.md). The other session's answer: [review.md](review.md).
 
@@ -31,6 +31,8 @@ All played with the tools of the page; toolLLM on 27 December, 07:20 to 07:35.
 | questions of fact right | 202 | 88.6 | **91.1** | 89.6 | **91.6** | **98.5** |
 | round 17, kept out, right | 457 | 56.5 | **63.9** | 49.0 | **60.6** | **81.0** |
 | written messages kept out of the fits, right | 1,918 | 86.3 | **89.7** | 82.2 | **86.5** | **95.2** |
+
+Twelve of the 202 questions of fact stood word for word in old training rows of every model here (found 27 December, 14:29). Without them: wireVSS 90.5, toolVSS 91.1, toolLLM 98.4. No fit reads them from now on.
 
 - The first four rows are development sets, read many times; the rare and impossible requests were used to compare candidates; the last two are by the writers of the training data, so easier than real use. None is a proof of real use.
 - wireVSS: the mean of the passes was taken over the third pass: better on eight of these eleven rows, with 5 nodes lost against 7 in 1,049. The third pass is better on rare operations (79.7), round 17 (65.0) and, by one case, questions of fact.

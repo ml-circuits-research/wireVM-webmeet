@@ -17,7 +17,7 @@ for folder in (batch, cases):
     elif json.loads(m.read_text())['files'] != now: bad.append(f'{folder} differs from its manifest')
 clean = lambda s: re.sub(r'\s+', ' ', s).strip().lower()
 # Rows of the batch that no fit reads, each with its reason.
-out = {json.loads(l)['id'].split('-', 1)[1] for l in (batch/'left-out.jsonl').open()} if (batch/'left-out.jsonl').exists() else set()
+out = {json.loads(l)['id'].split('-', 1)[-1] for l in (batch/'left-out.jsonl').open()} if (batch/'left-out.jsonl').exists() else set()
 taught = {clean(r['say']) for p in (batch/'episodes').glob('*.gz') for r in lines(p)}
 wording = set()
 for p in (batch/'authored').glob('*.jsonl'):
