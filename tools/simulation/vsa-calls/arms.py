@@ -31,6 +31,8 @@ WAY     pick    a tool out of 74 or STOP, and a pointer to a wire for each argum
                 the wires as wireVSS does, a $ being only `reference`, and _holes with pick reads the holes and points at a wire. With _told the fit is told which wires hold the right
                 value, and the tool by its likeness as it is, not scaled to one; what is cleaned, and how, stays the same; `holes.py check` prints and decodes it
 PASSES 0 is a trial of thirty steps. No arm has a table of words beside the vector.
+                With _texts a text of the message is a numbered hole too, as every other wire: the code of a text never met is a random vector that no
+                policy can write, a hole is one of a short list (27 December, after the owner's question whether wireVSA still predicts a point)
         sharp   as linked, and the fit also asks that the clean-up chooses rightly. The code of the wire wanted and that of the nearest
                 other one allowed there are 0.73 to 0.89 alike (rivals.py), so a vector near to the right one still falls on another wire
         copied  as linked, and the call may take the code of a wire out of the request instead of writing it: the wires, each bound to
@@ -113,7 +115,7 @@ if keyed and (plain or not holes):   # holes.py writes the same form, and the ho
 beside = 'read' in tags and way == 'pick'   # the policy of today read by the same kinds of value
 if holes or beside:
     from holes import Holes; before = [(b.vectors, b.terms, b.sizes) for b in sets]
-    kept = Holes(menu, here/'keys.json', atoms_of, seed_of, 'cuda', 'kinds' in tags)
+    kept = Holes(menu, here/'keys.json', atoms_of, seed_of, 'cuda', 'kinds' in tags, 'texts' in tags)
     for b, name in zip(sets, packs):
         if beside or plain: b.sizes = b.written
         with np.load(runs/name/'input4.npz') as z: kept.add(b, z['atoms'], z['edges'], z['offset'])

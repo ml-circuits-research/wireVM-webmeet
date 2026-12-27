@@ -12,7 +12,8 @@ pair: where x is a wire that only carries a text (vm.value) its text, a name bei
 numbered hole of this message, the same wherever it is named, and the wire says its own with WIRE*HOLE. With `kinds` the nodes are counted from 1, and so
 are the lookups, the results and each other kind that a call may name, every kind with codes of its own; all the wires that no call can name are one more
 kind. Counted together, a node of a long message was HOLE80, a code hardly met in training. A wire known to every message, such as a
-trait of the profile, has a fixed code. On the way in a wire also says SOURCE*where it comes from. The call that the policy predicts is
+trait of the profile, has a fixed code. With `texts` (27 December, 11:55) a wire of the message that carries
+a text is a hole as well, so all that a call may hold comes from known lists: tools, words known to every message, holes. On the way in a wire also says SOURCE*where it comes from. The call that the policy predicts is
 TYPE*tool + KEY*value for its keys: cleaned by likeness, first the tool, then under its schema each key among the values allowed.
 usage: holes.py check PACK ROWS.jsonl [ID]     prints the vectors of a request pair by pair, and decodes the exact vector of every taught call"""
 import json, sys
@@ -21,7 +22,8 @@ import numpy as np, torch
 from torch import nn
 
 class Holes:
-    def __init__(self, menu, keys, atoms_of, seed_of, device, kinds=False):
+    def __init__(self, menu, keys, atoms_of, seed_of, device, kinds=False, texts=False):
+        self.texts = texts
         self.kinds = 1+max(k for domain in menu['domain'] for k in [len(domain[0])]) if kinds else 1
         self.menu, self.S, self.D, self.device, self.atoms_of, self.seed = menu, menu['constants'], menu['dim'], device, atoms_of, seed_of
         self.named = {h: (kind, key, held) for kind, key, held, _, h in json.loads(Path(keys).read_text())}; self.first = {}
@@ -35,6 +37,7 @@ class Holes:
         keyed = np.isin(where, [k for k, h in enumerate(old.tolist()) if h in self.named]); linked = keyed & (pairs[:, 1] == reference); assert (np.bincount(wire[linked], minlength=len(b.sizes)) == np.diff(offset)).all()
         (rows, count) = np.unique(np.stack((wire[keyed], pairs[keyed, 0])), axis=1, return_counts=True); many = count > 1; numbers = np.array([self.seed(f'vNUMBER {n}') for n in count[many]], np.int64)
         value = np.zeros(len(b.sizes), np.int64); own = np.isin(old[where], list(self.text)); value[wire[own]] = pairs[own, 1]
+        if self.texts: value[self.S+1:] = 0   # a text of the message is a hole too; the wire that carries it says VALUE*its text and WIRE*its hole
         value[1:self.S+1] = np.where(value[1:self.S+1] == 0, [self.seed(f'vKNOWN {k}') for k in range(self.S)], value[1:self.S+1])
         fixed = np.concatenate((wire[~linked], rows[0, many])), np.concatenate((pairs[~linked], np.stack((rows[1, many], numbers), 1)))
         size = np.bincount(fixed[0], minlength=len(b.sizes))+np.diff(offset)+(value == 0); s = dict(fixed=fixed, value=value, size=np.maximum(size, 1), key=pairs[linked, 0], to=edges[:, 0].astype(np.int64), offset=offset)
