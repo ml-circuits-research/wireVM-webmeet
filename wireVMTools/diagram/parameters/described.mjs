@@ -81,7 +81,8 @@ function besideName(kinds,gap,tail){
   // with the verb of its sentence and describes nothing.
   const first=between.find(p=>!is('near',p)),rest=between.filter(p=>!is('near',p)&&!is('relative',p)&&!is('filler',p))
   const ordered=p=>is('after',p)||is('before',p)
-  if(!first||!last||between.length>7||between.some(p=>auxiliaryOf(p.key)?.modal||negates(p)||among('wanted',p)))return
+  // "All the boxes including Kiln", "every box barring Kiln": these take in or leave out, and describe nothing.
+  if(!first||!last||between.length>7||between.some(p=>auxiliaryOf(p.key)?.modal||negates(p)||among('wanted',p)||book.withIt.includes(p.key)||book.exceptWord.includes(p.key)))return
   if(!(is('open',gap[h])&&gap[h].key!=='one'&&gap[h].key!=='ones'||is('relative',first)||first.key==='with'||ordered(first)||
     first.key.endsWith('ing')||isEdge(kinds,first)||content(first)&&baseForms(first.key).length>1&&!looksPlural(first.key)&&between.length>1))return
   if(ordered(last))return told(is('after',last)?'next':'past',true)

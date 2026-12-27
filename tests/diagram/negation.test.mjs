@@ -158,19 +158,19 @@ const said=text=>({parts:text.split(' . ').flatMap((sentence,s)=>{
     return [part]
   })
 }).map((part,index)=>({...part,index}))})
-const left=text=>spared(said(text),scene).map(m=>scene.objects.find(o=>o.id===m.id).label).sort()
+const left=text=>spared(said(text),scene).filter(m=>!m.taken).map(m=>scene.objects.find(o=>o.id===m.id).label).sort()
 test('a node named apart from all the others, beside a sign of exception, stays out of what is asked of all',()=>{
   for(const text of ['Remove/v all of them , just not Parser','Delete/v everything . Not Parser','Delete/v everything , Parser stays/v',
     'Delete/v all of them , I still need/v Parser','Remove/v them all , leave/v Parser alone','Delete/v everything without Parser',
     'Delete/v all nodes , with the exception of Parser','Apart from Parser , delete/v everything','Delete/v everything , Parser must not be deleted/v',
-    'Make/v them all red , just not Parser','Make/v everything red , leave/v Parser alone','All of them smaller , Parser stays/v as it is','Bin/v every node aside from Parser , Cache is going/v too'])assert.deepEqual(left(text),['Parser'],text)
+    'Make/v them all red , just not Parser','Remove/v everything without touching/v Parser','Do not remove/v Parser when you take/v away all the boxes','A circle for every node , with Parser left/v alone','Axe/v them all , just let/v Parser be','Delete/v all of them but Parser . Parser goes/v purple','Remove/v all nodes , leaving/v Parser out','Make/v everything red , leave/v Parser alone','All of them smaller , Parser stays/v as it is','Bin/v every node aside from Parser , Cache is going/v too'])assert.deepEqual(left(text),['Parser'],text)
   assert.deepEqual(left('Delete/v all nodes , just not Cache , Queue or Parser'),['Cache','Parser','Queue'])
   assert.deepEqual(left('Remove/v everything , Cache and Parser stay'),['Cache','Parser'])
 })
 test('a node named beside no such sign, or taken in by it, is no exception',()=>{
   for(const text of ['Delete/v everything , not only Parser','Delete/v everything , we do not need/v Parser any more','Delete/v everything , Parser too',
     'Remove/v all the arrows and delete/v Parser','Make/v everything blue , do not forget/v the arrow from Parser to Cache','Delete/v Parser . I still need/v Cache',
-    'Make/v every node a circle and make/v Parser red','Delete/v all the arrows leaving/v Parser','We looked/v at everything on the left side , Parser and Cache'])assert.deepEqual(left(text),[],text)
+    'Make/v every node a circle and make/v Parser red','I wanted/v to keep/v Parser , no , drop/v all the nodes , including Parser','Lose/v everything , do not leave/v Parser behind','Why keep/v Parser . Bin/v the whole lot , Parser included','Do not forget/v Parser when you turn/v all the nodes into ellipses','Delete/v all the arrows leaving/v Parser','We looked/v at everything on the left side , Parser and Cache'])assert.deepEqual(left(text),[],text)
 })
 test('what is left out of a deletion of all is not deleted, and what is left out of a colour may be',()=>{
   const context=text=>({...said(text),sentences:text.split(' . ').map(()=>[]),notes:[],references:[],refusals:[]}),remove=text=>parameters({...c,parameterRules:{negation:true}},scene,'delete',{target:id('Parser')},context(text))

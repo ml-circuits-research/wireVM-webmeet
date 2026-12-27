@@ -49,7 +49,8 @@ function reach(rows){
         // With a verb of action, "do not remove Parser". Not with a verb of wanting or a form of "be": "I do not
         // need Porters" asks for Porters to go, and "it's not root chips" says a name is wrong.
         else if(verb){
-          if(!book.wantVerb.includes(verb)&&!book.copula.includes(verb)){
+          // "Do not leave Kiln behind", "don't forget Kiln" take it in.
+          if(!book.wantVerb.includes(verb)&&!book.copula.includes(verb)&&!formAmong(verb,book.leaveWord)&&!formAmong(verb,book.forgetWord)){
             put(slots(w,'complement').flatMap(nominals),'negated')
             // "Don't make Arboretum go away": the one that would do it stands in a clause under the verb.
             if(slots(w,'form')[0]==='imperative')for(const r of rows)if(r.type==='syntax.relation'&&!slots(r,'marker').length&&slots(r,'from')[0]===w.id){
@@ -153,6 +154,7 @@ export function keptAlone(context,scene,hint){
 // or word of joining, across a list of names. The signs: a negation, a marker of exception, a verb of keeping, staying
 // or leaving, and where all are to be removed also one of needing.
 //   No exception: "not only Kiln", "not even Kiln", which take it in; "we do not need Kiln", which denies the need; "Kiln goes too".
+//   The last word on a name decides, "keep Kiln? No, delete everything, Kiln included": {taken: true}.
 // Returns the mentions, each with removes: whether what was asked of all is that they go.
 export function spared(context,scene){
   const {parts}=context.completeReading?requestScope(context.completeReading):context
@@ -176,31 +178,43 @@ export function spared(context,scene){
     const before=beside(i,-1),after=beside(i,1)
     return any([...before,...after],'removeWord')||any([...before,...after.slice(-1),...after.filter(p=>p.roles.includes('verb'))],'goingWord')
   })
+  const verbs=words=>words.filter(p=>p.roles.includes('verb'))
+  const text=words=>' '+words.map(p=>p.key).join(' ')+' '
+  // What the words on one side of a name say of it.
   const sign=(words,after)=>{
     const no=words.findIndex(negates)
     if(no>=0&&!book.exceptWord.includes(words[no].key)){
-      if(words[no+1]&&book.takesIn.includes(words[no+1].key))return false
-      // With a verb of its own the negation is said of that verb: "do not forget the arrow from Kiln", "we do not need
-      // Kiln". It speaks of the name only where that goes on as the one that must not go, "Kiln must not be deleted".
-      return !words.some(p=>p.roles.includes('verb'))||after&&any(words,'removeWord','goingWord')
+      if(book.takesIn.includes(words[no+1]?.key))return false
+      // With a verb of its own the negation is said of that verb. "Do not forget the arrow from Kiln", "do not leave Kiln
+      // behind", "we do not need Kiln" leave nothing out; where all are to go, any other verb does, "don't throw Kiln
+      // out", "Kiln must not be deleted", and beside another change one of touching, "without touching Kiln".
+      const own=verbs(words)
+      // "Kiln isn't connected" only tells; "bigger, but Kiln not" leaves it out.
+      return !own.length&&(!after||no===words.length-1)||any(own,'touchWord')||removes&&!any(own,'leaveWord','wantVerb','denialWord','forgetWord')&&(after||any(own,'removeWord','goingWord'))
     }
+    if(any(words,'asItWas'))return true
     if(any(words,'removeWord'))return false
-    const text=' '+words.map(p=>p.key).join(' ')+' '
     // "But" may only join two sentences; it leaves out what stands right after it.
-    if(!after&&book.exceptWord.some(term=>term==='but'?text.endsWith(' but '):text.includes(' '+term+' ')))return true
+    if(!after&&book.exceptWord.some(term=>term==='but'?text(words).endsWith(' but '):text(words).includes(' '+term+' ')))return true
     const near=after?words:words.slice(-3)
     // "The left side", "in use": these two are signs only as verbs, and "all the arrows leaving Kiln" is a direction.
-    const verbs=near.filter(p=>p.roles.includes('verb'))
-    return any(near,'keepWord','stayWord')||verbs.some(p=>book.leaveWord.includes(p.key))||removes&&any(verbs,'wantVerb')
+    return any(near,'keepWord','stayWord')||verbs(near).some(p=>book.leaveWord.includes(p.key))||removes&&any(verbs(near),'wantVerb')
   }
-  return names.map(m=>{
-    if(every.some(i=>m.span.includes(parts[i])))return
-    const before=beside(parts.indexOf(m.span[0]),-1),after=beside(parts.indexOf(m.span.at(-1)),1)
-    // "Bin all but Glaze, Kiln is going too."
-    const next=beside(parts.indexOf(m.span.at(-1)),1,false)
-    if(any(next,'removeWord','goingWord')&&!next.some(negates))return
-    return sign(before,false)||sign(after,true)?{...m,removes}:undefined
-  }).filter(Boolean)
+  const taken=(before,after)=>book.withIt.some(term=>text(before).endsWith(' '+term+' ')||text(after).startsWith(' '+term+' '))||
+    before.some((p,i)=>negates(p)&&book.takesIn.includes(before[i+1]?.key))
+  const result=new Map()
+  for(const m of names){
+    if(every.some(i=>m.span.includes(parts[i])))continue
+    const first=parts.indexOf(m.span[0]),last=parts.indexOf(m.span.at(-1)),before=beside(first,-1),after=beside(last,1),next=beside(last,1,false)
+    // "Leaving Kiln as it is", "let Kiln be".
+    const untouched=before.at(-1)&&(formAmong(before.at(-1).key,book.leaveWord)||before.at(-1).key==='let')&&book.leftAs.includes(after[0]?.key)
+    const lead=untouched||sign(before,false),spare=lead||sign(after,true)
+    // "Bin all but Glaze, Kiln is going too"; "Kiln goes purple" and "leaving Kiln out" say nothing of the kind.
+    const goes=any(next,'removeWord','goingWord')&&!next.some(negates)&&book.withIt.some(term=>text(next).includes(' '+term+' '))
+    if(!spare&&taken(before,after)||goes&&!sign(beside(first,-1,false),false))result.set(m.id,{...m,removes,taken:true})
+    else if(spare)result.set(m.id,{...m,removes})
+  }
+  return [...result.values()]
 }
 
 // The nodes of the drawing that the message puts out of reach: node id -> {how, span}. A node named again
@@ -235,7 +249,8 @@ export function outOfReach(context,scene,left){
   }
   for(const id of free)if(result.get(id)?.how==='negated'||!last.get(id))result.delete(id)
   if(left)for(const [id,entry] of out)result.set(id,entry)
-  for(const m of spared(context,scene))if(!result.has(m.id))result.set(m.id,{how:'spared',span:m.span,removes:m.removes})
+  for(const m of spared(context,scene))if(m.taken)result.delete(m.id)
+    else if(!result.has(m.id))result.set(m.id,{how:'spared',span:m.span,removes:m.removes})
   return result
 }
 // "Don't delete Parser, rename it to Lexer": a clause without a negation that acts on a word pointing back. The

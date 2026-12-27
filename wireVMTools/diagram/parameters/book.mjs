@@ -378,7 +378,9 @@ export default {
     "stay",
     "stays",
     "remain",
-    "remains"
+    "remains",
+    "survive",
+    "survives"
   ],
   "againWord": [
     "second",
@@ -438,7 +440,11 @@ export default {
     "deletion",
     "removal",
     "junk",
-    "nix"
+    "nix",
+    "strip",
+    "cull",
+    "dispose",
+    "dispense"
   ],
   "goingWord": [
     "go",
@@ -477,6 +483,42 @@ export default {
     "only",
     "just",
     "even"
+  ],
+  "withIt": [
+    "including",
+    "included",
+    "even",
+    "also",
+    "too",
+    "either",
+    "along with",
+    "as well"
+  ],
+  "touchWord": [
+    "touch",
+    "change",
+    "alter",
+    "affect",
+    "harm"
+  ],
+  "asItWas": [
+    "alone",
+    "untouched",
+    "unchanged",
+    "unharmed",
+    "intact",
+    "exempt",
+    "aside"
+  ],
+  "forgetWord": [
+    "forget",
+    "miss",
+    "omit"
+  ],
+  "leftAs": [
+    "as",
+    "be",
+    "out"
   ],
   "cardinal": {
     "one": 1,

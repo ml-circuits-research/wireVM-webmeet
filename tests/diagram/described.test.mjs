@@ -172,3 +172,7 @@ test('one look or the other: those of either',()=>{
 test('linked to a named node, in the plural: on either side of it',()=>{
   assert.equal(find('make the nodes linked to Glaze teal','the nodes linked to Glaze'),'Kiln Crating Rejects')
 })
+test('all of them, with a named node taken in or left out, is no description by that node',()=>{
+  assert.equal(find('delete all the boxes including Kiln','all the boxes'),'Kiln Glaze Crating Rejects Office')
+  assert.notEqual(find('delete every box barring Kiln','every box'),'Kiln')
+})

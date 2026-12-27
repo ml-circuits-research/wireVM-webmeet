@@ -26,5 +26,5 @@ export function asksRemoval(context){
   const stated=parts.filter(p=>!denied(p))
   return holds(book.removeWord,stated)||holds(book.goingWord,stated)||
     holds(book.denialWord)&&parts.some(p=>p.roles.includes('negation')||classesOf(p.key).includes('negation')||book.negativePronoun.includes(p.key))||
-    parts.some(p=>book.keepWord.includes(p.key)||book.leaveWord.includes(p.key)||book.stayWord.includes(p.key))&&parts.some(p=>book.onlyWord.includes(p.key))
+    holds([...book.keepWord,...book.leaveWord,...book.stayWord])&&parts.some(p=>book.onlyWord.includes(p.key))
 }
