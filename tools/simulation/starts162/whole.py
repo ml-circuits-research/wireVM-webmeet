@@ -32,7 +32,8 @@ rate, seed, smoke = float(os.environ.get('RATE', .00015)), int(os.environ.get('S
 seconds = float(os.environ.get('SECONDS_ONLY', 0))
 passes = max(passes, 1)
 # NAMES=.5, for textVSA: in half of the rows of a step the names of the message mean other words, drawn by lot (textvsa.py, others).
-swap = float(os.environ.get('NAMES') or 0)
+# NAMES=holes, a trial: in a nominal group a word that is only ever a name, or was never seen, is one and the same unknown word (textvsa.py, others).
+holes = os.environ.get('NAMES') == 'holes'; swap = 0. if holes else float(os.environ.get('NAMES') or 0)
 packs = sorted(str(p.relative_to(runs)) for folder in folders for p in folder.glob('pack-*') if p.is_dir())
 versions = {int((folder/'execution.txt').read_text()) for folder in folders}
 # One version of execution, or 7 beside the later ones: version 8 is version 7 with tools appended to the menu, so
@@ -159,9 +160,10 @@ for i, name in enumerate(packs):
         elif names >= 10: renamed.append((i, j))
         elif kept(p): train.append((i, j))
 if values: values.ready(sets, 'cuda')
+if said and holes: said.nominals(ids)
 if said: said.ready(); print(dict(rowsWithoutWords=wordless, wiresTakenOut=sum(int(b.said['gone'].sum()) for b in sets), of=sum(int(b.lens.sum()) for b in sets)), flush=True)
 others = 0.   # the share of the rows that get other names while the policy is counted, not taught
-if said: print(said.others(menu, train, {w.lower() for w in shown['inside']}, {w.lower() for w in shown['words']}, seed), flush=True)
+if said: print(said.others(menu, train, {w.lower() for w in shown['inside']}, {w.lower() for w in shown['words']}, seed, holes=holes), flush=True)
 pick = lambda p, n, s: [p[k] for k in np.random.default_rng(s).permutation(len(p))[:n]]
 check, renamed, unseen = pick(train, 1500, 162), pick(renamed, 3000, 163), pick(unseen, 3000, 164)
 

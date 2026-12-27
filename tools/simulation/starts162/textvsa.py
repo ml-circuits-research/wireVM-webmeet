@@ -66,7 +66,7 @@ TAKES = {('tool.draw-node', 'name'), ('tool.draw-rename', 'name'), ('tool.draw-g
 class Said:
     """What the wires of the messages say, for a fit."""
     def __init__(self, menu, device):
-        self.S, self.D, self.device, self.sets = menu['constants'], menu['dim'], device, []; self.swapped = 0.; code = lambda names: torch.from_numpy(algebra.atoms_of([algebra.seed_of(n) for n in names], menu['dim'])).to(device).float()
+        self.S, self.D, self.device, self.sets = menu['constants'], menu['dim'], device, []; self.packs, self.holes = [], False; self.swapped = 0.; code = lambda names: torch.from_numpy(algebra.atoms_of([algebra.seed_of(n) for n in names], menu['dim'])).to(device).float()
         self.places = torch.cat((code(['rposition'])*code([f'vPLACE {k}' for k in range(MOST)]), code(['rpause'])*code(['vbefore', 'vafter']))); domain = menu['domain']
         self.never = next(c for c in range(len(domain[0][0])) if not any(row[c] for tool in domain for row in tool))   # a class of wire that no argument may name
     def add(self, b, pack):
@@ -75,7 +75,17 @@ class Said:
         assert len(s['gone']) == int(b.lens.sum()); at = np.full(len(s['gone']), -1, np.int32); at[s['cell']] = np.arange(len(s['cell'])); first = lambda n: np.cumsum(n, dtype=np.int64)-n
         # SYNTAX=kept, a trial: the wires of the syntax stay beside the words with their meaning, with their links, as wireVSS reads them.
         if os.environ.get('SYNTAX') == 'kept': s['gone'][:] = False
-        s.update(at=at, placed=first(s['many']), begun=first(s['pieces'])); b.said = s; self.sets.append(b); return set(json.loads((Path(pack)/'said.json').read_text())['withoutWords'])
+        s.update(at=at, placed=first(s['many']), begun=first(s['pieces'])); b.said = s; self.sets.append(b); self.packs.append(pack); return set(json.loads((Path(pack)/'said.json').read_text())['withoutWords'])
+    def nominals(self, ids):
+        """Which wires with a text are words of one nominal group, for the trial of the holes (whole.py, NAMES=holes)."""
+        for b, names, pack in zip(self.sets, ids, self.packs):
+            s, row = b.said, {i: j for j, i in enumerate(names)}; s['nominal'] = np.zeros(len(s['cell']), bool)
+            for l in (Path(pack)/'words.jsonl').open():
+                r = json.loads(l); j = row.get(r['id'])
+                if j is None or 'error' in r: continue
+                groups = {c for c, kind, _, _ in r['wires'] if kind == 'syntax.nominal'}; at = s['at'][b.starts[j]:]
+                for c, kind, _, refs in r['wires']:
+                    if kind == 'vm.value' and len(refs) == 1 and refs[0] in groups and at[c] >= 0: s['nominal'][at[c]] = True
     def ready(self):
         """The table of DistilBERT, each number brought to mean 0 and spread 1 over the pieces as often as the messages say them."""
         from transformers import AutoModel
@@ -84,7 +94,7 @@ class Said:
             s = b.said; times = np.bincount(s['text'], minlength=len(s['pieces'])); np.add.at(often, s['piece'], np.repeat(times, s['pieces'])*s['weight'])
         w = torch.from_numpy(often/often.sum()).to(self.device).float()[:, None]; mean = (table*w).sum(0); spread = ((table-mean)**2*w).sum(0).sqrt().clamp_min(1e-4); self.table = ((table-mean)/spread).clamp(-6, 6)
         self.raw, self.mean, self.spread = table, mean, spread
-    def others(self, menu, rows, inside, words, seed, least=.4):
+    def others(self, menu, rows, inside, words, seed, least=.4, holes=False):
         """The names of a message are anybody's, and a table that says what words mean lets a fit learn those of its rows by heart: on 27 December the same 265
         taught wordings were right in 80.8 of 100 with names of the rows and in 58.1 with others (wireVSS, to which a name is a place, 85.3 and 89.1). So in a
         share of the rows of a fit, `swapped`, every word that is a name means another word, drawn by lot, the same all through the message.
@@ -110,6 +120,11 @@ class Said:
             first = np.unique(word, return_index=True); spelt.update({int(w): tuple(piece[head[n]:head[n]+size[n]].tolist()) for w, n in zip(*first)})
         plain = lambda w: ''.join(piece_of[p].removeprefix('##') for p in spelt[w]); many = len(rows)/20
         names = [w for w in sorted(taken) if said[w] <= many and plain(w).isalpha() and len(plain(w)) > 1 and plain(w) not in inside]; known = np.array(names, np.uint64); self.names = len(names)
+        if holes:
+            # Not every word that the books lack: they have no `how many` either. One that the calls take as a name in `least` of its rows, or that no list of ours has.
+            strange = np.array(sorted(w for w in spelt if plain(w).isalpha() and plain(w) not in inside and (plain(w) not in words or taken.get(w, 0) >= least*said.get(w, np.inf))), np.uint64); self.holes = vocab['[UNK]']
+            print(dict(strange=len(strange), some=[plain(int(w)) for w in strange[::max(1, len(strange)//40)]]), flush=True)
+            for b in self.sets: s = b.said; s['strange'] = strange[np.searchsorted(strange, s['word']).clip(max=len(strange)-1)] == s['word']
         def index(word): n = np.searchsorted(known, word).clip(max=len(known)-1); return np.where(known[n] == word, n, -1)
         for b, pairs in zip(self.sets, own): n = index(pairs[1]); b.said['word'] = index(b.said['word']).astype(np.int32); b.said['own'] = np.unique((pairs[0].astype(np.int64)*self.names+n)[n >= 0])
         self.everywhere = np.array([taken[w] >= least*said[w] for w in names]); self.lot = np.random.default_rng(seed)
@@ -139,6 +154,7 @@ class Said:
         def spread(begin, many): e = np.repeat(begin-(np.cumsum(many)-many), many)+np.arange(many.sum()); return np.repeat(cells, many), e
         to, e = spread(s['placed'][k], s['many'][k]); new.index_add_(0, T(to)+S+1, self.places[T(s['place'][e].astype(np.int64))]); count.index_add_(0, T(cells)+S+1, T(s['many'][k]).to(count.dtype))
         text = s['text'][k]; to, e = spread(s['begun'][text], s['pieces'][text]); which, table = s['piece'][e].astype(np.int64), self.table
+        if self.holes: which[np.repeat(s['nominal'][k], s['pieces'][text]) & s['strange'][e]] = self.holes
         if self.swapped:
             # One lot for the row, whether its names change, and one for each of its names.
             word, row = s['word'][e], to//L; own = np.append(s['own'], -1); mine = js[row].astype(np.int64)*self.names+word; taken = own[np.searchsorted(s['own'], mine)] == mine
