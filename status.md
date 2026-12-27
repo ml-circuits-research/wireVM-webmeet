@@ -27,7 +27,7 @@ wireVSS, toolVSS and toolLLM learned from 845,157 rows of 26 December and went o
 | no tool can serve it: said so, drawing untouched | 40 | 85.0 | 90.0 | 77.5 | 100.0 |
 | negations exact | 89 | 84.3 | 82.0 | 77.5 | 87.6 |
 | a node that was to be left alone is changed | 89 | 2.2 | 5.6 | 9.0 | 2.2 |
-| questions of fact: right | 190 | 90.5 | 91.6 | 91.1 | 98.4 |
+| questions of fact: answered from a record | 190 | 89.5 | 91.1 | 90.0 | 96.3 |
 | messages of round 17 kept out: right | 457 | 63.9 | 70.0 | 60.8 | 80.7 |
 | written messages kept out of the fits: right | 1,918 | 89.8 | 92.2 | 86.5 | 95.3 |
 | of these, a node that should stay is gone | 1,918 | 0.2 | 0.2 | 0.2 | 0.1 |
