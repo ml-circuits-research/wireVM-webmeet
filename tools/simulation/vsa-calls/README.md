@@ -237,7 +237,8 @@ name means another word, drawn by lot. A name is a word that the taught calls ta
 The trainer also counts the unseen requests with other names in all of them (`unseenOtherNames`): the small textVSA has 82.0 with the names of the rows and 76.5 with others; fitted with names that
 change, 81.4 and 81.0. On the page path the small policies are too weak to tell: 200 graphs, own names and names of the rows, 37.0 and 43.5 without the change, 32.5 and 38.5 with it. Names there are
 common nouns, `Report`, `Order`, which the share of 40% leaves out (owner, 18:00: a list of words cannot say what a name is). So from 18:07 the calls of the row itself say which of its words are names. A word
-of the books of the tools stays what it is in a name too: in "Make Red Team red" one word is both.
+of the books of the tools stays what it is in a name too: in "Make Red Team red" one word is both. The small fit with it: 81.3 of the unseen requests, 80.7 with other names; whole drawings 25.5 (25.7 without any change of names, 24.5
+with the share alone), the 200 graphs 35.5 with their own names and 40.0 with names of the rows. These differences are within what one fit differs from another: only a fit on all the data can tell.
 
 The table alone is as good as the whole model, so nothing has to run beside the policy: 30,522 words of 192 numbers, once the matrix that reads them is known, some 6 MB. The owner's
 form, 13:07: the embeddings of the words go straight in, by a matrix of their own (`_direct`), no wire of syntax is read, and what comes out is one VSA vector for the call:
