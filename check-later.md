@@ -1,6 +1,6 @@
 # De verificat în zilele următoare
 
-Scris de review la cererea proprietarului (26 decembrie, 15:25), pus aici la cuvântul lui (15:41). Actualizat pe 26 decembrie la 17:52, după răspunsul sesiunii din `PLAN.md` de la 17:08 (secțiunea „De ce s-au făcut lucrurile ciudate”), și la 18:47, după răspunsurile proprietarului la punctele 8 și 9. Nimic nu a fost modificat de review.
+Scris de review la cererea proprietarului (26 decembrie, 15:25), pus aici la cuvântul lui (15:41). Actualizat pe 26 decembrie la 17:52, după răspunsul sesiunii din `PLAN.md` de la 17:08 (secțiunea „De ce s-au făcut lucrurile ciudate”), la 18:44, după răspunsurile proprietarului la punctele 8 și 9, și pe 27 decembrie la 08:10, după noapte (punctele 3, 12 și 14–16). Nimic nu a fost modificat de review.
 
 La fiecare punct:
 - **Ce s-a întâmplat** și **motivul sesiunii** sunt fapte.
@@ -15,7 +15,7 @@ Un punct se închide când hotărăște proprietarul sau când motivul sesiunii 
 | --- | --- | --- | --- | --- |
 | 1 | Hotărâri scoase din plan | motiv negăsit | recunoaște greșeala; lista refăcută cu starea fiecăreia | **închis** |
 | 2 | Biblioteca de cuvinte copiată în mașina virtuală | are dreptate în parte | pagina nu poate încărca fișiere din alt repo; copia o face un program | **are dreptate**; rămân listele de gramatică din tool |
-| 3 | Setul vechi scos fără comparație | are dreptate în parte | motiv bun pentru desen, nu pentru vorbe; 7.240 de replici puse la loc în v39 | **are dreptate**; deschis până la măsurarea lui v39 |
+| 3 | Setul vechi scos fără comparație | are dreptate în parte | motiv bun pentru desen, nu pentru vorbe; 7.240 de replici puse la loc în v39 | rândurile sunt la loc, dar remarcile au mers mai rău (27 dec): **deschis** |
 | 4 | Teste de nume schimbate | are dreptate, cu un cost | explică fiecare test după un principiu | **închis**; de urmărit numele cu literă mică |
 | 5 | Setul principal are mai puțini pași | motiv negăsit | 4.600 era o estimare; numărați sunt 4.330–4.440 | **închis**; o întrebare nouă despre numitor |
 | 6 | Set scris din greșelile paginii | are dreptate în ce scrie | de acord | **închis** |
@@ -24,8 +24,11 @@ Un punct se închide când hotărăște proprietarul sau când motivul sesiunii 
 | 9 | Program din afara celor patru repouri | probabil în regulă | fără răspuns | **închis** (proprietarul, 18:43) |
 | 10 | Nume interne arătate vizitatorului | greșeală mică | reparat pe `main` | **închis** când intră pe pagină |
 | 11 | O singură regulă la ștergeri (nou) | — | făcută la 17:04 | **are dreptate în principiu; implementarea e prea largă** |
-| 12 | Unealta de desen crește în continuare (nou) | — | recunoaște la punctul 3 | **deschis** |
+| 12 | Unealta de desen crește în continuare | — | recunoaște la punctul 3 | scoaterea regulilor nefăcută nici la v40: **deschis** |
 | 13 | „Modelul de limbaj mic înțelege mai bine” (nou) | — | e constatarea zilei a sesiunii | **nu pot verifica** |
+| 14 | Formele cuvintelor reparate într-o a doua copie (27 dec) | — | — | **deschis** |
+| 15 | Golirea cu excepție refuzată, nescrisă în plan (27 dec) | — | — | **deschis** |
+| 16 | wireVSA lăsat deoparte peste noapte (27 dec) | — | sesiunea scrie singură că proba era nedreaptă | **închis** (proprietarul, 07:10) |
 
 ---
 
@@ -74,6 +77,8 @@ Rămâne deschis: listele de gramatică din cartea toolului de desen nu au fost 
 **Verdict: are dreptate.** Cifra ei, 7.240, e aceeași cu numărătoarea mea din exemplele vechi.
 
 **Deschis până la v39.** Măsura e setul meu ascuns cu remarci: 25 din 48 de remarci schimbă desenul la 5.0.177. La modelul de dinainte erau 21.
+
+**Măsurat pe 27 decembrie, cu aceleași unelte pentru toate modelele.** Rândurile sunt la loc (cele 7.240 de remarci și 106.273 de exemple vechi), dar remarcile care nu cer nimic schimbă desenul mai des: 28 din 48 la wireVSS 6.0.178 și 32 la toolVSS 6.0.178, față de 25 la 5.0.177. **Rămâne deschis.**
 
 ---
 
@@ -193,6 +198,8 @@ Asta e ideea 2 din review-ul de la 12:55.
 
 **Verdict: recunoaște.** Deschis până la v39. Hotărârea proprietarului (24 decembrie): listele nu se înmulțesc.
 
+**27 decembrie.** v39 a fost sărit, iar la v40 regulile tot nu au fost recitite. Planul scrie în continuare „de reluat la v39”. Codul uneltei de desen are 8.758 de linii, față de 8.627 ieri la 17:08. **Rămâne deschis.**
+
 ---
 
 ## 13. „Modelul de limbaj mic înțelege cererile mai bine decât wireVSS” (nou)
@@ -208,3 +215,29 @@ Asta e ideea 2 din review-ul de la 12:55.
 **Verdict: nu pot verifica încă.** Fișierul antrenat stă doar pe calculatorul sesiunii. Planul trece hotărârea proprietarului de la 17:40: toolLLM intră în „Compare models” la publicarea următoare. Atunci îl rulez pe testele ascunse.
 
 **De hotărât de proprietar,** când vin cifrele: o direcție nouă, wireVSS cu „sensul cuvintelor” dat de un model de limbaj (planul, punctul 5).
+
+---
+
+## 14. Formele cuvintelor reparate într-o a doua copie (nou, 27 decembrie)
+
+**Ce s-a întâmplat.** Unealta de desen are propria regulă pentru formele cuvintelor (`formOf`, în `scope.mjs`). Ea lua „rides” drept formă a lui „rid” („a scăpa de”), așa că o propoziție dintr-o poveste a șters patru noduri. Sesiunea a reparat regula din unealtă la 01:54.
+
+**Ce am verificat.** Biblioteca comună de cuvinte (copia lui `soplang-nlu/lib/words`) are deja funcția care face același lucru (`isFormOf`). Are și aceeași greșeală: „rides” și „riding” ies tot forme ale lui „rid”.
+
+**Verdict.** Reparația e bună, dar s-a făcut în copia a doua. Hotărârea proprietarului din 25 decembrie, 14:16, cere o singură bibliotecă de cuvinte. Locul reparației e biblioteca, iar unealta ar trebui să o folosească pe aceea.
+
+---
+
+## 15. Golirea cu excepție, refuzată (nou, 27 decembrie)
+
+**Ce s-a întâmplat.** La o cerere de felul „în afară de X, șterge tot”, unealta recunoaște acum că X trebuie păstrat, dar refuză și îi spune vizitatorului să o spună altfel. Nu se șterge nimic.
+
+**Verdict.** E o oprire de siguranță acceptabilă, pentru că e vorba de o ștergere. Dar unealta știe deja ce trebuie păstrat, deci fie datele învață ștergerea cu excepție, fie oprirea se trece în plan ca soluție provizorie. Acum nu e trecută acolo.
+
+---
+
+## 16. wireVSA lăsat deoparte peste noapte (nou, 27 decembrie)
+
+**Ce s-a întâmplat.** Proprietarul îi lăsase sesiunii alegerile nopții (26 decembrie, 23:34). Sesiunea nu a antrenat wireVSA pe toate datele. Tot ea scrie în plan că proba pe care s-a sprijinit era nedreaptă: codurile erau unite prin sumă.
+
+**Închis.** Proprietarul a hotărât la 07:10 că wireVSA se antrenează pe toate datele oricum.
