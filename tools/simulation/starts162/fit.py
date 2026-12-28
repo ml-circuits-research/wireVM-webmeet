@@ -186,6 +186,8 @@ def fit(dest, extra):
     params = {**info['simulation'], 'source': f.digest(parent), 'corpus': 'mass38-repair112', 'seed': seed, 'passes': passes,
               'lr': rate, 'decay': 'cosine', 'steps': done, 'profileBalance': balance, 'agreement': agreement,
               'starts162': dict(repeat=repeat, traces={sources[i]: coverage[sources[i]]['trace'] for i in new})}
+    # COURTESY=1: the rows teach the courtesy choices of the reply tool; the loader then enables them (load.mjs).
+    if os.environ.get('COURTESY'): params['courtesy'] = True
     f.pack_weights(dest, {k: v.cpu() for k, v in model.state_dict().items()},
         dict(mode='wireVSS', dataset=menu['dataset'], variant='twice', roles=info['roles'], context=info['context'],
              simulation=params, argumentContext='prefix'))

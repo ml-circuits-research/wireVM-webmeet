@@ -45,6 +45,9 @@ export function direction(s,op){
   return [{...target,serial:Math.max(s.scene.serial,target.serial),revision:s.scene.revision+1},focus]
 }
 
+// Said where the policy found nothing to do for a request, in turn: no reason is given, since it covers what no tool does.
+const cannot=['Sorry, I can’t do that one, so I left the drawing as it was.','That’s not something I can do, I’m afraid. The drawing is unchanged.',
+  'I can’t help with that here, sorry. Nothing on the drawing changed.','Sorry, that’s beyond what I can do. The drawing stays as it is.']
 export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same,scope,register,row},draft){
   let {scene,focus,pending,revision,matches,history,response,svg,story}=draft
   const item=k=>lookup(scene,k)
@@ -66,12 +69,14 @@ export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same,scope,regist
   }
   if(op==='help'||op==='examples'){
     const entries=op==='help'?c.book.help:c.book.example
-    answer(Object.entries(entries).map(([k,v])=>k+' — '+v.replaceAll('|',' → ')).join(' / '))
+    // Sentences, one a line, not a row of fields.
+    answer(op==='help'?'Here is what I can do.\n'+Object.entries(entries).map(([k,v])=>k+': '+v).join('\n'):
+      'Some things you could try:\n'+Object.entries(entries).map(([k,v])=>k+': “'+v.split('|').join('”, then “')+'”').join('\n'))
   }else if(op==='cancel'){
     // With a question open it is taken back. With none open the policy found nothing to do for a request.
     const open=pending
     pending=null
-    answer(c.saidAnswers&&!open?'I can’t do that, so I left the drawing unchanged.':'I left the drawing unchanged.','unchanged')
+    answer(c.saidAnswers&&!open?cannot[Math.floor(s.index/2)%cannot.length]:'I left the drawing unchanged.','unchanged')
   }else if(op==='export'){
     svg=render(c,scene)
     add('svg',ref('by',by),ref('revision',revision),str('digest',digest(svg)))
@@ -242,7 +247,7 @@ export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same,scope,regist
           // The verb as it is, also where another arrow carries it; a name of a node is not taken.
           const taken=scene.objects.some(o=>o.kind!=='edge'&&o.label.toLowerCase()===r.label.toLowerCase())
           ;[scene]=edit(c,scene,'arrow',{from,to,label:taken?fresh(scene,r.label):r.label})
-          lines.push(item(from).label+' —'+r.label+'→ '+item(to).label)
+          lines.push('an arrow “'+r.label+'” from “'+item(from).label+'” to “'+item(to).label+'”')
           if(!r.from.speaker)story={...story,last:from}
           focus=from
         }

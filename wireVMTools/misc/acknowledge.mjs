@@ -10,7 +10,7 @@ const all=(w,k)=>w.slots.filter(([key])=>key===k).map(([, ,v])=>v)
 const first=(w,k)=>all(w,k)[0]
 const refs=w=>w.slots.filter(([, t])=>t==='ref')
 // A number from the words of a message: the same message gives the same number.
-function hash(line){
+export function hash(line){
   let h=2166136261
   for(const ch of line)h=Math.imul(h^ch.codePointAt(0),16777619)>>>0
   return h
@@ -18,7 +18,7 @@ function hash(line){
 const gcd=(a,b)=>b?gcd(b,a%b):a
 // The n-th of a list, starting at a place the conversation fixes and stepping so that no entry comes twice before
 // all have come once.
-function place(length,seed,n){
+export function place(length,seed,n){
   const step=[131,137,139,149,151,157,163].find(p=>gcd(p,length)===1)??1
   return (seed+n*step)%length
 }

@@ -1,0 +1,20 @@
+{"id":"y001","kind":"courtesy","board":{"nodes":[],"edges":[]},"turns":[[{"text":"Hello hello.","do":[["reply","greeting"]]}]]}
+{"id":"y002","kind":"courtesy","board":{"nodes":[],"edges":[]},"turns":[[{"text":"Good morning! ","do":[["reply","greeting"]]},{"text":"Could you please add {A} and {B}?","do":[["node","A"],["node","B"]]}]]}
+{"id":"y003","kind":"courtesy","board":{"nodes":["A","B"],"edges":[]},"turns":[[{"text":"Connect {A} to {B}.","do":[["arrow","A","B"]]}],[{"text":"Thanks a lot!","do":[["reply","thanks"]]}]]}
+{"id":"y004","kind":"courtesy","board":{"nodes":["A"],"edges":[]},"turns":[[{"text":"Thanks, ","do":[["reply","thanks"]]},{"text":"now make {A} red.","do":[["colour","A","red"]]}]]}
+{"id":"y005","kind":"courtesy","board":{"nodes":["A","B"],"edges":[["A","B"]]},"turns":[[{"text":"This looks really good, well done!","do":[["reply","praise"]]}]]}
+{"id":"y006","kind":"courtesy","board":{"nodes":["A"],"edges":[]},"turns":[[{"text":"Add {B} next to it.","do":[["node","B"]]}],[{"text":"Sorry, my mistake. ","do":[["reply","apology"]]},{"text":"Undo that.","do":[["undo"]]}]]}
+{"id":"y007","kind":"courtesy","board":{"nodes":["A","B"],"edges":[]},"turns":[[{"text":"That's not what I asked for at all. ","do":[["reply","complaint"]]},{"text":"Make {B} a circle.","do":[["shape","B","circle"]]}]]}
+{"id":"y008","kind":"courtesy","board":{"nodes":["A"],"edges":[]},"turns":[[{"text":"Make {A} blue.","do":[["colour","A","blue"]]}],[{"text":"Bye, see you tomorrow!","do":[["reply","farewell"]]}]]}
+{"id":"y009","kind":"fact","board":{"nodes":[],"edges":[]},"turns":[[{"text":"My name is Alex.","do":[["fact","name","Alex"]]}],[{"text":"What is my name?","do":[["recall","name"]]}]]}
+{"id":"y010","kind":"fact","board":{"nodes":[],"edges":[]},"turns":[[{"text":"Hi, I'm Dana.","do":[["reply","greeting"],["fact","name","Dana"]]}],[{"text":"Add a box called {A}.","do":[["node","A"]]}]]}
+{"id":"y011","kind":"fact","board":{"nodes":[],"edges":[]},"turns":[[{"text":"I live in Lisbon.","do":[["fact","city","Lisbon"]]}],[{"text":"Where do I live?","do":[["recall","city"]]}]]}
+{"id":"y012","kind":"fact","board":{"nodes":[],"edges":[]},"turns":[[{"text":"I work as a nurse. ","do":[["fact","work","nurse"]]},{"text":"Put {A} and {B} on the board.","do":[["node","A"],["node","B"]]}],[{"text":"What do I do for a living?","do":[["recall","work"]]}]]}
+{"id":"y013","kind":"fact","board":{"nodes":[],"edges":[]},"turns":[[{"text":"My boss signs every invoice.","do":[["sketch","My boss"]]}],[{"text":"My name is Sam.","do":[["fact","name","Sam"]]}]]}
+{"id":"y014","kind":"fact","board":{"nodes":[],"edges":[]},"turns":[[{"text":"Do you know my name?","do":[["recall","name"]]}]]}
+{"id":"y015","kind":"tools","board":{"nodes":["A","B"],"edges":[["A","B"]]},"turns":[[{"text":"Export the drawing as an SVG, please.","do":[["export"]]}]]}
+{"id":"y016","kind":"tools","board":{"nodes":[],"edges":[]},"turns":[[{"text":"Show me some examples of what I can ask.","do":[["examples"]]}]]}
+{"id":"y017","kind":"tools","board":{"nodes":["A"],"edges":[]},"turns":[[{"text":"Add {B} and {C}.","do":[["node","B"],["node","C"]]}],[{"text":"Reset the drawing to how it was at the start.","do":[["reset"]]}]]}
+{"id":"y018","kind":"tools","board":{"nodes":["A","B"],"edges":[]},"turns":[[{"text":"Turn {A} into a diamond.","do":[["shape","A","diamond"]]}]]}
+{"id":"y019","kind":"tools","board":{"nodes":["A","B"],"edges":[]},"turns":[[{"text":"I like how {A} sits there.","do":[]}],[{"text":"Make {B} green, ","do":[["colour","B","green"]]},{"text":"great job by the way!","do":[["reply","praise"]]}]]}
+{"id":"y020","kind":"fact","board":{"nodes":[],"edges":[]},"turns":[[{"text":"I love gardening. ","do":[["fact","hobby","gardening"]]},{"text":"Thank you for the help yesterday.","do":[["reply","thanks"]]}],[{"text":"What's my hobby?","do":[["recall","hobby"]]}]]}

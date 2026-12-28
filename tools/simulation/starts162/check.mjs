@@ -6,6 +6,10 @@ const shapes=new Set('circle ellipse rectangle diamond hexagon star document dat
 const cardinals=[null,...'one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty'.split(' ')]
 const vague={2:['couple','pair'],3:['few','some'],4:['several'],5:['handful','bunch'],12:['dozen']}
 const letter=x=>typeof x==='string'&&x.length===1&&'ABCDEFGH'.includes(x)
+// Said to the assistant beside the drawing (build.mjs): a courtesy, a fact the visitor tells of themselves, a question about one.
+const courtesies=['greeting','thanks','praise','apology','complaint','farewell']
+const fields=['name','age','city','work','hobby','likes','feeling','goal']
+const told=new Set(['reply','fact','recall'])
 let bad=0,n=0;const kinds={},ids=new Set()
 for(const file of process.argv.slice(2))for(const [i,line] of readFileSync(file,'utf8').trim().split('\n').entries()){
   n++
@@ -23,9 +27,12 @@ for(const file of process.argv.slice(2))for(const [i,line] of readFileSync(file,
   const snap=()=>[[...on],[...links],[...groups]]
   const restore=step=>[on,links,groups].forEach((set,i)=>{set.clear();for(const x of step[i])set.add(x)})
   for(const e of f.board.edges)if(!e.every(x=>on.has(x)))fail('board edge without its node')
+  const begun=snap()
   for(const [t,turn] of f.turns.entries()){
     if(!turn.length||!turn.some(s=>s.text.trim()))fail('empty turn')
     const steps=turn.flatMap(s=>s.do.map(o=>o[0])),kept=snap()
+    // A step that stands alone in its message may have a courtesy beside it.
+    const alone=turn.flatMap(x=>x.do).filter(o=>!told.has(o[0])).length===1
     for(const s of turn)for(const raw of s.do){
       const [op,a,b,c]=raw
       const at='turn '+(t+1)+' '+[op,a,b].join(' ')+': '
@@ -62,17 +69,23 @@ for(const file of process.argv.slice(2))for(const [i,line] of readFileSync(file,
       else if(op==='size'){need(a);if(![b,c].every(n=>Number.isInteger(n)&&n>0&&said.includes(String(n))))fail(at+'a width and a height that are written in the message')}
       else if(op==='group'){const all=raw.slice(1);if(all.length<3)fail(at+'two nodes at least and a name');all.slice(0,-1).forEach(need);const name=all.at(-1);if(on.has(name))fail(at+'name taken');names(name);groups.add(name)}
       else if(op==='ungroup'){if(!groups.has(a))fail(at+'no such group');names(a);groups.delete(a)}
-      else if(op==='undo'||op==='redo'){if(turn.flatMap(x=>x.do).length!==1)fail(at+'a step of the history stands alone in its message')
+      else if(op==='undo'||op==='redo'){if(!alone)fail(at+'a step of the history stands alone in its message')
         const stack=op==='undo'?past:future,step=stack.pop();if(!step)fail(at+'no change to go to');else{(op==='undo'?future:past).push(snap());restore(step)}}
-      else if(op==='clear'){if(!on.size||turn.flatMap(x=>x.do).length!==1)fail(at+'something to clear, and nothing else asked');on.clear();links.clear();groups.clear()}
+      else if(op==='clear'){if(!on.size||!alone)fail(at+'something to clear, and nothing else asked');on.clear();links.clear();groups.clear()}
       else if(op==='help'){}
+      else if(op==='reply'){if(!courtesies.includes(a))fail(at+'greeting, thanks, praise, apology, complaint or farewell');if(steps.filter(k=>k==='reply').length>1)fail(at+'one courtesy a message')}
+      else if(op==='fact'){if(!fields.includes(a))fail(at+'a field of '+fields.join(' '));if(typeof b!=='string'||!b||letter(b)||!said.includes(b))fail(at+'the value must be written in the message as it is, without braces')}
+      else if(op==='recall'){if(!fields.includes(a))fail(at+'a field of '+fields.join(' '))}
+      else if(op==='export'){if(turn.flatMap(x=>x.do).at(-1)!==raw)fail(at+'an export comes last in its message')}
+      else if(op==='examples'){}
+      else if(op==='reset'){if(!alone||JSON.stringify(snap())===JSON.stringify(begun))fail(at+'a change since the start of the conversation, and nothing else asked');restore(begun)}
       else if(op==='howmany'){if(!['node','edge','group'].includes(a))fail(at+'node, edge or group')}
       else if(op==='explain'){if(!t)fail(at+'nothing was changed before the first message')}
       else if(op==='at'){need(a);if(![b,c].every(n=>Number.isInteger(n)&&n>=0&&said.includes(String(n))))fail(at+'two whole numbers that are written in the message')}
       else if(op==='bend'){need(a);need(b);const n=raw[4];if(!links.has(a+','+b))fail(at+'no arrow from '+a+' to '+b);if(!['left','right','up','down'].includes(c)||!Number.isInteger(n)||n<1||!said.includes(String(n)))fail(at+'a direction and a whole number of pixels that is written in the message')}
       else if(op==='bar'){names(a);if(on.has(a))fail(at+'a bar is not a node: another letter');if(!Number.isInteger(b)||b<0||!said.includes(String(b)))fail(at+'a whole number that is written in the message');bars.add(a)}
-      else if(op==='clearchart'){if(!bars.size||turn.flatMap(x=>x.do).length!==1)fail(at+'a chart to clear, and nothing else asked');bars.clear()}
-      else if(op==='cannot'){if(turn.flatMap(x=>x.do).length!==1)fail(at+'it stands alone in its message')}
+      else if(op==='clearchart'){if(!bars.size||!alone)fail(at+'a chart to clear, and nothing else asked');bars.clear()}
+      else if(op==='cannot'){if(!alone)fail(at+'it stands alone in its message')}
       else if(op==='series'){
         if(typeof a!=='string'||!a||!Number.isInteger(b)||!Number.isInteger(c)||c<=b||c-b>39)fail(at+'a stem and two whole numbers, the second larger, at most 40 nodes')
         else{if(!said.includes(a+b)||!said.includes(a+c))fail(at+'both ends must be written in the message');for(let k=b;k<=c;k++){if(on.has(a+k))fail(at+a+k+' already there');on.add(a+k)}}
@@ -87,7 +100,7 @@ for(const file of process.argv.slice(2))for(const [i,line] of readFileSync(file,
       else if(op==='label'){need(a);need(b);if(!links.has(a+','+b))fail(at+'no arrow from '+a+' to '+b+' yet');if(typeof c!=='string'||!c||!said.includes(c.length===1&&'ABCDEFGH'.includes(c)?'{'+c+'}':c))fail(at+'the label must be written in the message')}
       else fail(at+'unknown operation')
     }
-    if(steps.some(k=>!['undo','redo','list','describe','help','explain','howmany','cannot','missing','select','discussion','answer'].includes(k))){past.push(kept);future.length=0}
+    if(steps.some(k=>!['undo','redo','list','describe','help','explain','howmany','cannot','missing','select','discussion','answer','reply','fact','recall','export','examples'].includes(k))){past.push(kept);future.length=0}
   }
 }
 console.log({conversations:n,problems:bad,kinds})

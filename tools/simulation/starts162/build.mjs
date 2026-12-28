@@ -7,7 +7,8 @@ import {isDeepStrictEqual} from 'node:util'
 import assert from 'node:assert/strict'
 import {readFileSync,writeFileSync,appendFileSync,rmSync,existsSync} from 'node:fs'
 import {openModel} from '../../../models/common/release.mjs'
-import {withAcknowledgement} from '../../../wireVMTools/misc/acknowledgement.mjs'
+import {withCourtesy} from '../../../wireVMTools/misc/acknowledgement.mjs'
+import {profile} from '../../../wireVMTools/profiling/index.mjs'
 import {policy} from '../arms.mjs'
 import {aligned,readReply,close} from '../contrasts74/reader.mjs'
 import {sentences} from '../../../models/common/training/translate.mjs'
@@ -52,7 +53,11 @@ const judged=process.env.SKETCH_OVERLAY?load(process.env.SKETCH_OVERLAY):[]
 // the profile that its words support and a score for each (see the batch README). They become ["answer",labels]
 // on the segment.
 const answered=process.env.TELLER_OVERLAY?load(process.env.TELLER_OVERLAY):[]
-const {runtime}=await openModel('wireVSS',{weights:false,tools:withAcknowledgement,observer:'typed'})
+// COURTESY_OVERLAY: segments of earlier conversations written as asking for nothing that are only a courtesy, with
+// the courtesy (see the batch README, courtesy.py). They become ["reply",KIND].
+const polite=process.env.COURTESY_OVERLAY?load(process.env.COURTESY_OVERLAY):[]
+// The acknowledgement is worded as with the acknowledgement alone; the courtesies are enabled for ["reply",KIND].
+const {runtime}=await openModel('wireVSS',{weights:false,tools:withCourtesy,observer:'typed'})
 // Rows are built for one version of execution: what is taught is what the tools and the encoder of that version do.
 const run=execution(Number(process.env.WEBMEET_EXECUTION??20)),project=run.project
 Object.assign(runtime.host,{sourceOrder:true,nominalSpans:true},run.host)
@@ -77,6 +82,14 @@ if(run.extensions&&answered.length){
     const piece=byId.get(id)?.turns?.[turn]?.[segment]
     if(!piece)throw Error('The teller overlay names a segment that is not there: '+id)
     piece.do=[['answer',labels],...piece.do]
+  }
+}
+if(polite.length){
+  const byId=new Map(frames.map(f=>[f.id,f]))
+  for(const {id,turn,segment,reply} of polite){
+    const piece=byId.get(id)?.turns?.[turn]?.[segment]
+    if(!piece||piece.do.length)throw Error('The courtesy overlay names a segment that is not there or asks for something: '+id)
+    piece.do=[['reply',reply]]
   }
 }
 const counts={}
@@ -197,6 +210,13 @@ async function example(frame,labels,key,others=[]){
 
 // Conversations: several messages, drawing and editing together.
 const remark={type:'tool.dialog-reply',args:{choice:'speech.ack',source:'user'}}
+// ["reply",KIND]: a courtesy, answered by the choice of the catalogue whose replies answer it (wireVMTools/misc/courtesy.mjs).
+// The catalogue is frozen in the menu of the release, so its choices are what a policy can point at.
+const courtesies={greeting:'speech.greet',thanks:'speech.thanks',praise:'speech.enjoy',apology:'speech.patience',complaint:'speech.repair',farewell:'speech.bye'}
+// ["fact",FIELD,VALUE] and ["recall",FIELD]: the fields of the profiling tools that a visitor tells of themselves.
+const facts=['name','age','city','work','hobby','likes','feeling','goal']
+// Said to the assistant beside the drawing: a courtesy, a fact about the visitor, a question about one.
+const toAssistant=new Set(['reply','fact','recall'])
 const pointing=['it','that','that one','this','this one','both','them','that box','the last one']
 // The expressions by which a piece can mean a node without its name: the words of the register, of the lookup
 // (what points at the node in focus, order, rank, side, kind, colour, shape, size) and of the reference book.
@@ -213,6 +233,8 @@ const alone=new Set([...'what whatever who whoever where wherever'.split(' '),..
   ...Object.keys(active.host.book.shape).flatMap(k=>[k+'s',k+'es'])])
 async function act(state,input,ops,row,mode){
   const {syntax,sourceOrder}=input
+  const told=ops.filter(o=>toAssistant.has(o[0]))
+  ops=ops.filter(o=>!toAssistant.has(o[0]))
   const tx=request(active,state,sentences(syntax,sourceOrder))
   const values=tx.inputWires.filter(w=>w.type==='vm.value'),said=w=>low(get(w,'text')??'')
   const value=label=>(values.find(w=>get(w,'text')===label)??values.find(w=>said(w)===low(label)))?.id
@@ -337,6 +359,18 @@ async function act(state,input,ops,row,mode){
     for(let at=enc.handles.length-2;at>=0;at--)if(allowedPointer(cfg,op,slot,enc.types,at))return enc.handles[at]
     need(false,'no result to point at')
   }
+  // Their calls come before those of the drawing: the reply says them, then the result of the drawing, which a reply
+  // after it would push out (committed-replies.mjs). A courtesy first, then a fact told, then a question about one: the
+  // lookup of the profile and the report of what it found.
+  const first=[...told].sort((x,y)=>(y[0]==='reply')-(x[0]==='reply')).map(([op,a,b])=>{
+    if(op==='reply'){need(courtesies[a],'unknown courtesy');return {type:'tool.dialog-reply',args:{choice:courtesies[a],source:'user'}}}
+    need(facts.includes(a),'unknown field')
+    if(op==='recall')return [{type:'tool.frame-lookup',args:{subject:'party.user',field:'field.'+a}},enc=>({type:'tool.dialog-report',args:{finding:last(enc,'tool.dialog-report','finding')}})]
+    const said=value(b)??part(b)
+    need(said,'fact not reachable')
+    return {type:'tool.frame-set',args:{subject:'party.user',field:'field.'+a,act:'act.write',value:said}}
+  }).flat()
+  const kept=told.filter(o=>o[0]==='fact').map(([,a,b])=>[a,b]),queried=told.filter(o=>o[0]==='recall').map(o=>o[1])
   // A told segment: one that is sketched, or one marked ["answer",labels] because the teller speaks of himself.
   // It is drawn and scored in the same message: each label is a dimension of the profile with a score, a call of
   // profile-infer before the sketch. With a question of the interview open the told segment also closes it and
@@ -707,6 +741,18 @@ async function act(state,input,ops,row,mode){
     }else if(op==='clearchart'){
       need(state.scene.bars.length&&ops.length===1,'a chart to clear, and nothing else asked');bars.clear()
       calls.push(enc=>({type:'tool.draw-clear-chart',args:{revision:last(enc,'tool.draw-clear-chart','revision')}}))
+    }else if(op==='reset'){
+      // The drawing goes back to what it was at the start of the conversation. Alone in its message.
+      need(ops.length===1&&!isDeepStrictEqual(state.scene.objects,state.initial.objects),'a change since the start, and nothing else asked')
+      want.clear();for(const o of state.initial.objects)want.set(o.id,{...o})
+      calls.push(enc=>({type:'tool.draw-reset',args:{revision:last(enc,'tool.draw-reset','revision')}}))
+    }else if(op==='export'){
+      // The drawing is given as an SVG file; nothing changes. The editor checks the picture after it, so it comes last.
+      need(at===ops.length-1,'an export comes last')
+      calls.push(enc=>({type:'tool.draw-export',args:{revision:last(enc,'tool.draw-export','revision')}}))
+    }else if(op==='examples'){
+      // Examples of what can be asked are read out; nothing changes.
+      calls.push({type:'tool.draw-examples',args:{source:'user'}})
     }else if(op==='help'){
       // What the assistant can do: its own list is read out.
       calls.push({type:'tool.draw-help',args:{source:'user'}})
@@ -788,7 +834,7 @@ async function act(state,input,ops,row,mode){
   // Nothing is asked: a remark is answered with an acknowledgement and the drawing stays as it is. The one node a
   // remark names becomes the node talked about in the virtual machine, without a call of the policy, so a later
   // "it" finds it. Teaching a lookup here was tried and dropped: status.md, fit 1 of 24 December.
-  if(!ops.length&&!answer)calls.push(remark)
+  if(!ops.length&&!answer&&!told.length)calls.push(remark)
   if(answer||ops.some(o=>o[0]==='sketch')){
     const scores=(answer?.[1]??[]).map(([axis,score])=>({type:'tool.profile-infer',args:{axis:'axis.'+axis,score:'score.'+score}}))
     const open=state.interviewView?.questions.findLast(q=>q.status===null)
@@ -797,8 +843,9 @@ async function act(state,input,ops,row,mode){
       calls.push({type:'tool.profile-ask',args:{action:'action.continue'}})
     }else if(scores.length)calls.unshift(...scores)
     // Told, with nothing to draw or to score and no question to close: an acknowledgement.
-    else if(!ops.length)calls.push(remark)
+    else if(!ops.length&&!told.length)calls.push(remark)
   }
+  calls.unshift(...first)
   // A lookup through the register is taught only when the message works on every node it gives.
   const used=new Set([...calls.filter(c=>typeof c!=='function'&&c.type!=='tool.draw-find').flatMap(c=>Object.values(c.args)),...rowUsed])
   need(found.every(set=>set===null||set==='all'||set.made||set.length<2||set.every(k=>used.has(k))),'lookup found something else')
@@ -830,7 +877,15 @@ async function act(state,input,ops,row,mode){
   const sure=(ok,why)=>{if(!ok)harm(row.say,calls,r,why)}
   const sizes=['tiny','small','medium','large','larger','huge'],old=new Map(before.map(o=>[o.id,o]))
   const objects=r.session.scene.objects
-  if(!ops.some(o=>o[0]==='undo'||o[0]==='redo'||o[0]==='clear'))sure(isDeepStrictEqual(r.session.scene.bars.map(([k,v])=>[low(k),String(v)]).sort(),[...bars].sort()),'editor: other chart')
+  // What the visitor told is kept in the profile, and a question about it is answered with what the profile holds,
+  // or with not knowing.
+  const held=profile(r.session)
+  for(const [field,v] of kept)need(held.some(x=>x.field===field&&low(x.value)===low(v)),'editor: the fact was not kept')
+  for(const field of queried){
+    const v=held.findLast(x=>x.field===field)?.value
+    need(v===undefined||low(r.response??'').includes(low(v)),'editor: the answer is not what was told')
+  }
+  if(!ops.some(o=>o[0]==='undo'||o[0]==='redo'||o[0]==='clear'||o[0]==='reset'))sure(isDeepStrictEqual(r.session.scene.bars.map(([k,v])=>[low(k),String(v)]).sort(),[...bars].sort()),'editor: other chart')
   // A tool that decides what it draws: the declared objects are checked, and what it added is its own. A sketch
   // must draw something, unless drawing from the discussion is off: then it must draw nothing.
   const silent=byTool==='sketch'&&state.story?.off
@@ -857,7 +912,11 @@ async function act(state,input,ops,row,mode){
   // story: what the virtual machine keeps of the discussion beside the drawing: the switch, the speaker's node.
   return {state:after,row:{...row,syntax,sourceOrder,scene:state.scene,focus:state.focus,mentions:state.mentions??[],...(state.namedGroups?{namedGroups:state.namedGroups}:{}),...(state.story?{story:state.story}:{}),
     // A step of the history needs the drawing it goes to: the encoder starts from the row alone.
-    ...(ops.some(o=>o[0]==='undo'||o[0]==='redo')?{back:state.back.slice(-1),forward:state.forward.slice(-1)}:{}),expectedStart,expectedInput,calls,
+    ...(ops.some(o=>o[0]==='undo'||o[0]==='redo')?{back:state.back.slice(-1),forward:state.forward.slice(-1)}:{}),
+    // A reset needs the drawing of the start of the conversation.
+    ...(ops.some(o=>o[0]==='reset')?{initial:state.initial}:{}),
+    // The memory of the session, where the conversation carries over what the visitor told of themselves.
+    ...(state.world?{memory:{world:state.world,names:state.names,...(state.associations?{associations:state.associations}:{}),index:state.index}}:{}),expectedStart,expectedInput,calls,
     reply:done.presentation.text,replySyntax:done.replySyntax,after:after.scene,afterDigest:digest(after.scene),
     afterFocus:after.focus,targets}}
 }
@@ -892,6 +951,12 @@ async function conversation(frame,labels,key,others){
   for(const [a,b] of frame.board.edges??[])[scene]=add(scene,'edge','',{start:node(a),end:node(b)})
   const rows=[],id='starts162-'+frame.id+'-'+key,base={parent:'starts162-'+frame.id,writer:frame.writer??'opus',split:'train'}
   let state=start(scene),history=[]
+  // A reset goes back to the drawing of the start of the conversation: its message is run from a state that holds it.
+  const firstScene=scene
+  let resets=false
+  // What the visitor told of themselves stays in the memory of the session for the messages after it, as on the page:
+  // carried over in a conversation that tells or asks such a fact, and in no other.
+  const remembers=frame.turns.some(t=>t.some(x=>x.do.some(o=>o[0]==='fact'||o[0]==='recall')))
   // From version 8 every row starts from the state that the encoder rebuilds from it: the drawing, the focus, the
   // register of the conversation, and the interview as the earlier messages of this conversation left it. In one
   // name version of three the assistant has asked a question of the interview before the first message; in the
@@ -903,7 +968,7 @@ async function conversation(frame,labels,key,others){
   const openingAxis=policyConfig.bank[parseInt(digest(frame.id+'/'+key).slice(0,8),16)%policyConfig.bank.length].id
   const at=(s,t)=>{
     if(!run.extensions)return [s,{}]
-    let from={...start(s.scene),focus:s.focus??'',...(s.mentions?{mentions:s.mentions}:{}),...(s.namedGroups?{namedGroups:s.namedGroups}:{}),...(s.story?{story:s.story}:{}),back:s.back??[],forward:s.forward??[],last:s.last??''}
+    let from={...start(s.scene),...(resets?{initial:firstScene}:{}),...(remembers&&s.world?{world:s.world,names:s.names,...(s.associations?{associations:s.associations}:{}),index:s.index}:{}),focus:s.focus??'',...(s.mentions?{mentions:s.mentions}:{}),...(s.namedGroups?{namedGroups:s.namedGroups}:{}),...(s.story?{story:s.story}:{}),back:s.back??[],forward:s.forward??[],last:s.last??''}
     const context={}
     bank.splice(0,bank.length,...policyConfig.bank)
     if(interviewed){
@@ -937,6 +1002,7 @@ async function conversation(frame,labels,key,others){
     // The stem of a series is written in the message as it is, "N1 to N6": it is no letter that stands for a name.
     const op=o=>o[0]==='series'?o:o.map((x,i)=>i&&/^[A-H]$/.test(x)?labels[x]:x)
     const ops=turn.flatMap(s=>s.do.map(op))
+    resets=ops.some(o=>o[0]==='reset')
     if(!ops.length)tally('message without a task')
     // The page undoes a message as one step; here a message in parts left one step for each part.
     if(inParts&&ops.some(o=>o[0]==='undo'||o[0]==='redo')){tally('a step back over a message in parts');return rows}

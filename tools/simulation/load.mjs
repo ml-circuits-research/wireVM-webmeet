@@ -1,5 +1,5 @@
 import {execution as described,use,versionOf} from './execution.mjs'
-import {withAcknowledgement} from '../../wireVMTools/misc/acknowledgement.mjs'
+import {withAcknowledgement,withCourtesy} from '../../wireVMTools/misc/acknowledgement.mjs'
 // Experimental weights only, deliberately separate from the public 66-operation release.
 import {readFile} from 'node:fs/promises'
 import {openModel,manifest,asset} from '../../models/common/release.mjs'
@@ -21,7 +21,10 @@ export async function loadCandidate(mode,path,available,trace,{reusePrefix,profi
   const version=execution??versionOf(info.simulation),{extensions,setTargets}=described(version,info.simulation.shown)
   // wireVSA and textVSA have no archive of the first editor: their tools and their runtime are those of wireVSS.
   const later=mode==='wireVSA'||mode==='textVSA'
-  const {runtime}=await openModel(later?'wireVSS':mode,{weights:false,tools:(acknowledgement??info.simulation.acknowledgement)?withAcknowledgement:undefined,observer:observer(info.simulation.arm)})
+  // An archive taught the courtesy choices of the reply tool says so (fit.py with COURTESY=1); the others keep the
+  // acknowledgement alone.
+  const tools=info.simulation.courtesy?withCourtesy:(acknowledgement??info.simulation.acknowledgement)?withAcknowledgement:undefined
+  const {runtime}=await openModel(later?'wireVSS':mode,{weights:false,tools,observer:observer(info.simulation.arm)})
   if(info.simulation.inputCondition)runtime.inputCondition=info.simulation.inputCondition
   if(info.simulation.sourceOrder){
     if(!info.simulation.nominalSpans)throw Error('Missing nominal spans')

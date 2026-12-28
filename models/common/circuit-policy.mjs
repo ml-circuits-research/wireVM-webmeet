@@ -94,7 +94,7 @@ function withUntouched(runtime,state,reading,result){
   const left=untouchedNodes(state.scene,result.session.scene,calls,reading,result.receipts).filter(o=>!said.includes(o.label))
   if(!left.length)return result
   const names=left.map(o=>'“'+o.label+'”')
-  const note='I did nothing for '+(names.length>1?names.slice(0,-1).join(', ')+' and '+names.at(-1):names[0])+'.'
+  const note='I left '+(names.length>1?names.slice(0,-1).join(', ')+' and '+names.at(-1):names[0])+' as '+(names.length>1?'they were':'it was')+'.'
   return {...result,untouched:left.map(o=>o.id),response:lines([result.response,note]),
     ...(result.presentation?{presentation:{...result.presentation,text:lines([result.presentation.text,note])}}:{})}
 }

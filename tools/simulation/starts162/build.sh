@@ -11,6 +11,7 @@ export BATCH WEBMEET_EXECUTION=${WEBMEET_EXECUTION:-20} OMP_NUM_THREADS=1
 [ -n "${WEBMEET_SHOWN:-}" ] && export WEBMEET_SHOWN
 [ -f "$BATCH/overlay/sketch.jsonl" ] && export SKETCH_OVERLAY=$BATCH/overlay/sketch.jsonl
 [ -f "$BATCH/overlay/teller.jsonl" ] && export TELLER_OVERLAY=$BATCH/overlay/teller.jsonl
+[ -f "$BATCH/overlay/courtesy.jsonl" ] && export COURTESY_OVERLAY=$BATCH/overlay/courtesy.jsonl
 if [ "${FRAMES:-}" = absent ]; then
   python3 $D/absent.py "$OUT/absent.jsonl" "$BATCH"/authored/conv-*.jsonl | cut -c1-200
   F=$OUT/absent.jsonl
