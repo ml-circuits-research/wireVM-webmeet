@@ -71,7 +71,7 @@ export function chunksOf(rows,requests,{near=false}={}){
 //   ties      of a marker, the groups that it ties, up to the next marker with its word: "to" of "to Kiln and Glaze" ties
 //             both, and of "to Kiln rather than to Glaze" only the first
 export function groupsOf(rows){
-  const groups=chunksOf(rows,undefined,{near:true}),byId=new Map(groups.map(c=>[c.id,c]))
+  const groups=rows.chunks?rows.chunks.map(c=>({...c,parts:[...c.parts]})):chunksOf(rows,undefined,{near:true}),byId=new Map(groups.map(c=>[c.id,c]))
   for(const c of groups){
     const value=c.parts.map(i=>rows.sourceOrder[i].value).join(' ')
     Object.assign(c,{value,key:value.trim().normalize('NFKC').toLowerCase(),verb:byId.get(c.verb),under:[]})

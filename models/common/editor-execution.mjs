@@ -49,7 +49,10 @@ export const executions=Object.freeze({
       describedLookup:true,
       // Two words that stand side by side and that the reading divides, and a text to be written that is no nominal,
       // are offered whole as values (wireVMTools/common/adjacent.mjs, said-values.mjs).
-      adjacentValues:true,saidValues:true
+      adjacentValues:true,saidValues:true,
+      // Off by default: when true, textVSA takes requests, vm.value candidates and tool chunks from syntacticChunker
+      // instead of a syntax reading (wireVMTools/common/chunker-input.mjs).
+      syntacticChunker:false
     }),
     // Both are read before the menu is compiled: the tools appended to the menu (extension-menu.mjs) and the slots
     // that take a row (selection-menu.mjs).

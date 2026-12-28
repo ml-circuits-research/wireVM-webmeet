@@ -2,6 +2,7 @@
 // Only its committed state can reach a later partition. The UI adopts the
 // aggregate once, after its normal gesture and reset approval checks.
 import {syntaxCircuits} from './circuits.mjs'
+import {chunkProjector} from '../../wireVMTools/common/chunker-input.mjs'
 import {untouchedNodes} from '../../wireVMTools/diagram/untouched.mjs'
 
 const lines=items=>items.filter(Boolean).join('\n')
@@ -113,7 +114,7 @@ export function installCircuits(model,project=syntaxCircuits){
   model.circuitPolicy=true
   model.run=async(runtime,state,reading)=>withNoted(withUntouched(runtime,state,reading,await parted(runtime,state,reading)))
   async function parted(runtime,state,reading){
-    const {parts,original}=project(reading)
+    const {parts,original}=runtime.host?.syntacticChunker&&reading?.fromChunker?chunkProjector(reading):project(reading)
     if(parts.length<=1)return plain(await run(runtime,state,reading))
     const steps=[]
     // namedGroups: the nodes named together so far, those of the message before first (common/register.mjs).
