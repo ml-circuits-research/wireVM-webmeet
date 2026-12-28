@@ -7,6 +7,7 @@ strings and semantic intent still require code review.
 import ast
 from collections import Counter
 import csv
+csv.field_size_limit(10*1024*1024)
 from pathlib import Path
 import json
 import re

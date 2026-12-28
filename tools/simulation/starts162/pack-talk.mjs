@@ -32,6 +32,7 @@ const validTopics=new Set(config.labels.topic)
 const validTones=new Set(config.labels.tone)
 const validMoves=new Set(config.labels.move)
 const validFields=new Set(config.labels.field)
+const validKinds=new Set(config.labels.kind)
 const validAxes=new Set(config.axes.map(a=>a.id))
 const validScores=new Set([1,2,3,4,5])
 
@@ -47,7 +48,7 @@ function normalizeConversation(row){
     const sketch=m.sketch!==undefined?m.sketch:(segs.find(s=>s.sketch)?.sketch??null)
     const drawn=m.drawn??m.did??'nothing'
     return {say,facts,traits,sketch,drawn,act:m.act,topic:m.topic,tone:m.tone,move:m.move,field:m.field??null,
-      known:m.known,talk:m.talk,before:m.before}
+      kind:m.kind??null,about:m.about??null,known:m.known,talk:m.talk,before:m.before}
   }
   if(Array.isArray(row.messages))return {id:String(row.id??row.card),turns:row.messages.map(convertMsg)}
   if(Array.isArray(row.segments)||typeof row.text==='string')return {id:String(row.id),turns:[convertMsg(row)]}
@@ -101,7 +102,7 @@ try{
     const req=JSON.parse(line)
     if(req.seeds){output(codec.atoms(req.seeds));continue}
     const conv=normalizeConversation(req)
-    const dropped={emptyMessage:0,invalidDrawn:0,invalidLabel:0,missingAskField:0,sketchWhenDrawn:0,invalidTrait:0,missingText:0}
+    const dropped={emptyMessage:0,invalidDrawn:0,invalidLabel:0,missingAskField:0,sketchWhenDrawn:0,invalidTrait:0,missingText:0,unreachableAbout:0}
     const kept=[],memories=[]
     let session={world:emptyWorld(),index:0,talk:{sinceDraw:0}}
     for(const [ti,turn] of conv.turns.entries()){
@@ -117,6 +118,7 @@ try{
       if(!say)dropReason='emptyMessage'
       else if(!drawnValues.includes(drawn))dropReason='invalidDrawn'
       else if(!validActs.has(turn.act)||!validTopics.has(turn.topic)||!validTones.has(turn.tone)||!validMoves.has(turn.move))dropReason='invalidLabel'
+      else if(turn.kind!=null&&!validKinds.has(turn.kind))dropReason='invalidLabel'
       else if(turn.move==='ask'&&!validFields.has(turn.field))dropReason='missingAskField'
       else if(drawn!=='nothing'&&turn.sketch)dropReason='sketchWhenDrawn'
       if(dropReason){dropped[dropReason]++;session=advanceSession(session,turn);continue}
@@ -146,6 +148,14 @@ try{
 
       const sayArgs={act:'act.'+turn.act,topic:'topic.'+turn.topic,tone:'tone.'+turn.tone,move:'move.'+turn.move}
       if(turn.move==='ask')sayArgs.field='field.'+turn.field
+      if(turn.kind!=null){
+        sayArgs.kind='kind.'+turn.kind
+        if(turn.kind!=='none'){
+          const lit=findLiteralWire(encoded.wires,turn.about)
+          if(!lit){dropped.unreachableAbout++;session=advanceSession(session,turn);continue}
+          sayArgs.about=lit.id
+        }
+      }
       calls.push({type:'tool.dialog-say',args:sayArgs})
 
       const targets=[]

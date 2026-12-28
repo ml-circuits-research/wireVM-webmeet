@@ -114,6 +114,16 @@ for (const conv of convs) {
   const turns = conv.turns ?? []
   for (const [ti, turn] of turns.entries()) {
     const rowId = turns.length > 1 ? `${conv.id}-${ti}` : String(conv.id)
+    if (turn.known && typeof turn.known === 'object') {
+      const j = [...session.world.journal]
+      for (const [f, v] of Object.entries(turn.known)) {
+        if (v != null && String(v).trim() && !j.some(x => x.subject === 'user' && x.field === f && x.positive && x.value === String(v)))
+          j.push({subject: 'user', category: 'person', field: f, value: String(v), turn: 0, speaker: 'user', positive: true})
+      }
+      session = {...session, world: {...session.world, journal: j}}
+    }
+    if (turn.talk !== undefined) session = {...session, talk: {...session.talk, sinceDraw: Number(turn.talk) | 0}}
+    if (typeof turn.before === 'string' && turn.before.trim()) session = {...session, talk: {...session.talk, lastQuestion: turn.before.trim()}}
     const audit = wanted.get(rowId)
     if (audit) {
       const encoded = encodeTalkTurn(st.config, session, turn.say, turn.drawn ?? 'nothing', chunker)
@@ -131,7 +141,10 @@ for (const conv of convs) {
       out[rowId] = steps
     }
     const nextJ = [...session.world.journal]
-    for (const [f, v] of (turn.facts ?? [])) nextJ.push({subject: 'user', category: 'person', field: f, value: v, turn: session.index, speaker: 'user', positive: true})
+    for (const pair of (turn.facts ?? [])) {
+      const [f, v] = Array.isArray(pair) ? pair : [pair?.field, pair?.value]
+      if (f && v) nextJ.push({subject: 'user', category: 'person', field: f, value: String(v), turn: session.index, speaker: 'user', positive: true})
+    }
     session = {
       index: session.index + 2,
       world: {...session.world, journal: nextJ},

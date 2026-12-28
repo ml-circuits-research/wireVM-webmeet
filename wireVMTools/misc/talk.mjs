@@ -1,499 +1,311 @@
-// Composition of smallTalk replies from written pieces (worlds/misc/editor/talk.json of sop-llm-dataset).
-// The learned policy chooses act, topic, tone, move and (with move ask) field; this program puts together
-// [reaction] + [line, optional] + [move] under the rules of runs/v42/talk/contract.md:
-//   - at most two sentences and one question; one short clause when did !== nothing
-//   - a fact already known is not asked
-//   - a piece is not said twice in a conversation
-//   - a known fact is used at most once in four replies
-//   - after two questions in a row, prefer comment, recall or none
-//   - after three replies of talk in a row, prefer move offer among the pieces allowed
-//   - topics health, money, grief and harm use fixed warm lines with no advice
-// Deterministic for a seed. Reads no words of the visitor's message.
+// Composition of smallTalk replies from written pieces and judged {about} templates
+// (worlds/misc/editor/talk.json -> talk-book.mjs). Deterministic for a seed.
+// Never searches the visitor's text for words; conditions live in the data.
 import book from './talk-book.mjs'
 import {hash,place} from './acknowledge.mjs'
 
-const SOCIAL_ACTS=['greeting','farewell','thanks','praise','apology','complaint','listen','plain','about-assistant']
-const QUESTION_MOVES=['ask','more']
-const FALLBACK_ASK=['more','comment','none']
-const FALLBACK_RECALL=['comment','more','none']
-const FALLBACK_STREAK=['comment','recall','none']
 const KNOWN_DIDS=['nothing','changed','answered','refused']
-const POSITIVE_TONES=['cheerful','playful']
-const HEAVY_TONES=['low','worried','annoyed']
-const ABSTRACT_TOPICS=['other','mood','sleep','news','language','screen','music','drawing','assistant','family','children','love','friends','day','place']
+const QUESTION_MOVES=['ask','more','offer']
+const PRONOUN_MAP={my:'your',our:'your',myself:'yourself',ourselves:'yourselves',mine:'yours',ours:'yours'}
+const IAM_SOLO=new Set(["i'm",'im',"i've","we're"])
+const IAM_PAIR=new Set(['i am','i was','i have','we are','we were'])
+const LEAD_DET=new Set([
+  'The','A','An','My','Our','Your','His','Her','Its','Their','This','That','These','Those',
+  'Some','Any','Every','All','Both','Half','Most','Much','Many','Several','Few','No','Each',
+  'One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten'
+])
 
-const indexOfMap=list=>new Map(list.map((v,i)=>[v,i]))
-const ACT_IDX=indexOfMap(book.acts)
-const TONE_IDX=indexOfMap(book.tones)
-const TOPIC_IDX=indexOfMap(book.topics)
-const MOVE_IDX=indexOfMap(book.moves)
-const FIELD_IDX=indexOfMap(book.fields)
-const SENSITIVE=new Set(book.sensitive)
-const SOCIAL=new Set(SOCIAL_ACTS)
+const idxMap=list=>new Map((list??[]).map((v,i)=>[v,i]))
+const ACT_IDX=idxMap(book.acts),TONE_IDX=idxMap(book.tones),TOPIC_IDX=idxMap(book.topics)
+const MOVE_IDX=idxMap(book.moves),FIELD_IDX=idxMap(book.fields),KIND_IDX=idxMap(book.kinds)
+const SENSITIVE=new Set(book.sensitive),SOCIAL=new Set(book.socialActs),ABSTRACT=new Set(book.abstractTopics)
+const POS_TONES=book.toneGroups.positive,HEAVY_TONES=book.toneGroups.heavy,FALLBACK=book.fallbacks
+const NEUTRAL_IDX=TONE_IDX.get('neutral')
 
-function stripPrefix(value){
-  if(typeof value!=='string'||!value)return null
-  const dot=value.indexOf('.')
-  return dot>=0?value.slice(dot+1):value
-}
+const stripPrefix=v=>typeof v==='string'&&v?(v.includes('.')?v.slice(v.indexOf('.')+1):v):null
+const resolveSeed=raw=>typeof raw==='number'&&Number.isFinite(raw)?Math.abs(Math.trunc(raw))%1000003:typeof raw==='string'&&raw.length?hash(raw)%1000003:0
+const capFirst=s=>s?s[0].toUpperCase()+s.slice(1):s
+const needsMet=(needs,facts)=>needs.every(i=>Boolean(facts[book.fields[i]]))
 
 function cleanFacts(state){
-  const out={}
-  const known=state?.known&&typeof state.known==='object'?state.known:{}
-  for(const field of book.fields){
-    const raw=known[field]??state?.[field]
-    out[field]=typeof raw==='string'&&raw.trim()?raw.trim():null
+  const out={},known=state?.known&&typeof state.known==='object'?state.known:{}
+  for(const f of book.fields){
+    const raw=known[f]??state?.[f]
+    out[f]=typeof raw==='string'&&raw.trim()?raw.trim():null
   }
   return out
 }
 
-function resolveSeed(raw){
-  if(typeof raw==='number'&&Number.isFinite(raw))return Math.abs(Math.trunc(raw))%1000003
-  if(typeof raw==='string'&&raw.length)return hash(raw)%1000003
-  return 0
-}
-
-function needsMet(needs,facts){
-  for(const idx of needs){
-    if(!facts[book.fields[idx]])return false
+export function formatAbout(raw,atStart=false){
+  if(typeof raw!=='string')return null
+  const words=raw.replaceAll('’',"'").replaceAll('‘',"'").trim().split(' ').filter(Boolean)
+  if(!words.length)return null
+  const low=words.map(w=>w.toLowerCase())
+  if(low[0]==='i'&&words.length>1)return null
+  for(let i=0;i<low.length;i++){
+    if(IAM_SOLO.has(low[i]))return null
+    if(i+1<low.length&&IAM_PAIR.has(low[i]+' '+low[i+1]))return null
   }
-  return true
+  const mapped=words.map((w,i)=>{
+    const r=PRONOUN_MAP[low[i]]
+    return r?(w[0]===w[0].toUpperCase()?capFirst(r):r):w
+  })
+  let s=mapped.join(' ')
+  if(atStart)return capFirst(s)
+  return LEAD_DET.has(mapped[0])?mapped[0].toLowerCase()+s.slice(mapped[0].length):s
 }
 
-function fillHoles(wording,needs,facts){
-  if(!needs.length)return wording
+const isSentenceStart=(wording,at)=>{const b=wording.slice(0,at).trimEnd();return !b||'.!?'.includes(b[b.length-1])}
+
+function fillHoles(wording,needs,facts,about){
   let out=wording
+  if(about&&out.includes('{about}')){
+    const formatted=formatAbout(about,isSentenceStart(out,out.indexOf('{about}')))
+    if(formatted)out=out.replace('{about}',formatted)
+  }
   for(const idx of needs){
-    const field=book.fields[idx]
-    const value=facts[field]
-    if(!value)continue
-    const hole='{'+field+'}'
-    const at=out.indexOf(hole)
-    const filled=at===0?value.charAt(0).toUpperCase()+value.slice(1):value
-    out=out.replaceAll(hole,filled)
+    const field=book.fields[idx],val=facts[field]
+    if(!val)continue
+    const hole='{'+field+'}',at=out.indexOf(hole)
+    out=out.replaceAll(hole,isSentenceStart(out,at)||field==='name'?capFirst(val):val)
   }
   return out
 }
 
-function hasAnyRecall(facts,saidSet,allowReuse){
-  const m=book.movePieces
-  const recallIdx=MOVE_IDX.get('recall')
-  for(let i=0;i<m.id.length;i++){
-    if(m.move[i]!==recallIdx)continue
-    if(!allowReuse&&saidSet.has(m.id[i]))continue
-    if(m.needs[i].length&&needsMet(m.needs[i],facts))return true
-  }
-  return false
-}
-
-function hasUnusedOffer(saidSet){
-  const m=book.movePieces
-  const offerIdx=MOVE_IDX.get('offer')
-  for(let i=0;i<m.id.length;i++){
-    if(m.move[i]===offerIdx&&!saidSet.has(m.id[i]))return true
-  }
-  return false
-}
-
-function filterIndices(table,predicate){
-  const out=[]
-  for(let i=0;i<table.id.length;i++){
-    if(predicate(i))out.push(i)
-  }
-  return out
+function toneCompat(pieceTones,toneIdx,mode){
+  if(mode==='any'||pieceTones===null)return true
+  if(mode==='exact')return pieceTones.includes(toneIdx)
+  if(mode==='neutral')return pieceTones.includes(NEUTRAL_IDX)
+  const name=book.tones[toneIdx]
+  const group=POS_TONES.includes(name)?POS_TONES:HEAVY_TONES.includes(name)?HEAVY_TONES:['neutral']
+  return pieceTones.some(t=>group.includes(book.tones[t]))
 }
 
 function pickFrom(table,indices,seed,step){
   if(!indices.length)return null
   const i=indices[place(indices.length,seed,step)]
-  return {
-    id:table.id[i],
-    wording:table.wording[i],
-    needs:table.needs[i],
-    sentences:table.sentences[i],
-    questions:table.questions[i],
-    beside:table.beside[i]===1
-  }
+  return {id:table.id[i],wording:table.wording[i],needs:table.needs[i],sentences:table.sentences[i],questions:table.questions[i]}
 }
 
-function toneCompat(pieceTones,toneIdx,mode){
-  if(mode==='exact')return pieceTones===null||pieceTones.includes(toneIdx)
-  if(mode==='neutral'){
-    const neutralIdx=TONE_IDX.get('neutral')
-    return pieceTones===null||pieceTones.includes(neutralIdx)
+function pickTiered(table,tiers,seed,turn,receipt,part){
+  if(!table?.id?.length)return null
+  for(const [pred,salt,rule,reason] of tiers){
+    const pool=[]
+    for(let i=0;i<table.id.length;i++)if(pred(i))pool.push(i)
+    const chosen=pickFrom(table,pool,seed+salt,turn)
+    if(chosen){if(rule)receipt.push({rule,part,...(reason?{reason}:{})});return chosen}
   }
-  if(mode==='same-polarity'){
-    const toneName=book.tones[toneIdx]
-    const group=POSITIVE_TONES.includes(toneName)?POSITIVE_TONES:HEAVY_TONES.includes(toneName)?HEAVY_TONES:['neutral']
-    return pieceTones===null||pieceTones.some(t=>group.includes(book.tones[t]))
-  }
-  return true
+  return null
+}
+
+function pickTemplate({actIdx,moveIdx,kindIdx,toneIdx,topicIdx,fieldIdx,isAsk,isRecall,maxSent,maxQ,facts,factAllowed,saidSet,seed,turn,receipt}){
+  const t=book.templates
+  if(!t?.id?.length)return null
+  const base=i=>t.act[i]===actIdx&&t.move[i]===moveIdx&&t.kind[i]===kindIdx&&(!isAsk||t.field[i]===fieldIdx)&&
+    t.sentences[i]<=maxSent&&t.questions[i]<=maxQ&&!saidSet.has(t.id[i])&&
+    (isRecall?(factAllowed&&t.needs[i].length>0&&needsMet(t.needs[i],facts)):(t.needs[i].length===0||(factAllowed&&needsMet(t.needs[i],facts))))
+  return pickTiered(t,[
+    [i=>base(i)&&toneCompat(t.tone[i],toneIdx,'exact')&&t.topic[i]!==null&&t.topic[i].includes(topicIdx),137,null],
+    [i=>base(i)&&toneCompat(t.tone[i],toneIdx,'exact'),139,null],
+    [i=>base(i)&&toneCompat(t.tone[i],toneIdx,'same-polarity'),149,'relax-tone','same-polarity'],
+    [i=>base(i)&&toneCompat(t.tone[i],toneIdx,'neutral'),151,'relax-tone','neutral'],
+    [i=>base(i),157,'relax-tone','any-tone']
+  ],seed,turn,receipt,'template')
 }
 
 function pickReaction({actIdx,toneIdx,beside,maxSent,maxQ,facts,factAllowed,saidSet,seed,turn,receipt}){
-  const r=book.reactions
-  const factOk=i=>r.needs[i].length===0||(factAllowed&&needsMet(r.needs[i],facts))
-  const budgetOk=i=>r.sentences[i]<=maxSent&&r.questions[i]<=maxQ
-  const tryPick=(aIdx,toneMode,wantBeside,allowReuse,salt)=>{
-    const pool=filterIndices(r,i=>
-      (r.act[i]===null||r.act[i].includes(aIdx))&&
-      toneCompat(r.tone[i],toneIdx,toneMode)&&
-      (!wantBeside||r.beside[i]===1)&&
-      budgetOk(i)&&
-      factOk(i)&&
-      (allowReuse||!saidSet.has(r.id[i]))
-    )
-    return pickFrom(r,pool,seed+salt,turn)
-  }
-  let chosen=tryPick(actIdx,'exact',beside,false,11)
-  if(chosen)return chosen
-  chosen=tryPick(actIdx,'same-polarity',beside,false,17)
-  if(chosen){receipt.push({rule:'relax-tone',part:'reaction',reason:'same-polarity'});return chosen}
-  chosen=tryPick(actIdx,'neutral',beside,false,23)
-  if(chosen){receipt.push({rule:'relax-tone',part:'reaction',reason:'neutral'});return chosen}
-  chosen=tryPick(actIdx,'any',beside,false,29)
-  if(chosen){receipt.push({rule:'relax-tone',part:'reaction',reason:'any-tone'});return chosen}
-  if(beside){
-    chosen=tryPick(actIdx,'exact',false,false,31)??tryPick(actIdx,'any',false,false,37)
-    if(chosen){receipt.push({rule:'nearest-reaction',part:'reaction',reason:'no-unused-beside'});return chosen}
-  }
-  chosen=tryPick(actIdx,'exact',beside,true,41)??tryPick(actIdx,'any',beside,true,43)??tryPick(actIdx,'any',false,true,47)
-  if(chosen){receipt.push({rule:'pool-exhausted',part:'reaction',reason:'reused'});return chosen}
-  const plainIdx=ACT_IDX.get('plain')
-  chosen=tryPick(plainIdx,'any',beside,false,53)??tryPick(plainIdx,'any',false,true,59)
-  receipt.push({rule:'fallback-plain',part:'reaction',reason:'no-matching-reaction'})
-  return chosen
+  const r=book.reactions,plainIdx=ACT_IDX.get('plain')
+  const ok=(i,a,tm,wb,reuse)=>(r.act[i]===null||r.act[i].includes(a))&&toneCompat(r.tone[i],toneIdx,tm)&&
+    (!wb||r.beside[i]===1)&&r.sentences[i]<=maxSent&&r.questions[i]<=maxQ&&
+    (r.needs[i].length===0||(factAllowed&&needsMet(r.needs[i],facts)))&&(reuse||!saidSet.has(r.id[i]))
+  return pickTiered(r,[
+    [i=>ok(i,actIdx,'exact',beside,false),11,null],
+    [i=>ok(i,actIdx,'same-polarity',beside,false),17,'relax-tone','same-polarity'],
+    [i=>ok(i,actIdx,'neutral',beside,false),23,'relax-tone','neutral'],
+    [i=>ok(i,actIdx,'any',beside,false),29,'relax-tone','any-tone'],
+    ...(beside?[[i=>ok(i,actIdx,'exact',false,false),31,'nearest-reaction','no-unused-beside'],[i=>ok(i,actIdx,'any',false,false),37,'nearest-reaction','no-unused-beside']]:[]),
+    [i=>ok(i,actIdx,'exact',beside,true),41,'pool-exhausted','reused'],
+    [i=>ok(i,actIdx,'any',beside,true),43,'pool-exhausted','reused'],
+    [i=>ok(i,actIdx,'any',false,true),47,'pool-exhausted','reused'],
+    [i=>ok(i,plainIdx,'any',beside,false),53,'fallback-plain','no-matching-reaction'],
+    [i=>ok(i,plainIdx,'any',false,true),59,'fallback-plain','no-matching-reaction']
+  ],seed,turn,receipt,'reaction')
 }
 
 function pickLine({topicIdx,toneIdx,maxSent,maxQ,facts,factAllowed,saidSet,seed,turn,sensitive,receipt}){
   const l=book.lines
-  const factOk=i=>l.needs[i].length===0||(factAllowed&&needsMet(l.needs[i],facts))
-  const budgetOk=i=>l.sentences[i]<=maxSent&&l.questions[i]<=maxQ
-  const tryPick=(toneMode,allowReuse,salt)=>{
-    const pool=filterIndices(l,i=>
-      l.topic[i]!==null&&l.topic[i].includes(topicIdx)&&
-      toneCompat(l.tone[i],toneIdx,toneMode)&&
-      budgetOk(i)&&
-      factOk(i)&&
-      (allowReuse||!saidSet.has(l.id[i]))
-    )
-    return pickFrom(l,pool,seed+salt,turn)
-  }
-  let chosen=tryPick('exact',false,71)
-  if(chosen)return chosen
-  chosen=tryPick('same-polarity',false,73)
-  if(chosen){receipt.push({rule:'relax-tone',part:'line',reason:'same-polarity'});return chosen}
-  chosen=tryPick('neutral',false,79)
-  if(chosen){receipt.push({rule:'relax-tone',part:'line',reason:'neutral'});return chosen}
-  if(sensitive){
-    chosen=tryPick('exact',true,83)??tryPick('same-polarity',true,89)??tryPick('neutral',true,97)
-    if(chosen){receipt.push({rule:'pool-exhausted',part:'line',reason:'sensitive-reused'});return chosen}
-  }
-  return null
+  const ok=(i,tm,reuse)=>l.topic[i]!==null&&l.topic[i].includes(topicIdx)&&toneCompat(l.tone[i],toneIdx,tm)&&
+    l.sentences[i]<=maxSent&&l.questions[i]<=maxQ&&(l.needs[i].length===0||(factAllowed&&needsMet(l.needs[i],facts)))&&(reuse||!saidSet.has(l.id[i]))
+  return pickTiered(l,[
+    [i=>ok(i,'exact',false),71,null],
+    [i=>ok(i,'same-polarity',false),73,'relax-tone','same-polarity'],
+    [i=>ok(i,'neutral',false),79,'relax-tone','neutral'],
+    ...(sensitive?[[i=>ok(i,'exact',true),83,'pool-exhausted','sensitive-reused'],[i=>ok(i,'same-polarity',true),89,'pool-exhausted','sensitive-reused'],[i=>ok(i,'neutral',true),97,'pool-exhausted','sensitive-reused']]:[])
+  ],seed,turn,receipt,'line')
 }
 
 function pickMove({moveName,actIdx,toneIdx,topicIdx,fieldIdx,maxSent,maxQ,preferNoQ,facts,factAllowed,saidSet,seed,turn,receipt}){
-  const m=book.movePieces
-  const moveIdx=MOVE_IDX.get(moveName)
+  const m=book.movePieces,moveIdx=MOVE_IDX.get(moveName)
   if(moveIdx===undefined||moveName==='none')return null
-  const isAsk=moveName==='ask'
-  const isRecall=moveName==='recall'
-  const factOk=i=>isRecall
-    ?(factAllowed&&m.needs[i].length>0&&needsMet(m.needs[i],facts))
-    :(m.needs[i].length===0||(factAllowed&&needsMet(m.needs[i],facts)))
-  const baseOk=(i,allowReuse,qCap)=>
-    m.move[i]===moveIdx&&
-    (!isAsk||m.field[i]===fieldIdx)&&
-    m.sentences[i]<=maxSent&&
-    m.questions[i]<=qCap&&
-    factOk(i)&&
-    (allowReuse||!saidSet.has(m.id[i]))
-
-  const query=(topicMode,actMode,toneMode,allowReuse,qCap,salt)=>{
-    const pool=filterIndices(m,i=>{
-      if(!baseOk(i,allowReuse,qCap))return false
-      if(topicMode==='specific'&&!(m.topic[i]!==null&&m.topic[i].includes(topicIdx)))return false
-      if(topicMode==='match'&&!(m.topic[i]===null||m.topic[i].includes(topicIdx)))return false
-      if(topicMode==='generic'&&m.topic[i]!==null)return false
-      if(actMode==='match'&&!(m.act[i]===null||m.act[i].includes(actIdx)))return false
-      if(!toneCompat(m.tone[i],toneIdx,toneMode))return false
-      return true
-    })
-    return pickFrom(m,pool,seed+salt,turn)
+  const isAsk=moveName==='ask',isRecall=moveName==='recall'
+  const ok=(i,topM,actM,tm,reuse,qc)=>m.move[i]===moveIdx&&(!isAsk||m.field[i]===fieldIdx)&&
+    m.sentences[i]<=maxSent&&m.questions[i]<=qc&&(reuse||!saidSet.has(m.id[i]))&&
+    (isRecall?(factAllowed&&m.needs[i].length>0&&needsMet(m.needs[i],facts)):(m.needs[i].length===0||(factAllowed&&needsMet(m.needs[i],facts))))&&
+    (topM==='generic'?m.topic[i]===null:(m.topic[i]===null||m.topic[i].includes(topicIdx)))&&
+    (actM==='any'||m.act[i]===null||m.act[i].includes(actIdx))&&toneCompat(m.tone[i],toneIdx,tm)
+  const tiers=[]
+  for(const qc of (preferNoQ&&maxQ>0?[0,maxQ]:[maxQ])){
+    tiers.push([i=>ok(i,'match','match','exact',false,qc),103,null],
+      [i=>ok(i,'match','any','exact',false,qc),107,'relax-act',moveName],
+      [i=>ok(i,'generic','any','neutral',false,qc),109,'relax-tone',moveName],
+      [i=>ok(i,'match','any','any',false,qc),113,'relax-tone',moveName])
   }
-
-  const qCaps=preferNoQ&&maxQ>0?[0,maxQ]:[maxQ]
-  for(const qCap of qCaps){
-    let chosen=query('match','match','exact',false,qCap,103)
-    if(chosen)return chosen
-    chosen=query('match','any','exact',false,qCap,107)
-    if(chosen){receipt.push({rule:'relax-act',part:'move',move:moveName});return chosen}
-    chosen=query('generic','any','neutral',false,qCap,109)??query('match','any','any',false,qCap,113)
-    if(chosen){receipt.push({rule:'relax-tone',part:'move',move:moveName});return chosen}
-  }
-  const reused=query('match','match','exact',true,maxQ,127)??query('match','any','any',true,maxQ,131)
-  if(reused){receipt.push({rule:'pool-exhausted',part:'move',move:moveName});return reused}
-  return null
+  tiers.push([i=>ok(i,'match','match','exact',true,maxQ),127,'pool-exhausted',moveName],
+    [i=>ok(i,'match','any','any',true,maxQ),131,'pool-exhausted',moveName])
+  return pickTiered(m,tiers,seed,turn,receipt,'move')
 }
 
+const hasRecall=(facts,saidSet,allowReuse)=>{
+  const m=book.movePieces,ri=MOVE_IDX.get('recall')
+  return m.id.some((id,i)=>m.move[i]===ri&&(allowReuse||!saidSet.has(id))&&m.needs[i].length&&needsMet(m.needs[i],facts))
+}
+const hasOffer=saidSet=>{const m=book.movePieces,oi=MOVE_IDX.get('offer');return m.id.some((id,i)=>m.move[i]===oi&&!saidSet.has(id))}
+
 export function compose(choice={},state={}){
-  const receipt=[]
-  const seed=resolveSeed(state.seed)
-  const turn=Number.isInteger(state.turn)?state.turn:0
-  const talk=Number.isInteger(state.talk)?state.talk:0
+  const receipt=[],seed=resolveSeed(state.seed)
+  const turn=Number.isInteger(state.turn)?state.turn:0,talk=Number.isInteger(state.talk)?state.talk:0
   const lastFactUse=Number.isInteger(state.lastFactUse)?state.lastFactUse:null
   const questionStreak=Number.isInteger(state.questionStreak)?state.questionStreak:(state.lastQuestion?1:0)
-  const lastMove=stripPrefix(state.lastMove)
-  const saidSet=new Set(state.said??[])
-  const facts=cleanFacts(state)
+  const lastMove=stripPrefix(state.lastMove),saidSet=new Set(state.said??[]),facts=cleanFacts(state)
 
   let did=stripPrefix(state.did)??'nothing'
   if(!KNOWN_DIDS.includes(did)){receipt.push({rule:'default-did',from:did,to:'nothing'});did='nothing'}
-
-  let act=stripPrefix(choice.act)
-  if(!ACT_IDX.has(act)){receipt.push({rule:'default-act',from:act,to:'plain'});act='plain'}
-
-  let topic=stripPrefix(choice.topic)
-  if(!TOPIC_IDX.has(topic)){receipt.push({rule:'default-topic',from:topic,to:'other'});topic='other'}
-
-  let tone=stripPrefix(choice.tone)
-  if(!TONE_IDX.has(tone)){receipt.push({rule:'default-tone',from:tone,to:'neutral'});tone='neutral'}
-
-  let move=stripPrefix(choice.move)
-  if(!MOVE_IDX.has(move)){receipt.push({rule:'default-move',from:move,to:'none'});move='none'}
-
+  const norm=(raw,map,def,rule)=>{const v=stripPrefix(raw);if(map.has(v))return v;receipt.push({rule,from:v,to:def});return def}
+  let act=norm(choice.act,ACT_IDX,'plain','default-act')
+  let topic=norm(choice.topic,TOPIC_IDX,'other','default-topic')
+  let tone=norm(choice.tone,TONE_IDX,'neutral','default-tone')
+  let move=norm(choice.move,MOVE_IDX,'none','default-move')
   let field=stripPrefix(choice.field)
   if(field!==null&&!FIELD_IDX.has(field)){receipt.push({rule:'default-field',from:field,to:null});field=null}
   if(move!=='ask'&&field!==null){receipt.push({rule:'field-only-with-ask',from:field,to:null});field=null}
-
+  let kind=stripPrefix(choice.kind)??'none'
+  if(!KIND_IDX.has(kind))kind='none'
+  const about=kind!=='none'&&typeof choice.about==='string'&&formatAbout(choice.about,false)?choice.about.trim():null
+  if(!about)kind='none'
   const factAllowed=lastFactUse===null||(turn-lastFactUse)>=4
 
   // Beside a drawing change, answer or refusal: one short clause only.
   if(did!=='nothing'){
     if(move!=='none'){receipt.push({rule:'beside-drawing',did,from:move,to:'none'});move='none';field=null}
-    const rx=pickReaction({
-      actIdx:ACT_IDX.get(act),toneIdx:TONE_IDX.get(tone),beside:true,
-      maxSent:1,maxQ:0,facts,factAllowed,saidSet,seed,turn,receipt
-    })
-    const usedFact=rx.needs.length>0
+    const rx=pickReaction({actIdx:ACT_IDX.get(act),toneIdx:TONE_IDX.get(tone),beside:true,maxSent:1,maxQ:0,facts,factAllowed,saidSet,seed,turn,receipt})
     const reply=fillHoles(rx.wording,rx.needs,facts)
     return {
-      reply,
-      receipt,
-      parts:{reaction:rx.id,line:null,move:null},
-      choice:{act,topic,tone,move:'none',field:null},
-      state:{
-        seed,
-        turn:turn+1,
-        said:[...saidSet,rx.id],
-        lastQuestion:null,
-        questionStreak:0,
-        lastFactUse:usedFact?turn:lastFactUse,
-        lastAct:act,
-        lastMove:'none',
-        lastField:null,
-        talk:0
-      }
+      reply,receipt,parts:{template:null,reaction:rx.id,line:null,move:null},
+      choice:{act,topic,tone,move:'none',field:null,kind:'none',about:null},
+      state:{seed,turn:turn+1,said:[...saidSet,rx.id],lastQuestion:null,questionStreak:0,lastFactUse:rx.needs.length?turn:lastFactUse,lastAct:act,lastMove:'none',lastField:null,talk:0}
     }
   }
 
-  const isSensitive=SENSITIVE.has(topic)
-  const allowedMoves=book.movesAfterAct[act]??['none']
+  const isSensitive=SENSITIVE.has(topic),allowed=book.movesAfterAct[act]??['none']
+  const canUse=m=>allowed.includes(m)&&m!=='ask'&&(m!=='offer'||(!isSensitive&&hasOffer(saidSet)))&&(m!=='recall'||(factAllowed&&hasRecall(facts,saidSet,false)))
+  const nearest=order=>order.find(canUse)??(allowed.includes('none')?'none':allowed[0]??'none')
+  const switchMove=(rule,order,extra={})=>{const next=nearest(order);receipt.push({rule,...extra,from:move,to:next});move=next;field=null}
 
-  const canUseMove=m=>{
-    if(!allowedMoves.includes(m))return false
-    if(m==='offer'&&(isSensitive||!hasUnusedOffer(saidSet)))return false
-    if(m==='recall'&&(!factAllowed||!hasAnyRecall(facts,saidSet,false)))return false
-    if(m==='ask')return false
-    return true
-  }
-  const nearestMove=order=>order.find(canUseMove)??(allowedMoves.includes('none')?'none':allowedMoves[0]??'none')
-
-  // Sensitive topics: warm, gentle, no jokes, no offer to draw grief/harm/health/money.
   if(isSensitive){
     if(tone==='playful'){receipt.push({rule:'sensitive-tone',topic,from:tone,to:'neutral'});tone='neutral'}
-    if(move==='offer'){
-      const next=nearestMove(FALLBACK_STREAK)
-      receipt.push({rule:'sensitive-no-offer',topic,from:move,to:next})
-      move=next
-    }
-    if((topic==='grief'||topic==='harm')&&move==='ask'){
-      const next=nearestMove(FALLBACK_STREAK)
-      receipt.push({rule:'sensitive-no-ask',topic,from:move,to:next})
-      move=next;field=null
-    }
+    if(move==='offer')switchMove('sensitive-no-offer',FALLBACK.streak,{topic})
+    if((topic==='grief'||topic==='harm')&&move==='ask')switchMove('sensitive-no-ask',FALLBACK.streak,{topic})
   }
-
-  // Rule: a fact already known is not asked, and move ask requires a field.
-  if(move==='ask'){
-    if(!field){
-      const next=nearestMove(FALLBACK_ASK)
-      receipt.push({rule:'ask-without-field',from:'ask',to:next})
-      move=next
-    }else if(facts[field]){
-      const next=nearestMove(FALLBACK_ASK)
-      receipt.push({rule:'known-fact-not-asked',field,from:'ask',to:next})
-      move=next;field=null
-    }
+  if(move==='ask'&&!field)switchMove('ask-without-field',FALLBACK.ask)
+  else if(move==='ask'&&facts[field])switchMove('known-fact-not-asked',FALLBACK.ask,{field})
+  if(move==='recall'&&!factAllowed)switchMove('fact-cooldown',FALLBACK.recall,{lastFactUse,turn})
+  else if(move==='recall'&&!hasRecall(facts,saidSet,true))switchMove('no-known-fact-for-recall',FALLBACK.recall)
+  if(talk>=3&&!isSensitive&&!HEAVY_TONES.includes(tone)&&tone!=='playful'&&act!=='sympathy'&&!ABSTRACT.has(topic)&&
+     allowed.includes('offer')&&move!=='offer'&&move!=='close'&&lastMove!=='offer'&&hasOffer(saidSet)){
+    receipt.push({rule:'talk-streak-offer',talk,from:move,to:'offer'});move='offer';field=null
   }
+  if(!allowed.includes(move))switchMove('move-not-allowed-for-act',allowed,{act})
+  if(questionStreak>=2&&QUESTION_MOVES.includes(move))switchMove('question-streak',FALLBACK.streak,{questionStreak})
 
-  // Rule: recall requires a known fact and respects the 1-in-4 fact cooldown.
-  if(move==='recall'){
-    if(!factAllowed){
-      const next=nearestMove(FALLBACK_RECALL)
-      receipt.push({rule:'fact-cooldown',lastFactUse,turn,from:'recall',to:next})
-      move=next
-    }else if(!hasAnyRecall(facts,saidSet,true)){
-      const next=nearestMove(FALLBACK_RECALL)
-      receipt.push({rule:'no-known-fact-for-recall',from:'recall',to:next})
-      move=next
-    }
-  }
-
-  // Rule: after three replies of talk in a row, prefer move offer among the pieces allowed
-  // (only on drawable topics and steady neutral/cheerful turns where sketching makes sense).
-  if(talk>=3&&!isSensitive&&!HEAVY_TONES.includes(tone)&&tone!=='playful'&&act!=='sympathy'&&!ABSTRACT_TOPICS.includes(topic)&&
-     allowedMoves.includes('offer')&&move!=='offer'&&move!=='close'&&lastMove!=='offer'&&hasUnusedOffer(saidSet)){
-    receipt.push({rule:'talk-streak-offer',talk,from:move,to:'offer'})
-    move='offer';field=null
-  }
-
-  // Rule: after two questions in a row, prefer comment, recall or none.
-  if(questionStreak>=2&&QUESTION_MOVES.includes(move)){
-    const next=nearestMove(FALLBACK_STREAK)
-    receipt.push({rule:'question-streak',questionStreak,from:move,to:next})
-    move=next;field=null
-  }
-
-  // Rule: keep move within moves allowed for this act.
-  if(!allowedMoves.includes(move)){
-    const next=nearestMove(allowedMoves)
-    receipt.push({rule:'move-not-allowed-for-act',act,from:move,to:next})
-    move=next;field=null
-  }
-
-  const actIdx=ACT_IDX.get(act)
-  const toneIdx=TONE_IDX.get(tone)
-  const topicIdx=TOPIC_IDX.get(topic)
-  const fieldIdx=field!==null?FIELD_IDX.get(field):-1
-
-  let rxPiece=null,linePiece=null,movePiece=null
-  let usedFact=false
+  const actIdx=ACT_IDX.get(act),toneIdx=TONE_IDX.get(tone),topicIdx=TOPIC_IDX.get(topic)
+  const moveIdx=MOVE_IDX.get(move),fieldIdx=field!==null?FIELD_IDX.get(field):-1,kindIdx=KIND_IDX.get(kind)
   const nextSaid=new Set(saidSet)
+  let tplPiece=null,rxPiece=null,linePiece=null,movePiece=null,usedFact=false
+  const rec=p=>{if(!p)return;nextSaid.add(p.id);if(p.needs.length)usedFact=true}
 
-  const record=p=>{
-    if(!p)return
-    nextSaid.add(p.id)
-    if(p.needs.length)usedFact=true
+  // Prefer a judged {about} template when about is chosen (outside sensitive fixed lines).
+  if(about&&!isSensitive){
+    tplPiece=pickTemplate({actIdx,moveIdx,kindIdx,toneIdx,topicIdx,fieldIdx,isAsk:move==='ask',isRecall:move==='recall',
+      maxSent:2,maxQ:questionStreak>=2?0:1,facts,factAllowed,saidSet:nextSaid,seed,turn,receipt})
+    rec(tplPiece)
   }
 
-  const concreteTopic=topic!=='other'&&topic!=='drawing'&&topic!=='assistant'
-  const reserveFactForRecall=move==='recall'
+  if(!tplPiece){
+    const concrete=topic!=='other'&&topic!=='drawing'&&topic!=='assistant',reserve=move==='recall'
+    const getRx=(ms,mq,fa=factAllowed)=>pickReaction({actIdx,toneIdx,beside:false,maxSent:ms,maxQ:mq,facts,factAllowed:fa,saidSet:nextSaid,seed,turn,receipt})
+    const getLn=(ms,mq,sens=false,fa=factAllowed&&!usedFact)=>pickLine({topicIdx,toneIdx,maxSent:ms,maxQ:mq,facts,factAllowed:fa,saidSet:nextSaid,seed,turn,sensitive:sens,receipt})
+    const getMv=(ms,mq,noQ=questionStreak>=2,fa=factAllowed&&!usedFact)=>pickMove({moveName:move,actIdx,toneIdx,topicIdx,fieldIdx,maxSent:ms,maxQ:mq,preferNoQ:noQ,facts,factAllowed:fa,saidSet:nextSaid,seed,turn,receipt})
 
-  if(isSensitive){
-    if(act==='no-answer'){
-      // Decline advice first, then give the warm sensitive line (2 sentences, 0 questions).
-      rxPiece=pickReaction({actIdx,toneIdx,beside:false,maxSent:1,maxQ:0,facts,factAllowed,saidSet:nextSaid,seed,turn,receipt})
-      record(rxPiece)
-      linePiece=pickLine({topicIdx,toneIdx,maxSent:1,maxQ:0,facts,factAllowed:factAllowed&&!usedFact,saidSet:nextSaid,seed,turn,sensitive:true,receipt})
-      record(linePiece)
-      if(move!=='none'&&move!=='comment'){
-        receipt.push({rule:'sensitive-fixed-line',topic,dropped:move})
-        move='none';field=null
-      }
-    }else if(SOCIAL.has(act)){
-      rxPiece=pickReaction({actIdx,toneIdx,beside:false,maxSent:move==='none'?2:1,maxQ:move==='none'?1:0,facts,factAllowed:factAllowed&&!reserveFactForRecall,saidSet:nextSaid,seed,turn,receipt})
-      record(rxPiece)
-      if(move!=='none'){
-        movePiece=pickMove({moveName:move,actIdx,toneIdx,topicIdx,fieldIdx,maxSent:2-rxPiece.sentences,maxQ:1-rxPiece.questions,preferNoQ:questionStreak>=2,facts,factAllowed:factAllowed&&!usedFact,saidSet:nextSaid,seed,turn,receipt})
-        record(movePiece)
-      }
-    }else if(act==='agreement'){
-      // Sensitive topic opinion: give a fixed warm line without taking sides or advising.
-      linePiece=pickLine({topicIdx,toneIdx,maxSent:2,maxQ:0,facts,factAllowed,saidSet:nextSaid,seed,turn,sensitive:true,receipt})
-      record(linePiece)
-      receipt.push({rule:'sensitive-fixed-line',topic})
-      if(move!=='none'&&move!=='comment'){
-        movePiece=pickMove({moveName:move,actIdx,toneIdx,topicIdx,fieldIdx,maxSent:linePiece?2-linePiece.sentences:1,maxQ:1,preferNoQ:questionStreak>=2,facts,factAllowed:factAllowed&&!usedFact,saidSet:nextSaid,seed,turn,receipt})
-        record(movePiece)
+    if(isSensitive){
+      if(act==='no-answer'){
+        rec(rxPiece=getRx(1,0));rec(linePiece=getLn(1,0,true))
+        if(move!=='none'&&move!=='comment'){receipt.push({rule:'sensitive-fixed-line',topic,dropped:move});move='none';field=null}
+      }else if(SOCIAL.has(act)){
+        rec(rxPiece=getRx(move==='none'?2:1,move==='none'?1:0,factAllowed&&!reserve))
+        if(move!=='none')rec(movePiece=getMv(2-rxPiece.sentences,1-rxPiece.questions))
+      }else if(act==='agreement'){
+        rec(linePiece=getLn(2,0,true,factAllowed));receipt.push({rule:'sensitive-fixed-line',topic})
+        if(move!=='none'&&move!=='comment')rec(movePiece=getMv(linePiece?2-linePiece.sentences:1,1))
+      }else if(move==='none'||move==='comment'){
+        rec(rxPiece=getRx(1,0));rec(linePiece=getLn(2-rxPiece.sentences,1-rxPiece.questions,true))
+        if(move==='comment'&&linePiece)receipt.push({rule:'sensitive-line-as-comment',topic})
+      }else{
+        rec(linePiece=getLn(1,0,true,factAllowed&&!reserve))
+        rec(movePiece=getMv(linePiece?2-linePiece.sentences:1,1))
+        if(!linePiece)rec(rxPiece=getRx(movePiece?2-movePiece.sentences:2,movePiece?1-movePiece.questions:1,factAllowed&&!usedFact))
       }
     }else if(move==='none'||move==='comment'){
-      rxPiece=pickReaction({actIdx,toneIdx,beside:false,maxSent:1,maxQ:0,facts,factAllowed,saidSet:nextSaid,seed,turn,receipt})
-      record(rxPiece)
-      linePiece=pickLine({topicIdx,toneIdx,maxSent:2-rxPiece.sentences,maxQ:1-rxPiece.questions,facts,factAllowed:factAllowed&&!usedFact,saidSet:nextSaid,seed,turn,sensitive:true,receipt})
-      record(linePiece)
-      if(move==='comment'&&linePiece)receipt.push({rule:'sensitive-line-as-comment',topic})
+      const wantLine=concrete&&!SOCIAL.has(act)
+      rec(rxPiece=getRx(move==='none'&&!wantLine?2:1,move==='none'?1:0))
+      if(wantLine&&rxPiece.sentences<2)rec(linePiece=getLn(2-rxPiece.sentences,1-rxPiece.questions))
+      if(move==='comment'&&!linePiece)rec(movePiece=getMv(2-rxPiece.sentences,1-rxPiece.questions,true))
     }else{
-      // Warm sensitive line + follow-up move (at most 2 sentences, 1 question).
-      linePiece=pickLine({topicIdx,toneIdx,maxSent:1,maxQ:0,facts,factAllowed:factAllowed&&!reserveFactForRecall,saidSet:nextSaid,seed,turn,sensitive:true,receipt})
-      record(linePiece)
-      movePiece=pickMove({moveName:move,actIdx,toneIdx,topicIdx,fieldIdx,maxSent:linePiece?2-linePiece.sentences:1,maxQ:1,preferNoQ:questionStreak>=2,facts,factAllowed:factAllowed&&!usedFact,saidSet:nextSaid,seed,turn,receipt})
-      record(movePiece)
-      if(!linePiece){
-        rxPiece=pickReaction({actIdx,toneIdx,beside:false,maxSent:movePiece?2-movePiece.sentences:2,maxQ:movePiece?1-movePiece.questions:1,facts,factAllowed:factAllowed&&!usedFact,saidSet:nextSaid,seed,turn,receipt})
-        record(rxPiece)
-      }
+      rec(movePiece=getMv(1,1,questionStreak>=2,factAllowed))
+      rec(rxPiece=getRx(movePiece?2-movePiece.sentences:2,movePiece?1-movePiece.questions:1,factAllowed&&!usedFact))
     }
-  }else if(move==='none'){
-    const wantLine=concreteTopic&&!SOCIAL.has(act)
-    rxPiece=pickReaction({actIdx,toneIdx,beside:false,maxSent:wantLine?1:2,maxQ:1,facts,factAllowed,saidSet:nextSaid,seed,turn,receipt})
-    record(rxPiece)
-    if(wantLine&&rxPiece.sentences<2){
-      linePiece=pickLine({topicIdx,toneIdx,maxSent:2-rxPiece.sentences,maxQ:1-rxPiece.questions,facts,factAllowed:factAllowed&&!usedFact,saidSet:nextSaid,seed,turn,sensitive:false,receipt})
-      record(linePiece)
-    }
-  }else if(move==='comment'){
-    rxPiece=pickReaction({actIdx,toneIdx,beside:false,maxSent:1,maxQ:0,facts,factAllowed,saidSet:nextSaid,seed,turn,receipt})
-    record(rxPiece)
-    if(concreteTopic&&!SOCIAL.has(act)){
-      linePiece=pickLine({topicIdx,toneIdx,maxSent:2-rxPiece.sentences,maxQ:1-rxPiece.questions,facts,factAllowed:factAllowed&&!usedFact,saidSet:nextSaid,seed,turn,sensitive:false,receipt})
-      record(linePiece)
-    }
-    if(!linePiece){
-      movePiece=pickMove({moveName:'comment',actIdx,toneIdx,topicIdx,fieldIdx:-1,maxSent:2-rxPiece.sentences,maxQ:1-rxPiece.questions,preferNoQ:true,facts,factAllowed:factAllowed&&!usedFact,saidSet:nextSaid,seed,turn,receipt})
-      record(movePiece)
-    }
-  }else{
-    // Reaction + Move (2 sentences max, 1 question max). Pick move first so we know its question budget.
-    movePiece=pickMove({moveName:move,actIdx,toneIdx,topicIdx,fieldIdx,maxSent:1,maxQ:1,preferNoQ:questionStreak>=2,facts,factAllowed,saidSet:nextSaid,seed,turn,receipt})
-    record(movePiece)
-    const rxMaxSent=movePiece?2-movePiece.sentences:2
-    const rxMaxQ=movePiece?1-movePiece.questions:1
-    rxPiece=pickReaction({actIdx,toneIdx,beside:false,maxSent:rxMaxSent,maxQ:rxMaxQ,facts,factAllowed:factAllowed&&!usedFact,saidSet:nextSaid,seed,turn,receipt})
-    record(rxPiece)
   }
 
-  const spoken=[rxPiece,linePiece,movePiece].filter(Boolean).map(p=>({piece:p,filled:fillHoles(p.wording,p.needs,facts)}))
+  const spoken=(tplPiece?[tplPiece]:[rxPiece,linePiece,movePiece]).filter(Boolean)
+    .map(p=>({piece:p,filled:fillHoles(p.wording,p.needs,facts,tplPiece?about:null)}))
   const reply=spoken.map(x=>x.filled).join(' ')
   const askedEntry=spoken.find(x=>x.piece.questions>0)
   const lastQuestion=askedEntry?askedEntry.filled:null
-  const nextQuestionStreak=lastQuestion?questionStreak+1:0
-
   return {
-    reply,
-    receipt,
-    parts:{reaction:rxPiece?.id??null,line:linePiece?.id??null,move:movePiece?.id??null},
-    choice:{act,topic,tone,move,field},
-    state:{
-      seed,
-      turn:turn+1,
-      said:[...nextSaid],
-      lastQuestion,
-      questionStreak:nextQuestionStreak,
-      lastFactUse:usedFact?turn:lastFactUse,
-      lastAct:act,
-      lastMove:move,
-      lastField:field,
-      talk:talk+1
-    }
+    reply,receipt,
+    parts:{template:tplPiece?.id??null,reaction:rxPiece?.id??null,line:linePiece?.id??null,move:movePiece?.id??null},
+    choice:{act,topic,tone,move,field,kind:tplPiece?kind:'none',about:tplPiece?about:null},
+    state:{seed,turn:turn+1,said:[...nextSaid],lastQuestion,questionStreak:lastQuestion?questionStreak+1:0,
+      lastFactUse:usedFact?turn:lastFactUse,lastAct:act,lastMove:move,lastField:field,talk:talk+1}
   }
 }
 
+export function composeReply({session,say,drawn='nothing',facts}={}){
+  const known={}
+  if(facts instanceof Map){
+    for(const f of facts.values())if(f?.subject==='user'&&f.positive&&f.value)known[f.field]=f.value
+  }else if(facts&&typeof facts==='object'){
+    Object.assign(known,facts)
+  }
+  const t=session?.talk??{}
+  const res=compose(say,{
+    seed:t.seed??0,turn:t.turn??0,talk:t.sinceDraw??0,did:drawn,known,
+    said:t.said??[],lastQuestion:t.lastQuestion??null,questionStreak:t.questionStreak??0,
+    lastFactUse:t.lastFactUse??null,lastMove:t.lastMove??null
+  })
+  return {...res,text:res.reply,question:res.state.lastQuestion}
+}
+
 export const talkLabels=Object.freeze({
-  acts:book.acts,
-  tones:book.tones,
-  topics:book.topics,
-  moves:book.moves,
-  fields:book.fields,
-  sensitive:book.sensitive
+  acts:book.acts,tones:book.tones,topics:book.topics,moves:book.moves,
+  fields:book.fields,kinds:book.kinds,sensitive:book.sensitive
 })

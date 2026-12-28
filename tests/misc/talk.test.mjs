@@ -1,7 +1,7 @@
 // Tests for smallTalk reply composition (wireVMTools/misc/talk.mjs and talk-book.mjs).
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {compose,talkLabels} from '../../wireVMTools/misc/talk.mjs'
+import {compose,composeReply,formatAbout,talkLabels} from '../../wireVMTools/misc/talk.mjs'
 import book from '../../wireVMTools/misc/talk-book.mjs'
 
 const countSentences=s=>s.replace(/\.{2,}/g,'.').split(/[.!?]+/).map(x=>x.trim()).filter(Boolean).length
@@ -201,5 +201,66 @@ test('book coverage: every act x tone and every topic good/bad has at least 6 ch
     }
     assert(ng>=6,`Thin good line bucket for topic ${book.topics[k]}: ${ng}`)
     assert(nb>=6,`Thin bad line bucket for topic ${book.topics[k]}: ${nb}`)
+  }
+})
+
+test('formatAbout rewrites my/our to your, avoids I-am shapes, preserves articles and capitalizes sentence start',()=>{
+  assert.equal(formatAbout('my knee',false),'your knee')
+  assert.equal(formatAbout('my knee',true),'Your knee')
+  assert.equal(formatAbout('our rescue ferret',false),'your rescue ferret')
+  assert.equal(formatAbout('Our rescue ferret',false),'your rescue ferret')
+  assert.equal(formatAbout('My arms',false),'your arms')
+  assert.equal(formatAbout('the slugs',false),'the slugs')
+  assert.equal(formatAbout('The slugs',false),'the slugs')
+  assert.equal(formatAbout('The slugs',true),'The slugs')
+  assert.equal(formatAbout('Lisbon',false),'Lisbon')
+  assert.equal(formatAbout('an old lighthouse',true),'An old lighthouse')
+  assert.equal(formatAbout('I am tired',false),null)
+  assert.equal(formatAbout("I'm exhausted",true),null)
+  assert.equal(formatAbout('I was running late',false),null)
+  assert.equal(formatAbout('we are moving house',false),null)
+})
+
+test('compose uses {about} templates when available and falls back cleanly on I-am shapes or sensitive topics',()=>{
+  // I-am shape must fall back to general pieces (never use {about} template)
+  const iam=compose(
+    {act:'sympathy',topic:'work',tone:'low',move:'comment',field:null,kind:'thing',about:'I am exhausted'},
+    {seed:7}
+  )
+  assert.equal(iam.parts.template,null)
+  assert.equal(iam.choice.about,null)
+  assert.equal(iam.choice.kind,'none')
+  assert(iam.reply.length>0)
+
+  // Sensitive topic must still use fixed warm line even when about is supplied
+  const sens=compose(
+    {act:'sympathy',topic:'health',tone:'low',move:'comment',field:null,kind:'body',about:'my knee'},
+    {seed:7}
+  )
+  assert.equal(sens.parts.template,null)
+  assert(sens.parts.line!==null)
+  assert(!sens.reply.includes('!'))
+
+  // composeReply adapter integrates with Map facts & session.talk state
+  const factsMap=new Map([['["user","name"]',{subject:'user',field:'name',value:'Sam',positive:true}]])
+  const adapted=composeReply({
+    session:{talk:{seed:11,turn:0,sinceDraw:0,said:[]}},
+    say:{act:'interest',topic:'work',tone:'neutral',move:'comment',field:null,kind:'thing',about:'my old bike'},
+    drawn:'nothing',
+    facts:factsMap
+  })
+  assert.equal(adapted.text,adapted.reply)
+  assert(adapted.text.length>0)
+  if(book.templates?.id?.length){
+    // When templates are populated, an eligible (act, move, kind) with about should pick a template and substitute your
+    const hit=compose(
+      {act:'interest',topic:'art',tone:'cheerful',move:'more',field:null,kind:'thing',about:'my old notebook'},
+      {seed:13}
+    )
+    if(hit.parts.template){
+      assert(hit.reply.includes('your old notebook')||hit.reply.includes('Your old notebook'),hit.reply)
+      assert(countSentences(hit.reply)<=2)
+      assert(countQuestions(hit.reply)<=1)
+    }
   }
 })

@@ -37,15 +37,16 @@ const sharedBuf=toBuf(sharedPath)
 const archiveBuf=toBuf(archivePath)
 const wasmBuf=Uint8Array.from(wasm).buffer
 
-// Optional reply composer (wireVMTools/misc/talk.mjs written in another worktree, if present).
+// Optional reply composer (wireVMTools/misc/talk.mjs).
 let compose=null,composerName='fallback'
 if(composerPath&&existsSync(composerPath)){
   const mod=await import(pathToFileURL(resolve(composerPath)).href)
-  compose=mod.compose??mod.composeReply??mod.talkReply??mod.default??null
+  compose=mod.composeReply??mod.compose??mod.talkReply??mod.default??null
   if(typeof compose==='function')composerName=composerPath
 }
 const fallbackCompose=({say})=>{
   const parts=[`[${say.act}/${say.tone}]`,`(${say.topic})`]
+  if(say.kind&&say.kind!=='none'&&say.about)parts.push(`<${say.kind}:${say.about}>`)
   if(say.move==='ask'&&say.field)parts.push(`ask:${say.field}`)
   else if(say.move!=='none')parts.push(say.move)
   return {text:parts.join(' ')}
@@ -87,7 +88,7 @@ function normalizeConv(row){
     const facts=Array.isArray(m.facts)?m.facts:segs.flatMap(s=>(s.facts??[]).map(f=>Array.isArray(f)?f:[f.field,f.value]))
     const traits=Array.isArray(m.traits)?m.traits:segs.flatMap(s=>(s.traits??[]).map(t=>Array.isArray(t)?t:[t.axis,t.score]))
     const sketch=m.sketch!==undefined?m.sketch:(segs.find(s=>s.sketch)?.sketch??null)
-    return {say,facts,traits,sketch,drawn:m.drawn??m.did??'nothing',act:m.act,topic:m.topic,tone:m.tone,move:m.move,field:m.field??null,known:m.known,talk:m.talk,before:m.before}
+    return {say,facts,traits,sketch,drawn:m.drawn??m.did??'nothing',act:m.act,topic:m.topic,tone:m.tone,move:m.move,field:m.field??null,kind:m.kind??null,about:m.about??null,known:m.known,talk:m.talk,before:m.before}
   }
   if(Array.isArray(row.messages))return {id:String(row.id??row.card),turns:row.messages.map(convertMsg)}
   return {id:String(row.id??''),turns:[convertMsg(row)]}
@@ -97,6 +98,8 @@ const lines=readFileSync(dataPath,'utf8').split('\n').filter(Boolean).map(JSON.p
 const c={
   turns:0,dialogSay:0,
   act:0,topic:0,tone:0,move:0,
+  kindRight:0,goldKind:0,
+  aboutRight:0,goldAbout:0,aboutWhenBoth:0,bothAbout:0,
   fieldRight:0,goldAsk:0,fieldOnBothAsk:0,bothAsk:0,
   predAsk:0,knownFactAsked:0,
   factTurnExact:0,factGoldMatched:0,factGoldTotal:0,factPredTotal:0,
@@ -140,12 +143,16 @@ for(const raw of lines){
     let sayObj=null
     if(sayCall){
       c.dialogSay++
+      const predKind=sayCall.args.kind?sayCall.args.kind.slice(5):'none'
+      const predAbout=predKind!=='none'&&sayCall.args.about?(wireText.get(sayCall.args.about)??null):null
       sayObj={
         act:sayCall.args.act.slice(4),
         topic:sayCall.args.topic.slice(6),
         tone:sayCall.args.tone.slice(5),
         move:sayCall.args.move.slice(5),
-        field:sayCall.args.move==='move.ask'&&sayCall.args.field?sayCall.args.field.slice(6):null
+        field:sayCall.args.move==='move.ask'&&sayCall.args.field?sayCall.args.field.slice(6):null,
+        kind:predAbout?predKind:'none',
+        about:predAbout
       }
       if(sayObj.act===turn.act)c.act++
       if(sayObj.topic===turn.topic)c.topic++
@@ -154,6 +161,17 @@ for(const raw of lines){
       if(sayObj.move==='ask'){
         c.predAsk++
         if(sayObj.field&&knownWithCurrent.has(sayObj.field))c.knownFactAsked++
+      }
+    }
+    if(turn.kind!=null){
+      c.goldKind++
+      if(sayObj?.kind===turn.kind)c.kindRight++
+      if(turn.kind!=='none'&&turn.about){
+        c.goldAbout++
+        if(sayObj?.about){
+          c.bothAbout++
+          if(lower(sayObj.about)===lower(turn.about)){c.aboutRight++;c.aboutWhenBoth++}
+        }
       }
     }
     if(turn.move==='ask'){
@@ -187,7 +205,8 @@ for(const raw of lines){
     if((turn.sketch?lower(turn.sketch):null)===predSketch)c.sketchExact++
 
     // Reply of smallTalk vs reply of today for blind judge
-    const stReply=sayObj?((await runCompose({session,say:sayObj,drawn,labels:st.config.labels,facts:worldView(session.world).facts}))?.text??''):''
+    const composedRes=sayObj?await runCompose({session,say:sayObj,drawn,labels:st.config.labels,facts:worldView(session.world).facts}):null
+    const stReply=composedRes?.text??composedRes?.reply??''
     let todayReply=''
     if(todayRunner){
       const r=await todayRunner.model.run(todayRunner.runtime,todayState,pred.reading)
@@ -224,6 +243,9 @@ const summary={
   topic:[c.topic,c.turns,pct(c.topic,c.turns)],
   tone:[c.tone,c.turns,pct(c.tone,c.turns)],
   move:[c.move,c.turns,pct(c.move,c.turns)],
+  kind:[c.kindRight,c.goldKind,pct(c.kindRight,c.goldKind)],
+  about:[c.aboutRight,c.goldAbout,pct(c.aboutRight,c.goldAbout)],
+  aboutWhenBoth:[c.aboutWhenBoth,c.bothAbout,pct(c.aboutWhenBoth,c.bothAbout)],
   field:[c.fieldRight,c.goldAsk,pct(c.fieldRight,c.goldAsk)],
   fieldWhenBothAsk:[c.fieldOnBothAsk,c.bothAsk,pct(c.fieldOnBothAsk,c.bothAsk)],
   fact:{

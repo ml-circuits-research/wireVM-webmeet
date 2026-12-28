@@ -22,10 +22,27 @@ HERE = Path(__file__).resolve()
 ROOT = HERE.parents[2]  # wireVM-webmeet
 DEFAULT_TALK_DIR = ROOT / 'runs/v42/talk'
 DEFAULT_OUT = ROOT.parent / 'sop-llm-dataset/worlds/misc/editor/talk.json'
-DEFAULT_REPORT = DEFAULT_TALK_DIR / 'program/book-report.json'
+DEFAULT_REPORT = DEFAULT_TALK_DIR / 'program2/book-report.json'
+DEFAULT_TEMPLATES = DEFAULT_TALK_DIR / 'program2/templates-3of3.jsonl'
+DEFAULT_EXTRA = DEFAULT_TALK_DIR / 'program/extra-pieces.jsonl'
+DEFAULT_REMOVE = DEFAULT_TALK_DIR / 'program2/remove-pieces.json'
+DEFAULT_REMOVE_TEMPLATES = DEFAULT_TALK_DIR / 'program2/remove-templates.json'
 
 VALID_PARTS = {'reaction', 'line', 'move'}
 VALID_HOLES = {'name', 'city', 'work', 'hobby', 'likes', 'goal'}
+DEFAULT_KINDS = [
+    'person', 'animal', 'place', 'thing', 'food', 'activity',
+    'event', 'work', 'subject', 'time', 'body', 'none',
+]
+SOCIAL_ACTS = ['greeting', 'farewell', 'thanks', 'praise', 'apology', 'complaint', 'listen', 'plain', 'about-assistant']
+ABSTRACT_TOPICS = [
+    'other', 'mood', 'sleep', 'news', 'language', 'screen', 'music', 'drawing', 'assistant',
+    'family', 'children', 'love', 'friends', 'day', 'place', 'home', 'work', 'shopping',
+    'food', 'neighbours', 'games', 'colleagues', 'school', 'tech', 'books', 'science',
+    'community', 'plans', 'memories', 'deadline', 'meeting', 'career',
+]
+TONE_GROUPS = {'positive': ['cheerful', 'playful'], 'heavy': ['low', 'worried', 'annoyed']}
+FALLBACKS = {'ask': ['more', 'comment', 'none'], 'recall': ['comment', 'more', 'none'], 'streak': ['comment', 'recall', 'none']}
 GOOD_TONES = ('cheerful', 'neutral')
 BAD_TONES = ('low', 'worried', 'annoyed')
 
@@ -53,7 +70,7 @@ WORD_RE = re.compile(r"[A-Za-z0-9]+(?:['’-][A-Za-z0-9]+)*")
 
 
 def norm_text(s: str) -> str:
-    s = s.replace('’', "'").replace('“', '"').replace('”', '"').replace('—', ' - ')
+    s = s.replace('’', "'").replace('“', '"').replace('”', '"').replace('—', ' - ').replace('--', ' - ')
     return re.sub(r'\s+', ' ', s).strip()
 
 
@@ -355,17 +372,25 @@ def check_coverage(pieces: list[dict], labels: dict, min_count: int = 6):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--talk-dir', type=Path, default=DEFAULT_TALK_DIR)
+    ap.add_argument('--labels', type=Path, default=None)
+    ap.add_argument('--templates', type=Path, default=DEFAULT_TEMPLATES)
     ap.add_argument('--out', type=Path, default=DEFAULT_OUT)
     ap.add_argument('--report', type=Path, default=DEFAULT_REPORT)
     ap.add_argument('--extra', type=Path, action='append', default=[])
-    ap.add_argument('--remove', type=Path, default=None, help='Optional JSON file of texts/keys to drop during reading audit')
+    ap.add_argument('--remove', type=Path, default=DEFAULT_REMOVE, help='Optional JSON file of texts/keys to drop during reading audit')
+    ap.add_argument('--remove-templates', type=Path, default=DEFAULT_REMOVE_TEMPLATES, help='Optional JSON file of template IDs or texts to drop')
     ap.add_argument('--min-count', type=int, default=6)
     args = ap.parse_args()
 
-    labels = json.loads((args.talk_dir / 'labels.json').read_text(encoding='utf-8'))
+    labels_path = args.labels or (
+        args.talk_dir / 'program2/labels.json' if (args.talk_dir / 'program2/labels.json').exists() else args.talk_dir / 'labels.json'
+    )
+    labels = json.loads(labels_path.read_text(encoding='utf-8'))
+    kinds_list = [x['value'] if isinstance(x, dict) else x for x in labels.get('kind', [])] or list(DEFAULT_KINDS)
     piece_files = sorted(glob.glob(str(args.talk_dir / 'out/pieces-*.txt')))
     sources = [(Path(p), 'generated') for p in piece_files]
-    for extra in args.extra:
+    extras = list(args.extra) if args.extra else ([DEFAULT_EXTRA] if DEFAULT_EXTRA.exists() else [])
+    for extra in extras:
         if extra.exists():
             sources.append((extra, 'authored'))
 
@@ -453,10 +478,131 @@ def main():
             })
         return out
 
+    # Load and validate judged {about} templates
+    acts_set = {x['value'] for x in labels['act']}
+    tones_set = {x['value'] for x in labels['tone']}
+    topics_set = {x['value'] for x in labels['topic']}
+    moves_set = {x['value'] for x in labels['move']}
+    fields_set = {x['value'] for x in labels['field']}
+    kinds_non_none = set(kinds_list) - {'none'}
+
+    removed_tpl_ids = set()
+    removed_tpl_keys = set()
+    if args.remove_templates and args.remove_templates.exists():
+        for item in json.loads(args.remove_templates.read_text(encoding='utf-8')):
+            removed_tpl_ids.add(item)
+            removed_tpl_keys.add(norm_key(item))
+
+    templates = []
+    tpl_drop = Counter()
+    tpl_seen_global = set()
+    tpl_bucket_seen: dict[tuple, list[tuple[str, set[str]]]] = defaultdict(list)
+    if args.templates and args.templates.exists():
+        tpl_rows, bad_t = load_jsonl_lines(args.templates)
+        if bad_t:
+            tpl_drop['bad_json'] += bad_t
+        for raw in tpl_rows:
+            if not isinstance(raw, dict):
+                tpl_drop['not_object'] += 1
+                continue
+            src_id = raw.get('id', '')
+            text = norm_text(str(raw.get('text', '')))
+            if not text or '{about}' not in text or text.count('{about}') != 1:
+                tpl_drop['bad_about_hole'] += 1
+                continue
+            if not all(ord(c) < 128 for c in text) or text[-1] not in '.!?':
+                tpl_drop['bad_text'] += 1
+                continue
+            act_v = raw.get('act')
+            move_v = raw.get('move')
+            kind_v = raw.get('kind')
+            tone_v = raw.get('tone')
+            topic_v = raw.get('topic')
+            field_v = raw.get('field') if move_v == 'ask' else None
+            if act_v not in acts_set or move_v not in moves_set or kind_v not in kinds_non_none:
+                tpl_drop['invalid_label'] += 1
+                continue
+            if move_v == 'ask' and field_v not in fields_set:
+                tpl_drop['ask_without_field'] += 1
+                continue
+            if tone_v is not None and tone_v not in tones_set:
+                tone_v = None
+            if topic_v is not None and topic_v not in topics_set:
+                topic_v = None
+            holes = HOLE_RE.findall(text)
+            if any(h != 'about' and h not in VALID_HOLES for h in holes):
+                tpl_drop['unknown_hole'] += 1
+                continue
+            needs = []
+            for h in holes:
+                if h != 'about' and h not in needs:
+                    needs.append(h)
+            if move_v == 'recall' and not needs:
+                tpl_drop['recall_without_needs'] += 1
+                continue
+            nsent = count_sentences(text)
+            nq = count_questions(text)
+            if nsent > 2 or nq > 1:
+                tpl_drop['sent_or_q_limit'] += 1
+                continue
+            if move_v in ('ask', 'more', 'offer') and nq != 1:
+                tpl_drop['move_needs_q'] += 1
+                continue
+            if move_v in ('comment', 'close', 'none') and nq != 0:
+                tpl_drop['move_no_q'] += 1
+                continue
+            if FORBIDDEN_BODY_PAST.search(text) or SENSITIVE_ADVICE.search(text):
+                tpl_drop['forbidden_voice'] += 1
+                continue
+            nk = norm_key(text)
+            if src_id in removed_tpl_ids or nk in removed_tpl_keys:
+                tpl_drop['removed_by_audit'] += 1
+                continue
+            if nk in tpl_seen_global:
+                tpl_drop['exact_duplicate'] += 1
+                continue
+            bk = (act_v, move_v, kind_v, field_v)
+            toks = set(w.lower() for w in words_of(text))
+            if any(near_duplicate(nk, toks, pk, pt) for pk, pt in tpl_bucket_seen[bk]):
+                tpl_drop['near_duplicate'] += 1
+                continue
+            tpl_seen_global.add(nk)
+            tpl_bucket_seen[bk].append((nk, toks))
+            templates.append({
+                'src': src_id,
+                'text': text,
+                'act': act_v,
+                'move': move_v,
+                'kind': kind_v,
+                'tone': [tone_v] if tone_v else None,
+                'topic': [topic_v] if topic_v else None,
+                'field': field_v,
+                'needs': needs,
+                'sentences': nsent,
+                'questions': nq,
+            })
+
+    stamped_templates = [
+        {
+            'id': f't{idx:04d}',
+            'text': t['text'],
+            'act': t['act'],
+            'move': t['move'],
+            'kind': t['kind'],
+            'tone': t['tone'],
+            'topic': t['topic'],
+            'field': t['field'],
+            'needs': t['needs'],
+            'sentences': t['sentences'],
+            'questions': t['questions'],
+        }
+        for idx, t in enumerate(templates, 1)
+    ]
+
     book_json = {
         'about': (
-            'Written pieces for smallTalk replies (wireVMTools/misc/talk.mjs), '
-            'gathered from runs/v42/talk/out/pieces-*.txt and curated against runs/v42/talk/labels.json. '
+            'Written pieces and judged {about} templates for smallTalk replies (wireVMTools/misc/talk.mjs), '
+            'curated against runs/v42/talk/program2/labels.json. '
             'Compiled to wireVMTools/misc/talk-book.mjs by npm run lookup-book.'
         ),
         'acts': [x['value'] for x in labels['act']],
@@ -464,17 +610,24 @@ def main():
         'topics': [x['value'] for x in labels['topic']],
         'moves': [x['value'] for x in labels['move']],
         'fields': [x['value'] for x in labels['field']],
+        'kinds': kinds_list,
         'sensitive': list(labels['sensitiveTopics']),
+        'socialActs': SOCIAL_ACTS,
+        'abstractTopics': ABSTRACT_TOPICS,
+        'toneGroups': TONE_GROUPS,
+        'fallbacks': FALLBACKS,
         'movesAfterAct': labels['movesAfterAct'],
         'reactions': stamp(reactions, 'r'),
         'lines': stamp(lines, 'l'),
         'moves_pieces': stamp(moves, 'm'),
+        'templates': stamped_templates,
     }
 
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(book_json, indent=1, ensure_ascii=False) + '\n', encoding='utf-8')
 
     thin, act_tone_counts, topic_counts = check_coverage(kept_all, labels, args.min_count)
+    tpl_amk = Counter((t['act'], t['move'], t['kind']) for t in templates)
     report = {
         'piece_files_found': len(piece_files),
         'raw_total': raw_total,
@@ -484,6 +637,12 @@ def main():
         'dropped_total': sum(drop_reasons.values()),
         'drop_reasons': dict(drop_reasons),
         'drop_examples': dict(drop_examples),
+        'templates_kept': len(stamped_templates),
+        'templates_dropped': dict(tpl_drop),
+        'templates_distinct_amk': len(tpl_amk),
+        'templates_by_act': dict(Counter(t['act'] for t in templates).most_common()),
+        'templates_by_move': dict(Counter(t['move'] for t in templates).most_common()),
+        'templates_by_kind': dict(Counter(t['kind'] for t in templates).most_common()),
         'thin': thin,
         'thin_counts': {k: len(v) for k, v in thin.items()},
     }
@@ -491,7 +650,8 @@ def main():
     args.report.write_text(json.dumps(report, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
 
     print(f'Files: {len(piece_files)} generated, {stats["files_authored"]} authored')
-    print(f'Raw: {raw_total} | Kept: {len(kept_all)} (reactions={len(reactions)}, lines={len(lines)}, moves={len(moves)}) | Dropped: {sum(drop_reasons.values())}')
+    print(f'Pieces raw: {raw_total} | Kept: {len(kept_all)} (reactions={len(reactions)}, lines={len(lines)}, moves={len(moves)}) | Dropped: {sum(drop_reasons.values())}')
+    print(f'Templates kept: {len(stamped_templates)} across {len(tpl_amk)} (act,move,kind) | Dropped: {dict(tpl_drop)}')
     if drop_reasons:
         print('Drop reasons:', dict(drop_reasons))
     print('Thin summary:', report['thin_counts'])
