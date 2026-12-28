@@ -1,6 +1,7 @@
 import {adjacentValues} from './adjacent.mjs'
 import {saidValues} from './said-values.mjs'
 import {sourceValues} from './source-order.mjs'
+import {chunkCandidates} from './chunker-input.mjs'
 import stateSchema from './state-profile.mjs'
 // A wire has an id, a type, and ordered slots of the form [key, str|atom|ref, value].
 import {encodeCircuit} from '../../models/common/encoder.mjs'
@@ -80,43 +81,49 @@ export function perception(config,sentences,index){
   const syntax=sentences.flatMap((a,i)=>turn(a,i,'user').slice(1))
   const user=wire('user','channel.turn',atom('speaker','user'),atom('listener','assistant'),atom('index',index),
     ...syntax.map(w=>ref('member',w.id)))
-  const result=[user,...syntax],sources=new Map()
-  for(const w of syntax){
-    const values=w.slots.filter(s=>s[1]==='str').map(s=>s[2])
-    if(config.literalParts){
-      for(const field of [...values]){
-        for(const word of field.split(/\s+/u)){
-          const part=word.replace(/^[.,;:!?()\[\]{}"‘’“”]+|[.,;:!?()\[\]{}"‘’“”]+$/gu,'')
-          if(part)values.push(part)
-        }
-      }
-    }
-    const nominal=config.copyGroup
-    const deps=all(w,nominal.parts)
-    if(w.type===nominal.type&&deps.length){
-      const parts=[...deps,get(w,nominal.head)]
-      values.push(parts.join(' '))
-      // All contiguous subgroups are independent options. The projection never checks a label or a goal.
-      if(config.nominalSpans){
-        for(let first=0;first<parts.length;first++){
-          for(let end=first+2;end<=parts.length;end++){
-            if(end-first<parts.length)values.push(parts.slice(first,end).join(' '))
+  const result=[user,...syntax]
+  let offered
+  if(config.syntacticChunker&&sentences.some(r=>r.chunks)){
+    offered=chunkCandidates(sentences,config)
+  }else{
+    const sources=new Map()
+    for(const w of syntax){
+      const values=w.slots.filter(s=>s[1]==='str').map(s=>s[2])
+      if(config.literalParts){
+        for(const field of [...values]){
+          for(const word of field.split(/\s+/u)){
+            const part=word.replace(/^[.,;:!?()\[\]{}"‘’“”]+|[.,;:!?()\[\]{}"‘’“”]+$/gu,'')
+            if(part)values.push(part)
           }
         }
       }
+      const nominal=config.copyGroup
+      const deps=all(w,nominal.parts)
+      if(w.type===nominal.type&&deps.length){
+        const parts=[...deps,get(w,nominal.head)]
+        values.push(parts.join(' '))
+        // All contiguous subgroups are independent options. The projection never checks a label or a goal.
+        if(config.nominalSpans){
+          for(let first=0;first<parts.length;first++){
+            for(let end=first+2;end<=parts.length;end++){
+              if(end-first<parts.length)values.push(parts.slice(first,end).join(' '))
+            }
+          }
+        }
+      }
+      for(const value of values){
+        if(!sources.has(value))sources.set(value,new Set())
+        sources.get(value).add(w.id)
+      }
     }
-    for(const value of values){
-      if(!sources.has(value))sources.set(value,new Set())
-      sources.get(value).add(w.id)
-    }
+    // The archived interview trajectories are replayed without the linked values (tools/interview/sequence.mjs).
+    if(config.valueProjection!=='nominal-v1')linkedValues(syntax,config.copyGroup,sources)
+    offered=config.sourceOrder&&sentences.length?sourceValues(sentences,sources):sources
+    // Version 15 of execution: words side by side that the reading divides, as one value more (adjacent.mjs).
+    if(config.adjacentValues&&sentences.length)for(const [value,ids] of adjacentValues(sentences,[...offered.keys()]))offered.set(value,ids)
+    // Version 19: a text to be written that is no nominal, as one value more (said-values.mjs).
+    if(config.saidValues&&sentences.length)for(const [value,ids] of saidValues(sentences,[...offered.keys()]))offered.set(value,ids)
   }
-  // The archived interview trajectories are replayed without the linked values (tools/interview/sequence.mjs).
-  if(config.valueProjection!=='nominal-v1')linkedValues(syntax,config.copyGroup,sources)
-  const offered=config.sourceOrder&&sentences.length?sourceValues(sentences,sources):sources
-  // Version 15 of execution: words side by side that the reading divides, as one value more (adjacent.mjs).
-  if(config.adjacentValues&&sentences.length)for(const [value,ids] of adjacentValues(sentences,[...offered.keys()]))offered.set(value,ids)
-  // Version 19: a text to be written that is no nominal, as one value more (said-values.mjs).
-  if(config.saidValues&&sentences.length)for(const [value,ids] of saidValues(sentences,[...offered.keys()]))offered.set(value,ids)
   // By default the values are laid out in alphabetical order, so the place of a name among them changes with its
   // spelling. valueOrder 'text' keeps the order in which the reading meets them.
   for(const value of config.valueOrder==='text'?[...offered.keys()]:[...offered.keys()].sort(sort)){
