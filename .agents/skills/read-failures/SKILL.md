@@ -9,7 +9,7 @@ The coordinator gives: the model (archive and its hash), the sets to read, and t
 
 `S=/home/salboaie/work/sopworlds`, `M=$S/wireVM-webmeet`; from `$M`, `. tools/simulation/starts162/home.sh` sets `BATCH` and `CASES`.
 
-1. Read `AGENTS.md`, `status.md` ("Known wrong on the page"), `$S/nlu-demo/benchmarks/webmeet/results/context/README.md` and `results/context/starts162/README.md`, and the `README.md` of each case set. A set marked "read totals only" or "independent" (today `graph-requests`, `references`) is not read case by case: give its totals and stop there. Development sets may be read. Sealed sets of the reviewer are not yours.
+1. Read `AGENTS.md`, the "Known wrong" note in the newest section of `$S/nlu-demo/benchmarks/webmeet/results/context/release162/README.md`, `$S/nlu-demo/benchmarks/webmeet/results/context/README.md` and `results/context/starts162/README.md`, and the `README.md` of each case set. A set marked "read totals only" or "independent" (today `graph-requests`, `references`) is not read case by case: give its totals and stop there. Development sets may be read. Sealed sets of the reviewer are not yours.
 2. Per-case results:
    - `tools/simulation/starts162/evaluate.sh` writes `OUT.json` (merged) with `rows`: `id, exact, right, missingNode, extraNode, lostNode, got, links, wanted, status, program` (the calls the model wrote);
    - `messages.mjs` writes, per archive, `rows` with `id, right, exact, destroyed`;

@@ -9,7 +9,7 @@ The coordinator gives: the model (`wireVSS`, `toolVSS`, `textVSA`), what it star
 
 `S=/home/salboaie/work/sopworlds`, `M=$S/wireVM-webmeet`, `P=$S/external/Ploinky-Worker/bin/pworker.mjs`, and always `export PWORKER_HOME=$S/.pworker-home`. The job kind `tools/simulation/starts162/jobs/starts162-policy.md` runs in `$M` (its `cwd` is fixed): the fit uses the code committed or present in that checkout, not your worktree. Say so if your change is not there.
 
-1. Read `AGENTS.md` whole (sections "Whole-menu coverage", "One current model per architecture"), `PLAN.md` and `status.md`. Write down the parent: `sha256sum PARENT.zip` must equal the hash in `status.md`; a fit from another checkpoint is a diagnostic, and the report says so.
+1. Read `AGENTS.md` whole (sections "Whole-menu coverage", "One current model per architecture") and the latest entry in `$S/nlu-demo/benchmarks/webmeet/results/context/release162/README.md`. Write down the parent: `sha256sum PARENT.zip` must match the published hash in `release162/README.md` (or the commit/run record for an unreleased baseline); a fit from another checkpoint is a diagnostic, and the report says so.
 2. Leakage check, from `$M`: `. tools/simulation/starts162/home.sh; python3 tools/check-batch.py $BATCH $S/nlu-demo/benchmarks/webmeet/cases/context` (runs across all case sets under `cases/context/`, supporting `.jsonl.gz` and skipping `sol`/`opus`). It must end with `ok`. If it fails on non-trivial overlap, no fit: report the exact line.
 3. Pack (CPU; one list of words for all drawing folders):
    - `node tools/simulation/starts162/shown-words.mjs --write $M/runs/vNN/shown-words.json`
