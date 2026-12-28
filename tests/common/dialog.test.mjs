@@ -3,7 +3,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {installCircuits} from '../../models/common/circuit-policy.mjs'
-import {activeModules,classifyOutcome} from '../../wireVMTools/common/dialog.mjs'
+import {activeModules,classifyOutcome,ackFallbackModule} from '../../wireVMTools/common/dialog.mjs'
+import {acknowledgement} from '../../wireVMTools/misc/acknowledge.mjs'
 import {chunkReading} from '../../models/common/chunker-reading.mjs'
 import {openModel} from '../../models/common/release.mjs'
 import {withCourtesy} from '../../wireVMTools/misc/acknowledgement.mjs'
@@ -497,4 +498,74 @@ test('reply allows draw-sketch only when nothing was done, and multiple modules 
     assert.ok(out.calls.some(c=>c.origin==='mod-b'&&c.type==='tool.draw-sketch'))
     assert.ok(out.presentation.text.includes('Sounds busy.'))
   }finally{await close()}
+})
+
+test('ackFallbackModule fills bare STOP when smallTalk is unsure, leaves non-empty replies untouched, and exposes unhandledParts',async()=>{
+  const s0=start(initial([]))
+  const r1=makeReading('Quiet afternoon today')
+  const fb=ackFallbackModule(acknowledgement)
+  const unsureSt={name:'smallTalk',reply:()=>({action:'pass',doubt:{act:{margin:0.04}}})}
+
+  // Bare STOP (0 calls, empty response) + unsure smallTalk -> ack-fallback supplies reply
+  const mBare={async run(rt,state){
+    return {session:{...state,index:state.index+2},calls:[],receipts:[],observations:[],changed:false,response:'',
+      presentation:{text:'',sources:[],citations:[],knowledge:false},decisions:1}
+  }}
+  installCircuits(mBare)
+  const outBare=await mBare.run({dialog:[unsureSt,fb]},s0,r1)
+  assert.equal(outBare.dialogReplaced,true)
+  assert.equal(outBare.dialogSpoke,true)
+  assert.ok(outBare.presentation.text.length>0)
+  const fbEvent=outBare.dialog.find(e=>e.module==='ack-fallback')
+  assert.ok(fbEvent)
+  assert.equal(fbEvent.origin,'ack-fallback')
+  assert.equal(fbEvent.replaced,true)
+
+  // Non-empty reply from smallTalk -> ack-fallback passes
+  const sureSt={name:'smallTalk',reply:()=>({action:'reply',reply:'Sounds peaceful.',replace:true})}
+  const mSure={async run(rt,state){
+    return {session:{...state,index:state.index+2},calls:[],receipts:[],observations:[],changed:false,response:'',
+      presentation:{text:'',sources:[],citations:[],knowledge:false},decisions:1}
+  }}
+  installCircuits(mSure)
+  const outSure=await mSure.run({dialog:[sureSt,fb]},s0,r1)
+  assert.equal(outSure.presentation.text,'Sounds peaceful.')
+  assert.equal(outSure.dialog.some(e=>e.module==='ack-fallback'),false)
+
+  // Two-part message via real assembleCircuits: Part 1 changed (via draw.result observation), Part 2 did nothing -> unhandledParts has Part 2
+  const rPart1=makeReading('Add Kiln')
+  const rPart2=makeReading('Long afternoon')
+  const rTwo=[rPart1[0],rPart2[0]]
+  let seenUnhandled=null,step=0
+  const spy={name:'spy',reply(ctx){seenUnhandled=ctx.unhandledParts;return {action:'pass'}}}
+  const mTwo={async run(rt,state){
+    if(step++===0){
+      return {
+        session:{...state,index:state.index+2},
+        calls:[{type:'tool.draw-node',args:{}}],
+        receipts:[],
+        observations:[wire('d1','draw.result',ref('by','t1'),atom('status','changed'),str('text','I added “Kiln”.'))],
+        changed:true,
+        response:'I added “Kiln”.',
+        presentation:{text:'I added “Kiln”.',sources:[],citations:[],knowledge:false},
+        decisions:1
+      }
+    }
+    return {
+      session:{...state,index:state.index+2},
+      calls:[],
+      receipts:[],
+      observations:[],
+      changed:false,
+      response:'',
+      presentation:{text:'',sources:[],citations:[],knowledge:false},
+      decisions:1
+    }
+  }}
+  installCircuits(mTwo)
+  const outTwo=await mTwo.run({dialog:[spy,fb]},s0,rTwo)
+  assert.equal(seenUnhandled.length,1)
+  assert.equal(seenUnhandled[0].index,2)
+  assert.equal(seenUnhandled[0].chunks.length,1)
+  assert.equal(outTwo.dialog?.some(e=>e.module==='ack-fallback')??false,false)
 })

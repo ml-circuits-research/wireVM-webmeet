@@ -72,7 +72,8 @@ export function classifyOutcome(result,policyCalls){
     Boolean(result?.session?.world?.waiting?.length)||
     obs.some(w=>(w.type==='draw.result'||w.type==='vm.result')&&get(w,'status')==='question')||
     receipts.some(r=>r?.status==='question'||r?.resolution?.decision==='ask')
-  const changed=Boolean(result?.changed)
+  const changed=Boolean(result?.changed)||
+    obs.some(w=>w.type==='draw.result'&&get(w,'status')==='changed')
   const answered=!changed&&!error&&(calls.some(c=>c.type!=='tool.dialog-reply')||question||unchanged||refused)
   const nothing=!changed&&!answered&&!refused&&!error
   const outcome=error?'refused':changed?'changed':answered?'answered':'nothing'
@@ -241,6 +242,14 @@ export async function dialogReply(runtime,before,reading,result,started,priorRep
   const startObs=started?.observations??[]
   const events=[...(started?.events??[])]
   const status=classifyOutcome(result,policyCalls)
+  const unhandledParts=Array.isArray(result.circuits)&&result.circuits.length===reading.length
+    ?result.circuits.flatMap((c,i)=>{
+      const ps=classifyOutcome(c,c.calls)
+      return ps.nothing&&!ps.protectedReply?[{index:i+1,reading:[reading[i]],chunks:[chunks[i]],calls:c.calls??[]}]:[]
+    })
+    :status.nothing&&!status.protectedReply
+      ?[{index:1,reading,chunks,calls:policyCalls}]
+      :[]
   let current=result.error?before:(result.session??before)
   const extraCalls=[],extraReceipts=[],extraObs=[]
   let changed=Boolean(result.changed)
@@ -256,6 +265,9 @@ export async function dialogReply(runtime,before,reading,result,started,priorRep
       calls:[...startCalls,...policyCalls,...extraCalls],
       policyCalls:[...policyCalls],
       receipts:[...startReceipts,...(result.receipts??[]),...extraReceipts],
+      unhandledParts:[...unhandledParts],
+      hasReply:Boolean(response.trim()),
+      replyState:current?.story?.reply??null,
       ...status
     })
     const decision=await mod.reply(ctx)
@@ -332,5 +344,17 @@ export async function dialogReply(runtime,before,reading,result,started,priorRep
     dialogReplaced:replaced,
     dialogSpoke:spoke,
     ...(smallTalkEntry?{smallTalk:smallTalkEntry}:{})
+  }
+}
+
+export function ackFallbackModule(acknowledge){
+  return {
+    name:'ack-fallback',
+    reply(ctx){
+      if(typeof acknowledge!=='function'||!ctx.nothing||ctx.protectedReply||ctx.hasReply)return {action:'pass'}
+      const ack=acknowledge(ctx.replyState?{reply:ctx.replyState}:{},ctx.reading)
+      const wording=typeof ack?.wording==='string'?ack.wording.trim():''
+      return wording?{action:'reply',reply:wording,replace:true}:{action:'pass'}
+    }
   }
 }
