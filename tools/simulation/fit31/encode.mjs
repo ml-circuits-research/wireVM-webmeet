@@ -37,13 +37,15 @@ if(process.env.WEBMEET_CHAT_RULES==='1')Object.assign(runtime.host,{reuseNodes:t
   parameterRules:{name:true,arrow:true,pairs:true,property:true,size:true,lookup:true}})
 // WEBMEET_EXECUTION: the rows are encoded for that version of execution, as the page will run it.
 const run=process.env.WEBMEET_EXECUTION?execution(Number(process.env.WEBMEET_EXECUTION)):null
+const useChunker=Boolean(process.env.WEBMEET_CHUNKER)
 if(run)Object.assign(runtime.host,run.host)
+if(useChunker)runtime.host.syntacticChunker=true
 if(run?.extensions)runtime.host.extensions=true
 if(run?.setTargets)runtime.host.setTargets=run.setTargets
 const ordered=process.env.WEBMEET_ORDERED==='1'
-const currentReader=ordered?await import('../contrasts74/reader.mjs'):null
+const currentReader=ordered&&!useChunker?await import('../contrasts74/reader.mjs'):null
 if(ordered){
-  runtime.readReply=currentReader.readReply
+  runtime.readReply=useChunker?async()=>'':currentReader.readReply
   Object.assign(runtime.host,{nominalSpans:true,sourceOrder:true,discussionFocus:true,partialResults:true})
 }
 runtime.inputCondition = condition
@@ -54,6 +56,7 @@ const cfg = active.lib.config
 if(run)versionEncoder(run,cfg)
 const codec = encoder(active)
 const log = await open(path, 'wx')
+const wordsLog = process.env.WEBMEET_WORDS ? await open(process.env.WEBMEET_WORDS, 'wx') : null
 const sha = x => createHash('sha256').update(JSON.stringify(x)).digest('hex')
 const board = scene => [scene.objects, scene.bars]
 const base = constantFeatures(cfg)
@@ -68,18 +71,35 @@ function queryDigest(enc, end) {
   return sha(inputRoles(values,input,base.length + enc.worldCount,base.length + end))
 }
 
-async function execute(state, reading, calls, expectedStart, expectedInput) {
+async function execute(state, reading, calls, expectedStart, expectedInput, wordRow) {
   const tx = request(active,state,reading)
   if(expectedStart)assert.equal(sha([tx.enc.features,tx.enc.handles]),expectedStart)
   // What the policy was shown when the row was built, in its conversation, is what it is shown here.
   if(expectedInput)assert.equal(sha([tx.enc.features]),expectedInput)
+  let wordsEntry
+  if(wordRow){
+    const known=tx.enc.handles.length-tx.enc.features.length
+    const at=new Map(tx.enc.handles.map((h,i)=>[h,i-known]).filter(([,i])=>i>=0))
+    const wanted=t=>t==='vm.value'||t==='vm.evidence'||t.startsWith('syntax.')
+    const wires=[]
+    for(const w of tx.inputWires)if(at.has(w.id)&&wanted(w.type)){
+      const refs=w.slots.filter(s=>s[1]==='ref'&&at.has(s[2])).map(s=>at.get(s[2]))
+      wires.push([at.get(w.id),w.type,w.type==='vm.value'?String(w.slots.find(s=>s[0]==='text')?.[2]??''):'',refs])
+    }
+    if(useChunker)for(const w of tx.markers)if(w.type==='profile.live-source'&&at.has(w.id)){
+      const refs=w.slots.filter(s=>s[1]==='ref'&&at.has(s[2])).map(s=>at.get(s[2]))
+      wires.push([at.get(w.id),w.type,'',refs])
+    }
+    const words=reading.flatMap((rows,s)=>(rows.sourceOrder??[]).map((o,k)=>[o.value,(o.wires??[]).map(x=>at.get('u'+s+'.'+x)??-1),+(!k||!!o.boundary)]))
+    wordsEntry={id:wordRow.id,cells:tx.enc.features.length,world:tx.enc.worldCount,say:wordRow.say,...(useChunker?{noLiveSource:true}:{}),words,wires}
+  }
   const targets = []
   for (const call of calls) {
     targets.push(wireTarget(cfg,tx.enc,call))
     await tx.step(call)
   }
   targets.push(wireTarget(cfg,tx.enc,null))
-  return {enc:tx.enc, targets, ...tx.finish(), observations:tx.observations, calls}
+  return {enc:tx.enc, targets, ...tx.finish(), observations:tx.observations, calls, wordsEntry}
 }
 
 const recorded1=run?editorExecution():null
@@ -87,6 +107,10 @@ function asRecorded(on){
   for(const host of new Set([runtime.host,active.host])){
     for(const key of Object.keys(run.host))delete host[key]
     Object.assign(host,structuredClone(on?recorded1:run.host))
+    if(useChunker){
+      host.syntacticChunker=!on
+      if(on)host.inputView={world:'rest',requests:false,replies:false}
+    }
     if(on&&process.env.WEBMEET_STATES_MISSES==='1')host.statesMisses=true
   }
   if(on)delete cfg.words
@@ -146,24 +170,25 @@ async function prepare(row) {
     // operations. The legacy path kept only the last return from finish().
     // Turns recorded with their committed replies carry an id and the hash of their input; earlier batches
     // recorded the last reply only.
-    const result = process.env.WEBMEET_COMMITTED_HISTORY==='1'&&(past.id&&past.expectedStart||!run)
+    const result = !useChunker&&process.env.WEBMEET_COMMITTED_HISTORY==='1'&&(past.id&&past.expectedStart||!run)
       ? await (await import('../paths100/recorded.mjs')).recorded(active,state,past)
-      : await active.remember(await execute(state,sentences(past.syntax,past.sourceOrder),past.calls,past.expectedStart))
+      : await active.remember(await execute(state,sentences(past.syntax,past.sourceOrder,past.chunks),past.calls,useChunker?undefined:past.expectedStart))
     assert.deepEqual(past.after,result.session.scene)
     if(ordered&&past.afterDigest)assert.equal(sha(result.session.scene),past.afterDigest)
-    assert(past.reply === result.presentation.text || past.reply === result.response)
+    if(!useChunker)assert(past.reply === result.presentation.text || past.reply === result.response)
     state = result.session
   }
   if(run&&row.history.length)asRecorded(false)
   assert.deepEqual(state.scene,row.scene)
   assert.equal(state.focus,row.focus ?? '')
   const snapshot = sha(state.scene)
-  const syntax = sentences(row.syntax,row.sourceOrder)
+  if(useChunker)assert(row.chunks,'Chunker mode requires row.chunks')
+  const syntax = sentences(row.syntax,row.sourceOrder,row.chunks)
   // The recorded hash of the input is that of 23 December; a row built for a later version carries its own.
   // A row whose taught calls a correcting rule of the tool would change is carried out without those rules: build.mjs.
   const rules=active.host.parameterRules
   if(row.rulesOff)active.host.parameterRules={...rules,...Object.fromEntries(row.rulesOff.map(k=>[k,false]))}
-  let r = await execute(state,syntax,row.calls,run?undefined:row.expectedStart,row.expectedInput)
+  let r = await execute(state,syntax,row.calls,run?undefined:row.expectedStart,row.expectedInput,wordsLog?row:null)
   active.host.parameterRules=rules
   if(process.env.RELABEL54){
     const {relabel}=await import('../relabel54/plan.mjs')
@@ -192,6 +217,7 @@ async function prepare(row) {
       audit.links=agreement(first,enc.worldCount,i=>items[i].edges,base.length)
     }
     await log.writeFile(JSON.stringify(audit)+'\n')
+    if(wordsLog&&r.wordsEntry)await wordsLog.writeFile(JSON.stringify(r.wordsEntry)+'\n')
     return r
   }
   const prefix = row.calls.slice(0,-1)
@@ -236,6 +262,7 @@ async function prepare(row) {
   }
   assert.equal(sha(state.scene),audit.before)
   await log.writeFile(JSON.stringify(audit)+'\n')
+  if(wordsLog&&r.wordsEntry)await wordsLog.writeFile(JSON.stringify(r.wordsEntry)+'\n')
   return r
 }
 
@@ -277,6 +304,7 @@ try {
   }
 } finally {
   await log.close()
+  if(wordsLog)await wordsLog.close()
   await closeReader()
   if(currentReader)await currentReader.close()
   await runtime.lib.close()

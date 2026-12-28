@@ -9,25 +9,30 @@ OUT=$1; COPIES=$2; PROCS=$3; LANES=${4:-64}
 mkdir -p "$OUT"
 export BATCH WEBMEET_EXECUTION=${WEBMEET_EXECUTION:-20} OMP_NUM_THREADS=1
 [ -n "${WEBMEET_SHOWN:-}" ] && export WEBMEET_SHOWN
-[ -f "$BATCH/overlay/sketch.jsonl" ] && export SKETCH_OVERLAY=$BATCH/overlay/sketch.jsonl
-[ -f "$BATCH/overlay/teller.jsonl" ] && export TELLER_OVERLAY=$BATCH/overlay/teller.jsonl
-[ -f "$BATCH/overlay/courtesy.jsonl" ] && export COURTESY_OVERLAY=$BATCH/overlay/courtesy.jsonl
+[ -n "${WEBMEET_CHUNKER:-}" ] && export WEBMEET_CHUNKER
 if [ "${FRAMES:-}" = absent ]; then
   python3 $D/absent.py "$OUT/absent.jsonl" "$BATCH"/authored/conv-*.jsonl | cut -c1-200
   F=$OUT/absent.jsonl
 else
+  [ -f "$BATCH/overlay/sketch.jsonl" ] && export SKETCH_OVERLAY=$BATCH/overlay/sketch.jsonl
+  [ -f "$BATCH/overlay/teller.jsonl" ] && export TELLER_OVERLAY=$BATCH/overlay/teller.jsonl
+  [ -f "$BATCH/overlay/courtesy.jsonl" ] && export COURTESY_OVERLAY=$BATCH/overlay/courtesy.jsonl
   F=${FRAMES:-$(ls "$BATCH"/authored/*.jsonl | paste -sd,)}
 fi
 export F OUT COPIES LANES LABELS=${LABELS:-$BATCH/names.jsonl}
 one(){
   [ -e "$OUT/done-$1" ] && return
   rm -f "$OUT/rows-$1.jsonl"
-  if nice -n 15 node --import ./tools/simulation/starts162/hooks.mjs tools/simulation/starts162/build.mjs "$F" "$LABELS" "$OUT/rows-$1.jsonl" "$COPIES" "$1" "$LANES" > "$OUT/build-$1.log" 2>&1 < /dev/null; then
+  if nice -n 10 node --import ./tools/simulation/starts162/hooks.mjs tools/simulation/starts162/build.mjs "$F" "$LABELS" "$OUT/rows-$1.jsonl" "$COPIES" "$1" "$LANES" > "$OUT/build-$1.log" 2>&1 < /dev/null; then
     touch "$OUT/done-$1"
   else
     echo "lane $1 failed: $(grep -m1 rror "$OUT/build-$1.log" | cut -c1-250)"
   fi
 }
 export -f one
-seq 0 $((LANES-1)) | xargs -P "$PROCS" -I{} bash -c 'one {}'
+if [ -n "${ONLY_LANES:-}" ]; then
+  printf '%s\n' $ONLY_LANES | xargs -P "$PROCS" -I{} bash -c 'one {}'
+else
+  seq 0 $((LANES-1)) | xargs -P "$PROCS" -I{} bash -c 'one {}'
+fi
 echo "lanes $(ls "$OUT"/done-* 2>/dev/null | wc -l)/$LANES $(git log --format=%h -1) $(date +%H:%M:%S) BUILT"

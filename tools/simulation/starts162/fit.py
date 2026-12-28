@@ -17,6 +17,7 @@ def pack(scene, folder):
     os.environ.update(WEBMEET_ACK='1', WEBMEET_ORDERED='1', WEBMEET_NOMINAL_SPANS='1', WEBMEET_COMPOSE_KNOWLEDGE='1',
                       WEBMEET_COMMITTED_HISTORY='1', WEBMEET_EXECUTION=os.environ.get('WEBMEET_EXECUTION', '20'), NODE_OPTIONS='--import '+str(here/'hooks.mjs'))
     folder.mkdir(parents=True)
+    if os.environ.get('WEBMEET_CHUNKER'): os.environ['WEBMEET_WORDS'] = str(folder/'words.jsonl')
     # The version of execution the rows are packed for; a fit reads it and writes it into its weights.
     (folder.parent/'execution.txt').write_text(os.environ['WEBMEET_EXECUTION']+'\n')
     # The list of words the policy is shown goes with the packs, and from them into the archive.

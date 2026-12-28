@@ -348,7 +348,7 @@ for k in range(1, passes+1):
     if form and not (mode == 'toolVSS' and layers): continue
     dest = out.with_name(f'{out.name}-pass{k}.zip')
     # menu: the menu the archive was fitted with, which is wider than the parent's when tools were appended.
-    params = {**info['simulation'], **({'shown': shown} if shown else {}), 'menu': menu['dataset'], 'execution': execution, 'source': f.digest(parent), 'corpus': 'mass38-repair112', 'seed': seed, 'lr': rate, **({'names': swap} if swap else {}),
+    params = {**info['simulation'], **({'shown': shown} if shown else {}), **({'courtesy': True} if os.environ.get('COURTESY') else {}), 'menu': menu['dataset'], 'execution': execution, 'source': f.digest(parent), 'corpus': 'mass38-repair112', 'seed': seed, 'lr': rate, **({'names': swap} if swap else {}),
               'steps': n, 'continues': Path(os.environ['START']).name if os.environ.get('START') else None, 'agreement': agreement, 'starts162': dict(trial=dest.stem, folders=[str(p.relative_to(runs)) for p in folders], passes=k, leftOut=left_seen)}
     weights = {key: v.cpu() for key, v in model.state_dict().items() if not key.startswith(('messages.', *(textvsa.INSIDE if said else ())))}; weights['messages.weight'] = model.messages.weight.detach().cpu().clone()
     f.pack_weights(dest, weights,

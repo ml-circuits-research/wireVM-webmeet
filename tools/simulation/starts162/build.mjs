@@ -12,6 +12,7 @@ import {profile} from '../../../wireVMTools/profiling/index.mjs'
 import {policy} from '../arms.mjs'
 import {aligned,readReply,close} from '../contrasts74/reader.mjs'
 import {sentences} from '../../../models/common/training/translate.mjs'
+import {chunkProjector} from '../../../wireVMTools/common/chunker-input.mjs'
 import {request} from '../../../wireVMTools/common/inference.mjs'
 import {get,all,serialize} from '../../../wireVMTools/common/wires.mjs'
 import {wireTarget,allowedPointer} from '../../../wireVMTools/common/policy-contract.mjs'
@@ -59,8 +60,10 @@ const polite=process.env.COURTESY_OVERLAY?load(process.env.COURTESY_OVERLAY):[]
 // The acknowledgement is worded as with the acknowledgement alone; the courtesies are enabled for ["reply",KIND].
 const {runtime}=await openModel('wireVSS',{weights:false,tools:withCourtesy,observer:'typed'})
 // Rows are built for one version of execution: what is taught is what the tools and the encoder of that version do.
-const run=execution(Number(process.env.WEBMEET_EXECUTION??20)),project=run.project
+const useChunker=Boolean(process.env.WEBMEET_CHUNKER)
+const run=execution(Number(process.env.WEBMEET_EXECUTION??20)),project=useChunker?chunkProjector:run.project
 Object.assign(runtime.host,{sourceOrder:true,nominalSpans:true},run.host)
+if(useChunker)runtime.host.syntacticChunker=true
 if(run.extensions)runtime.host.extensions=true
 if(run.setTargets)runtime.host.setTargets=run.setTargets
 Object.assign(runtime,{inputCondition:'input4',readReply})
@@ -103,8 +106,8 @@ function harm(say,calls,r,why){
   need(false,why)
 }
 async function teach(state,input,goal,row,itFirst){
-  const {syntax,sourceOrder}=input
-  const tx=request(active,state,sentences(syntax,sourceOrder))
+  const {syntax,sourceOrder,chunks}=input
+  const tx=request(active,state,sentences(syntax,sourceOrder,chunks))
   // The first word of a sentence is capitalised. The name is still the same.
   const values=tx.inputWires.filter(w=>w.type==='vm.value')
   const value=label=>(values.find(w=>get(w,'text')===label)??values.find(w=>low(get(w,'text')??'')===low(label)))?.id
@@ -147,7 +150,7 @@ async function teach(state,input,goal,row,itFirst){
   if(JSON.stringify(drawn)!==JSON.stringify(goal.edges.map(e=>e.map(low)))||goal.nodes.some(n=>!labels.includes(low(n))))
     harm(row.say,calls,r,'tool changed a right call')
   const done=await active.remember(r),after=done.session
-  return {state:after,row:{...row,syntax,sourceOrder,scene:state.scene,focus:state.focus,mentions:state.mentions??[],expectedStart,expectedInput,calls,
+  return {state:after,row:{...row,syntax,sourceOrder,...(chunks?{chunks}:{}),scene:state.scene,focus:state.focus,mentions:state.mentions??[],expectedStart,expectedInput,calls,
     reply:done.presentation.text,replySyntax:done.replySyntax,after:after.scene,afterDigest:digest(after.scene),
     afterFocus:after.focus,targets}}
 }
@@ -167,7 +170,7 @@ async function example(frame,labels,key,others=[]){
   const idle=g=>!g.nodes.length&&!g.edges.length
   try{rows.push((await (idle(goal)?perform(before,read,[],{...base,id:id+'-w',history:[]}):lesson(before,read,goal,{...base,id:id+'-w',history:[]}))).row);tally('whole')}
   catch(e){if(!(e instanceof Skip))throw e;tally('whole: '+e.message);return rows}
-  const parts=project([sentences(read.syntax,read.sourceOrder)[0]]).parts
+  const parts=project(useChunker?sentences(read.syntax,read.sourceOrder,read.chunks):[sentences(read.syntax,read.sourceOrder)[0]]).parts
   if(parts.length<2)return rows
   try{
     const placed=positions(say,parts.map(p=>p.flatMap(u=>u.sourceOrder))),where=placed.flat()
@@ -193,9 +196,9 @@ async function example(frame,labels,key,others=[]){
     for(const [i,p] of parts.entries()){
       // A part left without a task by the cut is not a remark: "Make me a box" before "and label it Foundry".
       if(idle(goals[i])){need(i,'opening part without a task');tally('part without a task');break}
-      const input={syntax:p.map(u=>u.map(serialize).join('\n')).join(' || '),sourceOrder:p.length>1?p.map(u=>u.sourceOrder):p[0].sourceOrder}
+      const input={syntax:p.map(u=>u.map(serialize).join('\n')).join(' || '),sourceOrder:p.length>1?p.map(u=>u.sourceOrder):p[0].sourceOrder,...(useChunker?{chunks:p.length>1?p.map(u=>u.chunks):p[0].chunks}:{})}
       const same=x=>digest([request(active,state,x).enc.features])
-      assert.equal(same(sentences(input.syntax,input.sourceOrder)),same(p),'part encoding differs from the chat')
+      assert.equal(same(sentences(input.syntax,input.sourceOrder,input.chunks)),same(p),'part encoding differs from the chat')
       const r=await lesson(state,input,goals[i],{...base,kind:base.kind+'-part',id:id+'-p'+i,history:structuredClone(history)})
       made.push(r.row)
       const {history:_,targets:__,...past}=r.row
@@ -232,10 +235,11 @@ const opening=new Set([...parameterBook.determiner,...expressions.flatMap(e=>e.t
 const alone=new Set([...'what whatever who whoever where wherever'.split(' '),...Object.keys(registerBook.group),...Object.keys(registerBook.order),'others','cards','blocks','tiles','shapes','nodes','boxes','vertices',
   ...Object.keys(active.host.book.shape).flatMap(k=>[k+'s',k+'es'])])
 async function act(state,input,ops,row,mode){
-  const {syntax,sourceOrder}=input
+  const {syntax,sourceOrder,chunks}=input
   const told=ops.filter(o=>toAssistant.has(o[0]))
   ops=ops.filter(o=>!toAssistant.has(o[0]))
-  const tx=request(active,state,sentences(syntax,sourceOrder))
+  const reading=()=>sentences(syntax,sourceOrder,chunks)
+  const tx=request(active,state,reading())
   const values=tx.inputWires.filter(w=>w.type==='vm.value'),said=w=>low(get(w,'text')??'')
   const value=label=>(values.find(w=>get(w,'text')===label)??values.find(w=>said(w)===low(label)))?.id
   const before=state.scene.objects,ids=new Map(before.filter(o=>o.kind==='node').map(o=>[low(o.label),o.id]))
@@ -245,7 +249,8 @@ async function act(state,input,ops,row,mode){
   const register={mentions:(state.mentions??[]).filter(k=>before.some(o=>o.id===k)),focus:state.focus??'',groups:state.namedGroups}
   const namedNow=before.filter(o=>o.kind==='node'&&value(o.label)).map(o=>o.id)
   const asked=new Set(ops.filter(o=>o[0]==='colour'||o[0]==='shape').map(o=>' '+low(o[2])+' '))
-  const text=' '+(sourceOrder??[]).map(p=>low(String(p.value??''))).join(' ')+' '
+  const flatOrder=Array.isArray(sourceOrder?.[0])?sourceOrder.flat():(sourceOrder??[])
+  const text=' '+flatOrder.map(p=>low(String(p.value??''))).join(' ')+' '
   const points=expressions.some(e=>!asked.has(e)&&text.includes(e))
   // A deletion is taught only where the message itself says it. "Mentor as well.", "ditto Load Balancer", "Then the
   // node itself." carry over the operation of the message before, which the policy is not shown. Of such messages
@@ -253,7 +258,7 @@ async function act(state,input,ops,row,mode){
   // fits learned to delete at "X as well": 10 to 14 of 160 development cases of two messages lost a node that way
   // (25 December). The sign that the message says it is the one that the tool of the page asks for (removal.mjs): until
   // 26 December, 19:10, a list of its own stood here, and "Lose the middle one" was refused as said without a word.
-  if(ops.some(o=>o[0]==='delete'))need(asksRemoval(requestScope(sentences(syntax,sourceOrder))),'deletion said without a word of removing')
+  if(ops.some(o=>o[0]==='delete'))need(asksRemoval(requestScope(reading())),'deletion said without a word of removing')
   // New nodes come first, as in the rest of the training set, unless a name changes hands here.
   if(!later.size)ops=[...ops.filter(o=>o[0]==='node'),...ops.filter(o=>o[0]!=='node')]
   let serial=state.scene.serial
@@ -276,7 +281,7 @@ async function act(state,input,ops,row,mode){
   const shuts=d=>parameterBook.onlyWord.includes(said(values.find(w=>w.id===d.query)).split(' ')[0])
   const taken=[]
   const describing=(fits=itself)=>values.filter(w=>fits(said(w))).map(w=>{
-    const context=requestScope(sentences(syntax,sourceOrder))
+    const context=requestScope(reading())
     context.references=[...known].map(k=>({id:k}))
     context.notes.push(...taken)
     if(state.namedGroups)context.spoken=state.namedGroups.slice(1).flat()
@@ -389,7 +394,7 @@ async function act(state,input,ops,row,mode){
     const edgeWord=k=>lookupBook.kind[k]==='edge'||parameterBook.nodeWord.includes(k)&&!parameterBook.nodeNoun.includes(k)
     const words=values.filter(w=>said(w).split(' ').some(k=>edgeWord(k)||k==='one')).sort((x,y)=>said(y).split(' ').some(edgeWord)-said(x).split(' ').some(edgeWord))
     for(const w of words){
-      const context=requestScope(sentences(syntax,sourceOrder))
+      const context=requestScope(reading())
       context.references=[...known].map(k=>({id:k}));context.notes.push(...taken)
       if(state.namedGroups)context.spoken=state.namedGroups.slice(1).flat()
       let r
@@ -494,7 +499,7 @@ async function act(state,input,ops,row,mode){
     if(run.length<2||run.every(o=>value(o[1])&&value(o[2])))return
     const meant=run.map(o=>[...want].find(([,e])=>e.kind==='edge'&&e.start===ids.get(low(o[1]))&&e.end===ids.get(low(o[2])))?.[0])
     if(meant.some(k=>!k))return
-    const context=()=>Object.assign(requestScope(sentences(syntax,sourceOrder)),{references:[...known].map(id=>({id}))})
+    const context=()=>Object.assign(requestScope(reading()),{references:[...known].map(id=>({id}))})
     const query=values.filter(w=>said(w).split(' ').some(k=>lookupBook.kind[k]==='edge'||parameterBook.nodeWord.includes(k)&&!parameterBook.nodeNoun.includes(k))).sort((x,y)=>said(x).length-said(y).length).find(w=>{
       const r=findParameters(active.host,state.scene,get(w,'text'),state.focus??'',context())
       return r.objects.length===meant.length&&r.objects.every(k=>meant.includes(k))
@@ -772,7 +777,7 @@ async function act(state,input,ops,row,mode){
       // ["count",3,{name:"payment"}] for "3 payment nodes". The policy points at the group of words that holds the
       // number and the word for nodes, or at its nearest piece; the node tool reads it. The piece is one from which
       // the tool reads what is declared, so a message that the tool reads otherwise gives no row.
-      const {name:own,...look}=b??{},context=requestScope(sentences(syntax,sourceOrder))
+      const {name:own,...look}=b??{},context=requestScope(reading())
       const reads=w=>{
         const q=quantityOf(active.host,context,said(w))
         return q&&q.count===a&&low(q.stem.trim())===low(own??parameterBook.seriesStem)&&
@@ -910,7 +915,7 @@ async function act(state,input,ops,row,mode){
   if(!layout)for(const ok of holds)sure(ok(objects),'editor: other place')
   const done=await active.remember(r),after=done.session
   // story: what the virtual machine keeps of the discussion beside the drawing: the switch, the speaker's node.
-  return {state:after,row:{...row,syntax,sourceOrder,scene:state.scene,focus:state.focus,mentions:state.mentions??[],...(state.namedGroups?{namedGroups:state.namedGroups}:{}),...(state.story?{story:state.story}:{}),
+  return {state:after,row:{...row,syntax,sourceOrder,...(chunks?{chunks}:{}),scene:state.scene,focus:state.focus,mentions:state.mentions??[],...(state.namedGroups?{namedGroups:state.namedGroups}:{}),...(state.story?{story:state.story}:{}),
     // A step of the history needs the drawing it goes to: the encoder starts from the row alone.
     ...(ops.some(o=>o[0]==='undo'||o[0]==='redo')?{back:state.back.slice(-1),forward:state.forward.slice(-1)}:{}),
     // A reset needs the drawing of the start of the conversation.
@@ -1013,7 +1018,7 @@ async function conversation(frame,labels,key,others){
     let whole
     try{const [from,context]=at(state,t);whole=await performed(from,read,ops,{...own,...context,id:id+'-t'+t+'-w',history:structuredClone(history)});rows.push(whole.row);tally('message whole')}
     catch(e){if(!(e instanceof Skip))throw e;tally('message whole: '+e.message);if(process.env.SHOW)console.error('SKIP '+e.message.slice(0,60)+' | '+say.slice(0,150).replace(/\n/g,' / ')+' | '+JSON.stringify(ops).slice(0,160)+' | '+state.scene.objects.filter(o=>o.kind==='node').map(o=>o.label+(o.colour==='grey'?'':':'+o.colour)+(o.shape==='rounded'?'':':'+o.shape)).join(', ').slice(0,170))}
-    const parts=project([sentences(read.syntax,read.sourceOrder)[0]]).parts
+    const parts=project(useChunker?sentences(read.syntax,read.sourceOrder,read.chunks):[sentences(read.syntax,read.sourceOrder)[0]]).parts
     if(parts.length<2){
       if(!whole)return rows
       state=whole.state
@@ -1044,10 +1049,10 @@ async function conversation(frame,labels,key,others){
         // Taught as a remark only where the writer marked the text as asking for nothing.
         need(goals[i].length||!asked.has(i),'part without a task')
         if(!goals[i].length)tally('remark part')
-        const input={syntax:p.map(u=>u.map(serialize).join('\n')).join(' || '),sourceOrder:p.length>1?p.map(u=>u.sourceOrder):p[0].sourceOrder}
+        const input={syntax:p.map(u=>u.map(serialize).join('\n')).join(' || '),sourceOrder:p.length>1?p.map(u=>u.sourceOrder):p[0].sourceOrder,...(useChunker?{chunks:p.length>1?p.map(u=>u.chunks):p[0].chunks}:{})}
         const [from,context]=at(now,t)
         const same=x=>digest([request(active,from,x).enc.features])
-        assert.equal(same(sentences(input.syntax,input.sourceOrder)),same(p),'part encoding differs from the chat')
+        assert.equal(same(sentences(input.syntax,input.sourceOrder,input.chunks)),same(p),'part encoding differs from the chat')
         const r=await performed(from,input,goals[i],{...own,...context,kind:own.kind+'-part',id:id+'-t'+t+'-p'+i,history:structuredClone(past)})
         made.push(r.row)
         const {history:_,targets:__,...one}=r.row
