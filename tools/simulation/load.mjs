@@ -17,7 +17,8 @@ export async function loadCandidate(mode,path,available,trace,{reusePrefix,profi
   const info=(await unpack(bytes)).get('manifest.json')
   const useChunker=Boolean(syntacticChunker??process.env.WEBMEET_CHUNKER??info.simulation?.syntacticChunker??info.syntacticChunker)
   if(info.mode!==mode||!info.simulation||info.interview)throw Error('Expected a joint simulation policy')
-  if(useChunker&&mode!=='textVSA')throw Error('syntacticChunker execution is only supported for textVSA')
+  // A language model takes only the menu of the archive (menuOnly) and reads the words itself.
+  if(useChunker&&mode!=='textVSA'&&!menuOnly)throw Error('syntacticChunker execution is only supported for textVSA')
   // Everything about how this archive is run comes from its version of execution. An archive of a version that the
   // tools no longer hold is refused here.
   const version=execution??versionOf(info.simulation),{extensions,setTargets}=described(version,info.simulation.shown)
