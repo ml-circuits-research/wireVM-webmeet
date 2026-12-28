@@ -1,7 +1,11 @@
 // syntacticChunker execution path: requests, vm.value candidates, placeholders and tool chunks without a syntax reader.
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {chunkReading, chunkCandidates, chunkProjector} from '../../wireVMTools/common/chunker-input.mjs'
+import {readFileSync} from 'node:fs'
+import {gzipSync} from 'node:zlib'
+import {loadChunker} from '../../../soplang-nlu/strategies/syntactic-chunk/chunker.mjs'
+import {chunkReading} from '../../models/common/chunker-reading.mjs'
+import {chunkCandidates, chunkProjector} from '../../wireVMTools/common/chunker-input.mjs'
 import {groupsOf} from '../../wireVMTools/common/chunks.mjs'
 import {perception, get} from '../../wireVMTools/common/wires.mjs'
 import {placeholders} from '../../models/common/placeholders.mjs'
@@ -81,4 +85,61 @@ test('with syntacticChunker off, perception on a standard reading is unchanged',
   const a = JSON.stringify(perception({...baseConfig, syntacticChunker: false}, [row], 0))
   const b = JSON.stringify(perception(baseConfig, [row], 0))
   assert.equal(a, b)
+})
+
+test('syntacticChunker WASM linear kernel matches JS output identically', async () => {
+  const D = 8, NL = 1, NH = 2, FF = 8, NW = 4, NG = 3, WIDE = 64
+  const shapes = [
+    ['none', [3, WIDE], 'f32'], ['body.word.weight', [NW, D], 'i8'], ['body.shape.weight', [8, D], 'i8'],
+    ['body.grams.weight', [20011, D], 'i8'], ['body.gb.weight', [NG, D], 'i8'], ['body.ga.weight', [NG, D], 'i8'],
+    ['body.pos.weight', [256, D], 'i8'],
+    ['body.enc.layers.0.self_attn.in_proj_weight', [3 * D, D], 'i8'], ['body.enc.layers.0.self_attn.in_proj_bias', [3 * D], 'f32'],
+    ['body.enc.layers.0.self_attn.out_proj.weight', [D, D], 'i8'], ['body.enc.layers.0.self_attn.out_proj.bias', [D], 'f32'],
+    ['body.enc.layers.0.linear1.weight', [FF, D], 'i8'], ['body.enc.layers.0.linear1.bias', [FF], 'f32'],
+    ['body.enc.layers.0.linear2.weight', [D, FF], 'i8'], ['body.enc.layers.0.linear2.bias', [D], 'f32'],
+    ['body.enc.layers.0.norm1.weight', [D], 'f32'], ['body.enc.layers.0.norm1.bias', [D], 'f32'],
+    ['body.enc.layers.0.norm2.weight', [D], 'f32'], ['body.enc.layers.0.norm2.bias', [D], 'f32'],
+    ['body.norm.weight', [D], 'f32'], ['body.norm.bias', [D], 'f32'],
+    ['say.weight', [23, D], 'i8'], ['say.bias', [23], 'f32'],
+    ['point.weight', [2 * WIDE * 3, D], 'i8'], ['point.bias', [2 * WIDE * 3], 'f32']
+  ]
+  const meta = [], chunks = []
+  let off = 0, seed = 1
+  const next = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return (seed >>> 24) - 128 }
+  for (const [name, shape, dt] of shapes) {
+    if (off % 4) { chunks.push(new Uint8Array(4 - (off % 4))); off += 4 - (off % 4) }
+    const rows = shape[0], cols = shape[1] ?? 1
+    let buf
+    if (dt === 'f32') {
+      const a = new Float32Array(rows * cols)
+      for (let i = 0; i < a.length; i++) a[i] = name.includes('norm') && name.endsWith('weight') ? 1 : next() * 0.005
+      buf = new Uint8Array(a.buffer)
+    } else {
+      buf = new Uint8Array(rows * 4 + rows * cols)
+      new Float32Array(buf.buffer, 0, rows).fill(0.01)
+      const q = new Int8Array(buf.buffer, rows * 4, rows * cols)
+      for (let i = 0; i < q.length; i++) q[i] = next()
+    }
+    meta.push({name, shape, dtype: dt, offset: off, bytes: buf.byteLength})
+    chunks.push(buf); off += buf.byteLength
+  }
+  const hdr = new TextEncoder().encode(JSON.stringify({
+    arch: 'syntactic-chunker', mode: 'i8', cfg: {d: D, layers: NL, heads: NH, ff: FF},
+    words: ['<pad>', '<unk>', 'delete', 'kiln'], gaps: ['', '<unk>', '.'], tensors: meta
+  }))
+  const pad = (4 - (8 + hdr.byteLength) % 4) % 4
+  const out = new Uint8Array(8 + hdr.byteLength + pad + off)
+  out.set(new TextEncoder().encode('SC01'), 0)
+  new DataView(out.buffer).setUint32(4, hdr.byteLength, true)
+  out.set(hdr, 8)
+  let p = 8 + hdr.byteLength + pad
+  for (const c of chunks) { out.set(c, p); p += c.byteLength }
+  const gz = gzipSync(out)
+  const wasm = readFileSync(new URL('../../models/common/assets/kernels.wasm', import.meta.url))
+  const jsCk = await loadChunker(gz)
+  const wasmCk = await loadChunker(gz, {wasm})
+  const a = jsCk.read('Delete Kiln.')
+  const b = wasmCk.read('Delete Kiln.')
+  assert.equal(a.wires, b.wires)
+  assert.deepEqual(a.chunks, b.chunks)
 })

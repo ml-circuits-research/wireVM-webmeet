@@ -13,9 +13,9 @@ export async function loadCandidate(mode,path,available,trace,{reusePrefix,profi
   // WEBMEET_REUSE=1: every measuring script runs the policy with the cache of the earlier steps, as the page of
   // 25 December does, whatever the script asks for. For the comparison of the two ways of running one archive.
   if(process.env.WEBMEET_REUSE==='1')reusePrefix=true
-  const useChunker=Boolean(syntacticChunker??process.env.WEBMEET_CHUNKER)
   const bytes=Uint8Array.from(await readFile(path)).buffer
   const info=(await unpack(bytes)).get('manifest.json')
+  const useChunker=Boolean(syntacticChunker??process.env.WEBMEET_CHUNKER??info.simulation?.syntacticChunker??info.syntacticChunker)
   if(info.mode!==mode||!info.simulation||info.interview)throw Error('Expected a joint simulation policy')
   if(useChunker&&mode!=='textVSA')throw Error('syntacticChunker execution is only supported for textVSA')
   // Everything about how this archive is run comes from its version of execution. An archive of a version that the
