@@ -81,6 +81,47 @@ async function lookupBook(write=false){
   assert.equal(await readFile(polite,'utf8'),courteous,'Stale courtesy wordings')
   for(const [g,v] of Object.entries(courtesies))for(const k of ['alone','beside'])
     assert(v[k].length>=5&&new Set(v[k].map(e=>e.text)).size===v[k].length&&v[k].every(e=>e.text&&e.syntax.startsWith('@')),g+' '+k)
+  // The written pieces of smallTalk replies, compiled into columnar tables with indexed conditions.
+  const talkData=JSON.parse(await read('worlds/misc/editor/talk.json'))
+  const talkPath=new URL('../wireVMTools/misc/talk-book.mjs',import.meta.url)
+  const idxMap=list=>Object.fromEntries(list.map((v,i)=>[v,i]))
+  const actMap=idxMap(talkData.acts),toneMap=idxMap(talkData.tones),topicMap=idxMap(talkData.topics)
+  const moveMap=idxMap(talkData.moves),fieldMap=idxMap(talkData.fields)
+  const packList=(vals,map)=>vals===null?null:vals.map(v=>{assert(Object.hasOwn(map,v),'Unknown talk condition '+v);return map[v]})
+  const packTable=(rows,withMove=false)=>({
+    id:rows.map(r=>r.id),
+    wording:rows.map(r=>r.text),
+    act:rows.map(r=>packList(r.act,actMap)),
+    tone:rows.map(r=>packList(r.tone,toneMap)),
+    topic:rows.map(r=>packList(r.topic,topicMap)),
+    ...(withMove?{
+      move:rows.map(r=>{assert(Object.hasOwn(moveMap,r.move),'Unknown talk move '+r.move);return moveMap[r.move]}),
+      field:rows.map(r=>r.field===null?-1:(()=>{assert(Object.hasOwn(fieldMap,r.field),'Unknown talk field '+r.field);return fieldMap[r.field]})())
+    }:{}),
+    needs:rows.map(r=>packList(r.needs??[],fieldMap)),
+    beside:rows.map(r=>r.beside?1:0),
+    sentences:rows.map(r=>r.sentences),
+    questions:rows.map(r=>r.questions)
+  })
+  const talkCompiled={
+    acts:talkData.acts,
+    tones:talkData.tones,
+    topics:talkData.topics,
+    moves:talkData.moves,
+    fields:talkData.fields,
+    sensitive:talkData.sensitive,
+    movesAfterAct:talkData.movesAfterAct,
+    reactions:packTable(talkData.reactions),
+    lines:packTable(talkData.lines),
+    movePieces:packTable(talkData.moves_pieces,true)
+  }
+  const talkModule='// Generated from worlds/misc/editor/talk.json by npm run lookup-book.\n'+
+    'export default '+JSON.stringify(talkCompiled,null,2)+'\n'
+  if(write)await writeFile(talkPath,talkModule)
+  assert.equal(await readFile(talkPath,'utf8'),talkModule,'Stale smallTalk wordings')
+  const allTalkIds=[...talkCompiled.reactions.id,...talkCompiled.lines.id,...talkCompiled.movePieces.id]
+  assert.equal(new Set(allTalkIds).size,allTalkIds.length,'Duplicate smallTalk piece id')
+  assert(talkCompiled.reactions.id.length>=100&&talkCompiled.lines.id.length>=100&&talkCompiled.movePieces.id.length>=100,'Too few smallTalk pieces')
   const references=JSON.parse(await readFile(resolve(dataset,'worlds/diagram/editor/references.json'),'utf8'))
   const overlay=new URL('../wireVMTools/diagram/reference-book.mjs',import.meta.url)
   const exported='// Generated from worlds/diagram/editor/references.json by npm run lookup-book.\n'+
