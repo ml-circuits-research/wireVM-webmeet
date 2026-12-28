@@ -4,12 +4,12 @@ Measures a language model that is already a file for llama.cpp on the sets of wi
 
 ## parameters
 ```json
-{"name":{"type":"name","doc":"folder of the results below runs/compare/m"},"out":{"type":"path","doc":"prefix of the file for llama.cpp: OUT.gguf, OUT.json"},"hooks":{"type":"name","doc":"hooks.mjs or chunker-hooks.mjs"},"chunker":{"type":"path","doc":"weights of syntacticChunker, read only with chunker-hooks.mjs"}}
+{"name":{"type":"name","doc":"folder of the results below runs/compare/m"},"out":{"type":"path","doc":"prefix of the file for llama.cpp: OUT.gguf, OUT.json"},"sets":{"type":"name","doc":"measure, or kept for the sets of kept.sh and probes.sh"},"hooks":{"type":"name","doc":"hooks.mjs or chunker-hooks.mjs"},"chunker":{"type":"path","doc":"weights of syntacticChunker, read only with chunker-hooks.mjs"}}
 ```
 
 ## command
 ```
-bash -c 'export HOOKS=${hooks}; [ ${hooks} = chunker-hooks.mjs ] && export WEBMEET_CHUNKER=$(realpath ${chunker}); bash tools/simulation/compare3/serve.sh ${name} ${out} 4'
+bash -c 'export HOOKS=${hooks} SETS=${sets}; [ ${hooks} = chunker-hooks.mjs ] && export WEBMEET_CHUNKER=$(realpath ${chunker}); bash tools/simulation/compare3/serve.sh ${name} ${out} 4'
 ```
 
 ## inputs
