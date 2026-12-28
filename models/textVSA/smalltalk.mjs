@@ -300,9 +300,13 @@ const sameCall=(a,b)=>a&&b&&a.type===b.type&&Object.keys(a.args).length===Object
   Object.entries(a.args).every(([k,v])=>b.args[k]===v)
 
 // Open a fitted smallTalk archive using the shared textVSA strategy (no copy of textVSA code).
-export async function openSmallTalk({runtime,item,load,shared,labels,axes,chunker,compose,reusePrefix=false,trace}={}){
+// `sure`: how far the chosen act must stand before the next best for smallTalk to answer; below it the page keeps the reply it has.
+// Measured on 28 December 2026 with the fit talk-b, 320 messages not judged before: above 0.112, two messages in five, the act is that of
+// the labels in 83%, and blind judges prefer smallTalk 205 times and today's reply 73 times. Over all messages: 147 to 114.
+export async function openSmallTalk({runtime,item,load,shared,labels,axes,chunker,compose,reusePrefix=false,trace,sure=.112}={}){
   const config=await talkMenu(labels,axes)
   const talkItem=item??{name:'smallTalk',mode:'textVSA',variant:'twice',dataset:config.dataset}
+  let seen=null
   const {model}=await createStrategy({
     runtime:{host:config},
     item:{...talkItem,mode:'textVSA',variant:talkItem.variant??'twice'},
@@ -310,8 +314,10 @@ export async function openSmallTalk({runtime,item,load,shared,labels,axes,chunke
     shared,
     config,
     reusePrefix,
-    trace
+    trace:Object.assign(x=>{seen=x;trace?.(x)},trace?.snapshot?{snapshot:trace.snapshot}:{},trace?.inspect?{inspect:trace.inspect}:{})
   })
+  const actSlot=config.slots[config.ops.indexOf('tool.dialog-say')].indexOf('act')
+  const ahead=()=>{const [first,second=-Infinity]=Object.values(seen.scores[actSlot]).sort((a,b)=>b-a);return first-second}
   function predict(session,message,drawn='nothing'){
     const encoded=encodeTalkTurn(config,session,message,drawn,chunker)
     const choose=model.begin(),calls=[],steps=[]
@@ -336,7 +342,7 @@ export async function openSmallTalk({runtime,item,load,shared,labels,axes,chunke
     if(!drawnValues.includes(drawn))throw Error('Invalid drawn status '+drawn)
     const encoded=encodeTalkTurn(config,session,message,drawn,chunker)
     const choose=model.begin()
-    let current=session,changed=false,say=null,reply='',last=null
+    let current=session,changed=false,say=null,reply='',last=null,doubt=null
     const calls=[],receipts=[],observations=[]
     for(let k=1;k<=config.limit;k++){
       const raw=choose(encoded.enc)
@@ -345,6 +351,10 @@ export async function openSmallTalk({runtime,item,load,shared,labels,axes,chunke
       if(sameCall(next,last))break
       if(next.type==='tool.draw-sketch'&&drawn!=='nothing')throw Error('draw-sketch is forbidden unless drawn is nothing')
       const tagged={...next,origin:'smallTalk'}
+      if(next.type==='tool.dialog-say'&&ahead()<sure){
+        doubt={call:next,ahead:ahead(),sure}
+        break
+      }
       calls.push(tagged)
       last=next
       if(next.type==='tool.dialog-say'){
@@ -375,7 +385,7 @@ export async function openSmallTalk({runtime,item,load,shared,labels,axes,chunke
         encoded.enc.add(wires)
       }
     }
-    return {enabled:true,session:current,calls,receipts,observations,say,reply,response:reply,changed,origin:'smallTalk'}
+    return {enabled:true,session:current,calls,receipts,observations,say,reply,response:reply,changed,doubt,origin:'smallTalk'}
   }
   return {config,model,predict,talk}
 }

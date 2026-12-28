@@ -185,7 +185,7 @@ test('talk() executes frame-set and profile-infer through ordinary validated too
     if(fittedPath&&existsSync(sharedPath)&&existsSync(labelsPath)){
       const wasm=readFileSync(resolve(root,'models/common/assets/kernels.wasm'))
       const toBuf=p=>Uint8Array.from(readFileSync(p)).buffer
-      const st=await openSmallTalk({
+      const opened={
         runtime,
         item:{name:'smallTalk',mode:'textVSA',variant:'twice'},
         load:async name=>name==='kernels.wasm'?Uint8Array.from(wasm).buffer:name==='smallTalk.zip'?toBuf(fittedPath):toBuf(sharedPath),
@@ -193,7 +193,8 @@ test('talk() executes frame-set and profile-infer through ordinary validated too
         axes:axesObj,
         chunker:fakeChunker,
         compose:({say})=>({text:`reply:${say.act}:${say.move}:${say.kind}:${say.about??''}`})
-      })
+      }
+      const st=await openSmallTalk({...opened,sure:0})
       const s0=start(initial([]))
       // Off by default: nothing changes
       runtime.host.smallTalk=false
@@ -209,6 +210,14 @@ test('talk() executes frame-set and profile-infer through ordinary validated too
       assert.equal(onRes.origin,'smallTalk')
       assert.ok(onRes.calls.every(c=>c.origin==='smallTalk'))
       assert.ok(onRes.calls.every(c=>c.type!=='tool.draw-sketch'))
+
+      // Not sure enough: no reply of its own, and the choice it doubted is told.
+      const shy=await openSmallTalk({...opened,sure:Infinity})
+      const shyRes=await shy.talk(s0,'Hi, I am Alice and I live in Bristol.','changed')
+      assert.equal(shyRes.say,null)
+      assert.equal(shyRes.reply,'')
+      assert.equal(shyRes.doubt.call.type,'tool.dialog-say')
+      assert.ok(shyRes.calls.every(c=>c.type!=='tool.dialog-say'))
     }
     // Also verify ordinary tool validation directly via openSmallTalk's talk() with a deterministic model override:
     // ensure frame-set commits into session.world and profile-infer commits into session.interview!

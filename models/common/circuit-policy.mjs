@@ -116,7 +116,7 @@ async function withSmallTalk(runtime,state,reading,result,text){
   const base=result.error?state:(result.session??state)
   const message=text??reading.flatMap(rows=>(rows.sourceOrder??[]).map(o=>String(o.value))).join(' ')
   const extra=await runtime.smallTalk.talk(base,message,drawn)
-  if(!extra?.enabled||!extra.calls?.length)return result
+  if(!extra?.enabled||!extra.calls?.length)return extra?.doubt?{...result,smallTalk:extra}:result
   const replyText=extra.reply?lines([result.error?'':(result.presentation?.text??result.response),extra.reply]):(result.presentation?.text??result.response)
   return {
     ...result,
