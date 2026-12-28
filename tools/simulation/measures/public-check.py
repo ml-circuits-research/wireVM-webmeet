@@ -1,7 +1,7 @@
 # The files of the public page against the checked build, by hash.
 import json,hashlib,urllib.request,concurrent.futures as c,time,sys
 U='https://ml-circuits-research.github.io/nlu-demo/'
-F=json.load(open('/home/salboaie/work/sopworlds/wireVM-webmeet/runs/page/release-179/stage.json'))['files']
+F=json.load(open(sys.argv[1] if len(sys.argv)>1 else '/home/salboaie/work/sopworlds/wireVM-webmeet/runs/page/release-182/stage.json'))['files']
 def g(p):
     try:return hashlib.sha256(urllib.request.urlopen(U+urllib.request.quote(p)+'?x='+str(time.time()),timeout=25).read()).hexdigest()
     except Exception as e:return str(e)[:60]
